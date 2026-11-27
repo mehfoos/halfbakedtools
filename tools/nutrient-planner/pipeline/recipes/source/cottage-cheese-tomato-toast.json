@@ -1,0 +1,31 @@
+{
+  "id": "cottage-cheese-tomato-toast",
+  "title": "Cottage cheese and tomato on toast",
+  "meal": "breakfast",
+  "servings": 1,
+  "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u173417",
+      "grams": 100,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:u174913",
+      "grams": 50,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:ciqual-20289",
+      "grams": 80,
+      "state": "cooked"
+    }
+  ],
+  "steps": [
+    "Toast the bread.",
+    "Top with the cottage cheese and the roasted tomato."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "porridge-banana",
+  "title": "Porridge with banana",
+  "meal": "breakfast",
+  "servings": 1,
+  "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:frida-59",
+      "grams": 40,
+      "state": "dry"
+    },
+    {
+      "food": "blend:milk",
+      "grams": 200,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:banana",
+      "grams": 100,
+      "state": "raw"
+    }
+  ],
+  "steps": [
+    "Heat the oats and milk together in a pan, stirring, for about 5 minutes until thick.",
+    "Slice the banana over the top."
+  ]
+}

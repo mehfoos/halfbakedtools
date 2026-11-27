@@ -8,7 +8,7 @@
     "build": "npm run sync-data && astro build",
     "preview": "astro preview",
     "test": "node --test --experimental-strip-types \"tools/*/web/*.test.ts\" \"site/src/**/*.test.ts\" && npm run test:pipeline",
-    "test:pipeline": "python3 -I -m unittest discover -s tools/nutrient-planner/pipeline/blend"
+    "test:pipeline": "python3 -I -m unittest discover -s tools/nutrient-planner/pipeline/blend && python3 -I -m unittest discover -s tools/nutrient-planner/pipeline/recipes"
   },
   "dependencies": {
     "@cantoo/fontkit": "^2.0.12",

@@ -1,0 +1,26 @@
+{
+  "id": "baked-beans-on-toast",
+  "title": "Baked beans on toast",
+  "meal": "breakfast",
+  "servings": 1,
+  "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:baked-beans",
+      "grams": 150,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:u174913",
+      "grams": 60,
+      "state": "as sold"
+    }
+  ],
+  "steps": [
+    "Heat the beans in a pan or the microwave.",
+    "Toast the bread and spoon the beans over it."
+  ]
+}

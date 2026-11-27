@@ -1,0 +1,36 @@
+{
+  "id": "yoghurt-apple-walnut",
+  "title": "Yoghurt with apple and walnuts",
+  "meal": "breakfast",
+  "servings": 1,
+  "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:yogurt",
+      "grams": 150,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:apple",
+      "grams": 100,
+      "state": "raw"
+    },
+    {
+      "food": "blend:afcd-f006116",
+      "grams": 15,
+      "state": "raw"
+    },
+    {
+      "food": "blend:afcd-f007610",
+      "grams": 10,
+      "state": "as sold"
+    }
+  ],
+  "steps": [
+    "Grate or chop the apple into the yoghurt.",
+    "Scatter over the chopped walnuts and raisins."
+  ]
+}

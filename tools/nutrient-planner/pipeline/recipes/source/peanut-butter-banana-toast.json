@@ -1,0 +1,31 @@
+{
+  "id": "peanut-butter-banana-toast",
+  "title": "Peanut butter and banana on toast",
+  "meal": "breakfast",
+  "servings": 1,
+  "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u174913",
+      "grams": 60,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:frida-1162",
+      "grams": 20,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:banana",
+      "grams": 100,
+      "state": "raw"
+    }
+  ],
+  "steps": [
+    "Toast the bread and spread it with the peanut butter.",
+    "Slice the banana on top."
+  ]
+}

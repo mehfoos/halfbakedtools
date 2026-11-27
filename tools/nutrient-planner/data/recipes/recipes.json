@@ -1,0 +1,380 @@
+{
+ "table": "blend",
+ "recipes": [
+  {
+   "id": "baked-beans-on-toast",
+   "title": "Baked beans on toast",
+   "meal": "breakfast",
+   "servings": 1,
+   "diet": "vegan",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:baked-beans",
+     "name": "Baked beans (tinned)",
+     "grams": 150,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:u174913",
+     "name": "Bread, Italian",
+     "grams": 60,
+     "state": "as sold"
+    }
+   ],
+   "steps": [
+    "Heat the beans in a pan or the microwave.",
+    "Toast the bread and spoon the beans over it."
+   ]
+  },
+  {
+   "id": "cottage-cheese-tomato-toast",
+   "title": "Cottage cheese and tomato on toast",
+   "meal": "breakfast",
+   "servings": 1,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:u173417",
+     "name": "Cheese, cottage, lowfat, 1% milkfat",
+     "grams": 100,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:u174913",
+     "name": "Bread, Italian",
+     "grams": 50,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:ciqual-20289",
+     "name": "Tomato, flesh and skin, roasted/baked",
+     "grams": 80,
+     "state": "cooked"
+    }
+   ],
+   "steps": [
+    "Toast the bread.",
+    "Top with the cottage cheese and the roasted tomato."
+   ]
+  },
+  {
+   "id": "eggs-spinach-tomato-toast",
+   "title": "Boiled eggs with spinach, tomato and toast",
+   "meal": "breakfast",
+   "servings": 1,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:egg",
+     "name": "Eggs (hard-boiled)",
+     "grams": 100,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:u168463",
+     "name": "Spinach, cooked, boiled, drained, without salt",
+     "grams": 80,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:ciqual-20289",
+     "name": "Tomato, flesh and skin, roasted/baked",
+     "grams": 80,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:u174913",
+     "name": "Bread, Italian",
+     "grams": 50,
+     "state": "as sold"
+    }
+   ],
+   "steps": [
+    "Boil the eggs for about 10 minutes, then cool and peel them.",
+    "Warm the cooked spinach and roasted tomato and toast the bread.",
+    "Serve the eggs, halved, with the spinach and tomato on the toast."
+   ]
+  },
+  {
+   "id": "oats-peanut-butter-banana-vegan",
+   "title": "Oat porridge with peanut butter, banana and raisins (made with water)",
+   "meal": "breakfast",
+   "servings": 1,
+   "diet": "vegan",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:frida-59",
+     "name": "Oats, rolled, average values",
+     "grams": 50,
+     "state": "dry"
+    },
+    {
+     "food": "blend:banana",
+     "name": "Bananas",
+     "grams": 100,
+     "state": "raw"
+    },
+    {
+     "food": "blend:frida-1162",
+     "name": "Peanut butter",
+     "grams": 15,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:flaxseed",
+     "name": "Ground flaxseed (linseed)",
+     "grams": 8,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:afcd-f007610",
+     "name": "Raisin",
+     "grams": 15,
+     "state": "as sold"
+    }
+   ],
+   "steps": [
+    "Cook the oats in about 200 ml of water for 5 minutes, stirring, until thick.",
+    "Stir in the peanut butter and ground flaxseed, then top with sliced banana and raisins."
+   ]
+  },
+  {
+   "id": "overnight-oats-blueberries",
+   "title": "Overnight oats with blueberries",
+   "meal": "breakfast",
+   "servings": 1,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:frida-59",
+     "name": "Oats, rolled, average values",
+     "grams": 40,
+     "state": "dry"
+    },
+    {
+     "food": "blend:milk",
+     "name": "Semi-skimmed milk",
+     "grams": 100,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:yogurt",
+     "name": "Plain yoghurt (whole milk)",
+     "grams": 100,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:u171711",
+     "name": "Blueberries, raw",
+     "grams": 60,
+     "state": "raw"
+    }
+   ],
+   "steps": [
+    "Stir the oats, milk and yoghurt together in a jar and leave in the fridge overnight.",
+    "Top with the blueberries."
+   ]
+  },
+  {
+   "id": "peanut-butter-banana-toast",
+   "title": "Peanut butter and banana on toast",
+   "meal": "breakfast",
+   "servings": 1,
+   "diet": "vegan",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:u174913",
+     "name": "Bread, Italian",
+     "grams": 60,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:frida-1162",
+     "name": "Peanut butter",
+     "grams": 20,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:banana",
+     "name": "Bananas",
+     "grams": 100,
+     "state": "raw"
+    }
+   ],
+   "steps": [
+    "Toast the bread and spread it with the peanut butter.",
+    "Slice the banana on top."
+   ]
+  },
+  {
+   "id": "porridge-banana",
+   "title": "Porridge with banana",
+   "meal": "breakfast",
+   "servings": 1,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:frida-59",
+     "name": "Oats, rolled, average values",
+     "grams": 40,
+     "state": "dry"
+    },
+    {
+     "food": "blend:milk",
+     "name": "Semi-skimmed milk",
+     "grams": 200,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:banana",
+     "name": "Bananas",
+     "grams": 100,
+     "state": "raw"
+    }
+   ],
+   "steps": [
+    "Heat the oats and milk together in a pan, stirring, for about 5 minutes until thick.",
+    "Slice the banana over the top."
+   ]
+  },
+  {
+   "id": "quark-mango-pumpkin-seeds",
+   "title": "Quark with mango and pumpkin seeds",
+   "meal": "breakfast",
+   "servings": 1,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:fineli-622",
+     "name": "Quark, <0.5% fat",
+     "grams": 150,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:mango",
+     "name": "Mango",
+     "grams": 80,
+     "state": "raw"
+    },
+    {
+     "food": "blend:frida-1507",
+     "name": "Pumpkin seed, dried",
+     "grams": 10,
+     "state": "as sold"
+    }
+   ],
+   "steps": [
+    "Spoon the quark into a bowl.",
+    "Top with diced mango and the pumpkin seeds."
+   ]
+  },
+  {
+   "id": "skyr-kiwi-seeds",
+   "title": "Skyr with kiwi and sunflower seeds",
+   "meal": "breakfast",
+   "servings": 1,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:frida-1693",
+     "name": "Skyr, 0.2 % fat",
+     "grams": 150,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:kiwi",
+     "name": "Kiwi fruit, flesh only, raw",
+     "grams": 80,
+     "state": "raw"
+    },
+    {
+     "food": "blend:sunflower-seeds",
+     "name": "Seeds, sunflower seed kernels, dried",
+     "grams": 10,
+     "state": "as sold"
+    }
+   ],
+   "steps": [
+    "Spoon the skyr into a bowl.",
+    "Top with chopped kiwi fruit and the seeds."
+   ]
+  },
+  {
+   "id": "yoghurt-apple-walnut",
+   "title": "Yoghurt with apple and walnuts",
+   "meal": "breakfast",
+   "servings": 1,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:yogurt",
+     "name": "Plain yoghurt (whole milk)",
+     "grams": 150,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:apple",
+     "name": "Apples (with skin)",
+     "grams": 100,
+     "state": "raw"
+    },
+    {
+     "food": "blend:afcd-f006116",
+     "name": "Nut, walnut, raw, unsalted",
+     "grams": 15,
+     "state": "raw"
+    },
+    {
+     "food": "blend:afcd-f007610",
+     "name": "Raisin",
+     "grams": 10,
+     "state": "as sold"
+    }
+   ],
+   "steps": [
+    "Grate or chop the apple into the yoghurt.",
+    "Scatter over the chopped walnuts and raisins."
+   ]
+  }
+ ]
+}

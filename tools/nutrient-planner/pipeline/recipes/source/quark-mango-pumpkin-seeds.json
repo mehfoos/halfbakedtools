@@ -1,0 +1,31 @@
+{
+  "id": "quark-mango-pumpkin-seeds",
+  "title": "Quark with mango and pumpkin seeds",
+  "meal": "breakfast",
+  "servings": 1,
+  "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:fineli-622",
+      "grams": 150,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:mango",
+      "grams": 80,
+      "state": "raw"
+    },
+    {
+      "food": "blend:frida-1507",
+      "grams": 10,
+      "state": "as sold"
+    }
+  ],
+  "steps": [
+    "Spoon the quark into a bowl.",
+    "Top with diced mango and the pumpkin seeds."
+  ]
+}
