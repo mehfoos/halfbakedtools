@@ -87,7 +87,7 @@ class Nutrients(unittest.TestCase):
         i = KEYS.index("energy")
         total = sum(FOODS[g["food"]]["v"][i] * g["grams"] / 100 for g in r["ingredients"])
         oats, milk, banana = (FOODS[f"blend:{k}"]["v"][i] for k in ("frida-59", "milk", "banana"))
-        self.assertAlmostEqual(total, oats * 0.40 + milk * 2.00 + banana * 1.00, places=6)
+        self.assertAlmostEqual(total, oats * 0.40 + milk * 2.00 + banana * 1.18, places=6)
 
 
 if __name__ == "__main__":

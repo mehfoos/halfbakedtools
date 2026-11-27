@@ -7,11 +7,12 @@ import type { App } from "./app.ts";
 import { cite } from "./app.ts";
 import type { Charts } from "./charts.ts";
 import { dataCaveat, foodNotes } from "./notices.ts";
+import { recipeById, recipeIdeasHtml } from "./recipes.ts";
 import { reportHtml } from "./report.ts";
 import { $, clampInt, esc, int } from "./dom.ts";
 
 /** `onAdjust(plan)` is called when the person presses "Adjust in builder" on an option. */
-export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Plan) => void) {
+export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Plan, "items">) => void) {
   const { root } = app;
   const results = $(root, "#results");
   const status = $(root, "#status");
@@ -40,6 +41,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Plan) =>
           <h3><span>Option ${k}</span><span class="result-actions"><button type="button" class="small" data-edit="${k - 1}">Adjust in builder</button></span></h3>
           <p class="small muted sans day-note">Amounts are totals for the whole day, to spread across meals and snacks as you like.</p>
           <ul class="ingredients">${items.map((i) => `<li><b>${esc(i.food.name)}</b> · ${esc(describeAmount(i.food, i.grams))} · <span class="kcal">${int(Math.round(((i.food.per100g.energy ?? 0) * i.grams) / 100))} kcal</span></li>`).join("")}</ul>
+          ${recipeIdeasHtml(app, items)}
           ${plan.relaxed ? `<p class="notice info small">This option repeats more of the earlier options' foods than usual, because with the foods switched on a more varied combination would meet the targets less well. Switching more foods on gives more variety.</p>` : ""}
           ${plan.timedOut ? `<p class="notice info small">The search for this option was stopped at its 5-second limit, so this is the best combination found in that time; a better one may exist. Switching fewer foods on makes the search faster.</p>` : ""}
           ${reportHtml(app, charts, app.report(items), items)}
@@ -106,8 +108,13 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Plan) =>
   vitdBox.addEventListener("change", () => { app.s.vitaminD = vitdBox.checked; app.save(); markStale(); });
   optIn.addEventListener("change", () => { app.s.options = clampInt(optIn.value, 1, MAX_OPTIONS, DEFAULTS.options); optIn.value = String(app.s.options); app.save(); });
   results.addEventListener("click", (e) => {
-    const btn = (e.target as HTMLElement).closest("button[data-edit]") as HTMLButtonElement | null;
+    const target = e.target as HTMLElement;
+    const btn = target.closest("button[data-edit]") as HTMLButtonElement | null;
     if (btn) onAdjust(plans[Number(btn.dataset.edit)]);
+    // A recipe's ingredients, for one serving, become the foods in "Build my own".
+    const recipeBtn = target.closest("button[data-recipe]") as HTMLButtonElement | null;
+    const recipe = recipeBtn && recipeById(app, recipeBtn.dataset.recipe ?? "");
+    if (recipe) onAdjust({ items: recipe.ingredients.map((i) => ({ id: i.food, name: i.name, grams: i.grams / recipe.servings, amountLabel: "" })) });
   });
 
   return {

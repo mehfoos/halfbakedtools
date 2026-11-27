@@ -95,3 +95,7 @@
 :is(#planner, #finder) .source-body .segmented { display: flex; flex-wrap: wrap; border: 0; gap: 6px; overflow: visible; }
 :is(#planner, #finder) .source-body .segmented span { border: 1px solid var(--navy); border-radius: 3px; padding: 5px 12px; }
 :is(#planner, #finder) .source-body .segmented label + label span { border-left: 1px solid var(--navy); }
+:is(#planner, #finder) .recipe-ideas { margin: 8px 0 12px; }
+:is(#planner, #finder) ul.recipes { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
+:is(#planner, #finder) li.recipe { background: var(--beige); border: 1px solid var(--line-soft); border-radius: 6px; padding: 8px 12px; }
+:is(#planner, #finder) li.recipe p { margin: 4px 0; }

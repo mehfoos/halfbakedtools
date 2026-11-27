@@ -169,3 +169,12 @@ Run on 2026-11-23 with Playwright 1.65.1's Firefox and WebKit (the engine Safari
 against the production build: every page of the tool loads with no script errors and no sideways scrolling at desktop
 and phone sizes, and with the default settings "Find combinations" finishes in about 4 seconds and shows results, in
 both engines. These are engine builds, not the Safari and Firefox apps or real phones.
+
+## Recipe ideas (checked 27 Nov 2026)
+First ten breakfast recipes (`pipeline/recipes/source/`). Each ingredient is a Blended-table food that exists, with its
+amount in the state the food's name describes (checked by `build_recipes.py` and its tests). Per-serving values are
+the page's own food values added up; porridge with banana (UK values, per serving) was worked out by hand and agrees
+with the page: 349.97 kcal, 13.42 g protein, 6.67 g fat, 56.01 g carbohydrate, 6.10 g fibre
+(`web/recipes.test.ts`). Every ingredient of every recipe has a value for energy, protein, fat, carbohydrate and fibre
+in the Blended table. Not checked: the recipes' methods against cooking practice beyond being simple, and the
+nutrient values of cooked dishes against analysed values.

@@ -2,6 +2,7 @@
 // message if they can't be loaded, then create the page's shared state (App) and its charts.
 import { unpack, type BlendData, type FoodIndex, type FoodsData, type RawFoods, type TableInfo } from "../foods.ts";
 import type { Standard } from "../profiles.ts";
+import type { Recipe } from "../recipes.ts";
 import type { PageKind } from "../state.ts";
 import { createApp, type App } from "./app.ts";
 import { createCharts, type Charts } from "./charts.ts";
@@ -38,6 +39,16 @@ export async function loadBlend(root: HTMLElement): Promise<BlendData> {
   const r = await fetch(`${dataUrl(root)}foods/foods-blend-values.json`);
   if (!r.ok) throw new Error("foods-blend-values.json");
   return r.json();
+}
+
+/** The recipes (data/recipes/recipes.json). They are optional: if they can't be loaded the page just shows no recipe ideas. */
+export async function loadRecipes(root: HTMLElement): Promise<Recipe[]> {
+  try {
+    const r = await fetch(`${dataUrl(root)}recipes/recipes.json`);
+    return r.ok ? ((await r.json()).recipes ?? []) : [];
+  } catch {
+    return [];
+  }
 }
 
 /** Load the data and create the page's state and charts; null (with a message on the page) if loading failed. */

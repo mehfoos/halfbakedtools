@@ -3,6 +3,7 @@
 // each section (see main.ts).
 import { splitAssessable, type ResolvedTarget } from "../solver.ts";
 import type { Standard } from "../profiles.ts";
+import type { Recipe } from "../recipes.ts";
 import { applySource, dietOk, foodRange, isOn, type Base, type BlendData, type FoodsData, type PlannerFood, type TableInfo, defaultTable } from "../foods.ts";
 import { ORDER, analyse, dayBounds, gapsOf, totals, useRangeEnergy, type Report } from "../analysis.ts";
 import { personFrom, targetsFor, type Person } from "../person.ts";
@@ -32,6 +33,7 @@ export type App = {
   data: FoodsData;                  // the foods of the table in use
   tables: TableInfo[];              // every food table on offer
   blend: BlendData | null;          // the Blended table's values per standard, once loaded
+  recipes: Recipe[];                // the recipes (data/recipes/recipes.json); empty if they could not be loaded
   standards: Standard[];
   s: Settings;                      // the settings; the single source of truth for what the page shows
   toggled: Set<string>;             // food ids switched away from the preset (kept as a set for speed)
@@ -66,7 +68,7 @@ export function createApp(root: HTMLElement, data: FoodsData, standards: Standar
   const s = location.search.length > 1 ? decode(location.search) : remembered ?? fresh();
 
   const app: App = {
-    root, kind, data, tables, standards, s, blend: null,
+    root, kind, data, tables, standards, s, blend: null, recipes: [],
     toggled: new Set(s.toggled),
     foodById: new Map(data.foods.map((f) => [f.id, f])),
     nutrientMeta: new Map(data.nutrients.map((n) => [n.key, { label: n.label, unit: n.unit }])),

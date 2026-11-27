@@ -371,6 +371,37 @@ const basisLists = (s: typeof uk) => {
   </details>
 
   <details>
+    <summary>Recipe ideas <span class="summary-note">which recipes are shown, and how their values are worked out</span></summary>
+    <div class="details-body">
+      <p>
+        Under each suggested option, and under a day you build yourself, a recipe is offered when the foods in the option
+        (or your day) make up at least half of the recipe's ingredients by weight; up to three are shown, the largest
+        share first, then the fewest foods still to add. Only the foods are compared, not the amounts. A recipe is left
+        out if any of its ingredients is outside your diet setting or is a food to avoid for your age or pregnancy status.
+        Recipe ideas use the Blended table's foods, so they appear only when the Blended table is in use.
+      </p>
+      <p>
+        A recipe's values per serving are its ingredients' values (per 100 g, under your chosen standard) × the grams
+        listed ÷ 100, added up and divided by the number of servings. A nutrient is not available if any ingredient has
+        no value for it, never counted as zero. Worked example, UK values: porridge with banana is 40 g rolled oats
+        (361.3 kcal per 100 g), 200 g semi-skimmed milk (48.96) and 118 g banana (91.13): 0.4 × 361.3 + 2 × 48.96 + 1.18 × 91.13
+        = 350 kcal for one serving.
+      </p>
+      <p>
+        Amounts are as listed in the recipe, and each is in the state the food's table entry describes: cooked foods
+        (boiled spinach, hard-boiled eggs) as cooked, rolled oats and nuts as dry or raw, and so on; the build refuses a
+        recipe whose stated state contradicts the food's name. Cooking changes some nutrients (vitamin C, for example);
+        that isn't allowed for. Allergens aren't separately flagged: the ingredients are listed, and bread and other
+        made-up foods may contain more than their names say.
+      </p>
+      <p>
+        The first ten recipes are breakfasts written for this site: simple combinations of foods, not copied recipes, so
+        there is no outside source to cite. They are in <code>tools/nutrient-planner/pipeline/recipes/source/</code>.
+      </p>
+    </div>
+  </details>
+
+  <details>
     <summary>Missing data, assumptions and caveats <span class="summary-note">NA, "at least", "unclear"</span></summary>
     <div class="details-body">
       <ul class="prose">
@@ -446,6 +477,7 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+    <li><strong>27 Nov 2026:</strong> recipe ideas added (a first ten breakfasts): under a suggested option or a day you build, recipes made from its foods are listed with their values per serving, worked out from the same food values. See "Recipe ideas" above.</li>
     <li><strong>22 Nov 2026:</strong> the tool opens on the Planner; Food Finder is now at the tool's <code>finder/</code> address, and the old <code>planner/</code> address no longer works. BLS "ultra-heated" is read as UHT when foods are matched, so BLS UHT whole milk joins whole milk, and BLS and AFCD skimmed milk join one group (Common list 4,896 foods; Blended unchanged at 439).</li>
     <li><strong>20 Nov 2026:</strong> the two open questions from the spot check resolved. KFCDb vitamin D zeros in meat, fish and dairy foods are now missing (699 values); butter, milk powders and whole milk now take vitamin D from other tables, and three groups (butter; skimmed and whole milk powder) were added to the Blended table (439 foods, was 438). Blended energy is now worked out from the blended protein, fat, carbohydrate and fibre where that stays close to a table's published energy (UK 390, EU 403, US 175 of 439 foods; the US standard keeps USDA's Atwater energy otherwise); 33 foods keep the published value with a caveat. Common list 4,891 foods (was 4,884).</li>
     <li><strong>20 Nov 2026:</strong> the Blended table spot-checked: every blended value lies within its source records' values, and about 120 familiar foods were checked against their sources, with no errors. Two open questions: Korea's KFCDb gives 0 µg vitamin D for some animal foods that contain it (for example butter), and its documentation, which would say whether 0 means "not detected", isn't available; and because each nutrient is blended within its own definition, a food's energy and its protein, fat and carbohydrate can come from different tables and don't always add up (18 foods differ by more than 15%).</li>

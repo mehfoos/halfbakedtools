@@ -9,7 +9,7 @@
 //   state.ts                               settings: defaults, link, file, remembered
 //   ui/                                    the page itself, one file per section (ui/boot.ts: shared start-up)
 import type { Settings } from "./state.ts";
-import { boot, loadBlend, loadTable } from "./ui/boot.ts";
+import { boot, loadBlend, loadRecipes, loadTable } from "./ui/boot.ts";
 import { setupYou } from "./ui/you.ts";
 import { setupFoodList } from "./ui/food-list.ts";
 import { setupSuggest } from "./ui/suggest.ts";
@@ -21,6 +21,7 @@ export async function start(root: HTMLElement) {
   const booted = await boot(root);
   if (!booted) return;
   const { app, charts } = booted;
+  loadRecipes(root).then((r) => { app.recipes = r; });   // optional; shown under suggested options once loaded
 
   // Section 3 has two modes: "Suggest foods for me" and "Build my own".
   function setMode(mode: Settings["mode"]) {

@@ -127,7 +127,7 @@
     {
      "food": "blend:banana",
      "name": "Bananas",
-     "grams": 100,
+     "grams": 118,
      "state": "raw"
     },
     {
@@ -221,7 +221,7 @@
     {
      "food": "blend:banana",
      "name": "Bananas",
-     "grams": 100,
+     "grams": 118,
      "state": "raw"
     }
    ],
@@ -256,7 +256,7 @@
     {
      "food": "blend:banana",
      "name": "Bananas",
-     "grams": 100,
+     "grams": 118,
      "state": "raw"
     }
    ],
