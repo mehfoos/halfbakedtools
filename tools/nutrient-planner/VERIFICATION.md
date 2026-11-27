@@ -178,3 +178,11 @@ with the page: 349.97 kcal, 13.42 g protein, 6.67 g fat, 56.01 g carbohydrate, 6
 (`web/recipes.test.ts`). Every ingredient of every recipe has a value for energy, protein, fat, carbohydrate and fibre
 in the Blended table. Not checked: the recipes' methods against cooking practice beyond being simple, and the
 nutrient values of cooked dishes against analysed values.
+
+"Recipes only" search (27 Nov 2026): a recipe offered as a food has one serving as its step, and its values per 100 g
+equal the serving's hand-worked values (porridge with banana, 358 g: 349.9734 kcal, 13.41878 g protein) over its weight
+(`web/recipes.test.ts`). A nutrient an ingredient lacks is left out of the recipe food, not zero. The model rows
+(at least one recipe serving, at most one recipe a meal) are checked on the model text, and a real HiGHS solve shows a
+plan includes a recipe only when asked (`web/solver.test.ts`). Expanding a recipe back to ingredients adds up a food
+that appears twice (tested). Run in a browser on the built site: with the box ticked every option included a recipe and
+there were no page errors. Not checked: how the search behaves with lunches and dinners, which are not written yet.

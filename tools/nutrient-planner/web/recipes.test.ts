@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { ideasFor, perServing, type Recipe } from "./recipes.ts";
+import { expandIds, ideasFor, perServing, recipeFood, RECIPE_PREFIX, type Recipe } from "./recipes.ts";
+import type { PlannerFood } from "./foods.ts";
 
 const file = (p: string) => JSON.parse(readFileSync(new URL(`../data/${p}`, import.meta.url), "utf8"));
 const recipes: Recipe[] = file("recipes/recipes.json").recipes;
@@ -75,4 +76,45 @@ test("ideas: a recipe with any ingredient the person can't have is left out", ()
   assert.ok(veganIdeas.length > 0);
   assert.ok(veganIdeas.every((i) => i.recipe.diet === "vegan"));
   assert.ok(veganIdeas.some((i) => i.recipe.id === "oats-peanut-butter-banana-vegan"));
+});
+
+// A recipe as one food for the optimiser.
+const asFood = (id: string): PlannerFood | undefined => {
+  const p = per100g(id);
+  return p && ({ id, name: id, group: "x", diet: "vegan", unit: "g", unitGrams: 1, step: 10, maxGrams: 500, per100g: p, capGroup: null } as unknown as PlannerFood);
+};
+
+test("a recipe as a food: a serving is one step, values per 100 g are the serving's values over its weight", () => {
+  const r = recipe("porridge-banana");
+  const f = recipeFood(r, asFood)!;
+  assert.equal(f.id, RECIPE_PREFIX + r.id);
+  assert.equal(f.recipeId, r.id);
+  assert.equal(f.meal, "breakfast");
+  assert.equal(f.step, 1);
+  assert.equal(f.maxGrams, f.unitGrams);        // at most one serving
+  assert.equal(f.unitGrams, 358);               // 40 + 200 + 118 g, one serving
+  // Hand figures from the test above: 349.9734 kcal and 13.41878 g protein in the 358 g serving.
+  assert.ok(Math.abs(f.per100g.energy - (349.9734 / 358) * 100) < 1e-9);
+  assert.ok(Math.abs(f.per100g.protein - (13.41878 / 358) * 100) < 1e-9);
+});
+
+test("a recipe food leaves out a nutrient an ingredient lacks (never zero), and is dropped if an ingredient is missing or capped", () => {
+  const r = recipe("porridge-banana");
+  const lacking = (id: string) => { const f = asFood(id); if (f && id === r.ingredients[0].food) delete f.per100g.fibre; return f; };
+  const f = recipeFood(r, lacking)!;
+  assert.ok(!("fibre" in f.per100g));
+  assert.ok("energy" in f.per100g);
+  assert.equal(recipeFood(r, (id) => (id === r.ingredients[0].food ? undefined : asFood(id))), null);
+  assert.equal(recipeFood(r, (id) => { const x = asFood(id); if (x) x.capGroup = "oily-fish"; return x; }), null);
+});
+
+test("expanding recipes into ingredients gives the amounts eaten and adds up a food that appears twice", () => {
+  const r = recipe("porridge-banana");
+  const f = recipeFood(r, asFood)!;
+  const out = expandIds([{ id: f.id, grams: f.unitGrams }, { id: r.ingredients[2].food, grams: 50 }, { id: "plain", grams: 7 }], (id) => recipes.find((x) => x.id === id));
+  const g = Object.fromEntries(out.map((o) => [o.id, o.grams]));
+  assert.equal(g.plain, 7);
+  assert.ok(Math.abs(g[r.ingredients[0].food] - r.ingredients[0].grams / r.servings) < 1e-9);
+  assert.ok(Math.abs(g[r.ingredients[2].food] - (r.ingredients[2].grams / r.servings + 50)) < 1e-9);   // banana, once from the recipe and once loose
+  assert.equal(expandIds([{ id: "plain", grams: 7 }], () => undefined)[0].grams, 7);
 });

@@ -24,6 +24,7 @@ export type Settings = {
   builder: BuilderItem[];
   compare: boolean;               // show the other standards' targets on the charts
   vitaminD: boolean;              // suggestions also try to reach the vitamin D target from food
+  recipesOnly: boolean;           // every suggested option includes a recipe (Blended table)
   source: Source;                 // the food table picked (tables.json id); "" = the default for the standard
 };
 
@@ -34,7 +35,7 @@ export const MAX_OPTIONS = 50;
 export const DEFAULTS: Settings = {
   sex: "female", age: 35, weight: null, diet: "none", standard: "uk", life: "none",
   n: 6, options: 3, energyLow: null, energyHigh: null, base: "common", toggled: [], overrides: {},
-  mode: "suggest", builder: [], compare: true, vitaminD: false, source: "",
+  mode: "suggest", builder: [], compare: true, vitaminD: false, recipesOnly: false, source: "",
 };
 
 export const fresh = (): Settings => ({ ...DEFAULTS, toggled: [], overrides: {}, builder: [] });
@@ -71,6 +72,7 @@ export function encode(s: Settings): string {
   if (s.mode === "build") p.set("mode", "build");
   if (!s.compare) p.set("cmp", "0");
   if (s.vitaminD) p.set("vd", "1");
+  if (s.recipesOnly) p.set("rcp", "1");
   if (s.source) p.set("src", s.source);
   if (s.builder.length) p.set("b", s.builder.map((b) => `${b.id}~${Math.round(b.grams * 10) / 10}`).join("_"));
   return p.toString();
@@ -112,6 +114,7 @@ export function decode(query: string): Settings {
   if (p.get("mode") === "build") s.mode = "build";
   if (p.get("cmp") === "0") s.compare = false;
   if (p.get("vd") === "1") s.vitaminD = true;
+  if (p.get("rcp") === "1") s.recipesOnly = true;
   if (SOURCE_RE.test(p.get("src") ?? "")) s.source = p.get("src")!;   // an unknown table falls back to the default on the page
   if (p.get("b")) {
     for (const part of p.get("b")!.split("_")) {

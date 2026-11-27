@@ -30,7 +30,7 @@ function ideaHtml(app: App, idea: Idea, where: Where) {
 }
 
 /** The recipe ideas for one option's foods, or "" when there is nothing to show. */
-export function recipeIdeasHtml(app: App, items: Item[], where: Where = "option"): string {
+export function recipeIdeasHtml(app: App, items: Item[], where: Where = "option", exclude: Set<string> = new Set()): string {
   if (!app.recipes.length) return "";
   if (app.data.table !== "blend") return `<p class="small muted sans">Recipe ideas are shown when the Blended table is in use.</p>`;
   const who = { age: app.s.age, life: app.person().life };
@@ -38,7 +38,7 @@ export function recipeIdeasHtml(app: App, items: Item[], where: Where = "option"
     const f = app.foodById.get(id);
     return !!f && dietOk(f, app.s.diet) && !avoidReason(f, who);
   };
-  const ideas = ideasFor(app.recipes, new Set(items.map((i) => i.food.id)), allowed);
+  const ideas = ideasFor(app.recipes.filter((r) => !exclude.has(r.id)), new Set(items.map((i) => i.food.id)), allowed);
   if (!ideas.length) return "";
   return `<details class="recipe-ideas"><summary>Recipe ideas using these foods (${ideas.length})</summary>
       <p class="small muted sans">Each recipe uses foods from ${where === "option" ? "this option" : "your day"}; its amounts are the recipe's own, not ${where === "option" ? "the option's" : "yours"}. They are ideas for one meal, not a plan${where === "option" ? ": the option's amounts are the day's totals" : ""}.</p>
@@ -48,3 +48,21 @@ export function recipeIdeasHtml(app: App, items: Item[], where: Where = "option"
 
 /** The recipe with this id, for the "Use in builder" button. */
 export const recipeById = (app: App, id: string): Recipe | undefined => app.recipes.find((r) => r.id === id);
+
+/** The recipes an option includes (its recipe items, before they are expanded): ingredients, values per serving and steps. */
+export function includedRecipesHtml(app: App, items: Item[]): string {
+  const chosen = items.filter((i) => i.food.recipeId);
+  if (!chosen.length) return "";
+  const cards = chosen.map((it) => {
+    const r = recipeById(app, it.food.recipeId!)!;
+    const v = perServing(r, (id) => app.foodById.get(id)?.per100g);
+    const list = r.ingredients.map((i) => { const f = app.foodById.get(i.food); return `${esc(i.name)} (${esc(f ? describeAmount(f, i.grams / r.servings) : `${Math.round(i.grams / r.servings)} g`)})`; });
+    return `<li class="recipe">
+      <p><b>${esc(r.title)}</b> <span class="tag">${esc(r.meal)}</span> <span class="tag">${esc(r.diet)}</span></p>
+      <p class="small sans">One serving: ${list.join(", ")}.</p>
+      <p class="small sans muted">Per serving: ${KCAL(v.energy)} · ${GRAMS(v.protein)} protein · ${GRAMS(v.fat)} fat · ${GRAMS(v.carbohydrate)} carbohydrate · ${GRAMS(v.fibre)} fibre</p>
+      <p class="small sans">${r.steps.map(esc).join(" ")}</p>
+      <p class="small sans muted">${esc(r.source.note)}</p></li>`;
+  }).join("");
+  return `<details class="recipe-ideas" open><summary>Recipes in this option (${chosen.length})</summary><ul class="recipes">${cards}</ul></details>`;
+}

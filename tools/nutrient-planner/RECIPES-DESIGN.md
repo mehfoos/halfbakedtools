@@ -40,8 +40,12 @@ One file per recipe in `tools/nutrient-planner/recipes/` (JSON, diffable):
 - **Version 1 (no solver change):** after a plan, score each recipe by how much of its weight the plan's foods make
   up, and show the top three as "ideas using these foods", each with its nutrients per serving and how it compares
   with the plan. Diet and "foods to avoid" settings filter recipes out.
-- **Version 2 (later, if version 1 is used):** offer a recipe to the solver as one more food, with per-serving values
-  and a serving step. The solver already takes any food with values, so this needs little solver change.
+- **Version 2 (built 27 Nov, on the owner's request for a "recipes only" tick box):** a recipe is offered to the
+  solver as one more food (`recipeFood`): one step is one serving and its values per 100 g are the serving's values over
+  its weight, a nutrient any ingredient lacks being left out. With the box ticked, the model needs at least one recipe
+  serving (`requireRecipe`) and allows at most one recipe a meal a day. Results are expanded back into ingredients
+  (`expandIds`), so totals, ranges and notes are worked out food by food. Recipes with a capped ingredient (oily fish),
+  or any ingredient that is off, outside the diet or to be avoided, are not offered; not offered for children's portions.
 
 ## Checks
 Tests that every ingredient id exists in its table, that weights and servings are positive, that tags match the

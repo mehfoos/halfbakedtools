@@ -7,7 +7,9 @@ import type { App } from "./app.ts";
 import { cite } from "./app.ts";
 import type { Charts } from "./charts.ts";
 import { dataCaveat, foodNotes } from "./notices.ts";
-import { recipeById, recipeIdeasHtml } from "./recipes.ts";
+import { expandIds } from "../recipes.ts";
+import { dietOk, avoidReason, portionFactor } from "../foods.ts";
+import { includedRecipesHtml, recipeById, recipeIdeasHtml } from "./recipes.ts";
 import { reportHtml } from "./report.ts";
 import { $, clampInt, esc, int } from "./dom.ts";
 
@@ -21,6 +23,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   const nIn = $<HTMLInputElement>(root, "#n");
   const optIn = $<HTMLInputElement>(root, "#options");
   const vitdBox = $<HTMLInputElement>(root, "#vitd");
+  const recipesBox = $<HTMLInputElement>(root, "#recipesOnly");
   let plans: Plan[] = [];
   let worker: Worker | null = null;
 
@@ -37,15 +40,18 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
 
   function optionHtml(plan: Plan, k: number) {
     const items = app.items(plan.items);
+    const ex = app.expand(items);   // recipes replaced by their ingredients, so values, ranges and notes are worked out food by food
+    const chosen = new Set(items.filter((i) => i.food.recipeId).map((i) => i.food.recipeId!));
     return `<article class="result">
           <h3><span>Option ${k}</span><span class="result-actions"><button type="button" class="small" data-edit="${k - 1}">Adjust in builder</button></span></h3>
           <p class="small muted sans day-note">Amounts are totals for the whole day, to spread across meals and snacks as you like.</p>
-          <ul class="ingredients">${items.map((i) => `<li><b>${esc(i.food.name)}</b> · ${esc(describeAmount(i.food, i.grams))} · <span class="kcal">${int(Math.round(((i.food.per100g.energy ?? 0) * i.grams) / 100))} kcal</span></li>`).join("")}</ul>
-          ${recipeIdeasHtml(app, items)}
+          <ul class="ingredients">${items.map((i) => `<li><b>${esc(i.food.name)}</b>${i.food.recipeId ? ' <span class="tag">recipe</span>' : ""} · ${esc(describeAmount(i.food, i.grams))} · <span class="kcal">${int(Math.round(((i.food.per100g.energy ?? 0) * i.grams) / 100))} kcal</span></li>`).join("")}</ul>
+          ${includedRecipesHtml(app, items)}
+          ${recipeIdeasHtml(app, ex, "option", chosen)}
           ${plan.relaxed ? `<p class="notice info small">This option repeats more of the earlier options' foods than usual, because with the foods switched on a more varied combination would meet the targets less well. Switching more foods on gives more variety.</p>` : ""}
           ${plan.timedOut ? `<p class="notice info small">The search for this option was stopped at its 5-second limit, so this is the best combination found in that time; a better one may exist. Switching fewer foods on makes the search faster.</p>` : ""}
-          ${reportHtml(app, charts, app.report(items), items)}
-          ${foodNotes(app, items)}
+          ${reportHtml(app, charts, app.report(ex), ex)}
+          ${foodNotes(app, ex)}
         </article>`;
   }
 
@@ -63,7 +69,19 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     worker?.terminate();
     const s = app.s;
     const person = app.person();
-    const selected = app.selectedFoods();
+    let selected = app.selectedFoods();
+    const recipeOf = (id: string) => app.recipes.find((r) => r.id === id);
+    if (s.recipesOnly) {
+      // Recipes join the foods the optimiser may use, and every option must include at least one serving of one.
+      if (app.data.table !== "blend") { results.innerHTML = bad(`Recipes are used with the Blended table. Choose it under "Food data", or untick "Only combinations that include a recipe".`); return; }
+      if (portionFactor(s.age, person.midKcal) < 1) { results.innerHTML = bad(`The recipes are written for adult portions, so "Only combinations that include a recipe" isn't offered for children yet. Untick it to get suggestions.`); return; }
+      app.refreshRecipeFoods();
+      const on = new Set(selected.map((f) => f.id));
+      const who = { age: s.age, life: person.life };
+      const usable = [...app.recipeFoods.values()].filter((f) => recipeOf(f.recipeId!)!.ingredients.every((i) => on.has(i.food) && !avoidReason(app.foodById.get(i.food)!, who)) && dietOk(f, s.diet));
+      if (!usable.length) { results.innerHTML = bad(`No recipe uses only foods that are switched on and fit your diet and age, so there is nothing to suggest. Switch more foods on, or untick "Only combinations that include a recipe".`); return; }
+      selected = [...selected, ...usable];
+    }
     if (!selected.length) { results.innerHTML = bad(`No foods are switched on. Open "Choose foods" above to pick some.`); return; }
     if (person.band.low > person.band.high) { results.innerHTML = bad(`The lower calorie value is higher than the upper one.`); return; }
 
@@ -87,6 +105,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     };
 
     const { input, avoided } = planInput(selected, app.targets(true), s, person);
+    if (s.recipesOnly) input.requireRecipe = true;
     if (avoided.length) show(aside(`Left out of these suggestions: ${avoided.map((r) => `${esc(r.text)} ${cite(r.ref)}`).join(" ")}`));
     worker.postMessage({ input, keys: ORDER });
   }
@@ -105,12 +124,18 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     show(aside(`Search stopped after ${plans.length} option${plans.length === 1 ? "" : "s"}.`));
   });
   nIn.addEventListener("change", () => { app.s.n = clampInt(nIn.value, 1, 15, DEFAULTS.n); nIn.value = String(app.s.n); app.save(); markStale(); });
+  recipesBox.addEventListener("change", () => { app.s.recipesOnly = recipesBox.checked; app.save(); markStale(); });
   vitdBox.addEventListener("change", () => { app.s.vitaminD = vitdBox.checked; app.save(); markStale(); });
   optIn.addEventListener("change", () => { app.s.options = clampInt(optIn.value, 1, MAX_OPTIONS, DEFAULTS.options); optIn.value = String(app.s.options); app.save(); });
   results.addEventListener("click", (e) => {
     const target = e.target as HTMLElement;
     const btn = target.closest("button[data-edit]") as HTMLButtonElement | null;
-    if (btn) onAdjust(plans[Number(btn.dataset.edit)]);
+    if (btn) {
+      const plan = plans[Number(btn.dataset.edit)];
+      // A recipe in the option becomes its ingredients in the builder (the builder holds foods, not recipes).
+      const items = expandIds(plan.items, (id) => app.recipes.find((r) => r.id === id)).map(({ id, grams }) => ({ id, name: app.foodById.get(id)?.name ?? id, grams, amountLabel: "" }));
+      onAdjust({ items });
+    }
     // A recipe's ingredients, for one serving, become the foods in "Build my own".
     const recipeBtn = target.closest("button[data-recipe]") as HTMLButtonElement | null;
     const recipe = recipeBtn && recipeById(app, recipeBtn.dataset.recipe ?? "");
@@ -124,6 +149,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       nIn.value = String(app.s.n);
       optIn.value = String(app.s.options);
       vitdBox.checked = app.s.vitaminD;
+      recipesBox.checked = app.s.recipesOnly;
       results.innerHTML = "";
     },
   };
