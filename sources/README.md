@@ -26,18 +26,16 @@ updates `accessed`.
 **Never commit reference files to the repository**: no PDFs, spreadsheets, datasets, zips or saved web pages, on
 any branch. Anything committed stays in the repository's history for good. The tests fail if one appears.
 
-**Web pages** are saved as one file that opens as the full page, with its text, pictures and layout: MHTML (`.mht`,
-from Chrome's or Edge's *Save page as… > Webpage, Single File*, or headless Chrome's page snapshot) or a
-self-contained HTML file (for example from the SingleFile browser extension). `node scripts/snapshot_pages.mjs LIST.tsv
-OUT_DIR` saves a list of pages as MHTML with headless Chrome, outside the repository, and writes each file's SHA-256
-to a `manifest.json`; pages that refuse (403, 429, a "just a moment" check) are reported, not retried.
+**Web pages** are saved as one self-contained HTML file that opens as the full page, with its text, pictures and
+layout (copies saved before 28 Nov 2026 are MHTML, `.mht`).
 
 ### Saving owner's copies (from 28 Nov 2026)
 
 Editors save owner's copies from their chat, through the owner's Chrome, with the owner's MacBook awake and Chrome
 (university profile, with the Claude in Chrome extension) and Google Drive for desktop running. Chrome saves
 downloads into the private folder's `_inbox`, which Drive for desktop uploads within seconds. Pages that block
-automated downloads but open in the owner's Chrome count as reachable (owner, 28 Nov 2026).
+automated downloads but open in the owner's Chrome count as reachable (owner, 28 Nov 2026). Chrome blocks a site's second
+download until the owner allows that site (`[*.]example.org`) under Site settings > Automatic downloads.
 
 1. **List each copy** in the tool's `references.json`: `"ownerCopy": [{"file": "<prefix>_<name>.html", "pending":
    true}]`. Optional: `"fetch"` when the file isn't at `url` (for example a direct PDF link); `"folder": "shared"`
@@ -47,7 +45,8 @@ automated downloads but open in the owner's Chrome count as reachable (owner, 28
    running `scripts/browser_save_file.js`. Both save under the exact `file` name and return its SHA-256.
    **For a web page, also keep screenshots** (from 28 Nov 2026, new copies only), so a person can check the HTML
    copy for missing fonts or unexpected changes: scroll the live page one window-height at a time, screenshot each
-   position (with the mouse moved off the page), join them with `python3 -I scripts/screens_to_pdf.py
+   position at full size (with the mouse moved off the page; a header or banner that stays on screen is cropped from each shot,
+   with SCROLL_Y adjusted, so it doesn't hide text where shots join), join them with `python3 -I scripts/screens_to_pdf.py
    <name>.screens.pdf SHOT:SCROLL_Y ...`, and upload that file with the Drive connector's `create_file` (it stays
    under about 3 MB) next to the HTML copy. It isn't listed in `references.json`.
 3. **File it**: when it appears in `_inbox`, copy it with the Google Drive connector (`copy_file`, title = the file
