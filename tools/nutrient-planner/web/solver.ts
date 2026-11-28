@@ -127,6 +127,8 @@ export type PlanInput = {
   energyHigh: number;
   maxIngredients: number;
   options: number;            // how many distinct plans to return
+  previous?: string[][];      // food ids of plans already shown or kept: each new plan must differ from them (see DIVERSITY)
+  previousBest?: number;      // the best score among those plans, so a new plan is judged against it
   groupCaps?: Record<string, number>;   // grams a day, in total, for all foods of a capGroup
   quickFoods?: Food[];                  // a shorter list to fall back on if the full search runs out of time
   requireRecipe?: boolean;              // the plan must include at least one serving of a recipe (a food with a recipeId)
@@ -296,6 +298,8 @@ export async function plan(input: PlanInput, solve: Solver, allKeys: string[], o
   const plans: Plan[] = [];
   const forbidden: string[][] = [];
   const uses: Record<string, number> = {};
+  for (const ids of input.previous ?? []) { forbidden.push(ids); ids.forEach((id) => (uses[id] = (uses[id] ?? 0) + 1)); }
+  const earlier = forbidden.length;   // plans already shown; none of them is returned again
   const quick = input.quickFoods && input.quickFoods.length < input.foods.length ? { ...input, foods: input.quickFoods } : null;
   // One search under a variety rule, with the common-foods fallback described above.
   const search = async (variety: Variety) => {
@@ -309,9 +313,9 @@ export async function plan(input: PlanInput, solve: Solver, allKeys: string[], o
   for (let k = 0; k < input.options; k++) {
     let best: Awaited<ReturnType<typeof search>> = null;
     let relaxed = false;
-    if (k === 0) best = await search({ rule: "loose" });   // the first option has nothing to differ from
+    if (k === 0 && !earlier) best = await search({ rule: "loose" });   // the first option has nothing to differ from
     else {
-      const limit = DIVERSITY.maxUses(input.options);
+      const limit = DIVERSITY.maxUses(input.options + earlier);
       const banned = Object.keys(uses).filter((id) => uses[id] >= limit);
       const steps: { variety: Variety; relaxed: boolean }[] = [
         ...(banned.length ? [{ variety: { rule: "varied", banned } as Variety, relaxed: false }] : []),
@@ -320,7 +324,7 @@ export async function plan(input: PlanInput, solve: Solver, allKeys: string[], o
       ];
       // Stop at the first step that is about as good as the first option; otherwise keep the best,
       // preferring the more varied step unless a looser one is better by more than the slack.
-      const good = plans[0].score + DIVERSITY.slack;
+      const good = (plans[0]?.score ?? input.previousBest ?? 0) + DIVERSITY.slack;
       let bestCost = Infinity;
       for (const step of steps) {
         const found = await search(step.variety);

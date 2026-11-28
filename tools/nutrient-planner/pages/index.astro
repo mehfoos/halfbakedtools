@@ -71,8 +71,7 @@ const tool = `${base}tools/nutrient-planner/`;
         <div id="suggestPane">
           <div class="run-row sans">
             <label>Up to <input type="number" id="n" min="1" max="15" step="1" inputmode="numeric" /> different foods</label>
-            <label>Show <input type="number" id="options" min="1" max="50" step="1" inputmode="numeric" /> options</label>
-            <button type="button" class="primary" id="run">Find combinations</button>
+            <button type="button" class="primary" id="run">Suggest a combination</button>
             <button type="button" id="stop" hidden>Stop</button>
             <span id="status" class="muted small" role="status" aria-live="polite"></span>
           </div>
@@ -80,6 +79,12 @@ const tool = `${base}tools/nutrient-planner/`;
             <span class="muted">(off by default: few foods have much, and the usual advice is sunlight and a supplement)</span></p>
           <p class="small sans"><label><input type="checkbox" id="recipesOnly" /> Only combinations that include a recipe</label>
             <span class="muted">(uses the Blended table; the day is a set of recipes, plus foods eaten as they are only where needed. Few recipes so far, so options are limited)</span></p>
+          <section id="keptBox" hidden aria-labelledby="h-kept">
+            <h3 id="h-kept">Kept to compare</h3>
+            <p class="small muted sans">Kept options stay here while you change settings or ask for more. They are not saved when you close the page.</p>
+            <div id="compare"></div>
+            <div id="kept"></div>
+          </section>
           <div id="results"></div>
         </div>
 

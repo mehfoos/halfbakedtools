@@ -76,6 +76,18 @@ test("returns distinct options", async () => {
   assert.ok(plans.length >= 2);
 });
 
+test("one more option differs from the options already shown, and none repeats", async () => {
+  const input = { foods: [A, B, C, D], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 2, options: 1 };
+  const shown: string[][] = [];
+  for (let i = 0; i < 2; i++) {
+    const next = await plan({ ...input, previous: shown, previousBest: shown.length ? 0 : undefined }, solve, keys);
+    assert.equal(next.length, 1);
+    const ids = next[0].items.map((x) => x.id).sort();
+    assert.ok(!shown.some((s) => s.join() === ids.join()));
+    shown.push(ids);
+  }
+});
+
 test("returns no plan when the calorie band is impossible", async () => {
   const plans = await plan({ foods: [B], targets, energyLow: 5000, energyHigh: 6000, maxIngredients: 1, options: 1 }, solve, keys);
   assert.equal(plans.length, 0);
