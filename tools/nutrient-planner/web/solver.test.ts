@@ -208,7 +208,7 @@ test("options repeat foods, and say so, when the list is too short to vary", asy
 
 // "Recipes only": a recipe is a food in servings (halves, up to three), and the plan must hold at least one serving.
 const dish = (id: string, per100g: Record<string, number>) =>
-  food(id, per100g, { recipeId: id, unit: "serving", unitGrams: 100, step: 0.5, maxGrams: 300 });
+  food(id, per100g, { recipeId: id, unit: "serving", unitGrams: 100, step: 0.5, maxGrams: 200, minSteps: 2 });
 
 test("requireRecipe: the plan includes a recipe even when the other foods would do better", async () => {
   const R = dish("R", { energy: 150, protein: 1, vitaminC: 0, salt: 3 });   // a poor food: salty, little protein
@@ -232,4 +232,19 @@ test("without requireRecipe the model has no recipe rows", () => {
   const R = dish("R", { energy: 150, protein: 5 });
   const lp = buildLp({ foods: [A, R], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 2, options: 1 });
   assert.ok(!lp.includes("needrecipe"));
+});
+
+test("a recipe is used as at least one serving or not at all, and at most two", async () => {
+  const R = dish("R", { energy: 150, protein: 1, vitaminC: 0, salt: 3 });
+  const lp = buildLp({ foods: [A, R], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 2, options: 1, requireRecipe: true });
+  assert.match(lp, /low1: n1 - 2 y1 >= 0/);
+  assert.match(lp, /link1: n1 - 4 y1 <= 0/);
+});
+
+test("a recipe's oily fish counts toward the oily-fish cap along with the fish itself", async () => {
+  const fish = food("fish", { energy: 200, protein: 22, vitaminC: 0 }, { capGroup: "oily-fish", step: 10, maxGrams: 300 });
+  const dishWithFish = dish("D", { energy: 150, protein: 10, vitaminC: 0 });
+  dishWithFish.capShares = { "oily-fish": 0.4 };   // 40 g of every 100 g is oily fish
+  const lp = buildLp({ foods: [fish, dishWithFish], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 2, options: 1, groupCaps: { "oily-fish": 140 } });
+  assert.match(lp, /group0: 10 n0 \+ 20 n1 <= 140/);   // a step of a dish is half a serving (50 g), 40% of it fish
 });

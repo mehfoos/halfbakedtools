@@ -47,26 +47,32 @@ export const eatableAsIs = (f: { cat: string; srcName: string; diet: string }) =
 /** Ids of recipes offered to the optimiser as foods. */
 export const RECIPE_PREFIX = "recipe:";
 
-/** Servings of one recipe: in halves, up to this many. */
-export const RECIPE_STEP = 0.5, RECIPE_MAX_SERVINGS = 3;
+/** Servings of one recipe in a day: in halves, from one to two (never half a serving, never three portions of one dish). */
+export const RECIPE_STEP = 0.5, RECIPE_MIN_SERVINGS = 1, RECIPE_MAX_SERVINGS = 2;
 
 /**
- * A recipe as one food for the optimiser: a serving is its unit (in halves, up to three), and its values per 100 g
+ * A recipe as one food for the optimiser: a serving is its unit (one or two servings, in halves), and its values per 100 g
  * are its ingredients' values added up for a serving, then divided by the serving's weight. A nutrient any
  * ingredient lacks is left out (not available, never zero). Null if an ingredient isn't in the table in use, or has a
- * daily cap of its own (such as oily fish), which a recipe would sidestep.
+ * daily cap of its own (such as oily fish): its weight in the capped group is carried in capShares, so it counts toward
+ * that cap like the food would.
  */
 export function recipeFood(recipe: Recipe, get: (id: string) => PlannerFood | undefined): PlannerFood | null {
   const ingredients = recipe.ingredients.map((i) => get(i.food));
-  if (ingredients.some((f) => !f || f.capGroup)) return null;
+  if (ingredients.some((f) => !f)) return null;
   const servingGrams = recipe.ingredients.reduce((s, i) => s + i.grams, 0) / recipe.servings;
+  const capShares: Record<string, number> = {};
+  recipe.ingredients.forEach((i, k) => {
+    const g = ingredients[k]!.capGroup;
+    if (g) capShares[g] = (capShares[g] ?? 0) + i.grams / recipe.servings / servingGrams;
+  });
   const keys = [...new Set(ingredients.flatMap((f) => Object.keys(f!.per100g)))];
   const per = perServing(recipe, (id) => get(id)?.per100g, keys);
   const per100g: Record<string, number> = {};
   for (const k of keys) if (per[k] !== null) per100g[k] = (per[k]! / servingGrams) * 100;
   return {
     id: RECIPE_PREFIX + recipe.id, name: recipe.title, group: "Recipes", diet: recipe.diet,
-    unit: "serving", unitGrams: servingGrams, step: RECIPE_STEP, maxGrams: servingGrams * RECIPE_MAX_SERVINGS, notes: null, capGroup: null,
+    unit: "serving", unitGrams: servingGrams, step: RECIPE_STEP, maxGrams: servingGrams * RECIPE_MAX_SERVINGS, capShares, minSteps: RECIPE_MIN_SERVINGS / RECIPE_STEP, notes: null, capGroup: null,
     per100g, cat: "dishes", label: "recipe", common: true, table: "blend", srcName: recipe.title, basic: true, q: null,
     recipeId: recipe.id,
   };

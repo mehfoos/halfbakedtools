@@ -29,6 +29,8 @@ export type Food = {
   id: string; name: string; group: string; diet: "vegan" | "vegetarian" | "meat";
   unit: string; unitGrams: number; step: number; maxGrams: number; notes?: string | null;
   capGroup?: string | null;           // foods in the same group share one daily cap (PlanInput.groupCaps)
+  capShares?: Record<string, number>; // a recipe: grams of each capped group in a gram of it (so its oily fish counts toward the cap)
+  minSteps?: number;                  // if used at all, at least this many steps (a recipe: at least one serving)
   penalty?: number;                   // small cost of including this food at all (same units as a relative shortfall)
   per100g: Record<string, number>;
   recipeId?: string;                  // set on a recipe offered as a food: one unit is one serving (see recipes.ts recipeFood)
@@ -205,10 +207,12 @@ export function buildLp(input: PlanInput, forbidden: string[][] = [], variety: V
   lines.push(` elo: ${e.join(" + ")} >= ${num(input.energyLow)}`);
   lines.push(` ehi: ${e.join(" + ")} <= ${num(input.energyHigh)}`);
   foods.forEach((f, i) => lines.push(` link${i}: n${i} - ${maxSteps(f)} y${i} <= 0`));
+  foods.forEach((f, i) => { if ((f.minSteps ?? 0) > 1) lines.push(` low${i}: n${i} - ${f.minSteps} y${i} >= 0`); });
   lines.push(` count: ${foods.map((_, i) => `y${i}`).join(" + ")} <= ${input.maxIngredients}`);
   Object.entries(input.groupCaps ?? {}).forEach(([group, grams], k) => {
-    const members = foods.map((f, i) => [f, i] as const).filter(([f]) => f.capGroup === group);
-    if (members.length) lines.push(` group${k}: ${members.map(([f, i]) => `${num(stepGrams(f))} n${i}`).join(" + ")} <= ${num(grams)}`);
+    // A food of the group counts in full; a recipe counts the group's share of its weight.
+    const members = foods.map((f, i) => [f, i, f.capGroup === group ? 1 : f.capShares?.[group] ?? 0] as const).filter(([, , share]) => share > 0);
+    if (members.length) lines.push(` group${k}: ${members.map(([f, i, share]) => `${num(stepGrams(f) * share)} n${i}`).join(" + ")} <= ${num(grams)}`);
   });
   // Recipes: one unit is one serving. A plan with "recipes only" needs at least one serving in all.
   const recipes = foods.map((f, i) => [f, i] as const).filter(([f]) => f.recipeId);

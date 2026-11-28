@@ -54,13 +54,14 @@ const asFood = (id: string): PlannerFood | undefined => {
   return p && ({ id, name: id, group: "x", diet: "vegan", unit: "g", unitGrams: 1, step: 10, maxGrams: 500, per100g: p, capGroup: null } as unknown as PlannerFood);
 };
 
-test("a recipe as a food: servings in halves up to three, values per 100 g are the serving's values over its weight", () => {
+test("a recipe as a food: one or two servings in halves, values per 100 g are the serving's values over its weight", () => {
   const r = recipe("porridge-banana");
   const f = recipeFood(r, asFood)!;
   assert.equal(f.id, RECIPE_PREFIX + r.id);
   assert.equal(f.recipeId, r.id);
   assert.equal(f.step, 0.5);                    // half a serving at a time
-  assert.equal(f.maxGrams, 3 * f.unitGrams);    // up to three servings
+  assert.equal(f.maxGrams, 2 * f.unitGrams);    // up to two servings
+  assert.equal(f.minSteps, 2);                  // and if used at all, at least one (two halves)
   assert.equal(f.unitGrams, 358);               // 40 + 200 + 118 g, one serving
   // Hand figures from the test above: 349.9734 kcal and 13.41878 g protein in the 358 g serving.
   assert.ok(Math.abs(f.per100g.energy - (349.9734 / 358) * 100) < 1e-9);
@@ -74,7 +75,16 @@ test("a recipe food leaves out a nutrient an ingredient lacks (never zero), and 
   assert.ok(!("fibre" in f.per100g));
   assert.ok("energy" in f.per100g);
   assert.equal(recipeFood(r, (id) => (id === r.ingredients[0].food ? undefined : asFood(id))), null);
-  assert.equal(recipeFood(r, (id) => { const x = asFood(id); if (x) x.capGroup = "oily-fish"; return x; }), null);
+});
+
+test("a recipe with oily fish counts toward the oily-fish cap by its share of the serving's weight", () => {
+  const r = recipe("porridge-banana");
+  const fish = r.ingredients[1].food;   // pretend this ingredient is oily fish
+  const f = recipeFood(r, (id) => { const x = asFood(id); if (x && id === fish) x.capGroup = "oily-fish"; return x; })!;
+  const share = r.ingredients[1].grams / r.servings / f.unitGrams;
+  assert.ok(Math.abs(f.capShares!["oily-fish"] - share) < 1e-12);
+  assert.equal(f.capGroup, null);
+  assert.deepEqual(recipeFood(r, asFood)!.capShares, {});
 });
 
 test("expanding recipes into ingredients gives the amounts eaten and adds up a food that appears twice", () => {
