@@ -1,0 +1,55 @@
+{
+  "id": "barley-vegetable-stew",
+  "title": "Barley and vegetable stew",
+  "servings": 2,
+  "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:barley",
+      "grams": 400,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:u170394",
+      "grams": 150,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:leeks",
+      "grams": 150,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:onion",
+      "grams": 100,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:celery",
+      "grams": 80,
+      "state": "raw"
+    },
+    {
+      "food": "blend:bls-g560900",
+      "grams": 200,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 15,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:cofid-13-844",
+      "grams": 5,
+      "state": "raw"
+    }
+  ],
+  "steps": [
+    "Warm the barley, carrots, leeks, onion and chopped celery with the tomatoes and oil for about 15 minutes, adding a splash of water if it gets dry.",
+    "Stir in the parsley and serve in two portions."
+  ]
+}

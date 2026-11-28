@@ -1,0 +1,50 @@
+{
+  "id": "lentil-dal-rice",
+  "title": "Lentil dal with spinach and rice",
+  "servings": 2,
+  "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:lentils",
+      "grams": 350,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:onion",
+      "grams": 120,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:bls-g560900",
+      "grams": 200,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:u168463",
+      "grams": 150,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:ciqual-11005",
+      "grams": 6,
+      "state": "dry"
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 15,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:ciqual-9104",
+      "grams": 300,
+      "state": "cooked"
+    }
+  ],
+  "steps": [
+    "Fry the curry powder in the oil for a minute, then add the lentils, onion and tomatoes and simmer for 10 minutes, adding a splash of water if it gets dry.",
+    "Stir in the spinach and serve over the cooked rice in two portions."
+  ]
+}

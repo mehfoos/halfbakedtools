@@ -1,0 +1,45 @@
+{
+  "id": "chicken-pasta-tomato-courgette",
+  "title": "Chicken pasta with tomato and courgette",
+  "servings": 1,
+  "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:chicken-thigh",
+      "grams": 100,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:u168928",
+      "grams": 220,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:bls-g560900",
+      "grams": 150,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:courgette",
+      "grams": 100,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:parmesan",
+      "grams": 15,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 8,
+      "state": "as sold"
+    }
+  ],
+  "steps": [
+    "Cook the chicken until there is no pink inside and the juices run clear, then slice it.",
+    "Warm the tomatoes and courgette in the oil, stir in the pasta and chicken, and sprinkle with grated parmesan."
+  ]
+}

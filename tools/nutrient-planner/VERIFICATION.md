@@ -189,3 +189,12 @@ browser on the built site: with the box ticked, one option was found, four recip
 errors. Not checked: how the search behaves with lunches and dinners, which are not written yet; the "eaten as it is"
 list by the owner (to review); the recipes' ingredient states against cooked entries (ingredients are not yet rewritten
 to cooked entries).
+
+Recipes, second ten (28 Nov 2026): lentil and vegetable stew, cod with peas and potatoes, chicken with rice and green
+beans, chicken pasta, white bean and spinach stew, lentil dal with rice, egg rice bowl, barley and vegetable stew,
+mozzarella and tomato salad, couscous with vegetables and feta. Each ingredient is a Blended-table food that exists, with
+cooked entries used wherever the table has one (checked by `build_recipes.py`); every recipe has a value for energy,
+protein, fat, carbohydrate and fibre; per serving they come to 390 to 710 kcal and 9 to 47 g protein, which is
+plausible for the dishes. Not checked: the values against analysed dishes, and the recipes' methods beyond being simple
+(chicken and fish steps say to cook until no pink remains / until opaque). No recipe uses oily fish yet: a recipe
+with an ingredient that has a daily cap of its own is not offered to the search (see the methods page).

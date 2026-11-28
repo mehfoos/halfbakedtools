@@ -1,0 +1,35 @@
+{
+  "id": "cod-peas-potatoes",
+  "title": "Cod with peas and potatoes",
+  "servings": 1,
+  "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:cod",
+      "grams": 150,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:u170438",
+      "grams": 250,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:peas",
+      "grams": 100,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 10,
+      "state": "as sold"
+    }
+  ],
+  "steps": [
+    "Cook the cod until it flakes easily and is opaque all the way through.",
+    "Serve with the boiled potatoes and peas, with the oil drizzled over."
+  ]
+}

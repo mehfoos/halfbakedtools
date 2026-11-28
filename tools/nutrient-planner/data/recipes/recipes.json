@@ -30,6 +30,202 @@
    ]
   },
   {
+   "id": "barley-vegetable-stew",
+   "title": "Barley and vegetable stew",
+   "servings": 2,
+   "diet": "vegan",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:barley",
+     "name": "Pearl barley (cooked)",
+     "grams": 400,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:u170394",
+     "name": "Carrots, cooked, boiled, drained, without salt",
+     "grams": 150,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:leeks",
+     "name": "Leeks (cooked)",
+     "grams": 150,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:onion",
+     "name": "Onions (cooked)",
+     "grams": 100,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:celery",
+     "name": "Celery",
+     "grams": 80,
+     "state": "raw"
+    },
+    {
+     "food": "blend:bls-g560900",
+     "name": "Tomato canned",
+     "grams": 200,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:olive-oil",
+     "name": "Olive oil",
+     "grams": 15,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:cofid-13-844",
+     "name": "Parsley, fresh",
+     "grams": 5,
+     "state": "raw"
+    }
+   ],
+   "steps": [
+    "Warm the barley, carrots, leeks, onion and chopped celery with the tomatoes and oil for about 15 minutes, adding a splash of water if it gets dry.",
+    "Stir in the parsley and serve in two portions."
+   ]
+  },
+  {
+   "id": "chicken-pasta-tomato-courgette",
+   "title": "Chicken pasta with tomato and courgette",
+   "servings": 1,
+   "diet": "meat",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:chicken-thigh",
+     "name": "Chicken thigh (roasted)",
+     "grams": 100,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:u168928",
+     "name": "Pasta, cooked, unenriched, without added salt",
+     "grams": 220,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:bls-g560900",
+     "name": "Tomato canned",
+     "grams": 150,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:courgette",
+     "name": "Courgette (cooked)",
+     "grams": 100,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:parmesan",
+     "name": "Parmesan",
+     "grams": 15,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:olive-oil",
+     "name": "Olive oil",
+     "grams": 8,
+     "state": "as sold"
+    }
+   ],
+   "steps": [
+    "Cook the chicken until there is no pink inside and the juices run clear, then slice it.",
+    "Warm the tomatoes and courgette in the oil, stir in the pasta and chicken, and sprinkle with grated parmesan."
+   ]
+  },
+  {
+   "id": "chicken-rice-green-beans",
+   "title": "Chicken with rice and green beans",
+   "servings": 1,
+   "diet": "meat",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:chicken-breast",
+     "name": "Chicken breast (roasted)",
+     "grams": 130,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:ciqual-9104",
+     "name": "Rice, white, cooked, no added salt",
+     "grams": 200,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:green-beans",
+     "name": "Green beans (frozen, cooked)",
+     "grams": 100,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:olive-oil",
+     "name": "Olive oil",
+     "grams": 10,
+     "state": "as sold"
+    }
+   ],
+   "steps": [
+    "Cook the chicken until there is no pink inside and the juices run clear, then slice it.",
+    "Serve on the cooked rice with the green beans and the oil."
+   ]
+  },
+  {
+   "id": "cod-peas-potatoes",
+   "title": "Cod with peas and potatoes",
+   "servings": 1,
+   "diet": "meat",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:cod",
+     "name": "Cod (cooked)",
+     "grams": 150,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:u170438",
+     "name": "Potatoes, boiled, cooked in skin, flesh, without salt",
+     "grams": 250,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:peas",
+     "name": "Garden peas (frozen, cooked)",
+     "grams": 100,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:olive-oil",
+     "name": "Olive oil",
+     "grams": 10,
+     "state": "as sold"
+    }
+   ],
+   "steps": [
+    "Cook the cod until it flakes easily and is opaque all the way through.",
+    "Serve with the boiled potatoes and peas, with the oil drizzled over."
+   ]
+  },
+  {
    "id": "cottage-cheese-tomato-toast",
    "title": "Cottage cheese and tomato on toast",
    "servings": 1,
@@ -61,6 +257,104 @@
    "steps": [
     "Toast the bread.",
     "Top with the cottage cheese and the roasted tomato."
+   ]
+  },
+  {
+   "id": "couscous-vegetables-feta",
+   "title": "Couscous with roasted vegetables and feta",
+   "servings": 1,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:cofid-11-902",
+     "name": "Couscous, plain, cooked",
+     "grams": 200,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:courgette",
+     "name": "Courgette (cooked)",
+     "grams": 100,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:red-pepper",
+     "name": "Red pepper (raw)",
+     "grams": 100,
+     "state": "raw"
+    },
+    {
+     "food": "blend:cofid-13-589",
+     "name": "Onions, baked",
+     "grams": 80,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:feta",
+     "name": "Feta",
+     "grams": 50,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:olive-oil",
+     "name": "Olive oil",
+     "grams": 12,
+     "state": "as sold"
+    }
+   ],
+   "steps": [
+    "Roast the sliced pepper with the oil until soft, and warm the courgette and onion.",
+    "Mix with the cooked couscous and crumble the feta over."
+   ]
+  },
+  {
+   "id": "egg-rice-peas-sweetcorn",
+   "title": "Egg rice bowl with peas and sweetcorn",
+   "servings": 1,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:ciqual-9104",
+     "name": "Rice, white, cooked, no added salt",
+     "grams": 200,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:egg",
+     "name": "Eggs (hard-boiled)",
+     "grams": 120,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:peas",
+     "name": "Garden peas (frozen, cooked)",
+     "grams": 80,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:sweetcorn",
+     "name": "Sweetcorn (frozen, cooked)",
+     "grams": 80,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:olive-oil",
+     "name": "Olive oil",
+     "grams": 8,
+     "state": "as sold"
+    }
+   ],
+   "steps": [
+    "Hard-boil the eggs, cool and quarter them.",
+    "Warm the rice, peas and sweetcorn in the oil and top with the egg."
    ]
   },
   {
@@ -102,6 +396,162 @@
     "Boil the eggs for about 10 minutes, then cool and peel them.",
     "Warm the cooked spinach and roasted tomato and toast the bread.",
     "Serve the eggs, halved, with the spinach and tomato on the toast."
+   ]
+  },
+  {
+   "id": "lentil-dal-rice",
+   "title": "Lentil dal with spinach and rice",
+   "servings": 2,
+   "diet": "vegan",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:lentils",
+     "name": "Lentils (cooked)",
+     "grams": 350,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:onion",
+     "name": "Onions (cooked)",
+     "grams": 120,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:bls-g560900",
+     "name": "Tomato canned",
+     "grams": 200,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:u168463",
+     "name": "Spinach, cooked, boiled, drained, without salt",
+     "grams": 150,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:ciqual-11005",
+     "name": "Curry, powder",
+     "grams": 6,
+     "state": "dry"
+    },
+    {
+     "food": "blend:olive-oil",
+     "name": "Olive oil",
+     "grams": 15,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:ciqual-9104",
+     "name": "Rice, white, cooked, no added salt",
+     "grams": 300,
+     "state": "cooked"
+    }
+   ],
+   "steps": [
+    "Fry the curry powder in the oil for a minute, then add the lentils, onion and tomatoes and simmer for 10 minutes, adding a splash of water if it gets dry.",
+    "Stir in the spinach and serve over the cooked rice in two portions."
+   ]
+  },
+  {
+   "id": "lentil-vegetable-stew",
+   "title": "Lentil and vegetable stew",
+   "servings": 2,
+   "diet": "vegan",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:lentils",
+     "name": "Lentils (cooked)",
+     "grams": 400,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:u170394",
+     "name": "Carrots, cooked, boiled, drained, without salt",
+     "grams": 200,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:onion",
+     "name": "Onions (cooked)",
+     "grams": 150,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:bls-g560900",
+     "name": "Tomato canned",
+     "grams": 300,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:olive-oil",
+     "name": "Olive oil",
+     "grams": 20,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:cofid-13-844",
+     "name": "Parsley, fresh",
+     "grams": 5,
+     "state": "raw"
+    }
+   ],
+   "steps": [
+    "Warm the cooked lentils, carrots and onion with the tinned tomatoes and the oil in a pan for about 10 minutes, adding a splash of water if it gets dry.",
+    "Stir in the chopped parsley and serve in two portions."
+   ]
+  },
+  {
+   "id": "mozzarella-tomato-rocket-salad",
+   "title": "Mozzarella, tomato and rocket salad with bread",
+   "servings": 1,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:mozzarella",
+     "name": "Mozzarella",
+     "grams": 100,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "name": "Tomatoes, standard, raw",
+     "grams": 200,
+     "state": "raw"
+    },
+    {
+     "food": "blend:cofid-13-522",
+     "name": "Rocket, raw",
+     "grams": 40,
+     "state": "raw"
+    },
+    {
+     "food": "blend:u174913",
+     "name": "Bread, Italian",
+     "grams": 80,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:olive-oil",
+     "name": "Olive oil",
+     "grams": 12,
+     "state": "as sold"
+    }
+   ],
+   "steps": [
+    "Slice the tomatoes and mozzarella and arrange them with the rocket.",
+    "Dress with the oil and serve with the bread."
    ]
   },
   {
@@ -324,6 +774,58 @@
    "steps": [
     "Spoon the skyr into a bowl.",
     "Top with chopped kiwi fruit and the seeds."
+   ]
+  },
+  {
+   "id": "white-bean-spinach-stew",
+   "title": "White bean, spinach and tomato stew",
+   "servings": 2,
+   "diet": "vegan",
+   "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+   },
+   "ingredients": [
+    {
+     "food": "blend:u173750",
+     "name": "Beans, small white, mature seeds, cooked, boiled, without salt",
+     "grams": 400,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:bls-g560900",
+     "name": "Tomato canned",
+     "grams": 300,
+     "state": "as sold"
+    },
+    {
+     "food": "blend:u168463",
+     "name": "Spinach, cooked, boiled, drained, without salt",
+     "grams": 200,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:onion",
+     "name": "Onions (cooked)",
+     "grams": 100,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:u170110",
+     "name": "Peppers, red, cooked, boiled, drained, without salt",
+     "grams": 150,
+     "state": "cooked"
+    },
+    {
+     "food": "blend:olive-oil",
+     "name": "Olive oil",
+     "grams": 20,
+     "state": "as sold"
+    }
+   ],
+   "steps": [
+    "Warm the beans, tomatoes, onion and pepper in the oil for about 10 minutes.",
+    "Stir in the spinach until hot and serve in two portions."
    ]
   },
   {

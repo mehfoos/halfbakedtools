@@ -1,0 +1,45 @@
+{
+  "id": "lentil-vegetable-stew",
+  "title": "Lentil and vegetable stew",
+  "servings": 2,
+  "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:lentils",
+      "grams": 400,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:u170394",
+      "grams": 200,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:onion",
+      "grams": 150,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:bls-g560900",
+      "grams": 300,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 20,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:cofid-13-844",
+      "grams": 5,
+      "state": "raw"
+    }
+  ],
+  "steps": [
+    "Warm the cooked lentils, carrots and onion with the tinned tomatoes and the oil in a pan for about 10 minutes, adding a splash of water if it gets dry.",
+    "Stir in the chopped parsley and serve in two portions."
+  ]
+}

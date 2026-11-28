@@ -1,0 +1,45 @@
+{
+  "id": "white-bean-spinach-stew",
+  "title": "White bean, spinach and tomato stew",
+  "servings": 2,
+  "source": {
+    "kind": "site",
+    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u173750",
+      "grams": 400,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:bls-g560900",
+      "grams": 300,
+      "state": "as sold"
+    },
+    {
+      "food": "blend:u168463",
+      "grams": 200,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:onion",
+      "grams": 100,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:u170110",
+      "grams": 150,
+      "state": "cooked"
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 20,
+      "state": "as sold"
+    }
+  ],
+  "steps": [
+    "Warm the beans, tomatoes, onion and pepper in the oil for about 10 minutes.",
+    "Stir in the spinach until hot and serve in two portions."
+  ]
+}
