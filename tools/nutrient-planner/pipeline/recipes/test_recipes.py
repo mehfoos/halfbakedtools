@@ -34,10 +34,9 @@ class Build(unittest.TestCase):
         on_disk = json.loads(br.OUT.read_text(encoding="utf-8"))
         self.assertEqual(on_disk, built, "data/recipes/recipes.json is out of date: run build_recipes.py")
 
-    def test_file_names_match_ids_and_meals_are_known(self):
+    def test_file_names_match_ids(self):
         for name, src in SOURCES.items():
             self.assertEqual(src["id"], name)
-            self.assertIn(src["meal"], br.MEALS)
 
     def test_bad_recipes_are_refused(self):
         bad_food = one(ingredients=[{"food": "blend:nope", "grams": 10, "state": "raw"}])

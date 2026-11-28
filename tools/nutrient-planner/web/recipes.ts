@@ -7,7 +7,7 @@ import type { PlannerFood } from "./foods.ts";
 
 export type RecipeIngredient = { food: string; name: string; grams: number; state: string };
 export type Recipe = {
-  id: string; title: string; meal: string; servings: number;
+  id: string; title: string; servings: number;
   diet: "meat" | "vegetarian" | "vegan";
   source: { kind: string; note: string };
   ingredients: RecipeIngredient[]; steps: string[];

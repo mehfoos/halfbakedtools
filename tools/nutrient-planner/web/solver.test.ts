@@ -226,7 +226,6 @@ test("requireRecipe: several recipes can share a day, and the rule is one row ov
   const a = dish("a", { energy: 150, protein: 5 }), b = dish("b", { energy: 150, protein: 5 });
   const lp = buildLp({ foods: [A, a, b], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 4, options: 1, requireRecipe: true });
   assert.match(lp, /needrecipe: 0\.5 n1 \+ 0\.5 n2 >= 1/);
-  assert.ok(!lp.includes("meal"), "no rule limits recipes by meal");
 });
 
 test("without requireRecipe the model has no recipe rows", () => {

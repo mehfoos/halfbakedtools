@@ -40,7 +40,7 @@ One file per recipe in `tools/nutrient-planner/recipes/` (JSON, diffable):
 - **Built (28 Nov, after the owner's review):** only a tick box. Unticked, no recipe is shown anywhere. Ticked, each
   recipe is one more food for the solver (`recipeFood`): servings in halves up to three, values per 100 g from its
   ingredients (a nutrient any ingredient lacks left out). Every option needs at least one recipe serving and must meet
-  every target; there are no meal slots. Loose foods are allowed only if they can be eaten as they are
+  every target; there are no meal slots and no meal labels (the `meal` field was removed from the recipe format on 28 Nov). Loose foods are allowed only if they can be eaten as they are
   (`eatableAsIs`) and cost the search a little, so recipes come first. Results are expanded back into ingredients
   (`expandIds`), so totals, ranges and notes are worked out food by food. Recipes with a capped ingredient (oily fish),
   or an ingredient that is off, outside the diet or to be avoided, are not offered; not offered for children's portions.
@@ -72,7 +72,7 @@ Version 1 with 30 recipes: a few days, most of it writing and mapping recipes. V
   with a note to check the packet, because their allergens aren't in the name.
 
 - **Loose foods:** with the tick box on, a day may also hold loose foods outside recipes (a glass of milk).
-- **Pilot:** 30 recipes, 10 each of breakfasts, lunches and dinners, written in that order.
+- **Pilot:** 30 recipes, then about 100. The owner (28 Nov) wants no meal labels: a recipe is a dish, and a single food (a glass of milk, a banana) is a valid item; the ten written so far are all breakfast-type dishes, so the next ones are chosen to be varied (vegetables, fish, pulses, wholegrains) so that sets can meet every target.
 
 ## Growing the library
 1. **Pilot, 30:** format, mapping, "ideas using these foods" panel; owner approves a preview.

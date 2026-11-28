@@ -20,7 +20,6 @@ FOODS = TOOL / "data/foods/foods-blend.json"
 OUT = TOOL / "data/recipes/recipes.json"
 
 STATES = ("raw", "dry", "cooked", "as sold")
-MEALS = ("breakfast", "lunch", "dinner")
 DIET_RANK = {"meat": 0, "vegetarian": 1, "vegan": 2}   # the most restrictive ingredient decides the recipe's diet
 COOKED_WORDS = re.compile(r"\b(cooked|boiled|roasted|steamed|baked|grilled|fried|stewed|toasted)\b", re.I)
 RAW_WORDS = re.compile(r"\b(raw|uncooked|dry|dried|unprepared)\b", re.I)
@@ -46,11 +45,9 @@ def load_foods() -> dict:
 
 def build_one(src: dict, foods: dict) -> dict:
     rid = src.get("id", "?")
-    for key in ("id", "title", "meal", "servings", "source", "ingredients", "steps"):
+    for key in ("id", "title", "servings", "source", "ingredients", "steps"):
         if key not in src:
             raise RecipeError(f"{rid}: missing '{key}'")
-    if src["meal"] not in MEALS:
-        raise RecipeError(f"{rid}: meal must be one of {MEALS}")
     if not isinstance(src["servings"], (int, float)) or src["servings"] <= 0:
         raise RecipeError(f"{rid}: servings must be positive")
     if not src["ingredients"] or not src["steps"]:
@@ -72,7 +69,7 @@ def build_one(src: dict, foods: dict) -> dict:
         diet = min(diet, DIET_RANK[food["diet"]])
         ingredients.append({"food": ing["food"], "name": food["name"], "grams": ing["grams"], "state": ing["state"]})
     return {
-        "id": rid, "title": src["title"], "meal": src["meal"], "servings": src["servings"],
+        "id": rid, "title": src["title"], "servings": src["servings"],
         "diet": {v: k for k, v in DIET_RANK.items()}[diet],
         "source": src["source"], "ingredients": ingredients, "steps": src["steps"],
     }

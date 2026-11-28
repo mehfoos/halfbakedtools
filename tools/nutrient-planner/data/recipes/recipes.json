@@ -4,7 +4,6 @@
   {
    "id": "baked-beans-on-toast",
    "title": "Baked beans on toast",
-   "meal": "breakfast",
    "servings": 1,
    "diet": "vegan",
    "source": {
@@ -33,7 +32,6 @@
   {
    "id": "cottage-cheese-tomato-toast",
    "title": "Cottage cheese and tomato on toast",
-   "meal": "breakfast",
    "servings": 1,
    "diet": "vegetarian",
    "source": {
@@ -68,7 +66,6 @@
   {
    "id": "eggs-spinach-tomato-toast",
    "title": "Boiled eggs with spinach, tomato and toast",
-   "meal": "breakfast",
    "servings": 1,
    "diet": "vegetarian",
    "source": {
@@ -110,7 +107,6 @@
   {
    "id": "oats-peanut-butter-banana-vegan",
    "title": "Oat porridge with peanut butter, banana and raisins (made with water)",
-   "meal": "breakfast",
    "servings": 1,
    "diet": "vegan",
    "source": {
@@ -157,7 +153,6 @@
   {
    "id": "overnight-oats-blueberries",
    "title": "Overnight oats with blueberries",
-   "meal": "breakfast",
    "servings": 1,
    "diet": "vegetarian",
    "source": {
@@ -198,7 +193,6 @@
   {
    "id": "peanut-butter-banana-toast",
    "title": "Peanut butter and banana on toast",
-   "meal": "breakfast",
    "servings": 1,
    "diet": "vegan",
    "source": {
@@ -233,7 +227,6 @@
   {
    "id": "porridge-banana",
    "title": "Porridge with banana",
-   "meal": "breakfast",
    "servings": 1,
    "diet": "vegetarian",
    "source": {
@@ -268,7 +261,6 @@
   {
    "id": "quark-mango-pumpkin-seeds",
    "title": "Quark with mango and pumpkin seeds",
-   "meal": "breakfast",
    "servings": 1,
    "diet": "vegetarian",
    "source": {
@@ -303,7 +295,6 @@
   {
    "id": "skyr-kiwi-seeds",
    "title": "Skyr with kiwi and sunflower seeds",
-   "meal": "breakfast",
    "servings": 1,
    "diet": "vegetarian",
    "source": {
@@ -338,7 +329,6 @@
   {
    "id": "yoghurt-apple-walnut",
    "title": "Yoghurt with apple and walnuts",
-   "meal": "breakfast",
    "servings": 1,
    "diet": "vegetarian",
    "source": {

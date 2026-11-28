@@ -14,10 +14,9 @@ const per100g = (id: string) => {
 };
 const recipe = (id: string) => recipes.find((r) => r.id === id)!;
 
-test("ten breakfast recipes, each with ingredients in the Blended table", () => {
+test("ten recipes, each with ingredients in the Blended table", () => {
   assert.equal(recipes.length, 10);
   for (const r of recipes) {
-    assert.equal(r.meal, "breakfast");
     for (const i of r.ingredients) assert.ok(per100g(i.food), `${r.id}: ${i.food}`);
   }
 });
