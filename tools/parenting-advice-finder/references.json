@@ -13,7 +13,7 @@
       "accessed": "2026-11-27",
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_soothing-a-crying-baby.mht", "pending": true}]
+      "ownerCopy": [{"file": "nhs_soothing-a-crying-baby.mht", "sha256": "6d8d1fd880d5ba93f36e1808f7dd212a136f76c761690aef9d6277629968e4b4"}]
     },
     {
       "id": "hse-colic",
@@ -27,7 +27,7 @@
       "accessed": "2026-11-27",
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hse_colic.mht", "pending": true}]
+      "ownerCopy": [{"file": "hse_colic.mht", "sha256": "c1e2b4f63ce50153925edd3e185b5ce1bcf23d44bbca929d2c708f8eee5e9921"}]
     },
     {
       "id": "aap-colic-relief",
@@ -41,7 +41,7 @@
       "accessed": "2026-11-27",
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aap_colic-relief-tips.mht", "pending": true}]
+      "ownerCopy": [{"file": "aap_colic-relief-tips.mht", "sha256": "66dd5688ae81090fd5c39faba524c0ae93c8ae6e7c3194651aa97c9ce561249c"}]
     },
     {
       "id": "cps-colic-crying",
@@ -55,7 +55,7 @@
       "accessed": "2026-11-27",
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "cps_colic-and-crying.mht", "pending": true}]
+      "ownerCopy": [{"file": "cps_colic-and-crying.mht", "sha256": "2eca8bac62af06f6fc71b4829fb9ccaf8b3daad3894d848c0a42ad05545a7160"}]
     },
     {
       "id": "rcn-crying-babies",
@@ -83,7 +83,7 @@
       "accessed": "2026-11-27",
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "thuisarts_mijn-baby-huilt.mht", "pending": true}]
+      "ownerCopy": [{"file": "thuisarts_mijn-baby-huilt.mht", "sha256": "2a85617634151b70695d91501ec60fb03ca58d67a72a8afaafd52f6ac1e93a73"}]
     },
     {
       "id": "jgz-excessief-huilen-2025",
@@ -97,7 +97,7 @@
       "accessed": "2026-11-28",
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "jgz_samenvatting-ouders-excessief-huilen-2025.pdf", "pending": true}]
+      "ownerCopy": [{"file": "jgz_samenvatting-ouders-excessief-huilen-2025.pdf", "sha256": "ed3fe99b58dbc325e3813b6b478f048a1a2cbd2f05163322adcd5710434158b7"}]
     },
     {
       "id": "se-1177-spadbarnskolik",
@@ -111,7 +111,7 @@
       "accessed": "2026-11-27",
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "1177_spadbarnskolik.mht", "pending": true}]
+      "ownerCopy": [{"file": "1177_spadbarnskolik.mht", "sha256": "3f8b6e04fc1b84f81f923289de61aad85d4b7ca8323b92ecbe67371b8308c7c0"}]
     },
     {
       "id": "sst-sunde-boern-2019",
@@ -167,7 +167,7 @@
       "accessed": "2026-11-27",
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nzfh_hilfe-bei-schreibabys.mht", "pending": true}]
+      "ownerCopy": [{"file": "nzfh_hilfe-bei-schreibabys.mht", "sha256": "c2575e3e08be69a1061e408aca479d7047122ad9f333fd9b49834a766585c4ef"}]
     },
     {
       "id": "hpb-baby-colic",
@@ -181,7 +181,7 @@
       "accessed": "2026-11-27",
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hpb_baby-colic.html", "pending": true}]
+      "ownerCopy": [{"file": "hpb_baby-colic.html", "sha256": "55afc82c750f3c13d010c1b415b761fc30e1d28b96296f69ae98088b8ed25092"}]
     },
     {
       "id": "unicef-why-babies-cry",
@@ -195,7 +195,7 @@
       "accessed": "2026-11-27",
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "unicef_why-babies-cry.mht", "pending": true}]
+      "ownerCopy": [{"file": "unicef_why-babies-cry.mht", "sha256": "eb24bf1e92168237f6cedfc01aa89baef9c8c7950510f83b5271eaf1f89c70bc"}]
     },
     {
       "id": "who-ecd-guideline-2020",
@@ -209,7 +209,7 @@
       "accessed": "2026-11-27",
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "who_improving-ecd-guideline-page.mht", "pending": true}]
+      "ownerCopy": [{"file": "who_improving-ecd-guideline-page.mht", "sha256": "49075a48c8a77f71e143e70e3d53c1edae80b6bd708c983291090d9323abffc7"}]
     }
   ]
 }
