@@ -77,6 +77,7 @@ export function reportHtml(app: App, charts: Charts, rep: Report, items: Item[],
     const close = rep.rows.filter((r) => r.max !== undefined && r.status !== "unassessed"
       && !["fat", "satfat", "salt", "sodium"].includes(r.key) && (r.pctOfMax ?? 0) >= 80);
     return `<div class="side sans">
+      <details class="more"><summary>Chart key and options</summary><div class="details-body">
       <ul class="legend">
         <li><span class="sw ring"></span> ${esc(person.standard.name)} target (100%), used for planning</li>
         ${others.map((x) => `<li class="cmp-only"><span class="sw line" style="border-top-color:${OVERLAY_STYLE[x.id].color};border-top-style:${x.id === "us" ? "dotted" : "dashed"}"></span> ${esc(x.name)} target for the same person</li>`).join("")}
@@ -86,6 +87,7 @@ export function reportHtml(app: App, charts: Charts, rep: Report, items: Item[],
       </ul>
       <p class="small muted">≥ aim for at least the target · ≤ stay at or below it.</p>
       <p class="small"><label><input type="checkbox" class="cmp-toggle" ${app.s.compare ? "checked" : ""} /> Show ${others.map((x) => esc(x.name)).join(" and ")} targets too</label></p>
+      </div></details>
       ${groups ? `<h4>Vitamins, minerals and protein building blocks</h4><ul class="groups">${groups}</ul><p class="small muted">Open each section below for its own chart.</p>` : ""}
       ${close.length ? `<h4>Close to a safety limit</h4>${close.map((r) => `<div class="limit ${r.status === "over" ? "over" : ""}">${esc(r.label)}: <b>${r.missing ? "≥ " : ""}${fmt(r.value)}</b> of max ${fmt(r.max)} ${esc(r.unit)}<div class="lbar"><span style="width:${Math.min(100, r.pctOfMax ?? 0).toFixed(0)}%"></span></div></div>`).join("")}` : ""}
     </div>`;
