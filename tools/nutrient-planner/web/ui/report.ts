@@ -55,7 +55,8 @@ const table = (rows: Row[], basis?: Report["energyBasis"]) => `<div class="table
 }</tbody></table></div>${rows.some((r) => r.low !== undefined) ? `<p class="small muted sans">Range: the day's total if every blended food were at the lowest, or the highest, value the two tables publish. These are bounds: the foods are unlikely to all sit at an extreme together, so the figure above, which uses each food's median, is the one the status is based on.</p>` : ""}${rows.some((r) => r.ofEnergy) ? `<p class="small muted sans">${energyNote(basis)}</p>` : ""}${
   rows.some((r) => r.status === "na" || r.missing) ? `<p class="small muted sans">NA: no food in this day has data for this nutrient. It is not zero. ≥: some foods have no data for this nutrient, so the real amount is at least the figure shown and may be higher (hover for how many foods). Where that could change the answer, the status says "unclear".</p>` : ""}`;
 
-export function reportHtml(app: App, charts: Charts, rep: Report, items: Item[]) {
+/** `collapse`: show only the headline, with the charts, tables and notes behind one "open" line (used for suggested options). */
+export function reportHtml(app: App, charts: Charts, rep: Report, items: Item[], collapse = false) {
   const person = app.person();
   const others = otherStandards(person, app.standards);
   // The other standards' targets, worked out for this day's calories.
@@ -121,11 +122,11 @@ export function reportHtml(app: App, charts: Charts, rep: Report, items: Item[])
   const overview = charts.chart(overviewAxes(rep, person, isAdult(app.s.age), cmp, fmt), "Overview: energy, fat, saturates, carbohydrate, sugars, fibre, protein and salt as a share of target", noDataLabels(rep, ["fat", "satfat", "carbohydrate", "sugars", "fibre", "protein", rep.byKey.get("salt")?.max !== undefined ? "salt" : "sodium"]));
   return `<p class="headline"><b>${rep.metCount} of ${rep.minCount}</b> checked targets met${gapWords({ unclear: rep.minUnclear, na: rep.minNa }) ? ` (${gapWords({ unclear: rep.minUnclear, na: rep.minNa })}: see below)` : ""} · <b>${fmt(rep.energy)}</b> kcal. ${shortTxt}${unknownTxt}${asideTxt}${notChecked}
         ${over.length ? ` <span class="chip over">Over the limit for ${over.map((r) => esc(r.label)).join(", ")}</span>` : ""}</p>
-      ${custom ? `<p class="small muted sans">Using some custom targets.</p>` : ""}
+      ${collapse ? `<details class="more"><summary>Charts, tables and notes <span class="summary-note">open for the full detail</span></summary><div class="details-body">` : ""}${custom ? `<p class="small muted sans">Using some custom targets.</p>` : ""}
       <h4 class="chart-title">At a glance <span class="muted small">(laid out like a food label)</span></h4>
       <div class="charts">${overview}${sidePanel()}</div>
       ${charts.contributionSection(items, OVERVIEW_KEYS, "energy, fat, carbs, fibre, protein and salt")}
       ${nutrientNotices(app, rep)}
       ${groupSection("vitamins")}${groupSection("minerals")}${groupSection("amino")}${groupSection("fats")}
-      <details><summary>All values <span class="summary-note">including fats and values without targets</span></summary><div class="details-body">${table(rep.rows.filter((r) => r.key !== "energy"), basis)}</div></details>`;
+      <details><summary>All values <span class="summary-note">including fats and values without targets</span></summary><div class="details-body">${table(rep.rows.filter((r) => r.key !== "energy"), basis)}</div></details>${collapse ? "</div></details>" : ""}`;
 }

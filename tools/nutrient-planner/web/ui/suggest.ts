@@ -51,8 +51,8 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
           ${includedRecipesHtml(app, items)}
           ${plan.relaxed ? `<p class="notice info small">This option repeats more of the earlier options' foods than usual, because with the foods switched on a more varied combination would meet the targets less well. Switching more foods on gives more variety.</p>` : ""}
           ${plan.timedOut ? `<p class="notice info small">The search for this option was stopped at its 5-second limit, so this is the best combination found in that time; a better one may exist. Switching fewer foods on makes the search faster.</p>` : ""}
-          ${reportHtml(app, charts, app.report(ex), ex)}
-          ${foodNotes(app, ex)}
+          ${reportHtml(app, charts, app.report(ex), ex, true)}
+          ${(() => { const n = foodNotes(app, ex); return n ? `<details class="more"><summary>About these foods <span class="summary-note">sources, estimates and caveats</span></summary><div class="details-body">${n}</div></details>` : ""; })()}
         </article>`;
   }
 
