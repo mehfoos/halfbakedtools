@@ -209,7 +209,9 @@ words, no page errors. Not checked: values under mixed definitions (to be settle
 Default food data (28 Nov 2026): published values compared for the foods the Blended table matched across tables
 (CoFID/USDA 53 foods, BLS/USDA 90, BLS/CoFID 50). Median ratios: energy 0.90 to 1.12, carbohydrate 0.96 to 1.02,
 fibre 0.87 to 1.17, folate 1.00, vitamin A 1.32 to 1.73; values differ by more than 10% for about half to most foods in
-each nutrient except fat. Browser run of the built site, default settings: UK (Blended + USDA + CoFID) about 4 s, US
+each nutrient except fat. Browser run of the built site, earlier default of Blended + USDA + the standard's table: UK (Blended + USDA + CoFID) about 4 s, US
 (Blended + USDA) 4 s, EU (Blended + USDA + BLS) 12 s, `srcx=none` 3 s, recipes box 14 s; three options each, the
 single-table section shown where used, no page errors. Not checked: the default's longer food list in the UI (about
 800 more "common" foods are on; trimming is planned).
+
+28 Nov 16:23: default narrowed to Blended + the standard's table only (UK CoFID, EU BLS, US USDA); timings below to be re-measured in chunk 3.
