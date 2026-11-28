@@ -48,13 +48,28 @@ export function foodNotes(app: App, items: Item[]) {
   // Suggestions leave such foods out, so these warnings matter in the builder.
   const warnings = avoidReasons(items.map((i) => i.food), { age: app.s.age, life: app.person().life })
     .map((r) => `<p class="notice bad small"><b>Advised to avoid:</b> ${esc(r.text)} ${cite(r.ref)}</p>`).join("");
-  return warnings + (notes.length ? `<p class="small muted sans">${notes.join(" ")}</p>` : "") + labelNotes(app, items) + blendNotes(app, items);
+  return warnings + (notes.length ? `<p class="small muted sans">${notes.join(" ")}</p>` : "") + labelNotes(app, items) + addedNotes(app, items) + blendNotes(app, items);
+}
+
+/** With other tables added to the Blended table: which table each of the day's other foods comes from (collapsed). */
+function addedNotes(app: App, items: Item[]) {
+  if (!app.data.extra?.length) return "";
+  const foods = [...new Map(items.filter((i) => i.food.table !== app.data.table).map((i) => [i.food.id, i.food])).values()];
+  if (!foods.length) return "";
+  const title = (id: string) => app.tables.find((t) => t.id === id)?.title ?? id;
+  const code = (f: Item["food"]) => (f.table === "usda" ? f.fdcId : f.src?.code) ?? "";
+  return `<details class="small sans"><summary>${foods.length} food${foods.length === 1 ? "" : "s"} from a single table</summary><div class="details-body"><p>Not in the Blended table, so these use one table's values as published: ${
+    foods.map((f) => `<b>${esc(f.name)}</b>: ${esc(title(f.table))} ${esc(code(f))}, “${esc(f.srcName)}”`).join("; ")}.</p></div></details>`;
 }
 
 /** The values the food table labels for the foods in a day (estimated, recipe, borrowed, trace, below a limit). */
 export function labelNotes(app: App, items: Item[]) {
   const foods = [...new Map(items.filter((i) => i.food.q).map((i) => [i.food.id, i.food])).values()];
-  const rows = valueLabels(foods, app.data.labels ?? {}, (k) => app.nutrientMeta.has(k), (k) => app.nutrientMeta.get(k)!.label);
+  // Each table labels its values in its own words: with added tables, each food is read with its own table's labels.
+  const byTable = app.data.labelsByTable;
+  const rows = byTable
+    ? [...new Set(foods.map((f) => f.table))].flatMap((t) => valueLabels(foods.filter((f) => f.table === t), byTable[t] ?? {}, (k) => app.nutrientMeta.has(k), (k) => app.nutrientMeta.get(k)!.label))
+    : valueLabels(foods, app.data.labels ?? {}, (k) => app.nutrientMeta.has(k), (k) => app.nutrientMeta.get(k)!.label);
   if (!rows.length) return "";
   const n = rows.reduce((a, r) => a + r.groups.reduce((b, g) => b + g.nutrients.length, 0), 0);
   return `<details class="value-labels small sans"><summary>${n} value${n === 1 ? "" : "s"} labelled by the food table</summary><div class="details-body">${

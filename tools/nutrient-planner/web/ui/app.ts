@@ -54,6 +54,8 @@ export type App = {
 
   /** The table whose foods are in use. */
   tableId(): string;
+  extraIds(): string[];             // the other tables added to the Blended table (only while it is in use)
+  dataKey(): string;                // what the loaded foods should be: the table, plus any added tables
   table(): TableInfo | undefined;
   /** Use another table's foods (already loaded; see boot.ts loadTable). */
   setData(data: FoodsData): void;
@@ -125,6 +127,8 @@ export function createApp(root: HTMLElement, data: FoodsData, standards: Standar
 
     tableId: () => app.s.source || defaultTable(app.tables, app.person().standard.id),
     table: () => app.tables.find((t) => t.id === app.tableId()),
+    extraIds: () => (app.tableId() === "blend" ? app.s.extra.filter((id) => id !== "blend" && app.tables.some((t) => t.id === id)) : []),
+    dataKey: () => [app.tableId(), ...app.extraIds()].join("+"),
     setData(next) {
       // Nutrient definitions and categories are the same in every table file; only the foods change.
       app.data = { ...next, nutrients: next.nutrients.length ? next.nutrients : app.data.nutrients };

@@ -10,6 +10,7 @@
 //   ui/                                    the page itself, one file per section (ui/boot.ts: shared start-up)
 import type { Settings } from "./state.ts";
 import { boot, loadBlend, loadRecipes, loadTable } from "./ui/boot.ts";
+import { mergeTables } from "./foods.ts";
 import { setupYou } from "./ui/you.ts";
 import { setupFoodList } from "./ui/food-list.ts";
 import { setupSuggest } from "./ui/suggest.ts";
@@ -35,13 +36,17 @@ export async function start(root: HTMLElement) {
 
   // Food data: a table (the Blended table also needs its values per standard). Each is loaded the first time it's chosen.
   const sourceStatus = $(root, "#sourceStatus");
+  const dataKey = (d: { table?: string; extra?: string[] }) => [d.table, ...(d.extra ?? [])].join("+");
   async function ensureSource() {
     if (!app.tables.some((t) => t.id === app.tableId())) app.s.source = "";   // a link to a table not offered: the default
     const t = app.table()!;
     try {
-      if (app.data.table !== t.id) {
+      if (dataKey(app.data) !== app.dataKey()) {
         sourceStatus.textContent = `Loading ${t.tag}…`;
-        app.setData(await loadTable(root, t, false));
+        const own = await loadTable(root, t, false);
+        const extra = await Promise.all(app.extraIds().map((id) => loadTable(root, app.tables.find((x) => x.id === id)!, false)));
+        const tag = (id: string) => app.tables.find((x) => x.id === id)?.tag.split(",")[0] ?? id;
+        app.setData(extra.length ? mergeTables(own, extra, tag) : own);
       }
       if (app.tableId() === "blend" && !app.blend) {
         sourceStatus.textContent = "Loading the blended values…";
@@ -81,7 +86,7 @@ export async function start(root: HTMLElement) {
   // Any other setting changed: redraw what depends on it. Suggestions are flagged, not recalculated.
   function changed(opts: { foods?: boolean } = {}) {
     // With no table picked, the table follows the standard: a new standard may need another table loaded first.
-    if (app.data.table !== app.tableId()) { void ensureSource().then(() => changed({ foods: true })); return; }
+    if (dataKey(app.data) !== app.dataKey()) { void ensureSource().then(() => changed({ foods: true })); return; }
     renderSource();   // the standard may have changed, and the blend's values depend on it
     app.save();
     you.render();

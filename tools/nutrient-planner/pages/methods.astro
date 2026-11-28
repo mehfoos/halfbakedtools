@@ -191,6 +191,15 @@ const basisLists = (s: typeof uk) => {
             possible total (every blended food at its lowest or highest value): these are bounds, not a likely error,
             and the result uses the median.
           </p>
+          <p>
+            <strong>Adding other tables to the Blended table.</strong> The Blended table can be used with other tables' foods
+            added (for now only through the page address, <code>srcx=usda.cofid</code>; a choice on the page is to come).
+            A food whose record is one of a Blended food's records is not added, so the Blended food stands for it and no
+            food appears twice. The other foods keep their own table's values as published, under that table's
+            definitions, which can differ from your standard's (for example, energy factors); a day lists which of its
+            foods come from a single table, in a section of its own. Two foods from different tables with the same name
+            show their table after the name.
+          </p>
           <p class="small muted">Blended: {tables.find((t) => t.id === "blend")?.foods} foods, built {tables.find((t) => t.id === "blend")?.generated}. The rules and two independent reviews are in <code>tools/nutrient-planner/pipeline/blend/</code>.</p>
         </div>
       </details>
@@ -496,7 +505,8 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
-        <li><strong>28 Nov 2026:</strong> recipes added (a first twenty): a "Only combinations that include a recipe" box under "Suggest foods for me" gives sets of recipes that meet every target, with their steps and values per serving. See "Recipes" above.</li>
+        <li><strong>28 Nov 2026:</strong> other tables can be added to the Blended table (through the page address for now); foods already blended are not repeated. See "The Blended table" above.</li>
+    <li><strong>28 Nov 2026:</strong> recipes added (a first twenty): a "Only combinations that include a recipe" box under "Suggest foods for me" gives sets of recipes that meet every target, with their steps and values per serving. See "Recipes" above.</li>
     <li><strong>22 Nov 2026:</strong> the tool opens on the Planner; Food Finder is now at the tool's <code>finder/</code> address, and the old <code>planner/</code> address no longer works. BLS "ultra-heated" is read as UHT when foods are matched, so BLS UHT whole milk joins whole milk, and BLS and AFCD skimmed milk join one group (Common list 4,896 foods; Blended unchanged at 439).</li>
     <li><strong>20 Nov 2026:</strong> the two open questions from the spot check resolved. KFCDb vitamin D zeros in meat, fish and dairy foods are now missing (699 values); butter, milk powders and whole milk now take vitamin D from other tables, and three groups (butter; skimmed and whole milk powder) were added to the Blended table (439 foods, was 438). Blended energy is now worked out from the blended protein, fat, carbohydrate and fibre where that stays close to a table's published energy (UK 390, EU 403, US 175 of 439 foods; the US standard keeps USDA's Atwater energy otherwise); 33 foods keep the published value with a caveat. Common list 4,891 foods (was 4,884).</li>
     <li><strong>20 Nov 2026:</strong> the Blended table spot-checked: every blended value lies within its source records' values, and about 120 familiar foods were checked against their sources, with no errors. Two open questions: Korea's KFCDb gives 0 µg vitamin D for some animal foods that contain it (for example butter), and its documentation, which would say whether 0 means "not detected", isn't available; and because each nutrient is blended within its own definition, a food's energy and its protein, fat and carbohydrate can come from different tables and don't always add up (18 foods differ by more than 15%).</li>

@@ -6,6 +6,7 @@ export type PlannerFood = Food & {
   table: string;              // the food table it comes from (pipeline/tables/tables.json)
   srcName: string;            // the food's name in its table (USDA: the SR Legacy description)
   fdcId?: string;             // USDA only
+  src?: { table: string; code: string; members?: string[] } | null;   // the record in its table (a Blended food: its tables' records)
   basic?: boolean | null;     // false: outside the Planner's basic foods (Food Finder only)
   q?: Record<string, string> | null;   // what the table gave where a value is missing or isn't a plain value ("trace")
   noteRef?: string | null;   // the reference a food's note rests on
@@ -16,6 +17,8 @@ export type PlannerFood = Food & {
 export type FoodsData = {
   generated?: string; missing?: boolean;
   table?: string;
+  extra?: string[];                       // the Blended table with other tables' foods added (mergeTables)
+  labelsByTable?: Record<string, Record<string, string>>;   // with added tables: each table's own value labels
   definitions?: Record<string, string>;   // how the table defines nutrients, where that differs from USDA
   labels?: Record<string, string>;        // what each value label (a food's `q`) means, in the table's words
   nutrients: NutrientDef[];
@@ -28,6 +31,36 @@ export type RawFoods = {
   keys: string[]; foods: RawFood[]; nutrients?: NutrientDef[]; categories: FoodsData["categories"];
   generated?: string; missing?: boolean; table?: string; definitions?: Record<string, string>; labels?: Record<string, string>;
 };
+
+/** A single-table food's record, as the Blended table lists its members ("usda:171687", "bls:F511600"), lower case. */
+export const recordKey = (f: PlannerFood) =>
+  (f.table === "usda" ? (f.fdcId ? `usda:${f.fdcId}` : "") : f.src ? `${f.src.table}:${f.src.code}` : "").toLowerCase();
+
+/**
+ * The Blended table with other tables' foods added. A food whose record is part of a Blended food is left out (the
+ * Blended food stands for it, and lists that table among its sources), so no food appears twice. The other foods keep
+ * their own table's values; ids that could clash ("lentils" in USDA and CoFID) take their table's name in front
+ * ("usda:lentils"), and where two foods share a name the table is added to it ("Lentils (cooked), CoFID").
+ */
+export function mergeTables(blend: FoodsData, others: FoodsData[], tag: (table: string) => string = (t) => t.toUpperCase()): FoodsData {
+  const inBlend = new Set(blend.foods.flatMap((f) => (f.src?.members ?? []).map((m) => m.toLowerCase())));
+  const ids = new Set(blend.foods.map((f) => f.id));
+  const added: PlannerFood[] = [];
+  for (const d of others) for (const f of d.foods) {
+    if (inBlend.has(recordKey(f))) continue;
+    const id = f.id.includes(":") ? f.id : `${f.table}:${f.id}`;
+    if (ids.has(id)) continue;
+    ids.add(id);
+    added.push({ ...f, id });
+  }
+  const all = [...blend.foods, ...added];
+  const count = new Map<string, number>();
+  for (const f of all) count.set(f.name, (count.get(f.name) ?? 0) + 1);
+  const foods = all.map((f) => (f.table !== "blend" && count.get(f.name)! > 1 ? { ...f, name: `${f.name}, ${tag(f.table)}` } : f));
+  const cats = new Map([...blend.categories, ...others.flatMap((d) => d.categories)].map((c) => [c.id, c]));
+  const labelsByTable = Object.fromEntries([blend, ...others].map((d) => [d.table ?? "usda", d.labels ?? {}]));
+  return { ...blend, extra: others.map((d) => d.table ?? "usda"), labelsByTable, categories: [...cats.values()], foods };
+}
 
 /** Unpack a table's food file. `more` (Food Finder) adds the table's other foods, with the same nutrient keys. */
 export function unpack(raw: RawFoods, more?: RawFoods): FoodsData {

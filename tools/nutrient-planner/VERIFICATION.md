@@ -198,3 +198,10 @@ protein, fat, carbohydrate and fibre; per serving they come to 390 to 710 kcal a
 plausible for the dishes. Not checked: the values against analysed dishes, and the recipes' methods beyond being simple
 (chicken and fish steps say to cook until no pink remains / until opaque). No recipe uses oily fish yet: a recipe
 with an ingredient that has a daily cap of its own is not offered to the search (see the methods page).
+
+Blended table with other tables (28 Nov 2026): `mergeTables` tested on the real files (`web/foods.test.ts`): ids unique
+and valid for the page address, every Blended food kept, no added food is a Blended food's record, USDA tofu added with
+USDA's own values, shared names carry the table. Counts: Blended 439; with USDA 2,480 (2,041 added of 2,244); with
+CoFID 1,380; with USDA and CoFID 3,421. Browser run with `srcx=usda.cofid`: three options in about 5 s (recipes only:
+about 15 s), the day's single-table foods listed with table, code and name, value labels read in each food's own table's
+words, no page errors. Not checked: values under mixed definitions (to be settled before any default change).

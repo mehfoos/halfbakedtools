@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { applySource, blendValues, dietOk, unpack, valueLabels, type BlendData } from "./foods.ts";
+import { applySource, blendValues, dietOk, mergeTables, recordKey, unpack, valueLabels, type BlendData } from "./foods.ts";
 
 const dir = new URL("../data/foods/", import.meta.url);
 const load = () => unpack(JSON.parse(readFileSync(new URL("foods.json", dir), "utf8")));
@@ -159,4 +159,35 @@ test("value labels: each table's labelled values are listed in its own words, gr
   const recipe = rows[0].groups.find((g) => g.text === data.labels!.r)!;
   assert.deepEqual(recipe.nutrients.sort(), Object.entries(f.q!).filter(([, c]) => c === "r").map(([k]) => k).sort());
   assert.deepEqual(valueLabels([f], data.labels!, () => false, (k) => k), []);
+});
+
+test("Blended table with other tables: a food already blended isn't repeated; the rest keep their own values", () => {
+  const read = (f: string) => unpack(JSON.parse(readFileSync(new URL(f, dir), "utf8")));
+  const blend = read("foods-blend.json"), usda = read("foods.json"), cofid = read("foods-cofid.json");
+  const m = mergeTables(blend, [usda, cofid]);
+  assert.deepEqual(m.extra, ["usda", "cofid"]);
+  assert.equal(m.table, "blend");
+  const ids = m.foods.map((f) => f.id);
+  assert.equal(new Set(ids).size, ids.length, "ids are unique");
+  assert.ok(ids.every((id) => /^[a-z0-9:-]{1,40}$/.test(id)), "ids fit the page address");
+  // Every Blended food is there, and no added food is one of a Blended food's records.
+  assert.equal(m.foods.filter((f) => f.table === "blend").length, blend.foods.length);
+  const members = new Set(blend.foods.flatMap((f) => (f.src?.members ?? []).map((x) => x.toLowerCase())));
+  const added = m.foods.filter((f) => f.table !== "blend");
+  assert.ok(added.every((f) => !members.has(recordKey(f))));
+  // Some USDA and CoFID records are blended, so fewer are added than the tables hold.
+  assert.ok(added.filter((f) => f.table === "usda").length < usda.foods.length);
+  assert.ok(added.filter((f) => f.table === "cofid").length < cofid.foods.length);
+  // Foods missing from the Blended table come back from USDA, with USDA's own values (here, tofu).
+  const tofu = m.foods.find((f) => f.id === "usda:tofu")!;
+  assert.ok(tofu, "tofu is added from USDA");
+  assert.deepEqual(tofu.per100g, usda.foods.find((f) => f.id === "tofu")!.per100g);
+  // A name shared by foods from two tables says which table each added one is from.
+  const lentils = m.foods.filter((f) => f.name.startsWith("Lentils (cooked)"));
+  assert.ok(lentils.every((f) => f.table === "blend" || /, (USDA|COFID)$/.test(f.name)), lentils.map((f) => f.name).join("; "));
+});
+
+test("Blended table with no other tables is unchanged", () => {
+  const blend = unpack(JSON.parse(readFileSync(new URL("foods-blend.json", dir), "utf8")));
+  assert.equal(mergeTables(blend, []).foods.length, blend.foods.length);
 });
