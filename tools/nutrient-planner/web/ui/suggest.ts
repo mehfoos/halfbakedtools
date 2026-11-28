@@ -71,7 +71,8 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     worker?.terminate();
     const s = app.s;
     const person = app.person();
-    let selected = app.selectedFoods();
+    // Foods nobody eats as they are (dry grains and pulses, flour, raw meat and fish) aren't suggested, whether or not recipes are used.
+    let selected = app.selectedFoods().filter((f) => eatableAsIs(f));
     const recipeOf = (id: string) => app.recipes.find((r) => r.id === id);
     if (s.recipesOnly) {
       // Recipes join the foods the optimiser may use; every option must include a recipe and meet every target. Other
@@ -83,9 +84,9 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       const who = { age: s.age, life: person.life };
       const usable = [...app.recipeFoods.values()].filter((f) => recipeOf(f.recipeId!)!.ingredients.every((i) => on.has(i.food) && !avoidReason(app.foodById.get(i.food)!, who)) && dietOk(f, s.diet));
       if (!usable.length) { results.innerHTML = bad(`No recipe uses only foods that are switched on and fit your diet and age, so there is nothing to suggest. Switch more foods on, or untick "Only combinations that include a recipe".`); return; }
-      selected = [...selected.filter((f) => eatableAsIs(f)), ...usable];
+      selected = [...selected, ...usable];
     }
-    if (!selected.length) { results.innerHTML = bad(`No foods are switched on. Open "Choose foods" above to pick some.`); return; }
+    if (!selected.length) { results.innerHTML = bad(`No foods that can be eaten as they are are switched on. Open "Choose foods" above to pick some.`); return; }
     if (person.band.low > person.band.high) { results.innerHTML = bad(`The lower calorie value is higher than the upper one.`); return; }
 
     worker = new Worker(new URL("../worker.ts", import.meta.url), { type: "module" });
