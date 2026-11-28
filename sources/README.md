@@ -54,10 +54,12 @@ settings > Automatic downloads: use a new tab for each file.
    name) into the tool's folder, and check the size matches. The connector can't move or delete what Drive for
    desktop uploaded, so the `_inbox` copy stays.
 4. **Record it**: put the SHA-256 in place of `"pending"`, and commit `references.json`.
-5. **Tell the owner** which `_inbox` files are filed and can be deleted. The rule: a file in `_inbox` can be
-   deleted once a file of the same name is in a tool's folder (or `shared`). When the owner asks what can be
-   deleted, list `_inbox` with the connector, check each name against the folders, and answer in two groups: safe
-   to delete (filed) and keep (not filed yet).
+5. **Mark the `_inbox` copy as filed**: create a small text file next to it with the connector, named
+   `<file>.FILED` (for example `hse_colic.html.FILED`), saying where it was filed and when. The connector can't
+   rename, move or delete files in `_inbox` (Drive for desktop made them), but it can add files there. Sorted by
+   name, each marker sits under its file, and the owner deletes both. A file without a marker isn't filed yet: keep
+   it. Backup check, when the owner asks what can be deleted: list `_inbox`, check each name against the tool
+   folders, and answer in two groups, safe to delete (filed) and keep (not filed yet).
 
 Never write the private folder's name, link or ID in the repository. Never replace or delete a copy that's already
 filed; ask the owner. The connector can rename, move and trash files it created itself (most of the folder), but not

@@ -217,8 +217,8 @@ def main():
         scope = {f"{slug}/" for slug in tools} | ({"shared/"} if not a.tool else set())
         for path in sorted(in_drive):
             if path.startswith(INBOX + "/"):
-                if path in used_inbox:
-                    continue
+                if path in used_inbox or path.endswith(".FILED"):
+                    continue  # markers left by chats beside copies they have filed
                 if path.rsplit("/", 1)[-1] in {w.rsplit("/", 1)[-1] for w in wanted}:
                     report.append(("in _inbox, already saved", f"{path}: can be removed"))
                 elif not a.tool:
