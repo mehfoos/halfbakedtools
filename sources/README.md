@@ -34,8 +34,9 @@ layout (copies saved before 28 Nov 2026 are MHTML, `.mht`).
 Editors save owner's copies from their chat, through the owner's Chrome, with the owner's MacBook awake and Chrome
 (university profile, with the Claude in Chrome extension) and Google Drive for desktop running. Chrome saves
 downloads into the private folder's `_inbox`, which Drive for desktop uploads within seconds. Pages that block
-automated downloads but open in the owner's Chrome count as reachable (owner, 28 Nov 2026). Chrome blocks a site's second
-download until the owner allows that site (`[*.]example.org`) under Site settings > Automatic downloads.
+automated downloads but open in the owner's Chrome count as reachable (owner, 28 Nov 2026). Chrome blocks a second
+download from the same tab, or from a site, until the owner allows that site (`[*.]example.org`) under Site
+settings > Automatic downloads: use a new tab for each file.
 
 1. **List each copy** in the tool's `references.json`: `"ownerCopy": [{"file": "<prefix>_<name>.html", "pending":
    true}]`. Optional: `"fetch"` when the file isn't at `url` (for example a direct PDF link); `"folder": "shared"`

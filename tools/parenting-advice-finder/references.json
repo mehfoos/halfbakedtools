@@ -1,5 +1,5 @@
 {
-  "_comment": "Parenting Advice Finder (planning; no pages yet). Candidate sources for the first module, crying at 0-3 months, in the order of the planning table, not yet in citation order: reorder when the pages cite them. Format as in the other tools: 'accessed' is the ISO date the original was last read and checked; 'ownerCopy' lists the owner's private copies by file name only, 'pending' until scripts/sync_owner_copies.py records their SHA-256. Not a health tool (owner, 28 Nov 2026), so sources freely available from their publishers have no public copy. Never commit the files themselves.",
+  "_comment": "Parenting Advice Finder (planning; no pages yet). Candidate sources for the first module, crying at 0-3 months, in the order of the planning table, not yet in citation order: reorder when the pages cite them. Format as in the other tools: 'accessed' is the ISO date the original was last read and checked; 'ownerCopy' lists the owner's private copies by file name only, with the SHA-256 recorded when saved (sources/README.md). Not a health tool (owner, 28 Nov 2026), so sources freely available from their publishers have no public copy. Never commit the files themselves.",
   "sources": [
     {
       "id": "nhs-soothing-crying-baby",
@@ -128,18 +128,18 @@
       "ownerCopy": [{"file": "sst_sunde-boern-2019.pdf", "fetch": "https://www.sst.dk/media/bxvovjlc/sundeboern_2019.pdf", "sha256": "145d294c3220f3a7e7326a582307a2db4e218f81d36d34bd2f14728a2dbe22cb"}]
     },
     {
-      "id": "aep-llanto-bebes",
+      "id": "aep-colicos-lactante",
       "pre": "Asociación Española de Pediatría,",
-      "title": "Llanto en los bebés",
+      "title": "Cólicos del lactante",
       "style": "quoted",
-      "post": "En Familia (Spain). Published 16 Jun. 2015, last reviewed 16 May 2019 (as shown on the print version at enfamilia.aeped.es, read 27 Nov. 2026); the site has since moved to aeped.es. In Spanish.",
-      "url": "https://www.aeped.es/enfamilia/salud-en-familia/llanto-en-bebes",
-      "licence": "CC BY-NC-SA 3.0 ES (as shown on the print version)",
-      "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
+      "post": "En Familia (Spain). No date on the page; the site's search lists it as 17 Nov. 2010, so it is flagged as older than 10 years. Replaces the AEP article \"Llanto en los bebés\", which is no longer on the site (owner, 28 Nov. 2026). In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+      "licence": "Not stated on the page (footer: © 2026 AEP)",
+      "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table; AEP points to be re-checked against this page)",
       "accessed": "2026-11-28",
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aep_llanto-en-bebes.html", "pending": true}]
+      "ownerCopy": [{"file": "aep_colicos-lactante.html", "sha256": "1f415f97ce4e65203345494e383d4bd4f42b3af0f4926a1f4356255c4b101a5a"}]
     },
     {
       "id": "spf-calmer-pleurs",
@@ -150,10 +150,10 @@
       "url": "https://www.sante.fr/calmer-les-pleurs-de-bebe",
       "licence": "Not yet checked",
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
-      "accessed": "2026-11-27",
+      "accessed": "2026-11-28",
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "spf_calmer-les-pleurs-de-bebe.html", "pending": true}]
+      "ownerCopy": [{"file": "spf_calmer-les-pleurs-de-bebe.html", "sha256": "6a27ef0ca7ff394ab35c44f75d5cd6d783f72f447a12221b8446bddf13785a9e"}]
     },
     {
       "id": "nzfh-schreibabys",
