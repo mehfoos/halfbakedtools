@@ -371,27 +371,33 @@ const basisLists = (s: typeof uk) => {
   </details>
 
   <details>
-    <summary>Recipe ideas <span class="summary-note">which recipes are shown, and how their values are worked out</span></summary>
+    <summary>Recipes <span class="summary-note">the "only combinations that include a recipe" box, and how a recipe's values are worked out</span></summary>
     <div class="details-body">
       <p>
-        Under each suggested option, and under a day you build yourself, a recipe is offered when the foods in the option
-        (or your day) make up at least half of the recipe's ingredients by weight; up to three are shown, the largest
-        share first, then the fewest foods still to add. Only the foods are compared, not the amounts. A recipe is left
-        out if any of its ingredients is outside your diet setting or is a food to avoid for your age or pregnancy status.
-        Recipe ideas use the Blended table's foods, so they appear only when the Blended table is in use.
+        <strong>Only combinations that include a recipe.</strong> This box under "Suggest foods for me" is off by default,
+        and nothing about recipes is shown while it is off. With it ticked, each recipe becomes one more food for the
+        search, in servings of a half, up to three of each, and every option must include at least one serving of a
+        recipe. An option is shown only if it meets every target, so a set of recipes that falls short is left out. The
+        options are sets of recipes (the "up to N different foods" setting counts each recipe as one) with no limit on
+        meals: how to split the day between breakfast, lunch and dinner is up to you.
       </p>
       <p>
-        <strong>Only combinations that include a recipe.</strong> With this box ticked under "Suggest foods for me", each
-        recipe becomes one more food for the search, with one serving as its only amount, and every option must include at
-        least one serving of a recipe. A day has at most one recipe for each meal (one breakfast, not three), and other foods
-        can be added around it. A recipe is offered only if every ingredient is switched on, fits your diet and is not a
-        food to avoid for your age or pregnancy status. Its values per 100 g are the serving's values (worked out as above)
-        over the serving's weight, and a nutrient any ingredient lacks is left out, never zero. The search then runs as usual;
-        the result is reported ingredient by ingredient, as if you had added the foods yourself, so the totals, ranges and
-        notes are worked out from the food tables, not from the recipe. A recipe with an ingredient that has a daily cap of
-        its own (oily fish) is not offered, because the recipe would sidestep the cap. The box needs the Blended table
-        and is not offered for children's portions yet. Until more lunches and dinners are written, the only recipes are
-        breakfasts, so every option has a breakfast and the rest of the day is other foods.
+        A recipe is offered only if every ingredient is switched on, fits your diet and is not a food to avoid for your
+        age or pregnancy status. Foods outside any recipe can be added only if they can be eaten as they are (not raw meat
+        or fish, not dry or uncooked grains, pulses or flour) and each costs the search a little (about 2% of one target),
+        so recipes come first and a loose food such as a banana or a glass of milk is used where it clearly helps. A
+        recipe's values per 100 g are its serving's values (worked out as below) over the serving's weight, and a nutrient
+        any ingredient lacks is left out, never zero. The search then runs as usual and the result is reported ingredient
+        by ingredient, as if you had added the foods yourself, so the totals, ranges and notes come from the food tables,
+        not from the recipe. A recipe with an ingredient that has a daily cap of its own (oily fish) is not offered,
+        because the recipe would sidestep the cap. The box needs the Blended table and is not offered for children's
+        portions yet. There are few recipes so far (ten breakfasts), so few sets meet every target; more are being added.
+      </p>
+      <p>
+        Recipes list each ingredient in the state it is eaten in, matching the food's own name (a cooked food's entry where
+        the table has one), so the table's values already allow for that cooking. They do not model what happens when a
+        food is cooked together with others, such as vitamins lost to a stew's liquid, so values for a cooked dish can be
+        off in those nutrients.
       </p>
       <p>
         A recipe's values per serving are its ingredients' values (per 100 g, under your chosen standard) × the grams
@@ -403,8 +409,7 @@ const basisLists = (s: typeof uk) => {
       <p>
         Amounts are as listed in the recipe, and each is in the state the food's table entry describes: cooked foods
         (boiled spinach, hard-boiled eggs) as cooked, rolled oats and nuts as dry or raw, and so on; the build refuses a
-        recipe whose stated state contradicts the food's name. Cooking changes some nutrients (vitamin C, for example);
-        that isn't allowed for. Allergens aren't separately flagged: the ingredients are listed, and bread and other
+        recipe whose stated state contradicts the food's name. Allergens aren't separately flagged: the ingredients are listed, and bread and other
         made-up foods may contain more than their names say.
       </p>
       <p>
@@ -490,8 +495,7 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
-    <li><strong>27 Nov 2026:</strong> recipe ideas added (a first ten breakfasts): under a suggested option or a day you build, recipes made from its foods are listed with their values per serving, worked out from the same food values. See "Recipe ideas" above.</li>
-    <li><strong>27 Nov 2026:</strong> a "Only combinations that include a recipe" box added under "Suggest foods for me": the search is given the recipes as foods and every option includes one. See "Recipe ideas" above.</li>
+        <li><strong>28 Nov 2026:</strong> recipes added (a first ten breakfasts): a "Only combinations that include a recipe" box under "Suggest foods for me" gives sets of recipes that meet every target, with their steps and values per serving. See "Recipes" above.</li>
     <li><strong>22 Nov 2026:</strong> the tool opens on the Planner; Food Finder is now at the tool's <code>finder/</code> address, and the old <code>planner/</code> address no longer works. BLS "ultra-heated" is read as UHT when foods are matched, so BLS UHT whole milk joins whole milk, and BLS and AFCD skimmed milk join one group (Common list 4,896 foods; Blended unchanged at 439).</li>
     <li><strong>20 Nov 2026:</strong> the two open questions from the spot check resolved. KFCDb vitamin D zeros in meat, fish and dairy foods are now missing (699 values); butter, milk powders and whole milk now take vitamin D from other tables, and three groups (butter; skimmed and whole milk powder) were added to the Blended table (439 foods, was 438). Blended energy is now worked out from the blended protein, fat, carbohydrate and fibre where that stays close to a table's published energy (UK 390, EU 403, US 175 of 439 foods; the US standard keeps USDA's Atwater energy otherwise); 33 foods keep the published value with a caveat. Common list 4,891 foods (was 4,884).</li>
     <li><strong>20 Nov 2026:</strong> the Blended table spot-checked: every blended value lies within its source records' values, and about 120 familiar foods were checked against their sources, with no errors. Two open questions: Korea's KFCDb gives 0 µg vitamin D for some animal foods that contain it (for example butter), and its documentation, which would say whether 0 means "not detected", isn't available; and because each nutrient is blended within its own definition, a food's energy and its protein, fat and carbohydrate can come from different tables and don't always add up (18 foods differ by more than 15%).</li>

@@ -206,32 +206,31 @@ test("options repeat foods, and say so, when the list is too short to vary", asy
   assert.ok(!plans[0].relaxed && plans.slice(1).every((p) => p.relaxed));
 });
 
-// "Recipes only": a recipe is a food whose one step is one serving, and the plan must hold at least one serving.
-const dish = (id: string, meal: string, per100g: Record<string, number>) =>
-  food(id, per100g, { recipeId: id, meal, unit: "serving", unitGrams: 100, step: 1, maxGrams: 100 });
+// "Recipes only": a recipe is a food in servings (halves, up to three), and the plan must hold at least one serving.
+const dish = (id: string, per100g: Record<string, number>) =>
+  food(id, per100g, { recipeId: id, unit: "serving", unitGrams: 100, step: 0.5, maxGrams: 300 });
 
 test("requireRecipe: the plan includes a recipe even when the other foods would do better", async () => {
-  const R = dish("R", "breakfast", { energy: 150, protein: 5, vitaminC: 0, salt: 0.2 });
+  const R = dish("R", { energy: 150, protein: 1, vitaminC: 0, salt: 3 });   // a poor food: salty, little protein
   const input = { foods: [A, B, C, R], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 4, options: 1 };
   const free = await plan(input, solve, keys);
   assert.ok(!free[0].items.some((i) => i.id === "R"), "without the rule the recipe isn't needed");
   const forced = await plan({ ...input, requireRecipe: true }, solve, keys);
   assert.equal(forced.length, 1);
-  assert.ok(forced[0].items.some((i) => i.id === "R"), "with the rule it is included");
-  assert.equal(forced[0].items.find((i) => i.id === "R")!.grams, 100);   // one serving
+  const r = forced[0].items.find((i) => i.id === "R");
+  assert.ok(r && r.grams >= 100, "with the rule it is included, at least one serving");
+  assert.equal(r!.grams % 50, 0);   // in halves of a serving
 });
 
-test("requireRecipe: at most one recipe for each meal, but a breakfast and a dinner can share a day", () => {
-  const b1 = dish("b1", "breakfast", { energy: 150, protein: 5 }), b2 = dish("b2", "breakfast", { energy: 150, protein: 5 });
-  const d1 = dish("d1", "dinner", { energy: 150, protein: 5 });
-  const lp = buildLp({ foods: [A, b1, b2, d1], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 4, options: 1, requireRecipe: true });
-  assert.match(lp, /needrecipe: n1 \+ n2 \+ n3 >= 1/);
-  assert.match(lp, /meal\d: n1 \+ n2 <= 1/);
-  assert.ok(!/meal\d: .*n3/.test(lp), "a lone dinner needs no cap");
+test("requireRecipe: several recipes can share a day, and the rule is one row over all recipes", () => {
+  const a = dish("a", { energy: 150, protein: 5 }), b = dish("b", { energy: 150, protein: 5 });
+  const lp = buildLp({ foods: [A, a, b], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 4, options: 1, requireRecipe: true });
+  assert.match(lp, /needrecipe: 0\.5 n1 \+ 0\.5 n2 >= 1/);
+  assert.ok(!lp.includes("meal"), "no rule limits recipes by meal");
 });
 
 test("without requireRecipe the model has no recipe rows", () => {
-  const R = dish("R", "breakfast", { energy: 150, protein: 5 });
+  const R = dish("R", { energy: 150, protein: 5 });
   const lp = buildLp({ foods: [A, R], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 2, options: 1 });
   assert.ok(!lp.includes("needrecipe"));
 });

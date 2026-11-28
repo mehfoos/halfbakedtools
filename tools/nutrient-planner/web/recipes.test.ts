@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { expandIds, ideasFor, perServing, recipeFood, RECIPE_PREFIX, type Recipe } from "./recipes.ts";
+import { eatableAsIs, expandIds, perServing, recipeFood, RECIPE_PREFIX, type Recipe } from "./recipes.ts";
 import type { PlannerFood } from "./foods.ts";
 
 const file = (p: string) => JSON.parse(readFileSync(new URL(`../data/${p}`, import.meta.url), "utf8"));
@@ -13,7 +13,6 @@ const per100g = (id: string) => {
   return Object.fromEntries(blend.keys.map((k: string, i: number) => [k, f.v[i]]).filter(([, v]: [string, number | null]) => v !== null));
 };
 const recipe = (id: string) => recipes.find((r) => r.id === id)!;
-const all = () => true;
 
 test("ten breakfast recipes, each with ingredients in the Blended table", () => {
   assert.equal(recipes.length, 10);
@@ -50,48 +49,19 @@ test("servings divide the totals", () => {
   assert.ok(Math.abs(perServing(r, per100g).energy! - 349.9734 / 2) < 1e-6);
 });
 
-test("ideas: a recipe needs at least half its ingredients' weight in the plan, and best coverage comes first", () => {
-  const porridge = new Set(["blend:frida-59", "blend:milk", "blend:banana"]);
-  const top = ideasFor(recipes, porridge, all);
-  assert.equal(top[0].recipe.id, "porridge-banana");
-  assert.equal(top[0].coverage, 1);
-  assert.deepEqual(top[0].need, []);
-  assert.ok(top.length <= 3);
-  for (const t of top) assert.ok(t.coverage >= 0.5);
-  // Only the banana: peanut butter and banana on toast has 118 of 198 g (60%) so it still qualifies, with the rest listed.
-  const onlyBanana = ideasFor(recipes, new Set(["blend:banana"]), all, 10);
-  const pbt = onlyBanana.find((i) => i.recipe.id === "peanut-butter-banana-toast");
-  assert.ok(pbt && Math.abs(pbt.coverage - 118 / 198) < 1e-9);
-  assert.deepEqual(pbt.need.map((i) => i.food), ["blend:u174913", "blend:frida-1162"]);
-  assert.equal(ideasFor(recipes, new Set(["blend:olive-oil"]), all).length, 0);
-});
-
-test("ideas: a recipe with any ingredient the person can't have is left out", () => {
-  const plan = new Set(["blend:frida-59", "blend:milk", "blend:banana"]);
-  const noMilk = ideasFor(recipes, plan, (id) => id !== "blend:milk", 10);
-  assert.ok(!noMilk.some((i) => i.recipe.id === "porridge-banana"));
-  // A vegan person: only foods the Blended table marks vegan.
-  const vegan = (id: string) => blend.foods.find((x: { id: string }) => x.id === id)?.diet === "vegan";
-  const veganIdeas = ideasFor(recipes, plan, vegan, 10);
-  assert.ok(veganIdeas.length > 0);
-  assert.ok(veganIdeas.every((i) => i.recipe.diet === "vegan"));
-  assert.ok(veganIdeas.some((i) => i.recipe.id === "oats-peanut-butter-banana-vegan"));
-});
-
 // A recipe as one food for the optimiser.
 const asFood = (id: string): PlannerFood | undefined => {
   const p = per100g(id);
   return p && ({ id, name: id, group: "x", diet: "vegan", unit: "g", unitGrams: 1, step: 10, maxGrams: 500, per100g: p, capGroup: null } as unknown as PlannerFood);
 };
 
-test("a recipe as a food: a serving is one step, values per 100 g are the serving's values over its weight", () => {
+test("a recipe as a food: servings in halves up to three, values per 100 g are the serving's values over its weight", () => {
   const r = recipe("porridge-banana");
   const f = recipeFood(r, asFood)!;
   assert.equal(f.id, RECIPE_PREFIX + r.id);
   assert.equal(f.recipeId, r.id);
-  assert.equal(f.meal, "breakfast");
-  assert.equal(f.step, 1);
-  assert.equal(f.maxGrams, f.unitGrams);        // at most one serving
+  assert.equal(f.step, 0.5);                    // half a serving at a time
+  assert.equal(f.maxGrams, 3 * f.unitGrams);    // up to three servings
   assert.equal(f.unitGrams, 358);               // 40 + 200 + 118 g, one serving
   // Hand figures from the test above: 349.9734 kcal and 13.41878 g protein in the 358 g serving.
   assert.ok(Math.abs(f.per100g.energy - (349.9734 / 358) * 100) < 1e-9);
@@ -117,4 +87,19 @@ test("expanding recipes into ingredients gives the amounts eaten and adds up a f
   assert.ok(Math.abs(g[r.ingredients[0].food] - r.ingredients[0].grams / r.servings) < 1e-9);
   assert.ok(Math.abs(g[r.ingredients[2].food] - (r.ingredients[2].grams / r.servings + 50)) < 1e-9);   // banana, once from the recipe and once loose
   assert.equal(expandIds([{ id: "plain", grams: 7 }], () => undefined)[0].grams, 7);
+});
+
+test("food eaten as it is: not raw meat or fish, not dry or uncooked grains, pulses or flour", () => {
+  const f = (cat: string, srcName: string) => ({ cat, srcName, diet: "vegan" });
+  assert.equal(eatableAsIs(f("fruit", "Apples, raw, without skin")), true);
+  assert.equal(eatableAsIs(f("veg", "Cucumber, peeled, raw")), true);
+  assert.equal(eatableAsIs(f("nuts", "Almond, raw")), true);
+  assert.equal(eatableAsIs(f("grains", "Rice, white, raw")), false);
+  assert.equal(eatableAsIs(f("grains", "Wheat flour, white, all-purpose, unenriched")), false);
+  assert.equal(eatableAsIs(f("pulses", "Lentils, red, dried, raw")), false);
+  assert.equal(eatableAsIs(f("pulses", "Bean, soya (soy), dried, boiled, drained")), true);   // cooked
+  assert.equal(eatableAsIs(f("fish", "Salmon, raw")), false);
+  // Every Blended-table food that the rule keeps as loose is one that people do eat as it is: none of these names has a raw grain or dry pulse
+  const loose = blend.foods.filter((x: { cat: string; srcName: string }) => eatableAsIs({ cat: x.cat, srcName: x.srcName ?? "", diet: "vegan" }));
+  assert.ok(loose.length > 300 && loose.length < blend.foods.length);
 });

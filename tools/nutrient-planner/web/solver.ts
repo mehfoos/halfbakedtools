@@ -31,8 +31,7 @@ export type Food = {
   capGroup?: string | null;           // foods in the same group share one daily cap (PlanInput.groupCaps)
   penalty?: number;                   // small cost of including this food at all (same units as a relative shortfall)
   per100g: Record<string, number>;
-  recipeId?: string;                  // set on a recipe offered as a food: one step is one serving (see recipes.ts recipeFood)
-  meal?: string;                      // a recipe's meal; at most one recipe a day per meal
+  recipeId?: string;                  // set on a recipe offered as a food: one unit is one serving (see recipes.ts recipeFood)
 };
 
 export type ResolvedTarget = {
@@ -211,13 +210,9 @@ export function buildLp(input: PlanInput, forbidden: string[][] = [], variety: V
     const members = foods.map((f, i) => [f, i] as const).filter(([f]) => f.capGroup === group);
     if (members.length) lines.push(` group${k}: ${members.map(([f, i]) => `${num(stepGrams(f))} n${i}`).join(" + ")} <= ${num(grams)}`);
   });
-  // Recipes: one step is one serving. A plan with "recipes only" needs at least one serving, and a day has at
-  // most one recipe for each meal (one breakfast, not three).
+  // Recipes: one unit is one serving. A plan with "recipes only" needs at least one serving in all.
   const recipes = foods.map((f, i) => [f, i] as const).filter(([f]) => f.recipeId);
-  if (input.requireRecipe && recipes.length) lines.push(` needrecipe: ${recipes.map(([, i]) => `n${i}`).join(" + ")} >= 1`);
-  const meals = new Map<string, number[]>();
-  recipes.forEach(([f, i]) => meals.set(f.meal ?? "", [...(meals.get(f.meal ?? "") ?? []), i]));
-  [...meals.values()].forEach((idx, k) => { if (idx.length > 1) lines.push(` meal${k}: ${idx.map((i) => `n${i}`).join(" + ")} <= 1`); });
+  if (input.requireRecipe && recipes.length) lines.push(` needrecipe: ${recipes.map(([f, i]) => `${num(f.step)} n${i}`).join(" + ")} >= 1`);
   forbidden.forEach((ids, k) => {
     const idx = ids.map((id) => foods.findIndex((f) => f.id === id)).filter((i) => i >= 0);
     if (!idx.length) return;   // none of that option's foods are in this list

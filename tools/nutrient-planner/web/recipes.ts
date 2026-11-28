@@ -12,35 +12,8 @@ export type Recipe = {
   source: { kind: string; note: string };
   ingredients: RecipeIngredient[]; steps: string[];
 };
-export type Idea = { recipe: Recipe; coverage: number; have: RecipeIngredient[]; need: RecipeIngredient[] };
-
 /** The nutrients shown for a recipe per serving. */
 export const SUMMARY_KEYS = ["energy", "protein", "fat", "carbohydrate", "fibre"] as const;
-/** A recipe is offered when the plan's foods make up at least this share of its ingredients by weight. */
-export const MIN_COVERAGE = 0.5;
-export const MAX_IDEAS = 3;
-
-/**
- * The recipes that use the plan's foods, best first: the larger the share (by weight) of a recipe's ingredients the
- * plan holds, the better, then the fewer foods left to add. Only the foods are compared, not the amounts. A recipe
- * with any ingredient the person can't have (`allowed` is false: another diet, a food to avoid, a food the table
- * in use doesn't hold) is left out.
- */
-export function ideasFor(recipes: Recipe[], inPlan: Set<string>, allowed: (foodId: string) => boolean, max = MAX_IDEAS, minCoverage = MIN_COVERAGE): Idea[] {
-  const out: Idea[] = [];
-  for (const recipe of recipes) {
-    if (!recipe.ingredients.every((i) => allowed(i.food))) continue;
-    const have = recipe.ingredients.filter((i) => inPlan.has(i.food));
-    if (!have.length) continue;
-    const grams = (list: RecipeIngredient[]) => list.reduce((s, i) => s + i.grams, 0);
-    const coverage = grams(have) / grams(recipe.ingredients);
-    if (coverage < minCoverage) continue;
-    out.push({ recipe, coverage, have, need: recipe.ingredients.filter((i) => !inPlan.has(i.food)) });
-  }
-  out.sort((a, b) => b.coverage - a.coverage || a.need.length - b.need.length || a.recipe.id.localeCompare(b.recipe.id));
-  return out.slice(0, max);
-}
-
 /**
  * A recipe's values per serving: the sum over its ingredients of (value per 100 g × grams ÷ 100), ÷ servings.
  * A nutrient is null (not available, never zero) if any ingredient has no value for it.
@@ -59,11 +32,26 @@ export function perServing(recipe: Recipe, per100g: (foodId: string) => Record<s
   return out;
 }
 
+/**
+ * Whether a food can be eaten as it is, so it may sit in a day next to the recipes. Raw meat and fish, and dry or
+ * uncooked grains, pulses and flours, can't; cooked foods, fruit, dairy, bread, nuts and salad vegetables can. (The
+ * table's raw meat, fish, eggs and unusual raw vegetables are already left out of the Planner's food list.)
+ */
+export const eatableAsIs = (f: { cat: string; srcName: string; diet: string }) => {
+  const uncooked = /\b(raw|uncooked|dry|dried|flour)\b/i.test(f.srcName) && !/\b(boiled|cooked|roasted)\b/i.test(f.srcName);
+  if (f.cat === "grains" || f.cat === "pulses" || f.cat === "cereals") return !uncooked;
+  if (f.cat === "meat" || f.cat === "fish") return !/\b(raw|uncooked)\b/i.test(f.srcName);
+  return true;
+};
+
 /** Ids of recipes offered to the optimiser as foods. */
 export const RECIPE_PREFIX = "recipe:";
 
+/** Servings of one recipe: in halves, up to this many. */
+export const RECIPE_STEP = 0.5, RECIPE_MAX_SERVINGS = 3;
+
 /**
- * A recipe as one food for the optimiser: a serving is its unit (and its largest amount), and its values per 100 g
+ * A recipe as one food for the optimiser: a serving is its unit (in halves, up to three), and its values per 100 g
  * are its ingredients' values added up for a serving, then divided by the serving's weight. A nutrient any
  * ingredient lacks is left out (not available, never zero). Null if an ingredient isn't in the table in use, or has a
  * daily cap of its own (such as oily fish), which a recipe would sidestep.
@@ -78,9 +66,9 @@ export function recipeFood(recipe: Recipe, get: (id: string) => PlannerFood | un
   for (const k of keys) if (per[k] !== null) per100g[k] = (per[k]! / servingGrams) * 100;
   return {
     id: RECIPE_PREFIX + recipe.id, name: recipe.title, group: "Recipes", diet: recipe.diet,
-    unit: "serving", unitGrams: servingGrams, step: 1, maxGrams: servingGrams, notes: null, capGroup: null,
+    unit: "serving", unitGrams: servingGrams, step: RECIPE_STEP, maxGrams: servingGrams * RECIPE_MAX_SERVINGS, notes: null, capGroup: null,
     per100g, cat: "dishes", label: "recipe", common: true, table: "blend", srcName: recipe.title, basic: true, q: null,
-    recipeId: recipe.id, meal: recipe.meal,
+    recipeId: recipe.id,
   };
 }
 

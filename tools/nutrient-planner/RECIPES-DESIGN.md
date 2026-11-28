@@ -37,15 +37,18 @@ One file per recipe in `tools/nutrient-planner/recipes/` (JSON, diffable):
 - Which table: the Blended food where one exists, else a named table; shown per ingredient on the recipe.
 
 ## How the Planner shows them
-- **Version 1 (no solver change):** after a plan, score each recipe by how much of its weight the plan's foods make
-  up, and show the top three as "ideas using these foods", each with its nutrients per serving and how it compares
-  with the plan. Diet and "foods to avoid" settings filter recipes out.
-- **Version 2 (built 27 Nov, on the owner's request for a "recipes only" tick box):** a recipe is offered to the
-  solver as one more food (`recipeFood`): one step is one serving and its values per 100 g are the serving's values over
-  its weight, a nutrient any ingredient lacks being left out. With the box ticked, the model needs at least one recipe
-  serving (`requireRecipe`) and allows at most one recipe a meal a day. Results are expanded back into ingredients
+- **Built (28 Nov, after the owner's review):** only a tick box. Unticked, no recipe is shown anywhere. Ticked, each
+  recipe is one more food for the solver (`recipeFood`): servings in halves up to three, values per 100 g from its
+  ingredients (a nutrient any ingredient lacks left out). Every option needs at least one recipe serving and must meet
+  every target; there are no meal slots. Loose foods are allowed only if they can be eaten as they are
+  (`eatableAsIs`) and cost the search a little, so recipes come first. Results are expanded back into ingredients
   (`expandIds`), so totals, ranges and notes are worked out food by food. Recipes with a capped ingredient (oily fish),
-  or any ingredient that is off, outside the diet or to be avoided, are not offered; not offered for children's portions.
+  or an ingredient that is off, outside the diet or to be avoided, are not offered; not offered for children's portions.
+- **Dropped:** the "recipe ideas" panel (recipes covering at least half of an option's foods): the owner saw no value in
+  a recipe that covers only part of a day.
+- **Recipe-writing rule:** list each ingredient in the state it is eaten in (a cooked food's own entry where the table
+  has one), so the table's values allow for that cooking. Cooking together in one dish is not modelled (stated on the
+  methods page).
 
 ## Checks
 Tests that every ingredient id exists in its table, that weights and servings are positive, that tags match the

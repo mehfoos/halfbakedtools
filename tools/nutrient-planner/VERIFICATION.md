@@ -170,7 +170,7 @@ against the production build: every page of the tool loads with no script errors
 and phone sizes, and with the default settings "Find combinations" finishes in about 4 seconds and shows results, in
 both engines. These are engine builds, not the Safari and Firefox apps or real phones.
 
-## Recipe ideas (checked 27 Nov 2026)
+## Recipes (checked 27-28 Nov 2026)
 First ten breakfast recipes (`pipeline/recipes/source/`). Each ingredient is a Blended-table food that exists, with its
 amount in the state the food's name describes (checked by `build_recipes.py` and its tests). Per-serving values are
 the page's own food values added up; porridge with banana (UK values, per serving) was worked out by hand and agrees
@@ -179,10 +179,13 @@ with the page: 349.97 kcal, 13.42 g protein, 6.67 g fat, 56.01 g carbohydrate, 6
 in the Blended table. Not checked: the recipes' methods against cooking practice beyond being simple, and the
 nutrient values of cooked dishes against analysed values.
 
-"Recipes only" search (27 Nov 2026): a recipe offered as a food has one serving as its step, and its values per 100 g
+"Recipes only" search (28 Nov 2026): a recipe offered as a food has servings in halves up to three, and its values per 100 g
 equal the serving's hand-worked values (porridge with banana, 358 g: 349.9734 kcal, 13.41878 g protein) over its weight
-(`web/recipes.test.ts`). A nutrient an ingredient lacks is left out of the recipe food, not zero. The model rows
-(at least one recipe serving, at most one recipe a meal) are checked on the model text, and a real HiGHS solve shows a
-plan includes a recipe only when asked (`web/solver.test.ts`). Expanding a recipe back to ingredients adds up a food
-that appears twice (tested). Run in a browser on the built site: with the box ticked every option included a recipe and
-there were no page errors. Not checked: how the search behaves with lunches and dinners, which are not written yet.
+(`web/recipes.test.ts`). A nutrient an ingredient lacks is left out of the recipe food, not zero. The model row (at
+least one recipe serving) is checked on the model text, and a real HiGHS solve shows a plan includes a recipe only when
+asked (`web/solver.test.ts`). Expanding a recipe back to ingredients adds up a food that appears twice (tested). The
+"eaten as it is" rule is tested on example names and on the Blended table (it keeps over 300 of 439 foods). Run in a
+browser on the built site: with the box ticked, one option was found, four recipes that meet every target, with no page
+errors. Not checked: how the search behaves with lunches and dinners, which are not written yet; the "eaten as it is"
+list by the owner (to review); the recipes' ingredient states against cooked entries (ingredients are not yet rewritten
+to cooked entries).
