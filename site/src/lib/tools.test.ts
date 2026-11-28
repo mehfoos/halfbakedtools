@@ -19,12 +19,14 @@ const walk = (dir: string): string[] => !existsSync(dir) ? [] : readdirSync(dir)
 for (const slug of folders) {
   const dir = join(TOOLS, slug);
   const template = slug.startsWith("_");
+  // A tool in planning has no tool.json yet: it isn't on the site, and only its references are checked.
+  const planned = !existsSync(join(dir, "tool.json"));
 
-  test(`${slug}: has README, DECISIONS and VERIFICATION files`, () => {
+  if (!planned) test(`${slug}: has README, DECISIONS and VERIFICATION files`, () => {
     for (const f of ["README.md", "DECISIONS.md", "VERIFICATION.md"]) assert.ok(existsSync(join(dir, f)), `missing ${f}`);
   });
 
-  test(`${slug}: tool.json is complete and matches its pages`, () => {
+  if (!planned) test(`${slug}: tool.json is complete and matches its pages`, () => {
     const t = json(join(dir, "tool.json"));
     if (!template) assert.equal(t.slug, slug);
     for (const k of ["name", "summary", "topic", "status", "added", "pages"]) assert.ok(t[k], `missing ${k}`);
@@ -47,8 +49,8 @@ for (const slug of folders) {
     const code = walk(dir).filter((f) => /\.(astro|ts)$/.test(f)).map((f) => readFileSync(f, "utf8")).join("\n");
     const cited = new Set([...code.matchAll(/cite\(\s*"([^"]+)"/g)].map((m) => m[1]));
     for (const c of cited) assert.ok(ids.includes(c), `cites unknown reference "${c}"`);
-    const health = json(join(dir, "tool.json")).health;
-    assert.equal(typeof health, "boolean", 'tool.json needs "health": true or false (does it give health information?)');
+    const health = planned ? undefined : json(join(dir, "tool.json")).health;
+    if (!planned) assert.equal(typeof health, "boolean", 'tool.json needs "health": true or false (does it give health information?)');
     for (const r of refs) {
       assert.match(r.url, /^https:\/\//, `${r.id}: needs an https link to the original`);
       // Layer 1: when the original was last read and checked. null is allowed only for entries older than this rule,
@@ -80,7 +82,7 @@ for (const slug of folders) {
   });
 
   // Every tool records its method in full on a methods page (AGENTS.md, principle 3).
-  test(`${slug}: has a methods page`, () => {
+  if (!planned) test(`${slug}: has a methods page`, () => {
     const pages = json(join(dir, "tool.json")).pages.map((p: { page: string }) => p.page);
     assert.ok(pages.includes("methods"), "every tool needs a pages/methods.astro page recording its full method");
   });

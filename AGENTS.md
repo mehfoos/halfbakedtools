@@ -26,11 +26,9 @@ Its value is that people can check the work, so it is honest about what it does 
    visitor's result come from it, its licence allows it, and the tool is a health tool or the source is hard to get
    again; otherwise the reference says why not. **Never commit reference files** (PDFs, spreadsheets, datasets, zips,
    saved web pages) on any branch: they stay in the history for good. If a download is blocked, ask the owner; never
-   work around it (a page the owner's Chrome opens through the Claude in Chrome extension counts as reachable).
-   Owner's copies are saved through the owner's Chrome into the private folder's `_inbox` and filed with the Drive
-   connector (`scripts/browser_snapshot.js`, `scripts/browser_save_file.js`). How to do all this:
-   `sources/README.md`. Each tool's methods page records its method well enough
-   to reproduce any result by hand, and is updated in the same commit as any change to the method.
+   work around it (a page the owner's Chrome opens counts as reachable). How to do all this: `sources/README.md`.
+   Each tool's methods page records its method well enough to reproduce any result by hand, and is updated in the
+   same commit as any change to the method.
 4. **Private.** Nothing a visitor enters or opens leaves their browser. No cookies, analytics, accounts, third-party
    scripts, fonts or embeds; libraries are served from this site. Settings live in the page address and can be
    exported as a file; local storage only if the visitor opts in, and it can be cleared in one click. A tool that
@@ -61,6 +59,9 @@ Its value is that people can check the work, so it is honest about what it does 
   `DECISIONS.md`.
 
 ## Adding a tool
+
+A tool being planned may start as `tools/<slug>/` with only `references.json`: without `tool.json` it isn't on the
+site, and the tests check only its references.
 
 1. `cp -r tools/_template tools/<slug>` (lower-case words and hyphens) and fill in `tool.json`; `health` is `true`
    if people may act on the tool's information for their health.
