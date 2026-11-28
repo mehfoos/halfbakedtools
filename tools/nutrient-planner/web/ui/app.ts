@@ -127,7 +127,13 @@ export function createApp(root: HTMLElement, data: FoodsData, standards: Standar
 
     tableId: () => app.s.source || defaultTable(app.tables, app.person().standard.id),
     table: () => app.tables.find((t) => t.id === app.tableId()),
-    extraIds: () => (app.tableId() === "blend" ? app.s.extra.filter((id) => id !== "blend" && app.tables.some((t) => t.id === id)) : []),
+    // By default the Blended table comes with USDA (the widest table) and the standard's own table (CoFID for UK, BLS for EU).
+    extraIds: () => {
+      if (app.tableId() !== "blend") return [];
+      const std = app.person().standard.id;
+      const list = app.s.extra ?? ["usda", ...app.tables.filter((t) => t.standards?.includes(std)).map((t) => t.id)];
+      return [...new Set(list)].filter((id) => id !== "blend" && app.tables.some((t) => t.id === id));
+    },
     dataKey: () => [app.tableId(), ...app.extraIds()].join("+"),
     setData(next) {
       // Nutrient definitions and categories are the same in every table file; only the foods change.

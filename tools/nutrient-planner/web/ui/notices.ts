@@ -58,8 +58,18 @@ function addedNotes(app: App, items: Item[]) {
   if (!foods.length) return "";
   const title = (id: string) => app.tables.find((t) => t.id === id)?.title ?? id;
   const code = (f: Item["food"]) => (f.table === "usda" ? f.fdcId : f.src?.code) ?? "";
+  // Their values are as published, under their table's definitions: say where those differ (USDA is the reference).
+  const defs = [...new Set(foods.map((f) => f.table))].map((t) => {
+    // USDA is the reference the other tables are described against, but its US definitions differ from UK and EU targets.
+    const d = t === "usda" && app.person().standard.id !== "us"
+      ? { vitaminA: "Retinol activity equivalents (the US definition; UK and EU targets use retinol equivalents, which read higher for foods with carotenes)", folate: "Dietary folate equivalents (the US definition; reads higher than total folate for foods with added folic acid)" }
+      : app.data.definitionsByTable?.[t] ?? {};
+    const keys = Object.keys(d).filter((k) => app.nutrientMeta.has(k));
+    return keys.length ? `${esc(title(t))}: ${keys.map((k) => `${esc(app.nutrientMeta.get(k)!.label)}: ${esc(d[k])}`).join("; ")}.` : "";
+  }).filter(Boolean);
   return `<details class="small sans"><summary>${foods.length} food${foods.length === 1 ? "" : "s"} from a single table</summary><div class="details-body"><p>Not in the Blended table, so these use one table's values as published: ${
-    foods.map((f) => `<b>${esc(f.name)}</b>: ${esc(title(f.table))} ${esc(code(f))}, “${esc(f.srcName)}”`).join("; ")}.</p></div></details>`;
+    foods.map((f) => `<b>${esc(f.name)}</b>: ${esc(title(f.table))} ${esc(code(f))}, “${esc(f.srcName)}”`).join("; ")}.</p>${
+    defs.length ? caveat("assumption", `These values are compared with the targets without conversion, so where the table defines a nutrient differently from the target, the comparison is approximate. Tables also differ by more than 10% for about half the foods they share, which is as much as these definitions do. Where the definitions differ: ${defs.join(" ")}`) : ""}</div></details>`;
 }
 
 /** The values the food table labels for the foods in a day (estimated, recipe, borrowed, trace, below a limit). */

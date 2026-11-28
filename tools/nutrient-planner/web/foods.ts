@@ -19,6 +19,7 @@ export type FoodsData = {
   table?: string;
   extra?: string[];                       // the Blended table with other tables' foods added (mergeTables)
   labelsByTable?: Record<string, Record<string, string>>;   // with added tables: each table's own value labels
+  definitionsByTable?: Record<string, Record<string, string>>;   // with added tables: where each defines a nutrient differently from USDA
   definitions?: Record<string, string>;   // how the table defines nutrients, where that differs from USDA
   labels?: Record<string, string>;        // what each value label (a food's `q`) means, in the table's words
   nutrients: NutrientDef[];
@@ -59,7 +60,8 @@ export function mergeTables(blend: FoodsData, others: FoodsData[], tag: (table: 
   const foods = all.map((f) => (f.table !== "blend" && count.get(f.name)! > 1 ? { ...f, name: `${f.name}, ${tag(f.table)}` } : f));
   const cats = new Map([...blend.categories, ...others.flatMap((d) => d.categories)].map((c) => [c.id, c]));
   const labelsByTable = Object.fromEntries([blend, ...others].map((d) => [d.table ?? "usda", d.labels ?? {}]));
-  return { ...blend, extra: others.map((d) => d.table ?? "usda"), labelsByTable, categories: [...cats.values()], foods };
+  const definitionsByTable = Object.fromEntries(others.map((d) => [d.table ?? "usda", d.definitions ?? {}]));
+  return { ...blend, extra: others.map((d) => d.table ?? "usda"), labelsByTable, definitionsByTable, categories: [...cats.values()], foods };
 }
 
 /** Unpack a table's food file. `more` (Food Finder) adds the table's other foods, with the same nutrient keys. */
