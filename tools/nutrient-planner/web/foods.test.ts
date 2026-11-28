@@ -191,3 +191,14 @@ test("Blended table with no other tables is unchanged", () => {
   const blend = unpack(JSON.parse(readFileSync(new URL("foods-blend.json", dir), "utf8")));
   assert.equal(mergeTables(blend, []).foods.length, blend.foods.length);
 });
+
+test("sensibleMax: fruit, dense fruit and one food's share of the day's energy", async () => {
+  const { sensibleMax } = await import("./foods.ts");
+  const base = { maxGrams: 400, step: 10, unitGrams: 1 };
+  assert.equal(sensibleMax({ ...base, cat: "fruit", per100g: { energy: 50 } }, 2000), 240);
+  assert.equal(sensibleMax({ ...base, cat: "fruit", per100g: { energy: 240 } }, 2000), 60);     // tamarind, dried fruit
+  assert.equal(sensibleMax({ ...base, cat: "grains", per100g: { energy: 350 } }, 2000), 140);   // a quarter of 2,000 kcal
+  assert.equal(sensibleMax({ ...base, cat: "pulses", per100g: { energy: 100 } }, 2000), 240);
+  assert.equal(sensibleMax({ ...base, cat: "veg", per100g: {} }, 2000), 400);                   // no energy value: unchanged
+  assert.equal(sensibleMax({ ...base, cat: "veg", per100g: { energy: 20 } }, 2000), 400);       // never raised above the food's own cap
+});

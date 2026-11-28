@@ -255,3 +255,19 @@ export function scaledMax(f: { maxGrams: number; step: number; unitGrams: number
   const step = f.step * f.unitGrams;
   return factor >= 1 ? f.maxGrams : Math.max(step, Math.floor((f.maxGrams * factor) / step + 1e-9) * step);
 }
+
+/**
+ * Planner rules of thumb for amounts a single food can reach in one day (not official limits): fruit and cooked pulses up to three
+ * 80 g portions; energy-dense fruit (150 kcal or more per 100 g: dried fruit, tamarind) up to two 30 g portions; and no
+ * food more than a quarter of the day's top calories. They keep a suggestion from leaning on one unusual food.
+ */
+export const PULSE_MAX_GRAMS = 240, FRUIT_MAX_GRAMS = 240, DENSE_FRUIT_MAX_GRAMS = 60, DENSE_KCAL_PER_100G = 150, MAX_ENERGY_SHARE = 0.25;
+export function sensibleMax(f: { maxGrams: number; step: number; unitGrams: number; cat?: string; per100g: Record<string, number> }, energyHigh: number) {
+  const kcal = f.per100g.energy;
+  let cap = f.maxGrams;
+  if (f.cat === "fruit") cap = Math.min(cap, kcal !== undefined && kcal >= DENSE_KCAL_PER_100G ? DENSE_FRUIT_MAX_GRAMS : FRUIT_MAX_GRAMS);
+  if (f.cat === "pulses") cap = Math.min(cap, PULSE_MAX_GRAMS);
+  if (kcal && kcal > 0 && energyHigh > 0) cap = Math.min(cap, (MAX_ENERGY_SHARE * energyHigh * 100) / kcal);
+  const step = f.step * f.unitGrams;
+  return Math.min(f.maxGrams, Math.max(step, Math.floor(cap / step + 1e-9) * step));
+}

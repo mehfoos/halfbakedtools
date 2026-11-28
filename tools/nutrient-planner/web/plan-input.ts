@@ -5,7 +5,7 @@
 //   - less familiar foods carry a small penalty;
 //   - vitamin D is not planned for unless the person asks.
 import { splitAssessable, type PlanInput, type ResolvedTarget } from "./solver.ts";
-import { GROUP_CAPS, avoidReason, avoidReasons, familiarityPenalty, portionFactor, scaledMax, type PlannerFood } from "./foods.ts";
+import { GROUP_CAPS, avoidReason, avoidReasons, familiarityPenalty, portionFactor, scaledMax, sensibleMax, type PlannerFood } from "./foods.ts";
 import type { Person } from "./person.ts";
 import type { Settings } from "./state.ts";
 
@@ -15,7 +15,8 @@ export function planInput(selected: PlannerFood[], targets: ResolvedTarget[], s:
   const { assessable } = splitAssessable(targets, selected);
   const factor = portionFactor(s.age, person.midKcal);
   const foods = selected.filter((f) => !avoidReason(f, who))
-    .map((f) => ({ ...f, maxGrams: factor < 1 ? scaledMax(f, factor) : f.maxGrams, penalty: familiarityPenalty(f, s.n) }));
+    .map((f) => ({ ...f, maxGrams: factor < 1 ? scaledMax(f, factor) : f.maxGrams, penalty: familiarityPenalty(f, s.n) }))
+    .map((f) => f.recipeId ? f : { ...f, maxGrams: sensibleMax(f, person.band.high) });
   const groupCaps = Object.fromEntries(Object.entries(GROUP_CAPS)
     .map(([g, v]) => [g, factor < 1 ? Math.max(10, Math.floor((v * factor) / 10) * 10) : v]));
   return {
