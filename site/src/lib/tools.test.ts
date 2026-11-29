@@ -68,6 +68,12 @@ for (const slug of folders) {
           `${r.id}: ${c.file} can't be redistributed, so it must not be in sources/archive.json`);
       }
       assert.ok(!JSON.stringify(r).match(/drive\.google|docs\.google/), `${r.id}: never record where the owner's copies are stored`);
+      // Optional Internet Archive snapshot of the original: a Wayback Machine link and the snapshot's date.
+      const wa = (r as { webArchive?: { url: string; date: string } }).webArchive;
+      if (wa) {
+        assert.match(wa.url, /^https:\/\/web\.archive\.org\/web\/\d{14}\//, `${r.id}: webArchive.url must be a Wayback Machine snapshot link`);
+        assert.equal(wa.url.slice(28, 36), wa.date.replace(/-/g, ""), `${r.id}: webArchive.date must match the snapshot's timestamp`);
+      }
       // Layer 3: a public copy, or the reason there isn't one.
       for (const a of r.archive) assert.ok(a.asset || a.release, `${r.id}: public copies are release files ({"asset": ...})`);
       for (const a of r.archive) if (a.asset && !template) assert.ok(registry.has(a.asset), `${r.id}: ${a.asset} is not listed in sources/archive.json`);

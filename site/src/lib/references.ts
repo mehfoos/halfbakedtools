@@ -14,6 +14,9 @@ import { site } from "../site.config.ts";
 // archive entries: asset = a file of the "source-archive" release (sources/archive.json); release = a link to another
 // release asset (older USDA snapshots).
 type Archive = { label?: string; asset?: string; release?: string; fetch?: string | string[]; render?: boolean };
+// webArchive: an Internet Archive (Wayback Machine) snapshot of the original that already existed when the reference
+// was checked; optional, a convenience link only, never a substitute for the owner's copy (owner, 29 Nov 2026).
+export type WebArchive = { url: string; date: string };
 // folder: "shared" for a source several tools cite (otherwise the tool's own folder); manual: why it needs a browser.
 export type OwnerCopy = {
   file: string; sha256?: string; label?: string; fetch?: string; pending?: boolean; folder?: "shared"; manual?: string;
@@ -24,6 +27,7 @@ export type Source = {
   licence: string; usedFor: string;
   accessed: string | null;         // ISO date the original was last read and checked; null = not recorded (older entries)
   archive: Archive[];
+  webArchive?: WebArchive;
   noPublicCopy?: NoPublicCopy;
   ownerCopy: OwnerCopy[] | "pending";
 };
@@ -60,6 +64,7 @@ export function entryHtml(s: Source): string {
   const copies: string[] = [];
   if (links.length) copies.push(links.join(" · "));
   else if (s.archive.length) copies.push(`<span class="muted">Public copy not yet available</span>`);
+  if (s.webArchive) copies.push(`<a href="${esc(s.webArchive.url)}">Internet Archive snapshot</a> (${ieeeDate(s.webArchive.date)})`);
   if (s.noPublicCopy) copies.push(`${NO_PUBLIC[s.noPublicCopy.why]} (${esc(s.noPublicCopy.note)})`);
   // The owner's copy is mentioned only once every file of it is saved. Its checksum is shown only where there is no
   // public copy, since a public copy's checksum is already listed with the release.
