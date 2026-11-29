@@ -28,7 +28,7 @@ export const BODIES: Body[] = [
   { code: "NZFH", name: "National Centre for Early Prevention", country: "Germany", refs: ["nzfh-schreibabys"] },
   { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-baby-colic"] },
   { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-spadbarnskolik"] },
-  { code: "HNZ", name: "Health New Zealand | Te Whatu Ora", country: "New Zealand", refs: ["healthnz-power-to-protect"] },
+  { code: "HNZ", name: "Health New Zealand (Te Whatu Ora)", country: "New Zealand", refs: ["healthnz-power-to-protect"] },
   { code: "BR", name: "Ministry of Health (Ministério da Saúde)", country: "Brazil", refs: ["br-caderneta-crianca-7ed"] },
   { code: "TWN", name: "Health Promotion Administration", country: "Taiwan", refs: ["hpa-child-health-handbook-2026"] },
   { code: "UY", name: "Uruguay Crece Contigo and the Ministry of Public Health", country: "Uruguay", refs: ["ucc-hola-bebe"] },
