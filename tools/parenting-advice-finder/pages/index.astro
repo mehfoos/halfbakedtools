@@ -1,0 +1,129 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { referencesFor } from "@site/lib/references.ts";
+import { site } from "@site/site.config.ts";
+import references from "../references.json";
+import {
+  BODIES, BODY, POINTS, SECTIONS, SIGNPOST, TRANSLATED, FRESHNESS_FLAGS, bodiesOf, refsOf, labelFor, type Point,
+} from "../web/crying-0-3m.ts";
+const { cite } = referencesFor(references);
+const urlOf = Object.fromEntries(references.sources.map((s) => [s.id, s.url]));
+// "Body [n]" for every body that says it, in reference order.
+const whoSays = (says: Point["says"]) => bodiesOf(says)
+  .map((c) => `<abbr title="${BODY[c].name}, ${BODY[c].country}">${c}</abbr> ${cite(...refsOf(says, c))}`).join(", ");
+// Link text for a signposted page: the body, or the publication where a body has two (the Netherlands).
+const REF_NAME: Record<string, string> = { "thuisarts-baby-huilt": "Thuisarts", "jgz-excessief-huilen-2025": "Dutch youth health care guideline" };
+const linkName = (says: Point["says"], c: keyof typeof BODY) => {
+  const r = refsOf(says, c);
+  return `${r.length === 1 && REF_NAME[r[0]] ? REF_NAME[r[0]] : BODY[c].name} (${BODY[c].country})`;
+};
+const translated = (says: Point["says"]) => bodiesOf(says).some((c) => TRANSLATED.includes(c));
+const national = BODIES.filter((b) => b.country !== "International");
+const LAST_CHECKED = "29 November 2026";
+const errorUrl = site.issueUrl("", "Parenting Advice Finder: error in Crying, 0 to 3 months");
+---
+<ToolLayout slug="parenting-advice-finder" page="index">
+  <section class="worried" aria-labelledby="worried-title">
+    <h2 id="worried-title">If you're worried right now</h2>
+    <p><strong>About your baby's health:</strong> call your local emergency number, or contact your doctor or local health service.</p>
+    <p><strong>Feeling overwhelmed:</strong> put your baby down somewhere safe, such as their cot, and step away for a few minutes. Never shake a baby. (<a href="#P2">Who says this</a>)</p>
+    <p><strong>Someone to talk to:</strong> <a href="https://findahelpline.com/">Find A Helpline</a> lists free, confidential helplines in many countries, including for parents. It is not for medical emergencies.</p>
+  </section>
+
+  <h1>Crying: 0 to 3 months</h1>
+  <p class="lede">What public health and professional bodies advise parents of a crying baby, side by side, with every point linked to the bodies that say it.</p>
+  <p class="small muted sans">Collated from {BODIES.length} independent bodies: {national.length} national bodies in {national.length} countries, plus UNICEF and WHO. Last checked against sources: {LAST_CHECKED}. This site doesn't add advice of its own; see <a href="methods/">Methods and sources</a> for how points were chosen and labelled.</p>
+  <p class="small sans">Flagged sources: <Fragment set:html={FRESHNESS_FLAGS.map((f) => `${BODY[f.body].name} (${f.flag})`).join("; ")} />.</p>
+  <Caveat kind="translated">Pages from the Netherlands, Denmark, Spain, France, Germany and Sweden were translated by this site, not by their publishers. Points that rely on them are marked.</Caveat>
+
+  <details class="narrow" id="narrow">
+    <summary>Narrow it down (optional)</summary>
+    <div class="details-body">
+      <p class="small muted sans">Your answers only reorder and highlight the advice below; nothing is hidden, and nothing leaves your browser. They are kept in the page address.</p>
+      <fieldset>
+        <legend>What would help most right now?</legend>
+        <label><input type="radio" name="focus" value="" checked /> Just reading</label>
+        <label><input type="radio" name="focus" value="calm" /> Ideas to calm my baby</label>
+        <label><input type="radio" name="focus" value="cope" /> Coping myself</label>
+        <label><input type="radio" name="focus" value="help" /> Knowing when to get help</label>
+      </fieldset>
+      <fieldset>
+        <legend>Has a doctor, nurse or health visitor seen your baby about the crying?</legend>
+        <label><input type="radio" name="seen" value="" checked /> Rather not say</label>
+        <label><input type="radio" name="seen" value="yes" /> Yes</label>
+        <label><input type="radio" name="seen" value="no" /> No, or not sure</label>
+      </fieldset>
+    </div>
+  </details>
+
+  <div id="advice" class="advice">
+    {SECTIONS.map((s) => (
+      <section class="advice-section" id={`section-${s.id}`} data-section={s.id}>
+        <h2>{s.title}</h2>
+        {s.intro && <p class="small muted sans">{s.intro}</p>}
+        {POINTS.filter((p) => p.section === s.id).map((p) => (
+          <article class="point" id={p.id} data-focus={p.focus}>
+            <p class="point-text">{p.text}</p>
+            <p class="point-label sans small"><span class="tag">{labelFor(p)}</span></p>
+            <p class="point-who sans small">Said by: <Fragment set:html={whoSays(p.says)} />{translated(p.says) && <span class="muted"> (some translated by this site)</span>}</p>
+            {p.note && <p class="point-note sans small">{p.note}</p>}
+            {p.detail && (
+              <details class="point-detail">
+                <summary>What each body says</summary>
+                <div class="details-body"><ul class="small sans">
+                  {bodiesOf(p.says).filter((c) => p.detail![c]).map((c) => (
+                    <li><strong>{c}</strong> <Fragment set:html={cite(...refsOf(p.says, c))} />: {p.detail![c]}</li>
+                  ))}
+                </ul></div>
+              </details>
+            )}
+          </article>
+        ))}
+        {s.id === "feeding" && (
+          <p class="signpost sans small">Medicines, remedies and colic products are for a doctor, nurse or pharmacist to advise on. These bodies' own pages cover them: <Fragment set:html={bodiesOf(SIGNPOST.remedies.says).map((c) => `<a href="${urlOf[refsOf(SIGNPOST.remedies.says, c)[0]]}">${linkName(SIGNPOST.remedies.says, c)}</a> ${cite(...refsOf(SIGNPOST.remedies.says, c))}`).join(", ")} />.</p>
+        )}
+        {s.id === "yourself" && (
+          <p class="signpost sans small">Helplines are national; <a href="https://findahelpline.com/">Find A Helpline</a> lists them by country.</p>
+        )}
+        {s.id === "help" && (
+          <div class="signpost sans">
+            <p><strong>If you're worried about your baby's health, see your doctor or your local health service.</strong></p>
+            <p class="small">The signs that need medical advice, and how urgently, differ between bodies, so this site doesn't list them. These bodies' own pages do: <Fragment set:html={bodiesOf(SIGNPOST.help.says).map((c) => `<a href="${urlOf[refsOf(SIGNPOST.help.says, c)[0]]}">${linkName(SIGNPOST.help.says, c)}</a> ${cite(...refsOf(SIGNPOST.help.says, c))}`).join(", ")} />.</p>
+          </div>
+        )}
+      </section>
+    ))}
+  </div>
+
+  <h2>Limits</h2>
+  <ul class="prose small">
+    <li>This is a collation of what bodies have published for parents, not medical advice, and not a diagnosis. It can't tell you what is wrong with your baby.</li>
+    <li>Bodies' pages change. Each was read on the date in the references below; check the original if something matters to you.</li>
+    <li>Bodies that write their own text still draw on many of the same studies, so agreement between them is not separate evidence.</li>
+    <li>Coverage is mostly Europe, North America, Australia and Singapore; see <a href="methods/">Methods and sources</a> for the gaps.</li>
+  </ul>
+  <p class="small sans">Found an error? <a href={errorUrl}>Report it</a> (a GitHub account is needed).</p>
+
+  <script>
+    import { start } from "../web/main.ts";
+    start(document);
+  </script>
+</ToolLayout>
+
+<style>
+  .worried { border: 2px solid var(--bad); background: var(--bad-soft); padding: 10px 14px; margin: 0 0 18px; font-family: var(--sans); }
+  .worried h2 { margin: 0 0 6px; font-size: 1.15rem; color: var(--bad); }
+  .worried p { margin: 4px 0; }
+  .advice { display: flex; flex-direction: column; }
+  .advice-section.highlight { outline: 3px solid var(--navy); outline-offset: 6px; }
+  .point { border-left: 4px solid var(--line); padding: 4px 0 4px 12px; margin: 12px 0; }
+  .point.highlight { border-left-color: var(--navy); background: #eef0fb; }
+  .point-text { margin: 0 0 4px; font-weight: 600; }
+  .point-label, .point-who, .point-note { margin: 2px 0; }
+  .point-note { color: var(--muted); }
+  .signpost { border-left: 4px solid var(--navy); padding: 4px 0 4px 12px; margin: 12px 0; }
+  .narrow fieldset { border: 0; padding: 0; margin: 0 0 10px; font-family: var(--sans); }
+  .narrow legend { font-weight: 700; margin-bottom: 4px; }
+  .narrow label { display: block; padding: 2px 0; }
+</style>

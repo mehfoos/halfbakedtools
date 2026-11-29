@@ -1,0 +1,72 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import { BODIES, BODY, POINTS, SIGNPOST, TRANSLATED, FRESHNESS_FLAGS, bodiesOf, labelFor } from "../web/crying-0-3m.ts";
+const { cite } = referencesFor(references);
+const post = Object.fromEntries(references.sources.map((s) => [s.id, s.post]));
+const shown = POINTS.length;
+const counts = { wide: POINTS.filter((p) => bodiesOf(p.says).length >= 3).length,
+  two: POINTS.filter((p) => bodiesOf(p.says).length === 2).length,
+  one: POINTS.filter((p) => bodiesOf(p.says).length === 1).length };
+// Read from the module, so this page can't drift from what the topic page shows.
+---
+<ToolLayout slug="parenting-advice-finder" page="methods">
+  <h1>Methods and sources</h1>
+
+  <h2>Inputs and defaults</h2>
+  <p>The page shows everything by default. Two optional questions ("Narrow it down") move sections up and highlight points; they never hide anything. "What would help most right now?" moves soothing and feeding ideas, looking after yourself and safety, or when to get help to the top. "Has a doctor, nurse or health visitor seen your baby about the crying?": "No, or not sure" moves "When to get help" up and highlights its first point. The answers are kept in the page address and nothing is sent anywhere.</p>
+
+  <h2>Data</h2>
+  <p>Only advice published for parents by public health bodies and professional bodies is used. Books by one author, magazines, blogs, company pages and research papers are not sources of advice here, and the site doesn't interpret research itself. Bodies count separately only if they wrote their own text: pages that repeat another body's advice count once.</p>
+  <table class="small sans">
+    <thead><tr><th>Body</th><th>Country</th><th>Page and its own date</th><th>Language</th></tr></thead>
+    <tbody>
+      {BODIES.map((b) => (
+        <tr><td>{b.name === b.code ? b.name : `${b.name} (${b.code})`}</td><td>{b.country}</td>
+          <td>{b.refs.map((r) => <span><Fragment set:html={post[r]} /> <Fragment set:html={cite(r)} /><br /></span>)}</td>
+          <td>{TRANSLATED.includes(b.code) ? "Not English; translated by this site" : "English"}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p>The Netherlands has two publications, Thuisarts (the Dutch GP society's site for patients) and the parent summary of the youth health care guideline "Excessief huilen", counted as one body because the summary points parents to Thuisarts. Regional versions of Sweden's 1177 share one text and count once. WHO is used only for its formal guideline, which is written for health workers and policymakers, not parents. Each body's text was compared with every other body's (29 Nov 2026): no passage of advice is shared.</p>
+  <p>Flagged, because the page has no date or is older than 10 years: {FRESHNESS_FLAGS.map((f) => `${BODY[f.body].name}: ${f.flag}`).join("; ")}.</p>
+
+  <h2>How it works</h2>
+  <p>Each body's page was read in full and every piece of advice for babies aged 0 to 3 months was noted. Advice saying the same thing was grouped into one point; a body is listed for a point only if its own text says it for this age. Where a point groups several ideas (for example "rocking, walking or a ride in the pram"), a body is listed if it says at least one of them, and the point's note says where bodies differ. Numbers appear only where a body states them, shown body by body under "What each body says".</p>
+  <p>Each point carries one label, counted in independent bodies:</p>
+  <table class="small sans">
+    <thead><tr><th>Label shown</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td>Widely agreed · [n] independent bodies</td><td>3 or more bodies say it and none contradicts it</td></tr>
+      <tr><td>Agreed by 2 independent bodies</td><td>2 bodies say it and none contradicts it</td></tr>
+      <tr><td>Bodies differ · [A, B] vs [C, D]</td><td>At least 2 bodies on each side (none so far for this topic)</td></tr>
+      <tr><td>Only [body] addresses this</td><td>One body, safety-related, and no body contradicts it</td></tr>
+      <tr><td>(not shown)</td><td>One body only and not safety-related; or one body disagreeing with the rest on a point that isn't about safety</td></tr>
+    </tbody>
+  </table>
+  <p>This topic has {shown} points: {counts.wide} widely agreed, {counts.two} agreed by 2, and {counts.one} safety points from one body. The labels are worked out from the list of bodies by the page's code, so they always match it. Worked example: "Never shake a baby" is said by {bodiesOf(POINTS.find((p) => p.id === "X1")!.says).length} bodies, so it is labelled "{labelFor(POINTS.find((p) => p.id === "X1")!)}".</p>
+
+  <h2>Missing data, assumptions and exclusions</h2>
+  <ul class="prose">
+    <li><strong>Medical detail is signposted, not restated:</strong> warning signs, fever thresholds, how urgently to get help, medicines and remedies differ between countries, so the page links to these bodies' own pages instead: on when to get help, {bodiesOf(SIGNPOST.help.says).map((c) => BODY[c].name).join(", ")}; on remedies and products, {bodiesOf(SIGNPOST.remedies.says).map((c) => BODY[c].name).join(", ")}.</li>
+    <li><strong>Where bodies disagree on a remedy:</strong> 1177 (Sweden) suggests trying a rectal tube to let out wind and says some parents find over-the-counter gas drops help; HSE (Ireland) says not to put a tube into a baby's bottom and that there is no evidence drops work. Both are remedies, so neither is restated.</li>
+    <li><strong>Left out because only one body says it and it isn't about safety:</strong> NHS on lying the baby down after a feed; AAP on spacing feeds to avoid overfeeding; CPS on seeing a doctor if heavy crying lasts beyond 3 months; SST on not switching soothing methods too quickly; 1177 on stopping smoking or snus while breastfeeding; Thuisarts's figure of about 1 in 10 babies crying a lot (the other bodies give about 1 in 5).</li>
+    <li><strong>Feeding</strong> isn't a topic: it mixes behaviour with nutrition and medical questions, so only burping and "talk to a professional before changing feeds" are included.</li>
+    <li><strong>Translation:</strong> the Dutch, Danish, Spanish, French, German and Swedish pages were read and paraphrased by this site (with an AI assistant), not by their publishers.</li>
+  </ul>
+
+  <h2>What has been checked</h2>
+  <p>Every point was checked against a saved copy of each body's page: line by line on 28 Nov 2026, then again on 29 Nov 2026 in a separate session that hadn't written the first table. The second check found three bodies missing from points they say and two weak entries, and one more missing body (Raising Children Network on not spoiling a baby) was found while writing this page; all were corrected. For Santé publique France the second check used screenshots of the page saved the same day as the copy, because the copy is too large for the reading tool. For WHO only the guideline's publication page was read. The full log is in the tool's <code>VERIFICATION.md</code>. The wording of the points has not been reviewed by a professional in the field.</p>
+
+  <h2>Limitations</h2>
+  <ul class="prose">
+    <li>It covers only crying, and only babies aged 0 to 3 months.</li>
+    <li>Coverage is mostly Europe, North America, Australia and Singapore: no bodies yet from Africa, South America, the Middle East, or South and East Asia beyond Singapore.</li>
+    <li>Bodies draw on many of the same studies (for example the "rule of three" definition of colic), so agreement shows a shared reading of the evidence, not separate evidence.</li>
+    <li>Pages change; each was read on the date given in the references. The site re-checks the topic at least every 12 months, and whenever an error is reported.</li>
+  </ul>
+
+  <h2>Changes</h2>
+  <ul class="prose small"><li><strong>29 Nov 2026:</strong> first version.</li></ul>
+</ToolLayout>

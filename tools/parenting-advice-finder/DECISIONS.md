@@ -1,0 +1,57 @@
+# Parenting Advice Finder: design decisions
+
+Tool-specific intent and decisions, newest first. The site-wide rules are in [`AGENTS.md`](../../AGENTS.md). The
+full discussion is in the owner's scope doc ("Parenting Advice Finder: scope and evidence standards").
+
+## Intent
+
+For parents who want to know what official bodies advise, rather than rely on one book or one government page. It
+answers "what do the bodies say about this, at this age, and how far do they agree?". It is not a diagnosis, triage or
+medical tool, doesn't summarise research, and is not reviewed or endorsed by any expert (and never claims to be).
+Coverage is birth to age 3, one age band and topic at a time; topics are behavioural and developmental.
+
+## Source rules
+
+- Eligible: national or regional public health bodies writing for parents; professional bodies' parent materials;
+  government-funded parenting services run with research or clinical partners. WHO: formal guidelines only.
+- Excluded as sources of advice: single-author books (further reading only, recognised experts only, with a
+  one-person-view note), magazines, blogs, forums, product or brand pages, primary studies and reviews.
+- Independence: bodies count separately only if they wrote their own advice; repackaged pages count as one.
+- Freshness: record each page's own date; pages with no date or older than 10 years are flagged on the site.
+
+## Agreement rules (thresholds agreed 27 Nov 2026)
+
+| Label shown | When used |
+|---|---|
+| Widely agreed · [n] independent bodies | 3 or more independent bodies say it; none contradicts it |
+| Agreed by [n] independent bodies | 2 independent bodies say it; none contradicts it |
+| Bodies differ · [A, B] vs [C, D] | At least 2 independent bodies on each side; the reason is given where a body states it |
+| Only [body] addresses this | One body only, safety-related, and no body contradicts it |
+| (not shown) | One body only, not safety-related |
+| (not shown) | One body disagrees with the rest, not safety-related; the majority point shows as agreed |
+
+A lone dissent on a safety point is shown, labelled as one body's view. A module goes live only with at least 3
+independent bodies from at least 2 countries.
+
+## Writing rules
+
+1. One point, one claim, linked to every body that says it.
+2. Never merge two bodies into a claim neither makes.
+3. Paraphrase in plain words; short quotes only where exact wording matters, such as safety lines.
+4. Keep each body's conditions and limits (ages, "talk to a professional first").
+5. Where bodies differ, give both sides at equal length.
+6. No numbers, durations or thresholds unless a body states them (then shown per body).
+7. Every point records the source page and the date it was checked.
+8. Plain English, short sentences, no jargon.
+
+## Decisions
+
+| Date | Decision | Reason |
+|---|---|---|
+| 29 Nov 2026 | Published without the private expert read-through; the site makes no claim of one, done or pending. | Owner: it will be done later and changes requested then. |
+| 29 Nov 2026 | Internet Archive snapshot linked where one already exists; otherwise the owner's copy is enough and isn't linked. | Owner. |
+| 29 Nov 2026 | Sweden's 1177 counted, from its owner's copy. Its remedy advice that differs from HSE's (rectal tube, gas drops) is noted on the methods page, not restated. | Owner, after the independent check. |
+| 28 Nov 2026 | Medical detail is signpost only: remedies and medical warning signs link to the bodies' pages. A body is listed only for what it says for the age band. | Owner ("strict"); keeps the tool a parenting tool, not a health tool. |
+| 28 Nov 2026 | A parenting tool, not a health tool (`"health": false`), its own home-page topic. Owner's copies and line-by-line checks as for any tool; no public copies in the release. | Owner. Holds only while medical detail stays signposting. |
+| 27 Nov 2026 | Feeding is not a topic; link to the bodies' feeding pages. | It mixes behaviour with nutrition and medical issues. |
+| 27 Nov 2026 | One "If you're worried right now" box on every page, the same for every visitor, with no country selector: emergency number, the safe step-away message, and one link to Find A Helpline. | It must not depend on reading anything else first. |
