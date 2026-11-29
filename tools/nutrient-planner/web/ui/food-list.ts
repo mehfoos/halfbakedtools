@@ -49,7 +49,8 @@ export function setupFoodList(app: App, onToggle: () => void, onChange: () => vo
       $(root, "#foodsNote").textContent = name ? `${name} (${sourceLabel(app, p!.source)})` : `${int(all.length)} foods`;
       return;
     }
-    $(root, "#foodCount").innerHTML = `<b>${int(all.filter(on).length)}</b> of ${int(all.length)} foods switched on`;
+    const diet = app.s.diet === "none" ? "" : ` · ${app.s.diet}`;
+    $(root, "#foodCount").innerHTML = `<b>${int(all.filter(on).length)}</b> of ${int(all.length)} foods on${diet}`;
     $(root, "#foodsNote").textContent = `starting from ${PRESET_TEXT[app.base()]}${app.toggled.size ? `, ${app.toggled.size} changed` : ""}`;
   }
 

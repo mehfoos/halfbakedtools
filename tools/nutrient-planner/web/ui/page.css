@@ -99,3 +99,36 @@
 :is(#planner, #finder) ul.recipes { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
 :is(#planner, #finder) li.recipe { background: var(--beige); border: 1px solid var(--line-soft); border-radius: 6px; padding: 8px 12px; }
 :is(#planner, #finder) li.recipe p { margin: 4px 0; }
+
+/* "Choose foods and sources" */
+.small-head { font-family: var(--sans); font-size: 1rem; margin: 1rem 0 .4rem; }
+.source-body > .small-head:first-child { margin-top: .5rem; }
+
+/* Option cards: × removes one */
+.icon-btn { min-width: 2.2rem; font-size: 1.15rem; line-height: 1; }
+
+/* Time-limit question */
+#timePrompt p { margin: .3rem 0; }
+.prompt-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* "Compare options": the grid and the table scroll sideways on narrow screens, with the first column kept in view */
+#compareBox { margin-top: 2rem; border-top: 2px solid var(--line); padding-top: .5rem; }
+.compare-ticks { border: 0; padding: 0; margin: 0 0 .8rem; }
+.compare-grid, table.compare { border-collapse: separate; border-spacing: 2px; font-family: var(--sans); font-size: .9rem; }
+.compare-grid th, .compare-grid td, table.compare th, table.compare td { padding: .3rem .45rem; vertical-align: top; text-align: left; }
+.compare-grid thead th, table.compare thead th { position: sticky; top: 0; background: var(--bg); white-space: nowrap; }
+.compare-grid tbody th[scope="row"], table.compare tbody th[scope="row"], .compare-grid thead th:first-child, table.compare thead th:first-child {
+  position: sticky; left: 0; z-index: 1; background: var(--bg); font-weight: 600; min-width: 8.5rem; max-width: 11rem;
+}
+.compare-grid td { white-space: nowrap; text-align: right; min-width: 4.6rem; border-radius: 4px; }
+table.compare td { min-width: 10rem; max-width: 16rem; background: var(--beige); border-radius: 4px; }
+table.compare td.num { white-space: nowrap; }
+.compare-grid tr.c-group th { position: sticky; left: 0; background: var(--bg); padding-top: .8rem; color: var(--muted); font-weight: 600; text-align: left; }
+.c-ok { background: var(--good-soft); color: var(--text); }
+.c-short { background: var(--warn-soft); color: var(--text); }
+.c-over { background: var(--bad-soft); color: var(--text); }
+.c-unclear, .c-info { background: var(--beige); color: var(--text); }
+.c-na { background: transparent; color: var(--muted); border: 1px dashed var(--line); }
+.key { display: inline-block; padding: 0 .35rem; border-radius: 4px; margin: .1rem .15rem; }
+ul.plain { list-style: none; padding: 0; margin: 0; }
+ul.plain li + li { margin-top: .2rem; }

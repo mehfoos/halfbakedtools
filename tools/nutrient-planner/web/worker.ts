@@ -7,9 +7,9 @@ import { makeSolver } from "./highsSolver.ts";
 let highsPromise: Promise<any> | null = null;
 const getHighs = () => (highsPromise ??= highsLoader({ locateFile: () => wasmUrl }));
 
-self.onmessage = async (e: MessageEvent<{ input: PlanInput; keys: string[] }>) => {
+self.onmessage = async (e: MessageEvent<{ input: PlanInput; keys: string[]; timeLimit?: number }>) => {
   try {
-    const base = makeSolver(await getHighs());
+    const base = makeSolver(await getHighs(), e.data.timeLimit);
     let lastStatus = "";
     const solve: typeof base = async (lp) => { const r = await base(lp); lastStatus = r.status; return r; };
     const plans = await plan(e.data.input, solve, e.data.keys, (p) => self.postMessage({ type: "plan", plan: p }));

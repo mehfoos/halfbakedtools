@@ -67,7 +67,7 @@ export async function start(root: HTMLElement) {
     $$<HTMLInputElement>(root, 'input[name="extra"]').forEach((c) => (c.checked = on.has(c.value)));
     const t = app.table()!;
     $(root, "#sourceName").textContent = t.title;
-    $(root, "#sourceCount").textContent = `· ${app.data.foods.length.toLocaleString("en-GB")} foods` + (on.size ? ` with ${[...on].map((id) => app.tables.find((x) => x.id === id)?.tag.split(",")[0] ?? id).join(", ")}` : "");
+    $(root, "#sourceCount").textContent = on.size ? `with ${[...on].map((id) => app.tables.find((x) => x.id === id)?.tag.split(",")[0] ?? id).join(", ")}` : "";
     $(root, "#tableNote").textContent = `${t.title}, ${t.country}: ${t.basicFoods.toLocaleString("en-GB")} foods here (${t.foods.toLocaleString("en-GB")} in Food Finder). Licence: ${t.licence}.`
       + (app.s.source ? "" : ` This is the default table; pick another table to use it instead.`);
     // The FSANZ licence asks for credit where AFCD values are used: the AFCD table itself and the Blended table.

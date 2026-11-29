@@ -1,6 +1,6 @@
 // Section 3a, "Suggest foods for me": runs the optimiser in a Web Worker and shows each option as it arrives.
-import { describeAmount, type Plan } from "../solver.ts";
-import { ORDER } from "../analysis.ts";
+import { describeAmount, type Plan, type PlanInput } from "../solver.ts";
+import { GROUPS, ORDER, type Report, type Row } from "../analysis.ts";
 import { planInput } from "../plan-input.ts";
 import { DEFAULTS } from "../state.ts";
 import type { App } from "./app.ts";
@@ -26,77 +26,114 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   const nIn = $<HTMLInputElement>(root, "#n");
   const vitdBox = $<HTMLInputElement>(root, "#vitd");
   const recipesBox = $<HTMLInputElement>(root, "#recipesOnly");
-  const keptBox = $(root, "#keptBox"), keptList = $(root, "#kept"), compare = $(root, "#compare");
-  type Summary = { name: string; foods: string[]; kcal: number; met: number; of: number; short: string[]; over: string[] };
-  let seq = 0;                                              // option numbers keep counting while the page is open, so kept ones never clash
-  const shown = new Map<number, Plan>();                    // options on show that are not kept
-  const kept = new Map<number, { plan: Plan; summary: Summary }>();
+  const notes = $(root, "#runNotes"), prompt = $(root, "#timePrompt"), elapsed = $(root, "#elapsed");
+  const compareBox = $(root, "#compareBox"), compareTicks = $(root, "#compareTicks"), compareGrid = $(root, "#compareGrid"), compareTable = $(root, "#compareTable");
+  /** An option on show: its plan, the report worked out when it was found, and the settings round it was found in. */
+  type Option = { plan: Plan; rep: Report; foods: string[]; gen: number };
+  let seq = 0;                                              // option numbers keep counting while the page is open
+  let gen = 0;                                              // goes up each time a setting changes
+  const options = new Map<number, Option>();
+  const hidden = new Set<number>();                         // options unticked in "Compare options"
   let added = 0;                                            // options added by the current search
   let worker: Worker | null = null;
 
-  const show = (html: string) => results.insertAdjacentHTML("beforeend", html);
   const bad = (text: string) => `<p class="notice bad">${text}</p>`;
   const aside = (text: string) => `<p class="small muted sans">${text}</p>`;
 
-  /** Flag the suggestions on show as out of date; they are not recalculated until the person asks. */
+  /** A setting changed: options already listed stay, marked as found with earlier settings; the next one uses the new settings. */
   function markStale() {
-    if (results.childElementCount && !results.querySelector(".stale")) {
-      results.insertAdjacentHTML("afterbegin", `<p class="notice info stale">Settings changed. Press "Suggest a combination" to start again with them (kept options stay).</p>`);
-      label();
+    gen++;
+    for (const [k, o] of options) if (o.gen !== gen) {
+      const h = results.querySelector(`article[data-plan="${k}"] .earlier`) as HTMLElement | null;
+      if (h) h.hidden = false;
     }
+    if (options.size) renderCompare();
   }
 
-  function optionHtml(plan: Plan, k: number) {
-    const items = app.items(plan.items);
-    const ex = app.expand(items);   // recipes replaced by their ingredients, so values, ranges and notes are worked out food by food
+  function optionHtml(plan: Plan, k: number, items: ReturnType<App["items"]>, ex: ReturnType<App["items"]>, rep: Report) {
     return `<article class="result" data-plan="${k}">
-          <h3><span>Option ${k}</span><span class="result-actions"><button type="button" class="small" data-edit="${k}">Adjust in builder</button> <button type="button" class="small" data-keep="${k}">Keep</button></span></h3>
+          <h3><span>Option ${k}</span><span class="result-actions"><button type="button" class="small" data-edit="${k}">Adjust in builder</button> <button type="button" class="small icon-btn" data-remove="${k}" aria-label="Remove option ${k}" title="Remove this option">×</button></span></h3>
+          <p class="small muted sans earlier" hidden>Found with earlier settings; its values are as worked out then.</p>
           <p class="small muted sans day-note">Amounts are totals for the whole day, to spread across meals and snacks as you like.</p>
           <ul class="ingredients">${items.map((i) => `<li><b>${esc(i.food.name)}</b>${i.food.recipeId ? ' <span class="tag">recipe</span>' : ""} · ${esc(describeAmount(i.food, i.grams))} · <span class="kcal">${int(Math.round(((i.food.per100g.energy ?? 0) * i.grams) / 100))} kcal</span></li>`).join("")}</ul>
           ${includedRecipesHtml(app, items)}
           ${plan.relaxed ? `<p class="notice info small">This option repeats more of the earlier options' foods than usual, because with the foods switched on a more varied combination would meet the targets less well. Switching more foods on gives more variety.</p>` : ""}
-          ${plan.timedOut ? `<p class="notice info small">The search for this option was stopped at its 5-second limit, so this is the best combination found in that time; a better one may exist. Switching fewer foods on makes the search faster.</p>` : ""}
-          ${reportHtml(app, charts, app.report(ex), ex, true)}
+          ${plan.timedOut ? `<p class="notice info small">The search for this option ended at its time limit, so a better combination may exist. Switching fewer foods on makes the search faster.</p>` : ""}
+          ${reportHtml(app, charts, rep, ex, true)}
           ${(() => { const n = foodNotes(app, ex); return n ? `<details class="more"><summary>About these foods <span class="summary-note">sources, estimates and caveats</span></summary><div class="details-body">${n}</div></details>` : ""; })()}
         </article>`;
   }
 
-  // What to say when a search ends. A search adds one option; `more` says whether options are already on show or kept.
-  function endMessage(timedOut: boolean, more: boolean) {
-    if (added) return "";
-    if (timedOut) return bad(`The search ran out of time (5 seconds) before finding ${more ? "another combination" : "a combination"}. That doesn't mean none exists. Try switching fewer foods on, or allowing more different foods.`);
+  // What to say when a search ends without a new option; `more` says whether options are already listed.
+  function endMessage(more: boolean) {
     if (more) return aside(`No further different option could be found with these settings.`);
     if (app.s.recipesOnly) return bad(`No set of recipes meets every target. There are not enough recipes yet to cover a whole day, so try a wider calorie range or more foods switched on, or untick "Only combinations that include a recipe".`);
     return bad(`No combination fits all the limits. Try allowing more foods, widening the calorie range, or switching more foods on.`);
   }
 
-  /** The button offers another option while options are on show, and a first one otherwise (or after the settings changed). */
-  function label() {
-    runBtn.textContent = results.querySelector("article.result") && !results.querySelector(".stale") ? "Suggest another" : "Suggest a combination";
-  }
+  /** "Suggest a combination" until there is an option, then "Suggest another". */
+  function label() { runBtn.textContent = options.size ? "Suggest another" : "Suggest a combination"; }
 
-  function summaryOf(plan: Plan, k: number): Summary {
-    const items = app.items(plan.items);
-    const rep = app.report(app.expand(items));
-    return {
-      name: `Option ${k}`, foods: items.map((i) => `${i.food.name}, ${describeAmount(i.food, i.grams)}`),
-      kcal: rep.energy, met: rep.metCount, of: rep.minCount,
-      short: rep.shortfalls.slice(0, 3).map((r) => `${r.label} (${Math.round(r.pctOfMin!)}%)`),
-      over: rep.rows.filter((r) => r.status === "over").map((r) => r.label),
-    };
+  // "Compare options": tick boxes, a grid of every target by option, then a table. Values are those worked out when each option was found.
+  const pct = (x?: number) => (x === undefined ? "" : `${Math.round(x)}%`);
+  function cell(r: Row | undefined) {
+    if (!r || r.status === "na") return `<td class="c-na" title="No data (NA)">NA</td>`;
+    const tip = `${r.label}: ${r.missing ? "at least " : ""}${Math.round(r.value * 10) / 10} ${r.unit}${r.min !== undefined ? `, target ${r.min}` : ""}${r.max !== undefined ? `, limit ${r.max}` : ""}`;
+    const t = (cls: string, sym: string, text: string, word: string) => `<td class="${cls}" title="${esc(tip)}"><span aria-hidden="true">${sym}</span> ${text}<span class="sr-only"> ${word}</span></td>`;
+    if (r.status === "over") return t("c-over", "▲", pct(r.pctOfMax), "over the limit");
+    if (r.status === "short" || r.status === "low") return t("c-short", "↓", pct(r.pctOfMin), "short");
+    if (r.status === "unclear") return t("c-unclear", "?", `≥${pct(r.pctOfMin ?? r.pctOfMax)}`, "can't confirm: some foods have no data");
+    if (r.status === "met") return t("c-ok", "✓", pct(r.pctOfMin), "met");
+    if (r.status === "within") return t("c-ok", "✓", pct(r.pctOfMax), "within the limit");
+    return t("c-info", "", pct(r.pctOfMin ?? r.pctOfMax), "");
   }
-  /** Kept options side by side (two or more). */
   function renderCompare() {
-    keptBox.hidden = !kept.size;
-    const list = [...kept.values()].map((k) => k.summary);
-    compare.innerHTML = list.length < 2 ? "" : `<div class="table-scroll"><table class="compare"><thead><tr><th></th>${list.map((x) => `<th>${esc(x.name)}</th>`).join("")}</tr></thead><tbody>
-      <tr><th>Foods</th>${list.map((x) => `<td><ul class="plain">${x.foods.map((f) => `<li>${esc(f)}</li>`).join("")}</ul></td>`).join("")}</tr>
-      <tr><th>Energy</th>${list.map((x) => `<td class="num">${int(Math.round(x.kcal))} kcal</td>`).join("")}</tr>
-      <tr><th>Checked targets met</th>${list.map((x) => `<td class="num">${x.met} of ${x.of}</td>`).join("")}</tr>
-      <tr><th>Short on</th>${list.map((x) => `<td>${x.short.length ? esc(x.short.join(", ")) : "–"}</td>`).join("")}</tr>
-      <tr><th>Over a limit</th>${list.map((x) => `<td>${x.over.length ? esc(x.over.join(", ")) : "–"}</td>`).join("")}</tr>
+    compareBox.hidden = !options.size;
+    const all = [...options.entries()];
+    compareTicks.innerHTML = all.map(([k]) => `<label><input type="checkbox" value="${k}" ${hidden.has(k) ? "" : "checked"} /><span>Option ${k}</span></label>`).join("");
+    const list = all.filter(([k]) => !hidden.has(k));
+    if (!list.length) { compareGrid.innerHTML = `<p class="small muted sans">Tick an option above to compare it.</p>`; compareTable.innerHTML = ""; return; }
+    const head = `<thead><tr><th scope="col"><span class="sr-only">Target</span></th>${list.map(([k, o]) => `<th scope="col">Option ${k}${o.gen !== gen ? '<br><span class="summary-note">earlier settings</span>' : ""}</th>`).join("")}</tr></thead>`;
+    const keys = ORDER.filter((key) => list.some(([, o]) => { const r = o.rep.byKey.get(key); return r && (r.min !== undefined || r.max !== undefined) && r.status !== "unassessed"; }));
+    const groupOf = (key: string) => GROUPS.find((g) => g.keys.includes(key))?.title ?? "Energy and main nutrients";
+    let lastGroup = "";
+    const rows = keys.map((key) => {
+      const any = list.map(([, o]) => o.rep.byKey.get(key)).find(Boolean)!;
+      const g = groupOf(key);
+      const sep = g !== lastGroup ? `<tr class="c-group"><th colspan="${list.length + 1}" scope="rowgroup">${esc(g)}</th></tr>` : "";
+      lastGroup = g;
+      const sign = any.min !== undefined ? "≥" : "≤";
+      return `${sep}<tr><th scope="row">${esc(any.label)} <span class="summary-note">${sign}</span></th>${list.map(([, o]) => cell(o.rep.byKey.get(key))).join("")}</tr>`;
+    }).join("");
+    compareGrid.innerHTML = `<p class="small muted sans">Share of each target (≥, minimums) or limit (≤, upper limits): <span class="c-ok key">✓ met</span> <span class="c-short key">↓ short</span> <span class="c-over key">▲ over a limit</span> <span class="c-unclear key">? can't confirm</span> <span class="c-na key">NA no data</span>. Tap or hover a cell for the amount.</p>
+      <div class="table-scroll"><table class="compare-grid">${head}<tbody>${rows}</tbody></table></div>`;
+    const tr = (name: string, f: (o: Option) => string, cls = "") => `<tr><th scope="row">${name}</th>${list.map(([, o]) => `<td class="${cls}">${f(o)}</td>`).join("")}</tr>`;
+    compareTable.innerHTML = `<div class="table-scroll"><table class="compare">${head}<tbody>
+      ${tr("Foods", (o) => `<ul class="plain">${o.foods.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`)}
+      ${tr("Energy", (o) => `${int(Math.round(o.rep.energy))} kcal`, "num")}
+      ${tr("Checked targets met", (o) => `${o.rep.metCount} of ${o.rep.minCount}`, "num")}
+      ${tr("Short on", (o) => (o.rep.shortfalls.length ? esc(o.rep.shortfalls.map((r) => `${r.label} (${pct(r.pctOfMin)})`).join(", ")) : "–"))}
+      ${tr("Over a limit", (o) => { const x = o.rep.rows.filter((r) => r.status === "over"); return x.length ? esc(x.map((r) => r.label).join(", ")) : "–"; })}
+      ${tr("Can't confirm (some foods have no data)", (o) => (o.rep.unclear.length ? esc(o.rep.unclear.map((r) => r.label).join(", ")) : "–"))}
       </tbody></table></div>`;
   }
+
+  /** Add an option to the list and to "Compare options". */
+  function addOption(plan: Plan) {
+    const k = ++seq;
+    const items = app.items(plan.items);
+    const ex = app.expand(items);   // recipes replaced by their ingredients, so values, ranges and notes are worked out food by food
+    const rep = app.report(ex);
+    options.set(k, { plan, rep, gen, foods: items.map((i) => `${i.food.name}, ${describeAmount(i.food, i.grams)}`) });
+    results.insertAdjacentHTML("beforeend", optionHtml(plan, k, items, ex, rep));
+    added++;
+    renderCompare(); label();
+  }
+
+  // Each search is given a time limit; when it runs out the person chooses whether to search longer or use what was found.
+  const LIMITS = [10, 30, 90];
+  let timer = 0, started = 0;
+  function tick() { elapsed.textContent = `${Math.round((Date.now() - started) / 1000)} s`; }
 
   function run() {
     worker?.terminate();
@@ -108,63 +145,82 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     if (s.recipesOnly) {
       // Recipes join the foods the optimiser may use; every option must include a recipe and meet every target. Other
       // foods stay available if they can be eaten as they are, at a small cost, so recipes come first.
-      if (app.data.table !== "blend") { results.innerHTML = bad(`Recipes are used with the Blended table. Choose it under "Food data", or untick "Only combinations that include a recipe".`); return; }
-      if (portionFactor(s.age, person.midKcal) < 1) { results.innerHTML = bad(`The recipes are written for adult portions, so "Only combinations that include a recipe" isn't offered for children yet. Untick it to get suggestions.`); return; }
+      if (app.data.table !== "blend") { notes.innerHTML = bad(`Recipes are used with the Blended table. Choose it under "Choose foods and sources", or untick "Only combinations that include a recipe".`); return; }
+      if (portionFactor(s.age, person.midKcal) < 1) { notes.innerHTML = bad(`The recipes are written for adult portions, so "Only combinations that include a recipe" isn't offered for children yet. Untick it to get suggestions.`); return; }
       app.refreshRecipeFoods();
       const on = new Set(selected.map((f) => f.id));
       const who = { age: s.age, life: person.life };
       const usable = [...app.recipeFoods.values()].filter((f) => recipeOf(f.recipeId!)!.ingredients.every((i) => on.has(i.food) && !avoidReason(app.foodById.get(i.food)!, who)) && dietOk(f, s.diet));
-      if (!usable.length) { results.innerHTML = bad(`No recipe uses only foods that are switched on and fit your diet and age, so there is nothing to suggest. Switch more foods on, or untick "Only combinations that include a recipe".`); return; }
+      if (!usable.length) { notes.innerHTML = bad(`No recipe uses only foods that are switched on and fit your diet and age, so there is nothing to suggest. Switch more foods on, or untick "Only combinations that include a recipe".`); return; }
       selected = [...selected, ...usable];
     }
-    if (!selected.length) { results.innerHTML = bad(`No foods that can be eaten as they are are switched on. Open "Choose foods" above to pick some.`); return; }
-    if (person.band.low > person.band.high) { results.innerHTML = bad(`The lower calorie value is higher than the upper one.`); return; }
+    if (!selected.length) { notes.innerHTML = bad(`No foods that can be eaten as they are are switched on. Open "Choose foods and sources" above to pick some.`); return; }
+    if (person.band.low > person.band.high) { notes.innerHTML = bad(`The lower calorie value is higher than the upper one.`); return; }
 
-    worker = new Worker(new URL("../worker.ts", import.meta.url), { type: "module" });
-    runBtn.disabled = true;
-    stopBtn.hidden = false;
-    // After a change of settings the options on show are cleared (kept ones stay); otherwise one more is added to them.
-    const fresh = !results.querySelector("article.result") || !!results.querySelector(".stale");
-    if (fresh) { results.innerHTML = dataCaveat(app); shown.clear(); }
-    else results.querySelectorAll(".run-msg").forEach((x) => x.remove());
-    const previous = [...[...kept.values()].map((k) => k.plan), ...shown.values()];
-    added = 0;
-    status.textContent = "Finding an option…";
-    worker.onmessage = ({ data: d }) => {
-      if (d.type === "plan") {
-        // "Only combinations that include a recipe": an option that falls short of a target, or that has no recipe, isn't shown.
-        if (app.s.recipesOnly && (d.plan.score > 1e-6 || !d.plan.items.some((i: { id: string }) => app.recipeFoods.has(i.id)))) return;
-        const k = ++seq;
-        shown.set(k, d.plan);
-        added++;
-        show(optionHtml(d.plan, k));
-        return;
-      }
-      // "done" or "error"
-      finish();
-      const msg = d.type === "error" ? bad(`Something went wrong: ${esc(d.message)}`) : endMessage(d.timedOut, previous.length > 0);
-      if (msg) show(`<div class="run-msg">${msg}</div>`);
-      label();
-      worker?.terminate(); worker = null;
-    };
-
+    const previous = [...options.values()].filter((o) => o.gen === gen).map((o) => o.plan);
     const { input, avoided } = planInput(selected, app.targets(true), s, person);
     if (s.recipesOnly) {
       input.requireRecipe = true;
       for (const f of input.foods) if (!f.recipeId) f.penalty = (f.penalty ?? 0) + LOOSE_FOOD_COST;
       if (input.quickFoods) for (const f of input.quickFoods) if (!f.recipeId) f.penalty = (f.penalty ?? 0) + LOOSE_FOOD_COST;
     }
-    if (avoided.length) show(aside(`Left out of these suggestions: ${avoided.map((r) => `${esc(r.text)} ${cite(r.ref)}`).join(" ")}`));
+    notes.innerHTML = dataCaveat(app) + (avoided.length ? aside(`Left out of these suggestions: ${avoided.map((r) => `${esc(r.text)} ${cite(r.ref)}`).join(" ")}`) : "");
     input.options = 1;
     input.previous = previous.map((p) => p.items.map((i) => i.id));
     if (previous.length) input.previousBest = Math.min(...previous.map((p) => p.score));
-    worker.postMessage({ input, keys: ORDER });
+    search(input, 0, null, previous.length > 0);
+  }
+
+  /** One search with the time limit LIMITS[step]; `fallback` is the option found by a shorter search, if any. */
+  function search(input: PlanInput, step: number, fallback: Plan | null, more: boolean) {
+    worker?.terminate();
+    worker = new Worker(new URL("../worker.ts", import.meta.url), { type: "module" });
+    runBtn.disabled = true;
+    stopBtn.hidden = false;
+    prompt.hidden = true;
+    notes.querySelectorAll(".run-msg").forEach((x) => x.remove());
+    added = 0;
+    status.textContent = step ? "Searching longer…" : "Searching…";
+    started = Date.now(); tick(); clearInterval(timer); timer = window.setInterval(tick, 1000);
+    let found: Plan | null = null;
+    worker.onmessage = ({ data: d }) => {
+      if (d.type === "plan") {
+        // "Only combinations that include a recipe": an option that falls short of a target, or that has no recipe, isn't shown.
+        if (app.s.recipesOnly && (d.plan.score > 1e-6 || !d.plan.items.some((i: { id: string }) => app.recipeFoods.has(i.id)))) return;
+        found = d.plan;
+        return;
+      }
+      finish();
+      worker?.terminate(); worker = null;
+      if (d.type === "error") { notes.insertAdjacentHTML("beforeend", `<div class="run-msg">${bad(`Something went wrong: ${esc(d.message)}`)}</div>`); return; }
+      const best: Plan | null = found ?? fallback;
+      // A search can time out on the full food list and still finish on the common foods; that plan is marked timedOut too.
+      const timedOut = d.timedOut || !!(found as Plan | null)?.timedOut;
+      if (timedOut && step + 1 < LIMITS.length) {
+        // Not finished: ask rather than decide.
+        prompt.hidden = false;
+        prompt.innerHTML = `<p>${best ? "A combination was found, but the search ran out of time before it could check whether a better one exists" : "The search ran out of time before finding a combination"} (limit ${LIMITS[step]} seconds). More searching may help.</p>
+          <p class="prompt-actions"><button type="button" class="primary small" data-longer>Search longer (up to ${LIMITS[step + 1]} seconds)</button>
+          ${best ? `<button type="button" class="small" data-use>Use what was found (may not be the best)</button>` : `<button type="button" class="small" data-cancel>Stop here</button>`}</p>`;
+        prompt.onclick = (e) => {
+          const t = e.target as HTMLElement;
+          if (t.closest("[data-longer]")) search(input, step + 1, best, more);
+          else if (t.closest("[data-use]")) { prompt.hidden = true; addOption({ ...best!, timedOut: true }); }
+          else if (t.closest("[data-cancel]")) prompt.hidden = true;
+        };
+        return;
+      }
+      if (best) addOption(timedOut ? { ...best, timedOut: true } : best);
+      else notes.insertAdjacentHTML("beforeend", `<div class="run-msg">${timedOut ? bad(`The search ran out of time (${LIMITS[step]} seconds) without finding a combination. That doesn't mean none exists: try switching fewer foods on.`) : endMessage(more)}</div>`);
+    };
+    worker.postMessage({ input, keys: ORDER, timeLimit: LIMITS[step] });
   }
 
   function finish() {
     runBtn.disabled = false;
     stopBtn.hidden = true;
     status.textContent = "";
+    clearInterval(timer); elapsed.textContent = "";
   }
 
   runBtn.addEventListener("click", run);
@@ -172,38 +228,34 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     if (!worker) return;
     worker.terminate(); worker = null;
     finish();
-    show(`<div class="run-msg">${aside("Search stopped.")}</div>`);
-    label();
+    notes.insertAdjacentHTML("beforeend", `<div class="run-msg">${aside("Search stopped.")}</div>`);
   });
   nIn.addEventListener("change", () => { app.s.n = clampInt(nIn.value, 1, 15, DEFAULTS.n); nIn.value = String(app.s.n); app.save(); markStale(); });
   recipesBox.addEventListener("change", () => { app.s.recipesOnly = recipesBox.checked; app.save(); markStale(); });
   vitdBox.addEventListener("change", () => { app.s.vitaminD = vitdBox.checked; app.save(); markStale(); });
-  const onClick = (e: Event) => {
+  results.addEventListener("click", (e) => {
     const target = e.target as HTMLElement;
-    const article = target.closest("article.result") as HTMLElement | null;
     const edit = target.closest("button[data-edit]") as HTMLButtonElement | null;
     if (edit) {
-      const plan = shown.get(Number(edit.dataset.edit)) ?? kept.get(Number(edit.dataset.edit))?.plan;
+      const plan = options.get(Number(edit.dataset.edit))?.plan;
       if (!plan) return;
       // A recipe in the option becomes its ingredients in the builder (the builder holds foods, not recipes).
       const items = expandIds(plan.items, (id) => app.recipes.find((r) => r.id === id)).map(({ id, grams }) => ({ id, name: app.foodById.get(id)?.name ?? id, grams, amountLabel: "" }));
       onAdjust({ items });
     }
-    const keep = target.closest("button[data-keep]") as HTMLButtonElement | null;
-    if (keep && article) {
-      const k = Number(keep.dataset.keep), plan = shown.get(k);
-      if (!plan) return;
-      shown.delete(k);
-      kept.set(k, { plan, summary: summaryOf(plan, k) });
-      keep.outerHTML = `<button type="button" class="small" data-unkeep="${k}">Remove</button>`;
-      keptList.append(article);
+    const remove = target.closest("button[data-remove]") as HTMLButtonElement | null;
+    if (remove) {
+      const k = Number(remove.dataset.remove);
+      options.delete(k); hidden.delete(k);
+      target.closest("article.result")?.remove();
       renderCompare(); label();
     }
-    const unkeep = target.closest("button[data-unkeep]") as HTMLButtonElement | null;
-    if (unkeep && article) { kept.delete(Number(unkeep.dataset.unkeep)); article.remove(); renderCompare(); label(); }
-  };
-  results.addEventListener("click", onClick);
-  keptList.addEventListener("click", onClick);
+  });
+  compareTicks.addEventListener("change", (e) => {
+    const box = e.target as HTMLInputElement;
+    if (box.checked) hidden.delete(Number(box.value)); else hidden.add(Number(box.value));
+    renderCompare();
+  });
 
   return {
     markStale,
@@ -212,8 +264,8 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       nIn.value = String(app.s.n);
       vitdBox.checked = app.s.vitaminD;
       recipesBox.checked = app.s.recipesOnly;
-      results.innerHTML = "";
-      shown.clear(); kept.clear(); keptList.innerHTML = ""; renderCompare(); label();
+      results.innerHTML = ""; notes.innerHTML = ""; prompt.hidden = true;
+      options.clear(); hidden.clear(); renderCompare(); label();
     },
   };
 }

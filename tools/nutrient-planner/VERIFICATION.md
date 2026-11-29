@@ -215,3 +215,5 @@ single-table section shown where used, no page errors. Not checked: the default'
 800 more "common" foods are on; trimming is planned).
 
 28 Nov 16:23: default narrowed to Blended + the standard's table only (UK CoFID, EU BLS, US USDA); timings below to be re-measured in chunk 3.
+
+29 Nov: browser checks (400 px wide, UK, default foods): three options in 2 to 6 s with an elapsed-seconds counter; × removed option 2 from the list and the comparison; after changing "different foods", earlier options were marked and a new one added; unticking an option removed it from the grid and table; no page errors. All foods switched on (8,258 foods, four added tables, 12 different foods): 7 to 12 s, no timeout at 10 s. Time-limit question checked with a temporary 1 s / 2 s limit: question shown, "Search longer" ran and added the option; limit restored to 10/30/90 s before committing.

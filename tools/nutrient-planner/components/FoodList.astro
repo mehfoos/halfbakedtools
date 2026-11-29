@@ -2,11 +2,11 @@
 // "Choose foods": the preset buttons, search box and the tree of foods (filled in by web/ui/food-list.ts).
 // Shared by the Planner and Food Finder pages, so a change here shows on both. `single`: Food Finder's version,
 // where one food is picked (no presets, and the list starts open).
-interface Props { single?: boolean }
-const { single = false } = Astro.props;
+interface Props { single?: boolean; label?: string }
+const { single = false, label } = Astro.props;
 ---
 <details id="foodsBox" open={single}>
-  <summary>{single ? "Choose a food" : "Choose foods"} <span class="summary-note" id="foodsNote"></span></summary>
+  <summary>{label ?? (single ? "Choose a food" : "Choose foods")} <span class="summary-note" id="foodsNote"></span></summary>
   <div class="details-body">
     {!single && (
       <div class="preset-row sans">

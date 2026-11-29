@@ -29,17 +29,16 @@ const tool = `${base}tools/nutrient-planner/`;
       <!-- 2. Foods -->
       <section class="panel" aria-labelledby="h-foods">
         <h2 id="h-foods">2. Foods</h2>
-        <div class="food-head">
-          <div class="segmented" role="radiogroup" aria-label="Diet">
-            <label><input type="radio" name="diet" value="none" /><span>No restriction</span></label>
-            <label><input type="radio" name="diet" value="vegetarian" /><span>Vegetarian</span></label>
-            <label><input type="radio" name="diet" value="vegan" /><span>Vegan</span></label>
-          </div>
-          <span class="sans" id="foodCount"></span>
-        </div>
         <details id="sourceBox">
-          <summary id="sourceSummary">Food data: <b id="sourceName"></b> <span class="summary-note" id="sourceCount"></span> <span class="summary-note">· change</span></summary>
+          <summary id="sourceSummary">Choose foods and sources <span class="summary-note"><span id="foodCount"></span> · <b id="sourceName"></b> <span id="sourceCount"></span></span></summary>
           <div class="source-body">
+            <h3 class="small-head">Diet</h3>
+            <div class="segmented" role="radiogroup" aria-label="Diet">
+              <label><input type="radio" name="diet" value="none" /><span>No restriction</span></label>
+              <label><input type="radio" name="diet" value="vegetarian" /><span>Vegetarian</span></label>
+              <label><input type="radio" name="diet" value="vegan" /><span>Vegan</span></label>
+            </div>
+            <h3 class="small-head">Food data</h3>
             <div class="food-head">
               <div class="segmented" role="radiogroup" aria-label="Food table">
                 {tables.map((t) => <label><input type="radio" name="source" value={t.id} /><span title={t.title}>{t.tag}</span></label>)}
@@ -54,10 +53,10 @@ const tool = `${base}tools/nutrient-planner/`;
             </fieldset>
             <p class="small muted sans" id="tableNote"></p>
             <p class="small muted sans" id="afcdCredit" hidden>Includes data derived from the <a href="https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/australian-food-composition-database-download-excel-files">Australian Food Composition Database</a>, Release 3 (December 2025), © Food Standards Australia New Zealand, used under the <a href="https://www.foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement">FSANZ Data User Licence Agreement</a>.</p>
+            <FoodList label="Choose individual foods" />
           </div>
         </details>
         <Caveat kind="alpha" id="blendNote" hidden>The Blended table holds the foods found to be the same food in at least two independent food tables. Each nutrient is the median of the tables that give it under the same definition, with the range shown; a value only one table gives fills the gap and is marked. Some nutrients are defined differently by each target standard, so the values follow the standard you chose. Matches and values were made by automated steps without manual human verification. <a href="https://github.com/mehfoos/halfbakedtools/tree/main/tools/nutrient-planner/pipeline/blend">How the blend is made</a></Caveat>
-        <FoodList />
       </section>
 
       <!-- 3. Plan -->
@@ -73,19 +72,23 @@ const tool = `${base}tools/nutrient-planner/`;
             <label>Up to <input type="number" id="n" min="1" max="15" step="1" inputmode="numeric" /> different foods</label>
             <button type="button" class="primary" id="run">Suggest a combination</button>
             <button type="button" id="stop" hidden>Stop</button>
-            <span id="status" class="muted small" role="status" aria-live="polite"></span>
+            <span id="status" class="muted small" role="status" aria-live="polite"></span> <span id="elapsed" class="muted small" aria-hidden="true"></span>
           </div>
+          <p class="small muted sans">Each press adds one more option, different from those already listed. Every option is also added to “Compare options” at the bottom; × removes one.</p>
           <p class="small sans"><label><input type="checkbox" id="vitd" /> Also try to reach the vitamin D target from food</label>
             <span class="muted">(off by default: few foods have much, and the usual advice is sunlight and a supplement)</span></p>
           <p class="small sans"><label><input type="checkbox" id="recipesOnly" /> Only combinations that include a recipe</label>
             <span class="muted">(uses the Blended table; the day is a set of recipes, plus foods eaten as they are only where needed. Few recipes so far, so options are limited)</span></p>
-          <section id="keptBox" hidden aria-labelledby="h-kept">
-            <h3 id="h-kept">Kept to compare</h3>
-            <p class="small muted sans">Kept options stay here while you change settings or ask for more. They are not saved when you close the page.</p>
-            <div id="compare"></div>
-            <div id="kept"></div>
-          </section>
+          <div id="timePrompt" class="notice info sans" role="alert" hidden></div>
           <div id="results"></div>
+          <div id="runNotes"></div>
+          <section id="compareBox" hidden aria-labelledby="h-compare">
+            <h3 id="h-compare">Compare options</h3>
+            <fieldset class="compare-ticks"><legend class="small muted sans">Show in the comparison</legend><div class="segmented" id="compareTicks"></div></fieldset>
+            <div id="compareGrid"></div>
+            <div id="compareTable"></div>
+            <p class="small muted sans">Options last until you close or reload the page; they are not saved.</p>
+          </section>
         </div>
 
         <div id="buildPane" hidden>
