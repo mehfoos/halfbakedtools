@@ -29,7 +29,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   const notes = $(root, "#runNotes"), prompt = $(root, "#timePrompt"), elapsed = $(root, "#elapsed");
   const compareBox = $(root, "#compareBox"), compareTicks = $(root, "#compareTicks"), compareGrid = $(root, "#compareGrid"), compareTable = $(root, "#compareTable");
   /** An option on show: its plan, the report worked out when it was found, and the settings round it was found in. */
-  type Option = { plan: Plan; rep: Report; foods: string[]; gen: number };
+  type Option = { plan: Plan; rep: Report; foods: { id: string; name: string; amount: string }[]; gen: number };
   let seq = 0;                                              // option numbers keep counting while the page is open
   let gen = 0;                                              // goes up each time a setting changes
   const options = new Map<number, Option>();
@@ -52,7 +52,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
 
   function optionHtml(plan: Plan, k: number, items: ReturnType<App["items"]>, ex: ReturnType<App["items"]>, rep: Report) {
     return `<article class="result" data-plan="${k}">
-          <h3><span>Option ${k}</span><span class="result-actions"><button type="button" class="small" data-edit="${k}">Adjust in builder</button> <button type="button" class="small icon-btn" data-remove="${k}" aria-label="Remove option ${k}" title="Remove this option">×</button></span></h3>
+          <h3><span>Option ${k}</span><span class="result-actions"><button type="button" class="small" data-edit="${k}">Adjust in builder</button> <button type="button" class="small icon-btn" data-remove="${k}" aria-label="Delete option ${k}" title="Delete this option"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></span></h3>
           <p class="small muted sans earlier" hidden>Found with earlier settings; its values are as worked out then.</p>
           <p class="small muted sans day-note">Amounts are totals for the whole day, to spread across meals and snacks as you like.</p>
           <ul class="ingredients">${items.map((i) => `<li><b>${esc(i.food.name)}</b>${i.food.recipeId ? ' <span class="tag">recipe</span>' : ""} · ${esc(describeAmount(i.food, i.grams))} · <span class="kcal">${int(Math.round(((i.food.per100g.energy ?? 0) * i.grams) / 100))} kcal</span></li>`).join("")}</ul>
@@ -109,7 +109,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       <div class="table-scroll"><table class="compare-grid">${head}<tbody>${rows}</tbody></table></div>`;
     const tr = (name: string, f: (o: Option) => string, cls = "") => `<tr><th scope="row">${name}</th>${list.map(([, o]) => `<td class="${cls}">${f(o)}</td>`).join("")}</tr>`;
     compareTable.innerHTML = `<div class="table-scroll"><table class="compare">${head}<tbody>
-      ${tr("Foods", (o) => `<ul class="plain">${o.foods.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`)}
+      ${foodRows(list)}
       ${tr("Energy", (o) => `${int(Math.round(o.rep.energy))} kcal`, "num")}
       ${tr("Checked targets met", (o) => `${o.rep.metCount} of ${o.rep.minCount}`, "num")}
       ${tr("Short on", (o) => (o.rep.shortfalls.length ? esc(o.rep.shortfalls.map((r) => `${r.label} (${pct(r.pctOfMin)})`).join(", ")) : "–"))}
@@ -118,13 +118,23 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       </tbody></table></div>`;
   }
 
+  /** One row per food, so a food in several options sits on the same line: foods in the most options first, then by name. */
+  function foodRows(list: [number, Option][]) {
+    const names = new Map<string, string>(), count = new Map<string, number>();
+    for (const [, o] of list) for (const f of o.foods) { names.set(f.id, f.name); count.set(f.id, (count.get(f.id) ?? 0) + 1); }
+    const ids = [...names.keys()].sort((a, b) => count.get(b)! - count.get(a)! || names.get(a)!.localeCompare(names.get(b)!));
+    return `<tr class="c-group"><th colspan="${list.length + 1}" scope="rowgroup">Foods (amount for the day)</th></tr>` + ids.map((id) =>
+      `<tr><th scope="row">${esc(names.get(id)!)}</th>${list.map(([, o]) => { const f = o.foods.find((x) => x.id === id); return f ? `<td>${esc(f.amount)}</td>` : `<td class="c-none"><span aria-hidden="true">–</span><span class="sr-only">not in this option</span></td>`; }).join("")}</tr>`).join("")
+      + `<tr class="c-group"><th colspan="${list.length + 1}" scope="rowgroup">Summary</th></tr>`;
+  }
+
   /** Add an option to the list and to "Compare options". */
   function addOption(plan: Plan) {
     const k = ++seq;
     const items = app.items(plan.items);
     const ex = app.expand(items);   // recipes replaced by their ingredients, so values, ranges and notes are worked out food by food
     const rep = app.report(ex);
-    options.set(k, { plan, rep, gen, foods: items.map((i) => `${i.food.name}, ${describeAmount(i.food, i.grams)}`) });
+    options.set(k, { plan, rep, gen, foods: items.map((i) => ({ id: i.food.id, name: i.food.name, amount: describeAmount(i.food, i.grams) })) });
     results.insertAdjacentHTML("beforeend", optionHtml(plan, k, items, ex, rep));
     added++;
     renderCompare(); label();

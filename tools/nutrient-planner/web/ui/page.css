@@ -105,7 +105,8 @@
 .source-body > .small-head:first-child { margin-top: .5rem; }
 
 /* Option cards: × removes one */
-.icon-btn { min-width: 2.2rem; font-size: 1.15rem; line-height: 1; }
+.icon-btn { min-width: 2.2rem; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+.icon-btn svg { display: block; }
 
 /* Time-limit question */
 #timePrompt p { margin: .3rem 0; }
@@ -121,7 +122,9 @@
   position: sticky; left: 0; z-index: 1; background: var(--bg); font-weight: 600; min-width: 8.5rem; max-width: 11rem;
 }
 .compare-grid td { white-space: nowrap; text-align: right; min-width: 4.6rem; border-radius: 4px; }
-table.compare td { min-width: 10rem; max-width: 16rem; background: var(--beige); border-radius: 4px; }
+table.compare td { min-width: 6rem; max-width: 16rem; background: var(--beige); border-radius: 4px; }
+table.compare td.c-none { background: transparent; color: var(--muted); text-align: center; }
+table.compare tr.c-group th { position: sticky; left: 0; background: var(--bg); padding-top: .8rem; color: var(--muted); font-weight: 600; text-align: left; }
 table.compare td.num { white-space: nowrap; }
 .compare-grid tr.c-group th { position: sticky; left: 0; background: var(--bg); padding-top: .8rem; color: var(--muted); font-weight: 600; text-align: left; }
 .c-ok { background: var(--good-soft); color: var(--text); }
