@@ -34,7 +34,7 @@ One file per recipe in `tools/nutrient-planner/recipes/` (JSON, diffable):
   chosen and checked; until then, such ingredients are refused by the build rather than guessed.
 - Missing values stay NA: a recipe's total for a nutrient is NA if any ingredient that matters for it is NA, with
   the same caveats as the foods.
-- Which table: the Blended food where one exists, else a named table; shown per ingredient on the recipe.
+- Which table: the Blended food where one exists, else a named table; shown per ingredient on the recipe. Built 29 Nov 2026: each ingredient has `food` and `alt` keys (Blended id, `usda:<FDC id>`, `<table>:<code>`); the build adds a Blended food's member records; the page uses the first loaded alternative (`resolveRecipe`). Recipes are not tied to the Blended table (owner, 29 Nov): writing them from Blended, CoFID, BLS and USDA first is only a scoping step; all tables are the goal.
 
 ## How the Planner shows them
 - **Built (28 Nov, after the owner's review):** only a tick box. Unticked, no recipe is shown anywhere. Ticked, each

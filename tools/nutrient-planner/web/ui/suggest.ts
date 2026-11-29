@@ -151,14 +151,13 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     const person = app.person();
     // Foods nobody eats as they are (dry grains and pulses, flour, raw meat and fish) aren't suggested, whether or not recipes are used.
     let selected = app.selectedFoods().filter((f) => eatableAsIs(f));
-    const recipeOf = (id: string) => app.recipes.find((r) => r.id === id);
+    const recipeOf = (id: string) => app.usableRecipes.get(id);
     if (s.recipesOnly) {
       // Recipes join the foods the optimiser may use; every option must include a recipe and meet every target. Other
       // foods stay available if they can be eaten as they are, at a small cost, so recipes come first.
-      if (app.data.table !== "blend") { notes.innerHTML = bad(`Recipes are used with the Blended table. Choose it under "Choose foods and sources", or untick "Only combinations that include a recipe".`); return; }
       if (portionFactor(s.age, person.midKcal) < 1) { notes.innerHTML = bad(`The recipes are written for adult portions, so "Only combinations that include a recipe" isn't offered for children yet. Untick it to get suggestions.`); return; }
       app.refreshRecipeFoods();
-      const on = new Set(selected.map((f) => f.id));
+      const on = new Set(app.selectedFoods().map((f) => f.id));   // a recipe may use foods not eaten as they are (oats, dry pasta)
       const who = { age: s.age, life: person.life };
       const usable = [...app.recipeFoods.values()].filter((f) => recipeOf(f.recipeId!)!.ingredients.every((i) => on.has(i.food) && !avoidReason(app.foodById.get(i.food)!, who)) && dietOk(f, s.diet));
       if (!usable.length) { notes.innerHTML = bad(`No recipe uses only foods that are switched on and fit your diet and age, so there is nothing to suggest. Switch more foods on, or untick "Only combinations that include a recipe".`); return; }
@@ -250,7 +249,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       const plan = options.get(Number(edit.dataset.edit))?.plan;
       if (!plan) return;
       // A recipe in the option becomes its ingredients in the builder (the builder holds foods, not recipes).
-      const items = expandIds(plan.items, (id) => app.recipes.find((r) => r.id === id)).map(({ id, grams }) => ({ id, name: app.foodById.get(id)?.name ?? id, grams, amountLabel: "" }));
+      const items = expandIds(plan.items, (id) => app.usableRecipes.get(id)).map(({ id, grams }) => ({ id, name: app.foodById.get(id)?.name ?? id, grams, amountLabel: "" }));
       onAdjust({ items });
     }
     const remove = target.closest("button[data-remove]") as HTMLButtonElement | null;

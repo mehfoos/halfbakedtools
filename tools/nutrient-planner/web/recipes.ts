@@ -5,13 +5,41 @@
 
 import type { PlannerFood } from "./foods.ts";
 
-export type RecipeIngredient = { food: string; name: string; grams: number; state: string };
+/** `food` and `alt`: the same food in several tables, in order of preference (see build_recipes.py for the keys). */
+export type RecipeIngredient = { food: string; alt?: string[]; name: string; grams: number; state: string };
 export type Recipe = {
   id: string; title: string; servings: number;
   diet: "meat" | "vegetarian" | "vegan";
   source: { kind: string; note: string };
   ingredients: RecipeIngredient[]; steps: string[];
 };
+/**
+ * Lowercased keys for the loaded foods: each food's id, its own record ("usda:172421", "cofid:13-661"), and, for a
+ * Blended food, each of its member records (a table's food that is part of a Blended food is shown as that food).
+ */
+export function foodKeys(foods: PlannerFood[], record: (f: PlannerFood) => string): Map<string, PlannerFood> {
+  const m = new Map<string, PlannerFood>();
+  const put = (k: string, f: PlannerFood) => { if (k && !m.has(k)) m.set(k, f); };
+  for (const f of foods) { put(f.id.toLowerCase(), f); put(record(f), f); }
+  for (const f of foods) for (const k of f.src?.members ?? []) put(k.toLowerCase(), f);
+  return m;
+}
+
+/** The recipe with each ingredient's `food` set to the first of its alternatives that is loaded; null if one has none. */
+export function resolveRecipe(recipe: Recipe, keys: Map<string, PlannerFood>): Recipe | null {
+  const ingredients: RecipeIngredient[] = [];
+  const diets: string[] = [];
+  for (const i of recipe.ingredients) {
+    const f = [i.food, ...(i.alt ?? [])].map((k) => keys.get(k.toLowerCase())).find(Boolean);
+    if (!f) return null;
+    ingredients.push({ ...i, food: f.id, name: f.name });
+    diets.push(f.diet);
+  }
+  // The diet of the foods actually used (another table's alternative may differ, e.g. bread made with milk).
+  const diet = diets.includes("meat") ? "meat" : diets.includes("vegetarian") ? "vegetarian" : "vegan";
+  return { ...recipe, diet, ingredients };
+}
+
 /** The nutrients shown for a recipe per serving. */
 export const SUMMARY_KEYS = ["energy", "protein", "fat", "carbohydrate", "fibre"] as const;
 /**
@@ -73,7 +101,7 @@ export function recipeFood(recipe: Recipe, get: (id: string) => PlannerFood | un
   return {
     id: RECIPE_PREFIX + recipe.id, name: recipe.title, group: "Recipes", diet: recipe.diet,
     unit: "serving", unitGrams: servingGrams, step: RECIPE_STEP, maxGrams: servingGrams * RECIPE_MAX_SERVINGS, capShares, minSteps: RECIPE_MIN_SERVINGS / RECIPE_STEP, notes: null, capGroup: null,
-    per100g, cat: "dishes", label: "recipe", common: true, table: "blend", srcName: recipe.title, basic: true, q: null,
+    per100g, cat: "dishes", label: "recipe", common: true, table: "recipe", srcName: recipe.title, basic: true, q: null,
     recipeId: recipe.id,
   };
 }

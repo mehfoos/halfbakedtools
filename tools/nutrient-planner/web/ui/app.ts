@@ -3,8 +3,8 @@
 // each section (see main.ts).
 import { splitAssessable, type ResolvedTarget } from "../solver.ts";
 import type { Standard } from "../profiles.ts";
-import { expandIds, recipeFood, type Recipe } from "../recipes.ts";
-import { applySource, dietOk, foodRange, isOn, type Base, type BlendData, type FoodsData, type PlannerFood, type TableInfo, defaultTable } from "../foods.ts";
+import { expandIds, foodKeys, recipeFood, resolveRecipe, type Recipe } from "../recipes.ts";
+import { applySource, dietOk, foodRange, isOn, type Base, type BlendData, type FoodsData, type PlannerFood, type TableInfo, defaultTable, recordKey } from "../foods.ts";
 import { ORDER, analyse, dayBounds, gapsOf, totals, useRangeEnergy, type Report } from "../analysis.ts";
 import { personFrom, targetsFor, type Person } from "../person.ts";
 import { decode, encode, fresh, loadRemembered, remember, type PageKind, type Settings } from "../state.ts";
@@ -34,6 +34,7 @@ export type App = {
   tables: TableInfo[];              // every food table on offer
   blend: BlendData | null;          // the Blended table's values per standard, once loaded
   recipes: Recipe[];                // the recipes (data/recipes/recipes.json); empty if they could not be loaded
+  usableRecipes: Map<string, Recipe>;   // the recipes whose every ingredient is among the loaded foods, with those foods' ids
   recipeFoods: Map<string, PlannerFood>;   // the recipes as foods for the table and standard in use (see refreshRecipeFoods)
   refreshRecipeFoods(): void;       // rebuild recipeFoods from the foods' current values (call after the standard or table changes)
   expand(items: Item[]): Item[];    // a day's items with each recipe replaced by its ingredients
@@ -73,7 +74,7 @@ export function createApp(root: HTMLElement, data: FoodsData, standards: Standar
   const s = location.search.length > 1 ? decode(location.search) : remembered ?? fresh();
 
   const app: App = {
-    root, kind, data, tables, standards, s, blend: null, recipes: [], recipeFoods: new Map(),
+    root, kind, data, tables, standards, s, blend: null, recipes: [], usableRecipes: new Map(), recipeFoods: new Map(),
     toggled: new Set(s.toggled),
     foodById: new Map(data.foods.map((f) => [f.id, f])),
     nutrientMeta: new Map(data.nutrients.map((n) => [n.key, { label: n.label, unit: n.unit }])),
@@ -86,14 +87,16 @@ export function createApp(root: HTMLElement, data: FoodsData, standards: Standar
     selectedFoods: () => app.dietFoods().filter((f) => isOn(f, app.base(), app.toggled)),
     items: (list) => list.map((b) => ({ food: app.foodById.get(b.id) ?? app.recipeFoods.get(b.id), grams: b.grams })).filter((x): x is Item => !!x.food),
     refreshRecipeFoods() {
-      app.recipeFoods = new Map();
-      if (app.data.table !== "blend") return;   // the recipes' ingredients are Blended-table foods
-      for (const r of app.recipes) {
-        const f = recipeFood(r, (id) => app.foodById.get(id));
-        if (f) app.recipeFoods.set(f.id, f);
+      // Each ingredient becomes the first of its alternatives among the loaded foods (Blended or a single table).
+      app.recipeFoods = new Map(); app.usableRecipes = new Map();
+      const keys = foodKeys(app.data.foods, recordKey);
+      for (const raw of app.recipes) {
+        const r = resolveRecipe(raw, keys);
+        const f = r && recipeFood(r, (id) => app.foodById.get(id));
+        if (r && f) { app.usableRecipes.set(r.id, r); app.recipeFoods.set(f.id, f); }
       }
     },
-    expand: (list) => app.items(expandIds(list.map((i) => ({ id: i.food.id, grams: i.grams })), (id) => app.recipes.find((r) => r.id === id))),
+    expand: (list) => app.items(expandIds(list.map((i) => ({ id: i.food.id, grams: i.grams })), (id) => app.usableRecipes.get(id))),
 
     report(items, basis = app.kind === "finder" ? "range" : "day") {
       // Targets set as a share of energy: see EnergyBasis. Dropping minPerKcal/maxPerKcal leaves each target at its

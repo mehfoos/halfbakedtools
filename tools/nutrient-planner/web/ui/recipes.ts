@@ -7,7 +7,7 @@ import { esc, fmt } from "./dom.ts";
 const KCAL = (n: number | null | undefined) => (n == null ? "NA" : `${Math.round(n)} kcal`);
 const GRAMS = (n: number | null | undefined) => (n == null ? "NA" : `${fmt(n)} g`);
 
-export const recipeById = (app: App, id: string): Recipe | undefined => app.recipes.find((r) => r.id === id);
+export const recipeById = (app: App, id: string): Recipe | undefined => app.usableRecipes.get(id);
 
 /** The recipes an option includes, each for the servings the option uses, with its steps and values per serving. */
 export function includedRecipesHtml(app: App, items: Item[]): string {
@@ -17,7 +17,7 @@ export function includedRecipesHtml(app: App, items: Item[]): string {
     const r = recipeById(app, it.food.recipeId!)!;
     const servings = it.grams / it.food.unitGrams;
     const v = perServing(r, (id) => app.foodById.get(id)?.per100g);
-    const list = r.ingredients.map((i) => { const f = app.foodById.get(i.food); const g = (i.grams / r.servings) * servings; return `${esc(i.name)} (${esc(f ? describeAmount(f, g) : `${Math.round(g)} g`)})`; });
+    const list = r.ingredients.map((i) => { const f = app.foodById.get(i.food); const g = (i.grams / r.servings) * servings; const from = f && f.table !== "blend" && !/, [A-Z]+$/.test(i.name) ? `, ${f.table.toUpperCase()}` : ""; return `${esc(i.name)}${esc(from)} (${esc(f ? describeAmount(f, g) : `${Math.round(g)} g`)})`; });
     return `<li class="recipe">
       <p><b>${esc(r.title)}</b> <span class="tag">${esc(describeAmount(it.food, it.grams).replace(/ \(.*$/, ""))}</span> <span class="tag">${esc(r.diet)}</span></p>
       <p class="small sans">${list.join(", ")}.</p>

@@ -112,3 +112,22 @@ test("food eaten as it is: not raw meat or fish, not dry or uncooked grains, pul
   const loose = blend.foods.filter((x: { cat: string; srcName: string }) => eatableAsIs({ cat: x.cat, srcName: x.srcName ?? "", diet: "vegan" }));
   assert.ok(loose.length > 300 && loose.length < blend.foods.length);
 });
+
+test("resolveRecipe: each ingredient becomes the first alternative among the loaded foods", async () => {
+  const { foodKeys, resolveRecipe } = await import("./recipes.ts");
+  const food = (id: string, extra: object = {}) => ({ id, name: id, diet: "vegan", per100g: {}, ...extra }) as any;
+  const blendOats = food("blend:oats", { src: { table: "blend", code: "blend:oats", members: ["usda:1", "cofid:11-1"] } });
+  const cofidMilk = food("cofid:milk", { src: { table: "cofid", code: "12-1" }, diet: "vegetarian" });
+  const record = (f: any) => (f.src && f.src.table !== "blend" ? `${f.src.table}:${f.src.code}` : "");
+  const recipe = { id: "r", title: "R", servings: 1, diet: "vegan", source: { kind: "site", note: "" }, steps: ["x"],
+    ingredients: [{ food: "blend:oats", name: "Oats", grams: 40, state: "dry" }, { food: "usda:9", alt: ["cofid:12-1"], name: "Milk", grams: 200, state: "as sold" }] } as any;
+  // Blended plus CoFID loaded: oats from the Blended table, milk from CoFID; the diet follows the foods used.
+  const r = resolveRecipe(recipe, foodKeys([blendOats, cofidMilk], record))!;
+  assert.deepEqual(r.ingredients.map((i: any) => i.food), ["blend:oats", "cofid:milk"]);
+  assert.equal(r.diet, "vegetarian");
+  // Only a CoFID oats record loaded (no Blended table): the Blended food's member stands in for it.
+  const cofidOats = food("oats", { src: { table: "cofid", code: "11-1" } });
+  assert.equal(resolveRecipe({ ...recipe, ingredients: [{ ...recipe.ingredients[0], alt: ["cofid:11-1"] }] }, foodKeys([cofidOats], record))!.ingredients[0].food, "oats");
+  // An ingredient with no loaded alternative: the recipe isn't offered.
+  assert.equal(resolveRecipe(recipe, foodKeys([blendOats], record)), null);
+});

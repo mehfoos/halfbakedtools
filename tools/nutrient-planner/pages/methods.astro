@@ -396,7 +396,12 @@ const basisLists = (s: typeof uk) => {
         labels: how to split the day between meals is up to you.
       </p>
       <p>
-        A recipe is offered only if every ingredient is switched on, fits your diet and is not a food to avoid for your
+        Each ingredient names the same food in several food tables, in order of preference: the Blended food where
+        there is one, and the matching food in single tables (a Blended food's own source records count). The page uses
+        the first of these among the foods loaded, so a recipe works with whichever food data you choose, and its values
+        come from that table; an ingredient taken from a single table shows the table's name. So far the recipes are
+        written from Blended foods, so with a single table fewer of them are complete; more tables' foods are being added.
+        A recipe is offered only if every ingredient has a food among those loaded, is switched on, fits your diet and is not a food to avoid for your
         age or pregnancy status. Foods outside any recipe can be added only if they can be eaten as they are (not raw meat
         or fish, not dry or uncooked grains, pulses or flour) and each costs the search a little (about 2% of one target),
         so recipes come first and a loose food such as a banana or a glass of milk is used where it clearly helps. A
@@ -510,6 +515,7 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+        <li><strong>29 Nov 2026:</strong> recipes no longer need the Blended table: each ingredient lists the same food in several tables, and the first one loaded is used. Fixed: recipes whose ingredients are not eaten as they are (oats, for example) had been left out of "Only combinations that include a recipe" since 28 Nov.</li>
         <li><strong>29 Nov 2026:</strong> the "show this many options" setting is replaced by one button: each press adds one new option that differs from the options already listed (the same variety rules as before, counted over the options found with the current settings). Every option is also shown side by side under "Compare options" at the bottom: a grid of every target and a table of foods, energy, targets met, shortfalls and limits, with tick boxes to choose which options are compared; a bin button deletes an option. After a change of settings the options already listed stay, marked as found with earlier settings, with their values as worked out then. Options last until the page is closed or reloaded. The search time limit is now 10 seconds, and the page asks before searching longer. Diet, food data and the food list are now together under "Choose foods and sources".</li>
         <li><strong>28 Nov 2026:</strong> suggestions limit how much of one food a day can hold, as planner rules of thumb rather than official limits: fruit and cooked pulses up to three 80 g portions; energy-dense fruit (dried fruit, tamarind: 150 kcal or more per 100 g) up to two 30 g portions; and no food more than a quarter of the top of your calorie range. The builder still allows the food's own maximum.</li>
         <li><strong>28 Nov 2026:</strong> each suggested option now shows its foods and the headline count; the charts, tables and notes sit behind "Charts, tables and notes", and the food notes behind "About these foods"; the chart key and the tick box for other standards' targets sit behind "Chart key and options". Nothing was removed.</li>

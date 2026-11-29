@@ -1,5 +1,4 @@
 {
- "table": "blend",
  "recipes": [
   {
    "id": "baked-beans-on-toast",
@@ -13,12 +12,20 @@
    "ingredients": [
     {
      "food": "blend:baked-beans",
+     "alt": [
+      "usda:175182",
+      "cofid:13-532"
+     ],
      "name": "Baked beans (tinned)",
      "grams": 150,
      "state": "as sold"
     },
     {
      "food": "blend:u174913",
+     "alt": [
+      "usda:174913",
+      "cnf:3700"
+     ],
      "name": "Bread, Italian",
      "grams": 60,
      "state": "as sold"
@@ -41,48 +48,95 @@
    "ingredients": [
     {
      "food": "blend:barley",
+     "alt": [
+      "usda:170285",
+      "cofid:11-003",
+      "cnf:4486"
+     ],
      "name": "Pearl barley (cooked)",
      "grams": 400,
      "state": "cooked"
     },
     {
      "food": "blend:u170394",
+     "alt": [
+      "usda:170394",
+      "afcd:f002275",
+      "cnf:2381",
+      "bls:g620132"
+     ],
      "name": "Carrots, cooked, boiled, drained, without salt",
      "grams": 150,
      "state": "cooked"
     },
     {
      "food": "blend:leeks",
+     "alt": [
+      "usda:168426",
+      "afcd:f005162",
+      "cnf:2397"
+     ],
      "name": "Leeks (cooked)",
      "grams": 150,
      "state": "cooked"
     },
     {
      "food": "blend:onion",
+     "alt": [
+      "usda:170001",
+      "cnf:2402",
+      "bls:g480132"
+     ],
      "name": "Onions (cooked)",
      "grams": 100,
      "state": "cooked"
     },
     {
      "food": "blend:celery",
+     "alt": [
+      "usda:169988",
+      "cofid:13-636",
+      "afcd:f002390",
+      "cnf:2386",
+      "frida:13",
+      "fineli:339",
+      "kfcdb:f1070000000a"
+     ],
      "name": "Celery",
      "grams": 80,
      "state": "raw"
     },
     {
      "food": "blend:bls-g560900",
+     "alt": [
+      "bls:g560900",
+      "kfcdb:f186000000ra"
+     ],
      "name": "Tomato canned",
      "grams": 200,
      "state": "as sold"
     },
     {
      "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
      "name": "Olive oil",
      "grams": 15,
      "state": "as sold"
     },
     {
      "food": "blend:cofid-13-844",
+     "alt": [
+      "cofid:13-844",
+      "frida:8"
+     ],
      "name": "Parsley, fresh",
      "grams": 5,
      "state": "raw"
@@ -105,36 +159,67 @@
    "ingredients": [
     {
      "food": "blend:chicken-thigh",
+     "alt": [
+      "usda:172388",
+      "afcd:f002804"
+     ],
      "name": "Chicken thigh (roasted)",
      "grams": 100,
      "state": "cooked"
     },
     {
      "food": "blend:u168928",
+     "alt": [
+      "usda:168928",
+      "cnf:4469",
+      "ciqual:9811"
+     ],
      "name": "Pasta, cooked, unenriched, without added salt",
      "grams": 220,
      "state": "cooked"
     },
     {
      "food": "blend:bls-g560900",
+     "alt": [
+      "bls:g560900",
+      "kfcdb:f186000000ra"
+     ],
      "name": "Tomato canned",
      "grams": 150,
      "state": "as sold"
     },
     {
      "food": "blend:courgette",
+     "alt": [
+      "usda:169292",
+      "cnf:2226",
+      "bls:g582132"
+     ],
      "name": "Courgette (cooked)",
      "grams": 100,
      "state": "cooked"
     },
     {
      "food": "blend:parmesan",
+     "alt": [
+      "cofid:12-526",
+      "afcd:f002479"
+     ],
      "name": "Parmesan",
      "grams": 15,
      "state": "as sold"
     },
     {
      "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
      "name": "Olive oil",
      "grams": 8,
      "state": "as sold"
@@ -157,24 +242,46 @@
    "ingredients": [
     {
      "food": "blend:chicken-breast",
+     "alt": [
+      "usda:171477",
+      "afcd:f002590"
+     ],
      "name": "Chicken breast (roasted)",
      "grams": 130,
      "state": "cooked"
     },
     {
      "food": "blend:ciqual-9104",
+     "alt": [
+      "ciqual:9104",
+      "bls:c352032"
+     ],
      "name": "Rice, white, cooked, no added salt",
      "grams": 200,
      "state": "cooked"
     },
     {
      "food": "blend:green-beans",
+     "alt": [
+      "usda:169963",
+      "afcd:f000434",
+      "cnf:2019"
+     ],
      "name": "Green beans (frozen, cooked)",
      "grams": 100,
      "state": "cooked"
     },
     {
      "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
      "name": "Olive oil",
      "grams": 10,
      "state": "as sold"
@@ -197,24 +304,47 @@
    "ingredients": [
     {
      "food": "blend:cod",
+     "alt": [
+      "usda:171956",
+      "cofid:16-373"
+     ],
      "name": "Cod (cooked)",
      "grams": 150,
      "state": "cooked"
     },
     {
      "food": "blend:u170438",
+     "alt": [
+      "usda:170438",
+      "cnf:2421",
+      "frida:801"
+     ],
      "name": "Potatoes, boiled, cooked in skin, flesh, without salt",
      "grams": 250,
      "state": "cooked"
     },
     {
      "food": "blend:peas",
+     "alt": [
+      "usda:170017",
+      "afcd:f006538",
+      "cnf:2412"
+     ],
      "name": "Garden peas (frozen, cooked)",
      "grams": 100,
      "state": "cooked"
     },
     {
      "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
      "name": "Olive oil",
      "grams": 10,
      "state": "as sold"
@@ -237,18 +367,32 @@
    "ingredients": [
     {
      "food": "blend:u173417",
+     "alt": [
+      "usda:173417",
+      "cnf:107",
+      "frida:1679",
+      "bls:m711100"
+     ],
      "name": "Cheese, cottage, lowfat, 1% milkfat",
      "grams": 100,
      "state": "as sold"
     },
     {
      "food": "blend:u174913",
+     "alt": [
+      "usda:174913",
+      "cnf:3700"
+     ],
      "name": "Bread, Italian",
      "grams": 50,
      "state": "as sold"
     },
     {
      "food": "blend:ciqual-20289",
+     "alt": [
+      "ciqual:20289",
+      "bls:g561162"
+     ],
      "name": "Tomato, flesh and skin, roasted/baked",
      "grams": 80,
      "state": "cooked"
@@ -271,36 +415,71 @@
    "ingredients": [
     {
      "food": "blend:cofid-11-902",
+     "alt": [
+      "cofid:11-902",
+      "ciqual:9683"
+     ],
      "name": "Couscous, plain, cooked",
      "grams": 200,
      "state": "cooked"
     },
     {
      "food": "blend:courgette",
+     "alt": [
+      "usda:169292",
+      "cnf:2226",
+      "bls:g582132"
+     ],
      "name": "Courgette (cooked)",
      "grams": 100,
      "state": "cooked"
     },
     {
      "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
      "name": "Red pepper (raw)",
      "grams": 100,
      "state": "raw"
     },
     {
      "food": "blend:cofid-13-589",
+     "alt": [
+      "cofid:13-589",
+      "bls:g480162"
+     ],
      "name": "Onions, baked",
      "grams": 80,
      "state": "cooked"
     },
     {
      "food": "blend:feta",
+     "alt": [
+      "usda:173420",
+      "cofid:12-525"
+     ],
      "name": "Feta",
      "grams": 50,
      "state": "as sold"
     },
     {
      "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
      "name": "Olive oil",
      "grams": 12,
      "state": "as sold"
@@ -323,30 +502,57 @@
    "ingredients": [
     {
      "food": "blend:ciqual-9104",
+     "alt": [
+      "ciqual:9104",
+      "bls:c352032"
+     ],
      "name": "Rice, white, cooked, no added salt",
      "grams": 200,
      "state": "cooked"
     },
     {
      "food": "blend:egg",
+     "alt": [
+      "usda:173424",
+      "cofid:12-940"
+     ],
      "name": "Eggs (hard-boiled)",
      "grams": 120,
      "state": "cooked"
     },
     {
      "food": "blend:peas",
+     "alt": [
+      "usda:170017",
+      "afcd:f006538",
+      "cnf:2412"
+     ],
      "name": "Garden peas (frozen, cooked)",
      "grams": 80,
      "state": "cooked"
     },
     {
      "food": "blend:sweetcorn",
+     "alt": [
+      "usda:168399",
+      "afcd:f003201",
+      "cnf:2392"
+     ],
      "name": "Sweetcorn (frozen, cooked)",
      "grams": 80,
      "state": "cooked"
     },
     {
      "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
      "name": "Olive oil",
      "grams": 8,
      "state": "as sold"
@@ -369,24 +575,41 @@
    "ingredients": [
     {
      "food": "blend:egg",
+     "alt": [
+      "usda:173424",
+      "cofid:12-940"
+     ],
      "name": "Eggs (hard-boiled)",
      "grams": 100,
      "state": "cooked"
     },
     {
      "food": "blend:u168463",
+     "alt": [
+      "usda:168463",
+      "cnf:2214",
+      "bls:g210132"
+     ],
      "name": "Spinach, cooked, boiled, drained, without salt",
      "grams": 80,
      "state": "cooked"
     },
     {
      "food": "blend:ciqual-20289",
+     "alt": [
+      "ciqual:20289",
+      "bls:g561162"
+     ],
      "name": "Tomato, flesh and skin, roasted/baked",
      "grams": 80,
      "state": "cooked"
     },
     {
      "food": "blend:u174913",
+     "alt": [
+      "usda:174913",
+      "cnf:3700"
+     ],
      "name": "Bread, Italian",
      "grams": 50,
      "state": "as sold"
@@ -410,42 +633,79 @@
    "ingredients": [
     {
      "food": "blend:lentils",
+     "alt": [
+      "usda:172421",
+      "afcd:f005177",
+      "cnf:3393",
+      "bls:h730132"
+     ],
      "name": "Lentils (cooked)",
      "grams": 350,
      "state": "cooked"
     },
     {
      "food": "blend:onion",
+     "alt": [
+      "usda:170001",
+      "cnf:2402",
+      "bls:g480132"
+     ],
      "name": "Onions (cooked)",
      "grams": 120,
      "state": "cooked"
     },
     {
      "food": "blend:bls-g560900",
+     "alt": [
+      "bls:g560900",
+      "kfcdb:f186000000ra"
+     ],
      "name": "Tomato canned",
      "grams": 200,
      "state": "as sold"
     },
     {
      "food": "blend:u168463",
+     "alt": [
+      "usda:168463",
+      "cnf:2214",
+      "bls:g210132"
+     ],
      "name": "Spinach, cooked, boiled, drained, without salt",
      "grams": 150,
      "state": "cooked"
     },
     {
      "food": "blend:ciqual-11005",
+     "alt": [
+      "ciqual:11005",
+      "frida:657"
+     ],
      "name": "Curry, powder",
      "grams": 6,
      "state": "dry"
     },
     {
      "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
      "name": "Olive oil",
      "grams": 15,
      "state": "as sold"
     },
     {
      "food": "blend:ciqual-9104",
+     "alt": [
+      "ciqual:9104",
+      "bls:c352032"
+     ],
      "name": "Rice, white, cooked, no added salt",
      "grams": 300,
      "state": "cooked"
@@ -468,36 +728,70 @@
    "ingredients": [
     {
      "food": "blend:lentils",
+     "alt": [
+      "usda:172421",
+      "afcd:f005177",
+      "cnf:3393",
+      "bls:h730132"
+     ],
      "name": "Lentils (cooked)",
      "grams": 400,
      "state": "cooked"
     },
     {
      "food": "blend:u170394",
+     "alt": [
+      "usda:170394",
+      "afcd:f002275",
+      "cnf:2381",
+      "bls:g620132"
+     ],
      "name": "Carrots, cooked, boiled, drained, without salt",
      "grams": 200,
      "state": "cooked"
     },
     {
      "food": "blend:onion",
+     "alt": [
+      "usda:170001",
+      "cnf:2402",
+      "bls:g480132"
+     ],
      "name": "Onions (cooked)",
      "grams": 150,
      "state": "cooked"
     },
     {
      "food": "blend:bls-g560900",
+     "alt": [
+      "bls:g560900",
+      "kfcdb:f186000000ra"
+     ],
      "name": "Tomato canned",
      "grams": 300,
      "state": "as sold"
     },
     {
      "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
      "name": "Olive oil",
      "grams": 20,
      "state": "as sold"
     },
     {
      "food": "blend:cofid-13-844",
+     "alt": [
+      "cofid:13-844",
+      "frida:8"
+     ],
      "name": "Parsley, fresh",
      "grams": 5,
      "state": "raw"
@@ -520,30 +814,61 @@
    "ingredients": [
     {
      "food": "blend:mozzarella",
+     "alt": [
+      "usda:170845",
+      "afcd:f002472",
+      "fineli:29239"
+     ],
      "name": "Mozzarella",
      "grams": 100,
      "state": "as sold"
     },
     {
      "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
      "name": "Tomatoes, standard, raw",
      "grams": 200,
      "state": "raw"
     },
     {
      "food": "blend:cofid-13-522",
+     "alt": [
+      "cofid:13-522",
+      "afcd:f007712",
+      "frida:1492",
+      "fineli:34159",
+      "bls:g130100"
+     ],
      "name": "Rocket, raw",
      "grams": 40,
      "state": "raw"
     },
     {
      "food": "blend:u174913",
+     "alt": [
+      "usda:174913",
+      "cnf:3700"
+     ],
      "name": "Bread, Italian",
      "grams": 80,
      "state": "as sold"
     },
     {
      "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
      "name": "Olive oil",
      "grams": 12,
      "state": "as sold"
@@ -566,30 +891,58 @@
    "ingredients": [
     {
      "food": "blend:frida-59",
+     "alt": [
+      "frida:59",
+      "fineli:153",
+      "bls:c133000"
+     ],
      "name": "Oats, rolled, average values",
      "grams": 50,
      "state": "dry"
     },
     {
      "food": "blend:banana",
+     "alt": [
+      "usda:173944",
+      "cofid:14-318",
+      "cnf:1704",
+      "frida:3",
+      "fineli:11049",
+      "bls:f503100",
+      "kfcdb:h0370000000a",
+      "japan:07107"
+     ],
      "name": "Bananas",
      "grams": 118,
      "state": "raw"
     },
     {
      "food": "blend:frida-1162",
+     "alt": [
+      "frida:1162",
+      "japan:05037"
+     ],
      "name": "Peanut butter",
      "grams": 15,
      "state": "as sold"
     },
     {
      "food": "blend:flaxseed",
+     "alt": [
+      "usda:169414",
+      "ciqual:15034"
+     ],
      "name": "Ground flaxseed (linseed)",
      "grams": 8,
      "state": "as sold"
     },
     {
      "food": "blend:afcd-f007610",
+     "alt": [
+      "afcd:f007610",
+      "ciqual:13046",
+      "kfcdb:h0980000001a"
+     ],
      "name": "Raisin",
      "grams": 15,
      "state": "as sold"
@@ -612,24 +965,48 @@
    "ingredients": [
     {
      "food": "blend:frida-59",
+     "alt": [
+      "frida:59",
+      "fineli:153",
+      "bls:c133000"
+     ],
      "name": "Oats, rolled, average values",
      "grams": 40,
      "state": "dry"
     },
     {
      "food": "blend:milk",
+     "alt": [
+      "usda:172205",
+      "cofid:12-313"
+     ],
      "name": "Semi-skimmed milk",
      "grams": 100,
      "state": "as sold"
     },
     {
      "food": "blend:yogurt",
+     "alt": [
+      "usda:171284",
+      "fineli:34638",
+      "japan:13025"
+     ],
      "name": "Plain yoghurt (whole milk)",
      "grams": 100,
      "state": "as sold"
     },
     {
      "food": "blend:u171711",
+     "alt": [
+      "usda:171711",
+      "cofid:14-325",
+      "cnf:1705",
+      "ciqual:13028",
+      "frida:1848",
+      "fineli:35596",
+      "kfcdb:h0470000000a",
+      "japan:07124"
+     ],
      "name": "Blueberries, raw",
      "grams": 60,
      "state": "raw"
@@ -652,18 +1029,36 @@
    "ingredients": [
     {
      "food": "blend:u174913",
+     "alt": [
+      "usda:174913",
+      "cnf:3700"
+     ],
      "name": "Bread, Italian",
      "grams": 60,
      "state": "as sold"
     },
     {
      "food": "blend:frida-1162",
+     "alt": [
+      "frida:1162",
+      "japan:05037"
+     ],
      "name": "Peanut butter",
      "grams": 20,
      "state": "as sold"
     },
     {
      "food": "blend:banana",
+     "alt": [
+      "usda:173944",
+      "cofid:14-318",
+      "cnf:1704",
+      "frida:3",
+      "fineli:11049",
+      "bls:f503100",
+      "kfcdb:h0370000000a",
+      "japan:07107"
+     ],
      "name": "Bananas",
      "grams": 118,
      "state": "raw"
@@ -686,18 +1081,37 @@
    "ingredients": [
     {
      "food": "blend:frida-59",
+     "alt": [
+      "frida:59",
+      "fineli:153",
+      "bls:c133000"
+     ],
      "name": "Oats, rolled, average values",
      "grams": 40,
      "state": "dry"
     },
     {
      "food": "blend:milk",
+     "alt": [
+      "usda:172205",
+      "cofid:12-313"
+     ],
      "name": "Semi-skimmed milk",
      "grams": 200,
      "state": "as sold"
     },
     {
      "food": "blend:banana",
+     "alt": [
+      "usda:173944",
+      "cofid:14-318",
+      "cnf:1704",
+      "frida:3",
+      "fineli:11049",
+      "bls:f503100",
+      "kfcdb:h0370000000a",
+      "japan:07107"
+     ],
      "name": "Bananas",
      "grams": 118,
      "state": "raw"
@@ -720,18 +1134,35 @@
    "ingredients": [
     {
      "food": "blend:fineli-622",
+     "alt": [
+      "fineli:622",
+      "bls:m713100"
+     ],
      "name": "Quark, <0.5% fat",
      "grams": 150,
      "state": "as sold"
     },
     {
      "food": "blend:mango",
+     "alt": [
+      "usda:169910",
+      "cnf:1603",
+      "frida:1859",
+      "fineli:34361",
+      "kfcdb:h0280000000a",
+      "japan:07132"
+     ],
      "name": "Mango",
      "grams": 80,
      "state": "raw"
     },
     {
      "food": "blend:frida-1507",
+     "alt": [
+      "frida:1507",
+      "fineli:31211",
+      "kfcdb:e0360000001a"
+     ],
      "name": "Pumpkin seed, dried",
      "grams": 10,
      "state": "as sold"
@@ -754,18 +1185,35 @@
    "ingredients": [
     {
      "food": "blend:frida-1693",
+     "alt": [
+      "frida:1693",
+      "fineli:34585"
+     ],
      "name": "Skyr, 0.2 % fat",
      "grams": 150,
      "state": "as sold"
     },
     {
      "food": "blend:kiwi",
+     "alt": [
+      "cofid:14-371",
+      "cnf:1585",
+      "frida:1858",
+      "fineli:11050",
+      "bls:f514100"
+     ],
      "name": "Kiwi fruit, flesh only, raw",
      "grams": 80,
      "state": "raw"
     },
     {
      "food": "blend:sunflower-seeds",
+     "alt": [
+      "usda:170562",
+      "cnf:2526",
+      "fineli:11212",
+      "kfcdb:e0340000001a"
+     ],
      "name": "Seeds, sunflower seed kernels, dried",
      "grams": 10,
      "state": "as sold"
@@ -788,36 +1236,69 @@
    "ingredients": [
     {
      "food": "blend:u173750",
+     "alt": [
+      "usda:173750",
+      "cnf:3273",
+      "fineli:395"
+     ],
      "name": "Beans, small white, mature seeds, cooked, boiled, without salt",
      "grams": 400,
      "state": "cooked"
     },
     {
      "food": "blend:bls-g560900",
+     "alt": [
+      "bls:g560900",
+      "kfcdb:f186000000ra"
+     ],
      "name": "Tomato canned",
      "grams": 300,
      "state": "as sold"
     },
     {
      "food": "blend:u168463",
+     "alt": [
+      "usda:168463",
+      "cnf:2214",
+      "bls:g210132"
+     ],
      "name": "Spinach, cooked, boiled, drained, without salt",
      "grams": 200,
      "state": "cooked"
     },
     {
      "food": "blend:onion",
+     "alt": [
+      "usda:170001",
+      "cnf:2402",
+      "bls:g480132"
+     ],
      "name": "Onions (cooked)",
      "grams": 100,
      "state": "cooked"
     },
     {
      "food": "blend:u170110",
+     "alt": [
+      "usda:170110",
+      "cnf:2486",
+      "bls:g543032"
+     ],
      "name": "Peppers, red, cooked, boiled, drained, without salt",
      "grams": 150,
      "state": "cooked"
     },
     {
      "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
      "name": "Olive oil",
      "grams": 20,
      "state": "as sold"
@@ -840,24 +1321,46 @@
    "ingredients": [
     {
      "food": "blend:yogurt",
+     "alt": [
+      "usda:171284",
+      "fineli:34638",
+      "japan:13025"
+     ],
      "name": "Plain yoghurt (whole milk)",
      "grams": 150,
      "state": "as sold"
     },
     {
      "food": "blend:apple",
+     "alt": [
+      "usda:171688",
+      "cnf:1696",
+      "ciqual:13039",
+      "frida:2",
+      "bls:f110100",
+      "japan:07176"
+     ],
      "name": "Apples (with skin)",
      "grams": 100,
      "state": "raw"
     },
     {
      "food": "blend:afcd-f006116",
+     "alt": [
+      "afcd:f006116",
+      "fineli:376"
+     ],
      "name": "Nut, walnut, raw, unsalted",
      "grams": 15,
      "state": "raw"
     },
     {
      "food": "blend:afcd-f007610",
+     "alt": [
+      "afcd:f007610",
+      "ciqual:13046",
+      "kfcdb:h0980000001a"
+     ],
      "name": "Raisin",
      "grams": 10,
      "state": "as sold"
