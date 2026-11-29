@@ -17,21 +17,6 @@
       "ownerCopy": [{"file": "nhs_soothing-a-crying-baby.mht", "sha256": "6d8d1fd880d5ba93f36e1808f7dd212a136f76c761690aef9d6277629968e4b4"}]
     },
     {
-      "id": "hse-colic",
-      "pre": "Health Service Executive (HSE),",
-      "title": "Colic in babies: symptoms, causes and treatments",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 5 Jul. 2023; next review was due 5 Jul. 2026.",
-      "url": "https://www.hse.ie/conditions/colic/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
-      "accessed": "2026-11-27",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260610115802/https://www2.hse.ie/conditions/colic/", "date": "2026-06-10"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hse_colic.mht", "sha256": "c1e2b4f63ce50153925edd3e185b5ce1bcf23d44bbca929d2c708f8eee5e9921"}]
-    },
-    {
       "id": "aap-colic-relief",
       "pre": "American Academy of Pediatrics,",
       "title": "Colic relief tips for parents",
@@ -107,21 +92,6 @@
       "ownerCopy": [{"file": "jgz_samenvatting-ouders-excessief-huilen-2025.pdf", "sha256": "ed3fe99b58dbc325e3813b6b478f048a1a2cbd2f05163322adcd5710434158b7"}]
     },
     {
-      "id": "se-1177-spadbarnskolik",
-      "pre": "1177 (Inera, for Sweden's regions),",
-      "title": "Spädbarnskolik",
-      "style": "quoted",
-      "post": "1177.se (Sweden), updated 4 Apr. 2025; editor S. Schultz. In Swedish.",
-      "url": "https://www.1177.se/barn--gravid/vanliga-besvar-och-sjukdomar-hos-barn/vanliga-sjukdomar-och-besvar-hos-barn-0-1-ar/spadbarnskolik/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table; counted from its owner's copy on 29 Nov 2026)",
-      "accessed": "2026-11-27",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261001024701/https://www.1177.se/barn--gravid/vanliga-besvar-och-sjukdomar-hos-barn/vanliga-sjukdomar-och-besvar-hos-barn-0-1-ar/spadbarnskolik/", "date": "2026-10-01"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "1177_spadbarnskolik.mht", "sha256": "3f8b6e04fc1b84f81f923289de61aad85d4b7ca8323b92ecbe67371b8308c7c0"}]
-    },
-    {
       "id": "sst-sunde-boern-2019",
       "pre": "Sundhedsstyrelsen and Komiteen for Sundhedsoplysning,",
       "title": "Sunde børn: til forældre med børn i alderen 0-2 år",
@@ -166,34 +136,19 @@
       "ownerCopy": [{"file": "spf_calmer-les-pleurs-de-bebe.html", "sha256": "6a27ef0ca7ff394ab35c44f75d5cd6d783f72f447a12221b8446bddf13785a9e"}]
     },
     {
-      "id": "nzfh-schreibabys",
-      "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
-      "title": "Hilfe bei „Schreibabys“",
+      "id": "se-1177-spadbarnskolik",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Spädbarnskolik",
       "style": "quoted",
-      "post": "elternsein.info (Germany). No date shown. In German.",
-      "url": "https://www.elternsein.info/schreien/hilfe-bei-schreibabys/",
+      "post": "1177.se (Sweden), updated 4 Apr. 2025; editor S. Schultz. In Swedish.",
+      "url": "https://www.1177.se/barn--gravid/vanliga-besvar-och-sjukdomar-hos-barn/vanliga-sjukdomar-och-besvar-hos-barn-0-1-ar/spadbarnskolik/",
       "licence": "Not yet checked",
-      "usedFor": "Where parents can get help with a baby who cries a lot (planning table, first pass)",
+      "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table; counted from its owner's copy on 29 Nov 2026)",
       "accessed": "2026-11-27",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261002012427/https://www.elternsein.info/schreien/hilfe-bei-schreibabys/", "date": "2026-10-02"},
+      "webArchive": {"url": "https://web.archive.org/web/20261001024701/https://www.1177.se/barn--gravid/vanliga-besvar-och-sjukdomar-hos-barn/vanliga-sjukdomar-och-besvar-hos-barn-0-1-ar/spadbarnskolik/", "date": "2026-10-01"},
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nzfh_hilfe-bei-schreibabys.mht", "sha256": "c2575e3e08be69a1061e408aca479d7047122ad9f333fd9b49834a766585c4ef"}]
-    },
-    {
-      "id": "hpb-baby-colic",
-      "pre": "Health Promotion Board,",
-      "title": "Baby colic",
-      "style": "quoted",
-      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 8 Jul. 2021.",
-      "url": "https://www.healthhub.sg/health-conditions/colic",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
-      "accessed": "2026-11-27",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260607143906/https://www.healthhub.sg/health-conditions/colic", "date": "2026-06-07"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hpb_baby-colic.html", "sha256": "55afc82c750f3c13d010c1b415b761fc30e1d28b96296f69ae98088b8ed25092"}]
+      "ownerCopy": [{"file": "1177_spadbarnskolik.mht", "sha256": "3f8b6e04fc1b84f81f923289de61aad85d4b7ca8323b92ecbe67371b8308c7c0"}]
     },
     {
       "id": "unicef-why-babies-cry",
@@ -211,6 +166,36 @@
       "ownerCopy": [{"file": "unicef_why-babies-cry.mht", "sha256": "eb24bf1e92168237f6cedfc01aa89baef9c8c7950510f83b5271eaf1f89c70bc"}]
     },
     {
+      "id": "hse-colic",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Colic in babies: symptoms, causes and treatments",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 5 Jul. 2023; next review was due 5 Jul. 2026.",
+      "url": "https://www.hse.ie/conditions/colic/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
+      "accessed": "2026-11-27",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20260610115802/https://www2.hse.ie/conditions/colic/", "date": "2026-06-10"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "hse_colic.mht", "sha256": "c1e2b4f63ce50153925edd3e185b5ce1bcf23d44bbca929d2c708f8eee5e9921"}]
+    },
+    {
+      "id": "hpb-baby-colic",
+      "pre": "Health Promotion Board,",
+      "title": "Baby colic",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 8 Jul. 2021.",
+      "url": "https://www.healthhub.sg/health-conditions/colic",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
+      "accessed": "2026-11-27",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20260607143906/https://www.healthhub.sg/health-conditions/colic", "date": "2026-06-07"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "hpb_baby-colic.html", "sha256": "55afc82c750f3c13d010c1b415b761fc30e1d28b96296f69ae98088b8ed25092"}]
+    },
+    {
       "id": "who-ecd-guideline-2020",
       "pre": "World Health Organization,",
       "title": "Improving early childhood development: WHO guideline",
@@ -224,6 +209,21 @@
       "webArchive": {"url": "https://web.archive.org/web/20261109143520/https://www.who.int/publications/i/item/97892400020986", "date": "2026-11-09"},
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
       "ownerCopy": [{"file": "who_improving-ecd-guideline-page.mht", "sha256": "49075a48c8a77f71e143e70e3d53c1edae80b6bd708c983291090d9323abffc7"}]
+    },
+    {
+      "id": "nzfh-schreibabys",
+      "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
+      "title": "Hilfe bei „Schreibabys“",
+      "style": "quoted",
+      "post": "elternsein.info (Germany). No date shown. In German.",
+      "url": "https://www.elternsein.info/schreien/hilfe-bei-schreibabys/",
+      "licence": "Not yet checked",
+      "usedFor": "Where parents can get help with a baby who cries a lot (planning table, first pass)",
+      "accessed": "2026-11-27",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20261002012427/https://www.elternsein.info/schreien/hilfe-bei-schreibabys/", "date": "2026-10-02"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "nzfh_hilfe-bei-schreibabys.mht", "sha256": "c2575e3e08be69a1061e408aca479d7047122ad9f333fd9b49834a766585c4ef"}]
     }
   ]
 }

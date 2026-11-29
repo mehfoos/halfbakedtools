@@ -1,0 +1,248 @@
+// Crying, 0–3 months: what public health and professional bodies advise parents.
+// Taken from the working table in the scope doc (first pass 27 Nov 2026; checked line by line against the owner's
+// copies 28 Nov; independent second check 29 Nov). Each point lists every body whose own page says it for babies
+// aged 0–3 months, and the reference ids where it says it. Labels are worked out from the bodies by labelFor(), using
+// the agreement rules in ../DECISIONS.md, so they can't drift from the list of bodies.
+// Writing rules (DECISIONS.md): one claim per point; never a claim no body makes; keep each body's conditions; numbers
+// only where a body states them, and then per body in "detail".
+
+export type BodyCode =
+  | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "NL" | "SST" | "AEP" | "SPF" | "NZFH" | "HPB" | "1177" | "UNICEF" | "WHO";
+
+export interface Body { code: BodyCode; name: string; country: string; refs: string[] }
+
+// One entry per independent body. NL is two publications (Thuisarts and the JGZ guideline's parent summary) counted
+// once: the JGZ summary points parents to Thuisarts.
+export const BODIES: Body[] = [
+  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-soothing-crying-baby"] },
+  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-colic"] },
+  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-colic-relief"] },
+  { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-colic-crying"] },
+  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-crying-babies"] },
+  { code: "NL", name: "Thuisarts and the Dutch youth health care guideline", country: "Netherlands", refs: ["thuisarts-baby-huilt", "jgz-excessief-huilen-2025"] },
+  { code: "SST", name: "Danish Health Authority (Sundhedsstyrelsen)", country: "Denmark", refs: ["sst-sunde-boern-2019"] },
+  { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-colicos-lactante"] },
+  { code: "SPF", name: "Santé publique France", country: "France", refs: ["spf-calmer-pleurs"] },
+  { code: "NZFH", name: "National Centre for Early Prevention", country: "Germany", refs: ["nzfh-schreibabys"] },
+  { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-baby-colic"] },
+  { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-spadbarnskolik"] },
+  { code: "UNICEF", name: "UNICEF", country: "International", refs: ["unicef-why-babies-cry"] },
+  { code: "WHO", name: "World Health Organization", country: "International", refs: ["who-ecd-guideline-2020"] },
+];
+
+export const BODY = Object.fromEntries(BODIES.map((b) => [b.code, b])) as Record<BodyCode, Body>;
+// Bodies whose pages are not in English: their points were translated by this site (shown with a caveat).
+export const TRANSLATED: BodyCode[] = ["NL", "SST", "AEP", "SPF", "NZFH", "1177"];
+
+export type Section = "normal" | "soothing" | "review" | "feeding" | "yourself" | "safety" | "against" | "help";
+// What the optional "Narrow it down" question can highlight.
+export type Focus = "calm" | "cope" | "help";
+
+export interface Point {
+  id: string;                       // the working table's row number
+  section: Section;
+  text: string;                     // the claim, in this site's words
+  // Each body that says it, and which of its references say it (default: all of the body's references).
+  says: Partial<Record<BodyCode, string[] | true>>;
+  safety?: boolean;                 // safety-related: shown even if only one body says it
+  note?: string;                    // where the bodies' wording or conditions differ
+  detail?: Partial<Record<BodyCode, string>>;  // each body's own figures, where the point involves numbers
+  focus?: Focus;
+}
+
+const T = true;
+const THU = ["thuisarts-baby-huilt"], JGZ = ["jgz-excessief-huilen-2025"];
+
+export const POINTS: Point[] = [
+  // What's normal at this age
+  { id: "N1", section: "normal", text: "Crying is normal. It is how babies tell you they need something.",
+    says: { NHS: T, AAP: T, CPS: T, RCN: T, NL: T, SST: T, AEP: T, SPF: T, "1177": T, UNICEF: T } },
+  { id: "N2", section: "normal", text: "Crying usually increases over the first few weeks, then gradually lessens.",
+    says: { NHS: T, AAP: T, CPS: T, RCN: T, NL: T, SST: T, SPF: T, UNICEF: T },
+    detail: {
+      NHS: "Increases from about 2 weeks; gradually reduces at around 3 months.",
+      AAP: "Peaks at about 6 weeks; declines by 3 to 4 months.",
+      CPS: "A peak period, usually sometime around 3 to 12 weeks; usually over by 3 to 4 months.",
+      RCN: "Peaks at 6 to 8 weeks; lessens to about an hour a day by 12 weeks.",
+      NL: "JGZ: usually starts to lessen at around 8 weeks; some babies cry most at about 4 weeks. Thuisarts: most babies cry a little less after about 11 weeks.",
+      SST: "Peaks during the first two months, then lessens.",
+      SPF: "Babies cry most at around 6 weeks, then less.",
+      UNICEF: "The amount of crying should go down at 2 to 4 months.",
+    } },
+  { id: "N3", section: "normal", text: "In the first weeks, babies cry for between about 1 and 3 hours a day on average. The figures differ between bodies.",
+    says: { AAP: T, RCN: T, NL: T, SST: T, SPF: T, UNICEF: T },
+    detail: {
+      AAP: "About 3 hours a day by 6 weeks, falling to 1 or 2 hours a day by 3 to 4 months.",
+      RCN: "Almost 2 hours a day on average.",
+      NL: "Thuisarts: about 2 hours a day in the first 6 weeks, about 70 minutes after about 11 weeks. JGZ: on average 1 hour 40 minutes or 1 hour 16 minutes a day, depending on the baby's pattern.",
+      SST: "About 2 hours a day; some babies cry less, some more.",
+      SPF: "2 to 3 hours a day.",
+      UNICEF: "Two or more hours a day is common by one month.",
+    } },
+  { id: "N4", section: "normal", text: "Crying is often worse in the late afternoon or evening.",
+    says: { NHS: T, HSE: T, AAP: T, SST: T, AEP: T, HPB: T, "1177": T } },
+  { id: "N5", section: "normal", text: "Colic, long bouts of crying in a baby who is otherwise well, usually settles within a few months.",
+    says: { HSE: T, AAP: T, CPS: T, SST: T, AEP: T, HPB: T, "1177": T, UNICEF: T },
+    note: "Bodies define colic in slightly different ways (how long and how often the crying must happen).",
+    detail: {
+      HSE: "Usually ends by 4 months; sometimes lasts until 6 months.",
+      AAP: "Generally stops by 3 to 4 months; can last until 6 months.",
+      CPS: "The peak period of crying is usually over by 3 to 4 months.",
+      SST: "Passes by itself within a couple of months.",
+      AEP: "Disappears at around 4 months; rarely lasts longer.",
+      HPB: "Often improves at 3 months; resolved in 90 per cent of babies by 9 months.",
+      "1177": "Passes within a few months; most common between 2 weeks and 5 months.",
+      UNICEF: "Usually goes away by 6 months.",
+    } },
+  { id: "N6", section: "normal", text: "About 1 in 5 babies cry much more than most; this is often called colic.",
+    says: { HSE: T, AAP: T, RCN: T, AEP: T } },
+  { id: "N7", section: "normal", text: "Crying is rarely caused by an illness.",
+    says: { NL: T, SPF: T },
+    detail: { NL: "JGZ: no medical cause in 95 of 100 babies who cry a lot. Thuisarts: a physical cause is found in 5 of 100." } },
+  { id: "N8", section: "normal", text: "Respond to your baby's crying warmly and promptly: babies need comfort and closeness.",
+    says: { RCN: T, NL: THU, SST: T, SPF: T, UNICEF: T, WHO: T },
+    note: "WHO's guideline is about \"responsive care\" in the first 3 years in general, not about crying." },
+  { id: "N9", section: "normal", text: "Picking up or comforting your baby won't spoil them.",
+    says: { HSE: T, CPS: T, RCN: T } },
+
+  // Soothing ideas
+  { id: "S1", section: "soothing", focus: "calm", text: "Hold, cuddle or carry your baby close, for example in a sling or carrier.",
+    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, AEP: T, SPF: T, HPB: T, "1177": T, UNICEF: T } },
+  { id: "S2", section: "soothing", focus: "calm", text: "Try gentle movement, such as rocking, walking with your baby, or a ride in the pram or car.",
+    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, SST: T, AEP: T, SPF: T, HPB: T, UNICEF: T } },
+  { id: "S3", section: "soothing", focus: "calm", text: "Try calming sounds, such as talking, singing, soft music or steady background noise (\"white noise\").",
+    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, SPF: T, HPB: T, UNICEF: T },
+    note: "HSE says there is no scientific research behind some of these ideas, but some parents find them helpful." },
+  { id: "S4", section: "soothing", focus: "calm", text: "Cut down stimulation: a quiet room and dim lights.",
+    says: { HSE: T, CPS: T, RCN: T, SST: T, SPF: T } },
+  { id: "S5", section: "soothing", focus: "calm", text: "A warm bath may help.",
+    says: { NHS: T, HSE: T, CPS: T, RCN: T, "1177": T },
+    note: "NHS: it calms some babies but makes others cry more. 1177 suggests a bath just before the time your baby usually starts crying." },
+  { id: "S6", section: "soothing", focus: "calm", text: "Stroke or gently massage your baby's back or tummy. Some bodies also suggest holding your baby tummy-down along your arm or across your lap.",
+    says: { NHS: T, HSE: T, AAP: T, RCN: T, AEP: T, SPF: T, HPB: T, "1177": T, UNICEF: T } },
+  { id: "S7", section: "soothing", focus: "calm", text: "Wrapping (swaddling) your baby safely may help them feel secure.",
+    says: { AAP: T, CPS: T, RCN: T, NL: JGZ, SST: T, AEP: T },
+    note: "SST: loosen the wrap while the baby sleeps, to avoid overheating. AEP says only \"wrapped in a blanket\". See also the safety point on when to stop wrapping." },
+  { id: "S8", section: "soothing", focus: "calm", text: "Let your baby suck: at the breast, or on a dummy (pacifier).",
+    says: { NHS: T, AAP: T, CPS: T, RCN: T, SST: T, HPB: T, "1177": T },
+    note: "SST: a dummy once breastfeeding is going well. 1177: a dummy if your baby clearly needs to suck." },
+  { id: "S9", section: "soothing", focus: "calm", text: "Skin-to-skin contact: hold your baby against your bare chest.",
+    says: { SST: T, SPF: T, UNICEF: T } },
+  { id: "S10", section: "soothing", focus: "calm", text: "Check the basics first, such as hunger, a dirty nappy, being too hot or too cold, or tiredness.",
+    says: { NHS: T, CPS: T, RCN: T, NL: T, SST: T, AEP: T, SPF: T, UNICEF: T } },
+  { id: "S11", section: "soothing", focus: "calm", text: "Watch for signs that your baby is tired, and help them to sleep.",
+    says: { RCN: T, NL: T } },
+
+  // Tried something? Come back to it
+  { id: "S12", section: "review", text: "Keep a note of when your baby cries. It can show patterns, and you can share it with your health visitor, nurse or doctor.",
+    says: { NHS: T, NL: JGZ, SST: T, HPB: T } },
+
+  // Feeding-related
+  { id: "F1", section: "feeding", focus: "calm", text: "Burp (wind) your baby during or after feeds.",
+    says: { HSE: T, NL: THU, AEP: T, HPB: T, "1177": T } },
+  { id: "F2", section: "feeding", text: "Talk to a doctor, nurse or health visitor before changing feeds, formula or a breastfeeding parent's diet.",
+    says: { HSE: T, AAP: T, CPS: T, AEP: T, "1177": T },
+    note: "CPS: changing how you feed probably won't help the crying. AAP lists cutting foods from a breastfeeding parent's diet as something to try, after talking to a paediatrician. HSE and 1177 suggest a breastfeeding parent avoids caffeine. 1177: don't cut foods from your baby's or your own diet without a doctor." },
+
+  // Looking after yourself
+  { id: "P1", section: "yourself", focus: "cope", text: "Share the care: take turns with a partner, and ask family or friends to help.",
+    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, AEP: T, SPF: T, HPB: T, "1177": T, UNICEF: T } },
+  { id: "P2", section: "yourself", focus: "cope", safety: true, text: "If you feel you can't cope, put your baby down somewhere safe, such as their cot, and step away for a few minutes.",
+    says: { NHS: T, AAP: T, CPS: T, RCN: T, SST: T, SPF: T, "1177": T, UNICEF: T },
+    note: "UNICEF suggests 5 to 10 minutes; NHS gives 10 minutes as an example." },
+  { id: "P3", section: "yourself", focus: "cope", text: "It isn't your fault, and it will pass.",
+    says: { HSE: T, CPS: T, SST: T, AEP: T, HPB: T, "1177": T, UNICEF: T },
+    note: "AEP, HPB, SST and UNICEF say only that it passes." },
+  { id: "P4", section: "yourself", focus: "cope", text: "Look after yourself, for example by resting when you can, eating and drinking, and taking breaks.",
+    says: { HSE: T, CPS: T, RCN: T, SST: T, AEP: T, "1177": T, UNICEF: T } },
+  { id: "P5", section: "yourself", focus: "cope", text: "Talk to a doctor, nurse or health visitor if you feel low, anxious, angry or exhausted.",
+    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: T, SST: T, SPF: T, NZFH: T, "1177": T, UNICEF: T } },
+  { id: "P6", section: "yourself", focus: "cope", text: "Try to calm yourself first.",
+    says: { CPS: T, RCN: T, SST: T, SPF: T, UNICEF: T } },
+
+  // Safety
+  { id: "X1", section: "safety", safety: true, text: "Never shake a baby.",
+    says: { NHS: T, AAP: T, CPS: T, RCN: T, NL: JGZ, SST: T, SPF: T, "1177": T, UNICEF: T } },
+  { id: "X2", section: "safety", safety: true, text: "Never hit, throw or shout at a baby.",
+    says: { CPS: T, SPF: T, UNICEF: T },
+    note: "CPS: never hit or throw your baby. UNICEF: never hit or shout at your baby. SPF: shouting and harsh words won't help." },
+  { id: "X3", section: "safety", safety: true, text: "If your baby falls asleep somewhere else, such as a car seat, move them to a firm, flat surface, on their back.",
+    says: { NHS: T, AAP: T, RCN: T } },
+  { id: "X4", section: "safety", safety: true, text: "If you are afraid that you or someone else might hurt your baby, get help straight away.",
+    says: { CPS: T } },
+  { id: "X5", section: "safety", safety: true, text: "Stop wrapping your baby once they show signs of rolling onto their tummy (around 3 to 4 months).",
+    says: { RCN: T } },
+  { id: "X6", section: "safety", safety: true, text: "If you use a sling, follow safe sling guidance.",
+    says: { NHS: T } },
+  { id: "X7", section: "safety", safety: true, text: "Never put your baby on top of a washing machine or dryer.",
+    says: { AAP: T } },
+
+  // Advised against
+  { id: "A1", section: "against", text: "Leaving a young baby to cry alone, to \"settle themselves\".",
+    says: { SPF: T, UNICEF: T } },
+
+  // When to get help (general advice only; medical signs are signposted, see SIGNPOST)
+  { id: "H1", section: "help", focus: "help", text: "See a doctor, nurse or health visitor if your baby cries a lot, or if you are not sure why they are crying.",
+    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: T, SST: T, AEP: T, NZFH: T, HPB: T, "1177": T, UNICEF: T } },
+  { id: "H9", section: "help", focus: "help", text: "Trust your instincts: if you feel something is wrong, get help.",
+    says: { NHS: T, HSE: T } },
+];
+
+// Medical detail is signposted, not restated (owner, 28 Nov 2026): these rows only choose which bodies' pages to link.
+export const SIGNPOST = {
+  // When to get help: fever, feeding, vomiting, the sound of the cry, blood in poo, floppiness, breathing, falls.
+  help: { says: { NHS: T, HSE: T, CPS: T, NL: JGZ, AEP: T, SPF: T, HPB: T, "1177": T } as Point["says"] },
+  // Remedies and products (gripe water, drops, herbal remedies, manipulation, tubes).
+  remedies: { says: { HSE: T, CPS: T, AEP: T, HPB: T } as Point["says"] },
+};
+
+export const SECTIONS: { id: Section; title: string; intro?: string }[] = [
+  { id: "normal", title: "What's normal at this age" },
+  { id: "soothing", title: "What bodies advise: soothing ideas", intro: "Not every idea works for every baby. Bodies suggest trying different things." },
+  { id: "review", title: "Tried something? Come back to it" },
+  { id: "feeding", title: "Feeding", intro: "Feeding itself isn't covered here: see the bodies' own feeding pages." },
+  { id: "yourself", title: "Looking after yourself" },
+  { id: "safety", title: "Safety" },
+  { id: "against", title: "Advised against" },
+  { id: "help", title: "When to get help" },
+];
+
+/** Bodies that say a point, in the order of the BODIES list. */
+export const bodiesOf = (says: Point["says"]): BodyCode[] => BODIES.map((b) => b.code).filter((c) => c in says);
+
+/** The references a point cites, for one body. */
+export const refsOf = (says: Point["says"], code: BodyCode): string[] => {
+  const v = says[code];
+  return v === true ? BODY[code].refs : (v ?? []);
+};
+
+/** Agreement label, from the rules in DECISIONS.md; null = not shown (one body, not safety-related). */
+export function labelFor(p: Point): string | null {
+  const n = bodiesOf(p.says).length;
+  if (n >= 3) return `Widely agreed · ${n} independent bodies`;
+  if (n === 2) return "Agreed by 2 independent bodies";
+  if (n === 1 && p.safety) return `Only ${BODY[bodiesOf(p.says)[0]].name} addresses this`;
+  return null;
+}
+
+/** All reference ids in the order the index page first cites them (for IEEE numbering). */
+export function citationOrder(): string[] {
+  const seen: string[] = [];
+  const add = (says: Point["says"]) => {
+    for (const c of bodiesOf(says)) for (const r of refsOf(says, c)) if (!seen.includes(r)) seen.push(r);
+  };
+  for (const s of SECTIONS) {
+    for (const p of POINTS.filter((x) => x.section === s.id)) add(p.says);
+    if (s.id === "feeding") add(SIGNPOST.remedies.says);
+    if (s.id === "help") add(SIGNPOST.help.says);
+  }
+  return seen;
+}
+
+// Freshness rule (scope doc): pages with no date, or older than 10 years, are flagged on the site. Checked against
+// each page's own date as recorded in references.json ("post"), 29 Nov 2026.
+export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = [
+  { ref: "aep-colicos-lactante", body: "AEP", flag: "no date on the page; the site's search lists it as 17 Nov 2010, so it is older than 10 years" },
+  { ref: "nzfh-schreibabys", body: "NZFH", flag: "no date shown" },
+  { ref: "unicef-why-babies-cry", body: "UNICEF", flag: "no date shown" },
+];
