@@ -12,5 +12,11 @@ SHA-256 in `references.json`). The working table with every tick is in the owner
 | N9: RCN added | Fixed | RCN copy: "Can you spoil a baby? No." Missed by both checks; found while writing the page | 29 Nov 2026 |
 | Independence of every counted body | Done | 8-word overlap of every pair of copies: no shared advice text (only cookie banners and page code) | 29 Nov 2026 |
 | Per-body figures (N2, N3, N5, N7) | Done | Copied from each copy's own sentence | 29 Nov 2026 |
+| Four new bodies (BR, HNZ, TWN, UY): first pass | Done, the session that saved the copies | Full text of each owner's copy | 29 Nov 2026 |
+| Four new bodies: independent second check | Done, separate session | HNZ, TWN (health education section) and UY downloaded whole, SHA-256 matched; BR (13.5 MB) read as text through the connector, not hashed; every point checked; owner accepted its recommendations | 29 Nov 2026 |
+| New points N10, N11, N12, P8, P9, X8, X9 | Done | Each searched for in all 18 bodies' copies (the 14 older copies downloaded all matched their SHA-256; SPF read from its screenshots PDF); exact words and pages in the scope doc | 29 Nov 2026 |
+| TWN page | Fixed | Crying text is on p. 57 only (p. 56 is bathing); was cited as pp. 56–57 | 29 Nov 2026 |
+| BR "boys' edition has the same text" | Removed | Not checkable from the owner's copy (girls' edition only) | 29 Nov 2026 |
+| Independence of the four new bodies | Done | 8-word overlap of each new copy with all 18: none shared. UY (Spanish) and UNICEF (English) can't be compared this way; their crying advice differs in substance | 29 Nov 2026 |
 | Wording of the points | Not reviewed by a professional | – | – |
 | Non-English pages | Translated by this site (AI assistant), not by a translation service | – | – |

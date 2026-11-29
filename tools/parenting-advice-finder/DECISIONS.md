@@ -48,6 +48,7 @@ independent bodies from at least 2 countries.
 
 | Date | Decision | Reason |
 |---|---|---|
+| 29 Nov 2026 | Brazil (Ministry of Health), Health New Zealand, Taiwan (Health Promotion Administration) and Uruguay (Uruguay Crece Contigo with the Ministry of Public Health) counted: 18 independent bodies. Borderline ticks settled as the independent check recommended; 7 new points (N10–N12, P8, P9, X8, X9), each checked in all 18 copies. Uruguay is flagged as undated. | Owner chose the four bodies to fill gaps in South America and Asia, and accepted the check's recommendations. |
 | 29 Nov 2026 | Published without the private expert read-through; the site makes no claim of one, done or pending. | Owner: it will be done later and changes requested then. |
 | 29 Nov 2026 | Internet Archive snapshot linked where one already exists; otherwise the owner's copy is enough and isn't linked. | Owner. |
 | 29 Nov 2026 | Sweden's 1177 counted, from its owner's copy. Its remedy advice that differs from HSE's (rectal tube, gas drops) is noted on the methods page, not restated. | Owner, after the independent check. |
