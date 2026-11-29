@@ -224,6 +224,36 @@
       "webArchive": {"url": "https://web.archive.org/web/20261002012427/https://www.elternsein.info/schreien/hilfe-bei-schreibabys/", "date": "2026-10-02"},
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
       "ownerCopy": [{"file": "nzfh_hilfe-bei-schreibabys.mht", "sha256": "c2575e3e08be69a1061e408aca479d7047122ad9f333fd9b49834a766585c4ef"}]
+    },
+    {
+      "id": "healthnz-power-to-protect",
+      "pre": "Health New Zealand | Te Whatu Ora,",
+      "title": "Power to Protect: Coping with a crying baby (HE2460)",
+      "style": "quoted",
+      "post": "HealthEd pamphlet (New Zealand). Revised January 2025.",
+      "url": "https://healthed.govt.nz/products/power-to-protect-coping-with-a-crying-baby",
+      "licence": "Not yet checked",
+      "usedFor": "Crying in babies 0 to 3 months (being added, 29 Nov 2026)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20260204123616/https://healthed.govt.nz/products/power-to-protect-coping-with-a-crying-baby", "date": "2026-02-04"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "healthnz_power-to-protect-he2460-jan-2025.pdf", "fetch": "https://healthed.govt.nz/cdn/shop/files/5.0_HE2460_PTP_Brochure_JAN_2025_WEB.pdf", "sha256": "555bbc8f39ee6521bb0cc94dd8d2972a2bd616e63565bf9118de6f716e494347"}]
+    },
+    {
+      "id": "hpa-child-health-handbook-2026",
+      "pre": "Health Promotion Administration, Ministry of Health and Welfare (Taiwan),",
+      "title": "兒童健康手冊 (Child Health Handbook)",
+      "style": "italic",
+      "post": "Chinese edition, June 2026. Section 衛教資料 (health education), 新生兒照顧錦囊 (newborn care tips), pp. 56–57. In Chinese.",
+      "url": "https://www.hpa.gov.tw/Pages/EBook.aspx?nodeid=1139",
+      "licence": "All rights reserved (HPA)",
+      "usedFor": "Crying in babies 0 to 3 months (being added, 29 Nov 2026)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20260922054022/https://www.hpa.gov.tw/Pages/EBook.aspx?nodeid=1139", "date": "2026-09-22"},
+      "noPublicCopy": {"why": "licence", "note": "All rights reserved by the publisher."},
+      "ownerCopy": [{"file": "hpa_child-health-handbook-2026-06_health-education-section.pdf", "sha256": "fd0efbcf7529489d03aa4af33e130e24f4c98c9db579d77d57dd5491e2464d3d"}, {"file": "hpa_child-health-handbook-2026-06.pdf", "pending": true}]
     }
   ]
 }
