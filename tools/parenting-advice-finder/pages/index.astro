@@ -35,7 +35,7 @@ const errorUrl = site.issueUrl("", "Parenting Advice Finder: error in Crying, 0 
   <p class="lede">What public health and professional bodies advise parents of a crying baby, side by side, with every point linked to the bodies that say it.</p>
   <p class="small muted sans">Collated from {BODIES.length} independent bodies: {national.length} national bodies in {national.length} countries, plus UNICEF and WHO. Last checked against sources: {LAST_CHECKED}. This site doesn't add advice of its own; see <a href="methods/">Methods and sources</a> for how points were chosen and labelled.</p>
   <p class="small sans">Flagged sources: <Fragment set:html={FRESHNESS_FLAGS.map((f) => `${BODY[f.body].name} (${f.flag})`).join("; ")} />.</p>
-  <Caveat kind="translated">Pages from the Netherlands, Denmark, Spain, France, Germany and Sweden were translated by this site, not by their publishers. Points that rely on them are marked.</Caveat>
+  <Caveat kind="translated">Pages from the Netherlands, Denmark, Spain, France, Germany, Sweden, Brazil, Taiwan and Uruguay were translated by this site, not by their publishers. Points that rely on them are marked.</Caveat>
 
   <details class="narrow" id="narrow">
     <summary>Narrow it down (optional)</summary>
@@ -101,7 +101,7 @@ const errorUrl = site.issueUrl("", "Parenting Advice Finder: error in Crying, 0 
     <li>This is a collation of what bodies have published for parents, not medical advice, and not a diagnosis. It can't tell you what is wrong with your baby.</li>
     <li>Bodies' pages change. Each was read on the date in the references below; check the original if something matters to you.</li>
     <li>Bodies that write their own text still draw on many of the same studies, so agreement between them is not separate evidence.</li>
-    <li>Coverage is mostly Europe, North America, Australia and Singapore; see <a href="methods/">Methods and sources</a> for the gaps.</li>
+    <li>Coverage is mostly Europe, North America and Oceania, with two bodies each from South America and East Asia; see <a href="methods/">Methods and sources</a> for the gaps.</li>
   </ul>
   <p class="small sans">Found an error? <a href={errorUrl}>Report it</a> (a GitHub account is needed).</p>
 
