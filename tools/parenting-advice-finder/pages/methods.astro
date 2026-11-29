@@ -19,7 +19,7 @@ const counts = { wide: POINTS.filter((p) => bodiesOf(p.says).length >= 3).length
 
   <h2>Data</h2>
   <p>Only advice published for parents by public health bodies and professional bodies is used. Books by one author, magazines, blogs, company pages and research papers are not sources of advice here, and the site doesn't interpret research itself. Bodies count separately only if they wrote their own text: pages that repeat another body's advice count once.</p>
-  <table class="small sans">
+  <div class="table-scroll"><table class="small sans">
     <thead><tr><th>Body</th><th>Country</th><th>Page and its own date</th><th>Language</th></tr></thead>
     <tbody>
       {BODIES.map((b) => (
@@ -28,14 +28,14 @@ const counts = { wide: POINTS.filter((p) => bodiesOf(p.says).length >= 3).length
           <td>{TRANSLATED.includes(b.code) ? "Not English; translated by this site" : "English"}</td></tr>
       ))}
     </tbody>
-  </table>
+  </table></div>
   <p>The Netherlands has two publications, Thuisarts (the Dutch GP society's site for patients) and the parent summary of the youth health care guideline "Excessief huilen", counted as one body because the summary points parents to Thuisarts. Regional versions of Sweden's 1177 share one text and count once. WHO is used only for its formal guideline, which is written for health workers and policymakers, not parents. Each body's text was compared with every other body's (29 Nov 2026): no passage of advice is shared.</p>
   <p>Flagged, because the page has no date or is older than 10 years: {FRESHNESS_FLAGS.map((f) => `${BODY[f.body].name}: ${f.flag}`).join("; ")}.</p>
 
   <h2>How it works</h2>
   <p>Each body's page was read in full and every piece of advice for babies aged 0 to 3 months was noted. Advice saying the same thing was grouped into one point; a body is listed for a point only if its own text says it for this age. Where a point groups several ideas (for example "rocking, walking or a ride in the pram"), a body is listed if it says at least one of them, and the point's note says where bodies differ. Numbers appear only where a body states them, shown body by body under "What each body says".</p>
   <p>Each point carries one label, counted in independent bodies:</p>
-  <table class="small sans">
+  <div class="table-scroll"><table class="small sans">
     <thead><tr><th>Label shown</th><th>When</th></tr></thead>
     <tbody>
       <tr><td>Widely agreed · [n] independent bodies</td><td>3 or more bodies say it and none contradicts it</td></tr>
@@ -44,7 +44,7 @@ const counts = { wide: POINTS.filter((p) => bodiesOf(p.says).length >= 3).length
       <tr><td>Only [body] addresses this</td><td>One body, safety-related, and no body contradicts it</td></tr>
       <tr><td>(not shown)</td><td>One body only and not safety-related; or one body disagreeing with the rest on a point that isn't about safety</td></tr>
     </tbody>
-  </table>
+  </table></div>
   <p>This topic has {shown} points: {counts.wide} widely agreed, {counts.two} agreed by 2, and {counts.one} safety points from one body. The labels are worked out from the list of bodies by the page's code, so they always match it. Worked example: "Never shake a baby" is said by {bodiesOf(POINTS.find((p) => p.id === "X1")!.says).length} bodies, so it is labelled "{labelFor(POINTS.find((p) => p.id === "X1")!)}".</p>
 
   <h2>Missing data, assumptions and exclusions</h2>
