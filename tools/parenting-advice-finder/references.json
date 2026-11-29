@@ -253,7 +253,37 @@
       "archive": [],
       "webArchive": {"url": "https://web.archive.org/web/20260922054022/https://www.hpa.gov.tw/Pages/EBook.aspx?nodeid=1139", "date": "2026-09-22"},
       "noPublicCopy": {"why": "licence", "note": "All rights reserved by the publisher."},
-      "ownerCopy": [{"file": "hpa_child-health-handbook-2026-06_health-education-section.pdf", "sha256": "fd0efbcf7529489d03aa4af33e130e24f4c98c9db579d77d57dd5491e2464d3d"}, {"file": "hpa_child-health-handbook-2026-06.pdf", "pending": true}]
+      "ownerCopy": [{"file": "hpa_child-health-handbook-2026-06_health-education-section.pdf", "sha256": "fd0efbcf7529489d03aa4af33e130e24f4c98c9db579d77d57dd5491e2464d3d"}, {"file": "hpa_child-health-handbook-2026-06.pdf", "sha256": "418ebad867f37219cd54c35756584426c344824f8dd6c250911007d1da22916c"}]
+    },
+    {
+      "id": "br-caderneta-crianca-7ed",
+      "pre": "Ministério da Saúde (Brazil),",
+      "title": "Caderneta da Criança: Passaporte da Cidadania – Menina",
+      "style": "italic",
+      "post": "7th ed. Brasília, 2024. Pp. 16, 20 and 38. In Portuguese. The boys' edition has the same text.",
+      "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/caderneta",
+      "licence": "Not yet checked",
+      "usedFor": "Crying in babies 0 to 3 months (being added, 29 Nov 2026)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20261105144320/https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/caderneta", "date": "2026-11-05"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "br_caderneta-crianca-menina-7ed.pdf", "fetch": "https://web.archive.org/web/20261004195232id_/https://bvsms.saude.gov.br/bvs/publicacoes/caderneta_crianca_menina_passaporte_cidadania_7ed.pdf", "sha256": "2cb44b673506b07a937b047437278cac5943b2404b51f38ee59014270095fbae"}]
+    },
+    {
+      "id": "ucc-hola-bebe",
+      "pre": "Uruguay Crece Contigo (MIDES) and Ministerio de Salud Pública, with UNICEF,",
+      "title": "¡Hola, bebé!",
+      "style": "italic",
+      "post": "Booklet from the welcome kit given to every family with a newborn in Uruguay. No date shown (the PDF was made in October 2019). Pp. 27–28. In Spanish.",
+      "url": "https://www.unicef.org/uruguay/media/1916/file/Hola,%20beb%C3%A9.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Crying in babies 0 to 3 months (being added, 29 Nov 2026)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20240519101557/https://www.unicef.org/uruguay/media/1916/file/Hola,%20beb%C3%A9.pdf", "date": "2024-05-19"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "ucc_hola-bebe.pdf", "sha256": "327805f223b512ec368cbdc675ba9820c7fd633b896a30045b7522620a05ec1a"}]
     }
   ]
 }
