@@ -7,7 +7,7 @@
    "diet": "vegan",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -32,7 +32,7 @@
     }
    ],
    "steps": [
-    "Heat the beans in a pan or the microwave.",
+    "Heat the beans in a pan or the microwave until steaming hot.",
     "Toast the bread and spoon the beans over it."
    ]
   },
@@ -43,7 +43,7 @@
    "diet": "vegan",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -143,7 +143,7 @@
     }
    ],
    "steps": [
-    "Warm the barley, carrots, leeks, onion and chopped celery with the tomatoes and oil for about 15 minutes, adding a splash of water if it gets dry.",
+    "Warm the barley, carrots, leeks, onion and chopped celery with the tomatoes and oil for about 15 minutes, until steaming hot all the way through, adding a splash of water if it gets dry.",
     "Stir in the parsley and serve in two portions."
    ]
   },
@@ -154,7 +154,7 @@
    "diet": "meat",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -227,7 +227,7 @@
    ],
    "steps": [
     "Cook the chicken until there is no pink inside and the juices run clear, then slice it.",
-    "Warm the tomatoes and courgette in the oil, stir in the pasta and chicken, and sprinkle with grated parmesan."
+    "Warm the tomatoes and courgette in the oil, stir in the pasta and chicken and heat until steaming hot, and sprinkle with grated parmesan."
    ]
   },
   {
@@ -237,7 +237,7 @@
    "diet": "meat",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -289,7 +289,7 @@
    ],
    "steps": [
     "Cook the chicken until there is no pink inside and the juices run clear, then slice it.",
-    "Serve on the cooked rice with the green beans and the oil."
+    "Serve on freshly cooked rice (or cooked rice reheated once, until steaming hot) with the green beans and the oil."
    ]
   },
   {
@@ -299,7 +299,7 @@
    "diet": "meat",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -362,7 +362,7 @@
    "diet": "vegetarian",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -410,7 +410,7 @@
    "diet": "vegetarian",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -497,7 +497,7 @@
    "diet": "vegetarian",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -560,7 +560,7 @@
    ],
    "steps": [
     "Hard-boil the eggs, cool and quarter them.",
-    "Warm the rice, peas and sweetcorn in the oil and top with the egg."
+    "Heat the rice, peas and sweetcorn in the oil until steaming hot all the way through (reheat cooked rice once only) and top with the egg."
    ]
   },
   {
@@ -570,7 +570,7 @@
    "diet": "vegetarian",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -617,7 +617,7 @@
    ],
    "steps": [
     "Boil the eggs for about 10 minutes, then cool and peel them.",
-    "Warm the cooked spinach and roasted tomato and toast the bread.",
+    "Heat the cooked spinach and roasted tomato until steaming hot and toast the bread.",
     "Serve the eggs, halved, with the spinach and tomato on the toast."
    ]
   },
@@ -628,7 +628,7 @@
    "diet": "vegan",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -712,8 +712,8 @@
     }
    ],
    "steps": [
-    "Fry the curry powder in the oil for a minute, then add the lentils, onion and tomatoes and simmer for 10 minutes, adding a splash of water if it gets dry.",
-    "Stir in the spinach and serve over the cooked rice in two portions."
+    "Fry the curry powder in the oil for a minute, then add the lentils, onion and tomatoes and simmer for 10 minutes, until steaming hot all the way through, adding a splash of water if it gets dry.",
+    "Stir in the spinach and serve over freshly cooked rice (or cooked rice reheated once, until steaming hot) in two portions."
    ]
   },
   {
@@ -723,7 +723,7 @@
    "diet": "vegan",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -798,7 +798,7 @@
     }
    ],
    "steps": [
-    "Warm the cooked lentils, carrots and onion with the tinned tomatoes and the oil in a pan for about 10 minutes, adding a splash of water if it gets dry.",
+    "Warm the cooked lentils, carrots and onion with the tinned tomatoes and the oil in a pan for about 10 minutes, until steaming hot all the way through, adding a splash of water if it gets dry.",
     "Stir in the chopped parsley and serve in two portions."
    ]
   },
@@ -809,7 +809,7 @@
    "diet": "vegetarian",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -886,7 +886,7 @@
    "diet": "vegan",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -960,7 +960,7 @@
    "diet": "vegetarian",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -1024,7 +1024,7 @@
    "diet": "vegan",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -1076,7 +1076,7 @@
    "diet": "vegetarian",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -1129,7 +1129,7 @@
    "diet": "vegetarian",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -1180,7 +1180,7 @@
    "diet": "vegetarian",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -1231,7 +1231,7 @@
    "diet": "vegan",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {
@@ -1305,7 +1305,7 @@
     }
    ],
    "steps": [
-    "Warm the beans, tomatoes, onion and pepper in the oil for about 10 minutes.",
+    "Heat the beans, tomatoes, onion and pepper in the oil for about 10 minutes, until steaming hot.",
     "Stir in the spinach until hot and serve in two portions."
    ]
   },
@@ -1316,7 +1316,7 @@
    "diet": "vegetarian",
    "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
    },
    "ingredients": [
     {

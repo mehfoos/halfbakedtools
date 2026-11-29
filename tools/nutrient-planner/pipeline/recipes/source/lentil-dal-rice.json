@@ -4,7 +4,7 @@
   "servings": 2,
   "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
   },
   "ingredients": [
     {
@@ -44,7 +44,7 @@
     }
   ],
   "steps": [
-    "Fry the curry powder in the oil for a minute, then add the lentils, onion and tomatoes and simmer for 10 minutes, adding a splash of water if it gets dry.",
-    "Stir in the spinach and serve over the cooked rice in two portions."
+    "Fry the curry powder in the oil for a minute, then add the lentils, onion and tomatoes and simmer for 10 minutes, until steaming hot all the way through, adding a splash of water if it gets dry.",
+    "Stir in the spinach and serve over freshly cooked rice (or cooked rice reheated once, until steaming hot) in two portions."
   ]
 }

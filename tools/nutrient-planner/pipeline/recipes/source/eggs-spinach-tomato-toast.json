@@ -4,7 +4,7 @@
   "servings": 1,
   "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
   },
   "ingredients": [
     {
@@ -30,7 +30,7 @@
   ],
   "steps": [
     "Boil the eggs for about 10 minutes, then cool and peel them.",
-    "Warm the cooked spinach and roasted tomato and toast the bread.",
+    "Heat the cooked spinach and roasted tomato until steaming hot and toast the bread.",
     "Serve the eggs, halved, with the spinach and tomato on the toast."
   ]
 }

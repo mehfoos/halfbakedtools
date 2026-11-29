@@ -4,7 +4,7 @@
   "servings": 2,
   "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
   },
   "ingredients": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "steps": [
-    "Warm the beans, tomatoes, onion and pepper in the oil for about 10 minutes.",
+    "Heat the beans, tomatoes, onion and pepper in the oil for about 10 minutes, until steaming hot.",
     "Stir in the spinach until hot and serve in two portions."
   ]
 }

@@ -4,7 +4,7 @@
   "servings": 1,
   "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
   },
   "ingredients": [
     {
@@ -40,6 +40,6 @@
   ],
   "steps": [
     "Cook the chicken until there is no pink inside and the juices run clear, then slice it.",
-    "Warm the tomatoes and courgette in the oil, stir in the pasta and chicken, and sprinkle with grated parmesan."
+    "Warm the tomatoes and courgette in the oil, stir in the pasta and chicken and heat until steaming hot, and sprinkle with grated parmesan."
   ]
 }

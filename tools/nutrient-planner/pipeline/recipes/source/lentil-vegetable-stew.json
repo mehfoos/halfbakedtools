@@ -4,7 +4,7 @@
   "servings": 2,
   "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
   },
   "ingredients": [
     {
@@ -39,7 +39,7 @@
     }
   ],
   "steps": [
-    "Warm the cooked lentils, carrots and onion with the tinned tomatoes and the oil in a pan for about 10 minutes, adding a splash of water if it gets dry.",
+    "Warm the cooked lentils, carrots and onion with the tinned tomatoes and the oil in a pan for about 10 minutes, until steaming hot all the way through, adding a splash of water if it gets dry.",
     "Stir in the chopped parsley and serve in two portions."
   ]
 }

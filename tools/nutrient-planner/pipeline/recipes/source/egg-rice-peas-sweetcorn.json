@@ -4,7 +4,7 @@
   "servings": 1,
   "source": {
     "kind": "site",
-    "note": "Written for this site: a simple combination of foods, not a copied recipe."
+    "note": "Written for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. Food safety: follow the NHS or Food Standards Agency advice on cooking and reheating."
   },
   "ingredients": [
     {
@@ -35,6 +35,6 @@
   ],
   "steps": [
     "Hard-boil the eggs, cool and quarter them.",
-    "Warm the rice, peas and sweetcorn in the oil and top with the egg."
+    "Heat the rice, peas and sweetcorn in the oil until steaming hot all the way through (reheat cooked rice once only) and top with the egg."
   ]
 }
