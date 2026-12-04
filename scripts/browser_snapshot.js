@@ -10,6 +10,7 @@
 // With SAVE = false it only builds the copy and returns the summary (and window.__hbtSnapshotUrl for a preview).
 // Known limits (tested 28 Nov 2026 on an NHS page, 427 KB): fonts or pictures on another server that refuses
 // cross-site requests stay as links to the live site (listed in notEmbedded); cookie banners are kept as they were.
+// Practical tips: the header of browser_save_file.js.
 (async () => {
   const file = typeof FILE === "string" ? FILE : null;
   if (!file || !/^[\w.-]+\.html$/.test(file)) return { error: "set FILE to a name ending in .html" };
