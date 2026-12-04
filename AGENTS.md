@@ -1,7 +1,7 @@
 # Half-Baked Tools: the rules
 
-For humans and AI, for every change. Read all of it first; it is short on purpose. If a request conflicts with a
-rule, say so before acting. A rule changes only by editing this file, with a row in `docs/DECISIONS.md` saying why.
+For humans and AI, for every change. Read all of it first. If a request conflicts with a rule, say so before acting.
+A rule changes only by editing this file, with a row in `docs/DECISIONS.md` saying why.
 
 Half-Baked Tools (halfbakedtools.com) is a growing collection of small, free, open-source tools: some answer everyday
 questions from published evidence, others are plain utilities. "Half-baked" means never finished, not low quality.
@@ -9,68 +9,74 @@ Its value is that people can check the work, so it is honest about what it does 
 
 ## Principles
 
-1. **Accurate.** Take every value from the primary source itself, never from memory, a summary or another secondary
-   source. Check it, and record the check (document, table or page, date) in the tool's `VERIFICATION.md`. Label
-   anything unchecked "Not yet checked" on the site. When you find an error, even your own, fix it and record the fix.
-2. **Honest.** Claim less than the tool does: results are estimates, limits are stated on the methods page and next
-   to results where they matter, and there is no marketing language. **Never invent data**: no estimating,
-   interpolating, extrapolating, borrowing a similar item's value, or using zero for a missing value. Missing data is
-   shown as "NA", left off charts and explained on the page as "no data, not zero". A total that includes it is shown
-   as "at least", and a result is never shown as a plain pass when missing data could change it. A derived value
-   needs all its parts. Values a source itself marks as estimated or borrowed may be used, labelled as the source
-   labels them. Any unavoidable assumption is stated where it applies, with its source. Status labels: `alpha` early;
-   `beta` complete and checked against its sources; `stable` unlikely to change except for data updates.
+1. **Accurate.** Take every value from the primary source itself, never from memory or a summary. Record each check
+   (document, page or table, date) in the tool's `VERIFICATION.md`, and label anything unchecked "Not yet checked"
+   on the site. Fix every error found, even your own, and record the fix.
+2. **Honest.** Claim less than the tool does, with limits stated and no marketing language. **Never invent data**:
+   no estimating, interpolating, extrapolating, borrowing a similar item's value, or using zero for a missing value.
+   Missing data is shown as "NA" ("no data, not zero"); a total that includes it is "at least", and a result is
+   never a plain pass when missing data could change it. Values a source itself marks as estimated may be used,
+   labelled as the source labels them. A derived value needs all its parts; any unavoidable
+   assumption is stated where it applies, with its source. Status: `alpha` early; `beta` complete and checked; `stable` unlikely to change.
 3. **Traceable.** Every fact cites a source with `cite("id")`, listed in the tool's `references.json` (IEEE numbers,
-   in order of first citation). Every source has an access date and an owner's private copy, recorded by file name
-   and SHA-256 only, never by location. A public copy goes in the `source-archive` release only if numbers in a
-   visitor's result come from it, its licence allows it, and the tool is a health tool or the source is hard to get
-   again; otherwise the reference says why not. **Never commit reference files** (PDFs, spreadsheets, datasets, zips,
-   saved web pages) on any branch: they stay in the history for good. If a download is blocked, ask the owner; never
-   work around it (a page the owner's Chrome opens counts as reachable). How to do all this: `sources/README.md`.
-   Each tool's methods page records its method well enough to reproduce any result by hand, and is updated in the
-   same commit as any change to the method.
+   in order of first citation) with a link to the original and an access date. Each tool's methods page lets anyone
+   reproduce a result by hand and changes in the same commit as the method. Every source must have an owner's copy
+   in Google Drive (see "Sources").
 4. **Private.** Nothing a visitor enters or opens leaves their browser. No cookies, analytics, accounts, third-party
    scripts, fonts or embeds; libraries are served from this site. Settings live in the page address and can be
    exported as a file; local storage only if the visitor opts in, and it can be cleared in one click. A tool that
    opens visitors' files sets a content security policy blocking other sites, with a test proving its code can't
    send data.
-5. **Clear.** The default view asks for the minimum; everything else is one click away in a collapsible section,
-   never removed. Use official values as defaults, offer other reputable standards where they exist, and show when a
-   visitor's settings differ from the official ones. Charts: linear scales, no silent clipping, distinct targets, a
-   named recognised scheme for categories, and never colour alone. Writing: British English, plain words, technical
-   terms explained in passing; information, not advice, saying who to ask where it matters. Every caveat about data
-   or status (alpha, beta, not yet checked, assumption, estimate, translated, borrowed) uses `caveat()` or
-   `<Caveat>` from `site/src/lib/caveats.ts`, never hand-written.
-6. **Self-contained and open.** Each tool lives entirely in `tools/<slug>/`; adding one needs no edits elsewhere.
-   The shared shell and look live in `site/`. The site is static (GitHub Pages) and the code MIT; licence notices for
-   bundled fonts or code sit next to what they cover. A tool's data is a snapshot in the repo, built only by the
-   scripts in its `pipeline/` (Python standard library, run with `python3 -I`), never edited by hand and never
-   changed silently: updates are committed, tested and deployed like code.
+5. **Clear.** The default view asks for the minimum; everything else is one click away in a collapsible section.
+   Use official values as defaults and show when a visitor's settings differ. Charts: linear scales, no silent
+   clipping, a named colour scheme, never colour alone. British English, plain words; information, not advice.
+   Every caveat uses `caveat()` or `<Caveat>` from `site/src/lib/caveats.ts`.
+6. **Self-contained and open.** Each tool lives entirely in `tools/<slug>/` and never imports from another tool's
+   folder; the shared shell and look live in `site/`. Static site (GitHub Pages), MIT code, licence notices next to
+   bundled fonts or code. A tool's data is a snapshot built only by its `pipeline/` scripts (Python standard
+   library, run with `python3 -I`), never edited by hand.
+
+## Sources
+
+- **Never commit reference files** (PDFs, spreadsheets, datasets, zips, saved pages) on any branch. If a download is
+  blocked, ask the owner; never work around it (a page the owner's Chrome opens counts as reachable).
+- **Owner's copy (required).** Each reference has `"ownerCopy": [{"file": "<prefix>_<name>.<ext>", "sha256": ...}]`,
+  or `"pending": true` in place of `sha256` until it is saved. Record only the file name and checksum: **never write
+  the Drive folder's name, link or ID anywhere.** Never replace or delete a filed copy without the owner. Save from
+  the chat, with the owner's MacBook awake running Chrome (Claude in Chrome) and Google Drive for desktop:
+  1. In a new Chrome tab, run `scripts/browser_snapshot.js` (web page) or open the file's address and run
+     `scripts/browser_save_file.js` (file). It saves into the Drive folder's `_inbox` and returns the SHA-256.
+  2. When it appears in `_inbox`, copy it with the Drive connector's `copy_file` (title = file name) into the tool's
+     folder (`shared` for a source several tools cite) and check the size.
+  3. Record the SHA-256 in `references.json` and commit.
+  4. Create `<file>.FILED` beside the `_inbox` copy with `create_file` (where and when filed). The owner deletes
+     both; a file without a marker isn't filed yet.
+
+  `pending` doesn't block merging, so work can go ahead from a phone; save the copies at the next chance.
+- **Internet Archive link (optional).** Add `"webArchive": {"url": ..., "date": ...}` where a snapshot already exists.
+- **Public copies** in the `source-archive` release (`sources/archive.json`) are frozen: existing ones stay and are
+  still linked; no new ones are added.
 
 ## Working on the repo
 
-- Before committing, `npm test` and `npm run build` must pass; look at changed pages in a browser.
-- Commit as `mehfoos <15526657+mehfoos@users.noreply.github.com>`, one change per commit, never squashed.
-- Other sessions work on other tools at the same time. Touch only what you were asked to, don't create branches
-  unless the owner asks, and report any conflict with a recommendation.
+- One chat or session per tool. Touch only `tools/<slug>/` for that tool. A change anywhere else (`site/`,
+  `package.json`, `scripts/`, this file) is a site change: propose it and make it only once the owner agrees.
+- Before committing, `npm test` and `npm run build` must pass. Commit to `main` as
+  `mehfoos <15526657+mehfoos@users.noreply.github.com>`, one change per commit, never squashed; pull and rebase
+  before pushing. Create branches only when the owner asks.
 - Change anything visitors see only after the owner approves a rendered preview (desktop and phone).
-- Do big jobs in small steps, each committed on its own, and pause after each.
-- Record significant decisions with the reason: site-wide in `docs/DECISIONS.md`, tool-specific in the tool's
-  `DECISIONS.md`.
+- Do big jobs in small committed steps and pause after each.
+- Keep the tool's status and next steps at the top of its `README.md`; record decisions with the reason in the
+  tool's `DECISIONS.md` (site-wide ones in `docs/DECISIONS.md`) and checks in its `VERIFICATION.md`.
 
 ## Adding a tool
 
-A tool being planned may start as `tools/<slug>/` with only `references.json`: without `tool.json` it isn't on the
-site, and the tests check only its references.
+A tool being planned may be just `tools/<slug>/references.json`: without `tool.json` it isn't on the site.
 
-1. `cp -r tools/_template tools/<slug>` (lower-case words and hyphens) and fill in `tool.json`; `health` is `true`
-   if people may act on the tool's information for their health.
-2. Pages go in `pages/`: `index.astro` is served at `/tools/<slug>/`, any other at `/tools/<slug>/<name>/`. Wrap each
-   in `ToolLayout`; extra head tags go in `slot="head"`, and `"nav": false` in `tool.json` hides a page from the tabs.
-   Keep every section of the template's `methods.astro`.
-3. Calculations go in pure modules in `web/`, with `*.test.ts` tests beside them.
-4. Fill in `references.json` (the template has one example of each kind), `VERIFICATION.md`, `DECISIONS.md` and
-   `README.md`.
-5. Published data goes in `data/`, the scripts that build it in `pipeline/`, scheduled jobs in
-   `.github/workflows/<slug>-*.yml`. Library files loaded at run time are listed under `vendor` in `tool.json`.
-6. Run `npm test`, which says exactly what is missing, then `npm run dev`; delete what's left of the template.
+1. `cp -r tools/_template tools/<slug>` (lower-case words and hyphens) and fill in `tool.json`.
+2. Pages go in `pages/` (`index.astro` at `/tools/<slug>/`, others at `/tools/<slug>/<name>/`), each wrapped in
+   `ToolLayout`; keep every section of the template's `methods.astro`.
+3. Calculations go in pure modules in `web/`, with `*.test.ts` tests beside them. Data in `data/`, the scripts that
+   build it in `pipeline/`, scheduled jobs in `.github/workflows/<slug>-*.yml`, run-time library files under
+   `vendor` in `tool.json`.
+4. Run `npm test`, which says exactly what is missing, then `npm run dev`.

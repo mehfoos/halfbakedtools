@@ -12,6 +12,7 @@ the visitor's browser. **All the rules are in [AGENTS.md](AGENTS.md)**: read it 
 |---|---|---|
 | Nutrient planner: look up a food against UK, US or EU daily nutrient recommendations (Food Finder), find a few everyday foods that together meet them, or check your own day (Planner) | [`tools/nutrient-planner/`](tools/nutrient-planner/) | Beta |
 | Exercise planner: choose the muscles (or heart and lung fitness) to train and the equipment you have, and get short lists of exercises that cover them | [`tools/exercise-planner/`](tools/exercise-planner/) | Alpha |
+| Parenting Advice Finder: what public health and professional bodies in several countries advise parents, side by side, with sources | [`tools/parenting-advice-finder/`](tools/parenting-advice-finder/) | Alpha |
 | PDF tools: merge, split, compress, edit and convert PDFs in the browser, with no upload (plan in its `ROADMAP.md`) | [`tools/pdf-tools/`](tools/pdf-tools/) | Alpha |
 
 ## Repository layout
@@ -26,10 +27,10 @@ tools/<slug>/        one self-contained folder per tool; tools/_template/ is the
   README.md, DECISIONS.md, VERIFICATION.md
   data/, pipeline/   published data, and the scripts that build it (optional)
 site/                the shared shell: layouts, components, tool registry, styles, home/about/privacy pages
-sources/             registry of archived source copies (the copies are files of the source-archive release)
-scripts/             site-wide scripts: data sync, archive check, link check
-docs/                DECISIONS.md (site-wide decision log), SETUP.md (hosting)
-.github/workflows/   deploy, link check, source archiving, per-tool jobs (<slug>-*.yml)
+sources/             registry of the frozen public copies (files of the source-archive release)
+scripts/             site-wide scripts: data sync, owner's-copy savers, archive and link checks
+docs/                DECISIONS.md (site-wide decision log)
+.github/workflows/   deploy, link check, per-tool jobs (<slug>-*.yml)
 ```
 
 ## Running locally
@@ -41,6 +42,13 @@ npm run dev       # http://localhost:4321
 ```
 
 Tool-specific data builds are described in each tool's README.
+
+## Hosting
+
+GitHub Pages (Settings → Pages → Source: GitHub Actions) with the custom domain `halfbakedtools.com`. Every push to
+`main` that touches the site, a tool, the sources or the build config runs all tests and deploys; a failing test
+stops the deploy. To use the github.io address instead, set repository variables `SITE_URL` and `SITE_BASE`. The
+link check (`link-check.yml`) runs every three months and opens an issue listing failing links; it changes no files.
 
 ## Licences
 
