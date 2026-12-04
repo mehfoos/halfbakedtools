@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Check the files listed in sources/archive.json against the 'source-archive' GitHub release.
 
-Reference files (datasets, reports, saved web pages) are kept as release assets so they stay out of the
-repository's history. New files are attached to the release BY HAND by the owner, after an editor has checked that
-they are the right files and recorded them in the registry (see sources/README.md). Then run
+The release holds public copies of reference files. It is frozen (AGENTS.md, "Sources"): no new files are added,
+but the existing ones can be re-checked with
 
   python3 -I scripts/archive_release.py --check
 
@@ -21,8 +20,8 @@ A file whose checksum differs from the expected one is never uploaded or accepte
 it, and a person must look at it and update the registry. Results are written to sources/release-manifest.json
 and summarised for the workflow run page.
 
-Runs on GitHub Actions (see .github/workflows/archive-release.yml), which provides the `gh` command and a token.
-Standard library only otherwise. Can be run locally with `gh` signed in:
+Standard library only, plus the `gh` command signed in (the workflow that filled the release was removed on
+4 Dec 2026). Use --check; uploading is no longer part of the process:
   python3 -I scripts/archive_release.py [--check | --dry-run]
 """
 from __future__ import annotations

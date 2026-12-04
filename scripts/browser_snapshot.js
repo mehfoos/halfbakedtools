@@ -1,5 +1,5 @@
-// Save the open web page as one self-contained HTML file, from inside the owner's Chrome (sources/README.md,
-// "Syncing owner's copies"). An editor runs this through the Claude in Chrome extension's JavaScript tool, after
+// Save the open web page as one self-contained HTML file, from inside the owner's Chrome (AGENTS.md,
+// "Sources"). An editor runs this through the Claude in Chrome extension's JavaScript tool, after
 // setting FILE (the ownerCopy file name). It embeds pictures, stylesheets and fonts as data: URLs, removes scripts
 // (the copy is a still snapshot), makes links absolute, records where and when it was saved, computes the SHA-256 of
 // the exact bytes and downloads the file. Chrome (university profile) saves downloads into the private folder's

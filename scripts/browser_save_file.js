@@ -1,5 +1,5 @@
 // Save a file (PDF, spreadsheet, zip, ...) from inside the owner's Chrome under its ownerCopy name, with its SHA-256
-// (sources/README.md, "Saving owner's copies"). Open the file's address in a new tab first (so the request is
+// (AGENTS.md, "Sources"). Open the file's address in a new tab first (so the request is
 // same-origin), then in the Claude in Chrome JavaScript tool run
 //   const FILE = "<prefix>_<name>.pdf"; await <this file's text from "(async" on>
 // Chrome (university profile) saves downloads into the private folder's _inbox, which Google Drive for desktop
