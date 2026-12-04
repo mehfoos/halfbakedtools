@@ -5,12 +5,9 @@
 import releaseManifest from "../../../sources/release-manifest.json";
 import { site } from "../site.config.ts";
 
-// Three layers for every source (AGENTS.md, principle 3; owner's decision, 20 Nov 2026):
-//   1. the public reference itself, with the date the original was last read ("accessed");
-//   2. the owner's private copy ("ownerCopy"): every source has one; only its file name and SHA-256 are recorded
-//      here, never where it is stored;
-//   3. a public copy in the "source-archive" release ("archive": [{"asset": ...}]), only for sources the site's numbers
-//      come from, whose licence allows it, in a health tool or hard to obtain again. Otherwise "noPublicCopy" says why.
+// Every source has a link, the date the original was last read ("accessed") and the owner's private copy
+// ("ownerCopy": file name and SHA-256 only, never where it is stored). Public copies in the "source-archive" release
+// ("archive") are frozen: older references keep them, and some keep a "noPublicCopy" note (AGENTS.md, "Sources").
 // archive entries: asset = a file of the "source-archive" release (sources/archive.json); release = a link to another
 // release asset (older USDA snapshots).
 type Archive = { label?: string; asset?: string; release?: string; fetch?: string | string[]; render?: boolean };
@@ -26,10 +23,10 @@ export type Source = {
   id: string; pre: string; title: string; style: "quoted" | "italic"; post: string; url: string;
   licence: string; usedFor: string;
   accessed: string | null;         // ISO date the original was last read and checked; null = not recorded (older entries)
-  archive: Archive[];
+  archive?: Archive[];
   webArchive?: WebArchive;
   noPublicCopy?: NoPublicCopy;
-  ownerCopy: OwnerCopy[] | "pending";
+  ownerCopy: OwnerCopy[];
 };
 export type ReferenceFile = { sources: Source[] };
 export type ArchiveLink = { label: string; href: string; sha256?: string };
@@ -49,7 +46,7 @@ const NO_PUBLIC: Record<NoPublicCopy["why"], string> = {
 
 /** Public copies that are actually in the release (verified), with their checksums. */
 export function archiveLinks(s: Source): ArchiveLink[] {
-  return s.archive.flatMap((a) => {
+  return (s.archive ?? []).flatMap((a) => {
     if (a.release) return [{ label: a.label ?? "Archived copy", href: a.release }];
     const meta = RELEASE[a.asset!];  // present only once the file has been verified in the release
     return meta ? [{ label: a.label ?? "Archived copy", href: site.releaseArchiveUrl + a.asset, sha256: meta.sha256 }] : [];
@@ -63,13 +60,13 @@ export function entryHtml(s: Source): string {
   const links = archiveLinks(s).map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`);
   const copies: string[] = [];
   if (links.length) copies.push(links.join(" · "));
-  else if (s.archive.length) copies.push(`<span class="muted">Public copy not yet available</span>`);
+  else if (s.archive?.length) copies.push(`<span class="muted">Public copy not yet available</span>`);
   if (s.webArchive) copies.push(`<a href="${esc(s.webArchive.url)}">Internet Archive snapshot</a> (${ieeeDate(s.webArchive.date)})`);
   if (s.noPublicCopy) copies.push(`${NO_PUBLIC[s.noPublicCopy.why]} (${esc(s.noPublicCopy.note)})`);
   // The owner's copy is mentioned only once every file of it is saved. Its checksum is shown only where there is no
   // public copy, since a public copy's checksum is already listed with the release.
-  const owner = Array.isArray(s.ownerCopy) && s.ownerCopy.every((c) => !c.pending) ? s.ownerCopy : [];
-  if (owner.length) copies.push("The site owner also keeps a private copy" + (!s.archive.length && owner.some((c) => c.sha256)
+  const owner = s.ownerCopy.every((c) => !c.pending) ? s.ownerCopy : [];
+  if (owner.length) copies.push("The site owner also keeps a private copy" + (!s.archive?.length && owner.some((c) => c.sha256)
     ? ` (SHA-256 ${owner.filter((c) => c.sha256).map((c) => `<code title="${esc(c.sha256!)}">${esc(c.sha256!.slice(0, 12))}…</code>`).join(", ")})`
     : ""));
   const meta = [

@@ -1,5 +1,5 @@
 {
-  "_comment": "This tool's references, in citation order: the tool's pages number them [1], [2], ... in this order (IEEE style). Every source has: 'accessed' (ISO date the original was last read and checked; null only for older entries until re-checked), 'ownerCopy' (the owner's private copy: [{\"file\": ..., \"sha256\": ...}], or [{\"file\": ..., \"pending\": true}] until scripts/sync_owner_copies.py saves it; see sources/README.md), and either archive entries ({\"asset\": \"<file>\"} in the source-archive release, listed in sources/archive.json) or 'noPublicCopy' ({\"why\": \"not-data\" | \"licence\" | \"easy-to-get\", \"note\": ...}). Which one: principle 3 in AGENTS.md. Never commit the file itself. Title style: 'quoted' for articles, web pages and parts of books; 'italic' for books, reports and datasets.",
+  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". Each needs 'url', 'accessed' (ISO date the original was last read) and 'ownerCopy' ([{\"file\": ..., \"sha256\": ...}], or \"pending\": true in place of sha256 until saved). Optional: 'webArchive' ({\"url\": Wayback link, \"date\": ...}). Title style: 'quoted' for articles, web pages and parts of books; 'italic' for books, reports and datasets.",
   "sources": [
     {
       "id": "example-2020",
@@ -11,11 +11,6 @@
       "licence": "Licence or reuse terms",
       "usedFor": "What the tool uses it for",
       "accessed": "2020-01-01",
-      "archive": [
-        {
-          "asset": "author2020_short-title.pdf"
-        }
-      ],
       "ownerCopy": [
         {
           "file": "author2020_short-title.pdf",
@@ -33,12 +28,12 @@
       "licence": "Free to read",
       "usedFor": "Background for the file format (no values taken from it)",
       "accessed": "2020-01-01",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "not-data",
-        "note": "cited for background; no number in a result comes from it"
-      },
-      "ownerCopy": "pending"
+      "ownerCopy": [
+        {
+          "file": "exampleorg_spec.html",
+          "pending": true
+        }
+      ]
     }
   ]
 }

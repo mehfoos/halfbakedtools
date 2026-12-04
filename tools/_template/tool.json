@@ -6,7 +6,6 @@
   "order": 1,
   "topic": "Topic used to group tools on the home page",
   "status": "alpha",
-  "health": true,
   "added": "YYYY-MM-DD",
   "pages": [
     { "page": "index", "label": "Tool" },
