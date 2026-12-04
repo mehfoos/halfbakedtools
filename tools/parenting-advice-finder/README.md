@@ -7,6 +7,21 @@ thresholds, medicines, remedies) is never restated, only linked to the bodies' o
 
 First topic: crying, 0 to 3 months.
 
+## Status and next (4 Dec 2026)
+
+- **Live:** crying, 0–3 months, since 29 Nov 2026: 18 bodies, 47 points. Re-check against the sources by
+  29 Nov 2027, or sooner if an error is reported. Scope, rules and working tables: the owner's scope doc
+  (https://claude.ai/artifact/VawQTPFuezZUzqoZbBPfxA); the rules are also in `DECISIONS.md`.
+- **In progress: sleep and settling, 0–3 months**, on branch `parenting-sleep-0-3m` (not for `main` until the
+  content module exists, because the tests need every reference cited). 19 bodies; 25 owner's copies saved with
+  SHA-256s. First pass (30 Nov) and independent second check (3 Dec) are in the scope doc's sleep tab.
+- **Next:** the owner decides on the 3 Dec findings (X12 blankets, S3, NL's S11 tick, X8, W5's NHS quote,
+  14 missing ticks, a possible sleep-cycles point) and the first pass's Differences (X12, S3, routines, AEP falling
+  asleep alone, NL 5-minute rule); then apply them, recount, log both checks in `VERIFICATION.md`; then the content
+  module, pages, tests and a preview.
+- **Open:** most sources' licences "Not yet checked" (matters only for public copies, of which there are none);
+  re-checking Find A Helpline (scope doc).
+
 ## Files
 
 - `tool.json`: name, summary, tagline, order, topic, status and pages

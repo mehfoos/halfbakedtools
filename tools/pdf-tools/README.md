@@ -8,6 +8,14 @@ promise, and it is enforced (see "The no-upload guarantee" below).
 site's theme. Compression, in-page editing and Office/HTML conversions are not built.
 **If you are continuing this work, start with [`ROADMAP.md`](ROADMAP.md).**
 
+## Status and next (4 Dec 2026)
+
+- Last change 25 Nov 2026 (ccdb495, bd47054): Edit PDF fills scans and forms without fields; Fill in PDF forms
+  shows the form as saved. Plan: `ROADMAP.md`.
+- **Known gaps:** not tried on real phones; page thumbnails don't show additions; no centre/right text alignment;
+  on a phone, tapping a field on the form drawing scrolls away from it; only Merge tried in Firefox and WebKit;
+  large real-world PDFs untested.
+
 ## How it works
 
 - The visitor adds PDFs and images. Each is read into memory with the browser's File API and fingerprinted (SHA-256).

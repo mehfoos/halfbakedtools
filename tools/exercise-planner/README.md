@@ -4,6 +4,13 @@ Suggests a few short lists of exercises that cover the muscle groups (and heart 
 using only the equipment they have, with charts of what each list works. Live at
 https://halfbakedtools.com/tools/exercise-planner/.
 
+## Status and next (4 Dec 2026)
+
+- **Status:** alpha. "Show how" animations finished 23 Nov 2026: every exercise version has a how-to link and a
+  drawing, all "Partly checked: text only" in `VERIFICATION.md`. Source order for how-to links: `DECISIONS.md`.
+- **Open:** Crawford et al. 2025 unread (paywalled); Kikuchi 2017 is CC BY-NC-ND (revisit if the site goes
+  commercial); not yet tried in the real Safari and Firefox apps or on real phones (engine checks passed 23 Nov).
+
 ## Files
 
 ```

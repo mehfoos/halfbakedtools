@@ -6,6 +6,25 @@ amounts, that together come as close as possible to those recommendations withou
 visitors build their own day and see how it measures up. Live at https://halfbakedtools.com/tools/nutrient-planner/
 (Planner) and https://halfbakedtools.com/tools/nutrient-planner/finder/ (Food Finder).
 
+## Status and next (4 Dec 2026)
+
+- **Status:** beta; the Blended table is alpha. Food data defaults to Blended plus the standard's own table (UK
+  CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
+  press, all compared at the bottom; "Only combinations that include a recipe" uses 20 recipes (`RECIPES-DESIGN.md`).
+  Last visible change 64d3f7b (29 Nov); preview used for approval: https://claude.ai/artifact/St2BAmDAaJs9RQoL5wtDoB
+  (build with `SITE_BASE="/__BASE__/"`, relative paths).
+- **Next:** recipes in batches of 10: rewrite the first ten with cooked entries; add tofu, beef, oily fish,
+  chickpea, mushroom and sweet potato dishes.
+- **Open:** cite the NHS portion sizes (80 g / 30 g) behind the amount caps; decide on bran (70–140 g), rose hip
+  (up to 240 g) and roasted buckwheat groats in suggestions; Fineli fibre (FIBC vs FIBT), vitamin D forms and
+  CHOAVL; KFCDb has no documentation; BLS names that still don't match (for example "ultra-heated" skimmed milk);
+  the FSANZ licence's unspecified "additional term"; the manual USDA refresh workflow commits as
+  github-actions[bot].
+- **Not added (survey, 17 Nov 2026):** Brazil TBCA, India IFCT, Thailand (copyright); EU FCDB (no download); EFSA
+  2013 (15 nutrients); China (book); South Africa SAFOODS; Malaysia; ASEAN 2000; Norway (no amino acids); New
+  Zealand (terms unclear); FAO uFiSh/uPulses; Sweden (API only, skipped by the owner). Possible later: Kenya 2018,
+  West Africa 2019.
+
 ## Files
 
 ```
