@@ -16,14 +16,13 @@ export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body. HNZ is Health New Zealand's pamphlet and the 2017 Ministry of Health poster, counted
 // once (owner, 29 Nov 2026). The NL body for sleep is NJi (owner, 29 Nov 2026), not the crying topic's Thuisarts and JGZ.
-// The Canadian and Swedish crying pages and the Australian breastfeeding page are listed only for the point on a very
-// sleepy newborn (P6), which is where those bodies say it.
+// The Swedish crying page is listed only for the point on a very sleepy newborn (P6), which is where 1177 says it.
 export const BODIES: Body[] = [
   { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-helping-baby-sleep", "nhs-sids"] },
   { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-newborn-sleep", "hse-cot-death"] },
   { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-getting-baby-to-sleep", "aap-safe-sleep"] },
-  { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-healthy-sleep", "cps-safe-sleep", "cps-colic-crying"] },
-  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-newborn-sleep", "rcn-responsive-settling", "rcn-safe-sleep", "rcn-bf-how-often"] },
+  { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-healthy-sleep", "cps-safe-sleep"] },
+  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-newborn-sleep", "rcn-responsive-settling", "rcn-safe-sleep"] },
   { code: "NL", name: "Netherlands Youth Institute (NJi)", country: "Netherlands", refs: ["nji-baby-slapen"] },
   { code: "SST", name: "Danish Health Authority (Sundhedsstyrelsen)", country: "Denmark", refs: ["sst-sunde-boern-2019", "sst-forebyg-vuggedoed-2023"] },
   { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-sueno-bebes", "aep-smsl"] },
@@ -147,15 +146,12 @@ export const POINTS: Point[] = [
     says: { RCN: ["rcn-responsive-settling"], SST: ["sst-sunde-boern-2019"], UNICEF: T } },
   { id: "P4", section: "yourself", text: "Sleep problems at this age usually pass.",
     says: { NL: T, SST: ["sst-sunde-boern-2019"], UNICEF: T } },
-  { id: "P6", section: "sleepy", safety: true, alsoIn: ["feeding"], text: "If your newborn is unusually sleepy, hard to wake or not feeding, get medical advice. If your baby will not wake up, call your emergency number.",
-    says: { NHS: ["nhs-sids"], HSE: ["hse-newborn-sleep"], CPS: ["cps-colic-crying"], RCN: ["rcn-bf-how-often"], SST: ["sst-sunde-boern-2019"], "1177": ["se-1177-spadbarnskolik"], BR: T },
-    note: "How urgently differs between bodies, and they don't all name the same signs: each body's own words are below. NHS, 1177 and BR treat some of these signs as an emergency; HSE, CPS, RCN and SST say to talk to a doctor, nurse or midwife. The CPS and 1177 lines come from their pages on crying, and the RCN line from its page on breastfeeding. Other signs that need medical advice aren't listed on this site: see the bodies' own pages linked under Crying in When to get help.",
+  { id: "P6", section: "sleepy", safety: true, alsoIn: ["feeding"], text: "If your newborn is unusually sleepy, hard to wake or not feeding, get medical advice straight away. If your baby will not wake up, call your emergency number.",
+    says: { NHS: ["nhs-sids"], SST: ["sst-sunde-boern-2019"], "1177": ["se-1177-spadbarnskolik"], BR: T },
+    note: "These four bodies say to act straight away; each body's own words are below, and they don't all name the same signs. Three more bodies name a sleepy baby without saying straight away. HSE, under non-urgent advice: talk to a GP or public health nurse if your newborn has jaundice (yellowing of the skin) and is very sleepy. CPS, on its page about crying: make an appointment with your doctor if your baby isn't behaving as usual (for example, sleeping more or less than usual) or isn't eating or growing normally. RCN, on its page about breastfeeding: a baby who is sleepy in the early weeks might be so because of jaundice, an infection, or pain medicines used during the birth; speak with your midwife, child and family health nurse or lactation consultant. The 1177 line comes from its page on colic. Other signs that need medical advice aren't listed on this site: see the bodies' own pages linked under Crying in When to get help.",
     detail: {
-      NHS: "Call 999 if your baby will not wake up. Get an urgent GP appointment or contact 111 if you're worried about your baby or think they might be ill.",
-      HSE: "Talk to a GP or public health nurse if your newborn has jaundice (yellowing of the skin) and is very sleepy. HSE lists this as non-urgent advice.",
-      CPS: "Make an appointment with your doctor if your baby isn't behaving as usual (for example, sleeping more or less than usual) or isn't eating or growing normally.",
-      RCN: "A baby who is sleepy in the early weeks might be so because of jaundice, an infection, or pain medicines used during the birth, and might need waking for breastfeeds: speak with your midwife, child and family health nurse or lactation consultant.",
-      SST: "Jaundice can make a baby listless, so they must be woken for feeds. Talk to your health visitor if your baby's skin looks yellow or your baby seems listless (p. 12).",
+      NHS: "Call 999 if your baby will not wake up, or is limp, floppy or not responding like they normally do. Get an urgent GP appointment or contact 111 if you're worried about your baby or think they might be ill.",
+      SST: "Contact the doctor straight away if your baby is, for example, listless, whimpering, won't eat or sleeps most of the time: in short, if your contact with your baby is different from usual (p. 114, babies under 1 year). Jaundice can make a baby listless, so they must be woken for feeds; talk to your health visitor if your baby's skin looks yellow or your baby seems listless (p. 12).",
       "1177": "Go to an emergency department straight away if your baby isn't their usual self: for example listless, not wanting to eat, crying in a different way, whimpering or moaning.",
       BR: "Lists a baby who is very sleepy and hard to wake, and a baby who can't feed, among the danger signs for babies under 2 months. If it's hard to get your baby to the emergency service, call 192 (p. 23).",
     } },
@@ -167,7 +163,7 @@ export const POINTS: Point[] = [
     says: { HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], "1177": ["se-1177-plotslig-spadbarnsdod"] } },
   { id: "X37", section: "position", safety: true, text: "Back sleeping is safest even for babies who spit up a lot: healthy babies don't choke from lying on their backs.",
     says: { AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"] },
-    note: "HSE gives a related fact: cot death isn't caused by vomiting or choking. Spitting up a lot, and reflux, are for your health visitor, nurse or doctor to advise on: see Feeding.",
+    note: "AAP says flat on their backs, and that no surface that slopes more than 10 degrees is safe for sleep: for wedges and inclined sleepers, see Bedding. HSE gives a related fact: cot death isn't caused by vomiting or choking. Spitting up a lot, and reflux, are for your health visitor, nurse or doctor to advise on: see Feeding.",
     detail: {
       AAP: "Babies will not choke when they're on their backs, because their airway anatomy and gag reflex keep that from happening. Even babies with reflux disease (GERD) should sleep flat on their backs.",
       CPS: "Even babies who spit up a lot are safer sleeping on their backs. Healthy babies will naturally swallow or cough up fluids.",
@@ -253,7 +249,7 @@ export const POINTS: Point[] = [
     note: "The exception is SST's: only if you are awake yourself can your baby sleep on their tummy on your chest. TWN gives no exception." },
   { id: "X27", section: "out", safety: true, text: "Car seats, bouncers, swings and slings aren't for sleep: if your baby falls asleep in one, move them to a firm, flat surface on their back as soon as you can.",
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"] },
-    note: "Bodies differ on prams: NHS, SST and 1177 treat a pram as a place a baby can sleep (SST: once your baby is gaining weight and thriving, and don't cover the pram's opening with a cloth, which traps heat); RCN, AAP and CPS list prams or strollers with the places that aren't for sleep. Swings are named by AAP, CPS and RCN. HSE and CPS give the reason: sleeping in a sitting position can make it harder for a baby to breathe.",
+    note: "Bodies differ on prams: NHS and SST treat a pram as a place a baby can sleep (SST: once your baby is gaining weight and thriving, and don't cover the pram's opening with a cloth, which traps heat); RCN, AAP and CPS list prams or strollers with the places that aren't for sleep. Swings are named by AAP, CPS and RCN. HSE, CPS and RCN give the reason: sleeping sitting up or on an incline can make it harder for a baby to breathe.",
     detail: {
       NHS: "It's OK for your baby to fall asleep in a car seat while you are travelling, but take them out as soon as you get to where you're going. NHS speaks only of car seats.",
       HSE: "Never leave your baby unsupervised in a sitting device, such as a car seat, baby seat, baby carrier or sling.",
@@ -263,7 +259,7 @@ export const POINTS: Point[] = [
     } },
   { id: "X28", section: "out", safety: true, text: "In a sling or carrier, keep your baby upright, held close and tight, with their face visible and uncovered and their chin off their chest.",
     says: { NHS: ["nhs-sids"], CPS: ["cps-safe-sleep"] },
-    note: "Both bodies say to keep your baby's face visible. Upright, close, tight and chin off the chest are NHS's rules. NHS: it isn't safe to feed your baby while they are in a sling; take them out to feed. HSE: never leave your baby unsupervised in a baby carrier or sling.",
+    note: "Both bodies say to keep your baby's face visible. Upright, close, tight and chin off the chest are NHS's rules. NHS: it isn't safe to feed your baby while they are in a sling; take them out to feed. HSE: never leave your baby unsupervised in a baby carrier or sling. If your baby falls asleep in a sling or carrier, AAP and RCN say to move them to a firm, flat surface on their back: see the point above.",
     detail: {
       NHS: "Tight enough to hug your baby close to your body; in view, so you can see your baby's face at all times; close enough to kiss their head; keep their chin off their chest; support their back so it is comfortably upright. Don't let the material cover your baby's head. It's not safe to feed your baby while they are in a sling.",
       CPS: "Always keep your baby's face visible, and make sure it isn't pressed into your body, your clothes or the carrier. Young or premature babies have poor neck control and are at higher risk of suffocating. Watch for overheating.",
