@@ -9,8 +9,9 @@
 // newborns. Each body's own range is in "range" ("no age given" where the page states none).
 // Denmark's "4-5 måneder" band is counted here as in the sleep draft; no label on this page depends on it, so if the
 // answer on that band is no, remove SST from Y7, M6, M8, M9 and M13 and nothing else changes.
-// Not counted: Singapore's Health Promotion Board (its development page is about "the first few months" and its
-// screens line could not be re-read in the copy), Santé publique France's "birth to 4-6 months" lines, Germany's
+// Singapore's Health Promotion Board is counted only for its screens page (its "Under 18 months" line was re-read on
+// 5 Dec 2026 in the owner's copy through Drive's file viewer, because the copy is too large to download; its
+// development page is about "the first few months" and is not counted). Also not counted: Santé publique France's "birth to 4-6 months" lines, Germany's
 // "Nach den ersten Monaten" section (reading uncertain) and the NHS page "Understanding your baby" (newborn-leaning).
 // Milestones and warning signs are signposts only. Writing rules: one claim per point; never a claim no body makes;
 // numbers only per body in "detail"; keep the limits bodies attach on the point itself.
@@ -18,7 +19,7 @@ import type { ThemeId } from "./themes.ts";
 import { helpers, type Body as BodyOf, type Point as PointOf, type TopicModule } from "./points.ts";
 
 export type BodyCode =
-  | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "NL" | "SST" | "AEP" | "SPF" | "NZFH" | "1177" | "HNZ" | "BR" | "TWN" | "UY"
+  | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "NL" | "SST" | "AEP" | "SPF" | "NZFH" | "HPB" | "1177" | "HNZ" | "BR" | "TWN" | "UY"
   | "UNICEF" | "WHO";
 export type Body = BodyOf<BodyCode>;
 
@@ -33,6 +34,7 @@ export const BODIES: Body[] = [
   { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-juego-juguetes", "aep-ejercicios"] },
   { code: "SPF", name: "Santé publique France", country: "France", refs: ["spf-moments-connexion", "spf-lien-attachement", "spf-activites", "spf-activite-physique", "spf-langage", "spf-ecrans", "spf-exploration", "spf-etapes"] },
   { code: "NZFH", name: "National Centre for Early Prevention", country: "Germany", refs: ["nzfh-spiele", "nzfh-kommunizieren", "nzfh-bindung", "nzfh-medien"] },
+  { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-screen-use"] },
   { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-utveckling-0-6m"] },
   { code: "HNZ", name: "Health New Zealand (Te Whatu Ora)", country: "New Zealand", refs: ["healthnz-he7012"] },
   { code: "BR", name: "Ministry of Health (Ministério da Saúde)", country: "Brazil", refs: ["br-caderneta-crianca-7ed"] },
@@ -297,13 +299,13 @@ export const POINTS: Point[] = [
 
   // Screens
   { id: "S1", section: "screens", text: "No screens for babies: no TV, phones or tablets.",
-    says: { NHS: [...NFS, ...NBM], HSE: HS, AAP: AH, CPS: [...CP, ...CPA], RCN: RM, AEP: ["aep-juego-juguetes"], SPF: SE, NZFH: ZM, "1177": T, BR: T, TWN: T, WHO: T },
-    detail: { NHS: "Under 2; if you do use screens, use them for shared activities.", HSE: "18 months or younger: try not to.", AAP: "Babies don't need screens or media at this age.", CPS: "Under 2.", RCN: "Under 2.", AEP: "From 0 to 2 years.", SPF: "Under 3.", NZFH: "Under 3.", "1177": "Under 2 (the Public Health Agency's guidelines).", BR: "Under 2.", TWN: "Under 2.", WHO: "Under 1 year." },
-    note: "Video calls with family: Ireland's HSE, the American Academy of Pediatrics, Raising Children Network and Germany's centre say these are fine; Santé publique France says short video calls are fine after 18 months. Germany's centre: if screens can't be avoided with older children around, stay with your baby.",
+    says: { NHS: [...NFS, ...NBM], HSE: HS, AAP: AH, CPS: [...CP, ...CPA], RCN: RM, AEP: ["aep-juego-juguetes"], SPF: SE, NZFH: ZM, HPB: T, "1177": T, BR: T, TWN: T, WHO: T },
+    detail: { HPB: "Under 18 months: no screen use, unless for interactive video chatting.", NHS: "Under 2; if you do use screens, use them for shared activities.", HSE: "18 months or younger: try not to.", AAP: "Babies don't need screens or media at this age.", CPS: "Under 2.", RCN: "Under 2.", AEP: "From 0 to 2 years.", SPF: "Under 3.", NZFH: "Under 3.", "1177": "Under 2 (the Public Health Agency's guidelines).", BR: "Under 2.", TWN: "Under 2.", WHO: "Under 1 year." },
+    note: "Video calls with family: Ireland's HSE, the American Academy of Pediatrics, Raising Children Network, Germany's centre and Singapore's Health Promotion Board say these are fine; Santé publique France says short video calls are fine after 18 months. Germany's centre: if screens can't be avoided with older children around, stay with your baby.",
     carriedFrom: from03("S1") },
   { id: "S3", section: "screens", text: "Turn off background TV and radio when you play and talk with your baby.",
-    says: { HSE: [...HC, ...HS], SPF: SE },
-    range: { HSE: "0 to 12 months; all ages", SPF: NONE },
+    says: { HSE: [...HC, ...HS], SPF: SE, HPB: T },
+    range: { HSE: "0 to 12 months; all ages", SPF: NONE, HPB: "under 18 months" },
     note: "Santé publique France: no screen on in the room where your baby sleeps.",
     carriedFrom: from03("S3") },
   { id: "S4", section: "screens", text: "Don't use a screen to keep your baby busy or calm.",
@@ -360,6 +362,7 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "unicef-attachment", body: "UNICEF", flag: "no date shown" },
   { ref: "unicef-baby-tips", body: "UNICEF", flag: "no date shown" },
   { ref: "unicef-science-of-play", body: "UNICEF", flag: "no date shown" },
+  { ref: "hpb-screen-use", body: "HPB", flag: "no date shown" },
   { ref: "ucc-hola-bebe", body: "UY", flag: "no date shown; the PDF was made in October 2019" },
 ];
 
