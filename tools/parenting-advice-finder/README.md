@@ -15,9 +15,11 @@ First topic: crying, 0 to 3 months.
 - **Layout (5 Dec 2026):** one page per age band ("Babies, 0 to 3 months"), grouped by theme with a contents
   section; points open on a tap to show bodies and references. New topics file their sections under the themes in
   `web/themes.ts` and add their `TOPIC` to the page.
-- **Sleep and settling, 0–3 months: ready for the owner's preview** (branch `parenting-sleep-0-3m`, 5 Dec 2026):
-  19 bodies, 67 points (`web/sleep-0-3m.ts`), with the owner's decisions on both checks applied (VERIFICATION.md).
-  Next: owner approves the preview, then merge to `main`; re-check against the sources by 5 Dec 2027.
+- **Live: sleep and settling, 0–3 months**, since 5 Dec 2026 (owner approved the preview): 19 bodies, 67 points
+  (`web/sleep-0-3m.ts`), with the owner's decisions on both checks applied (VERIFICATION.md). Re-check against the
+  sources by 5 Dec 2027.
+- **Next:** not decided by the owner. Candidates: a next topic for 0–3 months, or the next age band (which would
+  bring the age and other inputs the owner suggested).
 - **Open:** most sources' licences "Not yet checked" (matters only for public copies, of which there are none);
   re-checking Find A Helpline (scope doc).
 
