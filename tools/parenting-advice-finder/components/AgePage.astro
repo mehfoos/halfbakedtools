@@ -30,8 +30,10 @@ type Says = Point["says"];
 const place = (t: TopicModule, c: string) => t.BODY[c].country === "International" ? t.BODY[c].name : `${t.BODY[c].name} (${t.BODY[c].country})`;
 // "Body (country) [n]" for each body, in reference order.
 // Where a point gives a body's own age range (the band it writes this advice for), it is shown after the body's name.
+// "for 3 to 6 months"; ranges such as "no age given" or "from 4 months" read without "for".
+const rangeText = (r?: string) => (!r ? "" : /^(no age given|colic page|from |before |while |as |until |after |by |around )/.test(r) ? `, ${r}` : `, for ${r}`);
 const listBodies = (t: TopicModule, p: Point, codes: string[]) =>
-  codes.map((c) => `${place(t, c)}${p.range?.[c] ? `, for ${p.range[c]}` : ""} ${cite(...t.refsOf(p.says, c))}`).join(", ");
+  codes.map((c) => `${place(t, c)}${rangeText(p.range?.[c])} ${cite(...t.refsOf(p.says, c))}`).join(", ");
 // Link text for a signposted page: the body, or the publication where a body has two (the Netherlands).
 const REF_NAME: Record<string, string> = { "thuisarts-baby-huilt": "Thuisarts", "jgz-excessief-huilen-2025": "Dutch youth health care guideline" };
 const linkName = (t: TopicModule, says: Says, c: string) => {

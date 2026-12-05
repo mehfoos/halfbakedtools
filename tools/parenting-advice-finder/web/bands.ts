@@ -6,7 +6,7 @@ export interface Band { id: BandId; page: string; title: string; short: string; 
 
 export const BANDS: Band[] = [
   { id: "0-3m", page: "0-3-months", title: "Babies, 0 to 3 months", short: "0 to 3 months", live: true },
-  { id: "3-6m", page: "3-6-months", title: "Babies, 3 to 6 months", short: "3 to 6 months", live: false },
+  { id: "3-6m", page: "3-6-months", title: "Babies, 3 to 6 months", short: "3 to 6 months", live: true },
 ];
 
 export const bandById = (id: BandId): Band => BANDS.find((b) => b.id === id)!;
