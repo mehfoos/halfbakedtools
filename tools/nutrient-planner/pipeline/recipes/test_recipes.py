@@ -115,7 +115,7 @@ class Safety(unittest.TestCase):
         self.assertIn("poultry-pork", built["chicken-rice-green-beans"])
         self.assertIn("rice", built["chicken-rice-green-beans"])
         self.assertIn("cook-through", built["cod-peas-potatoes"])
-        self.assertIn("cook-through", built["eggs-spinach-tomato-toast"])
+        self.assertIn("cook-through", built["nhs-super-scrambled-eggs"])
 
     def test_raw_animal_foods_are_refused(self):
         self.assertIn("raw-animal", br.kinds_of({"name": "Egg, whole, raw", "group": "Egg, whole", "cat": "dairy"}, "raw"))

@@ -17,7 +17,7 @@ const porridge: Recipe = JSON.parse(readFileSync(new URL("../pipeline/recipes/te
 const recipe = (id: string) => (id === "porridge-banana" ? porridge : recipes.find((r) => r.id === id)!);
 
 test("each recipe written for the site has its ingredients in the Blended table", () => {
-  assert.equal(recipes.filter((r) => r.source.kind === "site").length, 17);
+  assert.equal(recipes.filter((r) => r.source.kind === "site").length, 15);
   for (const r of recipes.filter((r) => r.source.kind === "site")) {
     for (const i of r.ingredients) assert.ok(per100g(i.food), `${r.id}: ${i.food}`);
   }
