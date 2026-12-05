@@ -12,10 +12,12 @@ const per100g = (id: string) => {
   if (!f) return undefined;
   return Object.fromEntries(blend.keys.map((k: string, i: number) => [k, f.v[i]]).filter(([, v]: [string, number | null]) => v !== null));
 };
-const recipe = (id: string) => recipes.find((r) => r.id === id)!;
+// Porridge with banana (40 g oats, 200 g milk, 118 g banana): a test fixture with hand-worked figures, not shipped.
+const porridge: Recipe = JSON.parse(readFileSync(new URL("../pipeline/recipes/test_fixture.json", import.meta.url), "utf8"));
+const recipe = (id: string) => (id === "porridge-banana" ? porridge : recipes.find((r) => r.id === id)!);
 
 test("each recipe written for the site has its ingredients in the Blended table", () => {
-  assert.equal(recipes.filter((r) => r.source.kind === "site").length, 20);
+  assert.equal(recipes.filter((r) => r.source.kind === "site").length, 17);
   for (const r of recipes.filter((r) => r.source.kind === "site")) {
     for (const i of r.ingredients) assert.ok(per100g(i.food), `${r.id}: ${i.food}`);
   }
@@ -99,7 +101,7 @@ test("a recipe with oily fish counts toward the oily-fish cap by its share of th
 test("expanding recipes into ingredients gives the amounts eaten and adds up a food that appears twice", () => {
   const r = recipe("porridge-banana");
   const f = recipeFood(r, asFood)!;
-  const out = expandIds([{ id: f.id, grams: f.unitGrams }, { id: r.ingredients[2].food, grams: 50 }, { id: "plain", grams: 7 }], (id) => recipes.find((x) => x.id === id));
+  const out = expandIds([{ id: f.id, grams: f.unitGrams }, { id: r.ingredients[2].food, grams: 50 }, { id: "plain", grams: 7 }], (id) => (id === porridge.id ? porridge : recipes.find((x) => x.id === id)));
   const g = Object.fromEntries(out.map((o) => [o.id, o.grams]));
   assert.equal(g.plain, 7);
   assert.ok(Math.abs(g[r.ingredients[0].food] - r.ingredients[0].grams / r.servings) < 1e-9);

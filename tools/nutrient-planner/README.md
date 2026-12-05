@@ -6,18 +6,18 @@ amounts, that together come as close as possible to those recommendations withou
 visitors build their own day and see how it measures up. Live at https://halfbakedtools.com/tools/nutrient-planner/
 (Planner) and https://halfbakedtools.com/tools/nutrient-planner/finder/ (Food Finder).
 
-## Status and next (4 Dec 2026)
+## Status and next (5 Dec 2026)
 
 - **Status:** beta; the Blended table is alpha. Food data defaults to Blended plus the standard's own table (UK
   CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
-  press, all compared at the bottom; "Only combinations that include a recipe" uses 20 recipes (`RECIPES-DESIGN.md`).
-  Last visible change 64d3f7b (29 Nov); preview used for approval: https://claude.ai/artifact/St2BAmDAaJs9RQoL5wtDoB
+  press, all compared at the bottom; "Only combinations that include a recipe" uses 31 recipes (`RECIPES-DESIGN.md`): 14
+  published NHS recipes, each linked, with cited food-safety steps (`pipeline/recipes/safety.json`), and 17 AI-drafted.
+  Last visible change 907f360 (5 Dec); preview used for approval: https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ
   (build with `SITE_BASE="/__BASE__/"`, relative paths).
-- **In progress (5 Dec):** cited food-safety steps for recipes (`pipeline/recipes/safety.json`) and the first five
-  published NHS recipes (`nhs-*.json`, 25 recipes in all). Preview awaiting approval:
-  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ. Owner's copies saved through Chrome on 5 Dec (checksums in
-  `references.json`) but not yet seen in Drive's `_inbox`, so not yet filed.
-- **Next:** replace the twenty AI-drafted recipes with published ones (DECISIONS 5 Dec; NHS Healthier Families has 184,
+- **In progress (5 Dec):** nine more NHS recipes and three AI-drafted ones removed; preview awaiting approval:
+  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 3). Owner's copies: dhal page and NIST PDF filed; the other 15 pages are `pending` until Chrome allows
+  more than one automatic download per site (Site settings > Automatic downloads).
+- **Next:** replace the 17 remaining AI-drafted recipes with published ones (DECISIONS 5 Dec; NHS Healthier Families has 184,
   USDA MyPlate Kitchen allows reuse with attribution), in batches of 10; add tofu, beef, oily fish,
   chickpea, mushroom and sweet potato dishes.
 - **Open:** cite the NHS portion sizes (80 g / 30 g) behind the amount caps; decide on bran (70–140 g), rose hip

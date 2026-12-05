@@ -16,13 +16,14 @@ import build_recipes as br  # noqa: E402
 
 FOODS = br.load_foods()
 SOURCES = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted((HERE / "source").glob("*.json"))}
+FIXTURE = json.loads((HERE / "test_fixture.json").read_text(encoding="utf-8"))   # porridge with banana; not shipped
 BLEND_VALUES = json.loads((br.TOOL / "data/foods/foods-blend-values.json").read_text(encoding="utf-8"))
 KEYS = BLEND_VALUES["keys"]
 HEADLINE = ("energy", "protein", "fat", "carbohydrate", "fibre")
 
 
 def one(**changes):
-    src = copy.deepcopy(SOURCES["porridge-banana"])
+    src = copy.deepcopy(FIXTURE)
     src.update(changes)
     return src
 
@@ -66,8 +67,7 @@ class Diet(unittest.TestCase):
             diets = {FOODS[i["food"]]["diet"] for i in r["ingredients"]}
             expected = "meat" if "meat" in diets else "vegetarian" if "vegetarian" in diets else "vegan"
             self.assertEqual(r["diet"], expected, r["id"])
-        self.assertEqual(built["porridge-banana"]["diet"], "vegetarian")     # milk
-        self.assertEqual(built["baked-beans-on-toast"]["diet"], "vegan")
+        self.assertEqual(br.build_one(FIXTURE, FOODS)["diet"], "vegetarian")     # milk
         self.assertEqual(built["oats-peanut-butter-banana-vegan"]["diet"], "vegan")
 
 
@@ -84,7 +84,7 @@ class Nutrients(unittest.TestCase):
 
     def test_hand_calculation_of_one_recipe(self):
         """Porridge with banana, worked out by hand from the Blended table's UK values (per 100 g)."""
-        r = {x["id"]: x for x in br.build()["recipes"]}["porridge-banana"]
+        r = br.build_one(FIXTURE, FOODS)
         i = KEYS.index("energy")
         total = sum(FOODS[g["food"]]["v"][i] * g["grams"] / 100 for g in r["ingredients"])
         oats, milk, banana = (FOODS[f"blend:{k}"]["v"][i] for k in ("frida-59", "milk", "banana"))

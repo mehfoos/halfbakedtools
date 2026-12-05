@@ -4,7 +4,7 @@
   "servings": 1,
   "source": {
     "kind": "site",
-    "note": "Drafted by an AI assistant for this site from the foods in the tables, not from a published recipe, and not tested in a kitchen. To be replaced by published recipes."
+    "note": "Test fixture only, never shipped: the retired AI-drafted porridge, kept so the tests have a recipe with hand-worked figures that does not change when shipped recipes do."
   },
   "ingredients": [
     {
