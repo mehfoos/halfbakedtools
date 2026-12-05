@@ -10,7 +10,7 @@
   "pages": [
     {
       "page": "index",
-      "label": "Viewer (test)"
+      "label": "Viewer"
     },
     {
       "page": "methods",

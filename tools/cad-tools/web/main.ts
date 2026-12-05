@@ -1,128 +1,291 @@
+// The page: wires the 3D view, the background CAD worker and the controls together. Browser only.
 import * as THREE from "three";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
-// @ts-nocheck: browser glue ported from the Phase 0 test; the CAD maths lives in the worker.
+import { STLExporter } from "three/examples/jsm/exporters/STLExporter.js";
+import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
+import { zipSync } from "fflate";
+import { View, type Placed } from "./view.ts";
+import { readMesh, MESH_EXT } from "./meshfiles.ts";
+import { fitToSize, meshTolerance, partShareRemoved } from "./fit.ts";
 import workerSrc from "./worker.js?raw";
 import samplesSrc from "./samples.js?raw";
-const $ = id => document.getElementById(id);
-const log = (s) => { $("log").textContent += s + "\n"; };
-const fmt = (v, d = 3) => (Math.abs(v) < 1e-12 ? 0 : v).toFixed(d);
-// ---------- three.js view
-const canvas = $("view");
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-const scene = new THREE.Scene(); scene.background = new THREE.Color(0xf7f5ea);
-const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 1e6); camera.up.set(0, 0, 1);
-const controls = new OrbitControls(camera, canvas); controls.enableDamping = true; controls.zoomToCursor = true; controls.screenSpacePanning = true;
-scene.add(new THREE.HemisphereLight(0xffffff, 0x666655, 2.2)); const dl = new THREE.DirectionalLight(0xffffff, 1.4); camera.add(dl); dl.position.set(1, 2, 3); scene.add(camera);
-const root = new THREE.Group(); scene.add(root);
-let edgesOn = true; const edgeGroup = new THREE.Group(); scene.add(edgeGroup);
-function resize() { const r = canvas.parentElement.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
-new ResizeObserver(resize).observe(canvas.parentElement);
-(function loop() { requestAnimationFrame(loop); controls.update(); renderer.render(scene, camera); })();
-let box = new THREE.Box3(new THREE.Vector3(-1, -1, -1), new THREE.Vector3(1, 1, 1));
-function view(dir) {
-  const c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() / 2 || 1;
-  const vf = THREE.MathUtils.degToRad(camera.fov / 2), hf = Math.atan(Math.tan(vf) * camera.aspect); const d = r / Math.sin(Math.min(vf, hf)) * 1.05;
-  const v = new THREE.Vector3(...dir).normalize();
-  camera.up.set(0, 0, 1); if (Math.abs(v.z) > 0.99) camera.up.set(0, 1, 0);
-  camera.position.copy(c).addScaledVector(v, d); camera.near = d / 1000; camera.far = d * 100; camera.updateProjectionMatrix();
-  controls.target.copy(c); controls.update();
-}
-$("fit").onclick = () => view(camera.position.clone().sub(controls.target).toArray());
-$("iso").onclick = () => view([1, -1, 0.8]); $("front").onclick = () => view([0, -1, 0]); $("top").onclick = () => view([0, 0, 1]); $("vright").onclick = () => view([1, 0, 0]);
-$("edges").onclick = () => { edgesOn = !edgesOn; edgeGroup.visible = edgesOn; };
+import formatsSrc from "./formats.js?raw";
+
+const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+const fmt = (v: number, d = 3) => (Math.abs(v) < 1e-12 ? 0 : v).toLocaleString("en-GB", { minimumFractionDigits: d, maximumFractionDigits: d });
+const vec = (v: number[], d = 3) => `(${v.map((x) => fmt(x, d)).join(", ")})`;
+const bytes = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e8 ? 0 : 1)} MB` : `${Math.max(1, Math.round(n / 1e3))} kB`);
+const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+const log = (s: string) => { $("log").textContent += s + "\n"; };
+const setStatus = (s: string) => { $("status").textContent = s; };
+const view = new View($<HTMLCanvasElement>("view"));
+
 // ---------- worker (started from a blob, so the page's security policy binds it)
 const OCCT_BASE = new URL(`${import.meta.env.BASE_URL}tools/cad-tools/vendor/occt/`, location.href).href;
-const workerCode = `const OCCT_BASE = ${JSON.stringify(OCCT_BASE)};\n${samplesSrc}\n${workerSrc}`;
-const worker = new Worker(URL.createObjectURL(new Blob([workerCode], { type: "text/javascript" })), { type: "module" });
-let req = 0; const waits = new Map();
-const call = (msg, transfer) => new Promise((res, rej) => { msg.req = ++req; waits.set(req, { res, rej }); worker.postMessage(msg, transfer || []); });
-worker.onmessage = (e) => { const m = e.data; const w = waits.get(m.req); if (!w) { if (m.type === "error") log("Error: " + m.message); return; } waits.delete(m.req); m.type === "error" ? w.rej(new Error(m.message)) : w.res(m); };
-worker.onerror = (e) => { log("Worker failed: " + (e.message || e)); setStatus("The engine could not start in this browser."); };
-const setStatus = s => $("status").textContent = s;
-setStatus("Downloading and starting the CAD engine (about 21 MB; your browser keeps it for next time)…");
-const tStart = performance.now();
-call({ type: "init" }).then(() => {
-  log(`Engine downloaded and started in ${fmt((performance.now() - tStart) / 1000, 2)} s`);
-  setStatus("Engine ready. Open a STEP file, drop one on the page, or try a sample."); $("open").disabled = false; document.querySelectorAll(".sample").forEach((b) => (b.disabled = false));
-}).catch((err) => { setStatus("The CAD engine could not start in this browser: " + err.message); log("Engine failed: " + err.message); });
-// ---------- open
-let current = null, mats = new Map();
-async function openBytes(name, bytes, sample) {
-  setStatus(`Reading ${name}…`); $("info").textContent = ""; clear();
+const workerCode = `const OCCT_BASE = ${JSON.stringify(OCCT_BASE)};\n${samplesSrc}\n${formatsSrc}\n${workerSrc}`;
+let worker: Worker, req = 0, ready: Promise<void>;
+const waits = new Map<number, { res: (m: any) => void; rej: (e: Error) => void }>();
+function startWorker() {
+  worker = new Worker(URL.createObjectURL(new Blob([workerCode], { type: "text/javascript" })), { type: "module" });
+  worker.onmessage = (e) => { const m = e.data, w = waits.get(m.req); if (!w) return; waits.delete(m.req); m.type === "error" ? w.rej(new Error(m.message)) : w.res(m); };
+  worker.onerror = (e) => { log("Worker failed: " + (e.message || e)); };
+  const t0 = performance.now();
+  ready = call({ type: "init" }).then(() => { log(`Engine downloaded and started in ${fmt((performance.now() - t0) / 1000, 2)} s`); });
+  return ready;
+}
+function call(msg: any, transfer: Transferable[] = []): Promise<any> {
+  return new Promise((res, rej) => { msg.req = ++req; waits.set(req, { res, rej }); worker.postMessage(msg, transfer); });
+}
+// Long jobs can be stopped: the worker is ended and a new one started, and the last file is read again.
+function stopWorker() { worker.terminate(); for (const w of waits.values()) w.rej(new Error("Stopped.")); waits.clear(); }
+
+// ---------- state
+type Source = { name: string; bytes?: Uint8Array; sample?: string; size: number };
+let source: Source | null = null, original: Source | null = null;
+let model: any = null, meshMode = false;
+let meshItems: { geometry: THREE.BufferGeometry; matrix: THREE.Matrix4 }[] = [];
+const hidden = new Set<number>(), colourOf: Record<number, number[]> = {};
+let selected = new Set<number>();
+const nodeInstances = new Map<number, number[]>();
+
+function busy(text: string | null, stoppable = false) {
+  document.querySelectorAll<HTMLButtonElement>("[data-needs-model], .sample, #openLabel input").forEach((b) => (b.disabled = !!text));
+  $("stop").hidden = !(text && stoppable);
+  if (text) setStatus(text);
+}
+function memNote(m: any) { return m.heapMB ? ` Engine memory: ${m.heapMB.toFixed(0)} MB (the most it has used).` : ""; }
+
+// ---------- opening
+async function openSource(src: Source, keepAsOriginal = true) {
+  busy(`Reading ${src.name}…`, true); clearMeasure(); $("exportResult").innerHTML = ""; $("wrapResult").textContent = "";
   const t0 = performance.now();
   try {
-    const m = sample ? await call({ type: "sample", which: sample }) : await call({ type: "open", bytes }, [bytes.buffer]);
-    const tWorker = performance.now() - t0; const t1 = performance.now();
-    build(m); const tBuild = performance.now() - t1;
-    current = m;
-    const s = box.getSize(new THREE.Vector3()), E = m.envelope;
-    log(`${name}: ${m.times.makeMs ? `built ${fmt(m.times.makeMs / 1000, 2)} s (${(m.stepBytes / 1e6).toFixed(1)} MB of STEP), ` : ""}STEP read ${fmt(m.times.importMs / 1000, 2)} s, meshed ${fmt(m.times.meshMs / 1000, 2)} s, envelope ${fmt(m.times.envMs / 1000, 2)} s, drawing set up ${fmt(tBuild / 1000, 2)} s; total ${fmt((tWorker + tBuild) / 1000, 2)} s. ${m.parts.length} distinct parts, ${m.instances.length} placed, ${m.tris.toLocaleString()} triangles. Engine memory now ${m.heapMB ? m.heapMB.toFixed(0) + " MB (it only grows, so this is the peak so far)" : "not readable"}.` + memNote());
-    $("info").innerHTML = `<b>Envelope</b> (exact, along the model axes, in mm):<br>${fmt(E.max[0] - E.min[0])} × ${fmt(E.max[1] - E.min[1])} × ${fmt(E.max[2] - E.min[2])}<br><small>From the drawn triangles: ${fmt(s.x)} × ${fmt(s.y)} × ${fmt(s.z)}</small>`;
-    tree(m.tree); setStatus(`${name} open. Click a face to measure it.`);
-    view([1, -1, 0.8]);
-  } catch (err) { setStatus("Could not read the file: " + err.message); log("Failed: " + err.message + memNote()); }
+    const ext = src.name.split(".").pop()!.toLowerCase();
+    if (!src.sample && MESH_EXT.includes(ext)) {
+      const r = await readMesh(src.name, src.bytes!.slice().buffer);
+      meshMode = true; model = null; meshItems = r.items;
+      view.showMeshes(r.items); afterOpen(r.tree, r.items.map((x, i) => ({ node: x.node, i })));
+      const s = view.box.getSize(new THREE.Vector3());
+      $("info").innerHTML = `<b>Envelope</b> (from the triangles, along the file's axes, in the file's units): ${fmt(s.x)} × ${fmt(s.y)} × ${fmt(s.z)}<br><span class="muted">Mesh file: no exact surfaces, so holes and arcs can't be measured; points measure to the drawn triangles.</span>`;
+      setMode("points");
+      log(`${src.name}: read in ${fmt((performance.now() - t0) / 1000, 2)} s, ${r.items.length} meshes.`);
+    } else {
+      await ready;
+      const m = src.sample ? await call({ type: "sample", which: src.sample }) : await call({ type: "open", bytes: src.bytes!.slice() });
+      meshMode = false; model = m; meshItems = [];
+      const t1 = performance.now(); view.show(m.parts, m.instances);
+      afterOpen(m.tree, m.instances.map((x: any, i: number) => ({ node: x.node, i })));
+      showEnvelope(m);
+      log(`${src.name}: ${m.times.makeMs ? `built ${fmt(m.times.makeMs / 1000, 2)} s (${bytes(m.stepBytes)} of STEP), ` : ""}read ${fmt(m.times.importMs / 1000, 2)} s, triangles ${fmt(m.times.meshMs / 1000, 2)} s, envelope ${fmt(m.times.envMs / 1000, 2)} s, drawing ${fmt((performance.now() - t1) / 1000, 2)} s; total ${fmt((performance.now() - t0) / 1000, 2)} s. ${m.parts.length} distinct parts, ${m.instances.length} placed, ${m.tris.toLocaleString("en-GB")} triangles.${memNote(m)}`);
+      if (mode === "points") setMode("face");
+    }
+    source = src; if (keepAsOriginal) { original = src; $("undoWrap").hidden = true; }
+    view.view([1, -1, 0.8]); busy(null);
+    setStatus(`${src.name} open. ${meshMode ? "Click two points to measure between them." : "Click a face to measure it."}`);
+    defaultTarget();
+  } catch (err: any) { busy(null); setStatus(`Could not read ${src.name}: ${err.message}`); log(`Failed: ${err.message}`); }
 }
-function memNote() { const pm = performance.memory; return pm ? ` (page memory in use: ${(pm.usedJSHeapSize / 1e6).toFixed(0)} MB JavaScript; the engine's own memory is not included)` : ""; }
-function clear() { for (const g of [root, edgeGroup]) while (g.children.length) { const o = g.children.pop(); o.geometry?.dispose(); } selectedMeshes.forEach(x => x.material.emissive?.setHex(0)); selected = []; }
-let geos = [];
-function build(m) {
-  geos = m.parts.map(p => { if (!p.positions) return null; const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p.positions, 3)); g.setAttribute("normal", new THREE.BufferAttribute(p.normals, 3)); g.setIndex(new THREE.BufferAttribute(p.indices, 1)); g.computeBoundingSphere(); g.userData = p; return g; });
-  const edgeGeos = new Map(); box = new THREE.Box3();
-  m.instances.forEach((ins, i) => { const g = geos[ins.part]; if (!g) return;
-    const c = ins.color || [0.62, 0.66, 0.72]; const key = c.join(","); if (!mats.has(key)) mats.set(key, new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace), metalness: 0.1, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }));
-    const mesh = new THREE.Mesh(g, mats.get(key).clone()); const M = ins.matrix;
-    mesh.matrixAutoUpdate = false; mesh.matrix.set(M[0], M[1], M[2], M[3], M[4], M[5], M[6], M[7], M[8], M[9], M[10], M[11], 0, 0, 0, 1);
-    mesh.userData = { instance: i, node: ins.node }; root.add(mesh); mesh.updateMatrixWorld(true);
-    box.union(new THREE.Box3().setFromObject(mesh));
-    if (!edgeGeos.has(ins.part)) edgeGeos.set(ins.part, new THREE.EdgesGeometry(g, 25));
-    const ln = new THREE.LineSegments(edgeGeos.get(ins.part), edgeMat); ln.matrixAutoUpdate = false; ln.matrix.copy(mesh.matrix); ln.userData.node = ins.node; edgeGroup.add(ln);
-  });
+function showEnvelope(m: any) {
+  const E = m.envelope, s = view.box.getSize(new THREE.Vector3());
+  $("info").innerHTML = `<b>Envelope</b> (exact, along the model's axes, mm): ${fmt(E.max[0] - E.min[0])} × ${fmt(E.max[1] - E.min[1])} × ${fmt(E.max[2] - E.min[2])}<br><span class="muted small">From the drawn triangles: ${fmt(s.x)} × ${fmt(s.y)} × ${fmt(s.z)}</span>`;
 }
-const edgeMat = new THREE.LineBasicMaterial({ color: 0x222233 });
-// ---------- tree
-function tree(nodes) {
-  const ul = $("tree"); ul.innerHTML = "";
-  const byNode = new Map(); root.children.forEach(o => { (byNode.get(o.userData.node) || byNode.set(o.userData.node, []).get(o.userData.node)).push(o); }); edgeGroup.children.forEach(o => byNode.get(o.userData.node)?.push(o));
-  const objs = n => n.children.length ? n.children.flatMap(objs) : (byNode.get(n.id) || []);
-  const add = (n, parent, depth) => { const li = document.createElement("li"); const cb = document.createElement("input"); cb.type = "checkbox"; cb.checked = true;
-    cb.onchange = () => { objs(n).forEach(o => o.visible = cb.checked); li.querySelectorAll("input").forEach(x => x.checked = cb.checked); };
-    li.append(cb, " " + n.name); parent.append(li);
-    if (n.children.length && depth < 6) { const sub = document.createElement("ul"); li.append(sub); n.children.slice(0, 300).forEach(c => add(c, sub, depth + 1)); if (n.children.length > 300) { const more = document.createElement("li"); more.textContent = `… and ${n.children.length - 300} more (test page shows the first 300)`; sub.append(more); } } };
-  nodes.forEach(n => add(n, ul, 0));
+function afterOpen(tree: any[], inst: { node: number; i: number }[]) {
+  hidden.clear(); selected = new Set(); for (const k of Object.keys(colourOf)) delete colourOf[+k];
+  nodeInstances.clear();
+  const byNode = new Map<number, number>(); for (const x of inst) byNode.set(x.node, x.i);
+  const collect = (n: any): number[] => { const list = n.children?.length ? n.children.flatMap(collect) : byNode.has(n.id) ? [byNode.get(n.id)!] : []; nodeInstances.set(n.id, list); return list; };
+  tree.forEach(collect);
+  drawTree(tree);
+  document.querySelectorAll<HTMLElement>("[data-cad-only]").forEach((e) => (e.hidden = meshMode));
+  document.querySelectorAll<HTMLElement>("[data-mesh-only]").forEach((e) => (e.hidden = !meshMode));
 }
-// ---------- picking and measuring
-const ray = new THREE.Raycaster(); let selected = [], selectedMeshes = [];
-let down = null, distMode = false; $("dist").onclick = () => { distMode = !distMode; $("dist").textContent = "Distance: " + (distMode ? "on" : "off"); }; canvas.addEventListener("pointerdown", e => down = [e.clientX, e.clientY]);
-canvas.addEventListener("pointerup", async e => {
-  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5 || !current) return;
-  const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1), camera);
-  const hit = ray.intersectObjects(root.children.filter(o => o.visible), false)[0];
-  if (!hit) return;
-  const p = hit.object.geometry.userData; const tri = hit.faceIndex; let face = -1;
-  if (p.groups) for (let i = 0; i < p.groupFace.length; i++) { const s = p.groups[i * 2], n = p.groups[i * 2 + 1]; if (tri >= s && tri < s + n) { face = p.groupFace[i]; break; } }
-  if (face < 0) { $("measure").textContent = "No exact face found for that spot."; return; }
-  const inst = hit.object.userData.instance;
-  if (!e.shiftKey && !distMode) { selectedMeshes.forEach(x => x.material.emissive.setHex(0)); selected = []; selectedMeshes = []; }
-  selected.push({ instance: inst, face }); selectedMeshes.push(hit.object); hit.object.material.emissive.setHex(0x223388);
+
+// ---------- part tree: show/hide, select, isolate, colour
+const LIMIT = 400;
+function drawTree(tree: any[]) {
+  const ul = $("tree"); ul.textContent = ""; let shown = 0;
+  const add = (n: any, parent: HTMLElement) => {
+    if (shown++ > LIMIT) return;
+    const li = document.createElement("li"), cb = document.createElement("input"), name = document.createElement("button");
+    cb.type = "checkbox"; cb.checked = true; cb.title = "Show or hide"; cb.dataset.node = String(n.id);
+    cb.onchange = () => { const ins = nodeInstances.get(n.id) ?? []; ins.forEach((i) => (cb.checked ? hidden.delete(i) : hidden.add(i))); view.setVisible(new Set(ins), cb.checked); li.querySelectorAll<HTMLInputElement>("input[type=checkbox]").forEach((x) => (x.checked = cb.checked)); };
+    name.type = "button"; name.className = "link"; name.textContent = n.name; name.onclick = () => select(new Set(nodeInstances.get(n.id) ?? []), n.name);
+    li.append(cb, " ", name);
+    if (n.part != null && !meshMode) {
+      const c = document.createElement("input"); c.type = "color"; c.title = "Colour of this part (every copy)";
+      const col = model.instances[nodeInstances.get(n.id)![0]]?.color ?? [0.62, 0.66, 0.72];
+      c.value = "#" + col.map((x: number) => Math.round(x * 255).toString(16).padStart(2, "0")).join("");
+      c.oninput = () => { const rgb = [1, 3, 5].map((i) => parseInt(c.value.slice(i, i + 2), 16) / 255); colourOf[n.part] = rgb; view.setColour(n.part, rgb); };
+      li.append(" ", c);
+    }
+    parent.append(li);
+    if (n.children?.length) { const sub = document.createElement("ul"); li.append(sub); n.children.forEach((c: any) => add(c, sub)); }
+  };
+  tree.forEach((n) => add(n, ul));
+  if (shown > LIMIT) { const li = document.createElement("li"); li.textContent = `The list shows the first ${LIMIT} entries; every part is still drawn.`; ul.append(li); }
+}
+function select(ins: Set<number>, label: string) {
+  selected = ins; view.highlight(ins);
+  $("selection").textContent = ins.size ? `Selected: ${label} (${ins.size} placed part${ins.size === 1 ? "" : "s"}).` : "";
+}
+$("isolate").onclick = () => { if (!selected.size) return; const all = new Set(view.meshes().map((m) => m.userData.instance));
+  for (const i of all) (selected.has(i) ? hidden.delete(i) : hidden.add(i)); view.setVisible(selected, true); view.setVisible(new Set([...all].filter((i) => !selected.has(i))), false); syncChecks(); };
+$("showAll").onclick = () => { hidden.clear(); view.setVisible(new Set(view.meshes().map((m) => m.userData.instance)), true); syncChecks(); };
+$("hideSel").onclick = () => { for (const i of selected) hidden.add(i); view.setVisible(selected, false); syncChecks(); };
+function syncChecks() { document.querySelectorAll<HTMLInputElement>("#tree input[type=checkbox]").forEach((cb) => { const ins = nodeInstances.get(+cb.dataset.node!) ?? []; cb.checked = ins.some((i) => !hidden.has(i)); }); }
+const shownInstances = () => view.meshes().map((m) => m.userData.instance).filter((i) => !hidden.has(i));
+
+// ---------- view controls
+$("fit").onclick = () => view.fit();
+for (const [id, d] of [["iso", [1, -1, 0.8]], ["front", [0, -1, 0]], ["back", [0, 1, 0]], ["top", [0, 0, 1]], ["bottom", [0, 0, -1]], ["vright", [1, 0, 0]], ["vleft", [-1, 0, 0]]] as const) $(id).onclick = () => view.view([...d]);
+$("edges").onclick = () => { view.edges.visible = !view.edges.visible; };
+const sec = () => view.section(($<HTMLInputElement>("secOn")).checked, +($<HTMLSelectElement>("secAxis")).value, +($<HTMLInputElement>("secAt")).value / 100, ($<HTMLInputElement>("secFlip")).checked);
+for (const id of ["secOn", "secAxis", "secAt", "secFlip"]) $(id).addEventListener("input", sec);
+
+// ---------- measuring
+type Mode = "face" | "faces" | "points";
+let mode: Mode = "face", picks: { instance: number; face: number; point: THREE.Vector3 }[] = [];
+function setMode(m: Mode) { mode = m; document.querySelectorAll<HTMLInputElement>("input[name=mode]").forEach((r) => (r.checked = r.value === m)); clearMeasure(); }
+document.querySelectorAll<HTMLInputElement>("input[name=mode]").forEach((r) => (r.onchange = () => setMode(r.value as Mode)));
+function clearMeasure() { picks = []; view.mark([]); $("measure").textContent = "Click the model."; }
+let down: number[] | null = null;
+view.canvas.addEventListener("pointerdown", (e) => (down = [e.clientX, e.clientY]));
+view.canvas.addEventListener("pointerup", async (e) => {
+  if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5 || (!model && !meshMode)) return;
+  const h = view.hit(e.clientX, e.clientY);
+  if (!h) return;
+  const inst = h.mesh.userData.instance;
+  select(new Set([inst]), partName(h.mesh));
+  const face = meshMode ? -1 : view.faceOf(h.mesh, h.triangle);
+  if (mode === "points") {
+    picks.push({ instance: inst, face, point: h.point }); if (picks.length > 2) picks = picks.slice(-1);
+    view.mark(picks.map((p) => p.point));
+    if (picks.length === 2) { const d = picks[0].point.distanceTo(picks[1].point), v = picks[1].point.clone().sub(picks[0].point);
+      $("measure").innerHTML = `<b>Between the two points:</b> ${fmt(d)}<br>Along X, Y, Z: ${vec(v.toArray())}<br><span class="muted small">Points lie on the drawn triangles, so this is approximate (within the drawing tolerance).</span>`; }
+    else $("measure").textContent = "Click a second point.";
+    return;
+  }
+  if (face < 0) { $("measure").textContent = "No exact face found there."; return; }
+  if (mode === "face" && !e.shiftKey) picks = [];
+  picks.push({ instance: inst, face, point: h.point }); if (picks.length > 2) picks = picks.slice(-1);
   try {
-    if (selected.length === 2) { const [a, b] = selected; const d = await call({ type: "distance", a: a.instance, fa: a.face, b: b.instance, fb: b.face }); $("measure").innerHTML = `<b>Minimum distance between the two faces:</b> ${fmt(d.value)} (exact)`; selected = []; return; }
-    const m = await call({ type: "pick", instance: inst, face }); $("measure").innerHTML = describe(m);
-  } catch (err) { $("measure").textContent = "Could not measure: " + err.message; }
+    if (picks.length === 2) {
+      const [a, b] = picks, r = await call({ type: "pair", a: { instance: a.instance, face: a.face }, b: { instance: b.instance, face: b.face } });
+      $("measure").innerHTML = `<b>Minimum distance between the two faces:</b> ${fmt(r.distance)} mm` + (r.angleDeg != null ? `<br><b>Angle</b> ${r.angleOf}: ${fmt(r.angleDeg, 2)}°` : "") + `<br><span class="muted small">Exact, from the CAD surfaces.</span>`;
+      picks = [];
+    } else {
+      const r = await call({ type: "pick", instance: inst, face });
+      $("measure").innerHTML = describe(r) + (mode === "faces" ? `<br><span class="muted small">Now click a second face.</span>` : "");
+    }
+  } catch (err: any) { $("measure").textContent = "Could not measure: " + err.message; }
 });
-function describe(m) {
-  const kind = { plane: "Flat face", cylinder: "Cylindrical face", cone: "Conical face", sphere: "Spherical face", torus: "Toroidal face", bspline: "Free-form (B-spline) face", bezier: "Bézier face" }[m.kind] || `Face (${m.kind})`;
-  let s = `<b>${kind}</b><br>Area: ${fmt(m.area)}`;
+function partName(m: Placed) { return meshMode ? `mesh ${m.userData.instance + 1}` : model.parts[m.userData.part]?.name || "part"; }
+function describe(m: any) {
+  const kind = ({ plane: "Flat face", cylinder: "Cylindrical face", cone: "Conical face", sphere: "Spherical face", torus: "Toroidal face", bspline: "Free-form (B-spline) face", bezier: "Bézier face" } as Record<string, string>)[m.kind] || `Face (${m.kind})`;
+  let s = `<b>${kind}</b><br>Area: ${fmt(m.area)} mm²`;
   if (m.kind === "cylinder") {
-    const what = m.full ? (m.concave ? "Hole" : "Boss or shaft") : (m.concave ? "Concave arc (e.g. inside corner)" : "Convex arc (e.g. rounded edge)");
-    s += `<br><b>${what}</b>: diameter ${fmt(2 * m.radius)}, radius ${fmt(m.radius)}` + (m.full ? `, length along axis ${fmt(m.length)}` : `, arc angle ${fmt(m.angleDeg, 2)}°, length ${fmt(m.length)}`) + `<br>Axis direction (${m.axis.map(v => fmt(v, 3)).join(", ")}) through (${m.centre.map(v => fmt(v)).join(", ")})`;
-  } else if (m.kind === "plane") s += `<br>Normal (${m.normal.map(v => fmt(v, 3)).join(", ")})`;
-  else if (m.radius) s += `<br>Radius ${fmt(m.radius)}`;
-  if (m.kind === "torus") s += `<br>Radii ${fmt(m.majorRadius)} and ${fmt(m.minorRadius)}`;
-  return s + "<br><small>Values from the exact CAD surface, not the drawing's triangles.</small>";
+    const what = m.full ? (m.concave ? "Hole" : "Shaft or boss") : m.concave ? "Concave arc (an inside corner)" : "Convex arc (a rounded edge)";
+    s += `<br><b>${what}</b>: diameter ${fmt(2 * m.radius)} mm (radius ${fmt(m.radius)})` + (m.full ? `, length along the axis ${fmt(m.length)} mm` : `, arc ${fmt(m.angleDeg, 2)}°, length ${fmt(m.length)} mm`) + `<br>Axis ${vec(m.axis)} through ${vec(m.centre)}`;
+  } else if (m.kind === "plane") s += `<br>Facing ${vec(m.normal)}`;
+  else if (m.kind === "sphere") s += `<br>Radius ${fmt(m.radius)} mm`;
+  else if (m.kind === "cone") s += `<br>Half-angle ${fmt(m.semiAngleDeg, 2)}°`;
+  else if (m.kind === "torus") s += `<br>Radii ${fmt(m.majorRadius)} and ${fmt(m.minorRadius)} mm`;
+  const p = m.part, dens = +($<HTMLInputElement>("density")).value;
+  s += `<br><br><b>Part: ${esc(p.name || "(no name)")}</b><br>` + (p.solid ? `Volume ${fmt(p.volume)} mm³` + (dens > 0 ? `, mass ${fmt((p.volume * dens) / 1e9, 4)} kg at ${fmt(dens, 0)} kg/m³` : "") + `<br>Centre of mass ${vec(p.com)}<br>` : "Surfaces only (not a closed solid), so no volume.<br>") + `Surface area ${fmt(p.area)} mm²`;
+  return s + `<br><span class="muted small">Exact values from the CAD surfaces, not the drawn triangles.</span>`;
 }
+
+// ---------- reducing and exporting
+const opt = () => ({
+  format: ($<HTMLSelectElement>("format")).value, schema: ($<HTMLSelectElement>("schema")).value, unit: ($<HTMLSelectElement>("unit")).value,
+  names: ($<HTMLSelectElement>("names")).value, colours: ($<HTMLInputElement>("colours")).checked, zip: ($<HTMLInputElement>("zip")).checked,
+  minSize: +($<HTMLInputElement>("minSize")).value || 0, holeMax: +($<HTMLInputElement>("holeMax")).value || 0,
+  tolerance: +($<HTMLSelectElement>("detail")).value, target: ($<HTMLInputElement>("useTarget")).checked ? +($<HTMLInputElement>("target")).value * 1e6 : 0,
+});
+function updateExportControls() { const f = ($<HTMLSelectElement>("format")).value; document.querySelectorAll<HTMLElement>("[data-step]").forEach((e) => (e.hidden = f !== "step")); document.querySelectorAll<HTMLElement>("[data-mesh]").forEach((e) => (e.hidden = f === "step")); }
+$("format").addEventListener("input", updateExportControls);
+function defaultTarget() { if (source) ($<HTMLInputElement>("target")).value = String(Number(((source.size || 1e6) / 2e6).toPrecision(2))); }
+const baseName = () => (source?.name || "model").replace(/\.[^.]+$/, "").replace(/^Sample: /, "sample-").replace(/\s+/g, "-");
+function zipIfAsked(b: Uint8Array, name: string, zip: boolean) { return zip ? zipSync({ [name]: b }, { level: 9 }) : b; }
+
+async function makeFile() {
+  if (!source) return;
+  const o = opt(), ext = o.format === "step" ? "step" : o.format, inner = `${baseName()}-export.${ext}`;
+  const outName = o.zip ? (o.format === "step" ? `${baseName()}-export.stpZ` : `${inner}.zip`) : inner;
+  busy("Making the file…", true); $("exportResult").textContent = "";
+  try {
+    let result: { bytes: Uint8Array; size: number; note: string };
+    if (meshMode) {
+      const group = new THREE.Group(); meshItems.forEach((x, i) => { if (hidden.has(i)) return; const m = new THREE.Mesh(x.geometry); m.matrixAutoUpdate = false; m.matrix.copy(x.matrix); group.add(m); });
+      group.updateMatrixWorld(true);
+      let b: Uint8Array;
+      if (o.format === "stl") { const dv = new STLExporter().parse(group, { binary: true }) as DataView; b = new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength); }
+      else if (o.format === "glb") b = new Uint8Array((await new GLTFExporter().parseAsync(group, { binary: true })) as ArrayBuffer);
+      else throw new Error("A mesh file can't be saved as STEP: it has no exact surfaces.");
+      b = zipIfAsked(b, inner, o.zip); result = { bytes: b, size: b.length, note: "" };
+    } else {
+      const shown = shownInstances(); if (!shown.length) throw new Error("Nothing is shown, so there is nothing to save.");
+      const run = async (t: number) => {
+        const r = await call({ type: "export", options: { ...o, keep: shown, colourOf, removeShare: o.format === "step" ? partShareRemoved(t) : 0, tolerance: o.format === "step" ? o.tolerance : t === 0 && !o.target ? o.tolerance : meshTolerance(t) } });
+        const b = zipIfAsked(r.bytes, inner, o.zip);
+        const notes = [`${r.kept} placed part${r.kept === 1 ? "" : "s"}`];
+        if (r.removedParts) notes.push(`${r.removedParts} small part${r.removedParts === 1 ? "" : "s"} removed`);
+        if (r.holes) notes.push(`${r.holes} hole${r.holes === 1 ? "" : "s"} filled`);
+        if (r.holeFailures) notes.push(`${r.holeFailures} part${r.holeFailures === 1 ? "" : "s"} where holes could not be filled`);
+        if (o.format !== "step" && (o.target || t > 0)) notes.push(`triangle tolerance ${fmt(meshTolerance(t) * 100, 1)}% of edge length`);
+        return { bytes: b, size: b.length, note: notes.join(", ") };
+      };
+      if (o.target > 0) {
+        const f = await fitToSize(o.target, run);
+        result = f.best ?? f.smallest;
+        if (!f.best) result.note += `. The size you chose (${bytes(o.target)}) could not be reached; this is the smallest made` + (o.format === "step" ? " (removing up to 90% of the smallest parts)" : "");
+      } else result = await run(0);
+    }
+    const url = URL.createObjectURL(new Blob([result.bytes as BlobPart]));
+    $("exportResult").innerHTML = `<b>${esc(outName)}</b>: ${bytes(result.size)}` + (source.size ? ` (opened file: ${bytes(source.size)})` : "") + (result.note ? `<br><span class="small">${esc(result.note)}.</span>` : "") + `<br><a class="button" download="${esc(outName)}" href="${url}">Download</a>`;
+    busy(null); setStatus("File made. Nothing has been uploaded: it is saved straight from this page.");
+  } catch (err: any) { busy(null); $("exportResult").textContent = "Could not make the file: " + err.message; setStatus("Could not make the file."); }
+}
+$("make").onclick = makeFile;
+
+// ---------- shrink-wrap
+async function shrinkWrap() {
+  if (!model) return;
+  const how = ($<HTMLSelectElement>("wrapMode")).value, before = model;
+  busy(how === "skin" ? "Finding the faces seen from outside…" : "Fusing the parts into one solid (this can take a while; you can stop it)…", true);
+  try {
+    let r;
+    const t0 = performance.now();
+    if (how === "skin") {
+      const q = +($<HTMLSelectElement>("wrapQuality")).value;
+      const v = view.visibleFaces(q, q > 100 ? 1024 : 768);
+      setStatus(`Building the outer skin from ${v.visible.length} of ${v.total} faces…`);
+      r = await call({ type: "wrap", mode: "skin", visible: v.visible, sewTol: ($<HTMLInputElement>("sew")).checked ? Math.max(1e-3, 1e-5 * envelopeDiag(before)) : 0 });
+      r.note = `Outer skin: kept ${v.visible.length} of ${v.total} faces (those seen from ${q + 6} directions)` + (r.wrap.sewn ? ", sewn together where they meet" : "") + ".";
+    } else {
+      r = await call({ type: "wrap", mode: "solid", keep: shownInstances() });
+      r.note = `Filled solid: ${r.wrap.solids} solid${r.wrap.solids === 1 ? "" : "s"}` + (r.wrap.skipped ? `; ${r.wrap.skipped} part(s) without solids left out` : "") + ".";
+    }
+    model = r; meshMode = false;
+    view.show(r.parts, r.instances); afterOpen(r.tree, r.instances.map((x: any, i: number) => ({ node: x.node, i }))); showEnvelope(r);
+    source = { name: `${original!.name.replace(/\.[^.]+$/, "")}-wrapped.step`, size: 0 };
+    $("wrapResult").textContent = `${r.note} Took ${fmt((performance.now() - t0) / 1000, 1)} s. The view now shows the result; save it under "Reduce and save".`;
+    $("undoWrap").hidden = false; busy(null); setStatus("Shrink-wrapped.");
+  } catch (err: any) { busy(null); $("wrapResult").textContent = "Shrink-wrap failed: " + err.message; setStatus("Shrink-wrap failed."); }
+}
+const envelopeDiag = (m: any) => Math.hypot(...[0, 1, 2].map((i) => m.envelope.max[i] - m.envelope.min[i]));
+$("wrap").onclick = shrinkWrap;
+$("undoWrap").onclick = () => { if (original) openSource(original); };
+$("stop").onclick = async () => { stopWorker(); setStatus("Stopped. Restarting the engine…"); await startWorker(); if (original) openSource(original); else busy(null); };
+
 // ---------- inputs
-$("open").onchange = async e => { $("facts").textContent = ""; const f = e.target.files[0]; if (f) openBytes(f.name, new Uint8Array(await f.arrayBuffer())); e.target.value = ""; };
-document.querySelectorAll(".sample").forEach((b) => (b.onclick = () => { $("facts").textContent = "True values: " + b.dataset.facts; openBytes(b.textContent.trim(), null, b.dataset.sample); }));
-const dz = document.body; dz.addEventListener("dragover", e => e.preventDefault()); dz.addEventListener("drop", async e => { e.preventDefault(); const f = e.dataTransfer.files[0]; if (f) openBytes(f.name, new Uint8Array(await f.arrayBuffer())); });
-log(`Browser: ${navigator.userAgent}`); log(`Device memory hint: ${navigator.deviceMemory ?? "not reported"} GB, CPU threads: ${navigator.hardwareConcurrency ?? "?"}`);
+async function fromFile(f: File) { const b = new Uint8Array(await f.arrayBuffer()); openSource({ name: f.name, bytes: b, size: b.length }); }
+$<HTMLInputElement>("open").onchange = (e) => { const f = (e.target as HTMLInputElement).files![0]; if (f) { $("facts").textContent = ""; fromFile(f); } (e.target as HTMLInputElement).value = ""; };
+document.querySelectorAll<HTMLButtonElement>(".sample").forEach((b) => (b.onclick = () => { $("facts").textContent = "True values: " + b.dataset.facts; openSource({ name: b.textContent!.trim(), sample: b.dataset.sample, size: 0 }); }));
+document.body.addEventListener("dragover", (e) => e.preventDefault());
+document.body.addEventListener("drop", (e) => { e.preventDefault(); const f = e.dataTransfer?.files[0]; if (f) { $("facts").textContent = ""; fromFile(f); } });
+updateExportControls();
+log(`Browser: ${navigator.userAgent}`); log(`Device memory hint: ${(navigator as any).deviceMemory ?? "not reported"} GB, CPU threads: ${navigator.hardwareConcurrency ?? "?"}`);
+busy("Downloading and starting the CAD engine (about 21 MB; your browser keeps it for next time)…");
+document.querySelectorAll<HTMLInputElement>("#openLabel input").forEach((b) => (b.disabled = false));
+startWorker().then(() => { busy(null); setStatus("Ready. Open a STEP or mesh file, drop one on the page, or try a sample."); })
+  .catch((err) => { busy(null); setStatus("The CAD engine could not start in this browser: " + err.message + " Mesh files (STL, OBJ, PLY, GLB, 3MF) can still be opened."); log("Engine failed: " + err.message); });
