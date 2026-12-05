@@ -365,26 +365,6 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "ucc-hola-bebe", body: "UY", flag: "no date shown; the PDF was made in October 2019" },
 ];
 
-// References this module cites that references.json doesn't hold yet (the 3–6 months band's own PR adds them):
-// the owner's copy of each is filed and its SHA-256 is in the project file parenting/owner-copies-3-6m.tsv.
-// The crying module uses the same ids for aap-emotional-social-4-7m, rcn-baby-behaviour-3-12m and rcn-bonding-3-12m.
-export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "nhs-first-sounds-0-6m", file: "nhs_first-sounds-0-6m.html" },
-  { id: "nhs-play-ideas", file: "nhs_baby-toddler-play-ideas.html" },
-  { id: "nhs-learn-to-talk", file: "nhs_help-your-baby-learn-to-talk.html" },
-  { id: "hse-support-development-0-12m", file: "hse_support-development-0-12-months.html" },
-  { id: "hse-communication-0-12m", file: "hse_communication-0-12-months.html" },
-  { id: "hse-screen-time", file: "hse_screen-time.html" },
-  { id: "hse-attachment-bonding", file: "hse_attachment-bonding.html" },
-  { id: "aap-emotional-social-4-7m", file: "aap_emotional-social-4-7m.html" },
-  { id: "aap-cognitive-4-7m", file: "aap_cognitive-4-7m.html" },
-  { id: "aap-language-4-7m", file: "aap_language-4-7m.html" },
-  { id: "aap-movement-4-7m", file: "aap_movement-4-7m.html" },
-  { id: "cps-attachment", file: "cps_attachment.html" },
-  { id: "rcn-bonding-3-12m", file: "rcn_bonding-babies-3-12-months.html" },
-  { id: "rcn-movement-play-babies", file: "rcn_movement-play-babies.html" },
-  { id: "rcn-talking-play-babies", file: "rcn_talking-play-babies.html" },
-  { id: "rcn-playing-with-babies", file: "rcn_playing-with-babies.html" },
-  { id: "rcn-baby-behaviour-3-12m", file: "rcn_baby-behaviour-3-12-months.html" },
-  { id: "spf-etapes", file: "spf_etapes-du-developpement.html" },
-];
+// References this module cites that references.json doesn't hold yet: none since the 3–6 months page was built
+// (5 Dec 2026); the owner's copies and their SHA-256 are in references.json.
+export const NEW_REFERENCES: { id: string; file: string }[] = [];

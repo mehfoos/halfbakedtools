@@ -1,5 +1,5 @@
 {
-  "_comment": "Parenting Advice Finder: sources for the 0-3 months page (crying; sleep and settling; play and development; feeding), in the order the page first cites them (IEEE numbering). Format as in the other tools: 'accessed' is the ISO date the original was last read and checked; 'ownerCopy' lists the owner's private copies by file name only, with the SHA-256 recorded when saved (sources/README.md). Not a health tool (owner, 28 Nov 2026), so sources freely available from their publishers have no public copy. Never commit the files themselves.",
+  "_comment": "Parenting Advice Finder: sources for the age pages (0-3 months: crying, sleep and settling, play and development, feeding; 3-6 months: crying, sleep and settling, play and development), in the order the pages first cite them (IEEE numbering). Format as in the other tools: 'accessed' is the ISO date the original was last read and checked; 'ownerCopy' lists the owner's private copies by file name only, with the SHA-256 recorded when saved (sources/README.md). Not a health tool (owner, 28 Nov 2026), so sources freely available from their publishers have no public copy. Never commit the files themselves.",
   "sources": [
     {
       "id": "nhs-soothing-crying-baby",
@@ -12,9 +12,20 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
       "accessed": "2026-11-27",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261109190510/https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/", "date": "2026-11-09"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_soothing-a-crying-baby.mht", "sha256": "6d8d1fd880d5ba93f36e1808f7dd212a136f76c761690aef9d6277629968e4b4"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261109190510/https://www.nhs.uk/baby/caring-for-a-newborn/soothing-a-crying-baby/",
+        "date": "2026-11-09"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_soothing-a-crying-baby.mht",
+          "sha256": "6d8d1fd880d5ba93f36e1808f7dd212a136f76c761690aef9d6277629968e4b4"
+        }
+      ]
     },
     {
       "id": "aap-colic-relief",
@@ -27,9 +38,20 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
       "accessed": "2026-11-27",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261109063339/https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Colic.aspx", "date": "2026-11-09"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aap_colic-relief-tips.mht", "sha256": "66dd5688ae81090fd5c39faba524c0ae93c8ae6e7c3194651aa97c9ce561249c"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261109063339/https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Colic.aspx",
+        "date": "2026-11-09"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_colic-relief-tips.mht",
+          "sha256": "66dd5688ae81090fd5c39faba524c0ae93c8ae6e7c3194651aa97c9ce561249c"
+        }
+      ]
     },
     {
       "id": "cps-colic-crying",
@@ -42,9 +64,20 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
       "accessed": "2026-11-27",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260707155654/https://caringforkids.cps.ca/handouts/pregnancy-and-babies/colic_and_crying", "date": "2026-07-07"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "cps_colic-and-crying.mht", "sha256": "2eca8bac62af06f6fc71b4829fb9ccaf8b3daad3894d848c0a42ad05545a7160"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260707155654/https://caringforkids.cps.ca/handouts/pregnancy-and-babies/colic_and_crying",
+        "date": "2026-07-07"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_colic-and-crying.mht",
+          "sha256": "2eca8bac62af06f6fc71b4829fb9ccaf8b3daad3894d848c0a42ad05545a7160"
+        }
+      ]
     },
     {
       "id": "rcn-crying-babies",
@@ -57,9 +90,20 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
       "accessed": "2026-11-28",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260708212626/https://raisingchildren.net.au/newborns/behaviour/crying-colic/crying-babies", "date": "2026-07-08"},
-      "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
-      "ownerCopy": [{"file": "rcn_crying-babies.html", "sha256": "5b25e63628b8b88d8700d1b55b615f5007cb5d6e93319e7ac229dc3d8ce3677a"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260708212626/https://raisingchildren.net.au/newborns/behaviour/crying-colic/crying-babies",
+        "date": "2026-07-08"
+      },
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_crying-babies.html",
+          "sha256": "5b25e63628b8b88d8700d1b55b615f5007cb5d6e93319e7ac229dc3d8ce3677a"
+        }
+      ]
     },
     {
       "id": "thuisarts-baby-huilt",
@@ -72,9 +116,20 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
       "accessed": "2026-11-27",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260915115410/https://www.thuisarts.nl/babys-en-huilen/mijn-baby-huilt-wat-kan-ik-doen", "date": "2026-09-15"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "thuisarts_mijn-baby-huilt.mht", "sha256": "2a85617634151b70695d91501ec60fb03ca58d67a72a8afaafd52f6ac1e93a73"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260915115410/https://www.thuisarts.nl/babys-en-huilen/mijn-baby-huilt-wat-kan-ik-doen",
+        "date": "2026-09-15"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "thuisarts_mijn-baby-huilt.mht",
+          "sha256": "2a85617634151b70695d91501ec60fb03ca58d67a72a8afaafd52f6ac1e93a73"
+        }
+      ]
     },
     {
       "id": "jgz-excessief-huilen-2025",
@@ -87,24 +142,47 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
       "accessed": "2026-11-28",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260117165402/https://www.jgzrichtlijnen.nl/wp-content/uploads/2025/11/20250915-Samenvatting-voor-ouders-JGZ-richtlijn-Excessief-huilen.pdf", "date": "2026-01-17"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "jgz_samenvatting-ouders-excessief-huilen-2025.pdf", "sha256": "ed3fe99b58dbc325e3813b6b478f048a1a2cbd2f05163322adcd5710434158b7"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260117165402/https://www.jgzrichtlijnen.nl/wp-content/uploads/2025/11/20250915-Samenvatting-voor-ouders-JGZ-richtlijn-Excessief-huilen.pdf",
+        "date": "2026-01-17"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "jgz_samenvatting-ouders-excessief-huilen-2025.pdf",
+          "sha256": "ed3fe99b58dbc325e3813b6b478f048a1a2cbd2f05163322adcd5710434158b7"
+        }
+      ]
     },
     {
       "id": "sst-sunde-boern-2019",
       "pre": "Sundhedsstyrelsen and Komiteen for Sundhedsoplysning,",
       "title": "Sunde børn: til forældre med børn i alderen 0-2 år",
       "style": "italic",
-      "post": "22nd ed. Copenhagen, Denmark: Sundhedsstyrelsen, Feb. 2019. ISBN 978-87-7014-090-4. Pages 53-55 and 72-79. In Danish. Play and development: pp. 10-13 and 53-55. Feeding: pp. 8-9, 12, 22, 35, 37, 46-50 and 53. A very sleepy newborn, bed sharing and pram naps: pp. 12, 19-20, 26 and 114.",
+      "post": "22nd ed. Copenhagen, Denmark: Sundhedsstyrelsen, Feb. 2019. ISBN 978-87-7014-090-4. Pages 53-55 and 72-79. In Danish. Play and development: pp. 10-13 and 53-55. Feeding: pp. 8-9, 12, 22, 35, 37, 46-50 and 53. A very sleepy newborn, bed sharing and pram naps: pp. 12, 19-20, 26 and 114. 3-6 months: sleep, pp. 56-57 and 66-68; play and development, p. 56.",
       "url": "https://www.sst.dk/-/media/Udgivelser/2019/SundeBoern_2019.ashx",
       "licence": "© Sundhedsstyrelsen og Komiteen for Sundhedsoplysning, 2019; the text may be quoted with clear attribution; images may not be reused",
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
       "accessed": "2026-11-28",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20240609175117/https://www.sst.dk/-/media/Udgivelser/2019/SundeBoern_2019.ashx?", "date": "2024-06-09"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "sst_sunde-boern-2019.pdf", "fetch": "https://www.sst.dk/media/bxvovjlc/sundeboern_2019.pdf", "sha256": "145d294c3220f3a7e7326a582307a2db4e218f81d36d34bd2f14728a2dbe22cb"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20240609175117/https://www.sst.dk/-/media/Udgivelser/2019/SundeBoern_2019.ashx?",
+        "date": "2024-06-09"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "sst_sunde-boern-2019.pdf",
+          "fetch": "https://www.sst.dk/media/bxvovjlc/sundeboern_2019.pdf",
+          "sha256": "145d294c3220f3a7e7326a582307a2db4e218f81d36d34bd2f14728a2dbe22cb"
+        }
+      ]
     },
     {
       "id": "aep-colicos-lactante",
@@ -117,9 +195,20 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table; AEP points to be re-checked against this page)",
       "accessed": "2026-11-28",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260216054139/https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante", "date": "2026-02-16"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aep_colicos-lactante.html", "sha256": "1f415f97ce4e65203345494e383d4bd4f42b3af0f4926a1f4356255c4b101a5a"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260216054139/https://www.aeped.es/enfamilia/salud-en-familia/colicos-lactante",
+        "date": "2026-02-16"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_colicos-lactante.html",
+          "sha256": "1f415f97ce4e65203345494e383d4bd4f42b3af0f4926a1f4356255c4b101a5a"
+        }
+      ]
     },
     {
       "id": "spf-calmer-pleurs",
@@ -132,8 +221,16 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
       "accessed": "2026-11-28",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "spf_calmer-les-pleurs-de-bebe.html", "sha256": "6a27ef0ca7ff394ab35c44f75d5cd6d783f72f447a12221b8446bddf13785a9e"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_calmer-les-pleurs-de-bebe.html",
+          "sha256": "6a27ef0ca7ff394ab35c44f75d5cd6d783f72f447a12221b8446bddf13785a9e"
+        }
+      ]
     },
     {
       "id": "se-1177-spadbarnskolik",
@@ -146,9 +243,20 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table; counted from its owner's copy on 29 Nov 2026)",
       "accessed": "2026-11-27",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261001024701/https://www.1177.se/barn--gravid/vanliga-besvar-och-sjukdomar-hos-barn/vanliga-sjukdomar-och-besvar-hos-barn-0-1-ar/spadbarnskolik/", "date": "2026-10-01"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "1177_spadbarnskolik.mht", "sha256": "3f8b6e04fc1b84f81f923289de61aad85d4b7ca8323b92ecbe67371b8308c7c0"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261001024701/https://www.1177.se/barn--gravid/vanliga-besvar-och-sjukdomar-hos-barn/vanliga-sjukdomar-och-besvar-hos-barn-0-1-ar/spadbarnskolik/",
+        "date": "2026-10-01"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_spadbarnskolik.mht",
+          "sha256": "3f8b6e04fc1b84f81f923289de61aad85d4b7ca8323b92ecbe67371b8308c7c0"
+        }
+      ]
     },
     {
       "id": "healthnz-power-to-protect",
@@ -161,24 +269,48 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (added 29 Nov 2026 after a first pass and an independent second check)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260204123616/https://healthed.govt.nz/products/power-to-protect-coping-with-a-crying-baby", "date": "2026-02-04"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "healthnz_power-to-protect-he2460-jan-2025.pdf", "fetch": "https://healthed.govt.nz/cdn/shop/files/5.0_HE2460_PTP_Brochure_JAN_2025_WEB.pdf", "sha256": "555bbc8f39ee6521bb0cc94dd8d2972a2bd616e63565bf9118de6f716e494347"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260204123616/https://healthed.govt.nz/products/power-to-protect-coping-with-a-crying-baby",
+        "date": "2026-02-04"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "healthnz_power-to-protect-he2460-jan-2025.pdf",
+          "fetch": "https://healthed.govt.nz/cdn/shop/files/5.0_HE2460_PTP_Brochure_JAN_2025_WEB.pdf",
+          "sha256": "555bbc8f39ee6521bb0cc94dd8d2972a2bd616e63565bf9118de6f716e494347"
+        }
+      ]
     },
     {
       "id": "br-caderneta-crianca-7ed",
       "pre": "Ministério da Saúde (Brazil),",
       "title": "Caderneta da Criança: Passaporte da Cidadania – Menina",
       "style": "italic",
-      "post": "7th ed. Brasília, 2024. Pp. 16, 20 and 38. In Portuguese. Play and development: pp. 16, 20, 37-41 and 60. Feeding: pp. 16, 24 and 26. Danger signs: p. 23.",
+      "post": "7th ed. Brasília, 2024. Pp. 16, 20 and 38. In Portuguese. Play and development: pp. 16, 20, 37-41 and 60. Feeding: pp. 16, 24 and 26. Danger signs: p. 23. 3-6 months, play and development: pp. 41-42 and 60-61.",
       "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/caderneta",
       "licence": "Not yet checked",
       "usedFor": "Advice for parents of crying babies aged 0-3 months (added 29 Nov 2026 after a first pass and an independent second check)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261105144320/https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/caderneta", "date": "2026-11-05"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "br_caderneta-crianca-menina-7ed.pdf", "fetch": "https://web.archive.org/web/20261004195232id_/https://bvsms.saude.gov.br/bvs/publicacoes/caderneta_crianca_menina_passaporte_cidadania_7ed.pdf", "sha256": "2cb44b673506b07a937b047437278cac5943b2404b51f38ee59014270095fbae"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261105144320/https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/caderneta",
+        "date": "2026-11-05"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "br_caderneta-crianca-menina-7ed.pdf",
+          "fetch": "https://web.archive.org/web/20261004195232id_/https://bvsms.saude.gov.br/bvs/publicacoes/caderneta_crianca_menina_passaporte_cidadania_7ed.pdf",
+          "sha256": "2cb44b673506b07a937b047437278cac5943b2404b51f38ee59014270095fbae"
+        }
+      ]
     },
     {
       "id": "hpa-child-health-handbook-2026",
@@ -191,24 +323,50 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (added 29 Nov 2026 after a first pass and an independent second check)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260922054022/https://www.hpa.gov.tw/Pages/EBook.aspx?nodeid=1139", "date": "2026-09-22"},
-      "noPublicCopy": {"why": "licence", "note": "All rights reserved by the publisher."},
-      "ownerCopy": [{"file": "hpa_child-health-handbook-2026-06_health-education-section.pdf", "sha256": "fd0efbcf7529489d03aa4af33e130e24f4c98c9db579d77d57dd5491e2464d3d"}, {"file": "hpa_child-health-handbook-2026-06.pdf", "sha256": "418ebad867f37219cd54c35756584426c344824f8dd6c250911007d1da22916c"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260922054022/https://www.hpa.gov.tw/Pages/EBook.aspx?nodeid=1139",
+        "date": "2026-09-22"
+      },
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved by the publisher."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpa_child-health-handbook-2026-06_health-education-section.pdf",
+          "sha256": "fd0efbcf7529489d03aa4af33e130e24f4c98c9db579d77d57dd5491e2464d3d"
+        },
+        {
+          "file": "hpa_child-health-handbook-2026-06.pdf",
+          "sha256": "418ebad867f37219cd54c35756584426c344824f8dd6c250911007d1da22916c"
+        }
+      ]
     },
     {
       "id": "ucc-hola-bebe",
       "pre": "Uruguay Crece Contigo (MIDES) and Ministerio de Salud Pública, with UNICEF,",
       "title": "¡Hola, bebé!",
       "style": "italic",
-      "post": "Booklet from the welcome kit given to every family with a newborn in Uruguay. No date shown (the PDF was made in October 2019). Pp. 26–29 and 56. In Spanish. Play and development: pp. 29, 30, 36 and 49. Feeding: pp. 37-39 and 42.",
+      "post": "Booklet from the welcome kit given to every family with a newborn in Uruguay. No date shown (the PDF was made in October 2019). Pp. 26–29 and 56. In Spanish. Play and development: pp. 29, 30, 36 and 49. Feeding: pp. 37-39 and 42. 3-6 months, play and development: pp. 50-51.",
       "url": "https://www.unicef.org/uruguay/media/1916/file/Hola,%20beb%C3%A9.pdf",
       "licence": "Not yet checked",
       "usedFor": "Advice for parents of crying babies aged 0-3 months (added 29 Nov 2026 after a first pass and an independent second check)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20240519101557/https://www.unicef.org/uruguay/media/1916/file/Hola,%20beb%C3%A9.pdf", "date": "2024-05-19"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "ucc_hola-bebe.pdf", "sha256": "327805f223b512ec368cbdc675ba9820c7fd633b896a30045b7522620a05ec1a"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20240519101557/https://www.unicef.org/uruguay/media/1916/file/Hola,%20beb%C3%A9.pdf",
+        "date": "2024-05-19"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "ucc_hola-bebe.pdf",
+          "sha256": "327805f223b512ec368cbdc675ba9820c7fd633b896a30045b7522620a05ec1a"
+        }
+      ]
     },
     {
       "id": "unicef-why-babies-cry",
@@ -221,9 +379,20 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
       "accessed": "2026-11-27",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20251218203005/https://www.unicef.org/parenting/child-care/why-babies-cry", "date": "2025-12-18"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "unicef_why-babies-cry.mht", "sha256": "eb24bf1e92168237f6cedfc01aa89baef9c8c7950510f83b5271eaf1f89c70bc"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20251218203005/https://www.unicef.org/parenting/child-care/why-babies-cry",
+        "date": "2025-12-18"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_why-babies-cry.mht",
+          "sha256": "eb24bf1e92168237f6cedfc01aa89baef9c8c7950510f83b5271eaf1f89c70bc"
+        }
+      ]
     },
     {
       "id": "hse-colic",
@@ -236,9 +405,20 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
       "accessed": "2026-11-27",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260610115802/https://www2.hse.ie/conditions/colic/", "date": "2026-06-10"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hse_colic.mht", "sha256": "c1e2b4f63ce50153925edd3e185b5ce1bcf23d44bbca929d2c708f8eee5e9921"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260610115802/https://www2.hse.ie/conditions/colic/",
+        "date": "2026-06-10"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_colic.mht",
+          "sha256": "c1e2b4f63ce50153925edd3e185b5ce1bcf23d44bbca929d2c708f8eee5e9921"
+        }
+      ]
     },
     {
       "id": "hpb-baby-colic",
@@ -251,9 +431,20 @@
       "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass)",
       "accessed": "2026-11-27",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260607143906/https://www.healthhub.sg/health-conditions/colic", "date": "2026-06-07"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hpb_baby-colic.html", "sha256": "55afc82c750f3c13d010c1b415b761fc30e1d28b96296f69ae98088b8ed25092"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260607143906/https://www.healthhub.sg/health-conditions/colic",
+        "date": "2026-06-07"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_baby-colic.html",
+          "sha256": "55afc82c750f3c13d010c1b415b761fc30e1d28b96296f69ae98088b8ed25092"
+        }
+      ]
     },
     {
       "id": "who-ecd-guideline-2020",
@@ -266,9 +457,20 @@
       "usedFor": "Responsive care in the first 3 years (planning table, first pass)",
       "accessed": "2026-11-27",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261109143520/https://www.who.int/publications/i/item/97892400020986", "date": "2026-11-09"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "who_improving-ecd-guideline-page.mht", "sha256": "49075a48c8a77f71e143e70e3d53c1edae80b6bd708c983291090d9323abffc7"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261109143520/https://www.who.int/publications/i/item/97892400020986",
+        "date": "2026-11-09"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "who_improving-ecd-guideline-page.mht",
+          "sha256": "49075a48c8a77f71e143e70e3d53c1edae80b6bd708c983291090d9323abffc7"
+        }
+      ]
     },
     {
       "id": "nhs-helping-baby-sleep",
@@ -281,9 +483,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261124085805/https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/", "date": "2026-11-24"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_helping-your-baby-to-sleep.html", "sha256": "3f4cd8d5929c042d5071d6a030aa3a924bbc6f16365ce2e2807341600250f73f"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261124085805/https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/",
+        "date": "2026-11-24"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_helping-your-baby-to-sleep.html",
+          "sha256": "3f4cd8d5929c042d5071d6a030aa3a924bbc6f16365ce2e2807341600250f73f"
+        }
+      ]
     },
     {
       "id": "hse-newborn-sleep",
@@ -296,9 +509,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260811082914/https://www2.hse.ie/babies-children/sleep/newborns/", "date": "2026-08-11"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hse_newborn-sleep-0-3-months.html", "sha256": "6593d9c64c2b4ca7af4bdd10abdd158b591db570a080f21fb3bfcd1d8c9bd41b"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260811082914/https://www2.hse.ie/babies-children/sleep/newborns/",
+        "date": "2026-08-11"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_newborn-sleep-0-3-months.html",
+          "sha256": "6593d9c64c2b4ca7af4bdd10abdd158b591db570a080f21fb3bfcd1d8c9bd41b"
+        }
+      ]
     },
     {
       "id": "aap-getting-baby-to-sleep",
@@ -311,9 +535,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261119110319/https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/getting-your-baby-to-sleep.aspx", "date": "2026-11-19"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aap_getting-your-baby-to-sleep.html", "sha256": "ebdfa26c1dcdeb358a53da067a98aadffb156921b27199bc29b7b564b2bc9202"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261119110319/https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/getting-your-baby-to-sleep.aspx",
+        "date": "2026-11-19"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_getting-your-baby-to-sleep.html",
+          "sha256": "ebdfa26c1dcdeb358a53da067a98aadffb156921b27199bc29b7b564b2bc9202"
+        }
+      ]
     },
     {
       "id": "cps-healthy-sleep",
@@ -326,9 +561,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261031101227/https://caringforkids.cps.ca/handouts/healthy-living/healthy_sleep_for_your_baby_and_child", "date": "2026-10-31"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "cps_healthy-sleep.html", "sha256": "b0c0e0f85a43fc9ae4a53d2a42353678c3bf2be26d0cd237c93a0d744705bae9"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261031101227/https://caringforkids.cps.ca/handouts/healthy-living/healthy_sleep_for_your_baby_and_child",
+        "date": "2026-10-31"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_healthy-sleep.html",
+          "sha256": "b0c0e0f85a43fc9ae4a53d2a42353678c3bf2be26d0cd237c93a0d744705bae9"
+        }
+      ]
     },
     {
       "id": "rcn-newborn-sleep",
@@ -341,9 +587,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260621102232/https://raisingchildren.net.au/newborns/sleep/understanding-sleep/newborn-sleep", "date": "2026-06-21"},
-      "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
-      "ownerCopy": [{"file": "rcn_newborn-sleep.html", "sha256": "f627fca044d7113e2dfb509d440d19d333f2e62710b500fcfba88dad47abb974"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260621102232/https://raisingchildren.net.au/newborns/sleep/understanding-sleep/newborn-sleep",
+        "date": "2026-06-21"
+      },
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_newborn-sleep.html",
+          "sha256": "f627fca044d7113e2dfb509d440d19d333f2e62710b500fcfba88dad47abb974"
+        }
+      ]
     },
     {
       "id": "nji-baby-slapen",
@@ -356,9 +613,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260715201106/https://www.nji.nl/kennis/ontwikkeling/baby-slapen", "date": "2026-07-15"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nji_baby-slapen.html", "sha256": "beccf3607b04477454c63f3e2383e44fd62f7400e6d4a8568b945ba7ec34848d"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260715201106/https://www.nji.nl/kennis/ontwikkeling/baby-slapen",
+        "date": "2026-07-15"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nji_baby-slapen.html",
+          "sha256": "beccf3607b04477454c63f3e2383e44fd62f7400e6d4a8568b945ba7ec34848d"
+        }
+      ]
     },
     {
       "id": "aep-sueno-bebes",
@@ -371,9 +639,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260323092621/https://www.aeped.es/enfamilia/salud-en-familia/sueno-en-bebes", "date": "2026-03-23"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aep_sueno-en-bebes.html", "sha256": "41cf585d51eeea61f42d54ad6a8f6ac431d3d215358e830a81ddc7b5caa6fa3f"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260323092621/https://www.aeped.es/enfamilia/salud-en-familia/sueno-en-bebes",
+        "date": "2026-03-23"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_sueno-en-bebes.html",
+          "sha256": "41cf585d51eeea61f42d54ad6a8f6ac431d3d215358e830a81ddc7b5caa6fa3f"
+        }
+      ]
     },
     {
       "id": "spf-sommeil-bebe",
@@ -386,9 +665,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260722041532/https://www.1000-premiers-jours.fr/fr/le-sommeil-de-bebe", "date": "2026-07-22"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "spf_le-sommeil-de-bebe.html", "sha256": "b36a4950110efc093dc53c114d0fe3cbcc5d49f5b03a3516c12b2a19556d7ef1"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260722041532/https://www.1000-premiers-jours.fr/fr/le-sommeil-de-bebe",
+        "date": "2026-07-22"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_le-sommeil-de-bebe.html",
+          "sha256": "b36a4950110efc093dc53c114d0fe3cbcc5d49f5b03a3516c12b2a19556d7ef1"
+        }
+      ]
     },
     {
       "id": "hpb-baby-sleep",
@@ -401,9 +691,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260807103935/https://www.healthhub.sg/programmes/parent-hub/baby-toddler/baby-sleep", "date": "2026-08-07"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hpb_parent-hub-baby-sleep.html", "sha256": "4d660e62c78a6ab3d7e5bc058a128e6ce64aa0f8ae329abe127e0bd172ee2ef8"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260807103935/https://www.healthhub.sg/programmes/parent-hub/baby-toddler/baby-sleep",
+        "date": "2026-08-07"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_parent-hub-baby-sleep.html",
+          "sha256": "4d660e62c78a6ab3d7e5bc058a128e6ce64aa0f8ae329abe127e0bd172ee2ef8"
+        }
+      ]
     },
     {
       "id": "se-1177-barns-somn",
@@ -416,9 +717,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261113220044/https://www.1177.se/barn--gravid/att-ta-hand-om-barn/barns-somn/barns-somn-i-olika-aldrar/", "date": "2026-11-13"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "1177_barns-somn-i-olika-aldrar.html", "sha256": "5ff73e56fc6784ba780b280afa2e5baa577e086a8ef76d849440144d05547d26"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261113220044/https://www.1177.se/barn--gravid/att-ta-hand-om-barn/barns-somn/barns-somn-i-olika-aldrar/",
+        "date": "2026-11-13"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_barns-somn-i-olika-aldrar.html",
+          "sha256": "5ff73e56fc6784ba780b280afa2e5baa577e086a8ef76d849440144d05547d26"
+        }
+      ]
     },
     {
       "id": "nzmoh-slmmsw-0-3m",
@@ -431,8 +743,17 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nzmoh_slmmsw-babies-0-3-months.pdf", "fetch": "https://www.health.govt.nz/system/files/2018-03/tamaiti_puhou_final.pdf", "sha256": "537686642f4ad7483e585f8e49e5b6cf04ec4f555d7b8321103af56d7cd1b861"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nzmoh_slmmsw-babies-0-3-months.pdf",
+          "fetch": "https://www.health.govt.nz/system/files/2018-03/tamaiti_puhou_final.pdf",
+          "sha256": "537686642f4ad7483e585f8e49e5b6cf04ec4f555d7b8321103af56d7cd1b861"
+        }
+      ]
     },
     {
       "id": "unicef-newborn-sleep",
@@ -445,9 +766,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20251123185756/https://www.unicef.org/parenting/child-care/what-you-need-know-about-newborn-sleep", "date": "2025-11-23"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "unicef_newborn-sleep.html", "sha256": "9441e32a1cd6e4a1fd6e4960f33f551868ae5f94a9adf2933a74916ed8d957eb"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20251123185756/https://www.unicef.org/parenting/child-care/what-you-need-know-about-newborn-sleep",
+        "date": "2025-11-23"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_newborn-sleep.html",
+          "sha256": "9441e32a1cd6e4a1fd6e4960f33f551868ae5f94a9adf2933a74916ed8d957eb"
+        }
+      ]
     },
     {
       "id": "who-pa-sleep-under5-2019",
@@ -460,9 +792,21 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261124164800/https://www.who.int/publications/i/item/9789241550536", "date": "2026-11-24"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "who_guidelines-pa-sb-sleep-under-5-2019.pdf", "fetch": "https://iris.who.int/server/api/core/bitstreams/60a1cbaa-2bef-4251-9557-e52ce22112b3/content", "sha256": "28b67cab2faa0b2718d4e15713983ab9c76b3a73167239a1846180b4d599aaa6"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261124164800/https://www.who.int/publications/i/item/9789241550536",
+        "date": "2026-11-24"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "who_guidelines-pa-sb-sleep-under-5-2019.pdf",
+          "fetch": "https://iris.who.int/server/api/core/bitstreams/60a1cbaa-2bef-4251-9557-e52ce22112b3/content",
+          "sha256": "28b67cab2faa0b2718d4e15713983ab9c76b3a73167239a1846180b4d599aaa6"
+        }
+      ]
     },
     {
       "id": "nzfh-schlaf",
@@ -475,9 +819,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20251019232611/https://www.elternsein.info/alltag-mit-kind/gesundheit/schlaf-darum-ist-er-so-wichtig/", "date": "2025-10-19"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nzfh_schlaf-darum-ist-er-so-wichtig.html", "sha256": "7d90b60eab45ba47fa01d2bf397f9a8153a10eb115270986eb192170ce64e99d"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20251019232611/https://www.elternsein.info/alltag-mit-kind/gesundheit/schlaf-darum-ist-er-so-wichtig/",
+        "date": "2025-10-19"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nzfh_schlaf-darum-ist-er-so-wichtig.html",
+          "sha256": "7d90b60eab45ba47fa01d2bf397f9a8153a10eb115270986eb192170ce64e99d"
+        }
+      ]
     },
     {
       "id": "nji-baby-taal",
@@ -490,8 +845,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (independent check finding R38, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nji_baby-taal.html", "sha256": "d7f3944a85b900a3a3e7fb37060d650cc4148c319f48309132ed41e846ae441b"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nji_baby-taal.html",
+          "sha256": "d7f3944a85b900a3a3e7fb37060d650cc4148c319f48309132ed41e846ae441b"
+        }
+      ]
     },
     {
       "id": "nzfh-kommunizieren",
@@ -504,22 +867,38 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nzfh_mit-babys-kommunizieren.html", "sha256": "e1dba29ccf20f82556563ddfdd07b99bdf854cfab8d2cfcba585116cb8539750"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nzfh_mit-babys-kommunizieren.html",
+          "sha256": "e1dba29ccf20f82556563ddfdd07b99bdf854cfab8d2cfcba585116cb8539750"
+        }
+      ]
     },
     {
       "id": "se-1177-utveckling-0-6m",
       "pre": "1177 (Inera, for Sweden's regions),",
       "title": "Barnets utveckling 0-6 månader",
       "style": "quoted",
-      "post": "1177.se (Sweden). Updated 2 Sep. 2024. Sections 0-2 months (2-4 months not used). In Swedish.",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. For 0-3 months: sections 0-2 months (2-4 months not used). For 3-6 months: sections 4-6 months and the general parts of the page. In Swedish.",
       "url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-0-6-manader/",
       "licence": "Not yet checked",
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "1177_barnets-utveckling-0-6-manader.html", "sha256": "7110e22ce3544db8704e68970261f9c8aad6314aebebaacf4022a98a11fa9934"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-0-6-manader.html",
+          "sha256": "7110e22ce3544db8704e68970261f9c8aad6314aebebaacf4022a98a11fa9934"
+        }
+      ]
     },
     {
       "id": "rcn-movement-play",
@@ -532,8 +911,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
-      "ownerCopy": [{"file": "rcn_movement-play-newborns.html", "sha256": "aa01f7f05033a24f8902e19e8a269425de57d5e7a1edaa054666f7c068a614d5"}]
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_movement-play-newborns.html",
+          "sha256": "aa01f7f05033a24f8902e19e8a269425de57d5e7a1edaa054666f7c068a614d5"
+        }
+      ]
     },
     {
       "id": "spf-langage",
@@ -546,8 +933,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "spf_developpement-du-langage.html", "sha256": "cd656702fa8f242a1176ddcf2130de46bb40a237222976f80633320387c97b4b"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_developpement-du-langage.html",
+          "sha256": "cd656702fa8f242a1176ddcf2130de46bb40a237222976f80633320387c97b4b"
+        }
+      ]
     },
     {
       "id": "nhs-bf-first-days",
@@ -560,8 +955,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_breastfeeding-first-few-days.html", "sha256": "afefe4f801f43b2d3ed4468d231d039ee443e91269a6d85087e797186a1e62a0"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_breastfeeding-first-few-days.html",
+          "sha256": "afefe4f801f43b2d3ed4468d231d039ee443e91269a6d85087e797186a1e62a0"
+        }
+      ]
     },
     {
       "id": "nhs-bottle-on-demand",
@@ -574,8 +977,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_bottle-feeding-on-demand.html", "sha256": "81e8dd7cb03043a9ca42636b929c419f775bb975923e4fcc7c7166fee4a15336"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_bottle-feeding-on-demand.html",
+          "sha256": "81e8dd7cb03043a9ca42636b929c419f775bb975923e4fcc7c7166fee4a15336"
+        }
+      ]
     },
     {
       "id": "hse-newborn-bf-routine",
@@ -588,8 +999,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hse_newborn-breastfeeding-routine.html", "sha256": "7330918e8f54aa07a8d113a1afb99a168aa8f5a15d1d3ca986f41042d14ff3be"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_newborn-breastfeeding-routine.html",
+          "sha256": "7330918e8f54aa07a8d113a1afb99a168aa8f5a15d1d3ca986f41042d14ff3be"
+        }
+      ]
     },
     {
       "id": "aap-how-often-how-much",
@@ -602,8 +1021,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aap_how-often-how-much.html", "sha256": "2b96e87b0906d1ae479db613821da9119cc119065d0c3c61986db4503e351849"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_how-often-how-much.html",
+          "sha256": "2b96e87b0906d1ae479db613821da9119cc119065d0c3c61986db4503e351849"
+        }
+      ]
     },
     {
       "id": "cps-breastfeeding",
@@ -616,8 +1043,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "cps_breastfeeding.html", "sha256": "1204c237b243200881101a7f142871887ac5e93e8669865ba33a3bc91a7f51c9"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_breastfeeding.html",
+          "sha256": "1204c237b243200881101a7f142871887ac5e93e8669865ba33a3bc91a7f51c9"
+        }
+      ]
     },
     {
       "id": "rcn-bf-how-often",
@@ -630,8 +1065,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "rcn_how-often-how-long.html", "sha256": "0060370fadc10628b94ce305a356805ffc72c0ace2fd83bdf4c62827be000f3b"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_how-often-how-long.html",
+          "sha256": "0060370fadc10628b94ce305a356805ffc72c0ace2fd83bdf4c62827be000f3b"
+        }
+      ]
     },
     {
       "id": "rcn-giving-bottle",
@@ -644,8 +1087,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "rcn_giving-the-bottle.html", "sha256": "3210aaa144528f7828ba722da503ab5897ba06602925a774e9776cbbe8976e15"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_giving-the-bottle.html",
+          "sha256": "3210aaa144528f7828ba722da503ab5897ba06602925a774e9776cbbe8976e15"
+        }
+      ]
     },
     {
       "id": "aep-lactancia-demanda",
@@ -658,8 +1109,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aep_lactancia-a-demanda.html", "sha256": "633d7455fdb69715e76db123bdb80c8ff310810d337f0ba108d93322adb3c702"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_lactancia-a-demanda.html",
+          "sha256": "633d7455fdb69715e76db123bdb80c8ff310810d337f0ba108d93322adb3c702"
+        }
+      ]
     },
     {
       "id": "spf-alimentation-0-4m",
@@ -672,8 +1131,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "spf_alimentation-0-4-mois.html", "sha256": "93aeadca68c7739904f7aa78b21d4dfdd4cc9690b5ebc383da11b13ea8ffbb37"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_alimentation-0-4-mois.html",
+          "sha256": "93aeadca68c7739904f7aa78b21d4dfdd4cc9690b5ebc383da11b13ea8ffbb37"
+        }
+      ]
     },
     {
       "id": "spf-debuter-allaitement",
@@ -686,8 +1153,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "spf_bien-debuter-allaitement.html", "sha256": "555232ef34c39a4e76fb05e0fd4b659f6adb6ddfbfbd9ab767a2b2c1cc8773da"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_bien-debuter-allaitement.html",
+          "sha256": "555232ef34c39a4e76fb05e0fd4b659f6adb6ddfbfbd9ab767a2b2c1cc8773da"
+        }
+      ]
     },
     {
       "id": "nzfh-flaschenfuetterung",
@@ -700,8 +1175,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nzfh_feinfuehlige-flaschenfuetterung.html", "sha256": "50a9b7814921848ebb008ae67a30331a9dc88f571701764ae4a5eb73c7b900d2"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nzfh_feinfuehlige-flaschenfuetterung.html",
+          "sha256": "50a9b7814921848ebb008ae67a30331a9dc88f571701764ae4a5eb73c7b900d2"
+        }
+      ]
     },
     {
       "id": "hpb-breastfeeding",
@@ -714,8 +1197,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hpb_breastfeeding-your-baby.html", "sha256": "64171bd3f7a82b66c9f3bcf9b18621bef62899884da3007de4cfbb8a56ea67a3"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_breastfeeding-your-baby.html",
+          "sha256": "64171bd3f7a82b66c9f3bcf9b18621bef62899884da3007de4cfbb8a56ea67a3"
+        }
+      ]
     },
     {
       "id": "se-1177-amning",
@@ -728,8 +1219,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "1177_amning.html", "sha256": "2a48139ca7a362c80badf4af8822347f699e530abfefff7817e3abd6eb8fb2fc"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_amning.html",
+          "sha256": "2a48139ca7a362c80badf4af8822347f699e530abfefff7817e3abd6eb8fb2fc"
+        }
+      ]
     },
     {
       "id": "se-1177-flaskmatning",
@@ -742,22 +1241,38 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "1177_brostmjolksersattning-och-tillskottsnaring.html", "sha256": "1170e27623ec4a7045090601b114c6811ef99f63bff10bb6a88e0b71060b3efb"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_brostmjolksersattning-och-tillskottsnaring.html",
+          "sha256": "1170e27623ec4a7045090601b114c6811ef99f63bff10bb6a88e0b71060b3efb"
+        }
+      ]
     },
     {
       "id": "healthnz-he7012",
       "pre": "Health New Zealand (Te Whatu Ora),",
       "title": "Well Child Tamariki Ora My Health Book",
       "style": "italic",
-      "post": "HE7012, version 5.0. Jun. 2025. Pp. 117, 120, 121 and 130 (the first 6 weeks; the 6 weeks to 6 months pages are not used). Feeding: pp. 121-123, 130 and 131.",
+      "post": "HE7012, version 5.0. Jun. 2025. 0-3 months: pp. 117, 120, 121 and 130 (the first 6 weeks); feeding: pp. 121-123, 130 and 131. 3-6 months (the 6 weeks to 6 months pages, and lines elsewhere that state their own age or that those pages point to): crying, pp. 133, 137 and 142; sleep, pp. 132, 133, 136 and 137; play and development, pp. 130, 133-135 and 194.",
       "url": "https://healthed.govt.nz/products/well-child-tamariki-ora-my-health-book",
       "licence": "Not yet checked",
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf", "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf",
+          "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"
+        }
+      ]
     },
     {
       "id": "unicef-how-often-feed",
@@ -770,8 +1285,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "unicef_how-often-newborn-feed.html", "sha256": "65d4750b667ab6ca2b028e5527debcbbee50488af55bf98e5eb91529b0e710bd"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_how-often-newborn-feed.html",
+          "sha256": "65d4750b667ab6ca2b028e5527debcbbee50488af55bf98e5eb91529b0e710bd"
+        }
+      ]
     },
     {
       "id": "hse-feeding-first-days",
@@ -784,8 +1307,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hse_feeding-first-few-days.html", "sha256": "a44dcda865fff2c9e4a7c63f7c2a322f04b94058cce64c8a6f1a2c85c4e4e1de"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_feeding-first-few-days.html",
+          "sha256": "a44dcda865fff2c9e4a7c63f7c2a322f04b94058cce64c8a6f1a2c85c4e4e1de"
+        }
+      ]
     },
     {
       "id": "rcn-baby-cues",
@@ -798,8 +1329,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "rcn_baby-cues.html", "sha256": "c4386aefa6f386c64559378a2f2087f4f2c185b1c5c8df13312514e6259fd8b2"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_baby-cues.html",
+          "sha256": "c4386aefa6f386c64559378a2f2087f4f2c185b1c5c8df13312514e6259fd8b2"
+        }
+      ]
     },
     {
       "id": "healthnz-starting-bf",
@@ -812,8 +1351,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "healthnz_starting-breastfeeding.html", "sha256": "f3494d2939bc52788ed27a03d7d6c795370dfb1aff807f37cf47d08373b8f122"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "healthnz_starting-breastfeeding.html",
+          "sha256": "f3494d2939bc52788ed27a03d7d6c795370dfb1aff807f37cf47d08373b8f122"
+        }
+      ]
     },
     {
       "id": "nhs-cluster-feeding",
@@ -826,8 +1373,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_cluster-feeding-bottle.html", "sha256": "101c27293d3efe2e0204fc5fb18e4d9362e024640785e2fc5be9cbe27011595c"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_cluster-feeding-bottle.html",
+          "sha256": "101c27293d3efe2e0204fc5fb18e4d9362e024640785e2fc5be9cbe27011595c"
+        }
+      ]
     },
     {
       "id": "hse-give-bottle",
@@ -840,8 +1395,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hse_how-to-give-baby-bottle.html", "sha256": "5330109f2755066b0ce9b2053ec81de47ac79d44badf862b876cd891c27f7cfe"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_how-to-give-baby-bottle.html",
+          "sha256": "5330109f2755066b0ce9b2053ec81de47ac79d44badf862b876cd891c27f7cfe"
+        }
+      ]
     },
     {
       "id": "nhs-bf-questions",
@@ -854,8 +1417,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_breastfeeding-questions-answered.html", "sha256": "4a6194c5e6ab51ef657f92bb0c5e13767883ec1d3869634f9a175916c8677a34"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_breastfeeding-questions-answered.html",
+          "sha256": "4a6194c5e6ab51ef657f92bb0c5e13767883ec1d3869634f9a175916c8677a34"
+        }
+      ]
     },
     {
       "id": "se-1177-hicka",
@@ -868,8 +1439,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "1177_hicka-rapningar-krakningar.html", "sha256": "e789df1ede81155e1aa7c99635836ddd676b82337032a41f9562e8a52bb98e57"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_hicka-rapningar-krakningar.html",
+          "sha256": "e789df1ede81155e1aa7c99635836ddd676b82337032a41f9562e8a52bb98e57"
+        }
+      ]
     },
     {
       "id": "hse-winding",
@@ -882,8 +1461,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hse_winding-burping.html", "sha256": "f85bcac5c554e9ebc27cd14e7722c428ba21b893af6ae9043756828cf4c38c15"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_winding-burping.html",
+          "sha256": "f85bcac5c554e9ebc27cd14e7722c428ba21b893af6ae9043756828cf4c38c15"
+        }
+      ]
     },
     {
       "id": "nhs-burping-bf",
@@ -896,8 +1483,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_burping-your-baby-breastfeeding.html", "sha256": "34c226ccd5567826258af434032dc479b5e6cd17ae03f87043fa329c4b3bf2b5"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_burping-your-baby-breastfeeding.html",
+          "sha256": "34c226ccd5567826258af434032dc479b5e6cd17ae03f87043fa329c4b3bf2b5"
+        }
+      ]
     },
     {
       "id": "nhs-burping-bottle",
@@ -910,8 +1505,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_how-to-burp-your-baby-bottle.html", "sha256": "4d44d6e0135b8d611fa8f2590ee499a8a618027e46e47c3bf31b5e7ba2e1280e"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_how-to-burp-your-baby-bottle.html",
+          "sha256": "4d44d6e0135b8d611fa8f2590ee499a8a618027e46e47c3bf31b5e7ba2e1280e"
+        }
+      ]
     },
     {
       "id": "aap-burping",
@@ -924,8 +1527,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aap_burping-hiccups-spit-up.html", "sha256": "ada87940f5d10ee61c256c318a1865b6b4cf94976ff26ff13ef2773d4736056a"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_burping-hiccups-spit-up.html",
+          "sha256": "ada87940f5d10ee61c256c318a1865b6b4cf94976ff26ff13ef2773d4736056a"
+        }
+      ]
     },
     {
       "id": "rcn-wind",
@@ -938,8 +1549,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "rcn_wind.html", "sha256": "55527029bac55306ed1442c6b9054c7068f0471f5bdd7a4083f5ec8291a00105"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_wind.html",
+          "sha256": "55527029bac55306ed1442c6b9054c7068f0471f5bdd7a4083f5ec8291a00105"
+        }
+      ]
     },
     {
       "id": "unicef-burp",
@@ -952,8 +1571,16 @@
       "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "unicef_how-to-burp-baby.html", "sha256": "4756903f8798c473bebb5f1a49029569da6b0ff7da136644cf6f6e5e710704f1"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_how-to-burp-baby.html",
+          "sha256": "4756903f8798c473bebb5f1a49029569da6b0ff7da136644cf6f6e5e710704f1"
+        }
+      ]
     },
     {
       "id": "nhs-sids",
@@ -966,9 +1593,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20251210052125/https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/", "date": "2025-12-10"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_sids.html", "sha256": "4b8483d43e0ec4c532d212c2ad072b1ee020f2a8ab60919bd94aa6f524124819"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20251210052125/https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/",
+        "date": "2025-12-10"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_sids.html",
+          "sha256": "4b8483d43e0ec4c532d212c2ad072b1ee020f2a8ab60919bd94aa6f524124819"
+        }
+      ]
     },
     {
       "id": "hse-cot-death",
@@ -981,9 +1619,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261127203818/https://www2.hse.ie/conditions/cot-death/", "date": "2026-11-27"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hse_cot-death.html", "sha256": "83249af807d9f1cedef91ddd6101c988f9a50b57fbc44b2428a26914fb3da7bc"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261127203818/https://www2.hse.ie/conditions/cot-death/",
+        "date": "2026-11-27"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_cot-death.html",
+          "sha256": "83249af807d9f1cedef91ddd6101c988f9a50b57fbc44b2428a26914fb3da7bc"
+        }
+      ]
     },
     {
       "id": "aap-safe-sleep",
@@ -996,9 +1645,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261126223808/https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx", "date": "2026-11-26"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aap_safe-sleep-policy-explained.html", "sha256": "73cc855424cdf24e4bd2b7dc9602acd94b23ba888c5665b7716e194c479d2486"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261126223808/https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx",
+        "date": "2026-11-26"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_safe-sleep-policy-explained.html",
+          "sha256": "73cc855424cdf24e4bd2b7dc9602acd94b23ba888c5665b7716e194c479d2486"
+        }
+      ]
     },
     {
       "id": "cps-safe-sleep",
@@ -1011,9 +1671,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261030041105/https://caringforkids.cps.ca/handouts/pregnancy-and-babies/safe_sleep_for_babies", "date": "2026-10-30"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "cps_safe-sleep-for-babies.html", "sha256": "10630c35162d5ed2985b11f7f6e5f8e3c33b867e322afa3c9b96ffd5ba25cf54"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261030041105/https://caringforkids.cps.ca/handouts/pregnancy-and-babies/safe_sleep_for_babies",
+        "date": "2026-10-30"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_safe-sleep-for-babies.html",
+          "sha256": "10630c35162d5ed2985b11f7f6e5f8e3c33b867e322afa3c9b96ffd5ba25cf54"
+        }
+      ]
     },
     {
       "id": "rcn-safe-sleep",
@@ -1026,9 +1697,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261005045846/https://raisingchildren.net.au/newborns/sleep/sleep-safety/safe-sleep-environments-for-babies", "date": "2026-10-05"},
-      "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
-      "ownerCopy": [{"file": "rcn_safe-sleep.html", "sha256": "c64c3c8c7991295542d3e96aab2de25765ffbd3962091db52abd7ef4eff822e6"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261005045846/https://raisingchildren.net.au/newborns/sleep/sleep-safety/safe-sleep-environments-for-babies",
+        "date": "2026-10-05"
+      },
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_safe-sleep.html",
+          "sha256": "c64c3c8c7991295542d3e96aab2de25765ffbd3962091db52abd7ef4eff822e6"
+        }
+      ]
     },
     {
       "id": "se-1177-plotslig-spadbarnsdod",
@@ -1041,9 +1723,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261110101644/https://www.1177.se/barn--gravid/att-skota-ett-nyfott-barn/plotslig-spadbarnsdod--forebyggande-rad/", "date": "2026-11-10"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "1177_plotslig-spadbarnsdod.html", "sha256": "a373004c5a5ea90de737882c101ecd52a4337333bde494e20b02429f15b1184c"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261110101644/https://www.1177.se/barn--gravid/att-skota-ett-nyfott-barn/plotslig-spadbarnsdod--forebyggande-rad/",
+        "date": "2026-11-10"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_plotslig-spadbarnsdod.html",
+          "sha256": "a373004c5a5ea90de737882c101ecd52a4337333bde494e20b02429f15b1184c"
+        }
+      ]
     },
     {
       "id": "rcn-responsive-settling",
@@ -1056,9 +1749,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261122012154/https://raisingchildren.net.au/newborns/sleep/settling-routines/patting-settling", "date": "2026-11-22"},
-      "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
-      "ownerCopy": [{"file": "rcn_responsive-settling-0-6m.html", "sha256": "7e29a6f835b227fd5eb1c25754e5c70d76a4f22217056c81e93672f0db5f032c"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261122012154/https://raisingchildren.net.au/newborns/sleep/settling-routines/patting-settling",
+        "date": "2026-11-22"
+      },
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_responsive-settling-0-6m.html",
+          "sha256": "7e29a6f835b227fd5eb1c25754e5c70d76a4f22217056c81e93672f0db5f032c"
+        }
+      ]
     },
     {
       "id": "sst-forebyg-vuggedoed-2023",
@@ -1071,8 +1775,17 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "sst_forebyg-vuggedoed-foraeldre-2023.pdf", "fetch": "https://www.sst.dk/media/eivbu1ca/0222-forebyg-vuggedoed_til-foraeldre.pdf", "sha256": "ece1bf1e8f9a519e7ee80e538b74310f666b8c33d67d722bcc9713d3fa1d2765"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "sst_forebyg-vuggedoed-foraeldre-2023.pdf",
+          "fetch": "https://www.sst.dk/media/eivbu1ca/0222-forebyg-vuggedoed_til-foraeldre.pdf",
+          "sha256": "ece1bf1e8f9a519e7ee80e538b74310f666b8c33d67d722bcc9713d3fa1d2765"
+        }
+      ]
     },
     {
       "id": "aep-smsl",
@@ -1085,9 +1798,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260213173436/https://www.aeped.es/enfamilia/salud-en-familia/sindrome-muerte-subita-lactante", "date": "2026-02-13"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aep_sindrome-muerte-subita-lactante.html", "sha256": "e053493a853fdc7a4b88e57f65c8def0b79f7a23a1f93fb3533505e784da08da"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260213173436/https://www.aeped.es/enfamilia/salud-en-familia/sindrome-muerte-subita-lactante",
+        "date": "2026-02-13"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_sindrome-muerte-subita-lactante.html",
+          "sha256": "e053493a853fdc7a4b88e57f65c8def0b79f7a23a1f93fb3533505e784da08da"
+        }
+      ]
     },
     {
       "id": "healthnz-he1099",
@@ -1100,8 +1824,17 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "healthnz_he1099-preventing-sudi-2026-03.pdf", "fetch": "https://healthed.govt.nz/cdn/shop/files/HE1099_SUDI_Trifold_Brochure_WEB_8259a006-9756-4b39-9672-18b7cff2b939.pdf", "sha256": "b1c7ba49f13a7d3008d382a46e93b102d6f7b034affed49f7de3ce037cad083a"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "healthnz_he1099-preventing-sudi-2026-03.pdf",
+          "fetch": "https://healthed.govt.nz/cdn/shop/files/HE1099_SUDI_Trifold_Brochure_WEB_8259a006-9756-4b39-9672-18b7cff2b939.pdf",
+          "sha256": "b1c7ba49f13a7d3008d382a46e93b102d6f7b034affed49f7de3ce037cad083a"
+        }
+      ]
     },
     {
       "id": "cfa-safe-sleep",
@@ -1114,9 +1847,20 @@
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260927073332/https://www.cfa.go.jp/policies/boshihoken/kenkou/sids/", "date": "2026-09-27"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "cfa_akachan-anzen-nemureru.html", "sha256": "05b060bd83a3a01ff4fea3cdeb75473a883c34b5da6483276d25ba3a7cf7223a"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20260927073332/https://www.cfa.go.jp/policies/boshihoken/kenkou/sids/",
+        "date": "2026-09-27"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cfa_akachan-anzen-nemureru.html",
+          "sha256": "05b060bd83a3a01ff4fea3cdeb75473a883c34b5da6483276d25ba3a7cf7223a"
+        }
+      ]
     },
     {
       "id": "hse-tummy-time",
@@ -1129,8 +1873,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hse_tummy-time.html", "sha256": "dc979cf502c92d79d2a59868a0733f38455a4bd8c468abb306b9da7202f38fda"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_tummy-time.html",
+          "sha256": "dc979cf502c92d79d2a59868a0733f38455a4bd8c468abb306b9da7202f38fda"
+        }
+      ]
     },
     {
       "id": "aap-tummy-to-play",
@@ -1143,8 +1895,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aap_back-to-sleep-tummy-to-play.html", "sha256": "dbc81b1d90618359456a259736f164594d681845640e6bdfbb9b9fb001ab8c2b"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_back-to-sleep-tummy-to-play.html",
+          "sha256": "dbc81b1d90618359456a259736f164594d681845640e6bdfbb9b9fb001ab8c2b"
+        }
+      ]
     },
     {
       "id": "rcn-play-newborns",
@@ -1157,8 +1917,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
-      "ownerCopy": [{"file": "rcn_play-ideas-newborns.html", "sha256": "4b0f9773ef9797925287327a968a217b4ced3038a562d7bd13ffd857e32ecdfd"}]
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_play-ideas-newborns.html",
+          "sha256": "4b0f9773ef9797925287327a968a217b4ced3038a562d7bd13ffd857e32ecdfd"
+        }
+      ]
     },
     {
       "id": "hpb-help-develop",
@@ -1171,8 +1939,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hpb_help-your-baby-develop.html", "sha256": "791946b6e05d0b5b78746e35378ca98a780d6df0f715fc34aca133d5550a28e7"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_help-your-baby-develop.html",
+          "sha256": "791946b6e05d0b5b78746e35378ca98a780d6df0f715fc34aca133d5550a28e7"
+        }
+      ]
     },
     {
       "id": "cps-read-speak-sing",
@@ -1185,8 +1961,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "cps_read-speak-sing-to-your-baby.html", "sha256": "709dc117c565b21b5cf478da61bfa909b86cc00fb05ce2fd6cd946e4008090b0"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_read-speak-sing-to-your-baby.html",
+          "sha256": "709dc117c565b21b5cf478da61bfa909b86cc00fb05ce2fd6cd946e4008090b0"
+        }
+      ]
     },
     {
       "id": "nji-baby-hechting",
@@ -1199,8 +1983,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (independent check finding R38, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nji_baby-hechting.html", "sha256": "c4baa69cfdd4441edff327140c9c12117574257a8b740f9d4fa8b17a59f0ef9c"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nji_baby-hechting.html",
+          "sha256": "c4baa69cfdd4441edff327140c9c12117574257a8b740f9d4fa8b17a59f0ef9c"
+        }
+      ]
     },
     {
       "id": "spf-lien-attachement",
@@ -1213,8 +2005,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "spf_lien-dattachement.html", "sha256": "3421f1370e3b9c65fe0056e15e4f0aacf0d038b77f7ed0cdca356f8501179e15"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_lien-dattachement.html",
+          "sha256": "3421f1370e3b9c65fe0056e15e4f0aacf0d038b77f7ed0cdca356f8501179e15"
+        }
+      ]
     },
     {
       "id": "nzfh-bindung",
@@ -1227,8 +2027,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nzfh_eltern-kind-bindung.html", "sha256": "342028749774538e043a0fa1310122de3f753f64c3c64642e3e76a1f4a691034"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nzfh_eltern-kind-bindung.html",
+          "sha256": "342028749774538e043a0fa1310122de3f753f64c3c64642e3e76a1f4a691034"
+        }
+      ]
     },
     {
       "id": "unicef-attachment",
@@ -1241,8 +2049,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "unicef_parent-child-attachment.html", "sha256": "d3808120da844b638c2499d96faa84423e145ab1a8649ee3332e1fc9ae855143"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_parent-child-attachment.html",
+          "sha256": "d3808120da844b638c2499d96faa84423e145ab1a8649ee3332e1fc9ae855143"
+        }
+      ]
     },
     {
       "id": "unicef-science-of-play",
@@ -1255,8 +2071,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "unicef_science-of-play.html", "sha256": "66fa402d391b7d53d8b21c7d71c7164010fea0693a86afc7e44ec9ed4a1b9554"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_science-of-play.html",
+          "sha256": "66fa402d391b7d53d8b21c7d71c7164010fea0693a86afc7e44ec9ed4a1b9554"
+        }
+      ]
     },
     {
       "id": "hse-play-0-6m",
@@ -1269,8 +2093,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hse_play-0-6-months.html", "sha256": "a764e3ae6fcfec5a6957953a7c073987b2e43eb730fd9d9f4f77bc3692fc18a5"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_play-0-6-months.html",
+          "sha256": "a764e3ae6fcfec5a6957953a7c073987b2e43eb730fd9d9f4f77bc3692fc18a5"
+        }
+      ]
     },
     {
       "id": "aap-how-active",
@@ -1283,8 +2115,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aap_how-active-is-your-baby.html", "sha256": "1c76545a75f4603faa282ee717cfc3df12edc8f4190d9e3dd4cfff81fb1f4c07"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_how-active-is-your-baby.html",
+          "sha256": "1c76545a75f4603faa282ee717cfc3df12edc8f4190d9e3dd4cfff81fb1f4c07"
+        }
+      ]
     },
     {
       "id": "nji-baby-spel",
@@ -1297,8 +2137,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nji_baby-spel.html", "sha256": "2bf46ae0931d435b967707a5c9b81b49abd8958bbe4b492f114aa50d2b07c8c5"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nji_baby-spel.html",
+          "sha256": "2bf46ae0931d435b967707a5c9b81b49abd8958bbe4b492f114aa50d2b07c8c5"
+        }
+      ]
     },
     {
       "id": "spf-moments-connexion",
@@ -1311,22 +2159,38 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "spf_moments-de-connexion.html", "sha256": "6e992cc0f925a5b9fb460d5f880189b7796025e1413bfedd1fcb3cfefca73c29"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_moments-de-connexion.html",
+          "sha256": "6e992cc0f925a5b9fb460d5f880189b7796025e1413bfedd1fcb3cfefca73c29"
+        }
+      ]
     },
     {
       "id": "unicef-baby-tips",
       "pre": "UNICEF,",
       "title": "Parenting tips for the first two years of life",
       "style": "quoted",
-      "post": "UNICEF Parenting. No date shown. Newborn section only (the 1-6 months tips are not used).",
+      "post": "UNICEF Parenting. No date shown. For 0-3 months: newborn section only. For 3-6 months: the tips for 1 to 6 months.",
       "url": "https://www.unicef.org/parenting/child-development/baby-tips",
       "licence": "Not yet checked",
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "unicef_parenting-tips-first-two-years.html", "sha256": "394240d06ec4d16c8280e833ee9bb4c4c1414be3ddeb87c612e09700a253843b"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_parenting-tips-first-two-years.html",
+          "sha256": "394240d06ec4d16c8280e833ee9bb4c4c1414be3ddeb87c612e09700a253843b"
+        }
+      ]
     },
     {
       "id": "spf-activites",
@@ -1339,8 +2203,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "spf_les-activites-avec-bebe.html", "sha256": "ef3e07fccf768b3b65ecf96d65eb9d394ede313364afa05db0424439c3a00c43"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_les-activites-avec-bebe.html",
+          "sha256": "ef3e07fccf768b3b65ecf96d65eb9d394ede313364afa05db0424439c3a00c43"
+        }
+      ]
     },
     {
       "id": "nzfh-spiele",
@@ -1353,8 +2225,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nzfh_spiele-fuer-babys-und-kleinkinder.html", "sha256": "c5708ff3983500aa9b02d72b7821a75563dcae0562f751bfb8a10557158eaef8"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nzfh_spiele-fuer-babys-und-kleinkinder.html",
+          "sha256": "c5708ff3983500aa9b02d72b7821a75563dcae0562f751bfb8a10557158eaef8"
+        }
+      ]
     },
     {
       "id": "nzfh-medien",
@@ -1367,8 +2247,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nzfh_handy-tablet-fernseher.html", "sha256": "7105a9a0970ccbbee832165af9f010989063f075a17ad2803066be661d97eecb"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nzfh_handy-tablet-fernseher.html",
+          "sha256": "7105a9a0970ccbbee832165af9f010989063f075a17ad2803066be661d97eecb"
+        }
+      ]
     },
     {
       "id": "nhs-baby-moves",
@@ -1381,8 +2269,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_baby-moves.html", "sha256": "16d9638d028a8717666dcdcf84dbcf915bd8cafb166198a00ed133fb0670396e"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_baby-moves.html",
+          "sha256": "16d9638d028a8717666dcdcf84dbcf915bd8cafb166198a00ed133fb0670396e"
+        }
+      ]
     },
     {
       "id": "cps-playtime",
@@ -1395,8 +2291,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "cps_playtime-with-your-baby.html", "sha256": "ac75c76368e63f3b476245a6d6ccc286e16c479447b175774ccdac96c952122b"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_playtime-with-your-baby.html",
+          "sha256": "ac75c76368e63f3b476245a6d6ccc286e16c479447b175774ccdac96c952122b"
+        }
+      ]
     },
     {
       "id": "spf-activite-physique",
@@ -1409,8 +2313,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "spf_activite-physique-tout-petit.html", "sha256": "3c03d7546e40671934cdc0d4236a7b46e3b073d1a166b4abc2f961f5c3e1645f"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_activite-physique-tout-petit.html",
+          "sha256": "3c03d7546e40671934cdc0d4236a7b46e3b073d1a166b4abc2f961f5c3e1645f"
+        }
+      ]
     },
     {
       "id": "spf-exploration",
@@ -1423,8 +2335,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "spf_exploration-de-bebe.html", "sha256": "c5f319e15a8e49852505472973a52fb09020a84c061b1cdd0b852106889d1356"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_exploration-de-bebe.html",
+          "sha256": "c5f319e15a8e49852505472973a52fb09020a84c061b1cdd0b852106889d1356"
+        }
+      ]
     },
     {
       "id": "aep-ejercicios",
@@ -1437,8 +2357,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aep_ejercicios-menores-1-ano.html", "sha256": "416d27192206e6924fdc225b4ee3edac5c17d1965fc170736a48f98ff2e7c637"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_ejercicios-menores-1-ano.html",
+          "sha256": "416d27192206e6924fdc225b4ee3edac5c17d1965fc170736a48f98ff2e7c637"
+        }
+      ]
     },
     {
       "id": "aep-juego-juguetes",
@@ -1451,8 +2379,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aep_juego-juguetes.html", "sha256": "99e44c0770599e204bbb17fd759f61c151a7807b3561d0ff557392ed3fde7818"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_juego-juguetes.html",
+          "sha256": "99e44c0770599e204bbb17fd759f61c151a7807b3561d0ff557392ed3fde7818"
+        }
+      ]
     },
     {
       "id": "nhs-keep-active",
@@ -1465,8 +2401,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_keep-baby-or-toddler-active.html", "sha256": "aca89524a3d8d94a613c1d2e59350eec90b8f3e53a1ec3f0415f7a2315a75f11"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_keep-baby-or-toddler-active.html",
+          "sha256": "aca89524a3d8d94a613c1d2e59350eec90b8f3e53a1ec3f0415f7a2315a75f11"
+        }
+      ]
     },
     {
       "id": "cps-physical-activity",
@@ -1479,8 +2423,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "cps_physical-activity-for-your-baby.html", "sha256": "192275df3db7833c3064a521b0f71e86746ccd1fc189664fa95267c9aa8dd40f"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_physical-activity-for-your-baby.html",
+          "sha256": "192275df3db7833c3064a521b0f71e86746ccd1fc189664fa95267c9aa8dd40f"
+        }
+      ]
     },
     {
       "id": "spf-ecrans",
@@ -1493,8 +2445,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "spf_eviter-les-ecrans.html", "sha256": "44ec13d0de1d455b304aec7013ed3e3e28703c8c1f9217d231c9583db27352b9"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_eviter-les-ecrans.html",
+          "sha256": "44ec13d0de1d455b304aec7013ed3e3e28703c8c1f9217d231c9583db27352b9"
+        }
+      ]
     },
     {
       "id": "hpb-screen-use",
@@ -1507,8 +2467,16 @@
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
       "accessed": "2026-12-05",
       "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hpb_parent-hub-screen-use.html", "sha256": "e152b9d14e6de3b76ff2442612a8dada9eb908691e5d019a4e9746a29f94db14"}]
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_parent-hub-screen-use.html",
+          "sha256": "e152b9d14e6de3b76ff2442612a8dada9eb908691e5d019a4e9746a29f94db14"
+        }
+      ]
     },
     {
       "id": "nzfh-schreibabys",
@@ -1521,9 +2489,702 @@
       "usedFor": "Where parents can get help with a baby who cries a lot (planning table, first pass)",
       "accessed": "2026-11-27",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261002012427/https://www.elternsein.info/schreien/hilfe-bei-schreibabys/", "date": "2026-10-02"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nzfh_hilfe-bei-schreibabys.mht", "sha256": "c2575e3e08be69a1061e408aca479d7047122ad9f333fd9b49834a766585c4ef"}]
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261002012427/https://www.elternsein.info/schreien/hilfe-bei-schreibabys/",
+        "date": "2026-10-02"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nzfh_hilfe-bei-schreibabys.mht",
+          "sha256": "c2575e3e08be69a1061e408aca479d7047122ad9f333fd9b49834a766585c4ef"
+        }
+      ]
+    },
+    {
+      "id": "nhs-understanding-your-baby",
+      "pre": "NHS Best Start in Life,",
+      "title": "Understanding your baby",
+      "style": "quoted",
+      "post": "nhs.uk (UK). Published 1 Mar. 2024; modified 4 Dec. 2026.",
+      "url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/bonding-with-your-baby/understanding-your-baby/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents of crying babies, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_understanding-your-baby.html",
+          "sha256": "f880201ba94f6bc9527efd3375b3ef450422d4424f77bcc2c15a134d1bccc3aa"
+        }
+      ]
+    },
+    {
+      "id": "hse-why-babies-cry",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Why babies cry",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 11 Nov. 2025; next review due 11 Nov. 2028.",
+      "url": "https://www2.hse.ie/babies-children/parenting-advice/caring-for-a-new-baby/why-babies-cry/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents of crying babies, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_why-babies-cry.html",
+          "sha256": "5c98f8218a044273f94c1b7f898d39102d1955fa87b8c958818307ea8f31cd63"
+        }
+      ]
+    },
+    {
+      "id": "rcn-bonding-3-12m",
+      "pre": "Raising Children Network,",
+      "title": "Bonding with babies: 3-12 months",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 13 Feb. 2026.",
+      "url": "https://raisingchildren.net.au/babies/connecting-communicating/bonding/bonding-babies",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_bonding-babies-3-12-months.html",
+          "sha256": "4ee43edafddb0932948e935dfd21ce083264ef836d3e03f72b8c967dd29c0904"
+        }
+      ]
+    },
+    {
+      "id": "spf-pleurs-de-bebe",
+      "pre": "Santé publique France (1000 premiers jours),",
+      "title": "Les pleurs de bébé",
+      "style": "quoted",
+      "post": "1000-premiers-jours.fr (France). Updated 30 Jan. 2026 (\"Mis à jour le 30 janvier 2026\"). In French.",
+      "url": "https://www.1000-premiers-jours.fr/fr/les-pleurs-de-bebe",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents of crying babies, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_les-pleurs-de-bebe.html",
+          "sha256": "2ad93f8d468922fb71b9cd08b210ec838657e3db889ba7b094498a8a5dadab7e"
+        }
+      ]
+    },
+    {
+      "id": "nzfh-baby-schreit-viel",
+      "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
+      "title": "Ihr Baby schreit viel?",
+      "style": "quoted",
+      "post": "elternsein.info (Germany). No page date shown (one item on the page is credited \"NZFH/BIÖG 2018\"). In German.",
+      "url": "https://www.elternsein.info/schreien/baby-schreit-viel/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents of crying babies, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nzfh_baby-schreit-viel.html",
+          "sha256": "1485c7a1aaa0e9da955924076d090d47458ba7fc254fd6354c52dc88621ed6e9"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-nar-sma-barn-skriker",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "När små barn skriker",
+      "style": "quoted",
+      "post": "1177.se (Sweden), updated 2 Nov. 2022; editor J. Magnusson Österberg; reviewer M. Wallberg. In Swedish. The owner's copy was saved from the Blekinge regional address of this page.",
+      "url": "https://www.1177.se/barn--gravid/att-skota-ett-nyfott-barn/nar-sma-barn-skriker/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents of crying babies, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_nar-sma-barn-skriker.html",
+          "sha256": "21e89987393c19705ba388faca4ae7d215f7ac8ec3f3f08aab5ec1d1f8e34188"
+        }
+      ]
+    },
+    {
+      "id": "nji-baby-huilen",
+      "pre": "Nederlands Jeugdinstituut (NJi),",
+      "title": "Baby | Huilen: begrijpen en troosten",
+      "style": "quoted",
+      "post": "nji.nl (Netherlands). No date shown. In Dutch.",
+      "url": "https://www.nji.nl/kennis/ontwikkeling/baby-huilen-begrijpen-troosten",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents of crying babies, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nji_baby-huilen.html",
+          "sha256": "8c4e3a76c232336b597383875f2968ef6e5ed86720b3e3494444066768d9d34b"
+        }
+      ]
+    },
+    {
+      "id": "aap-calming-fussy-baby",
+      "pre": "American Academy of Pediatrics,",
+      "title": "How to calm a fussy baby: tips for parents & caregivers",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US), last updated 21 Mar. 2022. Source given on the page: <i>Crying and Your Baby: How to Calm a Fussy or Colicky Baby</i>, American Academy of Pediatrics, 2016.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Calming-A-Fussy-Baby.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Advice for parents of crying babies, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_calming-a-fussy-baby.html",
+          "sha256": "b11041150d9668b2a09d535a460b56fb464bdf968040a72eaf04f68d43727fc1"
+        }
+      ]
+    },
+    {
+      "id": "aap-emotional-social-4-7m",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Emotional and Social Development: 4 to 7 Months Old",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 16 Nov. 2026.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-4-7-Months.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_emotional-social-4-7m.html",
+          "sha256": "23e64e42c80178c59aa61ed8e0b08d33ef63501af9b16a164f607da8eff67779"
+        }
+      ]
+    },
+    {
+      "id": "rcn-baby-behaviour-3-12m",
+      "pre": "Raising Children Network,",
+      "title": "Understanding your baby’s behaviour at 3-12 months",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 10 Sep. 2026.",
+      "url": "https://raisingchildren.net.au/babies/behaviour/understanding-behaviour/baby-behaviour-awareness",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_baby-behaviour-3-12-months.html",
+          "sha256": "eeb83335ac7c3942ca4e1de254e741d79b94d3404724384290d92075842abd23"
+        }
+      ]
+    },
+    {
+      "id": "aap-self-soothing",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Self-soothing: help your baby learn this life skill",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US), last updated 4 Jun. 2024. By P. Ideran and M. Fishbein. Adapted from <i>The CALM Baby Method: Solutions for Fussy Days and Sleepless Nights</i> and <i>HealthyChildren Magazine</i>, Summer 2021, American Academy of Pediatrics, 2021.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/crying-colic/Pages/Self-Soothing-Helping-Your-Baby-Learn-This-Life-Skill.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Advice for parents of crying babies, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_self-soothing.html",
+          "sha256": "6fc3a0564eac36192d10deffd72ebbfaf0424d3872ed6ed7af288628f6ef6f56"
+        }
+      ]
+    },
+    {
+      "id": "hse-sleep-3-6m",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Baby's sleep needs at 3 to 6 months",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 26 Mar. 2026; next review due 26 Mar. 2029.",
+      "url": "https://www2.hse.ie/babies-children/sleep/babys-sleep-needs-3-6-months/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_sleep-needs-3-6-months.html",
+          "sha256": "3db5673d4226eba5039ab4c2d7ddd6aa33bfe08094cd46f44c6fd45c7d6427e9"
+        }
+      ]
+    },
+    {
+      "id": "rcn-sleep-2-12m",
+      "pre": "Raising Children Network (Australia),",
+      "title": "Baby sleep at 2-12 months: what to expect",
+      "style": "quoted",
+      "post": "raisingchildren.net.au. Last updated or reviewed 17 Jul. 2026.",
+      "url": "https://raisingchildren.net.au/babies/sleep/understanding-sleep/baby-sleep-2-12-months",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on baby sleep and settling, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_baby-sleep-2-12-months.html",
+          "sha256": "c4eb8e74c55d1fe3826d73a9277bd2225238a79a52d0d2e73015057c8297bf1a"
+        }
+      ]
+    },
+    {
+      "id": "unicef-baby-sleep",
+      "pre": "UNICEF,",
+      "title": "Baby sleep",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/child-care/baby-sleep",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_baby-sleep.html",
+          "sha256": "8f7d81cac79e3450a682638b2d309d7af099352e71b8aa5fe1d6520cd819ef34"
+        }
+      ]
+    },
+    {
+      "id": "hse-back-to-sleep-0-6m",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Helping your child get back to sleep - 0 to 6 months",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 10 May 2024; next review due 10 May 2027.",
+      "url": "https://www2.hse.ie/babies-children/sleep/child-back-to-sleep-0-6-months/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_back-to-sleep-0-6-months.html",
+          "sha256": "a069f33f557836d2ef1ef1452c48980d2496d9295ca68fd35ac9d19bd887ebdc"
+        }
+      ]
+    },
+    {
+      "id": "rcn-settle-3-6m",
+      "pre": "Raising Children Network (Australia),",
+      "title": "How to get babies to sleep and settle at 3-6 months: tips",
+      "style": "quoted",
+      "post": "raisingchildren.net.au. Last updated or reviewed 12 Mar. 2026.",
+      "url": "https://raisingchildren.net.au/babies/sleep/settling-routines/helping-babies-sleep-settle-3-6-months",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on baby sleep and settling, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_helping-sleep-settle-3-6-months.html",
+          "sha256": "6688a135efb45a69a0f2178927d0b73b9666e2424d97e37c57adff04ed4d34ba"
+        }
+      ]
+    },
+    {
+      "id": "nhs-first-sounds-0-6m",
+      "pre": "NHS Best Start in Life,",
+      "title": "First sounds: 0 to 6 months",
+      "style": "quoted",
+      "post": "nhs.uk (UK). Published 13 Jun. 2023; modified 4 Dec. 2026.",
+      "url": "https://www.nhs.uk/best-start-in-life/baby/learning-to-talk/first-sounds-0-to-6-months/",
+      "licence": "© Crown copyright (no reuse licence stated on the page)",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_first-sounds-0-6m.html",
+          "sha256": "72b908b0923c4897b6ad15f38cc06ee1aa223c72701178c6c3267cfeb632457f"
+        }
+      ]
+    },
+    {
+      "id": "aap-movement-4-7m",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Movement Milestones: Babies 4 to 7 Months",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 8 Mar. 2021.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Movement-4-to-7-Months.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_movement-4-7m.html",
+          "sha256": "9f0b93716bf61253970d7c5efc184b7aadb79ed14502a5a128203b22abb7798a"
+        }
+      ]
+    },
+    {
+      "id": "rcn-movement-play-babies",
+      "pre": "Raising Children Network,",
+      "title": "Play ideas for baby movement and physical activity",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 10 Oct. 2025.",
+      "url": "https://raisingchildren.net.au/babies/play-learning/play-baby-development/movement-play-babies",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_movement-play-babies.html",
+          "sha256": "495ed46d209aee162edb39904b2020b6e21d3327c51d95e50970108e3db319ef"
+        }
+      ]
+    },
+    {
+      "id": "rcn-talking-play-babies",
+      "pre": "Raising Children Network,",
+      "title": "Language and play: babies",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 14 Feb. 2024.",
+      "url": "https://raisingchildren.net.au/babies/play-learning/play-baby-development/talking-play-babies",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_talking-play-babies.html",
+          "sha256": "83837f7d5c6940b67bc93f9ca4b9385712c7b9679e5d7f51f459580b17daf0e9"
+        }
+      ]
+    },
+    {
+      "id": "spf-etapes",
+      "pre": "Santé publique France,",
+      "title": "Les étapes du développement de bébé",
+      "style": "quoted",
+      "post": "1000 premiers jours (France). Updated 14 Oct. 2026. In French.",
+      "url": "https://www.1000-premiers-jours.fr/fr/les-etapes-du-developpement-de-bebe",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_etapes-du-developpement.html",
+          "sha256": "09b004ffdf28aad634a70e54ef23c8e93bc2a5d600b06ab4a91d0b5c7f0ec4d2"
+        }
+      ]
+    },
+    {
+      "id": "aap-cognitive-4-7m",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Cognitive Development in Infants: 4 to 7 Months",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 20 Nov. 2023.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Cognitive-Development-4-to-7-Months.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_cognitive-4-7m.html",
+          "sha256": "abb8afeea240ef41e699e04617b95421143bb617c3e29e8691d681245cdf23f2"
+        }
+      ]
+    },
+    {
+      "id": "nhs-learn-to-talk",
+      "pre": "NHS,",
+      "title": "Help your baby learn to talk",
+      "style": "quoted",
+      "post": "nhs.uk (UK). Page last reviewed 26 Apr. 2023; next review was due 26 Apr. 2026.",
+      "url": "https://www.nhs.uk/baby/babys-development/play-and-learning/help-your-baby-learn-to-talk/",
+      "licence": "© Crown copyright (no reuse licence stated on the page)",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_help-your-baby-learn-to-talk.html",
+          "sha256": "5a74bee569d08c7ab7df0d5c59461f3b119b95f994ab030b1f5faa703b4cccf6"
+        }
+      ]
+    },
+    {
+      "id": "aap-language-4-7m",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Language Development: 4 to 7 Months",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 1 Aug. 2009.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Language-Development-4-to-7-Months.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_language-4-7m.html",
+          "sha256": "0cdd8184e2f95595209a78adb936cc582a7c6849ef87e561282ffe302bd528ad"
+        }
+      ]
+    },
+    {
+      "id": "hse-communication-0-12m",
+      "pre": "Health Service Executive (HSE),",
+      "title": "0 to 12 months: how to help your child's communication",
+      "style": "quoted",
+      "post": "hse.ie (Ireland). Last reviewed 9 Jul. 2026.",
+      "url": "https://www2.hse.ie/babies-children/checks-milestones/communication-development/0-12-months/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_communication-0-12-months.html",
+          "sha256": "aeece0c25f9502a9d8cc66ab9c578446248cb56ee5507d0383df7b5aca895aa6"
+        }
+      ]
+    },
+    {
+      "id": "cps-attachment",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Attachment: A connection for life",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated May 2018.",
+      "url": "https://caringforkids.cps.ca/handouts/pregnancy-and-babies/attachment",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_attachment.html",
+          "sha256": "1ed6dd00311389fb7f47b723180053a9513fbabb0d0ddd03cda80876e483fb20"
+        }
+      ]
+    },
+    {
+      "id": "hse-attachment-bonding",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Attachment and bonding with your baby",
+      "style": "quoted",
+      "post": "hse.ie (Ireland). Last reviewed 28 May 2026.",
+      "url": "https://www2.hse.ie/babies-children/parenting-advice/baby-and-child-mental-wellbeing/attachment-bonding/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_attachment-bonding.html",
+          "sha256": "986ff80ac1e2e594f6343d6fa4c2d023b2385fcced5b181feb8acde897d986f5"
+        }
+      ]
+    },
+    {
+      "id": "rcn-playing-with-babies",
+      "pre": "Raising Children Network,",
+      "title": "Baby play: ideas and activities",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 31 Mar. 2025.",
+      "url": "https://raisingchildren.net.au/babies/play-learning/getting-play-started/playing-with-baby",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_playing-with-babies.html",
+          "sha256": "b50b0dd53d25122d81cf5f5e402b50cef47ff193b4ea4181bdd87afd13bc70ff"
+        }
+      ]
+    },
+    {
+      "id": "hse-screen-time",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Screen time and young children",
+      "style": "quoted",
+      "post": "hse.ie (Ireland). Last reviewed 2 May 2024.",
+      "url": "https://www2.hse.ie/babies-children/play/screen-time/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_screen-time.html",
+          "sha256": "c4726de6816b2337cecb7f4310545e848f96adb03c0d6fd308be2ec7d102502a"
+        }
+      ]
+    },
+    {
+      "id": "hse-support-development-0-12m",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Support your child's development from 0 to 12 months",
+      "style": "quoted",
+      "post": "hse.ie (Ireland). Last reviewed 16 Jul. 2025.",
+      "url": "https://www2.hse.ie/babies-children/checks-milestones/social-emotional-behavioural/support-your-childs-development-from-0-to-12-months/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_support-development-0-12-months.html",
+          "sha256": "01bd469fc919addfad6164459f5bca0d2f847ad97e65e17c9921eb016bc93dde"
+        }
+      ]
+    },
+    {
+      "id": "nhs-play-ideas",
+      "pre": "NHS,",
+      "title": "Baby and toddler play ideas",
+      "style": "quoted",
+      "post": "nhs.uk (UK). Page last reviewed 27 Aug. 2024; next review due 27 Aug. 2027.",
+      "url": "https://www.nhs.uk/baby/babys-development/play-and-learning/baby-and-toddler-play-ideas/",
+      "licence": "© Crown copyright (no reuse licence stated on the page)",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_baby-toddler-play-ideas.html",
+          "sha256": "032eaafef0f51e37089c6b7130d53b18622e129c2470e73467854fd767dd46fc"
+        }
+      ]
     }
   ]
 }

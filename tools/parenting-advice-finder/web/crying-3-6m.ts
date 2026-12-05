@@ -419,18 +419,6 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "unicef-why-babies-cry", body: "UNICEF", flag: "no date shown" },
 ];
 
-// References this module cites that references.json doesn't hold yet (the 3–6 months band's own PR adds them):
-// the owner's copy of each is filed and its SHA-256 is in the project file parenting/owner-copies-3-6m.tsv.
-export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "aap-emotional-social-4-7m", file: "aap_emotional-social-4-7m.html" },
-  { id: "rcn-bonding-3-12m", file: "rcn_bonding-babies-3-12-months.html" },
-  { id: "nhs-understanding-your-baby", file: "nhs_understanding-your-baby.html" },
-  { id: "hse-why-babies-cry", file: "hse_why-babies-cry.html" },
-  { id: "aap-calming-fussy-baby", file: "aap_calming-a-fussy-baby.html" },
-  { id: "aap-self-soothing", file: "aap_self-soothing.html" },
-  { id: "nji-baby-huilen", file: "nji_baby-huilen.html" },
-  { id: "spf-pleurs-de-bebe", file: "spf_les-pleurs-de-bebe.html" },
-  { id: "se-1177-nar-sma-barn-skriker", file: "1177_nar-sma-barn-skriker.html" },
-  { id: "nzfh-baby-schreit-viel", file: "nzfh_baby-schreit-viel.html" },
-  { id: "rcn-baby-behaviour-3-12m", file: "rcn_baby-behaviour-3-12-months.html" },
-];
+// References this module cites that references.json doesn't hold yet: none since the 3–6 months page was built
+// (5 Dec 2026); the owner's copies and their SHA-256 are in references.json.
+export const NEW_REFERENCES: { id: string; file: string }[] = [];

@@ -407,12 +407,6 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "ucc-hola-bebe", body: "UY", flag: "no date shown; the PDF was made in October 2019" },
 ];
 
-// References this module cites that references.json doesn't hold yet (the 3–6 months band's own PR adds them):
-// the owner's copy of each is filed and its SHA-256 is in the project file parenting/owner-copies-3-6m.tsv.
-export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "hse-sleep-3-6m", file: "hse_sleep-needs-3-6-months.html" },
-  { id: "hse-back-to-sleep-0-6m", file: "hse_back-to-sleep-0-6-months.html" },
-  { id: "rcn-settle-3-6m", file: "rcn_helping-sleep-settle-3-6-months.html" },
-  { id: "rcn-sleep-2-12m", file: "rcn_baby-sleep-2-12-months.html" },
-  { id: "unicef-baby-sleep", file: "unicef_baby-sleep.html" },
-];
+// References this module cites that references.json doesn't hold yet: none since the 3–6 months page was built
+// (5 Dec 2026); the owner's copies and their SHA-256 are in references.json.
+export const NEW_REFERENCES: { id: string; file: string }[] = [];
