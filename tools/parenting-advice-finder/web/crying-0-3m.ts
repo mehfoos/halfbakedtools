@@ -234,7 +234,7 @@ export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: str
   { id: "normal", theme: "normal", title: "Crying" },
   { id: "soothing", theme: "calming", title: "Soothing a crying baby", intro: "Not every idea works for every baby. Bodies suggest trying different things." },
   { id: "review", theme: "calming", title: "Keeping a note" },
-  { id: "feeding", theme: "calming", title: "Feeding and wind", intro: "Feeding itself isn't covered here: see the bodies' own feeding pages." },
+  { id: "feeding", theme: "calming", title: "Feeding and wind", intro: "Feeding itself is covered under Feeding." },
   { id: "against", theme: "calming", title: "Advised against" },
   { id: "safety", theme: "safety", title: "When crying gets too much" },
   { id: "yourself", theme: "yourself", title: "Coping with crying" },
