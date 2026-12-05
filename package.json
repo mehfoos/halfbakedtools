@@ -77,8 +77,10 @@
     "fflate": "^0.8.3",
     "harfbuzzjs": "^1.6.4",
     "highs": "^1.15.4",
+    "occt-wasm": "5.24.1",
     "pdfjs-dist": "^6.5.438",
     "tesseract.js": "^7.0.0",
+    "three": "0.187.0",
     "utif2": "^4.1.0"
   },
   "devDependencies": {
