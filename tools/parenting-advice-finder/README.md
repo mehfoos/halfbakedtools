@@ -62,14 +62,17 @@ First topic: crying, 0 to 3 months.
 - **Next band: 3 to 6 months** (thread "Gather Parenting sources for 3–6 months"): owner's copies are being saved
   and read; its age rule is the owner's decision of 5 Dec 2026 (count bands covering all of 3–6 months, or starting
   at 4 months and running to 6 months or later; each body's own range shown on the point). The first page lists it
-  as "being prepared" until its page exists (`live: true` in `web/bands.ts`). Sleep: first pass and independent
-  check done 5 Dec 2026 (scope doc tab "Sleep 3–6m: working table"; findings R1–R25 and S1–S7 await the owner's
-  answer). `web/sleep-3-6m.ts` is a DRAFT with the findings applied on the recommended option (Denmark's "4-5
-  months" band counted; Health NZ lines counted only where they state their own age): 68 points, 18 bodies, four
-  "Bodies differ" points (night feeds, feeding or rocking to sleep, how soon to go to a crying baby, staying while
-  the baby falls asleep). No page imports it and nothing is on the site. Its five new references are listed in its
+  as "being prepared" until its page exists (`live: true` in `web/bands.ts`). Sleep: first pass, independent
+  check (R1–R25, S1–S7) and a point-by-point review done 5 Dec 2026. The owner delegated the open review decisions
+  that day; they are in `DECISIONS.md` with reasons, and every change is in `VERIFICATION.md`. `web/sleep-3-6m.ts`
+  holds 68 points from 18 bodies, five of them "Bodies differ" (night feeds, feeding or rocking to sleep, how soon
+  to go to a crying baby, staying while the baby falls asleep, sharing a bed). No page imports it and nothing is on
+  the site: the owner approves the rendered preview first. Not yet checked by a second session: the ticks added
+  after the check (Denmark on S4, 1177 on X23, a second NHS reference on X6), Brazil's handbook, the German hours
+  table, and the carried safe-sleep ticks one by one. Its five new references are listed in its
   `NEW_REFERENCES` and are not yet in `references.json`. Crying and play are in their own threads (branches
-  `parenting-crying-3-6m`, play to follow).
+  `parenting-crying-3-6m`, `parenting-play-3-6m`); the age page, `bands.ts`, `tool.json` and `references.json`
+  are still to do.
 - **Open:** most sources' licences "Not yet checked" (matters only for public copies, of which there are none);
   re-checking Find A Helpline (scope doc).
 

@@ -1,11 +1,13 @@
 // Sleep and settling, 3–6 months: what public health and professional bodies advise parents.
-// DRAFT, 5 Dec 2026: first pass plus the independent check's recommendations (R1–R25, S1–S7), applied on the option
-// recommended to the owner (count Denmark's "4-5 måneder" band; count Health NZ first-6-weeks lines only where the
-// line states its own age). The owner has not yet accepted the check, and no age page imports this module.
+// 5 Dec 2026: first pass, the independent check's recommendations (R1–R25, S1–S7) and a point-by-point review after
+// it. The owner delegated the open review decisions on 5 Dec 2026 ("make a judgement call, for all parenting
+// reviews"); Claude made them, and each is in ../DECISIONS.md with its reason. No age page imports this module yet,
+// and nothing here goes live before the owner approves a rendered preview.
 // Each tick was read in the owner's copy; the exact words are in the project file
 // parenting/sleep-3-6m-first-pass-quotes.md, the scope doc tab "Sleep 3–6m: working table" and the check's findings.
-// Age rule (DECISIONS.md, 5 Dec 2026): advice counts if its band covers all of 3–6 months, or starts at 4 months and
-// runs to 6 months or later; undated advice counts only where the text doesn't limit it to another age. Each body's
+// Age rule (DECISIONS.md, 5 Dec 2026): advice counts if its band covers all of 3–6 months, starts at 4 months and
+// runs to 6 months or later, or lies wholly inside 3–6 months (Denmark's "4-5 måneder"); a band that starts at birth
+// and ends before 6 months doesn't count. Undated advice counts only where the text doesn't limit it to another age. Each body's
 // own range is in "range" ("no age given" where the page states none). Safe-sleep points carried from 0–3 months cite
 // pages written for the whole first year, so they carry no range.
 // Labels are worked out by labelFor() from the agreement rules in ../DECISIONS.md. Writing rules: one claim per point;
@@ -93,15 +95,14 @@ export const POINTS: Point[] = [
       HPB: "At night they tend to stay asleep for longer periods.",
     } },
   { id: "W4", section: "normal", text: "Waking at night is still normal at this age, and many babies still feed at night.",
-    says: { NHS: NHSS, HSE: HBOTH, RCN: [...RSET, ...R212], NL: T, HPB: T, HNZ: NZB, UNICEF: T },
-    range: { NHS: "3 to 6 months", HSE: "3 to 6 months / under 6 months", RCN: "3 to 6 months / under 6 months", NL: NONE, HPB: "4 to 6 months", HNZ: "the first 3 to 6 months", UNICEF: NONE },
+    says: { NHS: NHSS, HSE: HBOTH, RCN: [...RSET, ...R212], NL: T, HPB: T, UNICEF: T },
+    range: { NHS: "3 to 6 months", HSE: "3 to 6 months / under 6 months", RCN: "3 to 6 months / under 6 months", NL: NONE, HPB: "4 to 6 months", UNICEF: NONE },
     detail: {
       NHS: "As your baby grows, they'll need fewer night feeds.",
       HSE: "It is normal for them to wake for a short time during the night. Babies under 6 months may wake up for feeds during the night.",
       RCN: "You can expect that your baby will still wake at least once each night. Most babies under 6 months of age still need overnight feeds and help to settle in the night.",
       NL: "Even once a day and night rhythm develops, babies still wake at night sometimes, from hunger, cramps or a dirty nappy.",
       HPB: "Most will still wake up at least once a night.",
-      HNZ: "In the first 3 to 6 months many babies wake to feed at least once or twice in the night, but this can vary greatly.",
       UNICEF: "There is no magic age for when your baby gets a full night's rest.",
     } },
   { id: "W5", section: "normal", text: "A day and night rhythm settles at different ages: bodies say from about 3 to 4 months, or by about 6 months.",
@@ -117,7 +118,7 @@ export const POINTS: Point[] = [
       NZFH: "In the first six months most children find their rhythm between sleeping and being awake.",
       "1177": "From 4 months most have a fairly stable daily rhythm and know day from night, but how many hours babies sleep, and when, differs a lot.",
     } },
-  { id: "W6", section: "normal", text: "Most babies this age have two or three naps a day.",
+  { id: "W6", section: "normal", text: "Most babies this age have two or three naps a day; one body says three to four.",
     says: { CPS: CPSS, RCN: R212, SST: SSTB, HPB: T },
     range: { CPS: "4 to 12 months", RCN: "3 to 6 months", SST: "4 to 5 months", HPB: "4 to 6 months" },
     detail: {
@@ -130,13 +131,13 @@ export const POINTS: Point[] = [
   { id: "W7", section: "normal", text: "Sleep patterns keep changing in the first year, and a spell of waking more is a normal part of development.",
     says: { NHS: NHSS, RCN: R212, HPB: T, "1177": SE, UNICEF: T },
     range: { NHS: NONE, RCN: "2 to 12 months", HPB: "4 to 6 months", "1177": "4 to 11 months", UNICEF: NONE },
-    note: "HPB puts a spell of worse sleep at around four months, and says first to make sure your baby isn't sick: see a doctor if your baby has a fever or is much fussier than normal. NHS: growth spurts, teething and illnesses can all affect how your baby sleeps. NL says sleep problems are usually temporary and pass after some weeks or months. If you are worried, see When to get help." },
+    note: "HPB puts a spell of worse sleep at around four months, and says first to make sure your baby isn't sick; its page says when to see a doctor. NHS: growth spurts, teething and illnesses can all affect how your baby sleeps. NL says sleep problems are usually temporary and pass after some weeks or months. If you are worried, see When to get help." },
 
   // Night feeds
-  { id: "N1", section: "nightfeeds", alsoIn: ["feeding"], text: "Bodies differ on the age from which a baby may no longer need a feed at night.",
+  { id: "N1", section: "nightfeeds", alsoIn: ["normal"], text: "Bodies differ on the age from which a baby may no longer need a feed at night.",
     says: { NHS: NHSS, HSE: H06, RCN: [...RSET, ...R212], NL: T, "1177": SE },
     differ: [
-      { text: "From about 6 months.", bodies: ["NHS", "HSE", "RCN", "NL"] },
+      { text: "From about 6 months, or later.", bodies: ["NHS", "HSE", "RCN", "NL"] },
       { text: "From 4 to 6 months, as long as your baby is gaining enough weight; you can go on feeding at night.", bodies: ["1177"] },
     ],
     detail: {
@@ -147,7 +148,7 @@ export const POINTS: Point[] = [
       "1177": "You can go on breastfeeding or bottle-feeding at night as your baby gets older. But from 4 to 6 months babies don't usually need food at night, as long as they are gaining enough weight.",
     },
     note: "SPF describes rather than advises: most babies gradually stop waking and drinking at night at around 3 to 4 months, but this varies a lot and can take several more months. Whether your baby is gaining enough weight is for your health visitor, nurse or doctor." },
-  { id: "N2", section: "nightfeeds", alsoIn: ["feeding"], text: "If your baby wakes at night and is hungry, feed them.",
+  { id: "N2", section: "nightfeeds", text: "If your baby wakes at night and is hungry, feed them.",
     says: { HSE: HBOTH, RCN: RSET, AEP: AEPS, SPF: T, HPB: T },
     range: { HSE: "3 to 6 months / 0 to 6 months", RCN: "3 to 6 months", AEP: NONE, SPF: NONE, HPB: "4 to 6 months" },
     note: "SPF: a baby doesn't always wake because they are hungry; they may need a cuddle and reassurance." },
@@ -171,7 +172,7 @@ export const POINTS: Point[] = [
     says: { HSE: HBOTH, AAP: AAPS, RCN: RSET, NL: T, SST: SSTB, AEP: AEPS },
     differ: [
       { text: "Avoid it, or begin to separate feeding or rocking from falling asleep.", bodies: ["HSE", "AAP", "SST", "AEP"] },
-      { text: "It's fine if it suits you both, and normal for babies under 6 months to need it.", bodies: ["RCN", "NL"] },
+      { text: "Rocking or feeding to sleep is fine if it suits you both, or is normal behaviour for babies under 6 months.", bodies: ["RCN", "NL"] },
     ],
     range: { HSE: "3 to 6 months / 0 to 6 months", AAP: "4 months and older", RCN: "3 to 6 months", NL: "up to 6 months", SST: "4 to 5 months", AEP: NONE },
     detail: {
@@ -182,14 +183,17 @@ export const POINTS: Point[] = [
       SST: "You can now begin to teach your baby to fall asleep without the breast or bottle. If you think it is too early, wait until you are more ready.",
       AEP: "Your baby's last memory before falling asleep should be the cot, not the feed.",
     } },
-  { id: "S4", section: "settling", text: "Babies this age often still need help to fall asleep; comforting them does not spoil them.",
-    says: { RCN: [...RSET, ...R212, ...RRESP], NL: T, NZFH: T, "1177": SE },
-    range: { RCN: "3 to 6 months / 0 to 6 months", NL: "up to 6 months", NZFH: "the first six months", "1177": "4 to 11 months" },
+  { id: "S4", section: "settling", text: "Babies this age often still need help to fall asleep, and that is normal.",
+    says: { RCN: [...RSET, ...R212, ...RRESP], NL: T, SST: SSTB, NZFH: T, "1177": SE },
+    range: { RCN: "3 to 6 months / 0 to 6 months", NL: "up to 6 months", SST: NONE, NZFH: "the first six months", "1177": "4 to 11 months" },
     detail: {
-      RCN: "You can't spoil your baby by responding to their settling needs, for example by rocking, patting or speaking gently to them as they settle for sleep.",
+      RCN: "Most babies under 6 months of age still need overnight feeds and help to settle in the night. You can't spoil your baby by responding to their settling needs, for example by rocking, patting or speaking gently to them as they settle for sleep.",
+      NL: "Young babies up to 6 months often need their parents to fall asleep. That is very normal baby behaviour.",
+      SST: "Small children cry and sometimes find it hard to settle. That is quite normal: it doesn't mean your child is 'spoiled' or that you are doing it wrong; your child needs your calm and presence to become calm themselves.",
       NZFH: "Step by step babies fall asleep more by themselves. But some children find that harder, and sometimes need more help.",
       "1177": "New impressions and skills can mean your baby needs your help to calm down, for example when they wake at night.",
     },
+    note: "On spoiling, the words are RCN's and SST's; the other bodies don't mention it.",
     carriedFrom: { band: "0-3m", topic: "sleep", id: "S4" } },
   { id: "S5", section: "settling", text: "If your baby stirs or grizzles in their sleep, you can give them a short while to see if they settle.",
     says: { RCN: RSET, AEP: AEPS, SPF: T, NZFH: T, HPB: T },
@@ -203,35 +207,35 @@ export const POINTS: Point[] = [
     },
     note: "This is about stirring and grizzling. For a baby who is crying, see the next point.",
     carriedFrom: { band: "0-3m", topic: "sleep", id: "S10" } },
-  { id: "S14", section: "settling", text: "Bodies differ on how soon to go to a baby who is crying at sleep time or in the night.",
+  { id: "S14", section: "settling", text: "Bodies differ on how soon to go to a baby who is crying at sleep time or in the night: quickly, or after waiting a few minutes.",
     says: { HSE: H06, AAP: AAPS, RCN: RSET, NL: T, AEP: AEPS, HPB: T },
     differ: [
-      { text: "Go quickly.", bodies: ["HSE", "RCN"] },
-      { text: "Wait a few minutes, and go if the crying continues.", bodies: ["NL", "AEP", "HPB"] },
-      { text: "Don't rush in, but attend to your baby if needed.", bodies: ["AAP"] },
+      { text: "Respond quickly; don't leave your baby crying for more than a few minutes.", bodies: ["HSE", "RCN"] },
+      { text: "Wait a few minutes first, and go to your baby if the crying continues.", bodies: ["NL", "AEP", "HPB"] },
+      { text: "Don't rush in; give your baby time to settle, and attend to them if needed.", bodies: ["AAP"] },
     ],
     range: { HSE: "0 to 6 months", AAP: "4 months and older", RCN: "3 to 6 months", NL: NONE, AEP: NONE, HPB: "4 to 6 months" },
     detail: {
       HSE: "When your baby wakes in the night, try not to leave them crying for longer than a few minutes.",
       AAP: "Do not rush in to soothe a crying baby. Babies need time to put themselves back to sleep. Of course, you can attend to them, like feeding them, changing a dirty diaper or comforting them if they are sick, if needed.",
       RCN: "At night, respond to your baby's cries quickly and settle or feed baby as soon as you can.",
-      NL: "Try the 5-minute rule: if your baby cries, wait 5 minutes before going back, go in calmly, give the dummy or a stroke, and leave again. Some babies cry themselves to sleep, and that is part of it; but if the crying gets very bad or goes on, check what is wrong and comfort your baby until they are calmer.",
+      NL: "Try the 5-minute rule: if your baby cries, wait 5 minutes before going back, go in calmly, give the dummy or a stroke, and leave again. Some babies cry themselves to sleep, and that is part of it; but if the crying gets very bad or goes on, check what is wrong and comfort your baby until they are calmer. NJi gives no age for this rule; the same page says babies up to 6 months often need their parents to fall asleep.",
       AEP: "If your baby stays unsettled or cries after a few minutes, pick them up to calm them and give them what they need: breast, care, affection.",
       HPB: "Respond only when your baby continues to cry; until your baby can soothe themselves, pick them up and hold them when they cry and gently pat them back to sleep.",
     } },
   { id: "S6", section: "settling", text: "Bodies differ on staying with your baby while they fall asleep.",
-    says: { RCN: RRESP, NL: T, SST: SSTB, AEP: AEPS, HPB: T },
+    says: { RCN: [...RRESP, ...RSET], NL: T, SST: SSTB, AEP: AEPS, HPB: T },
     differ: [
       { text: "Stay with your baby, with a hand on them or holding them.", bodies: ["RCN", "HPB"] },
       { text: "Leave the room, going back briefly if needed.", bodies: ["NL", "AEP"] },
       { text: "Either, as suits your family.", bodies: ["SST"] },
     ],
-    range: { RCN: "0 to 6 months", NL: NONE, SST: "4 to 5 months", AEP: NONE, HPB: "4 to 6 months" },
+    range: { RCN: "0 to 6 months / 3 to 6 months", NL: NONE, SST: "4 to 5 months", AEP: NONE, HPB: "4 to 6 months" },
     detail: {
-      RCN: "Settling in arms, or hands-on settling in the cot; staying with your baby to calm them if they get frustrated will help them learn faster.",
+      RCN: "Settling in arms, or hands-on settling in the cot; staying with your baby to calm them if they get frustrated will help them learn faster. Hands-on settling ends with leaving the room once you feel your baby relax, and RCN's 3 to 6 months page says putting your baby to bed drowsy but awake can help them learn to associate falling asleep with being in bed.",
       NL: "The 5-minute rule: put your baby to bed, and if they cry wait 5 minutes before going back in briefly.",
       SST: "Sit beside the bed and say you will stay until your baby sleeps; or leave the room after the bedtime routine and wait for your baby to fall asleep. Choose what suits you and what your baby needs.",
-      AEP: "It is normal for babies to take about 20 to 30 minutes to fall asleep. It is not advisable for parents to be present during that time.",
+      AEP: "It is normal for babies to take about 20 to 30 minutes to fall asleep. It is not advisable for parents to be present during that time. AEP also says to pick up a baby who stays unsettled or cries: see the point above.",
       HPB: "Sit by your baby's side and gently stroke them.",
     } },
   { id: "S7", section: "settling", text: "Watch for tired signs, such as yawning, rubbing eyes or fussing, and put your baby down when you see them.",
@@ -246,7 +250,7 @@ export const POINTS: Point[] = [
   { id: "S9", section: "settling", text: "Ways to settle your baby include a soft voice, holding, stroking or patting, gentle rocking, a lullaby and a dummy.",
     says: { HSE: HBOTH, RCN: RRESP, NL: T, HPB: T, UNICEF: T },
     range: { HSE: "3 to 6 months / 0 to 6 months", RCN: "0 to 6 months", NL: NONE, HPB: "4 to 6 months", UNICEF: NONE },
-    note: "RCN's patting starts with your baby on their side in the cot and ends with rolling them onto their back: after settling, always make sure your baby is lying on their back for sleep.",
+    note: "RCN's patting starts with your baby on their side in the cot and ends with rolling them onto their back: after settling, always make sure your baby is lying on their back for sleep. Bodies differ on rocking or feeding a baby all the way to sleep: see the point on feeding or rocking to sleep.",
     carriedFrom: { band: "0-3m", topic: "sleep", id: "S5" } },
   { id: "S10", section: "settling", text: "If your baby will not settle, check simple needs: hunger, nappy, too hot or too cold.",
     says: { RCN: RRESP, NL: T },
@@ -266,7 +270,7 @@ export const POINTS: Point[] = [
   { id: "D2", section: "daynight", text: "By day, get daylight, go outdoors and keep play for daytime.",
     says: { NHS: NHSS, HSE: H36, AAP: AAPS, RCN: RSET, NL: T, SPF: T, HPB: T, "1177": SE },
     range: { NHS: NONE, HSE: "3 to 6 months", AAP: "all babies", RCN: "3 to 6 months", NL: NONE, SPF: NONE, HPB: "4 to 6 months", "1177": NONE },
-    note: "HSE: bring your baby outdoors early in the day. Bodies don't agree that less daytime sleep means more night sleep: AAP says keeping babies awake longer in the day helps them sleep longer at night, while SST and HPB warn against a baby getting overtired. NZFH says light only has a waking effect on babies from six months.",
+    note: "HSE: bring your baby outdoors early in the day. AAP also says to keep babies awake longer during the day, which it says helps them sleep for longer at night; SST says to put your baby down when they are tired but not overtired, and HPB to act quickly on tired signs (see Settling to sleep). NZFH says light only has a waking effect on babies from six months.",
     carriedFrom: { band: "0-3m", topic: "sleep", id: "D2" } },
   { id: "D3", section: "daynight", alsoIn: ["screens"], text: "Keep screens and blue light away from bedtime and the night.",
     says: { HSE: HBOTH, SPF: T, HPB: T, "1177": SE },
@@ -295,7 +299,7 @@ export const POINTS: Point[] = [
   { id: "P5", section: "help", text: "If you're worried about your baby's sleep, talk to your health visitor, nurse or doctor.",
     says: { NHS: NHSS, RCN: R212, NL: T, SPF: T, NZFH: T, "1177": SE, UNICEF: T },
     range: { NHS: NONE, RCN: "2 to 12 months", NL: NONE, SPF: NONE, NZFH: NONE, "1177": NONE, UNICEF: NONE },
-    note: "Also for you: RCN says that if lack of sleep is affecting you mentally or emotionally, it's a good idea to talk with your GP or another health professional. HPB (4 to 6 months): see your doctor if your baby has a fever or is much fussier than normal.",
+    note: "Also for you: RCN says that if lack of sleep is affecting you mentally or emotionally, it's a good idea to talk with your GP or another health professional.",
     carriedFrom: { band: "0-3m", topic: "sleep", id: "P5" } },
 
   // Safe sleep. X3, X6, X23, X29 and X38 are worded for this age; the rest are carried from 0–3 months, with each body
@@ -310,7 +314,7 @@ export const POINTS: Point[] = [
   {"id":"X4","section":"position","safety":true,"text":"Give your baby tummy time while awake and watched.","says":{"1177":["se-1177-plotslig-spadbarnsdod"],"AAP":["aap-safe-sleep"],"NL":["nji-baby-slapen"],"SST":["sst-forebyg-vuggedoed-2023"],"AEP":["aep-smsl"],"HPB":["hpb-baby-sleep"],"WHO":["who-pa-sleep-under5-2019"]},"note":"Only WHO gives an amount (at least 30 minutes a day).","carriedFrom":{"band":"0-3m","topic":"sleep","id":"X4"}},
   {"id":"X5","section":"position","safety":true,"text":"To avoid a flat head, alternate which way your baby's head faces when on their back.","says":{"1177":["se-1177-plotslig-spadbarnsdod"],"SST":["sst-forebyg-vuggedoed-2023"]},"note":"TWN: no pillows for babies under 1, even ones with a hollow or hole in the middle. For pillows and positioners in the cot, see Bedding.","carriedFrom":{"band":"0-3m","topic":"sleep","id":"X5"}},
   { id: "X6", section: "where", safety: true, text: "Keep your baby's cot in your room for at least the first 6 months.",
-    says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], NL: T, SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], SPF: T, HNZ: ["healthnz-he7012", "healthnz-he1099"], TWN: T, CFA: T, UNICEF: T },
+    says: { NHS: ["nhs-sids", "nhs-helping-baby-sleep"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], NL: T, SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], SPF: T, HNZ: ["healthnz-he7012", "healthnz-he1099"], TWN: T, CFA: T, UNICEF: T },
     note: "How long differs: at least 6 months (NHS, HSE, AAP, CPS, SPF, UNICEF); 6 months to a year (RCN, SST; HPB, quoting AAP, says at least 6 months, preferably a year); NL says your baby can get used to their own room from about 6 months. AEP, HNZ, TWN and CFA give no end age.",
     carriedFrom: { band: "0-3m", topic: "sleep", id: "X6" } },
   {"id":"X7","section":"where","safety":true,"text":"Use a firm, flat mattress that fits the cot, with a fitted sheet.","says":{"1177":["se-1177-plotslig-spadbarnsdod"],"NHS":["nhs-sids"],"HSE":["hse-cot-death"],"AAP":["aap-safe-sleep"],"CPS":["cps-safe-sleep"],"RCN":["rcn-safe-sleep"],"SST":["sst-forebyg-vuggedoed-2023"],"AEP":["aep-smsl"],"SPF":["spf-sommeil-bebe"],"HNZ":["healthnz-he1099"],"TWN":["hpa-child-health-handbook-2026"],"UY":["ucc-hola-bebe"],"CFA":["cfa-safe-sleep"],"UNICEF":["unicef-baby-sleep"]},"carriedFrom":{"band":"0-3m","topic":"sleep","id":"X7"}},
@@ -337,9 +341,24 @@ export const POINTS: Point[] = [
   {"id":"X20","section":"smoke","safety":true,"text":"Offering a dummy at sleep times may lower the risk of SIDS; if breastfeeding, wait until it is going well.","says":{"1177":["se-1177-plotslig-spadbarnsdod"],"NHS":["nhs-sids"],"HSE":["hse-cot-death"],"AAP":["aap-safe-sleep"],"TWN":["hpa-child-health-handbook-2026"]},"note":"When to start: once breastfeeding is going well (HSE, AAP), or after 1 month (TWN).","carriedFrom":{"band":"0-3m","topic":"sleep","id":"X20"}},
   {"id":"X21","section":"smoke","safety":true,"text":"Never hang a dummy on a cord or clip, or put necklaces, bibs or cords on or near a sleeping baby.","says":{"HSE":["hse-cot-death"],"AAP":["aap-safe-sleep"],"CPS":["cps-safe-sleep"],"RCN":["rcn-safe-sleep"],"TWN":["hpa-child-health-handbook-2026"],"CFA":["cfa-safe-sleep"]},"note":"Cords near the cot: RCN says keep a 30 cm clear space around the cot, with nothing your baby can reach, such as blind cords, mosquito nets and electrical cords. CPS says that a playpen used for sleep when travelling should be away from blind or curtain cords and electrical cords.","carriedFrom":{"band":"0-3m","topic":"sleep","id":"X21"}},
   {"id":"X22","section":"bedshare","safety":true,"text":"Never fall asleep with your baby on a sofa or armchair.","says":{"NHS":["nhs-sids"],"HSE":["hse-cot-death"],"AAP":["aap-safe-sleep"],"CPS":["cps-safe-sleep"],"RCN":["rcn-safe-sleep"],"SST":["sst-sunde-boern-2019"],"TWN":["hpa-child-health-handbook-2026"]},"alsoIn":["feeding"],"note":"AAP: the risk is up to 67 times higher when a baby sleeps with someone on a couch, soft armchair or cushion.","carriedFrom":{"band":"0-3m","topic":"sleep","id":"X22"}},
-  { id: "X23", section: "bedshare", safety: true, text: "Most bodies say your baby's own cot, in your room, is still the safest place to sleep at this age; sharing your bed raises the risk.",
-    says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], NL: T, SST: ["sst-forebyg-vuggedoed-2023"], HNZ: ["healthnz-he7012", "healthnz-he1099"], TWN: T, CFA: T },
-    note: "Sweden's 1177 says something different: a baby who can turn over by themselves in their sleep, which many can at about 5 months, can sleep in your bed, placed level with your head. HSE says to avoid bed-sharing in the first 3 months, and on the same page that bed sharing can be dangerous and that the cot should be in your room for the first 6 months. NL says preferably not until 4 months, and to share safely if you choose to. AAP says the risk is 5 to 10 times higher under 4 months and advises a separate sleep space in your room for at least 6 months. NHS: for a baby born prematurely, follow safer sleep advice for a year from their due date. When never to share a bed, and never a sofa: see the points beside this one.",
+  { id: "X23", section: "bedshare", safety: true, text: "Sharing a bed: most bodies say your baby's own cot, in your room, is still the safest place to sleep at this age. Sweden's 1177 says a baby who can turn over by themselves in their sleep can sleep in your bed.",
+    says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], "1177": ["se-1177-barns-somn", "se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he7012", "healthnz-he1099"], TWN: T, CFA: T },
+    differ: [
+      { text: "Your baby's own cot, in your room, is the safest place to sleep.", bodies: ["NHS", "HSE", "AAP", "CPS", "SST", "HNZ", "TWN", "CFA"] },
+      { text: "Once your baby can turn over by themselves in their sleep, which many can at about 5 months, they can sleep in your bed, placed level with your head.", bodies: ["1177"] },
+    ],
+    detail: {
+      NHS: "The safest place for your baby to sleep is in a separate cot or Moses basket, in the same room as you for at least the first 6 months.",
+      HSE: "Your baby should sleep in a cot in the same room as you for at least the first 6 months. Bed sharing can be dangerous: it can increase your baby's risk of suffocation and cot death. HSE also says to avoid bed-sharing in the first 3 months, particularly if your baby was born prematurely or had a low birth weight.",
+      AAP: "Avoid bed sharing under any circumstances; share a room, not a bed, for at least the first 6 months. AAP says the risk while bed sharing is 5 to 10 times higher when a baby is younger than 4 months.",
+      CPS: "For the first 6 months, the safest place for your baby to sleep is on their back, in a crib, cradle or bassinet in your room. Bed sharing increases a baby's risk of SIDS and suffocation.",
+      SST: "The safest place for a baby to sleep is in their own bed in the same room as their parents, especially in the first 6 months and preferably for the whole first year.",
+      "1177": "Babies under three months sleep most safely in their own bed. The risk of sudden infant death falls as a baby gets a little older. At about 5 months many babies can turn over by themselves in their sleep; your baby can then sleep in your bed, but take care to put them level with your head.",
+      HNZ: "The safest place for all babies to sleep at night is in their own bed, bassinet, pēpi-pod or wahakura, close to parents or caregivers and in the same room.",
+      TWN: "Babies should not sleep with other people; sharing a room with parents, but not a bed, is advised.",
+      CFA: "Use a bed of your baby's own, in the same room as adults, and take care with sleeping beside your baby, where an adult's body can cover them or block their mouth or nose.",
+    },
+    note: "The Netherlands (NJi) isn't counted on either side: it says preferably not to share a bed until 4 months, gives no advice on bed sharing after that, and says your baby can get used to their own room from about 6 months. 1177 says, in a section about babies under three months, that alcohol or sedatives raise the risk further. NHS: for a baby born prematurely, follow safer sleep advice for a year from their due date. Whatever you decide, read the points beside this one: when never to share a bed, how to make sharing safer, and never a sofa or armchair.",
     carriedFrom: { band: "0-3m", topic: "sleep", id: "X23" } },
   {"id":"X24","section":"bedshare","safety":true,"text":"If you do share a bed, know how to make it safer (firm flat mattress, baby on their back, pillows and covers away).","says":{"NHS":["nhs-sids"],"AAP":["aap-safe-sleep"],"CPS":["cps-safe-sleep"],"RCN":["rcn-safe-sleep"],"NL":["nji-baby-slapen"],"SST":["sst-forebyg-vuggedoed-2023","sst-sunde-boern-2019"],"HNZ":["healthnz-he1099"]},"note":"Bodies add more conditions. NHS: no other babies, children or pets in the bed; make sure your baby can't fall out of bed or get trapped between the mattress and the wall; don't leave your baby alone in an adult bed. SST: no older siblings or pets in the bed; don't let your baby sleep between their parents at night, but between one of you and the baby's own cot, with no gap to fall into; your baby needs as much free space as in their own cot. CPS: an adult or an older child can roll over onto a baby. HNZ: if bed sharing happens, your baby should be in their own safe sleep space in the bed. The same bodies say when not to share a bed at all: see the next point.","carriedFrom":{"band":"0-3m","topic":"sleep","id":"X24"}},
   {"id":"X25","section":"bedshare","safety":true,"text":"Don't share a bed if you or your partner smoke, have drunk alcohol, or taken drugs or medicine that makes you drowsy, or if the baby was premature or small at birth.","says":{"1177":["se-1177-plotslig-spadbarnsdod"],"NHS":["nhs-sids"],"HSE":["hse-cot-death"],"AAP":["aap-safe-sleep"],"SST":["sst-sunde-boern-2019"],"HNZ":["healthnz-he1099"],"CFA":["cfa-safe-sleep"]},"note":"SST, HNZ and AAP also name being very tired. HNZ also names a baby who is unwell. 1177 says alcohol or sedatives raise the risk further, in a section about babies under three months.","carriedFrom":{"band":"0-3m","topic":"sleep","id":"X25"}},
@@ -361,7 +380,7 @@ export const POINTS: Point[] = [
 // Sections are this topic's own groups, each filed under one theme of the age page (themes.ts).
 export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
   { id: "normal", theme: "normal", title: "Sleep", intro: "What bodies describe as usual at this age. If something worries you, or your baby seems unwell, see When to get help." },
-  { id: "nightfeeds", theme: "normal", title: "Night feeds" },
+  { id: "nightfeeds", theme: "feeding", title: "Night feeds" },
   { id: "settling", theme: "calming", title: "Settling to sleep" },
   { id: "daynight", theme: "daynight", title: "Day and night" },
   { id: "position", theme: "safesleep", title: "Sleeping position" },
