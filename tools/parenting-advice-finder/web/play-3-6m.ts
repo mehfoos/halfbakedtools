@@ -349,7 +349,6 @@ export const TOPIC: TopicModule<BodyCode, Section> = {
 // Freshness rule (scope doc): pages with no date, or older than 10 years, are flagged on the site.
 export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = [
   { ref: "aap-language-4-7m", body: "AAP", flag: "last updated in 2009, so older than 10 years" },
-  { ref: "nhs-first-sounds-0-6m", body: "NHS", flag: "no date shown" },
   { ref: "nji-baby-spel", body: "NL", flag: "no date shown" },
   { ref: "nji-baby-hechting", body: "NL", flag: "no date shown" },
   { ref: "nji-baby-taal", body: "NL", flag: "no date shown" },
