@@ -766,7 +766,7 @@
       "ownerCopy": [
         {
           "file": "fss-food-storage.html",
-          "pending": true
+          "sha256": "8a57cfb6d2218d167195aa271416b0fa3b872cf69c194e5896af2df2d7fea68f"
         }
       ]
     },
@@ -787,7 +787,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_banana-and-raspberry-porridge.html",
-          "pending": true
+          "sha256": "d5bce266571ccab130a8254ef2ce6ef6a34a96584230815396d197d7af6d9633"
         }
       ]
     },
@@ -808,7 +808,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_healthy-beans-on-toast.html",
-          "pending": true
+          "sha256": "7451f7b05f63cf7090c9405031d9399bc4121b679d3ab7860bf9224d8f71ed98"
         }
       ]
     },
@@ -829,7 +829,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_chicken-pasta-with-peas.html",
-          "pending": true
+          "sha256": "8fb8c708acabaf9242caced1b672c596bbbb475ebb54e63e327eb68f8acc08ba"
         }
       ]
     },
@@ -871,7 +871,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_greek-salad.html",
-          "pending": true
+          "sha256": "5b6f9e0d5d5bce44d30362e93ef43c41424e61d2dc9f639542b5dabe1629f251"
         }
       ]
     },
@@ -892,7 +892,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_greek-yoghurt-and-raspberry-chill.html",
-          "pending": true
+          "sha256": "6b7d42e02fba934408a2eea816ab21a7d710d05197fc8218bcbf1a2a5bcc3272"
         }
       ]
     },
@@ -913,7 +913,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_toasted-oats-with-yoghurt-and-fruit.html",
-          "pending": true
+          "sha256": "3b30948f745fb478cd73b77675b02ed895e8f3d76880327a6f4f69d55ffe755a"
         }
       ]
     },
@@ -934,7 +934,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_three-bears-breakfast.html",
-          "pending": true
+          "sha256": "3d4f50d10c7172583ccc31aa1f39faac46cb2fd1bac7481eb398ceda969abc0a"
         }
       ]
     },
@@ -955,7 +955,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_perfect-pasta-and-tomato-sauce.html",
-          "pending": true
+          "sha256": "8f50a34ac3b80cfc609533dff2def3fafaff16944d539541c46694b5e0a517bd"
         }
       ]
     },
@@ -976,7 +976,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_mashed-avocado-cheese-on-toast.html",
-          "pending": true
+          "sha256": "96fc021b69eb06e509fe606acf4dec2d5163205b2b6b84d02abd2778ec5e7b61"
         }
       ]
     },
@@ -997,7 +997,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_courgette-and-tomato-vegetable-frittata.html",
-          "pending": true
+          "sha256": "ba760b4435fa5c1ac6ac33d278db2a1a34eb34d2a6b0e696e29a5b6fe0da1b5e"
         }
       ]
     },
@@ -1018,7 +1018,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_tuna-and-potato-salad.html",
-          "pending": true
+          "sha256": "7178981fa517627c1d4eee999b26c43104191faaaedc92d86e97a5e0748e495d"
         }
       ]
     },
@@ -1039,7 +1039,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_breakfast-fruit-salad.html",
-          "pending": true
+          "sha256": "1fc7959b928af3e6dc75bfcc182e467841a4007975157e3c7faae9fe470bc153"
         }
       ]
     },
@@ -1060,7 +1060,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_pakistani-saag-aloo.html",
-          "pending": true
+          "sha256": "d1073289756449477d9a6ac03a6c27d14bde67a162388693b1e5fd69e93a9b22"
         }
       ]
     },
