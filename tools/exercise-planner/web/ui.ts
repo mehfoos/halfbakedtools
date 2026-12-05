@@ -24,7 +24,7 @@ const GROUPS: { id: string; label: string; targets: Target[] }[] = [
 // option that is on by default, because the equipment presets (full gym, machines only...) are about what to add to
 // them, not whether bodyweight exercises are allowed (owner approved, 19 Nov 2026).
 const DEFAULTS: State = {
-  targets: [], equipment: [], bodyweight: true, max: 10, count: 3, overlap: 0.5, depth: 1, excluded: [],
+  targets: [], equipment: [], bodyweight: true, max: 5, count: 2, overlap: 0.5, depth: 1, excluded: [],
 };
 const DEPTHS = [0.5, 1, 2, 3];
 const OVERLAPS = [{ v: 0, label: "All different" }, { v: 0.5, label: "Some shared" }, { v: 1, label: "Any" }];
