@@ -14,7 +14,8 @@ export type Body = BodyOf<BodyCode>;
 
 // The sleep and play bodies, using each body's own feeding pages. The Netherlands Youth Institute has no milk-feeding
 // page for 0–3 months and Japan's agency none for parents, so neither is here; WHO's fact sheet is not a formal
-// guideline, so WHO isn't either (check R2).
+// guideline, so WHO isn't either (check R2). Singapore's sleep page is listed for one point only: waking a sleepy
+// newborn for feeds (independent misreading check, 5 Dec 2026, R3).
 export const BODIES: Body[] = [
   { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-bf-first-days", "nhs-bf-questions", "nhs-bottle-on-demand", "nhs-cluster-feeding", "nhs-burping-bf", "nhs-burping-bottle"] },
   { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-newborn-bf-routine", "hse-feeding-first-days", "hse-give-bottle", "hse-winding"] },
@@ -25,7 +26,7 @@ export const BODIES: Body[] = [
   { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-lactancia-demanda"] },
   { code: "SPF", name: "Santé publique France", country: "France", refs: ["spf-alimentation-0-4m", "spf-debuter-allaitement"] },
   { code: "NZFH", name: "National Centre for Early Prevention", country: "Germany", refs: ["nzfh-flaschenfuetterung"] },
-  { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-breastfeeding"] },
+  { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-breastfeeding", "hpb-baby-sleep"] },
   { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-amning", "se-1177-flaskmatning", "se-1177-hicka"] },
   { code: "HNZ", name: "Health New Zealand (Te Whatu Ora)", country: "New Zealand", refs: ["healthnz-he7012", "healthnz-starting-bf"] },
   { code: "BR", name: "Ministry of Health (Ministério da Saúde)", country: "Brazil", refs: ["br-caderneta-crianca-7ed"] },
@@ -43,14 +44,16 @@ export type Point = PointOf<BodyCode, Section>;
 
 const T = true;
 const NHS_BURP = ["nhs-burping-bf", "nhs-burping-bottle"];
+// Singapore's breastfeeding page. Its sleep page is cited only by the point on waking a sleepy newborn (O5).
+const HPB_BF = ["hpb-breastfeeding"];
 
 export const POINTS: Point[] = [
   // When to feed: hunger and fullness signs
   { id: "F1", section: "when", text: "Feed your baby whenever they show signs of hunger, rather than on a fixed schedule. This is called responsive or on-demand feeding, for breast and bottle.",
-    says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-newborn-bf-routine"], AAP: ["aap-how-often-how-much"], CPS: T, RCN: ["rcn-bf-how-often", "rcn-giving-bottle"], SST: T, AEP: T, SPF: T, NZFH: T, HPB: T, "1177": ["se-1177-amning", "se-1177-flaskmatning"], HNZ: ["healthnz-he7012"], BR: T, TWN: T, UY: T, UNICEF: ["unicef-how-often-feed"] },
-    note: "The American Academy of Pediatrics: babies born early or with some medical conditions may need scheduled feeds set by their paediatrician. UNICEF and the Spanish Paediatric Association: don't try to stretch out the time between feeds. Bodies pair feeding on demand with a number of feeds to expect in the first weeks, and several say a sleepy newborn may need waking for feeds: see How often." },
+    says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-newborn-bf-routine"], AAP: ["aap-how-often-how-much"], CPS: T, RCN: ["rcn-bf-how-often", "rcn-giving-bottle"], SST: T, AEP: T, SPF: T, NZFH: T, HPB: HPB_BF, "1177": ["se-1177-amning", "se-1177-flaskmatning"], HNZ: ["healthnz-he7012"], BR: T, TWN: T, UY: T, UNICEF: ["unicef-how-often-feed"] },
+    note: "The American Academy of Pediatrics: babies born early or with some medical conditions may need scheduled feeds set by their paediatrician. UNICEF and the Spanish Paediatric Association: don't try to stretch out the time between feeds. Bodies pair feeding on demand with a number of feeds to expect in the first weeks, and several say a sleepy newborn may need waking for feeds: see How often. Germany's centre says to feed on demand on its bottle-feeding page; its page on bonding says a planned day, with regular times for feeding, changing and sleep, gives a baby security." },
   { id: "F2", section: "when", text: "Watch for early hunger signs, such as rooting (turning the head with the mouth open), sucking on hands or fingers, mouth movements and restlessness.",
-    says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], RCN: ["rcn-bf-how-often", "rcn-baby-cues"], SST: T, AEP: T, SPF: ["spf-alimentation-0-4m"], NZFH: T, HPB: T, "1177": ["se-1177-flaskmatning"], HNZ: ["healthnz-starting-bf"], TWN: T },
+    says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], RCN: ["rcn-bf-how-often", "rcn-baby-cues"], SST: T, AEP: T, SPF: ["spf-alimentation-0-4m"], NZFH: T, HPB: HPB_BF, "1177": ["se-1177-flaskmatning"], HNZ: ["healthnz-starting-bf"], TWN: T },
     note: "Each body lists slightly different signs. 1177 shows them in stages: first stirring, opening the mouth and rooting, then hands to the mouth and small sounds, and crying last." },
   { id: "F3", section: "when", text: "Crying is a late sign of hunger: try to feed before your baby cries, as a crying baby is harder to feed.",
     says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], RCN: ["rcn-bf-how-often"], AEP: T, SPF: ["spf-alimentation-0-4m"], HNZ: ["healthnz-starting-bf"], TWN: T, UY: T },
@@ -59,7 +62,7 @@ export const POINTS: Point[] = [
     says: { NHS: ["nhs-bottle-on-demand"], HSE: ["hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], SST: T, AEP: T, "1177": ["se-1177-flaskmatning"], HNZ: ["healthnz-he7012"] },
     note: "The same bodies also say to feed your baby whenever they show hunger signs (see the first point). For breastfeeding, NHS says it's fine to feed whenever your baby is hungry or you just want a cuddle, and that you can't overfeed a breastfed baby; the Spanish Paediatric Association says that if a baby breastfeeds when not really hungry, that's fine. NHS's bottle-feeding page says that if your baby has been fed recently, hunger is unlikely to be the cause of crying. 1177 (bottle feeding): try not to use the bottle to comfort your baby; hold them instead and let them suck on your clean finger, a dummy or their thumb. Crying also has its own point on checking the basics, under Calming and settling." },
   { id: "F5", section: "when", text: "Watch for signs your baby is full, such as slower sucking, letting go of the nipple or teat, turning away or relaxing, and let them end the feed.",
-    says: { NHS: ["nhs-bottle-on-demand", "nhs-cluster-feeding"], HSE: ["hse-give-bottle"], RCN: ["rcn-bf-how-often", "rcn-giving-bottle"], SST: T, AEP: T, SPF: ["spf-alimentation-0-4m"], NZFH: T, HPB: T, "1177": ["se-1177-amning", "se-1177-flaskmatning"], HNZ: ["healthnz-he7012"], BR: T, TWN: T, UNICEF: ["unicef-how-often-feed"] },
+    says: { NHS: ["nhs-bottle-on-demand", "nhs-cluster-feeding"], HSE: ["hse-give-bottle"], RCN: ["rcn-bf-how-often", "rcn-giving-bottle"], SST: T, AEP: T, SPF: ["spf-alimentation-0-4m"], NZFH: T, HPB: HPB_BF, "1177": ["se-1177-amning", "se-1177-flaskmatning"], HNZ: ["healthnz-he7012"], BR: T, TWN: T, UNICEF: ["unicef-how-often-feed"] },
     note: "A newborn who is very sleepy and feeds little is covered under How often (waking for feeds). How to tell if your baby is getting enough milk is on the bodies' own pages, linked at the end of this theme." },
   { id: "F6", section: "when", text: "Responding to your baby's hunger signs helps them feel safe and secure.",
     says: { HSE: ["hse-feeding-first-days"], RCN: ["rcn-baby-cues"], NZFH: T },
@@ -70,7 +73,7 @@ export const POINTS: Point[] = [
 
   // How often
   { id: "O1", section: "often", text: "Newborns need to feed often.",
-    says: { NHS: ["nhs-bf-first-days", "nhs-bf-questions"], HSE: ["hse-newborn-bf-routine", "hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], CPS: T, RCN: ["rcn-bf-how-often", "rcn-giving-bottle"], SST: T, AEP: T, SPF: T, NZFH: T, HPB: T, "1177": ["se-1177-amning"], HNZ: T, BR: T, TWN: T, UY: T, UNICEF: ["unicef-how-often-feed"] },
+    says: { NHS: ["nhs-bf-first-days", "nhs-bf-questions"], HSE: ["hse-newborn-bf-routine", "hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], CPS: T, RCN: ["rcn-bf-how-often", "rcn-giving-bottle"], SST: T, AEP: T, SPF: T, NZFH: T, HPB: HPB_BF, "1177": ["se-1177-amning"], HNZ: T, BR: T, TWN: T, UY: T, UNICEF: ["unicef-how-often-feed"] },
     detail: {
       NHS: "Breastfed: at least 8 to 12 feeds every 24 hours in the first few weeks; every 1 to 3 hours in the first few days.",
       HSE: "Breastfed: commonly 10 to 12 feeds in 24 hours in the early days, which may go down to 8.",
@@ -88,30 +91,31 @@ export const POINTS: Point[] = [
     },
     note: "NHS, Ireland's HSE, the American Academy of Pediatrics, the Danish Health Authority, Germany's centre, 1177, Health New Zealand, Taiwan, Uruguay and UNICEF give the reason: a newborn's stomach is small. Santé publique France's two pages give different figures (see What each body says)." },
   { id: "O2", section: "often", text: "Some days or evenings your baby will want to feed much more often (cluster feeding). This is normal, often during a growth spurt.",
-    says: { NHS: ["nhs-cluster-feeding"], HSE: ["hse-newborn-bf-routine", "hse-feeding-first-days"], CPS: T, RCN: ["rcn-bf-how-often"], SST: T, AEP: T, SPF: ["spf-debuter-allaitement"], HPB: T, "1177": ["se-1177-amning"], HNZ: T, UNICEF: ["unicef-how-often-feed"] },
+    says: { NHS: ["nhs-cluster-feeding"], HSE: ["hse-newborn-bf-routine", "hse-feeding-first-days"], CPS: T, RCN: ["rcn-bf-how-often"], SST: T, AEP: T, SPF: ["spf-debuter-allaitement"], HPB: HPB_BF, "1177": ["se-1177-amning"], HNZ: T, UNICEF: ["unicef-how-often-feed"] },
     note: "Growth spurts: Ireland's HSE at about 2 to 3 weeks; Singapore's Health Promotion Board at about 2 to 6 weeks and 3 months. NHS: cluster feeding usually happens in the first 3 to 4 months, by day or night; you can cluster feed formula, but take care not to overfeed. Evenings: Ireland's HSE, the Canadian Paediatric Society, the Danish Health Authority and the Spanish Paediatric Association. Health New Zealand, 1177, Singapore's Health Promotion Board and UNICEF add that frequent feeding doesn't mean you have too little milk; the Danish Health Authority cautions that a baby who wants to feed all the time can be a sign of a poor latch and too little milk." },
   { id: "O3", section: "often", text: "Feeds tend to space out as your baby grows, and a pattern often appears over the first weeks.",
     says: { NHS: ["nhs-bf-first-days", "nhs-bf-questions"], HSE: ["hse-newborn-bf-routine"], AAP: ["aap-how-often-how-much"], RCN: ["rcn-bf-how-often"], SST: T, AEP: T, SPF: ["spf-alimentation-0-4m"], "1177": ["se-1177-amning"], HNZ: ["healthnz-starting-bf"], BR: T, UNICEF: ["unicef-how-often-feed"] },
     note: "UNICEF: very few babies feed at regular intervals." },
   { id: "O4", section: "often", text: "When breastfeeding, let your baby feed for as long as they want: there's no need to time feeds.",
-    says: { NHS: ["nhs-bf-first-days"], HSE: ["hse-newborn-bf-routine"], CPS: T, RCN: ["rcn-bf-how-often"], SST: T, AEP: T, SPF: ["spf-debuter-allaitement"], HPB: T, "1177": ["se-1177-amning"], HNZ: ["healthnz-he7012"], BR: T, UY: T, UNICEF: ["unicef-how-often-feed"] },
+    says: { NHS: ["nhs-bf-first-days"], HSE: ["hse-newborn-bf-routine"], CPS: T, RCN: ["rcn-bf-how-often"], SST: T, AEP: T, SPF: ["spf-debuter-allaitement"], HPB: HPB_BF, "1177": ["se-1177-amning"], HNZ: ["healthnz-he7012"], BR: T, UY: T, UNICEF: ["unicef-how-often-feed"] },
     note: "Singapore's Health Promotion Board and Health New Zealand's web page give about 20 to 30 minutes on one breast as a guide (the Health Promotion Board also says to avoid looking at the clock); UNICEF calls a set 20 or 30 minutes misinformation. Health New Zealand is listed for its Well Child book, which says let your baby feed for as long as they want." },
   { id: "O5", section: "often", text: "In the first days and weeks, don't let a sleepy newborn go too long without a feed: some babies need waking for feeds.",
-    says: { CPS: T, RCN: ["rcn-bf-how-often"], SST: T, AEP: T, "1177": ["se-1177-amning"], UY: T, UNICEF: ["unicef-how-often-feed"] },
+    says: { CPS: T, RCN: ["rcn-bf-how-often"], SST: T, AEP: T, HPB: ["hpb-baby-sleep"], "1177": ["se-1177-amning"], UY: T, UNICEF: ["unicef-how-often-feed"] },
     detail: {
       CPS: "In the first few days it's not uncommon for babies to need waking for a feed; if this goes on into the second week, talk to your doctor.",
       RCN: "Most healthy, thriving babies wake by themselves for feeds. A baby who is sleepy in the early weeks might need waking for breastfeeds until they wake more often by themselves.",
       SST: "Some babies may need waking to reach 8 breastfeeds in 24 hours. Once your baby has started to gain weight, there's no need to wake them at night.",
       AEP: "Newborns shouldn't go more than 3 hours without a feed, even at night. Healthy babies who are gaining weight well don't need waking at night.",
+      HPB: "Feed your baby often until they regain the weight lost after birth or start to gain weight; you might have to wake them after they have slept for a 4-hour stretch. Once the weight is regained, you can stop waking them, unless your doctor has advised you to continue. From its sleep page.",
       "1177": "Most babies wake and show they're hungry, but some newborns are so tired that they need waking to breastfeed.",
       UY: "At least 8 feeds a day, without letting more than 4 hours pass.",
       UNICEF: "Make sure your newborn feeds at least every 2 to 3 hours. After the first few days or weeks, if weight gain is on track, it's usually fine not to wake them at night, but check with your baby's health provider.",
     },
-    note: "How long is too long differs between bodies (see What each body says). The Canadian Paediatric Society, Raising Children Network and UNICEF say to check with a health professional. The American Academy of Pediatrics: if your baby is having trouble gaining weight, don't wait too long between feeds, even if it means waking them. Santé publique France's sleep page says to avoid waking a sleeping baby; it says this about not imposing a sleep schedule and doesn't mention feeds." },
+    note: "How long is too long differs between bodies (see What each body says). The Canadian Paediatric Society, Raising Children Network and UNICEF say to check with a health professional. The American Academy of Pediatrics: if your baby is having trouble gaining weight, don't wait too long between feeds, even if it means waking them. Santé publique France's sleep page says to avoid waking a sleeping baby; it says this about not imposing a sleep schedule and doesn't mention feeds. The Spanish Paediatric Association's own pages differ: its breastfeeding page gives the 3 hours shown here, while its sleep page says parents shouldn't wake a baby to feed unless their paediatrician advises it. Why a newborn may be very sleepy: Raising Children Network names jaundice, an infection, or pain medicines used during the birth; the Danish Health Authority says jaundice can make a baby listless, so they must be woken for feeds; UNICEF names medicines given during the birth. If your newborn is unusually sleepy, hard to wake or not feeding, see the point on a very sleepy newborn at the end of this theme, and under When to get help." },
 
   // Night feeds and rest
   { id: "N1", section: "night", text: "Night feeds are normal and needed in the early months.",
-    says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-newborn-bf-routine", "hse-feeding-first-days"], RCN: ["rcn-bf-how-often"], SST: T, AEP: T, SPF: ["spf-debuter-allaitement"], HPB: T, "1177": ["se-1177-amning"], HNZ: T, BR: T, TWN: T, UNICEF: ["unicef-how-often-feed"] },
+    says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-newborn-bf-routine", "hse-feeding-first-days"], RCN: ["rcn-bf-how-often"], SST: T, AEP: T, SPF: ["spf-debuter-allaitement"], HPB: HPB_BF, "1177": ["se-1177-amning"], HNZ: T, BR: T, TWN: T, UNICEF: ["unicef-how-often-feed"] },
     note: "When breastfeeding, night feeds help build your milk supply (NHS, Ireland's HSE, 1177). Raising Children Network: having your baby in your room at night helps you catch early hunger signs. Brazil: put the cot beside your bed to make night feeds easier. If you feed in your bed, or on a sofa or armchair, see the safe sleep points at the end of this theme." },
   { id: "N2", section: "night", text: "A bigger feed won't make your baby go longer before the next feed or sleep longer at night.",
     says: { NHS: ["nhs-bottle-on-demand"], HSE: ["hse-feeding-first-days"] },
@@ -166,7 +170,7 @@ export const POINTS: Point[] = [
     note: "The American Academy of Pediatrics and 1177: not every baby burps; if no burp comes after several minutes, carry on feeding and don't worry (American Academy of Pediatrics)." },
   { id: "W4", section: "wind", text: "Bringing up a little milk while burping is normal.",
     says: { NHS: NHS_BURP, AAP: ["aap-burping"], RCN: ["rcn-wind"], NZFH: T, "1177": ["se-1177-hicka", "se-1177-flaskmatning"] },
-    note: "Spitting up a lot, and reflux, are for your health visitor, nurse or doctor: see the bodies' own pages linked below." },
+    note: "Spitting up a lot, and reflux, are for your health visitor, nurse or doctor: see the bodies' own pages linked below. Babies who spit up a lot should still sleep on their backs: see Safe sleep, Sleeping position." },
   { id: "W5", section: "wind", text: "Keep your baby upright for a while after a feed.",
     says: { HSE: ["hse-winding"], AAP: ["aap-burping"], "1177": ["se-1177-flaskmatning"] },
     note: "The American Academy of Pediatrics: for 10 to 15 minutes. 1177 says this to help with wind in the first months. For sleep, still lay your baby on their back." },
@@ -202,7 +206,7 @@ export const SECTIONS: { id: Section; theme: "feeding"; title: string; intro?: s
 export const SIGNPOSTS: TopicModule<BodyCode, Section>["signposts"] = [
   { section: "safety", kind: "feeding", says: {
     NHS: ["nhs-bf-first-days"], HSE: ["hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], CPS: T, RCN: ["rcn-giving-bottle"], SST: T, AEP: T,
-    SPF: ["spf-alimentation-0-4m"], NZFH: T, HPB: T, "1177": ["se-1177-amning"], HNZ: ["healthnz-starting-bf"], BR: T, TWN: T, UY: T, UNICEF: ["unicef-how-often-feed"] } },
+    SPF: ["spf-alimentation-0-4m"], NZFH: T, HPB: HPB_BF, "1177": ["se-1177-amning"], HNZ: ["healthnz-starting-bf"], BR: T, TWN: T, UY: T, UNICEF: ["unicef-how-often-feed"] } },
 ];
 
 /** This topic, for the age page (themes.ts, age-0-3m.ts). */

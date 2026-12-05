@@ -40,7 +40,7 @@ const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -
 const flagText = FLAGS.map((f) => `${f.t.BODY[f.body].name}, ${f.t.title.toLowerCase()} page (${f.flag})`).join("; ");
 const countries = new Set(TOPICS.flatMap((t) => t.bodies.map((b) => b.country)).filter((c) => c !== "International"));
 const translatedCountries = [...new Set(TOPICS.flatMap((t) => t.bodies.filter((b) => t.translated.includes(b.code)).map((b) => b.country)))];
-const LAST_CHECKED = "crying 29 November 2026; sleep 3 December 2026; play and development 5 December 2026; feeding 5 December 2026";
+const LAST_CHECKED = "5 December 2026, for all four topics";
 const errorUrl = site.issueUrl("", "Parenting Advice Finder: error on Babies, 0 to 3 months");
 ---
 <ToolLayout slug="parenting-advice-finder" page="index">
@@ -115,7 +115,7 @@ const errorUrl = site.issueUrl("", "Parenting Advice Finder: error on Babies, 0 
           {sp?.kind === "help" && (
             <div class="signpost sans">
               <p><strong>If you're worried about your baby's health, see your doctor or your local health service.</strong></p>
-              <p>The signs that need medical advice, and how urgently, differ between bodies, so this site doesn't list them. These bodies' own pages do: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+              <p>The signs that need medical advice, and how urgently, differ between bodies, so this site doesn't list them, apart from the point on a very sleepy newborn in this theme. These bodies' own pages do: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
             </div>
           )}
           {sp?.kind === "feeding" && (

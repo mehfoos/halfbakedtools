@@ -138,7 +138,7 @@ export const POINTS: Point[] = [
   // Tummy time and moving
   { id: "M1", section: "moving", text: "Give your baby tummy time every day from birth, only while they are awake and you are watching.",
     says: { NHS: ["nhs-baby-moves", "nhs-keep-active"], HSE: ["hse-tummy-time", "hse-play-0-6m"], AAP: ["aap-how-active", "aap-tummy-to-play"], CPS: ["cps-playtime", "cps-physical-activity"], RCN: ["rcn-play-newborns", "rcn-movement-play"], SST: T, AEP: ["aep-ejercicios"], SPF: ["spf-activite-physique"], HPB: ["hpb-help-develop"], "1177": T, HNZ: ["nzmoh-slmmsw-0-3m", "healthnz-he7012"], BR: T, UY: T, UNICEF: ["unicef-baby-tips"], WHO: T },
-    note: "The Spanish Paediatric Association's page passes on a Ministry of Health video." },
+    note: "Not every body states both conditions. The Canadian Paediatric Society and 1177 say only while your baby is awake; Singapore's Health Promotion Board says only when you are around; UNICEF, New Zealand's Ministry of Health poster and Brazil's handbook (for 0 to 2 months) suggest tummy time without stating either. The Spanish Paediatric Association's page passes on a Ministry of Health video." },
   { id: "M2", section: "moving", text: "Start with short spells of tummy time and build up.",
     says: { NHS: ["nhs-baby-moves", "nhs-keep-active"], HSE: ["hse-tummy-time"], AAP: ["aap-tummy-to-play"], RCN: ["rcn-movement-play"], UY: T },
     detail: { RCN: "Start with 1 to 2 minutes.", HSE: "Begin with 2 to 3 minutes at a time.", AAP: "3 to 5 minutes, 2 to 3 times a day.", NHS: "Little and often is best to begin with.", UY: "A few minutes." } },
@@ -185,7 +185,7 @@ export const POINTS: Point[] = [
   // Development
   { id: "N1", section: "normal", text: "Every baby develops at their own pace.",
     says: { NL: ["nji-baby-taal"], NZFH: ["nzfh-kommunizieren"], "1177": T, UY: T },
-    note: "The Danish Health Authority says this of the first smile: most babies smile on purpose at about 5 to 6 weeks, some earlier, some later." },
+    note: "The Danish Health Authority says this of the first smile: most babies smile on purpose at about 5 to 6 weeks, some earlier, some later. If you're worried about how your baby is developing, moving or hearing, talk to your doctor or child health nurse: bodies' own pages on the signs to get checked are linked below." },
 ];
 
 export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [

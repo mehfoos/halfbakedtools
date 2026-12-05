@@ -4,6 +4,8 @@
 // every body whose own page says it for babies aged 0–3 months, and the reference ids where it says it. Labels are
 // worked out by labelFor() from the agreement rules in ../DECISIONS.md. Writing rules as for crying: one claim per
 // point; never a claim no body makes; numbers only where a body states them, and then per body in "detail".
+// Independent misreading check (5 Dec 2026, findings R1–R24, all accepted by the owner): limits the bodies attach were
+// added as notes, and two points were added (a very sleepy newborn; back sleeping and spitting up).
 import type { ThemeId } from "./themes.ts";
 import { helpers, type Body as BodyOf, type Point as PointOf, type TopicModule } from "./points.ts";
 
@@ -14,19 +16,21 @@ export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body. HNZ is Health New Zealand's pamphlet and the 2017 Ministry of Health poster, counted
 // once (owner, 29 Nov 2026). The NL body for sleep is NJi (owner, 29 Nov 2026), not the crying topic's Thuisarts and JGZ.
+// The Canadian and Swedish crying pages and the Australian breastfeeding page are listed only for the point on a very
+// sleepy newborn (P6), which is where those bodies say it.
 export const BODIES: Body[] = [
   { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-helping-baby-sleep", "nhs-sids"] },
   { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-newborn-sleep", "hse-cot-death"] },
   { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-getting-baby-to-sleep", "aap-safe-sleep"] },
-  { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-healthy-sleep", "cps-safe-sleep"] },
-  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-newborn-sleep", "rcn-responsive-settling", "rcn-safe-sleep"] },
+  { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-healthy-sleep", "cps-safe-sleep", "cps-colic-crying"] },
+  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-newborn-sleep", "rcn-responsive-settling", "rcn-safe-sleep", "rcn-bf-how-often"] },
   { code: "NL", name: "Netherlands Youth Institute (NJi)", country: "Netherlands", refs: ["nji-baby-slapen"] },
   { code: "SST", name: "Danish Health Authority (Sundhedsstyrelsen)", country: "Denmark", refs: ["sst-sunde-boern-2019", "sst-forebyg-vuggedoed-2023"] },
   { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-sueno-bebes", "aep-smsl"] },
   { code: "SPF", name: "Santé publique France", country: "France", refs: ["spf-sommeil-bebe"] },
   { code: "NZFH", name: "National Centre for Early Prevention", country: "Germany", refs: ["nzfh-schlaf"] },
   { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-baby-sleep"] },
-  { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-barns-somn", "se-1177-plotslig-spadbarnsdod"] },
+  { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-barns-somn", "se-1177-plotslig-spadbarnsdod", "se-1177-spadbarnskolik"] },
   { code: "HNZ", name: "Health New Zealand (Te Whatu Ora), with the Ministry of Health poster", country: "New Zealand", refs: ["nzmoh-slmmsw-0-3m", "healthnz-he1099"] },
   { code: "BR", name: "Ministry of Health (Ministério da Saúde)", country: "Brazil", refs: ["br-caderneta-crianca-7ed"] },
   { code: "TWN", name: "Health Promotion Administration", country: "Taiwan", refs: ["hpa-child-health-handbook-2026"] },
@@ -41,7 +45,7 @@ export const { BODY, bodiesOf, refsOf, labelFor } = helpers(BODIES);
 export const TRANSLATED: BodyCode[] = ["NL", "SST", "AEP", "SPF", "NZFH", "1177", "BR", "TWN", "UY", "CFA"];
 
 export type Section =
-  | "normal" | "settling" | "daynight" | "yourself" | "help"
+  | "normal" | "settling" | "daynight" | "yourself" | "sleepy" | "help"
   | "position" | "where" | "bedding" | "temperature" | "smoke" | "bedshare" | "out" | "other";
 export type Point = PointOf<BodyCode, Section>;
 
@@ -49,7 +53,7 @@ const T = true;
 
 export const POINTS: Point[] = [
   { id: "W1", section: "normal", text: "Newborns sleep a lot: around 14 to 18 hours in 24 hours, including naps. The figures differ between bodies.",
-    note: "Sleeping a lot doesn't mean feeds can wait: in the first days and weeks, some newborns need waking for feeds (see Feeding, How often). If you're worried about how much your baby sleeps, see When to get help.",
+    note: "Sleeping a lot doesn't mean feeds can wait: in the first days and weeks, some newborns need waking for feeds (see Feeding, How often). Some bodies say a newborn can be very sleepy because of jaundice, an infection or medicines given during the birth. If your newborn is unusually sleepy, hard to wake or not feeding, or you're worried about how much your baby sleeps, see When to get help.",
     says: { NHS: ["nhs-helping-baby-sleep"], HSE: ["hse-newborn-sleep"], AAP: ["aap-getting-baby-to-sleep"], CPS: ["cps-healthy-sleep"], RCN: ["rcn-newborn-sleep"], NL: T, SST: ["sst-sunde-boern-2019"], AEP: ["aep-sueno-bebes"], SPF: T, HPB: T, "1177": ["se-1177-barns-somn"], HNZ: ["nzmoh-slmmsw-0-3m"], BR: T, UY: T, UNICEF: T, WHO: T },
     detail: {
       NHS: "Around 18 hours.",
@@ -100,7 +104,7 @@ export const POINTS: Point[] = [
     says: { NHS: ["nhs-helping-baby-sleep"], CPS: ["cps-healthy-sleep"], RCN: ["rcn-responsive-settling"], NL: T, SST: ["sst-sunde-boern-2019"], "1177": ["se-1177-barns-somn"], UY: T } },
   { id: "S5", section: "settling", text: "Ways to soothe to sleep include rocking, patting, shushing or singing, a sling, and a dummy.",
     says: { NHS: ["nhs-sids"], CPS: ["cps-healthy-sleep"], RCN: ["rcn-responsive-settling"], NL: T, SST: ["sst-sunde-boern-2019"], HPB: T, "1177": ["se-1177-barns-somn"] },
-    note: "On when to start a dummy, CPS says wait until breastfeeding is going well. If your baby falls asleep in a sling, keep their face visible and uncovered, and move them to a flat cot when you can: see Safe sleep, Out and about." },
+    note: "On when to start a dummy, CPS says wait until breastfeeding is going well. If your baby falls asleep in a sling, keep their face visible and uncovered, and move them to a firm, flat surface on their back as soon as you can: see Safe sleep, Out and about. RCN describes patting a baby who is lying on their side in the cot: as you feel them relax, roll them onto their back." },
   { id: "S6", section: "settling", text: "Put your baby down drowsy but awake.",
     says: { HSE: ["hse-newborn-sleep"], CPS: ["cps-healthy-sleep"], AEP: ["aep-sueno-bebes"] },
     note: "HSE says \"when possible\". AAP and HPB give this advice only from 4 months." },
@@ -143,12 +147,31 @@ export const POINTS: Point[] = [
     says: { RCN: ["rcn-responsive-settling"], SST: ["sst-sunde-boern-2019"], UNICEF: T } },
   { id: "P4", section: "yourself", text: "Sleep problems at this age usually pass.",
     says: { NL: T, SST: ["sst-sunde-boern-2019"], UNICEF: T } },
+  { id: "P6", section: "sleepy", safety: true, alsoIn: ["feeding"], text: "If your newborn is unusually sleepy, hard to wake or not feeding, get medical advice. If your baby will not wake up, call your emergency number.",
+    says: { NHS: ["nhs-sids"], HSE: ["hse-newborn-sleep"], CPS: ["cps-colic-crying"], RCN: ["rcn-bf-how-often"], SST: ["sst-sunde-boern-2019"], "1177": ["se-1177-spadbarnskolik"], BR: T },
+    note: "How urgently differs between bodies, and they don't all name the same signs: each body's own words are below. NHS, 1177 and BR treat some of these signs as an emergency; HSE, CPS, RCN and SST say to talk to a doctor, nurse or midwife. The CPS and 1177 lines come from their pages on crying, and the RCN line from its page on breastfeeding. Other signs that need medical advice aren't listed on this site: see the bodies' own pages linked under Crying in When to get help.",
+    detail: {
+      NHS: "Call 999 if your baby will not wake up. Get an urgent GP appointment or contact 111 if you're worried about your baby or think they might be ill.",
+      HSE: "Talk to a GP or public health nurse if your newborn has jaundice (yellowing of the skin) and is very sleepy. HSE lists this as non-urgent advice.",
+      CPS: "Make an appointment with your doctor if your baby isn't behaving as usual (for example, sleeping more or less than usual) or isn't eating or growing normally.",
+      RCN: "A baby who is sleepy in the early weeks might be so because of jaundice, an infection, or pain medicines used during the birth, and might need waking for breastfeeds: speak with your midwife, child and family health nurse or lactation consultant.",
+      SST: "Jaundice can make a baby listless, so they must be woken for feeds. Talk to your health visitor if your baby's skin looks yellow or your baby seems listless (p. 12).",
+      "1177": "Go to an emergency department straight away if your baby isn't their usual self: for example listless, not wanting to eat, crying in a different way, whimpering or moaning.",
+      BR: "Lists a baby who is very sleepy and hard to wake, and a baby who can't feed, among the danger signs for babies under 2 months. If it's hard to get your baby to the emergency service, call 192 (p. 23).",
+    } },
   { id: "P5", section: "help", text: "If you're worried about your baby's sleep, talk to your health visitor, nurse or doctor.",
     says: { NHS: ["nhs-helping-baby-sleep"], HSE: ["hse-newborn-sleep"], NL: T, SPF: T, NZFH: T, "1177": ["se-1177-barns-somn"], UNICEF: T } },
   { id: "X1", section: "position", safety: true, text: "Put your baby on their back for every sleep, day and night.",
     says: { NHS: ["nhs-sids"], HSE: ["hse-newborn-sleep"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], SPF: T, NZFH: T, "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he1099"], BR: T, TWN: T, UY: T, CFA: T, UNICEF: T } },
   { id: "X2", section: "position", safety: true, text: "Side-sleeping is not safe.",
     says: { HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], "1177": ["se-1177-plotslig-spadbarnsdod"] } },
+  { id: "X37", section: "position", safety: true, text: "Back sleeping is safest even for babies who spit up a lot: healthy babies don't choke from lying on their backs.",
+    says: { AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"] },
+    note: "HSE gives a related fact: cot death isn't caused by vomiting or choking. Spitting up a lot, and reflux, are for your health visitor, nurse or doctor to advise on: see Feeding.",
+    detail: {
+      AAP: "Babies will not choke when they're on their backs, because their airway anatomy and gag reflex keep that from happening. Even babies with reflux disease (GERD) should sleep flat on their backs.",
+      CPS: "Even babies who spit up a lot are safer sleeping on their backs. Healthy babies will naturally swallow or cough up fluids.",
+    } },
   { id: "X3", section: "position", safety: true, text: "Always put your baby down to sleep on their back. Once they can roll both ways by themselves, you don't need to turn them back if they roll over in their sleep.",
     says: { NHS: ["nhs-sids"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"] },
     note: "NHS: until then, move your baby onto their back if they roll. RCN gives 4 to 6 months for rolling easily both ways. AAP: make sure there are no blankets, pillows, soft toys or bumpers in the cot." },
@@ -156,7 +179,8 @@ export const POINTS: Point[] = [
     says: { HSE: ["hse-newborn-sleep"], AAP: ["aap-safe-sleep"], NL: T, SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], HPB: T, "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["nzmoh-slmmsw-0-3m"], BR: T, WHO: T },
     note: "Only WHO gives an amount (at least 30 minutes a day); AAP gives a build-up to 15 to 30 minutes a day by 7 weeks." },
   { id: "X5", section: "position", safety: true, text: "To avoid a flat head, alternate which way your baby's head faces when on their back.",
-    says: { HSE: ["hse-newborn-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], HPB: T, "1177": ["se-1177-plotslig-spadbarnsdod"] } },
+    says: { HSE: ["hse-newborn-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], HPB: T, "1177": ["se-1177-plotslig-spadbarnsdod"] },
+    note: "TWN: no pillows for babies under 1, even ones with a hollow or hole in the middle. For pillows and positioners in the cot, see Bedding." },
   { id: "X6", section: "where", safety: true, text: "Your baby should sleep in their own cot or sleep space, in the same room as you.",
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], NL: T, SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], SPF: T, NZFH: T, "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he1099"], BR: T, TWN: T, CFA: T, UNICEF: T },
     note: "How long differs: at least 6 months (NHS, HSE, AAP, CPS, SPF, UNICEF); 6 months to a year (RCN, SST); the first months (NL, BR); under 3 months (1177). NZFH and HNZ say own bed only." },
@@ -165,10 +189,11 @@ export const POINTS: Point[] = [
   { id: "X31", section: "where", safety: true, text: "Use a cot that meets safety standards, and follow its instructions.",
     says: { AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SPF: T, CFA: T } },
   { id: "X8", section: "bedding", safety: true, text: "Don't use nests, pods, positioners, wedges or inclined sleepers.",
-    says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], CFA: T } },
+    says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], CFA: T },
+    note: "Nursing pillows: HPB says don't let your baby fall asleep on nursing pillows or pillow-like lounging pads; AAP says don't use products for sleep that aren't sold for infant sleep, and its examples are a branded nursing pillow and a branded lounger. Hammocks: CPS lists baby hammocks among products it doesn't recommend for sleep, and HPB says baby hammocks and sarong cradles aren't safe for babies to sleep in unsupervised; BR's handbook, by contrast, speaks of putting the baby's cot or hammock beside the parents' bed. CPS also lists bedside sleepers that attach to an adult bed." },
   { id: "X9", section: "bedding", safety: true, text: "Keep the cot clear: no pillows, duvets, bumpers, soft toys or loose bedding.",
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], SPF: T, NZFH: T, HNZ: ["healthnz-he1099"], BR: T, TWN: T, UY: T, CFA: T, UNICEF: T },
-    note: "SST: no pillow, loose blankets or toys; it suggests a light baby duvet (see the blankets point)." },
+    note: "SST: no pillow, loose blankets or toys; it suggests a light baby duvet (see the blankets point). AAP: no weighted blankets, sleepers, swaddles or other weighted objects on or near your baby. Surfaces: RCN lists sheepskin or lamb's wool underlays, beanbags and waterbeds as unsafe to sleep on; NZFH says pillows and fur rugs don't belong in a baby's bed." },
   { id: "X10", section: "bedding", safety: true, text: "Keep your baby's face and head uncovered.",
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], RCN: ["rcn-safe-sleep"], SPF: T, "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he1099"], BR: T, TWN: T, UY: T, UNICEF: T } },
   { id: "X11", section: "bedding", safety: true, text: "Put your baby feet to foot: feet at the bottom of the cot.",
@@ -176,7 +201,7 @@ export const POINTS: Point[] = [
   { id: "X12", section: "bedding", safety: true, text: "Blankets: bodies differ on whether a light blanket can be used.",
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], SPF: T, "1177": ["se-1177-barns-somn"], BR: T, UY: T, CFA: T },
     differ: [{ text: "No blankets.", bodies: ["AAP", "CPS", "SPF", "BR", "CFA"] }, { text: "A light blanket, or a light baby duvet, can be used.", bodies: ["NHS", "HSE", "RCN", "SST", "1177", "UY"] }],
-    note: "Bodies that allow a blanket say it must not be loose. HSE: tuck blankets in loosely but securely, no higher than your baby's shoulders, with your baby's feet at the foot of the cot. NHS: no loose blankets. SST: avoid loose blankets; a light baby duvet that fits the cot.",
+    note: "Bodies that allow a blanket say it must not be loose. HSE: tuck blankets in loosely but securely, no higher than your baby's shoulders, with your baby's feet at the foot of the cot. NHS: no loose blankets. RCN: lightweight coverings tucked in securely at your baby's chest level, with their feet at the bottom of the cot, or a safe infant sleeping bag instead. SST: avoid loose blankets; a light baby duvet that fits the cot.",
     detail: {
       SST: "A light baby duvet the baby can kick off.",
       "1177": "Pyjamas and a thin blanket.",
@@ -204,7 +229,8 @@ export const POINTS: Point[] = [
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], "1177": ["se-1177-plotslig-spadbarnsdod"], TWN: T },
     note: "When to start: once breastfeeding is going well (HSE, AAP), or after 1 month (TWN)." },
   { id: "X21", section: "smoke", safety: true, text: "Never hang a dummy on a cord or clip, or put necklaces, bibs or cords on or near a sleeping baby.",
-    says: { HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], BR: T, TWN: T, CFA: T } },
+    says: { HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], BR: T, TWN: T, CFA: T },
+    note: "Cords near the cot: RCN says keep a 30 cm clear space around the cot, with nothing your baby can reach, such as blind cords, mosquito nets and electrical cords. CPS says that a playpen used for sleep when travelling should be away from blind or curtain cords and electrical cords." },
   { id: "X22", section: "bedshare", safety: true, text: "Never fall asleep with your baby on a sofa or armchair.",
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SST: ["sst-sunde-boern-2019"], TWN: T },
     note: "AAP: the risk is up to 67 times higher when a baby sleeps with someone on a couch, soft armchair or cushion.",
@@ -213,23 +239,38 @@ export const POINTS: Point[] = [
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], NL: T, SST: ["sst-sunde-boern-2019"], "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he1099"], TWN: T, CFA: T },
     note: "How strongly differs: AAP says never; HSE says avoid it in the first 3 months, NL until 4 months; HNZ and TWN say it isn't recommended; CFA says take care." },
   { id: "X24", section: "bedshare", safety: true, text: "If you do share a bed, know how to make it safer (firm flat mattress, baby on their back, pillows and covers away).",
-    says: { NHS: ["nhs-sids"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], NL: T, SST: ["sst-forebyg-vuggedoed-2023"], HNZ: ["healthnz-he1099"] } },
+    says: { NHS: ["nhs-sids"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], NL: T, SST: ["sst-forebyg-vuggedoed-2023", "sst-sunde-boern-2019"], HNZ: ["healthnz-he1099"] },
+    note: "Bodies add more conditions. NHS: no other babies, children or pets in the bed; make sure your baby can't fall out of bed or get trapped between the mattress and the wall; don't leave your baby alone in an adult bed. SST: no older siblings or pets in the bed; don't let your baby sleep between their parents at night, but between one of you and the baby's own cot, with no gap to fall into; your baby needs as much free space as in their own cot. CPS: an adult or an older child can roll over onto a baby. HNZ: if bed sharing happens, your baby should be in their own safe sleep space in the bed. The same bodies say when not to share a bed at all: see the next point." },
   { id: "X25", section: "bedshare", safety: true, text: "Don't share a bed if you or your partner smoke, have drunk alcohol, or taken drugs or medicine that makes you drowsy, or if the baby was premature or small at birth.",
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], SST: ["sst-sunde-boern-2019"], "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he1099"], CFA: T },
-    note: "SST and HNZ also name being very tired." },
+    note: "SST, HNZ and AAP also name being very tired. HNZ also names a baby who is unwell." },
   { id: "X26", section: "bedshare", safety: true, text: "You can bring your baby into your bed to feed or comfort them, but put them back in their own cot before you sleep.",
     says: { HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], "1177": ["se-1177-plotslig-spadbarnsdod"] },
     note: "AAP: if there is any chance you might fall asleep while your baby is in your bed, take away pillows, blankets and anything else that could cover your baby, and move your baby back to their own sleep space as soon as you wake. Falling asleep with your baby on a sofa or armchair is far more dangerous: see the point on sofas and armchairs.",
     alsoIn: ["feeding"] },
   { id: "X34", section: "bedshare", safety: true, text: "Don't let your baby sleep on their tummy on you, unless you're awake.",
-    says: { SST: ["sst-forebyg-vuggedoed-2023"], TWN: T } },
-  { id: "X27", section: "out", safety: true, text: "Car seats, slings, bouncers and prams aren't for sleep: if your baby falls asleep in one, move them to a flat cot when you can.",
-    says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"] } },
-  { id: "X28", section: "out", safety: true, text: "In a sling or carrier, keep your baby's face visible and uncovered.",
-    says: { NHS: ["nhs-sids"], CPS: ["cps-safe-sleep"] } },
+    says: { SST: ["sst-forebyg-vuggedoed-2023"], TWN: T },
+    note: "The exception is SST's: only if you are awake yourself can your baby sleep on their tummy on your chest. TWN gives no exception." },
+  { id: "X27", section: "out", safety: true, text: "Car seats, bouncers, swings and slings aren't for sleep: if your baby falls asleep in one, move them to a firm, flat surface on their back as soon as you can.",
+    says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"] },
+    note: "Bodies differ on prams: NHS, SST and 1177 treat a pram as a place a baby can sleep (SST: once your baby is gaining weight and thriving, and don't cover the pram's opening with a cloth, which traps heat); RCN, AAP and CPS list prams or strollers with the places that aren't for sleep. Swings are named by AAP, CPS and RCN. HSE and CPS give the reason: sleeping in a sitting position can make it harder for a baby to breathe.",
+    detail: {
+      NHS: "It's OK for your baby to fall asleep in a car seat while you are travelling, but take them out as soon as you get to where you're going. NHS speaks only of car seats.",
+      HSE: "Never leave your baby unsupervised in a sitting device, such as a car seat, baby seat, baby carrier or sling.",
+      AAP: "If your baby falls asleep in a car seat, stroller, swing, infant carrier or sling, move them to a firm sleep surface on their back as soon as possible.",
+      CPS: "Names high chairs, baby swings, bouncers, strollers and car seats. If your baby falls asleep in a car seat or stroller, move them to a crib, cradle or bassinet when you arrive at your destination.",
+      RCN: "Lists prams, slings, swings, bouncers and child car seats as unsafe sleep surfaces. On long drives, check your baby's breathing and take regular breaks.",
+    } },
+  { id: "X28", section: "out", safety: true, text: "In a sling or carrier, keep your baby upright, held close and tight, with their face visible and uncovered and their chin off their chest.",
+    says: { NHS: ["nhs-sids"], CPS: ["cps-safe-sleep"] },
+    note: "Both bodies say to keep your baby's face visible. Upright, close, tight and chin off the chest are NHS's rules. NHS: it isn't safe to feed your baby while they are in a sling; take them out to feed. HSE: never leave your baby unsupervised in a baby carrier or sling.",
+    detail: {
+      NHS: "Tight enough to hug your baby close to your body; in view, so you can see your baby's face at all times; close enough to kiss their head; keep their chin off their chest; support their back so it is comfortably upright. Don't let the material cover your baby's head. It's not safe to feed your baby while they are in a sling.",
+      CPS: "Always keep your baby's face visible, and make sure it isn't pressed into your body, your clothes or the carrier. Young or premature babies have poor neck control and are at higher risk of suffocating. Watch for overheating.",
+    } },
   { id: "X29", section: "other", safety: true, text: "Swaddling is optional; if you swaddle, keep your baby on their back, don't wrap too tightly, and stop when they start trying to roll.",
     says: { AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], HPB: T, TWN: T },
-    note: "NHS says don't swaddle when sharing a bed." },
+    note: "NHS says don't swaddle when sharing a bed. AAP: don't use weighted swaddles, or put weighted objects such as rice bags inside a swaddle." },
   { id: "X30", section: "other", safety: true, text: "Products claiming to prevent SIDS, and breathing monitors, don't prevent it.",
     says: { HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], RCN: ["rcn-safe-sleep"] } },
   { id: "X32", section: "other", safety: true, text: "Tell everyone who looks after your baby about safe sleep.",
@@ -257,6 +298,7 @@ export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: str
   { id: "out", theme: "safesleep", title: "Out and about" },
   { id: "other", theme: "safesleep", title: "Other safe-sleep advice" },
   { id: "yourself", theme: "yourself", title: "Coping with broken nights" },
+  { id: "sleepy", theme: "help", title: "A very sleepy newborn" },
   { id: "help", theme: "help", title: "Sleep" },
 ];
 
