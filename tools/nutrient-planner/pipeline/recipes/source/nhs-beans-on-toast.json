@@ -1,0 +1,111 @@
+{
+  "id": "nhs-beans-on-toast",
+  "title": "Brainy beans on toast",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-beans-on-toast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 red pepper",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352",
+        "bls:g482100",
+        "frida:740"
+      ],
+      "grams": 60,
+      "state": "raw",
+      "measure": {
+        "text": "4 spring onions",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-535",
+      "grams": 420,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tin (420g) reduced-salt and reduced-sugar baked beans"
+      }
+    },
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "150g mushrooms"
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 272,
+      "state": "raw",
+      "measure": {
+        "text": "16 cherry tomatoes",
+        "usda": 170457,
+        "portion": "cherry",
+        "portionGrams": 17,
+        "count": 16
+      }
+    },
+    {
+      "food": "cofid:11-981",
+      "alt": [
+        "usda:172688"
+      ],
+      "grams": 128,
+      "state": "as sold",
+      "measure": {
+        "text": "4 medium slices wholemeal bread",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 4,
+        "assume": "USDA's slice of whole-wheat bread taken as a medium slice"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "4 teaspoons lower-fat spread",
+      "why": "no published teaspoon weight for a UK lower-fat spread (about 1 teaspoon a serving)"
+    },
+    {
+      "text": "freshly ground black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "3 tablespoons water (in the method)",
+      "why": "water"
+    }
+  ],
+  "steps": [
+    "Soften the pepper and spring onions in a pan with a little water until it has evaporated.",
+    "Add the beans, mushrooms and tomatoes and heat gently, stirring, until the beans are piping hot.",
+    "Serve on the toast."
+  ]
+}

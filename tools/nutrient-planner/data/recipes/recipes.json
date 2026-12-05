@@ -1027,6 +1027,644 @@
    "safety": []
   },
   {
+   "id": "nhs-banana-raspberry-porridge",
+   "title": "Creamy banana porridge with mish-mash raspberries",
+   "servings": 6,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-banana-raspberry-porridge",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/banana-and-raspberry-porridge/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:frida-59",
+     "alt": [
+      "cofid:11-788",
+      "frida:59",
+      "fineli:153",
+      "bls:c133000"
+     ],
+     "name": "Oats, rolled, average values",
+     "grams": 200,
+     "state": "dry",
+     "measure": {
+      "text": "200g porridge oats"
+     }
+    },
+    {
+     "food": "blend:skimmed-milk",
+     "alt": [
+      "blend:skimmed-milk-2",
+      "usda:173432",
+      "frida:1596",
+      "fineli:29211",
+      "bls:m113100",
+      "cofid:12-307",
+      "ciqual:19051",
+      "bls:m111100"
+     ],
+     "name": "Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim)",
+     "grams": 310.7,
+     "state": "as sold",
+     "measure": {
+      "text": "300ml skimmed milk",
+      "usda": 173432,
+      "portion": "cup",
+      "portionGrams": 245,
+      "ml": 300
+     }
+    },
+    {
+     "food": "blend:banana",
+     "alt": [
+      "usda:173944",
+      "cofid:14-318",
+      "cnf:1704",
+      "frida:3",
+      "fineli:11049",
+      "bls:f503100",
+      "kfcdb:h0370000000a",
+      "japan:07107"
+     ],
+     "name": "Bananas",
+     "grams": 272,
+     "state": "raw",
+     "measure": {
+      "text": "2 large ripe bananas",
+      "usda": 173944,
+      "portion": "large (8\" to 8-7/8\" long)",
+      "portionGrams": 136,
+      "count": 2
+     }
+    },
+    {
+     "food": "blend:raspberries",
+     "alt": [
+      "usda:167755",
+      "cofid:14-375",
+      "afcd:f007619",
+      "cnf:1747",
+      "frida:1850",
+      "bls:f302100",
+      "kfcdb:h1150000000a"
+     ],
+     "name": "Raspberries",
+     "grams": 200,
+     "state": "raw",
+     "measure": {
+      "text": "200g raspberries (thawed if frozen)"
+     }
+    }
+   ],
+   "steps": [
+    "Simmer the oats in the milk and water, stirring, until thick (a few minutes).",
+    "Mash the bananas; stir half into the porridge and squash the raspberries into the rest.",
+    "Serve in 6 bowls topped with the yoghurt and the raspberry mixture."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "750ml water",
+     "why": "water"
+    },
+    {
+     "text": "4 tablespoons 0%-fat Greek yoghurt",
+     "why": "no published weight for a tablespoon of this yoghurt; a topping (about 2 teaspoons a serving)"
+    }
+   ]
+  },
+  {
+   "id": "nhs-beans-on-toast",
+   "title": "Brainy beans on toast",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-beans-on-toast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/healthy-beans-on-toast/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 red pepper",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:170005",
+     "alt": [
+      "cofid:13-352",
+      "bls:g482100",
+      "frida:740"
+     ],
+     "name": "Spring onions, raw",
+     "grams": 60,
+     "state": "raw",
+     "measure": {
+      "text": "4 spring onions",
+      "usda": 170005,
+      "portion": "medium (4-1/8\" long)",
+      "portionGrams": 15,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-535",
+     "alt": [],
+     "name": "Baked beans, canned in tomato sauce, reduced sugar, reduced salt",
+     "grams": 420,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tin (420g) reduced-salt and reduced-sugar baked beans"
+     }
+    },
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "150g mushrooms"
+     }
+    },
+    {
+     "food": "blend:cofid-13-519",
+     "alt": [
+      "cofid:13-519",
+      "kfcdb:f1860010000a"
+     ],
+     "name": "Tomatoes, cherry, raw",
+     "grams": 272,
+     "state": "raw",
+     "measure": {
+      "text": "16 cherry tomatoes",
+      "usda": 170457,
+      "portion": "cherry",
+      "portionGrams": 17,
+      "count": 16
+     }
+    },
+    {
+     "food": "cofid:11-981",
+     "alt": [
+      "usda:172688"
+     ],
+     "name": "Wholemeal bread",
+     "grams": 128,
+     "state": "as sold",
+     "measure": {
+      "text": "4 medium slices wholemeal bread",
+      "usda": 172688,
+      "portion": "slice",
+      "portionGrams": 32,
+      "count": 4,
+      "assume": "USDA's slice of whole-wheat bread taken as a medium slice"
+     }
+    }
+   ],
+   "steps": [
+    "Soften the pepper and spring onions in a pan with a little water until it has evaporated.",
+    "Add the beans, mushrooms and tomatoes and heat gently, stirring, until the beans are piping hot.",
+    "Serve on the toast."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "4 teaspoons lower-fat spread",
+     "why": "no published teaspoon weight for a UK lower-fat spread (about 1 teaspoon a serving)"
+    },
+    {
+     "text": "freshly ground black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "3 tablespoons water (in the method)",
+     "why": "water"
+    }
+   ]
+  },
+  {
+   "id": "nhs-chicken-pasta-peas",
+   "title": "Chicken pasta with peas",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-chicken-pasta-peas",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/chicken-pasta-with-peas/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:u168927",
+     "alt": [
+      "cofid:11-716",
+      "usda:168927",
+      "cnf:4522",
+      "ciqual:9810",
+      "frida:305"
+     ],
+     "name": "Pasta, dry, unenriched",
+     "grams": 350,
+     "state": "dry",
+     "measure": {
+      "text": "350g pasta (any shape)"
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 175,
+     "state": "raw",
+     "measure": {
+      "text": "175g frozen peas"
+     }
+    },
+    {
+     "food": "blend:chicken-breast",
+     "alt": [
+      "usda:171477",
+      "afcd:f002590"
+     ],
+     "name": "Chicken breast (roasted)",
+     "grams": 175,
+     "state": "cooked",
+     "measure": {
+      "text": "175g cooked chicken, chopped into small chunks",
+      "assume": "cut not given: roast chicken breast"
+     }
+    },
+    {
+     "food": "usda:173472",
+     "alt": [
+      "cnf:4891"
+     ],
+     "name": "Horseradish, prepared",
+     "grams": 15,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon horseradish",
+      "usda": 173472,
+      "portion": "tbsp",
+      "portionGrams": 15,
+      "count": 1,
+      "assume": "taken as prepared horseradish (the jarred kind)"
+     }
+    }
+   ],
+   "steps": [
+    "Boil the pasta until just tender, adding the peas for the last 2 to 3 minutes.",
+    "Drain, return to the pan and stir in the chicken, horseradish, crème fraîche, parsley and pepper.",
+    "Warm gently until everything is heated through."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 tablespoon crème fraîche",
+     "why": "no published weight for a tablespoon of crème fraîche (under a teaspoon a serving)"
+    },
+    {
+     "text": "1 tablespoon fresh parsley, chopped",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "a pinch of salt in the cooking water (in the method)",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-greek-salad",
+   "title": "Greek-style salad",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-greek-salad",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/greek-salad/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:u167747",
+     "alt": [
+      "usda:167747",
+      "frida:268",
+      "bls:f601600",
+      "japan:07156"
+     ],
+     "name": "Lemon juice, raw",
+     "grams": 24,
+     "state": "raw",
+     "measure": {
+      "text": "juice of half lemon",
+      "usda": 167747,
+      "portion": "lemon yields",
+      "portionGrams": 48,
+      "count": 0.5
+     }
+    },
+    {
+     "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
+     "name": "Olive oil",
+     "grams": 27,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tablespoons olive oil",
+      "usda": 171413,
+      "portion": "tablespoon",
+      "portionGrams": 13.5,
+      "count": 2
+     }
+    },
+    {
+     "food": "blend:cofid-13-519",
+     "alt": [
+      "cofid:13-519",
+      "kfcdb:f1860010000a"
+     ],
+     "name": "Tomatoes, cherry, raw",
+     "grams": 200,
+     "state": "raw",
+     "measure": {
+      "text": "200g cherry tomatoes"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 red onion",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1,
+      "assume": "size not given: medium; the tables' onion, not a red onion"
+     }
+    },
+    {
+     "food": "blend:cucumber",
+     "alt": [
+      "usda:168409",
+      "afcd:f003320",
+      "cnf:2363",
+      "ciqual:20019",
+      "frida:388",
+      "fineli:346",
+      "bls:g520100"
+     ],
+     "name": "Cucumber",
+     "grams": 150.5,
+     "state": "raw",
+     "measure": {
+      "text": "half a cucumber",
+      "usda": 168409,
+      "portion": "cucumber (8-1/4\")",
+      "portionGrams": 301,
+      "count": 0.5
+     }
+    },
+    {
+     "food": "usda:169094",
+     "alt": [
+      "cnf:1613",
+      "frida:251"
+     ],
+     "name": "Olives, ripe, canned (small-extra large)",
+     "grams": 35.2,
+     "state": "as sold",
+     "measure": {
+      "text": "8 olives",
+      "usda": 169094,
+      "portion": "large",
+      "portionGrams": 4.4,
+      "count": 8,
+      "assume": "kind and size not given: ripe (black) olives, large"
+     }
+    },
+    {
+     "food": "blend:feta",
+     "alt": [
+      "usda:173420",
+      "cofid:12-525"
+     ],
+     "name": "Feta",
+     "grams": 100,
+     "state": "as sold",
+     "measure": {
+      "text": "100g reduced-fat Greek-style salad cheese (feta)",
+      "assume": "the tables have full-fat feta only, so fat and energy are overstated"
+     }
+    }
+   ],
+   "steps": [
+    "Mix the lemon juice, oil, oregano and pepper.",
+    "Toss with the tomatoes, onion, cucumber and olives.",
+    "Crumble the cheese over the top."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "0.5 teaspoon dried oregano",
+     "why": "herb"
+    },
+    {
+     "text": "large pinch of black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-panjabi-dhal",
+   "title": "Panjabi dhal",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-panjabi-dhal",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/panjabi-dhal/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:frida-1799",
+     "alt": [
+      "frida:1799",
+      "kfcdb:d020001c021a"
+     ],
+     "name": "Lentils, red, dried, raw",
+     "grams": 50,
+     "state": "dry",
+     "measure": {
+      "text": "50g red split lentils"
+     }
+    },
+    {
+     "food": "cofid:13-098",
+     "alt": [],
+     "name": "Beans, mung, dahl, dried, raw",
+     "grams": 170,
+     "state": "dry",
+     "measure": {
+      "text": "170g split mung dhal"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "1 large onion",
+      "usda": 170000,
+      "portion": "large",
+      "portionGrams": 150,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 12,
+     "state": "raw",
+     "measure": {
+      "text": "4 garlic cloves",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 4
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 28.4,
+     "state": "as sold",
+     "measure": {
+      "text": "30ml rapeseed oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "ml": 30
+     }
+    }
+   ],
+   "steps": [
+    "Simmer the lentils and mung dhal in the water with the turmeric (and salt if used), partly covered, for about 15 minutes.",
+    "Fry the cumin seeds in the oil, then the onion and garlic until soft, then the chillies.",
+    "Stir this into the lentils, bring back to the boil and serve topped with coriander."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1.5 litres water",
+     "why": "water"
+    },
+    {
+     "text": "4 green chillies",
+     "why": "seasoning; USDA's green chilli weight is for a larger pepper than a UK green chilli"
+    },
+    {
+     "text": "1 teaspoon salt (optional)",
+     "why": "optional in the recipe"
+    },
+    {
+     "text": "1.5 teaspoons turmeric",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon cumin seeds",
+     "why": "spice"
+    },
+    {
+     "text": "fresh coriander (to serve)",
+     "why": "herb"
+    }
+   ]
+  },
+  {
    "id": "oats-peanut-butter-banana-vegan",
    "title": "Oat porridge with peanut butter, banana and raisins (made with water)",
    "servings": 1,

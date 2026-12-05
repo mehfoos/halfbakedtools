@@ -1,0 +1,79 @@
+{
+  "id": "nhs-chicken-pasta-peas",
+  "title": "Chicken pasta with peas",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-chicken-pasta-peas",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 350,
+      "state": "dry",
+      "measure": {
+        "text": "350g pasta (any shape)"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 175,
+      "state": "raw",
+      "measure": {
+        "text": "175g frozen peas"
+      }
+    },
+    {
+      "food": "blend:chicken-breast",
+      "grams": 175,
+      "state": "cooked",
+      "measure": {
+        "text": "175g cooked chicken, chopped into small chunks",
+        "assume": "cut not given: roast chicken breast"
+      }
+    },
+    {
+      "food": "usda:173472",
+      "alt": [
+        "cnf:4891"
+      ],
+      "grams": 15,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon horseradish",
+        "usda": 173472,
+        "portion": "tbsp",
+        "portionGrams": 15,
+        "count": 1,
+        "assume": "taken as prepared horseradish (the jarred kind)"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 tablespoon crème fraîche",
+      "why": "no published weight for a tablespoon of crème fraîche (under a teaspoon a serving)"
+    },
+    {
+      "text": "1 tablespoon fresh parsley, chopped",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "a pinch of salt in the cooking water (in the method)",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Boil the pasta until just tender, adding the peas for the last 2 to 3 minutes.",
+    "Drain, return to the pan and stir in the chicken, horseradish, crème fraîche, parsley and pepper.",
+    "Warm gently until everything is heated through."
+  ]
+}

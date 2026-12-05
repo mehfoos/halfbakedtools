@@ -388,14 +388,20 @@ const basisLists = (s: typeof uk) => {
     <summary>Recipes <span class="summary-note">the "only combinations that include a recipe" box, and how a recipe's values are worked out</span></summary>
     <div class="details-body">
       <p>
-        <strong>Where the recipes come from.</strong> The recipes are a fixed list of twenty. The page doesn't create or
-        change recipes; it only chooses among them. Each one is a file listing its foods, the grams of each, the state they
-        are weighed in (raw, dry, cooked or as sold) and a few short steps
+        <strong>Where the recipes come from.</strong> The recipes are a fixed list; the page doesn't create or
+        change recipes, it only chooses among them. Each one is a file listing its foods, the grams of each, the state they
+        are weighed in (raw, dry, cooked or as sold) and a short method
         (<a href="https://github.com/mehfoos/halfbakedtools/tree/main/tools/nutrient-planner/pipeline/recipes/source">the recipe files</a>).
-        They were drafted by an AI assistant from the foods in the tables, not taken from published recipes, so there is no
-        recipe source to cite; nothing records where their amounts came from, and they have not been tested in a kitchen.
-        They will be replaced by published recipes from reputable sources, cited here, with amounts only scaled up or down.
-      </p>
+        Recipes are being replaced by published ones, starting with NHS Healthier Families recipes, each linked and cited
+        with the recipe. A published recipe keeps its own ingredients and amounts; its values are for one of its servings,
+        and its method is summarised in this site's words, so follow the full recipe. Amounts given as spoons, counts or
+        millilitres are turned into grams with USDA's portion weights for the same food <Fragment set:html={cite("usda-sr")} />
+        and standard measures (1 fl oz = 29.573 53 mL, 1 cup = 8 fl oz, 1 tablespoon = ½ fl oz = 3 teaspoons) <Fragment set:html={cite("nist-hb44-c")} />.
+        Where the recipe leaves something open (a size, the kind of olive) or the tables lack the exact food, the recipe says
+        what was assumed. Water, seasonings, herbs and optional ingredients, and anything without a published weight for its
+        measure, are listed as "not counted" with the reason. The other recipes, marked as such, were drafted by an AI
+        assistant from the foods in the tables, not taken from published recipes; nothing records where their amounts came
+        from, and they have not been tested in a kitchen.</p>
       <p>
         <strong>Food safety.</strong> Steps for safe cooking are not written recipe by recipe: they come from a short list of
         rules, each taken from official advice and added to every recipe holding that kind of food. Any recipe with a cooked
@@ -403,8 +409,8 @@ const basisLists = (s: typeof uk) => {
         throughout and reheat only once <Fragment set:html={cite("fsa-cooking")} />. Poultry and pork: cook all the way
         through; burgers and mince: not rare or pink <Fragment set:html={cite("fsa-cooking")} />. Cooked rice: cool it
         quickly (ideally within 1 hour), keep it in the fridge, eat it within 24 hours and never reheat it more than once <Fragment set:html={cite("fss-rice")} />.
-        A recipe holding raw meat, fish or egg, or dried pulses (such as red kidney beans), is not offered until a cited
-        rule covers it. The rules follow the ingredients, not the steps, so a dish heated from foods listed as raw or as
+        A recipe holding raw meat, fish or egg is not offered until a cited rule covers it; nor is one holding dried pulses
+        (such as red kidney beans), unless it is a published recipe, whose own method says how to cook them. The rules follow the ingredients, not the steps, so a dish heated from foods listed as raw or as
         sold (porridge, baked beans on toast) gets no food-safety step.
       </p>
       <p>
@@ -431,11 +437,13 @@ const basisLists = (s: typeof uk) => {
         not from the recipe. Oily fish in a recipe counts toward the
         daily oily-fish cap together with any oily fish eaten loose. A recipe is one to two servings a day, in halves (never
         half a serving, never three portions of one dish). The box is not offered for children's
-        portions yet. There are few recipes so far (twenty, all simple dishes with few ingredients), so few sets meet every target; more are being added.
+        portions yet. There are few recipes so far (twenty-five), so few sets meet every target; more are being added.
       </p>
       <p>
-        Recipes list each ingredient in the state it is eaten in, matching the food's own name (a cooked food's entry where
-        the table has one), so the table's values already allow for that cooking. They do not model what happens when a
+        Recipes written for the site list each ingredient in the state it is eaten in, matching the food's own name (a cooked
+        food's entry where the table has one), so the table's values already allow for that cooking. Published recipes keep
+        their published amounts, which are often raw or dry (dried lentils, uncooked pasta), and use the table's raw or dry
+        entry for them, so vitamins lost in cooking are not taken off. They do not model what happens when a
         food is cooked together with others, such as vitamins lost to a stew's liquid, so values for a cooked dish can be
         off in those nutrients.
       </p>
@@ -531,6 +539,7 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+        <li><strong>5 Dec 2026:</strong> the first five published recipes (NHS Healthier Families) added, with their amounts as published, a link to each, and what was assumed or not counted.</li>
         <li><strong>5 Dec 2026:</strong> recipes now carry food-safety steps from cited official advice (Food Standards Agency, Food Standards Scotland), chosen by the foods they hold; recipes with raw meat, fish or egg, or dried pulses, are not offered. The methods page now says where the recipes come from.</li>
         <li><strong>29 Nov 2026:</strong> the recipes so far were written for this site, not taken from published recipes, and have not been tested in a kitchen; each now says so. Their steps now say to heat food until steaming hot all the way through and to reheat cooked rice only once. They will be replaced by recipes based on published ones.</li>
         <li><strong>29 Nov 2026:</strong> recipes no longer need the Blended table: each ingredient lists the same food in several tables, and the first one loaded is used. Fixed: recipes whose ingredients are not eaten as they are (oats, for example) had been left out of "Only combinations that include a recipe" since 28 Nov.</li>

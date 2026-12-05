@@ -16,6 +16,18 @@ The exact copies of the documents used for checking are kept in [`sources/`](../
 | Food-label reference intakes | Checked | Regulation (EU) No 1169/2011, Annex XIII Part B | 10 Nov 2026 |
 | Amino acids (all standards) | Checked | WHO/FAO/UNU (2007) Technical Report Series 935, Table 23 and section 8.4 (page 150) | 10 Nov 2026 |
 
+## Published recipes (checked 5 Dec 2026)
+
+- Ingredient lines and servings of the five NHS Healthier Families recipes (`pipeline/recipes/source/nhs-*.json`) read
+  from each page's own recipe data (schema.org `recipeIngredient`, `recipeYield`) in the owner's Chrome, 5 Dec 2026,
+  and copied word for word into each ingredient's `measure.text`; owner's copies `nhs-hf_<page>.html`.
+- 15 USDA portion weights used for spoons and counts checked with `check_portions.py` against SR Legacy
+  `food_portion.csv` (archived zip, SHA-256 b8081729…6fd0, matching `usda-sr`): 15 checked, 0 mismatches.
+- Measures from NIST Handbook 44 (2026), Appendix C: 1 fl oz = 29.573 53 mL (p. C-16); 1 cup = 8 fl oz exactly,
+  1 tablespoon = ½ fl oz = 3 teaspoons exactly, about 15 mL (p. C-26).
+- Food-safety quotes in `safety.json` found word for word on the FSA page and, for rice, in the "Rice" section of
+  Food Standards Scotland's "Food storage" page (the old "Rice" address now leads there), 5 Dec 2026.
+
 ## Household unit weights (checked 18 Nov 2026)
 
 Checked against the archived USDA SR Legacy download (`FoodData_Central_sr_legacy_food_csv_2018-04.zip`, release

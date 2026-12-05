@@ -744,18 +744,18 @@
       },
       "ownerCopy": [
         {
-          "file": "fsa-cooking-your-food.pdf",
-          "pending": true
+          "file": "fsa-cooking-your-food.html",
+          "sha256": "241b9de59154edcbc1b134ed65a2e73f8f015d5e9e03c7284dd2cdbedcac9072"
         }
       ]
     },
     {
       "id": "fss-rice",
       "pre": "Food Standards Scotland,",
-      "title": "Rice",
+      "title": "Food storage",
       "style": "quoted",
-      "post": "Food safety at home (no date on the page).",
-      "url": "https://www.foodstandards.gov.scot/consumers/food-safety/at-home/rice",
+      "post": "Section \"Rice\" (no date on the page).",
+      "url": "https://www.foodstandards.gov.scot/consumer-advice/food-safety/food-safety-in-the-kitchen/food-storage",
       "licence": "© Crown copyright, Open Government Licence v3.0",
       "usedFor": "Food-safety step added to recipes with cooked rice: cooling, storing and reheating",
       "accessed": "2026-12-05",
@@ -765,8 +765,134 @@
       },
       "ownerCopy": [
         {
-          "file": "fss-rice.pdf",
-          "pending": true
+          "file": "fss-rice.html",
+          "sha256": "4fcfd43ea733e37dcf8a2ef2c270f67c69f07d3f13707b3961400b74a22956f8"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-banana-raspberry-porridge",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Creamy banana porridge with mish-mash raspberries",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/banana-and-raspberry-porridge/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_banana-and-raspberry-porridge.html",
+          "sha256": "b23ca0e982c1958cb2787479a3e23050a93ca8361fca6ba0518e917b26984d70"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-beans-on-toast",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Brainy beans on toast",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/healthy-beans-on-toast/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_healthy-beans-on-toast.html",
+          "sha256": "659c37dd580d8cbbfaaaf67c2da239e85354cdef0d56db5e9d626e10d3f4619b"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-chicken-pasta-peas",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Chicken pasta with peas",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/chicken-pasta-with-peas/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_chicken-pasta-with-peas.html",
+          "sha256": "2cc2ac758bf1dcca38f402d4efbe10d352b4a9c605c4de869ca80e8030a1d7fd"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-panjabi-dhal",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Panjabi dhal",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/panjabi-dhal/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_panjabi-dhal.html",
+          "sha256": "c325ef5396ddd296a75bda6d57b129dc5687788d38d507f07ecf90c93bd4b566"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-greek-salad",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Greek-style salad",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/greek-salad/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_greek-salad.html",
+          "sha256": "972ac058d32fb865f1a4149e88bc266ce66cecb158db1ff6a9fd342d4334576e"
+        }
+      ]
+    },
+    {
+      "id": "nist-hb44-c",
+      "pre": "National Institute of Standards and Technology,",
+      "title": "Appendix C. General Tables of Units of Measurement",
+      "style": "quoted",
+      "post": "in NIST Handbook 44, 2026 ed., doi:10.6028/NIST.HB.44-2026, pp. C-16, C-26.",
+      "url": "https://www.nist.gov/document/2026-nist-handbook-44-appendix-c",
+      "licence": "Available free of charge from NIST (stated on the document)",
+      "usedFor": "Recipe measures: 1 fl oz = 29.573 53 mL, 1 cup = 8 fl oz, 1 tablespoon = 1/2 fl oz = 3 teaspoons",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "not-data",
+        "note": "Unit definitions; public copies are no longer added"
+      },
+      "ownerCopy": [
+        {
+          "file": "nist-hb44-2026-appendix-c.pdf",
+          "sha256": "41c43b7827bb02725faebe7257bd4032686013975b520ae6671a2ec3cce375db"
         }
       ]
     }

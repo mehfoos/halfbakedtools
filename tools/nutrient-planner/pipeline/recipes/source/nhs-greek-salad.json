@@ -1,0 +1,117 @@
+{
+  "id": "nhs-greek-salad",
+  "title": "Greek-style salad",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-greek-salad",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u167747",
+      "grams": 24,
+      "state": "raw",
+      "measure": {
+        "text": "juice of half lemon",
+        "usda": 167747,
+        "portion": "lemon yields",
+        "portionGrams": 48,
+        "count": 0.5
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 27,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tablespoons olive oil",
+        "usda": 171413,
+        "portion": "tablespoon",
+        "portionGrams": 13.5,
+        "count": 2
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 200,
+      "state": "raw",
+      "measure": {
+        "text": "200g cherry tomatoes"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 red onion",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium; the tables' onion, not a red onion"
+      }
+    },
+    {
+      "food": "blend:cucumber",
+      "grams": 150.5,
+      "state": "raw",
+      "measure": {
+        "text": "half a cucumber",
+        "usda": 168409,
+        "portion": "cucumber (8-1/4\")",
+        "portionGrams": 301,
+        "count": 0.5
+      }
+    },
+    {
+      "food": "usda:169094",
+      "alt": [
+        "cnf:1613",
+        "frida:251"
+      ],
+      "grams": 35.2,
+      "state": "as sold",
+      "measure": {
+        "text": "8 olives",
+        "usda": 169094,
+        "portion": "large",
+        "portionGrams": 4.4,
+        "count": 8,
+        "assume": "kind and size not given: ripe (black) olives, large"
+      }
+    },
+    {
+      "food": "blend:feta",
+      "grams": 100,
+      "state": "as sold",
+      "measure": {
+        "text": "100g reduced-fat Greek-style salad cheese (feta)",
+        "assume": "the tables have full-fat feta only, so fat and energy are overstated"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "0.5 teaspoon dried oregano",
+      "why": "herb"
+    },
+    {
+      "text": "large pinch of black pepper",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Mix the lemon juice, oil, oregano and pepper.",
+    "Toss with the tomatoes, onion, cucumber and olives.",
+    "Crumble the cheese over the top."
+  ]
+}

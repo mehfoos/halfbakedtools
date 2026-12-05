@@ -6,11 +6,15 @@
 import type { PlannerFood } from "./foods.ts";
 
 /** `food` and `alt`: the same food in several tables, in order of preference (see build_recipes.py for the keys). */
-export type RecipeIngredient = { food: string; alt?: string[]; name: string; grams: number; state: string };
+/** `measure`: a published recipe's own words for the amount, and how they became grams (a USDA portion weight). */
+export type RecipeMeasure = { text: string; count?: number; usda?: number; portion?: string; portionGrams?: number; ml?: number; assume?: string };
+export type RecipeIngredient = { food: string; alt?: string[]; name: string; grams: number; state: string; measure?: RecipeMeasure };
 export type Recipe = {
   id: string; title: string; servings: number;
   diet: "meat" | "vegetarian" | "vegan";
-  source: { kind: string; note: string };
+  source: { kind: string; note: string; ref?: string; url?: string };
+  /** Ingredients of a published recipe left out of the values, each with the reason. */
+  notCounted?: { text: string; why: string }[];
   ingredients: RecipeIngredient[]; steps: string[];
   /** Food-safety steps from cited rules (pipeline/recipes/safety.json), by the kinds of food in the recipe. */
   safety?: { id: string; text: string; ref: string }[];

@@ -1,0 +1,73 @@
+{
+  "id": "nhs-banana-raspberry-porridge",
+  "title": "Creamy banana porridge with mish-mash raspberries",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-banana-raspberry-porridge",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:frida-59",
+      "alt": [
+        "cofid:11-788"
+      ],
+      "grams": 200,
+      "state": "dry",
+      "measure": {
+        "text": "200g porridge oats"
+      }
+    },
+    {
+      "food": "blend:skimmed-milk",
+      "alt": [
+        "blend:skimmed-milk-2"
+      ],
+      "grams": 310.7,
+      "state": "as sold",
+      "measure": {
+        "text": "300ml skimmed milk",
+        "usda": 173432,
+        "portion": "cup",
+        "portionGrams": 245,
+        "ml": 300
+      }
+    },
+    {
+      "food": "blend:banana",
+      "grams": 272,
+      "state": "raw",
+      "measure": {
+        "text": "2 large ripe bananas",
+        "usda": 173944,
+        "portion": "large (8\" to 8-7/8\" long)",
+        "portionGrams": 136,
+        "count": 2
+      }
+    },
+    {
+      "food": "blend:raspberries",
+      "grams": 200,
+      "state": "raw",
+      "measure": {
+        "text": "200g raspberries (thawed if frozen)"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "750ml water",
+      "why": "water"
+    },
+    {
+      "text": "4 tablespoons 0%-fat Greek yoghurt",
+      "why": "no published weight for a tablespoon of this yoghurt; a topping (about 2 teaspoons a serving)"
+    }
+  ],
+  "steps": [
+    "Simmer the oats in the milk and water, stirring, until thick (a few minutes).",
+    "Mash the bananas; stir half into the porridge and squash the raspberries into the rest.",
+    "Serve in 6 bowls topped with the yoghurt and the raspberry mixture."
+  ]
+}

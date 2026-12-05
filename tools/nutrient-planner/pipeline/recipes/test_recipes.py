@@ -75,6 +75,8 @@ class Nutrients(unittest.TestCase):
     def test_every_ingredient_has_the_headline_values_so_none_is_NA(self):
         std = BLEND_VALUES["foods"]
         for r in br.build()["recipes"]:
+            if r["source"]["kind"] == "published":
+                continue   # a published recipe is followed as published; a value a table lacks shows as NA
             for ing in r["ingredients"]:
                 food = FOODS[ing["food"]]
                 for k in HEADLINE:
@@ -130,3 +132,37 @@ class Safety(unittest.TestCase):
     def test_a_kind_no_rule_covers_fails(self):
         kinds = {k for r in self.RULES["rules"] for k in r["when"]} | set(self.RULES["refused"])
         self.assertTrue({"meat", "poultry-pork", "mince", "fish", "egg", "rice", "cooked"} <= kinds)
+
+
+class Published(unittest.TestCase):
+    PUB = {k: v for k, v in SOURCES.items() if v["source"]["kind"] == "published"}
+
+    def test_each_cites_a_reference_and_links_it(self):
+        refs = br.load_ref_ids()
+        built = {r["id"]: r for r in br.build()["recipes"]}
+        for rid, src in self.PUB.items():
+            self.assertIn(src["source"]["ref"], refs)
+            self.assertEqual(built[rid]["source"]["url"], refs[src["source"]["ref"]]["url"])
+
+    def test_grams_follow_the_measures(self):
+        for rid, src in self.PUB.items():
+            for ing in src["ingredients"]:
+                g = br.measure_grams(ing["measure"], rid)
+                if g is not None:
+                    self.assertAlmostEqual(round(g, 1), ing["grams"], places=1, msg=f"{rid}: {ing['measure']['text']}")
+
+    def test_millilitres_use_nist_measures(self):
+        self.assertAlmostEqual(br.measure_grams({"portion": "cup", "portionGrams": 245, "ml": 300}, "x"), 310.67, places=2)
+        self.assertAlmostEqual(br.measure_grams({"portion": "tbsp", "portionGrams": 14, "ml": 30}, "x"), 28.40, places=2)
+
+    def test_a_wrong_amount_is_refused(self):
+        src = copy.deepcopy(self.PUB["nhs-panjabi-dhal"])
+        src["ingredients"][2]["grams"] = 100   # 1 large onion is 150 g
+        with self.assertRaisesRegex(br.RecipeError, "don't match the measure"):
+            br.build_one(src, FOODS)
+
+    def test_published_recipes_may_hold_dried_pulses_but_others_may_not(self):
+        rules = br.load_safety()
+        self.assertEqual(br.safety_steps({"dry-pulses"}, rules, "x", published=True), [])
+        with self.assertRaises(br.RecipeError):
+            br.safety_steps({"dry-pulses"}, rules, "x", published=False)

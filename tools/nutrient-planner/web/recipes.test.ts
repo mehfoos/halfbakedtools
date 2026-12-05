@@ -14,10 +14,19 @@ const per100g = (id: string) => {
 };
 const recipe = (id: string) => recipes.find((r) => r.id === id)!;
 
-test("each recipe with ingredients in the Blended table", () => {
-  assert.equal(recipes.length, 20);
-  for (const r of recipes) {
+test("each recipe written for the site has its ingredients in the Blended table", () => {
+  assert.equal(recipes.filter((r) => r.source.kind === "site").length, 20);
+  for (const r of recipes.filter((r) => r.source.kind === "site")) {
     for (const i of r.ingredients) assert.ok(per100g(i.food), `${r.id}: ${i.food}`);
+  }
+});
+
+test("each published recipe links its source and says how its amounts were worked out", () => {
+  const pub = recipes.filter((r) => r.source.kind === "published");
+  assert.ok(pub.length >= 5);
+  for (const r of pub) {
+    assert.match(r.source.url!, /^https:\/\//);
+    for (const i of r.ingredients) assert.ok(i.measure?.text, `${r.id}: ${i.name} needs its published measure`);
   }
 });
 

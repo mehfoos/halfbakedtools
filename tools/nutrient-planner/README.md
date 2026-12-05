@@ -13,11 +13,12 @@ visitors build their own day and see how it measures up. Live at https://halfbak
   press, all compared at the bottom; "Only combinations that include a recipe" uses 20 recipes (`RECIPES-DESIGN.md`).
   Last visible change 64d3f7b (29 Nov); preview used for approval: https://claude.ai/artifact/St2BAmDAaJs9RQoL5wtDoB
   (build with `SITE_BASE="/__BASE__/"`, relative paths).
-- **In progress (5 Dec):** cited food-safety steps for recipes (`pipeline/recipes/safety.json`, built into
-  `recipes.json`); shown on each recipe; methods page says where recipes come from. Preview awaiting approval:
-  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (local commits, not pushed until approved).
-  Owner's copies pending: `fsa-cooking-your-food.pdf`, `fss-rice.pdf`.
-- **Next:** replace the twenty AI-drafted recipes with published ones (DECISIONS 5 Dec), in batches of 10; add tofu, beef, oily fish,
+- **In progress (5 Dec):** cited food-safety steps for recipes (`pipeline/recipes/safety.json`) and the first five
+  published NHS recipes (`nhs-*.json`, 25 recipes in all). Preview awaiting approval:
+  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ. Owner's copies saved through Chrome on 5 Dec (checksums in
+  `references.json`) but not yet seen in Drive's `_inbox`, so not yet filed.
+- **Next:** replace the twenty AI-drafted recipes with published ones (DECISIONS 5 Dec; NHS Healthier Families has 184,
+  USDA MyPlate Kitchen allows reuse with attribution), in batches of 10; add tofu, beef, oily fish,
   chickpea, mushroom and sweet potato dishes.
 - **Open:** cite the NHS portion sizes (80 g / 30 g) behind the amount caps; decide on bran (70–140 g), rose hip
   (up to 240 g) and roasted buckwheat groats in suggestions; Fineli fibre (FIBC vs FIBT), vitamin D forms and

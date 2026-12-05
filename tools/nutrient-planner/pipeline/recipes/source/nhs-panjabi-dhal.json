@@ -1,0 +1,105 @@
+{
+  "id": "nhs-panjabi-dhal",
+  "title": "Panjabi dhal",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-panjabi-dhal",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:frida-1799",
+      "grams": 50,
+      "state": "dry",
+      "measure": {
+        "text": "50g red split lentils"
+      }
+    },
+    {
+      "food": "cofid:13-098",
+      "grams": 170,
+      "state": "dry",
+      "measure": {
+        "text": "170g split mung dhal"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "1 large onion",
+        "usda": 170000,
+        "portion": "large",
+        "portionGrams": 150,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 12,
+      "state": "raw",
+      "measure": {
+        "text": "4 garlic cloves",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 4
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 28.4,
+      "state": "as sold",
+      "measure": {
+        "text": "30ml rapeseed oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 30
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1.5 litres water",
+      "why": "water"
+    },
+    {
+      "text": "4 green chillies",
+      "why": "seasoning; USDA's green chilli weight is for a larger pepper than a UK green chilli"
+    },
+    {
+      "text": "1 teaspoon salt (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "1.5 teaspoons turmeric",
+      "why": "spice"
+    },
+    {
+      "text": "1 teaspoon cumin seeds",
+      "why": "spice"
+    },
+    {
+      "text": "fresh coriander (to serve)",
+      "why": "herb"
+    }
+  ],
+  "steps": [
+    "Simmer the lentils and mung dhal in the water with the turmeric (and salt if used), partly covered, for about 15 minutes.",
+    "Fry the cumin seeds in the oil, then the onion and garlic until soft, then the chillies.",
+    "Stir this into the lentils, bring back to the boil and serve topped with coriander."
+  ]
+}

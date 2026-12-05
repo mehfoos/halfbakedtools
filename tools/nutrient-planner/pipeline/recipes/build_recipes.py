@@ -26,6 +26,12 @@ TOOL = HERE.parents[1]
 FOODS = TOOL / "data/foods"
 OUT = TOOL / "data/recipes/recipes.json"
 SAFETY = HERE / "safety.json"
+REFS = TOOL / "references.json"
+# Household measures in millilitres (NIST Handbook 44, 2026, Appendix C: 1 fl oz = 29.573 53 mL, p. C-16;
+# 1 cup = 8 fl oz, 1 tablespoon = 1/2 fl oz = 3 teaspoons, p. C-26), to turn a recipe's millilitres into a number of
+# USDA portions (whose gram weights come from SR Legacy food_portion.csv).
+FL_OZ_ML = 29.57353
+UNIT_ML = {"fl oz": FL_OZ_ML, "cup": 8 * FL_OZ_ML, "tbsp": FL_OZ_ML / 2, "tablespoon": FL_OZ_ML / 2, "tsp": FL_OZ_ML / 6}
 
 STATES = ("raw", "dry", "cooked", "as sold")
 DIET_RANK = {"meat": 0, "vegetarian": 1, "vegan": 2}   # the most restrictive ingredient decides the recipe's diet
@@ -69,9 +75,11 @@ def load_safety(path: Path = SAFETY) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def safety_steps(kinds: set[str], rules: dict, rid: str) -> list[dict]:
-    """The cited food-safety steps for a recipe holding these kinds of food; refuses kinds no rule covers."""
-    for k in sorted(kinds & set(rules["refused"])):
+def safety_steps(kinds: set[str], rules: dict, rid: str, published: bool = False) -> list[dict]:
+    """The cited food-safety steps for a recipe holding these kinds of food; refuses kinds no rule covers.
+    A published recipe may hold dried pulses: its own method (linked) says how to cook them."""
+    refused = set(rules["refused"]) - ({"dry-pulses"} if published else set())
+    for k in sorted(kinds & refused):
         raise RecipeError(f"{rid}: holds {rules['refused'][k]}")
     return [{"id": r["id"], "text": r["text"], "ref": r["ref"]} for r in rules["rules"] if kinds & set(r["when"])]
 
@@ -112,9 +120,33 @@ def load_foods(folder: Path = FOODS) -> dict:
     return out
 
 
-def build_one(src: dict, foods: dict, rules: dict | None = None) -> dict:
+def measure_grams(meas: dict, where: str) -> float | None:
+    """Grams from a published household measure and its USDA portion weight, or None if given in grams."""
+    if "portionGrams" not in meas:
+        return None
+    if meas.get("ml") is not None:
+        if meas["portion"] not in UNIT_ML:
+            raise RecipeError(f"{where}: no millilitres known for the portion '{meas['portion']}'")
+        return meas["ml"] / UNIT_ML[meas["portion"]] * meas["portionGrams"]
+    if not isinstance(meas.get("count"), (int, float)) or meas["count"] <= 0:
+        raise RecipeError(f"{where}: a portion needs a positive count")
+    return meas["count"] * meas["portionGrams"]
+
+
+def load_ref_ids(path: Path = REFS) -> dict[str, dict]:
+    return {s["id"]: s for s in json.loads(path.read_text(encoding="utf-8"))["sources"]}
+
+
+def build_one(src: dict, foods: dict, rules: dict | None = None, refs: dict | None = None) -> dict:
     rules = rules or load_safety()
+    refs = refs if refs is not None else load_ref_ids()
     rid = src.get("id", "?")
+    published = src.get("source", {}).get("kind") == "published"
+    if published:
+        if src["source"].get("ref") not in refs:
+            raise RecipeError(f"{rid}: a published recipe needs 'ref', an id in references.json")
+        if not src.get("ingredients") or any("measure" not in i for i in src["ingredients"]):
+            raise RecipeError(f"{rid}: each ingredient of a published recipe needs its published 'measure'")
     for key in ("id", "title", "servings", "source", "ingredients", "steps"):
         if key not in src:
             raise RecipeError(f"{rid}: missing '{key}'")
@@ -135,6 +167,10 @@ def build_one(src: dict, foods: dict, rules: dict | None = None) -> dict:
         seen.add(keys[0])
         if not isinstance(ing.get("grams"), (int, float)) or ing["grams"] <= 0:
             raise RecipeError(f"{where}: grams must be positive")
+        if "measure" in ing:
+            g = measure_grams(ing["measure"], where)
+            if g is not None and abs(round(g, 1) - ing["grams"]) > 0.05:
+                raise RecipeError(f"{where}: grams {ing['grams']} don't match the measure ({round(g, 1)})")
         if ing.get("state") not in STATES:
             raise RecipeError(f"{where}: state must be one of {STATES}")
         # A Blended food's member records, where the Planner lists them, are further alternatives.
@@ -146,18 +182,23 @@ def build_one(src: dict, foods: dict, rules: dict | None = None) -> dict:
             check_state(foods[k], ing["state"], f"{where} ({k})")
             diet = min(diet, DIET_RANK[foods[k]["diet"]])
             kinds |= kinds_of(foods[k], ing["state"])
-        ingredients.append({"food": keys[0], "alt": keys[1:], "name": food["name"], "grams": ing["grams"], "state": ing["state"]})
+        out = {"food": keys[0], "alt": keys[1:], "name": food["name"], "grams": ing["grams"], "state": ing["state"]}
+        if "measure" in ing:
+            out["measure"] = ing["measure"]
+        ingredients.append(out)
     return {
         "id": rid, "title": src["title"], "servings": src["servings"],
         "diet": {v: k for k, v in DIET_RANK.items()}[diet],
-        "source": src["source"], "ingredients": ingredients, "steps": src["steps"],
-        "safety": safety_steps(kinds, rules, rid),
+        "source": ({**src["source"], "url": refs[src["source"]["ref"]]["url"]} if published else src["source"]),
+        "ingredients": ingredients, "steps": src["steps"],
+        "safety": safety_steps(kinds, rules, rid, published),
+        **({"notCounted": src["notCounted"]} if src.get("notCounted") else {}),
     }
 
 
 def build(source_dir: Path = HERE / "source", foods: dict | None = None) -> dict:
-    foods, rules = foods or load_foods(), load_safety()
-    recipes = [build_one(json.loads(p.read_text(encoding="utf-8")), foods, rules) for p in sorted(source_dir.glob("*.json"))]
+    foods, rules, refs = foods or load_foods(), load_safety(), load_ref_ids()
+    recipes = [build_one(json.loads(p.read_text(encoding="utf-8")), foods, rules, refs) for p in sorted(source_dir.glob("*.json"))]
     ids = [r["id"] for r in recipes]
     if len(set(ids)) != len(ids):
         raise RecipeError("two recipes share an id")
