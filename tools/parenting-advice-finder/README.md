@@ -34,10 +34,9 @@ First topic: crying, 0 to 3 months.
   table"; exact words in the project file `parenting/feeding-0-3m-first-pass-quotes.md`). Next: an independent
   check in a separate thread, then the owner's decisions (Dutch substitute, whether WHO's fact sheet counts,
   overlaps with crying and sleep, a new "Feeding" theme), then a module and preview.
-- **In-place reference pop-up:** live on this tool since 5 Dec 2026 (owner approved the preview). The owner then
-  chose to have it on every tool, so it moves to the shared site code (`site/src/components/RefPopup.astro`): built
-  on branch `site-reference-popup`, awaiting the owner's OK on a preview. Until that merges, main still has this
-  tool's own copy in `components/` and `web/ref-popup.ts`.
+- **In-place reference pop-up:** live since 5 Dec 2026 (owner approved both previews). A tap on a citation shows that
+  reference beside it, with a link to the full entry in the reference list. It began in this tool's folder and now
+  lives in the shared site code (`site/src/components/RefPopup.astro`), on every tool (`docs/DECISIONS.md`).
 - **After that:** an age chooser on the tool page, each age page with its own themes, and an age range on each
   point so points that hold at several ages (such as safe sleep) are reused after a check for each age. Next band
   per the scope doc: 3–6 months, once the bodies' own age splits are checked.
