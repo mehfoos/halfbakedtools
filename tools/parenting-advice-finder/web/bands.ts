@@ -1,0 +1,12 @@
+// The age bands the tool covers, in order. A band is "live" once its page exists; until then the first page lists it
+// as being prepared. Each live band has a page file (pages/<page>.astro), an entry in tool.json and a module
+// web/age-<id>.ts with its topics, and is added to AGE_PAGES in web/ages.ts.
+export type BandId = "0-3m" | "3-6m";
+export interface Band { id: BandId; page: string; title: string; short: string; live: boolean }
+
+export const BANDS: Band[] = [
+  { id: "0-3m", page: "0-3-months", title: "Babies, 0 to 3 months", short: "0 to 3 months", live: true },
+  { id: "3-6m", page: "3-6-months", title: "Babies, 3 to 6 months", short: "3 to 6 months", live: false },
+];
+
+export const bandById = (id: BandId): Band => BANDS.find((b) => b.id === id)!;

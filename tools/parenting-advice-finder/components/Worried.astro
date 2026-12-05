@@ -1,0 +1,19 @@
+---
+// The "If you're worried right now" box: the same on every page of the tool (DECISIONS.md, 27 Nov 2026).
+// who: link to the point that says to put your baby down and step away ("Who says this").
+interface Props { who: string }
+const { who } = Astro.props;
+---
+<section class="worried" aria-labelledby="worried-title">
+  <h2 id="worried-title" class="visually-hidden">If you're worried right now</h2>
+  <p><strong>Worried about your baby's health?</strong> Call your local emergency number, or contact your doctor or local health service.</p>
+  <p><strong>Feeling overwhelmed?</strong> Put your baby down somewhere safe, such as their cot, and step away for a few minutes. Never shake a baby. (<a href={who}>Who says this</a>)</p>
+  <p><strong>Someone to talk to:</strong> <a href="https://findahelpline.com/">Find A Helpline</a> lists free, confidential helplines in many countries, including for parents. It is not for medical emergencies.</p>
+</section>
+
+<style>
+  .worried { border-left: 5px solid var(--bad); background: var(--bad-soft); padding: 8px 12px; margin: 0 0 8px; font-family: var(--sans); }
+  .worried p { margin: 4px 0; }
+  .worried strong { color: var(--bad); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

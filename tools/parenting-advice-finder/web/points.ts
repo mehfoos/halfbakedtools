@@ -1,6 +1,7 @@
 // What every topic module shares: bodies, points and how a point's label is worked out from its bodies, using the
 // agreement rules in ../DECISIONS.md, so labels can't drift from the list of bodies.
 import type { ThemeId } from "./themes.ts";
+import type { BandId } from "./bands.ts";
 
 export interface Body<C extends string = string> { code: C; name: string; country: string; refs: string[] }
 
@@ -16,6 +17,12 @@ export interface Point<C extends string = string, S extends string = string> {
   note?: string;                    // where the bodies' wording or conditions differ
   detail?: Partial<Record<C, string>>;  // each body's own figures or wording, where it matters
   alsoIn?: ThemeId[];               // other themes the point is shown in, besides its section's theme (many-to-many)
+  // Each body's own age range for this advice, in its words ("the first 6 months", "4 months and older"), where it
+  // isn't the page's band. Shown after the body's name.
+  range?: Partial<Record<C, string>>;
+  // The point on an earlier band's page that this one repeats (for example a safe-sleep point): the page links back
+  // to it. Each band keeps its own bodies and references, because they are checked again for each age.
+  carriedFrom?: { band: BandId; topic: string; id: string };
 }
 
 export function helpers<C extends string>(bodies: Body<C>[]) {
