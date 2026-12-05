@@ -1,11 +1,12 @@
 ---
-// In-place reference pop-up. A tap on a citation such as [3] shows that reference next to it, with its links, so a
-// reader can check a source without losing their place. The reference list at the foot of the page stays as it is:
-// the pop-up shows a copy of the list's own entry (minus its small print) and links to it. Without JavaScript the citation still jumps to
-// the list. Nothing is fetched and nothing leaves the page.
+// In-place reference pop-up, on every page (layouts/Base.astro). A tap on a citation such as [3] shows that reference
+// next to it, with its links, so a reader can check a source without losing their place. The reference list at the
+// foot of the page (References.astro) stays as it is: the pop-up shows a copy of the list's own entry (minus its small
+// print) and links to it. A citation with no entry on the page, or a page without JavaScript, behaves as before.
+// Nothing is fetched and nothing leaves the page.
 ---
 <script>
-  import { place } from "../web/ref-popup.ts";
+  import { place } from "../lib/ref-popup.ts";
 
   let pop: HTMLElement | null = null;
   let from: HTMLAnchorElement | null = null;
