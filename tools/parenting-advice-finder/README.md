@@ -9,7 +9,7 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (5 Dec 2026)
 
-- **Live:** crying, 0–3 months, since 29 Nov 2026: 18 bodies, 47 points. Re-check against the sources by
+- **Live:** crying, 0–3 months, since 29 Nov 2026: 18 bodies, 48 points (H3 added 5 Dec 2026). Re-check against the sources by
   29 Nov 2027, or sooner if an error is reported. Scope, rules and working tables: the owner's scope doc
   (https://claude.ai/artifact/VawQTPFuezZUzqoZbBPfxA); the rules are also in `DECISIONS.md`.
 - **Layout (5 Dec 2026):** one page per age band ("Babies, 0 to 3 months"), grouped by theme with a contents
@@ -59,13 +59,13 @@ First topic: crying, 0 to 3 months.
   and its topic modules, listed in `web/bands.ts` and `web/ages.ts`. A point can show each body's own age range
   (`range`) and link back to the point it repeats from an earlier band (`carriedFrom`); the reference order is
   worked out across all age pages. No advice changed.
-- **Crying H3, 0 to 3 months (5 Dec 2026), on branch `parenting-crying-0-3m-h3`, not live:** a new point under When
+- **Crying H3, 0 to 3 months:** live since 5 Dec 2026 (the owner chose to merge after the preview). A new point under When
   to get help, also shown under What's normal: a baby who cries constantly and can't be comforted, or whose cry
   doesn't sound like their usual cry (NHS, Ireland's HSE, 1177, Uruguay), with pointers from the colic and "rarely
   caused by illness" points. Offered by the 3 to 6 months crying check (R18); the judgement to show it was made by
   Claude at the owner's request (`DECISIONS.md`). Source check by the session that added it, then an independent
   check (sound; its R1 to R5 applied: HSE's and 1177's general crying pages cited too, 1177's line on crying at
-  intervals in the text; `VERIFICATION.md`). It goes live only after the owner's OK on the preview. The two new
+  intervals in the text; `VERIFICATION.md`). The two new
   references are also on the 3 to 6 months branch: keep one entry each when that band merges. Then bring the
   3 to 6 months H3 into step with this wording (`carriedFrom`).
 - **Next band: 3 to 6 months** (thread "Gather Parenting sources for 3–6 months"): owner's copies are being saved
