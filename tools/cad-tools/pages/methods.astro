@@ -6,35 +6,78 @@ const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
 ---
 <ToolLayout slug="cad-tools" page="methods">
   <h1>Methods and limits</h1>
-  <p class="lede">This is an early test of the CAD engine, not the finished tool. It reads STEP files, draws them, and measures faces from the exact CAD geometry.</p>
+  <p class="lede">The tool reads CAD files with OpenCascade Technology running inside your browser, draws them with three.js, and measures, reduces and shrink-wraps them from the exact CAD geometry. Nothing is uploaded.</p>
+
   <h2>Inputs and defaults</h2>
-  <p>One STEP file (.step or .stp) at a time, read from your device with the browser's file reader. Four test models can be built by the engine itself instead. There are no settings yet. Lengths are shown in millimetres: a file saved in inches or metres is converted when it is read.</p>
-  <h2>Data</h2>
-  <p>No data or sources are used: every number comes from the file you open. The test models are built by this page's own code (<code>web/samples.js</code>), with the true values listed beside them.</p>
-  <h2>How it works</h2>
   <ul class="prose">
-    <li><strong>Reading:</strong> the file is decoded as text and read by OpenCascade Technology's STEP reader (through occt-wasm), keeping part names, colours and the assembly tree. This runs in a background worker started from memory, so the page's security policy binds it.</li>
-    <li><strong>Drawing:</strong> each distinct part is turned into triangles once (each triangle is within 1% of the length of the edges it follows from the true surface, and within 0.5 radians of its direction) and drawn with three.js at each place it is used.</li>
-    <li><strong>Envelope:</strong> each placed part's exact bounding box along the model's own X, Y and Z axes, found from the surfaces' true extremes, not from the triangles; the overall box contains them all. A box turned to fit the model more tightly is not calculated yet.</li>
-    <li><strong>Picking a face:</strong> the clicked triangle is traced back to the exact CAD face it was made from. The face's surface type and exact parameters are read from the CAD model.</li>
-    <li><strong>Holes and arcs:</strong> a cylindrical face that goes all the way round is a hole or a shaft; one that goes part of the way round is an arc. It counts as concave (a hole or inside corner) if a point just inside the surface, 2% of the way towards the axis, is outside the material. Diameter is twice the exact radius; length is measured along the axis; arc angle is the face's extent round the axis.</li>
-    <li><strong>Area:</strong> the exact surface area of the face. <strong>Distance:</strong> the exact minimum distance between two faces (zero if they touch).</li>
+    <li><strong>Files:</strong> STEP (.step, .stp), read with names, colours and the assembly tree. Mesh files (STL, OBJ, PLY, GLB, 3MF) are read with three.js; they hold triangles only.</li>
+    <li><strong>Units:</strong> STEP lengths are shown in millimetres; files saved in inches or metres are converted when read. Mesh files have no reliable unit, so their numbers are in whatever unit the file was made in.</li>
+    <li><strong>Test models:</strong> five models built by this page's own code (<code>web/samples.js</code>), with their true values listed beside them.</li>
+    <li><strong>Saving defaults:</strong> STEP AP214 in mm, names and colours kept, zipped; triangle detail 1% of edge length for STL and GLB. Shrink-wrap: outer skin, 70 directions, faces sewn.</li>
   </ul>
+
+  <h2>Data</h2>
+  <p>No outside data or sources are used: every number comes from the file you open.</p>
+
+  <h2>How it works</h2>
+  <h3>Reading and drawing</h3>
+  <ul class="prose">
+    <li>The STEP file is read by OpenCascade's STEP reader (through occt-wasm) in a background worker started from memory, so the page's security policy binds it.</li>
+    <li>Each distinct part is turned into triangles once (each triangle within 1% of the length of the edges it follows from the true surface, and within 0.5 radians of its direction) and drawn at every place it is used.</li>
+    <li>The section view hides what lies on one side of a plane across X, Y or Z; cut faces are left open.</li>
+  </ul>
+  <h3>Measuring</h3>
+  <ul class="prose">
+    <li><strong>Envelope:</strong> each placed part's exact bounding box along the model's own X, Y and Z axes, from the surfaces' true extremes; the overall box contains them all. A box turned to fit the model more tightly is not calculated. For mesh files the box is taken from the triangles.</li>
+    <li><strong>A face:</strong> the clicked triangle is traced back to the exact CAD face it was made from, and the face's surface type, exact parameters and area are read from the CAD model.</li>
+    <li><strong>Holes and arcs:</strong> a cylindrical face that goes all the way round is a hole or a shaft; one that goes part of the way round is an arc. It is concave (a hole or inside corner) if a point just inside the surface, 2% of the way towards the axis, is outside the material. Diameter is twice the exact radius; length is measured along the axis; the arc angle is the face's extent round the axis.</li>
+    <li><strong>Part:</strong> volume, surface area and centre of mass of the clicked part's exact solid; mass = volume × the density you enter, converted from mm³ × kg/m³ to kg by dividing by 10⁹.</li>
+    <li><strong>Two faces:</strong> the exact minimum distance between them (zero if they touch). The angle uses each face's direction: a flat face's normal or a cylinder's or cone's axis; between two normals or two axes it is the angle between the lines, 0 to 90°; between an axis and a flat face it is the axis' angle to the face.</li>
+    <li><strong>Two points:</strong> the straight distance between two clicked points. The points lie on the drawn triangles, so the result can be off by up to the drawing tolerance.</li>
+  </ul>
+  <h3>Reducing and saving</h3>
+  <ul class="prose">
+    <li>Only the parts shown are saved. The assembly tree is kept; a part used several times is stored once.</li>
+    <li><strong>Remove small parts:</strong> parts whose exact box has a diagonal below the size you give are left out.</li>
+    <li><strong>Fill holes:</strong> cylindrical faces that go all the way round, are concave and have a diameter up to the size you give are removed with OpenCascade's defeaturing, which closes the gap by extending the faces around it. Where that fails for a part, the part is saved unchanged and the count is shown.</li>
+    <li><strong>Names:</strong> kept, or replaced by "Part 1", "Assembly 1"… or by random 8-digit hexadecimal codes. When names are replaced, the STEP header's file name, author and organisation fields are cleared too.</li>
+    <li><strong>Zip:</strong> STEP files are zipped as .stpZ, the extension the CAx Implementor Forum's recommended practice gives for zipped STEP files; other files as .zip. Zipping loses nothing.</li>
+    <li><strong>Size target:</strong> the file is made at increasing strength until it fits, keeping the mildest that does (first at strength 0, then the strongest, then halving the gap, at most 8 tries). For STEP the strength is the share of the smallest parts removed (0 to 90%); for STL and GLB it is the triangle tolerance, from 0.2% to 20% of edge length on a log scale. Sizes are measured, never estimated; if nothing fits, the smallest file made is offered and the page says so.</li>
+    <li><strong>STL</strong> is written as binary STL; <strong>GLB</strong> by OpenCascade's glTF writer, with a tolerance relative to the size of a typical part, in metres as glTF specifies.</li>
+  </ul>
+  <h3>Shrink-wrap</h3>
+  <ul class="prose">
+    <li><strong>Outer skin:</strong> every shown CAD face is drawn in its own flat colour and viewed with parallel projection from 70 or 256 directions (the six axis directions plus directions spread evenly over a sphere), at 768 or 1,024 pixels square. Faces whose colour appears in any view are kept, placed, and sewn together where their edges meet (tolerance: 0.001% of the model's size, at least 0.001 mm). Everything else, including hidden parts, is dropped. The result is one part called "Outer skin".</li>
+    <li><strong>Filled solid:</strong> the solids of the shown parts are placed and fused into one with OpenCascade's Boolean fuse. Each resulting solid keeps only its outer shell, which fills internal voids; a solid lying inside another is dropped. The result is one part called "Filled solid".</li>
+  </ul>
+
   <h2>Missing data, assumptions and exclusions</h2>
-  <p>Faces the engine cannot turn into triangles are not drawn and cannot be picked. Files made of triangles (for example STEP exported from a mesh) have no true holes or arcs, so those measurements would describe flat facets.</p>
+  <ul class="prose">
+    <li>Faces the engine cannot turn into triangles are not drawn and cannot be picked.</li>
+    <li>Files made of triangles (mesh files, or STEP exported from a mesh) have no true holes or arcs; a mesh file can't be saved as STEP.</li>
+    <li>Outer skin can miss faces that are only visible at a grazing angle, such as the walls of deep, narrow holes; they are then left out of the skin.</li>
+  </ul>
+
   <h2>What has been checked</h2>
-  <p>On 5 December 2026, in Chrome 158, the test plate read back with its known values: envelope 100 × 60 × 10 mm, holes Ø6, Ø10 and Ø8 with depths 10, 10 and 5 mm, corner arcs R5 at 90°, top face area 5,736.637 mm² (worked out by hand: 6,000 − 4 × (25 − 25π/4) − 4 × 9π − 25π − 16π). The same plate saved in inches read back as 100 × 60 × 10 mm. Other browsers, phones and real-world files are not yet checked.</p>
+  <p>On 5 December 2026 in Chrome 158 (headless) and in Node with the same engine, against values worked out by hand from the test models' construction: the plate's envelope (100 × 60 × 10 mm), holes (Ø6, Ø10, Ø8 with depths 10, 10 and 5 mm), corner arcs (R5, 90°), top face area (5,736.637 mm²: 6,000 − 4 × (25 − 25π/4) − 4 × 9π − 25π − 16π) and volume (57,617.699 mm³); the inch file read back in mm; filling the four Ø6 holes adding exactly 4 × 9π × 10 mm³; the closed housing shrink-wrapped to its 6 outside faces, and filled to one 60 mm cube. These checks run in <code>npm test</code>. Other browsers, real phones and real-world files are not yet checked.</p>
+
   <h2>Limitations</h2>
   <ul class="prose">
-    <li>STEP only. No export, size reduction or shrink-wrap yet.</li>
     <li>Large files are limited by your device's memory: the engine can use at most 4 GB, and phones usually stop well before that.</li>
-    <li>Needs a recent browser with WebAssembly SIMD, tail calls and exceptions (Chrome or Edge 114+, Safari 17.2+, Firefox 121+, according to occt-wasm's documentation).</li>
+    <li>Needs a recent browser with WebAssembly SIMD, tail calls and exceptions (Chrome or Edge 114+, Safari 17.2+, Firefox 121+, according to occt-wasm's documentation). Mesh files open without the engine.</li>
+    <li>No IGES or native CAD formats (SolidWorks, Inventor, Creo, CATIA, NX): save as STEP from those programs.</li>
+    <li>Shrink-wrap hides the inside only: the outside shape stays exact, and it does not remove anything written outside the geometry except as described above.</li>
   </ul>
+
   <h2>Software and licences</h2>
   <ul class="prose small">
     <li>OpenCascade Technology, compiled to WebAssembly by occt-wasm 5.24.1: the compiled engine is under the LGPL 2.1 with the Open CASCADE exception (<a href={lic("occt-wasm-LICENSE_LGPL_21.txt")}>LGPL 2.1</a>, <a href={lic("occt-wasm-OCCT_LGPL_EXCEPTION.txt")}>exception</a>; it includes RapidJSON, <a href={lic("occt-wasm-LICENSE_RAPIDJSON.txt")}>licence</a>). Where its source is: <a href={lic("occt-wasm-SOURCE.txt")}>source note</a>. It is served as separate files, so it can be replaced. occt-wasm's own code: <a href={lic("occt-wasm-LICENSE-MIT.txt")}>MIT</a> or <a href={lic("occt-wasm-LICENSE-APACHE.txt")}>Apache 2.0</a>.</li>
-    <li>three.js 0.187.0: <a href={lic("three-LICENSE.txt")}>MIT</a>.</li>
+    <li>three.js 0.187.0, with its loaders and exporters: <a href={lic("three-LICENSE.txt")}>MIT</a>. fflate (zipping): MIT.</li>
   </ul>
+
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>5 December 2026:</strong> first test version (viewer, envelope, face measurements).</li></ul>
+  <ul class="prose small">
+    <li><strong>5 December 2026:</strong> part tree with show, hide, select and colours; mesh files; section view; part and two-face measurements; reduce and save (STEP, STL, GLB, zip, size target); shrink-wrap.</li>
+    <li><strong>5 December 2026:</strong> first test version (viewer, envelope, face measurements).</li>
+  </ul>
 </ToolLayout>

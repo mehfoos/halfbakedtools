@@ -6,4 +6,8 @@ The tool takes no values from sources; its numbers come from the visitor's file.
 |---|---|---|---|
 | Test plate: envelope, hole and arc sizes, top face area, volume | Checked | Values worked out by hand from the model's construction (`web/samples.js`); `npm test` and Chrome 158 (headless) | 2026-12-05 |
 | Inch-to-mm conversion on reading | Checked | Test plate saved in inches reads back as 100 × 60 × 10 mm | 2026-12-05 |
+| Saved STEP: tree, positions, names anonymised, holes filled | Checked | Assembly and plate samples re-read after saving (`web/worker.test.ts`, Chrome headless) | 2026-12-05 |
+| Coarser triangles shrink STL/GLB; size target met or smallest reported | Checked | `web/worker.test.ts`, `web/fit.test.ts`, Chrome headless | 2026-12-05 |
+| Shrink-wrap removes hidden parts and cavities | Checked | Housing sample: outer skin keeps 6 of 18 faces; filled solid is a 60 mm cube (`web/worker.test.ts`, Chrome headless) | 2026-12-05 |
+| Mass from volume and density | Checked | Plate volume 57,617.7 mm³ × 7850 kg/m³ ÷ 10⁹ = 0.452 kg, by hand and on the page (Chrome headless) | 2026-12-05 |
 | Real-world STEP files, other browsers, phones | Not yet checked | – | – |

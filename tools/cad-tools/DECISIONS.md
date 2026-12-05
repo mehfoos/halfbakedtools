@@ -14,6 +14,12 @@ https://claude.ai/artifact/BMYra8vj43AtA88BUduojY
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-05 | Saved STEP keeps the assembly tree, positions, colours and (unless anonymised) names | Rebuilt as an XCAF document, so other CAD programs see the same structure |
+| 2026-12-05 | "Fill holes" uses the engine's defeaturing on round holes up to a chosen diameter; a part where it fails is kept unchanged and counted | Cheapest exact way to cut faces; failures are reported, not hidden |
+| 2026-12-05 | Size target: STEP drops the smallest parts first; STL and GLB coarsen triangles; zip on top. Search tries mildest, then strongest, then halves (at most 8 tries) | Same idea as the PDF tool's target (copied, as tools may not import each other); the page says what was lost |
+| 2026-12-05 | Shrink-wrap "outer skin" keeps faces seen from many directions (each face drawn in its own colour; the visitor picks how many) and sews them; "filled solid" fuses all parts and keeps the outer shell | No exact general method exists in the browser; both say on the page that hidden features near openings may be lost |
+| 2026-12-05 | Random names are 8 hex digits from the browser's secure random source, never repeated; the STEP header's file name, author and organisation are cleared | Owner asked for an anonymise option |
+| 2026-12-05 | Mesh files (STL, OBJ, PLY, glTF/GLB, 3MF) open for viewing and simple measuring only | They hold no exact geometry, so holes, volumes and STEP export would be guesses |
 | 2026-12-05 | The Phase 0 engine test goes on the site as the tool's first page, marked as under development | Owner asked to review through links on the site rather than zip files |
 | 2026-12-05 | The page's security policy adds `'unsafe-eval'` | occt-wasm's bindings (Emscripten Embind) generate functions at run time and refuse to start without it (tested in Chrome, 5 Dec 2026). Connections to other sites and form submissions stay blocked, so files still can't leave the browser; the cost is weaker protection against injected scripts. The alternative, our own engine build without run-time code generation, is kept open. Pending the owner's confirmation |
 | 2026-12-05 | Test models are built in the browser by the engine (`web/samples.js`), not shipped as files | No reference or sample files committed; true values are known by construction and checked in `npm test` |
