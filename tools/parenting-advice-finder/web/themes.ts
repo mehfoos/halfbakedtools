@@ -1,0 +1,49 @@
+// The age page: themes that cut across topics, so a parent can find advice without knowing which topic it sits in.
+// Each topic module groups its points into sections; each section belongs to one theme, and a point can also be shown
+// in other themes (alsoIn). Pure, so the page and the tests share one model. A typed module is enough at this size;
+// see DECISIONS.md (5 Dec 2026) for why there is no database.
+
+export type ThemeId = "normal" | "calming" | "daynight" | "safesleep" | "safety" | "yourself" | "help";
+
+export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
+  { id: "normal", title: "What's normal", blurb: "What to expect at this age" },
+  { id: "calming", title: "Calming and settling", blurb: "Ways to soothe and settle your baby" },
+  { id: "daynight", title: "Day and night", blurb: "Light, noise and learning night from day" },
+  { id: "safesleep", title: "Safe sleep", blurb: "How and where your baby sleeps safely" },
+  { id: "safety", title: "Keeping your baby safe", blurb: "Never shaking, and getting help if you might lose control" },
+  { id: "yourself", title: "Looking after yourself", blurb: "Rest, help from others, and how you are feeling" },
+  { id: "help", title: "When to get help", blurb: "When to see a professional, with links to bodies' own pages" },
+];
+
+export interface TopicPoint { id: string; section: string; alsoIn?: ThemeId[] }
+export interface Topic<P extends TopicPoint = TopicPoint> {
+  id: string;
+  title: string;
+  sections: { id: string; theme: ThemeId; title: string; intro?: string }[];
+  points: P[];
+}
+
+export interface Shown<P> { point: P; anchor: string; primary: boolean }
+export interface Group<P> { topic: string; section: string; title: string; intro?: string; items: Shown<P>[] }
+
+/** For each theme, its groups of points in order: a section's own points, then points from other sections of the
+ *  same topic that are also filed under this theme (after all the theme's own sections). A point's first (primary) appearance is anchored by its id; a
+ *  repeat elsewhere gets "<id>-<theme>". Themes with no points are left out. */
+export function buildPage<P extends TopicPoint>(topics: Topic<P>[]): { theme: (typeof THEMES)[number]; groups: Group<P>[] }[] {
+  return THEMES.map((theme) => {
+    const groups: Group<P>[] = [];
+    // Sections filed under this theme first, then points from other sections that are also filed here.
+    for (const own of [true, false]) {
+      for (const t of topics) {
+        const pre = topics.length > 1 ? `${t.id}-` : "";
+        for (const s of t.sections) {
+          if ((s.theme === theme.id) !== own) continue;
+          const pts = t.points.filter((p) => p.section === s.id && (own || p.alsoIn?.includes(theme.id)));
+          const items = pts.map((p) => ({ point: p, anchor: own ? pre + p.id : `${pre}${p.id}-${theme.id}`, primary: own }));
+          if (items.length) groups.push({ topic: t.title, section: s.id, title: s.title, intro: s.intro, items });
+        }
+      }
+    }
+    return { theme, groups };
+  }).filter((x) => x.groups.length > 0);
+}

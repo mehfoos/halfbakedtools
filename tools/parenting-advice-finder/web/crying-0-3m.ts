@@ -7,6 +7,8 @@
 // Writing rules (DECISIONS.md): one claim per point; never a claim no body makes; keep each body's conditions; numbers
 // only where a body states them, and then per body in "detail".
 
+import { buildPage, type ThemeId, type Topic } from "./themes.ts";
+
 export type BodyCode =
   | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "NL" | "SST" | "AEP" | "SPF" | "NZFH" | "HPB" | "1177" | "HNZ" | "BR" | "TWN" | "UY"
   | "UNICEF" | "WHO";
@@ -41,8 +43,6 @@ export const BODY = Object.fromEntries(BODIES.map((b) => [b.code, b])) as Record
 export const TRANSLATED: BodyCode[] = ["NL", "SST", "AEP", "SPF", "NZFH", "1177", "BR", "TWN", "UY"];
 
 export type Section = "normal" | "soothing" | "review" | "feeding" | "yourself" | "safety" | "against" | "help";
-// What the optional "Narrow it down" question can highlight.
-export type Focus = "calm" | "cope" | "help";
 
 export interface Point {
   id: string;                       // the working table's row number
@@ -53,7 +53,7 @@ export interface Point {
   safety?: boolean;                 // safety-related: shown even if only one body says it
   note?: string;                    // where the bodies' wording or conditions differ
   detail?: Partial<Record<BodyCode, string>>;  // each body's own figures, where the point involves numbers
-  focus?: Focus;
+  alsoIn?: ThemeId[];               // other themes the point is shown in, besides its section's theme (many-to-many)
 }
 
 const T = true;
@@ -127,66 +127,66 @@ export const POINTS: Point[] = [
     says: { HSE: T, CPS: T, RCN: T, BR: T, UY: T } },
 
   // Soothing ideas
-  { id: "S1", section: "soothing", focus: "calm", text: "Hold, cuddle or carry your baby close, for example in a sling or carrier.",
+  { id: "S1", section: "soothing", text: "Hold, cuddle or carry your baby close, for example in a sling or carrier.",
     says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, AEP: T, SPF: T, HPB: T, "1177": T, HNZ: T, BR: T, UY: T, UNICEF: T } },
-  { id: "S2", section: "soothing", focus: "calm", text: "Try gentle movement, such as rocking, walking with your baby, or a ride in the pram or car.",
+  { id: "S2", section: "soothing", text: "Try gentle movement, such as rocking, walking with your baby, or a ride in the pram or car.",
     says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, SST: T, AEP: T, SPF: T, HPB: T, HNZ: T, UNICEF: T } },
-  { id: "S3", section: "soothing", focus: "calm", text: "Try calming sounds, such as talking, singing, soft music or steady background noise (\"white noise\").",
+  { id: "S3", section: "soothing", text: "Try calming sounds, such as talking, singing, soft music or steady background noise (\"white noise\").",
     says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, SPF: T, HPB: T, HNZ: T, TWN: T, UNICEF: T },
     note: "HSE says there is no scientific research behind some of these ideas, but some parents find them helpful." },
-  { id: "S4", section: "soothing", focus: "calm", text: "Cut down stimulation: a quiet room and dim lights.",
+  { id: "S4", section: "soothing", text: "Cut down stimulation: a quiet room and dim lights.",
     says: { HSE: T, CPS: T, RCN: T, SST: T, SPF: T } },
-  { id: "S5", section: "soothing", focus: "calm", text: "A warm bath may help.",
+  { id: "S5", section: "soothing", text: "A warm bath may help.",
     says: { NHS: T, HSE: T, CPS: T, RCN: T, "1177": T, HNZ: T },
     note: "NHS: it calms some babies but makes others cry more. 1177 suggests a bath just before the time your baby usually starts crying. HNZ: never leave your baby alone in the bath." },
-  { id: "S6", section: "soothing", focus: "calm", text: "Stroke or gently massage your baby's back or tummy. Some bodies also suggest holding your baby tummy-down along your arm or across your lap.",
+  { id: "S6", section: "soothing", text: "Stroke or gently massage your baby's back or tummy. Some bodies also suggest holding your baby tummy-down along your arm or across your lap.",
     says: { NHS: T, HSE: T, AAP: T, RCN: T, AEP: T, SPF: T, HPB: T, "1177": T, HNZ: T, TWN: T, UY: T, UNICEF: T } },
-  { id: "S7", section: "soothing", focus: "calm", text: "Wrapping (swaddling) your baby safely may help them feel secure.",
+  { id: "S7", section: "soothing", text: "Wrapping (swaddling) your baby safely may help them feel secure.",
     says: { AAP: T, CPS: T, RCN: T, NL: JGZ, SST: T, AEP: T, HNZ: T },
     note: "SST: loosen the wrap while the baby sleeps, to avoid overheating. AEP says only \"wrapped in a blanket\". HNZ: a lightweight blanket. See also the safety point on when to stop wrapping." },
-  { id: "S8", section: "soothing", focus: "calm", text: "Let your baby suck: at the breast, or on a dummy (pacifier).",
+  { id: "S8", section: "soothing", text: "Let your baby suck: at the breast, or on a dummy (pacifier).",
     says: { NHS: T, AAP: T, CPS: T, RCN: T, SST: T, HPB: T, "1177": T, BR: T },
     note: "SST: a dummy once breastfeeding is going well. 1177: a dummy if your baby clearly needs to suck. BR: at the breast; it advises against dummies, because they can get in the way of breastfeeding." },
-  { id: "S9", section: "soothing", focus: "calm", text: "Skin-to-skin contact: hold your baby against your bare chest.",
+  { id: "S9", section: "soothing", text: "Skin-to-skin contact: hold your baby against your bare chest.",
     says: { SST: T, SPF: T, BR: T, UNICEF: T } },
-  { id: "S10", section: "soothing", focus: "calm", text: "Check the basics first, such as hunger, a dirty nappy, being too hot or too cold, or tiredness.",
+  { id: "S10", section: "soothing", text: "Check the basics first, such as hunger, a dirty nappy, being too hot or too cold, or tiredness.",
     says: { NHS: T, CPS: T, RCN: T, NL: T, SST: T, AEP: T, SPF: T, HNZ: T, BR: T, UY: T, UNICEF: T } },
-  { id: "S11", section: "soothing", focus: "calm", text: "Watch for signs that your baby is tired, and help them to sleep.",
+  { id: "S11", section: "soothing", text: "Watch for signs that your baby is tired, and help them to sleep.",
     says: { RCN: T, NL: T, HNZ: T, UY: T } },
 
   // Tried something? Come back to it
-  { id: "S12", section: "review", text: "Keep a note of when your baby cries. It can show patterns, and you can share it with your health visitor, nurse or doctor.",
+  { id: "S12", section: "review", alsoIn: ["help"], text: "Keep a note of when your baby cries. It can show patterns, and you can share it with your health visitor, nurse or doctor.",
     says: { NHS: T, NL: JGZ, SST: T, HPB: T } },
 
   // Feeding-related
-  { id: "F1", section: "feeding", focus: "calm", text: "Burp (wind) your baby during or after feeds.",
+  { id: "F1", section: "feeding", text: "Burp (wind) your baby during or after feeds.",
     says: { HSE: T, NL: THU, AEP: T, HPB: T, "1177": T, HNZ: T },
     note: "HNZ suggests burping without saying when." },
-  { id: "F2", section: "feeding", text: "Talk to a doctor, nurse or health visitor before changing feeds, formula or a breastfeeding parent's diet.",
+  { id: "F2", section: "feeding", alsoIn: ["help"], text: "Talk to a doctor, nurse or health visitor before changing feeds, formula or a breastfeeding parent's diet.",
     says: { HSE: T, AAP: T, CPS: T, AEP: T, "1177": T },
     note: "CPS: changing how you feed probably won't help the crying. AAP lists cutting foods from a breastfeeding parent's diet as something to try, after talking to a paediatrician. HSE and 1177 suggest a breastfeeding parent avoids caffeine. 1177: don't cut foods from your baby's or your own diet without a doctor." },
 
   // Looking after yourself
-  { id: "P1", section: "yourself", focus: "cope", text: "Share the care: take turns with a partner, and ask family or friends to help.",
+  { id: "P1", section: "yourself", text: "Share the care: take turns with a partner, and ask family or friends to help.",
     says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, AEP: T, SPF: T, HPB: T, "1177": T, HNZ: T, TWN: T, UNICEF: T } },
-  { id: "P9", section: "yourself", focus: "cope", text: "When someone else looks after your baby, choose people you trust.",
+  { id: "P9", section: "yourself", text: "When someone else looks after your baby, choose people you trust.",
     says: { CPS: T, HNZ: T, UNICEF: T },
     note: "HNZ: only leave your baby with people you trust. CPS: someone you trust who has experience with babies." },
-  { id: "P2", section: "yourself", focus: "cope", safety: true, text: "If you feel you can't cope, put your baby down somewhere safe, such as their cot, and step away for a few minutes.",
+  { id: "P2", section: "yourself", safety: true, alsoIn: ["safety"], text: "If you feel you can't cope, put your baby down somewhere safe, such as their cot, and step away for a few minutes.",
     says: { NHS: T, AAP: T, CPS: T, RCN: T, SST: T, SPF: T, "1177": T, HNZ: T, UNICEF: T },
     note: "UNICEF suggests 5 to 10 minutes; NHS gives 10 minutes as an example." },
-  { id: "P8", section: "yourself", focus: "cope", text: "Have a plan for what you will do if the crying gets too much for you.",
+  { id: "P8", section: "yourself", text: "Have a plan for what you will do if the crying gets too much for you.",
     says: { CPS: T, HNZ: T },
     note: "CPS: write it down or tell someone about it." },
-  { id: "P3", section: "yourself", focus: "cope", text: "It isn't your fault, and it will pass.",
+  { id: "P3", section: "yourself", text: "It isn't your fault, and it will pass.",
     says: { HSE: T, CPS: T, SST: T, AEP: T, HPB: T, "1177": T, TWN: T, UY: T, UNICEF: T },
     note: "AEP, HPB, SST, UY and UNICEF say only that it passes; TWN says only that it isn't your fault." },
-  { id: "P4", section: "yourself", focus: "cope", text: "Look after yourself, for example by resting when you can, eating and drinking, and taking breaks.",
+  { id: "P4", section: "yourself", text: "Look after yourself, for example by resting when you can, eating and drinking, and taking breaks.",
     says: { HSE: T, CPS: T, RCN: T, SST: T, AEP: T, "1177": T, UNICEF: T } },
-  { id: "P5", section: "yourself", focus: "cope", text: "Talk to a doctor, nurse or health visitor if you feel low, anxious, angry or exhausted.",
+  { id: "P5", section: "yourself", alsoIn: ["help"], text: "Talk to a doctor, nurse or health visitor if you feel low, anxious, angry or exhausted.",
     says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: T, SST: T, SPF: T, NZFH: T, "1177": T, HNZ: T, UNICEF: T },
     note: "HNZ lists your midwife, doctor or Well Child provider, and helplines, for help with coping, without naming particular feelings." },
-  { id: "P6", section: "yourself", focus: "cope", text: "Try to calm yourself first.",
+  { id: "P6", section: "yourself", text: "Try to calm yourself first.",
     says: { CPS: T, RCN: T, SST: T, SPF: T, HNZ: T, UY: T, UNICEF: T },
     note: "HNZ: only pick your baby up when you're calm." },
 
@@ -205,11 +205,11 @@ export const POINTS: Point[] = [
     note: "CPS: never hit or throw your baby. TWN: never throw your baby. UNICEF: never hit or shout at your baby. SPF: shouting and harsh words won't help." },
   { id: "X9", section: "safety", safety: true, text: "Share this advice on crying and never shaking with everyone who looks after your baby.",
     says: { HNZ: T } },
-  { id: "X3", section: "safety", safety: true, text: "If your baby falls asleep somewhere else, such as a car seat, move them to a firm, flat surface, on their back.",
+  { id: "X3", section: "safety", safety: true, alsoIn: ["safesleep"], text: "If your baby falls asleep somewhere else, such as a car seat, move them to a firm, flat surface, on their back.",
     says: { NHS: T, AAP: T, RCN: T } },
   { id: "X4", section: "safety", safety: true, text: "If you are afraid that you or someone else might hurt your baby, get help straight away.",
     says: { CPS: T } },
-  { id: "X5", section: "safety", safety: true, text: "Stop wrapping your baby once they show signs of rolling onto their tummy (around 3 to 4 months).",
+  { id: "X5", section: "safety", safety: true, alsoIn: ["safesleep"], text: "Stop wrapping your baby once they show signs of rolling onto their tummy (around 3 to 4 months).",
     says: { RCN: T } },
   { id: "X6", section: "safety", safety: true, text: "If you use a sling, follow safe sling guidance.",
     says: { NHS: T } },
@@ -221,10 +221,10 @@ export const POINTS: Point[] = [
     says: { SPF: T, BR: T, UNICEF: T } },
 
   // When to get help (general advice only; medical signs are signposted, see SIGNPOST)
-  { id: "H1", section: "help", focus: "help", text: "See a doctor, nurse or health visitor if your baby cries a lot, or if you are not sure why they are crying.",
+  { id: "H1", section: "help", text: "See a doctor, nurse or health visitor if your baby cries a lot, or if you are not sure why they are crying.",
     says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: T, SST: T, AEP: T, NZFH: T, HPB: T, "1177": T, TWN: T, UY: T, UNICEF: T },
     note: "UY: if your baby is persistently irritable and can't be comforted. TWN: if you can't work out why, ask experienced family and friends, or a professional." },
-  { id: "H9", section: "help", focus: "help", text: "Trust your instincts: if you feel something is wrong, get help.",
+  { id: "H9", section: "help", text: "Trust your instincts: if you feel something is wrong, get help.",
     says: { NHS: T, HSE: T, HNZ: T, BR: T },
     note: "BR: if you think something isn't right, insist that a professional examines your baby." },
 ];
@@ -237,15 +237,17 @@ export const SIGNPOST = {
   remedies: { says: { HSE: T, CPS: T, AEP: T, HPB: T } as Point["says"] },
 };
 
-export const SECTIONS: { id: Section; title: string; intro?: string }[] = [
-  { id: "normal", title: "What's normal at this age" },
-  { id: "soothing", title: "What bodies advise: soothing ideas", intro: "Not every idea works for every baby. Bodies suggest trying different things." },
-  { id: "review", title: "Tried something? Come back to it" },
-  { id: "feeding", title: "Feeding", intro: "Feeding itself isn't covered here: see the bodies' own feeding pages." },
-  { id: "yourself", title: "Looking after yourself" },
-  { id: "safety", title: "Safety" },
-  { id: "against", title: "Advised against" },
-  { id: "help", title: "When to get help" },
+// Sections are this topic's own groups. Each belongs to one theme of the age page (themes.ts); a point can also be
+// shown in other themes with alsoIn, so advice that fits several themes isn't missed by someone reading only one.
+export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
+  { id: "normal", theme: "normal", title: "Crying" },
+  { id: "soothing", theme: "calming", title: "Soothing a crying baby", intro: "Not every idea works for every baby. Bodies suggest trying different things." },
+  { id: "review", theme: "calming", title: "Keeping a note" },
+  { id: "feeding", theme: "calming", title: "Feeding and wind", intro: "Feeding itself isn't covered here: see the bodies' own feeding pages." },
+  { id: "against", theme: "calming", title: "Advised against" },
+  { id: "safety", theme: "safety", title: "When crying gets too much" },
+  { id: "yourself", theme: "yourself", title: "Coping with crying" },
+  { id: "help", theme: "help", title: "Crying" },
 ];
 
 /** Bodies that say a point, in the order of the BODIES list. */
@@ -266,16 +268,23 @@ export function labelFor(p: Point): string | null {
   return null;
 }
 
-/** All reference ids in the order the index page first cites them (for IEEE numbering). */
+/** This topic, for the age page (themes.ts). */
+export const TOPIC: Topic<Point> = { id: "crying", title: "Crying", sections: SECTIONS, points: POINTS };
+
+// Signposted pages shown after a section, in the section's own theme.
+export const SIGNPOST_AFTER: Partial<Record<Section, keyof typeof SIGNPOST>> = { feeding: "remedies", help: "help" };
+
+/** All reference ids in the order the age page first cites them (IEEE numbering): themes in order, each point
+ *  where it is shown, and signposts after their section. */
 export function citationOrder(): string[] {
   const seen: string[] = [];
   const add = (says: Point["says"]) => {
     for (const c of bodiesOf(says)) for (const r of refsOf(says, c)) if (!seen.includes(r)) seen.push(r);
   };
-  for (const s of SECTIONS) {
-    for (const p of POINTS.filter((x) => x.section === s.id)) add(p.says);
-    if (s.id === "feeding") add(SIGNPOST.remedies.says);
-    if (s.id === "help") add(SIGNPOST.help.says);
+  for (const { groups } of buildPage([TOPIC])) for (const g of groups) {
+    for (const { point } of g.items) add(point.says);
+    const sp = SIGNPOST_AFTER[g.section as Section];
+    if (sp && g.items.some((i) => i.primary)) add(SIGNPOST[sp].says);
   }
   return seen;
 }
