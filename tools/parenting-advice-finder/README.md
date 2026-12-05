@@ -22,8 +22,8 @@ First topic: crying, 0 to 3 months.
   bodies, with the proposed scope and age rule, in the scope doc's "Play and development 0–3m: sources" tab (not yet
   checked). Next: owner's copies through the owner's Chrome, then the first pass, the independent check, the owner's
   decisions and a preview. Milestones and warning signs stay signpost only.
-- **Asked of the owner (5 Dec 2026):** whether feeding becomes a topic (the 27 Nov decision says it isn't);
-  recommended: feeding behaviour only, with nutrition and medical detail kept as links.
+- **Then: feeding behaviour, 0–3 months** (owner, 5 Dec 2026; DECISIONS.md): hunger cues, how often, night feeds,
+  winding, feeding and sleep. Nutrition, amounts, formula making and medical issues stay as links.
 - **After that:** an age chooser on the tool page, each age page with its own themes, and an age range on each
   point so points that hold at several ages (such as safe sleep) are reused after a check for each age. Next band
   per the scope doc: 3–6 months, once the bodies' own age splits are checked.
