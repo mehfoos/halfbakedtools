@@ -1,0 +1,81 @@
+{
+  "id": "nhs-sweet-potato-pea-pasta",
+  "title": "Sweet potato pasta",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-sweet-potato-pea-pasta",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:13-463",
+      "grams": 300,
+      "state": "raw",
+      "measure": {
+        "text": "300g sweet potato, peeled and cut into small cubes"
+      }
+    },
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 300,
+      "state": "dry",
+      "measure": {
+        "text": "300g dried pasta shapes"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 100,
+      "state": "as sold",
+      "measure": {
+        "text": "100g peas (fresh or frozen)",
+        "assume": "taken as frozen peas"
+      }
+    },
+    {
+      "food": "blend:u173441",
+      "grams": 30.5,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tablespoons 1%-fat milk",
+        "usda": 173441,
+        "portion": "cup",
+        "portionGrams": 244,
+        "count": 2,
+        "unit": "tbsp"
+      }
+    },
+    {
+      "food": "blend:u170886",
+      "grams": 150,
+      "state": "as sold",
+      "measure": {
+        "text": "150g low-fat natural yoghurt"
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 40,
+      "state": "as sold",
+      "measure": {
+        "text": "40g reduced-fat hard cheese, grated",
+        "assume": "taken as half-fat Cheddar"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "ground black pepper",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Simmer the sweet potato for 12 to 15 minutes until tender, and cook the pasta as the packet says; drain both.",
+    "Stir the sweet potato and peas through the pasta, add the milk and yoghurt and heat gently for 2 minutes.",
+    "Serve sprinkled with the cheese."
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "id": "nhs-fruity-winter-salad",
+  "title": "Fruity winter salad",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-fruity-winter-salad",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:cofid-13-509",
+      "grams": 500,
+      "state": "raw",
+      "measure": {
+        "text": "500g firm white cabbage, shredded"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small red union, finely chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1,
+        "assume": "read as a small red onion; the tables' onion, not a red onion"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, coarsely grated",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:apple",
+      "grams": 182,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium apple, cored and chopped",
+        "usda": 171688,
+        "portion": "medium (3\" dia)",
+        "portionGrams": 182,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:u167747",
+      "grams": 15.2,
+      "state": "raw",
+      "measure": {
+        "text": "1 tablespoon lemon juice",
+        "usda": 167747,
+        "portion": "fl oz",
+        "portionGrams": 30.5,
+        "count": 1,
+        "unit": "tbsp"
+      }
+    },
+    {
+      "food": "blend:cofid-14-263",
+      "grams": 30,
+      "state": "as sold",
+      "measure": {
+        "text": "30g sultanas"
+      }
+    },
+    {
+      "food": "cofid:12-538",
+      "grams": 100,
+      "state": "as sold",
+      "measure": {
+        "text": "100g lower-fat soft cheese",
+        "assume": "taken as medium-fat soft white cheese"
+      }
+    },
+    {
+      "food": "blend:u170886",
+      "grams": 150,
+      "state": "as sold",
+      "measure": {
+        "text": "150g low-fat natural yoghurt"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Mix the cabbage, onion, carrot, apple, lemon juice and sultanas in a large bowl.",
+    "Beat the soft cheese until soft, mix in the yoghurt, pour over the salad and toss."
+  ]
+}

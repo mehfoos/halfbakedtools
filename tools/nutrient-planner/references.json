@@ -1065,6 +1065,132 @@
       ]
     },
     {
+      "id": "nhs-hf-easy-overnight-oats",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Easy overnight oats",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/easy-overnight-oats/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_easy-overnight-oats.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-super-scrambled-eggs",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Super scrambled eggs",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/super-scrambled-eggs/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_super-scrambled-eggs.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-eggs-paprika",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Eggs paprika",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/eggs-paprika/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_eggs-paprika.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-sweet-potato-pea-pasta",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Sweet potato pasta",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/sweet-potato-pea-pasta/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_sweet-potato-pea-pasta.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-fruity-winter-salad",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Fruity winter salad",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/fruity-winter-salad/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_fruity-winter-salad.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-mediterranean-potato-bake",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Mediterranean potato tray bake",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/mediterranean-potato-bake/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_mediterranean-potato-bake.html",
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "nist-hb44-c",
       "pre": "National Institute of Standards and Technology,",
       "title": "Appendix C. General Tables of Units of Measurement",

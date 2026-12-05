@@ -1,0 +1,101 @@
+{
+  "id": "nhs-eggs-paprika",
+  "title": "Eggs paprika",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-eggs-paprika",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:egg",
+      "grams": 200,
+      "state": "cooked",
+      "measure": {
+        "text": "4 eggs",
+        "usda": 173424,
+        "portion": "large",
+        "portionGrams": 50,
+        "count": 4,
+        "assume": "hard-boiled in the recipe; size not given: USDA's only whole hard-boiled egg weight (large)"
+      }
+    },
+    {
+      "food": "cofid:11-981",
+      "alt": [
+        "usda:172688"
+      ],
+      "grams": 128,
+      "state": "as sold",
+      "measure": {
+        "text": "4 slices wholemeal bread",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 4,
+        "assume": "USDA's slice of whole-wheat bread"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 220,
+      "state": "raw",
+      "measure": {
+        "text": "2 medium onions, sliced into thin rings",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 2
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 492,
+      "state": "raw",
+      "measure": {
+        "text": "4 tomatoes, sliced",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "3 teaspoons mild paprika, plus extra for sprinkling",
+      "why": "spice"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Hard-boil the eggs for 10 to 12 minutes.",
+    "Meanwhile cook the onions in the oil over a medium-low heat until very soft (about 10 minutes), then add the tomatoes and paprika for 5 to 8 minutes.",
+    "Toast the bread and top each slice with the tomato mixture and a quartered egg."
+  ]
+}

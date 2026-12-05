@@ -1,0 +1,96 @@
+{
+  "id": "nhs-super-scrambled-eggs",
+  "title": "Super scrambled eggs",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-super-scrambled-eggs",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 492,
+      "state": "raw",
+      "measure": {
+        "text": "4 tomatoes, halved",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:11-981",
+      "alt": [
+        "usda:172688"
+      ],
+      "grams": 128,
+      "state": "as sold",
+      "measure": {
+        "text": "4 slices wholemeal bread",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 4,
+        "assume": "USDA's slice of whole-wheat bread"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 352,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "8 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 8,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u173441",
+      "grams": 61.0,
+      "state": "as sold",
+      "measure": {
+        "text": "4 tablespoons 1%-fat milk",
+        "usda": 173441,
+        "portion": "cup",
+        "portionGrams": 244,
+        "count": 4,
+        "unit": "tbsp"
+      }
+    },
+    {
+      "food": "cofid:12-504",
+      "grams": 9.6,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons lower-fat spread",
+        "usda": 171039,
+        "portion": "teaspoon",
+        "portionGrams": 4.8,
+        "count": 2,
+        "assume": "taken as reduced-fat spread (41-62%); spoon weight of USDA's 60% fat spread"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "2 handfuls mushrooms (cup or button)",
+      "why": "no weight for a handful"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Grill the tomatoes and mushrooms for 8 to 10 minutes and toast the bread.",
+    "Beat the eggs with the milk, melt the spread in a non-stick pan and stir the eggs over a medium heat until set.",
+    "Serve on the toast with the tomatoes and mushrooms."
+  ]
+}

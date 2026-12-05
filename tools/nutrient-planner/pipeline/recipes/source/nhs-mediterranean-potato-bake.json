@@ -1,0 +1,116 @@
+{
+  "id": "nhs-mediterranean-potato-bake",
+  "title": "Mediterranean potato tray bake",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-mediterranean-potato-bake",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:13-618",
+      "grams": 800,
+      "state": "raw",
+      "measure": {
+        "text": "800g salad potatoes, thickly sliced",
+        "assume": "the tables' new and salad potatoes are flesh only; these keep their skins"
+      }
+    },
+    {
+      "food": "blend:u170591",
+      "alt": [
+        "cofid:14-839"
+      ],
+      "grams": 50,
+      "state": "as sold",
+      "measure": {
+        "text": "50g pine nuts, chopped"
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon olive oil",
+        "usda": 171413,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 196,
+      "state": "raw",
+      "measure": {
+        "text": "1 courgette, sliced",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-161",
+      "alt": [
+        "usda:169228"
+      ],
+      "grams": 548,
+      "state": "raw",
+      "measure": {
+        "text": "1 aubergine, sliced",
+        "usda": 169228,
+        "portion": "eggplant, unpeeled (approx 1-1/4 lb)",
+        "portionGrams": 548,
+        "count": 1,
+        "assume": "size not given: USDA's only whole-aubergine weight"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 red pepper, deseeded and sliced",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u169383",
+      "alt": [
+        "cofid:13-526"
+      ],
+      "grams": 186,
+      "state": "raw",
+      "measure": {
+        "text": "1 yellow pepper, deseeded and sliced",
+        "usda": 169383,
+        "portion": "pepper, large (3-3/4\" long, 3\" dia)",
+        "portionGrams": 186,
+        "count": 1,
+        "assume": "size not given: USDA's only whole yellow pepper weight (large)"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 tablespoon red pesto (optional)",
+      "why": "optional in the recipe"
+    }
+  ],
+  "steps": [
+    "Heat the oven to 200C (180C fan, gas 6).",
+    "Toss the potatoes, vegetables and pine nuts with the oil in a roasting tin and bake for about 20 minutes until tender.",
+    "Stir in the pesto if using and bake for 5 more minutes."
+  ]
+}
