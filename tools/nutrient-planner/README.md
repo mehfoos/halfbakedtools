@@ -16,6 +16,11 @@ visitors build their own day and see how it measures up. Live at https://halfbak
   search about 3 s instead of timing out; batches 5 to 9: 39 published recipes); preview used for approval:
   https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 11; build with `SITE_BASE="/__BASE__/"`, relative paths).
   A vegan day now finds a recipe combination (about 2 s); EU defaults and a vegan man of 60 still reach the 10 s limit.
+- **In progress (5 Dec, 10:25):** recipe batch 10, not on main and not yet shown to the owner. Falafels (NHS) are
+  written, built and portion-checked in a working copy; its owner's copy `nhs-hf_falafels.html` is still to save
+  (reference marked pending). Next in the batch: Canada's food guide "spicy vegetable frittata" (read its page for the
+  exact lines and method, save its copy), then tests, preview version 12 and the owner's OK before pushing. Then more
+  Canada's food guide dishes that need no new rule.
 - **Not doing (5 Dec):** cooking losses for recipe vitamins. Recipes keep the tables' raw values, as the methods page
   says (`DECISIONS.md`, 2026-12-05).
 - **Next:** more published recipes in batches (NHS Healthier Families has 184; USDA MyPlate Kitchen allows reuse with
