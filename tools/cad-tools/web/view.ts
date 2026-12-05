@@ -12,6 +12,9 @@ export class View {
   clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0); clipping = false;
   edgeMat = new THREE.LineBasicMaterial({ color: 0x222233 });
   private ray = new THREE.Raycaster();
+  grid = new THREE.Group(); gridStep = 0;
+  private anim: { t0: number; q: THREE.Quaternion; from: THREE.Vector3; d0: number; d1: number; c0: THREE.Vector3; c1: THREE.Vector3 } | null = null;
+  triad: SVGSVGElement | null = null;
 
   constructor(public canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: false });
@@ -23,9 +26,9 @@ export class View {
     Object.assign(this.controls, { enableDamping: true, zoomToCursor: true, screenSpacePanning: true });
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x666655, 2.2));
     const light = new THREE.DirectionalLight(0xffffff, 1.4); light.position.set(1, 2, 3); this.camera.add(light);
-    this.scene.add(this.camera, this.root, this.edges, this.marks);
+    this.scene.add(this.camera, this.root, this.edges, this.marks, this.grid);
     new ResizeObserver(() => this.resize()).observe(canvas.parentElement!);
-    const loop = () => { requestAnimationFrame(loop); this.controls.update(); this.renderer.render(this.scene, this.camera); };
+    const loop = () => { requestAnimationFrame(loop); this.step(); this.controls.update(); this.renderer.render(this.scene, this.camera); this.drawTriad(); };
     loop();
   }
   resize() { const r = this.canvas.parentElement!.getBoundingClientRect(); this.renderer.setSize(r.width, r.height, false); this.camera.aspect = r.width / r.height; this.camera.updateProjectionMatrix(); }
@@ -46,13 +49,13 @@ export class View {
     instances.forEach((ins, i) => { const g = this.geometries[ins.part]; if (!g) return; const M = ins.matrix;
       const m = new THREE.Matrix4().set(M[0], M[1], M[2], M[3], M[4], M[5], M[6], M[7], M[8], M[9], M[10], M[11], 0, 0, 0, 1);
       this.add(g, m, ins.color, { instance: i, node: ins.node, part: ins.part }, ins.part); });
-    this.applyClip();
+    this.applyClip(); this.makeGrid();
   }
   /** Draws mesh-only models (STL, OBJ...): each mesh with its world matrix. */
   showMeshes(list: { geometry: THREE.BufferGeometry; matrix: THREE.Matrix4; color: number[] | null; node: number }[]) {
     this.clear(); this.box = new THREE.Box3();
     list.forEach((x, i) => { this.geometries.push(x.geometry); this.add(x.geometry, x.matrix, x.color, { instance: i, node: x.node, part: i }, i); });
-    this.applyClip();
+    this.applyClip(); this.makeGrid();
   }
   private add(g: THREE.BufferGeometry, m: THREE.Matrix4, color: number[] | null, data: Placed["userData"], edgeKey: number) {
     const c = color || [0.62, 0.66, 0.72];
@@ -72,15 +75,91 @@ export class View {
   }
   highlight(instances: Set<number>) { for (const m of this.meshes()) (m.material as THREE.MeshStandardMaterial).emissive.setHex(instances.has(m.userData.instance) ? 0x223388 : 0); }
 
-  view(dir: number[]) {
+  /** Turns the camera to look at the model from direction `dir`, fitting it in the view; animated unless `now`. */
+  view(dir: number[], now = false) {
     const c = this.box.getCenter(new THREE.Vector3()), r = this.box.getSize(new THREE.Vector3()).length() / 2 || 1;
     const vf = THREE.MathUtils.degToRad(this.camera.fov / 2), hf = Math.atan(Math.tan(vf) * this.camera.aspect);
     const d = (r / Math.sin(Math.min(vf, hf))) * 1.05, v = new THREE.Vector3(...dir).normalize();
-    this.camera.up.set(0, 0, 1); if (Math.abs(v.z) > 0.99) this.camera.up.set(0, 1, 0);
-    this.camera.position.copy(c).addScaledVector(v, d); this.camera.near = d / 1000; this.camera.far = d * 100; this.camera.updateProjectionMatrix();
-    this.controls.target.copy(c); this.controls.update();
+    // Z stays up on screen; straight down or up is tilted a hair so that Y points up the screen (top view) as in CAD.
+    if (Math.abs(v.z) > 0.9999) v.set(0, -1e-4, Math.sign(v.z)).normalize();
+    this.camera.up.set(0, 0, 1); this.camera.near = d / 1000; this.camera.far = d * 100; this.camera.updateProjectionMatrix();
+    const from = this.camera.position.clone().sub(this.controls.target), d0 = from.length() || d;
+    if (now || !(d0 > 0)) { this.anim = null; this.camera.position.copy(c).addScaledVector(v, d); this.controls.target.copy(c); this.controls.update(); return; }
+    from.normalize();
+    this.anim = { t0: performance.now(), q: new THREE.Quaternion().setFromUnitVectors(from, v), from, d0, d1: d, c0: this.controls.target.clone(), c1: c };
+  }
+  private step() {
+    const a = this.anim; if (!a) return;
+    const k = Math.min(1, (performance.now() - a.t0) / 350), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    const q = new THREE.Quaternion().slerp(a.q, e), dir = a.from.clone().applyQuaternion(q);
+    this.controls.target.lerpVectors(a.c0, a.c1, e);
+    this.camera.position.copy(this.controls.target).addScaledVector(dir, a.d0 + (a.d1 - a.d0) * e);
+    this.camera.lookAt(this.controls.target);
+    if (k >= 1) this.anim = null;
   }
   fit() { this.view(this.camera.position.clone().sub(this.controls.target).toArray()); }
+  /** Looks along an axis; if already looking from that side, from the opposite side. */
+  lookAlong(axis: THREE.Vector3) {
+    const cur = this.camera.position.clone().sub(this.controls.target).normalize();
+    this.view((cur.dot(axis) > 0.999 ? axis.clone().negate() : axis).toArray());
+  }
+  /** Turns the view by a drag of dx, dy pixels (used by the axis triad): around the up axis, then tilting. */
+  orbitBy(dx: number, dy: number) {
+    this.anim = null;
+    const t = this.controls.target, off = this.camera.position.clone().sub(t), Z = new THREE.Vector3(0, 0, 1);
+    off.applyAxisAngle(Z, -dx * 0.01);
+    const right = new THREE.Vector3().crossVectors(Z, off).normalize(), tilted = off.clone().applyAxisAngle(right, dy * 0.01);
+    const ang = tilted.angleTo(Z); if (ang > 0.01 && ang < Math.PI - 0.01) off.copy(tilted);
+    this.camera.up.copy(Z); this.camera.position.copy(t).add(off); this.camera.lookAt(t); this.controls.update();
+  }
+
+  // ---------- grid: squares of a round size (1, 2 or 5 × a power of ten) under the model, on its XY plane
+  setGrid(on: boolean) { this.grid.visible = on; }
+  private makeGrid() {
+    while (this.grid.children.length) { const g = this.grid.children.pop() as THREE.LineSegments; g.geometry.dispose(); (g.material as THREE.Material).dispose(); }
+    const s = this.box.getSize(new THREE.Vector3()), raw = Math.max(s.x, s.y, s.length() / 3) / 8 || 1;
+    const p = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 5, 10].map((m) => m * p).find((x) => x >= raw)!;
+    const c = this.box.getCenter(new THREE.Vector3()), n = Math.ceil((Math.max(s.x, s.y) * 1.6) / step / 2) * 2 + 4, size = n * step;
+    const g = new THREE.GridHelper(size, n, 0xb9b39a, 0xdcd8c4); g.rotation.x = Math.PI / 2;
+    g.position.set(Math.round(c.x / step) * step, Math.round(c.y / step) * step, this.box.min.z - s.length() * 1e-3);
+    (g.material as THREE.Material).depthWrite = false; g.renderOrder = -1; this.grid.add(g); this.gridStep = step;
+  }
+
+  // ---------- axis triad (SVG over the bottom-left corner): shows the model's X, Y, Z as seen now; click an axis
+  // to look along it, drag to turn the view.
+  attachTriad(svg: SVGSVGElement) {
+    this.triad = svg;
+    const NS = "http://www.w3.org/2000/svg";
+    const axes: [string, number[], string][] = [["X", [1, 0, 0], "#c0392b"], ["Y", [0, 1, 0], "#2e8b57"], ["Z", [0, 0, 1], "#2c5aa0"]];
+    for (const [name, d, col] of axes) for (const sign of [1, -1]) {
+      const g = document.createElementNS(NS, "g"); g.dataset.dir = d.map((x) => x * sign).join(","); g.setAttribute("class", "ax");
+      const title = document.createElementNS(NS, "title"); title.textContent = `Look from ${sign > 0 ? "+" : "−"}${name}`; g.append(title);
+      if (sign > 0) { const l = document.createElementNS(NS, "line"); l.setAttribute("stroke", col); l.setAttribute("stroke-width", "2.5"); l.setAttribute("x1", "0"); l.setAttribute("y1", "0"); g.append(l); }
+      const ci = document.createElementNS(NS, "circle"); ci.setAttribute("r", sign > 0 ? "9" : "6"); ci.setAttribute("fill", sign > 0 ? col : "#fff"); ci.setAttribute("stroke", col); ci.setAttribute("stroke-width", "1.5"); g.append(ci);
+      if (sign > 0) { const t = document.createElementNS(NS, "text"); t.textContent = name; t.setAttribute("text-anchor", "middle"); t.setAttribute("dominant-baseline", "central"); t.setAttribute("fill", "#fff"); t.setAttribute("font-size", "11"); t.setAttribute("font-weight", "700"); g.append(t); }
+      svg.append(g);
+    }
+    let down: { x: number; y: number; moved: boolean } | null = null;
+    svg.addEventListener("pointerdown", (e) => { down = { x: e.clientX, y: e.clientY, moved: false }; svg.setPointerCapture(e.pointerId); e.preventDefault(); });
+    svg.addEventListener("pointermove", (e) => { if (!down) return; const dx = e.clientX - down.x, dy = e.clientY - down.y;
+      if (!down.moved && Math.hypot(dx, dy) < 4) return; down.moved = true; this.orbitBy(dx, dy); down.x = e.clientX; down.y = e.clientY; });
+    svg.addEventListener("pointerup", (e) => { const was = down; down = null; if (!was || was.moved) return;
+      const g = (document.elementFromPoint(e.clientX, e.clientY) as Element | null)?.closest?.("g.ax") as SVGGElement | null;
+      if (g?.dataset.dir) this.lookAlong(new THREE.Vector3(...g.dataset.dir.split(",").map(Number))); });
+    svg.addEventListener("keydown", (e) => { const k: Record<string, number[]> = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] }; const d = k[e.key.toLowerCase()]; if (d) this.lookAlong(new THREE.Vector3(...d)); });
+  }
+  private drawTriad() {
+    const svg = this.triad; if (!svg) return;
+    const inv = this.camera.quaternion.clone().invert(), R = 30, list: { g: SVGGElement; z: number }[] = [];
+    svg.querySelectorAll<SVGGElement>("g.ax").forEach((g) => {
+      const v = new THREE.Vector3(...g.dataset.dir!.split(",").map(Number)).applyQuaternion(inv), x = v.x * R, y = -v.y * R;
+      const l = g.querySelector("line"); if (l) { l.setAttribute("x2", String(x)); l.setAttribute("y2", String(y)); }
+      g.querySelector("circle")!.setAttribute("cx", String(x)); g.querySelector("circle")!.setAttribute("cy", String(y));
+      const t = g.querySelector("text"); if (t) { t.setAttribute("x", String(x)); t.setAttribute("y", String(y)); }
+      list.push({ g, z: v.z });
+    });
+    list.sort((a, b) => a.z - b.z); for (const { g } of list) svg.append(g);
+  }
 
   /** The visible placed mesh under a screen point, the triangle hit and the point. */
   hit(clientX: number, clientY: number) {

@@ -79,7 +79,8 @@ async function openSource(src: Source, keepAsOriginal = true) {
       if (mode === "points") setMode("face");
     }
     source = src; if (keepAsOriginal) { original = src; $("undoWrap").hidden = true; }
-    view.view([1, -1, 0.8]); busy(null);
+    view.view([1, -1, 0.8], true); gridNote(); busy(null);
+    if (meshMode && $("t-wrap").classList.contains("off") === false) showTab("t-measure");
     setStatus(`${src.name} open. ${meshMode ? "Click two points to measure between them." : "Click a face to measure it."}`);
     defaultTarget();
   } catch (err: any) { busy(null); setStatus(`Could not read ${src.name}: ${err.message}`); log(`Failed: ${err.message}`); }
@@ -137,7 +138,15 @@ const shownInstances = () => view.meshes().map((m) => m.userData.instance).filte
 // ---------- view controls
 $("fit").onclick = () => view.fit();
 for (const [id, d] of [["iso", [1, -1, 0.8]], ["front", [0, -1, 0]], ["back", [0, 1, 0]], ["top", [0, 0, 1]], ["bottom", [0, 0, -1]], ["vright", [1, 0, 0]], ["vleft", [-1, 0, 0]]] as const) $(id).onclick = () => view.view([...d]);
-$("edges").onclick = () => { view.edges.visible = !view.edges.visible; };
+const toggle = (id: string, set: (on: boolean) => void) => { const b = $(id); b.onclick = () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); set(on); }; };
+toggle("edges", (on) => { view.edges.visible = on; });
+toggle("grid", (on) => { view.setGrid(on); gridNote(); });
+view.attachTriad(document.getElementById("triad") as unknown as SVGSVGElement);
+function gridNote() { $("gridNote").textContent = view.grid.visible && view.gridStep ? `Grid squares: ${view.gridStep.toLocaleString("en-GB")}${meshMode ? " (file units)" : " mm"}` : ""; }
+// Right-hand panel tabs (Measure, Section, Save, Shrink-wrap)
+const tabs = [...document.querySelectorAll<HTMLButtonElement>(".tabs [data-tab]")];
+function showTab(id: string) { for (const t of tabs) { const on = t.dataset.tab === id; t.setAttribute("aria-selected", String(on)); $(t.dataset.tab!).classList.toggle("off", !on); } }
+tabs.forEach((t) => (t.onclick = () => showTab(t.dataset.tab!)));
 const sec = () => view.section(($<HTMLInputElement>("secOn")).checked, +($<HTMLSelectElement>("secAxis")).value, +($<HTMLInputElement>("secAt")).value / 100, ($<HTMLInputElement>("secFlip")).checked);
 for (const id of ["secOn", "secAxis", "secAt", "secFlip"]) $(id).addEventListener("input", sec);
 
@@ -268,7 +277,7 @@ async function shrinkWrap() {
     model = r; meshMode = false;
     view.show(r.parts, r.instances); afterOpen(r.tree, r.instances.map((x: any, i: number) => ({ node: x.node, i }))); showEnvelope(r);
     source = { name: `${original!.name.replace(/\.[^.]+$/, "")}-wrapped.step`, size: 0 };
-    $("wrapResult").textContent = `${r.note} Took ${fmt((performance.now() - t0) / 1000, 1)} s. The view now shows the result; save it under "Reduce and save".`;
+    $("wrapResult").textContent = `${r.note} Took ${fmt((performance.now() - t0) / 1000, 1)} s. The view now shows the result; save it under Save.`;
     $("undoWrap").hidden = false; busy(null); setStatus("Shrink-wrapped.");
   } catch (err: any) { busy(null); $("wrapResult").textContent = "Shrink-wrap failed: " + err.message; setStatus("Shrink-wrap failed."); }
 }
@@ -280,7 +289,7 @@ $("stop").onclick = async () => { stopWorker(); setStatus("Stopped. Restarting t
 // ---------- inputs
 async function fromFile(f: File) { const b = new Uint8Array(await f.arrayBuffer()); openSource({ name: f.name, bytes: b, size: b.length }); }
 $<HTMLInputElement>("open").onchange = (e) => { const f = (e.target as HTMLInputElement).files![0]; if (f) { $("facts").textContent = ""; fromFile(f); } (e.target as HTMLInputElement).value = ""; };
-document.querySelectorAll<HTMLButtonElement>(".sample").forEach((b) => (b.onclick = () => { $("facts").textContent = "True values: " + b.dataset.facts; openSource({ name: b.textContent!.trim(), sample: b.dataset.sample, size: 0 }); }));
+document.querySelectorAll<HTMLButtonElement>(".sample").forEach((b) => (b.onclick = () => { b.closest("details")?.removeAttribute("open"); $("facts").textContent = "True values: " + b.dataset.facts; openSource({ name: b.textContent!.trim(), sample: b.dataset.sample, size: 0 }); }));
 document.body.addEventListener("dragover", (e) => e.preventDefault());
 document.body.addEventListener("drop", (e) => { e.preventDefault(); const f = e.dataTransfer?.files[0]; if (f) { $("facts").textContent = ""; fromFile(f); } });
 updateExportControls();
@@ -289,3 +298,5 @@ busy("Downloading and starting the CAD engine (about 21 MB; your browser keeps i
 document.querySelectorAll<HTMLInputElement>("#openLabel input").forEach((b) => (b.disabled = false));
 startWorker().then(() => { busy(null); setStatus("Ready. Open a STEP or mesh file, drop one on the page, or try a sample."); })
   .catch((err) => { busy(null); setStatus("The CAD engine could not start in this browser: " + err.message + " Mesh files (STL, OBJ, PLY, GLB, 3MF) can still be opened."); log("Engine failed: " + err.message); });
+// Close the test-model menu when clicking anywhere else.
+document.addEventListener("click", (e) => { document.querySelectorAll<HTMLDetailsElement>(".cad .menu[open]").forEach((d) => { if (!d.contains(e.target as Node)) d.open = false; }); });
