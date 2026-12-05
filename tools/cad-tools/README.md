@@ -5,12 +5,12 @@ View STEP files in 3D and measure them from the exact CAD geometry, all inside t
 ## Status and next (5 Dec 2026)
 
 - **Status: alpha.** Opens STEP (exact geometry) and STL, OBJ, PLY, glTF/GLB and 3MF (triangles only). Orbit, pan,
-  zoom, standard views, section view, part tree (hide, isolate, colour). Measures the exact envelope, picked faces
+  zoom, standard views, grid, clickable axis indicator, section view, part tree (hide, isolate, colour), in a
+  desktop-CAD layout (tree left, view centre, commands on top, panels right). Measures the exact envelope, picked faces
   (holes, arcs, areas), two faces (distance, angle), points, and volume, mass and centre of mass. Saves STEP, STL or
   GLB with options: drop small parts, fill small holes, numbered or random names, unit, coarser triangles, zip, and
   a size target. Shrink-wrap: outer skin (hollow) or filled solid.
-- **Next:** owner tries it on the MacBook and Android phone with real STEP files; owner confirms `'unsafe-eval'`
-  (see `DECISIONS.md`). Then, from the plan (https://claude.ai/artifact/BMYra8vj43AtA88BUduojY): keep our own copy
+- **Next:** owner chooses how to handle `'unsafe-eval'` (recommended: engine in a sandboxed frame); owner tries it on the MacBook and Android phone with real STEP files. Then, from the plan (https://claude.ai/artifact/BMYra8vj43AtA88BUduojY): keep our own copy
   of the engine source; several files placed and saved together; saved views and camera animation; faster large
   assemblies; smallest rotated box; Draco/meshopt compression.
 - **Known gaps:** checked only in headless Chrome with built-in test models; shrink-wrap is slow and can fail on
