@@ -158,6 +158,15 @@ class Published(unittest.TestCase):
         self.assertAlmostEqual(br.measure_grams({"portion": "cup, shredded", "portionGrams": 113, "ml": 190}, "x"), 190 / br.UNIT_ML["cup"] * 113, places=6)
         self.assertIsNone(br.portion_ml("cupcake"))
         self.assertIsNone(br.portion_ml("medium"))
+
+    def test_a_drained_tin_is_its_weight_times_usdas_drained_share(self):
+        tin = {"grams": 400, "drained": {"usda": 173800, "portion": "can drained", "grams": 253},
+               "total": {"usda": 175206, "portion": "can (total can contents)", "grams": 448}}
+        self.assertAlmostEqual(br.measure_grams({"text": "x", "tin": tin}, "x"), 400 * 253 / 448, places=6)
+        with self.assertRaises(br.RecipeError):
+            br.measure_grams({"tin": {**tin, "drained": {**tin["drained"], "grams": 500}}}, "x")
+        with self.assertRaises(br.RecipeError):
+            br.measure_grams({"tin": {"grams": 400}}, "x")
         self.assertAlmostEqual(br.measure_grams({"portion": "tbsp", "portionGrams": 14, "ml": 30}, "x"), 28.40, places=2)
 
     def test_a_wrong_amount_is_refused(self):

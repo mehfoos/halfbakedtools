@@ -1464,6 +1464,27 @@
       ]
     },
     {
+      "id": "nhs-hf-shakshuka",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Egg shakshuka",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/shakshuka/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_shakshuka.html",
+          "sha256": "4943b4fdfba5f49874ec7d1cadd3dfa50a5111232115d27b40aedd38c1345865"
+        }
+      ]
+    },
+    {
       "id": "hc-carrot-ginger-lentil-soup",
       "pre": "Health Canada, Canada's food guide,",
       "title": "Carrot ginger lentil soup",
@@ -1544,6 +1565,27 @@
         {
           "file": "hc-fg_quinoa-vegetable-casserole.html",
           "sha256": "2a3319cc10e013fd84f0d992fb627aa8431654f0c7c3850cff69f7024b9bf7c9"
+        }
+      ]
+    },
+    {
+      "id": "hc-corn-lentil-soup",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Corn and lentil soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/corn-lentil-soup.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_corn-lentil-soup.html",
+          "sha256": "dfc6f5bd0db108ba6773c4fd857a6749ea789bb608a498f96189c177be085a2b"
         }
       ]
     },

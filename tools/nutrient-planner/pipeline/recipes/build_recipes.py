@@ -130,7 +130,20 @@ def portion_ml(portion: str) -> float | None:
 
 
 def measure_grams(meas: dict, where: str) -> float | None:
-    """Grams from a published household measure and its USDA portion weight, or None if given in grams."""
+    """Grams from a published household measure and its USDA portion weight, or None if given in grams.
+
+    A drained tin given by its weight ("400g tinned chickpeas, drained") is that weight times the share of a tin's
+    contents that USDA found left after draining the same food ("tin": its grams, and USDA's drained and total can
+    weights with their FDC ids and portion names)."""
+    if "tin" in meas:   # a tin of a stated weight, drained: that weight times USDA's drained share for the food
+        tin = meas["tin"]
+        try:
+            net, drained, total = tin["grams"], tin["drained"]["grams"], tin["total"]["grams"]
+        except (KeyError, TypeError):
+            raise RecipeError(f"{where}: 'tin' needs grams, drained.grams and total.grams") from None
+        if not (net > 0 and 0 < drained < total):
+            raise RecipeError(f"{where}: a tin's drained weight must be positive and below its total")
+        return net * drained / total
     if "portionGrams" not in meas:
         return None
     ml = meas.get("ml")

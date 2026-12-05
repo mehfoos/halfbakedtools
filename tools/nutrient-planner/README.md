@@ -10,11 +10,11 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 
 - **Status:** beta; the Blended table is alpha. Food data defaults to Blended plus the standard's own table (UK
   CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
-  press, all compared at the bottom; "Only combinations that include a recipe" uses 37 published recipes (33 NHS, 4 Canada's food guide)
+  press, all compared at the bottom; "Only combinations that include a recipe" uses 39 published recipes (34 NHS, 5 Canada's food guide)
   (`RECIPES-DESIGN.md`), each linked, with cited food-safety steps (`pipeline/recipes/safety.json`).
   Last visible change 5 Dec (recipes may use foods outside the food list unless switched off, which made the recipe
-  search about 3 s instead of timing out; batches 5 to 8: 37 published recipes); preview used for approval:
-  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 10; build with `SITE_BASE="/__BASE__/"`, relative paths).
+  search about 3 s instead of timing out; batches 5 to 9: 39 published recipes); preview used for approval:
+  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 11; build with `SITE_BASE="/__BASE__/"`, relative paths).
   A vegan day now finds a recipe combination (about 2 s); EU defaults and a vegan man of 60 still reach the 10 s limit.
 - **Not doing (5 Dec):** cooking losses for recipe vitamins. Recipes keep the tables' raw values, as the methods page
   says (`DECISIONS.md`, 2026-12-05).

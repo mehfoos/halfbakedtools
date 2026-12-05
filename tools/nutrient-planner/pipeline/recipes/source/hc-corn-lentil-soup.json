@@ -1,0 +1,135 @@
+{
+  "id": "hc-corn-lentil-soup",
+  "title": "Corn and lentil soup",
+  "servings": 8,
+  "source": {
+    "kind": "published",
+    "ref": "hc-corn-lentil-soup",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:frida-1799",
+      "grams": 405.8,
+      "state": "dry",
+      "measure": {
+        "text": "500 mL (2 cups) uncooked red split lentils",
+        "usda": 174284,
+        "portion": "cup",
+        "portionGrams": 192,
+        "ml": 500
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 42.6,
+      "state": "as sold",
+      "measure": {
+        "text": "45 mL (3 tbsp) vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 45,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 220,
+      "state": "raw",
+      "measure": {
+        "text": "2 onions, chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 12,
+      "state": "raw",
+      "measure": {
+        "text": "4 cloves garlic, sliced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 4
+      }
+    },
+    {
+      "food": "blend:cnf-214",
+      "grams": 8.5,
+      "state": "as sold",
+      "measure": {
+        "text": "7 mL (½ tbsp) salt",
+        "usda": 173468,
+        "portion": "tsp",
+        "portionGrams": 6,
+        "ml": 7
+      }
+    },
+    {
+      "food": "usda:169231",
+      "alt": [
+        "cofid:13-890"
+      ],
+      "grams": 12.2,
+      "state": "raw",
+      "measure": {
+        "text": "30 mL (2 tbsp) chopped ginger",
+        "usda": 169231,
+        "portion": "tsp",
+        "portionGrams": 2,
+        "ml": 30
+      }
+    },
+    {
+      "food": "cofid:13-622",
+      "grams": 287.4,
+      "state": "as sold",
+      "measure": {
+        "text": "500 mL (2 cups) frozen corn",
+        "usda": 168398,
+        "portion": "cup",
+        "portionGrams": 136,
+        "ml": 500,
+        "assume": "the tables' raw sweetcorn kernels used for frozen ones"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "2 mL (½ tsp) ground turmeric",
+      "why": "spice"
+    },
+    {
+      "text": "5 mL (1 tsp) black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "1 L (4 cups) lower sodium vegetable broth",
+      "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+      "text": "750 mL (3 cups) water",
+      "why": "water"
+    }
+  ],
+  "steps": [
+    "Rinse the lentils. Soften the onions in the oil for 2 to 3 minutes, add the garlic for 1 minute, then the turmeric, salt and pepper.",
+    "Add the lentils, broth and water, bring to the boil and simmer, uncovered, for 20 minutes until the lentils are tender.",
+    "Stir in the ginger and blend until smooth, then stir in the corn and simmer gently for 5 minutes."
+  ]
+}

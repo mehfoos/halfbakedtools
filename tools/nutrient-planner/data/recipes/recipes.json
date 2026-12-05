@@ -147,6 +147,167 @@
    ]
   },
   {
+   "id": "hc-corn-lentil-soup",
+   "title": "Corn and lentil soup",
+   "servings": 8,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "hc-corn-lentil-soup",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/corn-lentil-soup.html"
+   },
+   "ingredients": [
+    {
+     "food": "blend:frida-1799",
+     "alt": [
+      "frida:1799",
+      "kfcdb:d020001c021a"
+     ],
+     "name": "Lentils, red, dried, raw",
+     "grams": 405.8,
+     "state": "dry",
+     "measure": {
+      "text": "500 mL (2 cups) uncooked red split lentils",
+      "usda": 174284,
+      "portion": "cup",
+      "portionGrams": 192,
+      "ml": 500
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 42.6,
+     "state": "as sold",
+     "measure": {
+      "text": "45 mL (3 tbsp) vegetable oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "ml": 45,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 220,
+     "state": "raw",
+     "measure": {
+      "text": "2 onions, chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 12,
+     "state": "raw",
+     "measure": {
+      "text": "4 cloves garlic, sliced",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 4
+     }
+    },
+    {
+     "food": "blend:cnf-214",
+     "alt": [
+      "cnf:214",
+      "frida:417"
+     ],
+     "name": "Salt, table",
+     "grams": 8.5,
+     "state": "as sold",
+     "measure": {
+      "text": "7 mL (½ tbsp) salt",
+      "usda": 173468,
+      "portion": "tsp",
+      "portionGrams": 6,
+      "ml": 7
+     }
+    },
+    {
+     "food": "usda:169231",
+     "alt": [
+      "cofid:13-890"
+     ],
+     "name": "Ginger root, raw",
+     "grams": 12.2,
+     "state": "raw",
+     "measure": {
+      "text": "30 mL (2 tbsp) chopped ginger",
+      "usda": 169231,
+      "portion": "tsp",
+      "portionGrams": 2,
+      "ml": 30
+     }
+    },
+    {
+     "food": "cofid:13-622",
+     "alt": [],
+     "name": "Sweetcorn, kernels, raw",
+     "grams": 287.4,
+     "state": "as sold",
+     "measure": {
+      "text": "500 mL (2 cups) frozen corn",
+      "usda": 168398,
+      "portion": "cup",
+      "portionGrams": 136,
+      "ml": 500,
+      "assume": "the tables' raw sweetcorn kernels used for frozen ones"
+     }
+    }
+   ],
+   "steps": [
+    "Rinse the lentils. Soften the onions in the oil for 2 to 3 minutes, add the garlic for 1 minute, then the turmeric, salt and pepper.",
+    "Add the lentils, broth and water, bring to the boil and simmer, uncovered, for 20 minutes until the lentils are tender.",
+    "Stir in the ginger and blend until smooth, then stir in the corn and simmer gently for 5 minutes."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "2 mL (½ tsp) ground turmeric",
+     "why": "spice"
+    },
+    {
+     "text": "5 mL (1 tsp) black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "1 L (4 cups) lower sodium vegetable broth",
+     "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+     "text": "750 mL (3 cups) water",
+     "why": "water"
+    }
+   ]
+  },
+  {
    "id": "hc-quinoa-salad",
    "title": "Quinoa salad",
    "servings": 6,
@@ -3532,6 +3693,260 @@
     {
      "text": "1 teaspoon cumin seeds, or 1 heaped teaspoon of cumin powder",
      "why": "spice"
+    }
+   ]
+  },
+  {
+   "id": "nhs-shakshuka",
+   "title": "Egg shakshuka",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-shakshuka",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/shakshuka/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 14,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon vegetable oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 yellow onion, finely chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 59.5,
+     "state": "raw",
+     "measure": {
+      "text": "half a red bell pepper, deseeded and finely chopped",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 0.5,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:u169383",
+     "alt": [
+      "cofid:13-526",
+      "usda:169383",
+      "cnf:2344",
+      "ciqual:20168",
+      "frida:1721",
+      "fineli:388",
+      "bls:g542100"
+     ],
+     "name": "Peppers, yellow, raw",
+     "grams": 93.0,
+     "state": "raw",
+     "measure": {
+      "text": "half a yellow bell pepper, deseeded and finely chopped",
+      "usda": 169383,
+      "portion": "pepper, large (3-3/4\" long, 3\" dia)",
+      "portionGrams": 186,
+      "count": 0.5,
+      "assume": "size not given: USDA's only whole yellow pepper weight (large)"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 18,
+     "state": "raw",
+     "measure": {
+      "text": "6 garlic cloves, chopped",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 6
+     }
+    },
+    {
+     "food": "cofid:13-161",
+     "alt": [
+      "usda:169228"
+     ],
+     "name": "Aubergine, raw",
+     "grams": 548,
+     "state": "raw",
+     "measure": {
+      "text": "1 aubergine, chopped",
+      "usda": 169228,
+      "portion": "eggplant, unpeeled (approx 1-1/4 lb)",
+      "portionGrams": 548,
+      "count": 1,
+      "assume": "size not given: USDA's only whole-aubergine weight"
+     }
+    },
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 800,
+     "state": "as sold",
+     "measure": {
+      "text": "800g tinned chopped tomatoes"
+     }
+    },
+    {
+     "food": "cofid:13-531",
+     "alt": [],
+     "name": "Tomato puree",
+     "grams": 32,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tablespoons tomato purée",
+      "usda": 170459,
+      "portion": "tbsp",
+      "portionGrams": 16,
+      "count": 2,
+      "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+     }
+    },
+    {
+     "food": "usda:173800",
+     "alt": [],
+     "name": "Chickpeas, mature seeds, canned, drained solids",
+     "grams": 225.9,
+     "state": "as sold",
+     "measure": {
+      "text": "400g tinned chickpeas, drained",
+      "tin": {
+       "grams": 400,
+       "drained": {
+        "usda": 173800,
+        "portion": "can drained",
+        "grams": 253
+       },
+       "total": {
+        "usda": 175206,
+        "portion": "can (total can contents)",
+        "grams": 448
+       }
+      },
+      "assume": "400g taken as the tin's contents before draining; drained weight from the share USDA found for tinned chickpeas (253 g of 448 g)"
+     }
+    },
+    {
+     "food": "blend:u168462",
+     "alt": [
+      "cofid:13-572",
+      "usda:168462",
+      "cnf:2213",
+      "ciqual:20059",
+      "frida:50",
+      "fineli:33456",
+      "bls:g211100"
+     ],
+     "name": "Spinach, raw",
+     "grams": 200,
+     "state": "raw",
+     "measure": {
+      "text": "200g spinach, washed and chopped"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 264,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "6 medium-sized eggs",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 6
+     }
+    }
+   ],
+   "steps": [
+    "Soften the onion, peppers and garlic in the oil for about 5 minutes, then cook the aubergine for about 5 minutes until golden-brown.",
+    "Add the tomatoes, purée, cumin, cayenne and salt if used; boil, then simmer for about 10 minutes until thick. Stir in the chickpeas, cover for 5 to 8 minutes, then stir in the spinach.",
+    "Make 6 wells, crack an egg into each, cover and cook on a low heat for 6 to 8 minutes until the whites are set (8 to 12 minutes for firmer yolks)."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 teaspoons ground cumin",
+     "why": "spice"
+    },
+    {
+     "text": "0.5 teaspoon salt (optional)",
+     "why": "optional in the recipe"
+    },
+    {
+     "text": "0.5 teaspoon cayenne pepper",
+     "why": "spice"
+    },
+    {
+     "text": "15g fresh coriander to serve, chopped (optional)",
+     "why": "herb, optional"
     }
    ]
   },
