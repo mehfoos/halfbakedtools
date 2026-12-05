@@ -1207,7 +1207,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_porridge-with-yoghurt-and-berries.html",
-          "pending": true
+          "sha256": "05c9721ef934abe08f3b4099b98d3fab26dfe82d6868c3e289ed44d6f44a9833"
         }
       ]
     },
@@ -1228,7 +1228,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_vegetable-omelettes.html",
-          "pending": true
+          "sha256": "44be6405569bac7e38481f741897f20bac6440fa6ce2d3d63916cdac9c1f37d3"
         }
       ]
     },
@@ -1249,7 +1249,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_masala-curry-potatoes.html",
-          "pending": true
+          "sha256": "a28fbfa04bbc7ffdb040d8e2998b916fc108e9fb351ac5853f5c47e55eadc364"
         }
       ]
     },
@@ -1270,7 +1270,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_macaroni-cheese-with-tomatoes.html",
-          "pending": true
+          "sha256": "981220af165efc58e75046340d4279f3d638fd64608c2a6c31b19f961493a47d"
         }
       ]
     },
@@ -1291,7 +1291,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_deresh-aloo-curry.html",
-          "pending": true
+          "sha256": "bbd4ec6fe7e7dfef5a8a67455ac16d9f2045fe5ab65fbcca4b1bfc8ddca839bd"
         }
       ]
     },
