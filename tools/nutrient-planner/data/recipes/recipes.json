@@ -546,6 +546,131 @@
    ]
   },
   {
+   "id": "nhs-deresh-aloo-curry",
+   "title": "Deresh curry",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-deresh-aloo-curry",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/deresh-aloo-curry/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 28,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tablespoons vegetable oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "count": 2,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 onion, finely chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 12,
+     "state": "raw",
+     "measure": {
+      "text": "4 garlic cloves, finely chopped",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 4
+     }
+    },
+    {
+     "food": "usda:170026",
+     "alt": [
+      "cofid:13-489"
+     ],
+     "name": "Potatoes, flesh and skin, raw",
+     "grams": 639,
+     "state": "raw",
+     "measure": {
+      "text": "3 medium potatoes, cubed",
+      "usda": 170026,
+      "portion": "Potato medium (2-1/4\" to 3-1/4\" dia)",
+      "portionGrams": 213,
+      "count": 3,
+      "assume": "USDA's potato is with skin; CoFID's, where used, is flesh only"
+     }
+    },
+    {
+     "food": "cofid:13-300",
+     "alt": [
+      "usda:169260"
+     ],
+     "name": "Okra, raw",
+     "grams": 450,
+     "state": "raw",
+     "measure": {
+      "text": "450g fresh okra, washed and halved"
+     }
+    }
+   ],
+   "steps": [
+    "Cook the panch phoran, bay leaves, onion, garlic and ginger in the oil on a low heat for 3 to 4 minutes.",
+    "Add the potato, cover and cook for 5 minutes, then stir in the okra.",
+    "Add the water and simmer uncovered for about 5 minutes until the okra is soft."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 tablespoon panch phoran (mixed Bengali spices)",
+     "why": "spice"
+    },
+    {
+     "text": "2 bay leaves",
+     "why": "herb"
+    },
+    {
+     "text": "1 tablespoon fresh ginger, peeled and grated",
+     "why": "spice"
+    },
+    {
+     "text": "350ml water",
+     "why": "water"
+    }
+   ]
+  },
+  {
    "id": "nhs-easy-overnight-oats",
    "title": "Easy overnight oats",
    "servings": 4,
@@ -1199,6 +1324,256 @@
    "safety": []
   },
   {
+   "id": "nhs-macaroni-cheese-tomatoes",
+   "title": "Healthy mac and cheese",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-macaroni-cheese-tomatoes",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/macaroni-cheese-with-tomatoes/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:u168927",
+     "alt": [
+      "cofid:11-716",
+      "usda:168927",
+      "cnf:4522",
+      "ciqual:9810",
+      "frida:305"
+     ],
+     "name": "Pasta, dry, unenriched",
+     "grams": 300,
+     "state": "dry",
+     "measure": {
+      "text": "300g macaroni"
+     }
+    },
+    {
+     "food": "cofid:12-504",
+     "alt": [],
+     "name": "Fat spread, reduced fat (41-62%), not polyunsaturated",
+     "grams": 40,
+     "state": "as sold",
+     "measure": {
+      "text": "40g lower-fat spread",
+      "assume": "taken as reduced-fat spread (41-62%)"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small onion, finely chopped",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:u169761",
+     "alt": [
+      "usda:169761",
+      "kfcdb:a0160080005a"
+     ],
+     "name": "Wheat flour, white, all-purpose, unenriched",
+     "grams": 50,
+     "state": "as sold",
+     "measure": {
+      "text": "50g plain flour",
+      "assume": "USDA's unenriched white flour (UK flour is fortified differently)"
+     }
+    },
+    {
+     "food": "blend:milk",
+     "alt": [
+      "usda:172205",
+      "cofid:12-313"
+     ],
+     "name": "Semi-skimmed milk",
+     "grams": 623.9,
+     "state": "as sold",
+     "measure": {
+      "text": "600ml semi-skimmed milk",
+      "usda": 172205,
+      "portion": "cup",
+      "portionGrams": 246,
+      "ml": 600
+     }
+    },
+    {
+     "food": "cofid:12-348",
+     "alt": [],
+     "name": "Cheese, Cheddar type, half fat",
+     "grams": 75,
+     "state": "as sold",
+     "measure": {
+      "text": "75g reduced-fat mature Cheddar cheese, grated",
+      "assume": "taken as half-fat Cheddar"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 364,
+     "state": "raw",
+     "measure": {
+      "text": "2 large tomatoes, sliced",
+      "usda": 170457,
+      "portion": "large whole (3\" dia)",
+      "portionGrams": 182,
+      "count": 2
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oven to 190C (fan 170C, gas 5) and cook the macaroni until just tender; drain.",
+    "Soften the onion in the spread, stir in the flour, then gradually the milk, and stir until thick; add most of the cheese and the mustard.",
+    "Mix with the macaroni, top with the tomatoes and remaining cheese and bake until golden and piping hot."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 teaspoon English mustard",
+     "why": "condiment"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-masala-curry-potatoes",
+   "title": "Masala curry potatoes",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-masala-curry-potatoes",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/masala-curry-potatoes/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
+     "name": "Olive oil",
+     "grams": 13.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon olive oil",
+      "usda": 171413,
+      "portion": "tablespoon",
+      "portionGrams": 13.5,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium onion, chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1
+     }
+    },
+    {
+     "food": "cofid:13-618",
+     "alt": [],
+     "name": "Potatoes, new and salad, flesh only, raw",
+     "grams": 350,
+     "state": "raw",
+     "measure": {
+      "text": "350g salad potatoes, scrubbed and cut into 2cm cubes",
+      "assume": "the tables' new and salad potatoes are flesh only; these keep their skins"
+     }
+    },
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 400,
+     "state": "as sold",
+     "measure": {
+      "text": "400g chopped tomatoes (fresh or tinned)",
+      "assume": "taken as tinned"
+     }
+    }
+   ],
+   "steps": [
+    "Fry the cumin, ground coriander and onion in the oil for about 5 minutes.",
+    "Add the chilli and potatoes, then the water; cover and cook on high for 8 to 10 minutes.",
+    "Add the tomatoes and cook uncovered for 5 to 7 minutes until the potatoes are tender; stir in the coriander."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 teaspoon ground coriander",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon cumin seeds",
+     "why": "spice"
+    },
+    {
+     "text": "1 red chilli, finely chopped",
+     "why": "seasoning"
+    },
+    {
+     "text": "1 pinch of ground black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "200ml water",
+     "why": "water"
+    },
+    {
+     "text": "2 tablespoons fresh coriander, chopped",
+     "why": "herb"
+    }
+   ]
+  },
+  {
    "id": "nhs-mediterranean-potato-bake",
    "title": "Mediterranean potato tray bake",
    "servings": 4,
@@ -1610,6 +1985,71 @@
      "why": "herb"
     }
    ]
+  },
+  {
+   "id": "nhs-porridge-yoghurt-berries",
+   "title": "Porridge with yoghurt and berries",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-porridge-yoghurt-berries",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/porridge-with-yoghurt-and-berries/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:frida-59",
+     "alt": [
+      "cofid:11-788",
+      "frida:59",
+      "fineli:153",
+      "bls:c133000"
+     ],
+     "name": "Oats, rolled, average values",
+     "grams": 150,
+     "state": "dry",
+     "measure": {
+      "text": "150g porridge oats"
+     }
+    },
+    {
+     "food": "blend:u170886",
+     "alt": [
+      "usda:170886",
+      "fineli:11736"
+     ],
+     "name": "Yoghurt, plain, low fat",
+     "grams": 122.5,
+     "state": "as sold",
+     "measure": {
+      "text": "8 tablespoons low-fat natural yoghurt",
+      "usda": 170886,
+      "portion": "cup (8 fl oz)",
+      "portionGrams": 245,
+      "count": 8,
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": "frida:1831",
+     "alt": [
+      "afcd:f009881"
+     ],
+     "name": "Mixed berries. frozen",
+     "grams": 100,
+     "state": "raw",
+     "measure": {
+      "text": "100g defrosted frozen summer berries, or forest fruits",
+      "assume": "taken as frozen mixed berries"
+     }
+    }
+   ],
+   "steps": [
+    "Simmer the oats in water, stirring often, for about 5 minutes.",
+    "Serve topped with 2 tablespoons of yoghurt each and the berries."
+   ],
+   "safety": []
   },
   {
    "id": "nhs-saag-aloo",
@@ -2561,6 +3001,162 @@
    "notCounted": [
     {
      "text": "1 pinch ground black pepper (optional)",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-vegetable-omelettes",
+   "title": "Traffic light omelettes",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-vegetable-omelettes",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/vegetable-omelettes/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 9.0,
+     "state": "as sold",
+     "measure": {
+      "text": "2 teaspoons vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 2,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 red pepper, deseeded and chopped",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:u169383",
+     "alt": [
+      "cofid:13-526",
+      "usda:169383",
+      "cnf:2344",
+      "ciqual:20168",
+      "frida:1721",
+      "fineli:388",
+      "bls:g542100"
+     ],
+     "name": "Peppers, yellow, raw",
+     "grams": 186,
+     "state": "raw",
+     "measure": {
+      "text": "1 yellow pepper, deseeded and chopped",
+      "usda": 169383,
+      "portion": "pepper, large (3-3/4\" long, 3\" dia)",
+      "portionGrams": 186,
+      "count": 1,
+      "assume": "size not given: USDA's only whole yellow pepper weight (large)"
+     }
+    },
+    {
+     "food": "usda:170005",
+     "alt": [
+      "cofid:13-352"
+     ],
+     "name": "Spring onions, raw",
+     "grams": 90,
+     "state": "raw",
+     "measure": {
+      "text": "6 spring onions, finely chopped",
+      "usda": 170005,
+      "portion": "medium (4-1/8\" long)",
+      "portionGrams": 15,
+      "count": 6,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 352,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "8 eggs",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 8,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:u173441",
+     "alt": [
+      "usda:173441",
+      "afcd:f005614",
+      "kfcdb:m0090040009a"
+     ],
+     "name": "Milk, fluid, 1% fat, without added vitamin A and vitamin D",
+     "grams": 61.0,
+     "state": "as sold",
+     "measure": {
+      "text": "4 tablespoons 1%-fat milk",
+      "usda": 173441,
+      "portion": "cup",
+      "portionGrams": 244,
+      "count": 4,
+      "unit": "tbsp"
+     }
+    }
+   ],
+   "steps": [
+    "Soften the peppers and spring onions in a little of the oil for 3 to 4 minutes, then set aside.",
+    "Beat the eggs with the milk. Cook a quarter at a time in a few drops of oil until the base sets, scatter over a quarter of the vegetables and grill until set.",
+    "Make 4 omelettes and season with pepper."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 pinch ground black pepper",
      "why": "seasoning"
     }
    ]

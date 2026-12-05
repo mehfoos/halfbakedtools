@@ -1,0 +1,108 @@
+{
+  "id": "nhs-macaroni-cheese-tomatoes",
+  "title": "Healthy mac and cheese",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-macaroni-cheese-tomatoes",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 300,
+      "state": "dry",
+      "measure": {
+        "text": "300g macaroni"
+      }
+    },
+    {
+      "food": "cofid:12-504",
+      "grams": 40,
+      "state": "as sold",
+      "measure": {
+        "text": "40g lower-fat spread",
+        "assume": "taken as reduced-fat spread (41-62%)"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, finely chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:u169761",
+      "grams": 50,
+      "state": "as sold",
+      "measure": {
+        "text": "50g plain flour",
+        "assume": "USDA's unenriched white flour (UK flour is fortified differently)"
+      }
+    },
+    {
+      "food": "blend:milk",
+      "grams": 623.9,
+      "state": "as sold",
+      "measure": {
+        "text": "600ml semi-skimmed milk",
+        "usda": 172205,
+        "portion": "cup",
+        "portionGrams": 246,
+        "ml": 600
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 75,
+      "state": "as sold",
+      "measure": {
+        "text": "75g reduced-fat mature Cheddar cheese, grated",
+        "assume": "taken as half-fat Cheddar"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 364,
+      "state": "raw",
+      "measure": {
+        "text": "2 large tomatoes, sliced",
+        "usda": 170457,
+        "portion": "large whole (3\" dia)",
+        "portionGrams": 182,
+        "count": 2
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon English mustard",
+      "why": "condiment"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Heat the oven to 190C (fan 170C, gas 5) and cook the macaroni until just tender; drain.",
+    "Soften the onion in the spread, stir in the flour, then gradually the milk, and stir until thick; add most of the cheese and the mustard.",
+    "Mix with the macaroni, top with the tomatoes and remaining cheese and bake until golden and piping hot."
+  ]
+}

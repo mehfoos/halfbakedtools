@@ -1,0 +1,108 @@
+{
+  "id": "nhs-vegetable-omelettes",
+  "title": "Traffic light omelettes",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-vegetable-omelettes",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 red pepper, deseeded and chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u169383",
+      "alt": [
+        "cofid:13-526"
+      ],
+      "grams": 186,
+      "state": "raw",
+      "measure": {
+        "text": "1 yellow pepper, deseeded and chopped",
+        "usda": 169383,
+        "portion": "pepper, large (3-3/4\" long, 3\" dia)",
+        "portionGrams": 186,
+        "count": 1,
+        "assume": "size not given: USDA's only whole yellow pepper weight (large)"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 90,
+      "state": "raw",
+      "measure": {
+        "text": "6 spring onions, finely chopped",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 6,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 352,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "8 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 8,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u173441",
+      "grams": 61.0,
+      "state": "as sold",
+      "measure": {
+        "text": "4 tablespoons 1%-fat milk",
+        "usda": 173441,
+        "portion": "cup",
+        "portionGrams": 244,
+        "count": 4,
+        "unit": "tbsp"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Soften the peppers and spring onions in a little of the oil for 3 to 4 minutes, then set aside.",
+    "Beat the eggs with the milk. Cook a quarter at a time in a few drops of oil until the base sets, scatter over a quarter of the vegetables and grill until set.",
+    "Make 4 omelettes and season with pepper."
+  ]
+}

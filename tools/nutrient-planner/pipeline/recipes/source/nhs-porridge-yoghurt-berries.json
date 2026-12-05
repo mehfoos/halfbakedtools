@@ -1,0 +1,52 @@
+{
+  "id": "nhs-porridge-yoghurt-berries",
+  "title": "Porridge with yoghurt and berries",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-porridge-yoghurt-berries",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:frida-59",
+      "alt": [
+        "cofid:11-788"
+      ],
+      "grams": 150,
+      "state": "dry",
+      "measure": {
+        "text": "150g porridge oats"
+      }
+    },
+    {
+      "food": "blend:u170886",
+      "grams": 122.5,
+      "state": "as sold",
+      "measure": {
+        "text": "8 tablespoons low-fat natural yoghurt",
+        "usda": 170886,
+        "portion": "cup (8 fl oz)",
+        "portionGrams": 245,
+        "count": 8,
+        "unit": "tbsp"
+      }
+    },
+    {
+      "food": "frida:1831",
+      "alt": [
+        "afcd:f009881"
+      ],
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g defrosted frozen summer berries, or forest fruits",
+        "assume": "taken as frozen mixed berries"
+      }
+    }
+  ],
+  "steps": [
+    "Simmer the oats in water, stirring often, for about 5 minutes.",
+    "Serve topped with 2 tablespoons of yoghurt each and the berries."
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "nhs-masala-curry-potatoes",
+  "title": "Masala curry potatoes",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-masala-curry-potatoes",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:olive-oil",
+      "grams": 13.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon olive oil",
+        "usda": 171413,
+        "portion": "tablespoon",
+        "portionGrams": 13.5,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium onion, chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1
+      }
+    },
+    {
+      "food": "cofid:13-618",
+      "grams": 350,
+      "state": "raw",
+      "measure": {
+        "text": "350g salad potatoes, scrubbed and cut into 2cm cubes",
+        "assume": "the tables' new and salad potatoes are flesh only; these keep their skins"
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "400g chopped tomatoes (fresh or tinned)",
+        "assume": "taken as tinned"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon ground coriander",
+      "why": "spice"
+    },
+    {
+      "text": "1 teaspoon cumin seeds",
+      "why": "spice"
+    },
+    {
+      "text": "1 red chilli, finely chopped",
+      "why": "seasoning"
+    },
+    {
+      "text": "1 pinch of ground black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "200ml water",
+      "why": "water"
+    },
+    {
+      "text": "2 tablespoons fresh coriander, chopped",
+      "why": "herb"
+    }
+  ],
+  "steps": [
+    "Fry the cumin, ground coriander and onion in the oil for about 5 minutes.",
+    "Add the chilli and potatoes, then the water; cover and cook on high for 8 to 10 minutes.",
+    "Add the tomatoes and cook uncovered for 5 to 7 minutes until the potatoes are tender; stir in the coriander."
+  ]
+}

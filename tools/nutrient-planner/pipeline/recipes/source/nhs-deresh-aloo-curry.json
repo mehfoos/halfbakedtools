@@ -1,0 +1,110 @@
+{
+  "id": "nhs-deresh-aloo-curry",
+  "title": "Deresh curry",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-deresh-aloo-curry",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 28,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tablespoons vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "count": 2,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 onion, finely chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 12,
+      "state": "raw",
+      "measure": {
+        "text": "4 garlic cloves, finely chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 4
+      }
+    },
+    {
+      "food": "usda:170026",
+      "alt": [
+        "cofid:13-489"
+      ],
+      "grams": 639,
+      "state": "raw",
+      "measure": {
+        "text": "3 medium potatoes, cubed",
+        "usda": 170026,
+        "portion": "Potato medium (2-1/4\" to 3-1/4\" dia)",
+        "portionGrams": 213,
+        "count": 3,
+        "assume": "USDA's potato is with skin; CoFID's, where used, is flesh only"
+      }
+    },
+    {
+      "food": "cofid:13-300",
+      "alt": [
+        "usda:169260"
+      ],
+      "grams": 450,
+      "state": "raw",
+      "measure": {
+        "text": "450g fresh okra, washed and halved"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 tablespoon panch phoran (mixed Bengali spices)",
+      "why": "spice"
+    },
+    {
+      "text": "2 bay leaves",
+      "why": "herb"
+    },
+    {
+      "text": "1 tablespoon fresh ginger, peeled and grated",
+      "why": "spice"
+    },
+    {
+      "text": "350ml water",
+      "why": "water"
+    }
+  ],
+  "steps": [
+    "Cook the panch phoran, bay leaves, onion, garlic and ginger in the oil on a low heat for 3 to 4 minutes.",
+    "Add the potato, cover and cook for 5 minutes, then stir in the okra.",
+    "Add the water and simmer uncovered for about 5 minutes until the okra is soft."
+  ]
+}
