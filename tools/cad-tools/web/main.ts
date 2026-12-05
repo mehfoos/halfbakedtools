@@ -155,7 +155,7 @@ type Mode = "face" | "faces" | "points";
 let mode: Mode = "face", picks: { instance: number; face: number; point: THREE.Vector3 }[] = [];
 function setMode(m: Mode) { mode = m; document.querySelectorAll<HTMLInputElement>("input[name=mode]").forEach((r) => (r.checked = r.value === m)); clearMeasure(); }
 document.querySelectorAll<HTMLInputElement>("input[name=mode]").forEach((r) => (r.onchange = () => setMode(r.value as Mode)));
-function clearMeasure() { picks = []; view.mark([]); $("measure").textContent = "Click the model."; }
+function clearMeasure() { picks = []; view.mark([]); view.showPicked([]); $("measure").textContent = "Click the model."; }
 let down: number[] | null = null;
 view.canvas.addEventListener("pointerdown", (e) => (down = [e.clientX, e.clientY]));
 view.canvas.addEventListener("pointerup", async (e) => {
@@ -176,6 +176,7 @@ view.canvas.addEventListener("pointerup", async (e) => {
   if (face < 0) { $("measure").textContent = "No exact face found there."; return; }
   if (mode === "face" && !e.shiftKey) picks = [];
   picks.push({ instance: inst, face, point: h.point }); if (picks.length > 2) picks = picks.slice(-1);
+  view.showPicked(picks.map((p) => ({ instance: p.instance, face: p.face })));
   try {
     if (picks.length === 2) {
       const [a, b] = picks, r = await call({ type: "pair", a: { instance: a.instance, face: a.face }, b: { instance: b.instance, face: b.face } });
@@ -183,6 +184,7 @@ view.canvas.addEventListener("pointerup", async (e) => {
       picks = [];
     } else {
       const r = await call({ type: "pick", instance: inst, face });
+      if (r.kind === "cylinder") view.showPicked([{ instance: inst, face }], { axis: r.axis, centre: r.centre, radius: r.radius, length: r.length });
       $("measure").innerHTML = describe(r) + (mode === "faces" ? `<br><span class="muted small">Now click a second face.</span>` : "");
     }
   } catch (err: any) { $("measure").textContent = "Could not measure: " + err.message; }
