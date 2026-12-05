@@ -62,11 +62,14 @@ First topic: crying, 0 to 3 months.
 - **Next band: 3 to 6 months** (thread "Gather Parenting sources for 3–6 months"): owner's copies are being saved
   and read; its age rule is the owner's decision of 5 Dec 2026 (count bands covering all of 3–6 months, or starting
   at 4 months and running to 6 months or later; each body's own range shown on the point). The first page lists it
-  as "being prepared" until its page exists (`live: true` in `web/bands.ts`). Sleep first pass done 5 Dec 2026
-  (scope doc tab "Sleep 3–6m: working table"; not yet independently checked, nothing on the site); crying and play
-  first passes are in their own threads. Open for the owner after the checks: whether the Danish "4-5 months" band
-  counts, and four places where bodies differ at this age (night feeds, feeding or rocking to sleep, staying while
-  the baby falls asleep, bed-sharing ages).
+  as "being prepared" until its page exists (`live: true` in `web/bands.ts`). Sleep: first pass and independent
+  check done 5 Dec 2026 (scope doc tab "Sleep 3–6m: working table"; findings R1–R25 and S1–S7 await the owner's
+  answer). `web/sleep-3-6m.ts` is a DRAFT with the findings applied on the recommended option (Denmark's "4-5
+  months" band counted; Health NZ lines counted only where they state their own age): 68 points, 18 bodies, four
+  "Bodies differ" points (night feeds, feeding or rocking to sleep, how soon to go to a crying baby, staying while
+  the baby falls asleep). No page imports it and nothing is on the site. Its five new references are listed in its
+  `NEW_REFERENCES` and are not yet in `references.json`. Crying and play are in their own threads (branches
+  `parenting-crying-3-6m`, play to follow).
 - **Open:** most sources' licences "Not yet checked" (matters only for public copies, of which there are none);
   re-checking Find A Helpline (scope doc).
 
