@@ -1,6 +1,7 @@
 ---
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
+import RefPopup from "../components/RefPopup.astro";
 import { referencesFor } from "@site/lib/references.ts";
 import { site } from "@site/site.config.ts";
 import references from "../references.json";
@@ -160,6 +161,7 @@ const errorUrl = site.issueUrl("", "Parenting Advice Finder: error on Babies, 0 
     openTarget();
     addEventListener("hashchange", openTarget);
   </script>
+  <RefPopup />
 </ToolLayout>
 
 <style>

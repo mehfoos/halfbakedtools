@@ -1,0 +1,127 @@
+---
+// In-place reference pop-up. A tap on a citation such as [3] shows that reference next to it, with its links, so a
+// reader can check a source without losing their place. The reference list at the foot of the page stays as it is:
+// the pop-up shows a copy of the list's own entry (minus its small print) and links to it. Without JavaScript the citation still jumps to
+// the list. Nothing is fetched and nothing leaves the page.
+---
+<script>
+  import { place } from "../web/ref-popup.ts";
+
+  let pop: HTMLElement | null = null;
+  let from: HTMLAnchorElement | null = null;
+
+  const close = (refocus = false) => {
+    pop?.remove();
+    pop = null;
+    from?.removeAttribute("data-ref-open");
+    if (refocus) from?.focus({ preventScroll: true });
+    from = null;
+  };
+
+  const position = () => {
+    if (!pop || !from) return;
+    if (!from.isConnected || !from.getClientRects().length) return close();   // its point was closed
+    const view = { width: document.documentElement.clientWidth, height: document.documentElement.clientHeight };
+    const at = place(from.getBoundingClientRect(), { width: pop.offsetWidth, height: pop.offsetHeight }, view);
+    pop.style.left = `${at.left + scrollX}px`;
+    pop.style.top = `${at.top + scrollY}px`;
+  };
+
+  /** Shows the reference a citation points to. False when the page has no such entry (the link then works as usual). */
+  const show = (a: HTMLAnchorElement): boolean => {
+    const entry = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    const body = entry?.querySelector(".ref-body");
+    if (!entry || !body) return false;
+    const same = from === a;
+    close();
+    if (same) return true;   // a second tap on the same citation closes it
+
+    const n = entry.querySelector(".ref-n")?.textContent ?? a.textContent ?? "";
+    pop = document.createElement("div");
+    pop.className = "ref-pop";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-label", `Reference ${n.replace(/[\[\]]/g, "")}`);
+    pop.tabIndex = -1;
+
+    const head = document.createElement("div");
+    head.className = "ref-pop-head";
+    const num = document.createElement("span");
+    num.className = "ref-pop-n";
+    num.textContent = `Reference ${n}`;
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "ref-pop-close";
+    x.setAttribute("aria-label", "Close");
+    x.textContent = "×";
+    head.append(num, x);
+
+    // A copy of the entry as the reference list shows it, without the small print under it (copies kept, what the
+    // source is used for, licence), which stays in the list. Its links open in a new tab, so this page stays put.
+    const copy = body.cloneNode(true) as HTMLElement;
+    copy.className = "ref-pop-body";
+    copy.querySelector(".ref-meta")?.remove();
+    copy.querySelectorAll("a[href]").forEach((l) => { l.setAttribute("target", "_blank"); l.setAttribute("rel", "noopener noreferrer"); });
+
+    const foot = document.createElement("p");
+    foot.className = "ref-pop-foot";
+    const all = document.createElement("a");
+    all.className = "cite ref-pop-all";   // "cite": the site's own handler opens the list and scrolls to the entry
+    all.href = a.hash;
+    all.textContent = "Full entry in the reference list";
+    const note = document.createElement("span");
+    note.className = "ref-pop-note";
+    note.textContent = "Links above open in a new tab.";
+    foot.append(all, note);
+
+    pop.append(head, copy, foot);
+    document.body.append(pop);
+    from = a;
+    a.setAttribute("data-ref-open", "");
+    position();
+    pop.focus({ preventScroll: true });
+    return true;
+  };
+
+  // Runs before the site's own citation handler (which jumps to the list), and replaces it for citations in the text.
+  document.addEventListener("click", (e) => {
+    const t = e.target as Element | null;
+    if (!t?.closest) return;
+    if (pop?.contains(t)) {
+      if (t.closest(".ref-pop-close")) close(true);
+      else if (t.closest(".ref-pop-all")) setTimeout(close, 0);   // after the site's handler has scrolled to the list
+      return;
+    }
+    const a = t.closest<HTMLAnchorElement>("a.cite");
+    const plain = !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && e.button === 0;
+    if (a && plain && show(a)) { e.preventDefault(); e.stopPropagation(); return; }
+    close();
+  }, true);
+
+  document.addEventListener("keydown", (e) => {
+    if (!pop) return;
+    if (e.key === "Escape") { e.preventDefault(); close(true); return; }
+    // Tabbing out of either end closes it and returns to the citation, so the keyboard order stays that of the page.
+    if (e.key === "Tab" && pop.contains(document.activeElement)) {
+      const stops = [...pop.querySelectorAll<HTMLElement>("a[href], button")];
+      const here = document.activeElement;
+      const out = e.shiftKey ? here === pop || here === stops[0] : here === stops[stops.length - 1];
+      if (out) { e.preventDefault(); close(true); }
+    }
+  });
+
+  addEventListener("resize", position);
+</script>
+
+<style is:global>
+  .ref-pop { position: absolute; z-index: 20; box-sizing: border-box; width: min(26rem, calc(100vw - 16px)); background: #fff; color: var(--text); border: 1px solid var(--navy); border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); padding: 8px 12px 10px; font-family: var(--serif); font-size: 0.9rem; line-height: 1.4; overflow-wrap: anywhere; }
+  .ref-pop:focus { outline: none; }
+  .ref-pop-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--sans); margin-bottom: 2px; }
+  .ref-pop-n { font-weight: 700; color: var(--navy-deep); }
+  .ref-pop-close { border: 0; background: none; color: var(--navy); font-family: var(--sans); font-size: 1.5rem; line-height: 1; padding: 0; min-width: 36px; min-height: 36px; margin: -4px -8px 0 0; }
+  .ref-pop-close:hover { background: var(--beige); }
+  .ref-pop-body { display: block; }
+  .ref-pop-foot { margin: 8px 0 0; padding-top: 6px; border-top: 1px solid var(--line-soft); font-family: var(--sans); font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; }
+  .ref-pop-foot a.cite { text-decoration: underline; white-space: normal; }
+  .ref-pop-note { color: var(--muted); }
+  a.cite[data-ref-open] { background: #fff6c9; }
+</style>
