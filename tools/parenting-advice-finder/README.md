@@ -15,12 +15,9 @@ First topic: crying, 0 to 3 months.
 - **Layout (5 Dec 2026):** one page per age band ("Babies, 0 to 3 months"), grouped by theme with a contents
   section; points open on a tap to show bodies and references. New topics file their sections under the themes in
   `web/themes.ts` and add their `TOPIC` to the page.
-- **In progress: sleep and settling, 0–3 months**, on branch `parenting-sleep-0-3m` (not for `main` until the
-  content module exists, because the tests need every reference cited). 19 bodies; 25 owner's copies saved with
-  SHA-256s. First pass (30 Nov) and independent second check (3 Dec) are in the scope doc's sleep tab.
-- **Next:** the owner decides on the 3 Dec findings and the first pass's Differences (14 recommendations put to
-  the owner on 5 Dec, awaiting answers); then apply them, recount, log both checks in `VERIFICATION.md`; then the content
-  module (filed under the themes), tests and a preview.
+- **Sleep and settling, 0–3 months: ready for the owner's preview** (branch `parenting-sleep-0-3m`, 5 Dec 2026):
+  19 bodies, 67 points (`web/sleep-0-3m.ts`), with the owner's decisions on both checks applied (VERIFICATION.md).
+  Next: owner approves the preview, then merge to `main`; re-check against the sources by 5 Dec 2027.
 - **Open:** most sources' licences "Not yet checked" (matters only for public copies, of which there are none);
   re-checking Find A Helpline (scope doc).
 
@@ -29,7 +26,10 @@ First topic: crying, 0 to 3 months.
 - `tool.json`: name, summary, tagline, order, topic, status and pages
 - `pages/index.astro`: the age page, 0 to 3 months (worried box, contents, themes, tap-to-open points, About section)
 - `pages/methods.astro`: bodies, how points were chosen and labelled, what is left out, what was checked
-- `web/crying-0-3m.ts`: the topic's points, which bodies say each, notes and per-body figures; labels are worked out
+- `web/age-0-3m.ts`: the 0–3 months page's topics and its reference order
+- `web/points.ts`: shared types and the label rules
+- `web/sleep-0-3m.ts`: sleep and settling's points, bodies and flags
+- `web/crying-0-3m.ts`: the crying topic's points, which bodies say each, notes and per-body figures; labels are worked out
   from the bodies by `labelFor()`
 - `web/themes.ts`: the themes of the age page and how topics' sections and points are filed under them (many-to-many)
 - `references.json`: references in order of first citation on the topic page (a test checks this)

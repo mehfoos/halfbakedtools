@@ -1,6 +1,6 @@
 # Verification log
 
-Every point the topic page shows was checked against the owner's private copy of each body's page (file name and
+Every point the page shows was checked against the owner's private copy of each body's page (file name and
 SHA-256 in `references.json`). The working table with every tick is in the owner's scope doc.
 
 | Item | Status | Checked against | Date |
@@ -19,5 +19,9 @@ SHA-256 in `references.json`). The working table with every tick is in the owner
 | TWN page | Fixed | Crying text is on p. 57 only (p. 56 is bathing); was cited as pp. 56–57 | 29 Nov 2026 |
 | BR "boys' edition has the same text" | Removed | Not checkable from the owner's copy (girls' edition only) | 29 Nov 2026 |
 | Independence of the four new bodies | Done | 8-word overlap of each new copy with all 18: none shared. UY (Spanish) and UNICEF (English) can't be compared this way; their crying advice differs in substance | 29 Nov 2026 |
+| Sleep, 0–3 months: first pass (67 points, 427 ticks) | Done | Full text of every owner's copy (19 bodies, 25 new copies, each SHA-256 matched on download); every quoted fragment found by script; HPB checked against the live page; the 2017 NZ poster read by eye | 30 Nov 2026 |
+| Sleep, 0–3 months: independent second check | Done, separate session; its own notes first, the table's notes read afterwards | 27 copies downloaded whole, all SHA-256 matched; BR read as text, not hashed; HPB (11.5 MB) read from the owner's copy through Drive's file viewer, all 16 quotes found (checksum not checkable that way); all 405 other fragments found by script | 3 Dec 2026 |
+| Changes from the sleep checks | Applied (owner accepted all 14 recommendations) | S3 dropped (AAP a lone dissent; NZFH gives no age); NL off S11, 1177 off X8, NHS off S9 (no age); X12 redrawn 5 v 6 (TWN contradicts itself, NZFH only prefers a sleeping bag: neither side); W5 NHS quote swapped; W1 figures completed; W7 SPF added and reworded; 13 missing ticks added (BR on S5 left out, 2–4 months); new point W8 sleep cycles (RCN, NL, HPB); P5 shown as a point like crying's H1. Lone dissents not shown: UNICEF on routines, AEP on falling asleep alone, NL's 5-minute rule | 5 Dec 2026 |
+| References for the changed ticks | Done | Owner's copies downloaded, SHA-256 matched: W5 "Your baby will gradually learn that night-time is for sleeping" (nhs-helping-baby-sleep); X21 "do not use clips or chains to attach soother to clothing" (hse-cot-death); P5 "Talk to your GP or PHN if: you are worried that your baby is not getting the right amount of sleep" (hse-newborn-sleep); W8 "Newborns sleep in cycles of about 40 minutes. They often need help to settle after each cycle." (rcn-newborn-sleep) | 5 Dec 2026 |
 | Wording of the points | Not reviewed by a professional | – | – |
 | Non-English pages | Translated by this site (AI assistant), not by a translation service | – | – |
