@@ -12,12 +12,13 @@ visitors build their own day and see how it measures up. Live at https://halfbak
   CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
   press, all compared at the bottom; "Only combinations that include a recipe" uses 25 published NHS recipes
   (`RECIPES-DESIGN.md`), each linked, with cited food-safety steps (`pipeline/recipes/safety.json`).
-  Last visible change 5 Dec (batch 3: 20 published recipes); preview used for approval:
-  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 4; build with `SITE_BASE="/__BASE__/"`, relative paths).
-- **In progress (5 Dec):** the 15 AI-drafted recipes removed (owner's choice) and batch 4 (five NHS recipes) added;
-  preview version 6 awaiting approval.
+  Last visible change 5 Dec (AI-drafted recipes removed; batch 4: 25 published recipes); preview used for approval:
+  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 6; build with `SITE_BASE="/__BASE__/"`, relative paths).
+- **Known issue:** with only 25 recipes, "Only combinations that include a recipe" on default settings finds a day
+  within 10 s but times out proving it (the old 35, with AI stews, finished in about 1 s). Filling lentil, bean and
+  grain main meals should fix it.
 - **Next:** more published recipes in batches (NHS Healthier Families has 184; USDA MyPlate Kitchen allows reuse with
-  attribution), especially tofu, beef, oily fish, chickpea and mushroom dishes. Fish given only as fillets needs a
+  attribution), first lentil, bean and grain main meals, then tofu, beef, oily fish and mushroom dishes. Fish given only as fillets needs a
   decision (USDA fillet weights are whole fillets; no raw cod or salmon in the Planner tables).
 - **Open:** cite the NHS portion sizes (80 g / 30 g) behind the amount caps; decide on bran (70–140 g), rose hip
   (up to 240 g) and roasted buckwheat groats in suggestions; Fineli fibre (FIBC vs FIBT), vitamin D forms and
