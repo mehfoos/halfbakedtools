@@ -34,11 +34,11 @@ First topic: crying, 0 to 3 months.
   table"; exact words in the project file `parenting/feeding-0-3m-first-pass-quotes.md`). Next: an independent
   check in a separate thread, then the owner's decisions (Dutch substitute, whether WHO's fact sheet counts,
   overlaps with crying and sleep, a new "Feeding" theme), then a module and preview.
-- **Built, awaiting the owner's OK on the preview: in-place reference pop-up** (branch `parenting-source-popup`): a
-  tap on a citation shows that reference beside it (body, title, dates, link; links open in a new tab), with a link
-  to the full entry in the reference list, which stays as it is. Both pages. Tested in a browser at desktop and
-  phone sizes (all 78 references open, text matches the list). Only this tool for now; site-wide would be a site
-  change for the owner to decide.
+- **Live: in-place reference pop-up**, since 5 Dec 2026 (owner approved the preview): a tap on a citation shows that
+  reference beside it (body, title, dates, link; links open in a new tab), with a link to the full entry in the
+  reference list, which stays as it is. Both pages. Tested in Chromium at desktop and phone sizes (all 78 references
+  open, text matches the list); not tested in Safari, Firefox or with a screen reader. Only this tool for now;
+  site-wide would be a site change for the owner to decide.
 - **After that:** an age chooser on the tool page, each age page with its own themes, and an age range on each
   point so points that hold at several ages (such as safe sleep) are reused after a check for each age. Next band
   per the scope doc: 3–6 months, once the bodies' own age splits are checked.
