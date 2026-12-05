@@ -229,8 +229,8 @@ self.onmessage = async (e) => {
       const t0 = performance.now();
       // The engine's modules: blob addresses made by engine-boot.js (page), or files under OCCT_BASE (Node tests).
       const engineUrl = (name) => (m.urls ? m.urls[name] : OCCT_BASE + name);
-      const { OcctKernel } = await import(engineUrl("index.js"));
-      const { default: factory } = await import(engineUrl("occt-wasm.js"));
+      // The single-file copy pastes the engine into the worker as self.OCCT_ENGINE (pages/offline.astro).
+      const { OcctKernel, factory } = self.OCCT_ENGINE ?? { OcctKernel: (await import(engineUrl("index.js"))).OcctKernel, factory: (await import(engineUrl("occt-wasm.js"))).default };
       // With the WebAssembly bytes handed over (wasmBinary), the engine fetches nothing.
       k = await OcctKernel.init({ createModule: (o = {}) => Promise.resolve(factory(m.wasm ? { ...o, wasmBinary: m.wasm, locateFile: (f) => f } : o)).then((mod) => { heap = { get buffer() { return mod.HEAP32.buffer; } }; return mod; }) });
       post({ type: "ready", req: m.req, ms: performance.now() - t0 });

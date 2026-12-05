@@ -12,7 +12,7 @@ export const ENGINE_FILES = ["index.js", "types.js", "raw-types.js", "xcaf-docum
 export type EngineFiles = { texts: Record<string, string>; wasm: ArrayBuffer };
 export type Transport = { send(msg: any, transfer?: Transferable[]): void; stop(): void };
 
-type Packed = { texts: Record<string, string>; wasmBase64: string };
+type Packed = { engineBundle: string; wasmBase64: string };
 const packed = (): Packed | undefined => (globalThis as any).CAD_ENGINE_PACKED;
 export const singleFile = () => !!packed();
 
@@ -21,7 +21,7 @@ let files: Promise<EngineFiles> | null = null;
 export function engineFiles(base: string): Promise<EngineFiles> {
   return (files ??= (async () => {
     const p = packed();
-    if (p) { const bin = atob(p.wasmBase64), wasm = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) wasm[i] = bin.charCodeAt(i); return { texts: p.texts, wasm: wasm.buffer }; }
+    if (p) { const bin = atob(p.wasmBase64), wasm = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) wasm[i] = bin.charCodeAt(i); return { texts: {}, wasm: wasm.buffer }; }
     const texts: Record<string, string> = {};
     const get = async (name: string) => { const r = await fetch(base + name); if (!r.ok) throw new Error(`could not load the engine file ${name} (${r.status})`); return r; };
     await Promise.all(ENGINE_FILES.map(async (n) => { texts[n] = await (await get(n)).text(); }));
@@ -55,7 +55,8 @@ export function frameTransport(src: string, onReply: (m: any) => void): Transpor
 
 /** Single-file copy only: a worker started from this page (whose policy then allows run-time code). */
 export function directTransport(onReply: (m: any) => void): Transport {
-  const w = engineWorker(WORKER_CODE, (m: any) => onReply(m));
+  // The engine is pasted in front of the worker's code (a page opened from disk can't import modules).
+  const w = engineWorker(`${packed()?.engineBundle ?? ""}\n${WORKER_CODE}`, (m: any) => onReply(m));
   w.onerror = (e) => onReply({ type: "error", req: -1, message: "Engine failed: " + (e.message || "") });
   return { send: (m) => engineSend(w, m), stop: () => w.terminate() };
 }

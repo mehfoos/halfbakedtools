@@ -57,3 +57,11 @@ test("cad-tools: the engine runs in a sandboxed frame whose policy blocks every 
   for (const m of worker.matchAll(/import\s*\(([^)]*\)?)\)/g)) assert.match(m[1], /^engineUrl\("[a-z-]+\.js"\)$/, `worker imports only the engine's own files: ${m[1]}`);
   assert.doesNotMatch(worker + readFileSync(join(DIR, "web", "samples.js"), "utf8") + readFileSync(join(DIR, "web", "engine-boot.js"), "utf8"), /^\s*import\s/m, "code pasted into blobs must not import modules statically");
 });
+
+test("cad-tools: the single-file copy blocks every connection", () => {
+  const page = readFileSync(join(DIR, "pages", "offline.astro"), "utf8");
+  assert.match(page, /<meta http-equiv="Content-Security-Policy" content=\{OFFLINE_CSP\} \/>/);
+  const csp = /const OFFLINE_CSP\s*=\s*\[([\s\S]*?)\]\.join/.exec(page)?.[1] ?? "";
+  for (const rule of ["default-src 'none'", "connect-src blob: data:\"", "worker-src blob:", "form-action 'none'", "frame-src 'none'", "base-uri 'none'"]) assert.ok(csp.includes(rule), `offline policy is missing: ${rule}`);
+  assert.doesNotMatch(csp, /'self'|https?:|\*|unsafe-inline'[^;]*script|script-src[^"]*unsafe-inline/, "the offline copy must reach no address and allow only its own scripts");
+});

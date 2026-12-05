@@ -1,0 +1,51 @@
+/* The 3D CAD workspace's styles, shared by the viewer page and the single-file copy (pasted into each page). */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* The workspace is wider than the text column on large screens, like a CAD window. */
+.cad { width: min(calc(100vw - 24px), 1500px); position: relative; left: 50%; transform: translateX(-50%); }
+.cad .bar { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 6px 0; }
+.cad .toolbar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 6px 8px; background: #efecdc; border: 1px solid #e4e1cc; border-bottom: 0; }
+.cad .toolbar .grp { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.cad .toolbar .grp + .grp { border-left: 1px solid #d6d2bb; padding-left: 12px; }
+.cad .toolbar button, .cad .toolbar .button, .cad .menu summary { padding: 4px 9px; }
+.cad button[aria-pressed=false] { opacity: 0.55; }
+.cad .seg label { padding: 2px 6px; }
+.cad .menu { position: relative; }
+.cad .menu summary { cursor: pointer; list-style: none; border: 1px solid #8c8a78; border-radius: 3px; background: #fff; }
+.cad .menu summary::-webkit-details-marker { display: none; }
+.cad .menu summary::after { content: " ▾"; }
+.cad .menu .pop { position: absolute; z-index: 5; top: 100%; left: 0; margin-top: 4px; display: grid; gap: 4px; padding: 6px; min-width: 15em; background: #fff; border: 1px solid #c9c5ad; box-shadow: 0 3px 10px rgba(0,0,0,.15); }
+.cad .menu .pop button { text-align: left; }
+.cad .ws { display: grid; grid-template-columns: 250px minmax(0, 1fr) 330px; height: min(76vh, 760px); min-height: 420px; border: 1px solid #e4e1cc; }
+.cad aside { overflow: auto; padding: 6px 10px; background: #fbfaf3; }
+.cad aside.left { border-right: 1px solid #e4e1cc; }
+.cad aside.right { border-left: 1px solid #e4e1cc; padding-top: 0; }
+.cad .stage { position: relative; background: #f7f5ea; min-width: 0; }
+.cad canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.cad #triad { position: absolute; left: 8px; bottom: 8px; width: 88px; height: 88px; cursor: grab; touch-action: none; user-select: none; }
+.cad #triad .ax { cursor: pointer; }
+.cad #triad:focus-visible { outline: 2px solid #000080; }
+.cad .tabs { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 2px; padding-top: 6px; background: #fbfaf3; border-bottom: 1px solid #d6d2bb; margin: 0 -10px 6px; padding-left: 8px; }
+.cad .tabs button { border: 1px solid transparent; border-bottom: 0; border-radius: 3px 3px 0 0; background: none; padding: 4px 8px; font-weight: 400; color: #333; }
+.cad .tabs button[aria-selected=true] { background: #fff; border-color: #d6d2bb; font-weight: 700; color: #000080; margin-bottom: -1px; }
+.cad .tab.off { display: none; }
+.cad .statusbar { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; background: #efecdc; border: 1px solid #e4e1cc; border-top: 0; padding: 4px 8px; margin: 0 0 8px; }
+.cad #gridNote { margin-left: auto; }
+.cad h2 { font-size: 1rem; margin: 6px 0 4px; }
+.cad details > :not(summary) { margin-left: 12px; margin-right: 12px; }
+.cad .form { display: grid; gap: 8px; margin: 8px 0; }
+.cad .form input[type=number] { width: 6em; }
+.cad .form select { width: 100%; }
+.cad #tree { list-style: none; padding-left: 0; margin: 0; }
+.cad #tree ul { list-style: none; padding-left: 14px; }
+.cad #tree input[type=color] { width: 1.5em; height: 1.1em; padding: 0; margin-left: 4px; border: 1px solid #b5b19c; border-radius: 2px; vertical-align: middle; background: none; }
+.cad button.link { background: none; border: 0; padding: 0; color: #000080; font: inherit; font-weight: 400; cursor: pointer; text-align: left; }
+.cad button.link:hover { text-decoration: underline; }
+.cad #log { white-space: pre-wrap; font-size: 12px; background: #f7f5ea; padding: 6px; max-height: 260px; overflow: auto; }
+/* Narrower screens: the view first and full width, then the panels below it. */
+@media (max-width: 900px) {
+  .cad .ws { grid-template-columns: 1fr; grid-template-rows: min(62vh, 520px) auto auto; height: auto; }
+  .cad .stage { grid-row: 1; } .cad aside.right { grid-row: 2; border-left: 0; border-top: 1px solid #e4e1cc; }
+  .cad aside.left { grid-row: 3; border-right: 0; border-top: 1px solid #e4e1cc; max-height: 360px; }
+  .cad .toolbar .grp + .grp { border-left: 0; padding-left: 0; }
+}
+[hidden] { display: none !important; }

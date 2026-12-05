@@ -2,159 +2,20 @@
 // The 3D CAD workspace: open, view, measure, reduce and save, shrink-wrap. Everything runs in the browser; see ../web/main.ts.
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import { CSP } from "../web/csp.ts";
-import { SAMPLE_FACTS } from "../web/samples.js";
+import Workspace from "../web/Workspace.astro";
+import cadCss from "../web/cad.css?raw";
 const base = import.meta.env.BASE_URL;
 // The security policy is left off the development server only, whose live-reload needs connections it would block.
 const policy = import.meta.env.PROD ? CSP : "";
-const samples = [["plate", "Plate"], ["assembly", "Assembly"], ["inch", "Plate saved in inches"], ["housing", "Closed box with a hidden part"], ["stress500", "500 parts"]] as const;
 ---
 <ToolLayout slug="cad-tools" page="index" title="3D CAD viewer">
   {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
   <h1>3D CAD viewer</h1>
   <p class="lede">Open a STEP file, turn it around, measure it, save a smaller or shrink-wrapped copy. Your file is read inside this page and never uploaded. Under development, and designed for a computer; on a phone, viewing and simple measuring work best.</p>
   <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
-  <div class="cad sans" id="cad">
-    <div class="toolbar small" role="toolbar" aria-label="3D CAD commands">
-      <div class="grp">
-        <label class="button" id="openLabel">Open<input id="open" class="sr-only" type="file" accept=".step,.stp,.STEP,.STP,.stl,.obj,.ply,.glb,.3mf" /></label>
-        <details class="menu"><summary>Test models</summary>
-          <div class="pop">{samples.map(([id, label]) => <button class="sample" data-sample={id} data-facts={SAMPLE_FACTS[id]} disabled>{label}</button>)}</div>
-        </details>
-      </div>
-      <div class="grp" aria-label="Views">
-        <button id="iso" title="Home: iso view, whole model">Home</button><button id="fit" title="Fit the whole model in the view">Fit</button>
-        <button id="front">Front</button><button id="back">Back</button><button id="vleft">Left</button><button id="vright">Right</button><button id="top">Top</button><button id="bottom">Bottom</button>
-      </div>
-      <div class="grp" aria-label="Display">
-        <button id="edges" aria-pressed="true" title="Show or hide edge lines">Edges</button><button id="grid" aria-pressed="true" title="Show or hide the grid">Grid</button>
-      </div>
-      <div class="grp seg" role="radiogroup" aria-label="Clicks measure">
-        <span class="muted">Measure:</span>
-        <label data-cad-only><input type="radio" name="mode" value="face" checked /> Face</label>
-        <label data-cad-only><input type="radio" name="mode" value="faces" /> Two faces</label>
-        <label><input type="radio" name="mode" value="points" /> Two points</label>
-      </div>
-    </div>
-    <div class="ws">
-      <aside class="left">
-        <h2>Model</h2>
-        <p id="selection" class="small"></p>
-        <div class="bar small"><button id="isolate" type="button" title="Show only the selected parts">Isolate</button><button id="hideSel" type="button">Hide</button><button id="showAll" type="button">Show all</button></div>
-        <ul id="tree" class="small"><li class="muted">Open a file.</li></ul>
-      </aside>
-      <div class="stage">
-        <canvas id="view" aria-label="3D view of the model"></canvas>
-        <svg id="triad" viewBox="-44 -44 88 88" role="group" aria-label="Axes: click one to look along it, drag to turn the view" tabindex="0"></svg>
-      </div>
-      <aside class="right">
-        <div class="tabs" role="tablist">
-          <button role="tab" data-tab="t-measure" aria-selected="true">Measure</button>
-          <button role="tab" data-tab="t-section">Section</button>
-          <button role="tab" data-tab="t-save">Save</button>
-          <button role="tab" data-tab="t-wrap" data-cad-only>Shrink-wrap</button>
-        </div>
-        <section id="t-measure" class="tab small">
-          <div id="info">Open a file.</div>
-          <p id="facts" class="muted"></p>
-          <div id="measure">Click the model.</div>
-          <p data-cad-only><label>Density for mass (kg/m³): <input id="density" type="number" min="0" step="any" placeholder="e.g. 7850" /></label></p>
-        </section>
-        <section id="t-section" class="tab small off">
-          <p class="bar"><label><input id="secOn" type="checkbox" /> Cut the view</label>
-            <label>across <select id="secAxis"><option value="0">X</option><option value="1">Y</option><option value="2" selected>Z</option></select></label></p>
-          <p class="bar"><label>at <input id="secAt" type="range" min="0" max="100" value="50" /></label>
-            <label><input id="secFlip" type="checkbox" /> other side</label></p>
-          <p class="muted">The cut is drawn only: cut faces are left open, and measuring picks only what is still shown.</p>
-        </section>
-        <section id="t-save" class="tab small off">
-          <p>Saves the parts that are shown (hide parts in the model list to leave them out).</p>
-          <div class="form">
-            <label>Format <select id="format"><option value="step" data-cad-only>STEP</option><option value="stl">STL (triangles)</option><option value="glb">GLB (triangles)</option></select></label>
-            <label data-step data-cad-only>STEP version <select id="schema"><option>AP214</option><option>AP242</option><option>AP203</option></select></label>
-            <label data-step data-cad-only>Units <select id="unit"><option value="mm">mm</option><option value="inch">inches</option></select></label>
-            <label data-mesh>Triangle detail <select id="detail"><option value="0.002">Fine (0.2% of edge length)</option><option value="0.01" selected>Normal (1%)</option><option value="0.05">Coarse (5%)</option></select></label>
-            <label data-cad-only>Part names <select id="names"><option value="keep">Keep</option><option value="numbered">Replace with Part 1, Part 2…</option><option value="random">Replace with random codes</option></select></label>
-            <label data-cad-only><input id="colours" type="checkbox" checked /> Keep colours</label>
-            <label data-cad-only>Remove parts smaller than <input id="minSize" type="number" min="0" step="any" placeholder="0" /> mm (diagonal of the part's box)</label>
-            <label data-cad-only>Fill holes up to diameter <input id="holeMax" type="number" min="0" step="any" placeholder="0" /> mm</label>
-            <label><input id="zip" type="checkbox" checked /> Zip it (STEP as .stpZ, the zipped STEP that CAx-IF describes; others as .zip)</label>
-            <label data-cad-only><input id="useTarget" type="checkbox" /> Make it no bigger than <input id="target" type="number" min="0" step="any" /> MB</label>
-          </div>
-          <p class="muted" data-cad-only>To reach a size, STEP files lose their smallest parts first (up to 90% of them); STL and GLB use coarser triangles. The real size is shown before you download.</p>
-          <p><button id="make" type="button" data-needs-model>Make file</button></p>
-          <div id="exportResult"></div>
-        </section>
-        <section id="t-wrap" class="tab small off" data-cad-only>
-          <p>Replaces the shown parts with their outside only, so a copy you share doesn't reveal what is inside. The outside shape stays exact and fully visible. Replace the names too (under Save) if they say too much.</p>
-          <div class="form">
-            <label>Result <select id="wrapMode"><option value="skin">Outer skin: hollow, the outside faces only (quick)</option><option value="solid">Filled solid: one closed solid, voids and inner parts filled (slower; may fail on complex models)</option></select></label>
-            <label>Directions checked (outer skin) <select id="wrapQuality"><option value="64">70 (quick)</option><option value="250" >256 (thorough)</option></select></label>
-            <label><input id="sew" type="checkbox" checked /> Sew the outer skin's faces together where they meet</label>
-          </div>
-          <p class="muted">Outer skin keeps the faces seen from outside from many directions. Walls of deep, narrow holes and slots may not be seen and are then left out. The result is surfaces, not a solid.</p>
-          <p><button id="wrap" type="button" data-needs-model>Shrink-wrap the shown parts</button> <button id="undoWrap" type="button" hidden>Back to the original</button></p>
-          <p id="wrapResult"></p>
-        </section>
-      </aside>
-    </div>
-    <p class="statusbar small"><span id="status">Loading…</span> <button id="stop" type="button" hidden>Stop</button><span id="gridNote" class="muted"></span></p>
-    <p class="small muted">Mouse: drag to turn, right-drag or Shift-drag to move, scroll to zoom; click an axis in the corner to look along it. Touch: one finger turns, two fingers move and pinch. Or drop a file on the page.</p>
-    <details class="small"><summary>Timings and device</summary><pre id="log"></pre></details>
-    <p class="small muted">Uses OpenCascade Technology through occt-wasm 5.24.1 (LGPL-2.1 with the OCCT exception) and three.js 0.187.0 (MIT): <a href={`${base}tools/cad-tools/methods/`}>methods, limits and licences</a>.</p>
-  </div>
+  <Workspace methodsHref={`${base}tools/cad-tools/methods/`} offlineHref={`${base}tools/cad-tools/offline/`} />
   <script>
     import "../web/main.ts";
   </script>
+  <style is:inline set:html={cadCss}></style>
 </ToolLayout>
-<style>
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-  /* The workspace is wider than the text column on large screens, like a CAD window. */
-  .cad { width: min(calc(100vw - 24px), 1500px); position: relative; left: 50%; transform: translateX(-50%); }
-  .cad .bar { display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; margin: 6px 0; }
-  .cad .toolbar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; padding: 6px 8px; background: #efecdc; border: 1px solid #e4e1cc; border-bottom: 0; }
-  .cad .toolbar .grp { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-  .cad .toolbar .grp + .grp { border-left: 1px solid #d6d2bb; padding-left: 12px; }
-  .cad .toolbar button, .cad .toolbar .button, .cad .menu summary { padding: 4px 9px; }
-  .cad button[aria-pressed=false] { opacity: 0.55; }
-  .cad .seg label { padding: 2px 6px; }
-  .cad .menu { position: relative; }
-  .cad .menu summary { cursor: pointer; list-style: none; border: 1px solid #8c8a78; border-radius: 3px; background: #fff; }
-  .cad .menu summary::-webkit-details-marker { display: none; }
-  .cad .menu summary::after { content: " ▾"; }
-  .cad .menu .pop { position: absolute; z-index: 5; top: 100%; left: 0; margin-top: 4px; display: grid; gap: 4px; padding: 6px; min-width: 15em; background: #fff; border: 1px solid #c9c5ad; box-shadow: 0 3px 10px rgba(0,0,0,.15); }
-  .cad .menu .pop button { text-align: left; }
-  .cad .ws { display: grid; grid-template-columns: 250px minmax(0, 1fr) 330px; height: min(76vh, 760px); min-height: 420px; border: 1px solid #e4e1cc; }
-  .cad aside { overflow: auto; padding: 6px 10px; background: #fbfaf3; }
-  .cad aside.left { border-right: 1px solid #e4e1cc; }
-  .cad aside.right { border-left: 1px solid #e4e1cc; padding-top: 0; }
-  .cad .stage { position: relative; background: #f7f5ea; min-width: 0; }
-  .cad canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
-  .cad #triad { position: absolute; left: 8px; bottom: 8px; width: 88px; height: 88px; cursor: grab; touch-action: none; user-select: none; }
-  .cad #triad :global(.ax) { cursor: pointer; }
-  .cad #triad:focus-visible { outline: 2px solid #000080; }
-  .cad .tabs { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 2px; padding-top: 6px; background: #fbfaf3; border-bottom: 1px solid #d6d2bb; margin: 0 -10px 6px; padding-left: 8px; }
-  .cad .tabs button { border: 1px solid transparent; border-bottom: 0; border-radius: 3px 3px 0 0; background: none; padding: 4px 8px; font-weight: 400; color: #333; }
-  .cad .tabs button[aria-selected=true] { background: #fff; border-color: #d6d2bb; font-weight: 700; color: #000080; margin-bottom: -1px; }
-  .cad .tab.off { display: none; }
-  .cad .statusbar { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; background: #efecdc; border: 1px solid #e4e1cc; border-top: 0; padding: 4px 8px; margin: 0 0 8px; }
-  .cad #gridNote { margin-left: auto; }
-  .cad h2 { font-size: 1rem; margin: 6px 0 4px; }
-  .cad details > :not(summary) { margin-left: 12px; margin-right: 12px; }
-  .cad .form { display: grid; gap: 8px; margin: 8px 0; }
-  .cad .form input[type=number] { width: 6em; }
-  .cad .form select { width: 100%; }
-  .cad #tree { list-style: none; padding-left: 0; margin: 0; }
-  .cad #tree :global(ul) { list-style: none; padding-left: 14px; }
-  .cad #tree :global(input[type=color]) { width: 1.5em; height: 1.1em; padding: 0; margin-left: 4px; border: 1px solid #b5b19c; border-radius: 2px; vertical-align: middle; background: none; }
-  .cad :global(button.link) { background: none; border: 0; padding: 0; color: #000080; font: inherit; font-weight: 400; cursor: pointer; text-align: left; }
-  .cad :global(button.link:hover) { text-decoration: underline; }
-  .cad #log { white-space: pre-wrap; font-size: 12px; background: #f7f5ea; padding: 6px; max-height: 260px; overflow: auto; }
-  /* Narrower screens: the view first and full width, then the panels below it. */
-  @media (max-width: 900px) {
-    .cad .ws { grid-template-columns: 1fr; grid-template-rows: min(62vh, 520px) auto auto; height: auto; }
-    .cad .stage { grid-row: 1; } .cad aside.right { grid-row: 2; border-left: 0; border-top: 1px solid #e4e1cc; }
-    .cad aside.left { grid-row: 3; border-right: 0; border-top: 1px solid #e4e1cc; max-height: 360px; }
-    .cad .toolbar .grp + .grp { border-left: 0; padding-left: 0; }
-  }
-  [hidden] { display: none !important; }
-</style>
