@@ -4,8 +4,11 @@ Suggests a few short lists of exercises that cover the muscle groups (and heart 
 using only the equipment they have, with charts of what each list works. Live at
 https://halfbakedtools.com/tools/exercise-planner/.
 
-## Status and next (4 Dec 2026)
+## Status and next (5 Dec 2026)
 
+- **In review (5 Dec 2026):** defaults changed to up to 5 exercises and 2 suggestions (were 10 and 3), and later
+  suggestions now share as few exercises as possible among equally good lists. On branch `exercise-planner-defaults`,
+  waiting for the owner's preview approval before merging.
 - **Status:** alpha. "Show how" animations finished 23 Nov 2026: every exercise version has a how-to link and a
   drawing, all "Partly checked: text only" in `VERIFICATION.md`. Source order for how-to links: `DECISIONS.md`.
 - **Open:** Crawford et al. 2025 unread (paywalled); Kikuchi 2017 is CC BY-NC-ND (revisit if the site goes

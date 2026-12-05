@@ -28,8 +28,8 @@ const presetText = PRESETS.map((p) => `${p.label} (${p.equipment.map((e) => equi
       <tr><td>Targets</td><td>None</td><td>Any of the {MUSCLES.length} muscle groups, and heart and lungs. "Major muscle groups (WHO)" chooses all muscle groups (see "Heart and lungs"). Nothing is chosen when the page opens, so the visitor picks.</td></tr>
       <tr><td>Equipment</td><td>None</td><td>Any of the {EQUIPMENT.length - 1} kinds of equipment, or a preset: {presetText}.</td></tr>
       <tr><td>Include bodyweight exercises</td><td>On</td><td>A separate option, so a preset such as "Machines only" doesn't silently remove push-ups and squats.</td></tr>
-      <tr><td>Most exercises in a suggestion</td><td>10</td><td>1 to 10.</td></tr>
-      <tr><td>Number of suggestions</td><td>3</td><td>1 to 6.</td></tr>
+      <tr><td>Most exercises in a suggestion</td><td>5</td><td>1 to 10.</td></tr>
+      <tr><td>Number of suggestions</td><td>2</td><td>1 to 6.</td></tr>
       <tr><td>How different the suggestions are</td><td>Some shared</td><td>All different (no exercise shared), Some shared (up to half), or Any.</td></tr>
       <tr><td>Covered level</td><td>1 set</td><td>½, 1, 2 or 3 sets for each target muscle (1 set: one direct exercise, or two indirect ones).</td></tr>
       <tr><td>Exercises left out</td><td>None</td><td>Any exercise can be left out of every suggestion.</td></tr>
@@ -53,7 +53,9 @@ const presetText = PRESETS.map((p) => `${p.label} (${p.equipment.map((e) => equi
     your only targets are chest and triceps) are searched as one, then swapped for each other to make varied lists.
     The planner picks the best few lists that differ enough from each other ("All different" shares no exercises; "Some
     shared" lets a list share up to half its exercises with an earlier one), preferring, among equals, the more intense
-    aerobic activity and the exercises that work more muscles overall. If there aren't enough lists that differ that
+    aerobic activity and the exercises that work more muscles overall. Among lists that are equally good (the same share
+    of targets covered, with no more exercises), it takes the one sharing the fewest exercises with the earlier
+    suggestions, so "Some shared" shares no more than it has to. If there aren't enough lists that differ that
     much, the limit is loosened a step at a time, only lists as good as the best are used, and the page says how much
     the later suggestions share. A "covered" level above one set (2 or 3) is reached by listing different exercises
     for the same muscle, never the same exercise twice. If more than 30 exercises could help, it keeps
@@ -370,6 +372,7 @@ const presetText = PRESETS.map((p) => `${p.label} (${p.equipment.map((e) => equi
 
   <h2>Changes</h2>
   <ul class="prose small">
+    <li><strong>5 Dec 2026:</strong> defaults changed to up to 5 exercises in a suggestion (was 10) and 2 suggestions (was 3); among equally good lists, the one sharing the fewest exercises with earlier suggestions is chosen.</li>
     <li><strong>20 Nov 2026:</strong> shoulders split into front, side and rear (15 muscle groups); only continuous, rhythmic activities count for heart and lungs (kettlebell swings and burpees shown, not counted); a † mark for classifications supported by muscle-growth studies (glutes, hamstrings, calves, push-up chest and triceps, lateral raise side deltoid); hamstrings no longer counted for the hip thrust or glute bridge; exercise names follow the equipment ticked; how-to links added; the WHO and Compendium wording matched to the sources; inputs, the score and a dated list of changes added to this page.</li>
     <li><strong>19 Nov 2026:</strong> where Table 1A classifies an exercise, it is followed for every muscle in its row; sources recorded per muscle; the same group of exercises can be used for different members, so 2 or 3 sets can be reached; the shared-exercise limit loosens 10% at a time; bodyweight exercises a separate option; nothing chosen when the page opens.</li>
     <li><strong>16 Nov 2026:</strong> the WHO 2020 guidelines cited from the WHO document itself.</li>
