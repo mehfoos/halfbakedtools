@@ -1081,7 +1081,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_easy-overnight-oats.html",
-          "pending": true
+          "sha256": "ce3263acbf5589e4ba53da57f1dbfa89949873d4df9f1cc398b8bdd9936f11ff"
         }
       ]
     },
@@ -1102,7 +1102,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_super-scrambled-eggs.html",
-          "pending": true
+          "sha256": "0ad6d8c7d6b79fa18fa0461e569c82b062d47c29d1741e42a3fb7cb892178837"
         }
       ]
     },
@@ -1123,7 +1123,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_eggs-paprika.html",
-          "pending": true
+          "sha256": "bfb93166f3bba7342269a34e850bd65577f909d8c7ef50b991141deb1332e6d1"
         }
       ]
     },
@@ -1144,7 +1144,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_sweet-potato-pea-pasta.html",
-          "pending": true
+          "sha256": "5302426cdac75f98d5fb36dbce3bfc2dcffff012c56e3aa5cd694fc24fb59c04"
         }
       ]
     },
@@ -1165,7 +1165,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_fruity-winter-salad.html",
-          "pending": true
+          "sha256": "6c3149b7d7dedde7dd1883ac86fe3a706b9ab707b1e0a6d50a41461224a12c81"
         }
       ]
     },
@@ -1186,7 +1186,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_mediterranean-potato-bake.html",
-          "pending": true
+          "sha256": "e92b9eee7d1b8a01dbcccc1cd68d77dbb539ce0dd48796d4ebff0ea47914d8e3"
         }
       ]
     },

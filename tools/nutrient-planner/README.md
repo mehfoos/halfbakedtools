@@ -15,7 +15,7 @@ visitors build their own day and see how it measures up. Live at https://halfbak
   Last visible change 5 Dec (14 published recipes, 3 AI-drafted removed); preview used for approval:
   https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 3; build with `SITE_BASE="/__BASE__/"`, relative paths).
 - **In progress (5 Dec):** batch 3, six more NHS recipes and two AI-drafted removed; preview version 4 awaiting
-  approval. Owner's copies of the six pages `pending` (Chrome not reachable when built).
+  approval. Owner's copies of the six pages filed.
 - **Next:** replace the 15 remaining AI-drafted recipes with published ones (DECISIONS 5 Dec; NHS Healthier Families has 184,
   USDA MyPlate Kitchen allows reuse with attribution), in batches of 10; add tofu, beef, oily fish,
   chickpea, mushroom and sweet potato dishes.
