@@ -1,6 +1,7 @@
 // The background worker: runs the CAD engine (OpenCascade through occt-wasm) away from the page.
 // Plain JavaScript, pasted by main.ts into a worker started from a blob (so the page's security policy binds it),
-// after a line defining OCCT_BASE (the address of the engine files served by this site), samples.js and formats.js.
+// after a line defining OCCT_BASE (in Node tests, where the engine's files are; empty on the page, which hands over
+// the engine as blob addresses and bytes in the init message), samples.js and formats.js.
 /* global OCCT_BASE, makeSample, binaryStl, nameMaker, scrubStepHeader */
 let k = null, model = null, heap = null;
 const post = (m, t) => self.postMessage(m, t || []);
@@ -226,9 +227,12 @@ self.onmessage = async (e) => {
   try {
     if (m.type === "init") {
       const t0 = performance.now();
-      const { OcctKernel } = await import(OCCT_BASE + "index.js");
-      const { default: factory } = await import(OCCT_BASE + "occt-wasm.js");
-      k = await OcctKernel.init({ createModule: (o = {}) => Promise.resolve(factory(o)).then((mod) => { heap = { get buffer() { return mod.HEAP32.buffer; } }; return mod; }) });
+      // The engine's modules: blob addresses made by engine-boot.js (page), or files under OCCT_BASE (Node tests).
+      const engineUrl = (name) => (m.urls ? m.urls[name] : OCCT_BASE + name);
+      const { OcctKernel } = await import(engineUrl("index.js"));
+      const { default: factory } = await import(engineUrl("occt-wasm.js"));
+      // With the WebAssembly bytes handed over (wasmBinary), the engine fetches nothing.
+      k = await OcctKernel.init({ createModule: (o = {}) => Promise.resolve(factory(m.wasm ? { ...o, wasmBinary: m.wasm, locateFile: (f) => f } : o)).then((mod) => { heap = { get buffer() { return mod.HEAP32.buffer; } }; return mod; }) });
       post({ type: "ready", req: m.req, ms: performance.now() - t0 });
     } else if (m.type === "open") {
       const t0 = performance.now(); const text = new TextDecoder().decode(m.bytes); const tDecode = performance.now() - t0;

@@ -4,20 +4,18 @@
 //  - 'self' = this site only (static files; it has no way of receiving uploads).
 //  - blob: and data: = content created inside the page (the background worker, previews), not network addresses.
 //  - 'unsafe-inline' = the site's own inline scripts and styles written into the page when it is built.
-//  - 'wasm-unsafe-eval' = lets the CAD engine (a WebAssembly file served by this site) run.
-//  - 'unsafe-eval' = the CAD engine's JavaScript bindings (Emscripten Embind) build small functions at run time
-//    and refuse to start without it (tested 5 Dec 2026). It does not allow any connection to another site;
-//    see DECISIONS.md.
+//  - frame-src 'self' = the locked-down engine frame (pages/engine.astro). The CAD engine runs there, not in this
+//    page, because its bindings need run-time code generation ('unsafe-eval'); this page doesn't allow it.
 export const CSP = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'",
+  "script-src 'self' 'unsafe-inline'",
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' blob: data:",
   "font-src 'self' data:",
-  "worker-src 'self' blob:",
+  "worker-src 'none'",
   "connect-src 'self' blob: data:",
   "form-action 'none'",
   "object-src 'none'",
-  "frame-src 'none'",
+  "frame-src 'self'",
   "base-uri 'self'",
 ].join("; ");

@@ -12,7 +12,18 @@ const read = (sub: string) => readdirSync(join(DIR, sub)).filter((f) => !f.endsW
 const SENDERS = /\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|RTCPeerConnection|RTCDataChannel|WebTransport|\.submit\s*\(|\bimportScripts\b|serviceWorker/;
 
 test("cad-tools: its code has no way of sending data over the network", () => {
-  for (const f of [...read("web"), ...read("pages")]) { const hit = SENDERS.exec(f.text); assert.equal(hit, null, `${f.name} contains "${hit?.[0]}"`); }
+  // One exception: engine-host.ts reads the engine's own files from this site's vendor folder (a GET; the
+  // viewer's policy allows no other address). Every fetch there must be of base + a file name.
+  for (const f of [...read("web"), ...read("pages")]) {
+    let text = f.text;
+    if (f.name === "web/engine-host.ts") {
+      const calls = [...text.matchAll(/\bfetch\s*\(([^)]*)\)/g)];
+      assert.equal(calls.length, 1, "engine-host.ts fetches in one place only");
+      assert.equal(calls[0][1], "base + name", "engine-host.ts fetches only the engine's files");
+      text = text.replace(/\bfetch\s*\(base \+ name\)/, "");
+    }
+    const hit = SENDERS.exec(text); assert.equal(hit, null, `${f.name} contains "${hit?.[0]}"`);
+  }
 });
 
 test("cad-tools: its pages load nothing from other sites", () => {
@@ -22,22 +33,27 @@ test("cad-tools: its pages load nothing from other sites", () => {
   }
 });
 
-test("cad-tools: the viewer sets a security policy that blocks connections to other sites", () => {
+test("cad-tools: the viewer sets a security policy that blocks connections to other sites and run-time code", () => {
   const page = readFileSync(join(DIR, "pages", "index.astro"), "utf8");
   assert.match(page, /<meta slot="head" http-equiv="Content-Security-Policy" content=\{policy\} \/>/);
   assert.match(page, /const policy = import\.meta\.env\.PROD \? CSP : "";/);
   const csp = /export const CSP\s*=\s*\[([\s\S]*?)\]\.join/.exec(readFileSync(join(DIR, "web", "csp.ts"), "utf8"))?.[1] ?? "";
-  for (const rule of ["default-src 'self'", "connect-src 'self' blob: data:\"", "form-action 'none'", "object-src 'none'", "frame-src 'none'"]) assert.ok(csp.includes(rule), `policy is missing: ${rule}`);
-  assert.doesNotMatch(csp, /https?:|\*/, "the policy must not allow any other site");
+  for (const rule of ["default-src 'self'", "script-src 'self' 'unsafe-inline'\"", "connect-src 'self' blob: data:\"", "form-action 'none'", "object-src 'none'", "frame-src 'self'\"", "worker-src 'none'"]) assert.ok(csp.includes(rule), `policy is missing: ${rule}`);
+  assert.doesNotMatch(csp, /https?:|\*|unsafe-eval/, "the policy must not allow any other site or run-time code");
 });
 
-test("cad-tools: the worker is started from memory and loads the engine only from this site", () => {
-  const main = readFileSync(join(DIR, "web", "main.ts"), "utf8");
-  const workers = [...main.matchAll(/new\s+(?:Shared)?Worker\s*\(([^)]*)/g)];
-  assert.equal(workers.length, 1);
-  assert.match(workers[0][1], /createObjectURL/, "start workers from a blob");
-  assert.match(main, /const OCCT_BASE = new URL\(`\$\{import\.meta\.env\.BASE_URL\}tools\/cad-tools\/vendor\/occt\/`, location\.href\)\.href;/);
+test("cad-tools: the engine runs in a sandboxed frame whose policy blocks every connection", () => {
+  const host = readFileSync(join(DIR, "web", "engine-host.ts"), "utf8");
+  assert.match(host, /frame\.sandbox\.add\("allow-scripts"\);/);
+  assert.doesNotMatch(host, /allow-same-origin|allow-top-navigation|allow-popups|allow-forms|allow-downloads|allow-modals/, "the frame gets scripts only");
+  const workers = [...(host + readFileSync(join(DIR, "web", "engine-boot.js"), "utf8")).matchAll(/new\s+(?:Shared)?Worker\s*\(([^)]*\))/g)];
+  assert.equal(workers.length, 1); assert.match(workers[0][1], /createObjectURL/, "start workers from a blob");
+  const engine = readFileSync(join(DIR, "pages", "engine.astro"), "utf8");
+  assert.match(engine, /<meta http-equiv="Content-Security-Policy" content=\{policy\} \/>/);
+  const csp = /const ENGINE_CSP\s*=\s*\[([\s\S]*?)\]\.join/.exec(engine)?.[1] ?? "";
+  for (const rule of ["default-src 'none'", "connect-src 'none'", "worker-src blob:", "form-action 'none'", "base-uri 'none'"]) assert.ok(csp.includes(rule), `engine policy is missing: ${rule}`);
+  assert.doesNotMatch(csp, /'self'|https?:|\*|unsafe-inline/, "the engine frame must reach no address, not even this site");
   const worker = readFileSync(join(DIR, "web", "worker.js"), "utf8");
-  for (const m of worker.matchAll(/import\s*\(([^)]*)\)/g)) assert.match(m[1], /^OCCT_BASE \+ "[a-z-]+\.js"$/, `worker imports only the engine's own files: ${m[1]}`);
-  assert.doesNotMatch(worker + readFileSync(join(DIR, "web", "samples.js"), "utf8"), /^\s*import\s/m, "worker code is pasted into a blob, so it must not import modules statically");
+  for (const m of worker.matchAll(/import\s*\(([^)]*\)?)\)/g)) assert.match(m[1], /^engineUrl\("[a-z-]+\.js"\)$/, `worker imports only the engine's own files: ${m[1]}`);
+  assert.doesNotMatch(worker + readFileSync(join(DIR, "web", "samples.js"), "utf8") + readFileSync(join(DIR, "web", "engine-boot.js"), "utf8"), /^\s*import\s/m, "code pasted into blobs must not import modules statically");
 });
