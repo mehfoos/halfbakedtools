@@ -1,8 +1,7 @@
 // Crying, 3–6 months: what public health and professional bodies advise parents.
-// DRAFT, 5 Dec 2026: first pass, then the independent check's findings R1–R17 applied, then the open questions
-// decided the same day by Claude at the owner's request (the owner delegated the judgement call; see below). Not on
-// any page (no age page imports this module yet) and nothing here is live until the owner approves a preview and
-// merges. Each tick was read in the owner's copy; the exact words behind every tick are in the project file
+// 5 Dec 2026: first pass, then the independent check's findings R1–R17 applied, then the open questions
+// decided the same day by Claude at the owner's request (the owner delegated the judgement call; see below). On the
+// 3 to 6 months page (age-3-6m.ts) since the owner approved the preview and the merge that day. Each tick was read in the owner's copy; the exact words behind every tick are in the project file
 // parenting/crying-3-6m-first-pass-quotes.md and the scope doc tab "Crying 3–6m: working table".
 // Decisions taken under that delegation (reasons are in the working table):
 // - Undated pages count unless their title or text limits the advice to another age; where the site files such a

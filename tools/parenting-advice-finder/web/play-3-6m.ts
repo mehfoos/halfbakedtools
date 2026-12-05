@@ -1,7 +1,7 @@
 // Play, bonding and development, 3–6 months: what public health and professional bodies advise parents.
-// DRAFT, 5 Dec 2026: first pass plus the independent check's recommendations (R1–R26) and decisions D1–D10, applied
-// on the owner's instruction of 5 Dec 2026 to make the judgement call (see ../DECISIONS.md). No age page imports this
-// module yet. Each tick was read in the owner's copy; the exact words are in the project file
+// 5 Dec 2026: first pass plus the independent check's recommendations (R1–R26) and decisions D1–D10, applied
+// on the owner's instruction of 5 Dec 2026 to make the judgement call (see ../DECISIONS.md). On the 3 to 6 months
+// page (age-3-6m.ts) since the owner approved the preview and the merge that day. Each tick was read in the owner's copy; the exact words are in the project file
 // parenting/play-3-6m-first-pass-quotes.md, the scope doc tab "Play and development 3–6m: working table" and the
 // check's findings.
 // Age rule (DECISIONS.md, 5 Dec 2026): advice counts if its band covers all of 3–6 months, or starts at 4 months and

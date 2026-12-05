@@ -1,8 +1,8 @@
 // Sleep and settling, 3–6 months: what public health and professional bodies advise parents.
 // 5 Dec 2026: first pass, the independent check's recommendations (R1–R25, S1–S7) and a point-by-point review after
 // it. The owner delegated the open review decisions on 5 Dec 2026 ("make a judgement call, for all parenting
-// reviews"); Claude made them, and each is in ../DECISIONS.md with its reason. No age page imports this module yet,
-// and nothing here goes live before the owner approves a rendered preview.
+// reviews"); Claude made them, and each is in ../DECISIONS.md with its reason. On the 3 to 6 months page
+// (age-3-6m.ts) since the owner approved the preview and the merge on 5 Dec 2026.
 // Each tick was read in the owner's copy; the exact words are in the project file
 // parenting/sleep-3-6m-first-pass-quotes.md, the scope doc tab "Sleep 3–6m: working table" and the check's findings.
 // Age rule (DECISIONS.md, 5 Dec 2026): advice counts if its band covers all of 3–6 months, starts at 4 months and
