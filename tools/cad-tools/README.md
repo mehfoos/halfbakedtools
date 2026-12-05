@@ -9,11 +9,12 @@ View STEP files in 3D and measure them from the exact CAD geometry, all inside t
   desktop-CAD layout (tree left, view centre, commands on top, panels right). Measures the exact envelope, picked faces
   (holes, arcs, areas), two faces (distance, angle), points, and volume, mass and centre of mass. Saves STEP, STL or
   GLB with options: drop small parts, fill small holes, numbered or random names, unit, coarser triangles, zip, and
-  a size target. Shrink-wrap: outer skin (hollow) or filled solid.
+  a size target. Shrink-wrap: outer skin (hollow) or filled solid. Engine runs in a sandboxed frame; an offline
+  single-file copy (`pages/offline.astro`, about 31 MB) can be downloaded and run from disk.
 - **Next:** owner tries it on the MacBook and Android phone with real STEP files. Then, from the plan (https://claude.ai/artifact/BMYra8vj43AtA88BUduojY): keep our own copy
   of the engine source; several files placed and saved together; saved views and camera animation; faster large
   assemblies; smallest rotated box; Draco/meshopt compression.
-- **Known gaps:** checked only in headless Chrome with built-in test models; shrink-wrap is slow and can fail on
+- **Known gaps:** sandboxed frame and offline copy tested in Chrome only (Firefox, Safari not yet); checked only in headless Chrome with built-in test models; shrink-wrap is slow and can fail on
   complex models (the page says so); IGES skipped.
 
 ## How it works
@@ -26,6 +27,11 @@ View STEP files in 3D and measure them from the exact CAD geometry, all inside t
   `'unsafe-eval'`, which the engine's bindings need; the viewer page doesn't. `web/engine-boot.js` (inside the
   frame) turns the files into blob addresses and starts a classic worker from `web/samples.js` +
   `web/formats.js` + `web/worker.js`.
+- `pages/offline.astro`: the single-file copy, built with the site: bundles `web/main.ts` and the engine (from
+  `web/engine-bundle-entry.js`) into classic scripts with Vite, packs the .wasm file, fonts and licences, and sets a
+  policy that blocks every connection (`'unsafe-eval'` allowed in that page, scripts by hash). Opened from disk,
+  pages can't import modules, hence the classic scripts.
+- `web/Workspace.astro`, `web/cad.css`: the workspace markup and styles, shared by both pages.
 - `web/view.ts`: three.js scene, picking, section planes, and the hidden-face pass used by the outer skin.
 - `web/meshfiles.ts`: reads mesh files with three.js loaders; `web/fit.ts`: the size-target search.
 - `web/formats.js`: binary STL writer, name anonymiser, STEP header scrubber.

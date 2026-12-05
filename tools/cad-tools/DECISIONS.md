@@ -14,6 +14,7 @@ https://claude.ai/artifact/BMYra8vj43AtA88BUduojY
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-05 | A single-file offline copy (`/tools/cad-tools/offline/`, one HTML file of about 31 MB) is built with the site and offered as a download | Owner asked for a version that runs from the visitor's disk. A page opened from disk can't load separate files or import modules, so everything is packed into classic scripts; it can't hold a separate locked-down frame, so it allows `'unsafe-eval'` itself but blocks every connection (not even this site). Licences of the packed software are inside the file. Tested in Chrome |
 | 2026-12-05 | The engine runs in a sandboxed frame (`pages/engine.astro`, `sandbox="allow-scripts"`) whose own policy allows `'unsafe-eval'` and blocks every connection; the viewer page drops `'unsafe-eval'` and starts no workers itself. The page fetches the engine's files and hands them over as messages | Owner chose this option (5 Dec 2026). If code ever ran inside the engine, it could not reach the page, any site or the top window. All features kept; tested in Chrome |
 | 2026-12-05 | Saved STEP keeps the assembly tree, positions, colours and (unless anonymised) names | Rebuilt as an XCAF document, so other CAD programs see the same structure |
 | 2026-12-05 | "Fill holes" uses the engine's defeaturing on round holes up to a chosen diameter; a part where it fails is kept unchanged and counted | Cheapest exact way to cut faces; failures are reported, not hidden |

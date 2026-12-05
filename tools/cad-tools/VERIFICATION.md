@@ -10,4 +10,6 @@ The tool takes no values from sources; its numbers come from the visitor's file.
 | Coarser triangles shrink STL/GLB; size target met or smallest reported | Checked | `web/worker.test.ts`, `web/fit.test.ts`, Chrome headless | 2026-12-05 |
 | Shrink-wrap removes hidden parts and cavities | Checked | Housing sample: outer skin keeps 6 of 18 faces; filled solid is a 60 mm cube (`web/worker.test.ts`, Chrome headless) | 2026-12-05 |
 | Mass from volume and density | Checked | Plate volume 57,617.7 mm³ × 7850 kg/m³ ÷ 10⁹ = 0.452 kg, by hand and on the page (Chrome headless) | 2026-12-05 |
+| Engine in sandboxed frame: frame can't read the page or fetch anything; viewer page refuses run-time code; all features work | Checked | Chrome headless (frame `parent.document` throws, `fetch` blocked by policy; inline eval test on the viewer blocked; full feature run) | 2026-12-05 |
+| Offline copy opened from disk: engine starts, opens, saves; no requests other than the file itself | Checked | Chrome headless, `file://` | 2026-12-05 |
 | Real-world STEP files, other browsers, phones | Not yet checked | – | – |
