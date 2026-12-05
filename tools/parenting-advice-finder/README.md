@@ -26,6 +26,8 @@ First topic: crying, 0 to 3 months.
   then the module and a preview. Milestones and warning signs stay signpost only.
 - **Then: feeding behaviour, 0–3 months** (owner, 5 Dec 2026; DECISIONS.md): hunger cues, how often, night feeds,
   winding, feeding and sleep. Nutrition, amounts, formula making and medical issues stay as links.
+  Step 1 started 5 Dec 2026: candidate pages and the proposed scope in the scope doc's "Feeding behaviour 0–3m:
+  sources" tab (not yet checked; NJi, SPF and Japan pages still to find). Next: owner's copies, then the first pass.
 - **After that:** an age chooser on the tool page, each age page with its own themes, and an age range on each
   point so points that hold at several ages (such as safe sleep) are reused after a check for each age. Next band
   per the scope doc: 3–6 months, once the bodies' own age splits are checked.
