@@ -81,7 +81,7 @@ export const POINTS: Point[] = [
     says: { NHS: T, HSE: T, AAP: T, SST: T, AEP: T, HPB: T, "1177": T, UY: T } },
   { id: "N5", section: "normal", text: "Colic, long bouts of crying in a baby who is otherwise well, usually settles within a few months.",
     says: { HSE: T, AAP: T, CPS: T, SST: T, AEP: T, HPB: T, "1177": T, UY: T, UNICEF: T },
-    note: "Bodies define colic in slightly different ways (how long and how often the crying must happen). If your baby cries a lot, bodies say to see a doctor, nurse or health visitor: see When to get help. HSE: your baby should be feeding well and gaining weight even if they have colic. HPB describes colic as crying in an otherwise well-fed, healthy baby. 1177: a baby may cry because they need more milk, even if you breastfeed often; talk to your child health centre, where your baby can be weighed. If you aren't sure your baby is getting enough milk, talk to your midwife, health visitor or nurse.",
+    note: "Bodies define colic in slightly different ways (how long and how often the crying must happen). If your baby cries a lot, bodies say to see a doctor, nurse or health visitor, and some say to get medical advice straight away for a baby who cries constantly and can't be comforted or whose cry sounds unusual: see When to get help. HSE: your baby should be feeding well and gaining weight even if they have colic. HPB describes colic as crying in an otherwise well-fed, healthy baby. 1177: a baby may cry because they need more milk, even if you breastfeed often; talk to your child health centre, where your baby can be weighed. If you aren't sure your baby is getting enough milk, talk to your midwife, health visitor or nurse.",
     detail: {
       HSE: "Usually ends by 4 months; sometimes lasts until 6 months.",
       AAP: "Generally stops by 3 to 4 months; can last until 6 months.",
@@ -98,7 +98,7 @@ export const POINTS: Point[] = [
   { id: "N7", section: "normal", text: "Crying is rarely caused by an illness.",
     says: { NL: T, SPF: T, UY: T },
     detail: { NL: "JGZ: no medical cause in 95 of 100 babies who cry a lot. Thuisarts: a physical cause is found in 5 of 100." },
-    note: "UY gives no figure: most of the time the reason is found quickly, and sometimes crying could be linked to an illness. The Dutch figure is for babies who cry a lot. Bodies still say to see a doctor, nurse or health visitor if your baby cries a lot or you aren't sure why, and to trust your instincts: see When to get help." },
+    note: "UY gives no figure: most of the time the reason is found quickly, and sometimes crying could be linked to an illness. The Dutch figure is for babies who cry a lot. Bodies still say to see a doctor, nurse or health visitor if your baby cries a lot or you aren't sure why, and to trust your instincts; and some say that a cry that can't be comforted, or doesn't sound like your baby's usual cry, can be a sign of illness: see When to get help." },
   { id: "N10", section: "normal", text: "Your baby isn't crying to annoy you or to be naughty.",
     says: { SST: T, SPF: T, HNZ: T },
     note: "SST: never to annoy or tease you. SPF: not to annoy you or out of whim. HNZ: crying doesn't mean your baby is naughty." },
@@ -218,16 +218,27 @@ export const POINTS: Point[] = [
     says: { SPF: T, BR: T, UNICEF: T },
     note: "This is about leaving a baby to cry as a way of settling them. It isn't the same as putting your baby down somewhere safe and stepping away for a few minutes when you can't cope, which bodies advise (SPF and UNICEF among them): see Keeping your baby safe." },
 
-  // When to get help (general advice only; medical signs are signposted, see SIGNPOST)
+  // When to get help (general advice only; medical signs are signposted, see SIGNPOST). H3 is the one exception in
+  // this topic (DECISIONS.md, 5 Dec 2026): it repeats only what bodies say about the crying itself.
   { id: "H1", section: "help", text: "See a doctor, nurse or health visitor if your baby cries a lot, or if you are not sure why they are crying.",
     says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: T, SST: T, AEP: T, NZFH: T, HPB: T, "1177": T, TWN: T, UY: T, UNICEF: T },
     note: "UY: if your baby is persistently irritable and can't be comforted. TWN: if you can't work out why, ask experienced family and friends, or a professional." },
+  { id: "H3", section: "help", safety: true, alsoIn: ["normal"], text: "If your baby cries constantly and can't be comforted, or their cry doesn't sound like their usual cry (for example weak, high-pitched, whimpering or moaning), it can be a sign of illness: get medical advice. Some bodies say to do this straight away, or to go to an emergency department.",
+    says: { NHS: T, HSE: T, "1177": T, UY: T },
+    note: "This point repeats only what bodies say about the crying itself. The other signs of illness they list (such as fever, feeding, vomiting, rash or breathing) aren't listed on this site: see the bodies' own pages, linked below. 1177 says the same of crying that comes in bouts and can't be comforted, especially in the week after the rotavirus vaccine. HSE and 1177 say this on their pages about colic. Colic is long bouts of crying, often in the evening, in a baby who is otherwise well; AAP, RCN and SST say to have a baby with colic checked by a doctor, so that other causes are ruled out. SST (babies under 1 year, p. 114): contact the doctor straight away if your baby is, for example, listless, whimpering, won't eat or sleeps most of the time.",
+    detail: {
+      NHS: "If your baby is crying constantly and you cannot console or distract them, or the cry does not sound like their normal cry, it can be a sign they're ill. Contact your GP or call NHS 111 if they have signs of being unwell, such as a high temperature or not being interested in feeding. The page lists the signs for calling 999.",
+      HSE: "Under urgent advice on its colic page: bring your baby to the emergency department if they are crying inconsolably, or have a weak or high-pitched cry.",
+      "1177": "On its colic page: contact an emergency department straight away if your baby cries in bouts and can't be comforted, especially if they had the rotavirus vaccine in the past week, or if your baby isn't their usual self: for example listless, not wanting to eat, crying in a different way, whimpering or moaning.",
+      UY: "See the doctor if your baby is persistently irritable and can't be comforted. The cry of a baby who is ill is usually different, and almost always comes with other warning signs, so it helps to know how your baby usually behaves.",
+    } },
   { id: "H9", section: "help", text: "Trust your instincts: if you feel something is wrong, get help.",
     says: { NHS: T, HSE: T, HNZ: T, BR: T },
     note: "BR: if you think something isn't right, insist that a professional examines your baby." },
 ];
 
 // Medical detail is signposted, not restated (owner, 28 Nov 2026): these rows only choose which bodies' pages to link.
+// The one exception is H3 above (what bodies say about the crying itself).
 export const SIGNPOST = {
   // When to get help: fever, feeding, vomiting, the sound of the cry, blood in poo, floppiness, breathing, falls.
   help: { says: { NHS: T, HSE: T, CPS: T, NL: JGZ, AEP: T, SPF: T, HPB: T, "1177": T, UY: T } as Point["says"] },
