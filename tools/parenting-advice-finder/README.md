@@ -42,6 +42,12 @@ First topic: crying, 0 to 3 months.
   flagged points, and no play copy). Working rule for later first passes (from this review, not yet an owner
   decision): for each "do this rather than that" or reassuring claim, record the limits the same bodies attach, and
   don't leave a limit to the bodies' own pages if leaving it out changes what a parent would do.
+- **Independent check of the review (5 Dec 2026), done; its findings await the owner:** a separate session read the
+  sources itself. Findings R1–R24: https://claude.ai/artifact/WFEgz9QVNfRkUz5Mqd4LfJ; evidence log in the project
+  file `parenting/independent-check-0-3m-notes.md`. It reports that the 25 review changes hold and that O5 and the 9
+  late feeding ticks are verified, and recommends R1–R7 before feeding goes live. **Next:** put R1–R24 to the owner,
+  apply what the owner accepts on this branch, republish the preview, then ask the owner to confirm merging PR 2.
+  Nothing from the check is applied yet.
 - **Live: in-place reference pop-up**, since 5 Dec 2026 (owner approved the preview): a tap on a citation shows that
   reference beside it (body, title, dates, link; links open in a new tab), with a link to the full entry in the
   reference list, which stays as it is. Both pages. Tested in Chromium at desktop and phone sizes (all 78 references
