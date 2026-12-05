@@ -44,8 +44,8 @@ First topic: crying, 0 to 3 months.
   note rests on the check alone; no professional review. A further source check of the 2 new and 2 reworded points (C1–C7,
   https://claude.ai/artifact/UnPzvzkzVDp812iyJfLprP) found that P6 understated the Danish Health Authority; P6 now
   says "straight away" (4 bodies, 3 more quoted in its note), with small note fixes to X27, X28 and X37 (live since
-  5 Dec 2026; the owner chose to merge). **Open:** HPB's line on feeding O5 is still to be re-read
-  in the saved copy (too large to download; needs the owner's Chrome).
+  5 Dec 2026; the owner chose to merge). HPB's line on feeding O5 was then re-read in
+  the saved copy (Drive's file viewer in the owner's Chrome, 5 Dec 2026) and matches; nothing is open from that check.
 - **Rule for first passes (owner, 5 Dec 2026, in `DECISIONS.md`):** read each point for what a tired parent would take
   from it alone. For each "do this rather than that" or reassuring claim, record the limits the same bodies attach,
   and don't leave a limit to the bodies' own pages if leaving it out changes what a parent would do.
