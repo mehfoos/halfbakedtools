@@ -1,0 +1,133 @@
+{
+  "id": "hc-red-lentil-mushroom-soup",
+  "title": "Red lentil and mushroom soup",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-red-lentil-mushroom-soup",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:olive-oil",
+      "grams": 9.1,
+      "state": "as sold",
+      "measure": {
+        "text": "10 mL (2 tsp) extra virgin olive oil",
+        "usda": 171413,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "ml": 10
+      }
+    },
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 227,
+      "state": "raw",
+      "measure": {
+        "text": "1 package (227 g) mushrooms, chopped"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 onion, chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, chopped",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:frida-1799",
+      "grams": 202.9,
+      "state": "dry",
+      "measure": {
+        "text": "250 mL (1 cup) red lentils, rinsed",
+        "usda": 174284,
+        "portion": "cup",
+        "portionGrams": 192,
+        "ml": 250
+      }
+    },
+    {
+      "food": "blend:u167747",
+      "grams": 30.9,
+      "state": "raw",
+      "measure": {
+        "text": "30 mL (2 tbsp) fresh lemon juice (about 1 lemon)",
+        "usda": 167747,
+        "portion": "fl oz",
+        "portionGrams": 30.5,
+        "ml": 30
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "60 mL (¼ cup) chopped fresh parsley",
+      "why": "herb"
+    },
+    {
+      "text": "15 mL (1 tbsp) dried oregano leaves",
+      "why": "herb"
+    },
+    {
+      "text": "10 mL (2 tsp) dried thyme leaves",
+      "why": "herb"
+    },
+    {
+      "text": "1 mL (¼ tsp) hot pepper flakes",
+      "why": "spice"
+    },
+    {
+      "text": "750 mL (3 cups) lower sodium vegetable broth",
+      "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+      "text": "500 mL (2 cups) water",
+      "why": "water"
+    },
+    {
+      "text": "2 mL (½ tsp) grated lemon rind",
+      "why": "seasoning"
+    },
+    {
+      "text": "85 mL (⅓ cup) crumbled light feta cheese (optional)",
+      "why": "optional in the recipe"
+    }
+  ],
+  "steps": [
+    "Cook the mushrooms, onion and carrot in the oil over a medium-high heat for about 5 minutes until the mushrooms' liquid has gone, then stir in the herbs and pepper flakes for 1 minute.",
+    "Stir in the lentils, add the broth and water and bring to the boil; simmer, partly covered, for about 20 minutes until the lentils are soft.",
+    "Stir in the lemon rind and juice, and top with feta if used."
+  ]
+}

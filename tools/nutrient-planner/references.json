@@ -1464,6 +1464,48 @@
       ]
     },
     {
+      "id": "hc-carrot-ginger-lentil-soup",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Carrot ginger lentil soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/carrot-ginger-lentil-soup.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_carrot-ginger-lentil-soup.html",
+          "sha256": "e6cda8386d66dd09dfe86bd56808f70645d3a7aa0ee7a0832b47334193d76be7"
+        }
+      ]
+    },
+    {
+      "id": "hc-red-lentil-mushroom-soup",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Red lentil and mushroom soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/red-lentil-mushroom-soup.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_red-lentil-mushroom-soup.html",
+          "sha256": "55429a073d916dfb8b73029c945ed24073fc05bcd7da44e36a47418cc3250ca2"
+        }
+      ]
+    },
+    {
       "id": "nist-hb44-c",
       "pre": "National Institute of Standards and Technology,",
       "title": "Appendix C. General Tables of Units of Measurement",

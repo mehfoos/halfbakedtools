@@ -392,7 +392,7 @@ const basisLists = (s: typeof uk) => {
         change recipes, it only chooses among them. Each one is a file listing its foods, the grams of each, the state they
         are weighed in (raw, dry, cooked or as sold) and a short method
         (<a href="https://github.com/mehfoos/halfbakedtools/tree/main/tools/nutrient-planner/pipeline/recipes/source">the recipe files</a>).
-        Every recipe is a published one, so far from NHS Healthier Families, each linked and cited
+        Every recipe is a published one, so far from NHS Healthier Families and Canada's food guide, each linked and cited
         with the recipe. A published recipe keeps its own ingredients and amounts; its values are for one of its servings,
         and its method is summarised in this site's words, so follow the full recipe. Amounts given as spoons, counts or
         millilitres are turned into grams with USDA's portion weights for the same food <Fragment set:html={cite("usda-sr")} />
@@ -537,6 +537,8 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+        <li><strong>5 Dec 2026:</strong> "Only combinations that include a recipe" now accepts a combination when every target reaches 99.5% of its minimum, the rule the results already use to call a target met. Before, the rounding of amounts could leave a target a hundredth of a percent short and the combination was thrown away, which is why a vegan day found nothing.</li>
+        <li><strong>5 Dec 2026:</strong> six more published recipes: four from NHS Healthier Families and the first two from Canada's food guide (Health Canada), both vegan soups.</li>
         <li><strong>5 Dec 2026:</strong> recipes may use foods outside the food list (such as raw onion), unless you switch them off, so many more recipes are offered and "Only combinations that include a recipe" is much faster.</li>
         <li><strong>5 Dec 2026:</strong> four more published recipes (NHS Healthier Families).</li>
         <li><strong>5 Dec 2026:</strong> five more published recipes (NHS Healthier Families).</li>
