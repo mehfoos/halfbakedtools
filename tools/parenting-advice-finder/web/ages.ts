@@ -5,11 +5,13 @@ import { BANDS, type Band } from "./bands.ts";
 import type { Point, TopicModule } from "./points.ts";
 import type { Group, THEMES } from "./themes.ts";
 import { PAGE as PAGE_0_3M, TOPICS as TOPICS_0_3M } from "./age-0-3m.ts";
+import { PAGE as PAGE_3_6M, TOPICS as TOPICS_3_6M } from "./age-3-6m.ts";
 
 export interface AgePage { band: Band; topics: TopicModule[]; page: { theme: (typeof THEMES)[number]; groups: Group<Point>[] }[] }
 
 export const AGE_PAGES: AgePage[] = [
   { band: BANDS[0], topics: TOPICS_0_3M, page: PAGE_0_3M as unknown as AgePage["page"] },
+  { band: BANDS[1], topics: TOPICS_3_6M, page: PAGE_3_6M as unknown as AgePage["page"] },
 ];
 
 /** All reference ids in the order the pages first cite them: bands in order; within a band, themes in order, each

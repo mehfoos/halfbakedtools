@@ -17,8 +17,10 @@ interface Props {
   // Sources flagged by the freshness rule, per topic.
   flags: { topic: TopicModule; ref: string; body: string; flag: string }[];
   lastChecked: string;
+  // The one point under When to get help that this band shows in spite of "medical signs are signposted only".
+  helpException?: string;
 }
-const { band, topics: TOPICS, page, flags: FLAGS, lastChecked: LAST_CHECKED } = Astro.props;
+const { band, topics: TOPICS, page, flags: FLAGS, lastChecked: LAST_CHECKED, helpException = "the point on a very sleepy newborn in this theme" } = Astro.props;
 const topicOf = (title: string) => TOPICS.find((t) => t.title === title)!;
 const { cite } = referencesFor(references);
 const urlOf = Object.fromEntries(references.sources.map((s) => [s.id, s.url]));
@@ -120,7 +122,7 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
           {sp?.kind === "help" && (
             <div class="signpost sans">
               <p><strong>If you're worried about your baby's health, see your doctor or your local health service.</strong></p>
-              <p>The signs that need medical advice, and how urgently, differ between bodies, so this site doesn't list them, apart from the point on a very sleepy newborn in this theme. These bodies' own pages do: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+              <p>The signs that need medical advice, and how urgently, differ between bodies, so this site doesn't list them, apart from {helpException}. These bodies' own pages do: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
             </div>
           )}
           {sp?.kind === "feeding" && (

@@ -18,6 +18,10 @@
       "label": "0 to 3 months"
     },
     {
+      "page": "3-6-months",
+      "label": "3 to 6 months"
+    },
+    {
       "page": "methods",
       "label": "Methods and sources"
     }
