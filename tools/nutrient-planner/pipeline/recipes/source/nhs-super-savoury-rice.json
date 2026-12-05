@@ -95,7 +95,8 @@
   "notCounted": [
     {
       "text": "300ml reduced-salt vegetable or chicken stock",
-      "why": "stock: no table holds made-up vegetable stock"
+      "why": "stock: no table holds made-up vegetable stock",
+      "diet": "vegan"
     },
     {
       "text": "1 teaspoon curry powder",

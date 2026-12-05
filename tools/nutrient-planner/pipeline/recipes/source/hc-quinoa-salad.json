@@ -109,7 +109,8 @@
   "notCounted": [
     {
       "text": "440 mL (1 ¾ cups) sodium-reduced vegetable broth",
-      "why": "stock: no table holds made-up vegetable stock"
+      "why": "stock: no table holds made-up vegetable stock",
+      "diet": "vegan"
     },
     {
       "text": "5 mL (1 tsp) chopped fresh thyme or 2 mL (½ tsp) dried thyme leaves",

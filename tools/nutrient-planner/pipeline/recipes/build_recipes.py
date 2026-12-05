@@ -37,6 +37,8 @@ UNIT_ML = {"fl oz": FL_OZ_ML, "cup": 8 * FL_OZ_ML, "cup (8 fl oz)": 8 * FL_OZ_ML
 STATES = ("raw", "dry", "cooked", "as sold")
 DIET_RANK = {"meat": 0, "vegetarian": 1, "vegan": 2}   # the most restrictive ingredient decides the recipe's diet
 COOKED_WORDS = re.compile(r"\b(cooked|boiled|roasted|steamed|baked|grilled|fried|stewed|toasted)\b", re.I)
+ANIMAL_WORDS = re.compile(r"\b(chicken|turkey|beef|lamb|pork|ham|bacon|sausages?|meat|mince|fish|anchov\w*|prawns?|crayfish|tuna|salmon|"
+                          r"eggs?|milk|cheese|feta|parmesan|yog\w*|butter|cream|honey|gelatine?|worcestershire|stock|broth)\b", re.I)
 RAW_WORDS = re.compile(r"\b(raw|uncooked|dry|dried|unprepared)\b", re.I)
 
 
@@ -218,13 +220,25 @@ def build_one(src: dict, foods: dict, rules: dict | None = None, refs: dict | No
         if "measure" in ing:
             out["measure"] = ing["measure"]
         ingredients.append(out)
+    # An ingredient that isn't counted still decides who can eat the dish. One that names an animal food must say its
+    # diet ("diet": the least restrictive diet that can eat it, so "vegan" for "vegetable or chicken stock"), unless
+    # the recipe makes it optional.
+    for n in src.get("notCounted") or []:
+        if n.get("why", "").startswith(("optional", "herb, optional", "seasoning, optional", "spice, optional")):
+            continue
+        if "diet" in n:
+            if n["diet"] not in DIET_RANK:
+                raise RecipeError(f"{rid}: not-counted '{n['text']}': diet must be one of {sorted(DIET_RANK)}")
+            diet = min(diet, DIET_RANK[n["diet"]])
+        elif ANIMAL_WORDS.search(n["text"]):
+            raise RecipeError(f"{rid}: not-counted '{n['text']}' names an animal food, so it needs a 'diet'")
     return {
         "id": rid, "title": src["title"], "servings": src["servings"],
         "diet": {v: k for k, v in DIET_RANK.items()}[diet],
         "source": ({**src["source"], "url": refs[src["source"]["ref"]]["url"]} if published else src["source"]),
         "ingredients": ingredients, "steps": src["steps"],
         "safety": safety_steps(kinds, rules, rid, published),
-        **({"notCounted": src["notCounted"]} if src.get("notCounted") else {}),
+        **({"notCounted": [{k: v for k, v in n.items() if k != "diet"} for n in src["notCounted"]]} if src.get("notCounted") else {}),
     }
 
 

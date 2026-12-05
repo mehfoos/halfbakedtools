@@ -63,7 +63,8 @@
   "notCounted": [
     {
       "text": "600ml reduced salt vegetable stock",
-      "why": "stock: no table holds made-up vegetable stock"
+      "why": "stock: no table holds made-up vegetable stock",
+      "diet": "vegan"
     },
     {
       "text": "1 pinch ground black pepper",

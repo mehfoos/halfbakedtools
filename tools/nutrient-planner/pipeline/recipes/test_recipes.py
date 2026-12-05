@@ -70,6 +70,17 @@ class Diet(unittest.TestCase):
         self.assertEqual(br.build_one(FIXTURE, FOODS)["diet"], "vegetarian")     # milk
         self.assertEqual(built["nhs-beans-on-toast"]["diet"], "vegan")
 
+    def test_an_uncounted_animal_food_must_say_its_diet_and_lowers_the_recipes(self):
+        vegan = one(ingredients=[{"food": "blend:banana", "grams": 100, "state": "raw"}])
+        self.assertEqual(br.build_one(vegan, FOODS)["diet"], "vegan")
+        with self.assertRaisesRegex(br.RecipeError, "needs a 'diet'"):
+            br.build_one(one(**vegan, notCounted=[{"text": "4 tablespoons yoghurt", "why": "no published weight"}]), FOODS)
+        built = br.build_one(one(**vegan, notCounted=[{"text": "4 tablespoons yoghurt", "why": "no published weight", "diet": "vegetarian"}]), FOODS)
+        self.assertEqual(built["diet"], "vegetarian")
+        self.assertNotIn("diet", built["notCounted"][0])
+        optional = one(**vegan, notCounted=[{"text": "feta cheese (optional)", "why": "optional in the recipe"}])
+        self.assertEqual(br.build_one(optional, FOODS)["diet"], "vegan")
+
 
 class Nutrients(unittest.TestCase):
     def test_every_ingredient_has_the_headline_values_so_none_is_NA(self):
