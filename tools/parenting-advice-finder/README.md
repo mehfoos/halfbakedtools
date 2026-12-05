@@ -34,11 +34,10 @@ First topic: crying, 0 to 3 months.
   table"; exact words in the project file `parenting/feeding-0-3m-first-pass-quotes.md`). Next: an independent
   check in a separate thread, then the owner's decisions (Dutch substitute, whether WHO's fact sheet counts,
   overlaps with crying and sleep, a new "Feeding" theme), then a module and preview.
-- **Live: in-place reference pop-up**, since 5 Dec 2026 (owner approved the preview): a tap on a citation shows that
-  reference beside it (body, title, dates, link; links open in a new tab), with a link to the full entry in the
-  reference list, which stays as it is. Both pages. Tested in Chromium at desktop and phone sizes (all 78 references
-  open, text matches the list); not tested in Safari, Firefox or with a screen reader. Only this tool for now;
-  site-wide would be a site change for the owner to decide.
+- **In-place reference pop-up:** live on this tool since 5 Dec 2026 (owner approved the preview). The owner then
+  chose to have it on every tool, so it moves to the shared site code (`site/src/components/RefPopup.astro`): built
+  on branch `site-reference-popup`, awaiting the owner's OK on a preview. Until that merges, main still has this
+  tool's own copy in `components/` and `web/ref-popup.ts`.
 - **After that:** an age chooser on the tool page, each age page with its own themes, and an age range on each
   point so points that hold at several ages (such as safe sleep) are reused after a check for each age. Next band
   per the scope doc: 3–6 months, once the bodies' own age splits are checked.
@@ -56,8 +55,6 @@ First topic: crying, 0 to 3 months.
 - `web/play-0-3m.ts`: play, bonding and development's points, bodies, signposts and flags
 - `web/crying-0-3m.ts`: the crying topic's points, which bodies say each, notes and per-body figures; labels are worked out
   from the bodies by `labelFor()`
-- `components/RefPopup.astro`: the in-place reference pop-up (script and styles), used by both pages
-- `web/ref-popup.ts`: where the pop-up is placed (under or above the citation, inside the window), with tests
 - `web/themes.ts`: the themes of the age page and how topics' sections and points are filed under them (many-to-many)
 - `references.json`: references in order of first citation on the topic page (a test checks this)
 - `DECISIONS.md`, `VERIFICATION.md`
