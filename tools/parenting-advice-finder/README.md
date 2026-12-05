@@ -68,8 +68,13 @@ First topic: crying, 0 to 3 months.
   months" band counted; Health NZ lines counted only where they state their own age): 68 points, 18 bodies, four
   "Bodies differ" points (night feeds, feeding or rocking to sleep, how soon to go to a crying baby, staying while
   the baby falls asleep). No page imports it and nothing is on the site. Its five new references are listed in its
-  `NEW_REFERENCES` and are not yet in `references.json`. Crying and play are in their own threads (branches
-  `parenting-crying-3-6m`, play to follow).
+  `NEW_REFERENCES` and are not yet in `references.json`. Crying is in its own thread (branch `parenting-crying-3-6m`).
+  Play: first pass and independent check done 5 Dec 2026 (scope doc tab "Play and development 3–6m: working table";
+  findings R1–R26, D1–D10), decided by the building session on the owner's instruction to make the judgement call
+  (DECISIONS.md). `web/play-3-6m.ts` on branch `parenting-play-3-6m` is a DRAFT: 49 points, 17 bodies, 18 new
+  references in its `NEW_REFERENCES`. No page imports it and nothing is on the site. Still open for play: Singapore's
+  screens line needs a re-read in the copy (11.4 MB) before that body is shown; the Brazil handbook was read in the
+  Drive text view, not from a checksummed download.
 - **Open:** most sources' licences "Not yet checked" (matters only for public copies, of which there are none);
   re-checking Find A Helpline (scope doc).
 
