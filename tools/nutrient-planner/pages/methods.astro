@@ -392,16 +392,14 @@ const basisLists = (s: typeof uk) => {
         change recipes, it only chooses among them. Each one is a file listing its foods, the grams of each, the state they
         are weighed in (raw, dry, cooked or as sold) and a short method
         (<a href="https://github.com/mehfoos/halfbakedtools/tree/main/tools/nutrient-planner/pipeline/recipes/source">the recipe files</a>).
-        Recipes are being replaced by published ones, starting with NHS Healthier Families recipes, each linked and cited
+        Every recipe is a published one, so far from NHS Healthier Families, each linked and cited
         with the recipe. A published recipe keeps its own ingredients and amounts; its values are for one of its servings,
         and its method is summarised in this site's words, so follow the full recipe. Amounts given as spoons, counts or
         millilitres are turned into grams with USDA's portion weights for the same food <Fragment set:html={cite("usda-sr")} />
         and standard measures (1 fl oz = 29.573 53 mL, 1 cup = 8 fl oz, 1 tablespoon = ½ fl oz = 3 teaspoons) <Fragment set:html={cite("nist-hb44-c")} />.
         Where the recipe leaves something open (a size, the kind of olive) or the tables lack the exact food, the recipe says
         what was assumed. Water, seasonings, herbs and optional ingredients, and anything without a published weight for its
-        measure, are listed as "not counted" with the reason. The other recipes, marked as such, were drafted by an AI
-        assistant from the foods in the tables, not taken from published recipes; nothing records where their amounts came
-        from, and they have not been tested in a kitchen.</p>
+        measure, are listed as "not counted" with the reason.</p>
       <p>
         <strong>Food safety.</strong> Steps for safe cooking are not written recipe by recipe: they come from a short list of
         rules, each taken from official advice and added to every recipe holding that kind of food. Any recipe with a cooked
@@ -437,7 +435,7 @@ const basisLists = (s: typeof uk) => {
         not from the recipe. Oily fish in a recipe counts toward the
         daily oily-fish cap together with any oily fish eaten loose. A recipe is one to two servings a day, in halves (never
         half a serving, never three portions of one dish). The box is not offered for children's
-        portions yet. There are few recipes so far (thirty-five), so few sets meet every target; more are being added.
+        portions yet. There are few recipes so far (twenty), so few sets meet every target; more are being added.
       </p>
       <p>
         Recipes written for the site list each ingredient in the state it is eaten in, matching the food's own name (a cooked
@@ -539,6 +537,7 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+        <li><strong>5 Dec 2026:</strong> the remaining fifteen recipes drafted by an AI assistant, with no source for their amounts, removed: only published recipes are offered now.</li>
         <li><strong>5 Dec 2026:</strong> six more published recipes (NHS Healthier Families); two AI-drafted recipes that published ones now cover (overnight oats with blueberries; boiled eggs with spinach, tomato and toast) removed.</li>
         <li><strong>5 Dec 2026:</strong> nine more published recipes (NHS Healthier Families); three AI-drafted recipes that published ones now cover (porridge with banana, baked beans on toast, chicken pasta) removed.</li>
         <li><strong>5 Dec 2026:</strong> the first five published recipes (NHS Healthier Families) added, with their amounts as published, a link to each, and what was assumed or not counted.</li>

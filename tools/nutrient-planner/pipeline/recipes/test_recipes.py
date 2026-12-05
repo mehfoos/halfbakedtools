@@ -68,7 +68,7 @@ class Diet(unittest.TestCase):
             expected = "meat" if "meat" in diets else "vegetarian" if "vegetarian" in diets else "vegan"
             self.assertEqual(r["diet"], expected, r["id"])
         self.assertEqual(br.build_one(FIXTURE, FOODS)["diet"], "vegetarian")     # milk
-        self.assertEqual(built["oats-peanut-butter-banana-vegan"]["diet"], "vegan")
+        self.assertEqual(built["nhs-beans-on-toast"]["diet"], "vegan")
 
 
 class Nutrients(unittest.TestCase):
@@ -112,9 +112,10 @@ class Safety(unittest.TestCase):
 
     def test_chicken_and_rice_get_their_rules(self):
         built = {r["id"]: [s["id"] for s in r["safety"]] for r in br.build()["recipes"]}
-        self.assertIn("poultry-pork", built["chicken-rice-green-beans"])
-        self.assertIn("rice", built["chicken-rice-green-beans"])
-        self.assertIn("cook-through", built["cod-peas-potatoes"])
+        self.assertIn("poultry-pork", built["nhs-chicken-pasta-peas"])
+        rice = br.build_one(one(ingredients=[{"food": "blend:ciqual-9104", "grams": 150, "state": "cooked"}]), FOODS)
+        self.assertIn("rice", [s["id"] for s in rice["safety"]])
+        self.assertIn("cook-through", built["nhs-tuna-potato-salad"])
         self.assertIn("cook-through", built["nhs-super-scrambled-eggs"])
 
     def test_raw_animal_foods_are_refused(self):

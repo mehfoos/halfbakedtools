@@ -10,15 +10,15 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 
 - **Status:** beta; the Blended table is alpha. Food data defaults to Blended plus the standard's own table (UK
   CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
-  press, all compared at the bottom; "Only combinations that include a recipe" uses 35 recipes (`RECIPES-DESIGN.md`): 20
-  published NHS recipes, each linked, with cited food-safety steps (`pipeline/recipes/safety.json`), and 15 AI-drafted.
-  Last visible change 5 Dec (14 published recipes, 3 AI-drafted removed); preview used for approval:
-  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 3; build with `SITE_BASE="/__BASE__/"`, relative paths).
-- **In progress (5 Dec):** batch 3, six more NHS recipes and two AI-drafted removed; preview version 4 awaiting
-  approval. Owner's copies of the six pages filed.
-- **Next:** replace the 15 remaining AI-drafted recipes with published ones (DECISIONS 5 Dec; NHS Healthier Families has 184,
-  USDA MyPlate Kitchen allows reuse with attribution), in batches of 10; add tofu, beef, oily fish,
-  chickpea, mushroom and sweet potato dishes.
+  press, all compared at the bottom; "Only combinations that include a recipe" uses 20 published NHS recipes
+  (`RECIPES-DESIGN.md`), each linked, with cited food-safety steps (`pipeline/recipes/safety.json`).
+  Last visible change 5 Dec (batch 3: 20 published recipes); preview used for approval:
+  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 4; build with `SITE_BASE="/__BASE__/"`, relative paths).
+- **In progress (5 Dec):** the 15 remaining AI-drafted recipes removed (owner: show only referenced recipes);
+  preview version 5 awaiting approval. Batch 3 (six NHS recipes) is live.
+- **Next:** more published recipes in batches (NHS Healthier Families has 184; USDA MyPlate Kitchen allows reuse with
+  attribution), especially tofu, beef, oily fish, chickpea and mushroom dishes. Fish given only as fillets needs a
+  decision (USDA fillet weights are whole fillets; no raw cod or salmon in the Planner tables).
 - **Open:** cite the NHS portion sizes (80 g / 30 g) behind the amount caps; decide on bran (70–140 g), rose hip
   (up to 240 g) and roasted buckwheat groats in suggestions; Fineli fibre (FIBC vs FIBT), vitamin D forms and
   CHOAVL; KFCDb has no documentation; BLS names that still don't match (for example "ultra-heated" skimmed milk);
