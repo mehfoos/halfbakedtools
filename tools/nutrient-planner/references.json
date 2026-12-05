@@ -1380,6 +1380,90 @@
       ]
     },
     {
+      "id": "nhs-hf-ewa-oloyin-plantain",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Ewa oloyin with plantain",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/ewa-oloyin-with-plantain/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_ewa-oloyin-with-plantain.html",
+          "sha256": "17051f79fdb426a89ede4e768d0509fde37c2ea3bac7e73b2c197f5692ef6764"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-super-veggie-soup",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Super veggie soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/super-veggie-soup/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_super-veggie-soup.html",
+          "sha256": "f9297379734e854e3c2b4ee43b2d16a7377056fc3509a6748f48c23464d1579e"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-easy-carrot-soup",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Easy carrot soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/easy-carrot-soup/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_easy-carrot-soup.html",
+          "sha256": "36a0de8b9c7a35e2395da54bfc79865e65f50bab02de4ac3297f98b1ca1b200e"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-harvest-vegetable-soup",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Harvest vegetable soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/harvest-vegetable-soup/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_harvest-vegetable-soup.html",
+          "sha256": "054f8e9c0834f99f1458f4862be8ccfb44182039dc3a995bfc38423e5a965778"
+        }
+      ]
+    },
+    {
       "id": "nist-hb44-c",
       "pre": "National Institute of Standards and Technology,",
       "title": "Appendix C. General Tables of Units of Measurement",

@@ -671,6 +671,86 @@
    ]
   },
   {
+   "id": "nhs-easy-carrot-soup",
+   "title": "Easy carrot soup",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-easy-carrot-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/easy-carrot-soup/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "1 large onion, chopped",
+      "usda": 170000,
+      "portion": "large",
+      "portionGrams": 150,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 500,
+     "state": "raw",
+     "measure": {
+      "text": "8 carrots (about 500g), washed and chopped"
+     }
+    },
+    {
+     "food": "cofid:12-538",
+     "alt": [],
+     "name": "Cheese, spreadable, medium fat, soft, white",
+     "grams": 100,
+     "state": "as sold",
+     "measure": {
+      "text": "100g lower-fat soft cheese"
+     }
+    }
+   ],
+   "steps": [
+    "Bring the onion, carrots and stock to the boil, then simmer, partly covered, for 20 to 25 minutes until tender.",
+    "Blend until smooth, then blend in most of the soft cheese.",
+    "Reheat gently and serve topped with the rest of the cheese."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1.2 litres reduced-salt vegetable stock",
+     "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+     "text": "1 pinch ground black pepper (optional)",
+     "why": "seasoning, optional"
+    },
+    {
+     "text": "small bunch of fresh coriander, chopped (optional)",
+     "why": "herb, optional"
+    }
+   ]
+  },
+  {
    "id": "nhs-easy-overnight-oats",
    "title": "Easy overnight oats",
    "servings": 4,
@@ -936,6 +1016,121 @@
     {
      "text": "1 pinch ground black pepper",
      "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-ewa-oloyin-plantain",
+   "title": "Ewa oloyin with plantain",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-ewa-oloyin-plantain",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/ewa-oloyin-with-plantain/"
+   },
+   "ingredients": [
+    {
+     "food": "cofid:13-062",
+     "alt": [],
+     "name": "Beans, blackeye, whole, dried, raw",
+     "grams": 300,
+     "state": "dry",
+     "measure": {
+      "text": "300g honey beans or black-eyed beans (washed, soaked overnight and drained)",
+      "assume": "black-eyed beans; 300g taken as the dried weight before soaking"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "150g onion, chopped"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 9.0,
+     "state": "as sold",
+     "measure": {
+      "text": "2 teaspoons vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 2,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "150g red bell pepper, chopped"
+     }
+    },
+    {
+     "food": "usda:169130",
+     "alt": [],
+     "name": "Plantains, yellow, raw",
+     "grams": 540,
+     "state": "raw",
+     "measure": {
+      "text": "2 medium-sized ripe plantains, peeled and cut into 4 or 5 pieces each",
+      "usda": 169130,
+      "portion": "plantain",
+      "portionGrams": 270,
+      "count": 2,
+      "assume": "USDA's only whole-plantain weight"
+     }
+    }
+   ],
+   "steps": [
+    "Boil the soaked beans with half the onion in about 700ml of the water, covered, for about 40 minutes until they mash easily, adding more water and time if needed.",
+    "Stir in the rest of the onion, the oil, chilli and salt if used for 5 minutes, then the pepper for a few minutes more.",
+    "Steam the plantain for 12 to 15 minutes until soft and serve with the beans."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 teaspoon ground chilli pepper",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon salt (optional)",
+     "why": "optional in the recipe"
+    },
+    {
+     "text": "1 litre of water",
+     "why": "water"
     }
    ]
   },
@@ -1322,6 +1517,171 @@
     "Spoon the mixture over them and chill until ready to serve."
    ],
    "safety": []
+  },
+  {
+   "id": "nhs-harvest-vegetable-soup",
+   "title": "Harvest vegetable soup",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-harvest-vegetable-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/harvest-vegetable-soup/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium-sized onion, finely chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169246",
+     "alt": [
+      "cofid:13-624"
+     ],
+     "name": "Leeks, (bulb and lower leaf-portion), raw",
+     "grams": 89,
+     "state": "raw",
+     "measure": {
+      "text": "1 leek, trimmed and sliced",
+      "usda": 169246,
+      "portion": "leek",
+      "portionGrams": 89,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 61,
+     "state": "raw",
+     "measure": {
+      "text": "1 carrot, diced",
+      "usda": 170393,
+      "portion": "medium",
+      "portionGrams": 61,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-359",
+     "alt": [],
+     "name": "Swede, flesh only, raw",
+     "grams": 200,
+     "state": "raw",
+     "measure": {
+      "text": "200g swede or turnip, diced",
+      "assume": "swede (the first named)"
+     }
+    },
+    {
+     "food": "usda:170026",
+     "alt": [
+      "cofid:13-489"
+     ],
+     "name": "Potatoes, flesh and skin, raw",
+     "grams": 213,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium-sized potato, diced",
+      "usda": 170026,
+      "portion": "Potato medium (2-1/4\" to 3-1/4\" dia)",
+      "portionGrams": 213,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:ciqual-9510",
+     "alt": [
+      "ciqual:9510",
+      "bls:c446000"
+     ],
+     "name": "Maize/corn starch",
+     "grams": 8.0,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tbsp cornflour",
+      "usda": 169698,
+      "portion": "cup",
+      "portionGrams": 128,
+      "count": 1,
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": "blend:u173441",
+     "alt": [
+      "usda:173441",
+      "afcd:f005614",
+      "kfcdb:m0090040009a"
+     ],
+     "name": "Milk, fluid, 1% fat, without added vitamin A and vitamin D",
+     "grams": 618.8,
+     "state": "as sold",
+     "measure": {
+      "text": "600ml 1%-fat milk",
+      "usda": 173441,
+      "portion": "cup",
+      "portionGrams": 244,
+      "ml": 600
+     }
+    },
+    {
+     "food": "cofid:13-529",
+     "alt": [],
+     "name": "Sweetcorn kernels, canned in water, drained",
+     "grams": 75,
+     "state": "as sold",
+     "measure": {
+      "text": "75g sweetcorn",
+      "assume": "kind not given: tinned, drained"
+     }
+    }
+   ],
+   "steps": [
+    "Simmer the onion, leek, carrot, swede and potato in the stock, partly covered, for 25 minutes until tender.",
+    "Mix the cornflour to a paste with a little of the milk; add the rest of the milk and the sweetcorn to the pan, then stir in the paste.",
+    "Heat gently, stirring, until the soup thickens and just begins to boil; season with pepper."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "400ml reduced-salt vegetable or chicken stock",
+     "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "4 wholemeal rolls (optional)",
+     "why": "optional, served alongside"
+    }
+   ]
   },
   {
    "id": "nhs-jollof-rice",
@@ -2768,6 +3128,107 @@
     {
      "text": "2 handfuls mushrooms (cup or button)",
      "why": "no weight for a handful"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-super-veggie-soup",
+   "title": "Super veggie soup",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-super-veggie-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/super-veggie-soup/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:169246",
+     "alt": [
+      "cofid:13-624"
+     ],
+     "name": "Leeks, (bulb and lower leaf-portion), raw",
+     "grams": 178,
+     "state": "raw",
+     "measure": {
+      "text": "2 leeks, washed and sliced",
+      "usda": 169246,
+      "portion": "leek",
+      "portionGrams": 89,
+      "count": 2
+     }
+    },
+    {
+     "food": "cofid:13-502",
+     "alt": [],
+     "name": "Broccoli, green, raw",
+     "grams": 250,
+     "state": "raw",
+     "measure": {
+      "text": "250g broccoli, broken into florets"
+     }
+    },
+    {
+     "food": "cofid:13-489",
+     "alt": [],
+     "name": "Potatoes, old, raw, flesh only",
+     "grams": 250,
+     "state": "raw",
+     "measure": {
+      "text": "250g potatoes, peeled and chopped"
+     }
+    },
+    {
+     "food": "blend:u168462",
+     "alt": [
+      "usda:168462",
+      "cnf:2213",
+      "ciqual:20059",
+      "frida:50",
+      "fineli:33456",
+      "bls:g211100"
+     ],
+     "name": "Spinach, raw",
+     "grams": 100,
+     "state": "raw",
+     "measure": {
+      "text": "100g spinach, washed"
+     }
+    },
+    {
+     "food": "blend:u173441",
+     "alt": [
+      "usda:173441",
+      "afcd:f005614",
+      "kfcdb:m0090040009a"
+     ],
+     "name": "Milk, fluid, 1% fat, without added vitamin A and vitamin D",
+     "grams": 309.4,
+     "state": "as sold",
+     "measure": {
+      "text": "300ml 1% fat milk",
+      "usda": 173441,
+      "portion": "cup",
+      "portionGrams": 244,
+      "ml": 300
+     }
+    }
+   ],
+   "steps": [
+    "Simmer the leeks, broccoli and potatoes in the stock, covered, for 15 to 20 minutes until the potatoes are tender.",
+    "Add the spinach for 2 to 3 minutes until wilted, then blend until smooth.",
+    "Stir in the milk, reheat gently and season with pepper."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "600ml reduced salt vegetable stock",
+     "why": "stock: no table holds made-up vegetable stock"
     },
     {
      "text": "1 pinch ground black pepper",

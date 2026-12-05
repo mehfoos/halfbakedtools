@@ -1,0 +1,78 @@
+{
+  "id": "nhs-super-veggie-soup",
+  "title": "Super veggie soup",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-super-veggie-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:169246",
+      "alt": [
+        "cofid:13-624"
+      ],
+      "grams": 178,
+      "state": "raw",
+      "measure": {
+        "text": "2 leeks, washed and sliced",
+        "usda": 169246,
+        "portion": "leek",
+        "portionGrams": 89,
+        "count": 2
+      }
+    },
+    {
+      "food": "cofid:13-502",
+      "grams": 250,
+      "state": "raw",
+      "measure": {
+        "text": "250g broccoli, broken into florets"
+      }
+    },
+    {
+      "food": "cofid:13-489",
+      "grams": 250,
+      "state": "raw",
+      "measure": {
+        "text": "250g potatoes, peeled and chopped"
+      }
+    },
+    {
+      "food": "blend:u168462",
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g spinach, washed"
+      }
+    },
+    {
+      "food": "blend:u173441",
+      "grams": 309.4,
+      "state": "as sold",
+      "measure": {
+        "text": "300ml 1% fat milk",
+        "usda": 173441,
+        "portion": "cup",
+        "portionGrams": 244,
+        "ml": 300
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "600ml reduced salt vegetable stock",
+      "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Simmer the leeks, broccoli and potatoes in the stock, covered, for 15 to 20 minutes until the potatoes are tender.",
+    "Add the spinach for 2 to 3 minutes until wilted, then blend until smooth.",
+    "Stir in the milk, reheat gently and season with pepper."
+  ]
+}

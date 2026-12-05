@@ -10,7 +10,7 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 
 - **Status:** beta; the Blended table is alpha. Food data defaults to Blended plus the standard's own table (UK
   CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
-  press, all compared at the bottom; "Only combinations that include a recipe" uses 29 published NHS recipes
+  press, all compared at the bottom; "Only combinations that include a recipe" uses 33 published NHS recipes
   (`RECIPES-DESIGN.md`), each linked, with cited food-safety steps (`pipeline/recipes/safety.json`).
   Last visible change 5 Dec (recipes may use foods outside the food list unless switched off, which made the recipe
   search about 3 s instead of timing out; batch 5: 29 published recipes); preview used for approval:

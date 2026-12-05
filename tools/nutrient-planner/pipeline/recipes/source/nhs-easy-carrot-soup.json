@@ -1,0 +1,66 @@
+{
+  "id": "nhs-easy-carrot-soup",
+  "title": "Easy carrot soup",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-easy-carrot-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "1 large onion, chopped",
+        "usda": 170000,
+        "portion": "large",
+        "portionGrams": 150,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 500,
+      "state": "raw",
+      "measure": {
+        "text": "8 carrots (about 500g), washed and chopped"
+      }
+    },
+    {
+      "food": "cofid:12-538",
+      "grams": 100,
+      "state": "as sold",
+      "measure": {
+        "text": "100g lower-fat soft cheese"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1.2 litres reduced-salt vegetable stock",
+      "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+      "text": "1 pinch ground black pepper (optional)",
+      "why": "seasoning, optional"
+    },
+    {
+      "text": "small bunch of fresh coriander, chopped (optional)",
+      "why": "herb, optional"
+    }
+  ],
+  "steps": [
+    "Bring the onion, carrots and stock to the boil, then simmer, partly covered, for 20 to 25 minutes until tender.",
+    "Blend until smooth, then blend in most of the soft cheese.",
+    "Reheat gently and serve topped with the rest of the cheese."
+  ]
+}
