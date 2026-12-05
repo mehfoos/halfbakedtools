@@ -5,16 +5,17 @@ Everything runs in the visitor's browser. **No file content ever leaves the devi
 promise, and it is enforced (see "The no-upload guarantee" below).
 
 **Status: alpha.** The interface is task-first (one page per job), modelled on how ilovepdf.com works but in this
-site's theme. Compression, in-page editing and Office/HTML conversions are not built.
+site's theme. Compression, in-page editing and PDF to Word/PowerPoint/Excel/HTML are built; Word, PowerPoint, Excel and HTML files to PDF are not.
 **If you are continuing this work, start with [`ROADMAP.md`](ROADMAP.md).**
 
 ## Status and next (4 Dec 2026)
 
-- Last change 25 Nov 2026 (ccdb495, bd47054): Edit PDF fills scans and forms without fields; Fill in PDF forms
-  shows the form as saved. Plan: `ROADMAP.md`.
-- **Known gaps:** not tried on real phones; page thumbnails don't show additions; no centre/right text alignment;
-  on a phone, tapping a field on the form drawing scrolls away from it; only Merge tried in Firefox and WebKit;
-  large real-world PDFs untested.
+- Last change 5 Dec 2026: on a phone, tapping a field on the form drawing opens it in a sheet at the bottom of the
+  screen instead of scrolling down to the list. Centre/right text alignment was already done (25 Nov). Plan: `ROADMAP.md`.
+- **Next:** Office files to PDF (waiting, owner's call).
+- **Known gaps:** not tried on real phones (the field sheet was checked in headless Chrome at Pixel 7 size, which has
+  no on-screen keyboard); page thumbnails don't show additions; only Merge tried in Firefox and WebKit; large
+  real-world PDFs untested.
 
 ## How it works
 
