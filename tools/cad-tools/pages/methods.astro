@@ -25,7 +25,7 @@ const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
   <h3>Reading and drawing</h3>
   <ul class="prose">
     <li>The STEP file is read by OpenCascade's STEP reader (through occt-wasm) in a background worker inside a locked-down frame: the frame has no access to the page and its security policy blocks every connection, even to this site, so the engine gets its own files and yours as messages from the page. Only that frame allows the run-time code the engine's bindings need; the page itself doesn't. The offline copy (one HTML file) can't hold a separate frame, so it allows that run-time code itself, but its policy blocks every connection: it needs nothing outside the file.</li>
-    <li>Each distinct part is turned into triangles once (each triangle within 1% of the length of the edges it follows from the true surface, and within 0.5 radians of its direction) and drawn at every place it is used.</li>
+    <li>Each distinct part is turned into triangles once and drawn at every place it is used with one draw call for all its copies. Triangles stay within 1% of the part's own size from the true surface, but never closer than 0.05% of the whole model's size, so small parts in a big assembly get fewer triangles; and within 0.5 radians of its direction. The tree and envelope are shown first, then parts appear biggest first as they are turned into triangles. While you turn the view of a model with 300 or more placed parts, edges and parts smaller than 1% of the model are hidden, and come back 0.3 s after you let go. Measuring always uses the exact surfaces, not the triangles.</li>
     <li>The section view hides what lies on one side of a plane across X, Y or Z; cut faces are left open.</li>
   </ul>
   <h3>Measuring</h3>
@@ -79,6 +79,7 @@ const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
 
   <h2>Changes</h2>
   <ul class="prose small">
+    <li><strong>5 December 2026:</strong> faster large assemblies: parts appear as they load, repeated parts are drawn once, small parts get fewer triangles, and the view is simplified while turning; a test model with 2000 repeated bolts; the timings panel is gone (timings go to the browser's console).</li>
     <li><strong>5 December 2026:</strong> our own copy of the engine's source kept with this site's code.</li>
     <li><strong>5 December 2026:</strong> offline copy: one HTML file to download and run from your own disk; its security policy blocks every connection.</li>
     <li><strong>5 December 2026:</strong> the CAD engine moved into a locked-down frame, so the page no longer allows run-time code.</li>
