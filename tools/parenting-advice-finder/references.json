@@ -480,6 +480,20 @@
       "ownerCopy": [{"file": "nzfh_schlaf-darum-ist-er-so-wichtig.html", "sha256": "7d90b60eab45ba47fa01d2bf397f9a8153a10eb115270986eb192170ce64e99d"}]
     },
     {
+      "id": "nji-baby-taal",
+      "pre": "Nederlands Jeugdinstituut (NJi),",
+      "title": "Baby | Taal: de eerste woordjes",
+      "style": "quoted",
+      "post": "nji.nl (Netherlands). No date shown. In Dutch.",
+      "url": "https://www.nji.nl/kennis/ontwikkeling/baby-taal-eerste-woordjes",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (independent check finding R38, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "nji_baby-taal.html", "sha256": "d7f3944a85b900a3a3e7fb37060d650cc4148c319f48309132ed41e846ae441b"}]
+    },
+    {
       "id": "nzfh-kommunizieren",
       "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
       "title": "Mit Babys kommunizieren",
@@ -767,6 +781,20 @@
       "archive": [],
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
       "ownerCopy": [{"file": "cps_read-speak-sing-to-your-baby.html", "sha256": "709dc117c565b21b5cf478da61bfa909b86cc00fb05ce2fd6cd946e4008090b0"}]
+    },
+    {
+      "id": "nji-baby-hechting",
+      "pre": "Nederlands Jeugdinstituut (NJi),",
+      "title": "Baby | Hechting: band opbouwen",
+      "style": "quoted",
+      "post": "nji.nl (Netherlands). No date shown. In Dutch.",
+      "url": "https://www.nji.nl/kennis/ontwikkeling/baby-hechting-band-opbouwen",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (independent check finding R38, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "nji_baby-hechting.html", "sha256": "c4baa69cfdd4441edff327140c9c12117574257a8b740f9d4fa8b17a59f0ef9c"}]
     },
     {
       "id": "spf-lien-attachement",
@@ -1081,7 +1109,7 @@
       "pre": "Health Promotion Board,",
       "title": "Parent Hub: 0-2 Years - Screen Time",
       "style": "quoted",
-      "post": "HealthHub (Singapore). Date not yet read from the copy.",
+      "post": "HealthHub (Singapore). No date shown; the page cites the Ministry of Health's <i>Guidance on Screen Use in Children</i>, 2025.",
       "url": "https://www.healthhub.sg/programmes/parent-hub/baby-toddler/screen-use",
       "licence": "Not yet checked",
       "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",

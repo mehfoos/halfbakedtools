@@ -21,11 +21,11 @@ First topic: crying, 0 to 3 months.
 - **In progress (5 Dec 2026): play, bonding and development, 0–3 months**, on branch `parenting-play-0-3m`
   (not live). First pass (50 points) and the independent check (separate thread, findings R1–R38 in the project's
   check doc) done. The module `web/play-0-3m.ts` applies the check's recommendations as proposed: 18 bodies,
-  48 points, 286 ticks, in 6 sections filed under 5 new themes (Closeness and bonding; Talking, singing and reading;
+  48 points in 6 sections filed under 5 new themes (Closeness and bonding; Talking, singing and reading;
   Play and toys; Tummy time and moving; Screens) plus "What's normal"; only advice for an age band starting at
-  birth counts (as for sleep). Waiting on: the owner's decision on R1–R38 and the themes, then the owner's OK on
-  the preview before merging. Still to do in Chrome: confirm the HPB screen-use quote and date (R34), and save the
-  NJi "Hechting" and "Taal en voorlezen" copies so NL's 5 bonding ticks can be added (R38). Milestones and warning
+  birth counts (as for sleep). The Singapore screen-use quote (R34) and the two NJi pages (R38) were checked in
+  Chrome on 5 Dec, adding NL to B1, T2 and N1 and HPB to S3. Waiting on: the owner's decision on R1–R38 and the
+  themes, then the owner's OK on the preview before merging. Milestones and warning
   signs stay signpost only.
 - **Then: feeding behaviour, 0–3 months** (owner, 5 Dec 2026; DECISIONS.md): hunger cues, how often, night feeds,
   winding, feeding and sleep. Nutrition, amounts, formula making and medical issues stay as links.
