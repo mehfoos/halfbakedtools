@@ -33,7 +33,10 @@ First topic: crying, 0 to 3 months.
   sources" tab. Owner's copies: 27 saved and filed on 5 Dec (ledger in the project file
   `parenting/owner-copies-feeding-0-3m.tsv`; several pages had moved: AEP, CPS, RCN, HPB, Health NZ). Still open:
   NJi has no 0–3 months milk-feeding page (owner to choose a Dutch substitute or none); no Japan page found.
-  Next: the first pass.
+  First pass done 5 Dec 2026: 33 draft points from 17 bodies (scope doc tab "Feeding behaviour 0–3m: working
+  table"; exact words in the project file `parenting/feeding-0-3m-first-pass-quotes.md`). Next: an independent
+  check in a separate thread, then the owner's decisions (Dutch substitute, whether WHO's fact sheet counts,
+  overlaps with crying and sleep, a new "Feeding" theme), then a module and preview.
 - **After that:** an age chooser on the tool page, each age page with its own themes, and an age range on each
   point so points that hold at several ages (such as safe sleep) are reused after a check for each age. Next band
   per the scope doc: 3–6 months, once the bodies' own age splits are checked.
