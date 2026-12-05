@@ -175,7 +175,7 @@ export const POINTS: Point[] = [
     note: "The NHS's page for 0 to 6 months says to point to what catches your baby's eye and say what it is; its page on learning to talk lists naming and pointing under 6 to 12 months." },
 
   // Play and toys
-  { id: "Y1", section: "play", text: "You are your baby's favourite thing to play with. Expensive toys aren't needed; everyday objects will do.",
+  { id: "Y1", section: "play", text: "You are your baby's favourite thing to play with. Expensive toys aren't needed; safe everyday objects will do.",
     says: { NHS: [...NPI, ...NBM], HSE: HC, AAP: AC, CPS: CP, RCN: RP, NL: NS, SPF: [...SA, ...SX], UNICEF: US },
     range: { NHS: "any age", HSE: M012, AAP: M47, CPS: Y1, RCN: M312, NL: NONE, SPF: NONE, UNICEF: NONE },
     note: "Household objects need to be safe: unbreakable, with no loose parts or sharp edges, and too big to swallow (American Academy of Pediatrics, Canadian Paediatric Society). See the point on safe toys.",
@@ -230,7 +230,7 @@ export const POINTS: Point[] = [
     range: { NHS: NONE, HSE: "0 to 6 months; from 3 months", AAP: "3 to 6 months", CPS: U1, RCN: M312, SPF: "before walking", HNZ: W6M6, WHO: U1 },
     note: "Ireland's HSE: avoid tummy time just before or after a feed, especially if your baby has reflux.",
     alsoIn: ["safety"], carriedFrom: from03("M1") },
-  { id: "M3", section: "moving", text: "Bodies give different daily amounts of tummy time at this age.",
+  { id: "M3", section: "moving", text: "Aim for a daily amount of tummy time, built up in short spells. The amounts differ between bodies.",
     says: { HSE: HT, RCN: RM, SPF: SAP, WHO: T },
     range: { HSE: M46, RCN: M312, SPF: "before walking", WHO: "under 1 year, not yet mobile" },
     detail: {
@@ -241,7 +241,7 @@ export const POINTS: Point[] = [
     },
     note: "The American Academy of Pediatrics gives no figure for this age.",
     carriedFrom: from03("M3") },
-  { id: "M4", section: "moving", text: "If your baby dislikes the floor, tummy time on your chest or lap counts too.",
+  { id: "M4", section: "moving", text: "If your baby dislikes the floor, tummy time on your chest or lap counts too, but only when you are wide awake.",
     says: { NHS: NBM, RCN: RM },
     range: { NHS: NONE, RCN: M312 },
     note: "NHS: only do this when you are wide awake and unlikely to fall asleep.",
@@ -279,7 +279,7 @@ export const POINTS: Point[] = [
     carriedFrom: from03("M9") },
   { id: "M10", section: "moving", text: "Change your baby's position while they are awake, with time on their tummy and held upright, to help prevent a flat spot on the head.",
     says: { AAP: AT, HNZ: T },
-    range: { AAP: NONE, HNZ: "an earlier chapter, pointed to from 6 weeks to 6 months" },
+    range: { AAP: NONE, HNZ: "6 weeks to 6 months (its chapter for this age points to this advice in an earlier chapter)" },
     note: "Health New Zealand: if you have concerns about your baby's head shape, talk to your nurse or doctor.",
     carriedFrom: from03("M10") },
   { id: "M12", section: "moving", safety: true, text: "Baby walkers are not recommended.",
