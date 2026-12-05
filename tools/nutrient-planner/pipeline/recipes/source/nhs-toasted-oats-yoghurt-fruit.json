@@ -1,0 +1,109 @@
+{
+  "id": "nhs-toasted-oats-yoghurt-fruit",
+  "title": "Toasted oats with yoghurt and fruit",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-toasted-oats-yoghurt-fruit",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:frida-59",
+      "alt": [
+        "cofid:11-788"
+      ],
+      "grams": 200,
+      "state": "dry",
+      "measure": {
+        "text": "200g jumbo rolled or regular oats"
+      }
+    },
+    {
+      "food": "blend:frida-35",
+      "grams": 40,
+      "state": "raw",
+      "measure": {
+        "text": "40g almonds or hazelnuts, roughly chopped",
+        "assume": "almonds (the first named)"
+      }
+    },
+    {
+      "food": "blend:sunflower-seeds",
+      "alt": [
+        "blend:sunflower-seeds-2"
+      ],
+      "grams": 40,
+      "state": "as sold",
+      "measure": {
+        "text": "40g sunflower seeds"
+      }
+    },
+    {
+      "food": "usda:170150",
+      "alt": [
+        "cofid:14-844"
+      ],
+      "grams": 20,
+      "state": "as sold",
+      "measure": {
+        "text": "20g sesame seeds"
+      }
+    },
+    {
+      "food": "blend:u170886",
+      "grams": 320,
+      "state": "as sold",
+      "measure": {
+        "text": "320g low-fat natural yoghurt"
+      }
+    },
+    {
+      "food": "usda:173933",
+      "grams": 125.8,
+      "state": "as sold",
+      "measure": {
+        "text": "120ml unsweetened apple juice",
+        "usda": 173933,
+        "portion": "fl oz",
+        "portionGrams": 31,
+        "ml": 120
+      }
+    },
+    {
+      "food": "blend:cofid-14-263",
+      "grams": 40,
+      "state": "as sold",
+      "measure": {
+        "text": "40g sultanas or raisins",
+        "assume": "sultanas (the first named)"
+      }
+    },
+    {
+      "food": "blend:apple",
+      "grams": 182,
+      "state": "raw",
+      "measure": {
+        "text": "1 apple, cored and grated",
+        "usda": 171688,
+        "portion": "medium (3\" dia)",
+        "portionGrams": 182,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:grapes",
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g seedless grapes, halved"
+      }
+    }
+  ],
+  "steps": [
+    "Toast the oats, nuts and seeds under the grill for 1 to 2 minutes.",
+    "Stir in the yoghurt, apple juice, sultanas and grated apple.",
+    "Serve in 4 bowls topped with the grapes."
+  ]
+}

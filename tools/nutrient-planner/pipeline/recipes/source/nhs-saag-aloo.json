@@ -1,0 +1,120 @@
+{
+  "id": "nhs-saag-aloo",
+  "title": "Pakistani saag aloo",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-saag-aloo",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:13-521",
+      "alt": [
+        "blend:u168462"
+      ],
+      "grams": 1500,
+      "state": "raw",
+      "measure": {
+        "text": "3 large bags (500g each) of baby spinach, washed and finely chopped"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 28.4,
+      "state": "as sold",
+      "measure": {
+        "text": "30ml rapeseed oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 30
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "1 large onion, finely chopped",
+        "usda": 170000,
+        "portion": "large",
+        "portionGrams": 150,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 18,
+      "state": "raw",
+      "measure": {
+        "text": "6 garlic cloves, finely chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 6
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 246,
+      "state": "raw",
+      "measure": {
+        "text": "2 tomatoes, finely chopped",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170028",
+      "alt": [
+        "cofid:13-489"
+      ],
+      "grams": 1476,
+      "state": "raw",
+      "measure": {
+        "text": "4 large potatoes, washed and cut into small cubes",
+        "usda": 170028,
+        "portion": "large (3\" to 4-1/4\" dia.)",
+        "portionGrams": 369,
+        "count": 4
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon salt (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "5 green chillies, finely chopped",
+      "why": "seasoning; USDA's green chilli weight is for a larger pepper than a UK green chilli"
+    },
+    {
+      "text": "0.5 teaspoon turmeric",
+      "why": "spice"
+    },
+    {
+      "text": "1 teaspoon cumin seeds, or 1 heaped teaspoon of cumin powder",
+      "why": "spice"
+    }
+  ],
+  "steps": [
+    "Fry the cumin seeds, onion and garlic in the oil until soft and starting to brown.",
+    "Add the tomatoes and chillies, then the turmeric.",
+    "Add the potato, then the spinach; cover and cook gently for 10 to 15 minutes until the potato is soft, then cook off the liquid."
+  ]
+}

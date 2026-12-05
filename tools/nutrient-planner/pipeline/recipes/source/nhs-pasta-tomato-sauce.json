@@ -1,0 +1,112 @@
+{
+  "id": "nhs-pasta-tomato-sauce",
+  "title": "Perfect pasta and tomato sauce",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pasta-tomato-sauce",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:olive-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon olive oil",
+        "usda": 171413,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, finely chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 garlic clove, crushed or finely chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "400g chopped tomatoes"
+      }
+    },
+    {
+      "food": "cofid:13-531",
+      "grams": 32,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tablespoons tomato purée",
+        "usda": 170459,
+        "portion": "tbsp",
+        "portionGrams": 16,
+        "count": 2,
+        "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+      }
+    },
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 350,
+      "state": "dry",
+      "measure": {
+        "text": "350g dried spaghetti"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "2 teaspoons dried mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "1 tablespoon chopped fresh basil, to garnish",
+      "why": "herb"
+    }
+  ],
+  "steps": [
+    "Soften the onion in the oil, then add the garlic for a minute.",
+    "Add the tomatoes, purée, herbs and pepper and simmer for about 15 minutes until thick.",
+    "Cook the spaghetti as the packet says and serve with the sauce."
+  ]
+}

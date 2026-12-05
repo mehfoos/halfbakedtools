@@ -1,0 +1,79 @@
+{
+  "id": "nhs-three-bears-breakfast",
+  "title": "Three bears breakfast",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-three-bears-breakfast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:frida-59",
+      "alt": [
+        "cofid:11-788"
+      ],
+      "grams": 200,
+      "state": "dry",
+      "measure": {
+        "text": "200g high-fibre porridge oats"
+      }
+    },
+    {
+      "food": "blend:u173441",
+      "grams": 1031.3,
+      "state": "as sold",
+      "measure": {
+        "text": "1 litre 1%-fat milk",
+        "usda": 173441,
+        "portion": "cup",
+        "portionGrams": 244,
+        "ml": 1000
+      }
+    },
+    {
+      "food": "blend:u170886",
+      "grams": 61.2,
+      "state": "as sold",
+      "measure": {
+        "text": "4 tablespoons low-fat natural yoghurt",
+        "usda": 170886,
+        "portion": "cup (8 fl oz)",
+        "portionGrams": 245,
+        "count": 4,
+        "unit": "tbsp"
+      }
+    },
+    {
+      "food": "blend:apple",
+      "grams": 182,
+      "state": "raw",
+      "measure": {
+        "text": "1 apple, cored and thinly sliced",
+        "usda": 171688,
+        "portion": "medium (3\" dia)",
+        "portionGrams": 182,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:raspberries",
+      "grams": 40,
+      "state": "raw",
+      "measure": {
+        "text": "40g frozen raspberries, thawed (fresh are also fine)"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "80ml cold water",
+      "why": "water"
+    }
+  ],
+  "steps": [
+    "Simmer the oats in the milk and water, stirring, until thick (3 to 4 minutes).",
+    "Serve in 4 bowls topped with the yoghurt, apple and raspberries."
+  ]
+}

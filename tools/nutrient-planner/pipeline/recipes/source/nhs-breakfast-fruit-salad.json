@@ -1,0 +1,68 @@
+{
+  "id": "nhs-breakfast-fruit-salad",
+  "title": "Breakfast fruit salad",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-breakfast-fruit-salad",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:kiwi",
+      "grams": 276,
+      "state": "raw",
+      "measure": {
+        "text": "4 kiwis, peeled and sliced",
+        "usda": 168153,
+        "portion": "fruit (2\" dia)",
+        "portionGrams": 69,
+        "count": 4
+      }
+    },
+    {
+      "food": "blend:grapes",
+      "grams": 200,
+      "state": "raw",
+      "measure": {
+        "text": "200g red or green (or both!) seedless grapes, halved"
+      }
+    },
+    {
+      "food": "blend:melon",
+      "grams": 276.0,
+      "state": "raw",
+      "measure": {
+        "text": "half a melon (cantaloupe or galia), deseeded and chopped",
+        "usda": 169092,
+        "portion": "melon, medium (about 5\" dia)",
+        "portionGrams": 552,
+        "count": 0.5,
+        "assume": "cantaloupe; size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u170886",
+      "grams": 122.5,
+      "state": "as sold",
+      "measure": {
+        "text": "8 tablespoons low-fat natural yoghurt",
+        "usda": 170886,
+        "portion": "cup (8 fl oz)",
+        "portionGrams": 245,
+        "count": 8,
+        "unit": "tbsp"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch of ground ginger (optional)",
+      "why": "spice, optional"
+    }
+  ],
+  "steps": [
+    "Mix the kiwi, grapes and melon.",
+    "Serve in 4 bowls topped with the yoghurt (mixed with the ginger if used)."
+  ]
+}

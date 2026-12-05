@@ -31,7 +31,8 @@ REFS = TOOL / "references.json"
 # 1 cup = 8 fl oz, 1 tablespoon = 1/2 fl oz = 3 teaspoons, p. C-26), to turn a recipe's millilitres into a number of
 # USDA portions (whose gram weights come from SR Legacy food_portion.csv).
 FL_OZ_ML = 29.57353
-UNIT_ML = {"fl oz": FL_OZ_ML, "cup": 8 * FL_OZ_ML, "tbsp": FL_OZ_ML / 2, "tablespoon": FL_OZ_ML / 2, "tsp": FL_OZ_ML / 6}
+UNIT_ML = {"fl oz": FL_OZ_ML, "cup": 8 * FL_OZ_ML, "cup (8 fl oz)": 8 * FL_OZ_ML, "tbsp": FL_OZ_ML / 2,
+           "tablespoon": FL_OZ_ML / 2, "tsp": FL_OZ_ML / 6}
 
 STATES = ("raw", "dry", "cooked", "as sold")
 DIET_RANK = {"meat": 0, "vegetarian": 1, "vegan": 2}   # the most restrictive ingredient decides the recipe's diet
@@ -47,10 +48,11 @@ POULTRY_PORK = re.compile(r"\b(chicken|turkey|duck|goose|poultry|pork)\b", re.I)
 MINCE = re.compile(r"\b(mince|minced|burgers?|ground)\b", re.I)
 
 
-def kinds_of(food: dict, state: str) -> set[str]:
-    """The kinds of food, for the food-safety rules, that one ingredient is (from its category, group and name)."""
+def kinds_of(food: dict, state: str, cooked_in_recipe: bool = False) -> set[str]:
+    """The kinds of food, for the food-safety rules, that one ingredient is (from its category, group and name).
+    cooked_in_recipe: weighed raw but cooked by the (published) recipe's method, so not eaten raw."""
     text, group = f"{food['name']} {food.get('group') or ''}", (food.get("group") or "").lower()
-    kinds = {"cooked"} if state == "cooked" else set()
+    kinds = {"cooked"} if state == "cooked" or cooked_in_recipe else set()
     if food.get("cat") == "meat":
         kinds.add("meat")
         if POULTRY_PORK.search(text):
@@ -64,7 +66,7 @@ def kinds_of(food: dict, state: str) -> set[str]:
     if group.startswith("rice") and state == "cooked":
         kinds.add("rice")
     animal = kinds & {"meat", "fish", "egg"}
-    if animal and (state == "raw" or (state == "as sold" and RAW_WORDS.search(text))):
+    if animal and not cooked_in_recipe and (state == "raw" or (state == "as sold" and RAW_WORDS.search(text))):
         kinds.add("raw-animal")
     if food.get("cat") == "pulses" and state == "dry":
         kinds.add("dry-pulses")
@@ -124,10 +126,15 @@ def measure_grams(meas: dict, where: str) -> float | None:
     """Grams from a published household measure and its USDA portion weight, or None if given in grams."""
     if "portionGrams" not in meas:
         return None
-    if meas.get("ml") is not None:
+    ml = meas.get("ml")
+    if meas.get("unit") is not None:   # e.g. 8 tablespoons, weighed with the food's USDA cup weight
+        if meas["unit"] not in UNIT_ML or ml is not None:
+            raise RecipeError(f"{where}: 'unit' must be one of {sorted(UNIT_ML)}, without 'ml'")
+        ml = meas["count"] * UNIT_ML[meas["unit"]]
+    if ml is not None:
         if meas["portion"] not in UNIT_ML:
             raise RecipeError(f"{where}: no millilitres known for the portion '{meas['portion']}'")
-        return meas["ml"] / UNIT_ML[meas["portion"]] * meas["portionGrams"]
+        return ml / UNIT_ML[meas["portion"]] * meas["portionGrams"]
     if not isinstance(meas.get("count"), (int, float)) or meas["count"] <= 0:
         raise RecipeError(f"{where}: a portion needs a positive count")
     return meas["count"] * meas["portionGrams"]
@@ -178,11 +185,15 @@ def build_one(src: dict, foods: dict, rules: dict | None = None, refs: dict | No
             for m in (foods[k].get("src") or {}).get("members", []) if foods[k]["table"] == "blend" else []:
                 if m.lower() in foods and m.lower() not in keys:
                     keys.append(m.lower())
+        if ing.get("cookedInRecipe") and not published:
+            raise RecipeError(f"{where}: 'cookedInRecipe' is only for published recipes, whose method cooks it")
         for k in keys:
             check_state(foods[k], ing["state"], f"{where} ({k})")
             diet = min(diet, DIET_RANK[foods[k]["diet"]])
-            kinds |= kinds_of(foods[k], ing["state"])
+            kinds |= kinds_of(foods[k], ing["state"], bool(ing.get("cookedInRecipe")))
         out = {"food": keys[0], "alt": keys[1:], "name": food["name"], "grams": ing["grams"], "state": ing["state"]}
+        if ing.get("cookedInRecipe"):
+            out["cookedInRecipe"] = True
         if "measure" in ing:
             out["measure"] = ing["measure"]
         ingredients.append(out)

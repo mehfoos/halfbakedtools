@@ -1027,6 +1027,99 @@
    "safety": []
   },
   {
+   "id": "nhs-avocado-cheese-toast",
+   "title": "Mashed avocado cheese on toast",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-avocado-cheese-toast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/mashed-avocado-cheese-on-toast/"
+   },
+   "ingredients": [
+    {
+     "food": "cofid:11-981",
+     "alt": [
+      "usda:172688"
+     ],
+     "name": "Wholemeal bread",
+     "grams": 128,
+     "state": "as sold",
+     "measure": {
+      "text": "4 slices wholemeal bread",
+      "usda": 172688,
+      "portion": "slice",
+      "portionGrams": 32,
+      "count": 4,
+      "assume": "USDA's slice of whole-wheat bread"
+     }
+    },
+    {
+     "food": "blend:avocado",
+     "alt": [
+      "usda:171705",
+      "cnf:1511",
+      "frida:616"
+     ],
+     "name": "Avocado",
+     "grams": 402,
+     "state": "raw",
+     "measure": {
+      "text": "2 medium size ripe avocados",
+      "usda": 171705,
+      "portion": "avocado, NS as to Florida or California",
+      "portionGrams": 201,
+      "count": 2,
+      "assume": "USDA's average avocado taken as medium"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 492,
+     "state": "raw",
+     "measure": {
+      "text": "4 tomatoes, sliced",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:12-348",
+     "alt": [],
+     "name": "Cheese, Cheddar type, half fat",
+     "grams": 40,
+     "state": "as sold",
+     "measure": {
+      "text": "40g reduced-fat hard cheese, grated",
+      "assume": "taken as half-fat Cheddar"
+     }
+    }
+   ],
+   "steps": [
+    "Toast the bread.",
+    "Spread with mashed avocado and top with tomato slices and pepper.",
+    "Sprinkle with the cheese and grill for 2 to 3 minutes until bubbling."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 pinch of ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "nhs-banana-raspberry-porridge",
    "title": "Creamy banana porridge with mish-mash raspberries",
    "servings": 6,
@@ -1266,6 +1359,104 @@
     {
      "text": "3 tablespoons water (in the method)",
      "why": "water"
+    }
+   ]
+  },
+  {
+   "id": "nhs-breakfast-fruit-salad",
+   "title": "Breakfast fruit salad",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-breakfast-fruit-salad",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/breakfast-fruit-salad/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:kiwi",
+     "alt": [
+      "cofid:14-371",
+      "cnf:1585",
+      "frida:1858",
+      "fineli:11050",
+      "bls:f514100"
+     ],
+     "name": "Kiwi fruit, flesh only, raw",
+     "grams": 276,
+     "state": "raw",
+     "measure": {
+      "text": "4 kiwis, peeled and sliced",
+      "usda": 168153,
+      "portion": "fruit (2\" dia)",
+      "portionGrams": 69,
+      "count": 4
+     }
+    },
+    {
+     "food": "blend:grapes",
+     "alt": [
+      "cofid:14-350",
+      "ciqual:13395",
+      "frida:54",
+      "bls:f310100",
+      "japan:07116"
+     ],
+     "name": "Grapes, average",
+     "grams": 200,
+     "state": "raw",
+     "measure": {
+      "text": "200g red or green (or both!) seedless grapes, halved"
+     }
+    },
+    {
+     "food": "blend:melon",
+     "alt": [
+      "usda:169092",
+      "cofid:14-339",
+      "cnf:1721"
+     ],
+     "name": "Melon (cantaloupe)",
+     "grams": 276.0,
+     "state": "raw",
+     "measure": {
+      "text": "half a melon (cantaloupe or galia), deseeded and chopped",
+      "usda": 169092,
+      "portion": "melon, medium (about 5\" dia)",
+      "portionGrams": 552,
+      "count": 0.5,
+      "assume": "cantaloupe; size not given: medium"
+     }
+    },
+    {
+     "food": "blend:u170886",
+     "alt": [
+      "usda:170886",
+      "fineli:11736"
+     ],
+     "name": "Yoghurt, plain, low fat",
+     "grams": 122.5,
+     "state": "as sold",
+     "measure": {
+      "text": "8 tablespoons low-fat natural yoghurt",
+      "usda": 170886,
+      "portion": "cup (8 fl oz)",
+      "portionGrams": 245,
+      "count": 8,
+      "unit": "tbsp"
+     }
+    }
+   ],
+   "steps": [
+    "Mix the kiwi, grapes and melon.",
+    "Serve in 4 bowls topped with the yoghurt (mixed with the ginger if used)."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 pinch of ground ginger (optional)",
+     "why": "spice, optional"
     }
    ]
   },
@@ -1540,6 +1731,70 @@
    ]
   },
   {
+   "id": "nhs-greek-yoghurt-raspberry-chill",
+   "title": "Greek yoghurt and raspberry chill",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-greek-yoghurt-raspberry-chill",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/greek-yoghurt-and-raspberry-chill/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:frida-59",
+     "alt": [
+      "cofid:11-788",
+      "frida:59",
+      "fineli:153",
+      "bls:c133000"
+     ],
+     "name": "Oats, rolled, average values",
+     "grams": 50,
+     "state": "dry",
+     "measure": {
+      "text": "50g porridge oats"
+     }
+    },
+    {
+     "food": "blend:raspberries",
+     "alt": [
+      "usda:167755",
+      "cofid:14-375",
+      "afcd:f007619",
+      "cnf:1747",
+      "frida:1850",
+      "bls:f302100",
+      "kfcdb:h1150000000a"
+     ],
+     "name": "Raspberries",
+     "grams": 250,
+     "state": "raw",
+     "measure": {
+      "text": "250g fresh or defrosted frozen raspberries"
+     }
+    },
+    {
+     "food": "usda:170903",
+     "alt": [],
+     "name": "Yoghurt, Greek, plain, lowfat",
+     "grams": 300,
+     "state": "as sold",
+     "measure": {
+      "text": "300g low-fat Greek-style natural yoghurt",
+      "assume": "taken as low-fat Greek yoghurt"
+     }
+    }
+   ],
+   "steps": [
+    "Toast the oats under the grill until light brown, then let them cool.",
+    "Squash half the raspberries and stir in the yoghurt and oats; put the rest of the raspberries in 4 glasses.",
+    "Spoon the mixture over them and chill until ready to serve."
+   ],
+   "safety": []
+  },
+  {
    "id": "nhs-panjabi-dhal",
    "title": "Panjabi dhal",
    "servings": 4,
@@ -1661,6 +1916,861 @@
     {
      "text": "fresh coriander (to serve)",
      "why": "herb"
+    }
+   ]
+  },
+  {
+   "id": "nhs-pasta-tomato-sauce",
+   "title": "Perfect pasta and tomato sauce",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pasta-tomato-sauce",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/perfect-pasta-and-tomato-sauce/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
+     "name": "Olive oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon olive oil",
+      "usda": 171413,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small onion, finely chopped",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 3,
+     "state": "raw",
+     "measure": {
+      "text": "1 garlic clove, crushed or finely chopped",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 400,
+     "state": "as sold",
+     "measure": {
+      "text": "400g chopped tomatoes"
+     }
+    },
+    {
+     "food": "cofid:13-531",
+     "alt": [],
+     "name": "Tomato puree",
+     "grams": 32,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tablespoons tomato purée",
+      "usda": 170459,
+      "portion": "tbsp",
+      "portionGrams": 16,
+      "count": 2,
+      "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+     }
+    },
+    {
+     "food": "blend:u168927",
+     "alt": [
+      "cofid:11-716",
+      "usda:168927",
+      "cnf:4522",
+      "ciqual:9810",
+      "frida:305"
+     ],
+     "name": "Pasta, dry, unenriched",
+     "grams": 350,
+     "state": "dry",
+     "measure": {
+      "text": "350g dried spaghetti"
+     }
+    }
+   ],
+   "steps": [
+    "Soften the onion in the oil, then add the garlic for a minute.",
+    "Add the tomatoes, purée, herbs and pepper and simmer for about 15 minutes until thick.",
+    "Cook the spaghetti as the packet says and serve with the sauce."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "2 teaspoons dried mixed herbs",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "1 tablespoon chopped fresh basil, to garnish",
+     "why": "herb"
+    }
+   ]
+  },
+  {
+   "id": "nhs-saag-aloo",
+   "title": "Pakistani saag aloo",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-saag-aloo",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/pakistani-saag-aloo/"
+   },
+   "ingredients": [
+    {
+     "food": "cofid:13-521",
+     "alt": [
+      "blend:u168462",
+      "usda:168462",
+      "cnf:2213",
+      "ciqual:20059",
+      "frida:50",
+      "fineli:33456",
+      "bls:g211100"
+     ],
+     "name": "Spinach, baby, raw",
+     "grams": 1500,
+     "state": "raw",
+     "measure": {
+      "text": "3 large bags (500g each) of baby spinach, washed and finely chopped"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 28.4,
+     "state": "as sold",
+     "measure": {
+      "text": "30ml rapeseed oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "ml": 30
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "1 large onion, finely chopped",
+      "usda": 170000,
+      "portion": "large",
+      "portionGrams": 150,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 18,
+     "state": "raw",
+     "measure": {
+      "text": "6 garlic cloves, finely chopped",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 6
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 246,
+     "state": "raw",
+     "measure": {
+      "text": "2 tomatoes, finely chopped",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:170028",
+     "alt": [
+      "cofid:13-489"
+     ],
+     "name": "Potatoes, white, flesh and skin, raw",
+     "grams": 1476,
+     "state": "raw",
+     "measure": {
+      "text": "4 large potatoes, washed and cut into small cubes",
+      "usda": 170028,
+      "portion": "large (3\" to 4-1/4\" dia.)",
+      "portionGrams": 369,
+      "count": 4
+     }
+    }
+   ],
+   "steps": [
+    "Fry the cumin seeds, onion and garlic in the oil until soft and starting to brown.",
+    "Add the tomatoes and chillies, then the turmeric.",
+    "Add the potato, then the spinach; cover and cook gently for 10 to 15 minutes until the potato is soft, then cook off the liquid."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 teaspoon salt (optional)",
+     "why": "optional in the recipe"
+    },
+    {
+     "text": "5 green chillies, finely chopped",
+     "why": "seasoning; USDA's green chilli weight is for a larger pepper than a UK green chilli"
+    },
+    {
+     "text": "0.5 teaspoon turmeric",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon cumin seeds, or 1 heaped teaspoon of cumin powder",
+     "why": "spice"
+    }
+   ]
+  },
+  {
+   "id": "nhs-three-bears-breakfast",
+   "title": "Three bears breakfast",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-three-bears-breakfast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/three-bears-breakfast/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:frida-59",
+     "alt": [
+      "cofid:11-788",
+      "frida:59",
+      "fineli:153",
+      "bls:c133000"
+     ],
+     "name": "Oats, rolled, average values",
+     "grams": 200,
+     "state": "dry",
+     "measure": {
+      "text": "200g high-fibre porridge oats"
+     }
+    },
+    {
+     "food": "blend:u173441",
+     "alt": [
+      "usda:173441",
+      "afcd:f005614",
+      "kfcdb:m0090040009a"
+     ],
+     "name": "Milk, fluid, 1% fat, without added vitamin A and vitamin D",
+     "grams": 1031.3,
+     "state": "as sold",
+     "measure": {
+      "text": "1 litre 1%-fat milk",
+      "usda": 173441,
+      "portion": "cup",
+      "portionGrams": 244,
+      "ml": 1000
+     }
+    },
+    {
+     "food": "blend:u170886",
+     "alt": [
+      "usda:170886",
+      "fineli:11736"
+     ],
+     "name": "Yoghurt, plain, low fat",
+     "grams": 61.2,
+     "state": "as sold",
+     "measure": {
+      "text": "4 tablespoons low-fat natural yoghurt",
+      "usda": 170886,
+      "portion": "cup (8 fl oz)",
+      "portionGrams": 245,
+      "count": 4,
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": "blend:apple",
+     "alt": [
+      "usda:171688",
+      "cnf:1696",
+      "ciqual:13039",
+      "frida:2",
+      "bls:f110100",
+      "japan:07176"
+     ],
+     "name": "Apples (with skin)",
+     "grams": 182,
+     "state": "raw",
+     "measure": {
+      "text": "1 apple, cored and thinly sliced",
+      "usda": 171688,
+      "portion": "medium (3\" dia)",
+      "portionGrams": 182,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:raspberries",
+     "alt": [
+      "usda:167755",
+      "cofid:14-375",
+      "afcd:f007619",
+      "cnf:1747",
+      "frida:1850",
+      "bls:f302100",
+      "kfcdb:h1150000000a"
+     ],
+     "name": "Raspberries",
+     "grams": 40,
+     "state": "raw",
+     "measure": {
+      "text": "40g frozen raspberries, thawed (fresh are also fine)"
+     }
+    }
+   ],
+   "steps": [
+    "Simmer the oats in the milk and water, stirring, until thick (3 to 4 minutes).",
+    "Serve in 4 bowls topped with the yoghurt, apple and raspberries."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "80ml cold water",
+     "why": "water"
+    }
+   ]
+  },
+  {
+   "id": "nhs-toasted-oats-yoghurt-fruit",
+   "title": "Toasted oats with yoghurt and fruit",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-toasted-oats-yoghurt-fruit",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/toasted-oats-with-yoghurt-and-fruit/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:frida-59",
+     "alt": [
+      "cofid:11-788",
+      "frida:59",
+      "fineli:153",
+      "bls:c133000"
+     ],
+     "name": "Oats, rolled, average values",
+     "grams": 200,
+     "state": "dry",
+     "measure": {
+      "text": "200g jumbo rolled or regular oats"
+     }
+    },
+    {
+     "food": "blend:frida-35",
+     "alt": [
+      "frida:35",
+      "fineli:379",
+      "kfcdb:e0200000001a",
+      "japan:05001"
+     ],
+     "name": "Almond, raw",
+     "grams": 40,
+     "state": "raw",
+     "measure": {
+      "text": "40g almonds or hazelnuts, roughly chopped",
+      "assume": "almonds (the first named)"
+     }
+    },
+    {
+     "food": "blend:sunflower-seeds",
+     "alt": [
+      "blend:sunflower-seeds-2",
+      "usda:170562",
+      "cnf:2526",
+      "fineli:11212",
+      "kfcdb:e0340000001a",
+      "cofid:14-845",
+      "afcd:f008215"
+     ],
+     "name": "Seeds, sunflower seed kernels, dried",
+     "grams": 40,
+     "state": "as sold",
+     "measure": {
+      "text": "40g sunflower seeds"
+     }
+    },
+    {
+     "food": "usda:170150",
+     "alt": [
+      "cofid:14-844"
+     ],
+     "name": "Sesame seeds",
+     "grams": 20,
+     "state": "as sold",
+     "measure": {
+      "text": "20g sesame seeds"
+     }
+    },
+    {
+     "food": "blend:u170886",
+     "alt": [
+      "usda:170886",
+      "fineli:11736"
+     ],
+     "name": "Yoghurt, plain, low fat",
+     "grams": 320,
+     "state": "as sold",
+     "measure": {
+      "text": "320g low-fat natural yoghurt"
+     }
+    },
+    {
+     "food": "usda:173933",
+     "alt": [],
+     "name": "Apple juice, canned or bottled, unsweetened, without added ascorbic acid",
+     "grams": 125.8,
+     "state": "as sold",
+     "measure": {
+      "text": "120ml unsweetened apple juice",
+      "usda": 173933,
+      "portion": "fl oz",
+      "portionGrams": 31,
+      "ml": 120
+     }
+    },
+    {
+     "food": "blend:cofid-14-263",
+     "alt": [
+      "cofid:14-263",
+      "afcd:f008983"
+     ],
+     "name": "Sultanas",
+     "grams": 40,
+     "state": "as sold",
+     "measure": {
+      "text": "40g sultanas or raisins",
+      "assume": "sultanas (the first named)"
+     }
+    },
+    {
+     "food": "blend:apple",
+     "alt": [
+      "usda:171688",
+      "cnf:1696",
+      "ciqual:13039",
+      "frida:2",
+      "bls:f110100",
+      "japan:07176"
+     ],
+     "name": "Apples (with skin)",
+     "grams": 182,
+     "state": "raw",
+     "measure": {
+      "text": "1 apple, cored and grated",
+      "usda": 171688,
+      "portion": "medium (3\" dia)",
+      "portionGrams": 182,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:grapes",
+     "alt": [
+      "cofid:14-350",
+      "ciqual:13395",
+      "frida:54",
+      "bls:f310100",
+      "japan:07116"
+     ],
+     "name": "Grapes, average",
+     "grams": 100,
+     "state": "raw",
+     "measure": {
+      "text": "100g seedless grapes, halved"
+     }
+    }
+   ],
+   "steps": [
+    "Toast the oats, nuts and seeds under the grill for 1 to 2 minutes.",
+    "Stir in the yoghurt, apple juice, sultanas and grated apple.",
+    "Serve in 4 bowls topped with the grapes."
+   ],
+   "safety": []
+  },
+  {
+   "id": "nhs-tuna-potato-salad",
+   "title": "Tuna and potato salad",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-tuna-potato-salad",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/tuna-and-potato-salad/"
+   },
+   "ingredients": [
+    {
+     "food": "cofid:13-618",
+     "alt": [],
+     "name": "Potatoes, new and salad, flesh only, raw",
+     "grams": 800,
+     "state": "raw",
+     "measure": {
+      "text": "800g new potatoes, scrubbed",
+      "assume": "the tables' new potatoes are flesh only; these are cooked in their skins"
+     }
+    },
+    {
+     "food": "blend:u167747",
+     "alt": [
+      "usda:167747",
+      "frida:268",
+      "bls:f601600",
+      "japan:07156"
+     ],
+     "name": "Lemon juice, raw",
+     "grams": 30.5,
+     "state": "raw",
+     "measure": {
+      "text": "2 tablespoons lemon juice",
+      "usda": 167747,
+      "portion": "fl oz",
+      "portionGrams": 30.5,
+      "count": 2,
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 3,
+     "state": "raw",
+     "measure": {
+      "text": "1 garlic clove, crushed",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small red onion, chopped",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1,
+      "assume": "the tables' onion, not a red onion"
+     }
+    },
+    {
+     "food": "usda:173709",
+     "alt": [],
+     "name": "Tinned tuna in water",
+     "grams": 200,
+     "state": "as sold",
+     "measure": {
+      "text": "200g canned tuna in springwater, drained"
+     }
+    },
+    {
+     "food": "blend:cucumber",
+     "alt": [
+      "usda:168409",
+      "afcd:f003320",
+      "cnf:2363",
+      "ciqual:20019",
+      "frida:388",
+      "fineli:346",
+      "bls:g520100"
+     ],
+     "name": "Cucumber",
+     "grams": 75.2,
+     "state": "raw",
+     "measure": {
+      "text": "quarter of a cucumber, chopped",
+      "usda": 168409,
+      "portion": "cucumber (8-1/4\")",
+      "portionGrams": 301,
+      "count": 0.25
+     }
+    }
+   ],
+   "steps": [
+    "Boil the potatoes for about 20 minutes until tender.",
+    "Mix the lemon juice, garlic, parsley and onion in a bowl and add the hot potatoes.",
+    "When cool, stir in the tuna, tomatoes and cucumber."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 handfuls cherry tomatoes, halved",
+     "why": "no weight for a handful"
+    },
+    {
+     "text": "2 tablespoons chopped fresh parsley",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "basil leaves to garnish (optional)",
+     "why": "herb"
+    }
+   ]
+  },
+  {
+   "id": "nhs-vegetable-frittata",
+   "title": "Vegetable frittata",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-vegetable-frittata",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/courgette-and-tomato-vegetable-frittata/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 9.0,
+     "state": "as sold",
+     "measure": {
+      "text": "2 teaspoons vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 2,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 264,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "6 eggs",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 6,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:milk",
+     "alt": [
+      "usda:172205",
+      "cofid:12-313"
+     ],
+     "name": "Semi-skimmed milk",
+     "grams": 30.8,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tablespoons milk",
+      "usda": 172205,
+      "portion": "cup",
+      "portionGrams": 246,
+      "count": 2,
+      "unit": "tbsp",
+      "assume": "kind not given: semi-skimmed"
+     }
+    },
+    {
+     "food": "cofid:11-981",
+     "alt": [
+      "usda:172688"
+     ],
+     "name": "Wholemeal bread",
+     "grams": 128,
+     "state": "as sold",
+     "measure": {
+      "text": "4 slices bread (wholemeal if possible)",
+      "usda": 172688,
+      "portion": "slice",
+      "portionGrams": 32,
+      "count": 4,
+      "assume": "wholemeal; USDA's slice of whole-wheat bread"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 246,
+     "state": "raw",
+     "measure": {
+      "text": "2 tomatoes, chopped",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-627",
+     "alt": [
+      "usda:169291"
+     ],
+     "name": "Courgette, raw",
+     "grams": 196,
+     "state": "raw",
+     "measure": {
+      "text": "1 courgette, coarsely grated",
+      "usda": 169291,
+      "portion": "medium",
+      "portionGrams": 196,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    }
+   ],
+   "steps": [
+    "Soften the courgette and tomatoes in the oil in a non-stick pan.",
+    "Pour in the beaten eggs and milk, cook gently to set the base, then finish under the grill.",
+    "Serve in wedges with toast."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 pinch ground black pepper (optional)",
+     "why": "seasoning"
     }
    ]
   },

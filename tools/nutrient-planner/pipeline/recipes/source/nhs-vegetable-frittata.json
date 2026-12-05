@@ -1,0 +1,109 @@
+{
+  "id": "nhs-vegetable-frittata",
+  "title": "Vegetable frittata",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-vegetable-frittata",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 264,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "6 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 6,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:milk",
+      "grams": 30.8,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tablespoons milk",
+        "usda": 172205,
+        "portion": "cup",
+        "portionGrams": 246,
+        "count": 2,
+        "unit": "tbsp",
+        "assume": "kind not given: semi-skimmed"
+      }
+    },
+    {
+      "food": "cofid:11-981",
+      "alt": [
+        "usda:172688"
+      ],
+      "grams": 128,
+      "state": "as sold",
+      "measure": {
+        "text": "4 slices bread (wholemeal if possible)",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 4,
+        "assume": "wholemeal; USDA's slice of whole-wheat bread"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 246,
+      "state": "raw",
+      "measure": {
+        "text": "2 tomatoes, chopped",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 196,
+      "state": "raw",
+      "measure": {
+        "text": "1 courgette, coarsely grated",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch ground black pepper (optional)",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Soften the courgette and tomatoes in the oil in a non-stick pan.",
+    "Pour in the beaten eggs and milk, cook gently to set the base, then finish under the grill.",
+    "Serve in wedges with toast."
+  ]
+}

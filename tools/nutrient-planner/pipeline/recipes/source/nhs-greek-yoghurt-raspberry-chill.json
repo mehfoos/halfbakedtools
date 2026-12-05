@@ -1,0 +1,45 @@
+{
+  "id": "nhs-greek-yoghurt-raspberry-chill",
+  "title": "Greek yoghurt and raspberry chill",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-greek-yoghurt-raspberry-chill",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:frida-59",
+      "alt": [
+        "cofid:11-788"
+      ],
+      "grams": 50,
+      "state": "dry",
+      "measure": {
+        "text": "50g porridge oats"
+      }
+    },
+    {
+      "food": "blend:raspberries",
+      "grams": 250,
+      "state": "raw",
+      "measure": {
+        "text": "250g fresh or defrosted frozen raspberries"
+      }
+    },
+    {
+      "food": "usda:170903",
+      "grams": 300,
+      "state": "as sold",
+      "measure": {
+        "text": "300g low-fat Greek-style natural yoghurt",
+        "assume": "taken as low-fat Greek yoghurt"
+      }
+    }
+  ],
+  "steps": [
+    "Toast the oats under the grill until light brown, then let them cool.",
+    "Squash half the raspberries and stir in the yoghurt and oats; put the rest of the raspberries in 4 glasses.",
+    "Spoon the mixture over them and chill until ready to serve."
+  ]
+}

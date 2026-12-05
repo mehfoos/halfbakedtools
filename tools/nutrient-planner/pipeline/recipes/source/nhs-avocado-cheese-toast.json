@@ -1,0 +1,74 @@
+{
+  "id": "nhs-avocado-cheese-toast",
+  "title": "Mashed avocado cheese on toast",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-avocado-cheese-toast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:11-981",
+      "alt": [
+        "usda:172688"
+      ],
+      "grams": 128,
+      "state": "as sold",
+      "measure": {
+        "text": "4 slices wholemeal bread",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 4,
+        "assume": "USDA's slice of whole-wheat bread"
+      }
+    },
+    {
+      "food": "blend:avocado",
+      "grams": 402,
+      "state": "raw",
+      "measure": {
+        "text": "2 medium size ripe avocados",
+        "usda": 171705,
+        "portion": "avocado, NS as to Florida or California",
+        "portionGrams": 201,
+        "count": 2,
+        "assume": "USDA's average avocado taken as medium"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 492,
+      "state": "raw",
+      "measure": {
+        "text": "4 tomatoes, sliced",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 40,
+      "state": "as sold",
+      "measure": {
+        "text": "40g reduced-fat hard cheese, grated",
+        "assume": "taken as half-fat Cheddar"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch of ground black pepper",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Toast the bread.",
+    "Spread with mashed avocado and top with tomato slices and pepper.",
+    "Sprinkle with the cheese and grill for 2 to 3 minutes until bubbling."
+  ]
+}
