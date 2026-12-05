@@ -24,7 +24,7 @@ const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
   <h2>How it works</h2>
   <h3>Reading and drawing</h3>
   <ul class="prose">
-    <li>The STEP file is read by OpenCascade's STEP reader (through occt-wasm) in a background worker started from memory, so the page's security policy binds it.</li>
+    <li>The STEP file is read by OpenCascade's STEP reader (through occt-wasm) in a background worker inside a locked-down frame: the frame has no access to the page and its security policy blocks every connection, even to this site, so the engine gets its own files and yours as messages from the page. Only that frame allows the run-time code the engine's bindings need; the page itself doesn't.</li>
     <li>Each distinct part is turned into triangles once (each triangle within 1% of the length of the edges it follows from the true surface, and within 0.5 radians of its direction) and drawn at every place it is used.</li>
     <li>The section view hides what lies on one side of a plane across X, Y or Z; cut faces are left open.</li>
   </ul>
@@ -79,6 +79,7 @@ const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
 
   <h2>Changes</h2>
   <ul class="prose small">
+    <li><strong>5 December 2026:</strong> the CAD engine moved into a locked-down frame, so the page no longer allows run-time code.</li>
     <li><strong>5 December 2026:</strong> measured faces are highlighted, with the axis and end circles of holes and arcs.</li>
     <li><strong>5 December 2026:</strong> layout like desktop CAD programs (model tree left, view centre, commands on top, panels right); grid, on by default; axis indicator in the corner; views turn smoothly.</li>
     <li><strong>5 December 2026:</strong> part tree with show, hide, select and colours; mesh files; section view; part and two-face measurements; reduce and save (STEP, STL, GLB, zip, size target); shrink-wrap.</li>
