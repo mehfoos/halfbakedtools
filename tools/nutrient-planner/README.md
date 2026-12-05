@@ -10,15 +10,16 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 
 - **Status:** beta; the Blended table is alpha. Food data defaults to Blended plus the standard's own table (UK
   CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
-  press, all compared at the bottom; "Only combinations that include a recipe" uses 25 published NHS recipes
+  press, all compared at the bottom; "Only combinations that include a recipe" uses 29 published NHS recipes
   (`RECIPES-DESIGN.md`), each linked, with cited food-safety steps (`pipeline/recipes/safety.json`).
-  Last visible change 5 Dec (AI-drafted recipes removed; batch 4: 25 published recipes); preview used for approval:
-  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 6; build with `SITE_BASE="/__BASE__/"`, relative paths).
-- **Known issue:** with only 25 recipes, "Only combinations that include a recipe" on default settings finds a day
-  within 10 s but times out proving it (the old 35, with AI stews, finished in about 1 s). Filling lentil, bean and
-  grain main meals should fix it.
+  Last visible change 5 Dec (recipes may use foods outside the food list unless switched off, which made the recipe
+  search about 3 s instead of timing out; batch 5: 29 published recipes); preview used for approval:
+  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 7; build with `SITE_BASE="/__BASE__/"`, relative paths).
+  Vegan and EU defaults still time out or find nothing with recipes.
+- **In progress (5 Dec):** cooking losses for recipe vitamins: USDA Nutrient Retention Factors (Release 6, CC0)
+  applied per cooked ingredient to its raw values (owner's go-ahead 5 Dec).
 - **Next:** more published recipes in batches (NHS Healthier Families has 184; USDA MyPlate Kitchen allows reuse with
-  attribution), first lentil, bean and grain main meals, then tofu, beef, oily fish and mushroom dishes. Fish given only as fillets needs a
+  attribution), vegan dishes first (no vegan day is found yet), then tofu, beef, oily fish and mushroom dishes. Fish given only as fillets needs a
   decision (USDA fillet weights are whole fillets; no raw cod or salmon in the Planner tables).
 - **Open:** cite the NHS portion sizes (80 g / 30 g) behind the amount caps; decide on bran (70–140 g), rose hip
   (up to 240 g) and roasted buckwheat groats in suggestions; Fineli fibre (FIBC vs FIBT), vitamin D forms and

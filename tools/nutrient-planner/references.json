@@ -1296,6 +1296,90 @@
       ]
     },
     {
+      "id": "nhs-hf-vegetable-lentil-soup",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Hearty vegetable and lentil soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/vegetable-and-lentil-soup/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_vegetable-and-lentil-soup.html",
+          "sha256": "80fbdd55c44663c6f68db06826b924e18269a96ef02f00ec5a6c20169c4a6b81"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-super-savoury-rice",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Super savoury rice",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/super-mixed-veg-rice/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_super-mixed-veg-rice.html",
+          "sha256": "026ebb425a721fdb3d92e5708d9a5babf70a33b8b997a0cf5f01a3bee87057b3"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-roasted-veg-couscous",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Roasted veg and couscous",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/roasted-veg-and-couscous/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_roasted-veg-and-couscous.html",
+          "sha256": "3d38652ccba162155ae8b5a78ab42d3146f2496610648c1924dec49f2ad41a99"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-jollof-rice",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Jollof rice",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/jollof-rice/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_jollof-rice.html",
+          "sha256": "5da591b7d2dcdb94b4e2008a9e3e4963fba6e955d84fbe43d550253ecceff7db"
+        }
+      ]
+    },
+    {
       "id": "nist-hb44-c",
       "pre": "National Institute of Standards and Technology,",
       "title": "Appendix C. General Tables of Units of Measurement",

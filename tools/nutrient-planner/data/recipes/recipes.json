@@ -1324,6 +1324,140 @@
    "safety": []
   },
   {
+   "id": "nhs-jollof-rice",
+   "title": "Jollof rice",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-jollof-rice",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/jollof-rice/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 400,
+     "state": "as sold",
+     "measure": {
+      "text": "400g plum tomatoes (fresh or tinned)",
+      "assume": "taken as tinned"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium onion, roughly chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 red pepper, deseeded and chopped",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-531",
+     "alt": [],
+     "name": "Tomato puree",
+     "grams": 100,
+     "state": "as sold",
+     "measure": {
+      "text": "100g tomato purée"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 6,
+     "state": "raw",
+     "measure": {
+      "text": "2 garlic cloves, crushed",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 2
+     }
+    },
+    {
+     "food": "cofid:11-863",
+     "alt": [],
+     "name": "Rice, white, long grain, easy cook, raw",
+     "grams": 500,
+     "state": "dry",
+     "measure": {
+      "text": "500g easy-cook long grain white rice"
+     }
+    }
+   ],
+   "steps": [
+    "Blend or finely chop the tomatoes, onion and pepper and cook, covered, for 6 to 8 minutes.",
+    "Add the purée, bay leaf, garlic, curry powder and thyme for a couple of minutes, then the stock; bring to the boil.",
+    "Stir in the rice and simmer, covered, on a low heat for 15 to 20 minutes until tender."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 bay leaf",
+     "why": "herb"
+    },
+    {
+     "text": "0.5 teaspoon curry powder",
+     "why": "spice"
+    },
+    {
+     "text": "0.5 teaspoon dried thyme",
+     "why": "herb"
+    },
+    {
+     "text": "700ml reduced-salt vegetable or chicken stock",
+     "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "nhs-macaroni-cheese-tomatoes",
    "title": "Healthy mac and cheese",
    "servings": 4,
@@ -2052,6 +2186,184 @@
    "safety": []
   },
   {
+   "id": "nhs-roasted-veg-couscous",
+   "title": "Roasted veg and couscous",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-roasted-veg-couscous",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/roasted-veg-and-couscous/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 red pepper, deseeded and chopped",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:u169383",
+     "alt": [
+      "cofid:13-526",
+      "usda:169383",
+      "cnf:2344",
+      "ciqual:20168",
+      "frida:1721",
+      "fineli:388",
+      "bls:g542100"
+     ],
+     "name": "Peppers, yellow, raw",
+     "grams": 186,
+     "state": "raw",
+     "measure": {
+      "text": "1 yellow pepper, deseeded and chopped",
+      "usda": 169383,
+      "portion": "pepper, large (3-3/4\" long, 3\" dia)",
+      "portionGrams": 186,
+      "count": 1,
+      "assume": "size not given: USDA's only whole yellow pepper weight (large)"
+     }
+    },
+    {
+     "food": "cofid:13-627",
+     "alt": [
+      "usda:169291"
+     ],
+     "name": "Courgette, raw",
+     "grams": 392,
+     "state": "raw",
+     "measure": {
+      "text": "2 courgettes, sliced",
+      "usda": 169291,
+      "portion": "medium",
+      "portionGrams": 196,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 12,
+     "state": "raw",
+     "measure": {
+      "text": "4 garlic gloves, removed from their skins but left whole",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 4
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "1 large red onion, sliced",
+      "usda": 170000,
+      "portion": "large",
+      "portionGrams": 150,
+      "count": 1,
+      "assume": "red onion taken as onion"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "blend:ciqual-9681",
+     "alt": [
+      "cofid:11-901",
+      "ciqual:9681",
+      "fineli:29208"
+     ],
+     "name": "Couscous (pre-cooked durum wheat semolina), raw",
+     "grams": 300,
+     "state": "dry",
+     "measure": {
+      "text": "300g couscous"
+     }
+    },
+    {
+     "food": "blend:cofid-13-519",
+     "alt": [
+      "cofid:13-519",
+      "kfcdb:f1860010000a"
+     ],
+     "name": "Tomatoes, cherry, raw",
+     "grams": 250,
+     "state": "raw",
+     "measure": {
+      "text": "250g cherry tomatoes"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oven to 200C and roast the peppers, courgettes, garlic and onion in the oil for 25 to 30 minutes, turning halfway.",
+    "Meanwhile soak the couscous in the hot stock for 10 to 15 minutes, then fluff with a fork.",
+    "Add the tomatoes and couscous to the vegetables, season and return to the oven for 5 minutes."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "450ml reduced-salt vegetable stock",
+     "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "nhs-saag-aloo",
    "title": "Pakistani saag aloo",
    "servings": 4,
@@ -2195,6 +2507,142 @@
     },
     {
      "text": "1 teaspoon cumin seeds, or 1 heaped teaspoon of cumin powder",
+     "why": "spice"
+    }
+   ]
+  },
+  {
+   "id": "nhs-super-savoury-rice",
+   "title": "Super savoury rice",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-super-savoury-rice",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/super-mixed-veg-rice/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium onion, finely chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 100,
+     "state": "raw",
+     "measure": {
+      "text": "100g closed-cup mushrooms, sliced"
+     }
+    },
+    {
+     "food": "cofid:11-863",
+     "alt": [],
+     "name": "Rice, white, long grain, easy cook, raw",
+     "grams": 150,
+     "state": "dry",
+     "measure": {
+      "text": "150g easy-cook long grain white rice"
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 75,
+     "state": "as sold",
+     "measure": {
+      "text": "75g frozen peas"
+     }
+    },
+    {
+     "food": "cofid:13-634",
+     "alt": [],
+     "name": "Sweetcorn, baby, boiled in unsalted water",
+     "grams": 100,
+     "state": "as sold",
+     "measure": {
+      "text": "100g baby sweetcorn, sliced",
+      "assume": "the tables have no raw baby sweetcorn; boiled baby sweetcorn used"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 123,
+     "state": "raw",
+     "measure": {
+      "text": "1 tomato, chopped",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    }
+   ],
+   "steps": [
+    "Soften the onion in the oil for 2 to 3 minutes, then add the mushrooms for 2 minutes.",
+    "Stir in the rice, then the stock, peas, sweetcorn and curry powder; bring to the boil.",
+    "Simmer for 15 to 20 minutes until the rice is tender, adding water if needed, and top with the tomato."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "300ml reduced-salt vegetable or chicken stock",
+     "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+     "text": "1 teaspoon curry powder",
      "why": "spice"
     }
    ]
@@ -3002,6 +3450,143 @@
     {
      "text": "1 pinch ground black pepper (optional)",
      "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-vegetable-lentil-soup",
+   "title": "Hearty vegetable and lentil soup",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-vegetable-lentil-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/vegetable-and-lentil-soup/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "1 large onion, chopped",
+      "usda": 170000,
+      "portion": "large",
+      "portionGrams": 150,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 244,
+     "state": "raw",
+     "measure": {
+      "text": "4 carrots, chopped",
+      "usda": 170393,
+      "portion": "medium",
+      "portionGrams": 61,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 red pepper, deseeded and chopped",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:frida-1799",
+     "alt": [
+      "frida:1799",
+      "kfcdb:d020001c021a"
+     ],
+     "name": "Lentils, red, dried, raw",
+     "grams": 50,
+     "state": "dry",
+     "measure": {
+      "text": "50g dried red lentils"
+     }
+    },
+    {
+     "food": "blend:u170886",
+     "alt": [
+      "usda:170886",
+      "fineli:11736"
+     ],
+     "name": "Yoghurt, plain, low fat",
+     "grams": 61.2,
+     "state": "as sold",
+     "measure": {
+      "text": "4 tablespoons low-fat natural yoghurt",
+      "usda": 170886,
+      "portion": "cup (8 fl oz)",
+      "portionGrams": 245,
+      "count": 4,
+      "unit": "tbsp"
+     }
+    }
+   ],
+   "steps": [
+    "Put the vegetables, lentils and ginger in a large pan, add the stock and bring to the boil.",
+    "Simmer, partly covered, for about 25 minutes until the lentils and vegetables are soft.",
+    "Blend until smooth, season with pepper and serve each bowl with a tablespoon of yoghurt."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "900ml reduced-salt vegetable stock",
+     "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+     "text": "quarter teaspoon ground ginger (optional)",
+     "why": "spice, optional"
+    },
+    {
+     "text": "pinch of ground black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "2 teaspoons fresh chives (optional)",
+     "why": "herb"
+    },
+    {
+     "text": "4 wholemeal bread rolls (optional)",
+     "why": "optional in the recipe"
     }
    ]
   },

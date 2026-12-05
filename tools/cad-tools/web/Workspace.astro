@@ -1,0 +1,97 @@
+---
+// The 3D CAD workspace markup, shared by the viewer page (pages/index.astro) and the single-file copy
+// (pages/offline.astro). Its styles are in cad.css; its code in main.ts.
+import { SAMPLE_FACTS } from "./samples.js";
+interface Props { methodsHref: string; offlineHref?: string }
+const { methodsHref, offlineHref } = Astro.props;
+const SAMPLES = [["plate", "Plate"], ["assembly", "Assembly"], ["inch", "Plate saved in inches"], ["housing", "Closed box with a hidden part"], ["stress500", "500 parts"]] as const;
+---
+<div class="cad sans" id="cad">
+  <div class="toolbar small" role="toolbar" aria-label="3D CAD commands">
+    <div class="grp">
+      <label class="button" id="openLabel">Open<input id="open" class="sr-only" type="file" accept=".step,.stp,.STEP,.STP,.stl,.obj,.ply,.glb,.3mf" /></label>
+      <details class="menu"><summary>Test models</summary>
+        <div class="pop">{SAMPLES.map(([id, label]) => <button class="sample" data-sample={id} data-facts={SAMPLE_FACTS[id]} disabled>{label}</button>)}</div>
+      </details>
+    </div>
+    <div class="grp" aria-label="Views">
+      <button id="iso" title="Home: iso view, whole model">Home</button><button id="fit" title="Fit the whole model in the view">Fit</button>
+      <button id="front">Front</button><button id="back">Back</button><button id="vleft">Left</button><button id="vright">Right</button><button id="top">Top</button><button id="bottom">Bottom</button>
+    </div>
+    <div class="grp" aria-label="Display">
+      <button id="edges" aria-pressed="true" title="Show or hide edge lines">Edges</button><button id="grid" aria-pressed="true" title="Show or hide the grid">Grid</button>
+    </div>
+    <div class="grp seg" role="radiogroup" aria-label="Clicks measure">
+      <span class="muted">Measure:</span>
+      <label data-cad-only><input type="radio" name="mode" value="face" checked /> Face</label>
+      <label data-cad-only><input type="radio" name="mode" value="faces" /> Two faces</label>
+      <label><input type="radio" name="mode" value="points" /> Two points</label>
+    </div>
+  </div>
+  <div class="ws">
+    <aside class="left">
+      <h2>Model</h2>
+      <p id="selection" class="small"></p>
+      <div class="bar small"><button id="isolate" type="button" title="Show only the selected parts">Isolate</button><button id="hideSel" type="button">Hide</button><button id="showAll" type="button">Show all</button></div>
+      <ul id="tree" class="small"><li class="muted">Open a file.</li></ul>
+    </aside>
+    <div class="stage">
+      <canvas id="view" aria-label="3D view of the model"></canvas>
+      <svg id="triad" viewBox="-44 -44 88 88" role="group" aria-label="Axes: click one to look along it, drag to turn the view" tabindex="0"></svg>
+    </div>
+    <aside class="right">
+      <div class="tabs" role="tablist">
+        <button role="tab" data-tab="t-measure" aria-selected="true">Measure</button>
+        <button role="tab" data-tab="t-section">Section</button>
+        <button role="tab" data-tab="t-save">Save</button>
+        <button role="tab" data-tab="t-wrap" data-cad-only>Shrink-wrap</button>
+      </div>
+      <section id="t-measure" class="tab small">
+        <div id="info">Open a file.</div>
+        <p id="facts" class="muted"></p>
+        <div id="measure">Click the model.</div>
+        <p data-cad-only><label>Density for mass (kg/m³): <input id="density" type="number" min="0" step="any" placeholder="e.g. 7850" /></label></p>
+      </section>
+      <section id="t-section" class="tab small off">
+        <p class="bar"><label><input id="secOn" type="checkbox" /> Cut the view</label>
+          <label>across <select id="secAxis"><option value="0">X</option><option value="1">Y</option><option value="2" selected>Z</option></select></label></p>
+        <p class="bar"><label>at <input id="secAt" type="range" min="0" max="100" value="50" /></label>
+          <label><input id="secFlip" type="checkbox" /> other side</label></p>
+        <p class="muted">The cut is drawn only: cut faces are left open, and measuring picks only what is still shown.</p>
+      </section>
+      <section id="t-save" class="tab small off">
+        <p>Saves the parts that are shown (hide parts in the model list to leave them out).</p>
+        <div class="form">
+          <label>Format <select id="format"><option value="step" data-cad-only>STEP</option><option value="stl">STL (triangles)</option><option value="glb">GLB (triangles)</option></select></label>
+          <label data-step data-cad-only>STEP version <select id="schema"><option>AP214</option><option>AP242</option><option>AP203</option></select></label>
+          <label data-step data-cad-only>Units <select id="unit"><option value="mm">mm</option><option value="inch">inches</option></select></label>
+          <label data-mesh>Triangle detail <select id="detail"><option value="0.002">Fine (0.2% of edge length)</option><option value="0.01" selected>Normal (1%)</option><option value="0.05">Coarse (5%)</option></select></label>
+          <label data-cad-only>Part names <select id="names"><option value="keep">Keep</option><option value="numbered">Replace with Part 1, Part 2…</option><option value="random">Replace with random codes</option></select></label>
+          <label data-cad-only><input id="colours" type="checkbox" checked /> Keep colours</label>
+          <label data-cad-only>Remove parts smaller than <input id="minSize" type="number" min="0" step="any" placeholder="0" /> mm (diagonal of the part's box)</label>
+          <label data-cad-only>Fill holes up to diameter <input id="holeMax" type="number" min="0" step="any" placeholder="0" /> mm</label>
+          <label><input id="zip" type="checkbox" checked /> Zip it (STEP as .stpZ, the zipped STEP that CAx-IF describes; others as .zip)</label>
+          <label data-cad-only><input id="useTarget" type="checkbox" /> Make it no bigger than <input id="target" type="number" min="0" step="any" /> MB</label>
+        </div>
+        <p class="muted" data-cad-only>To reach a size, STEP files lose their smallest parts first (up to 90% of them); STL and GLB use coarser triangles. The real size is shown before you download.</p>
+        <p><button id="make" type="button" data-needs-model>Make file</button></p>
+        <div id="exportResult"></div>
+      </section>
+      <section id="t-wrap" class="tab small off" data-cad-only>
+        <p>Replaces the shown parts with their outside only, so a copy you share doesn't reveal what is inside. The outside shape stays exact and fully visible. Replace the names too (under Save) if they say too much.</p>
+        <div class="form">
+          <label>Result <select id="wrapMode"><option value="skin">Outer skin: hollow, the outside faces only (quick)</option><option value="solid">Filled solid: one closed solid, voids and inner parts filled (slower; may fail on complex models)</option></select></label>
+          <label>Directions checked (outer skin) <select id="wrapQuality"><option value="64">70 (quick)</option><option value="250" >256 (thorough)</option></select></label>
+          <label><input id="sew" type="checkbox" checked /> Sew the outer skin's faces together where they meet</label>
+        </div>
+        <p class="muted">Outer skin keeps the faces seen from outside from many directions. Walls of deep, narrow holes and slots may not be seen and are then left out. The result is surfaces, not a solid.</p>
+        <p><button id="wrap" type="button" data-needs-model>Shrink-wrap the shown parts</button> <button id="undoWrap" type="button" hidden>Back to the original</button></p>
+        <p id="wrapResult"></p>
+      </section>
+    </aside>
+  </div>
+  <p class="statusbar small"><span id="status">Loading…</span> <button id="stop" type="button" hidden>Stop</button><span id="gridNote" class="muted"></span></p>
+  <p class="small muted">Mouse: drag to turn, right-drag or Shift-drag to move, scroll to zoom; click an axis in the corner to look along it. Touch: one finger turns, two fingers move and pinch. Or drop a file on the page.</p>
+  <details class="small"><summary>Timings and device</summary><pre id="log"></pre></details>
+  <p class="small muted">Uses OpenCascade Technology through occt-wasm 5.24.1 (LGPL-2.1 with the OCCT exception) and three.js 0.187.0 (MIT): <a href={methodsHref}>methods, limits and licences</a>.{offlineHref && <> To run it from your own disk: <a href={offlineHref} download="3d-cad-offline.html">download the offline copy</a> (one HTML file, about 31 MB; tested in Chrome).</>}</p>
+</div>

@@ -28,8 +28,10 @@ The exact copies of the documents used for checking are kept in [`sources/`](../
   read in the owner's Chrome; all match, and all six give "serves 4".
 - Five more recipes (5 Dec 2026, batch 4): ingredient lines compared with each page's `recipeIngredient` in the
   owner's Chrome; all match apart from two non-breaking spaces stored as ordinary spaces; all five give "serves 4".
+- Four more recipes (5 Dec 2026, batch 5): ingredient lines compared word for word with each page's
+  `recipeIngredient` in the owner's Chrome; all match, and all four give "serves 4".
 - USDA portion weights used for spoons and counts checked with `check_portions.py` against SR Legacy
-  `food_portion.csv` (archived zip, SHA-256 b8081729…6fd0, matching `usda-sr`): 83 checked, 0 mismatches.
+  `food_portion.csv` (archived zip, SHA-256 b8081729…6fd0, matching `usda-sr`): 99 checked, 0 mismatches.
 - Measures from NIST Handbook 44 (2026), Appendix C: 1 fl oz = 29.573 53 mL (p. C-16); 1 cup = 8 fl oz exactly,
   1 tablespoon = ½ fl oz = 3 teaspoons exactly, about 15 mL (p. C-26).
 - Food-safety quotes in `safety.json` found word for word on the FSA page and, for rice, in the "Rice" section of

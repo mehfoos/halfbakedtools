@@ -12,7 +12,8 @@ export class View {
   clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0); clipping = false;
   edgeMat = new THREE.LineBasicMaterial({ color: 0x222233 });
   private ray = new THREE.Raycaster();
-  grid = new THREE.Group(); gridStep = 0;
+  grid = new THREE.Group(); gridStep = 0; picked = new THREE.Group();
+  pickMat = new THREE.MeshBasicMaterial({ color: 0x1fa34a, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthTest: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   private anim: { t0: number; q: THREE.Quaternion; from: THREE.Vector3; d0: number; d1: number; c0: THREE.Vector3; c1: THREE.Vector3 } | null = null;
   triad: SVGSVGElement | null = null;
 
@@ -26,7 +27,7 @@ export class View {
     Object.assign(this.controls, { enableDamping: true, zoomToCursor: true, screenSpacePanning: true });
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x666655, 2.2));
     const light = new THREE.DirectionalLight(0xffffff, 1.4); light.position.set(1, 2, 3); this.camera.add(light);
-    this.scene.add(this.camera, this.root, this.edges, this.marks, this.grid);
+    this.scene.add(this.camera, this.root, this.edges, this.marks, this.grid, this.picked);
     new ResizeObserver(() => this.resize()).observe(canvas.parentElement!);
     const loop = () => { requestAnimationFrame(loop); this.step(); this.controls.update(); this.renderer.render(this.scene, this.camera); this.drawTriad(); };
     loop();
@@ -34,6 +35,7 @@ export class View {
   resize() { const r = this.canvas.parentElement!.getBoundingClientRect(); this.renderer.setSize(r.width, r.height, false); this.camera.aspect = r.width / r.height; this.camera.updateProjectionMatrix(); }
 
   clear() {
+    this.showPicked([]);
     for (const g of [this.root, this.edges, this.marks]) while (g.children.length) { const o = g.children.pop() as THREE.Mesh; (o.material as THREE.Material)?.dispose?.(); }
     this.geometries.forEach((g) => g?.dispose()); this.geometries = []; this.edgeGeos.forEach((g) => g.dispose()); this.edgeGeos.clear();
   }
@@ -175,6 +177,31 @@ export class View {
     if (!p?.groups) return -1;
     for (let i = 0; i < p.groupFace.length; i++) { const s = p.groups[i * 2], n = p.groups[i * 2 + 1]; if (triangle >= s && triangle < s + n) return p.groupFace[i]; }
     return -1;
+  }
+  /** Tints the given CAD faces (instance, face) and, for a hole or arc, draws its axis and end circles. */
+  showPicked(faces: { instance: number; face: number }[], guide?: { axis: number[]; centre: number[]; radius: number; length: number } | null) {
+    while (this.picked.children.length) { const o = this.picked.children.pop() as THREE.Mesh; o.geometry.dispose(); if (o.material !== this.pickMat) (o.material as THREE.Material).dispose(); }
+    for (const { instance, face } of faces) {
+      const m = this.meshes().find((x) => x.userData.instance === instance); if (!m) continue;
+      const g = m.geometry as THREE.BufferGeometry, p = g.userData, idx = g.getIndex()!; if (!p?.groups) continue;
+      for (let i = 0; i < p.groupFace.length; i++) if (p.groupFace[i] === face) {
+        const s0 = p.groups[i * 2] * 3, n = p.groups[i * 2 + 1] * 3, sub = new THREE.BufferGeometry();
+        sub.setAttribute("position", g.getAttribute("position")); sub.setIndex(Array.from((idx.array as Uint32Array).subarray(s0, s0 + n)));
+        const hm = new THREE.Mesh(sub, this.pickMat); hm.matrixAutoUpdate = false; hm.matrix.copy(m.matrix); hm.renderOrder = 1; hm.material.clippingPlanes = this.clipping ? [this.clip] : [];
+        this.picked.add(hm); hm.updateMatrixWorld(true);
+      }
+    }
+    if (guide) {
+      const A = new THREE.Vector3(...guide.axis).normalize(), C = new THREE.Vector3(...guide.centre), half = guide.length / 2;
+      const ext = Math.max(half * 0.25, guide.radius * 0.6), mat = () => new THREE.LineBasicMaterial({ color: 0xc0392b, depthTest: false });
+      const axis = new THREE.Line(new THREE.BufferGeometry().setFromPoints([C.clone().addScaledVector(A, -half - ext), C.clone().addScaledVector(A, half + ext)]), mat());
+      axis.renderOrder = 3; this.picked.add(axis);
+      const u = new THREE.Vector3().crossVectors(A, Math.abs(A.z) < 0.9 ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0)).normalize(), v = new THREE.Vector3().crossVectors(A, u);
+      for (const end of [-half, half]) {
+        const pts = []; for (let i = 0; i <= 64; i++) { const a = (i / 64) * Math.PI * 2; pts.push(C.clone().addScaledVector(A, end).addScaledVector(u, Math.cos(a) * guide.radius).addScaledVector(v, Math.sin(a) * guide.radius)); }
+        const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat()); ring.renderOrder = 3; this.picked.add(ring);
+      }
+    }
   }
   mark(points: THREE.Vector3[]) {
     while (this.marks.children.length) this.marks.children.pop();

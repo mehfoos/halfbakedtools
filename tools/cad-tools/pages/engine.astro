@@ -1,0 +1,47 @@
+---
+// The locked-down engine frame. The viewer loads this page in a sandboxed frame (sandbox="allow-scripts", so it
+// gets an opaque origin of its own: it can't read or change the viewer, open windows or move the page). Its policy
+// blocks every connection, even to this site: the viewer hands over the engine's files and the visitor's file as
+// messages. Only this frame allows the run-time code generation ('unsafe-eval') the engine's bindings need.
+// Its one script is allowed by its hash, not by allowing inline scripts in general.
+import { createHash } from "node:crypto";
+import bootSrc from "../web/engine-boot.js?raw";
+import { WORKER_CODE } from "../web/engine-host.ts";
+
+const json = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
+const script = `${bootSrc.replace(/^export /gm, "")}
+const CODE = ${json(WORKER_CODE)};
+let w = null;
+const fail = (message) => parent.postMessage({ type: "engine-error", message }, "*");
+addEventListener("message", (e) => {
+  if (e.source !== parent) return;
+  const m = e.data;
+  try {
+    if (m && m.type === "init") { if (w) w.terminate(); w = engineWorker(CODE, (d, t) => parent.postMessage(d, "*", t)); w.onerror = (er) => fail(er.message || "worker error"); }
+    if (w) engineSend(w, m);
+  } catch (err) { fail(String(err && err.message || err)); }
+});
+parent.postMessage({ type: "frame-ready" }, "*");`;
+const hash = createHash("sha256").update(script).digest("base64");
+const ENGINE_CSP = [
+  "default-src 'none'",
+  `script-src 'sha256-${hash}' 'unsafe-eval' 'wasm-unsafe-eval' blob:`,
+  "worker-src blob:",
+  "connect-src 'none'",
+  "form-action 'none'",
+  "base-uri 'none'",
+].join("; ");
+const policy = import.meta.env.PROD ? ENGINE_CSP : "";
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    {policy && <meta http-equiv="Content-Security-Policy" content={policy} />}
+    <meta name="robots" content="noindex" />
+    <title>3D CAD engine</title>
+  </head>
+  <body>
+    <script is:inline set:html={script}></script>
+  </body>
+</html>

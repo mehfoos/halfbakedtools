@@ -1,0 +1,114 @@
+{
+  "id": "nhs-jollof-rice",
+  "title": "Jollof rice",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-jollof-rice",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "400g plum tomatoes (fresh or tinned)",
+        "assume": "taken as tinned"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium onion, roughly chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 red pepper, deseeded and chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-531",
+      "grams": 100,
+      "state": "as sold",
+      "measure": {
+        "text": "100g tomato purée"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 6,
+      "state": "raw",
+      "measure": {
+        "text": "2 garlic cloves, crushed",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 2
+      }
+    },
+    {
+      "food": "cofid:11-863",
+      "grams": 500,
+      "state": "dry",
+      "measure": {
+        "text": "500g easy-cook long grain white rice"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 bay leaf",
+      "why": "herb"
+    },
+    {
+      "text": "0.5 teaspoon curry powder",
+      "why": "spice"
+    },
+    {
+      "text": "0.5 teaspoon dried thyme",
+      "why": "herb"
+    },
+    {
+      "text": "700ml reduced-salt vegetable or chicken stock",
+      "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Blend or finely chop the tomatoes, onion and pepper and cook, covered, for 6 to 8 minutes.",
+    "Add the purée, bay leaf, garlic, curry powder and thyme for a couple of minutes, then the stock; bring to the boil.",
+    "Stir in the rice and simmer, covered, on a low heat for 15 to 20 minutes until tender."
+  ]
+}

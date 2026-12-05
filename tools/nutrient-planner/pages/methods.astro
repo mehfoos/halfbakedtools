@@ -425,7 +425,7 @@ const basisLists = (s: typeof uk) => {
         the first of these among the foods loaded, so a recipe works with whichever food data you choose, and its values
         come from that table; an ingredient taken from a single table shows the table's name. So far the recipes are
         written from Blended foods, so with a single table fewer of them are complete; more tables' foods are being added.
-        A recipe is offered only if every ingredient has a food among those loaded, is switched on, fits your diet and is not a food to avoid for your
+        A recipe is offered only if every ingredient has a food among those loaded that you have not switched off, fits your diet and is not a food to avoid for your
         age or pregnancy status. Foods outside any recipe can be added only if they can be eaten as they are (not raw meat
         or fish, not dry or uncooked grains, pulses or flour) and each costs the search a little (about 2% of one target),
         so recipes come first and a loose food such as a banana or a glass of milk is used where it clearly helps. A
@@ -435,7 +435,7 @@ const basisLists = (s: typeof uk) => {
         not from the recipe. Oily fish in a recipe counts toward the
         daily oily-fish cap together with any oily fish eaten loose. A recipe is one to two servings a day, in halves (never
         half a serving, never three portions of one dish). The box is not offered for children's
-        portions yet. There are few recipes so far (twenty-five), so few sets meet every target; more are being added.
+        portions yet. There are few recipes so far (twenty-nine), so few sets meet every target; more are being added.
       </p>
       <p>
         Recipes written for the site list each ingredient in the state it is eaten in, matching the food's own name (a cooked
@@ -537,6 +537,8 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+        <li><strong>5 Dec 2026:</strong> recipes may use foods outside the food list (such as raw onion), unless you switch them off, so many more recipes are offered and "Only combinations that include a recipe" is much faster.</li>
+        <li><strong>5 Dec 2026:</strong> four more published recipes (NHS Healthier Families).</li>
         <li><strong>5 Dec 2026:</strong> five more published recipes (NHS Healthier Families).</li>
         <li><strong>5 Dec 2026:</strong> the remaining fifteen recipes drafted by an AI assistant, with no source for their amounts, removed: only published recipes are offered now.</li>
         <li><strong>5 Dec 2026:</strong> six more published recipes (NHS Healthier Families); two AI-drafted recipes that published ones now cover (overnight oats with blueberries; boiled eggs with spinach, tomato and toast) removed.</li>

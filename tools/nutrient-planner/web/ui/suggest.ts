@@ -157,10 +157,13 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       // foods stay available if they can be eaten as they are, at a small cost, so recipes come first.
       if (portionFactor(s.age, person.midKcal) < 1) { notes.innerHTML = bad(`The recipes are written for adult portions, so "Only combinations that include a recipe" isn't offered for children yet. Untick it to get suggestions.`); return; }
       app.refreshRecipeFoods();
-      const on = new Set(app.selectedFoods().map((f) => f.id));   // a recipe may use foods not eaten as they are (oats, dry pasta)
+      // A recipe may use foods that aren't in the food list (raw onion, oats, dry pasta); only a food the person has
+      // switched off leaves its recipes out.
+      const on = new Set(app.selectedFoods().map((f) => f.id));
+      const allowed = (id: string) => on.has(id) || !app.toggled.has(id);
       const who = { age: s.age, life: person.life };
-      const usable = [...app.recipeFoods.values()].filter((f) => recipeOf(f.recipeId!)!.ingredients.every((i) => on.has(i.food) && !avoidReason(app.foodById.get(i.food)!, who)) && dietOk(f, s.diet));
-      if (!usable.length) { notes.innerHTML = bad(`No recipe uses only foods that are switched on and fit your diet and age, so there is nothing to suggest. Switch more foods on, or untick "Only combinations that include a recipe".`); return; }
+      const usable = [...app.recipeFoods.values()].filter((f) => recipeOf(f.recipeId!)!.ingredients.every((i) => allowed(i.food) && !avoidReason(app.foodById.get(i.food)!, who)) && dietOk(f, s.diet));
+      if (!usable.length) { notes.innerHTML = bad(`No recipe fits your diet and age without a food you have switched off, so there is nothing to suggest. Switch more foods on, or untick "Only combinations that include a recipe".`); return; }
       selected = [...selected, ...usable];
     }
     if (!selected.length) { notes.innerHTML = bad(`No foods that can be eaten as they are are switched on. Open "Choose foods and sources" above to pick some.`); return; }

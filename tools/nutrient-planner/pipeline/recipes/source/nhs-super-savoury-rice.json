@@ -1,0 +1,110 @@
+{
+  "id": "nhs-super-savoury-rice",
+  "title": "Super savoury rice",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-super-savoury-rice",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium onion, finely chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g closed-cup mushrooms, sliced"
+      }
+    },
+    {
+      "food": "cofid:11-863",
+      "grams": 150,
+      "state": "dry",
+      "measure": {
+        "text": "150g easy-cook long grain white rice"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 75,
+      "state": "as sold",
+      "measure": {
+        "text": "75g frozen peas"
+      }
+    },
+    {
+      "food": "cofid:13-634",
+      "grams": 100,
+      "state": "as sold",
+      "measure": {
+        "text": "100g baby sweetcorn, sliced",
+        "assume": "the tables have no raw baby sweetcorn; boiled baby sweetcorn used"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 123,
+      "state": "raw",
+      "measure": {
+        "text": "1 tomato, chopped",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "300ml reduced-salt vegetable or chicken stock",
+      "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+      "text": "1 teaspoon curry powder",
+      "why": "spice"
+    }
+  ],
+  "steps": [
+    "Soften the onion in the oil for 2 to 3 minutes, then add the mushrooms for 2 minutes.",
+    "Stir in the rice, then the stock, peas, sweetcorn and curry powder; bring to the boil.",
+    "Simmer for 15 to 20 minutes until the rice is tender, adding water if needed, and top with the tomato."
+  ]
+}
