@@ -37,6 +37,7 @@ import { jpegOrientation, orientationToRotation } from "./exif.ts";
 import { NO_IMAGE_LAYOUT, imageLayout, PAGE_MIN, PAGE_MAX, MARGIN_MAX as IMAGE_MARGIN_MAX, type ImageLayout } from "./layout.ts";
 import { NO_CROP, CROP_UNITS, MARGIN_LIMIT, toPoints, fromPoints, isCropped, appliesTo, clampMargins, type CropUnit, type Margins } from "./crop.ts";
 import { taskBySlug, showsPages, type Part } from "./tasks.ts";
+import { offlinePack } from "./offline.ts";
 import { openPdf, closePdf, drawPage, pageText, pageItems, pagePlaced, pixelsToPoints, pageSize, decodeImage, canvasBlob, NeedsPassword, type Handle, type PdfHandle } from "./render.ts";
 
 // The TIFF library is only fetched (from this site) when a TIFF is read or written.
@@ -358,7 +359,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
     formState.info = info; formState.values = Object.fromEntries(info.map((f) => [f.name, f.value])); formState.page = 0; formState.pages = first.pages; formState.focus = "";
     root.querySelectorAll<HTMLElement>(".fieldsonly").forEach((e) => (e.hidden = !info.length));
     $("formView").hidden = !info.length;
-    if (!info.length) { box.replaceChildren(el("p", { className: "notice small" }, "This PDF has no fillable fields (it may be a scan, or a form made only of lines and boxes). To fill it in, open it in ", el("a", { href: "../edit/" }, "Edit PDF"), ", which puts text, ticks, the date, a signature, pictures or handwriting anywhere on the page, on a phone too.")); return; }
+    if (!info.length) { box.replaceChildren(el("p", { className: "notice small" }, "This PDF has no fillable fields (it may be a scan, or a form made only of lines and boxes). To fill it in, open it in ", el("a", { href: offlinePack() ? "#edit" : "../edit/" }, "Edit PDF"), ", which puts text, ticks, the date, a signature, pictures or handwriting anywhere on the page, on a phone too.")); return; }
     const where = (f: FieldInfo) => (f.spots?.length ? `page ${f.spots[0].page + 1}` : "not on a page");
     box.replaceChildren(el("p", { className: "small muted" }, `${info.length} ${info.length === 1 ? "field" : "fields"} found in ${first.name}, listed in reading order.`), ...info.map((f) => {
       let input: HTMLElement;

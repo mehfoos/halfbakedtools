@@ -6,12 +6,15 @@ import * as pdfjs from "pdfjs-dist";
 import workerSource from "pdfjs-dist/build/pdf.worker.min.mjs?raw";
 import type { Rotation } from "./session.ts";
 import { piecesToText, type TextPiece } from "./text.ts";
+import { offlinePack, pdfjsOfflineOptions } from "./offline.ts";
 
 // PDF.js reads files in a background worker. A worker started from a web address is NOT bound by the page's
 // security policy (csp.ts), but one started from code held inside the page is. So the worker's code is bundled
 // as text and started from memory: the browser then applies the page's policy to it, and it cannot contact
 // another site. privacy.test.ts fails if this is changed back.
-const worker = new Worker(URL.createObjectURL(new Blob([workerSource], { type: "text/javascript" })), { type: "module" });
+// The single-file offline copy swaps in a classic-script build of the same worker (a page opened from disk can't
+// start a module worker from a blob).
+const worker = new Worker(URL.createObjectURL(new Blob([workerSource], { type: "text/javascript" })), { type: offlinePack() ? "classic" : "module" });
 pdfjs.GlobalWorkerOptions.workerPort = worker;
 
 export type PdfHandle = { kind: "pdf"; doc: pdfjs.PDFDocumentProxy };
@@ -23,7 +26,7 @@ export class NeedsPassword extends Error { wrong: boolean; constructor(wrong: bo
 
 /** `vendor` is the address of the PDF.js support files served by this site (fonts, character maps, decoders). */
 export async function openPdf(bytes: Uint8Array, vendorPath: string, password?: string): Promise<pdfjs.PDFDocumentProxy> {
-  const vendor = new URL(vendorPath, location.href).href;
+  const vendor = new URL(vendorPath, location.href).href, pack = offlinePack();
   await closing;   // full address: the in-memory worker has no folder of its own
   try {
     return await pdfjs.getDocument({
@@ -33,6 +36,7 @@ export async function openPdf(bytes: Uint8Array, vendorPath: string, password?: 
       standardFontDataUrl: `${vendor}standard_fonts/`,
       wasmUrl: `${vendor}wasm/`, iccUrl: `${vendor}iccs/`,
       isEvalSupported: false,
+      ...(pack ? pdfjsOfflineOptions(pack) : {}),   // the single-file offline copy serves these from itself
     }).promise;
   } catch (e) {
     if (e instanceof Error && e.name === "PasswordException") throw new NeedsPassword(password !== undefined);

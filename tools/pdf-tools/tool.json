@@ -179,6 +179,11 @@
       "nav": false
     },
     {
+      "page": "offline",
+      "label": "Offline copy (download)",
+      "nav": false
+    },
+    {
       "page": "methods",
       "label": "Methods and limits"
     }

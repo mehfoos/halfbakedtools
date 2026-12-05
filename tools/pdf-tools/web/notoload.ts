@@ -1,6 +1,7 @@
 // Browser side of the shipped Noto fonts: each file is bundled into the site as its own small script (loaded only when
 // needed, from this site), holding the WOFF file as base64; regular (400) and bold (700). Chinese, Japanese and Korean: only their numbered files.
 import type { NotoLoader } from "./noto.ts";
+import { offlinePack } from "./offline.ts";
 
 const files = import.meta.glob([
     "../../../node_modules/@fontsource/noto-sans/files/noto-sans-latin-{400,700}-normal.woff",
@@ -30,7 +31,7 @@ const files = import.meta.glob([
 
 export const loadNoto: NotoLoader = async (id, weight) => {
   const key = Object.keys(files).find((k) => k.endsWith(`/${id}-${weight}-normal.woff`));
-  if (!key) throw new Error(`The font file ${id} isn't part of this site.`);
+  if (!key) throw new Error(offlinePack() ? `The font file ${id} isn't packed in this offline copy (the Chinese, Japanese and Korean fonts are left out to keep it small); use the website for this text.` : `The font file ${id} isn't part of this site.`);
   const url = await files[key](), b64 = url.slice(url.indexOf(",") + 1), bin = atob(b64), out = new Uint8Array(bin.length);
   for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
   return out;
