@@ -1,6 +1,6 @@
 // Turns a day's food into a per-nutrient report against the targets, grouped
 // for display (overview, vitamins, minerals, amino acids, fats and limits).
-import { boundsAt, type Food, type ResolvedTarget } from "./solver.ts";
+import { boundsAt, MET_SHARE, type Food, type ResolvedTarget } from "./solver.ts";
 
 export const GROUPS: { id: string; title: string; keys: string[] }[] = [
   { id: "macros", title: "Energy and macronutrients", keys: ["energy", "protein", "carbohydrate", "sugars", "fibre", "fat", "satfat", "salt", "sodium"] },
@@ -129,7 +129,7 @@ export function analyse(
       else if (!na) {
         if (b.min && b.min > 0) {
           row.pctOfMin = (value / b.min) * 100;
-          row.status = row.pctOfMin >= 99.5 ? "met" : row.pctOfMin >= 66 ? "short" : "low";
+          row.status = row.pctOfMin >= MET_SHARE * 100 ? "met" : row.pctOfMin >= 66 ? "short" : "low";
         }
         if (b.max !== undefined && b.max > 0) {
           row.pctOfMax = (value / b.max) * 100;

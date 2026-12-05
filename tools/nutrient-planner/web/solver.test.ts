@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { plan, resolveTargets, splitAssessable, buildLp, describeAmount, DIVERSITY, type Food } from "./solver.ts";
+import { plan, resolveTargets, splitAssessable, buildLp, describeAmount, meetsEveryTarget, DIVERSITY, type Food } from "./solver.ts";
 import { makeSolver } from "./highsSolver.ts";
 
 const require = createRequire(import.meta.url);
@@ -259,4 +259,13 @@ test("a recipe's oily fish counts toward the oily-fish cap along with the fish i
   dishWithFish.capShares = { "oily-fish": 0.4 };   // 40 g of every 100 g is oily fish
   const lp = buildLp({ foods: [fish, dishWithFish], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 2, options: 1, groupCaps: { "oily-fish": 140 } });
   assert.match(lp, /group0: 10 n0 \+ 20 n1 <= 140/);   // a step of a dish is half a serving (50 g), 40% of it fish
+});
+
+test("every target is met from 99.5% of its minimum, the rule the report uses, and not below", () => {
+  const r = resolveTargets({ protein: { min: { value: 50, basis: "abs", source: "x" } }, vitaminC: { min: { value: 40, basis: "abs", source: "x" } } },
+    nutrients, 2000, 70, "uk");
+  assert.equal(meetsEveryTarget(r, { energy: 2000, protein: 50, vitaminC: 40 }), true);
+  assert.equal(meetsEveryTarget(r, { energy: 2000, protein: 49.76, vitaminC: 40 }), true);   // amounts are rounded
+  assert.equal(meetsEveryTarget(r, { energy: 2000, protein: 49.7, vitaminC: 40 }), false);
+  assert.equal(meetsEveryTarget(r, { energy: 2000, protein: 50 }), false);                   // nothing for vitamin C
 });
