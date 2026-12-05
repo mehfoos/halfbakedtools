@@ -41,8 +41,11 @@ First topic: crying, 0 to 3 months.
   X37, back sleeping for babies who spit up a lot), sleep X27 and X28 reworded (swings, prams, sling rules), HPB
   added to feeding O5, and notes on 24 more points. VERIFICATION.md lists each with the bodies' words. Limits: HPB's
   sleep page and SPF's crying page (too large to download) rest on the check's read plus the live pages; play M1's
-  note rests on the check alone; no professional review. **Next:** a short independent check of the 2 new and 2
-  reworded points (P6, X37, X27, X28) was asked for when the owner confirmed the merge; apply what it finds.
+  note rests on the check alone; no professional review. A further source check of the 2 new and 2 reworded points (C1–C7,
+  https://claude.ai/artifact/UnPzvzkzVDp812iyJfLprP) found that P6 understated the Danish Health Authority; P6 now
+  says "straight away" (4 bodies, 3 more quoted in its note), with small note fixes to X27, X28 and X37 (branch
+  `parenting-status-feeding-live`, awaiting the owner's OK). **Open:** HPB's line on feeding O5 is still to be re-read
+  in the saved copy (too large to download; needs the owner's Chrome).
 - **Rule for first passes (owner, 5 Dec 2026, in `DECISIONS.md`):** read each point for what a tired parent would take
   from it alone. For each "do this rather than that" or reassuring claim, record the limits the same bodies attach,
   and don't leave a limit to the bodies' own pages if leaving it out changes what a parent would do.
