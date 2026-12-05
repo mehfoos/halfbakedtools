@@ -1,0 +1,39 @@
+{
+  "slug": "cad-tools",
+  "name": "3D CAD",
+  "summary": "View STEP files in 3D and measure them: overall size, holes, arcs and distances, from the exact CAD geometry. Everything runs inside your browser: your files are never uploaded. Under development: this is an early test of the CAD engine.",
+  "tagline": "Under development: view and measure STEP files without uploading them.",
+  "order": 1,
+  "topic": "Science and engineering",
+  "status": "alpha",
+  "added": "2026-12-05",
+  "pages": [
+    {
+      "page": "index",
+      "label": "Viewer (test)"
+    },
+    {
+      "page": "methods",
+      "label": "Methods and limits"
+    }
+  ],
+  "vendor": {
+    "occt/index.js": "occt-wasm/dist/index.js",
+    "occt/occt-wasm.js": "occt-wasm/dist/occt-wasm.js",
+    "occt/occt-wasm.wasm": "occt-wasm/dist/occt-wasm.wasm",
+    "occt/png.js": "occt-wasm/dist/png.js",
+    "occt/raw-types.js": "occt-wasm/dist/raw-types.js",
+    "occt/svg.js": "occt-wasm/dist/svg.js",
+    "occt/types.js": "occt-wasm/dist/types.js",
+    "occt/views.js": "occt-wasm/dist/views.js",
+    "occt/xcaf-document.js": "occt-wasm/dist/xcaf-document.js",
+    "occt/font5x7.js": "occt-wasm/dist/font5x7.js",
+    "licenses/occt-wasm-LICENSE_LGPL_21.txt": "occt-wasm/LICENSE_LGPL_21.txt",
+    "licenses/occt-wasm-OCCT_LGPL_EXCEPTION.txt": "occt-wasm/OCCT_LGPL_EXCEPTION.txt",
+    "licenses/occt-wasm-LICENSE_RAPIDJSON.txt": "occt-wasm/LICENSE_RAPIDJSON.txt",
+    "licenses/occt-wasm-SOURCE.txt": "occt-wasm/SOURCE.txt",
+    "licenses/occt-wasm-LICENSE-MIT.txt": "occt-wasm/LICENSE-MIT",
+    "licenses/occt-wasm-LICENSE-APACHE.txt": "occt-wasm/LICENSE-APACHE",
+    "licenses/three-LICENSE.txt": "three/LICENSE"
+  }
+}

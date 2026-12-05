@@ -1,0 +1,40 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+const base = import.meta.env.BASE_URL;
+const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
+// Principle 3 (AGENTS.md): record the method in enough detail for someone to reproduce every result by hand.
+---
+<ToolLayout slug="cad-tools" page="methods">
+  <h1>Methods and limits</h1>
+  <p class="lede">This is an early test of the CAD engine, not the finished tool. It reads STEP files, draws them, and measures faces from the exact CAD geometry.</p>
+  <h2>Inputs and defaults</h2>
+  <p>One STEP file (.step or .stp) at a time, read from your device with the browser's file reader. Four test models can be built by the engine itself instead. There are no settings yet. Lengths are shown in millimetres: a file saved in inches or metres is converted when it is read.</p>
+  <h2>Data</h2>
+  <p>No data or sources are used: every number comes from the file you open. The test models are built by this page's own code (<code>web/samples.js</code>), with the true values listed beside them.</p>
+  <h2>How it works</h2>
+  <ul class="prose">
+    <li><strong>Reading:</strong> the file is decoded as text and read by OpenCascade Technology's STEP reader (through occt-wasm), keeping part names, colours and the assembly tree. This runs in a background worker started from memory, so the page's security policy binds it.</li>
+    <li><strong>Drawing:</strong> each distinct part is turned into triangles once (each triangle is within 1% of the length of the edges it follows from the true surface, and within 0.5 radians of its direction) and drawn with three.js at each place it is used.</li>
+    <li><strong>Envelope:</strong> each placed part's exact bounding box along the model's own X, Y and Z axes, found from the surfaces' true extremes, not from the triangles; the overall box contains them all. A box turned to fit the model more tightly is not calculated yet.</li>
+    <li><strong>Picking a face:</strong> the clicked triangle is traced back to the exact CAD face it was made from. The face's surface type and exact parameters are read from the CAD model.</li>
+    <li><strong>Holes and arcs:</strong> a cylindrical face that goes all the way round is a hole or a shaft; one that goes part of the way round is an arc. It counts as concave (a hole or inside corner) if a point just inside the surface, 2% of the way towards the axis, is outside the material. Diameter is twice the exact radius; length is measured along the axis; arc angle is the face's extent round the axis.</li>
+    <li><strong>Area:</strong> the exact surface area of the face. <strong>Distance:</strong> the exact minimum distance between two faces (zero if they touch).</li>
+  </ul>
+  <h2>Missing data, assumptions and exclusions</h2>
+  <p>Faces the engine cannot turn into triangles are not drawn and cannot be picked. Files made of triangles (for example STEP exported from a mesh) have no true holes or arcs, so those measurements would describe flat facets.</p>
+  <h2>What has been checked</h2>
+  <p>On 5 December 2026, in Chrome 158, the test plate read back with its known values: envelope 100 × 60 × 10 mm, holes Ø6, Ø10 and Ø8 with depths 10, 10 and 5 mm, corner arcs R5 at 90°, top face area 5,736.637 mm² (worked out by hand: 6,000 − 4 × (25 − 25π/4) − 4 × 9π − 25π − 16π). The same plate saved in inches read back as 100 × 60 × 10 mm. Other browsers, phones and real-world files are not yet checked.</p>
+  <h2>Limitations</h2>
+  <ul class="prose">
+    <li>STEP only. No export, size reduction or shrink-wrap yet.</li>
+    <li>Large files are limited by your device's memory: the engine can use at most 4 GB, and phones usually stop well before that.</li>
+    <li>Needs a recent browser with WebAssembly SIMD, tail calls and exceptions (Chrome or Edge 114+, Safari 17.2+, Firefox 121+, according to occt-wasm's documentation).</li>
+  </ul>
+  <h2>Software and licences</h2>
+  <ul class="prose small">
+    <li>OpenCascade Technology, compiled to WebAssembly by occt-wasm 5.24.1: the compiled engine is under the LGPL 2.1 with the Open CASCADE exception (<a href={lic("occt-wasm-LICENSE_LGPL_21.txt")}>LGPL 2.1</a>, <a href={lic("occt-wasm-OCCT_LGPL_EXCEPTION.txt")}>exception</a>; it includes RapidJSON, <a href={lic("occt-wasm-LICENSE_RAPIDJSON.txt")}>licence</a>). Where its source is: <a href={lic("occt-wasm-SOURCE.txt")}>source note</a>. It is served as separate files, so it can be replaced. occt-wasm's own code: <a href={lic("occt-wasm-LICENSE-MIT.txt")}>MIT</a> or <a href={lic("occt-wasm-LICENSE-APACHE.txt")}>Apache 2.0</a>.</li>
+    <li>three.js 0.187.0: <a href={lic("three-LICENSE.txt")}>MIT</a>.</li>
+  </ul>
+  <h2>Changes</h2>
+  <ul class="prose small"><li><strong>5 December 2026:</strong> first test version (viewer, envelope, face measurements).</li></ul>
+</ToolLayout>

@@ -1,0 +1,57 @@
+---
+// The viewer page (Phase 0 test of the CAD engine). Everything runs in the browser; see ../web/main.ts.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import { CSP } from "../web/csp.ts";
+import { SAMPLE_FACTS } from "../web/samples.js";
+const base = import.meta.env.BASE_URL;
+// The security policy is left off the development server only, whose live-reload needs connections it would block.
+const policy = import.meta.env.PROD ? CSP : "";
+const samples = [
+  ["plate", "Sample: plate"], ["assembly", "Sample: assembly"], ["inch", "Sample: plate saved in inches"], ["stress500", "Sample: 500 parts"],
+] as const;
+---
+<ToolLayout slug="cad-tools" page="index" title="3D CAD viewer (test)">
+  {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
+  <h1>3D CAD viewer</h1>
+  <p class="lede">Under development. This page tests the CAD engine: open a STEP file, turn it around, and measure faces. Your file is read inside this page and never uploaded. Designed for a computer; phones can view and measure simple models.</p>
+  <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
+  <div class="cad sans">
+    <div class="bar">
+      <label class="button">Open STEP file<input id="open" class="sr-only" type="file" accept=".step,.stp,.STEP,.STP" disabled /></label>
+      {samples.map(([id, label]) => <button class="sample" data-sample={id} data-facts={SAMPLE_FACTS[id]} disabled>{label}</button>)}
+    </div>
+    <p id="status" class="status small">Loading…</p>
+    <div class="stage"><canvas id="view" aria-label="3D view of the model"></canvas></div>
+    <div class="bar small">
+      <button id="fit">Fit</button><button id="iso">Iso</button><button id="front">Front</button><button id="top">Top</button><button id="vright">Right</button><button id="edges">Edges</button><button id="dist">Distance: off</button>
+    </div>
+    <p class="small muted">Mouse: drag to turn, right-drag or Shift-drag to move, scroll to zoom. Touch: one finger turns, two fingers move and pinch.</p>
+    <div class="panels">
+      <section>
+        <h2>Size</h2><div id="info" class="small">Open a file.</div>
+        <p id="facts" class="small muted"></p>
+        <h2>Measurement</h2><div id="measure" class="small">Click a face. For the distance between two faces, turn on Distance (or hold Shift) and click two faces.</div>
+      </section>
+      <section>
+        <h2>Parts</h2><ul id="tree" class="small"></ul>
+        <h2>Timings and device</h2><pre id="log"></pre>
+      </section>
+    </div>
+    <p class="small muted">Uses OpenCascade Technology through occt-wasm 5.24.1 (LGPL-2.1 with the OCCT exception) and three.js 0.187.0 (MIT): <a href={`${base}tools/cad-tools/methods/`}>methods, limits and licences</a>.</p>
+  </div>
+  <script>
+    import "../web/main.ts";
+  </script>
+</ToolLayout>
+<style>
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+  .cad .bar { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+  .cad .stage { position: relative; height: min(68vh, 640px); min-height: 320px; background: #f7f5ea; border: 1px solid #e4e1cc; }
+  .cad canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .cad .status { background: #f7f5ea; padding: 6px 10px; margin: 0 0 8px; }
+  .cad .panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 24px; }
+  .cad h2 { font-size: 1rem; margin: 14px 0 4px; }
+  .cad #tree { list-style: none; padding-left: 0; max-height: 320px; overflow: auto; }
+  .cad #tree ul { list-style: none; padding-left: 16px; }
+  .cad #log { white-space: pre-wrap; font-size: 12px; background: #f7f5ea; padding: 6px; max-height: 260px; overflow: auto; }
+</style>
