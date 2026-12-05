@@ -332,6 +332,18 @@ const presetText = PRESETS.map((p) => `${p.label} (${p.equipment.map((e) => equi
   <Caveat kind="illustration">The drawings have not been reviewed by a fitness professional. They show the general
     movement only and may be wrong in detail: follow the instructions on the linked page before trying an exercise.</Caveat>
 
+  <h2 id="muscle-maps">Muscle maps</h2>
+  <p>
+    Under each exercise, two simplified body outlines (front and back) show the {MUSCLES.length} muscle groups. A group the
+    planner counts as trained directly by the exercise (1 set) is filled solid, one trained indirectly (½ set) is
+    hatched, and one that only holds still is outlined with a dashed line and not counted. The same information is given
+    in words above the drawing, so the drawing never carries it alone. The shading shows the planner's classification,
+    not how hard each muscle works: it is not measured muscle activity (EMG), and it doesn't change with load or effort.
+    The forearms and side deltoids appear in both views; the calves only in the back view. The outlines, shapes and
+    positions are this site's own simplified drawing, not traced from an anatomy figure, and have not been checked
+    against one.
+  </p>
+
   <h2>What has been checked</h2>
   <p>
     Checked line by line against the archived copies: every MET value, code and description; the fractional counting
@@ -372,7 +384,7 @@ const presetText = PRESETS.map((p) => `${p.label} (${p.equipment.map((e) => equi
 
   <h2>Changes</h2>
   <ul class="prose small">
-    <li><strong>5 Dec 2026:</strong> defaults changed to up to 7 exercises in a suggestion (was 10) and 2 suggestions (was 3); among equally good lists, the one sharing the fewest exercises with earlier suggestions is chosen.</li>
+    <li><strong>5 Dec 2026:</strong> defaults changed to up to 7 exercises in a suggestion (was 10) and 2 suggestions (was 3); among equally good lists, the one sharing the fewest exercises with earlier suggestions is chosen; front and back muscle maps added under each exercise.</li>
     <li><strong>20 Nov 2026:</strong> shoulders split into front, side and rear (15 muscle groups); only continuous, rhythmic activities count for heart and lungs (kettlebell swings and burpees shown, not counted); a † mark for classifications supported by muscle-growth studies (glutes, hamstrings, calves, push-up chest and triceps, lateral raise side deltoid); hamstrings no longer counted for the hip thrust or glute bridge; exercise names follow the equipment ticked; how-to links added; the WHO and Compendium wording matched to the sources; inputs, the score and a dated list of changes added to this page.</li>
     <li><strong>19 Nov 2026:</strong> where Table 1A classifies an exercise, it is followed for every muscle in its row; sources recorded per muscle; the same group of exercises can be used for different members, so 2 or 3 sets can be reached; the shared-exercise limit loosens 10% at a time; bodyweight exercises a separate option; nothing chosen when the page opens.</li>
     <li><strong>16 Nov 2026:</strong> the WHO 2020 guidelines cited from the WHO document itself.</li>

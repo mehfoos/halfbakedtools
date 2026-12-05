@@ -112,11 +112,17 @@ const base = import.meta.env.BASE_URL;
     #planner h4 { margin: 12px 0 2px; }
     #planner .jump { margin: 4px 0 12px; }
     #planner .show-how { margin: 6px 0 2px; }
-    #planner .anim { display: flex; gap: 8px; margin: 6px 0 2px; }
+    #planner .anim { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 2px; }
     #planner .anim figure { margin: 0; flex: 1; max-width: 200px; }
     #planner .anim svg { width: 100%; height: auto; aspect-ratio: 1; display: block; background: #fff; border: 1px solid var(--beige-deep); border-radius: 6px; }
     #planner .anim figcaption { font-family: var(--sans); font-size: 0.8rem; text-align: center; color: #555; }
     #planner .anim-controls { margin: 4px 0; }
+    #planner .anim-pair { display: flex; gap: 8px; flex: 0 1 408px; }
+    #planner .mmap { display: flex; gap: 8px; flex: none; }
+    #planner .anim .mmap figure { flex: none; width: 100px; }
+    #planner .anim figure.mm svg { aspect-ratio: 1 / 2; }
+    #planner .mm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 4px 0; }
+    #planner .mm-swatch { vertical-align: middle; flex: none; }
     #planner .cues { margin: 4px 0; padding-left: 1.2em; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   </style>
