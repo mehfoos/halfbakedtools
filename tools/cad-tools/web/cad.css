@@ -40,7 +40,6 @@
 .cad #tree input[type=color] { width: 1.5em; height: 1.1em; padding: 0; margin-left: 4px; border: 1px solid #b5b19c; border-radius: 2px; vertical-align: middle; background: none; }
 .cad button.link { background: none; border: 0; padding: 0; color: #000080; font: inherit; font-weight: 400; cursor: pointer; text-align: left; }
 .cad button.link:hover { text-decoration: underline; }
-.cad #log { white-space: pre-wrap; font-size: 12px; background: #f7f5ea; padding: 6px; max-height: 260px; overflow: auto; }
 /* Narrower screens: the view first and full width, then the panels below it. */
 @media (max-width: 900px) {
   .cad .ws { grid-template-columns: 1fr; grid-template-rows: min(62vh, 520px) auto auto; height: auto; }

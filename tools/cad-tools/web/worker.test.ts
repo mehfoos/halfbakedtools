@@ -13,7 +13,16 @@ await import("data:text/javascript," + encodeURIComponent(code));
 let req = 0;
 async function call(msg: any) {
   msg.req = ++req; await (globalThis as any).self.onmessage({ data: msg });
-  const r = replies.find((x) => x.req === msg.req); if (r.type === "error") throw new Error(r.message); return r;
+  // A model arrives in steps (tree, then batches of meshes, then the timings): put them together as the page does.
+  const mine = replies.filter((x) => x.req === msg.req), r = mine.find((x) => x.type !== "progress");
+  if (r.type === "error") throw new Error(r.message);
+  const tree = mine.find((x) => x.stage === "tree");
+  if (tree) {
+    Object.assign(r, { tree: tree.tree, instances: tree.instances, parts: tree.parts.map((p: any) => ({ ...p })) });
+    for (const b of mine.filter((x) => x.stage === "meshes")) for (const m of b.parts) Object.assign(r.parts[m.id], m);
+    assert.deepEqual(r.envelope, tree.envelope);
+  }
+  return r;
 }
 const close = (a: number, b: number, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol, `${a} is not ${b}`);
 await call({ type: "init" });
@@ -93,4 +102,20 @@ test("cad-tools worker: filling the closed housing gives one 60 mm cube with the
   assert.equal(r.wrap.solids, 1); assert.equal(r.instances.length, 1);
   const back = await call({ type: "export", options: { keep: [0], format: "stl", unit: "mm", schema: "AP214", names: "keep", colours: true, colourOf: {}, minSize: 0, removeShare: 0, holeMax: 0, tolerance: 0.01 } });
   assert.equal(new DataView(back.bytes.buffer).getUint32(80, true), 12, "a cube: 12 triangles");
+});
+
+test("cad-tools worker: a model arrives tree first, then meshes biggest first; repeated parts are read once", async () => {
+  replies.length = 0;
+  const m = await call({ type: "sample", which: "bolts2000" });
+  const mine = replies.filter((x) => x.req === req);
+  assert.equal(mine[0].stage, "tree", "the tree comes first");
+  assert.equal(mine.at(-1).type, "model", "the timings come last");
+  assert.equal(m.parts.length, 2); assert.equal(m.instances.length, 2001);
+  assert.equal(mine.find((x) => x.stage === "meshes").parts[0].id, m.instances[0].part, "the base plate (biggest) is meshed first");
+  const E = m.envelope; close(E.max[0] - E.min[0], 1500, 1e-3); close(E.max[2] - E.min[2], 21, 1e-3);
+});
+
+test("cad-tools worker: small parts in a big model get fewer triangles", async () => {
+  const m = await call({ type: "sample", which: "stress500" });
+  assert.ok(m.tris < 150000, `${m.tris} triangles (relative meshing gave 260,000)`);
 });

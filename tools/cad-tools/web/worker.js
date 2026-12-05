@@ -28,13 +28,10 @@ function readStep(text) {
   const t0 = performance.now();
   const doc = k.importXCAFFromSTEP(text);
   const t1 = performance.now();
-  const parts = new Map(), instances = []; let nodeId = 0, tris = 0;
+  const parts = new Map(), instances = []; let nodeId = 0;
   function part(proto, info) {
     if (parts.has(proto)) return parts.get(proto);
-    const shape = info.shapeHandle;
-    const mesh = shape != null ? k.meshShape(shape, { linearDeflection: 0.01, angularDeflection: 0.5, relative: true }) : null;
-    const p = { id: parts.size, name: info.name, color: info.hasColor ? info.color : null, shape, mesh, faces: null, props: null, defeatured: new Map() };
-    if (mesh) tris += mesh.triangleCount;
+    const p = { id: parts.size, name: info.name, color: info.hasColor ? info.color : null, shape: info.shapeHandle, faces: null, props: null, defeatured: new Map() };
     parts.set(proto, p); return p;
   }
   function walk(label, m, inherited) {
@@ -50,10 +47,17 @@ function readStep(text) {
     return node;
   }
   const tree = doc.getRoots().map((r) => walk(r, ID, null));
-  return { doc, tree, parts: [...parts.values()], instances, tris, times: { importMs: t1 - t0, meshMs: performance.now() - t1 } };
+  return { doc, tree, parts: [...parts.values()], instances, times: { importMs: t1 - t0, treeMs: performance.now() - t1 } };
 }
 
-function open(text, tDecode) {
+/**
+ * Reads a STEP file and sends the model in steps, so the page can show it while it is still being drawn:
+ * first the tree, placements and exact envelope ("progress", stage "tree"), then the parts' triangles in batches,
+ * biggest parts first ("progress", stage "meshes"), and last the timings (returned, sent by the caller).
+ * Triangles: deflection 1% of the part's own size, but never finer than 0.05% of the whole model's size, so small
+ * parts in a big assembly get fewer triangles (measuring always uses the exact surfaces, not the triangles).
+ */
+function open(text, tDecode, req) {
   if (model) { try { model.doc.close(); } catch { /* already closed */ } model = null; }
   model = readStep(text);
   // Exact envelope: each placed part's exact bounding box (surface extrema, not the triangles).
@@ -63,18 +67,31 @@ function open(text, tDecode) {
     const p = model.parts[ins.part]; if (p.shape == null) continue;
     const placed = k.transform(p.shape, ins.matrix), b = k.getBoundingBox(placed); k.release(placed);
     ins.box = b; ins.diag = Math.hypot(b.xmax - b.xmin, b.ymax - b.ymin, b.zmax - b.zmin);
+    p.size = Math.max(p.size || 0, ins.diag);
     mn = [Math.min(mn[0], b.xmin), Math.min(mn[1], b.ymin), Math.min(mn[2], b.zmin)];
     mx = [Math.max(mx[0], b.xmax), Math.max(mx[1], b.ymax), Math.max(mx[2], b.zmax)];
   }
-  const parts = model.parts.map((p) => p.mesh ? { id: p.id, name: p.name, positions: p.mesh.positions, normals: p.mesh.normals, indices: p.mesh.indices,
-    // faceGroups holds [first index, index count, hash] per face; the page wants triangles, so divide by 3.
-    groups: p.mesh.faceGroups ? Array.from(p.mesh.faceGroups).filter((_, i) => i % 3 !== 2).map((x) => x / 3) : null,
-    groupFace: p.mesh.faceGroupsIndexed ? Array.from(p.mesh.faceGroupsIndexed) : null } : { id: p.id, name: p.name });
-  const transfer = []; for (const p of parts) if (p.positions) transfer.push(p.positions.buffer.slice(0), p.normals.buffer.slice(0), p.indices.buffer.slice(0));
-  // Copies go to the page; the worker keeps its meshes for exports.
-  let i = 0; for (const p of parts) if (p.positions) { p.positions = new Float32Array(transfer[i++]); p.normals = new Float32Array(transfer[i++]); p.indices = new Uint32Array(transfer[i++]); }
-  return { msg: { type: "model", tree: model.tree, parts, instances: model.instances.map((x) => ({ part: x.part, node: x.node, matrix: x.matrix, color: x.color, diag: x.diag })),
-    tris: model.tris, heapMB: heap ? heap.buffer.byteLength / 1048576 : null, times: { decodeMs: tDecode, ...model.times, envMs: performance.now() - t1 }, envelope: { min: mn, max: mx } }, transfer };
+  const envelope = { min: mn, max: mx }, envMs = performance.now() - t1;
+  const instances = model.instances.map((x) => ({ part: x.part, node: x.node, matrix: x.matrix, color: x.color, diag: x.diag }));
+  post({ type: "progress", stage: "tree", req, tree: model.tree, parts: model.parts.map((p) => ({ id: p.id, name: p.name })), instances, envelope });
+  const t2 = performance.now(), D = Math.hypot(mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]) || 1;
+  const order = model.parts.filter((p) => p.shape != null).sort((a, b) => (b.size || 0) - (a.size || 0));
+  let batch = [], transfer = [], tBatch = performance.now(), tris = 0;
+  const flush = () => { if (batch.length) post({ type: "progress", stage: "meshes", req, parts: batch }, transfer); batch = []; transfer = []; tBatch = performance.now(); };
+  for (const p of order) {
+    const m = k.meshShape(p.shape, { linearDeflection: Math.max(0.01 * (p.size || D), 0.0005 * D), angularDeflection: 0.5, relative: false });
+    tris += m.triangleCount;
+    const positions = new Float32Array(m.positions), normals = new Float32Array(m.normals), indices = new Uint32Array(m.indices);
+    batch.push({ id: p.id, positions, normals, indices,
+      // faceGroups holds [first index, index count, hash] per face; the page wants triangles, so divide by 3.
+      groups: m.faceGroups ? Array.from(m.faceGroups).filter((_, i) => i % 3 !== 2).map((x) => x / 3) : null,
+      groupFace: m.faceGroupsIndexed ? Array.from(m.faceGroupsIndexed) : null });
+    transfer.push(positions.buffer, normals.buffer, indices.buffer);
+    if (performance.now() - tBatch > 150) flush();
+  }
+  flush();
+  return { type: "model", tris, heapMB: heap ? heap.buffer.byteLength / 1048576 : null,
+    times: { decodeMs: tDecode, ...model.times, envMs, meshMs: performance.now() - t2 }, envelope, partCount: model.parts.length, instanceCount: instances.length };
 }
 
 // ---------- measuring
@@ -236,17 +253,17 @@ self.onmessage = async (e) => {
       post({ type: "ready", req: m.req, ms: performance.now() - t0 });
     } else if (m.type === "open") {
       const t0 = performance.now(); const text = new TextDecoder().decode(m.bytes); const tDecode = performance.now() - t0;
-      const r = open(text, tDecode); post({ ...r.msg, req: m.req }, r.transfer);
+      post({ ...open(text, tDecode, m.req), req: m.req });
     } else if (m.type === "sample") {
       const t0 = performance.now(); const text = makeSample(k, m.which); const tMake = performance.now() - t0;
-      const r = open(text, 0); r.msg.times.makeMs = tMake; r.msg.stepBytes = text.length; post({ ...r.msg, req: m.req }, r.transfer);
+      const r = open(text, 0, m.req); r.times.makeMs = tMake; r.stepBytes = text.length; post({ ...r, req: m.req });
     } else if (m.type === "pick") post({ ...pick(m.instance, m.face), req: m.req });
     else if (m.type === "pair") post({ ...pair(m.a, m.b), req: m.req });
     else if (m.type === "export") { const r = exportFile(m.options); post({ type: "exported", req: m.req, ...r, size: r.bytes.length }, [r.bytes.buffer]); }
     else if (m.type === "wrap") {
       const t0 = performance.now();
       const w = m.mode === "skin" ? wrapSkin(m.visible, m.sewTol) : wrapSolid(m.keep);
-      const r = open(w.text, 0); post({ ...r.msg, req: m.req, wrap: { ...w, text: undefined, ms: performance.now() - t0 } }, r.transfer);
+      const r = open(w.text, 0, m.req); post({ ...r, req: m.req, wrap: { ...w, text: undefined, ms: performance.now() - t0 } });
     }
   } catch (err) { post({ type: "error", req: m.req, message: String((err && err.message) || err) }); }
 };
