@@ -6,7 +6,7 @@ https://halfbakedtools.com/tools/exercise-planner/.
 
 ## Status and next (5 Dec 2026)
 
-- **In review (5 Dec 2026):** defaults changed to up to 5 exercises and 2 suggestions (were 10 and 3), and later
+- **In review (5 Dec 2026):** defaults changed to up to 7 exercises and 2 suggestions (were 10 and 3), and later
   suggestions now share as few exercises as possible among equally good lists. On branch `exercise-planner-defaults`,
   waiting for the owner's preview approval before merging.
 - **Status:** alpha. "Show how" animations finished 23 Nov 2026: every exercise version has a how-to link and a

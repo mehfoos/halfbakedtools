@@ -102,7 +102,7 @@ export type Result = {
 const MAX_CANDIDATES = 30;
 const PER_TARGET = 3;
 const HARD_MAX_EXERCISES = 10;
-const DEFAULT_MAX_EXERCISES = 5;
+const DEFAULT_MAX_EXERCISES = 7;
 const DEFAULT_COUNT = 2;
 
 const MAX_SUGGESTIONS = 6;
