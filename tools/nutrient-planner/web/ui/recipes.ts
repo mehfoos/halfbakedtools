@@ -1,7 +1,7 @@
 // The recipes in a suggested option (see ../recipes.ts): shown when "Only combinations that include a recipe" is ticked.
 import { describeAmount } from "../solver.ts";
 import { perServing, type Recipe } from "../recipes.ts";
-import type { App, Item } from "./app.ts";
+import { cite, type App, type Item } from "./app.ts";
 import { esc, fmt } from "./dom.ts";
 
 const KCAL = (n: number | null | undefined) => (n == null ? "NA" : `${Math.round(n)} kcal`);
@@ -23,6 +23,7 @@ export function includedRecipesHtml(app: App, items: Item[]): string {
       <p class="small sans">${list.join(", ")}.</p>
       <p class="small sans muted">Per serving: ${KCAL(v.energy)} · ${GRAMS(v.protein)} protein · ${GRAMS(v.fat)} fat · ${GRAMS(v.carbohydrate)} carbohydrate · ${GRAMS(v.fibre)} fibre</p>
       <p class="small sans">${r.steps.map(esc).join(" ")}</p>
+      ${r.safety?.length ? `<p class="small sans"><b>Food safety:</b> ${r.safety.map((s) => `${esc(s.text)} ${cite(s.ref)}`).join(" ")}</p>` : ""}
       <p class="small sans muted">${esc(r.source.note)}</p></li>`;
   }).join("");
   return `<details class="recipe-ideas"><summary>Recipes in this option (${chosen.length})</summary><ul class="recipes">${cards}</ul></details>`;

@@ -12,6 +12,8 @@ export type Recipe = {
   diet: "meat" | "vegetarian" | "vegan";
   source: { kind: string; note: string };
   ingredients: RecipeIngredient[]; steps: string[];
+  /** Food-safety steps from cited rules (pipeline/recipes/safety.json), by the kinds of food in the recipe. */
+  safety?: { id: string; text: string; ref: string }[];
 };
 /**
  * Lowercased keys for the loaded foods: each food's id, its own record ("usda:172421", "cofid:13-661"), and, for a
