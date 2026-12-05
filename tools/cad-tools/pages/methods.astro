@@ -73,12 +73,13 @@ const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
 
   <h2>Software and licences</h2>
   <ul class="prose small">
-    <li>OpenCascade Technology, compiled to WebAssembly by occt-wasm 5.24.1: the compiled engine is under the LGPL 2.1 with the Open CASCADE exception (<a href={lic("occt-wasm-LICENSE_LGPL_21.txt")}>LGPL 2.1</a>, <a href={lic("occt-wasm-OCCT_LGPL_EXCEPTION.txt")}>exception</a>; it includes RapidJSON, <a href={lic("occt-wasm-LICENSE_RAPIDJSON.txt")}>licence</a>). Where its source is: <a href={lic("occt-wasm-SOURCE.txt")}>source note</a>. It is served as separate files, so it can be replaced. occt-wasm's own code: <a href={lic("occt-wasm-LICENSE-MIT.txt")}>MIT</a> or <a href={lic("occt-wasm-LICENSE-APACHE.txt")}>Apache 2.0</a>.</li>
+    <li>OpenCascade Technology, compiled to WebAssembly by occt-wasm 5.24.1: the compiled engine is under the LGPL 2.1 with the Open CASCADE exception (<a href={lic("occt-wasm-LICENSE_LGPL_21.txt")}>LGPL 2.1</a>, <a href={lic("occt-wasm-OCCT_LGPL_EXCEPTION.txt")}>exception</a>; it includes RapidJSON, <a href={lic("occt-wasm-LICENSE_RAPIDJSON.txt")}>licence</a>). Where its source is: <a href={lic("occt-wasm-SOURCE.txt")}>source note</a>; our own copy of the exact source (and the compiled package) is kept in <a href="https://github.com/mehfoos/halfbakedtools/releases/tag/cad-engine-occt-wasm-5.24.1">this site's repository</a>. It is served as separate files, so it can be replaced. occt-wasm's own code: <a href={lic("occt-wasm-LICENSE-MIT.txt")}>MIT</a> or <a href={lic("occt-wasm-LICENSE-APACHE.txt")}>Apache 2.0</a>.</li>
     <li>three.js 0.187.0, with its loaders and exporters: <a href={lic("three-LICENSE.txt")}>MIT</a>. fflate (zipping): MIT.</li>
   </ul>
 
   <h2>Changes</h2>
   <ul class="prose small">
+    <li><strong>5 December 2026:</strong> our own copy of the engine's source kept with this site's code.</li>
     <li><strong>5 December 2026:</strong> offline copy: one HTML file to download and run from your own disk; its security policy blocks every connection.</li>
     <li><strong>5 December 2026:</strong> the CAD engine moved into a locked-down frame, so the page no longer allows run-time code.</li>
     <li><strong>5 December 2026:</strong> measured faces are highlighted, with the axis and end circles of holes and arcs.</li>

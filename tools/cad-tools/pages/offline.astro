@@ -84,6 +84,7 @@ const built = new Date().toISOString().slice(0, 10);
       <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
       <Workspace methodsHref={`${SITE}/tools/cad-tools/methods/`} />
       <details class="small"><summary>Licences of the software packed in this file</summary>
+        <p>Source of the CAD engine (exact version): <a href="https://github.com/mehfoos/halfbakedtools/releases/tag/cad-engine-occt-wasm-5.24.1">https://github.com/mehfoos/halfbakedtools/releases/tag/cad-engine-occt-wasm-5.24.1</a>.</p>
         {licences.map(([t, text]) => <><h3>{t}</h3><pre style="white-space:pre-wrap;font-size:12px">{text}</pre></>)}
       </details>
     </main>
