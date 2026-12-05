@@ -20,7 +20,7 @@ export type Body = BodyOf<BodyCode>;
 // once: the JGZ summary points parents to Thuisarts.
 export const BODIES: Body[] = [
   { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-soothing-crying-baby"] },
-  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-colic"] },
+  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-colic", "hse-why-babies-cry"] },
   { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-colic-relief"] },
   { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-colic-crying"] },
   { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-crying-babies"] },
@@ -30,7 +30,7 @@ export const BODIES: Body[] = [
   { code: "SPF", name: "Santé publique France", country: "France", refs: ["spf-calmer-pleurs"] },
   { code: "NZFH", name: "National Centre for Early Prevention", country: "Germany", refs: ["nzfh-schreibabys"] },
   { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-baby-colic"] },
-  { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-spadbarnskolik"] },
+  { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-spadbarnskolik", "se-1177-nar-sma-barn-skriker"] },
   { code: "HNZ", name: "Health New Zealand (Te Whatu Ora)", country: "New Zealand", refs: ["healthnz-power-to-protect"] },
   { code: "BR", name: "Ministry of Health (Ministério da Saúde)", country: "Brazil", refs: ["br-caderneta-crianca-7ed"] },
   { code: "TWN", name: "Health Promotion Administration", country: "Taiwan", refs: ["hpa-child-health-handbook-2026"] },
@@ -49,11 +49,13 @@ export type Point = PointOf<BodyCode, Section>;
 
 const T = true;
 const THU = ["thuisarts-baby-huilt"], JGZ = ["jgz-excessief-huilen-2025"];
+// HSE and 1177 each have a second, general page on crying, cited only by H3: every other point cites the colic page.
+const HSEC = ["hse-colic"], KOLIK = ["se-1177-spadbarnskolik"];
 
 export const POINTS: Point[] = [
   // What's normal at this age
   { id: "N1", section: "normal", text: "Crying is normal. It is how babies tell you they need something.",
-    says: { NHS: T, AAP: T, CPS: T, RCN: T, NL: T, SST: T, AEP: T, SPF: T, "1177": T, HNZ: T, BR: T, TWN: T, UY: T, UNICEF: T },
+    says: { NHS: T, AAP: T, CPS: T, RCN: T, NL: T, SST: T, AEP: T, SPF: T, "1177": KOLIK, HNZ: T, BR: T, TWN: T, UY: T, UNICEF: T },
     note: "HNZ says crying is normal, not that it signals a need." },
   { id: "N2", section: "normal", text: "Crying usually increases over the first few weeks, then gradually lessens.",
     says: { NHS: T, AAP: T, CPS: T, RCN: T, NL: T, SST: T, SPF: T, UNICEF: T },
@@ -78,9 +80,9 @@ export const POINTS: Point[] = [
       UNICEF: "Two or more hours a day is common by one month.",
     } },
   { id: "N4", section: "normal", text: "Crying is often worse in the late afternoon or evening.",
-    says: { NHS: T, HSE: T, AAP: T, SST: T, AEP: T, HPB: T, "1177": T, UY: T } },
+    says: { NHS: T, HSE: HSEC, AAP: T, SST: T, AEP: T, HPB: T, "1177": KOLIK, UY: T } },
   { id: "N5", section: "normal", text: "Colic, long bouts of crying in a baby who is otherwise well, usually settles within a few months.",
-    says: { HSE: T, AAP: T, CPS: T, SST: T, AEP: T, HPB: T, "1177": T, UY: T, UNICEF: T },
+    says: { HSE: HSEC, AAP: T, CPS: T, SST: T, AEP: T, HPB: T, "1177": KOLIK, UY: T, UNICEF: T },
     note: "Bodies define colic in slightly different ways (how long and how often the crying must happen). If your baby cries a lot, bodies say to see a doctor, nurse or health visitor, and some say to get medical advice straight away for a baby who cries constantly and can't be comforted or whose cry sounds unusual: see When to get help. HSE: your baby should be feeding well and gaining weight even if they have colic. HPB describes colic as crying in an otherwise well-fed, healthy baby. 1177: a baby may cry because they need more milk, even if you breastfeed often; talk to your child health centre, where your baby can be weighed. If you aren't sure your baby is getting enough milk, talk to your midwife, health visitor or nurse.",
     detail: {
       HSE: "Usually ends by 4 months; sometimes lasts until 6 months.",
@@ -94,11 +96,11 @@ export const POINTS: Point[] = [
       UNICEF: "Usually goes away by 6 months.",
     } },
   { id: "N6", section: "normal", text: "About 1 in 5 babies cry much more than most; this is often called colic.",
-    says: { HSE: T, AAP: T, RCN: T, AEP: T } },
+    says: { HSE: HSEC, AAP: T, RCN: T, AEP: T } },
   { id: "N7", section: "normal", text: "Crying is rarely caused by an illness.",
     says: { NL: T, SPF: T, UY: T },
     detail: { NL: "JGZ: no medical cause in 95 of 100 babies who cry a lot. Thuisarts: a physical cause is found in 5 of 100." },
-    note: "UY gives no figure: most of the time the reason is found quickly, and sometimes crying could be linked to an illness. The Dutch figure is for babies who cry a lot. Bodies still say to see a doctor, nurse or health visitor if your baby cries a lot or you aren't sure why, and to trust your instincts; and some say that a cry that can't be comforted, or doesn't sound like your baby's usual cry, can be a sign of illness: see When to get help." },
+    note: "UY gives no figure: most of the time the reason is found quickly, and sometimes crying could be linked to an illness. The Dutch figure is for babies who cry a lot. Bodies still say to see a doctor, nurse or health visitor if your baby cries a lot or you aren't sure why, and to trust your instincts; and some say that constant crying that can't be comforted, or a cry that doesn't sound like your baby's usual cry, can be a sign of illness: see When to get help." },
   { id: "N10", section: "normal", text: "Your baby isn't crying to annoy you or to be naughty.",
     says: { SST: T, SPF: T, HNZ: T },
     note: "SST: never to annoy or tease you. SPF: not to annoy you or out of whim. HNZ: crying doesn't mean your baby is naughty." },
@@ -115,31 +117,31 @@ export const POINTS: Point[] = [
     says: { RCN: T, NL: THU, SST: T, SPF: T, BR: T, TWN: T, UY: T, UNICEF: T, WHO: T },
     note: "WHO's guideline is about \"responsive care\" in the first 3 years in general, not about crying. BR, TWN and UY speak of comfort and responding to needs, not of how quickly." },
   { id: "N9", section: "normal", text: "Picking up or comforting your baby won't spoil them.",
-    says: { HSE: T, CPS: T, RCN: T, BR: T, UY: T } },
+    says: { HSE: HSEC, CPS: T, RCN: T, BR: T, UY: T } },
 
   // Soothing ideas
   { id: "S1", section: "soothing", text: "Hold, cuddle or carry your baby close, for example in a sling or carrier.",
-    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, AEP: T, SPF: T, HPB: T, "1177": T, HNZ: T, BR: T, UY: T, UNICEF: T },
+    says: { NHS: T, HSE: HSEC, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, AEP: T, SPF: T, HPB: T, "1177": KOLIK, HNZ: T, BR: T, UY: T, UNICEF: T },
     note: "If you use a sling or carrier, keep your baby upright and held close, with their face visible and uncovered and their chin off their chest, and take them out to feed (NHS): see Safe sleep, Out and about, for each body's rules." },
   { id: "S2", section: "soothing", text: "Try gentle movement, such as rocking, walking with your baby, or a ride in the pram or car.",
-    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, SST: T, AEP: T, SPF: T, HPB: T, HNZ: T, UNICEF: T },
+    says: { NHS: T, HSE: HSEC, AAP: T, CPS: T, RCN: T, SST: T, AEP: T, SPF: T, HPB: T, HNZ: T, UNICEF: T },
     note: "RCN: go for a drive only if you're not too tired. If your baby falls asleep in a car seat, move them to a firm, flat surface, on their back, as soon as you can; bodies differ on whether a baby can sleep on in a pram: see Safe sleep, Out and about. HPB also suggests an infant swing: a swing isn't for sleep either." },
   { id: "S3", section: "soothing", text: "Try calming sounds, such as talking, singing, soft music or steady background noise (\"white noise\").",
-    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, SPF: T, HPB: T, HNZ: T, TWN: T, UNICEF: T },
+    says: { NHS: T, HSE: HSEC, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, SPF: T, HPB: T, HNZ: T, TWN: T, UNICEF: T },
     note: "HSE says there is no scientific research behind some of these ideas, but some parents find them helpful. On white noise, the Netherlands Youth Institute says keep it quiet, at least 30 cm from your baby, and only for short spells: see Safe sleep." },
   { id: "S4", section: "soothing", text: "Cut down stimulation: a quiet room and dim lights.",
-    says: { HSE: T, CPS: T, RCN: T, SST: T, SPF: T } },
+    says: { HSE: HSEC, CPS: T, RCN: T, SST: T, SPF: T } },
   { id: "S5", section: "soothing", text: "A warm bath may help.",
-    says: { NHS: T, HSE: T, CPS: T, RCN: T, "1177": T, HNZ: T },
+    says: { NHS: T, HSE: HSEC, CPS: T, RCN: T, "1177": KOLIK, HNZ: T },
     note: "NHS: it calms some babies but makes others cry more. 1177 suggests a bath just before the time your baby usually starts crying. HNZ: never leave your baby alone in the bath." },
   { id: "S6", section: "soothing", text: "Stroke or gently massage your baby's back or tummy. Some bodies also suggest holding your baby tummy-down along your arm or across your lap.",
-    says: { NHS: T, HSE: T, AAP: T, RCN: T, AEP: T, SPF: T, HPB: T, "1177": T, HNZ: T, TWN: T, UY: T, UNICEF: T },
+    says: { NHS: T, HSE: HSEC, AAP: T, RCN: T, AEP: T, SPF: T, HPB: T, "1177": KOLIK, HNZ: T, TWN: T, UY: T, UNICEF: T },
     note: "AAP: if your baby falls asleep lying tummy-down across your knees, put them in their cot on their back. On their feeding and tummy-time pages, 1177 says don't leave your baby alone while they lie on their tummy, and HSE says don't let your baby sleep on their tummy: gently roll them onto their back straight away. NHS, HPB, UNICEF, UY, AEP and SPF suggest a tummy-down hold without giving a limit of their own. HSE on tummy massage: before your baby is likely to cry, and not after a feed." },
   { id: "S7", section: "soothing", text: "Wrapping (swaddling) your baby safely may help them feel secure.",
     says: { AAP: T, CPS: T, RCN: T, NL: JGZ, SST: T, AEP: T, HNZ: T },
     note: "SST: loosen the wrap while the baby sleeps, to avoid overheating. AEP says only \"wrapped in a blanket\". HNZ: a lightweight blanket. See also the safety point on when to stop wrapping." },
   { id: "S8", section: "soothing", text: "Let your baby suck: at the breast, or on a dummy (pacifier).",
-    says: { NHS: T, AAP: T, CPS: T, RCN: T, SST: T, HPB: T, "1177": T, BR: T },
+    says: { NHS: T, AAP: T, CPS: T, RCN: T, SST: T, HPB: T, "1177": KOLIK, BR: T },
     note: "SST: a dummy once breastfeeding is going well. 1177: a dummy if your baby clearly needs to suck. BR: at the breast; it advises against dummies, because they can get in the way of breastfeeding." },
   { id: "S9", section: "soothing", text: "Skin-to-skin contact: hold your baby against your bare chest.",
     says: { SST: T, SPF: T, BR: T, UNICEF: T },
@@ -155,31 +157,31 @@ export const POINTS: Point[] = [
 
   // Feeding-related
   { id: "F1", section: "feeding", text: "Burp (wind) your baby during or after feeds.",
-    says: { HSE: T, NL: THU, AEP: T, HPB: T, "1177": T, HNZ: T },
+    says: { HSE: HSEC, NL: THU, AEP: T, HPB: T, "1177": KOLIK, HNZ: T },
     note: "HNZ suggests burping without saying when." },
   { id: "F2", section: "feeding", alsoIn: ["help"], text: "Talk to a doctor, nurse or health visitor before changing feeds, formula or a breastfeeding parent's diet.",
-    says: { HSE: T, AAP: T, CPS: T, AEP: T, "1177": T },
+    says: { HSE: HSEC, AAP: T, CPS: T, AEP: T, "1177": KOLIK },
     note: "CPS: changing how you feed probably won't help the crying. AAP lists cutting foods from a breastfeeding parent's diet as something to try, after talking to a paediatrician. HSE and 1177 suggest a breastfeeding parent avoids caffeine. 1177: don't cut foods from your baby's or your own diet without a doctor." },
 
   // Looking after yourself
   { id: "P1", section: "yourself", text: "Share the care: take turns with a partner, and ask family or friends to help.",
-    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, AEP: T, SPF: T, HPB: T, "1177": T, HNZ: T, TWN: T, UNICEF: T } },
+    says: { NHS: T, HSE: HSEC, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, AEP: T, SPF: T, HPB: T, "1177": KOLIK, HNZ: T, TWN: T, UNICEF: T } },
   { id: "P9", section: "yourself", text: "When someone else looks after your baby, choose people you trust.",
     says: { CPS: T, HNZ: T, UNICEF: T },
     note: "HNZ: only leave your baby with people you trust. CPS: someone you trust who has experience with babies." },
   { id: "P2", section: "yourself", safety: true, alsoIn: ["safety"], text: "If you feel you can't cope, put your baby down somewhere safe, such as their cot, and step away for a few minutes.",
-    says: { NHS: T, AAP: T, CPS: T, RCN: T, SST: T, SPF: T, "1177": T, HNZ: T, UNICEF: T },
+    says: { NHS: T, AAP: T, CPS: T, RCN: T, SST: T, SPF: T, "1177": KOLIK, HNZ: T, UNICEF: T },
     note: "UNICEF suggests 5 to 10 minutes; NHS gives 10 minutes as an example. AAP and SPF: lay your baby on their back; SPF adds, with nothing around them in the cot." },
   { id: "P8", section: "yourself", text: "Have a plan for what you will do if the crying gets too much for you.",
     says: { CPS: T, HNZ: T },
     note: "CPS: write it down or tell someone about it." },
   { id: "P3", section: "yourself", text: "It isn't your fault, and it will pass.",
-    says: { HSE: T, CPS: T, SST: T, AEP: T, HPB: T, "1177": T, TWN: T, UY: T, UNICEF: T },
+    says: { HSE: HSEC, CPS: T, SST: T, AEP: T, HPB: T, "1177": KOLIK, TWN: T, UY: T, UNICEF: T },
     note: "AEP, HPB, SST, UY and UNICEF say only that it passes; TWN says only that it isn't your fault." },
   { id: "P4", section: "yourself", text: "Look after yourself, for example by resting when you can, eating and drinking, and taking breaks.",
-    says: { HSE: T, CPS: T, RCN: T, SST: T, AEP: T, "1177": T, UNICEF: T } },
+    says: { HSE: HSEC, CPS: T, RCN: T, SST: T, AEP: T, "1177": KOLIK, UNICEF: T } },
   { id: "P5", section: "yourself", alsoIn: ["help"], text: "Talk to a doctor, nurse or health visitor if you feel low, anxious, angry or exhausted.",
-    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: T, SST: T, SPF: T, NZFH: T, "1177": T, HNZ: T, UNICEF: T },
+    says: { NHS: T, HSE: HSEC, AAP: T, CPS: T, RCN: T, NL: T, SST: T, SPF: T, NZFH: T, "1177": KOLIK, HNZ: T, UNICEF: T },
     note: "HNZ lists your midwife, doctor or Well Child provider, and helplines, for help with coping, without naming particular feelings." },
   { id: "P6", section: "yourself", text: "Try to calm yourself first.",
     says: { CPS: T, RCN: T, SST: T, SPF: T, HNZ: T, UY: T, UNICEF: T },
@@ -187,7 +189,7 @@ export const POINTS: Point[] = [
 
   // Safety
   { id: "X1", section: "safety", safety: true, text: "Never shake a baby.",
-    says: { NHS: T, AAP: T, CPS: T, RCN: T, NL: JGZ, SST: T, SPF: T, "1177": T, HNZ: T, TWN: T, UNICEF: T },
+    says: { NHS: T, AAP: T, CPS: T, RCN: T, NL: JGZ, SST: T, SPF: T, "1177": KOLIK, HNZ: T, TWN: T, UNICEF: T },
     note: "TWN says never shake your baby violently." },
   { id: "X8", section: "safety", safety: true, text: "If you think your baby has been shaken, get medical help straight away. Don't let fear or shame stop you.",
     says: { HNZ: T, TWN: T },
@@ -221,19 +223,19 @@ export const POINTS: Point[] = [
   // When to get help (general advice only; medical signs are signposted, see SIGNPOST). H3 is the one exception in
   // this topic (DECISIONS.md, 5 Dec 2026): it repeats only what bodies say about the crying itself.
   { id: "H1", section: "help", text: "See a doctor, nurse or health visitor if your baby cries a lot, or if you are not sure why they are crying.",
-    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: T, SST: T, AEP: T, NZFH: T, HPB: T, "1177": T, TWN: T, UY: T, UNICEF: T },
+    says: { NHS: T, HSE: HSEC, AAP: T, CPS: T, RCN: T, NL: T, SST: T, AEP: T, NZFH: T, HPB: T, "1177": KOLIK, TWN: T, UY: T, UNICEF: T },
     note: "UY: if your baby is persistently irritable and can't be comforted. TWN: if you can't work out why, ask experienced family and friends, or a professional." },
-  { id: "H3", section: "help", safety: true, alsoIn: ["normal"], text: "If your baby cries constantly and can't be comforted, or their cry doesn't sound like their usual cry (for example weak, high-pitched, whimpering or moaning), it can be a sign of illness: get medical advice. Some bodies say to do this straight away, or to go to an emergency department.",
-    says: { NHS: T, HSE: T, "1177": T, UY: T },
-    note: "This point repeats only what bodies say about the crying itself. The other signs of illness they list (such as fever, feeding, vomiting, rash or breathing) aren't listed on this site: see the bodies' own pages, linked below. 1177 says the same of crying that comes in bouts and can't be comforted, especially in the week after the rotavirus vaccine. HSE and 1177 say this on their pages about colic. Colic is long bouts of crying, often in the evening, in a baby who is otherwise well; AAP, RCN and SST say to have a baby with colic checked by a doctor, so that other causes are ruled out. SST (babies under 1 year, p. 114): contact the doctor straight away if your baby is, for example, listless, whimpering, won't eat or sleeps most of the time.",
+  { id: "H3", section: "help", safety: true, alsoIn: ["normal"], text: "If your baby cries constantly and can't be comforted, or their cry doesn't sound like their usual cry (for example weak, high-pitched, whimpering or moaning), it can be a sign of illness: get medical advice. Some bodies say to do this straight away, or to go to an emergency department. One body says the same of crying that comes at intervals and can't be comforted, especially in the week after the rotavirus vaccine.",
+    says: { NHS: T, HSE: ["hse-colic", "hse-why-babies-cry"], "1177": ["se-1177-spadbarnskolik", "se-1177-nar-sma-barn-skriker"], UY: T },
+    note: "This point repeats only what bodies say about the crying itself. The other signs of illness they list (such as fever, feeding, vomiting, rash or breathing) aren't listed on this site: see the bodies' own pages, linked under When to get help. The body that names crying at intervals is 1177. HSE and 1177 name the emergency department on their pages about colic; their general pages on crying say less: HSE to talk to your GP if the crying seems unusual, 1177 to contact a health centre or out-of-hours clinic straight away. Colic is long bouts of crying, often in the evening, in a baby who is otherwise well; AAP, RCN and SST say to have a baby with colic checked by a doctor, so that other causes are ruled out. SST (babies under 1 year, p. 114): contact the doctor straight away if your baby is, for example, listless, whimpering, won't eat or sleeps most of the time.",
     detail: {
       NHS: "If your baby is crying constantly and you cannot console or distract them, or the cry does not sound like their normal cry, it can be a sign they're ill. Contact your GP or call NHS 111 if they have signs of being unwell, such as a high temperature or not being interested in feeding. The page lists the signs for calling 999.",
-      HSE: "Under urgent advice on its colic page: bring your baby to the emergency department if they are crying inconsolably, or have a weak or high-pitched cry.",
-      "1177": "On its colic page: contact an emergency department straight away if your baby cries in bouts and can't be comforted, especially if they had the rotavirus vaccine in the past week, or if your baby isn't their usual self: for example listless, not wanting to eat, crying in a different way, whimpering or moaning.",
+      HSE: "Under urgent advice on its colic page: bring your baby to the emergency department if they are crying inconsolably, or have a weak or high-pitched cry. Under non-urgent advice on its page on why babies cry: talk to your GP if the crying seems unusual, or you're worried your baby may be ill.",
+      "1177": "On its colic page: contact an emergency department straight away if your baby cries at intervals and can't be comforted, especially if they had the rotavirus vaccine in the past week, or if your baby isn't their usual self: for example listless, not wanting to eat, crying in a different way, whimpering or moaning. On its general page on crying (newborn to about 1 year): contact a health centre or out-of-hours clinic straight away, or an emergency department if they are closed, if your baby cries intensely or at intervals and can't be comforted, cries for large parts of the day, cries in a different way from usual (for example whimpers or moans), or isn't their usual self.",
       UY: "See the doctor if your baby is persistently irritable and can't be comforted. The cry of a baby who is ill is usually different, and almost always comes with other warning signs, so it helps to know how your baby usually behaves.",
     } },
   { id: "H9", section: "help", text: "Trust your instincts: if you feel something is wrong, get help.",
-    says: { NHS: T, HSE: T, HNZ: T, BR: T },
+    says: { NHS: T, HSE: HSEC, HNZ: T, BR: T },
     note: "BR: if you think something isn't right, insist that a professional examines your baby." },
 ];
 
@@ -241,9 +243,9 @@ export const POINTS: Point[] = [
 // The one exception is H3 above (what bodies say about the crying itself).
 export const SIGNPOST = {
   // When to get help: fever, feeding, vomiting, the sound of the cry, blood in poo, floppiness, breathing, falls.
-  help: { says: { NHS: T, HSE: T, CPS: T, NL: JGZ, AEP: T, SPF: T, HPB: T, "1177": T, UY: T } as Point["says"] },
+  help: { says: { NHS: T, HSE: HSEC, CPS: T, NL: JGZ, AEP: T, SPF: T, HPB: T, "1177": KOLIK, UY: T } as Point["says"] },
   // Remedies and products (gripe water, drops, herbal remedies, manipulation, tubes).
-  remedies: { says: { HSE: T, CPS: T, AEP: T, HPB: T } as Point["says"] },
+  remedies: { says: { HSE: HSEC, CPS: T, AEP: T, HPB: T } as Point["says"] },
 };
 
 // Sections are this topic's own groups. Each belongs to one theme of the age page (themes.ts); a point can also be

@@ -550,6 +550,50 @@
       "ownerCopy": [{"file": "spf_developpement-du-langage.html", "sha256": "cd656702fa8f242a1176ddcf2130de46bb40a237222976f80633320387c97b4b"}]
     },
     {
+      "id": "hse-why-babies-cry",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Why babies cry",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 11 Nov. 2025; next review due 11 Nov. 2028.",
+      "url": "https://www2.hse.ie/babies-children/parenting-advice/caring-for-a-new-baby/why-babies-cry/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents of crying babies: the 0-3 months point on a cry that can't be comforted or doesn't sound usual (5 Dec 2026), and 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_why-babies-cry.html",
+          "sha256": "5c98f8218a044273f94c1b7f898d39102d1955fa87b8c958818307ea8f31cd63"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-nar-sma-barn-skriker",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "När små barn skriker",
+      "style": "quoted",
+      "post": "1177.se (Sweden), updated 2 Nov. 2022; editor J. Magnusson Österberg; reviewer M. Wallberg. In Swedish. The owner's copy was saved from the Blekinge regional address of this page.",
+      "url": "https://www.1177.se/barn--gravid/att-skota-ett-nyfott-barn/nar-sma-barn-skriker/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents of crying babies: the 0-3 months point on a cry that can't be comforted or doesn't sound usual (5 Dec 2026), and 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_nar-sma-barn-skriker.html",
+          "sha256": "21e89987393c19705ba388faca4ae7d215f7ac8ec3f3f08aab5ec1d1f8e34188"
+        }
+      ]
+    },
+    {
       "id": "nhs-bf-first-days",
       "pre": "NHS,",
       "title": "Breastfeeding: the first few days",
