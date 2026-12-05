@@ -52,25 +52,39 @@ First topic: crying, 0 to 3 months.
 - **In-place reference pop-up:** live since 5 Dec 2026 (owner approved both previews). A tap on a citation shows that
   reference beside it, with a link to the full entry in the reference list. It began in this tool's folder and now
   lives in the shared site code (`site/src/components/RefPopup.astro`), on every tool (`docs/DECISIONS.md`).
-- **After that:** an age chooser on the tool page, each age page with its own themes, and an age range on each
-  point so points that hold at several ages (such as safe sleep) are reused after a check for each age. Next band
-  per the scope doc: 3–6 months, once the bodies' own age splits are checked.
+- **Age chooser (5 Dec 2026), on branch `parenting-age-chooser`, awaiting the owner's OK on the preview:** the first
+  page lists each age band with its themes, linking straight into that age's page; 0 to 3 months moves to
+  `/tools/parenting-advice-finder/0-3-months/` (old links to a theme or point on the first page are sent on). The page
+  body is a shared component (`components/AgePage.astro`), so a new band is a short page file, `web/age-<band>.ts`
+  and its topic modules, listed in `web/bands.ts` and `web/ages.ts`. A point can show each body's own age range
+  (`range`) and link back to the point it repeats from an earlier band (`carriedFrom`); the reference order is
+  worked out across all age pages. No advice changed.
+- **Next band: 3 to 6 months** (thread "Gather Parenting sources for 3–6 months"): owner's copies are being saved
+  and read; its age rule is the owner's decision of 5 Dec 2026 (count bands covering all of 3–6 months, or starting
+  at 4 months and running to 6 months or later; each body's own range shown on the point). The first page lists it
+  as "being prepared" until its page exists (`live: true` in `web/bands.ts`).
 - **Open:** most sources' licences "Not yet checked" (matters only for public copies, of which there are none);
   re-checking Find A Helpline (scope doc).
 
 ## Files
 
 - `tool.json`: name, summary, tagline, order, topic, status and pages
-- `pages/index.astro`: the age page, 0 to 3 months (worried box, contents, themes, tap-to-open points, About section)
+- `pages/index.astro`: the first page: each age band with its themes (and the worried box)
+- `pages/0-3-months.astro`: the 0 to 3 months page (passes its topics and flags to `components/AgePage.astro`)
+- `components/AgePage.astro`: an age page's body (worried box, contents, themes, tap-to-open points, About section)
+- `components/Worried.astro`: the "If you're worried right now" box, the same on every page
 - `pages/methods.astro`: bodies, how points were chosen and labelled, what is left out, what was checked
-- `web/age-0-3m.ts`: the 0–3 months page's topics and its reference order
+- `web/bands.ts`: the age bands and whether each is live
+- `web/ages.ts`: every live age page, and the order references are first cited across them
+- `web/age-0-3m.ts`: the 0–3 months page's topics
 - `web/points.ts`: shared types and the label rules
 - `web/sleep-0-3m.ts`: sleep and settling's points, bodies and flags
 - `web/play-0-3m.ts`: play, bonding and development's points, bodies, signposts and flags
+- `web/feeding-0-3m.ts`: feeding behaviour's points, bodies, signposts and flags
 - `web/crying-0-3m.ts`: the crying topic's points, which bodies say each, notes and per-body figures; labels are worked out
   from the bodies by `labelFor()`
 - `web/themes.ts`: the themes of the age page and how topics' sections and points are filed under them (many-to-many)
-- `references.json`: references in order of first citation on the topic page (a test checks this)
+- `references.json`: references in order of first citation across the age pages (a test checks this)
 - `DECISIONS.md`, `VERIFICATION.md`
 
 ## How the content was made
