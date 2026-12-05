@@ -8,7 +8,8 @@ further alternatives, so a recipe written with Blended foods also works when ano
 the first alternative that is among its loaded foods; a recipe is offered only when every ingredient has one.
 
 The build checks every food exists, each alternative's state matches its own name, amounts and servings are positive,
-and works out the diet (the most restrictive over every alternative). A recipe's nutrients are NOT stored: the page
+works out the diet (the most restrictive over every alternative), and adds the cited food-safety steps from
+safety.json that match the kinds of food in the recipe (refusing a recipe with a kind no cited rule covers). A recipe's nutrients are NOT stored: the page
 adds up its ingredients' values from the table in use, under the person's chosen standard, so they match the Planner's.
 
 Run: python3 -I tools/nutrient-planner/pipeline/recipes/build_recipes.py
@@ -24,6 +25,7 @@ HERE = Path(__file__).resolve().parent
 TOOL = HERE.parents[1]
 FOODS = TOOL / "data/foods"
 OUT = TOOL / "data/recipes/recipes.json"
+SAFETY = HERE / "safety.json"
 
 STATES = ("raw", "dry", "cooked", "as sold")
 DIET_RANK = {"meat": 0, "vegetarian": 1, "vegan": 2}   # the most restrictive ingredient decides the recipe's diet
@@ -33,6 +35,45 @@ RAW_WORDS = re.compile(r"\b(raw|uncooked|dry|dried|unprepared)\b", re.I)
 
 class RecipeError(ValueError):
     pass
+
+
+POULTRY_PORK = re.compile(r"\b(chicken|turkey|duck|goose|poultry|pork)\b", re.I)
+MINCE = re.compile(r"\b(mince|minced|burgers?|ground)\b", re.I)
+
+
+def kinds_of(food: dict, state: str) -> set[str]:
+    """The kinds of food, for the food-safety rules, that one ingredient is (from its category, group and name)."""
+    text, group = f"{food['name']} {food.get('group') or ''}", (food.get("group") or "").lower()
+    kinds = {"cooked"} if state == "cooked" else set()
+    if food.get("cat") == "meat":
+        kinds.add("meat")
+        if POULTRY_PORK.search(text):
+            kinds.add("poultry-pork")
+        if MINCE.search(text):
+            kinds.add("mince")
+    if food.get("cat") == "fish":
+        kinds.add("fish")
+    if group.startswith("egg"):
+        kinds.add("egg")
+    if group.startswith("rice") and state == "cooked":
+        kinds.add("rice")
+    animal = kinds & {"meat", "fish", "egg"}
+    if animal and (state == "raw" or (state == "as sold" and RAW_WORDS.search(text))):
+        kinds.add("raw-animal")
+    if food.get("cat") == "pulses" and state == "dry":
+        kinds.add("dry-pulses")
+    return kinds
+
+
+def load_safety(path: Path = SAFETY) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def safety_steps(kinds: set[str], rules: dict, rid: str) -> list[dict]:
+    """The cited food-safety steps for a recipe holding these kinds of food; refuses kinds no rule covers."""
+    for k in sorted(kinds & set(rules["refused"])):
+        raise RecipeError(f"{rid}: holds {rules['refused'][k]}")
+    return [{"id": r["id"], "text": r["text"], "ref": r["ref"]} for r in rules["rules"] if kinds & set(r["when"])]
 
 
 def check_state(food: dict, state: str, where: str):
@@ -71,7 +112,8 @@ def load_foods(folder: Path = FOODS) -> dict:
     return out
 
 
-def build_one(src: dict, foods: dict) -> dict:
+def build_one(src: dict, foods: dict, rules: dict | None = None) -> dict:
+    rules = rules or load_safety()
     rid = src.get("id", "?")
     for key in ("id", "title", "servings", "source", "ingredients", "steps"):
         if key not in src:
@@ -80,7 +122,7 @@ def build_one(src: dict, foods: dict) -> dict:
         raise RecipeError(f"{rid}: servings must be positive")
     if not src["ingredients"] or not src["steps"]:
         raise RecipeError(f"{rid}: needs ingredients and steps")
-    seen, ingredients, diet = set(), [], 2
+    seen, ingredients, diet, kinds = set(), [], 2, set()
     for n, ing in enumerate(src["ingredients"], 1):
         where = f"{rid} ingredient {n}"
         keys = [str(k).lower() for k in [ing.get("food"), *ing.get("alt", [])]]
@@ -103,17 +145,19 @@ def build_one(src: dict, foods: dict) -> dict:
         for k in keys:
             check_state(foods[k], ing["state"], f"{where} ({k})")
             diet = min(diet, DIET_RANK[foods[k]["diet"]])
+            kinds |= kinds_of(foods[k], ing["state"])
         ingredients.append({"food": keys[0], "alt": keys[1:], "name": food["name"], "grams": ing["grams"], "state": ing["state"]})
     return {
         "id": rid, "title": src["title"], "servings": src["servings"],
         "diet": {v: k for k, v in DIET_RANK.items()}[diet],
         "source": src["source"], "ingredients": ingredients, "steps": src["steps"],
+        "safety": safety_steps(kinds, rules, rid),
     }
 
 
 def build(source_dir: Path = HERE / "source", foods: dict | None = None) -> dict:
-    foods = foods or load_foods()
-    recipes = [build_one(json.loads(p.read_text(encoding="utf-8")), foods) for p in sorted(source_dir.glob("*.json"))]
+    foods, rules = foods or load_foods(), load_safety()
+    recipes = [build_one(json.loads(p.read_text(encoding="utf-8")), foods, rules) for p in sorted(source_dir.glob("*.json"))]
     ids = [r["id"] for r in recipes]
     if len(set(ids)) != len(ids):
         raise RecipeError("two recipes share an id")

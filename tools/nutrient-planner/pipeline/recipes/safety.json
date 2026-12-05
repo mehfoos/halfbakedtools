@@ -1,0 +1,44 @@
+{
+  "_comment": "Food-safety steps added to recipes by build_recipes.py, by the kinds of food a recipe holds. Each rule quotes its source word for word ('quote') and cites it ('ref', an id in references.json); 'text' is the step shown with the recipe. A recipe holding a kind of food in 'refused' is not built until a cited rule covers it. Edit here, not in the recipes.",
+  "rules": [
+    {
+      "id": "cook-through",
+      "when": ["cooked", "meat", "poultry-pork", "fish", "egg"],
+      "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+      "quote": "the middle of the food should reach a temperature of 70°C for 2 minutes",
+      "ref": "fsa-cooking"
+    },
+    {
+      "id": "poultry-pork",
+      "when": ["poultry-pork"],
+      "text": "Cook chicken, other poultry and pork all the way through.",
+      "quote": "Poultry (such as chicken, turkey, duck, and game birds) and pork can have bacteria all the way through the meat.",
+      "ref": "fsa-cooking"
+    },
+    {
+      "id": "mince",
+      "when": ["mince"],
+      "text": "Don't serve burgers or mince rare or pink.",
+      "quote": "Burgers shouldn't be served rare or pink at home.",
+      "ref": "fsa-cooking"
+    },
+    {
+      "id": "reheat",
+      "when": ["cooked", "meat", "poultry-pork", "fish", "egg"],
+      "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+      "quote": "cooked to steaming hot throughout, rather than warmed ... you should only ever reheat once",
+      "ref": "fsa-cooking"
+    },
+    {
+      "id": "rice",
+      "when": ["rice"],
+      "text": "Cool leftover rice quickly (ideally within 1 hour), keep it in the fridge, eat it within 24 hours, and never reheat it more than once.",
+      "quote": "chill it as quickly as possible, ideally within 1 hour ... do not store it for longer than 24 hours before eating ... Never reheat rice more than once.",
+      "ref": "fss-rice"
+    }
+  ],
+  "refused": {
+    "raw-animal": "raw meat, fish or egg eaten raw (no cited rule for eating these raw)",
+    "dry-pulses": "dried pulses (no cited rule yet for soaking and boiling them, for example red kidney beans)"
+  }
+}

@@ -727,6 +727,48 @@
           "sha256": "ee25b09cb8bc0cb5f268a5fc09f36e7b48d738cdf918897b2886d8a5438351b3"
         }
       ]
+    },
+    {
+      "id": "fsa-cooking",
+      "pre": "Food Standards Agency,",
+      "title": "Cooking your food",
+      "style": "quoted",
+      "post": "GOV.UK, updated 7 Sep. 2026.",
+      "url": "https://www.gov.uk/government/publications/cooking-your-food/cooking-your-food",
+      "licence": "© Crown copyright, Open Government Licence v3.0",
+      "usedFor": "Food-safety steps added to recipes: 70°C for 2 minutes, poultry and pork cooked through, burgers not pink, reheat once",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "not-data",
+        "note": "Food-safety advice, not data in a result; public copies are no longer added"
+      },
+      "ownerCopy": [
+        {
+          "file": "fsa-cooking-your-food.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fss-rice",
+      "pre": "Food Standards Scotland,",
+      "title": "Rice",
+      "style": "quoted",
+      "post": "Food safety at home (no date on the page).",
+      "url": "https://www.foodstandards.gov.scot/consumers/food-safety/at-home/rice",
+      "licence": "© Crown copyright, Open Government Licence v3.0",
+      "usedFor": "Food-safety step added to recipes with cooked rice: cooling, storing and reheating",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "not-data",
+        "note": "Food-safety advice, not data in a result; public copies are no longer added"
+      },
+      "ownerCopy": [
+        {
+          "file": "fss-rice.pdf",
+          "pending": true
+        }
+      ]
     }
   ]
 }

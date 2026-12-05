@@ -91,3 +91,42 @@ class Nutrients(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Safety(unittest.TestCase):
+    RULES = br.load_safety()
+    REFS = {s["id"] for s in json.loads((br.TOOL / "references.json").read_text(encoding="utf-8"))["sources"]}
+
+    def test_every_rule_cites_a_listed_reference_and_quotes_it(self):
+        for r in self.RULES["rules"]:
+            self.assertIn(r["ref"], self.REFS, r["id"])
+            self.assertTrue(r["quote"].strip() and r["text"].strip(), r["id"])
+
+    def test_every_built_safety_step_comes_from_the_rules(self):
+        by_id = {r["id"]: r for r in self.RULES["rules"]}
+        for rec in br.build()["recipes"]:
+            for s in rec["safety"]:
+                self.assertEqual(s, {"id": s["id"], "text": by_id[s["id"]]["text"], "ref": by_id[s["id"]]["ref"]})
+
+    def test_chicken_and_rice_get_their_rules(self):
+        built = {r["id"]: [s["id"] for s in r["safety"]] for r in br.build()["recipes"]}
+        self.assertIn("poultry-pork", built["chicken-rice-green-beans"])
+        self.assertIn("rice", built["chicken-rice-green-beans"])
+        self.assertIn("cook-through", built["cod-peas-potatoes"])
+        self.assertIn("cook-through", built["eggs-spinach-tomato-toast"])
+
+    def test_raw_animal_foods_are_refused(self):
+        self.assertIn("raw-animal", br.kinds_of({"name": "Egg, whole, raw", "group": "Egg, whole", "cat": "dairy"}, "raw"))
+        self.assertIn("raw-animal", br.kinds_of({"name": "Chicken, breast, raw", "cat": "meat"}, "as sold"))
+        self.assertNotIn("raw-animal", br.kinds_of({"name": "Chicken breast (roasted)", "cat": "meat"}, "cooked"))
+        with self.assertRaisesRegex(br.RecipeError, "raw meat, fish or egg"):
+            br.safety_steps({"raw-animal", "egg"}, self.RULES, "x")
+
+    def test_dried_pulses_are_refused(self):
+        self.assertIn("dry-pulses", br.kinds_of({"name": "Kidney beans, dried", "cat": "pulses"}, "dry"))
+        with self.assertRaisesRegex(br.RecipeError, "dried pulses"):
+            br.safety_steps({"dry-pulses"}, self.RULES, "x")
+
+    def test_a_kind_no_rule_covers_fails(self):
+        kinds = {k for r in self.RULES["rules"] for k in r["when"]} | set(self.RULES["refused"])
+        self.assertTrue({"meat", "poultry-pork", "mince", "fish", "egg", "rice", "cooked"} <= kinds)

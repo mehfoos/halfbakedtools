@@ -13,6 +13,9 @@ visitors build their own day and see how it measures up. Live at https://halfbak
   press, all compared at the bottom; "Only combinations that include a recipe" uses 20 recipes (`RECIPES-DESIGN.md`).
   Last visible change 64d3f7b (29 Nov); preview used for approval: https://claude.ai/artifact/St2BAmDAaJs9RQoL5wtDoB
   (build with `SITE_BASE="/__BASE__/"`, relative paths).
+- **In progress (5 Dec):** cited food-safety steps for recipes (`pipeline/recipes/safety.json`, built into
+  `recipes.json`); next, show them on each recipe and reword the methods page's Recipes section, after a preview.
+  Owner's copies pending: `fsa-cooking-your-food.pdf`, `fss-rice.pdf`.
 - **Next:** recipes in batches of 10: rewrite the first ten with cooked entries; add tofu, beef, oily fish,
   chickpea, mushroom and sweet potato dishes.
 - **Open:** cite the NHS portion sizes (80 g / 30 g) behind the amount caps; decide on bran (70–140 g), rose hip

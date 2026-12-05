@@ -34,7 +34,8 @@
    "steps": [
     "Heat the beans in a pan or the microwave until steaming hot.",
     "Toast the bread and spoon the beans over it."
-   ]
+   ],
+   "safety": []
   },
   {
    "id": "barley-vegetable-stew",
@@ -145,6 +146,18 @@
    "steps": [
     "Warm the barley, carrots, leeks, onion and chopped celery with the tomatoes and oil for about 15 minutes, until steaming hot all the way through, adding a splash of water if it gets dry.",
     "Stir in the parsley and serve in two portions."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
    ]
   },
   {
@@ -228,6 +241,23 @@
    "steps": [
     "Cook the chicken until there is no pink inside and the juices run clear, then slice it.",
     "Warm the tomatoes and courgette in the oil, stir in the pasta and chicken and heat until steaming hot, and sprinkle with grated parmesan."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
    ]
   },
   {
@@ -290,6 +320,28 @@
    "steps": [
     "Cook the chicken until there is no pink inside and the juices run clear, then slice it.",
     "Serve on freshly cooked rice (or cooked rice reheated once, until steaming hot) with the green beans and the oil."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "rice",
+     "text": "Cool leftover rice quickly (ideally within 1 hour), keep it in the fridge, eat it within 24 hours, and never reheat it more than once.",
+     "ref": "fss-rice"
+    }
    ]
   },
   {
@@ -353,6 +405,18 @@
    "steps": [
     "Cook the cod until it flakes easily and is opaque all the way through.",
     "Serve with the boiled potatoes and peas, with the oil drizzled over."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
    ]
   },
   {
@@ -401,6 +465,18 @@
    "steps": [
     "Toast the bread.",
     "Top with the cottage cheese and the roasted tomato."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
    ]
   },
   {
@@ -488,6 +564,18 @@
    "steps": [
     "Roast the sliced pepper with the oil until soft, and warm the courgette and onion.",
     "Mix with the cooked couscous and crumble the feta over."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
    ]
   },
   {
@@ -561,6 +649,23 @@
    "steps": [
     "Hard-boil the eggs, cool and quarter them.",
     "Heat the rice, peas and sweetcorn in the oil until steaming hot all the way through (reheat cooked rice once only) and top with the egg."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "rice",
+     "text": "Cool leftover rice quickly (ideally within 1 hour), keep it in the fridge, eat it within 24 hours, and never reheat it more than once.",
+     "ref": "fss-rice"
+    }
    ]
   },
   {
@@ -619,6 +724,18 @@
     "Boil the eggs for about 10 minutes, then cool and peel them.",
     "Heat the cooked spinach and roasted tomato until steaming hot and toast the bread.",
     "Serve the eggs, halved, with the spinach and tomato on the toast."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
    ]
   },
   {
@@ -714,6 +831,23 @@
    "steps": [
     "Fry the curry powder in the oil for a minute, then add the lentils, onion and tomatoes and simmer for 10 minutes, until steaming hot all the way through, adding a splash of water if it gets dry.",
     "Stir in the spinach and serve over freshly cooked rice (or cooked rice reheated once, until steaming hot) in two portions."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "rice",
+     "text": "Cool leftover rice quickly (ideally within 1 hour), keep it in the fridge, eat it within 24 hours, and never reheat it more than once.",
+     "ref": "fss-rice"
+    }
    ]
   },
   {
@@ -800,6 +934,18 @@
    "steps": [
     "Warm the cooked lentils, carrots and onion with the tinned tomatoes and the oil in a pan for about 10 minutes, until steaming hot all the way through, adding a splash of water if it gets dry.",
     "Stir in the chopped parsley and serve in two portions."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
    ]
   },
   {
@@ -877,7 +1023,8 @@
    "steps": [
     "Slice the tomatoes and mozzarella and arrange them with the rocket.",
     "Dress with the oil and serve with the bread."
-   ]
+   ],
+   "safety": []
   },
   {
    "id": "oats-peanut-butter-banana-vegan",
@@ -951,7 +1098,8 @@
    "steps": [
     "Cook the oats in about 200 ml of water for 5 minutes, stirring, until thick.",
     "Stir in the peanut butter and ground flaxseed, then top with sliced banana and raisins."
-   ]
+   ],
+   "safety": []
   },
   {
    "id": "overnight-oats-blueberries",
@@ -1015,7 +1163,8 @@
    "steps": [
     "Stir the oats, milk and yoghurt together in a jar and leave in the fridge overnight.",
     "Top with the blueberries."
-   ]
+   ],
+   "safety": []
   },
   {
    "id": "peanut-butter-banana-toast",
@@ -1067,7 +1216,8 @@
    "steps": [
     "Toast the bread and spread it with the peanut butter.",
     "Slice the banana on top."
-   ]
+   ],
+   "safety": []
   },
   {
    "id": "porridge-banana",
@@ -1120,7 +1270,8 @@
    "steps": [
     "Heat the oats and milk together in a pan, stirring, for about 5 minutes until thick.",
     "Slice the banana over the top."
-   ]
+   ],
+   "safety": []
   },
   {
    "id": "quark-mango-pumpkin-seeds",
@@ -1171,7 +1322,8 @@
    "steps": [
     "Spoon the quark into a bowl.",
     "Top with diced mango and the pumpkin seeds."
-   ]
+   ],
+   "safety": []
   },
   {
    "id": "skyr-kiwi-seeds",
@@ -1222,7 +1374,8 @@
    "steps": [
     "Spoon the skyr into a bowl.",
     "Top with chopped kiwi fruit and the seeds."
-   ]
+   ],
+   "safety": []
   },
   {
    "id": "white-bean-spinach-stew",
@@ -1307,6 +1460,18 @@
    "steps": [
     "Heat the beans, tomatoes, onion and pepper in the oil for about 10 minutes, until steaming hot.",
     "Stir in the spinach until hot and serve in two portions."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
    ]
   },
   {
@@ -1369,7 +1534,8 @@
    "steps": [
     "Grate or chop the apple into the yoghurt.",
     "Scatter over the chopped walnuts and raisins."
-   ]
+   ],
+   "safety": []
   }
  ]
 }
