@@ -1,5 +1,6 @@
 ---
 import ToolLayout from "@site/layouts/ToolLayout.astro";
+import RefPopup from "../components/RefPopup.astro";
 import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
 import { BODIES, BODY, POINTS, SIGNPOST, TRANSLATED, FRESHNESS_FLAGS, bodiesOf, labelFor } from "../web/crying-0-3m.ts";
@@ -123,4 +124,5 @@ const playCounts = { all: Play.POINTS.length,
 
   <h2>Changes</h2>
   <ul class="prose small"><li><strong>5 Dec 2026:</strong> New topic: play and development, 0 to 3 months (18 bodies), with five new themes: closeness and bonding; talking, singing and reading; play and toys; tummy time and moving; and screens.</li><li><strong>5 Dec 2026:</strong> New topic: sleep and settling, 0 to 3 months (19 bodies), filed under the same themes.</li><li><strong>5 Dec 2026:</strong> New layout: one page for the age band, grouped by theme with a contents section; points open to show who says them. The "Narrow it down" questions were removed, because the contents section does the same job more simply. No advice changed.</li><li><strong>29 Nov 2026:</strong> New point: some babies cry more than others.</li><li><strong>29 Nov 2026:</strong> Brazil, Health New Zealand, Taiwan and Uruguay added (18 bodies), with 7 new points: your baby isn't crying to annoy you; sometimes you can't work out why; sometimes the crying goes on whatever you try; choosing trusted people to look after your baby; having a plan; getting medical help if you think your baby has been shaken; and sharing the advice with everyone who looks after your baby.</li><li><strong>29 Nov 2026:</strong> first version.</li></ul>
+  <RefPopup />
 </ToolLayout>
