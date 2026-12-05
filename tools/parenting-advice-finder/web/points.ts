@@ -52,5 +52,5 @@ export interface TopicModule<C extends string = string, S extends string = strin
   refsOf: (says: Partial<Record<C, string[] | true>>, code: C) => string[];
   labelFor: (p: Point<C>) => string | null;
   // Signposted bodies' pages shown after a section (remedies, medical warning signs).
-  signposts: { section: S; kind: "remedies" | "help" | "development"; says: Partial<Record<C, string[] | true>> }[];
+  signposts: { section: S; kind: "remedies" | "help" | "development" | "feeding"; says: Partial<Record<C, string[] | true>> }[];
 }

@@ -4,11 +4,12 @@
 // see DECISIONS.md (5 Dec 2026) for why there is no database.
 
 export type ThemeId =
-  | "normal" | "calming" | "daynight" | "safesleep" | "bonding" | "talking" | "play" | "moving" | "screens"
+  | "normal" | "feeding" | "calming" | "daynight" | "safesleep" | "bonding" | "talking" | "play" | "moving" | "screens"
   | "safety" | "yourself" | "help";
 
 export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
   { id: "normal", title: "What's normal", blurb: "What to expect at this age" },
+  { id: "feeding", title: "Feeding", blurb: "Hunger signs, how often, bottle feeds, closeness and wind" },
   { id: "calming", title: "Calming and settling", blurb: "Ways to soothe and settle your baby" },
   { id: "daynight", title: "Day and night", blurb: "Light, noise and learning night from day" },
   { id: "safesleep", title: "Safe sleep", blurb: "How and where your baby sleeps safely" },
