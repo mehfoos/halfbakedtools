@@ -13,13 +13,13 @@ visitors build their own day and see how it measures up. Live at https://halfbak
   press, all compared at the bottom; "Only combinations that include a recipe" uses 33 published NHS recipes
   (`RECIPES-DESIGN.md`), each linked, with cited food-safety steps (`pipeline/recipes/safety.json`).
   Last visible change 5 Dec (recipes may use foods outside the food list unless switched off, which made the recipe
-  search about 3 s instead of timing out; batch 5: 29 published recipes); preview used for approval:
-  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 7; build with `SITE_BASE="/__BASE__/"`, relative paths).
+  search about 3 s instead of timing out; batches 5 and 6: 33 published recipes); preview used for approval:
+  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 8; build with `SITE_BASE="/__BASE__/"`, relative paths).
   Vegan and EU defaults still time out or find nothing with recipes.
 - **Not doing (5 Dec):** cooking losses for recipe vitamins. Recipes keep the tables' raw values, as the methods page
   says (`DECISIONS.md`, 2026-12-05).
 - **Next:** more published recipes in batches (NHS Healthier Families has 184; USDA MyPlate Kitchen allows reuse with
-  attribution), vegan dishes first (no vegan day is found yet), then tofu, beef, oily fish and mushroom dishes. Fish given only as fillets needs a
+  attribution), vegan dishes first (no vegan day is found yet; NHS has few vegan recipes with usable amounts, so MyPlate Kitchen next), then tofu, beef, oily fish and mushroom dishes. Fish given only as fillets needs a
   decision (USDA fillet weights are whole fillets; no raw cod or salmon in the Planner tables).
 - **Open:** cite the NHS portion sizes (80 g / 30 g) behind the amount caps; decide on bran (70–140 g), rose hip
   (up to 240 g) and roasted buckwheat groats in suggestions; Fineli fibre (FIBC vs FIBT), vitamin D forms and
