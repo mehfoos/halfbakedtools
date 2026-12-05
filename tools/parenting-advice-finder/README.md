@@ -25,11 +25,12 @@ First topic: crying, 0 to 3 months.
   an age band starting at birth counts; milestones and warning signs stay signpost only. Re-check against the sources
   by 5 Dec 2027.
 - **Built, awaiting the owner's OK on the preview: feeding behaviour, 0–3 months** (`web/feeding-0-3m.ts`, branch
-  `parenting-feeding-0-3m`): 16 bodies, 32 points in 7 sections under a new "Feeding" theme (hunger and fullness
+  `parenting-feeding-0-3m`): 16 bodies, 33 points in 7 sections under a new "Feeding" theme (hunger and fullness
   signs, how often, night feeds and rest, bottle feeding, closeness, wind, safety), plus links to each body's own
   feeding pages for latch, supply, amounts, formula and medical questions. The owner accepted the independent check
   (R1–R23) on 5 Dec 2026; the two pages it asked for (1177 bottle feeding, NHS cluster feeding) were saved and add 9
-  ticks not yet seen by a second session (VERIFICATION.md). No Dutch or Japanese source; WHO not counted. Owner's
+  ticks not yet seen by a second session, and a point on waking a sleepy newborn (O5) was added after the owner
+  asked whether "on demand" also means not waiting too long (VERIFICATION.md). No Dutch or Japanese source; WHO not counted. Owner's
   copies: 29, ledger in the project file `parenting/owner-copies-feeding-0-3m.tsv`. Next: owner reviews the preview,
   then merge. Re-check against the sources by 5 Dec 2027 once live.
 - **After that:** an age chooser on the tool page, each age page with its own themes, and an age range on each

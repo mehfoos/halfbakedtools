@@ -46,9 +46,9 @@ const NHS_BURP = ["nhs-burping-bf", "nhs-burping-bottle"];
 
 export const POINTS: Point[] = [
   // When to feed: hunger and fullness signs
-  { id: "F1", section: "when", text: "Feed your baby when they show they're hungry, rather than by the clock. This is called responsive or on-demand feeding, for breast and bottle.",
+  { id: "F1", section: "when", text: "Feed your baby whenever they show signs of hunger, rather than on a fixed schedule. This is called responsive or on-demand feeding, for breast and bottle.",
     says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-newborn-bf-routine"], AAP: ["aap-how-often-how-much"], CPS: T, RCN: ["rcn-bf-how-often", "rcn-giving-bottle"], SST: T, AEP: T, SPF: T, NZFH: T, HPB: T, "1177": ["se-1177-amning", "se-1177-flaskmatning"], HNZ: ["healthnz-he7012"], BR: T, TWN: T, UY: T, UNICEF: ["unicef-how-often-feed"] },
-    note: "The American Academy of Pediatrics: babies born early or with some medical conditions may need scheduled feeds set by their paediatrician. UNICEF and the Spanish Paediatric Association: don't try to stretch out the time between feeds." },
+    note: "The American Academy of Pediatrics: babies born early or with some medical conditions may need scheduled feeds set by their paediatrician. UNICEF and the Spanish Paediatric Association: don't try to stretch out the time between feeds. Bodies pair feeding on demand with a number of feeds to expect in the first weeks, and several say a sleepy newborn may need waking for feeds: see How often." },
   { id: "F2", section: "when", text: "Watch for early hunger signs, such as rooting (turning the head with the mouth open), sucking on hands or fingers, mouth movements and restlessness.",
     says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], RCN: ["rcn-bf-how-often", "rcn-baby-cues"], SST: T, AEP: T, SPF: ["spf-alimentation-0-4m"], NZFH: T, HPB: T, "1177": ["se-1177-flaskmatning"], HNZ: ["healthnz-starting-bf"], TWN: T },
     note: "Each body lists slightly different signs. 1177 shows them in stages: first stirring, opening the mouth and rooting, then hands to the mouth and small sounds, and crying last." },
@@ -95,6 +95,18 @@ export const POINTS: Point[] = [
   { id: "O4", section: "often", text: "When breastfeeding, let your baby feed for as long as they want: there's no need to time feeds.",
     says: { NHS: ["nhs-bf-first-days"], HSE: ["hse-newborn-bf-routine"], CPS: T, RCN: ["rcn-bf-how-often"], SST: T, AEP: T, SPF: ["spf-debuter-allaitement"], HPB: T, "1177": ["se-1177-amning"], HNZ: ["healthnz-he7012"], BR: T, UY: T, UNICEF: ["unicef-how-often-feed"] },
     note: "Singapore's Health Promotion Board and Health New Zealand's web page give about 20 to 30 minutes on one breast as a guide (the Health Promotion Board also says to avoid looking at the clock); UNICEF calls a set 20 or 30 minutes misinformation. Health New Zealand is listed for its Well Child book, which says let your baby feed for as long as they want." },
+  { id: "O5", section: "often", text: "In the first days and weeks, don't let a sleepy newborn go too long without a feed: some babies need waking for feeds.",
+    says: { CPS: T, RCN: ["rcn-bf-how-often"], SST: T, AEP: T, "1177": ["se-1177-amning"], UY: T, UNICEF: ["unicef-how-often-feed"] },
+    detail: {
+      CPS: "In the first few days it's not uncommon for babies to need waking for a feed; if this goes on into the second week, talk to your doctor.",
+      RCN: "Most healthy, thriving babies wake by themselves for feeds. A baby who is sleepy in the early weeks might need waking for breastfeeds until they wake more often by themselves.",
+      SST: "Some babies may need waking to reach 8 breastfeeds in 24 hours. Once your baby has started to gain weight, there's no need to wake them at night.",
+      AEP: "Newborns shouldn't go more than 3 hours without a feed, even at night. Healthy babies who are gaining weight well don't need waking at night.",
+      "1177": "Most babies wake and show they're hungry, but some newborns are so tired that they need waking to breastfeed.",
+      UY: "At least 8 feeds a day, without letting more than 4 hours pass.",
+      UNICEF: "Make sure your newborn feeds at least every 2 to 3 hours. After the first few days or weeks, if weight gain is on track, it's usually fine not to wake them at night, but check with your baby's health provider.",
+    },
+    note: "How long is too long differs between bodies (see What each body says). The Canadian Paediatric Society, Raising Children Network and UNICEF say to check with a health professional. The American Academy of Pediatrics: if your baby is having trouble gaining weight, don't wait too long between feeds, even if it means waking them." },
 
   // Night feeds and rest
   { id: "N1", section: "night", text: "Night feeds are normal and needed in the early months.",
