@@ -100,5 +100,14 @@ export function createCharts(app: App) {
     if (c) body.innerHTML = contributionTable(c.items, c.keys);
   }, true);
 
-  return { chart, contributionSection };
+  /** Fill every "which foods provide..." table inside `el` (used for "Export plan as HTML", which has no scripts to fill them later). */
+  function fillContributions(el: HTMLElement) {
+    for (const d of el.querySelectorAll<HTMLDetailsElement>("details[data-contrib]")) {
+      const body = d.querySelector(".details-body");
+      const c = contributions.get(d.dataset.contrib!);
+      if (body && c && !body.childElementCount) body.innerHTML = contributionTable(c.items, c.keys);
+    }
+  }
+
+  return { chart, contributionSection, fillContributions };
 }

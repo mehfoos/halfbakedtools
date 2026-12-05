@@ -16,6 +16,7 @@ visitors build their own day and see how it measures up. Live at https://halfbak
   search about 3 s instead of timing out; batches 5 to 10: 41 published recipes); preview used for approval:
   https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 12; build with `SITE_BASE="/__BASE__/"`, relative paths).
   A vegan day now finds a recipe combination (about 2 s); EU defaults and a vegan man of 60 still reach the 10 s limit.
+- **Export to HTML (5 Dec, 14:00):** "Export plan as HTML" in a "More" menu on each suggested option (one offline file: foods, results, recipes, notes, settings, cited references; no scripts, a policy blocking all loads). Owner approved the sample file; in a pull request. Not yet offered for "Build my own".
 - **Pending (5 Dec):** owner's copies `nhs-hf_falafels.html` and `hc-fg_spicy-vegetable-frittata.html` (the owner's
   Chrome was not reachable; both references are marked pending). The frittata's ingredient lines were read in Chrome
   earlier in the day and again through the web reader; compare them with the page once more when saving its copy.
@@ -85,6 +86,7 @@ analysis.ts      a day's foods measured against the targets (met, short, over, n
 chart-axes.ts    a day's report -> the axes of the radar charts
 radar.ts         draws a radar chart as SVG
 state.ts         settings: defaults, link encoding, file export/import, opt-in remembering
+export.ts        "Export plan as HTML": the offline page (policy, reference list, making markup inert)
 *.test.ts        tests (run with `npm test`)
 finder.ts        Food Finder's entry point (main.ts is the Planner's)
 ui/boot.ts       start-up shared by the pages: load the data, then create the state and charts
@@ -97,6 +99,7 @@ ui/report.ts     a day's results as HTML (used by both modes)
 ui/charts.ts     charts on the page: zoom, compare, "which foods provide" tables
 ui/notices.ts    advice and caveats shown with results, each with its reference
 ui/share.ts      copy link, export/import, remember on this device
+ui/export.ts     "Export plan as HTML" on a suggested option: gathers the option, settings and references
 ui/dom.ts        small helpers: element lookup, escaping, number formatting
 ui/page.css      the pages' styles (shared)
 ```

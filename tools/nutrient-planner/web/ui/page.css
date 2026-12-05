@@ -84,6 +84,15 @@
 :is(#planner, #finder) .builder-table .amt { display: flex; gap: 6px; align-items: center; }
 :is(#planner, #finder) .builder-table input[type="number"] { width: 6em; padding: 3px 6px; }
 :is(#planner, #finder) .result-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+/* "More" menu on a suggested option: a small button that opens a short list below it */
+:is(#planner, #finder) .result-actions { align-items: flex-start; }
+:is(#planner, #finder) .more-menu { position: relative; margin: 0; background: none; }
+:is(#planner, #finder) .more-menu > summary { font-family: var(--serif); font-size: 0.88rem; font-weight: 700; padding: 3px 10px 3px 24px; border: 1px solid var(--navy); border-radius: 3px; background: #fff; color: var(--navy); transition: none; line-height: inherit; }
+:is(#planner, #finder) .more-menu > summary::before { left: 8px; top: 3px; }
+:is(#planner, #finder) .more-menu[open] > summary { background: var(--navy); color: #fff; }
+:is(#planner, #finder) .more-menu-list { position: absolute; right: 0; top: calc(100% + 4px); z-index: 5; width: 16rem; max-width: 80vw; background: #fff; border: 1px solid var(--line); border-radius: 3px; box-shadow: 0 4px 14px rgb(0 0 0 / .15); padding: 8px 10px; font-weight: 400; }
+:is(#planner, #finder) .more-menu-list button { width: 100%; text-align: left; }
+:is(#planner, #finder) .more-menu-list p { margin: 6px 0 0; }
 /* Food Finder: the amount box above the results */
 :is(#planner, #finder) .amount-row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-bottom: 6px; }
 :is(#planner, #finder) .amount-row .amt { display: flex; gap: 6px; align-items: center; }
