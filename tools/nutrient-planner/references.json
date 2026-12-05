@@ -1501,7 +1501,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_falafels.html",
-          "pending": true
+          "sha256": "0282ad3091eeb3296b97fc89161782c628cbc77feb8635d4fdc4045a39374715"
         }
       ]
     },
@@ -1627,7 +1627,7 @@
       "ownerCopy": [
         {
           "file": "hc-fg_spicy-vegetable-frittata.html",
-          "pending": true
+          "sha256": "8cd503ab17bae862c354e23e40d47ba5afe48fa1987060dd43d5f11b185aee4a"
         }
       ]
     },
@@ -1648,7 +1648,7 @@
       "ownerCopy": [
         {
           "file": "hc-fg_mushroom-soup.html",
-          "pending": true
+          "sha256": "a378aa999013d0d62389bbe946b1ca8997da7e0c8150fb0f1f540b7eb1e9ac07"
         }
       ]
     },
@@ -1669,7 +1669,7 @@
       "ownerCopy": [
         {
           "file": "hc-fg_mushroom-tagine.html",
-          "pending": true
+          "sha256": "e7464b096e43419d44d0fb23b492cfb74937662f811294faf8cff5b72120ea17"
         }
       ]
     },
@@ -1690,7 +1690,7 @@
       "ownerCopy": [
         {
           "file": "hc-fg_sweet-potato-curry.html",
-          "pending": true
+          "sha256": "acc802125e942a18b0f49c6dad0912893a1ec6bd5d1696681e31f1761a3563b5"
         }
       ]
     },
