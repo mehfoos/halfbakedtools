@@ -1,7 +1,18 @@
 // Crying, 3–6 months: what public health and professional bodies advise parents.
-// FIRST PASS, 5 Dec 2026, with the independent check's findings R1–R17 applied the same day: not approved by the
-// owner, and not on any page (no age page imports this module yet). Each tick was read in the owner's copy; the
-// exact words behind every tick are in the project file parenting/crying-3-6m-first-pass-quotes.md and the scope doc tab "Crying 3–6m: working table".
+// DRAFT, 5 Dec 2026: first pass, then the independent check's findings R1–R17 applied, then the open questions
+// decided the same day by Claude at the owner's request (the owner delegated the judgement call; see below). Not on
+// any page (no age page imports this module yet) and nothing here is live until the owner approves a preview and
+// merges. Each tick was read in the owner's copy; the exact words behind every tick are in the project file
+// parenting/crying-3-6m-first-pass-quotes.md and the scope doc tab "Crying 3–6m: working table".
+// Decisions taken under that delegation (reasons are in the working table):
+// - Undated pages count unless their title or text limits the advice to another age; where the site files such a
+//   page under newborns, the range says so. Age-tied lines on those pages (swaddling, skin-to-skin for a very small
+//   baby) are not counted.
+// - Colic pages count where the body says colic can last to about 6 months or gives no end.
+// - H3 (a cry that can't be comforted or sounds unusual: get medical advice) is shown, with the urgency HSE and 1177
+//   state kept on the point. It is the second exception to "medical detail is signpost only", after sleep P6 at 0–3 months.
+// - N19 (how soon to go to a crying baby) is shown as "Bodies differ"; N8 (comforting does not spoil) stays agreed.
+// - The Netherlands is counted once. "no age given" is shown as the range for undated pages.
 // Age rule (DECISIONS.md, 5 Dec 2026): advice counts if its band covers all of 3–6 months, or starts at 4 months and
 // runs to 6 months or later; undated advice counts only where the text doesn't limit it to another age. Each body's
 // own range is in "range" ("no age given" where the page states none).
@@ -20,7 +31,7 @@ export type BodyCode =
 export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body. NL is two Dutch publications (Thuisarts and the Netherlands Youth Institute) counted
-// once, as the 0–3 months topics count the Netherlands once (open question Q5 in the working table).
+// once, as the 0–3 months topics count the Netherlands once.
 // Not counted at this age (limited to a younger age, or silent on crying at 3–6 months): AEP, HPB, UY, WHO.
 export const BODIES: Body[] = [
   { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-soothing-crying-baby", "nhs-understanding-your-baby"] },
@@ -53,7 +64,7 @@ export const POINTS: Point[] = [
   // What's normal at this age
   { id: "N1", section: "normal", text: "Crying is still normal at this age. It is how babies tell you they need something.",
     says: { NHS: ["nhs-soothing-crying-baby", "nhs-understanding-your-baby"], HSE: ["hse-why-babies-cry"], CPS: ["cps-colic-crying"], RCN: ["rcn-crying-babies", "rcn-bonding-3-12m"], NL: ["thuisarts-baby-huilt"], SST: ["sst-sunde-boern-2019"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-spadbarnskolik", "se-1177-nar-sma-barn-skriker"], HNZ: ["healthnz-he7012", "healthnz-power-to-protect"], BR: ["br-caderneta-crianca-7ed"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; filed under caring for a new baby", CPS: "no age given", RCN: "0 to 12 months / 3 to 6 months", NL: "no age given", SST: "4 to 12 months", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "colic page; most common from 2 weeks to 5 months / newborn to about 1 year", HNZ: "6 weeks to 6 months / no age given", BR: "while your child can't yet talk", UNICEF: "no age given" },
+    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; listed under newborns", CPS: "no age given", RCN: "0 to 12 months / 3 to 6 months", NL: "no age given", SST: "4 to 12 months", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "colic page; most common from 2 weeks to 5 months / newborn to about 1 year", HNZ: "6 weeks to 6 months / no age given", BR: "while your child can't yet talk", UNICEF: "no age given" },
     note: "HNZ says crying is normal, not that it signals a need. Crying that goes on and on can also be a sign of pain or illness (SST, for 4 to 12 months; NHS): see When to get help.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "N1" } },
   { id: "N2", section: "normal", text: "By about 3 to 4 months, most babies cry less than they did in the early weeks.",
@@ -72,13 +83,13 @@ export const POINTS: Point[] = [
     carriedFrom: { band: "0-3m", topic: "crying", id: "N2" } },
   { id: "N3", section: "normal", text: "Some babies cry more than others.",
     says: { NHS: ["nhs-soothing-crying-baby"], HSE: ["hse-why-babies-cry"], CPS: ["cps-colic-crying"], NL: ["thuisarts-baby-huilt"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-nar-sma-barn-skriker"], HNZ: ["healthnz-he7012"] },
-    range: { NHS: "no age given; filed under caring for a newborn baby", HSE: "no age given; filed under caring for a new baby", CPS: "no age given", NL: "no age given", NZFH: "no age given; about the first months of life", "1177": "newborn to about 1 year", HNZ: "6 weeks to 6 months" },
+    range: { NHS: "no age given; filed under caring for a newborn baby", HSE: "no age given; listed under newborns", CPS: "no age given", NL: "no age given", NZFH: "no age given; about the first months of life", "1177": "newborn to about 1 year", HNZ: "6 weeks to 6 months" },
     note: "AAP, for 4 to 7 months, says babies differ in temperament: some are calm and predictable, others more challenging, and it helps to go along with your baby's temperament rather than try to change it.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "N13" } },
-  { id: "N4", section: "normal", text: "Crying is often worse in the late afternoon or evening.",
+  { id: "N4", section: "normal", text: "Crying is often worse in the late afternoon or evening. Most bodies say this of the early months or of colic.",
     says: { NHS: ["nhs-soothing-crying-baby"], HSE: ["hse-colic"], AAP: ["aap-colic-relief"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-spadbarnskolik"] },
     range: { NHS: "no age given; filed under caring for a newborn baby", HSE: "no age given; colic page", AAP: "no age given; colic page", NZFH: "no age given; about the first months of life", "1177": "colic page; most common from 2 weeks to 5 months" },
-    note: "Every body here says this of the early months or of colic. AAP: the fussy period declines to 1 or 2 hours a day by 3 to 4 months. 1177's general crying page says it is common up to three or four months. HSE and 1177's colic page say it of colic. NZFH says it of healthy babies who cry for no recognisable reason in the first months.",
+    note: "AAP: the fussy period declines to 1 or 2 hours a day by 3 to 4 months. 1177's general crying page says it is common up to three or four months. HSE and 1177's colic page say it of colic. NZFH says it of healthy babies who cry for no recognisable reason in the first months. NHS gives no age.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "N4" } },
   { id: "N5", section: "normal", text: "Colic (long bouts of crying in a baby who is otherwise well) starts in the first weeks of life. It has usually ended by 3 to 4 months, but some bodies say it can last until about 6 months.",
     says: { HSE: ["hse-colic"], AAP: ["aap-colic-relief"], "1177": ["se-1177-spadbarnskolik"], UNICEF: ["unicef-why-babies-cry"] },
@@ -105,12 +116,12 @@ export const POINTS: Point[] = [
     carriedFrom: { band: "0-3m", topic: "crying", id: "N5" } },
   { id: "N14", section: "normal", text: "As you get to know your baby, it gets easier to tell what their crying means.",
     says: { HSE: ["hse-why-babies-cry"], SST: ["sst-sunde-boern-2019"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-nar-sma-barn-skriker"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { HSE: "no age given; filed under caring for a new baby", SST: "4 to 12 months", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "after a few months", UNICEF: "by around 4 months" },
+    range: { HSE: "no age given; listed under newborns", SST: "4 to 12 months", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "after a few months", UNICEF: "by around 4 months" },
     note: "SST, for 4 to 12 months: you can now tell different types of crying apart and fit your response to how serious it is. UNICEF: by around 4 months. BR gives no age: while your child can't yet talk, pay close attention when she cries. RCN, for 3 to 6 months: your baby will still cry to tell you they need something, but by about 5 months you might also hear grunts, squeals and gurgles." },
   { id: "N15", section: "normal", text: "Babies also cry because they are bored, feel alone or want you near.",
     says: { NHS: ["nhs-soothing-crying-baby"], HSE: ["hse-why-babies-cry"], AAP: ["aap-calming-fussy-baby"], RCN: ["rcn-crying-babies"], NL: ["thuisarts-baby-huilt"], SST: ["sst-sunde-boern-2019"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-nar-sma-barn-skriker"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { NHS: "no age given; filed under caring for a newborn baby", HSE: "no age given; filed under caring for a new baby", AAP: "no age given", RCN: "0 to 12 months", NL: "no age given", SST: "from 4 months towards 1 year", NZFH: "no age given; about the first months of life", "1177": "newborn to about 1 year", UNICEF: "no age given" },
-    note: "SST lists these as typical reasons from 4 months, besides hunger and tiredness, along with disliking unfamiliar people (and, from 6 to 7 months, teething)." },
+    range: { NHS: "no age given; filed under caring for a newborn baby", HSE: "no age given; listed under newborns", AAP: "no age given", RCN: "0 to 12 months", NL: "no age given", SST: "from 4 months towards 1 year", NZFH: "no age given; about the first months of life", "1177": "newborn to about 1 year", UNICEF: "no age given" },
+    note: "SST lists these as typical reasons from 4 months towards 1 year, besides hunger and tiredness, along with teething pain and not liking some unfamiliar people." },
   { id: "N17", section: "normal", text: "In the coming months your baby may start to cry when they can't see you, or become wary of people they don't know. Bodies date this differently.",
     says: { AAP: ["aap-emotional-social-4-7m"], RCN: ["rcn-baby-behaviour-3-12m", "rcn-bonding-3-12m"], SST: ["sst-sunde-boern-2019"] },
     range: { AAP: "4 to 7 months", RCN: "3 to 12 months in its title; labelled 3 to 18 months / around 6 to 7 months", SST: "from 4 months towards 1 year" },
@@ -131,17 +142,17 @@ export const POINTS: Point[] = [
     carriedFrom: { band: "0-3m", topic: "crying", id: "N11" } },
   { id: "N7", section: "normal", text: "Sometimes a baby who is well will keep crying whatever you try. But crying that will not stop, or that sounds different from your baby's usual cry, can be a sign of illness.",
     says: { NHS: ["nhs-soothing-crying-baby"], HSE: ["hse-colic", "hse-why-babies-cry"], AAP: ["aap-calming-fussy-baby"], "1177": ["se-1177-nar-sma-barn-skriker"] },
-    range: { NHS: "no age given; filed under caring for a newborn baby", HSE: "no age given; colic page / no age given; filed under caring for a new baby", AAP: "no age given", "1177": "newborn to about 1 year" },
+    range: { NHS: "no age given; filed under caring for a newborn baby", HSE: "no age given; colic page / no age given; listed under newborns", AAP: "no age given", "1177": "newborn to about 1 year" },
     note: "CPS, Thuisarts, NJi, NZFH and UNICEF also say that sometimes nothing soothes a crying baby, without the warning in the same place (CPS, NZFH and UNICEF list signs of illness or advise seeing a doctor elsewhere on the page). NHS, Thuisarts, UNICEF and 1177: keep holding or comforting your baby anyway. What each body says to do if the crying won't stop is under When to get help.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "N12" } },
   { id: "N8", section: "normal", text: "Respond to your baby's crying with comfort: it helps them feel safe.",
     says: { NHS: ["nhs-understanding-your-baby"], HSE: ["hse-why-babies-cry"], RCN: ["rcn-crying-babies"], NL: ["thuisarts-baby-huilt"], SST: ["sst-sunde-boern-2019"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-nar-sma-barn-skriker"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { NHS: "no age given", HSE: "no age given; filed under caring for a new baby", RCN: "0 to 12 months", NL: "no age given", SST: "4 to 12 months", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "newborn to about 1 year", UNICEF: "no age given" },
+    range: { NHS: "no age given", HSE: "no age given; listed under newborns", RCN: "0 to 12 months", NL: "no age given", SST: "4 to 12 months", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "newborn to about 1 year", UNICEF: "no age given" },
     note: "Bodies differ on whether to go to a crying baby at once or to give them a moment first: see the next point. Ways of settling a baby to sleep are under sleep.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "N8" } },
   { id: "N19", section: "normal", text: "Bodies differ on how soon to go to a crying baby: at once, or after a moment or with help in small steps when nothing is wrong.",
     says: { HSE: ["hse-why-babies-cry"], AAP: ["aap-self-soothing"], NL: ["nji-baby-huilen"], SST: ["sst-sunde-boern-2019"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-nar-sma-barn-skriker"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { HSE: "no age given; filed under caring for a new baby", AAP: "no age given", NL: "up to 2 years", SST: "4 to 12 months", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "as the child gets older", UNICEF: "no age given" },
+    range: { HSE: "no age given; listed under newborns", AAP: "no age given", NL: "up to 2 years", SST: "4 to 12 months", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "as the child gets older", UNICEF: "no age given" },
     differ: [{ text: "Go at once", bodies: ["HSE", "SPF", "UNICEF"] }, { text: "A moment first, or help in steps, when nothing is wrong", bodies: ["AAP", "NL", "SST", "NZFH", "1177"] }],
     detail: {
       HSE: "Not responding to or ignoring their cry increases your baby's stress levels.",
@@ -153,7 +164,7 @@ export const POINTS: Point[] = [
       "1177": "As the child gets older: in time, at a pace that suits the child's age, the child's own needs need not always come first.",
       UNICEF: "The sooner you react, the sooner your baby will be soothed.",
     },
-    note: "All of these bodies also give ways to comfort a crying baby. How soon to go to a baby who is crying at sleep time or in the night is covered under sleep." },
+    note: "SST, NZFH and 1177 tie waiting a moment, or helping in steps, to the baby getting older. The bodies that say to go at once give no age. All of these bodies also give ways to comfort a crying baby. How soon to go to a baby who is crying at sleep time or in the night is covered under sleep." },
   { id: "N9", section: "normal", text: "Picking up or comforting your baby won't spoil them.",
     says: { HSE: ["hse-colic"], CPS: ["cps-colic-crying"] },
     range: { HSE: "no age given; colic page", CPS: "no age given" },
@@ -162,32 +173,31 @@ export const POINTS: Point[] = [
   { id: "N10", section: "normal", text: "Your baby isn't crying to annoy you or to be naughty.",
     says: { NHS: ["nhs-understanding-your-baby"], SST: ["sst-sunde-boern-2019"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-nar-sma-barn-skriker"], HNZ: ["healthnz-power-to-protect"] },
     range: { NHS: "no age given", SST: "no age given; in its text on long crying in the first months", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "newborn to about 1 year", HNZ: "no age given" },
-    note: "NJi says that from about seven months babies notice that parents respond to crying and can use it to get their way; that is outside this age band.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "N10" } },
   // Soothing
   { id: "S10", section: "soothing", text: "Check the basics first, such as hunger, a dirty nappy, being too hot or too cold, or tiredness.",
     says: { NHS: ["nhs-soothing-crying-baby", "nhs-understanding-your-baby"], HSE: ["hse-why-babies-cry"], AAP: ["aap-calming-fussy-baby", "aap-self-soothing"], CPS: ["cps-colic-crying"], RCN: ["rcn-crying-babies"], NL: ["thuisarts-baby-huilt"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-nar-sma-barn-skriker"], HNZ: ["healthnz-power-to-protect"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; filed under caring for a new baby", AAP: "no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "no age given", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "newborn to about 1 year", HNZ: "no age given", UNICEF: "no age given" },
+    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; listed under newborns", AAP: "no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "no age given", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "newborn to about 1 year", HNZ: "no age given", UNICEF: "no age given" },
     note: "RCN: start by checking that your baby isn't sick or hurt. CPS and AAP also list seeming to be in pain, or having a fever: see When to get help. HSE: also check that no clothing label is digging in and no hair is wrapped around a finger or toe.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "S10" } },
   { id: "S1", section: "soothing", text: "Hold, cuddle or carry your baby close, for example in a sling or carrier.",
     says: { NHS: ["nhs-soothing-crying-baby", "nhs-understanding-your-baby"], HSE: ["hse-colic", "hse-why-babies-cry"], AAP: ["aap-colic-relief", "aap-emotional-social-4-7m", "aap-calming-fussy-baby"], CPS: ["cps-colic-crying"], RCN: ["rcn-crying-babies"], NL: ["thuisarts-baby-huilt", "nji-baby-huilen"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-spadbarnskolik", "se-1177-nar-sma-barn-skriker"], HNZ: ["healthnz-power-to-protect"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; filed under caring for a new baby", AAP: "no age given; colic page / 4 to 7 months / no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "no age given / up to 2 years", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "colic page; most common from 2 weeks to 5 months / newborn to about 1 year", HNZ: "no age given", UNICEF: "no age given" },
+    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; listed under newborns", AAP: "no age given; colic page / 4 to 7 months / no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "no age given / up to 2 years", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "colic page; most common from 2 weeks to 5 months / newborn to about 1 year", HNZ: "no age given", UNICEF: "no age given" },
     note: "NHS links to outside guidance on safe babywearing, and HSE says to place your baby safely in a sling: see the safety point on slings. NZFH: what works can change; carrying in a sling may suit the first weeks and no longer suit two months later. SPF suggests skin-to-skin contact \"if they are very small\"; NHS, HSE and UNICEF suggest it without an age.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "S1" } },
   { id: "S2", section: "soothing", text: "Try gentle movement, such as rocking, walking with your baby, or a ride in the pram or car.",
     says: { NHS: ["nhs-soothing-crying-baby", "nhs-understanding-your-baby"], HSE: ["hse-colic", "hse-why-babies-cry"], AAP: ["aap-colic-relief", "aap-calming-fussy-baby"], CPS: ["cps-colic-crying"], RCN: ["rcn-crying-babies"], NL: ["nji-baby-huilen"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-nar-sma-barn-skriker"], HNZ: ["healthnz-power-to-protect"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; filed under caring for a new baby", AAP: "no age given; colic page / no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "up to 2 years", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "newborn to about 1 year", HNZ: "no age given", UNICEF: "no age given" },
+    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; listed under newborns", AAP: "no age given; colic page / no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "up to 2 years", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "newborn to about 1 year", HNZ: "no age given", UNICEF: "no age given" },
     note: "RCN: go for a drive only if you're not too tired. AAP's page on self-soothing warns against intense movement such as bouncing on an exercise ball with your baby: see the safety point below. If your baby falls asleep in a car seat or on the move, bodies say to move them to a firm, flat surface on their back (NHS: as soon as possible): see the safety point below.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "S2" } },
   { id: "S3", section: "soothing", text: "Try calming sounds, such as talking, singing, soft music or steady background noise (\"white noise\").",
     says: { NHS: ["nhs-soothing-crying-baby", "nhs-understanding-your-baby"], HSE: ["hse-colic", "hse-why-babies-cry"], AAP: ["aap-colic-relief", "aap-emotional-social-4-7m", "aap-calming-fussy-baby"], CPS: ["cps-colic-crying"], RCN: ["rcn-crying-babies", "rcn-bonding-3-12m"], NL: ["thuisarts-baby-huilt", "nji-baby-huilen"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-nar-sma-barn-skriker"], HNZ: ["healthnz-power-to-protect"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; filed under caring for a new baby", AAP: "no age given; colic page / 4 to 7 months / no age given", CPS: "no age given", RCN: "0 to 12 months / 3 to 6 months", NL: "no age given / up to 2 years", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "newborn to about 1 year", HNZ: "no age given", UNICEF: "no age given" },
+    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; listed under newborns", AAP: "no age given; colic page / 4 to 7 months / no age given", CPS: "no age given", RCN: "0 to 12 months / 3 to 6 months", NL: "no age given / up to 2 years", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "newborn to about 1 year", HNZ: "no age given", UNICEF: "no age given" },
     note: "HSE says there is no scientific research behind music and white noise, but some parents find them helpful.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "S3" } },
   { id: "S4", section: "soothing", text: "Cut down stimulation: a quiet room and dim lights.",
     says: { NHS: ["nhs-understanding-your-baby"], HSE: ["hse-colic", "hse-why-babies-cry"], AAP: ["aap-self-soothing"], CPS: ["cps-colic-crying"], RCN: ["rcn-crying-babies"], SPF: ["spf-pleurs-de-bebe"], "1177": ["se-1177-nar-sma-barn-skriker"] },
-    range: { NHS: "no age given", HSE: "no age given; colic page / no age given; filed under caring for a new baby", AAP: "no age given", CPS: "no age given", RCN: "0 to 12 months", SPF: "no age given", "1177": "newborn to about 1 year" },
+    range: { NHS: "no age given", HSE: "no age given; colic page / no age given; listed under newborns", AAP: "no age given", CPS: "no age given", RCN: "0 to 12 months", SPF: "no age given", "1177": "newborn to about 1 year" },
     note: "NHS's soothing page lists overstimulation as a reason for crying, and says too much rocking and singing can sometimes keep a baby awake. 1177 says this of a baby who is overtired or overstimulated. AAP's page on self-soothing: lower the intensity (talk more quietly, move more slowly, less animation in your face).",
     carriedFrom: { band: "0-3m", topic: "crying", id: "S4" } },
   { id: "S14", section: "soothing", text: "Try one way of soothing at a time and give it a few minutes. Switching quickly between many can overstimulate your baby.",
@@ -198,10 +208,10 @@ export const POINTS: Point[] = [
       NZFH: "Take enough time for each method. A method that didn't work earlier may work later, and the other way round.",
       "1177": "If you change method quickly, the baby has no time to respond to what you do and goes on crying.",
     },
-    note: "This is about a baby who is otherwise well. If your baby can't be comforted or their cry is unusual, see When to get help. NZFH adds that for a baby who is often hard to calm, it can be better to pick them up and carry them straight away." },
+    note: "AAP says this of a baby whose needs are met and who is not in pain. If your baby can't be comforted or their cry is unusual, see When to get help. NZFH adds that for a baby who is often hard to calm, it can be better to pick them up and carry them straight away." },
   { id: "S5", section: "soothing", text: "A warm bath may help.",
     says: { NHS: ["nhs-soothing-crying-baby", "nhs-understanding-your-baby"], HSE: ["hse-colic", "hse-why-babies-cry"], CPS: ["cps-colic-crying"], RCN: ["rcn-crying-babies"], "1177": ["se-1177-spadbarnskolik"], HNZ: ["healthnz-power-to-protect"] },
-    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; filed under caring for a new baby", CPS: "no age given", RCN: "0 to 12 months", "1177": "colic page; most common from 2 weeks to 5 months", HNZ: "no age given" },
+    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; listed under newborns", CPS: "no age given", RCN: "0 to 12 months", "1177": "colic page; most common from 2 weeks to 5 months", HNZ: "no age given" },
     note: "HNZ: never leave your baby unattended in the bath. NHS: it calms some babies but makes others cry more. 1177 suggests a bath just before the time your baby usually starts crying.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "S5" } },
   { id: "S6", section: "soothing", text: "Stroke or gently massage your baby's back or tummy.",
@@ -232,7 +242,7 @@ export const POINTS: Point[] = [
   // Feeding and wind
   { id: "F1", section: "feeding", text: "Burp (wind) your baby during or after feeds.",
     says: { HSE: ["hse-colic", "hse-why-babies-cry"], NL: ["thuisarts-baby-huilt"], "1177": ["se-1177-spadbarnskolik"], HNZ: ["healthnz-power-to-protect"] },
-    range: { HSE: "no age given; colic page / no age given; filed under caring for a new baby", NL: "no age given", "1177": "colic page; most common from 2 weeks to 5 months", HNZ: "no age given" },
+    range: { HSE: "no age given; colic page / no age given; listed under newborns", NL: "no age given", "1177": "colic page; most common from 2 weeks to 5 months", HNZ: "no age given" },
     note: "HNZ suggests burping without saying when. HSE (on its colic page) and 1177 say this of colic; HSE's page on why babies cry says it of a baby who may have wind, colic or reflux.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "F1" } },
   { id: "F2", section: "feeding", text: "Talk to a doctor, nurse or health visitor before changing feeds, formula or a breastfeeding parent's diet.",
@@ -243,7 +253,7 @@ export const POINTS: Point[] = [
   // Looking after yourself
   { id: "P1", section: "yourself", text: "Share the care: take turns with a partner, and ask family or friends to help.",
     says: { NHS: ["nhs-soothing-crying-baby", "nhs-understanding-your-baby"], HSE: ["hse-colic", "hse-why-babies-cry"], AAP: ["aap-colic-relief", "aap-calming-fussy-baby"], CPS: ["cps-colic-crying"], RCN: ["rcn-crying-babies"], NL: ["thuisarts-baby-huilt", "nji-baby-huilen"], SST: ["sst-sunde-boern-2019"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-spadbarnskolik", "se-1177-nar-sma-barn-skriker"], HNZ: ["healthnz-power-to-protect"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; filed under caring for a new baby", AAP: "no age given; colic page / no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "no age given / up to 2 years", SST: "no age given", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "colic page; most common from 2 weeks to 5 months / newborn to about 1 year", HNZ: "no age given", UNICEF: "no age given" },
+    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; listed under newborns", AAP: "no age given; colic page / no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "no age given / up to 2 years", SST: "no age given", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "colic page; most common from 2 weeks to 5 months / newborn to about 1 year", HNZ: "no age given", UNICEF: "no age given" },
     carriedFrom: { band: "0-3m", topic: "crying", id: "P1" } },
   { id: "P9", section: "yourself", text: "When someone else looks after your baby, choose people you trust.",
     says: { CPS: ["cps-colic-crying"], HNZ: ["healthnz-power-to-protect", "healthnz-he7012"], UNICEF: ["unicef-why-babies-cry"] },
@@ -268,17 +278,17 @@ export const POINTS: Point[] = [
     carriedFrom: { band: "0-3m", topic: "crying", id: "P3" } },
   { id: "P4", section: "yourself", text: "Look after yourself, for example by resting when you can, eating and drinking, and taking breaks.",
     says: { HSE: ["hse-colic", "hse-why-babies-cry"], CPS: ["cps-colic-crying"], RCN: ["rcn-crying-babies"], NL: ["nji-baby-huilen"], SST: ["sst-sunde-boern-2019"], "1177": ["se-1177-nar-sma-barn-skriker"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { HSE: "no age given; colic page / no age given; filed under caring for a new baby", CPS: "no age given", RCN: "0 to 12 months", NL: "up to 2 years", SST: "no age given", "1177": "newborn to about 1 year", UNICEF: "no age given" },
+    range: { HSE: "no age given; colic page / no age given; listed under newborns", CPS: "no age given", RCN: "0 to 12 months", NL: "up to 2 years", SST: "no age given", "1177": "newborn to about 1 year", UNICEF: "no age given" },
     note: "HSE: when you know that your baby's needs are met.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "P4" } },
   { id: "P5", section: "yourself", text: "Talk to a doctor, nurse or health visitor if you feel low, anxious, angry or exhausted.",
     says: { NHS: ["nhs-soothing-crying-baby", "nhs-understanding-your-baby"], HSE: ["hse-colic", "hse-why-babies-cry"], AAP: ["aap-colic-relief", "aap-self-soothing"], CPS: ["cps-colic-crying"], RCN: ["rcn-crying-babies"], NL: ["thuisarts-baby-huilt", "nji-baby-huilen"], SST: ["sst-sunde-boern-2019"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-schreibabys", "nzfh-baby-schreit-viel"], "1177": ["se-1177-spadbarnskolik", "se-1177-nar-sma-barn-skriker"], HNZ: ["healthnz-he7012", "healthnz-power-to-protect"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; filed under caring for a new baby", AAP: "no age given; colic page / no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "no age given / up to 2 years", SST: "no age given; in its text on long crying in the first months", SPF: "no age given", NZFH: "no age given / no age given; about the first months of life", "1177": "colic page; most common from 2 weeks to 5 months / newborn to about 1 year", HNZ: "6 weeks to 6 months / no age given", UNICEF: "no age given" },
+    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; listed under newborns", AAP: "no age given; colic page / no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "no age given / up to 2 years", SST: "no age given; in its text on long crying in the first months", SPF: "no age given", NZFH: "no age given / no age given; about the first months of life", "1177": "colic page; most common from 2 weeks to 5 months / newborn to about 1 year", HNZ: "6 weeks to 6 months / no age given", UNICEF: "no age given" },
     note: "HNZ, for 6 weeks to 6 months: keep trying to get help until you make contact with someone. SPF: before you are completely exhausted.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "P5" } },
   { id: "P6", section: "yourself", text: "Try to calm yourself first.",
     says: { NHS: ["nhs-understanding-your-baby"], HSE: ["hse-why-babies-cry"], AAP: ["aap-calming-fussy-baby"], CPS: ["cps-colic-crying"], RCN: ["rcn-crying-babies"], NL: ["nji-baby-huilen"], SST: ["sst-sunde-boern-2019"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], HNZ: ["healthnz-power-to-protect"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { NHS: "no age given", HSE: "no age given; filed under caring for a new baby", AAP: "no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "up to 2 years", SST: "no age given; in its text on long crying in the first months", SPF: "no age given", NZFH: "no age given; about the first months of life", HNZ: "no age given", UNICEF: "no age given" },
+    range: { NHS: "no age given", HSE: "no age given; listed under newborns", AAP: "no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "up to 2 years", SST: "no age given; in its text on long crying in the first months", SPF: "no age given", NZFH: "no age given; about the first months of life", HNZ: "no age given", UNICEF: "no age given" },
     carriedFrom: { band: "0-3m", topic: "crying", id: "P6" } },
   // Safety
   { id: "X1", section: "safety", text: "Never shake a baby.",
@@ -318,7 +328,7 @@ export const POINTS: Point[] = [
     says: { CPS: ["cps-colic-crying"] },
     range: { CPS: "no age given" },
     carriedFrom: { band: "0-3m", topic: "crying", id: "X4" } },
-  { id: "X5", section: "safety", text: "Wrapping (swaddling) is for younger babies. Stop once your baby shows signs of rolling onto their tummy (RCN: around 3 to 4 months).",
+  { id: "X5", section: "safety", text: "Stop wrapping (swaddling) your baby once they show signs of rolling onto their tummy (RCN: around 3 to 4 months).",
     safety: T,
     says: { RCN: ["rcn-crying-babies"] },
     range: { RCN: "0 to 12 months" },
@@ -343,7 +353,7 @@ export const POINTS: Point[] = [
   // When to get help (general advice only; medical signs are signposted, see SIGNPOST)
   { id: "H1", section: "help", text: "See a doctor, nurse or health visitor if your baby cries a lot, or if you are not sure why they are crying.",
     says: { NHS: ["nhs-soothing-crying-baby", "nhs-understanding-your-baby"], HSE: ["hse-colic", "hse-why-babies-cry"], AAP: ["aap-colic-relief", "aap-calming-fussy-baby"], CPS: ["cps-colic-crying"], RCN: ["rcn-crying-babies"], NL: ["thuisarts-baby-huilt", "nji-baby-huilen"], SST: ["sst-sunde-boern-2019"], NZFH: ["nzfh-schreibabys", "nzfh-baby-schreit-viel"], "1177": ["se-1177-spadbarnskolik", "se-1177-nar-sma-barn-skriker"], HNZ: ["healthnz-power-to-protect"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; filed under caring for a new baby", AAP: "no age given; colic page / no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "no age given / up to 2 years", SST: "4 to 12 months", NZFH: "no age given / no age given; about the first months of life", "1177": "colic page; most common from 2 weeks to 5 months / newborn to about 1 year", HNZ: "no age given", UNICEF: "no age given" },
+    range: { NHS: "no age given; filed under caring for a newborn baby / no age given", HSE: "no age given; colic page / no age given; listed under newborns", AAP: "no age given; colic page / no age given", CPS: "no age given", RCN: "0 to 12 months", NL: "no age given / up to 2 years", SST: "4 to 12 months", NZFH: "no age given / no age given; about the first months of life", "1177": "colic page; most common from 2 weeks to 5 months / newborn to about 1 year", HNZ: "no age given", UNICEF: "no age given" },
     detail: {
       CPS: "Make an appointment with your doctor if your baby cries excessively over a period of more than 3 months, or if you think your baby is not OK.",
       SST: "For 4 to 12 months: persistent crying can be due to pain or illness; contact the doctor if you are in doubt.",
@@ -351,10 +361,10 @@ export const POINTS: Point[] = [
     },
     note: "SPF says to call the doctor when crying comes with other signs of illness: its page is linked below.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "H1" } },
-  { id: "H3", section: "help", text: "If your baby cries constantly and can't be comforted, or their cry doesn't sound like their usual cry, get medical advice. Some bodies say to go to an emergency department.",
+  { id: "H3", section: "help", text: "If your baby cries constantly and can't be comforted, or their cry doesn't sound like their usual cry, it can be a sign of illness: get medical advice. Some bodies say to do this at once, or to go to an emergency department.",
     safety: T,
     says: { NHS: ["nhs-soothing-crying-baby"], HSE: ["hse-colic", "hse-why-babies-cry"], SST: ["sst-sunde-boern-2019"], "1177": ["se-1177-spadbarnskolik", "se-1177-nar-sma-barn-skriker"] },
-    range: { NHS: "no age given; filed under caring for a newborn baby", HSE: "no age given; colic page / no age given; filed under caring for a new baby", SST: "4 to 12 months", "1177": "colic page; most common from 2 weeks to 5 months / newborn to about 1 year" },
+    range: { NHS: "no age given; filed under caring for a newborn baby", HSE: "no age given; colic page / no age given; listed under newborns", SST: "4 to 12 months", "1177": "colic page; most common from 2 weeks to 5 months / newborn to about 1 year" },
     detail: {
       NHS: "It can be a sign they're ill. Contact your GP or call NHS 111 if they have signs of being unwell; the page lists signs for calling 999.",
       HSE: "Bring your baby to the emergency department if they are crying inconsolably or have a weak or high-pitched cry (on its colic page). Talk to your GP if the crying seems unusual (on its page on why babies cry).",
