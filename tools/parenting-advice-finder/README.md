@@ -9,6 +9,21 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (5 Dec 2026)
 
+- **3 to 6 months: built on branch `parenting-3-6m`, awaiting the owner's approval of the preview; not live.**
+  `pages/3-6-months.astro` with `web/age-3-6m.ts` (crying 51 points, sleep 68, play and development 49), `live: true`
+  in `web/bands.ts`, 31 new references (137 in all), and a 3 to 6 months section on the methods page. Age rule: the
+  owner's decision of 5 Dec 2026 plus two additions (a band wholly inside 3 to 6 months counts; a band from birth that
+  ends before 6 months does not). The owner delegated the open review decisions for all three topics on 5 Dec 2026
+  ("make a judgement call, for all parenting reviews"): they are in `DECISIONS.md` with reasons, and every change is
+  in `VERIFICATION.md`. Each topic had a first pass and an independent check by a separate session.
+  For the owner to look at in the preview: sharing a bed (sleep X23: eight bodies, with Sweden's 1177 in the note as
+  one body's view); the five "Bodies differ" points for sleep and one for crying; the second exception to
+  "medical detail is signpost only" (crying H3); and the Feeding theme, which at this age holds only night feeds.
+  Not yet checked by a second session: sleep entries added after its check (Denmark on S4, Santé publique France on
+  N1, a second NHS reference on X6, the per-body words on X23), Germany's sleep-hours table, the carried safe-sleep
+  entries one by one, and the wording changes made to crying after its check. Read on screen and not from a
+  checksum-verified download: Singapore's two pages and Brazil's handbook (its falls line is on p. 60 or p. 61).
+  Taiwan's handbook was searched by keyword for play.
 - **Live:** crying, 0–3 months, since 29 Nov 2026: 18 bodies, 47 points. Re-check against the sources by
   29 Nov 2027, or sooner if an error is reported. Scope, rules and working tables: the owner's scope doc
   (https://claude.ai/artifact/VawQTPFuezZUzqoZbBPfxA); the rules are also in `DECISIONS.md`.
@@ -59,22 +74,6 @@ First topic: crying, 0 to 3 months.
   and its topic modules, listed in `web/bands.ts` and `web/ages.ts`. A point can show each body's own age range
   (`range`) and link back to the point it repeats from an earlier band (`carriedFrom`); the reference order is
   worked out across all age pages. No advice changed.
-- **Next band: 3 to 6 months** (thread "Gather Parenting sources for 3–6 months"): owner's copies are being saved
-  and read; its age rule is the owner's decision of 5 Dec 2026 (count bands covering all of 3–6 months, or starting
-  at 4 months and running to 6 months or later; each body's own range shown on the point). The first page lists it
-  as "being prepared" until its page exists (`live: true` in `web/bands.ts`). The owner delegated the open review
-  decisions for all three topics on 5 Dec 2026; they are in `DECISIONS.md` with reasons, and every change is in
-  `VERIFICATION.md`. Sleep: first pass, independent check (R1–R25, S1–S7) and a point-by-point review done.
-  `web/sleep-3-6m.ts` holds 68 points from 18 bodies, six of them "Bodies differ" (night feeds, feeding or rocking
-  to sleep, how soon to go to a crying baby, staying while the baby falls asleep, blankets, sharing a bed). Not yet
-  checked by a second session: the ticks added after the check (Denmark on S4, 1177 on X23, a second NHS reference
-  on X6), Brazil's handbook, the German hours table, and the carried safe-sleep ticks one by one.
-  Play: first pass and independent check done (scope doc tab "Play and development 3–6m: working table"; findings
-  R1–R26, D1–D10). `web/play-3-6m.ts`: 49 points, 17 bodies. Still open for play: Singapore's screens line needs a
-  re-read in the copy (11.4 MB) before that body is shown; the Brazil handbook was read in the Drive text view, not
-  from a checksummed download.
-  Crying: first pass and independent check done (scope doc tab "Crying 3–6m: working table", section "Decisions
-  taken for the owner"). `web/crying-3-6m.ts`: 51 points.
 - **Open:** most sources' licences "Not yet checked" (matters only for public copies, of which there are none);
   re-checking Find A Helpline (scope doc).
 

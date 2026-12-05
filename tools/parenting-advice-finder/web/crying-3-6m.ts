@@ -328,7 +328,7 @@ export const POINTS: Point[] = [
     says: { CPS: ["cps-colic-crying"] },
     range: { CPS: "no age given" },
     carriedFrom: { band: "0-3m", topic: "crying", id: "X4" } },
-  { id: "X5", section: "safety", alsoIn: ["safesleep"], text: "Stop wrapping (swaddling) your baby once they show signs of rolling onto their tummy (RCN: around 3 to 4 months).",
+  { id: "X5", section: "safety", text: "Stop wrapping (swaddling) your baby once they show signs of rolling onto their tummy (RCN: around 3 to 4 months).",
     safety: T,
     says: { RCN: ["rcn-crying-babies"] },
     range: { RCN: "0 to 12 months" },
