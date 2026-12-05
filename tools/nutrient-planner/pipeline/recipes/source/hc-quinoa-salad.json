@@ -1,0 +1,140 @@
+{
+  "id": "hc-quinoa-salad",
+  "title": "Quinoa salad",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-quinoa-salad",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:14-843",
+      "alt": [
+        "usda:168874"
+      ],
+      "grams": 179.6,
+      "state": "dry",
+      "measure": {
+        "text": "250 mL (1 cup) quinoa, rinsed well",
+        "usda": 168874,
+        "portion": "cup",
+        "portionGrams": 170,
+        "ml": 250
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 clove garlic, minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 238,
+      "state": "raw",
+      "measure": {
+        "text": "2 red, yellow or green bell peppers, seeded and quartered",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 2,
+        "assume": "red peppers (the first named); size not given: medium"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, peeled and sliced lengthwise",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 196,
+      "state": "raw",
+      "measure": {
+        "text": "1 zucchini, sliced lengthwise",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 9.1,
+      "state": "as sold",
+      "measure": {
+        "text": "10 mL (2 tsp) vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "ml": 10,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "blend:u167747",
+      "grams": 15.5,
+      "state": "raw",
+      "measure": {
+        "text": "15 mL (1 tbsp) lemon juice (about ½ lemon)",
+        "usda": 167747,
+        "portion": "fl oz",
+        "portionGrams": 30.5,
+        "ml": 15
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "440 mL (1 ¾ cups) sodium-reduced vegetable broth",
+      "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+      "text": "5 mL (1 tsp) chopped fresh thyme or 2 mL (½ tsp) dried thyme leaves",
+      "why": "herb"
+    },
+    {
+      "text": "2 mL (½ tsp) grated lemon rind",
+      "why": "seasoning"
+    },
+    {
+      "text": "1 mL (¼ tsp) ground pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "60 mL (¼ cup) chopped fresh basil",
+      "why": "herb"
+    },
+    {
+      "text": "30 mL (2 tbsp) cider or white wine vinegar",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Toast the quinoa in a dry pan for about 5 minutes, add the broth, garlic and thyme, bring to the boil, then cover and cook on a low heat for about 15 minutes until the broth is absorbed.",
+    "Toss the peppers, carrot and courgette with the oil, lemon rind and pepper, grill for about 10 minutes until golden, then chop.",
+    "Fluff the quinoa and mix with the vegetables, basil, vinegar and lemon juice."
+  ]
+}

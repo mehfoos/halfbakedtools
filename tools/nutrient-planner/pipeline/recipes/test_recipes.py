@@ -154,6 +154,10 @@ class Published(unittest.TestCase):
 
     def test_millilitres_use_nist_measures(self):
         self.assertAlmostEqual(br.measure_grams({"portion": "cup", "portionGrams": 245, "ml": 300}, "x"), 310.67, places=2)
+        # a cup of the food in a named form is still a cup; other portions have no volume
+        self.assertAlmostEqual(br.measure_grams({"portion": "cup, shredded", "portionGrams": 113, "ml": 190}, "x"), 190 / br.UNIT_ML["cup"] * 113, places=6)
+        self.assertIsNone(br.portion_ml("cupcake"))
+        self.assertIsNone(br.portion_ml("medium"))
         self.assertAlmostEqual(br.measure_grams({"portion": "tbsp", "portionGrams": 14, "ml": 30}, "x"), 28.40, places=2)
 
     def test_a_wrong_amount_is_refused(self):

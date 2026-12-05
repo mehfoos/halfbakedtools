@@ -1506,6 +1506,48 @@
       ]
     },
     {
+      "id": "hc-quinoa-salad",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Quinoa salad",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/colourful-quinoa-salad.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_colourful-quinoa-salad.html",
+          "sha256": "8bfe419937b8f1a03f437caa19691e21f05a6c3ca8f352387bb58c97ff4ec6e8"
+        }
+      ]
+    },
+    {
+      "id": "hc-quinoa-vegetable-casserole",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Quinoa and vegetable casserole",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/quinoa-vegetable-casserole.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_quinoa-vegetable-casserole.html",
+          "sha256": "2a3319cc10e013fd84f0d992fb627aa8431654f0c7c3850cff69f7024b9bf7c9"
+        }
+      ]
+    },
+    {
       "id": "nist-hb44-c",
       "pre": "National Institute of Standards and Technology,",
       "title": "Appendix C. General Tables of Units of Measurement",

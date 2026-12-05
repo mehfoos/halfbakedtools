@@ -122,6 +122,13 @@ def load_foods(folder: Path = FOODS) -> dict:
     return out
 
 
+def portion_ml(portion: str) -> float | None:
+    """Millilitres of a USDA portion: a plain unit, or a cup of the food in a named form ("cup, chopped", "cup flowerets")."""
+    if portion in UNIT_ML:
+        return UNIT_ML[portion]
+    return UNIT_ML["cup"] if re.match(r"cup\b", portion) else None
+
+
 def measure_grams(meas: dict, where: str) -> float | None:
     """Grams from a published household measure and its USDA portion weight, or None if given in grams."""
     if "portionGrams" not in meas:
@@ -132,9 +139,10 @@ def measure_grams(meas: dict, where: str) -> float | None:
             raise RecipeError(f"{where}: 'unit' must be one of {sorted(UNIT_ML)}, without 'ml'")
         ml = meas["count"] * UNIT_ML[meas["unit"]]
     if ml is not None:
-        if meas["portion"] not in UNIT_ML:
+        per = portion_ml(meas["portion"])
+        if per is None:
             raise RecipeError(f"{where}: no millilitres known for the portion '{meas['portion']}'")
-        return ml / UNIT_ML[meas["portion"]] * meas["portionGrams"]
+        return ml / per * meas["portionGrams"]
     if not isinstance(meas.get("count"), (int, float)) or meas["count"] <= 0:
         raise RecipeError(f"{where}: a portion needs a positive count")
     return meas["count"] * meas["portionGrams"]
