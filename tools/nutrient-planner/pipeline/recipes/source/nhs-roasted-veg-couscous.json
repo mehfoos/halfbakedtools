@@ -1,0 +1,139 @@
+{
+  "id": "nhs-roasted-veg-couscous",
+  "title": "Roasted veg and couscous",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-roasted-veg-couscous",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 red pepper, deseeded and chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u169383",
+      "alt": [
+        "cofid:13-526"
+      ],
+      "grams": 186,
+      "state": "raw",
+      "measure": {
+        "text": "1 yellow pepper, deseeded and chopped",
+        "usda": 169383,
+        "portion": "pepper, large (3-3/4\" long, 3\" dia)",
+        "portionGrams": 186,
+        "count": 1,
+        "assume": "size not given: USDA's only whole yellow pepper weight (large)"
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 392,
+      "state": "raw",
+      "measure": {
+        "text": "2 courgettes, sliced",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 12,
+      "state": "raw",
+      "measure": {
+        "text": "4 garlic gloves, removed from their skins but left whole",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 4
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "1 large red onion, sliced",
+        "usda": 170000,
+        "portion": "large",
+        "portionGrams": 150,
+        "count": 1,
+        "assume": "red onion taken as onion"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "blend:ciqual-9681",
+      "alt": [
+        "cofid:11-901"
+      ],
+      "grams": 300,
+      "state": "dry",
+      "measure": {
+        "text": "300g couscous"
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 250,
+      "state": "raw",
+      "measure": {
+        "text": "250g cherry tomatoes"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "450ml reduced-salt vegetable stock",
+      "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Heat the oven to 200C and roast the peppers, courgettes, garlic and onion in the oil for 25 to 30 minutes, turning halfway.",
+    "Meanwhile soak the couscous in the hot stock for 10 to 15 minutes, then fluff with a fork.",
+    "Add the tomatoes and couscous to the vegetables, season and return to the oven for 5 minutes."
+  ]
+}

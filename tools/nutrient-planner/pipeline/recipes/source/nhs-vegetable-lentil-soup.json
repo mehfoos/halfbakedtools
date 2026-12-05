@@ -1,0 +1,105 @@
+{
+  "id": "nhs-vegetable-lentil-soup",
+  "title": "Hearty vegetable and lentil soup",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-vegetable-lentil-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "1 large onion, chopped",
+        "usda": 170000,
+        "portion": "large",
+        "portionGrams": 150,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 244,
+      "state": "raw",
+      "measure": {
+        "text": "4 carrots, chopped",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 red pepper, deseeded and chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:frida-1799",
+      "grams": 50,
+      "state": "dry",
+      "measure": {
+        "text": "50g dried red lentils"
+      }
+    },
+    {
+      "food": "blend:u170886",
+      "grams": 61.2,
+      "state": "as sold",
+      "measure": {
+        "text": "4 tablespoons low-fat natural yoghurt",
+        "usda": 170886,
+        "portion": "cup (8 fl oz)",
+        "portionGrams": 245,
+        "count": 4,
+        "unit": "tbsp"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "900ml reduced-salt vegetable stock",
+      "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+      "text": "quarter teaspoon ground ginger (optional)",
+      "why": "spice, optional"
+    },
+    {
+      "text": "pinch of ground black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "2 teaspoons fresh chives (optional)",
+      "why": "herb"
+    },
+    {
+      "text": "4 wholemeal bread rolls (optional)",
+      "why": "optional in the recipe"
+    }
+  ],
+  "steps": [
+    "Put the vegetables, lentils and ginger in a large pan, add the stock and bring to the boil.",
+    "Simmer, partly covered, for about 25 minutes until the lentils and vegetables are soft.",
+    "Blend until smooth, season with pepper and serve each bowl with a tablespoon of yoghurt."
+  ]
+}
