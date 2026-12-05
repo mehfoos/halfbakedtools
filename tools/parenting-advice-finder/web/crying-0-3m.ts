@@ -7,13 +7,14 @@
 // Writing rules (DECISIONS.md): one claim per point; never a claim no body makes; keep each body's conditions; numbers
 // only where a body states them, and then per body in "detail".
 
-import { buildPage, type ThemeId, type Topic } from "./themes.ts";
+import type { ThemeId } from "./themes.ts";
+import { helpers, type Body as BodyOf, type Point as PointOf, type TopicModule } from "./points.ts";
 
 export type BodyCode =
   | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "NL" | "SST" | "AEP" | "SPF" | "NZFH" | "HPB" | "1177" | "HNZ" | "BR" | "TWN" | "UY"
   | "UNICEF" | "WHO";
 
-export interface Body { code: BodyCode; name: string; country: string; refs: string[] }
+export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body. NL is two publications (Thuisarts and the JGZ guideline's parent summary) counted
 // once: the JGZ summary points parents to Thuisarts.
@@ -38,23 +39,13 @@ export const BODIES: Body[] = [
   { code: "WHO", name: "World Health Organization", country: "International", refs: ["who-ecd-guideline-2020"] },
 ];
 
-export const BODY = Object.fromEntries(BODIES.map((b) => [b.code, b])) as Record<BodyCode, Body>;
+export const { BODY, bodiesOf, refsOf, labelFor } = helpers(BODIES);
 // Bodies whose pages are not in English: their points were translated by this site (shown with a caveat).
 export const TRANSLATED: BodyCode[] = ["NL", "SST", "AEP", "SPF", "NZFH", "1177", "BR", "TWN", "UY"];
 
 export type Section = "normal" | "soothing" | "review" | "feeding" | "yourself" | "safety" | "against" | "help";
 
-export interface Point {
-  id: string;                       // the working table's row number
-  section: Section;
-  text: string;                     // the claim, in this site's words
-  // Each body that says it, and which of its references say it (default: all of the body's references).
-  says: Partial<Record<BodyCode, string[] | true>>;
-  safety?: boolean;                 // safety-related: shown even if only one body says it
-  note?: string;                    // where the bodies' wording or conditions differ
-  detail?: Partial<Record<BodyCode, string>>;  // each body's own figures, where the point involves numbers
-  alsoIn?: ThemeId[];               // other themes the point is shown in, besides its section's theme (many-to-many)
-}
+export type Point = PointOf<BodyCode, Section>;
 
 const T = true;
 const THU = ["thuisarts-baby-huilt"], JGZ = ["jgz-excessief-huilen-2025"];
@@ -250,44 +241,15 @@ export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: str
   { id: "help", theme: "help", title: "Crying" },
 ];
 
-/** Bodies that say a point, in the order of the BODIES list. */
-export const bodiesOf = (says: Point["says"]): BodyCode[] => BODIES.map((b) => b.code).filter((c) => c in says);
-
-/** The references a point cites, for one body. */
-export const refsOf = (says: Point["says"], code: BodyCode): string[] => {
-  const v = says[code];
-  return v === true ? BODY[code].refs : (v ?? []);
-};
-
-/** Agreement label, from the rules in DECISIONS.md; null = not shown (one body, not safety-related). */
-export function labelFor(p: Point): string | null {
-  const n = bodiesOf(p.says).length;
-  if (n >= 3) return `Widely agreed · ${n} independent bodies`;
-  if (n === 2) return "Agreed by 2 independent bodies";
-  if (n === 1 && p.safety) return `Only ${BODY[bodiesOf(p.says)[0]].name} addresses this`;
-  return null;
-}
-
-/** This topic, for the age page (themes.ts). */
-export const TOPIC: Topic<Point> = { id: "crying", title: "Crying", sections: SECTIONS, points: POINTS };
-
 // Signposted pages shown after a section, in the section's own theme.
 export const SIGNPOST_AFTER: Partial<Record<Section, keyof typeof SIGNPOST>> = { feeding: "remedies", help: "help" };
 
-/** All reference ids in the order the age page first cites them (IEEE numbering): themes in order, each point
- *  where it is shown, and signposts after their section. */
-export function citationOrder(): string[] {
-  const seen: string[] = [];
-  const add = (says: Point["says"]) => {
-    for (const c of bodiesOf(says)) for (const r of refsOf(says, c)) if (!seen.includes(r)) seen.push(r);
-  };
-  for (const { groups } of buildPage([TOPIC])) for (const g of groups) {
-    for (const { point } of g.items) add(point.says);
-    const sp = SIGNPOST_AFTER[g.section as Section];
-    if (sp && g.items.some((i) => i.primary)) add(SIGNPOST[sp].says);
-  }
-  return seen;
-}
+/** This topic, for the age page (themes.ts, age-0-3m.ts). */
+export const TOPIC: TopicModule<BodyCode, Section> = {
+  id: "crying", title: "Crying", sections: SECTIONS, points: POINTS, bodies: BODIES, translated: TRANSLATED,
+  BODY, bodiesOf, refsOf, labelFor,
+  signposts: Object.entries(SIGNPOST_AFTER).map(([section, k]) => ({ section: section as Section, kind: k!, says: SIGNPOST[k!].says })),
+};
 
 // Freshness rule (scope doc): pages with no date, or older than 10 years, are flagged on the site. Checked against
 // each page's own date as recorded in references.json ("post"), 29 Nov 2026.

@@ -1,5 +1,5 @@
 {
-  "_comment": "Parenting Advice Finder: sources for the module crying at 0-3 months, in the order the topic page first cites them (IEEE numbering). Format as in the other tools: 'accessed' is the ISO date the original was last read and checked; 'ownerCopy' lists the owner's private copies by file name only, with the SHA-256 recorded when saved (sources/README.md). Not a health tool (owner, 28 Nov 2026), so sources freely available from their publishers have no public copy. Never commit the files themselves.",
+  "_comment": "Parenting Advice Finder: sources for the 0-3 months page (crying, and sleep and settling), in the order the page first cites them (IEEE numbering). Format as in the other tools: 'accessed' is the ISO date the original was last read and checked; 'ownerCopy' lists the owner's private copies by file name only, with the SHA-256 recorded when saved (sources/README.md). Not a health tool (owner, 28 Nov 2026), so sources freely available from their publishers have no public copy. Never commit the files themselves.",
   "sources": [
     {
       "id": "nhs-soothing-crying-baby",
@@ -271,21 +271,6 @@
       "ownerCopy": [{"file": "who_improving-ecd-guideline-page.mht", "sha256": "49075a48c8a77f71e143e70e3d53c1edae80b6bd708c983291090d9323abffc7"}]
     },
     {
-      "id": "nzfh-schreibabys",
-      "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
-      "title": "Hilfe bei „Schreibabys“",
-      "style": "quoted",
-      "post": "elternsein.info (Germany). No date shown. In German.",
-      "url": "https://www.elternsein.info/schreien/hilfe-bei-schreibabys/",
-      "licence": "Not yet checked",
-      "usedFor": "Where parents can get help with a baby who cries a lot (planning table, first pass)",
-      "accessed": "2026-11-27",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261002012427/https://www.elternsein.info/schreien/hilfe-bei-schreibabys/", "date": "2026-10-02"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nzfh_hilfe-bei-schreibabys.mht", "sha256": "c2575e3e08be69a1061e408aca479d7047122ad9f333fd9b49834a766585c4ef"}]
-    },
-    {
       "id": "nhs-helping-baby-sleep",
       "pre": "NHS,",
       "title": "Helping your baby to sleep",
@@ -299,21 +284,6 @@
       "webArchive": {"url": "https://web.archive.org/web/20261124085805/https://www.nhs.uk/baby/caring-for-a-newborn/helping-your-baby-to-sleep/", "date": "2026-11-24"},
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
       "ownerCopy": [{"file": "nhs_helping-your-baby-to-sleep.html", "sha256": "3f4cd8d5929c042d5071d6a030aa3a924bbc6f16365ce2e2807341600250f73f"}]
-    },
-    {
-      "id": "nhs-sids",
-      "pre": "NHS,",
-      "title": "Sudden infant death syndrome (SIDS)",
-      "style": "quoted",
-      "post": "NHS website (UK). Page last reviewed 25 Nov. 2025; next review due 25 Nov. 2028.",
-      "url": "https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/",
-      "licence": "© Crown copyright (no reuse licence stated on the page)",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
-      "accessed": "2026-11-29",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20251210052125/https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/", "date": "2025-12-10"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_sids.html", "sha256": "4b8483d43e0ec4c532d212c2ad072b1ee020f2a8ab60919bd94aa6f524124819"}]
     },
     {
       "id": "hse-newborn-sleep",
@@ -331,21 +301,6 @@
       "ownerCopy": [{"file": "hse_newborn-sleep-0-3-months.html", "sha256": "6593d9c64c2b4ca7af4bdd10abdd158b591db570a080f21fb3bfcd1d8c9bd41b"}]
     },
     {
-      "id": "hse-cot-death",
-      "pre": "Health Service Executive (HSE),",
-      "title": "Cot death (sudden infant death syndrome)",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 15 Sep. 2022; next review was due 15 Sep. 2025.",
-      "url": "https://www2.hse.ie/conditions/cot-death/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
-      "accessed": "2026-11-29",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261127203818/https://www2.hse.ie/conditions/cot-death/", "date": "2026-11-27"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "hse_cot-death.html", "sha256": "83249af807d9f1cedef91ddd6101c988f9a50b57fbc44b2428a26914fb3da7bc"}]
-    },
-    {
       "id": "aap-getting-baby-to-sleep",
       "pre": "American Academy of Pediatrics,",
       "title": "Getting your baby to sleep",
@@ -359,21 +314,6 @@
       "webArchive": {"url": "https://web.archive.org/web/20261119110319/https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/getting-your-baby-to-sleep.aspx", "date": "2026-11-19"},
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
       "ownerCopy": [{"file": "aap_getting-your-baby-to-sleep.html", "sha256": "ebdfa26c1dcdeb358a53da067a98aadffb156921b27199bc29b7b564b2bc9202"}]
-    },
-    {
-      "id": "aap-safe-sleep",
-      "pre": "American Academy of Pediatrics,",
-      "title": "How to keep your sleeping baby safe: AAP policy explained",
-      "style": "quoted",
-      "post": "HealthyChildren.org (US), 11 Sep. 2026.",
-      "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx",
-      "licence": "© American Academy of Pediatrics",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
-      "accessed": "2026-11-29",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261126223808/https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx", "date": "2026-11-26"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aap_safe-sleep-policy-explained.html", "sha256": "73cc855424cdf24e4bd2b7dc9602acd94b23ba888c5665b7716e194c479d2486"}]
     },
     {
       "id": "cps-healthy-sleep",
@@ -391,21 +331,6 @@
       "ownerCopy": [{"file": "cps_healthy-sleep.html", "sha256": "b0c0e0f85a43fc9ae4a53d2a42353678c3bf2be26d0cd237c93a0d744705bae9"}]
     },
     {
-      "id": "cps-safe-sleep",
-      "pre": "Canadian Paediatric Society,",
-      "title": "Safe sleep for babies",
-      "style": "quoted",
-      "post": "Caring for Kids (Canada). Reviewed by the CPS Community Paediatrics Committee; last updated Oct. 2021.",
-      "url": "https://caringforkids.cps.ca/handouts/pregnancy-and-babies/safe_sleep_for_babies",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
-      "accessed": "2026-11-29",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261030041105/https://caringforkids.cps.ca/handouts/pregnancy-and-babies/safe_sleep_for_babies", "date": "2026-10-30"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "cps_safe-sleep-for-babies.html", "sha256": "10630c35162d5ed2985b11f7f6e5f8e3c33b867e322afa3c9b96ffd5ba25cf54"}]
-    },
-    {
       "id": "rcn-newborn-sleep",
       "pre": "Raising Children Network (Australia),",
       "title": "Newborn sleep: what to expect",
@@ -419,36 +344,6 @@
       "webArchive": {"url": "https://web.archive.org/web/20260621102232/https://raisingchildren.net.au/newborns/sleep/understanding-sleep/newborn-sleep", "date": "2026-06-21"},
       "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
       "ownerCopy": [{"file": "rcn_newborn-sleep.html", "sha256": "f627fca044d7113e2dfb509d440d19d333f2e62710b500fcfba88dad47abb974"}]
-    },
-    {
-      "id": "rcn-responsive-settling",
-      "pre": "Raising Children Network (Australia),",
-      "title": "Responsive settling for babies 0-6 months",
-      "style": "quoted",
-      "post": "raisingchildren.net.au. Last updated or reviewed 12 Mar. 2026.",
-      "url": "https://raisingchildren.net.au/newborns/sleep/settling-routines/patting-settling",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
-      "accessed": "2026-11-29",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261122012154/https://raisingchildren.net.au/newborns/sleep/settling-routines/patting-settling", "date": "2026-11-22"},
-      "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
-      "ownerCopy": [{"file": "rcn_responsive-settling-0-6m.html", "sha256": "7e29a6f835b227fd5eb1c25754e5c70d76a4f22217056c81e93672f0db5f032c"}]
-    },
-    {
-      "id": "rcn-safe-sleep",
-      "pre": "Raising Children Network (Australia),",
-      "title": "Safe sleep for your baby",
-      "style": "quoted",
-      "post": "raisingchildren.net.au. Last updated or reviewed 15 Oct. 2026.",
-      "url": "https://raisingchildren.net.au/newborns/sleep/sleep-safety/safe-sleep-environments-for-babies",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
-      "accessed": "2026-11-29",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261005045846/https://raisingchildren.net.au/newborns/sleep/sleep-safety/safe-sleep-environments-for-babies", "date": "2026-10-05"},
-      "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
-      "ownerCopy": [{"file": "rcn_safe-sleep.html", "sha256": "c64c3c8c7991295542d3e96aab2de25765ffbd3962091db52abd7ef4eff822e6"}]
     },
     {
       "id": "nji-baby-slapen",
@@ -466,20 +361,6 @@
       "ownerCopy": [{"file": "nji_baby-slapen.html", "sha256": "beccf3607b04477454c63f3e2383e44fd62f7400e6d4a8568b945ba7ec34848d"}]
     },
     {
-      "id": "sst-forebyg-vuggedoed-2023",
-      "pre": "Sundhedsstyrelsen,",
-      "title": "Forebyg vuggedød – og bevar barnets hovedfacon: til forældre",
-      "style": "italic",
-      "post": "2nd ed. Copenhagen, Denmark: Sundhedsstyrelsen, 2023. In Danish.",
-      "url": "https://sst.dk/-/media/Udgivelser/2022/Vuggedød/0222-Forebyg-vuggedoed_til-foraeldre.ashx",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
-      "accessed": "2026-11-29",
-      "archive": [],
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "sst_forebyg-vuggedoed-foraeldre-2023.pdf", "fetch": "https://www.sst.dk/media/eivbu1ca/0222-forebyg-vuggedoed_til-foraeldre.pdf", "sha256": "ece1bf1e8f9a519e7ee80e538b74310f666b8c33d67d722bcc9713d3fa1d2765"}]
-    },
-    {
       "id": "aep-sueno-bebes",
       "pre": "Asociación Española de Pediatría (Comité del Sueño y Cronobiología),",
       "title": "Sueño en los bebés",
@@ -495,21 +376,6 @@
       "ownerCopy": [{"file": "aep_sueno-en-bebes.html", "sha256": "41cf585d51eeea61f42d54ad6a8f6ac431d3d215358e830a81ddc7b5caa6fa3f"}]
     },
     {
-      "id": "aep-smsl",
-      "pre": "Asociación Española de Pediatría,",
-      "title": "Síndrome de muerte súbita del lactante",
-      "style": "quoted",
-      "post": "En Familia (Spain). Published 20 Jun. 2012, last reviewed 5 Nov. 2013 (as shown on the earlier En Familia site), so flagged as older than 10 years. In Spanish.",
-      "url": "https://www.aeped.es/enfamilia/salud-en-familia/sindrome-muerte-subita-lactante",
-      "licence": "Not stated on the page (footer: © 2026 AEP)",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
-      "accessed": "2026-11-29",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260213173436/https://www.aeped.es/enfamilia/salud-en-familia/sindrome-muerte-subita-lactante", "date": "2026-02-13"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "aep_sindrome-muerte-subita-lactante.html", "sha256": "e053493a853fdc7a4b88e57f65c8def0b79f7a23a1f93fb3533505e784da08da"}]
-    },
-    {
       "id": "spf-sommeil-bebe",
       "pre": "Santé publique France (1000 premiers jours),",
       "title": "Le sommeil de bébé",
@@ -523,21 +389,6 @@
       "webArchive": {"url": "https://web.archive.org/web/20260722041532/https://www.1000-premiers-jours.fr/fr/le-sommeil-de-bebe", "date": "2026-07-22"},
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
       "ownerCopy": [{"file": "spf_le-sommeil-de-bebe.html", "sha256": "b36a4950110efc093dc53c114d0fe3cbcc5d49f5b03a3516c12b2a19556d7ef1"}]
-    },
-    {
-      "id": "nzfh-schlaf",
-      "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
-      "title": "Schlaf: Darum ist er so wichtig",
-      "style": "quoted",
-      "post": "elternsein.info (Germany). No date shown. In German.",
-      "url": "https://www.elternsein.info/alltag-mit-kind/gesundheit/schlaf-darum-ist-er-so-wichtig/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
-      "accessed": "2026-11-29",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20251019232611/https://www.elternsein.info/alltag-mit-kind/gesundheit/schlaf-darum-ist-er-so-wichtig/", "date": "2025-10-19"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nzfh_schlaf-darum-ist-er-so-wichtig.html", "sha256": "7d90b60eab45ba47fa01d2bf397f9a8153a10eb115270986eb192170ce64e99d"}]
     },
     {
       "id": "hpb-baby-sleep",
@@ -570,19 +421,18 @@
       "ownerCopy": [{"file": "1177_barns-somn-i-olika-aldrar.html", "sha256": "5ff73e56fc6784ba780b280afa2e5baa577e086a8ef76d849440144d05547d26"}]
     },
     {
-      "id": "se-1177-plotslig-spadbarnsdod",
-      "pre": "1177 (Inera, for Sweden's regions),",
-      "title": "Plötslig spädbarnsdöd – förebyggande råd",
+      "id": "nzmoh-slmmsw-0-3m",
+      "pre": "Ministry of Health (New Zealand),",
+      "title": "Sit Less, Move More, Sleep Well: tamaiti pūhou (babies) 0-3 months",
       "style": "quoted",
-      "post": "1177.se (Sweden), updated 14 Jan. 2026; editor J. Magnusson Österberg. In Swedish.",
-      "url": "https://www.1177.se/barn--gravid/att-skota-ett-nyfott-barn/plotslig-spadbarnsdod--forebyggande-rad/",
+      "post": "Poster for the active play guidelines for under-fives (2017); resources page published 11 May 2018.",
+      "url": "https://www.health.govt.nz/publications/sit-less-move-more-sleep-well-active-play-guidelines-for-under-fives-resources",
       "licence": "Not yet checked",
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261110101644/https://www.1177.se/barn--gravid/att-skota-ett-nyfott-barn/plotslig-spadbarnsdod--forebyggande-rad/", "date": "2026-11-10"},
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "1177_plotslig-spadbarnsdod.html", "sha256": "a373004c5a5ea90de737882c101ecd52a4337333bde494e20b02429f15b1184c"}]
+      "ownerCopy": [{"file": "nzmoh_slmmsw-babies-0-3-months.pdf", "fetch": "https://www.health.govt.nz/system/files/2018-03/tamaiti_puhou_final.pdf", "sha256": "537686642f4ad7483e585f8e49e5b6cf04ec4f555d7b8321103af56d7cd1b861"}]
     },
     {
       "id": "unicef-newborn-sleep",
@@ -600,21 +450,6 @@
       "ownerCopy": [{"file": "unicef_newborn-sleep.html", "sha256": "9441e32a1cd6e4a1fd6e4960f33f551868ae5f94a9adf2933a74916ed8d957eb"}]
     },
     {
-      "id": "cfa-safe-sleep",
-      "pre": "Children and Families Agency (Japan),",
-      "title": "赤ちゃんが安全に眠れるように ～1歳未満の赤ちゃんを育てるみなさまへ～ (So that babies can sleep safely)",
-      "style": "quoted",
-      "post": "cfa.go.jp (Japan). No date shown. In Japanese.",
-      "url": "https://www.cfa.go.jp/policies/boshihoken/kenkou/sids/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
-      "accessed": "2026-11-29",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20260927073332/https://www.cfa.go.jp/policies/boshihoken/kenkou/sids/", "date": "2026-09-27"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "cfa_akachan-anzen-nemureru.html", "sha256": "05b060bd83a3a01ff4fea3cdeb75473a883c34b5da6483276d25ba3a7cf7223a"}]
-    },
-    {
       "id": "who-pa-sleep-under5-2019",
       "pre": "World Health Organization,",
       "title": "Guidelines on physical activity, sedentary behaviour and sleep for children under 5 years of age",
@@ -628,6 +463,140 @@
       "webArchive": {"url": "https://web.archive.org/web/20261124164800/https://www.who.int/publications/i/item/9789241550536", "date": "2026-11-24"},
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
       "ownerCopy": [{"file": "who_guidelines-pa-sb-sleep-under-5-2019.pdf", "fetch": "https://iris.who.int/server/api/core/bitstreams/60a1cbaa-2bef-4251-9557-e52ce22112b3/content", "sha256": "28b67cab2faa0b2718d4e15713983ab9c76b3a73167239a1846180b4d599aaa6"}]
+    },
+    {
+      "id": "nzfh-schlaf",
+      "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
+      "title": "Schlaf: Darum ist er so wichtig",
+      "style": "quoted",
+      "post": "elternsein.info (Germany). No date shown. In German.",
+      "url": "https://www.elternsein.info/alltag-mit-kind/gesundheit/schlaf-darum-ist-er-so-wichtig/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20251019232611/https://www.elternsein.info/alltag-mit-kind/gesundheit/schlaf-darum-ist-er-so-wichtig/", "date": "2025-10-19"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "nzfh_schlaf-darum-ist-er-so-wichtig.html", "sha256": "7d90b60eab45ba47fa01d2bf397f9a8153a10eb115270986eb192170ce64e99d"}]
+    },
+    {
+      "id": "rcn-responsive-settling",
+      "pre": "Raising Children Network (Australia),",
+      "title": "Responsive settling for babies 0-6 months",
+      "style": "quoted",
+      "post": "raisingchildren.net.au. Last updated or reviewed 12 Mar. 2026.",
+      "url": "https://raisingchildren.net.au/newborns/sleep/settling-routines/patting-settling",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20261122012154/https://raisingchildren.net.au/newborns/sleep/settling-routines/patting-settling", "date": "2026-11-22"},
+      "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
+      "ownerCopy": [{"file": "rcn_responsive-settling-0-6m.html", "sha256": "7e29a6f835b227fd5eb1c25754e5c70d76a4f22217056c81e93672f0db5f032c"}]
+    },
+    {
+      "id": "nhs-sids",
+      "pre": "NHS,",
+      "title": "Sudden infant death syndrome (SIDS)",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 25 Nov. 2025; next review due 25 Nov. 2028.",
+      "url": "https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/",
+      "licence": "© Crown copyright (no reuse licence stated on the page)",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20251210052125/https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/", "date": "2025-12-10"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "nhs_sids.html", "sha256": "4b8483d43e0ec4c532d212c2ad072b1ee020f2a8ab60919bd94aa6f524124819"}]
+    },
+    {
+      "id": "aap-safe-sleep",
+      "pre": "American Academy of Pediatrics,",
+      "title": "How to keep your sleeping baby safe: AAP policy explained",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US), 11 Sep. 2026.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20261126223808/https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/a-parents-guide-to-safe-sleep.aspx", "date": "2026-11-26"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "aap_safe-sleep-policy-explained.html", "sha256": "73cc855424cdf24e4bd2b7dc9602acd94b23ba888c5665b7716e194c479d2486"}]
+    },
+    {
+      "id": "cps-safe-sleep",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Safe sleep for babies",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Reviewed by the CPS Community Paediatrics Committee; last updated Oct. 2021.",
+      "url": "https://caringforkids.cps.ca/handouts/pregnancy-and-babies/safe_sleep_for_babies",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20261030041105/https://caringforkids.cps.ca/handouts/pregnancy-and-babies/safe_sleep_for_babies", "date": "2026-10-30"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "cps_safe-sleep-for-babies.html", "sha256": "10630c35162d5ed2985b11f7f6e5f8e3c33b867e322afa3c9b96ffd5ba25cf54"}]
+    },
+    {
+      "id": "rcn-safe-sleep",
+      "pre": "Raising Children Network (Australia),",
+      "title": "Safe sleep for your baby",
+      "style": "quoted",
+      "post": "raisingchildren.net.au. Last updated or reviewed 15 Oct. 2026.",
+      "url": "https://raisingchildren.net.au/newborns/sleep/sleep-safety/safe-sleep-environments-for-babies",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20261005045846/https://raisingchildren.net.au/newborns/sleep/sleep-safety/safe-sleep-environments-for-babies", "date": "2026-10-05"},
+      "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
+      "ownerCopy": [{"file": "rcn_safe-sleep.html", "sha256": "c64c3c8c7991295542d3e96aab2de25765ffbd3962091db52abd7ef4eff822e6"}]
+    },
+    {
+      "id": "sst-forebyg-vuggedoed-2023",
+      "pre": "Sundhedsstyrelsen,",
+      "title": "Forebyg vuggedød – og bevar barnets hovedfacon: til forældre",
+      "style": "italic",
+      "post": "2nd ed. Copenhagen, Denmark: Sundhedsstyrelsen, 2023. In Danish.",
+      "url": "https://sst.dk/-/media/Udgivelser/2022/Vuggedød/0222-Forebyg-vuggedoed_til-foraeldre.ashx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "sst_forebyg-vuggedoed-foraeldre-2023.pdf", "fetch": "https://www.sst.dk/media/eivbu1ca/0222-forebyg-vuggedoed_til-foraeldre.pdf", "sha256": "ece1bf1e8f9a519e7ee80e538b74310f666b8c33d67d722bcc9713d3fa1d2765"}]
+    },
+    {
+      "id": "aep-smsl",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Síndrome de muerte súbita del lactante",
+      "style": "quoted",
+      "post": "En Familia (Spain). Published 20 Jun. 2012, last reviewed 5 Nov. 2013 (as shown on the earlier En Familia site), so flagged as older than 10 years. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/sindrome-muerte-subita-lactante",
+      "licence": "Not stated on the page (footer: © 2026 AEP)",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20260213173436/https://www.aeped.es/enfamilia/salud-en-familia/sindrome-muerte-subita-lactante", "date": "2026-02-13"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "aep_sindrome-muerte-subita-lactante.html", "sha256": "e053493a853fdc7a4b88e57f65c8def0b79f7a23a1f93fb3533505e784da08da"}]
+    },
+    {
+      "id": "se-1177-plotslig-spadbarnsdod",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Plötslig spädbarnsdöd – förebyggande råd",
+      "style": "quoted",
+      "post": "1177.se (Sweden), updated 14 Jan. 2026; editor J. Magnusson Österberg. In Swedish.",
+      "url": "https://www.1177.se/barn--gravid/att-skota-ett-nyfott-barn/plotslig-spadbarnsdod--forebyggande-rad/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20261110101644/https://www.1177.se/barn--gravid/att-skota-ett-nyfott-barn/plotslig-spadbarnsdod--forebyggande-rad/", "date": "2026-11-10"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "1177_plotslig-spadbarnsdod.html", "sha256": "a373004c5a5ea90de737882c101ecd52a4337333bde494e20b02429f15b1184c"}]
     },
     {
       "id": "healthnz-he1099",
@@ -644,18 +613,49 @@
       "ownerCopy": [{"file": "healthnz_he1099-preventing-sudi-2026-03.pdf", "fetch": "https://healthed.govt.nz/cdn/shop/files/HE1099_SUDI_Trifold_Brochure_WEB_8259a006-9756-4b39-9672-18b7cff2b939.pdf", "sha256": "b1c7ba49f13a7d3008d382a46e93b102d6f7b034affed49f7de3ce037cad083a"}]
     },
     {
-      "id": "nzmoh-slmmsw-0-3m",
-      "pre": "Ministry of Health (New Zealand),",
-      "title": "Sit Less, Move More, Sleep Well: tamaiti pūhou (babies) 0-3 months",
+      "id": "cfa-safe-sleep",
+      "pre": "Children and Families Agency (Japan),",
+      "title": "赤ちゃんが安全に眠れるように ～1歳未満の赤ちゃんを育てるみなさまへ～ (So that babies can sleep safely)",
       "style": "quoted",
-      "post": "Poster for the active play guidelines for under-fives (2017); resources page published 11 May 2018.",
-      "url": "https://www.health.govt.nz/publications/sit-less-move-more-sleep-well-active-play-guidelines-for-under-fives-resources",
+      "post": "cfa.go.jp (Japan). No date shown. In Japanese.",
+      "url": "https://www.cfa.go.jp/policies/boshihoken/kenkou/sids/",
       "licence": "Not yet checked",
       "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
       "accessed": "2026-11-29",
       "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20260927073332/https://www.cfa.go.jp/policies/boshihoken/kenkou/sids/", "date": "2026-09-27"},
       "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nzmoh_slmmsw-babies-0-3-months.pdf", "fetch": "https://www.health.govt.nz/system/files/2018-03/tamaiti_puhou_final.pdf", "sha256": "537686642f4ad7483e585f8e49e5b6cf04ec4f555d7b8321103af56d7cd1b861"}]
+      "ownerCopy": [{"file": "cfa_akachan-anzen-nemureru.html", "sha256": "05b060bd83a3a01ff4fea3cdeb75473a883c34b5da6483276d25ba3a7cf7223a"}]
+    },
+    {
+      "id": "hse-cot-death",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Cot death (sudden infant death syndrome)",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 15 Sep. 2022; next review was due 15 Sep. 2025.",
+      "url": "https://www2.hse.ie/conditions/cot-death/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20261127203818/https://www2.hse.ie/conditions/cot-death/", "date": "2026-11-27"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "hse_cot-death.html", "sha256": "83249af807d9f1cedef91ddd6101c988f9a50b57fbc44b2428a26914fb3da7bc"}]
+    },
+    {
+      "id": "nzfh-schreibabys",
+      "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
+      "title": "Hilfe bei „Schreibabys“",
+      "style": "quoted",
+      "post": "elternsein.info (Germany). No date shown. In German.",
+      "url": "https://www.elternsein.info/schreien/hilfe-bei-schreibabys/",
+      "licence": "Not yet checked",
+      "usedFor": "Where parents can get help with a baby who cries a lot (planning table, first pass)",
+      "accessed": "2026-11-27",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20261002012427/https://www.elternsein.info/schreien/hilfe-bei-schreibabys/", "date": "2026-10-02"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "nzfh_hilfe-bei-schreibabys.mht", "sha256": "c2575e3e08be69a1061e408aca479d7047122ad9f333fd9b49834a766585c4ef"}]
     }
   ]
 }

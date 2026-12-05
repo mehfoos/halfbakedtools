@@ -2,9 +2,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { THEMES, buildPage } from "./themes.ts";
-import { TOPIC } from "./crying-0-3m.ts";
+import { TOPICS } from "./age-0-3m.ts";
 
-const topics = [TOPIC];
+const topics = TOPICS;
 const themeIds = THEMES.map((t) => t.id);
 
 test("every section belongs to a known theme, and alsoIn names other known themes", () => {
