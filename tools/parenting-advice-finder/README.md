@@ -10,7 +10,7 @@ First topic: crying, 0 to 3 months.
 ## Status and next (5 Dec 2026)
 
 - **3 to 6 months: built on branch `parenting-3-6m`, awaiting the owner's approval of the preview; not live.**
-  `pages/3-6-months.astro` with `web/age-3-6m.ts` (crying 51 points, sleep 68, play and development 49), `live: true`
+  `pages/3-6-months.astro` with `web/age-3-6m.ts` (crying 50 points, sleep 68, play and development 49), `live: true`
   in `web/bands.ts`, 31 new references (137 in all), and a 3 to 6 months section on the methods page. Age rule: the
   owner's decision of 5 Dec 2026 plus two additions (a band wholly inside 3 to 6 months counts; a band from birth that
   ends before 6 months does not). The owner delegated the open review decisions for all three topics on 5 Dec 2026
