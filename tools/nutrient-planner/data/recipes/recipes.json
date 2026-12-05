@@ -826,6 +826,160 @@
    ]
   },
   {
+   "id": "hc-spicy-vegetable-frittata",
+   "title": "Spicy vegetable frittata",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "hc-spicy-vegetable-frittata",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/spicy-vegetable-frittata.html"
+   },
+   "ingredients": [
+    {
+     "food": "cofid:13-521",
+     "alt": [
+      "blend:u168462",
+      "usda:168462",
+      "cnf:2213",
+      "ciqual:20059",
+      "frida:50",
+      "fineli:33456",
+      "bls:g211100"
+     ],
+     "name": "Spinach, baby, raw",
+     "grams": 142,
+     "state": "raw",
+     "measure": {
+      "text": "1 package (142 g/5 oz) baby spinach, washed (don't completely dry them)"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 red bell pepper, diced",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 9,
+     "state": "raw",
+     "measure": {
+      "text": "3 cloves garlic, minced",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 3
+     }
+    },
+    {
+     "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
+     "name": "Olive oil",
+     "grams": 9.1,
+     "state": "as sold",
+     "measure": {
+      "text": "10 mL (2 tsp) extra virgin olive oil",
+      "usda": 171413,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "ml": 10
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 220,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "5 eggs",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 5,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:171247",
+     "alt": [
+      "blend:parmesan",
+      "cofid:12-526",
+      "afcd:f002479"
+     ],
+     "name": "Cheese, parmesan, grated",
+     "grams": 10.1,
+     "state": "as sold",
+     "measure": {
+      "text": "30 mL (2 tbsp) grated Parmesan cheese",
+      "usda": 171247,
+      "portion": "tbsp",
+      "portionGrams": 5,
+      "ml": 30
+     }
+    }
+   ],
+   "steps": [
+    "In an ovenproof non-stick pan, wilt the spinach over a medium heat for about 2 minutes, then add the pepper, garlic, pepper flakes and oil for 3 minutes until soft.",
+    "Whisk the eggs with the water and cheese, pour into the pan and stir; lift the edges so the egg runs underneath and cook until the edges start to set.",
+    "Put under the grill for about 3 minutes until the top is set and lightly golden."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 mL (¼ tsp) hot pepper flakes",
+     "why": "spice"
+    },
+    {
+     "text": "85 mL (⅓ cup) water or skim milk",
+     "why": "water (the first named)"
+    }
+   ]
+  },
+  {
    "id": "nhs-avocado-cheese-toast",
    "title": "Mashed avocado cheese on toast",
    "servings": 4,
@@ -1956,6 +2110,202 @@
     {
      "text": "1 litre of water",
      "why": "water"
+    }
+   ]
+  },
+  {
+   "id": "nhs-falafels",
+   "title": "Falafel",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-falafels",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/falafels/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:173801",
+     "alt": [],
+     "name": "Chickpeas, mature seeds, canned, drained, rinsed in tap water",
+     "grams": 226.8,
+     "state": "as sold",
+     "measure": {
+      "text": "400g tinned chickpeas in water, rinsed and drained",
+      "tin": {
+       "grams": 400,
+       "drained": {
+        "usda": 173801,
+        "portion": "can drained, rinsed",
+        "grams": 254
+       },
+       "total": {
+        "usda": 175206,
+        "portion": "can (total can contents)",
+        "grams": 448
+       }
+      },
+      "assume": "400g taken as the tin's contents before draining; drained weight from the share USDA found for tinned chickpeas, drained and rinsed (254 g of 448 g)"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small onion, peeled",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 3,
+     "state": "raw",
+     "measure": {
+      "text": "1 clove garlic, peeled",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 1
+     }
+    },
+    {
+     "food": "cofid:11-981",
+     "alt": [
+      "usda:172688"
+     ],
+     "name": "Wholemeal bread",
+     "grams": 32,
+     "state": "as sold",
+     "measure": {
+      "text": "wholemeal breadcrumbs (from 1 slice of bread)",
+      "usda": 172688,
+      "portion": "slice",
+      "portionGrams": 32,
+      "count": 1,
+      "assume": "USDA's slice of whole-wheat bread"
+     }
+    },
+    {
+     "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
+     "name": "Olive oil",
+     "grams": 13.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon olive oil",
+      "usda": 171413,
+      "portion": "tablespoon",
+      "portionGrams": 13.5,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:174916",
+     "alt": [],
+     "name": "Bread, pita, whole-wheat",
+     "grams": 256,
+     "state": "as sold",
+     "measure": {
+      "text": "4 large wholemeal pitta breads",
+      "usda": 174916,
+      "portion": "pita, large (6-1/2\" dia)",
+      "portionGrams": 64,
+      "count": 4
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 246,
+     "state": "raw",
+     "measure": {
+      "text": "2 medium tomatoes, sliced",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 2
+     }
+    },
+    {
+     "food": "blend:cucumber",
+     "alt": [
+      "usda:168409",
+      "afcd:f003320",
+      "cnf:2363",
+      "ciqual:20019",
+      "frida:388",
+      "fineli:346",
+      "bls:g520100"
+     ],
+     "name": "Cucumber",
+     "grams": 75.2,
+     "state": "raw",
+     "measure": {
+      "text": "a quarter of a cucumber, sliced",
+      "usda": 168409,
+      "portion": "cucumber (8-1/4\")",
+      "portionGrams": 301,
+      "count": 0.25
+     }
+    }
+   ],
+   "steps": [
+    "Chop the onion and garlic finely in a food processor, then mix in the chickpeas, breadcrumbs, cumin, coriander, parsley and oil.",
+    "Shape into 16 balls on a lined baking tray, chill for 30 minutes, then bake at 200C (180C fan, gas mark 6) for about 25 minutes, turning them.",
+    "Fill each pitta with lettuce, tomato, cucumber, falafel and some yoghurt."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 teaspoons ground cumin",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoons ground coriander",
+     "why": "spice"
+    },
+    {
+     "text": "2 tablespoons chopped fresh parsley",
+     "why": "herb"
+    },
+    {
+     "text": "a few lettuce leaves",
+     "why": "no amount given"
+    },
+    {
+     "text": "4 tablespoons zero-fat Greek-style yoghurt",
+     "why": "no published weight for a tablespoon of fat-free Greek yoghurt"
     }
    ]
   },

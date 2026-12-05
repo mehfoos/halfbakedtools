@@ -65,6 +65,7 @@ class Diet(unittest.TestCase):
         built = {r["id"]: r for r in br.build()["recipes"]}
         for r in built.values():
             diets = {FOODS[i["food"]]["diet"] for i in r["ingredients"]}
+            diets |= {n["diet"] for n in SOURCES[r["id"]].get("notCounted", []) if "diet" in n}   # uncounted ingredients count too
             expected = "meat" if "meat" in diets else "vegetarian" if "vegetarian" in diets else "vegan"
             self.assertEqual(r["diet"], expected, r["id"])
         self.assertEqual(br.build_one(FIXTURE, FOODS)["diet"], "vegetarian")     # milk

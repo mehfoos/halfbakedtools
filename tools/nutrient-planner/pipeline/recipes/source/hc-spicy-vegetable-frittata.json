@@ -1,0 +1,108 @@
+{
+  "id": "hc-spicy-vegetable-frittata",
+  "title": "Spicy vegetable frittata",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-spicy-vegetable-frittata",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:13-521",
+      "alt": [
+        "blend:u168462"
+      ],
+      "grams": 142,
+      "state": "raw",
+      "measure": {
+        "text": "1 package (142 g/5 oz) baby spinach, washed (don't completely dry them)"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 red bell pepper, diced",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 9,
+      "state": "raw",
+      "measure": {
+        "text": "3 cloves garlic, minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 3
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 9.1,
+      "state": "as sold",
+      "measure": {
+        "text": "10 mL (2 tsp) extra virgin olive oil",
+        "usda": 171413,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "ml": 10
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 220,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "5 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 5,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:171247",
+      "alt": [
+        "blend:parmesan"
+      ],
+      "grams": 10.1,
+      "state": "as sold",
+      "measure": {
+        "text": "30 mL (2 tbsp) grated Parmesan cheese",
+        "usda": 171247,
+        "portion": "tbsp",
+        "portionGrams": 5,
+        "ml": 30
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 mL (¼ tsp) hot pepper flakes",
+      "why": "spice"
+    },
+    {
+      "text": "85 mL (⅓ cup) water or skim milk",
+      "why": "water (the first named)",
+      "diet": "vegan"
+    }
+  ],
+  "steps": [
+    "In an ovenproof non-stick pan, wilt the spinach over a medium heat for about 2 minutes, then add the pepper, garlic, pepper flakes and oil for 3 minutes until soft.",
+    "Whisk the eggs with the water and cheese, pour into the pan and stir; lift the edges so the egg runs underneath and cook until the edges start to set.",
+    "Put under the grill for about 3 minutes until the top is set and lightly golden."
+  ]
+}

@@ -1,0 +1,160 @@
+{
+  "id": "nhs-falafels",
+  "title": "Falafel",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-falafels",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:173801",
+      "grams": 226.8,
+      "state": "as sold",
+      "measure": {
+        "text": "400g tinned chickpeas in water, rinsed and drained",
+        "tin": {
+          "grams": 400,
+          "drained": {
+            "usda": 173801,
+            "portion": "can drained, rinsed",
+            "grams": 254
+          },
+          "total": {
+            "usda": 175206,
+            "portion": "can (total can contents)",
+            "grams": 448
+          }
+        },
+        "assume": "400g taken as the tin's contents before draining; drained weight from the share USDA found for tinned chickpeas, drained and rinsed (254 g of 448 g)"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, peeled",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 clove garlic, peeled",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    },
+    {
+      "food": "cofid:11-981",
+      "alt": [
+        "usda:172688"
+      ],
+      "grams": 32,
+      "state": "as sold",
+      "measure": {
+        "text": "wholemeal breadcrumbs (from 1 slice of bread)",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 1,
+        "assume": "USDA's slice of whole-wheat bread"
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 13.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon olive oil",
+        "usda": 171413,
+        "portion": "tablespoon",
+        "portionGrams": 13.5,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:174916",
+      "grams": 256,
+      "state": "as sold",
+      "measure": {
+        "text": "4 large wholemeal pitta breads",
+        "usda": 174916,
+        "portion": "pita, large (6-1/2\" dia)",
+        "portionGrams": 64,
+        "count": 4
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 246,
+      "state": "raw",
+      "measure": {
+        "text": "2 medium tomatoes, sliced",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 2
+      }
+    },
+    {
+      "food": "blend:cucumber",
+      "grams": 75.2,
+      "state": "raw",
+      "measure": {
+        "text": "a quarter of a cucumber, sliced",
+        "usda": 168409,
+        "portion": "cucumber (8-1/4\")",
+        "portionGrams": 301,
+        "count": 0.25
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoons ground cumin",
+      "why": "spice"
+    },
+    {
+      "text": "1 teaspoons ground coriander",
+      "why": "spice"
+    },
+    {
+      "text": "2 tablespoons chopped fresh parsley",
+      "why": "herb"
+    },
+    {
+      "text": "a few lettuce leaves",
+      "why": "no amount given"
+    },
+    {
+      "text": "4 tablespoons zero-fat Greek-style yoghurt",
+      "why": "no published weight for a tablespoon of fat-free Greek yoghurt",
+      "diet": "vegetarian"
+    }
+  ],
+  "steps": [
+    "Chop the onion and garlic finely in a food processor, then mix in the chickpeas, breadcrumbs, cumin, coriander, parsley and oil.",
+    "Shape into 16 balls on a lined baking tray, chill for 30 minutes, then bake at 200C (180C fan, gas mark 6) for about 25 minutes, turning them.",
+    "Fill each pitta with lettuce, tomato, cucumber, falafel and some yoghurt."
+  ]
+}
