@@ -10,12 +10,12 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 
 - **Status:** beta; the Blended table is alpha. Food data defaults to Blended plus the standard's own table (UK
   CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
-  press, all compared at the bottom; "Only combinations that include a recipe" uses 20 published NHS recipes
+  press, all compared at the bottom; "Only combinations that include a recipe" uses 25 published NHS recipes
   (`RECIPES-DESIGN.md`), each linked, with cited food-safety steps (`pipeline/recipes/safety.json`).
   Last visible change 5 Dec (batch 3: 20 published recipes); preview used for approval:
   https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 4; build with `SITE_BASE="/__BASE__/"`, relative paths).
-- **In progress (5 Dec):** the 15 remaining AI-drafted recipes removed (owner: show only referenced recipes);
-  preview version 5 awaiting approval. Batch 3 (six NHS recipes) is live.
+- **In progress (5 Dec):** the 15 AI-drafted recipes removed (owner's choice) and batch 4 (five NHS recipes) added;
+  preview version 6 awaiting approval.
 - **Next:** more published recipes in batches (NHS Healthier Families has 184; USDA MyPlate Kitchen allows reuse with
   attribution), especially tofu, beef, oily fish, chickpea and mushroom dishes. Fish given only as fillets needs a
   decision (USDA fillet weights are whole fillets; no raw cod or salmon in the Planner tables).
