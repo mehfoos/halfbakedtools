@@ -18,16 +18,22 @@ First topic: crying, 0 to 3 months.
 - **Live: sleep and settling, 0–3 months**, since 5 Dec 2026 (owner approved the preview): 19 bodies, 67 points
   (`web/sleep-0-3m.ts`), with the owner's decisions on both checks applied (VERIFICATION.md). Re-check against the
   sources by 5 Dec 2027.
-- **In progress (5 Dec 2026): play, bonding and development, 0–3 months.** Owner's copies saved and filed for
-  18 bodies (Japan: no page found). First pass done (not yet checked): 50 points in 6 sections, in the scope doc's
-  "Play and development 0–3m: working table" tab, with the exact words per body and file in the project file
-  `parenting/play-0-3m-first-pass-quotes.md`. Next: the independent check (separate thread), then the owner's
-  decisions (themes, tummy-time amounts, cot mobile, video calls, pull to sitting, carriers, tummy-time surface),
-  then the module and a preview. Milestones and warning signs stay signpost only.
-- **Then: feeding behaviour, 0–3 months** (owner, 5 Dec 2026; DECISIONS.md): hunger cues, how often, night feeds,
+- **Live: play, bonding and development, 0–3 months**, since 5 Dec 2026 (`web/play-0-3m.ts`): 18 bodies, 48 points
+  in 6 sections, filed under 5 new themes (Closeness and bonding; Talking, singing and reading; Play and toys; Tummy
+  time and moving; Screens) plus "What's normal". The owner accepted the independent check (R1–R38) and the themes
+  after a second model's re-check broadly agreed; its six corrections are applied (VERIFICATION.md). Only advice for
+  an age band starting at birth counts; milestones and warning signs stay signpost only. Re-check against the sources
+  by 5 Dec 2027.
+- **In progress: feeding behaviour, 0–3 months** (owner, 5 Dec 2026; DECISIONS.md): hunger cues, how often, night feeds,
   winding, feeding and sleep. Nutrition, amounts, formula making and medical issues stay as links.
   Step 1 started 5 Dec 2026: candidate pages and the proposed scope in the scope doc's "Feeding behaviour 0–3m:
-  sources" tab (not yet checked; NJi, SPF and Japan pages still to find). Next: owner's copies, then the first pass.
+  sources" tab. Owner's copies: 27 saved and filed on 5 Dec (ledger in the project file
+  `parenting/owner-copies-feeding-0-3m.tsv`; several pages had moved: AEP, CPS, RCN, HPB, Health NZ). Still open:
+  NJi has no 0–3 months milk-feeding page (owner to choose a Dutch substitute or none); no Japan page found.
+  First pass done 5 Dec 2026: 33 draft points from 17 bodies (scope doc tab "Feeding behaviour 0–3m: working
+  table"; exact words in the project file `parenting/feeding-0-3m-first-pass-quotes.md`). Next: an independent
+  check in a separate thread, then the owner's decisions (Dutch substitute, whether WHO's fact sheet counts,
+  overlaps with crying and sleep, a new "Feeding" theme), then a module and preview.
 - **After that:** an age chooser on the tool page, each age page with its own themes, and an age range on each
   point so points that hold at several ages (such as safe sleep) are reused after a check for each age. Next band
   per the scope doc: 3–6 months, once the bodies' own age splits are checked.
@@ -42,6 +48,7 @@ First topic: crying, 0 to 3 months.
 - `web/age-0-3m.ts`: the 0–3 months page's topics and its reference order
 - `web/points.ts`: shared types and the label rules
 - `web/sleep-0-3m.ts`: sleep and settling's points, bodies and flags
+- `web/play-0-3m.ts`: play, bonding and development's points, bodies, signposts and flags
 - `web/crying-0-3m.ts`: the crying topic's points, which bodies say each, notes and per-body figures; labels are worked out
   from the bodies by `labelFor()`
 - `web/themes.ts`: the themes of the age page and how topics' sections and points are filed under them (many-to-many)

@@ -4,6 +4,7 @@ import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
 import { BODIES, BODY, POINTS, SIGNPOST, TRANSLATED, FRESHNESS_FLAGS, bodiesOf, labelFor } from "../web/crying-0-3m.ts";
 import * as Sleep from "../web/sleep-0-3m.ts";
+import * as Play from "../web/play-0-3m.ts";
 const { cite } = referencesFor(references);
 const post = Object.fromEntries(references.sources.map((s) => [s.id, s.post]));
 const shown = POINTS.length;
@@ -14,6 +15,9 @@ const sleepCounts = { all: Sleep.POINTS.length, differ: Sleep.POINTS.filter((p) 
   wide: Sleep.POINTS.filter((p) => !p.differ && Sleep.bodiesOf(p.says).length >= 3).length,
   two: Sleep.POINTS.filter((p) => !p.differ && Sleep.bodiesOf(p.says).length === 2).length,
   one: Sleep.POINTS.filter((p) => Sleep.bodiesOf(p.says).length === 1).length };
+const playCounts = { all: Play.POINTS.length,
+  wide: Play.POINTS.filter((p) => Play.bodiesOf(p.says).length >= 3).length,
+  two: Play.POINTS.filter((p) => Play.bodiesOf(p.says).length === 2).length };
 // Read from the modules, so this page can't drift from what the age page shows.
 ---
 <ToolLayout slug="parenting-advice-finder" page="methods">
@@ -52,6 +56,21 @@ const sleepCounts = { all: Sleep.POINTS.length, differ: Sleep.POINTS.filter((p) 
   <p>Singapore's Health Promotion Board introduces its safe-sleep tips as the American Academy of Pediatrics' tips, so it is counted only for its own text (head shape, tummy time, swaddling and its other sleep advice). Japan's agency lists the Academy's policy among its references but writes its own text, so it counts. Germany's sleep-hours chart is an image credited to another publisher and isn't used. WHO counts only for the amount of sleep and for tummy time. Sweden's 1177 copies are a regional view of the national pages; only the national text is used.</p>
   <p>Flagged, because the page has no date or is older than 10 years: {Sleep.FRESHNESS_FLAGS.map((f) => `${Sleep.BODY[f.body].name}: ${f.flag}`).join("; ")}.</p>
 
+  <h3>Play and development</h3>
+  <p>The same bodies as for sleep, using each body's own pages on play, talking, closeness, tummy time and screens: {Play.BODIES.length} bodies. Japan's agency has no page on this topic. Health New Zealand's Well Child book and the Ministry of Health's 2017 poster are counted together as one body. For WHO, only its formal guideline on physical activity, sitting and sleep is used; its 2020 guideline on early childhood development isn't counted, because only its summary page was saved.</p>
+  <div class="table-scroll"><table class="small sans">
+    <thead><tr><th>Body</th><th>Country</th><th>Pages and their own dates</th><th>Language</th></tr></thead>
+    <tbody>
+      {Play.BODIES.map((b) => (
+        <tr><td>{b.name === b.code ? b.name : `${b.name} (${b.code})`}</td><td>{b.country}</td>
+          <td>{b.refs.map((r) => <span><Fragment set:html={post[r]} /> <Fragment set:html={cite(r)} /><br /></span>)}</td>
+          <td>{Play.TRANSLATED.includes(b.code) ? "Not English; translated by this site" : "English"}</td></tr>
+      ))}
+    </tbody>
+  </table></div>
+  <p>As for sleep, a body counts only for advice it gives for an age band that starts at birth. Advice that UNICEF gives for 1 to 6 months, Health New Zealand for 6 weeks to 6 months, or Brazil and Sweden for 2 to 4 months isn't counted. The Spanish Paediatric Association's exercises page passes on a Ministry of Health video; Spain has no other body here, so it counts once. Two Spanish pages also show short teasers of other articles, which aren't counted.</p>
+  <p>Flagged, because the page has no date or is older than 10 years: {Play.FRESHNESS_FLAGS.map((f) => `${Play.BODY[f.body].name}: ${f.flag}`).join("; ")}.</p>
+
   <h2>How it works</h2>
   <p>Each body's page was read in full and every piece of advice for babies aged 0 to 3 months was noted. Advice saying the same thing was grouped into one point; a body is listed for a point only if its own text says it for this age. Where a point groups several ideas (for example "rocking, walking or a ride in the pram"), a body is listed if it says at least one of them, and the point's note says where bodies differ. Numbers appear only where a body states them, shown body by body under "What each body says".</p>
   <p>Each point carries one label, counted in independent bodies:</p>
@@ -69,6 +88,8 @@ const sleepCounts = { all: Sleep.POINTS.length, differ: Sleep.POINTS.filter((p) 
 
   <p>Sleep and settling has {sleepCounts.all} points: {sleepCounts.wide} widely agreed, {sleepCounts.two} agreed by 2, {sleepCounts.differ} where bodies differ (blankets), and {sleepCounts.one} safety points from one body. On blankets, Taiwan's handbook says both that a quilt mustn't cover the baby's mouth and nose and that there should be no quilts or blankets, and Germany's page says only that a sleeping bag is better than a blanket, so neither is put on a side.</p>
 
+  <p>Play and development has {playCounts.all} points: {playCounts.wide} widely agreed and {playCounts.two} agreed by 2. Where bodies give different daily amounts of tummy time, the point shows each body's figure rather than a single amount.</p>
+
   <h2>Missing data, assumptions and exclusions</h2>
   <ul class="prose">
     <li><strong>Medical detail is signposted, not restated:</strong> warning signs, fever thresholds, how urgently to get help, medicines and remedies differ between countries, so the page links to these bodies' own pages instead: on when to get help, {bodiesOf(SIGNPOST.help.says).map((c) => BODY[c].name).join(", ")}; on remedies and products, {bodiesOf(SIGNPOST.remedies.says).map((c) => BODY[c].name).join(", ")}.</li>
@@ -80,6 +101,8 @@ const sleepCounts = { all: Sleep.POINTS.length, differ: Sleep.POINTS.filter((p) 
 
   <ul class="prose">
     <li><strong>Sleep: left out because only one body says it and it isn't about safety:</strong> the American Academy of Pediatrics on keeping babies awake longer in the day (Ireland's HSE and the Canadian Paediatric Society say this won't help night sleep, but two bodies against one isn't shown as agreement, so the point is left out); UNICEF on babies under 4 months being unable to learn a routine; the Spanish Paediatric Association on parents not being present while the baby falls asleep; the Netherlands Youth Institute's 5-minute rule before going back to a crying baby; the Danish Health Authority on changing the nappy at night only if it is dirty or very wet; NHS on putting the baby down as soon as they've been fed and changed; Raising Children Network's patting technique; Santé publique France on keeping a baby monitor out of the cot and no bottle in the cot.</li>
+    <li><strong>Play: left out because only one body says it and it isn't about safety, or because bodies describe it differently:</strong> Ireland's HSE on avoiding tummy time just before or after a feed; the Danish Health Authority on carrying your baby in a sling to stay close (WHO and Santé publique France count carriers in the time a baby is strapped in); the Danish Health Authority's sheet hammock; Singapore's Health Promotion Board on time lying on the side and on photographs on the side of the cot; Uruguay on not forcing a baby to stand; the American Academy of Pediatrics on older children playing with the baby; NHS on all babies, including those with a disability, needing to be active; pulling a baby up to sitting (Santé publique France and Singapore describe different methods).</li>
+    <li><strong>Play: milestones and warning signs</strong> differ between bodies and are signposted, not restated. Figures such as the first smile at about 5 to 6 weeks (Danish Health Authority, 1177) appear only in a point's note.</li>
     <li><strong>Sleep: medical detail</strong> (jaundice making a baby very sleepy, babies born early or small, worries about too much sleep) is for a doctor or nurse; feeding questions (night feeds, waking a baby to feed, feeding to sleep, dummies and breastfeeding) are left for the bodies' own feeding pages.</li>
   </ul>
 
@@ -88,14 +111,16 @@ const sleepCounts = { all: Sleep.POINTS.length, differ: Sleep.POINTS.filter((p) 
 
   <p>Sleep and settling: a first pass on 30 Nov 2026 from the full text of every owner's copy (every quoted fragment found by a script), then an independent second check on 3 Dec 2026 in a separate session that wrote its own notes from all the copies before reading the first pass. Its findings, and the first pass's open questions, were decided by the owner on 5 Dec 2026; the references for the changed points were checked again in the copies. Singapore's copy is too large for the reading tool, so it was read through Drive's file viewer, which can't confirm its checksum.</p>
 
+  <p>Play and development: a first pass on 5 Dec 2026 from the full text of every owner's copy, then an independent check the same day in a separate session, which read the copies itself (every quoted fragment checked by a script). It applied the sleep module's age rule, which removed 21 entries for advice given only for later age bands, found 8 missing entries and 4 weak ones, and recommended dropping pulling to sitting; all were applied. Singapore's screen-time copy is too large for the reading tool, so its wording was read from the live page and is still to be confirmed from the copy.</p>
+
   <h2>Limitations</h2>
   <ul class="prose">
-    <li>It covers only crying, and sleep and settling, and only babies aged 0 to 3 months.</li>
+    <li>It covers only crying, sleep and settling, and play and development, and only babies aged 0 to 3 months.</li>
     <li>Coverage is mostly Europe, North America and Oceania, plus Brazil and Uruguay in South America and Singapore, Taiwan and (for sleep) Japan in East Asia: no bodies yet from Africa, the Middle East or South Asia.</li>
     <li>Bodies draw on many of the same studies (for example the "rule of three" definition of colic), so agreement shows a shared reading of the evidence, not separate evidence.</li>
     <li>Pages change; each was read on the date given in the references. The site re-checks the topic at least every 12 months, and whenever an error is reported.</li>
   </ul>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>5 Dec 2026:</strong> New topic: sleep and settling, 0 to 3 months (19 bodies), filed under the same themes.</li><li><strong>5 Dec 2026:</strong> New layout: one page for the age band, grouped by theme with a contents section; points open to show who says them. The "Narrow it down" questions were removed, because the contents section does the same job more simply. No advice changed.</li><li><strong>29 Nov 2026:</strong> New point: some babies cry more than others.</li><li><strong>29 Nov 2026:</strong> Brazil, Health New Zealand, Taiwan and Uruguay added (18 bodies), with 7 new points: your baby isn't crying to annoy you; sometimes you can't work out why; sometimes the crying goes on whatever you try; choosing trusted people to look after your baby; having a plan; getting medical help if you think your baby has been shaken; and sharing the advice with everyone who looks after your baby.</li><li><strong>29 Nov 2026:</strong> first version.</li></ul>
+  <ul class="prose small"><li><strong>5 Dec 2026:</strong> New topic: play and development, 0 to 3 months (18 bodies), with five new themes: closeness and bonding; talking, singing and reading; play and toys; tummy time and moving; and screens.</li><li><strong>5 Dec 2026:</strong> New topic: sleep and settling, 0 to 3 months (19 bodies), filed under the same themes.</li><li><strong>5 Dec 2026:</strong> New layout: one page for the age band, grouped by theme with a contents section; points open to show who says them. The "Narrow it down" questions were removed, because the contents section does the same job more simply. No advice changed.</li><li><strong>29 Nov 2026:</strong> New point: some babies cry more than others.</li><li><strong>29 Nov 2026:</strong> Brazil, Health New Zealand, Taiwan and Uruguay added (18 bodies), with 7 new points: your baby isn't crying to annoy you; sometimes you can't work out why; sometimes the crying goes on whatever you try; choosing trusted people to look after your baby; having a plan; getting medical help if you think your baby has been shaken; and sharing the advice with everyone who looks after your baby.</li><li><strong>29 Nov 2026:</strong> first version.</li></ul>
 </ToolLayout>

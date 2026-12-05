@@ -6,6 +6,7 @@ import { site } from "@site/site.config.ts";
 import references from "../references.json";
 import { FRESHNESS_FLAGS as CRYING_FLAGS } from "../web/crying-0-3m.ts";
 import { FRESHNESS_FLAGS as SLEEP_FLAGS } from "../web/sleep-0-3m.ts";
+import { FRESHNESS_FLAGS as PLAY_FLAGS } from "../web/play-0-3m.ts";
 import { PAGE as page, TOPICS, topicOf } from "../web/age-0-3m.ts";
 import type { TopicModule, Point } from "../web/points.ts";
 import { THEMES } from "../web/themes.ts";
@@ -31,11 +32,14 @@ const chipKind = (t: TopicModule, p: Point) => (p.differ ? "differ" : t.bodiesOf
 const otherThemes = (t: TopicModule, p: Point, here: string) =>
   [t.sections.find((s) => s.id === p.section)!.theme, ...(p.alsoIn ?? [])].filter((x) => x !== here);
 const signpostFor = (title: string, section: string) => topicOf(title).signposts.find((s) => s.section === section);
-const FLAGS = [...CRYING_FLAGS.map((f) => ({ ...f, t: TOPICS[0] })), ...SLEEP_FLAGS.map((f) => ({ ...f, t: TOPICS[1] }))];
+const FLAGS = [...CRYING_FLAGS.map((f) => ({ ...f, t: TOPICS[0] })), ...SLEEP_FLAGS.map((f) => ({ ...f, t: TOPICS[1] })),
+  ...PLAY_FLAGS.map((f) => ({ ...f, t: TOPICS[2] }))];
+// "a, b and c"
+const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
 const flagText = FLAGS.map((f) => `${f.t.BODY[f.body].name}, ${f.t.title.toLowerCase()} page (${f.flag})`).join("; ");
 const countries = new Set(TOPICS.flatMap((t) => t.bodies.map((b) => b.country)).filter((c) => c !== "International"));
 const translatedCountries = [...new Set(TOPICS.flatMap((t) => t.bodies.filter((b) => t.translated.includes(b.code)).map((b) => b.country)))];
-const LAST_CHECKED = "crying 29 November 2026; sleep 3 December 2026";
+const LAST_CHECKED = "crying 29 November 2026; sleep 3 December 2026; play and development 5 December 2026";
 const errorUrl = site.issueUrl("", "Parenting Advice Finder: error on Babies, 0 to 3 months");
 ---
 <ToolLayout slug="parenting-advice-finder" page="index">
@@ -53,7 +57,7 @@ const errorUrl = site.issueUrl("", "Parenting Advice Finder: error on Babies, 0 
   <nav class="toc sans" aria-labelledby="contents">
     {page.map(({ theme, groups }) => {
       const n = groups.reduce((a, g) => a + g.items.length, 0);
-      const topics = [...new Set(groups.map((g) => g.topic))].join(" and ");
+      const topics = andList([...new Set(groups.map((g) => g.topic))]);
       return (
         <a href={`#${theme.id}`}>
           <span class="toc-title">{theme.title}</span>
@@ -113,6 +117,12 @@ const errorUrl = site.issueUrl("", "Parenting Advice Finder: error on Babies, 0 
               <p>The signs that need medical advice, and how urgently, differ between bodies, so this site doesn't list them. These bodies' own pages do: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
             </div>
           )}
+          {sp?.kind === "development" && (
+            <div class="signpost sans">
+              <p><strong>If you're worried about how your baby is developing, moving or hearing, talk to your doctor or child health nurse.</strong></p>
+              <p>Milestones and the signs to get checked differ between bodies, so this site doesn't list them. These bodies' own pages do: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+            </div>
+          )}
         </div>
         );
       })}
@@ -125,7 +135,7 @@ const errorUrl = site.issueUrl("", "Parenting Advice Finder: error on Babies, 0 
   <details class="about">
     <summary>About this page and its sources</summary>
     <div class="details-body sans">
-      <p>Collated from independent public health and professional bodies: {TOPICS.map((tp) => `${tp.bodies.length} for ${tp.title.toLowerCase()}`).join(" and ")}, from {countries.size} countries plus UNICEF and WHO. Last checked against sources: {LAST_CHECKED}. This site doesn't add advice of its own; see <a href="methods/">Methods and sources</a> for how points were chosen and labelled.</p>
+      <p>Collated from independent public health and professional bodies: {andList(TOPICS.map((tp) => `${tp.bodies.length} for ${tp.title.toLowerCase()}`))}, from {countries.size} countries plus UNICEF and WHO. Last checked against sources: {LAST_CHECKED}. This site doesn't add advice of its own; see <a href="methods/">Methods and sources</a> for how points were chosen and labelled.</p>
       <p>Flagged sources (no date shown, or older than 10 years): {flagText}.</p>
       <Caveat kind="translated">Pages from {translatedCountries.join(", ")} were translated by this site, not by their publishers. Points that rely on them say so.</Caveat>
       <p><strong>Limits</strong></p>
