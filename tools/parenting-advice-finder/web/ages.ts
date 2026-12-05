@@ -1,0 +1,30 @@
+// Every live age page, in band order, and the order references are first cited across all of them (IEEE numbering),
+// which references.json must follow. A reference can be cited from more than one band: it keeps the number of its
+// first citation.
+import { BANDS, type Band } from "./bands.ts";
+import type { Point, TopicModule } from "./points.ts";
+import type { Group, THEMES } from "./themes.ts";
+import { PAGE as PAGE_0_3M, TOPICS as TOPICS_0_3M } from "./age-0-3m.ts";
+
+export interface AgePage { band: Band; topics: TopicModule[]; page: { theme: (typeof THEMES)[number]; groups: Group<Point>[] }[] }
+
+export const AGE_PAGES: AgePage[] = [
+  { band: BANDS[0], topics: TOPICS_0_3M, page: PAGE_0_3M as unknown as AgePage["page"] },
+];
+
+/** All reference ids in the order the pages first cite them: bands in order; within a band, themes in order, each
+ *  point where it is shown (its bodies in order), and signposts after their section. */
+export function citationOrder(pages: AgePage[] = AGE_PAGES): string[] {
+  const seen: string[] = [];
+  const add = (t: TopicModule, says: Record<string, string[] | true>) => {
+    for (const c of t.bodiesOf(says)) for (const r of t.refsOf(says, c)) if (!seen.includes(r)) seen.push(r);
+  };
+  for (const { topics, page } of pages) for (const { groups } of page) for (const g of groups) {
+    const t = topics.find((x) => x.title === g.topic)!;
+    for (const { point } of g.items) add(t, point.says as Record<string, string[] | true>);
+    if (g.items.some((i) => i.primary)) {
+      for (const s of t.signposts.filter((s) => s.section === g.section)) add(t, s.says as Record<string, string[] | true>);
+    }
+  }
+  return seen;
+}

@@ -1632,6 +1632,69 @@
       ]
     },
     {
+      "id": "hc-mushroom-soup",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Mushroom soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/mushroom-soup.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_mushroom-soup.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "hc-mushroom-tagine",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Mushroom tagine",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/mushroom-tagine.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_mushroom-tagine.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "hc-sweet-potato-curry",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Sweet potato curry",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/sweet-potato-curry.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_sweet-potato-curry.html",
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "nist-hb44-c",
       "pre": "National Institute of Standards and Technology,",
       "title": "Appendix C. General Tables of Units of Measurement",

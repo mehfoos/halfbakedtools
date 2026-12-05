@@ -1,0 +1,142 @@
+{
+  "id": "hc-mushroom-soup",
+  "title": "Mushroom soup",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-mushroom-soup",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 82.8,
+      "state": "raw",
+      "measure": {
+        "text": "280 mL (1 ⅛ cups) white mushrooms",
+        "usda": 169251,
+        "portion": "cup, pieces or slices",
+        "portionGrams": 70,
+        "ml": 280,
+        "assume": "measured cut into pieces, as the recipe cuts them"
+      }
+    },
+    {
+      "food": "usda:168434",
+      "alt": [
+        "usda:169251",
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 85.2,
+      "state": "raw",
+      "measure": {
+        "text": "280 mL (1 ⅛ cups) cremini mushrooms",
+        "usda": 168434,
+        "portion": "cup sliced",
+        "portionGrams": 72,
+        "ml": 280,
+        "assume": "measured sliced"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 56.8,
+      "state": "as sold",
+      "measure": {
+        "text": "60 mL (¼ cup) vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 60,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 20.3,
+      "state": "raw",
+      "measure": {
+        "text": "30 mL (2 tbsp) onion, diced",
+        "usda": 170000,
+        "portion": "cup, chopped",
+        "portionGrams": 160,
+        "ml": 30
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 17.0,
+      "state": "raw",
+      "measure": {
+        "text": "30 mL (2 tbsp) garlic, peeled and chopped",
+        "usda": 169230,
+        "portion": "tsp",
+        "portionGrams": 2.8,
+        "ml": 30
+      }
+    },
+    {
+      "food": "blend:wholemeal-flour",
+      "grams": 7.6,
+      "state": "as sold",
+      "measure": {
+        "text": "15 mL (1 tbsp) whole wheat flour",
+        "usda": 168893,
+        "portion": "cup",
+        "portionGrams": 120,
+        "ml": 15
+      }
+    },
+    {
+      "food": "blend:milk",
+      "grams": 259.9,
+      "state": "as sold",
+      "measure": {
+        "text": "250 mL (1 cup) 2% milk or unsweetened fortified plant-based beverage",
+        "usda": 172205,
+        "portion": "cup",
+        "portionGrams": 246,
+        "ml": 250,
+        "assume": "2% milk (the first named), taken as semi-skimmed milk"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "250mL (1 cup) vegetable broth",
+      "why": "stock: no table holds made-up vegetable stock",
+      "diet": "vegan"
+    },
+    {
+      "text": "5 mL (1 tsp) fresh thyme, finely chopped",
+      "why": "herb"
+    },
+    {
+      "text": "60 mL (¼ cup) fresh chives, finely chopped",
+      "why": "herb"
+    }
+  ],
+  "steps": [
+    "Cut the mushrooms into small pieces. Soften the onion and garlic in the oil over a medium heat for about 3 minutes.",
+    "Add the mushrooms and cook for about 15 minutes until they have shrunk to about a third.",
+    "Stir in the flour, milk and broth and simmer for 20 minutes, stirring now and then, until thickened; add the thyme and simmer for 5 minutes more.",
+    "Serve topped with the chives."
+  ]
+}

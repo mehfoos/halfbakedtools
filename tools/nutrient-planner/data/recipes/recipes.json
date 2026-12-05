@@ -308,6 +308,329 @@
    ]
   },
   {
+   "id": "hc-mushroom-soup",
+   "title": "Mushroom soup",
+   "servings": 6,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "hc-mushroom-soup",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/mushroom-soup.html"
+   },
+   "ingredients": [
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 82.8,
+     "state": "raw",
+     "measure": {
+      "text": "280 mL (1 ⅛ cups) white mushrooms",
+      "usda": 169251,
+      "portion": "cup, pieces or slices",
+      "portionGrams": 70,
+      "ml": 280,
+      "assume": "measured cut into pieces, as the recipe cuts them"
+     }
+    },
+    {
+     "food": "usda:168434",
+     "alt": [
+      "usda:169251",
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, brown, italian, or crimini, raw",
+     "grams": 85.2,
+     "state": "raw",
+     "measure": {
+      "text": "280 mL (1 ⅛ cups) cremini mushrooms",
+      "usda": 168434,
+      "portion": "cup sliced",
+      "portionGrams": 72,
+      "ml": 280,
+      "assume": "measured sliced"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 56.8,
+     "state": "as sold",
+     "measure": {
+      "text": "60 mL (¼ cup) vegetable oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "ml": 60,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 20.3,
+     "state": "raw",
+     "measure": {
+      "text": "30 mL (2 tbsp) onion, diced",
+      "usda": 170000,
+      "portion": "cup, chopped",
+      "portionGrams": 160,
+      "ml": 30
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 17.0,
+     "state": "raw",
+     "measure": {
+      "text": "30 mL (2 tbsp) garlic, peeled and chopped",
+      "usda": 169230,
+      "portion": "tsp",
+      "portionGrams": 2.8,
+      "ml": 30
+     }
+    },
+    {
+     "food": "blend:wholemeal-flour",
+     "alt": [
+      "cofid:11-889",
+      "bls:c211000"
+     ],
+     "name": "Wholemeal flour",
+     "grams": 7.6,
+     "state": "as sold",
+     "measure": {
+      "text": "15 mL (1 tbsp) whole wheat flour",
+      "usda": 168893,
+      "portion": "cup",
+      "portionGrams": 120,
+      "ml": 15
+     }
+    },
+    {
+     "food": "blend:milk",
+     "alt": [
+      "usda:172205",
+      "cofid:12-313"
+     ],
+     "name": "Semi-skimmed milk",
+     "grams": 259.9,
+     "state": "as sold",
+     "measure": {
+      "text": "250 mL (1 cup) 2% milk or unsweetened fortified plant-based beverage",
+      "usda": 172205,
+      "portion": "cup",
+      "portionGrams": 246,
+      "ml": 250,
+      "assume": "2% milk (the first named), taken as semi-skimmed milk"
+     }
+    }
+   ],
+   "steps": [
+    "Cut the mushrooms into small pieces. Soften the onion and garlic in the oil over a medium heat for about 3 minutes.",
+    "Add the mushrooms and cook for about 15 minutes until they have shrunk to about a third.",
+    "Stir in the flour, milk and broth and simmer for 20 minutes, stirring now and then, until thickened; add the thyme and simmer for 5 minutes more.",
+    "Serve topped with the chives."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "250mL (1 cup) vegetable broth",
+     "why": "stock: no table holds made-up vegetable stock"
+    },
+    {
+     "text": "5 mL (1 tsp) fresh thyme, finely chopped",
+     "why": "herb"
+    },
+    {
+     "text": "60 mL (¼ cup) fresh chives, finely chopped",
+     "why": "herb"
+    }
+   ]
+  },
+  {
+   "id": "hc-mushroom-tagine",
+   "title": "Mushroom tagine",
+   "servings": 2,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "hc-mushroom-tagine",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/mushroom-tagine.html"
+   },
+   "ingredients": [
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 202.9,
+     "state": "raw",
+     "measure": {
+      "text": "500 mL (2 cups) button or cremini mushrooms",
+      "usda": 169251,
+      "portion": "cup, whole",
+      "portionGrams": 96,
+      "ml": 500,
+      "assume": "button mushrooms (the first named), measured whole"
+     }
+    },
+    {
+     "food": "blend:u171028",
+     "alt": [
+      "cofid:17-036",
+      "usda:171028",
+      "afcd:f006167",
+      "frida:1429",
+      "bls:q330000"
+     ],
+     "name": "Oil, grapeseed",
+     "grams": 27.6,
+     "state": "as sold",
+     "measure": {
+      "text": "30 mL (2 tbsp) grapeseed or sunflower oil, divided",
+      "usda": 171028,
+      "portion": "tablespoon",
+      "portionGrams": 13.6,
+      "ml": 30,
+      "assume": "grapeseed oil (the first named)"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 onion, peeled and thinly sliced",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 3,
+     "state": "raw",
+     "measure": {
+      "text": "1 clove garlic, peeled and crushed",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 380.4,
+     "state": "raw",
+     "measure": {
+      "text": "500 mL (2 cups) fresh or canned crushed tomatoes, chopped",
+      "usda": 170457,
+      "portion": "cup, chopped or sliced",
+      "portionGrams": 180,
+      "ml": 500,
+      "assume": "fresh tomatoes (the first named), chopped"
+     }
+    },
+    {
+     "food": "cofid:14-074",
+     "alt": [
+      "usda:171724"
+     ],
+     "name": "Currants",
+     "grams": 36.5,
+     "state": "as sold",
+     "measure": {
+      "text": "60 mL (¼ cup) currants or raisins",
+      "usda": 171724,
+      "portion": "cup",
+      "portionGrams": 144,
+      "ml": 60,
+      "assume": "currants (the first named)"
+     }
+    }
+   ],
+   "steps": [
+    "Rinse, dry and halve the mushrooms, brown them in batches in a little of the oil over a medium-high heat, and set aside.",
+    "In the same pot soften the onion and garlic in the rest of the oil, then stir in the spice mix and saffron briefly.",
+    "Add the tomatoes, currants, mushrooms and water, cover and simmer on a low to medium heat for about 15 minutes until thickened.",
+    "Finish with the parsley."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "15 mL (1 tbsp) Ras El Hanout (use a store-bought mix or make your own using the recipe below)",
+     "why": "spice"
+    },
+    {
+     "text": "Pinch of saffron",
+     "why": "spice"
+    },
+    {
+     "text": "500 mL (2 cups) water",
+     "why": "water"
+    },
+    {
+     "text": "5 sprigs of flat leaf parsley, roughly chopped with stems",
+     "why": "herb"
+    },
+    {
+     "text": "Salt to taste",
+     "why": "to taste: no amount given"
+    }
+   ]
+  },
+  {
    "id": "hc-quinoa-salad",
    "title": "Quinoa salad",
    "servings": 6,
@@ -976,6 +1299,127 @@
     {
      "text": "85 mL (⅓ cup) water or skim milk",
      "why": "water (the first named)"
+    }
+   ]
+  },
+  {
+   "id": "hc-sweet-potato-curry",
+   "title": "Sweet potato curry",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "hc-sweet-potato-curry",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/sweet-potato-curry.html"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 28.4,
+     "state": "as sold",
+     "measure": {
+      "text": "30 mL (2 tbsp) vegetable oil, divided",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "ml": 30,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 onion, finely diced",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 6,
+     "state": "raw",
+     "measure": {
+      "text": "2 cloves garlic, finely chopped",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 2
+     }
+    },
+    {
+     "food": "cofid:13-463",
+     "alt": [
+      "cnf:2240",
+      "ciqual:4101",
+      "frida:714",
+      "bls:k420100"
+     ],
+     "name": "Sweet potato, raw, flesh only",
+     "grams": 390,
+     "state": "raw",
+     "measure": {
+      "text": "3 sweet potatoes, peeled and chopped into a 1-inch dice",
+      "usda": 168482,
+      "portion": "sweetpotato, 5\" long",
+      "portionGrams": 130,
+      "count": 3,
+      "assume": "USDA's 5-inch sweet potato, weighed whole (peel not taken off)"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oil in a deep pan over a high heat and briefly cook the mustard seeds, chillies and curry leaves.",
+    "Add the onion until lightly golden, then the garlic until the onion is soft.",
+    "Stir in the sweet potatoes to coat them, lower the heat and cook until tender.",
+    "Scatter over the coriander to serve."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "5 mL (1 tsp) black mustard seeds",
+     "why": "spice"
+    },
+    {
+     "text": "3 whole dried red chilies",
+     "why": "spice"
+    },
+    {
+     "text": "4 fresh or dried curry (neem) leaves",
+     "why": "herb"
+    },
+    {
+     "text": "1 small handful fresh coriander, finely chopped (about 60 mL/¼ cup)",
+     "why": "herb"
+    },
+    {
+     "text": "Salt to taste",
+     "why": "to taste: no amount given"
     }
    ]
   },
