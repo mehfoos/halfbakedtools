@@ -17,11 +17,9 @@ visitors build their own day and see how it measures up. Live at https://halfbak
   https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 13; build with `SITE_BASE="/__BASE__/"`, relative paths).
   A vegan day now finds a recipe combination (about 2 s); EU defaults and a vegan man of 60 still reach the 10 s limit.
 - **Export to HTML (5 Dec, 14:00):** "Export plan as HTML" in a "More" menu on each suggested option (one offline file: foods, results, recipes, notes, settings, cited references; no scripts, a policy blocking all loads). Owner approved the sample file; in a pull request. Not yet offered for "Build my own".
-- **Pending (5 Dec):** owner's copies `nhs-hf_falafels.html`, `hc-fg_spicy-vegetable-frittata.html`,
-  `hc-fg_mushroom-soup.html`, `hc-fg_mushroom-tagine.html` and `hc-fg_sweet-potato-curry.html` (the owner's Chrome
-  was not reachable; these references are marked pending). The frittata's ingredient lines were read in Chrome
-  earlier in the day and again through the web reader; the three batch 11 recipes' lines were read through the web
-  reader only (twice, the second time as a line-by-line check). Compare all four with the page when saving the copies.
+- **Owner's copies (5 Dec, 15:30):** all recipe pages have a filed owner's copy; none is pending. The ingredient
+  lines and servings of the falafel, frittata, mushroom soup, mushroom tagine and sweet potato curry recipes were
+  compared with the pages in the owner's Chrome and match.
 - **Not doing (5 Dec):** cooking losses for recipe vitamins. Recipes keep the tables' raw values, as the methods page
   says (`DECISIONS.md`, 2026-12-05).
 - **Next:** more published recipes in batches (NHS Healthier Families has 184; USDA MyPlate Kitchen allows reuse with
