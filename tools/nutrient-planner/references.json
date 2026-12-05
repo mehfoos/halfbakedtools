@@ -1312,7 +1312,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_vegetable-and-lentil-soup.html",
-          "pending": true
+          "sha256": "80fbdd55c44663c6f68db06826b924e18269a96ef02f00ec5a6c20169c4a6b81"
         }
       ]
     },
@@ -1333,7 +1333,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_super-mixed-veg-rice.html",
-          "pending": true
+          "sha256": "026ebb425a721fdb3d92e5708d9a5babf70a33b8b997a0cf5f01a3bee87057b3"
         }
       ]
     },
@@ -1354,7 +1354,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_roasted-veg-and-couscous.html",
-          "pending": true
+          "sha256": "3d38652ccba162155ae8b5a78ab42d3146f2496610648c1924dec49f2ad41a99"
         }
       ]
     },
@@ -1375,7 +1375,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_jollof-rice.html",
-          "pending": true
+          "sha256": "5da591b7d2dcdb94b4e2008a9e3e4963fba6e955d84fbe43d550253ecceff7db"
         }
       ]
     },
