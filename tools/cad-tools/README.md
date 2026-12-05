@@ -11,9 +11,9 @@ View STEP files in 3D and measure them from the exact CAD geometry, all inside t
   GLB with options: drop small parts, fill small holes, numbered or random names, unit, coarser triangles, zip, and
   a size target. Shrink-wrap: outer skin (hollow) or filled solid. Engine runs in a sandboxed frame; an offline
   single-file copy (`pages/offline.astro`, about 31 MB) can be downloaded and run from disk.
-- **Next:** owner tries it on the MacBook and Android phone with real STEP files. Then, from the plan (https://claude.ai/artifact/BMYra8vj43AtA88BUduojY): several files placed and saved together; saved views and camera animation; faster large
+- **Next:** owner picks the next feature from the plan (https://claude.ai/artifact/BMYra8vj43AtA88BUduojY): several files placed and saved together; saved views and camera animation; faster large
   assemblies; smallest rotated box; Draco/meshopt compression.
-- **Known gaps:** viewer and offline copy checked in Chrome and (by the owner) Safari on Mac; Firefox not yet; tested only with the built-in test models, not real STEP files; shrink-wrap is slow and can fail on
+- **Known gaps:** viewer and offline copy checked in Chrome and (by the owner) Safari on Mac; Firefox not yet; real single STEP files checked by the owner; large real assemblies not yet; shrink-wrap is slow and can fail on
   complex models (the page says so); IGES skipped.
 
 ## How it works
