@@ -3,14 +3,21 @@
 // in other themes (alsoIn). Pure, so the page and the tests share one model. A typed module is enough at this size;
 // see DECISIONS.md (5 Dec 2026) for why there is no database.
 
-export type ThemeId = "normal" | "calming" | "daynight" | "safesleep" | "safety" | "yourself" | "help";
+export type ThemeId =
+  | "normal" | "calming" | "daynight" | "safesleep" | "bonding" | "talking" | "play" | "moving" | "screens"
+  | "safety" | "yourself" | "help";
 
 export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
   { id: "normal", title: "What's normal", blurb: "What to expect at this age" },
   { id: "calming", title: "Calming and settling", blurb: "Ways to soothe and settle your baby" },
   { id: "daynight", title: "Day and night", blurb: "Light, noise and learning night from day" },
   { id: "safesleep", title: "Safe sleep", blurb: "How and where your baby sleeps safely" },
-  { id: "safety", title: "Keeping your baby safe", blurb: "Never shaking, and getting help if you might lose control" },
+  { id: "bonding", title: "Closeness and bonding", blurb: "Cuddles, responding to your baby, and building a bond" },
+  { id: "talking", title: "Talking, singing and reading", blurb: "Your voice, faces, songs and books" },
+  { id: "play", title: "Play and toys", blurb: "Simple play, safe toys and getting outdoors" },
+  { id: "moving", title: "Tummy time and moving", blurb: "Tummy time, floor play and time in seats" },
+  { id: "screens", title: "Screens", blurb: "Screens for babies, and your own phone" },
+  { id: "safety", title: "Keeping your baby safe", blurb: "Never shaking, getting help if you might lose control, safe toys and handling" },
   { id: "yourself", title: "Looking after yourself", blurb: "Rest, help from others, and how you are feeling" },
   { id: "help", title: "When to get help", blurb: "When to see a professional, with links to bodies' own pages" },
 ];
