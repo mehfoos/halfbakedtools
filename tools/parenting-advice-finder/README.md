@@ -27,8 +27,8 @@ First topic: crying, 0 to 3 months.
   table, the carried safe-sleep entries one by one, and points that did not change after the topic checks (read
   twice, not three times). Read on screen and not from a checksum-verified download: Singapore's two pages and
   Brazil's handbook (its falls line is on printed p. 61). Taiwan's handbook was searched by keyword for play.
-  Later round, both bands: spell out the short body codes (SST, NZFH, HPB) where notes use them, and name the page in
-  the list of flagged sources.
+  Later round: name the page in the list of flagged sources. (Short body codes in point notes are now spelled out, 5 Dec
+  2026; text only.)
 - **Live:** crying, 0–3 months, since 29 Nov 2026: 18 bodies, 48 points (H3 added 5 Dec 2026). Re-check against the sources by
   29 Nov 2027, or sooner if an error is reported. Scope, rules and working tables: the owner's scope doc
   (https://claude.ai/artifact/VawQTPFuezZUzqoZbBPfxA); the rules are also in `DECISIONS.md`.
