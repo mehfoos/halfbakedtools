@@ -12,11 +12,9 @@ visitors build their own day and see how it measures up. Live at https://halfbak
   CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
   press, all compared at the bottom; "Only combinations that include a recipe" uses 31 recipes (`RECIPES-DESIGN.md`): 14
   published NHS recipes, each linked, with cited food-safety steps (`pipeline/recipes/safety.json`), and 17 AI-drafted.
-  Last visible change 907f360 (5 Dec); preview used for approval: https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ
-  (build with `SITE_BASE="/__BASE__/"`, relative paths).
-- **In progress (5 Dec):** nine more NHS recipes and three AI-drafted ones removed; preview awaiting approval:
-  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 3). Owner's copies of all 14 recipe pages, FSS and
-  NIST filed; the FSA page (gov.uk) is `pending`: Chrome needs Automatic downloads allowed for www.gov.uk.
+  Last visible change 5 Dec (14 published recipes, 3 AI-drafted removed); preview used for approval:
+  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 3; build with `SITE_BASE="/__BASE__/"`, relative paths).
+  All owner's copies for the recipes, safety rules and NIST measures are filed.
 - **Next:** replace the 17 remaining AI-drafted recipes with published ones (DECISIONS 5 Dec; NHS Healthier Families has 184,
   USDA MyPlate Kitchen allows reuse with attribution), in batches of 10; add tofu, beef, oily fish,
   chickpea, mushroom and sweet potato dishes.
