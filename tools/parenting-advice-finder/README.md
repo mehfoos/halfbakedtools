@@ -62,17 +62,19 @@ First topic: crying, 0 to 3 months.
 - **Next band: 3 to 6 months** (thread "Gather Parenting sources for 3–6 months"): owner's copies are being saved
   and read; its age rule is the owner's decision of 5 Dec 2026 (count bands covering all of 3–6 months, or starting
   at 4 months and running to 6 months or later; each body's own range shown on the point). The first page lists it
-  as "being prepared" until its page exists (`live: true` in `web/bands.ts`). Sleep: first pass, independent
-  check (R1–R25, S1–S7) and a point-by-point review done 5 Dec 2026. The owner delegated the open review decisions
-  that day; they are in `DECISIONS.md` with reasons, and every change is in `VERIFICATION.md`. `web/sleep-3-6m.ts`
-  holds 68 points from 18 bodies, five of them "Bodies differ" (night feeds, feeding or rocking to sleep, how soon
-  to go to a crying baby, staying while the baby falls asleep, sharing a bed). No page imports it and nothing is on
-  the site: the owner approves the rendered preview first. Not yet checked by a second session: the ticks added
-  after the check (Denmark on S4, 1177 on X23, a second NHS reference on X6), Brazil's handbook, the German hours
-  table, and the carried safe-sleep ticks one by one. Its five new references are listed in its
-  `NEW_REFERENCES` and are not yet in `references.json`. Crying and play are in their own threads (branches
-  `parenting-crying-3-6m`, `parenting-play-3-6m`); the age page, `bands.ts`, `tool.json` and `references.json`
-  are still to do.
+  as "being prepared" until its page exists (`live: true` in `web/bands.ts`). The owner delegated the open review
+  decisions for all three topics on 5 Dec 2026; they are in `DECISIONS.md` with reasons, and every change is in
+  `VERIFICATION.md`. Sleep: first pass, independent check (R1–R25, S1–S7) and a point-by-point review done.
+  `web/sleep-3-6m.ts` holds 68 points from 18 bodies, six of them "Bodies differ" (night feeds, feeding or rocking
+  to sleep, how soon to go to a crying baby, staying while the baby falls asleep, blankets, sharing a bed). Not yet
+  checked by a second session: the ticks added after the check (Denmark on S4, 1177 on X23, a second NHS reference
+  on X6), Brazil's handbook, the German hours table, and the carried safe-sleep ticks one by one.
+  Play: first pass and independent check done (scope doc tab "Play and development 3–6m: working table"; findings
+  R1–R26, D1–D10). `web/play-3-6m.ts`: 49 points, 17 bodies. Still open for play: Singapore's screens line needs a
+  re-read in the copy (11.4 MB) before that body is shown; the Brazil handbook was read in the Drive text view, not
+  from a checksummed download.
+  Crying: first pass and independent check done (scope doc tab "Crying 3–6m: working table", section "Decisions
+  taken for the owner"). `web/crying-3-6m.ts`: 51 points.
 - **Open:** most sources' licences "Not yet checked" (matters only for public copies, of which there are none);
   re-checking Find A Helpline (scope doc).
 
