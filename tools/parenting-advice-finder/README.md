@@ -44,6 +44,10 @@ First topic: crying, 0 to 3 months.
   after a second model's re-check broadly agreed; its six corrections are applied (VERIFICATION.md). Only advice for
   an age band starting at birth counts; milestones and warning signs stay signpost only. Re-check against the sources
   by 5 Dec 2027.
+  Outdoors point (Y10) reworded on 5 Dec 2026 after the owner read "walks" as the baby walking: it now says "for a
+  walk in the pram or a baby carrier" and shows each body's own words; the six entries were read again and all
+  hold. "Walks" in the everyday-care point (Y2) reworded the same way on both age pages. Not checked by a second
+  session.
 - **Live: feeding behaviour, 0–3 months**, since 5 Dec 2026 (`web/feeding-0-3m.ts`; owner confirmed the merge of
   PR 2): 16 bodies, 33 points in 7 sections under the "Feeding" theme (hunger and fullness signs, how often, night
   feeds and rest, bottle feeding, closeness, wind, safety), plus links to each body's own feeding pages for latch,

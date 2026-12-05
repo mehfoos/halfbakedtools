@@ -180,7 +180,7 @@ export const POINTS: Point[] = [
     range: { NHS: "any age", HSE: M012, AAP: M47, CPS: Y1, RCN: M312, NL: NONE, SPF: NONE, UNICEF: NONE },
     note: "Household objects need to be safe: unbreakable, with no loose parts or sharp edges, and too big to swallow (American Academy of Pediatrics, Canadian Paediatric Society). See the point on safe toys.",
     carriedFrom: from03("Y1") },
-  { id: "Y2", section: "play", text: "Everyday care, such as nappy changes, baths and walks, is a time to play and talk.",
+  { id: "Y2", section: "play", text: "Everyday care, such as nappy changes, baths and taking your baby out for a walk, is a time to play and talk.",
     says: { NHS: NFS, CPS: CR, RCN: [...RB, ...RT], NL: NH, SPF: SET, UY: T },
     range: { NHS: M06, CPS: NONE, RCN: "3 to 6 months; 3 to 12 months", NL: NONE, SPF: NONE, UY: M47 },
     note: "Never leave your baby alone in the bath: see the point on water.",
