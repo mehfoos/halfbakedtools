@@ -20,6 +20,11 @@
       "page": "engine",
       "label": "Engine (hidden frame)",
       "nav": false
+    },
+    {
+      "page": "offline",
+      "label": "Offline copy (download)",
+      "nav": false
     }
   ],
   "vendor": {

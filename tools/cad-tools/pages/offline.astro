@@ -1,0 +1,93 @@
+---
+// The single-file copy of the viewer: one HTML file with the page's code, styles, fonts and the CAD engine packed
+// inside, for visitors who want to run the tool from their own disk. Built when the site is built; the viewer
+// links to it as a download. Its policy blocks every connection: it needs nothing outside itself.
+// The engine runs in a worker started from this page, so (unlike the viewer, which keeps it in a sandboxed frame)
+// this page allows run-time code ('unsafe-eval'); its scripts are allowed by their hashes.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { createHash } from "node:crypto";
+import Workspace from "../web/Workspace.astro";
+import cadCss from "../web/cad.css?raw";
+
+const ROOT = process.cwd(), TOOL = join(ROOT, "tools/cad-tools"), OCCT = join(ROOT, "node_modules/occt-wasm/dist");
+const SITE = "https://halfbakedtools.com";
+const json = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
+const sha = (s: string) => `'sha256-${createHash("sha256").update(s).digest("base64")}'`;
+
+// The page's code (web/main.ts and everything it uses) as one classic script.
+const { build } = await import("vite");
+const out: any = await build({
+  configFile: false, logLevel: "silent", root: TOOL,
+  define: { "import.meta.env.BASE_URL": JSON.stringify("/"), "import.meta.env.PROD": "true", "import.meta.env.DEV": "false" },
+  build: { write: false, minify: true, emptyOutDir: false, lib: { entry: join(TOOL, "web/main.ts"), formats: ["iife"], name: "CAD3D", fileName: () => "cad.js" } },
+});
+const appScript = (Array.isArray(out) ? out[0] : out).output.find((o: any) => o.type === "chunk").code as string;
+
+// The engine as one classic script (pasted into the worker), and its WebAssembly file as base64. The engine's
+// own reference to its .wasm file is cut, so the bundler doesn't pack the file a second time.
+const eng: any = await build({
+  configFile: false, logLevel: "silent", root: TOOL,
+  plugins: [{ name: "no-wasm-url", transform: (code: string, id: string) => (id.endsWith("occt-wasm.js") ? code.replace('new URL("occt-wasm.wasm",import.meta.url).href', '"occt-wasm.wasm"') : null) }],
+  build: { write: false, minify: false, emptyOutDir: false, lib: { entry: join(TOOL, "web/engine-bundle-entry.js"), formats: ["iife"], name: "OCCT", fileName: () => "occt.js" } },
+});
+const engineBundle = (Array.isArray(eng) ? eng[0] : eng).output.find((o: any) => o.type === "chunk").code as string;
+if (engineBundle.includes("data:application/wasm")) throw new Error("offline copy: the engine bundle packed the .wasm file");
+const packedScript = `globalThis.CAD_ENGINE_PACKED = ${json({ engineBundle, wasmBase64: readFileSync(join(OCCT, "occt-wasm.wasm")).toString("base64") })};`;
+
+// The site's styles, with its fonts packed in.
+const fonts = join(ROOT, "site/src/assets/fonts");
+const globalCss = readFileSync(join(ROOT, "site/src/styles/global.css"), "utf8")
+  .replace(/url\("\.\.\/assets\/fonts\/([\w-]+\.woff2)"\)/g, (_, f) => `url("data:font/woff2;base64,${readFileSync(join(fonts, f)).toString("base64")}")`);
+
+const licences: [string, string][] = [
+  ["occt-wasm (OpenCascade Technology compiled to WebAssembly): LGPL-2.1", "occt-wasm/LICENSE_LGPL_21.txt"],
+  ["OpenCascade LGPL exception", "occt-wasm/OCCT_LGPL_EXCEPTION.txt"],
+  ["occt-wasm: source code offer", "occt-wasm/SOURCE.txt"],
+  ["RapidJSON (in occt-wasm)", "occt-wasm/LICENSE_RAPIDJSON.txt"],
+  ["occt-wasm bindings: MIT", "occt-wasm/LICENSE-MIT"],
+  ["occt-wasm bindings: Apache-2.0", "occt-wasm/LICENSE-APACHE"],
+  ["three.js: MIT", "three/LICENSE"],
+].map(([t, f]) => [t, readFileSync(join(ROOT, "node_modules", f), "utf8")] as [string, string]);
+licences.push(["Alegreya fonts: SIL Open Font License 1.1", readFileSync(join(fonts, "OFL-Alegreya.txt"), "utf8")], ["Alegreya Sans fonts: SIL Open Font License 1.1", readFileSync(join(fonts, "OFL-AlegreyaSans.txt"), "utf8")]);
+
+const OFFLINE_CSP = [
+  "default-src 'none'",
+  `script-src ${sha(packedScript)} ${sha(appScript)} 'unsafe-eval' 'wasm-unsafe-eval' blob:`,
+  "style-src 'unsafe-inline'",
+  "img-src blob: data:",
+  "font-src data:",
+  "worker-src blob:",
+  "connect-src blob: data:",
+  "form-action 'none'",
+  "object-src 'none'",
+  "frame-src 'none'",
+  "base-uri 'none'",
+].join("; ");
+const built = new Date().toISOString().slice(0, 10);
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={OFFLINE_CSP} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>3D CAD viewer (offline copy) · Half-Baked Tools</title>
+    <style is:inline set:html={globalCss + "\n" + cadCss}></style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>3D CAD viewer (offline copy)</h1>
+      <p class="lede">This file runs on its own, from your disk: its security policy blocks every connection, so nothing can be sent anywhere. Copy of <a href={`${SITE}/tools/cad-tools/`}>halfbakedtools.com</a>, built {built}.</p>
+      <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
+      <Workspace methodsHref={`${SITE}/tools/cad-tools/methods/`} />
+      <details class="small"><summary>Licences of the software packed in this file</summary>
+        {licences.map(([t, text]) => <><h3>{t}</h3><pre style="white-space:pre-wrap;font-size:12px">{text}</pre></>)}
+      </details>
+    </main>
+    <script is:inline set:html={packedScript}></script>
+    <script is:inline set:html={appScript}></script>
+  </body>
+</html>
