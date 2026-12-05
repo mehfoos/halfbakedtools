@@ -647,3 +647,8 @@ there can't load a blob its page made (`importScripts` fails), hence the classic
 packed into Tesseract's worker blob.
 
 Not checked: Firefox, Safari, real phones; opening the file on Windows or macOS; very large PDFs offline.
+
+Later the same day the Chinese, Japanese and Korean fonts were added (owner's choice; file 58.7 MB). From disk in
+headless Chrome: the page was usable about 1 second after opening; Text to PDF with Noto Sans saved
+"简体中文 繁體中文 日本語のテキスト 한국어 텍스트" and pdftotext read it back the same, with Noto Sans SC and JP
+files embedded; the 31-task run gave the same outcomes as before.

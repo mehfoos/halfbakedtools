@@ -2,7 +2,7 @@
 // The single-file copy of the PDF tools: one HTML file holding every task page, the page code, styles, fonts and the
 // libraries' support files, for visitors who want to run the tool from their own disk. Built when the site is built;
 // the home page links to it as a download. Its policy blocks every connection: it needs nothing outside itself.
-// Left out to keep it small: OCR languages other than English, and the Chinese, Japanese and Korean fonts.
+// Left out to keep it small: OCR languages other than English.
 // Every task's page is held in a <template>; the address's #name (e.g. #merge) says which one is shown.
 import { readFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
@@ -23,10 +23,8 @@ const sha = (s: string) => `'sha256-${createHash("sha256").update(s).digest("bas
 const b64 = (f: string) => readFileSync(f).toString("base64");
 
 // The page code (web/ui.ts, web/textui.ts and everything they use, loaded-on-first-use parts included) as one
-// module script (a module, because one library waits at its top level for its WebAssembly to start). The Chinese, Japanese and Korean font files are cut from the font list (notoload.ts), so they
-// aren't packed; asking for one says so.
+// module script (a module, because one library waits at its top level for its WebAssembly to start).
 const { build } = await import("vite");
-const CJK = /noto-sans-(sc|tc|jp|kr)\//;
 // A page opened from disk can't start a module worker from a blob (Chrome refuses: the page has no origin), so the
 // PDF.js worker is rebuilt as a classic script and put in place of the module version render.ts bundles.
 const wk: any = await build({
@@ -43,7 +41,6 @@ const RAW_WORKER = "pdfjs-dist/build/pdf.worker.min.mjs?raw";
 const out: any = await build({
   configFile: false, logLevel: "silent", root: TOOL,
   plugins: [
-    { name: "no-cjk-fonts", transform: (code: string, id: string) => (id.endsWith("/notoload.ts") ? code.split("\n").filter((l) => !CJK.test(l)).join("\n") : null) },
     { name: "classic-pdfjs-worker", enforce: "pre", resolveId: (id: string) => (id === RAW_WORKER ? "\0classic-pdfjs-worker" : null), load: (id: string) => (id === "\0classic-pdfjs-worker" ? `export default ${JSON.stringify(classicWorker)};` : null) },
   ],
   define: { "import.meta.env.BASE_URL": JSON.stringify("/"), "import.meta.env.PROD": "true", "import.meta.env.DEV": "false" },
@@ -53,7 +50,7 @@ const chunks = (Array.isArray(out) ? out[0] : out).output.filter((o: any) => o.t
 if (chunks.length !== 1) throw new Error(`offline copy: the page code was split into ${chunks.length} files`);
 const chunk = chunks[0];
 const appScript = chunk.code as string;
-if (/noto-sans-(sc|tc|jp|kr)-\d/.test(Object.keys(chunk.modules).join(" "))) throw new Error("offline copy: a CJK font was packed");
+if (!/noto-sans-(sc|tc|jp|kr)-\d/.test(Object.keys(chunk.modules).join(" "))) throw new Error("offline copy: the Chinese, Japanese and Korean fonts weren't packed");
 
 // Support files the site serves from vendor/ (tool.json), packed as base64 for offline.ts.
 const files: Record<string, string> = {};
@@ -137,7 +134,7 @@ const pageTasks = [...TASKS, WORKSPACE];
   </head>
   <body>
     <main class="wrap">
-      <p class="offline-note small sans">Offline copy of the <a href={HOME}>Half-Baked Tools PDF tools</a>, built {built}. It runs from your disk, and its security policy blocks every connection, so nothing can be sent anywhere. Not included, to keep the file small: text recognition (OCR) in languages other than English, and the Chinese, Japanese and Korean fonts; use the website for those.<span id="saveCopy"> <a href="" download="pdf-tools-offline.html">Save this file to your device</a>, then open it from there.</span></p>
+      <p class="offline-note small sans">Offline copy of the <a href={HOME}>Half-Baked Tools PDF tools</a>, built {built}. It runs from your disk, and its security policy blocks every connection, so nothing can be sent anywhere. Not included, to keep the file small: text recognition (OCR) in languages other than English; use the website for those.<span id="saveCopy"> <a href="" download="pdf-tools-offline.html">Save this file to your device</a>, then open it from there.</span></p>
       <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
       <div id="pdfhome">
         <div class="top">

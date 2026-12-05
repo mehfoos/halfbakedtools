@@ -11,10 +11,10 @@ site's theme. Compression, in-page editing and PDF to Word/PowerPoint/Excel/HTML
 ## Status and next (5 Dec 2026)
 
 - **Offline copy, waiting for the owner's review (5 Dec 2026):** `/tools/pdf-tools/offline/` is one HTML file (about
-  26 MB) holding every task, to save and run from disk; its policy blocks every connection. It is built and deployed
+  59 MB) holding every task, to save and run from disk; its policy blocks every connection. It is built and deployed
   but **not linked from any page yet**: once the owner approves, link it from the home and methods pages (and update
-  the methods page's paragraph on working offline). Left out to keep it small: OCR languages other than English, and
-  the Chinese, Japanese and Korean fonts. Tested from disk in headless Chrome only (see VERIFICATION.md).
+  the methods page's paragraph on working offline). Left out to keep it small: OCR languages other than English
+  (Chinese, Japanese and Korean fonts added at the owner's request). Tested from disk in headless Chrome only (see VERIFICATION.md).
 - Last change 5 Dec 2026: on a phone, tapping a field on the form drawing opens it in a sheet at the bottom of the
   screen instead of scrolling down to the list. Centre/right text alignment was already done (25 Nov). Plan: `ROADMAP.md`.
 - **Next:** Office files to PDF (waiting, owner's call).

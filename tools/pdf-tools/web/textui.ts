@@ -86,6 +86,6 @@ export function startText() {
       const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/pdf" })), download: name });
       document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
       say(`Saved ${name}: ${pages.length} ${pages.length === 1 ? "page" : "pages"}.${miss.count ? ` ${miss.count} ${miss.count === 1 ? "character" : "characters"} the font can't draw (${miss.chars.slice(0, 8).join(" ")}${miss.chars.length > 8 ? " …" : ""}) became "?".` : ""}`, miss.count ? "warn" : "info");
-    } catch (e) { console.error(e); say(e instanceof Error && e.message.includes("offline copy") ? e.message : "Couldn't make the PDF. Try a smaller text or a different page size.", "bad"); }
+    } catch (e) { console.error(e); say("Couldn't make the PDF. Try a smaller text or a different page size.", "bad"); }
   });
 }
