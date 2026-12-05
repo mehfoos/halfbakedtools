@@ -151,11 +151,10 @@ export const POINTS: Point[] = [
     note: "Bodies differ on whether to go to a crying baby at once or to give them a moment first: see the next point. Ways of settling a baby to sleep are under sleep.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "N8" } },
   { id: "N19", section: "normal", text: "Bodies differ on how soon to go to a crying baby: at once, or after a moment or with help in small steps when nothing is wrong.",
-    says: { HSE: ["hse-why-babies-cry"], AAP: ["aap-self-soothing"], NL: ["nji-baby-huilen"], SST: ["sst-sunde-boern-2019"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-nar-sma-barn-skriker"], UNICEF: ["unicef-why-babies-cry"] },
-    range: { HSE: "no age given; listed under newborns", AAP: "no age given", NL: "up to 2 years", SST: "4 to 12 months", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "as the child gets older", UNICEF: "no age given" },
-    differ: [{ text: "Go at once", bodies: ["HSE", "SPF", "UNICEF"] }, { text: "A moment first, or help in steps, when nothing is wrong", bodies: ["AAP", "NL", "SST", "NZFH", "1177"] }],
+    says: { AAP: ["aap-self-soothing"], NL: ["nji-baby-huilen"], SST: ["sst-sunde-boern-2019"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-nar-sma-barn-skriker"], UNICEF: ["unicef-why-babies-cry"] },
+    range: { AAP: "no age given", NL: "up to 2 years", SST: "4 to 12 months", SPF: "no age given", NZFH: "no age given; about the first months of life", "1177": "as the child gets older", UNICEF: "no age given" },
+    differ: [{ text: "Go at once", bodies: ["SPF", "UNICEF"] }, { text: "A moment first, or help in steps, when nothing is wrong", bodies: ["AAP", "NL", "SST", "NZFH", "1177"] }],
     detail: {
-      HSE: "Not responding to or ignoring their cry increases your baby's stress levels.",
       AAP: "For a baby who is fed, changed and rested, and not in pain: rather than picking them up at once, try calming in steps, starting with your eyes and voice. It says this is not the same as leaving a baby to cry it out or ignoring their cries.",
       NL: "NJi: comforting at once or letting your baby cry for a moment first can both work; try to wait before responding if nothing is really the matter.",
       SST: "For 4 to 12 months: always give your baby care when they ask for it; parents can consider whether the baby should gradually get used to waiting a moment.",
@@ -168,7 +167,7 @@ export const POINTS: Point[] = [
   { id: "N9", section: "normal", text: "Picking up or comforting your baby won't spoil them.",
     says: { HSE: ["hse-colic"], CPS: ["cps-colic-crying"] },
     range: { HSE: "no age given; colic page", CPS: "no age given" },
-    note: "HSE says this of a baby with colic.",
+    note: "HSE says this of a baby with colic. More bodies say the same on their pages about bonding: see Closeness and bonding.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "N9" } },
   { id: "N10", section: "normal", text: "Your baby isn't crying to annoy you or to be naughty.",
     says: { NHS: ["nhs-understanding-your-baby"], SST: ["sst-sunde-boern-2019"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-nar-sma-barn-skriker"], HNZ: ["healthnz-power-to-protect"] },
@@ -377,7 +376,8 @@ export const POINTS: Point[] = [
 ];
 
 // Medical detail is signposted, not restated (owner, 28 Nov 2026): these rows only choose which bodies' pages to link.
-// H3 above is proposed as an exception, and N19 as a "Bodies differ" point: both need the owner's decision.
+// H3 above is an exception to signpost-only, and N19 a "Bodies differ" point: both were decided on 5 Dec 2026 under
+// the owner's delegation (DECISIONS.md). HSE is not on N19: its page says responding matters, not how soon (it is on N8).
 export const SIGNPOST = {
   // When to get help: fever, feeding, vomiting, the sound of the cry, weight, rash, breathing.
   help: { says: { NHS: ["nhs-soothing-crying-baby"], HSE: ["hse-colic", "hse-why-babies-cry"], AAP: ["aap-calming-fussy-baby"], CPS: T, SST: T, SPF: ["spf-pleurs-de-bebe"], "1177": T } as Point["says"] },

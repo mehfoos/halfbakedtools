@@ -9,21 +9,26 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (5 Dec 2026)
 
-- **3 to 6 months: built on branch `parenting-3-6m`, awaiting the owner's approval of the preview; not live.**
-  `pages/3-6-months.astro` with `web/age-3-6m.ts` (crying 50 points, sleep 68, play and development 49), `live: true`
-  in `web/bands.ts`, 29 more references (137 in all), and a 3 to 6 months section on the methods page. Age rule: the
-  owner's decision of 5 Dec 2026 plus two additions (a band wholly inside 3 to 6 months counts; a band from birth that
-  ends before 6 months does not). The owner delegated the open review decisions for all three topics on 5 Dec 2026
-  ("make a judgement call, for all parenting reviews"): they are in `DECISIONS.md` with reasons, and every change is
-  in `VERIFICATION.md`. Each topic had a first pass and an independent check by a separate session.
-  For the owner to look at in the preview: sharing a bed (sleep X23: eight bodies, with Sweden's 1177 in the note as
-  one body's view); the five "Bodies differ" points for sleep and one for crying; the second exception to
-  "medical detail is signpost only" (crying H3); and the Feeding theme, which at this age holds only night feeds.
-  Not yet checked by a second session: sleep entries added after its check (Denmark on S4, Santé publique France on
-  N1, a second NHS reference on X6, the per-body words on X23), Germany's sleep-hours table, the carried safe-sleep
-  entries one by one, and the wording changes made to crying after its check. Read on screen and not from a
-  checksum-verified download: Singapore's two pages and Brazil's handbook (its falls line is on p. 60 or p. 61).
-  Taiwan's handbook was searched by keyword for play.
+- **3 to 6 months: built on branch `parenting-3-6m`, awaiting the owner's approval of the preview and the merge; not
+  live.** `pages/3-6-months.astro` with `web/age-3-6m.ts` (crying 50 points, sleep 68, play and development 49),
+  `live: true` in `web/bands.ts`, 29 more references (137 in all), and a 3 to 6 months section on the methods page.
+  Age rule: the owner's decision of 5 Dec 2026 plus two additions (a band wholly inside 3 to 6 months counts; a band
+  from birth that ends before 6 months does not). The owner delegated the open review decisions for all three topics
+  on 5 Dec 2026 ("make a judgement call, for all parenting reviews"): they are in `DECISIONS.md` with reasons, and
+  every change is in `VERIFICATION.md`. Each topic had a first pass and an independent check by a separate session;
+  a third session then checked everything changed after those checks (findings L1–L12), and its three corrections
+  (sleep N1 and S6, crying N19) are applied.
+  For the owner to look at in the preview: night feeds (sleep N1: Sweden's 1177 is in the note as one body's view,
+  which rests on reading the owner's lone-dissent rule as covering it; `DECISIONS.md` says what to delete if not);
+  sharing a bed (sleep X23: eight bodies, with 1177 in the note as one body's view); the four "Bodies differ" points
+  for sleep and one for crying; the second exception to "medical detail is signpost only" (crying H3); and the
+  Feeding theme, which at this age holds only night feeds.
+  Not checked by a second session: the changes made in answer to the third session's findings, Germany's sleep-hours
+  table, the carried safe-sleep entries one by one, and points that did not change after the topic checks (read
+  twice, not three times). Read on screen and not from a checksum-verified download: Singapore's two pages and
+  Brazil's handbook (its falls line is on printed p. 61). Taiwan's handbook was searched by keyword for play.
+  Later round, both bands: spell out the short body codes (SST, NZFH, HPB) where notes use them, and name the page in
+  the list of flagged sources.
 - **Live:** crying, 0–3 months, since 29 Nov 2026: 18 bodies, 48 points (H3 added 5 Dec 2026). Re-check against the sources by
   29 Nov 2027, or sooner if an error is reported. Scope, rules and working tables: the owner's scope doc
   (https://claude.ai/artifact/VawQTPFuezZUzqoZbBPfxA); the rules are also in `DECISIONS.md`.

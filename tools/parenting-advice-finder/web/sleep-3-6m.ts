@@ -134,21 +134,17 @@ export const POINTS: Point[] = [
     note: "HPB puts a spell of worse sleep at around four months, and says first to make sure your baby isn't sick; its page says when to see a doctor. NHS: growth spurts, teething and illnesses can all affect how your baby sleeps. NL says sleep problems are usually temporary and pass after some weeks or months. If you are worried, see When to get help." },
 
   // Night feeds
-  { id: "N1", section: "nightfeeds", alsoIn: ["normal"], text: "Bodies differ on the age from which a baby may no longer need a feed at night.",
-    says: { NHS: NHSS, HSE: H06, RCN: [...RSET, ...R212], NL: T, SPF: T, "1177": SE },
-    differ: [
-      { text: "From about 6 months, or later.", bodies: ["NHS", "HSE", "RCN", "NL"] },
-      { text: "Earlier for many babies: from about 3 to 6 months.", bodies: ["SPF", "1177"] },
-    ],
+  { id: "N1", section: "nightfeeds", alsoIn: ["normal"], text: "Babies under about 6 months may still need a feed at night. From about 6 months or later, some no longer do.",
+    says: { NHS: NHSS, HSE: H06, RCN: [...RSET, ...R212], NL: T },
     detail: {
       NHS: "For some babies aged 6 months to a year, night feeds may no longer be necessary.",
       HSE: "Babies under 6 months may wake up for feeds during the night. When babies are fully on solid foods, you can phase out night feeds.",
       RCN: "In the first 6 months of life, babies need to wake at night to feed. From around 6 months of age, if your baby is growing and developing well, it's OK to think about night weaning; there's no hurry.",
       NL: "After about 6 months babies can go longer and longer at night without a feed, especially if they drink enough in the day.",
-      SPF: "Most babies 'sleep through' at around 3 to 4 months: they gradually stop waking and drinking at night and can sleep 5 to 6 hours in a row. But this varies a lot from one child to another, and can take several months.",
-      "1177": "You can go on breastfeeding or bottle-feeding at night as your baby gets older. But from 4 to 6 months babies don't usually need food at night, as long as they are gaining enough weight.",
     },
-    note: "No body says you must stop night feeds at any age. Whether your baby is gaining enough weight is for your health visitor, nurse or doctor." },
+    // Santé publique France is not counted: its sentence describes a 5 to 6 hour stretch (see W3), not when feeds can
+    // stop. 1177 is then the only body with an earlier age: one body's view, in the note (DECISIONS.md, 5 Dec 2026).
+    note: "No body says you must stop night feeds at any age. One body's view differs: Sweden's 1177 says that from 4 to 6 months babies don't usually need food at night, as long as they are gaining enough weight, and that you can go on feeding at night. Whether your baby is gaining enough weight is for your health visitor, nurse or doctor." },
   { id: "N2", section: "nightfeeds", text: "If your baby wakes at night and is hungry, feed them.",
     says: { HSE: HBOTH, RCN: RSET, AEP: AEPS, SPF: T, HPB: T },
     range: { HSE: "3 to 6 months / 0 to 6 months", RCN: "3 to 6 months", AEP: NONE, SPF: NONE, HPB: "4 to 6 months" },
@@ -173,7 +169,7 @@ export const POINTS: Point[] = [
     says: { HSE: HBOTH, AAP: AAPS, RCN: RSET, NL: T, SST: SSTB, AEP: AEPS },
     differ: [
       { text: "Avoid it, or begin to separate feeding or rocking from falling asleep.", bodies: ["HSE", "AAP", "SST", "AEP"] },
-      { text: "Rocking or feeding to sleep is fine if it suits you both, or is normal behaviour for babies under 6 months.", bodies: ["RCN", "NL"] },
+      { text: "Rocking or feeding to sleep is fine if it suits you both, or needing to be rocked or held to fall asleep is normal for babies under 6 months.", bodies: ["RCN", "NL"] },
     ],
     range: { HSE: "3 to 6 months / 0 to 6 months", AAP: "4 months and older", RCN: "3 to 6 months", NL: "up to 6 months", SST: "4 to 5 months", AEP: NONE },
     detail: {
@@ -224,19 +220,20 @@ export const POINTS: Point[] = [
       HPB: "Respond only when your baby continues to cry; until your baby can soothe themselves, pick them up and hold them when they cry and gently pat them back to sleep.",
     } },
   { id: "S6", section: "settling", text: "Bodies differ on staying with your baby while they fall asleep.",
-    says: { RCN: [...RRESP, ...RSET], NL: T, AEP: AEPS, HPB: T },
+    says: { RCN: [...RRESP, ...RSET], NL: T, SST: SSTB, AEP: AEPS, HPB: T },
     differ: [
-      { text: "Stay with your baby, with a hand on them or holding them.", bodies: ["RCN", "HPB"] },
+      { text: "Stay with your baby, with a hand on them or holding them.", bodies: ["RCN", "SST", "HPB"] },
       { text: "Leave the room, going back briefly if needed.", bodies: ["NL", "AEP"] },
     ],
-    range: { RCN: "0 to 6 months / 3 to 6 months", NL: NONE, AEP: NONE, HPB: "4 to 6 months" },
+    range: { RCN: "0 to 6 months / 3 to 6 months", NL: NONE, SST: "4 to 5 months", AEP: NONE, HPB: "4 to 6 months" },
     detail: {
       RCN: "Settling in arms, or hands-on settling in the cot; staying with your baby to calm them if they get frustrated will help them learn faster. Hands-on settling ends with leaving the room once you feel your baby relax, and RCN's 3 to 6 months page says putting your baby to bed drowsy but awake can help them learn to associate falling asleep with being in bed.",
       NL: "The 5-minute rule: put your baby to bed, and if they cry wait 5 minutes before going back in briefly.",
+      SST: "After the bedtime routine, sit beside the cot and tell your baby you will stay until they are asleep. If they get upset, lay a calming hand on their tummy, rock them or pick them up for a while. Stay in the room.",
       AEP: "It is normal for babies to take about 20 to 30 minutes to fall asleep. It is not advisable for parents to be present during that time. AEP also says to pick up a baby who stays unsettled or cries: see the point above.",
       HPB: "Sit by your baby's side and gently stroke them.",
     },
-    note: "The Danish Health Authority (4 to 5 months) says either way: after the bedtime routine you can sit and hold your baby's hand until they sleep, or leave the room and wait for them to fall asleep by themselves, whichever suits you and what your baby needs." },
+    note: "The Danish Health Authority's general chapter on sleep, which gives no age, says either can work: sit and hold your baby's hand until they sleep, or leave the room and wait for them to fall asleep by themselves, whichever suits you and what your baby needs." },
   { id: "S7", section: "settling", text: "Watch for tired signs, such as yawning, rubbing eyes or fussing, and put your baby down when you see them.",
     says: { RCN: [...RSET, ...RRESP], NL: T, SST: SSTB, SPF: T, HPB: T, UY: T },
     range: { RCN: "3 to 6 months / 0 to 6 months", NL: NONE, SST: NONE, SPF: NONE, HPB: "4 to 6 months", UY: NONE },
@@ -352,7 +349,7 @@ export const POINTS: Point[] = [
       TWN: "Babies should not sleep with other people; sharing a room with parents, but not a bed, is advised.",
       CFA: "Use a bed of your baby's own, in the same room as adults, and take care with sleeping beside your baby, where an adult's body can cover them or block their mouth or nose.",
     },
-    note: "One body's view differs. Sweden's 1177 says that babies under three months sleep most safely in their own bed, that the risk of sudden infant death falls as a baby gets a little older, and that a baby who can turn over by themselves in their sleep, which many can at about 5 months, can sleep in your bed, placed level with your head. The Netherlands (NJi) isn't counted here: it says preferably not to share a bed until 4 months, and gives no advice on bed sharing after that. NHS: for a baby born prematurely, follow safer sleep advice for a year from their due date. Whatever you decide, read the points beside this one: when never to share a bed, how to make sharing safer, and never a sofa or armchair.",
+    note: "One body's view differs. Sweden's 1177 says that babies under three months sleep most safely in their own bed, that the risk of sudden infant death falls as a baby gets a little older, and that a baby who can turn over by themselves in their sleep, which many can at about 5 months, can sleep in your bed, placed level with your head. The Netherlands (NJi) isn't counted here: it says preferably not to share a bed until 4 months, and doesn't say whether to share after that; it adds that if you choose to, do it safely. NHS: for a baby born prematurely, follow safer sleep advice for a year from their due date. Whatever you decide, read the points beside this one: when never to share a bed, how to make sharing safer, and never a sofa or armchair.",
     carriedFrom: { band: "0-3m", topic: "sleep", id: "X23" } },
   {"id":"X24","section":"bedshare","safety":true,"text":"If you do share a bed, know how to make it safer (firm flat mattress, baby on their back, pillows and covers away).","says":{"NHS":["nhs-sids"],"AAP":["aap-safe-sleep"],"CPS":["cps-safe-sleep"],"RCN":["rcn-safe-sleep"],"NL":["nji-baby-slapen"],"SST":["sst-forebyg-vuggedoed-2023","sst-sunde-boern-2019"],"HNZ":["healthnz-he1099"]},"note":"Bodies add more conditions. NHS: no other babies, children or pets in the bed; make sure your baby can't fall out of bed or get trapped between the mattress and the wall; don't leave your baby alone in an adult bed. SST: no older siblings or pets in the bed; don't let your baby sleep between their parents at night, but between one of you and the baby's own cot, with no gap to fall into; your baby needs as much free space as in their own cot. CPS: an adult or an older child can roll over onto a baby. HNZ: if bed sharing happens, your baby should be in their own safe sleep space in the bed. The same bodies say when not to share a bed at all: see the next point.","carriedFrom":{"band":"0-3m","topic":"sleep","id":"X24"}},
   {"id":"X25","section":"bedshare","safety":true,"text":"Don't share a bed if you or your partner smoke, have drunk alcohol, or taken drugs or medicine that makes you drowsy, or if the baby was premature or small at birth.","says":{"1177":["se-1177-plotslig-spadbarnsdod"],"NHS":["nhs-sids"],"HSE":["hse-cot-death"],"AAP":["aap-safe-sleep"],"SST":["sst-sunde-boern-2019"],"HNZ":["healthnz-he1099"],"CFA":["cfa-safe-sleep"]},"note":"SST, HNZ and AAP also name being very tired. HNZ also names a baby who is unwell. 1177 says alcohol or sedatives raise the risk further, in a section about babies under three months.","carriedFrom":{"band":"0-3m","topic":"sleep","id":"X25"}},
