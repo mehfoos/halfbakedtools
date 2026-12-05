@@ -7,29 +7,31 @@ thresholds, medicines, remedies) is never restated, only linked to the bodies' o
 
 First topic: crying, 0 to 3 months.
 
-## Status and next (4 Dec 2026)
+## Status and next (5 Dec 2026)
 
 - **Live:** crying, 0–3 months, since 29 Nov 2026: 18 bodies, 47 points. Re-check against the sources by
   29 Nov 2027, or sooner if an error is reported. Scope, rules and working tables: the owner's scope doc
   (https://claude.ai/artifact/VawQTPFuezZUzqoZbBPfxA); the rules are also in `DECISIONS.md`.
+- **Layout (5 Dec 2026):** one page per age band ("Babies, 0 to 3 months"), grouped by theme with a contents
+  section; points open on a tap to show bodies and references. New topics file their sections under the themes in
+  `web/themes.ts` and add their `TOPIC` to the page.
 - **In progress: sleep and settling, 0–3 months**, on branch `parenting-sleep-0-3m` (not for `main` until the
   content module exists, because the tests need every reference cited). 19 bodies; 25 owner's copies saved with
   SHA-256s. First pass (30 Nov) and independent second check (3 Dec) are in the scope doc's sleep tab.
-- **Next:** the owner decides on the 3 Dec findings (X12 blankets, S3, NL's S11 tick, X8, W5's NHS quote,
-  14 missing ticks, a possible sleep-cycles point) and the first pass's Differences (X12, S3, routines, AEP falling
-  asleep alone, NL 5-minute rule); then apply them, recount, log both checks in `VERIFICATION.md`; then the content
-  module, pages, tests and a preview.
+- **Next:** the owner decides on the 3 Dec findings and the first pass's Differences (14 recommendations put to
+  the owner on 5 Dec, awaiting answers); then apply them, recount, log both checks in `VERIFICATION.md`; then the content
+  module (filed under the themes), tests and a preview.
 - **Open:** most sources' licences "Not yet checked" (matters only for public copies, of which there are none);
   re-checking Find A Helpline (scope doc).
 
 ## Files
 
 - `tool.json`: name, summary, tagline, order, topic, status and pages
-- `pages/index.astro`: the topic page (worried box, what's normal, advice cards, when to get help, limits)
+- `pages/index.astro`: the age page, 0 to 3 months (worried box, contents, themes, tap-to-open points, About section)
 - `pages/methods.astro`: bodies, how points were chosen and labelled, what is left out, what was checked
 - `web/crying-0-3m.ts`: the topic's points, which bodies say each, notes and per-body figures; labels are worked out
   from the bodies by `labelFor()`
-- `web/narrow.ts`: the optional "Narrow it down" questions (reorder and highlight only)
+- `web/themes.ts`: the themes of the age page and how topics' sections and points are filed under them (many-to-many)
 - `references.json`: references in order of first citation on the topic page (a test checks this)
 - `DECISIONS.md`, `VERIFICATION.md`
 
