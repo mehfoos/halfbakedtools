@@ -26,6 +26,7 @@ It deliberately does not: keep files between visits, offer accounts, or claim Wo
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-05 | Fill in PDF forms on a phone: tapping a field on the drawing opens that field in a sheet at the bottom of the screen (Done puts it back in the list), lifted above the on-screen keyboard where the browser leaves the keyboard over the page; computers keep going to the field in the list | On a phone the list is below the drawing, so going to it scrolled away from the form; the sheet matches Edit PDF |
 | 2026-11-25 | Fill in PDF forms stays a form-field tool; scans and forms without fields are filled in Edit PDF, which gained a tick, a cross, today's date and the signature pad | Owner: Edit PDF already does what a "fill anything" mode would; one editor, not two |
 | 2026-11-25 | Edit PDF and Sign PDF draw additions onto the PDF itself when all of one PDF's pages are saved in order and otherwise unchanged; otherwise they copy pages as before | Copying pages dropped the form fields (found in review: a filled form saved from Edit PDF was no longer fillable), bookmarks, links and title. pdf-lib wraps the page's own drawing in q/Q before adding, so a transform it leaves in force can't move the additions (unit test) |
 | 2026-11-25 | A new addition appears in the middle of the part of the page on screen, stepped below or above additions already there | It was put at the top-left corner, off screen when zoomed in or scrolled down, and several landed on top of each other |

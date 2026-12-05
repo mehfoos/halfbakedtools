@@ -347,6 +347,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
   }
   async function renderFields() {
     const box = root.querySelector<HTMLElement>("#formFields"); if (!box) return;
+    closeFieldSheet();
     const first = session.sources.find((s) => loaded.get(s.sha256)?.data.kind === "pdf");
     if (!first) { formState.sha = ""; box.replaceChildren(); $("formView").hidden = true; return; }
     if (formState.sha === first.sha256) return;
@@ -423,17 +424,51 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
     root.querySelectorAll<HTMLElement>(".fvfield").forEach((b) => b.classList.toggle("on", b.dataset.field === name));
     const sp = f.spots?.[0];
     if (sp && sp.page !== formState.page) { formState.page = sp.page; void drawForm(0); }
-    if (goToInput) {
-      const input = root.querySelector<HTMLElement>(`#formFields [data-field="${CSS.escape(name)}"]:is(input, textarea, select)`);
-      input?.scrollIntoView({ block: "center", behavior: "smooth" }); input?.focus({ preventScroll: true });
+    if (!goToInput) return;
+    const label = root.querySelector<HTMLElement>(`label.ff[data-field="${CSS.escape(name)}"]`);
+    const input = label?.querySelector<HTMLElement>("input, textarea, select");
+    if (!label || !input) return;
+    if (!phone()) { input.scrollIntoView({ block: "center", behavior: "smooth" }); input.focus({ preventScroll: true }); return; }
+    // On a phone the list of fields is below the drawing, so going to it lost the place on the form: the field opens
+    // in a sheet at the bottom of the screen instead (as in Edit PDF), and the drawing stays where it was.
+    if (fieldSheet?.label !== label) {
+      closeFieldSheet();
+      const mark = document.createComment("field in sheet"); label.replaceWith(mark); $("fvSlot").append(label);
+      fieldSheet = { label, mark }; $("fvSheet").hidden = false; root.classList.add("sheet");
     }
+    input.focus({ preventScroll: true });
+    keepFieldInView();
+  }
+  /** The field being filled in the phone sheet: its row, and the place in the list it came from. */
+  let fieldSheet: { label: HTMLElement; mark: Comment } | null = null;
+  const phone = () => window.matchMedia("(max-width: 760px)").matches;
+  function closeFieldSheet() {
+    if (!fieldSheet) return;
+    fieldSheet.mark.replaceWith(fieldSheet.label); fieldSheet = null;
+    $("fvSheet").hidden = true; root.classList.remove("sheet");
+  }
+  /** Scrolls only as far as needed to keep the chosen field's box between the top of the screen and the sheet. */
+  function keepFieldInView() {
+    requestAnimationFrame(() => {
+      if (!fieldSheet) return;
+      const b = root.querySelector<HTMLElement>(".fvfield.on")?.getBoundingClientRect(), sheet = $("fvSheet").getBoundingClientRect();
+      if (!b) return;
+      if (b.bottom + 16 > sheet.top) window.scrollBy({ top: Math.min(b.bottom + 16 - sheet.top, Math.max(0, b.top - 16)) });
+      else if (b.top < 8) window.scrollBy({ top: b.top - 16 });
+    });
   }
   if (can("forms")) {
     $("fvLayer").addEventListener("click", (e) => { const b = (e.target as Element).closest<HTMLElement>(".fvfield"); if (b?.dataset.field) showField(b.dataset.field, true); });
     $("fvPrev").addEventListener("click", () => { if (formState.page > 0) { formState.page--; void drawForm(0); } });
     $("fvNext").addEventListener("click", () => { if (formState.page < formState.pages - 1) { formState.page++; void drawForm(0); } });
     $("formFont").addEventListener("change", () => void drawForm(0));
-    let fvResize = 0; window.addEventListener("resize", () => { clearTimeout(fvResize); fvResize = window.setTimeout(() => { if (formState.info.length) void drawForm(0); }, 250); });
+    $("fvDone").addEventListener("click", closeFieldSheet);
+    // Where the on-screen keyboard covers the page instead of shrinking it, lift the sheet above it.
+    window.visualViewport?.addEventListener("resize", () => {
+      const v = window.visualViewport!; root.style.setProperty("--kb", `${Math.max(0, window.innerHeight - v.height - v.offsetTop)}px`);
+      keepFieldInView();
+    });
+    let fvResize = 0; window.addEventListener("resize", () => { if (!phone()) closeFieldSheet(); clearTimeout(fvResize); fvResize = window.setTimeout(() => { if (formState.info.length) void drawForm(0); }, 250); });
   }
   async function saveOcr() {
     if (busy || !ask.hidden) return;

@@ -91,6 +91,7 @@ const policy = import.meta.env.PROD ? CSP : "";
             <button type="button" class="small" id="fvNext" aria-label="Next page">›</button>
           </div>
           <div id="fvStage" class="stage"><canvas></canvas><div id="fvLayer" class="layer"></div></div>
+          <div id="fvSheet" class="sans opts props" hidden><div id="fvSlot" class="formfields"></div><p class="row"><button type="button" class="small" id="fvDone">Done</button></p></div>
           <p class="small sans muted">The form as it will be saved, updated as you fill it in. Tap or click a field on the page to fill it in; the field you are filling is outlined.</p>
         </div>
         <div id="cropper" class="cropper" data-part="crop" hidden>
@@ -567,6 +568,8 @@ const policy = import.meta.env.PROD ? CSP : "";
       /* the settings for the chosen addition open as a sheet at the bottom of the screen, over the save button */
       #pdftools .props:not([hidden]) { position: fixed; left: 0; right: 0; bottom: 0; max-height: 48vh; overflow: auto; z-index: 7; margin: 0; border-radius: 10px 10px 0 0; box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.25); }
       #pdftools.sheet .work { padding-bottom: 52vh; }
+      /* above the on-screen keyboard where the browser leaves it over the page (--kb is set from the visual viewport) */
+      #pdftools #fvSheet:not([hidden]) { bottom: var(--kb, 0px); }
       #pdftools .big { font-size: 1.1rem; padding: 12px 20px; }
     }
   </style>
