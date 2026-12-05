@@ -81,7 +81,7 @@ export const POINTS: Point[] = [
     says: { NHS: T, HSE: T, AAP: T, SST: T, AEP: T, HPB: T, "1177": T, UY: T } },
   { id: "N5", section: "normal", text: "Colic, long bouts of crying in a baby who is otherwise well, usually settles within a few months.",
     says: { HSE: T, AAP: T, CPS: T, SST: T, AEP: T, HPB: T, "1177": T, UY: T, UNICEF: T },
-    note: "Bodies define colic in slightly different ways (how long and how often the crying must happen).",
+    note: "Bodies define colic in slightly different ways (how long and how often the crying must happen). If your baby cries a lot, bodies say to see a doctor, nurse or health visitor: see When to get help.",
     detail: {
       HSE: "Usually ends by 4 months; sometimes lasts until 6 months.",
       AAP: "Generally stops by 3 to 4 months; can last until 6 months.",
@@ -98,7 +98,7 @@ export const POINTS: Point[] = [
   { id: "N7", section: "normal", text: "Crying is rarely caused by an illness.",
     says: { NL: T, SPF: T, UY: T },
     detail: { NL: "JGZ: no medical cause in 95 of 100 babies who cry a lot. Thuisarts: a physical cause is found in 5 of 100." },
-    note: "UY gives no figure: most of the time the reason is found quickly, and sometimes crying could be linked to an illness." },
+    note: "UY gives no figure: most of the time the reason is found quickly, and sometimes crying could be linked to an illness. The Dutch figure is for babies who cry a lot. Bodies still say to see a doctor, nurse or health visitor if your baby cries a lot or you aren't sure why, and to trust your instincts: see When to get help." },
   { id: "N10", section: "normal", text: "Your baby isn't crying to annoy you or to be naughty.",
     says: { SST: T, SPF: T, HNZ: T },
     note: "SST: never to annoy or tease you. SPF: not to annoy you or out of whim. HNZ: crying doesn't mean your baby is naughty." },
@@ -119,12 +119,14 @@ export const POINTS: Point[] = [
 
   // Soothing ideas
   { id: "S1", section: "soothing", text: "Hold, cuddle or carry your baby close, for example in a sling or carrier.",
-    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, AEP: T, SPF: T, HPB: T, "1177": T, HNZ: T, BR: T, UY: T, UNICEF: T } },
+    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, AEP: T, SPF: T, HPB: T, "1177": T, HNZ: T, BR: T, UY: T, UNICEF: T },
+    note: "If you use a sling or carrier, follow safe sling guidance and keep your baby's face visible and uncovered: see Keeping your baby safe, and Safe sleep." },
   { id: "S2", section: "soothing", text: "Try gentle movement, such as rocking, walking with your baby, or a ride in the pram or car.",
-    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, SST: T, AEP: T, SPF: T, HPB: T, HNZ: T, UNICEF: T } },
+    says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, SST: T, AEP: T, SPF: T, HPB: T, HNZ: T, UNICEF: T },
+    note: "If your baby falls asleep in a car seat or pram, move them to a firm, flat surface, on their back, when you can: see Keeping your baby safe, and Safe sleep." },
   { id: "S3", section: "soothing", text: "Try calming sounds, such as talking, singing, soft music or steady background noise (\"white noise\").",
     says: { NHS: T, HSE: T, AAP: T, CPS: T, RCN: T, NL: THU, SST: T, SPF: T, HPB: T, HNZ: T, TWN: T, UNICEF: T },
-    note: "HSE says there is no scientific research behind some of these ideas, but some parents find them helpful." },
+    note: "HSE says there is no scientific research behind some of these ideas, but some parents find them helpful. On white noise, the Netherlands Youth Institute says keep it quiet, at least 30 cm from your baby, and only for short spells: see Safe sleep." },
   { id: "S4", section: "soothing", text: "Cut down stimulation: a quiet room and dim lights.",
     says: { HSE: T, CPS: T, RCN: T, SST: T, SPF: T } },
   { id: "S5", section: "soothing", text: "A warm bath may help.",
@@ -139,7 +141,8 @@ export const POINTS: Point[] = [
     says: { NHS: T, AAP: T, CPS: T, RCN: T, SST: T, HPB: T, "1177": T, BR: T },
     note: "SST: a dummy once breastfeeding is going well. 1177: a dummy if your baby clearly needs to suck. BR: at the breast; it advises against dummies, because they can get in the way of breastfeeding." },
   { id: "S9", section: "soothing", text: "Skin-to-skin contact: hold your baby against your bare chest.",
-    says: { SST: T, SPF: T, BR: T, UNICEF: T } },
+    says: { SST: T, SPF: T, BR: T, UNICEF: T },
+    note: "Stay awake while your baby lies on your chest: never fall asleep with your baby on a sofa or armchair (see Safe sleep)." },
   { id: "S10", section: "soothing", text: "Check the basics first, such as hunger, a dirty nappy, being too hot or too cold, or tiredness.",
     says: { NHS: T, CPS: T, RCN: T, NL: T, SST: T, AEP: T, SPF: T, HNZ: T, BR: T, UY: T, UNICEF: T } },
   { id: "S11", section: "soothing", text: "Watch for signs that your baby is tired, and help them to sleep.",
@@ -209,7 +212,8 @@ export const POINTS: Point[] = [
 
   // Advised against
   { id: "A1", section: "against", text: "Leaving a young baby to cry alone, to \"settle themselves\".",
-    says: { SPF: T, BR: T, UNICEF: T } },
+    says: { SPF: T, BR: T, UNICEF: T },
+    note: "This is about leaving a baby to cry as a way of settling them. It isn't the same as putting your baby down somewhere safe and stepping away for a few minutes when you can't cope, which bodies advise (SPF and UNICEF among them): see Keeping your baby safe." },
 
   // When to get help (general advice only; medical signs are signposted, see SIGNPOST)
   { id: "H1", section: "help", text: "See a doctor, nurse or health visitor if your baby cries a lot, or if you are not sure why they are crying.",
@@ -231,7 +235,7 @@ export const SIGNPOST = {
 // Sections are this topic's own groups. Each belongs to one theme of the age page (themes.ts); a point can also be
 // shown in other themes with alsoIn, so advice that fits several themes isn't missed by someone reading only one.
 export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
-  { id: "normal", theme: "normal", title: "Crying" },
+  { id: "normal", theme: "normal", title: "Crying", intro: "What bodies describe as usual at this age. If something worries you, or your baby seems unwell, see When to get help." },
   { id: "soothing", theme: "calming", title: "Soothing a crying baby", intro: "Not every idea works for every baby. Bodies suggest trying different things." },
   { id: "review", theme: "calming", title: "Keeping a note" },
   { id: "feeding", theme: "calming", title: "Feeding and wind", intro: "Feeding itself is covered under Feeding." },

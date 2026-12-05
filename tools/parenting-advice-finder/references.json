@@ -956,6 +956,21 @@
       "ownerCopy": [{"file": "unicef_how-to-burp-baby.html", "sha256": "4756903f8798c473bebb5f1a49029569da6b0ff7da136644cf6f6e5e710704f1"}]
     },
     {
+      "id": "nhs-sids",
+      "pre": "NHS,",
+      "title": "Sudden infant death syndrome (SIDS)",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 25 Nov. 2025; next review due 25 Nov. 2028.",
+      "url": "https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/",
+      "licence": "© Crown copyright (no reuse licence stated on the page)",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20251210052125/https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/", "date": "2025-12-10"},
+      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
+      "ownerCopy": [{"file": "nhs_sids.html", "sha256": "4b8483d43e0ec4c532d212c2ad072b1ee020f2a8ab60919bd94aa6f524124819"}]
+    },
+    {
       "id": "hse-cot-death",
       "pre": "Health Service Executive (HSE),",
       "title": "Cot death (sudden infant death syndrome)",
@@ -1001,6 +1016,21 @@
       "ownerCopy": [{"file": "cps_safe-sleep-for-babies.html", "sha256": "10630c35162d5ed2985b11f7f6e5f8e3c33b867e322afa3c9b96ffd5ba25cf54"}]
     },
     {
+      "id": "rcn-safe-sleep",
+      "pre": "Raising Children Network (Australia),",
+      "title": "Safe sleep for your baby",
+      "style": "quoted",
+      "post": "raisingchildren.net.au. Last updated or reviewed 15 Oct. 2026.",
+      "url": "https://raisingchildren.net.au/newborns/sleep/sleep-safety/safe-sleep-environments-for-babies",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {"url": "https://web.archive.org/web/20261005045846/https://raisingchildren.net.au/newborns/sleep/sleep-safety/safe-sleep-environments-for-babies", "date": "2026-10-05"},
+      "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
+      "ownerCopy": [{"file": "rcn_safe-sleep.html", "sha256": "c64c3c8c7991295542d3e96aab2de25765ffbd3962091db52abd7ef4eff822e6"}]
+    },
+    {
       "id": "se-1177-plotslig-spadbarnsdod",
       "pre": "1177 (Inera, for Sweden's regions),",
       "title": "Plötslig spädbarnsdöd – förebyggande råd",
@@ -1029,36 +1059,6 @@
       "webArchive": {"url": "https://web.archive.org/web/20261122012154/https://raisingchildren.net.au/newborns/sleep/settling-routines/patting-settling", "date": "2026-11-22"},
       "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
       "ownerCopy": [{"file": "rcn_responsive-settling-0-6m.html", "sha256": "7e29a6f835b227fd5eb1c25754e5c70d76a4f22217056c81e93672f0db5f032c"}]
-    },
-    {
-      "id": "nhs-sids",
-      "pre": "NHS,",
-      "title": "Sudden infant death syndrome (SIDS)",
-      "style": "quoted",
-      "post": "NHS website (UK). Page last reviewed 25 Nov. 2025; next review due 25 Nov. 2028.",
-      "url": "https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/",
-      "licence": "© Crown copyright (no reuse licence stated on the page)",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
-      "accessed": "2026-11-29",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20251210052125/https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/", "date": "2025-12-10"},
-      "noPublicCopy": {"why": "easy-to-get", "note": "Free on the publisher's site; not a health tool, so no public copy."},
-      "ownerCopy": [{"file": "nhs_sids.html", "sha256": "4b8483d43e0ec4c532d212c2ad072b1ee020f2a8ab60919bd94aa6f524124819"}]
-    },
-    {
-      "id": "rcn-safe-sleep",
-      "pre": "Raising Children Network (Australia),",
-      "title": "Safe sleep for your baby",
-      "style": "quoted",
-      "post": "raisingchildren.net.au. Last updated or reviewed 15 Oct. 2026.",
-      "url": "https://raisingchildren.net.au/newborns/sleep/sleep-safety/safe-sleep-environments-for-babies",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
-      "accessed": "2026-11-29",
-      "archive": [],
-      "webArchive": {"url": "https://web.archive.org/web/20261005045846/https://raisingchildren.net.au/newborns/sleep/sleep-safety/safe-sleep-environments-for-babies", "date": "2026-10-05"},
-      "noPublicCopy": {"why": "licence", "note": "All rights reserved."},
-      "ownerCopy": [{"file": "rcn_safe-sleep.html", "sha256": "c64c3c8c7991295542d3e96aab2de25765ffbd3962091db52abd7ef4eff822e6"}]
     },
     {
       "id": "sst-forebyg-vuggedoed-2023",

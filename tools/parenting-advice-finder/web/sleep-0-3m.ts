@@ -49,6 +49,7 @@ const T = true;
 
 export const POINTS: Point[] = [
   { id: "W1", section: "normal", text: "Newborns sleep a lot: around 14 to 18 hours in 24 hours, including naps. The figures differ between bodies.",
+    note: "Sleeping a lot doesn't mean feeds can wait: in the first days and weeks, some newborns need waking for feeds (see Feeding, How often). If you're worried about how much your baby sleeps, see When to get help.",
     says: { NHS: ["nhs-helping-baby-sleep"], HSE: ["hse-newborn-sleep"], AAP: ["aap-getting-baby-to-sleep"], CPS: ["cps-healthy-sleep"], RCN: ["rcn-newborn-sleep"], NL: T, SST: ["sst-sunde-boern-2019"], AEP: ["aep-sueno-bebes"], SPF: T, HPB: T, "1177": ["se-1177-barns-somn"], HNZ: ["nzmoh-slmmsw-0-3m"], BR: T, UY: T, UNICEF: T, WHO: T },
     detail: {
       NHS: "Around 18 hours.",
@@ -99,7 +100,7 @@ export const POINTS: Point[] = [
     says: { NHS: ["nhs-helping-baby-sleep"], CPS: ["cps-healthy-sleep"], RCN: ["rcn-responsive-settling"], NL: T, SST: ["sst-sunde-boern-2019"], "1177": ["se-1177-barns-somn"], UY: T } },
   { id: "S5", section: "settling", text: "Ways to soothe to sleep include rocking, patting, shushing or singing, a sling, and a dummy.",
     says: { NHS: ["nhs-sids"], CPS: ["cps-healthy-sleep"], RCN: ["rcn-responsive-settling"], NL: T, SST: ["sst-sunde-boern-2019"], HPB: T, "1177": ["se-1177-barns-somn"] },
-    note: "On when to start a dummy, CPS says wait until breastfeeding is going well." },
+    note: "On when to start a dummy, CPS says wait until breastfeeding is going well. If your baby falls asleep in a sling, keep their face visible and uncovered, and move them to a flat cot when you can: see Safe sleep, Out and about." },
   { id: "S6", section: "settling", text: "Put your baby down drowsy but awake.",
     says: { HSE: ["hse-newborn-sleep"], CPS: ["cps-healthy-sleep"], AEP: ["aep-sueno-bebes"] },
     note: "HSE says \"when possible\". AAP and HPB give this advice only from 4 months." },
@@ -110,9 +111,9 @@ export const POINTS: Point[] = [
   { id: "S9", section: "settling", text: "A short, calm bedtime routine (for example bath, feed, cuddle, song) can help.",
     says: { CPS: ["cps-healthy-sleep"], NL: T, SST: ["sst-sunde-boern-2019"], AEP: ["aep-sueno-bebes"], HPB: T, UY: T },
     note: "HPB gives it for 2 to 3 months, SST for 1 to 3 months." },
-  { id: "S10", section: "settling", text: "If your baby stirs at night, you can wait a few minutes to see if they settle before going to them.",
-    says: { CPS: ["cps-healthy-sleep"], AEP: ["aep-sueno-bebes"], SPF: T, NZFH: T },
-    note: "AEP and SPF add: if your baby stays unsettled or cries, go to them." },
+  { id: "S10", section: "settling", text: "If your baby stirs at night, you can wait a few minutes to see if they settle. If they stay unsettled, cry or show signs of hunger, go to them.",
+    says: { CPS: ["cps-healthy-sleep"], AEP: ["aep-sueno-bebes"], SPF: T },
+    note: "CPS says only to give your baby a few minutes to try to settle. AEP: if your baby stays unsettled or cries, pick them up and give them what they need (breast, care, affection). SPF: moving, whimpering and grunting in active sleep is normal and usually needs no response; if your baby wakes and shows signs of hunger, offer a feed. NZFH says that not picking a child up straight away in light sleep helps them sleep through, but of an age when night terrors are typical, so it isn't counted here." },
   { id: "S11", section: "settling", text: "If your baby cries, go to them and comfort them; don't leave a young baby to cry.",
     says: { RCN: ["rcn-responsive-settling"], AEP: ["aep-sueno-bebes"], SPF: T, BR: T, UY: T, UNICEF: T } },
   { id: "S12", section: "settling", text: "If your baby will not settle, check simple needs: hunger, nappy, too hot or too cold.",
@@ -148,8 +149,9 @@ export const POINTS: Point[] = [
     says: { NHS: ["nhs-sids"], HSE: ["hse-newborn-sleep"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], SPF: T, NZFH: T, "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he1099"], BR: T, TWN: T, UY: T, CFA: T, UNICEF: T } },
   { id: "X2", section: "position", safety: true, text: "Side-sleeping is not safe.",
     says: { HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], "1177": ["se-1177-plotslig-spadbarnsdod"] } },
-  { id: "X3", section: "position", safety: true, text: "Once your baby can roll both ways by themselves, you don't need to turn them back.",
-    says: { NHS: ["nhs-sids"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"] } },
+  { id: "X3", section: "position", safety: true, text: "Always put your baby down to sleep on their back. Once they can roll both ways by themselves, you don't need to turn them back if they roll over in their sleep.",
+    says: { NHS: ["nhs-sids"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"] },
+    note: "NHS: until then, move your baby onto their back if they roll. RCN gives 4 to 6 months for rolling easily both ways. AAP: make sure there are no blankets, pillows, soft toys or bumpers in the cot." },
   { id: "X4", section: "position", safety: true, text: "Give your baby tummy time while awake and watched.",
     says: { HSE: ["hse-newborn-sleep"], AAP: ["aap-safe-sleep"], NL: T, SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], HPB: T, "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["nzmoh-slmmsw-0-3m"], BR: T, WHO: T },
     note: "Only WHO gives an amount (at least 30 minutes a day); AAP gives a build-up to 15 to 30 minutes a day by 7 weeks." },
@@ -174,6 +176,7 @@ export const POINTS: Point[] = [
   { id: "X12", section: "bedding", safety: true, text: "Blankets: bodies differ on whether a light blanket can be used.",
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], SPF: T, "1177": ["se-1177-barns-somn"], BR: T, UY: T, CFA: T },
     differ: [{ text: "No blankets.", bodies: ["AAP", "CPS", "SPF", "BR", "CFA"] }, { text: "A light blanket, or a light baby duvet, can be used.", bodies: ["NHS", "HSE", "RCN", "SST", "1177", "UY"] }],
+    note: "Bodies that allow a blanket say it must not be loose. HSE: tuck blankets in loosely but securely, no higher than your baby's shoulders, with your baby's feet at the foot of the cot. NHS: no loose blankets. SST: avoid loose blankets; a light baby duvet that fits the cot.",
     detail: {
       SST: "A light baby duvet the baby can kick off.",
       "1177": "Pyjamas and a thin blanket.",
@@ -203,7 +206,9 @@ export const POINTS: Point[] = [
   { id: "X21", section: "smoke", safety: true, text: "Never hang a dummy on a cord or clip, or put necklaces, bibs or cords on or near a sleeping baby.",
     says: { HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], BR: T, TWN: T, CFA: T } },
   { id: "X22", section: "bedshare", safety: true, text: "Never fall asleep with your baby on a sofa or armchair.",
-    says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SST: ["sst-sunde-boern-2019"], TWN: T } },
+    says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SST: ["sst-sunde-boern-2019"], TWN: T },
+    note: "AAP: the risk is up to 67 times higher when a baby sleeps with someone on a couch, soft armchair or cushion.",
+    alsoIn: ["feeding"] },
   { id: "X23", section: "bedshare", safety: true, text: "The safest place is the baby's own cot; sharing your bed raises the risk.",
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], NL: T, SST: ["sst-sunde-boern-2019"], "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he1099"], TWN: T, CFA: T },
     note: "How strongly differs: AAP says never; HSE says avoid it in the first 3 months, NL until 4 months; HNZ and TWN say it isn't recommended; CFA says take care." },
@@ -214,6 +219,7 @@ export const POINTS: Point[] = [
     note: "SST and HNZ also name being very tired." },
   { id: "X26", section: "bedshare", safety: true, text: "You can bring your baby into your bed to feed or comfort them, but put them back in their own cot before you sleep.",
     says: { HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], "1177": ["se-1177-plotslig-spadbarnsdod"] },
+    note: "AAP: if there is any chance you might fall asleep while your baby is in your bed, take away pillows, blankets and anything else that could cover your baby, and move your baby back to their own sleep space as soon as you wake. Falling asleep with your baby on a sofa or armchair is far more dangerous: see the point on sofas and armchairs.",
     alsoIn: ["feeding"] },
   { id: "X34", section: "bedshare", safety: true, text: "Don't let your baby sleep on their tummy on you, unless you're awake.",
     says: { SST: ["sst-forebyg-vuggedoed-2023"], TWN: T } },
@@ -239,7 +245,7 @@ export const POINTS: Point[] = [
 
 // Sections are this topic's own groups, each filed under one theme of the age page (themes.ts).
 export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
-  { id: "normal", theme: "normal", title: "Sleep" },
+  { id: "normal", theme: "normal", title: "Sleep", intro: "What bodies describe as usual at this age. If something worries you, or your baby seems unwell, see When to get help." },
   { id: "settling", theme: "calming", title: "Settling to sleep" },
   { id: "daynight", theme: "daynight", title: "Day and night" },
   { id: "position", theme: "safesleep", title: "Sleeping position" },

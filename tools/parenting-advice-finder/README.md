@@ -33,6 +33,11 @@ First topic: crying, 0 to 3 months.
   asked whether "on demand" also means not waiting too long (VERIFICATION.md). No Dutch or Japanese source; WHO not counted. Owner's
   copies: 29, ledger in the project file `parenting/owner-copies-feeding-0-3m.tsv`. Next: owner reviews the preview,
   then merge. Re-check against the sources by 5 Dec 2027 once live.
+- **Misreading review (5 Dec 2026), awaiting the owner:** after the owner found "feed on demand" shown without the
+  bodies' floor, all 195 points on the four topics were re-read for what a parent could wrongly take from them. The
+  proposed changes are on the same branch (feeding F1, O5, F4, F5, W2 and notes; sleep S10, X3, X12, X22, X26, W1, S5;
+  crying N5, N7, S1–S3, S9, A1; play B4): VERIFICATION.md lists each with the bodies' words. Still to do: an
+  independent re-read of the sleep, crying and play copies for limits that never reached a point.
 - **After that:** an age chooser on the tool page, each age page with its own themes, and an age range on each
   point so points that hold at several ages (such as safe sleep) are reused after a check for each age. Next band
   per the scope doc: 3–6 months, once the bodies' own age splits are checked.
