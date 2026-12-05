@@ -1,0 +1,96 @@
+// Runs the real worker code in Node, as the page does (samples.js + formats.js + worker.js pasted together),
+// and checks reading, measuring, exporting and shrink-wrapping on the test models.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+
+const here = (f: string) => readFileSync(new URL(f, import.meta.url), "utf8");
+const occt = new URL("../../../node_modules/occt-wasm/dist/", import.meta.url).href;
+const replies: any[] = [];
+(globalThis as any).self = { postMessage: (m: any) => replies.push(m) };
+const code = `const OCCT_BASE = ${JSON.stringify(occt)};\n${here("./samples.js")}\n${here("./formats.js")}\n${here("./worker.js")}`;
+await import("data:text/javascript," + encodeURIComponent(code));
+let req = 0;
+async function call(msg: any) {
+  msg.req = ++req; await (globalThis as any).self.onmessage({ data: msg });
+  const r = replies.find((x) => x.req === msg.req); if (r.type === "error") throw new Error(r.message); return r;
+}
+const close = (a: number, b: number, tol = 1e-6) => assert.ok(Math.abs(a - b) <= tol, `${a} is not ${b}`);
+await call({ type: "init" });
+
+test("cad-tools worker: reads the assembly with its tree, envelope and parts", async () => {
+  const m = await call({ type: "sample", which: "assembly" });
+  assert.equal(m.tree[0].name, "Test assembly");
+  assert.deepEqual(m.tree[0].children.map((c: any) => c.name), ["Base plate", "Pin 1", "Pin 2", "Pin 3", "Pin 4"]);
+  const E = m.envelope; close(E.max[0] - E.min[0], 100); close(E.max[1] - E.min[1], 60); close(E.max[2] - E.min[2], 20);
+  assert.equal(m.instances.length, 5);
+});
+
+test("cad-tools worker: a picked hole gives its diameter, and the part its volume", async () => {
+  const m = await call({ type: "sample", which: "plate" });
+  const p = m.parts[0]; let found = null;
+  for (const f of new Set(p.groupFace as number[])) { const r = await call({ type: "pick", instance: 0, face: f }); if (r.kind === "cylinder" && r.full && Math.abs(r.radius - 4) < 1e-9) found = r; }
+  assert.ok(found, "the Ø8 blind hole was found"); assert.equal(found.concave, true); close(found.length, 5);
+  close(found.part.volume, 57617.699, 1e-3);
+});
+
+test("cad-tools worker: distance and angle between two faces", async () => {
+  await call({ type: "sample", which: "plate" });
+  const faces = [];
+  for (let f = 0; f < 20; f++) { try { const r = await call({ type: "pick", instance: 0, face: f }); if (r.kind === "plane" && Math.abs(Math.abs(r.normal[2]) - 1) < 1e-9) faces.push(f); } catch { break; } }
+  assert.equal(faces.length, 3, "top, bottom and the blind hole's floor");
+  const r = await call({ type: "pair", a: { instance: 0, face: faces[0] }, b: { instance: 0, face: faces[1] } });
+  assert.ok([5, 10].some((d) => Math.abs(r.distance - d) < 1e-6), `distance ${r.distance}`); close(r.angleDeg, 0);
+});
+
+test("cad-tools worker: export to STEP removes small holes and parts and renames, keeping the structure", async () => {
+  const m = await call({ type: "sample", which: "assembly" });
+  const base = { keep: m.instances.map((_: any, i: number) => i), format: "step", unit: "mm", schema: "AP214", names: "numbered", colours: true, colourOf: {}, minSize: 0, removeShare: 0, holeMax: 6, tolerance: 0.01 };
+  const r = await call({ type: "export", options: base });
+  assert.equal(r.holes, 4); assert.equal(r.removedParts, 0);
+  const text = new TextDecoder().decode(r.bytes);
+  assert.match(text, /PRODUCT\('Part 1'/); assert.doesNotMatch(text, /Base plate|Pin 1/); assert.match(text, /FILE_NAME\('',/);
+  const back = await call({ type: "open", bytes: r.bytes });
+  assert.equal(back.tree[0].name, "Assembly 1"); assert.equal(back.tree[0].children.length, 5);
+  const small = await call({ type: "export", options: { ...base, holeMax: 0, names: "keep", minSize: 30 } });   // pins: diagonal about 21 mm
+  assert.equal(small.removedParts, 4);
+});
+
+test("cad-tools worker: STL and GLB exports are written", async () => {
+  const m = await call({ type: "sample", which: "assembly" });
+  const o = { keep: [0, 1], format: "stl", unit: "mm", schema: "AP214", names: "keep", colours: true, colourOf: {}, minSize: 0, removeShare: 0, holeMax: 0, tolerance: 0.01 };
+  const stl = await call({ type: "export", options: o });
+  assert.equal(stl.size, 84 + 50 * new DataView(stl.bytes.buffer).getUint32(80, true));
+  const glb = await call({ type: "export", options: { ...o, format: "glb" } });
+  assert.equal(new TextDecoder().decode(glb.bytes.slice(0, 4)), "glTF");
+  assert.ok(m.instances.length === 5);
+});
+
+test("cad-tools worker: filled solid fuses the parts; outer skin keeps the faces it is given", async () => {
+  const m = await call({ type: "sample", which: "assembly" });
+  const solid = await call({ type: "wrap", mode: "solid", keep: m.instances.map((_: any, i: number) => i) });
+  assert.equal(solid.wrap.solids, 1); assert.equal(solid.tree[0].name, "Filled solid");
+  const E = solid.envelope; close(E.max[2] - E.min[2], 20);
+  await call({ type: "sample", which: "plate" });
+  const skin = await call({ type: "wrap", mode: "skin", visible: [[0, 0], [0, 1], [0, 2]], sewTol: 0.01 });
+  assert.equal(skin.wrap.faces, 3); assert.equal(skin.tree[0].name, "Outer skin");
+});
+
+test("cad-tools worker: face groups are in triangles and cover the mesh; coarser STL detail gives a smaller file", async () => {
+  const m = await call({ type: "sample", which: "plate" });
+  const p = m.parts[0], tris = p.indices.length / 3; let sum = 0;
+  for (let i = 1; i < p.groups.length; i += 2) sum += p.groups[i];
+  assert.equal(sum, tris);
+  const o = { keep: [0], format: "stl", unit: "mm", schema: "AP214", names: "keep", colours: true, colourOf: {}, minSize: 0, removeShare: 0, holeMax: 0 };
+  const fine = await call({ type: "export", options: { ...o, tolerance: 0.002 } }), coarse = await call({ type: "export", options: { ...o, tolerance: 0.2 } });
+  assert.ok(coarse.size < fine.size, `${coarse.size} < ${fine.size}`);
+});
+
+test("cad-tools worker: filling the closed housing gives one 60 mm cube with the hidden part gone", async () => {
+  const m = await call({ type: "sample", which: "housing" });
+  assert.equal(m.instances.length, 2);
+  const r = await call({ type: "wrap", mode: "solid", keep: [0, 1] });
+  assert.equal(r.wrap.solids, 1); assert.equal(r.instances.length, 1);
+  const back = await call({ type: "export", options: { keep: [0], format: "stl", unit: "mm", schema: "AP214", names: "keep", colours: true, colourOf: {}, minSize: 0, removeShare: 0, holeMax: 0, tolerance: 0.01 } });
+  assert.equal(new DataView(back.bytes.buffer).getUint32(80, true), 12, "a cube: 12 triangles");
+});

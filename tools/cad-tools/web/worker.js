@@ -1,9 +1,8 @@
 // The background worker: runs the CAD engine (OpenCascade through occt-wasm) away from the page.
 // Plain JavaScript, pasted by main.ts into a worker started from a blob (so the page's security policy binds it),
-// after samples.js and a line defining OCCT_BASE, the address of the engine files served by this site.
-/* global OCCT_BASE, makeSample */
+// after a line defining OCCT_BASE (the address of the engine files served by this site), samples.js and formats.js.
+/* global OCCT_BASE, makeSample, binaryStl, nameMaker, scrubStepHeader */
 let k = null, model = null, heap = null;
-const faceCache = new Map();
 const post = (m, t) => self.postMessage(m, t || []);
 const v3 = (o) => [o.x, o.y, o.z];
 const ID = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0];
@@ -18,9 +17,12 @@ function mul(a, b) {
 }
 const xf = (M, p) => [0, 1, 2].map((i) => M[i * 4] * p[0] + M[i * 4 + 1] * p[1] + M[i * 4 + 2] * p[2] + M[i * 4 + 3]);
 const xd = (M, d) => [0, 1, 2].map((i) => M[i * 4] * d[0] + M[i * 4 + 1] * d[1] + M[i * 4 + 2] * d[2]);
-const facesOf = (p) => { if (!faceCache.has(p.id)) faceCache.set(p.id, k.getSubShapes(p.shape, "face")); return faceCache.get(p.id); };
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const boxVol = (b) => (b.xmax - b.xmin) * (b.ymax - b.ymin) * (b.zmax - b.zmin);
 
-// Reads STEP text: a tree of names, one mesh per distinct part, and each placed copy of a part with its placement.
+// ---------- reading
+// A STEP file becomes: a tree of nodes (each with its own placement relative to its parent), one entry per distinct
+// part (its exact shape and one triangle mesh), and one instance per placed copy of a part (with its full placement).
 function readStep(text) {
   const t0 = performance.now();
   const doc = k.importXCAFFromSTEP(text);
@@ -30,20 +32,20 @@ function readStep(text) {
     if (parts.has(proto)) return parts.get(proto);
     const shape = info.shapeHandle;
     const mesh = shape != null ? k.meshShape(shape, { linearDeflection: 0.01, angularDeflection: 0.5, relative: true }) : null;
-    const p = { id: parts.size, name: info.name, color: info.hasColor ? info.color : null, shape, mesh };
+    const p = { id: parts.size, name: info.name, color: info.hasColor ? info.color : null, shape, mesh, faces: null, props: null, defeatured: new Map() };
     if (mesh) tris += mesh.triangleCount;
     parts.set(proto, p); return p;
   }
   function walk(label, m, inherited) {
     const info = doc.getLabelInfo(label), ref = doc.getReferredLabel(label), proto = ref ?? label;
     const pinfo = ref != null ? doc.getLabelInfo(ref) : info;
-    const world = mul(m, doc.getLocation(label));
+    const local = doc.getLocation(label), world = mul(m, local);
     const color = pinfo.hasColor ? pinfo.color : info.hasColor ? info.color : inherited;
     const name = info.name && !info.name.startsWith("=>") ? info.name : pinfo.name || info.name;
-    const node = { id: nodeId++, name: name || "(no name)", children: [] };
+    const node = { id: nodeId++, name: name || "(no name)", local, children: [] };
     const kids = doc.getChildren(proto);
     if (kids.length) for (const c of kids) node.children.push(walk(c, world, color));
-    else { const p = part(proto, pinfo); instances.push({ node: node.id, part: p.id, matrix: world, color: color ?? p.color }); }
+    else { const p = part(proto, pinfo); node.part = p.id; node.instance = instances.length; instances.push({ node: node.id, part: p.id, matrix: world, color: color ?? p.color, diag: 0 }); }
     return node;
   }
   const tree = doc.getRoots().map((r) => walk(r, ID, null));
@@ -51,45 +53,174 @@ function readStep(text) {
 }
 
 function open(text, tDecode) {
-  if (model) { try { model.doc.close(); } catch { /* already closed */ } model = null; faceCache.clear(); }
+  if (model) { try { model.doc.close(); } catch { /* already closed */ } model = null; }
   model = readStep(text);
   // Exact envelope: each placed part's exact bounding box (surface extrema, not the triangles).
   const t1 = performance.now();
   let mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
   for (const ins of model.instances) {
     const p = model.parts[ins.part]; if (p.shape == null) continue;
-    const placed = k.transform(p.shape, ins.matrix), b = k.getBoundingBox(placed);
+    const placed = k.transform(p.shape, ins.matrix), b = k.getBoundingBox(placed); k.release(placed);
+    ins.box = b; ins.diag = Math.hypot(b.xmax - b.xmin, b.ymax - b.ymin, b.zmax - b.zmin);
     mn = [Math.min(mn[0], b.xmin), Math.min(mn[1], b.ymin), Math.min(mn[2], b.zmin)];
     mx = [Math.max(mx[0], b.xmax), Math.max(mx[1], b.ymax), Math.max(mx[2], b.zmax)];
   }
-  const parts = model.parts.map((p) => p.mesh ? { id: p.id, positions: p.mesh.positions, normals: p.mesh.normals, indices: p.mesh.indices,
-    groups: p.mesh.faceGroups ? Array.from(p.mesh.faceGroups).filter((_, i) => i % 3 !== 2) : null,
-    groupFace: p.mesh.faceGroupsIndexed ? Array.from(p.mesh.faceGroupsIndexed) : null } : { id: p.id });
-  const transfer = []; for (const p of parts) if (p.positions) transfer.push(p.positions.buffer, p.normals.buffer, p.indices.buffer);
-  return { msg: { type: "model", tree: model.tree, parts, instances: model.instances.map((i) => ({ part: i.part, node: i.node, matrix: i.matrix, color: i.color })),
+  const parts = model.parts.map((p) => p.mesh ? { id: p.id, name: p.name, positions: p.mesh.positions, normals: p.mesh.normals, indices: p.mesh.indices,
+    // faceGroups holds [first index, index count, hash] per face; the page wants triangles, so divide by 3.
+    groups: p.mesh.faceGroups ? Array.from(p.mesh.faceGroups).filter((_, i) => i % 3 !== 2).map((x) => x / 3) : null,
+    groupFace: p.mesh.faceGroupsIndexed ? Array.from(p.mesh.faceGroupsIndexed) : null } : { id: p.id, name: p.name });
+  const transfer = []; for (const p of parts) if (p.positions) transfer.push(p.positions.buffer.slice(0), p.normals.buffer.slice(0), p.indices.buffer.slice(0));
+  // Copies go to the page; the worker keeps its meshes for exports.
+  let i = 0; for (const p of parts) if (p.positions) { p.positions = new Float32Array(transfer[i++]); p.normals = new Float32Array(transfer[i++]); p.indices = new Uint32Array(transfer[i++]); }
+  return { msg: { type: "model", tree: model.tree, parts, instances: model.instances.map((x) => ({ part: x.part, node: x.node, matrix: x.matrix, color: x.color, diag: x.diag })),
     tris: model.tris, heapMB: heap ? heap.buffer.byteLength / 1048576 : null, times: { decodeMs: tDecode, ...model.times, envMs: performance.now() - t1 }, envelope: { min: mn, max: mx } }, transfer };
 }
 
+// ---------- measuring
+const facesOf = (p) => (p.faces ??= k.getSubShapes(p.shape, "face"));
+function cylinderInfo(p, f) {
+  // Full turn = hole or shaft; part turn = arc. Concave (a hole, an inside corner) when a point just inside the
+  // surface, 2% of the way towards the axis, is outside the material.
+  const d = k.surfaceData(f), uv = k.uvBounds(f), full = uv.uMax - uv.uMin > 2 * Math.PI - 1e-6;
+  const P = v3(k.pointOnSurface(f, (uv.uMin + uv.uMax) / 2, (uv.vMin + uv.vMax) / 2)), L = v3(d.location), A = v3(d.axis);
+  const t = dot([P[0] - L[0], P[1] - L[1], P[2] - L[2]], A), C = L.map((x, i) => x + t * A[i]);
+  const Q = P.map((x, i) => x + (C[i] - x) * 0.02);
+  const concave = !k.containsPoint(p.shape, { x: Q[0], y: Q[1], z: Q[2] }, 1e-7);
+  return { radius: d.radius, full, concave, angleDeg: (uv.uMax - uv.uMin) * 180 / Math.PI, length: uv.vMax - uv.vMin, axis: A, centre: C };
+}
+function partProps(p) {
+  if (!p.props) {
+    const solid = k.getSubShapes(p.shape, "solid").length > 0;
+    p.props = { solid, volume: solid ? k.getVolume(p.shape) : null, area: k.getSurfaceArea(p.shape), com: solid ? v3(k.getCenterOfMass(p.shape)) : null };
+  }
+  return p.props;
+}
 function pick(instance, face) {
   const ins = model.instances[instance], p = model.parts[ins.part], f = facesOf(p)[face], M = ins.matrix;
   const out = { type: "picked", kind: k.surfaceType(f), area: k.getSurfaceArea(f) };
   const d = k.surfaceData(f);
-  if (d.kind === "cylinder") {
-    // Full turn = hole or shaft; part turn = arc. Concave (a hole, an inside corner) when the point just inside the
-    // surface, towards the axis, is outside the material.
-    const uv = k.uvBounds(f), full = uv.uMax - uv.uMin > 2 * Math.PI - 1e-6;
-    const P = v3(k.pointOnSurface(f, (uv.uMin + uv.uMax) / 2, (uv.vMin + uv.vMax) / 2)), L = v3(d.location), A = v3(d.axis);
-    const t = (P[0] - L[0]) * A[0] + (P[1] - L[1]) * A[1] + (P[2] - L[2]) * A[2], C = L.map((x, i) => x + t * A[i]);
-    const Q = P.map((x, i) => x + (C[i] - x) * 0.02);
-    const material = k.containsPoint(p.shape, { x: Q[0], y: Q[1], z: Q[2] }, 1e-7);
-    Object.assign(out, { radius: d.radius, full, angleDeg: (uv.uMax - uv.uMin) * 180 / Math.PI, length: uv.vMax - uv.vMin, concave: !material, axis: xd(M, A), centre: xf(M, C) });
-  } else if (d.kind === "plane") out.normal = xd(M, v3(d.normal));
+  if (d.kind === "cylinder") { const c = cylinderInfo(p, f); Object.assign(out, c, { axis: xd(M, c.axis), centre: xf(M, c.centre) }); }
+  else if (d.kind === "plane") out.normal = xd(M, v3(d.normal));
   else if (d.kind === "sphere") out.radius = d.radius;
   else if (d.kind === "cone") { out.semiAngleDeg = d.semiAngle * 180 / Math.PI; out.refRadius = d.refRadius; }
   else if (d.kind === "torus") { out.majorRadius = d.majorRadius; out.minorRadius = d.minorRadius; }
+  const pp = partProps(p);
+  out.part = { name: p.name, solid: pp.solid, volume: pp.volume, area: pp.area, com: pp.com ? xf(M, pp.com) : null };
+  return out;
+}
+function direction(sel) {
+  const ins = model.instances[sel.instance], p = model.parts[ins.part], f = facesOf(p)[sel.face], d = k.surfaceData(f);
+  if (d.kind === "plane") return { kind: "normal", v: xd(ins.matrix, v3(d.normal)) };
+  if (d.kind === "cylinder" || d.kind === "cone") return { kind: "axis", v: xd(ins.matrix, v3(d.axis)) };
+  return null;
+}
+function pair(a, b) {
+  const fa = model.instances[a.instance], fb = model.instances[b.instance];
+  const A = k.transform(facesOf(model.parts[fa.part])[a.face], fa.matrix), B = k.transform(facesOf(model.parts[fb.part])[b.face], fb.matrix);
+  const out = { type: "pair", distance: k.distanceBetween(A, B) };
+  k.release(A); k.release(B);
+  const da = direction(a), db = direction(b);
+  if (da && db) {
+    const c = Math.min(1, Math.abs(dot(da.v, db.v)));
+    // Between two lines (normal or axis) the angle is taken as 0 to 90 degrees. A plane and an axis: the axis' angle to the plane.
+    let deg = Math.acos(c) * 180 / Math.PI;
+    if (da.kind !== db.kind) deg = 90 - deg;
+    out.angleDeg = deg; out.angleOf = da.kind === db.kind ? (da.kind === "normal" ? "between the two flat faces" : "between the two axes") : "between the axis and the flat face";
+  }
   return out;
 }
 
+// ---------- exporting
+function holeFaces(p, maxDia) {
+  return facesOf(p).filter((f) => { if (k.surfaceType(f) !== "cylinder") return false; const c = cylinderInfo(p, f); return c.full && c.concave && 2 * c.radius <= maxDia + 1e-9; });
+}
+function shapeFor(p, holeMax, stats) {
+  if (!(holeMax > 0)) return p.shape;
+  if (!p.defeatured.has(holeMax)) {
+    const faces = holeFaces(p, holeMax); let s = p.shape;
+    if (faces.length) { try { s = k.defeature(p.shape, faces, 1e-4); p.defeatured.set(holeMax, { s, n: faces.length }); } catch { p.defeatured.set(holeMax, { s, n: 0, failed: true }); } }
+    else p.defeatured.set(holeMax, { s, n: 0 });
+  }
+  const r = p.defeatured.get(holeMax);
+  if (stats && !stats.seen.has(p.id)) { stats.seen.add(p.id); stats.holes += r.n; if (r.failed) stats.failed++; }
+  return r.s;
+}
+function exportFile(o) {
+  const keep = new Set(o.keep), stats = { seen: new Set(), holes: 0, failed: 0 };
+  // Remove the smallest parts (by the diagonal of their exact box): those under o.minSize, then a share of the rest.
+  let kept = o.keep.map((i) => model.instances[i]).filter((x) => !(x.diag < o.minSize));
+  if (o.removeShare > 0) { kept.sort((a, b) => a.diag - b.diag); kept = kept.slice(Math.floor(o.removeShare * kept.length)); }
+  keep.clear(); for (const x of kept) keep.add(model.instances.indexOf(x));
+  const removedParts = o.keep.length - keep.size;
+  const name = o.names === "keep" ? (n) => n : nameMaker(o.names, (n) => crypto.getRandomValues(new Uint8Array(n)));
+  const colour = (p) => (o.colours ? (o.colourOf[p.id] ?? p.color ?? undefined) : undefined);
+  if (o.format === "stl") {
+    const meshes = [];
+    for (const i of keep) { const ins = model.instances[i], p = model.parts[ins.part]; if (p.shape == null) continue;
+      // A copy, because the engine keeps a shape's finest triangles and would ignore a coarser setting.
+      const c = k.copy(shapeFor(p, o.holeMax, stats)), m = k.meshShape(c, { linearDeflection: o.tolerance, angularDeflection: 0.5, relative: true }); k.release(c);
+      meshes.push({ positions: m.positions, indices: m.indices, matrix: ins.matrix }); }
+    return { bytes: binaryStl(meshes), removedParts, holes: stats.holes, holeFailures: stats.failed, kept: keep.size };
+  }
+  const doc = k.createXCAFDocument();
+  try {
+    doc.setLengthUnit("mm");
+    const protos = new Map();
+    const partLabel = (p) => { if (!protos.has(p.id)) protos.set(p.id, doc.addShape(o.format === "glb" ? k.copy(shapeFor(p, o.holeMax, stats)) : shapeFor(p, o.holeMax, stats), { name: name(o.names === "keep" ? p.name || "Part" : "Part"), color: colour(p) })); return protos.get(p.id); };
+    const build = (node) => {
+      if (node.part != null) { const p = model.parts[node.part]; return keep.has(node.instance) && p.shape != null ? partLabel(p) : null; }
+      const kids = node.children.map((c) => [c, build(c)]).filter(([, l]) => l != null);
+      if (!kids.length) return null;
+      const asm = doc.addShape(k.makeCompound([]), { assembly: true, name: name(o.names === "keep" ? node.name : "Assembly") });
+      for (const [c, l] of kids) doc.addReference(asm, l, { matrix: c.local });
+      return asm;
+    };
+    for (const r of model.tree) build(r);
+    let bytes;
+    if (o.format === "glb") {
+      const typical = kept.map((x) => x.diag).sort((a, b) => a - b)[Math.floor(kept.length / 2)] || 1;
+      bytes = doc.exportGLTF({ linearDeflection: o.tolerance * typical, angularDeflection: 0.5 });
+    } else {
+      let text = doc.exportSTEP({ unit: o.unit, schema: o.schema });
+      if (o.names !== "keep") text = scrubStepHeader(text);
+      bytes = new TextEncoder().encode(text);
+    }
+    return { bytes, removedParts, holes: stats.holes, holeFailures: stats.failed, kept: keep.size };
+  } finally { doc.close(); }
+}
+
+// ---------- shrink-wrap
+function stepOf(shape, label) {
+  const doc = k.createXCAFDocument();
+  try { doc.setLengthUnit("mm"); doc.addShape(shape, { name: label, color: [0.62, 0.66, 0.72] }); return doc.exportSTEP(); } finally { doc.close(); }
+}
+function wrapSkin(visible, sewTol) {
+  // Outer skin: only the faces seen from outside (found by the page), placed, then sewn together where they meet.
+  const faces = visible.map(([i, f]) => { const ins = model.instances[i]; return k.transform(facesOf(model.parts[ins.part])[f], ins.matrix); });
+  let shape = k.makeCompound(faces), sewn = false;
+  if (sewTol > 0) { try { shape = k.sew(faces, sewTol); sewn = true; } catch { /* keep the loose faces */ } }
+  return { text: stepOf(shape, "Outer skin"), faces: faces.length, sewn };
+}
+function wrapSolid(keepIds) {
+  // Filled solid: every kept solid placed and fused into one, then each result solid keeps only its outer shell
+  // (so internal voids and enclosed parts disappear); solids lying inside another are dropped.
+  const solids = []; let skipped = 0;
+  for (const i of keepIds) { const ins = model.instances[i], p = model.parts[ins.part]; if (p.shape == null) continue;
+    const placed = k.transform(p.shape, ins.matrix), ss = k.getSubShapes(placed, "solid"); if (!ss.length) skipped++; solids.push(...ss); }
+  if (!solids.length) throw new Error("No solids to fill: the shown parts are surfaces only.");
+  const fused = solids.length > 1 ? k.fuseAll(solids) : solids[0];
+  let result = k.getSubShapes(fused, "solid").map((s) => {
+    const shells = k.getSubShapes(s, "shell");
+    if (shells.length < 2) return s;
+    const outer = shells.reduce((a, sh) => { const v = boxVol(k.getBoundingBox(sh)); return !a || v > a.v ? { sh, v } : a; }, null).sh;
+    return k.makeSolid(outer);
+  });
+  result = result.filter((s, i) => { const v = v3(k.vertexPosition(k.getSubShapes(s, "vertex")[0])); return !result.some((o, j) => j !== i && boxVol(k.getBoundingBox(o)) > boxVol(k.getBoundingBox(s)) && k.containsPoint(o, { x: v[0], y: v[1], z: v[2] }, 1e-7)); });
+  const shape = result.length === 1 ? result[0] : k.makeCompound(result);
+  return { text: stepOf(shape, "Filled solid"), solids: result.length, skipped };
+}
+
+// ---------- messages
 self.onmessage = async (e) => {
   const m = e.data;
   try {
@@ -100,16 +231,18 @@ self.onmessage = async (e) => {
       k = await OcctKernel.init({ createModule: (o = {}) => Promise.resolve(factory(o)).then((mod) => { heap = { get buffer() { return mod.HEAP32.buffer; } }; return mod; }) });
       post({ type: "ready", req: m.req, ms: performance.now() - t0 });
     } else if (m.type === "open") {
-      const t0 = performance.now(); let text = new TextDecoder().decode(m.bytes); const tDecode = performance.now() - t0;
-      const r = open(text, tDecode); text = null; post({ ...r.msg, req: m.req }, r.transfer);
+      const t0 = performance.now(); const text = new TextDecoder().decode(m.bytes); const tDecode = performance.now() - t0;
+      const r = open(text, tDecode); post({ ...r.msg, req: m.req }, r.transfer);
     } else if (m.type === "sample") {
       const t0 = performance.now(); const text = makeSample(k, m.which); const tMake = performance.now() - t0;
       const r = open(text, 0); r.msg.times.makeMs = tMake; r.msg.stepBytes = text.length; post({ ...r.msg, req: m.req }, r.transfer);
     } else if (m.type === "pick") post({ ...pick(m.instance, m.face), req: m.req });
-    else if (m.type === "distance") {
-      const a = model.instances[m.a], b = model.instances[m.b];
-      const fa = k.transform(facesOf(model.parts[a.part])[m.fa], a.matrix), fb = k.transform(facesOf(model.parts[b.part])[m.fb], b.matrix);
-      post({ type: "distance", req: m.req, value: k.distanceBetween(fa, fb) });
+    else if (m.type === "pair") post({ ...pair(m.a, m.b), req: m.req });
+    else if (m.type === "export") { const r = exportFile(m.options); post({ type: "exported", req: m.req, ...r, size: r.bytes.length }, [r.bytes.buffer]); }
+    else if (m.type === "wrap") {
+      const t0 = performance.now();
+      const w = m.mode === "skin" ? wrapSkin(m.visible, m.sewTol) : wrapSolid(m.keep);
+      const r = open(w.text, 0); post({ ...r.msg, req: m.req, wrap: { ...w, text: undefined, ms: performance.now() - t0 } }, r.transfer);
     }
   } catch (err) { post({ type: "error", req: m.req, message: String((err && err.message) || err) }); }
 };

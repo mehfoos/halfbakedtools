@@ -5,6 +5,7 @@ export const SAMPLE_FACTS = {
   plate: "Envelope 100 × 60 × 10 mm; four through holes Ø6 and one Ø10, 10 deep; a blind hole Ø8, 5 deep; corners rounded R5 (90°); volume 57,617.699 mm³.",
   assembly: "The plate plus four Ø6 pins, 20 long, through its small holes; envelope 100 × 60 × 20 mm.",
   inch: "The plate, saved in inches; it should read back as 100 × 60 × 10 mm.",
+  housing: "A closed 60 mm box, hollow inside (a 40 mm cavity), with a 10 mm cube loose in the cavity. Shrink-wrap should keep only the 6 outside faces (outer skin), or give one solid 60 mm cube of 216,000 mm³ (filled solid).",
   stress500: "100 plates with 4 pins each (500 parts); envelope 1180 × 780 × 20 mm.",
 };
 function samplePlate(k) {
@@ -33,8 +34,12 @@ function sampleStep(k, name, parts, unit) {
 export function makeSample(k, which) {
   const plate = samplePlate(k), grey = [0.6, 0.65, 0.75];
   if (which === "plate") return sampleStep(k, "Test plate", [{ name: "Test plate", color: grey, shape: plate }]);
-  if (which === "inch") return sampleStep(k, "Test plate (inches)", [{ name: "Test plate (inches)", color: grey, shape: plate }], "in");
+  if (which === "inch") return sampleStep(k, "Test plate (inches)", [{ name: "Test plate (inches)", color: grey, shape: plate }], "inch");
   if (which === "assembly") return sampleStep(k, "Test assembly", [{ name: "Base plate", color: grey, shape: plate }, ...samplePins(k, 0, 0)]);
+  if (which === "housing") {
+    const shell = k.getSubShapes(k.cut(k.makeBox(60, 60, 60), k.translate(k.makeBox(40, 40, 40), 10, 10, 10)), "solid")[0];
+    return sampleStep(k, "Closed housing", [{ name: "Housing", color: grey, shape: shell }, { name: "Hidden part", color: [0.8, 0.2, 0.2], shape: k.translate(k.makeBox(10, 10, 10), 25, 25, 25) }]);
+  }
   if (which === "stress500") {
     const parts = []; let n = 0;
     for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) { n++; parts.push({ name: `Plate ${n}`, color: grey, shape: k.translate(plate, i * 120, j * 80, 0) }, ...samplePins(k, i * 120, j * 80, n)); }
