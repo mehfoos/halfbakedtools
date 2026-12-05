@@ -13,7 +13,7 @@ import references from "../../references.json";
 import { $ } from "./dom.ts";
 
 /** In-text citation of one of this tool's references, e.g. cite("nhs-fish") -> [12]. */
-export const { cite } = referencesFor(references as Parameters<typeof referencesFor>[0]);
+export const { cite, sources, number } = referencesFor(references as Parameters<typeof referencesFor>[0]);
 
 /**
  * Which calories a target set as a share of energy (fat, saturates, carbohydrate; EU thiamin and niacin) is worked

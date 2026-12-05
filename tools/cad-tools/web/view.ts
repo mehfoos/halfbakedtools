@@ -3,7 +3,12 @@
 import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 
-export type Placed = THREE.Mesh & { userData: { instance: number; node: number; part: number } };
+/** What a click hit: the placed copy (instance), its part, the triangle and the point. */
+export type Hit = { instance: number; part: number; triangle: number; point: THREE.Vector3 };
+type Inst = { part: number; node: number; matrix: THREE.Matrix4; color: THREE.Color; visible: boolean; slot: number; size: number };
+type PartDraw = { geometry: THREE.BufferGeometry; mesh: THREE.InstancedMesh; list: number[]; edgeGeo: THREE.BufferGeometry; edges: THREE.LineSegments | null };
+const colourOf = (c: number[] | null | undefined) => { const v = c || [0.62, 0.66, 0.72]; return new THREE.Color().setRGB(v[0], v[1], v[2], THREE.SRGBColorSpace); };
+const ZERO = new THREE.Matrix4().makeScale(0, 0, 0), HILITE = new THREE.Color(0x3355ff);
 
 export class View {
   renderer: THREE.WebGLRenderer; scene = new THREE.Scene(); camera = new THREE.PerspectiveCamera(40, 1, 0.1, 1e6);
@@ -16,6 +21,8 @@ export class View {
   pickMat = new THREE.MeshBasicMaterial({ color: 0x1fa34a, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthTest: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   private anim: { t0: number; q: THREE.Quaternion; from: THREE.Vector3; d0: number; d1: number; c0: THREE.Vector3; c1: THREE.Vector3 } | null = null;
   triad: SVGSVGElement | null = null;
+  /** Set when the picture must be drawn again. */
+  dirty = true;
 
   constructor(public canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: false });
@@ -29,53 +36,121 @@ export class View {
     const light = new THREE.DirectionalLight(0xffffff, 1.4); light.position.set(1, 2, 3); this.camera.add(light);
     this.scene.add(this.camera, this.root, this.edges, this.marks, this.grid, this.picked);
     new ResizeObserver(() => this.resize()).observe(canvas.parentElement!);
-    const loop = () => { requestAnimationFrame(loop); this.step(); this.controls.update(); this.renderer.render(this.scene, this.camera); this.drawTriad(); };
+    // Draws only when something changed (camera moved, model or display changed), so an idle view costs nothing.
+    // Full detail comes back 0.3 s after the mouse or finger is let go, even while the view still glides to a stop.
+    let endTimer = 0;
+    this.controls.addEventListener("start", () => { clearTimeout(endTimer); this.setMoving(true); });
+    this.controls.addEventListener("end", () => { clearTimeout(endTimer); endTimer = window.setTimeout(() => this.setMoving(false), 300); });
+    const loop = () => {
+      requestAnimationFrame(loop);
+      const animating = !!this.anim; this.step();
+      const moved = this.controls.update() || animating;
+      if (moved || this.dirty) { this.dirty = false; this.renderer.render(this.scene, this.camera); this.drawTriad(); }
+    };
     loop();
   }
-  resize() { const r = this.canvas.parentElement!.getBoundingClientRect(); this.renderer.setSize(r.width, r.height, false); this.camera.aspect = r.width / r.height; this.camera.updateProjectionMatrix(); }
+  resize() { const r = this.canvas.parentElement!.getBoundingClientRect(); this.renderer.setSize(r.width, r.height, false); this.camera.aspect = r.width / r.height; this.camera.updateProjectionMatrix(); this.dirty = true; }
 
+  // ---------- drawing. Each distinct part is drawn once for all its placed copies (an instanced mesh), and its
+  // edges as one set of lines for all its shown copies, so a model with thousands of repeated parts needs only as
+  // many draw calls as it has distinct parts.
+  insts: Inst[] = []; draws = new Map<number, PartDraw>();
+  private hl = new Set<number>(); private moving = false;
   clear() {
-    this.showPicked([]);
-    for (const g of [this.root, this.edges, this.marks]) while (g.children.length) { const o = g.children.pop() as THREE.Mesh; (o.material as THREE.Material)?.dispose?.(); }
-    this.geometries.forEach((g) => g?.dispose()); this.geometries = []; this.edgeGeos.forEach((g) => g.dispose()); this.edgeGeos.clear();
+    this.showPicked([]); this.mark([]);
+    for (const d of this.draws.values()) { d.geometry.dispose(); d.edgeGeo.dispose(); d.edges?.geometry.dispose(); }
+    for (const g of [this.root, this.edges]) while (g.children.length) g.children.pop();
+    this.draws.clear(); this.insts = []; this.hl.clear(); this.dirty = true;
   }
-  geometries: (THREE.BufferGeometry | null)[] = []; edgeGeos = new Map<number, THREE.BufferGeometry>();
-
-  /** Draws each placed copy of a part; parts: mesh arrays from the worker; instances: { part, node, matrix (3x4), color }. */
-  show(parts: any[], instances: any[]) {
+  /**
+   * Starts a model: its placed copies (instances: { part, node, matrix (3x4), color }) and its box, before any
+   * triangles arrive; the camera can be placed at once. Parts are then added with addParts as they come.
+   */
+  begin(instances: any[], box: THREE.Box3) {
     this.clear();
-    this.geometries = parts.map((p) => { if (!p.positions) return null; const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.BufferAttribute(p.positions, 3)); g.setAttribute("normal", new THREE.BufferAttribute(p.normals, 3));
-      g.setIndex(new THREE.BufferAttribute(p.indices, 1)); g.computeBoundingSphere(); g.userData = p; return g; });
-    this.box = new THREE.Box3();
-    instances.forEach((ins, i) => { const g = this.geometries[ins.part]; if (!g) return; const M = ins.matrix;
-      const m = new THREE.Matrix4().set(M[0], M[1], M[2], M[3], M[4], M[5], M[6], M[7], M[8], M[9], M[10], M[11], 0, 0, 0, 1);
-      this.add(g, m, ins.color, { instance: i, node: ins.node, part: ins.part }, ins.part); });
-    this.applyClip(); this.makeGrid();
+    this.insts = instances.map((ins) => { const M = ins.matrix; return { part: ins.part, node: ins.node,
+      matrix: Array.isArray(M) ? new THREE.Matrix4().set(M[0], M[1], M[2], M[3], M[4], M[5], M[6], M[7], M[8], M[9], M[10], M[11], 0, 0, 0, 1) : M.clone(),
+      color: colourOf(ins.color), visible: true, slot: 0, size: ins.diag || 0 }; });
+    this.box = box.clone(); this.makeGrid();
   }
-  /** Draws mesh-only models (STL, OBJ...): each mesh with its world matrix. */
+  /** Adds parts' triangles (from the worker: { id, positions, normals, indices, groups, groupFace }) and draws all their copies. */
+  addParts(parts: any[]) {
+    const byPart = new Map<number, number[]>(); this.insts.forEach((x, i) => { if (!byPart.has(x.part)) byPart.set(x.part, []); byPart.get(x.part)!.push(i); });
+    for (const p of parts) {
+      if (!p.positions && !p.geometry) continue;
+      let g: THREE.BufferGeometry = p.geometry;
+      if (!g) { g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(p.positions, 3)); g.setAttribute("normal", new THREE.BufferAttribute(p.normals, 3));
+        g.setIndex(new THREE.BufferAttribute(p.indices, 1)); g.userData = { groups: p.groups, groupFace: p.groupFace }; }
+      g.computeBoundingSphere(); g.computeBoundingBox();
+      const list = byPart.get(p.id) ?? [];
+      const mat = new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.1, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
+      const mesh = new THREE.InstancedMesh(g, mat, Math.max(1, list.length)); mesh.count = list.length; mesh.userData = { part: p.id };
+      list.forEach((i, slot) => { const x = this.insts[i]; x.slot = slot; if (!x.size) x.size = g.boundingSphere!.radius * 2 * x.matrix.getMaxScaleOnAxis(); this.applyInst(mesh, i); });
+      mesh.instanceMatrix.needsUpdate = true; if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.computeBoundingSphere(); this.root.add(mesh);
+      const d: PartDraw = { geometry: g, mesh, list, edgeGeo: new THREE.EdgesGeometry(g, 25), edges: null };
+      this.draws.set(p.id, d); this.rebuildEdges(d);
+    }
+    this.applyClip(); this.dirty = true;
+  }
+  /** Draws each placed copy of each part at once (no streaming). */
+  show(parts: any[], instances: any[]) {
+    this.begin(instances, new THREE.Box3());
+    this.addParts(parts); this.box = this.drawnBox(); this.makeGrid();
+  }
+  /** Draws mesh-only models (STL, OBJ...): each mesh is its own part with one copy. */
   showMeshes(list: { geometry: THREE.BufferGeometry; matrix: THREE.Matrix4; color: number[] | null; node: number }[]) {
-    this.clear(); this.box = new THREE.Box3();
-    list.forEach((x, i) => { this.geometries.push(x.geometry); this.add(x.geometry, x.matrix, x.color, { instance: i, node: x.node, part: i }, i); });
-    this.applyClip(); this.makeGrid();
+    this.begin(list.map((x, i) => ({ part: i, node: x.node, matrix: x.matrix, color: x.color })), new THREE.Box3());
+    this.addParts(list.map((x, i) => ({ id: i, geometry: x.geometry }))); this.box = this.drawnBox(); this.makeGrid();
   }
-  private add(g: THREE.BufferGeometry, m: THREE.Matrix4, color: number[] | null, data: Placed["userData"], edgeKey: number) {
-    const c = color || [0.62, 0.66, 0.72];
-    const mat = new THREE.MeshStandardMaterial({ color: new THREE.Color().setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace), metalness: 0.1, roughness: 0.6,
-      polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1, side: THREE.DoubleSide });
-    const mesh = new THREE.Mesh(g, mat) as unknown as Placed;
-    mesh.matrixAutoUpdate = false; mesh.matrix.copy(m); mesh.userData = data; this.root.add(mesh); mesh.updateMatrixWorld(true);
-    this.box.union(new THREE.Box3().setFromObject(mesh));
-    if (!this.edgeGeos.has(edgeKey)) this.edgeGeos.set(edgeKey, new THREE.EdgesGeometry(g, 25));
-    const ln = new THREE.LineSegments(this.edgeGeos.get(edgeKey), this.edgeMat); ln.matrixAutoUpdate = false; ln.matrix.copy(m); ln.userData = { ...data };
-    this.edges.add(ln); ln.updateMatrixWorld(true);
+  /** The box around every drawn copy (from the triangles). */
+  drawnBox() {
+    const b = new THREE.Box3();
+    for (const x of this.insts) { const d = this.draws.get(x.part); if (d) b.union(d.geometry.boundingBox!.clone().applyMatrix4(x.matrix)); }
+    return b.isEmpty() ? new THREE.Box3(new THREE.Vector3(-1, -1, -1), new THREE.Vector3(1, 1, 1)) : b;
   }
-  meshes() { return this.root.children as Placed[]; }
-  setColour(part: number, c: number[]) { for (const m of this.meshes()) if (m.userData.part === part) (m.material as THREE.MeshStandardMaterial).color.setRGB(c[0], c[1], c[2], THREE.SRGBColorSpace); }
+  private applyInst(mesh: THREE.InstancedMesh, i: number) {
+    const x = this.insts[i], small = this.moving && x.size < this.tinySize;
+    mesh.setMatrixAt(x.slot, x.visible && !small ? x.matrix : ZERO);
+    mesh.setColorAt(x.slot, this.hl.has(i) ? x.color.clone().lerp(HILITE, 0.45) : x.color);
+  }
+  private rebuildEdges(d: PartDraw) {
+    if (d.edges) { this.edges.remove(d.edges); d.edges.geometry.dispose(); d.edges = null; }
+    const src = d.edgeGeo.getAttribute("position") as THREE.BufferAttribute, shown = d.list.filter((i) => this.insts[i].visible);
+    if (!shown.length || !src.count) return;
+    const out = new Float32Array(src.count * 3 * shown.length), v = new THREE.Vector3();
+    shown.forEach((i, n) => { const M = this.insts[i].matrix; for (let j = 0; j < src.count; j++) { v.fromBufferAttribute(src, j).applyMatrix4(M); out.set([v.x, v.y, v.z], (n * src.count + j) * 3); } });
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(out, 3));
+    d.edges = new THREE.LineSegments(g, this.edgeMat); d.edges.userData = { part: d.mesh.userData.part }; this.edges.add(d.edges);
+  }
+  private refresh(parts: Iterable<number>, edges = false) {
+    for (const p of parts) { const d = this.draws.get(p); if (!d) continue; for (const i of d.list) this.applyInst(d.mesh, i);
+      d.mesh.instanceMatrix.needsUpdate = true; if (d.mesh.instanceColor) d.mesh.instanceColor.needsUpdate = true; d.mesh.computeBoundingSphere(); if (edges) this.rebuildEdges(d); }
+    this.dirty = true;
+  }
+  /** Indices of all placed copies. */
+  instanceIds() { return this.insts.map((_, i) => i); }
+  setColour(part: number, c: number[]) { for (const x of this.insts) if (x.part === part) x.color = colourOf(c); this.refresh([part]); }
   setVisible(instances: Set<number>, on: boolean) {
-    for (const g of [this.root, this.edges]) for (const o of g.children) if (instances.has(o.userData.instance)) o.visible = on;
+    const parts = new Set<number>(); for (const i of instances) { const x = this.insts[i]; if (x && x.visible !== on) { x.visible = on; parts.add(x.part); } }
+    this.refresh(parts, true);
   }
-  highlight(instances: Set<number>) { for (const m of this.meshes()) (m.material as THREE.MeshStandardMaterial).emissive.setHex(instances.has(m.userData.instance) ? 0x223388 : 0); }
+  highlight(instances: Set<number>) {
+    const parts = new Set<number>(); for (const i of [...this.hl, ...instances]) if (this.insts[i]) parts.add(this.insts[i].part);
+    this.hl = new Set(instances); this.refresh(parts);
+  }
+  setEdges(on: boolean) { this.edges.visible = on; this.edgesOn = on; this.dirty = true; }
+  edgesOn = true;
+  // While the view is being turned, a big model is simplified so it stays smooth: edges and the smallest parts
+  // (under 1% of the model's size) are hidden until the movement stops.
+  private tinySize = 0;
+  private setMoving(on: boolean) {
+    if (on === this.moving || this.insts.length < 300) { if (!on) this.moving = false; return; }
+    this.moving = on; this.tinySize = this.box.getSize(new THREE.Vector3()).length() * 0.01;
+    this.edges.visible = this.edgesOn && !on;
+    this.refresh(new Set(this.insts.filter((x) => x.size < this.tinySize).map((x) => x.part)));
+  }
+
 
   /** Turns the camera to look at the model from direction `dir`, fitting it in the view; animated unless `now`. */
   view(dir: number[], now = false) {
@@ -86,7 +161,7 @@ export class View {
     if (Math.abs(v.z) > 0.9999) v.set(0, -1e-4, Math.sign(v.z)).normalize();
     this.camera.up.set(0, 0, 1); this.camera.near = d / 1000; this.camera.far = d * 100; this.camera.updateProjectionMatrix();
     const from = this.camera.position.clone().sub(this.controls.target), d0 = from.length() || d;
-    if (now || !(d0 > 0)) { this.anim = null; this.camera.position.copy(c).addScaledVector(v, d); this.controls.target.copy(c); this.controls.update(); return; }
+    if (now || !(d0 > 0)) { this.anim = null; this.camera.position.copy(c).addScaledVector(v, d); this.controls.target.copy(c); this.controls.update(); this.dirty = true; return; }
     from.normalize();
     this.anim = { t0: performance.now(), q: new THREE.Quaternion().setFromUnitVectors(from, v), from, d0, d1: d, c0: this.controls.target.clone(), c1: c };
   }
@@ -112,11 +187,11 @@ export class View {
     off.applyAxisAngle(Z, -dx * 0.01);
     const right = new THREE.Vector3().crossVectors(Z, off).normalize(), tilted = off.clone().applyAxisAngle(right, dy * 0.01);
     const ang = tilted.angleTo(Z); if (ang > 0.01 && ang < Math.PI - 0.01) off.copy(tilted);
-    this.camera.up.copy(Z); this.camera.position.copy(t).add(off); this.camera.lookAt(t); this.controls.update();
+    this.camera.up.copy(Z); this.camera.position.copy(t).add(off); this.camera.lookAt(t); this.controls.update(); this.dirty = true;
   }
 
   // ---------- grid: squares of a round size (1, 2 or 5 × a power of ten) under the model, on its XY plane
-  setGrid(on: boolean) { this.grid.visible = on; }
+  setGrid(on: boolean) { this.grid.visible = on; this.dirty = true; }
   private makeGrid() {
     while (this.grid.children.length) { const g = this.grid.children.pop() as THREE.LineSegments; g.geometry.dispose(); (g.material as THREE.Material).dispose(); }
     const s = this.box.getSize(new THREE.Vector3()), raw = Math.max(s.x, s.y, s.length() / 3) / 8 || 1;
@@ -124,7 +199,7 @@ export class View {
     const c = this.box.getCenter(new THREE.Vector3()), n = Math.ceil((Math.max(s.x, s.y) * 1.6) / step / 2) * 2 + 4, size = n * step;
     const g = new THREE.GridHelper(size, n, 0xb9b39a, 0xdcd8c4); g.rotation.x = Math.PI / 2;
     g.position.set(Math.round(c.x / step) * step, Math.round(c.y / step) * step, this.box.min.z - s.length() * 1e-3);
-    (g.material as THREE.Material).depthWrite = false; g.renderOrder = -1; this.grid.add(g); this.gridStep = step;
+    (g.material as THREE.Material).depthWrite = false; g.renderOrder = -1; this.grid.add(g); this.gridStep = step; this.dirty = true;
   }
 
   // ---------- axis triad (SVG over the bottom-left corner): shows the model's X, Y, Z as seen now; click an axis
@@ -163,31 +238,38 @@ export class View {
     list.sort((a, b) => a.z - b.z); for (const { g } of list) svg.append(g);
   }
 
-  /** The visible placed mesh under a screen point, the triangle hit and the point. */
-  hit(clientX: number, clientY: number) {
+  /** The shown placed copy under a screen point, the triangle hit and the point. */
+  hit(clientX: number, clientY: number): Hit | null {
     const r = this.canvas.getBoundingClientRect();
     this.ray.setFromCamera(new THREE.Vector2(((clientX - r.left) / r.width) * 2 - 1, -((clientY - r.top) / r.height) * 2 + 1), this.camera);
-    const hits = this.ray.intersectObjects(this.meshes().filter((o) => o.visible), false);
-    const h = hits.find((x) => !this.clipping || this.clip.distanceToPoint(x.point) >= 0);
-    return h ? { mesh: h.object as Placed, triangle: h.faceIndex!, point: h.point.clone() } : null;
+    const hits = this.ray.intersectObjects([...this.draws.values()].map((d) => d.mesh), false);
+    for (const h of hits) {
+      if (this.clipping && this.clip.distanceToPoint(h.point) < 0) continue;
+      const d = this.draws.get(h.object.userData.part)!, i = d.list[h.instanceId!];
+      if (i == null || !this.insts[i].visible) continue;
+      return { instance: i, part: this.insts[i].part, triangle: h.faceIndex!, point: h.point.clone() };
+    }
+    return null;
   }
   /** Exact CAD face index for a triangle of a part drawn from the worker's mesh (−1 if unknown). */
-  faceOf(mesh: Placed, triangle: number) {
-    const p = (mesh.geometry as THREE.BufferGeometry).userData;
+  faceOf(part: number, triangle: number) {
+    const p = this.draws.get(part)?.geometry.userData;
     if (!p?.groups) return -1;
     for (let i = 0; i < p.groupFace.length; i++) { const s = p.groups[i * 2], n = p.groups[i * 2 + 1]; if (triangle >= s && triangle < s + n) return p.groupFace[i]; }
     return -1;
   }
+
   /** Tints the given CAD faces (instance, face) and, for a hole or arc, draws its axis and end circles. */
   showPicked(faces: { instance: number; face: number }[], guide?: { axis: number[]; centre: number[]; radius: number; length: number } | null) {
+    this.dirty = true;
     while (this.picked.children.length) { const o = this.picked.children.pop() as THREE.Mesh; o.geometry.dispose(); if (o.material !== this.pickMat) (o.material as THREE.Material).dispose(); }
     for (const { instance, face } of faces) {
-      const m = this.meshes().find((x) => x.userData.instance === instance); if (!m) continue;
-      const g = m.geometry as THREE.BufferGeometry, p = g.userData, idx = g.getIndex()!; if (!p?.groups) continue;
+      const x = this.insts[instance], d = x && this.draws.get(x.part); if (!d) continue;
+      const g = d.geometry, p = g.userData, idx = g.getIndex()!; if (!p?.groups) continue;
       for (let i = 0; i < p.groupFace.length; i++) if (p.groupFace[i] === face) {
         const s0 = p.groups[i * 2] * 3, n = p.groups[i * 2 + 1] * 3, sub = new THREE.BufferGeometry();
         sub.setAttribute("position", g.getAttribute("position")); sub.setIndex(Array.from((idx.array as Uint32Array).subarray(s0, s0 + n)));
-        const hm = new THREE.Mesh(sub, this.pickMat); hm.matrixAutoUpdate = false; hm.matrix.copy(m.matrix); hm.renderOrder = 1; hm.material.clippingPlanes = this.clipping ? [this.clip] : [];
+        const hm = new THREE.Mesh(sub, this.pickMat); hm.matrixAutoUpdate = false; hm.matrix.copy(x.matrix); hm.renderOrder = 1; hm.material.clippingPlanes = this.clipping ? [this.clip] : [];
         this.picked.add(hm); hm.updateMatrixWorld(true);
       }
     }
@@ -204,6 +286,7 @@ export class View {
     }
   }
   mark(points: THREE.Vector3[]) {
+    this.dirty = true;
     while (this.marks.children.length) this.marks.children.pop();
     if (!points.length) return;
     const r = this.box.getSize(new THREE.Vector3()).length() / 250;
@@ -219,8 +302,9 @@ export class View {
     this.clip.set(n, flip ? -at : at); this.applyClip();
   }
   private applyClip() {
+    this.dirty = true;
     const planes = this.clipping ? [this.clip] : [];
-    for (const m of this.meshes()) (m.material as THREE.Material).clippingPlanes = planes;
+    for (const d of this.draws.values()) (d.mesh.material as THREE.Material).clippingPlanes = planes;
     this.edgeMat.clippingPlanes = planes;
   }
 
@@ -231,18 +315,21 @@ export class View {
    */
   visibleFaces(count: number, res: number): { visible: [number, number][]; total: number } {
     const scene = new THREE.Scene(), ids: [number, number][] = [];
-    for (const m of this.meshes().filter((o) => o.visible)) {
-      const g = m.geometry as THREE.BufferGeometry, p = g.userData; if (!p?.groups) continue;
-      const flat = g.toNonIndexed(), n = flat.getAttribute("position").count, col = new Float32Array(n * 3);
+    const flats = new Map<number, THREE.BufferGeometry>();
+    this.insts.forEach((x, inst) => {
+      const d = this.draws.get(x.part), p = d?.geometry.userData; if (!x.visible || !d || !p?.groups) return;
+      if (!flats.has(x.part)) flats.set(x.part, d.geometry.toNonIndexed());
+      const flat = flats.get(x.part)!.clone(), n = flat.getAttribute("position").count, col = new Float32Array(n * 3);
       for (let i = 0; i < p.groupFace.length; i++) {
-        const id = ids.push([m.userData.instance, p.groupFace[i]]);
+        const id = ids.push([inst, p.groupFace[i]]);
         const r = (id & 255) / 255, gg = ((id >> 8) & 255) / 255, b = ((id >> 16) & 255) / 255;
         for (let t = p.groups[i * 2]; t < p.groups[i * 2] + p.groups[i * 2 + 1]; t++) for (let v = 0; v < 3; v++) col.set([r, gg, b], (t * 3 + v) * 3);
       }
       flat.setAttribute("color", new THREE.BufferAttribute(col, 3));
       const mesh = new THREE.Mesh(flat, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide }));
-      mesh.matrixAutoUpdate = false; mesh.matrix.copy(m.matrix); scene.add(mesh);
-    }
+      mesh.matrixAutoUpdate = false; mesh.matrix.copy(x.matrix); scene.add(mesh);
+    });
+    flats.forEach((g) => g.dispose());
     const target = new THREE.WebGLRenderTarget(res, res, { type: THREE.UnsignedByteType, depthBuffer: true });
     const c = this.box.getCenter(new THREE.Vector3()), R = this.box.getSize(new THREE.Vector3()).length() / 2 || 1;
     const cam = new THREE.OrthographicCamera(-R, R, R, -R, 0, 4 * R), pixels = new Uint8Array(res * res * 4), seen = new Set<number>();

@@ -124,6 +124,13 @@ const base = import.meta.env.BASE_URL;
     #planner .mm-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin: 4px 0; }
     #planner .mm-swatch { vertical-align: middle; flex: none; }
     #planner .cues { margin: 4px 0; padding-left: 1.2em; }
+    #planner .option { position: relative; }
+    #planner .more-menu { margin: 0 0 8px; max-width: 320px; }
+    @media (min-width: 640px) { #planner .more-menu { position: absolute; top: 12px; right: 12px; margin: 0; z-index: 2; } #planner .option h3 { padding-right: 90px; } }
+    #planner .more-menu > summary { padding: 3px 10px 3px 26px; font-size: 0.88rem; font-family: var(--sans); }
+    #planner .more-menu > summary::before { top: 3px; }
+    #planner .more-menu .more-body { padding: 8px 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); }
+    #planner .more-menu .more-body p { margin: 6px 0 0; }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   </style>
   <script>

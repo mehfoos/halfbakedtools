@@ -10,17 +10,16 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 
 - **Status:** beta; the Blended table is alpha. Food data defaults to Blended plus the standard's own table (UK
   CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
-  press, all compared at the bottom; "Only combinations that include a recipe" uses 39 published recipes (34 NHS, 5 Canada's food guide)
+  press, all compared at the bottom; "Only combinations that include a recipe" uses 41 published recipes (35 NHS, 6 Canada's food guide)
   (`RECIPES-DESIGN.md`), each linked, with cited food-safety steps (`pipeline/recipes/safety.json`).
   Last visible change 5 Dec (recipes may use foods outside the food list unless switched off, which made the recipe
-  search about 3 s instead of timing out; batches 5 to 9: 39 published recipes); preview used for approval:
-  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 11; build with `SITE_BASE="/__BASE__/"`, relative paths).
+  search about 3 s instead of timing out; batches 5 to 10: 41 published recipes); preview used for approval:
+  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 12; build with `SITE_BASE="/__BASE__/"`, relative paths).
   A vegan day now finds a recipe combination (about 2 s); EU defaults and a vegan man of 60 still reach the 10 s limit.
-- **In progress (5 Dec, 10:25):** recipe batch 10, not on main and not yet shown to the owner. Falafels (NHS) are
-  written, built and portion-checked in a working copy; its owner's copy `nhs-hf_falafels.html` is still to save
-  (reference marked pending). Next in the batch: Canada's food guide "spicy vegetable frittata" (read its page for the
-  exact lines and method, save its copy), then tests, preview version 12 and the owner's OK before pushing. Then more
-  Canada's food guide dishes that need no new rule.
+- **Export to HTML (5 Dec, 14:00):** "Export plan as HTML" in a "More" menu on each suggested option (one offline file: foods, results, recipes, notes, settings, cited references; no scripts, a policy blocking all loads). Owner approved the sample file; in a pull request. Not yet offered for "Build my own".
+- **Pending (5 Dec):** owner's copies `nhs-hf_falafels.html` and `hc-fg_spicy-vegetable-frittata.html` (the owner's
+  Chrome was not reachable; both references are marked pending). The frittata's ingredient lines were read in Chrome
+  earlier in the day and again through the web reader; compare them with the page once more when saving its copy.
 - **Not doing (5 Dec):** cooking losses for recipe vitamins. Recipes keep the tables' raw values, as the methods page
   says (`DECISIONS.md`, 2026-12-05).
 - **Next:** more published recipes in batches (NHS Healthier Families has 184; USDA MyPlate Kitchen allows reuse with
@@ -87,6 +86,7 @@ analysis.ts      a day's foods measured against the targets (met, short, over, n
 chart-axes.ts    a day's report -> the axes of the radar charts
 radar.ts         draws a radar chart as SVG
 state.ts         settings: defaults, link encoding, file export/import, opt-in remembering
+export.ts        "Export plan as HTML": the offline page (policy, reference list, making markup inert)
 *.test.ts        tests (run with `npm test`)
 finder.ts        Food Finder's entry point (main.ts is the Planner's)
 ui/boot.ts       start-up shared by the pages: load the data, then create the state and charts
@@ -99,6 +99,7 @@ ui/report.ts     a day's results as HTML (used by both modes)
 ui/charts.ts     charts on the page: zoom, compare, "which foods provide" tables
 ui/notices.ts    advice and caveats shown with results, each with its reference
 ui/share.ts      copy link, export/import, remember on this device
+ui/export.ts     "Export plan as HTML" on a suggested option: gathers the option, settings and references
 ui/dom.ts        small helpers: element lookup, escaping, number formatting
 ui/page.css      the pages' styles (shared)
 ```

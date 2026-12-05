@@ -8,6 +8,9 @@ import { ANIMATIONS, animationFor } from "./animations.ts";
 import { mountAnimations } from "./player.ts";
 import { BOX } from "./figure.ts";
 import { DRAWN, levelsFor, muscleMapSvg, swatch, type View } from "./musclemap.ts";
+import { METHODS_URL, exportDocument, exportFileName, framesSvg } from "./export.ts";
+import { entryHtml, referencesFor, type ReferenceFile } from "@site/lib/references.ts";
+import references from "../references.json";
 
 type State = { targets: Target[]; equipment: Equipment[]; bodyweight: boolean; max: number; count: number; overlap: number; depth: number; excluded: string[] };
 
@@ -76,6 +79,10 @@ function writeUrl(s: State) {
 export function start(root: HTMLElement) {
   const $ = <T extends HTMLElement>(id: string) => root.querySelector<T>(`#${id}`)!;
   let state = readUrl();
+  // While a plan is being exported: links to the methods page become full web addresses, and animations become
+  // pre-drawn frames played by CSS (the exported file has no scripts).
+  let M = METHODS, offline = false, playId = 0;
+  let shown: Suggestion[] = [];
 
   // --- Targets ---
   $("groupButtons").innerHTML = GROUPS.map((g) => `<button type="button" class="small" data-group="${g.id}">${esc(g.label)}</button>`).join(" ")
@@ -130,6 +137,7 @@ export function start(root: HTMLElement) {
       state.equipment = p.equipment.filter((e) => e !== "body");
       if (p.equipment.includes("body")) state.bodyweight = true; // "No equipment" means bodyweight exercises
     }
+    else if (b.dataset.export) { exportPlan(Number(b.dataset.export)); b.closest("details")?.removeAttribute("open"); return; }
     else if (b.dataset.showHow) { for (const d of root.querySelectorAll<HTMLDetailsElement>("details.show-how")) d.open = b.dataset.showHow === "open"; return; }
     else if (b.id === "includeAll") state.excluded = [];
     else if (b.id === "reset") state = { ...DEFAULTS, targets: [...DEFAULTS.targets], equipment: [...DEFAULTS.equipment], excluded: [] };
@@ -185,6 +193,7 @@ export function start(root: HTMLElement) {
     if (unreached.length) notes.push(`Nothing you have available trains ${esc(list(unreached.map(label)))}.`);
     if (r.truncated) notes.push(`To keep things quick, the search was limited to the exercises that do most for your targets, so a better list may exist.`);
     if (r.suggestions.length < state.count) notes.push(`Only ${r.suggestions.length} different suggestion${r.suggestions.length > 1 ? "s" : ""} could be found with these settings.`);
+    shown = r.suggestions;
     const best = r.suggestions[0];
     summary.textContent = `${r.suggestions.length} suggestion${r.suggestions.length > 1 ? "s" : ""}; the first covers ${state.targets.length - best.missing.length} of ${state.targets.length} target${state.targets.length > 1 ? "s" : ""}.`;
     // A comparison table first, then the first option open and the rest collapsed (D1).
@@ -201,7 +210,10 @@ export function start(root: HTMLElement) {
     const targets = state.targets, have = haveSet();
     const covered = targets.length - s.missing.length;
     const muscleTargets = targets.filter((t): t is Muscle => t !== AEROBIC);
-    const head = `<h3${folded ? " hidden" : ` id="option-${i + 1}"`}>Option ${i + 1}: ${s.exercises.length} exercise${s.exercises.length > 1 ? "s" : ""}, covers ${covered} of ${targets.length} target${targets.length > 1 ? "s" : ""}</h3>`;
+    const head = `<h3${folded ? " hidden" : ` id="option-${i + 1}"`}>Option ${i + 1}: ${s.exercises.length} exercise${s.exercises.length > 1 ? "s" : ""}, covers ${covered} of ${targets.length} target${targets.length > 1 ? "s" : ""}</h3>`
+      + (offline ? "" : `<details class="more-menu"><summary>More<span class="sr-only"> for option ${i + 1}</span></summary><div class="more-body">`
+        + `<button type="button" class="small" data-export="${i}">Export plan as HTML</button>`
+        + `<p class="small muted sans">Saves option ${i + 1} as one file that opens without internet, with the animations, muscle maps, charts and sources.</p></div></details>`);
     const missing = s.missing.length
       ? `<p class="notice small">Not covered: ${esc(list(s.missing.map(label)))}. Allow more exercises, tick more equipment, or choose fewer targets.</p>` : "";
     const sorted = ordered(s.exercises);
@@ -212,11 +224,11 @@ export function start(root: HTMLElement) {
     const supported = s.exercises.some((e) => [...e.direct, ...e.indirect].some((m) => isSupported(e, m)))
       ? `<p class="small sans muted">Muscles marked <span aria-hidden="true">†</span> grew in studies that measured muscle size
         after training with that exercise; whether they count as a full or half set is still the planner's classification.
-        <a href="${METHODS}#growth-evidence">The studies</a>.</p>` : "";
+        <a href="${M}#growth-evidence">The studies</a>.</p>` : "";
     const assumed = s.exercises.some((e) => assumedMuscles(e).length)
       ? caveat("assumption", `Muscles marked <span class="assumed" aria-hidden="true">◇</span> are the planner's own classification, made from
         anatomy (which muscle moves which joint), not taken from a study. The study behind the set counting classified only some
-        muscles and exercises. <a href="${METHODS}#which-muscles">How each was decided</a>.`) : "";
+        muscles and exercises. <a href="${M}#which-muscles">How each was decided</a>.`) : "";
     const asTable = (axes: Axis[]) => `<details class="chart-table"><summary>Show as table</summary><table class="small sans"><thead><tr><th scope="col">Muscle group</th><th scope="col">Sets</th><th scope="col">Status</th></tr></thead><tbody>${
       axes.map((a) => `<tr><th scope="row">${a.isTarget ? `<strong>${esc(a.label)}</strong>` : esc(a.label)}</th><td>${fmt(a.value)}</td><td>${a.isTarget && a.target !== undefined ? (a.value >= a.target - 1e-9 ? "covered" : "short") : ""}</td></tr>`).join("")}</tbody></table></details>`;
     const targetAxes: Axis[] = muscleTargets.map((m) => ({ label: MUSCLE_LABEL[m], value: s.coverage[m], target: state.depth, isTarget: true }));
@@ -240,12 +252,12 @@ export function start(root: HTMLElement) {
     const bodyNote = light.length
       ? `<p class="small sans muted">The studies behind the set counts controlled how heavy each set was and how close to failure it went.
         The bodyweight-only exercises here (${esc(list(light.map((e) => e.name.toLowerCase())))}) may be much easier than that if you are trained, so they may count for less than shown.
-        <a href="${METHODS}#limitations">Limitations</a>.</p>` : "";
+        <a href="${M}#limitations">Limitations</a>.</p>` : "";
     const who = targets.includes(AEROBIC) && s.exercises.some((e) => e.kind === "aerobic")
       ? `<p class="small sans">For adults aged 18 to 64, the WHO recommends <strong>at least</strong> 150–300 minutes a week of
         moderate-intensity or at least 75–150 minutes of vigorous-intensity aerobic activity (or an equivalent mix), plus
         muscle-strengthening activity at moderate or greater intensity on 2 or more days a week. Moderate usually feels like
-        5 or 6 out of 10 for you, vigorous like 7 or 8. <a href="${METHODS}#heart-and-lungs">More, including advice for older adults</a>.</p>` : "";
+        5 or 6 out of 10 for you, vigorous like 7 or 8. <a href="${M}#heart-and-lungs">More, including advice for older adults</a>.</p>` : "";
     return `<section class="card option">${head}${missing}${rows ? `<ul class="ex-list">${rows}</ul>` : ""}${otherRows}${assumed}${supported}${bodyNote}${who}${charts}${muscleTargets.length ? "" : heart}</section>`;
   }
 
@@ -285,7 +297,7 @@ export function start(root: HTMLElement) {
     return fig("front", "Front") + fig("back", "Back");
   }
   const MM_LEGEND = `<p class="small sans mm-legend"><span>Muscle maps:</span> <span>${swatch("direct")} direct (1 set)</span> <span>${swatch("indirect")} indirect (½ set)</span> <span>${swatch("steadied")} steadied, not counted</span> <span>${swatch("none")} not worked</span></p>`;
-  const MM_NOTE = `The muscle maps are a simplified outline with approximate shapes; the shading shows how the planner counts each muscle group, not measured muscle activity (<a href="${METHODS}#muscle-maps">about the maps</a>).`;
+  const MM_NOTE = `The muscle maps are a simplified outline with approximate shapes; the shading shows how the planner counts each muscle group, not measured muscle activity (<a href="${M}#muscle-maps">about the maps</a>).`;
 
   // A "Show how" animation, open by default (owner's decision, 23 Nov 2026), for exercise versions that have one,
   // shown with the front and back muscle maps.
@@ -298,13 +310,60 @@ export function start(root: HTMLElement) {
     const view = (v: "side" | "front", label: string) =>
       `<figure><svg viewBox="0 0 ${a.box ?? BOX} ${a.box ?? BOX}" data-view="${v}" role="img" aria-label="${label} view of a figure doing a ${n}"></svg><figcaption>${label}</figcaption></figure>`;
     return `<details class="show-how" open><summary>Show how and muscles worked</summary><div class="details-body show-how-body">`
-      + caveat("illustration", `Not reviewed by a fitness professional. The animation shows the general movement only and may be wrong in detail: before trying the exercise, follow the instructions on the linked ${how.source} page (<a href="${METHODS}#animations">about the animations</a>). ${maps ? MM_NOTE : ""}`)
+      + caveat("illustration", `Not reviewed by a fitness professional. The animation shows the general movement only and may be wrong in detail: before trying the exercise, follow the instructions on the linked ${how.source} page (<a href="${M}#animations">about the animations</a>). ${maps ? MM_NOTE : ""}`)
       + (how.weak ? caveat("weakSource", `Drawn from a ${how.source} page, a weaker source than the others used here (a fitness app or magazine site, not a professional body).`) : "")
-      + `<div class="anim" data-anim="${ANIMATIONS.indexOf(a)}"><div class="anim-pair">${view("side", "Side")}${view("front", "Front")}</div>${maps ? `<div class="mmap">${maps}</div>` : ""}</div>`
+      + (offline
+        ? `<input type="checkbox" class="play" id="play-${++playId}"/><label for="play-${playId}"><span class="sr-only"> the animation of the ${n}</span></label>`
+          + `<div class="anim"><div class="anim-pair">${frames(a, "side", "Side", n)}${frames(a, "front", "Front", n)}</div>${maps ? `<div class="mmap">${maps}</div>` : ""}</div>`
+        : `<div class="anim" data-anim="${ANIMATIONS.indexOf(a)}"><div class="anim-pair">${view("side", "Side")}${view("front", "Front")}</div>${maps ? `<div class="mmap">${maps}</div>` : ""}</div>`)
       + (maps ? MM_LEGEND : "")
-      + `<p class="anim-controls"><button type="button" class="small" data-anim-toggle aria-pressed="false">Play</button></p>`
+      + (offline ? "" : `<p class="anim-controls"><button type="button" class="small" data-anim-toggle aria-pressed="false">Play</button></p>`)
       + `<ul class="small sans cues">${a.cues.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>`
       + `<p class="small muted sans">Cues summarised from the linked ${how.source} page.</p></div></details>`;
+  }
+
+  const frames = (a: (typeof ANIMATIONS)[number], v: "side" | "front", label: string, n: string) =>
+    `<figure>${framesSvg(a, v, `${label} view of a figure doing a ${n}`)}<figcaption>${label}</figcaption></figure>`;
+
+  // --- Export one option as a self-contained HTML file (export.ts) ---
+  function exportPlan(i: number) {
+    const s = shown[i];
+    if (!s) return;
+    const have = haveSet(), now = new Date();
+    const iso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+    const date = now.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+    const refs = references as ReferenceFile, { cite } = referencesFor(refs);
+    let planHtml: string;
+    M = METHODS_URL; offline = true;
+    try { planHtml = card(s, i); } finally { M = METHODS; offline = false; }
+    const equipLabel = Object.fromEntries(EQUIPMENT.map((e) => [e.id, e.label])) as Record<Equipment, string>;
+    const kit = [...state.equipment.map((e) => equipLabel[e]), ...(state.bodyweight ? ["bodyweight exercises"] : [])];
+    const left = state.excluded.map((x) => EXERCISES.find((e) => e.id === x)?.name).filter((x): x is string => !!x);
+    const choicesHtml = `<h2>Your choices</h2><dl class="choices">`
+      + `<dt>To train</dt><dd>${esc(list(state.targets.map(label)))}</dd>`
+      + `<dt>Equipment</dt><dd>${kit.length ? esc(list(kit)) : "none"}</dd>`
+      + `<dt>Covered at</dt><dd>${fmt(state.depth)} set${state.depth === 1 ? "" : "s"} for each target muscle${state.depth === DEFAULTS.depth ? "" : " (changed from the default of 1)"}</dd>`
+      + `<dt>Most exercises</dt><dd>${state.max}</dd>`
+      + (left.length ? `<dt>Left out</dt><dd>${esc(list(left))}</dd>` : "")
+      + `<dt>This plan</dt><dd>option ${i + 1} of ${shown.length}</dd></dl>`;
+    const introHtml = caveat("alpha", `Which muscles each exercise works is partly the tool's own classification; see <a href="${METHODS_URL}">Methods and sources</a>.`)
+      + `<p class="notice small">Information only, not medical advice: if you have a health condition, an injury or haven't exercised for a while, ask a GP or physiotherapist first.</p>`
+      + `<h2>How the sets are counted</h2><p class="small sans">Each muscle gets <strong>1 set</strong> from a set of an exercise that trains it directly, and <strong>½ set</strong>
+        from one that trains it indirectly: the counting method with the strongest evidence in a 2026 analysis of training studies ${cite("pelland-2026")}.
+        The WHO recommends muscle-strengthening activities that involve all major muscle groups on 2 or more days a week, and 150–300 minutes of moderate
+        or 75–150 minutes of vigorous aerobic activity a week, for adults ${cite("who-2020")}. Aerobic effort is in METs (multiples of the energy used sitting
+        at rest) from the Compendium of Physical Activities ${cite("compendium-2024")}. Every list counts <strong>one set</strong> of each exercise; how many
+        sets you do, and on how many days, is up to you.</p>`;
+    const how = [...new Map(s.exercises.map((e) => howToFor(e, have)).filter((h) => !!h).map((h) => [h!.url, h!])).values()];
+    const referencesHtml = `<h2 id="sources">Sources</h2><p class="small sans muted">All the planner's sources, numbered as on its pages. The links need internet.</p>`
+      + `<ol class="ref-list">${refs.sources.map((r, k) => `<li id="ref-${r.id}"><span class="ref-n">[${k + 1}]</span><span>${entryHtml(r)}</span></li>`).join("")}</ol>`
+      + (how.length ? `<h3>How-to pages linked above</h3><ul class="how-list">${how.map((h) => `<li>${h.source}: “${esc(h.title)}”. <a href="${esc(h.url)}">${esc(h.url)}</a></li>`).join("")}</ul>` : "");
+    const html = exportDocument({ title: `Exercise plan: option ${i + 1}`, date, choicesHtml, introHtml, planHtml, referencesHtml, liveUrl: location.href });
+    const url = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = exportFileName(i + 1, iso);
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 10000);
   }
 
   paint();

@@ -15,4 +15,5 @@ The tool takes no values from sources; its numbers come from the visitor's file.
 | Engine copy and source match what we ship | Checked | npm package SHA-512 = package-lock.json; occt-wasm tag pins OCCT a9620f6 (as its SOURCE.txt says); the workflow's archives have the same SHA-256 as archives made independently in a separate session | 2026-12-05 |
 | Viewer in Safari (Mac) | Checked | Owner tried it, 5 Dec 2026: "seems okay" | 2026-12-05 |
 | Offline copy in Safari (Mac), opened from disk | Checked | Owner tried it, 5 Dec 2026: works as expected | 2026-12-05 |
-| Real-world STEP files, other browsers, phones | Not yet checked | – | – |
+| Real-world STEP files (single files) | Checked | Owner opened real STEP files from work, 5 Dec 2026: "working fine" | 2026-12-05 |
+| Firefox; large real assemblies; phones with real files | Not yet checked | – | – |

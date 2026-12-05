@@ -3,7 +3,7 @@ import * as THREE from "three";
 import { STLExporter } from "three/examples/jsm/exporters/STLExporter.js";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
 import { zipSync } from "fflate";
-import { View, type Placed } from "./view.ts";
+import { View, type Hit } from "./view.ts";
 import { readMesh, MESH_EXT } from "./meshfiles.ts";
 import { fitToSize, meshTolerance, partShareRemoved } from "./fit.ts";
 import { engineFiles, frameTransport, directTransport, singleFile, type Transport } from "./engine-host.ts";
@@ -13,7 +13,8 @@ const fmt = (v: number, d = 3) => (Math.abs(v) < 1e-12 ? 0 : v).toLocaleString("
 const vec = (v: number[], d = 3) => `(${v.map((x) => fmt(x, d)).join(", ")})`;
 const bytes = (n: number) => (n >= 1e6 ? `${(n / 1e6).toFixed(n >= 1e8 ? 0 : 1)} MB` : `${Math.max(1, Math.round(n / 1e3))} kB`);
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const log = (s: string) => { $("log").textContent += s + "\n"; };
+// Timings and engine messages go to the browser's console (developer tools), not the page.
+const log = (s: string) => console.info(`[3D CAD] ${s}`);
 const setStatus = (s: string) => { $("status").textContent = s; };
 const view = new View($<HTMLCanvasElement>("view"));
 
@@ -21,10 +22,12 @@ const view = new View($<HTMLCanvasElement>("view"));
 const OCCT_BASE = new URL(`${import.meta.env.BASE_URL}tools/cad-tools/vendor/occt/`, location.href).href;
 const ENGINE_PAGE = new URL(`${import.meta.env.BASE_URL}tools/cad-tools/engine/`, location.href).href;
 let engine: Transport, req = 0, ready: Promise<void>;
-const waits = new Map<number, { res: (m: any) => void; rej: (e: Error) => void }>();
+const waits = new Map<number, { res: (m: any) => void; rej: (e: Error) => void; prog?: (m: any) => void }>();
 function onReply(m: any) {
   if (m?.type === "engine-error") { log("Engine failed: " + m.message); for (const w of waits.values()) w.rej(new Error("The engine stopped: " + m.message)); waits.clear(); return; }
-  const w = waits.get(m?.req); if (!w) return; waits.delete(m.req); m.type === "error" ? w.rej(new Error(m.message)) : w.res(m);
+  const w = waits.get(m?.req); if (!w) return;
+  if (m.type === "progress") { try { w.prog?.(m); } catch (err) { log("Drawing failed: " + err); } return; }
+  waits.delete(m.req); m.type === "error" ? w.rej(new Error(m.message)) : w.res(m);
 }
 function startWorker() {
   engine = singleFile() ? directTransport(onReply) : frameTransport(ENGINE_PAGE, onReply);
@@ -32,8 +35,29 @@ function startWorker() {
   ready = engineFiles(OCCT_BASE).then((files) => call({ type: "init", files })).then(() => { log(`Engine downloaded and started in ${fmt((performance.now() - t0) / 1000, 2)} s`); });
   return ready;
 }
-function call(msg: any, transfer: Transferable[] = []): Promise<any> {
-  return new Promise((res, rej) => { msg.req = ++req; waits.set(req, { res, rej }); engine.send(msg, transfer); });
+function call(msg: any, transfer: Transferable[] = [], prog?: (m: any) => void): Promise<any> {
+  return new Promise((res, rej) => { msg.req = ++req; waits.set(req, { res, rej, prog }); engine.send(msg, transfer); });
+}
+/**
+ * Asks the engine for a model (open, sample, shrink-wrap) and draws it as it arrives: the tree, placements and
+ * envelope first (the camera is placed then), then the parts in batches, biggest first. Returns the whole model.
+ */
+async function loadModel(msg: any): Promise<any> {
+  let got: any = null, drawn = 0;
+  const r = await call(msg, [], (p) => {
+    if (p.stage === "tree") {
+      got = p; model = p; meshMode = false; meshItems = [];
+      const E = p.envelope;
+      view.begin(p.instances, new THREE.Box3(new THREE.Vector3(...E.min), new THREE.Vector3(...E.max)));
+      afterOpen(p.tree, p.instances.map((x: any, i: number) => ({ node: x.node, i })));
+      showEnvelope(p); view.view([1, -1, 0.8], true); gridNote();
+      setStatus(`Drawing ${p.parts.length.toLocaleString("en-GB")} parts…`);
+    } else if (p.stage === "meshes") {
+      view.addParts(p.parts); drawn += p.parts.length;
+      setStatus(`Drawing parts: ${drawn.toLocaleString("en-GB")} of ${got.parts.length.toLocaleString("en-GB")}…`);
+    }
+  });
+  model = { ...got, ...r }; return model;
 }
 // Long jobs can be stopped: the engine is ended and a new one started, and the last file is read again.
 function stopWorker() { engine.stop(); for (const w of waits.values()) w.rej(new Error("Stopped.")); waits.clear(); }
@@ -70,16 +94,13 @@ async function openSource(src: Source, keepAsOriginal = true) {
       log(`${src.name}: read in ${fmt((performance.now() - t0) / 1000, 2)} s, ${r.items.length} meshes.`);
     } else {
       await ready;
-      const m = src.sample ? await call({ type: "sample", which: src.sample }) : await call({ type: "open", bytes: src.bytes!.slice() });
-      meshMode = false; model = m; meshItems = [];
-      const t1 = performance.now(); view.show(m.parts, m.instances);
-      afterOpen(m.tree, m.instances.map((x: any, i: number) => ({ node: x.node, i })));
-      showEnvelope(m);
-      log(`${src.name}: ${m.times.makeMs ? `built ${fmt(m.times.makeMs / 1000, 2)} s (${bytes(m.stepBytes)} of STEP), ` : ""}read ${fmt(m.times.importMs / 1000, 2)} s, triangles ${fmt(m.times.meshMs / 1000, 2)} s, envelope ${fmt(m.times.envMs / 1000, 2)} s, drawing ${fmt((performance.now() - t1) / 1000, 2)} s; total ${fmt((performance.now() - t0) / 1000, 2)} s. ${m.parts.length} distinct parts, ${m.instances.length} placed, ${m.tris.toLocaleString("en-GB")} triangles.${memNote(m)}`);
+      const m = await loadModel(src.sample ? { type: "sample", which: src.sample } : { type: "open", bytes: src.bytes!.slice() });
+      log(`${src.name}: ${m.times.makeMs ? `built ${fmt(m.times.makeMs / 1000, 2)} s (${bytes(m.stepBytes)} of STEP), ` : ""}read ${fmt(m.times.importMs / 1000, 2)} s, envelope ${fmt(m.times.envMs / 1000, 2)} s, triangles ${fmt(m.times.meshMs / 1000, 2)} s; total ${fmt((performance.now() - t0) / 1000, 2)} s. ${m.parts.length} distinct parts, ${m.instances.length} placed, ${m.tris.toLocaleString("en-GB")} triangles.${memNote(m)}`);
       if (mode === "points") setMode("face");
     }
     source = src; if (keepAsOriginal) { original = src; $("undoWrap").hidden = true; }
-    view.view([1, -1, 0.8], true); gridNote(); busy(null);
+    if (meshMode) { view.view([1, -1, 0.8], true); gridNote(); }
+    busy(null);
     if (meshMode && $("t-wrap").classList.contains("off") === false) showTab("t-measure");
     setStatus(`${src.name} open. ${meshMode ? "Click two points to measure between them." : "Click a face to measure it."}`);
     defaultTarget();
@@ -128,18 +149,18 @@ function select(ins: Set<number>, label: string) {
   selected = ins; view.highlight(ins);
   $("selection").textContent = ins.size ? `Selected: ${label} (${ins.size} placed part${ins.size === 1 ? "" : "s"}).` : "";
 }
-$("isolate").onclick = () => { if (!selected.size) return; const all = new Set(view.meshes().map((m) => m.userData.instance));
+$("isolate").onclick = () => { if (!selected.size) return; const all = new Set(view.instanceIds());
   for (const i of all) (selected.has(i) ? hidden.delete(i) : hidden.add(i)); view.setVisible(selected, true); view.setVisible(new Set([...all].filter((i) => !selected.has(i))), false); syncChecks(); };
-$("showAll").onclick = () => { hidden.clear(); view.setVisible(new Set(view.meshes().map((m) => m.userData.instance)), true); syncChecks(); };
+$("showAll").onclick = () => { hidden.clear(); view.setVisible(new Set(view.instanceIds()), true); syncChecks(); };
 $("hideSel").onclick = () => { for (const i of selected) hidden.add(i); view.setVisible(selected, false); syncChecks(); };
 function syncChecks() { document.querySelectorAll<HTMLInputElement>("#tree input[type=checkbox]").forEach((cb) => { const ins = nodeInstances.get(+cb.dataset.node!) ?? []; cb.checked = ins.some((i) => !hidden.has(i)); }); }
-const shownInstances = () => view.meshes().map((m) => m.userData.instance).filter((i) => !hidden.has(i));
+const shownInstances = () => view.instanceIds().filter((i) => !hidden.has(i));
 
 // ---------- view controls
 $("fit").onclick = () => view.fit();
 for (const [id, d] of [["iso", [1, -1, 0.8]], ["front", [0, -1, 0]], ["back", [0, 1, 0]], ["top", [0, 0, 1]], ["bottom", [0, 0, -1]], ["vright", [1, 0, 0]], ["vleft", [-1, 0, 0]]] as const) $(id).onclick = () => view.view([...d]);
 const toggle = (id: string, set: (on: boolean) => void) => { const b = $(id); b.onclick = () => { const on = b.getAttribute("aria-pressed") !== "true"; b.setAttribute("aria-pressed", String(on)); set(on); }; };
-toggle("edges", (on) => { view.edges.visible = on; });
+toggle("edges", (on) => view.setEdges(on));
 toggle("grid", (on) => { view.setGrid(on); gridNote(); });
 view.attachTriad(document.getElementById("triad") as unknown as SVGSVGElement);
 function gridNote() { $("gridNote").textContent = view.grid.visible && view.gridStep ? `Grid squares: ${view.gridStep.toLocaleString("en-GB")}${meshMode ? " (file units)" : " mm"}` : ""; }
@@ -162,9 +183,9 @@ view.canvas.addEventListener("pointerup", async (e) => {
   if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 5 || (!model && !meshMode)) return;
   const h = view.hit(e.clientX, e.clientY);
   if (!h) return;
-  const inst = h.mesh.userData.instance;
-  select(new Set([inst]), partName(h.mesh));
-  const face = meshMode ? -1 : view.faceOf(h.mesh, h.triangle);
+  const inst = h.instance;
+  select(new Set([inst]), partName(h));
+  const face = meshMode ? -1 : view.faceOf(h.part, h.triangle);
   if (mode === "points") {
     picks.push({ instance: inst, face, point: h.point }); if (picks.length > 2) picks = picks.slice(-1);
     view.mark(picks.map((p) => p.point));
@@ -189,7 +210,7 @@ view.canvas.addEventListener("pointerup", async (e) => {
     }
   } catch (err: any) { $("measure").textContent = "Could not measure: " + err.message; }
 });
-function partName(m: Placed) { return meshMode ? `mesh ${m.userData.instance + 1}` : model.parts[m.userData.part]?.name || "part"; }
+function partName(h: Hit) { return meshMode ? `mesh ${h.instance + 1}` : model.parts[h.part]?.name || "part"; }
 function describe(m: any) {
   const kind = ({ plane: "Flat face", cylinder: "Cylindrical face", cone: "Conical face", sphere: "Spherical face", torus: "Toroidal face", bspline: "Free-form (B-spline) face", bezier: "Bézier face" } as Record<string, string>)[m.kind] || `Face (${m.kind})`;
   let s = `<b>${kind}</b><br>Area: ${fmt(m.area)} mm²`;
@@ -270,14 +291,12 @@ async function shrinkWrap() {
       const q = +($<HTMLSelectElement>("wrapQuality")).value;
       const v = view.visibleFaces(q, q > 100 ? 1024 : 768);
       setStatus(`Building the outer skin from ${v.visible.length} of ${v.total} faces…`);
-      r = await call({ type: "wrap", mode: "skin", visible: v.visible, sewTol: ($<HTMLInputElement>("sew")).checked ? Math.max(1e-3, 1e-5 * envelopeDiag(before)) : 0 });
+      r = await loadModel({ type: "wrap", mode: "skin", visible: v.visible, sewTol: ($<HTMLInputElement>("sew")).checked ? Math.max(1e-3, 1e-5 * envelopeDiag(before)) : 0 });
       r.note = `Outer skin: kept ${v.visible.length} of ${v.total} faces (those seen from ${q + 6} directions)` + (r.wrap.sewn ? ", sewn together where they meet" : "") + ".";
     } else {
-      r = await call({ type: "wrap", mode: "solid", keep: shownInstances() });
+      r = await loadModel({ type: "wrap", mode: "solid", keep: shownInstances() });
       r.note = `Filled solid: ${r.wrap.solids} solid${r.wrap.solids === 1 ? "" : "s"}` + (r.wrap.skipped ? `; ${r.wrap.skipped} part(s) without solids left out` : "") + ".";
     }
-    model = r; meshMode = false;
-    view.show(r.parts, r.instances); afterOpen(r.tree, r.instances.map((x: any, i: number) => ({ node: x.node, i }))); showEnvelope(r);
     source = { name: `${original!.name.replace(/\.[^.]+$/, "")}-wrapped.step`, size: 0 };
     $("wrapResult").textContent = `${r.note} Took ${fmt((performance.now() - t0) / 1000, 1)} s. The view now shows the result; save it under Save.`;
     $("undoWrap").hidden = false; busy(null); setStatus("Shrink-wrapped.");
@@ -295,7 +314,6 @@ document.querySelectorAll<HTMLButtonElement>(".sample").forEach((b) => (b.onclic
 document.body.addEventListener("dragover", (e) => e.preventDefault());
 document.body.addEventListener("drop", (e) => { e.preventDefault(); const f = e.dataTransfer?.files[0]; if (f) { $("facts").textContent = ""; fromFile(f); } });
 updateExportControls();
-log(`Browser: ${navigator.userAgent}`); log(`Device memory hint: ${(navigator as any).deviceMemory ?? "not reported"} GB, CPU threads: ${navigator.hardwareConcurrency ?? "?"}`);
 busy("Downloading and starting the CAD engine (about 21 MB; your browser keeps it for next time)…");
 document.querySelectorAll<HTMLInputElement>("#openLabel input").forEach((b) => (b.disabled = false));
 startWorker().then(() => { busy(null); setStatus("Ready. Open a STEP or mesh file, drop one on the page, or try a sample."); })

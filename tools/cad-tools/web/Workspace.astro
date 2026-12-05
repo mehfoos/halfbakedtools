@@ -4,7 +4,7 @@
 import { SAMPLE_FACTS } from "./samples.js";
 interface Props { methodsHref: string; offlineHref?: string }
 const { methodsHref, offlineHref } = Astro.props;
-const SAMPLES = [["plate", "Plate"], ["assembly", "Assembly"], ["inch", "Plate saved in inches"], ["housing", "Closed box with a hidden part"], ["stress500", "500 parts"]] as const;
+const SAMPLES = [["plate", "Plate"], ["assembly", "Assembly"], ["inch", "Plate saved in inches"], ["housing", "Closed box with a hidden part"], ["stress500", "500 parts"], ["bolts2000", "2000 repeated bolts"]] as const;
 ---
 <div class="cad sans" id="cad">
   <div class="toolbar small" role="toolbar" aria-label="3D CAD commands">
@@ -92,6 +92,5 @@ const SAMPLES = [["plate", "Plate"], ["assembly", "Assembly"], ["inch", "Plate s
   </div>
   <p class="statusbar small"><span id="status">Loading…</span> <button id="stop" type="button" hidden>Stop</button><span id="gridNote" class="muted"></span></p>
   <p class="small muted">Mouse: drag to turn, right-drag or Shift-drag to move, scroll to zoom; click an axis in the corner to look along it. Touch: one finger turns, two fingers move and pinch. Or drop a file on the page.</p>
-  <details class="small"><summary>Timings and device</summary><pre id="log"></pre></details>
   <p class="small muted">Uses OpenCascade Technology through occt-wasm 5.24.1 (LGPL-2.1 with the OCCT exception) and three.js 0.187.0 (MIT): <a href={methodsHref}>methods, limits and licences</a>.{offlineHref && <> To run it from your own disk: <a href={offlineHref} download="3d-cad-offline.html">download the offline copy</a> (one HTML file, about 31 MB; tested in Chrome).</>}</p>
 </div>

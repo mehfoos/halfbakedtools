@@ -12,6 +12,7 @@ import { dietOk, avoidReason, portionFactor } from "../foods.ts";
 import { includedRecipesHtml } from "./recipes.ts";
 import { reportHtml } from "./report.ts";
 import { $, clampInt, esc, int } from "./dom.ts";
+import { exportContext, exportOption, type ExportContext } from "./export.ts";
 
 /** `onAdjust(plan)` is called when the person presses "Adjust in builder" on an option. */
 /** What a food outside any recipe costs the search: about 2% of one target, so recipes come first and a loose food is used only where it clearly helps. */
@@ -29,7 +30,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   const notes = $(root, "#runNotes"), prompt = $(root, "#timePrompt"), elapsed = $(root, "#elapsed");
   const compareBox = $(root, "#compareBox"), compareTicks = $(root, "#compareTicks"), compareGrid = $(root, "#compareGrid"), compareTable = $(root, "#compareTable");
   /** An option on show: its plan, the report worked out when it was found, and the settings round it was found in. */
-  type Option = { plan: Plan; rep: Report; foods: { id: string; name: string; amount: string }[]; gen: number };
+  type Option = { plan: Plan; rep: Report; foods: { id: string; name: string; amount: string }[]; gen: number; ctx: ExportContext };
   let seq = 0;                                              // option numbers keep counting while the page is open
   let gen = 0;                                              // goes up each time a setting changes
   const options = new Map<number, Option>();
@@ -52,7 +53,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
 
   function optionHtml(plan: Plan, k: number, items: ReturnType<App["items"]>, ex: ReturnType<App["items"]>, rep: Report) {
     return `<article class="result" data-plan="${k}">
-          <h3><span>Option ${k}</span><span class="result-actions"><button type="button" class="small" data-edit="${k}">Adjust in builder</button> <button type="button" class="small icon-btn" data-remove="${k}" aria-label="Delete option ${k}" title="Delete this option"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></span></h3>
+          <h3><span>Option ${k}</span><span class="result-actions"><button type="button" class="small" data-edit="${k}">Adjust in builder</button> <details class="more-menu"><summary class="small">More</summary><div class="more-menu-list"><button type="button" class="small" data-export="${k}">Export plan as HTML</button><p class="small muted sans">One file you can keep and open offline: the foods, results, ${app.s.recipesOnly ? "recipes, " : ""}notes and references.</p></div></details> <button type="button" class="small icon-btn" data-remove="${k}" aria-label="Delete option ${k}" title="Delete this option"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></span></h3>
           <p class="small muted sans earlier" hidden>Found with earlier settings; its values are as worked out then.</p>
           <p class="small muted sans day-note">Amounts are totals for the whole day, to spread across meals and snacks as you like.</p>
           <ul class="ingredients">${items.map((i) => `<li><b>${esc(i.food.name)}</b>${i.food.recipeId ? ' <span class="tag">recipe</span>' : ""} · ${esc(describeAmount(i.food, i.grams))} · <span class="kcal">${int(Math.round(((i.food.per100g.energy ?? 0) * i.grams) / 100))} kcal</span></li>`).join("")}</ul>
@@ -134,7 +135,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     const items = app.items(plan.items);
     const ex = app.expand(items);   // recipes replaced by their ingredients, so values, ranges and notes are worked out food by food
     const rep = app.report(ex);
-    options.set(k, { plan, rep, gen, foods: items.map((i) => ({ id: i.food.id, name: i.food.name, amount: describeAmount(i.food, i.grams) })) });
+    options.set(k, { plan, rep, gen, ctx: exportContext(app, notes), foods: items.map((i) => ({ id: i.food.id, name: i.food.name, amount: describeAmount(i.food, i.grams) })) });
     results.insertAdjacentHTML("beforeend", optionHtml(plan, k, items, ex, rep));
     added++;
     renderCompare(); label();
@@ -254,6 +255,13 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       // A recipe in the option becomes its ingredients in the builder (the builder holds foods, not recipes).
       const items = expandIds(plan.items, (id) => app.usableRecipes.get(id)).map(({ id, grams }) => ({ id, name: app.foodById.get(id)?.name ?? id, grams, amountLabel: "" }));
       onAdjust({ items });
+    }
+    const exp = target.closest("button[data-export]") as HTMLButtonElement | null;
+    if (exp) {
+      const k = Number(exp.dataset.export);
+      const o = options.get(k), article = exp.closest("article.result") as HTMLElement | null;
+      exp.closest("details")?.removeAttribute("open");
+      if (o && article) exportOption(app, charts, k, article, o.ctx);
     }
     const remove = target.closest("button[data-remove]") as HTMLButtonElement | null;
     if (remove) {

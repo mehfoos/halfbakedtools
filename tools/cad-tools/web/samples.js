@@ -7,6 +7,7 @@ export const SAMPLE_FACTS = {
   inch: "The plate, saved in inches; it should read back as 100 × 60 × 10 mm.",
   housing: "A closed 60 mm box, hollow inside (a 40 mm cavity), with a 10 mm cube loose in the cavity. Shrink-wrap should keep only the 6 outside faces (outer skin), or give one solid 60 mm cube of 216,000 mm³ (filled solid).",
   stress500: "100 plates with 4 pins each (500 parts); envelope 1180 × 780 × 20 mm.",
+  bolts2000: "A 1500 × 1500 × 10 mm plate with 2000 copies of one small bolt (2 distinct parts, 2001 placed); envelope 1500 × 1500 × 21 mm.",
 };
 function samplePlate(k) {
   const solid = (s) => k.getSubShapes(s, "solid")[0];
@@ -44,6 +45,19 @@ export function makeSample(k, which) {
     const parts = []; let n = 0;
     for (let i = 0; i < 10; i++) for (let j = 0; j < 10; j++) { n++; parts.push({ name: `Plate ${n}`, color: grey, shape: k.translate(plate, i * 120, j * 80, 0) }, ...samplePins(k, i * 120, j * 80, n)); }
     return sampleStep(k, "Stress test, 500 parts", parts);
+  }
+  if (which === "bolts2000") {
+    // One bolt shape placed 2000 times by reference (as real assemblies place screws), on one plate.
+    const doc = k.createXCAFDocument();
+    try {
+      doc.setLengthUnit("mm");
+      const base = doc.addShape(k.makeBox(1500, 1500, 10), { name: "Base plate", color: grey });
+      const bolt = doc.addShape(k.fuse(k.makeCylinder(2, 10), k.translate(k.makeCylinder(3.5, 3), 0, 0, 8)), { name: "Bolt M4", color: [0.75, 0.72, 0.6] });
+      const asm = doc.addShape(k.makeCompound([]), { assembly: true, name: "2000 bolts" });
+      doc.addReference(asm, base, { matrix: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0] });
+      for (let i = 0; i < 50; i++) for (let j = 0; j < 40; j++) doc.addReference(asm, bolt, { matrix: [1, 0, 0, 30 + i * 29, 0, 1, 0, 30 + j * 36, 0, 0, 1, 10] });
+      return doc.exportSTEP();
+    } finally { doc.close(); }
   }
   throw new Error(`Unknown sample: ${which}`);
 }

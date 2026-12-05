@@ -6,6 +6,8 @@ https://halfbakedtools.com/tools/exercise-planner/.
 
 ## Status and next (5 Dec 2026)
 
+- **Latest (5 Dec 2026, live):** "Export plan as HTML" in a "More" menu on each suggestion: a self-contained offline file with
+  animations, muscle maps, charts and sources (`web/export.ts`; decision in `DECISIONS.md`).
 - **Latest (5 Dec 2026, owner approved the preview):** defaults are up to 7 exercises and 2 suggestions (were 10 and 3);
   later suggestions share as few exercises as possible among equally good lists; front and back muscle maps beside each
   exercise's animation (solid = direct, hatched = indirect, dashed = steadied).
@@ -28,6 +30,7 @@ web/pelland-table-1a.ts  Pelland et al. Table 1A, transcribed exactly: which exe
 web/planner.ts        pure planning code: equipment filter, fractional-set counting, search, varied suggestions
 web/chart.ts          SVG radar and bar charts (pure)
 web/ui.ts             page behaviour; settings live in the page address
+web/export.ts         "Export plan as HTML": wraps one option in a self-contained, script-free file (pure)
 web/planner.test.ts   tests (run with npm test from the repository root)
 references.json       references, in citation order
 DECISIONS.md          intent and design decisions
