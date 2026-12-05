@@ -1,0 +1,107 @@
+{
+  "id": "hc-sweet-potato-curry",
+  "title": "Sweet potato curry",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-sweet-potato-curry",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 28.4,
+      "state": "as sold",
+      "measure": {
+        "text": "30 mL (2 tbsp) vegetable oil, divided",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 30,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 onion, finely diced",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 6,
+      "state": "raw",
+      "measure": {
+        "text": "2 cloves garlic, finely chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 2
+      }
+    },
+    {
+      "food": "cofid:13-463",
+      "alt": [
+        "cnf:2240",
+        "ciqual:4101",
+        "frida:714",
+        "bls:k420100"
+      ],
+      "grams": 390,
+      "state": "raw",
+      "measure": {
+        "text": "3 sweet potatoes, peeled and chopped into a 1-inch dice",
+        "usda": 168482,
+        "portion": "sweetpotato, 5\" long",
+        "portionGrams": 130,
+        "count": 3,
+        "assume": "USDA's 5-inch sweet potato, weighed whole (peel not taken off)"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "5 mL (1 tsp) black mustard seeds",
+      "why": "spice"
+    },
+    {
+      "text": "3 whole dried red chilies",
+      "why": "spice"
+    },
+    {
+      "text": "4 fresh or dried curry (neem) leaves",
+      "why": "herb"
+    },
+    {
+      "text": "1 small handful fresh coriander, finely chopped (about 60 mL/¼ cup)",
+      "why": "herb"
+    },
+    {
+      "text": "Salt to taste",
+      "why": "to taste: no amount given"
+    }
+  ],
+  "steps": [
+    "Heat the oil in a deep pan over a high heat and briefly cook the mustard seeds, chillies and curry leaves.",
+    "Add the onion until lightly golden, then the garlic until the onion is soft.",
+    "Stir in the sweet potatoes to coat them, lower the heat and cook until tender.",
+    "Scatter over the coriander to serve."
+  ]
+}

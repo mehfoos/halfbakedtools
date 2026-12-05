@@ -1,0 +1,138 @@
+{
+  "id": "hc-mushroom-tagine",
+  "title": "Mushroom tagine",
+  "servings": 2,
+  "source": {
+    "kind": "published",
+    "ref": "hc-mushroom-tagine",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 202.9,
+      "state": "raw",
+      "measure": {
+        "text": "500 mL (2 cups) button or cremini mushrooms",
+        "usda": 169251,
+        "portion": "cup, whole",
+        "portionGrams": 96,
+        "ml": 500,
+        "assume": "button mushrooms (the first named), measured whole"
+      }
+    },
+    {
+      "food": "blend:u171028",
+      "alt": [
+        "cofid:17-036"
+      ],
+      "grams": 27.6,
+      "state": "as sold",
+      "measure": {
+        "text": "30 mL (2 tbsp) grapeseed or sunflower oil, divided",
+        "usda": 171028,
+        "portion": "tablespoon",
+        "portionGrams": 13.6,
+        "ml": 30,
+        "assume": "grapeseed oil (the first named)"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 onion, peeled and thinly sliced",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 clove garlic, peeled and crushed",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 380.4,
+      "state": "raw",
+      "measure": {
+        "text": "500 mL (2 cups) fresh or canned crushed tomatoes, chopped",
+        "usda": 170457,
+        "portion": "cup, chopped or sliced",
+        "portionGrams": 180,
+        "ml": 500,
+        "assume": "fresh tomatoes (the first named), chopped"
+      }
+    },
+    {
+      "food": "cofid:14-074",
+      "alt": [
+        "usda:171724"
+      ],
+      "grams": 36.5,
+      "state": "as sold",
+      "measure": {
+        "text": "60 mL (¼ cup) currants or raisins",
+        "usda": 171724,
+        "portion": "cup",
+        "portionGrams": 144,
+        "ml": 60,
+        "assume": "currants (the first named)"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "15 mL (1 tbsp) Ras El Hanout (use a store-bought mix or make your own using the recipe below)",
+      "why": "spice"
+    },
+    {
+      "text": "Pinch of saffron",
+      "why": "spice"
+    },
+    {
+      "text": "500 mL (2 cups) water",
+      "why": "water"
+    },
+    {
+      "text": "5 sprigs of flat leaf parsley, roughly chopped with stems",
+      "why": "herb"
+    },
+    {
+      "text": "Salt to taste",
+      "why": "to taste: no amount given"
+    }
+  ],
+  "steps": [
+    "Rinse, dry and halve the mushrooms, brown them in batches in a little of the oil over a medium-high heat, and set aside.",
+    "In the same pot soften the onion and garlic in the rest of the oil, then stir in the spice mix and saffron briefly.",
+    "Add the tomatoes, currants, mushrooms and water, cover and simmer on a low to medium heat for about 15 minutes until thickened.",
+    "Finish with the parsley."
+  ]
+}
