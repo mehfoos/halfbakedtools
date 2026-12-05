@@ -1,5 +1,5 @@
 // Section 3a, "Suggest foods for me": runs the optimiser in a Web Worker and shows each option as it arrives.
-import { describeAmount, type Plan, type PlanInput } from "../solver.ts";
+import { describeAmount, meetsEveryTarget, type Plan, type PlanInput } from "../solver.ts";
 import { GROUPS, ORDER, type Report, type Row } from "../analysis.ts";
 import { planInput } from "../plan-input.ts";
 import { DEFAULTS } from "../state.ts";
@@ -198,7 +198,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     worker.onmessage = ({ data: d }) => {
       if (d.type === "plan") {
         // "Only combinations that include a recipe": an option that falls short of a target, or that has no recipe, isn't shown.
-        if (app.s.recipesOnly && (d.plan.score > 1e-6 || !d.plan.items.some((i: { id: string }) => app.recipeFoods.has(i.id)))) return;
+        if (app.s.recipesOnly && (!meetsEveryTarget(input.targets, d.plan.totals) || !d.plan.items.some((i: { id: string }) => app.recipeFoods.has(i.id)))) return;
         found = d.plan;
         return;
       }

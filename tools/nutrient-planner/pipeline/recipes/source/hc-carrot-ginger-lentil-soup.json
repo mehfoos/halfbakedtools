@@ -1,0 +1,120 @@
+{
+  "id": "hc-carrot-ginger-lentil-soup",
+  "title": "Carrot ginger lentil soup",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-carrot-ginger-lentil-soup",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 9.1,
+      "state": "as sold",
+      "measure": {
+        "text": "10 mL (2 tsp) vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "ml": 10,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 onion, chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 6,
+      "state": "raw",
+      "measure": {
+        "text": "2 cloves garlic, minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 2
+      }
+    },
+    {
+      "food": "usda:169231",
+      "alt": [
+        "cofid:13-890"
+      ],
+      "grams": 12.2,
+      "state": "raw",
+      "measure": {
+        "text": "30 mL (2 tbsp) fresh ginger, finely grated",
+        "usda": 169231,
+        "portion": "tsp",
+        "portionGrams": 2,
+        "ml": 30
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 305,
+      "state": "raw",
+      "measure": {
+        "text": "5 carrots, peeled and chopped",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 5,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:frida-1799",
+      "grams": 202.9,
+      "state": "dry",
+      "measure": {
+        "text": "250 mL (1 cup) dry red lentils, rinsed",
+        "usda": 174284,
+        "portion": "cup",
+        "portionGrams": 192,
+        "ml": 250
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "5 mL (1 tsp) ground cumin",
+      "why": "spice"
+    },
+    {
+      "text": "1 mL (¼ tsp) black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "1.25 L (5 cups) no salt added vegetable broth",
+      "why": "stock: no table holds made-up vegetable stock",
+      "diet": "vegan"
+    }
+  ],
+  "steps": [
+    "Soften the onion in the oil for about 2 minutes, then add the garlic, ginger, cumin, pepper and carrots for 2 minutes more.",
+    "Stir in the lentils and the broth, bring to the boil, then simmer, covered, for about 25 minutes until the lentils are cooked and the carrots soft.",
+    "Blend until smooth."
+  ]
+}

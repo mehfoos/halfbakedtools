@@ -1,0 +1,56 @@
+name: "3D CAD: archive the engine and its source"
+
+# Keeps our own copy of the CAD engine the 3D CAD tool ships (occt-wasm) and the exact source it was built from,
+# as a GitHub release, so the site can be rebuilt and the source offered (LGPL-2.1) even if upstream disappears.
+# Run by hand (Actions tab) once per engine version; the versions are pinned below and checked against
+# package-lock.json and the engine's own submodule pin. Owner's decision, 5 Dec 2026.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  OCCT_WASM_VERSION: "5.24.1"
+  OCCT_WASM_TAG: "v5.24.1"
+  OCCT_COMMIT: "a9620f61e167ebaef90a15d61d25ebe00a6a8720"
+  RAPIDJSON_TAG: "v1.1.0"
+  RELEASE_TAG: "cad-engine-occt-wasm-5.24.1"
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and check
+        run: |
+          set -euo pipefail
+          mkdir out
+          # The npm package, as the site installs it: its SHA-512 must match package-lock.json.
+          (cd out && npm pack "occt-wasm@${OCCT_WASM_VERSION}")
+          want=$(node -p "require('./package-lock.json').packages['node_modules/occt-wasm'].integrity")
+          got="sha512-$(openssl dgst -sha512 -binary "out/occt-wasm-${OCCT_WASM_VERSION}.tgz" | base64 -w0)"
+          [ "$want" = "$got" ] || { echo "npm package does not match package-lock.json"; exit 1; }
+          # A source tree at a ref, as a gzip of git archive.
+          src() { # repo ref prefix file
+            git init -q "w-$3"; git -C "w-$3" fetch -q --depth 1 "https://github.com/$1" "$2"
+            git -C "w-$3" archive --format=tar --prefix="$3/" FETCH_HEAD | gzip -n -9 > "out/$4"
+            echo "$1 $2 -> $(git -C "w-$3" rev-parse FETCH_HEAD)"
+          }
+          src andymai/occt-wasm "refs/tags/${OCCT_WASM_TAG}" "occt-wasm-${OCCT_WASM_TAG}" "occt-wasm-${OCCT_WASM_TAG}-source.tar.gz"
+          pin=$(git -C "w-occt-wasm-${OCCT_WASM_TAG}" ls-tree FETCH_HEAD occt | awk '{print $3}')
+          [ "$pin" = "$OCCT_COMMIT" ] || { echo "occt-wasm pins OCCT $pin, not $OCCT_COMMIT"; exit 1; }
+          src andymai/OCCT "$OCCT_COMMIT" "OCCT-${OCCT_COMMIT:0:7}" "OCCT-${OCCT_COMMIT}-source.tar.gz"
+          src Tencent/rapidjson "refs/tags/${RAPIDJSON_TAG}" "rapidjson-${RAPIDJSON_TAG#v}" "rapidjson-${RAPIDJSON_TAG}-source.tar.gz"
+          (cd out && sha256sum *.tgz *.tar.gz > SHA256SUMS.txt && cat SHA256SUMS.txt && ls -la)
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tail -n +5 tools/cad-tools/ENGINE-SOURCE.md > notes.md
+          if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
+            gh release upload "$RELEASE_TAG" out/* --clobber
+          else
+            gh release create "$RELEASE_TAG" out/* --target "$GITHUB_SHA" --title "3D CAD engine and source (occt-wasm ${OCCT_WASM_VERSION})" --notes-file notes.md
+          fi

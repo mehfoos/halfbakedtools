@@ -11,10 +11,9 @@ View STEP files in 3D and measure them from the exact CAD geometry, all inside t
   GLB with options: drop small parts, fill small holes, numbered or random names, unit, coarser triangles, zip, and
   a size target. Shrink-wrap: outer skin (hollow) or filled solid. Engine runs in a sandboxed frame; an offline
   single-file copy (`pages/offline.astro`, about 31 MB) can be downloaded and run from disk.
-- **Next:** owner tries it on the MacBook and Android phone with real STEP files. Then, from the plan (https://claude.ai/artifact/BMYra8vj43AtA88BUduojY): keep our own copy
-  of the engine source; several files placed and saved together; saved views and camera animation; faster large
+- **Next:** owner tries it on the MacBook and Android phone with real STEP files. Then, from the plan (https://claude.ai/artifact/BMYra8vj43AtA88BUduojY): several files placed and saved together; saved views and camera animation; faster large
   assemblies; smallest rotated box; Draco/meshopt compression.
-- **Known gaps:** sandboxed frame and offline copy tested in Chrome only (Firefox, Safari not yet); checked only in headless Chrome with built-in test models; shrink-wrap is slow and can fail on
+- **Known gaps:** viewer and offline copy checked in Chrome and (by the owner) Safari on Mac; Firefox not yet; tested only with the built-in test models, not real STEP files; shrink-wrap is slow and can fail on
   complex models (the page says so); IGES skipped.
 
 ## How it works
@@ -42,7 +41,9 @@ View STEP files in 3D and measure them from the exact CAD geometry, all inside t
 - `web/privacy.test.ts`: fails the build if the tool gains a way to send data or loses its policy.
 
 Engine risk mitigations agreed with the owner: exact version pinned, all engine calls in `web/worker.js`, golden
-values in tests, and our own copy of the engine source to be kept (not done yet).
+values in tests, and our own copy of the engine and its source in the `cad-engine-occt-wasm-5.24.1` release
+(https://github.com/mehfoos/halfbakedtools/releases/tag/cad-engine-occt-wasm-5.24.1), made by `.github/workflows/cad-engine-source.yml` (run it again, with new pins, when the engine is
+updated; notes in `ENGINE-SOURCE.md`).
 
 ## Files
 

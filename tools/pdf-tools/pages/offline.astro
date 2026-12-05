@@ -1,0 +1,181 @@
+---
+// The single-file copy of the PDF tools: one HTML file holding every task page, the page code, styles, fonts and the
+// libraries' support files, for visitors who want to run the tool from their own disk. Built when the site is built;
+// the home page links to it as a download. Its policy blocks every connection: it needs nothing outside itself.
+// Left out to keep it small: OCR languages other than English.
+// Every task's page is held in a <template>; the address's #name (e.g. #merge) says which one is shown.
+import { readFileSync, readdirSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { createHash } from "node:crypto";
+import Caveat from "@site/components/Caveat.astro";
+import TaskBody from "../components/TaskBody.astro";
+import TextBody from "../components/TextBody.astro";
+import { TASKS, WORKSPACE, NOT_BUILT, NOT_POSSIBLE_LOCALLY, GROUPS } from "../web/tasks.ts";
+import taskCss from "../web/task.css?raw";
+import textCss from "../web/text-task.css?raw";
+import homeCss from "../web/home.css?raw";
+
+const ROOT = process.cwd(), TOOL = join(ROOT, "tools/pdf-tools"), NM = join(ROOT, "node_modules");
+const SITE = "https://halfbakedtools.com", HOME = `${SITE}/tools/pdf-tools/`;
+const OCR_PACKED = ["eng"];
+const json = (v: unknown) => JSON.stringify(v).replace(/</g, "\\u003c");
+const sha = (s: string) => `'sha256-${createHash("sha256").update(s).digest("base64")}'`;
+const b64 = (f: string) => readFileSync(f).toString("base64");
+
+// The page code (web/ui.ts, web/textui.ts and everything they use, loaded-on-first-use parts included) as one
+// module script (a module, because one library waits at its top level for its WebAssembly to start).
+const { build } = await import("vite");
+// A page opened from disk can't start a module worker from a blob (Chrome refuses: the page has no origin), so the
+// PDF.js worker is rebuilt as a classic script and put in place of the module version render.ts bundles.
+const wk: any = await build({
+  configFile: false, logLevel: "silent", root: TOOL,
+  build: { write: false, minify: true, emptyOutDir: false, assetsInlineLimit: Infinity, rollupOptions: { output: { codeSplitting: false } }, lib: { entry: join(NM, "pdfjs-dist/build/pdf.worker.min.mjs"), formats: ["iife"], name: "pdfjsWorkerClassic", fileName: () => "pdf.worker.js" } },
+});
+const workerChunks = (Array.isArray(wk) ? wk[0] : wk).output.filter((o: any) => o.type === "chunk");
+if (workerChunks.length !== 1) throw new Error("offline copy: the PDF.js worker was split");
+const classicWorker = workerChunks[0].code as string;
+// (Its one import(), of the slower JavaScript decoders used only when WebAssembly can't run, is allowed in a classic
+// script; offline it fails, as there is nothing to fetch.)
+if (/import\.meta|^\s*(import|export)\s/m.test(classicWorker)) throw new Error("offline copy: the PDF.js worker still uses module syntax");
+const RAW_WORKER = "pdfjs-dist/build/pdf.worker.min.mjs?raw";
+const out: any = await build({
+  configFile: false, logLevel: "silent", root: TOOL,
+  plugins: [
+    { name: "classic-pdfjs-worker", enforce: "pre", resolveId: (id: string) => (id === RAW_WORKER ? "\0classic-pdfjs-worker" : null), load: (id: string) => (id === "\0classic-pdfjs-worker" ? `export default ${JSON.stringify(classicWorker)};` : null) },
+  ],
+  define: { "import.meta.env.BASE_URL": JSON.stringify("/"), "import.meta.env.PROD": "true", "import.meta.env.DEV": "false" },
+  build: { write: false, minify: true, emptyOutDir: false, assetsInlineLimit: Infinity, rollupOptions: { output: { codeSplitting: false } }, lib: { entry: join(TOOL, "web/offline-entry.ts"), formats: ["es"], fileName: () => "pdftools.js" } },
+});
+const chunks = (Array.isArray(out) ? out[0] : out).output.filter((o: any) => o.type === "chunk");
+if (chunks.length !== 1) throw new Error(`offline copy: the page code was split into ${chunks.length} files`);
+const chunk = chunks[0];
+const appScript = chunk.code as string;
+if (!/noto-sans-(sc|tc|jp|kr)-\d/.test(Object.keys(chunk.modules).join(" "))) throw new Error("offline copy: the Chinese, Japanese and Korean fonts weren't packed");
+
+// Support files the site serves from vendor/ (tool.json), packed as base64 for offline.ts.
+const files: Record<string, string> = {};
+const packDir = (dir: string, as: string, keep: (f: string) => boolean) => { for (const f of readdirSync(join(NM, dir)).filter(keep)) files[`${as}/${f}`] = b64(join(NM, dir, f)); };
+packDir("pdfjs-dist/cmaps", "pdfjs/cmaps", (f) => f.endsWith(".bcmap"));
+packDir("pdfjs-dist/standard_fonts", "pdfjs/standard_fonts", (f) => /\.(pfb|ttf)$/.test(f));
+packDir("pdfjs-dist/wasm", "pdfjs/wasm", (f) => f.endsWith(".wasm"));
+packDir("pdfjs-dist/iccs", "pdfjs/iccs", (f) => f.endsWith(".icc"));
+for (const l of OCR_PACKED) files[`tesseract/lang/${l}.traineddata.gz`] = b64(join(NM, `@tesseract.js-data/${l}/4.0.0_best_int/${l}.traineddata.gz`));
+const text = (f: string) => readFileSync(join(NM, f), "utf8");
+const tesseract = { worker: text("tesseract.js/dist/worker.min.js"), core: text("tesseract.js-core/tesseract-core-lstm.wasm.js"), coreSimd: text("tesseract.js-core/tesseract-core-simd-lstm.wasm.js") };
+const packedScript = `globalThis.PDFTOOLS_OFFLINE = ${json({ files, tesseract })};`;
+
+// The site's styles, with its fonts packed in.
+const fonts = join(ROOT, "site/src/assets/fonts");
+const globalCss = readFileSync(join(ROOT, "site/src/styles/global.css"), "utf8")
+  .replace(/url\("\.\.\/assets\/fonts\/([\w-]+\.woff2)"\)/g, (_, f) => `url("data:font/woff2;base64,${b64(join(fonts, f))}")`);
+
+// Licences: one for every package whose code is in the page script (read from the bundle), plus the packed support
+// files and fonts. A bundled package without a licence file stops the build, except the two whose package.json is
+// the only statement of their MIT licence (THIRD-PARTY.md).
+const NO_FILE: Record<string, string> = { brotli: "MIT (stated in its package.json; the package has no licence file). Copyright Devon Govett.", dfa: "MIT (stated in its package.json; the package has no licence file). Copyright Devon Govett." };
+const pkgOf = (id: string) => /node_modules\/((?:@[^/]+\/)?[^/]+)\//.exec(id)?.[1];
+const bundled = [...new Set(Object.keys(chunk.modules).map(pkgOf).filter((p): p is string => !!p && !p.startsWith("@fontsource/")))].sort();
+const licenceFile = (pkg: string) => readdirSync(join(NM, pkg)).find((f) => /^(licen[cs]e|copying)/i.test(f));
+const licences: [string, string][] = bundled.map((p) => {
+  const f = licenceFile(p), version = JSON.parse(readFileSync(join(NM, p, "package.json"), "utf8")).version;
+  if (!f && !NO_FILE[p]) throw new Error(`offline copy: no licence file for bundled package ${p}`);
+  return [`${p} ${version}`, f ? readFileSync(join(NM, p, f), "utf8") : NO_FILE[p]];
+});
+licences.push(["HarfBuzz (in harfbuzzjs)", readFileSync(join(TOOL, "LICENSES/harfbuzz-COPYING.txt"), "utf8")]);
+licences.push(["tesseract.js worker script: notices", text("tesseract.js/dist/worker.min.js.LICENSE.txt")], ["tesseract.js-core (the engine)", text("tesseract.js-core/LICENSE")]);
+for (const d of ["pdfjs-dist/standard_fonts", "pdfjs-dist/wasm", "pdfjs-dist/iccs"]) for (const f of readdirSync(join(NM, d)).filter((f) => f.startsWith("LICENSE"))) licences.push([`PDF.js support files: ${d.split("/")[1]}/${f}`, text(`${d}/${f}`)]);
+const fontFamilies = new Set(Object.keys(chunk.modules).map((id) => /@fontsource\/([^/]+)\//.exec(id)?.[1]).filter((x): x is string => !!x));
+for (const fam of [...fontFamilies].sort()) licences.push([`Font: ${fam} (SIL Open Font License 1.1)`, text(`@fontsource/${fam}/LICENSE`)]);
+licences.push(["Site fonts: Alegreya (SIL Open Font License 1.1)", readFileSync(join(fonts, "OFL-Alegreya.txt"), "utf8")], ["Site fonts: Alegreya Sans (SIL Open Font License 1.1)", readFileSync(join(fonts, "OFL-AlegreyaSans.txt"), "utf8")]);
+licences.push(["English OCR language data (@tesseract.js-data/eng)", existsSync(join(NM, "@tesseract.js-data/eng/LICENSE")) ? text("@tesseract.js-data/eng/LICENSE") : "Apache-2.0 (tessdata_best, Google; stated in the package's package.json)."]);
+
+// Shows the task named after # in the address, or the list of tasks. A new # reloads the page so each task starts clean.
+// A module too, so it runs after the page code.
+const bootScript = `(() => {
+  addEventListener("hashchange", () => location.reload());
+  if (location.protocol === "file:") document.getElementById("saveCopy").remove();   // already on this device
+  const slug = decodeURIComponent(location.hash.slice(1)), tpl = slug && document.getElementById("t-" + slug);
+  if (!tpl) return;
+  document.getElementById("pdfhome").hidden = true;
+  document.getElementById("taskhost").append(tpl.content.cloneNode(true));
+  document.title = tpl.dataset.title + " · PDF tools (offline copy)";
+  if (slug === "text-to-pdf") PDFTOOLS.startText();
+  else { const root = document.getElementById("pdftools"); PDFTOOLS.start(root, root.dataset.vendor, root.dataset.task); }
+})();`;
+
+const OFFLINE_CSP = [
+  "default-src 'none'",
+  `script-src ${sha(packedScript)} ${sha(appScript)} ${sha(bootScript)} 'wasm-unsafe-eval' blob:`,
+  "style-src 'unsafe-inline'",
+  "img-src blob: data:",
+  "font-src data:",
+  "worker-src blob:",
+  "connect-src blob: data:",
+  "form-action 'none'",
+  "object-src 'none'",
+  "frame-src 'none'",
+  "base-uri 'none'",
+].join("; ");
+const built = new Date().toISOString().slice(0, 10);
+const id = (g: string) => g.replace(/\s+/g, "-");
+const taskHref = (s: string) => `#${s}`;
+const pageTasks = [...TASKS, WORKSPACE];
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={OFFLINE_CSP} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>PDF tools (offline copy) · Half-Baked Tools</title>
+    <style is:inline set:html={[globalCss, taskCss, textCss, homeCss, "#pdfhome[hidden]{display:none}.offline-note{max-width:44em;margin:0.6rem auto;text-align:center}"].join("\n")}></style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="offline-note small sans">Offline copy of the <a href={HOME}>Half-Baked Tools PDF tools</a>, built {built}. It runs from your disk, and its security policy blocks every connection, so nothing can be sent anywhere. Not included, to keep the file small: text recognition (OCR) in languages other than English; use the website for those.<span id="saveCopy"> <a href="" download="pdf-tools-offline.html">Save this file to your device</a>, then open it from there.</span></p>
+      <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
+      <div id="pdfhome">
+        <div class="top">
+          <h1>PDF tools that keep your files on your device</h1>
+          <p class="lede">Merge, split, rotate and convert PDFs. Everything is done by your own browser. <a href={`${HOME}methods/`}>Methods and limits</a> (on the website).</p>
+        </div>
+        {GROUPS.map((g) => (
+          <section aria-labelledby={`g-${id(g)}`}>
+            <h2 id={`g-${id(g)}`}>{g}</h2>
+            <ul class="tasks">
+              {TASKS.filter((t) => t.group === g).map((t) => (
+                <li><a class="task" href={taskHref(t.slug)}><span class="ico" aria-hidden="true">{t.tag}</span><span class="name">{t.name}</span><span class="blurb">{t.blurb}</span></a></li>
+              ))}
+              {NOT_BUILT.filter((t) => t.group === g).map((t) => (
+                <li><span class="task off"><span class="ico" aria-hidden="true">{t.tag}</span><span class="name">{t.name}</span><span class="blurb">Not built yet</span></span></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <section aria-labelledby="g-all">
+          <h2 id="g-all">Several steps at once</h2>
+          <ul class="tasks"><li class="wide"><a class="task" href={taskHref(WORKSPACE.slug)}><span class="ico" aria-hidden="true">{WORKSPACE.tag}</span><span class="name">{WORKSPACE.name}</span><span class="blurb">{WORKSPACE.blurb}</span></a></li></ul>
+        </section>
+        <section aria-labelledby="g-never">
+          <h2 id="g-never">Not offered, because it would mean uploading your files</h2>
+          <ul class="prose small sans">{NOT_POSSIBLE_LOCALLY.map((x) => <li><strong>{x.name}:</strong> {x.why}.</li>)}</ul>
+        </section>
+        <Caveat kind="alpha">Keep your original files, and check each result before relying on it.</Caveat>
+        <details class="small"><summary>Licences of the software and fonts packed in this file</summary>
+          {licences.map(([t, body]) => <><h3>{t}</h3><pre style="white-space:pre-wrap;font-size:12px">{body}</pre></>)}
+        </details>
+      </div>
+      <div id="taskhost"></div>
+      {pageTasks.map((t) => (
+        <template id={`t-${t.slug}`} data-title={t.name}>
+          {t.slug === "text-to-pdf" ? <TextBody /> : <TaskBody task={t.slug} vendor="packed/" homeHref="#" methodsHref={`${HOME}methods/`} taskHref={taskHref} offline ocrLangs={OCR_PACKED} />}
+        </template>
+      ))}
+    </main>
+    <script is:inline set:html={packedScript}></script>
+    <script is:inline type="module" set:html={appScript}></script>
+    <script is:inline type="module" set:html={bootScript}></script>
+  </body>
+</html>

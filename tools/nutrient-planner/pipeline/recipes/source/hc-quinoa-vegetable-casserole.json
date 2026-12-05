@@ -1,0 +1,140 @@
+{
+  "id": "hc-quinoa-vegetable-casserole",
+  "title": "Quinoa and vegetable casserole",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-quinoa-vegetable-casserole",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:olive-oil",
+      "grams": 9.1,
+      "state": "as sold",
+      "measure": {
+        "text": "10 mL (2 tsp) extra virgin olive oil",
+        "usda": 171413,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "ml": 10
+      }
+    },
+    {
+      "food": "usda:169246",
+      "alt": [
+        "cofid:13-624"
+      ],
+      "grams": 89,
+      "state": "raw",
+      "measure": {
+        "text": "1 leek, white and light green part only, thinly sliced",
+        "usda": 169246,
+        "portion": "leek",
+        "portionGrams": 89,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 9,
+      "state": "raw",
+      "measure": {
+        "text": "3 cloves garlic, minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 3
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 red, orange or yellow bell pepper, diced",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "red pepper (the first named); size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:14-843",
+      "alt": [
+        "usda:168874"
+      ],
+      "grams": 179.6,
+      "state": "dry",
+      "measure": {
+        "text": "250 mL (1 cup) quinoa, rinsed",
+        "usda": 168874,
+        "portion": "cup",
+        "portionGrams": 170,
+        "ml": 250
+      }
+    },
+    {
+      "food": "cofid:13-502",
+      "grams": 150.0,
+      "state": "raw",
+      "measure": {
+        "text": "500 mL (2 cups) broccoli florets",
+        "usda": 169330,
+        "portion": "cup flowerets",
+        "portionGrams": 71,
+        "ml": 500
+      }
+    },
+    {
+      "food": "cofid:13-622",
+      "grams": 143.7,
+      "state": "as sold",
+      "measure": {
+        "text": "250 mL (1 cup) frozen corn kernels",
+        "usda": 168398,
+        "portion": "cup",
+        "portionGrams": 136,
+        "ml": 250,
+        "assume": "the tables' raw sweetcorn kernels used for frozen ones"
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 90.7,
+      "state": "as sold",
+      "measure": {
+        "text": "190 mL (¾ cup) shredded lower fat old Cheddar cheese",
+        "usda": 173439,
+        "portion": "cup, shredded",
+        "portionGrams": 113,
+        "ml": 190,
+        "assume": "lower fat Cheddar taken as half-fat Cheddar"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "10 mL (2 tsp) Italian herb seasoning",
+      "why": "herb"
+    },
+    {
+      "text": "440 mL (1 ¾ cups) sodium-reduced vegetable broth",
+      "why": "stock: no table holds made-up vegetable stock",
+      "diet": "vegan"
+    },
+    {
+      "text": "15 mL (1 tbsp) chopped fresh parsley",
+      "why": "herb"
+    }
+  ],
+  "steps": [
+    "Soften the leek, garlic, pepper and herb seasoning in the oil for 5 minutes.",
+    "Stir in the quinoa, broccoli and broth, bring to the boil, then cover and cook on a low heat for about 15 minutes until the quinoa is tender; stir in the corn and parsley for 5 minutes.",
+    "Spoon into a small oven dish, top with the cheese and bake at 200C for about 10 minutes until the cheese has melted."
+  ]
+}

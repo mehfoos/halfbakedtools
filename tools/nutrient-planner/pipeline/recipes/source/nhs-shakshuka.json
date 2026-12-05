@@ -1,0 +1,198 @@
+{
+  "id": "nhs-shakshuka",
+  "title": "Egg shakshuka",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-shakshuka",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 14,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 yellow onion, finely chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 59.5,
+      "state": "raw",
+      "measure": {
+        "text": "half a red bell pepper, deseeded and finely chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 0.5,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u169383",
+      "alt": [
+        "cofid:13-526"
+      ],
+      "grams": 93.0,
+      "state": "raw",
+      "measure": {
+        "text": "half a yellow bell pepper, deseeded and finely chopped",
+        "usda": 169383,
+        "portion": "pepper, large (3-3/4\" long, 3\" dia)",
+        "portionGrams": 186,
+        "count": 0.5,
+        "assume": "size not given: USDA's only whole yellow pepper weight (large)"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 18,
+      "state": "raw",
+      "measure": {
+        "text": "6 garlic cloves, chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 6
+      }
+    },
+    {
+      "food": "cofid:13-161",
+      "alt": [
+        "usda:169228"
+      ],
+      "grams": 548,
+      "state": "raw",
+      "measure": {
+        "text": "1 aubergine, chopped",
+        "usda": 169228,
+        "portion": "eggplant, unpeeled (approx 1-1/4 lb)",
+        "portionGrams": 548,
+        "count": 1,
+        "assume": "size not given: USDA's only whole-aubergine weight"
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 800,
+      "state": "as sold",
+      "measure": {
+        "text": "800g tinned chopped tomatoes"
+      }
+    },
+    {
+      "food": "cofid:13-531",
+      "grams": 32,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tablespoons tomato purée",
+        "usda": 170459,
+        "portion": "tbsp",
+        "portionGrams": 16,
+        "count": 2,
+        "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+      }
+    },
+    {
+      "food": "usda:173800",
+      "grams": 225.9,
+      "state": "as sold",
+      "measure": {
+        "text": "400g tinned chickpeas, drained",
+        "tin": {
+          "grams": 400,
+          "drained": {
+            "usda": 173800,
+            "portion": "can drained",
+            "grams": 253
+          },
+          "total": {
+            "usda": 175206,
+            "portion": "can (total can contents)",
+            "grams": 448
+          }
+        },
+        "assume": "400g taken as the tin's contents before draining; drained weight from the share USDA found for tinned chickpeas (253 g of 448 g)"
+      }
+    },
+    {
+      "food": "blend:u168462",
+      "alt": [
+        "cofid:13-572"
+      ],
+      "grams": 200,
+      "state": "raw",
+      "measure": {
+        "text": "200g spinach, washed and chopped"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 264,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "6 medium-sized eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 6
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "2 teaspoons ground cumin",
+      "why": "spice"
+    },
+    {
+      "text": "0.5 teaspoon salt (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "0.5 teaspoon cayenne pepper",
+      "why": "spice"
+    },
+    {
+      "text": "15g fresh coriander to serve, chopped (optional)",
+      "why": "herb, optional"
+    }
+  ],
+  "steps": [
+    "Soften the onion, peppers and garlic in the oil for about 5 minutes, then cook the aubergine for about 5 minutes until golden-brown.",
+    "Add the tomatoes, purée, cumin, cayenne and salt if used; boil, then simmer for about 10 minutes until thick. Stir in the chickpeas, cover for 5 to 8 minutes, then stir in the spinach.",
+    "Make 6 wells, crack an egg into each, cover and cook on a low heat for 6 to 8 minutes until the whites are set (8 to 12 minutes for firmer yolks)."
+  ]
+}

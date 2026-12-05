@@ -1380,6 +1380,216 @@
       ]
     },
     {
+      "id": "nhs-hf-ewa-oloyin-plantain",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Ewa oloyin with plantain",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/ewa-oloyin-with-plantain/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_ewa-oloyin-with-plantain.html",
+          "sha256": "17051f79fdb426a89ede4e768d0509fde37c2ea3bac7e73b2c197f5692ef6764"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-super-veggie-soup",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Super veggie soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/super-veggie-soup/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_super-veggie-soup.html",
+          "sha256": "f9297379734e854e3c2b4ee43b2d16a7377056fc3509a6748f48c23464d1579e"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-easy-carrot-soup",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Easy carrot soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/easy-carrot-soup/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_easy-carrot-soup.html",
+          "sha256": "36a0de8b9c7a35e2395da54bfc79865e65f50bab02de4ac3297f98b1ca1b200e"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-harvest-vegetable-soup",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Harvest vegetable soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/harvest-vegetable-soup/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_harvest-vegetable-soup.html",
+          "sha256": "054f8e9c0834f99f1458f4862be8ccfb44182039dc3a995bfc38423e5a965778"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-shakshuka",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Egg shakshuka",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/shakshuka/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_shakshuka.html",
+          "sha256": "4943b4fdfba5f49874ec7d1cadd3dfa50a5111232115d27b40aedd38c1345865"
+        }
+      ]
+    },
+    {
+      "id": "hc-carrot-ginger-lentil-soup",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Carrot ginger lentil soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/carrot-ginger-lentil-soup.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_carrot-ginger-lentil-soup.html",
+          "sha256": "e6cda8386d66dd09dfe86bd56808f70645d3a7aa0ee7a0832b47334193d76be7"
+        }
+      ]
+    },
+    {
+      "id": "hc-red-lentil-mushroom-soup",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Red lentil and mushroom soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/red-lentil-mushroom-soup.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_red-lentil-mushroom-soup.html",
+          "sha256": "55429a073d916dfb8b73029c945ed24073fc05bcd7da44e36a47418cc3250ca2"
+        }
+      ]
+    },
+    {
+      "id": "hc-quinoa-salad",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Quinoa salad",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/colourful-quinoa-salad.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_colourful-quinoa-salad.html",
+          "sha256": "8bfe419937b8f1a03f437caa19691e21f05a6c3ca8f352387bb58c97ff4ec6e8"
+        }
+      ]
+    },
+    {
+      "id": "hc-quinoa-vegetable-casserole",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Quinoa and vegetable casserole",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/quinoa-vegetable-casserole.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_quinoa-vegetable-casserole.html",
+          "sha256": "2a3319cc10e013fd84f0d992fb627aa8431654f0c7c3850cff69f7024b9bf7c9"
+        }
+      ]
+    },
+    {
+      "id": "hc-corn-lentil-soup",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Corn and lentil soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/corn-lentil-soup.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-05",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_corn-lentil-soup.html",
+          "sha256": "dfc6f5bd0db108ba6773c4fd857a6749ea789bb608a498f96189c177be085a2b"
+        }
+      ]
+    },
+    {
       "id": "nist-hb44-c",
       "pre": "National Institute of Standards and Technology,",
       "title": "Appendix C. General Tables of Units of Measurement",

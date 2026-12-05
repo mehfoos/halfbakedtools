@@ -8,8 +8,13 @@ promise, and it is enforced (see "The no-upload guarantee" below).
 site's theme. Compression, in-page editing and PDF to Word/PowerPoint/Excel/HTML are built; Word, PowerPoint, Excel and HTML files to PDF are not.
 **If you are continuing this work, start with [`ROADMAP.md`](ROADMAP.md).**
 
-## Status and next (4 Dec 2026)
+## Status and next (5 Dec 2026)
 
+- **Offline copy, waiting for the owner's review (5 Dec 2026):** `/tools/pdf-tools/offline/` is one HTML file (about
+  59 MB) holding every task, to save and run from disk; its policy blocks every connection. It is built and deployed
+  but **not linked from any page yet**: once the owner approves, link it from the home and methods pages (and update
+  the methods page's paragraph on working offline). Left out to keep it small: OCR languages other than English
+  (Chinese, Japanese and Korean fonts added at the owner's request). Tested from disk in headless Chrome only (see VERIFICATION.md).
 - Last change 5 Dec 2026: on a phone, tapping a field on the form drawing opens it in a sheet at the bottom of the
   screen instead of scrolling down to the list. Centre/right text alignment was already done (25 Nov). Plan: `ROADMAP.md`.
 - **Next:** Office files to PDF (waiting, owner's call).
@@ -57,6 +62,11 @@ Never add: a server-side step, a third-party script or font, telemetry, or "reme
 - `web/bmp.ts`, `web/text.ts`, `web/exif.ts`: small pure helpers
 - `web/csp.ts`: the security policy
 - `web/ui.ts`: wires everything to the page
+- `components/TaskBody.astro`, `components/TextBody.astro`: the task pages without the site layout (shared by the
+  site's pages and the offline copy); their styles in `web/task.css`, `web/text-task.css`, `web/home.css`
+- `pages/offline.astro`: the single-file offline copy, built with the site: bundles `web/offline-entry.ts` into one
+  module script, rebuilds the PDF.js worker as a classic script, and packs PDF.js's support files, Tesseract and the
+  English language data as base64; `web/offline.ts` hands those to PDF.js and Tesseract from memory
 - `web/core.test.ts`, `web/privacy.test.ts`: tests
 - `DECISIONS.md`, `VERIFICATION.md`, `ROADMAP.md`
 

@@ -42,6 +42,11 @@ First topic: crying, 0 to 3 months.
   flagged points, and no play copy). Working rule for later first passes (from this review, not yet an owner
   decision): for each "do this rather than that" or reassuring claim, record the limits the same bodies attach, and
   don't leave a limit to the bodies' own pages if leaving it out changes what a parent would do.
+- **Live: in-place reference pop-up**, since 5 Dec 2026 (owner approved the preview): a tap on a citation shows that
+  reference beside it (body, title, dates, link; links open in a new tab), with a link to the full entry in the
+  reference list, which stays as it is. Both pages. Tested in Chromium at desktop and phone sizes (all 78 references
+  open, text matches the list); not tested in Safari, Firefox or with a screen reader. Only this tool for now;
+  site-wide would be a site change for the owner to decide.
 - **After that:** an age chooser on the tool page, each age page with its own themes, and an age range on each
   point so points that hold at several ages (such as safe sleep) are reused after a check for each age. Next band
   per the scope doc: 3–6 months, once the bodies' own age splits are checked.
@@ -59,6 +64,8 @@ First topic: crying, 0 to 3 months.
 - `web/play-0-3m.ts`: play, bonding and development's points, bodies, signposts and flags
 - `web/crying-0-3m.ts`: the crying topic's points, which bodies say each, notes and per-body figures; labels are worked out
   from the bodies by `labelFor()`
+- `components/RefPopup.astro`: the in-place reference pop-up (script and styles), used by both pages
+- `web/ref-popup.ts`: where the pop-up is placed (under or above the citation, inside the window), with tests
 - `web/themes.ts`: the themes of the age page and how topics' sections and points are filed under them (many-to-many)
 - `references.json`: references in order of first citation on the topic page (a test checks this)
 - `DECISIONS.md`, `VERIFICATION.md`

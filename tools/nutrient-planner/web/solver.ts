@@ -262,6 +262,17 @@ export function totalsFor(items: { food: Food; grams: number }[], keys: string[]
   return totals;
 }
 
+/** A minimum counts as met from this share of it, everywhere on the site (amounts are rounded, so never exactly 1). */
+export const MET_SHARE = 0.995;
+
+/** Whether every minimum is met, by the same rule the report uses to call a target met. */
+export function meetsEveryTarget(targets: ResolvedTarget[], totals: Record<string, number>) {
+  return targets.every((t) => {
+    const min = boundsAt(t, totals.energy ?? 0).min;
+    return !(min && min > 0) || (totals[t.key] ?? 0) / min >= MET_SHARE;
+  });
+}
+
 export function shortfallScore(targets: ResolvedTarget[], totals: Record<string, number>) {
   return targets.reduce((s, t) => {
     const min = boundsAt(t, totals.energy ?? 0).min;

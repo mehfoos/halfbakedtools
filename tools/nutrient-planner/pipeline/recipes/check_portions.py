@@ -31,6 +31,13 @@ def main():
     for p in sorted((HERE / "source").glob("*.json")):
         for ing in json.loads(p.read_text(encoding="utf-8"))["ingredients"]:
             m = ing.get("measure") or {}
+            for part in ("drained", "total") if "tin" in m else ():
+                w = m["tin"][part]
+                checked += 1
+                got = portions.get((str(w["usda"]), w["portion"]))
+                if got != w["grams"]:
+                    bad += 1
+                    print(f"{p.stem}: {m['text']!r}: USDA {w['usda']} '{w['portion']}' is {got}, file says {w['grams']}")
             if "portionGrams" not in m:
                 continue
             checked += 1

@@ -1,0 +1,5 @@
+/* Styles of the Text to PDF page (components/TextBody.astro), on the site and in the offline copy. */
+#pdftext textarea { width: 100%; box-sizing: border-box; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; }
+#pdftext .field { margin-right: 12px; display: inline-block; }
+#pdftext .field input[type="number"] { width: 6em; }
+#pdftext .go { margin: 14px 0; position: sticky; bottom: 8px; }

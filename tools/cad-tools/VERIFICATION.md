@@ -12,4 +12,7 @@ The tool takes no values from sources; its numbers come from the visitor's file.
 | Mass from volume and density | Checked | Plate volume 57,617.7 mm³ × 7850 kg/m³ ÷ 10⁹ = 0.452 kg, by hand and on the page (Chrome headless) | 2026-12-05 |
 | Engine in sandboxed frame: frame can't read the page or fetch anything; viewer page refuses run-time code; all features work | Checked | Chrome headless (frame `parent.document` throws, `fetch` blocked by policy; inline eval test on the viewer blocked; full feature run) | 2026-12-05 |
 | Offline copy opened from disk: engine starts, opens, saves; no requests other than the file itself | Checked | Chrome headless, `file://` | 2026-12-05 |
+| Engine copy and source match what we ship | Checked | npm package SHA-512 = package-lock.json; occt-wasm tag pins OCCT a9620f6 (as its SOURCE.txt says); the workflow's archives have the same SHA-256 as archives made independently in a separate session | 2026-12-05 |
+| Viewer in Safari (Mac) | Checked | Owner tried it, 5 Dec 2026: "seems okay" | 2026-12-05 |
+| Offline copy in Safari (Mac), opened from disk | Checked | Owner tried it, 5 Dec 2026: works as expected | 2026-12-05 |
 | Real-world STEP files, other browsers, phones | Not yet checked | – | – |

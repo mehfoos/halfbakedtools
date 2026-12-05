@@ -321,3 +321,15 @@ test("a version with its own how-to page links to it; other versions use the exe
   assert.equal(howToFor(ex, new Set(["barbell"]))?.title, "Bar");
   assert.equal(howToFor(ex, new Set(["dumbbells"])), ex.howTo);
 });
+
+test("defaults: two suggestions of up to seven exercises, sharing no more than they have to", () => {
+  const all = MUSCLES.map((m) => m.id);
+  const d = suggest({ targets: all, equipment: preset("gym"), maxExercises: NaN, count: NaN, depth: 1, overlap: 0.5 });
+  assert.equal(d.suggestions.length, 2);
+  for (const s of d.suggestions) assert.ok(s.exercises.length <= 7);
+  // A whole-body list for a full gym: "Some shared" allows 3 of 7 in common, but an equally good list sharing
+  // at most 1 exists, so that one is taken.
+  const [a, b] = d.suggestions;
+  assert.ok(b.score >= a.score - 1e-9);
+  assert.ok(b.exercises.filter((e) => a.exercises.includes(e)).length <= 1);
+});

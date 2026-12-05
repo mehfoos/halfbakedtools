@@ -2,15 +2,19 @@
 // (its background worker, the engine and the language data for each language offered) is served by this site from vendor/tesseract/;
 // the library's own defaults point at another site, so each one is set here. The worker is started from code held
 // inside the page, so the page's security policy applies to it too. Nothing is stored in the browser (cacheMethod "none").
+// In the single-file offline copy, everything comes from the copy itself instead (offline.ts).
 import type { OcrWord } from "./ocr.ts";
+import { offlinePack, tesseractOfflinePaths } from "./offline.ts";
 
 export type Recogniser = { read: (image: HTMLCanvasElement) => Promise<OcrWord[][]>; stop: () => Promise<void> };
 
 export async function startRecogniser(base: string, langs: string[], progress: (share: number) => void): Promise<Recogniser> {
   const { createWorker, OEM } = await import("tesseract.js");
-  const worker = await createWorker(langs, OEM.LSTM_ONLY, {
-    workerPath: `${base}worker.min.js`, corePath: `${base}core/`, langPath: `${base}lang/`,
-    cacheMethod: "none", gzip: true, workerBlobURL: true,
+  const pack = offlinePack();
+  if (pack && new Set(langs).size > 1) throw new Error("The offline copy reads one language at a time.");
+  const paths = pack ? tesseractOfflinePaths(pack, langs[0]) : { workerPath: `${base}worker.min.js`, corePath: `${base}core/`, langPath: `${base}lang/`, workerBlobURL: true };
+  const worker = await createWorker(pack ? [langs[0]] : langs, OEM.LSTM_ONLY, {
+    ...paths, cacheMethod: "none", gzip: true,
     logger: (m: { status: string; progress: number }) => { if (m.status === "recognizing text") progress(m.progress); },
   });
   return {

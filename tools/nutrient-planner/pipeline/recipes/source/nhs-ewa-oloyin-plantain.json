@@ -1,0 +1,89 @@
+{
+  "id": "nhs-ewa-oloyin-plantain",
+  "title": "Ewa oloyin with plantain",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-ewa-oloyin-plantain",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:13-062",
+      "grams": 300,
+      "state": "dry",
+      "measure": {
+        "text": "300g honey beans or black-eyed beans (washed, soaked overnight and drained)",
+        "assume": "black-eyed beans; 300g taken as the dried weight before soaking"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "150g onion, chopped"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "150g red bell pepper, chopped"
+      }
+    },
+    {
+      "food": "usda:169130",
+      "grams": 540,
+      "state": "raw",
+      "measure": {
+        "text": "2 medium-sized ripe plantains, peeled and cut into 4 or 5 pieces each",
+        "usda": 169130,
+        "portion": "plantain",
+        "portionGrams": 270,
+        "count": 2,
+        "assume": "USDA's only whole-plantain weight"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon ground chilli pepper",
+      "why": "spice"
+    },
+    {
+      "text": "1 teaspoon salt (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "1 litre of water",
+      "why": "water"
+    }
+  ],
+  "steps": [
+    "Boil the soaked beans with half the onion in about 700ml of the water, covered, for about 40 minutes until they mash easily, adding more water and time if needed.",
+    "Stir in the rest of the onion, the oil, chilli and salt if used for 5 minutes, then the pepper for a few minutes more.",
+    "Steam the plantain for 12 to 15 minutes until soft and serve with the beans."
+  ]
+}

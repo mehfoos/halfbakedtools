@@ -4,12 +4,16 @@ Suggests a few short lists of exercises that cover the muscle groups (and heart 
 using only the equipment they have, with charts of what each list works. Live at
 https://halfbakedtools.com/tools/exercise-planner/.
 
-## Status and next (4 Dec 2026)
+## Status and next (5 Dec 2026)
 
+- **Latest (5 Dec 2026, owner approved the preview):** defaults are up to 7 exercises and 2 suggestions (were 10 and 3);
+  later suggestions share as few exercises as possible among equally good lists; front and back muscle maps beside each
+  exercise's animation (solid = direct, hatched = indirect, dashed = steadied).
 - **Status:** alpha. "Show how" animations finished 23 Nov 2026: every exercise version has a how-to link and a
   drawing, all "Partly checked: text only" in `VERIFICATION.md`. Source order for how-to links: `DECISIONS.md`.
 - **Open:** Crawford et al. 2025 unread (paywalled); Kikuchi 2017 is CC BY-NC-ND (revisit if the site goes
-  commercial); not yet tried in the real Safari and Firefox apps or on real phones (engine checks passed 23 Nov).
+  commercial); not yet tried in the real Safari and Firefox apps or on real phones (engine checks passed 23 Nov);
+  muscle-map shapes not yet checked against an anatomy figure. Possible next: a combined muscle map per option.
 
 ## Files
 

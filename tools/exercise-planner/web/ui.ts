@@ -7,6 +7,7 @@ import { chartSvg, fmt, type Axis } from "./chart.ts";
 import { ANIMATIONS, animationFor } from "./animations.ts";
 import { mountAnimations } from "./player.ts";
 import { BOX } from "./figure.ts";
+import { DRAWN, levelsFor, muscleMapSvg, swatch, type View } from "./musclemap.ts";
 
 type State = { targets: Target[]; equipment: Equipment[]; bodyweight: boolean; max: number; count: number; overlap: number; depth: number; excluded: string[] };
 
@@ -24,7 +25,7 @@ const GROUPS: { id: string; label: string; targets: Target[] }[] = [
 // option that is on by default, because the equipment presets (full gym, machines only...) are about what to add to
 // them, not whether bodyweight exercises are allowed (owner approved, 19 Nov 2026).
 const DEFAULTS: State = {
-  targets: [], equipment: [], bodyweight: true, max: 10, count: 3, overlap: 0.5, depth: 1, excluded: [],
+  targets: [], equipment: [], bodyweight: true, max: 7, count: 2, overlap: 0.5, depth: 1, excluded: [],
 };
 const DEPTHS = [0.5, 1, 2, 3];
 const OVERLAPS = [{ v: 0, label: "All different" }, { v: 0.5, label: "Some shared" }, { v: 1, label: "Any" }];
@@ -271,17 +272,36 @@ export function start(root: HTMLElement) {
       <div class="small sans">${parts.join(" · ")}</div><div class="small muted sans">Movement: ${esc(e.moves)}${how ? ` · <a href="${esc(how.url)}" rel="noopener" target="_blank">How to do it<span class="sr-only"> (opens in a new tab)</span></a> <span class="muted">(${how.source}: ${esc(how.title)})</span>${how.weak ? " " + caveat("weakSource", `${how.source} is a fitness app or magazine site, not a professional body; no page from one was found for this version. Check its instructions with a qualified trainer.`) : ""}` : ""}</div>${aero}${showHow(e, have)}</li>`;
   }
 
-  // A "Show how" animation, open by default (owner's decision, 23 Nov 2026), for exercise versions that have one.
+  // Front and back body maps of the muscle groups this exercise works, shaded by how they are counted.
+  function muscleFigures(e: Exercise) {
+    const lv = levelsFor(e);
+    if (!Object.keys(lv).length) return "";
+    const named = (v: View, l: string) => DRAWN[v].filter((m) => lv[m] === l).map((m) => MUSCLE_LABEL[m]);
+    const fig = (v: View, label: string) => {
+      const parts = [["direct", "worked directly"], ["indirect", "worked indirectly"], ["steadied", "steadied"]]
+        .map(([l, t]) => named(v, l).length ? `${t}: ${list(named(v, l))}` : "").filter(Boolean);
+      return `<figure class="mm">${muscleMapSvg(lv, v, `Muscles, ${label.toLowerCase()} view: ${parts.length ? parts.join("; ") : "none of the muscle groups shown in this view"}`)}<figcaption>Muscles, ${label.toLowerCase()}</figcaption></figure>`;
+    };
+    return fig("front", "Front") + fig("back", "Back");
+  }
+  const MM_LEGEND = `<p class="small sans mm-legend"><span>Muscle maps:</span> <span>${swatch("direct")} direct (1 set)</span> <span>${swatch("indirect")} indirect (½ set)</span> <span>${swatch("steadied")} steadied, not counted</span> <span>${swatch("none")} not worked</span></p>`;
+  const MM_NOTE = `The muscle maps are a simplified outline with approximate shapes; the shading shows how the planner counts each muscle group, not measured muscle activity (<a href="${METHODS}#muscle-maps">about the maps</a>).`;
+
+  // A "Show how" animation, open by default (owner's decision, 23 Nov 2026), for exercise versions that have one,
+  // shown with the front and back muscle maps.
   function showHow(e: Exercise, have: ReadonlySet<Equipment>) {
     const a = animationFor(e, have), how = howToFor(e, have);
-    if (!a || !how) return "";
+    const maps = muscleFigures(e);
+    if (!a || !how) return maps ? `<details class="show-how" open><summary>Muscles worked</summary><div class="details-body show-how-body">`
+      + `<div class="anim"><div class="mmap">${maps}</div></div>${MM_LEGEND}${caveat("illustration", MM_NOTE)}</div></details>` : "";
     const n = esc(nameFor(e, have).toLowerCase());
     const view = (v: "side" | "front", label: string) =>
       `<figure><svg viewBox="0 0 ${a.box ?? BOX} ${a.box ?? BOX}" data-view="${v}" role="img" aria-label="${label} view of a figure doing a ${n}"></svg><figcaption>${label}</figcaption></figure>`;
-    return `<details class="show-how" open><summary>Show how</summary><div class="details-body show-how-body">`
-      + caveat("illustration", `Not reviewed by a fitness professional. It shows the general movement only and may be wrong in detail. Before trying the exercise, follow the instructions on the linked ${how.source} page. <a href="${METHODS}#animations">About these drawings</a>.`)
+    return `<details class="show-how" open><summary>Show how and muscles worked</summary><div class="details-body show-how-body">`
+      + caveat("illustration", `Not reviewed by a fitness professional. The animation shows the general movement only and may be wrong in detail: before trying the exercise, follow the instructions on the linked ${how.source} page (<a href="${METHODS}#animations">about the animations</a>). ${maps ? MM_NOTE : ""}`)
       + (how.weak ? caveat("weakSource", `Drawn from a ${how.source} page, a weaker source than the others used here (a fitness app or magazine site, not a professional body).`) : "")
-      + `<div class="anim" data-anim="${ANIMATIONS.indexOf(a)}">${view("side", "Side")}${view("front", "Front")}</div>`
+      + `<div class="anim" data-anim="${ANIMATIONS.indexOf(a)}"><div class="anim-pair">${view("side", "Side")}${view("front", "Front")}</div>${maps ? `<div class="mmap">${maps}</div>` : ""}</div>`
+      + (maps ? MM_LEGEND : "")
       + `<p class="anim-controls"><button type="button" class="small" data-anim-toggle aria-pressed="false">Play</button></p>`
       + `<ul class="small sans cues">${a.cues.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>`
       + `<p class="small muted sans">Cues summarised from the linked ${how.source} page.</p></div></details>`;

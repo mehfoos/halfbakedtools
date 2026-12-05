@@ -102,6 +102,8 @@ export type Result = {
 const MAX_CANDIDATES = 30;
 const PER_TARGET = 3;
 const HARD_MAX_EXERCISES = 10;
+const DEFAULT_MAX_EXERCISES = 7;
+const DEFAULT_COUNT = 2;
 
 const MAX_SUGGESTIONS = 6;
 const MAX_NODES = 400_000; // safety limit on the search; reaching it is reported as `truncated`
@@ -116,8 +118,8 @@ export function suggest(o: Options): Result {
   const nT = muscleTargets.length + (wantAerobic ? 1 : 0);
   // Out-of-range or non-numeric settings are brought back into range rather than trusted.
   const depth = clamp(finite(o.depth, 1), 0.5, 3);
-  const K = clamp(Math.round(finite(o.maxExercises, HARD_MAX_EXERCISES)), 1, HARD_MAX_EXERCISES);
-  const count = clamp(Math.round(finite(o.count, 3)), 1, MAX_SUGGESTIONS);
+  const K = clamp(Math.round(finite(o.maxExercises, DEFAULT_MAX_EXERCISES)), 1, HARD_MAX_EXERCISES);
+  const count = clamp(Math.round(finite(o.count, DEFAULT_COUNT)), 1, MAX_SUGGESTIONS);
   const overlap = clamp(finite(o.overlap, 0.5), 0, 1);
   const available = EXERCISES.filter((e) => canDo(e, have) && !excluded.has(e.id));
   const unreachable: Target[] = [
@@ -210,15 +212,27 @@ export function suggest(o: Options): Result {
   // aren't enough lists, the limit is loosened a little at a time (never straight to "any"), and only lists as
   // good as the best one are used, so later suggestions are as different as the exercises allow.
   const sharedShare = (a: Concrete, b: Concrete) => a.ex.filter((e) => b.ex.includes(e)).length / Math.min(a.ex.length, b.ex.length);
+  // Among the lists that are allowed and as good as the next one in line (same share of targets covered, no more
+  // exercises), the one sharing the fewest exercises with the earlier suggestions is taken, so "Some shared" doesn't
+  // share more than it has to.
+  const sharedWith = (f: Concrete, chosen: Concrete[]) => Math.max(0, ...chosen.map((c) => f.ex.filter((e) => c.ex.includes(e)).length));
   const choose = (limit: number, from: Concrete[], chosen: Concrete[]) => {
-    for (const f of from) {
-      if (chosen.length >= count) break;
-      if (chosen.includes(f)) continue;
-      const ok = chosen.every((c) => {
-        const shared = f.ex.filter((e) => c.ex.includes(e)).length;
-        return shared <= Math.floor(limit * Math.min(f.ex.length, c.ex.length) + 1e-9);
-      });
-      if (ok) chosen.push(f);
+    const ok = (f: Concrete) => !chosen.includes(f) && chosen.every((c) => {
+      const shared = f.ex.filter((e) => c.ex.includes(e)).length;
+      return shared <= Math.floor(limit * Math.min(f.ex.length, c.ex.length) + 1e-9);
+    });
+    for (let i = 0; i < from.length && chosen.length < count; i++) {
+      if (!ok(from[i])) continue;
+      let pick = from[i], least = sharedWith(pick, chosen);
+      for (let j = i + 1; j < from.length && least > 0; j++) {
+        const f = from[j];
+        if (f.capped < pick.capped - 1e-9) break; // sorted best first, so nothing later is as good
+        if (f.ex.length > pick.ex.length || !ok(f)) continue;
+        const s = sharedWith(f, chosen);
+        if (s < least) { pick = f; least = s; }
+      }
+      chosen.push(pick);
+      if (pick !== from[i]) i--; // from[i] may still suit a later suggestion
     }
     return chosen;
   };

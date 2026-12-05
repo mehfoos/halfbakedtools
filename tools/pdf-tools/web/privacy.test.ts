@@ -12,9 +12,14 @@ const read = (sub: string) => readdirSync(join(DIR, sub)).filter((f) => !f.endsW
 
 const SENDERS = /\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|RTCPeerConnection|RTCDataChannel|WebTransport|\.submit\s*\(|\bimportScripts\b|serviceWorker/;
 
+// offline.ts defines (does not call) a method named fetch: PDF.js asks the offline copy's packed-file reader for its
+// support files through `factory.fetch({ kind, filename })`. That one definition is allowed; the test below checks
+// that it only reads the pack.
+const OFFLINE_READER = "async fetch({ kind, filename }: { kind: string; filename: string }): Promise<Uint8Array> {";
+
 test("pdf-tools: its code has no way of sending data over the network", () => {
   for (const f of [...read("web"), ...read("pages"), ...read("components")]) {
-    const hit = SENDERS.exec(f.text);
+    const hit = SENDERS.exec(f.name === "web/offline.ts" ? f.text.replace(OFFLINE_READER, "") : f.text);
     assert.equal(hit, null, `${f.name} contains "${hit?.[0]}"`);
   }
 });
@@ -51,4 +56,20 @@ test("pdf-tools: background workers are started from memory, so the security pol
     assert.doesNotMatch(f.text, /workerSrc|\?worker\b|\?url["']/, `${f.name} must not start a worker from a web address`);
     for (const m of f.text.matchAll(/new\s+(?:Shared)?Worker\s*\(([^)]*)/g)) assert.match(m[1], /createObjectURL/, `${f.name}: start workers from a blob`);
   }
+});
+
+test("pdf-tools: the offline copy's packed-file reader only reads the pack", () => {
+  const src = readFileSync(join(DIR, "web", "offline.ts"), "utf8"), at = src.indexOf(OFFLINE_READER);
+  assert.ok(at > 0, "offline.ts: packed-file reader not found");
+  const body = src.slice(at + OFFLINE_READER.length, src.indexOf("\n    }\n", at));
+  assert.match(body, /pack\.files\[/);
+  assert.doesNotMatch(body, /fetch|http|import|new\s+(?!Error)/, "the reader must not load anything");
+});
+
+test("pdf-tools: the single-file copy blocks every connection", () => {
+  const page = readFileSync(join(DIR, "pages", "offline.astro"), "utf8");
+  assert.match(page, /<meta http-equiv="Content-Security-Policy" content=\{OFFLINE_CSP\} \/>/);
+  const csp = /const OFFLINE_CSP\s*=\s*\[([\s\S]*?)\]\.join/.exec(page)?.[1] ?? "";
+  for (const rule of ["default-src 'none'", "connect-src blob: data:\"", "worker-src blob:", "form-action 'none'", "frame-src 'none'", "base-uri 'none'", "object-src 'none'"]) assert.ok(csp.includes(rule), `offline policy is missing: ${rule}`);
+  assert.doesNotMatch(csp, /'self'|https?:|\*|unsafe-inline'[^;]*script|script-src[^"]*unsafe-inline|'unsafe-eval'/, "the offline copy must reach no address and allow only its own scripts");
 });

@@ -37,6 +37,8 @@ UNIT_ML = {"fl oz": FL_OZ_ML, "cup": 8 * FL_OZ_ML, "cup (8 fl oz)": 8 * FL_OZ_ML
 STATES = ("raw", "dry", "cooked", "as sold")
 DIET_RANK = {"meat": 0, "vegetarian": 1, "vegan": 2}   # the most restrictive ingredient decides the recipe's diet
 COOKED_WORDS = re.compile(r"\b(cooked|boiled|roasted|steamed|baked|grilled|fried|stewed|toasted)\b", re.I)
+ANIMAL_WORDS = re.compile(r"\b(chicken|turkey|beef|lamb|pork|ham|bacon|sausages?|meat|mince|fish|anchov\w*|prawns?|crayfish|tuna|salmon|"
+                          r"eggs?|milk|cheese|feta|parmesan|yog\w*|butter|cream|honey|gelatine?|worcestershire|stock|broth)\b", re.I)
 RAW_WORDS = re.compile(r"\b(raw|uncooked|dry|dried|unprepared)\b", re.I)
 
 
@@ -122,8 +124,28 @@ def load_foods(folder: Path = FOODS) -> dict:
     return out
 
 
+def portion_ml(portion: str) -> float | None:
+    """Millilitres of a USDA portion: a plain unit, or a cup of the food in a named form ("cup, chopped", "cup flowerets")."""
+    if portion in UNIT_ML:
+        return UNIT_ML[portion]
+    return UNIT_ML["cup"] if re.match(r"cup\b", portion) else None
+
+
 def measure_grams(meas: dict, where: str) -> float | None:
-    """Grams from a published household measure and its USDA portion weight, or None if given in grams."""
+    """Grams from a published household measure and its USDA portion weight, or None if given in grams.
+
+    A drained tin given by its weight ("400g tinned chickpeas, drained") is that weight times the share of a tin's
+    contents that USDA found left after draining the same food ("tin": its grams, and USDA's drained and total can
+    weights with their FDC ids and portion names)."""
+    if "tin" in meas:   # a tin of a stated weight, drained: that weight times USDA's drained share for the food
+        tin = meas["tin"]
+        try:
+            net, drained, total = tin["grams"], tin["drained"]["grams"], tin["total"]["grams"]
+        except (KeyError, TypeError):
+            raise RecipeError(f"{where}: 'tin' needs grams, drained.grams and total.grams") from None
+        if not (net > 0 and 0 < drained < total):
+            raise RecipeError(f"{where}: a tin's drained weight must be positive and below its total")
+        return net * drained / total
     if "portionGrams" not in meas:
         return None
     ml = meas.get("ml")
@@ -132,9 +154,10 @@ def measure_grams(meas: dict, where: str) -> float | None:
             raise RecipeError(f"{where}: 'unit' must be one of {sorted(UNIT_ML)}, without 'ml'")
         ml = meas["count"] * UNIT_ML[meas["unit"]]
     if ml is not None:
-        if meas["portion"] not in UNIT_ML:
+        per = portion_ml(meas["portion"])
+        if per is None:
             raise RecipeError(f"{where}: no millilitres known for the portion '{meas['portion']}'")
-        return ml / UNIT_ML[meas["portion"]] * meas["portionGrams"]
+        return ml / per * meas["portionGrams"]
     if not isinstance(meas.get("count"), (int, float)) or meas["count"] <= 0:
         raise RecipeError(f"{where}: a portion needs a positive count")
     return meas["count"] * meas["portionGrams"]
@@ -197,13 +220,25 @@ def build_one(src: dict, foods: dict, rules: dict | None = None, refs: dict | No
         if "measure" in ing:
             out["measure"] = ing["measure"]
         ingredients.append(out)
+    # An ingredient that isn't counted still decides who can eat the dish. One that names an animal food must say its
+    # diet ("diet": the least restrictive diet that can eat it, so "vegan" for "vegetable or chicken stock"), unless
+    # the recipe makes it optional.
+    for n in src.get("notCounted") or []:
+        if n.get("why", "").startswith(("optional", "herb, optional", "seasoning, optional", "spice, optional")):
+            continue
+        if "diet" in n:
+            if n["diet"] not in DIET_RANK:
+                raise RecipeError(f"{rid}: not-counted '{n['text']}': diet must be one of {sorted(DIET_RANK)}")
+            diet = min(diet, DIET_RANK[n["diet"]])
+        elif ANIMAL_WORDS.search(n["text"]):
+            raise RecipeError(f"{rid}: not-counted '{n['text']}' names an animal food, so it needs a 'diet'")
     return {
         "id": rid, "title": src["title"], "servings": src["servings"],
         "diet": {v: k for k, v in DIET_RANK.items()}[diet],
         "source": ({**src["source"], "url": refs[src["source"]["ref"]]["url"]} if published else src["source"]),
         "ingredients": ingredients, "steps": src["steps"],
         "safety": safety_steps(kinds, rules, rid, published),
-        **({"notCounted": src["notCounted"]} if src.get("notCounted") else {}),
+        **({"notCounted": [{k: v for k, v in n.items() if k != "diet"} for n in src["notCounted"]]} if src.get("notCounted") else {}),
     }
 
 

@@ -625,3 +625,30 @@ pdftoppm) showed each as set, the wrapped second lines centred and right-aligned
 line positions for each setting with a box, without one, and turned 90°; saved settings keep centre and right and
 refuse anything else (275 pass).
 
+
+### Offline copy (2026-12-05)
+
+`/tools/pdf-tools/offline/` (one HTML file, 26.5 MB) opened from disk (`file://`) in headless Chrome (Playwright,
+Chrome's own build), desktop size. Each of the 31 file tasks was given a three-page text PDF (two images for Images
+to PDF; two PDFs for Compare) and its main button pressed; the same script was run against the production build of
+the site served locally. The outcome matched on all 31 (25 gave a download; Crop, Redact, Fill in forms and Extract
+pictures gave the same "nothing to do" message on both, as the test file has no margins set, marks, fields or
+pictures; Compress and Compare show their result on the page on both). Extra checks offline: OCR of a scanned page
+(English) gave the text "The quick brown fox jumps / over the lazy dog 2026" (pdftotext); Compress found a size
+under its limit; Text to PDF with Noto Sans (Latin, Cyrillic, Arabic, Devanagari) and with a font file of the
+visitor's own (HarfBuzz) both saved; Chinese text says the font isn't packed in the offline copy; the OCR language
+lists offer English only; links between tasks (#redact) and back to the list work. A `fetch` to another site from
+the page was refused by its policy. Desktop and phone (390 px) screenshots looked like the site's pages.
+Refactor check: the site's Merge, home and Text to PDF pages built before and after the task pages were split into
+`TaskBody`/`TextBody` have the same markup (styles and scripts aside). `npm test`: 347 pass.
+
+Found while testing: Chrome refuses module workers started from a blob in a page opened from disk, and a worker
+there can't load a blob its page made (`importScripts` fails), hence the classic PDF.js worker and the engine
+packed into Tesseract's worker blob.
+
+Not checked: Firefox, Safari, real phones; opening the file on Windows or macOS; very large PDFs offline.
+
+Later the same day the Chinese, Japanese and Korean fonts were added (owner's choice; file 58.7 MB). From disk in
+headless Chrome: the page was usable about 1 second after opening; Text to PDF with Noto Sans saved
+"简体中文 繁體中文 日本語のテキスト 한국어 텍스트" and pdftotext read it back the same, with Noto Sans SC and JP
+files embedded; the 31-task run gave the same outcomes as before.

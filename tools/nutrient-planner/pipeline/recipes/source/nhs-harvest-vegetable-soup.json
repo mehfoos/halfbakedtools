@@ -1,0 +1,137 @@
+{
+  "id": "nhs-harvest-vegetable-soup",
+  "title": "Harvest vegetable soup",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-harvest-vegetable-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium-sized onion, finely chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169246",
+      "alt": [
+        "cofid:13-624"
+      ],
+      "grams": 89,
+      "state": "raw",
+      "measure": {
+        "text": "1 leek, trimmed and sliced",
+        "usda": 169246,
+        "portion": "leek",
+        "portionGrams": 89,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, diced",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-359",
+      "grams": 200,
+      "state": "raw",
+      "measure": {
+        "text": "200g swede or turnip, diced",
+        "assume": "swede (the first named)"
+      }
+    },
+    {
+      "food": "usda:170026",
+      "alt": [
+        "cofid:13-489"
+      ],
+      "grams": 213,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium-sized potato, diced",
+        "usda": 170026,
+        "portion": "Potato medium (2-1/4\" to 3-1/4\" dia)",
+        "portionGrams": 213,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:ciqual-9510",
+      "grams": 8.0,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tbsp cornflour",
+        "usda": 169698,
+        "portion": "cup",
+        "portionGrams": 128,
+        "count": 1,
+        "unit": "tbsp"
+      }
+    },
+    {
+      "food": "blend:u173441",
+      "grams": 618.8,
+      "state": "as sold",
+      "measure": {
+        "text": "600ml 1%-fat milk",
+        "usda": 173441,
+        "portion": "cup",
+        "portionGrams": 244,
+        "ml": 600
+      }
+    },
+    {
+      "food": "cofid:13-529",
+      "grams": 75,
+      "state": "as sold",
+      "measure": {
+        "text": "75g sweetcorn",
+        "assume": "kind not given: tinned, drained"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "400ml reduced-salt vegetable or chicken stock",
+      "why": "stock: no table holds made-up vegetable stock",
+      "diet": "vegan"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "4 wholemeal rolls (optional)",
+      "why": "optional, served alongside"
+    }
+  ],
+  "steps": [
+    "Simmer the onion, leek, carrot, swede and potato in the stock, partly covered, for 25 minutes until tender.",
+    "Mix the cornflour to a paste with a little of the milk; add the rest of the milk and the sweetcorn to the pan, then stir in the paste.",
+    "Heat gently, stirring, until the soup thickens and just begins to boil; season with pepper."
+  ]
+}
