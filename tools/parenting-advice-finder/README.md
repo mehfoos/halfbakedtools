@@ -7,8 +7,14 @@ thresholds, medicines, remedies) is never restated, only linked to the bodies' o
 
 First topic: crying, 0 to 3 months.
 
-## Status and next (5 Dec 2026)
+## Status and next (6 Dec 2026)
 
+- **In progress, not on the site: babies, 6 to 12 months** (branch `parenting-6-12m`; the owner said to start on
+  5 Dec 2026). Recorded in `DECISIONS.md`: the owner's five age bands after 6 months, the age rule for this band and
+  the feeding scope (behaviour and mealtimes only). 35 owner's copies of pages for this age are saved; their entries
+  in `references.json` come with the topics that cite them. Next: first passes for sleep, crying and comforting, play
+  and development, and feeding behaviour, one at a time, each followed by an independent check by a separate
+  session; then the band page, one preview for the owner, and the PR.
 - **Live: babies, 3 to 6 months**, since 5 Dec 2026 (the owner approved the preview and the merge of PR 10). Re-check
   against the sources by 5 Dec 2027, or sooner if an error is reported. `pages/3-6-months.astro` with `web/age-3-6m.ts` (crying 50 points, sleep 68, play and development 49),
   `live: true` in `web/bands.ts`, 29 more references (137 in all), and a 3 to 6 months section on the methods page.
