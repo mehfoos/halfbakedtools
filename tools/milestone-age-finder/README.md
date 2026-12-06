@@ -11,8 +11,8 @@ averaged or merged, and the tool asks nothing about a child.
   from birth to 2 years. 42 rows from 14 bodies, 26 references.
 - **By age page live since PR 19 merged on 6 Dec 2026** (owner's request and merge): the same rows in six age bands.
   Rows render through `components/MRow.astro` on both pages.
-- **On the branch `milestones-speech`, first pass done, waiting for an independent check, then the owner's preview and
-  merge:** six speech and language milestones, birth to 2 years (owner's go-ahead 6 Dec 2026). Working table:
+- **On the branch `milestones-speech`, first pass and independent check done (findings applied), waiting for the owner's
+  preview and merge:** six speech and language milestones, birth to 2 years (owner's go-ahead 6 Dec 2026). Working table:
   `milestones/speech-first-pass-working-table.md` in the owner's project files.
 - **Checked:** a first pass and one independent check by a separate session (no wrong age; 25 findings applied). The
   changes made after that check, and the rows' short descriptions, have not been read against the copies a second

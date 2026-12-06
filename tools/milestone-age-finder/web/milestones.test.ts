@@ -48,7 +48,7 @@ test("every age drawn on the scale lies between birth and the end of the scale",
 test("every number drawn on the scale is in the row's own text, so the drawing adds nothing", () => {
   const said = (text: string, m: number) => new RegExp(`(^|[^0-9.])${String(m).replace(".", "\\.")}(\\.0)?([^0-9.]|\\.?$|\\. )`).test(text);
   // Ages the text gives in words.
-  const WORDS: Record<string, number[]> = { "Around the first birthday": [12], "1 year; 18 months": [12], "1 year": [12], "2 years": [24], "Around 2 years": [24] };
+  const WORDS: Record<string, number[]> = { "Around the first birthday": [12], "1 year; 18 months": [12], "1 year": [12], "2 years": [24], "Around 2 years": [24], "Around 1 year; about 15 months": [12] };
   for (const { s, r } of rows) {
     const where = `${s}: ${r.body}`;
     const text = `${r.age} ${r.what}`;
