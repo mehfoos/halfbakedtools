@@ -10,11 +10,15 @@ First topic: crying, 0 to 3 months.
 ## Status and next (6 Dec 2026)
 
 - **In progress, not on the site: babies, 6 to 12 months** (branch `parenting-6-12m`; the owner said to start on
-  5 Dec 2026). Recorded in `DECISIONS.md`: the owner's five age bands after 6 months, the age rule for this band and
-  the feeding scope (behaviour and mealtimes only). 35 owner's copies of pages for this age are saved; their entries
-  in `references.json` come with the topics that cite them. Next: first passes for sleep, crying and comforting, play
-  and development, and feeding behaviour, one at a time, each followed by an independent check by a separate
-  session; then the band page, one preview for the owner, and the PR.
+  5 Dec 2026). Recorded in `DECISIONS.md`: the owner's five age bands after 6 months, the age rule for this band, the
+  feeding scope (behaviour and mealtimes only) and the calls on sleep. 35 owner's copies of pages for this age are
+  saved; their entries in `references.json` come with the band page. Done: sleep (`web/sleep-6-12m.ts`, 67 points,
+  18 bodies; first pass, independent check, fixes applied on 6 Dec 2026) and the crying and comforting first pass
+  (`web/crying-6-12m.ts`, 56 points; its independent check is running). Neither is on a page. Open on sleep: two
+  HSE pages for 6 months and older are still to be saved through the owner's Chrome and read (they bear on crying at
+  night, drowsy but awake and night feeds); Singapore's quotes were read on screen by the checking session only;
+  Brazil's handbook was not read for this band. Next: play and development and feeding behaviour first passes, each
+  followed by an independent check by a separate session; then the band page, one preview for the owner, and the PR.
 - **Safe-sleep entries carried to 3 to 6 months: re-read one by one (6 Dec 2026)** by a session that wrote none of
   the pages: 38 points, 233 ticks, 20 of 22 copies downloaded and checksummed (Singapore's page not read: too large).
   230 of the 232 ticks checked hold. Six fixes, approved by the owner on 6 Dec 2026 ("Merge PR 13 into main", on a card posted with the
