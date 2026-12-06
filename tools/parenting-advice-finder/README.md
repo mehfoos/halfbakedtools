@@ -14,8 +14,9 @@ First topic: crying, 0 to 3 months.
   feeding scope (behaviour and mealtimes only) and the calls on sleep and crying. 35 owner's copies of pages for this age are
   saved; their entries in `references.json` come with the band page. Done, each with a first pass, an independent check by a separate
   session and the fixes applied on 6 Dec 2026: sleep (`web/sleep-6-12m.ts`, 67 points, 18 bodies) and crying and
-  comforting (`web/crying-6-12m.ts`, 64 points, 13 bodies). Neither is on a page. Open on crying: UNICEF's page on
-  separation anxiety and two Spanish Paediatric Association pages are saved (6 Dec 2026) and still to be read. Open on sleep: Singapore's quotes were read on screen by the checking session only;
+  comforting (`web/crying-6-12m.ts`, 64 points, 13 bodies). Neither is on a page. The pages the crying and sleep checks
+  pointed to (UNICEF and two Spanish Paediatric Association pages on separation, two HSE sleep pages) were saved and
+  read on 6 Dec 2026. Open on sleep: Singapore's quotes were read on screen by the checking session only;
   Brazil's handbook was not read for this band. Also done, with its check applied: play, bonding and
   development (`web/play-6-12m.ts`, 66 points, 17 bodies; Singapore's two ticks rest on the line read for 3 to 6
   months). Open on play: Brazil's handbook and the 6 months to 1 year page of Taiwan's full handbook have lines on
