@@ -1,6 +1,7 @@
 // Feeding behaviour, 3–6 months: what public health and professional bodies advise parents about when and how to feed,
 // for breast and bottle. First pass 6 Dec 2026 by Claude (Fable 5.2, high effort) from the full text of the owner's
-// copies; not yet checked by a second session and not yet on the 3 to 6 months page (age-3-6m.ts doesn't import it).
+// copies. Imported by age-3-6m.ts on the branch; it goes live only after an independent check and the owner's approval
+// of a preview.
 // Every tick was read in the owner's copy, and the exact words behind it were matched to the copy by program: they
 // are in the project file parenting/feeding-3-6m/feeding-3-6m-first-pass-quotes.md.
 // Scope (owner, 5 Dec 2026): feeding behaviour only. Latch, milk supply, amounts, formula, weight, reflux and
@@ -121,14 +122,6 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "ucc-hola-bebe", body: "UY", flag: "no date shown; the PDF was made in October 2019" },
 ];
 
-// References this module cites that references.json doesn't hold yet (owner's copies saved and checksummed 5 Dec 2026
-// by the 6 to 12 months work; ledger: project file parenting/6-12m/owner-copies-6-12m.tsv). They move into
-// references.json when the topic goes onto the page.
-export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "nhs-first-solid-foods", file: "nhs_babys-first-solid-foods.html" },
-  { id: "hse-weaning-start", file: "hse_weaning-how-to-start.html" },
-  { id: "aap-starting-solids", file: "aap_starting-solid-foods.html" },
-  { id: "cps-feeding-first-year", file: "cps_feeding-your-baby-first-year.html" },
-  { id: "rcn-introducing-solids", file: "rcn_introducing-solids.html" },
-  { id: "se-1177-barnets-mat", file: "1177_barnets-mat-upp-till-ett-ar.html" },
-];
+// The six references added for this topic (each body's page on starting solid foods) went into references.json when
+// the topic was wired into the page; nothing is waiting.
+export const NEW_REFERENCES: { id: string; file: string }[] = [];
