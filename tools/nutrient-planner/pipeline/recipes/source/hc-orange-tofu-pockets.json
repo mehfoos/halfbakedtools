@@ -1,0 +1,148 @@
+{
+  "id": "hc-orange-tofu-pockets",
+  "title": "Orange tofu pockets",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-orange-tofu-pockets",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:174290",
+      "grams": 350,
+      "state": "as sold",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "1 pkg (350 g) extra firm tofu"
+      }
+    },
+    {
+      "food": "usda:169100",
+      "grams": 47.4,
+      "state": "as sold",
+      "measure": {
+        "text": "45 mL (3 tbsp) orange juice",
+        "usda": 169100,
+        "portion": "cup",
+        "portionGrams": 249,
+        "ml": 45,
+        "assume": "taken as chilled orange juice"
+      }
+    },
+    {
+      "food": "usda:172473",
+      "grams": 28.8,
+      "state": "as sold",
+      "measure": {
+        "text": "30 mL (2 tbsp) sodium-reduced soy sauce",
+        "usda": 172473,
+        "portion": "tbsp",
+        "portionGrams": 14.2,
+        "ml": 30,
+        "assume": "taken as USDA's low-sodium soy sauce"
+      }
+    },
+    {
+      "food": "blend:cofid-17-043",
+      "alt": [
+        "cofid:17-043"
+      ],
+      "grams": 9.1,
+      "state": "as sold",
+      "measure": {
+        "text": "10 mL (2 tsp) sesame oil",
+        "usda": 171016,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "ml": 10
+      }
+    },
+    {
+      "food": "usda:169231",
+      "alt": [
+        "cofid:13-890"
+      ],
+      "grams": 4.1,
+      "state": "raw",
+      "measure": {
+        "text": "10 mL (2 tsp) grated fresh ginger",
+        "usda": 169231,
+        "portion": "tsp",
+        "portionGrams": 2,
+        "ml": 10
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 clove garlic, grated",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:174916",
+      "grams": 192,
+      "state": "as sold",
+      "measure": {
+        "text": "3 whole grain pitas, cut in half",
+        "usda": 174916,
+        "portion": "pita, large (6-1/2\" dia)",
+        "portionGrams": 64,
+        "count": 3,
+        "assume": "size not given: large; taken as whole-wheat pita"
+      }
+    },
+    {
+      "food": "blend:u168462",
+      "grams": 63.4,
+      "state": "raw",
+      "measure": {
+        "text": "500 mL (2 cups) baby spinach",
+        "usda": 168462,
+        "portion": "cup",
+        "portionGrams": 30,
+        "ml": 500
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 69.7,
+      "state": "raw",
+      "measure": {
+        "text": "150 mL (⅔ cup) shredded carrot",
+        "usda": 170393,
+        "portion": "cup grated",
+        "portionGrams": 110,
+        "ml": 150
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "2 mL (½ tsp) grated orange zest",
+      "why": "zest"
+    },
+    {
+      "text": "1 mL (¼ tsp) Sriracha chili sauce (hot sauce)",
+      "why": "sauce, a small amount"
+    },
+    {
+      "text": "6 small lime wedges",
+      "why": "garnish, squeezed over"
+    }
+  ],
+  "steps": [
+    "Cut the tofu into 12 slices. Mix the orange zest and juice, soy sauce, oil, ginger, garlic and chilli sauce, coat the tofu and leave for at least 15 minutes (or up to a day in the fridge); keep some of the marinade.",
+    "Grill the tofu over a medium-high heat until golden and crisp, turning once, then toss it in the kept marinade.",
+    "Fill each pitta half with spinach, carrot and 2 slices of tofu, and squeeze over a lime wedge."
+  ]
+}

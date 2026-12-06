@@ -308,6 +308,191 @@
    ]
   },
   {
+   "id": "hc-multigrain-congee",
+   "title": "Multigrain congee with shiitake, ginger and scallion",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "hc-multigrain-congee",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/multigrain-congee-shiitake-ginger-scallion.html"
+   },
+   "ingredients": [
+    {
+     "food": "usda:168436",
+     "alt": [
+      "cofid:13-294"
+     ],
+     "name": "Mushrooms, shiitake, dried",
+     "grams": 21.6,
+     "state": "dry",
+     "measure": {
+      "text": "6 dried shiitake mushrooms",
+      "usda": 168436,
+      "portion": "mushroom",
+      "portionGrams": 3.6,
+      "count": 6
+     }
+    },
+    {
+     "food": "usda:168890",
+     "alt": [],
+     "name": "Wheat, hard red winter, dry (uncooked weight)",
+     "grams": 48.7,
+     "state": "dry",
+     "measure": {
+      "text": "60 mL (¼ cup) uncooked wheat berries, rinsed in cold water",
+      "usda": 168890,
+      "portion": "cup",
+      "portionGrams": 192,
+      "ml": 60,
+      "assume": "wheat berries taken as hard red winter wheat"
+     }
+    },
+    {
+     "food": "usda:169760",
+     "alt": [],
+     "name": "Rice, white, medium-grain, dry (uncooked weight), unenriched",
+     "grams": 70.1,
+     "state": "dry",
+     "measure": {
+      "text": "85 mL (⅓ cup) uncooked Calrose, jasmine or other medium grain white rice, rinsed in cold water",
+      "usda": 169760,
+      "portion": "cup",
+      "portionGrams": 195,
+      "ml": 85,
+      "assume": "medium-grain white rice, unenriched"
+     }
+    },
+    {
+     "food": "cofid:11-868",
+     "alt": [
+      "blend:afcd-f007648",
+      "afcd:f007648",
+      "frida:156",
+      "bls:c351000"
+     ],
+     "name": "Rice, brown, wholegrain, raw",
+     "grams": 23.5,
+     "state": "dry",
+     "measure": {
+      "text": "30 mL (2 tbsp) uncooked black rice or other whole grain rice, rinsed in cold water",
+      "usda": 169703,
+      "portion": "cup",
+      "portionGrams": 185,
+      "ml": 30,
+      "assume": "no table holds black rice: taken as brown rice (the recipe's other whole grain rice)"
+     }
+    },
+    {
+     "food": "usda:169702",
+     "alt": [
+      "blend:afcd-f005692",
+      "afcd:f005692",
+      "bls:c332000"
+     ],
+     "name": "Millet, dry (uncooked weight)",
+     "grams": 50.7,
+     "state": "dry",
+     "measure": {
+      "text": "60 mL (¼ cup) uncooked millet or sorghum",
+      "usda": 169702,
+      "portion": "cup",
+      "portionGrams": 200,
+      "ml": 60,
+      "assume": "millet (the first named)"
+     }
+    },
+    {
+     "food": "usda:170005",
+     "alt": [
+      "cofid:13-352"
+     ],
+     "name": "Spring onions, raw",
+     "grams": 90,
+     "state": "raw",
+     "measure": {
+      "text": "6 pieces scallion, roots removed and thinly sliced",
+      "usda": 170005,
+      "portion": "medium (4-1/8\" long)",
+      "portionGrams": 15,
+      "count": 6,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169231",
+     "alt": [
+      "cofid:13-890"
+     ],
+     "name": "Ginger root, raw",
+     "grams": 12.2,
+     "state": "raw",
+     "measure": {
+      "text": "30 mL (2 tbsp) fresh ginger, peeled and thinly sliced",
+      "usda": 169231,
+      "portion": "tsp",
+      "portionGrams": 2,
+      "ml": 30,
+      "assume": "sliced ginger weighed with USDA's teaspoon weight"
+     }
+    },
+    {
+     "food": "blend:cofid-17-043",
+     "alt": [
+      "cofid:17-043",
+      "afcd:f006187",
+      "ciqual:17400",
+      "frida:1412",
+      "bls:q230000"
+     ],
+     "name": "Oil, sesame",
+     "grams": 4.6,
+     "state": "as sold",
+     "measure": {
+      "text": "5 mL (1 tsp) sesame oil, toasted",
+      "usda": 171016,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "ml": 5
+     }
+    },
+    {
+     "food": "usda:172473",
+     "alt": [],
+     "name": "Soy sauce made from soy and wheat (shoyu), low sodium",
+     "grams": 14.4,
+     "state": "as sold",
+     "measure": {
+      "text": "15 mL (1 tbsp) lower sodium soy sauce",
+      "usda": 172473,
+      "portion": "tbsp",
+      "portionGrams": 14.2,
+      "ml": 15,
+      "assume": "taken as USDA's low-sodium soy sauce"
+     }
+    }
+   ],
+   "steps": [
+    "Soak the mushrooms in some of the water in the fridge for about 12 hours; trim the stems, slice the caps and keep the soaking water.",
+    "Put the mushrooms, their water, the grains and the rest of the water in a large pot and bring to a gentle simmer over a medium heat.",
+    "Cover and cook for about 75 minutes, stirring now and then, until the grains are soft and the porridge is creamy.",
+    "Serve topped with the scallion, ginger, sesame oil and soy sauce."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 ¾ L (7 cups) cold water, divided",
+     "why": "water"
+    },
+    {
+     "text": "Salt and white pepper to taste",
+     "why": "to taste: no amount given"
+    }
+   ]
+  },
+  {
    "id": "hc-mushroom-soup",
    "title": "Mushroom soup",
    "servings": 6,
@@ -627,6 +812,200 @@
     {
      "text": "Salt to taste",
      "why": "to taste: no amount given"
+    }
+   ]
+  },
+  {
+   "id": "hc-orange-tofu-pockets",
+   "title": "Orange tofu pockets",
+   "servings": 6,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "hc-orange-tofu-pockets",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/orange-tofu-pockets.html"
+   },
+   "ingredients": [
+    {
+     "food": "usda:174290",
+     "alt": [],
+     "name": "Tofu, extra firm, prepared with nigari",
+     "grams": 350,
+     "state": "as sold",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "1 pkg (350 g) extra firm tofu"
+     }
+    },
+    {
+     "food": "usda:169100",
+     "alt": [],
+     "name": "Orange juice, chilled, includes from concentrate",
+     "grams": 47.4,
+     "state": "as sold",
+     "measure": {
+      "text": "45 mL (3 tbsp) orange juice",
+      "usda": 169100,
+      "portion": "cup",
+      "portionGrams": 249,
+      "ml": 45,
+      "assume": "taken as chilled orange juice"
+     }
+    },
+    {
+     "food": "usda:172473",
+     "alt": [],
+     "name": "Soy sauce made from soy and wheat (shoyu), low sodium",
+     "grams": 28.8,
+     "state": "as sold",
+     "measure": {
+      "text": "30 mL (2 tbsp) sodium-reduced soy sauce",
+      "usda": 172473,
+      "portion": "tbsp",
+      "portionGrams": 14.2,
+      "ml": 30,
+      "assume": "taken as USDA's low-sodium soy sauce"
+     }
+    },
+    {
+     "food": "blend:cofid-17-043",
+     "alt": [
+      "cofid:17-043",
+      "afcd:f006187",
+      "ciqual:17400",
+      "frida:1412",
+      "bls:q230000"
+     ],
+     "name": "Oil, sesame",
+     "grams": 9.1,
+     "state": "as sold",
+     "measure": {
+      "text": "10 mL (2 tsp) sesame oil",
+      "usda": 171016,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "ml": 10
+     }
+    },
+    {
+     "food": "usda:169231",
+     "alt": [
+      "cofid:13-890"
+     ],
+     "name": "Ginger root, raw",
+     "grams": 4.1,
+     "state": "raw",
+     "measure": {
+      "text": "10 mL (2 tsp) grated fresh ginger",
+      "usda": 169231,
+      "portion": "tsp",
+      "portionGrams": 2,
+      "ml": 10
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 3,
+     "state": "raw",
+     "measure": {
+      "text": "1 clove garlic, grated",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:174916",
+     "alt": [],
+     "name": "Bread, pita, whole-wheat",
+     "grams": 192,
+     "state": "as sold",
+     "measure": {
+      "text": "3 whole grain pitas, cut in half",
+      "usda": 174916,
+      "portion": "pita, large (6-1/2\" dia)",
+      "portionGrams": 64,
+      "count": 3,
+      "assume": "size not given: large; taken as whole-wheat pita"
+     }
+    },
+    {
+     "food": "blend:u168462",
+     "alt": [
+      "usda:168462",
+      "cnf:2213",
+      "ciqual:20059",
+      "frida:50",
+      "fineli:33456",
+      "bls:g211100"
+     ],
+     "name": "Spinach, raw",
+     "grams": 63.4,
+     "state": "raw",
+     "measure": {
+      "text": "500 mL (2 cups) baby spinach",
+      "usda": 168462,
+      "portion": "cup",
+      "portionGrams": 30,
+      "ml": 500
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 69.7,
+     "state": "raw",
+     "measure": {
+      "text": "150 mL (⅔ cup) shredded carrot",
+      "usda": 170393,
+      "portion": "cup grated",
+      "portionGrams": 110,
+      "ml": 150
+     }
+    }
+   ],
+   "steps": [
+    "Cut the tofu into 12 slices. Mix the orange zest and juice, soy sauce, oil, ginger, garlic and chilli sauce, coat the tofu and leave for at least 15 minutes (or up to a day in the fridge); keep some of the marinade.",
+    "Grill the tofu over a medium-high heat until golden and crisp, turning once, then toss it in the kept marinade.",
+    "Fill each pitta half with spinach, carrot and 2 slices of tofu, and squeeze over a lime wedge."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 mL (½ tsp) grated orange zest",
+     "why": "zest"
+    },
+    {
+     "text": "1 mL (¼ tsp) Sriracha chili sauce (hot sauce)",
+     "why": "sauce, a small amount"
+    },
+    {
+     "text": "6 small lime wedges",
+     "why": "garnish, squeezed over"
     }
    ]
   },

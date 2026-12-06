@@ -1695,6 +1695,48 @@
       ]
     },
     {
+      "id": "hc-orange-tofu-pockets",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Orange tofu pockets",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/orange-tofu-pockets.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-06",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_orange-tofu-pockets.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "hc-multigrain-congee",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Multigrain congee with shiitake, ginger and scallion",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/multigrain-congee-shiitake-ginger-scallion.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-06",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_multigrain-congee-shiitake-ginger-scallion.html",
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "nist-hb44-c",
       "pre": "National Institute of Standards and Technology,",
       "title": "Appendix C. General Tables of Units of Measurement",

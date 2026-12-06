@@ -10,16 +10,17 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 
 - **Status:** beta; the Blended table is alpha. Food data defaults to Blended plus the standard's own table (UK
   CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
-  press, all compared at the bottom; "Only combinations that include a recipe" uses 44 published recipes (35 NHS, 9 Canada's food guide)
+  press, all compared at the bottom; "Only combinations that include a recipe" uses 46 published recipes (35 NHS, 11 Canada's food guide)
   (`RECIPES-DESIGN.md`), each linked, with cited food-safety steps (`pipeline/recipes/safety.json`).
   Last visible change 5 Dec (recipes may use foods outside the food list unless switched off, which made the recipe
-  search about 3 s instead of timing out; batches 5 to 11: 44 published recipes); preview used for approval:
-  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 13; build with `SITE_BASE="/__BASE__/"`, relative paths).
+  search about 3 s instead of timing out; batches 5 to 12: 46 published recipes); preview used for approval:
+  https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 14; build with `SITE_BASE="/__BASE__/"`, relative paths).
   A vegan day now finds a recipe combination (about 2 s); EU defaults and a vegan man of 60 still reach the 10 s limit.
 - **Export to HTML (5 Dec, 14:00):** "Export plan as HTML" in a "More" menu on each suggested option (one offline file: foods, results, recipes, notes, settings, cited references; no scripts, a policy blocking all loads). Owner approved the sample file; in a pull request. Not yet offered for "Build my own".
-- **Owner's copies (5 Dec, 15:30):** all recipe pages have a filed owner's copy; none is pending. The ingredient
-  lines and servings of the falafel, frittata, mushroom soup, mushroom tagine and sweet potato curry recipes were
-  compared with the pages in the owner's Chrome and match.
+- **Pending (6 Dec):** owner's copies `hc-fg_orange-tofu-pockets.html` and
+  `hc-fg_multigrain-congee-shiitake-ginger-scallion.html` (batch 12; references marked pending). Their ingredient
+  lines were read through the web reader twice; compare them with the pages in the owner's Chrome when saving the
+  copies. All earlier recipe pages have filed copies, and their lines were compared in Chrome on 5 Dec.
 - **Not doing (5 Dec):** cooking losses for recipe vitamins. Recipes keep the tables' raw values, as the methods page
   says (`DECISIONS.md`, 2026-12-05).
 - **Next:** more published recipes in batches (NHS Healthier Families has 184; USDA MyPlate Kitchen allows reuse with
