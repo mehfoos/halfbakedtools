@@ -1605,28 +1605,6 @@
       ]
     },
     {
-      "id": "unicef-burp",
-      "pre": "UNICEF,",
-      "title": "Baby basics: How to burp your baby",
-      "style": "quoted",
-      "post": "UNICEF Parenting. No date shown.",
-      "url": "https://www.unicef.org/parenting/child-care/how-to-burp-baby",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on feeding behaviour, 0-3 months (first pass and independent check, 5 Dec 2026)",
-      "accessed": "2026-12-05",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "unicef_how-to-burp-baby.html",
-          "sha256": "4756903f8798c473bebb5f1a49029569da6b0ff7da136644cf6f6e5e710704f1"
-        }
-      ]
-    },
-    {
       "id": "nhs-sids",
       "pre": "NHS,",
       "title": "Sudden infant death syndrome (SIDS)",

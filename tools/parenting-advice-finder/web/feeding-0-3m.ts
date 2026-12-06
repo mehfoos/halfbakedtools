@@ -15,7 +15,9 @@ export type Body = BodyOf<BodyCode>;
 // The sleep and play bodies, using each body's own feeding pages. The Netherlands Youth Institute has no milk-feeding
 // page for 0–3 months and Japan's agency none for parents, so neither is here; WHO's fact sheet is not a formal
 // guideline, so WHO isn't either (check R2). Singapore's sleep page is listed for one point only: waking a sleepy
-// newborn for feeds (independent misreading check, 5 Dec 2026, R3).
+// newborn for feeds (independent misreading check, 5 Dec 2026, R3). UNICEF's page on burping is not counted: it shares
+// runs of wording with NHS's burping pages, so the two count as one (feeding 3–6 months check, Q2; owner, 6 Dec 2026).
+// The point on trapped wind (W7, NHS and UNICEF) then had one body and was removed; W8 keeps its id.
 export const BODIES: Body[] = [
   { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-bf-first-days", "nhs-bf-questions", "nhs-bottle-on-demand", "nhs-cluster-feeding", "nhs-burping-bf", "nhs-burping-bottle"] },
   { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-newborn-bf-routine", "hse-feeding-first-days", "hse-give-bottle", "hse-winding"] },
@@ -32,7 +34,7 @@ export const BODIES: Body[] = [
   { code: "BR", name: "Ministry of Health (Ministério da Saúde)", country: "Brazil", refs: ["br-caderneta-crianca-7ed"] },
   { code: "TWN", name: "Health Promotion Administration", country: "Taiwan", refs: ["hpa-child-health-handbook-2026"] },
   { code: "UY", name: "Uruguay Crece Contigo and the Ministry of Public Health", country: "Uruguay", refs: ["ucc-hola-bebe"] },
-  { code: "UNICEF", name: "UNICEF", country: "International", refs: ["unicef-how-often-feed", "unicef-burp"] },
+  { code: "UNICEF", name: "UNICEF", country: "International", refs: ["unicef-how-often-feed"] },
 ];
 
 export const { BODY, bodiesOf, refsOf, labelFor } = helpers(BODIES);
@@ -160,10 +162,10 @@ export const POINTS: Point[] = [
 
   // Wind (burping)
   { id: "W1", section: "wind", text: "Burp (wind) your baby during or after a feed. How much burping babies need varies.",
-    says: { NHS: NHS_BURP, HSE: ["hse-winding"], AAP: ["aap-burping"], RCN: ["rcn-wind", "rcn-giving-bottle"], SST: T, NZFH: T, "1177": ["se-1177-hicka"], BR: T, UNICEF: ["unicef-burp"] },
+    says: { NHS: NHS_BURP, HSE: ["hse-winding"], AAP: ["aap-burping"], RCN: ["rcn-wind", "rcn-giving-bottle"], SST: T, NZFH: T, "1177": ["se-1177-hicka"], BR: T },
     note: "Raising Children Network's wind page says babies usually don't need burping after a feed and often bring up wind themselves; its bottle-feeding page says take the bottle out part way through to see if your baby wants to burp. The American Academy of Pediatrics says burp often (bottle: after every 60 to 90 ml; breast: when switching sides), but some breastfed babies may not need it. Crying has a similar point under Calming and settling." },
   { id: "W2", section: "wind", text: "Try different positions: over your shoulder, sitting on your lap, or lying across your lap, rubbing or patting the back gently.",
-    says: { NHS: NHS_BURP, HSE: ["hse-winding"], AAP: ["aap-burping"], RCN: ["rcn-wind"], SST: T, "1177": ["se-1177-hicka", "se-1177-flaskmatning"], UNICEF: ["unicef-burp"] },
+    says: { NHS: NHS_BURP, HSE: ["hse-winding"], AAP: ["aap-burping"], RCN: ["rcn-wind"], SST: T, "1177": ["se-1177-hicka", "se-1177-flaskmatning"] },
     note: "NHS and Raising Children Network: support your baby's head and neck; NHS adds, don't put any pressure on the throat. Raising Children Network: avoid the face-down position if your baby brings up milk or vomits a lot. 1177: don't leave your baby alone while they lie on their tummy." },
   { id: "W3", section: "wind", text: "A few minutes of burping is usually enough.",
     says: { NHS: NHS_BURP, AAP: ["aap-burping"], RCN: ["rcn-wind"] },
@@ -177,8 +179,6 @@ export const POINTS: Point[] = [
   { id: "W6", section: "wind", text: "Try to feed before your baby is very hungry, and pause if they get upset: gulping and crying mean more swallowed air.",
     says: { HSE: ["hse-winding"], AAP: ["aap-burping"] },
     note: "1177 differs by how you feed: when breastfeeding, let your baby keep feeding even if they seem uneasy, as this can help them pass wind; when bottle feeding, take a break if your baby seems unhappy and think about why (the milk coming too fast or too slowly, being full, or needing to burp)." },
-  { id: "W7", section: "wind", text: "For trapped wind, lay your baby on their back, gently massage the tummy and move the legs back and forth.",
-    says: { NHS: NHS_BURP, UNICEF: ["unicef-burp"] } },
   { id: "W8", section: "wind", text: "Hiccups are common and harmless; a pause, a burp or a little feed can help.",
     says: { AAP: ["aap-burping"], "1177": ["se-1177-hicka"] } },
 
@@ -219,6 +219,5 @@ export const TOPIC: TopicModule<BodyCode, Section> = {
 export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = [
   { ref: "aep-lactancia-demanda", body: "AEP", flag: "no date shown" },
   { ref: "nzfh-flaschenfuetterung", body: "NZFH", flag: "no date shown" },
-  { ref: "unicef-burp", body: "UNICEF", flag: "no date shown" },
   { ref: "ucc-hola-bebe", body: "UY", flag: "no date shown; the PDF was made in October 2019" },
 ];

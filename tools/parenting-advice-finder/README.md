@@ -9,6 +9,10 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (6 Dec 2026)
 
+- **Feeding behaviour, 0 to 3 months, aligned with 3 to 6 months (6 Dec 2026): live since 6 Dec 2026
+  (the owner approved the preview and chose "Merge PR 17 into main").** UNICEF's burping page is no
+  longer counted (off W1 and W2, both still widely agreed; W7 on trapped wind, NHS and UNICEF only, removed), on the
+  owner's choice "Merge PR 16, then align 0 to 3 months"; the reference leaves `references.json`.
 - **Babies, 6 to 12 months: built on branch `parenting-6-12m`, waiting for the owner's approval of a preview.**
   `pages/6-12-months.astro` through `web/age-6-12m.ts`, with four topics, each with a first pass, an independent check
   by a separate session and the fixes applied on 6 Dec 2026: crying and comforting (`web/crying-6-12m.ts`, with a new
@@ -32,10 +36,9 @@ First topic: crying, 0 to 3 months.
   day (all 312 quotes confirmed; findings R1–R11, M1–M6, Q1–Q2 in the project file
   `parenting/feeding-3-6m/feeding-3-6m-independent-check.md`), applied; `DECISIONS.md` has each call. Scope:
   behaviour only; when to start solid foods stays links, through a new signpost.
-  Put to the owner at approval: UNICEF's burping page is not counted here because it shares wording with NHS's (the
-  live 0 to 3 months page still counts it on three wind points: decide whether to change that page too); Germany's
-  different view on who gives bottle feeds is shown in a note, as on the live 0 to 3 months page; and whether the page
-  should also show that bodies differ on when to start solid foods.
+  UNICEF's burping page is not counted, because it shares wording with NHS's (0 to 3 months follows, above). Germany's
+  different view on who gives bottle feeds is shown in a note, as on the 0 to 3 months page. Still the owner's to ask
+  for: a point showing that bodies differ on when to start solid foods.
   Next round: Ireland's "When to start weaning" and cluster-feeding pages, NHS "Bottle feeding advice" and Raising
   Children Network on breast refusal were saved through the owner's Chrome on 6 Dec 2026 and are in the tool folder;
   Santé publique France's page for 4 to 6 months is still to save; then add their ticks (S2 would become widely agreed). Not re-checked: the points as changed after the check.
