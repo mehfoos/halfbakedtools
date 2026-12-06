@@ -1,0 +1,215 @@
+// Eating and mealtimes, 1–3 years (first to third birthday): what public health and professional bodies advise parents
+// about fussy eating and mealtimes. Which foods to give is not covered here.
+// 6 Dec 2026: FIRST PASS by Claude (Opus 5.5) under the owner's delegation of parenting review calls (5 Dec 2026);
+// independent check still to come. Not on any page yet. Every tick was matched by program to the owner's copy; the
+// exact words are in the project file parenting/1-3y/eating-1-3y-first-pass-quotes.md. This file is generated: change
+// parenting/1-3y/scripts/build_eating.py (project files), not this file.
+// Bodies: ten (NHS, Ireland's HSE, the American Academy of Pediatrics, the Canadian Paediatric Society, Raising
+// Children Network, the Spanish Paediatric Association, Santé publique France, Sweden's 1177, Health New Zealand's book
+// and UNICEF). Singapore's fussy-eater page is about babies starting solids; Denmark's book was not read for this topic.
+// Age (safeguard for wide bands, owner's decision of 6 Dec 2026, applied as in behaviour-1-3y.ts): Raising Children
+// Network by its "Suitable for" labels; HSE's mealtime page 1 to 4 years, its fussy eating page no age; AAP toddler
+// pages as toddlers, its general nutrition pages as young children; CPS young children; 1177 mainly 1 to 10 years
+// (its page says so); Spain's "Mi niño no come" from 2 years (its reasoning is about after the second birthday), its
+// second-year page 1 to 2 years; Santé publique France 1 to 2 years; UNICEF toddlers; Health New Zealand's 1 to 2
+// years chapter. The NHS page gives no age.
+// Calls (for ../DECISIONS.md): no "Bodies differ" point. R6 (praise for eating) is shown with 1177's different emphasis
+// in the note. M11 and H3 are safety-related. One AAP page is from 2012 (flagged).
+// Labels are worked out by labelFor() from the agreement rules in ../DECISIONS.md. Writing rules: one claim per point;
+// never a claim no body makes; keep the limits bodies attach on the point itself.
+import type { ThemeId } from "./themes.ts";
+import { helpers, type Body as BodyOf, type Point as PointOf, type TopicModule } from "./points.ts";
+
+export type BodyCode =
+  | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "AEP" | "SPF"
+  | "1177" | "HNZ" | "UNICEF";
+export type Body = BodyOf<BodyCode>;
+
+// One entry per independent body.
+export const BODIES: Body[] = [
+  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-fussy-eaters"] },
+  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-fussy-eating", "hse-mealtime-tips-1-4"] },
+  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-picky-eaters", "aap-toddler-food", "aap-food-hassles", "aap-fussy-eaters"] },
+  { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-picky-eater"] },
+  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-fussy-eating", "rcn-toddler-not-eating", "rcn-messy-eating", "rcn-meals-with-toddlers", "rcn-healthy-eating-habits"] },
+  { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-mi-nino-no-come", "aep-alimentacion-2-ano", "aep-comer-en-familia"] },
+  { code: "SPF", name: "Santé publique France", country: "France", refs: ["spf-alimentation-1-2"] },
+  { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-matlust"] },
+  { code: "HNZ", name: "Health New Zealand (Te Whatu Ora)", country: "New Zealand", refs: ["healthnz-he7012"] },
+  { code: "UNICEF", name: "UNICEF", country: "International", refs: ["unicef-picky-eater"] },
+];
+
+export const { BODY, bodiesOf, refsOf, labelFor } = helpers(BODIES);
+// Bodies whose pages are not in English: their points were translated by this site (shown with a caveat).
+export const TRANSLATED: BodyCode[] = ["AEP", "SPF", "1177"];
+
+export type Section = "expect" | "roles" | "meals" | "new" | "help";
+export type Point = PointOf<BodyCode, Section>;
+
+// Generated from the first-pass evidence (project file parenting/1-3y/scripts/build_behaviour.py): one point per line.
+export const POINTS: Point[] = [
+  {"id": "E1", "section": "expect", "text": "Fussy eating, such as refusing foods or eating very little, is common in toddlers and is a normal stage.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-fussy-eating"], "AAP": ["aap-picky-eaters", "aap-food-hassles"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating", "rcn-toddler-not-eating"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-picky-eater"]}, "range": {"NHS": "no age given", "HSE": "no age given", "HNZ": "1 to 2 years"}},
+  {"id": "E2a", "section": "expect", "text": "How much a toddler eats can change a lot from day to day.", "says": {"CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "SPF": ["spf-alimentation-1-2"], "1177": ["se-1177-matlust"]}, "range": {"SPF": "1 to 2 years"}},
+  {"id": "E2b", "section": "expect", "text": "Toddlers often seem less hungry than they were as babies, because they grow more slowly.", "says": {"AAP": ["aap-picky-eaters"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-toddler-not-eating"], "AEP": ["aep-mi-nino-no-come", "aep-alimentacion-2-ano"]}, "detail": {"CPS": "At around 2 years, most children start eating less.", "AEP": "From about 18 months (one page) or 2 years (another)."}},
+  {"id": "E3", "section": "expect", "text": "Refusing food or choosing what to eat can be part of a toddler showing their independence.", "says": {"AAP": ["aap-food-hassles"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating", "rcn-toddler-not-eating"], "AEP": ["aep-mi-nino-no-come"], "1177": ["se-1177-matlust"]}, "range": {"AEP": "young children, mainly from 2 years", "1177": "2 to 3 years"}},
+  {"id": "E4", "section": "expect", "text": "Look at what your child eats over a week rather than at one meal or one day.", "says": {"NHS": ["nhs-fussy-eaters"], "AAP": ["aap-food-hassles"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-toddler-not-eating", "rcn-meals-with-toddlers"], "1177": ["se-1177-matlust"]}, "range": {"NHS": "no age given"}},
+  {"id": "E5", "section": "expect", "text": "If your child is growing well, has energy and seems well, they are probably eating enough.", "says": {"NHS": ["nhs-fussy-eaters"], "AAP": ["aap-fussy-eaters"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"]}, "range": {"NHS": "no age given", "HNZ": "1 to 2 years"}},
+  {"id": "R1", "section": "roles", "text": "You decide which healthy foods to offer; let your child decide how much to eat.", "says": {"HSE": ["hse-mealtime-tips-1-4"], "AAP": ["aap-picky-eaters", "aap-food-hassles"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-toddler-not-eating"], "AEP": ["aep-mi-nino-no-come", "aep-comer-en-familia"], "SPF": ["spf-alimentation-1-2"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"]}, "range": {"SPF": "1 to 2 years", "HNZ": "1 to 2 years"}},
+  {"id": "R2", "section": "roles", "text": "Don't force, pressure or nag your child to eat.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-fussy-eating"], "AAP": ["aap-picky-eaters", "aap-food-hassles"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "AEP": ["aep-mi-nino-no-come", "aep-alimentacion-2-ano"], "SPF": ["spf-alimentation-1-2"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-picky-eater"]}, "range": {"NHS": "no age given", "HSE": "no age given", "SPF": "1 to 2 years", "HNZ": "1 to 2 years"}},
+  {"id": "R3", "section": "roles", "text": "Don't use food as a reward, bribe or punishment.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-fussy-eating", "hse-mealtime-tips-1-4"], "AAP": ["aap-picky-eaters", "aap-food-hassles"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating", "rcn-toddler-not-eating"], "AEP": ["aep-mi-nino-no-come", "aep-comer-en-familia"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-picky-eater"]}, "range": {"NHS": "no age given", "HNZ": "1 to 2 years"}},
+  {"id": "R5", "section": "roles", "text": "Stay calm when your child fusses or refuses food: a lot of attention can make it worse.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-fussy-eating"], "AAP": ["aap-food-hassles"], "RCN": ["rcn-fussy-eating"], "1177": ["se-1177-matlust"]}, "range": {"NHS": "no age given", "HSE": "no age given"}},
+  {"id": "R4a", "section": "roles", "text": "If your child doesn't eat, take the food away calmly, without comment.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-fussy-eating"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating", "rcn-toddler-not-eating"], "AEP": ["aep-mi-nino-no-come"]}, "range": {"NHS": "no age given", "HSE": "no age given", "AEP": "young children, mainly from 2 years"}},
+  {"id": "R4b", "section": "roles", "text": "Don't make your child something else instead: wait until the next meal or snack.", "says": {"HSE": ["hse-mealtime-tips-1-4"], "AAP": ["aap-picky-eaters"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-toddler-not-eating", "rcn-healthy-eating-habits"], "AEP": ["aep-mi-nino-no-come"], "1177": ["se-1177-matlust"]}, "range": {"AEP": "young children, mainly from 2 years"}},
+  {"id": "R6", "section": "roles", "text": "Praise your child for eating or trying, even if they eat only a little.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-fussy-eating"], "CPS": ["cps-picky-eater"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-picky-eater"]}, "range": {"NHS": "no age given", "HSE": "no age given", "HNZ": "1 to 2 years"}, "note": "Sweden's 1177 suggests showing appreciation whether your child has eaten well or not, and not treating them differently when they don't eat as you wish."},
+  {"id": "R7", "section": "roles", "text": "Give small portions, and offer more if your child wants it.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-fussy-eating", "hse-mealtime-tips-1-4"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating", "rcn-toddler-not-eating"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"]}, "range": {"NHS": "no age given", "HNZ": "1 to 2 years"}},
+  {"id": "R8", "section": "roles", "text": "Offer simple choices between two or three healthy foods.", "says": {"CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "HNZ": ["healthnz-he7012"]}, "range": {"HNZ": "1 to 2 years"}},
+  {"id": "M1", "section": "meals", "text": "Eat together as a family as often as you can.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-fussy-eating", "hse-mealtime-tips-1-4"], "AAP": ["aap-picky-eaters", "aap-food-hassles"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-toddler-not-eating"], "AEP": ["aep-alimentacion-2-ano", "aep-comer-en-familia"], "SPF": ["spf-alimentation-1-2"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-picky-eater"]}, "range": {"NHS": "no age given", "SPF": "1 to 2 years", "HNZ": "1 to 2 years"}},
+  {"id": "M2", "section": "meals", "text": "Children learn by copying: let them see you eat and enjoy a variety of foods.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-mealtime-tips-1-4"], "AAP": ["aap-food-hassles"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-toddler-not-eating"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-picky-eater"]}, "range": {"NHS": "no age given", "HNZ": "1 to 2 years"}},
+  {"id": "M3", "section": "meals", "text": "Give your child the same food as the rest of the family.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-mealtime-tips-1-4"], "AAP": ["aap-picky-eaters"], "RCN": ["rcn-toddler-not-eating"], "AEP": ["aep-alimentacion-2-ano"], "SPF": ["spf-alimentation-1-2"], "HNZ": ["healthnz-he7012"]}, "range": {"NHS": "no age given", "AEP": "second year of life", "SPF": "1 to 2 years", "HNZ": "1 to 2 years"}, "detail": {"SPF": "Adapting the texture and the amount.", "HNZ": "Small amounts, taking care with texture to prevent choking."}},
+  {"id": "M5", "section": "meals", "text": "Keep mealtimes relaxed and pleasant.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-mealtime-tips-1-4"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"]}, "range": {"NHS": "no age given", "HNZ": "1 to 2 years"}},
+  {"id": "M4", "section": "meals", "text": "Turn off the TV and put away phones, tablets and toys at mealtimes.", "says": {"HSE": ["hse-fussy-eating", "hse-mealtime-tips-1-4"], "AAP": ["aap-picky-eaters", "aap-food-hassles"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating", "rcn-meals-with-toddlers"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"]}, "range": {"HNZ": "1 to 2 years"}},
+  {"id": "M7", "section": "meals", "text": "Have meals and snacks at about the same times each day.", "says": {"AAP": ["aap-food-hassles"], "RCN": ["rcn-toddler-not-eating"], "AEP": ["aep-mi-nino-no-come", "aep-comer-en-familia"], "SPF": ["spf-alimentation-1-2"], "1177": ["se-1177-matlust"]}, "range": {"SPF": "1 to 2 years"}},
+  {"id": "M8", "section": "meals", "text": "Avoid snacks and drinks close to mealtimes, so your child comes to the table hungry.", "says": {"HSE": ["hse-fussy-eating"], "AAP": ["aap-food-hassles"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"]}, "range": {"HSE": "no age given", "HNZ": "1 to 2 years"}, "detail": {"1177": "Only water between meals if your child is thirsty.", "HNZ": "A gap of 1 to 2 hours before meals."}},
+  {"id": "M8b", "section": "meals", "text": "Too much milk or other drinks can fill your child up and leave less room for food.", "says": {"HSE": ["hse-fussy-eating"], "CPS": ["cps-picky-eater"], "AEP": ["aep-mi-nino-no-come", "aep-alimentacion-2-ano"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"]}, "range": {"HSE": "no age given", "HNZ": "1 to 2 years"}},
+  {"id": "M9", "section": "meals", "text": "Don't leave meals until your child is too tired or too hungry to eat.", "says": {"NHS": ["nhs-fussy-eaters"], "RCN": ["rcn-toddler-not-eating"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"]}, "range": {"NHS": "no age given", "HNZ": "1 to 2 years"}},
+  {"id": "M6", "section": "meals", "text": "Keep meals short: young children can't sit at the table for long.", "says": {"HSE": ["hse-fussy-eating"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "AEP": ["aep-mi-nino-no-come"], "1177": ["se-1177-matlust"]}, "range": {"HSE": "no age given", "AEP": "young children, mainly from 2 years"}, "detail": {"HSE": "Finish after about 30 minutes.", "RCN": "About 20 minutes.", "1177": "15 minutes can be about right for small children."}},
+  {"id": "M10", "section": "meals", "text": "Let your child feed themselves and explore food with their hands.", "says": {"HSE": ["hse-fussy-eating"], "RCN": ["rcn-toddler-not-eating"], "AEP": ["aep-mi-nino-no-come", "aep-alimentacion-2-ano"]}, "range": {"HSE": "no age given"}},
+  {"id": "M10b", "section": "meals", "text": "Expect mess, and try to stay calm about it (agreed for 1-year-olds).", "says": {"RCN": ["rcn-fussy-eating", "rcn-messy-eating"], "AEP": ["aep-alimentacion-2-ano"]}, "range": {"AEP": "second year of life"}},
+  {"id": "M11", "section": "meals", "text": "Have your child sit down to eat: walking around or playing while eating raises the risk of choking.", "says": {"RCN": ["rcn-meals-with-toddlers"]}, "safety": true},
+  {"id": "E6", "section": "new", "text": "Keep offering foods your child has refused: it can take many tries, often 10 or more, before a child accepts a new food.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-fussy-eating", "hse-mealtime-tips-1-4"], "AAP": ["aap-picky-eaters", "aap-food-hassles"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-picky-eater"]}, "range": {"NHS": "no age given", "HNZ": "1 to 2 years"}},
+  {"id": "N2", "section": "new", "text": "Offer a new or refused food alongside foods your child already likes.", "says": {"HSE": ["hse-fussy-eating"], "AAP": ["aap-picky-eaters", "aap-fussy-eaters"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "HNZ": ["healthnz-he7012"]}, "range": {"HSE": "no age given", "HNZ": "1 to 2 years"}},
+  {"id": "N3", "section": "new", "text": "Involve your child in shopping for and preparing food: children are more likely to eat what they helped make.", "says": {"HSE": ["hse-fussy-eating"], "AAP": ["aap-picky-eaters", "aap-toddler-food"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "AEP": ["aep-comer-en-familia"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-picky-eater"]}, "range": {"HSE": "no age given", "HNZ": "1 to 2 years"}},
+  {"id": "N4", "section": "new", "text": "Try serving a food in a different way, for example raw instead of cooked, or in fun shapes.", "says": {"NHS": ["nhs-fussy-eaters"], "AAP": ["aap-picky-eaters"], "RCN": ["rcn-fussy-eating"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-picky-eater"]}, "range": {"NHS": "no age given", "HNZ": "1 to 2 years"}},
+  {"id": "N5", "section": "new", "text": "Eating with other children can encourage your child to try foods.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-fussy-eating"], "RCN": ["rcn-fussy-eating"], "1177": ["se-1177-matlust"]}, "range": {"NHS": "no age given", "HSE": "no age given"}},
+  {"id": "N6", "section": "new", "text": "If your child refuses one food, offer another from the same food group.", "says": {"AAP": ["aap-fussy-eaters"], "RCN": ["rcn-fussy-eating"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"]}, "range": {"HNZ": "1 to 2 years"}},
+  {"id": "H1", "section": "help", "text": "Talk to your doctor, nurse or a dietitian if you are worried about your child's eating or growth.", "says": {"HSE": ["hse-fussy-eating"], "AAP": ["aap-picky-eaters", "aap-food-hassles"], "RCN": ["rcn-toddler-not-eating"], "1177": ["se-1177-matlust"], "UNICEF": ["unicef-picky-eater"]}, "range": {"HSE": "no age given"}},
+  {"id": "H2", "section": "help", "text": "Get advice if food refusal, or eating only a very small range of foods, goes on for more than a couple of weeks (agreed for 1-year-olds).", "says": {"RCN": ["rcn-fussy-eating"], "HNZ": ["healthnz-he7012"]}, "range": {"HNZ": "1 to 2 years"}, "detail": {"RCN": "Only a very small range of foods, or no foods from whole food groups, for longer than a few weeks.", "HNZ": "Refusing food for longer than 2 weeks."}},
+  {"id": "H3", "section": "help", "text": "If your child isn't eating or drinking enough and seems unwell or listless, see a doctor.", "says": {"RCN": ["rcn-toddler-not-eating"], "1177": ["se-1177-matlust"]}, "safety": true},
+];
+
+export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
+  { id: "expect", theme: "normal", title: "Toddlers and food", intro: "What bodies describe as usual between the first and third birthdays. Ages are given where a body's page is only about part of that time." },
+  { id: "roles", theme: "feeding", title: "Who decides what" },
+  { id: "meals", theme: "feeding", title: "Mealtimes" },
+  { id: "new", theme: "feeding", title: "Trying new foods" },
+  { id: "help", theme: "help", title: "Eating" },
+];
+
+/** This topic, for the age page (themes.ts, and the 1–3 years page when it is built). */
+export const TOPIC: TopicModule<BodyCode, Section> = {
+  id: "eating", title: "Eating and mealtimes", sections: SECTIONS as TopicModule<BodyCode, Section>["sections"],
+  points: POINTS, bodies: BODIES, translated: TRANSLATED, BODY, bodiesOf, refsOf, labelFor, signposts: [],
+};
+
+// The safeguard for wide age bands (see the header). SPANS: for each point and counted body, the ages in months
+// [from, to) of the body's pages that make the claim; null = the page gives no age. Checked by the test.
+export const BAND_MONTHS: [number, number] = [12, 36];
+// The months a point's agreement must hold for without stating an age in its own text: the whole band, unless the
+// topic as a whole is for part of it, which a section intro then says (TOPIC_AGE).
+export const TOPIC_AGE: { from: number; to: number; words: string } | null = null;
+export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | null)[]>>> = {
+  "E1": {"NHS": [null], "HSE": [null], "AAP": [[12, 36], [12, 72]], "CPS": [[12, 72]], "RCN": [[12, 48], [12, 72]], "1177": [[12, 120]], "HNZ": [[12, 24]], "UNICEF": [[12, 36]]},
+  "E2a": {"CPS": [[12, 72]], "RCN": [[12, 72]], "SPF": [[12, 24]], "1177": [[12, 120]]},
+  "E2b": {"AAP": [[12, 36]], "CPS": [[12, 72]], "RCN": [[12, 48]], "AEP": [[12, 24], [24, 72]]},
+  "E3": {"AAP": [[12, 72]], "CPS": [[12, 72]], "RCN": [[12, 48], [12, 72]], "AEP": [[24, 72]], "1177": [[24, 36]]},
+  "E4": {"NHS": [null], "AAP": [[12, 72]], "CPS": [[12, 72]], "RCN": [[12, 36], [12, 48]], "1177": [[12, 120]]},
+  "E5": {"NHS": [null], "AAP": [[12, 72]], "CPS": [[12, 72]], "RCN": [[12, 72]], "1177": [[12, 120]], "HNZ": [[12, 24]]},
+  "R1": {"HSE": [[12, 48]], "AAP": [[12, 36], [12, 72]], "CPS": [[12, 72]], "RCN": [[12, 48]], "AEP": [[0, 216], [24, 72]], "SPF": [[12, 24]], "1177": [[12, 120]], "HNZ": [[12, 24]]},
+  "R2": {"NHS": [null], "HSE": [null], "AAP": [[12, 36], [12, 72]], "CPS": [[12, 72]], "RCN": [[12, 72]], "AEP": [[12, 24], [24, 72]], "SPF": [[12, 24]], "1177": [[12, 120]], "HNZ": [[12, 24]], "UNICEF": [[12, 36]]},
+  "R3": {"NHS": [null], "HSE": [[12, 48], null], "AAP": [[12, 36], [12, 72]], "CPS": [[12, 72]], "RCN": [[12, 48], [12, 72]], "AEP": [[0, 216], [24, 72]], "1177": [[12, 120]], "HNZ": [[12, 24]], "UNICEF": [[12, 36]]},
+  "R5": {"NHS": [null], "HSE": [null], "AAP": [[12, 72]], "RCN": [[12, 72]], "1177": [[12, 120]]},
+  "R4a": {"NHS": [null], "HSE": [null], "CPS": [[12, 72]], "RCN": [[12, 48], [12, 72]], "AEP": [[24, 72]]},
+  "R4b": {"HSE": [[12, 48]], "AAP": [[12, 36]], "CPS": [[12, 72]], "RCN": [[12, 48], [12, 96]], "AEP": [[24, 72]], "1177": [[12, 120]]},
+  "R6": {"NHS": [null], "HSE": [null], "CPS": [[12, 72]], "HNZ": [[12, 24]], "UNICEF": [[12, 36]]},
+  "R7": {"NHS": [null], "HSE": [[12, 48], null], "CPS": [[12, 72]], "RCN": [[12, 48], [12, 72]], "1177": [[12, 120]], "HNZ": [[12, 24]]},
+  "R8": {"CPS": [[12, 72]], "RCN": [[12, 72]], "HNZ": [[12, 24]]},
+  "M1": {"NHS": [null], "HSE": [[12, 48], null], "AAP": [[12, 36], [12, 72]], "CPS": [[12, 72]], "RCN": [[12, 48]], "AEP": [[0, 216], [12, 24]], "SPF": [[12, 24]], "1177": [[12, 120]], "HNZ": [[12, 24]], "UNICEF": [[12, 36]]},
+  "M2": {"NHS": [null], "HSE": [[12, 48]], "AAP": [[12, 72]], "CPS": [[12, 72]], "RCN": [[12, 48]], "1177": [[12, 120]], "HNZ": [[12, 24]], "UNICEF": [[12, 36]]},
+  "M3": {"NHS": [null], "HSE": [[12, 48]], "AAP": [[12, 36]], "RCN": [[12, 48]], "AEP": [[12, 24]], "SPF": [[12, 24]], "HNZ": [[12, 24]]},
+  "M5": {"NHS": [null], "HSE": [[12, 48]], "CPS": [[12, 72]], "RCN": [[12, 72]], "1177": [[12, 120]], "HNZ": [[12, 24]]},
+  "M4": {"HSE": [[12, 48], null], "AAP": [[12, 36], [12, 72]], "CPS": [[12, 72]], "RCN": [[12, 36], [12, 72]], "1177": [[12, 120]], "HNZ": [[12, 24]]},
+  "M7": {"AAP": [[12, 72]], "RCN": [[12, 48]], "AEP": [[0, 216], [24, 72]], "SPF": [[12, 24]], "1177": [[12, 120]]},
+  "M8": {"HSE": [null], "AAP": [[12, 72]], "CPS": [[12, 72]], "RCN": [[12, 72]], "1177": [[12, 120]], "HNZ": [[12, 24]]},
+  "M8b": {"HSE": [null], "CPS": [[12, 72]], "AEP": [[12, 24], [24, 72]], "1177": [[12, 120]], "HNZ": [[12, 24]]},
+  "M9": {"NHS": [null], "RCN": [[12, 48]], "1177": [[12, 120]], "HNZ": [[12, 24]]},
+  "M6": {"HSE": [null], "CPS": [[12, 72]], "RCN": [[12, 72]], "AEP": [[24, 72]], "1177": [[12, 120]]},
+  "M10": {"HSE": [null], "RCN": [[12, 48]], "AEP": [[12, 24], [24, 72]]},
+  "M10b": {"RCN": [[12, 48], [12, 72]], "AEP": [[12, 24]]},
+  "M11": {"RCN": [[12, 36]]},
+  "E6": {"NHS": [null], "HSE": [[12, 48], null], "AAP": [[12, 36], [12, 72]], "CPS": [[12, 72]], "RCN": [[12, 72]], "1177": [[12, 120]], "HNZ": [[12, 24]], "UNICEF": [[12, 36]]},
+  "N2": {"HSE": [null], "AAP": [[12, 36], [12, 72]], "CPS": [[12, 72]], "RCN": [[12, 72]], "HNZ": [[12, 24]]},
+  "N3": {"HSE": [null], "AAP": [[12, 36]], "CPS": [[12, 72]], "RCN": [[12, 72]], "AEP": [[0, 216]], "1177": [[12, 120]], "HNZ": [[12, 24]], "UNICEF": [[12, 36]]},
+  "N4": {"NHS": [null], "AAP": [[12, 36]], "RCN": [[12, 72]], "HNZ": [[12, 24]], "UNICEF": [[12, 36]]},
+  "N5": {"NHS": [null], "HSE": [null], "RCN": [[12, 72]], "1177": [[12, 120]]},
+  "N6": {"AAP": [[12, 72]], "RCN": [[12, 72]], "1177": [[12, 120]], "HNZ": [[12, 24]]},
+  "H1": {"HSE": [null], "AAP": [[12, 36], [12, 72]], "RCN": [[12, 48]], "1177": [[12, 120]], "UNICEF": [[12, 36]]},
+  "H2": {"RCN": [[12, 72]], "HNZ": [[12, 24]]},
+  "H3": {"RCN": [[12, 48]], "1177": [[12, 120]]},
+};
+// Bodies with a page that makes the claim, but for an age the counted bodies don't share: not counted on that point.
+export const NOT_COUNTED: { point: string; body: BodyCode; why: string }[] = [
+  {"point": "E1", "body": "AEP", "why": "its page is for another age (young children, mainly from 2 years)"},
+  {"point": "E3", "body": "HNZ", "why": "its page is for another age (1 to 2 years)"},
+  {"point": "E5", "body": "AEP", "why": "its page is for another age (young children, mainly from 2 years)"},
+  {"point": "R7", "body": "AEP", "why": "its page is for another age (young children, mainly from 2 years)"},
+  {"point": "M2", "body": "AEP", "why": "its page is for another age (young children, mainly from 2 years)"},
+  {"point": "M5", "body": "AEP", "why": "its page is for another age (young children, mainly from 2 years)"},
+  {"point": "M4", "body": "AEP", "why": "its page is for another age (young children, mainly from 2 years)"},
+  {"point": "E6", "body": "AEP", "why": "its page is for another age (young children, mainly from 2 years)"},
+];
+// Sides a body would be on if it were counted (for the test of "Bodies differ" points at each age).
+export const NOT_COUNTED_SPANS: Record<string, Partial<Record<BodyCode, { spans: ([number, number] | null)[]; side?: number }>>> = {
+  "E1": {"AEP": {"spans": [[24, 72]]}},
+  "E3": {"HNZ": {"spans": [[12, 24]]}},
+  "E5": {"AEP": {"spans": [[24, 72]]}},
+  "R7": {"AEP": {"spans": [[24, 72]]}},
+  "M2": {"AEP": {"spans": [[24, 72]]}},
+  "M5": {"AEP": {"spans": [[24, 72]]}},
+  "M4": {"AEP": {"spans": [[24, 72]]}},
+  "E6": {"AEP": {"spans": [[24, 72]]}},
+};
+// Points whose agreement holds for only part of 1 to 3 years (or of the topic's own age): the months it holds for,
+// and the words in the text that state the age.
+export const AGE_STATED: Record<string, { from: number; to: number; words: string }> = {"M10b": {"from": 12, "to": 24, "words": "agreed for 1-year-olds"}, "H2": {"from": 12, "to": 24, "words": "agreed for 1-year-olds"}};
+
+// Freshness rule (scope doc): pages with no date, or older than 10 years, are flagged on the site.
+export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = [
+  { ref: "aap-toddler-food", body: "AAP", flag: "no date shown" },
+  { ref: "aap-fussy-eaters", body: "AAP", flag: "copyright 2012 (from an AAP book): older than 10 years" },
+  { ref: "cps-picky-eater", body: "CPS", flag: "no date shown" },
+  { ref: "rcn-fussy-eating", body: "RCN", flag: "no date shown" },
+  { ref: "rcn-toddler-not-eating", body: "RCN", flag: "no date shown" },
+  { ref: "rcn-messy-eating", body: "RCN", flag: "no date shown" },
+  { ref: "rcn-meals-with-toddlers", body: "RCN", flag: "no date shown" },
+  { ref: "rcn-healthy-eating-habits", body: "RCN", flag: "no date shown" },
+  { ref: "aep-mi-nino-no-come", body: "AEP", flag: "no date shown" },
+  { ref: "aep-alimentacion-2-ano", body: "AEP", flag: "no date shown" },
+  { ref: "aep-comer-en-familia", body: "AEP", flag: "no date shown" },
+  { ref: "spf-alimentation-1-2", body: "SPF", flag: "no date shown" },
+  { ref: "unicef-picky-eater", body: "UNICEF", flag: "no date shown" },
+];
+
+// References this module cites that references.json doesn't hold yet (owner's copies saved and checksummed 5 and
+// 6 Dec 2026; ledger: project file parenting/1-3y/owner-copies-batch2.tsv). They move into
+// references.json with the band page.
+export const NEW_REFERENCES: { id: string; file: string }[] = [
+  { id: "nhs-fussy-eaters", file: "nhs_fussy-eaters.html" },
+  { id: "hse-fussy-eating", file: "hse_fussy-eating-children.html" },
+  { id: "hse-mealtime-tips-1-4", file: "hse_mealtime-tips-1-to-4.html" },
+  { id: "aap-picky-eaters", file: "aap_picky-eaters.html" },
+  { id: "aap-toddler-food", file: "aap_toddler-food-and-feeding.html" },
+  { id: "aap-food-hassles", file: "aap_preventing-food-hassles.html" },
+  { id: "aap-fussy-eaters", file: "aap_please-fussy-eaters.html" },
+  { id: "cps-picky-eater", file: "cps_picky-eater.html" },
+  { id: "rcn-fussy-eating", file: "rcn_fussy-eating.html" },
+  { id: "rcn-toddler-not-eating", file: "rcn_toddler-not-eating.html" },
+  { id: "rcn-messy-eating", file: "rcn_messy-eating.html" },
+  { id: "rcn-meals-with-toddlers", file: "rcn_meals-with-toddlers.html" },
+  { id: "rcn-healthy-eating-habits", file: "rcn_healthy-eating-habits.html" },
+  { id: "se-1177-matlust", file: "1177_tips-for-att-oka-barnets-matlust.html" },
+  { id: "aep-mi-nino-no-come", file: "aep_mi-nino-no-come.html" },
+  { id: "aep-alimentacion-2-ano", file: "aep_alimentacion-en-segundo-ano-vida.html" },
+  { id: "aep-comer-en-familia", file: "aep_comer-en-familia-educa.html" },
+  { id: "spf-alimentation-1-2", file: "spf_alimentation-de-1-2-ans.html" },
+  { id: "unicef-picky-eater", file: "unicef_picky-eater.html" },
+];
