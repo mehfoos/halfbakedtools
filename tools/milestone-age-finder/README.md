@@ -9,8 +9,10 @@ averaged or merged, and the tool asks nothing about a child.
 
 - **Live (alpha) since PR 15 merged on 6 Dec 2026.** First set (the pilot): sitting, crawling, standing and walking,
   from birth to 2 years. 42 rows from 14 bodies, 26 references.
-- **On the branch `milestones-by-age`, waiting for the owner's preview approval and merge:** a "By age" page with the
-  same rows in six age bands (owner's request, 6 Dec 2026). Rows render through `components/MRow.astro` on both pages.
+- **By age page live since PR 19 merged on 6 Dec 2026** (owner's request and merge): the same rows in six age bands.
+  Rows render through `components/MRow.astro` on both pages.
+- **Asked by the owner, not started:** milestones beyond movement (speech, social, thinking, hand skills). Which bodies
+  publish them, and a proposed next round, are in the owner's project thread "Add an age view to milestones".
 - **Checked:** a first pass and one independent check by a separate session (no wrong age; 25 findings applied). The
   changes made after that check, and the rows' short descriptions, have not been read against the copies a second
   time. Details: `VERIFICATION.md`.
