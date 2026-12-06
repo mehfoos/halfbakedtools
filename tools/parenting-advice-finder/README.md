@@ -9,8 +9,23 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (6 Dec 2026)
 
-- **Feeding behaviour, 3 to 6 months (6 Dec 2026): on branch `parenting-feeding-3-6m`, waiting for the owner's
-  approval of the preview.** `web/feeding-3-6m.ts` (31 points, 14 bodies, 142 ticks; 21 points carried from 0 to 3
+- **Babies, 6 to 12 months: built on branch `parenting-6-12m`, waiting for the owner's approval of a preview.**
+  `pages/6-12-months.astro` through `web/age-6-12m.ts`, with four topics, each with a first pass, an independent check
+  by a separate session and the fixes applied on 6 Dec 2026: crying and comforting (`web/crying-6-12m.ts`, with a new
+  section on being apart and new faces), feeding behaviour and mealtimes (`web/feeding-6-12m.ts`, 19 points,
+  11 bodies), sleep (`web/sleep-6-12m.ts`, 67 points) and play, bonding and development (`web/play-6-12m.ts`, with a
+  new section "Limits and saying no" under What's normal). 35 new references (owner's copies checksummed again);
+  methods section, `VERIFICATION.md` and `DECISIONS.md` rows. To put to the owner at approval: the feeding scope
+  (behaviour and mealtimes only, no what or how much), and the limits section's theme.
+  Open, needs the owner's Chrome: Brazil's handbook (feeding 6 months to 2 years supports seven points; play) and the
+  6 months to 1 year page of Taiwan's full handbook (walkers, home safety, small parts, shaking), to read in Drive's
+  viewer; the Spanish Paediatric Association's feeding page and WHO's complementary feeding guideline, to save;
+  Singapore's sleep quotes, to re-read. `.FILED` markers for the 35 copies follow once `references.json` is on main.
+- 1–3 years: behaviour and emotions (`web/behaviour-1-3y.ts`, 71 points, 15 bodies) and toilet training
+  (`web/toilet-1-3y.ts`, 58 points, 9 bodies) are on branch `parenting-1-3y`, each with its independent check
+  applied; not on any page; two source questions on behaviour wait for the owner. Next: sleep, play/talking/screens,
+  eating behaviour (these need more owner's copies through Chrome), and the Spanish toilet training page.
+- **Feeding behaviour, 3 to 6 months: live since 6 Dec 2026 (PR 16 merged on the owner's approval).** `web/feeding-3-6m.ts` (31 points, 14 bodies, 142 ticks; 21 points carried from 0 to 3
   months with their bodies counted again, 10 new, among them distracted feeds, growth spurts and what bodies say
   about a baby who seems hungrier or wakes more), on the 3 to 6 months page through `web/age-3-6m.ts`; 7 more
   references (144). First pass from the owner's copies, then an independent check by a separate session the same
@@ -21,9 +36,9 @@ First topic: crying, 0 to 3 months.
   live 0 to 3 months page still counts it on three wind points: decide whether to change that page too); Germany's
   different view on who gives bottle feeds is shown in a note, as on the live 0 to 3 months page; and whether the page
   should also show that bodies differ on when to start solid foods.
-  Next round, needs the owner's Chrome: save Ireland's "When to start weaning" and cluster-feeding pages, NHS "Bottle
-  feeding advice", Raising Children Network on breast refusal and Santé publique France's page for 4 to 6 months, then
-  add their ticks (S2 would become widely agreed). Not re-checked: the points as changed after the check.
+  Next round: Ireland's "When to start weaning" and cluster-feeding pages, NHS "Bottle feeding advice" and Raising
+  Children Network on breast refusal were saved through the owner's Chrome on 6 Dec 2026 and are in the tool folder;
+  Santé publique France's page for 4 to 6 months is still to save; then add their ticks (S2 would become widely agreed). Not re-checked: the points as changed after the check.
 - **Safe-sleep entries carried to 3 to 6 months: re-read one by one (6 Dec 2026)** by a session that wrote none of
   the pages: 38 points, 233 ticks, 20 of 22 copies downloaded and checksummed (Singapore's page not read: too large).
   230 of the 232 ticks checked hold. Six fixes, approved by the owner on 6 Dec 2026 ("Merge PR 13 into main", on a card posted with the
