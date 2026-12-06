@@ -18,10 +18,9 @@ First topic: crying, 0 to 3 months.
   (`web/feeding-6-12m.ts`), sleep (`web/sleep-6-12m.ts`) and play (`web/play-6-12m.ts`). `.FILED` markers made for
   its copies.
   **Additions on branch `parenting-6-12m-more`, waiting for the owner's approval of a preview:** Brazil's handbook
-  (feeding and play), two Spanish Paediatric Association feeding pages and WHO's complementary feeding guideline
-  (`DECISIONS.md`, `VERIFICATION.md`, methods). `.FILED` markers for the three new copies follow the merge.
-  Open: Taiwan's full handbook p. 43 (6 months to 1 year: walkers, home safety, small parts, shaking) and Singapore's
-  sleep quotes, to read in Drive's viewer through the owner's Chrome.
+  (feeding and play), two Spanish Paediatric Association feeding pages, WHO's complementary feeding guideline
+  and Taiwan's full handbook p. 43 (6 months to 1 year; read in Drive's viewer); Singapore's sleep quotes re-checked
+  on its live page (`DECISIONS.md`, `VERIFICATION.md`, methods). `.FILED` markers for the three new copies follow the merge.
 - 1–3 years: behaviour and emotions (`web/behaviour-1-3y.ts`, 71 points, 15 bodies) and toilet training
   (`web/toilet-1-3y.ts`, 58 points, 9 bodies) are on branch `parenting-1-3y`, each with its independent check
   applied; not on any page; two source questions on behaviour wait for the owner. Next: sleep, play/talking/screens,
