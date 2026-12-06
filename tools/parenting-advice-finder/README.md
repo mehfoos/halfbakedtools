@@ -7,8 +7,16 @@ thresholds, medicines, remedies) is never restated, only linked to the bodies' o
 
 First topic: crying, 0 to 3 months.
 
-## Status and next (5 Dec 2026)
+## Status and next (6 Dec 2026)
 
+- **Safe-sleep entries carried to 3 to 6 months: re-read one by one (6 Dec 2026)** by a session that wrote none of
+  the pages: 38 points, 233 ticks, 20 of 22 copies downloaded and checksummed (Singapore's page not read: too large).
+  230 of the 232 ticks checked hold. Six fixes, on branch `parenting-safe-sleep-carry-3-6m`, wait for the owner's
+  approval of the preview and the merge: 1177 off the point on when never to share a bed (X25) and NJi off the cot in
+  your room (X6), both kept in the notes; the tummy-time note (X4) gives the American Academy of Pediatrics' amount as
+  well as WHO's; Health New Zealand's book is cited on X6 and X19; and the methods page says which bodies' safe-sleep
+  text gives no age. Findings C1–C6 and the reading of Taiwan's checklists are in `VERIFICATION.md` and
+  `DECISIONS.md`. Not done: the same citation on the 0 to 3 months page (X19), and a re-check of these fixes.
 - **Live: babies, 3 to 6 months**, since 5 Dec 2026 (the owner approved the preview and the merge of PR 10). Re-check
   against the sources by 5 Dec 2027, or sooner if an error is reported. `pages/3-6-months.astro` with `web/age-3-6m.ts` (crying 50 points, sleep 68, play and development 49),
   `live: true` in `web/bands.ts`, 29 more references (137 in all), and a 3 to 6 months section on the methods page.
@@ -30,8 +38,7 @@ First topic: crying, 0 to 3 months.
   owner on 6 Dec 2026 ("Merge PR 14 into main", on a card posted with the preview link): Brazil added to X10 and X38 (accident list for birth to 6 months, printed p. 61), and
   one sentence on Santé publique France in N1's note. Germany's chart is read and stays unused.
   Not checked by a second session: the changes to crying and play made in answer to the third session's findings,
-  the carried safe-sleep entries one by one, and points that did not change after the topic checks (read
-  twice, not three times). Read on screen or through Drive's text reader and not from a checksum-verified download:
+  and points that did not change after the topic checks (read twice, not three times). Read on screen or through Drive's text reader and not from a checksum-verified download:
   Singapore's two pages (the sleep page could not be opened by the open-items check) and Brazil's handbook (its
   falls line is on printed p. 61). Taiwan's handbook was searched by keyword for play.
   Later round: name the page in the list of flagged sources. (Short body codes in point notes are now spelled out, 5 Dec
