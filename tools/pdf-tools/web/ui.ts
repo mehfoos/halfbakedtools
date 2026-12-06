@@ -44,6 +44,8 @@ import { openPdf, closePdf, drawPage, pageText, pageItems, pagePlaced, pixelsToP
 const utif = async () => { const m = await import("utif2"); return ((m as { default?: typeof m }).default ?? m); };
 type Loaded = { data: SourceData; handle: Handle; usedPassword: boolean; restricted?: boolean };
 const THUMB = 150; // longest side of a preview, in CSS pixels
+/** A magnifying glass, for the button that shows one page larger. */
+const LENS = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M15 15l6 6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>';
 
 export function start(root: HTMLElement, vendor: string, taskSlug: string) {
   const task = taskBySlug(taskSlug);
@@ -302,6 +304,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
           el("span", { className: "from small muted" }, `${s.name}${s.kind === "pdf" ? `, p. ${p.page + 1}` : ""}`),
           notes ? el("span", { className: "note small" }, notes) : ""));
       tile.dataset.i = String(i);
+      if (ok) { const v = el("button", { type: "button", className: "view", title: `Look at page ${i + 1} larger` }); v.setAttribute("aria-label", `Look at page ${i + 1} larger`); v.innerHTML = LENS; v.dataset.view = String(i); tile.append(v); }
       if (ok && can("marks")) { const b = el("button", { type: "button", className: "small edit" }, added ? "Edit additions" : "Add text or picture"); b.dataset.edit = String(i); tile.append(b); }
       if (ok && can("redact")) { const b = el("button", { type: "button", className: "small edit" }, added ? "Check areas" : "Mark areas"); b.dataset.edit = String(i); tile.append(b); }
       if (ok && !thumbs.has(key)) watcher.observe(tile);
@@ -309,6 +312,50 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
     }));
     drawPagers();
   }
+  // ---------- a larger look at one page, in an overlay ----------
+  const view = el("dialog", { className: "viewer sans" });
+  view.setAttribute("aria-label", "Page preview");
+  const viewTitle = el("span", { className: "vtitle" });
+  const viewPrev = el("button", { type: "button", className: "small" }, "‹ Previous");
+  const viewNext = el("button", { type: "button", className: "small" }, "Next ›");
+  const viewClose = el("button", { type: "button", className: "small vclose" }, "Close ✕");
+  const viewBody = el("div", { className: "vbody" });
+  view.append(el("div", { className: "vbar" }, viewTitle, el("span", { className: "vbtns" }, viewPrev, viewNext, viewClose)), viewBody);
+  root.append(view);
+  let viewAt = -1, viewToken = 0;
+  async function openView(i: number) {
+    const p = session.pages[i]; if (!p) return;
+    const s = src(p.src), item = loaded.get(s.sha256); if (!item) return;
+    viewAt = i;
+    const token = ++viewToken;
+    viewTitle.textContent = `Page ${i + 1} of ${session.pages.length}: ${s.name}${s.kind === "pdf" ? `, p. ${p.page + 1}` : ""}`;
+    viewPrev.disabled = i <= 0; viewNext.disabled = i >= session.pages.length - 1;
+    viewBody.replaceChildren(el("p", { className: "small muted" }, "Drawing the page…"));
+    if (!view.open) view.showModal();
+    try {
+      const size = await pageSize(item.handle, p.page, 72);
+      const turned = p.rotate % 180 !== 0;
+      const w = turned ? size.h : size.w, h = turned ? size.w : size.h;
+      const fitCss = Math.min((window.innerWidth - 24) / w, (window.innerHeight - 80) / h);
+      const z = fitCss * Math.min(2.5, window.devicePixelRatio || 1);
+      const c = await drawPage(item.handle, p.page, p.rotate, { pxPerPoint: z, pxPerImagePx: z });
+      if (token !== viewToken) return;
+      c.style.width = `${Math.round(w * fitCss)}px`;
+      c.setAttribute("role", "img"); c.setAttribute("aria-label", viewTitle.textContent);
+      const added = p.marks?.length ?? 0;
+      viewBody.replaceChildren(c, ...(added ? [el("p", { className: "small muted" }, `Additions and marked areas are not shown here (${added}).`)] : []));
+    } catch (e) { console.error(e); if (token === viewToken) viewBody.replaceChildren(el("p", {}, "No preview for this page.")); }
+  }
+  viewPrev.onclick = () => openView(viewAt - 1);
+  viewNext.onclick = () => openView(viewAt + 1);
+  viewClose.onclick = () => view.close();
+  view.addEventListener("click", (e) => { if (e.target === view || e.target === viewBody) view.close(); });   // tap outside the page
+  view.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft" && viewAt > 0) openView(viewAt - 1);
+    else if (e.key === "ArrowRight" && viewAt < session.pages.length - 1) openView(viewAt + 1);
+  });
+  view.addEventListener("close", () => { viewToken++; viewBody.replaceChildren(); });
+
   /** Show the screen that holds page `index` (0-based), e.g. after moving it. */
   function showPage(index: number) { const s = screenOf(index, per()); if (s !== screen) { screen = s; drawGrid(); } }
   function drawPagers() {
@@ -762,6 +809,8 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
 
   // selection: click, shift-click for a range
   grid.addEventListener("click", (e) => {
+    const viewBtn = (e.target as Element).closest<HTMLElement>("[data-view]");
+    if (viewBtn) return void openView(Number(viewBtn.dataset.view));
     const editBtn = (e.target as Element).closest<HTMLElement>("[data-edit]");
     if (editBtn && !busy) return void editor?.open(Number(editBtn.dataset.edit));
     const tile = (e.target as Element).closest<HTMLElement>(".tile");
