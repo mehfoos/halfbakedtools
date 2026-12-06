@@ -142,9 +142,9 @@ export const POINTS: Point[] = [
   {"id": "H3", "section": "help", "text": "Get advice if your child's distress at separation is severe, lasts for weeks or stops them doing everyday things.", "says": {"NHS": ["nhs-separation-anxiety"], "HSE": ["hse-separation-anxiety"], "AAP": ["aap-separation-anxiety"], "RCN": ["rcn-separation-anxiety"]}, "range": {"AAP": "no age given"}},
 ];
 
-// "behaviour" is a proposed new theme ("Behaviour and tantrums"): it isn't in themes.ts yet, which the 6–12 months
+// "behaviour" is a proposed new theme ("Behaviour and limits"): it isn't in themes.ts yet, which the 6–12 months
 // work owns until its band is merged. Until then the sections are typed loosely here and cast in TOPIC.
-export const PROPOSED_THEME = { id: "behaviour", title: "Behaviour and tantrums", blurb: "Tantrums, biting and hitting, limits, and helping with big feelings" };
+export const PROPOSED_THEME = { id: "behaviour", title: "Behaviour and limits", blurb: "Tantrums, biting and hitting, limits, and helping with big feelings" };
 export const SECTIONS: { id: Section; theme: ThemeId | "behaviour"; title: string; intro?: string }[] = [
   { id: "expect", theme: "normal", title: "Behaviour and feelings", intro: "What bodies describe as usual between the first and third birthdays. Ages are given where a body's page is only about part of that time." },
   { id: "prevent", theme: "behaviour", title: "Day to day: heading off trouble", intro: "Ways bodies suggest to make difficult moments less likely." },
