@@ -159,6 +159,9 @@ export const TOPIC: TopicModule<BodyCode, Section> = {
 // The safeguard for wide age bands (see the header). SPANS: for each point and counted body, the ages in months
 // [from, to) of the body's pages that make the claim; null = the page gives no age. Checked by the test.
 export const BAND_MONTHS: [number, number] = [12, 36];
+// The months a point's agreement must hold for without stating an age in its own text: the whole band, unless the
+// topic as a whole is for part of it, which a section intro then says (TOPIC_AGE).
+export const TOPIC_AGE: { from: number; to: number; words: string } | null = null;
 export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | null)[]>>> = {
   "N1": {"NHS": [[12, 36], [12, 48]], "HSE": [[12, 48]], "AAP": [[12, 36]], "RCN": [[12, 36]], "NL": [[18, 48], [24, 48]], "AEP": [[24, 36], [24, 48]], "NZFH": [[18, 48]], "1177": [[24, 156]], "HNZ": [[24, 36]]},
   "N2": {"NHS": [[12, 36], [12, 48]], "HSE": [[12, 48], null], "AAP": [[12, 36], [24, 36]], "RCN": [[12, 36]], "NL": [[18, 48], [24, 48]], "AEP": [[24, 48]], "NZFH": [[18, 48]], "1177": [[24, 36], [24, 156]], "HPB": [[24, 36]]},
@@ -277,8 +280,8 @@ export const NOT_COUNTED_SPANS: Record<string, Partial<Record<BodyCode, { spans:
   "F2": {"1177": {"spans": [[12, 24]]}},
   "S1": {"HPB": {"spans": [[24, 36]]}},
 };
-// Points whose agreement holds for only part of 1 to 3 years: the months it holds for, and the words in the text
-// that state the age.
+// Points whose agreement holds for only part of 1 to 3 years (or of the topic's own age): the months it holds for,
+// and the words in the text that state the age.
 export const AGE_STATED: Record<string, { from: number; to: number; words: string }> = {"N9": {"from": 24, "to": 36, "words": "2-year-olds"}, "P6t": {"from": 24, "to": 36, "words": "said about 2-year-olds"}, "P12b": {"from": 12, "to": 24, "words": "said about 1-year-olds"}, "T5": {"from": 24, "to": 36, "words": "2-year-old"}, "T8": {"from": 18, "to": 36, "words": "said about children from about 18 months"}, "D2": {"from": 24, "to": 36, "words": "2-year-olds"}, "F2": {"from": 18, "to": 36, "words": "said about children from about 18 months"}, "S8": {"from": 12, "to": 24, "words": "said about 1-year-olds"}, "S9": {"from": 24, "to": 36, "words": "said about 2-year-olds"}};
 
 // Freshness rule (scope doc): pages with no date, or older than 10 years, are flagged on the site.

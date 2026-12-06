@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   TOPIC, POINTS, BODIES, FRESHNESS_FLAGS, NEW_REFERENCES, labelFor, bodiesOf, refsOf, BODY,
-  SPANS, NOT_COUNTED, NOT_COUNTED_SPANS, AGE_STATED, BAND_MONTHS, type BodyCode,
+  SPANS, NOT_COUNTED, NOT_COUNTED_SPANS, AGE_STATED, BAND_MONTHS, TOPIC_AGE,
 } from "./behaviour-1-3y.ts";
 
 const ids = (JSON.parse(readFileSync(new URL("../references.json", import.meta.url), "utf8")).sources as { id: string }[]).map((r) => r.id);
@@ -75,6 +75,7 @@ test("behaviour 1–3y safeguard: a point states the age when its agreement hold
       ...bodiesOf(p.says).map((c) => ({ spans: SPANS[p.id][c]!, side: p.differ?.findIndex((d) => d.bodies.includes(c)) })),
       ...Object.values(NOT_COUNTED_SPANS[p.id] ?? {}) as { spans: Span[]; side?: number }[],
     ];
+    const NEED = TOPIC_AGE ? MONTHS.filter((m) => m >= TOPIC_AGE.from && m < TOPIC_AGE.to) : MONTHS;
     const holds = MONTHS.filter((m) => {
       const here = all.filter((b) => covers(b.spans, m));
       if (p.differ) return p.differ.every((_, i) => here.filter((b) => b.side === i).length >= 2);
@@ -82,11 +83,12 @@ test("behaviour 1–3y safeguard: a point states the age when its agreement hold
     });
     assert.ok(holds.length > 0, `${p.id}: holds at no age`);
     const stated = AGE_STATED[p.id];
-    if (holds.length === MONTHS.length) { assert.equal(stated, undefined, `${p.id}: states an age but holds for the whole band`); continue; }
+    if (NEED.every((m) => holds.includes(m))) { assert.equal(stated, undefined, `${p.id}: states an age but holds for the whole band or topic age`); continue; }
     assert.ok(stated, `${p.id}: holds only for months ${holds[0]} to ${holds.at(-1)! + 1}, so its text must state the age`);
     assert.equal(holds.at(-1)! - holds[0] + 1, holds.length, `${p.id}: the months it holds for have a gap`);
     assert.deepEqual([stated.from, stated.to], [holds[0], holds.at(-1)! + 1], `${p.id}: stated months`);
     assert.ok(p.text.includes(stated.words), `${p.id}: the text doesn't contain "${stated.words}"`);
   }
   for (const id of Object.keys(AGE_STATED)) assert.ok(POINTS.some((p) => p.id === id), `${id}: unknown point in AGE_STATED`);
+  if (TOPIC_AGE) assert.ok(TOPIC.sections.some((s) => (s.intro ?? "").includes(TOPIC_AGE.words)), "no section intro states the age the topic is for");
 });
