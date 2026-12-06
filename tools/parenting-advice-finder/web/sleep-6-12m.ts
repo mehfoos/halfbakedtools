@@ -165,19 +165,9 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "unicef-baby-sleep", body: "UNICEF", flag: "no date shown" },
   { ref: "cfa-safe-sleep", body: "CFA", flag: "no date shown" },
   { ref: "ucc-hola-bebe", body: "UY", flag: "no date shown; the PDF was made in October 2019" },
+  { ref: "aep-bebe-8-12m", body: "AEP", flag: "no date shown" },
 ];
 
-// References this module cites that references.json doesn't hold yet (owner's copies saved and checksummed 5 and 6 Dec 2026;
-// ledger: project file parenting/6-12m/owner-copies-6-12m.tsv). They move into references.json with the band page.
-export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "hse-sleep-6m-2y", file: "hse_sleep-needs-6-months-2-years.html" },
-  { id: "hse-bedtime-routines-0-2y", file: "hse_bedtime-routines-0-2-years.html" },
-  { id: "hse-naps", file: "hse_naps-babies-and-toddlers.html" },
-  { id: "rcn-responsive-settling-6-18m", file: "rcn_responsive-settling-6-18m.html" },
-  { id: "rcn-night-weaning", file: "rcn_night-weaning.html" },
-  { id: "rcn-bedtime-routines", file: "rcn_bedtime-routines.html" },
-  { id: "aep-recomendaciones-sueno", file: "aep_recomendaciones-sueno-lactantes.html" },
-  { id: "hse-back-to-sleep-6m-plus", file: "hse_back-to-sleep-6-months-plus.html" },
-  { id: "hse-sleep-through-night", file: "hse_help-child-sleep-through-night.html" },
-  { id: "aep-bebe-8-12m", file: "aep_bebe-8-12-meses.html" },
-];
+// References this module cites that references.json doesn't hold yet: none since the 6–12 months page was built
+// (6 Dec 2026); the owner's copies and their SHA-256 are in references.json.
+export const NEW_REFERENCES: { id: string; file: string }[] = [];

@@ -169,18 +169,10 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "unicef-science-of-play", body: "UNICEF", flag: "no date shown" },
   { ref: "hpb-screen-use", body: "HPB", flag: "no date shown" },
   { ref: "ucc-hola-bebe", body: "UY", flag: "no date shown; the PDF was made in October 2019" },
+  { ref: "nji-baby-motoriek", body: "NL", flag: "no date shown" },
+  { ref: "aap-language-8-12m", body: "AAP", flag: "last updated in 2009, so older than 10 years" },
 ];
 
-// References this module cites that references.json doesn't hold yet (owner's copies saved and checksummed 5 and
-// 6 Dec 2026; ledger: project file parenting/6-12m/owner-copies-6-12m.tsv). They move into references.json with the
-// band page.
-export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "hse-play-6-12m", file: "hse_play-6-12-months.html" },
-  { id: "hse-babys-mental-health", file: "hse_your-babys-mental-health.html" },
-  { id: "aap-movement-8-12m", file: "aap_movement-8-12m.html" },
-  { id: "aap-cognitive-8-12m", file: "aap_cognitive-8-12m.html" },
-  { id: "aap-language-8-12m", file: "aap_language-8-12m.html" },
-  { id: "aap-emotional-social-9m", file: "aap_emotional-social-9-months.html" },
-  { id: "nji-baby-motoriek", file: "nji_baby-motorische-ontwikkeling.html" },
-  { id: "se-1177-utveckling-6-12m", file: "1177_barnets-utveckling-6-12-manader.html" },
-];
+// References this module cites that references.json doesn't hold yet: none since the 6–12 months page was built
+// (6 Dec 2026); the owner's copies and their SHA-256 are in references.json.
+export const NEW_REFERENCES: { id: string; file: string }[] = [];

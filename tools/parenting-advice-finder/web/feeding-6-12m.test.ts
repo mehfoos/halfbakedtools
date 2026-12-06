@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { TOPIC, POINTS, BODIES, FRESHNESS_FLAGS, NEW_REFERENCES, labelFor, bodiesOf, refsOf, BODY } from "./feeding-6-12m.ts";
+import { TOPIC, POINTS, BODIES, SIGNPOSTS, FRESHNESS_FLAGS, NEW_REFERENCES, labelFor, bodiesOf, refsOf, BODY } from "./feeding-6-12m.ts";
 
 const ids = (JSON.parse(readFileSync(new URL("../references.json", import.meta.url), "utf8")).sources as { id: string }[]).map((r) => r.id);
 const fresh = NEW_REFERENCES.map((r) => r.id);
@@ -29,7 +29,9 @@ test("feeding 6–12m: every point names its bodies and only their own reference
     }
   }
   for (const b of BODIES) for (const r of b.refs) {
-    assert.ok(POINTS.some((p) => b.code in p.says && refsOf(p.says, b.code).includes(r)), `${r} is never cited`);
+    // A page can be cited by the signpost alone (HSE "How to start weaning", which counts on no point: see DECISIONS.md).
+    const cites = (says: Record<string, string[] | true>) => b.code in says && refsOf(says as never, b.code).includes(r);
+    assert.ok(POINTS.some((p) => cites(p.says)) || SIGNPOSTS.some((s) => cites(s.says)), `${r} is never cited`);
   }
 });
 

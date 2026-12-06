@@ -155,25 +155,13 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "nji-baby-huilen", body: "NL", flag: "no date shown" },
   { ref: "unicef-why-babies-cry", body: "UNICEF", flag: "no date shown" },
   { ref: "ucc-hola-bebe", body: "UY", flag: "no date shown; the PDF was made in October 2019" },
+  { ref: "nji-baby-scheidingsangst", body: "NL", flag: "no date shown" },
+  { ref: "nji-baby-eenkennigheid", body: "NL", flag: "no date shown" },
+  { ref: "aep-bebe-8-12m", body: "AEP", flag: "no date shown" },
+  { ref: "aep-miedos-fobias", body: "AEP", flag: "no date shown" },
   { ref: "unicef-separation-anxiety", body: "UNICEF", flag: "no date shown" },
 ];
 
-// References this module cites that references.json doesn't hold yet (owner's copies saved and checksummed 5 and
-// 6 Dec 2026; ledgers: project files parenting/6-12m/owner-copies-6-12m.tsv and, for the last three, which the 1–3
-// years work saved, parenting/1-3y/owner-copies-1-3y.tsv). They move into references.json with the band page.
-export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "nhs-separation-anxiety", file: "nhs_separation-anxiety.html" },
-  { id: "aap-emotional-social-9m", file: "aap_emotional-social-9-months.html" },
-  { id: "rcn-separation-anxiety", file: "rcn_separation-anxiety.html" },
-  { id: "rcn-fear-of-strangers", file: "rcn_fear-of-strangers.html" },
-  { id: "nji-baby-scheidingsangst", file: "nji_baby-scheidingsangst.html" },
-  { id: "nji-baby-eenkennigheid", file: "nji_baby-eenkennigheid.html" },
-  { id: "se-1177-utveckling-6-12m", file: "1177_barnets-utveckling-6-12-manader.html" },
-  { id: "hse-milestones-7-12m", file: "hse_milestones-7-12-months.html" },
-  { id: "hse-separation-anxiety", file: "hse_separation-anxiety.html" },
-  { id: "cps-children-and-fears", file: "cps_children-and-fears.html" },
-  { id: "aap-separation-anxiety", file: "aap_separation-anxiety.html" },
-  { id: "unicef-separation-anxiety", file: "unicef_managing-child-separation-anxiety.html" },
-  { id: "aep-bebe-8-12m", file: "aep_bebe-8-12-meses.html" },
-  { id: "aep-miedos-fobias", file: "aep_miedos-fobias-en-infancia.html" },
-];
+// References this module cites that references.json doesn't hold yet: none since the 6–12 months page was built
+// (6 Dec 2026); the owner's copies and their SHA-256 are in references.json.
+export const NEW_REFERENCES: { id: string; file: string }[] = [];
