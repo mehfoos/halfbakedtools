@@ -133,6 +133,12 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
               <p>These are outside this page's scope, so this site doesn't restate them. These bodies' own feeding pages go into more detail: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
             </div>
           )}
+          {sp?.kind === "solids" && (
+            <div class="signpost sans">
+              <p><strong>When to start solid foods, the signs that a baby is ready and what to offer are for your health visitor, nurse or doctor.</strong></p>
+              <p>These are outside this page's scope, so this site doesn't restate them. These bodies' own pages cover them: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+            </div>
+          )}
           {sp?.kind === "development" && (
             <div class="signpost sans">
               <p><strong>If you're worried about how your baby is developing, moving or hearing, talk to your doctor or child health nurse.</strong></p>
