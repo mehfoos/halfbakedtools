@@ -1711,7 +1711,7 @@
       "ownerCopy": [
         {
           "file": "hc-fg_orange-tofu-pockets.html",
-          "pending": true
+          "sha256": "6907c9ea2e51c4f8bd32c6b439646caace8e8fa8ff97ff9470ca840188025733"
         }
       ]
     },
@@ -1732,7 +1732,7 @@
       "ownerCopy": [
         {
           "file": "hc-fg_multigrain-congee-shiitake-ginger-scallion.html",
-          "pending": true
+          "sha256": "a99e2f61fcbb0c300de1a4adc4861fc9e4d755c8e793347f1048b4016244ffa3"
         }
       ]
     },

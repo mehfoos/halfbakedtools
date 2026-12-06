@@ -17,10 +17,8 @@ visitors build their own day and see how it measures up. Live at https://halfbak
   https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 14; build with `SITE_BASE="/__BASE__/"`, relative paths).
   A vegan day now finds a recipe combination (about 2 s); EU defaults and a vegan man of 60 still reach the 10 s limit.
 - **Export to HTML (5 Dec, 14:00):** "Export plan as HTML" in a "More" menu on each suggested option (one offline file: foods, results, recipes, notes, settings, cited references; no scripts, a policy blocking all loads). Owner approved the sample file; in a pull request. Not yet offered for "Build my own".
-- **Pending (6 Dec):** owner's copies `hc-fg_orange-tofu-pockets.html` and
-  `hc-fg_multigrain-congee-shiitake-ginger-scallion.html` (batch 12; references marked pending). Their ingredient
-  lines were read through the web reader twice; compare them with the pages in the owner's Chrome when saving the
-  copies. All earlier recipe pages have filed copies, and their lines were compared in Chrome on 5 Dec.
+- **Owner's copies (6 Dec):** every recipe page has a filed owner's copy; none is pending. Each recipe's ingredient
+  lines and servings have been compared with its page in the owner's Chrome and match (batch 12 on 6 Dec).
 - **Not doing (5 Dec):** cooking losses for recipe vitamins. Recipes keep the tables' raw values, as the methods page
   says (`DECISIONS.md`, 2026-12-05).
 - **Next:** more published recipes in batches (NHS Healthier Families has 184; USDA MyPlate Kitchen allows reuse with
