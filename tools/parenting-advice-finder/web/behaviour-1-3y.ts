@@ -312,7 +312,6 @@ export const NEW_REFERENCES: { id: string; file: string }[] = [
   { id: "hse-behaviour-problems", file: "hse_child-behaviour-problems.html" },
   { id: "hse-development-1-2y", file: "hse_support-development-1-2-years.html" },
   { id: "hse-development-2-5y", file: "hse_support-development-2-5-years.html" },
-  { id: "hse-separation-anxiety", file: "hse_separation-anxiety.html" },
   { id: "aap-temper-tantrums", file: "aap_temper-tantrums.html" },
   { id: "aap-disciplining-your-child", file: "aap_disciplining-your-child.html" },
   { id: "aap-time-outs", file: "aap_time-outs-101.html" },
@@ -323,7 +322,6 @@ export const NEW_REFERENCES: { id: string; file: string }[] = [
   { id: "aap-emotional-2y", file: "aap_emotional-development-2-year-olds.html" },
   { id: "aap-social-1y", file: "aap_social-development-1-year-olds.html" },
   { id: "aap-social-2y", file: "aap_social-development-2-year-olds.html" },
-  { id: "aap-separation-anxiety", file: "aap_separation-anxiety.html" },
   { id: "cps-positive-discipline", file: "cps_positive-discipline-young-children.html" },
   { id: "cps-busy-toddler", file: "cps_your-busy-toddler.html" },
   { id: "rcn-tantrums", file: "rcn_tantrums.html" },
@@ -355,6 +353,4 @@ export const NEW_REFERENCES: { id: string; file: string }[] = [
   { id: "unicef-discipline", file: "unicef_how-discipline-your-child.html" },
   { id: "hpb-coping-2-year-old", file: "hpb_coping-with-2-year-old.html" },
   { id: "hpb-toddler-19-24m", file: "hpb_toddler-19-24-months.html" },
-  { id: "nhs-separation-anxiety", file: "nhs_separation-anxiety.html" },
-  { id: "rcn-separation-anxiety", file: "rcn_separation-anxiety.html" },
 ];
