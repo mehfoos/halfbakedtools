@@ -16,12 +16,13 @@ import type { ThemeId } from "./themes.ts";
 import { helpers, type Body as BodyOf, type Point as PointOf, type TopicModule } from "./points.ts";
 
 export type BodyCode =
-  | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "NL" | "SST" | "AEP" | "SPF" | "NZFH" | "HPB" | "1177" | "HNZ" | "TWN" | "UY"
-  | "CFA" | "UNICEF" | "WHO";
+  | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "NL" | "SST" | "AEP" | "SPF" | "NZFH" | "HPB" | "1177" | "HNZ" | "BR" | "TWN"
+  | "UY" | "CFA" | "UNICEF" | "WHO";
 export type Body = BodyOf<BodyCode>;
 
-// One entry per independent body. Brazil is not counted at this age: its sleep text is in the newborn part of the
-// handbook. HSE's newborn sleep page, RCN's newborn sleep page, UNICEF's newborn sleep page and the New Zealand
+// One entry per independent body. Brazil's sleep text is in the newborn part of its handbook, so it is counted only
+// for two lines in the handbook's accident list for birth to 6 months (printed p. 61): X10 and X38, added by the
+// open-items check of 6 Dec 2026. HSE's newborn sleep page, RCN's newborn sleep page, UNICEF's newborn sleep page and the New Zealand
 // 0–3 months poster are not cited here, because they are written for younger babies.
 export const BODIES: Body[] = [
   { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-helping-baby-sleep", "nhs-sids"] },
@@ -37,6 +38,7 @@ export const BODIES: Body[] = [
   { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-baby-sleep"] },
   { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-barns-somn", "se-1177-plotslig-spadbarnsdod"] },
   { code: "HNZ", name: "Health New Zealand (Te Whatu Ora)", country: "New Zealand", refs: ["healthnz-he7012", "healthnz-he1099"] },
+  { code: "BR", name: "Ministry of Health (Ministério da Saúde)", country: "Brazil", refs: ["br-caderneta-crianca-7ed"] },
   { code: "TWN", name: "Health Promotion Administration", country: "Taiwan", refs: ["hpa-child-health-handbook-2026"] },
   { code: "UY", name: "Uruguay Crece Contigo and the Ministry of Public Health", country: "Uruguay", refs: ["ucc-hola-bebe"] },
   { code: "CFA", name: "Children and Families Agency", country: "Japan", refs: ["cfa-safe-sleep"] },
@@ -46,7 +48,7 @@ export const BODIES: Body[] = [
 
 export const { BODY, bodiesOf, refsOf, labelFor } = helpers(BODIES);
 // Bodies whose pages are not in English: their points were translated by this site (shown with a caveat).
-export const TRANSLATED: BodyCode[] = ["NL", "SST", "AEP", "SPF", "NZFH", "1177", "TWN", "UY", "CFA"];
+export const TRANSLATED: BodyCode[] = ["NL", "SST", "AEP", "SPF", "NZFH", "1177", "BR", "TWN", "UY", "CFA"];
 
 export type Section =
   | "normal" | "nightfeeds" | "settling" | "daynight" | "yourself" | "help"
@@ -144,7 +146,9 @@ export const POINTS: Point[] = [
     },
     // Santé publique France is not counted: its sentence describes a 5 to 6 hour stretch (see W3), not when feeds can
     // stop. 1177 is then the only body with an earlier age: one body's view, in the note (DECISIONS.md, 5 Dec 2026).
-    note: "No body says you must stop night feeds at any age. One body's view differs: Sweden's 1177 says that from 4 to 6 months babies don't usually need food at night, as long as they are gaining enough weight, and that you can go on feeding at night. Whether your baby is gaining enough weight is for your health visitor, nurse or doctor." },
+    // The note gives the whole French sentence, feeding included (open-items check, 6 Dec 2026). Its sentence on
+    // weight gain is this site's own signpost, not a body's words (DECISIONS.md, 6 Dec 2026).
+    note: "No body says you must stop night feeds at any age. One body's view differs: Sweden's 1177 says that from 4 to 6 months babies don't usually need food at night, as long as they are gaining enough weight, and that you can go on feeding at night. Whether your baby is gaining enough weight is for your health visitor, nurse or doctor. Santé publique France doesn't say when night feeds can stop: it describes most babies, at around 3 to 4 months, gradually no longer waking and feeding at night and sleeping 5 to 6 hours in a row, and says this varies a lot from child to child and can take several more months." },
   { id: "N2", section: "nightfeeds", text: "If your baby wakes at night and is hungry, feed them.",
     says: { HSE: HBOTH, RCN: RSET, AEP: AEPS, SPF: T, HPB: T },
     range: { HSE: "3 to 6 months / 0 to 6 months", RCN: "3 to 6 months", AEP: NONE, SPF: NONE, HPB: "4 to 6 months" },
@@ -316,15 +320,16 @@ export const POINTS: Point[] = [
   {"id":"X7","section":"where","safety":true,"text":"Use a firm, flat mattress that fits the cot, with a fitted sheet.","says":{"1177":["se-1177-plotslig-spadbarnsdod"],"NHS":["nhs-sids"],"HSE":["hse-cot-death"],"AAP":["aap-safe-sleep"],"CPS":["cps-safe-sleep"],"RCN":["rcn-safe-sleep"],"SST":["sst-forebyg-vuggedoed-2023"],"AEP":["aep-smsl"],"SPF":["spf-sommeil-bebe"],"HNZ":["healthnz-he1099"],"TWN":["hpa-child-health-handbook-2026"],"UY":["ucc-hola-bebe"],"CFA":["cfa-safe-sleep"],"UNICEF":["unicef-baby-sleep"]},"carriedFrom":{"band":"0-3m","topic":"sleep","id":"X7"}},
   {"id":"X31","section":"where","safety":true,"text":"Use a cot that meets safety standards, and follow its instructions.","says":{"AAP":["aap-safe-sleep"],"CPS":["cps-safe-sleep"],"RCN":["rcn-safe-sleep"],"SPF":["spf-sommeil-bebe"],"CFA":["cfa-safe-sleep"]},"carriedFrom":{"band":"0-3m","topic":"sleep","id":"X31"}},
   { id: "X38", section: "where", safety: true, text: "As your baby becomes more mobile, check the cot is still safe.",
-    says: { "1177": SE, HNZ: NZB },
-    range: { "1177": "4 to 11 months", HNZ: "6 weeks to 6 months" },
+    says: { "1177": SE, HNZ: NZB, BR: T },
+    range: { "1177": "4 to 11 months", HNZ: "6 weeks to 6 months", BR: "birth to 6 months" },
     detail: {
       "1177": "So your baby can't fall out, a cot with a lowered base and high sides is good.",
       HNZ: "Bars between 50 mm and 95 mm apart, a mattress that fits with no gaps, and the cot away from blind and curtain cords.",
+      BR: "Give the cot and playpen high side rails, with bars at most 6 cm apart.",
     } },
   {"id":"X8","section":"bedding","safety":true,"text":"Don't use nests, pods, positioners, wedges or inclined sleepers.","says":{"NHS":["nhs-sids"],"HSE":["hse-cot-death"],"AAP":["aap-safe-sleep"],"CPS":["cps-safe-sleep"],"RCN":["rcn-safe-sleep"],"CFA":["cfa-safe-sleep"]},"note":"Nursing pillows: Singapore's Health Promotion Board says don't let your baby fall asleep on nursing pillows or pillow-like lounging pads; American Academy of Pediatrics says don't use products for sleep that aren't sold for infant sleep, and its examples are a branded nursing pillow and a branded lounger. Hammocks: Canadian Paediatric Society lists baby hammocks among products it doesn't recommend for sleep, and Singapore's Health Promotion Board says baby hammocks and sarong cradles aren't safe for babies to sleep in unsupervised. Canadian Paediatric Society also lists bedside sleepers that attach to an adult bed.","carriedFrom":{"band":"0-3m","topic":"sleep","id":"X8"}},
   {"id":"X9","section":"bedding","safety":true,"text":"Keep the cot clear: no pillows, duvets, bumpers, soft toys or loose bedding.","says":{"NHS":["nhs-sids"],"HSE":["hse-cot-death"],"AAP":["aap-safe-sleep"],"CPS":["cps-safe-sleep"],"RCN":["rcn-safe-sleep"],"SST":["sst-forebyg-vuggedoed-2023"],"AEP":["aep-smsl"],"SPF":["spf-sommeil-bebe"],"NZFH":["nzfh-schlaf"],"HNZ":["healthnz-he1099"],"TWN":["hpa-child-health-handbook-2026"],"UY":["ucc-hola-bebe"],"CFA":["cfa-safe-sleep"],"UNICEF":["unicef-baby-sleep"]},"note":"Danish Health Authority: no pillow, loose blankets or toys; it suggests a light baby duvet (see the blankets point). American Academy of Pediatrics: no weighted blankets, sleepers, swaddles or other weighted objects on or near your baby. Surfaces: Raising Children Network lists sheepskin or lamb's wool underlays, beanbags and waterbeds as unsafe to sleep on; National Centre for Early Prevention says pillows and fur rugs don't belong in a baby's bed.","carriedFrom":{"band":"0-3m","topic":"sleep","id":"X9"}},
-  {"id":"X10","section":"bedding","safety":true,"text":"Keep your baby's face and head uncovered.","says":{"1177":["se-1177-plotslig-spadbarnsdod"],"NHS":["nhs-sids"],"HSE":["hse-cot-death"],"RCN":["rcn-safe-sleep"],"SPF":["spf-sommeil-bebe"],"HNZ":["healthnz-he1099"],"TWN":["hpa-child-health-handbook-2026"],"UY":["ucc-hola-bebe"],"UNICEF":["unicef-baby-sleep"]},"carriedFrom":{"band":"0-3m","topic":"sleep","id":"X10"}},
+  {"id":"X10","section":"bedding","safety":true,"text":"Keep your baby's face and head uncovered.","says":{"1177":["se-1177-plotslig-spadbarnsdod"],"NHS":["nhs-sids"],"HSE":["hse-cot-death"],"RCN":["rcn-safe-sleep"],"SPF":["spf-sommeil-bebe"],"HNZ":["healthnz-he1099"],"BR":["br-caderneta-crianca-7ed"],"TWN":["hpa-child-health-handbook-2026"],"UY":["ucc-hola-bebe"],"UNICEF":["unicef-baby-sleep"]},"range":{"BR":"birth to 6 months"},"carriedFrom":{"band":"0-3m","topic":"sleep","id":"X10"}},
   {"id":"X11","section":"bedding","safety":true,"text":"Put your baby feet to foot: feet at the bottom of the cot.","says":{"NHS":["nhs-sids"],"HSE":["hse-cot-death"],"RCN":["rcn-safe-sleep"],"SST":["sst-forebyg-vuggedoed-2023"]},"carriedFrom":{"band":"0-3m","topic":"sleep","id":"X11"}},
   {"id":"X12","section":"bedding","safety":true,"text":"Blankets: bodies differ on whether a light blanket can be used.","says":{"NHS":["nhs-sids"],"HSE":["hse-cot-death"],"AAP":["aap-safe-sleep"],"CPS":["cps-safe-sleep"],"RCN":["rcn-safe-sleep"],"SST":["sst-forebyg-vuggedoed-2023"],"SPF":["spf-sommeil-bebe"],"UY":["ucc-hola-bebe"],"CFA":["cfa-safe-sleep"]},"differ":[{"text":"No blankets.","bodies":["AAP","CPS","SPF","CFA"]},{"text":"A light blanket, or a light baby duvet, can be used.","bodies":["NHS","HSE","RCN","SST","UY"]}],"note":"Bodies that allow a blanket say it must not be loose. Health Service Executive: tuck blankets in loosely but securely, no higher than your baby's shoulders, with your baby's feet at the foot of the cot. NHS: no loose blankets. Raising Children Network: lightweight coverings tucked in securely at your baby's chest level, with their feet at the bottom of the cot, or a safe infant sleeping bag instead. Danish Health Authority: avoid loose blankets; a light baby duvet that fits the cot.","detail":{"SST":"A light baby duvet the baby can kick off.","UY":"Make sure the head can't slip under the blanket or sheet, so it assumes one is used."},"carriedFrom":{"band":"0-3m","topic":"sleep","id":"X12"}},
   {"id":"X13","section":"bedding","safety":true,"text":"If you use a baby sleeping bag, make sure it's the right size so your baby can't slip down inside.","says":{"CPS":["cps-safe-sleep"],"SPF":["spf-sommeil-bebe"],"NZFH":["nzfh-schlaf"]},"carriedFrom":{"band":"0-3m","topic":"sleep","id":"X13"}},
