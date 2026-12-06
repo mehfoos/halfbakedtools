@@ -1,0 +1,452 @@
+{
+  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". Each needs 'url', 'accessed' (ISO date the original was last read) and 'ownerCopy' ([{\"file\": ..., \"sha256\": ...}]). 'accessed' here is the date the owner's copy was saved or last read. Title style: 'quoted' for web pages and tables; 'italic' for books and booklets.",
+  "sources": [
+    {
+      "id": "who-motor-windows-table",
+      "pre": "World Health Organization,",
+      "title": "Windows of achievement for six gross motor milestones",
+      "style": "quoted",
+      "post": "Table on WHO's child growth standards pages (motor development milestones). No date on the table; it cites <i>Acta Paediatrica Supplement</i>, vol. 450, pp. 86–95, 2006.",
+      "url": "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/motor-development-milestones/mm_windows_table.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "WHO's bounds for sitting, crawling, standing and walking",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "who_motor-milestones-windows-table.pdf",
+          "sha256": "732bc03d9b8e6e98fb6263e4f0ea539df7ddba82abfb2062b430389c9ef9fb6c"
+        }
+      ]
+    },
+    {
+      "id": "who-motor-percentiles-table",
+      "pre": "World Health Organization,",
+      "title": "Percentiles and mean in days and months for six gross motor milestones",
+      "style": "quoted",
+      "post": "Table on WHO's child growth standards pages (motor development milestones), 3 pp. No date on the table; it cites <i>Acta Paediatrica Supplement</i>, vol. 450, pp. 86–95, 2006.",
+      "url": "https://cdn.who.int/media/docs/default-source/child-growth/child-growth-standards/indicators/motor-development-milestones/mm_percentiles_table.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "WHO's 50th, 75th and 90th percentiles, and the 1st and 99th that its bounds equal",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "who_motor-milestones-percentiles-table.pdf",
+          "sha256": "aa6c3a1cacb4f7662d04f08f1a411e6b6010bdf04aae96ec3fba0b7d7e37323f"
+        }
+      ]
+    },
+    {
+      "id": "hpb-health-booklet",
+      "pre": "Health Promotion Board,",
+      "title": "Health Booklet",
+      "style": "italic",
+      "post": "Singapore's child health booklet, linked from HealthHub's Child Health Booklet page. Developmental checklists, printed pp. 12, 17, 22 and 27; what the ages mean, PDF p. 2. No date in the text; the file's properties say Dec. 2025.",
+      "url": "https://www.healthhub.sg/programmes/parent-hub/child-health-booklet",
+      "licence": "Not yet checked",
+      "usedFor": "Singapore's 90% ages and its general line on milestones not achieved",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "hpb_child-health-booklet-2025-12.pdf",
+          "sha256": "a7d6a68931248f088eb2ba62cc126ac5a4f05bcc562502f32e3363bd1a213c20"
+        },
+        {
+          "file": "hpb_parent-hub-child-health-booklet.html",
+          "sha256": "40a1e20aad6fde483ede0e79b91aae1776c7b55276979282210b8d64f59619a7",
+          "label": "The page that links the booklet (11.4 MB). Its checksum is the one the browser reported when saving; the file is too large to download again and check, and nothing is taken from it."
+        }
+      ]
+    },
+    {
+      "id": "cdc-milestone-checklists",
+      "pre": "Centers for Disease Control and Prevention,",
+      "title": "Milestone Checklists",
+      "style": "italic",
+      "post": "Learn the Signs. Act Early. 24 pp. No date in the text; the file's properties say 2025. Checklists for 6, 9, 12, 15 and 18 months: PDF pp. 5–14.",
+      "url": "https://www.cdc.gov/act-early/media/pdfs/2025/10/cdc-milestone-checklists-ltsae-english-508.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "CDC's checklist ages and its general line on missed milestones",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "cdc_milestone-checklists-ltsae-english-508.pdf",
+          "sha256": "40b10b8a0fc05ca2ccf6d3a830bc7ed3b8c5f005c6fbf59d67af864016f7ed9a"
+        }
+      ]
+    },
+    {
+      "id": "cdc-checklists-key-points",
+      "pre": "Centers for Disease Control and Prevention,",
+      "title": "Key Points about CDC's Developmental Milestone Checklists",
+      "style": "quoted",
+      "post": "cdc.gov (US). Updated and reviewed 17 Feb. 2026.",
+      "url": "https://www.cdc.gov/act-early/milestones/key-points.html",
+      "licence": "Not yet checked",
+      "usedFor": "What CDC's checklist ages mean and how they were placed",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "cdc_milestone-checklists-key-points.html",
+          "sha256": "8ff114e16e77f8f3c695bc50d97fadbc1011d9345f35c681107ea396a4139e27"
+        }
+      ]
+    },
+    {
+      "id": "hse-milestones-7-12m",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Your child's developmental milestones 7 to 12 months",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 8 May 2025; next review due 8 May 2028.",
+      "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/7-12-months/",
+      "licence": "Not yet checked",
+      "usedFor": "HSE's ages and its contact-your-GP lines, 7 to 12 months",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "hse_milestones-7-12-months.html",
+          "sha256": "fb15a4a51d02f368b1fe3e1e760e751fa5612d5acbc2933697b356fe540a3306"
+        }
+      ]
+    },
+    {
+      "id": "aap-movement-4-7m",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Movement Milestones: Babies 4 to 7 Months",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 8 Mar. 2021.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Movement-4-to-7-Months.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Sitting without leaning on the arms",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "aap_movement-4-7m.html",
+          "sha256": "9f0b93716bf61253970d7c5efc184b7aadb79ed14502a5a128203b22abb7798a"
+        }
+      ]
+    },
+    {
+      "id": "aap-movement-8-12m",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Movement Milestones in Babies 8 to 12 Months Old",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 7 Apr. 2021.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/pages/Movement-8-to-12-Months.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Sitting, crawling and first steps, 8 to 12 months",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "aap_movement-8-12m.html",
+          "sha256": "26f7162e2059630243c24908f1c2cf5b9e5519f89e3457f8f6aae7acadbe53c7"
+        }
+      ]
+    },
+    {
+      "id": "cps-childs-development",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Your child's development: What to expect",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Oct. 2019.",
+      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/your_childs_development",
+      "licence": "Not yet checked",
+      "usedFor": "What most babies can do at each age, and corrected age for premature babies",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "cps_your-childs-development.html",
+          "sha256": "51e03b1d6e9ee76c5d2c96f6a8ddea2e07084c554f265e1c1c519a9604f128e6"
+        }
+      ]
+    },
+    {
+      "id": "bioeg-bewegungsentwicklung",
+      "pre": "Bundesinstitut für Öffentliche Gesundheit (BIÖG),",
+      "title": "Die Bewegungsentwicklung beim Kind",
+      "style": "quoted",
+      "post": "kindergesundheit-info.de (Germany). Dated 25 Feb. 2026. In German.",
+      "url": "https://www.kindergesundheit-info.de/themen/entwicklung/entwicklungsschritte/motorische-entwicklung/",
+      "licence": "Text: CC BY-NC-ND 3.0 Germany, as stated on the page",
+      "usedFor": "Ages for sitting freely, pulling up and walking freely",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "bioeg_motorische-entwicklung.html",
+          "sha256": "c83d8615e0826d5bb7ce8c409491f83cc92d2234336bc25c9dc42f21ead5b165"
+        }
+      ]
+    },
+    {
+      "id": "bioeg-infografik-motorik",
+      "pre": "Bundesinstitut für Öffentliche Gesundheit (BIÖG),",
+      "title": "Infografik: Motorische Entwicklung des Kindes",
+      "style": "quoted",
+      "post": "kindergesundheit-info.de (Germany). Infographic dated Jan. 2026. In German.",
+      "url": "https://www.kindergesundheit-info.de/infomaterial-service/infografiken/motorische-entwicklung-des-kindes/",
+      "licence": "CC BY-NC-ND, as marked on the infographic",
+      "usedFor": "The infographic's age ranges",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "bioeg_infografik-motorische-entwicklung.html",
+          "sha256": "622a37d13b23392ff60545fca5b74cee3929b6b007ed97a008c60e8a0faa7bf0"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-6-12m",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 6-12 månader",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-6-12-manader/",
+      "licence": "Not yet checked",
+      "usedFor": "Sitting, crawling, standing and walking, 6 to 12 months",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-6-12-manader.html",
+          "sha256": "0c5782975cebb985b10fb6bd136a31b1c786a979aad21c52b8d77591fc964903"
+        }
+      ]
+    },
+    {
+      "id": "sst-sunde-boern-2019",
+      "pre": "Sundhedsstyrelsen and Komiteen for Sundhedsoplysning,",
+      "title": "Sunde børn: til forældre med børn i alderen 0-2 år",
+      "style": "italic",
+      "post": "22nd ed. Copenhagen, Denmark: Sundhedsstyrelsen, Feb. 2019. ISBN 978-87-7014-090-4. Printed pp. 60, 62, 89 and 107. In Danish.",
+      "url": "https://www.sst.dk/-/media/Udgivelser/2019/SundeBoern_2019.ashx",
+      "licence": "© Sundhedsstyrelsen og Komiteen for Sundhedsoplysning, 2019",
+      "usedFor": "Sitting, crawling, standing and walking; corrected age for premature babies",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "sst_sunde-boern-2019.pdf",
+          "sha256": "145d294c3220f3a7e7326a582307a2db4e218f81d36d34bd2f14728a2dbe22cb"
+        }
+      ]
+    },
+    {
+      "id": "spf-etapes",
+      "pre": "Santé publique France,",
+      "title": "Les étapes du développement de bébé",
+      "style": "quoted",
+      "post": "1000 premiers jours (France). Updated 14 Oct. 2026. In French.",
+      "url": "https://www.1000-premiers-jours.fr/fr/les-etapes-du-developpement-de-bebe",
+      "licence": "Not yet checked",
+      "usedFor": "Ages it quotes from the French child health record",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "spf_etapes-du-developpement.html",
+          "sha256": "09b004ffdf28aad634a70e54ef23c8e93bc2a5d600b06ab4a91d0b5c7f0ec4d2"
+        }
+      ]
+    },
+    {
+      "id": "unicef-milestones-6m",
+      "pre": "UNICEF,",
+      "title": "Your baby's developmental milestones at 6 months",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/child-development/your-babys-developmental-milestones-6-months",
+      "licence": "Not yet checked",
+      "usedFor": "Sitting at 6 months",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "unicef_milestones-6-months.html",
+          "sha256": "2b779f8b1981df842e3cc77fca71395fac70785022c3a560c1e79fad15d6d793"
+        }
+      ]
+    },
+    {
+      "id": "unicef-milestones-9m",
+      "pre": "UNICEF,",
+      "title": "Your baby's developmental milestones at 9 months",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/child-development/your-babys-developmental-milestones-9-months",
+      "licence": "Not yet checked",
+      "usedFor": "Sitting and crawling at 9 months",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "unicef_milestones-9-months.html",
+          "sha256": "196c9bb4663f8bc8fa85d0575969d0b1fb3bb70412385db433247e55e383cba7"
+        }
+      ]
+    },
+    {
+      "id": "ucc-hola-bebe",
+      "pre": "Uruguay Crece Contigo (MIDES) and Ministerio de Salud Pública, with UNICEF,",
+      "title": "¡Hola, bebé!",
+      "style": "italic",
+      "post": "Booklet from the welcome kit given to every family with a newborn in Uruguay. No date shown (the PDF was made in October 2019). Pp. 50–55. In Spanish.",
+      "url": "https://www.unicef.org/uruguay/media/1916/file/Hola,%20beb%C3%A9.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Sitting, crawling, standing and walking by age band",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "ucc_hola-bebe.pdf",
+          "sha256": "327805f223b512ec368cbdc675ba9820c7fd633b896a30045b7522620a05ec1a"
+        }
+      ]
+    },
+    {
+      "id": "nji-baby-motoriek",
+      "pre": "Nederlands Jeugdinstituut (NJi),",
+      "title": "Baby | Motorische ontwikkeling: bewegen",
+      "style": "quoted",
+      "post": "nji.nl (Netherlands), for parents. No date shown. In Dutch.",
+      "url": "https://www.nji.nl/kennis/ontwikkeling/baby-motorische-ontwikkeling-bewegen",
+      "licence": "Not yet checked",
+      "usedFor": "Sitting, crawling and walking",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "nji_baby-motorische-ontwikkeling.html",
+          "sha256": "fd93cc0c837f40ac8c9d31103532d83b51dceee8800833e8455bdf2289d3a8d8"
+        }
+      ]
+    },
+    {
+      "id": "nhs-baby-moves",
+      "pre": "NHS Best Start in Life,",
+      "title": "Baby moves",
+      "style": "quoted",
+      "post": "nhs.uk (UK). No date shown on the page; its metadata says modified 27 Mar. 2026.",
+      "url": "https://www.nhs.uk/best-start-in-life/baby/baby-moves/",
+      "licence": "© Crown copyright (no reuse licence stated on the page)",
+      "usedFor": "Crawling, and when to ask the health visitor",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "nhs_baby-moves.html",
+          "sha256": "16d9638d028a8717666dcdcf84dbcf915bd8cafb166198a00ed133fb0670396e"
+        }
+      ]
+    },
+    {
+      "id": "hse-milestones-1-2y",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Your child's developmental milestones from 1 to 2 years",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 27 Jun. 2025; next review due 27 Jun. 2028.",
+      "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/1-2-years/",
+      "licence": "Not yet checked",
+      "usedFor": "HSE's ages and its contact-your-GP lines, 1 to 2 years",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "hse_milestones-1-2-years.html",
+          "sha256": "bf9e7e21781f3ad6e9ec32feb4828be1da06a8729c969e1fc0469c8cbc950c01"
+        }
+      ]
+    },
+    {
+      "id": "unicef-milestones-1y",
+      "pre": "UNICEF,",
+      "title": "Your toddler's developmental milestones at 1 year",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/child-development/your-toddlers-developmental-milestones-1-year",
+      "licence": "Not yet checked",
+      "usedFor": "Standing and walking at 1 year",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "unicef_milestones-1-year.html",
+          "sha256": "d274022218d230b7a5c0c4363d896937df9b54ae8ddeb778c0f00715f08c9b22"
+        }
+      ]
+    },
+    {
+      "id": "unicef-milestones-18m",
+      "pre": "UNICEF,",
+      "title": "Your toddler's developmental milestones at 18 months",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/child-development/your-toddlers-developmental-milestones-18-months",
+      "licence": "Not yet checked",
+      "usedFor": "Walking at 18 months",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "unicef_milestones-18-months.html",
+          "sha256": "e17bda8edcf6120b50c604237685c80347b4b29e3be248b755a84fa5af3f4d0e"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-1-2y",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 1-2 år",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-1-2-ar/",
+      "licence": "Not yet checked",
+      "usedFor": "Walking, 1 to 2 years",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-1-2-ar.html",
+          "sha256": "818b4b0c001ca25d14cc81b76b23d7d308194094c802faf4e2ac0294087550f2"
+        }
+      ]
+    },
+    {
+      "id": "healthnz-he7012",
+      "pre": "Health New Zealand (Te Whatu Ora),",
+      "title": "Well Child Tamariki Ora My Health Book",
+      "style": "italic",
+      "post": "HE7012, version 5.0. Jun. 2025. Searched for ages for the four milestones: none found.",
+      "url": "https://healthed.govt.nz/products/well-child-tamariki-ora-my-health-book",
+      "licence": "Not yet checked",
+      "usedFor": "Read; gives no age for the four milestones",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf",
+          "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"
+        }
+      ]
+    },
+    {
+      "id": "hse-milestones-0-6m",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Your child's developmental milestones from 0 to 6 months",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 8 May 2025; next review due 8 May 2028.",
+      "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/0-6-months/",
+      "licence": "Not yet checked",
+      "usedFor": "Sitting with support (read; not shown in a row)",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "hse_milestones-0-6-months.html",
+          "sha256": "bf30ff7b791842aa4fa78ef945166dc3f250f63867dc39eda633282c0a5bf772"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-0-6m",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 0-6 månader",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
+      "url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-0-6-manader/",
+      "licence": "Not yet checked",
+      "usedFor": "Sitting with support and standing when held (read; not shown in a row)",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-0-6-manader.html",
+          "sha256": "7110e22ce3544db8704e68970261f9c8aad6314aebebaacf4022a98a11fa9934"
+        }
+      ]
+    }
+  ]
+}

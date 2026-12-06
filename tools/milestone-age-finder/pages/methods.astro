@@ -1,0 +1,84 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import { SECTIONS, KINDS, MAX_MONTHS, pct } from "../web/milestones.ts";
+const { cite } = referencesFor(references);
+// Principle 3 (AGENTS.md): the method in enough detail to reproduce every row by hand. Lists and counts below are
+// read from web/milestones.ts at build time, so this page can't drift from the tool.
+const rows = SECTIONS.flatMap((s) => s.rows);
+const bodies = [...new Set(rows.map((r) => r.body))];
+const used = (k: string) => [...new Set(rows.filter((r) => r.kind === k).map((r) => r.body))];
+const general = [...new Set(rows.filter((r) => r.seek && !r.seekAt).map((r) => r.body))];
+const dated = [...new Set(rows.filter((r) => r.seekAt).map((r) => r.body))];
+const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+---
+<ToolLayout slug="milestone-age-finder" page="methods">
+  <h1>Methods and sources</h1>
+  <p class="lede">How the ages on the Milestones page were chosen, what each label means, what was checked and what was not.</p>
+
+  <h2>Inputs and defaults</h2>
+  <p>There are none. The tool asks nothing about a child, keeps no ticks or scores and gives no verdict. It is looked up by milestone, not by a child's age, because a list read by age would work as a checklist. CDC says its own milestones are not developmental guidelines or standards and should not be used as screening or diagnostic tools <Fragment set:html={cite("cdc-checklists-key-points")} />.</p>
+
+  <h2>Data</h2>
+  <p>The page has {rows.length} rows from {bodies.length} bodies, for {SECTIONS.length} milestones: {andList(SECTIONS.map((s) => s.title.toLowerCase()))}. It covers birth to {MAX_MONTHS / 12} years.</p>
+  <p><strong>Which bodies.</strong> National or regional public health bodies that write for parents, professional paediatric bodies' pages for parents, the World Health Organization's tables of motor milestones, and UNICEF's parenting pages. Books by single authors, magazines, apps, shops and research papers are not used. The bodies shown are: {andList(bodies)}.</p>
+  <p><strong>What is taken from each.</strong> Only the age or ages the body gives for the skill, what the body says its ages mean, how it describes the skill, and its own line on when to speak to a professional. Each was read from a saved copy of the body's page or booklet, not from the live web; the copy's file name and checksum are in the tool's <code>references.json</code>. For booklets, the reference gives the pages used.</p>
+  <p><strong>Where the bodies say their ages come from.</strong> CDC: a 2019 review of the research plus expert clinical judgement <Fragment set:html={cite("cdc-checklists-key-points")} />. Singapore's booklet says its ages are those by which 90% of Singapore children achieve the skill and does not say where they come from; one checklist footnote refers to the Denver Developmental Screening Test (Singapore) <Fragment set:html={cite("hpb-health-booklet")} />. The American Academy of Pediatrics' pages say they are adapted from its 2019 book <Fragment set:html={cite("aap-movement-4-7m", "aap-movement-8-12m")} />. The Canadian Paediatric Society names a book, <i>Well Beings</i> (3rd edition) <Fragment set:html={cite("cps-childs-development")} />. The Netherlands Youth Institute lists five sources <Fragment set:html={cite("nji-baby-motoriek")} /> and Germany's BIÖG three <Fragment set:html={cite("bioeg-bewegungsentwicklung")} />. WHO's tables cite a 2006 journal supplement and do not describe the study themselves <Fragment set:html={cite("who-motor-windows-table", "who-motor-percentiles-table")} />. HSE, NHS and UNICEF name no source.</p>
+  <Caveat kind="borrowed">Santé publique France gives its ages as examples quoted from the French child health record (the carnet de santé) <Fragment set:html={cite("spf-etapes")} />. The record itself has not been read for this tool.</Caveat>
+  <p><strong>Dates.</strong> Each reference gives the date printed on the page or booklet, or says that none is shown. None is shown on UNICEF's four pages, the Netherlands Youth Institute's page, the NHS page, WHO's two tables, or in the booklets of CDC, Singapore and Uruguay; for some of these the reference gives a date from the file's own properties instead. The oldest dated sources are the Danish Health Authority's book (2019), the Canadian Paediatric Society's page (October 2019) and the American Academy of Pediatrics' pages (2021).</p>
+
+  <h2>How it works</h2>
+  <p><strong>One row per body, never merged.</strong> Each body's age is shown in its own row. No ages are averaged, no overall range is drawn and bodies are not counted as agreeing, because the ages are different kinds of thing and the skills are defined differently. The order of the rows is fixed and is not a ranking.</p>
+  <p><strong>The label beside each age</strong> says what kind of age it is. It is taken from what the body itself says its ages mean:</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Label</th><th>Meaning</th><th>Used for</th></tr></thead>
+      <tbody>
+        {Object.entries(KINDS).map(([k, v]) => (
+          <tr><td>{v.label}</td><td>{v.meaning}</td><td>{used(k).join("; ")}</td></tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>WHO's row gives the two ages its first table prints as the bounds for the skill; they equal the 1st and 99th percentiles in its second table, and the 50th and 90th percentiles from that table are marked on the scale. Because the tables do not describe the study, the percentiles are given as WHO's and are not restated as a share of all children. HSE calls its ages an average and also says most children should be meeting them <Fragment set:html={cite("hse-milestones-7-12m", "hse-milestones-1-2y")} />. BIÖG's "all by" ages are its own statement about children who are developing normally; its infographic says it gives only rough reference points <Fragment set:html={cite("bioeg-infografik-motorik")} />.</p>
+  <p><strong>What the skill is.</strong> Each row describes the skill in this site's own short words, with the body's own label in quotation marks where it has one. Where a body gives ages for two steps of a skill (for example first steps and walking without holding on), both are in the row and both are named.</p>
+  <p><strong>Seek advice.</strong> A row shows a "Seek advice" line only where the body itself tells parents to speak to a professional. {andList(dated)} give an age for the skill itself. {andList(general)} say it once for every item on their lists, and the row says so. The tool adds no ages or thresholds of its own.</p>
+  <p><strong>The scale.</strong> The line beside each row runs from birth to {MAX_MONTHS} months and is linear. A bar is a range the body gives, a dot is a single age, a thin mark is one of WHO's percentiles and a diamond is an age in a "seek advice" line. A position is the age in months divided by {MAX_MONTHS}: 7.5 months is drawn at {pct(7.5)} of the line's width. Ages given in words are drawn where the words put them: "1 year" and "around the first birthday" at 12 months, "the end of 8 months" at 8. A row whose body gives no single age (for example "soon after the first birthday") has no marks and says "no single age given". Every number drawn is also in the row's text; a test checks this.</p>
+
+  <h2>Missing data, assumptions and exclusions</h2>
+  <ul class="prose">
+    <li><strong>Bodies with no age.</strong> A body that was read and gives no age for a skill is named under that skill's list and has no row. Health New Zealand's Well Child book was searched and gives no age for any of the four <Fragment set:html={cite("healthnz-he7012")} />. The NHS page read gives an age for crawling only <Fragment set:html={cite("nhs-baby-moves")} />.</li>
+    <li><strong>Not comparable.</strong> The Netherlands Youth Institute's age for sitting is named under the list and not given a row: its wording may mean getting into a sitting position unaided, which is a later skill <Fragment set:html={cite("nji-baby-motoriek")} />.</li>
+    <li><strong>UNICEF.</strong> UNICEF's pages show no date and no source and do not say what their ages mean, so its ages are labelled "Not defined". Its lists of reasons to speak to a paediatrician are not shown in the rows; they are on its pages, which are linked in the reference list <Fragment set:html={cite("unicef-milestones-6m", "unicef-milestones-9m", "unicef-milestones-1y", "unicef-milestones-18m")} />. Two of its five lines about movement do not fit with what the other bodies say about the same age or skill; one body's lines are treated alike, so all five are left to its own pages.</li>
+    <li><strong>Earlier and related skills</strong> are left out of this first set: holding the head steady, sitting with support, getting into a sitting position unaided, pulling up to stand, standing while holding on, and walking while holding on. Ages for sitting with support were read on two pages that the rows do not otherwise use <Fragment set:html={cite("hse-milestones-0-6m", "se-1177-utveckling-0-6m")} />.</li>
+    <li><strong>Babies born early.</strong> The ages on the page are as the bodies print them. The Canadian Paediatric Society says milestones for a baby born early go by corrected age, counted from the due date <Fragment set:html={cite("cps-childs-development")} />. The Danish Health Authority says doctors assess development that way, mostly in the first 2 to 3 years (printed p. 107) <Fragment set:html={cite("sst-sunde-boern-2019")} />. HSE has a separate page on babies born early, which has not been read.</li>
+    <li><strong>Independence.</strong> The saved copies cannot show whether UNICEF's lists were written independently of CDC's. The tool does not count bodies, so nothing on the page depends on this.</li>
+    <li><strong>Bodies not yet read:</strong> Raising Children Network (Australia), the Spanish Association of Paediatrics, the health handbooks of Brazil, Taiwan and Japan, the American Academy of Pediatrics' milestone list pages, and other NHS pages.</li>
+  </ul>
+
+  <h2>What has been checked</h2>
+  <ul class="prose">
+    <li><strong>First pass, 6 December 2026.</strong> Every age was read from saved copies of the bodies' pages and booklets: 26 files. A 27th file was saved and not read (see below).</li>
+    <li><strong>Independent check, 6 December 2026,</strong> by a separate session that had not written the table. It downloaded the 26 copies again (each checksum matched) and checked every age against them. It found no wrong age. Its 25 findings were about labels, lines that had been missed and seek-advice lines, and all were applied.</li>
+    <li><strong>After the check.</strong> Every number in the rows was compared by script with the checked table, and all were found there.</li>
+  </ul>
+  <Caveat kind="unverified">The changes made in answer to the independent check, and the short descriptions written for this page, have not been read against the copies a second time. One copy, a web page that only introduces Singapore's booklet, is too large to download for checking; nothing is taken from it.</Caveat>
+
+  <h2>Limitations</h2>
+  <ul class="prose">
+    <li>An age here is what one body has published. It is not a deadline, a test or a statement about any one child, and the tool cannot tell you whether a child's development is as expected.</li>
+    <li>The bodies' ages cannot be compared as bare numbers: they measure different things and define the skills differently. Read the label and the description in each row.</li>
+    <li>Only four movement skills, and only to 2 years. Other areas of development and later ages are not covered yet.</li>
+    <li>The Danish, Uruguayan and New Zealand books were searched by keyword, and the pages cited and their neighbours were read; they were not read cover to cover, and words printed inside pictures could have been missed. Singapore's checklists after 22 months were not read.</li>
+    <li>Sources not yet saved or read: the French child health record, a table page on 1177 about when children learn different movements, WHO's own account of its study, and HSE's page on babies born early.</li>
+    <li>Pages change. Each reference gives the date it was read.</li>
+  </ul>
+  <Caveat kind="translated">The Danish, Dutch, French, German, Spanish and Swedish sources were read and put into English by this site. No native speaker has checked the translations.</Caveat>
+
+  <h2>Changes</h2>
+  <ul class="prose small">
+    <li><strong>6 December 2026:</strong> first version. Sitting, crawling, standing and walking, from birth to 2 years.</li>
+  </ul>
+</ToolLayout>
