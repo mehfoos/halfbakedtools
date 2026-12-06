@@ -1,5 +1,5 @@
 {
-  "_comment": "Parenting Advice Finder: sources for the age pages (0-3 months: crying, sleep and settling, play and development, feeding; 3-6 months: crying, sleep and settling, play and development, feeding), in the order the pages first cite them (IEEE numbering). Format as in the other tools: 'accessed' is the ISO date the original was last read and checked; 'ownerCopy' lists the owner's private copies by file name only, with the SHA-256 recorded when saved (sources/README.md). Not a health tool (owner, 28 Nov 2026), so sources freely available from their publishers have no public copy. Never commit the files themselves.",
+  "_comment": "Parenting Advice Finder: sources for the age pages (0-3 months: crying, sleep and settling, play and development, feeding; 3-6 months: crying, sleep and settling, play and development, feeding; 6-12 months: crying, sleep and settling, play and development, feeding and mealtimes), in the order the pages first cite them (IEEE numbering). Format as in the other tools: 'accessed' is the ISO date the original was last read and checked; 'ownerCopy' lists the owner's private copies by file name only, with the SHA-256 recorded when saved (sources/README.md). Not a health tool (owner, 28 Nov 2026), so sources freely available from their publishers have no public copy. Never commit the files themselves.",
   "sources": [
     {
       "id": "nhs-soothing-crying-baby",
@@ -3315,6 +3315,776 @@
         {
           "file": "nhs_baby-toddler-play-ideas.html",
           "sha256": "032eaafef0f51e37089c6b7130d53b18622e129c2470e73467854fd767dd46fc"
+        }
+      ]
+    },
+    {
+      "id": "nji-baby-scheidingsangst",
+      "pre": "Nederlands Jeugdinstituut (NJi),",
+      "title": "Baby | Scheidingsangst: angst om verlaten te worden",
+      "style": "quoted",
+      "post": "nji.nl (Netherlands). No date shown. In Dutch.",
+      "url": "https://www.nji.nl/kennis/ontwikkeling/baby-scheidingsangst-angst-om-verlaten-te-worden",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nji_baby-scheidingsangst.html",
+          "sha256": "bcbc6d40a96ac01d7503a467d5e859cb3f6e7e8b8955635be465beaf1e94411e"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-6-12m",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 6-12 månader",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sept. 2024. In Swedish. The owner's copy was saved from the Blekinge regional address of this page.",
+      "url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-6-12-manader/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026); Advice for parents on play, bonding and development, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-6-12-manader.html",
+          "sha256": "0c5782975cebb985b10fb6bd136a31b1c786a979aad21c52b8d77591fc964903"
+        }
+      ]
+    },
+    {
+      "id": "hse-separation-anxiety",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Separation anxiety in children",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 5 Nov. 2021; next review was due 5 Nov. 2024.",
+      "url": "https://www2.hse.ie/babies-children/checks-milestones/social-emotional-behavioural/separation-anxiety/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_separation-anxiety.html",
+          "sha256": "4aea1e5f561e562f7a5c33437e2570a11956633d633d1aa73517232c269e4860"
+        }
+      ]
+    },
+    {
+      "id": "hse-milestones-7-12m",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Your child's developmental milestones from 7 to 12 months",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 8 May 2025; next review due 8 May 2028.",
+      "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/7-12-months/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_milestones-7-12-months.html",
+          "sha256": "fb15a4a51d02f368b1fe3e1e760e751fa5612d5acbc2933697b356fe540a3306"
+        }
+      ]
+    },
+    {
+      "id": "aap-emotional-social-9m",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Social and emotional development: 9 months old",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 16 Nov. 2026. Adapted from <i>Caring for Your Baby and Young Child: Birth to Age 5</i>, 8th ed., American Academy of Pediatrics, 2024.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Emotional-and-Social-Development-8-12-Months.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026); Advice for parents on play, bonding and development, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_emotional-social-9-months.html",
+          "sha256": "65fd39814401b14ad6876e67253ab4fa73ba62796ff17906314fc4f7c885470c"
+        }
+      ]
+    },
+    {
+      "id": "aep-recomendaciones-sueno",
+      "pre": "Asociación Española de Pediatría (Grupo de Trabajo del Sueño),",
+      "title": "Recomendaciones de sueño en lactantes",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/recomendaciones-de-sueno-en-lactantes",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_recomendaciones-sueno-lactantes.html",
+          "sha256": "6d70bdf05121456d4a6a665162acd95db3aca0b44c6e5f9583c49ae2771c7cd6"
+        }
+      ]
+    },
+    {
+      "id": "hse-sleep-6m-2y",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Child's sleep needs at 6 months to 2 years",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 27 Mar. 2026; next review due 27 Mar. 2029.",
+      "url": "https://www2.hse.ie/babies-children/sleep/childs-sleep-needs-6-months-2-years/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_sleep-needs-6-months-2-years.html",
+          "sha256": "fba5b0ec749bc402591f9620341b9fd508a0fbe71cb51b4718d05ff7714474fc"
+        }
+      ]
+    },
+    {
+      "id": "hse-naps",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Naps for babies and toddlers",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 27 Mar. 2026; next review due 27 Mar. 2029.",
+      "url": "https://www2.hse.ie/babies-children/sleep/naps-babies-and-toddlers/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_naps-babies-and-toddlers.html",
+          "sha256": "cd2a1d798913e62125872043e4de4bb01355b55eb6d4fd8eaa81ba72a26f98a6"
+        }
+      ]
+    },
+    {
+      "id": "aep-bebe-8-12m",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Bebé de 8-12 meses",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/bebe-8-12-meses",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 6-12 months (first pass and independent check, 6 Dec 2026); Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_bebe-8-12-meses.html",
+          "sha256": "152180b87a2838ec739d2987f06e8e66dd91d9d50b04fe37912acb9b9aec74c9"
+        }
+      ]
+    },
+    {
+      "id": "aap-movement-8-12m",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Movement milestones in babies 8 to 12 months old",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 7 Apr. 2021. Adapted from <i>Caring for Your Baby and Young Child: Birth to Age Five</i>, 7th ed., American Academy of Pediatrics, 2019.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Movement-8-to-12-Months.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_movement-8-12m.html",
+          "sha256": "26f7162e2059630243c24908f1c2cf5b9e5519f89e3457f8f6aae7acadbe53c7"
+        }
+      ]
+    },
+    {
+      "id": "nji-baby-motoriek",
+      "pre": "Nederlands Jeugdinstituut (NJi),",
+      "title": "Baby | Motorische ontwikkeling: bewegen",
+      "style": "quoted",
+      "post": "nji.nl (Netherlands). No date shown. In Dutch.",
+      "url": "https://www.nji.nl/kennis/ontwikkeling/baby-motorische-ontwikkeling-bewegen",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nji_baby-motorische-ontwikkeling.html",
+          "sha256": "fd93cc0c837f40ac8c9d31103532d83b51dceee8800833e8455bdf2289d3a8d8"
+        }
+      ]
+    },
+    {
+      "id": "aap-language-8-12m",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Language development: 8 to 12 months",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 1 Aug. 2009. Source given on the page: <i>Caring for Your Baby and Young Child: Birth to Age 5</i>, American Academy of Pediatrics, 2009.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Language-Development-8-to-12-Months.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_language-8-12m.html",
+          "sha256": "9535039d2ee88e25c93468f4bb71e12b15c527e605a51b7dac184cf9266b292f"
+        }
+      ]
+    },
+    {
+      "id": "aap-cognitive-8-12m",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Cognitive development in infants: 8 to 12 months",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 30 Nov. 2026. Adapted from <i>Caring for Your Baby and Young Child: Birth to Age 5</i>, 8th ed., American Academy of Pediatrics, 2024.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Cognitive-Development-8-to-12-Months.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_cognitive-8-12m.html",
+          "sha256": "6741cdebd7e1c991b4caf882cdeea4deac3dee39d0e08f2e01bd8402d61e5a63"
+        }
+      ]
+    },
+    {
+      "id": "nhs-separation-anxiety",
+      "pre": "NHS,",
+      "title": "Separation anxiety",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 25 Jun. 2026; next review due 25 Jun. 2029.",
+      "url": "https://www.nhs.uk/baby/babys-development/behaviour/separation-anxiety/",
+      "licence": "© Crown copyright (no reuse licence stated on the page)",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_separation-anxiety.html",
+          "sha256": "08c93be95351d83cc7dfded8c8e6e853c6795469e4463d8e91fc40994481c88a"
+        }
+      ]
+    },
+    {
+      "id": "cps-children-and-fears",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Helping children deal with their fears",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Apr. 2022.",
+      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/children_and_fears",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_children-and-fears.html",
+          "sha256": "697fc9c6de02ce0272724c9f39a76367f0a0025b7432eb42c3b1ff1ccb5dec6d"
+        }
+      ]
+    },
+    {
+      "id": "rcn-separation-anxiety",
+      "pre": "Raising Children Network (Australia),",
+      "title": "Separation anxiety in babies and children",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 31 Mar. 2025.",
+      "url": "https://raisingchildren.net.au/babies/behaviour/common-concerns/separation-anxiety",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_separation-anxiety.html",
+          "sha256": "2add5ddf4704aea0aab5c5221f86716ee57a9c5b4bd522aea265964d782d2fbd"
+        }
+      ]
+    },
+    {
+      "id": "unicef-separation-anxiety",
+      "pre": "UNICEF,",
+      "title": "How to manage your child's separation anxiety",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/child-care/managing-child-separation-anxiety",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_managing-child-separation-anxiety.html",
+          "sha256": "e8b125aa4e8608c4b75e47c69325c1023fe2048f6f0afb9ee7fa1596c37d4ee3"
+        }
+      ]
+    },
+    {
+      "id": "rcn-fear-of-strangers",
+      "pre": "Raising Children Network (Australia),",
+      "title": "Fear of strangers: babies and young children",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 31 Mar. 2025.",
+      "url": "https://raisingchildren.net.au/toddlers/behaviour/common-concerns/fear-of-strangers",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_fear-of-strangers.html",
+          "sha256": "331fadfc7f5de50e150c2cfb91b6bb77b3516c7b1420749a03e10f5eb30b48dd"
+        }
+      ]
+    },
+    {
+      "id": "nji-baby-eenkennigheid",
+      "pre": "Nederlands Jeugdinstituut (NJi),",
+      "title": "Baby | Eenkennigheid: angst voor vreemden",
+      "style": "quoted",
+      "post": "nji.nl (Netherlands). No date shown. In Dutch.",
+      "url": "https://www.nji.nl/kennis/ontwikkeling/baby-eenkennigheid-angst-vreemden",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nji_baby-eenkennigheid.html",
+          "sha256": "8ff8ae1e1af9f23ca2d397bb2ec6d343aff9ad0e08039b7f3b5d9849183d6914"
+        }
+      ]
+    },
+    {
+      "id": "hse-sleep-through-night",
+      "pre": "Health Service Executive (HSE),",
+      "title": "How to help your child sleep through the night",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 19 Feb. 2024; next review due 19 Feb. 2027.",
+      "url": "https://www2.hse.ie/babies-children/sleep/how-to-help-your-child-sleep-through-the-night/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_help-child-sleep-through-night.html",
+          "sha256": "e1429df8bdb319d112e9a981ab393e5b564f80e452710ac19f44ac539eb847f0"
+        }
+      ]
+    },
+    {
+      "id": "rcn-night-weaning",
+      "pre": "Raising Children Network (Australia),",
+      "title": "Night weaning and phasing out night feeds: things to think about",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 26 Jul. 2024.",
+      "url": "https://raisingchildren.net.au/babies/sleep/settling-routines/night-weaning",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on baby sleep and settling, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_night-weaning.html",
+          "sha256": "4ede0cc363b742f3c9c726b03d7ee45d85dc2aaa102a689dd4fcc511a84b6b76"
+        }
+      ]
+    },
+    {
+      "id": "hse-weaning-stages",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Stages of weaning",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 14 Oct. 2022; next review was due 14 Oct. 2025.",
+      "url": "https://www2.hse.ie/babies-children/weaning-eating/weaning/stages/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on feeding and mealtimes, 6-12 months (first pass, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_weaning-stages.html",
+          "sha256": "a05b5bb2a6f262593b04f1e342b7e2e3adc8ef4e31f48038aa4851cbdae87496"
+        }
+      ]
+    },
+    {
+      "id": "spf-alimentation-6-12m",
+      "pre": "Santé publique France (1000 premiers jours),",
+      "title": "L'alimentation de 6 mois à 1 an : à la découverte des textures",
+      "style": "quoted",
+      "post": "1000 premiers jours (France). Updated 19 Sep. 2025. In French.",
+      "url": "https://www.1000-premiers-jours.fr/fr/lalimentation-de-6-mois-1-la-decouverte-des-textures",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on feeding and mealtimes, 6-12 months (first pass, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_alimentation-6-mois-1-an.html",
+          "sha256": "83c33b0f1518fcb2caf5cec7c968247d34667da3cf88309cdffa02e5e8bc41da"
+        }
+      ]
+    },
+    {
+      "id": "unicef-feeding-6-12m",
+      "pre": "UNICEF,",
+      "title": "Feeding your baby: 6–12 months",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/food-nutrition/feeding-your-baby-6-12-months",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on feeding and mealtimes, 6-12 months (first pass, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_feeding-your-baby-6-12-months.html",
+          "sha256": "fe2523a1904120007b7e3c667b0a46552bf01f2a7fc2c57fe5e98c5225a73f95"
+        }
+      ]
+    },
+    {
+      "id": "hse-weaning-baby-led",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Baby-led weaning",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 11 Nov. 2025; next review due 11 Nov. 2028.",
+      "url": "https://www2.hse.ie/babies-children/weaning-eating/weaning/baby-led/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on feeding and mealtimes, 6-12 months (first pass, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_weaning-baby-led.html",
+          "sha256": "fae6e976f41e878d4e9a5ff60e9f4fc4c4b67727faedf94123d9a196b7155ea0"
+        }
+      ]
+    },
+    {
+      "id": "rcn-learning-to-feed-themselves",
+      "pre": "Raising Children Network (Australia),",
+      "title": "Babies and toddlers learning to feed themselves",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 1 Jul. 2025.",
+      "url": "https://raisingchildren.net.au/babies/breastfeeding-bottle-feeding-solids/solids-drinks/learning-to-feed-themselves",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on feeding and mealtimes, 6-12 months (first pass, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_learning-to-feed-themselves.html",
+          "sha256": "eb3c4fbcfcae2cd14bf4b9cdd2767afb30b91fae5ab2182e01447f60382d816e"
+        }
+      ]
+    },
+    {
+      "id": "hse-weaning-gagging",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Gagging during weaning",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 20 May 2025; next review due 20 May 2028.",
+      "url": "https://www2.hse.ie/babies-children/weaning-eating/weaning/gagging/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on feeding and mealtimes, 6-12 months (first pass, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_weaning-gagging.html",
+          "sha256": "73a2da2988038b19c9e98a91237a68d0a52f6d384f8ea95e1d3f381a43418614"
+        }
+      ]
+    },
+    {
+      "id": "hse-bedtime-routines-0-2y",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Bedtime routines for babies and young children - 0 to 2 years",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 15 Feb. 2024; next review due 15 Feb. 2027.",
+      "url": "https://www2.hse.ie/babies-children/sleep/bedtime-routines/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_bedtime-routines-0-2-years.html",
+          "sha256": "8c0a354cc5bc8597e7119b6206097845c1d01cd189c1ee99608af99d91387b9e"
+        }
+      ]
+    },
+    {
+      "id": "rcn-responsive-settling-6-18m",
+      "pre": "Raising Children Network (Australia),",
+      "title": "Responsive settling at 6-18 months: how to move towards self-settling",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 12 Mar. 2026.",
+      "url": "https://raisingchildren.net.au/babies/sleep/settling-routines/responsive-settling-at-6-18-months-reducing-settling-help",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on baby sleep and settling, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_responsive-settling-6-18m.html",
+          "sha256": "90f0506b2ec85532598eebd37083d3b39ad27a57d406a303eb5e1cfb25cf1fda"
+        }
+      ]
+    },
+    {
+      "id": "rcn-bedtime-routines",
+      "pre": "Raising Children Network (Australia),",
+      "title": "Positive bedtime routines for babies, children and teenagers",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 13 Oct. 2026.",
+      "url": "https://raisingchildren.net.au/toddlers/sleep/better-sleep-settling/bedtime-routines",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on baby sleep and settling, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_bedtime-routines.html",
+          "sha256": "0cb4fb51565ff78b2148c85c67b763fac1851fcbc033bbe1ed2ac71fa86708f2"
+        }
+      ]
+    },
+    {
+      "id": "hse-back-to-sleep-6m-plus",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Helping your child get back to sleep - 6 months and older",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 19 Feb. 2024; next review due 19 Feb. 2027.",
+      "url": "https://www2.hse.ie/babies-children/sleep/child-back-to-sleep-0-6-months/child-back-to-sleep-6-months-plus/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_back-to-sleep-6-months-plus.html",
+          "sha256": "941555e1724213d09d66b6fc765f13bc10b39525518392be4f4be31ed4762ca0"
+        }
+      ]
+    },
+    {
+      "id": "aap-separation-anxiety",
+      "pre": "American Academy of Pediatrics,",
+      "title": "How to ease your child's separation anxiety",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 11 May 2026. Source given on the page: <i>Mama Doc Medicine</i>, W. S. Swanson, 2014.",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Soothing-Your-Childs-Separation-Anxiety.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_separation-anxiety.html",
+          "sha256": "775da99253a6bcf4f2eb16fc578d9fa61f541444c7bac348e9e1608a03105411"
+        }
+      ]
+    },
+    {
+      "id": "aep-miedos-fobias",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Miedos y fobias en la infancia",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/miedos-fobias-en-infancia",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_miedos-fobias-en-infancia.html",
+          "sha256": "655cb8dc91c52107271bab8c10af6053aa172ee20a6186ca5c3ea688e2691491"
+        }
+      ]
+    },
+    {
+      "id": "hse-babys-mental-health",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Your baby's mental health",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 14 May 2026; next review due 14 May 2029.",
+      "url": "https://www2.hse.ie/babies-children/parenting-advice/baby-and-child-mental-wellbeing/your-babys-mental-health/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_your-babys-mental-health.html",
+          "sha256": "7ae79d390a66d4a1a4384174175794526435d3ad15d84fe672605da481992139"
+        }
+      ]
+    },
+    {
+      "id": "hse-play-6-12m",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Play and toys to help your child develop - 6 to 12 months",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 20 Apr. 2021; next review was due 20 Apr. 2024.",
+      "url": "https://www2.hse.ie/babies-children/play/6-12-months/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_play-6-12-months.html",
+          "sha256": "f4e8d90a4616c7e4a2b62e15f56d249b3002660bbda632b7f7403340678eaa89"
         }
       ]
     }
