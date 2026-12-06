@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { SECTIONS, KINDS, MAX_MONTHS, citationOrder, pct } from "./milestones.ts";
+import { SECTIONS, KINDS, MAX_MONTHS, citationOrder, pct, BANDS, byAge, rowInBand, undated } from "./milestones.ts";
 
 const references = JSON.parse(readFileSync(new URL("../references.json", import.meta.url), "utf8")) as { sources: { id: string }[] };
 const ids = references.sources.map((s) => s.id);
@@ -78,4 +78,32 @@ test("positions on the scale", () => {
   assert.equal(pct(12), "50%");
   assert.equal(pct(24), "100%");
   assert.equal(pct(7.5), "31.25%");
+});
+
+test("age bands cover birth to the end of the scale without gaps or overlaps", () => {
+  assert.equal(BANDS[0].from, 0);
+  assert.equal(BANDS[BANDS.length - 1].to, MAX_MONTHS);
+  for (let i = 1; i < BANDS.length; i++) assert.equal(BANDS[i].from, BANDS[i - 1].to);
+});
+
+test("a row is in a band only when one of its own ages falls in it", () => {
+  const row = (o: object) => ({ body: "x", age: "x", kind: "typ" as const, what: "x", refs: ["x"], ...o });
+  const b = (id: string) => BANDS.find((x) => x.id === id)!;
+  assert.equal(rowInBand(row({ range: [6, 8] }), b("m0-6")), false);
+  assert.equal(rowInBand(row({ range: [6, 8] }), b("m6-9")), true);
+  assert.equal(rowInBand(row({ range: [9, 12] }), b("m12-15")), false);
+  assert.equal(rowInBand(row({ range: [12, 14] }), b("m12-15")), true);
+  assert.equal(rowInBand(row({ range: [3.8, 13.5] }), b("m9-12")), true);
+  assert.equal(rowInBand(row({ points: [9] }), b("m6-9")), false);
+  assert.equal(rowInBand(row({ points: [24] }), b("m18-24")), true);
+  assert.equal(rowInBand(row({ seekAt: [8] }), b("m6-9")), false);
+});
+
+test("every row with an age is in at least one band, and every other row is listed as having no single age", () => {
+  const views = byAge();
+  const placed = new Set(views.flatMap((v) => v.groups.flatMap((g) => g.rows)));
+  const none = new Set(undated().map((u) => u.row));
+  for (const { s, r } of rows) assert.ok(placed.has(r) !== none.has(r), `${s}: ${r.body} must be in a band or in the no-single-age list, not both`);
+  const seekCount = views.reduce((n, v) => n + v.seek.length, 0);
+  assert.ok(seekCount >= rows.filter(({ r }) => r.seekAt).length);
 });

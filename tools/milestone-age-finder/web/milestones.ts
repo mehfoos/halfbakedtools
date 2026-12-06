@@ -114,5 +114,48 @@ export function citationOrder(): string[] {
   return seen;
 }
 
+/**
+ * Age bands for the "By age" page. A band runs from its start up to, but not including, its end; the last band
+ * includes its end. Nothing new is drawn: a row is listed in every band that one of its own ages falls in (rowInBand).
+ */
+export interface Band { id: string; from: number; to: number; title: string; span: string }
+export const BANDS: Band[] = [
+  { id: "m0-6", from: 0, to: 6, title: "Birth to 6 months", span: "From birth up to, not including, 6 months." },
+  { id: "m6-9", from: 6, to: 9, title: "6 to 9 months", span: "From 6 months up to, not including, 9 months." },
+  { id: "m9-12", from: 9, to: 12, title: "9 to 12 months", span: "From 9 months up to, not including, 12 months." },
+  { id: "m12-15", from: 12, to: 15, title: "12 to 15 months", span: "From 12 months up to, not including, 15 months." },
+  { id: "m15-18", from: 15, to: 18, title: "15 to 18 months", span: "From 15 months up to, not including, 18 months." },
+  { id: "m18-24", from: 18, to: 24, title: "18 months to 2 years", span: "From 18 months up to and including 2 years." },
+];
+
+const inBand = (b: Band, m: number) => m >= b.from && (b.to === MAX_MONTHS ? m <= b.to : m < b.to);
+
+/** True when one of the row's own ages falls in the band: a single age in it, or a range that runs into it (a range
+ *  that ends exactly where the band starts, such as 8 to 12 months for the band from 12, is not counted). Percentile ticks and
+ *  seek-advice ages are not used for this: ticks lie inside WHO's range, and seek-advice ages are listed apart. */
+export function rowInBand(r: Row, b: Band): boolean {
+  if (r.range && r.range[0] < b.to && r.range[1] > b.from) return true;
+  return (r.points ?? []).some((p) => inBand(b, p));
+}
+
+/** Seek-advice ages of a row that fall in the band. */
+export const seekInBand = (r: Row, b: Band): number[] => (r.seekAt ?? []).filter((m) => inBand(b, m));
+
+export interface BandView { band: Band; groups: { section: Section; rows: Row[] }[]; seek: { section: Section; row: Row }[] }
+
+/** For each band: the rows of each milestone whose ages fall in it, in the milestone page's order, and the rows whose
+ *  seek-advice ages fall in it. */
+export function byAge(): BandView[] {
+  return BANDS.map((band) => ({
+    band,
+    groups: SECTIONS.map((section) => ({ section, rows: section.rows.filter((r) => rowInBand(r, band)) })).filter((g) => g.rows.length),
+    seek: SECTIONS.flatMap((section) => section.rows.filter((r) => seekInBand(r, band).length).map((row) => ({ section, row }))),
+  }));
+}
+
+/** Rows with no single age, so in no band. */
+export const undated = (): { section: Section; row: Row }[] =>
+  SECTIONS.flatMap((section) => section.rows.filter((r) => !r.range && !r.points?.length).map((row) => ({ section, row })));
+
 /** Position on the scale, as a CSS percentage. */
 export const pct = (months: number): string => `${Math.round((months / MAX_MONTHS) * 10000) / 100}%`;

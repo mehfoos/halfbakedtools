@@ -7,9 +7,10 @@ averaged or merged, and the tool asks nothing about a child.
 
 ## Status and next (6 Dec 2026)
 
-- **Built on the branch `milestone-age-finder`, waiting for the owner's merge.** First set (the pilot): sitting,
-  crawling, standing and walking, from birth to 2 years. 42 rows from 14 bodies, 26 references. Status `alpha`.
-  The owner approved the preview and chose "Build it on a branch with a PR" on 6 Dec 2026.
+- **Live (alpha) since PR 15 merged on 6 Dec 2026.** First set (the pilot): sitting, crawling, standing and walking,
+  from birth to 2 years. 42 rows from 14 bodies, 26 references.
+- **On the branch `milestones-by-age`, waiting for the owner's preview approval and merge:** a "By age" page with the
+  same rows in six age bands (owner's request, 6 Dec 2026). Rows render through `components/MRow.astro` on both pages.
 - **Checked:** a first pass and one independent check by a separate session (no wrong age; 25 findings applied). The
   changes made after that check, and the rows' short descriptions, have not been read against the copies a second
   time. Details: `VERIFICATION.md`.
@@ -36,7 +37,8 @@ check's findings are in the owner's plan doc: https://claude.ai/artifact/CJzSAq3
   (`SECTIONS`). A row has the body, the age as text, its kind, a short description, its reference ids, and the
   numbers to draw on the 0 to 24 months scale (`range`, `points`, `ticks`, `seekAt`). It is written by hand from the
   checked working table. Nothing is calculated.
-- `pages/index.astro` renders the rows at build time. The page has no script.
+- `pages/index.astro` renders the rows by milestone and `pages/by-age.astro` by age band (`BANDS`, `byAge`), both at
+  build time through `components/MRow.astro`. The pages have no script.
 - `pages/methods.astro` reads its counts and lists from the same file.
 - `web/milestones.test.ts` checks the file's shape, that every number drawn is in the row's own text, and that
   `references.json` starts in order of first citation.
@@ -55,7 +57,8 @@ check's findings are in the owner's plan doc: https://claude.ai/artifact/CJzSAq3
 ## Files
 
 - `tool.json`: name, summary, tagline, order, topic, status, health and pages
-- `pages/`: the Milestones page and the methods page
+- `pages/`: the Milestones page, the By age page and the methods page
+- `components/`: one row (`MRow.astro`) and the legend and axis (`Scale.astro`)
 - `web/`: the data file and its tests
 - `references.json`: references, in citation order, each with the owner's copy's file name and checksum
 - `DECISIONS.md`: intent and decisions

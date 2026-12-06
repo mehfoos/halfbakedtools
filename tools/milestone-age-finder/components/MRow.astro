@@ -1,0 +1,66 @@
+---
+// One body's row: its age, what it means, its description, its seek-advice line and a scale from birth to 2 years.
+// Used by the Milestones page and the By age page, so a row reads the same on both. With `band`, that stretch of the
+// scale is shaded; with `milestone`, the milestone's name is shown above the body.
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import { KINDS, MAX_MONTHS, pct, type Row, type Band } from "../web/milestones.ts";
+interface Props { r: Row; band?: Band; milestone?: string }
+const { r, band, milestone } = Astro.props;
+const { cite } = referencesFor(references);
+const every = (step: number) => Array.from({ length: MAX_MONTHS / step + 1 }, (_, i) => i * step);
+const drawn = Boolean(r.range || r.points?.length || r.seekAt?.length);
+---
+<li class="mrow">
+  <div class="mtext">
+    {milestone && <p class="mmile">{milestone}</p>}
+    <p class="mbody">{r.body} <span class="cites" set:html={cite(...r.refs)} /></p>
+    <p class="mage"><span class="age">{r.age}</span> <span class={`kind k-${r.kind}`}>{KINDS[r.kind].label}</span></p>
+    <p class="mwhat">{r.what}</p>
+    {r.seek && <p class="seek"><b>Seek advice:</b> {r.seek}</p>}
+  </div>
+  <div class="mviz">
+    {drawn ? (
+      <div class="track" aria-hidden="true">
+        {band && <i class="band" style={`left:${pct(band.from)};width:${pct(band.to - band.from)}`}></i>}
+        {every(3).map((g) => <i class="grid" style={`left:${pct(g)}`}></i>)}
+        {r.range && <i class="bar" style={`left:${pct(r.range[0])};width:${pct(r.range[1] - r.range[0])}`}></i>}
+        {(r.ticks ?? []).map((t) => <i class="tick" style={`left:${pct(t)}`}></i>)}
+        {(r.points ?? []).map((p) => <i class="pt" style={`left:${pct(p)}`}></i>)}
+        {(r.seekAt ?? []).map((p) => <i class="seekm" style={`left:${pct(p)}`}></i>)}
+      </div>
+    ) : (
+      <div class="track none" aria-hidden="true"><span class="nonum">no single age given</span></div>
+    )}
+  </div>
+</li>
+
+<style>
+  .mrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 22px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
+  .mtext p { margin: 0; }
+  .mmile { font-family: var(--sans); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+  .mbody { font-family: var(--sans); font-weight: 700; }
+  .cites { font-weight: 400; font-size: 0.8rem; }
+  .mage { margin: 2px 0 !important; }
+  .age { font-size: 1.15rem; font-weight: 700; }
+  .kind { display: inline-block; font-family: var(--sans); font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--beige); color: #333; vertical-align: middle; white-space: nowrap; }
+  .k-bounds, .k-p90 { background: #eef0fb; border-color: #b9bfe6; color: var(--navy-deep); }
+  .k-undef { background: #fff; border-style: dashed; color: var(--muted); }
+  .mwhat { font-family: var(--sans); font-size: 0.93rem; color: #222; }
+  .seek { font-family: var(--sans); font-size: 0.9rem; margin-top: 4px !important; padding-left: 8px; border-left: 3px solid var(--warn); }
+  .track { position: relative; height: 26px; margin: 0 10px; border-bottom: 1px solid var(--line); }
+  .track.none { border-bottom-style: dashed; }
+  .nonum { position: absolute; left: 0; bottom: 3px; font-family: var(--sans); font-size: 0.78rem; color: var(--muted); }
+  .track i { position: absolute; display: block; }
+  .band { top: 0; bottom: 0; background: var(--beige); border-left: 1px dashed var(--muted); border-right: 1px dashed var(--muted); }
+  .grid { top: 0; bottom: 0; width: 1px; background: var(--line-soft); }
+  .bar { top: 9px; height: 8px; background: var(--navy); border-radius: 2px; opacity: 0.85; }
+  .tick { top: 4px; height: 18px; width: 2px; background: var(--accent); transform: translateX(-1px); }
+  .pt { top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--navy); transform: translateX(-7px); }
+  .seekm { top: 6px; width: 12px; height: 12px; background: #fff; border: 2px solid var(--warn); transform: translateX(-8px) rotate(45deg); }
+  @media (max-width: 640px) {
+    .mrow { grid-template-columns: 1fr; }
+    .mviz { margin-top: 6px; }
+    .track::after { content: "0 to 24 months"; position: absolute; right: 0; top: -2px; font-family: var(--sans); font-size: 0.7rem; color: var(--muted); }
+  }
+</style>

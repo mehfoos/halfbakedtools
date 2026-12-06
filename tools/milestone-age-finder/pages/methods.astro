@@ -3,7 +3,7 @@ import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
 import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
-import { SECTIONS, KINDS, MAX_MONTHS, pct } from "../web/milestones.ts";
+import { SECTIONS, KINDS, MAX_MONTHS, BANDS, pct } from "../web/milestones.ts";
 const { cite } = referencesFor(references);
 // Principle 3 (AGENTS.md): the method in enough detail to reproduce every row by hand. Lists and counts below are
 // read from web/milestones.ts at build time, so this page can't drift from the tool.
@@ -16,10 +16,10 @@ const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -
 ---
 <ToolLayout slug="milestone-age-finder" page="methods">
   <h1>Methods and sources</h1>
-  <p class="lede">How the ages on the Milestones page were chosen, what each label means, what was checked and what was not.</p>
+  <p class="lede">How the ages on the Milestones and By age pages were chosen, what each label means, what was checked and what was not.</p>
 
   <h2>Inputs and defaults</h2>
-  <p>There are none. The tool asks nothing about a child, keeps no ticks or scores and gives no verdict. It is looked up by milestone, not by a child's age, because a list read by age would work as a checklist. CDC says its own milestones are not developmental guidelines or standards and should not be used as screening or diagnostic tools <Fragment set:html={cite("cdc-checklists-key-points")} />.</p>
+  <p>There are none. The tool asks nothing about a child, keeps no ticks or scores and gives no verdict. The main page is arranged by milestone. The By age page shows the same rows arranged by age band; it was added at the owner's request, with a notice that it is not a checklist, because a list read by age can be taken as one. CDC says its own milestones are not developmental guidelines or standards and should not be used as screening or diagnostic tools <Fragment set:html={cite("cdc-checklists-key-points")} />.</p>
 
   <h2>Data</h2>
   <p>The page has {rows.length} rows from {bodies.length} bodies, for {SECTIONS.length} milestones: {andList(SECTIONS.map((s) => s.title.toLowerCase()))}. It covers birth to {MAX_MONTHS / 12} years.</p>
@@ -46,6 +46,7 @@ const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -
   <p><strong>What the skill is.</strong> Each row describes the skill in this site's own short words, with the body's own label in quotation marks where it has one. Where a body gives ages for two steps of a skill (for example first steps and walking without holding on), both are in the row and both are named.</p>
   <p><strong>Seek advice.</strong> A row shows a "Seek advice" line only where the body itself tells parents to speak to a professional. {andList(dated)} give an age for the skill itself. {andList(general)} say it once for every item on their lists, and the row says so. The tool adds no ages or thresholds of its own.</p>
   <p><strong>The scale.</strong> The line beside each row runs from birth to {MAX_MONTHS} months and is linear. A bar is a range the body gives, a dot is a single age, a thin mark is one of WHO's percentiles and a diamond is an age in a "seek advice" line. A position is the age in months divided by {MAX_MONTHS}: 7.5 months is drawn at {pct(7.5)} of the line's width. Ages given in words are drawn where the words put them: "1 year" and "around the first birthday" at 12 months, "the end of 8 months" at 8. A row whose body gives no single age (for example "soon after the first birthday") has no marks and says "no single age given". Every number drawn is also in the row's text; a test checks this.</p>
+  <p><strong>The By age page.</strong> It uses the same rows, unchanged, in {BANDS.length} bands: {andList(BANDS.map((b) => b.title.toLowerCase()))}. A band runs from its start up to, but not including, its end; the last includes 2 years. A row is listed in a band when one of its single ages falls in the band, or when its range runs into the band. A range that ends exactly where a band starts is not counted in that band: "8 to 12 months" is listed up to the band that ends at 12 months, not in the band from 12 months. WHO's percentile marks are not used for placing a row. So a body whose age is a range, such as WHO's bounds, is listed in every band the range covers, and a row with two ages can be in two bands. Each band also lists, in a box, the seek-advice lines of bodies whose age for the skill falls in that band; general lines that apply to a whole list stay on the rows. Rows with no single age are listed at the end. A test checks that every row is either in at least one band or in that last list.</p>
 
   <h2>Missing data, assumptions and exclusions</h2>
   <ul class="prose">
@@ -79,6 +80,7 @@ const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -
 
   <h2>Changes</h2>
   <ul class="prose small">
+    <li><strong>6 December 2026:</strong> added the By age page, the same rows arranged by age band.</li>
     <li><strong>6 December 2026:</strong> first version. Sitting, crawling, standing and walking, from birth to 2 years.</li>
   </ul>
 </ToolLayout>
