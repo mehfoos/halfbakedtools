@@ -22,7 +22,12 @@ export interface Row {
   range?: [number, number]; points?: number[]; ticks?: number[];
   seek?: string; seekAt?: number[];
 }
-export interface Section { id: string; short: string; title: string; intro: string; rows: Row[]; none: string; noneRefs?: string[] }
+export type Area = "movement" | "speech";
+export const AREAS: Record<Area, { title: string; blurb: string }> = {
+  movement: { title: "Movement", blurb: "Sitting, crawling, standing and walking." },
+  speech: { title: "Speech and language", blurb: "Babbling, responding to their name, waving, pointing, first words and joining two words." },
+};
+export interface Section { id: string; area: Area; short: string; title: string; intro: string; rows: Row[]; none: string; noneRefs?: string[] }
 
 /** The scale drawn beside each row runs from birth to this age. */
 export const MAX_MONTHS = 24;
@@ -30,10 +35,12 @@ export const MAX_MONTHS = 24;
 const GEN_CDC = "For every item on its lists: talk with the doctor if the child is not meeting one or more milestones.";
 const GEN_HPB = "For every item on its lists: discuss with the doctor any milestone the child has not achieved.";
 const GEN_CPS = "For the whole table: speak with the doctor about any concern, or if the child seems behind in more than one area.";
+const HPB_12 = "Tell the doctor if the child does not babble, point or use gestures by 12 months.";
+const HPB_12_18 = "Tell the doctor if the child does not babble, point or use gestures by 12 months, or does not speak a single word by 18 months.";
 
 export const SECTIONS: Section[] = [
   {
-    id: "sitting", short: "Sitting", title: "Sitting without support",
+    id: "sitting", area: "movement", short: "Sitting", title: "Sitting without support",
     intro: "Bodies mean slightly different things: staying seated when placed upright, with or without the hands for balance. Getting into a sitting position unaided is a later skill and is not shown here.",
     rows: [
       { body: "World Health Organization", age: "3.8 to 9.2 months", kind: "bounds", what: "\"Sitting without support\". WHO's 50th percentile is 5.9 months and its 90th is 7.5.", refs: ["who-motor-windows-table", "who-motor-percentiles-table"], range: [3.8, 9.2], ticks: [5.9, 7.5] },
@@ -52,7 +59,7 @@ export const SECTIONS: Section[] = [
     none: "No comparable age: the Netherlands Youth Institute says that around 1 year many babies sit fairly well by themselves, in wording that may mean getting into a sitting position unaided. No age found: NHS Best Start in Life; Health New Zealand's Well Child book.", noneRefs: ["nji-baby-motoriek"],
   },
   {
-    id: "crawling", short: "Crawling", title: "Crawling and getting around",
+    id: "crawling", area: "movement", short: "Crawling", title: "Crawling and getting around",
     intro: "Seven of the bodies read say some children never crawl, or get around in another way such as bottom shuffling. The checklists of CDC and Singapore have no crawling item.",
     rows: [
       { body: "World Health Organization", age: "5.2 to 13.5 months", kind: "bounds", what: "\"Hands-and-knees crawling\" only. WHO's 50th percentile is 8.3 months and its 90th is 10.5. Its tables do not say whether children who never crawled are counted.", refs: ["who-motor-windows-table", "who-motor-percentiles-table"], range: [5.2, 13.5], ticks: [8.3, 10.5] },
@@ -70,7 +77,7 @@ export const SECTIONS: Section[] = [
     none: "No age found: Santé publique France; Health New Zealand's Well Child book.",
   },
   {
-    id: "standing", short: "Standing", title: "Standing alone",
+    id: "standing", area: "movement", short: "Standing", title: "Standing alone",
     intro: "Standing alone, without holding on. Pulling up to stand and standing while holding on come earlier and are not shown here.",
     rows: [
       { body: "World Health Organization", age: "6.9 to 16.9 months", kind: "bounds", what: "\"Standing alone\". WHO's 50th percentile is 10.8 months, its 75th 12.0 and its 90th 13.4.", refs: ["who-motor-windows-table", "who-motor-percentiles-table"], range: [6.9, 16.9], ticks: [10.8, 13.4] },
@@ -83,7 +90,7 @@ export const SECTIONS: Section[] = [
     none: "No item for standing alone: CDC's checklists (they list pulling up to stand at 12 months). No age found for standing alone: American Academy of Pediatrics, NHS, Netherlands Youth Institute, Santé publique France, BIÖG, Uruguay, Health New Zealand. UNICEF's 1 year page says a 1-year-old may be able to stand on their own, without listing it as a milestone.",
   },
   {
-    id: "walking", short: "Walking", title: "Walking alone",
+    id: "walking", area: "movement", short: "Walking", title: "Walking alone",
     intro: "The skill differs from body to body: first steps, a few steps, walking without holding on, walking well. Each row says which. The American Academy of Pediatrics says most children go from first steps to confident walking within days; the Netherlands Youth Institute says walking stays wobbly for the first weeks.",
     rows: [
       { body: "World Health Organization", age: "8.2 to 17.6 months", kind: "bounds", what: "\"Walking alone\". WHO's 50th percentile is 12.0 months and its 90th is 14.4.", refs: ["who-motor-windows-table", "who-motor-percentiles-table"], range: [8.2, 17.6], ticks: [12.0, 14.4] },
@@ -101,6 +108,85 @@ export const SECTIONS: Section[] = [
       { body: "Uruguay (¡Hola, bebé!)", age: "8 to 12 months", kind: "typ", what: "In this age band some children have learned to walk; others are about to, or may need more time.", refs: ["ucc-hola-bebe"], range: [8, 12] },
     ],
     none: "No age found: NHS Best Start in Life; Health New Zealand's Well Child book.",
+  },
+  {
+    id: "babbling", area: "speech", short: "Babbling", title: "Babbling with consonants",
+    intro: "Strings of syllables made of a consonant and a vowel, such as \"ba\", \"da\" or \"mamama\", said without meaning. Cooing and vowel sounds come earlier and are not shown here.",
+    rows: [
+      { body: "Health Promotion Board (Singapore)", age: "10 months", kind: "p90", what: "\"Says single syllables\": sounds made of a consonant and a vowel, like \"ba\", \"da\", \"ga\", \"ma\".", refs: ["hpb-health-booklet"], points: [10], seek: HPB_12, seekAt: [12] },
+      { body: "CDC (USA)", age: "9 months", kind: "list", what: "Makes different sounds like \"mamamama\" and \"babababa\".", refs: ["cdc-milestone-checklists"], points: [9], seek: GEN_CDC },
+      { body: "HSE (Ireland)", age: "6 months; 8 months", kind: "avg", what: "6 months: makes babbling sounds such as \"baba\" and \"gagaga\". 8 months: may put babbling sounds together in a way that sounds like adult speech.", refs: ["hse-milestones-0-6m", "hse-milestones-7-12m"], points: [6, 8] },
+      { body: "1177 (Sweden)", age: "4 to 6 months; 6 to 8 months", kind: "typ", what: "4 to 6 months: commonly babbles a consonant and a vowel, such as \"ba\", \"ga\". 6 to 8 months: many begin to babble with consonants, such as \"ma-ma-ma\" or \"ba-ba-ba\".", refs: ["se-1177-utveckling-0-6m", "se-1177-utveckling-6-12m"], range: [4, 8] },
+      { body: "Danish Health Authority", age: "9 to 12 months", kind: "typ", what: "Babbles in two syllables, \"da-da\", \"ma-ma\", \"ba-ba\", often in conversation with the parents.", refs: ["sst-sunde-boern-2019"], range: [9, 12] },
+      { body: "Uruguay (¡Hola, bebé!)", age: "4 to 7 months; 8 to 12 months", kind: "typ", what: "4 to 7 months: \"the stage of babbling\". 8 to 12 months: says syllables such as \"ma\", \"ba\", \"pa\", \"da\".", refs: ["ucc-hola-bebe"], range: [4, 12] },
+      { body: "UNICEF", age: "6 months (starting)", kind: "undef", what: "Puts vowel sounds together and is starting to make some consonant sounds too.", refs: ["unicef-milestones-6m"], points: [6] },
+    ],
+    none: "No babbling item read: Canadian Paediatric Society (its table says \"copy speech sounds\" at the end of 8 months), Santé publique France.",
+  },
+  {
+    id: "name", area: "speech", short: "Their name", title: "Responding to their name",
+    intro: "Turning, looking or making a sound when someone says the child's name. Some bodies list it under social development rather than language.",
+    rows: [
+      { body: "CDC (USA)", age: "9 months", kind: "list", what: "Looks when you call their name (listed under social and emotional milestones).", refs: ["cdc-milestone-checklists"], points: [9], seek: GEN_CDC },
+      { body: "HSE (Ireland)", age: "7 months; 12 months", kind: "avg", what: "7 months: may begin to recognise their name and respond with a look or noise. 12 months: may recognise and respond to their name more.", refs: ["hse-milestones-7-12m"], points: [7, 12] },
+      { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Come when called (respond to name).", refs: ["cps-childs-development"], range: [12, 14], seek: GEN_CPS },
+      { body: "1177 (Sweden)", age: "4 to 6 months; 6 to 8 months", kind: "typ", what: "4 to 6 months: many children react when they hear their name. 6 to 8 months: listed among what many begin to do.", refs: ["se-1177-utveckling-0-6m", "se-1177-utveckling-6-12m"], range: [4, 8] },
+      { body: "UNICEF", age: "6 months", kind: "undef", what: "Will recognise and respond to their name.", refs: ["unicef-milestones-6m"], points: [6] },
+    ],
+    none: "No age found: Singapore's checklists ask only whether the child responds to sounds such as their name being called, with no age. Uruguay's booklet tells parents to call the baby by name so it learns to respond, without an age for the skill.",
+  },
+  {
+    id: "waving", area: "speech", short: "Waving", title: "Waving bye-bye",
+    intro: "Waving to say goodbye, at first copied. Bodies put it under language, gestures or social development.",
+    rows: [
+      { body: "Health Promotion Board (Singapore)", age: "10.5 months", kind: "p90", what: "\"Waves bye-bye\" when you say bye-bye and wave, without their hands being touched.", refs: ["hpb-health-booklet"], points: [10.5], seek: HPB_12, seekAt: [12] },
+      { body: "CDC (USA)", age: "12 months", kind: "list", what: "Waves \"bye-bye\".", refs: ["cdc-milestone-checklists"], points: [12], seek: GEN_CDC },
+      { body: "HSE (Ireland)", age: "9 months; 10 months", kind: "avg", what: "9 months: copies actions such as a wave. 10 months: may use gestures such as clapping and waving.", refs: ["hse-milestones-7-12m"], points: [9, 10] },
+      { body: "Santé publique France", age: "8 months", kind: "avg", what: "Begins to do \"les marionnettes\" (a hand-turning game) and to wave goodbye with the hand or arm. An example it quotes from the French child health record of what babies on average can begin to do.", refs: ["spf-etapes"], points: [8] },
+      { body: "1177 (Sweden)", age: "10 to 12 months", kind: "typ", what: "Waves goodbye; listed among what many children commonly do at this age.", refs: ["se-1177-utveckling-6-12m"], range: [10, 12] },
+      { body: "UNICEF", age: "1 year", kind: "undef", what: "Is using basic gestures like waving.", refs: ["unicef-milestones-1y"], points: [12] },
+    ],
+    none: "No single age: the Danish Health Authority mentions waving in its section on 1 to 2 years. Not comparable: Uruguay's booklet mentions copying gestures such as \"bye-bye\" as something parents can encourage at 8 to 12 months.",
+  },
+  {
+    id: "pointing", area: "speech", short: "Pointing", title: "Pointing to ask or show",
+    intro: "Pointing with a finger to ask for something or to show something. Pointing to a named picture or body part when asked is a later skill and is not shown here.",
+    rows: [
+      { body: "Health Promotion Board (Singapore)", age: "13.5 months", kind: "p90", what: "\"Indicates wants by gestures\": shows what they want without crying, by pointing, pulling, speech-like sounds or putting their arms up. Not pointing alone.", refs: ["hpb-health-booklet"], points: [13.5], seek: HPB_12, seekAt: [12] },
+      { body: "CDC (USA)", age: "15 months; 18 months", kind: "list", what: "15 months: points to ask for something or to get help. 18 months: points to show you something interesting (listed under social and emotional milestones).", refs: ["cdc-milestone-checklists"], points: [15, 18], seek: GEN_CDC },
+      { body: "HSE (Ireland)", age: "11 months; 12 months", kind: "avg", what: "11 months: may ask for something by pointing. 12 months: may point at objects they want to show you.", refs: ["hse-milestones-7-12m"], points: [11, 12], seek: "Contact the GP or public health nurse if the toddler does not point to objects at 14 months.", seekAt: [14] },
+      { body: "1177 (Sweden)", age: "8 to 16 months", kind: "typ", what: "Some children point as early as 8 months, others not until 16 months. At 10 to 12 months many can begin to point at simple objects.", refs: ["se-1177-utveckling-6-12m"], range: [8, 16] },
+      { body: "Santé publique France", age: "23 to 24 months", kind: "avg", what: "Uses the index finger to point at someone or something. An example it quotes from the French child health record.", refs: ["spf-etapes"], range: [23, 24] },
+      { body: "UNICEF", age: "9 months; 18 months", kind: "undef", what: "9 months: pointing at things with their fingers. 18 months: points to show what they want.", refs: ["unicef-milestones-9m", "unicef-milestones-18m"], points: [9, 18] },
+    ],
+    none: "Not comparable: Uruguay's booklet says that at 8 to 12 months the baby shows what it likes with its gaze and gestures. A different skill: the Canadian Paediatric Society lists pointing to a named body part, and to familiar objects when asked, at 18 months.",
+  },
+  {
+    id: "words", area: "speech", short: "First words", title: "First words",
+    intro: "Words used with meaning. Bodies differ on whether \"mama\" and \"dada\" count, and several give a number of words at a later age; each row says which. Several say the age of first words varies a great deal.",
+    rows: [
+      { body: "Health Promotion Board (Singapore)", age: "14.5 months; 21 months", kind: "p90", what: "14.5 months: says \"Papa\" and \"Mama\" specifically. 21 months: says at least three words other than \"Papa\" and \"Mama\", each meaning the same thing every time.", refs: ["hpb-health-booklet"], points: [14.5, 21], seek: HPB_12_18, seekAt: [18] },
+      { body: "CDC (USA)", age: "12, 15 and 18 months", kind: "list", what: "12 months: calls a parent \"mama\" or \"dada\" or another special name. 15 months: tries to say one or two words besides \"mama\" or \"dada\". 18 months: tries to say three or more.", refs: ["cdc-milestone-checklists"], points: [12, 15, 18], seek: GEN_CDC },
+      { body: "HSE (Ireland)", age: "11 to 20 months", kind: "avg", what: "11 months: may say their first word. 12 months: may use \"dada\" and \"mama\" in the right situations. 14 months: says 1 word at a time. 16 months: may have 5 to 10 words. 20 months: around 15 to 20 single words.", refs: ["hse-milestones-7-12m", "hse-milestones-1-2y"], points: [11, 12, 14, 16, 20], seek: "Contact the GP or public health nurse if the toddler does not say words that have meaning at 14 months, or cannot speak at least 6 words at 20 months.", seekAt: [14, 20] },
+      { body: "Canadian Paediatric Society", age: "12 to 14 months; 18 months", kind: "most", what: "12 to 14 months: say \"mama\" or \"dada\" with at least one other word with meaning. 18 months: say 20 or more words.", refs: ["cps-childs-development"], range: [12, 14], points: [18], seek: GEN_CPS },
+      { body: "1177 (Sweden)", age: "Around 1 year; 10 to 17 months", kind: "typ", what: "For most children first words come around the first birthday; some say them at 10 months, others at 17 months or later.", refs: ["se-1177-utveckling-6-12m", "se-1177-utveckling-1-2y"], range: [10, 17] },
+      { body: "Danish Health Authority", age: "About 15 months", kind: "typ", what: "Can understand about 100 words, though it may say only 10 to 20.", refs: ["sst-sunde-boern-2019"], points: [15] },
+      { body: "Santé publique France", age: "16 to 18 months", kind: "avg", what: "Begins to say words. An example it quotes from the French child health record.", refs: ["spf-etapes"], range: [16, 18] },
+      { body: "UNICEF", age: "1 year; 18 months", kind: "undef", what: "1 year: says basic words like \"mama\" and \"dada\". 18 months: can say several single words.", refs: ["unicef-milestones-1y", "unicef-milestones-18m"], points: [12, 18] },
+    ],
+    none: "No age found: Uruguay's booklet, whose pages on development end with 8 to 12 months.",
+  },
+  {
+    id: "two-words", area: "speech", short: "Two words", title: "Putting two words together",
+    intro: "Short phrases of two words, such as \"more milk\".",
+    rows: [
+      { body: "CDC (USA)", age: "2 years", kind: "list", what: "Says at least two words together, like \"More milk.\"", refs: ["cdc-milestone-checklists"], points: [24], seek: GEN_CDC },
+      { body: "HSE (Ireland)", age: "20 months; 24 months", kind: "avg", what: "20 months: tries to put 2 words together, for example \"bye dada\". 24 months: says 2 or 3 word sentences.", refs: ["hse-milestones-1-2y"], points: [20, 24], seek: "Contact the GP or public health nurse if the toddler cannot speak or join words together at 24 months.", seekAt: [24] },
+      { body: "Canadian Paediatric Society", age: "24 months", kind: "most", what: "Start to put 2 words together.", refs: ["cps-childs-development"], points: [24], seek: GEN_CPS },
+      { body: "1177 (Sweden)", age: "Around 2 years", kind: "typ", what: "Joining two words is most common at about 2 years; some children do it towards the end of the second year.", refs: ["se-1177-utveckling-1-2y"], points: [24] },
+      { body: "Danish Health Authority", age: "Around 2 years", kind: "typ", what: "Can say short sentences of 2 to 3 words.", refs: ["sst-sunde-boern-2019"], points: [24] },
+    ],
+    none: "Not covered by the copies read: Singapore's checklists up to 22 months; UNICEF's 2 year page has not been saved. Not comparable: Santé publique France says that at 16 to 18 months a child \"makes mini expressions\", which does not say how many words.",
   },
 ];
 

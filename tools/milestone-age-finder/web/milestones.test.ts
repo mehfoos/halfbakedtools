@@ -3,14 +3,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { SECTIONS, KINDS, MAX_MONTHS, citationOrder, pct, BANDS, byAge, rowInBand, undated } from "./milestones.ts";
+import { SECTIONS, AREAS, KINDS, MAX_MONTHS, citationOrder, pct, BANDS, byAge, rowInBand, undated } from "./milestones.ts";
 
 const references = JSON.parse(readFileSync(new URL("../references.json", import.meta.url), "utf8")) as { sources: { id: string }[] };
 const ids = references.sources.map((s) => s.id);
 const rows = SECTIONS.flatMap((s) => s.rows.map((r) => ({ s: s.id, r })));
 
-test("four milestones, each with rows, an introduction and a list of bodies with no age", () => {
-  assert.deepEqual(SECTIONS.map((s) => s.id), ["sitting", "crawling", "standing", "walking"]);
+test("each milestone has an area, rows, an introduction and a list of bodies with no age", () => {
+  assert.deepEqual(SECTIONS.map((s) => s.id), ["sitting", "crawling", "standing", "walking", "babbling", "name", "waving", "pointing", "words", "two-words"]);
+  for (const s of SECTIONS) assert.ok(s.area in AREAS, `${s.id}: unknown area`);
   for (const s of SECTIONS) {
     assert.ok(s.rows.length > 0, `${s.id}: no rows`);
     for (const k of ["short", "title", "intro", "none"] as const) assert.ok(s[k].trim(), `${s.id}: missing ${k}`);
@@ -47,7 +48,7 @@ test("every age drawn on the scale lies between birth and the end of the scale",
 test("every number drawn on the scale is in the row's own text, so the drawing adds nothing", () => {
   const said = (text: string, m: number) => new RegExp(`(^|[^0-9.])${String(m).replace(".", "\\.")}(\\.0)?([^0-9.]|\\.?$|\\. )`).test(text);
   // Ages the text gives in words.
-  const WORDS: Record<string, number[]> = { "Around the first birthday": [12], "1 year; 18 months": [12] };
+  const WORDS: Record<string, number[]> = { "Around the first birthday": [12], "1 year; 18 months": [12], "1 year": [12], "2 years": [24], "Around 2 years": [24] };
   for (const { s, r } of rows) {
     const where = `${s}: ${r.body}`;
     const text = `${r.age} ${r.what}`;
