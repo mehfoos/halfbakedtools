@@ -11,8 +11,8 @@ First topic: crying, 0 to 3 months.
 
 - **Safe-sleep entries carried to 3 to 6 months: re-read one by one (6 Dec 2026)** by a session that wrote none of
   the pages: 38 points, 233 ticks, 20 of 22 copies downloaded and checksummed (Singapore's page not read: too large).
-  230 of the 232 ticks checked hold. Six fixes, on branch `parenting-safe-sleep-carry-3-6m`, wait for the owner's
-  approval of the preview and the merge: 1177 off the point on when never to share a bed (X25) and NJi off the cot in
+  230 of the 232 ticks checked hold. Six fixes, approved by the owner on 6 Dec 2026 ("Merge PR 13 into main", on a card posted with the
+  preview link; the other options were "Take Taiwan off first, then merge" and "Changes first"): 1177 off the point on when never to share a bed (X25) and NJi off the cot in
   your room (X6), both kept in the notes; the tummy-time note (X4) gives the American Academy of Pediatrics' amount as
   well as WHO's; Health New Zealand's book is cited on X6 and X19; and the methods page says which bodies' safe-sleep
   text gives no age. Findings C1–C6 and the reading of Taiwan's checklists are in `VERIFICATION.md` and
