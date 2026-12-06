@@ -5,6 +5,7 @@ import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
 import { zipSync } from "fflate";
 import { View, type Hit } from "./view.ts";
 import { readMesh, MESH_EXT } from "./meshfiles.ts";
+import { smallestBox, hull } from "./minbox.ts";
 import { fitToSize, meshTolerance, partShareRemoved } from "./fit.ts";
 import { engineFiles, frameTransport, directTransport, singleFile, type Transport } from "./engine-host.ts";
 
@@ -111,6 +112,7 @@ function showEnvelope(m: any) {
   $("info").innerHTML = `<b>Envelope</b> (exact, along the model's axes, mm): ${fmt(E.max[0] - E.min[0])} × ${fmt(E.max[1] - E.min[1])} × ${fmt(E.max[2] - E.min[2])}<br><span class="muted small">From the drawn triangles: ${fmt(s.x)} × ${fmt(s.y)} × ${fmt(s.z)}</span>`;
 }
 function afterOpen(tree: any[], inst: { node: number; i: number }[]) {
+  $("boxInfo").textContent = ""; stopAnim(); views = []; drawViews(); $("animResult").textContent = "";
   hidden.clear(); selected = new Set(); for (const k of Object.keys(colourOf)) delete colourOf[+k];
   nodeInstances.clear();
   const byNode = new Map<number, number>(); for (const x of inst) byNode.set(x.node, x.i);
@@ -120,6 +122,100 @@ function afterOpen(tree: any[], inst: { node: number; i: number }[]) {
   document.querySelectorAll<HTMLElement>("[data-cad-only]").forEach((e) => (e.hidden = meshMode));
   document.querySelectorAll<HTMLElement>("[data-mesh-only]").forEach((e) => (e.hidden = !meshMode));
 }
+
+// ---------- smallest rotated box: direction from the drawn triangles (minbox.ts), sizes exact from the engine
+// (CAD files) or from the triangles (mesh files). Each part's hull corners are worked out once, then placed.
+const hullCache = new WeakMap<THREE.BufferGeometry, number[][]>();
+function shownCorners() {
+  const out: number[] = [], v = new THREE.Vector3();
+  for (const i of shownInstances()) {
+    const x = view.insts[i], d = view.draws.get(x.part); if (!d) continue;
+    let H = hullCache.get(d.geometry);
+    if (!H) { const a = d.geometry.getAttribute("position"), pts: number[] = [];
+      for (let j = 0; j < a.count; j++) pts.push(a.getX(j), a.getY(j), a.getZ(j));
+      H = hull(pts)?.verts ?? Array.from({ length: a.count }, (_, j) => [a.getX(j), a.getY(j), a.getZ(j)]); hullCache.set(d.geometry, H); }
+    for (const p of H) { v.set(p[0], p[1], p[2]).applyMatrix4(x.matrix); out.push(v.x, v.y, v.z); }
+  }
+  return out;
+}
+$("minBox").onclick = async () => {
+  const keep = shownInstances(); if (!keep.length) { $("boxInfo").textContent = "No parts are shown."; return; }
+  busy("Finding the smallest box…"); const t0 = performance.now();
+  try {
+    const pts = shownCorners(), b = smallestBox(pts);
+    if (!b) { $("boxInfo").textContent = "Too few points to make a box."; return; }
+    const I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+    const along = async (axes: number[][]) => {
+      if (!meshMode) { const r = await call({ type: "boxAlong", axes, keep }); return { min: r.min, size: [0, 1, 2].map((i) => r.max[i] - r.min[i]) }; }
+      const min = axes.map((a) => { let m = Infinity; for (let j = 0; j < pts.length; j += 3) m = Math.min(m, a[0] * pts[j] + a[1] * pts[j + 1] + a[2] * pts[j + 2]); return m; });
+      return { min, size: axes.map((a, i) => { let m = -Infinity; for (let j = 0; j < pts.length; j += 3) m = Math.max(m, a[0] * pts[j] + a[1] * pts[j + 1] + a[2] * pts[j + 2]); return m - min[i]; }) };
+    };
+    let rot = await along(b.axes), axes = b.axes;
+    const flat = await along(I), vol = (s: number[]) => s[0] * s[1] * s[2];
+    // The turned box is found from triangles; if the exact axis-aligned box is no bigger, show that one.
+    if (vol(flat.size) <= vol(rot.size)) { rot = flat; axes = I; }
+    view.showBox({ axes, min: rot.min, size: rot.size });
+    const unit = meshMode ? "file units" : "mm", turned = axes !== I;
+    $("boxInfo").innerHTML = `<b>Smallest rotated box</b> (${meshMode ? "from the triangles" : "exact sizes"}, ${unit}${keep.length < view.insts.length ? ", shown parts" : ""}): ${rot.size.map((x) => fmt(x)).join(" × ")}<br>Volume ${fmt(vol(rot.size), 0)}; the box along the model's axes: ${fmt(vol(flat.size), 0)}.`
+      + (turned ? `<br><span class="muted small">Sides along ${axes.map((a) => vec(a, 4)).join(", ")}. The direction is found from the drawn triangles${meshMode ? "" : ", so it can be a little off the true best; the sizes are exact for that direction"}.</span>` : `<br><span class="muted small">No turned box found smaller than the box along the model's axes.</span>`);
+    setStatus(`Smallest box found in ${fmt((performance.now() - t0) / 1000, 1)} s (dashed lines).`);
+  } catch (err: any) { $("boxInfo").textContent = `Could not find the box: ${err.message}`; setStatus("Could not find the box."); }
+  finally { busy(null); }
+};
+
+// ---------- saved views (camera and shown parts), a tour through them, a turntable, and a video of either
+type Saved = { name: string; cam: { target: number[]; offset: number[] }; hidden: number[] };
+let views: Saved[] = [], anim = 0, recorder: MediaRecorder | null = null;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+function drawViews() {
+  const ol = $("views"); ol.textContent = "";
+  views.forEach((v, i) => {
+    const li = document.createElement("li"), name = document.createElement("input"), go = document.createElement("button"), del = document.createElement("button");
+    name.value = v.name; name.size = 14; name.setAttribute("aria-label", "Name of this view"); name.oninput = () => (v.name = name.value);
+    go.type = del.type = "button"; go.textContent = "Go"; del.textContent = "Delete";
+    go.onclick = () => { stopAnim(); applyView(v, 700); };
+    del.onclick = () => { views.splice(i, 1); drawViews(); };
+    li.append(name, " ", go, " ", del); ol.append(li);
+  });
+}
+function applyView(v: Saved, ms: number) {
+  const h = new Set(v.hidden), all = view.instanceIds();
+  hidden.clear(); for (const i of h) hidden.add(i);
+  view.setVisible(new Set(all.filter((i) => !h.has(i))), true); view.setVisible(h, false); syncChecks();
+  return view.goTo(v.cam, ms);
+}
+$("saveView").onclick = () => { views.push({ name: `View ${views.length + 1}`, cam: view.getCamera(), hidden: [...hidden] }); drawViews(); };
+function stopAnim() {
+  anim++; view.spin = 0; $("stopAnim").hidden = true;
+  // One more frame first, so the video holds the last view to the end instead of stopping at the last movement.
+  if (recorder) { const r = recorder; recorder = null; view.dirty = true; requestAnimationFrame(() => setTimeout(() => r.stop(), 100)); }
+}
+view.onInterrupt = () => { if (!$("stopAnim").hidden) stopAnim(); };
+$("stopAnim").onclick = stopAnim;
+function startRecording() {
+  if (!$<HTMLInputElement>("record").checked) return;
+  const type = typeof MediaRecorder === "undefined" ? undefined : ["video/webm;codecs=vp9", "video/webm", "video/mp4"].find((t) => MediaRecorder.isTypeSupported(t));
+  if (!type || !view.canvas.captureStream) { $("animResult").textContent = "This browser can't record a video of the view."; return; }
+  const chunks: Blob[] = [], ext = type.startsWith("video/mp4") ? "mp4" : "webm";
+  const r = new MediaRecorder(view.canvas.captureStream(30), { mimeType: type, videoBitsPerSecond: 8e6 });
+  r.ondataavailable = (e) => chunks.push(e.data);
+  r.onstop = () => { const b = new Blob(chunks, { type: type.split(";")[0] }), url = URL.createObjectURL(b);
+    $("animResult").innerHTML = `<b>Video</b> (${ext.toUpperCase()}): ${bytes(b.size)}<br><a class="button" download="3d-cad-views.${ext}" href="${url}">Download</a>`; };
+  r.start(); recorder = r; $("animResult").textContent = "Recording…";
+}
+$("tour").onclick = async () => {
+  if (!views.length) { $("animResult").textContent = "Save at least one view first."; return; }
+  stopAnim(); const me = anim; $("stopAnim").hidden = false; startRecording();
+  // Plays the views in order, each move taking 1.5 s with a 1 s pause; again and again, or once when recording.
+  do { for (const v of views) { await applyView(v, 1500); if (anim !== me) return; await wait(1000); if (anim !== me) return; } } while (!recorder);
+  stopAnim();
+};
+$("spin").onclick = async () => {
+  stopAnim(); const me = anim; $("stopAnim").hidden = false;
+  view.spin = (2 * Math.PI) / 12; // one turn in 12 s
+  startRecording();
+  if (recorder) { await wait(12000); if (anim === me) stopAnim(); }
+};
 
 // ---------- part tree: show/hide, select, isolate, colour
 const LIMIT = 400;

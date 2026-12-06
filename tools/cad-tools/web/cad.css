@@ -25,7 +25,7 @@
 .cad #triad .ax { cursor: pointer; }
 .cad #triad:focus-visible { outline: 2px solid #000080; }
 .cad .tabs { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 2px; padding-top: 6px; background: #fbfaf3; border-bottom: 1px solid #d6d2bb; margin: 0 -10px 6px; padding-left: 8px; }
-.cad .tabs button { border: 1px solid transparent; border-bottom: 0; border-radius: 3px 3px 0 0; background: none; padding: 4px 8px; font-weight: 400; color: #333; }
+.cad .tabs button { border: 1px solid transparent; border-bottom: 0; border-radius: 3px 3px 0 0; background: none; padding: 4px 6px; font-weight: 400; color: #333; }
 .cad .tabs button[aria-selected=true] { background: #fff; border-color: #d6d2bb; font-weight: 700; color: #000080; margin-bottom: -1px; }
 .cad .tab.off { display: none; }
 .cad .statusbar { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; background: #efecdc; border: 1px solid #e4e1cc; border-top: 0; padding: 4px 8px; margin: 0 0 8px; }

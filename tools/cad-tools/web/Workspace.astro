@@ -43,11 +43,14 @@ const SAMPLES = [["plate", "Plate"], ["assembly", "Assembly"], ["inch", "Plate s
       <div class="tabs" role="tablist">
         <button role="tab" data-tab="t-measure" aria-selected="true">Measure</button>
         <button role="tab" data-tab="t-section">Section</button>
+        <button role="tab" data-tab="t-views">Views</button>
         <button role="tab" data-tab="t-save">Save</button>
         <button role="tab" data-tab="t-wrap" data-cad-only>Shrink-wrap</button>
       </div>
       <section id="t-measure" class="tab small">
         <div id="info">Open a file.</div>
+        <p><button id="minBox" type="button" data-needs-model title="Smallest box around the shown parts, turned to fit">Smallest rotated box</button></p>
+        <div id="boxInfo"></div>
         <p id="facts" class="muted"></p>
         <div id="measure">Click the model.</div>
         <p data-cad-only><label>Density for mass (kg/m³): <input id="density" type="number" min="0" step="any" placeholder="e.g. 7850" /></label></p>
@@ -58,6 +61,14 @@ const SAMPLES = [["plate", "Plate"], ["assembly", "Assembly"], ["inch", "Plate s
         <p class="bar"><label>at <input id="secAt" type="range" min="0" max="100" value="50" /></label>
           <label><input id="secFlip" type="checkbox" /> other side</label></p>
         <p class="muted">The cut is drawn only: cut faces are left open, and measuring picks only what is still shown.</p>
+      </section>
+      <section id="t-views" class="tab small off">
+        <p><button id="saveView" type="button" data-needs-model>Save this view</button></p>
+        <ol id="views"></ol>
+        <p class="bar"><button id="tour" type="button" data-needs-model>Play the views</button> <button id="spin" type="button" data-needs-model>Turntable</button> <button id="stopAnim" type="button" hidden>Stop</button></p>
+        <p><label><input id="record" type="checkbox" /> Save a video of one tour or one turn</label></p>
+        <p class="muted">A view keeps the camera and which parts are shown. Views last until you open another file; nothing is stored or sent.</p>
+        <p id="animResult"></p>
       </section>
       <section id="t-save" class="tab small off">
         <p>Saves the parts that are shown (hide parts in the model list to leave them out).</p>

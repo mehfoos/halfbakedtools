@@ -43,6 +43,14 @@ test("cad-tools worker: a picked hole gives its diameter, and the part its volum
   close(found.part.volume, 57617.699, 1e-3);
 });
 
+test("cad-tools worker: exact box along turned axes (rounded corners counted exactly)", async () => {
+  await call({ type: "sample", which: "plate" });
+  const c = Math.cos(Math.PI / 6), s = Math.sin(Math.PI / 6);
+  const r = await call({ type: "boxAlong", axes: [[c, s, 0], [-s, c, 0], [0, 0, 1]], keep: [0] });
+  // The plate is a 90 x 50 rectangle grown by its R5 corners: width along a direction at 30 degrees, exactly.
+  close(r.max[0] - r.min[0], 2 * (45 * c + 25 * s) + 10, 1e-6); close(r.max[1] - r.min[1], 2 * (45 * s + 25 * c) + 10, 1e-6); close(r.max[2] - r.min[2], 10, 1e-6);
+});
+
 test("cad-tools worker: distance and angle between two faces", async () => {
   await call({ type: "sample", which: "plate" });
   const faces = [];

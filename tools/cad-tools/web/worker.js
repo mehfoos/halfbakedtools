@@ -148,6 +148,22 @@ function pair(a, b) {
   return out;
 }
 
+/**
+ * Exact box of the kept placed parts along three unit axes (rows of a rotation, from minbox.ts on the page): each
+ * part is turned so the axes become X, Y and Z, and its exact bounding box taken, as for the envelope.
+ */
+function boxAlong(axes, keep) {
+  const R = [...axes[0], 0, ...axes[1], 0, ...axes[2], 0];
+  let mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
+  for (const i of keep) {
+    const ins = model.instances[i], p = model.parts[ins.part]; if (p.shape == null) continue;
+    const placed = k.transform(p.shape, mul(R, ins.matrix)), b = k.getBoundingBox(placed); k.release(placed);
+    mn = [Math.min(mn[0], b.xmin), Math.min(mn[1], b.ymin), Math.min(mn[2], b.zmin)];
+    mx = [Math.max(mx[0], b.xmax), Math.max(mx[1], b.ymax), Math.max(mx[2], b.zmax)];
+  }
+  return { type: "boxAlong", min: mn, max: mx };
+}
+
 // ---------- exporting
 function holeFaces(p, maxDia) {
   return facesOf(p).filter((f) => { if (k.surfaceType(f) !== "cylinder") return false; const c = cylinderInfo(p, f); return c.full && c.concave && 2 * c.radius <= maxDia + 1e-9; });
@@ -259,6 +275,7 @@ self.onmessage = async (e) => {
       const r = open(text, 0, m.req); r.times.makeMs = tMake; r.stepBytes = text.length; post({ ...r, req: m.req });
     } else if (m.type === "pick") post({ ...pick(m.instance, m.face), req: m.req });
     else if (m.type === "pair") post({ ...pair(m.a, m.b), req: m.req });
+    else if (m.type === "boxAlong") post({ ...boxAlong(m.axes, m.keep), req: m.req });
     else if (m.type === "export") { const r = exportFile(m.options); post({ type: "exported", req: m.req, ...r, size: r.bytes.length }, [r.bytes.buffer]); }
     else if (m.type === "wrap") {
       const t0 = performance.now();
