@@ -11,10 +11,11 @@ First topic: crying, 0 to 3 months.
 
 - **In progress, not on the site: babies, 6 to 12 months** (branch `parenting-6-12m`; the owner said to start on
   5 Dec 2026). Recorded in `DECISIONS.md`: the owner's five age bands after 6 months, the age rule for this band, the
-  feeding scope (behaviour and mealtimes only) and the calls on sleep. 35 owner's copies of pages for this age are
-  saved; their entries in `references.json` come with the band page. Done: sleep (`web/sleep-6-12m.ts`, 67 points,
-  18 bodies; first pass, independent check, fixes applied on 6 Dec 2026) and the crying and comforting first pass
-  (`web/crying-6-12m.ts`, 56 points; its independent check is running). Neither is on a page. Open on sleep: two
+  feeding scope (behaviour and mealtimes only) and the calls on sleep and crying. 35 owner's copies of pages for this age are
+  saved; their entries in `references.json` come with the band page. Done, each with a first pass, an independent check by a separate
+  session and the fixes applied on 6 Dec 2026: sleep (`web/sleep-6-12m.ts`, 67 points, 18 bodies) and crying and
+  comforting (`web/crying-6-12m.ts`, 64 points, 13 bodies). Neither is on a page. Open on crying: UNICEF's page on
+  separation anxiety and two Spanish Paediatric Association pages are still to be saved through the owner's Chrome. Open on sleep: two
   HSE pages for 6 months and older are still to be saved through the owner's Chrome and read (they bear on crying at
   night, drowsy but awake and night feeds); Singapore's quotes were read on screen by the checking session only;
   Brazil's handbook was not read for this band. Next: play and development and feeding behaviour first passes, each
