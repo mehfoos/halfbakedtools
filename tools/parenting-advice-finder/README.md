@@ -21,8 +21,9 @@ First topic: crying, 0 to 3 months.
   Brazil's handbook was not read for this band. Also done, with its check applied: play, bonding and
   development (`web/play-6-12m.ts`, 66 points, 17 bodies; Singapore's two ticks rest on the line read for 3 to 6
   months). Open on play: Brazil's handbook and the 6 months to 1 year page of Taiwan's full handbook have lines on
-  walkers, home safety, small parts and shaking, to be read in Drive's viewer through the owner's Chrome. Next: the
-  feeding behaviour first pass and its check; then the band page, one preview for the owner, and the PR.
+  walkers, home safety, small parts and shaking, to be read in Drive's viewer through the owner's Chrome. First pass done, independent check still to
+  come: feeding behaviour and mealtimes (`web/feeding-6-12m.ts`, 19 points, 11 bodies). Next: the feeding check; then
+  the band page, one preview for the owner, and the PR.
 - **Safe-sleep entries carried to 3 to 6 months: re-read one by one (6 Dec 2026)** by a session that wrote none of
   the pages: 38 points, 233 ticks, 20 of 22 copies downloaded and checksummed (Singapore's page not read: too large).
   230 of the 232 ticks checked hold. Six fixes, approved by the owner on 6 Dec 2026 ("Merge PR 13 into main", on a card posted with the
