@@ -23,10 +23,17 @@ First topic: crying, 0 to 3 months.
   and the second exception to "medical detail is signpost only" (crying H3). Also on the page: sharing a bed (sleep
   X23: eight bodies, with 1177 in the note as one body's view), four "Bodies differ" points for sleep and one for
   crying, and a Feeding theme that at this age holds only night feeds.
-  Not checked by a second session: the changes made in answer to the third session's findings, Germany's sleep-hours
-  table, the carried safe-sleep entries one by one, and points that did not change after the topic checks (read
-  twice, not three times). Read on screen and not from a checksum-verified download: Singapore's two pages and
-  Brazil's handbook (its falls line is on printed p. 61). Taiwan's handbook was searched by keyword for play.
+  Open-items check for sleep (6 Dec 2026, a fourth session; findings in the project file
+  `parenting/sleep-3-6m-open-items-check.md`): the two sleep corrections (N1, S6), the three sleep entries added
+  after the sleep check (the Danish Health Authority on S4, 1177 in X23's note, NHS's sleep page on X6), Brazil's
+  handbook and Germany's sleep-hours chart were read again in the copies. All hold. Changes from it, approved by the
+  owner on 6 Dec 2026 ("Merge PR 14 into main", on a card posted with the preview link): Brazil added to X10 and X38 (accident list for birth to 6 months, printed p. 61), and
+  one sentence on Santé publique France in N1's note. Germany's chart is read and stays unused.
+  Not checked by a second session: the changes to crying and play made in answer to the third session's findings,
+  the carried safe-sleep entries one by one, and points that did not change after the topic checks (read
+  twice, not three times). Read on screen or through Drive's text reader and not from a checksum-verified download:
+  Singapore's two pages (the sleep page could not be opened by the open-items check) and Brazil's handbook (its
+  falls line is on printed p. 61). Taiwan's handbook was searched by keyword for play.
   Later round: name the page in the list of flagged sources. (Short body codes in point notes are now spelled out, 5 Dec
   2026; text only.)
 - **Live:** crying, 0–3 months, since 29 Nov 2026: 18 bodies, 48 points (H3 added 5 Dec 2026). Re-check against the sources by
