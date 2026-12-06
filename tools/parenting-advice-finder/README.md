@@ -9,6 +9,15 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (6 Dec 2026)
 
+- **In progress: feeding behaviour, 3 to 6 months (6 Dec 2026).** First pass done on branch `parenting-feeding-3-6m`:
+  `web/feeding-3-6m.ts` (32 points, 15 bodies, 148 ticks; 22 points carried from 0 to 3 months with their bodies counted
+  again, 10 new, among them distracted feeds, growth spurts and what bodies say about a baby who seems hungrier or
+  wakes more). It is not on any page. Every tick was read in the owner's copies and its words matched to the copy by
+  program (312 quotes; project file `parenting/feeding-3-6m/feeding-3-6m-first-pass-quotes.md`). Scope call in
+  `DECISIONS.md` (6 Dec 2026): behaviour only; when to start solid foods stays links, through a new signpost.
+  Next: an independent check by a separate session, its findings applied, then the topic goes onto the 3 to 6 months
+  page (six new references into `references.json`, methods page, `VERIFICATION.md`), a preview for the owner, and the
+  owner's approval. Not saved: Santé publique France's page for 4 to 6 months (needs the owner's Chrome).
 - **Safe-sleep entries carried to 3 to 6 months: re-read one by one (6 Dec 2026)** by a session that wrote none of
   the pages: 38 points, 233 ticks, 20 of 22 copies downloaded and checksummed (Singapore's page not read: too large).
   230 of the 232 ticks checked hold. Six fixes, approved by the owner on 6 Dec 2026 ("Merge PR 13 into main", on a card posted with the
