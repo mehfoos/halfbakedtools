@@ -26,8 +26,8 @@ First topic: crying, 0 to 3 months.
   Open-items check for sleep (6 Dec 2026, a fourth session; findings in the project file
   `parenting/sleep-3-6m-open-items-check.md`): the two sleep corrections (N1, S6), the three sleep entries added
   after the sleep check (the Danish Health Authority on S4, 1177 in X23's note, NHS's sleep page on X6), Brazil's
-  handbook and Germany's sleep-hours chart were read again in the copies. All hold. Changes from it, awaiting the
-  owner's preview and merge: Brazil added to X10 and X38 (accident list for birth to 6 months, printed p. 61), and
+  handbook and Germany's sleep-hours chart were read again in the copies. All hold. Changes from it, approved by the
+  owner on 6 Dec 2026 ("Merge PR 14 into main", on a card posted with the preview link): Brazil added to X10 and X38 (accident list for birth to 6 months, printed p. 61), and
   one sentence on Santé publique France in N1's note. Germany's chart is read and stays unused.
   Not checked by a second session: the changes to crying and play made in answer to the third session's findings,
   the carried safe-sleep entries one by one, and points that did not change after the topic checks (read
