@@ -5,6 +5,7 @@ The tool takes no values from sources; its numbers come from the visitor's file.
 | Item | Status | Checked against | Date |
 |---|---|---|---|
 | Test plate: envelope, hole and arc sizes, top face area, volume | Checked | Values worked out by hand from the model's construction (`web/samples.js`); `npm test` and Chrome 158 (headless) | 2026-12-05 |
+| Smallest rotated box: direction and exact sizes | Checked | Turned boxes, a turned cylinder and flat points (`web/minbox.test.ts`); plate's exact width along 30° worked out by hand (`web/worker.test.ts`); a turned plate STEP gave 100 × 60 × 10 mm in Chrome headless | 2026-12-06 |
 | Inch-to-mm conversion on reading | Checked | Test plate saved in inches reads back as 100 × 60 × 10 mm | 2026-12-05 |
 | Saved STEP: tree, positions, names anonymised, holes filled | Checked | Assembly and plate samples re-read after saving (`web/worker.test.ts`, Chrome headless) | 2026-12-05 |
 | Coarser triangles shrink STL/GLB; size target met or smallest reported | Checked | `web/worker.test.ts`, `web/fit.test.ts`, Chrome headless | 2026-12-05 |

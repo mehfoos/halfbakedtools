@@ -30,7 +30,8 @@ const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
   </ul>
   <h3>Measuring</h3>
   <ul class="prose">
-    <li><strong>Envelope:</strong> each placed part's exact bounding box along the model's own X, Y and Z axes, from the surfaces' true extremes; the overall box contains them all. A box turned to fit the model more tightly is not calculated. For mesh files the box is taken from the triangles.</li>
+    <li><strong>Envelope:</strong> each placed part's exact bounding box along the model's own X, Y and Z axes, from the surfaces' true extremes; the overall box contains them all. For mesh files the box is taken from the triangles.</li>
+    <li><strong>Smallest rotated box:</strong> the direction comes from the drawn triangles: their convex hull is found, a box is fitted with one side on each face of the hull (the other sides found by turning around it), and the best box is then turned in ever smaller steps while it shrinks. The sizes are then exact: the engine measures every shown part's true extremes along that box's sides. Because the direction comes from triangles, it can be slightly off the true best for curved models; the box along the model's own axes is shown instead if it is no bigger. For mesh files the sizes come from the triangles.</li>
     <li><strong>A face:</strong> the clicked triangle is traced back to the exact CAD face it was made from, and the face's surface type, exact parameters and area are read from the CAD model.</li>
     <li><strong>Holes and arcs:</strong> a cylindrical face that goes all the way round is a hole or a shaft; one that goes part of the way round is an arc. It is concave (a hole or inside corner) if a point just inside the surface, 2% of the way towards the axis, is outside the material. Diameter is twice the exact radius; length is measured along the axis; the arc angle is the face's extent round the axis.</li>
     <li><strong>Part:</strong> volume, surface area and centre of mass of the clicked part's exact solid; mass = volume × the density you enter, converted from mm³ × kg/m³ to kg by dividing by 10⁹.</li>
@@ -79,6 +80,7 @@ const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
 
   <h2>Changes</h2>
   <ul class="prose small">
+    <li><strong>6 December 2026:</strong> smallest rotated box around the shown parts.</li>
     <li><strong>5 December 2026:</strong> faster large assemblies: parts appear as they load, repeated parts are drawn once, small parts get fewer triangles, and the view is simplified while turning; a test model with 2000 repeated bolts; the timings panel is gone (timings go to the browser's console).</li>
     <li><strong>5 December 2026:</strong> our own copy of the engine's source kept with this site's code.</li>
     <li><strong>5 December 2026:</strong> offline copy: one HTML file to download and run from your own disk; its security policy blocks every connection.</li>
