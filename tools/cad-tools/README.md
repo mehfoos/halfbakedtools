@@ -5,14 +5,14 @@ View STEP files in 3D and measure them from the exact CAD geometry, all inside t
 ## Status and next (6 Dec 2026)
 
 - **Status: alpha.** Opens STEP (exact geometry) and STL, OBJ, PLY, glTF/GLB and 3MF (triangles only). Orbit, pan,
-  zoom, standard views, grid, clickable axis indicator, section view, part tree (hide, isolate, colour), in a
+  zoom, standard views, saved views with a tour, turntable and video, grid, clickable axis indicator, section view, part tree (hide, isolate, colour), in a
   desktop-CAD layout (tree left, view centre, commands on top, panels right). Measures the exact envelope, the smallest rotated box, picked faces
   (holes, arcs, areas), two faces (distance, angle), points, and volume, mass and centre of mass. Saves STEP, STL or
   GLB with options: drop small parts, fill small holes, numbered or random names, unit, coarser triangles, zip, and
   a size target. Shrink-wrap: outer skin (hollow) or filled solid. Large assemblies: streamed drawing (tree first, parts biggest first), instanced repeated parts, size-aware
   triangles, simplified view while turning, no redrawing when idle. Engine runs in a sandboxed frame; an offline
   single-file copy (`pages/offline.astro`, about 31 MB) can be downloaded and run from disk.
-- **Next (owner said go on with the rest, 6 Dec):** saved views and camera animation; several files placed and saved together; Firefox check; Draco/meshopt compression (needs a new package: site change, ask first). Plan: https://claude.ai/artifact/BMYra8vj43AtA88BUduojY
+- **Next (owner said go on with the rest, 6 Dec):** several files placed and saved together; Firefox check; Draco/meshopt compression (needs a new package: site change, ask first). Plan: https://claude.ai/artifact/BMYra8vj43AtA88BUduojY
 - **Known gaps:** viewer and offline copy checked in Chrome and (by the owner) Safari on Mac; Firefox not yet; real single STEP files checked by the owner; large real assemblies not yet; shrink-wrap is slow and can fail on
   complex models (the page says so); IGES skipped.
 

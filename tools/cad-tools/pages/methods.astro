@@ -53,6 +53,11 @@ const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
     <li><strong>Outer skin:</strong> every shown CAD face is drawn in its own flat colour and viewed with parallel projection from 70 or 256 directions (the six axis directions plus directions spread evenly over a sphere), at 768 or 1,024 pixels square. Faces whose colour appears in any view are kept, placed, and sewn together where their edges meet (tolerance: 0.001% of the model's size, at least 0.001 mm). Everything else, including hidden parts, is dropped. The result is one part called "Outer skin".</li>
     <li><strong>Filled solid:</strong> the solids of the shown parts are placed and fused into one with OpenCascade's Boolean fuse. Each resulting solid keeps only its outer shell, which fills internal voids; a solid lying inside another is dropped. The result is one part called "Filled solid".</li>
   </ul>
+  <h3>Views and video</h3>
+  <ul class="prose">
+    <li>A saved view keeps the camera's position and target and which parts are shown. Views are held in the page only, and are cleared when another file is opened.</li>
+    <li>The tour moves between the views in order (1.5 s per move, 1 s pause); the turntable turns the view about the vertical axis once every 12 s. A video records the view itself with your browser's built-in recorder (WebM, or MP4 where the browser offers only that), for one tour or one turn, and is saved straight from the page.</li>
+  </ul>
 
   <h2>Missing data, assumptions and exclusions</h2>
   <ul class="prose">
@@ -80,6 +85,7 @@ const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
 
   <h2>Changes</h2>
   <ul class="prose small">
+    <li><strong>6 December 2026:</strong> saved views, a tour through them, a turntable, and a video of either.</li>
     <li><strong>6 December 2026:</strong> smallest rotated box around the shown parts.</li>
     <li><strong>5 December 2026:</strong> faster large assemblies: parts appear as they load, repeated parts are drawn once, small parts get fewer triangles, and the view is simplified while turning; a test model with 2000 repeated bolts; the timings panel is gone (timings go to the browser's console).</li>
     <li><strong>5 December 2026:</strong> our own copy of the engine's source kept with this site's code.</li>
