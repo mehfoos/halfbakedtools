@@ -112,7 +112,7 @@ function showEnvelope(m: any) {
   $("info").innerHTML = `<b>Envelope</b> (exact, along the model's axes, mm): ${fmt(E.max[0] - E.min[0])} × ${fmt(E.max[1] - E.min[1])} × ${fmt(E.max[2] - E.min[2])}<br><span class="muted small">From the drawn triangles: ${fmt(s.x)} × ${fmt(s.y)} × ${fmt(s.z)}</span>`;
 }
 function afterOpen(tree: any[], inst: { node: number; i: number }[]) {
-  $("boxInfo").textContent = "";
+  $("boxInfo").textContent = ""; stopAnim(); views = []; drawViews(); $("animResult").textContent = "";
   hidden.clear(); selected = new Set(); for (const k of Object.keys(colourOf)) delete colourOf[+k];
   nodeInstances.clear();
   const byNode = new Map<number, number>(); for (const x of inst) byNode.set(x.node, x.i);
@@ -161,6 +161,60 @@ $("minBox").onclick = async () => {
     setStatus(`Smallest box found in ${fmt((performance.now() - t0) / 1000, 1)} s (dashed lines).`);
   } catch (err: any) { $("boxInfo").textContent = `Could not find the box: ${err.message}`; setStatus("Could not find the box."); }
   finally { busy(null); }
+};
+
+// ---------- saved views (camera and shown parts), a tour through them, a turntable, and a video of either
+type Saved = { name: string; cam: { target: number[]; offset: number[] }; hidden: number[] };
+let views: Saved[] = [], anim = 0, recorder: MediaRecorder | null = null;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+function drawViews() {
+  const ol = $("views"); ol.textContent = "";
+  views.forEach((v, i) => {
+    const li = document.createElement("li"), name = document.createElement("input"), go = document.createElement("button"), del = document.createElement("button");
+    name.value = v.name; name.size = 14; name.setAttribute("aria-label", "Name of this view"); name.oninput = () => (v.name = name.value);
+    go.type = del.type = "button"; go.textContent = "Go"; del.textContent = "Delete";
+    go.onclick = () => { stopAnim(); applyView(v, 700); };
+    del.onclick = () => { views.splice(i, 1); drawViews(); };
+    li.append(name, " ", go, " ", del); ol.append(li);
+  });
+}
+function applyView(v: Saved, ms: number) {
+  const h = new Set(v.hidden), all = view.instanceIds();
+  hidden.clear(); for (const i of h) hidden.add(i);
+  view.setVisible(new Set(all.filter((i) => !h.has(i))), true); view.setVisible(h, false); syncChecks();
+  return view.goTo(v.cam, ms);
+}
+$("saveView").onclick = () => { views.push({ name: `View ${views.length + 1}`, cam: view.getCamera(), hidden: [...hidden] }); drawViews(); };
+function stopAnim() {
+  anim++; view.spin = 0; $("stopAnim").hidden = true;
+  // One more frame first, so the video holds the last view to the end instead of stopping at the last movement.
+  if (recorder) { const r = recorder; recorder = null; view.dirty = true; requestAnimationFrame(() => setTimeout(() => r.stop(), 100)); }
+}
+view.onInterrupt = () => { if (!$("stopAnim").hidden) stopAnim(); };
+$("stopAnim").onclick = stopAnim;
+function startRecording() {
+  if (!$<HTMLInputElement>("record").checked) return;
+  const type = typeof MediaRecorder === "undefined" ? undefined : ["video/webm;codecs=vp9", "video/webm", "video/mp4"].find((t) => MediaRecorder.isTypeSupported(t));
+  if (!type || !view.canvas.captureStream) { $("animResult").textContent = "This browser can't record a video of the view."; return; }
+  const chunks: Blob[] = [], ext = type.startsWith("video/mp4") ? "mp4" : "webm";
+  const r = new MediaRecorder(view.canvas.captureStream(30), { mimeType: type, videoBitsPerSecond: 8e6 });
+  r.ondataavailable = (e) => chunks.push(e.data);
+  r.onstop = () => { const b = new Blob(chunks, { type: type.split(";")[0] }), url = URL.createObjectURL(b);
+    $("animResult").innerHTML = `<b>Video</b> (${ext.toUpperCase()}): ${bytes(b.size)}<br><a class="button" download="3d-cad-views.${ext}" href="${url}">Download</a>`; };
+  r.start(); recorder = r; $("animResult").textContent = "Recording…";
+}
+$("tour").onclick = async () => {
+  if (!views.length) { $("animResult").textContent = "Save at least one view first."; return; }
+  stopAnim(); const me = anim; $("stopAnim").hidden = false; startRecording();
+  // Plays the views in order, each move taking 1.5 s with a 1 s pause; again and again, or once when recording.
+  do { for (const v of views) { await applyView(v, 1500); if (anim !== me) return; await wait(1000); if (anim !== me) return; } } while (!recorder);
+  stopAnim();
+};
+$("spin").onclick = async () => {
+  stopAnim(); const me = anim; $("stopAnim").hidden = false;
+  view.spin = (2 * Math.PI) / 12; // one turn in 12 s
+  startRecording();
+  if (recorder) { await wait(12000); if (anim === me) stopAnim(); }
 };
 
 // ---------- part tree: show/hide, select, isolate, colour

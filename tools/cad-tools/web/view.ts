@@ -19,7 +19,9 @@ export class View {
   private ray = new THREE.Raycaster();
   grid = new THREE.Group(); gridStep = 0; picked = new THREE.Group(); boxLines = new THREE.Group();
   pickMat = new THREE.MeshBasicMaterial({ color: 0x1fa34a, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthTest: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
-  private anim: { t0: number; q: THREE.Quaternion; from: THREE.Vector3; d0: number; d1: number; c0: THREE.Vector3; c1: THREE.Vector3 } | null = null;
+  private anim: { t0: number; ms: number; q: THREE.Quaternion; from: THREE.Vector3; d0: number; d1: number; c0: THREE.Vector3; c1: THREE.Vector3; done?: () => void } | null = null;
+  /** Turntable speed (radians per second about Z; 0 = still), and what to call when the visitor moves the view. */
+  spin = 0; onInterrupt: (() => void) | null = null; private lastFrame = 0;
   triad: SVGSVGElement | null = null;
   /** Set when the picture must be drawn again. */
   dirty = true;
@@ -39,12 +41,13 @@ export class View {
     // Draws only when something changed (camera moved, model or display changed), so an idle view costs nothing.
     // Full detail comes back 0.3 s after the mouse or finger is let go, even while the view still glides to a stop.
     let endTimer = 0;
-    this.controls.addEventListener("start", () => { clearTimeout(endTimer); this.setMoving(true); });
+    this.controls.addEventListener("start", () => { clearTimeout(endTimer); this.onInterrupt?.(); this.anim?.done?.(); this.anim = null; this.setMoving(true); });
     this.controls.addEventListener("end", () => { clearTimeout(endTimer); endTimer = window.setTimeout(() => this.setMoving(false), 300); });
     const loop = () => {
       requestAnimationFrame(loop);
+      const now = performance.now(), spun = this.turn((now - this.lastFrame) / 1000); this.lastFrame = now;
       const animating = !!this.anim; this.step();
-      const moved = this.controls.update() || animating;
+      const moved = this.controls.update() || animating || spun;
       if (moved || this.dirty) { this.dirty = false; this.renderer.render(this.scene, this.camera); this.drawTriad(); }
     };
     loop();
@@ -160,19 +163,37 @@ export class View {
     // Z stays up on screen; straight down or up is tilted a hair so that Y points up the screen (top view) as in CAD.
     if (Math.abs(v.z) > 0.9999) v.set(0, -1e-4, Math.sign(v.z)).normalize();
     this.camera.up.set(0, 0, 1); this.camera.near = d / 1000; this.camera.far = d * 100; this.camera.updateProjectionMatrix();
+    this.anim?.done?.();
     const from = this.camera.position.clone().sub(this.controls.target), d0 = from.length() || d;
     if (now || !(d0 > 0)) { this.anim = null; this.camera.position.copy(c).addScaledVector(v, d); this.controls.target.copy(c); this.controls.update(); this.dirty = true; return; }
     from.normalize();
-    this.anim = { t0: performance.now(), q: new THREE.Quaternion().setFromUnitVectors(from, v), from, d0, d1: d, c0: this.controls.target.clone(), c1: c };
+    this.anim = { t0: performance.now(), ms: 350, q: new THREE.Quaternion().setFromUnitVectors(from, v), from, d0, d1: d, c0: this.controls.target.clone(), c1: c };
+  }
+  /** The camera, to save a view: where it looks (target) and from where (offset from the target). */
+  getCamera() { return { target: this.controls.target.toArray(), offset: this.camera.position.clone().sub(this.controls.target).toArray() }; }
+  /** Moves the camera smoothly to a saved view over ms milliseconds; resolves when it arrives (or is replaced). */
+  goTo(cam: { target: number[]; offset: number[] }, ms = 700): Promise<void> {
+    this.anim?.done?.();
+    const to = new THREE.Vector3(...cam.offset), d1 = to.length(), from = this.camera.position.clone().sub(this.controls.target), d0 = from.length();
+    this.camera.up.set(0, 0, 1); this.camera.near = d1 / 1000; this.camera.far = d1 * 100 + this.box.getSize(new THREE.Vector3()).length() * 10; this.camera.updateProjectionMatrix();
+    return new Promise((done) => {
+      this.anim = { t0: performance.now(), ms, q: new THREE.Quaternion().setFromUnitVectors(from.normalize(), to.clone().normalize()), from, d0, d1, c0: this.controls.target.clone(), c1: new THREE.Vector3(...cam.target), done };
+    });
+  }
+  /** Turntable: turns the camera about the vertical (Z) axis through its target. */
+  private turn(dt: number) {
+    if (!this.spin || this.anim || !(dt > 0) || dt > 0.5) return false;
+    const t = this.controls.target, off = this.camera.position.clone().sub(t).applyAxisAngle(new THREE.Vector3(0, 0, 1), this.spin * dt);
+    this.camera.position.copy(t).add(off); this.camera.lookAt(t); return true;
   }
   private step() {
     const a = this.anim; if (!a) return;
-    const k = Math.min(1, (performance.now() - a.t0) / 350), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+    const k = Math.min(1, (performance.now() - a.t0) / a.ms), e = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
     const q = new THREE.Quaternion().slerp(a.q, e), dir = a.from.clone().applyQuaternion(q);
     this.controls.target.lerpVectors(a.c0, a.c1, e);
     this.camera.position.copy(this.controls.target).addScaledVector(dir, a.d0 + (a.d1 - a.d0) * e);
     this.camera.lookAt(this.controls.target);
-    if (k >= 1) this.anim = null;
+    if (k >= 1) { this.anim = null; a.done?.(); }
   }
   fit() { this.view(this.camera.position.clone().sub(this.controls.target).toArray()); }
   /** Looks along an axis; if already looking from that side, from the opposite side. */
@@ -182,7 +203,7 @@ export class View {
   }
   /** Turns the view by a drag of dx, dy pixels (used by the axis triad): around the up axis, then tilting. */
   orbitBy(dx: number, dy: number) {
-    this.anim = null;
+    this.onInterrupt?.(); this.anim?.done?.(); this.anim = null;
     const t = this.controls.target, off = this.camera.position.clone().sub(t), Z = new THREE.Vector3(0, 0, 1);
     off.applyAxisAngle(Z, -dx * 0.01);
     const right = new THREE.Vector3().crossVectors(Z, off).normalize(), tilted = off.clone().applyAxisAngle(right, dy * 0.01);
