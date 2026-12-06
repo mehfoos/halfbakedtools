@@ -5,12 +5,13 @@ import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
 import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
-import { SECTIONS, KINDS, MAX_MONTHS, pct, type Row } from "../web/milestones.ts";
+import MRow from "../components/MRow.astro";
+import Scale from "../components/Scale.astro";
+import { SECTIONS, KINDS } from "../web/milestones.ts";
 const { cite } = referencesFor(references);
 const base = import.meta.env.BASE_URL;
 const methods = `${base}tools/milestone-age-finder/methods/`;
-const every = (step: number) => Array.from({ length: MAX_MONTHS / step + 1 }, (_, i) => i * step);
-const drawn = (r: Row) => Boolean(r.range || r.points?.length || r.seekAt?.length);
+const byAge = `${base}tools/milestone-age-finder/by-age/`;
 ---
 <ToolLayout slug="milestone-age-finder" page="index">
   <h1>When do children sit, crawl, stand and walk?</h1>
@@ -19,6 +20,8 @@ const drawn = (r: Row) => Boolean(r.range || r.points?.length || r.seekAt?.lengt
   <p class="notice">Children reach these skills at very different ages, and many of the bodies listed here say so. An age below is one body's figure, not a deadline. This page collates what bodies have published and adds no advice of its own. It is not medical advice. Several bodies say that if you are worried about your child's development you should speak to your health visitor, nurse or doctor, whatever the child's age.</p>
 
   <Caveat kind="alpha">A first set: four movement milestones, from birth to 2 years. Every age was read from a saved copy of the body's own page and checked once by a separate reader; changes made after that check have not been checked again. Some bodies have not been read yet. See <a href={methods}>Methods and sources</a>.</Caveat>
+
+  <p class="views sans small">Arranged by milestone. <a href={byAge}>See the same rows by age</a>.</p>
 
   <nav class="toc sans" aria-label="Milestones">
     {SECTIONS.map((s) => (
@@ -44,40 +47,9 @@ const drawn = (r: Row) => Boolean(r.range || r.points?.length || r.seekAt?.lengt
     <section class="ms" id={s.id}>
       <h2>{s.title}</h2>
       <p class="sans intro">{s.intro}</p>
-      <p class="legend sans small" aria-hidden="true">
-        <span><i class="lg bar"></i> a range the body gives</span>
-        <span><i class="lg tick"></i> WHO's 50th and 90th percentiles</span>
-        <span><i class="lg pt"></i> a single age</span>
-        <span><i class="lg seekm"></i> a "seek advice if not by" age</span>
-      </p>
-      <div class="axis sans" aria-hidden="true">
-        <div class="axis-in">{every(6).map((g) => <span style={`left:${pct(g)}`}>{g}</span>)}</div>
-        <span class="axis-unit">months</span>
-      </div>
+      <Scale />
       <ol class="mrows">
-        {s.rows.map((r) => (
-          <li class="mrow">
-            <div class="mtext">
-              <p class="mbody">{r.body} <span class="cites" set:html={cite(...r.refs)} /></p>
-              <p class="mage"><span class="age">{r.age}</span> <span class={`kind k-${r.kind}`}>{KINDS[r.kind].label}</span></p>
-              <p class="mwhat">{r.what}</p>
-              {r.seek && <p class="seek"><b>Seek advice:</b> {r.seek}</p>}
-            </div>
-            <div class="mviz">
-              {drawn(r) ? (
-                <div class="track" aria-hidden="true">
-                  {every(3).map((g) => <i class="grid" style={`left:${pct(g)}`}></i>)}
-                  {r.range && <i class="bar" style={`left:${pct(r.range[0])};width:${pct(r.range[1] - r.range[0])}`}></i>}
-                  {(r.ticks ?? []).map((t) => <i class="tick" style={`left:${pct(t)}`}></i>)}
-                  {(r.points ?? []).map((p) => <i class="pt" style={`left:${pct(p)}`}></i>)}
-                  {(r.seekAt ?? []).map((p) => <i class="seekm" style={`left:${pct(p)}`}></i>)}
-                </div>
-              ) : (
-                <div class="track none" aria-hidden="true"><span class="nonum">no single age given</span></div>
-              )}
-            </div>
-          </li>
-        ))}
+        {s.rows.map((r) => <MRow r={r} />)}
       </ol>
       <p class="small sans foot">{s.none} {s.noneRefs && <span class="cites" set:html={cite(...s.noneRefs)} />}</p>
     </section>
@@ -101,43 +73,11 @@ const drawn = (r: Row) => Boolean(r.range || r.points?.length || r.seekAt?.lengt
   .ms { margin-top: 34px; }
   .ms > h2 { border-bottom: 2px solid var(--line); padding-bottom: 4px; margin-bottom: 6px; }
   .intro { margin: 0 0 8px; font-size: 0.95rem; }
-  .legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 6px 0 2px; color: var(--muted); }
-  .legend span { white-space: nowrap; }
-  .lg { display: inline-block; vertical-align: middle; margin-right: 4px; position: static !important; transform: none !important; }
-  .lg.bar { width: 26px; height: 8px; }
-  .lg.tick { width: 2px; height: 14px; }
-  .lg.seekm { transform: rotate(45deg) !important; margin: 0 8px 0 3px; }
   .mrows { list-style: none; padding: 0; margin: 0; }
-  .mrow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4px 22px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line-soft); }
-  .mtext p { margin: 0; }
-  .mbody { font-family: var(--sans); font-weight: 700; }
-  .cites { font-weight: 400; font-size: 0.8rem; }
-  .mage { margin: 2px 0 !important; }
-  .age { font-size: 1.15rem; font-weight: 700; }
   .kind { display: inline-block; font-family: var(--sans); font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--beige); color: #333; vertical-align: middle; white-space: nowrap; }
   .k-bounds, .k-p90 { background: #eef0fb; border-color: #b9bfe6; color: var(--navy-deep); }
   .k-undef { background: #fff; border-style: dashed; color: var(--muted); }
-  .mwhat { font-family: var(--sans); font-size: 0.93rem; color: #222; }
-  .seek { font-family: var(--sans); font-size: 0.9rem; margin-top: 4px !important; padding-left: 8px; border-left: 3px solid var(--warn); }
-  .axis { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 22px; margin-top: 8px; font-size: 0.78rem; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 2px; }
-  .axis-in { grid-column: 2; position: relative; height: 1.2em; margin: 0 10px; }
-  .axis-in span { position: absolute; transform: translateX(-50%); }
-  .axis-unit { grid-column: 1; grid-row: 1; text-align: right; }
-  .track { position: relative; height: 26px; margin: 0 10px; border-bottom: 1px solid var(--line); }
-  .track.none { border-bottom-style: dashed; }
-  .nonum { position: absolute; left: 0; bottom: 3px; font-family: var(--sans); font-size: 0.78rem; color: var(--muted); }
-  .track i { position: absolute; display: block; }
-  .grid { top: 0; bottom: 0; width: 1px; background: var(--line-soft); }
-  .bar { top: 9px; height: 8px; background: var(--navy); border-radius: 2px; opacity: 0.85; }
-  .tick { top: 4px; height: 18px; width: 2px; background: var(--accent); transform: translateX(-1px); }
-  .pt { top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--navy); transform: translateX(-7px); }
-  .seekm { top: 6px; width: 12px; height: 12px; background: #fff; border: 2px solid var(--warn); transform: translateX(-8px) rotate(45deg); }
+  .views { margin: 12px 0 0; }
   .foot { color: var(--muted); margin-top: 8px; }
   .about-line { margin-top: 20px; color: var(--muted); }
-  @media (max-width: 640px) {
-    .mrow { grid-template-columns: 1fr; }
-    .axis { display: none; }
-    .mviz { margin-top: 6px; }
-    .track::after { content: "0 to 24 months"; position: absolute; right: 0; top: -2px; font-family: var(--sans); font-size: 0.7rem; color: var(--muted); }
-  }
 </style>
