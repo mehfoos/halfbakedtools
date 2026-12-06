@@ -14,6 +14,7 @@ site's theme. Compression, in-page editing and PDF to Word/PowerPoint/Excel/HTML
   every task, to save and run from disk; its policy blocks every connection. Linked as a download from the home page
   and the methods page. Left out to keep it small: OCR languages other than English
   (Chinese, Japanese and Korean fonts added at the owner's request). Tested from disk in headless Chrome only (see VERIFICATION.md).
+- **In review (6 Dec 2026, PR 20, branch `pdf-page-preview`):** a magnifier button on each page thumbnail opens that page larger in an overlay (Close, Esc or tap outside; Previous/Next and arrow keys). Checked in headless Chrome at desktop and Pixel 7 sizes, not on a real phone.
 - Last change 5 Dec 2026: on a phone, tapping a field on the form drawing opens it in a sheet at the bottom of the
   screen instead of scrolling down to the list. Centre/right text alignment was already done (25 Nov). Plan: `ROADMAP.md`.
 - **Next:** Office files to PDF (waiting, owner's call).
