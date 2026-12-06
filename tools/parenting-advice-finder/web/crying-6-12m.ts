@@ -163,7 +163,6 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // years work saved, parenting/1-3y/owner-copies-1-3y.tsv). They move into references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
   { id: "nhs-separation-anxiety", file: "nhs_separation-anxiety.html" },
-  { id: "hse-responding-to-cues", file: "hse_responding-to-baby-cues.html" },
   { id: "aap-emotional-social-9m", file: "aap_emotional-social-9-months.html" },
   { id: "rcn-separation-anxiety", file: "rcn_separation-anxiety.html" },
   { id: "rcn-fear-of-strangers", file: "rcn_fear-of-strangers.html" },

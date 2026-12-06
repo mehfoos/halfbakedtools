@@ -23,6 +23,21 @@ First topic: crying, 0 to 3 months.
   walkers, home safety, small parts and shaking, to be read in Drive's viewer through the owner's Chrome. First pass done, independent check still to
   come: feeding behaviour and mealtimes (`web/feeding-6-12m.ts`, 19 points, 11 bodies). Next: the feeding check; then
   the band page, one preview for the owner, and the PR.
+- **Feeding behaviour, 3 to 6 months (6 Dec 2026): on branch `parenting-feeding-3-6m`, waiting for the owner's
+  approval of the preview.** `web/feeding-3-6m.ts` (31 points, 14 bodies, 142 ticks; 21 points carried from 0 to 3
+  months with their bodies counted again, 10 new, among them distracted feeds, growth spurts and what bodies say
+  about a baby who seems hungrier or wakes more), on the 3 to 6 months page through `web/age-3-6m.ts`; 7 more
+  references (144). First pass from the owner's copies, then an independent check by a separate session the same
+  day (all 312 quotes confirmed; findings R1–R11, M1–M6, Q1–Q2 in the project file
+  `parenting/feeding-3-6m/feeding-3-6m-independent-check.md`), applied; `DECISIONS.md` has each call. Scope:
+  behaviour only; when to start solid foods stays links, through a new signpost.
+  Put to the owner at approval: UNICEF's burping page is not counted here because it shares wording with NHS's (the
+  live 0 to 3 months page still counts it on three wind points: decide whether to change that page too); Germany's
+  different view on who gives bottle feeds is shown in a note, as on the live 0 to 3 months page; and whether the page
+  should also show that bodies differ on when to start solid foods.
+  Next round, needs the owner's Chrome: save Ireland's "When to start weaning" and cluster-feeding pages, NHS "Bottle
+  feeding advice", Raising Children Network on breast refusal and Santé publique France's page for 4 to 6 months, then
+  add their ticks (S2 would become widely agreed). Not re-checked: the points as changed after the check.
 - **Safe-sleep entries carried to 3 to 6 months: re-read one by one (6 Dec 2026)** by a session that wrote none of
   the pages: 38 points, 233 ticks, 20 of 22 copies downloaded and checksummed (Singapore's page not read: too large).
   230 of the 232 ticks checked hold. Six fixes, approved by the owner on 6 Dec 2026 ("Merge PR 13 into main", on a card posted with the

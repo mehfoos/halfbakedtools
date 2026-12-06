@@ -78,7 +78,7 @@ export const SECTIONS: { id: Section; theme: "feeding"; title: string; intro?: s
 
 // Signposts: each body's own pages on starting solid foods (when to start, what to offer, choking), not restated here.
 export const SIGNPOSTS: TopicModule<BodyCode, Section>["signposts"] = [
-  { section: "safety", kind: "feeding", says: {"NHS": ["nhs-first-solid-foods"], "HSE": ["hse-weaning-start", "hse-weaning-stages", "hse-weaning-baby-led", "hse-weaning-gagging"], "AAP": ["aap-responsive-feeding", "aap-starting-solids"], "CPS": ["cps-feeding-first-year"], "RCN": ["rcn-introducing-solids", "rcn-learning-to-feed-themselves"], "SST": ["sst-sunde-boern-2019"], "SPF": ["spf-alimentation-6-12m"], "1177": ["se-1177-barnets-mat"], "HNZ": ["healthnz-he7012"], "UY": ["ucc-hola-bebe"], "UNICEF": ["unicef-feeding-6-12m"]} },
+  { section: "safety", kind: "solids", says: {"NHS": ["nhs-first-solid-foods"], "HSE": ["hse-weaning-start", "hse-weaning-stages", "hse-weaning-baby-led", "hse-weaning-gagging"], "AAP": ["aap-responsive-feeding", "aap-starting-solids"], "CPS": ["cps-feeding-first-year"], "RCN": ["rcn-introducing-solids", "rcn-learning-to-feed-themselves"], "SST": ["sst-sunde-boern-2019"], "SPF": ["spf-alimentation-6-12m"], "1177": ["se-1177-barnets-mat"], "HNZ": ["healthnz-he7012"], "UY": ["ucc-hola-bebe"], "UNICEF": ["unicef-feeding-6-12m"]} },
 ];
 
 /** This topic, for the age page (themes.ts, age-6-12m.ts). */
@@ -99,17 +99,11 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 6 Dec 2026; ledger: project file parenting/6-12m/owner-copies-6-12m.tsv). They move into references.json with the
 // band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "rcn-introducing-solids", file: "rcn_introducing-solids.html" },
   { id: "rcn-learning-to-feed-themselves", file: "rcn_learning-to-feed-themselves.html" },
   { id: "spf-alimentation-6-12m", file: "spf_alimentation-6-mois-1-an.html" },
   { id: "unicef-feeding-6-12m", file: "unicef_feeding-your-baby-6-12-months.html" },
-  { id: "se-1177-barnets-mat", file: "1177_barnets-mat-upp-till-ett-ar.html" },
-  { id: "nhs-first-solid-foods", file: "nhs_babys-first-solid-foods.html" },
-  { id: "hse-weaning-start", file: "hse_weaning-how-to-start.html" },
   { id: "hse-weaning-stages", file: "hse_weaning-stages.html" },
   { id: "hse-weaning-baby-led", file: "hse_weaning-baby-led.html" },
   { id: "hse-weaning-gagging", file: "hse_weaning-gagging.html" },
   { id: "aap-responsive-feeding", file: "aap_responsive-feeding.html" },
-  { id: "aap-starting-solids", file: "aap_starting-solid-foods.html" },
-  { id: "cps-feeding-first-year", file: "cps_feeding-your-baby-first-year.html" },
 ];
