@@ -5,15 +5,18 @@ import type { TopicModule } from "./points.ts";
 import { TOPIC as CRYING } from "./crying-3-6m.ts";
 import { TOPIC as SLEEP } from "./sleep-3-6m.ts";
 import { TOPIC as PLAY } from "./play-3-6m.ts";
+import { TOPIC as FEEDING } from "./feeding-3-6m.ts";
 
+// Feeding comes before sleep so that, under the Feeding theme, the feeding topic's sections are read before the sleep
+// topic's night feeds.
 export const TOPICS: TopicModule[] = [
-  CRYING as unknown as TopicModule, SLEEP as unknown as TopicModule, PLAY as unknown as TopicModule,
+  CRYING as unknown as TopicModule, FEEDING as unknown as TopicModule, SLEEP as unknown as TopicModule,
+  PLAY as unknown as TopicModule,
 ];
 
-// Theme blurbs that differ at this age: there is no feeding topic for 3–6 months yet, so Feeding holds only the
-// sleep topic's night feeds and its points on feeding safely at night.
+// Theme blurbs that differ at this age.
 const BLURBS: Partial<Record<ThemeId, string>> = {
-  feeding: "Night feeds, and feeding safely at night",
+  feeding: "Hunger signs, how often, distracted feeds, bottle feeds, wind and night feeds",
   moving: "Tummy time, floor play, rolling and time in seats",
 };
 

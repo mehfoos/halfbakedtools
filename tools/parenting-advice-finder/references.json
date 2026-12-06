@@ -1,5 +1,5 @@
 {
-  "_comment": "Parenting Advice Finder: sources for the age pages (0-3 months: crying, sleep and settling, play and development, feeding; 3-6 months: crying, sleep and settling, play and development), in the order the pages first cite them (IEEE numbering). Format as in the other tools: 'accessed' is the ISO date the original was last read and checked; 'ownerCopy' lists the owner's private copies by file name only, with the SHA-256 recorded when saved (sources/README.md). Not a health tool (owner, 28 Nov 2026), so sources freely available from their publishers have no public copy. Never commit the files themselves.",
+  "_comment": "Parenting Advice Finder: sources for the age pages (0-3 months: crying, sleep and settling, play and development, feeding; 3-6 months: crying, sleep and settling, play and development, feeding), in the order the pages first cite them (IEEE numbering). Format as in the other tools: 'accessed' is the ISO date the original was last read and checked; 'ownerCopy' lists the owner's private copies by file name only, with the SHA-256 recorded when saved (sources/README.md). Not a health tool (owner, 28 Nov 2026), so sources freely available from their publishers have no public copy. Never commit the files themselves.",
   "sources": [
     {
       "id": "nhs-soothing-crying-baby",
@@ -3029,6 +3029,160 @@
         {
           "file": "aap_language-4-7m.html",
           "sha256": "0cdd8184e2f95595209a78adb936cc582a7c6849ef87e561282ffe302bd528ad"
+        }
+      ]
+    },
+    {
+      "id": "nhs-first-solid-foods",
+      "pre": "NHS,",
+      "title": "Your baby's first solid foods",
+      "style": "quoted",
+      "post": "nhs.uk (UK). Page last reviewed 19 Feb. 2026; next review due 19 Feb. 2029.",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/babys-first-solid-foods/",
+      "licence": "© Crown copyright (no reuse licence stated on the page)",
+      "usedFor": "Advice for parents on feeding behaviour, 3-6 months (first pass and independent check, 6 Dec 2026), and NHS's own page on starting solid foods, linked from it",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_babys-first-solid-foods.html",
+          "sha256": "2129ab1beeb2a5273721c5aa01c35b2a81e0b2b802b2645e80108954ebbf8a6e"
+        }
+      ]
+    },
+    {
+      "id": "hse-responding-to-cues",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Responding to your baby's cues",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 10 Apr. 2026; next review due 10 Apr. 2029.",
+      "url": "https://www2.hse.ie/babies-children/parenting-advice/baby-and-child-mental-wellbeing/responding-to-baby-cues/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on feeding behaviour, 3-6 months (hunger signs; added after the independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_responding-to-baby-cues.html",
+          "sha256": "a721d8ff5401179fad0c7062e9be6418845fc12893e3ea593026454344e4f61e"
+        }
+      ]
+    },
+    {
+      "id": "hse-weaning-start",
+      "pre": "Health Service Executive (HSE),",
+      "title": "How to start weaning",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 12 May 2025; next review due 12 May 2028.",
+      "url": "https://www2.hse.ie/babies-children/weaning-eating/weaning/how-to-start/",
+      "licence": "Not yet checked",
+      "usedFor": "Each body's own page on starting solid foods, linked from feeding behaviour, 3-6 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_weaning-how-to-start.html",
+          "sha256": "a0ed3ecf5f48456607b7c8fc07088e6f359f844f5aa78fe28d80bccccb85c0dc"
+        }
+      ]
+    },
+    {
+      "id": "aap-starting-solids",
+      "pre": "American Academy of Pediatrics,",
+      "title": "When can babies start solid foods? Readiness and feeding tips",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US), last updated 23 June 2026. Source given on the page: <i>Starting Solid Foods</i>, American Academy of Pediatrics, 2020.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/feeding-nutrition/Pages/Starting-Solid-Foods.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Advice for parents on feeding behaviour, 3-6 months (first pass and independent check, 6 Dec 2026), and the Academy's own page on starting solid foods, linked from it",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_starting-solid-foods.html",
+          "sha256": "87a2da20e607dadbe745425db529f16ceefab324053e011a3e69b9e067b88df7"
+        }
+      ]
+    },
+    {
+      "id": "cps-feeding-first-year",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Feeding your baby in the first year",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Jan. 2020.",
+      "url": "https://caringforkids.cps.ca/handouts/healthy-living/feeding_your_baby_in_the_first_year",
+      "licence": "Not yet checked",
+      "usedFor": "Each body's own page on starting solid foods, linked from feeding behaviour, 3-6 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_feeding-your-baby-first-year.html",
+          "sha256": "66ca962a0f91b07713f3ea5f414a2928231281d45d824360209c8fd3eda8e59c"
+        }
+      ]
+    },
+    {
+      "id": "rcn-introducing-solids",
+      "pre": "Raising Children Network,",
+      "title": "Introducing solids: why, when, what and how",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 14 Aug. 2025.",
+      "url": "https://raisingchildren.net.au/babies/breastfeeding-bottle-feeding-solids/solids-drinks/introducing-solids",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Each body's own page on starting solid foods, linked from feeding behaviour, 3-6 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_introducing-solids.html",
+          "sha256": "1d9fdff2874b2c1086d6cc86668a8130731a0855521615a1d918abde30907165"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-barnets-mat",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets mat och dryck upp till ett år",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 16 Sept. 2025. In Swedish. The owner's copy was saved from the Blekinge regional address of this page.",
+      "url": "https://www.1177.se/barn--gravid/att-ta-hand-om-barn/mat-och-dryck-for-barn/barnets-mat-upp-till-ett-ar/",
+      "licence": "Not yet checked",
+      "usedFor": "Each body's own page on starting solid foods, linked from feeding behaviour, 3-6 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-mat-upp-till-ett-ar.html",
+          "sha256": "2bc961b4fcbffa7a0815a345408b37b7732c5bb73675720e44193435e4e3cff1"
         }
       ]
     },
