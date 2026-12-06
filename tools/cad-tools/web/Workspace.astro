@@ -48,6 +48,8 @@ const SAMPLES = [["plate", "Plate"], ["assembly", "Assembly"], ["inch", "Plate s
       </div>
       <section id="t-measure" class="tab small">
         <div id="info">Open a file.</div>
+        <p><button id="minBox" type="button" data-needs-model title="Smallest box around the shown parts, turned to fit">Smallest rotated box</button></p>
+        <div id="boxInfo"></div>
         <p id="facts" class="muted"></p>
         <div id="measure">Click the model.</div>
         <p data-cad-only><label>Density for mass (kg/m³): <input id="density" type="number" min="0" step="any" placeholder="e.g. 7850" /></label></p>

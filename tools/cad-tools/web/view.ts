@@ -17,7 +17,7 @@ export class View {
   clip = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0); clipping = false;
   edgeMat = new THREE.LineBasicMaterial({ color: 0x222233 });
   private ray = new THREE.Raycaster();
-  grid = new THREE.Group(); gridStep = 0; picked = new THREE.Group();
+  grid = new THREE.Group(); gridStep = 0; picked = new THREE.Group(); boxLines = new THREE.Group();
   pickMat = new THREE.MeshBasicMaterial({ color: 0x1fa34a, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthTest: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   private anim: { t0: number; q: THREE.Quaternion; from: THREE.Vector3; d0: number; d1: number; c0: THREE.Vector3; c1: THREE.Vector3 } | null = null;
   triad: SVGSVGElement | null = null;
@@ -34,7 +34,7 @@ export class View {
     Object.assign(this.controls, { enableDamping: true, zoomToCursor: true, screenSpacePanning: true });
     this.scene.add(new THREE.HemisphereLight(0xffffff, 0x666655, 2.2));
     const light = new THREE.DirectionalLight(0xffffff, 1.4); light.position.set(1, 2, 3); this.camera.add(light);
-    this.scene.add(this.camera, this.root, this.edges, this.marks, this.grid, this.picked);
+    this.scene.add(this.camera, this.root, this.edges, this.marks, this.grid, this.picked, this.boxLines);
     new ResizeObserver(() => this.resize()).observe(canvas.parentElement!);
     // Draws only when something changed (camera moved, model or display changed), so an idle view costs nothing.
     // Full detail comes back 0.3 s after the mouse or finger is let go, even while the view still glides to a stop.
@@ -57,7 +57,7 @@ export class View {
   insts: Inst[] = []; draws = new Map<number, PartDraw>();
   private hl = new Set<number>(); private moving = false;
   clear() {
-    this.showPicked([]); this.mark([]);
+    this.showPicked([]); this.mark([]); this.showBox(null);
     for (const d of this.draws.values()) { d.geometry.dispose(); d.edgeGeo.dispose(); d.edges?.geometry.dispose(); }
     for (const g of [this.root, this.edges]) while (g.children.length) g.children.pop();
     this.draws.clear(); this.insts = []; this.hl.clear(); this.dirty = true;
@@ -284,6 +284,18 @@ export class View {
         const ring = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat()); ring.renderOrder = 3; this.picked.add(ring);
       }
     }
+  }
+  /** Draws a box (corner min along three unit axes, sizes along them) as dashed lines, or removes it (null). */
+  showBox(b: { axes: number[][]; min: number[]; size: number[] } | null) {
+    this.dirty = true;
+    while (this.boxLines.children.length) { const o = this.boxLines.children.pop() as THREE.LineSegments; o.geometry.dispose(); (o.material as THREE.Material).dispose(); }
+    if (!b) return;
+    const A = b.axes.map((a) => new THREE.Vector3(...a)), corner = (i: number, j: number, k: number) =>
+      new THREE.Vector3().addScaledVector(A[0], b.min[0] + i * b.size[0]).addScaledVector(A[1], b.min[1] + j * b.size[1]).addScaledVector(A[2], b.min[2] + k * b.size[2]);
+    const pts: THREE.Vector3[] = [];
+    for (const [a, c] of [[[0, 0, 0], [1, 0, 0]], [[0, 1, 0], [1, 1, 0]], [[0, 0, 1], [1, 0, 1]], [[0, 1, 1], [1, 1, 1]], [[0, 0, 0], [0, 1, 0]], [[1, 0, 0], [1, 1, 0]], [[0, 0, 1], [0, 1, 1]], [[1, 0, 1], [1, 1, 1]], [[0, 0, 0], [0, 0, 1]], [[1, 0, 0], [1, 0, 1]], [[0, 1, 0], [0, 1, 1]], [[1, 1, 0], [1, 1, 1]]]) pts.push(corner(a[0], a[1], a[2]), corner(c[0], c[1], c[2]));
+    const l = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: 0x8e44ad, dashSize: b.size[0] / 60, gapSize: b.size[0] / 90, depthTest: false }));
+    l.computeLineDistances(); l.renderOrder = 2; this.boxLines.add(l);
   }
   mark(points: THREE.Vector3[]) {
     this.dirty = true;
