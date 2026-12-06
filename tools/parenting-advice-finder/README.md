@@ -18,8 +18,10 @@ First topic: crying, 0 to 3 months.
   separation anxiety and two Spanish Paediatric Association pages are still to be saved through the owner's Chrome. Open on sleep: two
   HSE pages for 6 months and older are still to be saved through the owner's Chrome and read (they bear on crying at
   night, drowsy but awake and night feeds); Singapore's quotes were read on screen by the checking session only;
-  Brazil's handbook was not read for this band. Next: play and development and feeding behaviour first passes, each
-  followed by an independent check by a separate session; then the band page, one preview for the owner, and the PR.
+  Brazil's handbook was not read for this band. First pass done, independent check still to come: play, bonding and
+  development (`web/play-6-12m.ts`, 66 points, 17 bodies; Singapore's two ticks rest on the line read for 3 to 6
+  months; Brazil's handbook and the age pages of Taiwan's full handbook were not read). Next: the independent check of
+  play, the feeding behaviour first pass and its check; then the band page, one preview for the owner, and the PR.
 - **Safe-sleep entries carried to 3 to 6 months: re-read one by one (6 Dec 2026)** by a session that wrote none of
   the pages: 38 points, 233 ticks, 20 of 22 copies downloaded and checksummed (Singapore's page not read: too large).
   230 of the 232 ticks checked hold. Six fixes, approved by the owner on 6 Dec 2026 ("Merge PR 13 into main", on a card posted with the
