@@ -13,6 +13,7 @@ the visitor's browser. **All the rules are in [AGENTS.md](AGENTS.md)**: read it 
 | Nutrient planner: look up a food against UK, US or EU daily nutrient recommendations (Food Finder), find a few everyday foods that together meet them, or check your own day (Planner) | [`tools/nutrient-planner/`](tools/nutrient-planner/) | Beta |
 | Exercise planner: choose the muscles (or heart and lung fitness) to train and the equipment you have, and get short lists of exercises that cover them | [`tools/exercise-planner/`](tools/exercise-planner/) | Alpha |
 | Parenting Advice Finder: what public health and professional bodies in several countries advise parents, side by side, with sources | [`tools/parenting-advice-finder/`](tools/parenting-advice-finder/) | Alpha |
+| Milestone Age Finder: the ages that public health and professional bodies in several countries give for children's developmental milestones, birth to 5 years, side by side, with what each body means by its age | [`tools/milestone-age-finder/`](tools/milestone-age-finder/) | Alpha |
 | PDF tools: merge, split, compress, edit and convert PDFs in the browser, with no upload (plan in its `ROADMAP.md`) | [`tools/pdf-tools/`](tools/pdf-tools/) | Alpha |
 
 ## Repository layout
