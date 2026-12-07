@@ -21,13 +21,17 @@ const LOOSE_FOOD_COST = 0.02;
 export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Plan, "items">) => void) {
   const { root } = app;
   const results = $(root, "#results");
-  const status = $(root, "#status");
-  const runBtn = $<HTMLButtonElement>(root, "#run");
-  const stopBtn = $<HTMLButtonElement>(root, "#stop");
+  // The search can be started from the top row or from the row below the options ("Suggest more"), so the person
+  // needn't scroll back up; both rows show the search's state, and the time-limit prompt moves to the row used.
+  const runBtns = [$<HTMLButtonElement>(root, "#run"), $<HTMLButtonElement>(root, "#runMore")];
+  const stopBtns = [$<HTMLButtonElement>(root, "#stop"), $<HTMLButtonElement>(root, "#stopMore")];
+  const moreRow = $(root, "#moreRow");
+  const statuses = [$(root, "#status"), $(root, "#statusMore")], elapseds = [$(root, "#elapsed"), $(root, "#elapsedMore")];
+  const setStatus = (text: string) => statuses.forEach((x) => (x.textContent = text));
   const nIn = $<HTMLInputElement>(root, "#n");
   const vitdBox = $<HTMLInputElement>(root, "#vitd");
   const recipesBox = $<HTMLInputElement>(root, "#recipesOnly");
-  const notes = $(root, "#runNotes"), prompt = $(root, "#timePrompt"), elapsed = $(root, "#elapsed");
+  const notes = $(root, "#runNotes"), prompt = $(root, "#timePrompt");
   const compareBox = $(root, "#compareBox"), compareTicks = $(root, "#compareTicks"), compareGrid = $(root, "#compareGrid"), compareTable = $(root, "#compareTable");
   /** An option on show: its plan, the report worked out when it was found, and the settings round it was found in. */
   type Option = { plan: Plan; rep: Report; foods: { id: string; name: string; amount: string }[]; gen: number; ctx: ExportContext };
@@ -72,8 +76,8 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     return bad(`No combination fits all the limits. Try allowing more foods, widening the calorie range, or switching more foods on.`);
   }
 
-  /** "Suggest a combination" until there is an option, then "Suggest another". */
-  function label() { runBtn.textContent = options.size ? "Suggest another" : "Suggest a combination"; }
+  /** "Suggest a combination" until there is an option, then "Suggest more" (also shown below the list). */
+  function label() { runBtns[0].textContent = options.size ? "Suggest more" : "Suggest a combination"; moreRow.hidden = !options.size; }
 
   // "Compare options": tick boxes, a grid of every target by option, then a table. Values are those worked out when each option was found.
   const pct = (x?: number) => (x === undefined ? "" : `${Math.round(x)}%`);
@@ -144,7 +148,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   // Each search is given a time limit; when it runs out the person chooses whether to search longer or use what was found.
   const LIMITS = [10, 30, 90];
   let timer = 0, started = 0;
-  function tick() { elapsed.textContent = `${Math.round((Date.now() - started) / 1000)} s`; }
+  function tick() { elapseds.forEach((x) => (x.textContent = `${Math.round((Date.now() - started) / 1000)} s`)); }
 
   function run() {
     worker?.terminate();
@@ -188,12 +192,12 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   function search(input: PlanInput, step: number, fallback: Plan | null, more: boolean) {
     worker?.terminate();
     worker = new Worker(new URL("../worker.ts", import.meta.url), { type: "module" });
-    runBtn.disabled = true;
-    stopBtn.hidden = false;
+    runBtns.forEach((b) => (b.disabled = true));
+    stopBtns.forEach((b) => (b.hidden = false));
     prompt.hidden = true;
     notes.querySelectorAll(".run-msg").forEach((x) => x.remove());
     added = 0;
-    status.textContent = step ? "Searching longer…" : "Searching…";
+    setStatus(step ? "Searching longer…" : "Searching…");
     started = Date.now(); tick(); clearInterval(timer); timer = window.setInterval(tick, 1000);
     let found: Plan | null = null;
     worker.onmessage = ({ data: d }) => {
@@ -230,19 +234,21 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   }
 
   function finish() {
-    runBtn.disabled = false;
-    stopBtn.hidden = true;
-    status.textContent = "";
-    clearInterval(timer); elapsed.textContent = "";
+    runBtns.forEach((b) => (b.disabled = false));
+    stopBtns.forEach((b) => (b.hidden = true));
+    setStatus("");
+    clearInterval(timer); elapseds.forEach((x) => (x.textContent = ""));
   }
 
-  runBtn.addEventListener("click", run);
-  stopBtn.addEventListener("click", () => {
+  // The time-limit prompt sits under the row whose button was pressed.
+  runBtns[0].addEventListener("click", () => { results.before(prompt); run(); });
+  runBtns[1].addEventListener("click", () => { moreRow.after(prompt); run(); });
+  stopBtns.forEach((b) => b.addEventListener("click", () => {
     if (!worker) return;
     worker.terminate(); worker = null;
     finish();
     notes.insertAdjacentHTML("beforeend", `<div class="run-msg">${aside("Search stopped.")}</div>`);
-  });
+  }));
   nIn.addEventListener("change", () => { app.s.n = clampInt(nIn.value, 1, 15, DEFAULTS.n); nIn.value = String(app.s.n); app.save(); markStale(); });
   recipesBox.addEventListener("change", () => { app.s.recipesOnly = recipesBox.checked; app.save(); markStale(); });
   vitdBox.addEventListener("change", () => { app.s.vitaminD = vitdBox.checked; app.save(); markStale(); });
