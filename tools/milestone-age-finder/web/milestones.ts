@@ -26,6 +26,8 @@ export interface Row {
   general?: GeneralId;
   /** Why a row with an age has no marks on the scale, for example an age given in weeks. */
   undrawn?: string;
+  /** An age the body gives in weeks, as printed. Drawn at weeks / (52/12) months and used to place the row in a By age band; the text keeps the weeks. */
+  weeks?: [number, number];
 }
 export type Area = "movement" | "speech" | "social" | "hands" | "thinking";
 export const AREAS: Record<Area, { title: string; blurb: string }> = {
@@ -225,9 +227,9 @@ export const SECTIONS: Section[] = [
       { body: "Canadian Paediatric Society", age: "End of 3 months", kind: "most", what: "Smile when you smile and on their own.", refs: ["cps-childs-development"], points: [3], general: "cps" },
       { body: "Santé publique France", age: "1 month", kind: "avg", what: "Smiles well (it does not say whether in response to a person). An example it quotes from the French child health record of what babies on average can begin to do.", refs: ["spf-etapes"], points: [1] },
       { body: "Uruguay (¡Hola, bebé!)", age: "3 months", kind: "typ", what: "By 3 months the baby smiles and enjoys being with people. It does not say whether in response to a person.", refs: ["ucc-hola-bebe"], points: [3] },
-      { body: "1177 (Sweden)", age: "About 5 to 6 weeks", kind: "typ", what: "At about 5 to 6 weeks the baby can sometimes give you an answering smile when you smile at them.", refs: ["se-1177-utveckling-0-6m"], undrawn: "given in weeks, not drawn" },
-      { body: "Danish Health Authority", age: "Around 5 to 6 weeks", kind: "typ", what: "Most babies smile deliberately at around 5 to 6 weeks, some earlier, others later.", refs: ["sst-sunde-boern-2019"], undrawn: "given in weeks, not drawn" },
-      { body: "Health New Zealand", age: "6 weeks", kind: "most", what: "Its speech and language table marks \"makes eye contact and smiles in response to others\" at 6 weeks as a skill most children achieve by that age. Its 3 to 4 months check also asks whether the baby coos or smiles when you talk (under hearing).", refs: ["healthnz-he7012"], general: "nz-table", undrawn: "given in weeks, not drawn" },
+      { body: "1177 (Sweden)", age: "About 5 to 6 weeks", kind: "typ", what: "At about 5 to 6 weeks the baby can sometimes give you an answering smile when you smile at them.", refs: ["se-1177-utveckling-0-6m"], weeks: [5, 6] },
+      { body: "Danish Health Authority", age: "Around 5 to 6 weeks", kind: "typ", what: "Most babies smile deliberately at around 5 to 6 weeks, some earlier, others later.", refs: ["sst-sunde-boern-2019"], weeks: [5, 6] },
+      { body: "Health New Zealand", age: "6 weeks", kind: "most", what: "Its speech and language table marks \"makes eye contact and smiles in response to others\" at 6 weeks as a skill most children achieve by that age. Its 3 to 4 months check also asks whether the baby coos or smiles when you talk (under hearing).", refs: ["healthnz-he7012"], general: "nz-table", weeks: [6, 6] },
     ],
     none: "Not saved: UNICEF's 2 month page.",
   },
@@ -330,7 +332,10 @@ const inBand = (b: Band, m: number) => m >= b.from && (b.to === MAX_MONTHS ? m <
 /** True when one of the row's own ages falls in the band: a single age in it, or a range that runs into it (a range
  *  that ends exactly where the band starts, such as 8 to 12 months for the band from 12, is not counted). Percentile ticks and
  *  seek-advice ages are not used for this: ticks lie inside WHO's range, and seek-advice ages are listed apart. */
+/** Weeks in a year over months in a year: 52/12. A band's edges in weeks, used only to place rows given in weeks. */
+export const WEEKS_PER_MONTH = 52 / 12;
 export function rowInBand(r: Row, b: Band): boolean {
+  if (r.weeks && r.weeks[0] < b.to * WEEKS_PER_MONTH && r.weeks[1] >= b.from * WEEKS_PER_MONTH) return true;
   if (r.range && r.range[0] < b.to && r.range[1] > b.from) return true;
   return (r.points ?? []).some((p) => inBand(b, p));
 }
@@ -352,7 +357,7 @@ export function byAge(): BandView[] {
 
 /** Rows with no single age, so in no band. */
 export const undated = (): { section: Section; row: Row }[] =>
-  SECTIONS.flatMap((section) => section.rows.filter((r) => !r.range && !r.points?.length).map((row) => ({ section, row })));
+  SECTIONS.flatMap((section) => section.rows.filter((r) => !r.range && !r.points?.length && !r.weeks).map((row) => ({ section, row })));
 
 /** A scale's span in months: birth to 2 years on the first pages, 2 to 5 years on the later ones. */
 export interface Span { from: number; to: number; label: string }

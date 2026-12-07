@@ -85,8 +85,8 @@ const none = undated();
   ))}
 
   <section class="band" id="no-single-age">
-    <h2>No single age, or an age in weeks</h2>
-    <p class="sans small span">These rows give no age that can be placed in a band, or give it in weeks, so they are listed here and not above.</p>
+    <h2>No single age</h2>
+    <p class="sans small span">These rows give no age that can be placed in a band, so they are listed here and not above.</p>
     <ol class="mrows">
       {none.map(({ section, row }) => <MRow r={row} milestone={section.title} />)}
     </ol>

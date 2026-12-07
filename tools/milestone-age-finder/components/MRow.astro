@@ -4,7 +4,7 @@
 // scale is shaded; with `milestone`, the milestone's name is shown above the body.
 import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
-import { KINDS, SPAN_0_2, pctOn, type Row, type Band, type Span } from "../web/milestones.ts";
+import { KINDS, SPAN_0_2, WEEKS_PER_MONTH, pctOn, type Row, type Band, type Span } from "../web/milestones.ts";
 interface Props { r: Row; band?: Band; milestone?: string; span?: Span; kinds?: typeof KINDS }
 const { r, band, milestone, span = SPAN_0_2, kinds = KINDS } = Astro.props;
 const pct = (m: number) => pctOn(m, span);
@@ -14,7 +14,9 @@ const gridStep = span.to - span.from > 24 ? 6 : 3;
 const labelStep = gridStep * 2;
 const { cite } = referencesFor(references);
 const every = (step: number) => Array.from({ length: (span.to - span.from) / step + 1 }, (_, i) => span.from + i * step);
-const drawn = Boolean(r.range || r.points?.length || r.seekAt?.length);
+// Ages given in weeks are drawn at weeks / (52/12) months; the row's text keeps the weeks as printed.
+const wk = r.weeks?.map((w) => w / WEEKS_PER_MONTH);
+const drawn = Boolean(r.range || r.points?.length || r.seekAt?.length || wk);
 ---
 <li class="mrow">
   <div class="mtext">
@@ -30,6 +32,9 @@ const drawn = Boolean(r.range || r.points?.length || r.seekAt?.length);
         {band && <i class="band" style={`left:${pct(band.from)};width:${wid(band.to - band.from)}`}></i>}
         {every(gridStep).map((g) => <i class={(g - span.from) % labelStep === 0 ? "grid major" : "grid"} style={`left:${pct(g)}`}></i>)}
         {r.range && <i class="bar" style={`left:${pct(r.range[0])};width:${wid(r.range[1] - r.range[0])}`}></i>}
+        {wk && (wk[0] === wk[1]
+          ? <i class="pt" style={`left:${pct(wk[0])}`}></i>
+          : <i class="bar" style={`left:${pct(wk[0])};width:${wid(wk[1] - wk[0])}`}></i>)}
         {(r.ticks ?? []).map((t) => <i class="tick" style={`left:${pct(t)}`}></i>)}
         {(r.points ?? []).map((p) => <i class="pt" style={`left:${pct(p)}`}></i>)}
         {(r.seekAt ?? []).map((p) => <i class="seekm" style={`left:${pct(p)}`}></i>)}
@@ -64,7 +69,7 @@ const drawn = Boolean(r.range || r.points?.length || r.seekAt?.length);
   .grid { top: 0; bottom: 0; width: 1px; background: var(--line-soft); }
   .track:not(.none) .grid.major { background: var(--muted); opacity: 0.45; }
   .ticks { display: none; }
-  .bar { top: 9px; height: 8px; background: var(--navy); border-radius: 2px; opacity: 0.85; }
+  .bar { top: 9px; height: 8px; background: var(--navy); border-radius: 2px; min-width: 4px; opacity: 0.85; }
   .tick { top: 4px; height: 18px; width: 2px; background: var(--accent); transform: translateX(-1px); }
   .pt { top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--navy); transform: translateX(-7px); }
   .seekm { top: 6px; width: 12px; height: 12px; background: #fff; border: 2px solid var(--warn); transform: translateX(-8px) rotate(45deg); }

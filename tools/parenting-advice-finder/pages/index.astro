@@ -1,5 +1,5 @@
 ---
-// First page: choose an age, then a theme. Each live age band lists its themes, linking straight into its page.
+// First page: choose an age. Each live age band links to its page; the themes are listed there (owner, 7 Dec 2026).
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Worried from "../components/Worried.astro";
 import { BANDS } from "../web/bands.ts";
@@ -11,38 +11,28 @@ const first = BANDS.find((b) => b.live)!;
 ---
 <ToolLayout slug="parenting-advice-finder" page="index">
   <h1>What health bodies advise parents</h1>
-  <p class="lede">What public health and professional bodies tell parents, side by side. Choose your baby's age, then a theme.</p>
+  <p class="lede">What public health and professional bodies tell parents, side by side. Choose your child's age.</p>
 
   <Worried who={`${first.page}/#crying-P2`} />
 
-  {BANDS.map((b) => {
-    const age = pageOf(b.id);
-    if (!age) return (
-      <section class="band soon" id={b.page}>
-        <h2>{b.title}</h2>
-        <p class="sans">Being prepared: the bodies' pages for this age are being collected and checked. Nothing is shown until that is done.</p>
-      </section>
-    );
-    const points = age.topics.reduce((n, t) => n + t.points.length, 0);
-    return (
-      <section class="band" id={b.page}>
-        <h2><a href={`${b.page}/`}>{b.title}</a></h2>
-        <p class="band-meta sans">{andList(age.topics.map((t) => t.title))}: {points} points. <a href={`${b.page}/`}>See all themes on one page</a></p>
-        <nav class="toc sans" aria-label={`Themes for ${b.short}`}>
-          {age.page.map(({ theme, groups }) => {
-            const n = groups.reduce((a, g) => a + g.items.length, 0);
-            return (
-              <a href={`${b.page}/#${theme.id}`}>
-                <span class="toc-title">{theme.title}</span>
-                <span class="toc-blurb">{theme.blurb}</span>
-                <span class="toc-count">{n} {n === 1 ? "point" : "points"}</span>
-              </a>
-            );
-          })}
-        </nav>
-      </section>
-    );
-  })}
+  <nav class="ages sans" aria-label="Ages">
+    {BANDS.map((b) => {
+      const age = pageOf(b.id);
+      if (!age) return (
+        <div class="age soon" id={b.page}>
+          <span class="age-title">{b.title}</span>
+          <span class="age-meta">Being prepared: the bodies' pages for this age are being collected and checked. Nothing is shown until that is done.</span>
+        </div>
+      );
+      const points = age.topics.reduce((n, t) => n + t.points.length, 0);
+      return (
+        <a class="age" id={b.page} href={`${b.page}/`}>
+          <span class="age-title">{b.title}</span>
+          <span class="age-meta">{andList(age.topics.map((t) => t.title))}: {points} points</span>
+        </a>
+      );
+    })}
+  </nav>
 
   <p class="small sans about-line">This site collates what bodies have published for parents and adds no advice of its own. It is not medical advice. See <a href="methods/">Methods and sources</a> for how points are chosen, labelled and checked.</p>
 
@@ -56,16 +46,12 @@ const first = BANDS.find((b) => b.live)!;
 
 <style>
   .lede { margin: 0 0 14px; }
-  .band { margin-top: 26px; }
-  .band > h2 { border-bottom: 2px solid var(--line); padding-bottom: 4px; margin-bottom: 4px; }
-  .band > h2 a { text-decoration: none; }
-  .band-meta { font-size: 0.92rem; color: var(--muted); margin: 4px 0 10px; }
-  .band.soon p { color: var(--muted); font-size: 0.95rem; margin: 4px 0; }
-  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 10px; }
-  .toc a { display: block; background: var(--beige); border: 1px solid var(--line-soft); border-radius: 8px; padding: 10px 12px; text-decoration: none; color: var(--text); }
-  .toc a:hover, .toc a:focus-visible { border-color: var(--navy); }
-  .toc-title { display: block; font-weight: 700; color: var(--navy-deep); font-size: 1.05rem; }
-  .toc-blurb { display: block; font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
-  .toc-count { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+  .ages { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 12px; margin-top: 22px; }
+  .age { display: block; background: var(--beige); border: 1px solid var(--line-soft); border-radius: 10px; padding: 14px 16px; text-decoration: none; color: var(--text); }
+  a.age:hover, a.age:focus-visible { border-color: var(--navy); }
+  .age-title { display: block; font-weight: 700; color: var(--navy-deep); font-size: 1.25rem; }
+  .age-meta { display: block; font-size: 0.9rem; color: var(--muted); margin-top: 4px; }
+  .age.soon { background: #fff; border-style: dashed; }
+  .age.soon .age-title { color: var(--muted); }
   .about-line { margin-top: 28px; color: var(--muted); }
 </style>

@@ -56,8 +56,8 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
   <p class="lede">What public health and professional bodies tell parents, grouped by theme. Tap any point to see which bodies say it.</p>
 
   <h2 id="contents" class="contents-title">Contents</h2>
-  <p class="toc-group sans">Start here</p>
-  <nav class="toc sans" aria-label="Start here">
+  <p class="toc-group sans">Overview</p>
+  <nav class="toc sans" aria-label="Overview">
     {startPage.map(({ theme, groups }) => {
       const n = groups.reduce((a, g) => a + g.items.length, 0);
       const topics = andList([...new Set(groups.map((g) => g.topic))]);
@@ -71,7 +71,7 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
     })}
   </nav>
 
-  <Worried who={worriedWho} child={worriedChild} />
+  <div class="worried-gap"><Worried who={worriedWho} child={worriedChild} /></div>
 
   <p class="toc-group sans">Everyday advice</p>
   <nav class="toc sans" aria-label="Everyday advice">
@@ -197,6 +197,7 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
 <style>
   .lede { margin: 0 0 14px; }
   .contents-title { margin-top: 22px; }
+  .worried-gap { margin: 26px 0 8px; }
   .toc-group { font-weight: 700; margin: 14px 0 6px; color: var(--navy-deep); }
   .divider { margin: 44px 0 0; padding-top: 10px; border-top: 3px double var(--line); font-weight: 700; font-size: 0.95rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
   .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 10px; }
