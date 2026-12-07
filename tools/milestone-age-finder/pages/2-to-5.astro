@@ -23,7 +23,7 @@ const byAge = `${home}2-to-5-by-age/`;
 
   <p class="notice">Children reach these skills at very different ages, and many of the bodies listed here say so. An age below is one body's figure, not a deadline. This page collates what bodies have published and adds no advice of its own. It is not medical advice. Several bodies say that if you are worried about your child's development you should speak to your health visitor, nurse or doctor, whatever the child's age.</p>
 
-  <Caveat kind="alpha">Early version: {SECTIONS_2_5.length} milestones in {areas.length} areas, from 2 to 5 years. Every age was read from a saved copy of the body's own page, once, by the session that wrote this page; a separate reader has not checked them yet. See <a href={methods}>Methods and sources</a>.</Caveat>
+  <Caveat kind="alpha">Early version: {SECTIONS_2_5.length} milestones in {areas.length} areas, from 2 to 5 years. Every age was read from a saved copy of the body's own page and checked once by a separate reader; changes made after that check have not been checked again. See <a href={methods}>Methods and sources</a>.</Caveat>
 
   <p class="views sans small">Arranged by milestone. <a href={byAge}>See the same rows by age</a>.</p>
 
@@ -46,7 +46,7 @@ const byAge = `${home}2-to-5-by-age/`;
       {Object.entries(KINDS_2_5).filter(([k]) => SECTIONS_2_5.some((s) => s.rows.some((r) => r.kind === k))).map(([k, v]) => (
         <li><span class={`kind k-${k}`}>{v.label}</span> {v.meaning}</li>
       ))}
-      <li><b>Seek advice:</b> the body's own line on when to speak to a professional. Most bodies say it once for every item on their list.</li>
+      <li><b>Seek advice:</b> the body's own line on when to speak to a professional. Most bodies say it once for every item on their list; a diamond marks an age the body gives for one skill.</li>
     </ul>
   </details>
 

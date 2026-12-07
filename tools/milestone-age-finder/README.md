@@ -19,7 +19,7 @@ averaged or merged, and the tool asks nothing about a child.
   to 2 years, first pass and independent check (findings K1–K15 applied, not re-checked). Check:
   `milestones/social-independent-check.md` in the owner's project files. K16 (Health New Zealand's speech table
   for live speech rows): owner said yes 7 Dec; on branch `milestones-nz-speech`, waiting for the owner's merge.
-- **2 to 5 years, on the branch `milestones-2-5y`, first pass done, waiting for an independent check** (owner chose
+- **2 to 5 years, on the branch `milestones-2-5y`, first pass and independent check done (T1–T8 applied), waiting for the owner's preview and merge** (owner chose
   "all 18 skills at once", 7 Dec 2026): pages `2-to-5` and `2-to-5-by-age`, data in `web/older.ts` (scale 24 to 60
   months), 18 milestones that 3 or more bodies give ages for. Count: `milestones/skills-2-5y-count.md` in the owner's
   project files. 9 new owner's copies saved 7 Dec (HSE 3–5 y and communication 2–5 y, 1177 2–3/3–4/4–5 år, UNICEF

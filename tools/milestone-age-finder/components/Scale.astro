@@ -11,7 +11,7 @@ const every = Array.from({ length: (span.to - span.from) / step + 1 }, (_, i) =>
   <span><i class="lg bar"></i> a range the body gives</span>
   {span.from === 0 && <span><i class="lg tick"></i> WHO's 50th and 90th percentiles</span>}
   <span><i class="lg pt"></i> a single age</span>
-  {span.from === 0 && <span><i class="lg seekm"></i> a "seek advice if not by" age</span>}
+  <span><i class="lg seekm"></i> a "seek advice if not by" age</span>
 </p>
 <div class="axis sans" aria-hidden="true">
   <div class="axis-in">{every.map((g) => <span style={`left:${pctOn(g, span)}`}>{g}</span>)}</div>

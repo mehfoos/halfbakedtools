@@ -583,6 +583,23 @@
           "sha256": "f736de82454fba484151e0a1150edb64c7b5a2c4ca3753efa8db2176284ce5d3"
         }
       ]
+    },
+    {
+      "id": "hse-communication-2-5y",
+      "pre": "Health Service Executive (HSE),",
+      "title": "2 to 5 years: how to help your child's communication",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 9 Jul. 2026; next review due 9 Jul. 2029.",
+      "url": "https://www2.hse.ie/babies-children/checks-milestones/communication-development/communication-development-2-5-years/",
+      "licence": "Not yet checked",
+      "usedFor": "Read for the 2 to 5 years pages: it gives tips, not ages",
+      "accessed": "2026-12-07",
+      "ownerCopy": [
+        {
+          "file": "hse_communication-2-5-years.html",
+          "sha256": "da9a26fce3640bca0b50da4c7d4db307138e467066f002811e67a34babb12e5f"
+        }
+      ]
     }
   ]
 }

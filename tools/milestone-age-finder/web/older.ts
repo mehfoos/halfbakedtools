@@ -27,6 +27,7 @@ const GEN_CDC = "For every item on its lists: talk with the doctor if the child 
 const GEN_HPB = "For every item on its lists: discuss with the doctor any milestone the child has not achieved.";
 const GEN_CPS = "For the whole table: speak with the doctor about any concern, or if the child seems behind in more than one area.";
 const GEN_HSE = "For the whole page: contact the GP or public health nurse if you are concerned about the child's development, or if the child loses skills they had before.";
+const HSE_5 = `${GEN_HSE} Its list for 5 years also says to contact them if the child cannot hop 5 times on 1 leg, or cannot stand on 1 leg for 5 seconds.`;
 const NZ_REVIEW = "For each skill in its speech and language table: ask the Well Child Tamariki Ora nurse or doctor for a review if the child has not achieved it by the age shown.";
 const NZ_CHECK = "For each check: talk to the Well Child Tamariki Ora provider or doctor if you think the child is not seeing or hearing well.";
 
@@ -72,7 +73,7 @@ export const SECTIONS_2_5: Section[] = [
     intro: "Balancing on one foot without holding on. Bodies give different lengths of time; each row says which.",
     rows: [
       { body: HPB, age: "37 months; 46 to 47 months; 57 months", kind: "p90", what: "37 months: balances on each foot without support for at least 1 second. 46 to 47 months: on one foot (either foot) for at least 2 seconds. 57 months: for at least 5 seconds.", refs: ["hpb-health-booklet"], points: [37, 57], range: [46, 47], seek: GEN_HPB },
-      { body: HSE, age: "By 4 years", kind: "most", what: "Will be able to balance on each foot for 3 seconds.", refs: ["hse-milestones-3-5y"], points: [48], seek: GEN_HSE },
+      { body: HSE, age: "By 4 years", kind: "most", what: "Will be able to balance on each foot for 3 seconds.", refs: ["hse-milestones-3-5y"], points: [48], seek: HSE_5, seekAt: [60] },
       { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: hops and stands on one foot up to 5 seconds. 4 to 5 years: stands on one foot for 10 seconds or longer.", refs: [AAP34, AAP45], range: [36, 60] },
       { body: CPS, age: "4 years", kind: "most", what: "Hop and stand on 1 foot for up to 4 seconds.", refs: ["cps-childs-development"], points: [48], seek: GEN_CPS },
       { body: SE, age: "2 to 3 years; 3 to 4 years; 4 to 5 years", kind: "typ", what: "2 to 3 years: children learn to stand on one leg, among other movements. 3 to 4 years: many can stand on one leg for a little while. 4 to 5 years: stands on one leg for a few seconds.", refs: ["se-1177-utveckling-2-3y", "se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [24, 60] },
@@ -85,7 +86,7 @@ export const SECTIONS_2_5: Section[] = [
     rows: [
       { body: CDC, age: "5 years", kind: "list", what: "Hops on one foot.", refs: ["cdc-milestone-checklists"], points: [60], seek: GEN_CDC },
       { body: HPB, age: "53.5 months", kind: "p90", what: "Hops at least 2 times in a row on one foot without any support (\"Hops\").", refs: ["hpb-health-booklet"], points: [53.5], seek: GEN_HPB },
-      { body: HSE, age: "By 4 years", kind: "most", what: "Will be able to hop. It does not say on one foot.", refs: ["hse-milestones-3-5y"], points: [48], seek: GEN_HSE },
+      { body: HSE, age: "By 4 years", kind: "most", what: "Will be able to hop. It does not say on one foot.", refs: ["hse-milestones-3-5y"], points: [48], seek: HSE_5, seekAt: [60] },
       { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: hops and stands on one foot up to 5 seconds. 4 to 5 years: may be able to hop on one foot.", refs: [AAP34, AAP45], range: [36, 60] },
       { body: CPS, age: "4 years", kind: "most", what: "Hop and stand on 1 foot for up to 4 seconds.", refs: ["cps-childs-development"], points: [48], seek: GEN_CPS },
     ],
@@ -100,7 +101,7 @@ export const SECTIONS_2_5: Section[] = [
       { body: CPS, age: "3 years", kind: "most", what: "Walk up and down stairs, alternating feet (one foot per stair).", refs: ["cps-childs-development"], points: [36], seek: GEN_CPS },
       { body: AAP, age: "4 to 5 years", kind: "typ", what: "Climbs stairs alternating feet without support.", refs: [AAP45], range: [48, 60] },
     ],
-    none: "Not comparable: HSE (by 3 years, walks upstairs), the American Academy of Pediatrics (3 to 4 years, goes up and down stairs without support) and 1177 (3 to 4 years, without holding on) do not say one foot per step. 1177 says children first use both feet on each step and later one foot at a time, without an age.",
+    none: "Not comparable: HSE (by 3 years, walks upstairs), the American Academy of Pediatrics (3 to 4 years, goes up and down stairs without support) and 1177 (3 to 4 years, without holding on) do not say one foot per step. 1177's 2 to 3 years page says children first use both feet on each step and eventually one foot at a time, without saying by when.",
     noneRefs: ["hse-milestones-3-5y", AAP34, "se-1177-utveckling-2-3y", "se-1177-utveckling-3-4y"],
   },
   {
@@ -169,7 +170,7 @@ export const SECTIONS_2_5: Section[] = [
     rows: [
       { body: CDC, age: "30 months; 3 years", kind: "list", what: "30 months: takes some clothes off by themselves, like loose trousers or an open jacket. 3 years: puts on some clothes by themselves, like loose trousers or a jacket.", refs: ["cdc-milestone-checklists"], points: [30, 36], seek: GEN_CDC },
       { body: HPB, age: "24 months; 34 months; 54 months", kind: "p90", what: "24 months: completely removes any of their own clothing, such as a shirt, shoes or trousers. 34 months: puts on any of their own clothing, like underpants, socks or shoes. 54 months: dresses completely and correctly without help, except tying laces, buttoning or zipping the back of dresses.", refs: ["hpb-health-booklet"], points: [24, 34, 54], seek: GEN_HPB },
-      { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: dresses and undresses self (coat, jacket, shirt). 4 to 5 years: dresses and undresses without assistance.", refs: [AAP34, AAP45], range: [36, 60] },
+      { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: dresses and undresses self (coat, jacket, shirt); it lists resisting dressing among signs to raise. 4 to 5 years: dresses and undresses without assistance; it lists trouble taking off clothing among signs to raise.", refs: [AAP34, AAP45], range: [36, 60] },
       { body: CPS, age: "4 years", kind: "most", what: "Dress and undress.", refs: ["cps-childs-development"], points: [48], seek: GEN_CPS },
       { body: SE, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: dresses and undresses themselves; most can dress themselves in clothes that are easy to put on, but need help to tie shoes. 4 to 5 years: dresses and undresses in clothes without small, fiddly buttons.", refs: ["se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [36, 60] },
     ],
@@ -184,7 +185,7 @@ export const SECTIONS_2_5: Section[] = [
       { body: HSE, age: "By 3 years; by 4 years", kind: "most", what: "By 3 years: may use 4 to 5 word sentences. By 4 years: may use longer sentences.", refs: ["hse-milestones-3-5y"], points: [36, 48], seek: GEN_HSE },
       { body: AAP, age: "2 years; 3 to 4 years; 4 to 5 years", kind: "typ", what: "By 2 years: uses two- to four-word sentences. 3 to 4 years: uses 3-word sentences; it lists not using sentences of more than three words among signs to raise. 4 to 5 years: uses four-word sentences.", refs: ["aap-milestones-2y", AAP34, AAP45], points: [24], range: [36, 60] },
       { body: CPS, age: "3 years", kind: "most", what: "Speak in sentences and ask a lot of questions. It does not say how many words.", refs: ["cps-childs-development"], points: [36], seek: GEN_CPS },
-      { body: SE, age: "2 to 3 years; 3 to 4 years; 4 to 5 years", kind: "typ", what: "2 to 3 years: uses sentences of three to six words. 3 to 4 years: speaks in whole sentences of three to six words. 4 to 5 years: uses at least four words in a sentence, but usually more.", refs: ["se-1177-utveckling-2-3y", "se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [24, 60] },
+      { body: SE, age: "2 to 3 years; 3 to 4 years; 4 to 5 years", kind: "typ", what: "2 to 3 years: uses sentences of three to six words, and nearing 3 often sentences of up to seven words. 3 to 4 years: speaks in whole sentences of three to six words. 4 to 5 years: uses at least four words in a sentence, but usually more.", refs: ["se-1177-utveckling-2-3y", "se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [24, 60] },
       { body: UNI, age: "2 years", kind: "undef", what: "Says short sentences with two to four words.", refs: ["unicef-milestones-2y"], points: [24] },
     ],
     none: "Not counted: Health New Zealand's speech table lists \"uses 4 or more words per sentence\" at 4 years without its mark for a skill most children achieve. Singapore's 48 month item is a sentence joined with words like \"and\" or \"because\", a different skill.",
@@ -198,7 +199,7 @@ export const SECTIONS_2_5: Section[] = [
       { body: HSE, age: "By 4 years; by 5 years", kind: "most", what: "By 4 years: speech will be easy for others to understand. By 5 years: may be easy to understand almost all of the time face to face, though harder on the phone or facing away.", refs: ["hse-milestones-3-5y"], points: [48, 60], seek: GEN_HSE },
       { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: uses words that are 75% understandable by strangers. 4 to 5 years: words that are 100% understandable by strangers.", refs: [AAP34, AAP45], range: [36, 60] },
       { body: SE, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: speaks so clearly that people they do not know also understand. 4 to 5 years: what the child says can be understood completely. At 2 to 3 years, it says, the family understands most of what the child says.", refs: ["se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [36, 60] },
-      { body: NZ, age: "5 years", kind: "most", what: "Its speech and language table marks \"speaks clearly and fluently and is easy to understand\" at 5 years as a skill most children achieve by then. It also marks \"family can understand them\" at 3 years, and lists \"most people can understand them\" at 4 years without the mark. Its 2 to 3 years check asks whether by 2½ years the child uses many words that people outside the family can understand, and by 3 years speaks clearly so that everyone can understand.", refs: ["healthnz-he7012"], points: [60], seek: NZ_REVIEW },
+      { body: NZ, age: "5 years", kind: "most", what: "Its speech and language table marks \"speaks clearly and fluently and is easy to understand\" at 5 years as a skill most children achieve by then. It also marks \"family can understand them\" at 3 years, and lists \"most people can understand them\" at 4 years without the mark. Its 2 to 3 years check (printed p. 101) asks whether by 2½ years the child uses many words that people outside the family can understand, and by 3 years speaks clearly so that everyone can understand.", refs: ["healthnz-he7012"], points: [60], seek: NZ_REVIEW },
     ],
     none: "No age found: the Canadian Paediatric Society.",
   },
@@ -211,7 +212,7 @@ export const SECTIONS_2_5: Section[] = [
       { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: tells stories. 4 to 5 years: tells longer stories.", refs: [AAP34, AAP45], range: [36, 60] },
       { body: CPS, age: "4 years", kind: "most", what: "Make up and tell simple stories.", refs: ["cps-childs-development"], points: [48], seek: GEN_CPS },
       { body: SE, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: can tell short stories. 4 to 5 years: likes to tell their own stories.", refs: ["se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [36, 60] },
-      { body: NZ, age: "Before school", kind: "check", what: "Its B4 School Check asks whether the child tells a long, clear story about things they have done (printed p. 107). The book gives no age for this check; it asks on the same page whether the child has had the 4-year-old immunisations. Its speech table lists telling stories at 5 years without its mark for a skill most children achieve.", refs: ["healthnz-he7012"], seek: NZ_CHECK, undrawn: "no age given for the check" },
+      { body: NZ, age: "Around 4 to 5 years", kind: "check", what: "Its B4 School Check asks whether the child tells a long, clear story about things they have done (printed p. 107). The book gives the age, around 4 to 5 years, for the vision and hearing screening done as part of that check (printed p. 14). Its speech table lists telling stories at 5 years without its mark for a skill most children achieve.", refs: ["healthnz-he7012"], range: [48, 60], seek: NZ_CHECK },
     ],
     none: "",
   },
@@ -227,7 +228,8 @@ export const SECTIONS_2_5: Section[] = [
       { body: SE, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: recognises and can name the most common colours. 4 to 5 years: can tell apart and name at least four colours.", refs: ["se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [36, 60] },
       { body: NZ, age: "4 years; 5 years", kind: "most", what: "Its speech and language table marks these as skills most children achieve by the age shown. 4 years: can name at least 1 colour. 5 years: can name at least 4 colours.", refs: ["healthnz-he7012"], points: [48, 60], seek: NZ_REVIEW },
     ],
-    none: "",
+    none: "Not comparable: sorting things by colour (the American Academy of Pediatrics and UNICEF at 2 years, the Canadian Paediatric Society at 3 years, 1177 at 2 to 3 years) is not naming colours.",
+    noneRefs: ["aap-milestones-2y", "unicef-milestones-2y", "cps-childs-development", "se-1177-utveckling-2-3y"],
   },
   {
     id: "counting", area: "thinking", short: "Counting", title: "Counting",
@@ -244,14 +246,14 @@ export const SECTIONS_2_5: Section[] = [
   },
   {
     id: "pretend", area: "social", short: "Pretend play", title: "Pretend play",
-    intro: "Playing make-believe: using one thing as another, or pretending to be someone else. It begins before 2 years and grows richer.",
+    intro: "Playing make-believe: using one thing as another, or pretending to be someone else. It begins before 2 years and grows richer; Health New Zealand's speech table marks \"shows pretend play, particularly using one object as another\" as a skill most children achieve by 18 months.",
     rows: [
       { body: CDC, age: "30 months; 4 years", kind: "list", what: "30 months: uses things to pretend, like feeding a block to a doll as if it were food. 4 years: pretends to be something else during play, such as a teacher, superhero or dog.", refs: ["cdc-milestone-checklists"], points: [30, 48], seek: GEN_CDC },
       { body: HPB, age: "24.5 months", kind: "p90", what: "Plays imaginatively, like playing with a doll and pretending to comb its hair (\"Combs doll's hair\").", refs: ["hpb-health-booklet"], points: [24.5], seek: GEN_HPB },
-      { body: HSE, age: "By 3 years; by 4 years", kind: "most", what: "By 3 years: may play pretend. By 4 years: can pretend play.", refs: ["hse-milestones-3-5y"], points: [36, 48], seek: GEN_HSE },
-      { body: AAP, age: "2 years; 3 to 4 years", kind: "typ", what: "By 2 years: begins make-believe play. 3 to 4 years: engages in imaginative play and is increasingly inventive in fantasy play; it lists not engaging in fantasy play among signs to raise.", refs: ["aap-milestones-2y", AAP34], points: [24], range: [36, 48] },
-      { body: CPS, age: "24 months; 3 years", kind: "most", what: "24 months: begin make-believe play. 3 years: include animals, dolls and people in make-believe play.", refs: ["cps-childs-development"], points: [24, 36], seek: GEN_CPS },
-      { body: SE, age: "2 to 3 years", kind: "typ", what: "Plays pretend games with dolls, animals and people.", refs: ["se-1177-utveckling-2-3y"], range: [24, 36] },
+      { body: HSE, age: "By 3 years; by 4 years", kind: "most", what: "By 3 years: may play pretend. By 4 years: can pretend play. By 5 years: uses make-believe and dress-up when playing.", refs: ["hse-milestones-3-5y"], points: [36, 48, 60], seek: GEN_HSE },
+      { body: AAP, age: "2 years; 3 to 4 years; 4 to 5 years", kind: "typ", what: "By 2 years: begins make-believe play. 3 to 4 years: engages in imaginative play and is increasingly inventive in fantasy play; it lists not engaging in fantasy play among signs to raise. 4 to 5 years: engages in well-developed imaginative play; it lists rarely using fantasy or imitation in play among signs to raise.", refs: ["aap-milestones-2y", AAP34, AAP45], points: [24], range: [36, 60] },
+      { body: CPS, age: "24 months; 3 years; 4 years", kind: "most", what: "24 months: begin make-believe play. 3 years: include animals, dolls and people in make-believe play. 4 years: play \"Mom\" or \"Dad\" and enjoy fantasy play.", refs: ["cps-childs-development"], points: [24, 36, 48], seek: GEN_CPS },
+      { body: SE, age: "2 to 3 years; 3 to 4 years; 4 to 5 years", kind: "typ", what: "2 to 3 years: plays pretend games with dolls, animals and people. 3 to 4 years: role play is common. 4 to 5 years: four-year-olds play a lot of make-believe, and can play imaginative pretend and role games with other children.", refs: ["se-1177-utveckling-2-3y", "se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [24, 60] },
       { body: UNI, age: "2 years", kind: "undef", what: "Plays simple make-believe games.", refs: ["unicef-milestones-2y"], points: [24] },
     ],
     none: "",
@@ -280,13 +282,14 @@ export const BANDS_2_5: Band[] = [
 export interface BandView2 { band: Band; groups: { section: Section; rows: Row[] }[]; seek: { section: Section; row: Row }[] }
 
 /** For each band: the rows of each milestone whose ages fall in it. rowInBand treats a band's end as included only
- *  for the last band of the birth to 2 years pages; here the 60 month end is checked explicitly. */
+ *  for the last band of the birth to 2 years pages; here the 60 month end is checked explicitly, for ages and seek ages. */
 export function byAge2(): BandView2[] {
   const inB = (r: Row, b: Band) => rowInBand(r, b) || (b.to === 60 && (r.points ?? []).includes(60));
+  const seekIn = (r: Row, b: Band) => seekInBand(r, b).length > 0 || (b.to === 60 && (r.seekAt ?? []).includes(60));
   return BANDS_2_5.map((band) => ({
     band,
     groups: SECTIONS_2_5.map((section) => ({ section, rows: section.rows.filter((r) => inB(r, band)) })).filter((g) => g.rows.length),
-    seek: SECTIONS_2_5.flatMap((section) => section.rows.filter((r) => seekInBand(r, band).length).map((row) => ({ section, row }))),
+    seek: SECTIONS_2_5.flatMap((section) => section.rows.filter((r) => seekIn(r, band)).map((row) => ({ section, row }))),
   }));
 }
 

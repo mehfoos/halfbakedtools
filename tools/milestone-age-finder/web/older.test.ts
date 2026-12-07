@@ -58,7 +58,7 @@ test("every number drawn is on the 2 to 5 years scale and in the row's own text"
       assert.ok(said.includes(m), `${where}: ${m} is drawn but not in the row's text`);
     }
     if (r.range) assert.ok(r.range[0] < r.range[1], `${where}: empty range`);
-    assert.equal(r.seekAt, undefined, `${where}: no 2 to 5 years body gives a seek-advice age for one skill`);
+    for (const m of r.seekAt ?? []) assert.ok(months(r.seek ?? "").includes(m), `${where}: seek-advice age ${m} is not in its line`);
     if (!r.range && !r.points?.length) assert.ok(r.undrawn, `${where}: no marks and no reason given`);
   }
 });
@@ -72,4 +72,5 @@ test("bands cover 2 to 5 years and every row is in a band or listed as having no
   for (const { s, r } of rows) assert.ok(placed.has(r), `${s}: ${r.body} is in no band`);
   const atFive = byAge2().at(-1)!.groups.flatMap((g) => g.rows).filter((r) => r.points?.includes(60));
   assert.ok(atFive.length > 0, "5 year points are in the 4 to 5 years band");
+  assert.ok(byAge2().at(-1)!.seek.length > 0, "5 year seek ages are in the 4 to 5 years band");
 });
