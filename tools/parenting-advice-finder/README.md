@@ -9,6 +9,12 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (7 Dec 2026)
 
+- **Stopping breastfeeding, 6 to 12 months and 1 to 3 years (branch `parenting-stopping-breastfeeding`, 7 Dec
+  2026, first pass done, independent check requested; not live).** New topic `web/weaning-6-12m.ts` (14 points) and
+  `web/weaning-1-3y.ts` (18 points), 14 bodies, generated from `parenting/stopping-breastfeeding/scripts/` in the
+  project files (change the scripts, not the `.ts` files); 9 new references, owner's copies saved 7 Dec. Breast
+  problems, medicines and which milk to give are signposted only (`weaning` signpost). Next: apply the check, preview,
+  PR, owner's merge; then `.FILED` markers for the 9 copies.
 - **Feeding behaviour, 0 to 3 months, aligned with 3 to 6 months (6 Dec 2026): live since 6 Dec 2026
   (the owner approved the preview and chose "Merge PR 17 into main").** UNICEF's burping page is no
   longer counted (off W1 and W2, both still widely agreed; W7 on trapped wind, NHS and UNICEF only, removed), on the
