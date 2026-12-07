@@ -13,18 +13,14 @@ First topic: crying, 0 to 3 months.
   (the owner approved the preview and chose "Merge PR 17 into main").** UNICEF's burping page is no
   longer counted (off W1 and W2, both still widely agreed; W7 on trapped wind, NHS and UNICEF only, removed), on the
   owner's choice "Merge PR 16, then align 0 to 3 months"; the reference leaves `references.json`.
-- **Babies, 6 to 12 months: built on branch `parenting-6-12m`, waiting for the owner's approval of a preview.**
-  `pages/6-12-months.astro` through `web/age-6-12m.ts`, with four topics, each with a first pass, an independent check
-  by a separate session and the fixes applied on 6 Dec 2026: crying and comforting (`web/crying-6-12m.ts`, with a new
-  section on being apart and new faces), feeding behaviour and mealtimes (`web/feeding-6-12m.ts`, 19 points,
-  11 bodies), sleep (`web/sleep-6-12m.ts`, 67 points) and play, bonding and development (`web/play-6-12m.ts`, with a
-  new section "Limits and saying no" under What's normal). 35 new references (owner's copies checksummed again);
-  methods section, `VERIFICATION.md` and `DECISIONS.md` rows. To put to the owner at approval: the feeding scope
-  (behaviour and mealtimes only, no what or how much), and the limits section's theme.
-  Open, needs the owner's Chrome: Brazil's handbook (feeding 6 months to 2 years supports seven points; play) and the
-  6 months to 1 year page of Taiwan's full handbook (walkers, home safety, small parts, shaking), to read in Drive's
-  viewer; the Spanish Paediatric Association's feeding page and WHO's complementary feeding guideline, to save;
-  Singapore's sleep quotes, to re-read. `.FILED` markers for the 35 copies follow once `references.json` is on main.
+- **Babies, 6 to 12 months: live since 6 Dec 2026 (PR 18, merged on the owner's card tap).** Four topics, each with a
+  first pass and an independent check applied: crying (`web/crying-6-12m.ts`), feeding behaviour and mealtimes
+  (`web/feeding-6-12m.ts`), sleep (`web/sleep-6-12m.ts`) and play (`web/play-6-12m.ts`). `.FILED` markers made for
+  its copies.
+  **Additions on branch `parenting-6-12m-more`, waiting for the owner's approval of a preview:** Brazil's handbook
+  (feeding and play), two Spanish Paediatric Association feeding pages, WHO's complementary feeding guideline
+  and Taiwan's full handbook p. 43 (6 months to 1 year; read in Drive's viewer); Singapore's sleep quotes re-checked
+  on its live page (`DECISIONS.md`, `VERIFICATION.md`, methods). `.FILED` markers for the three new copies follow the merge.
 - 1–3 years: behaviour and emotions (`web/behaviour-1-3y.ts`, 71 points, 15 bodies) and toilet training
   (`web/toilet-1-3y.ts`, 58 points, 9 bodies) are on branch `parenting-1-3y`, each with its independent check
   applied; not on any page; two source questions on behaviour wait for the owner. Next: sleep, play/talking/screens,

@@ -290,10 +290,10 @@
       "pre": "Ministério da Saúde (Brazil),",
       "title": "Caderneta da Criança: Passaporte da Cidadania – Menina",
       "style": "italic",
-      "post": "7th ed. Brasília, 2024. Pp. 16, 20 and 38. In Portuguese. Play and development: pp. 16, 20, 37-41 and 60. Feeding: pp. 16, 24 and 26. Danger signs: p. 23. 3-6 months, play and development: pp. 41-42 and 60-61. 3-6 months, sleep: p. 61.",
+      "post": "7th ed. Brasília, 2024. Pp. 16, 20 and 38. In Portuguese. Play and development: pp. 16, 20, 37-41 and 60. Feeding: pp. 16, 24 and 26. Danger signs: p. 23. 3-6 months, play and development: pp. 41-42 and 60-61. 3-6 months, sleep: p. 61. 6-12 months, feeding: pp. 31-35 and 43. 6-12 months, play and development: pp. 42-45, 60 and 61-63.",
       "url": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/s/saude-da-crianca/caderneta",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents of crying babies aged 0-3 months (added 29 Nov 2026 after a first pass and an independent second check)",
+      "usedFor": "Advice for parents of crying babies aged 0-3 months (added 29 Nov 2026 after a first pass and an independent second check); feeding behaviour and mealtimes, and play and development, 6-12 months (added 6 Dec 2026 after the band went live)",
       "accessed": "2026-11-29",
       "archive": [],
       "webArchive": {
@@ -317,10 +317,10 @@
       "pre": "Health Promotion Administration, Ministry of Health and Welfare (Taiwan),",
       "title": "兒童健康手冊 (Child Health Handbook)",
       "style": "italic",
-      "post": "Chinese edition, June 2026. Section 衛教資料 (health education), 新生兒照顧錦囊 (newborn care tips), p. 57. In Chinese. Play and development: pp. 54-55 and 71-72. Feeding: pp. 61-62.",
+      "post": "Chinese edition, June 2026. Section 衛教資料 (health education), 新生兒照顧錦囊 (newborn care tips), p. 57. In Chinese. Play and development: pp. 54-55 and 71-72. Feeding: pp. 61-62. Full handbook, 6 months to 1 year record (衛教紀錄表): PDF p. 43 (printed p. 34).",
       "url": "https://www.hpa.gov.tw/Pages/EBook.aspx?nodeid=1139",
       "licence": "All rights reserved (HPA)",
-      "usedFor": "Advice for parents of crying babies aged 0-3 months (added 29 Nov 2026 after a first pass and an independent second check)",
+      "usedFor": "Advice for parents of crying babies aged 0-3 months (added 29 Nov 2026 after a first pass and an independent second check); feeding behaviour and mealtimes, and play and development, 6-12 months (added 6 Dec 2026 after the band went live)",
       "accessed": "2026-11-29",
       "archive": [],
       "webArchive": {
@@ -3803,6 +3803,50 @@
       ]
     },
     {
+      "id": "aep-alimentacion-complementaria",
+      "pre": "Asociación Española de Pediatría (Á. Cobo Ruisánchez),",
+      "title": "Alimentación complementaria",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/alimentacion-complementaria-0",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on feeding behaviour and mealtimes, 6-12 months (added 6 Dec 2026 after the band went live, on the owner's go-ahead)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_alimentacion-complementaria.html",
+          "sha256": "4b67a990ce03fd05be5c3eb6bd18e9a61b497c219bc8462c85da868767c1ecd1"
+        }
+      ]
+    },
+    {
+      "id": "aep-alimentacion-activa",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Alimentación complementaria: alimentación activa. Un enfoque positivo",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/alimentacion-complementaria-alimentacion-activa-un-enfoque",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on feeding behaviour and mealtimes, 6-12 months (added 6 Dec 2026 after the band went live, on the owner's go-ahead)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_alimentacion-complementaria-activa.html",
+          "sha256": "b68ad86d4279b92056e940e816d39fd5de331e07e4390f0fd00d68808fc408b2"
+        }
+      ]
+    },
+    {
       "id": "spf-alimentation-6-12m",
       "pre": "Santé publique France (1000 premiers jours),",
       "title": "L'alimentation de 6 mois à 1 an : à la découverte des textures",
@@ -3843,6 +3887,28 @@
         {
           "file": "unicef_feeding-your-baby-6-12-months.html",
           "sha256": "fe2523a1904120007b7e3c667b0a46552bf01f2a7fc2c57fe5e98c5225a73f95"
+        }
+      ]
+    },
+    {
+      "id": "who-complementary-feeding-2023",
+      "pre": "World Health Organization,",
+      "title": "WHO guideline for complementary feeding of infants and young children 6–23 months of age",
+      "style": "italic",
+      "post": "Geneva, Switzerland: WHO, 2023. ISBN 978-92-4-008186-4. Recommendation 7 (responsive feeding) and section 3.7, pp. 43-44.",
+      "url": "https://iris.who.int/server/api/core/bitstreams/5abca011-4db2-4cf1-b959-45b756f7b600/content",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on feeding behaviour and mealtimes, 6-12 months (added 6 Dec 2026 after the band went live, on the owner's go-ahead)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "who_complementary-feeding-guideline-2023.pdf",
+          "sha256": "a75cc2c922a2f1c0c8ba7b2bc2ab17cb1981ae6ae9e98da80f81fb1a37c289bf"
         }
       ]
     },
