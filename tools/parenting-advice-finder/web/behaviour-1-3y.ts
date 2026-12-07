@@ -142,10 +142,7 @@ export const POINTS: Point[] = [
   {"id": "H3", "section": "help", "text": "Get advice if your child's distress at separation is severe, lasts for weeks or stops them doing everyday things.", "says": {"NHS": ["nhs-separation-anxiety"], "HSE": ["hse-separation-anxiety"], "AAP": ["aap-separation-anxiety"], "RCN": ["rcn-separation-anxiety"]}, "range": {"AAP": "no age given"}},
 ];
 
-// "behaviour" is a proposed new theme ("Behaviour and limits"): it isn't in themes.ts yet, which the 6–12 months
-// work owns until its band is merged. Until then the sections are typed loosely here and cast in TOPIC.
-export const PROPOSED_THEME = { id: "behaviour", title: "Behaviour and limits", blurb: "Tantrums, biting and hitting, limits, and helping with big feelings" };
-export const SECTIONS: { id: Section; theme: ThemeId | "behaviour"; title: string; intro?: string }[] = [
+export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
   { id: "expect", theme: "normal", title: "Behaviour and feelings", intro: "What bodies describe as usual between the first and third birthdays. Ages are given where a body's page is only about part of that time." },
   { id: "prevent", theme: "behaviour", title: "Day to day: heading off trouble", intro: "Ways bodies suggest to make difficult moments less likely." },
   { id: "tantrum", theme: "behaviour", title: "During and after a tantrum" },
@@ -304,53 +301,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // nhs-separation-anxiety, rcn-separation-anxiety, hse-separation-anxiety, aap-separation-anxiety. They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "nhs-temper-tantrums", file: "nhs_temper-tantrums.html" },
-  { id: "nhs-behaviour-problems", file: "nhs_dealing-with-child-behaviour-problems.html" },
-  { id: "nhs-toddler-emotions", file: "nhs_help-your-toddler-with-their-emotions.html" },
-  { id: "hse-temper-tantrums", file: "hse_temper-tantrums.html" },
-  { id: "hse-child-bites", file: "hse_if-your-child-bites.html" },
-  { id: "hse-behaviour-problems", file: "hse_child-behaviour-problems.html" },
-  { id: "hse-development-1-2y", file: "hse_support-development-1-2-years.html" },
-  { id: "hse-development-2-5y", file: "hse_support-development-2-5-years.html" },
-  { id: "aap-temper-tantrums", file: "aap_temper-tantrums.html" },
-  { id: "aap-disciplining-your-child", file: "aap_disciplining-your-child.html" },
-  { id: "aap-time-outs", file: "aap_time-outs-101.html" },
-  { id: "aap-shape-behavior", file: "aap_shape-manage-young-child-behavior.html" },
-  { id: "aap-spanking", file: "aap_where-we-stand-spanking.html" },
-  { id: "aap-aggressive-behavior", file: "aap_aggressive-behavior.html" },
-  { id: "aap-emotional-1y", file: "aap_emotional-development-1-year-olds.html" },
-  { id: "aap-emotional-2y", file: "aap_emotional-development-2-year-olds.html" },
-  { id: "aap-social-1y", file: "aap_social-development-1-year-olds.html" },
-  { id: "aap-social-2y", file: "aap_social-development-2-year-olds.html" },
-  { id: "cps-positive-discipline", file: "cps_positive-discipline-young-children.html" },
-  { id: "cps-busy-toddler", file: "cps_your-busy-toddler.html" },
-  { id: "rcn-tantrums", file: "rcn_tantrums.html" },
-  { id: "rcn-biting", file: "rcn_biting-pinching-hair-pulling.html" },
-  { id: "rcn-discipline", file: "rcn_discipline-babies-children.html" },
-  { id: "rcn-time-in", file: "rcn_time-in.html" },
-  { id: "rcn-redirecting", file: "rcn_distraction.html" },
-  { id: "rcn-good-behaviour-tips", file: "rcn_good-behaviour-tips.html" },
-  { id: "rcn-smacking", file: "rcn_smacking.html" },
-  { id: "rcn-praise", file: "rcn_praise.html" },
-  { id: "rcn-self-regulation", file: "rcn_self-regulation.html" },
-  { id: "rcn-sharing", file: "rcn_sharing.html" },
-  { id: "se-1177-utbrott", file: "1177_nar-barn-far-utbrott.html" },
-  { id: "se-1177-arg-pa-barn", file: "1177_att-bli-arg-pa-ett-barn.html" },
-  { id: "se-1177-utveckling-1-2-ar", file: "1177_barnets-utveckling-1-2-ar.html" },
-  { id: "se-1177-utveckling-2-3-ar", file: "1177_barnets-utveckling-2-3-ar.html" },
-  { id: "nji-peuter-driftbuien", file: "nji_peuter-driftbuien.html" },
-  { id: "nji-peuter-peuterpuberteit", file: "nji_peuter-peuterpuberteit.html" },
-  { id: "nji-peuter-regels-grenzen", file: "nji_peuter-regels-grenzen.html" },
-  { id: "nji-peuter-emotionele-ontwikkeling", file: "nji_peuter-emotionele-ontwikkeling.html" },
-  { id: "nji-dreumes-emotionele-ontwikkeling", file: "nji_dreumes-emotionele-ontwikkeling.html" },
-  { id: "nji-peuter-sociale-ontwikkeling", file: "nji_peuter-sociale-ontwikkeling.html" },
-  { id: "nji-peuter-zelfsturing", file: "nji_peuter-zelfsturing.html" },
-  { id: "aep-rabietas-nino-pequeno", file: "aep_rabietas-nino-pequeno.html" },
-  { id: "aep-rabietas-comprender", file: "aep_rabietas-comprender-acompanar.html" },
-  { id: "aep-comportamiento", file: "aep_comportamiento-ninos-padres.html" },
-  { id: "nzfh-autonomiephase", file: "nzfh_autonomiephase-wutausbrueche.html" },
-  { id: "spf-poser-des-limites", file: "spf_poser-des-limites.html" },
-  { id: "unicef-discipline", file: "unicef_how-discipline-your-child.html" },
-  { id: "hpb-coping-2-year-old", file: "hpb_coping-with-2-year-old.html" },
-  { id: "hpb-toddler-19-24m", file: "hpb_toddler-19-24-months.html" },
+
 ];

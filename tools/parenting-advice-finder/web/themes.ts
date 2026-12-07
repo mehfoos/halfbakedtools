@@ -4,15 +4,18 @@
 // see DECISIONS.md (5 Dec 2026) for why there is no database.
 
 export type ThemeId =
-  | "normal" | "feeding" | "calming" | "daynight" | "safesleep" | "bonding" | "talking" | "play" | "moving" | "screens"
-  | "safety" | "yourself" | "help";
+  | "normal" | "behaviour" | "feeding" | "calming" | "daynight" | "safesleep" | "toilet" | "bonding" | "talking" | "play"
+  | "moving" | "screens" | "safety" | "yourself" | "help";
 
 export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
   { id: "normal", title: "What's normal", blurb: "What to expect at this age" },
+  // Added with the 1–3 years page (7 Dec 2026); no earlier page has points in them.
+  { id: "behaviour", title: "Behaviour and limits", blurb: "Tantrums, biting and hitting, limits, and helping with big feelings" },
   { id: "feeding", title: "Feeding", blurb: "Hunger signs, how often, bottle feeds, closeness and wind" },
   { id: "calming", title: "Calming and settling", blurb: "Ways to soothe and settle your baby" },
   { id: "daynight", title: "Day and night", blurb: "Light, noise and learning night from day" },
   { id: "safesleep", title: "Safe sleep", blurb: "How and where your baby sleeps safely" },
+  { id: "toilet", title: "Toilet training", blurb: "When to start, getting ready, day to day, nights and setbacks" },
   { id: "bonding", title: "Closeness and bonding", blurb: "Cuddles, responding to your baby, and building a bond" },
   { id: "talking", title: "Talking, singing and reading", blurb: "Your voice, faces, songs and books" },
   { id: "play", title: "Play and toys", blurb: "Simple play, safe toys and getting outdoors" },

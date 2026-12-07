@@ -121,10 +121,7 @@ export const POINTS: Point[] = [
   {"id": "H4", "section": "help", "text": "Talk to a doctor if your child has redness or a rash around the vagina, cloudy or foul-smelling wee, or suddenly needs to wee more often or more urgently.", "says": {"CPS": ["cps-toilet-learning"]}, "safety": true},
 ];
 
-// "toilet" is a proposed new theme ("Toilet training"): it isn't in themes.ts yet, which the 6–12 months
-// work owns until its band is merged. Until then the sections are typed loosely here and cast in TOPIC.
-export const PROPOSED_THEME = { id: "toilet", title: "Toilet training", blurb: "When to start, getting ready, day to day, nights and setbacks" };
-export const SECTIONS: { id: Section; theme: ThemeId | "toilet"; title: string; intro?: string }[] = [
+export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
   { id: "when", theme: "toilet", title: "When to start", intro: "Most bodies' toilet training advice is for children from about 18 months. Of the bodies read, only Sweden's 1177 also covers younger children, and its advice to start early, even before a child walks, is meant for them." },
   { id: "prepare", theme: "toilet", title: "Getting ready" },
   { id: "doing", theme: "toilet", title: "Day to day" },
@@ -231,18 +228,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 6 Dec 2026; ledger: project file parenting/1-3y/owner-copies-1-3y.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "nhs-potty-training", file: "nhs_potty-training-your-child.html" },
-  { id: "hse-toilet-training-when", file: "hse_when-to-start-toilet-training.html" },
-  { id: "hse-toilet-training-how", file: "hse_how-to-toilet-train.html" },
-  { id: "hse-toilet-training-night", file: "hse_night-time-toilet-training.html" },
-  { id: "aap-toilet-right-age", file: "aap_right-age-to-toilet-train.html" },
-  { id: "aap-toilet-positive", file: "aap_toilet-praise-and-reward.html" },
-  { id: "aap-toilet-plan", file: "aap_creating-a-toilet-training-plan.html" },
-  { id: "aap-toilet-regression", file: "aap_toilet-regression.html" },
-  { id: "aap-toilet-stages", file: "aap_stages-of-toilet-training.html" },
-  { id: "aap-toilet-emotional", file: "aap_toilet-emotional-growth.html" },
-  { id: "cps-toilet-learning", file: "cps_toilet-learning.html" },
-  { id: "rcn-toilet-training", file: "rcn_toilet-training-guide.html" },
-  { id: "se-1177-pottan", file: "1177_att-borja-ga-pa-pottan.html" },
-  { id: "nji-peuter-zindelijk-worden", file: "nji_peuter-zindelijk-worden.html" },
+
 ];

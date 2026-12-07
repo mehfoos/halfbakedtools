@@ -186,24 +186,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 6 Dec 2026; ledger: project file parenting/1-3y/owner-copies-batch2.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "nhs-fussy-eaters", file: "nhs_fussy-eaters.html" },
-  { id: "hse-fussy-eating", file: "hse_fussy-eating-children.html" },
-  { id: "hse-mealtime-tips-1-4", file: "hse_mealtime-tips-1-to-4.html" },
-  { id: "aap-picky-eaters", file: "aap_picky-eaters.html" },
-  { id: "aap-toddler-food", file: "aap_toddler-food-and-feeding.html" },
-  { id: "aap-food-hassles", file: "aap_preventing-food-hassles.html" },
-  { id: "aap-fussy-eaters", file: "aap_please-fussy-eaters.html" },
-  { id: "cps-picky-eater", file: "cps_picky-eater.html" },
-  { id: "rcn-fussy-eating", file: "rcn_fussy-eating.html" },
-  { id: "rcn-toddler-not-eating", file: "rcn_toddler-not-eating.html" },
-  { id: "rcn-messy-eating", file: "rcn_messy-eating.html" },
-  { id: "rcn-meals-with-toddlers", file: "rcn_meals-with-toddlers.html" },
-  { id: "rcn-healthy-eating-habits", file: "rcn_healthy-eating-habits.html" },
-  { id: "rcn-family-meals-tips", file: "rcn_family-meals-tips.html" },
-  { id: "se-1177-matlust", file: "1177_tips-for-att-oka-barnets-matlust.html" },
-  { id: "aep-mi-nino-no-come", file: "aep_mi-nino-no-come.html" },
-  { id: "aep-alimentacion-2-ano", file: "aep_alimentacion-en-segundo-ano-vida.html" },
-  { id: "aep-comer-en-familia", file: "aep_comer-en-familia-educa.html" },
-  { id: "spf-alimentation-1-2", file: "spf_alimentation-de-1-2-ans.html" },
-  { id: "unicef-picky-eater", file: "unicef_picky-eater.html" },
+
 ];

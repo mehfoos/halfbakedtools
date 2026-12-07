@@ -214,22 +214,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 6 Dec 2026; ledger: project file parenting/1-3y/owner-copies-batch2.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "nhs-sleep-young-children", file: "nhs_sleep-and-young-children.html" },
-  { id: "hse-sleep-2-5y", file: "hse_sleep-needs-2-5-years.html" },
-  { id: "hse-bedtime-routines-2-5y", file: "hse_bedtime-routines-2-5-years.html" },
-  { id: "aap-bedtime-trouble", file: "aap_bedtime-trouble.html" },
-  { id: "aap-brush-book-bed", file: "aap_brush-book-bed.html" },
-  { id: "aap-nightmares-night-terrors", file: "aap_nightmares-night-terrors.html" },
-  { id: "rcn-toddler-sleep", file: "rcn_toddler-sleep.html" },
-  { id: "rcn-calling-out", file: "rcn_calling-out-getting-out-of-bed.html" },
-  { id: "rcn-cot-to-bed", file: "rcn_cot-to-bed.html" },
-  { id: "rcn-camping-out", file: "rcn_camping-out.html" },
-  { id: "se-1177-somnbesvar", file: "1177_somnbesvar-hos-barn.html" },
-  { id: "aep-sueno-2-5", file: "aep_sueno-entre-2-5-anos.html" },
-  { id: "aep-siestas", file: "aep_siestas.html" },
-  { id: "aep-habitos-sueno", file: "aep_habitos-saludables-de-sueno.html" },
-  { id: "aep-consejos-sueno", file: "aep_consejos-para-un-buen-sueno.html" },
-  { id: "aep-pesadillas", file: "aep_pesadillas-terrores-nocturnos.html" },
-  { id: "nzfh-schlaf-schwierig", file: "nzfh_schlaf-was-tun-wenn-es-schwierig-ist.html" },
-  { id: "hpb-toddler-19-24m", file: "hpb_toddler-19-24-months.html" },
+
 ];
