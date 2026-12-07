@@ -5167,6 +5167,28 @@
       ]
     },
     {
+      "id": "nzfh-essalltag",
+      "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
+      "title": "Essalltag mit kleinen Kindern gestalten",
+      "style": "quoted",
+      "post": "elternsein.info (Germany). No date shown. In German.",
+      "url": "https://www.elternsein.info/alltag-mit-kind/familie/essalltag-mit-kleinen-kindern-gestalten/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 1-3 years (added 7 Dec 2026)",
+      "accessed": "2026-12-07",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nzfh_essalltag-mit-kleinen-kindern.html",
+          "sha256": "9ce6fe286caadd3cbf3542a8c835c0b95b9899e704175c1d6e43c469ec98f933"
+        }
+      ]
+    },
+    {
       "id": "se-1177-matlust",
       "pre": "1177 (Inera, for Sweden's regions),",
       "title": "Tips för att öka barnets matlust",
@@ -5343,6 +5365,28 @@
       ]
     },
     {
+      "id": "aep-sueno-normal",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Sueño normal",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/sueno-normal",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 1-3 years (added 7 Dec 2026)",
+      "accessed": "2026-12-07",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_sueno-normal.html",
+          "sha256": "b75788777557ff236554e59e4193ffcb34581209cec049d6a4e42857f2a9b1b1"
+        }
+      ]
+    },
+    {
       "id": "nzfh-schlaf-schwierig",
       "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
       "title": "Schlaf: Was tun, wenn es schwierig ist?",
@@ -5427,6 +5471,28 @@
         {
           "file": "aep_siestas.html",
           "sha256": "3bf903726541a5f1ae4c7cde9925187c6b9f76b9e111888397a444a1f21c0f56"
+        }
+      ]
+    },
+    {
+      "id": "aep-sueno-desde-ano",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Sueño en los niños a partir del año",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/sueno-en-ninos-partir-ano",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 1-3 years (added 7 Dec 2026)",
+      "accessed": "2026-12-07",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_sueno-en-ninos-partir-ano.html",
+          "sha256": "db8dc90712d7fb088316d758c3d872471a1571c9e35ffaa9c9af33cdf53fe382"
         }
       ]
     },
@@ -5911,6 +5977,28 @@
         {
           "file": "aap_bedtime-trouble.html",
           "sha256": "a6b2ef81ce5ab4bf8a032811395b44fb46ce959d661490fce265f9ae6164b2fa"
+        }
+      ]
+    },
+    {
+      "id": "aep-melatonina",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Melatonina y sueño en los niños",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/melatonina-sueno-en-ninos",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 1-3 years (added 7 Dec 2026)",
+      "accessed": "2026-12-07",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_melatonina-sueno-en-ninos.html",
+          "sha256": "71ab85f0cd84d15bcc8a8bd2ac4fb338d16c1e8ae093a7cd8460735a2893e9d5"
         }
       ]
     },
