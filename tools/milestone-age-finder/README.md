@@ -29,7 +29,7 @@ averaged or merged, and the tool asks nothing about a child.
   second reading on 7 Dec 2026 of all 216 live rows, as they stand on `main`, against the 35 owner's copies (every
   SHA-256 matched on download): every age, description, kind and seek-advice line matched its copy. One label fixed
   (HSE pretend play: "By 3, 4 and 5 years"). Details: `VERIFICATION.md`.
-- **Phone age scale (7 Dec 2026, PR open, waits for the owner's preview approval and merge):** on narrow screens
+- **Phone age scale live since PR 29 merged on 7 Dec 2026** (owner's merge): on narrow screens
   each row's scale now has its own month labels (every 6 months on birth to 2, every 12 on 2 to 5), because the
   shared axis above the rows is hidden there. The labelled grid lines are drawn darker than the in-between ones on
   every width, so they match the axis labels on desktop too. Owner reported the phone scale was hard to read.
