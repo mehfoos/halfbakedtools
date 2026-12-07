@@ -27,7 +27,7 @@ First topic: crying, 0 to 3 months.
   talking and screens (`web/play-1-3y.ts`, 30). Two new themes (Behaviour and limits; Toilet training); 126 new
   references; the safeguard for wide bands is tested on every point. The modules are generated: change the scripts in
   the project files (`parenting/1-3y/scripts/`), not the `.ts` files. `.FILED` markers made for the copies.
-  **Additions (branch `parenting-1-3y-saved-pages`, 7 Dec 2026, awaiting an independent check and the owner's
+  **Additions (branch `parenting-1-3y-saved-pages`, 7 Dec 2026, independent check applied, awaiting the owner's
   approval):** three Spanish Paediatric Association sleep pages (from 1 year, normal sleep, melatonin) and Germany's
   NZFH mealtimes page, saved through the owner's Chrome on 7 Dec, are read and counted. Effects: H3 (melatonin only
   on a doctor's advice) and M10b (expect mess) now hold for the whole band, so their age tags go; AEP's two room
