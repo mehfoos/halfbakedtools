@@ -6,6 +6,7 @@ import references from "../references.json";
 import { bandById, type Band } from "../web/bands.ts";
 import type { Group } from "../web/themes.ts";
 import Worried from "./Worried.astro";
+import Signpost from "./Signpost.astro";
 import type { TopicModule, Point } from "../web/points.ts";
 import { THEMES } from "../web/themes.ts";
 
@@ -26,7 +27,6 @@ interface Props {
 const { band, topics: TOPICS, page, flags: FLAGS, lastChecked: LAST_CHECKED, helpException = "the point on a very sleepy newborn in this theme", worriedWho = "#crying-P2", worriedChild = false } = Astro.props;
 const topicOf = (title: string) => TOPICS.find((t) => t.title === title)!;
 const { cite } = referencesFor(references);
-const urlOf = Object.fromEntries(references.sources.map((s) => [s.id, s.url]));
 const multiTopic = TOPICS.length > 1;
 const themeTitle = Object.fromEntries(THEMES.map((t) => [t.id, t.title]));
 type Says = Point["says"];
@@ -37,14 +37,6 @@ const place = (t: TopicModule, c: string) => t.BODY[c].country === "Internationa
 const rangeText = (r?: string) => (!r ? "" : /^(no age given|colic page|from |before |while |as |until |after |by |around )/.test(r) ? `, ${r}` : `, for ${r}`);
 const listBodies = (t: TopicModule, p: Point, codes: string[]) =>
   codes.map((c) => `${place(t, c)}${rangeText(p.range?.[c])} ${cite(...t.refsOf(p.says, c))}`).join(", ");
-// Link text for a signposted page: the body, or the publication where a body has two (the Netherlands).
-const REF_NAME: Record<string, string> = { "thuisarts-baby-huilt": "Thuisarts", "jgz-excessief-huilen-2025": "Dutch youth health care guideline" };
-const linkName = (t: TopicModule, says: Says, c: string) => {
-  const r = t.refsOf(says, c);
-  return `${r.length === 1 && REF_NAME[r[0]] ? REF_NAME[r[0]] : t.BODY[c].name} (${t.BODY[c].country})`;
-};
-const signpostLinks = (t: TopicModule, says: Says) => t.bodiesOf(says)
-  .map((c) => `<a href="${urlOf[t.refsOf(says, c)[0]]}">${linkName(t, says, c)}</a> ${cite(...t.refsOf(says, c))}`).join(", ");
 const translated = (t: TopicModule, says: Says) => t.bodiesOf(says).some((c) => t.translated.includes(c));
 const chipKind = (t: TopicModule, p: Point) => (p.differ ? "differ" : t.bodiesOf(p.says).length >= 2 ? "agree" : "one");
 // Every theme a point is shown in, other than the one being read.
@@ -81,12 +73,23 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
   {page.map(({ theme, groups }) => (
     <section class="theme" id={theme.id}>
       <h2>{theme.title}</h2>
+      <button type="button" class="allbtn sans" hidden>Open all</button>
+      {theme.id === "help" && groups.map((g) => {
+        // In "When to get help" the get-help notes sit at the top of the theme, always visible.
+        const sp = g.items.some((i) => i.primary) ? signpostFor(g.topic, g.section) : undefined;
+        return sp && <Signpost tp={topicOf(g.topic)} sp={sp} helpException={helpException} />;
+      })}
       {groups.map((g) => {
         const tp = topicOf(g.topic);
         const sp = g.items.some((i) => i.primary) ? signpostFor(g.topic, g.section) : undefined;
         return (
         <div class="group">
-          <h3 class="sans">{g.title}{multiTopic && g.title !== g.topic && <span class="topic">{g.topic}</span>}</h3>
+          <details class="fold">
+          <summary>
+            <h3 class="sans">{g.title}{multiTopic && g.title !== g.topic && <span class="topic">{g.topic}</span>}</h3>
+            <span class="count">{g.items.length} {g.items.length === 1 ? "point" : "points"} · tap to open</span>
+          </summary>
+          <div class="fold-body">
           {g.intro && g.items.some((i) => i.primary) && <p class="intro sans">{g.intro}</p>}
           {g.items.map(({ point: p, anchor }) => (
             <details class="point" id={anchor}>
@@ -121,39 +124,9 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
               </div>
             </details>
           ))}
-          {sp?.kind === "remedies" && (
-            <p class="signpost sans">Medicines, remedies and colic products are for a doctor, nurse or pharmacist to advise on. These bodies' own pages cover them: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
-          )}
-          {sp?.kind === "help" && (
-            <div class="signpost sans">
-              <p><strong>If you're worried about your baby's health, see your doctor or your local health service.</strong></p>
-              <p>The signs that need medical advice, and how urgently, differ between bodies, so this site doesn't list them, apart from {helpException}. These bodies' own pages do: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
-            </div>
-          )}
-          {sp?.kind === "feeding" && (
-            <div class="signpost sans">
-              <p><strong>For latch, milk supply, how to tell if your baby is getting enough milk, how much milk, making up formula, bottles and dummies while breastfeeding is getting started, weight, spitting up and reflux, tongue-tie or vitamins, talk to your midwife, health visitor, nurse or doctor.</strong></p>
-              <p>These are outside this page's scope, so this site doesn't restate them. These bodies' own feeding pages go into more detail: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
-            </div>
-          )}
-          {sp?.kind === "solids" && (
-            <div class="signpost sans">
-              <p><strong>When to start solid foods, the signs that a baby is ready and what to offer are for your health visitor, nurse or doctor.</strong></p>
-              <p>These are outside this page's scope, so this site doesn't restate them. These bodies' own pages cover them: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
-            </div>
-          )}
-          {sp?.kind === "weaning" && (
-            <div class="signpost sans">
-              <p><strong>For full, sore or lumpy breasts, mastitis, medicines to stop your milk, whether a medicine you need means stopping, or how much milk and which kind to give, talk to your midwife, health visitor, nurse or doctor.</strong></p>
-              <p>These are outside this page's scope, so this site doesn't restate them. These bodies' own pages on stopping breastfeeding cover some or all of these: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
-            </div>
-          )}
-          {sp?.kind === "development" && (
-            <div class="signpost sans">
-              <p><strong>If you're worried about how your baby is developing, moving or hearing, talk to your doctor or child health nurse.</strong></p>
-              <p>Milestones and the signs to get checked differ between bodies, so this site doesn't list them. These bodies' own pages do: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
-            </div>
-          )}
+          {sp && theme.id !== "help" && <Signpost tp={tp} sp={sp} helpException={helpException} />}
+          </div>
+          </details>
         </div>
         );
       })}
@@ -183,11 +156,21 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
   <a class="to-contents sans" href="#contents">Contents</a>
 
   <script>
-    // A link to a point (for example "Who says this") opens it.
+    // A link to a point (for example "Who says this") opens it, and the fold it is in.
     const openTarget = () => {
       const el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (el instanceof HTMLDetailsElement) el.open = true;
+      for (let p = el || null; p; p = p.parentElement) if (p instanceof HTMLDetailsElement) p.open = true;
     };
+    // One "Open all" button under each theme's heading.
+    for (const b of document.querySelectorAll<HTMLButtonElement>(".theme .allbtn")) {
+      const folds = [...b.parentElement!.querySelectorAll<HTMLDetailsElement>("details.fold")];
+      b.hidden = folds.length === 0;
+      b.addEventListener("click", () => {
+        const open = b.textContent === "Open all";
+        folds.forEach((f) => (f.open = open));
+        b.textContent = open ? "Close all" : "Open all";
+      });
+    }
     openTarget();
     addEventListener("hashchange", openTarget);
   </script>
@@ -202,11 +185,23 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
   .toc-blurb { display: block; font-size: 0.9rem; color: var(--muted); margin-top: 2px; }
   .toc-count { display: block; font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
   .theme { margin-top: 34px; scroll-margin-top: 12px; }
-  .theme > h2 { border-bottom: 2px solid var(--line); padding-bottom: 4px; margin-bottom: 4px; }
-  .group { margin-top: 16px; }
-  .group h3 { font-size: 0.92rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 4px; }
-  .topic { margin-left: 8px; font-size: 0.75rem; letter-spacing: 0; text-transform: none; border-radius: 99px; padding: 1px 8px; background: var(--beige-deep); color: var(--navy-deep); }
-  .intro { font-size: 0.92rem; color: var(--muted); margin: 0 0 4px; }
+  .theme > h2 { background: var(--navy-deep); color: #fff; padding: 10px 14px; border-radius: 8px; margin-bottom: 4px; font-size: 1.45rem; }
+  .allbtn { display: inline-block; margin: 6px 0 2px; font-size: 0.9rem; font-weight: 700; color: var(--navy); background: none; border: 1px solid var(--navy); border-radius: 99px; padding: 6px 14px; min-height: 36px; cursor: pointer; }
+  .allbtn:hover, .allbtn:focus-visible { color: var(--link-hover); border-color: var(--link-hover); }
+  /* Each group is folded under its heading; the heading, its point count and an Open button show when folded. */
+  details.fold { background: none; margin: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+  details.fold > summary { display: block; background: none; color: var(--navy-deep); font-weight: 400; padding: 14px 64px 14px 0; border: 0; }
+  details.fold > summary::before { content: none; }
+  details.fold > summary::after { content: "Open"; position: absolute; right: 0; top: 50%; transform: translateY(-50%); font-family: var(--sans); font-size: 0.8rem; font-weight: 700; color: #fff; background: var(--navy); border: 1px solid var(--navy); border-radius: 99px; padding: 3px 10px; }
+  details.fold[open] > summary { background: none; color: var(--navy-deep); }
+  details.fold[open] > summary::after { content: "Close"; background: #fff; color: var(--navy); }
+  details.fold > summary:hover { border: 0; }
+  details.fold > summary:hover h3 { color: var(--link-hover); }
+  .group h3 { font-size: 1.18rem; line-height: 1.3; color: var(--navy-deep); font-weight: 700; margin: 0; border-left: 5px solid var(--accent); padding: 2px 0 2px 10px; }
+  .count { display: block; font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 3px 0 0 15px; }
+  .fold-body { padding: 0 0 12px 15px; }
+  .topic { margin-left: 8px; font-size: 0.75rem; font-weight: 400; white-space: nowrap; vertical-align: middle; border-radius: 99px; padding: 1px 8px; background: var(--beige-deep); color: var(--navy-deep); }
+  .intro { font-size: 0.92rem; color: var(--muted); font-style: italic; margin: 0 0 4px; }
   details.point { background: none; margin: 0; border-radius: 0; border-bottom: 1px solid var(--line-soft); scroll-margin-top: 12px; }
   details.point > summary { display: block; background: none; color: var(--text); font-weight: 400; padding: 10px 28px 10px 0; border: 0; }
   details.point > summary::before { content: none; }
@@ -216,7 +211,7 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
   details.point > summary:hover { color: var(--text); border: 0; }
   details.point > summary:hover::after { color: var(--link-hover); }
   .point-text { display: block; }
-  .chip { display: inline-block; font-family: var(--sans); font-size: 0.8rem; margin-top: 3px; padding: 0 8px; border-radius: 99px; border: 1px solid; }
+  .chip { display: inline-block; font-family: var(--sans); font-size: 0.75rem; margin-top: 3px; padding: 0 8px; border-radius: 99px; border: 1px solid; }
   .chip.agree { color: var(--good); background: var(--good-soft); border-color: #b9d9b0; }
   .chip.differ { color: var(--warn); background: var(--warn-soft); border-color: #e6cf95; }
   .chip.one { color: var(--muted); background: #f1f1f1; border-color: #ddd; }

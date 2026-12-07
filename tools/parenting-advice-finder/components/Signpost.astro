@@ -1,0 +1,63 @@
+---
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import type { TopicModule, Point } from "../web/points.ts";
+
+// The note that sends parents to the bodies' own pages for what this site doesn't restate (medicines, signs that need
+// medical advice, feeding problems, solids, stopping breastfeeding, development). One per group that has one.
+interface Props {
+  tp: TopicModule;
+  sp: TopicModule["signposts"][number];
+  helpException: string;
+}
+const { tp, sp, helpException } = Astro.props;
+const { cite } = referencesFor(references);
+const urlOf = Object.fromEntries(references.sources.map((s) => [s.id, s.url]));
+type Says = Point["says"];
+// Link text for a signposted page: the body, or the publication where a body has two (the Netherlands).
+const REF_NAME: Record<string, string> = { "thuisarts-baby-huilt": "Thuisarts", "jgz-excessief-huilen-2025": "Dutch youth health care guideline" };
+const linkName = (t: TopicModule, says: Says, c: string) => {
+  const r = t.refsOf(says, c);
+  return `${r.length === 1 && REF_NAME[r[0]] ? REF_NAME[r[0]] : t.BODY[c].name} (${t.BODY[c].country})`;
+};
+const signpostLinks = (t: TopicModule, says: Says) => t.bodiesOf(says)
+  .map((c) => `<a href="${urlOf[t.refsOf(says, c)[0]]}">${linkName(t, says, c)}</a> ${cite(...t.refsOf(says, c))}`).join(", ");
+---
+{sp.kind === "remedies" && (
+  <p class="signpost sans">Medicines, remedies and colic products are for a doctor, nurse or pharmacist to advise on. These bodies' own pages cover them: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+)}
+{sp.kind === "help" && (
+  <div class="signpost sans">
+    <p><strong>If you're worried about your baby's health, see your doctor or your local health service.</strong></p>
+    <p>The signs that need medical advice, and how urgently, differ between bodies, so this site doesn't list them, apart from {helpException}. These bodies' own pages do: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+  </div>
+)}
+{sp.kind === "feeding" && (
+  <div class="signpost sans">
+    <p><strong>For latch, milk supply, how to tell if your baby is getting enough milk, how much milk, making up formula, bottles and dummies while breastfeeding is getting started, weight, spitting up and reflux, tongue-tie or vitamins, talk to your midwife, health visitor, nurse or doctor.</strong></p>
+    <p>These are outside this page's scope, so this site doesn't restate them. These bodies' own feeding pages go into more detail: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+  </div>
+)}
+{sp.kind === "solids" && (
+  <div class="signpost sans">
+    <p><strong>When to start solid foods, the signs that a baby is ready and what to offer are for your health visitor, nurse or doctor.</strong></p>
+    <p>These are outside this page's scope, so this site doesn't restate them. These bodies' own pages cover them: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+  </div>
+)}
+{sp.kind === "weaning" && (
+  <div class="signpost sans">
+    <p><strong>For full, sore or lumpy breasts, mastitis, medicines to stop your milk, whether a medicine you need means stopping, or how much milk and which kind to give, talk to your midwife, health visitor, nurse or doctor.</strong></p>
+    <p>These are outside this page's scope, so this site doesn't restate them. These bodies' own pages on stopping breastfeeding cover some or all of these: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+  </div>
+)}
+{sp.kind === "development" && (
+  <div class="signpost sans">
+    <p><strong>If you're worried about how your baby is developing, moving or hearing, talk to your doctor or child health nurse.</strong></p>
+    <p>Milestones and the signs to get checked differ between bodies, so this site doesn't list them. These bodies' own pages do: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+  </div>
+)}
+
+<style>
+  .signpost { border-left: 4px solid var(--navy); padding: 4px 0 4px 12px; margin: 12px 0; font-size: 0.95rem; }
+  .signpost p { margin: 4px 0; }
+</style>
