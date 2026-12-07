@@ -45,6 +45,8 @@ const HPB_12 = `${GEN_HPB} Also: tell the doctor if the child does not babble, p
 const HPB_12_18 = `${GEN_HPB} Also: tell the doctor if the child does not babble, point or use gestures by 12 months, or does not speak a single word by 18 months.`;
 const NZ_SEEK = "For each check: talk to the Well Child Tamariki Ora provider or doctor if you think the child is not seeing or hearing well.";
 
+const NZ_REVIEW = "For each skill in its speech and language table: ask the Well Child Tamariki Ora nurse or doctor for a review if the child has not achieved it by the age shown.";
+
 export const SECTIONS: Section[] = [
   {
     id: "sitting", area: "movement", short: "Sitting", title: "Sitting without support",
@@ -207,10 +209,11 @@ export const SECTIONS: Section[] = [
       { body: "CDC (USA)", age: "2 months", kind: "list", what: "Smiles when you talk to or smile at them. At 4 months: smiles on their own to get your attention.", refs: ["cdc-milestone-checklists"], points: [2], seek: GEN_CDC },
       { body: "HSE (Ireland)", age: "2 months", kind: "avg", what: "Will smile back at you when you smile at them.", refs: ["hse-milestones-0-6m"], points: [2], seek: "Contact the GP or public health nurse if the baby does not smile in response to others at 3 months.", seekAt: [3] },
       { body: "Canadian Paediatric Society", age: "End of 3 months", kind: "most", what: "Smile when you smile and on their own.", refs: ["cps-childs-development"], points: [3], seek: GEN_CPS },
-      { body: "Santé publique France", age: "1 month", kind: "avg", what: "Smiles well. An example it quotes from the French child health record.", refs: ["spf-etapes"], points: [1] },
-      { body: "Uruguay (¡Hola, bebé!)", age: "3 months", kind: "typ", what: "By 3 months the baby smiles and enjoys being with people.", refs: ["ucc-hola-bebe"], points: [3] },
+      { body: "Santé publique France", age: "1 month", kind: "avg", what: "Smiles well (it does not say whether in response to a person). An example it quotes from the French child health record of what babies on average can begin to do.", refs: ["spf-etapes"], points: [1] },
+      { body: "Uruguay (¡Hola, bebé!)", age: "3 months", kind: "typ", what: "By 3 months the baby smiles and enjoys being with people. It does not say whether in response to a person.", refs: ["ucc-hola-bebe"], points: [3] },
       { body: "1177 (Sweden)", age: "About 5 to 6 weeks", kind: "typ", what: "At about 5 to 6 weeks the baby can sometimes give you an answering smile when you smile at them.", refs: ["se-1177-utveckling-0-6m"], undrawn: "given in weeks, not drawn" },
       { body: "Danish Health Authority", age: "Around 5 to 6 weeks", kind: "typ", what: "Most babies smile deliberately at around 5 to 6 weeks, some earlier, others later.", refs: ["sst-sunde-boern-2019"], undrawn: "given in weeks, not drawn" },
+      { body: "Health New Zealand", age: "6 weeks", kind: "most", what: "Its speech and language table marks \"makes eye contact and smiles in response to others\" at 6 weeks as a skill most children achieve by that age. Its 3 to 4 months check also asks whether the baby coos or smiles when you talk (under hearing).", refs: ["healthnz-he7012"], seek: NZ_REVIEW, undrawn: "given in weeks, not drawn" },
     ],
     none: "Not saved: UNICEF's 2 month page.",
   },
@@ -224,9 +227,10 @@ export const SECTIONS: Section[] = [
       { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Be shy or anxious with strangers.", refs: ["cps-childs-development"], range: [12, 14], seek: GEN_CPS },
       { body: "1177 (Sweden)", age: "8 to 10 months", kind: "typ", what: "Commonly a little shy or anxious near strangers. It says shyness and fear of the unfamiliar are common at some point in the second half of the first year, and usually pass.", refs: ["se-1177-utveckling-6-12m"], range: [8, 10] },
       { body: "Uruguay (¡Hola, bebé!)", age: "8 months", kind: "typ", what: "Separation anxiety appears at 8 months; it is when the baby begins to react to strangers.", refs: ["ucc-hola-bebe"], points: [8] },
-      { body: "UNICEF", age: "9 months; 1 year", kind: "undef", what: "9 months: might be afraid of strangers. 1 year: is shy around strangers.", refs: ["unicef-milestones-9m", "unicef-milestones-1y"], points: [9, 12] },
+      { body: "Danish Health Authority", age: "9 to 12 months", kind: "typ", what: "The child may suddenly become afraid of people it does not see every day. It calls this a natural part of development that passes again before long, and mentions fear of strangers again for 1 to 2 years.", refs: ["sst-sunde-boern-2019"], range: [9, 12] },
+      { body: "UNICEF", age: "9 months; 1 year; 18 months", kind: "undef", what: "9 months: might be afraid of strangers. 1 year: is shy around strangers. 18 months: may be afraid of strangers but shows affection to familiar people.", refs: ["unicef-milestones-9m", "unicef-milestones-1y", "unicef-milestones-18m"], points: [9, 12, 18] },
     ],
-    none: "Not comparable: Santé publique France says that at 5 months the baby notices people it does not know. No single age: the Danish Health Authority mentions fear of strangers in its section on 1 to 2 years.",
+    none: "Not comparable: Santé publique France says that at 5 months the baby notices people it does not know.",
   },
   {
     id: "hand-to-hand", area: "hands", short: "Hand to hand", title: "Passing things from hand to hand",
@@ -237,9 +241,11 @@ export const SECTIONS: Section[] = [
       { body: "HSE (Ireland)", age: "6 months", kind: "avg", what: "Will be able to move things from 1 hand to the other.", refs: ["hse-milestones-0-6m"], points: [6], seek: "Contact the GP or public health nurse if the baby cannot move a toy from one hand to another at 9 months.", seekAt: [9] },
       { body: "Canadian Paediatric Society", age: "End of 8 months", kind: "most", what: "Move an object from hand to hand.", refs: ["cps-childs-development"], points: [8], seek: GEN_CPS },
       { body: "1177 (Sweden)", age: "6 to 8 months", kind: "typ", what: "Many begin to hold things in both hands at once and move things between their hands.", refs: ["se-1177-utveckling-6-12m"], range: [6, 8] },
+      { body: "Danish Health Authority", age: "6 to 8 months", kind: "typ", what: "The child moves things from one hand to the other, and puts things in its mouth.", refs: ["sst-sunde-boern-2019"], range: [6, 8] },
+      { body: "Uruguay (¡Hola, bebé!)", age: "4 to 7 months", kind: "typ", what: "Enjoys soft objects: tries to reach them, passes them from hand to hand or bangs them.", refs: ["ucc-hola-bebe"], range: [4, 7] },
       { body: "UNICEF", age: "6 months; 9 months", kind: "undef", what: "6 months: passes things from one hand to the other. 9 months: moves things from one hand to the other.", refs: ["unicef-milestones-6m", "unicef-milestones-9m"], points: [6, 9] },
     ],
-    none: "No age found: Santé publique France, the Danish Health Authority, Uruguay.",
+    none: "No age found: Santé publique France.",
   },
   {
     id: "pincer", area: "hands", short: "Pincer grasp", title: "Picking up small things with thumb and finger",
@@ -247,11 +253,12 @@ export const SECTIONS: Section[] = [
     rows: [
       { body: "Health Promotion Board (Singapore)", age: "10 months; 13.5 months", kind: "p90", what: "10 months: picks up a raisin with any part of the thumb and any one finger (\"Finger-thumb grasp\"). 13.5 months: picks up a small object using only the ends of the thumb and index finger (\"Pincer grasp\").", refs: ["hpb-health-booklet"], points: [10, 13.5], seek: GEN_HPB },
       { body: "CDC (USA)", age: "12 months", kind: "list", what: "Picks things up between thumb and pointer finger, like small bits of food. At 9 months it lists raking food towards themselves with the fingers.", refs: ["cdc-milestone-checklists"], points: [12], seek: GEN_CDC },
-      { body: "HSE (Ireland)", age: "8 to 12 months", kind: "avg", what: "8 months: grasps a small object between the thumb and the side of the index finger. 9 months: uses the thumb and second finger. 11 months: may use index finger and thumb to pick up objects. 12 months: may do so with small objects.", refs: ["hse-milestones-7-12m"], points: [8, 9, 11, 12] },
+      { body: "HSE (Ireland)", age: "8, 9, 11 and 12 months", kind: "avg", what: "8 months: grasps a small object between the thumb and the side of the index finger. 9 months: uses the thumb and second finger. 11 months: may use index finger and thumb to pick up objects. 12 months: may do so with small objects.", refs: ["hse-milestones-7-12m"], points: [8, 9, 11, 12] },
       { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Finger-feed using thumb and forefinger (pincer grasp).", refs: ["cps-childs-development"], range: [12, 14], seek: GEN_CPS },
-      { body: "1177 (Sweden)", age: "8 to 10 months", kind: "typ", what: "The child can begin to use the thumb and index finger (the pincer grasp) and to pick up small things with the fingers.", refs: ["se-1177-utveckling-6-12m"], range: [8, 10] },
+      { body: "1177 (Sweden)", age: "8 to 10 months; 1 year", kind: "typ", what: "8 to 10 months: the child can begin to use the thumb and index finger (the pincer grasp) and to pick up small things with the fingers. At 1 year the pincer grasp is fully developed.", refs: ["se-1177-utveckling-6-12m", "se-1177-utveckling-1-2y"], range: [8, 10], points: [12] },
       { body: "Danish Health Authority", age: "9 to 12 months", kind: "typ", what: "Practises the pincer grasp, taking hold of small things with thumb and index finger.", refs: ["sst-sunde-boern-2019"], range: [9, 12] },
       { body: "UNICEF", age: "9 months", kind: "undef", what: "Picks up small objects with their thumb and index finger.", refs: ["unicef-milestones-9m"], points: [9] },
+      { body: "Health New Zealand", age: "15 to 18 months", kind: "check", what: "Its 15 to 18 months check asks whether the child picks up small objects with their finger and thumb (under vision).", refs: ["healthnz-he7012"], range: [15, 18], seek: NZ_SEEK },
     ],
     none: "No age found: Santé publique France, Uruguay.",
   },
@@ -264,18 +271,19 @@ export const SECTIONS: Section[] = [
       { body: "HSE (Ireland)", age: "20 months", kind: "avg", what: "Will scribble back and forth using a crayon.", refs: ["hse-milestones-1-2y"], points: [20] },
       { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Scribble with a crayon.", refs: ["cps-childs-development"], range: [12, 14], seek: GEN_CPS },
     ],
-    none: "Not comparable: 1177 says that at 8 to 10 months many children smear paint on paper. No single age: the Danish Health Authority mentions small scribbled drawings in its section on 1 to 2 years.",
+    none: "Not comparable: 1177 says that at 8 to 10 months many children smear paint on paper. No single age: the Danish Health Authority mentions small scribbled drawings in its section on 1 to 2 years, and 1177 says many children begin to draw lines in its section on 1 to 2 years.",
   },
   {
     id: "hidden", area: "thinking", short: "Hidden toy", title: "Looking for a hidden toy",
-    intro: "Searching for something the child has seen being hidden, a sign that they know things still exist when out of sight.",
+    intro: "Searching for something the child has seen being hidden, a sign that they know things still exist when out of sight. Finding a partly hidden object comes before finding one hidden from view; each row says which.",
     rows: [
       { body: "CDC (USA)", age: "12 months", kind: "list", what: "Looks for things they see you hide, like a toy under a blanket.", refs: ["cdc-milestone-checklists"], points: [12], seek: GEN_CDC },
-      { body: "HSE (Ireland)", age: "9, 11 and 16 months", kind: "avg", what: "9 months: when you hide a toy under a blanket, will lift the blanket to find it. 11 months: will uncover a toy hidden beneath a blanket or cup. 16 months: will look for a toy that is hidden.", refs: ["hse-milestones-7-12m", "hse-milestones-1-2y"], points: [9, 11, 16] },
+      { body: "HSE (Ireland)", age: "9, 11, 12 and 16 months", kind: "avg", what: "9 months: when you hide a toy under a blanket, will lift the blanket to find it. 11 months: will uncover a toy hidden beneath a blanket or cup. 12 months: will remove a lid to find toys. 16 months: will look for a toy that is hidden.", refs: ["hse-milestones-7-12m", "hse-milestones-1-2y"], points: [9, 11, 12, 16] },
       { body: "Canadian Paediatric Society", age: "End of 8 months", kind: "most", what: "Find an object that is partially hidden.", refs: ["cps-childs-development"], points: [8], seek: GEN_CPS },
+      { body: "1177 (Sweden)", age: "4 to 6 months; 8 to 10 months", kind: "typ", what: "4 to 6 months: commonly finds objects that are partly hidden. 8 to 10 months: many children understand that something exists when it cannot be seen; if you hide a toy under a blanket, the child can remember and show where it is, perhaps by lifting the blanket. The bar shows 8 to 10 months only; the earlier, partly hidden step is not drawn.", refs: ["se-1177-utveckling-0-6m", "se-1177-utveckling-6-12m"], range: [8, 10] },
       { body: "UNICEF", age: "9 months; 1 year", kind: "undef", what: "9 months: likes to look for things you hide. 1 year: finds things that are hidden.", refs: ["unicef-milestones-9m", "unicef-milestones-1y"], points: [9, 12] },
     ],
-    none: "Not comparable: Singapore's checklist has looking for a fallen object (7 months), not a hidden one. 1177 and Uruguay suggest hiding games without giving an age for the skill.",
+    none: "Not comparable: Singapore's checklist has looking for a fallen object (7 months), not a hidden one. Uruguay suggests hiding games without giving an age for the skill.",
   },
 ];
 
