@@ -8,7 +8,7 @@ import type { Group } from "../web/themes.ts";
 import Worried from "./Worried.astro";
 import Signpost from "./Signpost.astro";
 import type { TopicModule, Point } from "../web/points.ts";
-import { THEMES } from "../web/themes.ts";
+import { THEMES, START_HERE } from "../web/themes.ts";
 
 // One age band's page: its points grouped by theme. Each band's page file passes its own topics (web/age-<band>.ts).
 interface Props {
@@ -48,16 +48,17 @@ const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -
 const flagText = FLAGS.map((f) => `${f.topic.BODY[f.body].name}, ${f.topic.title.toLowerCase()} page (${f.flag})`).join("; ");
 const countries = new Set(TOPICS.flatMap((t) => t.bodies.map((b) => b.country)).filter((c) => c !== "International"));
 const translatedCountries = [...new Set(TOPICS.flatMap((t) => t.bodies.filter((b) => t.translated.includes(b.code)).map((b) => b.country)))];
+const startPage = page.filter(({ theme }) => START_HERE.includes(theme.id));
+const restPage = page.filter(({ theme }) => !START_HERE.includes(theme.id));
 const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.title}`);
 ---
   <h1>{band.title}</h1>
   <p class="lede">What public health and professional bodies tell parents, grouped by theme. Tap any point to see which bodies say it.</p>
 
-  <Worried who={worriedWho} child={worriedChild} />
-
   <h2 id="contents" class="contents-title">Contents</h2>
-  <nav class="toc sans" aria-labelledby="contents">
-    {page.map(({ theme, groups }) => {
+  <p class="toc-group sans">Start here</p>
+  <nav class="toc sans" aria-label="Start here">
+    {startPage.map(({ theme, groups }) => {
       const n = groups.reduce((a, g) => a + g.items.length, 0);
       const topics = andList([...new Set(groups.map((g) => g.topic))]);
       return (
@@ -70,7 +71,25 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
     })}
   </nav>
 
-  {page.map(({ theme, groups }) => (
+  <Worried who={worriedWho} child={worriedChild} />
+
+  <p class="toc-group sans">Everyday advice</p>
+  <nav class="toc sans" aria-label="Everyday advice">
+    {restPage.map(({ theme, groups }) => {
+      const n = groups.reduce((a, g) => a + g.items.length, 0);
+      const topics = andList([...new Set(groups.map((g) => g.topic))]);
+      return (
+        <a href={`#${theme.id}`}>
+          <span class="toc-title">{theme.title}</span>
+          <span class="toc-blurb">{theme.blurb}</span>
+          <span class="toc-count">{n} {n === 1 ? "point" : "points"} · {topics}</span>
+        </a>
+      );
+    })}
+  </nav>
+
+  {[...startPage, ...restPage].map(({ theme, groups }, i) => (<Fragment>
+    {i === startPage.length && <p class="divider sans" role="separator">Everyday advice</p>}
     <section class="theme" id={theme.id}>
       <h2>{theme.title}</h2>
       <button type="button" class="allbtn sans" hidden>Open all</button>
@@ -134,7 +153,7 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
         <p class="signpost sans">Helplines are national; <a href="https://findahelpline.com/">Find A Helpline</a> lists them by country.</p>
       )}
     </section>
-  ))}
+  </Fragment>))}
 
   <details class="about">
     <summary>About this page and its sources</summary>
@@ -178,6 +197,8 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
 <style>
   .lede { margin: 0 0 14px; }
   .contents-title { margin-top: 22px; }
+  .toc-group { font-weight: 700; margin: 14px 0 6px; color: var(--navy-deep); }
+  .divider { margin: 44px 0 0; padding-top: 10px; border-top: 3px double var(--line); font-weight: 700; font-size: 0.95rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
   .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 10px; }
   .toc a { display: block; background: var(--beige); border: 1px solid var(--line-soft); border-radius: 8px; padding: 10px 12px; text-decoration: none; color: var(--text); }
   .toc a:hover, .toc a:focus-visible { border-color: var(--navy); }

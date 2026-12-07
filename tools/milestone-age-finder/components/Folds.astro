@@ -14,7 +14,7 @@
     });
   }
   const openTarget = () => {
-    let el = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    let el: Element | null = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
     if (el?.matches("section.ms")) el = el.querySelector("details.fold");
     for (let p = el; p; p = p.parentElement) if (p instanceof HTMLDetailsElement) p.open = true;
   };

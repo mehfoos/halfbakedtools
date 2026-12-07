@@ -22,7 +22,7 @@ const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -
   <p class="lede">How the ages on the Milestones and By age pages were chosen, what each label means, what was checked and what was not.</p>
 
   <h2>Inputs and defaults</h2>
-  <p>There are none. The tool asks nothing about a child, keeps no ticks or scores and gives no verdict. The main page is arranged by milestone. The By age page shows the same rows arranged by age band; it was added at the owner's request, with a notice that it is not a checklist, because a list read by age can be taken as one. CDC says its own milestones are not developmental guidelines or standards and should not be used as screening or diagnostic tools <Fragment set:html={cite("cdc-checklists-key-points")} />.</p>
+  <p>There are none. The tool asks nothing about a child, keeps no ticks or scores and gives no verdict. The first page shows the rows arranged by age band; the page by milestone shows the same rows arranged by milestone. The view by age was added at the owner's request (6 Dec 2026), and made the first page on 7 Dec 2026, with a notice that it is not a checklist, because a list read by age can be taken as one. CDC says its own milestones are not developmental guidelines or standards and should not be used as screening or diagnostic tools <Fragment set:html={cite("cdc-checklists-key-points")} />.</p>
 
   <h2>Data</h2>
   <p>The page has {rows.length} rows from {bodies.length} bodies, for {SECTIONS.length} milestones: {andList(SECTIONS.map((s) => s.title.toLowerCase()))}. It covers birth to {MAX_MONTHS / 12} years.</p>
@@ -99,6 +99,7 @@ const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -
 
   <h2>Changes</h2>
   <ul class="prose small">
+    <li><strong>7 December 2026:</strong> layout: the page by age is now the first page (the old by-age address sends you on); milestones are folded under clearer headings on every page; each body's general seek-advice line is shown once per page; the early-version, not-a-checklist and translation notes are in one "Read first" section.</li>
     <li><strong>7 December 2026:</strong> new pages for 2 to 5 years: 18 milestones in five areas, with their own scale and By age page.</li>
     <li><strong>7 December 2026:</strong> Health New Zealand's speech and language table (printed pp. 209 and 210) added to first words, pointing and joining two words, at the owner's request after the social check found it.</li>
     <li><strong>7 December 2026:</strong> added six milestones for social development, hand skills and thinking: smiling back, wariness of strangers, passing things from hand to hand, the pincer grasp, scribbling and looking for a hidden toy.</li>

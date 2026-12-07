@@ -9,6 +9,8 @@ export type ThemeId =
 
 export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
   { id: "normal", title: "What's normal", blurb: "What to expect at this age" },
+  // Shown first with What's normal, as "Start here", apart from the everyday advice (owner, 7 Dec 2026).
+  { id: "help", title: "When to get help", blurb: "When to see a professional, with links to bodies' own pages" },
   // Added with the 1–3 years page (7 Dec 2026); no earlier page has points in them.
   { id: "behaviour", title: "Behaviour and limits", blurb: "Tantrums, biting and hitting, limits, and helping with big feelings" },
   { id: "feeding", title: "Feeding", blurb: "Hunger signs, how often, bottle feeds, closeness and wind" },
@@ -23,8 +25,9 @@ export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
   { id: "screens", title: "Screens", blurb: "Screens for babies, and your own phone" },
   { id: "safety", title: "Keeping your baby safe", blurb: "Never shaking, getting help if you might lose control, safe toys and handling" },
   { id: "yourself", title: "Looking after yourself", blurb: "Rest, help from others, and how you are feeling" },
-  { id: "help", title: "When to get help", blurb: "When to see a professional, with links to bodies' own pages" },
 ];
+/** The themes shown first on every age page, under "Start here"; the rest are under "Everyday advice". */
+export const START_HERE: ThemeId[] = ["normal", "help"];
 
 export interface TopicPoint { id: string; section: string; alsoIn?: ThemeId[] }
 export interface Topic<P extends TopicPoint = TopicPoint> {

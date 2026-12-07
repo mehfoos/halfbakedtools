@@ -9,9 +9,8 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (7 Dec 2026)
 
-- **Readability (option D), on branch `parenting-milestones-readability`, awaiting the owner's merge:** theme
-  banners, groups folded under clearer headings, get-help notes inside folds (at the top in "When to get help").
-  See DECISIONS, 7 Dec 2026.
+- **Readability round 2, live since 7 Dec 2026 (owner: "go ahead"):** "Start here"
+  themes first, page layout on Methods. Round 1 (option D) live since PR 31, 7 Dec 2026.
 - **Stopping breastfeeding, 6 to 12 months and 1 to 3 years: live since 7 Dec 2026 (PR 30, merged on the owner's card
   tap).** `web/weaning-6-12m.ts` (16 points) and `web/weaning-1-3y.ts` (22 points), 14 bodies, generated from
   `parenting/stopping-breastfeeding/scripts/` in the project files (change the scripts, not the `.ts` files); first

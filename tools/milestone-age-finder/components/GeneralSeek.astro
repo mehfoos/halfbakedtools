@@ -9,18 +9,21 @@ const lines = generalLines(Astro.props.rows);
 const { cite } = referencesFor(references);
 ---
 {lines.length > 0 && (
-  <section class="seekgen sans" id="seek-general">
-    <h2>When to seek advice: lines that cover a whole list</h2>
+  <details class="seekgen sans" id="seek-general">
+    <summary>When to seek advice: lines that cover a whole list</summary>
+    <div class="details-body">
     <p>These bodies give one line for every item on a list or table, not an age for each skill. Lines about one skill are shown on that skill's rows.</p>
     <ul>
       {lines.map((l) => <li><b>{l.body}</b> <span class="cites" set:html={cite(...l.refs)} />: {l.text}</li>)}
     </ul>
-  </section>
+    </div>
+  </details>
 )}
 
 <style>
-  .seekgen { margin: 22px 0 0; padding: 12px 14px; border: 1px solid var(--line); border-left: 5px solid var(--warn); border-radius: 8px; background: var(--warn-soft); }
-  .seekgen h2 { font-size: 1.15rem; margin: 0 0 6px; }
+  .seekgen { margin: 14px 0 0; border-left: 4px solid var(--warn); }
+  .seekgen > summary { background: var(--warn-soft); color: var(--text); }
+  .seekgen[open] > summary { background: var(--warn); color: #fff; }
   .seekgen p { margin: 0 0 8px; font-size: 0.95rem; }
   .seekgen ul { margin: 0; padding-left: 18px; }
   .seekgen li { margin: 0 0 8px; font-size: 0.95rem; }

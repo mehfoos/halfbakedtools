@@ -6,6 +6,7 @@ import Caveat from "@site/components/Caveat.astro";
 import MRow from "../components/MRow.astro";
 import Scale from "../components/Scale.astro";
 import GeneralSeek from "../components/GeneralSeek.astro";
+import Folds from "../components/Folds.astro";
 import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
 import { SECTIONS_2_5, KINDS_2_5, SPAN_2_5, byAge2, undated2 } from "../web/older.ts";
@@ -19,13 +20,18 @@ const KINDS = Object.fromEntries(Object.entries(KINDS_2_5).filter(([k]) => SECTI
 const SECTIONS = SECTIONS_2_5;
 ---
 <ToolLayout slug="milestone-age-finder" page="2-to-5-by-age">
+  <div class="ms-page">
   <h1>Milestones from 2 to 5 years, by age</h1>
-  <p class="lede">The same ages as on the <a href={home}>2 to 5 years page</a>, arranged by age band: for each band, the bodies whose published age for one of the {SECTIONS.length} milestones falls in it.</p>
+  <p class="lede">The same ages as on the <a href={home}>2 to 5 page by milestone</a>, arranged by age band: for each band, the bodies whose published age for one of the {SECTIONS.length} milestones falls in it.</p>
 
-  <p class="notice">This is not a checklist. Bodies publish different kinds of age, so a skill listed in a band is not one that every child, or most children, will have by then; read the label beside each age. CDC says its own milestones are not developmental guidelines or standards and should not be used as screening or diagnostic tools <Fragment set:html={cite("cdc-checklists-key-points")} />. This page adds no advice of its own and is not medical advice. Several bodies say that if you are worried about your child's development you should speak to your health visitor, nurse or doctor, whatever the child's age.</p>
-
-  <Caveat kind="alpha">Early version: {SECTIONS.length} milestones from 2 to 5 years, from the same rows as the 2 to 5 years page. A body whose age is a range is listed in every band the range touches, so the same row can appear more than once. See <a href={methods}>Methods and sources</a>.</Caveat>
-
+  <details class="read-first sans">
+    <summary>Read first: these ages are not a checklist</summary>
+    <div class="details-body">
+    <p class="notice">This is not a checklist. Bodies publish different kinds of age, so a skill listed in a band is not one that every child, or most children, will have by then; read the label beside each age. CDC says its own milestones are not developmental guidelines or standards and should not be used as screening or diagnostic tools <Fragment set:html={cite("cdc-checklists-key-points")} />. This page adds no advice of its own and is not medical advice. Several bodies say that if you are worried about your child's development you should speak to your health visitor, nurse or doctor, whatever the child's age.</p>
+    <Caveat kind="alpha">Early version: {SECTIONS.length} milestones from 2 to 5 years, from the same rows as the 2 to 5 years page. A body whose age is a range is listed in every band the range touches, so the same row can appear more than once. See <a href={methods}>Methods and sources</a>.</Caveat>
+    <Caveat kind="translated">1177 publishes in Swedish; its rows are given here in this site's own English. Every row is this site's short description of what the body says, not the body's own sentence; the body's page is in the reference list.</Caveat>
+    </div>
+  </details>
   <nav class="toc sans" aria-label="Age bands">
     {views.map((v) => (
       <a href={`#${v.band.id}`}>
@@ -50,6 +56,7 @@ const SECTIONS = SECTIONS_2_5;
   {views.map((v) => (
     <section class="band" id={v.band.id}>
       <h2>{v.band.title}</h2>
+      <button type="button" class="allbtn" hidden>Open all</button>
       <p class="sans small span">{v.band.span}</p>
       {v.seek.length > 0 && (
         <div class="seekbox sans">
@@ -61,11 +68,19 @@ const SECTIONS = SECTIONS_2_5;
       )}
       {v.groups.map((g) => (
         <div class="grp">
-          <h3><a href={`${home}#${g.section.id}`}>{g.section.title}</a></h3>
+          <details class="fold">
+          <summary>
+            <h3>{g.section.title}</h3>
+            <span class="count">{g.rows.length} {g.rows.length === 1 ? "body" : "bodies"} · tap to open</span>
+          </summary>
+          <div class="fold-body">
+          <p class="sans small to-ms"><a href={`${home}#${g.section.id}`}>See every age for this milestone together, on one scale →</a></p>
           <Scale band span={SPAN_2_5} />
           <ol class="mrows">
             {g.rows.map((r) => <MRow r={r} band={v.band} span={SPAN_2_5} kinds={KINDS_2_5} />)}
           </ol>
+          </div>
+          </details>
         </div>
       ))}
     </section>
@@ -77,15 +92,18 @@ const SECTIONS = SECTIONS_2_5;
     <ol class="mrows">
       {none.map(({ section, row }) => <MRow r={row} milestone={section.title} span={SPAN_2_5} kinds={KINDS_2_5} />)}
     </ol>
-    <p class="small sans foot">Bodies that were read and give no age for a skill are named under each milestone on the <a href={home}>2 to 5 years page</a>.</p>
+    <p class="small sans foot">Bodies that were read and give no age for a skill are named under each milestone on the <a href={home}>2 to 5 page by milestone</a>.</p>
   </section>
 
-  <Caveat kind="translated">1177 publishes in Swedish; its rows are given here in this site's own English. Every row is this site's short description of what the body says, not the body's own sentence; the body's page is in the reference list.</Caveat>
-
   <p class="small sans about-line">How the ages were chosen and checked, and how rows are placed in bands: <a href={methods}>Methods and sources</a>.</p>
+  </div>
+  <Folds />
 </ToolLayout>
 
 <style>
+  details.read-first { margin: 14px 0; border-left: 4px solid var(--warn); }
+  details.read-first > summary { background: var(--warn-soft); color: var(--text); }
+  details.read-first[open] > summary { background: var(--warn); color: #fff; }
   .toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 6px; }
   .toc a { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; text-decoration: none; background: var(--beige); color: var(--text); }
   .toc a:hover { border-color: var(--navy); }
@@ -101,8 +119,8 @@ const SECTIONS = SECTIONS_2_5;
   .band { margin-top: 34px; }
   .band > h2 { background: var(--navy-deep); color: #fff; padding: 10px 14px; border-radius: 8px; margin-bottom: 4px; font-size: 1.45rem; }
   .span { margin: 0 0 10px; color: var(--muted); }
-  .grp { margin-top: 18px; }
-  .grp h3 { margin: 0 0 2px; font-size: 1.18rem; border-left: 5px solid var(--accent); padding: 2px 0 2px 10px; }
+  .grp { margin-top: 0; }
+  .to-ms { margin: 4px 0 8px; }
   .seekbox { margin: 8px 0 4px; padding: 8px 12px; border-left: 3px solid var(--warn); background: var(--beige); font-size: 0.9rem; }
   .seekbox p { margin: 0 0 4px; }
   .seekbox ul { margin: 0; padding-left: 18px; }
