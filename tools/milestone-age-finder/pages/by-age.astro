@@ -7,7 +7,7 @@ import MRow from "../components/MRow.astro";
 import Scale from "../components/Scale.astro";
 import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
-import { KINDS, byAge, undated } from "../web/milestones.ts";
+import { KINDS, SECTIONS, byAge, undated } from "../web/milestones.ts";
 const { cite } = referencesFor(references);
 const base = import.meta.env.BASE_URL;
 const home = `${base}tools/milestone-age-finder/`;
@@ -17,11 +17,11 @@ const none = undated();
 ---
 <ToolLayout slug="milestone-age-finder" page="by-age">
   <h1>Milestones by age</h1>
-  <p class="lede">The same ages as on the <a href={home}>Milestones page</a>, arranged by age band: for each band, the bodies whose published age for a movement or a speech and language milestone falls in it.</p>
+  <p class="lede">The same ages as on the <a href={home}>Milestones page</a>, arranged by age band: for each band, the bodies whose published age for one of the {SECTIONS.length} milestones falls in it.</p>
 
   <p class="notice">This is not a checklist. Bodies publish different kinds of age, so a skill listed in a band is not one that every child, or most children, will have by then; read the label beside each age. CDC says its own milestones are not developmental guidelines or standards and should not be used as screening or diagnostic tools <Fragment set:html={cite("cdc-checklists-key-points")} />. This page adds no advice of its own and is not medical advice. Several bodies say that if you are worried about your child's development you should speak to your health visitor, nurse or doctor, whatever the child's age.</p>
 
-  <Caveat kind="alpha">Early version: four movement and six speech and language milestones, from birth to 2 years, from the same rows as the Milestones page. A body whose age is a range is listed in every band the range touches, so the same row can appear more than once. See <a href={methods}>Methods and sources</a>.</Caveat>
+  <Caveat kind="alpha">Early version: {SECTIONS.length} milestones from birth to 2 years, from the same rows as the Milestones page. A body whose age is a range is listed in every band the range touches, so the same row can appear more than once. See <a href={methods}>Methods and sources</a>.</Caveat>
 
   <nav class="toc sans" aria-label="Age bands">
     {views.map((v) => (
@@ -67,8 +67,8 @@ const none = undated();
   ))}
 
   <section class="band" id="no-single-age">
-    <h2>No single age given</h2>
-    <p class="sans small span">These rows give no age that can be placed in a band, so they are listed here and not above.</p>
+    <h2>No single age, or an age in weeks</h2>
+    <p class="sans small span">These rows give no age that can be placed in a band, or give it in weeks, so they are listed here and not above.</p>
     <ol class="mrows">
       {none.map(({ section, row }) => <MRow r={row} milestone={section.title} />)}
     </ol>

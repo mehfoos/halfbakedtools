@@ -15,6 +15,11 @@ averaged or merged, and the tool asks nothing about a child.
   40 rows from 10 bodies, first pass and independent check (findings applied, not re-checked). Working table and
   check: `milestones/speech-first-pass-working-table.md` and `milestones/speech-independent-check.md` in the owner's
   project files.
+- **On the branch `milestones-social`, first pass and independent check done (findings K1–K15 applied), waiting for
+  the owner's preview and merge:** six milestones for social development, hand skills and thinking, birth to 2 years
+  (owner's go-ahead 7 Dec 2026). Check: `milestones/social-independent-check.md` in the owner's project files. Open,
+  owner's call: K16, Health New Zealand's speech table gives "most by" ages for live speech rows (not yet added).
+  Then: a plan for going past 2.
 - **Checked:** a first pass and one independent check by a separate session (no wrong age; 25 findings applied). The
   changes made after that check, and the rows' short descriptions, have not been read against the copies a second
   time. Details: `VERIFICATION.md`.
