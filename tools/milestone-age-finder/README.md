@@ -17,8 +17,11 @@ averaged or merged, and the tool asks nothing about a child.
   project files.
 - **Social, hand skills and thinking live since PR 24 merged on 7 Dec 2026** (owner's merge): six milestones, birth
   to 2 years, first pass and independent check (findings K1–K15 applied, not re-checked). Check:
-  `milestones/social-independent-check.md` in the owner's project files. Open, owner's call: K16, Health New
-  Zealand's speech table gives "most by" ages for live speech rows (not yet added). Next: a plan for going past 2.
+  `milestones/social-independent-check.md` in the owner's project files. K16 (Health New Zealand's speech table
+  for live speech rows): owner said yes 7 Dec; on branch `milestones-nz-speech`, waiting for the owner's merge.
+- **2 to 5 years: plan approved 7 Dec 2026** (Claude Doc "Milestone Age Finder: plan for 2 to 5 years"). 9 new
+  owner's copies saved 7 Dec (HSE 3–5 y and communication 2–5 y, 1177 2–3/3–4/4–5 år, UNICEF 2 y, AAP 2 y, 3–4 y,
+  4–5 y). Next: count skills that 3 or more bodies give ages for, and propose the list.
 - **Checked:** a first pass and one independent check by a separate session (no wrong age; 25 findings applied). The
   changes made after that check, and the rows' short descriptions, have not been read against the copies a second
   time. Details: `VERIFICATION.md`.
