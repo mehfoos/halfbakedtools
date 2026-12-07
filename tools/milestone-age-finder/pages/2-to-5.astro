@@ -7,6 +7,8 @@ import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
 import MRow from "../components/MRow.astro";
 import Scale from "../components/Scale.astro";
+import GeneralSeek from "../components/GeneralSeek.astro";
+import Folds from "../components/Folds.astro";
 import type { Area } from "../web/milestones.ts";
 import { SECTIONS_2_5, KINDS_2_5, AREAS_2_5, SPAN_2_5 } from "../web/older.ts";
 const areas = Object.keys(AREAS_2_5) as Area[];
@@ -18,6 +20,7 @@ const methods = `${home}methods/`;
 const byAge = `${home}2-to-5-by-age/`;
 ---
 <ToolLayout slug="milestone-age-finder" page="2-to-5">
+  <div class="ms-page">
   <h1>Milestones from 2 to 5 years</h1>
   <p class="lede">The ages that public health and professional bodies publish for {SECTIONS_2_5.length} milestones in {areas.length} areas of development, side by side, from 2 to 5 years. Each age is shown with what that body means by it, because they do not mean the same thing. Milestones from birth to 2 years are on the <a href={home}>Milestones page</a>.</p>
 
@@ -50,17 +53,27 @@ const byAge = `${home}2-to-5-by-age/`;
     </ul>
   </details>
 
+  <GeneralSeek rows={SECTIONS_2_5.flatMap((s) => s.rows)} />
+
   {areas.map((a) => (<Fragment>
   <h2 class="area-h" id={`area-${a}`}>{AREAS_2_5[a].title}</h2>
+  <button type="button" class="allbtn" hidden>Open all</button>
   {inArea(a).map((s) => (
     <section class="ms" id={s.id}>
-      <h3>{s.title}</h3>
+      <details class="fold">
+      <summary>
+        <h3>{s.title}</h3>
+        <span class="count">{s.rows.length} {s.rows.length === 1 ? "body" : "bodies"} · tap to open</span>
+      </summary>
+      <div class="fold-body">
       <p class="sans intro">{s.intro}</p>
       <Scale span={SPAN_2_5} />
       <ol class="mrows">
         {s.rows.map((r) => <MRow r={r} span={SPAN_2_5} kinds={KINDS_2_5} />)}
       </ol>
       {s.none && <p class="small sans foot">{s.none} {s.noneRefs && <span class="cites" set:html={cite(...s.noneRefs)} />}</p>}
+      </div>
+      </details>
     </section>
   ))}
   </Fragment>))}
@@ -68,6 +81,8 @@ const byAge = `${home}2-to-5-by-age/`;
   <Caveat kind="translated">1177 publishes in Swedish; its rows are given here in this site's own English. Every row is this site's short description of what the body says, not the body's own sentence; the body's page is in the reference list.</Caveat>
 
   <p class="small sans about-line">How the ages were chosen and checked, which bodies give no age, and what is not covered yet: <a href={methods}>Methods and sources</a>.</p>
+  </div>
+  <Folds />
 </ToolLayout>
 
 <style>
@@ -80,9 +95,7 @@ const byAge = `${home}2-to-5-by-age/`;
   details.means summary { cursor: pointer; font-weight: 700; }
   details.means ul { padding-left: 0; list-style: none; margin: 10px 0 4px; }
   details.means li { margin: 0 0 8px; font-size: 0.93rem; }
-  .ms { margin-top: 34px; }
-  .ms > h3 { border-bottom: 2px solid var(--line); padding-bottom: 4px; margin: 0 0 6px; font-size: 1.3rem; }
-  .area-h { margin-top: 44px; font-size: 1.6rem; }
+  .area-h { margin-top: 44px; }
   .toc-area { grid-column: 1 / -1; margin: 6px 0 0; font-weight: 700; }
   .intro { margin: 0 0 8px; font-size: 0.95rem; }
   .mrows { list-style: none; padding: 0; margin: 0; }

@@ -11,11 +11,11 @@
   "pages": [
     {
       "page": "index",
-      "label": "Birth to 2"
+      "label": "0 to 2 years"
     },
     {
       "page": "by-age",
-      "label": "By age"
+      "label": "0 to 2 by age"
     },
     {
       "page": "2-to-5",

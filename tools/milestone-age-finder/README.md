@@ -7,6 +7,9 @@ averaged or merged, and the tool asks nothing about a child.
 
 ## Status and next (7 Dec 2026)
 
+- **Readability (option D), on branch `parenting-milestones-readability`, awaiting the owner's merge:** banners and
+  folded milestones on the pages by milestone, general seek-advice lines once per page in a box, tabs "0 to 2 years"
+  and "0 to 2 by age". See DECISIONS, 7 Dec 2026.
 - **Live (alpha) since PR 15 merged on 6 Dec 2026.** First set (the pilot): sitting, crawling, standing and walking,
   from birth to 2 years. 42 rows from 14 bodies, 26 references.
 - **By age page live since PR 19 merged on 6 Dec 2026** (owner's request and merge): the same rows in six age bands.
