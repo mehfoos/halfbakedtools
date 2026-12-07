@@ -13,7 +13,7 @@ const tool = `${base}tools/nutrient-planner/`;
 ---
 <ToolLayout slug="nutrient-planner" page="index" description="Find a handful of everyday foods that together come close to a day's recommended nutrients, or build your own day and see how it measures up.">
   <h1>Nutrient planner</h1>
-  <p class="lede">Find a handful of everyday foods that together come close to a day's recommended nutrients, or build your own day and see how it measures up. To look up one food, use <a href={`${tool}finder/`}>Food Finder</a>.</p>
+  <p class="lede">Find a handful of everyday foods that together come close to a day's recommended nutrients, or build your own day and see how it measures up. To look up one food, use <a href={`${tool}finder/`} target="_blank" rel="noopener">Food Finder</a>.</p>
 
   <div id="planner" data-base={base} data-data={`${tool}data/`} data-refresh-url={site.issueUrl("nutrient-planner-data-refresh.yml", "Data refresh request: nutrient planner")} data-methods-url={`${tool}methods/`} data-privacy-url={`${base}privacy/`}>
     <noscript><p class="notice">The planner runs in your browser and needs JavaScript.</p></noscript>
@@ -52,11 +52,11 @@ const tool = `${base}tools/nutrient-planner/`;
               </div>
             </fieldset>
             <p class="small muted sans" id="tableNote"></p>
-            <p class="small muted sans" id="afcdCredit" hidden>Includes data derived from the <a href="https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/australian-food-composition-database-download-excel-files">Australian Food Composition Database</a>, Release 3 (December 2025), © Food Standards Australia New Zealand, used under the <a href="https://www.foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement">FSANZ Data User Licence Agreement</a>.</p>
+            <p class="small muted sans" id="afcdCredit" hidden>Includes data derived from the <a href="https://www.foodstandards.gov.au/science-data/food-nutrient-databases/afcd/australian-food-composition-database-download-excel-files" target="_blank" rel="noopener">Australian Food Composition Database</a>, Release 3 (December 2025), © Food Standards Australia New Zealand, used under the <a href="https://www.foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement" target="_blank" rel="noopener">FSANZ Data User Licence Agreement</a>.</p>
             <FoodList label="Choose individual foods" />
           </div>
         </details>
-        <Caveat kind="alpha" id="blendNote" hidden>The Blended table holds the foods found to be the same food in at least two independent food tables. Each nutrient is the median of the tables that give it under the same definition, with the range shown; a value only one table gives fills the gap and is marked. Some nutrients are defined differently by each target standard, so the values follow the standard you chose. Matches and values were made by automated steps without manual human verification. <a href="https://github.com/mehfoos/halfbakedtools/tree/main/tools/nutrient-planner/pipeline/blend">How the blend is made</a></Caveat>
+        <Caveat kind="alpha" id="blendNote" hidden>The Blended table holds the foods found to be the same food in at least two independent food tables. Each nutrient is the median of the tables that give it under the same definition, with the range shown; a value only one table gives fills the gap and is marked. Some nutrients are defined differently by each target standard, so the values follow the standard you chose. Matches and values were made by automated steps without manual human verification. <a href="https://github.com/mehfoos/halfbakedtools/tree/main/tools/nutrient-planner/pipeline/blend" target="_blank" rel="noopener">How the blend is made</a></Caveat>
       </section>
 
       <!-- 3. Plan -->

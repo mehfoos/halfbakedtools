@@ -19,7 +19,7 @@ export function dataCaveat(app: App) {
   const tr = t?.translated && app.tableId() !== "blend"
     ? caveat("translated", `The English food names in ${esc(t.tag)} were translated by this site from the Japanese names (MEXT's English name of the food source, then a glossary for the other terms); any term not yet in the glossary is left in Japanese.`)
     : "";
-  const lic = t?.notice ? `<p class="small muted sans">${esc(t.notice)}${t.noticeUrl ? ` (<a href="${esc(t.noticeUrl)}" rel="noopener">licence</a>)` : ""}.</p>` : "";
+  const lic = t?.notice ? `<p class="small muted sans">${esc(t.notice)}${t.noticeUrl ? ` (<a href="${esc(t.noticeUrl)}" target="_blank" rel="noopener">licence</a>)` : ""}.</p>` : "";
   if (!keys.length) return est + tr + lic;
   return est + tr + lic + caveat("assumption", `${esc(t?.tag ?? "This table")}'s values are shown as the table publishes them, and compared with the targets without conversion. Where the table defines a nutrient differently from the target's definition, the comparison is approximate. The table's definitions: ${keys.map((k) => `${esc(app.nutrientMeta.get(k)!.label)}: ${esc(defs[k])}`).join("; ")}.`);
 }

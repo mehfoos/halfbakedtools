@@ -34,7 +34,7 @@ export function includedRecipesHtml(app: App, items: Item[]): string {
       <p><b>${esc(r.title)}</b> <span class="tag">${esc(describeAmount(it.food, it.grams).replace(/ \(.*$/, ""))}</span> <span class="tag">${esc(r.diet)}</span></p>
       <p class="small sans">${list.join(", ")}.</p>
       <p class="small sans muted">Per serving: ${KCAL(v.energy)} · ${GRAMS(v.protein)} protein · ${GRAMS(v.fat)} fat · ${GRAMS(v.carbohydrate)} carbohydrate · ${GRAMS(v.fibre)} fibre</p>
-      <p class="small sans">${r.steps.map(esc).join(" ")}${r.source.url ? ` <a href="${esc(r.source.url)}">Full recipe</a> ${cite(r.source.ref!)}` : ""}</p>
+      <p class="small sans">${r.steps.map(esc).join(" ")}${r.source.url ? ` <a href="${esc(r.source.url)}" target="_blank" rel="noopener">Full recipe</a> ${cite(r.source.ref!)}` : ""}</p>
       ${r.safety?.length ? `<p class="small sans"><b>Food safety:</b> ${r.safety.map((s) => `${esc(s.text)} ${cite(s.ref)}`).join(" ")}</p>` : ""}
       ${publishedNotes(r)}
       <p class="small sans muted">${esc(r.source.note)}</p></li>`;

@@ -14,7 +14,7 @@ const base = import.meta.env.BASE_URL;
       <input type="file" id="importFile" accept="application/json,.json" hidden />
     </div>
     <p class="small"><label><input type="checkbox" id="rememberBox" /> Remember my settings on this device</label> · <button type="button" class="link" id="forgetBtn">Forget</button></p>
-    <p class="small muted">Off by default. If ticked, settings are saved in this browser only. <a href={`${base}privacy/`}>Privacy</a></p>
+    <p class="small muted">Off by default. If ticked, settings are saved in this browser only. <a href={`${base}privacy/`} target="_blank" rel="noopener">Privacy</a></p>
     <p class="small muted" id="dataInfo"></p>
   </div>
 </details>

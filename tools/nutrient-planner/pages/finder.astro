@@ -12,7 +12,7 @@ const tool = `${base}tools/nutrient-planner/`;
 ---
 <ToolLayout slug="nutrient-planner" page="finder" description="Look up any food's nutrients and see how an amount of it measures up against a day's recommended intakes.">
   <h1>Food Finder</h1>
-  <p class="lede">Look up any food's nutrients and see how an amount of it measures up against a day's recommended intakes. To combine foods into a day, use the <a href={tool}>Planner</a>.</p>
+  <p class="lede">Look up any food's nutrients and see how an amount of it measures up against a day's recommended intakes. To combine foods into a day, use the <a href={tool} target="_blank" rel="noopener">Planner</a>.</p>
 
   <div id="finder" data-base={base} data-data={`${tool}data/`} data-refresh-url={site.issueUrl("nutrient-planner-data-refresh.yml", "Data refresh request: nutrient planner")} data-methods-url={`${tool}methods/`} data-privacy-url={`${base}privacy/`}>
     <noscript><p class="notice">Food Finder runs in your browser and needs JavaScript.</p></noscript>
