@@ -1,13 +1,16 @@
 ---
 // The "If you're worried right now" box: the same on every page of the tool (DECISIONS.md, 27 Nov 2026).
 // who: link to the point that says to put your baby down and step away ("Who says this").
-interface Props { who: string }
-const { who } = Astro.props;
+// child: the wording for toddlers (from 1 year; DECISIONS.md, 7 Dec 2026), where the linked point is behaviour's Y1.
+interface Props { who: string; child?: boolean }
+const { who, child = false } = Astro.props;
 ---
 <section class="worried" aria-labelledby="worried-title">
   <h2 id="worried-title" class="visually-hidden">If you're worried right now</h2>
-  <p><strong>Worried about your baby's health?</strong> Call your local emergency number, or contact your doctor or local health service.</p>
-  <p><strong>Feeling overwhelmed?</strong> Put your baby down somewhere safe, such as their cot, and step away for a few minutes. Never shake a baby. (<a href={who}>Who says this</a>)</p>
+  <p><strong>Worried about your {child ? "child" : "baby"}'s health?</strong> Call your local emergency number, or contact your doctor or local health service.</p>
+  {child
+    ? <p><strong>Feeling overwhelmed?</strong> If you feel you might lose control, put your child somewhere safe and step away for a few minutes to calm down. (<a href={who}>Who says this</a>)</p>
+    : <p><strong>Feeling overwhelmed?</strong> Put your baby down somewhere safe, such as their cot, and step away for a few minutes. Never shake a baby. (<a href={who}>Who says this</a>)</p>}
   <p><strong>Someone to talk to:</strong> <a href="https://findahelpline.com/">Find A Helpline</a> lists free, confidential helplines in many countries, including for parents. It is not for medical emergencies.</p>
 </section>
 

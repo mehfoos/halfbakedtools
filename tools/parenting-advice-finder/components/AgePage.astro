@@ -19,8 +19,11 @@ interface Props {
   lastChecked: string;
   // The one point under When to get help that this band shows in spite of "medical signs are signposted only".
   helpException?: string;
+  // The "worried" box: link for "Who says this", and the wording for toddlers (default: the crying point, for babies).
+  worriedWho?: string;
+  worriedChild?: boolean;
 }
-const { band, topics: TOPICS, page, flags: FLAGS, lastChecked: LAST_CHECKED, helpException = "the point on a very sleepy newborn in this theme" } = Astro.props;
+const { band, topics: TOPICS, page, flags: FLAGS, lastChecked: LAST_CHECKED, helpException = "the point on a very sleepy newborn in this theme", worriedWho = "#crying-P2", worriedChild = false } = Astro.props;
 const topicOf = (title: string) => TOPICS.find((t) => t.title === title)!;
 const { cite } = referencesFor(references);
 const urlOf = Object.fromEntries(references.sources.map((s) => [s.id, s.url]));
@@ -58,7 +61,7 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
   <h1>{band.title}</h1>
   <p class="lede">What public health and professional bodies tell parents, grouped by theme. Tap any point to see which bodies say it.</p>
 
-  <Worried who="#crying-P2" />
+  <Worried who={worriedWho} child={worriedChild} />
 
   <h2 id="contents" class="contents-title">Contents</h2>
   <nav class="toc sans" aria-labelledby="contents">
@@ -162,7 +165,7 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
       <Caveat kind="translated">Pages from {translatedCountries.join(", ")} were translated by this site, not by their publishers. Points that rely on them say so.</Caveat>
       <p><strong>Limits</strong></p>
       <ul>
-        <li>This is a collation of what bodies have published for parents, not medical advice, and not a diagnosis. It can't tell you what is wrong with your baby.</li>
+        <li>This is a collation of what bodies have published for parents, not medical advice, and not a diagnosis. It can't tell you what is wrong with your child.</li>
         <li>Bodies' pages change. Each was read on the date in the references below; check the original if something matters to you.</li>
         <li>Bodies that write their own text still draw on many of the same studies, so agreement between them is not separate evidence.</li>
         <li>Coverage is mostly Europe, North America and Oceania, with a few bodies from South America and East Asia; see <a href="../methods/">Methods and sources</a> for the gaps.</li>
