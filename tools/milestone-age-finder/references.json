@@ -40,7 +40,7 @@
       "pre": "Health Promotion Board,",
       "title": "Health Booklet",
       "style": "italic",
-      "post": "Singapore's child health booklet, linked from HealthHub's Child Health Booklet page. Developmental checklists, printed pp. 11, 12, 16, 17, 21, 22, 26 and 27 (parents' concerns boxes on pp. 16, 21 and 26); what the ages mean, PDF p. 2. No date in the text; the file's properties say Dec. 2025.",
+      "post": "Singapore's child health booklet, linked from HealthHub's Child Health Booklet page. Developmental checklists, printed pp. 11, 12, 16, 17, 21, 22, 26, 27, 31–33 and 37–39 (parents' concerns boxes on pp. 16, 21 and 26); what the ages mean, PDF p. 2. No date in the text; the file's properties say Dec. 2025.",
       "url": "https://www.healthhub.sg/programmes/parent-hub/child-health-booklet",
       "licence": "Not yet checked",
       "usedFor": "Singapore's 90% ages and its general line on milestones not achieved; its speech items and its parents' concerns lines",
@@ -62,7 +62,7 @@
       "pre": "Centers for Disease Control and Prevention,",
       "title": "Milestone Checklists",
       "style": "italic",
-      "post": "Learn the Signs. Act Early. 24 pp. No date in the text; the file's properties say 2025. Checklists for 2 months to 2 years: PDF pp. 1–15.",
+      "post": "Learn the Signs. Act Early. 24 pp. No date in the text; the file's properties say 2025. Checklists for 2 months to 2 years: PDF pp. 1–15; 30 months to 5 years: PDF pp. 17, 19, 21 and 23.",
       "url": "https://www.cdc.gov/act-early/media/pdfs/2025/10/cdc-milestone-checklists-ltsae-english-508.pdf",
       "licence": "Not yet checked",
       "usedFor": "CDC's checklist ages and its general line on missed milestones",
@@ -150,7 +150,7 @@
       "post": "Caring for Kids (Canada). Last updated Oct. 2019.",
       "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/your_childs_development",
       "licence": "Not yet checked",
-      "usedFor": "What most babies can do at each age, and corrected age for premature babies",
+      "usedFor": "What most children can do at each age from 8 months to 4 years, and corrected age for premature babies",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -445,6 +445,142 @@
         {
           "file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf",
           "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-2-3y",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 2-3 år",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-2-3-ar/",
+      "licence": "Not yet checked",
+      "usedFor": "2 to 5 years: what is common at 2 to 3 years",
+      "accessed": "2026-12-07",
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-2-3-ar.html",
+          "sha256": "8af6c0085568b188c89c0fed22e8e3e28fd7156e8e34ca86bcf7a05f13000211"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-3-4y",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 3-4 år",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-3-4-ar/",
+      "licence": "Not yet checked",
+      "usedFor": "2 to 5 years: what is common at 3 to 4 years",
+      "accessed": "2026-12-07",
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-3-4-ar.html",
+          "sha256": "e4816266901116f238f91dbb74da5d93b92a304c4b47717ff86f6720013642a6"
+        }
+      ]
+    },
+    {
+      "id": "hse-milestones-3-5y",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Your child's developmental milestones from 3 to 5 years",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 27 Jun. 2025; next review due 27 Jun. 2028.",
+      "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/3-5-years/",
+      "licence": "Not yet checked",
+      "usedFor": "2 to 5 years: HSE's milestones by 3, 4 and 5 years and its contact-your-GP lines",
+      "accessed": "2026-12-07",
+      "ownerCopy": [
+        {
+          "file": "hse_milestones-3-5-years.html",
+          "sha256": "978ad3800d0729981cea7001ad61dba57626cffe1b1c5ea7a2d18e99e74ca9d4"
+        }
+      ]
+    },
+    {
+      "id": "aap-milestones-3-4y",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Developmental Milestones: 3 to 4 Year Olds",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 4 Apr. 2023.",
+      "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Developmental-Milestones-3-to-4-Year-Olds.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "2 to 5 years: milestones and signs to raise, 3 to 4 years",
+      "accessed": "2026-12-07",
+      "ownerCopy": [
+        {
+          "file": "aap_milestones-3-4-year-olds.html",
+          "sha256": "05c62161cdf0ac2c0139ce410e62693cd3c44e08a440da0db4c1c60bdc19670c"
+        }
+      ]
+    },
+    {
+      "id": "aap-milestones-4-5y",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Developmental Milestones: 4 to 5 Year Olds",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 4 Apr. 2023.",
+      "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Developmental-Milestones-4-to-5-Year-Olds.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "2 to 5 years: milestones, 4 to 5 years",
+      "accessed": "2026-12-07",
+      "ownerCopy": [
+        {
+          "file": "aap_milestones-4-5-year-olds.html",
+          "sha256": "300c201dcb47d22ee5212a474b3362db62635947d8c2fc0c35c4ea08eff68612"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-4-5y",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 4-5 år",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-4-5-ar/",
+      "licence": "Not yet checked",
+      "usedFor": "2 to 5 years: what is common at 4 to 5 years",
+      "accessed": "2026-12-07",
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-4-5-ar.html",
+          "sha256": "5acfd3047a4c2982beb8894e187eb6ad3c4ebb63825ac0fce63a0ce704cac8dc"
+        }
+      ]
+    },
+    {
+      "id": "unicef-milestones-2y",
+      "pre": "UNICEF,",
+      "title": "Your toddler's developmental milestones at 2 years",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/child-development/your-toddlers-developmental-milestones-2-years",
+      "licence": "Not yet checked",
+      "usedFor": "2 to 5 years: milestones at 2 years",
+      "accessed": "2026-12-07",
+      "ownerCopy": [
+        {
+          "file": "unicef_milestones-2-years.html",
+          "sha256": "438ab53180c768f64ebbb8675029e81a1edbda018a6edeac18e1c53d25602898"
+        }
+      ]
+    },
+    {
+      "id": "aap-milestones-2y",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Developmental Milestones: 2 Year Olds",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 1 Jun. 2009; its source is the 2009 edition of the AAP's book.",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Developmental-Milestones-2-Year-Olds.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "2 to 5 years: milestones by 2 years",
+      "accessed": "2026-12-07",
+      "ownerCopy": [
+        {
+          "file": "aap_milestones-2-year-olds.html",
+          "sha256": "f736de82454fba484151e0a1150edb64c7b5a2c4ca3753efa8db2176284ce5d3"
         }
       ]
     }

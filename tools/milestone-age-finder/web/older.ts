@@ -1,0 +1,305 @@
+// The 2 to 5 years pages: each body's own age for each milestone, in its own row, with what that age means.
+// Same rules as web/milestones.ts: every row was read from the owner's copy (references.json), rows are never merged,
+// "what" is this site's paraphrase and a body's own short label is in double quotes. Ages are in months; the scale
+// runs from 24 to 60 months. An age past 60 months is written in the row and not drawn.
+
+import { KINDS as KINDS_0_2, type Kind, type Row, type Section, type Band, type Span, type Area, rowInBand, seekInBand } from "./milestones.ts";
+
+export const SPAN_2_5: Span = { from: 24, to: 60, label: "24 to 60 months" };
+
+/** The labels, as on the first pages; CDC's and the age-band meanings are worded for these ages. */
+export const KINDS_2_5: Record<Kind, { label: string; meaning: string }> = {
+  ...KINDS_0_2,
+  list: { label: "Checklist age", meaning: "The check-up age at which CDC lists the skill: CDC says its lists show what most children (75% or more) can do by each age. After 2 years its lists are for 30 months, 3, 4 and 5 years, so the age can be later than when most children do it." },
+  most: { label: "Most can at this age", meaning: "What the body says most children can do at, or by, the stated age. No share is given." },
+  typ: { label: "Typical", meaning: "An age or age band (for example 3 to 4 years) for which the body lists what is common or what many children do." },
+};
+
+export const AREAS_2_5: Record<Area, { title: string; blurb: string }> = {
+  movement: { title: "Movement", blurb: "Jumping, pedalling a tricycle, standing on one foot, hopping, stairs and catching a ball." },
+  hands: { title: "Hand skills", blurb: "Drawing a circle, a cross, a square and a person, and dressing." },
+  speech: { title: "Speech and language", blurb: "Longer sentences, being understood and telling stories." },
+  thinking: { title: "Thinking", blurb: "Naming colours and counting." },
+  social: { title: "Social", blurb: "Pretend play and taking turns." },
+};
+
+const GEN_CDC = "For every item on its lists: talk with the doctor if the child is not meeting one or more milestones.";
+const GEN_HPB = "For every item on its lists: discuss with the doctor any milestone the child has not achieved.";
+const GEN_CPS = "For the whole table: speak with the doctor about any concern, or if the child seems behind in more than one area.";
+const GEN_HSE = "For the whole page: contact the GP or public health nurse if you are concerned about the child's development, or if the child loses skills they had before.";
+const NZ_REVIEW = "For each skill in its speech and language table: ask the Well Child Tamariki Ora nurse or doctor for a review if the child has not achieved it by the age shown.";
+const NZ_CHECK = "For each check: talk to the Well Child Tamariki Ora provider or doctor if you think the child is not seeing or hearing well.";
+
+const HPB = "Health Promotion Board (Singapore)";
+const CDC = "CDC (USA)";
+const HSE = "HSE (Ireland)";
+const AAP = "American Academy of Pediatrics";
+const CPS = "Canadian Paediatric Society";
+const SE = "1177 (Sweden)";
+const NZ = "Health New Zealand";
+const UNI = "UNICEF";
+const PAST = "past 5 years, not drawn";
+
+const AAP34 = "aap-milestones-3-4y";
+const AAP45 = "aap-milestones-4-5y";
+
+export const SECTIONS_2_5: Section[] = [
+  {
+    id: "jump", area: "movement", short: "Jumping", title: "Jumping with both feet",
+    intro: "Jumping up off the ground with both feet at once, on the spot.",
+    rows: [
+      { body: CDC, age: "30 months", kind: "list", what: "Jumps off the ground with both feet.", refs: ["cdc-milestone-checklists"], points: [30], seek: GEN_CDC },
+      { body: HPB, age: "32.5 months", kind: "p90", what: "Jumps up with both feet off the floor at the same time, without holding on to any support (\"Jumps up\").", refs: ["hpb-health-booklet"], points: [32.5], seek: GEN_HPB },
+      { body: CPS, age: "3 years", kind: "most", what: "Jump in place.", refs: ["cps-childs-development"], points: [36], seek: GEN_CPS },
+      { body: SE, age: "2 to 3 years; 3 to 4 years", kind: "typ", what: "2 to 3 years: jumps with both feet on the spot, most common closer to 3. 3 to 4 years: listed again, and many can jump with both feet on the spot.", refs: ["se-1177-utveckling-2-3y", "se-1177-utveckling-3-4y"], range: [24, 48] },
+    ],
+    none: "Seek-advice lines only: HSE's list for 3 years says to contact the GP or public health nurse if the child cannot run or jump; the American Academy of Pediatrics lists \"cannot jump in place\" among signs to raise for 3 to 4 years. Neither gives an age for the skill itself.",
+    noneRefs: ["hse-milestones-3-5y", AAP34],
+  },
+  {
+    id: "tricycle", area: "movement", short: "Tricycle", title: "Pedalling a tricycle",
+    intro: "Riding a tricycle by pushing the pedals.",
+    rows: [
+      { body: HPB, age: "41.5 months", kind: "p90", what: "Can pedal a tricycle (\"Pedals tricycle\"). The same item is on its checklists for 24 to 36 months and for 4 to 6 years.", refs: ["hpb-health-booklet"], points: [41.5], seek: GEN_HPB },
+      { body: HSE, age: "By 3 years", kind: "most", what: "Will be able to pedal a tricycle.", refs: ["hse-milestones-3-5y"], points: [36], seek: GEN_HSE },
+      { body: AAP, age: "3 to 4 years", kind: "typ", what: "Pedals tricycle. It lists \"cannot ride a tricycle\" among signs to raise with the paediatrician for this age band.", refs: [AAP34], range: [36, 48] },
+      { body: SE, age: "2 to 3 years; 3 to 4 years", kind: "typ", what: "2 to 3 years: many begin to learn to ride a tricycle. 3 to 4 years: many can ride a tricycle.", refs: ["se-1177-utveckling-2-3y", "se-1177-utveckling-3-4y"], range: [24, 48] },
+    ],
+    none: "No age found: CDC, the Canadian Paediatric Society.",
+  },
+  {
+    id: "one-foot", area: "movement", short: "One foot", title: "Standing on one foot",
+    intro: "Balancing on one foot without holding on. Bodies give different lengths of time; each row says which.",
+    rows: [
+      { body: HPB, age: "37 months; 46 to 47 months; 57 months", kind: "p90", what: "37 months: balances on each foot without support for at least 1 second. 46 to 47 months: on one foot (either foot) for at least 2 seconds. 57 months: for at least 5 seconds.", refs: ["hpb-health-booklet"], points: [37, 57], range: [46, 47], seek: GEN_HPB },
+      { body: HSE, age: "By 4 years", kind: "most", what: "Will be able to balance on each foot for 3 seconds.", refs: ["hse-milestones-3-5y"], points: [48], seek: GEN_HSE },
+      { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: hops and stands on one foot up to 5 seconds. 4 to 5 years: stands on one foot for 10 seconds or longer.", refs: [AAP34, AAP45], range: [36, 60] },
+      { body: CPS, age: "4 years", kind: "most", what: "Hop and stand on 1 foot for up to 4 seconds.", refs: ["cps-childs-development"], points: [48], seek: GEN_CPS },
+      { body: SE, age: "2 to 3 years; 3 to 4 years; 4 to 5 years", kind: "typ", what: "2 to 3 years: children learn to stand on one leg, among other movements. 3 to 4 years: many can stand on one leg for a little while. 4 to 5 years: stands on one leg for a few seconds.", refs: ["se-1177-utveckling-2-3y", "se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [24, 60] },
+    ],
+    none: "No age found: CDC.",
+  },
+  {
+    id: "hop", area: "movement", short: "Hopping", title: "Hopping on one foot",
+    intro: "Hopping on one foot, without holding on.",
+    rows: [
+      { body: CDC, age: "5 years", kind: "list", what: "Hops on one foot.", refs: ["cdc-milestone-checklists"], points: [60], seek: GEN_CDC },
+      { body: HPB, age: "53.5 months", kind: "p90", what: "Hops at least 2 times in a row on one foot without any support (\"Hops\").", refs: ["hpb-health-booklet"], points: [53.5], seek: GEN_HPB },
+      { body: HSE, age: "By 4 years", kind: "most", what: "Will be able to hop. It does not say on one foot.", refs: ["hse-milestones-3-5y"], points: [48], seek: GEN_HSE },
+      { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: hops and stands on one foot up to 5 seconds. 4 to 5 years: may be able to hop on one foot.", refs: [AAP34, AAP45], range: [36, 60] },
+      { body: CPS, age: "4 years", kind: "most", what: "Hop and stand on 1 foot for up to 4 seconds.", refs: ["cps-childs-development"], points: [48], seek: GEN_CPS },
+    ],
+    none: "Not comparable: 1177 says that at 4 to 5 years it is common to hop and skip, without saying on one foot.",
+    noneRefs: ["se-1177-utveckling-4-5y"],
+  },
+  {
+    id: "stairs", area: "movement", short: "Stairs", title: "Stairs, one foot per step",
+    intro: "Going up or down stairs with one foot on each step, alternating feet. Climbing stairs with both feet on each step comes earlier and is not shown.",
+    rows: [
+      { body: HPB, age: "43 to 44 months", kind: "p90", what: "Walks up and down steps with alternating feet without using the railing.", refs: ["hpb-health-booklet"], range: [43, 44], seek: GEN_HPB },
+      { body: CPS, age: "3 years", kind: "most", what: "Walk up and down stairs, alternating feet (one foot per stair).", refs: ["cps-childs-development"], points: [36], seek: GEN_CPS },
+      { body: AAP, age: "4 to 5 years", kind: "typ", what: "Climbs stairs alternating feet without support.", refs: [AAP45], range: [48, 60] },
+    ],
+    none: "Not comparable: HSE (by 3 years, walks upstairs), the American Academy of Pediatrics (3 to 4 years, goes up and down stairs without support) and 1177 (3 to 4 years, without holding on) do not say one foot per step. 1177 says children first use both feet on each step and later one foot at a time, without an age.",
+    noneRefs: ["hse-milestones-3-5y", AAP34, "se-1177-utveckling-2-3y", "se-1177-utveckling-3-4y"],
+  },
+  {
+    id: "catch", area: "movement", short: "Catching", title: "Catching a ball",
+    intro: "Catching a large or bounced ball. Each row says which.",
+    rows: [
+      { body: CDC, age: "4 years", kind: "list", what: "Catches a large ball most of the time.", refs: ["cdc-milestone-checklists"], points: [48], seek: GEN_CDC },
+      { body: AAP, age: "3 to 4 years", kind: "typ", what: "Catches a bounced ball most of the time.", refs: [AAP34], range: [36, 48] },
+      { body: CPS, age: "4 years", kind: "most", what: "Catch a bouncing ball.", refs: ["cps-childs-development"], points: [48], seek: GEN_CPS },
+    ],
+    none: "Seek-advice line only: HSE's list for 4 years says to contact the GP or public health nurse if the child cannot catch, throw or kick a ball. 1177 says that at 3 to 4 years many children like to kick a ball but find catching it hard.",
+    noneRefs: ["hse-milestones-3-5y", "se-1177-utveckling-3-4y"],
+  },
+  {
+    id: "circle", area: "hands", short: "Circle", title: "Drawing a circle",
+    intro: "Drawing or copying a closed circle. Some bodies say the child copies one they are shown.",
+    rows: [
+      { body: CDC, age: "3 years", kind: "list", what: "Draws a circle when you show them how (listed under learning and thinking).", refs: ["cdc-milestone-checklists"], points: [36], seek: GEN_CDC },
+      { body: HPB, age: "47 months", kind: "p90", what: "When shown a picture of a circle, draws a figure approximating a circle that is closed or very nearly closed (\"Copies a circle\").", refs: ["hpb-health-booklet"], points: [47], seek: GEN_HPB },
+      { body: HSE, age: "By 3 years", kind: "most", what: "Will be able to draw a circle.", refs: ["hse-milestones-3-5y"], points: [36], seek: GEN_HSE },
+      { body: AAP, age: "3 to 4 years", kind: "typ", what: "Draws circles and squares. It lists \"cannot copy a circle\" among signs to raise for this age band.", refs: [AAP34], range: [36, 48] },
+      { body: CPS, age: "4 years", kind: "most", what: "Draw circles and squares. At 3 years it lists making up-and-down, side-to-side and circular lines with a pencil or crayon.", refs: ["cps-childs-development"], points: [48], seek: GEN_CPS },
+      { body: SE, age: "2 to 3 years; 3 to 4 years", kind: "typ", what: "2 to 3 years: children can often draw circles. 3 to 4 years: draws circles, squares and simple figures of a person.", refs: ["se-1177-utveckling-2-3y", "se-1177-utveckling-3-4y"], range: [24, 48] },
+      { body: UNI, age: "2 years", kind: "undef", what: "Makes or copies straight lines and circles.", refs: ["unicef-milestones-2y"], points: [24] },
+    ],
+    none: "",
+  },
+  {
+    id: "cross", area: "hands", short: "Cross", title: "Drawing a cross",
+    intro: "Drawing two lines that cross.",
+    rows: [
+      { body: HPB, age: "50 months", kind: "p90", what: "When shown a picture of a cross, draws two lines, not necessarily straight, that intersect at any point (\"Copies a cross\").", refs: ["hpb-health-booklet"], points: [50], seek: GEN_HPB },
+      { body: HSE, age: "By 4 years", kind: "most", what: "Will be able to draw a cross.", refs: ["hse-milestones-3-5y"], points: [48], seek: GEN_HSE },
+      { body: SE, age: "4 to 5 years", kind: "typ", what: "Draws a cross with a clear shape.", refs: ["se-1177-utveckling-4-5y"], range: [48, 60] },
+    ],
+    none: "No age found: CDC, the American Academy of Pediatrics, the Canadian Paediatric Society.",
+  },
+  {
+    id: "square", area: "hands", short: "Square", title: "Drawing a square",
+    intro: "Drawing or copying a square with corners.",
+    rows: [
+      { body: HPB, age: "56 months", kind: "p90", what: "When shown a picture of a square, draws a figure with straight lines and 4 square corners (\"Copies a square\").", refs: ["hpb-health-booklet"], points: [56], seek: GEN_HPB },
+      { body: HSE, age: "By 4 years", kind: "most", what: "Will be able to copy a square using a crayon.", refs: ["hse-milestones-3-5y"], points: [48], seek: GEN_HSE },
+      { body: AAP, age: "3 to 4 years", kind: "typ", what: "Copies square shapes; draws circles and squares.", refs: [AAP34], range: [36, 48] },
+      { body: CPS, age: "4 years", kind: "most", what: "Draw circles and squares.", refs: ["cps-childs-development"], points: [48], seek: GEN_CPS },
+      { body: SE, age: "3 to 4 years", kind: "typ", what: "Draws circles, squares and simple figures of a person.", refs: ["se-1177-utveckling-3-4y"], range: [36, 48] },
+    ],
+    none: "No age found: CDC.",
+  },
+  {
+    id: "person", area: "hands", short: "Drawing a person", title: "Drawing a person",
+    intro: "Drawing a person with recognisable body parts. Bodies count the parts differently; each row says how many.",
+    rows: [
+      { body: CDC, age: "4 years", kind: "list", what: "Draws a person with three or more body parts (listed under learning and thinking).", refs: ["cdc-milestone-checklists"], points: [48], seek: GEN_CDC },
+      { body: HPB, age: "57.5 months; 62.5 months", kind: "p90", what: "When asked to draw a boy or a girl, draws at least 3 parts (57.5 months) or 6 parts (62.5 months) (\"Draws person\"). The 62.5 month age is past 5 years and is not drawn.", refs: ["hpb-health-booklet"], points: [57.5], seek: GEN_HPB },
+      { body: HSE, age: "By 3, 4 and 5 years", kind: "most", what: "By 3 years: draws a person's head. By 4 years: draws a person in 3 parts. By 5 years: draws a person with 6 body parts.", refs: ["hse-milestones-3-5y"], points: [36, 48, 60], seek: GEN_HSE },
+      { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: draws a person with head and one other body part. 4 to 5 years: draws a person with at least three body parts.", refs: [AAP34, AAP45], range: [36, 60] },
+      { body: CPS, age: "4 years", kind: "most", what: "Draw a person with 2 to 4 body parts.", refs: ["cps-childs-development"], points: [48], seek: GEN_CPS },
+      { body: SE, age: "3 to 4 years; 4 and 5 years", kind: "typ", what: "3 to 4 years: draws a person with head, arms and legs (a \"head-footer\", with legs joined to the head). It also says that at 4 years most children can draw one, and at 5 years usually add more details.", refs: ["se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [36, 48], points: [48, 60] },
+    ],
+    none: "",
+  },
+  {
+    id: "dressing", area: "hands", short: "Dressing", title: "Dressing and undressing",
+    intro: "Taking clothes off and putting them on without help. Taking off comes first; doing buttons, laces and zips comes later. Each row says which.",
+    rows: [
+      { body: CDC, age: "30 months; 3 years", kind: "list", what: "30 months: takes some clothes off by themselves, like loose trousers or an open jacket. 3 years: puts on some clothes by themselves, like loose trousers or a jacket.", refs: ["cdc-milestone-checklists"], points: [30, 36], seek: GEN_CDC },
+      { body: HPB, age: "24 months; 34 months; 54 months", kind: "p90", what: "24 months: completely removes any of their own clothing, such as a shirt, shoes or trousers. 34 months: puts on any of their own clothing, like underpants, socks or shoes. 54 months: dresses completely and correctly without help, except tying laces, buttoning or zipping the back of dresses.", refs: ["hpb-health-booklet"], points: [24, 34, 54], seek: GEN_HPB },
+      { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: dresses and undresses self (coat, jacket, shirt). 4 to 5 years: dresses and undresses without assistance.", refs: [AAP34, AAP45], range: [36, 60] },
+      { body: CPS, age: "4 years", kind: "most", what: "Dress and undress.", refs: ["cps-childs-development"], points: [48], seek: GEN_CPS },
+      { body: SE, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: dresses and undresses themselves; most can dress themselves in clothes that are easy to put on, but need help to tie shoes. 4 to 5 years: dresses and undresses in clothes without small, fiddly buttons.", refs: ["se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [36, 60] },
+    ],
+    none: "Not comparable: HSE's \"dress up\" at 4 years is about dressing-up play.",
+    noneRefs: ["hse-milestones-3-5y"],
+  },
+  {
+    id: "sentences", area: "speech", short: "Sentences", title: "Speaking in longer sentences",
+    intro: "Sentences of three or more words. Joining two words comes earlier and is on the birth to 2 years page.",
+    rows: [
+      { body: CDC, age: "4 years", kind: "list", what: "Says sentences with four or more words.", refs: ["cdc-milestone-checklists"], points: [48], seek: GEN_CDC },
+      { body: HSE, age: "By 3 years; by 4 years", kind: "most", what: "By 3 years: may use 4 to 5 word sentences. By 4 years: may use longer sentences.", refs: ["hse-milestones-3-5y"], points: [36, 48], seek: GEN_HSE },
+      { body: AAP, age: "2 years; 3 to 4 years; 4 to 5 years", kind: "typ", what: "By 2 years: uses two- to four-word sentences. 3 to 4 years: uses 3-word sentences; it lists not using sentences of more than three words among signs to raise. 4 to 5 years: uses four-word sentences.", refs: ["aap-milestones-2y", AAP34, AAP45], points: [24], range: [36, 60] },
+      { body: CPS, age: "3 years", kind: "most", what: "Speak in sentences and ask a lot of questions. It does not say how many words.", refs: ["cps-childs-development"], points: [36], seek: GEN_CPS },
+      { body: SE, age: "2 to 3 years; 3 to 4 years; 4 to 5 years", kind: "typ", what: "2 to 3 years: uses sentences of three to six words. 3 to 4 years: speaks in whole sentences of three to six words. 4 to 5 years: uses at least four words in a sentence, but usually more.", refs: ["se-1177-utveckling-2-3y", "se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [24, 60] },
+      { body: UNI, age: "2 years", kind: "undef", what: "Says short sentences with two to four words.", refs: ["unicef-milestones-2y"], points: [24] },
+    ],
+    none: "Not counted: Health New Zealand's speech table lists \"uses 4 or more words per sentence\" at 4 years without its mark for a skill most children achieve. Singapore's 48 month item is a sentence joined with words like \"and\" or \"because\", a different skill.",
+    noneRefs: ["healthnz-he7012", "hpb-health-booklet"],
+  },
+  {
+    id: "understood", area: "speech", short: "Being understood", title: "Being understood by people outside the family",
+    intro: "Speaking clearly enough for people who do not know the child well to understand. Some sounds can still be hard until 5 years or later.",
+    rows: [
+      { body: CDC, age: "3 years", kind: "list", what: "Talks well enough for others to understand, most of the time.", refs: ["cdc-milestone-checklists"], points: [36], seek: GEN_CDC },
+      { body: HSE, age: "By 4 years; by 5 years", kind: "most", what: "By 4 years: speech will be easy for others to understand. By 5 years: may be easy to understand almost all of the time face to face, though harder on the phone or facing away.", refs: ["hse-milestones-3-5y"], points: [48, 60], seek: GEN_HSE },
+      { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: uses words that are 75% understandable by strangers. 4 to 5 years: words that are 100% understandable by strangers.", refs: [AAP34, AAP45], range: [36, 60] },
+      { body: SE, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: speaks so clearly that people they do not know also understand. 4 to 5 years: what the child says can be understood completely. At 2 to 3 years, it says, the family understands most of what the child says.", refs: ["se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [36, 60] },
+      { body: NZ, age: "5 years", kind: "most", what: "Its speech and language table marks \"speaks clearly and fluently and is easy to understand\" at 5 years as a skill most children achieve by then. It also marks \"family can understand them\" at 3 years, and lists \"most people can understand them\" at 4 years without the mark. Its 2 to 3 years check asks whether by 2½ years the child uses many words that people outside the family can understand, and by 3 years speaks clearly so that everyone can understand.", refs: ["healthnz-he7012"], points: [60], seek: NZ_REVIEW },
+    ],
+    none: "No age found: the Canadian Paediatric Society.",
+  },
+  {
+    id: "stories", area: "speech", short: "Stories", title: "Telling stories",
+    intro: "Telling a story, made up or about something that happened. Stories get longer and clearer with age; each row says what the body expects.",
+    rows: [
+      { body: CDC, age: "5 years", kind: "list", what: "Tells a story they heard or made up with at least two events.", refs: ["cdc-milestone-checklists"], points: [60], seek: GEN_CDC },
+      { body: HSE, age: "By 3 years; by 5 years", kind: "most", what: "By 3 years: may have conversations and tell stories, which will not always make sense. By 5 years: may enjoy telling short stories with a beginning, middle and end that mostly make sense.", refs: ["hse-milestones-3-5y"], points: [36, 60], seek: GEN_HSE },
+      { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: tells stories. 4 to 5 years: tells longer stories.", refs: [AAP34, AAP45], range: [36, 60] },
+      { body: CPS, age: "4 years", kind: "most", what: "Make up and tell simple stories.", refs: ["cps-childs-development"], points: [48], seek: GEN_CPS },
+      { body: SE, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: can tell short stories. 4 to 5 years: likes to tell their own stories.", refs: ["se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [36, 60] },
+      { body: NZ, age: "Before school", kind: "check", what: "Its B4 School Check asks whether the child tells a long, clear story about things they have done (printed p. 107). The book gives no age for this check; it asks on the same page whether the child has had the 4-year-old immunisations. Its speech table lists telling stories at 5 years without its mark for a skill most children achieve.", refs: ["healthnz-he7012"], seek: NZ_CHECK, undrawn: "no age given for the check" },
+    ],
+    none: "",
+  },
+  {
+    id: "colours", area: "thinking", short: "Colours", title: "Naming colours",
+    intro: "Naming colours correctly. Bodies differ in how many; each row says.",
+    rows: [
+      { body: CDC, age: "30 months; 4 years", kind: "list", what: "30 months: shows they know at least one colour, like pointing to a red crayon when asked which one is red. 4 years: names a few colours of items.", refs: ["cdc-milestone-checklists"], points: [30, 48], seek: GEN_CDC },
+      { body: HPB, age: "63.5 months", kind: "p90", what: "When shown red, blue, green and yellow blocks one at a time, names at least 3 colours correctly (\"Names 3 colours\"). Past 5 years, so not drawn.", refs: ["hpb-health-booklet"], seek: GEN_HPB, undrawn: PAST },
+      { body: HSE, age: "By 4 years", kind: "most", what: "Can name some colours.", refs: ["hse-milestones-3-5y"], points: [48], seek: GEN_HSE },
+      { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: correctly names some colours. 4 to 5 years: correctly names at least four colours.", refs: [AAP34, AAP45], range: [36, 60] },
+      { body: CPS, age: "3 years", kind: "most", what: "Name body parts and colours.", refs: ["cps-childs-development"], points: [36], seek: GEN_CPS },
+      { body: SE, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: recognises and can name the most common colours. 4 to 5 years: can tell apart and name at least four colours.", refs: ["se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [36, 60] },
+      { body: NZ, age: "4 years; 5 years", kind: "most", what: "Its speech and language table marks these as skills most children achieve by the age shown. 4 years: can name at least 1 colour. 5 years: can name at least 4 colours.", refs: ["healthnz-he7012"], points: [48, 60], seek: NZ_REVIEW },
+    ],
+    none: "",
+  },
+  {
+    id: "counting", area: "thinking", short: "Counting", title: "Counting",
+    intro: "Counting objects or saying numbers in order. Saying numbers by rote and counting objects are different steps; each row says which.",
+    rows: [
+      { body: CDC, age: "5 years", kind: "list", what: "Counts to 10.", refs: ["cdc-milestone-checklists"], points: [60], seek: GEN_CDC },
+      { body: HPB, age: "52 months; 64 months", kind: "p90", what: "52 months: counts from 1 to 10 in the right order (\"Rote counts to 10\"). 64 months: places and counts 3, 1 and 5 blocks when asked (\"Places and counts\"); past 5 years, so not drawn.", refs: ["hpb-health-booklet"], points: [52], seek: GEN_HPB },
+      { body: HSE, age: "By 5 years", kind: "most", what: "Will know numbers from 1 to 10.", refs: ["hse-milestones-3-5y"], points: [60], seek: GEN_HSE },
+      { body: AAP, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: understands the concept of counting and may know a few numbers. 4 to 5 years: can count 10 or more objects.", refs: [AAP34, AAP45], range: [36, 60] },
+      { body: CPS, age: "4 years", kind: "most", what: "Understand counting.", refs: ["cps-childs-development"], points: [48], seek: GEN_CPS },
+      { body: SE, age: "3 to 4 years; 4 to 5 years", kind: "typ", what: "3 to 4 years: counts two to three objects, and often many more. 4 to 5 years: can count ten blocks on a table.", refs: ["se-1177-utveckling-3-4y", "se-1177-utveckling-4-5y"], range: [36, 60] },
+    ],
+    none: "",
+  },
+  {
+    id: "pretend", area: "social", short: "Pretend play", title: "Pretend play",
+    intro: "Playing make-believe: using one thing as another, or pretending to be someone else. It begins before 2 years and grows richer.",
+    rows: [
+      { body: CDC, age: "30 months; 4 years", kind: "list", what: "30 months: uses things to pretend, like feeding a block to a doll as if it were food. 4 years: pretends to be something else during play, such as a teacher, superhero or dog.", refs: ["cdc-milestone-checklists"], points: [30, 48], seek: GEN_CDC },
+      { body: HPB, age: "24.5 months", kind: "p90", what: "Plays imaginatively, like playing with a doll and pretending to comb its hair (\"Combs doll's hair\").", refs: ["hpb-health-booklet"], points: [24.5], seek: GEN_HPB },
+      { body: HSE, age: "By 3 years; by 4 years", kind: "most", what: "By 3 years: may play pretend. By 4 years: can pretend play.", refs: ["hse-milestones-3-5y"], points: [36, 48], seek: GEN_HSE },
+      { body: AAP, age: "2 years; 3 to 4 years", kind: "typ", what: "By 2 years: begins make-believe play. 3 to 4 years: engages in imaginative play and is increasingly inventive in fantasy play; it lists not engaging in fantasy play among signs to raise.", refs: ["aap-milestones-2y", AAP34], points: [24], range: [36, 48] },
+      { body: CPS, age: "24 months; 3 years", kind: "most", what: "24 months: begin make-believe play. 3 years: include animals, dolls and people in make-believe play.", refs: ["cps-childs-development"], points: [24, 36], seek: GEN_CPS },
+      { body: SE, age: "2 to 3 years", kind: "typ", what: "Plays pretend games with dolls, animals and people.", refs: ["se-1177-utveckling-2-3y"], range: [24, 36] },
+      { body: UNI, age: "2 years", kind: "undef", what: "Plays simple make-believe games.", refs: ["unicef-milestones-2y"], points: [24] },
+    ],
+    none: "",
+  },
+  {
+    id: "turns", area: "social", short: "Taking turns", title: "Taking turns",
+    intro: "Taking turns and following simple rules when playing with other children.",
+    rows: [
+      { body: CDC, age: "5 years", kind: "list", what: "Follows rules or takes turns when playing games with other children.", refs: ["cdc-milestone-checklists"], points: [60], seek: GEN_CDC },
+      { body: HSE, age: "By 4 years; by 5 years", kind: "most", what: "By 4 years: may share and take turns when playing with other children, and can take turns in games with simple rules. By 5 years: gets better at taking turns and sharing, but still needs encouragement from time to time.", refs: ["hse-milestones-3-5y"], points: [48, 60], seek: GEN_HSE },
+      { body: CPS, age: "3 years", kind: "most", what: "Begin to take turns.", refs: ["cps-childs-development"], points: [36], seek: GEN_CPS },
+      { body: SE, age: "4 to 5 years", kind: "typ", what: "Can cooperate, compromise and wait for their turn better than before.", refs: ["se-1177-utveckling-4-5y"], range: [48, 60] },
+    ],
+    none: "Not comparable: the American Academy of Pediatrics says at 3 to 4 years that children cooperate with other children and share. Seek-advice line only: Singapore's 4 to 6 years checklist asks parents to tell the doctor if the child is unable to sit through, follow instructions and take turns when playing.",
+    noneRefs: [AAP34, "hpb-health-booklet"],
+  },
+];
+
+/** Age bands for the 2 to 5 years "By age" page; the last includes its end. */
+export const BANDS_2_5: Band[] = [
+  { id: "y2-3", from: 24, to: 36, title: "2 to 3 years", span: "From 2 years up to, not including, 3 years." },
+  { id: "y3-4", from: 36, to: 48, title: "3 to 4 years", span: "From 3 years up to, not including, 4 years." },
+  { id: "y4-5", from: 48, to: 60, title: "4 to 5 years", span: "From 4 years up to and including 5 years." },
+];
+
+export interface BandView2 { band: Band; groups: { section: Section; rows: Row[] }[]; seek: { section: Section; row: Row }[] }
+
+/** For each band: the rows of each milestone whose ages fall in it. rowInBand treats a band's end as included only
+ *  for the last band of the birth to 2 years pages; here the 60 month end is checked explicitly. */
+export function byAge2(): BandView2[] {
+  const inB = (r: Row, b: Band) => rowInBand(r, b) || (b.to === 60 && (r.points ?? []).includes(60));
+  return BANDS_2_5.map((band) => ({
+    band,
+    groups: SECTIONS_2_5.map((section) => ({ section, rows: section.rows.filter((r) => inB(r, band)) })).filter((g) => g.rows.length),
+    seek: SECTIONS_2_5.flatMap((section) => section.rows.filter((r) => seekInBand(r, band).length).map((row) => ({ section, row }))),
+  }));
+}
+
+/** Rows with no age on the scale. */
+export const undated2 = (): { section: Section; row: Row }[] =>
+  SECTIONS_2_5.flatMap((section) => section.rows.filter((r) => !r.range && !r.points?.length).map((row) => ({ section, row })));
+
+/** Every reference id these rows use, in order of first use. */
+export function citationOrder2(): string[] {
+  const seen: string[] = [];
+  for (const s of SECTIONS_2_5) {
+    for (const r of s.rows) for (const id of r.refs) if (!seen.includes(id)) seen.push(id);
+    for (const id of s.noneRefs ?? []) if (!seen.includes(id)) seen.push(id);
+  }
+  return seen;
+}

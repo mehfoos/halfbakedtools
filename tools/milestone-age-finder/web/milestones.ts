@@ -341,5 +341,10 @@ export function byAge(): BandView[] {
 export const undated = (): { section: Section; row: Row }[] =>
   SECTIONS.flatMap((section) => section.rows.filter((r) => !r.range && !r.points?.length).map((row) => ({ section, row })));
 
-/** Position on the scale, as a CSS percentage. */
-export const pct = (months: number): string => `${Math.round((months / MAX_MONTHS) * 10000) / 100}%`;
+/** A scale's span in months: birth to 2 years on the first pages, 2 to 5 years on the later ones. */
+export interface Span { from: number; to: number; label: string }
+export const SPAN_0_2: Span = { from: 0, to: MAX_MONTHS, label: "0 to 24 months" };
+
+/** Position on a scale, as a CSS percentage. */
+export const pctOn = (months: number, span: Span): string => `${Math.round(((months - span.from) / (span.to - span.from)) * 10000) / 100}%`;
+export const pct = (months: number): string => pctOn(months, SPAN_0_2);
