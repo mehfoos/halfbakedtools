@@ -39,6 +39,8 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   let gen = 0;                                              // goes up each time a setting changes
   const options = new Map<number, Option>();
   const hidden = new Set<number>();                         // options unticked in "Compare options"
+  const names = new Map<number, string>();                  // names the person gave options ("More" > "Rename"); kept only while the page is open
+  const nameOf = (k: number) => names.get(k) ?? `Option ${k}`;
   let added = 0;                                            // options added by the current search
   let worker: Worker | null = null;
 
@@ -57,7 +59,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
 
   function optionHtml(plan: Plan, k: number, items: ReturnType<App["items"]>, ex: ReturnType<App["items"]>, rep: Report) {
     return `<article class="result" data-plan="${k}">
-          <h3><span>Option ${k}</span><span class="result-actions"><button type="button" class="small" data-edit="${k}">Adjust in builder</button> <details class="more-menu"><summary class="small">More</summary><div class="more-menu-list"><button type="button" class="small" data-export="${k}">Export plan as HTML</button><p class="small muted sans">One file you can keep and open offline: the foods, results, ${app.s.recipesOnly ? "recipes, " : ""}notes and references.</p></div></details> <button type="button" class="small icon-btn" data-remove="${k}" aria-label="Delete option ${k}" title="Delete this option"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></span></h3>
+          <h3><span class="opt-name">${esc(nameOf(k))}</span><span class="result-actions"><button type="button" class="small" data-edit="${k}">Adjust in builder</button> <details class="more-menu"><summary class="small">More</summary><div class="more-menu-list"><button type="button" class="small" data-rename="${k}">Rename</button><button type="button" class="small" data-export="${k}">Export plan as HTML</button><p class="small muted sans">One file you can keep and open offline: the foods, results, ${app.s.recipesOnly ? "recipes, " : ""}notes and references.</p></div></details> <button type="button" class="small icon-btn" data-remove="${k}" aria-label="Delete option ${k}" title="Delete this option"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></span></h3>
           <p class="small muted sans earlier" hidden>Found with earlier settings; its values are as worked out then.</p>
           <p class="small muted sans day-note">Amounts are totals for the whole day, to spread across meals and snacks as you like.</p>
           <ul class="ingredients">${items.map((i) => `<li><b>${esc(i.food.name)}</b>${i.food.recipeId ? ' <span class="tag">recipe</span>' : ""} · ${esc(describeAmount(i.food, i.grams))} · <span class="kcal">${int(Math.round(((i.food.per100g.energy ?? 0) * i.grams) / 100))} kcal</span></li>`).join("")}</ul>
@@ -95,10 +97,10 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   function renderCompare() {
     compareBox.hidden = !options.size;
     const all = [...options.entries()];
-    compareTicks.innerHTML = all.map(([k]) => `<label><input type="checkbox" value="${k}" ${hidden.has(k) ? "" : "checked"} /><span>Option ${k}</span></label>`).join("");
+    compareTicks.innerHTML = all.map(([k]) => `<label><input type="checkbox" value="${k}" ${hidden.has(k) ? "" : "checked"} /><span>${esc(nameOf(k))}</span></label>`).join("");
     const list = all.filter(([k]) => !hidden.has(k));
     if (!list.length) { compareGrid.innerHTML = `<p class="small muted sans">Tick an option above to compare it.</p>`; compareTable.innerHTML = ""; return; }
-    const head = `<thead><tr><th scope="col"><span class="sr-only">Target</span></th>${list.map(([k, o]) => `<th scope="col">Option ${k}${o.gen !== gen ? '<br><span class="summary-note">earlier settings</span>' : ""}</th>`).join("")}</tr></thead>`;
+    const head = `<thead><tr><th scope="col"><span class="sr-only">Target</span></th>${list.map(([k, o]) => `<th scope="col">${esc(nameOf(k))}${o.gen !== gen ? '<br><span class="summary-note">earlier settings</span>' : ""}</th>`).join("")}</tr></thead>`;
     const keys = ORDER.filter((key) => list.some(([, o]) => { const r = o.rep.byKey.get(key); return r && (r.min !== undefined || r.max !== undefined) && r.status !== "unassessed"; }));
     const groupOf = (key: string) => GROUPS.find((g) => g.keys.includes(key))?.title ?? "Energy and main nutrients";
     let lastGroup = "";
@@ -267,16 +269,46 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       const k = Number(exp.dataset.export);
       const o = options.get(k), article = exp.closest("article.result") as HTMLElement | null;
       exp.closest("details")?.removeAttribute("open");
-      if (o && article) exportOption(app, charts, k, article, o.ctx);
+      if (o && article) exportOption(app, charts, k, article, o.ctx, names.get(k));
+    }
+    const ren = target.closest("button[data-rename]") as HTMLButtonElement | null;
+    if (ren) {
+      ren.closest("details")?.removeAttribute("open");
+      startRename(Number(ren.dataset.rename));
     }
     const remove = target.closest("button[data-remove]") as HTMLButtonElement | null;
     if (remove) {
       const k = Number(remove.dataset.remove);
-      options.delete(k); hidden.delete(k);
+      options.delete(k); hidden.delete(k); names.delete(k);
       target.closest("article.result")?.remove();
       renderCompare(); label();
     }
   });
+  /** "Rename": the option's name becomes a text box; Enter or leaving the box keeps the new name, Escape keeps the old one. An empty name goes back to "Option k". */
+  function startRename(k: number) {
+    const span = results.querySelector(`article[data-plan="${k}"] .opt-name`) as HTMLElement | null;
+    if (!span || span.querySelector("input")) return;
+    const input = document.createElement("input");
+    input.type = "text"; input.maxLength = 40; input.value = nameOf(k); input.className = "opt-rename";
+    input.setAttribute("aria-label", `New name for ${nameOf(k)}`);
+    span.replaceChildren(input);
+    input.focus(); input.select();
+    let done = false;
+    const end = (keep: boolean) => {
+      if (done) return;
+      done = true;
+      const v = input.value.replace(/\s+/g, " ").trim();
+      if (keep) { if (v && v !== `Option ${k}`) names.set(k, v); else names.delete(k); }
+      span.textContent = nameOf(k);
+      results.querySelector<HTMLButtonElement>(`article[data-plan="${k}"] button[data-remove]`)?.setAttribute("aria-label", `Delete ${nameOf(k)}`);
+      renderCompare();
+    };
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); end(true); }
+      else if (e.key === "Escape") { e.preventDefault(); end(false); }
+    });
+    input.addEventListener("blur", () => end(true));
+  }
   compareTicks.addEventListener("change", (e) => {
     const box = e.target as HTMLInputElement;
     if (box.checked) hidden.delete(Number(box.value)); else hidden.add(Number(box.value));
@@ -291,7 +323,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       vitdBox.checked = app.s.vitaminD;
       recipesBox.checked = app.s.recipesOnly;
       results.innerHTML = ""; notes.innerHTML = ""; prompt.hidden = true;
-      options.clear(); hidden.clear(); renderCompare(); label();
+      options.clear(); hidden.clear(); names.clear(); renderCompare(); label();
     },
   };
 }

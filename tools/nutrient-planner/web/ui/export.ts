@@ -57,14 +57,14 @@ function optionBody(app: App, charts: Charts, article: HTMLElement): string {
 }
 
 /** Builds the page for option `k` and starts the download. */
-export function exportOption(app: App, charts: Charts, k: number, article: HTMLElement, ctx: ExportContext) {
+export function exportOption(app: App, charts: Charts, k: number, article: HTMLElement, ctx: ExportContext, name?: string) {
   const methodsUrl = new URL(app.root.dataset.methodsUrl ?? "methods/", location.href);
   const planner = new URL("../", methodsUrl).href;
   const methods = methodsUrl.href;
   const status = (tool as { status?: string }).status ?? "not stated";
   const date = ctx.when.toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" });
   const saved = new Date().toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" });
-  const body = `<h1>Nutrient plan: option ${k}</h1>
+  const body = `<h1>Nutrient plan: ${esc(name ?? `option ${k}`)}</h1>
     <p class="lede sans">From the <a href="${esc(planner)}">Half-Baked Tools nutrient planner</a>. Found on ${esc(date)}; saved as this file on ${esc(saved)}.
     This file works offline: everything below, including the reference list, is inside it. The links to sources and to the site need an internet connection.</p>
     <p class="notice info">Information, not advice: these foods are measured against published nutrient recommendations. Ask a doctor or dietitian about your own diet. The nutrient planner's status is ${esc(status)}. How the results are worked out: <a href="${esc(methods)}">methods page</a>. <a href="${esc(ctx.settingsUrl)}">Open these settings on the site</a> (a new search there may suggest different foods).</p>
@@ -72,7 +72,7 @@ export function exportOption(app: App, charts: Charts, k: number, article: HTMLE
     <h2>The option</h2>
     ${optionBody(app, charts, article)}`;
   const entry = (id: string) => { const s = sources.find((x) => x.id === id); return s ? { n: number(id), html: entryHtml(s) } : undefined; };
-  const html = offlinePage({ title: `Nutrient plan, option ${k}`, css: pageCss(), rootId: "planner", body, references: referenceListHtml(citedIds(body), entry) });
+  const html = offlinePage({ title: `Nutrient plan, ${name ?? `option ${k}`}`, css: pageCss(), rootId: "planner", body, references: referenceListHtml(citedIds(body), entry) });
   const url = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url; a.download = exportFileName(k, new Date());

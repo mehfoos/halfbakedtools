@@ -86,6 +86,8 @@
 :is(#planner, #finder) .builder-table .amt { display: flex; gap: 6px; align-items: center; }
 :is(#planner, #finder) .builder-table input[type="number"] { width: 6em; padding: 3px 6px; }
 :is(#planner, #finder) .result-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+:is(#planner, #finder) .opt-rename { font-family: var(--serif); font-weight: 700; font-size: inherit; padding: 2px 6px; width: 16em; max-width: 100%; }
+:is(#planner, #finder) .more-menu-list button + button { margin-top: 6px; }
 /* "More" menu on a suggested option: a small button that opens a short list below it */
 :is(#planner, #finder) .result-actions { align-items: flex-start; }
 :is(#planner, #finder) .more-menu { position: relative; margin: 0; background: none; }
