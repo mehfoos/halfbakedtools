@@ -7,6 +7,8 @@ import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
 import MRow from "../components/MRow.astro";
 import Scale from "../components/Scale.astro";
+import GeneralSeek from "../components/GeneralSeek.astro";
+import Folds from "../components/Folds.astro";
 import { SECTIONS, KINDS, AREAS, type Area } from "../web/milestones.ts";
 const areas = Object.keys(AREAS) as Area[];
 const inArea = (a: Area) => SECTIONS.filter((s) => s.area === a);
@@ -16,6 +18,7 @@ const methods = `${base}tools/milestone-age-finder/methods/`;
 const byAge = `${base}tools/milestone-age-finder/by-age/`;
 ---
 <ToolLayout slug="milestone-age-finder" page="index">
+  <div class="ms-page">
   <h1>When do children reach their early milestones?</h1>
   <p class="lede">The ages that public health and professional bodies publish for {SECTIONS.length} milestones in {areas.length} areas of development, side by side, from birth to 2 years. Each age is shown with what that body means by it, because they do not mean the same thing.</p>
 
@@ -48,17 +51,27 @@ const byAge = `${base}tools/milestone-age-finder/by-age/`;
     </ul>
   </details>
 
+  <GeneralSeek rows={SECTIONS.flatMap((s) => s.rows)} />
+
   {areas.map((a) => (<Fragment>
   <h2 class="area-h" id={`area-${a}`}>{AREAS[a].title}</h2>
+  <button type="button" class="allbtn" hidden>Open all</button>
   {inArea(a).map((s) => (
     <section class="ms" id={s.id}>
-      <h3>{s.title}</h3>
+      <details class="fold">
+      <summary>
+        <h3>{s.title}</h3>
+        <span class="count">{s.rows.length} {s.rows.length === 1 ? "body" : "bodies"} · tap to open</span>
+      </summary>
+      <div class="fold-body">
       <p class="sans intro">{s.intro}</p>
       <Scale />
       <ol class="mrows">
         {s.rows.map((r) => <MRow r={r} />)}
       </ol>
       <p class="small sans foot">{s.none} {s.noneRefs && <span class="cites" set:html={cite(...s.noneRefs)} />}</p>
+      </div>
+      </details>
     </section>
   ))}
   </Fragment>))}
@@ -66,6 +79,8 @@ const byAge = `${base}tools/milestone-age-finder/by-age/`;
   <Caveat kind="translated">Bodies that publish in Danish, Dutch, French, German, Spanish or Swedish are given here in this site's own English. Every row is this site's short description of what the body says, not the body's own sentence; the body's page is in the reference list.</Caveat>
 
   <p class="small sans about-line">How the ages were chosen and checked, which bodies give no age, and what is not covered yet: <a href={methods}>Methods and sources</a>.</p>
+  </div>
+  <Folds />
 </ToolLayout>
 
 <style>
@@ -78,9 +93,7 @@ const byAge = `${base}tools/milestone-age-finder/by-age/`;
   details.means summary { cursor: pointer; font-weight: 700; }
   details.means ul { padding-left: 0; list-style: none; margin: 10px 0 4px; }
   details.means li { margin: 0 0 8px; font-size: 0.93rem; }
-  .ms { margin-top: 34px; }
-  .ms > h3 { border-bottom: 2px solid var(--line); padding-bottom: 4px; margin: 0 0 6px; font-size: 1.3rem; }
-  .area-h { margin-top: 44px; font-size: 1.6rem; }
+  .area-h { margin-top: 44px; }
   .toc-area { grid-column: 1 / -1; margin: 6px 0 0; font-weight: 700; }
   .intro { margin: 0 0 8px; font-size: 0.95rem; }
   .mrows { list-style: none; padding: 0; margin: 0; }

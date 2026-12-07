@@ -108,3 +108,13 @@ test("every row with an age is in at least one band, and every other row is list
   const seekCount = views.reduce((n, v) => n + v.seek.length, 0);
   assert.ok(seekCount >= rows.filter(({ r }) => r.seekAt).length);
 });
+
+test("general seek-advice lines are kept once, apart from the rows", async () => {
+  const { GENERAL } = await import("./milestones.ts");
+  const { SECTIONS_2_5 } = await import("./older.ts");
+  for (const s of [...SECTIONS, ...SECTIONS_2_5]) for (const r of s.rows) {
+    const where = `${s.id}, ${r.body}`;
+    if (r.general) assert.equal(GENERAL[r.general].body, r.body, `${where}: general line is another body's`);
+    for (const g of Object.values(GENERAL)) assert.ok(!(r.seek ?? "").includes(g.text), `${where}: a general line is repeated on the row`);
+  }
+});

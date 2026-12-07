@@ -22,6 +22,8 @@ export interface Row {
   body: string; age: string; kind: Kind; what: string; refs: string[];
   range?: [number, number]; points?: number[]; ticks?: number[];
   seek?: string; seekAt?: number[];
+  /** A seek-advice line the body gives once for its whole list or table (GENERAL); shown once per page, not on the row. */
+  general?: GeneralId;
   /** Why a row with an age has no marks on the scale, for example an age given in weeks. */
   undrawn?: string;
 }
@@ -38,14 +40,25 @@ export interface Section { id: string; area: Area; short: string; title: string;
 /** The scale drawn beside each row runs from birth to this age. */
 export const MAX_MONTHS = 24;
 
-const GEN_CDC = "For every item on its lists: talk with the doctor if the child is not meeting one or more milestones.";
-const GEN_HPB = "For every item on its lists: discuss with the doctor any milestone the child has not achieved.";
-const GEN_CPS = "For the whole table: speak with the doctor about any concern, or if the child seems behind in more than one area.";
-const HPB_12 = `${GEN_HPB} Also: tell the doctor if the child does not babble, point or use gestures by 12 months.`;
-const HPB_12_18 = `${GEN_HPB} Also: tell the doctor if the child does not babble, point or use gestures by 12 months, or does not speak a single word by 18 months.`;
-const NZ_SEEK = "For each check: talk to the Well Child Tamariki Ora provider or doctor if you think the child is not seeing or hearing well.";
-
-const NZ_REVIEW = "For each skill in its speech and language table: ask the Well Child Tamariki Ora nurse or doctor for a review if the child has not achieved it by the age shown.";
+// Seek-advice lines a body gives once for its whole list or table, not for one skill. Each page shows them once, in a box
+// near the top (components/GeneralSeek.astro); rows carry only a key to them. Owner's decision, 7 Dec 2026.
+export type GeneralId = "cdc" | "hpb" | "cps" | "hse" | "nz-check" | "nz-table";
+export const GENERAL: Record<GeneralId, { body: string; text: string }> = {
+  cdc: { body: "CDC (USA)", text: "For every item on its lists: talk with the doctor if the child is not meeting one or more milestones." },
+  hpb: { body: "Health Promotion Board (Singapore)", text: "For every item on its lists: discuss with the doctor any milestone the child has not achieved." },
+  cps: { body: "Canadian Paediatric Society", text: "For the whole table: speak with the doctor about any concern, or if the child seems behind in more than one area." },
+  hse: { body: "HSE (Ireland)", text: "For the whole page: contact the GP or public health nurse if you are concerned about the child's development, or if the child loses skills they had before." },
+  "nz-check": { body: "Health New Zealand", text: "For each check: talk to the Well Child Tamariki Ora provider or doctor if you think the child is not seeing or hearing well." },
+  "nz-table": { body: "Health New Zealand", text: "For each skill in its speech and language table: ask the Well Child Tamariki Ora nurse or doctor for a review if the child has not achieved it by the age shown." },
+};
+/** The general lines used by these rows, in order of first use, each with the references of the rows that use it. */
+export function generalLines(rows: Row[]): { id: GeneralId; body: string; text: string; refs: string[] }[] {
+  const out = new Map<GeneralId, Set<string>>();
+  for (const r of rows) if (r.general) { if (!out.has(r.general)) out.set(r.general, new Set()); r.refs.forEach((x) => out.get(r.general!)!.add(x)); }
+  return [...out].map(([id, refs]) => ({ id, ...GENERAL[id], refs: [...refs] }));
+}
+const HPB_12 = "Tell the doctor if the child does not babble, point or use gestures by 12 months.";
+const HPB_12_18 = "Tell the doctor if the child does not babble, point or use gestures by 12 months, or does not speak a single word by 18 months.";
 
 export const SECTIONS: Section[] = [
   {
@@ -53,11 +66,11 @@ export const SECTIONS: Section[] = [
     intro: "Bodies mean slightly different things: staying seated when placed upright, with or without the hands for balance. Getting into a sitting position unaided is a later skill and is not shown here.",
     rows: [
       { body: "World Health Organization", age: "3.8 to 9.2 months", kind: "bounds", what: "\"Sitting without support\". WHO's 50th percentile is 5.9 months and its 90th is 7.5.", refs: ["who-motor-windows-table", "who-motor-percentiles-table"], range: [3.8, 9.2], ticks: [5.9, 7.5] },
-      { body: "Health Promotion Board (Singapore)", age: "7.5 months", kind: "p90", what: "Sits alone for more than 5 seconds without props; hands may rest on the legs or the floor.", refs: ["hpb-health-booklet"], points: [7.5], seek: GEN_HPB },
-      { body: "CDC (USA)", age: "9 months", kind: "list", what: "\"Sits without support\". CDC has no list between 6 and 9 months.", refs: ["cdc-milestone-checklists", "cdc-checklists-key-points"], points: [9], seek: GEN_CDC },
+      { body: "Health Promotion Board (Singapore)", age: "7.5 months", kind: "p90", what: "Sits alone for more than 5 seconds without props; hands may rest on the legs or the floor.", refs: ["hpb-health-booklet"], points: [7.5], general: "hpb" },
+      { body: "CDC (USA)", age: "9 months", kind: "list", what: "\"Sits without support\". CDC has no list between 6 and 9 months.", refs: ["cdc-milestone-checklists", "cdc-checklists-key-points"], points: [9], general: "cdc" },
       { body: "HSE (Ireland)", age: "7 months", kind: "avg", what: "May be able to sit without support.", refs: ["hse-milestones-7-12m"], points: [7], seek: "Contact the GP or public health nurse if the baby is not sitting independently at 8 months.", seekAt: [8] },
       { body: "American Academy of Pediatrics", age: "6 to 8 months", kind: "typ", what: "Stays sitting without leaning on the arms when placed upright.", refs: ["aap-movement-4-7m", "aap-movement-8-12m"], range: [6, 8], seek: "Tell the paediatrician if the baby is not sitting unaided by 9 months.", seekAt: [9] },
-      { body: "Canadian Paediatric Society", age: "End of 8 months", kind: "most", what: "Sit on their own.", refs: ["cps-childs-development"], points: [8], seek: GEN_CPS },
+      { body: "Canadian Paediatric Society", age: "End of 8 months", kind: "most", what: "Sit on their own.", refs: ["cps-childs-development"], points: [8], general: "cps" },
       { body: "BIÖG (Germany)", age: "10 months", kind: "all", what: "Sits freely, with both hands free for play.", refs: ["bioeg-bewegungsentwicklung", "bioeg-infografik-motorik"], points: [10] },
       { body: "1177 (Sweden)", age: "6 to 8 months", kind: "typ", what: "Many children can sit for a while without support.", refs: ["se-1177-utveckling-6-12m"], range: [6, 8] },
       { body: "Danish Health Authority", age: "6 to 8 months", kind: "typ", what: "Practising sitting unaided, only briefly at first.", refs: ["sst-sunde-boern-2019"], range: [6, 8] },
@@ -80,7 +93,7 @@ export const SECTIONS: Section[] = [
       { body: "Danish Health Authority", age: "9 to 12 months", kind: "typ", what: "Gets up on all fours and may begin to crawl: some at 9 months, others a little later. Some skip crawling.", refs: ["sst-sunde-boern-2019"], range: [9, 12] },
       { body: "Netherlands Youth Institute (NJi)", age: "About 6 months", kind: "typ", what: "Around this time many babies begin to crawl, often on the tummy first. Some shuffle sitting; some skip it.", refs: ["nji-baby-motoriek"], points: [6] },
       { body: "UNICEF", age: "9 months (starting)", kind: "undef", what: "Starting to crawl.", refs: ["unicef-milestones-9m"], points: [9] },
-      { body: "Canadian Paediatric Society", age: "Listed at 12 to 14 months", kind: "most", what: "Crawl on hands and knees, or scoot on their bottom. This is an age at which most can, not when crawling starts.", refs: ["cps-childs-development"], range: [12, 14], seek: GEN_CPS },
+      { body: "Canadian Paediatric Society", age: "Listed at 12 to 14 months", kind: "most", what: "Crawl on hands and knees, or scoot on their bottom. This is an age at which most can, not when crawling starts.", refs: ["cps-childs-development"], range: [12, 14], general: "cps" },
       { body: "Uruguay (¡Hola, bebé!)", age: "8 to 12 months", kind: "typ", what: "In this age band the baby begins to crawl; some babies do not crawl, which it calls normal.", refs: ["ucc-hola-bebe"], range: [8, 12] },
     ],
     none: "No age found: Santé publique France; Health New Zealand's Well Child book.",
@@ -90,9 +103,9 @@ export const SECTIONS: Section[] = [
     intro: "Standing alone, without holding on. Pulling up to stand and standing while holding on come earlier and are not shown here.",
     rows: [
       { body: "World Health Organization", age: "6.9 to 16.9 months", kind: "bounds", what: "\"Standing alone\". WHO's 50th percentile is 10.8 months, its 75th 12.0 and its 90th 13.4.", refs: ["who-motor-windows-table", "who-motor-percentiles-table"], range: [6.9, 16.9], ticks: [10.8, 13.4] },
-      { body: "Health Promotion Board (Singapore)", age: "14.5 months", kind: "p90", what: "Stands alone for 10 seconds or more without holding on.", refs: ["hpb-health-booklet"], points: [14.5], seek: GEN_HPB },
+      { body: "Health Promotion Board (Singapore)", age: "14.5 months", kind: "p90", what: "Stands alone for 10 seconds or more without holding on.", refs: ["hpb-health-booklet"], points: [14.5], general: "hpb" },
       { body: "HSE (Ireland)", age: "11 months", kind: "avg", what: "May stand alone.", refs: ["hse-milestones-7-12m", "hse-milestones-1-2y"], points: [11], seek: "Contact the GP or public health nurse if the toddler is not standing independently at 16 months.", seekAt: [16] },
-      { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Stand briefly without support.", refs: ["cps-childs-development"], range: [12, 14], seek: GEN_CPS },
+      { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Stand briefly without support.", refs: ["cps-childs-development"], range: [12, 14], general: "cps" },
       { body: "1177 (Sweden)", age: "10 to 12 months", kind: "typ", what: "Children usually have fairly good balance and can stand a short while without support.", refs: ["se-1177-utveckling-6-12m"], range: [10, 12] },
       { body: "Danish Health Authority", age: "9 to 12 months", kind: "typ", what: "Practises standing without support.", refs: ["sst-sunde-boern-2019"], range: [9, 12] },
     ],
@@ -103,11 +116,11 @@ export const SECTIONS: Section[] = [
     intro: "The skill differs from body to body: first steps, a few steps, walking without holding on, walking well. Each row says which. The American Academy of Pediatrics says most children go from first steps to confident walking within days; the Netherlands Youth Institute says walking stays wobbly for the first weeks.",
     rows: [
       { body: "World Health Organization", age: "8.2 to 17.6 months", kind: "bounds", what: "\"Walking alone\". WHO's 50th percentile is 12.0 months and its 90th is 14.4.", refs: ["who-motor-windows-table", "who-motor-percentiles-table"], range: [8.2, 17.6], ticks: [12.0, 14.4] },
-      { body: "CDC (USA)", age: "15 months; 18 months", kind: "list", what: "15 months: takes a few steps on their own. 18 months: walks without holding on to anyone or anything.", refs: ["cdc-milestone-checklists", "cdc-checklists-key-points"], points: [15, 18], seek: GEN_CDC },
-      { body: "Health Promotion Board (Singapore)", age: "16 months", kind: "p90", what: "Walks well with good balance and rarely falls. It has no item for first steps.", refs: ["hpb-health-booklet"], points: [16], seek: GEN_HPB },
+      { body: "CDC (USA)", age: "15 months; 18 months", kind: "list", what: "15 months: takes a few steps on their own. 18 months: walks without holding on to anyone or anything.", refs: ["cdc-milestone-checklists", "cdc-checklists-key-points"], points: [15, 18], general: "cdc" },
+      { body: "Health Promotion Board (Singapore)", age: "16 months", kind: "p90", what: "Walks well with good balance and rarely falls. It has no item for first steps.", refs: ["hpb-health-booklet"], points: [16], general: "hpb" },
       { body: "HSE (Ireland)", age: "12 months; 14 months", kind: "avg", what: "12 months: may take first steps without help. 14 months: will start to walk independently.", refs: ["hse-milestones-7-12m", "hse-milestones-1-2y"], points: [12, 14], seek: "Contact the GP or public health nurse if the toddler is not walking independently at 20 months, or cannot walk steadily at 24 months.", seekAt: [20, 24] },
       { body: "American Academy of Pediatrics", age: "Around the first birthday", kind: "typ", what: "Many babies take their first steps then; it says walking earlier or later is normal.", refs: ["aap-movement-8-12m"], points: [12] },
-      { body: "Canadian Paediatric Society", age: "12 to 14 months; 18 months", kind: "most", what: "12 to 14 months: walks holding a hand and may take 2 or 3 steps alone. 18 months: walks without help.", refs: ["cps-childs-development"], range: [12, 14], points: [18], seek: GEN_CPS },
+      { body: "Canadian Paediatric Society", age: "12 to 14 months; 18 months", kind: "most", what: "12 to 14 months: walks holding a hand and may take 2 or 3 steps alone. 18 months: walks without help.", refs: ["cps-childs-development"], range: [12, 14], points: [18], general: "cps" },
       { body: "BIÖG (Germany)", age: "9 to 18 months; all by 20 months", kind: "all", what: "Some children begin to walk freely at 9 months, others not until 18. It says all normally developing children walk freely and safely by 20 months.", refs: ["bioeg-bewegungsentwicklung", "bioeg-infografik-motorik"], range: [9, 18], points: [20] },
       { body: "Netherlands Youth Institute (NJi)", age: "Around 18 months", kind: "typ", what: "Most children walk without holding on around this age, after walking holding a hand between 8 and 15 months.", refs: ["nji-baby-motoriek"], points: [18] },
       { body: "Santé publique France", age: "16 to 18 months", kind: "avg", what: "Begins to walk alone. An example it quotes from the French child health record of what babies on average can begin to do.", refs: ["spf-etapes"], range: [16, 18] },
@@ -122,8 +135,8 @@ export const SECTIONS: Section[] = [
     id: "babbling", area: "speech", short: "Babbling", title: "Babbling with consonants",
     intro: "Syllables made of a consonant and a vowel, alone or in strings, such as \"ba\", \"da\" or \"mamama\", said without meaning. Cooing and vowel sounds come earlier and are not shown here.",
     rows: [
-      { body: "Health Promotion Board (Singapore)", age: "10 months", kind: "p90", what: "\"Says single syllables\": sounds made of a consonant and a vowel, like \"ba\", \"da\", \"ga\", \"ma\".", refs: ["hpb-health-booklet"], points: [10], seek: HPB_12, seekAt: [12] },
-      { body: "CDC (USA)", age: "9 months", kind: "list", what: "Makes different sounds like \"mamamama\" and \"babababa\".", refs: ["cdc-milestone-checklists"], points: [9], seek: GEN_CDC },
+      { body: "Health Promotion Board (Singapore)", age: "10 months", kind: "p90", what: "\"Says single syllables\": sounds made of a consonant and a vowel, like \"ba\", \"da\", \"ga\", \"ma\".", refs: ["hpb-health-booklet"], points: [10], seek: HPB_12, general: "hpb", seekAt: [12] },
+      { body: "CDC (USA)", age: "9 months", kind: "list", what: "Makes different sounds like \"mamamama\" and \"babababa\".", refs: ["cdc-milestone-checklists"], points: [9], general: "cdc" },
       { body: "HSE (Ireland)", age: "6 months; 8 months", kind: "avg", what: "6 months: makes babbling sounds such as \"baba\" and \"gagaga\". 8 months: may put babbling sounds together in a way that sounds like adult speech.", refs: ["hse-milestones-0-6m", "hse-milestones-7-12m"], points: [6, 8] },
       { body: "1177 (Sweden)", age: "4 to 6 months; 6 to 8 months", kind: "typ", what: "4 to 6 months: commonly babbles a consonant and a vowel, such as \"ba\", \"ga\". 6 to 8 months: many begin to babble with consonants, such as \"ma-ma-ma\" or \"ba-ba-ba\".", refs: ["se-1177-utveckling-0-6m", "se-1177-utveckling-6-12m"], range: [4, 8] },
       { body: "Danish Health Authority", age: "9 to 12 months", kind: "typ", what: "Babbles in two syllables, \"da-da\", \"ma-ma\", \"ba-ba\", often in conversation with the parents.", refs: ["sst-sunde-boern-2019"], range: [9, 12] },
@@ -136,12 +149,12 @@ export const SECTIONS: Section[] = [
     id: "name", area: "speech", short: "Their name", title: "Responding to their name",
     intro: "Turning, looking or making a sound when someone says the child's name. Some bodies list it under social development rather than language.",
     rows: [
-      { body: "CDC (USA)", age: "9 months", kind: "list", what: "Looks when you call their name (listed under social and emotional milestones).", refs: ["cdc-milestone-checklists"], points: [9], seek: GEN_CDC },
+      { body: "CDC (USA)", age: "9 months", kind: "list", what: "Looks when you call their name (listed under social and emotional milestones).", refs: ["cdc-milestone-checklists"], points: [9], general: "cdc" },
       { body: "HSE (Ireland)", age: "7 months; 12 months", kind: "avg", what: "7 months: may begin to recognise their name and respond with a look or noise. 12 months: may recognise and respond to their name more.", refs: ["hse-milestones-7-12m"], points: [7, 12] },
-      { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Come when called (respond to name).", refs: ["cps-childs-development"], range: [12, 14], seek: GEN_CPS },
+      { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Come when called (respond to name).", refs: ["cps-childs-development"], range: [12, 14], general: "cps" },
       { body: "1177 (Sweden)", age: "4 to 6 months; 6 to 8 months", kind: "typ", what: "4 to 6 months: many children react when they hear their name. 6 to 8 months: listed among what many begin to do.", refs: ["se-1177-utveckling-0-6m", "se-1177-utveckling-6-12m"], range: [4, 8] },
       { body: "UNICEF", age: "6 months", kind: "undef", what: "Will recognise and respond to their name.", refs: ["unicef-milestones-6m"], points: [6] },
-      { body: "Health New Zealand", age: "9 to 12 months", kind: "check", what: "Its 9 to 12 months check asks whether the child responds to their own name.", refs: ["healthnz-he7012"], range: [9, 12], seek: NZ_SEEK },
+      { body: "Health New Zealand", age: "9 to 12 months", kind: "check", what: "Its 9 to 12 months check asks whether the child responds to their own name.", refs: ["healthnz-he7012"], range: [9, 12], general: "nz-check" },
     ],
     none: "No age found: Singapore's checklists ask only whether the child responds to sounds such as their name being called, with no age. Uruguay's booklet tells parents to call the baby by name so it learns to respond, without an age for the skill.",
   },
@@ -149,8 +162,8 @@ export const SECTIONS: Section[] = [
     id: "waving", area: "speech", short: "Waving", title: "Waving bye-bye",
     intro: "Waving to say goodbye, at first copied. Bodies put it under language, gestures or social development.",
     rows: [
-      { body: "Health Promotion Board (Singapore)", age: "10.5 months", kind: "p90", what: "\"Waves bye-bye\" when you say bye-bye and wave, without their hands being touched.", refs: ["hpb-health-booklet"], points: [10.5], seek: HPB_12, seekAt: [12] },
-      { body: "CDC (USA)", age: "12 months", kind: "list", what: "Waves \"bye-bye\".", refs: ["cdc-milestone-checklists"], points: [12], seek: GEN_CDC },
+      { body: "Health Promotion Board (Singapore)", age: "10.5 months", kind: "p90", what: "\"Waves bye-bye\" when you say bye-bye and wave, without their hands being touched.", refs: ["hpb-health-booklet"], points: [10.5], seek: HPB_12, general: "hpb", seekAt: [12] },
+      { body: "CDC (USA)", age: "12 months", kind: "list", what: "Waves \"bye-bye\".", refs: ["cdc-milestone-checklists"], points: [12], general: "cdc" },
       { body: "HSE (Ireland)", age: "9 months; 10 months", kind: "avg", what: "9 months: copies actions such as a wave. 10 months: may use gestures such as clapping and waving.", refs: ["hse-milestones-7-12m"], points: [9, 10] },
       { body: "Santé publique France", age: "8 months; 11 months", kind: "avg", what: "8 months: begins to do \"les marionnettes\" (a hand-turning game) and to wave goodbye with the hand or arm. 11 months: likes to copy you (\"bravo\", \"au revoir\"). Examples it quotes from the French child health record of what babies on average can begin to do.", refs: ["spf-etapes"], points: [8, 11] },
       { body: "1177 (Sweden)", age: "10 to 12 months", kind: "typ", what: "Waves goodbye; listed among what many children commonly do at this age.", refs: ["se-1177-utveckling-6-12m"], range: [10, 12] },
@@ -162,12 +175,12 @@ export const SECTIONS: Section[] = [
     id: "pointing", area: "speech", short: "Pointing", title: "Pointing to ask or show",
     intro: "Pointing with a finger to ask for something or to show something. Pointing to a named picture or body part when asked is a later skill and is not shown here.",
     rows: [
-      { body: "Health Promotion Board (Singapore)", age: "13.5 months", kind: "p90", what: "\"Indicates wants by gestures\": shows what they want without crying, by pointing, pulling, speech-like sounds or putting their arms up. Not pointing alone. Its \"by 12 months\" line comes before this item's 90% age.", refs: ["hpb-health-booklet"], points: [13.5], seek: HPB_12, seekAt: [12] },
-      { body: "CDC (USA)", age: "15 months; 18 months", kind: "list", what: "15 months: points to ask for something or to get help. 18 months: points to show you something interesting (listed under social and emotional milestones).", refs: ["cdc-milestone-checklists"], points: [15, 18], seek: GEN_CDC },
+      { body: "Health Promotion Board (Singapore)", age: "13.5 months", kind: "p90", what: "\"Indicates wants by gestures\": shows what they want without crying, by pointing, pulling, speech-like sounds or putting their arms up. Not pointing alone. Its \"by 12 months\" line comes before this item's 90% age.", refs: ["hpb-health-booklet"], points: [13.5], seek: HPB_12, general: "hpb", seekAt: [12] },
+      { body: "CDC (USA)", age: "15 months; 18 months", kind: "list", what: "15 months: points to ask for something or to get help. 18 months: points to show you something interesting (listed under social and emotional milestones).", refs: ["cdc-milestone-checklists"], points: [15, 18], general: "cdc" },
       { body: "HSE (Ireland)", age: "11, 12 and 14 months", kind: "avg", what: "11 months: may ask for something by pointing. 12 months: may point at objects they want to show you. 14 months: will babble loudly and point to items at the same time.", refs: ["hse-milestones-7-12m", "hse-milestones-1-2y"], points: [11, 12, 14], seek: "Contact the GP or public health nurse if the toddler does not point to objects at 14 months.", seekAt: [14] },
       { body: "1177 (Sweden)", age: "8 to 16 months", kind: "typ", what: "Some children point as early as 8 months, others not until 16 months. At 10 to 12 months many can begin to point at simple objects.", refs: ["se-1177-utveckling-6-12m"], range: [8, 16] },
       { body: "Santé publique France", age: "23 to 24 months", kind: "avg", what: "Uses the index finger to point at someone or something. An example it quotes from the French child health record. Much later than the other bodies' ages for pointing; the page does not say why.", refs: ["spf-etapes"], range: [23, 24] },
-      { body: "Health New Zealand", age: "18 months", kind: "most", what: "Its speech and language table marks \"points at an object to share interest with another person\" at 18 months as a skill most children achieve by that age. Its 15 to 18 months check also asks whether the child points to interesting things, such as birds (under vision).", refs: ["healthnz-he7012"], points: [18], seek: NZ_REVIEW },
+      { body: "Health New Zealand", age: "18 months", kind: "most", what: "Its speech and language table marks \"points at an object to share interest with another person\" at 18 months as a skill most children achieve by that age. Its 15 to 18 months check also asks whether the child points to interesting things, such as birds (under vision).", refs: ["healthnz-he7012"], points: [18], general: "nz-table" },
       { body: "UNICEF", age: "9 months; 18 months", kind: "undef", what: "9 months: pointing at things with their fingers. 18 months: points to show what they want, and to get attention.", refs: ["unicef-milestones-9m", "unicef-milestones-18m"], points: [9, 18] },
     ],
     none: "Not comparable: Uruguay's booklet says that at 8 to 12 months the baby shows what it likes with its gaze and gestures. A different skill: the Canadian Paediatric Society lists pointing to a named body part, and to familiar objects when asked, at 18 months.",
@@ -176,14 +189,14 @@ export const SECTIONS: Section[] = [
     id: "words", area: "speech", short: "First words", title: "First words",
     intro: "Words used with meaning. Bodies differ on whether \"mama\" and \"dada\" count, and several give a number of words at a later age; each row says which. Several say the age of first words varies a great deal.",
     rows: [
-      { body: "Health Promotion Board (Singapore)", age: "14.5 months; 21 months", kind: "p90", what: "14.5 months: says \"Papa\" and \"Mama\" specifically. 21 months: says at least three words other than \"Papa\" and \"Mama\", each meaning the same thing every time.", refs: ["hpb-health-booklet"], points: [14.5, 21], seek: HPB_12_18, seekAt: [18] },
-      { body: "CDC (USA)", age: "12, 15 and 18 months", kind: "list", what: "12 months: calls a parent \"mama\" or \"dada\" or another special name. 15 months: tries to say one or two words besides \"mama\" or \"dada\". 18 months: tries to say three or more.", refs: ["cdc-milestone-checklists"], points: [12, 15, 18], seek: GEN_CDC },
+      { body: "Health Promotion Board (Singapore)", age: "14.5 months; 21 months", kind: "p90", what: "14.5 months: says \"Papa\" and \"Mama\" specifically. 21 months: says at least three words other than \"Papa\" and \"Mama\", each meaning the same thing every time.", refs: ["hpb-health-booklet"], points: [14.5, 21], seek: HPB_12_18, general: "hpb", seekAt: [18] },
+      { body: "CDC (USA)", age: "12, 15 and 18 months", kind: "list", what: "12 months: calls a parent \"mama\" or \"dada\" or another special name. 15 months: tries to say one or two words besides \"mama\" or \"dada\". 18 months: tries to say three or more.", refs: ["cdc-milestone-checklists"], points: [12, 15, 18], general: "cdc" },
       { body: "HSE (Ireland)", age: "11 to 20 months", kind: "avg", what: "8 months: may say \"mama\" or \"dada\" without knowing what they mean. 11 months: may say their first word. 12 months: may use \"dada\" and \"mama\" in the right situations. 14 months: says 1 word at a time. 16 months: may have 5 to 10 words. 20 months: around 15 to 20 single words.", refs: ["hse-milestones-7-12m", "hse-milestones-1-2y"], points: [11, 12, 14, 16, 20], seek: "Contact the GP or public health nurse if the toddler does not say words that have meaning at 14 months, or cannot speak at least 6 words at 20 months.", seekAt: [14, 20] },
-      { body: "Canadian Paediatric Society", age: "12 to 14 months; 18 months", kind: "most", what: "12 to 14 months: say \"mama\" or \"dada\" with at least one other word with meaning. 18 months: say 20 or more words.", refs: ["cps-childs-development"], range: [12, 14], points: [18], seek: GEN_CPS },
+      { body: "Canadian Paediatric Society", age: "12 to 14 months; 18 months", kind: "most", what: "12 to 14 months: say \"mama\" or \"dada\" with at least one other word with meaning. 18 months: say 20 or more words.", refs: ["cps-childs-development"], range: [12, 14], points: [18], general: "cps" },
       { body: "1177 (Sweden)", age: "Around 1 year; 10 to 17 months or later", kind: "typ", what: "For most children first words come around the first birthday; some say them at 10 months, others at 17 months or later. The bar's end is not an upper limit.", refs: ["se-1177-utveckling-6-12m", "se-1177-utveckling-1-2y"], range: [10, 17] },
       { body: "Danish Health Authority", age: "Around 1 year; about 15 months", kind: "typ", what: "Around 1 year: understands about 50 words and may be able to say a few. About 15 months: can understand about 100 words, though it may say only 10 to 20.", refs: ["sst-sunde-boern-2019"], points: [12, 15] },
       { body: "Santé publique France", age: "16 to 18 months", kind: "avg", what: "Begins to say words. An example it quotes from the French child health record.", refs: ["spf-etapes"], range: [16, 18] },
-      { body: "Health New Zealand", age: "12 months; 18 months", kind: "most", what: "Its speech and language table marks these as skills most children achieve by the age shown. 12 months: has a few understandable words, such as \"Mama\" or \"Byebye\", which may not be completely clear yet. 18 months: has 3 definite words. Its 15 to 18 months check also asks whether the child says 2 or 3 words.", refs: ["healthnz-he7012"], points: [12, 18], seek: NZ_REVIEW },
+      { body: "Health New Zealand", age: "12 months; 18 months", kind: "most", what: "Its speech and language table marks these as skills most children achieve by the age shown. 12 months: has a few understandable words, such as \"Mama\" or \"Byebye\", which may not be completely clear yet. 18 months: has 3 definite words. Its 15 to 18 months check also asks whether the child says 2 or 3 words.", refs: ["healthnz-he7012"], points: [12, 18], general: "nz-table" },
       { body: "UNICEF", age: "1 year; 18 months", kind: "undef", what: "1 year: says basic words like \"mama\" and \"dada\". 18 months: can say several single words.", refs: ["unicef-milestones-1y", "unicef-milestones-18m"], points: [12, 18] },
     ],
     none: "No age found: Uruguay's booklet, whose pages on development end with 8 to 12 months.",
@@ -192,12 +205,12 @@ export const SECTIONS: Section[] = [
     id: "two-words", area: "speech", short: "Two words", title: "Putting two words together",
     intro: "Short phrases of two words, such as \"more milk\".",
     rows: [
-      { body: "CDC (USA)", age: "2 years", kind: "list", what: "Says at least two words together, like \"More milk.\"", refs: ["cdc-milestone-checklists"], points: [24], seek: GEN_CDC },
+      { body: "CDC (USA)", age: "2 years", kind: "list", what: "Says at least two words together, like \"More milk.\"", refs: ["cdc-milestone-checklists"], points: [24], general: "cdc" },
       { body: "HSE (Ireland)", age: "20 months; 24 months", kind: "avg", what: "20 months: tries to put 2 words together, for example \"bye dada\". 24 months: says 2 or 3 word sentences.", refs: ["hse-milestones-1-2y"], points: [20, 24], seek: "Contact the GP or public health nurse if the toddler cannot speak or join words together at 24 months.", seekAt: [24] },
-      { body: "Canadian Paediatric Society", age: "24 months", kind: "most", what: "Start to put 2 words together.", refs: ["cps-childs-development"], points: [24], seek: GEN_CPS },
+      { body: "Canadian Paediatric Society", age: "24 months", kind: "most", what: "Start to put 2 words together.", refs: ["cps-childs-development"], points: [24], general: "cps" },
       { body: "1177 (Sweden)", age: "Around 2 years", kind: "typ", what: "Joining two words is most common at about 2 years; some children do it towards the end of the second year.", refs: ["se-1177-utveckling-1-2y"], points: [24] },
       { body: "Danish Health Authority", age: "Around 2 years", kind: "typ", what: "Can say short sentences of 2 to 3 words.", refs: ["sst-sunde-boern-2019"], points: [24] },
-      { body: "Health New Zealand", age: "2 years", kind: "most", what: "Its speech and language table marks \"uses 2-word sentences\", such as \"More juice\", at 2 years as a skill most children achieve by that age. Its 2½ year check asks whether the child says simple sentences with 2 or more words.", refs: ["healthnz-he7012"], points: [24], seek: NZ_REVIEW },
+      { body: "Health New Zealand", age: "2 years", kind: "most", what: "Its speech and language table marks \"uses 2-word sentences\", such as \"More juice\", at 2 years as a skill most children achieve by that age. Its 2½ year check asks whether the child says simple sentences with 2 or more words.", refs: ["healthnz-he7012"], points: [24], general: "nz-table" },
     ],
     none: "Not covered by the copies read: Singapore's checklists up to 22 months; UNICEF's 2 year page was saved on 7 December 2026 and has not been read yet. Not comparable: Santé publique France says that at 16 to 18 months a child \"makes mini expressions\", which does not say how many words.",
   },
@@ -206,15 +219,15 @@ export const SECTIONS: Section[] = [
     id: "smile", area: "social", short: "Smiling back", title: "Smiling back",
     intro: "Smiling in response to a person, often called the social smile. Newborns' reflex smiles come earlier and are not counted.",
     rows: [
-      { body: "Health Promotion Board (Singapore)", age: "1 month", kind: "p90", what: "Smiles back when you talk and smile to the baby, without tickling or touching (\"Smiles spontaneously\").", refs: ["hpb-health-booklet"], points: [1], seek: GEN_HPB },
-      { body: "CDC (USA)", age: "2 months", kind: "list", what: "Smiles when you talk to or smile at them. At 4 months: smiles on their own to get your attention.", refs: ["cdc-milestone-checklists"], points: [2], seek: GEN_CDC },
+      { body: "Health Promotion Board (Singapore)", age: "1 month", kind: "p90", what: "Smiles back when you talk and smile to the baby, without tickling or touching (\"Smiles spontaneously\").", refs: ["hpb-health-booklet"], points: [1], general: "hpb" },
+      { body: "CDC (USA)", age: "2 months", kind: "list", what: "Smiles when you talk to or smile at them. At 4 months: smiles on their own to get your attention.", refs: ["cdc-milestone-checklists"], points: [2], general: "cdc" },
       { body: "HSE (Ireland)", age: "2 months", kind: "avg", what: "Will smile back at you when you smile at them.", refs: ["hse-milestones-0-6m"], points: [2], seek: "Contact the GP or public health nurse if the baby does not smile in response to others at 3 months.", seekAt: [3] },
-      { body: "Canadian Paediatric Society", age: "End of 3 months", kind: "most", what: "Smile when you smile and on their own.", refs: ["cps-childs-development"], points: [3], seek: GEN_CPS },
+      { body: "Canadian Paediatric Society", age: "End of 3 months", kind: "most", what: "Smile when you smile and on their own.", refs: ["cps-childs-development"], points: [3], general: "cps" },
       { body: "Santé publique France", age: "1 month", kind: "avg", what: "Smiles well (it does not say whether in response to a person). An example it quotes from the French child health record of what babies on average can begin to do.", refs: ["spf-etapes"], points: [1] },
       { body: "Uruguay (¡Hola, bebé!)", age: "3 months", kind: "typ", what: "By 3 months the baby smiles and enjoys being with people. It does not say whether in response to a person.", refs: ["ucc-hola-bebe"], points: [3] },
       { body: "1177 (Sweden)", age: "About 5 to 6 weeks", kind: "typ", what: "At about 5 to 6 weeks the baby can sometimes give you an answering smile when you smile at them.", refs: ["se-1177-utveckling-0-6m"], undrawn: "given in weeks, not drawn" },
       { body: "Danish Health Authority", age: "Around 5 to 6 weeks", kind: "typ", what: "Most babies smile deliberately at around 5 to 6 weeks, some earlier, others later.", refs: ["sst-sunde-boern-2019"], undrawn: "given in weeks, not drawn" },
-      { body: "Health New Zealand", age: "6 weeks", kind: "most", what: "Its speech and language table marks \"makes eye contact and smiles in response to others\" at 6 weeks as a skill most children achieve by that age. Its 3 to 4 months check also asks whether the baby coos or smiles when you talk (under hearing).", refs: ["healthnz-he7012"], seek: NZ_REVIEW, undrawn: "given in weeks, not drawn" },
+      { body: "Health New Zealand", age: "6 weeks", kind: "most", what: "Its speech and language table marks \"makes eye contact and smiles in response to others\" at 6 weeks as a skill most children achieve by that age. Its 3 to 4 months check also asks whether the baby coos or smiles when you talk (under hearing).", refs: ["healthnz-he7012"], general: "nz-table", undrawn: "given in weeks, not drawn" },
     ],
     none: "Not saved: UNICEF's 2 month page.",
   },
@@ -222,10 +235,10 @@ export const SECTIONS: Section[] = [
     id: "strangers", area: "social", short: "Strangers", title: "Wary of strangers",
     intro: "Being shy, wary or afraid with people the child does not know. Several bodies describe it as a normal phase that passes.",
     rows: [
-      { body: "Health Promotion Board (Singapore)", age: "10 months", kind: "p90", what: "Seems to be shy or wary of strangers (\"Reacts to stranger\").", refs: ["hpb-health-booklet"], points: [10], seek: GEN_HPB },
-      { body: "CDC (USA)", age: "9 months", kind: "list", what: "Is shy, clingy or fearful around strangers.", refs: ["cdc-milestone-checklists"], points: [9], seek: GEN_CDC },
+      { body: "Health Promotion Board (Singapore)", age: "10 months", kind: "p90", what: "Seems to be shy or wary of strangers (\"Reacts to stranger\").", refs: ["hpb-health-booklet"], points: [10], general: "hpb" },
+      { body: "CDC (USA)", age: "9 months", kind: "list", what: "Is shy, clingy or fearful around strangers.", refs: ["cdc-milestone-checklists"], points: [9], general: "cdc" },
       { body: "HSE (Ireland)", age: "7 months; 9 months", kind: "avg", what: "7 months: will be wary with people they do not know or have not seen for some time. 9 months: may be shy around strangers and less familiar people.", refs: ["hse-milestones-7-12m"], points: [7, 9] },
-      { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Be shy or anxious with strangers.", refs: ["cps-childs-development"], range: [12, 14], seek: GEN_CPS },
+      { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Be shy or anxious with strangers.", refs: ["cps-childs-development"], range: [12, 14], general: "cps" },
       { body: "1177 (Sweden)", age: "8 to 10 months", kind: "typ", what: "Commonly a little shy or anxious near strangers. It says shyness and fear of the unfamiliar are common at some point in the second half of the first year, and usually pass.", refs: ["se-1177-utveckling-6-12m"], range: [8, 10] },
       { body: "Uruguay (¡Hola, bebé!)", age: "8 months", kind: "typ", what: "Separation anxiety appears at 8 months; it is when the baby begins to react to strangers.", refs: ["ucc-hola-bebe"], points: [8] },
       { body: "Danish Health Authority", age: "9 to 12 months", kind: "typ", what: "The child may suddenly become afraid of people it does not see every day. It calls this a natural part of development that passes again before long, and mentions fear of strangers again for 1 to 2 years.", refs: ["sst-sunde-boern-2019"], range: [9, 12] },
@@ -237,10 +250,10 @@ export const SECTIONS: Section[] = [
     id: "hand-to-hand", area: "hands", short: "Hand to hand", title: "Passing things from hand to hand",
     intro: "Moving a toy or object from one hand to the other.",
     rows: [
-      { body: "Health Promotion Board (Singapore)", age: "7.5 months", kind: "p90", what: "Passes something small, such as a cube, from one hand to the other.", refs: ["hpb-health-booklet"], points: [7.5], seek: GEN_HPB },
-      { body: "CDC (USA)", age: "9 months", kind: "list", what: "Moves things from one hand to the other hand.", refs: ["cdc-milestone-checklists"], points: [9], seek: GEN_CDC },
+      { body: "Health Promotion Board (Singapore)", age: "7.5 months", kind: "p90", what: "Passes something small, such as a cube, from one hand to the other.", refs: ["hpb-health-booklet"], points: [7.5], general: "hpb" },
+      { body: "CDC (USA)", age: "9 months", kind: "list", what: "Moves things from one hand to the other hand.", refs: ["cdc-milestone-checklists"], points: [9], general: "cdc" },
       { body: "HSE (Ireland)", age: "6 months", kind: "avg", what: "Will be able to move things from 1 hand to the other.", refs: ["hse-milestones-0-6m"], points: [6], seek: "Contact the GP or public health nurse if the baby cannot move a toy from one hand to another at 9 months.", seekAt: [9] },
-      { body: "Canadian Paediatric Society", age: "End of 8 months", kind: "most", what: "Move an object from hand to hand.", refs: ["cps-childs-development"], points: [8], seek: GEN_CPS },
+      { body: "Canadian Paediatric Society", age: "End of 8 months", kind: "most", what: "Move an object from hand to hand.", refs: ["cps-childs-development"], points: [8], general: "cps" },
       { body: "1177 (Sweden)", age: "6 to 8 months", kind: "typ", what: "Many begin to hold things in both hands at once and move things between their hands.", refs: ["se-1177-utveckling-6-12m"], range: [6, 8] },
       { body: "Danish Health Authority", age: "6 to 8 months", kind: "typ", what: "The child moves things from one hand to the other, and puts things in its mouth.", refs: ["sst-sunde-boern-2019"], range: [6, 8] },
       { body: "Uruguay (¡Hola, bebé!)", age: "4 to 7 months", kind: "typ", what: "Enjoys soft objects: tries to reach them, passes them from hand to hand or bangs them.", refs: ["ucc-hola-bebe"], range: [4, 7] },
@@ -252,14 +265,14 @@ export const SECTIONS: Section[] = [
     id: "pincer", area: "hands", short: "Pincer grasp", title: "Picking up small things with thumb and finger",
     intro: "The pincer grasp: picking up a small object between the thumb and the index finger. Some bodies give an earlier, rougher grasp first; each row says which.",
     rows: [
-      { body: "Health Promotion Board (Singapore)", age: "10 months; 13.5 months", kind: "p90", what: "10 months: picks up a raisin with any part of the thumb and any one finger (\"Finger-thumb grasp\"). 13.5 months: picks up a small object using only the ends of the thumb and index finger (\"Pincer grasp\").", refs: ["hpb-health-booklet"], points: [10, 13.5], seek: GEN_HPB },
-      { body: "CDC (USA)", age: "12 months", kind: "list", what: "Picks things up between thumb and pointer finger, like small bits of food. At 9 months it lists raking food towards themselves with the fingers.", refs: ["cdc-milestone-checklists"], points: [12], seek: GEN_CDC },
+      { body: "Health Promotion Board (Singapore)", age: "10 months; 13.5 months", kind: "p90", what: "10 months: picks up a raisin with any part of the thumb and any one finger (\"Finger-thumb grasp\"). 13.5 months: picks up a small object using only the ends of the thumb and index finger (\"Pincer grasp\").", refs: ["hpb-health-booklet"], points: [10, 13.5], general: "hpb" },
+      { body: "CDC (USA)", age: "12 months", kind: "list", what: "Picks things up between thumb and pointer finger, like small bits of food. At 9 months it lists raking food towards themselves with the fingers.", refs: ["cdc-milestone-checklists"], points: [12], general: "cdc" },
       { body: "HSE (Ireland)", age: "8, 9, 11 and 12 months", kind: "avg", what: "8 months: grasps a small object between the thumb and the side of the index finger. 9 months: uses the thumb and second finger. 11 months: may use index finger and thumb to pick up objects. 12 months: may do so with small objects.", refs: ["hse-milestones-7-12m"], points: [8, 9, 11, 12] },
-      { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Finger-feed using thumb and forefinger (pincer grasp).", refs: ["cps-childs-development"], range: [12, 14], seek: GEN_CPS },
+      { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Finger-feed using thumb and forefinger (pincer grasp).", refs: ["cps-childs-development"], range: [12, 14], general: "cps" },
       { body: "1177 (Sweden)", age: "8 to 10 months; 1 year", kind: "typ", what: "8 to 10 months: the child can begin to use the thumb and index finger (the pincer grasp) and to pick up small things with the fingers. At 1 year the pincer grasp is fully developed.", refs: ["se-1177-utveckling-6-12m", "se-1177-utveckling-1-2y"], range: [8, 10], points: [12] },
       { body: "Danish Health Authority", age: "9 to 12 months", kind: "typ", what: "Practises the pincer grasp, taking hold of small things with thumb and index finger.", refs: ["sst-sunde-boern-2019"], range: [9, 12] },
       { body: "UNICEF", age: "9 months", kind: "undef", what: "Picks up small objects with their thumb and index finger.", refs: ["unicef-milestones-9m"], points: [9] },
-      { body: "Health New Zealand", age: "15 to 18 months", kind: "check", what: "Its 15 to 18 months check asks whether the child picks up small objects with their finger and thumb (under vision).", refs: ["healthnz-he7012"], range: [15, 18], seek: NZ_SEEK },
+      { body: "Health New Zealand", age: "15 to 18 months", kind: "check", what: "Its 15 to 18 months check asks whether the child picks up small objects with their finger and thumb (under vision).", refs: ["healthnz-he7012"], range: [15, 18], general: "nz-check" },
     ],
     none: "No age found: Santé publique France, Uruguay.",
   },
@@ -267,10 +280,10 @@ export const SECTIONS: Section[] = [
     id: "scribble", area: "hands", short: "Scribbling", title: "Scribbling with a crayon or pencil",
     intro: "Making marks on paper with a crayon or pencil.",
     rows: [
-      { body: "Health Promotion Board (Singapore)", age: "16 months", kind: "p90", what: "Makes purposeful marks on paper when given a pencil (\"Scribbles\").", refs: ["hpb-health-booklet"], points: [16], seek: GEN_HPB },
-      { body: "CDC (USA)", age: "18 months", kind: "list", what: "Scribbles.", refs: ["cdc-milestone-checklists"], points: [18], seek: GEN_CDC },
+      { body: "Health Promotion Board (Singapore)", age: "16 months", kind: "p90", what: "Makes purposeful marks on paper when given a pencil (\"Scribbles\").", refs: ["hpb-health-booklet"], points: [16], general: "hpb" },
+      { body: "CDC (USA)", age: "18 months", kind: "list", what: "Scribbles.", refs: ["cdc-milestone-checklists"], points: [18], general: "cdc" },
       { body: "HSE (Ireland)", age: "20 months", kind: "avg", what: "Will scribble back and forth using a crayon.", refs: ["hse-milestones-1-2y"], points: [20] },
-      { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Scribble with a crayon.", refs: ["cps-childs-development"], range: [12, 14], seek: GEN_CPS },
+      { body: "Canadian Paediatric Society", age: "12 to 14 months", kind: "most", what: "Scribble with a crayon.", refs: ["cps-childs-development"], range: [12, 14], general: "cps" },
     ],
     none: "Not comparable: 1177 says that at 8 to 10 months many children smear paint on paper. No single age: the Danish Health Authority mentions small scribbled drawings in its section on 1 to 2 years, and 1177 says many children begin to draw lines in its section on 1 to 2 years.",
   },
@@ -278,9 +291,9 @@ export const SECTIONS: Section[] = [
     id: "hidden", area: "thinking", short: "Hidden toy", title: "Looking for a hidden toy",
     intro: "Searching for something the child has seen being hidden, a sign that they know things still exist when out of sight. Finding a partly hidden object comes before finding one hidden from view; each row says which.",
     rows: [
-      { body: "CDC (USA)", age: "12 months", kind: "list", what: "Looks for things they see you hide, like a toy under a blanket.", refs: ["cdc-milestone-checklists"], points: [12], seek: GEN_CDC },
+      { body: "CDC (USA)", age: "12 months", kind: "list", what: "Looks for things they see you hide, like a toy under a blanket.", refs: ["cdc-milestone-checklists"], points: [12], general: "cdc" },
       { body: "HSE (Ireland)", age: "9, 11, 12 and 16 months", kind: "avg", what: "9 months: when you hide a toy under a blanket, will lift the blanket to find it. 11 months: will uncover a toy hidden beneath a blanket or cup. 12 months: will remove a lid to find toys. 16 months: will look for a toy that is hidden.", refs: ["hse-milestones-7-12m", "hse-milestones-1-2y"], points: [9, 11, 12, 16] },
-      { body: "Canadian Paediatric Society", age: "End of 8 months", kind: "most", what: "Find an object that is partially hidden.", refs: ["cps-childs-development"], points: [8], seek: GEN_CPS },
+      { body: "Canadian Paediatric Society", age: "End of 8 months", kind: "most", what: "Find an object that is partially hidden.", refs: ["cps-childs-development"], points: [8], general: "cps" },
       { body: "1177 (Sweden)", age: "4 to 6 months; 8 to 10 months", kind: "typ", what: "4 to 6 months: commonly finds objects that are partly hidden. 8 to 10 months: many children understand that something exists when it cannot be seen; if you hide a toy under a blanket, the child can remember and show where it is, perhaps by lifting the blanket. The bar shows 8 to 10 months only; the earlier, partly hidden step is not drawn.", refs: ["se-1177-utveckling-0-6m", "se-1177-utveckling-6-12m"], range: [8, 10] },
       { body: "UNICEF", age: "9 months; 1 year", kind: "undef", what: "9 months: likes to look for things you hide. 1 year: finds things that are hidden.", refs: ["unicef-milestones-9m", "unicef-milestones-1y"], points: [9, 12] },
     ],
