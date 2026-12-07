@@ -142,6 +142,12 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
               <p>These are outside this page's scope, so this site doesn't restate them. These bodies' own pages cover them: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
             </div>
           )}
+          {sp?.kind === "weaning" && (
+            <div class="signpost sans">
+              <p><strong>For full, sore or lumpy breasts, mastitis, medicines to stop your milk, or which milk to give instead, talk to your midwife, health visitor, nurse or doctor.</strong></p>
+              <p>These are outside this page's scope, so this site doesn't restate them. These bodies' own pages on stopping breastfeeding cover them: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+            </div>
+          )}
           {sp?.kind === "development" && (
             <div class="signpost sans">
               <p><strong>If you're worried about how your baby is developing, moving or hearing, talk to your doctor or child health nurse.</strong></p>
