@@ -21,15 +21,18 @@ First topic: crying, 0 to 3 months.
   (feeding and play), two Spanish Paediatric Association feeding pages, WHO's complementary feeding guideline
   and Taiwan's full handbook p. 43 (6 months to 1 year; read in Drive's viewer); Singapore's sleep quotes re-checked
   on its live page (`DECISIONS.md`, `VERIFICATION.md`, methods). `.FILED` markers made for the three new copies.
-- **Toddlers, 1 to 3 years: built on branch `parenting-1-3y-v2`, waiting for the owner's approval of a preview
-  (7 Dec 2026).** `pages/1-3-years.astro` through `web/age-1-3y.ts`, with five topics, each with a first pass and an
+- **Toddlers, 1 to 3 years: live since 7 Dec 2026 (PR 23, merged on the owner's card tap).** `pages/1-3-years.astro` through `web/age-1-3y.ts`, with five topics, each with a first pass and an
   independent check applied: behaviour and emotions (`web/behaviour-1-3y.ts`, 70 points), eating and mealtimes
   (`web/eating-1-3y.ts`, 39), sleep (`web/sleep-1-3y.ts`, 46), toilet training (`web/toilet-1-3y.ts`, 58) and play,
   talking and screens (`web/play-1-3y.ts`, 30). Two new themes (Behaviour and limits; Toilet training); 126 new
   references; the safeguard for wide bands is tested on every point. The modules are generated: change the scripts in
-  the project files (`parenting/1-3y/scripts/`), not the `.ts` files. Open: `.FILED` markers for the new copies after
-  the merge; pages to save through the owner's Chrome (three Spanish Paediatric Association sleep pages, Santé
-  publique France's sleep page, Germany's NZFH mealtimes page; the Spanish toilet training page was not found).
+  the project files (`parenting/1-3y/scripts/`), not the `.ts` files. `.FILED` markers made for the copies.
+  **Additions (branch `parenting-1-3y-saved-pages`, 7 Dec 2026, awaiting an independent check and the owner's
+  approval):** three Spanish Paediatric Association sleep pages (from 1 year, normal sleep, melatonin) and Germany's
+  NZFH mealtimes page, saved through the owner's Chrome on 7 Dec, are read and counted. Effects: H3 (melatonin only
+  on a doctor's advice) and M10b (expect mess) now hold for the whole band, so their age tags go; AEP's two room
+  temperatures are both shown on B10a; on B3 Denmark is now counted and Health New Zealand (2 to 3 years) not, by the
+  shared-age rule. Santé publique France's sleep page was already counted. The Spanish toilet training page was not found.
 - **Feeding behaviour, 3 to 6 months: live since 6 Dec 2026 (PR 16 merged on the owner's approval).** `web/feeding-3-6m.ts` (31 points, 14 bodies, 142 ticks; 21 points carried from 0 to 3
   months with their bodies counted again, 10 new, among them distracted feeds, growth spurts and what bodies say
   about a baby who seems hungrier or wakes more), on the 3 to 6 months page through `web/age-3-6m.ts`; 7 more
