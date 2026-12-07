@@ -30,7 +30,7 @@ const drawn = Boolean(r.range || r.points?.length || r.seekAt?.length);
         {(r.seekAt ?? []).map((p) => <i class="seekm" style={`left:${pct(p)}`}></i>)}
       </div>
     ) : (
-      <div class="track none" aria-hidden="true"><span class="nonum">no single age given</span></div>
+      <div class="track none" aria-hidden="true"><span class="nonum">{r.undrawn ?? "no single age given"}</span></div>
     )}
   </div>
 </li>
