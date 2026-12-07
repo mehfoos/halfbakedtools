@@ -1,7 +1,7 @@
 {
   "slug": "milestone-age-finder",
   "name": "Milestone Age Finder",
-  "summary": "The ages that public health and professional bodies in several countries publish for children's developmental milestones, side by side, each with what that body means by its age. So far: milestones in movement, speech and language, social development, hand skills and thinking, from birth to 2 years, by milestone or by age.",
+  "summary": "The ages that public health and professional bodies in several countries publish for children's developmental milestones, side by side, each with what that body means by its age. Movement, speech and language, social development, hand skills and thinking, from birth to 5 years, by milestone or by age.",
   "tagline": "When bodies say children sit, walk, smile, point and talk, with sources.",
   "order": 2,
   "topic": "Parenting",
@@ -11,11 +11,19 @@
   "pages": [
     {
       "page": "index",
-      "label": "Milestones"
+      "label": "Birth to 2"
     },
     {
       "page": "by-age",
       "label": "By age"
+    },
+    {
+      "page": "2-to-5",
+      "label": "2 to 5 years"
+    },
+    {
+      "page": "2-to-5-by-age",
+      "label": "2 to 5 by age"
     },
     {
       "page": "methods",

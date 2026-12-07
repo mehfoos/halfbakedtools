@@ -1,0 +1,95 @@
+---
+// The 2 to 5 years page: milestones grouped by area, each body's own age in a row of its own, with what that body means
+// by it and a small scale from 2 to 5 years. Read from web/older.ts; nothing is calculated or merged.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import MRow from "../components/MRow.astro";
+import Scale from "../components/Scale.astro";
+import type { Area } from "../web/milestones.ts";
+import { SECTIONS_2_5, KINDS_2_5, AREAS_2_5, SPAN_2_5 } from "../web/older.ts";
+const areas = Object.keys(AREAS_2_5) as Area[];
+const inArea = (a: Area) => SECTIONS_2_5.filter((s) => s.area === a);
+const { cite } = referencesFor(references);
+const base = import.meta.env.BASE_URL;
+const home = `${base}tools/milestone-age-finder/`;
+const methods = `${home}methods/`;
+const byAge = `${home}2-to-5-by-age/`;
+---
+<ToolLayout slug="milestone-age-finder" page="2-to-5">
+  <h1>Milestones from 2 to 5 years</h1>
+  <p class="lede">The ages that public health and professional bodies publish for {SECTIONS_2_5.length} milestones in {areas.length} areas of development, side by side, from 2 to 5 years. Each age is shown with what that body means by it, because they do not mean the same thing. Milestones from birth to 2 years are on the <a href={home}>Milestones page</a>.</p>
+
+  <p class="notice">Children reach these skills at very different ages, and many of the bodies listed here say so. An age below is one body's figure, not a deadline. This page collates what bodies have published and adds no advice of its own. It is not medical advice. Several bodies say that if you are worried about your child's development you should speak to your health visitor, nurse or doctor, whatever the child's age.</p>
+
+  <Caveat kind="alpha">Early version: {SECTIONS_2_5.length} milestones in {areas.length} areas, from 2 to 5 years. Every age was read from a saved copy of the body's own page and checked once by a separate reader; changes made after that check have not been checked again. See <a href={methods}>Methods and sources</a>.</Caveat>
+
+  <p class="views sans small">Arranged by milestone. <a href={byAge}>See the same rows by age</a>.</p>
+
+  {areas.map((a) => (
+    <nav class="toc sans" aria-label={AREAS_2_5[a].title}>
+      <p class="toc-area">{AREAS_2_5[a].title}</p>
+      {inArea(a).map((s) => (
+        <a href={`#${s.id}`}>
+          <span class="toc-title">{s.short}</span>
+          <span class="toc-blurb">{s.title}</span>
+          <span class="toc-count">{s.rows.length} bodies</span>
+        </a>
+      ))}
+    </nav>
+  ))}
+
+  <details class="means">
+    <summary>What the labels beside each age mean</summary>
+    <ul>
+      {Object.entries(KINDS_2_5).filter(([k]) => SECTIONS_2_5.some((s) => s.rows.some((r) => r.kind === k))).map(([k, v]) => (
+        <li><span class={`kind k-${k}`}>{v.label}</span> {v.meaning}</li>
+      ))}
+      <li><b>Seek advice:</b> the body's own line on when to speak to a professional. Most bodies say it once for every item on their list; a diamond marks an age the body gives for one skill.</li>
+    </ul>
+  </details>
+
+  {areas.map((a) => (<Fragment>
+  <h2 class="area-h" id={`area-${a}`}>{AREAS_2_5[a].title}</h2>
+  {inArea(a).map((s) => (
+    <section class="ms" id={s.id}>
+      <h3>{s.title}</h3>
+      <p class="sans intro">{s.intro}</p>
+      <Scale span={SPAN_2_5} />
+      <ol class="mrows">
+        {s.rows.map((r) => <MRow r={r} span={SPAN_2_5} kinds={KINDS_2_5} />)}
+      </ol>
+      {s.none && <p class="small sans foot">{s.none} {s.noneRefs && <span class="cites" set:html={cite(...s.noneRefs)} />}</p>}
+    </section>
+  ))}
+  </Fragment>))}
+
+  <Caveat kind="translated">1177 publishes in Swedish; its rows are given here in this site's own English. Every row is this site's short description of what the body says, not the body's own sentence; the body's page is in the reference list.</Caveat>
+
+  <p class="small sans about-line">How the ages were chosen and checked, which bodies give no age, and what is not covered yet: <a href={methods}>Methods and sources</a>.</p>
+</ToolLayout>
+
+<style>
+  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+  .toc a { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; text-decoration: none; background: var(--beige); color: var(--text); }
+  .toc a:hover { border-color: var(--navy); }
+  .toc-title { display: block; font-weight: 700; color: var(--navy); font-size: 1.05rem; }
+  .toc-blurb, .toc-count { display: block; font-size: 0.85rem; color: var(--muted); }
+  details.means { margin: 14px 0; border: 1px solid var(--line-soft); border-radius: 8px; padding: 8px 12px; font-family: var(--sans); }
+  details.means summary { cursor: pointer; font-weight: 700; }
+  details.means ul { padding-left: 0; list-style: none; margin: 10px 0 4px; }
+  details.means li { margin: 0 0 8px; font-size: 0.93rem; }
+  .ms { margin-top: 34px; }
+  .ms > h3 { border-bottom: 2px solid var(--line); padding-bottom: 4px; margin: 0 0 6px; font-size: 1.3rem; }
+  .area-h { margin-top: 44px; font-size: 1.6rem; }
+  .toc-area { grid-column: 1 / -1; margin: 6px 0 0; font-weight: 700; }
+  .intro { margin: 0 0 8px; font-size: 0.95rem; }
+  .mrows { list-style: none; padding: 0; margin: 0; }
+  .kind { display: inline-block; font-family: var(--sans); font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--beige); color: #333; vertical-align: middle; white-space: nowrap; }
+  .k-bounds, .k-p90 { background: #eef0fb; border-color: #b9bfe6; color: var(--navy-deep); }
+  .k-undef { background: #fff; border-style: dashed; color: var(--muted); }
+  .views { margin: 12px 0 0; }
+  .foot { color: var(--muted); margin-top: 8px; }
+  .about-line { margin-top: 20px; color: var(--muted); }
+</style>

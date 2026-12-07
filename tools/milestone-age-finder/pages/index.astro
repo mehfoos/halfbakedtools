@@ -23,7 +23,7 @@ const byAge = `${base}tools/milestone-age-finder/by-age/`;
 
   <Caveat kind="alpha">Early version: {SECTIONS.length} milestones in {areas.length} areas, from birth to 2 years. Every age was read from a saved copy of the body's own page. All ages were checked once by a separate reader; changes made after those checks have not been checked again. Some bodies have not been read yet. See <a href={methods}>Methods and sources</a>.</Caveat>
 
-  <p class="views sans small">Arranged by milestone. <a href={byAge}>See the same rows by age</a>.</p>
+  <p class="views sans small">Arranged by milestone. <a href={byAge}>See the same rows by age</a>. Milestones from 2 to 5 years are on <a href={`${base}tools/milestone-age-finder/2-to-5/`}>their own page</a>.</p>
 
   {areas.map((a) => (
     <nav class="toc sans" aria-label={AREAS[a].title}>
