@@ -25,22 +25,23 @@ averaged or merged, and the tool asks nothing about a child.
   months), 18 milestones that 3 or more bodies give ages for). Count: `milestones/skills-2-5y-count.md` in the owner's
   project files. 9 new owner's copies saved 7 Dec (HSE 3–5 y and communication 2–5 y, 1177 2–3/3–4/4–5 år, UNICEF
   2 y, AAP 2 y, 3–4 y, 4–5 y), checksums matched on download.
-- **Checked:** a first pass and one independent check by a separate session (no wrong age; 25 findings applied). The
-  changes made after that check, and the rows' short descriptions, have not been read against the copies a second
-  time. Details: `VERIFICATION.md`.
+- **Checked:** a first pass and one independent check by a separate session for each round (no wrong age), then a
+  second reading on 7 Dec 2026 of all 216 live rows, as they stand on `main`, against the 35 owner's copies (every
+  SHA-256 matched on download): every age, description, kind and seek-advice line matched its copy. One label fixed
+  (HSE pretend play: "By 3, 4 and 5 years"). Details: `VERIFICATION.md`.
 - **Next, in the plan's order** (each step waits for the owner's word):
   1. Save and read the sources still missing (through the owner's Chrome): the French child health record, 1177's
      table page on when children learn different movements, WHO's own page or the 2006 paper, HSE's page on babies
      born early. To settle whether UNICEF's lists are independent of CDC's: an archived CDC 1 year checklist from
      before February 2022.
   2. Read the bodies not yet read: Raising Children Network (Australia), the Spanish Association of Paediatrics, the
-     handbooks of Brazil, Taiwan and Japan, the American Academy of Pediatrics' milestone list pages, other NHS pages.
-  3. A second reading of the rows as they now stand against the copies.
-  4. Birth to 5 years: done for the skills 3 or more bodies give (birth to 2: movement, speech, social, hands,
-     thinking; 2 to 5: 18 skills). Skills given by fewer bodies are not covered.
-  5. Decide whether to cover later childhood and puberty timing, which the bodies publish in a different form.
-- **Proposed, outside this folder (a site change, not made):** a row for this tool in the table in the repository's
-  root `README.md`.
+     handbooks of Brazil, Taiwan and Japan, other NHS pages. The AAP 2 year page, saved 7 Dec for the 2 to 5 pages,
+     also gives ages for first words, two-word phrases and walking (birth to 2), not yet added there.
+  3. Later childhood (owner said to cover it, 7 Dec 2026): puberty timing first (usual age windows, and the ages at
+     which bodies say to seek advice for early or delayed puberty), then school age (5 to 12 years). Draft plan:
+     `milestones/later-childhood-plan.md` in the owner's project files. Needs the owner's Chrome to save pages.
+  4. Skills given by fewer than 3 bodies, birth to 5, are not covered.
+- **Root `README.md` row** for this tool: owner agreed 7 Dec 2026, added in the same PR as the second reading.
 - Re-check every row against the sources by 6 Dec 2027, or sooner if an error is reported.
 
 The plan, the source survey, the working table with the place of every row in its source, and the independent
