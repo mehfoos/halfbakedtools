@@ -9,7 +9,7 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (7 Dec 2026)
 
-- **Readability round 3, on branch `parenting-milestones-readability-3`:** first page lists ages only; "Overview";
+- **Readability round 3, live 7 Dec 2026 (PR 33):** first page lists ages only; "Overview";
   space around the red box.
 - **Readability round 2, live since 7 Dec 2026 (owner: "go ahead"):** "Start here"
   themes first, page layout on Methods. Round 1 (option D) live since PR 31, 7 Dec 2026.

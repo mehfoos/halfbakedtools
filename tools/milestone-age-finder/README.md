@@ -7,7 +7,7 @@ averaged or merged, and the tool asks nothing about a child.
 
 ## Status and next (7 Dec 2026)
 
-- **Readability round 3, on branch `parenting-milestones-readability-3`:** week ages placed in the By age bands and drawn on the scale (converted at 52/12 weeks a month; text keeps weeks).
+- **Readability round 3, live 7 Dec 2026 (PR 33):** week ages placed in the By age bands and drawn on the scale (converted at 52/12 weeks a month; text keeps weeks).
 - **Readability round 2, live since 7 Dec 2026 (owner: "go ahead"):** page by age
   first, by-age pages folded, notes in one "Read first" section. Round 1 (option D) live since PR 31, 7 Dec 2026.
 - **Live (alpha) since PR 15 merged on 6 Dec 2026.** First set (the pilot): sitting, crawling, standing and walking,
