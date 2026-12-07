@@ -11,23 +11,28 @@
   "pages": [
     {
       "page": "index",
-      "label": "0 to 2 years"
-    },
-    {
-      "page": "by-age",
       "label": "0 to 2 by age"
     },
     {
-      "page": "2-to-5",
-      "label": "2 to 5 years"
+      "page": "by-milestone",
+      "label": "0 to 2 by milestone"
     },
     {
       "page": "2-to-5-by-age",
       "label": "2 to 5 by age"
     },
     {
+      "page": "2-to-5",
+      "label": "2 to 5 by milestone"
+    },
+    {
       "page": "methods",
       "label": "Methods and sources"
+    },
+    {
+      "page": "by-age",
+      "label": "By age (moved)",
+      "nav": false
     }
   ]
 }

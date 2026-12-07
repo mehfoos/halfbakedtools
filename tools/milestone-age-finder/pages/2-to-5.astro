@@ -24,10 +24,14 @@ const byAge = `${home}2-to-5-by-age/`;
   <h1>Milestones from 2 to 5 years</h1>
   <p class="lede">The ages that public health and professional bodies publish for {SECTIONS_2_5.length} milestones in {areas.length} areas of development, side by side, from 2 to 5 years. Each age is shown with what that body means by it, because they do not mean the same thing. Milestones from birth to 2 years are on the <a href={home}>Milestones page</a>.</p>
 
-  <p class="notice">Children reach these skills at very different ages, and many of the bodies listed here say so. An age below is one body's figure, not a deadline. This page collates what bodies have published and adds no advice of its own. It is not medical advice. Several bodies say that if you are worried about your child's development you should speak to your health visitor, nurse or doctor, whatever the child's age.</p>
-
-  <Caveat kind="alpha">Early version: {SECTIONS_2_5.length} milestones in {areas.length} areas, from 2 to 5 years. Every age was read from a saved copy of the body's own page and checked once by a separate reader; changes made after that check have not been checked again. See <a href={methods}>Methods and sources</a>.</Caveat>
-
+  <details class="read-first sans">
+    <summary>Read first: these ages are not a checklist</summary>
+    <div class="details-body">
+    <p class="notice">Children reach these skills at very different ages, and many of the bodies listed here say so. An age below is one body's figure, not a deadline. This page collates what bodies have published and adds no advice of its own. It is not medical advice. Several bodies say that if you are worried about your child's development you should speak to your health visitor, nurse or doctor, whatever the child's age.</p>
+    <Caveat kind="alpha">Early version: {SECTIONS_2_5.length} milestones in {areas.length} areas, from 2 to 5 years. Every age was read from a saved copy of the body's own page and checked once by a separate reader; changes made after that check have not been checked again. See <a href={methods}>Methods and sources</a>.</Caveat>
+    <Caveat kind="translated">1177 publishes in Swedish; its rows are given here in this site's own English. Every row is this site's short description of what the body says, not the body's own sentence; the body's page is in the reference list.</Caveat>
+    </div>
+  </details>
   <p class="views sans small">Arranged by milestone. <a href={byAge}>See the same rows by age</a>.</p>
 
   {areas.map((a) => (
@@ -78,14 +82,15 @@ const byAge = `${home}2-to-5-by-age/`;
   ))}
   </Fragment>))}
 
-  <Caveat kind="translated">1177 publishes in Swedish; its rows are given here in this site's own English. Every row is this site's short description of what the body says, not the body's own sentence; the body's page is in the reference list.</Caveat>
-
   <p class="small sans about-line">How the ages were chosen and checked, which bodies give no age, and what is not covered yet: <a href={methods}>Methods and sources</a>.</p>
   </div>
   <Folds />
 </ToolLayout>
 
 <style>
+  details.read-first { margin: 14px 0; border-left: 4px solid var(--warn); }
+  details.read-first > summary { background: var(--warn-soft); color: var(--text); }
+  details.read-first[open] > summary { background: var(--warn); color: #fff; }
   .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 6px; }
   .toc a { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; text-decoration: none; background: var(--beige); color: var(--text); }
   .toc a:hover { border-color: var(--navy); }
