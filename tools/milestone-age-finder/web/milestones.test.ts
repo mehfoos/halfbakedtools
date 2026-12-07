@@ -118,3 +118,13 @@ test("general seek-advice lines are kept once, apart from the rows", async () =>
     for (const g of Object.values(GENERAL)) assert.ok(!(r.seek ?? "").includes(g.text), `${where}: a general line is repeated on the row`);
   }
 });
+
+test("rows given in weeks are placed in a band only when far from its edges", async () => {
+  const { WEEKS_PER_MONTH } = await import("./milestones.ts");
+  for (const { r } of rows) if (r.weeks) {
+    assert.ok(/week/.test(r.age), `${r.body}: weeks given but the age text has none`);
+    for (const b of BANDS) for (const edge of [b.from, b.to]) for (const w of r.weeks)
+      assert.ok(Math.abs(w - edge * WEEKS_PER_MONTH) >= 2, `${r.body}: ${w} weeks is too near a band edge to place without converting`);
+    assert.ok(BANDS.some((b) => rowInBand(r, b)), `${r.body}: weeks row in no band`);
+  }
+});
