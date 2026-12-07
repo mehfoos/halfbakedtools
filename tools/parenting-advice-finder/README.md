@@ -9,7 +9,7 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (7 Dec 2026)
 
-- **Readability round 2, on branch `parenting-milestones-readability-2`, awaiting the owner's merge:** "Start here"
+- **Readability round 2, live since 7 Dec 2026 (owner: "go ahead"):** "Start here"
   themes first, page layout on Methods. Round 1 (option D) live since PR 31, 7 Dec 2026.
 - **Stopping breastfeeding, 6 to 12 months and 1 to 3 years: live since 7 Dec 2026 (PR 30, merged on the owner's card
   tap).** `web/weaning-6-12m.ts` (16 points) and `web/weaning-1-3y.ts` (22 points), 14 bodies, generated from
