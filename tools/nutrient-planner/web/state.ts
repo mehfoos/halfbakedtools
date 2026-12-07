@@ -24,7 +24,7 @@ export type Settings = {
   builder: BuilderItem[];
   compare: boolean;               // show the other standards' targets on the charts
   vitaminD: boolean;              // suggestions also try to reach the vitamin D target from food
-  recipesOnly: boolean;           // every suggested option includes a recipe (Blended table)
+  recipesOnly: boolean;           // every suggested option includes a recipe (on by default since 7 Dec 2026)
   source: Source;                 // the food table picked (tables.json id); "" = the default for the standard
   extra: string[] | null;         // with the Blended table: other tables whose foods are added (foods already blended are not repeated); null = the default for the standard
 };
@@ -36,7 +36,7 @@ export const MAX_OPTIONS = 50;
 export const DEFAULTS: Settings = {
   sex: "female", age: 35, weight: null, diet: "none", standard: "uk", life: "none",
   n: 6, options: 3, energyLow: null, energyHigh: null, base: "common", toggled: [], overrides: {},
-  mode: "suggest", builder: [], compare: true, vitaminD: false, recipesOnly: false, source: "", extra: null,
+  mode: "suggest", builder: [], compare: true, vitaminD: false, recipesOnly: true, source: "", extra: null,
 };
 
 export const fresh = (): Settings => ({ ...DEFAULTS, toggled: [], overrides: {}, builder: [] });
@@ -116,7 +116,9 @@ export function decode(query: string): Settings {
   if (p.get("mode") === "build") s.mode = "build";
   if (p.get("cmp") === "0") s.compare = false;
   if (p.get("vd") === "1") s.vitaminD = true;
-  if (p.get("rcp") === "1") s.recipesOnly = true;
+  // Recipes are on by default (owner, 7 Dec 2026), but a link records them only when on ("rcp=1"), as links did before,
+  // so a link without "rcp" (including every link made before the change) keeps meaning "off".
+  s.recipesOnly = p.get("rcp") === "1";
   if (SOURCE_RE.test(p.get("src") ?? "")) s.source = p.get("src")!;   // an unknown table falls back to the default on the page
   if (p.get("srcx") === "none") s.extra = [];
   else if (p.get("srcx")) s.extra = [...new Set(p.get("srcx")!.split(".").filter((t) => SOURCE_RE.test(t) && t !== "blend"))].slice(0, 10);

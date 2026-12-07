@@ -95,6 +95,14 @@ test("diet filter: no restriction, vegetarian, vegan", async () => {
   assert.equal(decode("d=veg").diet, "vegetarian");
 });
 
+test("recipes are on by default, but a link without rcp (as every link made before 7 Dec 2026) means off", () => {
+  assert.equal(fresh().recipesOnly, true);
+  assert.equal(decode(encode(fresh())).recipesOnly, true);
+  assert.match(encode(fresh()), /(^|&)rcp=1(&|$)/);
+  assert.equal(decode("sex=f&age=30").recipesOnly, false);
+  assert.equal(decode(encode({ ...fresh(), recipesOnly: false })).recipesOnly, false);
+});
+
 test("the default food preset is Common foods; the page address records any other", () => {
   assert.equal(fresh().base, "common");
   assert.equal(decode(encode(fresh())).base, "common");

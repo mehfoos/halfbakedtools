@@ -43,6 +43,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   const nameOf = (k: number) => names.get(k) ?? `Option ${k}`;
   let added = 0;                                            // options added by the current search
   let worker: Worker | null = null;
+  let recipesUsed = false;                                  // whether the current search uses recipes (not for children)
 
   const bad = (text: string) => `<p class="notice bad">${text}</p>`;
   const aside = (text: string) => `<p class="small muted sans">${text}</p>`;
@@ -59,7 +60,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
 
   function optionHtml(plan: Plan, k: number, items: ReturnType<App["items"]>, ex: ReturnType<App["items"]>, rep: Report) {
     return `<article class="result" data-plan="${k}">
-          <h3><span class="opt-name">${esc(nameOf(k))}</span><span class="result-actions"><button type="button" class="small" data-edit="${k}">Adjust in builder</button> <details class="more-menu"><summary class="small">More</summary><div class="more-menu-list"><button type="button" class="small" data-rename="${k}">Rename</button><button type="button" class="small" data-export="${k}">Export plan as HTML</button><p class="small muted sans">One file you can keep and open offline: the foods, results, ${app.s.recipesOnly ? "recipes, " : ""}notes and references.</p></div></details> <button type="button" class="small icon-btn" data-remove="${k}" aria-label="Delete option ${k}" title="Delete this option"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></span></h3>
+          <h3><span class="opt-name">${esc(nameOf(k))}</span><span class="result-actions"><button type="button" class="small" data-edit="${k}">Adjust in builder</button> <details class="more-menu"><summary class="small">More</summary><div class="more-menu-list"><button type="button" class="small" data-rename="${k}">Rename</button><button type="button" class="small" data-export="${k}">Export plan as HTML</button><p class="small muted sans">One file you can keep and open offline: the foods, results, ${recipesUsed ? "recipes, " : ""}notes and references.</p></div></details> <button type="button" class="small icon-btn" data-remove="${k}" aria-label="Delete option ${k}" title="Delete this option"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg></button></span></h3>
           <p class="small muted sans earlier" hidden>Found with earlier settings; its values are as worked out then.</p>
           <p class="small muted sans day-note">Amounts are totals for the whole day, to spread across meals and snacks as you like.</p>
           <ul class="ingredients">${items.map((i) => `<li><b>${esc(i.food.name)}</b>${i.food.recipeId ? ' <span class="tag">recipe</span>' : ""} · ${esc(describeAmount(i.food, i.grams))} · <span class="kcal">${int(Math.round(((i.food.per100g.energy ?? 0) * i.grams) / 100))} kcal</span></li>`).join("")}</ul>
@@ -74,7 +75,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   // What to say when a search ends without a new option; `more` says whether options are already listed.
   function endMessage(more: boolean) {
     if (more) return aside(`No further different option could be found with these settings.`);
-    if (app.s.recipesOnly) return bad(`No set of recipes meets every target. There are not enough recipes yet to cover a whole day, so try a wider calorie range or more foods switched on, or untick "Only combinations that include a recipe".`);
+    if (recipesUsed) return bad(`No set of recipes meets every target. There are not enough recipes yet to cover a whole day, so try a wider calorie range or more foods switched on, or untick "Only combinations that include a recipe".`);
     return bad(`No combination fits all the limits. Try allowing more foods, widening the calorie range, or switching more foods on.`);
   }
 
@@ -159,10 +160,13 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     // Foods nobody eats as they are (dry grains and pulses, flour, raw meat and fish) aren't suggested, whether or not recipes are used.
     let selected = app.selectedFoods().filter((f) => eatableAsIs(f));
     const recipeOf = (id: string) => app.usableRecipes.get(id);
-    if (s.recipesOnly) {
+    // The recipes are written for adult portions, so a child's suggestions don't use them, whether or not the box is
+    // ticked (it is ticked by default), and the notes say so.
+    const childSkip = s.recipesOnly && portionFactor(s.age, person.midKcal) < 1;
+    recipesUsed = s.recipesOnly && !childSkip;
+    if (recipesUsed) {
       // Recipes join the foods the optimiser may use; every option must include a recipe and meet every target. Other
       // foods stay available if they can be eaten as they are, at a small cost, so recipes come first.
-      if (portionFactor(s.age, person.midKcal) < 1) { notes.innerHTML = bad(`The recipes are written for adult portions, so "Only combinations that include a recipe" isn't offered for children yet. Untick it to get suggestions.`); return; }
       app.refreshRecipeFoods();
       // A recipe may use foods that aren't in the food list (raw onion, oats, dry pasta); only a food the person has
       // switched off leaves its recipes out.
@@ -178,12 +182,14 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
 
     const previous = [...options.values()].filter((o) => o.gen === gen).map((o) => o.plan);
     const { input, avoided } = planInput(selected, app.targets(true), s, person);
-    if (s.recipesOnly) {
+    if (recipesUsed) {
       input.requireRecipe = true;
       for (const f of input.foods) if (!f.recipeId) f.penalty = (f.penalty ?? 0) + LOOSE_FOOD_COST;
       if (input.quickFoods) for (const f of input.quickFoods) if (!f.recipeId) f.penalty = (f.penalty ?? 0) + LOOSE_FOOD_COST;
     }
-    notes.innerHTML = dataCaveat(app) + (avoided.length ? aside(`Left out of these suggestions: ${avoided.map((r) => `${esc(r.text)} ${cite(r.ref)}`).join(" ")}`) : "");
+    notes.innerHTML = dataCaveat(app)
+      + (childSkip ? aside(`The recipes are written for adult portions, so suggestions for children don't use recipes, even with "Only combinations that include a recipe" ticked.`) : "")
+      + (avoided.length ? aside(`Left out of these suggestions: ${avoided.map((r) => `${esc(r.text)} ${cite(r.ref)}`).join(" ")}`) : "");
     input.options = 1;
     input.previous = previous.map((p) => p.items.map((i) => i.id));
     if (previous.length) input.previousBest = Math.min(...previous.map((p) => p.score));
@@ -205,7 +211,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     worker.onmessage = ({ data: d }) => {
       if (d.type === "plan") {
         // "Only combinations that include a recipe": an option that falls short of a target, or that has no recipe, isn't shown.
-        if (app.s.recipesOnly && (!meetsEveryTarget(input.targets, d.plan.totals) || !d.plan.items.some((i: { id: string }) => app.recipeFoods.has(i.id)))) return;
+        if (input.requireRecipe && (!meetsEveryTarget(input.targets, d.plan.totals) || !d.plan.items.some((i: { id: string }) => app.recipeFoods.has(i.id)))) return;
         found = d.plan;
         return;
       }
