@@ -989,6 +989,146 @@
       ]
     },
     {
+      "id": "nzfh-schreibabys",
+      "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
+      "title": "Hilfe bei „Schreibabys“",
+      "style": "quoted",
+      "post": "elternsein.info (Germany). No date shown. In German.",
+      "url": "https://www.elternsein.info/schreien/hilfe-bei-schreibabys/",
+      "licence": "Not yet checked",
+      "usedFor": "Where parents can get help with a baby who cries a lot (planning table, first pass)",
+      "accessed": "2026-11-27",
+      "archive": [],
+      "webArchive": {
+        "url": "https://web.archive.org/web/20261002012427/https://www.elternsein.info/schreien/hilfe-bei-schreibabys/",
+        "date": "2026-10-02"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nzfh_hilfe-bei-schreibabys.mht",
+          "sha256": "c2575e3e08be69a1061e408aca479d7047122ad9f333fd9b49834a766585c4ef"
+        }
+      ]
+    },
+    {
+      "id": "nhs-sids",
+      "pre": "NHS,",
+      "title": "Sudden infant death syndrome (SIDS)",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 25 Nov. 2025; next review due 25 Nov. 2028.",
+      "url": "https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/",
+      "licence": "© Crown copyright (no reuse licence stated on the page)",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
+      "accessed": "2026-11-29",
+      "archive": [],
+      "webArchive": {
+        "url": "https://web.archive.org/web/20251210052125/https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/",
+        "date": "2025-12-10"
+      },
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_sids.html",
+          "sha256": "4b8483d43e0ec4c532d212c2ad072b1ee020f2a8ab60919bd94aa6f524124819"
+        }
+      ]
+    },
+    {
+      "id": "spf-lien-attachement",
+      "pre": "Santé publique France,",
+      "title": "L'impact du lien d'attachement",
+      "style": "quoted",
+      "post": "1000 premiers jours (France). Updated 18 Feb. 2026. In French.",
+      "url": "https://www.1000-premiers-jours.fr/fr/limpact-du-lien-dattachement",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_lien-dattachement.html",
+          "sha256": "3421f1370e3b9c65fe0056e15e4f0aacf0d038b77f7ed0cdca356f8501179e15"
+        }
+      ]
+    },
+    {
+      "id": "nzfh-bindung",
+      "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
+      "title": "Eltern-Kind-Bindung: Deshalb ist sie so wichtig",
+      "style": "quoted",
+      "post": "elternsein.info (Germany). No date shown. In German.",
+      "url": "https://www.elternsein.info/alltag-mit-kind/erziehung/eltern-kind-bindung-deshalb-ist-sie-so-wichtig/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nzfh_eltern-kind-bindung.html",
+          "sha256": "342028749774538e043a0fa1310122de3f753f64c3c64642e3e76a1f4a691034"
+        }
+      ]
+    },
+    {
+      "id": "healthnz-he7012",
+      "pre": "Health New Zealand (Te Whatu Ora),",
+      "title": "Well Child Tamariki Ora My Health Book",
+      "style": "italic",
+      "post": "HE7012, version 5.0. Jun. 2025. 0-3 months: pp. 117, 120, 121 and 130 (the first 6 weeks); feeding: pp. 121-123, 130 and 131. 3-6 months (the 6 weeks to 6 months pages, and lines elsewhere that state their own age or that those pages point to): crying, pp. 133, 137 and 142; sleep, pp. 132, 133, 136 and 137; play and development, pp. 130, 133-135 and 194.",
+      "url": "https://healthed.govt.nz/products/well-child-tamariki-ora-my-health-book",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026); 1-3 years: behaviour and emotions and toilet training and sleep and eating and mealtimes and play, talking and screens (6 Dec 2026); stopping breastfeeding, 6-12 months and 1-3 years (7 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf",
+          "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"
+        }
+      ]
+    },
+    {
+      "id": "unicef-attachment",
+      "pre": "UNICEF,",
+      "title": "What you need to know about parent-child attachment",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/child-care/what-you-need-know-about-parent-child-attachment",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_parent-child-attachment.html",
+          "sha256": "d3808120da844b638c2499d96faa84423e145ab1a8649ee3332e1fc9ae855143"
+        }
+      ]
+    },
+    {
       "id": "nhs-bf-first-days",
       "pre": "NHS,",
       "title": "Breastfeeding: the first few days",
@@ -1297,28 +1437,6 @@
       ]
     },
     {
-      "id": "healthnz-he7012",
-      "pre": "Health New Zealand (Te Whatu Ora),",
-      "title": "Well Child Tamariki Ora My Health Book",
-      "style": "italic",
-      "post": "HE7012, version 5.0. Jun. 2025. 0-3 months: pp. 117, 120, 121 and 130 (the first 6 weeks); feeding: pp. 121-123, 130 and 131. 3-6 months (the 6 weeks to 6 months pages, and lines elsewhere that state their own age or that those pages point to): crying, pp. 133, 137 and 142; sleep, pp. 132, 133, 136 and 137; play and development, pp. 130, 133-135 and 194.",
-      "url": "https://healthed.govt.nz/products/well-child-tamariki-ora-my-health-book",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026); 1-3 years: behaviour and emotions and toilet training and sleep and eating and mealtimes and play, talking and screens (6 Dec 2026); stopping breastfeeding, 6-12 months and 1-3 years (7 Dec 2026)",
-      "accessed": "2026-12-05",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf",
-          "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"
-        }
-      ]
-    },
-    {
       "id": "unicef-how-often-feed",
       "pre": "UNICEF Europe and Central Asia,",
       "title": "How often should a newborn feed?",
@@ -1601,32 +1719,6 @@
         {
           "file": "rcn_wind.html",
           "sha256": "55527029bac55306ed1442c6b9054c7068f0471f5bdd7a4083f5ec8291a00105"
-        }
-      ]
-    },
-    {
-      "id": "nhs-sids",
-      "pre": "NHS,",
-      "title": "Sudden infant death syndrome (SIDS)",
-      "style": "quoted",
-      "post": "NHS website (UK). Page last reviewed 25 Nov. 2025; next review due 25 Nov. 2028.",
-      "url": "https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/",
-      "licence": "© Crown copyright (no reuse licence stated on the page)",
-      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (sleep topic, planning: owner's copy for the first pass)",
-      "accessed": "2026-11-29",
-      "archive": [],
-      "webArchive": {
-        "url": "https://web.archive.org/web/20251210052125/https://www.nhs.uk/baby/caring-for-a-newborn/reduce-the-risk-of-sudden-infant-death-syndrome/",
-        "date": "2025-12-10"
-      },
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "nhs_sids.html",
-          "sha256": "4b8483d43e0ec4c532d212c2ad072b1ee020f2a8ab60919bd94aa6f524124819"
         }
       ]
     },
@@ -2013,72 +2105,6 @@
         {
           "file": "nji_baby-hechting.html",
           "sha256": "c4baa69cfdd4441edff327140c9c12117574257a8b740f9d4fa8b17a59f0ef9c"
-        }
-      ]
-    },
-    {
-      "id": "spf-lien-attachement",
-      "pre": "Santé publique France,",
-      "title": "L'impact du lien d'attachement",
-      "style": "quoted",
-      "post": "1000 premiers jours (France). Updated 18 Feb. 2026. In French.",
-      "url": "https://www.1000-premiers-jours.fr/fr/limpact-du-lien-dattachement",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
-      "accessed": "2026-12-05",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "spf_lien-dattachement.html",
-          "sha256": "3421f1370e3b9c65fe0056e15e4f0aacf0d038b77f7ed0cdca356f8501179e15"
-        }
-      ]
-    },
-    {
-      "id": "nzfh-bindung",
-      "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
-      "title": "Eltern-Kind-Bindung: Deshalb ist sie so wichtig",
-      "style": "quoted",
-      "post": "elternsein.info (Germany). No date shown. In German.",
-      "url": "https://www.elternsein.info/alltag-mit-kind/erziehung/eltern-kind-bindung-deshalb-ist-sie-so-wichtig/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
-      "accessed": "2026-12-05",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "nzfh_eltern-kind-bindung.html",
-          "sha256": "342028749774538e043a0fa1310122de3f753f64c3c64642e3e76a1f4a691034"
-        }
-      ]
-    },
-    {
-      "id": "unicef-attachment",
-      "pre": "UNICEF,",
-      "title": "What you need to know about parent-child attachment",
-      "style": "quoted",
-      "post": "UNICEF Parenting. No date shown.",
-      "url": "https://www.unicef.org/parenting/child-care/what-you-need-know-about-parent-child-attachment",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026)",
-      "accessed": "2026-12-05",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "unicef_parent-child-attachment.html",
-          "sha256": "d3808120da844b638c2499d96faa84423e145ab1a8649ee3332e1fc9ae855143"
         }
       ]
     },
@@ -2497,32 +2523,6 @@
         {
           "file": "hpb_parent-hub-screen-use.html",
           "sha256": "e152b9d14e6de3b76ff2442612a8dada9eb908691e5d019a4e9746a29f94db14"
-        }
-      ]
-    },
-    {
-      "id": "nzfh-schreibabys",
-      "pre": "Nationales Zentrum Frühe Hilfen (NZFH),",
-      "title": "Hilfe bei „Schreibabys“",
-      "style": "quoted",
-      "post": "elternsein.info (Germany). No date shown. In German.",
-      "url": "https://www.elternsein.info/schreien/hilfe-bei-schreibabys/",
-      "licence": "Not yet checked",
-      "usedFor": "Where parents can get help with a baby who cries a lot (planning table, first pass)",
-      "accessed": "2026-11-27",
-      "archive": [],
-      "webArchive": {
-        "url": "https://web.archive.org/web/20261002012427/https://www.elternsein.info/schreien/hilfe-bei-schreibabys/",
-        "date": "2026-10-02"
-      },
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "nzfh_hilfe-bei-schreibabys.mht",
-          "sha256": "c2575e3e08be69a1061e408aca479d7047122ad9f333fd9b49834a766585c4ef"
         }
       ]
     },
@@ -3033,6 +3033,28 @@
       ]
     },
     {
+      "id": "cps-attachment",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Attachment: A connection for life",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated May 2018.",
+      "url": "https://caringforkids.cps.ca/handouts/pregnancy-and-babies/attachment",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_attachment.html",
+          "sha256": "1ed6dd00311389fb7f47b723180053a9513fbabb0d0ddd03cda80876e483fb20"
+        }
+      ]
+    },
+    {
       "id": "hse-responding-to-cues",
       "pre": "Health Service Executive (HSE),",
       "title": "Responding to your baby's cues",
@@ -3183,28 +3205,6 @@
         {
           "file": "hse_communication-0-12-months.html",
           "sha256": "aeece0c25f9502a9d8cc66ab9c578446248cb56ee5507d0383df7b5aca895aa6"
-        }
-      ]
-    },
-    {
-      "id": "cps-attachment",
-      "pre": "Canadian Paediatric Society,",
-      "title": "Attachment: A connection for life",
-      "style": "quoted",
-      "post": "Caring for Kids (Canada). Last updated May 2018.",
-      "url": "https://caringforkids.cps.ca/handouts/pregnancy-and-babies/attachment",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
-      "accessed": "2026-12-05",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "cps_attachment.html",
-          "sha256": "1ed6dd00311389fb7f47b723180053a9513fbabb0d0ddd03cda80876e483fb20"
         }
       ]
     },
@@ -3781,6 +3781,132 @@
       ]
     },
     {
+      "id": "nhs-how-to-stop",
+      "pre": "NHS,",
+      "title": "How to stop breastfeeding",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 16 Mar. 2023; next review was due 16 Mar. 2026.",
+      "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding/how-to-stop/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
+      "accessed": "2026-12-07",
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_how-to-stop-breastfeeding.html",
+          "sha256": "a4c10e2c19611ddd706d3ae9136dc47de4f7ae14823a5929e204c124f1653ba3"
+        }
+      ]
+    },
+    {
+      "id": "hse-stopping-bf",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Stopping breastfeeding",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 24 Oct. 2025; next review due 24 Oct. 2028.",
+      "url": "https://www2.hse.ie/babies-children/breastfeeding/stopping-breastfeeding/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
+      "accessed": "2026-12-07",
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_stopping-breastfeeding.html",
+          "sha256": "eb0e3805c614fc94bac860d4a765efe1d63a5fb0e4a8b05399408b03f96e9edc"
+        }
+      ]
+    },
+    {
+      "id": "spf-sevrage",
+      "pre": "Santé publique France,",
+      "title": "Allaitement : le sevrage de bébé",
+      "style": "quoted",
+      "post": "1000 premiers jours (France). Updated 19 Sep. 2025. In French.",
+      "url": "https://www.1000-premiers-jours.fr/fr/allaitement-le-sevrage-de-bebe",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
+      "accessed": "2026-12-07",
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_sevrage-de-bebe.html",
+          "sha256": "acd75892838eed92160398a10a87ce2a1eb63695d05056a4f57aae55321a4b3e"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-sluta-amma",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Att sluta amma",
+      "style": "quoted",
+      "post": "1177.se (Sweden), updated 25 Jun. 2026; editor A. Åkerman. In Swedish.",
+      "url": "https://www.1177.se/barn--gravid/att-skota-ett-nyfott-barn/amning-och-flaskmatning/sluta-amma/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
+      "accessed": "2026-12-07",
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_sluta-amma.html",
+          "sha256": "5dbbd75714bba4ff01845fd9616d039b010f6b84bde6f539058bd503e0ac45b0"
+        }
+      ]
+    },
+    {
+      "id": "cps-weaning",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Weaning your child from breastfeeding",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated June 2018.",
+      "url": "https://caringforkids.cps.ca/handouts/pregnancy-and-babies/weaning_breastfeeding",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
+      "accessed": "2026-12-07",
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_weaning-breastfeeding.html",
+          "sha256": "303695c63964e6b1057cfb879cefd320b80fa5d97ae7a4efa266913a635d10e3"
+        }
+      ]
+    },
+    {
+      "id": "rcn-weaning",
+      "pre": "Raising Children Network (Australia),",
+      "title": "Weaning: stopping breastfeeding",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 25 Jul. 2024.",
+      "url": "https://raisingchildren.net.au/babies/breastfeeding-bottle-feeding-solids/weaning/weaning",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
+      "accessed": "2026-12-07",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_weaning-stopping-breastfeeding.html",
+          "sha256": "2b2874bc8c00faef72dba47260931f9c1d634138ae1a3325d3e0a4777ee03783"
+        }
+      ]
+    },
+    {
       "id": "hse-weaning-stages",
       "pre": "Health Service Executive (HSE),",
       "title": "Stages of weaning",
@@ -3979,48 +4105,6 @@
       ]
     },
     {
-      "id": "nhs-how-to-stop",
-      "pre": "NHS,",
-      "title": "How to stop breastfeeding",
-      "style": "quoted",
-      "post": "NHS website (UK). Page last reviewed 16 Mar. 2023; next review was due 16 Mar. 2026.",
-      "url": "https://www.nhs.uk/baby/breastfeeding-and-bottle-feeding/breastfeeding/how-to-stop/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
-      "accessed": "2026-12-07",
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "nhs_how-to-stop-breastfeeding.html",
-          "sha256": "a4c10e2c19611ddd706d3ae9136dc47de4f7ae14823a5929e204c124f1653ba3"
-        }
-      ]
-    },
-    {
-      "id": "hse-stopping-bf",
-      "pre": "Health Service Executive (HSE),",
-      "title": "Stopping breastfeeding",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 24 Oct. 2025; next review due 24 Oct. 2028.",
-      "url": "https://www2.hse.ie/babies-children/breastfeeding/stopping-breastfeeding/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
-      "accessed": "2026-12-07",
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hse_stopping-breastfeeding.html",
-          "sha256": "eb0e3805c614fc94bac860d4a765efe1d63a5fb0e4a8b05399408b03f96e9edc"
-        }
-      ]
-    },
-    {
       "id": "aap-weaning",
       "pre": "J. Y. Meek for the American Academy of Pediatrics,",
       "title": "Weaning Your Baby",
@@ -4042,48 +4126,6 @@
       ]
     },
     {
-      "id": "cps-weaning",
-      "pre": "Canadian Paediatric Society,",
-      "title": "Weaning your child from breastfeeding",
-      "style": "quoted",
-      "post": "Caring for Kids (Canada). Last updated June 2018.",
-      "url": "https://caringforkids.cps.ca/handouts/pregnancy-and-babies/weaning_breastfeeding",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
-      "accessed": "2026-12-07",
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "cps_weaning-breastfeeding.html",
-          "sha256": "303695c63964e6b1057cfb879cefd320b80fa5d97ae7a4efa266913a635d10e3"
-        }
-      ]
-    },
-    {
-      "id": "rcn-weaning",
-      "pre": "Raising Children Network (Australia),",
-      "title": "Weaning: stopping breastfeeding",
-      "style": "quoted",
-      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 25 Jul. 2024.",
-      "url": "https://raisingchildren.net.au/babies/breastfeeding-bottle-feeding-solids/weaning/weaning",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
-      "accessed": "2026-12-07",
-      "noPublicCopy": {
-        "why": "licence",
-        "note": "All rights reserved."
-      },
-      "ownerCopy": [
-        {
-          "file": "rcn_weaning-stopping-breastfeeding.html",
-          "sha256": "2b2874bc8c00faef72dba47260931f9c1d634138ae1a3325d3e0a4777ee03783"
-        }
-      ]
-    },
-    {
       "id": "aep-destete",
       "pre": "Asociación Española de Pediatría,",
       "title": "¿Hasta cuándo es bueno que mame mi hijo?",
@@ -4101,48 +4143,6 @@
         {
           "file": "aep_hasta-cuando-mame-destete.html",
           "sha256": "188de3a9fbd72ad7fbd2551ef8484ef0128cf8bfe90d224f78e0ab5c6a6d4f44"
-        }
-      ]
-    },
-    {
-      "id": "spf-sevrage",
-      "pre": "Santé publique France,",
-      "title": "Allaitement : le sevrage de bébé",
-      "style": "quoted",
-      "post": "1000 premiers jours (France). Updated 19 Sep. 2025. In French.",
-      "url": "https://www.1000-premiers-jours.fr/fr/allaitement-le-sevrage-de-bebe",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
-      "accessed": "2026-12-07",
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "spf_sevrage-de-bebe.html",
-          "sha256": "acd75892838eed92160398a10a87ce2a1eb63695d05056a4f57aae55321a4b3e"
-        }
-      ]
-    },
-    {
-      "id": "se-1177-sluta-amma",
-      "pre": "1177 (Inera, for Sweden's regions),",
-      "title": "Att sluta amma",
-      "style": "quoted",
-      "post": "1177.se (Sweden), updated 25 Jun. 2026; editor A. Åkerman. In Swedish.",
-      "url": "https://www.1177.se/barn--gravid/att-skota-ett-nyfott-barn/amning-och-flaskmatning/sluta-amma/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
-      "accessed": "2026-12-07",
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "1177_sluta-amma.html",
-          "sha256": "5dbbd75714bba4ff01845fd9616d039b010f6b84bde6f539058bd503e0ac45b0"
         }
       ]
     },
@@ -5665,6 +5665,445 @@
       ]
     },
     {
+      "id": "rcn-discipline",
+      "pre": "Raising Children Network,",
+      "title": "Discipline for babies and children",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 15 May 2026.",
+      "url": "https://raisingchildren.net.au/toddlers/behaviour/discipline/discipline-positive-approach-babies-children",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on behaviour and emotions, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_discipline-babies-children.html",
+          "sha256": "0a31f342532a685fa9314b57f5dbfe32ce0d45dbdf560f6f25f3ce7733c0b786"
+        }
+      ]
+    },
+    {
+      "id": "rcn-weaning-older",
+      "pre": "Raising Children Network (Australia),",
+      "title": "Weaning off breastfeeding: older children",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 26 Jul. 2024.",
+      "url": "https://raisingchildren.net.au/toddlers/nutrition-fitness/common-concerns/weaning-older-children",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
+      "accessed": "2026-12-07",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_weaning-older-children.html",
+          "sha256": "b65f693f9b8c7ea153e915b28201f5ccb9893febd26b7b8d3765cc7a1aa537e2"
+        }
+      ]
+    },
+    {
+      "id": "nhs-sleep-young-children",
+      "pre": "NHS,",
+      "title": "Sleep and young children",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 31 Mar. 2023 (next review due 31 Mar. 2026).",
+      "url": "https://www.nhs.uk/baby/health/sleep-and-young-children/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_sleep-and-young-children.html",
+          "sha256": "5cb46cb805de7e3351b6df19703c89680b939b0ccf18e55c789cf06e37716db8"
+        }
+      ]
+    },
+    {
+      "id": "hse-bedtime-routines-2-5y",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Bedtime routines for children aged 2 to 5",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 15 Feb. 2024.",
+      "url": "https://www2.hse.ie/babies-children/sleep/bedtime-routines/2-5-years/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_bedtime-routines-2-5-years.html",
+          "sha256": "06ad81607d83bf03afb9bb14c738ddbb83de1af910047d9371d0f7d917b58032"
+        }
+      ]
+    },
+    {
+      "id": "aap-nightmares-night-terrors",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Nightmares, Night Terrors & Sleepwalking in Children: How Parents Can Help",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). No date shown.",
+      "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Nightmares-and-Night-Terrors.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_nightmares-night-terrors.html",
+          "sha256": "77c1763a0cf9f14fd1ace1f01a343fb8a1267a471a35e917ae77d0eccb5ee53a"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-somnbesvar",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Sömnbesvär hos barn",
+      "style": "quoted",
+      "post": "1177.se (Sweden). No date shown. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/att-ta-hand-om-barn/barns-somn/somnbesvar-hos-barn/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_somnbesvar-hos-barn.html",
+          "sha256": "b8014995a56efa9175eae2ea25454488f89e62c97ffd191df43c8b92a9e13b19"
+        }
+      ]
+    },
+    {
+      "id": "aep-melatonina",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Melatonina y sueño en los niños",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/melatonina-sueno-en-ninos",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 1-3 years (added 7 Dec 2026)",
+      "accessed": "2026-12-07",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_melatonina-sueno-en-ninos.html",
+          "sha256": "71ab85f0cd84d15bcc8a8bd2ac4fb338d16c1e8ae093a7cd8460735a2893e9d5"
+        }
+      ]
+    },
+    {
+      "id": "nhs-potty-training",
+      "pre": "NHS Best Start in Life,",
+      "title": "Potty training your child",
+      "style": "quoted",
+      "post": "nhs.uk (UK). No date shown.",
+      "url": "https://www.nhs.uk/best-start-in-life/toddler/potty-training-your-child/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_potty-training-your-child.html",
+          "sha256": "2268d6154e4e1a27b4b47aabdad9496057a30232c00f667ffdac3e045844ebaf"
+        }
+      ]
+    },
+    {
+      "id": "hse-toilet-training-night",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Night-time toilet training",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 25 Jan. 2021; next review due 25 Jan. 2024.",
+      "url": "https://www2.hse.ie/babies-children/parenting-advice/caring-for-a-child/night-time-toilet-training/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_night-time-toilet-training.html",
+          "sha256": "b4eda7661098992970e785ec22db932bf14830e9ab945a99fda824d16937bb99"
+        }
+      ]
+    },
+    {
+      "id": "aap-toilet-right-age",
+      "pre": "American Academy of Pediatrics,",
+      "title": "The Right Age to Potty Train",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 24 May 2022.",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/the-right-age-to-toilet-train.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_right-age-to-toilet-train.html",
+          "sha256": "d9bd8fbecf39356efc69bde7ee59b43f1f09287b3b7e42d7d5d8e3d3c2c1a584"
+        }
+      ]
+    },
+    {
+      "id": "rcn-toilet-training",
+      "pre": "Raising Children Network,",
+      "title": "Toilet training: when and how to do it",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 22 May 2026.",
+      "url": "https://raisingchildren.net.au/toddlers/health-daily-care/from-nappy-to-toilet/toilet-training-guide",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_toilet-training-guide.html",
+          "sha256": "d3121915343ccdfa22195818013e9d583d314dd0fde24168a70a7b7c03d3b489"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-pottan",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Att börja gå på pottan eller toaletten",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 1 Feb. 2026. In Swedish.",
+      "url": "https://www.1177.se/barn--gravid/att-ta-hand-om-barn/praktiska-rad-i-vardagen/att-borja-ga-pa-pottan-eller-toaletten/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_att-borja-ga-pa-pottan.html",
+          "sha256": "c4997184ce1c879628961573607fe35f45dff9783409c52e4b1afc2e49cc33ef"
+        }
+      ]
+    },
+    {
+      "id": "hse-toilet-training-how",
+      "pre": "Health Service Executive (HSE),",
+      "title": "How to toilet train your child",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 25 Jan. 2021; next review due 25 Jan. 2024.",
+      "url": "https://www2.hse.ie/babies-children/parenting-advice/caring-for-a-child/how-to-toilet-train/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_how-to-toilet-train.html",
+          "sha256": "885988a104f577562e7b814d42200e5a3620c0bbca1d612d20fa6d08a406dda1"
+        }
+      ]
+    },
+    {
+      "id": "aap-toilet-regression",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Potty Training Regression",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 25 May 2022.",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/Regression.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_toilet-regression.html",
+          "sha256": "5aa8e31ff49c867efb21cf7b7eb2266f94f1639f7c7ab17160c3c9a1408e2b76"
+        }
+      ]
+    },
+    {
+      "id": "cps-toilet-learning",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Toilet learning",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Mar. 2023.",
+      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/toilet_learning",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_toilet-learning.html",
+          "sha256": "736d7f1d675f77f5be244d23b3101650b561ede5d0012836081e14abd1693ab8"
+        }
+      ]
+    },
+    {
+      "id": "nhs-first-words-1-2",
+      "pre": "NHS Best Start in Life,",
+      "title": "First words and little sentences: 1 to 2 years",
+      "style": "quoted",
+      "post": "nhs.uk (UK). No date shown.",
+      "url": "https://www.nhs.uk/best-start-in-life/toddler/learning-to-talk/first-words-and-little-sentences-1-to-2-years/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, talking and screens, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_first-words-1-to-2-years.html",
+          "sha256": "c534623fede1bd44bb2e8226e0bdcc3e0e5ceddf87936aae39cc2309c8e97dcd"
+        }
+      ]
+    },
+    {
+      "id": "nhs-sentences-2-3",
+      "pre": "NHS Best Start in Life,",
+      "title": "Chatting and building sentences: 2 to 3 years",
+      "style": "quoted",
+      "post": "nhs.uk (UK). No date shown.",
+      "url": "https://www.nhs.uk/best-start-in-life/toddler/learning-to-talk/chatting-and-building-sentences-2-to-3-years/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, talking and screens, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_building-sentences-2-to-3-years.html",
+          "sha256": "fa23704c9e0c7d89b436019bf13a1537d8bdf5510d71d2c8f1d25ae70d9ece2f"
+        }
+      ]
+    },
+    {
+      "id": "aap-language-2y",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Language Development: 2 Year Olds",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Copyright 2009 (from the AAP book Caring for Your Baby and Young Child).",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Language-Development-2-Year-Olds.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, talking and screens, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_language-development-2-year-olds.html",
+          "sha256": "edae3bb2c7e3736d8d039daf24649fb4f26f1c9bfc2d57615ac22e808743f840"
+        }
+      ]
+    },
+    {
+      "id": "rcn-talking-play-toddlers",
+      "pre": "Raising Children Network,",
+      "title": "Language and play: toddlers",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 14 Feb. 2024.",
+      "url": "https://raisingchildren.net.au/toddlers/play-learning/play-toddler-development/talking-play-toddlers",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on play, talking and screens, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_talking-play-toddlers.html",
+          "sha256": "9663633da6fc488239738f21d95a156fb9d7114bed847968f1445c7872e21b1d"
+        }
+      ]
+    },
+    {
+      "id": "rcn-thinking-play-toddlers",
+      "pre": "Raising Children Network,",
+      "title": "Play ideas for toddler thinking and cognitive development",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 9 Oct. 2025.",
+      "url": "https://raisingchildren.net.au/toddlers/play-learning/play-toddler-development/thinking-play-toddlers",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on play, talking and screens, 1-3 years (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-06",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_thinking-play-toddlers.html",
+          "sha256": "dd273046cf486751a520d8f10f48827826e2dd5ae2a202cdc34190bc84a338f6"
+        }
+      ]
+    },
+    {
       "id": "aap-shape-behavior",
       "pre": "American Academy of Pediatrics,",
       "title": "How to Shape & Manage Your Young Child's Behavior",
@@ -5863,28 +6302,6 @@
       ]
     },
     {
-      "id": "rcn-discipline",
-      "pre": "Raising Children Network,",
-      "title": "Discipline for babies and children",
-      "style": "quoted",
-      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 15 May 2026.",
-      "url": "https://raisingchildren.net.au/toddlers/behaviour/discipline/discipline-positive-approach-babies-children",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on behaviour and emotions, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "licence",
-        "note": "All rights reserved."
-      },
-      "ownerCopy": [
-        {
-          "file": "rcn_discipline-babies-children.html",
-          "sha256": "0a31f342532a685fa9314b57f5dbfe32ce0d45dbdf560f6f25f3ce7733c0b786"
-        }
-      ]
-    },
-    {
       "id": "aap-time-outs",
       "pre": "American Academy of Pediatrics,",
       "title": "How to Give a Time-Out",
@@ -6039,71 +6456,6 @@
       ]
     },
     {
-      "id": "rcn-weaning-older",
-      "pre": "Raising Children Network (Australia),",
-      "title": "Weaning off breastfeeding: older children",
-      "style": "quoted",
-      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 26 Jul. 2024.",
-      "url": "https://raisingchildren.net.au/toddlers/nutrition-fitness/common-concerns/weaning-older-children",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on stopping breastfeeding, 6-12 months and 1-3 years (first pass, 7 Dec 2026)",
-      "accessed": "2026-12-07",
-      "noPublicCopy": {
-        "why": "licence",
-        "note": "All rights reserved."
-      },
-      "ownerCopy": [
-        {
-          "file": "rcn_weaning-older-children.html",
-          "sha256": "b65f693f9b8c7ea153e915b28201f5ccb9893febd26b7b8d3765cc7a1aa537e2"
-        }
-      ]
-    },
-    {
-      "id": "nhs-sleep-young-children",
-      "pre": "NHS,",
-      "title": "Sleep and young children",
-      "style": "quoted",
-      "post": "NHS website (UK). Page last reviewed 31 Mar. 2023 (next review due 31 Mar. 2026).",
-      "url": "https://www.nhs.uk/baby/health/sleep-and-young-children/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on sleep, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "nhs_sleep-and-young-children.html",
-          "sha256": "5cb46cb805de7e3351b6df19703c89680b939b0ccf18e55c789cf06e37716db8"
-        }
-      ]
-    },
-    {
-      "id": "hse-bedtime-routines-2-5y",
-      "pre": "Health Service Executive (HSE),",
-      "title": "Bedtime routines for children aged 2 to 5",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 15 Feb. 2024.",
-      "url": "https://www2.hse.ie/babies-children/sleep/bedtime-routines/2-5-years/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on sleep, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hse_bedtime-routines-2-5-years.html",
-          "sha256": "06ad81607d83bf03afb9bb14c738ddbb83de1af910047d9371d0f7d917b58032"
-        }
-      ]
-    },
-    {
       "id": "aap-brush-book-bed",
       "pre": "American Academy of Pediatrics,",
       "title": "Brush, Book, Bed: How to Structure Your Child's Nighttime Routine",
@@ -6126,28 +6478,6 @@
       ]
     },
     {
-      "id": "se-1177-somnbesvar",
-      "pre": "1177 (Inera, for Sweden's regions),",
-      "title": "Sömnbesvär hos barn",
-      "style": "quoted",
-      "post": "1177.se (Sweden). No date shown. In Swedish.",
-      "url": "https://www.1177.se/Blekinge/barn--gravid/att-ta-hand-om-barn/barns-somn/somnbesvar-hos-barn/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on sleep, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "1177_somnbesvar-hos-barn.html",
-          "sha256": "b8014995a56efa9175eae2ea25454488f89e62c97ffd191df43c8b92a9e13b19"
-        }
-      ]
-    },
-    {
       "id": "aap-bedtime-trouble",
       "pre": "American Academy of Pediatrics,",
       "title": "Toddler Won't Go to Sleep? 7 Tips to Help End Bedtime Battles",
@@ -6166,28 +6496,6 @@
         {
           "file": "aap_bedtime-trouble.html",
           "sha256": "a6b2ef81ce5ab4bf8a032811395b44fb46ce959d661490fce265f9ae6164b2fa"
-        }
-      ]
-    },
-    {
-      "id": "aep-melatonina",
-      "pre": "Asociación Española de Pediatría,",
-      "title": "Melatonina y sueño en los niños",
-      "style": "quoted",
-      "post": "En Familia (Spain). No date shown. In Spanish.",
-      "url": "https://www.aeped.es/enfamilia/salud-en-familia/melatonina-sueno-en-ninos",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on sleep, 1-3 years (added 7 Dec 2026)",
-      "accessed": "2026-12-07",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "aep_melatonina-sueno-en-ninos.html",
-          "sha256": "71ab85f0cd84d15bcc8a8bd2ac4fb338d16c1e8ae093a7cd8460735a2893e9d5"
         }
       ]
     },
@@ -6258,28 +6566,6 @@
       ]
     },
     {
-      "id": "aap-nightmares-night-terrors",
-      "pre": "American Academy of Pediatrics,",
-      "title": "Nightmares, Night Terrors & Sleepwalking in Children: How Parents Can Help",
-      "style": "quoted",
-      "post": "HealthyChildren.org (US). No date shown.",
-      "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Nightmares-and-Night-Terrors.aspx",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on sleep, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "aap_nightmares-night-terrors.html",
-          "sha256": "77c1763a0cf9f14fd1ace1f01a343fb8a1267a471a35e917ae77d0eccb5ee53a"
-        }
-      ]
-    },
-    {
       "id": "aep-pesadillas",
       "pre": "Asociación Española de Pediatría,",
       "title": "Pesadillas y terrores nocturnos",
@@ -6324,28 +6610,6 @@
       ]
     },
     {
-      "id": "nhs-potty-training",
-      "pre": "NHS Best Start in Life,",
-      "title": "Potty training your child",
-      "style": "quoted",
-      "post": "nhs.uk (UK). No date shown.",
-      "url": "https://www.nhs.uk/best-start-in-life/toddler/potty-training-your-child/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "nhs_potty-training-your-child.html",
-          "sha256": "2268d6154e4e1a27b4b47aabdad9496057a30232c00f667ffdac3e045844ebaf"
-        }
-      ]
-    },
-    {
       "id": "hse-toilet-training-when",
       "pre": "Health Service Executive (HSE),",
       "title": "When to start toilet training your child",
@@ -6364,28 +6628,6 @@
         {
           "file": "hse_when-to-start-toilet-training.html",
           "sha256": "367e9f1aa48b9107f06bdba0e556400ff0edf9feb70105df729cb1655a6cc01c"
-        }
-      ]
-    },
-    {
-      "id": "aap-toilet-right-age",
-      "pre": "American Academy of Pediatrics,",
-      "title": "The Right Age to Potty Train",
-      "style": "quoted",
-      "post": "HealthyChildren.org (US). Last updated 24 May 2022.",
-      "url": "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/the-right-age-to-toilet-train.aspx",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "aap_right-age-to-toilet-train.html",
-          "sha256": "d9bd8fbecf39356efc69bde7ee59b43f1f09287b3b7e42d7d5d8e3d3c2c1a584"
         }
       ]
     },
@@ -6412,50 +6654,6 @@
       ]
     },
     {
-      "id": "cps-toilet-learning",
-      "pre": "Canadian Paediatric Society,",
-      "title": "Toilet learning",
-      "style": "quoted",
-      "post": "Caring for Kids (Canada). Last updated Mar. 2023.",
-      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/toilet_learning",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "cps_toilet-learning.html",
-          "sha256": "736d7f1d675f77f5be244d23b3101650b561ede5d0012836081e14abd1693ab8"
-        }
-      ]
-    },
-    {
-      "id": "rcn-toilet-training",
-      "pre": "Raising Children Network,",
-      "title": "Toilet training: when and how to do it",
-      "style": "quoted",
-      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 22 May 2026.",
-      "url": "https://raisingchildren.net.au/toddlers/health-daily-care/from-nappy-to-toilet/toilet-training-guide",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "licence",
-        "note": "All rights reserved."
-      },
-      "ownerCopy": [
-        {
-          "file": "rcn_toilet-training-guide.html",
-          "sha256": "d3121915343ccdfa22195818013e9d583d314dd0fde24168a70a7b7c03d3b489"
-        }
-      ]
-    },
-    {
       "id": "nji-peuter-zindelijk-worden",
       "pre": "Nederlands Jeugdinstituut (NJi),",
       "title": "Peuter | Zindelijk worden: zo help je je kind zelf gaan plassen of poepen",
@@ -6474,50 +6672,6 @@
         {
           "file": "nji_peuter-zindelijk-worden.html",
           "sha256": "73ad816a756e092827cc5646399a8953bbc5eae6dbac9ce517ae4763754d272d"
-        }
-      ]
-    },
-    {
-      "id": "se-1177-pottan",
-      "pre": "1177 (Inera, for Sweden's regions),",
-      "title": "Att börja gå på pottan eller toaletten",
-      "style": "quoted",
-      "post": "1177.se (Sweden). Updated 1 Feb. 2026. In Swedish.",
-      "url": "https://www.1177.se/barn--gravid/att-ta-hand-om-barn/praktiska-rad-i-vardagen/att-borja-ga-pa-pottan-eller-toaletten/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "1177_att-borja-ga-pa-pottan.html",
-          "sha256": "c4997184ce1c879628961573607fe35f45dff9783409c52e4b1afc2e49cc33ef"
-        }
-      ]
-    },
-    {
-      "id": "hse-toilet-training-how",
-      "pre": "Health Service Executive (HSE),",
-      "title": "How to toilet train your child",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 25 Jan. 2021; next review due 25 Jan. 2024.",
-      "url": "https://www2.hse.ie/babies-children/parenting-advice/caring-for-a-child/how-to-toilet-train/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hse_how-to-toilet-train.html",
-          "sha256": "885988a104f577562e7b814d42200e5a3620c0bbca1d612d20fa6d08a406dda1"
         }
       ]
     },
@@ -6566,28 +6720,6 @@
       ]
     },
     {
-      "id": "hse-toilet-training-night",
-      "pre": "Health Service Executive (HSE),",
-      "title": "Night-time toilet training",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 25 Jan. 2021; next review due 25 Jan. 2024.",
-      "url": "https://www2.hse.ie/babies-children/parenting-advice/caring-for-a-child/night-time-toilet-training/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hse_night-time-toilet-training.html",
-          "sha256": "b4eda7661098992970e785ec22db932bf14830e9ab945a99fda824d16937bb99"
-        }
-      ]
-    },
-    {
       "id": "aap-toilet-stages",
       "pre": "American Academy of Pediatrics,",
       "title": "Stages of Toilet Training: Different Skills, Different Schedules",
@@ -6606,116 +6738,6 @@
         {
           "file": "aap_stages-of-toilet-training.html",
           "sha256": "b68caca4c14b8a14ad2791e5ff126d9ae376dc1cbdb10e0c84980b386f7c4331"
-        }
-      ]
-    },
-    {
-      "id": "aap-toilet-regression",
-      "pre": "American Academy of Pediatrics,",
-      "title": "Potty Training Regression",
-      "style": "quoted",
-      "post": "HealthyChildren.org (US). Last updated 25 May 2022.",
-      "url": "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/Regression.aspx",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on toilet training, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "aap_toilet-regression.html",
-          "sha256": "5aa8e31ff49c867efb21cf7b7eb2266f94f1639f7c7ab17160c3c9a1408e2b76"
-        }
-      ]
-    },
-    {
-      "id": "nhs-first-words-1-2",
-      "pre": "NHS Best Start in Life,",
-      "title": "First words and little sentences: 1 to 2 years",
-      "style": "quoted",
-      "post": "nhs.uk (UK). No date shown.",
-      "url": "https://www.nhs.uk/best-start-in-life/toddler/learning-to-talk/first-words-and-little-sentences-1-to-2-years/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, talking and screens, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "nhs_first-words-1-to-2-years.html",
-          "sha256": "c534623fede1bd44bb2e8226e0bdcc3e0e5ceddf87936aae39cc2309c8e97dcd"
-        }
-      ]
-    },
-    {
-      "id": "nhs-sentences-2-3",
-      "pre": "NHS Best Start in Life,",
-      "title": "Chatting and building sentences: 2 to 3 years",
-      "style": "quoted",
-      "post": "nhs.uk (UK). No date shown.",
-      "url": "https://www.nhs.uk/best-start-in-life/toddler/learning-to-talk/chatting-and-building-sentences-2-to-3-years/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, talking and screens, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "nhs_building-sentences-2-to-3-years.html",
-          "sha256": "fa23704c9e0c7d89b436019bf13a1537d8bdf5510d71d2c8f1d25ae70d9ece2f"
-        }
-      ]
-    },
-    {
-      "id": "aap-language-2y",
-      "pre": "American Academy of Pediatrics,",
-      "title": "Language Development: 2 Year Olds",
-      "style": "quoted",
-      "post": "HealthyChildren.org (US). Copyright 2009 (from the AAP book Caring for Your Baby and Young Child).",
-      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Language-Development-2-Year-Olds.aspx",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, talking and screens, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "aap_language-development-2-year-olds.html",
-          "sha256": "edae3bb2c7e3736d8d039daf24649fb4f26f1c9bfc2d57615ac22e808743f840"
-        }
-      ]
-    },
-    {
-      "id": "rcn-talking-play-toddlers",
-      "pre": "Raising Children Network,",
-      "title": "Language and play: toddlers",
-      "style": "quoted",
-      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 14 Feb. 2024.",
-      "url": "https://raisingchildren.net.au/toddlers/play-learning/play-toddler-development/talking-play-toddlers",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on play, talking and screens, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "licence",
-        "note": "All rights reserved."
-      },
-      "ownerCopy": [
-        {
-          "file": "rcn_talking-play-toddlers.html",
-          "sha256": "9663633da6fc488239738f21d95a156fb9d7114bed847968f1445c7872e21b1d"
         }
       ]
     },
@@ -6826,28 +6848,6 @@
         {
           "file": "nhs_activities-for-toddlers.html",
           "sha256": "fe5a95fadc8cc373dc5ad22b9e2ecdea0cf0e3f4a5cc424d7895f4016ba3d1c1"
-        }
-      ]
-    },
-    {
-      "id": "rcn-thinking-play-toddlers",
-      "pre": "Raising Children Network,",
-      "title": "Play ideas for toddler thinking and cognitive development",
-      "style": "quoted",
-      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 9 Oct. 2025.",
-      "url": "https://raisingchildren.net.au/toddlers/play-learning/play-toddler-development/thinking-play-toddlers",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on play, talking and screens, 1-3 years (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-06",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "licence",
-        "note": "All rights reserved."
-      },
-      "ownerCopy": [
-        {
-          "file": "rcn_thinking-play-toddlers.html",
-          "sha256": "dd273046cf486751a520d8f10f48827826e2dd5ae2a202cdc34190bc84a338f6"
         }
       ]
     },

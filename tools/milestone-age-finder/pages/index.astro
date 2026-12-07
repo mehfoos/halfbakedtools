@@ -1,45 +1,37 @@
 ---
-// One page: milestones grouped by area (movement, speech and language). Each body's own age is a row of its own, with what that body means by it and a
-// small scale from birth to 2 years. Everything is read from web/milestones.ts; nothing is calculated or merged.
+// The same rows as the Milestones page, arranged by age band. A row is listed in every band that one of its own ages
+// falls in (web/milestones.ts, byAge); nothing is calculated, merged or added. Read from web/milestones.ts.
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
-import { referencesFor } from "@site/lib/references.ts";
-import references from "../references.json";
 import MRow from "../components/MRow.astro";
 import Scale from "../components/Scale.astro";
 import GeneralSeek from "../components/GeneralSeek.astro";
-import Folds from "../components/Folds.astro";
-import { SECTIONS, KINDS, AREAS, type Area } from "../web/milestones.ts";
-const areas = Object.keys(AREAS) as Area[];
-const inArea = (a: Area) => SECTIONS.filter((s) => s.area === a);
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import { KINDS, SECTIONS, byAge, undated } from "../web/milestones.ts";
 const { cite } = referencesFor(references);
 const base = import.meta.env.BASE_URL;
-const methods = `${base}tools/milestone-age-finder/methods/`;
-const byAge = `${base}tools/milestone-age-finder/by-age/`;
+const home = `${base}tools/milestone-age-finder/`;
+const methods = `${home}methods/`;
+const views = byAge();
+const none = undated();
 ---
-<ToolLayout slug="milestone-age-finder" page="index">
-  <div class="ms-page">
-  <h1>When do children reach their early milestones?</h1>
-  <p class="lede">The ages that public health and professional bodies publish for {SECTIONS.length} milestones in {areas.length} areas of development, side by side, from birth to 2 years. Each age is shown with what that body means by it, because they do not mean the same thing.</p>
+<ToolLayout slug="milestone-age-finder" page="by-age">
+  <h1>Milestones by age</h1>
+  <p class="lede">The same ages as on the <a href={home}>Milestones page</a>, arranged by age band: for each band, the bodies whose published age for one of the {SECTIONS.length} milestones falls in it.</p>
 
-  <p class="notice">Children reach these skills at very different ages, and many of the bodies listed here say so. An age below is one body's figure, not a deadline. This page collates what bodies have published and adds no advice of its own. It is not medical advice. Several bodies say that if you are worried about your child's development you should speak to your health visitor, nurse or doctor, whatever the child's age.</p>
+  <p class="notice">This is not a checklist. Bodies publish different kinds of age, so a skill listed in a band is not one that every child, or most children, will have by then; read the label beside each age. CDC says its own milestones are not developmental guidelines or standards and should not be used as screening or diagnostic tools <Fragment set:html={cite("cdc-checklists-key-points")} />. This page adds no advice of its own and is not medical advice. Several bodies say that if you are worried about your child's development you should speak to your health visitor, nurse or doctor, whatever the child's age.</p>
 
-  <Caveat kind="alpha">Early version: {SECTIONS.length} milestones in {areas.length} areas, from birth to 2 years. Every age was read from a saved copy of the body's own page. All ages were checked once by a separate reader; changes made after those checks have not been checked again. Some bodies have not been read yet. See <a href={methods}>Methods and sources</a>.</Caveat>
+  <Caveat kind="alpha">Early version: {SECTIONS.length} milestones from birth to 2 years, from the same rows as the Milestones page. A body whose age is a range is listed in every band the range touches, so the same row can appear more than once. See <a href={methods}>Methods and sources</a>.</Caveat>
 
-  <p class="views sans small">Arranged by milestone. <a href={byAge}>See the same rows by age</a>. Milestones from 2 to 5 years are on <a href={`${base}tools/milestone-age-finder/2-to-5/`}>their own page</a>.</p>
-
-  {areas.map((a) => (
-    <nav class="toc sans" aria-label={AREAS[a].title}>
-      <p class="toc-area">{AREAS[a].title}</p>
-      {inArea(a).map((s) => (
-        <a href={`#${s.id}`}>
-          <span class="toc-title">{s.short}</span>
-          <span class="toc-blurb">{s.title}</span>
-          <span class="toc-count">{s.rows.length} bodies</span>
-        </a>
-      ))}
-    </nav>
-  ))}
+  <nav class="toc sans" aria-label="Age bands">
+    {views.map((v) => (
+      <a href={`#${v.band.id}`}>
+        <span class="toc-title">{v.band.title}</span>
+        <span class="toc-blurb">{v.groups.length} milestones</span>
+      </a>
+    ))}
+  </nav>
 
   <details class="means">
     <summary>What the labels beside each age mean</summary>
@@ -53,54 +45,66 @@ const byAge = `${base}tools/milestone-age-finder/by-age/`;
 
   <GeneralSeek rows={SECTIONS.flatMap((s) => s.rows)} />
 
-  {areas.map((a) => (<Fragment>
-  <h2 class="area-h" id={`area-${a}`}>{AREAS[a].title}</h2>
-  <button type="button" class="allbtn" hidden>Open all</button>
-  {inArea(a).map((s) => (
-    <section class="ms" id={s.id}>
-      <details class="fold">
-      <summary>
-        <h3>{s.title}</h3>
-        <span class="count">{s.rows.length} {s.rows.length === 1 ? "body" : "bodies"} · tap to open</span>
-      </summary>
-      <div class="fold-body">
-      <p class="sans intro">{s.intro}</p>
-      <Scale />
-      <ol class="mrows">
-        {s.rows.map((r) => <MRow r={r} />)}
-      </ol>
-      <p class="small sans foot">{s.none} {s.noneRefs && <span class="cites" set:html={cite(...s.noneRefs)} />}</p>
-      </div>
-      </details>
+  {views.map((v) => (
+    <section class="band" id={v.band.id}>
+      <h2>{v.band.title}</h2>
+      <p class="sans small span">{v.band.span}</p>
+      {v.seek.length > 0 && (
+        <div class="seekbox sans">
+          <p><b>Seek-advice ages in this band.</b> Bodies that give an age for one skill:</p>
+          <ul>
+            {v.seek.map(({ section, row }) => <li><b>{section.short}, {row.body}:</b> {row.seek}</li>)}
+          </ul>
+        </div>
+      )}
+      {v.groups.map((g) => (
+        <div class="grp">
+          <h3><a href={`${home}#${g.section.id}`}>{g.section.title}</a></h3>
+          <Scale band />
+          <ol class="mrows">
+            {g.rows.map((r) => <MRow r={r} band={v.band} />)}
+          </ol>
+        </div>
+      ))}
     </section>
   ))}
-  </Fragment>))}
+
+  <section class="band" id="no-single-age">
+    <h2>No single age, or an age in weeks</h2>
+    <p class="sans small span">These rows give no age that can be placed in a band, or give it in weeks, so they are listed here and not above.</p>
+    <ol class="mrows">
+      {none.map(({ section, row }) => <MRow r={row} milestone={section.title} />)}
+    </ol>
+    <p class="small sans foot">Bodies that were read and give no age for a skill are named under each milestone on the <a href={home}>Milestones page</a>.</p>
+  </section>
 
   <Caveat kind="translated">Bodies that publish in Danish, Dutch, French, German, Spanish or Swedish are given here in this site's own English. Every row is this site's short description of what the body says, not the body's own sentence; the body's page is in the reference list.</Caveat>
 
-  <p class="small sans about-line">How the ages were chosen and checked, which bodies give no age, and what is not covered yet: <a href={methods}>Methods and sources</a>.</p>
-  </div>
-  <Folds />
+  <p class="small sans about-line">How the ages were chosen and checked, and how rows are placed in bands: <a href={methods}>Methods and sources</a>.</p>
 </ToolLayout>
 
 <style>
-  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+  .toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 6px; }
   .toc a { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; text-decoration: none; background: var(--beige); color: var(--text); }
   .toc a:hover { border-color: var(--navy); }
   .toc-title { display: block; font-weight: 700; color: var(--navy); font-size: 1.05rem; }
-  .toc-blurb, .toc-count { display: block; font-size: 0.85rem; color: var(--muted); }
+  .toc-blurb { display: block; font-size: 0.85rem; color: var(--muted); }
   details.means { margin: 14px 0; border: 1px solid var(--line-soft); border-radius: 8px; padding: 8px 12px; font-family: var(--sans); }
   details.means summary { cursor: pointer; font-weight: 700; }
   details.means ul { padding-left: 0; list-style: none; margin: 10px 0 4px; }
   details.means li { margin: 0 0 8px; font-size: 0.93rem; }
-  .area-h { margin-top: 44px; }
-  .toc-area { grid-column: 1 / -1; margin: 6px 0 0; font-weight: 700; }
-  .intro { margin: 0 0 8px; font-size: 0.95rem; }
-  .mrows { list-style: none; padding: 0; margin: 0; }
   .kind { display: inline-block; font-family: var(--sans); font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--beige); color: #333; vertical-align: middle; white-space: nowrap; }
   .k-bounds, .k-p90 { background: #eef0fb; border-color: #b9bfe6; color: var(--navy-deep); }
   .k-undef { background: #fff; border-style: dashed; color: var(--muted); }
-  .views { margin: 12px 0 0; }
+  .band { margin-top: 34px; }
+  .band > h2 { background: var(--navy-deep); color: #fff; padding: 10px 14px; border-radius: 8px; margin-bottom: 4px; font-size: 1.45rem; }
+  .span { margin: 0 0 10px; color: var(--muted); }
+  .grp { margin-top: 18px; }
+  .grp h3 { margin: 0 0 2px; font-size: 1.18rem; border-left: 5px solid var(--accent); padding: 2px 0 2px 10px; }
+  .seekbox { margin: 8px 0 4px; padding: 8px 12px; border-left: 3px solid var(--warn); background: var(--beige); font-size: 0.9rem; }
+  .seekbox p { margin: 0 0 4px; }
+  .seekbox ul { margin: 0; padding-left: 18px; }
+  .mrows { list-style: none; padding: 0; margin: 0; }
   .foot { color: var(--muted); margin-top: 8px; }
   .about-line { margin-top: 20px; color: var(--muted); }
 </style>
