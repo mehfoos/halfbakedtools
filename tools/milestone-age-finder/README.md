@@ -5,7 +5,7 @@ side: one row per body, each with what that body means by its age, how it descri
 when to speak to a professional. It collates what bodies have published and adds no advice of its own. Ages are never
 averaged or merged, and the tool asks nothing about a child.
 
-## Status and next (6 Dec 2026)
+## Status and next (7 Dec 2026)
 
 - **Live (alpha) since PR 15 merged on 6 Dec 2026.** First set (the pilot): sitting, crawling, standing and walking,
   from birth to 2 years. 42 rows from 14 bodies, 26 references.
@@ -18,10 +18,11 @@ averaged or merged, and the tool asks nothing about a child.
 - **Social, hand skills and thinking live since PR 24 merged on 7 Dec 2026** (owner's merge): six milestones, birth
   to 2 years, first pass and independent check (findings K1–K15 applied, not re-checked). Check:
   `milestones/social-independent-check.md` in the owner's project files. K16 (Health New Zealand's speech table
-  for live speech rows): owner said yes 7 Dec; on branch `milestones-nz-speech`, waiting for the owner's merge.
-- **2 to 5 years, on the branch `milestones-2-5y`, first pass and independent check done (T1–T8 applied), waiting for the owner's preview and merge** (owner chose
+  for live speech rows) live since PR 25 merged on 7 Dec 2026 (owner's merge).
+- **2 to 5 years live since PR 26 merged on 7 Dec 2026** (owner's merge; first pass and independent check, T1–T8
+  applied, not re-checked; owner chose
   "all 18 skills at once", 7 Dec 2026): pages `2-to-5` and `2-to-5-by-age`, data in `web/older.ts` (scale 24 to 60
-  months), 18 milestones that 3 or more bodies give ages for. Count: `milestones/skills-2-5y-count.md` in the owner's
+  months), 18 milestones that 3 or more bodies give ages for). Count: `milestones/skills-2-5y-count.md` in the owner's
   project files. 9 new owner's copies saved 7 Dec (HSE 3–5 y and communication 2–5 y, 1177 2–3/3–4/4–5 år, UNICEF
   2 y, AAP 2 y, 3–4 y, 4–5 y), checksums matched on download.
 - **Checked:** a first pass and one independent check by a separate session (no wrong age; 25 findings applied). The
@@ -35,8 +36,8 @@ averaged or merged, and the tool asks nothing about a child.
   2. Read the bodies not yet read: Raising Children Network (Australia), the Spanish Association of Paediatrics, the
      handbooks of Brazil, Taiwan and Japan, the American Academy of Pediatrics' milestone list pages, other NHS pages.
   3. A second reading of the rows as they now stand against the copies.
-  4. Birth to 5 years, one area of development at a time (movement and speech to 2 years so far; then social, thinking,
-     hand skills).
+  4. Birth to 5 years: done for the skills 3 or more bodies give (birth to 2: movement, speech, social, hands,
+     thinking; 2 to 5: 18 skills). Skills given by fewer bodies are not covered.
   5. Decide whether to cover later childhood and puberty timing, which the bodies publish in a different form.
 - **Proposed, outside this folder (a site change, not made):** a row for this tool in the table in the repository's
   root `README.md`.
