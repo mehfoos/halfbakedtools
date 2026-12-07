@@ -11,8 +11,9 @@ averaged or merged, and the tool asks nothing about a child.
   from birth to 2 years. 42 rows from 14 bodies, 26 references.
 - **By age page live since PR 19 merged on 6 Dec 2026** (owner's request and merge): the same rows in six age bands.
   Rows render through `components/MRow.astro` on both pages.
-- **Asked by the owner, not started:** milestones beyond movement (speech, social, thinking, hand skills). Which bodies
-  publish them, and a proposed next round, are in the owner's project thread "Add an age view to milestones".
+- **On the branch `milestones-speech`, first pass and independent check done (findings applied), waiting for the owner's
+  preview and merge:** six speech and language milestones, birth to 2 years (owner's go-ahead 6 Dec 2026). Working table:
+  `milestones/speech-first-pass-working-table.md` in the owner's project files.
 - **Checked:** a first pass and one independent check by a separate session (no wrong age; 25 findings applied). The
   changes made after that check, and the rows' short descriptions, have not been read against the copies a second
   time. Details: `VERIFICATION.md`.
@@ -24,7 +25,8 @@ averaged or merged, and the tool asks nothing about a child.
   2. Read the bodies not yet read: Raising Children Network (Australia), the Spanish Association of Paediatrics, the
      handbooks of Brazil, Taiwan and Japan, the American Academy of Pediatrics' milestone list pages, other NHS pages.
   3. A second reading of the rows as they now stand against the copies.
-  4. Birth to 5 years, one area of development at a time (movement first, then hand skills, speech, social).
+  4. Birth to 5 years, one area of development at a time (movement and speech to 2 years so far; then social, thinking,
+     hand skills).
   5. Decide whether to cover later childhood and puberty timing, which the bodies publish in a different form.
 - **Proposed, outside this folder (a site change, not made):** a row for this tool in the table in the repository's
   root `README.md`.

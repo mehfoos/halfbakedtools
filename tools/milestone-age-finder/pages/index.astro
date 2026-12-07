@@ -1,5 +1,5 @@
 ---
-// One page: four movement milestones. Each body's own age is a row of its own, with what that body means by it and a
+// One page: milestones grouped by area (movement, speech and language). Each body's own age is a row of its own, with what that body means by it and a
 // small scale from birth to 2 years. Everything is read from web/milestones.ts; nothing is calculated or merged.
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
@@ -7,31 +7,36 @@ import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
 import MRow from "../components/MRow.astro";
 import Scale from "../components/Scale.astro";
-import { SECTIONS, KINDS } from "../web/milestones.ts";
+import { SECTIONS, KINDS, AREAS, type Area } from "../web/milestones.ts";
+const areas = Object.keys(AREAS) as Area[];
+const inArea = (a: Area) => SECTIONS.filter((s) => s.area === a);
 const { cite } = referencesFor(references);
 const base = import.meta.env.BASE_URL;
 const methods = `${base}tools/milestone-age-finder/methods/`;
 const byAge = `${base}tools/milestone-age-finder/by-age/`;
 ---
 <ToolLayout slug="milestone-age-finder" page="index">
-  <h1>When do children sit, crawl, stand and walk?</h1>
-  <p class="lede">The ages that public health and professional bodies publish for four movement milestones, side by side. Each age is shown with what that body means by it, because they do not mean the same thing.</p>
+  <h1>When do children reach movement and speech milestones?</h1>
+  <p class="lede">The ages that public health and professional bodies publish for ten milestones in movement and in speech and language, side by side, from birth to 2 years. Each age is shown with what that body means by it, because they do not mean the same thing.</p>
 
   <p class="notice">Children reach these skills at very different ages, and many of the bodies listed here say so. An age below is one body's figure, not a deadline. This page collates what bodies have published and adds no advice of its own. It is not medical advice. Several bodies say that if you are worried about your child's development you should speak to your health visitor, nurse or doctor, whatever the child's age.</p>
 
-  <Caveat kind="alpha">A first set: four movement milestones, from birth to 2 years. Every age was read from a saved copy of the body's own page and checked once by a separate reader; changes made after that check have not been checked again. Some bodies have not been read yet. See <a href={methods}>Methods and sources</a>.</Caveat>
+  <Caveat kind="alpha">Early version: four movement and six speech and language milestones, from birth to 2 years. Every age was read from a saved copy of the body's own page. Every age was checked once by a separate reader; changes made after those checks have not been checked again. Some bodies have not been read yet. See <a href={methods}>Methods and sources</a>.</Caveat>
 
   <p class="views sans small">Arranged by milestone. <a href={byAge}>See the same rows by age</a>.</p>
 
-  <nav class="toc sans" aria-label="Milestones">
-    {SECTIONS.map((s) => (
-      <a href={`#${s.id}`}>
-        <span class="toc-title">{s.short}</span>
-        <span class="toc-blurb">{s.title}</span>
-        <span class="toc-count">{s.rows.length} bodies</span>
-      </a>
-    ))}
-  </nav>
+  {areas.map((a) => (
+    <nav class="toc sans" aria-label={AREAS[a].title}>
+      <p class="toc-area">{AREAS[a].title}</p>
+      {inArea(a).map((s) => (
+        <a href={`#${s.id}`}>
+          <span class="toc-title">{s.short}</span>
+          <span class="toc-blurb">{s.title}</span>
+          <span class="toc-count">{s.rows.length} bodies</span>
+        </a>
+      ))}
+    </nav>
+  ))}
 
   <details class="means">
     <summary>What the labels beside each age mean</summary>
@@ -43,9 +48,11 @@ const byAge = `${base}tools/milestone-age-finder/by-age/`;
     </ul>
   </details>
 
-  {SECTIONS.map((s) => (
+  {areas.map((a) => (<Fragment>
+  <h2 class="area-h" id={`area-${a}`}>{AREAS[a].title}</h2>
+  {inArea(a).map((s) => (
     <section class="ms" id={s.id}>
-      <h2>{s.title}</h2>
+      <h3>{s.title}</h3>
       <p class="sans intro">{s.intro}</p>
       <Scale />
       <ol class="mrows">
@@ -54,6 +61,7 @@ const byAge = `${base}tools/milestone-age-finder/by-age/`;
       <p class="small sans foot">{s.none} {s.noneRefs && <span class="cites" set:html={cite(...s.noneRefs)} />}</p>
     </section>
   ))}
+  </Fragment>))}
 
   <Caveat kind="translated">Bodies that publish in Danish, Dutch, French, German, Spanish or Swedish are given here in this site's own English. Every row is this site's short description of what the body says, not the body's own sentence; the body's page is in the reference list.</Caveat>
 
@@ -61,7 +69,7 @@ const byAge = `${base}tools/milestone-age-finder/by-age/`;
 </ToolLayout>
 
 <style>
-  .toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 6px; }
+  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 6px; }
   .toc a { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; text-decoration: none; background: var(--beige); color: var(--text); }
   .toc a:hover { border-color: var(--navy); }
   .toc-title { display: block; font-weight: 700; color: var(--navy); font-size: 1.05rem; }
@@ -71,7 +79,9 @@ const byAge = `${base}tools/milestone-age-finder/by-age/`;
   details.means ul { padding-left: 0; list-style: none; margin: 10px 0 4px; }
   details.means li { margin: 0 0 8px; font-size: 0.93rem; }
   .ms { margin-top: 34px; }
-  .ms > h2 { border-bottom: 2px solid var(--line); padding-bottom: 4px; margin-bottom: 6px; }
+  .ms > h3 { border-bottom: 2px solid var(--line); padding-bottom: 4px; margin: 0 0 6px; font-size: 1.3rem; }
+  .area-h { margin-top: 44px; font-size: 1.6rem; }
+  .toc-area { grid-column: 1 / -1; margin: 6px 0 0; font-weight: 700; }
   .intro { margin: 0 0 8px; font-size: 0.95rem; }
   .mrows { list-style: none; padding: 0; margin: 0; }
   .kind { display: inline-block; font-family: var(--sans); font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--beige); color: #333; vertical-align: middle; white-space: nowrap; }

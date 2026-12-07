@@ -1,8 +1,8 @@
 {
   "slug": "milestone-age-finder",
   "name": "Milestone Age Finder",
-  "summary": "The ages that public health and professional bodies in several countries publish for children's developmental milestones, side by side, each with what that body means by its age. So far: sitting, crawling, standing and walking, from birth to 2 years.",
-  "tagline": "When bodies say children sit, crawl, stand and walk, with sources.",
+  "summary": "The ages that public health and professional bodies in several countries publish for children's developmental milestones, side by side, each with what that body means by its age. So far: four movement and six speech and language milestones, from birth to 2 years, by milestone or by age.",
+  "tagline": "When bodies say children sit, walk, babble, point and talk, with sources.",
   "order": 2,
   "topic": "Parenting",
   "status": "alpha",

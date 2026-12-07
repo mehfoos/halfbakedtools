@@ -40,10 +40,10 @@
       "pre": "Health Promotion Board,",
       "title": "Health Booklet",
       "style": "italic",
-      "post": "Singapore's child health booklet, linked from HealthHub's Child Health Booklet page. Developmental checklists, printed pp. 12, 17, 22 and 27; what the ages mean, PDF p. 2. No date in the text; the file's properties say Dec. 2025.",
+      "post": "Singapore's child health booklet, linked from HealthHub's Child Health Booklet page. Developmental checklists, printed pp. 12, 16, 17, 21, 22, 26 and 27 (parents' concerns boxes on pp. 16, 21 and 26); what the ages mean, PDF p. 2. No date in the text; the file's properties say Dec. 2025.",
       "url": "https://www.healthhub.sg/programmes/parent-hub/child-health-booklet",
       "licence": "Not yet checked",
-      "usedFor": "Singapore's 90% ages and its general line on milestones not achieved",
+      "usedFor": "Singapore's 90% ages and its general line on milestones not achieved; its speech items and its parents' concerns lines",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -62,7 +62,7 @@
       "pre": "Centers for Disease Control and Prevention,",
       "title": "Milestone Checklists",
       "style": "italic",
-      "post": "Learn the Signs. Act Early. 24 pp. No date in the text; the file's properties say 2025. Checklists for 6, 9, 12, 15 and 18 months: PDF pp. 5–14.",
+      "post": "Learn the Signs. Act Early. 24 pp. No date in the text; the file's properties say 2025. Checklists for 6 months to 2 years: PDF pp. 5–15.",
       "url": "https://www.cdc.gov/act-early/media/pdfs/2025/10/cdc-milestone-checklists-ltsae-english-508.pdf",
       "licence": "Not yet checked",
       "usedFor": "CDC's checklist ages and its general line on missed milestones",
@@ -201,7 +201,7 @@
       "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
       "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-6-12-manader/",
       "licence": "Not yet checked",
-      "usedFor": "Sitting, crawling, standing and walking, 6 to 12 months",
+      "usedFor": "Movement and speech, 6 to 12 months",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -215,10 +215,10 @@
       "pre": "Sundhedsstyrelsen and Komiteen for Sundhedsoplysning,",
       "title": "Sunde børn: til forældre med børn i alderen 0-2 år",
       "style": "italic",
-      "post": "22nd ed. Copenhagen, Denmark: Sundhedsstyrelsen, Feb. 2019. ISBN 978-87-7014-090-4. Printed pp. 60, 62, 89 and 107. In Danish.",
+      "post": "22nd ed. Copenhagen, Denmark: Sundhedsstyrelsen, Feb. 2019. ISBN 978-87-7014-090-4. Printed pp. 60, 62, 63, 89 and 107. In Danish.",
       "url": "https://www.sst.dk/-/media/Udgivelser/2019/SundeBoern_2019.ashx",
       "licence": "© Sundhedsstyrelsen og Komiteen for Sundhedsoplysning, 2019",
-      "usedFor": "Sitting, crawling, standing and walking; corrected age for premature babies",
+      "usedFor": "Movement and speech milestones; corrected age for premature babies",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -252,7 +252,7 @@
       "post": "UNICEF Parenting. No date shown.",
       "url": "https://www.unicef.org/parenting/child-development/your-babys-developmental-milestones-6-months",
       "licence": "Not yet checked",
-      "usedFor": "Sitting at 6 months",
+      "usedFor": "Sitting, babbling and responding to their name at 6 months",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -269,7 +269,7 @@
       "post": "UNICEF Parenting. No date shown.",
       "url": "https://www.unicef.org/parenting/child-development/your-babys-developmental-milestones-9-months",
       "licence": "Not yet checked",
-      "usedFor": "Sitting and crawling at 9 months",
+      "usedFor": "Sitting, crawling and pointing at 9 months",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -286,7 +286,7 @@
       "post": "Booklet from the welcome kit given to every family with a newborn in Uruguay. No date shown (the PDF was made in October 2019). Pp. 50–55. In Spanish.",
       "url": "https://www.unicef.org/uruguay/media/1916/file/Hola,%20beb%C3%A9.pdf",
       "licence": "Not yet checked",
-      "usedFor": "Sitting, crawling, standing and walking by age band",
+      "usedFor": "Movement milestones and babbling by age band",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -354,7 +354,7 @@
       "post": "UNICEF Parenting. No date shown.",
       "url": "https://www.unicef.org/parenting/child-development/your-toddlers-developmental-milestones-1-year",
       "licence": "Not yet checked",
-      "usedFor": "Standing and walking at 1 year",
+      "usedFor": "Standing, walking, waving and first words at 1 year",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -371,7 +371,7 @@
       "post": "UNICEF Parenting. No date shown.",
       "url": "https://www.unicef.org/parenting/child-development/your-toddlers-developmental-milestones-18-months",
       "licence": "Not yet checked",
-      "usedFor": "Walking at 18 months",
+      "usedFor": "Walking, pointing and words at 18 months",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -388,29 +388,12 @@
       "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
       "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-1-2-ar/",
       "licence": "Not yet checked",
-      "usedFor": "Walking, 1 to 2 years",
+      "usedFor": "Walking, first words and joining two words, 1 to 2 years",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
           "file": "1177_barnets-utveckling-1-2-ar.html",
           "sha256": "818b4b0c001ca25d14cc81b76b23d7d308194094c802faf4e2ac0294087550f2"
-        }
-      ]
-    },
-    {
-      "id": "healthnz-he7012",
-      "pre": "Health New Zealand (Te Whatu Ora),",
-      "title": "Well Child Tamariki Ora My Health Book",
-      "style": "italic",
-      "post": "HE7012, version 5.0. Jun. 2025. Searched for ages for the four milestones: none found.",
-      "url": "https://healthed.govt.nz/products/well-child-tamariki-ora-my-health-book",
-      "licence": "Not yet checked",
-      "usedFor": "Read; gives no age for the four milestones",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf",
-          "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"
         }
       ]
     },
@@ -422,7 +405,7 @@
       "post": "HSE.ie (Ireland). Page last reviewed 8 May 2025; next review due 8 May 2028.",
       "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/0-6-months/",
       "licence": "Not yet checked",
-      "usedFor": "Sitting with support (read; not shown in a row)",
+      "usedFor": "Babbling at 6 months; sitting with support (read; not shown in a row)",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -439,12 +422,29 @@
       "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
       "url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-0-6-manader/",
       "licence": "Not yet checked",
-      "usedFor": "Sitting with support and standing when held (read; not shown in a row)",
+      "usedFor": "Babbling and responding to their name at 4 to 6 months; sitting with support and standing when held (read; not shown in a row)",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
           "file": "1177_barnets-utveckling-0-6-manader.html",
           "sha256": "7110e22ce3544db8704e68970261f9c8aad6314aebebaacf4022a98a11fa9934"
+        }
+      ]
+    },
+    {
+      "id": "healthnz-he7012",
+      "pre": "Health New Zealand (Te Whatu Ora),",
+      "title": "Well Child Tamariki Ora My Health Book",
+      "style": "italic",
+      "post": "HE7012, version 5.0. Jun. 2025. Searched for ages for the four movement milestones: none found. Speech items in its assessment pages, printed pp. 83, 89, 95 and 101.",
+      "url": "https://healthed.govt.nz/products/well-child-tamariki-ora-my-health-book",
+      "licence": "Not yet checked",
+      "usedFor": "Speech items in its age checks; gives no age for the four movement milestones",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf",
+          "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"
         }
       ]
     }
