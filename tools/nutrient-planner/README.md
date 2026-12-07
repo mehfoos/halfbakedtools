@@ -6,7 +6,14 @@ amounts, that together come as close as possible to those recommendations withou
 visitors build their own day and see how it measures up. Live at https://halfbakedtools.com/tools/nutrient-planner/
 (Planner) and https://halfbakedtools.com/tools/nutrient-planner/finder/ (Food Finder).
 
-## Status and next (5 Dec 2026)
+## Status and next (7 Dec 2026)
+
+- **7 Dec 2026, quick wins from the owner's plan review (preview v15, awaiting OK):** recipe box ticked by default
+  (not for children), At a glance chart and key open in each option, "Suggest more" also under the list, rename an
+  option from "More", links open in a new tab, save/share buttons the same size. Review of the full 8-point plan:
+  https://claude.ai/artifact/1xBqcpeYnQekoQy6EZ3Mds. **Waiting for the owner to discuss:** any combination of food
+  tables (recipes usable today depend on the tables loaded: UK default 30 of 46, US 22, EU 4), and whether to cap
+  recipes per day (the first UK option with recipes on had 5 recipes).
 
 - **Status:** beta; the Blended table is alpha. Food data defaults to Blended plus the standard's own table (UK
   CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
