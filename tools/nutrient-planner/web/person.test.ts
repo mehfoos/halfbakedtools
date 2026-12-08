@@ -1,5 +1,5 @@
 // Tests for the steps between the settings and the optimiser or charts:
-// who the person is (person.ts), what the optimiser is given (plan-input.ts), and the chart axes (chart-axes.ts).
+// who the person is (person.ts), what the optimiser is given (plan-input.ts), and the chart rows (chart-axes.ts, bars.ts).
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -10,7 +10,8 @@ import { analyse } from "./analysis.ts";
 import { fresh } from "./state.ts";
 import { comparisonTargets, otherStandards, personFrom, targetsFor } from "./person.ts";
 import { planInput } from "./plan-input.ts";
-import { detailAxes, overviewAxes } from "./chart-axes.ts";
+import { barRows, type StandardDay } from "./chart-axes.ts";
+import { barChartHtml, scaleTop } from "./bars.ts";
 
 const load = (id: string) => JSON.parse(readFileSync(new URL(`../data/targets/${id}.json`, import.meta.url), "utf8")) as Standard;
 const standards = [load("uk"), load("us"), load("eu")];
@@ -106,28 +107,51 @@ test("plan input: a child's portion limits and the oily fish cap are scaled down
   assert.ok(child.input.groupCaps!["oily-fish"] < 140 && child.input.groupCaps!["oily-fish"] >= 10);
 });
 
-test("chart axes: each nutrient with a minimum is a share of target, with the other standards alongside", () => {
+test("bar rows: each standard's target is placed so the bar reaches it exactly when that target is met", () => {
   const s = fresh();
   const p = personFrom(s, standards);
   const targets = targetsFor(p, s, nutrients, true);
   const meta = new Map(nutrients.map((n) => [n.key, { label: n.label, unit: n.unit }]));
   const iron = targets.find((t) => t.key === "iron")!;
-  const rep = analyse({ energy: p.midKcal, iron: iron.min! / 2, fat: 10, salt: 3 }, targets, new Set(), meta);
+  const sums = { energy: p.midKcal, iron: iron.min! / 2, fat: 10, salt: 3, sodium: 1200, sugars: 30, vitaminE: 5, manganese: 10 };
+  const rep = analyse(sums, targets, new Set(), meta);
   const cmp = comparisonTargets(p, s, standards, nutrients, rep.energy);
+  const days: StandardDay[] = cmp.map((c) => ({ id: c.id, label: c.id.toUpperCase(), rep: analyse(sums, [...c.targets.values()], new Set(), meta), band: c.band, sources: new Map() }));
+  const main: StandardDay = { id: "uk", label: "UK", rep, band: p.band, sources: new Map() };
+  const rows = (keys: string[], showOthers = true, adult = true) => barRows(keys, main, days, { showOthers, adult, fmt, cite: () => "" });
 
-  const axis = detailAxes(rep, ["iron"], cmp, fmt)[0];
-  assert.equal(Math.round(axis.pct), 50);
-  assert.equal(axis.ok, false);
+  const [ironRow] = rows(["iron"]);
+  assert.equal(Math.round(ironRow.pct), 50);
+  assert.equal(ironRow.status, "bad");
+  assert.equal(ironRow.kind, "both");                       // a target and a safety limit
+  assert.ok(Math.abs(ironRow.limit! - (iron.max! / iron.min!) * 100) < 1e-9);
   const usIron = cmp.find((c) => c.id === "us")!.targets.get("iron")!.min!;
-  assert.ok(Math.abs(axis.others!.us - (usIron / iron.min!) * 100) < 1e-9);
+  const tag = ironRow.tags.find((t) => t.label === "US")!;
+  assert.ok(Math.abs(tag.pos - (usIron / iron.min!) * 100) < 1e-9);   // same amount, so the tag sits at the ratio of the targets
 
-  const overview = overviewAxes(rep, p, true, cmp, fmt);
-  assert.equal(overview[0].label, "Energy");
-  assert.equal(Math.round(overview[0].pct), 100);
-  assert.equal(overview[0].ok, true);
-  assert.ok(overview.some((a) => a.label === "Salt" && a.kind === "max"));
-  // Where the person has no target of their own, adults see the label's reference intake; children see nothing.
-  const refs = (adult: boolean) => overviewAxes(rep, p, adult, cmp, fmt).filter((a) => a.kind === "ref").length;
-  assert.ok(refs(true) > 0);
-  assert.equal(refs(false), 0);
+  const [energy] = rows(["energy"]);
+  assert.equal(energy.kind, "range");
+  assert.equal(Math.round(energy.pct), 100);
+  assert.equal(energy.status, "met");
+
+  // Salt and sodium are one row: the US and EU sodium limits are shown as salt (× 2.5 ÷ 1,000).
+  const [salt] = rows(["salt"]);
+  assert.equal(salt.kind, "max");
+  assert.ok(salt.tags.some((t) => t.label === "US"));
+  assert.match(salt.detail.join(" "), /sodium 1200 mg × 2.5/);
+
+  // The UK sets no vitamin E target: shown against the next standard that does, only when other standards are shown.
+  const [e] = rows(["vitaminE"]);
+  assert.equal(e.ownTarget, false);
+  assert.equal(e.base, "us");
+  assert.equal(rows(["vitaminE"], false).length, 0);
+
+  // Where no standard sets one, adults see the label's reference intake; children see nothing.
+  assert.equal(rows(["sugars"])[0].kind, "ref");
+  assert.equal(rows(["sugars"], true, false).length, 0);
+
+  // Every row is a native <details>, so the amounts open without scripts (as in an exported plan).
+  const html = barChartHtml(rows(["iron", "salt", "manganese"]), { title: "t" });
+  assert.equal((html.match(/<details class="b-row">/g) ?? []).length, 3);
+  assert.ok(scaleTop(rows(["iron"]), true) === 150);
 });

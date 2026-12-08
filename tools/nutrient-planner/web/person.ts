@@ -42,7 +42,7 @@ export function targetsFor(p: Person, s: Settings, nutrients: NutrientDef[], wit
 export const otherStandards = (p: Person, standards: Standard[]) =>
   standards.filter((x) => x.status === "available" && x.id !== p.standard.id);
 
-export type Comparison = { id: string; targets: Map<string, ResolvedTarget>; energyMid: number };
+export type Comparison = { id: string; targets: Map<string, ResolvedTarget>; energyMid: number; band: { low: number; high: number } };
 
 /**
  * The other standards' targets for the same person. Targets tied to energy are worked out for the
@@ -57,6 +57,7 @@ export function comparisonTargets(p: Person, s: Settings, standards: Standard[],
       id: x.id,
       targets: new Map(resolveTargets(profile.targets, nutrients, kcal, p.weight, x.id, {}, s.age).map((r) => [r.key, r])),
       energyMid: (e.low + e.high) / 2,
+      band: { low: e.low, high: e.high },
     };
   });
 }

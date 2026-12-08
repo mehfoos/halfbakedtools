@@ -484,19 +484,35 @@ const basisLists = (s: typeof uk) => {
     <summary>Reading the charts <span class="summary-note">scales, colours and symbols</span></summary>
     <div class="details-body">
       <p>
-        Each radar chart shows every nutrient as a percentage of its target. The thick navy ring is the target
-        (100%). The scale is linear and runs to 150% unless a value is higher, in which case it grows to fit, so
-        400% always looks larger than 300%; "Zoom to target" shows the area around 100% instead and marks anything
-        beyond the edge with an arrow. Green points meet their goal and red ones don't. "≥" means aim for at least
-        the target; "≤" means stay at or below it.
+        Each chart is a set of bars, one per nutrient, measured from zero on a linear scale as a percentage of the
+        target of the standard used for planning; its target is the navy line at 100%. The scale runs to 150% unless a
+        value is higher, in which case it grows to fit, so 400% always looks longer than 300%; "Zoom to target" keeps it
+        at 150% and marks anything beyond the edge with "›". Rows are grouped by what the goal is: a range (energy), at
+        least the target and under the safety limit (the pale green area runs from the target to the limit, a dashed red
+        line, or "›" when the limit is beyond the scale), at least a target, or under a limit. Green bars meet their goal
+        (✓), red ones don't (↓ short, ▲ over), and grey ones can't be confirmed because some foods have no data (?) or are
+        for reference only. A nutrient no food in the day has data for is shown as NA, never as a bar at zero.
+      </p>
+      <p>
+        With the box that shows the other standards' targets ticked (the default), the other standards' targets for the same person are letter tags,
+        one above the bar and one below, shown where they differ from the main one. Each standard counts the day its
+        own way, as its targets are defined (for example vitamin A as retinol equivalents for the UK and EU and as
+        retinol activity equivalents for the US), and a tag is placed so that the bar reaches it exactly when that
+        standard's target is met. A nutrient the main standard sets no target for but another does (for example vitamin E
+        and the essential fats, which the UK doesn't set) is measured against that standard, named after the
+        percentage, with a dashed line. Salt and sodium are one row: standards that limit sodium are shown as salt,
+        using salt = sodium × 2.5 <Fragment set:html={cite("eu-1169")} />. Tapping a nutrient shows its amount against
+        every standard's target and limit, each with its source. Vitamins are named by letter and by the chemical form
+        the food data counts (for example K: phylloquinone, K1). The safety limit for vitamin A applies to retinol
+        (preformed vitamin A) only, so retinol has its own row.
       </p>
       <p>
         The "At a glance" chart follows the nutrition declaration on UK and EU food labels (Regulation 1169/2011) <Fragment set:html={cite("eu-1169")} />:
-        energy, fat, saturates, carbohydrate, sugars, fibre, protein and salt. Each is compared with the official
+        energy, fat, saturated fat, carbohydrate, sugars, fibre, protein and salt. Each is compared with the official
         recommendation for the person where one exists; total sugars, which has no recommendation, is compared with
-        the label's adult reference intake (90 g) and shown in grey. Vitamins, minerals and essential amino acids
-        (the building blocks of protein) each have their own chart below it, with a table showing which foods
-        provide each nutrient.
+        the label's adult reference intake (90 g) and shown in grey. Vitamins (with choline), minerals, essential amino
+        acids (the building blocks of protein) and essential fats each have their own chart below it, with a table
+        showing which foods provide each nutrient.
       </p>
     </div>
   </details>
@@ -541,6 +557,7 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+        <li><strong>8 Dec 2026:</strong> the radar charts are replaced by bar charts (see "Reading the charts"). New: the other standards' targets as letter tags, each standard judging the day counted its own way; targets and safety limits on one row; nutrients only another standard sets (vitamins E and K, B5, essential fats); salt and sodium on one row; NA rows instead of leaving a nutrient off; vitamins named by letter and chemical form. The vitamins note now says B5 has US and EU targets (it said US only).</li>
         <li><strong>7 Dec 2026:</strong> "Only combinations that include a recipe" is ticked by default (not for children: the recipes are written for adult portions). Each suggested option shows its "At a glance" chart and chart key without opening anything; the other charts, tables and notes stay behind "More charts, tables and notes". After the first option, "Suggest another" is now "Suggest more", and the button is also below the list of options. An option can be renamed from its "More" menu (the name lasts until the page is closed or reloaded, and is used in "Compare options" and in an exported file). Links in the planner open in a new tab, so options found aren't lost. The methods text now says each recipe is used for one to two servings, as the search does (it said up to three).</li>
         <li><strong>6 Dec 2026:</strong> two more published recipes from Canada's food guide (orange tofu pockets, multigrain congee with shiitake).</li>
         <li><strong>5 Dec 2026:</strong> three more published recipes from Canada's food guide (mushroom soup, mushroom tagine, sweet potato curry).</li>

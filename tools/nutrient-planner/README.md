@@ -6,7 +6,9 @@ amounts, that together come as close as possible to those recommendations withou
 visitors build their own day and see how it measures up. Live at https://halfbakedtools.com/tools/nutrient-planner/
 (Planner) and https://halfbakedtools.com/tools/nutrient-planner/finder/ (Food Finder).
 
-## Status and next (7 Dec 2026)
+## Status and next (8 Dec 2026)
+
+- **8 Dec 2026, bar charts replace the radar charts** (owner approved the preview, https://claude.ai/artifact/88mjTZY5nQkoRXHFmtSy3Z; `web/bars.ts`, `web/chart-axes.ts`). **Open (owner parked it, 8 Dec):** some target ranges store only one end: fat (US AMDR, EU 20–35% of energy) has only its upper end and EU carbohydrate (45–60%) only its lower end; adding the other ends needs a check against the sources and a pipeline change. UK and EU upper limits are the US National Academies ones (the UK has no complete set), as the tap detail's citations show.
 
 - **7 Dec 2026, quick wins from the owner's plan review (preview v15, awaiting OK):** recipe box ticked by default
   (not for children), At a glance chart and key open in each option, "Suggest more" also under the list, rename an

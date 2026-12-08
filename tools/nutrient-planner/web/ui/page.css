@@ -43,9 +43,50 @@
 :is(#planner, #finder) .ingredients b { font-weight: 700; }
 :is(#planner, #finder) .ingredients .kcal { color: var(--muted); }
 :is(#planner, #finder) .day-note { margin: 0 0 4px; }
-:is(#planner, #finder) .charts { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8px 20px; align-items: center; }
+:is(#planner, #finder) .charts { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 8px 20px; align-items: start; }
 @media (max-width: 720px) { :is(#planner, #finder) .charts { grid-template-columns: 1fr; } }
-:is(#planner, #finder) svg.radar { width: 100%; height: auto; max-width: 520px; display: block; margin: 0 auto; }
+/* Bar charts (web/bars.ts): label, track, value; one <details> row per nutrient. */
+:is(#planner, #finder) .bars { font-family: var(--sans); max-width: 640px; }
+:is(#planner, #finder) .b-axis, :is(#planner, #finder) .b-row > summary { display: grid; grid-template-columns: 7.4rem minmax(0, 1fr) 4.8rem; gap: 0 8px; align-items: center; }
+:is(#planner, #finder) .b-axis { font-size: 0.72rem; color: var(--muted); }
+:is(#planner, #finder) .b-ticks { position: relative; height: 15px; }
+:is(#planner, #finder) .b-ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+:is(#planner, #finder) .b-ticks span.t { color: #000080; font-weight: 700; }
+:is(#planner, #finder) .b-grp { font-size: 0.8rem; font-weight: 700; color: var(--muted); margin: 6px 0 0; }
+:is(#planner, #finder) .b-row { border-bottom: 1px solid #e9e6da; }
+:is(#planner, #finder) .b-row > summary { list-style: none; cursor: pointer; padding: 2px 0; min-height: 30px; font-weight: 400; color: var(--text, #111); background: transparent; border-bottom: 0; transition: none; position: static; }
+:is(#planner, #finder) .b-row > summary::before { content: none; }
+:is(#planner, #finder) .b-row[open] > summary { background: #f3f2ea; color: var(--text, #111); }
+:is(#planner, #finder) .b-row > summary::-webkit-details-marker { display: none; }
+:is(#planner, #finder) .b-row > summary:hover { background: #faf9f4; }
+:is(#planner, #finder) .b-row > summary:focus-visible { outline: 3px solid #2f6fd6; outline-offset: 1px; }
+:is(#planner, #finder) .b-lab { font-size: 0.86rem; line-height: 1.15; overflow-wrap: anywhere; }
+:is(#planner, #finder) .b-lab b { display: block; }
+:is(#planner, #finder) .b-chem { display: block; font-size: 0.74rem; color: var(--muted); }
+:is(#planner, #finder) .b-trk { position: relative; height: 26px; }
+:is(#planner, #finder) .b-trk > span { position: absolute; }
+:is(#planner, #finder) .b-base { left: 0; right: 0; top: 50%; border-top: 1px solid #cfccbd; }
+:is(#planner, #finder) .b-band { top: 3px; bottom: 3px; background: rgba(0, 0, 128, 0.12); }
+:is(#planner, #finder) .b-zone { top: 3px; bottom: 3px; background: #e6f2e6; }
+:is(#planner, #finder) .b-bar { left: 0; top: 7px; bottom: 7px; border-radius: 0 4px 4px 0; }
+:is(#planner, #finder) .b-bar.met { background: #2d7a2d; } :is(#planner, #finder) .b-bar.bad { background: #a3271c; }
+:is(#planner, #finder) .b-bar.unk, :is(#planner, #finder) .b-bar.ref { background: #666; }
+:is(#planner, #finder) .b-tgt { top: 0; bottom: 0; width: 0; border-left: 2.5px solid #000080; }
+:is(#planner, #finder) .b-tgt.other { border-left-style: dashed; }
+:is(#planner, #finder) .b-lim { top: 0; bottom: 0; width: 0; border-left: 2px dashed #a3271c; }
+:is(#planner, #finder) .b-limoff { right: -1px; top: 50%; transform: translateY(-50%); font-weight: 700; color: #a3271c; line-height: 1; }
+:is(#planner, #finder) .b-more { right: 1px; top: 50%; transform: translateY(-50%); font-size: 0.75rem; font-weight: 700; color: #fff; line-height: 1; }
+:is(#planner, #finder) .b-tag { transform: translateX(-50%); font-size: 8.5px; font-weight: 700; line-height: 8px; padding: 0 1px; background: #fff; color: #111; border: 1px solid #111; border-radius: 2px; }
+:is(#planner, #finder) .b-tag.above { top: 0; } :is(#planner, #finder) .b-tag.below { bottom: 0; }
+:is(#planner, #finder) .b-val { font-size: 0.86rem; font-weight: 700; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+:is(#planner, #finder) .b-val.met { color: #2d7a2d; } :is(#planner, #finder) .b-val.bad { color: #a3271c; } :is(#planner, #finder) .b-val.unk, :is(#planner, #finder) .b-val.ref { color: #555; }
+:is(#planner, #finder) .b-ic { display: inline-block; width: 1.1em; text-align: center; }
+:is(#planner, #finder) .b-ag { font-size: 8.5px; border: 1px solid #111; border-radius: 2px; padding: 0 1px; margin-left: 3px; color: #111; vertical-align: 1px; }
+:is(#planner, #finder) .b-det { font-size: 0.8rem; color: var(--muted); padding: 2px 0 6px; line-height: 1.4; }
+:is(#planner, #finder) .sw.tag { font-size: 8.5px; font-weight: 700; line-height: 9px; padding: 0 1px; border: 1px solid #111; border-radius: 2px; }
+:is(#planner, #finder) .sw.ring.other { border-top-style: dashed; }
+:is(#planner, #finder) .sw.zone { width: 14px; height: 10px; background: #e6f2e6; border: 1px solid #b9d6b9; }
+:is(#planner, #finder) .sw.lim { width: 0; height: 12px; border-left: 2px dashed #a3271c; }
 :is(#planner, #finder) figure.chart { margin: 0; }
 :is(#planner, #finder) figure.chart figcaption { text-align: center; font-family: var(--sans); }
 :is(#planner, #finder) table.contrib th.num { max-width: 9em; white-space: normal; text-align: right; }
@@ -148,3 +189,9 @@ table.compare td.num { white-space: nowrap; }
 .key { display: inline-block; padding: 0 .35rem; border-radius: 4px; margin: .1rem .15rem; }
 ul.plain { list-style: none; padding: 0; margin: 0; }
 ul.plain li + li { margin-top: .2rem; }
+@media (max-width: 560px) {
+  :is(#planner, #finder) .b-axis, :is(#planner, #finder) .b-row > summary { grid-template-columns: 5.6rem minmax(0, 1fr) 4.4rem; gap: 0 6px; }
+  :is(#planner, #finder) .b-lab, :is(#planner, #finder) .b-val { font-size: 0.8rem; }
+  :is(#planner, #finder) .b-chem { font-size: 0.7rem; }
+  :is(#planner, #finder) .b-ticks span:not(.t):not(:first-child):not(:last-child) { display: none; }
+}

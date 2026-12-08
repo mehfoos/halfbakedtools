@@ -5,7 +5,7 @@
 //   solver.ts, highsSolver.ts, worker.ts   the optimiser
 //   profiles.ts, person.ts                 who the person is -> which targets apply
 //   foods.ts, plan-input.ts                the food list and the rules applied before a search
-//   analysis.ts, chart-axes.ts, radar.ts   measuring a day against the targets, and drawing it
+//   analysis.ts, chart-axes.ts, bars.ts    measuring a day against the targets, and drawing it
 //   state.ts                               settings: defaults, link, file, remembered
 //   ui/                                    the page itself, one file per section (ui/boot.ts: shared start-up)
 import type { Settings } from "./state.ts";

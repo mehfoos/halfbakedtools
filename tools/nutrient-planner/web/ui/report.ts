@@ -1,11 +1,13 @@
 // A day's results as HTML: the headline, the "At a glance" chart with its side panel, the notices,
 // and one collapsible section per nutrient group. Used by both suggestions and the builder.
-import { GROUPS, gapWords, tally, type Report, type Row } from "../analysis.ts";
-import { detailAxes, noDataLabels, overviewAxes } from "../chart-axes.ts";
+import { analyse, gapsOf, GROUPS, gapWords, ORDER, tally, totals, type Report, type Row } from "../analysis.ts";
+import { barRows, type StandardDay } from "../chart-axes.ts";
+import { itemsFor } from "../foods.ts";
 import { isAdult } from "../profiles.ts";
 import { comparisonTargets, otherStandards } from "../person.ts";
-import type { App, Item } from "./app.ts";
-import { OVERLAY_STYLE, type Charts } from "./charts.ts";
+import type { ResolvedTarget } from "../solver.ts";
+import { cite, type App, type Item } from "./app.ts";
+import type { Charts } from "./charts.ts";
 import { nutrientNotices } from "./notices.ts";
 import { esc, fmt, int } from "./dom.ts";
 
@@ -64,6 +66,20 @@ export function reportHtml(app: App, charts: Charts, rep: Report, items: Item[],
   const basis = rep.energyBasis;
   const cmp = comparisonTargets(person, app.s, app.standards, app.data.nutrients, basis ? 0 : rep.energy);
 
+  // The same day measured against each standard, counted that standard's way (blended foods carry each
+  // standard's own definitions), for the charts. The main standard's report is the one on the page.
+  const sourcesOf = (ts: Iterable<ResolvedTarget>) => new Map([...ts].map((t) => [t.key, { min: t.minSource, max: t.maxSource }]));
+  const notAssessed = new Set(rep.rows.filter((r) => r.status === "unassessed").map((r) => r.key));
+  const mainDay: StandardDay = { id: person.standard.id, label: person.standard.name, rep, band: person.band, sources: sourcesOf(app.targets(true)) };
+  const otherDays: StandardDay[] = cmp.map((c) => {
+    const its = itemsFor(items, app.blend, c.id);
+    const ts = [...c.targets.values()].map((t) => (basis ? { ...t, minPerKcal: undefined, maxPerKcal: undefined } : t));
+    const r = analyse(totals(its, ORDER), ts, notAssessed, app.nutrientMeta, new Set(), gapsOf(its, ORDER));
+    return { id: c.id, label: others.find((x) => x.id === c.id)?.name ?? c.id.toUpperCase(), rep: r, band: c.band, sources: sourcesOf(c.targets.values()) };
+  });
+  const adult = isAdult(app.s.age);
+  const bars = (keys: string[]) => (showOthers: boolean) => barRows(keys, mainDay, otherDays, { showOthers, adult, fmt, cite });
+
   // Legend, the compare tick box, how many targets each group meets, and anything near a safety limit.
   function sidePanel() {
     const groups = GROUPS.filter((g) => ["vitamins", "minerals", "amino"].includes(g.id)).map((g) => {
@@ -79,13 +95,15 @@ export function reportHtml(app: App, charts: Charts, rep: Report, items: Item[],
     return `<div class="side sans">
       <details class="more" open><summary>Chart key and options</summary><div class="details-body">
       <ul class="legend">
-        <li><span class="sw ring"></span> ${esc(person.standard.name)} target (100%), used for planning</li>
-        ${others.map((x) => `<li class="cmp-only"><span class="sw line" style="border-top-color:${OVERLAY_STYLE[x.id].color};border-top-style:${x.id === "us" ? "dotted" : "dashed"}"></span> ${esc(x.name)} target for the same person</li>`).join("")}
-        <li><span class="sw dot good"></span> Goal met</li>
-        <li><span class="sw dot bad"></span> Goal not met</li>
-        <li><span class="sw dot ref"></span> Reference only</li>
+        <li><span class="sw ring"></span> ${esc(person.standard.name)} target (100%), used for planning; under "Keep under", its limit</li>
+        <li class="cmp-only"><span class="sw tag">${others.map((x) => esc(x.name)).join("</span> <span class=\"sw tag\">")}</span> ${others.map((x) => esc(x.name)).join(" and ")} targets for the same person, above and below the bar, where they differ</li>
+        <li class="cmp-only"><span class="sw ring other"></span> No ${esc(person.standard.name)} target: measured against the standard named after the %</li>
+        <li><span class="sw zone"></span> Between the target and the safety limit; <span class="sw lim"></span> safety limit (› when beyond the scale)</li>
+        <li><span class="sw dot good"></span> ✓ Goal met</li>
+        <li><span class="sw dot bad"></span> ↓ Short, ▲ over a limit or outside the range</li>
+        <li><span class="sw dot ref"></span> ? Can't confirm (some foods have no data) or reference only</li>
       </ul>
-      <p class="small muted">≥ aim for at least the target · ≤ stay at or below it.</p>
+      <p class="small muted">Tap a nutrient for its amount against every standard. NA: no food in this day has data (not zero).</p>
       <p class="small"><label><input type="checkbox" class="cmp-toggle" ${app.s.compare ? "checked" : ""} /> Show ${others.map((x) => esc(x.name)).join(" and ")} targets too</label></p>
       </div></details>
       ${groups ? `<h4>Vitamins, minerals and protein building blocks</h4><ul class="groups">${groups}</ul><p class="small muted">Open each section below for its own chart.</p>` : ""}
@@ -97,13 +115,14 @@ export function reportHtml(app: App, charts: Charts, rep: Report, items: Item[],
   function groupSection(id: string) {
     const g = GROUPS.find((x) => x.id === id)!;
     const rows = rep.rows.filter((r) => g.keys.includes(r.key) && (r.min !== undefined || r.max !== undefined || id === "fats"));
-    if (id === "fats" && !rows.some((r) => r.min !== undefined)) return "";
+    // Essential fats: the UK sets no targets, but the US and EU do, so the section shows when the chart has rows.
+    if (id === "fats" && !rows.some((r) => r.min !== undefined) && !bars(g.keys)(true).length) return "";
     if (!rows.length) return id === "amino" ? `<details><summary>${esc(g.title)}</summary><div class="details-body"><p class="small sans">Amino acid targets are given for adults only.</p></div></details>` : "";
     const t = tally(rows);
     const gaps = gapWords(t);
     return `<details><summary>${esc(g.title)} <span class="summary-note">${t.of ? `${t.met} of ${t.of} met${gaps ? `, ${gaps}` : ""}` : gaps ? gaps : `${rows.length} values`}</span></summary><div class="details-body">
-        ${charts.chart(detailAxes(rep, g.keys, cmp, fmt), `${g.title}: share of each target reached`, noDataLabels(rep, g.keys, true))}
-        ${id === "vitamins" ? `<p class="small sans muted">Vitamin D targets cover all vitamin D from food (D2 and D3 together). The difference matters mainly for supplements, where D3 raises blood levels more effectively. B5 (pantothenic acid) has a US target only; biotin (B7) isn't shown because the food data rarely includes it.</p>` : ""}
+        ${charts.chart(bars(g.keys), `${g.title}: share of each target reached`)}
+        ${id === "vitamins" ? `<p class="small sans muted">Vitamin D targets cover all vitamin D from food (D2 and D3 together). The difference matters mainly for supplements, where D3 raises blood levels more effectively. B5 (pantothenic acid) has US and EU targets only; biotin (B7) isn't shown because the food data rarely includes it.</p>` : ""}
         ${table(rows, basis)}
         ${charts.contributionSection(items, g.keys, g.id === "amino" ? "these amino acids" : `these ${g.title.toLowerCase()}`)}</div></details>`;
   }
@@ -121,7 +140,7 @@ export function reportHtml(app: App, charts: Charts, rep: Report, items: Item[],
   const notChecked = rep.unassessed.length ? ` Not checked (no food data): ${rep.unassessed.map((r) => esc(r.label)).join(", ")}.` : "";
   const asideTxt = rep.aside.map((r) => ` ${esc(r.label)}, which suggestions don't plan for: ${fmt(r.value)} of ${fmt(r.min)} ${esc(r.unit)} (see the note below).`).join("");
 
-  const overview = charts.chart(overviewAxes(rep, person, isAdult(app.s.age), cmp, fmt), "Overview: energy, fat, saturates, carbohydrate, sugars, fibre, protein and salt as a share of target", noDataLabels(rep, ["fat", "satfat", "carbohydrate", "sugars", "fibre", "protein", rep.byKey.get("salt")?.max !== undefined ? "salt" : "sodium"]));
+  const overview = charts.chart(bars(OVERVIEW_KEYS), "Overview: energy, fat, saturated fat, carbohydrate, sugars, fibre, protein and salt as a share of target");
   return `<p class="headline"><b>${rep.metCount} of ${rep.minCount}</b> checked targets met${gapWords({ unclear: rep.minUnclear, na: rep.minNa }) ? ` (${gapWords({ unclear: rep.minUnclear, na: rep.minNa })}: see below)` : ""} · <b>${fmt(rep.energy)}</b> kcal. ${shortTxt}${unknownTxt}${asideTxt}${notChecked}
         ${over.length ? ` <span class="chip over">Over the limit for ${over.map((r) => esc(r.label)).join(", ")}</span>` : ""}</p>
       ${custom ? `<p class="small muted sans">Using some custom targets.</p>` : ""}

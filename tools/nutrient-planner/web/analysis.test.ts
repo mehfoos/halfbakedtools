@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { analyse, dayBounds, gapsOf, gapWords, tally, totals, useRangeEnergy } from "./analysis.ts";
-import { detailAxes, noDataLabels } from "./chart-axes.ts";
+import { barRows, type StandardDay } from "./chart-axes.ts";
 import type { Food, ResolvedTarget } from "./solver.ts";
 
 const food = (id: string, per100g: Record<string, number>) => ({ id, name: id, per100g }) as unknown as Food;
@@ -62,13 +62,17 @@ test("a nutrient no food in the day has data for is NA: no percentage, not count
   assert.deepEqual(rep.noData.map((x) => x.key), ["zinc"]);
 });
 
-test("charts: NA has no axis, and a lower bound is drawn as 'at least'", () => {
-  const rep = day([withData, noIron], [target("iron", { min: 10 }), target("zinc", { min: 8 }), target("sodium", { min: 100 })]);
-  const axes = detailAxes(rep, ["iron", "zinc", "sodium"], [], (v) => String(v));
-  assert.deepEqual(axes.map((a) => a.label), ["Iron", "Sodium"]);   // zinc: no data at all
-  assert.equal(axes[0].atLeast, true);
-  assert.match(axes[0].detail!, /at least 2 of 10 mg; 1 of 2 foods have no data/);
-  assert.equal(axes[1].atLeast, false);
+const only = (rep: ReturnType<typeof day>): StandardDay => ({ id: "uk", label: "UK", rep, sources: new Map() });
+const rowsOf = (rep: ReturnType<typeof day>, keys: string[]) => barRows(keys, only(rep), [], { showOthers: false, adult: true, fmt: (v) => String(v), cite: () => "" });
+
+test("charts: a lower bound is drawn as 'at least' and can't confirm a shortfall", () => {
+  const rep = day([withData, noIron], [target("iron", { min: 10 }), target("sodium", { min: 100 })]);
+  const rows = rowsOf(rep, ["iron", "sodium"]);
+  assert.deepEqual(rows.map((r) => r.key), ["iron", "sodium"]);
+  assert.equal(rows[0].atLeast, true);
+  assert.equal(rows[0].status, "unk");
+  assert.match(rows[0].detail.join(" "), /UK: at least 2 mg; target at least 10 mg: at least 20% \? can't confirm/);
+  assert.equal(rows[1].status, "met");
 });
 
 // The pipeline only works out a derived value when every part is known (build_foods.py, derive).
@@ -84,11 +88,11 @@ test("food data: derived values exist only where all their parts do", () => {
   }
 });
 
-test("a nutrient with no data in the day gets no chart axis, and is named as not drawn rather than drawn at zero", () => {
+test("a nutrient with no data in the day is an NA row, never a bar at zero", () => {
   const rep = day([noData], [target("iron", { min: 8 }), target("sodium", { max: 2300 })]);
-  assert.equal(detailAxes(rep, ["iron"], [], String as never).length, 0);
-  assert.deepEqual(noDataLabels(rep, ["iron", "sodium"], true), ["Iron"]); // sodium has only a limit: no axis in the detail charts
-  assert.deepEqual(noDataLabels(rep, ["iron", "sodium"]), ["Iron", "Sodium"]);
+  const rows = rowsOf(rep, ["iron", "sodium"]);
+  assert.deepEqual(rows.map((r) => [r.key, r.status, r.kind]), [["iron", "na", "min"], ["sodium", "na", "max"]]);
+  assert.match(rows[0].detail[0], /NA, not zero/);
 });
 
 test("counts say how many minimums are met, how many can't be confirmed and how many are NA", () => {

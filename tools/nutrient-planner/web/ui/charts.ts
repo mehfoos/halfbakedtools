@@ -1,40 +1,28 @@
-// Radar charts on the page: drawing, "Zoom to target", showing or hiding the other standards'
+// Bar charts on the page: drawing, "Zoom to target", showing or hiding the other standards'
 // targets, and the "which foods provide..." tables that are worked out only when opened.
-import { radarSvg, scaleMax, type Axis, type Overlay } from "../radar.ts";
-import { otherStandards } from "../person.ts";
+import { barChartHtml, scaleTop, type BarRow } from "../bars.ts";
 import type { App, Item } from "./app.ts";
 import { $$, esc } from "./dom.ts";
-
-// How each standard is drawn when shown for comparison.
-export const OVERLAY_STYLE: Record<string, { color: string; dash: string }> = {
-  uk: { color: "#0b7a75", dash: "6 3" }, us: { color: "#c25e00", dash: "2 3" }, eu: { color: "#7a2e8e", dash: "8 3 2 3" },
-};
 
 export type Charts = ReturnType<typeof createCharts>;
 
 export function createCharts(app: App) {
   const { root } = app;
-  const charts = new Map<string, { axes: Axis[]; title: string; zoom: boolean }>();
+  // Each chart keeps how to build its rows, so showing or hiding the other standards can rebuild it.
+  const charts = new Map<string, { build: (showOthers: boolean) => BarRow[]; title: string; zoom: boolean }>();
   const contributions = new Map<string, { items: Item[]; keys: string[] }>();
   let uid = 0;
 
-  const overlays = (): Overlay[] => (app.s.compare
-    ? otherStandards(app.person(), app.standards).map((x) => ({ id: x.id, label: x.name, ...OVERLAY_STYLE[x.id] }))
-    : []);
-  // On a phone the chart is drawn with larger text relative to its size, so labels stay readable.
-  const compact = () => window.matchMedia("(max-width: 560px)").matches;
-  const draw = (c: { axes: Axis[]; title: string; zoom: boolean }) =>
-    radarSvg(c.axes, { title: c.title, zoom: c.zoom, overlays: overlays(), compact: compact() });
+  const draw = (c: { build: (showOthers: boolean) => BarRow[]; title: string; zoom: boolean }) => barChartHtml(c.build(app.s.compare), { title: c.title, zoom: c.zoom });
 
-  /** A chart, with a zoom button when some value is off the default scale. Needs at least three axes. */
-  function chart(axes: Axis[], title: string, noData: string[] = []) {
-    // A nutrient no food has data for gets no axis (it would read as zero), so say which ones are left out.
-    const note = noData.length ? `<p class="small muted sans">Not drawn, because no food in this day has data (this is not zero): ${noData.map(esc).join(", ")}.</p>` : "";
-    if (axes.length < 3) return noData.length ? `<p class="small muted sans">Too few nutrients with data to draw this chart.</p>${note}` : "";
+  /** A chart, with a zoom button when some value is off the default scale. */
+  function chart(build: (showOthers: boolean) => BarRow[], title: string) {
+    const rows = build(app.s.compare);
+    if (!rows.length) return "";
     const id = `c${++uid}`;
-    charts.set(id, { axes, title, zoom: false });
-    const canZoom = scaleMax(axes, 150, overlays()) > 150;
-    return `<figure class="chart" data-chart="${id}">${radarSvg(axes, { title, overlays: overlays(), compact: compact() })}${canZoom ? `<figcaption><button type="button" class="link small" data-zoom="${id}">Zoom to target</button></figcaption>` : ""}</figure>${note}`;
+    charts.set(id, { build, title, zoom: false });
+    const canZoom = scaleTop(rows) > 150 || scaleTop(build(!app.s.compare)) > 150;
+    return `<figure class="chart" data-chart="${id}">${barChartHtml(rows, { title })}${canZoom ? `<figcaption><button type="button" class="link small" data-zoom="${id}">Zoom to target</button></figcaption>` : ""}</figure>`;
   }
 
   /** A collapsed section whose table (each food's share of each nutrient) is built when first opened. */
@@ -72,7 +60,7 @@ export function createCharts(app: App) {
     const fig = b.closest("figure");
     if (!c || !fig) return;
     c.zoom = !c.zoom;
-    fig.querySelector("svg")!.outerHTML = draw(c);
+    fig.querySelector(".bars")!.outerHTML = draw(c);
     b.textContent = c.zoom ? "Show full scale" : "Zoom to target";
   });
 
@@ -86,7 +74,7 @@ export function createCharts(app: App) {
     $$<HTMLInputElement>(root, ".cmp-toggle").forEach((x) => (x.checked = app.s.compare));
     for (const fig of $$(root, "figure[data-chart]")) {
       const c = charts.get(fig.dataset.chart!);
-      if (c) fig.querySelector("svg")!.outerHTML = draw(c);
+      if (c) fig.querySelector(".bars")!.outerHTML = draw(c);
     }
   });
 

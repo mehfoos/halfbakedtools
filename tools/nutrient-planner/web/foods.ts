@@ -163,6 +163,22 @@ export function applySource(data: FoodsData, blend: BlendData | null, source: So
   }
 }
 
+/**
+ * The same foods with each blended food's values for another standard, so a day can be counted that standard's way
+ * (its own definitions, e.g. retinol activity equivalents for US vitamin A). Foods from other tables are unchanged.
+ */
+export function itemsFor<T extends { food: PlannerFood; grams: number }>(items: T[], blend: BlendData | null, standard: string): T[] {
+  const std = ["uk", "us", "eu"].includes(standard) ? standard : "uk";
+  if (!blend) return items;
+  return items.map((it) => {
+    const b = it.food.blend;
+    if (!b) return it;
+    const per100g: Record<string, number> = {};
+    blend.keys.forEach((k, i) => { const v = b.v[std][i]; if (v !== null && v !== undefined) per100g[k] = v; });
+    return { ...it, food: { ...it.food, per100g } };
+  });
+}
+
 /** The lowest and highest value the tables publish for one nutrient of a blended food, or null if there is no range. */
 export function foodRange(f: { blend?: BlendFood | null }, key: string, keys: string[], standard: string): [number, number] | null {
   const i = keys.indexOf(key);
