@@ -1,4 +1,4 @@
-# Food match report (2026-11-18)
+# Food match report (2026-12-08)
 
 ## Common foods (curated, on by default)
 

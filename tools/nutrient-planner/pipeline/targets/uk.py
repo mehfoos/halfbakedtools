@@ -36,6 +36,7 @@ TABLE = {
     "iodine":     ([70, 70, 100, 110, 130, 140, 140, 140, 140],) * 2,
     "selenium":   ([15, 15, 20, 30, 45, 70, 75, 75, 75], [15, 15, 20, 30, 45, 60, 60, 60, 60]),
     "phosphorus": ([270, 270, 350, 450, 775, 775, 550, 550, 550], [270, 270, 350, 450, 625, 625, 550, 550, 550]),
+    "chloride":   ([800, 800, 1100, 1800, 2500, 2500, 2500, 2500, 2500],) * 2,   # Tables 5 and 6
 }
 check_rows(TABLE, len(COLS), "UK table")
 MAX_KEYS = {"salt"}  # "less than" values; everything else is a minimum

@@ -41,7 +41,7 @@ MAP = {
     "vitaminC": (401, 1, ""), "thiamin": (404, 1, ""), "riboflavin": (405, 1, ""),
     "niacinPreformed": (406, 1, ""), "pantothenic": (410, 1, ""), "vitaminB6": (415, 1, ""),
     "folate": (435, 1, "Dietary folate equivalents (the US and EU definition; UK targets use total folate)"),
-    "vitaminB12": (418, 1, ""), "choline": (421, 1, "Total choline"),
+    "vitaminB12": (418, 1, ""), "biotin": (416, 1, ""), "choline": (421, 1, "Total choline"),
     "ala": (851, 1, "C18:3 c,c,c n-3"), "la": (675, 1, "C18:2 c,c n-6"),
     "epa": (629, 1, "C20:5 n-3"), "dha": (621, 1, "C22:6 n-3"),
     "histidine": (512, 1, ""), "isoleucine": (503, 1, ""), "leucine": (504, 1, ""), "lysine": (505, 1, ""),

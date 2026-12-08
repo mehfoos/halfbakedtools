@@ -65,11 +65,22 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
           <p class="small muted sans day-note">Amounts are totals for the whole day, to spread across meals and snacks as you like.</p>
           <ul class="ingredients">${items.map((i) => `<li><b>${esc(i.food.name)}</b>${i.food.recipeId ? ' <span class="tag">recipe</span>' : ""} · ${esc(describeAmount(i.food, i.grams))} · <span class="kcal">${int(Math.round(((i.food.per100g.energy ?? 0) * i.grams) / 100))} kcal</span></li>`).join("")}</ul>
           ${includedRecipesHtml(app, items)}
+          ${plan.closest ? closestNote(plan.closest, !!plan.timedOut) : ""}
           ${plan.relaxed ? `<p class="notice info small">This option repeats more of the earlier options' foods than usual, because with the foods switched on a more varied combination would meet the targets less well. Switching more foods on gives more variety.</p>` : ""}
           ${plan.timedOut ? `<p class="notice info small">The search for this option ended at its time limit, so a better combination may exist. Switching fewer foods on makes the search faster.</p>` : ""}
           ${reportHtml(app, charts, rep, ex, true)}
           ${(() => { const n = foodNotes(app, ex); return n ? `<details class="more"><summary>About these foods <span class="summary-note">sources, estimates and caveats</span></summary><div class="details-body">${n}</div></details>` : ""; })()}
         </article>`;
+  }
+
+  // An option offered because none met the usual rules (solver.ts CLOSEST).
+  function closestNote(kind: NonNullable<Plan["closest"]>, timedOut: boolean) {
+    const text = {
+      short: `${timedOut ? "the search ran out of time before finding a combination that includes a recipe and meets every target" : "no combination that includes a recipe meets every target with these settings"}, so this is the one that comes closest. The results below show what it falls short on. Unticking "Only combinations that include a recipe", or switching more foods on, may find one that meets every target.`,
+      limits: `no combination keeps within every upper limit and your calorie range with these settings, so this is the one that goes over them least. The results below show which limit it breaks. Allowing more foods or widening the calorie range may find one that keeps within them.`,
+      repeat: `every combination that differs enough from the options above has already been suggested, so this one changes at least one food from each of them. Switching more foods on gives more variety.`,
+    }[kind];
+    return `<p class="notice info small"><b>Closest option:</b> ${text}</p>`;
   }
 
   // What to say when a search ends without a new option; `more` says whether options are already listed.
@@ -210,9 +221,10 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     let found: Plan | null = null;
     worker.onmessage = ({ data: d }) => {
       if (d.type === "plan") {
-        // "Only combinations that include a recipe": an option that falls short of a target, or that has no recipe, isn't shown.
-        if (input.requireRecipe && (!meetsEveryTarget(input.targets, d.plan.totals) || !d.plan.items.some((i: { id: string }) => app.recipeFoods.has(i.id)))) return;
-        found = d.plan;
+        // "Only combinations that include a recipe": an option needs a recipe. One that falls short of a target is
+        // shown only as the closest option, when no option meets every target (solver.ts CLOSEST "short").
+        if (input.requireRecipe && !d.plan.items.some((i: { id: string }) => app.recipeFoods.has(i.id))) return;
+        found = input.requireRecipe && !d.plan.closest && !meetsEveryTarget(input.targets, d.plan.totals) ? { ...d.plan, closest: "short" } : d.plan;
         return;
       }
       finish();

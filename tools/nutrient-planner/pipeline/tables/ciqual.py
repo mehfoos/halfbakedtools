@@ -31,6 +31,7 @@ MAP = {
     "calcium": ("10200", 1, ""), "iron": ("10260", 1, ""), "magnesium": ("10120", 1, ""), "phosphorus": ("10150", 1, ""),
     "potassium": ("10190", 1, ""), "sodium": ("10110", 1, ""), "zinc": ("10300", 1, ""), "copper": ("10290", 1, ""),
     "manganese": ("10251", 1, ""), "selenium": ("10340", 1, ""), "iodine": ("10530", 1, ""),
+    "chloride": ("10170", 1, ""),
     "vitaminA": ("51104", 1, "Retinol + beta-carotene / 12 (IOM 2001 factors, documentation 3.3.7; other carotenoids not counted): retinol activity equivalents, the US definition, not the UK and EU retinol equivalents (beta-carotene / 6)"),
     "retinol": ("51200", 1, ""), "vitaminD": ("52100", 1, ""), "vitaminD2": ("52200", 1, ""), "vitaminD3": ("52300", 1, ""),
     "vitaminE": ("71010", 1, "Alpha-tocopherol"), "vitaminK": ("54101", 1, "Phylloquinone (vitamin K1) only"),

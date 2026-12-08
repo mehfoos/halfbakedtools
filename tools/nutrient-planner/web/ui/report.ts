@@ -122,7 +122,8 @@ export function reportHtml(app: App, charts: Charts, rep: Report, items: Item[],
     const gaps = gapWords(t);
     return `<details><summary>${esc(g.title)} <span class="summary-note">${t.of ? `${t.met} of ${t.of} met${gaps ? `, ${gaps}` : ""}` : gaps ? gaps : `${rows.length} values`}</span></summary><div class="details-body">
         ${charts.chart(bars(g.keys), `${g.title}: share of each target reached`)}
-        ${id === "vitamins" ? `<p class="small sans muted">Vitamin D targets cover all vitamin D from food (D2 and D3 together). The difference matters mainly for supplements, where D3 raises blood levels more effectively. B5 (pantothenic acid) has US and EU targets only; biotin (B7) isn't shown because the food data rarely includes it.</p>` : ""}
+        ${id === "vitamins" ? `<p class="small sans muted">Vitamin D targets cover all vitamin D from food (D2 and D3 together). The difference matters mainly for supplements, where D3 raises blood levels more effectively. B5 (pantothenic acid) and B7 (biotin) have US and EU targets only. Several food tables give no biotin, so its amount is often a minimum (marked ?) or not checked.</p>` : ""}
+        ${id === "minerals" ? `<p class="small sans muted">Molybdenum has US and EU targets; the UK sets none, so only the safety limit applies. Chloride comes mostly from salt; the EU treats it like sodium, as a level to stay at or below.</p>` : ""}
         ${table(rows, basis)}
         ${charts.contributionSection(items, g.keys, g.id === "amino" ? "these amino acids" : `these ${g.title.toLowerCase()}`)}</div></details>`;
   }

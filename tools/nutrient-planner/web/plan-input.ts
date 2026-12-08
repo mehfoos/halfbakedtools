@@ -28,6 +28,7 @@ export function planInput(selected: PlannerFood[], targets: ResolvedTarget[], s:
       energyLow: person.band.low, energyHigh: person.band.high,
       maxIngredients: s.n, options: s.options, groupCaps,
       quickFoods: foods.filter((f) => f.common),
+      closest: true,   // offer the closest option rather than nothing (solver.ts CLOSEST)
     },
   };
 }

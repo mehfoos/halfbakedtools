@@ -243,7 +243,10 @@ def composition_ok(u: list, v: list) -> bool:
 
 # Tables that borrow values recalculate energy and carbohydrate and may restate definition-dependent vitamins, so a
 # copy is judged on the values they take over unchanged: at least 8 shared non-zero values, 70% within 2%.
-COPY_KEYS = [k for k in KEYS if k not in common.DERIVED and k not in
+# Biotin, molybdenum and chloride (added 8 Dec 2026) are left out of these checks, so adding them didn't change which
+# foods are judged copies or which family a food belongs to (the Common list stays as reviewed).
+LATER_KEYS = {"biotin", "molybdenum", "chloride"}
+COPY_KEYS = [k for k in KEYS if k not in common.DERIVED and k not in LATER_KEYS and k not in
              ("energy", "carbohydrate", "sugars", "fibre", "vitaminA", "folate", "vitaminD", "vitaminE", "vitaminK", "niacinNE")]
 
 
@@ -271,11 +274,11 @@ COPY_LABELS = {"cnf": {"u": "usda", "r": "usda", "cu": "usda", "i": "usda", "x":
 
 def family(table: str, f: dict) -> str:
     q = f.get("q") or {}
-    n = sum(1 for x in f["v"] if x is not None)
+    n = sum(1 for k, x in zip(KEYS, f["v"]) if x is not None and k not in LATER_KEYS)
     labels = COPY_LABELS.get(table, {})
     if not labels or not n:
         return table
-    counts = collections.Counter(labels[l] for l in q.values() if l in labels)
+    counts = collections.Counter(labels[l] for k, l in q.items() if l in labels and k not in LATER_KEYS)
     if not counts:
         return table
     fam, c = counts.most_common(1)[0]

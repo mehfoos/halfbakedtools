@@ -22,7 +22,8 @@
 export type Bound = { value: number; basis: "abs" | "pctEnergy" | "perKg" | "perMJ"; source: string; note?: string; extraG?: number;
   byAge?: Record<string, number>;
   fromAge?: number;                   // the bound applies only from this age (whole years)
-  toAge?: number };                   // ... or only up to and including this age   // exact value for a given whole year of age, where the source sets one
+  toAge?: number;                     // ... or only up to and including this age
+  floor?: number };                   // a minimum set as a share of energy that is also never below this amount (US carbohydrate: the RDA under the range)
 export type TargetSpec = { min?: Bound; max?: Bound };
 export type NutrientDef = { key: string; label: string; unit: string };
 export type Food = {
@@ -43,6 +44,7 @@ export type ResolvedTarget = {
   // min/max then hold the amount at the middle of the calorie range (for display); a plan is judged
   // against its own calories.
   minPerKcal?: number; maxPerKcal?: number;
+  minFloor?: number;                  // with minPerKcal: the minimum is never below this amount (the larger applies)
   minSource?: string; maxSource?: string;
   custom?: boolean;
 };
@@ -83,12 +85,15 @@ export function resolveTargets(
     if (!def) continue;
     const t: ResolvedTarget = { key, label: def.label, unit: def.unit };
     const applies = (b?: Bound): b is Bound => !!b && (age === undefined || ((b.fromAge === undefined || Math.floor(age) >= b.fromAge) && (b.toAge === undefined || Math.floor(age) <= b.toAge)));
-    if (applies(spec.min)) { t.min = toAbs(key, spec.min); t.minSource = spec.min.source; t.minPerKcal = perKcal(key, spec.min); }
+    if (applies(spec.min)) {
+      t.min = toAbs(key, spec.min); t.minSource = spec.min.source; t.minPerKcal = perKcal(key, spec.min);
+      if (spec.min.floor !== undefined) { t.minFloor = spec.min.floor; t.min = Math.max(t.min, spec.min.floor); }
+    }
     if (applies(spec.max)) { t.max = toAbs(key, spec.max); t.maxSource = spec.max.source; t.maxPerKcal = perKcal(key, spec.max); }
     const o = overrides[key];
     if (o) {
       // a custom value is an absolute amount, so it no longer follows the plan's calories
-      if (o.min !== undefined) { t.min = o.min ?? undefined; t.minPerKcal = undefined; t.custom = true; }
+      if (o.min !== undefined) { t.min = o.min ?? undefined; t.minPerKcal = undefined; t.minFloor = undefined; t.custom = true; }
       if (o.max !== undefined) { t.max = o.max ?? undefined; t.maxPerKcal = undefined; t.custom = true; }
     }
     if (t.min !== undefined || t.max !== undefined) out.push(t);
@@ -99,7 +104,7 @@ export function resolveTargets(
 /** A target's minimum and maximum for a day with this many calories. */
 export function boundsAt(t: ResolvedTarget, energyKcal: number): { min?: number; max?: number } {
   return {
-    min: t.minPerKcal !== undefined && energyKcal > 0 ? t.minPerKcal * energyKcal : t.min,
+    min: t.minPerKcal !== undefined && energyKcal > 0 ? Math.max(t.minPerKcal * energyKcal, t.minFloor ?? 0) : t.min,
     max: t.maxPerKcal !== undefined && energyKcal > 0 ? t.maxPerKcal * energyKcal : t.max,
   };
 }
@@ -132,6 +137,7 @@ export type PlanInput = {
   groupCaps?: Record<string, number>;   // grams a day, in total, for all foods of a capGroup
   quickFoods?: Food[];                  // a shorter list to fall back on if the full search runs out of time
   requireRecipe?: boolean;              // the plan must include at least one serving of a recipe (a food with a recipeId)
+  closest?: boolean;                    // when no option can be found, return the closest one instead (see CLOSEST)
 };
 
 export type PlanItem = { id: string; name: string; grams: number; amountLabel: string };
@@ -142,7 +148,20 @@ export type Plan = {
   score: number;               // sum of relative shortfalls (0 = every target met)
   timedOut?: boolean;          // the search hit its time limit, so a better combination may exist
   relaxed?: boolean;           // the variety rules were loosened for this option (see DIVERSITY)
+  closest?: "short" | "limits" | "repeat";   // set when no option met the usual rules and this is the closest (see CLOSEST)
 };
+
+/**
+ * The closest option, offered instead of nothing (owner, 8 Dec 2026):
+ *  - "repeat": every option that changes enough of each earlier option's foods has been found; this one changes at
+ *    least one food of each;
+ *  - "limits": no combination keeps within every upper limit, the calorie range and the group caps; this one goes
+ *    over them as little as possible. Going over a limit or cap costs `limitWeight` per whole limit (10 times one
+ *    missed target), so a limit is broken only where no combination can keep it; leaving the calorie range costs
+ *    `energyWeight` per whole range end, so the calories give way last;
+ *  - "short" (set by the page): with "Only combinations that include a recipe", no option meets every target.
+ */
+export const CLOSEST = { limitWeight: 10, energyWeight: 100 };
 
 /**
  * Variety between options.
@@ -156,7 +175,7 @@ export const DIVERSITY = {
   slack: 0.02,
   maxUses: (options: number) => Math.max(2, Math.ceil(options / 2)),
 };
-export type Variety = { rule: "varied" | "loose"; banned?: string[] };
+export type Variety = { rule: "varied" | "loose" | "near"; banned?: string[] };   // "near": change at least one food (CLOSEST "repeat")
 
 export type Solver = (lp: string) => Promise<{ status: string; values: Record<string, number> }>;
 
@@ -172,7 +191,7 @@ function stepGrams(f: Food) { return f.step * f.unitGrams; }
 function maxSteps(f: Food) { return Math.max(0, Math.floor(f.maxGrams / stepGrams(f) + 1e-9)); }
 
 /** Build a CPLEX-LP-format model for HiGHS. Exported for testing. */
-export function buildLp(input: PlanInput, forbidden: string[][] = [], variety: Variety = { rule: "loose" }): string {
+export function buildLp(input: PlanInput, forbidden: string[][] = [], variety: Variety = { rule: "loose" }, soft = false): string {
   const { foods, targets } = input;
   const lines: string[] = [];
   const obj: string[] = [];
@@ -185,6 +204,17 @@ export function buildLp(input: PlanInput, forbidden: string[][] = [], variety: V
   // the plan's own calories; its weight uses the middle of the calorie range (the objective must be linear).
   const eMid = (input.energyLow + input.energyHigh) / 2;
   targets.forEach((t, j) => { if (t.min && t.min > 0) obj.push(`${num(1 / (t.minPerKcal !== undefined ? t.minPerKcal * eMid : t.min))} s${j}`); });
+  // A minimum tied to energy with a floor (see Bound.floor) has a second row, with its own shortfall, for the floor.
+  const floored = (t: ResolvedTarget) => !!(t.min && t.min > 0 && t.minPerKcal !== undefined && t.minFloor);
+  targets.forEach((t, j) => { if (floored(t)) obj.push(`${num(1 / t.minFloor!)} f${j}`); });
+  // soft: limits may be broken at a cost (CLOSEST "limits"); x = amount over a limit, el/eh = calories outside the range.
+  const W = CLOSEST.limitWeight;
+  const maxRef = (t: ResolvedTarget) => (t.maxPerKcal !== undefined ? t.maxPerKcal * eMid : t.max!);
+  if (soft) {
+    targets.forEach((t, j) => { if (t.max !== undefined && maxRef(t) > 0) obj.push(`${num(W / maxRef(t))} x${j}`); });
+    obj.push(`${num(CLOSEST.energyWeight / Math.max(1, input.energyLow))} el`, `${num(CLOSEST.energyWeight / Math.max(1, input.energyHigh))} eh`);
+    Object.values(input.groupCaps ?? {}).forEach((grams, k) => obj.push(`${num(W / Math.max(1, grams))} gx${k}`));
+  }
 
   lines.push("Minimize", " obj: " + obj.join(" + "), "Subject To");
   const coef = (f: Food, key: string) => ((f.per100g[key] ?? 0) * stepGrams(f)) / 100;
@@ -198,23 +228,25 @@ export function buildLp(input: PlanInput, forbidden: string[][] = [], variety: V
   targets.forEach((t, j) => {
     if (t.min && t.min > 0) {
       if (t.minPerKcal !== undefined) lines.push(` min${j}: ${sum([...row(t.key, t.minPerKcal), `s${j}`])} >= 0`);
+      if (floored(t)) lines.push(` floor${j}: ${sum([...row(t.key), `f${j}`])} >= ${num(t.minFloor!)}`);
       else lines.push(` min${j}: ${sum([...row(t.key), `s${j}`])} >= ${num(t.min)}`);
     }
     if (t.max !== undefined) {
       const r = t.maxPerKcal !== undefined ? row(t.key, t.maxPerKcal) : row(t.key);
-      if (r.length) lines.push(` max${j}: ${sum(r)} <= ${t.maxPerKcal !== undefined ? "0" : num(t.max)}`);
+      const over = soft && maxRef(t) > 0 ? [`-1 x${j}`] : [];
+      if (r.length) lines.push(` max${j}: ${sum([...r, ...over])} <= ${t.maxPerKcal !== undefined ? "0" : num(t.max)}`);
     }
   });
   const e = row("energy");
-  lines.push(` elo: ${e.join(" + ")} >= ${num(input.energyLow)}`);
-  lines.push(` ehi: ${e.join(" + ")} <= ${num(input.energyHigh)}`);
+  lines.push(` elo: ${e.join(" + ")}${soft ? " + el" : ""} >= ${num(input.energyLow)}`);
+  lines.push(` ehi: ${e.join(" + ")}${soft ? " - eh" : ""} <= ${num(input.energyHigh)}`);
   foods.forEach((f, i) => lines.push(` link${i}: n${i} - ${maxSteps(f)} y${i} <= 0`));
   foods.forEach((f, i) => { if ((f.minSteps ?? 0) > 1) lines.push(` low${i}: n${i} - ${f.minSteps} y${i} >= 0`); });
   lines.push(` count: ${foods.map((_, i) => `y${i}`).join(" + ")} <= ${input.maxIngredients}`);
   Object.entries(input.groupCaps ?? {}).forEach(([group, grams], k) => {
     // A food of the group counts in full; a recipe counts the group's share of its weight.
     const members = foods.map((f, i) => [f, i, f.capGroup === group ? 1 : f.capShares?.[group] ?? 0] as const).filter(([, , share]) => share > 0);
-    if (members.length) lines.push(` group${k}: ${members.map(([f, i, share]) => `${num(stepGrams(f) * share)} n${i}`).join(" + ")} <= ${num(grams)}`);
+    if (members.length) lines.push(` group${k}: ${members.map(([f, i, share]) => `${num(stepGrams(f) * share)} n${i}`).join(" + ")}${soft ? ` - gx${k}` : ""} <= ${num(grams)}`);
   });
   // Recipes: one unit is one serving. A plan with "recipes only" needs at least one serving in all.
   const recipes = foods.map((f, i) => [f, i] as const).filter(([f]) => f.recipeId);
@@ -224,7 +256,7 @@ export function buildLp(input: PlanInput, forbidden: string[][] = [], variety: V
     if (!idx.length) return;   // none of that option's foods are in this list
     // Count shared foods against the earlier option's full size, so a shorter list can't sidestep the rule.
     const size = ids.length;
-    const keepAtMost = variety.rule === "varied" ? Math.ceil(size / 2) - 1 : size - Math.max(1, Math.ceil(size / 3));
+    const keepAtMost = variety.rule === "varied" ? Math.ceil(size / 2) - 1 : variety.rule === "near" ? size - 1 : size - Math.max(1, Math.ceil(size / 3));
     lines.push(` cut${k}: ${idx.map((i) => `y${i}`).join(" + ")} <= ${Math.min(keepAtMost, idx.length)}`);
     // ...and fewer than half of the new option's own foods: shared < (shared + others), i.e.
     // Σ y(shared) − Σ y(others) ≤ −1. (It also stops an option made only of an earlier option's foods.)
@@ -242,6 +274,7 @@ export function buildLp(input: PlanInput, forbidden: string[][] = [], variety: V
   lines.push("Bounds");
   foods.forEach((f, i) => lines.push(` 0 <= n${i} <= ${maxSteps(f)}`));
   targets.forEach((t, j) => { if (t.min && t.min > 0) lines.push(` 0 <= s${j} <= ${num(t.minPerKcal !== undefined ? t.minPerKcal * input.energyHigh : t.min)}`); });
+  targets.forEach((t, j) => { if (floored(t)) lines.push(` 0 <= f${j} <= ${num(t.minFloor!)}`); });
   lines.push("General", " " + foods.map((_, i) => `n${i}`).join(" "));
   lines.push("Binary", " " + foods.map((_, i) => `y${i}`).join(" "));
   lines.push("End");
@@ -283,8 +316,8 @@ export function shortfallScore(targets: ResolvedTarget[], totals: Record<string,
 type Chosen = { food: Food; grams: number }[];
 
 /** One search: the foods and amounts chosen, and whether the search was stopped by its time limit. */
-async function solveOnce(input: PlanInput, forbidden: string[][], solve: Solver, variety: Variety): Promise<{ chosen: Chosen; timedOut: boolean } | null> {
-  const res = await solve(buildLp(input, forbidden, variety));
+async function solveOnce(input: PlanInput, forbidden: string[][], solve: Solver, variety: Variety, soft = false): Promise<{ chosen: Chosen; timedOut: boolean } | null> {
+  const res = await solve(buildLp(input, forbidden, variety, soft));
   if (res.status !== "Optimal" && res.status !== "Time limit reached") return null;
   const chosen = input.foods
     .map((food, i) => ({ food, grams: Math.round(res.values[`n${i}`] ?? 0) * stepGrams(food) }))
@@ -305,7 +338,11 @@ function planCost(input: PlanInput, chosen: Chosen) {
  * list (the common foods), that smaller list is searched too and the better of the two plans is kept, so a
  * long food list can never give a worse suggestion than the short one would have.
  */
-export async function plan(input: PlanInput, solve: Solver, allKeys: string[], onPlan?: (p: Plan) => void): Promise<Plan[]> {
+export async function plan(input: PlanInput, solveLp: Solver, allKeys: string[], onPlan?: (p: Plan) => void): Promise<Plan[]> {
+  // A search that ran out of time without a combination says nothing about whether one exists, so the closest
+  // option (CLOSEST) is looked for only when every search finished.
+  let ranOut = false;
+  const solve: Solver = async (lp) => { const r = await solveLp(lp); if (r.status === "Time limit reached") ranOut = true; return r; };
   const plans: Plan[] = [];
   const forbidden: string[][] = [];
   const uses: Record<string, number> = {};
@@ -313,10 +350,10 @@ export async function plan(input: PlanInput, solve: Solver, allKeys: string[], o
   const earlier = forbidden.length;   // plans already shown; none of them is returned again
   const quick = input.quickFoods && input.quickFoods.length < input.foods.length ? { ...input, foods: input.quickFoods } : null;
   // One search under a variety rule, with the common-foods fallback described above.
-  const search = async (variety: Variety) => {
-    let best = await solveOnce(input, forbidden, solve, variety);
+  const search = async (variety: Variety, soft = false) => {
+    let best = await solveOnce(input, forbidden, solve, variety, soft);
     if (quick && (!best || best.timedOut)) {
-      const alt = await solveOnce(quick, forbidden, solve, variety);
+      const alt = await solveOnce(quick, forbidden, solve, variety, soft);
       if (alt && (!best || planCost(input, alt.chosen) < planCost(input, best.chosen))) best = { chosen: alt.chosen, timedOut: true };
     }
     return best;
@@ -324,6 +361,8 @@ export async function plan(input: PlanInput, solve: Solver, allKeys: string[], o
   for (let k = 0; k < input.options; k++) {
     let best: Awaited<ReturnType<typeof search>> = null;
     let relaxed = false;
+    let closest: Plan["closest"];
+    ranOut = false;
     if (k === 0 && !earlier) best = await search({ rule: "loose" });   // the first option has nothing to differ from
     else {
       const limit = DIVERSITY.maxUses(input.options + earlier);
@@ -345,12 +384,18 @@ export async function plan(input: PlanInput, solve: Solver, allKeys: string[], o
         if (bestCost <= good) break;
       }
     }
+    if (!best && input.closest && !ranOut) {
+      const more = k > 0 || earlier > 0;
+      if (more) { best = await search({ rule: "near" }); if (best) closest = "repeat"; }
+      if (!best && !ranOut) { best = await search(more ? { rule: "near" } : { rule: "loose" }, true); if (best) closest = "limits"; }
+    }
     if (!best) break;
     const { chosen } = best;
     const totals = totalsFor(chosen, Array.from(new Set([...allKeys, "energy"])));
     plans.push({
       ...(best.timedOut ? { timedOut: true } : {}),
-      ...(relaxed ? { relaxed: true } : {}),
+      ...(relaxed && !closest ? { relaxed: true } : {}),
+      ...(closest ? { closest } : {}),
       items: chosen.map(({ food, grams }) => ({ id: food.id, name: food.name, grams, amountLabel: describeAmount(food, grams) })),
       totals,
       energy: totals.energy,

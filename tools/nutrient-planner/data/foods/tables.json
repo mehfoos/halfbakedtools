@@ -27,7 +27,7 @@
    "default": true,
    "foods": 439,
    "basicFoods": 439,
-   "generated": "2026-11-22"
+   "generated": "2026-12-08"
   },
   {
    "id": "usda",
@@ -46,7 +46,7 @@
    ],
    "foods": 7793,
    "basicFoods": 2244,
-   "generated": "2026-11-18"
+   "generated": "2026-12-08"
   },
   {
    "id": "cofid",
@@ -64,7 +64,7 @@
    ],
    "foods": 2887,
    "basicFoods": 1072,
-   "generated": "2026-11-18"
+   "generated": "2026-12-08"
   },
   {
    "id": "bls",
@@ -82,7 +82,7 @@
    ],
    "foods": 7140,
    "basicFoods": 2872,
-   "generated": "2026-11-20"
+   "generated": "2026-12-08"
   },
   {
    "id": "ciqual",
@@ -98,7 +98,7 @@
    "standards": [],
    "foods": 3484,
    "basicFoods": 1188,
-   "generated": "2026-11-20"
+   "generated": "2026-12-08"
   },
   {
    "id": "frida",
@@ -114,7 +114,7 @@
    "standards": [],
    "foods": 1381,
    "basicFoods": 600,
-   "generated": "2026-11-20"
+   "generated": "2026-12-08"
   },
   {
    "id": "fineli",
@@ -130,7 +130,7 @@
    "standards": [],
    "foods": 4232,
    "basicFoods": 774,
-   "generated": "2026-11-20"
+   "generated": "2026-12-08"
   },
   {
    "id": "kfcdb",
@@ -146,7 +146,7 @@
    "standards": [],
    "foods": 3113,
    "basicFoods": 1789,
-   "generated": "2026-11-20"
+   "generated": "2026-12-08"
   },
   {
    "id": "japan",
@@ -163,7 +163,7 @@
    "translated": true,
    "foods": 2538,
    "basicFoods": 1360,
-   "generated": "2026-11-20"
+   "generated": "2026-12-08"
   },
   {
    "id": "cnf",
@@ -179,7 +179,7 @@
    "standards": [],
    "foods": 5993,
    "basicFoods": 2437,
-   "generated": "2026-11-20"
+   "generated": "2026-12-08"
   },
   {
    "id": "afcd",
@@ -197,7 +197,7 @@
    "noticeUrl": "https://www.foodstandards.gov.au/science-data/monitoringnutrients/afcd/datauserlicenceagreement",
    "foods": 1588,
    "basicFoods": 829,
-   "generated": "2026-11-20"
+   "generated": "2026-12-08"
   }
  ]
 }

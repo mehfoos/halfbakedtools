@@ -247,6 +247,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 800,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "retinol": {
      "max": {
       "value": 600,
@@ -266,6 +273,14 @@
     "manganese": {
      "max": {
       "value": 2,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -493,6 +508,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 800,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "carbohydrate": {
      "min": {
       "value": 50,
@@ -519,6 +541,14 @@
     "manganese": {
      "max": {
       "value": 2,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -746,6 +776,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 1100,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -786,6 +823,14 @@
     "manganese": {
      "max": {
       "value": 3,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 600,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -1013,6 +1058,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 1100,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -1053,6 +1105,14 @@
     "manganese": {
      "max": {
       "value": 3,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 600,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -1280,6 +1340,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 1800,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -1320,6 +1387,14 @@
     "manganese": {
      "max": {
       "value": 3,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 600,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -1547,6 +1622,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 2500,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -1587,6 +1669,14 @@
     "manganese": {
      "max": {
       "value": 6,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 1100,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -1814,6 +1904,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 2500,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -1854,6 +1951,14 @@
     "manganese": {
      "max": {
       "value": 9,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 1700,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -2081,6 +2186,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 2500,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -2121,6 +2233,14 @@
     "manganese": {
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -2420,6 +2540,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 2500,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -2460,6 +2587,14 @@
     "manganese": {
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -2759,6 +2894,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 2500,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -2799,6 +2941,14 @@
     "manganese": {
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -3098,6 +3248,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 2500,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -3138,6 +3295,14 @@
     "manganese": {
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -3430,6 +3595,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 800,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "retinol": {
      "max": {
       "value": 600,
@@ -3449,6 +3621,14 @@
     "manganese": {
      "max": {
       "value": 2,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -3676,6 +3856,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 800,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "carbohydrate": {
      "min": {
       "value": 50,
@@ -3702,6 +3889,14 @@
     "manganese": {
      "max": {
       "value": 2,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -3929,6 +4124,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 1100,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -3969,6 +4171,14 @@
     "manganese": {
      "max": {
       "value": 3,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 600,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -4196,6 +4406,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 1100,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -4236,6 +4453,14 @@
     "manganese": {
      "max": {
       "value": 3,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 600,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -4463,6 +4688,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 1800,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -4503,6 +4735,14 @@
     "manganese": {
      "max": {
       "value": 3,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 600,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -4730,6 +4970,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 2500,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -4770,6 +5017,14 @@
     "manganese": {
      "max": {
       "value": 6,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 1100,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -4997,6 +5252,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 2500,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -5037,6 +5299,14 @@
     "manganese": {
      "max": {
       "value": 9,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 1700,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -5264,6 +5534,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 2500,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -5304,6 +5581,14 @@
     "manganese": {
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -5603,6 +5888,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 2500,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -5643,6 +5935,14 @@
     "manganese": {
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -5942,6 +6242,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 2500,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -5982,6 +6289,14 @@
     "manganese": {
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -6281,6 +6596,13 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "chloride": {
+     "min": {
+      "value": 2500,
+      "basis": "abs",
+      "source": "phe-2016"
+     }
+    },
     "fat": {
      "max": {
       "value": 35,
@@ -6321,6 +6643,14 @@
     "manganese": {
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"

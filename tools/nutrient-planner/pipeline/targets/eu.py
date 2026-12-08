@@ -1,5 +1,5 @@
 """EU: EFSA (2017) Dietary Reference Values for nutrients: Summary report (archived as
-sources/efsa-2017-drv-summary-report.pdf), and EFSA (2019) Dietary reference values for sodium.
+sources/efsa-2017-drv-summary-report.pdf), and EFSA (2019) Dietary reference values for sodium and for chloride.
 
 Values are population reference intakes (PRI) where EFSA set one, otherwise adequate intakes (AI).
 EFSA gives no complete set of upper limits, so the US ones are borrowed (see us.py); amino acids
@@ -29,10 +29,12 @@ TABLE = {
     "vitaminB12": ([1.5, 1.5, 2.5, 3.5, 4.0, 4.0, 4.0, 4.0],),
     "choline":    ([140, 170, 250, 340, 400, 400, 400, 400],),
     "pantothenic": ([4, 4, 4, 5, 5, 5, 5, 5],),
+    "biotin":     ([20, 25, 25, 35, 35, 40, 40, 40],),
     # minerals
     "calcium":    ([450, 800, 800, 1150, 1150, 1000, 950, 950],),
     "iodine":     ([90, 90, 90, 120, 130, 150, 150, 150],),
     "manganese":  ([0.5, 1.0, 1.5, 2.0, 3.0, 3.0, 3.0, 3.0],),
+    "molybdenum": ([15, 20, 30, 45, 65, 65, 65, 65],),
     "phosphorus": ([250, 440, 440, 640, 640, 550, 550, 550],),
     "potassium":  ([800, 1100, 1800, 2700, 3500, 3500, 3500, 3500],),
     "selenium":   ([15, 20, 35, 55, 70, 70, 70, 70],),
@@ -49,9 +51,10 @@ ADULT_GROUPS = ("18-24", "25-50", "51+")
 # Pregnancy and breastfeeding (lactation: first 6 months). Zinc is the adult value plus EFSA's increase.
 PREGNANCY = {"vitaminA": 700, "vitaminD": 15, "vitaminE": 11, "vitaminK": 70, "vitaminC": 105, "riboflavin": 1.9, "vitaminB6": 1.8,
              "folate": 600, "vitaminB12": 4.5, "choline": 480, "pantothenic": 5, "calcium": 950, "iodine": 200, "manganese": 3.0,
-             "phosphorus": 550, "potassium": 3500, "selenium": 70, "iron": 16, "zinc": 9.3 + 1.6, "copper": 1.5, "magnesium": 300, "fibre": 25}
+             "phosphorus": 550, "potassium": 3500, "selenium": 70, "iron": 16, "zinc": 9.3 + 1.6, "copper": 1.5, "magnesium": 300, "fibre": 25,
+             "biotin": 40, "molybdenum": 65}
 LACTATION = {**PREGNANCY, "vitaminA": 1300, "vitaminC": 155, "riboflavin": 2.0, "vitaminB6": 1.7, "folate": 500, "vitaminB12": 5.0,
-             "choline": 520, "pantothenic": 7, "potassium": 4000, "selenium": 85, "zinc": 9.3 + 2.9}
+             "choline": 520, "pantothenic": 7, "potassium": 4000, "selenium": 85, "zinc": 9.3 + 2.9, "biotin": 45}
 PROTEIN_EXTRA_G = {"pregnancy": 9, "lactation": 19}   # g/day added (2nd trimester; first 6 months)
 
 # Protein PRI, g per kg body weight per day, by year of age (Table 3, page 24); adults 0.83.
@@ -79,13 +82,20 @@ BY_AGE = {
     "iron":      {"female": _bands([(1, 6, 7), (7, 11, 11), (12, 17, 13)])},
 }
 
-# Total fat reference intake (upper end, % energy): 35-40% at ages 1-3, 20-35% from 4 (Table 2, page 23).
-FAT_MAX = {"1-3": 40}
+# Reference intake ranges (% energy), Table 2, page 23: total fat 35-40 at ages 1-3 and 20-35 from 4 (also in
+# pregnancy and lactation); total carbohydrate 45-60 from age 1.
+FAT_RI = {"1-3": (35, 40)}
+FAT_RI_OTHER = (20, 35)
+CARB_RI = (45, 60)
 
 # Sodium, "safe and adequate intake", g/day: EFSA (2019) Dietary reference values for sodium, Table 12 (page 50).
 # Adults 2.0 g, which also applies in pregnancy and lactation. EFSA notes the concern in Europe is excess
 # intake and that the values can inform reduction goals, so the planner uses it as a level to stay at or below.
 SODIUM_G = {"1-3": 1.1, "4-6": 1.3, "7-10": 1.7, "11-14": 2.0, "15-17": 2.0, "18-24": 2.0, "25-50": 2.0, "51+": 2.0}
+# Chloride, "safe and adequate intake", g/day: EFSA (2019) Dietary reference values for chloride, Table 3. Set equimolar
+# to the sodium values (sodium x 35.5/23) because chloride comes mainly with sodium as salt, so the planner treats it
+# the same way, as a level to stay at or below. Adults 3.1 g, also in pregnancy and lactation.
+CHLORIDE_G = {"1-3": 1.7, "4-6": 2.0, "7-10": 2.6, "11-14": 3.1, "15-17": 3.1, "18-24": 3.1, "25-50": 3.1, "51+": 3.1}
 
 # EFSA reference body weights (Table 17, page 91), used as the default weight until the person enters theirs.
 REF_WEIGHT = {"1-3": (12.2, 11.5), "4-6": (19.2, 18.7), "7-10": (29.0, 28.4), "11-14": (44.0, 45.1), "15-17": (64.1, 56.4),
@@ -145,12 +155,16 @@ def targets(sex: str, g: str, stage: str) -> dict:
             put(t, k, "min", row[i], "abs", "efsa-2017")
     put(t, "thiamin", "min", 0.1, "perMJ", "efsa-2017", "0.1 mg per MJ of energy")
     put(t, "niacinNE", "min", 1.6, "perMJ", "efsa-2017", "1.6 mg niacin equivalents per MJ of energy")
-    put(t, "fat", "max", FAT_MAX.get(g, 35), "pctEnergy", "efsa-2017", "Reference intake range " + ("35-40" if g in FAT_MAX else "20-35") + "% of energy")
+    lo, hi = FAT_RI.get(g, FAT_RI_OTHER) if child else FAT_RI_OTHER
+    put(t, "fat", "min", lo, "pctEnergy", "efsa-2017", f"Reference intake range {lo}-{hi}% of energy")
+    put(t, "fat", "max", hi, "pctEnergy", "efsa-2017", f"Reference intake range {lo}-{hi}% of energy")
     if child:
         for k, by_sex in BY_AGE.items():
             if sex in by_sex:
                 t[k]["min"]["byAge"] = {str(a): v for a, v in by_sex[sex].items()}
-    put(t, "carbohydrate", "min", 45, "pctEnergy", "efsa-2017", "Reference intake range 45-60% of energy")
+    lo, hi = CARB_RI
+    put(t, "carbohydrate", "min", lo, "pctEnergy", "efsa-2017", f"Reference intake range {lo}-{hi}% of energy")
+    put(t, "carbohydrate", "max", hi, "pctEnergy", "efsa-2017", f"Reference intake range {lo}-{hi}% of energy")
     put(t, "la", "min", 4, "pctEnergy", "efsa-2017", "Adequate intake")
     put(t, "ala", "min", 0.5, "pctEnergy", "efsa-2017", "Adequate intake")
     epa_dha = put(t, "epaDha", "min", 350 if pregnant_or_lactating else 250, "abs", "efsa-2017",
@@ -169,6 +183,7 @@ def targets(sex: str, g: str, stage: str) -> dict:
     # The US tolerable upper intake levels are borrowed, as for the UK; sodium is EFSA's own value.
     us.add_upper_limits(t, US_UL_GROUP[g], stage if pregnant_or_lactating else sex, sodium=False)
     put(t, "sodium", "max", round(SODIUM_G[g] * 1000), "abs", "efsa-sodium-2019", "Safe and adequate intake")
+    put(t, "chloride", "max", round(CHLORIDE_G[g] * 1000), "abs", "efsa-chloride-2019", "Safe and adequate intake")
     if g in ADULT_GROUPS or pregnant_or_lactating:
         add_amino_acids(t)
     return t
@@ -195,8 +210,8 @@ def build() -> dict:
         })
     return {
         "id": "eu", "name": "EU", "longName": "EU Dietary Reference Values (EFSA)", "status": "available",
-        "verified": {"checked": True, "date": "2026-11-09", "against": "EFSA (2017) Dietary Reference Values for nutrients: Summary report, Tables 1, 2, 3, 5, 7, 9, 11 and 17; EFSA (2019) Dietary reference values for sodium, Table 12"},
-        "sources": [ref("efsa-2017"), ref("efsa-sodium-2019", "Sodium"), ref("nasem-dri", "Safety upper limits (EFSA tables give no complete set)"), ref("who-2007", "Amino acids")],
+        "verified": {"checked": True, "date": "2026-11-09", "against": "EFSA (2017) Dietary Reference Values for nutrients: Summary report, Tables 1, 2, 3, 5, 7, 9, 11 and 17; EFSA (2019) Dietary reference values for sodium, Table 12; EFSA (2019) Dietary reference values for chloride, Table 3 (checked 2026-12-08)"},
+        "sources": [ref("efsa-2017"), ref("efsa-sodium-2019", "Sodium"), ref("efsa-chloride-2019", "Chloride"), ref("nasem-dri", "Safety upper limits (EFSA tables give no complete set)"), ref("who-2007", "Amino acids")],
         "notes": [
             "Values are population reference intakes (PRI) where EFSA set one, otherwise adequate intakes (AI), from the EFSA 2017 summary report (Tables 2, 3, 5, 7, 9 and 11).",
             "For children, protein, vitamin E, copper, magnesium and girls' iron follow EFSA's exact age bands; protein uses EFSA's value for each year of age.",
@@ -208,6 +223,7 @@ def build() -> dict:
             "Omega-3: at age 1 EFSA's adequate intake is 100 mg of DHA; from age 2 it is 250 mg of EPA and DHA together.",
             "EFSA says saturated fat should be as low as possible and gives no number, so the planner applies no saturated fat limit under the EU standard; the charts show it against the food-label reference intake (20 g) for reference only.",
             "Sodium uses EFSA's 2019 'safe and adequate intake' (2.0 g a day for adults, equal to 5 g of salt; less for children under 11). EFSA says the concern in Europe is too much sodium, not too little, so the planner treats it as a level to stay at or below.",
+            "Chloride uses EFSA's 2019 'safe and adequate intake' (3.1 g a day for adults; less for children under 11), set equal in molecules to the sodium value because chloride comes mainly with sodium as salt. The planner treats it the same way as sodium, as a level to stay at or below.",
             "The EFSA target is in retinol equivalents; the food data is in retinol activity equivalents, which count carotenes from plants at half the value (US tables, vitamin A footnote). So vitamin A from plant foods is understated against this target, by up to half; vitamin A from animal foods is unaffected.",
         ],
         "profiles": profiles,

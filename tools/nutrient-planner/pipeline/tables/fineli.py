@@ -32,6 +32,7 @@ MAP = {
     "calcium": ("CA", 1, ""), "iron": ("FE", 1, ""), "magnesium": ("MG", 1, ""), "phosphorus": ("P", 1, ""),
     "potassium": ("K", 1, ""), "sodium": ("NA", 1, ""), "zinc": ("ZN", 1, ""), "copper": ("CU", 1, ""),
     "manganese": ("MN", 1, ""), "selenium": ("SE", 1, ""), "iodine": ("ID", 1, "Iodide"),
+    "molybdenum": ("MO", 1000, "Published in mg, converted to µg"),
     "vitaminA": ("VITA", 1, "Retinol activity equivalents (the US definition; UK and EU targets use retinol equivalents)"),
     "retinol": ("RETOL", 1, ""), "vitaminD": ("VITD", 1, "Vitamin D as Fineli gives it (which forms it counts isn't stated in the archived documentation)"),
     "vitaminE": ("VITE", 1, "Alpha-tocopherol"),

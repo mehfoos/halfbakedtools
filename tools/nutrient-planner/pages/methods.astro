@@ -260,7 +260,9 @@ const basisLists = (s: typeof uk) => {
             <li><strong>Share of energy:</strong> amount (g) = calories × percentage ÷ 100 ÷ energy per gram, with 9 kcal/g for fat, saturated fat and the fatty acids, 4 kcal/g for carbohydrate and protein, and 3.75 kcal/g for carbohydrate under the UK standard, as PHE converts it <Fragment set:html={cite("phe-2016")} />.</li>
             <li><strong>Per MJ of energy</strong> (EU thiamin and niacin): amount = value × calories × 0.004184 (1 kcal = 0.004184 MJ).</li>
             <li><strong>Which calories.</strong> The targets table and Food Finder show energy-tied targets at the middle of your calorie range. The Planner judges each suggested day against its own calories, which stay inside your range; a day you build is judged against its own calories once it reaches your range, and against the middle of the range until then.</li>
-            <li><strong>Upper limits</strong> are the US tolerable upper intake levels <Fragment set:html={cite("nasem-dri")} /> in every standard, because the UK and EU tables used here don't give a complete set; the UK and EU's own limits are used where they give one (for example UK fat and saturated fat, EU sodium <Fragment set:html={cite("efsa-sodium-2019")} />).</li>
+            <li><strong>Upper limits</strong> are the US tolerable upper intake levels <Fragment set:html={cite("nasem-dri")} /> in every standard, because the UK and EU tables used here don't give a complete set; the UK and EU's own limits are used where they give one (for example UK fat and saturated fat, EU sodium <Fragment set:html={cite("efsa-sodium-2019")} /> and chloride <Fragment set:html={cite("efsa-chloride-2019")} />). The US chloride limit is used under the US standard only, because the UK and EU limit salt or sodium themselves and chloride comes mostly with sodium as salt.</li>
+            <li><strong>Ranges for fat and carbohydrate.</strong> Where a standard gives a range, both ends are used: US fat 30–40% of energy at 1–3 years, 25–35% at 4–18 and 20–35% for adults and in pregnancy and breastfeeding, and US carbohydrate 45–65% (acceptable macronutrient distribution ranges) <Fragment set:html={cite("nasem-dri")} />; EU fat 35–40% at 1–3 years and 20–35% from 4, and EU carbohydrate 45–60% (reference intake ranges, Table 2) <Fragment set:html={cite("efsa-2017")} />. Under the US standard carbohydrate must also reach the RDA (130 g; 175 g in pregnancy, 210 g when breastfeeding), so its minimum is whichever is larger: at 2,000 kcal, 45% is 225 g; at 1,000 kcal it is 112.5 g, so 130 g applies. The UK sets one end only: fat less than 35% and carbohydrate at least 50% of energy <Fragment set:html={cite("phe-2016")} />.</li>
+            <li><strong>Biotin (B7), molybdenum and chloride</strong> are planned for like other nutrients. Several food tables give no values for them (see "How many foods give each nutrient"), so under the 25% rule they may be left unchecked for some food lists, and where they are planned for, a food with no value adds nothing in the search.</li>
             <li><strong>Amino acids</strong> use the WHO safe level of intake per kg of body weight for adults: the average requirement (Table 23) plus 24% (section 8.4) <Fragment set:html={cite("who-2007")} />.</li>
           </ul>
           <p>
@@ -349,6 +351,16 @@ const basisLists = (s: typeof uk) => {
           meeting the targets noticeably less well than the first option (by more than 2% of one target), a food may
           repeat more often, and if that still isn't enough, an option only has to change a third of each earlier
           option's foods. Such an option says so.
+        </p>
+        <p>
+          <strong>Closest option.</strong> Rather than finding nothing, the planner offers the closest option, marked as
+          such, when: every option that differs enough from the earlier ones has been suggested (the next one changes
+          at least one food of each earlier option); no combination keeps within every upper limit, the calorie range
+          and the oily fish cap (going over a limit costs 10 times as much as missing a target by the same share, and
+          leaving the calorie range 100 times, so the option breaks as little as it can, and the calorie range last);
+          or, with "Only combinations that include a recipe", no combination meets every target (the option is the one
+          that falls short least). A search that runs out of time without a combination doesn't give a closest option,
+          because a combination may still exist; the page asks whether to search longer.
         </p>
         </div>
       </details>
@@ -557,6 +569,7 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+        <li><strong>8 Dec 2026:</strong> biotin (B7), molybdenum and chloride are added with their targets (US: all three; EU: biotin, molybdenum, and chloride as a level to stay at or below; UK: chloride, and the molybdenum safety limit), and suggestions plan for them. Their values come from the food tables that give them (biotin: CoFID, BLS, Frida, MEXT, KFCDb, AFCD, CNF; molybdenum: BLS, Fineli, Frida, MEXT, KFCDb, AFCD; chloride: CoFID, BLS, Ciqual, Frida, AFCD). Fat and carbohydrate now use both ends of the US and EU ranges (before, fat had only its upper end and carbohydrate only its lower end), with the US carbohydrate RDA as a floor. When no option can be found, the closest one is offered and marked (see "Variety between options").</li>
         <li><strong>8 Dec 2026:</strong> the radar charts are replaced by bar charts (see "Reading the charts"). New: the other standards' targets as letter tags, each standard judging the day counted its own way; targets and safety limits on one row; nutrients only another standard sets (vitamins E and K, B5, essential fats); salt and sodium on one row; NA rows instead of leaving a nutrient off; vitamins named by letter and chemical form. The vitamins note now says B5 has US and EU targets (it said US only).</li>
         <li><strong>7 Dec 2026:</strong> "Only combinations that include a recipe" is ticked by default (not for children: the recipes are written for adult portions). Each suggested option shows its "At a glance" chart and chart key without opening anything; the other charts, tables and notes stay behind "More charts, tables and notes". After the first option, "Suggest another" is now "Suggest more", and the button is also below the list of options. An option can be renamed from its "More" menu (the name lasts until the page is closed or reloaded, and is used in "Compare options" and in an exported file). Links in the planner open in a new tab, so options found aren't lost. The methods text now says each recipe is used for one to two servings, as the search does (it said up to three).</li>
         <li><strong>6 Dec 2026:</strong> two more published recipes from Canada's food guide (orange tofu pockets, multigrain congee with shiitake).</li>

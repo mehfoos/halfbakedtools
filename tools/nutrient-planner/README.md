@@ -8,7 +8,13 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 
 ## Status and next (8 Dec 2026)
 
-- **8 Dec 2026, bar charts replace the radar charts** (owner approved the preview, https://claude.ai/artifact/88mjTZY5nQkoRXHFmtSy3Z; `web/bars.ts`, `web/chart-axes.ts`). **Open (owner parked it, 8 Dec):** some target ranges store only one end: fat (US AMDR, EU 20–35% of energy) has only its upper end and EU carbohydrate (45–60%) only its lower end; adding the other ends needs a check against the sources and a pipeline change. UK and EU upper limits are the US National Academies ones (the UK has no complete set), as the tap detail's citations show.
+- **8 Dec 2026, biotin, molybdenum and chloride, fat and carbohydrate ranges, closest option (owner approved preview v17, https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ):**
+  the three nutrients are read from the tables that give them, blended, with US, EU and UK targets from the archived
+  sources (EU chloride: EFSA 2019, owner's copy filed), and suggestions plan for them; US and EU fat and carbohydrate
+  ranges have both ends (US carbohydrate RDA as a floor); when nothing can be found the closest option is offered.
+  Known cost: the US default search takes about 37 s (the page asks to search longer after 10 s). See DECISIONS 2026-12-08.
+
+- **8 Dec 2026, bar charts replace the radar charts** (owner approved the preview, https://claude.ai/artifact/88mjTZY5nQkoRXHFmtSy3Z; `web/bars.ts`, `web/chart-axes.ts`). UK and EU upper limits are the US National Academies ones (the UK has no complete set), as the tap detail's citations show.
 
 - **7 Dec 2026, quick wins from the owner's plan review (preview v15, awaiting OK):** recipe box ticked by default
   (not for children), At a glance chart and key open in each option, "Suggest more" also under the list, rename an

@@ -450,6 +450,31 @@
         1219
       ],
       "name": "Valine"
+    },
+    {
+      "key": "biotin",
+      "label": "Biotin (B7)",
+      "unit": "µg",
+      "ids": [
+        1176
+      ],
+      "name": "Biotin"
+    },
+    {
+      "key": "molybdenum",
+      "label": "Molybdenum",
+      "unit": "µg",
+      "ids": [
+        1102
+      ],
+      "name": "Molybdenum"
+    },
+    {
+      "key": "chloride",
+      "label": "Chloride",
+      "unit": "mg",
+      "ids": [],
+      "name": "Chloride"
     }
   ],
   "derived": [

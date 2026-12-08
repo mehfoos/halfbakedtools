@@ -269,3 +269,50 @@ test("every target is met from 99.5% of its minimum, the rule the report uses, a
   assert.equal(meetsEveryTarget(r, { energy: 2000, protein: 49.7, vitaminC: 40 }), false);
   assert.equal(meetsEveryTarget(r, { energy: 2000, protein: 50 }), false);                   // nothing for vitamin C
 });
+
+test("a minimum set as a share of energy with a floor: the larger applies, in the targets and in the search", async () => {
+  const carbNutrients = [{ key: "energy", label: "Energy", unit: "kcal" }, { key: "carbohydrate", label: "Carbohydrate", unit: "g" }];
+  const spec = { carbohydrate: { min: { value: 45, basis: "pctEnergy" as const, source: "x", floor: 130 }, max: { value: 65, basis: "pctEnergy" as const, source: "x" } } };
+  // 1000 kcal: 45% is 112.5 g, so the 130 g floor applies; 2000 kcal: 45% is 225 g.
+  const [low] = resolveTargets(spec, carbNutrients, 1000, 70, "us");
+  assert.equal(low.min, 130);
+  assert.equal(low.minFloor, 130);
+  const [high] = resolveTargets(spec, carbNutrients, 2000, 70, "us");
+  assert.ok(Math.abs(high.min! - 225) < 1e-9);
+  // A custom minimum drops the floor and the share of energy.
+  const [custom] = resolveTargets(spec, carbNutrients, 2000, 70, "us", { carbohydrate: { min: 100 } });
+  assert.equal(custom.minFloor, undefined);
+  assert.equal(custom.min, 100);
+  // Search at about 1000 kcal: a sugar food (100% carbohydrate energy) and a fat food (0%). 45% alone would allow
+  // 113 g of carbohydrate; the floor needs 130 g, and 65% caps carbohydrate at 162 g.
+  const sugar = food("S", { energy: 400, carbohydrate: 100 });
+  const oil = food("O", { energy: 900, carbohydrate: 0 });
+  const [plan1] = await plan({ foods: [sugar, oil], targets: [low], energyLow: 950, energyHigh: 1050, maxIngredients: 2, options: 1 }, solve, ["carbohydrate"]);
+  assert.ok(plan1.totals.carbohydrate >= 130 - 1e-6, `carbohydrate ${plan1.totals.carbohydrate}`);
+  assert.ok(plan1.totals.carbohydrate <= 0.65 * plan1.energy / 4 + 1e-6);
+  assert.ok(meetsEveryTarget([low], plan1.totals));
+  assert.ok(!meetsEveryTarget([low], { energy: 1000, carbohydrate: 120 }), "120 g is over 45% of 1000 kcal but under the floor");
+});
+
+test("closest option: when no combination keeps within the limits, the one that goes over them least is returned and marked", async () => {
+  // Only a salty food: 400 kcal needs 400 g, so 20 g of salt against a 6 g limit.
+  const input = { foods: [D], targets, energyLow: 400, energyHigh: 450, maxIngredients: 3, options: 1 };
+  assert.deepEqual(await plan(input, solve, keys), [], "without closest, nothing");
+  const [p] = await plan({ ...input, closest: true }, solve, keys);
+  assert.equal(p.closest, "limits");
+  assert.ok(p.energy >= 400 - 1e-6 && p.energy <= 450 + 1e-6, `energy ${p.energy}`);
+});
+
+test("closest option: when every different enough option has been shown, one that changes at least one food is returned", async () => {
+  // Five foods of 100 kcal at most each; 400 kcal needs four of them. After A, B, C, D, the usual rules allow only two
+  // of those four again (with E, three foods: too few); changing one food (A, B, C + E) is the closest.
+  const f = (id: string) => food(id, { energy: 100, protein: 10 }, { maxGrams: 100 });
+  const foods = ["A", "B", "C", "D", "E"].map(f);
+  const input = { foods, targets: [{ key: "protein", label: "Protein", unit: "g", min: 40 }], energyLow: 400, energyHigh: 400, maxIngredients: 4, options: 1, previous: [["A", "B", "C", "D"]] };
+  assert.deepEqual(await plan(input, solve, keys), []);
+  const [p] = await plan({ ...input, closest: true }, solve, keys);
+  assert.equal(p.closest, "repeat");
+  const ids = p.items.map((i) => i.id);
+  assert.equal(ids.length, 4);
+  assert.ok(ids.includes("E"));
+});

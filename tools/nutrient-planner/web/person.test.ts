@@ -92,6 +92,41 @@ test("plan input: vitamin D is planned for only when asked; calorie range and op
   assert.ok(off.input.foods[1].penalty! > 0);
 });
 
+test("plan input: biotin, molybdenum and chloride have targets and are planned for, under every standard", () => {
+  // Real data: US sets all three as minimums, the EU biotin and molybdenum minimums and a chloride limit, the UK a chloride minimum.
+  const foods = [food("a", "A", { per100g: { energy: 100, protein: 5, biotin: 10, molybdenum: 20, chloride: 300 } })];
+  for (const standard of ["us", "eu", "uk"]) {
+    const s = { ...fresh(), standard };
+    const p = personFrom(s, standards);
+    const all = targetsFor(p, s, nutrients, true);
+    const keys = new Set(all.map((t) => t.key));
+    assert.ok(keys.has("chloride"), standard);
+    if (standard !== "uk") assert.ok(keys.has("biotin") && keys.has("molybdenum"), standard);
+    const { input } = planInput(foods, all, s, p);
+    assert.ok(input.targets.some((t) => t.key === "chloride"), standard);
+    if (standard !== "uk") assert.ok(input.targets.some((t) => t.key === "biotin") && input.targets.some((t) => t.key === "molybdenum"), standard);
+  }
+});
+
+test("targets: fat and carbohydrate ranges have both ends where the source gives them (US, EU), one end for the UK", () => {
+  const range = (standard: string, age: number, key: string) => {
+    const s = { ...fresh(), standard, age };
+    const t = targetsFor(personFrom(s, standards), s, nutrients, true).find((x) => x.key === key)!;
+    return [t.minPerKcal, t.maxPerKcal, t.minFloor];
+  };
+  // share of energy -> g per kcal: fat 9 kcal/g, carbohydrate 4 (UK 3.75)
+  const close = (a: (number | undefined)[], b: (number | undefined)[]) => a.forEach((x, i) => assert.ok(x === b[i] || Math.abs(x! - b[i]!) < 1e-9, `${a} vs ${b}`));
+  close(range("us", 35, "fat"), [0.20 / 9, 0.35 / 9, undefined]);
+  close(range("us", 2, "fat"), [0.30 / 9, 0.40 / 9, undefined]);
+  close(range("us", 10, "fat"), [0.25 / 9, 0.35 / 9, undefined]);
+  close(range("us", 35, "carbohydrate"), [0.45 / 4, 0.65 / 4, 130]);
+  close(range("eu", 35, "fat"), [0.20 / 9, 0.35 / 9, undefined]);
+  close(range("eu", 2, "fat"), [0.35 / 9, 0.40 / 9, undefined]);
+  close(range("eu", 35, "carbohydrate"), [0.45 / 4, 0.60 / 4, undefined]);
+  close(range("uk", 35, "fat"), [undefined, 0.35 / 9, undefined]);
+  close(range("uk", 35, "carbohydrate"), [0.50 / 3.75, undefined, undefined]);
+});
+
 test("plan input: a child's portion limits and the oily fish cap are scaled down; an adult's are not", () => {
   const foods = [food("a", "A")];
   const build = (age: number) => {

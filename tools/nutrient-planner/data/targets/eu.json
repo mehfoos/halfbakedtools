@@ -6,7 +6,7 @@
  "verified": {
   "checked": true,
   "date": "2026-11-09",
-  "against": "EFSA (2017) Dietary Reference Values for nutrients: Summary report, Tables 1, 2, 3, 5, 7, 9, 11 and 17; EFSA (2019) Dietary reference values for sodium, Table 12"
+  "against": "EFSA (2017) Dietary Reference Values for nutrients: Summary report, Tables 1, 2, 3, 5, 7, 9, 11 and 17; EFSA (2019) Dietary reference values for sodium, Table 12; EFSA (2019) Dietary reference values for chloride, Table 3 (checked 2026-12-08)"
  },
  "sources": [
   {
@@ -19,6 +19,12 @@
    "title": "Dietary reference values for sodium",
    "url": "https://doi.org/10.2903/j.efsa.2019.5778",
    "role": "Sodium"
+  },
+  {
+   "id": "efsa-chloride-2019",
+   "title": "Dietary reference values for chloride",
+   "url": "https://doi.org/10.2903/j.efsa.2019.5779",
+   "role": "Chloride"
   },
   {
    "id": "nasem-dri",
@@ -44,6 +50,7 @@
   "Omega-3: at age 1 EFSA's adequate intake is 100 mg of DHA; from age 2 it is 250 mg of EPA and DHA together.",
   "EFSA says saturated fat should be as low as possible and gives no number, so the planner applies no saturated fat limit under the EU standard; the charts show it against the food-label reference intake (20 g) for reference only.",
   "Sodium uses EFSA's 2019 'safe and adequate intake' (2.0 g a day for adults, equal to 5 g of salt; less for children under 11). EFSA says the concern in Europe is too much sodium, not too little, so the planner treats it as a level to stay at or below.",
+  "Chloride uses EFSA's 2019 'safe and adequate intake' (3.1 g a day for adults; less for children under 11), set equal in molecules to the sodium value because chloride comes mainly with sodium as salt. The planner treats it the same way as sodium, as a level to stay at or below.",
   "The EFSA target is in retinol equivalents; the food data is in retinol activity equivalents, which count carotenes from plants at half the value (US tables, vitamin A footnote). So vitamin A from plant foods is understated against this target, by up to half; vitamin A from animal foods is unaffected."
  ],
  "profiles": [
@@ -197,6 +204,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 20,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 450,
@@ -231,6 +245,19 @@
      },
      "max": {
       "value": 2,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 15,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -377,6 +404,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 35,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 35-40% of energy"
+     },
      "max": {
       "value": 40,
       "basis": "pctEnergy",
@@ -387,6 +420,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -466,6 +505,14 @@
       "value": 1100,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 1700,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     }
@@ -621,6 +668,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 25,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 800,
@@ -655,6 +709,19 @@
      },
      "max": {
       "value": 3,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 20,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 600,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -801,6 +868,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -811,6 +884,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -880,6 +959,14 @@
       "value": 1300,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     }
@@ -1040,6 +1127,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 25,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 800,
@@ -1074,6 +1168,19 @@
      },
      "max": {
       "value": 3,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 30,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 600,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -1220,6 +1327,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -1230,6 +1343,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -1299,6 +1418,14 @@
       "value": 1700,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 2600,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     }
@@ -1459,6 +1586,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 35,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 1150,
@@ -1493,6 +1627,19 @@
      },
      "max": {
       "value": 6,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 45,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 1100,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -1639,6 +1786,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -1649,6 +1802,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -1718,6 +1877,14 @@
       "value": 2000,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3100,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     }
@@ -1873,6 +2040,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 35,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 1150,
@@ -1907,6 +2081,19 @@
      },
      "max": {
       "value": 9,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 65,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 1700,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -2053,6 +2240,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -2063,6 +2256,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -2132,6 +2331,14 @@
       "value": 2000,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3100,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     }
@@ -2288,6 +2495,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 40,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 1000,
@@ -2322,6 +2536,19 @@
      },
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 65,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -2430,6 +2657,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -2440,6 +2673,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -2490,6 +2729,14 @@
       "value": 2000,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3100,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     },
@@ -2813,6 +3060,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 40,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 950,
@@ -2847,6 +3101,19 @@
      },
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 65,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -2955,6 +3222,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -2965,6 +3238,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -3015,6 +3294,14 @@
       "value": 2000,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3100,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     },
@@ -3558,6 +3845,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 40,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 950,
@@ -3592,6 +3886,19 @@
      },
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 65,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -3700,6 +4007,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -3710,6 +4023,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -3760,6 +4079,14 @@
       "value": 2000,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3100,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     },
@@ -3987,6 +4314,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 20,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 450,
@@ -4021,6 +4355,19 @@
      },
      "max": {
       "value": 2,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 15,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -4186,6 +4533,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 35,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 35-40% of energy"
+     },
      "max": {
       "value": 40,
       "basis": "pctEnergy",
@@ -4196,6 +4549,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -4275,6 +4634,14 @@
       "value": 1100,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 1700,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     }
@@ -4430,6 +4797,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 25,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 800,
@@ -4464,6 +4838,19 @@
      },
      "max": {
       "value": 3,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 20,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 600,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -4629,6 +5016,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -4639,6 +5032,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -4708,6 +5107,14 @@
       "value": 1300,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     }
@@ -4868,6 +5275,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 25,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 800,
@@ -4902,6 +5316,19 @@
      },
      "max": {
       "value": 3,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 30,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 600,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -5067,6 +5494,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -5077,6 +5510,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -5146,6 +5585,14 @@
       "value": 1700,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 2600,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     }
@@ -5306,6 +5753,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 35,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 1150,
@@ -5340,6 +5794,19 @@
      },
      "max": {
       "value": 6,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 45,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 1100,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -5505,6 +5972,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -5515,6 +5988,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -5584,6 +6063,14 @@
       "value": 2000,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3100,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     }
@@ -5739,6 +6226,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 35,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 1150,
@@ -5773,6 +6267,19 @@
      },
      "max": {
       "value": 9,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 65,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 1700,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -5938,6 +6445,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -5948,6 +6461,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -6017,6 +6536,14 @@
       "value": 2000,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3100,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     }
@@ -6173,6 +6700,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 40,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 1000,
@@ -6207,6 +6741,19 @@
      },
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 65,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -6315,6 +6862,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -6325,6 +6878,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -6375,6 +6934,14 @@
       "value": 2000,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3100,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     },
@@ -6698,6 +7265,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 40,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 950,
@@ -6732,6 +7306,19 @@
      },
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 65,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -6840,6 +7427,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -6850,6 +7443,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -6900,6 +7499,14 @@
       "value": 2000,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3100,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     },
@@ -7443,6 +8050,13 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 40,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
     "calcium": {
      "min": {
       "value": 950,
@@ -7477,6 +8091,19 @@
      },
      "max": {
       "value": 11,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 65,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 2000,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Tolerable upper intake level"
@@ -7585,6 +8212,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -7595,6 +8228,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -7645,6 +8284,14 @@
       "value": 2000,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3100,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     },
@@ -8128,6 +8775,26 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 40,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 65,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
     "thiamin": {
      "min": {
       "value": 0.1,
@@ -8145,6 +8812,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -8155,6 +8828,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -8206,6 +8885,14 @@
       "value": 2000,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3100,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     },
@@ -8689,6 +9376,26 @@
       "source": "efsa-2017"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 45,
+      "basis": "abs",
+      "source": "efsa-2017"
+     }
+    },
+    "molybdenum": {
+     "min": {
+      "value": 65,
+      "basis": "abs",
+      "source": "efsa-2017"
+     },
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     }
+    },
     "thiamin": {
      "min": {
       "value": 0.1,
@@ -8706,6 +9413,12 @@
      }
     },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
@@ -8716,6 +9429,12 @@
     "carbohydrate": {
      "min": {
       "value": 45,
+      "basis": "pctEnergy",
+      "source": "efsa-2017",
+      "note": "Reference intake range 45-60% of energy"
+     },
+     "max": {
+      "value": 60,
       "basis": "pctEnergy",
       "source": "efsa-2017",
       "note": "Reference intake range 45-60% of energy"
@@ -8767,6 +9486,14 @@
       "value": 2000,
       "basis": "abs",
       "source": "efsa-sodium-2019",
+      "note": "Safe and adequate intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3100,
+      "basis": "abs",
+      "source": "efsa-chloride-2019",
       "note": "Safe and adequate intake"
      }
     },

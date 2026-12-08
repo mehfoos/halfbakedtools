@@ -451,6 +451,23 @@
       ]
     },
     {
+      "id": "efsa-chloride-2019",
+      "pre": "EFSA Panel on Nutrition, Novel Foods and Food Allergens,",
+      "title": "Dietary reference values for chloride",
+      "style": "quoted",
+      "post": "<i>EFSA Journal</i>, vol. 17, no. 9, Art. no. e05779, Sep. 2019, Table 3, doi: 10.2903/j.efsa.2019.5779.",
+      "url": "https://doi.org/10.2903/j.efsa.2019.5779",
+      "licence": "© 2019 European Food Safety Authority; open access, Creative Commons Attribution-NoDerivs (copy kept unaltered)",
+      "usedFor": "EU chloride value",
+      "accessed": "2026-12-08",
+      "ownerCopy": [
+        {
+          "file": "efsa-2019-chloride.pdf",
+          "sha256": "12b96733d0b7bf1a1472f6f7170a1aaa43a17041447ac419a1e6fc5770671a92"
+        }
+      ]
+    },
+    {
       "id": "sacn-2015",
       "pre": "Scientific Advisory Committee on Nutrition,",
       "title": "Carbohydrates and Health",

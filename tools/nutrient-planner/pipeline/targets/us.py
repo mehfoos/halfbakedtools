@@ -90,6 +90,17 @@ MACROS = {
 PANTOTHENIC = {"1-3": 2, "4-8": 3, "9-13": 4, "14-18": 5, "19-30": 5, "31-50": 5, "51-70": 5, "71+": 5,
                "pregnancy": 6, "lactation": 7}
 
+# Biotin adequate intakes (µg/day), vitamins table.
+BIOTIN = {"1-3": 8, "4-8": 12, "9-13": 20, "14-18": 25, "19-30": 30, "31-50": 30, "51-70": 30, "71+": 30,
+          "pregnancy": 30, "lactation": 35}
+
+# Molybdenum RDA (µg/day) and chloride adequate intakes (mg/day; the table gives g), elements table. Both are the same
+# for males and females; molybdenum is 50 µg in pregnancy and lactation, chloride 2.3 g.
+MOLYBDENUM = {"1-3": 17, "4-8": 22, "9-13": 34, "14-18": 43, "19-30": 45, "31-50": 45, "51-70": 45, "71+": 45,
+              "pregnancy": 50, "lactation": 50}
+CHLORIDE = {"1-3": 1500, "4-8": 1900, "9-13": 2300, "14-18": 2300, "19-30": 2300, "31-50": 2300, "51-70": 2000, "71+": 1800,
+            "pregnancy": 2300, "lactation": 2300}
+
 check_rows(VITAMINS, len(COLS_VITAMINS), "US vitamins")
 check_rows(ELEMENTS, len(COLS_ELEMENTS), "US elements")
 check_rows(MACROS, len(COLS_MACROS), "US macronutrients")
@@ -100,27 +111,35 @@ check_rows(MACROS, len(COLS_MACROS), "US macronutrients")
 # Tolerable Upper Intake Levels that apply to food (the magnesium, niacin, folate and vitamin E ULs
 # cover supplements/fortificants only and are not applied). The vitamin A UL applies to preformed
 # vitamin A (retinol). Columns: retinol µg, vitamin C mg, vitamin D µg, B6 mg, choline mg, calcium mg,
-# copper mg, iodine µg, iron mg, manganese mg, phosphorus mg, selenium µg, zinc mg.
+# copper mg, iodine µg, iron mg, manganese mg, phosphorus mg, selenium µg, zinc mg, molybdenum µg.
 UL_COLS = ["retinol", "vitaminC", "vitaminD", "vitaminB6", "choline", "calcium", "copper", "iodine", "iron",
-           "manganese", "phosphorus", "selenium", "zinc"]
+           "manganese", "phosphorus", "selenium", "zinc", "molybdenum"]
 UL = {
-    "1-3": [600, 400, 63, 30, 1000, 2500, 1.0, 200, 40, 2, 3000, 90, 7],
-    "4-8": [900, 650, 75, 40, 1000, 2500, 3.0, 300, 40, 3, 3000, 150, 12],
-    "9-13": [1700, 1200, 100, 60, 2000, 3000, 5.0, 600, 40, 6, 4000, 280, 23],
-    "14-18": [2800, 1800, 100, 80, 3000, 3000, 8.0, 900, 45, 9, 4000, 400, 34],
-    "19-30": [3000, 2000, 100, 100, 3500, 2500, 10.0, 1100, 45, 11, 4000, 400, 40],
-    "31-50": [3000, 2000, 100, 100, 3500, 2500, 10.0, 1100, 45, 11, 4000, 400, 40],
-    "51-70": [3000, 2000, 100, 100, 3500, 2000, 10.0, 1100, 45, 11, 4000, 400, 40],
-    "71+": [3000, 2000, 100, 100, 3500, 2000, 10.0, 1100, 45, 11, 3000, 400, 40],
+    "1-3": [600, 400, 63, 30, 1000, 2500, 1.0, 200, 40, 2, 3000, 90, 7, 300],
+    "4-8": [900, 650, 75, 40, 1000, 2500, 3.0, 300, 40, 3, 3000, 150, 12, 600],
+    "9-13": [1700, 1200, 100, 60, 2000, 3000, 5.0, 600, 40, 6, 4000, 280, 23, 1100],
+    "14-18": [2800, 1800, 100, 80, 3000, 3000, 8.0, 900, 45, 9, 4000, 400, 34, 1700],
+    "19-30": [3000, 2000, 100, 100, 3500, 2500, 10.0, 1100, 45, 11, 4000, 400, 40, 2000],
+    "31-50": [3000, 2000, 100, 100, 3500, 2500, 10.0, 1100, 45, 11, 4000, 400, 40, 2000],
+    "51-70": [3000, 2000, 100, 100, 3500, 2000, 10.0, 1100, 45, 11, 4000, 400, 40, 2000],
+    "71+": [3000, 2000, 100, 100, 3500, 2000, 10.0, 1100, 45, 11, 3000, 400, 40, 2000],
 }
+# Chloride upper limit (mg/day; the table gives g), the same in pregnancy and lactation. Applied with sodium only: the
+# UK and EU limit salt or sodium themselves, and chloride comes mostly with sodium as salt.
+UL_CHLORIDE = {"1-3": 2300, "4-8": 2900, "9-13": 3400, "14-18": 3600, "19-30": 3600, "31-50": 3600, "51-70": 3600, "71+": 3600}
 UL_PHOSPHORUS_PREGNANCY = 3500
 check_rows(UL, len(UL_COLS), "US upper limits")
 
 # Sodium Chronic Disease Risk Reduction intakes (mg/day): reduce if above.
 SODIUM_CDRR = {"1-3": 1200, "4-8": 1500, "9-13": 1800, "14-18": 2300, "19-30": 2300, "31-50": 2300, "51-70": 2300, "71+": 2300}
 
-# Acceptable macronutrient distribution range for fat, upper end (% energy); adults 35.
-FAT_AMDR_MAX = {"1-3": 40, "4-8": 35, "9-13": 35, "14-18": 35}
+# Acceptable macronutrient distribution ranges (% energy), "Dietary Reference Intakes: Macronutrients" summary table:
+# total fat 30-40 at 1-3 years, 25-35 at 4-18, 20-35 for adults and in pregnancy and lactation at any age;
+# carbohydrate 45-65 at every age. The carbohydrate RDA (130 g; 175 g in pregnancy, 210 g in lactation) stays
+# as a floor under the range's lower end, since both apply.
+FAT_AMDR = {"1-3": (30, 40), "4-8": (25, 35), "9-13": (25, 35), "14-18": (25, 35)}
+FAT_AMDR_ADULT = (20, 35)
+CARB_AMDR = (45, 65)
 
 # Dietary Guidelines for Americans 2020-2025, Executive Summary, page x: "Saturated fat - Less than 10 percent
 # of calories per day starting at age 2." (Added sugars have the same limit but can't be assessed from food data.)
@@ -165,6 +184,7 @@ def add_upper_limits(t: dict, group: str, stage: str, sodium: bool = True) -> No
         put(t, k, "max", v, "abs", "nasem-dri", "Tolerable upper intake level")
     if sodium:
         put(t, "sodium", "max", SODIUM_CDRR[group], "abs", "nasem-dri", "Chronic disease risk reduction intake")
+        put(t, "chloride", "max", UL_CHLORIDE[group], "abs", "nasem-dri", "Tolerable upper intake level")
 
 
 def targets(stage: str, g: str) -> dict:
@@ -173,8 +193,21 @@ def targets(stage: str, g: str) -> dict:
         for k, v in zip(cols, table[(stage, g)]):
             put(t, k, "min", v, "abs", "nasem-dri")
     add_upper_limits(t, g, stage)
-    put(t, "pantothenic", "min", PANTOTHENIC[stage if stage in ("pregnancy", "lactation") else g], "abs", "nasem-dri", "Adequate intake")
-    put(t, "fat", "max", FAT_AMDR_MAX.get(g, 35), "pctEnergy", "nasem-dri", "Acceptable macronutrient distribution range")
+    life = stage if stage in ("pregnancy", "lactation") else g
+    put(t, "pantothenic", "min", PANTOTHENIC[life], "abs", "nasem-dri", "Adequate intake")
+    put(t, "biotin", "min", BIOTIN[life], "abs", "nasem-dri", "Adequate intake")
+    put(t, "molybdenum", "min", MOLYBDENUM[life], "abs", "nasem-dri")
+    put(t, "chloride", "min", CHLORIDE[life], "abs", "nasem-dri", "Adequate intake")
+    lo, hi = FAT_AMDR_ADULT if stage in ("pregnancy", "lactation") else FAT_AMDR.get(g, FAT_AMDR_ADULT)   # the table gives 20-35 at "<= 18 y" too
+    amdr = f"Acceptable macronutrient distribution range {lo}-{hi}% of energy"
+    put(t, "fat", "min", lo, "pctEnergy", "nasem-dri", amdr)
+    put(t, "fat", "max", hi, "pctEnergy", "nasem-dri", amdr)
+    # Carbohydrate: the range's lower end, never below the RDA (the larger applies), and its upper end.
+    rda = t["carbohydrate"]["min"]["value"]
+    lo, hi = CARB_AMDR
+    amdr = f"Acceptable macronutrient distribution range {lo}-{hi}% of energy"
+    put(t, "carbohydrate", "min", lo, "pctEnergy", "nasem-dri", f"{amdr}, and at least the RDA of {rda:g} g")["floor"] = rda
+    put(t, "carbohydrate", "max", hi, "pctEnergy", "nasem-dri", amdr)
     put(t, "satfat", "max", SATFAT_MAX_PCT, "pctEnergy", "dga-2020", "Dietary Guidelines: less than 10% of calories, from age 2")["fromAge"] = SATFAT_FROM_AGE
     if g in ADULT_GROUPS:
         add_amino_acids(t)

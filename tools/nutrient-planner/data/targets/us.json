@@ -318,9 +318,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -352,12 +360,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 17,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 1200,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 1500,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -368,12 +403,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 8,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 30,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 30-40% of energy"
+     },
      "max": {
       "value": 40,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 30-40% of energy"
      }
     },
     "satfat": {
@@ -691,9 +740,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -725,12 +782,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 22,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 1500,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 2900,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 1900,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -741,12 +825,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 12,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 25,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 25-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 25-35% of energy"
      }
     },
     "satfat": {
@@ -1035,9 +1133,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -1069,12 +1175,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 1100,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 34,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 1800,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3400,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -1085,12 +1218,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 20,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 25,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 25-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 25-35% of energy"
      }
     },
     "satfat": {
@@ -1379,9 +1526,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -1413,12 +1568,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 1700,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 43,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -1429,12 +1611,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 25,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 25,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 25-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 25-35% of energy"
      }
     },
     "satfat": {
@@ -1758,9 +1954,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -1792,12 +1996,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 45,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -1808,12 +2039,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 30,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {
@@ -2249,9 +2494,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -2283,12 +2536,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 45,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -2299,12 +2579,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 30,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {
@@ -2740,9 +3034,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -2774,12 +3076,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 45,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -2790,12 +3119,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 30,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {
@@ -3381,9 +3724,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -3415,12 +3766,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 45,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 1800,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -3431,12 +3809,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 30,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {
@@ -3797,9 +4189,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -3831,12 +4231,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 1100,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 34,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 1800,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3400,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -3847,12 +4274,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 20,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 25,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 25-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 25-35% of energy"
      }
     },
     "satfat": {
@@ -4141,9 +4582,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -4175,12 +4624,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 1700,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 43,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -4191,12 +4667,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 25,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 25,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 25-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 25-35% of energy"
      }
     },
     "satfat": {
@@ -4520,9 +5010,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -4554,12 +5052,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 45,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -4570,12 +5095,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 30,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {
@@ -5011,9 +5550,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -5045,12 +5592,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 45,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -5061,12 +5635,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 30,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {
@@ -5502,9 +6090,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -5536,12 +6132,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 45,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -5552,12 +6175,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 30,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {
@@ -6143,9 +6780,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 130,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 130 g",
+      "floor": 130
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -6177,12 +6822,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 45,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 1800,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -6193,12 +6865,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 30,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {
@@ -6559,9 +7245,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 175,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 175 g",
+      "floor": 175
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -6593,12 +7287,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 1700,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 50,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -6609,12 +7330,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 30,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {
@@ -6938,9 +7673,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 175,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 175 g",
+      "floor": 175
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -6972,12 +7715,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 50,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -6988,12 +7758,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 30,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {
@@ -7429,9 +8213,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 175,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 175 g",
+      "floor": 175
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -7463,12 +8255,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 50,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -7479,12 +8298,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 30,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {
@@ -7845,9 +8678,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 210,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 210 g",
+      "floor": 210
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -7879,12 +8720,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 1700,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 50,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -7895,12 +8763,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 35,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {
@@ -8224,9 +9106,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 210,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 210 g",
+      "floor": 210
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -8258,12 +9148,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 50,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -8274,12 +9191,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 35,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {
@@ -8715,9 +9646,17 @@
     },
     "carbohydrate": {
      "min": {
-      "value": 210,
-      "basis": "abs",
-      "source": "nasem-dri"
+      "value": 45,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy, and at least the RDA of 210 g",
+      "floor": 210
+     },
+     "max": {
+      "value": 65,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 45-65% of energy"
      }
     },
     "fibre": {
@@ -8749,12 +9688,39 @@
       "note": "Tolerable upper intake level"
      }
     },
+    "molybdenum": {
+     "max": {
+      "value": 2000,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 50,
+      "basis": "abs",
+      "source": "nasem-dri"
+     }
+    },
     "sodium": {
      "max": {
       "value": 2300,
       "basis": "abs",
       "source": "nasem-dri",
       "note": "Chronic disease risk reduction intake"
+     }
+    },
+    "chloride": {
+     "max": {
+      "value": 3600,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Tolerable upper intake level"
+     },
+     "min": {
+      "value": 2300,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
      }
     },
     "pantothenic": {
@@ -8765,12 +9731,26 @@
       "note": "Adequate intake"
      }
     },
+    "biotin": {
+     "min": {
+      "value": 35,
+      "basis": "abs",
+      "source": "nasem-dri",
+      "note": "Adequate intake"
+     }
+    },
     "fat": {
+     "min": {
+      "value": 20,
+      "basis": "pctEnergy",
+      "source": "nasem-dri",
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
+     },
      "max": {
       "value": 35,
       "basis": "pctEnergy",
       "source": "nasem-dri",
-      "note": "Acceptable macronutrient distribution range"
+      "note": "Acceptable macronutrient distribution range 20-35% of energy"
      }
     },
     "satfat": {

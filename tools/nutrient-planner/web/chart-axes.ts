@@ -20,7 +20,7 @@ export type StandardDay = {
 export const NAMES: Record<string, [string, string]> = {
   vitaminA: ["A", "retinol + carotenoids"], vitaminD: ["D", "calciferols (D2 + D3)"], vitaminE: ["E", "alpha-tocopherol"],
   vitaminK: ["K", "phylloquinone (K1)"], vitaminC: ["C", "ascorbic acid (total)"], thiamin: ["B1", "thiamin"],
-  riboflavin: ["B2", "riboflavin"], niacinNE: ["B3", "niacin equivalents"], pantothenic: ["B5", "pantothenic acid"],
+  riboflavin: ["B2", "riboflavin"], niacinNE: ["B3", "niacin equivalents"], pantothenic: ["B5", "pantothenic acid"], biotin: ["B7", "biotin"],
   vitaminB6: ["B6", "pyridoxine forms"], folate: ["B9", "folate"], vitaminB12: ["B12", "cobalamin"],
   retinol: ["", "Retinol (preformed vitamin A)"], choline: ["", "Choline"],
   energy: ["", "Energy"], fat: ["", "Fat"], satfat: ["", "Saturated fat"], carbohydrate: ["", "Carbohydrate"], sugars: ["", "Sugars"],
