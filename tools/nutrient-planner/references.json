@@ -1523,6 +1523,153 @@
       ]
     },
     {
+      "id": "nhs-hf-classic-cottage-pie",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Classic cottage pie",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/classic-cottage-pie/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_classic-cottage-pie.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-chilli-beef-and-bean-burgers",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Chilli beef and bean burgers",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/chilli-beef-and-bean-burgers/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_chilli-beef-and-bean-burgers.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-chilli-con-carne",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Chilli con carne",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/chilli-con-carne/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_chilli-con-carne.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-mushroom-risotto",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Mushroom risotto",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/mushroom-risotto/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_mushroom-risotto.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-easy-spaghetti-bolognese",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Easy spaghetti bolognese",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/easy-spaghetti-bolognese/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_easy-spaghetti-bolognese.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-mushrooms-on-toast",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Mushrooms on toast",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/mushrooms-on-toast/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_mushrooms-on-toast.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-kidney-bean-rajma-curry",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Simple rajma curry",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/kidney-bean-rajma-curry/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_kidney-bean-rajma-curry.html",
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "hc-carrot-ginger-lentil-soup",
       "pre": "Health Canada, Canada's food guide,",
       "title": "Carrot ginger lentil soup",
@@ -1771,6 +1918,48 @@
         {
           "file": "nist-hb44-2026-appendix-c.pdf",
           "sha256": "41c43b7827bb02725faebe7257bd4032686013975b520ae6671a2ec3cce375db"
+        }
+      ]
+    },
+    {
+      "id": "ec-k4p-fbdg-fv",
+      "pre": "European Commission, Knowledge for Policy, Health Promotion and Disease Prevention Knowledge Gateway,",
+      "title": "Food-Based Dietary Guidelines recommendations for fruit and vegetables",
+      "style": "quoted",
+      "post": "Table 3, row for Luxembourg (portion size), last updated 7 Nov 2025.",
+      "url": "https://knowledge-for-policy.ec.europa.eu/health-promotion-knowledge-gateway/food-based-dietary-guidelines-europe-table-3_en",
+      "licence": "European Commission website; reuse allowed with acknowledgement (Commission Decision 2011/833/EU)",
+      "usedFor": "Recipe measures: a handful of chopped vegetables counted as 40 g, the low end of “80-100g: … 2 handfuls of strawberries, raspberries, grapes or chopped vegetables”",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "not-data",
+        "note": "Web page; public copies are no longer added"
+      },
+      "ownerCopy": [
+        {
+          "file": "ec-k4p_fbdg-fruit-vegetables-table-3.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "bnf-find-your-balance",
+      "pre": "British Nutrition Foundation,",
+      "title": "Find your balance: get portion wise! An easy guide for finding the right balance for you",
+      "style": "quoted",
+      "post": "Jan. 2019 (“Baked beans about half a standard can (200g, 162kcal)”).",
+      "url": "https://www.nutrition.org.uk/media/fr5b5hwg/457881-1.pdf",
+      "licence": "© British Nutrition Foundation; linked and cited, not copied",
+      "usedFor": "Recipe measures: a tin with no size given counted as 400 g (half a standard can of baked beans is 200 g)",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Leaflet; public copies are no longer added"
+      },
+      "ownerCopy": [
+        {
+          "file": "bnf_find-your-balance-2019.pdf",
+          "pending": true
         }
       ]
     }

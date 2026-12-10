@@ -1,0 +1,169 @@
+{
+  "id": "nhs-easy-spaghetti-bolognese",
+  "title": "Easy spaghetti bolognese",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-easy-spaghetti-bolognese",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:171790",
+      "grams": 300,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "300g extra-lean minced beef",
+        "assume": "extra-lean taken as USDA's 95% lean beef mince"
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "400g chopped tomatoes"
+      }
+    },
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 300,
+      "state": "dry",
+      "measure": {
+        "text": "300g dried spaghetti"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "1 large onion, finely chopped",
+        "usda": 170000,
+        "portion": "large",
+        "portionGrams": 150,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 6,
+      "state": "raw",
+      "measure": {
+        "text": "2 garlic gloves, crushed or finely chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 2
+      }
+    },
+    {
+      "food": "cofid:13-531",
+      "grams": 32,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tablespoons tomato purée",
+        "usda": 170459,
+        "portion": "tbsp",
+        "portionGrams": 16,
+        "count": 2,
+        "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 red pepper, deseeded and chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 120,
+      "state": "raw",
+      "measure": {
+        "text": "3 handfuls mushrooms (cup or button), sliced",
+        "count": 3,
+        "rule": "handful",
+        "assume": "cup or button mushrooms taken as white mushrooms"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, finely chopped",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 196,
+      "state": "raw",
+      "measure": {
+        "text": "1 courgette, chopped",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    }
+  ],
+  "steps": [
+    "Brown the mince in a large pan a little at a time, then add the onion and cook for a few minutes more.",
+    "Add everything else except the spaghetti, bring to the boil and simmer gently for 15 to 20 minutes.",
+    "Meanwhile cook the spaghetti in boiling water for 8 to 10 minutes until tender; season the sauce with pepper, drain the pasta and serve together."
+  ],
+  "notCounted": [
+    {
+      "text": "2 teaspoons dried mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "150ml reduced-salt vegetable or chicken stock",
+      "why": "stock: no table holds made-up stock",
+      "diet": "vegan"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

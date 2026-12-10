@@ -1,0 +1,134 @@
+{
+  "id": "nhs-classic-cottage-pie",
+  "title": "Classic cottage pie",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-classic-cottage-pie",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170026",
+      "alt": [
+        "cofid:13-489"
+      ],
+      "grams": 1000,
+      "state": "raw",
+      "measure": {
+        "text": "1kg potatoes, chopped into chunks",
+        "assume": "USDA's potato is with skin; CoFID's, where used, is flesh only"
+      }
+    },
+    {
+      "food": "usda:171790",
+      "grams": 350,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "350g extra-lean minced beef",
+        "assume": "extra-lean taken as USDA's 95% lean beef mince"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, finely chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium carrot, finely chopped",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 196,
+      "state": "raw",
+      "measure": {
+        "text": "1 courgette, finely chopped",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:cofid-13-514",
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g green beans, washed and chopped"
+      }
+    },
+    {
+      "food": "usda:171588",
+      "alt": [
+        "cofid:17-724"
+      ],
+      "grams": 8.0,
+      "state": "as sold",
+      "measure": {
+        "text": "4 teaspoons reduced-salt gravy granules",
+        "usda": 171565,
+        "portion": "tbsp",
+        "portionGrams": 6,
+        "count": 4,
+        "unit": "tsp",
+        "assume": "no table holds reduced-salt gravy granules: USDA's instant brown gravy (dry) used, so salt (sodium) is overstated; spoon weight of USDA's dry brown gravy"
+      }
+    },
+    {
+      "food": "cofid:13-622",
+      "grams": 50,
+      "state": "raw",
+      "measure": {
+        "text": "50g sweetcorn (fresh, frozen or tinned)",
+        "assume": "fresh (the first named)"
+      }
+    }
+  ],
+  "steps": [
+    "Boil the potatoes for about 20 minutes until tender.",
+    "Brown the mince in a large pan, a little at a time; add the onion, carrot, courgette, green beans and herbs, pour in the water, bring to the boil and simmer uncovered for about 20 minutes.",
+    "Drain and mash the potatoes with the pepper. Stir the sweetcorn and gravy granules into the mince until it thickens, put it in a warm dish, top with the mash and brown under the grill."
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon dried mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "450ml cold water",
+      "why": "water"
+    }
+  ]
+}

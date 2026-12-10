@@ -1,0 +1,105 @@
+{
+  "id": "nhs-mushroom-risotto",
+  "title": "Mushroom risotto",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-mushroom-risotto",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 75,
+      "state": "raw",
+      "measure": {
+        "text": "5 spring onions, washed, trimmed and chopped",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 5,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:11-878",
+      "grams": 300,
+      "state": "dry",
+      "measure": {
+        "text": "300g risotto rice (arborio or carnaroli work best)",
+        "assume": "arborio (the first named)"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 garlic clove, peeled and crushed",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 120,
+      "state": "raw",
+      "measure": {
+        "text": "3 handfuls of cup or button mushrooms, washed and sliced",
+        "count": 3,
+        "rule": "handful",
+        "assume": "cup or button mushrooms taken as white mushrooms"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 75,
+      "state": "raw",
+      "measure": {
+        "text": "75g frozen peas, defrosted"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oil in a large pan and cook the spring onions for a few seconds; lower the heat, add the rice and toast it for about a minute.",
+    "Stir in the garlic and mushrooms for a minute, add half the hot stock and simmer for 20 to 25 minutes, adding the rest of the stock a little at a time until it is absorbed and the rice is tender (add a little hot water if needed).",
+    "Fold in the peas, heat for about 2 minutes, season with pepper and serve."
+  ],
+  "notCounted": [
+    {
+      "text": "900ml reduced-salt vegetable stock",
+      "why": "stock: no table holds made-up stock",
+      "diet": "vegan"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

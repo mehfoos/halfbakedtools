@@ -1,0 +1,168 @@
+{
+  "id": "nhs-kidney-bean-rajma-curry",
+  "title": "Simple rajma curry",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-kidney-bean-rajma-curry",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 28,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tablespoons rapeseed or vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "count": 2,
+        "assume": "rapeseed oil (the first named)"
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tin chopped tomatoes",
+        "count": 1,
+        "rule": "tin",
+        "assume": "size not given: a standard 400g tin"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 9,
+      "state": "raw",
+      "measure": {
+        "text": "3 cloves garlic, crushed",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 3
+      }
+    },
+    {
+      "food": "usda:175243",
+      "grams": 488.1,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tins red kidney beans, drained and rinsed",
+        "tin": {
+          "grams": 800,
+          "count": 2,
+          "unsized": true,
+          "drained": {
+            "usda": 174285,
+            "portion": "can drained solids",
+            "grams": 266
+          },
+          "total": {
+            "usda": 175195,
+            "portion": "can",
+            "grams": 436
+          }
+        },
+        "assume": "size not given: 2 standard 400g tins, taken as the contents before draining; drained weight from the share USDA found for tinned red kidney beans (266 g of 436 g)"
+      }
+    },
+    {
+      "food": "cofid:11-857",
+      "grams": 200,
+      "state": "dry",
+      "measure": {
+        "text": "200g basmati rice, cooked as per packet instructions",
+        "assume": "200g taken as the dry weight"
+      }
+    },
+    {
+      "food": "blend:cucumber",
+      "grams": 150.5,
+      "state": "raw",
+      "measure": {
+        "text": "half a large cucumber, cut into wedges",
+        "usda": 168409,
+        "portion": "cucumber (8-1/4\")",
+        "portionGrams": 301,
+        "count": 0.5,
+        "assume": "USDA's only whole-cucumber weight"
+      }
+    },
+    {
+      "food": "blend:u170886",
+      "grams": 61.2,
+      "state": "as sold",
+      "measure": {
+        "text": "4 tablespoons low-fat plain yoghurt",
+        "usda": 170886,
+        "portion": "cup (8 fl oz)",
+        "portionGrams": 245,
+        "count": 4,
+        "unit": "tbsp"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oil in a lidded pan over a medium heat and fry the curry leaves, mustard and cumin seeds, dried chilli and hing for about 20 seconds, without burning.",
+    "Add the garlic for 1 minute, then the tomatoes, fresh chillies, ginger and spices (and salt, if using); cook on a high heat for about 10 minutes, breaking up the tomatoes.",
+    "Add the beans and hot water, cover and simmer over a medium heat for 15 to 20 minutes, stirring now and then. Stir in the coriander and serve with the rice, yoghurt and cucumber."
+  ],
+  "notCounted": [
+    {
+      "text": "1 handful of dried curry leaves",
+      "why": "herb"
+    },
+    {
+      "text": "2 teaspoons mustard seeds",
+      "why": "spice"
+    },
+    {
+      "text": "2 teaspoons cumin seeds",
+      "why": "spice"
+    },
+    {
+      "text": "1 dried red chilli, halved",
+      "why": "spice"
+    },
+    {
+      "text": "quarter of a teaspoon hing (asafoetida powder), optional",
+      "why": "spice, optional"
+    },
+    {
+      "text": "3 fresh green chillies, chopped (or red chilli powder, to taste)",
+      "why": "seasoning"
+    },
+    {
+      "text": "1 thumb-sized piece ginger, grated",
+      "why": "spice"
+    },
+    {
+      "text": "half a teaspoon turmeric",
+      "why": "spice"
+    },
+    {
+      "text": "2 heaped teaspoons dhana jeera (equal mix of ground cumin and ground coriander seeds)",
+      "why": "spice"
+    },
+    {
+      "text": "1 teaspoon salt (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "200ml (about a mugful) hot water",
+      "why": "water"
+    },
+    {
+      "text": "1 handful fresh coriander leaves, roughly chopped",
+      "why": "herb"
+    }
+  ]
+}

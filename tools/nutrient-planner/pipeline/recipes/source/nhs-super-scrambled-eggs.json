@@ -76,13 +76,25 @@
         "count": 2,
         "assume": "taken as reduced-fat spread (41-62%); spoon weight of USDA's 60% fat spread"
       }
+    },
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 handfuls mushrooms (cup or button)",
+        "count": 2,
+        "rule": "handful",
+        "assume": "cup or button mushrooms taken as white mushrooms"
+      }
     }
   ],
   "notCounted": [
-    {
-      "text": "2 handfuls mushrooms (cup or button)",
-      "why": "no weight for a handful"
-    },
     {
       "text": "1 pinch ground black pepper",
       "why": "seasoning"

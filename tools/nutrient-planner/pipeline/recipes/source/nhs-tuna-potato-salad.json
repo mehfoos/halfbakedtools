@@ -84,13 +84,19 @@
         "portionGrams": 301,
         "count": 0.25
       }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 handfuls cherry tomatoes, halved",
+        "count": 2,
+        "rule": "handful"
+      }
     }
   ],
   "notCounted": [
-    {
-      "text": "2 handfuls cherry tomatoes, halved",
-      "why": "no weight for a handful"
-    },
     {
       "text": "2 tablespoons chopped fresh parsley",
       "why": "herb"

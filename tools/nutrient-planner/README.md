@@ -8,7 +8,7 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 
 ## Status and next (10 Dec 2026)
 
-- **10 Dec 2026, in progress (local branch `recipes-any-table`, not pushed; preview awaiting the owner's OK):** recipes no longer depend on the food tables picked. An ingredient none of the loaded tables holds uses its own single-table food (`data/recipes/ingredients.json`), named under "About these foods". All 46 recipes are usable under every table (default food data before: UK 30, US 22, EU 4). Next in this round: a rule for handfuls, unsized tins and gravy granules (sources to find), then more recipe batches (NHS: cottage pie, bean burgers, pigeon-peas pilau). Export of several options is another thread's work.
+- **10 Dec 2026, recipes from any table, rules for amounts without a size, batch 13 (owner approved the preview 10 Dec, https://claude.ai/artifact/13JwSCtoULy4R6WFaHAbj7):** (1) recipes no longer depend on the food tables picked: an ingredient none of the loaded tables holds uses its own single-table food (`data/recipes/ingredients.json`), named under "About these foods"; every recipe is usable under every table (default food data before: UK 30 of 46, US 22, EU 4). (2) Amounts without a size, owner's choice: tin 400 g (BNF), handful of a vegetable 40 g (European Commission table, Luxembourg), gravy granules by USDA's dry gravy spoon weight. (3) Batch 13: 7 NHS recipes (53). Owner's copies pending (Chrome): the 7 recipe pages, the BNF leaflet and the K4P table; batch 13 lines were read through WebFetch and still need a word-for-word check in Chrome. Next: more batches (beef curry and rundown need mango chutney and cho cho, which may not be in any table). Export of several options is another thread's work.
 - **10 Dec 2026, "Export all as HTML" (owner approved the sample 10 Dec, https://claude.ai/artifact/WM8ZuMWE8eHPE2NdRMvntN):** one offline file with every suggested option listed, the "Build my own" day if it has foods, and the comparison table; each keeps its show/hide sections, charts, recipes and references. Exported files now embed the site's fonts. See DECISIONS 2026-12-10.
 
 - **10 Dec 2026, cooking note on recipes (owner approved the preview 10 Dec, https://claude.ai/artifact/RReJEGsxCRstdyBnRmBNQ8):** a star on each recipe's values points to one note under the recipes saying foods are counted as weighed and cooking losses are not taken off; methods page recipe count fixed (46).
@@ -29,7 +29,7 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 
 - **Status:** beta; the Blended table is alpha. Food data defaults to Blended plus the standard's own table (UK
   CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
-  press, all compared at the bottom; "Only combinations that include a recipe" uses 46 published recipes (35 NHS, 11 Canada's food guide)
+  press, all compared at the bottom; "Only combinations that include a recipe" uses 53 published recipes (42 NHS, 11 Canada's food guide)
   (`RECIPES-DESIGN.md`), each linked, with cited food-safety steps (`pipeline/recipes/safety.json`).
   Last visible change 5 Dec (recipes may use foods outside the food list unless switched off, which made the recipe
   search about 3 s instead of timing out; batches 5 to 12: 46 published recipes); preview used for approval:

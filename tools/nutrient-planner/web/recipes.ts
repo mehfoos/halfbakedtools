@@ -7,7 +7,8 @@ import { unpack, type PlannerFood, type RawFoods } from "./foods.ts";
 
 /** `food` and `alt`: the same food in several tables, in order of preference (see build_recipes.py for the keys). */
 /** `measure`: a published recipe's own words for the amount, and how they became grams (a USDA portion weight). */
-export type RecipeMeasure = { text: string; count?: number; usda?: number; portion?: string; portionGrams?: number; ml?: number; assume?: string };
+/** `rule`: an amount given without a size ("a handful", "a tin"), counted with a cited weight (build_recipes.py RULE_GRAMS). */
+export type RecipeMeasure = { text: string; count?: number; usda?: number; portion?: string; portionGrams?: number; ml?: number; assume?: string; rule?: "handful" | "tin"; tin?: { grams: number; unsized?: boolean } };
 export type RecipeIngredient = { food: string; alt?: string[]; name: string; grams: number; state: string; measure?: RecipeMeasure };
 export type Recipe = {
   id: string; title: string; servings: number;
@@ -62,7 +63,8 @@ export function resolveRecipe(recipe: Recipe, keys: Map<string, PlannerFood>, fa
     diets.push(f.diet);
   }
   // The diet of the foods actually used (another table's alternative may differ, e.g. bread made with milk).
-  const diet = diets.includes("meat") ? "meat" : diets.includes("vegetarian") ? "vegetarian" : "vegan";
+  // A food whose table gives no diet ("unknown") counts as meat, as in the build.
+  const diet = diets.includes("meat") || diets.includes("unknown") ? "meat" : diets.includes("vegetarian") ? "vegetarian" : "vegan";
   return { ...recipe, diet, ingredients };
 }
 

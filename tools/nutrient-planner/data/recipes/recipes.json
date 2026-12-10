@@ -2348,6 +2348,586 @@
    ]
   },
   {
+   "id": "nhs-chilli-beef-bean-burgers",
+   "title": "Chilli beef and bean burgers",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-chilli-beef-and-bean-burgers",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/chilli-beef-and-bean-burgers/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small onion, quartered",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:175243",
+     "alt": [],
+     "name": "Beans, kidney, red, mature seeds, canned, drained solids, rinsed in tap water",
+     "grams": 128.1,
+     "state": "as sold",
+     "measure": {
+      "text": "small can (about 210g) red kidney beans, drained and rinsed",
+      "tin": {
+       "grams": 210,
+       "drained": {
+        "usda": 174285,
+        "portion": "can drained solids",
+        "grams": 266
+       },
+       "total": {
+        "usda": 175195,
+        "portion": "can",
+        "grams": 436
+       }
+      },
+      "assume": "210g taken as the tin's contents before draining; drained weight from the share USDA found for tinned red kidney beans (266 g of 436 g)"
+     }
+    },
+    {
+     "food": "usda:174030",
+     "alt": [],
+     "name": "Beef, ground, 90% lean meat / 10% fat, raw",
+     "grams": 250,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "250g lean beef mince",
+      "assume": "lean taken as USDA's 90% lean beef mince"
+     }
+    },
+    {
+     "food": "cofid:11-981",
+     "alt": [
+      "usda:172688"
+     ],
+     "name": "Wholemeal bread",
+     "grams": 32,
+     "state": "as sold",
+     "measure": {
+      "text": "wholemeal breadcrumbs (from 1 slice of bread)",
+      "usda": 172688,
+      "portion": "slice",
+      "portionGrams": 32,
+      "count": 1,
+      "assume": "USDA's slice of whole-wheat bread"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 44,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "1 egg, beaten",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-531",
+     "alt": [],
+     "name": "Tomato puree",
+     "grams": 16,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon tomato purée",
+      "usda": 170459,
+      "portion": "tbsp",
+      "portionGrams": 16,
+      "count": 1,
+      "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 182,
+     "state": "raw",
+     "measure": {
+      "text": "1 extra large tomato, sliced",
+      "usda": 170457,
+      "portion": "large whole (3\" dia)",
+      "portionGrams": 182,
+      "count": 1,
+      "assume": "USDA's largest whole tomato weight (large)"
+     }
+    },
+    {
+     "food": "ciqual:20238",
+     "alt": [],
+     "name": "Red onion, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 red onion, sliced",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1,
+      "assume": "size not given: medium, weighed as USDA's onion"
+     }
+    },
+    {
+     "food": "usda:174090",
+     "alt": [
+      "cofid:11-986"
+     ],
+     "name": "Rolls, hamburger or hot dog, whole wheat",
+     "grams": 224,
+     "state": "as sold",
+     "measure": {
+      "text": "4 wholemeal rolls",
+      "usda": 174090,
+      "portion": "roll",
+      "portionGrams": 56,
+      "count": 4,
+      "assume": "taken as USDA's whole-wheat hamburger roll"
+     }
+    }
+   ],
+   "steps": [
+    "Chop the onion finely, then mix it with the beans, mince, breadcrumbs, chilli powder, egg and tomato purée.",
+    "Shape into 4 burgers and chill until needed.",
+    "Barbecue or grill for 5 to 7 minutes on each side, and serve in the rolls with the tomato, red onion and lettuce."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "mince",
+     "text": "Don't serve burgers or mince rare or pink.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 teaspoons mild chilli powder, or to taste",
+     "why": "spice"
+    },
+    {
+     "text": "lettuce leaves",
+     "why": "no amount given"
+    }
+   ]
+  },
+  {
+   "id": "nhs-chilli-con-carne",
+   "title": "Chilli con carne",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-chilli-con-carne",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/chilli-con-carne/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:171790",
+     "alt": [],
+     "name": "Beef, ground, 95% lean meat / 5% fat, raw",
+     "grams": 300,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "300g extra-lean minced beef",
+      "assume": "extra-lean taken as USDA's 95% lean beef mince"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "1 large onion, finely chopped",
+      "usda": 170000,
+      "portion": "large",
+      "portionGrams": 150,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 6,
+     "state": "raw",
+     "measure": {
+      "text": "2 garlic cloves, finely chopped",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 2
+     }
+    },
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 400,
+     "state": "as sold",
+     "measure": {
+      "text": "400g chopped tomatoes"
+     }
+    },
+    {
+     "food": "cofid:13-531",
+     "alt": [],
+     "name": "Tomato puree",
+     "grams": 32,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tablespoons tomato purée",
+      "usda": 170459,
+      "portion": "tbsp",
+      "portionGrams": 16,
+      "count": 2,
+      "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 red pepper, deseeded and chopped",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "2 handfuls of cup or button mushrooms, sliced",
+      "count": 2,
+      "rule": "handful",
+      "assume": "cup or button mushrooms taken as white mushrooms"
+     }
+    },
+    {
+     "food": "usda:174285",
+     "alt": [],
+     "name": "Beans, kidney, red, mature seeds, canned, drained solids",
+     "grams": 250.1,
+     "state": "as sold",
+     "measure": {
+      "text": "410g red kidney beans, drained",
+      "tin": {
+       "grams": 410,
+       "drained": {
+        "usda": 174285,
+        "portion": "can drained solids",
+        "grams": 266
+       },
+       "total": {
+        "usda": 175195,
+        "portion": "can",
+        "grams": 436
+       }
+      },
+      "assume": "410g taken as the tin's contents before draining; drained weight from the share USDA found for tinned red kidney beans (266 g of 436 g)"
+     }
+    },
+    {
+     "food": "cofid:11-863",
+     "alt": [],
+     "name": "Rice, white, long grain, easy cook, raw",
+     "grams": 300,
+     "state": "dry",
+     "measure": {
+      "text": "300g easy-cook white or brown rice",
+      "assume": "white (the first named)"
+     }
+    }
+   ],
+   "steps": [
+    "Brown the mince in a large pan, then add the onion and garlic and cook for 2 to 3 minutes.",
+    "Add the tomatoes, tomato purée, spices, pepper, mushrooms, beans and stock; bring to the boil and simmer gently for 15 to 20 minutes.",
+    "Cook the rice as the packet says, season the chilli with black pepper and serve with the rice."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "mince",
+     "text": "Don't serve burgers or mince rare or pink.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 teaspoons chilli powder",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon ground cumin",
+     "why": "spice"
+    },
+    {
+     "text": "150ml reduced-salt vegetable or chicken stock",
+     "why": "stock: no table holds made-up stock"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-classic-cottage-pie",
+   "title": "Classic cottage pie",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-classic-cottage-pie",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/classic-cottage-pie/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170026",
+     "alt": [
+      "cofid:13-489"
+     ],
+     "name": "Potatoes, flesh and skin, raw",
+     "grams": 1000,
+     "state": "raw",
+     "measure": {
+      "text": "1kg potatoes, chopped into chunks",
+      "assume": "USDA's potato is with skin; CoFID's, where used, is flesh only"
+     }
+    },
+    {
+     "food": "usda:171790",
+     "alt": [],
+     "name": "Beef, ground, 95% lean meat / 5% fat, raw",
+     "grams": 350,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "350g extra-lean minced beef",
+      "assume": "extra-lean taken as USDA's 95% lean beef mince"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small onion, finely chopped",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 61,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium carrot, finely chopped",
+      "usda": 170393,
+      "portion": "medium",
+      "portionGrams": 61,
+      "count": 1
+     }
+    },
+    {
+     "food": "cofid:13-627",
+     "alt": [
+      "usda:169291"
+     ],
+     "name": "Courgette, raw",
+     "grams": 196,
+     "state": "raw",
+     "measure": {
+      "text": "1 courgette, finely chopped",
+      "usda": 169291,
+      "portion": "medium",
+      "portionGrams": 196,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:cofid-13-514",
+     "alt": [
+      "cofid:13-514",
+      "frida:764"
+     ],
+     "name": "Beans, green, raw",
+     "grams": 100,
+     "state": "raw",
+     "measure": {
+      "text": "100g green beans, washed and chopped"
+     }
+    },
+    {
+     "food": "usda:171588",
+     "alt": [
+      "cofid:17-724"
+     ],
+     "name": "Gravy, brown instant, dry",
+     "grams": 8.0,
+     "state": "as sold",
+     "measure": {
+      "text": "4 teaspoons reduced-salt gravy granules",
+      "usda": 171565,
+      "portion": "tbsp",
+      "portionGrams": 6,
+      "count": 4,
+      "unit": "tsp",
+      "assume": "no table holds reduced-salt gravy granules: USDA's instant brown gravy (dry) used, so salt (sodium) is overstated; spoon weight of USDA's dry brown gravy"
+     }
+    },
+    {
+     "food": "cofid:13-622",
+     "alt": [],
+     "name": "Sweetcorn, kernels, raw",
+     "grams": 50,
+     "state": "raw",
+     "measure": {
+      "text": "50g sweetcorn (fresh, frozen or tinned)",
+      "assume": "fresh (the first named)"
+     }
+    }
+   ],
+   "steps": [
+    "Boil the potatoes for about 20 minutes until tender.",
+    "Brown the mince in a large pan, a little at a time; add the onion, carrot, courgette, green beans and herbs, pour in the water, bring to the boil and simmer uncovered for about 20 minutes.",
+    "Drain and mash the potatoes with the pepper. Stir the sweetcorn and gravy granules into the mince until it thickens, put it in a warm dish, top with the mash and brown under the grill."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "mince",
+     "text": "Don't serve burgers or mince rare or pink.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 teaspoon dried mixed herbs",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "450ml cold water",
+     "why": "water"
+    }
+   ]
+  },
+  {
    "id": "nhs-deresh-aloo-curry",
    "title": "Deresh curry",
    "servings": 4,
@@ -2681,6 +3261,225 @@
     {
      "text": "25g dried cranberries",
      "why": "left out: only the Korean table has dried cranberries; a small part of the dried fruit, judged not critical"
+    }
+   ]
+  },
+  {
+   "id": "nhs-easy-spaghetti-bolognese",
+   "title": "Easy spaghetti bolognese",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-easy-spaghetti-bolognese",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/easy-spaghetti-bolognese/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:171790",
+     "alt": [],
+     "name": "Beef, ground, 95% lean meat / 5% fat, raw",
+     "grams": 300,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "300g extra-lean minced beef",
+      "assume": "extra-lean taken as USDA's 95% lean beef mince"
+     }
+    },
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 400,
+     "state": "as sold",
+     "measure": {
+      "text": "400g chopped tomatoes"
+     }
+    },
+    {
+     "food": "blend:u168927",
+     "alt": [
+      "cofid:11-716",
+      "usda:168927",
+      "cnf:4522",
+      "ciqual:9810",
+      "frida:305"
+     ],
+     "name": "Pasta, dry, unenriched",
+     "grams": 300,
+     "state": "dry",
+     "measure": {
+      "text": "300g dried spaghetti"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "1 large onion, finely chopped",
+      "usda": 170000,
+      "portion": "large",
+      "portionGrams": 150,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 6,
+     "state": "raw",
+     "measure": {
+      "text": "2 garlic gloves, crushed or finely chopped",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 2
+     }
+    },
+    {
+     "food": "cofid:13-531",
+     "alt": [],
+     "name": "Tomato puree",
+     "grams": 32,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tablespoons tomato purée",
+      "usda": 170459,
+      "portion": "tbsp",
+      "portionGrams": 16,
+      "count": 2,
+      "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 red pepper, deseeded and chopped",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 120,
+     "state": "raw",
+     "measure": {
+      "text": "3 handfuls mushrooms (cup or button), sliced",
+      "count": 3,
+      "rule": "handful",
+      "assume": "cup or button mushrooms taken as white mushrooms"
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 61,
+     "state": "raw",
+     "measure": {
+      "text": "1 carrot, finely chopped",
+      "usda": 170393,
+      "portion": "medium",
+      "portionGrams": 61,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-627",
+     "alt": [
+      "usda:169291"
+     ],
+     "name": "Courgette, raw",
+     "grams": 196,
+     "state": "raw",
+     "measure": {
+      "text": "1 courgette, chopped",
+      "usda": 169291,
+      "portion": "medium",
+      "portionGrams": 196,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    }
+   ],
+   "steps": [
+    "Brown the mince in a large pan a little at a time, then add the onion and cook for a few minutes more.",
+    "Add everything else except the spaghetti, bring to the boil and simmer gently for 15 to 20 minutes.",
+    "Meanwhile cook the spaghetti in boiling water for 8 to 10 minutes until tender; season the sauce with pepper, drain the pasta and serve together."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "mince",
+     "text": "Don't serve burgers or mince rare or pink.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 teaspoons dried mixed herbs",
+     "why": "herb"
+    },
+    {
+     "text": "150ml reduced-salt vegetable or chicken stock",
+     "why": "stock: no table holds made-up stock"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
     }
    ]
   },
@@ -3816,6 +4615,206 @@
    ]
   },
   {
+   "id": "nhs-kidney-bean-rajma-curry",
+   "title": "Simple rajma curry",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-kidney-bean-rajma-curry",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/kidney-bean-rajma-curry/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 28,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tablespoons rapeseed or vegetable oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "count": 2,
+      "assume": "rapeseed oil (the first named)"
+     }
+    },
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 400,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tin chopped tomatoes",
+      "count": 1,
+      "rule": "tin",
+      "assume": "size not given: a standard 400g tin"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 9,
+     "state": "raw",
+     "measure": {
+      "text": "3 cloves garlic, crushed",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 3
+     }
+    },
+    {
+     "food": "usda:175243",
+     "alt": [],
+     "name": "Beans, kidney, red, mature seeds, canned, drained solids, rinsed in tap water",
+     "grams": 488.1,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tins red kidney beans, drained and rinsed",
+      "tin": {
+       "grams": 800,
+       "count": 2,
+       "unsized": true,
+       "drained": {
+        "usda": 174285,
+        "portion": "can drained solids",
+        "grams": 266
+       },
+       "total": {
+        "usda": 175195,
+        "portion": "can",
+        "grams": 436
+       }
+      },
+      "assume": "size not given: 2 standard 400g tins, taken as the contents before draining; drained weight from the share USDA found for tinned red kidney beans (266 g of 436 g)"
+     }
+    },
+    {
+     "food": "cofid:11-857",
+     "alt": [],
+     "name": "Rice, white, basmati, raw",
+     "grams": 200,
+     "state": "dry",
+     "measure": {
+      "text": "200g basmati rice, cooked as per packet instructions",
+      "assume": "200g taken as the dry weight"
+     }
+    },
+    {
+     "food": "blend:cucumber",
+     "alt": [
+      "usda:168409",
+      "afcd:f003320",
+      "cnf:2363",
+      "ciqual:20019",
+      "frida:388",
+      "fineli:346",
+      "bls:g520100"
+     ],
+     "name": "Cucumber",
+     "grams": 150.5,
+     "state": "raw",
+     "measure": {
+      "text": "half a large cucumber, cut into wedges",
+      "usda": 168409,
+      "portion": "cucumber (8-1/4\")",
+      "portionGrams": 301,
+      "count": 0.5,
+      "assume": "USDA's only whole-cucumber weight"
+     }
+    },
+    {
+     "food": "blend:u170886",
+     "alt": [
+      "usda:170886",
+      "fineli:11736"
+     ],
+     "name": "Yoghurt, plain, low fat",
+     "grams": 61.2,
+     "state": "as sold",
+     "measure": {
+      "text": "4 tablespoons low-fat plain yoghurt",
+      "usda": 170886,
+      "portion": "cup (8 fl oz)",
+      "portionGrams": 245,
+      "count": 4,
+      "unit": "tbsp"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oil in a lidded pan over a medium heat and fry the curry leaves, mustard and cumin seeds, dried chilli and hing for about 20 seconds, without burning.",
+    "Add the garlic for 1 minute, then the tomatoes, fresh chillies, ginger and spices (and salt, if using); cook on a high heat for about 10 minutes, breaking up the tomatoes.",
+    "Add the beans and hot water, cover and simmer over a medium heat for 15 to 20 minutes, stirring now and then. Stir in the coriander and serve with the rice, yoghurt and cucumber."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 handful of dried curry leaves",
+     "why": "herb"
+    },
+    {
+     "text": "2 teaspoons mustard seeds",
+     "why": "spice"
+    },
+    {
+     "text": "2 teaspoons cumin seeds",
+     "why": "spice"
+    },
+    {
+     "text": "1 dried red chilli, halved",
+     "why": "spice"
+    },
+    {
+     "text": "quarter of a teaspoon hing (asafoetida powder), optional",
+     "why": "spice, optional"
+    },
+    {
+     "text": "3 fresh green chillies, chopped (or red chilli powder, to taste)",
+     "why": "seasoning"
+    },
+    {
+     "text": "1 thumb-sized piece ginger, grated",
+     "why": "spice"
+    },
+    {
+     "text": "half a teaspoon turmeric",
+     "why": "spice"
+    },
+    {
+     "text": "2 heaped teaspoons dhana jeera (equal mix of ground cumin and ground coriander seeds)",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon salt (optional)",
+     "why": "optional in the recipe"
+    },
+    {
+     "text": "200ml (about a mugful) hot water",
+     "why": "water"
+    },
+    {
+     "text": "1 handful fresh coriander leaves, roughly chopped",
+     "why": "herb"
+    }
+   ]
+  },
+  {
    "id": "nhs-macaroni-cheese-tomatoes",
    "title": "Healthy mac and cheese",
    "servings": 4,
@@ -4215,6 +5214,223 @@
     {
      "text": "1 tablespoon red pesto (optional)",
      "why": "optional in the recipe"
+    }
+   ]
+  },
+  {
+   "id": "nhs-mushroom-risotto",
+   "title": "Mushroom risotto",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-mushroom-risotto",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/mushroom-risotto/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170005",
+     "alt": [
+      "cofid:13-352"
+     ],
+     "name": "Spring onions, raw",
+     "grams": 75,
+     "state": "raw",
+     "measure": {
+      "text": "5 spring onions, washed, trimmed and chopped",
+      "usda": 170005,
+      "portion": "medium (4-1/8\" long)",
+      "portionGrams": 15,
+      "count": 5,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:11-878",
+     "alt": [],
+     "name": "Rice, white, Italian Arborio risotto, raw",
+     "grams": 300,
+     "state": "dry",
+     "measure": {
+      "text": "300g risotto rice (arborio or carnaroli work best)",
+      "assume": "arborio (the first named)"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 3,
+     "state": "raw",
+     "measure": {
+      "text": "1 garlic clove, peeled and crushed",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 120,
+     "state": "raw",
+     "measure": {
+      "text": "3 handfuls of cup or button mushrooms, washed and sliced",
+      "count": 3,
+      "rule": "handful",
+      "assume": "cup or button mushrooms taken as white mushrooms"
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 75,
+     "state": "raw",
+     "measure": {
+      "text": "75g frozen peas, defrosted"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oil in a large pan and cook the spring onions for a few seconds; lower the heat, add the rice and toast it for about a minute.",
+    "Stir in the garlic and mushrooms for a minute, add half the hot stock and simmer for 20 to 25 minutes, adding the rest of the stock a little at a time until it is absorbed and the rice is tender (add a little hot water if needed).",
+    "Fold in the peas, heat for about 2 minutes, season with pepper and serve."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "900ml reduced-salt vegetable stock",
+     "why": "stock: no table holds made-up stock"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-mushrooms-on-toast",
+   "title": "Mushrooms on toast",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-mushrooms-on-toast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/mushrooms-on-toast/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 160,
+     "state": "raw",
+     "measure": {
+      "text": "4 handfuls of cup or button mushrooms, washed and sliced",
+      "count": 4,
+      "rule": "handful",
+      "assume": "cup or button mushrooms taken as white mushrooms"
+     }
+    },
+    {
+     "food": "blend:milk",
+     "alt": [
+      "usda:172205",
+      "cofid:12-313"
+     ],
+     "name": "Semi-skimmed milk",
+     "grams": 311.9,
+     "state": "as sold",
+     "measure": {
+      "text": "300ml semi-skimmed milk",
+      "usda": 172205,
+      "portion": "cup",
+      "portionGrams": 246,
+      "ml": 300
+     }
+    },
+    {
+     "food": "cofid:11-981",
+     "alt": [
+      "usda:172688"
+     ],
+     "name": "Wholemeal bread",
+     "grams": 128,
+     "state": "as sold",
+     "measure": {
+      "text": "4 slices wholemeal bread",
+      "usda": 172688,
+      "portion": "slice",
+      "portionGrams": 32,
+      "count": 4,
+      "assume": "USDA's slice of whole-wheat bread"
+     }
+    },
+    {
+     "food": "blend:ciqual-9510",
+     "alt": [
+      "ciqual:9510",
+      "bls:c446000"
+     ],
+     "name": "Maize/corn starch",
+     "grams": 32.0,
+     "state": "as sold",
+     "measure": {
+      "text": "4 tablespoons cornflour",
+      "usda": 169698,
+      "portion": "cup",
+      "portionGrams": 128,
+      "count": 4,
+      "unit": "tbsp"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the mushrooms and milk until just boiling, then simmer for 5 minutes.",
+    "Meanwhile toast the bread and spread each slice with the spread.",
+    "Mix the cornflour with a little cold water, stir it into the mushrooms and heat until thick, then cook gently for 1 minute and serve on the toast."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "4 teaspoons lower-fat spread",
+     "why": "no published teaspoon weight for a UK lower-fat spread (about 1 teaspoon a serving)"
     }
    ]
   },
@@ -5357,6 +6573,23 @@
       "count": 2,
       "assume": "taken as reduced-fat spread (41-62%); spoon weight of USDA's 60% fat spread"
      }
+    },
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "2 handfuls mushrooms (cup or button)",
+      "count": 2,
+      "rule": "handful",
+      "assume": "cup or button mushrooms taken as white mushrooms"
+     }
     }
    ],
    "steps": [
@@ -5377,10 +6610,6 @@
     }
    ],
    "notCounted": [
-    {
-     "text": "2 handfuls mushrooms (cup or button)",
-     "why": "no weight for a handful"
-    },
     {
      "text": "1 pinch ground black pepper",
      "why": "seasoning"
@@ -5981,6 +7210,21 @@
       "portionGrams": 301,
       "count": 0.25
      }
+    },
+    {
+     "food": "blend:cofid-13-519",
+     "alt": [
+      "cofid:13-519",
+      "kfcdb:f1860010000a"
+     ],
+     "name": "Tomatoes, cherry, raw",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "2 handfuls cherry tomatoes, halved",
+      "count": 2,
+      "rule": "handful"
+     }
     }
    ],
    "steps": [
@@ -6001,10 +7245,6 @@
     }
    ],
    "notCounted": [
-    {
-     "text": "2 handfuls cherry tomatoes, halved",
-     "why": "no weight for a handful"
-    },
     {
      "text": "2 tablespoons chopped fresh parsley",
      "why": "herb"

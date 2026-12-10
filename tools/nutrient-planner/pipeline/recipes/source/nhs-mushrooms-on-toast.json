@@ -1,0 +1,80 @@
+{
+  "id": "nhs-mushrooms-on-toast",
+  "title": "Mushrooms on toast",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-mushrooms-on-toast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 160,
+      "state": "raw",
+      "measure": {
+        "text": "4 handfuls of cup or button mushrooms, washed and sliced",
+        "count": 4,
+        "rule": "handful",
+        "assume": "cup or button mushrooms taken as white mushrooms"
+      }
+    },
+    {
+      "food": "blend:milk",
+      "grams": 311.9,
+      "state": "as sold",
+      "measure": {
+        "text": "300ml semi-skimmed milk",
+        "usda": 172205,
+        "portion": "cup",
+        "portionGrams": 246,
+        "ml": 300
+      }
+    },
+    {
+      "food": "cofid:11-981",
+      "alt": [
+        "usda:172688"
+      ],
+      "grams": 128,
+      "state": "as sold",
+      "measure": {
+        "text": "4 slices wholemeal bread",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 4,
+        "assume": "USDA's slice of whole-wheat bread"
+      }
+    },
+    {
+      "food": "blend:ciqual-9510",
+      "grams": 32.0,
+      "state": "as sold",
+      "measure": {
+        "text": "4 tablespoons cornflour",
+        "usda": 169698,
+        "portion": "cup",
+        "portionGrams": 128,
+        "count": 4,
+        "unit": "tbsp"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the mushrooms and milk until just boiling, then simmer for 5 minutes.",
+    "Meanwhile toast the bread and spread each slice with the spread.",
+    "Mix the cornflour with a little cold water, stir it into the mushrooms and heat until thick, then cook gently for 1 minute and serve on the toast."
+  ],
+  "notCounted": [
+    {
+      "text": "4 teaspoons lower-fat spread",
+      "why": "no published teaspoon weight for a UK lower-fat spread (about 1 teaspoon a serving)"
+    }
+  ]
+}

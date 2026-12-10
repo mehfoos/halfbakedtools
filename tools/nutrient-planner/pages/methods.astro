@@ -412,7 +412,11 @@ const basisLists = (s: typeof uk) => {
         Where the recipe leaves something open (a size, the kind of olive) or the tables lack the exact food, the recipe says
         what was assumed. A drained tin given by its weight ("400g tinned chickpeas, drained") counts as that weight times
         the share of a tin's contents that USDA found left after draining the same food <Fragment set:html={cite("usda-sr")} />,
-        which assumes tins elsewhere hold a similar share of liquid. Salt that a recipe requires is counted. Water, seasonings, herbs and optional ingredients, and anything without a published weight for its
+        which assumes tins elsewhere hold a similar share of liquid. A tin with no size given counts as 400 g, from the
+        British Nutrition Foundation's "half a standard can (200g)" of baked beans <Fragment set:html={cite("bnf-find-your-balance")} />
+        (taken for any tin). A handful of a vegetable counts as 40 g: one European guideline gives "2 handfuls of …
+        chopped vegetables" as a portion of 80–100 g <Fragment set:html={cite("ec-k4p-fbdg-fv")} />, and the low end is used;
+        no UK source gives a weight. Both are listed on each recipe that uses them. Salt that a recipe requires is counted. Water, seasonings, herbs and optional ingredients, and anything without a published weight for its
         measure, are listed as "not counted" with the reason.</p>
       <p>
         <strong>Food safety.</strong> Steps for safe cooking are not written recipe by recipe: they come from a short list of
@@ -454,7 +458,7 @@ const basisLists = (s: typeof uk) => {
         not from the recipe. Oily fish in a recipe counts toward the
         daily oily-fish cap together with any oily fish eaten loose. A recipe is one to two servings a day, in halves (never
         half a serving, never three portions of one dish). The box is not offered for children's
-        portions yet. There are few recipes so far (forty-six), so few sets meet every target; more are being added.
+        portions yet. There are few recipes so far (fifty-three), so few sets meet every target; more are being added.
       </p>
       <p>
         Recipes written for the site list each ingredient in the state it is eaten in, matching the food's own name (a cooked
@@ -572,6 +576,7 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+        <li><strong>10 Dec 2026:</strong> seven more NHS Healthier Families recipes (53 in all): classic cottage pie, chilli beef and bean burgers, chilli con carne, mushroom risotto, easy spaghetti bolognese, mushrooms on toast and simple rajma curry. New rules for amounts given without a size: a tin is 400 g and a handful of a vegetable is 40 g (see "Recipes"); gravy granules are weighed with USDA's spoon weight for dry gravy. Super scrambled eggs and the tuna and potato salad now count their handfuls of mushrooms and cherry tomatoes, which were left out before.</li>
         <li><strong>10 Dec 2026:</strong> recipes no longer depend on the food data picked: an ingredient that none of the chosen tables holds comes from another table (most often USDA), named in the notes under "About these foods". Before, with the default food data, 30 of the 46 recipes could be used under UK targets, 22 under US and 4 under EU; now all 46 can.</li>
         <li><strong>10 Dec 2026:</strong> "Export all as HTML", below "Compare options" and in "Build my own": one web page file with every suggested option listed (delete the ones you don't want first), your own day from "Build my own" if it has foods, and the comparison table, each option with its charts, show/hide sections, recipes and notes, and every reference cited. Exported files now carry the site's fonts (Alegreya and Alegreya Sans, SIL Open Font License) inside them, so they look like the site offline.</li>
         <li><strong>10 Dec 2026:</strong> each recipe's values per serving carry a star (*) pointing to one note under the recipes: foods are counted as the recipe weighs them (cooked or tinned where it says so, otherwise raw or dry), and vitamins lost in cooking are not taken off. The recipe count in "Recipes" now says forty-six (it said twenty-nine).</li>

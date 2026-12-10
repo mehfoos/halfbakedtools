@@ -20,6 +20,10 @@ function publishedNotes(r: Recipe): string {
   const usesPortion = r.ingredients.some((i) => i.measure?.portionGrams);
   const parts = [];
   if (usesPortion) parts.push(`Spoons and counts are turned into grams with USDA portion weights ${cite("usda-sr")} and standard measures ${cite("nist-hb44-c")}.`);
+  // Amounts given without a size, each counted with a cited weight (DECISIONS.md, 2026-12-10).
+  const rules = new Set(r.ingredients.flatMap((i) => [i.measure?.rule, i.measure?.tin?.unsized ? "tin" : undefined]).filter(Boolean));
+  if (rules.has("handful")) parts.push(`A handful is counted as 40 g, the low end of one published guide's “2 handfuls of … chopped vegetables” = 80–100 g ${cite("ec-k4p-fbdg-fv")}.`);
+  if (rules.has("tin")) parts.push(`A tin with no size given is counted as 400 g, a standard can ${cite("bnf-find-your-balance")}.`);
   if (assumed.length) parts.push(`Assumed: ${assumed.join("; ")}.`);
   if (r.notCounted?.length) parts.push(`Not counted: ${r.notCounted.map((n) => `${esc(n.text)} (${esc(n.why)})`).join("; ")}.`);
   return parts.length ? `<p class="small sans muted">${parts.join(" ")}</p>` : "";

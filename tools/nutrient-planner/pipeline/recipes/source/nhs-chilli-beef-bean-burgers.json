@@ -1,0 +1,163 @@
+{
+  "id": "nhs-chilli-beef-bean-burgers",
+  "title": "Chilli beef and bean burgers",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-chilli-beef-and-bean-burgers",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, quartered",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:175243",
+      "grams": 128.1,
+      "state": "as sold",
+      "measure": {
+        "text": "small can (about 210g) red kidney beans, drained and rinsed",
+        "tin": {
+          "grams": 210,
+          "drained": {
+            "usda": 174285,
+            "portion": "can drained solids",
+            "grams": 266
+          },
+          "total": {
+            "usda": 175195,
+            "portion": "can",
+            "grams": 436
+          }
+        },
+        "assume": "210g taken as the tin's contents before draining; drained weight from the share USDA found for tinned red kidney beans (266 g of 436 g)"
+      }
+    },
+    {
+      "food": "usda:174030",
+      "grams": 250,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "250g lean beef mince",
+        "assume": "lean taken as USDA's 90% lean beef mince"
+      }
+    },
+    {
+      "food": "cofid:11-981",
+      "alt": [
+        "usda:172688"
+      ],
+      "grams": 32,
+      "state": "as sold",
+      "measure": {
+        "text": "wholemeal breadcrumbs (from 1 slice of bread)",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 1,
+        "assume": "USDA's slice of whole-wheat bread"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 44,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "1 egg, beaten",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-531",
+      "grams": 16,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon tomato purée",
+        "usda": 170459,
+        "portion": "tbsp",
+        "portionGrams": 16,
+        "count": 1,
+        "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 182,
+      "state": "raw",
+      "measure": {
+        "text": "1 extra large tomato, sliced",
+        "usda": 170457,
+        "portion": "large whole (3\" dia)",
+        "portionGrams": 182,
+        "count": 1,
+        "assume": "USDA's largest whole tomato weight (large)"
+      }
+    },
+    {
+      "food": "ciqual:20238",
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 red onion, sliced",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium, weighed as USDA's onion"
+      }
+    },
+    {
+      "food": "usda:174090",
+      "alt": [
+        "cofid:11-986"
+      ],
+      "grams": 224,
+      "state": "as sold",
+      "measure": {
+        "text": "4 wholemeal rolls",
+        "usda": 174090,
+        "portion": "roll",
+        "portionGrams": 56,
+        "count": 4,
+        "assume": "taken as USDA's whole-wheat hamburger roll"
+      }
+    }
+  ],
+  "steps": [
+    "Chop the onion finely, then mix it with the beans, mince, breadcrumbs, chilli powder, egg and tomato purée.",
+    "Shape into 4 burgers and chill until needed.",
+    "Barbecue or grill for 5 to 7 minutes on each side, and serve in the rolls with the tomato, red onion and lettuce."
+  ],
+  "notCounted": [
+    {
+      "text": "2 teaspoons mild chilli powder, or to taste",
+      "why": "spice"
+    },
+    {
+      "text": "lettuce leaves",
+      "why": "no amount given"
+    }
+  ]
+}

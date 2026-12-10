@@ -36,6 +36,13 @@ FL_OZ_ML = 29.57353
 UNIT_ML = {"fl oz": FL_OZ_ML, "cup": 8 * FL_OZ_ML, "cup (8 fl oz)": 8 * FL_OZ_ML, "tbsp": FL_OZ_ML / 2,
            "tablespoon": FL_OZ_ML / 2, "tsp": FL_OZ_ML / 6}
 
+# Amounts a published recipe gives without a size (owner, 10 Dec 2026), each from a cited source (references.json):
+# a handful of chopped vegetables is 40 g, the low end of Luxembourg's "2 handfuls of ... chopped vegetables" = 80-100 g
+# (European Commission, Knowledge4Policy table of fruit and vegetable guidelines); a tin with no size is 400 g, the
+# British Nutrition Foundation's "half a standard can (200g)" of baked beans, taken for any tin (stated on the recipe).
+RULE_GRAMS = {"handful": 40, "tin": 400}
+RULE_REFS = {"handful": "ec-k4p-fbdg-fv", "tin": "bnf-find-your-balance"}
+
 STATES = ("raw", "dry", "cooked", "as sold")
 DIET_RANK = {"meat": 0, "vegetarian": 1, "vegan": 2}   # the most restrictive ingredient decides the recipe's diet
 COOKED_WORDS = re.compile(r"\b(cooked|boiled|roasted|steamed|baked|grilled|fried|stewed|toasted)\b", re.I)
@@ -111,30 +118,37 @@ def key_of(f: dict, table: str) -> str:
 
 
 def load_foods(folder: Path = FOODS) -> dict:
-    """Every food the Planner's food lists hold (not the Food Finder's extra foods), by recipe key."""
+    """Every food in the tables, by recipe key: the Planner's food lists, then the Food Finder's other foods (marked
+    "more": a recipe may name one, such as gravy granules, but a Blended food's members are only looked up among the
+    Planner's foods)."""
     tables = json.loads((folder / "tables.json").read_text(encoding="utf-8"))
     tables = tables if isinstance(tables, list) else tables["tables"]
     out = {}
     for t in tables:
-        path = folder / ("foods.json" if t["id"] == "usda" else f"foods-{t['id']}.json")
-        if not path.exists():
-            continue
-        for f in json.loads(path.read_text(encoding="utf-8"))["foods"]:
-            k = key_of(f, t["id"])
-            if k:
-                out[k] = {**f, "table": t["id"]}
+        for name, more in ((t["basic"], False), (t["more"], True)):
+            path = folder / name
+            if not path.exists():
+                continue
+            for f in json.loads(path.read_text(encoding="utf-8")).get("foods", []):
+                k = key_of(f, t["id"])
+                if k and k not in out:
+                    out[k] = {**f, "table": t["id"], **({"more": True} if more else {})}
     return out
 
 
 def table_files(folder: Path = FOODS) -> list[tuple[str, dict]]:
-    """Each single table's Planner food file (not the Blended table), as (table id, the file's JSON)."""
+    """Each single table's foods (Planner and Food Finder files; not the Blended table), as (table id, the file's JSON)."""
     tables = json.loads((folder / "tables.json").read_text(encoding="utf-8"))
     tables = tables if isinstance(tables, list) else tables["tables"]
     out = []
     for t in tables:
-        path = folder / ("foods.json" if t["id"] == "usda" else f"foods-{t['id']}.json")
-        if t["id"] != "blend" and path.exists():
-            out.append((t["id"], json.loads(path.read_text(encoding="utf-8"))))
+        if t["id"] == "blend":
+            continue
+        files = [json.loads((folder / n).read_text(encoding="utf-8")) for n in (t["basic"], t["more"]) if (folder / n).exists()]
+        if files:
+            if any(f.get("keys") != files[0]["keys"] for f in files):
+                raise RecipeError(f"{t['id']}: the Planner and Food Finder files have different value keys")
+            out.append((t["id"], {**files[0], "foods": [f for d in files for f in d.get("foods", [])]}))
     return out
 
 
@@ -155,7 +169,7 @@ def ingredient_foods(recipes: list[dict], folder: Path = FOODS) -> dict:
         foods = []
         for f in data["foods"]:
             k = key_of(f, table)
-            if k in wanted:
+            if k in wanted and k not in {x["id"] for x in foods}:
                 foods.append({**f, "id": k})
         if foods:
             out[table] = {"table": table, "keys": data["keys"], "labels": data.get("labels", {}),
@@ -180,8 +194,14 @@ def measure_grams(meas: dict, where: str) -> float | None:
     A drained tin given by its weight ("400g tinned chickpeas, drained") is that weight times the share of a tin's
     contents that USDA found left after draining the same food ("tin": its grams, and USDA's drained and total can
     weights with their FDC ids and portion names)."""
+    if "rule" in meas:   # an amount without a size: the cited weight for it (RULE_GRAMS)
+        if meas["rule"] not in RULE_GRAMS or not isinstance(meas.get("count"), (int, float)) or meas["count"] <= 0:
+            raise RecipeError(f"{where}: 'rule' must be one of {sorted(RULE_GRAMS)}, with a positive count")
+        return meas["count"] * RULE_GRAMS[meas["rule"]]
     if "tin" in meas:   # a tin of a stated weight, drained: that weight times USDA's drained share for the food
         tin = meas["tin"]
+        if tin.get("unsized") and tin.get("grams") != RULE_GRAMS["tin"] * tin.get("count", 1):
+            raise RecipeError(f"{where}: a tin with no size counts as {RULE_GRAMS['tin']} g each")
         try:
             net, drained, total = tin["grams"], tin["drained"]["grams"], tin["total"]["grams"]
         except (KeyError, TypeError):
@@ -249,13 +269,13 @@ def build_one(src: dict, foods: dict, rules: dict | None = None, refs: dict | No
         # A Blended food's member records, where the Planner lists them, are further alternatives.
         for k in list(keys):
             for m in (foods[k].get("src") or {}).get("members", []) if foods[k]["table"] == "blend" else []:
-                if m.lower() in foods and m.lower() not in keys:
+                if m.lower() in foods and not foods[m.lower()].get("more") and m.lower() not in keys:
                     keys.append(m.lower())
         if ing.get("cookedInRecipe") and not published:
             raise RecipeError(f"{where}: 'cookedInRecipe' is only for published recipes, whose method cooks it")
         for k in keys:
             check_state(foods[k], ing["state"], f"{where} ({k})")
-            diet = min(diet, DIET_RANK[foods[k]["diet"]])
+            diet = min(diet, DIET_RANK.get(foods[k]["diet"], 0))   # "unknown" (no diet given): as meat
             kinds |= kinds_of(foods[k], ing["state"], bool(ing.get("cookedInRecipe")))
         out = {"food": keys[0], "alt": keys[1:], "name": food["name"], "grams": ing["grams"], "state": ing["state"]}
         if ing.get("cookedInRecipe"):
