@@ -9,9 +9,12 @@ interface Props { r: Row; band?: Band; milestone?: string; span?: Span; kinds?: 
 const { r, band, milestone, span = SPAN_0_2, kinds = KINDS } = Astro.props;
 const pct = (m: number) => pctOn(m, span);
 const wid = (len: number) => pctOn(span.from + len, span);
-const gridStep = span.to - span.from > 24 ? 6 : 3;
-// Labelled lines: the same step as the month axis in Scale.astro (every 6 months on 0 to 2, every 12 on 2 to 5).
+const gridStep = span.years ? 12 : span.to - span.from > 24 ? 6 : 3;
+// Labelled lines: the same step as the month axis in Scale.astro (every 6 months on 0 to 2, every 12 on 2 to 5);
+// on a scale in years, a line every year and a phone label every 2 years.
 const labelStep = gridStep * 2;
+const unit = span.years ? "years" : "months";
+const shown = (g: number) => span.years ? g / 12 : g;
 const { cite } = referencesFor(references);
 const every = (step: number) => Array.from({ length: (span.to - span.from) / step + 1 }, (_, i) => span.from + i * step);
 // Ages given in weeks are drawn at weeks / (52/12) months; the row's text keeps the weeks as printed.
@@ -40,7 +43,7 @@ const drawn = Boolean(r.range || r.points?.length || r.seekAt?.length || wk);
         {(r.seekAt ?? []).map((p) => <i class="seekm" style={`left:${pct(p)}`}></i>)}
       </div>
       <div class="ticks sans" aria-hidden="true">
-        {every(labelStep).map((g, i, all) => <span class={i === 0 ? "first" : i === all.length - 1 ? "last" : undefined} style={`left:${pct(g)}`}>{i === all.length - 1 ? `${g} months` : g}</span>)}
+        {every(labelStep).map((g, i, all) => <span class={i === 0 ? "first" : i === all.length - 1 ? "last" : undefined} style={`left:${pct(g)}`}>{i === all.length - 1 ? `${shown(g)} ${unit}` : shown(g)}</span>)}
       </div>
     </>) : (
       <div class="track none" data-span={span.label} aria-hidden="true"><span class="nonum">{r.undrawn ?? "no single age given"}</span></div>

@@ -1,9 +1,9 @@
 ---
 // The legend and the month axis drawn above a list of rows.
 import { SPAN_0_2, pctOn, type Span } from "../web/milestones.ts";
-interface Props { band?: boolean; span?: Span }
-const { band, span = SPAN_0_2 } = Astro.props;
-const step = span.to - span.from > 24 ? 12 : 6;
+interface Props { band?: boolean; span?: Span; seekLabel?: string }
+const { band, span = SPAN_0_2, seekLabel = 'a "seek advice if not by" age' } = Astro.props;
+const step = span.years || span.to - span.from > 24 ? 12 : 6;
 const every = Array.from({ length: (span.to - span.from) / step + 1 }, (_, i) => span.from + i * step);
 ---
 <p class="legend sans small" aria-hidden="true">
@@ -11,11 +11,11 @@ const every = Array.from({ length: (span.to - span.from) / step + 1 }, (_, i) =>
   <span><i class="lg bar"></i> a range the body gives</span>
   {span.from === 0 && <span><i class="lg tick"></i> WHO's 50th and 90th percentiles</span>}
   <span><i class="lg pt"></i> a single age</span>
-  <span><i class="lg seekm"></i> a "seek advice if not by" age</span>
+  <span><i class="lg seekm"></i> {seekLabel}</span>
 </p>
 <div class="axis sans" aria-hidden="true">
-  <div class="axis-in">{every.map((g) => <span style={`left:${pctOn(g, span)}`}>{g}</span>)}</div>
-  <span class="axis-unit">months</span>
+  <div class="axis-in">{every.map((g) => <span style={`left:${pctOn(g, span)}`}>{span.years ? g / 12 : g}</span>)}</div>
+  <span class="axis-unit">{span.years ? "years" : "months"}</span>
 </div>
 
 <style>
