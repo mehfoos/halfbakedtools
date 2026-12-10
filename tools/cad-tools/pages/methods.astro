@@ -53,6 +53,12 @@ const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
     <li><strong>Outer skin:</strong> every shown CAD face is drawn in its own flat colour and viewed with parallel projection from 70 or 256 directions (the six axis directions plus directions spread evenly over a sphere), at 768 or 1,024 pixels square. Faces whose colour appears in any view are kept, placed, and sewn together where their edges meet (tolerance: 0.001% of the model's size, at least 0.001 mm). Everything else, including hidden parts, is dropped. The result is one part called "Outer skin".</li>
     <li><strong>Filled solid:</strong> the solids of the shown parts are placed and fused into one with OpenCascade's Boolean fuse. Each resulting solid keeps only its outer shell, which fills internal voids; a solid lying inside another is dropped. The result is one part called "Filled solid".</li>
   </ul>
+  <h3>Several files</h3>
+  <ul class="prose">
+    <li><strong>Add file</strong> reads another STEP file into the open model. It is put beside the rest: moved along X so that it starts 5% of the model's length past its end. The Place tab moves and turns a whole file: turns are about the file's own origin, first about X, then Y, then Z (fixed axes), followed by the move. The parts inside a file keep their own positions.</li>
+    <li>Saved as STEP, each file stays its own assembly, placed at its position under one top assembly called "Combined assembly". Measuring, the envelope and the smallest box use the placed positions.</li>
+    <li>Open and Add file also read zipped files (.stpZ, which this tool saves by default, or .zip): the first STEP or mesh file inside is read.</li>
+  </ul>
   <h3>Views and video</h3>
   <ul class="prose">
     <li>A saved view keeps the camera's position and target and which parts are shown. Views are held in the page only, and are cleared when another file is opened.</li>
@@ -85,6 +91,7 @@ const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
 
   <h2>Changes</h2>
   <ul class="prose small">
+    <li><strong>10 December 2026:</strong> several STEP files in one model, each moved and turned as a whole and saved together; zipped files can be opened.</li>
     <li><strong>6 December 2026:</strong> saved views, a tour through them, a turntable, and a video of either.</li>
     <li><strong>6 December 2026:</strong> smallest rotated box around the shown parts.</li>
     <li><strong>5 December 2026:</strong> faster large assemblies: parts appear as they load, repeated parts are drawn once, small parts get fewer triangles, and the view is simplified while turning; a test model with 2000 repeated bolts; the timings panel is gone (timings go to the browser's console).</li>
