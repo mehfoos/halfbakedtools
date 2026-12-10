@@ -4,7 +4,9 @@ import type { App, Item } from "./app.ts";
 import type { Charts } from "./charts.ts";
 import { dataCaveat, foodNotes } from "./notices.ts";
 import { reportHtml } from "./report.ts";
-import { $, $$, esc, fmt } from "./dom.ts";
+import { $, $$, esc, fmt, int } from "./dom.ts";
+import { describeAmount } from "../solver.ts";
+import { exportContext, type ExportPart } from "./export.ts";
 
 // Amounts are shown in the food's own unit (grams, or e.g. eggs, slices) and stored in grams.
 export const unitAmount = (f: PlannerFood, grams: number) => (f.unit === "g" ? grams : grams / f.unitGrams);
@@ -13,12 +15,15 @@ export const startGrams = (f: PlannerFood) => (f.unit === "g" ? Math.min(100, f.
 export const unitLabel = (f: PlannerFood) => (f.unit === "g" ? "g" : `${f.unit}${f.unit.endsWith("h") ? "es" : "s"}`);
 const amountOf = (key: string, f: PlannerFood, grams: number) => ((f.per100g[key] ?? 0) * grams) / 100;
 
-export function setupBuilder(app: App, charts: Charts) {
+/** `onExport` runs "Export all as HTML" (suggested options and this day in one file). */
+export function setupBuilder(app: App, charts: Charts, onExport: () => void) {
   const { root } = app;
   const addSearch = $<HTMLInputElement>(root, "#addSearch");
   const addList = $<HTMLUListElement>(root, "#addList");
   const list = $(root, "#builderList");
   const result = $(root, "#builderResult");
+  const exportRow = $(root, "#builderExportRow");
+  $(root, "#exportBuild").addEventListener("click", () => onExport());
   const items = () => app.items(app.s.builder);
 
   /** The table of foods and amounts, then the day's results. */
@@ -27,6 +32,7 @@ export function setupBuilder(app: App, charts: Charts) {
     if (!its.length) {
       list.innerHTML = `<p class="small muted sans">No foods yet. Search above to add one, or press "Adjust in builder" on a suggested option.</p>`;
       result.innerHTML = "";
+      exportRow.hidden = true;
       return;
     }
     list.innerHTML = `<div class="table-scroll builder-table"><table><thead><tr><th>Food</th><th>Amount</th><th class="num">kcal</th><th class="num">Protein</th><th></th></tr></thead><tbody>${
@@ -37,10 +43,28 @@ export function setupBuilder(app: App, charts: Charts) {
         <td><button type="button" class="link" data-remove="${i}" aria-label="Remove ${esc(it.food.name)}">Remove</button></td></tr>`).join("")
     }</tbody></table></div><p class="sans small"><button type="button" class="link" id="clearBuilder">Clear all</button></p>`;
     renderResult(its);
+    exportRow.hidden = false;
   }
 
   function renderResult(its: Item[] = items()) {
     result.innerHTML = its.length ? `${dataCaveat(app)}<article class="result"><h3><span>Your day</span></h3>${reportHtml(app, charts, app.report(its, "hybrid"), its)}${foodNotes(app, its)}</article>` : "";
+  }
+
+  /** The day for "Export all as HTML": its foods and amounts, then the same results as on the page; null when it has no foods. */
+  function ownDay(): ExportPart | null {
+    const its = items();
+    if (!its.length) return null;
+    const rep = app.report(its, "hybrid");
+    const notes = document.createElement("div");
+    notes.innerHTML = dataCaveat(app);
+    const article = document.createElement("div");
+    article.innerHTML = `<article class="result"><h3><span>Your own day</span></h3>
+      <p class="small muted sans day-note">Made in "Build my own". Amounts are totals for the whole day.</p>
+      <ul class="ingredients">${its.map((i) => `<li><b>${esc(i.food.name)}</b> · ${esc(describeAmount(i.food, i.grams))} · <span class="kcal">${int(Math.round(((i.food.per100g.energy ?? 0) * i.grams) / 100))} kcal</span></li>`).join("")}</ul>
+      ${reportHtml(app, charts, rep, its, true)}
+      ${(() => { const n = foodNotes(app, its); return n ? `<details class="more"><summary>About these foods <span class="summary-note">sources, estimates and caveats</span></summary><div class="details-body">${n}</div></details>` : ""; })()}</article>`;
+    const ctx = exportContext(app, notes);
+    return { anchor: "own-day", name: "Your own day", summary: `${rep.metCount} of ${rep.minCount} checked targets met · ${int(Math.round(rep.energy))} kcal`, article: article.firstElementChild as HTMLElement, ctx, found: `Your own day: as it stood on ${ctx.when.toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" })}.` };
   }
 
   // Typing an amount updates that row and the results, without redrawing the table (which would lose the cursor).
@@ -113,5 +137,5 @@ export function setupBuilder(app: App, charts: Charts) {
   });
   addSearch.addEventListener("blur", () => setTimeout(() => (addList.hidden = true), 150));
 
-  return { render };
+  return { render, ownDay };
 }

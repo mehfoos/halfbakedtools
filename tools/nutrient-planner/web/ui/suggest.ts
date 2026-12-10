@@ -12,13 +12,14 @@ import { dietOk, avoidReason, portionFactor } from "../foods.ts";
 import { includedRecipesHtml } from "./recipes.ts";
 import { reportHtml } from "./report.ts";
 import { $, clampInt, esc, int } from "./dom.ts";
-import { exportContext, exportOption, type ExportContext } from "./export.ts";
+import { exportAll, exportContext, exportOption, type ExportContext, type ExportPart } from "./export.ts";
 
 /** `onAdjust(plan)` is called when the person presses "Adjust in builder" on an option. */
 /** What a food outside any recipe costs the search: about 2% of one target, so recipes come first and a loose food is used only where it clearly helps. */
 const LOOSE_FOOD_COST = 0.02;
 
-export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Plan, "items">) => void) {
+/** `ownDay()` gives the day in "Build my own" for "Export all", or null when it has no foods. */
+export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Plan, "items">) => void, ownDay: () => ExportPart | null) {
   const { root } = app;
   const results = $(root, "#results");
   // The search can be started from the top row or from the row below the options ("Suggest more"), so the person
@@ -112,6 +113,12 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     compareTicks.innerHTML = all.map(([k]) => `<label><input type="checkbox" value="${k}" ${hidden.has(k) ? "" : "checked"} /><span>${esc(nameOf(k))}</span></label>`).join("");
     const list = all.filter(([k]) => !hidden.has(k));
     if (!list.length) { compareGrid.innerHTML = `<p class="small muted sans">Tick an option above to compare it.</p>`; compareTable.innerHTML = ""; return; }
+    const c = compareHtml(list);
+    compareGrid.innerHTML = c.grid;
+    compareTable.innerHTML = c.table;
+  }
+  /** The grid of every target by option, and the table of foods and totals, for the options in `list`. */
+  function compareHtml(list: [number, Option][]) {
     const head = `<thead><tr><th scope="col"><span class="sr-only">Target</span></th>${list.map(([k, o]) => `<th scope="col">${esc(nameOf(k))}${o.gen !== gen ? '<br><span class="summary-note">earlier settings</span>' : ""}</th>`).join("")}</tr></thead>`;
     const keys = ORDER.filter((key) => list.some(([, o]) => { const r = o.rep.byKey.get(key); return r && (r.min !== undefined || r.max !== undefined) && r.status !== "unassessed"; }));
     const groupOf = (key: string) => GROUPS.find((g) => g.keys.includes(key))?.title ?? "Energy and main nutrients";
@@ -124,10 +131,10 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       const sign = any.min !== undefined ? "≥" : "≤";
       return `${sep}<tr><th scope="row">${esc(any.label)} <span class="summary-note">${sign}</span></th>${list.map(([, o]) => cell(o.rep.byKey.get(key))).join("")}</tr>`;
     }).join("");
-    compareGrid.innerHTML = `<p class="small muted sans">Share of each target (≥, minimums) or limit (≤, upper limits): <span class="c-ok key">✓ met</span> <span class="c-short key">↓ short</span> <span class="c-over key">▲ over a limit</span> <span class="c-unclear key">? can't confirm</span> <span class="c-na key">NA no data</span>. Tap or hover a cell for the amount.</p>
+    const grid = `<p class="small muted sans">Share of each target (≥, minimums) or limit (≤, upper limits): <span class="c-ok key">✓ met</span> <span class="c-short key">↓ short</span> <span class="c-over key">▲ over a limit</span> <span class="c-unclear key">? can't confirm</span> <span class="c-na key">NA no data</span>. Tap or hover a cell for the amount.</p>
       <div class="table-scroll"><table class="compare-grid">${head}<tbody>${rows}</tbody></table></div>`;
     const tr = (name: string, f: (o: Option) => string, cls = "") => `<tr><th scope="row">${name}</th>${list.map(([, o]) => `<td class="${cls}">${f(o)}</td>`).join("")}</tr>`;
-    compareTable.innerHTML = `<div class="table-scroll"><table class="compare">${head}<tbody>
+    const table = `<div class="table-scroll"><table class="compare">${head}<tbody>
       ${foodRows(list)}
       ${tr("Energy", (o) => `${int(Math.round(o.rep.energy))} kcal`, "num")}
       ${tr("Checked targets met", (o) => `${o.rep.metCount} of ${o.rep.minCount}`, "num")}
@@ -135,6 +142,26 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       ${tr("Over a limit", (o) => { const x = o.rep.rows.filter((r) => r.status === "over"); return x.length ? esc(x.map((r) => r.label).join(", ")) : "–"; })}
       ${tr("Can't confirm (some foods have no data)", (o) => (o.rep.unclear.length ? esc(o.rep.unclear.map((r) => r.label).join(", ")) : "–"))}
       </tbody></table></div>`;
+    return { grid, table };
+  }
+
+  /** A one-line summary of a report, for the exported file's contents list. */
+  const summaryOf = (rep: Report) => `${rep.metCount} of ${rep.minCount} checked targets met · ${int(Math.round(rep.energy))} kcal`;
+
+  /** "Export all as HTML": every option listed (in the order shown), then the day in "Build my own" if it has foods, then the comparison of all the options. */
+  function exportEverything() {
+    const parts: ExportPart[] = [];
+    for (const [k, o] of options) {
+      const article = results.querySelector(`article[data-plan="${k}"]`) as HTMLElement | null;
+      if (!article) continue;
+      const found = `${nameOf(k)}: found on ${o.ctx.when.toLocaleString("en-GB", { dateStyle: "long", timeStyle: "short" })}${o.gen !== gen ? ", with settings that have since changed" : ""}.`;
+      parts.push({ anchor: `option-${k}`, name: nameOf(k), summary: summaryOf(o.rep), article, ctx: o.ctx, found });
+    }
+    const own = ownDay();
+    if (own) parts.push(own);
+    const all = [...options.entries()];
+    const c = all.length > 1 ? compareHtml(all) : null;
+    exportAll(app, charts, parts, c ? `<p class="small muted sans">Values are as worked out when each option was found.${own ? ` ${esc(own.name)} is not in this comparison.` : ""}</p>${c.grid}${c.table}` : "");
   }
 
   /** One row per food, so a food in several options sits on the same line: foods in the most options first, then by name. */
@@ -333,8 +360,13 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     renderCompare();
   });
 
+  $(root, "#exportAll").addEventListener("click", exportEverything);
+
   return {
     markStale,
+    exportEverything,
+    /** How many suggested options are listed. */
+    count: () => options.size,
     /** Show the settings in the controls and clear any results (start-up and after importing settings). */
     reset() {
       nIn.value = String(app.s.n);

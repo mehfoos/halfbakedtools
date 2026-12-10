@@ -93,6 +93,8 @@ const tool = `${base}tools/nutrient-planner/`;
             <div id="compareGrid"></div>
             <div id="compareTable"></div>
             <p class="small muted sans">Options last until you close or reload the page; they are not saved.</p>
+            <p class="export-row sans"><button type="button" id="exportAll">Export all as HTML</button></p>
+            <p class="small muted sans">One file to keep and open offline: every option listed above, your own day from “Build my own” if it has foods, and this comparison, with their charts, show/hide sections, recipes and references. Delete any option you don't want first (bin button).</p>
           </section>
         </div>
 
@@ -105,6 +107,10 @@ const tool = `${base}tools/nutrient-planner/`;
           </div>
           <div id="builderList"></div>
           <div id="builderResult"></div>
+          <div id="builderExportRow" hidden>
+            <p class="export-row sans"><button type="button" id="exportBuild">Export all as HTML</button></p>
+            <p class="small muted sans">One file to keep and open offline: this day and every option listed under “Suggest foods for me”, with their charts, show/hide sections, recipes and references.</p>
+          </div>
         </div>
       </section>
 

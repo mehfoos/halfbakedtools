@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { EXPORT_CSP, citedIds, cleanCss, exportFileName, inert, offlinePage, referenceListHtml } from "./export.ts";
+import { EXPORT_CSP, allFileName, citedIds, fontFaceCss, cleanCss, exportFileName, inert, offlinePage, referenceListHtml, sameForAll } from "./export.ts";
 
 const ref = (id: string) => `<a class="cite" href="#ref-${id}">[x]</a>`;
 
@@ -50,8 +50,37 @@ test("file name has the option and the date", () => {
   assert.equal(exportFileName(2, new Date("2026-12-05T13:00:00Z")), "nutrient-plan-option-2-2026-12-05.html");
 });
 
+test("export all: file name has the number of options and the date", () => {
+  assert.equal(allFileName(3, new Date("2026-12-10T13:00:00Z")), "nutrient-plans-3-options-2026-12-10.html");
+  assert.equal(allFileName(1, new Date("2026-12-10T13:00:00Z")), "nutrient-plans-1-option-2026-12-10.html");
+});
+
+test("export all: settings are shown once only when every option has the same", () => {
+  assert.equal(sameForAll(["a", "a"]), true);
+  assert.equal(sameForAll(["a", "b"]), false);
+  assert.equal(sameForAll([]), false);
+});
+
+test("fonts go inside the file as data: addresses only, with their licence", () => {
+  const css = fontFaceCss([
+    { family: "Alegreya", style: "normal", weight: 400, adjust: 102, url: "data:font/woff2;base64,d09GMgAB" },
+    { family: "X", style: "normal", weight: 400, adjust: 100, url: "https://e.com/x.woff2" },
+    { family: "Y", style: "normal", weight: 400, adjust: 100, url: "/x.woff2" },
+  ]);
+  assert.ok(css.includes('src: url("data:font/woff2;base64,d09GMgAB")'));
+  assert.ok(!/e\.com|"\/x\.woff2/.test(css));
+  assert.ok(css.includes("SIL Open Font License"));
+  assert.equal(fontFaceCss([]), "");
+  assert.ok(EXPORT_CSP.includes("font-src data:"));
+});
+
+test("the exported page asks for light colours", () => {
+  const page = offlinePage({ title: "t", css: "", rootId: "planner", body: "", references: "" });
+  assert.ok(page.includes('<meta name="color-scheme" content="light">') && page.includes("color-scheme: light"));
+});
+
 test("the export sends nothing: no fetch, XHR, beacon or socket in the export code", () => {
-  for (const f of ["./export.ts", "./ui/export.ts"]) {
+  for (const f of ["./export.ts", "./ui/export.ts", "./ui/export-fonts.ts"]) {
     const src = readFileSync(new URL(f, import.meta.url), "utf8");
     assert.ok(!/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource/.test(src), f);
   }

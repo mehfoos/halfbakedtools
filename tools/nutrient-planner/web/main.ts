@@ -107,12 +107,12 @@ export async function start(root: HTMLElement) {
 
   const you = setupYou(app, changed);
   const foodList = setupFoodList(app, foodsToggled, () => changed({ foods: true }));
-  const builder = setupBuilder(app, charts);
+  const builder = setupBuilder(app, charts, () => suggest.exportEverything());
   const suggest = setupSuggest(app, charts, (plan) => {
     app.s.builder = plan.items.map((i) => ({ id: i.id, grams: i.grams }));
     setMode("build");
     $(root, "#h-plan").scrollIntoView({ behavior: "smooth", block: "start" });
-  });
+  }, () => builder.ownDay());
   $$<HTMLInputElement>(root, 'input[name="mode"]').forEach((r) => r.addEventListener("change", () => setMode(r.value as Settings["mode"])));
 
   // Draw everything from the settings: at start-up, and again after settings are imported from a file.

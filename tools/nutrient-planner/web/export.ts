@@ -3,8 +3,8 @@
 // content security policy that blocks every connection, so opening it later loads nothing from anywhere. Links to
 // sources stay as ordinary links: they work when the reader is online and chooses to follow one.
 
-/** The policy of an exported page: no scripts, no fetching, no frames; only its own inline styles and data: images. */
-export const EXPORT_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'";
+/** The policy of an exported page: no scripts, no fetching, no frames; only its own inline styles, and data: images and fonts. */
+export const EXPORT_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'";
 
 /** The reference ids cited in some HTML (`cite()` writes `href="#ref-<id>"`), each once, in order of first citation. */
 export function citedIds(html: string): string[] {
@@ -43,6 +43,18 @@ export function inert(html: string): string {
       .replace(/(href|src)\s*=\s*"\s*javascript:[^"]*"/gi, '$1="#"'));
 }
 
+/** One font face held inside the file. `url` must be a data: address (anything else is left out, so the file loads nothing). */
+export type FontFace = { family: string; style: "normal" | "italic"; weight: number; adjust: number; url: string };
+
+/** @font-face rules for fonts held inside the file, with the licence they are shared under. */
+export function fontFaceCss(faces: FontFace[]): string {
+  const ok = faces.filter((f) => /^data:(font\/woff2|application\/octet-stream|application\/font-woff2);base64,[A-Za-z0-9+/=]+$/.test(f.url));
+  if (!ok.length) return "";
+  return `/* Fonts: Alegreya (Copyright 2011 The Alegreya Project Authors) and Alegreya Sans (Copyright 2013 The Alegreya Sans
+   Project Authors), under the SIL Open Font License 1.1, https://openfontlicense.org */
+${ok.map((f) => `@font-face { font-family: "${f.family}"; font-style: ${f.style}; font-weight: ${f.weight}; size-adjust: ${f.adjust}%; src: url("${f.url}") format("woff2"); }`).join("\n")}`;
+}
+
 export type ExportParts = {
   title: string;        // the page title, e.g. "Nutrient plan, option 2"
   css: string;          // from cleanCss
@@ -62,15 +74,22 @@ export function offlinePage(p: ExportParts): string {
 <meta http-equiv="Content-Security-Policy" content="${EXPORT_CSP}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light">
 <title>${escText(p.title)}</title>
 <style>
 ${p.css}
 /* Exported page only */
+html { color-scheme: light; background: #fff; }
 body { margin: 0; }
 .export-page { max-width: 60rem; margin: 0 auto; padding: 1rem 1rem 3rem; }
 .export-page .references { font-size: .9rem; padding-left: 2.2rem; }
 .export-page .references li { margin: .4rem 0; overflow-wrap: anywhere; }
 .export-page .ref-meta { display: block; }
+.export-page .export-part { border-top: 2px solid var(--line, #c9c5a8); margin-top: 2rem; padding-top: .5rem; }
+.export-page .export-part > .result { margin-top: .5rem; }
+.export-page .export-option-title { margin: 0 0 8px; }
+.export-page .export-contents ol { padding-left: 1.6rem; }
+.export-page .export-contents li { margin: .25rem 0; }
 </style>
 </head>
 <body>
@@ -85,3 +104,9 @@ ${p.references ? `<section aria-labelledby="h-refs"><h2 id="h-refs">References</
 
 /** The file name: "nutrient-plan-option-2-2026-12-05.html". */
 export const exportFileName = (k: number, date: Date) => `nutrient-plan-option-${k}-${date.toISOString().slice(0, 10)}.html`;
+
+/** The file name of "Export all": "nutrient-plans-3-options-2026-12-10.html". */
+export const allFileName = (n: number, date: Date) => `nutrient-plans-${n}-option${n === 1 ? "" : "s"}-${date.toISOString().slice(0, 10)}.html`;
+
+/** Whether every value is the same (so it can be shown once for all options rather than under each). */
+export const sameForAll = (xs: string[]) => xs.length > 0 && xs.every((x) => x === xs[0]);

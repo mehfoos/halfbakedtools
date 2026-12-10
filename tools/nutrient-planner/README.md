@@ -8,6 +8,8 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 
 ## Status and next (10 Dec 2026)
 
+- **10 Dec 2026, "Export all as HTML" (branch `nutrient-export-all`, not live, awaiting the owner's OK on a sample file):** one offline file with every suggested option listed, the "Build my own" day if it has foods, and the comparison table; each keeps its show/hide sections, charts, recipes and references. Exported files now embed the site's fonts. See DECISIONS 2026-12-10.
+
 - **10 Dec 2026, cooking note on recipes (owner approved the preview 10 Dec, https://claude.ai/artifact/RReJEGsxCRstdyBnRmBNQ8):** a star on each recipe's values points to one note under the recipes saying foods are counted as weighed and cooking losses are not taken off; methods page recipe count fixed (46).
 - **8 Dec 2026, biotin, molybdenum and chloride, fat and carbohydrate ranges, closest option (owner approved preview v17, https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ):**
   the three nutrients are read from the tables that give them, blended, with US, EU and UK targets from the archived
@@ -32,7 +34,7 @@ visitors build their own day and see how it measures up. Live at https://halfbak
   search about 3 s instead of timing out; batches 5 to 12: 46 published recipes); preview used for approval:
   https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ (version 14; build with `SITE_BASE="/__BASE__/"`, relative paths).
   A vegan day now finds a recipe combination (about 2 s); EU defaults and a vegan man of 60 still reach the 10 s limit.
-- **Export to HTML (5 Dec, 14:00):** "Export plan as HTML" in a "More" menu on each suggested option (one offline file: foods, results, recipes, notes, settings, cited references; no scripts, a policy blocking all loads). Owner approved the sample file; in a pull request. Not yet offered for "Build my own".
+- **Export to HTML (5 Dec, 14:00):** "Export plan as HTML" in a "More" menu on each suggested option (one offline file: foods, results, recipes, notes, settings, cited references; no scripts, a policy blocking all loads). Owner approved the sample file; live since 5 Dec. "Build my own" is covered by "Export all as HTML" (10 Dec, above).
 - **Owner's copies (6 Dec):** every recipe page has a filed owner's copy; none is pending. Each recipe's ingredient
   lines and servings have been compared with its page in the owner's Chrome and match (batch 12 on 6 Dec).
 - **Not doing (5 Dec):** cooking losses for recipe vitamins. Recipes keep the tables' raw values, as the methods page
@@ -101,7 +103,7 @@ analysis.ts      a day's foods measured against the targets (met, short, over, n
 chart-axes.ts    a day's report -> the axes of the radar charts
 radar.ts         draws a radar chart as SVG
 state.ts         settings: defaults, link encoding, file export/import, opt-in remembering
-export.ts        "Export plan as HTML": the offline page (policy, reference list, making markup inert)
+export.ts        "Export plan as HTML" / "Export all as HTML": the offline page (policy, reference list, fonts, making markup inert)
 *.test.ts        tests (run with `npm test`)
 finder.ts        Food Finder's entry point (main.ts is the Planner's)
 ui/boot.ts       start-up shared by the pages: load the data, then create the state and charts
@@ -114,7 +116,8 @@ ui/report.ts     a day's results as HTML (used by both modes)
 ui/charts.ts     charts on the page: zoom, compare, "which foods provide" tables
 ui/notices.ts    advice and caveats shown with results, each with its reference
 ui/share.ts      copy link, export/import, remember on this device
-ui/export.ts     "Export plan as HTML" on a suggested option: gathers the option, settings and references
+ui/export.ts     "Export plan as HTML" (one option) and "Export all as HTML" (every option and the builder's day): gathers them, settings and references
+ui/export-fonts.ts the site's fonts as data: addresses, loaded only when someone exports
 ui/dom.ts        small helpers: element lookup, escaping, number formatting
 ui/page.css      the pages' styles (shared)
 ```
