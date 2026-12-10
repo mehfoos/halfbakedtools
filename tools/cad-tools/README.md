@@ -12,7 +12,7 @@ View STEP files in 3D and measure them from the exact CAD geometry, all inside t
   a size target. Shrink-wrap: outer skin (hollow) or filled solid. Large assemblies: streamed drawing (tree first, parts biggest first), instanced repeated parts, size-aware
   triangles, simplified view while turning, no redrawing when idle. Engine runs in a sandboxed frame; an offline
   single-file copy (`pages/offline.astro`, about 31 MB) can be downloaded and run from disk.
-- **Next:** Firefox check (owner, on their computer; only Chromium here); Draco/meshopt compression only if the owner OKs a new package (site change). Plan: https://claude.ai/artifact/BMYra8vj43AtA88BUduojY
+- **Next:** Firefox check skipped for now (owner, 10 Dec); when any browser is checked, update the "Browsers" line on the methods page (the only place the page says it); Draco/meshopt compression only if the owner OKs a new package (site change). Plan: https://claude.ai/artifact/BMYra8vj43AtA88BUduojY
 - **Known gaps:** viewer and offline copy checked in Chrome and (by the owner) Safari on Mac; Firefox not yet; real single STEP files checked by the owner; large real assemblies not yet; shrink-wrap is slow and can fail on
   complex models (the page says so); IGES skipped.
 

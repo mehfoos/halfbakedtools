@@ -73,7 +73,8 @@ const lic = (f: string) => `${base}tools/cad-tools/vendor/licenses/${f}`;
   </ul>
 
   <h2>What has been checked</h2>
-  <p>On 5 December 2026 in Chrome 158 (headless) and in Node with the same engine, against values worked out by hand from the test models' construction: the plate's envelope (100 × 60 × 10 mm), holes (Ø6, Ø10, Ø8 with depths 10, 10 and 5 mm), corner arcs (R5, 90°), top face area (5,736.637 mm²: 6,000 − 4 × (25 − 25π/4) − 4 × 9π − 25π − 16π) and volume (57,617.699 mm³); the inch file read back in mm; filling the four Ø6 holes adding exactly 4 × 9π × 10 mm³; the closed housing shrink-wrapped to its 6 outside faces, and filled to one 60 mm cube. These checks run in <code>npm test</code>. Other browsers, real phones and real-world files are not yet checked.</p>
+  <p>On 5 December 2026 in Chrome 158 (headless) and in Node with the same engine, against values worked out by hand from the test models' construction: the plate's envelope (100 × 60 × 10 mm), holes (Ø6, Ø10, Ø8 with depths 10, 10 and 5 mm), corner arcs (R5, 90°), top face area (5,736.637 mm²: 6,000 − 4 × (25 − 25π/4) − 4 × 9π − 25π − 16π) and volume (57,617.699 mm³); the inch file read back in mm; filling the four Ø6 holes adding exactly 4 × 9π × 10 mm³; the closed housing shrink-wrapped to its 6 outside faces, and filled to one 60 mm cube. These checks run in <code>npm test</code>.</p>
+  <p><strong>Browsers:</strong> the viewer and the offline copy work in Chrome (checked with every change) and in Safari on a Mac (checked by the site's owner, 5 December 2026), and real single STEP files open as expected. Not yet checked: Firefox, real phones, and large real assemblies.</p>
 
   <h2>Limitations</h2>
   <ul class="prose">
