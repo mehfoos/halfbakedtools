@@ -5,6 +5,7 @@ import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
 import { SECTIONS, KINDS, MAX_MONTHS, BANDS, AREAS, pct } from "../web/milestones.ts";
 import { SECTIONS_2_5, BANDS_2_5 } from "../web/older.ts";
+import { SECTIONS_PUB } from "../web/puberty.ts";
 const { cite } = referencesFor(references);
 // Principle 3 (AGENTS.md): the method in enough detail to reproduce every row by hand. Lists and counts below are
 // read from web/milestones.ts at build time, so this page can't drift from the tool.
@@ -15,11 +16,13 @@ const general = [...new Set(rows.filter((r) => r.general).map((r) => r.body))];
 const dated = [...new Set(rows.filter((r) => r.seekAt).map((r) => r.body))];
 const rows25 = SECTIONS_2_5.flatMap((s) => s.rows);
 const bodies25 = [...new Set(rows25.map((r) => r.body))];
+const rowsPub = SECTIONS_PUB.flatMap((s) => s.rows);
+const bodiesPub = [...new Set(rowsPub.map((r) => r.body))];
 const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
 ---
 <ToolLayout slug="milestone-age-finder" page="methods">
   <h1>Methods and sources</h1>
-  <p class="lede">How the ages on the Milestones and By age pages were chosen, what each label means, what was checked and what was not.</p>
+  <p class="lede">How the ages on the Milestones, By age and Puberty pages were chosen, what each label means, what was checked and what was not.</p>
 
   <h2>Inputs and defaults</h2>
   <p>There are none. The tool asks nothing about a child, keeps no ticks or scores and gives no verdict. The first page shows the rows arranged by age band; the page by milestone shows the same rows arranged by milestone. The view by age was added at the owner's request (6 Dec 2026), and made the first page on 7 Dec 2026, with a notice that it is not a checklist, because a list read by age can be taken as one. CDC says its own milestones are not developmental guidelines or standards and should not be used as screening or diagnostic tools <Fragment set:html={cite("cdc-checklists-key-points")} />.</p>
@@ -39,7 +42,7 @@ const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -
     <table>
       <thead><tr><th>Label</th><th>Meaning</th><th>Used for</th></tr></thead>
       <tbody>
-        {Object.entries(KINDS).map(([k, v]) => (
+        {Object.entries(KINDS).filter(([k]) => used(k).length).map(([k, v]) => (
           <tr><td>{v.label}</td><td>{v.meaning}</td><td>{used(k).join("; ")}</td></tr>
         ))}
       </tbody>
@@ -58,6 +61,13 @@ const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -
   <p><strong>Kinds of age.</strong> HSE's page says both that its ages are "an average" and that most children should be meeting these milestones, and it heads each list "Most children will reach certain milestones by age 3 years" (and 4, 5). Because each list is a "by this age" statement, its rows here are labelled "Most can at this age"; on the birth to 2 years pages, where HSE gives single ages for single skills, they are labelled "Average". It words many items as what a child "may" do; the rows keep its "may". Health New Zealand's speech table marks some skills as ones most children achieve by the age shown, and these are labelled "Most can at this age"; its items without that mark are named in the rows but not drawn. Its B4 School Check is drawn at around 4 to 5 years, the age the book gives for the vision and hearing screening done as part of that check <Fragment set:html={cite("healthnz-he7012")} />.</p>
   <p><strong>Seek advice.</strong> One body gives an age to seek advice that matches a skill here: HSE's list for 5 years says to contact the GP or public health nurse if the child cannot hop 5 times on 1 leg or cannot stand on 1 leg for 5 seconds, so a diamond is drawn at 5 years on those two HSE rows. HSE's other reasons to contact the GP (for example, a child who cannot run or jump at 3 years) and the AAP's signs to raise do not match a skill exactly, and are named in the rows or under each list <Fragment set:html={cite("hse-milestones-3-5y", "aap-milestones-3-4y")} />.</p>
   <p><strong>Left out.</strong> Skills given by fewer than three of these bodies, or not one skill across them: skipping, walking heel to toe, using scissors, writing letters, doing buttons, brushing teeth, saying their name and address, rules, and words about time. Toilet training is covered by the Parenting Advice Finder. HSE's page on communication from 2 to 5 years gives tips, not ages <Fragment set:html={cite("hse-communication-2-5y")} />. UNICEF's milestone pages stop at 2 years.</p>
+
+  <h2>The puberty page</h2>
+  <p>A separate page shows when {bodiesPub.length} bodies say puberty starts in girls and in boys, and when the first period comes: {rowsPub.length} rows in {SECTIONS_PUB.length} topics. The rules are the same as on the milestone pages: one row per body, never merged, with the body's own kind of age, drawn with the same bars, dots and diamonds. The owner chose a page in this tool, with the same symbols, on 10 December 2026. Its scale runs from 6 to 18 years and is labelled in years.</p>
+  <p><strong>Which bodies.</strong> {andList(bodiesPub)}. HSE's page says its content was supplied by the NHS and adapted for Ireland, so those two are not independent; their ages differ, and both are shown <Fragment set:html={cite("hse-early-delayed-puberty")} />. The Raising Children Network is an Australian parenting website that says it is supported by the Australian Government <Fragment set:html={cite("rcn-puberty-early-late")} />. One of the American Academy of Pediatrics' two pages is from its Section on Endocrinology and was last updated in 2014 <Fragment set:html={cite("aap-puberty-changes")} />. Its page on boys' development was read and gives no age for the start of puberty, so it was not saved. The Canadian Paediatric Society's page for girls about puberty could not be found at its address.</p>
+  <p><strong>Kinds of age.</strong> "Normal range" where the body says it is normal for puberty to start between two ages, or that it can start at any time between them; "Usual" where it says puberty usually or typically starts between them; "Average" for the body's own average. Where a body gives a range and an average, the range is the bar and the average is the dot. The Raising Children Network's typical ages (10 to 11 years for girls, 11 to 12 for boys) are in its rows and not drawn, so that its bar is its normal range, as for the other bodies.</p>
+  <p><strong>Seek advice.</strong> For puberty, a body's line on when to see a doctor can name an age that is early (signs before it) and one that is late (no signs by it). A diamond is drawn at each age in that line. The NHS, the Raising Children Network and 1177 say to speak to a doctor about early or late puberty and give the ages they call early or late, so those ages are in their lines. HSE gives one line for all children (before 8 years, or not started by 14 years), which is drawn; its own definitions of early and delayed puberty for girls and for boys are in the rows and are not drawn <Fragment set:html={cite("hse-early-delayed-puberty")} />.</p>
+  <p><strong>Left out.</strong> The order and timing of the other changes of puberty (body hair, growth spurt, voice), when growth stops, and puberty in children with a disability. The American Academy of Pediatrics' two pages give different averages for the first period: around 12 years in the United States (2019 page) and just before 13 (2014 page); only the first is drawn, and both are in the row <Fragment set:html={cite("aap-girls-puberty", "aap-puberty-changes")} />.</p>
 
   <h2>Missing data, assumptions and exclusions</h2>
   <ul class="prose">
@@ -82,6 +92,7 @@ const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -
     <li><strong>2 to 5 years, first pass, 7 December 2026.</strong> 18 milestones read from 9 new saved copies (HSE, 1177, UNICEF and the American Academy of Pediatrics) and from copies already used (CDC, Singapore, the Canadian Paediatric Society, Health New Zealand). Singapore's checklists were read as page images. Each new copy was downloaded again and its checksum matched.</li>
     <li><strong>2 to 5 years, independent check, 7 December 2026,</strong> by a separate session. It downloaded the 13 copies again (each checksum matched) and found no wrong age. Its findings were two HSE seek-advice lines, the age of Health New Zealand's B4 School Check, missed lines for pretend play, and labels; they were applied.</li>
     <li><strong>Social, hand skills and thinking, independent check, 7 December 2026,</strong> by a separate session. It downloaded the 17 copies again (each checksum matched) and found no wrong age. Its findings were missed rows (1177 hidden toy, Danish and Uruguayan hand to hand, Danish strangers, Health New Zealand smiling back and pincer grasp), missed lines and labels; all within these milestones were applied. Its note on Health New Zealand's speech table was applied afterwards, at the owner's request (see Changes).</li>
+    <li><strong>Puberty, first pass, 10 December 2026.</strong> Every age read from 7 new saved copies (the NHS, HSE, two American Academy of Pediatrics pages, two Raising Children Network pages and 1177); each copy was downloaded again and its checksum recorded from that download. Not yet checked by a separate reader.</li>
     <li><strong>Speech and language, independent check, 6 December 2026,</strong> by a separate session. It downloaded the copies again (each checksum matched) and found no wrong age. Its findings were a missed body (Health New Zealand's age checks, now added), missed lines, Singapore's general line, and labels; all were applied.</li>
   </ul>
   <Caveat kind="unverified">The changes made in answer to the 2 to 5 years check have not been checked again. The changes made in answer to the speech and language check, and to the social, hand skills and thinking check, have not been checked again. For movement, the changes made in answer to the independent check, and the short descriptions written for this page, have not been read against the copies a second time. One copy, a web page that only introduces Singapore's booklet, is too large to download for checking; nothing is taken from it.</Caveat>
@@ -90,7 +101,7 @@ const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -
   <ul class="prose">
     <li>An age here is what one body has published. It is not a deadline, a test or a statement about any one child, and the tool cannot tell you whether a child's development is as expected.</li>
     <li>The bodies' ages cannot be compared as bare numbers: they measure different things and define the skills differently. Read the label and the description in each row.</li>
-    <li>Only {SECTIONS.length} skills in {Object.keys(AREAS).length} areas, and only to 2 years. Later ages are not covered yet.</li>
+    <li>Only {SECTIONS.length} skills in {Object.keys(AREAS).length} areas to 2 years, {SECTIONS_2_5.length} from 2 to 5 years, and the start of puberty. Other ages after 5 years are not covered yet.</li>
     <li>The Danish, Uruguayan and New Zealand books were searched by keyword, and the pages cited and their neighbours were read; they were not read cover to cover, and words printed inside pictures could have been missed. Singapore's checklists after 22 months were not read.</li>
     <li>Sources not yet saved or read: the French child health record, a table page on 1177 about when children learn different movements, WHO's own account of its study, and HSE's page on babies born early.</li>
     <li>Pages change. Each reference gives the date it was read.</li>
@@ -99,6 +110,7 @@ const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -
 
   <h2>Changes</h2>
   <ul class="prose small">
+    <li><strong>10 December 2026:</strong> new page on when puberty starts, at the owner's request: the start of puberty in girls and in boys, and the first period, from 5 bodies.</li>
     <li><strong>7 December 2026:</strong> layout: the page by age is now the first page (the old by-age address sends you on); milestones are folded under clearer headings on every page; each body's general seek-advice line is shown once per page; the early-version, not-a-checklist and translation notes are in one "Read first" section.</li>
     <li><strong>7 December 2026:</strong> new pages for 2 to 5 years: 18 milestones in five areas, with their own scale and By age page.</li>
     <li><strong>7 December 2026:</strong> Health New Zealand's speech and language table (printed pp. 209 and 210) added to first words, pointing and joining two words, at the owner's request after the social check found it.</li>

@@ -5,7 +5,12 @@ side: one row per body, each with what that body means by its age, how it descri
 when to speak to a professional. It collates what bodies have published and adds no advice of its own. Ages are never
 averaged or merged, and the tool asks nothing about a child.
 
-## Status and next (7 Dec 2026)
+## Status and next (10 Dec 2026)
+
+- **Puberty page, built 10 Dec 2026 on branch `milestones-puberty`, waiting for the owner's preview OK and merge:**
+  `pages/puberty.astro`, data in `web/puberty.ts` (scale 6 to 18 years, labelled in years): start of puberty in
+  girls and in boys, and the first period; 12 rows from 5 bodies (NHS, HSE, AAP, Raising Children Network, 1177),
+  7 new owner's copies. First pass only; an independent check is next if the owner wants one.
 
 - **Readability round 3, live 7 Dec 2026 (PR 33):** week ages placed in the By age bands and drawn on the scale (converted at 52/12 weeks a month; text keeps weeks).
 - **Readability round 2, live since 7 Dec 2026 (owner: "go ahead"):** page by age
@@ -44,9 +49,9 @@ averaged or merged, and the tool asks nothing about a child.
   2. Read the bodies not yet read: Raising Children Network (Australia), the Spanish Association of Paediatrics, the
      handbooks of Brazil, Taiwan and Japan, other NHS pages. The AAP 2 year page, saved 7 Dec for the 2 to 5 pages,
      also gives ages for first words, two-word phrases and walking (birth to 2), not yet added there.
-  3. Later childhood (owner said to cover it, 7 Dec 2026): puberty timing first (usual age windows, and the ages at
-     which bodies say to seek advice for early or delayed puberty), then school age (5 to 12 years). Draft plan:
-     `milestones/later-childhood-plan.md` in the owner's project files. Needs the owner's Chrome to save pages.
+  3. Later childhood (owner said to cover it, 7 Dec 2026): puberty timing built 10 Dec 2026 (above); next, school
+     age (5 to 12 years). Draft plan: `milestones/later-childhood-plan.md` in the owner's project files. Needs the
+     owner's Chrome to save pages.
   4. Skills given by fewer than 3 bodies, birth to 5, are not covered.
 - **Root `README.md` row** for this tool: owner agreed 7 Dec 2026, added in the same PR as the second reading.
 - Re-check every row against the sources by 6 Dec 2027, or sooner if an error is reported.

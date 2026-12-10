@@ -1,0 +1,99 @@
+---
+// The puberty page: when bodies say puberty starts in girls and in boys, and when the first period comes. Each body's
+// own ages in a row of their own, with what that body means by them and a scale from 6 to 18 years, drawn with the same
+// bars, dots and diamonds as the milestone pages. Read from web/puberty.ts; nothing is calculated or merged.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import MRow from "../components/MRow.astro";
+import Scale from "../components/Scale.astro";
+import Folds from "../components/Folds.astro";
+import { SECTIONS_PUB, KINDS_PUB, SPAN_PUB } from "../web/puberty.ts";
+const { cite } = referencesFor(references);
+const base = import.meta.env.BASE_URL;
+const home = `${base}tools/milestone-age-finder/`;
+const methods = `${home}methods/`;
+const bodies = new Set(SECTIONS_PUB.flatMap((s) => s.rows.map((r) => r.body)));
+---
+<ToolLayout slug="milestone-age-finder" page="puberty">
+  <div class="ms-page">
+  <h1>When puberty starts</h1>
+  <p class="lede">The ages that {bodies.size} public health and professional bodies give for when puberty starts in girls and in boys, and for the first period, side by side. Each age is shown with what that body means by it, and with the body's own line on when to see a doctor. Milestones for younger children are on the <a href={home}>Milestones page</a>.</p>
+
+  <details class="read-first sans">
+    <summary>Read first: these ages are not a test</summary>
+    <div class="details-body">
+    <p class="notice">Every body listed here says the start of puberty varies widely from child to child. An age below is one body's figure, not a deadline. This page collates what bodies have published and adds no advice of its own. It is not medical advice. If you are worried about your child's puberty, the bodies say to speak to your GP or doctor.</p>
+    <Caveat kind="alpha">Early version: {SECTIONS_PUB.length} topics. Every age was read from a saved copy of the body's own page; this page has not yet been checked by a separate reader. See <a href={methods}>Methods and sources</a>.</Caveat>
+    <Caveat kind="translated">1177 publishes in Swedish and writes of a child with a girl's body or a boy's body; its rows are given here in this site's own English. Every row is this site's short description of what the body says, not the body's own sentence; the body's page is in the reference list.</Caveat>
+    </div>
+  </details>
+
+  <nav class="toc sans" aria-label="Topics">
+    {SECTIONS_PUB.map((s) => (
+      <a href={`#${s.id}`}>
+        <span class="toc-title">{s.short}</span>
+        <span class="toc-blurb">{s.title}</span>
+        <span class="toc-count">{s.rows.length} bodies</span>
+      </a>
+    ))}
+  </nav>
+
+  <details class="means">
+    <summary>What the labels beside each age mean</summary>
+    <ul>
+      {Object.entries(KINDS_PUB).filter(([k]) => SECTIONS_PUB.some((s) => s.rows.some((r) => r.kind === k))).map(([k, v]) => (
+        <li><span class={`kind k-${k}`}>{v.label}</span> {v.meaning}</li>
+      ))}
+      <li><b>Seek advice:</b> the body's own line on when to speak to a GP or doctor. For puberty it can name an age that is early (signs before it) as well as one that is late (no signs by it); a diamond marks each age in that line.</li>
+    </ul>
+  </details>
+
+  <h2 class="area-h" id="ages">Ages by topic</h2>
+  <button type="button" class="allbtn" hidden>Open all</button>
+  {SECTIONS_PUB.map((s) => (
+    <section class="ms" id={s.id}>
+      <details class="fold">
+      <summary>
+        <h3>{s.title}</h3>
+        <span class="count">{s.rows.length} {s.rows.length === 1 ? "body" : "bodies"} · tap to open</span>
+      </summary>
+      <div class="fold-body">
+      <p class="sans intro">{s.intro}</p>
+      <Scale span={SPAN_PUB} seekLabel="an age in the body's seek-advice line" />
+      <ol class="mrows">
+        {s.rows.map((r) => <MRow r={r} span={SPAN_PUB} kinds={KINDS_PUB} />)}
+      </ol>
+      {s.none && <p class="small sans foot">{s.none} {s.noneRefs && <span class="cites" set:html={cite(...s.noneRefs)} />}</p>}
+      </div>
+      </details>
+    </section>
+  ))}
+
+  <p class="small sans about-line">How the ages were chosen and checked, and what is not covered yet: <a href={methods}>Methods and sources</a>.</p>
+  </div>
+  <Folds />
+</ToolLayout>
+
+<style>
+  details.read-first { margin: 14px 0; border-left: 4px solid var(--warn); }
+  details.read-first > summary { background: var(--warn-soft); color: var(--text); }
+  details.read-first[open] > summary { background: var(--warn); color: #fff; }
+  .toc { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 14px 0 6px; }
+  .toc a { display: block; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; text-decoration: none; background: var(--beige); color: var(--text); }
+  .toc a:hover { border-color: var(--navy); }
+  .toc-title { display: block; font-weight: 700; color: var(--navy); font-size: 1.05rem; }
+  .toc-blurb, .toc-count { display: block; font-size: 0.85rem; color: var(--muted); }
+  details.means { margin: 14px 0; border: 1px solid var(--line-soft); border-radius: 8px; padding: 8px 12px; font-family: var(--sans); }
+  details.means summary { cursor: pointer; font-weight: 700; }
+  details.means ul { padding-left: 0; list-style: none; margin: 10px 0 4px; }
+  details.means li { margin: 0 0 8px; font-size: 0.93rem; }
+  .area-h { margin-top: 32px; }
+  .intro { margin: 0 0 8px; font-size: 0.95rem; }
+  .mrows { list-style: none; padding: 0; margin: 0; }
+  .kind { display: inline-block; font-family: var(--sans); font-size: 0.75rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; border: 1px solid var(--line); background: var(--beige); color: #333; vertical-align: middle; white-space: nowrap; }
+  .k-normal { background: #eef0fb; border-color: #b9bfe6; color: var(--navy-deep); }
+  .foot { color: var(--muted); margin-top: 8px; }
+  .about-line { margin-top: 20px; color: var(--muted); }
+</style>

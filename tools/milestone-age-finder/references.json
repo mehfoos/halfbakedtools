@@ -600,6 +600,125 @@
           "sha256": "da9a26fce3640bca0b50da4c7d4db307138e467066f002811e67a34babb12e5f"
         }
       ]
+    },
+    {
+      "id": "nhs-early-delayed-puberty",
+      "pre": "NHS,",
+      "title": "Early or delayed puberty",
+      "style": "quoted",
+      "post": "nhs.uk (UK). Page last reviewed 2 Apr. 2026.",
+      "url": "https://www.nhs.uk/conditions/early-or-delayed-puberty/",
+      "licence": "© Crown copyright (no reuse licence stated on the page)",
+      "usedFor": "Puberty: the normal ages for puberty to start, and when to see a GP",
+      "accessed": "2026-12-10",
+      "ownerCopy": [
+        {
+          "file": "nhs_early-or-delayed-puberty.html",
+          "sha256": "cf88dd82c2bc0d751ad73e54eb150b82f7ed1215f5ade4a6aa598ea74d87af59"
+        }
+      ]
+    },
+    {
+      "id": "hse-early-delayed-puberty",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Early or delayed puberty",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Content supplied by the NHS and adapted for Ireland by the HSE. Page last reviewed 10 Oct. 2026; next review due 10 Oct. 2029.",
+      "url": "https://www2.hse.ie/conditions/early-or-delayed-puberty/",
+      "licence": "Not yet checked",
+      "usedFor": "Puberty: normal and average ages for girls and boys, early and delayed puberty, and when to contact the GP",
+      "accessed": "2026-12-10",
+      "ownerCopy": [
+        {
+          "file": "hse_early-or-delayed-puberty.html",
+          "sha256": "bfdd31dcedd0f3dd1dd0e36f7eb75c8ca4166eca726f5fbd01200df6f433b32a"
+        }
+      ]
+    },
+    {
+      "id": "aap-girls-puberty",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Physical Development in Girls: What to Expect During Puberty",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 4 Jun. 2019.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/physical-development-girls-what-to-expect.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Puberty: when girls usually begin, average age of the first period, when to contact the paediatrician",
+      "accessed": "2026-12-10",
+      "ownerCopy": [
+        {
+          "file": "aap_physical-development-girls-puberty.html",
+          "sha256": "cb99481a57f3fdf55e4019fb149e68af286f63492b35e204a91e457f131b3ae1"
+        }
+      ]
+    },
+    {
+      "id": "aap-puberty-changes",
+      "pre": "American Academy of Pediatrics, Section on Endocrinology,",
+      "title": "Physical Changes During Puberty",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 19 Dec. 2014.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Physical-Development-of-School-Age-Children.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Puberty: ages for breast budding, testes growth and first period, and when to see the paediatrician",
+      "accessed": "2026-12-10",
+      "ownerCopy": [
+        {
+          "file": "aap_physical-changes-during-puberty.html",
+          "sha256": "f57bdbb0b9667636e3a9269ae5d2304e1465f2654c44f0d90af540553e0cc368"
+        }
+      ]
+    },
+    {
+      "id": "rcn-puberty-early-late",
+      "pre": "Raising Children Network,",
+      "title": "Puberty: when it's early or late",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 23 May 2024.",
+      "url": "https://raisingchildren.net.au/pre-teens/development/puberty-sexual-development/puberty-early-or-late",
+      "licence": "Not yet checked",
+      "usedFor": "Puberty: ages for early and late puberty, and talking with the GP",
+      "accessed": "2026-12-10",
+      "ownerCopy": [
+        {
+          "file": "rcn_puberty-early-or-late.html",
+          "sha256": "06ce74f4dba58fdc2d7b8b6762cb4efcd5e0553b22131b94726f46c189c58613"
+        }
+      ]
+    },
+    {
+      "id": "rcn-puberty-physical-changes",
+      "pre": "Raising Children Network,",
+      "title": "Physical changes in puberty",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 2 Sep. 2026.",
+      "url": "https://raisingchildren.net.au/pre-teens/development/puberty-sexual-development/physical-changes-in-puberty",
+      "licence": "Not yet checked",
+      "usedFor": "Puberty: typical and normal ages for puberty to start, and when periods start",
+      "accessed": "2026-12-10",
+      "ownerCopy": [
+        {
+          "file": "rcn_physical-changes-in-puberty.html",
+          "sha256": "17641635dc7790ef88ee6c64c3cf6a50f6bb099dad0b5bc9e0161cbe0d23f2fb"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-puberteten",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Så utvecklas kroppen under puberteten",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 19 Oct. 2022. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/kroppen/sa-utvecklas-kroppen-under-puberteten/",
+      "licence": "Not yet checked",
+      "usedFor": "Puberty: usual ages for puberty to start, the first period, late puberty and whom to contact",
+      "accessed": "2026-12-10",
+      "ownerCopy": [
+        {
+          "file": "1177_sa-utvecklas-kroppen-under-puberteten.html",
+          "sha256": "2895740472e379c045e8601146e339843065c17dad1396edcb6d6affc4e8b27a"
+        }
+      ]
     }
   ]
 }
