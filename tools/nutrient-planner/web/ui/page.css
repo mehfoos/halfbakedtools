@@ -153,6 +153,7 @@
 :is(#planner, #finder) ul.recipes { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 10px; }
 :is(#planner, #finder) li.recipe { background: var(--beige); border: 1px solid var(--line-soft); border-radius: 6px; padding: 8px 12px; }
 :is(#planner, #finder) li.recipe p { margin: 4px 0; }
+:is(#planner, #finder) .fn-mark { font-weight: 700; color: var(--accent); padding-left: 1px; }
 
 /* "Choose foods and sources" */
 .small-head { font-family: var(--sans); font-size: 1rem; margin: 1rem 0 .4rem; }

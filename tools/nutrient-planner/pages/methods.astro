@@ -451,7 +451,7 @@ const basisLists = (s: typeof uk) => {
         not from the recipe. Oily fish in a recipe counts toward the
         daily oily-fish cap together with any oily fish eaten loose. A recipe is one to two servings a day, in halves (never
         half a serving, never three portions of one dish). The box is not offered for children's
-        portions yet. There are few recipes so far (twenty-nine), so few sets meet every target; more are being added.
+        portions yet. There are few recipes so far (forty-six), so few sets meet every target; more are being added.
       </p>
       <p>
         Recipes written for the site list each ingredient in the state it is eaten in, matching the food's own name (a cooked
@@ -459,7 +459,7 @@ const basisLists = (s: typeof uk) => {
         their published amounts, which are often raw or dry (dried lentils, uncooked pasta), and use the table's raw or dry
         entry for them, so vitamins lost in cooking are not taken off. They do not model what happens when a
         food is cooked together with others, such as vitamins lost to a stew's liquid, so values for a cooked dish can be
-        off in those nutrients.
+        off in those nutrients. Each recipe's values carry a star (*) pointing to a note under the recipes that says this.
       </p>
       <p>
         A recipe's values per serving are its ingredients' values (per 100 g, under your chosen standard) × the grams
@@ -569,6 +569,7 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+        <li><strong>10 Dec 2026:</strong> each recipe's values per serving carry a star (*) pointing to one note under the recipes: foods are counted as the recipe weighs them (cooked or tinned where it says so, otherwise raw or dry), and vitamins lost in cooking are not taken off. The recipe count in "Recipes" now says forty-six (it said twenty-nine).</li>
         <li><strong>8 Dec 2026:</strong> biotin (B7), molybdenum and chloride are added with their targets (US: all three; EU: biotin, molybdenum, and chloride as a level to stay at or below; UK: chloride, and the molybdenum safety limit), and suggestions plan for them. Their values come from the food tables that give them (biotin: CoFID, BLS, Frida, MEXT, KFCDb, AFCD, CNF; molybdenum: BLS, Fineli, Frida, MEXT, KFCDb, AFCD; chloride: CoFID, BLS, Ciqual, Frida, AFCD). Fat and carbohydrate now use both ends of the US and EU ranges (before, fat had only its upper end and carbohydrate only its lower end), with the US carbohydrate RDA as a floor. When no option can be found, the closest one is offered and marked (see "Variety between options").</li>
         <li><strong>8 Dec 2026:</strong> the radar charts are replaced by bar charts (see "Reading the charts"). New: the other standards' targets as letter tags, each standard judging the day counted its own way; targets and safety limits on one row; nutrients only another standard sets (vitamins E and K, B5, essential fats); salt and sodium on one row; NA rows instead of leaving a nutrient off; vitamins named by letter and chemical form. The vitamins note now says B5 has US and EU targets (it said US only).</li>
         <li><strong>7 Dec 2026:</strong> "Only combinations that include a recipe" is ticked by default (not for children: the recipes are written for adult portions). Each suggested option shows its "At a glance" chart and chart key without opening anything; the other charts, tables and notes stay behind "More charts, tables and notes". After the first option, "Suggest another" is now "Suggest more", and the button is also below the list of options. An option can be renamed from its "More" menu (the name lasts until the page is closed or reloaded, and is used in "Compare options" and in an exported file). Links in the planner open in a new tab, so options found aren't lost. The methods text now says each recipe is used for one to two servings, as the search does (it said up to three).</li>

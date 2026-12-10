@@ -6,8 +6,9 @@ amounts, that together come as close as possible to those recommendations withou
 visitors build their own day and see how it measures up. Live at https://halfbakedtools.com/tools/nutrient-planner/
 (Planner) and https://halfbakedtools.com/tools/nutrient-planner/finder/ (Food Finder).
 
-## Status and next (8 Dec 2026)
+## Status and next (10 Dec 2026)
 
+- **10 Dec 2026, cooking note on recipes (owner approved the preview 10 Dec, https://claude.ai/artifact/RReJEGsxCRstdyBnRmBNQ8):** a star on each recipe's values points to one note under the recipes saying foods are counted as weighed and cooking losses are not taken off; methods page recipe count fixed (46).
 - **8 Dec 2026, biotin, molybdenum and chloride, fat and carbohydrate ranges, closest option (owner approved preview v17, https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ):**
   the three nutrients are read from the tables that give them, blended, with US, EU and UK targets from the archived
   sources (EU chloride: EFSA 2019, owner's copy filed), and suggestions plan for them; US and EU fat and carbohydrate
@@ -35,7 +36,7 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 - **Owner's copies (6 Dec):** every recipe page has a filed owner's copy; none is pending. Each recipe's ingredient
   lines and servings have been compared with its page in the owner's Chrome and match (batch 12 on 6 Dec).
 - **Not doing (5 Dec):** cooking losses for recipe vitamins. Recipes keep the tables' raw values, as the methods page
-  says (`DECISIONS.md`, 2026-12-05).
+  says (`DECISIONS.md`, 2026-12-05); since 10 Dec a starred note on the recipes says so too.
 - **Next:** more published recipes in batches (NHS Healthier Families has 184; USDA MyPlate Kitchen allows reuse with
   attribution), vegan dishes first (NHS has few vegan recipes with usable amounts, so Canada's food guide, 141 recipes with metric amounts, is the vegan source for now; myplate.gov did not load on 5 Dec), then tofu, beef, oily fish and mushroom dishes. Fish given only as fillets needs a
   decision (USDA fillet weights are whole fillets; no raw cod or salmon in the Planner tables).

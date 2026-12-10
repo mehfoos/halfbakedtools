@@ -1,10 +1,14 @@
 // The recipes in a suggested option (see ../recipes.ts): shown when "Only combinations that include a recipe" is ticked.
 import { describeAmount } from "../solver.ts";
 import { perServing, type Recipe } from "../recipes.ts";
+import { caveat } from "@site/lib/caveats.ts";
 import { cite, type App, type Item } from "./app.ts";
 import { esc, fmt } from "./dom.ts";
 
 const KCAL = (n: number | null | undefined) => (n == null ? "NA" : `${Math.round(n)} kcal`);
+/** Cooking losses: one footnote under the recipes, marked on each recipe's values (DECISIONS.md, 2026-12-10). */
+const COOKING_MARK = `<sup class="fn-mark" title="See the note below the recipes">*</sup>`;
+const COOKING_NOTE = caveat("assumption", `<sup class="fn-mark">*</sup> Each food is counted as the recipe weighs it: cooked or tinned where the recipe names it so, otherwise raw or dry, or the closest food the tables hold. Vitamins lost in cooking are not taken off, so a cooked dish's values for some vitamins can be off. More on the methods page, under "Recipes".`);
 const GRAMS = (n: number | null | undefined) => (n == null ? "NA" : `${fmt(n)} g`);
 
 export const recipeById = (app: App, id: string): Recipe | undefined => app.usableRecipes.get(id);
@@ -33,11 +37,11 @@ export function includedRecipesHtml(app: App, items: Item[]): string {
     return `<li class="recipe">
       <p><b>${esc(r.title)}</b> <span class="tag">${esc(describeAmount(it.food, it.grams).replace(/ \(.*$/, ""))}</span> <span class="tag">${esc(r.diet)}</span></p>
       <p class="small sans">${list.join(", ")}.</p>
-      <p class="small sans muted">Per serving: ${KCAL(v.energy)} · ${GRAMS(v.protein)} protein · ${GRAMS(v.fat)} fat · ${GRAMS(v.carbohydrate)} carbohydrate · ${GRAMS(v.fibre)} fibre</p>
+      <p class="small sans muted">Per serving${COOKING_MARK}: ${KCAL(v.energy)} · ${GRAMS(v.protein)} protein · ${GRAMS(v.fat)} fat · ${GRAMS(v.carbohydrate)} carbohydrate · ${GRAMS(v.fibre)} fibre</p>
       <p class="small sans">${r.steps.map(esc).join(" ")}${r.source.url ? ` <a href="${esc(r.source.url)}" target="_blank" rel="noopener">Full recipe</a> ${cite(r.source.ref!)}` : ""}</p>
       ${r.safety?.length ? `<p class="small sans"><b>Food safety:</b> ${r.safety.map((s) => `${esc(s.text)} ${cite(s.ref)}`).join(" ")}</p>` : ""}
       ${publishedNotes(r)}
       <p class="small sans muted">${esc(r.source.note)}</p></li>`;
   }).join("");
-  return `<details class="recipe-ideas"><summary>Recipes in this option (${chosen.length})</summary><ul class="recipes">${cards}</ul></details>`;
+  return `<details class="recipe-ideas"><summary>Recipes in this option (${chosen.length})</summary><ul class="recipes">${cards}</ul>${COOKING_NOTE}</details>`;
 }
