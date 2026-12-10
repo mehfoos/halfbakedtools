@@ -194,11 +194,6 @@ export const AGE_STATED: Record<string, { from: number; to: number; words: strin
 
 // Freshness rule (scope doc): pages with no date, or older than 10 years, are flagged on the site.
 export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = [
-  { ref: "aap-bedtime-trouble", body: "AAP", flag: "no date shown" },
-  { ref: "aap-nightmares-night-terrors", body: "AAP", flag: "no date shown" },
-  { ref: "rcn-toddler-sleep", body: "RCN", flag: "no date shown" },
-  { ref: "rcn-cot-to-bed", body: "RCN", flag: "no date shown" },
-  { ref: "rcn-camping-out", body: "RCN", flag: "no date shown" },
   { ref: "aep-sueno-2-5", body: "AEP", flag: "no date shown" },
   { ref: "aep-siestas", body: "AEP", flag: "no date shown" },
   { ref: "aep-habitos-sueno", body: "AEP", flag: "no date shown" },
