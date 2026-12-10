@@ -6,8 +6,9 @@
 // Bodies: the NHS, Ireland's HSE, the American Academy of Pediatrics, the Canadian Paediatric Society, Raising Children
 // Network, the Netherlands Youth Institute, Denmark's Health Authority, the Spanish Paediatric Association, Sweden's
 // 1177, Health New Zealand's book, Singapore's Health Promotion Board and the World Health Organization's guideline
-// for under-fives. The 1–3 years evidence is reused for lines whose own age covers 3–5 years under the band's age rule.
-// Not counted: the AAP's '5 Play Tips' page (adapted from a toy company's blog) and KidsHealth NZ.
+// for under-fives, and KidsHealth NZ (counted by its own sentences, owner's decision of 10 Dec 2026 23:41 UTC; its
+// "How Children Learn" page repeats no Raising Children Network or Health New Zealand sentence). The 1–3 years evidence is reused for lines whose own age covers 3–5 years under the band's age rule.
+// Not counted: the AAP's '5 Play Tips' page (adapted from a toy company's blog).
 // Age rule and safeguard: as in sleep-3-5y.ts.
 // Calls (for ../DECISIONS.md): screen time is not "Bodies differ": only Spain's AEP (no screens until 6) takes the
 // other side, so it is a note on SC2, with two older AAP pages (2 hours). No point is safety-related.
@@ -18,7 +19,7 @@ import { helpers, type Body as BodyOf, type Point as PointOf, type TopicModule }
 
 export type BodyCode =
   | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "NL" | "SST"
-  | "AEP" | "1177" | "HNZ" | "HPB" | "WHO";
+  | "AEP" | "1177" | "HNZ" | "HPB" | "WHO" | "KH";
 export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
@@ -35,6 +36,7 @@ export const BODIES: Body[] = [
   { code: "HNZ", name: "Health New Zealand (Te Whatu Ora)", country: "New Zealand", refs: ["healthnz-he7012"] },
   { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-abcs-screen-time", "hpb-screen-use-habits", "hpb-activity-preschooler", "hpb-activity-3y"] },
   { code: "WHO", name: "World Health Organization", country: "International", refs: ["who-pa-sleep-under5-2019"] },
+  { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-how-children-learn"] },
 ];
 
 export const { BODY, bodiesOf, refsOf, labelFor } = helpers(BODIES);
@@ -53,12 +55,12 @@ export const POINTS: Point[] = [
   {"id": "TK6", "section": "talk", "text": "Comment on what your child is doing or has noticed, to start a conversation.", "says": {"NHS": ["nhs-talk-3-5"], "HSE": ["hse-communication-2-5y"]}},
   {"id": "TK5", "section": "talk", "text": "Give your child time to answer, and listen.", "says": {"HSE": ["hse-communication-2-5y"], "RCN": ["rcn-talking-play-preschoolers"], "NL": ["nji-kleuter-taal"]}, "range": {"NL": "4 to 6 years"}},
   {"id": "TK4", "section": "talk", "text": "When your child says something wrongly, say it back the right way rather than correcting them.", "says": {"HSE": ["hse-communication-2-5y"], "RCN": ["rcn-talking-play-preschoolers"], "NL": ["nji-kleuter-taal"]}, "range": {"NL": "4 to 6 years"}},
-  {"id": "TK8", "section": "talk", "text": "Read together and talk about the pictures and the story.", "says": {"NHS": ["nhs-talk-3-5"], "HSE": ["hse-communication-2-5y"], "AAP": ["aap-share-books-preschooler"], "RCN": ["rcn-talking-play-preschoolers", "rcn-reading-preschoolers"], "NL": ["nji-kleuter-taal"], "SST": ["sst-skaermbrug"], "HNZ": ["healthnz-he7012"], "WHO": ["who-pa-sleep-under5-2019"]}, "range": {"NL": "4 to 6 years"}, "detail": {"RCN": "Try to read daily.", "SST": "A story from a book before bed.", "HNZ": "Read to them every day.", "WHO": "When your child is sitting still, reading and storytelling with a caregiver are encouraged."}},
+  {"id": "TK8", "section": "talk", "text": "Read together and talk about the pictures and the story.", "says": {"NHS": ["nhs-talk-3-5"], "HSE": ["hse-communication-2-5y"], "AAP": ["aap-share-books-preschooler"], "RCN": ["rcn-talking-play-preschoolers", "rcn-reading-preschoolers"], "NL": ["nji-kleuter-taal"], "SST": ["sst-skaermbrug"], "HNZ": ["healthnz-he7012"], "WHO": ["who-pa-sleep-under5-2019"], "KH": ["kidshealth-how-children-learn"]}, "range": {"NL": "4 to 6 years", "KH": "no age given"}, "detail": {"RCN": "Try to read daily.", "SST": "A story from a book before bed.", "HNZ": "Read to them every day.", "WHO": "When your child is sitting still, reading and storytelling with a caregiver are encouraged."}},
   {"id": "TK13", "section": "talk", "text": "Tell and make up stories together.", "says": {"NHS": ["nhs-talk-3-5"], "RCN": ["rcn-talking-play-preschoolers", "rcn-reading-preschoolers"]}},
-  {"id": "TK9", "section": "talk", "text": "Sing songs and rhymes together.", "says": {"HSE": ["hse-play-3-5y"], "RCN": ["rcn-talking-play-preschoolers"], "NL": ["nji-kleuter-taal"]}, "range": {"NL": "4 to 6 years"}},
+  {"id": "TK9", "section": "talk", "text": "Sing songs and rhymes together.", "says": {"HSE": ["hse-play-3-5y"], "RCN": ["rcn-talking-play-preschoolers"], "NL": ["nji-kleuter-taal"], "KH": ["kidshealth-how-children-learn"]}, "range": {"NL": "4 to 6 years", "KH": "no age given"}},
   {"id": "LB1", "section": "talk", "text": "Visit the library together to borrow books.", "says": {"NHS": ["nhs-talk-3-5"], "HSE": ["hse-learning-through-play"], "AAP": ["aap-share-books-preschooler"], "RCN": ["rcn-talking-play-preschoolers"], "NL": ["nji-kleuter-taal"]}, "range": {"HSE": "no age given", "NL": "4 to 6 years"}},
   {"id": "TK11", "section": "talk", "text": "Talk, read and sing with your child in the language or languages you speak at home.", "says": {"NHS": ["nhs-talk-3-5"], "HSE": ["hse-communication-2-5y"], "RCN": ["rcn-talking-play-preschoolers", "rcn-reading-preschoolers"], "NL": ["nji-kleuter-taal"]}, "range": {"NL": "4 to 6 years"}},
-  {"id": "PL1", "section": "play", "text": "Play is how young children learn and develop.", "says": {"HSE": ["hse-types-of-play", "hse-learning-through-play"], "AAP": ["aap-power-of-play"], "RCN": ["rcn-talking-play-preschoolers", "rcn-movement-play-preschoolers"], "NL": ["nji-kleuter-spelen"], "1177": ["1177-leka"]}, "range": {"HSE": "no age given", "AAP": "no age given", "NL": "4 to 6 years"}},
+  {"id": "PL1", "section": "play", "text": "Play is how young children learn and develop.", "says": {"HSE": ["hse-types-of-play", "hse-learning-through-play"], "AAP": ["aap-power-of-play"], "RCN": ["rcn-talking-play-preschoolers", "rcn-movement-play-preschoolers"], "NL": ["nji-kleuter-spelen"], "1177": ["1177-leka"], "KH": ["kidshealth-how-children-learn"]}, "range": {"HSE": "no age given", "AAP": "no age given", "NL": "4 to 6 years", "KH": "no age given"}},
   {"id": "PL2", "section": "play", "text": "Give your child time for free play that they choose and lead themselves.", "says": {"CPS": ["cps-risky-play"], "1177": ["1177-leka"]}, "range": {"CPS": "no age given"}},
   {"id": "PL3", "section": "play", "text": "Encourage pretend play, such as dressing up or playing shops.", "says": {"NHS": ["nhs-talk-3-5"], "HSE": ["hse-communication-2-5y", "hse-play-3-5y"], "NL": ["nji-kleuter-spelen"]}, "range": {"NL": "4 to 6 years"}},
   {"id": "PL7", "section": "play", "text": "Creative play, such as drawing, painting and dressing up, is good for your child's development.", "says": {"HSE": ["hse-play-3-5y"], "RCN": ["rcn-screen-time-2-5"]}},
@@ -113,12 +115,12 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "TK6": {"NHS": [[36, 60]], "HSE": [[24, 60]]},
   "TK5": {"HSE": [[24, 60]], "RCN": [[36, 60]], "NL": [[48, 72]]},
   "TK4": {"HSE": [[24, 60]], "RCN": [[36, 60]], "NL": [[48, 72]]},
-  "TK8": {"NHS": [[36, 60]], "HSE": [[24, 60]], "AAP": [[36, 60]], "RCN": [[36, 60]], "NL": [[48, 72]], "SST": [[24, 60]], "HNZ": [[36, 60]], "WHO": [[36, 60]]},
+  "TK8": {"NHS": [[36, 60]], "HSE": [[24, 60]], "AAP": [[36, 60]], "RCN": [[36, 60]], "NL": [[48, 72]], "SST": [[24, 60]], "HNZ": [[36, 60]], "WHO": [[36, 60]], "KH": [null]},
   "TK13": {"NHS": [[36, 60]], "RCN": [[36, 60]]},
-  "TK9": {"HSE": [[36, 60]], "RCN": [[36, 60]], "NL": [[48, 72]]},
+  "TK9": {"HSE": [[36, 60]], "RCN": [[36, 60]], "NL": [[48, 72]], "KH": [null]},
   "LB1": {"NHS": [[36, 60]], "HSE": [null], "AAP": [[36, 60]], "RCN": [[36, 60]], "NL": [[48, 72]]},
   "TK11": {"NHS": [[36, 60]], "HSE": [[24, 60]], "RCN": [[36, 60]], "NL": [[48, 72]]},
-  "PL1": {"HSE": [null], "AAP": [null], "RCN": [[36, 60]], "NL": [[48, 72]], "1177": [[0, 132]]},
+  "PL1": {"HSE": [null], "AAP": [null], "RCN": [[36, 60]], "NL": [[48, 72]], "1177": [[0, 132]], "KH": [null]},
   "PL2": {"CPS": [null], "1177": [[0, 132]]},
   "PL3": {"NHS": [[36, 60]], "HSE": [[24, 60], [36, 60]], "NL": [[48, 72]]},
   "PL7": {"HSE": [[36, 60]], "RCN": [[24, 60]]},
@@ -196,4 +198,5 @@ export const NEW_REFERENCES: { id: string; file: string }[] = [
   { id: "hpb-screen-use-habits", file: "hpb_healthy-screen-use-habits.html" },
   { id: "hpb-activity-preschooler", file: "hpb_activity-ideas-pre-schooler.html" },
   { id: "hpb-activity-3y", file: "hpb_activity-ideas-3-year-old.html" },
+  { id: "kidshealth-how-children-learn", file: "kidshealth_learning-development.html" },
 ];
