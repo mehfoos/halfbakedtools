@@ -38,7 +38,7 @@ The exact copies of the documents used for checking are kept in [`sources/`](../
   `recipeIngredient` in the owner's Chrome: all match, and all seven give "serves 4"; the handful lines now counted in
   super scrambled eggs and tuna and potato salad also match. BNF quotation ("Baked beans about half a standard can
   (200g, 162kcal)") checked in the owner's copy, p. 4. European Commission quotation (Luxembourg row) checked on the
-  live page in the owner's Chrome, 10 Dec; its owner's copy is still pending.
+  live page in the owner's Chrome and in the owner's copy, 10 Dec.
 - Measures from NIST Handbook 44 (2026), Appendix C: 1 fl oz = 29.573 53 mL (p. C-16); 1 cup = 8 fl oz exactly,
   1 tablespoon = ½ fl oz = 3 teaspoons exactly, about 15 mL (p. C-26).
 - Food-safety quotes in `safety.json` found word for word on the FSA page and, for rice, in the "Rice" section of
