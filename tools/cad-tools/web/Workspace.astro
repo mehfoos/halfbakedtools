@@ -9,7 +9,8 @@ const SAMPLES = [["plate", "Plate"], ["assembly", "Assembly"], ["inch", "Plate s
 <div class="cad sans" id="cad">
   <div class="toolbar small" role="toolbar" aria-label="3D CAD commands">
     <div class="grp">
-      <label class="button" id="openLabel">Open<input id="open" class="sr-only" type="file" accept=".step,.stp,.STEP,.STP,.stl,.obj,.ply,.glb,.3mf" /></label>
+      <label class="button" id="openLabel">Open<input id="open" class="sr-only" type="file" accept=".step,.stp,.STEP,.STP,.stpZ,.stpz,.zip,.stl,.obj,.ply,.glb,.3mf" /></label>
+      <label class="button" id="addLabel" data-cad-only title="Add another STEP file to this model, placed beside it">Add file<input id="addFile" class="sr-only" type="file" accept=".step,.stp,.STEP,.STP,.stpZ,.stpz,.zip" data-needs-model /></label>
       <details class="menu"><summary>Test models</summary>
         <div class="pop">{SAMPLES.map(([id, label]) => <button class="sample" data-sample={id} data-facts={SAMPLE_FACTS[id]} disabled>{label}</button>)}</div>
       </details>
@@ -44,6 +45,7 @@ const SAMPLES = [["plate", "Plate"], ["assembly", "Assembly"], ["inch", "Plate s
         <button role="tab" data-tab="t-measure" aria-selected="true">Measure</button>
         <button role="tab" data-tab="t-section">Section</button>
         <button role="tab" data-tab="t-views">Views</button>
+        <button role="tab" data-tab="t-place" data-cad-only>Place</button>
         <button role="tab" data-tab="t-save">Save</button>
         <button role="tab" data-tab="t-wrap" data-cad-only>Shrink-wrap</button>
       </div>
@@ -69,6 +71,17 @@ const SAMPLES = [["plate", "Plate"], ["assembly", "Assembly"], ["inch", "Plate s
         <p><label><input id="record" type="checkbox" /> Save a video of one tour or one turn</label></p>
         <p class="muted">A view keeps the camera and which parts are shown. Views last until you open another file; nothing is stored or sent.</p>
         <p id="animResult"></p>
+      </section>
+      <section id="t-place" class="tab small off" data-cad-only>
+        <p>Moves a whole file within the model. Add more STEP files with <b>Add file</b>; each is put beside the others.</p>
+        <div class="form">
+          <label>File <select id="placeFile"></select></label>
+          <span class="bar">Move (mm) <label>X <input id="pX" type="number" step="any" size="7" /></label><label>Y <input id="pY" type="number" step="any" size="7" /></label><label>Z <input id="pZ" type="number" step="any" size="7" /></label></span>
+          <span class="bar">Turn (°) <label>X <input id="pRX" type="number" step="any" size="5" /></label><label>Y <input id="pRY" type="number" step="any" size="5" /></label><label>Z <input id="pRZ" type="number" step="any" size="5" /></label></span>
+        </div>
+        <p><button id="placeApply" type="button" data-needs-model>Apply</button> <button id="placeReset" type="button" data-needs-model>Back to the file's own position</button></p>
+        <p class="muted">Turns are about the file's own origin: first about X, then Y, then Z (fixed axes); then the move. Saving a STEP keeps each file as its own assembly, at its place, under one "Combined assembly".</p>
+        <p id="placeResult"></p>
       </section>
       <section id="t-save" class="tab small off">
         <p>Saves the parts that are shown (hide parts in the model list to leave them out).</p>

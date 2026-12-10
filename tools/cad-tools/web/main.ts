@@ -2,7 +2,7 @@
 import * as THREE from "three";
 import { STLExporter } from "three/examples/jsm/exporters/STLExporter.js";
 import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
-import { zipSync } from "fflate";
+import { zipSync, unzipSync } from "fflate";
 import { View, type Hit } from "./view.ts";
 import { readMesh, MESH_EXT } from "./meshfiles.ts";
 import { smallestBox, hull } from "./minbox.ts";
@@ -81,6 +81,7 @@ function memNote(m: any) { return m.heapMB ? ` Engine memory: ${m.heapMB.toFixed
 
 // ---------- opening
 async function openSource(src: Source, keepAsOriginal = true) {
+  if (keepAsOriginal) { added = []; places = []; }
   busy(`Reading ${src.name}…`, true); clearMeasure(); $("exportResult").innerHTML = ""; $("wrapResult").textContent = "";
   const t0 = performance.now();
   try {
@@ -98,11 +99,12 @@ async function openSource(src: Source, keepAsOriginal = true) {
       const m = await loadModel(src.sample ? { type: "sample", which: src.sample } : { type: "open", bytes: src.bytes!.slice() });
       log(`${src.name}: ${m.times.makeMs ? `built ${fmt(m.times.makeMs / 1000, 2)} s (${bytes(m.stepBytes)} of STEP), ` : ""}read ${fmt(m.times.importMs / 1000, 2)} s, envelope ${fmt(m.times.envMs / 1000, 2)} s, triangles ${fmt(m.times.meshMs / 1000, 2)} s; total ${fmt((performance.now() - t0) / 1000, 2)} s. ${m.parts.length} distinct parts, ${m.instances.length} placed, ${m.tris.toLocaleString("en-GB")} triangles.${memNote(m)}`);
       if (mode === "points") setMode("face");
+      syncPlace();
     }
     source = src; if (keepAsOriginal) { original = src; $("undoWrap").hidden = true; }
     if (meshMode) { view.view([1, -1, 0.8], true); gridNote(); }
     busy(null);
-    if (meshMode && $("t-wrap").classList.contains("off") === false) showTab("t-measure");
+    if (meshMode && ["t-wrap", "t-place"].some((id) => !$(id).classList.contains("off"))) showTab("t-measure");
     setStatus(`${src.name} open. ${meshMode ? "Click two points to measure between them." : "Click a face to measure it."}`);
     defaultTarget();
   } catch (err: any) { busy(null); setStatus(`Could not read ${src.name}: ${err.message}`); log(`Failed: ${err.message}`); }
@@ -395,16 +397,94 @@ async function shrinkWrap() {
     }
     source = { name: `${original!.name.replace(/\.[^.]+$/, "")}-wrapped.step`, size: 0 };
     $("wrapResult").textContent = `${r.note} Took ${fmt((performance.now() - t0) / 1000, 1)} s. The view now shows the result; save it under Save.`;
+    placesBeforeWrap = places; places = []; syncPlace();
     $("undoWrap").hidden = false; busy(null); setStatus("Shrink-wrapped.");
   } catch (err: any) { busy(null); $("wrapResult").textContent = "Shrink-wrap failed: " + err.message; setStatus("Shrink-wrap failed."); }
 }
 const envelopeDiag = (m: any) => Math.hypot(...[0, 1, 2].map((i) => m.envelope.max[i] - m.envelope.min[i]));
 $("wrap").onclick = shrinkWrap;
-$("undoWrap").onclick = () => { if (original) openSource(original); };
-$("stop").onclick = async () => { stopWorker(); setStatus("Stopped. Restarting the engine…"); await startWorker(); if (original) openSource(original); else busy(null); };
+$("undoWrap").onclick = async () => {
+  busy("Going back to the original…");
+  try { await loadModel({ type: "unwrap" }); source = original; places = placesBeforeWrap; $("undoWrap").hidden = true; $("wrapResult").textContent = ""; syncPlace(); setStatus("Back to the original."); }
+  catch (err: any) { setStatus("Could not go back: " + err.message); } finally { busy(null); }
+};
+// After a stop the engine starts afresh: the first file is read again, then any added files and their placements.
+async function reopen() {
+  if (!original) return busy(null);
+  const extra = added, pl = places;
+  await openSource(original, false);
+  try {
+    for (const a of extra) await loadModel({ type: "add", bytes: a.bytes!.slice() });
+    for (let f = 0; f < pl.length; f++) if (pl[f].moved) await placeFile(f, pl[f]);
+  } catch (err: any) { setStatus("Could not read the added files again: " + err.message); }
+  syncPlace(); busy(null);
+}
+$("stop").onclick = async () => { stopWorker(); setStatus("Stopped. Restarting the engine…"); await startWorker(); reopen(); };
+
+// ---------- several files: add STEP files to the model and place each one (move, turn)
+type Place = { x: number; y: number; z: number; rx: number; ry: number; rz: number; moved?: boolean };
+let added: Source[] = [], places: Place[] = [], placesBeforeWrap: Place[] = [];
+const PLACE_INPUTS = [["pX", "x"], ["pY", "y"], ["pZ", "z"], ["pRX", "rx"], ["pRY", "ry"], ["pRZ", "rz"]] as const;
+/** Fills the file list and the inputs from the model's files (an added file starts where the engine put it). */
+function syncPlace() {
+  if (!model?.files) return;
+  model.files.forEach((f: any, i: number) => { if (!places[i]) places[i] = { x: f.place[3], y: f.place[7], z: f.place[11], rx: 0, ry: 0, rz: 0 }; });
+  const sel = $<HTMLSelectElement>("placeFile"), was = sel.value;
+  const names = new Map<number, string>(); for (const n of model.tree) names.set(n.id, n.name);
+  sel.innerHTML = model.files.map((f: any, i: number) => `<option value="${i}">${i + 1}: ${esc(f.roots.map((r: number) => names.get(r)).join(", ") || "(empty)")}</option>`).join("");
+  sel.value = was && +was < model.files.length ? was : "0"; showPlace();
+}
+function showPlace() { const p = places[+$<HTMLSelectElement>("placeFile").value]; if (p) for (const [id, k] of PLACE_INPUTS) $<HTMLInputElement>(id).value = String(+p[k].toFixed(4)); }
+$("placeFile").onchange = showPlace;
+function placeMatrix(p: Place) {
+  // Fixed-axis turns about X, then Y, then Z (three.js order "ZYX" multiplies Rz Ry Rx), then the move.
+  const d = Math.PI / 180, e = new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(p.rx * d, p.ry * d, p.rz * d, "ZYX")).elements;
+  return [e[0], e[4], e[8], p.x, e[1], e[5], e[9], p.y, e[2], e[6], e[10], p.z];
+}
+async function placeFile(f: number, p: Place) {
+  const r = await call({ type: "place", file: f, matrix: placeMatrix(p) });
+  places[f] = { ...p, moved: true }; model.files[f].place = placeMatrix(p); model.envelope = r.envelope;
+  for (const [i, M] of r.matrices) if (model.instances[i]) model.instances[i].matrix = M;
+  view.moveInstances(r.matrices, new THREE.Box3(new THREE.Vector3(...r.envelope.min), new THREE.Vector3(...r.envelope.max)));
+  showEnvelope(model); gridNote(); clearMeasure(); $("boxInfo").textContent = "";
+}
+$("placeApply").onclick = async () => {
+  if (!model?.files) return;
+  const f = +$<HTMLSelectElement>("placeFile").value, p = { ...places[f] };
+  for (const [id, k] of PLACE_INPUTS) { const v = +$<HTMLInputElement>(id).value; if (!Number.isFinite(v)) { $("placeResult").textContent = "Enter numbers only."; return; } p[k] = v; }
+  busy("Moving the file…");
+  try { await placeFile(f, p); $("placeResult").textContent = `File ${f + 1} moved.`; setStatus("Moved."); }
+  catch (err: any) { $("placeResult").textContent = "Could not move it: " + err.message; } finally { busy(null); }
+};
+$("placeReset").onclick = () => { for (const [id] of PLACE_INPUTS) $<HTMLInputElement>(id).value = "0"; $("placeApply").click(); };
+async function addFile(f: File) {
+  if (!model || meshMode) { setStatus("Open a STEP file first; more STEP files can then be added to it."); return; }
+  let b: Uint8Array;
+  try { b = unpack(f.name, new Uint8Array(await f.arrayBuffer())).bytes; } catch (err: any) { setStatus(`Could not add ${f.name}: ${err.message}`); return; }
+  busy(`Adding ${f.name}…`, true); clearMeasure();
+  const keepViews = views;
+  try {
+    await loadModel({ type: "add", bytes: b.slice() });
+    added.push({ name: f.name, bytes: b, size: b.length }); views = keepViews; drawViews(); $("undoWrap").hidden = true; $("wrapResult").textContent = "";
+    syncPlace(); $<HTMLSelectElement>("placeFile").value = String(model.files.length - 1); showPlace(); showTab("t-place");
+    setStatus(`${f.name} added beside the model. Move or turn it under Place.`);
+  } catch (err: any) { setStatus(`Could not add ${f.name}: ${err.message}`); }
+  finally { busy(null); }
+}
+$<HTMLInputElement>("addFile").onchange = (e) => { const f = (e.target as HTMLInputElement).files![0]; if (f) addFile(f); (e.target as HTMLInputElement).value = ""; };
 
 // ---------- inputs
-async function fromFile(f: File) { const b = new Uint8Array(await f.arrayBuffer()); openSource({ name: f.name, bytes: b, size: b.length }); }
+/** A zipped file (.stpZ, as this tool saves by default, or .zip): the first STEP or mesh file inside it. */
+function unpack(name: string, b: Uint8Array) {
+  if (!(b[0] === 0x50 && b[1] === 0x4b)) return { name, bytes: b };
+  const files = unzipSync(b), inner = Object.keys(files).find((n) => /\.(step|stp|stl|obj|ply|glb|3mf)$/i.test(n) && !n.endsWith("/"));
+  if (!inner) throw new Error("the zip file holds no STEP or mesh file");
+  return { name: inner.split("/").pop()!, bytes: files[inner] };
+}
+async function fromFile(f: File) {
+  try { const u = unpack(f.name, new Uint8Array(await f.arrayBuffer())); openSource({ name: u.name, bytes: u.bytes, size: u.bytes.length }); }
+  catch (err: any) { setStatus(`Could not read ${f.name}: ${err.message}`); }
+}
 $<HTMLInputElement>("open").onchange = (e) => { const f = (e.target as HTMLInputElement).files![0]; if (f) { $("facts").textContent = ""; fromFile(f); } (e.target as HTMLInputElement).value = ""; };
 document.querySelectorAll<HTMLButtonElement>(".sample").forEach((b) => (b.onclick = () => { b.closest("details")?.removeAttribute("open"); $("facts").textContent = "True values: " + b.dataset.facts; openSource({ name: b.textContent!.trim(), sample: b.dataset.sample, size: 0 }); }));
 document.body.addEventListener("dragover", (e) => e.preventDefault());

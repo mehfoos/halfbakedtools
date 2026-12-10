@@ -24,46 +24,47 @@ const boxVol = (b) => (b.xmax - b.xmin) * (b.ymax - b.ymin) * (b.zmax - b.zmin);
 // ---------- reading
 // A STEP file becomes: a tree of nodes (each with its own placement relative to its parent), one entry per distinct
 // part (its exact shape and one triangle mesh), and one instance per placed copy of a part (with its full placement).
-function readStep(text) {
+// Several files can be read into one model: each file's roots join the tree, and each file has its own placement
+// (files[f].place, applied on top of the file's own positions: instance matrix = place x base).
+function readStep(text, into) {
   const t0 = performance.now();
   const doc = k.importXCAFFromSTEP(text);
   const t1 = performance.now();
-  const parts = new Map(), instances = []; let nodeId = 0;
+  const m = into ?? { docs: [], tree: [], parts: [], instances: [], files: [], nextNode: 0 };
+  m.docs.push(doc);
+  const file = m.files.length, parts = new Map(), instances = m.instances;
   function part(proto, info) {
     if (parts.has(proto)) return parts.get(proto);
-    const p = { id: parts.size, name: info.name, color: info.hasColor ? info.color : null, shape: info.shapeHandle, faces: null, props: null, defeatured: new Map() };
-    parts.set(proto, p); return p;
+    const p = { id: m.parts.length, name: info.name, color: info.hasColor ? info.color : null, shape: info.shapeHandle, faces: null, props: null, defeatured: new Map() };
+    parts.set(proto, p); m.parts.push(p); return p;
   }
-  function walk(label, m, inherited) {
+  function walk(label, mat, inherited) {
     const info = doc.getLabelInfo(label), ref = doc.getReferredLabel(label), proto = ref ?? label;
     const pinfo = ref != null ? doc.getLabelInfo(ref) : info;
-    const local = doc.getLocation(label), world = mul(m, local);
+    const local = doc.getLocation(label), world = mul(mat, local);
     const color = pinfo.hasColor ? pinfo.color : info.hasColor ? info.color : inherited;
     const name = info.name && !info.name.startsWith("=>") ? info.name : pinfo.name || info.name;
-    const node = { id: nodeId++, name: name || "(no name)", local, children: [] };
+    const node = { id: m.nextNode++, name: name || "(no name)", local, children: [] };
     const kids = doc.getChildren(proto);
     if (kids.length) for (const c of kids) node.children.push(walk(c, world, color));
-    else { const p = part(proto, pinfo); node.part = p.id; node.instance = instances.length; instances.push({ node: node.id, part: p.id, matrix: world, color: color ?? p.color, diag: 0 }); }
+    else { const p = part(proto, pinfo); node.part = p.id; node.instance = instances.length; instances.push({ node: node.id, part: p.id, base: world, matrix: world, file, color: color ?? p.color, diag: 0 }); }
     return node;
   }
-  const tree = doc.getRoots().map((r) => walk(r, ID, null));
-  return { doc, tree, parts: [...parts.values()], instances, times: { importMs: t1 - t0, treeMs: performance.now() - t1 } };
+  const roots = doc.getRoots().map((r) => walk(r, ID, null));
+  for (const r of roots) r.file = file;
+  m.tree.push(...roots); m.files.push({ place: ID, roots });
+  m.times = { importMs: t1 - t0, treeMs: performance.now() - t1 };
+  return m;
 }
-
-/**
- * Reads a STEP file and sends the model in steps, so the page can show it while it is still being drawn:
- * first the tree, placements and exact envelope ("progress", stage "tree"), then the parts' triangles in batches,
- * biggest parts first ("progress", stage "meshes"), and last the timings (returned, sent by the caller).
- * Triangles: deflection 1% of the part's own size, but never finer than 0.05% of the whole model's size, so small
- * parts in a big assembly get fewer triangles (measuring always uses the exact surfaces, not the triangles).
- */
-function open(text, tDecode, req) {
-  if (model) { try { model.doc.close(); } catch { /* already closed */ } model = null; }
-  model = readStep(text);
-  // Exact envelope: each placed part's exact bounding box (surface extrema, not the triangles).
-  const t1 = performance.now();
+function closeModel() {
+  if (!model) return;
+  for (const d of [...model.docs, ...(model.prev?.docs ?? [])]) { try { d.close(); } catch { /* already closed */ } }
+  model = null;
+}
+/** Exact box of the given instances (each placed part's exact bounding box), or of all; also sets each one's size. */
+function envelopeOf(list = model.instances) {
   let mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity];
-  for (const ins of model.instances) {
+  for (const ins of list) {
     const p = model.parts[ins.part]; if (p.shape == null) continue;
     const placed = k.transform(p.shape, ins.matrix), b = k.getBoundingBox(placed); k.release(placed);
     ins.box = b; ins.diag = Math.hypot(b.xmax - b.xmin, b.ymax - b.ymin, b.zmax - b.zmin);
@@ -71,15 +72,45 @@ function open(text, tDecode, req) {
     mn = [Math.min(mn[0], b.xmin), Math.min(mn[1], b.ymin), Math.min(mn[2], b.zmin)];
     mx = [Math.max(mx[0], b.xmax), Math.max(mx[1], b.ymax), Math.max(mx[2], b.zmax)];
   }
-  const envelope = { min: mn, max: mx }, envMs = performance.now() - t1;
+  return { min: mn, max: mx };
+}
+/** Sets file f's placement (3x4) and moves its parts. */
+function setPlace(f, place) {
+  model.files[f].place = place;
+  for (const ins of model.instances) if (ins.file === f) ins.matrix = mul(place, ins.base);
+}
+
+/**
+ * Reads a STEP file (into = add it to the open model) and sends the model in steps, so the page can show it while
+ * it is still being drawn: first the tree, placements and exact envelope ("progress", stage "tree"), then the
+ * parts' triangles in batches, biggest parts first ("progress", stage "meshes"), and last the timings (returned,
+ * sent by the caller). An added file is placed beside the rest (along X, with a gap of 5% of the model's length).
+ * Triangles: deflection 1% of the part's own size, but never finer than 0.05% of the whole model's size, so small
+ * parts in a big assembly get fewer triangles (measuring always uses the exact surfaces, not the triangles).
+ */
+function open(text, tDecode, req, add = false) {
+  if (add && model) {
+    const before = envelopeOf(), n = model.instances.length;
+    readStep(text, model);
+    const f = model.files.length - 1, mine = model.instances.slice(n), E = envelopeOf(mine);
+    if (mine.length && isFinite(before.max[0])) setPlace(f, [1, 0, 0, before.max[0] + 0.05 * (before.max[0] - before.min[0]) - E.min[0], 0, 1, 0, 0, 0, 0, 1, 0]);
+  } else { closeModel(); model = readStep(text); }
+  return emit(tDecode, req);
+}
+function emit(tDecode, req) {
+  const t1 = performance.now();
+  const envelope = envelopeOf(), mn = envelope.min, mx = envelope.max, envMs = performance.now() - t1;
   const instances = model.instances.map((x) => ({ part: x.part, node: x.node, matrix: x.matrix, color: x.color, diag: x.diag }));
-  post({ type: "progress", stage: "tree", req, tree: model.tree, parts: model.parts.map((p) => ({ id: p.id, name: p.name })), instances, envelope });
+  post({ type: "progress", stage: "tree", req, tree: model.tree, parts: model.parts.map((p) => ({ id: p.id, name: p.name })), instances, envelope,
+    files: model.files.map((f) => ({ place: f.place, roots: f.roots.map((r) => r.id) })) });
   const t2 = performance.now(), D = Math.hypot(mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]) || 1;
   const order = model.parts.filter((p) => p.shape != null).sort((a, b) => (b.size || 0) - (a.size || 0));
   let batch = [], transfer = [], tBatch = performance.now(), tris = 0;
   const flush = () => { if (batch.length) post({ type: "progress", stage: "meshes", req, parts: batch }, transfer); batch = []; transfer = []; tBatch = performance.now(); };
   for (const p of order) {
-    const m = k.meshShape(p.shape, { linearDeflection: Math.max(0.01 * (p.size || D), 0.0005 * D), angularDeflection: 0.5, relative: false });
+    // Each part keeps the deflection it was first meshed with (the engine keeps a shape's finest triangles anyway).
+    p.deflection ??= Math.max(0.01 * (p.size || D), 0.0005 * D);
+    const m = k.meshShape(p.shape, { linearDeflection: p.deflection, angularDeflection: 0.5, relative: false });
     tris += m.triangleCount;
     const positions = new Float32Array(m.positions), normals = new Float32Array(m.normals), indices = new Uint32Array(m.indices);
     batch.push({ id: p.id, positions, normals, indices,
@@ -92,6 +123,12 @@ function open(text, tDecode, req) {
   flush();
   return { type: "model", tris, heapMB: heap ? heap.buffer.byteLength / 1048576 : null,
     times: { decodeMs: tDecode, ...model.times, envMs, meshMs: performance.now() - t2 }, envelope, partCount: model.parts.length, instanceCount: instances.length };
+}
+/** Moves file f to a new placement; answers with the moved instances' matrices and the new exact envelope. */
+function place(f, matrix) {
+  setPlace(f, matrix);
+  const envelope = envelopeOf();
+  return { type: "placed", envelope, matrices: model.instances.map((x, i) => [i, x]).filter(([, x]) => x.file === f).map(([i, x]) => [i, x.matrix]) };
 }
 
 // ---------- measuring
@@ -209,7 +246,12 @@ function exportFile(o) {
       for (const [c, l] of kids) doc.addReference(asm, l, { matrix: c.local });
       return asm;
     };
-    for (const r of model.tree) build(r);
+    // Several files, or a moved file: one top assembly holding each file's roots at their placements.
+    const isId = (M) => M.every((x, i) => Math.abs(x - ID[i]) < 1e-12);
+    if (model.files.length > 1 || model.files.some((f) => !isId(f.place))) {
+      const top = doc.addShape(k.makeCompound([]), { assembly: true, name: name(o.names === "keep" ? "Combined assembly" : "Assembly") });
+      for (const f of model.files) for (const r of f.roots) { const l = build(r); if (l != null) doc.addReference(top, l, { matrix: mul(f.place, r.local) }); }
+    } else for (const r of model.tree) build(r);
     let bytes;
     if (o.format === "glb") {
       const typical = kept.map((x) => x.diag).sort((a, b) => a - b)[Math.floor(kept.length / 2)] || 1;
@@ -280,7 +322,19 @@ self.onmessage = async (e) => {
     else if (m.type === "wrap") {
       const t0 = performance.now();
       const w = m.mode === "skin" ? wrapSkin(m.visible, m.sewTol) : wrapSolid(m.keep);
-      const r = open(w.text, 0, m.req); post({ ...r, req: m.req, wrap: { ...w, text: undefined, ms: performance.now() - t0 } });
-    }
+      // The model before wrapping is kept (with its files and placements) for "Back to the original".
+      const prev = model.prev ?? model;
+      if (model.prev) for (const d of model.docs) { try { d.close(); } catch { /* closed */ } }
+      model = readStep(w.text); model.prev = prev;
+      const r = emit(0, m.req); post({ ...r, req: m.req, wrap: { ...w, text: undefined, ms: performance.now() - t0 } });
+    } else if (m.type === "unwrap") {
+      if (!model?.prev) throw new Error("Nothing to go back to.");
+      const prev = model.prev; model.prev = null; for (const d of model.docs) { try { d.close(); } catch { /* closed */ } }
+      model = prev; post({ ...emit(0, m.req), req: m.req });
+    } else if (m.type === "add") {
+      const t0 = performance.now(); const text = new TextDecoder().decode(m.bytes);
+      if (model?.prev) { const p = model.prev; model.prev = null; for (const d of p.docs) { try { d.close(); } catch { /* closed */ } } }
+      post({ ...open(text, performance.now() - t0, m.req, true), req: m.req });
+    } else if (m.type === "place") post({ ...place(m.file, m.matrix), req: m.req });
   } catch (err) { post({ type: "error", req: m.req, message: String((err && err.message) || err) }); }
 };

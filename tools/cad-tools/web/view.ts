@@ -132,6 +132,13 @@ export class View {
     this.dirty = true;
   }
   /** Indices of all placed copies. */
+  /** Moves placed copies to new placements ([instance, 3x4 matrix]) and takes a new model box. */
+  moveInstances(list: [number, number[]][], box: THREE.Box3) {
+    const parts = new Set<number>();
+    for (const [i, M] of list) { const x = this.insts[i]; if (!x) continue; x.matrix.set(M[0], M[1], M[2], M[3], M[4], M[5], M[6], M[7], M[8], M[9], M[10], M[11], 0, 0, 0, 1); parts.add(x.part); }
+    this.refresh(parts, true);
+    this.box = box.clone(); this.makeGrid(); this.dirty = true;
+  }
   instanceIds() { return this.insts.map((_, i) => i); }
   setColour(part: number, c: number[]) { for (const x of this.insts) if (x.part === part) x.color = colourOf(c); this.refresh([part]); }
   setVisible(instances: Set<number>, on: boolean) {

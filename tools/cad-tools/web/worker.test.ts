@@ -51,6 +51,30 @@ test("cad-tools worker: exact box along turned axes (rounded corners counted exa
   close(r.max[0] - r.min[0], 2 * (45 * c + 25 * s) + 10, 1e-6); close(r.max[1] - r.min[1], 2 * (45 * s + 25 * c) + 10, 1e-6); close(r.max[2] - r.min[2], 10, 1e-6);
 });
 
+test("cad-tools worker: a second file is added beside the first, moved, saved together, and kept through shrink-wrap's undo", async () => {
+  await call({ type: "sample", which: "plate" });
+  const all = (n: number) => Array.from({ length: n }, (_, i) => i);
+  const ex = { format: "step", unit: "mm", schema: "AP214", names: "keep", colours: false, colourOf: {}, minSize: 0, removeShare: 0, holeMax: 0, tolerance: 0.01 };
+  const plate = (await call({ type: "export", options: { ...ex, keep: [0] } })).bytes;
+  let m = await call({ type: "add", bytes: plate.slice() });
+  assert.equal(m.instances.length, 2); assert.equal(m.tree.length, 2);
+  close(m.envelope.min[0], 0); close(m.envelope.max[0], 205); // 100 + a 5% gap + 100
+  // Second file: turned 90 degrees about Z and lifted 50 mm.
+  const r = await call({ type: "place", file: 1, matrix: [0, -1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 50] });
+  assert.equal(r.matrices.length, 1);
+  close(r.envelope.min[0], -60); close(r.envelope.max[0], 100); close(r.envelope.max[1], 100); close(r.envelope.max[2], 60);
+  const saved = (await call({ type: "export", options: { ...ex, keep: all(2) } })).bytes;
+  const back = await call({ type: "open", bytes: saved });
+  assert.equal(back.tree.length, 1); assert.equal(back.tree[0].name, "Combined assembly"); assert.equal(back.instances.length, 2);
+  [0, 1, 2].forEach((i) => { close(back.envelope.min[i], r.envelope.min[i]); close(back.envelope.max[i], r.envelope.max[i]); });
+  // Shrink-wrap, then back: both files and the placement return.
+  await call({ type: "sample", which: "plate" }); await call({ type: "add", bytes: plate.slice() });
+  const w = await call({ type: "wrap", mode: "solid", keep: all(2) });
+  assert.equal(w.instances.length, 1);
+  const u = await call({ type: "unwrap" });
+  assert.equal(u.instances.length, 2); close(u.envelope.max[0], 205);
+});
+
 test("cad-tools worker: distance and angle between two faces", async () => {
   await call({ type: "sample", which: "plate" });
   const faces = [];
