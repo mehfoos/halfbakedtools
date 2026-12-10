@@ -2,7 +2,7 @@
 // message if they can't be loaded, then create the page's shared state (App) and its charts.
 import { unpack, type BlendData, type FoodIndex, type FoodsData, type RawFoods, type TableInfo } from "../foods.ts";
 import type { Standard } from "../profiles.ts";
-import type { Recipe } from "../recipes.ts";
+import type { IngredientTables, Recipe } from "../recipes.ts";
 import type { PageKind } from "../state.ts";
 import { createApp, type App } from "./app.ts";
 import { createCharts, type Charts } from "./charts.ts";
@@ -41,13 +41,17 @@ export async function loadBlend(root: HTMLElement): Promise<BlendData> {
   return r.json();
 }
 
-/** The recipes (data/recipes/recipes.json). They are optional: if they can't be loaded the page just shows no recipe ideas. */
-export async function loadRecipes(root: HTMLElement): Promise<Recipe[]> {
+/**
+ * The recipes (data/recipes/recipes.json) and each ingredient's own food for when the loaded tables lack it
+ * (data/recipes/ingredients.json). They are optional: if they can't be loaded the page just shows no recipe ideas.
+ */
+export async function loadRecipes(root: HTMLElement): Promise<{ recipes: Recipe[]; tables: IngredientTables }> {
   try {
-    const r = await fetch(`${dataUrl(root)}recipes/recipes.json`);
-    return r.ok ? ((await r.json()).recipes ?? []) : [];
+    const [r, i] = await Promise.all(["recipes/recipes.json", "recipes/ingredients.json"].map((f) => fetch(dataUrl(root) + f)));
+    if (!r.ok || !i.ok) return { recipes: [], tables: {} };
+    return { recipes: (await r.json()).recipes ?? [], tables: (await i.json()).tables ?? {} };
   } catch {
-    return [];
+    return { recipes: [], tables: {} };
   }
 }
 

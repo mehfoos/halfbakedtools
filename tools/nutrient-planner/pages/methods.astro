@@ -438,10 +438,13 @@ const basisLists = (s: typeof uk) => {
       <p>
         Each ingredient names the same food in several food tables, in order of preference: the Blended food where
         there is one, and the matching food in single tables (a Blended food's own source records count). The page uses
-        the first of these among the foods loaded, so a recipe works with whichever food data you choose, and its values
-        come from that table; an ingredient taken from a single table shows the table's name. So far the recipes are
-        written from Blended foods, so with a single table fewer of them are complete; more tables' foods are being added.
-        A recipe is offered only if every ingredient has a food among those loaded that you have not switched off, fits your diet and is not a food to avoid for your
+        the first of these among the foods loaded, and its values come from that table; an ingredient taken from a
+        single table shows the table's name. If none of the food tables you picked holds an ingredient, the recipe uses
+        the first single-table food in its list (most often USDA's), with that table's values as published, and the
+        notes under "About these foods" list each such ingredient and its table. So every recipe works whichever food
+        data you choose; its values are then partly from a table you didn't pick, compared with the targets without
+        conversion, as for any food from a single table.
+        A recipe is offered only if no ingredient is a food you have switched off, it fits your diet and no ingredient is a food to avoid for your
         age or pregnancy status. Foods outside any recipe can be added only if they can be eaten as they are (not raw meat
         or fish, not dry or uncooked grains, pulses or flour) and each costs the search a little (about 2% of one target),
         so recipes come first and a loose food such as a banana or a glass of milk is used where it clearly helps. A
@@ -569,6 +572,7 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+        <li><strong>10 Dec 2026:</strong> recipes no longer depend on the food data picked: an ingredient that none of the chosen tables holds comes from another table (most often USDA), named in the notes under "About these foods". Before, with the default food data, 30 of the 46 recipes could be used under UK targets, 22 under US and 4 under EU; now all 46 can.</li>
         <li><strong>10 Dec 2026:</strong> "Export all as HTML", below "Compare options" and in "Build my own": one web page file with every suggested option listed (delete the ones you don't want first), your own day from "Build my own" if it has foods, and the comparison table, each option with its charts, show/hide sections, recipes and notes, and every reference cited. Exported files now carry the site's fonts (Alegreya and Alegreya Sans, SIL Open Font License) inside them, so they look like the site offline.</li>
         <li><strong>10 Dec 2026:</strong> each recipe's values per serving carry a star (*) pointing to one note under the recipes: foods are counted as the recipe weighs them (cooked or tinned where it says so, otherwise raw or dry), and vitamins lost in cooking are not taken off. The recipe count in "Recipes" now says forty-six (it said twenty-nine).</li>
         <li><strong>8 Dec 2026:</strong> biotin (B7), molybdenum and chloride are added with their targets (US: all three; EU: biotin, molybdenum, and chloride as a level to stay at or below; UK: chloride, and the molybdenum safety limit), and suggestions plan for them. Their values come from the food tables that give them (biotin: CoFID, BLS, Frida, MEXT, KFCDb, AFCD, CNF; molybdenum: BLS, Fineli, Frida, MEXT, KFCDb, AFCD; chloride: CoFID, BLS, Ciqual, Frida, AFCD). Fat and carbohydrate now use both ends of the US and EU ranges (before, fat had only its upper end and carbohydrate only its lower end), with the US carbohydrate RDA as a floor. When no option can be found, the closest one is offered and marked (see "Variety between options").</li>

@@ -34,6 +34,16 @@ class Build(unittest.TestCase):
         self.assertEqual([r["id"] for r in built["recipes"]], sorted(SOURCES))
         on_disk = json.loads(br.OUT.read_text(encoding="utf-8"))
         self.assertEqual(on_disk, built, "data/recipes/recipes.json is out of date: run build_recipes.py")
+        ing = json.loads(br.OUT_INGREDIENTS.read_text(encoding="utf-8"))
+        self.assertEqual(ing, br.ingredient_foods(built["recipes"]), "data/recipes/ingredients.json is out of date: run build_recipes.py")
+
+    def test_each_ingredient_has_its_own_single_table_food(self):
+        ing = br.ingredient_foods(br.build()["recipes"])
+        ids = {f["id"] for t in ing["tables"].values() for f in t["foods"]}
+        for r in br.build()["recipes"]:
+            for i in r["ingredients"]:
+                first = next(k for k in [i["food"], *i["alt"]] if not k.startswith("blend:"))
+                self.assertIn(first, ids, f"{r['id']}: {i['name']}")
 
     def test_file_names_match_ids(self):
         for name, src in SOURCES.items():

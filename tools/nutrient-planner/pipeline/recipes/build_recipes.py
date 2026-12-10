@@ -25,6 +25,8 @@ HERE = Path(__file__).resolve().parent
 TOOL = HERE.parents[1]
 FOODS = TOOL / "data/foods"
 OUT = TOOL / "data/recipes/recipes.json"
+# Each recipe ingredient's own food, for a page whose loaded tables have none of its alternatives (see ingredient_foods).
+OUT_INGREDIENTS = TOOL / "data/recipes/ingredients.json"
 SAFETY = HERE / "safety.json"
 REFS = TOOL / "references.json"
 # Household measures in millilitres (NIST Handbook 44, 2026, Appendix C: 1 fl oz = 29.573 53 mL, p. C-16;
@@ -122,6 +124,47 @@ def load_foods(folder: Path = FOODS) -> dict:
             if k:
                 out[k] = {**f, "table": t["id"]}
     return out
+
+
+def table_files(folder: Path = FOODS) -> list[tuple[str, dict]]:
+    """Each single table's Planner food file (not the Blended table), as (table id, the file's JSON)."""
+    tables = json.loads((folder / "tables.json").read_text(encoding="utf-8"))
+    tables = tables if isinstance(tables, list) else tables["tables"]
+    out = []
+    for t in tables:
+        path = folder / ("foods.json" if t["id"] == "usda" else f"foods-{t['id']}.json")
+        if t["id"] != "blend" and path.exists():
+            out.append((t["id"], json.loads(path.read_text(encoding="utf-8"))))
+    return out
+
+
+def ingredient_foods(recipes: list[dict], folder: Path = FOODS) -> dict:
+    """The food each ingredient falls back on when none of its alternatives is among the page's loaded foods: the
+    first single-table food in its list (food, then alt). So a recipe can be used whichever tables are picked, and
+    the page needs only these few records, not every table. Records are copied from the table files as they are,
+    each with its table's value keys, labels and definitions; the id becomes the recipe key ("usda:170000")."""
+    wanted = {}
+    for r in recipes:
+        for i in r["ingredients"]:
+            k = next((k for k in [i["food"], *i["alt"]] if not k.startswith("blend:")), None)
+            if k is None:
+                raise RecipeError(f"{r['id']}: '{i['name']}' has no single-table food to fall back on")
+            wanted[k] = True
+    out = {}
+    for table, data in table_files(folder):
+        foods = []
+        for f in data["foods"]:
+            k = key_of(f, table)
+            if k in wanted:
+                foods.append({**f, "id": k})
+        if foods:
+            out[table] = {"table": table, "keys": data["keys"], "labels": data.get("labels", {}),
+                          "definitions": data.get("definitions", {}), "categories": data.get("categories", []),
+                          "foods": sorted(foods, key=lambda f: f["id"])}
+    missing = sorted(set(wanted) - {f["id"] for t in out.values() for f in t["foods"]})
+    if missing:
+        raise RecipeError(f"fallback foods not found: {missing}")
+    return {"tables": out}
 
 
 def portion_ml(portion: str) -> float | None:
@@ -258,7 +301,9 @@ def main():
         sys.exit(f"recipe error: {e}")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"recipes: {len(data['recipes'])}")
+    ing = ingredient_foods(data["recipes"])
+    OUT_INGREDIENTS.write_text(json.dumps(ing, separators=(",", ":"), ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"recipes: {len(data['recipes'])}; fallback ingredient foods: {sum(len(t['foods']) for t in ing['tables'].values())}")
 
 
 if __name__ == "__main__":

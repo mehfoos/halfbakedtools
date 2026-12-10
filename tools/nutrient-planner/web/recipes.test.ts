@@ -136,6 +136,22 @@ test("resolveRecipe: each ingredient becomes the first alternative among the loa
   // Only a CoFID oats record loaded (no Blended table): the Blended food's member stands in for it.
   const cofidOats = food("oats", { src: { table: "cofid", code: "11-1" } });
   assert.equal(resolveRecipe({ ...recipe, ingredients: [{ ...recipe.ingredients[0], alt: ["cofid:11-1"] }] }, foodKeys([cofidOats], record))!.ingredients[0].food, "oats");
-  // An ingredient with no loaded alternative: the recipe isn't offered.
+  // An ingredient with no loaded alternative and no food of its own from another table: the recipe isn't offered.
   assert.equal(resolveRecipe(recipe, foodKeys([blendOats], record)), null);
+  // With its own food from another table, it uses that (a loaded alternative still comes first).
+  const usdaMilk = food("usda:9", { table: "usda", diet: "vegetarian" });
+  const fallback = new Map([["usda:9", usdaMilk], ["blend:oats", food("never")]]);
+  assert.deepEqual(resolveRecipe(recipe, foodKeys([blendOats], record), fallback)!.ingredients.map((i: any) => i.food), ["blend:oats", "usda:9"]);
+  assert.deepEqual(resolveRecipe(recipe, foodKeys([blendOats, cofidMilk], record), fallback)!.ingredients.map((i: any) => i.food), ["blend:oats", "cofid:milk"]);
+});
+
+test("every recipe can be used whichever single table is loaded, thanks to its ingredients' own foods", async () => {
+  const { foodKeys, resolveRecipe, ingredientFoods } = await import("./recipes.ts");
+  const { unpack, recordKey } = await import("./foods.ts");
+  const fallback = ingredientFoods(file("recipes/ingredients.json").tables).foods;
+  for (const t of file("foods/tables.json").tables) {
+    const keys = foodKeys(unpack({ ...file(`foods/${t.basic}`), table: t.id }).foods, recordKey);
+    const unusable = recipes.filter((r) => !resolveRecipe(r, keys, fallback)).map((r) => r.id);
+    assert.deepEqual(unusable, [], `${t.id}: ${unusable.join(", ")}`);
+  }
 });

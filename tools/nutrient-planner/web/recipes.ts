@@ -3,7 +3,7 @@
 // chosen standard) added up, so they always equal what the Planner shows for the same foods.
 // The recipes are built by pipeline/recipes/build_recipes.py into data/recipes/recipes.json.
 
-import type { PlannerFood } from "./foods.ts";
+import { unpack, type PlannerFood, type RawFoods } from "./foods.ts";
 
 /** `food` and `alt`: the same food in several tables, in order of preference (see build_recipes.py for the keys). */
 /** `measure`: a published recipe's own words for the amount, and how they became grams (a USDA portion weight). */
@@ -31,12 +31,32 @@ export function foodKeys(foods: PlannerFood[], record: (f: PlannerFood) => strin
   return m;
 }
 
-/** The recipe with each ingredient's `food` set to the first of its alternatives that is loaded; null if one has none. */
-export function resolveRecipe(recipe: Recipe, keys: Map<string, PlannerFood>): Recipe | null {
+/**
+ * Each ingredient's own food from a single table (data/recipes/ingredients.json, built by build_recipes.py), for when
+ * none of its alternatives is among the loaded foods: recipes don't depend on the tables picked (owner, 10 Dec 2026).
+ * Each table's records keep that table's value keys, labels and definitions; a food's id is its recipe key.
+ */
+export type IngredientTables = Record<string, RawFoods & { labels?: Record<string, string>; definitions?: Record<string, string> }>;
+export function ingredientFoods(tables: IngredientTables): { foods: Map<string, PlannerFood>; labels: Record<string, Record<string, string>>; definitions: Record<string, Record<string, string>> } {
+  const foods = new Map<string, PlannerFood>(), labels: Record<string, Record<string, string>> = {}, definitions: Record<string, Record<string, string>> = {};
+  for (const [table, raw] of Object.entries(tables)) {
+    for (const f of unpack({ ...raw, table }).foods) foods.set(f.id.toLowerCase(), f);
+    labels[table] = raw.labels ?? {};
+    definitions[table] = raw.definitions ?? {};
+  }
+  return { foods, labels, definitions };
+}
+
+/**
+ * The recipe with each ingredient's `food` set to the first of its alternatives that is loaded, or else to its own food
+ * from another table (`fallback`, see ingredientFoods); null if an ingredient has neither.
+ */
+export function resolveRecipe(recipe: Recipe, keys: Map<string, PlannerFood>, fallback: Map<string, PlannerFood> = new Map()): Recipe | null {
   const ingredients: RecipeIngredient[] = [];
   const diets: string[] = [];
   for (const i of recipe.ingredients) {
-    const f = [i.food, ...(i.alt ?? [])].map((k) => keys.get(k.toLowerCase())).find(Boolean);
+    const all = [i.food, ...(i.alt ?? [])].map((k) => k.toLowerCase());
+    const f = all.map((k) => keys.get(k)).find(Boolean) ?? all.map((k) => fallback.get(k)).find(Boolean);
     if (!f) return null;
     ingredients.push({ ...i, food: f.id, name: f.name });
     diets.push(f.diet);

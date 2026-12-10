@@ -22,7 +22,7 @@ export async function start(root: HTMLElement) {
   const booted = await boot(root);
   if (!booted) return;
   const { app, charts } = booted;
-  loadRecipes(root).then((r) => { app.recipes = r; });   // optional; shown under suggested options once loaded
+  const recipesLoaded = loadRecipes(root).then((r) => app.setRecipes(r.recipes, r.tables));   // optional; shown under suggested options once loaded
 
   // Section 3 has two modes: "Suggest foods for me" and "Build my own".
   function setMode(mode: Settings["mode"]) {
@@ -128,4 +128,6 @@ export async function start(root: HTMLElement) {
   }
   setupShare(app, () => void showAll());
   await showAll();
+  // A day built from a link may hold recipe ingredients from tables not loaded: they are known once the recipes are.
+  void recipesLoaded.then(() => { if (app.s.mode === "build") builder.render(); });
 }

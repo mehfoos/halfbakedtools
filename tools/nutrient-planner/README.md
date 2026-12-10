@@ -8,6 +8,7 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 
 ## Status and next (10 Dec 2026)
 
+- **10 Dec 2026, in progress (local branch `recipes-any-table`, not pushed; preview awaiting the owner's OK):** recipes no longer depend on the food tables picked. An ingredient none of the loaded tables holds uses its own single-table food (`data/recipes/ingredients.json`), named under "About these foods". All 46 recipes are usable under every table (default food data before: UK 30, US 22, EU 4). Next in this round: a rule for handfuls, unsized tins and gravy granules (sources to find), then more recipe batches (NHS: cottage pie, bean burgers, pigeon-peas pilau). Export of several options is another thread's work.
 - **10 Dec 2026, "Export all as HTML" (owner approved the sample 10 Dec, https://claude.ai/artifact/WM8ZuMWE8eHPE2NdRMvntN):** one offline file with every suggested option listed, the "Build my own" day if it has foods, and the comparison table; each keeps its show/hide sections, charts, recipes and references. Exported files now embed the site's fonts. See DECISIONS 2026-12-10.
 
 - **10 Dec 2026, cooking note on recipes (owner approved the preview 10 Dec, https://claude.ai/artifact/RReJEGsxCRstdyBnRmBNQ8):** a star on each recipe's values points to one note under the recipes saying foods are counted as weighed and cooking losses are not taken off; methods page recipe count fixed (46).

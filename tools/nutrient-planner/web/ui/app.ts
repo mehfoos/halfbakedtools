@@ -3,7 +3,7 @@
 // each section (see main.ts).
 import { splitAssessable, type ResolvedTarget } from "../solver.ts";
 import type { Standard } from "../profiles.ts";
-import { expandIds, foodKeys, recipeFood, resolveRecipe, type Recipe } from "../recipes.ts";
+import { expandIds, foodKeys, ingredientFoods, recipeFood, resolveRecipe, type IngredientTables, type Recipe } from "../recipes.ts";
 import { applySource, dietOk, foodRange, isOn, type Base, type BlendData, type FoodsData, type PlannerFood, type TableInfo, defaultTable, recordKey } from "../foods.ts";
 import { ORDER, analyse, dayBounds, gapsOf, totals, useRangeEnergy, type Report } from "../analysis.ts";
 import { personFrom, targetsFor, type Person } from "../person.ts";
@@ -34,6 +34,10 @@ export type App = {
   tables: TableInfo[];              // every food table on offer
   blend: BlendData | null;          // the Blended table's values per standard, once loaded
   recipes: Recipe[];                // the recipes (data/recipes/recipes.json); empty if they could not be loaded
+  /** Recipe ingredients' own foods, for when the loaded tables have none of an ingredient's alternatives (by id). */
+  ingredientFoods: Map<string, PlannerFood>;
+  ingredientTables: { labels: Record<string, Record<string, string>>; definitions: Record<string, Record<string, string>> };
+  setRecipes(recipes: Recipe[], tables: IngredientTables): void;
   usableRecipes: Map<string, Recipe>;   // the recipes whose every ingredient is among the loaded foods, with those foods' ids
   recipeFoods: Map<string, PlannerFood>;   // the recipes as foods for the table and standard in use (see refreshRecipeFoods)
   refreshRecipeFoods(): void;       // rebuild recipeFoods from the foods' current values (call after the standard or table changes)
@@ -75,6 +79,7 @@ export function createApp(root: HTMLElement, data: FoodsData, standards: Standar
 
   const app: App = {
     root, kind, data, tables, standards, s, blend: null, recipes: [], usableRecipes: new Map(), recipeFoods: new Map(),
+    ingredientFoods: new Map(), ingredientTables: { labels: {}, definitions: {} },
     toggled: new Set(s.toggled),
     foodById: new Map(data.foods.map((f) => [f.id, f])),
     nutrientMeta: new Map(data.nutrients.map((n) => [n.key, { label: n.label, unit: n.unit }])),
@@ -86,12 +91,20 @@ export function createApp(root: HTMLElement, data: FoodsData, standards: Standar
     base: () => app.s.base,
     selectedFoods: () => app.dietFoods().filter((f) => isOn(f, app.base(), app.toggled)),
     items: (list) => list.map((b) => ({ food: app.foodById.get(b.id) ?? app.recipeFoods.get(b.id), grams: b.grams })).filter((x): x is Item => !!x.food),
+    setRecipes(recipes, tables) {
+      app.recipes = recipes;
+      const ing = ingredientFoods(tables);
+      app.ingredientFoods = ing.foods;
+      app.ingredientTables = { labels: ing.labels, definitions: ing.definitions };
+      for (const [id, f] of ing.foods) if (!app.foodById.has(id)) app.foodById.set(id, f);
+    },
     refreshRecipeFoods() {
-      // Each ingredient becomes the first of its alternatives among the loaded foods (Blended or a single table).
+      // Each ingredient becomes the first of its alternatives among the loaded foods (Blended or a single table), or
+      // else its own food from another table: recipes don't depend on the tables picked.
       app.recipeFoods = new Map(); app.usableRecipes = new Map();
       const keys = foodKeys(app.data.foods, recordKey);
       for (const raw of app.recipes) {
-        const r = resolveRecipe(raw, keys);
+        const r = resolveRecipe(raw, keys, app.ingredientFoods);
         const f = r && recipeFood(r, (id) => app.foodById.get(id));
         if (r && f) { app.usableRecipes.set(r.id, r); app.recipeFoods.set(f.id, f); }
       }
@@ -143,6 +156,8 @@ export function createApp(root: HTMLElement, data: FoodsData, standards: Standar
       // Nutrient definitions and categories are the same in every table file; only the foods change.
       app.data = { ...next, nutrients: next.nutrients.length ? next.nutrients : app.data.nutrients };
       app.foodById = new Map(app.data.foods.map((f) => [f.id, f]));
+      // Recipe ingredients from other tables stay findable by id (they are never in the food list itself).
+      for (const [id, f] of app.ingredientFoods) if (!app.foodById.has(id)) app.foodById.set(id, f);
       app.categoryName = new Map(app.data.categories.map((c) => [c.id, c.name]));
     },
     applySource() {

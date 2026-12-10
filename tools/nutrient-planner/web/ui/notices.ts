@@ -48,35 +48,55 @@ export function foodNotes(app: App, items: Item[]) {
   // Suggestions leave such foods out, so these warnings matter in the builder.
   const warnings = avoidReasons(items.map((i) => i.food), { age: app.s.age, life: app.person().life })
     .map((r) => `<p class="notice bad small"><b>Advised to avoid:</b> ${esc(r.text)} ${cite(r.ref)}</p>`).join("");
-  return warnings + (notes.length ? `<p class="small muted sans">${notes.join(" ")}</p>` : "") + labelNotes(app, items) + addedNotes(app, items) + blendNotes(app, items);
+  return warnings + (notes.length ? `<p class="small muted sans">${notes.join(" ")}</p>` : "") + labelNotes(app, items) + addedNotes(app, items) + ingredientNotes(app, items) + blendNotes(app, items);
 }
 
-/** With other tables added to the Blended table: which table each of the day's other foods comes from (collapsed). */
-function addedNotes(app: App, items: Item[]) {
-  if (!app.data.extra?.length) return "";
-  const foods = [...new Map(items.filter((i) => i.food.table !== app.data.table).map((i) => [i.food.id, i.food])).values()];
-  if (!foods.length) return "";
+/** Where each of some foods' tables defines a nutrient differently from the target (USDA is the reference). */
+function definitionNotes(app: App, foods: Item["food"][], byTable: Record<string, Record<string, string>>) {
   const title = (id: string) => app.tables.find((t) => t.id === id)?.title ?? id;
-  const code = (f: Item["food"]) => (f.table === "usda" ? f.fdcId : f.src?.code) ?? "";
-  // Their values are as published, under their table's definitions: say where those differ (USDA is the reference).
   const defs = [...new Set(foods.map((f) => f.table))].map((t) => {
     // USDA is the reference the other tables are described against, but its US definitions differ from UK and EU targets.
     const d = t === "usda" && app.person().standard.id !== "us"
       ? { vitaminA: "Retinol activity equivalents (the US definition; UK and EU targets use retinol equivalents, which read higher for foods with carotenes)", folate: "Dietary folate equivalents (the US definition; reads higher than total folate for foods with added folic acid)" }
-      : app.data.definitionsByTable?.[t] ?? {};
+      : byTable[t] ?? {};
     const keys = Object.keys(d).filter((k) => app.nutrientMeta.has(k));
     return keys.length ? `${esc(title(t))}: ${keys.map((k) => `${esc(app.nutrientMeta.get(k)!.label)}: ${esc(d[k])}`).join("; ")}.` : "";
   }).filter(Boolean);
+  return defs.length ? caveat("assumption", `These values are compared with the targets without conversion, so where the table defines a nutrient differently from the target, the comparison is approximate. Tables also differ by more than 10% for about half the foods they share, which is as much as these definitions do. Where the definitions differ: ${defs.join(" ")}`) : "";
+}
+const tableTitle = (app: App, id: string) => app.tables.find((t) => t.id === id)?.title ?? id;
+const recordCode = (f: Item["food"]) => (f.table === "usda" ? f.fdcId : f.src?.code) ?? "";
+const loadedTables = (app: App) => new Set([app.data.table ?? "usda", ...(app.data.extra ?? [])]);
+
+/** With other tables added to the Blended table: which table each of the day's other foods comes from (collapsed). */
+function addedNotes(app: App, items: Item[]) {
+  if (!app.data.extra?.length) return "";
+  const loaded = loadedTables(app);
+  const foods = [...new Map(items.filter((i) => i.food.table !== app.data.table && loaded.has(i.food.table)).map((i) => [i.food.id, i.food])).values()];
+  if (!foods.length) return "";
+  // Their values are as published, under their table's definitions: say where those differ (USDA is the reference).
   return `<details class="small sans"><summary>${foods.length} food${foods.length === 1 ? "" : "s"} from a single table</summary><div class="details-body"><p>Not in the Blended table, so these use one table's values as published: ${
-    foods.map((f) => `<b>${esc(f.name)}</b>: ${esc(title(f.table))} ${esc(code(f))}, “${esc(f.srcName)}”`).join("; ")}.</p>${
-    defs.length ? caveat("assumption", `These values are compared with the targets without conversion, so where the table defines a nutrient differently from the target, the comparison is approximate. Tables also differ by more than 10% for about half the foods they share, which is as much as these definitions do. Where the definitions differ: ${defs.join(" ")}`) : ""}</div></details>`;
+    foods.map((f) => `<b>${esc(f.name)}</b>: ${esc(tableTitle(app, f.table))} ${esc(recordCode(f))}, “${esc(f.srcName)}”`).join("; ")}.</p>${
+    definitionNotes(app, foods, app.data.definitionsByTable ?? {})}</div></details>`;
+}
+
+/** Recipe ingredients that none of the picked tables holds, so they come from another table (collapsed). */
+function ingredientNotes(app: App, items: Item[]) {
+  const loaded = loadedTables(app);
+  const foods = [...new Map(items.filter((i) => !loaded.has(i.food.table) && app.ingredientFoods.has(i.food.id)).map((i) => [i.food.id, i.food])).values()];
+  if (!foods.length) return "";
+  return `<details class="small sans"><summary>${foods.length} recipe ingredient${foods.length === 1 ? "" : "s"} from another table</summary><div class="details-body"><p>The food tables you picked don't hold ${foods.length === 1 ? "this ingredient" : "these ingredients"}, so the recipe uses another table's values as published: ${
+    foods.map((f) => `<b>${esc(f.name)}</b>: ${esc(tableTitle(app, f.table))} ${esc(recordCode(f))}, “${esc(f.srcName)}”`).join("; ")}.</p>${
+    definitionNotes(app, foods, app.ingredientTables.definitions)}</div></details>`;
 }
 
 /** The values the food table labels for the foods in a day (estimated, recipe, borrowed, trace, below a limit). */
 export function labelNotes(app: App, items: Item[]) {
   const foods = [...new Map(items.filter((i) => i.food.q).map((i) => [i.food.id, i.food])).values()];
   // Each table labels its values in its own words: with added tables, each food is read with its own table's labels.
-  const byTable = app.data.labelsByTable;
+  const loaded = loadedTables(app);
+  const fromOther = foods.some((f) => !loaded.has(f.table));
+  const byTable = app.data.labelsByTable || fromOther ? { ...app.ingredientTables.labels, ...(app.data.labelsByTable ?? { [app.data.table ?? "usda"]: app.data.labels ?? {} }) } : undefined;
   const rows = byTable
     ? [...new Set(foods.map((f) => f.table))].flatMap((t) => valueLabels(foods.filter((f) => f.table === t), byTable[t] ?? {}, (k) => app.nutrientMeta.has(k), (k) => app.nutrientMeta.get(k)!.label))
     : valueLabels(foods, app.data.labels ?? {}, (k) => app.nutrientMeta.has(k), (k) => app.nutrientMeta.get(k)!.label);
