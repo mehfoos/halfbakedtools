@@ -1539,7 +1539,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_classic-cottage-pie.html",
-          "pending": true
+          "sha256": "8ee60a8cd3054d709242a5fc9f7d591b0b41560919cb5bc0f3bf457fac314031"
         }
       ]
     },
@@ -1560,7 +1560,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_chilli-beef-and-bean-burgers.html",
-          "pending": true
+          "sha256": "c3921d6348c5a911f190d55cc537bddc7332a24898efe942367e8c2008a236f3"
         }
       ]
     },
@@ -1581,7 +1581,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_chilli-con-carne.html",
-          "pending": true
+          "sha256": "fb5d027bdc5cf6a1afb31466a918fa5a95ca6cc034f8f8b18c797f8cfecf3d3d"
         }
       ]
     },
@@ -1602,7 +1602,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_mushroom-risotto.html",
-          "pending": true
+          "sha256": "a7ee6d322aa2e3982546fa9d4bb370b00fb58bc14f3821931f1e854537229053"
         }
       ]
     },
@@ -1623,7 +1623,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_easy-spaghetti-bolognese.html",
-          "pending": true
+          "sha256": "a431ffe1ce322bdf963c928400035475efdf2add0587eceeb73a49278d141802"
         }
       ]
     },
@@ -1644,7 +1644,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_mushrooms-on-toast.html",
-          "pending": true
+          "sha256": "2b374e4993d7f535942392c411221bb6910ea60f1554bafc78cfdb99104744e0"
         }
       ]
     },
@@ -1665,7 +1665,7 @@
       "ownerCopy": [
         {
           "file": "nhs-hf_kidney-bean-rajma-curry.html",
-          "pending": true
+          "sha256": "7f45786f55eeb42c3d89a024e154a39b9c23aa546414716c15fa0eb369487538"
         }
       ]
     },
@@ -1947,7 +1947,7 @@
       "pre": "British Nutrition Foundation,",
       "title": "Find your balance: get portion wise! An easy guide for finding the right balance for you",
       "style": "quoted",
-      "post": "Jan. 2019 (“Baked beans about half a standard can (200g, 162kcal)”).",
+      "post": "Jan. 2019, p. 4 (“Baked beans about half a standard can (200g, 162kcal)”).",
       "url": "https://www.nutrition.org.uk/media/fr5b5hwg/457881-1.pdf",
       "licence": "© British Nutrition Foundation; linked and cited, not copied",
       "usedFor": "Recipe measures: a tin with no size given counted as 400 g (half a standard can of baked beans is 200 g)",
@@ -1959,7 +1959,7 @@
       "ownerCopy": [
         {
           "file": "bnf_find-your-balance-2019.pdf",
-          "pending": true
+          "sha256": "6ec9c28792b19fa098e3d965cd0dc131b3de8c84e149bfeef4d52efe12574aae"
         }
       ]
     }

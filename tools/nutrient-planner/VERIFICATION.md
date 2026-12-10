@@ -34,9 +34,11 @@ The exact copies of the documents used for checking are kept in [`sources/`](../
   `food_portion.csv` (archived zip, SHA-256 b8081729…6fd0, matching `usda-sr`): 99 checked, 0 mismatches.
 - 10 Dec 2026, after batch 13 and the tin, handful and gravy rules: `check_portions.py` again, 239 portion weights
   checked (including USDA 171565 "Gravy, brown, dry", tbsp 6 g; red kidney beans drained 266 g of 436 g), 0 mismatches.
-  Batch 13 ingredient lines and servings were read through WebFetch on 10 Dec; **not yet checked** word for word in
-  the owner's Chrome. The BNF and European Commission quotations were read through WebFetch on 10 Dec; not yet checked
-  against the owner's copies.
+  Batch 13 (10 Dec 2026): each recipe's ingredient and not-counted lines compared word for word with the page's
+  `recipeIngredient` in the owner's Chrome: all match, and all seven give "serves 4"; the handful lines now counted in
+  super scrambled eggs and tuna and potato salad also match. BNF quotation ("Baked beans about half a standard can
+  (200g, 162kcal)") checked in the owner's copy, p. 4. European Commission quotation (Luxembourg row) checked on the
+  live page in the owner's Chrome, 10 Dec; its owner's copy is still pending.
 - Measures from NIST Handbook 44 (2026), Appendix C: 1 fl oz = 29.573 53 mL (p. C-16); 1 cup = 8 fl oz exactly,
   1 tablespoon = ½ fl oz = 3 teaspoons exactly, about 15 mL (p. C-26).
 - Food-safety quotes in `safety.json` found word for word on the FSA page and, for rice, in the "Rice" section of
