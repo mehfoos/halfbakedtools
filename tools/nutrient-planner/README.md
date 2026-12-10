@@ -8,7 +8,7 @@ visitors build their own day and see how it measures up. Live at https://halfbak
 
 ## Status and next (10 Dec 2026)
 
-- **10 Dec 2026, "Export all as HTML" (branch `nutrient-export-all`, not live, awaiting the owner's OK on a sample file):** one offline file with every suggested option listed, the "Build my own" day if it has foods, and the comparison table; each keeps its show/hide sections, charts, recipes and references. Exported files now embed the site's fonts. See DECISIONS 2026-12-10.
+- **10 Dec 2026, "Export all as HTML" (owner approved the sample 10 Dec, https://claude.ai/artifact/WM8ZuMWE8eHPE2NdRMvntN):** one offline file with every suggested option listed, the "Build my own" day if it has foods, and the comparison table; each keeps its show/hide sections, charts, recipes and references. Exported files now embed the site's fonts. See DECISIONS 2026-12-10.
 
 - **10 Dec 2026, cooking note on recipes (owner approved the preview 10 Dec, https://claude.ai/artifact/RReJEGsxCRstdyBnRmBNQ8):** a star on each recipe's values points to one note under the recipes saying foods are counted as weighed and cooking losses are not taken off; methods page recipe count fixed (46).
 - **8 Dec 2026, biotin, molybdenum and chloride, fat and carbohydrate ranges, closest option (owner approved preview v17, https://claude.ai/artifact/9s5orUBy9Nt7xn2tD2WGwJ):**
