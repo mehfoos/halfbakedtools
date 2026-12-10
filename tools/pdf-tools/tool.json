@@ -129,6 +129,11 @@
       "nav": false
     },
     {
+      "page": "look-scanned",
+      "label": "Make PDF look scanned",
+      "nav": false
+    },
+    {
       "page": "ocr",
       "label": "OCR PDF",
       "nav": false

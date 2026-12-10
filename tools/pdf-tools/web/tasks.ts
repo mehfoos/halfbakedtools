@@ -7,7 +7,7 @@ export const GROUPS = ["Optimise", "Organise", "Convert to PDF", "Convert from P
 export type Group = (typeof GROUPS)[number];
 
 /** Toolbar and option groups a task can show. */
-export type Part = "select" | "move" | "turn" | "duplicate" | "remove" | "selectText" | "moveTo" | "scale" | "split" | "imageDpi" | "compress" | "marks" | "protect" | "numbers" | "watermark" | "crop" | "sign" | "shapes" | "imagePage" | "extractPics" | "compare" | "forms" | "ocr" | "preview" | "redact" | "pdfa" | "fill";   // fill: the tick, cross, date and signature buttons of the page editor
+export type Part = "select" | "move" | "turn" | "duplicate" | "remove" | "selectText" | "moveTo" | "scale" | "split" | "imageDpi" | "compress" | "marks" | "protect" | "numbers" | "watermark" | "crop" | "sign" | "shapes" | "imagePage" | "extractPics" | "compare" | "forms" | "ocr" | "preview" | "redact" | "pdfa" | "fill" | "scan";   // fill: the tick, cross, date and signature buttons of the page editor
 
 export type Task = {
   slug: string;                 // page name: /tools/pdf-tools/<slug>/
@@ -68,6 +68,9 @@ export const TASKS: Task[] = [
   { slug: "watermark", name: "Watermark", blurb: "Put words such as DRAFT or CONFIDENTIAL across every page, as faint or as bold as you like.", group: "Edit", accept: "pdf",
     pick: "Select PDF files", hint: "Type the words and choose how they look. The preview shows a page exactly as it will be saved.",
     parts: ["watermark", "preview"], formats: ["pdf"], which: "all", action: "Add watermark", perFile: true, suffix: "watermarked", tag: "≋" },
+  { slug: "look-scanned", name: "Make PDF look scanned", blurb: "Make a PDF look like a paper copy put through a scanner: greyscale or black and white, a slight tilt, grain and specks, as strong as you choose.", group: "Edit", accept: "pdf",
+    pick: "Select PDF files", hint: "Fill it in first if you like: open a page to add text, a tick, the date, a signature, a picture or drawing. Then choose how scanned it looks; the preview shows a page exactly as it will be saved. The saved pages are pictures, so their text can't be selected or searched.",
+    parts: ["scan", "marks", "shapes", "fill"], formats: ["pdf"], which: "all", action: "Make it look scanned", perFile: true, suffix: "scanned", tag: "SCN" },
   { slug: "compress", name: "Compress PDF", blurb: "Make a PDF smaller, down to a size you choose (such as an upload limit), by shrinking the pictures inside it. You see the real new size before you download.", group: "Optimise", accept: "pdf",
     pick: "Select PDF files", hint: "Type the largest size you want (it starts at about half your file), or choose a level, then press Compress to see the new size and a before-and-after preview.",
     parts: ["compress"], formats: ["pdf"], which: "all", action: "Compress PDF", perFile: true, suffix: "compressed", tag: "↓" },

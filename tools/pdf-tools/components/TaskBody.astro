@@ -105,6 +105,13 @@ const langs = ocrLangs ? OCR_LANGS.filter((l) => ocrLangs.includes(l.code)) : OC
         </div>
         <p class="small sans muted" id="crNote"></p>
       </div>
+      <div id="scanPreview" class="preview scanpreview" data-part="scan" hidden>
+        <p class="small sans muted" id="scNote"></p>
+        <p class="row sans cropnav"><button type="button" class="small" id="scPrev" aria-label="Previous page">◀ Previous</button>
+          <button type="button" class="small" id="scZoom" aria-pressed="false">Actual size</button>
+          <button type="button" class="small" id="scNext" aria-label="Next page">Next ▶</button></p>
+        <div class="stage"><canvas></canvas></div>
+      </div>
       <div id="preview" class="preview" data-part="preview" hidden>
         <p class="small sans muted" id="previewNote"></p>
         <div class="stage"><canvas></canvas></div>
@@ -316,6 +323,18 @@ const langs = ocrLangs ? OCR_LANGS.filter((l) => ocrLangs.includes(l.code)) : OC
           <p id="rdOcrLangRow"><label class="field">Language <select id="rdLang">{langs.map((l) => <option value={l.code}>{langLabel(l)}</option>)}</select></label></p>
           <p><label><input id="rdStrip" type="checkbox" checked /> Also remove comments, links and form fields from the other pages</label><br /><span class="small muted">They can hold the same details. Untick to keep them on pages without areas.</span></p>
           <p class="small muted">How it works: each page with an area is drawn as a picture inside this browser, the areas are painted solid black on it, and the saved file gets that picture instead of the page. Nothing that was under an area (text, pictures, drawings, hidden layers) is copied. Those pages lose their selectable text (unless you tick the option above), their links and some sharpness, and the file often grows. The saved file does not keep the original's bookmarks, document details (title, author), attachments or scripts. After saving, the file is checked for the words you searched for.</p>
+        </div>
+        <div id="optScan" data-part="scan">
+          <p><label class="field">Strength <input id="scStrength" type="range" min="0" max="100" step="5" value="40" /> <span id="scStrengthNote" class="small"></span></label><br /><span class="small muted">How worn the copy looks: blur, grain, dust specks, greyer paper and a shadow along one edge.</span></p>
+          <p><label class="field">Colour
+            <select id="scColour"><option value="grey" selected>Greyscale</option><option value="bw">Black and white (no greys)</option><option value="colour">Colour</option></select></label></p>
+          <p><label class="field">Print <input id="scDark" type="range" min="-50" max="50" step="5" value="0" /> <span id="scDarkNote" class="small"></span></label><br /><span class="small muted">Left for lighter print, right for darker.</span></p>
+          <p><label class="field">Tilt up to <select id="scTilt"><option value="0">none</option><option value="0.5">½°</option><option value="1" selected>1°</option><option value="2">2°</option><option value="3">3°</option><option value="5">5°</option></select></label></p>
+          <p><label class="field">Edge <select id="scEdge"><option value="grey" selected>Grey line (scanner lid shut)</option><option value="dark">Dark border (lid open, or a document feeder)</option><option value="none">None</option></select></label><br /><span class="small muted">The thin, uneven border a scan shows round the sheet, about 1 mm wide.</span></p>
+          <p><label><input id="scVary" type="checkbox" checked /> Different on each page</label><br /><span class="small muted">Each page gets its own tilt, position and shadow, as if fed through one by one. Untick to give every page the same.</span></p>
+          <p><button type="button" class="small" id="scSeed">New random look</button> <span class="small muted">Chooses the tilt, shadow and grain again.</span></p>
+          <p><label class="field">Detail <select id="scDpi"><option value="100">Smaller file (100 dots per inch)</option><option value="150" selected>Normal (150 dots per inch)</option><option value="200">Sharper (200 dots per inch)</option><option value="300">Sharpest (300 dots per inch)</option></select></label></p>
+          <p class="small muted">Each page is drawn as a picture inside this browser and changed there; nothing is sent anywhere. The saved file holds only these pictures, at each page's original size, so its text can't be selected, searched or copied (<a href={taskHref("ocr")}>OCR PDF</a> can add searchable text afterwards), and links, form fields, bookmarks and comments are not kept. It only looks scanned: the file's details don't claim it came from a scanner.</p>
         </div>
         <div id="optOcr" data-part="ocr">
           <p><label class="field">Language <select id="ocrLang">{langs.map((l) => <option value={l.code}>{langLabel(l)}</option>)}</select></label></p>

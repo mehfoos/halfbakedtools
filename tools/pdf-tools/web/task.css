@@ -126,6 +126,11 @@
 #pdftools .cropper .stage { overflow: hidden; }
 #pdftools .preview { max-width: 440px; margin: 0 auto 14px; }
 #pdftools .preview p { text-align: center; margin: 0 0 4px; }
+#pdftools .scanpreview .stage canvas { width: 100%; height: auto; display: block; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); }
+#pdftools .scanpreview.zoomed { max-width: none; }
+#pdftools .scanpreview .stage { touch-action: auto; }
+#pdftools .scanpreview.zoomed .stage { overflow: auto; max-height: 80vh; }
+#pdftools .scanpreview.zoomed .stage canvas { width: auto; max-width: none; }
 #pdftools .result .go-result .big { width: 100%; }
 #pdftools .ask { border-width: 2px; }
 #pdftools .ask p { margin: 0 0 0.5em; }
@@ -156,3 +161,4 @@
   #pdftools #fvSheet:not([hidden]) { bottom: var(--kb, 0px); }
   #pdftools .big { font-size: 1.1rem; padding: 12px 20px; }
 }
+#pdftools #editor:not([hidden]) ~ #scanPreview { display: none; }   /* while adding text and signatures, the editor shows the page */

@@ -8,13 +8,15 @@ What the tool relies on, what it was checked against, and when.
 |---|---|---|---|
 | Default PDF unit = 1/72 inch (used to size image pages and page images) | Checked | PDF 32000-1:2008 (Adobe's edition of ISO 32000-1), section 8.3.2.3 "User Space", p. 115, and Table 30 (UserUnit), p. 79. Copy uploaded by the owner, SHA-256 `9de0ca9e8570d6209e8bd48a355be8eb6ec376acfc3fc3ae97cd8730351417ff`. **Not yet in `sources/`**: its copyright notice says permission to reproduce must be arranged with ISO, so the owner decided on 2026-11-16 not to commit it. There is therefore no `references.json` entry | 2026-11-16 |
 | 1 inch = 0.0254 m (BMP resolution field) | Not yet checked | Needs an archived source | – |
-| Grey conversion weights 0.299, 0.587, 0.114 (compression's "make pictures grey") | Not yet checked | Needs an archived source (ITU-R BT.601 is the usual attribution) | – |
+| Grey conversion weights 0.299, 0.587, 0.114 (compression's "make pictures grey"; Make PDF look scanned) | Not yet checked | Needs an archived source (ITU-R BT.601 is the usual attribution) | – |
+| Make PDF look scanned: tilt, blur, grain, specks, shadow, paper and ink levels, black-and-white threshold 160 | Not a sourced value | This tool's own choices for the look (`web/scan.ts`) | – |
 | Compression presets (200/150/100/72 dots per inch; 80/65/50/30% quality; "Maximum" redraws pages at 72 dots per inch, 30%) | Not a sourced value | This tool's own choices | – |
 
 ## Behaviour: automated (`npm test`, every change)
 
 | Item | Test |
 |---|---|
+| Make PDF look scanned: options kept in range; same seed, same pixels; tilt within the limit; pages alike unless "different on each page"; strength 0 changes nothing; greyscale has no colour, black and white only black and white; darker print is darker; one picture per page at the page's size | `core.test.ts` "look scanned: …" |
 | Page-range text: pages, ranges, open and reverse ranges, rejection of bad input | `core.test.ts` "ranges: …" |
 | Add/remove source; move, duplicate, remove, rotate, resize pages | `core.test.ts` "session: …" |
 | Split plans (one file, every N, chosen ranges, one per page) and file names | `core.test.ts` "session: planFiles…" |
@@ -35,6 +37,12 @@ What the tool relies on, what it was checked against, and when.
 | No network APIs in the tool's code; no off-site loads in pages; security policy present and strict | `privacy.test.ts` |
 
 ## Behaviour: end-to-end run in a browser
+
+Make PDF look scanned, 2026-12-10: production build in headless Chrome (Playwright 1.63, desktop 1280 x 900 and
+Pixel 7 sizes), a generated three-page PDF (two A4 upright, one A4 sideways, text and coloured boxes). The preview
+drew in greyscale, black and white and colour with no script errors; the saved file was checked with poppler
+(`pdfinfo`, `pdfimages`, `pdftotext`): 3 pages of 595 x 842, 595 x 842 and 842 x 595 points, one 150 dots-per-inch
+JPEG per page, no text. Not tried on a real phone, in Firefox or Safari, or on large real-world PDFs.
 
 Run on 2026-11-16 against the production build in headless Chrome (desktop size), driving the page with a script
 and checking the downloaded files with independent software (pypdf for PDFs, Pillow for images). Test files were

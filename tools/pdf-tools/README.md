@@ -14,7 +14,12 @@ site's theme. Compression, in-page editing and PDF to Word/PowerPoint/Excel/HTML
   every task, to save and run from disk; its policy blocks every connection. Linked as a download from the home page
   and the methods page. Left out to keep it small: OCR languages other than English
   (Chinese, Japanese and Korean fonts added at the owner's request). Tested from disk in headless Chrome only (see VERIFICATION.md).
-- **Last change 6 Dec 2026 (PR 20, owner approved):** a magnifier button on each page thumbnail opens that page larger in an overlay (Close, Esc or tap outside; Previous/Next and arrow keys). Checked in headless Chrome at desktop and Pixel 7 sizes, not on a real phone.
+- **Last change 10 Dec 2026 (owner approved a preview):** "Make PDF look scanned"
+  (`web/scan.ts`, `web/scanui.ts`, `pages/look-scanned.astro`): strength, greyscale / black and white / colour,
+  lighter or darker print, tilt up to 0 to 5°, scanner edge (grey line, dark border or none), and Edit PDF's additions (text, tick, date, signature, pictures, drawing) drawn in before the effect, different on each page, detail, and a page-by-page preview that is
+  exactly the saved page. Checked in headless Chrome at desktop and Pixel 7 sizes only. Next:
+  possibly an option to keep the text searchable; its settings in the settings file.
+- **Earlier change 6 Dec 2026 (PR 20, owner approved):** a magnifier button on each page thumbnail opens that page larger in an overlay (Close, Esc or tap outside; Previous/Next and arrow keys). Checked in headless Chrome at desktop and Pixel 7 sizes, not on a real phone.
 - Earlier change 5 Dec 2026: on a phone, tapping a field on the form drawing opens it in a sheet at the bottom of the
   screen instead of scrolling down to the list. Centre/right text alignment was already done (25 Nov). Plan: `ROADMAP.md`.
 - **Next:** Office files to PDF (waiting, owner's call).
@@ -57,6 +62,7 @@ Never add: a server-side step, a third-party script or font, telemetry, or "reme
 - `web/build.ts`: writes PDFs (pdf-lib). No DOM, so it is tested in Node
 - `web/render.ts`: browser-only PDF.js wrapper (previews, page images, text)
 - `web/marks.ts`: text and pictures added to pages: model and geometry (pure, tested); `web/editor.ts`: the page editor
+- `web/scan.ts`: Make PDF look scanned: the look of each page and the pixel changes (pure, tested); `web/scanui.ts`: draws and stores the pages (browser)
 - `web/stamps.ts`: page numbers (things applied to every page when saving; pure, tested)
 - `web/compress-core.ts`: compression rules (pure, tested); `web/compress.ts`: rewrites pictures (browser)
 - `web/bmp.ts`, `web/text.ts`, `web/exif.ts`: small pure helpers

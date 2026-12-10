@@ -1090,7 +1090,70 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
 
   // ---------- preview of a page with everything that is added when saving (page numbers) ----------
   let previewTimer = 0, previewRun = 0;
-  function schedulePreview() { if (!can("preview")) return; clearTimeout(previewTimer); previewTimer = window.setTimeout(drawPreview, 250); }
+  function schedulePreview() { if (!can("preview") && !can("scan")) return; clearTimeout(previewTimer); previewTimer = window.setTimeout(can("scan") ? drawScanPreview : drawPreview, 250); }
+  // ---------- Make PDF look scanned: the options, a preview of one page exactly as saved, and saving ----------
+  let scanSeed = 1 + Math.floor(Math.random() * 1e6), scanAt = 0, scanKey = "";
+  const scanOpts = async () => {
+    const { scanOptions } = await import("./scan.ts"), v = (id: string) => root.querySelector<HTMLInputElement | HTMLSelectElement>(`#${id}`)?.value;
+    return scanOptions({ strength: Number(v("scStrength")), colour: v("scColour") as "grey", darkness: Number(v("scDark")), tilt: Number(v("scTilt")), edge: v("scEdge") as "grey", vary: !!root.querySelector<HTMLInputElement>("#scVary")?.checked, dpi: Number(v("scDpi")), seed: scanSeed });
+  };
+  const scanNotes = () => {
+    const s = Number($<HTMLInputElement>("scStrength").value), d = Number($<HTMLInputElement>("scDark").value);
+    $("scStrengthNote").textContent = s === 0 ? "none" : `${s}%`;
+    $("scDarkNote").textContent = d === 0 ? "as it is" : d < 0 ? "lighter" : "darker";
+  };
+  if (can("scan")) {
+    scanNotes();
+    $("optScan").addEventListener("input", () => { scanNotes(); clearResult(); schedulePreview(); });
+    $("scSeed").addEventListener("click", () => { scanSeed = 1 + Math.floor(Math.random() * 1e9); clearResult(); schedulePreview(); });
+    $("scPrev").addEventListener("click", () => { if (scanAt > 0) { scanAt--; schedulePreview(); } });
+    $("scNext").addEventListener("click", () => { scanAt++; schedulePreview(); });
+    $("scZoom").addEventListener("click", () => { const z = $("scanPreview").classList.toggle("zoomed"); $("scZoom").setAttribute("aria-pressed", String(z)); });
+  }
+  async function drawScanPreview() {
+    const box = $("scanPreview"), mine = ++previewRun;
+    const first = session.sources.find((s) => loaded.get(s.sha256)?.handle.kind === "pdf" && session.pages.some((p) => p.src === s.id));
+    if (!first || busy) { box.hidden = !first; return; }
+    const pp = session.pages.filter((p) => p.src === first.id);
+    if (scanKey !== first.sha256) { scanKey = first.sha256; scanAt = 0; }
+    scanAt = Math.min(pp.length - 1, Math.max(0, scanAt));
+    $("scNote").textContent = `Drawing page ${scanAt + 1}…`; box.hidden = false;
+    try {
+      const o = await scanOpts(), { scannedCanvas } = await import("./scanui.ts"), p = pp[scanAt];
+      let canvas: HTMLCanvasElement;
+      if (p.marks?.length) {   // with additions: this page alone, rebuilt with them, then scanned with its own look
+        const doc = await openPdf(await buildOne(p), vendor);
+        try { canvas = (await scannedCanvas({ kind: "pdf", doc }, 0, o, scanAt)).canvas; } finally { closePdf(doc); }
+      } else canvas = (await scannedCanvas(loaded.get(first.sha256)!.handle as PdfHandle, p.page, o, scanAt)).canvas;
+      if (mine !== previewRun) { canvas.width = canvas.height = 0; return; }
+      const old = box.querySelector("canvas")!; old.replaceWith(canvas); old.width = old.height = 0;
+      $("scNote").textContent = `Preview: page ${scanAt + 1} of ${pp.length}${session.sources.length > 1 ? ` in ${first.name}` : ""}, exactly as it will be saved.`;
+      $<HTMLButtonElement>("scPrev").disabled = scanAt === 0; $<HTMLButtonElement>("scNext").disabled = scanAt >= pp.length - 1;
+    } catch (e) { console.error(e); if (mine === previewRun) { box.hidden = true; say(e instanceof Error ? e.message : String(e), "bad"); } }
+  }
+  async function saveScan() {
+    if (busy || !ask.hidden) return;
+    const pdfs = session.sources.filter((s) => loaded.get(s.sha256)?.handle.kind === "pdf"); if (!pdfs.length) return say("Add a PDF first.", "bad");
+    const names = pdfs.map(perFileName), zipName = safeName(session.output.name);
+    if (!(await consent(names.length === 1 ? names : [`${zipName}.zip`]))) return say("Nothing was saved. Change the file name and try again.");
+    const o = await scanOpts();
+    await work("Working…", async (progress) => {
+      const { scannedPage } = await import("./scanui.ts"), { scannedPdf } = await import("./scan.ts");
+      const files: { name: string; bytes: Uint8Array }[] = [];
+      for (const [k, s] of pdfs.entries()) {
+        const pp = session.pages.filter((p) => p.src === s.id), pages = [];
+        // with additions, the file's pages are first rebuilt with them drawn in (as Edit PDF saves them), then scanned
+        const doc = pp.some((p) => p.marks?.length) ? await openPdf(await makeBuilder(dataMap(), { imageDpi: session.output.imageDpi, images: session.output.images, ...(ownFont ? { ownFont } : {}), ...(ownBold ? { ownBold } : {}), noto: loadNoto, han: han(), arabic: arabic() })(pp.map((p) => ({ ...p, scale: 1 }))), vendor) : null;
+        try {
+          const h: PdfHandle = doc ? { kind: "pdf", doc } : (loaded.get(s.sha256)!.handle as PdfHandle);
+          for (const [i, p] of pp.entries()) { progress(`${s.name}: page ${i + 1} of ${pp.length}…`); pages.push(await scannedPage(h, doc ? i : p.page, o, i)); }
+        } finally { if (doc) closePdf(doc); }
+        files.push({ name: names[k], bytes: await scannedPdf(pages) });
+      }
+      await deliver(files, zipName);
+      say(`Saved ${files.length === 1 ? `${files[0].name} (${fmtSize(files[0].bytes.length)})` : `${files.length} PDFs in ${zipName}.zip`}. The pages are pictures now: keep the original if you need its text.`);
+    });
+  }
   async function drawPreview() {
     const box = $("preview"), o = session.output, mine = ++previewRun;
     const first = session.sources.find((s) => loaded.has(s.sha256) && session.pages.some((p) => p.src === s.id));
@@ -1314,6 +1377,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
     if (task.slug === "compare") return saveCompare();
     if (task.slug === "fill-forms") return saveForms();
     if (task.slug === "ocr") return saveOcr();
+    if (task.slug === "look-scanned") return saveScan();
     if (task.slug === "redact") return saveRedact();
     if (task.slug === "pdf-to-pdfa") return savePdfA();
     if (busy || !ask.hidden) return;

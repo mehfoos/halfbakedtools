@@ -1654,3 +1654,71 @@ test("compress to a size from a sample: corrects a biased estimate and lands jus
   const no = await fitBySample(100_000, fixed, async () => ({ size: 30_500_000 }), async (t) => ({ size: real(t) }), async (t) => est(t));
   assert.equal(no.best, undefined); assert.equal(no.smallest.size, real(1));
 });
+
+// ---------- Make PDF look scanned ----------
+import { scanOptions, rng, pageLook, scanPixels, scannedPdf, insideSheet, SCAN_DEFAULTS, BW_THRESHOLD } from "./scan.ts";
+
+test("look scanned: options are kept in range; the same seed gives the same numbers", () => {
+  assert.deepEqual(scanOptions({}), SCAN_DEFAULTS);
+  const o = scanOptions({ strength: 400, darkness: -90, tilt: 30, dpi: 123, colour: "purple" as "grey", seed: -1 });
+  assert.equal(o.strength, 100); assert.equal(o.darkness, -50); assert.equal(o.tilt, 5); assert.equal(o.dpi, SCAN_DEFAULTS.dpi); assert.equal(o.colour, "grey"); assert.equal(o.seed, 4294967295);
+  const a = rng(7), b = rng(7), xs = Array.from({ length: 1000 }, a);
+  assert.deepEqual(xs, Array.from({ length: 1000 }, b));
+  assert.ok(xs.every((x) => x >= 0 && x < 1));
+  assert.notDeepEqual(xs.slice(0, 5), Array.from({ length: 5 }, rng(8)));
+});
+
+test("look scanned: tilt stays within the limit; pages differ only when asked; strength 0 changes nothing but colour", () => {
+  const o = scanOptions({ tilt: 2, strength: 60, seed: 42 });
+  const looks = Array.from({ length: 50 }, (_, i) => pageLook(o, i));
+  assert.ok(looks.every((l) => Math.abs(l.angle) <= 2));
+  assert.ok(new Set(looks.map((l) => l.angle)).size > 40);
+  const same = Array.from({ length: 5 }, (_, i) => pageLook({ ...o, vary: false }, i));
+  assert.ok(same.every((l) => l.angle === same[0].angle && l.side === same[0].side && l.dx === same[0].dx));
+  assert.notEqual(same[0].grain, same[1].grain);   // grain is never the same twice
+  const plain = pageLook(scanOptions({ strength: 0, tilt: 0, darkness: 0, edge: "none" }), 3);
+  assert.deepEqual([plain.angle, plain.dx, plain.dy, plain.blur, plain.noise, plain.specks, plain.shade, plain.paper, plain.ink, plain.gamma, plain.fade], [0, 0, 0, 0, 0, 0, 0, 255, 0, 1, 0]);
+  const page = (v: number) => { const p = new Uint8ClampedArray(4 * 16); for (let i = 0; i < 16; i++) p.set([v, v, v, 255], i * 4); return p; };
+  for (const v of [0, 37, 128, 255]) { const p = page(v); scanPixels(p, 4, 4, plain, "grey", 150); assert.deepEqual([...p], [...page(v)]); }
+});
+
+test("look scanned: greyscale has no colour; black and white has only black and white; darker print is darker", () => {
+  const w = 40, h = 30, make = () => { const p = new Uint8ClampedArray(w * h * 4); for (let i = 0; i < w * h; i++) p.set([(i * 7) % 256, (i * 13) % 256, (i * 29) % 256, 255], i * 4); return p; };
+  const o = scanOptions({ strength: 70, seed: 5 });
+  const g = make(); scanPixels(g, w, h, pageLook(o, 0), "grey", 150);
+  for (let i = 0; i < w * h; i++) assert.ok(g[i * 4] === g[i * 4 + 1] && g[i * 4 + 1] === g[i * 4 + 2]);
+  const bw = make(); scanPixels(bw, w, h, pageLook(o, 0), "bw", 150);
+  assert.ok([...bw].every((v, i) => i % 4 === 3 ? v === 255 : v === 0 || v === 255));
+  assert.ok(BW_THRESHOLD > 0 && BW_THRESHOLD < 255);
+  const mean = (p: Uint8ClampedArray) => p.reduce((s, v, i) => (i % 4 === 3 ? s : s + v), 0);
+  const light = make(), dark = make();
+  scanPixels(light, w, h, pageLook({ ...o, darkness: -40 }, 0), "colour", 150);
+  scanPixels(dark, w, h, pageLook({ ...o, darkness: 40 }, 0), "colour", 150);
+  assert.ok(mean(dark) < mean(light));
+  const again = make(); scanPixels(again, w, h, pageLook({ ...o, darkness: 40 }, 0), "colour", 150);
+  assert.deepEqual([...again], [...dark]);   // the preview is the saved page: same seed, same pixels
+});
+
+test("look scanned: the saved PDF holds one picture per page, at each page's size", async () => {
+  const { PDFDocument } = await import("@cantoo/pdf-lib");
+  const png = Uint8Array.from(Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAAAAAA6fptVAAAACklEQVR4nGNgAAAAAgABSK+kcQAAAABJRU5ErkJggg==", "base64"));
+  const bytes = await scannedPdf([{ image: png, png: true, width: 595, height: 842 }, { image: png, png: true, width: 842, height: 595 }]);
+  const doc = await PDFDocument.load(bytes);
+  assert.deepEqual(doc.getPages().map((p) => [p.getWidth(), p.getHeight()]), [[595, 842], [842, 595]]);
+});
+
+test("look scanned: the scanner edge is a thin border, dark or light as chosen, and uneven", () => {
+  const w = 300, h = 400, white = () => new Uint8ClampedArray(w * h * 4).fill(255);
+  const at = (p: Uint8ClampedArray, x: number, y: number) => p[(y * w + x) * 4];
+  for (const edge of ["dark", "grey"] as const) {
+    const o = scanOptions({ strength: 0, tilt: 0, edge, seed: 3 }), look = pageLook(o, 0), p = white();
+    scanPixels(p, w, h, look, "grey", 150);
+    assert.ok(look.gap > 0 && look.gap * 300 < 3);               // under 3 pixels on the short side here
+    assert.ok(edge === "dark" ? at(p, 0, 0) < 70 : at(p, 0, 0) > 180, `${edge} corner ${at(p, 0, 0)}`);
+    assert.equal(at(p, 150, 200), 255);                          // the middle of the sheet is untouched
+    const widths = Array.from({ length: h }, (_, y) => { let x = 0; while (x < w / 2 && (edge === "dark" ? at(p, x, y) < 128 : insideSheet(look, w, h, x, y, 150) < 0)) x++; return x; });
+    assert.ok(new Set(widths).size > 1, "border width varies along the edge");
+  }
+  const none = white(); scanPixels(none, w, h, pageLook(scanOptions({ strength: 0, tilt: 0, edge: "none" }), 0), "grey", 150);
+  assert.ok(none.every((v) => v === 255));
+});
