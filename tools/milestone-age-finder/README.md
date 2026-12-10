@@ -10,7 +10,7 @@ averaged or merged, and the tool asks nothing about a child.
 - **Puberty page, built 10 Dec 2026 on branch `milestones-puberty`, waiting for the owner's preview OK and merge:**
   `pages/puberty.astro`, data in `web/puberty.ts` (scale 6 to 18 years, labelled in years): start of puberty in
   girls and in boys, and the first period; 12 rows from 5 bodies (NHS, HSE, AAP, Raising Children Network, 1177),
-  7 new owner's copies. First pass only; an independent check is next if the owner wants one.
+  7 new owner's copies. First pass and an independent check (F1–F5; no wrong age; F1–F3 and F5 applied, not re-checked).
 
 - **Readability round 3, live 7 Dec 2026 (PR 33):** week ages placed in the By age bands and drawn on the scale (converted at 52/12 weeks a month; text keeps weeks).
 - **Readability round 2, live since 7 Dec 2026 (owner: "go ahead"):** page by age
