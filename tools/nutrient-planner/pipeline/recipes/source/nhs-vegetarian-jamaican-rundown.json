@@ -1,0 +1,223 @@
+{
+  "id": "nhs-vegetarian-jamaican-rundown",
+  "title": "Vegetarian Jamaican rundown",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-vegetarian-jamaican-rundown",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352",
+        "bls:g482100",
+        "frida:740"
+      ],
+      "grams": 45,
+      "state": "raw",
+      "measure": {
+        "text": "3 medium spring onions, cut into strips",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 3
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 9,
+      "state": "raw",
+      "measure": {
+        "text": "3 cloves garlic, finely chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 3
+      }
+    },
+    {
+      "food": "cofid:13-161",
+      "alt": [
+        "usda:169228"
+      ],
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g aubergine, chopped into cubes"
+      }
+    },
+    {
+      "food": "usda:169295",
+      "alt": [
+        "cnf:2451"
+      ],
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g butternut squash, deseeded and cut into cubes"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 74,
+      "state": "raw",
+      "measure": {
+        "text": "1 small red bell pepper, cut into strips",
+        "usda": 170108,
+        "portion": "small",
+        "portionGrams": 74,
+        "count": 1
+      }
+    },
+    {
+      "food": "cofid:13-502",
+      "grams": 90,
+      "state": "raw",
+      "measure": {
+        "text": "90g broccoli florets, thinly chopped"
+      }
+    },
+    {
+      "food": "usda:175243",
+      "grams": 488.1,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tins kidney beans in water, drained",
+        "tin": {
+          "grams": 800,
+          "count": 2,
+          "unsized": true,
+          "drained": {
+            "usda": 174285,
+            "portion": "can drained solids",
+            "grams": 266
+          },
+          "total": {
+            "usda": 175195,
+            "portion": "can",
+            "grams": 436
+          }
+        },
+        "assume": "size not given: 2 standard 400g tins, taken as the contents before draining; drained weight from the share USDA found for tinned red kidney beans (266 g of 436 g)"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 90,
+      "state": "raw",
+      "measure": {
+        "text": "90g carrots, peeled and cut into strips"
+      }
+    },
+    {
+      "food": "cofid:13-634",
+      "grams": 50,
+      "state": "as sold",
+      "measure": {
+        "text": "50g baby corn, cut into strips",
+        "assume": "the tables have no raw baby sweetcorn; boiled baby sweetcorn used"
+      }
+    },
+    {
+      "food": "usda:170402",
+      "alt": [
+        "ciqual:13128",
+        "bls:g583100"
+      ],
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "80g cho cho, cut into strips",
+        "assume": "cho cho is chayote"
+      }
+    },
+    {
+      "food": "blend:cofid-13-514",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "80g green beans"
+      }
+    },
+    {
+      "food": "cofid:14-890",
+      "alt": [
+        "usda:170173"
+      ],
+      "grams": 382.1,
+      "state": "as sold",
+      "measure": {
+        "text": "400ml low-fat coconut milk",
+        "usda": 170173,
+        "portion": "cup",
+        "portionGrams": 226,
+        "ml": 400,
+        "assume": "taken as CoFID's reduced-fat coconut milk; millilitres weighed with USDA's cup of tinned coconut milk"
+      }
+    },
+    {
+      "food": "blend:afcd-f007648",
+      "grams": 130,
+      "state": "dry",
+      "measure": {
+        "text": "130g brown basmati rice, washed with cold water and steamed",
+        "assume": "brown basmati taken as brown rice; 130g taken as the dry weight"
+      }
+    }
+  ],
+  "steps": [
+    "Spray a large non-stick pot with oil and soften the onions, garlic and thyme on a low heat for 30 seconds; stir in the all-spice and curry powder for 1 minute.",
+    "Stir in the other vegetables and the beans for 60 seconds on a medium heat, then the coconut milk. Cover, bring to the boil and simmer gently for 15 to 20 minutes.",
+    "Add the pepper (and salt, if using) and simmer 5 more minutes until the vegetables are cooked. Take out the thyme and serve with the steamed rice."
+  ],
+  "notCounted": [
+    {
+      "text": "vegetable oil spray",
+      "why": "no amount given (the method says 4 sprays)"
+    },
+    {
+      "text": "3 sprigs fresh thyme",
+      "why": "herb"
+    },
+    {
+      "text": "1 teaspoon all-spice powder",
+      "why": "spice"
+    },
+    {
+      "text": "1 teaspoon curry powder",
+      "why": "spice"
+    },
+    {
+      "text": "half a teaspoon black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "1 teaspoon salt (optional)",
+      "why": "optional in the recipe"
+    }
+  ]
+}

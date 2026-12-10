@@ -1670,6 +1670,90 @@
       ]
     },
     {
+      "id": "nhs-hf-vegetarian-jamaican-rundown",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Vegetarian Jamaican rundown",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/vegetarian-jamaican-rundown/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_vegetarian-jamaican-rundown.html",
+          "sha256": "5ae8a5d9ea461480e068a36228a8bd069cab3a0a753c42a9e132520bb97056f7"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-crispy-potato-courgette-fritters-with-salsa",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Crispy potato fritters with salsa",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/crispy-potato-courgette-fritters-with-salsa/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_crispy-potato-courgette-fritters-with-salsa.html",
+          "sha256": "248f0d8aa35f99704594cd5f7e00369d4ead1088d52e3875658c82bdadf5cbcf"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-scrambled-eggs-on-mushrooms-with-grilled-peppers",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Scrambled eggs on mega-mushrooms with grilled peppers",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/scrambled-eggs-on-mushrooms-with-grilled-peppers/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_scrambled-eggs-on-mushrooms-with-grilled-peppers.html",
+          "sha256": "f4174f0d6accadf6a7d49ffe4a79ce94491c6756ed03a677d6f6b4ccf11361b0"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-pasta-ratatouille-bake",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Pasta ratatouille bake",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/pasta-ratatouille-bake/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_pasta-ratatouille-bake.html",
+          "sha256": "68d0c00f43c2d3149a06616d65363c3e87ea0548fcb534f68468004b9a5be830"
+        }
+      ]
+    },
+    {
       "id": "hc-carrot-ginger-lentil-soup",
       "pre": "Health Canada, Canada's food guide,",
       "title": "Carrot ginger lentil soup",

@@ -1,0 +1,143 @@
+{
+  "id": "nhs-crispy-potato-fritters-salsa",
+  "title": "Crispy potato fritters with salsa",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-crispy-potato-courgette-fritters-with-salsa",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170026",
+      "alt": [
+        "cofid:13-489"
+      ],
+      "grams": 500,
+      "state": "raw",
+      "measure": {
+        "text": "500g potato, grated",
+        "assume": "USDA's potato is with skin; CoFID's, where used, is flesh only"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, grated",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 196,
+      "state": "raw",
+      "measure": {
+        "text": "1 courgette, coarsely grated",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 44,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "1 egg, beaten",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 246,
+      "state": "raw",
+      "measure": {
+        "text": "2 tomatoes, diced",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-622",
+      "grams": 36.2,
+      "state": "raw",
+      "measure": {
+        "text": "4 tablespoons sweetcorn",
+        "usda": 169998,
+        "portion": "cup",
+        "portionGrams": 145,
+        "count": 4,
+        "unit": "tbsp",
+        "assume": "kind not given: fresh (raw) kernels, weighed with USDA's cup of raw sweetcorn"
+      }
+    },
+    {
+      "food": "ciqual:20238",
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small red onion, finely chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1,
+        "assume": "weighed as USDA's small onion"
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon olive oil",
+        "usda": 171413,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:172240",
+      "grams": 5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon red or white wine vinegar",
+        "usda": 172240,
+        "portion": "tsp",
+        "portionGrams": 5,
+        "count": 1,
+        "assume": "red wine vinegar (the first named)"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oven to 220C (200C fan, gas 7). Squeeze as much water as you can out of the grated potato and courgette, then mix them with the onion and egg.",
+    "Shape 12 rough balls of the mixture on a baking sheet and bake for about 20 minutes until crisp.",
+    "Mix the tomatoes, sweetcorn, red onion, oil and vinegar for the salsa and serve it with the fritters."
+  ]
+}

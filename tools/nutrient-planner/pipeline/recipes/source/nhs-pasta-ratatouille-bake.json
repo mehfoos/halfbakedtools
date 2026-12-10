@@ -1,0 +1,144 @@
+{
+  "id": "nhs-pasta-ratatouille-bake",
+  "title": "Pasta ratatouille bake",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pasta-ratatouille-bake",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 200,
+      "state": "dry",
+      "measure": {
+        "text": "200g macaroni",
+        "assume": "taken as dried pasta, weighed dry"
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 13.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon olive oil",
+        "usda": 171413,
+        "portion": "tablespoon",
+        "portionGrams": 13.5,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 220,
+      "state": "raw",
+      "measure": {
+        "text": "2 medium onions, chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 2
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 garlic clove, crushed",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 492,
+      "state": "raw",
+      "measure": {
+        "text": "4 tomatoes, chopped",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 784,
+      "state": "raw",
+      "measure": {
+        "text": "4 courgettes, sliced",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:cofid-13-514",
+      "grams": 200,
+      "state": "raw",
+      "measure": {
+        "text": "200g green beans (fresh, frozen or canned)",
+        "assume": "fresh (the first named)"
+      }
+    },
+    {
+      "food": "usda:170848",
+      "alt": [
+        "cofid:12-526"
+      ],
+      "grams": 25,
+      "state": "as sold",
+      "measure": {
+        "text": "25g vegetarian hard cheese, grated",
+        "assume": "taken as Parmesan-style hard cheese"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oven to 180C (160C fan, gas 4). Cook the macaroni as the pack says and drain.",
+    "Cook the onion and garlic slowly in the oil until soft and golden; stir in the herbs, tomatoes, courgettes, beans and stock and simmer for 5 minutes.",
+    "Mix the pasta and vegetables, season with pepper, put in a baking dish, sprinkle over the cheese and bake for 30 to 35 minutes."
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon dried oregano (or fresh)",
+      "why": "herb"
+    },
+    {
+      "text": "1 teaspoon dried basil (or fresh)",
+      "why": "herb"
+    },
+    {
+      "text": "125ml reduced-salt vegetable or chicken stock",
+      "why": "stock: no table holds made-up stock",
+      "diet": "vegan"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

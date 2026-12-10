@@ -1,0 +1,121 @@
+{
+  "id": "nhs-scrambled-eggs-mushrooms-peppers",
+  "title": "Scrambled eggs on mega-mushrooms with grilled peppers",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-scrambled-eggs-on-mushrooms-with-grilled-peppers",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:red-pepper",
+      "grams": 238,
+      "state": "raw",
+      "measure": {
+        "text": "2 red peppers, deseeded and sliced",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169255",
+      "alt": [
+        "usda:169251",
+        "cofid:13-505"
+      ],
+      "grams": 336,
+      "state": "raw",
+      "measure": {
+        "text": "4 very large mushrooms, stalks removed",
+        "usda": 169255,
+        "portion": "piece whole",
+        "portionGrams": 84,
+        "count": 4,
+        "assume": "very large mushrooms taken as USDA's whole portabella mushroom"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 264,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "6 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 6,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:skimmed-milk",
+      "alt": [
+        "blend:skimmed-milk-2"
+      ],
+      "grams": 61.2,
+      "state": "as sold",
+      "measure": {
+        "text": "4 tablespoons skimmed milk",
+        "usda": 173432,
+        "portion": "cup",
+        "portionGrams": 245,
+        "count": 4,
+        "unit": "tbsp"
+      }
+    },
+    {
+      "food": "cofid:12-504",
+      "grams": 9.6,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons lower-fat spread",
+        "usda": 171039,
+        "portion": "teaspoon",
+        "portionGrams": 4.8,
+        "count": 2,
+        "assume": "taken as reduced-fat spread (41-62%); spoon weight of USDA's 60% fat spread"
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 204,
+      "state": "raw",
+      "measure": {
+        "text": "12 cherry tomatoes, halved",
+        "usda": 170457,
+        "portion": "cherry",
+        "portionGrams": 17,
+        "count": 12
+      }
+    },
+    {
+      "food": "usda:174916",
+      "grams": 256,
+      "state": "as sold",
+      "measure": {
+        "text": "4 wholemeal pittas",
+        "usda": 174916,
+        "portion": "pita, large (6-1/2\" dia)",
+        "portionGrams": 64,
+        "count": 4,
+        "assume": "size not given: USDA's large whole-wheat pitta"
+      }
+    }
+  ],
+  "steps": [
+    "Grill the sliced peppers and the mushroom caps for 4 to 5 minutes, turning once. Beat the eggs with the milk and chop the mushroom stalks.",
+    "Melt the spread in a non-stick pan and scramble the eggs with the mushroom stalks; add the peppers and cherry tomatoes for a few seconds. Warm the pittas.",
+    "Put a mushroom on each plate, top with the egg, season with pepper and serve with the pittas."
+  ],
+  "notCounted": [
+    {
+      "text": "freshly ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

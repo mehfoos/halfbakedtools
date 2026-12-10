@@ -2928,6 +2928,191 @@
    ]
   },
   {
+   "id": "nhs-crispy-potato-fritters-salsa",
+   "title": "Crispy potato fritters with salsa",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-crispy-potato-courgette-fritters-with-salsa",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/crispy-potato-courgette-fritters-with-salsa/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170026",
+     "alt": [
+      "cofid:13-489"
+     ],
+     "name": "Potatoes, flesh and skin, raw",
+     "grams": 500,
+     "state": "raw",
+     "measure": {
+      "text": "500g potato, grated",
+      "assume": "USDA's potato is with skin; CoFID's, where used, is flesh only"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small onion, grated",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1
+     }
+    },
+    {
+     "food": "cofid:13-627",
+     "alt": [
+      "usda:169291"
+     ],
+     "name": "Courgette, raw",
+     "grams": 196,
+     "state": "raw",
+     "measure": {
+      "text": "1 courgette, coarsely grated",
+      "usda": 169291,
+      "portion": "medium",
+      "portionGrams": 196,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 44,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "1 egg, beaten",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 246,
+     "state": "raw",
+     "measure": {
+      "text": "2 tomatoes, diced",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-622",
+     "alt": [],
+     "name": "Sweetcorn, kernels, raw",
+     "grams": 36.2,
+     "state": "raw",
+     "measure": {
+      "text": "4 tablespoons sweetcorn",
+      "usda": 169998,
+      "portion": "cup",
+      "portionGrams": 145,
+      "count": 4,
+      "unit": "tbsp",
+      "assume": "kind not given: fresh (raw) kernels, weighed with USDA's cup of raw sweetcorn"
+     }
+    },
+    {
+     "food": "ciqual:20238",
+     "alt": [],
+     "name": "Red onion, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small red onion, finely chopped",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1,
+      "assume": "weighed as USDA's small onion"
+     }
+    },
+    {
+     "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
+     "name": "Olive oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon olive oil",
+      "usda": 171413,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:172240",
+     "alt": [],
+     "name": "Vinegar, red wine",
+     "grams": 5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon red or white wine vinegar",
+      "usda": 172240,
+      "portion": "tsp",
+      "portionGrams": 5,
+      "count": 1,
+      "assume": "red wine vinegar (the first named)"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oven to 220C (200C fan, gas 7). Squeeze as much water as you can out of the grated potato and courgette, then mix them with the onion and egg.",
+    "Shape 12 rough balls of the mixture on a baking sheet and bake for about 20 minutes until crisp.",
+    "Mix the tomatoes, sweetcorn, red onion, oil and vinegar for the salsa and serve it with the fritters."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ]
+  },
+  {
    "id": "nhs-deresh-aloo-curry",
    "title": "Deresh curry",
    "servings": 4,
@@ -5560,6 +5745,183 @@
    ]
   },
   {
+   "id": "nhs-pasta-ratatouille-bake",
+   "title": "Pasta ratatouille bake",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pasta-ratatouille-bake",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/pasta-ratatouille-bake/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:u168927",
+     "alt": [
+      "cofid:11-716",
+      "usda:168927",
+      "cnf:4522",
+      "ciqual:9810",
+      "frida:305"
+     ],
+     "name": "Pasta, dry, unenriched",
+     "grams": 200,
+     "state": "dry",
+     "measure": {
+      "text": "200g macaroni",
+      "assume": "taken as dried pasta, weighed dry"
+     }
+    },
+    {
+     "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
+     "name": "Olive oil",
+     "grams": 13.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon olive oil",
+      "usda": 171413,
+      "portion": "tablespoon",
+      "portionGrams": 13.5,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 220,
+     "state": "raw",
+     "measure": {
+      "text": "2 medium onions, chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 2
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 3,
+     "state": "raw",
+     "measure": {
+      "text": "1 garlic clove, crushed",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 492,
+     "state": "raw",
+     "measure": {
+      "text": "4 tomatoes, chopped",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-627",
+     "alt": [
+      "usda:169291"
+     ],
+     "name": "Courgette, raw",
+     "grams": 784,
+     "state": "raw",
+     "measure": {
+      "text": "4 courgettes, sliced",
+      "usda": 169291,
+      "portion": "medium",
+      "portionGrams": 196,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:cofid-13-514",
+     "alt": [
+      "cofid:13-514",
+      "frida:764"
+     ],
+     "name": "Beans, green, raw",
+     "grams": 200,
+     "state": "raw",
+     "measure": {
+      "text": "200g green beans (fresh, frozen or canned)",
+      "assume": "fresh (the first named)"
+     }
+    },
+    {
+     "food": "usda:170848",
+     "alt": [
+      "cofid:12-526"
+     ],
+     "name": "Parmesan",
+     "grams": 25,
+     "state": "as sold",
+     "measure": {
+      "text": "25g vegetarian hard cheese, grated",
+      "assume": "taken as Parmesan-style hard cheese"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oven to 180C (160C fan, gas 4). Cook the macaroni as the pack says and drain.",
+    "Cook the onion and garlic slowly in the oil until soft and golden; stir in the herbs, tomatoes, courgettes, beans and stock and simmer for 5 minutes.",
+    "Mix the pasta and vegetables, season with pepper, put in a baking dish, sprinkle over the cheese and bake for 30 to 35 minutes."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 teaspoon dried oregano (or fresh)",
+     "why": "herb"
+    },
+    {
+     "text": "1 teaspoon dried basil (or fresh)",
+     "why": "herb"
+    },
+    {
+     "text": "125ml reduced-salt vegetable or chicken stock",
+     "why": "stock: no table holds made-up stock"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "nhs-pasta-tomato-sauce",
    "title": "Perfect pasta and tomato sauce",
    "servings": 4,
@@ -6082,6 +6444,171 @@
     {
      "text": "1 teaspoon cumin seeds, or 1 heaped teaspoon of cumin powder",
      "why": "spice"
+    }
+   ]
+  },
+  {
+   "id": "nhs-scrambled-eggs-mushrooms-peppers",
+   "title": "Scrambled eggs on mega-mushrooms with grilled peppers",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-scrambled-eggs-on-mushrooms-with-grilled-peppers",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/scrambled-eggs-on-mushrooms-with-grilled-peppers/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 238,
+     "state": "raw",
+     "measure": {
+      "text": "2 red peppers, deseeded and sliced",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169255",
+     "alt": [
+      "usda:169251",
+      "cofid:13-505"
+     ],
+     "name": "Mushrooms, portabella, raw",
+     "grams": 336,
+     "state": "raw",
+     "measure": {
+      "text": "4 very large mushrooms, stalks removed",
+      "usda": 169255,
+      "portion": "piece whole",
+      "portionGrams": 84,
+      "count": 4,
+      "assume": "very large mushrooms taken as USDA's whole portabella mushroom"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 264,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "6 eggs",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 6,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:skimmed-milk",
+     "alt": [
+      "blend:skimmed-milk-2",
+      "usda:173432",
+      "frida:1596",
+      "fineli:29211",
+      "bls:m113100",
+      "cofid:12-307",
+      "ciqual:19051",
+      "bls:m111100"
+     ],
+     "name": "Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim)",
+     "grams": 61.2,
+     "state": "as sold",
+     "measure": {
+      "text": "4 tablespoons skimmed milk",
+      "usda": 173432,
+      "portion": "cup",
+      "portionGrams": 245,
+      "count": 4,
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": "cofid:12-504",
+     "alt": [],
+     "name": "Fat spread, reduced fat (41-62%), not polyunsaturated",
+     "grams": 9.6,
+     "state": "as sold",
+     "measure": {
+      "text": "2 teaspoons lower-fat spread",
+      "usda": 171039,
+      "portion": "teaspoon",
+      "portionGrams": 4.8,
+      "count": 2,
+      "assume": "taken as reduced-fat spread (41-62%); spoon weight of USDA's 60% fat spread"
+     }
+    },
+    {
+     "food": "blend:cofid-13-519",
+     "alt": [
+      "cofid:13-519",
+      "kfcdb:f1860010000a"
+     ],
+     "name": "Tomatoes, cherry, raw",
+     "grams": 204,
+     "state": "raw",
+     "measure": {
+      "text": "12 cherry tomatoes, halved",
+      "usda": 170457,
+      "portion": "cherry",
+      "portionGrams": 17,
+      "count": 12
+     }
+    },
+    {
+     "food": "usda:174916",
+     "alt": [],
+     "name": "Bread, pita, whole-wheat",
+     "grams": 256,
+     "state": "as sold",
+     "measure": {
+      "text": "4 wholemeal pittas",
+      "usda": 174916,
+      "portion": "pita, large (6-1/2\" dia)",
+      "portionGrams": 64,
+      "count": 4,
+      "assume": "size not given: USDA's large whole-wheat pitta"
+     }
+    }
+   ],
+   "steps": [
+    "Grill the sliced peppers and the mushroom caps for 4 to 5 minutes, turning once. Beat the eggs with the milk and chop the mushroom stalks.",
+    "Melt the spread in a non-stick pan and scramble the eggs with the mushroom stalks; add the peppers and cherry tomatoes for a few seconds. Warm the pittas.",
+    "Put a mushroom on each plate, top with the egg, season with pepper and serve with the pittas."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "freshly ground black pepper",
+     "why": "seasoning"
     }
    ]
   },
@@ -7696,6 +8223,274 @@
     {
      "text": "1 pinch ground black pepper",
      "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-vegetarian-jamaican-rundown",
+   "title": "Vegetarian Jamaican rundown",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-vegetarian-jamaican-rundown",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/vegetarian-jamaican-rundown/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small onion, chopped",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:170005",
+     "alt": [
+      "cofid:13-352",
+      "bls:g482100",
+      "frida:740"
+     ],
+     "name": "Spring onions, raw",
+     "grams": 45,
+     "state": "raw",
+     "measure": {
+      "text": "3 medium spring onions, cut into strips",
+      "usda": 170005,
+      "portion": "medium (4-1/8\" long)",
+      "portionGrams": 15,
+      "count": 3
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 9,
+     "state": "raw",
+     "measure": {
+      "text": "3 cloves garlic, finely chopped",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 3
+     }
+    },
+    {
+     "food": "cofid:13-161",
+     "alt": [
+      "usda:169228"
+     ],
+     "name": "Aubergine, raw",
+     "grams": 100,
+     "state": "raw",
+     "measure": {
+      "text": "100g aubergine, chopped into cubes"
+     }
+    },
+    {
+     "food": "usda:169295",
+     "alt": [
+      "cnf:2451"
+     ],
+     "name": "Squash, winter, butternut, raw",
+     "grams": 100,
+     "state": "raw",
+     "measure": {
+      "text": "100g butternut squash, deseeded and cut into cubes"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 74,
+     "state": "raw",
+     "measure": {
+      "text": "1 small red bell pepper, cut into strips",
+      "usda": 170108,
+      "portion": "small",
+      "portionGrams": 74,
+      "count": 1
+     }
+    },
+    {
+     "food": "cofid:13-502",
+     "alt": [],
+     "name": "Broccoli, green, raw",
+     "grams": 90,
+     "state": "raw",
+     "measure": {
+      "text": "90g broccoli florets, thinly chopped"
+     }
+    },
+    {
+     "food": "usda:175243",
+     "alt": [],
+     "name": "Beans, kidney, red, mature seeds, canned, drained solids, rinsed in tap water",
+     "grams": 488.1,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tins kidney beans in water, drained",
+      "tin": {
+       "grams": 800,
+       "count": 2,
+       "unsized": true,
+       "drained": {
+        "usda": 174285,
+        "portion": "can drained solids",
+        "grams": 266
+       },
+       "total": {
+        "usda": 175195,
+        "portion": "can",
+        "grams": 436
+       }
+      },
+      "assume": "size not given: 2 standard 400g tins, taken as the contents before draining; drained weight from the share USDA found for tinned red kidney beans (266 g of 436 g)"
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 90,
+     "state": "raw",
+     "measure": {
+      "text": "90g carrots, peeled and cut into strips"
+     }
+    },
+    {
+     "food": "cofid:13-634",
+     "alt": [],
+     "name": "Sweetcorn, baby, boiled in unsalted water",
+     "grams": 50,
+     "state": "as sold",
+     "measure": {
+      "text": "50g baby corn, cut into strips",
+      "assume": "the tables have no raw baby sweetcorn; boiled baby sweetcorn used"
+     }
+    },
+    {
+     "food": "usda:170402",
+     "alt": [
+      "ciqual:13128",
+      "bls:g583100"
+     ],
+     "name": "Chayote, fruit, raw",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "80g cho cho, cut into strips",
+      "assume": "cho cho is chayote"
+     }
+    },
+    {
+     "food": "blend:cofid-13-514",
+     "alt": [
+      "cofid:13-514",
+      "frida:764"
+     ],
+     "name": "Beans, green, raw",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "80g green beans"
+     }
+    },
+    {
+     "food": "cofid:14-890",
+     "alt": [
+      "usda:170173"
+     ],
+     "name": "Coconut milk, reduced fat, retail",
+     "grams": 382.1,
+     "state": "as sold",
+     "measure": {
+      "text": "400ml low-fat coconut milk",
+      "usda": 170173,
+      "portion": "cup",
+      "portionGrams": 226,
+      "ml": 400,
+      "assume": "taken as CoFID's reduced-fat coconut milk; millilitres weighed with USDA's cup of tinned coconut milk"
+     }
+    },
+    {
+     "food": "blend:afcd-f007648",
+     "alt": [
+      "afcd:f007648",
+      "frida:156",
+      "bls:c351000"
+     ],
+     "name": "Rice, brown, uncooked",
+     "grams": 130,
+     "state": "dry",
+     "measure": {
+      "text": "130g brown basmati rice, washed with cold water and steamed",
+      "assume": "brown basmati taken as brown rice; 130g taken as the dry weight"
+     }
+    }
+   ],
+   "steps": [
+    "Spray a large non-stick pot with oil and soften the onions, garlic and thyme on a low heat for 30 seconds; stir in the all-spice and curry powder for 1 minute.",
+    "Stir in the other vegetables and the beans for 60 seconds on a medium heat, then the coconut milk. Cover, bring to the boil and simmer gently for 15 to 20 minutes.",
+    "Add the pepper (and salt, if using) and simmer 5 more minutes until the vegetables are cooked. Take out the thyme and serve with the steamed rice."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "vegetable oil spray",
+     "why": "no amount given (the method says 4 sprays)"
+    },
+    {
+     "text": "3 sprigs fresh thyme",
+     "why": "herb"
+    },
+    {
+     "text": "1 teaspoon all-spice powder",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon curry powder",
+     "why": "spice"
+    },
+    {
+     "text": "half a teaspoon black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "1 teaspoon salt (optional)",
+     "why": "optional in the recipe"
     }
    ]
   }
