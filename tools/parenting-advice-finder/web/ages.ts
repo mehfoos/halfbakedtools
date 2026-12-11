@@ -8,6 +8,7 @@ import { PAGE as PAGE_0_3M, TOPICS as TOPICS_0_3M } from "./age-0-3m.ts";
 import { PAGE as PAGE_3_6M, TOPICS as TOPICS_3_6M } from "./age-3-6m.ts";
 import { PAGE as PAGE_6_12M, TOPICS as TOPICS_6_12M } from "./age-6-12m.ts";
 import { PAGE as PAGE_1_3Y, TOPICS as TOPICS_1_3Y } from "./age-1-3y.ts";
+import { PAGE as PAGE_3_5Y, TOPICS as TOPICS_3_5Y } from "./age-3-5y.ts";
 
 export interface AgePage { band: Band; topics: TopicModule[]; page: { theme: (typeof THEMES)[number]; groups: Group<Point>[] }[] }
 
@@ -16,6 +17,7 @@ export const AGE_PAGES: AgePage[] = [
   { band: BANDS[1], topics: TOPICS_3_6M, page: PAGE_3_6M as unknown as AgePage["page"] },
   { band: BANDS[2], topics: TOPICS_6_12M, page: PAGE_6_12M as unknown as AgePage["page"] },
   { band: BANDS[3], topics: TOPICS_1_3Y, page: PAGE_1_3Y as unknown as AgePage["page"] },
+  { band: BANDS[4], topics: TOPICS_3_5Y, page: PAGE_3_5Y as unknown as AgePage["page"] },
 ];
 
 /** All reference ids in the order the pages first cite them: bands in order; within a band, themes in order, each

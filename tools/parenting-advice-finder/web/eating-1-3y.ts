@@ -171,16 +171,9 @@ export const AGE_STATED: Record<string, { from: number; to: number; words: strin
 export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = [
   { ref: "aap-toddler-food", body: "AAP", flag: "no date shown" },
   { ref: "aap-fussy-eaters", body: "AAP", flag: "copyright 2012 (from an AAP book): older than 10 years" },
-  { ref: "cps-picky-eater", body: "CPS", flag: "no date shown" },
-  { ref: "rcn-fussy-eating", body: "RCN", flag: "no date shown" },
-  { ref: "rcn-toddler-not-eating", body: "RCN", flag: "no date shown" },
-  { ref: "rcn-messy-eating", body: "RCN", flag: "no date shown" },
-  { ref: "rcn-meals-with-toddlers", body: "RCN", flag: "no date shown" },
-  { ref: "rcn-healthy-eating-habits", body: "RCN", flag: "no date shown" },
   { ref: "aep-mi-nino-no-come", body: "AEP", flag: "no date shown" },
   { ref: "aep-alimentacion-2-ano", body: "AEP", flag: "no date shown" },
   { ref: "aep-comer-en-familia", body: "AEP", flag: "no date shown" },
-  { ref: "spf-alimentation-1-2", body: "SPF", flag: "no date shown" },
   { ref: "unicef-picky-eater", body: "UNICEF", flag: "no date shown" },
   { ref: "nzfh-essalltag", body: "NZFH", flag: "no date shown" },
 ];

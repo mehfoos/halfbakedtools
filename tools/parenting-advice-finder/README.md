@@ -7,8 +7,18 @@ thresholds, medicines, remedies) is never restated, only linked to the bodies' o
 
 First topic: crying, 0 to 3 months.
 
-## Status and next (7 Dec 2026)
+## Status and next (11 Dec 2026)
 
+- **Preschoolers, 3 to 5 years: built on branch `parenting-3-5y`, awaiting the owner's approval of the preview (not
+  live).** `pages/3-5-years.astro` through `web/age-3-5y.ts`, with five topics: behaviour and emotions
+  (`web/behaviour-3-5y.ts`, 68 points), eating and mealtimes (`web/eating-3-5y.ts`, 34), sleep (`web/sleep-3-5y.ts`,
+  52), starting preschool or school (`web/preschool-3-5y.ts`, 20) and play, talking and screens (`web/play-3-5y.ts`,
+  44). Each topic had an independent check applied. New theme
+  Starting preschool or school; KidsHealth NZ counted by its own sentences (owner, 10 Dec 2026); 57 new references.
+  The modules are generated: change the scripts in the project files (`parenting/3-5y/scripts/`), not the `.ts`
+  files. Next: owner's preview approval; PR and merge; then `.FILED` markers for the copies
+  (ledger `parenting/3-5y/owner-copies-3-5y.tsv`). Open: toilet training at this age; NHS and AAP preschool sleep
+  pages not searched for; the AAP "Growing Independence" page is read as 3 to 5 (its section), dated 2009.
 - **Readability round 3, live 7 Dec 2026 (PR 33):** first page lists ages only; "Overview";
   space around the red box.
 - **Readability round 2, live since 7 Dec 2026 (owner: "go ahead"):** "Start here"
@@ -37,8 +47,7 @@ First topic: crying, 0 to 3 months.
   talking and screens (`web/play-1-3y.ts`, 30). Two new themes (Behaviour and limits; Toilet training); 126 new
   references; the safeguard for wide bands is tested on every point. The modules are generated: change the scripts in
   the project files (`parenting/1-3y/scripts/`), not the `.ts` files. `.FILED` markers made for the copies.
-  **Additions (branch `parenting-1-3y-saved-pages`, 7 Dec 2026, independent check applied, awaiting the owner's
-  approval):** three Spanish Paediatric Association sleep pages (from 1 year, normal sleep, melatonin) and Germany's
+  **Additions (PR 27, merged 7 Dec 2026 on the owner's card tap; independent check applied):** three Spanish Paediatric Association sleep pages (from 1 year, normal sleep, melatonin) and Germany's
   NZFH mealtimes page, saved through the owner's Chrome on 7 Dec, are read and counted. Effects: H3 (melatonin only
   on a doctor's advice) and M10b (expect mess) now hold for the whole band, so their age tags go; AEP's two room
   temperatures are both shown on B10a; on B3 Denmark is now counted and Health New Zealand (2 to 3 years) not, by the
