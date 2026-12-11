@@ -140,17 +140,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 11 Dec 2026; ledger: project files parenting/3-5y/round2/saved-2026-12-11.tsv and parenting/3-5y/owner-copies-3-5y.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "aap-playground-safety", file: "aap_playground-safety.html" },
-  { id: "aap-home-playground", file: "aap_home-playground-equipment.html" },
-  { id: "aap-bike-helmet", file: "aap_bike-helmet.html" },
-  { id: "aap-trampolines", file: "aap_trampolines.html" },
-  { id: "hse-playgrounds-roads", file: "hse_playgrounds-play-near-roads.html" },
-  { id: "hse-scooters", file: "hse_scooters-child-safety.html" },
-  { id: "hse-playing-outdoors", file: "hse_playing-outdoors.html" },
-  { id: "cps-home-trampolines", file: "cps_home-trampolines.html" },
-  { id: "cps-bike-helmets", file: "cps_bike-helmets.html" },
-  { id: "cps-preschooler-safety", file: "cps_your-preschooler-and-safety.html" },
-  { id: "rcn-playground-safety", file: "rcn_playground-safety.html" },
-  { id: "rcn-bikes-scooters", file: "rcn_bikes-scooters-skateboards.html" },
-  { id: "rcn-trampoline-safety", file: "rcn_trampoline-safety.html" },
+
 ];

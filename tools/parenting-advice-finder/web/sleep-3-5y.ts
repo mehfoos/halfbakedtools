@@ -213,6 +213,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 10 Dec 2026; ledger: project file parenting/3-5y/owner-copies-3-5y.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "nhs-night-terrors", file: "nhs_night-terrors-and-nightmares.html" },
-  { id: "aap-sleep-hours", file: "aap_healthy-sleep-habits-hours.html" },
+
 ];

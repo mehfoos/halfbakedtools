@@ -195,12 +195,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 11 Dec 2026; ledger: project files parenting/3-5y/owner-copies-3-5y.tsv and parenting/3-5y/round2/saved-2026-12-11.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "hse-my-child-2-5", file: "hse_my-child-2-to-5-years-2024.pdf" },
-  { id: "kidshealth-toilet-training", file: "kidshealth_toilet-training.html" },
-  { id: "kidshealth-bedwetting", file: "kidshealth_bedwetting.html" },
-  { id: "nhs-bedwetting", file: "nhs_bedwetting-in-children.html" },
-  { id: "cps-bedwetting", file: "cps_bedwetting.html" },
-  { id: "aap-bedwetting", file: "aap_bedwetting.html" },
-  { id: "aap-toilet-accidents", file: "aap_accidents-normal-or-a-problem.html" },
-  { id: "se-1177-sangvatning", file: "1177_sangvatning-hos-barn.html" },
+
 ];
