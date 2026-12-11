@@ -17,11 +17,11 @@ First topic: crying, 0 to 3 months.
   scripts in the project files (`parenting/3-5y/scripts/`), not the `.ts` files.
   **Round 2 (owner, 11 Dec 2026: "Pursue and complete the 4 remaining items as well"), on branch
   `parenting-3-5y-more`, awaiting the owner's approval of the preview (not live):** new topics toilet training and wet
-  nights (`web/toilet-3-5y.ts`, 56 points) and safety at play (`web/safety-3-5y.ts`, 30 points); sleep adds the NHS
+  nights (`web/toilet-3-5y.ts`, 66 points, 9 bodies) and safety at play (`web/safety-3-5y.ts`, 36 points, 6 bodies); sleep adds the NHS
   night terrors and AAP sleep hours pages (53 points); the AAP "Growing Independence" page read as 4 to 6 years (five
   behaviour points now say "(agreed for 4-year-olds)"); theme title "Keeping your child safe" at this age; 23 new
-  references (25 copies saved 11 Dec 2026, ledger `parenting/3-5y/round2/saved-2026-12-11.tsv`). Next: independent
-  checks of toilet and safety applied, preview, PR and merge; then `.FILED` markers for the cited round-2 copies and
+  references (25 copies saved 11 Dec 2026, ledger `parenting/3-5y/round2/saved-2026-12-11.tsv`). Independent checks
+  of sleep round 2, toilet and safety applied. Next: owner's preview approval, PR and merge; then `.FILED` markers for the cited round-2 copies and
   KidsHealth NZ's toilet training page. Open: water, sun, home and car safety; NHS fussy-eating pages for under-fives.
 - **Readability round 3, live 7 Dec 2026 (PR 33):** first page lists ages only; "Overview";
   space around the red box.
