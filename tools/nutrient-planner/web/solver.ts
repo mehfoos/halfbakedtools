@@ -138,6 +138,8 @@ export type PlanInput = {
   quickFoods?: Food[];                  // a shorter list to fall back on if the full search runs out of time
   requireRecipe?: boolean;              // the plan must include at least one serving of a recipe (a food with a recipeId)
   closest?: boolean;                    // when no option can be found, return the closest one instead (see CLOSEST)
+  start?: { id: string; grams: number }[];   // a plan from an earlier, shorter search: the search starts from it (see SHORTLIST)
+  shortlist?: boolean;                  // search a shortlist of foods first (see SHORTLIST)
 };
 
 export type PlanItem = { id: string; name: string; grams: number; amountLabel: string };
@@ -177,7 +179,28 @@ export const DIVERSITY = {
 };
 export type Variety = { rule: "varied" | "loose" | "near"; banned?: string[] };   // "near": change at least one food (CLOSEST "repeat")
 
-export type Solver = (lp: string) => Promise<{ status: string; values: Record<string, number> }>;
+/**
+ * A call to the solver. `values` are the variables' values; `duals` their reduced costs (for a model with no whole-number
+ * variables). Options: `start`, a plan the search begins from (variable name → value; the solver checks it and ignores
+ * it if it breaks a rule); `share`, stop after this share of the search's time limit (a first pass, see SHORTLIST);
+ * `spent`, seconds of the search's time limit already used by first passes.
+ */
+export type SolveOptions = { start?: Record<string, number>; share?: number; spent?: number };
+export type SolveResult = { status: string; values: Record<string, number>; duals?: Record<string, number> };
+export type Solver = (lp: string, opts?: SolveOptions) => Promise<SolveResult>;
+
+/**
+ * Finding a good plan quickly (11 Dec 2026). Most of a long search goes on finding a good combination among hundreds
+ * of foods; once the solver has one, showing that nothing better exists often takes only a few seconds. With
+ * `PlanInput.shortlist` and more than `size` foods, each search first works out the best plan if amounts could be
+ * fractions of a step (a quick calculation), keeps the `size` foods that calculation favours most, and searches only
+ * those, for up to `share` of the time limit. The full search over every food then starts from that plan (or from
+ * `PlanInput.start`, a plan from an earlier, shorter search, if it is better).
+ * The full search is the same as without a shortlist, under the same rules and the same stopping tolerance, so the
+ * plan it returns is never worse than its starting plan and is judged in the same way as a plan found without one.
+ * Which way is faster varies from one setting to another, so the page runs both side by side (ui/suggest.ts).
+ */
+export const SHORTLIST = { size: 120, share: 0.3 };
 
 // Plain decimal formatting (no exponent notation) for the LP file.
 const num = (x: number) => {
@@ -315,14 +338,65 @@ export function shortfallScore(targets: ResolvedTarget[], totals: Record<string,
 
 type Chosen = { food: Food; grams: number }[];
 
-/** One search: the foods and amounts chosen, and whether the search was stopped by its time limit. */
-async function solveOnce(input: PlanInput, forbidden: string[][], solve: Solver, variety: Variety, soft = false): Promise<{ chosen: Chosen; timedOut: boolean } | null> {
-  const res = await solve(buildLp(input, forbidden, variety, soft));
+/** The same model with every whole-number rule dropped (amounts may be fractions of a step). */
+export function relaxLp(lp: string): string {
+  return lp.replace(/\nGeneral\n[^\n]*\nBinary\n[^\n]*/, "");
+}
+
+const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+
+/** The foods to try first (SHORTLIST): those the fractional plan uses, then those closest to being worth using. */
+async function shortlist(input: PlanInput, lp: string, solve: Solver): Promise<Food[] | null> {
+  const res = await solve(relaxLp(lp));
+  if (res.status !== "Optimal" || !res.duals) return null;
+  const rank = input.foods.map((f, i) => ({ f, i, used: (res.values[`y${i}`] ?? 0) > 1e-6, cost: res.duals![`y${i}`] ?? Infinity }));
+  rank.sort((a, b) => Number(b.used) - Number(a.used) || a.cost - b.cost || a.i - b.i);
+  const keep = new Set(rank.slice(0, SHORTLIST.size).map((r) => r.f));
+  return input.foods.filter((f) => keep.has(f));   // in the original order
+}
+
+/** A plan as starting values for a model's variables. */
+function startValues(foods: Food[], chosen: Chosen): Record<string, number> {
+  const grams = new Map(chosen.map((c) => [c.food.id, c.grams]));
+  const start: Record<string, number> = {};
+  foods.forEach((f, i) => {
+    const n = Math.round((grams.get(f.id) ?? 0) / stepGrams(f));
+    start[`n${i}`] = n;
+    start[`y${i}`] = n > 0 ? 1 : 0;
+  });
+  return start;
+}
+
+/** The foods and amounts in a solver's answer, or null if it holds no plan. */
+function readPlan(foods: Food[], res: SolveResult): Chosen | null {
   if (res.status !== "Optimal" && res.status !== "Time limit reached") return null;
-  const chosen = input.foods
+  const chosen = foods
     .map((food, i) => ({ food, grams: Math.round(res.values[`n${i}`] ?? 0) * stepGrams(food) }))
     .filter((x) => x.grams > 0);
-  return chosen.length ? { chosen, timedOut: res.status === "Time limit reached" } : null;
+  return chosen.length ? chosen : null;
+}
+
+/** One search (see SHORTLIST): the foods and amounts chosen, and whether the search was stopped by its time limit. */
+async function solveOnce(input: PlanInput, forbidden: string[][], solve: Solver, variety: Variety, soft = false): Promise<{ chosen: Chosen; timedOut: boolean } | null> {
+  const t0 = now();
+  const lp = buildLp(input, forbidden, variety, soft);
+  const byId = new Map(input.foods.map((f) => [f.id, f]));
+  const candidates: Chosen[] = [];
+  const hint: Chosen = (input.start ?? []).filter((x) => byId.has(x.id)).map((x) => ({ food: byId.get(x.id)!, grams: x.grams }));
+  if (hint.length) candidates.push(hint);
+  if (input.shortlist && input.foods.length > SHORTLIST.size) {
+    const foods = await shortlist(input, lp, solve);
+    if (foods) {
+      const first = readPlan(foods, await solve(buildLp({ ...input, foods }, forbidden, variety, soft), { share: SHORTLIST.share }));
+      if (first) candidates.push(first);
+    }
+  }
+  // the full search, from the best plan so far (a plan that breaks this search's rules is ignored by the solver)
+  const best = candidates.sort((a, b) => planCost(input, a) - planCost(input, b))[0];
+  const spent = (now() - t0) / 1000;   // the shortlist's time comes out of this search's limit
+  const res = await solve(lp, best ? { spent, start: startValues(input.foods, best) } : spent > 0.05 ? { spent } : undefined);
+  const chosen = readPlan(input.foods, res);
+  return chosen ? { chosen, timedOut: res.status === "Time limit reached" } : null;
 }
 
 /** What the optimiser minimises, worked out for a finished plan: relative shortfalls plus the foods' penalties. */
@@ -342,7 +416,8 @@ export async function plan(input: PlanInput, solveLp: Solver, allKeys: string[],
   // A search that ran out of time without a combination says nothing about whether one exists, so the closest
   // option (CLOSEST) is looked for only when every search finished.
   let ranOut = false;
-  const solve: Solver = async (lp) => { const r = await solveLp(lp); if (r.status === "Time limit reached") ranOut = true; return r; };
+  // (a first pass that stops at its share of the time limit says nothing either way)
+  const solve: Solver = async (lp, opts) => { const r = await solveLp(lp, opts); if (r.status === "Time limit reached" && !opts?.share) ranOut = true; return r; };
   const plans: Plan[] = [];
   const forbidden: string[][] = [];
   const uses: Record<string, number> = {};

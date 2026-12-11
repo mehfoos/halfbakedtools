@@ -373,7 +373,14 @@ const basisLists = (s: typeof uk) => {
           tend to sit near the bottom of your calorie range. It also has a mild preference for familiar foods: each food
           from outside the common list adds 0.01 ÷ the number of ingredients, so all of them together cost no more than
           1% of one target, and common foods are chosen unless another food does a noticeably better job.
-          Each search is limited to 10 seconds, and stops once it is within 0.1% (or 0.003) of the best possible result. If the limit is reached, the page asks whether to search longer (up to 30, then 90 seconds; the search starts again with the longer limit) or to use the combination found so far, which may not be the best; after 90 seconds what was found is used and marked.
+          Each search is limited to 10 seconds, and stops once it is within 0.1% (or 0.003) of the best possible result. If the limit is reached, the page asks whether to search longer (up to 30, then 90 seconds; the longer search starts from the best combination found so far, so that time isn't lost) or to use the combination found so far, which may not be the best; after 90 seconds what was found is used and marked.
+          With more than 120 foods, two searches run side by side and the first to finish is used. One is the search
+          described above. The other first looks for a good starting combination: it works out the best plan if amounts
+          could be fractions of a step (a quick calculation), keeps the 120 foods that plan favours most, and searches
+          those for up to 30% of the time limit; its search over every food then starts from that combination. Which of
+          the two finishes first varies with the settings. Both consider every food in the end, under the same rules, and
+          stop at the same 0.1% (or 0.003), so either may be used; when several combinations are equally good within that
+          margin, the two may return different ones. If both reach the time limit, the better of their combinations is kept.
           If the time limit is reached, the best combination found so far is shown and marked as such; for a long food
           list, the common foods are then searched as well and the better result is shown.
         </p>
@@ -576,6 +583,7 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+        <li><strong>11 Dec 2026:</strong> faster searches with long food lists: a second search runs beside the usual one, starting from a good combination found among the 120 most promising foods, and whichever finishes first is used; "Search longer" now continues from the best combination found so far instead of starting again. The rules and the stopping point of the search are unchanged (see "Preferences and time limits").</li>
         <li><strong>10 Dec 2026:</strong> four more NHS Healthier Families recipes (57 in all): vegetarian Jamaican rundown, crispy potato fritters with salsa, scrambled eggs on mega-mushrooms with grilled peppers and pasta ratatouille bake.</li>
         <li><strong>10 Dec 2026:</strong> seven more NHS Healthier Families recipes (53 in all): classic cottage pie, chilli beef and bean burgers, chilli con carne, mushroom risotto, easy spaghetti bolognese, mushrooms on toast and simple rajma curry. New rules for amounts given without a size: a tin is 400 g and a handful of a vegetable is 40 g (see "Recipes"); gravy granules are weighed with USDA's spoon weight for dry gravy. Super scrambled eggs and the tuna and potato salad now count their handfuls of mushrooms and cherry tomatoes, which were left out before.</li>
         <li><strong>10 Dec 2026:</strong> recipes no longer depend on the food data picked: an ingredient that none of the chosen tables holds comes from another table (most often USDA), named in the notes under "About these foods". Before, with the default food data, 30 of the 46 recipes could be used under UK targets, 22 under US and 4 under EU; now all 46 can.</li>

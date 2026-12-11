@@ -1,5 +1,5 @@
 // Section 3a, "Suggest foods for me": runs the optimiser in a Web Worker and shows each option as it arrives.
-import { describeAmount, meetsEveryTarget, type Plan, type PlanInput } from "../solver.ts";
+import { describeAmount, meetsEveryTarget, SHORTLIST, type Plan, type PlanInput } from "../solver.ts";
 import { GROUPS, ORDER, type Report, type Row } from "../analysis.ts";
 import { planInput } from "../plan-input.ts";
 import { DEFAULTS } from "../state.ts";
@@ -43,7 +43,8 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   const names = new Map<number, string>();                  // names the person gave options ("More" > "Rename"); kept only while the page is open
   const nameOf = (k: number) => names.get(k) ?? `Option ${k}`;
   let added = 0;                                            // options added by the current search
-  let worker: Worker | null = null;
+  let workers: Worker[] = [];
+  const stopWorkers = () => { workers.forEach((w) => w.terminate()); workers = []; };
   let recipesUsed = false;                                  // whether the current search uses recipes (not for children)
 
   const bad = (text: string) => `<p class="notice bad">${text}</p>`;
@@ -192,7 +193,7 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   function tick() { elapseds.forEach((x) => (x.textContent = `${Math.round((Date.now() - started) / 1000)} s`)); }
 
   function run() {
-    worker?.terminate();
+    stopWorkers();
     const s = app.s;
     const person = app.person();
     // Foods nobody eats as they are (dry grains and pulses, flour, raw meat and fish) aren't suggested, whether or not recipes are used.
@@ -234,10 +235,16 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     search(input, 0, null, previous.length > 0);
   }
 
-  /** One search with the time limit LIMITS[step]; `fallback` is the option found by a shorter search, if any. */
+  /**
+   * One search with the time limit LIMITS[step]; `fallback` is the option found by a shorter search, if any.
+   * With a long food list two searches run side by side, one plain and one that starts from a shortlist of foods
+   * (solver.ts SHORTLIST), because which is faster varies from one setting to another. Both follow the same rules and
+   * stop at the same point, so the first to finish is used and the other is stopped. If both run out of time, the
+   * better of their plans is kept.
+   */
   function search(input: PlanInput, step: number, fallback: Plan | null, more: boolean) {
-    worker?.terminate();
-    worker = new Worker(new URL("../worker.ts", import.meta.url), { type: "module" });
+    stopWorkers();
+    const ways: PlanInput[] = input.foods.length > SHORTLIST.size ? [input, { ...input, shortlist: true }] : [input];
     runBtns.forEach((b) => (b.disabled = true));
     stopBtns.forEach((b) => (b.hidden = false));
     prompt.hidden = true;
@@ -245,21 +252,35 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     added = 0;
     setStatus(step ? "Searching longer…" : "Searching…");
     started = Date.now(); tick(); clearInterval(timer); timer = window.setInterval(tick, 1000);
-    let found: Plan | null = null;
-    worker.onmessage = ({ data: d }) => {
+    // What the optimiser minimises (shortfalls plus each food's small cost), to pick the better of two plans.
+    const penalty = new Map(input.foods.map((f) => [f.id, f.penalty ?? 0]));
+    const cost = (p: Plan) => p.score + p.items.reduce((s, i) => s + (penalty.get(i.id) ?? 0), 0);
+    const better = (a: Plan | null, b: Plan | null) => (!a ? b : !b ? a : cost(b) < cost(a) ? b : a);
+    const runs = ways.map(() => ({ found: null as Plan | null, done: false, timedOut: false, error: "" }));
+    const mine = ways.map(() => new Worker(new URL("../worker.ts", import.meta.url), { type: "module" }));
+    workers = mine;
+    mine.forEach((w, k) => (w.onmessage = ({ data: d }) => {
+      if (workers !== mine) return;   // a newer search has started
+      const me = runs[k];
       if (d.type === "plan") {
         // "Only combinations that include a recipe": an option needs a recipe. One that falls short of a target is
         // shown only as the closest option, when no option meets every target (solver.ts CLOSEST "short").
         if (input.requireRecipe && !d.plan.items.some((i: { id: string }) => app.recipeFoods.has(i.id))) return;
-        found = input.requireRecipe && !d.plan.closest && !meetsEveryTarget(input.targets, d.plan.totals) ? { ...d.plan, closest: "short" } : d.plan;
+        me.found = input.requireRecipe && !d.plan.closest && !meetsEveryTarget(input.targets, d.plan.totals) ? { ...d.plan, closest: "short" } : d.plan;
         return;
       }
-      finish();
-      worker?.terminate(); worker = null;
-      if (d.type === "error") { notes.insertAdjacentHTML("beforeend", `<div class="run-msg">${bad(`Something went wrong: ${esc(d.message)}`)}</div>`); return; }
-      const best: Plan | null = found ?? fallback;
+      me.done = true;
+      w.terminate();
+      if (d.type === "error") me.error = String(d.message);
       // A search can time out on the full food list and still finish on the common foods; that plan is marked timedOut too.
-      const timedOut = d.timedOut || !!(found as Plan | null)?.timedOut;
+      else me.timedOut = d.timedOut || !!me.found?.timedOut;
+      const winner = runs.find((r) => r.done && !r.error && !r.timedOut);
+      if (!winner && !runs.every((r) => r.done)) return;   // wait for the other search
+      stopWorkers();
+      finish();
+      if (!winner && runs.every((r) => r.error)) { notes.insertAdjacentHTML("beforeend", `<div class="run-msg">${bad(`Something went wrong: ${esc(me.error)}`)}</div>`); return; }
+      const timedOut = !winner;
+      const best: Plan | null = winner ? winner.found ?? fallback : runs.reduce((b, r) => better(b, r.found), fallback);
       if (timedOut && step + 1 < LIMITS.length) {
         // Not finished: ask rather than decide.
         prompt.hidden = false;
@@ -268,7 +289,8 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
           ${best ? `<button type="button" class="small" data-use>Use what was found (may not be the best)</button>` : `<button type="button" class="small" data-cancel>Stop here</button>`}</p>`;
         prompt.onclick = (e) => {
           const t = e.target as HTMLElement;
-          if (t.closest("[data-longer]")) search(input, step + 1, best, more);
+          // the longer search starts from the plan found so far, so the time already spent isn't lost
+          if (t.closest("[data-longer]")) search(best ? { ...input, start: best.items.map((i) => ({ id: i.id, grams: i.grams })) } : input, step + 1, best, more);
           else if (t.closest("[data-use]")) { prompt.hidden = true; addOption({ ...best!, timedOut: true }); }
           else if (t.closest("[data-cancel]")) prompt.hidden = true;
         };
@@ -276,8 +298,8 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       }
       if (best) addOption(timedOut ? { ...best, timedOut: true } : best);
       else notes.insertAdjacentHTML("beforeend", `<div class="run-msg">${timedOut ? bad(`The search ran out of time (${LIMITS[step]} seconds) without finding a combination. That doesn't mean none exists: try switching fewer foods on.`) : endMessage(more)}</div>`);
-    };
-    worker.postMessage({ input, keys: ORDER, timeLimit: LIMITS[step] });
+    }));
+    mine.forEach((w, k) => w.postMessage({ input: ways[k], keys: ORDER, timeLimit: LIMITS[step] }));
   }
 
   function finish() {
@@ -291,8 +313,8 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   runBtns[0].addEventListener("click", () => { results.before(prompt); run(); });
   runBtns[1].addEventListener("click", () => { moreRow.after(prompt); run(); });
   stopBtns.forEach((b) => b.addEventListener("click", () => {
-    if (!worker) return;
-    worker.terminate(); worker = null;
+    if (!workers.length) return;
+    stopWorkers();
     finish();
     notes.insertAdjacentHTML("beforeend", `<div class="run-msg">${aside("Search stopped.")}</div>`);
   }));

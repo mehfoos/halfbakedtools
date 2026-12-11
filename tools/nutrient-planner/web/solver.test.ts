@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
-import { plan, resolveTargets, splitAssessable, buildLp, describeAmount, meetsEveryTarget, DIVERSITY, type Food } from "./solver.ts";
+import { plan, resolveTargets, splitAssessable, buildLp, relaxLp, describeAmount, meetsEveryTarget, DIVERSITY, SHORTLIST, type Food, type Solver } from "./solver.ts";
 import { makeSolver } from "./highsSolver.ts";
 
 const require = createRequire(import.meta.url);
@@ -315,4 +315,71 @@ test("closest option: when every different enough option has been shown, one tha
   const ids = p.items.map((i) => i.id);
   assert.equal(ids.length, 4);
   assert.ok(ids.includes("E"));
+});
+
+// The quick first pass on a shortlist (solver.ts SHORTLIST). The fixtures are small, so the shortlist size is lowered.
+test("relaxLp drops the whole-number rules and nothing else", () => {
+  const lp = buildLp({ foods: [A, B, C], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 2, options: 1 });
+  const r = relaxLp(lp);
+  assert.ok(!r.includes("General") && !r.includes("Binary"));
+  assert.equal(r, lp.replace(/\nGeneral\n.*\nBinary\n.*/, ""));
+});
+
+test("with a shortlist: a quick calculation, a search of the shortlist, then the full search from its plan; same plan as without", async () => {
+  // Fixture: 12 foods; only P (protein) and V (vitamin C) together meet both targets.
+  const P = food("P", { energy: 100, protein: 25 });
+  const V = food("V", { energy: 50, vitaminC: 40 });
+  const others = Array.from({ length: 10 }, (_, i) => food(`X${i}`, { energy: 100, protein: 2, vitaminC: 2 }));
+  const input = { foods: [...others.slice(0, 5), P, ...others.slice(5), V], targets, energyLow: 0, energyHigh: 3000, maxIngredients: 2, options: 1 };
+  const [plain] = await plan(input, solve, keys);
+  const calls: string[] = [];
+  const logged: Solver = async (lp, opts) => {
+    calls.push(opts?.start ? "full from a start" : opts?.share ? "shortlist" : lp.includes("General") ? "full" : "fractional");
+    if (opts?.share) assert.ok(!lp.includes("n11"), "the shortlist search has only the shortlist's foods");
+    return solve(lp, opts);
+  };
+  const size = SHORTLIST.size;
+  SHORTLIST.size = 4;
+  try {
+    const [p] = await plan({ ...input, shortlist: true }, logged, keys);
+    assert.deepEqual(calls, ["fractional", "shortlist", "full from a start"]);
+    assert.deepEqual(p.items, plain.items);
+    assert.equal(p.timedOut, undefined);
+    calls.length = 0;
+    await plan(input, logged, keys);   // no shortlist asked for: the search as before
+    assert.deepEqual(calls, ["full"]);
+  } finally {
+    SHORTLIST.size = size;
+  }
+});
+
+test("searching longer starts from the plan found so far, and returns a plan at least as good", async () => {
+  const input = { foods: [A, B, C, D], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 2, options: 1 };
+  const [plain] = await plan(input, solve, keys);
+  const starts: Record<string, number>[] = [];
+  const [p] = await plan({ ...input, start: [{ id: "C", grams: 500 }, { id: "A", grams: 100 }] },
+    async (lp, opts) => { if (opts?.start) starts.push(opts.start); return solve(lp, opts); }, keys);
+  assert.equal(starts.length, 1);
+  assert.equal(starts[0].n2, 50);   // C: 500 g in steps of 10 g
+  assert.equal(starts[0].y2, 1);
+  assert.equal(starts[0].y1, 0);
+  assert.deepEqual(p.items, plain.items);
+});
+
+test("a starting plan that breaks a rule is ignored by the solver, not an error", async () => {
+  const lp = buildLp({ foods: [A, B], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 1, options: 1 });
+  const r = await solve(lp, { start: { n0: 50, y0: 1, n1: 50, y1: 1 } });   // two foods where one is allowed
+  assert.equal(r.status, "Optimal");
+  assert.equal((r.values.y0 ?? 0) + (r.values.y1 ?? 0), 1);
+});
+
+test("a first pass gets its share of the time limit, and the search after it what is left", async () => {
+  const limits: number[] = [];
+  const fake = { solve: (_lp: string, o?: Record<string, unknown>) => { limits.push(o!.time_limit as number); return { Status: "Optimal", Columns: {} }; } };
+  const s = makeSolver(fake, 10);
+  await s("x", { share: 0.3 });
+  await s("x", { spent: 4 });
+  await s("x");
+  await s("x", { spent: 20 });
+  assert.deepEqual(limits, [3, 6, 10, 0.5]);
 });
