@@ -4,8 +4,8 @@
 // see DECISIONS.md (5 Dec 2026) for why there is no database.
 
 export type ThemeId =
-  | "normal" | "behaviour" | "feeding" | "calming" | "daynight" | "safesleep" | "toilet" | "bonding" | "talking" | "play"
-  | "moving" | "screens" | "safety" | "yourself" | "help";
+  | "normal" | "behaviour" | "feeding" | "calming" | "daynight" | "safesleep" | "toilet" | "bonding" | "preschool" | "talking"
+  | "play" | "moving" | "screens" | "safety" | "yourself" | "help";
 
 export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
   { id: "normal", title: "What's normal", blurb: "What to expect at this age" },
@@ -19,6 +19,8 @@ export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
   { id: "safesleep", title: "Safe sleep", blurb: "How and where your baby sleeps safely" },
   { id: "toilet", title: "Toilet training", blurb: "When to start, getting ready, day to day, nights and setbacks" },
   { id: "bonding", title: "Closeness and bonding", blurb: "Cuddles, responding to your baby, and building a bond" },
+  // Added with the 3–5 years page (10 Dec 2026); no earlier page has points in it.
+  { id: "preschool", title: "Starting preschool or school", blurb: "Getting ready, saying goodbye and settling in" },
   { id: "talking", title: "Talking, singing and reading", blurb: "Your voice, faces, songs and books" },
   { id: "play", title: "Play and toys", blurb: "Simple play, safe toys and getting outdoors" },
   { id: "moving", title: "Tummy time and moving", blurb: "Tummy time, floor play and time in seats" },

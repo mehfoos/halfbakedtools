@@ -98,7 +98,7 @@ export const POINTS: Point[] = [
 export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
   { id: "talk", theme: "talking", title: "Talking and reading together", intro: "Ages are given where bodies' pages are only about part of the time between the third and fifth birthdays." },
   { id: "play", theme: "play", title: "Play" },
-  { id: "move", theme: "moving", title: "Being active" },
+  { id: "move", theme: "play", title: "Being active" },
   { id: "screens", theme: "screens", title: "Screens" },
   { id: "help", theme: "help", title: "Talking, play and development" },
 ];
@@ -182,40 +182,14 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "nji-kleuter-spelen", body: "NL", flag: "no date shown" },
   { ref: "nji-kleuter-taal", body: "NL", flag: "no date shown" },
   { ref: "nji-kleuter-media", body: "NL", flag: "no date shown" },
-  { ref: "aap-share-books-preschooler", body: "AAP", flag: "last Updated 3/27/2013: older than 10 years" },
+  { ref: "aap-share-books-preschooler", body: "AAP", flag: "last updated 27 Mar. 2013: older than 10 years" },
   { ref: "aap-preschool-activity", body: "AAP", flag: "no date shown" },
-  { ref: "aap-cognitive-preschool", body: "AAP", flag: "last Updated 11/2/2009: older than 10 years" },
+  { ref: "aap-cognitive-preschool", body: "AAP", flag: "last updated 2 Nov. 2009: older than 10 years" },
 ];
 
 // References this module cites that references.json doesn't hold yet (owner's copies saved and checksummed
 // 10 Dec 2026; ledger: project file parenting/3-5y/owner-copies-3-5y.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "rcn-talking-play-preschoolers", file: "rcn_talking-play-preschoolers.html" },
-  { id: "rcn-reading-preschoolers", file: "rcn_reading-with-preschoolers.html" },
-  { id: "rcn-movement-play-preschoolers", file: "rcn_movement-play-preschoolers.html" },
-  { id: "rcn-screen-time-2-5", file: "rcn_healthy-screen-time-2-5-years.html" },
-  { id: "nhs-talk-3-5", file: "nhs_learning-to-talk-3-to-5-years.html" },
-  { id: "nji-kleuter-spelen", file: "nji_kleuter-spelen.html" },
-  { id: "nji-kleuter-taal", file: "nji_kleuter-taalontwikkeling.html" },
-  { id: "nji-kleuter-media", file: "nji_kleuter-opgroeien-met-media.html" },
-  { id: "aap-share-books-preschooler", file: "aap_share-books-with-your-preschooler.html" },
-  { id: "aap-preschool-activity", file: "aap_preschool-activity.html" },
-  { id: "cps-risky-play", file: "cps_risky-play.html" },
-  { id: "cps-physical-activity-preschooler", file: "cps_physical-activity-for-your-preschooler.html" },
-  { id: "hse-play-3-5y", file: "hse_play-3-5-years.html" },
-  { id: "hse-learning-through-play", file: "hse_learning-through-play.html" },
-  { id: "hse-stages-of-play", file: "hse_stages-of-play.html" },
-  { id: "hse-physical-activity", file: "hse_physical-activity.html" },
-  { id: "1177-barn-och-skarmar", file: "1177_barn-och-skarmar.html" },
-  { id: "sst-skaermbrug", file: "sst_skaermbrug-i-fritiden.html" },
-  { id: "hpb-abcs-screen-time", file: "hpb_abcs-of-healthy-screen-time.html" },
-  { id: "hpb-screen-use-habits", file: "hpb_healthy-screen-use-habits.html" },
-  { id: "hpb-activity-preschooler", file: "hpb_activity-ideas-pre-schooler.html" },
-  { id: "hpb-activity-3y", file: "hpb_activity-ideas-3-year-old.html" },
-  { id: "kidshealth-how-children-learn", file: "kidshealth_learning-development.html" },
-  { id: "cps-self-esteem", file: "cps_foster-self-esteem.html" },
-  { id: "rcn-emotions-play-preschoolers", file: "rcn_emotions-play-preschoolers.html" },
-  { id: "rcn-connecting-preschooler", file: "rcn_connecting-with-your-preschooler.html" },
-  { id: "aap-cognitive-preschool", file: "aap_cognitive-development-preschool.html" },
+
 ];

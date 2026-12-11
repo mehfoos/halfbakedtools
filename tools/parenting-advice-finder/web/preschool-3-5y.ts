@@ -56,10 +56,7 @@ export const POINTS: Point[] = [
   {"id": "H2", "section": "help", "text": "If you're worried that your child isn't settling or isn't coping with being apart from you, talk to your doctor or child health nurse.", "says": {"AAP": ["aap-separation-anxiety"], "RCN": ["rcn-separation-anxiety", "rcn-starting-preschool"]}, "range": {"AAP": "no age given"}, "note": "The AAP's separation page is an excerpt from a book by one paediatrician (W. S. Swanson, 2014), counted as AAP advice under the owner's decision of 6 Dec 2026."},
 ];
 
-// "preschool" is a proposed new theme ("Starting preschool or school"): it isn't in themes.ts yet, which the 6–12 months
-// work owns until its band is merged. Until then the sections are typed loosely here and cast in TOPIC.
-export const PROPOSED_THEME = { id: "preschool", title: "Starting preschool or school", blurb: "Getting ready, saying goodbye and settling in" };
-export const SECTIONS: { id: Section; theme: ThemeId | "preschool"; title: string; intro?: string }[] = [
+export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
   { id: "expect", theme: "normal", title: "Starting preschool or school", intro: "Bodies' pages are about preschool or child care, except the Netherlands Youth Institute's, which is about starting school at 4. Ages are given where bodies' pages are only about part of the time between the third and fifth birthdays." },
   { id: "before", theme: "preschool", title: "Getting ready" },
   { id: "goodbye", theme: "preschool", title: "Saying goodbye" },
@@ -120,9 +117,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 10 Dec 2026; ledger: project file parenting/3-5y/owner-copies-3-5y.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "rcn-starting-preschool", file: "rcn_starting-preschool.html" },
-  { id: "rcn-settling-in-preschool", file: "rcn_settling-in-at-preschool.html" },
-  { id: "aap-ready-for-kindergarten", file: "aap_ready-for-kindergarten.html" },
-  { id: "cps-child-care", file: "cps_child-care.html" },
-  { id: "nji-kleuter-start-school", file: "nji_kleuter-start-basisschool.html" },
+
 ];

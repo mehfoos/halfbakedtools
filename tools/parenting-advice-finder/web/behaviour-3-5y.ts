@@ -237,28 +237,13 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "aep-rabietas-comprender", body: "AEP", flag: "no date shown" },
   { ref: "aep-comportamiento", body: "AEP", flag: "no date shown" },
   { ref: "unicef-discipline", body: "UNICEF", flag: "no date shown" },
+  { ref: "aap-emotional-preschool", body: "AAP", flag: "last updated 2 Nov. 2009: older than 10 years" },
+  { ref: "aap-growing-independence", body: "AAP", flag: "last updated 2 Nov. 2009: older than 10 years" },
 ];
 
 // References this module cites that references.json doesn't hold yet (owner's copies saved and checksummed
 // 10 Dec 2026; ledger: project file parenting/3-5y/owner-copies-3-5y.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "rcn-preschooler-behaviour", file: "rcn_preschooler-behaviour.html" },
-  { id: "rcn-time-out", file: "rcn_time-out.html" },
-  { id: "aap-emotional-preschool", file: "aap_emotional-development-in-preschoolers.html" },
-  { id: "aap-growing-independence", file: "aap_growing-independence.html" },
-  { id: "rcn-consequences", file: "rcn_consequences.html" },
-  { id: "rcn-calm-down", file: "rcn_helping-children-calm-down-3-8-years.html" },
-  { id: "cps-self-esteem", file: "cps_foster-self-esteem.html" },
-  { id: "nji-kleuter-structuur-grenzen", file: "nji_kleuter-structuur-grenzen.html" },
-  { id: "nji-kleuter-emotionele-ontwikkeling", file: "nji_kleuter-emotionele-ontwikkeling.html" },
-  { id: "nji-kleuter-zelfstandigheid", file: "nji_kleuter-zelfstandigheid.html" },
-  { id: "nji-kleuter-zelfbeeld", file: "nji_kleuter-zelfbeeld.html" },
-  { id: "nji-kleuter-vriendschap", file: "nji_kleuter-vriendschap.html" },
-  { id: "aap-social-preschool", file: "aap_social-development-in-preschoolers.html" },
-  { id: "rcn-preschool-friendships", file: "rcn_preschoolers-making-friends.html" },
-  { id: "rcn-emotions-play-preschoolers", file: "rcn_emotions-play-preschoolers.html" },
-  { id: "rcn-connecting-preschooler", file: "rcn_connecting-with-your-preschooler.html" },
-  { id: "rcn-positive-behaviour", file: "rcn_positive-behaviour-overview.html" },
-  { id: "kidshealth-tantrums", file: "kidshealth_tantrums-in-children.html" },
+
 ];

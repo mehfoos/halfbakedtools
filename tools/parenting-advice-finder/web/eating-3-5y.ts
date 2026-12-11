@@ -164,9 +164,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 10 Dec 2026; ledger: project file parenting/3-5y/owner-copies-3-5y.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "aap-picky-eater-try", file: "aap_picky-eater.html" },
-  { id: "aap-preschool-food", file: "aap_preschool-food-and-feeding.html" },
-  { id: "hpb-dinner-table", file: "hpb_dinner-table-battlefield.html" },
-  { id: "hpb-mealtime-habits", file: "hpb_healthy-mealtime-habits.html" },
-  { id: "kidshealth-fussy-eating", file: "kidshealth_fussy-eating-in-children.html" },
+
 ];

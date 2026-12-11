@@ -210,10 +210,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 10 Dec 2026; ledger: project file parenting/3-5y/owner-copies-3-5y.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "hse-nightmares", file: "hse_nightmares-and-night-terrors.html" },
-  { id: "rcn-preschooler-sleep", file: "rcn_preschooler-sleep.html" },
-  { id: "rcn-screen-time-sleep", file: "rcn_screen-time-sleep.html" },
-  { id: "hpb-bedtime-habits", file: "hpb_healthy-bedtime-habits.html" },
-  { id: "nji-kleuter-structuur-grenzen", file: "nji_kleuter-structuur-grenzen.html" },
-  { id: "kidshealth-sleep-3-5", file: "kidshealth_normal-sleep-preschoolers-3-5.html" },
+
 ];
