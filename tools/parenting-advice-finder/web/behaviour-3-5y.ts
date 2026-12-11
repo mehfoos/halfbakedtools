@@ -1,7 +1,7 @@
 // Behaviour and emotions, 3–5 years (third to fifth birthday): what public health and professional bodies advise parents.
 // 10 Dec 2026: FIRST PASS by Claude (Opus 5.5, high effort) under the owner's delegation of parenting review calls
 // (5 Dec 2026); INDEPENDENT CHECK by a separate session (Opus 5.5, 11 Dec 2026; project file
-// parenting/3-5y/behaviour-3-5y-independent-check.md), applied the same day. Not on any page yet. Every tick was matched
+// parenting/3-5y/behaviour-3-5y-independent-check.md), applied the same day. On the 3–5 years page since 11 Dec 2026 (PR 35). Every tick was matched
 // by program to the owner's copy; the exact words are in the project file parenting/3-5y/behaviour-3-5y-first-pass-quotes.md. This file is
 // generated: change parenting/3-5y/scripts/build_behaviour.py and behaviour_ev.py (project files), not this file.
 // Bodies: eleven (NHS, Ireland's HSE, the American Academy of Pediatrics, the Canadian Paediatric Society, Raising
@@ -20,6 +20,9 @@
 // and the Canadian Paediatric Society, which all three allow it from age 3 with limits); Raising Children Network's
 // time-out lines, filed at 1–3 years under "not for under-3s", count on the "can be used" side here; so do Spain's AEP's
 // (alone in a room for 5 to 10 minutes, in its detail). T3, D1 and Y1 are safety-related.
+// Round 2 (11 Dec 2026, owner's "Pursue and complete the 4 remaining items as well"): the AAP's "Growing Independence"
+// page is read as 4 to 6 years, by its own heading ("Children from 4 to 6 years old are:"), not as 3 to 5 by the site's
+// menu. P4e, SE1, IN1, D8 and FO1 then hold only from the fourth birthday and say "(agreed for 4-year-olds)".
 // Labels are worked out by labelFor() from the agreement rules in ../DECISIONS.md. Writing rules: one claim per point;
 // never a claim no body makes; keep the limits bodies attach on the point itself.
 import type { ThemeId } from "./themes.ts";

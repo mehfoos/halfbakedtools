@@ -1,6 +1,7 @@
 // Sleep, 3–5 years (third to fifth birthday): what public health and professional bodies advise parents.
 // 10 Dec 2026: FIRST PASS by Claude (Opus 5.5, high effort) under the owner's delegation of parenting review calls
-// (5 Dec 2026). Independent check (Opus 5.5, separate thread, 10 Dec 2026) applied 11 Dec 2026. Round 2 (11 Dec 2026):
+// (5 Dec 2026). Independent check (Opus 5.5, separate thread, 10 Dec 2026) applied 11 Dec 2026. On the 3–5 years page since
+// 11 Dec 2026 (PR 35). Round 2 (11 Dec 2026):
 // the NHS night terrors page and the AAP sleep hours page added; its independent check applied the same day. Every tick was matched by program to the owner's
 // copy; the exact words are in the project file parenting/3-5y/sleep-3-5y-first-pass-quotes.md. This file is
 // generated: change parenting/3-5y/scripts/build_sleep.py (project files), not this file.
