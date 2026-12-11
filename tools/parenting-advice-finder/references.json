@@ -3370,7 +3370,7 @@
       "post": "HSE.ie (Ireland). Page last reviewed 5 Nov. 2021; next review was due 5 Nov. 2024.",
       "url": "https://www2.hse.ie/babies-children/checks-milestones/social-emotional-behavioural/separation-anxiety/",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026); 1-3 years: behaviour and emotions (6 Dec 2026)",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026); 1-3 years: behaviour and emotions (6 Dec 2026); 3-5 years: starting preschool or school (10 Dec 2026)",
       "accessed": "2026-12-06",
       "archive": [],
       "noPublicCopy": {
@@ -3634,7 +3634,7 @@
       "post": "Caring for Kids (Canada). Last updated Apr. 2022.",
       "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/children_and_fears",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026); 3-5 years: behaviour and emotions (10 Dec 2026)",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026); 3-5 years: behaviour and emotions, and starting preschool or school (10-11 Dec 2026)",
       "accessed": "2026-12-06",
       "archive": [],
       "noPublicCopy": {
@@ -4264,7 +4264,7 @@
       "post": "En Familia (Spain). No date shown. In Spanish.",
       "url": "https://www.aeped.es/enfamilia/salud-en-familia/miedos-fobias-en-infancia",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "usedFor": "Advice for parents on crying, fears and separation, 6-12 months (first pass and independent check, 6 Dec 2026); 3-5 years: starting preschool or school (10 Dec 2026)",
       "accessed": "2026-12-06",
       "archive": [],
       "noPublicCopy": {
@@ -7211,7 +7211,7 @@
       "post": "raisingchildren.net.au (Australia). Last updated or reviewed 15 May 2026.",
       "url": "https://raisingchildren.net.au/preschoolers/behaviour/understanding-behaviour/preschooler-behaviour",
       "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on behaviour and emotions, 3-5 years (first pass and independent check, 10 Dec 2026)",
+      "usedFor": "Advice for parents on behaviour and emotions and starting preschool or school, 3-5 years (first pass and independent check, 10-11 Dec 2026)",
       "accessed": "2026-12-10",
       "archive": [],
       "noPublicCopy": {
@@ -7497,7 +7497,7 @@
       "post": "raisingchildren.net.au (Australia). Last updated or reviewed 19 Jul. 2024.",
       "url": "https://raisingchildren.net.au/preschoolers/play-learning/preschool/starting-preschool",
       "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on starting preschool or school, 3-5 years (first pass, 10 Dec 2026)",
+      "usedFor": "Advice for parents on starting preschool or school, 3-5 years (first pass and independent check, 10-11 Dec 2026)",
       "accessed": "2026-12-10",
       "archive": [],
       "noPublicCopy": {
@@ -7519,7 +7519,7 @@
       "post": "nji.nl (Netherlands). No date shown. In Dutch.",
       "url": "https://www.nji.nl/kennis/ontwikkeling/kleuter-eerste-keer-naar-school-start-basisschool",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on starting preschool or school, 3-5 years (first pass, 10 Dec 2026)",
+      "usedFor": "Advice for parents on starting preschool or school, 3-5 years (first pass and independent check, 10-11 Dec 2026)",
       "accessed": "2026-12-10",
       "archive": [],
       "noPublicCopy": {
@@ -7530,6 +7530,50 @@
         {
           "file": "nji_kleuter-start-basisschool.html",
           "sha256": "3ca52aa08a0adfb86a9d1f9de0a01273f9c63baa813f7b8ff99c40957b807e63"
+        }
+      ]
+    },
+    {
+      "id": "cps-child-care",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Child care: Making the best choice for your family",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Aug. 2022.",
+      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/child_care",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on starting preschool or school, 3-5 years (first pass and independent check, 10-11 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_child-care.html",
+          "sha256": "febb172581605e4cd8d6c0546a77067471b1a0796f325aff8ad96c886ef44641"
+        }
+      ]
+    },
+    {
+      "id": "rcn-settling-in-preschool",
+      "pre": "Raising Children Network,",
+      "title": "Settling in at preschool: practical checklist",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 19 Jul. 2024.",
+      "url": "https://raisingchildren.net.au/preschoolers/play-learning/preschool/settling-in-at-preschool",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on starting preschool or school, 3-5 years (first pass and independent check, 10-11 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_settling-in-at-preschool.html",
+          "sha256": "d4c2a0323b1017addd574640a3e5e39aafe93860d9e2fffa6a227009657cebdb"
         }
       ]
     },
@@ -7930,50 +7974,6 @@
       ]
     },
     {
-      "id": "cps-child-care",
-      "pre": "Canadian Paediatric Society,",
-      "title": "Choosing child care: What's best for your family?",
-      "style": "quoted",
-      "post": "Caring for Kids (Canada). Last updated Aug. 2022.",
-      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/child_care",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on starting preschool or school, 3-5 years (first pass, 10 Dec 2026)",
-      "accessed": "2026-12-10",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "cps_child-care.html",
-          "sha256": "febb172581605e4cd8d6c0546a77067471b1a0796f325aff8ad96c886ef44641"
-        }
-      ]
-    },
-    {
-      "id": "rcn-settling-in-preschool",
-      "pre": "Raising Children Network,",
-      "title": "Settling in at preschool: practical checklist",
-      "style": "quoted",
-      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 19 Jul. 2024.",
-      "url": "https://raisingchildren.net.au/preschoolers/play-learning/preschool/settling-in-at-preschool",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on starting preschool or school, 3-5 years (first pass, 10 Dec 2026)",
-      "accessed": "2026-12-10",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "licence",
-        "note": "All rights reserved."
-      },
-      "ownerCopy": [
-        {
-          "file": "rcn_settling-in-at-preschool.html",
-          "sha256": "d4c2a0323b1017addd574640a3e5e39aafe93860d9e2fffa6a227009657cebdb"
-        }
-      ]
-    },
-    {
       "id": "aap-ready-for-kindergarten",
       "pre": "American Academy of Pediatrics,",
       "title": "Is Your Preschooler Ready for Kindergarten?",
@@ -7981,7 +7981,7 @@
       "post": "HealthyChildren.org (US). Last updated 17 Nov. 2025.",
       "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Is-Your-Child-Ready-for-School.aspx",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on starting preschool or school, 3-5 years (first pass, 10 Dec 2026)",
+      "usedFor": "Advice for parents on starting preschool or school, 3-5 years (first pass and independent check, 10-11 Dec 2026)",
       "accessed": "2026-12-10",
       "archive": [],
       "noPublicCopy": {

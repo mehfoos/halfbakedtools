@@ -12,11 +12,11 @@ First topic: crying, 0 to 3 months.
 - **Preschoolers, 3 to 5 years: built on branch `parenting-3-5y`, awaiting the owner's approval of the preview (not
   live).** `pages/3-5-years.astro` through `web/age-3-5y.ts`, with five topics: behaviour and emotions
   (`web/behaviour-3-5y.ts`, 68 points), eating and mealtimes (`web/eating-3-5y.ts`, 34), sleep (`web/sleep-3-5y.ts`,
-  52), starting preschool or school (`web/preschool-3-5y.ts`, 18) and play, talking and screens (`web/play-3-5y.ts`,
-  44). Four topics had an independent check applied; starting preschool or school's check is under way. New theme
+  52), starting preschool or school (`web/preschool-3-5y.ts`, 20) and play, talking and screens (`web/play-3-5y.ts`,
+  44). Each topic had an independent check applied. New theme
   Starting preschool or school; KidsHealth NZ counted by its own sentences (owner, 10 Dec 2026); 57 new references.
   The modules are generated: change the scripts in the project files (`parenting/3-5y/scripts/`), not the `.ts`
-  files. Next: apply the preschool check; owner's preview approval; PR and merge; then `.FILED` markers for the copies
+  files. Next: owner's preview approval; PR and merge; then `.FILED` markers for the copies
   (ledger `parenting/3-5y/owner-copies-3-5y.tsv`). Open: toilet training at this age; NHS and AAP preschool sleep
   pages not searched for; the AAP "Growing Independence" page is read as 3 to 5 (its section), dated 2009.
 - **Readability round 3, live 7 Dec 2026 (PR 33):** first page lists ages only; "Overview";
