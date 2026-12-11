@@ -1,7 +1,7 @@
 // Starting preschool or school, 3–5 years (third to fifth birthday): what public health and professional bodies advise
 // parents about getting ready, saying goodbye and settling in.
 // 10 Dec 2026: FIRST PASS by Claude (Opus 5.5, high effort) under the owner's delegation of parenting review calls
-// (5 Dec 2026). Not on any page yet. Every tick was matched by program to the owner's
+// (5 Dec 2026). On the 3–5 years page since 11 Dec 2026 (PR 35). Every tick was matched by program to the owner's
 // copy; the exact words are in the project file parenting/3-5y/preschool-3-5y-first-pass-quotes.md. This file is
 // generated: change parenting/3-5y/scripts/build_preschool.py and preschool_ev.py (project files), not this file.
 // INDEPENDENT CHECK by a separate session (Opus 5.5, 11 Dec 2026; project file

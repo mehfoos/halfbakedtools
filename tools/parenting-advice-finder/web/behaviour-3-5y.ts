@@ -1,7 +1,7 @@
 // Behaviour and emotions, 3–5 years (third to fifth birthday): what public health and professional bodies advise parents.
 // 10 Dec 2026: FIRST PASS by Claude (Opus 5.5, high effort) under the owner's delegation of parenting review calls
 // (5 Dec 2026); INDEPENDENT CHECK by a separate session (Opus 5.5, 11 Dec 2026; project file
-// parenting/3-5y/behaviour-3-5y-independent-check.md), applied the same day. Not on any page yet. Every tick was matched
+// parenting/3-5y/behaviour-3-5y-independent-check.md), applied the same day. On the 3–5 years page since 11 Dec 2026 (PR 35). Every tick was matched
 // by program to the owner's copy; the exact words are in the project file parenting/3-5y/behaviour-3-5y-first-pass-quotes.md. This file is
 // generated: change parenting/3-5y/scripts/build_behaviour.py and behaviour_ev.py (project files), not this file.
 // Bodies: eleven (NHS, Ireland's HSE, the American Academy of Pediatrics, the Canadian Paediatric Society, Raising
@@ -20,6 +20,9 @@
 // and the Canadian Paediatric Society, which all three allow it from age 3 with limits); Raising Children Network's
 // time-out lines, filed at 1–3 years under "not for under-3s", count on the "can be used" side here; so do Spain's AEP's
 // (alone in a room for 5 to 10 minutes, in its detail). T3, D1 and Y1 are safety-related.
+// Round 2 (11 Dec 2026, owner's "Pursue and complete the 4 remaining items as well"): the AAP's "Growing Independence"
+// page is read as 4 to 6 years, by its own heading ("Children from 4 to 6 years old are:"), not as 3 to 5 by the site's
+// menu. P4e, SE1, IN1, D8 and FO1 then hold only from the fourth birthday and say "(agreed for 4-year-olds)".
 // Labels are worked out by labelFor() from the agreement rules in ../DECISIONS.md. Writing rules: one claim per point;
 // never a claim no body makes; keep the limits bodies attach on the point itself.
 import type { ThemeId } from "./themes.ts";
@@ -69,14 +72,14 @@ export const POINTS: Point[] = [
   {"id": "N15", "section": "expect", "text": "Imaginary friends are common at this age and nothing to worry about.", "says": {"AAP": ["aap-emotional-preschool"], "RCN": ["rcn-preschooler-behaviour"], "NL": ["nji-kleuter-vriendschap"]}, "range": {"NL": "4 to 6 years"}},
   {"id": "P4", "section": "prevent", "text": "Notice when your child behaves well and praise them for it.", "says": {"NHS": ["nhs-behaviour-problems"], "HSE": ["hse-behaviour-problems", "hse-child-bites", "hse-development-2-5y"], "AAP": ["aap-disciplining-your-child", "aap-shape-behavior", "aap-aggressive-behavior"], "CPS": ["cps-positive-discipline", "cps-self-esteem"], "RCN": ["rcn-good-behaviour-tips", "rcn-praise", "rcn-preschooler-behaviour", "rcn-consequences"], "NL": ["nji-kleuter-structuur-grenzen"], "AEP": ["aep-comportamiento"], "1177": ["se-1177-utbrott"], "HNZ": ["healthnz-he7012"], "BR": ["br-caderneta-crianca-7ed"], "UNICEF": ["unicef-discipline"]}, "range": {"CPS": "no age given", "NL": "4 to 6 years", "AEP": "no age given", "UNICEF": "no age given"}},
   {"id": "P4s", "section": "prevent", "text": "When you praise, say exactly what your child did well.", "says": {"NHS": ["nhs-behaviour-problems"], "HSE": ["hse-child-bites"], "AAP": ["aap-disciplining-your-child"], "CPS": ["cps-self-esteem"], "RCN": ["rcn-praise"]}, "range": {"HSE": "no age given", "AAP": "no age given", "CPS": "no age given"}},
-  {"id": "P4e", "section": "prevent", "text": "Praise your child's effort, not only what they manage to do.", "says": {"AAP": ["aap-growing-independence"], "CPS": ["cps-self-esteem"], "NL": ["nji-kleuter-zelfstandigheid", "nji-kleuter-zelfbeeld"]}, "range": {"CPS": "no age given", "NL": "4 to 6 years"}},
+  {"id": "P4e", "section": "prevent", "text": "Praise your child's effort, not only what they manage to do (agreed for 4-year-olds).", "says": {"AAP": ["aap-growing-independence"], "CPS": ["cps-self-esteem"], "NL": ["nji-kleuter-zelfstandigheid", "nji-kleuter-zelfbeeld"]}, "range": {"AAP": "4 to 6 years", "CPS": "no age given", "NL": "4 to 6 years"}},
   {"id": "P5a", "section": "prevent", "text": "Have a few clear, simple rules.", "says": {"HSE": ["hse-behaviour-problems", "hse-development-2-5y"], "AAP": ["aap-disciplining-your-child", "aap-aggressive-behavior"], "CPS": ["cps-self-esteem"], "RCN": ["rcn-preschooler-behaviour"], "NL": ["nji-kleuter-structuur-grenzen"], "AEP": ["aep-rabietas-nino-pequeno"]}, "range": {"CPS": "no age given", "NL": "4 to 6 years", "AEP": "no age given"}},
   {"id": "P5c", "section": "prevent", "text": "Respond in the same way each time, so your child knows what to expect.", "says": {"NHS": ["nhs-behaviour-problems"], "HSE": ["hse-development-2-5y"], "CPS": ["cps-positive-discipline", "cps-self-esteem"], "NL": ["nji-kleuter-structuur-grenzen"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-discipline"]}, "range": {"CPS": "no age given", "NL": "4 to 6 years", "UNICEF": "no age given"}},
   {"id": "P5b", "section": "prevent", "text": "Agree the rules with the other adults who look after your child.", "says": {"NHS": ["nhs-behaviour-problems"], "HSE": ["hse-behaviour-problems"], "RCN": ["rcn-smacking"]}, "range": {"HSE": "no age given"}},
   {"id": "P13", "section": "prevent", "text": "Choose your battles: before saying no, ask yourself whether it really matters.", "says": {"RCN": ["rcn-good-behaviour-tips"], "HNZ": ["healthnz-he7012"]}},
   {"id": "P3", "section": "prevent", "text": "Offer your child simple choices.", "says": {"HSE": ["hse-development-2-5y"], "AAP": ["aap-emotional-preschool"], "CPS": ["cps-self-esteem"], "RCN": ["rcn-preschooler-behaviour"], "NL": ["nji-kleuter-structuur-grenzen"], "KH": ["kidshealth-tantrums"]}, "range": {"CPS": "no age given", "NL": "4 to 6 years"}},
   {"id": "P8", "section": "prevent", "text": "Tell your child in advance what is going to happen, for example a few minutes before you leave the park.", "says": {"HSE": ["hse-behaviour-problems", "hse-development-2-5y"], "AAP": ["aap-disciplining-your-child"], "RCN": ["rcn-good-behaviour-tips"], "AEP": ["aep-rabietas-comprender"], "1177": ["se-1177-utbrott"]}, "range": {"AAP": "no age given", "AEP": "no age given"}},
-  {"id": "P2", "section": "prevent", "text": "Keep a daily routine, so your child knows what to expect.", "says": {"HSE": ["hse-behaviour-problems", "hse-development-2-5y"], "AAP": ["aap-growing-independence"], "RCN": ["rcn-preschooler-behaviour"], "NL": ["nji-kleuter-structuur-grenzen"], "1177": ["se-1177-utbrott", "se-1177-arg-pa-barn"], "KH": ["kidshealth-tantrums"]}, "range": {"NL": "4 to 6 years"}},
+  {"id": "P2", "section": "prevent", "text": "Keep a daily routine, so your child knows what to expect.", "says": {"HSE": ["hse-behaviour-problems", "hse-development-2-5y"], "AAP": ["aap-growing-independence"], "RCN": ["rcn-preschooler-behaviour"], "NL": ["nji-kleuter-structuur-grenzen"], "1177": ["se-1177-utbrott", "se-1177-arg-pa-barn"], "KH": ["kidshealth-tantrums"]}, "range": {"AAP": "4 to 6 years", "NL": "4 to 6 years"}},
   {"id": "P1", "section": "prevent", "text": "Notice what tends to set off your child's tantrums, and plan ahead for those times.", "says": {"HSE": ["hse-behaviour-problems"], "RCN": ["rcn-redirecting", "rcn-good-behaviour-tips", "rcn-smacking", "rcn-self-regulation", "rcn-preschooler-behaviour"], "AEP": ["aep-rabietas-comprender"], "1177": ["se-1177-arg-pa-barn"], "KH": ["kidshealth-tantrums"]}, "range": {"HSE": "no age given", "AEP": "no age given"}},
   {"id": "P6", "section": "prevent", "text": "When you see trouble starting, distract your child with something else.", "says": {"AAP": ["aap-aggressive-behavior"], "RCN": ["rcn-redirecting"], "UNICEF": ["unicef-discipline"]}, "range": {"UNICEF": "no age given"}},
   {"id": "P11a", "section": "prevent", "text": "Tell your child what to do, not only what to stop doing.", "says": {"HSE": ["hse-development-2-5y"], "AAP": ["aap-aggressive-behavior"], "CPS": ["cps-positive-discipline"], "RCN": ["rcn-good-behaviour-tips", "rcn-preschooler-behaviour"], "NL": ["nji-kleuter-structuur-grenzen", "nji-kleuter-zelfbeeld"], "1177": ["se-1177-utbrott"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-discipline"]}, "range": {"CPS": "no age given", "NL": "4 to 6 years", "UNICEF": "no age given"}},
@@ -86,8 +89,8 @@ export const POINTS: Point[] = [
   {"id": "P10", "section": "prevent", "text": "Don't bribe your child with sweets or treats to behave.", "says": {"NHS": ["nhs-behaviour-problems"], "AAP": ["aap-aggressive-behavior"]}},
   {"id": "P14", "section": "prevent", "text": "Minor misbehaviour that isn't dangerous can be ignored.", "says": {"AAP": ["aap-disciplining-your-child", "aap-shape-behavior"], "RCN": ["rcn-good-behaviour-tips"], "AEP": ["aep-comportamiento"], "HNZ": ["healthnz-he7012"]}, "range": {"AAP": "no age given", "AEP": "no age given"}},
   {"id": "P22", "section": "prevent", "text": "Spend one-to-one time with your child.", "says": {"HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-discipline"]}, "range": {"UNICEF": "no age given"}},
-  {"id": "SE1", "section": "prevent", "text": "Give your child small jobs to help with at home.", "says": {"AAP": ["aap-growing-independence"], "CPS": ["cps-self-esteem"], "NL": ["nji-kleuter-structuur-grenzen"]}, "range": {"CPS": "no age given", "NL": "4 to 6 years"}},
-  {"id": "IN1", "section": "prevent", "text": "Let your child do things for themselves, such as getting dressed, with your help where needed.", "says": {"HSE": ["hse-development-2-5y"], "AAP": ["aap-growing-independence"], "NL": ["nji-kleuter-zelfstandigheid"]}, "range": {"NL": "4 to 6 years"}},
+  {"id": "SE1", "section": "prevent", "text": "Give your child small jobs to help with at home (agreed for 4-year-olds).", "says": {"AAP": ["aap-growing-independence"], "CPS": ["cps-self-esteem"], "NL": ["nji-kleuter-structuur-grenzen"]}, "range": {"AAP": "4 to 6 years", "CPS": "no age given", "NL": "4 to 6 years"}},
+  {"id": "IN1", "section": "prevent", "text": "Let your child do things for themselves, such as getting dressed, with your help where needed (agreed for 4-year-olds).", "says": {"HSE": ["hse-development-2-5y"], "AAP": ["aap-growing-independence"], "NL": ["nji-kleuter-zelfstandigheid"]}, "range": {"AAP": "4 to 6 years", "NL": "4 to 6 years"}},
   {"id": "T1", "section": "tantrum", "text": "Try to stay calm yourself.", "says": {"HSE": ["hse-behaviour-problems"], "CPS": ["cps-positive-discipline"], "RCN": ["rcn-tantrums", "rcn-smacking", "rcn-time-out", "rcn-calm-down"], "NL": ["nji-kleuter-emotionele-ontwikkeling"], "AEP": ["aep-rabietas-nino-pequeno", "aep-rabietas-comprender"], "1177": ["se-1177-utbrott"], "BR": ["br-caderneta-crianca-7ed"], "UNICEF": ["unicef-discipline"], "KH": ["kidshealth-tantrums"]}, "range": {"HSE": "no age given", "CPS": "no age given", "NL": "4 to 6 years", "AEP": "no age given", "UNICEF": "no age given"}},
   {"id": "T3", "section": "tantrum", "text": "Make sure your child and other people are safe, moving your child if you need to.", "says": {"RCN": ["rcn-tantrums", "rcn-calm-down"], "NL": ["nji-kleuter-emotionele-ontwikkeling"], "AEP": ["aep-rabietas-nino-pequeno", "aep-rabietas-comprender"], "1177": ["se-1177-utbrott", "se-1177-arg-pa-barn"], "KH": ["kidshealth-tantrums"]}, "safety": true, "range": {"NL": "4 to 6 years", "AEP": "no age given"}},
   {"id": "T2", "section": "tantrum", "text": "Don't give in: if you have said no, don't change it to yes to end the tantrum.", "says": {"RCN": ["rcn-tantrums"], "AEP": ["aep-rabietas-nino-pequeno", "aep-rabietas-comprender"], "BR": ["br-caderneta-crianca-7ed"]}, "range": {"AEP": "no age given"}},
@@ -105,14 +108,14 @@ export const POINTS: Point[] = [
   {"id": "D4s", "section": "limits", "text": "Don't shout at your child: it doesn't help and can make things worse.", "says": {"AAP": ["aap-disciplining-your-child"], "RCN": ["rcn-consequences"], "AEP": ["aep-rabietas-comprender"], "1177": ["se-1177-utbrott", "se-1177-arg-pa-barn"], "BR": ["br-caderneta-crianca-7ed"], "UNICEF": ["unicef-discipline"]}, "range": {"AAP": "no age given", "AEP": "no age given", "UNICEF": "no age given"}},
   {"id": "D4t", "section": "limits", "text": "Don't threaten, shame or insult your child.", "says": {"AAP": ["aap-spanking", "aap-emotional-preschool"], "CPS": ["cps-positive-discipline", "cps-self-esteem"], "RCN": ["rcn-consequences"], "AEP": ["aep-rabietas-nino-pequeno"], "1177": ["se-1177-arg-pa-barn"]}, "range": {"CPS": "no age given", "AEP": "no age given"}},
   {"id": "D2", "section": "limits", "text": "Bodies differ on time-out (a few minutes away from others in a quiet, safe place) for children of this age.", "says": {"HSE": ["hse-behaviour-problems"], "AAP": ["aap-time-outs", "aap-aggressive-behavior"], "CPS": ["cps-positive-discipline"], "RCN": ["rcn-discipline", "rcn-redirecting", "rcn-smacking", "rcn-time-out", "rcn-consequences"], "AEP": ["aep-rabietas-nino-pequeno"], "1177": ["se-1177-utbrott"]}, "differ": [{"text": "Avoid time-out.", "bodies": ["HSE", "1177"]}, {"text": "A short time-out can be used, for serious behaviour or after other approaches.", "bodies": ["AAP", "CPS", "RCN", "AEP"]}], "range": {"HSE": "no age given", "CPS": "no age given", "AEP": "no age given"}, "detail": {"HSE": "Time out and the naughty step are strategies to avoid: they may only make your child feel isolated and rejected.", "AAP": "A time-out can help a child cool down, as a last resort: 1 minute for each year of age. Time-outs can be used too much.", "CPS": "Only after you've tried other forms of positive discipline, and never under the age of 3. It should be short, in a safe, quiet spot.", "RCN": "Quiet time and time-out work well for children aged 3 to 6. Use time-out only for dangerous or serious behaviour, for 2 to 3 minutes.", "AEP": "When a tantrum is intense: leave the child alone in a room without distractions for about 5 to 10 minutes, which can be lengthened if it goes on; not as a punishment but to help everyone calm down.", "1177": "Don't use time-out or a shame corner; never without guidance and support from, for example, a child psychiatry clinic. Never leave a child under about 6 alone in a room when they are upset."}},
-  {"id": "D8", "section": "limits", "text": "If you use a consequence, keep it simple and make sure it makes sense to your child.", "says": {"AAP": ["aap-growing-independence"], "RCN": ["rcn-consequences"]}},
+  {"id": "D8", "section": "limits", "text": "If you use a consequence, keep it simple and make sure it makes sense to your child (agreed for 4-year-olds).", "says": {"AAP": ["aap-growing-independence"], "RCN": ["rcn-consequences"]}, "range": {"AAP": "4 to 6 years"}},
   {"id": "B6", "section": "limits", "text": "Make it clear that it is the behaviour you don't accept, not your child.", "says": {"RCN": ["rcn-time-out"], "UNICEF": ["unicef-discipline"]}, "range": {"UNICEF": "no age given"}},
   {"id": "D5", "section": "limits", "text": "If you lose your temper, say sorry to your child.", "says": {"HSE": ["hse-behaviour-problems", "hse-development-2-5y"], "AAP": ["aap-disciplining-your-child"], "RCN": ["rcn-smacking"], "1177": ["se-1177-utbrott", "se-1177-arg-pa-barn"]}, "range": {"AAP": "no age given"}},
   {"id": "F4", "section": "limits", "text": "Keep your expectations realistic: your child is still learning self-control and rules.", "says": {"HSE": ["hse-development-2-5y"], "1177": ["se-1177-utbrott"], "HNZ": ["healthnz-he7012"], "BR": ["br-caderneta-crianca-7ed"], "UNICEF": ["unicef-discipline"]}, "range": {"UNICEF": "no age given"}},
   {"id": "F1", "section": "feelings", "text": "Put feelings into words for your child in everyday moments, such as 'you're cross' or 'you're happy'.", "says": {"HSE": ["hse-child-bites", "hse-development-2-5y"], "AAP": ["aap-shape-behavior"], "CPS": ["cps-positive-discipline"], "RCN": ["rcn-connecting-preschooler"], "NL": ["nji-kleuter-emotionele-ontwikkeling"], "AEP": ["aep-rabietas-comprender"]}, "range": {"AAP": "no age given", "CPS": "no age given", "NL": "4 to 6 years", "AEP": "no age given"}},
   {"id": "F2", "section": "feelings", "text": "Let your child know that all feelings are allowed, including anger and sadness.", "says": {"HSE": ["hse-development-2-5y"], "AAP": ["aap-growing-independence", "aap-social-preschool"], "RCN": ["rcn-calm-down"], "HNZ": ["healthnz-he7012"], "BR": ["br-caderneta-crianca-7ed"]}},
-  {"id": "FO1", "section": "feelings", "text": "Talk about your own feelings and your day with your child.", "says": {"AAP": ["aap-growing-independence"], "RCN": ["rcn-emotions-play-preschoolers"], "NL": ["nji-kleuter-emotionele-ontwikkeling"]}, "range": {"NL": "4 to 6 years"}},
-  {"id": "TK1", "section": "feelings", "text": "Make time to listen to your child and talk together.", "says": {"AAP": ["aap-growing-independence"], "RCN": ["rcn-connecting-preschooler"], "HNZ": ["healthnz-he7012"]}},
+  {"id": "FO1", "section": "feelings", "text": "Talk about your own feelings and your day with your child (agreed for 4-year-olds).", "says": {"AAP": ["aap-growing-independence"], "RCN": ["rcn-emotions-play-preschoolers"], "NL": ["nji-kleuter-emotionele-ontwikkeling"]}, "range": {"AAP": "4 to 6 years", "NL": "4 to 6 years"}},
+  {"id": "TK1", "section": "feelings", "text": "Make time to listen to your child and talk together.", "says": {"AAP": ["aap-growing-independence"], "RCN": ["rcn-connecting-preschooler"], "HNZ": ["healthnz-he7012"]}, "range": {"AAP": "4 to 6 years"}},
   {"id": "FE1", "section": "fears", "text": "Fears and worries, such as fear of the dark or of being apart from you, are a normal part of development.", "says": {"CPS": ["cps-children-and-fears"], "RCN": ["rcn-preschooler-behaviour"]}},
   {"id": "FE2", "section": "fears", "text": "Take your child's fears seriously and acknowledge them; never make fun of them.", "says": {"CPS": ["cps-children-and-fears"], "RCN": ["rcn-preschooler-behaviour"]}},
   {"id": "FE3", "section": "fears", "text": "Help your child face a fear gently and step by step; don't force them.", "says": {"CPS": ["cps-children-and-fears"], "RCN": ["rcn-preschooler-behaviour"]}, "range": {"CPS": "no age given"}},
@@ -164,14 +167,14 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "N15": {"AAP": [[36, 60]], "RCN": [[36, 60]], "NL": [[48, 72]]},
   "P4": {"NHS": [[12, 60]], "HSE": [[24, 60], null], "AAP": [[12, 60], null], "CPS": [null], "RCN": [[12, 96], [12, 216], [36, 60], [36, 96]], "NL": [[48, 72]], "AEP": [null], "1177": [[24, 156]], "HNZ": [[36, 60]], "BR": [[18, 72]], "UNICEF": [null]},
   "P4s": {"NHS": [[12, 60]], "HSE": [null], "AAP": [null], "CPS": [null], "RCN": [[12, 216]]},
-  "P4e": {"AAP": [[36, 60]], "CPS": [null], "NL": [[48, 72]]},
+  "P4e": {"AAP": [[48, 72]], "CPS": [null], "NL": [[48, 72]]},
   "P5a": {"HSE": [[24, 60], null], "AAP": [[12, 60], null], "CPS": [null], "RCN": [[36, 60]], "NL": [[48, 72]], "AEP": [null]},
   "P5c": {"NHS": [[12, 60]], "HSE": [[24, 60]], "CPS": [null], "NL": [[48, 72]], "HNZ": [[36, 60]], "UNICEF": [null]},
   "P5b": {"NHS": [[12, 60]], "HSE": [null], "RCN": [[18, 144]]},
   "P13": {"RCN": [[12, 96]], "HNZ": [[36, 60]]},
   "P3": {"HSE": [[24, 60]], "AAP": [[36, 60]], "CPS": [null], "RCN": [[36, 60]], "NL": [[48, 72]], "KH": [[12, 60]]},
   "P8": {"HSE": [[24, 60], null], "AAP": [null], "RCN": [[12, 96]], "AEP": [null], "1177": [[24, 156]]},
-  "P2": {"HSE": [[24, 60], null], "AAP": [[36, 60]], "RCN": [[36, 60]], "NL": [[48, 72]], "1177": [[0, 156], [24, 156]], "KH": [[12, 60]]},
+  "P2": {"HSE": [[24, 60], null], "AAP": [[48, 72]], "RCN": [[36, 60]], "NL": [[48, 72]], "1177": [[0, 156], [24, 156]], "KH": [[12, 60]]},
   "P1": {"HSE": [null], "RCN": [[12, 96], [12, 216], [18, 144], [24, 72], [36, 60]], "AEP": [null], "1177": [[0, 156]], "KH": [[12, 60]]},
   "P6": {"AAP": [[12, 60]], "RCN": [[24, 72]], "UNICEF": [null]},
   "P11a": {"HSE": [[24, 60]], "AAP": [[12, 60]], "CPS": [null], "RCN": [[12, 96], [36, 60]], "NL": [[48, 72]], "1177": [[24, 156]], "HNZ": [[36, 60]], "UNICEF": [null]},
@@ -181,8 +184,8 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "P10": {"NHS": [[12, 60]], "AAP": [[12, 60]]},
   "P14": {"AAP": [null], "RCN": [[12, 96]], "AEP": [null], "HNZ": [[36, 60]]},
   "P22": {"HNZ": [[36, 60]], "UNICEF": [null]},
-  "SE1": {"AAP": [[36, 60]], "CPS": [null], "NL": [[48, 72]]},
-  "IN1": {"HSE": [[24, 60]], "AAP": [[36, 60]], "NL": [[48, 72]]},
+  "SE1": {"AAP": [[48, 72]], "CPS": [null], "NL": [[48, 72]]},
+  "IN1": {"HSE": [[24, 60]], "AAP": [[48, 72]], "NL": [[48, 72]]},
   "T1": {"HSE": [null], "CPS": [null], "RCN": [[12, 72], [18, 144], [36, 96]], "NL": [[48, 72]], "AEP": [null], "1177": [[24, 156]], "BR": [[18, 72]], "UNICEF": [null], "KH": [[12, 60]]},
   "T3": {"RCN": [[12, 72], [36, 96]], "NL": [[48, 72]], "AEP": [null], "1177": [[0, 156], [24, 156]], "KH": [[12, 60]]},
   "T2": {"RCN": [[12, 72]], "AEP": [null], "BR": [[18, 72]]},
@@ -200,14 +203,14 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "D4s": {"AAP": [null], "RCN": [[36, 96]], "AEP": [null], "1177": [[0, 156], [24, 156]], "BR": [[0, 72]], "UNICEF": [null]},
   "D4t": {"AAP": [[36, 60], null], "CPS": [null], "RCN": [[36, 96]], "AEP": [null], "1177": [[0, 156]]},
   "D2": {"HSE": [null], "AAP": [[12, 60], [24, 72]], "CPS": [null], "RCN": [[18, 144], [24, 72], [36, 72], [36, 96]], "AEP": [null], "1177": [[24, 156]]},
-  "D8": {"AAP": [[36, 60]], "RCN": [[36, 96]]},
+  "D8": {"AAP": [[48, 72]], "RCN": [[36, 96]]},
   "B6": {"RCN": [[36, 96]], "UNICEF": [null]},
   "D5": {"HSE": [[24, 60], null], "AAP": [null], "RCN": [[18, 144]], "1177": [[0, 156], [24, 156]]},
   "F4": {"HSE": [[36, 60]], "1177": [[24, 156]], "HNZ": [[36, 60]], "BR": [[0, 72]], "UNICEF": [null]},
   "F1": {"HSE": [[24, 60], null], "AAP": [null], "CPS": [null], "RCN": [[36, 60]], "NL": [[48, 72]], "AEP": [null]},
-  "F2": {"HSE": [[24, 60]], "AAP": [[36, 60]], "RCN": [[36, 96]], "HNZ": [[36, 60]], "BR": [[0, 72]]},
-  "FO1": {"AAP": [[36, 60]], "RCN": [[36, 60]], "NL": [[48, 72]]},
-  "TK1": {"AAP": [[36, 60]], "RCN": [[36, 60]], "HNZ": [[36, 60]]},
+  "F2": {"HSE": [[24, 60]], "AAP": [[36, 60], [48, 72]], "RCN": [[36, 96]], "HNZ": [[36, 60]], "BR": [[0, 72]]},
+  "FO1": {"AAP": [[48, 72]], "RCN": [[36, 60]], "NL": [[48, 72]]},
+  "TK1": {"AAP": [[48, 72]], "RCN": [[36, 60]], "HNZ": [[36, 60]]},
   "FE1": {"CPS": [[24, 60], null], "RCN": [[36, 60]]},
   "FE2": {"CPS": [[24, 60]], "RCN": [[36, 60]]},
   "FE3": {"CPS": [null], "RCN": [[36, 60]]},
@@ -229,7 +232,7 @@ export const NOT_COUNTED_SPANS: Record<string, Partial<Record<BodyCode, { spans:
 };
 // Points whose agreement holds for only part of 3 to 5 years (or of the topic's own age): the months it holds for,
 // and the words in the text that state the age.
-export const AGE_STATED: Record<string, { from: number; to: number; words: string }> = {};
+export const AGE_STATED: Record<string, { from: number; to: number; words: string }> = {"P4e": {"from": 48, "to": 60, "words": "agreed for 4-year-olds"}, "SE1": {"from": 48, "to": 60, "words": "agreed for 4-year-olds"}, "IN1": {"from": 48, "to": 60, "words": "agreed for 4-year-olds"}, "D8": {"from": 48, "to": 60, "words": "agreed for 4-year-olds"}, "FO1": {"from": 48, "to": 60, "words": "agreed for 4-year-olds"}};
 
 // Freshness rule (scope doc): pages with no date, or older than 10 years, are flagged on the site.
 export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = [
