@@ -2,7 +2,7 @@
 // about fussy eating and mealtimes. Which foods to give is not covered here.
 // 11 Dec 2026: FIRST PASS by Claude (Opus 5.5, high effort) under the owner's delegation of parenting review calls
 // (5 Dec 2026); INDEPENDENT CHECK by a separate session (Opus 5.5, 11 Dec 2026; project file
-// parenting/3-5y/eating-3-5y-independent-check.md), applied the same day. Not on any page yet. Every tick was matched by program to the owner's
+// parenting/3-5y/eating-3-5y-independent-check.md), applied the same day. On the 3–5 years page since 11 Dec 2026 (PR 35). Every tick was matched by program to the owner's
 // copy; the exact words are in the project file parenting/3-5y/eating-3-5y-first-pass-quotes.md. This file is
 // generated: change parenting/3-5y/scripts/build_eating.py and eating_ev.py (project files), not this file.
 // Bodies: Ireland's HSE, the American Academy of Pediatrics, the Canadian Paediatric Society, Raising Children Network,

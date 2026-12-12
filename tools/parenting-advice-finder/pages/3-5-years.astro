@@ -9,11 +9,13 @@ import { FRESHNESS_FLAGS as EATING_FLAGS } from "../web/eating-3-5y.ts";
 import { FRESHNESS_FLAGS as SLEEP_FLAGS } from "../web/sleep-3-5y.ts";
 import { FRESHNESS_FLAGS as PRESCHOOL_FLAGS } from "../web/preschool-3-5y.ts";
 import { FRESHNESS_FLAGS as PLAY_FLAGS } from "../web/play-3-5y.ts";
+import { FRESHNESS_FLAGS as TOILET_FLAGS } from "../web/toilet-3-5y.ts";
+import { FRESHNESS_FLAGS as SAFETY_FLAGS } from "../web/safety-3-5y.ts";
 const band = bandById("3-5y");
-// In the order of TOPICS: behaviour, eating, sleep, starting preschool or school, play.
-const flags = [BEHAVIOUR_FLAGS, EATING_FLAGS, SLEEP_FLAGS, PRESCHOOL_FLAGS, PLAY_FLAGS].flatMap((fs, i) => fs.map((f) => ({ ...f, topic: TOPICS[i] })));
+// In the order of TOPICS: behaviour, eating, sleep, starting preschool or school, play, toilet training, safety.
+const flags = [BEHAVIOUR_FLAGS, EATING_FLAGS, SLEEP_FLAGS, PRESCHOOL_FLAGS, PLAY_FLAGS, TOILET_FLAGS, SAFETY_FLAGS].flatMap((fs, i) => fs.map((f) => ({ ...f, topic: TOPICS[i] })));
 ---
 <ToolLayout slug="parenting-advice-finder" page={band.page} title={`${band.title} · Parenting Advice Finder`}>
-  <AgePage band={band} topics={TOPICS} page={PAGE} flags={flags} lastChecked="10 December 2026"
+  <AgePage band={band} topics={TOPICS} page={PAGE} flags={flags} lastChecked="11 December 2026"
     worriedWho="#behaviour-Y1" worriedChild />
 </ToolLayout>
