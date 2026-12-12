@@ -35,18 +35,18 @@ export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
 export const BODIES: Body[] = [
-  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-behaviour-problems"] },
-  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-child-bites", "hse-behaviour-problems", "hse-development-2-5y"] },
-  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-disciplining-your-child", "aap-time-outs", "aap-shape-behavior", "aap-spanking", "aap-aggressive-behavior", "aap-emotional-preschool", "aap-growing-independence", "aap-social-preschool"] },
-  { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-positive-discipline", "cps-children-and-fears", "cps-self-esteem"] },
-  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-tantrums", "rcn-discipline", "rcn-redirecting", "rcn-good-behaviour-tips", "rcn-smacking", "rcn-praise", "rcn-self-regulation", "rcn-sharing", "rcn-preschooler-behaviour", "rcn-time-out", "rcn-consequences", "rcn-calm-down", "rcn-preschool-friendships", "rcn-emotions-play-preschoolers", "rcn-connecting-preschooler", "rcn-positive-behaviour"] },
+  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-behaviour-problems", "nhs-autism-signs-children", "nhs-adhd-children"] },
+  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-child-bites", "hse-behaviour-problems", "hse-development-2-5y", "hse-autism-in-children"] },
+  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-disciplining-your-child", "aap-time-outs", "aap-shape-behavior", "aap-spanking", "aap-aggressive-behavior", "aap-emotional-preschool", "aap-growing-independence", "aap-social-preschool", "aap-early-signs-autism", "aap-early-signs-adhd"] },
+  { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-positive-discipline", "cps-children-and-fears", "cps-self-esteem", "cps-autism", "cps-anxiety"] },
+  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-tantrums", "rcn-discipline", "rcn-redirecting", "rcn-good-behaviour-tips", "rcn-smacking", "rcn-praise", "rcn-self-regulation", "rcn-sharing", "rcn-preschooler-behaviour", "rcn-time-out", "rcn-consequences", "rcn-calm-down", "rcn-preschool-friendships", "rcn-emotions-play-preschoolers", "rcn-connecting-preschooler", "rcn-positive-behaviour", "rcn-early-signs-autism", "rcn-mental-health-3-8"] },
   { code: "NL", name: "Netherlands Youth Institute (NJi)", country: "Netherlands", refs: ["nji-kleuter-structuur-grenzen", "nji-kleuter-emotionele-ontwikkeling", "nji-kleuter-zelfstandigheid", "nji-kleuter-zelfbeeld", "nji-kleuter-vriendschap"] },
   { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-rabietas-nino-pequeno", "aep-rabietas-comprender", "aep-comportamiento"] },
   { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-utbrott", "se-1177-arg-pa-barn"] },
   { code: "HNZ", name: "Health New Zealand (Te Whatu Ora)", country: "New Zealand", refs: ["healthnz-he7012"] },
   { code: "BR", name: "Ministry of Health (Ministério da Saúde)", country: "Brazil", refs: ["br-caderneta-crianca-7ed"] },
   { code: "UNICEF", name: "UNICEF", country: "International", refs: ["unicef-discipline"] },
-  { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-tantrums"] },
+  { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-tantrums", "kidshealth-autism-signs", "kidshealth-adhd"] },
 ];
 
 export const { BODY, bodiesOf, refsOf, labelFor } = helpers(BODIES);
@@ -140,10 +140,15 @@ export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: str
   { id: "help", theme: "help", title: "Behaviour" },
 ];
 
+// Signposts: links to each body's own pages for what this site doesn't restate (components/Signpost.astro).
+export const SIGNPOSTS: TopicModule<BodyCode, Section>["signposts"] = [
+  {"section": "help", "kind": "conditions", "says": {"NHS": ["nhs-autism-signs-children", "nhs-adhd-children"], "HSE": ["hse-autism-in-children"], "AAP": ["aap-early-signs-autism", "aap-early-signs-adhd"], "CPS": ["cps-autism", "cps-anxiety"], "RCN": ["rcn-early-signs-autism", "rcn-mental-health-3-8"], "KH": ["kidshealth-autism-signs", "kidshealth-adhd"]}},
+];
+
 /** This topic, for the age page (themes.ts, and the 3–5 years page when it is built). */
 export const TOPIC: TopicModule<BodyCode, Section> = {
   id: "behaviour", title: "Behaviour and emotions", sections: SECTIONS as TopicModule<BodyCode, Section>["sections"],
-  points: POINTS, bodies: BODIES, translated: TRANSLATED, BODY, bodiesOf, refsOf, labelFor, signposts: [],
+  points: POINTS, bodies: BODIES, translated: TRANSLATED, BODY, bodiesOf, refsOf, labelFor, signposts: SIGNPOSTS,
 };
 
 // The safeguard for wide age bands (see the header). SPANS: for each point and counted body, the ages in months

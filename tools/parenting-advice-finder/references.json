@@ -7776,6 +7776,248 @@
       ]
     },
     {
+      "id": "nhs-autism-signs-children",
+      "pre": "NHS,",
+      "title": "Signs of autism in children",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 6 May 2026.",
+      "url": "https://www.nhs.uk/conditions/autism/signs-in-children/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the 3-5 years page, When to get help, for autism, ADHD and children's mental health (a signpost, not restated; round 3, 12 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_autism-signs-in-children.html",
+          "sha256": "c6961319bb1897ac1013715dc4dbe2e95f60e6a0c41b5471ff0aeed3ea48b288"
+        }
+      ]
+    },
+    {
+      "id": "nhs-adhd-children",
+      "pre": "NHS,",
+      "title": "ADHD in children and young people",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 19 Mar. 2025.",
+      "url": "https://www.nhs.uk/conditions/adhd-children-teenagers/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the 3-5 years page, When to get help, for autism, ADHD and children's mental health (a signpost, not restated; round 3, 12 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_adhd-children-teenagers.html",
+          "sha256": "ee68f1a4f0223b3171dc99e9dbf913f9622d532db90c5d5e95061b9c2bc8a1e0"
+        }
+      ]
+    },
+    {
+      "id": "hse-autism-in-children",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Autism in children",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 30 Oct. 2024.",
+      "url": "https://www2.hse.ie/conditions/autism/about-autism/autism-in-children/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the 3-5 years page, When to get help, for autism, ADHD and children's mental health (a signpost, not restated; round 3, 12 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_autism-in-children.html",
+          "sha256": "4635b16a211e5322cbd17e0f901974c3ec13c3f6d0dc7e3695f328824f28bf71"
+        }
+      ]
+    },
+    {
+      "id": "aap-early-signs-autism",
+      "pre": "American Academy of Pediatrics,",
+      "title": "3 Early Signs of Autism in Children",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 26 Sep. 2025.",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/Autism/Pages/Early-Signs-of-Autism-Spectrum-Disorders.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the 3-5 years page, When to get help, for autism, ADHD and children's mental health (a signpost, not restated; round 3, 12 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_early-signs-of-autism.html",
+          "sha256": "7abe004380b3b96cbd4aa53e4e081688b4603bc4528c350b475a42793dd393ec"
+        }
+      ]
+    },
+    {
+      "id": "aap-early-signs-adhd",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Early Signs of ADHD in Children",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 22 Jan. 2024.",
+      "url": "https://www.healthychildren.org/English/health-issues/conditions/adhd/pages/Early-Warning-Signs-of-ADHD.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the 3-5 years page, When to get help, for autism, ADHD and children's mental health (a signpost, not restated; round 3, 12 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_early-signs-of-adhd.html",
+          "sha256": "7fc14932f298aaa197f04217762fc967f4d3133909ccf7326d77dc2a56e8d4fa"
+        }
+      ]
+    },
+    {
+      "id": "cps-autism",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Autism spectrum disorder: What you need to know",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Feb. 2020.",
+      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/autism-spectrum-disorder-what-you-need-to-know",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the 3-5 years page, When to get help, for autism, ADHD and children's mental health (a signpost, not restated; round 3, 12 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_autism-what-you-need-to-know.html",
+          "sha256": "d872798ab9882e1d8ec89df19b6b72856b48e7fa0e91887bde4a70b90ac4cff3"
+        }
+      ]
+    },
+    {
+      "id": "cps-anxiety",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Anxiety and anxiety disorders",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Oct. 2022.",
+      "url": "https://caringforkids.cps.ca/handouts/mentalhealth/anxiety-and-anxiety-disorders",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the 3-5 years page, When to get help, for autism, ADHD and children's mental health (a signpost, not restated; round 3, 12 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_anxiety-and-anxiety-disorders.html",
+          "sha256": "cd8aa740f547c059ccb35af691cfa08d3848eee9f5f04549362f17f7654ddb16"
+        }
+      ]
+    },
+    {
+      "id": "rcn-early-signs-autism",
+      "pre": "Raising Children Network,",
+      "title": "Early signs of autism in babies, toddlers and preschoolers",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). No date shown.",
+      "url": "https://raisingchildren.net.au/autism/learning-about-autism/assessment-diagnosis/early-signs-of-asd",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Linked from the 3-5 years page, When to get help, for autism, ADHD and children's mental health (a signpost, not restated; round 3, 12 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_early-signs-of-autism.html",
+          "sha256": "fc33dca69edcd467706015c02f5ad042f9720a9249dc82966bf54627c6687d26"
+        }
+      ]
+    },
+    {
+      "id": "rcn-mental-health-3-8",
+      "pre": "Raising Children Network,",
+      "title": "Mental health problems: children 3-8 years",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). No date shown.",
+      "url": "https://raisingchildren.net.au/school-age/health-daily-care/school-age-mental-health-concerns/mental-health-problems-in-children-3-8-years-signs-and-support",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Linked from the 3-5 years page, When to get help, for autism, ADHD and children's mental health (a signpost, not restated; round 3, 12 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_mental-health-problems-3-8.html",
+          "sha256": "78a6988015bff2dad7ce2ae6c7363fdea126de8f7fffc906836e74a3003dd114"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-autism-signs",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Autism-Takiwātanga signs and symptoms",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 5 Jul. 2021.",
+      "url": "https://www.kidshealth.org.nz/autism-takiw%C4%81tanga-signs-symptoms",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the 3-5 years page, When to get help, for autism, ADHD and children's mental health (a signpost, not restated; round 3, 12 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_autism-signs-symptoms.html",
+          "sha256": "fce81ba1621d522122188d0d42d3adf2286f93a45fa63b4b19cceb60e0677571"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-adhd",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "ADHD-Aroreretini in children",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 12 Sep. 2022.",
+      "url": "https://www.kidshealth.org.nz/adhd-aroreretini",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the 3-5 years page, When to get help, for autism, ADHD and children's mental health (a signpost, not restated; round 3, 12 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_adhd.html",
+          "sha256": "73a87f4c5109401a7dc9dd590a27813ebf1ce5d70c8061d4b9d2394c8c3f78a3"
+        }
+      ]
+    },
+    {
       "id": "nhs-night-terrors",
       "pre": "NHS,",
       "title": "Night terrors and nightmares",
