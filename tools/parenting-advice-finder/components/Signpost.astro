@@ -57,6 +57,13 @@ const signpostLinks = (t: TopicModule, says: Says) => t.bodiesOf(says)
   </div>
 )}
 
+{sp.kind === "conditions" && (
+  <div class="signpost sans">
+    <p><strong>If you're worried about how your child is developing, behaving or feeling, including possible signs of autism or ADHD, or worries and fears that don't go away, talk to your doctor or child health nurse.</strong></p>
+    <p>Autism, ADHD and children's mental health are outside this page's scope, so this site doesn't describe their signs or support. These bodies' own pages cover them: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+  </div>
+)}
+
 <style>
   .signpost { border-left: 4px solid var(--navy); padding: 4px 0 4px 12px; margin: 12px 0; font-size: 0.95rem; }
   .signpost p { margin: 4px 0; }

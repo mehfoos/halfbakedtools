@@ -29,7 +29,7 @@ test("eating 3–5y: every point names its bodies and only their own references"
     }
   }
   for (const b of BODIES) for (const r of b.refs) {
-    assert.ok(POINTS.some((p) => b.code in p.says && refsOf(p.says, b.code).includes(r)), `${r} is never cited`);
+    assert.ok([...POINTS, ...TOPIC.signposts].some((p) => b.code in p.says && refsOf(p.says, b.code).includes(r)), `${r} is never cited`);
   }
 });
 

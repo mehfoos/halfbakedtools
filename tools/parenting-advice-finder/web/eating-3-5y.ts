@@ -5,12 +5,13 @@
 // parenting/3-5y/eating-3-5y-independent-check.md), applied the same day. On the 3–5 years page since 11 Dec 2026 (PR 35). Every tick was matched by program to the owner's
 // copy; the exact words are in the project file parenting/3-5y/eating-3-5y-first-pass-quotes.md. This file is
 // generated: change parenting/3-5y/scripts/build_eating.py and eating_ev.py (project files), not this file.
-// Bodies: Ireland's HSE, the American Academy of Pediatrics, the Canadian Paediatric Society, Raising Children Network,
+// Bodies: the NHS (one point, M11), Ireland's HSE, the American Academy of Pediatrics, the Canadian Paediatric Society, Raising Children Network,
 // the Spanish Paediatric Association, Sweden's 1177, Health New Zealand's book (3 to 5 years chapter) and Singapore's
 // Health Promotion Board, and KidsHealth NZ counted by its own sentences (owner's decision, 10 Dec 2026 23:41 UTC: its
 // sentences that share a run of 7 or more words with Raising Children Network or Health New Zealand's book don't count).
 // The 1–3 years evidence is reused for lines whose own age covers 3–5 years under the band's
-// age rule; the NHS's only page here is for toddlers, so the NHS isn't counted.
+// age rule. The NHS's eating pages are for toddlers; it counts only on M11 (sitting down to eat), from its "Baby and
+// toddler safety" page (under 5), as on the home safety topic's C3 (round 3, 12 Dec 2026).
 // Not counted: Raising Children Network's parents' video on eating enough.
 // Age rule and safeguard: as in sleep-3-5y.ts.
 // Calls (for ../DECISIONS.md): one "Bodies differ" point, R6b (praise for eating: HSE, HPB v Raising Children Network,
@@ -22,18 +23,19 @@ import type { ThemeId } from "./themes.ts";
 import { helpers, type Body as BodyOf, type Point as PointOf, type TopicModule } from "./points.ts";
 
 export type BodyCode =
-  | "HSE" | "AAP" | "CPS" | "RCN" | "AEP" | "1177" | "HNZ"
-  | "HPB" | "KH";
+  | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "AEP" | "1177"
+  | "HNZ" | "HPB" | "KH";
 export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
 export const BODIES: Body[] = [
-  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-fussy-eating"] },
+  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-baby-toddler-safety"] },
+  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-fussy-eating", "hse-my-child-2-5"] },
   { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-food-hassles", "aap-fussy-eaters", "aap-picky-eater-try", "aap-preschool-food"] },
   { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-picky-eater"] },
   { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-fussy-eating", "rcn-healthy-eating-habits", "rcn-family-meals-tips"] },
   { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-mi-nino-no-come", "aep-comer-en-familia"] },
-  { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-matlust"] },
+  { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-matlust", "se-1177-sakerhet"] },
   { code: "HNZ", name: "Health New Zealand (Te Whatu Ora)", country: "New Zealand", refs: ["healthnz-he7012"] },
   { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-dinner-table", "hpb-mealtime-habits"] },
   { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-fussy-eating"] },
@@ -74,7 +76,7 @@ export const POINTS: Point[] = [
   {"id": "M6", "section": "meals", "text": "Keep meals short: young children can't sit at the table for long.", "says": {"HSE": ["hse-fussy-eating"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "AEP": ["aep-mi-nino-no-come"], "1177": ["se-1177-matlust"], "HPB": ["hpb-dinner-table"], "KH": ["kidshealth-fussy-eating"]}, "range": {"HSE": "no age given", "HPB": "no age given", "KH": "no age given"}, "detail": {"HSE": "Finish after about 30 minutes.", "RCN": "About 20 minutes.", "1177": "15 minutes can be about right for small children.", "HPB": "No more than 30 minutes.", "KH": "Finish within 20 to 30 minutes."}},
   {"id": "M10", "section": "meals", "text": "Encourage your child to feed themselves.", "says": {"AEP": ["aep-mi-nino-no-come"], "1177": ["se-1177-matlust"]}},
   {"id": "M10b", "section": "meals", "text": "Expect some mess, and try not to worry about it.", "says": {"RCN": ["rcn-fussy-eating"], "KH": ["kidshealth-fussy-eating"]}, "range": {"KH": "no age given"}},
-  {"id": "M11", "section": "meals", "text": "Have your child sit down to eat: walking around or playing while eating raises the risk of choking.", "says": {"RCN": ["rcn-family-meals-tips"]}, "safety": true},
+  {"id": "M11", "section": "meals", "text": "Have your child sit down to eat: walking around or playing while eating raises the risk of choking.", "says": {"NHS": ["nhs-baby-toddler-safety"], "HSE": ["hse-my-child-2-5"], "RCN": ["rcn-family-meals-tips"], "1177": ["se-1177-sakerhet"], "HNZ": ["healthnz-he7012"]}, "safety": true, "range": {"HNZ": "no age given"}},
   {"id": "E6", "section": "new", "text": "Keep offering foods your child has refused: it can take many tries before a child accepts a new food.", "says": {"HSE": ["hse-fussy-eating"], "AAP": ["aap-food-hassles", "aap-picky-eater-try", "aap-preschool-food"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "AEP": ["aep-mi-nino-no-come"], "1177": ["se-1177-matlust"], "KH": ["kidshealth-fussy-eating"]}, "range": {"HSE": "no age given", "KH": "no age given"}, "detail": {"HSE": "Up to 10 to 15 tries.", "AAP": "15 to 20 tries (one page).", "RCN": "10 to 15 tries, or even more.", "KH": "10 to 15 times."}},
   {"id": "N2", "section": "new", "text": "Offer a new or refused food alongside foods your child already likes.", "says": {"HSE": ["hse-fussy-eating"], "AAP": ["aap-fussy-eaters", "aap-picky-eater-try", "aap-preschool-food"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"]}, "range": {"HSE": "no age given"}},
   {"id": "N3", "section": "new", "text": "Involve your child in shopping for and preparing food: children are more likely to eat what they helped make.", "says": {"HSE": ["hse-fussy-eating"], "AAP": ["aap-picky-eater-try", "aap-preschool-food"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating", "rcn-family-meals-tips"], "AEP": ["aep-comer-en-familia"], "1177": ["se-1177-matlust"], "HPB": ["hpb-dinner-table"], "KH": ["kidshealth-fussy-eating"]}, "range": {"HSE": "no age given", "HPB": "no age given", "KH": "no age given"}},
@@ -92,10 +94,15 @@ export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: str
   { id: "help", theme: "help", title: "Eating" },
 ];
 
+// Signposts: links to each body's own pages for what this site doesn't restate (components/Signpost.astro).
+export const SIGNPOSTS: TopicModule<BodyCode, Section>["signposts"] = [
+
+];
+
 /** This topic, for the age page (themes.ts, and the 3–5 years page when it is built). */
 export const TOPIC: TopicModule<BodyCode, Section> = {
   id: "eating", title: "Eating and mealtimes", sections: SECTIONS as TopicModule<BodyCode, Section>["sections"],
-  points: POINTS, bodies: BODIES, translated: TRANSLATED, BODY, bodiesOf, refsOf, labelFor, signposts: [],
+  points: POINTS, bodies: BODIES, translated: TRANSLATED, BODY, bodiesOf, refsOf, labelFor, signposts: SIGNPOSTS,
 };
 
 // The safeguard for wide age bands (see the header). SPANS: for each point and counted body, the ages in months
@@ -131,7 +138,7 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "M6": {"HSE": [null], "CPS": [[12, 72]], "RCN": [[12, 72]], "AEP": [[12, 72]], "1177": [[12, 120]], "HPB": [null], "KH": [null]},
   "M10": {"AEP": [[12, 72]], "1177": [[12, 120]]},
   "M10b": {"RCN": [[12, 72]], "KH": [null]},
-  "M11": {"RCN": [[24, 216]]},
+  "M11": {"NHS": [[0, 60]], "HSE": [[24, 60]], "RCN": [[24, 216]], "1177": [[0, 72]], "HNZ": [null]},
   "E6": {"HSE": [null], "AAP": [[12, 72], [36, 60], null], "CPS": [[12, 72]], "RCN": [[12, 72]], "AEP": [[12, 72]], "1177": [[12, 120]], "KH": [null]},
   "N2": {"HSE": [null], "AAP": [[12, 72], [36, 60], null], "CPS": [[12, 72]], "RCN": [[12, 72]]},
   "N3": {"HSE": [null], "AAP": [[36, 60], null], "CPS": [[12, 72]], "RCN": [[12, 72], [24, 216]], "AEP": [[0, 216]], "1177": [[12, 120]], "HPB": [null], "KH": [null]},

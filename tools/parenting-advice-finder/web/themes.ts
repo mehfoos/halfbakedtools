@@ -4,7 +4,7 @@
 // see DECISIONS.md (5 Dec 2026) for why there is no database.
 
 export type ThemeId =
-  | "normal" | "behaviour" | "feeding" | "calming" | "daynight" | "safesleep" | "toilet" | "bonding" | "preschool" | "talking"
+  | "normal" | "behaviour" | "feeding" | "calming" | "daynight" | "safesleep" | "toilet" | "teeth" | "bonding" | "preschool" | "talking"
   | "play" | "moving" | "screens" | "safety" | "yourself" | "help";
 
 export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
@@ -18,6 +18,8 @@ export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
   { id: "daynight", title: "Day and night", blurb: "Light, noise and learning night from day" },
   { id: "safesleep", title: "Safe sleep", blurb: "How and where your baby sleeps safely" },
   { id: "toilet", title: "Toilet training", blurb: "When to start, getting ready, day to day, nights and setbacks" },
+  // Added with the 3–5 years teeth topic (12 Dec 2026, round 3); no earlier page has points in it.
+  { id: "teeth", title: "Teeth", blurb: "Brushing, toothpaste, food and drinks, and the dentist" },
   { id: "bonding", title: "Closeness and bonding", blurb: "Cuddles, responding to your baby, and building a bond" },
   // Added with the 3–5 years page (10 Dec 2026); no earlier page has points in it.
   { id: "preschool", title: "Starting preschool or school", blurb: "Getting ready, saying goodbye and settling in" },

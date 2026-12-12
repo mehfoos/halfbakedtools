@@ -7,7 +7,7 @@ thresholds, medicines, remedies) is never restated, only linked to the bodies' o
 
 First topic: crying, 0 to 3 months.
 
-## Status and next (11 Dec 2026)
+## Status and next (12 Dec 2026)
 
 - **0 to 12 months, source dates rechecked (12 Dec 2026, owner: "Pursue if you recommend"):** the 36 references flagged
   "no date shown" in the 0–3, 3–6 and 6–12 months topics were searched in the owner's copies; none shows a page date, so
@@ -18,14 +18,18 @@ First topic: crying, 0 to 3 months.
   talking and screens (`web/play-3-5y.ts`), each with an independent check applied. KidsHealth NZ counted by its own
   sentences (owner, 10 Dec 2026). `.FILED` markers made for its 57 copies. The modules are generated: change the
   scripts in the project files (`parenting/3-5y/scripts/`), not the `.ts` files.
-  **Round 2 (owner, 11 Dec 2026: "Pursue and complete the 4 remaining items as well"), on branch
-  `parenting-3-5y-more`, awaiting the owner's approval of the preview (not live):** new topics toilet training and wet
-  nights (`web/toilet-3-5y.ts`, 66 points, 9 bodies) and safety at play (`web/safety-3-5y.ts`, 36 points, 6 bodies); sleep adds the NHS
-  night terrors and AAP sleep hours pages (53 points); the AAP "Growing Independence" page read as 4 to 6 years (five
-  behaviour points now say "(agreed for 4-year-olds)"); theme title "Keeping your child safe" at this age; 23 new
-  references (25 copies saved 11 Dec 2026, ledger `parenting/3-5y/round2/saved-2026-12-11.tsv`). Independent checks
-  of sleep round 2, toilet and safety applied. Next: owner's preview approval, PR and merge; then `.FILED` markers for the cited round-2 copies and
-  KidsHealth NZ's toilet training page. Open: water, sun, home and car safety; NHS fussy-eating pages for under-fives.
+  **Round 2 live since 12 Dec 2026 (PR 36, merged on the owner's card tap):** toilet training and wet nights
+  (`web/toilet-3-5y.ts`) and safety at play (`web/safety-3-5y.ts`); NHS night terrors and AAP sleep hours pages in
+  sleep; the AAP "Growing Independence" page read as 4 to 6 years. `.FILED` markers made for its cited copies.
+  **Round 3 (owner, 12 Dec 2026 22:44 UTC), on branch `parenting-3-5y-teeth-safety`, awaiting the owner's approval of
+  the preview (not live):** new topics teeth (`web/teeth-3-5y.ts`, 50 points, 9 bodies, new theme Teeth) and safety at
+  home and in the car (`web/homesafety-3-5y.ts`, 116 points, 9 bodies, under "Keeping your child safe"), each with an
+  independent check applied; a "conditions" signpost under When to get help linking bodies' own pages on autism, ADHD
+  and children's mental health (signpost only, owner); eating M11 (sitting down to eat) shows the same bodies as home
+  safety C3; at 1–3 years, Singapore's dinner-table page counts as "no age given" (owner). 41 new copies saved through
+  the owner's Chrome on 12 Dec 2026 (ledger `parenting/3-5y/round3/saved-2026-12-12.tsv`). Next: owner's preview
+  approval, PR and merge; then `.FILED` markers for the cited round-3 copies. Skipped (owner): sexual behaviour.
+  Open: sun safety; first aid; NHS fussy-eating pages for under-fives.
 - **Readability round 3, live 7 Dec 2026 (PR 33):** first page lists ages only; "Overview";
   space around the red box.
 - **Readability round 2, live since 7 Dec 2026 (owner: "go ahead"):** "Start here"
