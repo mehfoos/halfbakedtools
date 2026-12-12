@@ -1754,6 +1754,27 @@
       ]
     },
     {
+      "id": "nhs-hf-pigeon-peas-pilau-with-carrot-pickle",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Pigeon peas pilau with carrot pickle",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/pigeon-peas-pilau-with-carrot-pickle/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-10",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_pigeon-peas-pilau-with-carrot-pickle.html",
+          "sha256": "8cda79738950b07e56721a83879e29757093791fb4b0f25c052441ab6664eaa3"
+        }
+      ]
+    },
+    {
       "id": "hc-carrot-ginger-lentil-soup",
       "pre": "Health Canada, Canada's food guide,",
       "title": "Carrot ginger lentil soup",

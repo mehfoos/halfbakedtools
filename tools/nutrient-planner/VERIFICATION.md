@@ -39,6 +39,10 @@ The exact copies of the documents used for checking are kept in [`sources/`](../
   super scrambled eggs and tuna and potato salad also match. BNF quotation ("Baked beans about half a standard can
   (200g, 162kcal)") checked in the owner's copy, p. 4. European Commission quotation (Luxembourg row) checked on the
   live page in the owner's Chrome and in the owner's copy, 10 Dec.
+- Pigeon peas pilau with carrot pickle (12 Dec 2026): `check_portions.py`, 270 portion weights checked, 0 mismatches.
+  Its 18 ingredient and not-counted lines compared word for word with the page in the owner's Chrome (visible list
+  and `recipeIngredient`, both directions: none missing, none extra); "Serves 4" on the page and in `recipeYield`.
+  Owner's copy's SHA-256 from the Drive download matched the value computed in the page.
 - Batch 14 (10 Dec 2026): `check_portions.py`, 270 portion weights checked, 0 mismatches. Each of the four recipes'
   ingredient and not-counted lines compared word for word with the page's `recipeIngredient` in the owner's Chrome
   (both directions: none missing, none extra); all give "serves 4". Owner's copies' SHA-256 from the Drive download

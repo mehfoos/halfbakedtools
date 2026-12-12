@@ -6057,6 +6057,191 @@
    ]
   },
   {
+   "id": "nhs-pigeon-peas-pilau",
+   "title": "Pigeon peas pilau with carrot pickle",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pigeon-peas-pilau-with-carrot-pickle",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/pigeon-peas-pilau-with-carrot-pickle/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:afcd-f007648",
+     "alt": [
+      "afcd:f007648",
+      "frida:156",
+      "bls:c351000"
+     ],
+     "name": "Rice, brown, uncooked",
+     "grams": 300,
+     "state": "dry",
+     "measure": {
+      "text": "300g (about 1.5 mugs) brown basmati rice",
+      "assume": "brown basmati taken as brown rice, weighed dry"
+     }
+    },
+    {
+     "food": "usda:170025",
+     "alt": [],
+     "name": "Pigeonpeas, immature seeds, raw",
+     "grams": 320,
+     "state": "raw",
+     "measure": {
+      "text": "320g (about 1.5 mugs) frozen pigeon peas (tuvar or gungo peas)",
+      "assume": "frozen pigeon peas taken as USDA's raw green (immature) pigeon peas"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 14,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon rapeseed or vegetable oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 18,
+     "state": "raw",
+     "measure": {
+      "text": "6 cloves garlic, crushed",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 6
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 244,
+     "state": "raw",
+     "measure": {
+      "text": "4 carrots, peeled and cut into strips",
+      "usda": 170393,
+      "portion": "medium",
+      "portionGrams": 61,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:u168156",
+     "alt": [
+      "usda:168156",
+      "bls:f602600",
+      "japan:07145"
+     ],
+     "name": "Lime juice, raw",
+     "grams": 22.0,
+     "state": "raw",
+     "measure": {
+      "text": "juice of half a lime",
+      "usda": 168156,
+      "portion": "lime yields",
+      "portionGrams": 44,
+      "count": 0.5
+     }
+    },
+    {
+     "food": "blend:u170886",
+     "alt": [
+      "usda:170886",
+      "fineli:11736"
+     ],
+     "name": "Yoghurt, plain, low fat",
+     "grams": 61.2,
+     "state": "as sold",
+     "measure": {
+      "text": "4 tablespoons low-fat plain yogurt",
+      "usda": 170886,
+      "portion": "cup (8 fl oz)",
+      "portionGrams": 245,
+      "count": 4,
+      "unit": "tbsp"
+     }
+    }
+   ],
+   "steps": [
+    "Put all the pilau ingredients in a large non-stick pan, cover tightly and bring to the boil on a high heat; then cook covered on a medium heat for 25 minutes.",
+    "Meanwhile mix the carrot pickle ingredients together.",
+    "Stir the rice gently and cook on a very low heat for 10 more minutes, until the water is absorbed. Serve with the lemon juice (if using), yogurt and carrot pickle."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 teaspoon turmeric (haldi)",
+     "why": "spice"
+    },
+    {
+     "text": "1 tablespoon cumin seeds (jeera)",
+     "why": "spice"
+    },
+    {
+     "text": "2 cinnamon sticks (dalchini)",
+     "why": "spice"
+    },
+    {
+     "text": "4 cloves",
+     "why": "spice"
+    },
+    {
+     "text": "4 black peppercorns",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon salt (optional)",
+     "why": "optional in the recipe"
+    },
+    {
+     "text": "1 thumb-sized piece ginger, crushed",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon crushed green chillies, or to taste",
+     "why": "seasoning"
+    },
+    {
+     "text": "800ml (about 3 mugs) hot water",
+     "why": "water"
+    },
+    {
+     "text": "red chilli powder, to taste",
+     "why": "spice"
+    },
+    {
+     "text": "lemon juice, for drizzling (optional)",
+     "why": "optional in the recipe"
+    }
+   ]
+  },
+  {
    "id": "nhs-porridge-yoghurt-berries",
    "title": "Porridge with yoghurt and berries",
    "servings": 4,
