@@ -59,7 +59,7 @@ export type App = {
 
   /** The table whose foods are in use. */
   tableId(): string;
-  extraIds(): string[];             // the other tables added to the Blended table (only while it is in use)
+  extraIds(): string[];             // the other tables ticked, added to the first one
   dataKey(): string;                // what the loaded foods should be: the table, plus any added tables
   table(): TableInfo | undefined;
   /** Use another table's foods (already loaded; see boot.ts loadTable). */
@@ -144,12 +144,13 @@ export function createApp(root: HTMLElement, data: FoodsData, standards: Standar
     tableId: () => app.s.source || defaultTable(app.tables, app.person().standard.id),
     table: () => app.tables.find((t) => t.id === app.tableId()),
     // By default the Blended table comes with one other table: the one for the intake standard's geography (USDA for US, CoFID for UK, BLS for EU).
+    // Any other table can be added to any first table (since 12 Dec 2026; before, only to the Blended table).
     extraIds: () => {
-      if (app.tableId() !== "blend") return [];
+      const first = app.tableId();
       const std = app.person().standard.id;
       const own = app.tables.filter((t) => t.id !== "blend" && t.standards?.includes(std)).map((t) => t.id);
-      const list = app.s.extra ?? (own.length ? own.slice(0, 1) : ["usda"]);
-      return [...new Set(list)].filter((id) => id !== "blend" && app.tables.some((t) => t.id === id));
+      const list = app.s.extra ?? (first === "blend" ? (own.length ? own.slice(0, 1) : ["usda"]) : []);
+      return [...new Set(list)].filter((id) => id !== "blend" && id !== first && app.tables.some((t) => t.id === id));
     },
     dataKey: () => [app.tableId(), ...app.extraIds()].join("+"),
     setData(next) {
