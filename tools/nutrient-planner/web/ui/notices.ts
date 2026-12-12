@@ -9,17 +9,19 @@ import { caveat, KINDS, type CaveatKind } from "../../../../site/src/lib/caveats
 /** Shown above every set of results: which table the values come from, and how it defines nutrients differently. */
 export function dataCaveat(app: App) {
   const t = app.table();
-  const from = !t ? "food composition tables"
-    : app.tableId() === "blend" ? `the alpha blend of the food tables (${app.tables.filter((x) => x.id !== "blend").map((x) => `${esc(x.tag)} ${x.refs[0] ? cite(x.refs[0]) : ""}`).join(", ")})`
-    : `${esc(t.title)} ${t.refs[0] ? cite(t.refs[0]) : ""}`;
+  const ticked = app.tables.filter((x) => x.id === app.tableId() || app.extraIds().includes(x.id));
+  const one = (x: typeof t & {}) => x.id === "blend"
+    ? `the alpha blend of the food tables (${app.tables.filter((y) => y.id !== "blend").map((y) => `${esc(y.tag)} ${y.refs[0] ? cite(y.refs[0]) : ""}`).join(", ")})`
+    : `${esc(x.title)} ${x.refs[0] ? cite(x.refs[0]) : ""}`;
+  const from = !ticked.length ? "food composition tables" : ticked.map(one).join(ticked.length > 1 ? "; " : "");
   const est = caveat("estimate", `Results use average food composition from ${from}, so real foods vary with brand, variety and cooking. Nutrients the table doesn't give are shown as not available, never as zero. They also don't yet allow for how well the body absorbs each nutrient (for example, iron from plants is absorbed less well than iron from meat).`);
   // A table other than USDA: say where its definitions differ, because the targets may define a nutrient another way.
+  // (Added tables' definitions are given with their foods, in foodNotes.)
   const defs = app.data.definitions ?? {};
   const keys = app.tableId() === "blend" || app.data.table === "usda" ? [] : Object.keys(defs).filter((k) => app.nutrientMeta.has(k));
-  const tr = t?.translated && app.tableId() !== "blend"
-    ? caveat("translated", `The English food names in ${esc(t.tag)} were translated by this site from the Japanese names (MEXT's English name of the food source, then a glossary for the other terms); any term not yet in the glossary is left in Japanese.`)
-    : "";
-  const lic = t?.notice ? `<p class="small muted sans">${esc(t.notice)}${t.noticeUrl ? ` (<a href="${esc(t.noticeUrl)}" target="_blank" rel="noopener">licence</a>)` : ""}.</p>` : "";
+  const tr = ticked.filter((x) => x.translated).map((x) =>
+    caveat("translated", `The English food names in ${esc(x.tag)} were translated by this site from the Japanese names (MEXT's English name of the food source, then a glossary for the other terms); any term not yet in the glossary is left in Japanese.`)).join("");
+  const lic = ticked.filter((x) => x.notice).map((x) => `<p class="small muted sans">${esc(x.notice!)}${x.noticeUrl ? ` (<a href="${esc(x.noticeUrl)}" target="_blank" rel="noopener">licence</a>)` : ""}.</p>`).join("");
   if (!keys.length) return est + tr + lic;
   return est + tr + lic + caveat("assumption", `${esc(t?.tag ?? "This table")}'s values are shown as the table publishes them, and compared with the targets without conversion. Where the table defines a nutrient differently from the target's definition, the comparison is approximate. The table's definitions: ${keys.map((k) => `${esc(app.nutrientMeta.get(k)!.label)}: ${esc(defs[k])}`).join("; ")}.`);
 }
@@ -68,14 +70,16 @@ const tableTitle = (app: App, id: string) => app.tables.find((t) => t.id === id)
 const recordCode = (f: Item["food"]) => (f.table === "usda" ? f.fdcId : f.src?.code) ?? "";
 const loadedTables = (app: App) => new Set([app.data.table ?? "usda", ...(app.data.extra ?? [])]);
 
-/** With other tables added to the Blended table: which table each of the day's other foods comes from (collapsed). */
+/** With other tables added to the first one: which table each of the day's other foods comes from (collapsed). */
 function addedNotes(app: App, items: Item[]) {
   if (!app.data.extra?.length) return "";
   const loaded = loadedTables(app);
   const foods = [...new Map(items.filter((i) => i.food.table !== app.data.table && loaded.has(i.food.table)).map((i) => [i.food.id, i.food])).values()];
   if (!foods.length) return "";
   // Their values are as published, under their table's definitions: say where those differ (USDA is the reference).
-  return `<details class="small sans"><summary>${foods.length} food${foods.length === 1 ? "" : "s"} from a single table</summary><div class="details-body"><p>Not in the Blended table, so these use one table's values as published: ${
+  const lead = app.data.table === "blend" ? "Not in the Blended table, so these use one table's values as published"
+    : `From the tables added to ${esc(tableTitle(app, app.data.table ?? "usda"))}, with each table's values as published`;
+  return `<details class="small sans"><summary>${foods.length} food${foods.length === 1 ? "" : "s"} from ${app.data.table === "blend" ? "a single table" : "an added table"}</summary><div class="details-body"><p>${lead}: ${
     foods.map((f) => `<b>${esc(f.name)}</b>: ${esc(tableTitle(app, f.table))} ${esc(recordCode(f))}, “${esc(f.srcName)}”`).join("; ")}.</p>${
     definitionNotes(app, foods, app.data.definitionsByTable ?? {})}</div></details>`;
 }

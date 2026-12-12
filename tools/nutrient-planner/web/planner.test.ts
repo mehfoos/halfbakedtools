@@ -339,6 +339,19 @@ test("links keep the food table and table food ids", () => {
   assert.equal(decode("src=%3Cscript%3E").source, "", "a damaged table name is ignored");
 });
 
+test("links keep any combination of food tables, and old links keep their meaning", () => {
+  const two = { ...fresh(), source: "cofid", extra: ["usda", "bls"] };
+  assert.match(encode(two), /(^|&)src=cofid&srca=usda\.bls(&|$)/);
+  assert.deepEqual(decode(encode(two)).extra, ["usda", "bls"]);
+  const blend = { ...fresh(), source: "blend", extra: ["usda"] };
+  assert.match(encode(blend), /(^|&)srcx=usda(&|$)/, "with the Blended table, added tables are written as before");
+  assert.deepEqual(decode(encode(blend)).extra, ["usda"]);
+  assert.deepEqual(decode("srcx=none").extra, [], "the Blended table alone");
+  // Before 12 Dec 2026 "srcx" with a single table was ignored (that table alone), so such a link still means that.
+  assert.equal(decode("src=cofid&srcx=usda").extra, null);
+  assert.deepEqual(decode("src=cofid&srca=cofid.blend.usda.usda").extra, ["usda"], "no repeats, no Blended, not the first table");
+});
+
 test("with no table picked: the Blended table, or else the table for the standard (UK CoFID, US USDA, EU BLS)", () => {
   const all = JSON.parse(readFileSync(new URL("../data/foods/tables.json", import.meta.url), "utf8")).tables;
   assert.equal(defaultTable(all, "uk"), "blend");

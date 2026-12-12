@@ -25,8 +25,8 @@ export type Settings = {
   compare: boolean;               // show the other standards' targets on the charts
   vitaminD: boolean;              // suggestions also try to reach the vitamin D target from food
   recipesOnly: boolean;           // every suggested option includes a recipe (on by default since 7 Dec 2026)
-  source: Source;                 // the food table picked (tables.json id); "" = the default for the standard
-  extra: string[] | null;         // with the Blended table: other tables whose foods are added (foods already blended are not repeated); null = the default for the standard
+  source: Source;                 // the first food table ticked (tables.json id; Blended when ticked); "" = the default for the standard
+  extra: string[] | null;         // the other tables ticked, whose foods are added (foods already blended are not repeated); null = the default for the standard
 };
 
 /** Most options one search can ask for. The search runs in the visitor's browser and can be stopped at any
@@ -75,7 +75,11 @@ export function encode(s: Settings): string {
   if (s.vitaminD) p.set("vd", "1");
   if (s.recipesOnly) p.set("rcp", "1");
   if (s.source) p.set("src", s.source);
-  if (s.extra) p.set("srcx", s.extra.length ? s.extra.join(".") : "none");
+  // Added tables: "srcx" with the Blended table, as links have always had it; "srca" with any other first table, because
+  // links made before 12 Dec 2026 could carry "srcx" with a single table, where it was ignored (that table alone).
+  const withBlend = !s.source || s.source === "blend";
+  if (s.extra && withBlend) p.set("srcx", s.extra.length ? s.extra.join(".") : "none");
+  if (s.extra?.length && !withBlend) p.set("srca", s.extra.join("."));
   if (s.builder.length) p.set("b", s.builder.map((b) => `${b.id}~${Math.round(b.grams * 10) / 10}`).join("_"));
   return p.toString();
 }
@@ -120,8 +124,10 @@ export function decode(query: string): Settings {
   // so a link without "rcp" (including every link made before the change) keeps meaning "off".
   s.recipesOnly = p.get("rcp") === "1";
   if (SOURCE_RE.test(p.get("src") ?? "")) s.source = p.get("src")!;   // an unknown table falls back to the default on the page
-  if (p.get("srcx") === "none") s.extra = [];
-  else if (p.get("srcx")) s.extra = [...new Set(p.get("srcx")!.split(".").filter((t) => SOURCE_RE.test(t) && t !== "blend"))].slice(0, 10);
+  const tableList = (v: string) => [...new Set(v.split(".").filter((t) => SOURCE_RE.test(t) && t !== "blend" && t !== s.source))].slice(0, 10);
+  const added = !s.source || s.source === "blend" ? p.get("srcx") : p.get("srca");
+  if (added === "none") s.extra = [];
+  else if (added) s.extra = tableList(added);
   if (p.get("b")) {
     for (const part of p.get("b")!.split("_")) {
       const [id, g] = part.split("~");

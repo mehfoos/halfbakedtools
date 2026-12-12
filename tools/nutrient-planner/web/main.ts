@@ -36,6 +36,7 @@ export async function start(root: HTMLElement) {
 
   // Food data: a table (the Blended table also needs its values per standard). Each is loaded the first time it's chosen.
   const sourceStatus = $(root, "#sourceStatus");
+  const tag = (id: string) => app.tables.find((x) => x.id === id)?.tag.split(",")[0] ?? id;
   const dataKey = (d: { table?: string; extra?: string[] }) => [d.table, ...(d.extra ?? [])].join("+");
   async function ensureSource() {
     if (!app.tables.some((t) => t.id === app.tableId())) app.s.source = "";   // a link to a table not offered: the default
@@ -45,7 +46,6 @@ export async function start(root: HTMLElement) {
         sourceStatus.textContent = `Loading ${t.tag}…`;
         const own = await loadTable(root, t, false);
         const extra = await Promise.all(app.extraIds().map((id) => loadTable(root, app.tables.find((x) => x.id === id)!, false)));
-        const tag = (id: string) => app.tables.find((x) => x.id === id)?.tag.split(",")[0] ?? id;
         app.setData(extra.length ? mergeTables(own, extra, tag) : own);
       }
       if (app.tableId() === "blend" && !app.blend) {
@@ -55,33 +55,38 @@ export async function start(root: HTMLElement) {
       sourceStatus.textContent = "";
     } catch {
       app.s.source = "usda";
+      app.s.extra = [];
       app.setData(await loadTable(root, app.table()!, false));
       sourceStatus.textContent = "Sorry, that food data couldn't be loaded, so the USDA data is in use.";
     }
   }
   function renderSource() {
-    $$<HTMLInputElement>(root, 'input[name="source"]').forEach((r) => (r.checked = r.value === app.tableId()));
-    $(root, "#blendNote").hidden = app.tableId() !== "blend";
-    $(root, "#extraBox").hidden = app.tableId() !== "blend";
-    const on = new Set(app.extraIds());
-    $$<HTMLInputElement>(root, 'input[name="extra"]').forEach((c) => (c.checked = on.has(c.value)));
+    const on = new Set([app.tableId(), ...app.extraIds()]);
+    $$<HTMLInputElement>(root, 'input[name="source"]').forEach((c) => (c.checked = on.has(c.value)));
+    $(root, "#blendNote").hidden = !on.has("blend");
     const t = app.table()!;
     $(root, "#sourceName").textContent = t.title;
-    $(root, "#sourceCount").textContent = on.size ? `with ${[...on].map((id) => app.tables.find((x) => x.id === id)?.tag.split(",")[0] ?? id).join(", ")}` : "";
-    $(root, "#tableNote").textContent = `${t.title}, ${t.country}: ${t.basicFoods.toLocaleString("en-GB")} foods here (${t.foods.toLocaleString("en-GB")} in Food Finder). Licence: ${t.licence}.`
-      + (app.s.source ? "" : ` This is the default table; pick another table to use it instead.`);
+    $(root, "#sourceCount").textContent = on.size > 1 ? `with ${app.extraIds().map(tag).join(", ")}` : "";
+    const lines = app.tables.filter((x) => on.has(x.id)).map((x) =>
+      `${x.title}, ${x.country}: ${x.basicFoods.toLocaleString("en-GB")} foods here (${x.foods.toLocaleString("en-GB")} in Food Finder). Licence: ${x.licence}.`);
+    $(root, "#tableNote").textContent = lines.join(" ") + (app.s.source ? "" : ` These are the default tables for your standard.`);
     // The FSANZ licence asks for credit where AFCD values are used: the AFCD table itself and the Blended table.
-    $(root, "#afcdCredit").hidden = app.tableId() !== "afcd" && app.tableId() !== "blend";
+    $(root, "#afcdCredit").hidden = !on.has("afcd") && !on.has("blend");
     app.applySource();
   }
-  $$<HTMLInputElement>(root, 'input[name="source"]').forEach((r) => r.addEventListener("change", async () => {
-    app.s.source = r.value as Settings["source"];
-    await ensureSource();
-    changed({ foods: true });
-  }));
-
-  $$<HTMLInputElement>(root, 'input[name="extra"]').forEach((c) => c.addEventListener("change", async () => {
-    app.s.extra = $$<HTMLInputElement>(root, 'input[name="extra"]:checked').map((x) => x.value);
+  // Any combination of tables can be ticked (at least one). The others are added to one of them: the Blended table when
+  // it is ticked, so a food it holds isn't repeated from its source tables; otherwise the same table as before while it
+  // stays ticked, so its foods keep their ids (and any switched on or off by hand stay so); otherwise the first shown.
+  $$<HTMLInputElement>(root, 'input[name="source"]').forEach((c) => c.addEventListener("change", async () => {
+    const ticked = $$<HTMLInputElement>(root, 'input[name="source"]:checked').map((x) => x.value);
+    if (!ticked.length) {
+      c.checked = true;
+      sourceStatus.textContent = "At least one table is needed.";
+      return;
+    }
+    const first = ticked.includes("blend") ? "blend" : ticked.includes(app.tableId()) ? app.tableId() : ticked[0];
+    app.s.source = first as Settings["source"];
+    app.s.extra = ticked.filter((id) => id !== first);
     await ensureSource();
     changed({ foods: true });
   }));

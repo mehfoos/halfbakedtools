@@ -187,6 +187,23 @@ test("Blended table with other tables: a food already blended isn't repeated; th
   assert.ok(lentils.every((f) => f.table === "blend" || /, (USDA|COFID)$/.test(f.name)), lentils.map((f) => f.name).join("; "));
 });
 
+test("Any table with other tables, no Blended table: every food of each is listed once, under its own id", () => {
+  const read = (f: string) => unpack(JSON.parse(readFileSync(new URL(f, dir), "utf8")));
+  const cofid = read("foods-cofid.json"), usda = read("foods.json");
+  const m = mergeTables(cofid, [usda]);
+  assert.equal(m.table, "cofid");
+  assert.deepEqual(m.extra, ["usda"]);
+  assert.equal(m.foods.length, cofid.foods.length + usda.foods.length, "nothing is left out without a Blended table");
+  const ids = m.foods.map((f) => f.id);
+  assert.equal(new Set(ids).size, ids.length, "ids are unique");
+  assert.ok(ids.every((id) => /^[a-z0-9:-]{1,40}$/.test(id)), "ids fit the page address");
+  // The first table's ids are unchanged, so its toggled foods and built days still match.
+  assert.deepEqual(m.foods.filter((f) => f.table === "cofid").map((f) => f.id), cofid.foods.map((f) => f.id));
+  assert.deepEqual(m.foods.find((f) => f.id === "usda:tofu")!.per100g, usda.foods.find((f) => f.id === "tofu")!.per100g);
+  // Each table's value labels are kept, for reading each food with its own table's words.
+  assert.deepEqual(Object.keys(m.labelsByTable!).sort(), ["cofid", "usda"]);
+});
+
 test("Blended table with no other tables is unchanged", () => {
   const blend = unpack(JSON.parse(readFileSync(new URL("foods-blend.json", dir), "utf8")));
   assert.equal(mergeTables(blend, []).foods.length, blend.foods.length);

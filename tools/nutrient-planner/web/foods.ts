@@ -17,7 +17,7 @@ export type PlannerFood = Food & {
 export type FoodsData = {
   generated?: string; missing?: boolean;
   table?: string;
-  extra?: string[];                       // the Blended table with other tables' foods added (mergeTables)
+  extra?: string[];                       // other tables' foods added to this one (mergeTables)
   labelsByTable?: Record<string, Record<string, string>>;   // with added tables: each table's own value labels
   definitionsByTable?: Record<string, Record<string, string>>;   // with added tables: where each defines a nutrient differently from USDA
   definitions?: Record<string, string>;   // how the table defines nutrients, where that differs from USDA
@@ -38,8 +38,9 @@ export const recordKey = (f: PlannerFood) =>
   (f.table === "usda" ? (f.fdcId ? `usda:${f.fdcId}` : "") : f.src ? `${f.src.table}:${f.src.code}` : "").toLowerCase();
 
 /**
- * The Blended table with other tables' foods added. A food whose record is part of a Blended food is left out (the
- * Blended food stands for it, and lists that table among its sources), so no food appears twice. The other foods keep
+ * One table (the Blended table when it is ticked) with other tables' foods added. A food whose record is part of a
+ * Blended food is left out (the Blended food stands for it, and lists that table among its sources), so it isn't listed
+ * twice; with no Blended table, every food of every ticked table is listed. The other foods keep
  * their own table's values; ids that could clash ("lentils" in USDA and CoFID) take their table's name in front
  * ("usda:lentils"), and where two foods share a name the table is added to it ("Lentils (cooked), CoFID").
  */
