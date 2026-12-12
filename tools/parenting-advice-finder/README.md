@@ -9,6 +9,9 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (11 Dec 2026)
 
+- **0 to 12 months, source dates rechecked (12 Dec 2026, owner: "Pursue if you recommend"):** the 36 references flagged
+  "no date shown" in the 0–3, 3–6 and 6–12 months topics were searched in the owner's copies; none shows a page date, so
+  no flag or reference changed (`VERIFICATION.md`).
 - **Preschoolers, 3 to 5 years: live since 11 Dec 2026 (PR 35, merged on the owner's card tap).** `pages/3-5-years.astro`
   through `web/age-3-5y.ts`. Five topics live: behaviour and emotions (`web/behaviour-3-5y.ts`), eating and mealtimes
   (`web/eating-3-5y.ts`), sleep (`web/sleep-3-5y.ts`), starting preschool or school (`web/preschool-3-5y.ts`) and play,
