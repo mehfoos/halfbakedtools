@@ -6368,6 +6368,28 @@
       ]
     },
     {
+      "id": "hpb-dinner-table",
+      "pre": "Health Promotion Board,",
+      "title": "The Dinner Table Is a Battlefield. What Can I Do?",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 27 Jun. 2025.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/food-diet-and-nutrition/the-dinner-table-is-a-battlefield-what-can-i-do",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026); 1-3 years: eating and mealtimes, as no age given (12 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_dinner-table-battlefield.html",
+          "sha256": "8c3522b7318d28f09dc5379e8c5de42e035596c3f6b5b17ab99a84a040846a67"
+        }
+      ]
+    },
+    {
       "id": "rcn-healthy-eating-habits",
       "pre": "Raising Children Network,",
       "title": "Healthy eating habits for children",
@@ -8102,28 +8124,6 @@
         {
           "file": "aap_preschool-food-and-feeding.html",
           "sha256": "f5b4c49ba3d49ef952d462eb29106c0a102b565ad398ea9df27bd8848c8d5f3f"
-        }
-      ]
-    },
-    {
-      "id": "hpb-dinner-table",
-      "pre": "Health Promotion Board,",
-      "title": "The Dinner Table Is a Battlefield. What Can I Do?",
-      "style": "quoted",
-      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 27 Jun. 2025.",
-      "url": "https://www.healthhub.sg/well-being-and-lifestyle/food-diet-and-nutrition/the-dinner-table-is-a-battlefield-what-can-i-do",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026)",
-      "accessed": "2026-12-10",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hpb_dinner-table-battlefield.html",
-          "sha256": "8c3522b7318d28f09dc5379e8c5de42e035596c3f6b5b17ab99a84a040846a67"
         }
       ]
     },
