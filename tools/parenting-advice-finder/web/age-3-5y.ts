@@ -12,11 +12,13 @@ import { TOPIC as PLAY } from "./play-3-5y.ts";
 import { TOPIC as TOILET } from "./toilet-3-5y.ts";
 import { TOPIC as TEETH } from "./teeth-3-5y.ts";
 import { TOPIC as SAFETY } from "./safety-3-5y.ts";
+import { TOPIC as HOMESAFETY } from "./homesafety-3-5y.ts";
 
 export const TOPICS: TopicModule[] = [
   BEHAVIOUR as unknown as TopicModule, EATING as unknown as TopicModule, SLEEP as unknown as TopicModule,
   PRESCHOOL as unknown as TopicModule, PLAY as unknown as TopicModule, TOILET as unknown as TopicModule,
   TEETH as unknown as TopicModule, SAFETY as unknown as TopicModule,
+  HOMESAFETY as unknown as TopicModule,
 ];
 
 // Theme titles that differ at this age (the shared title speaks of a baby).
@@ -36,7 +38,7 @@ const BLURBS: Partial<Record<ThemeId, string>> = {
   screens: "How much screen time, what to watch, and your own screen use",
   toilet: "Finishing toilet training, accidents, wet nights and bedwetting",
   teeth: "Brushing, toothpaste, food and drinks, thumb-sucking and dummies, and the dentist",
-  safety: "Playgrounds, play equipment, trampolines, bikes and scooters, and roads",
+  safety: "Playgrounds, bikes and roads, and safety at home, around water and in the car",
 };
 
 export const PAGE = buildPage(TOPICS).map((x) => ({

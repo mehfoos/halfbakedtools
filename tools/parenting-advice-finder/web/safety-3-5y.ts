@@ -1,7 +1,7 @@
 // Safety at play, 3–5 years (third to fifth birthday): what public health and professional bodies advise parents
 // about playgrounds and play equipment, trampolines, bikes, trikes and scooters, and play near roads.
 // 11 Dec 2026: FIRST PASS by Claude (Opus 5.5, high effort), round 2 of the 3–5 years band (owner's "Pursue and
-// complete the 4 remaining items as well", 11 Dec 2026). Not on any page yet. Every tick was matched by program to the
+// complete the 4 remaining items as well", 11 Dec 2026). On the 3–5 years page since 12 Dec 2026 (PR 36). Every tick was matched by program to the
 // owner's copy; the exact words are in the project file parenting/3-5y/safety-3-5y-first-pass-quotes.md. This file is
 // generated: change parenting/3-5y/scripts/build_safety.py and safety_ev.py (project files), not this file.
 // INDEPENDENT CHECK by a separate session (Opus 5.5, 11 Dec 2026; project file
@@ -80,17 +80,22 @@ export const POINTS: Point[] = [
 ];
 
 export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
-  { id: "playground", theme: "safety", title: "Playgrounds and play equipment", intro: "Most bodies' safety pages give no age range. Bodies' advice on why outdoor and risky play are good is under Play. Water, sun, garden and car safety are not covered here yet." },
+  { id: "playground", theme: "safety", title: "Playgrounds and play equipment", intro: "Most bodies' safety pages give no age range. Bodies' advice on why outdoor and risky play are good is under Play. Safety at home, around water and in the car is a topic of its own (round 3, 12 Dec 2026). Sun safety is not covered." },
   { id: "home", theme: "safety", title: "Play equipment at home" },
   { id: "trampoline", theme: "safety", title: "Trampolines" },
   { id: "wheels", theme: "safety", title: "Bikes, trikes and scooters" },
   { id: "roads", theme: "safety", title: "Near roads" },
 ];
 
+// Signposts: links to each body's own pages for what this site doesn't restate (components/Signpost.astro).
+export const SIGNPOSTS: TopicModule<BodyCode, Section>["signposts"] = [
+
+];
+
 /** This topic, for the age page (themes.ts, and the 3–5 years page when it is built). */
 export const TOPIC: TopicModule<BodyCode, Section> = {
   id: "safety", title: "Safety at play", sections: SECTIONS as TopicModule<BodyCode, Section>["sections"],
-  points: POINTS, bodies: BODIES, translated: TRANSLATED, BODY, bodiesOf, refsOf, labelFor, signposts: [],
+  points: POINTS, bodies: BODIES, translated: TRANSLATED, BODY, bodiesOf, refsOf, labelFor, signposts: SIGNPOSTS,
 };
 
 // The safeguard for wide age bands (see the header). SPANS: for each point and counted body, the ages in months
