@@ -11,8 +11,8 @@ import { SECTIONS_PUB } from "./puberty.ts";
 const references = JSON.parse(readFileSync(new URL("../references.json", import.meta.url), "utf8")) as { sources: { id: string; ownerCopy?: { sha256?: string }[] }[] };
 const rows = SECTIONS_SA.flatMap((s) => s.rows.map((r) => ({ s: s.id, r })));
 
-test("8 topics in known groups, each with 3 or more bodies, and ids not used on the other pages", () => {
-  assert.equal(SECTIONS_SA.length, 8);
+test("11 topics in known groups, each with 3 or more bodies, and ids not used on the other pages", () => {
+  assert.equal(SECTIONS_SA.length, 11);
   const other = new Set([...SECTIONS, ...SECTIONS_2_5, ...SECTIONS_PUB].map((s) => s.id));
   for (const s of SECTIONS_SA) {
     assert.ok(!other.has(s.id), `${s.id}: id also used on another page`);
