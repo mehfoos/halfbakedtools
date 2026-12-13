@@ -51,7 +51,7 @@ export function start(root: HTMLElement, base: string) {
       </div>
       <div id="pp-rules" class="rules"></div>
     </section>
-    <section class="step">
+    <section class="step" id="pp-photo-step">
       <h2>2. Photo</h2>
       <p><label class="button">Choose or take a photo<input id="pp-file" type="file" accept="image/*" hidden></label></p>
       <p id="pp-status" class="small" role="status"></p>
@@ -104,9 +104,21 @@ export function start(root: HTMLElement, base: string) {
     id: "custom", cc: "", country: "", document: "Custom size", widthMm: S.customW, heightMm: S.customH,
     background: "", source: "", read: "", quotes: {},
   };
-  const frame = () => { const p = preset(); return { w: p.widthMm ?? 0, h: p.heightMm ?? 0 }; };
-  // Starting head height: the middle of the official range; for a custom size, 70% of the photo's height (this site's choice).
-  const defaultHead = () => { const p = preset(); return p.headMm ? (p.headMm[0] + p.headMm[1]) / 2 : 0.7 * frame().h; };
+  /** Printed size in mm; for a pixel or shape-only preset, the shape in arbitrary units (40 high) so the same maths applies. */
+  const frame = () => {
+    const p = preset();
+    if (p.widthMm) return { w: p.widthMm, h: p.heightMm! };
+    const r = p.px ?? p.ratio;
+    return r ? { w: (40 * r.w) / r.h, h: 40 } : { w: 0, h: 0 };
+  };
+  const isMm = () => !!preset().widthMm;
+  const cropped = () => { const p = preset(); return !p.noCrop && !!(p.widthMm || p.px || p.ratio); };
+  // Starting head height: the middle of the official range (in mm or as a share of the height); otherwise 70% of the
+  // photo's height (this site's choice).
+  const defaultHead = () => {
+    const p = preset();
+    return p.headMm ? (p.headMm[0] + p.headMm[1]) / 2 : p.headPct ? ((p.headPct[0] + p.headPct[1]) / 200) * frame().h : 0.7 * frame().h;
+  };
 
   function saveUrl() {
     const u = new URLSearchParams();
@@ -124,15 +136,26 @@ export function start(root: HTMLElement, base: string) {
   function showRules() {
     const p = preset();
     $("pp-custom").hidden = p.id !== "custom";
+    const office = !!p.officeOnly && !p.widthMm;     // nothing to make: the office takes the photo
+    $("pp-photo-step").hidden = office;
+    $("pp-work").hidden = office || !src;
     if (p.id === "custom") { $("pp-rules").innerHTML = `<p class="small">Any size. No official rules apply.</p>`; return; }
     const c = cite(p.source), rows: string[] = [];
+    if (p.officeOnly) rows.push(`<li><strong>A home-made photo can't be used:</strong> ${esc(p.officeOnly)} ${c}</li>`);
     if (p.widthMm) rows.push(`<li>Size: ${p.widthMm} × ${p.heightMm} mm ${c}</li>`);
+    if (p.px) rows.push(`<li>Size: exactly ${p.px.w} × ${p.px.h} pixels ${c}</li>`);
+    if (p.ratio) rows.push(`<li>Shape: ${p.ratio.w} wide to ${p.ratio.h} high ${c}</li>`);
     if (p.headMm) rows.push(`<li>Chin to top of head: ${p.headMm[0]} to ${p.headMm[1]} mm ${c}</li>`);
+    if (p.headPct) rows.push(`<li>Head: ${p.headPct[0]} to ${p.headPct[1]}% of the photo ${c}</li>`);
+    if (p.headOther) rows.push(`<li>Head: “${esc(p.headOther)}” ${c}. This tool measures chin to top of hair, so it shows the size but doesn't compare it.</li>`);
     if (p.minPx) rows.push(`<li>At least ${p.minPx.w} × ${p.minPx.h} pixels ${c}</li>`);
+    if (p.maxPx) rows.push(`<li>At most ${p.maxPx.w} × ${p.maxPx.h} pixels ${c}</li>`);
     if (p.fileKB) rows.push(`<li>File size: ${p.fileKB.min ? `at least ${p.fileKB.min} KB` : ""}${p.fileKB.min && p.fileKB.max ? ", " : ""}${p.fileKB.max ? `no more than ${p.fileKB.max >= 1000 ? `${p.fileKB.max / 1000} MB` : `${p.fileKB.max} KB`}` : ""} ${c}</li>`);
-    if (p.noCrop) rows.push(`<li>Not cropped: the official page says “${esc(p.quotes.crop)}” ${c}</li>`);
-    rows.push(`<li>Background: ${esc(p.background)} ${c}</li>`);
+    if (p.noCrop) rows.push(p.quotes.crop ? `<li>Not cropped: the official page says “${esc(p.quotes.crop)}” ${c}</li>`
+      : `<li>No shape given, so the whole photo is kept and only checked.</li>`);
+    if (p.background) rows.push(`<li>Background: ${esc(p.background)} ${c}</li>`);
     if (p.note) rows.push(`<li>${esc(p.note)} ${c}</li>`);
+    if (p.assumption) rows.push(`<li>${caveat("assumption", esc(p.assumption), { small: true })}</li>`);
     $("pp-rules").innerHTML = `<ul class="small">${rows.join("")}</ul>` +
       `<p class="small muted">Read on ${dateText(p.read)}. Rules change: check the <a href="${esc((references as any).sources.find((s: any) => s.id === p.source).url)}">official page</a> before you use the photo.</p>` +
       (p.verified ? "" : caveat("unverified", "These values haven't yet been checked word for word against a saved copy of the page."));
@@ -201,7 +224,7 @@ export function start(root: HTMLElement, base: string) {
   function place(): Place | null {
     if (!src) return null;
     const p = preset(), f = frame();
-    if (p.noCrop) return null;
+    if (!cropped()) return null;
     const head = S.headMm ?? defaultHead();
     let pl = face ? autoPlace(face, f, head, S.straighten) : null;
     if (!pl) {    // by hand: start with the frame centred, as large as fits
@@ -216,7 +239,7 @@ export function start(root: HTMLElement, base: string) {
     const d = defaultHead(), p = preset(), lo = p.headMm ? p.headMm[0] - 4 : d * 0.6, hi = p.headMm ? p.headMm[1] + 4 : Math.min(frame().h * 0.95, d * 1.3);
     const el = $("pp-size");
     el.min = fmt(lo); el.max = fmt(Math.min(hi, frame().h - 1)); el.value = fmt(S.headMm ?? d);
-    $("pp-adjust").hidden = !!p.noCrop;
+    $("pp-adjust").hidden = !cropped();
   }
 
   /** The finished photo at `w` × `h` pixels. */
@@ -244,34 +267,50 @@ export function start(root: HTMLElement, base: string) {
     return c;
   }
 
-  const outSize = () => ({ w: mmToPx(frame().w, S.dpi), h: mmToPx(frame().h, S.dpi) });
+  /** Output pixels: mm at the chosen dpi; an exact pixel size; or for a shape only, the smallest size allowed, else 600
+   * pixels wide (this site's choice). */
+  const outSize = () => {
+    const p = preset(), f = frame();
+    if (isMm() || p.id === "custom") return { w: mmToPx(f.w, S.dpi), h: mmToPx(f.h, S.dpi) };
+    if (p.px) return { ...p.px };
+    const w = Math.max(p.minPx?.w ?? 600, Math.ceil(((p.minPx?.h ?? 0) * f.w) / f.h));
+    return { w, h: Math.round((w * f.h) / f.w) };
+  };
 
   function draw() {
     if (!src) return;
     const p = preset(), view = $<HTMLCanvasElement>("pp-view"), meas: string[] = [];
     const cssW = Math.min(320, root.clientWidth - 8), ratio = window.devicePixelRatio || 1;
-    if (p.noCrop) {
+    if (!cropped()) {
       const k = cssW / edited!.width;
       view.width = Math.round(cssW * ratio); view.height = Math.round(edited!.height * k * ratio);
       view.getContext("2d")!.drawImage(edited!, 0, 0, view.width, view.height);
       const ow = (src as any).origW, oh = (src as any).origH;
       if (p.minPx) meas.push(`Your photo: ${ow} × ${oh} pixels; needed at least ${p.minPx.w} × ${p.minPx.h}: ${ow >= p.minPx.w && oh >= p.minPx.h ? "meets this" : "<strong>too small</strong>"}.`);
+      if (p.maxPx && (ow > p.maxPx.w || oh > p.maxPx.h)) meas.push(`<strong>Larger than ${p.maxPx.w} × ${p.maxPx.h} pixels</strong>.`);
     } else {
       const f = frame();
       view.width = Math.round(cssW * ratio); view.height = Math.round((cssW * f.h) / f.w * ratio);
       view.getContext("2d")!.drawImage(render(view.width, view.height, true), 0, 0);
       const pl = place()!, hm = face ? headMmAt(face, pl) : null;
       if (hm !== null) {
-        const r = p.headMm, inRange = r ? hm >= r[0] && hm <= r[1] : null;
-        meas.push(`Chin to top of head: ${fmt(hm)} mm${r ? ` (official ${r[0]} to ${r[1]} mm): ${inRange ? "within the range" : "<strong>outside the range</strong>"}` : ""}.`);
+        const say = (ok: boolean) => (ok ? "within the range" : "<strong>outside the range</strong>");
+        if (isMm()) {
+          const r = p.headOther ? undefined : p.headMm;
+          meas.push(`Chin to top of head: ${fmt(hm)} mm${r ? ` (official ${r[0]} to ${r[1]} mm): ${say(hm >= r[0] && hm <= r[1])}` : ""}.`);
+        } else {
+          const pct = (hm / f.h) * 100, r = p.headOther ? undefined : p.headPct;
+          meas.push(`Chin to top of head: ${fmt(pct, 0)}% of the photo's height${r ? ` (official ${r[0]} to ${r[1]}%): ${say(pct >= r[0] && pct <= r[1])}` : ""}.`);
+        }
       } else meas.push("Head height not measured (top of head or face not found).");
       if (!frameInside(pl, f, src.width, src.height)) meas.push("<strong>The frame goes past the edge of your photo</strong>; that part is filled with the background colour. Use a photo with more space around you, or make the head smaller.");
     }
     $("pp-measure").innerHTML = meas.join(" ");
-    $("pp-out").textContent = p.noCrop ? "" : `${outSize().w} × ${outSize().h} pixels at ${S.dpi} dpi.`;
-    $("pp-dpi").closest("p")!.hidden = !!p.noCrop;
-    $("pp-sheet-box").hidden = !!p.noCrop;
-    $("pp-png").hidden = !!p.noCrop;
+    const mm = isMm() || p.id === "custom";
+    $("pp-out").textContent = !cropped() ? "" : `${outSize().w} × ${outSize().h} pixels${mm ? ` at ${S.dpi} dpi` : ""}.`;
+    $("pp-dpi").closest("p")!.hidden = !cropped() || !mm;
+    $("pp-sheet-box").hidden = !cropped() || !mm;
+    $("pp-png").hidden = !cropped();
     if (($("pp-sheet-box") as HTMLDetailsElement).open) drawSheet();
   }
 
@@ -297,7 +336,7 @@ export function start(root: HTMLElement, base: string) {
   const name = (ext: string) => `${S.preset}-photo.${ext}`;
   async function saveJpg() {
     const p = preset();
-    const c = p.noCrop ? (() => {
+    const c = !cropped() ? (() => {
       if (edited !== src || !origFile) return edited!;
       return null;
     })() : render(outSize().w, outSize().h);
@@ -411,7 +450,7 @@ export function start(root: HTMLElement, base: string) {
   let drag: { x: number; y: number; dx: number; dy: number } | null = null;
   view.addEventListener("pointerdown", (e) => { drag = { x: e.clientX, y: e.clientY, dx: S.dx, dy: S.dy }; view.setPointerCapture(e.pointerId); });
   view.addEventListener("pointermove", (e) => {
-    if (!drag || preset().noCrop) return;
+    if (!drag || !cropped()) return;
     const mmPerCss = frame().w / view.getBoundingClientRect().width;
     S.dx = Math.max(-10, Math.min(10, drag.dx + (e.clientX - drag.x) * mmPerCss));
     S.dy = Math.max(-10, Math.min(10, drag.dy + (e.clientY - drag.y) * mmPerCss));

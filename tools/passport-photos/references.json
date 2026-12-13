@@ -14,7 +14,7 @@
       "ownerCopy": [
         {
           "file": "govuk_photos-for-passports-printed.html",
-          "pending": true
+          "sha256": "8423c58db995b426b887452bce19170bdf4358fa23d037b17bf84945e8176aa8"
         }
       ]
     },
@@ -31,7 +31,7 @@
       "ownerCopy": [
         {
           "file": "govuk_photos-for-passports-digital.html",
-          "pending": true
+          "sha256": "f6bb5145d72ea59e82f4c346423dbb01abc87f5b5e3e994320d1ad35198919a8"
         }
       ]
     },
@@ -65,6 +65,516 @@
       "ownerCopy": [
         {
           "file": "canada_passport-photo-requirements.html",
+          "sha256": "14476951802e28f0a732e642fae1f52938819b32dcae0ac40b73bd3e8a15e4de"
+        }
+      ]
+    },
+    {
+      "id": "in-mea-icao-2025",
+      "pre": "Ministry of External Affairs, India (High Commission of India, Gaborone),",
+      "title": "Notice: new ICAO guidelines for passport photographs",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.hcigaborone.gov.in/docs/1764218847Notice%20_%20New%20ICAO-Guidelines.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "India passport photo: pixels, face share, background, no software changes",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "india_passport-icao-notice.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "in-evisa",
+      "pre": "Government of India, Bureau of Immigration,",
+      "title": "e-Visa (Document Required)",
+      "style": "quoted",
+      "post": "",
+      "url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+      "licence": "Not yet checked",
+      "usedFor": "India e-Visa photo: shape, file size, background",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "india_evisa-requirements.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "in-oci-birmingham",
+      "pre": "Consulate General of India, Birmingham,",
+      "title": "OCI services",
+      "style": "quoted",
+      "post": "",
+      "url": "https://cgibirmingham.gov.in/page/display/53",
+      "licence": "Not yet checked",
+      "usedFor": "India OCI photo: size, background, no retouching",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "india_oci-birmingham.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "de-muenchen-digital",
+      "pre": "Landeshauptstadt München,",
+      "title": "Digitale Passbilder für Ausweis und Reisepass",
+      "style": "quoted",
+      "post": "",
+      "url": "https://stadt.muenchen.de/news/digitale-passbilder.html",
+      "licence": "Not yet checked",
+      "usedFor": "Germany: printed photos no longer accepted",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "germany_muenchen-digitale-passbilder.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fr-service-public",
+      "pre": "Service-Public.fr (Direction de l'information légale et administrative),",
+      "title": "Quelle photo fournir pour un titre d'identité (passeport, carte d'identité...) ?",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10619",
+      "licence": "Not yet checked",
+      "usedFor": "France passport and ID card photo: size, face size, background, approved photographer",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "france_service-public-photo.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ie-dfa-photos",
+      "pre": "Department of Foreign Affairs, Ireland,",
+      "title": "Photo guidelines",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.ireland.ie/en/dfa/passports/photo-guidelines/",
+      "licence": "Not yet checked",
+      "usedFor": "Ireland passport photos: size, face share, pixels, file size, background, no changes",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "ireland_passport-photo-guidelines.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "it-esteri-icao",
+      "pre": "Ministero degli Affari Esteri e della Cooperazione Internazionale,",
+      "title": "Linee guida foto ICAO",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.esteri.it/en/servizi-opportunita/italiani-all-estero/documenti_di_viaggio/linee-guida-foto-icao/",
+      "licence": "Not yet checked",
+      "usedFor": "Italy passport and ID card photo: size, face share, background",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "italy_esteri-linee-guida-foto.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nl-government-photos",
+      "pre": "Government of the Netherlands,",
+      "title": "Requirements for ID photos",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.government.nl/themes/justice-security-and-defence/identification-documents/requirements-for-photos",
+      "licence": "Not yet checked",
+      "usedFor": "Netherlands passport and ID card photo: size, head size by age, background, no software changes",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "netherlands_requirements-for-photos.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ch-chch-apply",
+      "pre": "Swiss Confederation, ch.ch,",
+      "title": "Applying for a Swiss biometric passport or ID card",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.ch.ch/en/documents-and-register-extracts/passport-and-identity-card/applying-for-a-passport-or-an-identity-card/",
+      "licence": "Not yet checked",
+      "usedFor": "Switzerland: photo generally taken when biometric data is recorded; some cantons allow your own photo",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "switzerland_chch-apply-passport-id.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "no-udi-photo",
+      "pre": "Norwegian Directorate of Immigration (UDI),",
+      "title": "Photo/passport photo",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.udi.no/en/word-definitions/photopassport-photo/",
+      "licence": "Not yet checked",
+      "usedFor": "Norway: the police take the photo",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "norway_udi-photo.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "se-polisen",
+      "pre": "Swedish Police Authority,",
+      "title": "Passport and National ID card",
+      "style": "quoted",
+      "post": "",
+      "url": "https://polisen.se/en/services-and-permits/passport-and-national-id-card/",
+      "licence": "Not yet checked",
+      "usedFor": "Sweden: photo taken at the passport office",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "sweden_polisen-passport.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "au-passports-photos",
+      "pre": "Australian Passport Office,",
+      "title": "Passport photos",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.passports.gov.au/help/passport-photos",
+      "licence": "Not yet checked",
+      "usedFor": "Australia passport photo: size, head size, background, no retouching, print quality",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "australia_passport-photos.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nz-passports-technical",
+      "pre": "Department of Internal Affairs, New Zealand,",
+      "title": "Passport photos",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.passports.govt.nz/passport-photos",
+      "licence": "Not yet checked",
+      "usedFor": "New Zealand digital passport photo: shape, pixels, file size, no edits",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "nz_passport-photos.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "sg-ica-photo",
+      "pre": "Immigration & Checkpoints Authority, Singapore,",
+      "title": "Photo Guidelines",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.ica.gov.sg/photo-guidelines",
+      "licence": "Not yet checked",
+      "usedFor": "Singapore e-Services photo: pixels, file size",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "singapore_ica-photo-guidelines.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "jp-mofa-photo",
+      "pre": "Ministry of Foreign Affairs of Japan,",
+      "title": "旅券用提出写真の規格",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.mofa.go.jp/mofaj/files/100171389.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Japan passport photo: size, face size, background, no retouching",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "japan_mofa-photo-standard.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "kr-immigration-photo",
+      "pre": "Korea Immigration Service,",
+      "title": "Photo size standard",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.immigration.go.kr/sites/immigration/file/photo-size.html",
+      "licence": "Not yet checked",
+      "usedFor": "Korea foreigner registration photo: size, head size, background",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "korea_immigration-photo-size.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "my-passport-spec",
+      "pre": "Ministry of Foreign Affairs, Malaysia (High Commission, Vancouver),",
+      "title": "Passport photo specification and sample (Malaysia)",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.kln.gov.my/uploads/can_vancouver/page/0/ba82dbb2-48ae-4a3e-876a-f6545b52bb4f-PASSPORT+PHOTO+SPECIFICATION+AND+SAMPLE+MALAYSIA.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Malaysia passport photo: size, head size, background",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "malaysia_passport-photo-spec.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cn-visa-photo",
+      "pre": "Consulate General of the People's Republic of China in Los Angeles,",
+      "title": "Photo Requirements for Visa",
+      "style": "quoted",
+      "post": "",
+      "url": "https://losangeles.china-consulate.gov.cn/eng/visa/chinavisa/201611/t20161122_5421687.htm",
+      "licence": "Not yet checked",
+      "usedFor": "China visa photo: size, head size, background",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "china_visa-photo-requirements.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tw-boca-photos",
+      "pre": "Bureau of Consular Affairs, Ministry of Foreign Affairs, Taiwan,",
+      "title": "Passport Photos",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.boca.gov.tw/cp-140-467-29b1d-2.html",
+      "licence": "Not yet checked",
+      "usedFor": "Taiwan passport photo: size, head size, background, no alteration or resampling",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "taiwan_boca-passport-photos.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "id-imigrasi-faq",
+      "pre": "Directorate General of Immigration, Indonesia,",
+      "title": "FAQ",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.imigrasi.go.id/faq/visa?lang=en-US",
+      "licence": "Not yet checked",
+      "usedFor": "Indonesia online visa photo: file size",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "indonesia_imigrasi-faq-visa.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "lk-immigration",
+      "pre": "Department of Immigration and Emigration, Sri Lanka,",
+      "title": "General Information on Passports",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.immigration.gov.lk/pages_e.php?id=7",
+      "licence": "Not yet checked",
+      "usedFor": "Sri Lanka: printed photos no longer accepted",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "srilanka_immigration-photos.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pk-dgip",
+      "pre": "Directorate General of Immigration & Passports, Pakistan,",
+      "title": "Passport Application Process",
+      "style": "quoted",
+      "post": "",
+      "url": "https://dgip.gov.pk/passport/process.php",
+      "licence": "Not yet checked",
+      "usedFor": "Pakistan: photo captured at the passport office",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "pakistan_dgip-process.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "za-dirco-photos",
+      "pre": "Department of International Relations and Cooperation, South Africa (High Commission, London),",
+      "title": "Passport Photo Requirements",
+      "style": "quoted",
+      "post": "",
+      "url": "https://dirco.gov.za/uk/wp-content/uploads/sites/5/2024/04/Passport_Photo_Requirements.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "South Africa passport and ID photo: size, face share, background",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "southafrica_dirco-photo-requirements.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ng-immigration",
+      "pre": "Nigeria Immigration Service,",
+      "title": "Passports",
+      "style": "quoted",
+      "post": "",
+      "url": "https://immigration.gov.ng/passports/",
+      "licence": "Not yet checked",
+      "usedFor": "Nigeria: photo captured at the immigration office",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "nigeria_immigration-passports.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ke-highcom-canada",
+      "pre": "Kenya High Commission, Ottawa,",
+      "title": "e-Passport Info",
+      "style": "quoted",
+      "post": "",
+      "url": "https://kenyahighcommission.ca/services/e-passport-info/",
+      "licence": "Not yet checked",
+      "usedFor": "Kenya passport photo: size, background",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "kenya_epassport-info.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "br-pf-photo",
+      "pre": "Polícia Federal, Brazil,",
+      "title": "Posso levar uma fotografia?",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.gov.br/pf/pt-br/assuntos/passaporte/ajuda/duvidas_/atendimento/atendimento-posso-levar-uma-fotografia",
+      "licence": "Not yet checked",
+      "usedFor": "Brazil: applicants over 5 photographed at the appointment",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "brazil_pf-posso-levar-fotografia.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "br-pf-5x7",
+      "pre": "Polícia Federal, Brazil,",
+      "title": "Fotografia 5x7: o que preciso?",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.gov.br/pf/pt-br/assuntos/passaporte/ajuda/duvidas_/documentacao/documentacao-fotografia-5x7-o-que-preciso",
+      "licence": "Not yet checked",
+      "usedFor": "Brazil passport, child under 5: 5x7 photo",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "brazil_pf-fotografia-5x7.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mx-consulmex-calgary",
+      "pre": "Consulado de México en Calgary,",
+      "title": "Pasaportes",
+      "style": "quoted",
+      "post": "",
+      "url": "https://consulmex.sre.gob.mx/calgary/servicios-consulares/129-pasaportes",
+      "licence": "Not yet checked",
+      "usedFor": "Mexico: no photos needed, taken at the office",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "mexico_consulmex-calgary-pasaportes.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "co-cancilleria-visa",
+      "pre": "Cancillería de Colombia,",
+      "title": "ABC de Solicitud de Visa para Colombia",
+      "style": "quoted",
+      "post": "",
+      "url": "https://cancilleria.gov.co/atencion-y-servicio-al-ciudadano/tramites-y-servicios/visa/abece-de-visas",
+      "licence": "Not yet checked",
+      "usedFor": "Colombia online visa photo: file size, background",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "colombia_cancilleria-abc-visas.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "kw-egov-passport",
+      "pre": "Kuwait Government Online,",
+      "title": "Apply for passport",
+      "style": "quoted",
+      "post": "",
+      "url": "https://e.gov.kw/sites/kgoEnglish/Pages/Services/MOI/ApplyforPassport.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Kuwait passport photo: size, background",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "kuwait_egov-apply-passport.html",
           "pending": true
         }
       ]

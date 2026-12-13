@@ -16,7 +16,8 @@ const base = import.meta.env.BASE_URL;
   <ul class="prose">
     <li><strong>Document:</strong> one of the presets below, or a custom width and height (10 to 200 mm). The first preset is the default.</li>
     <li><strong>Photo:</strong> any picture your browser can open. It is scaled down to at most 3,000 pixels on its long side for the work below.</li>
-    <li><strong>Head size:</strong> starts at the middle of the official chin-to-top-of-head range; for a custom size, at 70% of the photo's height (this site's choice). The Size slider runs from 4 mm below to 4 mm above the official range.</li>
+    <li><strong>Head size:</strong> starts at the middle of the official chin-to-top-of-head range (in mm, or as a share of the photo's height); where none is given, at 70% of the photo's height (this site's choice). The Size slider runs from 4 mm below to 4 mm above an official mm range. Where a page measures the head another way (without hair, to the forehead, or the face as a share of the photo), the tool shows its own measurement but doesn't compare it.</li>
+    <li><strong>Pixel sizes:</strong> a preset with an exact pixel size is saved at exactly that size. One that gives only a shape is saved at its smallest allowed size, or 600 pixels wide where none is given (this site's choice). Pixel-only presets have no print sheet.</li>
     <li><strong>Position:</strong> left or right and up or down, up to 10 mm each way; or drag the photo.</li>
     <li><strong>Level the eyes:</strong> on. Turns the frame so the line between the eyes is level.</li>
     <li><strong>Background and brightness:</strong> off. Background colours offered: white (#ffffff), off-white (#f4f4ef), light grey (#dcdcdc), cream (#f2ead6), or any colour; these shades are this site's choice, not official values.</li>
@@ -27,14 +28,14 @@ const base = import.meta.env.BASE_URL;
   <h2>Data</h2>
   <p>Each preset's values are copied from the government's own page, with the page's words kept beside each value in <code>web/presets.ts</code>. The tool shows the date each page was read and links to it. Rules change, so check the official page before using a photo.</p>
   <table class="small">
-    <thead><tr><th>Preset</th><th>Size (mm)</th><th>Chin to top of head (mm)</th><th>Other</th><th>Source</th></tr></thead>
+    <thead><tr><th>Preset</th><th>Size</th><th>Chin to top of head</th><th>Other</th><th>Source</th></tr></thead>
     <tbody>
       {PRESETS.map((p) => (
         <tr>
           <td>{p.country}: {p.document}</td>
-          <td>{p.widthMm ? `${p.widthMm} × ${p.heightMm}` : "not cropped"}</td>
-          <td>{p.headMm ? `${p.headMm[0]} to ${p.headMm[1]}` : "not given"}</td>
-          <td>{[p.minPx && `at least ${p.minPx.w} × ${p.minPx.h} px`, p.fileKB && `file ${p.fileKB.min ?? 0} KB to ${p.fileKB.max} KB`, p.noEdits && "no software changes"].filter(Boolean).join("; ")}</td>
+          <td>{p.widthMm ? `${p.widthMm} × ${p.heightMm} mm` : p.px ? `${p.px.w} × ${p.px.h} px` : p.ratio ? `shape ${p.ratio.w}:${p.ratio.h}` : p.officeOnly ? "photo taken by the office" : "not cropped"}</td>
+          <td>{p.headOther ? "measured differently (not compared)" : p.headMm ? `${p.headMm[0]} to ${p.headMm[1]} mm` : p.headPct ? `${p.headPct[0]} to ${p.headPct[1]}% of height` : "not given"}</td>
+          <td>{[p.officeOnly && "home-made photo not used", p.minPx && `at least ${p.minPx.w} × ${p.minPx.h} px`, p.maxPx && `at most ${p.maxPx.w} × ${p.maxPx.h} px`, p.fileKB && `file ${p.fileKB.min ?? 0} KB to ${p.fileKB.max} KB`, p.noEdits && "no software changes", p.assumption && "assumption (see the tool)"].filter(Boolean).join("; ")}</td>
           <td><Fragment set:html={cite(p.source)} /> read {p.read}{p.verified ? `, checked ${p.verified}` : ", not yet checked against a saved copy"}</td>
         </tr>
       ))}
@@ -67,12 +68,12 @@ const base = import.meta.env.BASE_URL;
   <ul class="prose">
     <li>The person outline is worked out at 256 × 256 pixels and enlarged, so edges around hair are soft and can be wrong; the green lines show where the chin and top of the head were found so you can judge them.</li>
     <li>A size that is "within the range" here doesn't mean an office will accept the photo.</li>
-    <li>Some documents need a photo taken by a professional or sent to the office digitally; such rules are shown where the page gives them.</li>
+    <li>Some documents need a photo taken by a professional or by the office itself, or sent to the office digitally; such rules are shown where the page gives them, and where the office always takes the photo the tool offers nothing to make.</li>
   </ul>
 
   <h2>Software</h2>
   <p>Face points and outline: MediaPipe Tasks Vision {mp} (Apache-2.0), run in your browser from files on this site, with the Face Landmarker and multi-class selfie segmentation models (Apache-2.0). Version 1.0.0 and later of MediaPipe send usage reports to Google, so this older version, which doesn't, is used. PDF: pdf-lib (MIT). <a href={`${base}tools/passport-photos/licenses/mediapipe-LICENSE.txt`}>MediaPipe licence</a>.</p>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>13 Dec 2026:</strong> first version.</li></ul>
+  <ul class="prose small"><li><strong>13 Dec 2026:</strong> first version; later the same day, more countries and documents, pixel and shape-only sizes, and documents whose photo is taken by the office.</li></ul>
 </ToolLayout>
