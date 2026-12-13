@@ -42,7 +42,7 @@ const none = undated();
   <details class="means">
     <summary>What the labels beside each age mean</summary>
     <ul>
-      {Object.entries(KINDS).map(([k, v]) => (
+      {Object.entries(KINDS).filter(([k]) => SECTIONS.some((s) => s.rows.some((r) => r.kind === k))).map(([k, v]) => (
         <li><span class={`kind k-${k}`}>{v.label}</span> {v.meaning}</li>
       ))}
       <li><b>Seek advice:</b> the body's own line on when to speak to a professional. Some bodies give an age for one skill; others say it once for every item on their list.</li>

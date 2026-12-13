@@ -4,7 +4,7 @@
 // Ages are in months. range = a range the body gives; points = single ages; ticks = WHO's 50th and 90th percentiles;
 // seekAt = the ages in a "seek advice if not by" line. A row with none of these has no single age to draw.
 
-export type Kind = "bounds" | "p90" | "list" | "avg" | "most" | "typ" | "all" | "check" | "normal" | "undef";
+export type Kind = "bounds" | "p90" | "list" | "avg" | "most" | "typ" | "all" | "check" | "normal" | "should" | "share" | "seekonly" | "undef";
 
 export const KINDS: Record<Kind, { label: string; meaning: string }> = {
   bounds: { label: "WHO bounds", meaning: "The ages WHO prints as the earliest and latest bounds for the skill among the children it studied. They equal the 1st and 99th percentiles in its second table." },
@@ -16,6 +16,9 @@ export const KINDS: Record<Kind, { label: string; meaning: string }> = {
   all: { label: "All by", meaning: "An age by which the body says all normally developing children do it." },
   check: { label: "Check age", meaning: "An age window (for example 9 to 12 months) at which the body's book asks parents whether the child does this. The book does not say what share of children do it." },
   normal: { label: "Normal range", meaning: "The ages between which the body says it is normal for something to happen. Used only on the puberty page." },
+  should: { label: "Should be able", meaning: "Used only on the school-age page." },
+  share: { label: "Share still wetting", meaning: "Used only on the school-age page." },
+  seekonly: { label: "Seek-advice age only", meaning: "Used only on the school-age page." },
   undef: { label: "Not defined", meaning: "The page does not say what its ages mean, and shows no date or source." },
 };
 

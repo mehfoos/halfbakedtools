@@ -719,6 +719,380 @@
           "sha256": "2895740472e379c045e8601146e339843065c17dad1396edcb6d6affc4e8b27a"
         }
       ]
+    },
+    {
+      "id": "aap-losing-baby-teeth",
+      "pre": "American Academy of Pediatrics,",
+      "title": "When Do Children Start Losing Their Baby Teeth?",
+      "style": "quoted",
+      "post": "HealthyChildren.org (USA). Last updated 16 Oct. 2026; adapted from Caring for Your School-Age Child: Ages 5 to 12, 3rd ed. (2018).",
+      "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/When-Children-Begin-to-Lose-their-Baby-Teeth.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "School age: losing the first baby tooth",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "aap_losing-baby-teeth.html",
+          "sha256": "3e9672f69fc8c07f3f6fcd3313424ec4488981c553bb4c3cc1ed2e254a6d04cf"
+        }
+      ]
+    },
+    {
+      "id": "rcn-dental-5-8y",
+      "pre": "Raising Children Network,",
+      "title": "Teeth development, dental health and dental care for school-age children",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 2 May 2025.",
+      "url": "https://raisingchildren.net.au/school-age/health-daily-care/dental-care/dental-care",
+      "licence": "Not yet checked",
+      "usedFor": "School age: losing the first baby tooth",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "rcn_dental-care-5-8-years.html",
+          "sha256": "2930fa64530c375e929ab5aedb8e6af9c3f47120c4fd5a9a4201770e15e6d50d"
+        }
+      ]
+    },
+    {
+      "id": "bhc-teeth-development",
+      "pre": "Better Health Channel (Victoria State Government),",
+      "title": "Teeth development in children",
+      "style": "quoted",
+      "post": "betterhealth.vic.gov.au (Australia). Reviewed 16 Aug. 2023.",
+      "url": "https://www.betterhealth.vic.gov.au/health/ConditionsAndTreatments/teeth-development-in-children",
+      "licence": "Not yet checked",
+      "usedFor": "School age: losing the first baby tooth",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "bhc_teeth-development-in-children.html",
+          "sha256": "399ed1d3240d4c809019671b1661b253e40e7c39954962b9c25a27b8dea91952"
+        }
+      ]
+    },
+    {
+      "id": "hpb-baby-teeth-fall-out",
+      "pre": "Health Promotion Board,",
+      "title": "When Do Baby Teeth Start Falling Out?",
+      "style": "quoted",
+      "post": "HealthHub (Singapore). Article last reviewed 15 Nov. 2022.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/pregnancy-and-infant-health/when-do-baby-teeth-start-falling-out",
+      "licence": "Not yet checked",
+      "usedFor": "School age: losing the first baby tooth",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "hpb_when-baby-teeth-fall-out.html",
+          "sha256": "938e83a18aa5fcd23d6f6350f3a93f0f915b494ba96dcfc60c7efef8dbba9a94"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-6-7y",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 6-7 år",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-6-7-ar/",
+      "licence": "Not yet checked",
+      "usedFor": "School age: teeth, own name, bike, shoelaces, catching",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-6-7-ar.html",
+          "sha256": "b0ea5a985b5f834eff04d85858a6f2d600f4997b8ef81a9015c037589b8178f4"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-5-6y",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 5-6 år",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-5-6-ar/",
+      "licence": "Not yet checked",
+      "usedFor": "School age: dry at night, own name, bike, shoelaces, catching",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-5-6-ar.html",
+          "sha256": "0f56fda903d53e5bb75092c07d4fcd937d0c292c380044a614a71e015fe7894f"
+        }
+      ]
+    },
+    {
+      "id": "hse-night-toilet-training",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Night-time toilet training",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 25 Jan. 2021.",
+      "url": "https://www2.hse.ie/babies-children/parenting-advice/caring-for-a-child/night-time-toilet-training/",
+      "licence": "Not yet checked",
+      "usedFor": "School age: staying dry at night",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "hse_night-time-toilet-training.html",
+          "sha256": "fc3ad091d1df40715bccc8ecad444cd4c0f3f0c174fc1067aa3901894a6a081e"
+        }
+      ]
+    },
+    {
+      "id": "aap-bedwetting",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Bedwetting: 3 Common Reasons & What Families Can Do",
+      "style": "quoted",
+      "post": "HealthyChildren.org (USA). Last updated 22 Dec. 2021; adapted from Bedwetting (2020).",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/Bedwetting.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "School age: staying dry at night",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "aap_bedwetting.html",
+          "sha256": "01d81afd397c33d1a207a4769226e2ea4af4bfa0c9defae0321ee8768c60b8a8"
+        }
+      ]
+    },
+    {
+      "id": "cps-bedwetting",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Bedwetting",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Dec. 2022.",
+      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/bedwetting",
+      "licence": "Not yet checked",
+      "usedFor": "School age: staying dry at night",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "cps_bedwetting.html",
+          "sha256": "da8ec2cbe10b79dd539a908eabe94f678c0ab35506cd59cea95337afadb4fbe4"
+        }
+      ]
+    },
+    {
+      "id": "rcn-bedwetting",
+      "pre": "Raising Children Network,",
+      "title": "Bedwetting in children: why it happens and how to handle it",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 27 May 2026.",
+      "url": "https://raisingchildren.net.au/school-age/sleep/night-time-problems/bedwetting",
+      "licence": "Not yet checked",
+      "usedFor": "School age: staying dry at night",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "rcn_bedwetting.html",
+          "sha256": "d9b64769a13fa17f8c082fb2408352f5228cb076d44b36ed07e2ace586288184"
+        }
+      ]
+    },
+    {
+      "id": "rcn-development-5-6y",
+      "pre": "Raising Children Network,",
+      "title": "Child development at 5-6 years",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 6 Nov. 2025.",
+      "url": "https://raisingchildren.net.au/school-age/development/development-tracker/5-6-years",
+      "licence": "Not yet checked",
+      "usedFor": "School age: night wetting, own name, bike, shoelaces, skipping, catching",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "rcn_development-5-6-years.html",
+          "sha256": "d2edc07b6a57b28c2077da4461b090e304b794e1f63d44093765c2c163cba03a"
+        }
+      ]
+    },
+    {
+      "id": "rcn-development-6-8y",
+      "pre": "Raising Children Network,",
+      "title": "Child development at 6-8 years",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 6 Nov. 2025.",
+      "url": "https://raisingchildren.net.au/school-age/development/development-tracker/6-8-years",
+      "licence": "Not yet checked",
+      "usedFor": "School age: night wetting, brushing teeth, skipping, catching",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "rcn_development-6-8-years.html",
+          "sha256": "cb032ad3756f319428bfa9ffb2e989bcf83c313bf5ce8a99b03930a0acbc53c0"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-sangvatning",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Sängvätning hos barn",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 11 Feb. 2025. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/sjukdomar--besvar/njurar-och-urinvagar/sangvatning-hos-barn/",
+      "licence": "Not yet checked",
+      "usedFor": "School age: staying dry at night",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "1177_sangvatning-hos-barn.html",
+          "sha256": "708e920273b666a4e5a32b7ee0654044bc6828e8739f710d62bc1245277013ae"
+        }
+      ]
+    },
+    {
+      "id": "nhs-bedwetting",
+      "pre": "NHS,",
+      "title": "Bedwetting in children",
+      "style": "quoted",
+      "post": "NHS website (England). Page last reviewed 11 Nov. 2026.",
+      "url": "https://www.nhs.uk/symptoms/bedwetting/",
+      "licence": "Not yet checked",
+      "usedFor": "School age: staying dry at night (no age)",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "nhs_bedwetting.html",
+          "sha256": "d01282a02ca8f9f176daa6de06499f30a23847a9cbf558dd773e0a7543767f17"
+        }
+      ]
+    },
+    {
+      "id": "wales-child-5-7y",
+      "pre": "Welsh Government,",
+      "title": "Your child 5-7 years",
+      "style": "quoted",
+      "post": "Parenting. Give it time., gov.wales (Wales). No date on the page.",
+      "url": "https://www.gov.wales/parenting-give-it-time/your-childs-development/your-child-5-7-years",
+      "licence": "Not yet checked",
+      "usedFor": "School age: teeth (no age), own name, bike, shoelaces, skipping, catching",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "wales_your-child-5-7-years.html",
+          "sha256": "dc6f463004a39e85a7f03b573bf1a11237bd21cdf21aadb42c024f1be80765f5"
+        }
+      ]
+    },
+    {
+      "id": "aap-biking",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Biking",
+      "style": "quoted",
+      "post": "HealthyChildren.org (USA). Last updated 13 Dec. 2010; from Care of the Young Athlete Patient Education Handouts (2011).",
+      "url": "https://www.healthychildren.org/English/healthy-living/sports/Pages/Biking.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "School age: riding a bike",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "aap_biking.html",
+          "sha256": "9ebab31be487583bbf9abafa0f8a39478d829651fa88643b5a017e34f2fe3466"
+        }
+      ]
+    },
+    {
+      "id": "aap-checkup-6y",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Your Checkup Checklist: 6 Years Old",
+      "style": "quoted",
+      "post": "HealthyChildren.org (USA). Last updated 24 Jul. 2023.",
+      "url": "https://www.healthychildren.org/English/ages-stages/Your-Childs-Checkups/Pages/your-checkup-checklist-6-years-old.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "School age: skipping",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "aap_checkup-checklist-6-years.html",
+          "sha256": "0edb9de4ccf5fe5cd6704c4a9297ab611b5055244e48f179d18c6e435ea81962"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-borsta-tander",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Borsta tänder på barn",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 25 Feb. 2022. In Swedish.",
+      "url": "https://www.1177.se/barn--gravid/att-ta-hand-om-barn/praktiska-rad-i-vardagen/borsta-tander-pa-barn/",
+      "licence": "Not yet checked",
+      "usedFor": "School age: losing the first baby tooth",
+      "accessed": "2026-12-12",
+      "ownerCopy": [
+        {
+          "file": "1177_borsta-tander-pa-barn.html",
+          "sha256": "ea017c69c03155524ea9a675e6f04f120e55c5fff5f4e39067eeb7819b4159c1"
+        }
+      ]
+    },
+    {
+      "id": "hse-my-child-2-5",
+      "pre": "Health Service Executive (HSE),",
+      "title": "My Child: 2 to 5 Years",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Version 7.0, May 2024.",
+      "url": "https://www2.hse.ie/documents/317/HSE_My_Child_2_to_5_years_book_version_7_0_May_2024.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "School age: losing the first baby tooth (printed p. 65)",
+      "accessed": "2026-12-11",
+      "ownerCopy": [
+        {
+          "file": "hse_my-child-2-to-5-years-2024.pdf",
+          "sha256": "41fa3f48e3823330ce6307669d68e5d692795deab8e7442e76e772b4d07e2f1c"
+        }
+      ]
+    },
+    {
+      "id": "cps-healthy-teeth",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Healthy teeth for children",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Apr. 2021.",
+      "url": "https://caringforkids.cps.ca/handouts/healthy_teeth_for_children",
+      "licence": "Not yet checked",
+      "usedFor": "School age: losing the first baby tooth",
+      "accessed": "2026-12-12",
+      "ownerCopy": [
+        {
+          "file": "cps_healthy-teeth-for-children.html",
+          "sha256": "2e430f26d0cda102f451176b1b3a71254a956c955f8f15846b72b1f3173a6b67"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-teeth-1-5",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Caring For Your Child's Teeth: 1 To 5 Years",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 8 Apr. 2026.",
+      "url": "https://www.kidshealth.org.nz/caring-your-childs-teeth-1-5-years",
+      "licence": "Not yet checked",
+      "usedFor": "School age: losing the first baby tooth",
+      "accessed": "2026-12-12",
+      "ownerCopy": [
+        {
+          "file": "kidshealth_caring-childs-teeth-1-5-years.html",
+          "sha256": "62104218cc33626797fb37d2ef1425b6996a5af8b4e6cb2b0ca9965d58f1088a"
+        }
+      ]
+    },
+    {
+      "id": "nhs-childrens-teeth",
+      "pre": "NHS,",
+      "title": "Children's teeth",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 30 Jun. 2025.",
+      "url": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/",
+      "licence": "Not yet checked",
+      "usedFor": "School age: brushing teeth without help",
+      "accessed": "2026-12-12",
+      "ownerCopy": [
+        {
+          "file": "nhs_taking-care-of-childrens-teeth.html",
+          "sha256": "1af5afde5c2076176ec23f185ff91dbd2833eccbf5c4d2e27679b6fe64f54c0c"
+        }
+      ]
     }
   ]
 }
