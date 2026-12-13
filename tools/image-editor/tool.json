@@ -1,0 +1,29 @@
+{
+  "slug": "image-editor",
+  "name": "Image editor",
+  "summary": "Crop, rotate, straighten, adjust and add text to photos; compress, resize and convert pictures between JPEG, PNG, WebP, AVIF, HEIC (open only), TIFF, JPEG XL and more. Everything is done inside your browser: your pictures are never uploaded.",
+  "tagline": "Edit, compress and convert pictures without uploading them.",
+  "order": 2,
+  "topic": "Documents",
+  "status": "alpha",
+  "health": false,
+  "added": "2026-12-13",
+  "pages": [
+    { "page": "index", "label": "All image tools" },
+    { "page": "edit", "label": "Edit a photo", "nav": false },
+    { "page": "compress", "label": "Compress images", "nav": false },
+    { "page": "convert", "label": "Convert images", "nav": false },
+    { "page": "resize", "label": "Resize images", "nav": false },
+    { "page": "metadata", "label": "Remove photo details", "nav": false },
+    { "page": "methods", "label": "Methods and limits" }
+  ],
+  "vendor": {
+    "magick/magick.wasm": "@imagemagick/magick-wasm/dist/x86/magick.wasm",
+    "licenses/magick-wasm-LICENSE.txt": "@imagemagick/magick-wasm/LICENSE",
+    "licenses/magick-wasm-NOTICE.txt": "@imagemagick/magick-wasm/NOTICE",
+    "licenses/fflate-LICENSE.txt": "fflate/LICENSE"
+  },
+  "vendorGzip": [
+    "magick/magick.wasm"
+  ]
+}

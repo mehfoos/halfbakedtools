@@ -1,0 +1,22 @@
+{
+  "_comment": "This tool's references, in citation order. Rules: AGENTS.md, \"Sources\".",
+  "sources": [
+    {
+      "id": "css-color-4",
+      "pre": "T. Atkins Jr., C. Lilley, and L. Verou, Eds.,",
+      "title": "CSS Color Module Level 4",
+      "style": "quoted",
+      "post": "W3C Candidate Recommendation Draft, Nov. 18, 2026, sample code (lin_sRGB_to_XYZ).",
+      "url": "https://www.w3.org/TR/2026/CRD-css-color-4-20261118/",
+      "licence": "W3C permissive document license",
+      "usedFor": "The weights of red, green and blue in a pixel's brightness (the Y row of the sRGB to XYZ matrix)",
+      "accessed": "2026-11-20",
+      "ownerCopy": [
+        {
+          "file": "pdftools_css-color-4-CRD-20261118.html",
+          "sha256": "8e3c3d158ec87034eeb757615c1c193fa9f415930bcb06f0f4a9a12e1488cad6"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+---
+// Compress images: see web/batch.ts.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import { CSP } from "../web/csp.ts";
+import "../web/ui.css";
+const policy = import.meta.env.PROD ? CSP : "";
+---
+<ToolLayout slug="image-editor" page="compress">
+  {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
+  <h1>Compress images</h1>
+  <p class="lede">Make pictures smaller: to a size you choose, or with a ready-made setting. Everything is done by your own browser: nothing is uploaded.</p>
+  <div id="iebatch"><noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript></div>
+  <script>
+    import { start } from "../web/batch.ts";
+    start(document.getElementById("iebatch")!, "compress");
+  </script>
+</ToolLayout>

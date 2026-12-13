@@ -1,0 +1,17 @@
+---
+// Remove photo details: see web/batch.ts.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import { CSP } from "../web/csp.ts";
+import "../web/ui.css";
+const policy = import.meta.env.PROD ? CSP : "";
+---
+<ToolLayout slug="image-editor" page="metadata">
+  {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
+  <h1>Remove photo details</h1>
+  <p class="lede">Take out the hidden details photos carry (camera, place, date) before you share them. Everything is done by your own browser: nothing is uploaded.</p>
+  <div id="iebatch"><noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript></div>
+  <script>
+    import { start } from "../web/batch.ts";
+    start(document.getElementById("iebatch")!, "metadata");
+  </script>
+</ToolLayout>

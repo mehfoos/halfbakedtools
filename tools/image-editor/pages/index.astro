@@ -1,0 +1,35 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { CSP } from "../web/csp.ts";
+import "../web/home.css";
+const base = import.meta.env.BASE_URL;
+const home = `${base}tools/image-editor/`;
+const policy = import.meta.env.PROD ? CSP : "";
+const TASKS = [
+  { slug: "edit", tag: "EDIT", name: "Edit a photo", blurb: "Crop, rotate, straighten, brightness, contrast, colour, text. Then save in any format below.", wide: true },
+  { slug: "compress", tag: "SMALL", name: "Compress images", blurb: "Make pictures smaller, to a size you choose or with a ready-made setting." },
+  { slug: "convert", tag: "TO", name: "Convert images", blurb: "HEIC to JPEG, PNG to WebP, and many more, for many files at once." },
+  { slug: "resize", tag: "SIZE", name: "Resize images", blurb: "Change width and height in pixels, or by a percentage." },
+  { slug: "metadata", tag: "EXIF", name: "Remove photo details", blurb: "Take out camera, place and date before sharing." },
+];
+---
+<ToolLayout slug="image-editor" page="index" description="Edit, compress, resize and convert pictures (JPEG, PNG, WebP, AVIF, HEIC and more) inside your browser. Your files are never uploaded.">
+  {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
+  <div id="iehome">
+    <div class="top">
+      <h1>Image editor that keeps your pictures on your device</h1>
+      <p class="lede">Edit, compress, resize and convert pictures. Everything is done by your own browser: nothing is uploaded. <a href={`${home}methods/`}>How it works</a>.</p>
+    </div>
+    <ul class="tasks">
+      {TASKS.map((t) => (
+        <li class={t.wide ? "wide" : undefined}><a class="task" href={`${home}${t.slug}/`}>
+          <span class="ico" aria-hidden="true">{t.tag}</span>
+          <span class="name">{t.name}</span>
+          <span class="blurb">{t.blurb}</span>
+        </a></li>
+      ))}
+    </ul>
+    <Caveat kind="alpha">Keep your original files, and check each result before relying on it. See <a href={`${home}methods/`}>Methods and limits</a>.</Caveat>
+  </div>
+</ToolLayout>

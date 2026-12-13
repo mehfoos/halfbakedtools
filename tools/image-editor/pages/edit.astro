@@ -1,0 +1,17 @@
+---
+// Edit a photo: see web/editor.ts.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import { CSP } from "../web/csp.ts";
+import "../web/ui.css";
+const policy = import.meta.env.PROD ? CSP : "";
+---
+<ToolLayout slug="image-editor" page="edit">
+  {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
+  <h1>Edit a photo</h1>
+  <p class="lede">Crop, rotate, straighten, adjust the light and colour, add text, then save in the format you want. Your picture stays on your device.</p>
+  <div id="ie"><noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript></div>
+  <script>
+    import { start } from "../web/editor.ts";
+    start(document.getElementById("ie")!);
+  </script>
+</ToolLayout>
