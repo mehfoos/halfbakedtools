@@ -9,8 +9,11 @@ averaged or merged, and the tool asks nothing about a child.
 
 - **School age, 3 more skills, built 13 Dec 2026 on branch `milestones-school-age-2` (owner chose "Merge now, add
   the 3 after"):** doing up buttons, getting dressed without help, hopping on one foot (from the independent check's
-  F10; copies already saved). Ages before 5 years are not rows on this page. Waiting for an independent check, then
-  the owner's preview OK and merge.
+  F10; copies already saved). Ages before 5 years are not drawn on this page (a test checks it); they are named under
+  the rows. Independently checked (G1–G7 applied: HSE hopping seek line at 5 years, HSE skipping by 5 years on the
+  live skipping topic, earlier ages named, RCN buttons line reworded). Waiting for the owner's merge. Open, owner's
+  call: the RCN buttons line ("fine motor skills are improving … using zips and buttons") is weak, like its laces
+  line; both are kept.
 - **School-age page (about 5 to 12 years) live since PR 39 merged on 13 Dec 2026** (owner's merge; independently
   checked, F1–F9 applied, not re-checked): `pages/school-age.astro`, data in `web/school-age.ts`
   (scale 4 to 16 years, labelled in years). 8 topics the owner chose 13 Dec (each given an age by 3 or more bodies):

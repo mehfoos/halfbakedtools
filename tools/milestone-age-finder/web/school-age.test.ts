@@ -65,6 +65,15 @@ test("every number drawn is on the 4 to 16 years scale and in the row's own text
   }
 });
 
+test("no row starts before 5 years, except a body's own range that runs past 5", () => {
+  for (const { s, r } of rows) {
+    const where = `${s}: ${r.body}`;
+    for (const m of r.points ?? []) assert.ok(m >= 60, `${where}: dot at ${m} months is before 5 years`);
+    for (const m of r.seekAt ?? []) assert.ok(m >= 60, `${where}: seek-advice age ${m} is before 5 years`);
+    if (r.range && r.range[0] < 60) assert.ok(r.range[1] > 60, `${where}: range ends by 5 years`);
+  }
+});
+
 test("the test's reading of ages works on the forms used", () => {
   assert.deepEqual(months("Around 5 or 6 years").sort(), [60, 72]);
   assert.deepEqual(months("15% at 5 and 7 years; under 1% by 15 years").sort((a, b) => a - b), [60, 84, 180]);
