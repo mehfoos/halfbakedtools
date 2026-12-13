@@ -180,15 +180,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 13 Dec 2026; ledger: project files parenting/5-12y/saved-2026-12-13.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "aap-safety-8-years", file: "aap_safety-8-years.html" },
-  { id: "aap-safety-10-years", file: "aap_safety-10-years.html" },
-  { id: "rcn-dental-care-5-8", file: "rcn_dental-care-5-8-years.html" },
-  { id: "rcn-dental-care-9-11", file: "rcn_dental-care-9-11-years.html" },
-  { id: "rcn-school-age-sleep", file: "rcn_school-age-sleep.html" },
-  { id: "hpb-baby-teeth-falling-out", file: "hpb_when-baby-teeth-fall-out.html" },
-  { id: "kidshealth-teeth-5-to-18", file: "kidshealth_teeth-5-to-18.html" },
-  { id: "aep-cepillado-dientes", file: "aep_cepillado-dientes.html" },
-  { id: "se-1177-friska-tander", file: "1177_friska-tander-barn.html" },
-  { id: "hpb-prevent-tooth-decay", file: "hpb_prevent-tooth-decay.html" },
-  { id: "hpb-smile-for-life", file: "hpb_smile-for-life.html" },
+
 ];

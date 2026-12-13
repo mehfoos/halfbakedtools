@@ -14,7 +14,7 @@
 // with its own age heading takes that heading's range. Safeguard for wide bands (owner's decision, 6 Dec 2026):
 // SPANS, NOT_COUNTED and AGE_STATED, checked by the test. Raising Children Network's friendship pages are for 5-8
 // years and its bullying pages for 5-11, so several points state an age.
-// Calls (for ../DECISIONS.md; detail in the quotes file): a new theme "friends" (PROPOSED_THEME); UNICEF's
+// Calls (for ../DECISIONS.md; detail in the quotes file): a new theme "friends" (added to themes.ts with this page); UNICEF's
 // cyberbullying interview with an outside academic is not counted; the AAP's 2009 shyness page is not used; SC1's
 // note gives the AAP's, the NJi's and Raising Children Network's views on when and how to involve the school (one body
 // each, so not "Bodies differ"). H3 is safety-related. 1177's bullying page isn't counted on D1 (repeated, but not
@@ -113,10 +113,7 @@ export const POINTS: Point[] = [
   {"id": "H4", "section": "help", "text": "If your child keeps bullying, they may need professional help to stop.", "says": {"AAP": ["aap-bullying"], "RCN": ["rcn-your-child-bullying"], "UNICEF": ["unicef-bullying"]}, "range": {"AAP": "no age given", "RCN": "5-11 years", "UNICEF": "no age given"}},
 ];
 
-// "friends" is a proposed new theme ("Friends and bullying"): it isn't in themes.ts yet, which the 6–12 months
-// work owns until its band is merged. Until then the sections are typed loosely here and cast in TOPIC.
-export const PROPOSED_THEME = { id: "friends", title: "Friends and bullying", blurb: "Making friends, falling out, and what to do about bullying" };
-export const SECTIONS: { id: Section; theme: ThemeId | "friends"; title: string; intro?: string }[] = [
+export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
   { id: "normal", theme: "normal", title: "Friends at this age", intro: "What bodies describe as usual between the fifth and 13th birthdays. Ages are given where bodies agree for only part of that time." },
   { id: "making", theme: "friends", title: "Making and keeping friends" },
   { id: "fallingout", theme: "friends", title: "Falling out and being left out" },
@@ -241,34 +238,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 13 Dec 2026; ledger: project files parenting/5-12y/saved-2026-12-13.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "rcn-supporting-friendships", file: "rcn_supporting-friendships.html" },
-  { id: "rcn-friends-faqs", file: "rcn_friends-faqs.html" },
-  { id: "rcn-school-bullying-helping", file: "rcn_school-bullying-helping.html" },
-  { id: "rcn-your-child-bullying", file: "rcn_your-child-bullying.html" },
-  { id: "rcn-school-age-behaviour", file: "rcn_school-age-behaviour.html" },
-  { id: "rcn-connecting-school-age", file: "rcn_connecting-with-your-school-age-child.html" },
-  { id: "aap-bullying", file: "aap_bullying.html" },
-  { id: "aap-cyberbullying", file: "aap_cyberbullying.html" },
-  { id: "aap-problems-with-peers", file: "aap_problems-with-peers.html" },
-  { id: "aap-back-to-school", file: "aap_back-to-school-tips.html" },
-  { id: "se-1177-utveckling-5-6-ar", file: "1177_barnets-utveckling-5-6-ar.html" },
-  { id: "se-1177-utveckling-6-7-ar", file: "1177_barnets-utveckling-6-7-ar.html" },
-  { id: "se-1177-utveckling-8-9-ar", file: "1177_barnets-utveckling-8-9-ar.html" },
-  { id: "se-1177-utveckling-10-12-ar", file: "1177_barnets-utveckling-10-12-ar.html" },
-  { id: "nji-kind-6-12-vriendschap-anderen", file: "nji_kind-6-12-vriendschap-anderen.html" },
-  { id: "nji-kind-6-12-vriendschap-groep", file: "nji_kind-6-12-vriendschap-groep.html" },
-  { id: "nji-kind-10-12-media", file: "nji_kind-10-12-media.html" },
-  { id: "nji-mijn-kind-wordt-gepest", file: "nji_mijn-kind-wordt-gepest.html" },
-  { id: "nji-mijn-kind-pest", file: "nji_mijn-kind-pest.html" },
-  { id: "nji-kind-doen-bij-pesten", file: "nji_kind-doen-bij-pesten.html" },
-  { id: "nji-kinderen-pesten-elkaar", file: "nji_kinderen-pesten-elkaar.html" },
-  { id: "unicef-bullying", file: "unicef_bullying.html" },
-  { id: "unicef-talk-school-bullying", file: "unicef_talk-school-bullying.html" },
-  { id: "unicef-mh-conversation-6-10", file: "unicef_mh-conversation-6-10.html" },
-  { id: "aep-bullying", file: "aep_bullying.html" },
-  { id: "aep-ciberacoso-prevencion", file: "aep_ciberacoso-prevencion.html" },
-  { id: "kidshealth-bullying", file: "kidshealth_bullying.html" },
-  { id: "se-1177-mobbning", file: "1177_mobbning.html" },
-  { id: "hpb-14-ways-mental-wellbeing", file: "hpb_14-ways-mental-wellbeing.html" },
-  { id: "hpb-building-resilience", file: "hpb_building-resilience.html" },
+
 ];

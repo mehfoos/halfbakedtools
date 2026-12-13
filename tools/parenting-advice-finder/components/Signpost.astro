@@ -64,6 +64,13 @@ const signpostLinks = (t: TopicModule, says: Says) => t.bodiesOf(says)
   </div>
 )}
 
+{sp.kind === "bedwetting" && (
+  <div class="signpost sans">
+    <p><strong>If bedwetting worries you or your child, talk to your doctor or practice nurse.</strong></p>
+    <p>Bedwetting and its treatment are outside this page's scope, so this site doesn't describe them. These bodies' own pages cover them: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+  </div>
+)}
+
 <style>
   .signpost { border-left: 4px solid var(--navy); padding: 4px 0 4px 12px; margin: 12px 0; font-size: 0.95rem; }
   .signpost p { margin: 4px 0; }

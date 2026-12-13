@@ -215,32 +215,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 13 Dec 2026; ledger: project files parenting/5-12y/saved-2026-12-13.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "rcn-screen-time-6-11", file: "rcn_healthy-screen-time-6-11-years.html" },
-  { id: "rcn-internet-safety-6-8", file: "rcn_internet-safety-6-8-years.html" },
-  { id: "rcn-internet-safety-9-11", file: "rcn_internet-safety-9-11-years.html" },
-  { id: "rcn-school-children-at-play", file: "rcn_school-children-at-play.html" },
-  { id: "rcn-homework", file: "rcn_homework.html" },
-  { id: "aap-5cs-school-age", file: "aap_5cs-school-age.html" },
-  { id: "aap-family-media-plan", file: "aap_family-media-plan-howto.html" },
-  { id: "aap-5cs-media-guidance", file: "aap_5cs-media-guidance.html" },
-  { id: "aap-cyberbullying", file: "aap_cyberbullying.html" },
-  { id: "aap-back-to-school", file: "aap_back-to-school-tips.html" },
-  { id: "se-1177-utveckling-5-6-ar", file: "1177_barnets-utveckling-5-6-ar.html" },
-  { id: "se-1177-utveckling-6-7-ar", file: "1177_barnets-utveckling-6-7-ar.html" },
-  { id: "se-1177-utveckling-8-9-ar", file: "1177_barnets-utveckling-8-9-ar.html" },
-  { id: "se-1177-utveckling-10-12-ar", file: "1177_barnets-utveckling-10-12-ar.html" },
-  { id: "cps-screen-use-school-age", file: "cps_screen-use-school-age.html" },
-  { id: "cps-social-media", file: "cps_social-media.html" },
-  { id: "aep-6-11-pantallas", file: "aep_6-11-pantallas.html" },
-  { id: "kidshealth-screen-time", file: "kidshealth_screen-time.html" },
-  { id: "kidshealth-screen-time-tips", file: "kidshealth_screen-time-tips.html" },
-  { id: "nji-kind-6-10-media", file: "nji_kind-6-10-media.html" },
-  { id: "nji-kind-10-12-media", file: "nji_kind-10-12-media.html" },
-  { id: "nji-regels-mediagebruik", file: "nji_regels-mediagebruik.html" },
-  { id: "hpb-foster-healthy-screen-use", file: "hpb_foster-healthy-screen-use.html" },
-  { id: "hpb-untangle-from-the-web", file: "hpb_untangle-from-the-web.html" },
-  { id: "hpb-what-every-parent-screen-time", file: "hpb_what-every-parent-screen-time.html" },
-  { id: "unicef-safe-online", file: "unicef_safe-online.html" },
-  { id: "unicef-cyberbullying", file: "unicef_cyberbullying.html" },
-  { id: "who-pa-sedentary-2020", file: "who_physical-activity-sedentary-2020.pdf" },
+
 ];

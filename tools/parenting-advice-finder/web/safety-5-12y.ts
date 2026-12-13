@@ -225,25 +225,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 13 Dec 2026; ledger: project files parenting/5-12y/saved-2026-12-13.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "aap-safety-6-years", file: "aap_safety-6-years.html" },
-  { id: "aap-safety-8-years", file: "aap_safety-8-years.html" },
-  { id: "aap-safety-10-years", file: "aap_safety-10-years.html" },
-  { id: "aap-bike-safety-myths", file: "aap_bike-safety-myths.html" },
-  { id: "aap-way-to-school", file: "aap_way-to-school.html" },
-  { id: "aap-back-to-school", file: "aap_back-to-school-tips.html" },
-  { id: "aap-home-alone", file: "aap_home-alone.html" },
-  { id: "aap-water-teens", file: "aap_water-safety-older-children.html" },
-  { id: "rcn-going-out-independently", file: "rcn_going-out-independently-children.html" },
-  { id: "rcn-home-alone", file: "rcn_home-alone.html" },
-  { id: "rcn-school-children-at-play", file: "rcn_school-children-at-play.html" },
-  { id: "se-1177-utveckling-5-6-ar", file: "1177_barnets-utveckling-5-6-ar.html" },
-  { id: "se-1177-utveckling-6-7-ar", file: "1177_barnets-utveckling-6-7-ar.html" },
-  { id: "se-1177-utveckling-8-9-ar", file: "1177_barnets-utveckling-8-9-ar.html" },
-  { id: "se-1177-utveckling-10-12-ar", file: "1177_barnets-utveckling-10-12-ar.html" },
-  { id: "cps-e-scooters-bikes", file: "cps_e-scooters-bikes.html" },
-  { id: "kidshealth-water-safety", file: "kidshealth_water-safety.html" },
-  { id: "hpb-home-safety-hazards", file: "hpb_home-safety-hazards.html" },
-  { id: "cps-physical-activity-children-youth", file: "cps_physical-activity-children-youth.html" },
-  { id: "nhs-physical-activity-5-18", file: "nhs_physical-activity-5-18.html" },
-  { id: "hpb-fitness-fun-for-kids", file: "hpb_fitness-fun-for-kids.html" },
+
 ];

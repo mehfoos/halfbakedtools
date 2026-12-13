@@ -211,25 +211,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 13 Dec 2026; ledger: project files parenting/5-12y/saved-2026-12-13.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "rcn-morning-routine", file: "rcn_morning-routine-for-school.html" },
-  { id: "rcn-talking-about-school", file: "rcn_talking-about-school.html" },
-  { id: "rcn-homework", file: "rcn_homework.html" },
-  { id: "rcn-school-refusal", file: "rcn_school-refusal.html" },
-  { id: "rcn-learning-school-years", file: "rcn_learning-school-years.html" },
-  { id: "rcn-relationship-with-school", file: "rcn_relationship-with-school.html" },
-  { id: "rcn-school-age-behaviour", file: "rcn_school-age-behaviour.html" },
-  { id: "aap-back-to-school", file: "aap_back-to-school-tips.html" },
-  { id: "aap-ten-tips-school", file: "aap_ten-tips-school-success.html" },
-  { id: "aap-problems-at-school", file: "aap_problems-at-school.html" },
-  { id: "aap-school-avoidance", file: "aap_school-avoidance.html" },
-  { id: "aap-reading-tips", file: "aap_reading-tips.html" },
-  { id: "se-1177-utveckling-5-6-ar", file: "1177_barnets-utveckling-5-6-ar.html" },
-  { id: "se-1177-utveckling-6-7-ar", file: "1177_barnets-utveckling-6-7-ar.html" },
-  { id: "se-1177-utveckling-8-9-ar", file: "1177_barnets-utveckling-8-9-ar.html" },
-  { id: "se-1177-utveckling-10-12-ar", file: "1177_barnets-utveckling-10-12-ar.html" },
-  { id: "se-1177-skolfranvaro", file: "1177_skolfranvaro.html" },
-  { id: "aep-6-11-colegio", file: "aep_6-11-colegio.html" },
-  { id: "cps-encouraging-reading", file: "cps_encouraging-reading.html" },
-  { id: "nji-kind-6-12-lezen", file: "nji_kind-6-12-lezen.html" },
-  { id: "hpb-exam-stress", file: "hpb_exam-stress-busting-tips.html" },
+
 ];

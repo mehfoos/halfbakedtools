@@ -207,21 +207,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 13 Dec 2026; ledger: project files parenting/5-12y/saved-2026-12-13.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "rcn-school-age-sleep", file: "rcn_school-age-sleep.html" },
-  { id: "rcn-sleep-relaxation", file: "rcn_sleep-relaxation.html" },
-  { id: "rcn-persistent-sleep-problems", file: "rcn_persistent-sleep-problems.html" },
-  { id: "rcn-screen-time-6-11", file: "rcn_healthy-screen-time-6-11-years.html" },
-  { id: "rcn-morning-routine", file: "rcn_morning-routine-for-school.html" },
-  { id: "aap-bedtime-routines-school-age", file: "aap_bedtime-routines-school-age.html" },
-  { id: "aap-sleep-and-health", file: "aap_sleep-and-health.html" },
-  { id: "aap-back-to-school", file: "aap_back-to-school-tips.html" },
-  { id: "aap-ten-tips-school", file: "aap_ten-tips-school-success.html" },
-  { id: "aap-5cs-school-age", file: "aap_5cs-school-age.html" },
-  { id: "se-1177-utveckling-6-7-ar", file: "1177_barnets-utveckling-6-7-ar.html" },
-  { id: "se-1177-utveckling-8-9-ar", file: "1177_barnets-utveckling-8-9-ar.html" },
-  { id: "se-1177-utveckling-10-12-ar", file: "1177_barnets-utveckling-10-12-ar.html" },
-  { id: "nji-puber-slapen", file: "nji_puber-slapen.html" },
-  { id: "aep-problemas-sueno", file: "aep_problemas-sueno.html" },
-  { id: "kidshealth-normal-sleep-primary", file: "kidshealth_normal-sleep-primary-school.html" },
-  { id: "kidshealth-bedtime-fading", file: "kidshealth_sleep-bedtime-fading.html" },
+
 ];
