@@ -7,8 +7,9 @@ averaged or merged, and the tool asks nothing about a child.
 
 ## Status and next (13 Dec 2026)
 
-- **School-age page (about 5 to 12 years), first pass built 13 Dec 2026 on branch `milestones-school-age`, waiting for
-  an independent check, then the owner's preview OK and merge:** `pages/school-age.astro`, data in `web/school-age.ts`
+- **School-age page (about 5 to 12 years), first pass built 13 Dec 2026 on branch `milestones-school-age`, independently
+  checked (F1–F9 applied, not re-checked; F10 extra topics are the owner's call), waiting for the owner's preview OK
+  and merge:** `pages/school-age.astro`, data in `web/school-age.ts`
   (scale 4 to 16 years, labelled in years). 8 topics the owner chose 13 Dec (each given an age by 3 or more bodies):
   losing the first baby tooth, staying dry at night, writing their own name, riding a bike, tying shoelaces, brushing
   teeth without help, skipping, catching a ball. 23 new owner's copies, 5 Parenting copies copied into the tool's
