@@ -1,4 +1,4 @@
-// The school-age page (about 5 to 12 years): each body's own age for 6 skills and 2 body changes, in its own row, with
+// The school-age page (about 5 to 12 years): each body's own age for 9 skills and 2 body changes, in its own row, with
 // what that age means. Same rules as web/milestones.ts: every row was read from the owner's copy (references.json),
 // rows are never merged, "what" is this site's paraphrase and a body's own short label is in double quotes. Ages are in
 // months, as on the other pages; the scale runs from 4 to 16 years and is labelled in years. seekAt = the ages in the
@@ -16,13 +16,13 @@ export const KINDS_SA: Record<Kind, { label: string; meaning: string }> = {
   normal: { label: "Normal range", meaning: "The ages between which the body says it is normal, or between which it says children differ (some at the first age, others not until the second). Where it also gives a usual age, that age is drawn as a dot." },
   should: { label: "Should be able", meaning: "An age from which the body says children should be able to do it." },
   share: { label: "Share still wetting", meaning: "The share of children the body says still wet the bed at each age drawn. These are not ages by which children are dry." },
-  seekonly: { label: "Seek-advice age only", meaning: "The body gives no age for the thing itself; the diamonds mark the ages in its line on when to get help." },
+  seekonly: { label: "Seek-advice age only", meaning: "The body gives no age for the thing itself from 5 years on (none at all, or only an age before 5, which the row names); the diamonds mark the ages in its line on when to get help." },
 };
 
 export type Group = "body" | "skills";
 export const GROUPS: Record<Group, { title: string; blurb: string }> = {
   body: { title: "Body changes", blurb: "Losing the first baby tooth and staying dry at night." },
-  skills: { title: "Skills", blurb: "Writing their name, riding a bike, tying shoelaces, brushing teeth without help, skipping and catching." },
+  skills: { title: "Skills", blurb: "Writing their name, riding a bike, tying shoelaces, doing up buttons, getting dressed, brushing teeth without help, hopping, skipping and catching." },
 };
 
 /** A school-age topic: the same shape as a milestone, grouped as a body change or a skill. */
@@ -104,6 +104,28 @@ export const SECTIONS_SA: SchoolSection[] = [
     noneRefs: ["hpb-health-booklet"],
   },
   {
+    id: "buttons", group: "skills", short: "Buttons", title: "Doing up buttons",
+    intro: "Doing up their own buttons. Ages before 5 years are not drawn here; they are named under the rows.",
+    rows: [
+      { body: CDC, age: "5 years", kind: "list", what: "\"Buttons some buttons\". CDC's lists stop at 5 years.", refs: ["cdc-milestone-checklists"], points: [60], general: "cdc" },
+      { body: RCN, age: "5 to 6 years", kind: "typ", what: "Its page for 5 to 6 years says fine motor skills are improving, which leads to more independence with things like using zips and buttons. It says the skill is improving, not that the child can do it. The sentence follows two about 6-year-olds, in a section that begins \"At 5 years\".", refs: ["rcn-development-5-6y"], range: [60, 72] },
+      { body: SE, age: "5 to 6 years", kind: "typ", what: "Doing up buttons (\"Knäpper knappar\") is listed among what is common at 5 to 6 years; the page also says the child can now do up buttons.", refs: ["se-1177-utveckling-5-6y"], range: [60, 72] },
+    ],
+    none: "Before 5 years: the American Academy of Pediatrics lists \"Unbuttons and buttons medium-size buttons\" at 4 to 5 years, and 1177 says doing up big buttons usually goes well at 4 to 5 years. CDC's list for 4 years has unbuttoning some buttons. Singapore's checklist for 4 to 6 years has dressing without help \"except for tying shoe laces, buttoning or zipping the back of dresses\" at 54 months (90% age), and no item for buttons.",
+    noneRefs: ["aap-milestones-4-5y", "se-1177-utveckling-4-5y", "cdc-milestone-checklists", "hpb-health-booklet"],
+  },
+  {
+    id: "dressing-alone", group: "skills", short: "Dressing", title: "Getting dressed without help",
+    intro: "Putting on their own clothes without help. Ages before 5 years are on the 2 to 5 years page and are named under the rows.",
+    rows: [
+      { body: AAP, age: "5 years", kind: "most", what: "At 5 years, children can tie knots and get dressed independently. From its checklist for the 5-year check-up, which also asks whether the child can get dressed and undressed independently; its 6-year checklist asks whether the child can get themselves dressed.", refs: ["aap-checkup-5y", "aap-checkup-6y"], points: [60] },
+      { body: SE, age: "5 to 6 years", kind: "typ", what: "Dressing themselves (\"Klär på sig själv\") is listed among what is common at 5 to 6 years; the page also says the child can now dress themselves.", refs: ["se-1177-utveckling-5-6y"], range: [60, 72] },
+      { body: RCN, age: "No age; seek advice at 6 to 8 years", kind: "seekonly", what: "Its pages for 5 to 6 and 6 to 8 years give no age for dressing.", refs: ["rcn-development-6-8y"], seek: "See the GP if at 6 to 8 years the child can't get dressed or undressed independently (its page on development at 6 to 8 years).", seekAt: [72, 96], undrawn: "no age for dressing" },
+    ],
+    none: "Before 5 years (on the 2 to 5 years page): the American Academy of Pediatrics lists dressing and undressing without assistance at 4 to 5 years; the Canadian Paediatric Society, dressing and undressing at 4 years; 1177, dressing in clothes without small, fiddly buttons at 4 to 5 years; Singapore, dressing completely without help (except laces, buttoning or zipping the back of dresses) at 54 months (90% age); CDC, putting on some clothes at 3 years.",
+    noneRefs: ["aap-milestones-4-5y", "cps-childs-development", "se-1177-utveckling-4-5y", "hpb-health-booklet", "cdc-milestone-checklists"],
+  },
+  {
     id: "brushing", group: "skills", short: "Brushing teeth", title: "Brushing teeth without help",
     intro: "Brushing all their teeth on their own. Bodies also say to keep watching or helping for some years; those are advice, not ages for the skill.",
     rows: [
@@ -115,12 +137,27 @@ export const SECTIONS_SA: SchoolSection[] = [
     noneRefs: ["bhc-teeth-development", "aap-losing-baby-teeth", "kidshealth-teeth-1-5", "se-1177-borsta-tander"],
   },
   {
+    id: "hopping", group: "skills", short: "Hopping", title: "Hopping on one foot",
+    intro: "Hopping on one foot. The American Academy of Pediatrics and the Welsh Government say \"hop\" without saying on one foot. Ages before 5 years are on the 2 to 5 years page and are named under the rows.",
+    rows: [
+      { body: CDC, age: "5 years", kind: "list", what: "\"Hops on one foot\". CDC's lists stop at 5 years.", refs: ["cdc-milestone-checklists"], points: [60], general: "cdc" },
+      { body: SE, age: "5 to 6 years; 6 to 7 years", kind: "typ", what: "Hopping on one leg (\"Hoppar på ett ben\") is listed among what is common at 5 to 6 years and again at 6 to 7 years.", refs: ["se-1177-utveckling-5-6y", "se-1177-utveckling-6-7y"], range: [60, 84] },
+      { body: WAL, age: "5 to 6 years", kind: "typ", what: "Between 5 and 6 years the child may be able to hop, dance, skip, jump with both feet, climb and walk steadily on low walls or beams.", refs: ["wales-child-5-7y"], range: [60, 72] },
+      { body: AAP, age: "6 years", kind: "typ", what: "Children of 6 years can typically balance on one foot, hop and skip around. From its checklist for the 6-year check-up.", refs: ["aap-checkup-6y"], points: [72] },
+      { body: RCN, age: "No age; seek advice at 6 to 8 years", kind: "seekonly", what: "Its pages for 5 to 6 and 6 to 8 years give no age for hopping.", refs: ["rcn-development-6-8y"], seek: "See the GP if at 6 to 8 years the child can't skip, hop or jump (its page on development at 6 to 8 years).", seekAt: [72, 96], undrawn: "no age for hopping" },
+      { body: HSE, age: "Seek advice at 5 years", kind: "seekonly", what: "Its own age for hopping is before 5: by 4 years the child will be able to hop (it does not say on one foot). That age is on the 2 to 5 years page, not drawn here.", refs: ["hse-milestones-3-5y"], seek: "Contact the GP or public health nurse if by 5 years the child cannot hop 5 times on 1 leg, or cannot stand on 1 leg for 5 seconds (its list for 5 years).", seekAt: [60], undrawn: "its age for hopping is before 5" },
+    ],
+    none: "Before 5 years: Singapore's checklist for 4 to 6 years has hopping at least 2 times in a row on one foot without support at 53.5 months (90% age), printed p. 39.",
+    noneRefs: ["hpb-health-booklet"],
+  },
+  {
     id: "skipping", group: "skills", short: "Skipping", title: "Skipping",
     intro: "Skipping along, a step and a hop on each foot in turn. Jumping rope is different, and fewer than three of these bodies give an age for it.",
     rows: [
       { body: RCN, age: "5 years", kind: "most", what: "At 5 years the child can skip.", refs: ["rcn-development-5-6y"], points: [60], seek: "See the GP if at 6 to 8 years the child can't skip, hop or jump (its page on development at 6 to 8 years).", seekAt: [72, 96] },
       { body: AAP, age: "6 years", kind: "typ", what: "Children of 6 years can typically balance on one foot, hop and skip around. From its checklist for the 6-year check-up.", refs: ["aap-checkup-6y"], points: [72] },
       { body: WAL, age: "5 to 6 years", kind: "typ", what: "Between 5 and 6 years the child may be able to hop, dance, skip, jump with both feet, climb and walk steadily on low walls or beams.", refs: ["wales-child-5-7y"], range: [60, 72] },
+      { body: HSE, age: "By 5 years", kind: "most", what: "Most children reach its milestones for 5 years by then; its list says the child will be able to skip.", refs: ["hse-milestones-3-5y"], points: [60] },
     ],
     none: "",
   },

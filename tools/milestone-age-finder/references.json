@@ -490,7 +490,7 @@
       "post": "HSE.ie (Ireland). Page last reviewed 27 Jun. 2025; next review due 27 Jun. 2028.",
       "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/3-5-years/",
       "licence": "Not yet checked",
-      "usedFor": "2 to 5 years: HSE's milestones by 3, 4 and 5 years and its contact-your-GP lines",
+      "usedFor": "2 to 5 years: HSE's milestones by 3, 4 and 5 years and its contact-your-GP lines; school age: skipping by 5 years and its hopping line at 5 years",
       "accessed": "2026-12-07",
       "ownerCopy": [
         {
@@ -524,7 +524,7 @@
       "post": "HealthyChildren.org (US). Last updated 4 Apr. 2023.",
       "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Developmental-Milestones-4-to-5-Year-Olds.aspx",
       "licence": "© American Academy of Pediatrics",
-      "usedFor": "2 to 5 years: milestones, 4 to 5 years",
+      "usedFor": "2 to 5 years: milestones, 4 to 5 years; school age: buttons and dressing before 5 years, named under the rows",
       "accessed": "2026-12-07",
       "ownerCopy": [
         {
@@ -541,7 +541,7 @@
       "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
       "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-4-5-ar/",
       "licence": "Not yet checked",
-      "usedFor": "2 to 5 years: what is common at 4 to 5 years",
+      "usedFor": "2 to 5 years: what is common at 4 to 5 years; school age: buttons and dressing before 5 years, named under the rows",
       "accessed": "2026-12-07",
       "ownerCopy": [
         {
@@ -796,7 +796,7 @@
       "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
       "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-6-7-ar/",
       "licence": "Not yet checked",
-      "usedFor": "School age: teeth, own name, bike, shoelaces, catching",
+      "usedFor": "School age: teeth, own name, bike, shoelaces, catching, hopping",
       "accessed": "2026-12-13",
       "ownerCopy": [
         {
@@ -813,7 +813,7 @@
       "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
       "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-5-6-ar/",
       "licence": "Not yet checked",
-      "usedFor": "School age: dry at night, own name, bike, shoelaces, catching",
+      "usedFor": "School age: dry at night, own name, bike, shoelaces, catching, hopping, buttons, dressing",
       "accessed": "2026-12-13",
       "ownerCopy": [
         {
@@ -898,7 +898,7 @@
       "post": "raisingchildren.net.au (Australia). Last updated or reviewed 6 Nov. 2025.",
       "url": "https://raisingchildren.net.au/school-age/development/development-tracker/5-6-years",
       "licence": "Not yet checked",
-      "usedFor": "School age: night wetting, own name, bike, shoelaces, skipping, catching",
+      "usedFor": "School age: night wetting, own name, bike, shoelaces, skipping, catching, buttons",
       "accessed": "2026-12-13",
       "ownerCopy": [
         {
@@ -915,7 +915,7 @@
       "post": "raisingchildren.net.au (Australia). Last updated or reviewed 6 Nov. 2025.",
       "url": "https://raisingchildren.net.au/school-age/development/development-tracker/6-8-years",
       "licence": "Not yet checked",
-      "usedFor": "School age: night wetting, brushing teeth, skipping, catching",
+      "usedFor": "School age: night wetting, brushing teeth, skipping, catching, hopping and dressing (seek lines)",
       "accessed": "2026-12-13",
       "ownerCopy": [
         {
@@ -966,7 +966,7 @@
       "post": "Parenting. Give it time., gov.wales (Wales). No date on the page.",
       "url": "https://www.gov.wales/parenting-give-it-time/your-childs-development/your-child-5-7-years",
       "licence": "Not yet checked",
-      "usedFor": "School age: teeth (no age), own name, bike, shoelaces, skipping, catching",
+      "usedFor": "School age: teeth (no age), own name, bike, shoelaces, skipping, catching, hopping",
       "accessed": "2026-12-13",
       "ownerCopy": [
         {
@@ -1000,7 +1000,7 @@
       "post": "HealthyChildren.org (USA). Last updated 24 Jul. 2023.",
       "url": "https://www.healthychildren.org/English/ages-stages/Your-Childs-Checkups/Pages/your-checkup-checklist-6-years-old.aspx",
       "licence": "Not yet checked",
-      "usedFor": "School age: skipping",
+      "usedFor": "School age: skipping, hopping, getting dressed (question only)",
       "accessed": "2026-12-13",
       "ownerCopy": [
         {
@@ -1091,6 +1091,23 @@
         {
           "file": "nhs_taking-care-of-childrens-teeth.html",
           "sha256": "1af5afde5c2076176ec23f185ff91dbd2833eccbf5c4d2e27679b6fe64f54c0c"
+        }
+      ]
+    },
+    {
+      "id": "aap-checkup-5y",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Your Checkup Checklist: 5 Years Old",
+      "style": "quoted",
+      "post": "HealthyChildren.org (USA). Last updated 23 Jun. 2023.",
+      "url": "https://www.healthychildren.org/English/ages-stages/Your-Childs-Checkups/Pages/your-checkup-checklist-5-years-old.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "School age: getting dressed without help",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "aap_checkup-checklist-5-years.html",
+          "sha256": "3be86be7948a7777f0e371654845b47ed3347bfc2dfe4981f994a821b4a312c9"
         }
       ]
     }
