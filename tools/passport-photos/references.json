@@ -1,0 +1,107 @@
+{
+  "_comment": "This tool's references, in citation order. Rules: AGENTS.md, \"Sources\".",
+  "sources": [
+    {
+      "id": "gov-uk-printed",
+      "pre": "HM Passport Office, GOV.UK,",
+      "title": "Photos for passports: printed photos",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.gov.uk/photos-for-passports/photo-requirements",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "UK passport printed photo: size, head size, background, no software changes",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "govuk_photos-for-passports-printed.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "gov-uk-digital",
+      "pre": "HM Passport Office, GOV.UK,",
+      "title": "Photos for passports: digital photos",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.gov.uk/photos-for-passports",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "UK passport digital photo: pixels, file size, no cropping, background, no software changes",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "govuk_photos-for-passports-digital.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "us-state-photos",
+      "pre": "U.S. Department of State, Bureau of Consular Affairs,",
+      "title": "Passport photos",
+      "style": "quoted",
+      "post": "",
+      "url": "https://travel.state.gov/content/travel/en/passports/how-apply/photos.html",
+      "licence": "US government work, free to read",
+      "usedFor": "US passport photo: size, head size, background, no software changes",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "usstate_passport-photos.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "canada-passport-photos",
+      "pre": "Government of Canada,",
+      "title": "Passport photo requirements",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html",
+      "licence": "Government of Canada terms and conditions, free to read",
+      "usedFor": "Canadian passport printed photos: size, head size, background, no changes, commercial photographer",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "canada_passport-photo-requirements.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mediapipe-facelandmarker-card",
+      "pre": "Google, LiteRT community,",
+      "title": "MediaPipe-FaceLandmarker (model card)",
+      "style": "quoted",
+      "post": "Hugging Face",
+      "url": "https://huggingface.co/litert-community/MediaPipe-FaceLandmarker",
+      "licence": "Apache-2.0",
+      "usedFor": "The face points model: licence and intended uses",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "mediapipe_face-landmarker-model-card.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mediapipe-selfie-card",
+      "pre": "Google, LiteRT community,",
+      "title": "MediaPipe-ImageSegmenter-Selfie-Multiclass (model card)",
+      "style": "quoted",
+      "post": "Hugging Face",
+      "url": "https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass",
+      "licence": "Apache-2.0",
+      "usedFor": "The person outline model: licence and intended uses",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "mediapipe_selfie-multiclass-model-card.html",
+          "pending": true
+        }
+      ]
+    }
+  ]
+}

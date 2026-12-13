@@ -1,0 +1,21 @@
+{
+  "slug": "passport-photos",
+  "name": "Passport and ID photos",
+  "summary": "Crop a photo to the official size for a passport or other document, check the head size, and make a print sheet or a file to upload. Everything is done inside your browser: your photo is never uploaded.",
+  "tagline": "Passport-size photos and print sheets, made on your device.",
+  "order": 2,
+  "topic": "Documents",
+  "status": "alpha",
+  "health": false,
+  "added": "2026-12-13",
+  "pages": [
+    { "page": "index", "label": "Make a photo" },
+    { "page": "methods", "label": "Methods and sources" }
+  ],
+  "vendor": {
+    "mediapipe/wasm/vision_wasm_internal.js": "@mediapipe/tasks-vision/wasm/vision_wasm_internal.js",
+    "mediapipe/wasm/vision_wasm_internal.wasm": "@mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm",
+    "mediapipe/wasm/vision_wasm_nosimd_internal.js": "@mediapipe/tasks-vision/wasm/vision_wasm_nosimd_internal.js",
+    "mediapipe/wasm/vision_wasm_nosimd_internal.wasm": "@mediapipe/tasks-vision/wasm/vision_wasm_nosimd_internal.wasm"
+  }
+}

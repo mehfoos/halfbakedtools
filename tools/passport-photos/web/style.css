@@ -1,0 +1,17 @@
+.pp .step { margin: 1.2em 0; }
+.pp h2 { font-size: 1.1rem; margin: 1em 0 0.4em; }
+.pp label { display: inline-flex; align-items: center; gap: 0.4em; margin: 0.2em 1em 0.2em 0; }
+.pp #pp-adjust label, .pp fieldset label { display: flex; }
+.pp input[type="range"] { flex: 1; min-width: 8em; }
+.pp input[type="number"] { width: 5em; }
+.pp .row { display: flex; flex-wrap: wrap; gap: 0.3em 0.8em; align-items: center; }
+.pp .button, .pp button { display: inline-block; padding: 0.45em 0.9em; border: 1px solid var(--navy); border-radius: 4px; background: var(--beige); color: var(--navy); font: inherit; cursor: pointer; }
+.pp .frame-wrap { display: inline-block; border: 1px solid var(--line); line-height: 0; touch-action: none; }
+.pp canvas#pp-view { width: min(320px, 100%); cursor: grab; }
+.pp canvas.sheet { width: min(320px, 100%); border: 1px solid var(--line); }
+.pp .rules ul { margin: 0.4em 0; padding-left: 1.2em; }
+.pp fieldset { border: 0; padding: 0; margin: 0; }
+.pp fieldset:disabled { opacity: 0.5; }
+.pp .sw { display: inline-block; width: 1em; height: 1em; border: 1px solid var(--line); vertical-align: middle; }
+.pp details summary { cursor: pointer; font-weight: 700; margin: 0.6em 0; }
+.pp [hidden] { display: none !important; }

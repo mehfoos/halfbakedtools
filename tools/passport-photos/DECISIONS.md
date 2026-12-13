@@ -1,0 +1,14 @@
+# Decisions
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-12-13 | Tool added under Documents, slug `passport-photos`. | Owner's request: a local-only passport photo editor covering the features of common phone apps. |
+| 2026-12-13 | Background and tone changes are offered but start switched off; where the official page forbids software edits, its words are shown beside them with the citation. | Owner's choice on the plan card. The UK, US and Canada pages forbid altering the photo. |
+| 2026-12-13 | Each preset shows the date its page was read and asks the visitor to check the official page. | Owner: rules change, so visitors should check them, with links to the sources used. |
+| 2026-12-13 | MediaPipe Tasks Vision 0.10.35, not 1.x. | 1.0.0 and later send usage reports to Google every minute; the site promises no analytics. |
+| 2026-12-13 | The two model files are committed in `public/models/` (about 20 MB). | They aren't on npm; committing them keeps the build offline and the files fixed (SHA-256 in a test). |
+| 2026-12-13 | Person outline from the multi-class selfie model (16 MB), not the small Selfie Segmenter (0.25 MB), with the outline sharpened between 0.3 and 0.7. | Side by side on a test portrait, the small model left patches of the old background above the hair and at the shoulders; the multi-class one, sharpened, left a clean edge. |
+| 2026-12-13 | Ruled out @imgly/background-removal (AGPL-3.0), BRIA RMBG (non-commercial), @vladmandic/human-models (no per-model licences). | Licences. |
+| 2026-12-13 | The head is centred from top to bottom in the frame by default. | None of the first presets' pages gives a head position; the visitor can move it. |
+| 2026-12-13 | No sample photos and no printing cost estimates. | Sample photos would need people's pictures and licences; costs have no source. |
+| 2026-12-13 | A flag before each country name, as an emoji. | Owner asked for flags to help find countries. A list option can only hold text, so emoji rather than images; systems without flag emoji (such as Windows) show the two-letter country code instead. |

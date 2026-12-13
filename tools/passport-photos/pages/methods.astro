@@ -1,0 +1,78 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import { PRESETS } from "../web/presets.ts";
+import { PAPERS } from "../web/layout.ts";
+import pkg from "../../../package.json";
+const { cite } = referencesFor(references);
+const mp = pkg.dependencies["@mediapipe/tasks-vision"];
+const base = import.meta.env.BASE_URL;
+---
+<ToolLayout slug="passport-photos" page="methods">
+  <h1>Methods and sources</h1>
+
+  <h2>Inputs and defaults</h2>
+  <ul class="prose">
+    <li><strong>Document:</strong> one of the presets below, or a custom width and height (10 to 200 mm). The first preset is the default.</li>
+    <li><strong>Photo:</strong> any picture your browser can open. It is scaled down to at most 3,000 pixels on its long side for the work below.</li>
+    <li><strong>Head size:</strong> starts at the middle of the official chin-to-top-of-head range; for a custom size, at 70% of the photo's height (this site's choice). The Size slider runs from 4 mm below to 4 mm above the official range.</li>
+    <li><strong>Position:</strong> left or right and up or down, up to 10 mm each way; or drag the photo.</li>
+    <li><strong>Level the eyes:</strong> on. Turns the frame so the line between the eyes is level.</li>
+    <li><strong>Background and brightness:</strong> off. Background colours offered: white (#ffffff), off-white (#f4f4ef), light grey (#dcdcdc), cream (#f2ead6), or any colour; these shades are this site's choice, not official values.</li>
+    <li><strong>Resolution:</strong> 300 dots per inch, or 600.</li>
+    <li><strong>Print sheet:</strong> 4 × 6 in paper, 2 mm between photos, at least 3 mm from the paper's edge, as many photos as fit, cutting lines on. Papers: {PAPERS.map((p) => p.label).join(", ")}.</li>
+  </ul>
+
+  <h2>Data</h2>
+  <p>Each preset's values are copied from the government's own page, with the page's words kept beside each value in <code>web/presets.ts</code>. The tool shows the date each page was read and links to it. Rules change, so check the official page before using a photo.</p>
+  <table class="small">
+    <thead><tr><th>Preset</th><th>Size (mm)</th><th>Chin to top of head (mm)</th><th>Other</th><th>Source</th></tr></thead>
+    <tbody>
+      {PRESETS.map((p) => (
+        <tr>
+          <td>{p.country}: {p.document}</td>
+          <td>{p.widthMm ? `${p.widthMm} × ${p.heightMm}` : "not cropped"}</td>
+          <td>{p.headMm ? `${p.headMm[0]} to ${p.headMm[1]}` : "not given"}</td>
+          <td>{[p.minPx && `at least ${p.minPx.w} × ${p.minPx.h} px`, p.fileKB && `file ${p.fileKB.min ?? 0} KB to ${p.fileKB.max} KB`, p.noEdits && "no software changes"].filter(Boolean).join("; ")}</td>
+          <td><Fragment set:html={cite(p.source)} /> read {p.read}{p.verified ? `, checked ${p.verified}` : ", not yet checked against a saved copy"}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>File sizes: the pages don't say whether a kilobyte is 1,000 or 1,024 bytes, so the tool uses the stricter reading of each limit: a largest size counts 1,000 bytes per KB (10 MB = 10,000,000 bytes) and a smallest size counts 1,024 (50 KB = 51,200 bytes). A file meeting both meets them under either reading.</p>
+
+  <h2>How it works</h2>
+  <ol class="prose">
+    <li><strong>Face points.</strong> MediaPipe's Face Landmarker <Fragment set:html={cite("mediapipe-facelandmarker-card")} /> finds 478 points on the face. Each eye's centre is the average of the points MediaPipe lists as that eye's outline; the chin is the point of MediaPipe's face outline lying furthest below the line between the eyes.</li>
+    <li><strong>Top of the head.</strong> MediaPipe's multi-class selfie segmentation model <Fragment set:html={cite("mediapipe-selfie-card")} /> gives each pixel a value from 0 to 1 for how likely it is to be background; the person outline is 1 minus that value. From the point midway between the eyes, the tool walks upwards (square to the eye line) along five lines spaced a quarter of the eye distance apart, and takes the highest point still inside the outline (value 0.5 or more) before three pixels in a row fall outside it. Hair counts as part of the head. If the outline runs off the top of the picture, the top of the head is unknown and the size isn't measured.</li>
+    <li><strong>Frame.</strong> Head height in the photo, in pixels = distance from the chin to the top of the head, square to the eye line. Scale = that height ÷ the chosen head height in mm. The frame is centred across on the midpoint between the eyes, and from top to bottom on the midpoint between chin and top of head (this site's choice: none of these pages gives a head position). Worked example: chin 600 pixels below the top of the head, UK printed photo, head 31.5 mm: 600 ÷ 31.5 = 19.05 pixels per mm, so the 35 × 45 mm frame covers 667 × 857 pixels of the photo.</li>
+    <li><strong>Output.</strong> Pixels = mm ÷ 25.4 × dots per inch, rounded: 35 mm at 300 dpi is 413 pixels. JPG files are saved at quality 0.92; where a preset has a largest file size, quality is lowered in steps of 0.05 (to 0.5 at worst) until the file fits, and where it has a smallest, quality 1 is tried if needed. The UK digital preset isn't cropped: the original photo is saved as JPG at full size, or the edited one at up to 3,000 pixels.</li>
+    <li><strong>Background.</strong> The outline is first sharpened (values up to 0.3 become 0, from 0.7 become 1, a smooth S-curve between), then softened with a box blur (radius 1 pixel per 1,000 pixels of the photo's long side), then each pixel becomes photo × outline value + colour × (1 − outline value).</li>
+    <li><strong>Brightness, contrast, colour strength</strong> (each −100 to 100): colour strength moves each colour channel towards or away from the pixel's grey value (0.2126 red + 0.7152 green + 0.0722 blue) by a factor 1 + s/100; contrast moves it towards or away from mid-grey by 1 + c/100; brightness adds b/100 × 63.75 (up to a quarter of full scale).</li>
+    <li><strong>Print sheet.</strong> Columns = ⌊(paper width − 2 × margin + gap) ÷ (photo width + gap)⌋, rows likewise; the paper is tried both ways round and the way fitting more photos is used (upright on a tie). The grid is centred. The PDF page is the paper's exact size, so print it at 100%.</li>
+  </ol>
+
+  <h2>Missing data, assumptions and exclusions</h2>
+  <ul class="prose">
+    <li>Where a page doesn't give a value (for example the head size for UK digital photos), the tool says "not given" and checks nothing for it.</li>
+    <li>Not checked by the tool: expression, glasses, lighting, shadows, focus, how recent the photo is, or anything else on the official pages beyond size, head height, pixels and file size.</li>
+    <li>No sample photos and no printing costs.</li>
+  </ul>
+
+  <h2>What has been checked</h2>
+  <p>The preset values were read from the live official pages on 13 December 2026. They are labelled "Not yet checked" until each quote has been compared word for word with a saved copy of the page. Calculations are covered by tests in <code>web/*.test.ts</code>, including one proving the page's own code has no way of sending data and one checking the model files' SHA-256.</p>
+
+  <h2>Limitations</h2>
+  <ul class="prose">
+    <li>The person outline is worked out at 256 × 256 pixels and enlarged, so edges around hair are soft and can be wrong; the green lines show where the chin and top of the head were found so you can judge them.</li>
+    <li>A size that is "within the range" here doesn't mean an office will accept the photo.</li>
+    <li>Some documents need a photo taken by a professional or sent to the office digitally; such rules are shown where the page gives them.</li>
+  </ul>
+
+  <h2>Software</h2>
+  <p>Face points and outline: MediaPipe Tasks Vision {mp} (Apache-2.0), run in your browser from files on this site, with the Face Landmarker and multi-class selfie segmentation models (Apache-2.0). Version 1.0.0 and later of MediaPipe send usage reports to Google, so this older version, which doesn't, is used. PDF: pdf-lib (MIT). <a href={`${base}tools/passport-photos/licenses/mediapipe-LICENSE.txt`}>MediaPipe licence</a>.</p>
+
+  <h2>Changes</h2>
+  <ul class="prose small"><li><strong>13 Dec 2026:</strong> first version.</li></ul>
+</ToolLayout>
