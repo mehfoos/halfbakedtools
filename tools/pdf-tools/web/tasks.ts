@@ -27,6 +27,7 @@ export type Task = {
   suffix: string;               // added to the default output name so it differs from the original's ("report-merged")
   tag: string;                  // short label drawn on the task's icon
   selectAll?: boolean;          // pages start out all selected (when the selection only says "which pages this applies to")
+  online?: boolean;             // website only: left out of the offline copy, whose tile links to the website instead
 };
 
 /** Whether a task needs the page-by-page view. Tasks that act on whole files (Compress, Split, Protect, ...) show a
@@ -86,6 +87,8 @@ export const TASKS: Task[] = [
     parts: ["compare"], formats: ["pdf"], which: "all", action: "Compare", suffix: "comparison", tag: "⇆" },
   { slug: "text-to-pdf", name: "Text to PDF", blurb: "Turn plain text into a PDF: type or paste it, or open a text file. No formatting, just the words laid out on pages.", group: "Convert to PDF", accept: "pdf",
     pick: "Open a text file", hint: "", parts: [], formats: ["pdf"], which: "all", action: "Save as PDF", suffix: "text", tag: "TXT" },
+  { slug: "office-to-pdf", name: "Word, Excel, PowerPoint to PDF", blurb: "Turn Word documents, Excel spreadsheets and PowerPoint presentations (and OpenDocument files) into PDFs, using LibreOffice running in your browser.", group: "Convert to PDF", accept: "pdf",
+    pick: "Select Office files", hint: "", parts: [], formats: ["pdf"], which: "all", action: "Convert to PDF", suffix: "converted", tag: "DOC", online: true },
   { slug: "fill-forms", name: "Fill in PDF forms", blurb: "Type into the fillable fields of a PDF form, tick its boxes, choose from its lists, and save the filled copy.", group: "Edit", accept: "pdf",
     pick: "Select a PDF form", hint: "Fill in the fields listed here, or tap or click a field on the form to go to it; the form is redrawn as you go. This needs fillable fields: for a scan, or a form that is only lines and boxes, use Edit PDF.",
     parts: ["forms"], formats: ["pdf"], which: "all", action: "Save filled form", suffix: "filled", tag: "☑" },
@@ -149,8 +152,7 @@ export const WORKSPACE: Task = {
 /** Planned and not built yet. Shown on the home grid, clearly marked, so nobody hunts for them. Each will only be
  *  added if it can be done entirely on the visitor's device. See ROADMAP.md for the order. */
 export const NOT_BUILT: { name: string; tag: string; group: Group }[] = [
-  { name: "Word to PDF", tag: "DOC", group: "Convert to PDF" }, { name: "PowerPoint to PDF", tag: "PPT", group: "Convert to PDF" },
-  { name: "Excel to PDF", tag: "XLS", group: "Convert to PDF" }, { name: "HTML file to PDF", tag: "WEB", group: "Convert to PDF" },
+  { name: "HTML file to PDF", tag: "WEB", group: "Convert to PDF" },
 ];
 
 /** Things other PDF sites offer that can't be done without sending files to a server, so this tool won't offer them. */

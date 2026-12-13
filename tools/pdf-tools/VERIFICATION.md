@@ -38,6 +38,39 @@ What the tool relies on, what it was checked against, and when.
 
 ## Behaviour: end-to-end run in a browser
 
+Word, Excel, PowerPoint to PDF, 2026-12-13: headless Chrome 158 (Playwright 1.63) limited to 2 processor cores
+(`taskset`), a local static server sending no special headers (as GitHub Pages), a fresh browser profile per run
+(so the engine was downloaded each time), and three small files made in LibreOffice and python-pptx (a Word document
+with a heading, bold text and a table; a two-column spreadsheet; a two-slide presentation), converted one after
+another. A run counts as stuck when a file took over 40 to 90 seconds (normally 1 to 2).
+
+| Build | Runs with a stuck file |
+|---|---|
+| Branch `office-to-pdf` as left on 16 Nov (4 threads, service worker) | 6 of 20 (in 3 of 3 runs with 4 cores, none) |
+| The same with the server sending the isolation headers and no service worker | 4 of 10 (two in start-up, at "Initializing LibreOfficeKit") |
+| 16 threads | 1 of 12 |
+| 8 threads, with restart and retry (15 s limit) | 5 of 15, all on the first file; every one recovered on the second try, restart about 2.2 to 2.5 s |
+| 8 threads, 3-second pause after start-up, restart and retry | 0 of 12 |
+| This build on main (8 threads, 30 s limit), before the pause was added | 3 of 10; every file converted |
+| This build on main, as previewed (8 threads, pause, 30 s limit) | 1 of 15; all 45 files converted |
+
+Why it gets stuck, from pausing every thread through the Chrome DevTools Protocol while stuck: the engine's main
+thread (the converter's worker) waits inside `lok_documentLoad`, and LibreOffice's own main thread
+(`__main_argc_argv`, run in a background thread) waits too; with 4 threads, a fifth thread the engine had asked for
+existed but had never started, because a browser can't start a worker while the thread that asked for it is blocked.
+The same was reported upstream (matbeedotcom/libreoffice-document-converter, issue 19, open, no maintainer reply
+seen). Stalls with more threads have the same first two stacks; their cause inside the engine is not known.
+
+Also checked on the build as previewed: the PDFs read back with poppler 24.02 (`pdfinfo`, `pdftotext`, `pdffonts`):
+1 A4 page (Writer), 1 A4 page (Calc, with the sheet-name header and page footer the test file itself sets), 2 pages
+of 720 x 540 points (Impress); the text as typed; fonts embedded (Liberation Serif and Sans, Noto Sans, Carlito);
+producer "LibreOfficeDev 24.8.8.0.0". A `fetch` to another site from the page was refused; the page made no request
+to another site; it was cross-origin isolated; the Merge PDF page in the same browser was not controlled by the
+service worker and not isolated; "Remove the converter from this device" left no cache and no service worker; the
+offline copy's tile links to the website. Three files with the same name got "t.pdf", "t (2).pdf", "t (3).pdf".
+Not tried: Firefox, Safari, Edge, real phones, a real slow computer, large or complicated documents, password-protected
+files, and comparison with Microsoft Office's own PDFs.
+
 Make PDF look scanned, 2026-12-10: production build in headless Chrome (Playwright 1.63, desktop 1280 x 900 and
 Pixel 7 sizes), a generated three-page PDF (two A4 upright, one A4 sideways, text and coloured boxes). The preview
 drew in greyscale, black and white and colour with no script errors; the saved file was checked with poppler

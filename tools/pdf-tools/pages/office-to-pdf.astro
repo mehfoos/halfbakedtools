@@ -1,0 +1,61 @@
+---
+// Office files to PDF: its own page, because the converter (LibreOffice in the browser) is set up differently from
+// every other task. See web/officeui.ts, web/officeconv.ts and public/sw.js. Not in the offline copy.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { existsSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { CSP } from "../web/csp.ts";
+import { taskBySlug } from "../web/tasks.ts";
+import { OFFICE_INPUTS } from "../web/officeconv.ts";
+import "../web/task.css";
+const task = taskBySlug("office-to-pdf");
+const base = import.meta.env.BASE_URL;
+const home = `${base}tools/pdf-tools/`;
+const policy = import.meta.env.PROD ? CSP : "";
+// The engine's size as published, measured when the site is built.
+const lo = join(process.cwd(), "site", "public", "tools", "pdf-tools", "vendor", "lo");
+const megabytes = Math.round(["soffice.wasm.gz", "soffice.data.gz"].map((f) => (existsSync(join(lo, f)) ? statSync(join(lo, f)).size : 0)).reduce((a, b) => a + b, 0) / 1e6);
+const version = JSON.parse(readFileSync(join(process.cwd(), "node_modules", "@matbee", "libreoffice-converter", "package.json"), "utf8")).version as string;
+const accept = OFFICE_INPUTS.map((e) => `.${e}`).join(",");
+---
+<ToolLayout slug="pdf-tools" page={task.slug} title={`${task.name} · PDF tools`} description={`${task.blurb} Done inside your browser: your files are never uploaded.`}>
+  {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
+  <div id="pdftools" class="office" data-base={base} data-version={version}>
+    <section class="hero">
+      <h1>{task.name}</h1>
+      <p class="lede">{task.blurb}</p>
+      <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
+
+      <div id="oSetup" class="drop sans">
+        <button type="button" class="primary big" id="oEnable">Set up the converter</button>
+        <span class="small">The converter is LibreOffice, the free office suite, running inside this page. It is a large download, <strong>about {megabytes} MB</strong>, fetched from this site the first time you convert a file and then <strong>kept on this device</strong> (in this browser's storage for this site) until you remove it. Only the converter is kept, never your documents. Setting up also adds a small helper for this page (a "service worker") that the converter needs. Needs a computer; most phones and tablets can't run it.</span>
+      </div>
+
+      <div id="oConvert" hidden>
+        <div id="oDrop" class="drop sans">
+          <label class="button big" for="oPicker">Select Office files</label>
+          <input id="oPicker" class="sr-only" type="file" multiple accept={accept} />
+          <span class="small muted">or drop them here. Word (.docx, .doc), Excel (.xlsx, .xls, .csv), PowerPoint (.pptx, .ppt), OpenDocument (.odt, .ods, .odp) and .rtf.</span>
+        </div>
+      </div>
+      <p class="lock sans small"><strong>Your files stay on your device.</strong> They are converted by your own browser and are never uploaded. <a href={`${home}methods/`}>How this works, and how to check it</a>.</p>
+      <p id="oStatus" class="notice info small" role="status" aria-live="polite" hidden></p>
+      <ul id="oResults" class="sans results"></ul>
+      <p class="small sans"><a href={home}>All PDF tools</a><span id="oRemoveRow" class="muted"> · <button type="button" class="link small" id="oRemove">Remove the converter from this device</button></span></p>
+    </section>
+    <Caveat kind="alpha">The PDF is LibreOffice's rendering of your file, which is usually close to, but not always the same as, what Word, Excel or PowerPoint would show: fonts this device's copy of LibreOffice doesn't have are replaced, which can move line and page breaks. Check each PDF against the original.</Caveat>
+  </div>
+
+  <script>
+    import { startOffice } from "../web/officeui.ts";
+    const root = document.getElementById("pdftools")!;
+    startOffice(root, root.dataset.base!, root.dataset.version!);
+  </script>
+  <style is:global>
+    #pdftools.office .results { list-style: none; padding: 0; max-width: 40em; margin: 0.8em auto; text-align: left; }
+    #pdftools.office .results li { margin: 10px 0; overflow-wrap: anywhere; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+    #pdftools.office #oSetup .small { max-width: 34em; }
+    #pdftools.office button.link { background: none; border: 0; padding: 0; color: var(--navy); text-decoration: underline; cursor: pointer; font: inherit; }
+  </style>
+</ToolLayout>

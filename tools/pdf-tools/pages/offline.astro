@@ -119,7 +119,7 @@ const OFFLINE_CSP = [
 const built = new Date().toISOString().slice(0, 10);
 const id = (g: string) => g.replace(/\s+/g, "-");
 const taskHref = (s: string) => `#${s}`;
-const pageTasks = [...TASKS, WORKSPACE];
+const pageTasks = [...TASKS.filter((t) => !t.online), WORKSPACE];
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -146,7 +146,7 @@ const pageTasks = [...TASKS, WORKSPACE];
             <h2 id={`g-${id(g)}`}>{g}</h2>
             <ul class="tasks">
               {TASKS.filter((t) => t.group === g).map((t) => (
-                <li><a class="task" href={taskHref(t.slug)}><span class="ico" aria-hidden="true">{t.tag}</span><span class="name">{t.name}</span><span class="blurb">{t.blurb}</span></a></li>
+                <li><a class="task" href={t.online ? `${HOME}${t.slug}/` : taskHref(t.slug)}><span class="ico" aria-hidden="true">{t.tag}</span><span class="name">{t.name}</span><span class="blurb">{t.online ? "On the website only (it needs a large download)." : t.blurb}</span></a></li>
               ))}
               {NOT_BUILT.filter((t) => t.group === g).map((t) => (
                 <li><span class="task off"><span class="ico" aria-hidden="true">{t.tag}</span><span class="name">{t.name}</span><span class="blurb">Not built yet</span></span></li>

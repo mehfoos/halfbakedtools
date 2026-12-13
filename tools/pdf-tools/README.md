@@ -5,11 +5,17 @@ Everything runs in the visitor's browser. **No file content ever leaves the devi
 promise, and it is enforced (see "The no-upload guarantee" below).
 
 **Status: alpha.** The interface is task-first (one page per job), modelled on how ilovepdf.com works but in this
-site's theme. Compression, in-page editing and PDF to Word/PowerPoint/Excel/HTML are built; Word, PowerPoint, Excel and HTML files to PDF are not.
+site's theme. Compression, in-page editing, PDF to Word/PowerPoint/Excel/HTML and Word/Excel/PowerPoint to PDF are built; HTML files to PDF is not.
 **If you are continuing this work, start with [`ROADMAP.md`](ROADMAP.md).**
 
-## Status and next (5 Dec 2026)
+## Status and next (13 Dec 2026)
 
+- **Last change 13 Dec 2026 (owner approved a preview):** Word, Excel, PowerPoint to PDF
+  (`pages/office-to-pdf.astro`, `web/officeui.ts`, `web/officeconv.ts`, `public/sw.js`), LibreOffice 24.8 in
+  WebAssembly. The old "sometimes hangs" was a deadlock inside the engine, measured and mitigated (8 threads, a
+  3-second pause after start-up, restart and retry); see `DECISIONS.md` and `VERIFICATION.md`. Uses the site's
+  `tool.json` "vendorPatch" and "vendorGzip" and the copy of a tool's `public/` folder (`scripts/sync-data.mjs`).
+  Checked in headless Chrome only. Next: Safari, Firefox, phones, large documents.
 - **Offline copy (5 Dec 2026, owner approved):** `/tools/pdf-tools/offline/` is one HTML file (about 59 MB) holding
   every task, to save and run from disk; its policy blocks every connection. Linked as a download from the home page
   and the methods page. Left out to keep it small: OCR languages other than English
@@ -22,7 +28,7 @@ site's theme. Compression, in-page editing and PDF to Word/PowerPoint/Excel/HTML
 - **Earlier change 6 Dec 2026 (PR 20, owner approved):** a magnifier button on each page thumbnail opens that page larger in an overlay (Close, Esc or tap outside; Previous/Next and arrow keys). Checked in headless Chrome at desktop and Pixel 7 sizes, not on a real phone.
 - Earlier change 5 Dec 2026: on a phone, tapping a field on the form drawing opens it in a sheet at the bottom of the
   screen instead of scrolling down to the list. Centre/right text alignment was already done (25 Nov). Plan: `ROADMAP.md`.
-- **Next:** Office files to PDF (waiting, owner's call).
+- **Next:** after Office to PDF: other browsers and phones for it, and large real documents.
 - **Known gaps:** not tried on real phones (the field sheet was checked in headless Chrome at Pixel 7 size, which has
   no on-screen keyboard); page thumbnails don't show additions; only Merge tried in Firefox and WebKit; large
   real-world PDFs untested.
@@ -43,7 +49,10 @@ site's theme. Compression, in-page editing and PDF to Word/PowerPoint/Excel/HTML
 1. `web/csp.ts` is a Content-Security-Policy, set in a `<meta>` tag on the tool page (production builds), that makes
    the browser refuse connections to any other origin and all form submissions.
    **A page's policy does not bind workers started from a web address**, so every worker must be started from a
-   blob (see `web/render.ts`); then the policy covers the libraries too.
+   blob (see `web/render.ts`); then the policy covers the libraries too. The one exception is Word, Excel,
+   PowerPoint to PDF, whose engine starts its own workers from web addresses: there `public/sw.js`, a service
+   worker installed only when the visitor sets up the converter, adds the policy (and the isolation headers the
+   engine needs) as headers to those files and refuses requests to other sites; `privacy.test.ts` checks it.
 2. `web/privacy.test.ts` fails `npm test` (and so blocks deployment) if this tool's own code contains a network
    API, if its pages load anything from another site, or if the policy is weakened.
 3. Libraries are bundled from `node_modules`; PDF.js support files are copied by `scripts/sync-data.mjs` (the

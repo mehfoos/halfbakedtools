@@ -213,7 +213,7 @@ test("tasks: each has a page, a tool.json entry, a sensible default, and nothing
   assert.equal(new Set(ALL_TASKS.map((t) => t.slug)).size, ALL_TASKS.length);
   for (const t of ALL_TASKS) {
     assert.ok(existsSync(new URL(`pages/${t.slug}.astro`, dir)), `missing page for ${t.slug}`);
-    assert.match(readFileSync(new URL(`pages/${t.slug}.astro`, dir), "utf8"), t.slug === "text-to-pdf" ? /<TextTask \/>/ : new RegExp(`<Task task="${t.slug}" />`));   // the text page has its own component (it has no PDF pages to arrange)
+    assert.match(readFileSync(new URL(`pages/${t.slug}.astro`, dir), "utf8"), t.slug === "text-to-pdf" ? /<TextTask \/>/ : t.slug === "office-to-pdf" ? /startOffice\(/ : new RegExp(`<Task task="${t.slug}" />`));   // the text and Office pages have their own (no PDF pages to arrange)
     assert.equal(meta.pages.find((p) => p.page === t.slug)?.nav, false, `${t.slug} must be listed in tool.json with nav: false`);
     assert.ok(t.formats.length && t.action && t.pick && t.blurb);
     if (t.split) assert.ok(t.parts.includes("split"));
@@ -227,6 +227,23 @@ test("tasks: each has a page, a tool.json entry, a sensible default, and nothing
   assert.deepEqual(WORKSPACE.formats.length, 7);
   for (const t of ALL_TASKS) if (t.perFile) assert.ok(t.formats.length === 1 && t.formats[0] === "pdf" && !t.parts.includes("split"), "a task that saves each file on its own makes PDFs and doesn't split");
   assert.throws(() => taskBySlug("nope"));
+  assert.deepEqual(TASKS.filter((t) => t.online).map((t) => t.slug), ["office-to-pdf"], "only Office to PDF is left out of the offline copy");
+});
+
+// ---- Office files to PDF ----
+import { attemptSeconds, extensionOf, isOfficeFile, pdfName, uniqueName, MAX_ATTEMPTS } from "./officeconv.ts";
+test("office: time limits grow with file size and double on each retry; names", () => {
+  assert.equal(attemptSeconds(0, 1), 30);
+  assert.equal(attemptSeconds(1e6, 1), 50);
+  assert.equal(attemptSeconds(1e6, 2), 100);
+  assert.equal(attemptSeconds(5e5, 3), 160);
+  assert.throws(() => attemptSeconds(-1, 1)); assert.throws(() => attemptSeconds(10, 0));
+  assert.equal(MAX_ATTEMPTS, 3);
+  assert.equal(extensionOf("Report.DOCX"), "docx"); assert.equal(extensionOf("noext"), ""); assert.equal(extensionOf("a.b/c"), "");
+  assert.ok(isOfficeFile("a.xlsx") && isOfficeFile("b.ODP") && !isOfficeFile("c.pdf") && !isOfficeFile("docx"));
+  const taken = new Set<string>();
+  assert.deepEqual(["t.pdf", "T.pdf", "t.pdf", "u.pdf"].map((n) => uniqueName(n, taken)), ["t.pdf", "T (2).pdf", "t (3).pdf", "u.pdf"]);
+  assert.equal(pdfName("Q3 report.docx"), "Q3 report.pdf"); assert.equal(pdfName("slides.final.pptx"), "slides.final.pdf"); assert.equal(pdfName(".docx"), "document.pdf");
 });
 
 // ---- compression rules ----

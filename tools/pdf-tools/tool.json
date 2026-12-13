@@ -1,7 +1,7 @@
 {
   "slug": "pdf-tools",
   "name": "PDF tools",
-  "summary": "Merge, split, compress, reorder, rotate and resize PDFs, turn PDF pages into images or plain text, and turn images into a PDF. Everything is done inside your browser: your files are never uploaded.",
+  "summary": "Merge, split, compress, reorder, rotate and resize PDFs, turn PDF pages into images or plain text, turn images into a PDF, and turn Word, Excel and PowerPoint files into PDFs. Everything is done inside your browser: your files are never uploaded.",
   "tagline": "Merge, split, convert and edit PDFs without uploading them.",
   "order": 1,
   "topic": "Documents",
@@ -121,6 +121,11 @@
     {
       "page": "text-to-pdf",
       "label": "Text to PDF",
+      "nav": false
+    },
+    {
+      "page": "office-to-pdf",
+      "label": "Word, Excel, PowerPoint to PDF",
       "nav": false
     },
     {
@@ -269,6 +274,20 @@
     "tesseract/lang/cym.traineddata.gz": "@tesseract.js-data/cym/4.0.0_best_int/cym.traineddata.gz",
     "licenses/arimo-LICENSE.txt": "@fontsource/arimo/LICENSE",
     "licenses/tinos-LICENSE.txt": "@fontsource/tinos/LICENSE",
-    "licenses/cousine-LICENSE.txt": "@fontsource/cousine/LICENSE"
-  }
+    "licenses/cousine-LICENSE.txt": "@fontsource/cousine/LICENSE",
+    "lo": "@matbee/libreoffice-converter/wasm",
+    "lo-worker/browser.worker.global.js": "@matbee/libreoffice-converter/dist/browser.worker.global.js"
+  },
+  "vendorPatch": [
+    {
+      "file": "lo/soffice.js",
+      "from": "var pthreadPoolSize=4;",
+      "to": "var pthreadPoolSize=8;",
+      "why": "Start 8 engine threads up front instead of 4: a thread the engine asks for beyond those can't start while it waits for it, so conversion stalls (VERIFICATION.md, 13 Dec 2026; upstream issue 19)."
+    }
+  ],
+  "vendorGzip": [
+    "lo/soffice.wasm",
+    "lo/soffice.data"
+  ]
 }

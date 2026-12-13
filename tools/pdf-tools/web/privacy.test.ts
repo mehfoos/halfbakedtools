@@ -19,7 +19,9 @@ const OFFLINE_READER = "async fetch({ kind, filename }: { kind: string; filename
 
 test("pdf-tools: its code has no way of sending data over the network", () => {
   for (const f of [...read("web"), ...read("pages"), ...read("components")]) {
-    const hit = SENDERS.exec(f.name === "web/offline.ts" ? f.text.replace(OFFLINE_READER, "") : f.text);
+    // officeui.ts alone may install the service worker (public/sw.js, checked below); nothing else may mention one.
+    const text = f.name === "web/offline.ts" ? f.text.replace(OFFLINE_READER, "") : f.name === "web/officeui.ts" ? f.text.replace(/serviceWorker/g, "") : f.text;
+    const hit = SENDERS.exec(text);
     assert.equal(hit, null, `${f.name} contains "${hit?.[0]}"`);
   }
 });
@@ -54,6 +56,7 @@ test("pdf-tools: background workers are started from memory, so the security pol
   // contact another site; a worker started from a blob (code held in the page) was blocked.
   for (const f of read("web")) {
     assert.doesNotMatch(f.text, /workerSrc|\?worker\b|\?url["']/, `${f.name} must not start a worker from a web address`);
+    if (f.name === "web/officeui.ts") continue;   // its engine's workers get the policy as a header from public/sw.js instead
     for (const m of f.text.matchAll(/new\s+(?:Shared)?Worker\s*\(([^)]*)/g)) assert.match(m[1], /createObjectURL/, `${f.name}: start workers from a blob`);
   }
 });
@@ -72,4 +75,22 @@ test("pdf-tools: the single-file copy blocks every connection", () => {
   const csp = /const OFFLINE_CSP\s*=\s*\[([\s\S]*?)\]\.join/.exec(page)?.[1] ?? "";
   for (const rule of ["default-src 'none'", "connect-src blob: data:\"", "worker-src blob:", "form-action 'none'", "frame-src 'none'", "base-uri 'none'", "object-src 'none'"]) assert.ok(csp.includes(rule), `offline policy is missing: ${rule}`);
   assert.doesNotMatch(csp, /'self'|https?:|\*|unsafe-inline'[^;]*script|script-src[^"]*unsafe-inline|'unsafe-eval'/, "the offline copy must reach no address and allow only its own scripts");
+});
+
+test("pdf-tools: the Office service worker only talks to this site and adds the security policy to every file", () => {
+  const sw = readFileSync(join(DIR, "public", "sw.js"), "utf8");
+  const code = sw.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
+  assert.doesNotMatch(code.replace(/const ENGINE_POLICY = "[^"]+";/, ""), /https?:|\/\/[a-z0-9.-]+\.[a-z]{2,}/i, "sw.js must not name any web address");
+  assert.doesNotMatch(code, /XMLHttpRequest|sendBeacon|WebSocket|EventSource|importScripts|postMessage/, "sw.js must not use other ways of sending data");
+  assert.match(code, /if \(url\.origin !== self\.location\.origin\) \{ event\.respondWith\(Response\.error\(\)\); return; \}/, "requests to other sites must be refused");
+  assert.equal([...code.matchAll(/\bfetch\(/g)].length, 2, "sw.js fetches in exactly two places: the request as asked, and the packed engine file");
+  for (const h of ["Content-Security-Policy", "Cross-Origin-Opener-Policy", "Cross-Origin-Embedder-Policy"]) assert.ok(code.includes(`headers.set("${h}"`), `sw.js must set ${h}`);
+  const engine = /const ENGINE_POLICY = "([^"]+)"/.exec(sw)?.[1] ?? "";
+  assert.ok(engine.startsWith("default-src 'self' blob: data: ") && engine.includes("connect-src 'self' blob: data:"), "the engine's policy must limit everything to this site");
+  assert.doesNotMatch(engine, /https?:|wss?:|\*/, "the engine's policy must not allow any other site");
+  const office = readFileSync(join(DIR, "web", "officeui.ts"), "utf8");
+  assert.match(office, /csp=\$\{encodeURIComponent\(CSP\)\}/, "officeui.ts must hand the policy to the service worker");
+  assert.match(office, /const ready = \(\) => !!sw\?\.controller && self\.crossOriginIsolated === true;/, "the engine must not start without the service worker");
+  assert.match(office, /if \(!ready\(\)\) throw/);
+  assert.match(office, /const SCOPES = \["tools\/pdf-tools\/office-to-pdf\/", "tools\/pdf-tools\/vendor\/lo"\];/, "the service worker works for the Office page and the engine's files only");
 });
