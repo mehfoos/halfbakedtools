@@ -10,7 +10,7 @@ PDF tools: the pages can't send data and set a policy blocking other sites (`web
 - **Step 1 live** (13 Dec 2026, 08:00 UTC, owner approved): home grid (Edit a photo, Compress, Convert, Resize,
   Remove photo details), the editor (crop with shapes, rotate, flip, straighten; 12 sliders; text; undo, redo, hold
   to compare; save in any format with quality and width) and the four many-file pages.
-- **Step 2 built, not yet live** (waiting for the owner's OK of a preview): seven modes (Crop & rotate with
+- **Step 2 live** (13 Dec 2026, 08:24 UTC, owner approved): seven modes (Crop & rotate with
   perspective, Adjust with a white-balance picker, Filters with 13 looks and .cube colour tables, Text, Draw with
   pen, highlighter, arrow, box, solid hide, blur and pixelate, More tools with curves, colour bands, black and
   white, structure, dehaze, glow, grain and frame, Save).
