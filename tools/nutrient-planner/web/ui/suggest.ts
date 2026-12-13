@@ -223,8 +223,8 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
     const { input, avoided } = planInput(selected, app.targets(true), s, person);
     if (recipesUsed) {
       input.requireRecipe = true;
-      for (const f of input.foods) if (!f.recipeId) f.penalty = (f.penalty ?? 0) + LOOSE_FOOD_COST;
-      if (input.quickFoods) for (const f of input.quickFoods) if (!f.recipeId) f.penalty = (f.penalty ?? 0) + LOOSE_FOOD_COST;
+      // once per food: the common foods are the same objects in both lists (before 13 Dec 2026 they were charged twice)
+      for (const f of new Set([...input.foods, ...(input.quickFoods ?? [])])) if (!f.recipeId) f.penalty = (f.penalty ?? 0) + LOOSE_FOOD_COST;
     }
     notes.innerHTML = dataCaveat(app)
       + (childSkip ? aside(`The recipes are written for adult portions, so suggestions for children don't use recipes, even with "Only combinations that include a recipe" ticked.`) : "")
