@@ -1,6 +1,6 @@
 // Crop, rotate, flip, straighten and resize: the arithmetic only (pure, tested in Node).
 // Order: quarter turns and flips first, then straightening (a small rotation that zooms in just enough to leave
-// no empty corners), then the crop, then the output size.
+// no empty corners), then perspective (web/warp.ts), then the crop, then the output size.
 
 export type Rect = { x: number; y: number; w: number; h: number };
 export type Geometry = {
@@ -9,13 +9,15 @@ export type Geometry = {
   flipH: boolean; flipV: boolean;
   /** Straighten angle in degrees, -45 to 45, clockwise positive. */
   angle: number;
-  /** Crop as fractions (0-1) of the turned and straightened picture. */
+  /** Crop as fractions (0-1) of the turned, straightened and perspective-corrected picture. */
   crop: Rect;
+  /** Perspective (keystone) correction, -100 to 100 each (web/warp.ts). */
+  persp: { v: number; h: number };
 };
 export const FULL: Rect = { x: 0, y: 0, w: 1, h: 1 };
-export const NO_GEOMETRY: Geometry = { turns: 0, flipH: false, flipV: false, angle: 0, crop: FULL };
+export const NO_GEOMETRY: Geometry = { turns: 0, flipH: false, flipV: false, angle: 0, crop: FULL, persp: { v: 0, h: 0 } };
 
-export const isNeutral = (g: Geometry) => !g.turns && !g.flipH && !g.flipV && !g.angle && g.crop.x === 0 && g.crop.y === 0 && g.crop.w === 1 && g.crop.h === 1;
+export const isNeutral = (g: Geometry) => !g.turns && !g.flipH && !g.flipV && !g.angle && !g.persp.v && !g.persp.h && g.crop.x === 0 && g.crop.y === 0 && g.crop.w === 1 && g.crop.h === 1;
 
 /** Size after quarter turns. */
 export const turnedSize = (w: number, h: number, turns: number) => (turns % 2 ? { w: h, h: w } : { w, h });

@@ -26,6 +26,13 @@
 #ie .h-e { left: 100%; top: 50%; cursor: ew-resize; } #ie .h-w { left: 0; top: 50%; cursor: ew-resize; }
 #ie .textbox { position: absolute; box-sizing: border-box; border: 1px dashed rgba(255,255,255,0.9); outline: 1px dashed rgba(0,0,0,0.6); cursor: move; touch-action: none; }
 #ie .textbox.on { border: 2px solid #fff; outline: 2px solid var(--navy); }
+#ie .canvasbox .drawlayer { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+#ie .canvasbox.picking { cursor: crosshair; }
+#ie .filters { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; margin: 8px 0; }
+#ie .filter { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 4px; font-size: 0.85rem; }
+#ie .filter canvas { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 4px; display: block; }
+#ie .filter[aria-pressed="true"] { outline: 3px solid var(--navy); outline-offset: 1px; font-weight: 700; }
+#ie .curve { width: 260px; max-width: 100%; aspect-ratio: 1; touch-action: none; border: 1px solid var(--line-soft); background: #fff; display: block; margin: 8px 0; }
 #ie .panel { margin: 10px 0; min-height: 90px; }
 #ie .panel textarea { width: 100%; box-sizing: border-box; font: inherit; padding: 6px; }
 #ie .row, #iebatch .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 8px 0; }

@@ -1,18 +1,24 @@
-// The "Edit a photo" page: open one picture, crop and rotate, adjust, add text, then save in any format.
-// Edits are kept as a small description (web/render.ts, Edits) and drawn again from the original each time, so
-// nothing is lost until the picture is saved. Undo and redo step through those descriptions.
+// The "Edit a photo" page: open one picture, then crop and rotate, adjust, filters, text, draw, more tools (curves,
+// colour, details, frame), and save in any format. Edits are kept as a description (web/render.ts, Edits) and drawn
+// again from the original each time, so nothing is lost until the picture is saved. Undo and redo step through them.
 import { ACCEPT, WRITABLE, formatById, outName, type FormatId } from "./formats.ts";
-import { SLIDERS, NO_ADJUST, type Adjust } from "./adjust.ts";
+import { SLIDERS, NO_ADJUST, neutralise, type Adjust } from "./adjust.ts";
+import { NO_LOOK, BANDS, BAND_HUE, curveTable, parseCube, type Band, type BwFilter } from "./look.ts";
 import { NO_GEOMETRY, FULL, RATIOS, drag, fitRatio, turnedSize, clampRect, resizeTo, type Handle, type Rect } from "./geometry.ts";
-import { render, finishedSize, textBox, drawText, FONT_LABEL, type Edits, type TextItem } from "./render.ts";
+import { render, croppedSize, finishedSize, textBox, drawText, FONT_LABEL, type Edits, type TextItem } from "./render.ts";
+import { drawMark, MARK_LABEL, isArea, type Mark, type MarkKind } from "./marks.ts";
+import { NO_FRAME } from "./frame.ts";
+import { FILTERS, applyFilter } from "./filters.ts";
 import { open, save, download, scaled, Unsupported, MAX_PIXELS } from "./codec.ts";
 import { ENGINE_SIZE } from "./engine.ts";
 import { size } from "./target.ts";
 
-type Mode = "crop" | "adjust" | "text" | "save";
+type Mode = "crop" | "adjust" | "filters" | "text" | "draw" | "more" | "save";
+type More = "curves" | "colour" | "details" | "frame";
 
 const PREVIEW_LONG = 1400;   // longest side of the on-screen preview, in pixels
-const clone = (e: Edits): Edits => JSON.parse(JSON.stringify(e));
+const blank = (): Edits => ({ geo: structuredClone(NO_GEOMETRY), adj: { ...NO_ADJUST }, look: structuredClone(NO_LOOK), marks: [], texts: [], frame: { ...NO_FRAME } });
+const clone = (e: Edits): Edits => structuredClone(e);
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {}, ...kids: (Node | string)[]) => {
   const n = document.createElement(tag);
   const { class: cls, ...rest } = props as { class?: string };
@@ -22,12 +28,15 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLEl
   return n;
 };
 const btn = (label: string, on: () => void, cls = "") => { const b = el("button", { type: "button", class: cls, textContent: label }); b.addEventListener("click", on); return b; };
+const chip = (label: string, on: boolean, act: () => void) => { const b = btn(label, act, "chip"); b.setAttribute("aria-pressed", String(on)); return b; };
 
 export function start(root: HTMLElement) {
   let file: File | null = null, source: HTMLCanvasElement | null = null, preview: HTMLCanvasElement | null = null;
   let format: FormatId = "jpeg";
-  let edits: Edits = { geo: { ...NO_GEOMETRY }, adj: { ...NO_ADJUST }, texts: [] };
-  let history: Edits[] = [], at = -1, mode: Mode = "crop", ratioId = "free", selected = -1, comparing = false;
+  let edits = blank();
+  let history: Edits[] = [], at = -1, mode: Mode = "crop", more: More = "curves", ratioId = "free", selected = -1, comparing = false;
+  let band: Band = "red", markKind: MarkKind = "pen", markColour = "#ff2d2d", markWidth = 0.008, picking = false;
+  const view = () => preview!.width / source!.width;
 
   const input = el("input", { type: "file", accept: ACCEPT, hidden: true });
   const status = el("p", { class: "status sans", role: "status" });
@@ -37,18 +46,18 @@ export function start(root: HTMLElement) {
     el("p", { class: "small muted", textContent: "JPEG, PNG, WebP, AVIF, HEIC, GIF, TIFF, JPEG XL, PSD and more. It stays on your device." }));
   const undoB = btn("Undo", () => step(-1)), redoB = btn("Redo", () => step(1));
   const compareB = btn("Hold to compare", () => {}, "compare");
-  const resetB = btn("Reset all", () => { commit({ geo: { ...NO_GEOMETRY }, adj: { ...NO_ADJUST }, texts: [] }); ratioId = "free"; selected = -1; show(); });
+  const resetB = btn("Reset all", () => { commit(blank()); ratioId = "free"; selected = -1; show(); });
   const openB = btn("Open another", () => input.click());
   const info = el("p", { class: "info small sans muted" });
   const canvasBox = el("div", { class: "canvasbox" });
   const stage = el("div", { class: "stage" }, canvasBox);
   const panel = el("div", { class: "panel sans" });
   const modes = el("nav", { class: "modes sans", ariaLabel: "Editing tools" });
-  const MODES: [Mode, string, string][] = [["crop", "Crop & rotate", "⟲"], ["adjust", "Adjust", "☀"], ["text", "Text", "T"], ["save", "Save", "⤓"]];
+  const MODES: [Mode, string, string][] = [["crop", "Crop & rotate", "⟲"], ["adjust", "Adjust", "☀"], ["filters", "Filters", "▦"], ["text", "Text", "T"], ["draw", "Draw", "✎"], ["more", "More tools", "⋯"], ["save", "Save", "⤓"]];
   for (const [m, label, icon] of MODES) {
     const b = el("button", { type: "button", class: "mode" }, el("span", { class: "mi", ariaHidden: "true", textContent: icon }), el("span", { textContent: label }));
     b.dataset.mode = m;
-    b.addEventListener("click", () => { mode = m; selected = mode === "text" ? selected : -1; show(); });
+    b.addEventListener("click", () => { mode = m; if (mode !== "text") selected = -1; picking = false; show(); });
     modes.append(b);
   }
   const work = el("div", { class: "work", hidden: true },
@@ -68,10 +77,9 @@ export function start(root: HTMLElement) {
     try {
       const o = await open(f, () => { status.textContent = `Opening ${f.name} (loading the format reader, about ${ENGINE_SIZE}, once)…`; });
       file = f; source = o.canvas; format = o.format;
-      const k = Math.min(1, PREVIEW_LONG / Math.max(source.width, source.height));
-      preview = scaled(source, k);
+      preview = scaled(source, Math.min(1, PREVIEW_LONG / Math.max(source.width, source.height)));
       history = []; at = -1; ratioId = "free"; selected = -1;
-      commit({ geo: { ...NO_GEOMETRY }, adj: { ...NO_ADJUST }, texts: [] });
+      commit(blank());
       saveName.value = outName(f.name, defaultOut(), "edited");
       drop.hidden = true; work.hidden = false; mode = "crop";
       status.textContent = o.reduced
@@ -82,7 +90,6 @@ export function start(root: HTMLElement) {
       status.textContent = e instanceof Unsupported ? e.message : `Couldn't open ${f.name}: ${(e as Error).message}`;
     }
   }
-
   const defaultOut = (): FormatId => (formatById(format).engineWrite || formatById(format).browserWrite ? format : "jpeg");
 
   // --- History ---------------------------------------------------------------------------------------------------
@@ -90,6 +97,7 @@ export function start(root: HTMLElement) {
     history = history.slice(0, at + 1);
     history.push(clone(next)); at = history.length - 1;
     edits = clone(next);
+    undoB.disabled = at <= 0; redoB.disabled = true;
   }
   function step(d: number) {
     if (at + d < 0 || at + d >= history.length) return;
@@ -97,6 +105,7 @@ export function start(root: HTMLElement) {
   }
   /** Live change (while dragging a slider): drawn but not yet a step in the history. */
   function live(next: Edits) { edits = next; draw(); }
+  const set = <K extends keyof Edits>(k: K, v: Edits[K], final = false) => { const n = { ...edits, [k]: v }; if (final) { commit(n); draw(); } else live(n); };
 
   compareB.addEventListener("pointerdown", () => { comparing = true; draw(); });
   for (const ev of ["pointerup", "pointerleave", "pointercancel"]) compareB.addEventListener(ev, () => { if (comparing) { comparing = false; draw(); } });
@@ -106,23 +115,44 @@ export function start(root: HTMLElement) {
   function draw() { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawNow); }
   function drawNow() {
     if (!preview || !source) return;
-    const pw = preview.width, ph = preview.height;
-    const e = comparing ? { geo: { ...NO_GEOMETRY }, adj: { ...NO_ADJUST }, texts: [] } : edits;
-    const c = render(preview, pw, ph, e, { crop: mode !== "crop" || comparing, texts: mode !== "text" || comparing });
+    const overlay = mode === "crop" || mode === "text" || mode === "draw";
+    const e = comparing ? blank() : edits;
+    const c = render(preview, preview.width, preview.height, e, {
+      view: view(), crop: mode !== "crop" || comparing, texts: mode !== "text" || comparing,
+      marks: mode !== "draw" || comparing, frame: !overlay || comparing,
+    });
     c.className = "pic";
     canvasBox.replaceChildren(c);
     if (!comparing && mode === "crop") cropOverlay(c);
     if (!comparing && mode === "text") textOverlay(c);
-    const out = finishedSize(source.width, source.height, edits.geo);
+    if (!comparing && mode === "draw") drawOverlay(c);
+    if (picking) c.style.cursor = "crosshair";
+    const out = finishedSize(source.width, source.height, edits);
     info.textContent = `${file?.name ?? ""} · ${formatById(format).label} · ${size(file?.size ?? 0)} · ${source.width} × ${source.height}${out.w !== source.width || out.h !== source.height ? ` → ${out.w} × ${out.h}` : ""}`;
     undoB.disabled = at <= 0; redoB.disabled = at >= history.length - 1;
   }
 
+  // White balance: the next tap on the picture sets warmth and tint so that spot (5 x 5 pixels, before the sliders)
+  // becomes neutral grey.
+  canvasBox.addEventListener("pointerdown", (ev) => {
+    if (!picking || !preview) return;
+    const c = canvasBox.querySelector<HTMLCanvasElement>("canvas.pic")!, r = c.getBoundingClientRect();
+    const plain = render(preview, preview.width, preview.height, { ...edits, adj: { ...NO_ADJUST }, look: structuredClone(NO_LOOK), marks: [], texts: [], frame: { ...NO_FRAME } });
+    const x = Math.round((ev.clientX - r.left) / r.width * plain.width), y = Math.round((ev.clientY - r.top) / r.height * plain.height);
+    const d = plain.getContext("2d")!.getImageData(Math.max(0, x - 2), Math.max(0, y - 2), 5, 5).data;
+    let sr = 0, sg = 0, sb = 0, n = 0;
+    for (let i = 0; i < d.length; i += 4) { sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; n++; }
+    const wb = neutralise(sr / n / 255, sg / n / 255, sb / n / 255);
+    picking = false;
+    commit({ ...edits, adj: { ...edits.adj, ...wb } });
+    status.textContent = `White balance set from that spot: warmth ${wb.warmth}, tint ${wb.tint}.`;
+    show();
+  });
+
   // --- Crop overlay ----------------------------------------------------------------------------------------------
   function cropOverlay(c: HTMLCanvasElement) {
     const box = el("div", { class: "cropbox" });
-    const handles: Handle[] = ["nw", "n", "ne", "e", "se", "s", "sw", "w"];
-    for (const h of handles) { const d = el("div", { class: `h h-${h}` }); d.dataset.h = h; box.append(d); }
+    for (const h of ["nw", "n", "ne", "e", "se", "s", "sw", "w"] as Handle[]) { const d = el("div", { class: `h h-${h}` }); d.dataset.h = h; box.append(d); }
     box.dataset.h = "move";
     const place = (r: Rect) => Object.assign(box.style, { left: `${r.x * 100}%`, top: `${r.y * 100}%`, width: `${r.w * 100}%`, height: `${r.h * 100}%` });
     place(edits.geo.crop);
@@ -132,12 +162,8 @@ export function start(root: HTMLElement) {
       ev.preventDefault();
       box.setPointerCapture(ev.pointerId);
       const rect = c.getBoundingClientRect(), x0 = ev.clientX, y0 = ev.clientY, start = { ...edits.geo.crop };
-      const t = turnedSize(source!.width, source!.height, edits.geo.turns);
-      const ratio = currentRatio();
-      const move = (e: PointerEvent) => {
-        const r = drag(start, h, (e.clientX - x0) / rect.width, (e.clientY - y0) / rect.height, t.w, t.h, ratio);
-        edits.geo.crop = r; place(r); updateCropInfo();
-      };
+      const t = turnedSize(source!.width, source!.height, edits.geo.turns), ratio = currentRatio();
+      const move = (e: PointerEvent) => { const r = drag(start, h, (e.clientX - x0) / rect.width, (e.clientY - y0) / rect.height, t.w, t.h, ratio); edits.geo.crop = r; place(r); updateCropInfo(); };
       const up = () => { box.removeEventListener("pointermove", move); box.removeEventListener("pointerup", up); box.removeEventListener("pointercancel", up); commit(edits); drawNow(); };
       box.addEventListener("pointermove", move); box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
     });
@@ -148,11 +174,11 @@ export function start(root: HTMLElement) {
     return RATIOS.find((r) => r.id === ratioId)?.ratio;
   }
   const cropInfo = el("span", { class: "small muted" });
-  function updateCropInfo() { const o = finishedSize(source!.width, source!.height, edits.geo); cropInfo.textContent = `${o.w} × ${o.h} pixels`; }
+  function updateCropInfo() { const o = croppedSize(source!.width, source!.height, edits.geo); cropInfo.textContent = `${o.w} × ${o.h} pixels`; }
 
   // --- Text overlay ----------------------------------------------------------------------------------------------
+  let repaintText = () => {};
   function textOverlay(c: HTMLCanvasElement) {
-    // The picture is drawn without text; each text is drawn on its own layer so it can be moved smoothly.
     const layer = el("canvas", { class: "textlayer" });
     layer.width = c.width; layer.height = c.height;
     canvasBox.append(layer);
@@ -179,37 +205,70 @@ export function start(root: HTMLElement) {
     paint();
     repaintText = paint;
   }
-  let repaintText = () => {};
+
+  // --- Draw overlay ----------------------------------------------------------------------------------------------
+  function drawOverlay(c: HTMLCanvasElement) {
+    const layer = el("canvas", { class: "drawlayer" });
+    layer.width = c.width; layer.height = c.height;
+    canvasBox.append(layer);
+    const ctx = layer.getContext("2d", { willReadFrequently: true })!;
+    const paint = (extra?: Mark) => {
+      ctx.clearRect(0, 0, layer.width, layer.height);
+      ctx.drawImage(c, 0, 0);
+      for (const m of [...edits.marks, ...(extra ? [extra] : [])]) drawMark(ctx, m, layer.width, layer.height);
+      if (extra && isArea(extra.kind) && extra.points.length > 1) {   // outline of the box being dragged
+        ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
+        const [[x0, y0], [x1, y1]] = [extra.points[0], extra.points[extra.points.length - 1]];
+        ctx.strokeRect(x0 * layer.width, y0 * layer.height, (x1 - x0) * layer.width, (y1 - y0) * layer.height); ctx.restore();
+      }
+    };
+    paint();
+    layer.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault(); layer.setPointerCapture(ev.pointerId);
+      const r = layer.getBoundingClientRect();
+      const pt = (e: PointerEvent): [number, number] => [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))];
+      const m: Mark = { kind: markKind, points: [pt(ev)], colour: markKind === "redact" ? "#000000" : markColour, width: markWidth };
+      const move = (e: PointerEvent) => { if (isArea(m.kind) || m.kind === "arrow") m.points[1] = pt(e); else m.points.push(pt(e)); paint(m); };
+      const up = () => {
+        layer.removeEventListener("pointermove", move); layer.removeEventListener("pointerup", up); layer.removeEventListener("pointercancel", up);
+        if ((isArea(m.kind) || m.kind === "arrow") && m.points.length < 2) return paint();
+        commit({ ...edits, marks: [...edits.marks, m] }); drawNow();
+      };
+      layer.addEventListener("pointermove", move); layer.addEventListener("pointerup", up); layer.addEventListener("pointercancel", up);
+    });
+  }
 
   // --- Panels ----------------------------------------------------------------------------------------------------
   function show() {
     modes.querySelectorAll<HTMLButtonElement>(".mode").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
-    if (mode === "crop") cropPanel();
-    else if (mode === "adjust") adjustPanel();
-    else if (mode === "text") textPanel();
-    else savePanel();
+    ({ crop: cropPanel, adjust: adjustPanel, filters: filtersPanel, text: textPanel, draw: drawPanel, more: morePanel, save: savePanel })[mode]();
     drawNow();
   }
+
+  const slider = (label: string, min: number, max: number, value: number, onLive: (v: number) => void, onDone: () => void, help = "", stepv = 1, unit = "") => {
+    const r = el("input", { type: "range", min: String(min), max: String(max), step: String(stepv), value: String(value) });
+    const out = el("output", { textContent: `${value}${unit}` });
+    r.addEventListener("input", () => { out.textContent = `${r.value}${unit}`; onLive(Number(r.value)); });
+    r.addEventListener("change", onDone);
+    const name = el("span", { textContent: label, title: help ? `${help} Double-click to reset.` : "Double-click to reset." });
+    name.addEventListener("dblclick", () => { r.value = "0"; out.textContent = `0${unit}`; onLive(0); onDone(); });
+    return el("label", { class: "slider" }, name, r, out);
+  };
 
   function cropPanel() {
     const g = edits.geo;
     const turn = (d: number) => { const n = clone(edits); n.geo.turns = (g.turns + d + 4) % 4; n.geo.crop = FULL; if (ratioId !== "free") n.geo.crop = applyRatio(n); commit(n); show(); };
     // Flips act on the picture as it is shown: after a quarter turn, "left to right" is the original's up and down.
     const flip = (horizontal: boolean) => { const n = clone(edits); if (horizontal !== (g.turns % 2 === 1)) n.geo.flipH = !g.flipH; else n.geo.flipV = !g.flipV; commit(n); show(); };
-    const angle = el("input", { type: "range", min: "-45", max: "45", step: "0.5", value: String(g.angle) });
-    const angleOut = el("output", { textContent: `${g.angle}°` });
-    angle.addEventListener("input", () => { angleOut.textContent = `${angle.value}°`; live({ ...edits, geo: { ...edits.geo, angle: Number(angle.value) } }); });
-    angle.addEventListener("change", () => commit(edits));
+    const geo = (f: (x: Edits["geo"]) => void) => { const n = clone(edits); f(n.geo); live(n); };
     const chips = el("div", { class: "chips", role: "group", ariaLabel: "Shape" });
-    for (const r of RATIOS) {
-      const b = btn(r.label, () => { ratioId = r.id; const n = clone(edits); n.geo.crop = r.id === "free" ? n.geo.crop : applyRatio(n); commit(n); show(); }, "chip");
-      b.setAttribute("aria-pressed", String(ratioId === r.id));
-      chips.append(b);
-    }
+    for (const r of RATIOS) chips.append(chip(r.label, ratioId === r.id, () => { ratioId = r.id; const n = clone(edits); n.geo.crop = r.id === "free" ? n.geo.crop : applyRatio(n); commit(n); show(); }));
     updateCropInfo();
     panel.replaceChildren(
       el("div", { class: "row" }, btn("↺ Rotate left", () => turn(-1)), btn("↻ Rotate right", () => turn(1)), btn("⇋ Flip left to right", () => flip(true)), btn("⇵ Flip upside down", () => flip(false))),
-      el("label", { class: "slider" }, el("span", { textContent: "Straighten" }), angle, angleOut),
+      slider("Straighten", -45, 45, g.angle, (v) => geo((x) => { x.angle = v; }), () => commit(edits), "Small rotation; the picture is enlarged just enough to leave no empty corners.", 0.5, "°"),
+      slider("Perspective ↕", -100, 100, g.persp.v, (v) => geo((x) => { x.persp.v = v; }), () => commit(edits), "Straightens lines that lean in towards the top (raise) or bottom (lower)."),
+      slider("Perspective ↔", -100, 100, g.persp.h, (v) => geo((x) => { x.persp.h = v; }), () => commit(edits), "The same from side to side."),
       el("p", { class: "small muted", textContent: "Shape of the crop. Drag the corners or edges of the box on the picture; drag inside it to move it." }),
       chips,
       el("div", { class: "row" }, btn("Undo crop", () => { const n = clone(edits); n.geo.crop = FULL; ratioId = "free"; commit(n); show(); }), cropInfo));
@@ -220,19 +279,43 @@ export function start(root: HTMLElement) {
   }
 
   function adjustPanel() {
-    const rows = SLIDERS.map((s) => {
-      const r = el("input", { type: "range", min: String(s.min), max: "100", step: "1", value: String(edits.adj[s.key]) });
-      const out = el("output", { textContent: String(edits.adj[s.key]) });
-      r.addEventListener("input", () => { out.textContent = r.value; live({ ...edits, adj: { ...edits.adj, [s.key]: Number(r.value) } as Adjust }); });
-      r.addEventListener("change", () => commit(edits));
-      // Double-click (or double-tap) a slider's name to put it back to 0.
-      const name = el("span", { textContent: s.label, title: `${s.help} Double-click to reset.` });
-      name.addEventListener("dblclick", () => { r.value = "0"; out.textContent = "0"; commit({ ...edits, adj: { ...edits.adj, [s.key]: 0 } }); draw(); });
-      return el("label", { class: "slider" }, name, r, out);
-    });
-    panel.replaceChildren(el("div", { class: "sliders" }, ...rows),
+    const rows = SLIDERS.map((s) => slider(s.label, s.min, 100, edits.adj[s.key],
+      (v) => set("adj", { ...edits.adj, [s.key]: v } as Adjust), () => commit(edits), s.help));
+    panel.replaceChildren(
+      el("div", { class: "row" }, btn(picking ? "Tap a white or grey spot on the picture…" : "Pick a white or grey spot", () => { picking = !picking; show(); }, picking ? "primary" : ""),
+        el("span", { class: "small muted", textContent: "Sets warmth and tint so that spot becomes neutral." })),
+      el("div", { class: "sliders" }, ...rows),
       el("div", { class: "row" }, btn("Reset sliders", () => { commit({ ...edits, adj: { ...NO_ADJUST } }); show(); }),
         el("span", { class: "small muted", textContent: "Double-click a slider's name to reset it." })));
+  }
+
+  // Filters: small previews of each ready-made look on the current picture.
+  function filtersPanel() {
+    const grid = el("div", { class: "filters" });
+    const tiny = scaled(preview!, Math.min(1, 110 / Math.max(preview!.width, preview!.height)));
+    const sameLook = (a: Edits["adj"], b: Edits["adj"], la: Edits["look"], lb: Edits["look"]) =>
+      JSON.stringify([a, { ...la, lut: la.lut?.name ?? null }]) === JSON.stringify([b, { ...lb, lut: lb.lut?.name ?? null }]);
+    for (const f of FILTERS) {
+      const fx = applyFilter(f);
+      const c = render(tiny, tiny.width, tiny.height, { ...edits, ...fx, marks: [], texts: [], frame: { ...NO_FRAME } }, { view: tiny.width / source!.width });
+      const b = el("button", { type: "button", class: "filter" }, c, el("span", { textContent: f.label }));
+      b.setAttribute("aria-pressed", String(sameLook(edits.adj, fx.adj, edits.look, fx.look)));
+      b.addEventListener("click", () => { commit({ ...edits, ...applyFilter(f) }); show(); });
+      grid.append(b);
+    }
+    const lutIn = el("input", { type: "file", accept: ".cube", hidden: true });
+    lutIn.addEventListener("change", async () => {
+      const f = lutIn.files?.[0]; lutIn.value = "";
+      if (!f) return;
+      try { const lut = parseCube(await f.text(), f.name); commit({ ...edits, look: { ...edits.look, lut, lutStrength: 100 } }); status.textContent = `Colour look ${f.name} applied (${lut.size} × ${lut.size} × ${lut.size}).`; show(); }
+      catch (e) { status.textContent = `${f.name}: ${(e as Error).message}`; }
+    });
+    const lut = edits.look.lut;
+    panel.replaceChildren(grid,
+      el("p", { class: "small muted", textContent: "Each filter sets the sliders and looks (listed on the methods page); change any of them afterwards in Adjust or More tools." }),
+      el("div", { class: "row" }, btn(lut ? "Load another colour look (.cube)" : "Load a colour look (.cube file)", () => lutIn.click()), lutIn,
+        lut ? btn(`Remove ${lut.name}`, () => { commit({ ...edits, look: { ...edits.look, lut: null } }); show(); }) : ""),
+      lut ? slider("Strength", 0, 100, edits.look.lutStrength, (v) => set("look", { ...edits.look, lutStrength: v }), () => commit(edits), "", 1, "%") : "");
   }
 
   function textPanel() {
@@ -277,6 +360,118 @@ export function start(root: HTMLElement) {
       el("div", { class: "row" }, add, btn("Delete this text", () => { const n = clone(edits); n.texts.splice(selected, 1); selected = -1; commit(n); show(); }), btn("Done", () => { selected = -1; show(); })));
   }
 
+  function drawPanel() {
+    const kinds = el("div", { class: "chips", role: "group", ariaLabel: "Drawing tool" },
+      ...(Object.keys(MARK_LABEL) as MarkKind[]).map((k) => chip(MARK_LABEL[k], markKind === k, () => { markKind = k; drawPanel(); })));
+    const colour = el("input", { type: "color", value: markColour, ariaLabel: "Colour" });
+    colour.addEventListener("input", () => { markColour = colour.value; });
+    const width = el("input", { type: "range", min: "0.2", max: "4", step: "0.1", value: String(markWidth * 100) });
+    width.addEventListener("input", () => { markWidth = Number(width.value) / 100; });
+    const area = isArea(markKind), hides = markKind === "redact" || markKind === "blur" || markKind === "pixelate";
+    panel.replaceChildren(kinds,
+      el("p", { class: "small muted", textContent: area ? "Drag on the picture to mark a box." + (markKind === "blur" || markKind === "pixelate" ? " For anything private, \"Hide (solid)\" is safest: blurring and pixelating can sometimes be partly undone." : "") : "Draw on the picture with your finger or mouse." }),
+      el("div", { class: "row" }, hides ? "" : el("label", {}, "Colour ", colour), hides ? "" : el("label", { class: "grow" }, "Thickness ", width)),
+      el("div", { class: "row" }, btn("Undo last mark", () => { if (edits.marks.length) { commit({ ...edits, marks: edits.marks.slice(0, -1) }); drawNow(); } }),
+        btn("Clear all marks", () => { commit({ ...edits, marks: [] }); drawNow(); })));
+  }
+
+  function morePanel() {
+    const tabs = el("div", { class: "chips", role: "group", ariaLabel: "More tools" },
+      ...([["curves", "Curves"], ["colour", "Colour"], ["details", "Details"], ["frame", "Frame"]] as [More, string][]).map(([m, l]) => chip(l, more === m, () => { more = m; morePanel(); drawNow(); })));
+    const body = more === "curves" ? curvesBody() : more === "colour" ? colourBody() : more === "details" ? detailsBody() : frameBody();
+    panel.replaceChildren(tabs, body);
+  }
+
+  function curvesBody(): HTMLElement {
+    const S = 260, c = el("canvas", { class: "curve", width: S, height: S, ariaLabel: "Tone curve" });
+    const paint = () => {
+      const x = c.getContext("2d")!;
+      x.fillStyle = "#fff"; x.fillRect(0, 0, S, S);
+      x.strokeStyle = "#ddd"; x.lineWidth = 1;
+      for (let i = 1; i < 4; i++) { x.beginPath(); x.moveTo(i * S / 4, 0); x.lineTo(i * S / 4, S); x.moveTo(0, i * S / 4); x.lineTo(S, i * S / 4); x.stroke(); }
+      x.strokeStyle = "#bbb"; x.beginPath(); x.moveTo(0, S); x.lineTo(S, 0); x.stroke();
+      const t = curveTable(edits.look.curve);
+      x.strokeStyle = "#000080"; x.lineWidth = 2; x.beginPath();
+      for (let i = 0; i < 256; i++) { const px = i / 255 * S, py = S - t[i] / 255 * S; if (i) x.lineTo(px, py); else x.moveTo(px, py); }
+      x.stroke();
+      for (const [px, py] of edits.look.curve) { x.fillStyle = "#fff"; x.strokeStyle = "#000080"; x.beginPath(); x.arc(px * S, S - py * S, 6, 0, 7); x.fill(); x.stroke(); }
+    };
+    paint();
+    c.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault(); c.setPointerCapture(ev.pointerId);
+      const r = c.getBoundingClientRect();
+      const at = (e: PointerEvent): [number, number] => [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, 1 - (e.clientY - r.top) / r.height))];
+      const pts = edits.look.curve.map((p) => [...p] as [number, number]);
+      const [ux, uy] = at(ev);
+      let i = pts.findIndex(([px, py]) => Math.hypot((px - ux) * r.width, (py - uy) * r.height) < 16);
+      if (i < 0) { pts.push([ux, uy]); pts.sort((a, b) => a[0] - b[0]); i = pts.findIndex((p) => p[0] === ux && p[1] === uy); }
+      const last = pts.length - 1;
+      const move = (e: PointerEvent) => {
+        const [x, y] = at(e);
+        // End points move only up and down; others stay between their neighbours.
+        pts[i] = i === 0 ? [0, y] : i === last ? [1, y] : [Math.min(pts[i + 1][0] - 0.01, Math.max(pts[i - 1][0] + 0.01, x)), y];
+        set("look", { ...edits.look, curve: pts.map((p) => [...p] as [number, number]) }); paint();
+      };
+      const up = () => { c.removeEventListener("pointermove", move); c.removeEventListener("pointerup", up); set("look", { ...edits.look, curve: pts.map((p) => [...p] as [number, number]) }, true); paint(); };
+      c.addEventListener("pointermove", move); c.addEventListener("pointerup", up);
+      set("look", { ...edits.look, curve: pts.map((p) => [...p] as [number, number]) }); paint();
+    });
+    c.addEventListener("dblclick", (ev) => {
+      const r = c.getBoundingClientRect(), ux = (ev.clientX - r.left) / r.width, uy = 1 - (ev.clientY - r.top) / r.height;
+      const pts = edits.look.curve, i = pts.findIndex(([px, py], k) => k > 0 && k < pts.length - 1 && Math.hypot((px - ux) * r.width, (py - uy) * r.height) < 16);
+      if (i > 0) { set("look", { ...edits.look, curve: pts.filter((_, k) => k !== i) }, true); paint(); }
+    });
+    return el("div", {}, c,
+      el("p", { class: "small muted", textContent: "Drag the line to lighten or darken tones: left is dark, right is light. Tap to add a point, double-click a point to remove it." }),
+      el("div", { class: "row" }, btn("Straight line", () => { set("look", { ...edits.look, curve: [[0, 0], [1, 1]] }, true); morePanel(); }),
+        btn("Gentle S (more contrast)", () => { set("look", { ...edits.look, curve: [[0, 0], [0.25, 0.2], [0.75, 0.8], [1, 1]] }, true); morePanel(); })));
+  }
+
+  function colourBody(): HTMLElement {
+    const v = edits.look.hsl[band] ?? { h: 0, s: 0, l: 0 };
+    const upd = (k: "h" | "s" | "l", x: number) => set("look", { ...edits.look, hsl: { ...edits.look.hsl, [band]: { ...(edits.look.hsl[band] ?? v), [k]: x } } });
+    const dots = el("div", { class: "chips", role: "group", ariaLabel: "Colour" },
+      ...BANDS.map((b) => { const ch = chip(b[0].toUpperCase() + b.slice(1), band === b, () => { band = b; morePanel(); }); ch.style.borderLeft = `10px solid hsl(${BAND_HUE[b]} 85% 50%)`; return ch; }));
+    const bw = el("select", { ariaLabel: "Black and white" }, el("option", { value: "", textContent: "Colour" }),
+      ...([["neutral", "Black and white"], ["red", "Black and white, red filter"], ["yellow", "Black and white, yellow filter"], ["green", "Black and white, green filter"], ["blue", "Black and white, blue filter"]] as [BwFilter, string][]).map(([x, l]) => el("option", { value: x, textContent: l })));
+    bw.value = edits.look.bw ?? "";
+    bw.addEventListener("change", () => set("look", { ...edits.look, bw: (bw.value || null) as BwFilter | null }, true));
+    return el("div", {}, dots,
+      slider("Hue", -100, 100, v.h, (x) => upd("h", x), () => commit(edits), "Shifts this colour towards its neighbours (up to 30°)."),
+      slider("Saturation", -100, 100, v.s, (x) => upd("s", x), () => commit(edits), "Stronger or weaker; -100 makes it grey."),
+      slider("Lightness", -100, 100, v.l, (x) => upd("l", x), () => commit(edits), "Lighter or darker."),
+      el("div", { class: "row" }, el("label", {}, "Picture ", bw), btn("Reset colours", () => { set("look", { ...edits.look, hsl: {} }, true); morePanel(); })));
+  }
+
+  function detailsBody(): HTMLElement {
+    const s = (k: "structure" | "dehaze" | "glow" | "grain", label: string, min: number, help: string) =>
+      slider(label, min, 100, edits.look[k], (x) => set("look", { ...edits.look, [k]: x }), () => commit(edits), help);
+    return el("div", { class: "sliders" },
+      s("structure", "Structure", -100, "Brings out texture and detail (or softens it)."),
+      s("dehaze", "Dehaze", -100, "Clears haze and mist (or adds it)."),
+      s("glow", "Glow", 0, "A soft glow around light areas."),
+      s("grain", "Grain", 0, "Film-like grain."));
+  }
+
+  function frameBody(): HTMLElement {
+    const f = edits.frame;
+    const shape = el("select", { ariaLabel: "Shape" },
+      ...([["0", "Same space all round"], ["1", "Square (1:1)"], ["0.8", "Portrait 4:5"], ["0.5625", "Story 9:16"], ["1.7777777777777777", "Wide 16:9"]]).map(([v, l]) => el("option", { value: v, textContent: l })));
+    shape.value = String(f.ratio);
+    shape.addEventListener("change", () => set("frame", { ...edits.frame, ratio: Number(shape.value) }, true));
+    const fill = el("select", { ariaLabel: "Fill" }, el("option", { value: "colour", textContent: "Colour" }), el("option", { value: "blur", textContent: "Blurred picture" }));
+    fill.value = f.fill;
+    fill.addEventListener("change", () => { set("frame", { ...edits.frame, fill: fill.value as "colour" | "blur" }, true); morePanel(); });
+    const colour = el("input", { type: "color", value: f.colour, ariaLabel: "Frame colour" });
+    colour.addEventListener("input", () => set("frame", { ...edits.frame, colour: colour.value }));
+    colour.addEventListener("change", () => commit(edits));
+    return el("div", {},
+      slider("Space", 0, 50, f.space, (x) => set("frame", { ...edits.frame, space: x }), () => commit(edits), "Border on every side, as % of the shorter side.", 1, "%"),
+      el("div", { class: "row" }, el("label", {}, "Shape ", shape), el("label", {}, "Fill ", fill), f.fill === "colour" ? el("label", {}, "Colour ", colour) : ""),
+      el("p", { class: "small muted", textContent: "Adds space around the picture: a border, or room to make it square or another shape without cropping." }),
+      el("div", { class: "row" }, btn("No frame", () => { set("frame", { ...NO_FRAME }, true); morePanel(); })));
+  }
+
   // Save panel: format, quality, size, name.
   const saveFmt = el("select", { ariaLabel: "Format" }, ...WRITABLE.map((f) => el("option", { value: f.id, textContent: f.label })));
   const saveQ = el("input", { type: "range", min: "10", max: "100", step: "1", value: "90" });
@@ -288,7 +483,7 @@ export function start(root: HTMLElement) {
   saveFmt.addEventListener("change", () => { saveName.value = saveName.value.replace(/\.[^.]+$/, "") + "." + formatById(saveFmt.value as FormatId).exts[0]; savePanel(); });
   function savePanel() {
     if (!saveFmt.value || !WRITABLE.some((f) => f.id === saveFmt.value)) saveFmt.value = defaultOut();
-    const f = formatById(saveFmt.value as FormatId), o = finishedSize(source!.width, source!.height, edits.geo);
+    const f = formatById(saveFmt.value as FormatId), o = finishedSize(source!.width, source!.height, edits);
     saveW.placeholder = String(o.w);
     panel.replaceChildren(
       el("div", { class: "row" }, el("label", {}, "Format ", saveFmt), f.note ? el("span", { class: "small muted", textContent: f.note }) : ""),

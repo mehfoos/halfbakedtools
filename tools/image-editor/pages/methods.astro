@@ -7,6 +7,20 @@ import { SLIDERS } from "../web/adjust.ts";
 import { PRESETS } from "../web/target.ts";
 import { RATIOS } from "../web/geometry.ts";
 import { MAX_PIXELS } from "../web/codec.ts";
+import { FILTERS } from "../web/filters.ts";
+import { BW_WEIGHTS, BAND_HUE } from "../web/look.ts";
+import { MARK_LABEL } from "../web/marks.ts";
+const pct = (v: number) => (v > 0 ? `+${v}` : v < 0 ? `−${-v}` : "0");
+const filterText = (f: (typeof FILTERS)[number]) => {
+  const parts = Object.entries(f.adj).map(([k, v]) => `${SLIDERS.find((x) => x.key === k)?.label ?? k} ${pct(v as number)}`);
+  const k = f.look;
+  if (k.curve) parts.push(`curve through ${k.curve.map(([x, y]) => `(${x}, ${y})`).join(", ")}`);
+  if (k.structure) parts.push(`Structure ${pct(k.structure)}`);
+  if (k.grain) parts.push(`Grain ${k.grain}`);
+  if (k.bw) parts.push(`black and white, ${k.bw} filter`);
+  if (k.lut) parts.push("the sepia table below");
+  return parts.length ? parts.join(", ") : "everything back to 0";
+};
 const { cite } = referencesFor(references);
 const base = import.meta.env.BASE_URL;
 const vendor = `${base}tools/image-editor/vendor/`;
@@ -63,7 +77,8 @@ const SOURCES = [
   <h2>How it works</h2>
   <h3>Order of edits</h3>
   <p>Edits are stored as a list of settings and drawn again from the original each time, in this order: quarter turns
-  and flips; straightening; crop; the sliders; text. The preview is drawn the same way from a copy at most 1400
+  and flips; straightening; perspective; crop; the sliders; curves, colour, black and white, colour look, then
+  the details (structure, dehaze, glow, grain); drawing; text; frame. The preview is drawn the same way from a copy at most 1400
   pixels across, and the saved picture from the full-size original, so they match except for scale.</p>
 
   <h3>Crop and rotate</h3>
@@ -89,6 +104,64 @@ const SOURCES = [
     <li><strong>Sharpen</strong> a (0 to 1): v + 1.5a × (v − the mean of v and its 8 neighbours). On the smaller preview its strength is scaled by the preview's size (at least 0.35) so it looks about the same.</li>
   </ol>
   <p class="small muted">Slider help, as shown on the page: {SLIDERS.map((s) => `${s.label}: ${s.help}`).join(" ")}</p>
+
+  <p><strong>Pick a white or grey spot</strong> averages 5 × 5 pixels of the picture before the sliders (r, g, b)
+  and sets Warmth w so that r (1 + 0.2w) = b (1 − 0.2w), then Tint t so that g (1 − 0.2t) equals the new red,
+  each limited to −100 to 100. A spot that isn't really grey gives a colour cast instead.</p>
+
+  <h3>Perspective</h3>
+  <p>Up and down tilt v and side to side tilt h (each −1 to 1) choose four points inside the picture: at v = 1 the
+  top edge is taken from the middle 70% of the top (30 × v % less), at v = −1 the bottom edge; h does the same for
+  the left and right edges. That shape is stretched back to the full rectangle with a projective map (corners to
+  corners, straight lines stay straight), sampling between pixels (bilinear). Nothing is left empty; the edges
+  that are stretched lose some of the picture.</p>
+
+  <h3>Curves, colour and black and white</h3>
+  <p>The tone curve passes through the points you set and is drawn as a monotone cubic, so it never turns back on
+  itself <Fragment set:html={cite("fritsch-carlson-1980")} />; it is applied to red, green and blue alike.</p>
+  <p>Colour works on eight hue bands centred at {Object.entries(BAND_HUE).map(([b, h]) => `${b} ${h}°`).join(", ")}.
+  A pixel belongs fully to a band at its centre, falling in a straight line to 0 at the next band's centre. Per band:
+  Hue moves the hue up to 30°, Saturation multiplies saturation by 1 + s, Lightness moves lightness by up to 0.25
+  times the pixel's saturation (so greys stay grey); each is scaled by how much the pixel belongs to the band.
+  Hue, saturation and lightness are the usual HSL values of the pixel.</p>
+  <p>Black and white: grey = a R + b G + c B, with (a, b, c) = the brightness weights above for "neutral", and
+  {Object.entries(BW_WEIGHTS).filter(([k]) => k !== "neutral").map(([k, w]) => `${k} ${w.join(", ")}`).join("; ")}. The coloured ones lighten their
+  own colour, like a coloured filter on black and white film. These weights are this tool's own choice.</p>
+
+  <h3>Colour looks (.cube files)</h3>
+  <p>You can load a 3D colour table in the .cube text format used by many photo and video programs. The tool reads
+  LUT_3D_SIZE (2 to 128), optional DOMAIN_MIN and DOMAIN_MAX (0 and 1 if absent) and then one "r g b" line per
+  entry, red changing fastest; TITLE and # lines are skipped. 1D tables are refused with a message. A colour is
+  looked up between its 8 nearest entries (trilinear) and mixed with the original by the Strength slider.</p>
+
+  <h3>Details</h3>
+  <p>Distances are fractions of the picture's shorter side, so the preview and the saved picture match.
+  Blurs are three passes of a box blur, close to a Gaussian blur.</p>
+  <ul class="prose small">
+    <li><strong>Structure</strong> s (−1 to 1): each channel + 0.8 s (L − L blurred over 1%).</li>
+    <li><strong>Dehaze</strong> d (−1 to 1): haze H = the darkest of a pixel's three channels, blurred over 3%; each channel → (v − 0.8 d H) / (1 − 0.8 d H). Below 0 it moves each channel 0.4 |d| of the way to 0.85 (adds haze).</li>
+    <li><strong>Glow</strong> g (0 to 1): the picture blurred over 1.5%, keeping only the part above mid-grey (2 × (v − 0.5)), laid over it by "screen": 1 − (1 − v)(1 − g × that).</li>
+    <li><strong>Grain</strong> n (0 to 1): the same random amount, up to ±0.12 n, added to all three channels of each pixel, from a fixed starting number, so it looks the same each time.</li>
+  </ul>
+
+  <h3>Filters</h3>
+  <p>Each filter is this tool's own combination of the sliders above, not a copy of any app's. Choosing one sets the
+  sliders and looks to these values and every other one to 0 (crop, drawing, text and frame stay):</p>
+  <ul class="prose small">{FILTERS.map((f) => <li><strong>{f.label}:</strong> {filterText(f)}.</li>)}</ul>
+  <p class="small">Sepia is a 2 × 2 × 2 colour table: each corner colour becomes its brightness L as
+  (0.08 + 0.92 L, 0.04 + 0.86 L, 0.72 L).</p>
+
+  <h3>Drawing</h3>
+  <p>Tools: {Object.values(MARK_LABEL).join(", ")}. Positions are kept as fractions of the cropped picture, and line
+  thickness as a fraction of its shorter side. Highlighter is 3 times as thick at 40% opacity. Pixelate makes
+  blocks 1/12 of the box's shorter side (at least 6 pixels) their average colour; Blur blurs over 1/8 of it (at
+  least 3 pixels). Both are drawn into the saved pixels, but blurred or pixelated text can sometimes be partly
+  read back, so Hide (solid) is the safer choice for anything private.</p>
+
+  <h3>Frame</h3>
+  <p>Space is added on every side (a percentage of the shorter side), then, if a shape is chosen, on two sides
+  until the picture has that shape. The space is a flat colour, or the picture itself enlarged to cover and blurred
+  (drawn at most 160 pixels across, blurred over 1/20 of that, then enlarged).</p>
 
   <h3>Text</h3>
   <p>Text uses your device's own fonts of each kind (plain, serif, typewriter, handwriting), so the same text may
@@ -145,5 +218,5 @@ const SOURCES = [
   <p class="small">HEIC pictures use the HEVC video format, which is covered by patents; opening them uses libde265.</p>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>13 December 2026:</strong> first version.</li></ul>
+  <ul class="prose small"><li><strong>13 December 2026:</strong> first version; later the same day: filters, colour looks, curves, colour bands, black and white, details, perspective, drawing, frame and white balance pick.</li></ul>
 </ToolLayout>

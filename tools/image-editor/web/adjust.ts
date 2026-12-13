@@ -110,3 +110,14 @@ export function sharpen(src: Uint8ClampedArray, width: number, height: number, a
   }
   return out;
 }
+
+/** Warmth and tint (-100 to 100) that make a colour (0-1 each) neutral grey under step 1 of `tone`: red and blue
+ *  equal (warmth), then green equal to them (tint). Used by "pick a white or grey spot". Limited to -100..100. */
+export function neutralise(r: number, g: number, b: number): { warmth: number; tint: number } {
+  const lim = (v: number) => Math.round(Math.max(-100, Math.min(100, v)));
+  if (r + b <= 0 || g <= 0) return { warmth: 0, tint: 0 };
+  const w = (b - r) / (0.2 * (r + b));                  // r(1 + 0.2w) = b(1 - 0.2w)
+  const wc = Math.max(-1, Math.min(1, w)), rb = r * (1 + 0.2 * wc);
+  const t = (1 - rb / g) / 0.2;                          // g(1 - 0.2t) = rb
+  return { warmth: lim(wc * 100), tint: lim(t * 100) };
+}

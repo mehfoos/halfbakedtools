@@ -17,6 +17,23 @@
           "sha256": "8e3c3d158ec87034eeb757615c1c193fa9f415930bcb06f0f4a9a12e1488cad6"
         }
       ]
+    },
+    {
+      "id": "fritsch-carlson-1980",
+      "pre": "F. N. Fritsch and R. E. Carlson,",
+      "title": "Monotone Piecewise Cubic Interpolation",
+      "style": "quoted",
+      "post": "SIAM Journal on Numerical Analysis, vol. 17, no. 2, pp. 238–246, 1980.",
+      "url": "https://doi.org/10.1137/0717021",
+      "licence": "Copyright SIAM; cited only, not copied",
+      "usedFor": "Tone curve: a smooth curve through the points that never turns back (monotone cubic interpolation)",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "imageeditor_fritsch-carlson-1980.pdf",
+          "pending": true
+        }
+      ]
     }
   ]
 }
