@@ -5,6 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { createRequire } from "node:module";
 import { plan, resolveTargets, splitAssessable, buildLp, relaxLp, describeAmount, meetsEveryTarget, DIVERSITY, SHORTLIST, type Food, type Solver } from "./solver.ts";
+import type { SolveOptions } from "./solver.ts";
 import { makeSolver } from "./highsSolver.ts";
 
 const require = createRequire(import.meta.url);
@@ -325,7 +326,7 @@ test("relaxLp drops the whole-number rules and nothing else", () => {
   assert.equal(r, lp.replace(/\nGeneral\n.*\nBinary\n.*/, ""));
 });
 
-test("with a shortlist: a quick calculation, a search of the shortlist, then the full search from its plan; same plan as without", async () => {
+test("both routes on a long list: a quick calculation, a search of the shortlist, then the full search from its plan; cover rows only on the new route; same plan", async () => {
   // Fixture: 12 foods; only P (protein) and V (vitamin C) together meet both targets.
   const P = food("P", { energy: 100, protein: 25 });
   const V = food("V", { energy: 50, vitaminC: 40 });
@@ -333,8 +334,10 @@ test("with a shortlist: a quick calculation, a search of the shortlist, then the
   const input = { foods: [...others.slice(0, 5), P, ...others.slice(5), V], targets, energyLow: 0, energyHigh: 3000, maxIngredients: 2, options: 1 };
   const [plain] = await plan(input, solve, keys);
   const calls: string[] = [];
+  const covers: boolean[] = [];
   const logged: Solver = async (lp, opts) => {
     calls.push(opts?.start ? "full from a start" : opts?.share ? "shortlist" : lp.includes("General") ? "full" : "fractional");
+    covers.push(lp.includes(" cover"));
     if (opts?.share) assert.ok(!lp.includes("n11"), "the shortlist search has only the shortlist's foods");
     return solve(lp, opts);
   };
@@ -343,11 +346,17 @@ test("with a shortlist: a quick calculation, a search of the shortlist, then the
   try {
     const [p] = await plan({ ...input, shortlist: true }, logged, keys);
     assert.deepEqual(calls, ["fractional", "shortlist", "full from a start"]);
+    assert.deepEqual(covers, [false, false, false]);   // the route as before
     assert.deepEqual(p.items, plain.items);
     assert.equal(p.timedOut, undefined);
+    calls.length = 0; covers.length = 0;
+    const [q] = await plan(input, logged, keys);   // the new route
+    assert.deepEqual(calls, ["fractional", "shortlist", "full from a start"]);
+    assert.deepEqual(covers, [true, true, true]);
+    assert.deepEqual(q.items, plain.items);
     calls.length = 0;
-    await plan(input, logged, keys);   // no shortlist asked for: the search as before
-    assert.deepEqual(calls, ["full"]);
+    await plan({ ...input, start: plain.items.map((i) => ({ id: i.id, grams: i.grams })) }, logged, keys);   // new route with a plan in hand: no shortlist
+    assert.deepEqual(calls, ["full from a start"]);
   } finally {
     SHORTLIST.size = size;
   }
@@ -382,4 +391,56 @@ test("a first pass gets its share of the time limit, and the search after it wha
   await s("x");
   await s("x", { spent: 20 });
   assert.deepEqual(limits, [3, 6, 10, 0.5]);
+});
+
+// Fixture for LAYERS: a recipe R (no penalty) is the only good protein source besides L2; L1 is the only vitamin C
+// source; every food outside a recipe costs 0.04, as with "Only combinations that include a recipe".
+const R = food("R", { energy: 100, protein: 20, vitaminC: 0 }, { recipeId: "r" });
+const L1 = food("L1", { energy: 50, protein: 0, vitaminC: 50 }, { penalty: 0.04 });
+const L2 = food("L2", { energy: 100, protein: 25, vitaminC: 0 }, { penalty: 0.04 });
+const L3 = food("L3", { energy: 80, protein: 5, vitaminC: 10 }, { penalty: 0.04 });
+const L4 = food("L4", { energy: 200, protein: 0, vitaminC: 0 }, { penalty: 0.04 });
+const layered = { foods: [L2, L3, L4, R, L1], targets: targets.slice(0, 2), energyLow: 300, energyHigh: 1500, maxIngredients: 4, options: 1 };
+
+test("cover rows leave every plan's objective unchanged and only raise the fractional bound", async () => {
+  const objective = async (lp: string) => (await solve(lp)).objective!;
+  const plain = buildLp(layered), covered = buildLp(layered, [], { rule: "loose" }, false, { cover: true });
+  assert.doesNotMatch(plain, /cover/);
+  assert.match(covered, /cover0: .* \+ s0 >= 50/);
+  assert.ok(Math.abs((await objective(plain)) - (await objective(covered))) < 1e-9);
+  assert.ok((await objective(relaxLp(covered))) >= (await objective(relaxLp(plain))) - 1e-12);
+});
+
+test("LAYERS: from a plan with three penalised foods the search looks only at plans with two or fewer, below its cost, and finds the same best plan", async () => {
+  const [best] = await plan(layered, solve, keys);
+  assert.deepEqual(best.items.map((i) => i.id).sort(), ["L1", "R"]);
+  const calls: { lp: string; opts?: SolveOptions }[] = [];
+  const logged: Solver = async (lp, opts) => { calls.push({ lp, opts }); return solve(lp, opts); };
+  const start = [{ id: "L2", grams: 250 }, { id: "L1", grams: 80 }, { id: "L3", grams: 50 }];   // 330 kcal, every target met, cost 0.12
+  const [p] = await plan({ ...layered, start }, logged, keys);
+  const last = calls[calls.length - 1];
+  assert.match(last.lp, /loose: y0 \+ y1 \+ y2 \+ y4 <= 2/);
+  assert.ok(last.opts?.cutoff !== undefined && last.opts.cutoff > 0.12 && last.opts.cutoff < 0.13);
+  assert.deepEqual(p.items, best.items);
+  assert.equal(p.timedOut, undefined);
+});
+
+test("LAYERS: when nothing better exists, the plan in hand is returned as the best, not as timed out", async () => {
+  const [best] = await plan(layered, solve, keys);
+  const statuses: string[] = [];
+  const logged: Solver = async (lp, opts) => { const r = await solve(lp, opts); if (opts?.cutoff !== undefined) statuses.push(r.status); return r; };
+  const [p] = await plan({ ...layered, start: best.items.map((i) => ({ id: i.id, grams: i.grams })) }, logged, keys);
+  assert.equal(statuses.length, 1);   // one penalised food: kmax 0, so the search looks at recipe-only plans below its cost
+  assert.ok(statuses[0] === "Infeasible" || statuses[0] === "Optimal");
+  assert.deepEqual(p.items, best.items);
+  assert.equal(p.timedOut, undefined);
+});
+
+test("LAYERS is not used without penalties, or when it would rule nothing out", async () => {
+  const cutoffs: number[] = [];
+  const logged: Solver = async (lp, opts) => { if (opts?.cutoff !== undefined) cutoffs.push(opts.cutoff); return solve(lp, opts); };
+  await plan({ foods: [A, B, C, D], targets, energyLow: 300, energyHigh: 1500, maxIngredients: 2, options: 1, start: [{ id: "C", grams: 500 }, { id: "A", grams: 100 }] }, logged, keys);
+  // a plan missing both targets costs about 2, more than any plan with up to 4 penalised foods could: nothing to rule out
+  await plan({ ...layered, start: [{ id: "L4", grams: 200 }] }, logged, keys);
+  assert.deepEqual(cutoffs, []);
 });

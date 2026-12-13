@@ -375,13 +375,23 @@ const basisLists = (s: typeof uk) => {
           from outside the common list adds 0.01 ÷ the number of ingredients, so all of them together cost no more than
           1% of one target, and common foods are chosen unless another food does a noticeably better job.
           Each search is limited to 10 seconds, and stops once it is within 0.1% (or 0.003) of the best possible result. If the limit is reached, the page asks whether to search longer (up to 30, then 90 seconds; the longer search starts from the best combination found so far, so that time isn't lost) or to use the combination found so far, which may not be the best; after 90 seconds what was found is used and marked.
-          With more than 120 foods, two searches run side by side and the first to finish is used. One is the search
-          described above. The other first looks for a good starting combination: it works out the best plan if amounts
-          could be fractions of a step (a quick calculation), keeps the 120 foods that plan favours most, and searches
-          those for up to 30% of the time limit; its search over every food then starts from that combination. Which of
-          the two finishes first varies with the settings. Both consider every food in the end, under the same rules, and
-          stop at the same 0.1% (or 0.003), so either may be used; when several combinations are equally good within that
-          margin, the two may return different ones. If both reach the time limit, the better of their combinations is kept.
+          With more than 120 foods, two searches run side by side and the first to finish is used. Each first looks for a
+          good starting combination: it works out the best plan if amounts could be fractions of a step (a quick
+          calculation), keeps the 120 foods that plan favours most, and searches those for up to 30% of the time limit;
+          its search over every food then starts from that combination. One of the two also notes, from the start, that a
+          nutrient needs at least one of the foods with data for it (a food with no value adds nothing to the search);
+          the other sets the problem out as before. These are the same problem written two ways: which finishes first
+          varies with the settings, not the answer. With "Search longer", the first of the two goes straight to its
+          search over every food from the best combination so far. Both consider every food in the end, under the same
+          rules, and stop at the same 0.1% (or 0.003), so either may be used; when several combinations are equally good
+          within that margin, the two may return different ones. If both reach the time limit, the better of their
+          combinations is kept.
+          With "Only combinations that include a recipe", each food outside a recipe costs at least a set small amount, so a
+          combination with more of them can't cost less than that many times that amount. Once a search has a combination,
+          it therefore looks only at combinations with few enough such foods to cost less (the second search first runs
+          as before from that combination for part of the time), and the combination it has is the best (within the same
+          0.1% or 0.003) if none of those costs less. This leaves no combination out and doesn't change the rules; it lets
+          the search show sooner that nothing better exists.
           If the time limit is reached, the best combination found so far is shown and marked as such; for a long food
           list, the common foods are then searched as well and the better result is shown.
         </p>
@@ -584,6 +594,7 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+        <li><strong>13 Dec 2026:</strong> faster searches, most of all with US targets when USDA is mixed with other food tables, which before often ran out of time at 90 seconds: the search now shows sooner that no better combination exists (see "Preferences and time limits"). The rules and the stopping point are unchanged.</li>
         <li><strong>12 Dec 2026:</strong> any combination of food tables can be ticked, with or without the Blended table (before, tables could only be added to the Blended table). Links made before keep their meaning.</li>
         <li><strong>12 Dec 2026:</strong> one more NHS Healthier Families recipe (58 in all): pigeon peas pilau with carrot pickle, left out on 10 Dec because it slowed the search; the faster search of 11 Dec takes it in its stride.</li>
         <li><strong>11 Dec 2026:</strong> faster searches with long food lists: a second search runs beside the usual one, starting from a good combination found among the 120 most promising foods, and whichever finishes first is used; "Search longer" now continues from the best combination found so far instead of starting again. The rules and the stopping point of the search are unchanged (see "Preferences and time limits").</li>

@@ -183,10 +183,11 @@ export type Variety = { rule: "varied" | "loose" | "near"; banned?: string[] }; 
  * A call to the solver. `values` are the variables' values; `duals` their reduced costs (for a model with no whole-number
  * variables). Options: `start`, a plan the search begins from (variable name → value; the solver checks it and ignores
  * it if it breaks a rule); `share`, stop after this share of the search's time limit (a first pass, see SHORTLIST);
- * `spent`, seconds of the search's time limit already used by first passes.
+ * `spent`, seconds of the search's time limit already used by first passes; `cutoff`, look only for plans whose objective is
+ * below this (see LAYERS). `objective` is the objective of the plan in `values`.
  */
-export type SolveOptions = { start?: Record<string, number>; share?: number; spent?: number };
-export type SolveResult = { status: string; values: Record<string, number>; duals?: Record<string, number> };
+export type SolveOptions = { start?: Record<string, number>; share?: number; spent?: number; cutoff?: number };
+export type SolveResult = { status: string; values: Record<string, number>; duals?: Record<string, number>; objective?: number };
 export type Solver = (lp: string, opts?: SolveOptions) => Promise<SolveResult>;
 
 /**
@@ -202,6 +203,20 @@ export type Solver = (lp: string, opts?: SolveOptions) => Promise<SolveResult>;
  */
 export const SHORTLIST = { size: 120, share: 0.3 };
 
+/**
+ * Showing that a plan is the best (13 Dec 2026). With recipes on, every food that isn't a recipe costs a fixed amount
+ * (ui/suggest.ts LOOSE_FOOD_COST), and a plan with k such foods costs at least k times that amount. So once a search
+ * has a plan costing C, a plan with more than `kmax` of them, where (kmax + 1) × the smallest such cost reaches
+ * C less the stopping tolerance, can't be better by more than that tolerance. The search then looks only among plans
+ * with at most `kmax` of them that cost less than C (the "loose" row and HiGHS's objective bound). If it finds none,
+ * the plan costing C is the best within the same tolerance as before; if it finds one, that plan is. Nothing is left
+ * out: the answer is the one the full search would give, within the same tolerance, usually much sooner, because
+ * the solver otherwise has to rule out the fewer-food plans one branch at a time. Used only when it rules out
+ * something (`kmax` below the number of foods allowed). In the shortlist search, the search as before runs first from
+ * the plan for `firstShare` of the time limit, since it often finishes or improves the plan quickly.
+ */
+export const LAYERS = { gap: 1e-3, absGap: 0.003, firstShare: 0.35 };   // gaps: the stopping tolerance, as in highsSolver.ts
+
 // Plain decimal formatting (no exponent notation) for the LP file.
 const num = (x: number) => {
   if (!Number.isFinite(x)) throw new Error("non-finite coefficient");
@@ -213,8 +228,11 @@ const num = (x: number) => {
 function stepGrams(f: Food) { return f.step * f.unitGrams; }
 function maxSteps(f: Food) { return Math.max(0, Math.floor(f.maxGrams / stepGrams(f) + 1e-9)); }
 
+/** `maxLoose`: at most this many foods with a penalty (see LAYERS). `cover`: add the cover rows (see LAYERS). `fixed`: every food used with exactly these numbers of steps (to measure a plan's objective). */
+export type LpExtra = { maxLoose?: number; fixed?: number[]; cover?: boolean };
+
 /** Build a CPLEX-LP-format model for HiGHS. Exported for testing. */
-export function buildLp(input: PlanInput, forbidden: string[][] = [], variety: Variety = { rule: "loose" }, soft = false): string {
+export function buildLp(input: PlanInput, forbidden: string[][] = [], variety: Variety = { rule: "loose" }, soft = false, extra: LpExtra = {}): string {
   const { foods, targets } = input;
   const lines: string[] = [];
   const obj: string[] = [];
@@ -260,12 +278,25 @@ export function buildLp(input: PlanInput, forbidden: string[][] = [], variety: V
       if (r.length) lines.push(` max${j}: ${sum([...r, ...over])} <= ${t.maxPerKcal !== undefined ? "0" : num(t.max)}`);
     }
   });
+  // A food can make up at most the whole of a fixed minimum, and none of it unless used: Σ min(target, its largest
+  // amount's worth) × used + shortfall ≥ target. Every plan already keeps this (it follows from the rows above for
+  // whole-number choices), so the plans and their objectives are unchanged; it tells the solver early that a nutrient
+  // only a few foods have data for needs one of those foods (13 Dec 2026, see LAYERS).
+  if (extra.cover) targets.forEach((t, j) => {
+    if (!(t.min && t.min > 0) || t.minPerKcal !== undefined) return;
+    const terms = foods.map((f, i) => [Math.min(t.min!, coef(f, t.key) * maxSteps(f)), i] as const).filter(([c]) => c > 1e-12);
+    if (terms.length) lines.push(` cover${j}: ${terms.map(([c, i]) => `${num(c)} y${i}`).join(" + ")} + s${j} >= ${num(t.min)}`);
+  });
   const e = row("energy");
   lines.push(` elo: ${e.join(" + ")}${soft ? " + el" : ""} >= ${num(input.energyLow)}`);
   lines.push(` ehi: ${e.join(" + ")}${soft ? " - eh" : ""} <= ${num(input.energyHigh)}`);
   foods.forEach((f, i) => lines.push(` link${i}: n${i} - ${maxSteps(f)} y${i} <= 0`));
   foods.forEach((f, i) => { if ((f.minSteps ?? 0) > 1) lines.push(` low${i}: n${i} - ${f.minSteps} y${i} >= 0`); });
   lines.push(` count: ${foods.map((_, i) => `y${i}`).join(" + ")} <= ${input.maxIngredients}`);
+  if (extra.maxLoose !== undefined) {
+    const loose = foods.map((f, i) => [f, i] as const).filter(([f]) => (f.penalty ?? 0) > 0);
+    if (loose.length) lines.push(` loose: ${loose.map(([, i]) => `y${i}`).join(" + ")} <= ${extra.maxLoose}`);
+  }
   Object.entries(input.groupCaps ?? {}).forEach(([group, grams], k) => {
     // A food of the group counts in full; a recipe counts the group's share of its weight.
     const members = foods.map((f, i) => [f, i, f.capGroup === group ? 1 : f.capShares?.[group] ?? 0] as const).filter(([, , share]) => share > 0);
@@ -295,7 +326,8 @@ export function buildLp(input: PlanInput, forbidden: string[][] = [], variety: V
   });
 
   lines.push("Bounds");
-  foods.forEach((f, i) => lines.push(` 0 <= n${i} <= ${maxSteps(f)}`));
+  foods.forEach((f, i) => lines.push(extra.fixed ? ` n${i} = ${extra.fixed[i]}` : ` 0 <= n${i} <= ${maxSteps(f)}`));
+  if (extra.fixed) foods.forEach((_, i) => lines.push(` y${i} = 1`));
   targets.forEach((t, j) => { if (t.min && t.min > 0) lines.push(` 0 <= s${j} <= ${num(t.minPerKcal !== undefined ? t.minPerKcal * input.energyHigh : t.min)}`); });
   targets.forEach((t, j) => { if (floored(t)) lines.push(` 0 <= f${j} <= ${num(t.minFloor!)}`); });
   lines.push("General", " " + foods.map((_, i) => `n${i}`).join(" "));
@@ -376,24 +408,73 @@ function readPlan(foods: Food[], res: SolveResult): Chosen | null {
   return chosen.length ? chosen : null;
 }
 
-/** One search (see SHORTLIST): the foods and amounts chosen, and whether the search was stopped by its time limit. */
+/** The model's objective for a plan, or null if the plan breaks one of this search's rules (see LAYERS). */
+async function objectiveOf(input: PlanInput, chosen: Chosen, forbidden: string[][], variety: Variety, soft: boolean, solve: Solver): Promise<number | null> {
+  const foods = chosen.map((c) => c.food);
+  const fixed = chosen.map((c) => Math.round(c.grams / stepGrams(c.food)));
+  if (fixed.some((n, i) => n < 1 || n > maxSteps(foods[i]))) return null;
+  const res = await solve(relaxLp(buildLp({ ...input, foods }, forbidden, variety, soft, { fixed })));
+  return res.status === "Optimal" && typeof res.objective === "number" && Number.isFinite(res.objective) ? res.objective : null;
+}
+
+/** The most foods with a penalty a plan can have and still cost less than `cost` less the stopping tolerance (see LAYERS). */
+function maxLooseBelow(input: PlanInput, cost: number): number | null {
+  const penalties = input.foods.map((f) => f.penalty ?? 0).filter((p) => p > 0);
+  if (!penalties.length) return null;
+  const each = 0.0001 + Math.min(...penalties);   // each such food's least cost in the objective (see buildLp)
+  const below = cost - Math.max(LAYERS.absGap, LAYERS.gap * Math.abs(cost));
+  const kmax = below <= 0 ? 0 : Math.ceil(below / each - 1e-9) - 1;
+  return kmax < Math.min(input.maxIngredients, penalties.length) ? Math.max(0, kmax) : null;
+}
+
+/**
+ * One search (see SHORTLIST and LAYERS): the foods and amounts chosen, and whether the search was stopped by its time limit.
+ * The two searches that run side by side take different routes (13 Dec 2026), because each is faster on some settings:
+ *  - with `shortlist` ("as before"): foods ranked, the shortlist searched and every food searched with the model as
+ *    it was before the cover rows; when LAYERS can rule something out, that search first runs from the plan for
+ *    `LAYERS.firstShare` of the time limit, then the LAYERS search;
+ *  - without it ("new"): with a long list and no plan in hand, the same steps with the cover rows throughout and no
+ *    first run; with a plan in hand, straight to the LAYERS search (or the full search with cover rows).
+ * Either way the rules, objective and stopping tolerance are the same.
+ */
 async function solveOnce(input: PlanInput, forbidden: string[][], solve: Solver, variety: Variety, soft = false): Promise<{ chosen: Chosen; timedOut: boolean } | null> {
   const t0 = now();
-  const lp = buildLp(input, forbidden, variety, soft);
+  const old = !!input.shortlist;
+  const lp = buildLp(input, forbidden, variety, soft, { cover: !old });
   const byId = new Map(input.foods.map((f) => [f.id, f]));
   const candidates: Chosen[] = [];
   const hint: Chosen = (input.start ?? []).filter((x) => byId.has(x.id)).map((x) => ({ food: byId.get(x.id)!, grams: x.grams }));
-  if (hint.length) candidates.push(hint);
-  if (input.shortlist && input.foods.length > SHORTLIST.size) {
+  const penalised = input.foods.some((f) => (f.penalty ?? 0) > 0);
+  // a plan from an earlier search counts only if it keeps this search's rules (a new option's variety rules may rule it out)
+  const hintCost = hint.length && penalised ? await objectiveOf(input, hint, forbidden, variety, soft, solve) : null;
+  const usable = hint.length > 0 && (!penalised || hintCost !== null);
+  if (usable) candidates.push(hint);
+  if (input.foods.length > SHORTLIST.size && (old || !usable)) {
     const foods = await shortlist(input, lp, solve);
     if (foods) {
-      const first = readPlan(foods, await solve(buildLp({ ...input, foods }, forbidden, variety, soft), { share: SHORTLIST.share }));
+      const first = readPlan(foods, await solve(buildLp({ ...input, foods }, forbidden, variety, soft, { cover: !old }), { share: SHORTLIST.share }));
       if (first) candidates.push(first);
     }
   }
   // the full search, from the best plan so far (a plan that breaks this search's rules is ignored by the solver)
-  const best = candidates.sort((a, b) => planCost(input, a) - planCost(input, b))[0];
+  let best = candidates.sort((a, b) => planCost(input, a) - planCost(input, b))[0];
+  // With a plan in hand, look only where a better one can be (LAYERS).
+  let cost = !best || !penalised ? null : best === hint ? hintCost : await objectiveOf(input, best, forbidden, variety, soft, solve);
+  if (best && cost !== null && old && maxLooseBelow(input, cost) !== null) {
+    const res = await solve(lp, { start: startValues(input.foods, best), share: LAYERS.firstShare });
+    const found = readPlan(input.foods, res);
+    if (found && res.status === "Optimal") return { chosen: found, timedOut: false };
+    if (found && typeof res.objective === "number" && res.objective < cost - 1e-9) { best = found; cost = res.objective; }
+  }
+  const kmax = best && cost !== null ? maxLooseBelow(input, cost) : null;
   const spent = (now() - t0) / 1000;   // the shortlist's time comes out of this search's limit
+  if (best && cost !== null && kmax !== null) {
+    const res = await solve(buildLp(input, forbidden, variety, soft, { maxLoose: kmax, cover: true }), { spent, start: startValues(input.foods, best), cutoff: cost });
+    const found = readPlan(input.foods, res);
+    const better = found && typeof res.objective === "number" && res.objective < cost - 1e-9 ? found : null;
+    // "Optimal" or "Infeasible" both mean the search finished: it found the best plan below the cutoff, or there is none
+    return { chosen: better ?? best, timedOut: res.status !== "Optimal" && res.status !== "Infeasible" };
+  }
   const res = await solve(lp, best ? { spent, start: startValues(input.foods, best) } : spent > 0.05 ? { spent } : undefined);
   const chosen = readPlan(input.foods, res);
   return chosen ? { chosen, timedOut: res.status === "Time limit reached" } : null;

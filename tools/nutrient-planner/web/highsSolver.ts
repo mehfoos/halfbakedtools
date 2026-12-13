@@ -24,7 +24,8 @@ const STATUS: Record<number, string> = { 7: "Optimal", 8: "Infeasible", 9: "Prim
 /**
  * `timeLimitSeconds` is each search's limit. A first pass (`opts.share`, see solver.ts SHORTLIST) gets that share of
  * it; the call that follows a first pass gets what is left (`opts.spent`), so a search takes no longer than before.
- * Every call gets at least half a second.
+ * Every call gets at least half a second. `opts.cutoff` is HiGHS's objective bound: only plans below it are looked for
+ * (solver.ts LAYERS); with no such plan the search ends "Infeasible", or "Optimal" with a plan at or above it.
  *
  * The search stops once it is within 0.003 of the best possible objective (0.3% of one target). That is
  * tight enough for the mild preference for familiar foods (worth up to 0.01 a plan) to take effect.
@@ -32,7 +33,7 @@ const STATUS: Record<number, string> = { 7: "Optimal", 8: "Infeasible", 9: "Prim
 export function makeSolver(highs: Highs, timeLimitSeconds = 10): Solver {
   return async (lp: string, opts: SolveOptions = {}): Promise<SolveResult> => {
     const limit = Math.max(0.5, opts.share ? timeLimitSeconds * opts.share : timeLimitSeconds - (opts.spent ?? 0));
-    const options = { time_limit: limit, mip_rel_gap: 1e-3, mip_abs_gap: 0.003, output_flag: false };
+    const options = { time_limit: limit, mip_rel_gap: 1e-3, mip_abs_gap: 0.003, output_flag: false, ...(opts.cutoff !== undefined ? { objective_bound: opts.cutoff } : {}) };
     if (opts.start && highs.createModel) {
       // A starting plan needs the persistent model. HiGHS checks the plan and ignores it if it breaks a rule.
       const model = highs.createModel({ format: "lp", data: lp });
@@ -46,7 +47,7 @@ export function makeSolver(highs: Highs, timeLimitSeconds = 10): Solver {
           const x = model.getSolution().colValue;
           for (let i = 0; i < x.length; i++) values[model.getColName(i)] = x[i];
         }
-        return { status: STATUS[model.getModelStatus()] ?? "Other", values };
+        return { status: STATUS[model.getModelStatus()] ?? "Other", values, objective: Number(model.info.get("objective_function_value")) };
       } finally {
         model.dispose();
       }
@@ -58,6 +59,6 @@ export function makeSolver(highs: Highs, timeLimitSeconds = 10): Solver {
       values[name] = col.Primal;
       if (typeof col.Dual === "number") duals[name] = col.Dual;
     }
-    return { status: r.Status, values, duals };
+    return { status: r.Status, values, duals, objective: r.ObjectiveValue };
   };
 }
