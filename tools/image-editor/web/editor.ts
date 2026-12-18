@@ -8,16 +8,18 @@ import { NO_GEOMETRY, FULL, RATIOS, drag, fitRatio, turnedSize, clampRect, resiz
 import { render, croppedSize, finishedSize, textBox, drawText, FONT_LABEL, type Edits, type TextItem } from "./render.ts";
 import { drawMark, MARK_LABEL, isArea, type Mark, type MarkKind } from "./marks.ts";
 import { NO_FRAME } from "./frame.ts";
+import { NO_LENS, LOCAL_SLIDERS, type Local, type LocalAdj, type LensBlur } from "./local.ts";
 import { FILTERS, applyFilter } from "./filters.ts";
 import { open, save, download, scaled, Unsupported, MAX_PIXELS } from "./codec.ts";
 import { ENGINE_SIZE } from "./engine.ts";
 import { size } from "./target.ts";
 
-type Mode = "crop" | "adjust" | "filters" | "text" | "draw" | "more" | "save";
+type Mode = "crop" | "adjust" | "filters" | "retouch" | "text" | "draw" | "more" | "save";
+type Retouch = "heal" | "brush" | "point" | "blur";
 type More = "curves" | "colour" | "details" | "frame";
 
 const PREVIEW_LONG = 1400;   // longest side of the on-screen preview, in pixels
-const blank = (): Edits => ({ geo: structuredClone(NO_GEOMETRY), adj: { ...NO_ADJUST }, look: structuredClone(NO_LOOK), marks: [], texts: [], frame: { ...NO_FRAME } });
+const blank = (): Edits => ({ geo: structuredClone(NO_GEOMETRY), adj: { ...NO_ADJUST }, look: structuredClone(NO_LOOK), marks: [], texts: [], frame: { ...NO_FRAME }, local: [], lens: { ...NO_LENS } });
 const clone = (e: Edits): Edits => structuredClone(e);
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {}, ...kids: (Node | string)[]) => {
   const n = document.createElement(tag);
@@ -36,6 +38,7 @@ export function start(root: HTMLElement) {
   let edits = blank();
   let history: Edits[] = [], at = -1, mode: Mode = "crop", more: More = "curves", ratioId = "free", selected = -1, comparing = false;
   let band: Band = "red", markKind: MarkKind = "pen", markColour = "#ff2d2d", markWidth = 0.008, picking = false;
+  let retouch: Retouch = "heal", healSize = 0.03, brushSize = 0.06, brushAdj: LocalAdj = { brightness: 30 }, chosenPoint = -1;
   const view = () => preview!.width / source!.width;
 
   const input = el("input", { type: "file", accept: ACCEPT, hidden: true });
@@ -53,11 +56,11 @@ export function start(root: HTMLElement) {
   const stage = el("div", { class: "stage" }, canvasBox);
   const panel = el("div", { class: "panel sans" });
   const modes = el("nav", { class: "modes sans", ariaLabel: "Editing tools" });
-  const MODES: [Mode, string, string][] = [["crop", "Crop & rotate", "⟲"], ["adjust", "Adjust", "☀"], ["filters", "Filters", "▦"], ["text", "Text", "T"], ["draw", "Draw", "✎"], ["more", "More tools", "⋯"], ["save", "Save", "⤓"]];
+  const MODES: [Mode, string, string][] = [["crop", "Crop & rotate", "⟲"], ["adjust", "Adjust", "☀"], ["filters", "Filters", "▦"], ["retouch", "Retouch", "✦"], ["text", "Text", "T"], ["draw", "Draw", "✎"], ["more", "More tools", "⋯"], ["save", "Save", "⤓"]];
   for (const [m, label, icon] of MODES) {
     const b = el("button", { type: "button", class: "mode" }, el("span", { class: "mi", ariaHidden: "true", textContent: icon }), el("span", { textContent: label }));
     b.dataset.mode = m;
-    b.addEventListener("click", () => { mode = m; if (mode !== "text") selected = -1; picking = false; show(); });
+    b.addEventListener("click", () => { mode = m; if (mode !== "text") selected = -1; if (mode !== "retouch") chosenPoint = -1; picking = false; show(); });
     modes.append(b);
   }
   const work = el("div", { class: "work", hidden: true },
@@ -118,7 +121,7 @@ export function start(root: HTMLElement) {
   function draw() { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawNow); }
   function drawNow() {
     if (!preview || !source) return;
-    const overlay = mode === "crop" || mode === "text" || mode === "draw";
+    const overlay = mode === "crop" || mode === "text" || mode === "draw" || mode === "retouch";
     const e = comparing ? blank() : edits;
     const c = render(preview, preview.width, preview.height, e, {
       view: view(), crop: mode !== "crop" || comparing, texts: mode !== "text" || comparing,
@@ -129,6 +132,7 @@ export function start(root: HTMLElement) {
     if (!comparing && mode === "crop") cropOverlay(c);
     if (!comparing && mode === "text") textOverlay(c);
     if (!comparing && mode === "draw") drawOverlay(c);
+    if (!comparing && mode === "retouch") retouchOverlay(c);
     if (picking) c.style.cursor = "crosshair";
     const out = finishedSize(source.width, source.height, edits);
     info.textContent = `${file?.name ?? ""} · ${formatById(format).label} · ${size(file?.size ?? 0)} · ${source.width} × ${source.height}${out.w !== source.width || out.h !== source.height ? ` → ${out.w} × ${out.h}` : ""}`;
@@ -140,7 +144,7 @@ export function start(root: HTMLElement) {
   canvasBox.addEventListener("pointerdown", (ev) => {
     if (!picking || !preview) return;
     const c = canvasBox.querySelector<HTMLCanvasElement>("canvas.pic")!, r = c.getBoundingClientRect();
-    const plain = render(preview, preview.width, preview.height, { ...edits, adj: { ...NO_ADJUST }, look: structuredClone(NO_LOOK), marks: [], texts: [], frame: { ...NO_FRAME } });
+    const plain = render(preview, preview.width, preview.height, { ...edits, adj: { ...NO_ADJUST }, look: structuredClone(NO_LOOK), marks: [], texts: [], frame: { ...NO_FRAME }, local: [], lens: { ...NO_LENS } });
     const x = Math.round((ev.clientX - r.left) / r.width * plain.width), y = Math.round((ev.clientY - r.top) / r.height * plain.height);
     const d = plain.getContext("2d")!.getImageData(Math.max(0, x - 2), Math.max(0, y - 2), 5, 5).data;
     let sr = 0, sg = 0, sb = 0, n = 0;
@@ -266,7 +270,7 @@ export function start(root: HTMLElement) {
   // --- Panels ----------------------------------------------------------------------------------------------------
   function show() {
     modes.querySelectorAll<HTMLButtonElement>(".mode").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === mode)));
-    ({ crop: cropPanel, adjust: adjustPanel, filters: filtersPanel, text: textPanel, draw: drawPanel, more: morePanel, save: savePanel })[mode]();
+    ({ crop: cropPanel, adjust: adjustPanel, filters: filtersPanel, text: textPanel, draw: drawPanel, retouch: retouchPanel, more: morePanel, save: savePanel })[mode]();
     drawNow();
   }
 
@@ -322,7 +326,7 @@ export function start(root: HTMLElement) {
       JSON.stringify([a, { ...la, lut: la.lut?.name ?? null }]) === JSON.stringify([b, { ...lb, lut: lb.lut?.name ?? null }]);
     for (const f of FILTERS) {
       const fx = applyFilter(f);
-      const c = render(tiny, tiny.width, tiny.height, { ...edits, ...fx, marks: [], texts: [], frame: { ...NO_FRAME } }, { view: tiny.width / source!.width });
+      const c = render(tiny, tiny.width, tiny.height, { ...edits, ...fx, marks: [], texts: [], frame: { ...NO_FRAME }, local: [], lens: { ...NO_LENS } }, { view: tiny.width / source!.width });
       const b = el("button", { type: "button", class: "filter" }, c, el("span", { textContent: f.label }));
       b.setAttribute("aria-pressed", String(sameLook(edits.adj, fx.adj, edits.look, fx.look)));
       b.addEventListener("click", () => { commit({ ...edits, ...applyFilter(f) }); show(); });
@@ -425,6 +429,127 @@ export function start(root: HTMLElement) {
       el("div", { class: "row" }, hides ? "" : el("label", {}, "Colour ", colour), hides ? "" : el("label", { class: "grow" }, "Thickness ", width)),
       el("div", { class: "row" }, btn("Undo last mark", () => { if (edits.marks.length) { commit({ ...edits, marks: edits.marks.slice(0, -1) }); drawNow(); } }),
         btn("Clear all marks", () => { commit({ ...edits, marks: [] }); drawNow(); })));
+  }
+
+  // --- Retouch: heal, brush, point adjustments, background blur ----------------------------------------------------
+  const LOCAL_LABEL: Record<(typeof LOCAL_SLIDERS)[number], string> = { brightness: "Brightness", contrast: "Contrast", shadows: "Shadows", highlights: "Highlights", saturation: "Saturation", warmth: "Warmth" };
+  // Rings drawn over the picture: where spots, strokes and points are, and the sharp area of the background blur.
+  function retouchOverlay(c: HTMLCanvasElement) {
+    const layer = el("canvas", { class: "drawlayer" });
+    layer.width = c.width; layer.height = c.height;
+    canvasBox.append(layer);
+    const ctx = layer.getContext("2d")!, W = layer.width, H = layer.height, side = Math.min(W, H);
+    const ring = (x: number, y: number, r: number, on = false) => {
+      ctx.beginPath(); ctx.arc(x * W, y * H, r * side, 0, Math.PI * 2);
+      ctx.lineWidth = on ? 3 : 1.5; ctx.strokeStyle = "rgba(0,0,0,0.6)"; ctx.stroke();
+      ctx.setLineDash([5, 4]); ctx.strokeStyle = on ? "#ffd400" : "#fff"; ctx.stroke(); ctx.setLineDash([]);
+    };
+    const paint = (extra?: Local) => {
+      ctx.clearRect(0, 0, W, H);
+      if (retouch === "blur") {
+        const b = edits.lens;
+        if (b.shape === "circle") { ring(b.x, b.y, b.r, true); ring(b.x, b.y, b.r + b.feather); }
+        if (b.shape === "band") {
+          const a = b.angle * Math.PI / 180, nx = -Math.sin(a), ny = Math.cos(a), L = W + H;
+          for (const [d, on] of [[b.r, true], [-b.r, true], [b.r + b.feather, false], [-(b.r + b.feather), false]] as [number, boolean][]) {
+            const ox = b.x * W + nx * d * side, oy = b.y * H + ny * d * side;
+            ctx.beginPath(); ctx.moveTo(ox - Math.cos(a) * L, oy - Math.sin(a) * L); ctx.lineTo(ox + Math.cos(a) * L, oy + Math.sin(a) * L);
+            ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]); ctx.strokeStyle = on ? "#ffd400" : "#fff"; ctx.stroke(); ctx.setLineDash([]);
+          }
+        }
+        return;
+      }
+      edits.local.forEach((l, i) => {
+        if (l.kind === "heal" && retouch === "heal") ring(l.x, l.y, l.r);
+        if (l.kind === "point" && retouch === "point") ring(l.x, l.y, l.r, i === chosenPoint);
+      });
+      if (extra?.kind === "brush") {   // the stroke being painted, as a light tint
+        ctx.fillStyle = "rgba(255,212,0,0.25)";
+        for (const [x, y] of extra.points) { ctx.beginPath(); ctx.arc(x * W, y * H, extra.r * side * 0.7, 0, Math.PI * 2); ctx.fill(); }
+      }
+    };
+    paint();
+    layer.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault(); layer.setPointerCapture(ev.pointerId);
+      const r = layer.getBoundingClientRect();
+      const pt = (e: PointerEvent): [number, number] => [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))];
+      const [x, y] = pt(ev);
+      const finish = (move: (e: PointerEvent) => void, done: () => void) => {
+        const up = () => { layer.removeEventListener("pointermove", move); layer.removeEventListener("pointerup", up); layer.removeEventListener("pointercancel", up); done(); };
+        layer.addEventListener("pointermove", move); layer.addEventListener("pointerup", up); layer.addEventListener("pointercancel", up);
+      };
+      if (retouch === "heal") { commit({ ...edits, local: [...edits.local, { kind: "heal", x, y, r: healSize }] }); drawNow(); return; }
+      if (retouch === "brush") {
+        const stroke: Local = { kind: "brush", points: [[x, y]], r: brushSize, adj: { ...brushAdj } };
+        finish((e) => { stroke.points.push(pt(e)); paint(stroke); }, () => { commit({ ...edits, local: [...edits.local, stroke] }); drawNow(); });
+        return;
+      }
+      if (retouch === "blur") {
+        const b = edits.lens; if (b.shape === "none") return;
+        const x0 = b.x, y0 = b.y;
+        const move = (e: PointerEvent) => { const [mx, my] = pt(e); edits.lens = { ...edits.lens, x: Math.min(1, Math.max(0, x0 + mx - x)), y: Math.min(1, Math.max(0, y0 + my - y)) }; paint(); };
+        finish(move, () => { commit(edits); drawNow(); });
+        return;
+      }
+      // Point: tap inside a ring to choose (and drag) it, elsewhere to add one.
+      const hit = edits.local.findIndex((l) => l.kind === "point" && Math.hypot((l.x - x) * W, (l.y - y) * H) <= l.r * side);
+      if (hit < 0) {
+        commit({ ...edits, local: [...edits.local, { kind: "point", x, y, r: 0.15, adj: { brightness: 30 } }] });
+        chosenPoint = edits.local.length - 1; retouchPanel(); drawNow(); return;
+      }
+      chosenPoint = hit; retouchPanel(); paint();
+      const p = edits.local[hit] as Extract<Local, { kind: "point" }>, x0 = p.x, y0 = p.y;
+      let moved = false;
+      finish((e) => { const [mx, my] = pt(e); const q = edits.local[hit] as typeof p; q.x = Math.min(1, Math.max(0, x0 + mx - x)); q.y = Math.min(1, Math.max(0, y0 + my - y)); moved = true; paint(); },
+        () => { if (moved) { commit(edits); drawNow(); } });
+    });
+  }
+
+  function retouchPanel() {
+    const tabs = el("div", { class: "chips", role: "group", ariaLabel: "Retouch tools" },
+      ...([["heal", "Heal"], ["brush", "Brush"], ["point", "Point"], ["blur", "Background blur"]] as [Retouch, string][]).map(([m, l]) => chip(l, retouch === m, () => { retouch = m; retouchPanel(); drawNow(); })));
+    const count = (k: Local["kind"]) => edits.local.filter((l) => l.kind === k).length;
+    const removeAll = (k: Local["kind"]) => btn(`Remove all (${count(k)})`, () => { commit({ ...edits, local: edits.local.filter((l) => l.kind !== k) }); chosenPoint = -1; retouchPanel(); drawNow(); });
+    const plain = (label: string, min: number, max: number, v: number, on: (v: number) => void, unit = "") => {
+      const r = el("input", { type: "range", min: String(min), max: String(max), step: "1", value: String(v) });
+      const out = el("output", { textContent: `${v}${unit}` });
+      r.addEventListener("input", () => { out.textContent = `${r.value}${unit}`; on(Number(r.value)); });
+      return el("label", { class: "slider" }, el("span", { textContent: label }), r, out);
+    };
+    let body: HTMLElement[];
+    if (retouch === "heal") {
+      body = [el("p", { class: "small muted", textContent: "Tap a spot, mark or blemish to cover it with a nearby patch of the picture." }),
+        plain("Spot size", 1, 15, Math.round(healSize * 100), (v) => { healSize = v / 100; }, "%"),
+        el("div", { class: "row" }, removeAll("heal"))];
+    } else if (retouch === "brush") {
+      body = [el("p", { class: "small muted", textContent: "Set the sliders, then paint over the part of the picture to change. Each stroke keeps the settings it was painted with." }),
+        plain("Brush size", 1, 30, Math.round(brushSize * 100), (v) => { brushSize = v / 100; }, "%"),
+        el("div", { class: "sliders" }, ...LOCAL_SLIDERS.map((k) => plain(LOCAL_LABEL[k], -100, 100, brushAdj[k] ?? 0, (v) => { brushAdj = { ...brushAdj, [k]: v }; }))),
+        el("div", { class: "row" }, btn("Undo last stroke", () => { const i = edits.local.map((l) => l.kind).lastIndexOf("brush"); if (i >= 0) { const n = clone(edits); n.local.splice(i, 1); commit(n); retouchPanel(); drawNow(); } }), removeAll("brush"))];
+    } else if (retouch === "point") {
+      const p = edits.local[chosenPoint];
+      const upd = (f: (q: Extract<Local, { kind: "point" }>) => void) => { const q = edits.local[chosenPoint]; if (q?.kind === "point") { f(q); draw(); } };
+      const done = (r: HTMLLabelElement) => { r.querySelector("input")!.addEventListener("change", () => commit(edits)); return r; };
+      body = [el("p", { class: "small muted", textContent: "Tap the picture to place a point; it changes that area, fading out to its edge. Tap a ring to choose it, drag to move it." })];
+      if (p?.kind === "point") body.push(
+        done(plain("Size", 3, 60, Math.round(p.r * 100), (v) => upd((q) => { q.r = v / 100; }), "%")),
+        el("div", { class: "sliders" }, ...LOCAL_SLIDERS.map((k) => done(plain(LOCAL_LABEL[k], -100, 100, p.adj[k] ?? 0, (v) => upd((q) => { q.adj = { ...q.adj, [k]: v }; }))))),
+        el("div", { class: "row" }, btn("Delete this point", () => { const n = clone(edits); n.local.splice(chosenPoint, 1); chosenPoint = -1; commit(n); retouchPanel(); drawNow(); }), removeAll("point")));
+      else if (count("point")) body.push(el("div", { class: "row" }, removeAll("point")));
+    } else {
+      const b = edits.lens;
+      const setL = (patch: Partial<LensBlur>, final = false) => { const n = { ...edits, lens: { ...edits.lens, ...patch } }; if (final) { commit(n); drawNow(); } else { edits = n; draw(); } };
+      const done = (r: HTMLLabelElement) => { r.querySelector("input")!.addEventListener("change", () => commit(edits)); return r; };
+      body = [
+        el("div", { class: "chips", role: "group", ariaLabel: "Sharp area" }, ...([["none", "Off"], ["circle", "Sharp circle"], ["band", "Sharp band"]] as [LensBlur["shape"], string][]).map(([v, l]) => chip(l, b.shape === v, () => { setL({ shape: v }, true); retouchPanel(); }))),
+        el("p", { class: "small muted", textContent: "Keeps one area sharp and blurs the rest. Drag on the picture to move the sharp area." })];
+      if (b.shape !== "none") body.push(
+        done(plain("Sharp size", 0, 60, Math.round(b.r * 100), (v) => setL({ r: v / 100 }), "%")),
+        done(plain("Fade", 1, 60, Math.round(b.feather * 100), (v) => setL({ feather: v / 100 }), "%")),
+        done(plain("Blur", 0, 100, b.strength, (v) => setL({ strength: v }))));
+      if (b.shape === "band") body.push(done(plain("Turn", -90, 90, b.angle, (v) => setL({ angle: v }), "°")));
+    }
+    panel.replaceChildren(tabs, ...body);
   }
 
   function morePanel() {

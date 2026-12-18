@@ -7,6 +7,7 @@ import { coverScale, cropPixels, turnedSize, FULL, type Geometry } from "./geome
 import { warp } from "./warp.ts";
 import { drawMark, blurRgba, type Mark } from "./marks.ts";
 import { framePad, isNoFrame, type Frame } from "./frame.ts";
+import { applyHeals, applyLocalAdjusts, applyLens, type Local, type LensBlur } from "./local.ts";
 
 export type TextItem = {
   text: string;
@@ -33,7 +34,9 @@ export type TextItem = {
   angle?: number;
 };
 
-export type Edits = { geo: Geometry; adj: Adjust; look: Look; marks: Mark[]; texts: TextItem[]; frame: Frame };
+export type Edits = { geo: Geometry; adj: Adjust; look: Look; marks: Mark[]; texts: TextItem[]; frame: Frame;
+  /** Step 3 (18 Dec 2026): healed spots, painted and placed adjustments, background blur. */
+  local: Local[]; lens: LensBlur };
 
 /** Size of the picture after crop (before frame and before any resize on saving), for a source of w x h. */
 export function croppedSize(w: number, h: number, geo: Geometry) {
@@ -81,13 +84,18 @@ export function render(src: CanvasImageSource, w: number, h: number, e: Edits, o
     ctx = out.getContext("2d", { willReadFrequently: true })!;
     ctx.drawImage(F, c.x * sx, c.y * sy, c.w * sx, c.h * sy, 0, 0, out.width, out.height);
   }
-  // 4. Sliders and looks.
-  if (!noAdjust(e.adj) || !isNeutralLook(e.look)) {
+  // 4. Healing (on the picture before the sliders), sliders and looks, painted and placed adjustments, background
+  //    blur. Retouching is placed on the cropped picture, so it is left out while the crop is being changed.
+  const local = whole ? [] : e.local, lens = !whole && e.lens.shape !== "none" && e.lens.strength > 0;
+  if (!noAdjust(e.adj) || !isNeutralLook(e.look) || local.length || lens) {
     const d = ctx.getImageData(0, 0, out.width, out.height);
+    let px: Uint8ClampedArray = local.some((l) => l.kind === "heal") ? applyHeals(d.data, out.width, out.height, local) : d.data;
     // Sharpening works on neighbouring pixels, so on a smaller preview its strength is scaled to look the same.
     const adj = e.adj.sharpen && view < 1 ? { ...e.adj, sharpen: e.adj.sharpen * Math.max(0.35, view) } : e.adj;
-    let px = noAdjust(adj) ? d.data : applyAdjust(d.data, out.width, out.height, adj);
+    if (!noAdjust(adj)) px = applyAdjust(px, out.width, out.height, adj);
     if (!isNeutralLook(e.look)) px = applyLook(px, out.width, out.height, e.look, view);
+    if (local.some((l) => l.kind !== "heal")) px = applyLocalAdjusts(px, out.width, out.height, local);
+    if (lens) px = applyLens(px, out.width, out.height, e.lens);
     d.data.set(px);
     ctx.putImageData(d, 0, 0);
   }

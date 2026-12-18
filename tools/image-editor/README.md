@@ -17,9 +17,12 @@ PDF tools: the pages can't send data and set a policy blocking other sites (`web
 - **Plan agreed 13 Dec 2026** (owner): Google Photos and Snapseed's non-AI edits, with crop, rotate, brightness and
   text most prominent; compression like Compress PDF; many formats. Engine: ImageMagick in WebAssembly
   (`@imagemagick/magick-wasm` 0.0.47). HEIC opened, not saved (owner's choice, DECISIONS.md).
-- **18 Dec 2026 (later):** text can be dragged again (the outline being dragged was rebuilt on every move, which
-  ended the drag); text options added: italic, underline, shadow, outline, box colour, opacity, turn. Waiting for
-  the owner's OK of a preview.
+- **Step 3, part 1 built, not yet live (18 Dec 2026):** a Retouch mode with Heal (tap a spot), Brush (paint the
+  Adjust sliders onto an area), Point (adjust around a point) and Background blur (sharp circle or band). Waiting for
+  the owner's OK of a preview. Still to come in step 3: motion blur, double exposure, animated GIF/WebP; RAW
+  sliders need a raw decoder that keeps the raw data (not offered by the engine).
+- **18 Dec 2026 (later), live:** text can be dragged again (the outline being dragged was rebuilt on every move, which
+  ended the drag); text options added: italic, underline, shadow, outline, box colour, opacity, turn. Live (59fd2e0).
 - **18 Dec 2026:** .cube reading checked against Adobe's Cube LUT Specification 1.0 (owner's copy filed): input
   domain now scales the input (it wrongly scaled the output before), lookup is tetrahedral as the specification
   recommends. Curve method now cited from Wikipedia's account of Fritsch and Carlson (owner's choice: the 1980 paper is paywalled). **Step 3 (if
@@ -36,7 +39,7 @@ PDF tools: the pages can't send data and set a policy blocking other sites (`web
 - `web/engine.ts`, `web/magick.ts`: ImageMagick loading, and reading/writing RGBA pixels with it.
 - `web/geometry.ts`, `web/adjust.ts`, `web/render.ts`: the edits, kept as settings and drawn from the original.
 - `web/look.ts` (curves, colour bands, black and white, .cube tables, details), `web/filters.ts`, `web/warp.ts`
-  (perspective), `web/marks.ts` (drawing), `web/frame.ts`.
+  (perspective), `web/marks.ts` (drawing), `web/frame.ts`, `web/local.ts` (retouch).
 - `web/target.ts`: compression presets and the search for a file size. `web/strip.ts`: removing photo details
   without re-saving JPEG, PNG and WebP.
 - `web/editor.ts` (Edit a photo) and `web/batch.ts` (the many-file pages).

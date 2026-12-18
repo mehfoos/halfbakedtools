@@ -78,7 +78,8 @@ const SOURCES = [
   <h3>Order of edits</h3>
   <p>Edits are stored as a list of settings and drawn again from the original each time, in this order: quarter turns
   and flips; straightening; perspective; crop; the sliders; curves, colour, black and white, colour look, then
-  the details (structure, dehaze, glow, grain); drawing; text; frame. The preview is drawn the same way from a copy at most 1400
+  the details (structure, dehaze, glow, grain); painted and point adjustments; background blur; drawing; text;
+  frame. Healed spots are worked out on the cropped picture before the sliders. The preview is drawn the same way from a copy at most 1400
   pixels across, and the saved picture from the full-size original, so they match except for scale.</p>
 
   <h3>Crop and rotate</h3>
@@ -158,6 +159,24 @@ const SOURCES = [
   <p class="small">Sepia is a 2 × 2 × 2 colour table: each corner colour becomes its brightness L as
   (0.08 + 0.92 L, 0.04 + 0.86 L, 0.72 L).</p>
 
+  <h3>Retouch</h3>
+  <p>Positions are fractions of the cropped picture and sizes fractions of its shorter side, so the preview and the
+  saved picture match. These methods are this tool's own choices.</p>
+  <ul class="prose small">
+    <li><strong>Heal:</strong> 12 candidate patches lie 2.5 spot radii from the spot, every 30°. Each is scored by the
+    mean squared difference between its ring (1 to 1.5 radii from its centre) and the ring around the spot; the best
+    one that lies wholly inside the picture is copied over the spot, shifted by the difference between the two rings'
+    average colours, fully up to 0.8 radii and fading out by 1.2 radii. If no patch fits, nothing changes.</li>
+    <li><strong>Brush</strong> and <strong>Point:</strong> the picture is adjusted with the chosen sliders (the same
+    formulas as Adjust) and mixed in by a weight of (1 − d²)², with d the distance from a dot's centre ÷ its radius
+    (0 beyond it). A stroke is dots at most a quarter of a radius apart; where dots overlap, the largest weight
+    counts.</li>
+    <li><strong>Background blur:</strong> the picture blurred (three box blurs) over Blur ÷ 100 × 3% of the shorter
+    side, mixed in by t² (3 − 2t), where t runs from 0 at the edge of the sharp circle or band to 1 a Fade's width
+    further out. A band's distance is measured at right angles to its centre line. It is a soft blur, not a model of
+    a camera lens.</li>
+  </ul>
+
   <h3>Drawing</h3>
   <p>Tools: {Object.values(MARK_LABEL).join(", ")}. Positions are kept as fractions of the cropped picture, and line
   thickness as a fraction of its shorter side. Highlighter is 3 times as thick at 40% opacity. Pixelate makes
@@ -228,5 +247,5 @@ const SOURCES = [
   <p class="small">HEIC pictures use the HEVC video format, which is covered by patents; opening them uses libde265.</p>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>13 December 2026:</strong> first version; later the same day: filters, colour looks, curves, colour bands, black and white, details, perspective, drawing, frame and white balance pick.</li></ul>
+  <ul class="prose small"><li><strong>18 December 2026:</strong> Retouch (heal, brush, point, background blur); more text options; text can be moved again; .cube tables read as their specification says.</li><li><strong>13 December 2026:</strong> first version; later the same day: filters, colour looks, curves, colour bands, black and white, details, perspective, drawing, frame and white balance pick.</li></ul>
 </ToolLayout>
