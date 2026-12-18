@@ -155,6 +155,23 @@
       ]
     },
     {
+      "id": "es-interior-pasaporte",
+      "pre": "Ministerio del Interior, España,",
+      "title": "Pasaporte: procedimiento de expedición",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.interior.gob.es/opencms/es/servicios-al-ciudadano/tramites-y-gestiones/pasaporte/procedimiento-de-expedicion/",
+      "licence": "Not yet checked",
+      "usedFor": "Spain passport photo: size, background",
+      "accessed": "2026-12-18",
+      "ownerCopy": [
+        {
+          "file": "spain_interior-pasaporte-expedicion.html",
+          "sha256": "61ffa54694944f5c427935171cff0e10a04cd005e08b5cce72716c3595ef0ecc"
+        }
+      ]
+    },
+    {
       "id": "ie-dfa-photos",
       "pre": "Department of Foreign Affairs, Ireland,",
       "title": "Photo guidelines",
@@ -185,6 +202,23 @@
         {
           "file": "italy_esteri-linee-guida-foto.html",
           "sha256": "9195d7f9f534c402463fae921fa6eb86bdbbe07847df75b213b825b9277ab93c"
+        }
+      ]
+    },
+    {
+      "id": "be-matrice-photo",
+      "pre": "SPF Affaires étrangères and SPF Intérieur, Belgium,",
+      "title": "Exigences pour les photos de passeports, Kids-ID, cartes d’identité électroniques pour les Belges et documents de séjour pour les étrangers",
+      "style": "quoted",
+      "post": "(2016; linked from the FPS Foreign Affairs page “Quality requirements for the photo”, updated 20 March 2025)",
+      "url": "https://diplomatie.belgium.be/sites/default/files/2016_matrice_fr.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Belgium passport and ID photo: size, head size, background, no retouching",
+      "accessed": "2026-12-18",
+      "ownerCopy": [
+        {
+          "file": "belgium_matrice-photo-fr.pdf",
+          "sha256": "f9051b76c50ac0d5766a34dbce52c2218c7bf6d7296e5faa2aebfadd273711c4"
         }
       ]
     },
@@ -389,6 +423,27 @@
         {
           "file": "taiwan_boca-passport-photos.html",
           "sha256": "d6664dd4eabeefa282825d20f59b6bb5ca47b770201659803ec1c30a5e476ffe"
+        }
+      ]
+    },
+    {
+      "id": "th-embassy-sg-evisa",
+      "pre": "Royal Thai Embassy, Singapore,",
+      "title": "Photograph Specifications (e-Visa)",
+      "style": "quoted",
+      "post": "",
+      "url": "https://singapore.thaiembassy.org/en/page/photograph-specifications-e-visa",
+      "licence": "Not yet checked",
+      "usedFor": "Thailand e-Visa photo: size (diagram), head size, background",
+      "accessed": "2026-12-18",
+      "ownerCopy": [
+        {
+          "file": "thailand_embassy-sg-evisa-photo.html",
+          "sha256": "8c4ac38340b2ead881368b423f4f637a3d091d1d8238f3cd55329628873a4a8d"
+        },
+        {
+          "file": "thailand_evisa-diagram-screenshot.png",
+          "sha256": "ac32a8d9e1331ed15ce4f13f1c52ad0c5c01a7dd57137e7ee81936c5df606c98"
         }
       ]
     },

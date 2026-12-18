@@ -163,6 +163,18 @@ export const PRESETS: Preset[] = [
     },
   },
   {
+    id: "es-passport", cc: "ES", country: "Spain", document: "Passport",
+    widthMm: 26, heightMm: 32,
+    assumption: "The page gives the size as “32 x 26 mm” without saying which is the height; this site reads it as 32 mm high and 26 mm wide (an upright photo).",
+    background: "uniforme, blanco, liso",
+    note: "“deberá ser de alta resolución y en papel fotográfico de buena calidad”. No head size is given.",
+    source: "es-interior-pasaporte", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      size: "Una fotografía reciente en color del rostro del solicitante, tamaño 32 x 26 mm, con fondo uniforme, blanco, liso",
+      paper: "deberá ser de alta resolución y en papel fotográfico de buena calidad",
+    },
+  },
+  {
     id: "ie-passport-printed", cc: "IE", country: "Ireland", document: "Passport, printed photo (paper form)",
     widthMm: 35, heightMm: 45,
     note: "Size: minimum 35 × 45 mm, maximum 38 × 50 mm. “The photo must capture your image from head to mid torso.” No head size is given.",
@@ -191,6 +203,19 @@ export const PRESETS: Preset[] = [
     background: "bianco, con luce uniforme",
     source: "it-esteri-icao", read: R, verified: R,
     quotes: { size: "Grandezza: 35×45 mm", head: "Il viso deve coprire il 70-80% della foto dalla base del mento alla fronte", background: "La foto deve avere uno sfondo bianco e con luce uniforme" },
+  },
+  {
+    id: "be-passport-eid", cc: "BE", country: "Belgium", document: "Passport, eID, Kids-ID",
+    widthMm: 35, heightMm: 45, headMm: [31, 36],
+    background: "De couleur claire • Régulier • Uni • Pas de dégradé de couleurs",
+    noEdits: "photo non retouchée",
+    source: "be-matrice-photo", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      size: "Dimensions de la photo: 35 mm x 45 mm (lxh).",
+      head: "Longueur du visage (du menton au sommet du crâne): entre 31 en 36 mm (= entre 70 en 80 % de la hauteur de la photo).",
+      background: "De couleur claire … Régulier … Uni … Pas de dégradé de couleurs",
+      edits: "photo non retouchée",
+    },
   },
   {
     id: "nl-passport-id-11plus", cc: "NL", country: "Netherlands", document: "Passport, ID card (aged 11 and over)",
@@ -312,6 +337,20 @@ export const PRESETS: Preset[] = [
     },
   },
 
+  {
+    id: "th-evisa", cc: "TH", country: "Thailand", document: "e-Visa (upload)",
+    px: { w: 472, h: 709 },
+    assumption: "The text gives no size; the page's sample diagram is marked 472px | 40mm wide and 709px | 60mm high, and this site uses that.",
+    headOther: "Your head height measured from the top of your head including the hair to the bottom of your chin must be around 70% of the photo's total height (the diagram shows 50 - 69 %)",
+    background: "plain white or off-white",
+    source: "th-embassy-sg-evisa", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      head: "Your head height measured from the top of your head including the hair to the bottom of your chin must be around 70% of the photo's total height",
+      orientation: "Upload photo in a vertical orientation",
+      background: "Sit straight in front of a plain white or off-white background for best results",
+      size: "472px | 40mm | 1.57in; 709px 60mm 2.4 in (diagram)",
+    },
+  },
   {
     id: "id-visa-online", cc: "ID", country: "Indonesia", document: "Visa (online application)",
     noCrop: true, fileKB: { max: 200 },
