@@ -354,6 +354,19 @@ export const PRESETS: Preset[] = [
   },
 
   {
+    id: "mu-passport", cc: "MU", country: "Mauritius", document: "Passport",
+    widthMm: 35, heightMm: 45, headMm: [25, 35],
+    background: "light",
+    note: "Size: between 35 and 40 mm wide and between 45 and 50 mm high; this tool makes the smallest allowed size. “The photographs should be matt”.",
+    source: "mu-pio-renewal-form", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      size: "The size of these photographs must be between 35mm and 40mm in width and between 45mm and 50mm in height",
+      background: "taken against a light background",
+      head: "The face length from Chin to Crown of head shall be between 25mm and 35mm",
+      paper: "The photographs should be matt",
+    },
+  },
+  {
     id: "tw-passport", cc: "TW", country: "Taiwan", document: "Passport",
     widthMm: 35, heightMm: 45, headMm: [32, 36],
     background: "plain white", noEdits: "Alteration of the digital image is not permitted.",
@@ -433,6 +446,14 @@ export const PRESETS: Preset[] = [
     officeOnly: "“Applicants are required to appear at chosen Immigration Office for photograph and biometric data capturing.” (Printed passport-sized photos endorsed by the guarantor are also asked for; the page gives no size.)",
     source: "ng-immigration", read: R,
     quotes: { rule: "Applicants are required to appear at chosen Immigration Office for photograph and biometric data capturing." },
+  },
+  {
+    id: "eg-passport-abroad", cc: "EG", country: "Egypt", document: "Passport (applying at an embassy or consulate)",
+    widthMm: 40, heightMm: 60,
+    assumption: "The page gives “4×6 cm”; this site reads it as 4 cm wide and 6 cm high. No head size is given.",
+    background: "white",
+    source: "eg-mfa-passport", read: "2026-12-18", verified: "2026-12-18",
+    quotes: { size: "Four (4) recent passport-sized photographs (4×6 cm, white background)." },
   },
   {
     id: "ke-passport", cc: "KE", country: "Kenya", document: "Passport",

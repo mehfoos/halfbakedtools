@@ -444,6 +444,23 @@
       ]
     },
     {
+      "id": "mu-pio-renewal-form",
+      "pre": "Passport and Immigration Office, Mauritius,",
+      "title": "Application for renewal of Mauritius passport (form PF 136A)",
+      "style": "quoted",
+      "post": "",
+      "url": "https://passport.govmu.org/passport/?mdocs-file=716",
+      "licence": "Not yet checked",
+      "usedFor": "Mauritius passport photo: size range, head size, background",
+      "accessed": "2026-12-18",
+      "ownerCopy": [
+        {
+          "file": "mauritius_passport-renewal-form.pdf",
+          "sha256": "12e09985a574700e57e827c1f4215fc0c0bcbddab921d8cae77ee5a9d6f8c3a8"
+        }
+      ]
+    },
+    {
       "id": "tw-boca-photos",
       "pre": "Bureau of Consular Affairs, Ministry of Foreign Affairs, Taiwan,",
       "title": "Passport Photos",
@@ -580,6 +597,23 @@
         {
           "file": "nigeria_immigration-passports.html",
           "pending": true
+        }
+      ]
+    },
+    {
+      "id": "eg-mfa-passport",
+      "pre": "Ministry of Foreign Affairs, Egypt,",
+      "title": "Issuance or Renewal of an Egyptian Passport",
+      "style": "quoted",
+      "post": "(applications at Egyptian missions abroad)",
+      "url": "https://www.mfa.gov.eg/js/ConsularServicesAndTransactions/Details/74",
+      "licence": "Not yet checked",
+      "usedFor": "Egypt passport photo (applying abroad): size, background",
+      "accessed": "2026-12-18",
+      "ownerCopy": [
+        {
+          "file": "egypt_mfa-passport-abroad.html",
+          "sha256": "4b06882781285b0cfb2d3e689380d59246eb5585d580d87f0dc152315d45e3ee"
         }
       ]
     },
