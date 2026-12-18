@@ -299,6 +299,37 @@ export const PRESETS: Preset[] = [
     quotes: { head: "34±2 mm (diagram)" },
   },
   {
+    id: "kr-passport-printed", cc: "KR", country: "South Korea", document: "Passport (printed photo)",
+    widthMm: 35, heightMm: 45,
+    headOther: "정수리(머리카락을 제외한 머리 최상부)부터 턱까지 3.2~3.6cm (top of the head without the hair, to the chin)",
+    background: "균일하고 잉크 자국이 없는 흰색 (plain white)",
+    noEdits: "사진 편집 프로그램, 사진 필터 기능 등을 사용하여 임의로 보정된 사진(AI를 활용한 편집·가공·합성·창조 제작물 포함)은 허용 불가함",
+    note: "“본인이 직접 촬영한 사진은 여권사진 규격에 적합한 경우에만 사용 가능함” (a photo you take yourself is accepted only if it meets the rules); printed on photo paper, not plain paper. Removing or replacing the background with editing software is not accepted.",
+    source: "kr-passport-photo", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      size: "여권사진의 크기는 가로 3.5cm X 세로 4.5cm, 머리 길이는 정수리(머리카락을 제외한 머리 최상부)부터 턱까지 3.2~3.6cm 사이인 사진을 제출해야 함",
+      background: "배경은 균일하고 잉크 자국이 없는 흰색이며, 테두리가 없어야 함",
+      edits: "사진 편집 프로그램, 사진 필터 기능 등을 사용하여 임의로 보정된 사진(AI를 활용한 편집·가공·합성·창조 제작물 포함)은 허용 불가함",
+      backgroundEdits: "사진 편집 프로그램(예: 포토샵 등)을 사용하여 배경을 지우거나 흰색 배경에 인물을 임의로 합성한 사진은 제출 불가함",
+      ownPhoto: "본인이 직접 촬영한 사진은 여권사진 규격에 적합한 경우에만 사용 가능함",
+      paper: "일반 종이에 인쇄된 사진은 사용할 수 없으며, 인화지(유광 또는 무광)에 인화된 선명한(해상도 300DPI 권장) 사진을 제출해야 함",
+    },
+  },
+  {
+    id: "kr-passport-online", cc: "KR", country: "South Korea", document: "Passport (online renewal)",
+    px: { w: 413, h: 531 }, minPx: { w: 395, h: 507 }, maxPx: { w: 431, h: 550 }, fileKB: { max: 500 },
+    headOther: "머리길이는 사진파일을 가로 3.5cm, 세로 4.5cm로 인화했다는 가정하에 3.2~3.6cm (top of the head without the hair, to the chin)",
+    background: "흰색 (white)",
+    noEdits: "배경이 흰색이 아니거나, 배경색을 사진 편집 프로그램으로 제거하여 사진이 변형된 경우",
+    source: "kr-passport-online", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      file: "파일 크기 500KB 이하, 파일 형식 JPG/JPEG",
+      pixels: "가로 413 픽셀(pixel), 세로 531 픽셀 사이즈 권장(가로 395~431 픽셀, 세로 507~550 픽셀 이내만 업로드 가능)",
+      head: "머리길이는 사진파일을 가로 3.5cm, 세로 4.5cm로 인화했다는 가정하에 3.2~3.6cm가 될 수 있도록 촬영해야 함",
+      edits: "배경이 흰색이 아니거나, 배경색을 사진 편집 프로그램으로 제거하여 사진이 변형된 경우",
+    },
+  },
+  {
     id: "kr-foreigner-registration", cc: "KR", country: "South Korea", document: "Foreigner registration card",
     widthMm: 35, heightMm: 45, headMm: [25, 35],
     background: "White background and frameless.", noEdits: "Photographs should not be modified using Photoshop or similar software",
@@ -366,11 +397,28 @@ export const PRESETS: Preset[] = [
 
   {
     id: "pk-passport", cc: "PK", country: "Pakistan", document: "Passport (applying at a passport office)",
-    officeOnly: "At the Regional Passport Office the first step is “Capturing of Photograph + Token Issuance with QR Code.” (The page also lists online renewal; this site hasn't read its photo rules.)",
+    officeOnly: "At the Regional Passport Office the first step is “Capturing of Photograph + Token Issuance with QR Code.” (For online renewal, choose “Passport (online renewal)”.)",
     source: "pk-dgip", read: R, verified: R,
     quotes: { rule: "Capturing of Photograph + Token Issuance with QR Code.", online: "Apply Online Passport Renewal for (Inland & Overseas Pakistanis)" },
   },
 
+  {
+    id: "pk-passport-online", cc: "PK", country: "Pakistan", document: "Passport (online renewal)",
+    widthMm: 35, heightMm: 45, headMm: [29, 34], fileKB: { max: 20 },
+    assumption: "The page's diagram marks “At least 29mm - No more than 34mm” between the top of the head and the chin; this site reads it as chin to top of hair.",
+    background: "plain white",
+    noEdits: "please make sure that the pictures are not edited in any other software like photoshop",
+    note: "“Your photos must be professionally taken” and “You can't use photos that have been cut down from larger pictures.”",
+    source: "pk-onlinemrp-photo", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      size: "Your photos must be professionally taken and should be 45 millimeters (mm) high by 35mm wide.",
+      head: "At least 29mm - No more than 34mm",
+      background: "Be taken against a plain white background",
+      edits: "Also please make sure that the pictures are not edited in any other software like photoshop",
+      file: "The digital file size of the photograph should not exceed 20KB.",
+      crop: "You can't use photos that have been cut down from larger pictures.",
+    },
+  },
   {
     id: "za-passport-id", cc: "ZA", country: "South Africa", document: "Passport, ID",
     widthMm: 35, heightMm: 45,

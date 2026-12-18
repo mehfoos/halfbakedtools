@@ -376,6 +376,40 @@
       ]
     },
     {
+      "id": "kr-passport-photo",
+      "pre": "Ministry of Foreign Affairs, Republic of Korea (외교부 여권안내),",
+      "title": "여권 사진",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.passport.go.kr/home/kor/contents.do?menuPos=32",
+      "licence": "Not yet checked",
+      "usedFor": "South Korea passport photo: size, head size, background, no editing",
+      "accessed": "2026-12-18",
+      "ownerCopy": [
+        {
+          "file": "korea_passport-photo-rules.html",
+          "sha256": "8b36b11f38f1aebaf4b05d86d67085ee1f08abdad412ca9f57f18ce683a20181"
+        }
+      ]
+    },
+    {
+      "id": "kr-passport-online",
+      "pre": "Ministry of Foreign Affairs, Republic of Korea (외교부 여권안내),",
+      "title": "온라인용 사진파일 안내",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.passport.go.kr/home/kor/contents.do?menuPos=12",
+      "licence": "Not yet checked",
+      "usedFor": "South Korea online passport renewal photo file: pixels, file size",
+      "accessed": "2026-12-18",
+      "ownerCopy": [
+        {
+          "file": "korea_passport-online-photo-file.html",
+          "sha256": "48fb51e45b38fbe12fa8bee88c302e31494871b870988a2d11ad913ee7e26727"
+        }
+      ]
+    },
+    {
       "id": "my-passport-spec",
       "pre": "Ministry of Foreign Affairs, Malaysia (High Commission, Vancouver),",
       "title": "Passport photo specification and sample (Malaysia)",
@@ -495,6 +529,23 @@
         {
           "file": "pakistan_dgip-process.html",
           "sha256": "e3ba4bcb0c926f889df4e82377124645d86c90da6b867fdca3b7d3fdcd6712c3"
+        }
+      ]
+    },
+    {
+      "id": "pk-onlinemrp-photo",
+      "pre": "Directorate General of Immigration and Passports, Pakistan, e-Services Portal,",
+      "title": "Photograph Requirements",
+      "style": "quoted",
+      "post": "",
+      "url": "https://onlinemrp.dgip.gov.pk/photo-requirements",
+      "licence": "Not yet checked",
+      "usedFor": "Pakistan online passport renewal photo: size, head size, background, file size, no editing",
+      "accessed": "2026-12-18",
+      "ownerCopy": [
+        {
+          "file": "pakistan_onlinemrp-photo-requirements.html",
+          "sha256": "3dc0e67e4f97127a50f46c6bf9da3ef0221a4177766212ef7568258f7e371ea4"
         }
       ]
     },
