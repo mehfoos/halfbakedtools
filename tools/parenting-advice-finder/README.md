@@ -9,6 +9,10 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (18 Dec 2026)
 
+- **5 to 12 years, two more topics (branch `parenting-5-12y-eating`, not merged; owner's card 18 Dec 2026 "Both, eating
+  first"):** eating and mealtimes (`web/eating-5-12y.ts`, 29 points, independent check applied) and puberty and
+  growing up for 8 to 12 years (`web/puberty-5-12y.ts`, new theme, 58 points, independent check to follow). Next:
+  apply the puberty check, preview, PR, merge card; after merge, `.FILED` markers for the cited round-2 copies.
 - **School-age children, 5 to 12 years: live since 18 Dec 2026 (PR 41, merged on the owner's card tap; built 13 Dec
   2026, owner: "Go ahead with 5-12"; calls under the owner's delegation):** `pages/5-12-years.astro`
   through `web/age-5-12y.ts`, eight topics: behaviour and feelings (`web/behaviour-5-12y.ts`), friends and bullying
@@ -17,8 +21,7 @@ First topic: crying, 0 to 3 months.
   (`web/safety-5-12y.ts`); 455 points, each topic with an independent check applied. 150 new copies saved through the
   owner's Chrome (ledger `parenting/5-12y/saved-2026-12-13.tsv`). The modules are generated: change the scripts in the
   project files (`parenting/5-12y/scripts/`), not the `.ts` files. `.FILED` markers made for its 126 cited copies (18 Dec 2026).
-  Next (owner's call): puberty and talking about bodies, eating and mealtimes, the pages listed under "Open for the
-  owner" in each quotes file, and the teenage band.
+  Next (owner's call): the pages listed under "Open for the owner" in each quotes file, and the teenage band.
 - **0 to 12 months, source dates rechecked (12 Dec 2026, owner: "Pursue if you recommend"):** the 36 references flagged
   "no date shown" in the 0–3, 3–6 and 6–12 months topics were searched in the owner's copies; none shows a page date, so
   no flag or reference changed (`VERIFICATION.md`).
