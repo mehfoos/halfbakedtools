@@ -11692,6 +11692,28 @@
       ]
     },
     {
+      "id": "nhs-gain-weight",
+      "pre": "NHS,",
+      "title": "How to help your child gain weight",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 28 Mar. 2023.",
+      "url": "https://www.nhs.uk/live-well/healthy-weight/childrens-weight/how-to-help-your-child-gain-weight/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_underweight-6-12.html",
+          "sha256": "45d251b3128a68811213d1aeae8c67fdada0f6257af24245da9bfb492bbe8fc6"
+        }
+      ]
+    },
+    {
       "id": "aap-bullying",
       "pre": "American Academy of Pediatrics,",
       "title": "Why Bullying Hurts All Children—and What Parents Can Do About It",
@@ -12638,28 +12660,6 @@
       ]
     },
     {
-      "id": "unicef-healthy-eater",
-      "pre": "UNICEF,",
-      "title": "How to raise a healthy eater",
-      "style": "quoted",
-      "post": "UNICEF Parenting. No date shown.",
-      "url": "https://www.unicef.org/parenting/food-nutrition/how-to-raise-healthy-eater",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
-      "accessed": "2026-12-18",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "unicef_raise-healthy-eater.html",
-          "sha256": "c8ed6980275edb94d160ed325c0b4d8d979fd438ca62639240f2fc051a4e983b"
-        }
-      ]
-    },
-    {
       "id": "nhs-healthy-weight-children",
       "pre": "NHS,",
       "title": "Healthy weight children: advice for parents",
@@ -12700,6 +12700,28 @@
         {
           "file": "rcn_family-meals-school-age.html",
           "sha256": "077c6290c2b44ecd4420a20ddfbd78323532f666068184bbbf6913e642de569c"
+        }
+      ]
+    },
+    {
+      "id": "unicef-healthy-eater",
+      "pre": "UNICEF,",
+      "title": "How to raise a healthy eater",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/food-nutrition/how-to-raise-healthy-eater",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_raise-healthy-eater.html",
+          "sha256": "c8ed6980275edb94d160ed325c0b4d8d979fd438ca62639240f2fc051a4e983b"
         }
       ]
     },
@@ -12770,6 +12792,28 @@
       ]
     },
     {
+      "id": "se-1177-friska-tander",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Råd för friska tänder hos barn",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 29 Apr. 2025. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/att-ta-hand-om-barn/mat-och-dryck-for-barn/rad-for-friska-tander-hos-barn/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on teeth, 5-12 years (first pass and independent check, 13 Dec 2026)",
+      "accessed": "2026-12-13",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_friska-tander-barn.html",
+          "sha256": "b62382b13b634504c3309aed1bbb68f77acf447d76bc0924b2158ed9830e4b8f"
+        }
+      ]
+    },
+    {
       "id": "rcn-cooking-kids-teens",
       "pre": "Raising Children Network,",
       "title": "Cooking with kids and teens: recipe ideas and practical tips",
@@ -12832,6 +12876,28 @@
         {
           "file": "kidshealth_snack-meal-ideas.html",
           "sha256": "d3fac88620ce6ad66847c80e22ce1bc464c67fd04647c450e4dbbd9436b85030"
+        }
+      ]
+    },
+    {
+      "id": "rcn-school-canteen",
+      "pre": "Raising Children Network,",
+      "title": "Healthy canteen food for kids",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 30 Sep. 2025.",
+      "url": "https://raisingchildren.net.au/pre-teens/healthy-lifestyle/healthy-eating-habits/school-canteen",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_school-canteen.html",
+          "sha256": "f2fed6de03dde99b9bd3ad44c2d92966e0c78b562d318ecf9ad028c5b781814d"
         }
       ]
     },
@@ -12964,28 +13030,6 @@
         {
           "file": "aep_cepillado-dientes.html",
           "sha256": "407af6d4270ab99d3cc0291fab09fbd1a36192b06fd8041e6f684ea3854ca103"
-        }
-      ]
-    },
-    {
-      "id": "se-1177-friska-tander",
-      "pre": "1177 (Inera, for Sweden's regions),",
-      "title": "Råd för friska tänder hos barn",
-      "style": "quoted",
-      "post": "1177.se (Sweden). Updated 29 Apr. 2025. In Swedish.",
-      "url": "https://www.1177.se/Blekinge/barn--gravid/att-ta-hand-om-barn/mat-och-dryck-for-barn/rad-for-friska-tander-hos-barn/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on teeth, 5-12 years (first pass and independent check, 13 Dec 2026)",
-      "accessed": "2026-12-13",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "1177_friska-tander-barn.html",
-          "sha256": "b62382b13b634504c3309aed1bbb68f77acf447d76bc0924b2158ed9830e4b8f"
         }
       ]
     },
