@@ -9,11 +9,12 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (18 Dec 2026)
 
-- **5 to 12 years, two more topics (branch `parenting-5-12y-eating`, not merged; owner's card 18 Dec 2026 "Both, eating
-  first"):** eating and mealtimes (`web/eating-5-12y.ts`, 29 points, independent check applied) and puberty and
-  growing up for 8 to 12 years (`web/puberty-5-12y.ts`, new theme, 67 points, independent check applied 19 Dec 2026;
-  its body-safety point S1 was added under the owner's delegation, for the owner to confirm). Next: PR, merge card;
-  after merge, `.FILED` markers for the cited round-2 copies.
+- **5 to 12 years, two more topics: live since 18 Dec 2026 (PR 42, merged on the owner's card tap; owner's card
+  "Both, eating first"):** eating and mealtimes (`web/eating-5-12y.ts`, 29 points, independent check applied) and
+  puberty and growing up for 8 to 12 years (`web/puberty-5-12y.ts`, new theme, 67 points, independent check applied;
+  its body-safety point S1 went live with the owner's merge tap, on a card that offered leaving it out). `.FILED`
+  markers made for the 28 cited copies saved 18 Dec. Open, owner's call: the puberty scope (no sex, relationships,
+  online images or gender identity), the teenage band.
 - **School-age children, 5 to 12 years: live since 18 Dec 2026 (PR 41, merged on the owner's card tap; built 13 Dec
   2026, owner: "Go ahead with 5-12"; calls under the owner's delegation):** `pages/5-12-years.astro`
   through `web/age-5-12y.ts`, eight topics: behaviour and feelings (`web/behaviour-5-12y.ts`), friends and bullying
