@@ -11340,6 +11340,28 @@
       ]
     },
     {
+      "id": "hse-talking-growing-up",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Talking with your child about relationships and growing up",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 18 Sep. 2026.",
+      "url": "https://www2.hse.ie/services/sexual-health/talking-with-your-child-about-growing-up/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_talking-growing-up.html",
+          "sha256": "6ca024fdb91199d0a39d2fcb504776bb8f3606f235668c58f537cb61f1fb5ec0"
+        }
+      ]
+    },
+    {
       "id": "nji-puberteit",
       "pre": "Nederlands Jeugdinstituut (NJi),",
       "title": "Puber | De puberteit: volwassen worden",
@@ -12260,28 +12282,6 @@
         {
           "file": "rcn_puberty-early-or-late.html",
           "sha256": "06ce74f4dba58fdc2d7b8b6762cb4efcd5e0553b22131b94726f46c189c58613"
-        }
-      ]
-    },
-    {
-      "id": "hse-talking-growing-up",
-      "pre": "Health Service Executive (HSE),",
-      "title": "Talking with your child about relationships and growing up",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 18 Sep. 2026.",
-      "url": "https://www2.hse.ie/services/sexual-health/talking-with-your-child-about-growing-up/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
-      "accessed": "2026-12-18",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hse_talking-growing-up.html",
-          "sha256": "6ca024fdb91199d0a39d2fcb504776bb8f3606f235668c58f537cb61f1fb5ec0"
         }
       ]
     },
