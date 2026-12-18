@@ -7,6 +7,7 @@ import { PRESETS, findForSize, size, type PresetId } from "./target.ts";
 import { stripJpeg, stripPng, stripWebp } from "./strip.ts";
 import { open, save, download, Unsupported } from "./codec.ts";
 import { ENGINE_SIZE } from "./engine.ts";
+import { warnIfUnsaved } from "@site/lib/unsaved.ts";
 
 export type Job = "compress" | "convert" | "resize" | "metadata";
 type Result = { name: string; blob: Blob } | null;
@@ -93,9 +94,13 @@ export function start(root: HTMLElement, job: Job) {
   drop.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); if (e.dataTransfer?.files) add(e.dataTransfer.files); });
 
   const results: Result[] = [];
+  // Warn before leaving while finished pictures haven't been downloaded (any download counts).
+  let fetched = true;
+  const get = (blob: Blob, name: string) => { fetched = true; download(blob, name); };
+  warnIfUnsaved(() => !fetched && results.some((r) => !!r));
   go.addEventListener("click", async () => {
     if (!files.length) { status.textContent = "Choose at least one picture first."; return; }
-    go.disabled = true; results.length = 0; zipB.hidden = true;
+    go.disabled = true; results.length = 0; zipB.hidden = true; fetched = false;
     const rows = [...list.querySelectorAll<HTMLElement>(".res")];
     for (let i = 0; i < files.length; i++) {
       const f = files[i], row = rows[i];
@@ -109,7 +114,7 @@ export function start(root: HTMLElement, job: Job) {
         if (r.out) {
           const a = el("button", { type: "button", class: "link", textContent: "Download" });
           const out = r.out;
-          a.addEventListener("click", () => download(out.blob, out.name));
+          a.addEventListener("click", () => get(out.blob, out.name));
           row.append(" ", a);
         }
       } catch (e) {
@@ -120,7 +125,7 @@ export function start(root: HTMLElement, job: Job) {
     const ok = results.filter((r): r is NonNullable<Result> => !!r);
     status.textContent = `Done: ${ok.length} of ${files.length} ready.`;
     zipB.hidden = ok.length < 2;
-    if (ok.length === 1) download(ok[0].blob, ok[0].name);
+    if (ok.length === 1) get(ok[0].blob, ok[0].name);
     go.disabled = false;
   });
   zipB.addEventListener("click", async () => {
@@ -131,7 +136,7 @@ export function start(root: HTMLElement, job: Job) {
       while (entries[n]) n = r.name.replace(/(\.[^.]+)$/, `-${k++}$1`);
       entries[n] = [new Uint8Array(await r.blob.arrayBuffer()), { level: 0 }];
     }
-    download(new Blob([zipSync(entries) as BlobPart], { type: "application/zip" }), { compress: "compressed", convert: "converted", resize: "resized", metadata: "cleaned" }[job] + "-pictures.zip");
+    get(new Blob([zipSync(entries) as BlobPart], { type: "application/zip" }), { compress: "compressed", convert: "converted", resize: "resized", metadata: "cleaned" }[job] + "-pictures.zip");
   });
 
   /** One file through the chosen job. */

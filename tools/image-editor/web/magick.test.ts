@@ -6,7 +6,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import * as M from "@imagemagick/magick-wasm";
 import { FORMATS, detect, magickReadName } from "./formats.ts";
-import { decode, encode, type Rgba } from "./magick.ts";
+import { decode, encode, decodeFrames, encodeFrames, isAnimated, type Rgba, type Frames } from "./magick.ts";
 
 const require = createRequire(import.meta.url);
 const ready = M.initializeImageMagick(readFileSync(require.resolve("@imagemagick/magick-wasm/magick.wasm")));
@@ -83,4 +83,29 @@ test("engine reduces a picture bigger than the limit, keeping its shape", async 
   const big: Rgba = { width: 400, height: 200, data: new Uint8ClampedArray(400 * 200 * 4).fill(120) };
   const back = decode(M, encode(M, big, "png"), undefined, 20_000);
   assert.deepEqual([back.width, back.height, back.reducedFrom], [200, 100, [400, 200]]);
+});
+
+const anim = (): Frames => {
+  const w = 12, h = 8, frames = [[255, 0, 0], [0, 255, 0], [0, 0, 255]].map((rgb, i) => {
+    const d = new Uint8ClampedArray(w * h * 4);
+    for (let p = 0; p < w * h; p++) d.set([...rgb, 255], p * 4);
+    return { data: d, ms: 100 * (i + 1) };
+  });
+  return { width: w, height: h, frames, loops: 0 };
+};
+for (const id of ["gif", "webp"] as const) test(`engine keeps an animation as ${id}: frames, colours and delays`, async () => {
+  await ready;
+  const bytes = encodeFrames(M, anim(), id, 1);
+  assert.equal(isAnimated(bytes), true);
+  const back = decodeFrames(M, bytes);
+  assert.equal(back.frames.length, 3);
+  assert.deepEqual(back.frames.map((f) => f.ms), [100, 200, 300]);
+  const px = (i: number) => [...back.frames[i].data.slice(0, 3)];
+  assert.ok(px(0)[0] > 240 && px(1)[1] > 240 && px(2)[2] > 240, JSON.stringify([px(0), px(1), px(2)]));
+  assert.equal(isAnimated(encode(M, { width: 12, height: 8, data: anim().frames[0].data }, id)), false);
+});
+test("animation frames are reduced to fit the pixel limit", async () => {
+  await ready;
+  const back = decodeFrames(M, encodeFrames(M, anim(), "gif"), undefined, 12 * 8 * 3 / 4);
+  assert.deepEqual([back.width, back.height, back.reducedFrom], [6, 4, [12, 8]]);
 });

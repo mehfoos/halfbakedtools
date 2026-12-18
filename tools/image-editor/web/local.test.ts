@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { falloff, maskOf, applyLocalAdjust, heal, lensMask, applyLens, NO_LENS } from "./local.ts";
+import { falloff, maskOf, applyLocalAdjust, heal, lensMask, applyLens, motionBlur, blendSource, NO_LENS, NO_BLEND } from "./local.ts";
 
 const flat = (w: number, h: number, rgb: [number, number, number]) => {
   const d = new Uint8ClampedArray(w * h * 4);
@@ -52,4 +52,25 @@ test("background blur keeps a flat picture flat and leaves 'none' untouched", ()
   const w = 30, h = 30, src = flat(w, h, [50, 120, 200]);
   assert.deepEqual(at(applyLens(src, w, h, { ...NO_LENS, shape: "circle" }), w, 0, 0), [50, 120, 200]);
   assert.equal(applyLens(src, w, h, NO_LENS), src);
+});
+
+test("motion blur spreads a dot along its direction only", () => {
+  const w = 21, h = 21, src = flat(w, h, [0, 0, 0]);
+  src.set([255, 255, 255], (10 * w + 10) * 4);
+  const out = motionBlur(src, w, h, 9, 0);
+  assert.ok(at(out, w, 14, 10)[0] > 0 && at(out, w, 6, 10)[0] > 0);
+  assert.deepEqual(at(out, w, 10, 13), [0, 0, 0]);
+  assert.equal(at(out, w, 10, 10)[0], Math.floor(255 / 9));
+});
+
+test("motion blur over the whole picture keeps a flat picture flat", () => {
+  const w = 20, h = 20, src = flat(w, h, [10, 20, 30]);
+  assert.deepEqual(at(applyLens(src, w, h, { ...NO_LENS, shape: "all", type: "motion", dir: 45 }), w, 3, 3), [10, 20, 30]);
+});
+
+test("double exposure placement covers the picture and stays inside the second picture", () => {
+  const r = blendSource(200, 100, 100, 100, NO_BLEND);   // wide second picture over a square: its middle square
+  assert.deepEqual(r, { x: 50, y: 0, w: 100, h: 100 });
+  const z = blendSource(200, 100, 100, 100, { ...NO_BLEND, scale: 200, x: 1, y: 1 });
+  assert.deepEqual(z, { x: 150, y: 50, w: 50, h: 50 });
 });

@@ -38,6 +38,7 @@ import { NO_IMAGE_LAYOUT, imageLayout, PAGE_MIN, PAGE_MAX, MARGIN_MAX as IMAGE_M
 import { NO_CROP, CROP_UNITS, MARGIN_LIMIT, toPoints, fromPoints, isCropped, appliesTo, clampMargins, type CropUnit, type Margins } from "./crop.ts";
 import { taskBySlug, showsPages, type Part } from "./tasks.ts";
 import { offlinePack } from "./offline.ts";
+import { warnIfUnsaved } from "../../../site/src/lib/unsaved.ts";
 import { openPdf, closePdf, drawPage, pageText, pageItems, pagePlaced, pixelsToPoints, pageSize, decodeImage, canvasBlob, NeedsPassword, type Handle, type PdfHandle } from "./render.ts";
 
 // The TIFF library is only fetched (from this site) when a TIFF is read or written.
@@ -1247,6 +1248,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
 
   // ---------- saving ----------
   function download(name: string, blob: Blob) {
+    markSaved();
     const a = el("a", { href: URL.createObjectURL(blob), download: name });
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
@@ -1658,6 +1660,14 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
     for (const u of thumbs.values()) URL.revokeObjectURL(u);
     thumbs.clear(); loaded.clear(); undo.length = 0; sel = new Set(); session = fresh(); level = levelOf(session.output.compress); clearResult(); render(); say("");
   });
+
+  // ---------- warn before leaving with unsaved work ----------
+  // Unsaved = files are added and something changed since the last save or download (or since they were added).
+  let savedStamp = "";
+  let touched = false;
+  function markSaved() { savedStamp = JSON.stringify(session); touched = false; }
+  root.addEventListener("input", () => { touched = true; });
+  warnIfUnsaved(() => session.sources.length > 0 && (touched || JSON.stringify(session) !== savedStamp));
 
   render();
 }

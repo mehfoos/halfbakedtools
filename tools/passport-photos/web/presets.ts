@@ -110,7 +110,7 @@ export const PRESETS: Preset[] = [
     px: { w: 630, h: 810 }, headPct: [80, 85],
     assumption: "The page says the face takes up 80 to 85% of the photograph; this site reads that as chin to top of hair as a share of the photo's height.",
     background: "White", noEdits: "unaltered by computer software",
-    source: "in-mea-icao-2025", read: R,
+    source: "in-mea-icao-2025", read: R, verified: "2026-12-18",
     quotes: {
       pixels: "dimensions should be 630*810 Pixels",
       head: "the face takes up 80-85% of the photograph",
@@ -163,6 +163,18 @@ export const PRESETS: Preset[] = [
     },
   },
   {
+    id: "es-passport", cc: "ES", country: "Spain", document: "Passport",
+    widthMm: 26, heightMm: 32,
+    assumption: "The page gives the size as “32 x 26 mm” without saying which is the height; this site reads it as 32 mm high and 26 mm wide (an upright photo).",
+    background: "uniforme, blanco, liso",
+    note: "“deberá ser de alta resolución y en papel fotográfico de buena calidad”. No head size is given.",
+    source: "es-interior-pasaporte", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      size: "Una fotografía reciente en color del rostro del solicitante, tamaño 32 x 26 mm, con fondo uniforme, blanco, liso",
+      paper: "deberá ser de alta resolución y en papel fotográfico de buena calidad",
+    },
+  },
+  {
     id: "ie-passport-printed", cc: "IE", country: "Ireland", document: "Passport, printed photo (paper form)",
     widthMm: 35, heightMm: 45,
     note: "Size: minimum 35 × 45 mm, maximum 38 × 50 mm. “The photo must capture your image from head to mid torso.” No head size is given.",
@@ -191,6 +203,19 @@ export const PRESETS: Preset[] = [
     background: "bianco, con luce uniforme",
     source: "it-esteri-icao", read: R, verified: R,
     quotes: { size: "Grandezza: 35×45 mm", head: "Il viso deve coprire il 70-80% della foto dalla base del mento alla fronte", background: "La foto deve avere uno sfondo bianco e con luce uniforme" },
+  },
+  {
+    id: "be-passport-eid", cc: "BE", country: "Belgium", document: "Passport, eID, Kids-ID",
+    widthMm: 35, heightMm: 45, headMm: [31, 36],
+    background: "De couleur claire • Régulier • Uni • Pas de dégradé de couleurs",
+    noEdits: "photo non retouchée",
+    source: "be-matrice-photo", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      size: "Dimensions de la photo: 35 mm x 45 mm (lxh).",
+      head: "Longueur du visage (du menton au sommet du crâne): entre 31 en 36 mm (= entre 70 en 80 % de la hauteur de la photo).",
+      background: "De couleur claire … Régulier … Uni … Pas de dégradé de couleurs",
+      edits: "photo non retouchée",
+    },
   },
   {
     id: "nl-passport-id-11plus", cc: "NL", country: "Netherlands", document: "Passport, ID card (aged 11 and over)",
@@ -249,10 +274,10 @@ export const PRESETS: Preset[] = [
   {
     id: "nz-passport-digital", cc: "NZ", country: "New Zealand", document: "Passport, digital photo",
     ratio: { w: 3, h: 4 }, minPx: { w: 900, h: 1200 }, maxPx: { w: 4500, h: 6000 }, fileKB: { min: 250, max: 5000 },
-    background: "plain, light-coloured", noEdits: "Do not edit, apply filters, or use AI tools to modify how you look.",
+    background: "plain, light-coloured", noEdits: "Do not edit your passport photo using filters, beauty effects, artificial intelligence (AI) or other digital tools.",
     note: "“There must be a clear gap around the sides and top of your head. Your shoulders and upper chest should be included in the photo.” No head size is given.",
-    source: "nz-passports-technical", read: R, verified: R,
-    quotes: { ratio: "a colour portrait photo with a 3:4 aspect ratio", pixels: "900–4500 pixels wide and 1200–6000 pixels high", file: "between 250KB and 5MB in size", background: "Use a plain, light-coloured background", edits: "Do not edit, apply filters, or use AI tools to modify how you look." },
+    source: "nz-passports-technical", read: R, verified: "2026-12-18",
+    quotes: { ratio: "a colour portrait photo with a 3:4 aspect ratio", pixels: "900–4500 pixels wide and 1200–6000 pixels high", file: "between 250KB and 5MB in size", background: "Use a plain, light-coloured background", edits: "Do not edit your passport photo using filters, beauty effects, artificial intelligence (AI) or other digital tools." },
   },
 
   {
@@ -270,8 +295,39 @@ export const PRESETS: Preset[] = [
     headOther: "顔の寸法は頭頂から顎まで 34±2 mm; the guide takes the top of the head as a point above the eyes the same distance as eyes to chin, not the top of the hair.",
     background: "白色を推奨 (white recommended; light blue also accepted; no gradients)",
     noEdits: "目を大きく見せたり、美白処理、顔パーツやほくろ、しわ等を修正する等して、本人のイメージを変えたものは不適当です",
-    source: "jp-mofa-photo", read: R,
+    source: "jp-mofa-photo", read: R, verified: "2026-12-18",
     quotes: { head: "34±2 mm (diagram)" },
+  },
+  {
+    id: "kr-passport-printed", cc: "KR", country: "South Korea", document: "Passport (printed photo)",
+    widthMm: 35, heightMm: 45,
+    headOther: "정수리(머리카락을 제외한 머리 최상부)부터 턱까지 3.2~3.6cm (top of the head without the hair, to the chin)",
+    background: "균일하고 잉크 자국이 없는 흰색 (plain white)",
+    noEdits: "사진 편집 프로그램, 사진 필터 기능 등을 사용하여 임의로 보정된 사진(AI를 활용한 편집·가공·합성·창조 제작물 포함)은 허용 불가함",
+    note: "“본인이 직접 촬영한 사진은 여권사진 규격에 적합한 경우에만 사용 가능함” (a photo you take yourself is accepted only if it meets the rules); printed on photo paper, not plain paper. Removing or replacing the background with editing software is not accepted.",
+    source: "kr-passport-photo", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      size: "여권사진의 크기는 가로 3.5cm X 세로 4.5cm, 머리 길이는 정수리(머리카락을 제외한 머리 최상부)부터 턱까지 3.2~3.6cm 사이인 사진을 제출해야 함",
+      background: "배경은 균일하고 잉크 자국이 없는 흰색이며, 테두리가 없어야 함",
+      edits: "사진 편집 프로그램, 사진 필터 기능 등을 사용하여 임의로 보정된 사진(AI를 활용한 편집·가공·합성·창조 제작물 포함)은 허용 불가함",
+      backgroundEdits: "사진 편집 프로그램(예: 포토샵 등)을 사용하여 배경을 지우거나 흰색 배경에 인물을 임의로 합성한 사진은 제출 불가함",
+      ownPhoto: "본인이 직접 촬영한 사진은 여권사진 규격에 적합한 경우에만 사용 가능함",
+      paper: "일반 종이에 인쇄된 사진은 사용할 수 없으며, 인화지(유광 또는 무광)에 인화된 선명한(해상도 300DPI 권장) 사진을 제출해야 함",
+    },
+  },
+  {
+    id: "kr-passport-online", cc: "KR", country: "South Korea", document: "Passport (online renewal)",
+    px: { w: 413, h: 531 }, minPx: { w: 395, h: 507 }, maxPx: { w: 431, h: 550 }, fileKB: { max: 500 },
+    headOther: "머리길이는 사진파일을 가로 3.5cm, 세로 4.5cm로 인화했다는 가정하에 3.2~3.6cm (top of the head without the hair, to the chin)",
+    background: "흰색 (white)",
+    noEdits: "배경이 흰색이 아니거나, 배경색을 사진 편집 프로그램으로 제거하여 사진이 변형된 경우",
+    source: "kr-passport-online", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      file: "파일 크기 500KB 이하, 파일 형식 JPG/JPEG",
+      pixels: "가로 413 픽셀(pixel), 세로 531 픽셀 사이즈 권장(가로 395~431 픽셀, 세로 507~550 픽셀 이내만 업로드 가능)",
+      head: "머리길이는 사진파일을 가로 3.5cm, 세로 4.5cm로 인화했다는 가정하에 3.2~3.6cm가 될 수 있도록 촬영해야 함",
+      edits: "배경이 흰색이 아니거나, 배경색을 사진 편집 프로그램으로 제거하여 사진이 변형된 경우",
+    },
   },
   {
     id: "kr-foreigner-registration", cc: "KR", country: "South Korea", document: "Foreigner registration card",
@@ -285,7 +341,7 @@ export const PRESETS: Preset[] = [
     id: "my-passport", cc: "MY", country: "Malaysia", document: "Passport",
     widthMm: 35, heightMm: 50, headMm: [25, 30],
     background: "plain white or off-white",
-    source: "my-passport-spec", read: R,
+    source: "my-passport-spec", read: R, verified: "2026-12-18",
     quotes: { size: "3.5cm/35mm x 5.0cm/50mm", head: "The head measurement is between 2.5cm/25mm –3.0cm/30mm" },
   },
   {
@@ -297,6 +353,19 @@ export const PRESETS: Preset[] = [
     quotes: { size: "Photo size: 48mmx33mm", head: "width of head: 15mm to 22mm, height of head: 28mm to 33mm", centred: "with the head centered in the photo", background: "Background should be in white , and with no edge frame." },
   },
 
+  {
+    id: "mu-passport", cc: "MU", country: "Mauritius", document: "Passport",
+    widthMm: 35, heightMm: 45, headMm: [25, 35],
+    background: "light",
+    note: "Size: between 35 and 40 mm wide and between 45 and 50 mm high; this tool makes the smallest allowed size. “The photographs should be matt”.",
+    source: "mu-pio-renewal-form", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      size: "The size of these photographs must be between 35mm and 40mm in width and between 45mm and 50mm in height",
+      background: "taken against a light background",
+      head: "The face length from Chin to Crown of head shall be between 25mm and 35mm",
+      paper: "The photographs should be matt",
+    },
+  },
   {
     id: "tw-passport", cc: "TW", country: "Taiwan", document: "Passport",
     widthMm: 35, heightMm: 45, headMm: [32, 36],
@@ -313,9 +382,23 @@ export const PRESETS: Preset[] = [
   },
 
   {
+    id: "th-evisa", cc: "TH", country: "Thailand", document: "e-Visa (upload)",
+    px: { w: 472, h: 709 },
+    assumption: "The text gives no size; the page's sample diagram is marked 472px | 40mm wide and 709px | 60mm high, and this site uses that.",
+    headOther: "Your head height measured from the top of your head including the hair to the bottom of your chin must be around 70% of the photo's total height (the diagram shows 50 - 69 %)",
+    background: "plain white or off-white",
+    source: "th-embassy-sg-evisa", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      head: "Your head height measured from the top of your head including the hair to the bottom of your chin must be around 70% of the photo's total height",
+      orientation: "Upload photo in a vertical orientation",
+      background: "Sit straight in front of a plain white or off-white background for best results",
+      size: "472px | 40mm | 1.57in; 709px 60mm 2.4 in (diagram)",
+    },
+  },
+  {
     id: "id-visa-online", cc: "ID", country: "Indonesia", document: "Visa (online application)",
     noCrop: true, fileKB: { max: 200 },
-    source: "id-imigrasi-faq", read: R, verified: R,
+    source: "id-imigrasi-faq", read: R,
     quotes: { file: "Passport size photo (JPG/JPEG/PNG format with maximum size of 200 kb)" },
   },
   {
@@ -327,24 +410,50 @@ export const PRESETS: Preset[] = [
 
   {
     id: "pk-passport", cc: "PK", country: "Pakistan", document: "Passport (applying at a passport office)",
-    officeOnly: "At the Regional Passport Office the first step is “Capturing of Photograph + Token Issuance with QR Code.” (The page also lists online renewal; this site hasn't read its photo rules.)",
+    officeOnly: "At the Regional Passport Office the first step is “Capturing of Photograph + Token Issuance with QR Code.” (For online renewal, choose “Passport (online renewal)”.)",
     source: "pk-dgip", read: R, verified: R,
     quotes: { rule: "Capturing of Photograph + Token Issuance with QR Code.", online: "Apply Online Passport Renewal for (Inland & Overseas Pakistanis)" },
   },
 
   {
+    id: "pk-passport-online", cc: "PK", country: "Pakistan", document: "Passport (online renewal)",
+    widthMm: 35, heightMm: 45, headMm: [29, 34], fileKB: { max: 20 },
+    assumption: "The page's diagram marks “At least 29mm - No more than 34mm” between the top of the head and the chin; this site reads it as chin to top of hair.",
+    background: "plain white",
+    noEdits: "please make sure that the pictures are not edited in any other software like photoshop",
+    note: "“Your photos must be professionally taken” and “You can't use photos that have been cut down from larger pictures.”",
+    source: "pk-onlinemrp-photo", read: "2026-12-18", verified: "2026-12-18",
+    quotes: {
+      size: "Your photos must be professionally taken and should be 45 millimeters (mm) high by 35mm wide.",
+      head: "At least 29mm - No more than 34mm",
+      background: "Be taken against a plain white background",
+      edits: "Also please make sure that the pictures are not edited in any other software like photoshop",
+      file: "The digital file size of the photograph should not exceed 20KB.",
+      crop: "You can't use photos that have been cut down from larger pictures.",
+    },
+  },
+  {
     id: "za-passport-id", cc: "ZA", country: "South Africa", document: "Passport, ID",
     widthMm: 35, heightMm: 45,
     headOther: "your face takes up 70 – 80% of the photograph",
     background: "light grey or plain cream-coloured",
-    source: "za-dirco-photos", read: R,
-    quotes: { size: "35mm in width and 45mm in height" },
+    note: "“be printed professionally - photographs printed at home are not likely to be of an acceptable quality”",
+    source: "za-dirco-photos", read: R, verified: "2026-12-18",
+    quotes: { size: "35mm in width and 45mm in height", printing: "be printed professionally - photographs printed at home are not likely to be of an acceptable quality" },
   },
   {
     id: "ng-passport", cc: "NG", country: "Nigeria", document: "Passport",
     officeOnly: "“Applicants are required to appear at chosen Immigration Office for photograph and biometric data capturing.” (Printed passport-sized photos endorsed by the guarantor are also asked for; the page gives no size.)",
     source: "ng-immigration", read: R,
     quotes: { rule: "Applicants are required to appear at chosen Immigration Office for photograph and biometric data capturing." },
+  },
+  {
+    id: "eg-passport-abroad", cc: "EG", country: "Egypt", document: "Passport (applying at an embassy or consulate)",
+    widthMm: 40, heightMm: 60,
+    assumption: "The page gives “4×6 cm”; this site reads it as 4 cm wide and 6 cm high. No head size is given.",
+    background: "white",
+    source: "eg-mfa-passport", read: "2026-12-18", verified: "2026-12-18",
+    quotes: { size: "Four (4) recent passport-sized photographs (4×6 cm, white background)." },
   },
   {
     id: "ke-passport", cc: "KE", country: "Kenya", document: "Passport",
