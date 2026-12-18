@@ -5188,7 +5188,7 @@
       "post": "HSE.ie (Ireland). Page last reviewed 7 Oct. 2022.",
       "url": "https://www2.hse.ie/babies-children/weaning-eating/allergies-fussy-eating/children/",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 1-3 years (first pass and independent check, 6 Dec 2026); 3-5 years: eating and mealtimes (10 Dec 2026)",
+      "usedFor": "Advice for parents on eating and mealtimes, 1-3 years (first pass and independent check, 6 Dec 2026); 3-5 years: eating and mealtimes (10 Dec 2026); 5-12 years: eating and mealtimes (18 Dec 2026)",
       "accessed": "2026-12-06",
       "archive": [],
       "noPublicCopy": {
@@ -6353,7 +6353,7 @@
       "post": "En Familia (Spain). No date shown. In Spanish.",
       "url": "https://www.aeped.es/enfamilia/salud-en-familia/comer-en-familia-educa",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 1-3 years (first pass and independent check, 6 Dec 2026); 3-5 years: eating and mealtimes (10 Dec 2026)",
+      "usedFor": "Advice for parents on eating and mealtimes, 1-3 years (first pass and independent check, 6 Dec 2026); 3-5 years: eating and mealtimes (10 Dec 2026); 5-12 years: eating and mealtimes (18 Dec 2026)",
       "accessed": "2026-12-06",
       "archive": [],
       "noPublicCopy": {
@@ -6375,7 +6375,7 @@
       "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 27 Jun. 2025.",
       "url": "https://www.healthhub.sg/well-being-and-lifestyle/food-diet-and-nutrition/the-dinner-table-is-a-battlefield-what-can-i-do",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026); 1-3 years: eating and mealtimes, as no age given (12 Dec 2026)",
+      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026); 1-3 years: eating and mealtimes, as no age given (12 Dec 2026); 5-12 years: eating and mealtimes (18 Dec 2026)",
       "accessed": "2026-12-10",
       "archive": [],
       "noPublicCopy": {
@@ -7409,7 +7409,7 @@
       "post": "HealthyChildren.org (US). Last updated 21 Jun. 2024.",
       "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/How-Do-I-Help-My-Picky-Eater-Try-More-Foods.aspx",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026)",
+      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026); 5-12 years: eating and mealtimes (18 Dec 2026)",
       "accessed": "2026-12-10",
       "archive": [],
       "noPublicCopy": {
@@ -7431,7 +7431,7 @@
       "post": "kidshealth.org.nz (New Zealand). Last reviewed 5 Jun. 2023.",
       "url": "https://www.kidshealth.org.nz/eating-disorders/fussy-eating-in-children",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026)",
+      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026); 5-12 years: eating and mealtimes (18 Dec 2026)",
       "accessed": "2026-12-10",
       "archive": [],
       "noPublicCopy": {
@@ -8509,7 +8509,7 @@
       "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 7 Nov. 2025.",
       "url": "https://www.healthhub.sg/well-being-and-lifestyle/child-and-teens-health/small-wins-in-parenting-healthy-mealtime-habits",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026)",
+      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026); 5-12 years: eating and mealtimes (18 Dec 2026)",
       "accessed": "2026-12-10",
       "archive": [],
       "noPublicCopy": {
@@ -10192,6 +10192,72 @@
         {
           "file": "nji_kind-6-12-zelfbeeld.html",
           "sha256": "252c17c02519dd93a74c0111a93a45ec29e51d0b8fd8fdac2079578e8a534990"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-healthy-eating",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Healthy Eating For Children & Young People",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 20 Mar. 2026.",
+      "url": "https://www.kidshealth.org.nz/healthy-eating/healthy-eating-for-children-young-people",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_healthy-eating.html",
+          "sha256": "07ab433c967132db0214c7bb8cc6116cffe933217d4eb253e980ea5270169bf6"
+        }
+      ]
+    },
+    {
+      "id": "aap-monitoring-eats",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Monitoring What Your Child Eats",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 3 Nov. 2009.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/nutrition/Pages/Monitoring-What-Your-Child-Eats.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_monitoring-what-child-eats.html",
+          "sha256": "efc5fbad12ea53575bb47bb06d83cd8b4c7165a182ed023741404782cd8bd192"
+        }
+      ]
+    },
+    {
+      "id": "cps-healthy-eating",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Healthy eating for children",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Jan. 2020.",
+      "url": "https://caringforkids.cps.ca/handouts/healthy-living/healthy_eating_for_children",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_healthy-eating.html",
+          "sha256": "9a63122aa121d0ab35bc3f2ec0e45ffbe67facc429200eaf2822d36d856c3ae2"
         }
       ]
     },
@@ -12128,6 +12194,226 @@
         {
           "file": "aep_ciberacoso-prevencion.html",
           "sha256": "28dde6049262d5e8e79541d3300eaebfcfc08b385b89cce48ff572046f10e60e"
+        }
+      ]
+    },
+    {
+      "id": "hpb-always-hungry",
+      "pre": "Health Promotion Board,",
+      "title": "Healthy Eating Tips For Kids With Hearty Appetites",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 15 Nov. 2022.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/food-diet-and-nutrition/child-always-hungry-never-stops-eating-what-to-do",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_always-hungry.html",
+          "sha256": "9aac9c5d03fa2f0fa76a34c1f1a0dcd9181dc6ad13b852e89a295f03928d40b7"
+        }
+      ]
+    },
+    {
+      "id": "unicef-healthy-eater",
+      "pre": "UNICEF,",
+      "title": "How to raise a healthy eater",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/food-nutrition/how-to-raise-healthy-eater",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_raise-healthy-eater.html",
+          "sha256": "c8ed6980275edb94d160ed325c0b4d8d979fd438ca62639240f2fc051a4e983b"
+        }
+      ]
+    },
+    {
+      "id": "nhs-healthy-weight-children",
+      "pre": "NHS,",
+      "title": "Healthy weight children: advice for parents",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 4 Oct. 2023.",
+      "url": "https://www.nhs.uk/live-well/healthy-weight/childrens-weight/healthy-weight-children-advice-for-parents/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_healthy-weight-parents.html",
+          "sha256": "44fdd2e7ee7e4c30aa85dfac0067b607e01bac0e9e77c20356d3a214326e99c2"
+        }
+      ]
+    },
+    {
+      "id": "rcn-family-meals-school-age",
+      "pre": "Raising Children Network,",
+      "title": "Family mealtimes: why they’re important and how to make them fun",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 30 Sep. 2025.",
+      "url": "https://raisingchildren.net.au/school-age/nutrition-fitness/family-meals/family-meals-tips",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_family-meals-school-age.html",
+          "sha256": "077c6290c2b44ecd4420a20ddfbd78323532f666068184bbbf6913e642de569c"
+        }
+      ]
+    },
+    {
+      "id": "hpb-junk-food",
+      "pre": "Health Promotion Board,",
+      "title": "My Child Won’t Eat Anything But Junk Food. What Should I Do?",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 15 Nov. 2022.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/food-diet-and-nutrition/my-child-eats-nuggets-and-junk-food-what-should-i-do",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_junk-food.html",
+          "sha256": "baaae2b135eefef09faad54603540f58d02105ee24a146571d4b42780d019215"
+        }
+      ]
+    },
+    {
+      "id": "aap-family-meals",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Benefits of Family Meals: Eat Together, Thrive Together",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 14 May 2024.",
+      "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/Family-Meals-Eat-Together-Thrive-Together.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_family-meals.html",
+          "sha256": "e5b7e74fe71ce377a97caefb6715636088cb13dab2bdd846bde7e6548789470e"
+        }
+      ]
+    },
+    {
+      "id": "aep-alimentacion-6-11",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Alimentación en la etapa escolar (de los 6 a los 11 años)",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/alimentacion-en-etapa-escolar-6-11-anos",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_alimentacion-6-11.html",
+          "sha256": "dfda296c8da4e694f8f45040599a072ec7ac2464903a2d52fad6dda00ec640b3"
+        }
+      ]
+    },
+    {
+      "id": "rcn-cooking-kids-teens",
+      "pre": "Raising Children Network,",
+      "title": "Cooking with kids and teens: recipe ideas and practical tips",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 30 Sep. 2025.",
+      "url": "https://raisingchildren.net.au/school-age/nutrition-fitness/cooking-with-kids/cooking-with-kids-teens",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_cooking-with-kids-teens.html",
+          "sha256": "d34df5ec952f75ee1f87be4d47873f9b61d6da04286b626b8bb4af7c1f19048e"
+        }
+      ]
+    },
+    {
+      "id": "nhs-lunchboxes",
+      "pre": "NHS,",
+      "title": "Healthier lunchbox recipes (Healthier Families)",
+      "style": "quoted",
+      "post": "NHS website (UK). No date shown.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/healthier-lunchboxes/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_hf-lunchboxes.html",
+          "sha256": "ecee166ad711faaafde9c1b79d6872590b9f526eda7b0fea56896939f4e19127"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-snack-meal-ideas",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Healthy Snack & Meal Ideas For Children & Young People",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 26 Jun. 2026.",
+      "url": "https://www.kidshealth.org.nz/healthy-eating/healthy-snack-meal-ideas-for-children-young-people",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_snack-meal-ideas.html",
+          "sha256": "d3fac88620ce6ad66847c80e22ce1bc464c67fd04647c450e4dbbd9436b85030"
         }
       ]
     },
