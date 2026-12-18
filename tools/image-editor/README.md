@@ -17,9 +17,11 @@ PDF tools: the pages can't send data and set a policy blocking other sites (`web
 - **Plan agreed 13 Dec 2026** (owner): Google Photos and Snapseed's non-AI edits, with crop, rotate, brightness and
   text most prominent; compression like Compress PDF; many formats. Engine: ImageMagick in WebAssembly
   (`@imagemagick/magick-wasm` 0.0.47). HEIC opened, not saved (owner's choice, DECISIONS.md).
-- **Next:** owner's copy of Fritsch and Carlson 1980 (pending); find and cite a specification for the .cube format
-  (Adobe's Cube LUT Specification 1.0; no copy reachable from the cloud session). **Step 3 (if wanted):** healing,
-  brush and selective adjustments, lens and motion blur, double exposure, RAW sliders, animated GIF/WebP.
+- **18 Dec 2026:** .cube reading checked against Adobe's Cube LUT Specification 1.0 (owner's copy filed): input
+  domain now scales the input (it wrongly scaled the output before), lookup is tetrahedral as the specification
+  recommends. **Next:** owner's copy of Fritsch and Carlson 1980 (SIAM, paywalled; pending). **Step 3 (if
+  wanted):** healing, brush and selective adjustments, lens and motion blur, double exposure, RAW sliders, animated
+  GIF/WebP.
 - **Known gaps:** checked in headless Chrome only; not tried on real phones, Safari or Firefox; camera RAW not tried
   with real files; the page doesn't respond while the engine works (no worker); colour profiles other than sRGB are
   not kept.

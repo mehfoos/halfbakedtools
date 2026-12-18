@@ -61,7 +61,19 @@ test("LUT: an identity table changes nothing; an inverting one inverts", () => {
   assert.ok(Math.abs(half[0] - 127.5) <= 1);
 });
 
+test("LUT: domain scales the input, values are kept as written, lookup is tetrahedral (Cube spec 5.6, 7.2, 8)", () => {
+  const wide = parseCube(`DOMAIN_MIN 0 0 0\nDOMAIN_MAX 2 2 2\n${identityCube(3)}`);
+  assert.ok(Math.abs(lutLookup(wide, 1, 1, 1)[0] - 0.5) < 1e-6);   // input 1 is the middle of 0-2: the middle entry
+  const big = parseCube(identityCube(2).replace(/^1 1 1$/m, "1.5 1.5 1.5"));
+  assert.ok(Math.abs(lutLookup(big, 1, 1, 1)[0] - 1.5) < 1e-6);
+  // output = red x green on a 2 x 2 x 2 table: trilinear would give 0.25 at (0.5, 0.5, 0), tetrahedral gives 0.5
+  const lines = ["LUT_3D_SIZE 2"];
+  for (let b = 0; b < 2; b++) for (let g = 0; g < 2; g++) for (let r = 0; r < 2; r++) lines.push(`${r * g} 0 0`);
+  assert.ok(Math.abs(lutLookup(parseCube(lines.join("\n")), 0.5, 0.5, 0)[0] - 0.5) < 1e-6);
+});
+
 test("LUT: bad files are refused with a reason", () => {
+  assert.throws(() => parseCube(`DOMAIN_MIN 1 0 0\nDOMAIN_MAX 1 1 1\n${identityCube(2)}`), /DOMAIN_MIN/);
   assert.throws(() => parseCube("LUT_1D_SIZE 4\n0 0 0"), /1D/);
   assert.throws(() => parseCube("LUT_3D_SIZE 2\n0 0 0"), /Expected 8/);
   assert.throws(() => parseCube("0 0 0"), /LUT_3D_SIZE/);

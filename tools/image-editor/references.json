@@ -34,6 +34,23 @@
           "pending": true
         }
       ]
+    },
+    {
+      "id": "cube-lut-1.0",
+      "pre": "Adobe Systems,",
+      "title": "Cube LUT Specification, Version 1.0",
+      "style": "quoted",
+      "post": "Sept. 2013. Internet Archive copy of the Adobe address, captured 16 Feb. 2022.",
+      "url": "https://web.archive.org/web/20220216220253id_/https://wwwimages2.adobe.com/content/dam/acom/en/products/speedgrade/cc/pdfs/cube-lut-specification-1.0.pdf",
+      "licence": "Creative Commons Attribution Non-Commercial 3.0 (as stated in the document); cited only",
+      "usedFor": "Reading .cube colour tables: keywords, domain defaults, line order, tetrahedral interpolation",
+      "accessed": "2026-12-18",
+      "ownerCopy": [
+        {
+          "file": "imageeditor_adobe-cube-lut-specification-1.0.pdf",
+          "sha256": "7be29255d839ce3754a6eaccfbba3b3d4765255d5a0e246ea034d589f79b4405"
+        }
+      ]
     }
   ]
 }

@@ -9,7 +9,8 @@ export type Band = (typeof BANDS)[number];
 export const BAND_HUE: Record<Band, number> = { red: 0, orange: 30, yellow: 60, green: 120, aqua: 180, blue: 240, purple: 270, magenta: 310 };
 export type HslShift = { h: number; s: number; l: number };   // each -100 to 100
 
-export type Lut = { name: string; size: number; data: Float32Array };   // data: r, g, b per entry, red fastest
+/** data: r, g, b per entry, red fastest; min/max: the input domain (DOMAIN_MIN/MAX), 0 and 1 if absent. */
+export type Lut = { name: string; size: number; data: Float32Array; min?: number[]; max?: number[] };
 
 export type Look = {
   /** Tone curve points [input, output], 0-1, sorted by input, first at 0 and last at 1. */
@@ -94,14 +95,15 @@ export function hslToRgb(h: number, s: number, l: number): [number, number, numb
   return [f(hk + 1 / 3), f(hk), f(hk - 1 / 3)];
 }
 
-/** Reads a .cube 3D colour lookup table (Adobe's Cube LUT format: LUT_3D_SIZE, optional DOMAIN_MIN/MAX, then
- *  size³ lines of "r g b" with red changing fastest). 1D tables are refused. */
+/** Reads a .cube 3D colour lookup table (Adobe's Cube LUT Specification 1.0, 2013: LUT_3D_SIZE, optional
+ *  DOMAIN_MIN/MAX for the input, then one "r g b" output line per entry, red changing fastest). Output values are
+ *  kept as written. Sizes above 128 are refused (the specification allows 256, about 200 MB). */
 export function parseCube(text: string, name = "LUT"): Lut {
   let size = 0, min = [0, 0, 0], max = [1, 1, 1];
   const vals: number[] = [];
-  for (const raw of text.split(/\r?\n/)) {
-    const line = raw.replace(/#.*/, "").trim();
-    if (!line) continue;
+  for (const raw of text.split(/\r?\n|\r/)) {
+    const line = raw.trim();
+    if (!line || line.startsWith("#")) continue;
     const parts = line.split(/\s+/);
     if (parts[0] === "LUT_3D_SIZE") size = Number(parts[1]);
     else if (parts[0] === "LUT_1D_SIZE") throw new Error("1D tables (LUT_1D_SIZE) aren't supported; use a 3D .cube file.");
@@ -109,24 +111,27 @@ export function parseCube(text: string, name = "LUT"): Lut {
     else if (parts[0] === "DOMAIN_MAX") max = parts.slice(1, 4).map(Number);
     else if (/^[-+.\d]/.test(parts[0]) && parts.length >= 3) vals.push(Number(parts[0]), Number(parts[1]), Number(parts[2]));
   }
-  if (!(size >= 2 && size <= 128)) throw new Error("The file has no valid LUT_3D_SIZE (2 to 128).");
+  if (!(Number.isInteger(size) && size >= 2 && size <= 128)) throw new Error("The file has no LUT_3D_SIZE this tool can use (2 to 128).");
   if (vals.length !== size ** 3 * 3) throw new Error(`Expected ${size ** 3} colour lines, found ${vals.length / 3}.`);
-  if (vals.some((v) => !Number.isFinite(v))) throw new Error("The table holds something that isn't a number.");
-  const data = new Float32Array(vals.length);
-  for (let i = 0; i < vals.length; i++) { const c = i % 3; data[i] = (vals[i] - min[c]) / (max[c] - min[c] || 1); }
-  return { name, size, data };
+  if ([...vals, ...min, ...max].some((v) => !Number.isFinite(v)) || min.length < 3 || max.length < 3) throw new Error("The table holds something that isn't a number.");
+  if (min.some((v, c) => v >= max[c])) throw new Error("DOMAIN_MIN must be below DOMAIN_MAX.");
+  return { name, size, data: Float32Array.from(vals), min, max };
 }
 
-/** One colour through a LUT, with trilinear interpolation between its 8 nearest entries. */
+/** One colour through a LUT by tetrahedral interpolation (as the Cube specification recommends): the cell around
+ *  the colour is split into 6 tetrahedra by the order of its fractional positions, and the 4 corners of the one
+ *  holding the colour are mixed. Inputs are first scaled from the table's domain; outside it they are clamped. */
 export function lutLookup(l: Lut, r: number, g: number, b: number): [number, number, number] {
-  const n = l.size - 1, x = clamp01(r) * n, y = clamp01(g) * n, z = clamp01(b) * n;
-  const x0 = Math.min(n - 1, Math.floor(x)), y0 = Math.min(n - 1, Math.floor(y)), z0 = Math.min(n - 1, Math.floor(z));
-  const fx = x - x0, fy = y - y0, fz = z - z0, out: [number, number, number] = [0, 0, 0];
-  for (let c = 0; c < 3; c++) {
-    const at = (i: number, j: number, k: number) => l.data[((k * l.size + j) * l.size + i) * 3 + c];
-    const c00 = at(x0, y0, z0) * (1 - fx) + at(x0 + 1, y0, z0) * fx, c10 = at(x0, y0 + 1, z0) * (1 - fx) + at(x0 + 1, y0 + 1, z0) * fx;
-    const c01 = at(x0, y0, z0 + 1) * (1 - fx) + at(x0 + 1, y0, z0 + 1) * fx, c11 = at(x0, y0 + 1, z0 + 1) * (1 - fx) + at(x0 + 1, y0 + 1, z0 + 1) * fx;
-    out[c] = (c00 * (1 - fy) + c10 * fy) * (1 - fz) + (c01 * (1 - fy) + c11 * fy) * fz;
+  const n = l.size - 1, lo = l.min ?? [0, 0, 0], hi = l.max ?? [1, 1, 1];
+  const pos = [r, g, b].map((v, c) => clamp01((v - lo[c]) / (hi[c] - lo[c])) * n);
+  const i0 = pos.map((p) => Math.min(n - 1, Math.floor(p))), f = pos.map((p, c) => p - i0[c]);
+  const order = [0, 1, 2].sort((a, z) => f[z] - f[a]);   // axes, largest fraction first
+  const corner = [...i0], w: number[] = [1 - f[order[0]], f[order[0]] - f[order[1]], f[order[1]] - f[order[2]], f[order[2]]];
+  const out: [number, number, number] = [0, 0, 0];
+  for (let s = 0; s < 4; s++) {
+    if (s) corner[order[s - 1]]++;
+    const at = ((corner[2] * l.size + corner[1]) * l.size + corner[0]) * 3;
+    for (let c = 0; c < 3; c++) out[c] += w[s] * l.data[at + c];
   }
   return out;
 }

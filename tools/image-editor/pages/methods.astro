@@ -129,10 +129,13 @@ const SOURCES = [
   own colour, like a coloured filter on black and white film. These weights are this tool's own choice.</p>
 
   <h3>Colour looks (.cube files)</h3>
-  <p>You can load a 3D colour table in the .cube text format used by many photo and video programs. The tool reads
-  LUT_3D_SIZE (2 to 128), optional DOMAIN_MIN and DOMAIN_MAX (0 and 1 if absent) and then one "r g b" line per
-  entry, red changing fastest; TITLE and # lines are skipped. 1D tables are refused with a message. A colour is
-  looked up between its 8 nearest entries (trilinear) and mixed with the original by the Strength slider.</p>
+  <p>You can load a 3D colour table in the .cube format <Fragment set:html={cite("cube-lut-1.0")} />. The tool
+  reads LUT_3D_SIZE, optional DOMAIN_MIN and DOMAIN_MAX (0 0 0 and 1 1 1 if absent, as the specification says) and
+  then one "red green blue" line per entry, red changing fastest; TITLE and # lines are skipped. The specification
+  allows sizes up to 256; this tool accepts 2 to 128, because a size-256 table needs about 200 MB. 1D tables are
+  refused with a message. Each colour is scaled from the table's domain (clamped to it) and looked up by tetrahedral
+  interpolation between 4 of its 8 nearest entries, which the specification recommends, then mixed with the colour
+  before it by the Strength slider. Results are kept between 0 and 1.</p>
 
   <h3>Details</h3>
   <p>Distances are fractions of the picture's shorter side, so the preview and the saved picture match.
