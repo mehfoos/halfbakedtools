@@ -10,6 +10,8 @@ site's theme. Compression, in-page editing, PDF to Word/PowerPoint/Excel/HTML an
 
 ## Status and next (13 Dec 2026)
 
+- **18 Dec 2026 (owner approved a preview):** every task warns before leaving with files added and not yet saved
+  (site helper `site/src/lib/unsaved.ts`, wired at the end of `web/ui.ts`; any download counts as saved).
 - **Last change 13 Dec 2026 (owner approved a preview):** Word, Excel, PowerPoint to PDF
   (`pages/office-to-pdf.astro`, `web/officeui.ts`, `web/officeconv.ts`, `public/sw.js`), LibreOffice 24.8 in
   WebAssembly. The old "sometimes hangs" was a deadlock inside the engine, measured and mitigated (8 threads, a
