@@ -7,16 +7,16 @@ thresholds, medicines, remedies) is never restated, only linked to the bodies' o
 
 First topic: crying, 0 to 3 months.
 
-## Status and next (13 Dec 2026)
+## Status and next (18 Dec 2026)
 
-- **School-age children, 5 to 12 years (13 Dec 2026, owner: "Go ahead with 5-12"; calls under the owner's delegation),
-  on branch `parenting-5-12y`, awaiting the owner's approval of the preview (not live):** `pages/5-12-years.astro`
+- **School-age children, 5 to 12 years: live since 18 Dec 2026 (PR 41, merged on the owner's card tap; built 13 Dec
+  2026, owner: "Go ahead with 5-12"; calls under the owner's delegation):** `pages/5-12-years.astro`
   through `web/age-5-12y.ts`, eight topics: behaviour and feelings (`web/behaviour-5-12y.ts`), friends and bullying
   (`web/friends-5-12y.ts`, new theme), school (`web/school-5-12y.ts`), sleep (`web/sleep-5-12y.ts`), screens and online
   safety (`web/screens-5-12y.ts`), being active (`web/active-5-12y.ts`), teeth (`web/teeth-5-12y.ts`) and safety
   (`web/safety-5-12y.ts`); 455 points, each topic with an independent check applied. 150 new copies saved through the
   owner's Chrome (ledger `parenting/5-12y/saved-2026-12-13.tsv`). The modules are generated: change the scripts in the
-  project files (`parenting/5-12y/scripts/`), not the `.ts` files. After merge: `.FILED` markers for the cited copies.
+  project files (`parenting/5-12y/scripts/`), not the `.ts` files. `.FILED` markers made for its 126 cited copies (18 Dec 2026).
   Next (owner's call): puberty and talking about bodies, eating and mealtimes, the pages listed under "Open for the
   owner" in each quotes file, and the teenage band.
 - **0 to 12 months, source dates rechecked (12 Dec 2026, owner: "Pursue if you recommend"):** the 36 references flagged
@@ -31,14 +31,13 @@ First topic: crying, 0 to 3 months.
   **Round 2 live since 12 Dec 2026 (PR 36, merged on the owner's card tap):** toilet training and wet nights
   (`web/toilet-3-5y.ts`) and safety at play (`web/safety-3-5y.ts`); NHS night terrors and AAP sleep hours pages in
   sleep; the AAP "Growing Independence" page read as 4 to 6 years. `.FILED` markers made for its cited copies.
-  **Round 3 (owner, 12 Dec 2026 22:44 UTC), on branch `parenting-3-5y-teeth-safety`, awaiting the owner's approval of
-  the preview (not live):** new topics teeth (`web/teeth-3-5y.ts`, 50 points, 9 bodies, new theme Teeth) and safety at
+  **Round 3 (owner, 12 Dec 2026 22:44 UTC), live since 12 Dec 2026 (PR 38, merged on the owner's card tap):** new topics teeth (`web/teeth-3-5y.ts`, 50 points, 9 bodies, new theme Teeth) and safety at
   home and in the car (`web/homesafety-3-5y.ts`, 116 points, 9 bodies, under "Keeping your child safe"), each with an
   independent check applied; a "conditions" signpost under When to get help linking bodies' own pages on autism, ADHD
   and children's mental health (signpost only, owner); eating M11 (sitting down to eat) shows the same bodies as home
   safety C3; at 1–3 years, Singapore's dinner-table page counts as "no age given" (owner). 41 new copies saved through
-  the owner's Chrome on 12 Dec 2026 (ledger `parenting/3-5y/round3/saved-2026-12-12.tsv`). Next: owner's preview
-  approval, PR and merge; then `.FILED` markers for the cited round-3 copies. Skipped (owner): sexual behaviour.
+  the owner's Chrome on 12 Dec 2026 (ledger `parenting/3-5y/round3/saved-2026-12-12.tsv`). `.FILED` markers made
+  for its cited copies. Skipped (owner): sexual behaviour.
   Open: sun safety; first aid; NHS fussy-eating pages for under-fives.
 - **Readability round 3, live 7 Dec 2026 (PR 33):** first page lists ages only; "Overview";
   space around the red box.
