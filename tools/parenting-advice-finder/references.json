@@ -11208,6 +11208,380 @@
       ]
     },
     {
+      "id": "nhs-early-delayed-puberty",
+      "pre": "NHS,",
+      "title": "Early or delayed puberty",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 2 Apr. 2026.",
+      "url": "https://www.nhs.uk/conditions/early-or-delayed-puberty/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_early-or-delayed-puberty.html",
+          "sha256": "cf88dd82c2bc0d751ad73e54eb150b82f7ed1215f5ade4a6aa598ea74d87af59"
+        }
+      ]
+    },
+    {
+      "id": "hse-early-delayed-puberty",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Early or delayed puberty",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 10 Oct. 2026.",
+      "url": "https://www2.hse.ie/conditions/early-or-delayed-puberty/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_early-or-delayed-puberty.html",
+          "sha256": "bfdd31dcedd0f3dd1dd0e36f7eb75c8ca4166eca726f5fbd01200df6f433b32a"
+        }
+      ]
+    },
+    {
+      "id": "aap-physical-changes-puberty",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Physical Changes During Puberty",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 19 Dec. 2014.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Physical-Development-of-School-Age-Children.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_physical-changes-during-puberty.html",
+          "sha256": "f57bdbb0b9667636e3a9269ae5d2304e1465f2654c44f0d90af540553e0cc368"
+        }
+      ]
+    },
+    {
+      "id": "rcn-physical-changes-puberty",
+      "pre": "Raising Children Network,",
+      "title": "Physical changes in puberty",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 2 Sep. 2026.",
+      "url": "https://raisingchildren.net.au/pre-teens/development/puberty-sexual-development/physical-changes-in-puberty",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_physical-changes-in-puberty.html",
+          "sha256": "17641635dc7790ef88ee6c64c3cf6a50f6bb099dad0b5bc9e0161cbe0d23f2fb"
+        }
+      ]
+    },
+    {
+      "id": "aep-pubertad-chicas",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Pubertad en las chicas",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/pubertad-en-chicas",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_pubertad-chicas.html",
+          "sha256": "8fb054030b7171f56ad0cadde014dffdd8e704c8d2a336da2c5620474ad68b1e"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-pubertet-kroppen",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Så utvecklas kroppen under puberteten",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 19 Oct. 2022. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/kroppen/sa-utvecklas-kroppen-under-puberteten/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_sa-utvecklas-kroppen-under-puberteten.html",
+          "sha256": "2895740472e379c045e8601146e339843065c17dad1396edcb6d6affc4e8b27a"
+        }
+      ]
+    },
+    {
+      "id": "nji-puberteit",
+      "pre": "Nederlands Jeugdinstituut (NJi),",
+      "title": "Puber | De puberteit: volwassen worden",
+      "style": "quoted",
+      "post": "nji.nl (Netherlands). No date shown. In Dutch.",
+      "url": "https://www.nji.nl/kennis/ontwikkeling/puber-puberteit-volwassen-worden",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nji_puberteit-volwassen-worden.html",
+          "sha256": "9d34e2a47be99a179193c60b21a8d72a23beca801e4177a1238e992b0533224a"
+        }
+      ]
+    },
+    {
+      "id": "aap-physical-development-girls",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Physical Development in Girls: What to Expect During Puberty",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 4 Jun. 2019.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/physical-development-girls-what-to-expect.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_physical-development-girls-puberty.html",
+          "sha256": "cb99481a57f3fdf55e4019fb149e68af286f63492b35e204a91e457f131b3ae1"
+        }
+      ]
+    },
+    {
+      "id": "aap-physical-development-boys",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Physical Development in Boys: What to Expect",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 22 May 2015.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Physical-Development-Boys-What-to-Expect.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_physical-development-boys.html",
+          "sha256": "bad3c49469962b75dbbb395264b23239a6a078ccdd64eca57cc3c580b6330664"
+        }
+      ]
+    },
+    {
+      "id": "aep-pubertad-chicos",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Pubertad en los chicos",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/pubertad-en-chicos",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_pubertad-chicos.html",
+          "sha256": "dd6e7005e92100298a78d7a7bf0c381b0eb7e1e5af9beb1f0b2dfc085afa1b29"
+        }
+      ]
+    },
+    {
+      "id": "hpb-puberty-self-esteem",
+      "pre": "Health Promotion Board,",
+      "title": "Help Your Child Cope With Puberty and Self-esteem",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 15 Nov. 2022.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/child-and-teens-health/help-your-child-cope-with-puberty-and-self-esteem",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_puberty-self-esteem.html",
+          "sha256": "2dda377c001d2483d6dc9ac1185c66683fe3de296b710e5c262768bcef3d9f6f"
+        }
+      ]
+    },
+    {
+      "id": "aap-concerns-boys-puberty",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Concerns Boys Have About Puberty",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 8 Jan. 2015.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/puberty/pages/Concerns-Boys-Have-About-Puberty.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_concerns-boys-puberty.html",
+          "sha256": "25c627cb43156eda1911f6cc424a8d13455358b65ba73f57a714fa96944b4f7b"
+        }
+      ]
+    },
+    {
+      "id": "rcn-periods",
+      "pre": "Raising Children Network,",
+      "title": "Periods",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 22 May 2024.",
+      "url": "https://raisingchildren.net.au/pre-teens/development/periods-hygiene/periods",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_periods.html",
+          "sha256": "168fb03fa984dd01e4a90c414be43ac8d2900ec7620089555f0e2fe044134682"
+        }
+      ]
+    },
+    {
+      "id": "nhs-starting-periods",
+      "pre": "NHS,",
+      "title": "Starting your periods",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 5 Jan. 2023.",
+      "url": "https://www.nhs.uk/conditions/periods/starting-periods/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_starting-periods.html",
+          "sha256": "3aed129ca0665cc564e7d75a20330f0bf0e1c2c1a042e1d3e435b63ae4e05505"
+        }
+      ]
+    },
+    {
+      "id": "unicef-talking-periods",
+      "pre": "UNICEF,",
+      "title": "Talking about periods at home",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/health/talking-about-periods-at-home",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_talking-about-periods.html",
+          "sha256": "a6582c0dcab43a37614f13c7fd61242a1a4502e91b98995caa6e50abfec22590"
+        }
+      ]
+    },
+    {
+      "id": "aap-concerns-girls-puberty",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Concerns Girls Have About Puberty",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 8 Jan. 2015.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Concerns-Girls-Have-About-Puberty.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_concerns-girls-puberty.html",
+          "sha256": "2d01a460469bf3410823090b380cc5667843c7b3c9e200786329b931bfdde6dd"
+        }
+      ]
+    },
+    {
+      "id": "rcn-puberty-helping",
+      "pre": "Raising Children Network,",
+      "title": "Puberty: helping pre-teens and teenagers handle the changes",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 2 Sep. 2026.",
+      "url": "https://raisingchildren.net.au/pre-teens/development/puberty-sexual-development/puberty-helping-your-child",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_puberty-helping-child.html",
+          "sha256": "6dafab1215110eab6366e3420f8877c26dda63af385d886415a972e43a2d960d"
+        }
+      ]
+    },
+    {
       "id": "aap-chores",
       "pre": "American Academy of Pediatrics,",
       "title": "Age-Appropriate Chores for Children",
@@ -11842,6 +12216,50 @@
         {
           "file": "hpb_home-safety-hazards.html",
           "sha256": "62db7ff1ef5d4973cf38dc4a1118803d7b344c8514e2c5103ef02ca6523ddf69"
+        }
+      ]
+    },
+    {
+      "id": "rcn-puberty-early-late",
+      "pre": "Raising Children Network,",
+      "title": "Puberty: when it’s early or late",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 23 May 2024.",
+      "url": "https://raisingchildren.net.au/pre-teens/development/puberty-sexual-development/puberty-early-or-late",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_puberty-early-or-late.html",
+          "sha256": "06ce74f4dba58fdc2d7b8b6762cb4efcd5e0553b22131b94726f46c189c58613"
+        }
+      ]
+    },
+    {
+      "id": "hse-talking-growing-up",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Talking with your child about relationships and growing up",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 18 Sep. 2026.",
+      "url": "https://www2.hse.ie/services/sexual-health/talking-with-your-child-about-growing-up/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_talking-growing-up.html",
+          "sha256": "6ca024fdb91199d0a39d2fcb504776bb8f3606f235668c58f537cb61f1fb5ec0"
         }
       ]
     },
@@ -12590,6 +13008,28 @@
         {
           "file": "aap_safety-8-years.html",
           "sha256": "09d57012d653614227f6603268501b0b4af9244774f69c2ac42a7c34ee5ef6ce"
+        }
+      ]
+    },
+    {
+      "id": "rcn-hygiene-pre-teens",
+      "pre": "Raising Children Network,",
+      "title": "Hygiene: pre-teens and teenagers",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 22 May 2024.",
+      "url": "https://raisingchildren.net.au/pre-teens/healthy-lifestyle/hygiene-dental-care/hygiene-pre-teens-teens",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_hygiene-pre-teens-teens.html",
+          "sha256": "07128dcedf9806b2b2cb31f4614e22d58dc212ac01dbba490c0c6dada5adf32a"
         }
       ]
     },

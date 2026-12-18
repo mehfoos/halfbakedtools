@@ -13,11 +13,12 @@ import { TOPIC as SCREENS } from "./screens-5-12y.ts";
 import { TOPIC as ACTIVE } from "./active-5-12y.ts";
 import { TOPIC as TEETH } from "./teeth-5-12y.ts";
 import { TOPIC as SAFETY } from "./safety-5-12y.ts";
+import { TOPIC as PUBERTY } from "./puberty-5-12y.ts";
 
 export const TOPICS: TopicModule[] = [
   BEHAVIOUR as unknown as TopicModule, EATING as unknown as TopicModule, FRIENDS as unknown as TopicModule, SCHOOL as unknown as TopicModule,
   SLEEP as unknown as TopicModule, SCREENS as unknown as TopicModule, ACTIVE as unknown as TopicModule,
-  TEETH as unknown as TopicModule, SAFETY as unknown as TopicModule,
+  TEETH as unknown as TopicModule, SAFETY as unknown as TopicModule, PUBERTY as unknown as TopicModule,
 ];
 
 // Theme titles that differ at this age (the shared title speaks of a baby or a preschooler).
