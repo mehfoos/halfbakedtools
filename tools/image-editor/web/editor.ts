@@ -93,7 +93,10 @@ export function start(root: HTMLElement) {
   const defaultOut = (): FormatId => (formatById(format).engineWrite || formatById(format).browserWrite ? format : "jpeg");
 
   // --- History ---------------------------------------------------------------------------------------------------
+  // A cheap fingerprint of edits for spotting a commit that changes nothing (a colour table counts by name and size).
+  const key = (e: Edits) => JSON.stringify({ ...e, look: { ...e.look, lut: e.look.lut ? [e.look.lut.name, e.look.lut.size, e.look.lut.data.length] : null } });
   function commit(next: Edits) {
+    if (at >= 0 && key(history[at]) === key(next)) { edits = clone(next); return; }   // e.g. a text box losing focus after Undo
     history = history.slice(0, at + 1);
     history.push(clone(next)); at = history.length - 1;
     edits = clone(next);
@@ -183,24 +186,46 @@ export function start(root: HTMLElement) {
     layer.width = c.width; layer.height = c.height;
     canvasBox.append(layer);
     const ctx = layer.getContext("2d")!;
+    let boxes: HTMLDivElement[] = [];
+    // Draw the texts and move their outlines. Outlines are made again only when the number of texts or the chosen
+    // one changes, never during a drag: removing the element being dragged would end the drag (it did, 13-18 Dec).
+    const place = () => {
+      edits.texts.forEach((t, i) => {
+        const b = textBox(ctx, t, layer.width, layer.height), d = boxes[i];
+        Object.assign(d.style, { left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%`, transform: t.angle ? `rotate(${t.angle}deg)` : "" });
+        d.className = `textbox${i === selected ? " on" : ""}`;
+      });
+    };
+    const build = () => {
+      boxes.forEach((d) => d.remove());
+      boxes = edits.texts.map((_, i) => {
+        const d = el("div", { class: "textbox", title: "Drag to move" });
+        d.addEventListener("pointerdown", (ev) => {
+          ev.preventDefault(); ev.stopPropagation(); d.setPointerCapture(ev.pointerId);
+          if (selected !== i) { selected = i; textPanel(); place(); }
+          const rect = layer.getBoundingClientRect(), x0 = ev.clientX, y0 = ev.clientY, sx = edits.texts[i].x, sy = edits.texts[i].y;
+          let moved = false;
+          const move = (e: PointerEvent) => {
+            const t = edits.texts[i]; if (!t) return;
+            moved = true;
+            t.x = Math.min(1, Math.max(0, sx + (e.clientX - x0) / rect.width)); t.y = Math.min(1, Math.max(0, sy + (e.clientY - y0) / rect.height));
+            paint();
+          };
+          const up = () => {
+            d.removeEventListener("pointermove", move); d.removeEventListener("pointerup", up); d.removeEventListener("pointercancel", up);
+            if (moved) commit(edits);
+          };
+          d.addEventListener("pointermove", move); d.addEventListener("pointerup", up); d.addEventListener("pointercancel", up);
+        });
+        canvasBox.append(d);
+        return d;
+      });
+    };
     const paint = () => {
       ctx.clearRect(0, 0, layer.width, layer.height);
       edits.texts.forEach((t) => drawText(ctx, t, layer.width, layer.height));
-      canvasBox.querySelectorAll(".textbox").forEach((n) => n.remove());
-      edits.texts.forEach((t, i) => {
-        const b = textBox(ctx, t, layer.width, layer.height);
-        const d = el("div", { class: `textbox${i === selected ? " on" : ""}`, title: "Drag to move" });
-        Object.assign(d.style, { left: `${b.x * 100}%`, top: `${b.y * 100}%`, width: `${b.w * 100}%`, height: `${b.h * 100}%` });
-        d.addEventListener("pointerdown", (ev) => {
-          ev.preventDefault(); d.setPointerCapture(ev.pointerId);
-          if (selected !== i) { selected = i; textPanel(); }
-          const rect = layer.getBoundingClientRect(), x0 = ev.clientX, y0 = ev.clientY, sx = t.x, sy = t.y;
-          const move = (e: PointerEvent) => { t.x = Math.min(1, Math.max(0, sx + (e.clientX - x0) / rect.width)); t.y = Math.min(1, Math.max(0, sy + (e.clientY - y0) / rect.height)); paint(); };
-          const up = () => { d.removeEventListener("pointermove", move); d.removeEventListener("pointerup", up); commit(edits); paint(); };
-          d.addEventListener("pointermove", move); d.addEventListener("pointerup", up);
-        });
-        canvasBox.append(d);
-      });
+      if (boxes.length !== edits.texts.length) build();
+      place();
     };
     paint();
     repaintText = paint;
@@ -330,7 +355,9 @@ export function start(root: HTMLElement) {
         el("span", { class: "small muted", textContent: edits.texts.length ? "Tap a text on the picture to change it, or drag it to move it." : "" })));
       return;
     }
-    const upd = (f: (x: TextItem) => void, final = false) => { f(t); repaintText(); if (final) commit(edits); };
+    // Always change the text as it is now in `edits` (commit replaces edits with a copy, so a saved reference
+    // would go stale after the first change).
+    const upd = (f: (x: TextItem) => void, final = false) => { const cur = edits.texts[selected]; if (!cur) return; f(cur); repaintText(); if (final) commit(edits); };
     const words = el("textarea", { rows: 2, value: t.text, ariaLabel: "Text" });
     words.addEventListener("input", () => upd((x) => { x.text = words.value || " "; }));
     words.addEventListener("change", () => commit(edits));
@@ -342,21 +369,46 @@ export function start(root: HTMLElement) {
     colour.addEventListener("change", () => commit(edits));
     const box = el("select", { ariaLabel: "Background" },
       el("option", { value: "none", textContent: "No background" }), el("option", { value: "rgba(0,0,0,0.55)", textContent: "Dark box" }),
-      el("option", { value: "rgba(255,255,255,0.8)", textContent: "Light box" }), el("option", { value: "#000000", textContent: "Black box" }), el("option", { value: "#ffffff", textContent: "White box" }));
-    box.value = t.box;
-    box.addEventListener("change", () => upd((x) => { x.box = box.value; }, true));
+      el("option", { value: "rgba(255,255,255,0.8)", textContent: "Light box" }), el("option", { value: "#000000", textContent: "Black box" }), el("option", { value: "#ffffff", textContent: "White box" }), el("option", { value: "custom", textContent: "Box in a colour you pick" }));
+    box.value = [...box.options].some((o) => o.value === t.box) ? t.box : "custom";
+    box.addEventListener("change", () => { if (box.value === "custom") { upd((x) => { x.box = boxC.value; }, true); boxC.click(); } else upd((x) => { x.box = box.value; }, true); });
     const font = el("select", { ariaLabel: "Font" }, ...(Object.keys(FONT_LABEL) as TextItem["font"][]).map((f) => el("option", { value: f, textContent: FONT_LABEL[f] })));
     font.value = t.font;
     font.addEventListener("change", () => upd((x) => { x.font = font.value as TextItem["font"]; }, true));
     const bold = el("input", { type: "checkbox", checked: t.bold });
     bold.addEventListener("change", () => upd((x) => { x.bold = bold.checked; }, true));
+    const italic = el("input", { type: "checkbox", checked: !!t.italic });
+    italic.addEventListener("change", () => upd((x) => { x.italic = italic.checked; }, true));
+    const under = el("input", { type: "checkbox", checked: !!t.underline });
+    under.addEventListener("change", () => upd((x) => { x.underline = under.checked; }, true));
+    const shadow = el("input", { type: "checkbox", checked: !!t.shadow });
+    shadow.addEventListener("change", () => upd((x) => { x.shadow = shadow.checked; }, true));
+    const outC = el("input", { type: "color", value: t.outlineColour ?? "#000000", ariaLabel: "Outline colour" });
+    outC.addEventListener("input", () => upd((x) => { x.outlineColour = outC.value; }));
+    outC.addEventListener("change", () => commit(edits));
+    const boxC = el("input", { type: "color", value: /^#[0-9a-f]{6}$/i.test(t.box) ? t.box : "#000000", ariaLabel: "Background colour" });
+    boxC.addEventListener("input", () => { box.value = "custom"; upd((x) => { x.box = boxC.value; }); });
+    boxC.addEventListener("change", () => commit(edits));
+    const tslider = (label: string, min: number, max: number, val: number, set: (x: TextItem, v: number) => void, unit: string) => {
+      const r = el("input", { type: "range", min: String(min), max: String(max), step: "1", value: String(val) });
+      const out = el("output", { textContent: `${val}${unit}` });
+      r.addEventListener("input", () => { out.textContent = `${r.value}${unit}`; upd((x) => set(x, Number(r.value))); });
+      r.addEventListener("change", () => commit(edits));
+      return el("label", { class: "slider" }, el("span", { textContent: label }), r, out);
+    };
     const align = el("select", { ariaLabel: "Alignment" }, el("option", { value: "left", textContent: "Left" }), el("option", { value: "center", textContent: "Centre" }), el("option", { value: "right", textContent: "Right" }));
     align.value = t.align;
     align.addEventListener("change", () => upd((x) => { x.align = align.value as TextItem["align"]; }, true));
     panel.replaceChildren(
       words,
       el("label", { class: "slider" }, el("span", { textContent: "Size" }), sizeR),
-      el("div", { class: "row" }, el("label", {}, "Colour ", colour), box, font, align, el("label", {}, bold, " Bold")),
+      el("div", { class: "row" }, el("label", {}, "Colour ", colour), font, align),
+      el("div", { class: "row" }, el("label", {}, bold, " Bold"), el("label", {}, italic, " Italic"), el("label", {}, under, " Underline"), el("label", {}, shadow, " Shadow")),
+      el("div", { class: "row" }, box, el("label", {}, "Box colour ", boxC)),
+      el("div", { class: "row" }, el("label", {}, "Outline colour ", outC)),
+      tslider("Outline", 0, 20, t.outline ?? 0, (x, v) => { x.outline = v; }, "%"),
+      tslider("Opacity", 10, 100, t.opacity ?? 100, (x, v) => { x.opacity = v; }, "%"),
+      tslider("Turn", -180, 180, t.angle ?? 0, (x, v) => { x.angle = v; }, "°"),
       el("div", { class: "row" }, add, btn("Delete this text", () => { const n = clone(edits); n.texts.splice(selected, 1); selected = -1; commit(n); show(); }), btn("Done", () => { selected = -1; show(); })));
   }
 

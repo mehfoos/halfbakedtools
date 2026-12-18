@@ -20,6 +20,17 @@ export type TextItem = {
   font: "sans-serif" | "serif" | "monospace" | "cursive";
   bold: boolean;
   align: "left" | "center" | "right";
+  /** Added 18 Dec 2026; absent in older edits means off / 0 / 100. */
+  italic?: boolean;
+  underline?: boolean;
+  /** Outline thickness as % of the letter height (0 = none), and its colour. */
+  outline?: number;
+  outlineColour?: string;
+  shadow?: boolean;
+  /** 0-100 % */
+  opacity?: number;
+  /** Turn, degrees clockwise, -180 to 180. */
+  angle?: number;
 };
 
 export type Edits = { geo: Geometry; adj: Adjust; look: Look; marks: Mark[]; texts: TextItem[]; frame: Frame };
@@ -114,13 +125,20 @@ export function addFrame(pic: HTMLCanvasElement, f: Frame): HTMLCanvasElement {
 export const FONT_LABEL: Record<TextItem["font"], string> = { "sans-serif": "Plain", serif: "Serif", monospace: "Typewriter", cursive: "Handwriting" };
 
 /** Draws one text item on a picture of w x h. Fonts are the visitor's own system fonts of each kind. */
+const fontOf = (it: TextItem, px: number) => `${it.italic ? "italic " : ""}${it.bold ? "bold " : ""}${px}px ${it.font}`;
+
+/** Draws one text item on a picture of w x h. Fonts are the visitor's own system fonts of each kind. The text is
+ *  turned about its centre by `angle`; shadow offset and blur are fractions of the letter height. */
 export function drawText(ctx: CanvasRenderingContext2D, it: TextItem, w: number, h: number) {
   const lines = it.text.split("\n"), px = Math.max(1, it.size * h), lh = px * 1.2;
   ctx.save();
-  ctx.font = `${it.bold ? "bold " : ""}${px}px ${it.font}`;
+  ctx.font = fontOf(it, px);
   ctx.textBaseline = "middle";
   const widths = lines.map((l) => ctx.measureText(l).width), bw = Math.max(...widths), bh = lh * lines.length;
-  const cx = it.x * w, cy = it.y * h, left = cx - bw / 2, top = cy - bh / 2;
+  ctx.translate(it.x * w, it.y * h);
+  if (it.angle) ctx.rotate(it.angle * Math.PI / 180);
+  ctx.globalAlpha = (it.opacity ?? 100) / 100;
+  const left = -bw / 2, top = -bh / 2;
   if (it.box !== "none") {
     const pad = px * 0.3;
     ctx.fillStyle = it.box;
@@ -128,19 +146,23 @@ export function drawText(ctx: CanvasRenderingContext2D, it: TextItem, w: number,
     ctx.roundRect(left - pad, top - pad * 0.6, bw + pad * 2, bh + pad * 1.2, pad * 0.6);
     ctx.fill();
   }
-  ctx.fillStyle = it.colour;
+  if (it.shadow) { ctx.shadowColor = "rgba(0,0,0,0.6)"; ctx.shadowBlur = px * 0.15; ctx.shadowOffsetX = ctx.shadowOffsetY = px * 0.06; }
+  const ow = (it.outline ?? 0) / 100 * px;
   lines.forEach((l, i) => {
-    const x = it.align === "left" ? left : it.align === "right" ? left + bw - widths[i] : cx - widths[i] / 2;
-    ctx.fillText(l, x, top + lh * (i + 0.5));
+    const x = it.align === "left" ? left : it.align === "right" ? left + bw - widths[i] : -widths[i] / 2, y = top + lh * (i + 0.5);
+    if (ow > 0) { ctx.lineJoin = "round"; ctx.lineWidth = ow * 2; ctx.strokeStyle = it.outlineColour ?? "#000000"; ctx.strokeText(l, x, y); ctx.shadowColor = "transparent"; }
+    ctx.fillStyle = it.colour;
+    ctx.fillText(l, x, y);
+    if (it.underline && widths[i] > 0) ctx.fillRect(x, y + px * 0.42, widths[i], Math.max(1, px * 0.06));
   });
   ctx.restore();
 }
 
-/** The box a text item covers, as fractions of the picture (for the handles on screen). */
+/** The unturned box around a text item, as fractions of the picture (the page turns its outline by `angle`). */
 export function textBox(ctx: CanvasRenderingContext2D, it: TextItem, w: number, h: number) {
   const lines = it.text.split("\n"), px = Math.max(1, it.size * h);
   ctx.save();
-  ctx.font = `${it.bold ? "bold " : ""}${px}px ${it.font}`;
+  ctx.font = fontOf(it, px);
   const bw = Math.max(...lines.map((l) => ctx.measureText(l).width));
   ctx.restore();
   const bh = px * 1.2 * lines.length;
