@@ -4,7 +4,7 @@
 // see DECISIONS.md (5 Dec 2026) for why there is no database.
 
 export type ThemeId =
-  | "normal" | "behaviour" | "feeding" | "calming" | "daynight" | "safesleep" | "toilet" | "teeth" | "bonding" | "preschool" | "talking"
+  | "normal" | "behaviour" | "friends" | "feeding" | "calming" | "daynight" | "safesleep" | "toilet" | "teeth" | "bonding" | "preschool" | "talking"
   | "play" | "moving" | "screens" | "safety" | "yourself" | "help";
 
 export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
@@ -13,6 +13,8 @@ export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
   { id: "help", title: "When to get help", blurb: "When to see a professional, with links to bodies' own pages" },
   // Added with the 1–3 years page (7 Dec 2026); no earlier page has points in them.
   { id: "behaviour", title: "Behaviour and limits", blurb: "Tantrums, biting and hitting, limits, and helping with big feelings" },
+  // Added with the 5–12 years page (13 Dec 2026); no earlier page has points in it.
+  { id: "friends", title: "Friends and bullying", blurb: "Making friends, falling out, and what to do about bullying" },
   { id: "feeding", title: "Feeding", blurb: "Hunger signs, how often, bottle feeds, closeness and wind" },
   { id: "calming", title: "Calming and settling", blurb: "Ways to soothe and settle your baby" },
   { id: "daynight", title: "Day and night", blurb: "Light, noise and learning night from day" },

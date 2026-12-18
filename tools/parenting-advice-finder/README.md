@@ -7,8 +7,18 @@ thresholds, medicines, remedies) is never restated, only linked to the bodies' o
 
 First topic: crying, 0 to 3 months.
 
-## Status and next (12 Dec 2026)
+## Status and next (13 Dec 2026)
 
+- **School-age children, 5 to 12 years (13 Dec 2026, owner: "Go ahead with 5-12"; calls under the owner's delegation),
+  on branch `parenting-5-12y`, awaiting the owner's approval of the preview (not live):** `pages/5-12-years.astro`
+  through `web/age-5-12y.ts`, eight topics: behaviour and feelings (`web/behaviour-5-12y.ts`), friends and bullying
+  (`web/friends-5-12y.ts`, new theme), school (`web/school-5-12y.ts`), sleep (`web/sleep-5-12y.ts`), screens and online
+  safety (`web/screens-5-12y.ts`), being active (`web/active-5-12y.ts`), teeth (`web/teeth-5-12y.ts`) and safety
+  (`web/safety-5-12y.ts`); 455 points, each topic with an independent check applied. 150 new copies saved through the
+  owner's Chrome (ledger `parenting/5-12y/saved-2026-12-13.tsv`). The modules are generated: change the scripts in the
+  project files (`parenting/5-12y/scripts/`), not the `.ts` files. After merge: `.FILED` markers for the cited copies.
+  Next (owner's call): puberty and talking about bodies, eating and mealtimes, the pages listed under "Open for the
+  owner" in each quotes file, and the teenage band.
 - **0 to 12 months, source dates rechecked (12 Dec 2026, owner: "Pursue if you recommend"):** the 36 references flagged
   "no date shown" in the 0–3, 3–6 and 6–12 months topics were searched in the owner's copies; none shows a page date, so
   no flag or reference changed (`VERIFICATION.md`).
