@@ -6,6 +6,7 @@ import { PAPERS, layoutSheet, mmToPx } from "./layout.ts";
 import { applyTone, replaceBackground, softenMask, hardenMask, hexToRgb, NO_TONE, type Tone } from "./tone.ts";
 import { referencesFor } from "@site/lib/references.ts";
 import { caveat } from "@site/lib/caveats.ts";
+import { warnIfUnsaved } from "@site/lib/unsaved.ts";
 import references from "../references.json";
 
 const { cite } = referencesFor(references as any);
@@ -165,7 +166,7 @@ export function start(root: HTMLElement, base: string) {
 
   // ---- photo in ----
   async function openFile(f: File) {
-    origFile = f;
+    origFile = f; opened++;
     $("pp-status").textContent = "Reading the photo…";
     let bmp: ImageBitmap;
     try { bmp = await createImageBitmap(f, { imageOrientation: "from-image" } as ImageBitmapOptions); }
@@ -317,6 +318,7 @@ export function start(root: HTMLElement, base: string) {
   // ---- output ----
   const blobOf = (c: HTMLCanvasElement, type: string, q?: number) => new Promise<Blob>((ok, no) => c.toBlob((b) => (b ? ok(b) : no(new Error("encode"))), type, q));
   function download(b: Blob, name: string) {
+    savedStamp = stamp();
     const a = document.createElement("a");
     a.href = URL.createObjectURL(b); a.download = name;
     document.body.append(a); a.click(); a.remove();
@@ -459,6 +461,11 @@ export function start(root: HTMLElement, base: string) {
   });
   view.addEventListener("pointerup", () => { drag = null; });
   view.addEventListener("pointercancel", () => { drag = null; });
+
+  // Warn before leaving while a photo is open and something changed since the last download (or since it was opened).
+  let opened = 0, savedStamp = "";
+  function stamp() { return `${opened}|${JSON.stringify(S)}`; }
+  warnIfUnsaved(() => !!src && stamp() !== savedStamp);
 
   showRules();
 }
