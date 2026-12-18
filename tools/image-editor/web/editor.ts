@@ -8,19 +8,20 @@ import { NO_GEOMETRY, FULL, RATIOS, drag, fitRatio, turnedSize, clampRect, resiz
 import { render, croppedSize, finishedSize, textBox, drawText, FONT_LABEL, type Edits, type TextItem } from "./render.ts";
 import { drawMark, MARK_LABEL, isArea, type Mark, type MarkKind } from "./marks.ts";
 import { NO_FRAME } from "./frame.ts";
-import { NO_LENS, LOCAL_SLIDERS, type Local, type LocalAdj, type LensBlur } from "./local.ts";
+import { NO_LENS, NO_BLEND, LOCAL_SLIDERS, type Blend, type Local, type LocalAdj, type LensBlur } from "./local.ts";
 import { FILTERS, applyFilter } from "./filters.ts";
 import { open, save, download, scaled, Unsupported, MAX_PIXELS } from "./codec.ts";
-import { ENGINE_SIZE } from "./engine.ts";
+import { ENGINE_SIZE, engine } from "./engine.ts";
+import { decodeFrames, encodeFrames, isAnimated, type Frames } from "./magick.ts";
 import { size } from "./target.ts";
 import { warnIfUnsaved } from "@site/lib/unsaved.ts";
 
 type Mode = "crop" | "adjust" | "filters" | "retouch" | "text" | "draw" | "more" | "save";
 type Retouch = "heal" | "brush" | "point" | "blur";
-type More = "curves" | "colour" | "details" | "frame";
+type More = "curves" | "colour" | "details" | "frame" | "double";
 
 const PREVIEW_LONG = 1400;   // longest side of the on-screen preview, in pixels
-const blank = (): Edits => ({ geo: structuredClone(NO_GEOMETRY), adj: { ...NO_ADJUST }, look: structuredClone(NO_LOOK), marks: [], texts: [], frame: { ...NO_FRAME }, local: [], lens: { ...NO_LENS } });
+const blank = (): Edits => ({ geo: structuredClone(NO_GEOMETRY), adj: { ...NO_ADJUST }, look: structuredClone(NO_LOOK), marks: [], texts: [], frame: { ...NO_FRAME }, local: [], lens: { ...NO_LENS }, blend: { ...NO_BLEND } });
 const clone = (e: Edits): Edits => structuredClone(e);
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {}, ...kids: (Node | string)[]) => {
   const n = document.createElement(tag);
@@ -37,6 +38,9 @@ export function start(root: HTMLElement) {
   let file: File | null = null, source: HTMLCanvasElement | null = null, preview: HTMLCanvasElement | null = null;
   let format: FormatId = "jpeg";
   let edits = blank();
+  // Double exposure: the second picture, full size and preview size (kept out of the undo history). Animation: all
+  // frames of an animated GIF or WebP, each edited the same way when saved as GIF or WebP.
+  let second: HTMLCanvasElement | null = null, secondPreview: HTMLCanvasElement | null = null, anim: Frames | null = null;
   let savedAt = 0;   // the history step last saved; edits after it are unsaved
   let history: Edits[] = [], at = -1, mode: Mode = "crop", more: More = "curves", ratioId = "free", selected = -1, comparing = false;
   let band: Band = "red", markKind: MarkKind = "pen", markColour = "#ff2d2d", markWidth = 0.008, picking = false;
@@ -82,13 +86,26 @@ export function start(root: HTMLElement) {
     status.textContent = `Opening ${f.name}…`;
     try {
       const o = await open(f, () => { status.textContent = `Opening ${f.name} (loading the format reader, about ${ENGINE_SIZE}, once)…`; });
-      file = f; source = o.canvas; format = o.format;
+      file = f; source = o.canvas; format = o.format; anim = null; second = secondPreview = null;
+      if ((o.format === "gif" || o.format === "webp") && isAnimated(new Uint8Array(await f.slice(0, 4 << 20).arrayBuffer()))) {
+        status.textContent = `Opening the frames of ${f.name}…`;
+        const m = await engine();
+        const a = decodeFrames(m, new Uint8Array(await f.arrayBuffer()), undefined, MAX_PIXELS);
+        if (a.frames.length > 1) {
+          anim = a;
+          const c = document.createElement("canvas"); c.width = a.width; c.height = a.height;
+          c.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(a.frames[0].data), a.width, a.height), 0, 0);
+          source = c;
+        }
+      }
       preview = scaled(source, Math.min(1, PREVIEW_LONG / Math.max(source.width, source.height)));
       history = []; at = -1; savedAt = 0; ratioId = "free"; selected = -1;
       commit(blank());
       saveName.value = outName(f.name, defaultOut(), "edited");
       drop.hidden = true; work.hidden = false; mode = "crop";
-      status.textContent = o.reduced
+      status.textContent = anim
+        ? `Animated: ${anim.frames.length} frames${anim.reducedFrom ? `, reduced from ${anim.reducedFrom[0]} × ${anim.reducedFrom[1]} to ${anim.width} × ${anim.height} to stay within ${(MAX_PIXELS / 1e6).toFixed(1)} megapixels in all` : ""}. You see the first frame; every edit is applied to each frame when you save as GIF or WebP (other formats keep the first frame only).`
+        : o.reduced
         ? `Opened. This picture (${o.reduced.from[0]} × ${o.reduced.from[1]} pixels) was reduced to ${source.width} × ${source.height}, the largest this tool handles (${(MAX_PIXELS / 1e6).toFixed(1)} megapixels).`
         : "";
       show();
@@ -126,7 +143,7 @@ export function start(root: HTMLElement) {
     if (!preview || !source) return;
     const overlay = mode === "crop" || mode === "text" || mode === "draw" || mode === "retouch";
     const e = comparing ? blank() : edits;
-    const c = render(preview, preview.width, preview.height, e, {
+    const c = render(preview, preview.width, preview.height, e, { second: secondPreview,
       view: view(), crop: mode !== "crop" || comparing, texts: mode !== "text" || comparing,
       marks: mode !== "draw" || comparing, frame: !overlay || comparing,
     });
@@ -510,7 +527,7 @@ export function start(root: HTMLElement) {
 
   function retouchPanel() {
     const tabs = el("div", { class: "chips", role: "group", ariaLabel: "Retouch tools" },
-      ...([["heal", "Heal"], ["brush", "Brush"], ["point", "Point"], ["blur", "Background blur"]] as [Retouch, string][]).map(([m, l]) => chip(l, retouch === m, () => { retouch = m; retouchPanel(); drawNow(); })));
+      ...([["heal", "Heal"], ["brush", "Brush"], ["point", "Point"], ["blur", "Blur"]] as [Retouch, string][]).map(([m, l]) => chip(l, retouch === m, () => { retouch = m; retouchPanel(); drawNow(); })));
     const count = (k: Local["kind"]) => edits.local.filter((l) => l.kind === k).length;
     const removeAll = (k: Local["kind"]) => btn(`Remove all (${count(k)})`, () => { commit({ ...edits, local: edits.local.filter((l) => l.kind !== k) }); chosenPoint = -1; retouchPanel(); drawNow(); });
     const plain = (label: string, min: number, max: number, v: number, on: (v: number) => void, unit = "") => {
@@ -544,21 +561,55 @@ export function start(root: HTMLElement) {
       const setL = (patch: Partial<LensBlur>, final = false) => { const n = { ...edits, lens: { ...edits.lens, ...patch } }; if (final) { commit(n); drawNow(); } else { edits = n; draw(); } };
       const done = (r: HTMLLabelElement) => { r.querySelector("input")!.addEventListener("change", () => commit(edits)); return r; };
       body = [
-        el("div", { class: "chips", role: "group", ariaLabel: "Sharp area" }, ...([["none", "Off"], ["circle", "Sharp circle"], ["band", "Sharp band"]] as [LensBlur["shape"], string][]).map(([v, l]) => chip(l, b.shape === v, () => { setL({ shape: v }, true); retouchPanel(); }))),
-        el("p", { class: "small muted", textContent: "Keeps one area sharp and blurs the rest. Drag on the picture to move the sharp area." })];
+        el("div", { class: "chips", role: "group", ariaLabel: "Where to blur" }, ...([["none", "Off"], ["circle", "Sharp circle"], ["band", "Sharp band"], ["all", "Whole picture"]] as [LensBlur["shape"], string][]).map(([v, l]) => chip(l, b.shape === v, () => { setL({ shape: v }, true); retouchPanel(); }))),
+        el("p", { class: "small muted", textContent: b.shape === "all" ? "Blurs the whole picture." : "Keeps one area sharp and blurs the rest. Drag on the picture to move the sharp area." })];
       if (b.shape !== "none") body.push(
+        el("div", { class: "chips", role: "group", ariaLabel: "Kind of blur" }, ...([["soft", "Soft"], ["motion", "Motion"]] as ["soft" | "motion", string][]).map(([v, l]) => chip(l, (b.type ?? "soft") === v, () => { setL({ type: v }, true); retouchPanel(); }))));
+      if (b.shape === "circle" || b.shape === "band") body.push(
         done(plain("Sharp size", 0, 60, Math.round(b.r * 100), (v) => setL({ r: v / 100 }), "%")),
-        done(plain("Fade", 1, 60, Math.round(b.feather * 100), (v) => setL({ feather: v / 100 }), "%")),
-        done(plain("Blur", 0, 100, b.strength, (v) => setL({ strength: v }))));
+        done(plain("Fade", 1, 60, Math.round(b.feather * 100), (v) => setL({ feather: v / 100 }), "%")));
+      if (b.shape !== "none") body.push(done(plain("Blur", 0, 100, b.strength, (v) => setL({ strength: v }))));
+      if (b.shape !== "none" && b.type === "motion") body.push(done(plain("Direction", -90, 90, b.dir ?? 0, (v) => setL({ dir: v }), "°")));
       if (b.shape === "band") body.push(done(plain("Turn", -90, 90, b.angle, (v) => setL({ angle: v }), "°")));
     }
     panel.replaceChildren(tabs, ...body);
   }
 
+  function doubleBody(): HTMLElement {
+    const b = edits.blend;
+    const pick = el("input", { type: "file", accept: ACCEPT, hidden: true });
+    pick.addEventListener("change", async () => {
+      const f = pick.files?.[0]; pick.value = "";
+      if (!f) return;
+      try {
+        const o = await open(f, () => { status.textContent = `Opening ${f.name} (loading the format reader, about ${ENGINE_SIZE}, once)…`; });
+        second = o.canvas; secondPreview = scaled(o.canvas, Math.min(1, PREVIEW_LONG / Math.max(o.canvas.width, o.canvas.height)));
+        status.textContent = `Second picture: ${f.name}.`;
+        commit({ ...edits, blend: { ...edits.blend, on: true } }); morePanel(); drawNow();
+      } catch (e) { status.textContent = e instanceof Unsupported ? e.message : `Couldn't open ${f.name}: ${(e as Error).message}`; }
+    });
+    const setB = (patch: Partial<Blend>, final = false) => { const n = { ...edits, blend: { ...edits.blend, ...patch } }; if (final) { commit(n); drawNow(); } else { edits = n; draw(); } };
+    const MODES: [Blend["mode"], string][] = [["screen", "Lighten (screen)"], ["multiply", "Darken (multiply)"], ["overlay", "Overlay"], ["soft-light", "Soft light"], ["lighten", "Lighter of the two"], ["darken", "Darker of the two"], ["source-over", "Normal"]];
+    const mode = el("select", { ariaLabel: "Blend" }, ...MODES.map(([v, l]) => el("option", { value: v, textContent: l })));
+    mode.value = b.mode;
+    mode.addEventListener("change", () => setB({ mode: mode.value as Blend["mode"] }, true));
+    const rows: (HTMLElement | string)[] = [
+      el("p", { class: "small muted", textContent: "Lays a second picture over this one, like two photos taken on the same frame of film. The second picture stays on your device too." }),
+      el("div", { class: "row" }, btn(second ? "Choose another second picture" : "Choose a second picture", () => pick.click(), second ? "" : "primary"), pick,
+        second ? btn("Remove it", () => { second = secondPreview = null; commit({ ...edits, blend: { ...NO_BLEND } }); morePanel(); drawNow(); }) : "")];
+    if (second) rows.push(
+      el("div", { class: "row" }, el("label", {}, "Blend ", mode)),
+      slider("Strength", 0, 100, b.opacity, (v) => setB({ opacity: v }), () => commit(edits), "", 1, "%"),
+      slider("Size", 100, 400, b.scale, (v) => setB({ scale: v }), () => commit(edits), "Enlarges the second picture.", 1, "%"),
+      slider("Across", 0, 100, Math.round(b.x * 100), (v) => setB({ x: v / 100 }), () => commit(edits), "Which part of the second picture shows, left to right.", 1, "%"),
+      slider("Up and down", 0, 100, Math.round(b.y * 100), (v) => setB({ y: v / 100 }), () => commit(edits), "Which part shows, top to bottom.", 1, "%"));
+    return el("div", {}, ...rows);
+  }
+
   function morePanel() {
     const tabs = el("div", { class: "chips", role: "group", ariaLabel: "More tools" },
-      ...([["curves", "Curves"], ["colour", "Colour"], ["details", "Details"], ["frame", "Frame"]] as [More, string][]).map(([m, l]) => chip(l, more === m, () => { more = m; morePanel(); drawNow(); })));
-    const body = more === "curves" ? curvesBody() : more === "colour" ? colourBody() : more === "details" ? detailsBody() : frameBody();
+      ...([["curves", "Curves"], ["colour", "Colour"], ["details", "Details"], ["frame", "Frame"], ["double", "Double exposure"]] as [More, string][]).map(([m, l]) => chip(l, more === m, () => { more = m; morePanel(); drawNow(); })));
+    const body = more === "curves" ? curvesBody() : more === "colour" ? colourBody() : more === "details" ? detailsBody() : more === "frame" ? frameBody() : doubleBody();
     panel.replaceChildren(tabs, body);
   }
 
@@ -681,21 +732,35 @@ export function start(root: HTMLElement) {
     saveMsg.textContent = "Saving…";
     await new Promise((r) => setTimeout(r, 30));
     try {
-      let out = render(source, source.width, source.height, edits);
       const want = Number(saveW.value);
-      if (want > 0 && want !== out.width) {
-        const s = resizeTo(out.width, out.height, { width: want });
+      const finish = (pic: HTMLCanvasElement) => {
+        if (!(want > 0 && want !== pic.width)) return pic;
+        const sz = resizeTo(pic.width, pic.height, { width: want });
         const c = document.createElement("canvas");
-        c.width = s.w; c.height = s.h;
+        c.width = sz.w; c.height = sz.h;
         const ctx = c.getContext("2d")!;
-        ctx.imageSmoothingQuality = "high"; ctx.drawImage(out, 0, 0, s.w, s.h);
-        out = c;
-      }
-      const blob = await save(out, id, Number(saveQ.value) / 100, () => { saveMsg.textContent = `Saving (loading the format writer, about ${ENGINE_SIZE}, once)…`; });
+        ctx.imageSmoothingQuality = "high"; ctx.drawImage(pic, 0, 0, sz.w, sz.h);
+        return c;
+      };
+      let out = finish(render(source, source.width, source.height, edits, { second }));
+      let blob: Blob;
+      if (anim && (id === "gif" || id === "webp")) {
+        // Every frame through the same edits, then written as one animation.
+        const frames: Frames["frames"] = [], fc = document.createElement("canvas");
+        fc.width = anim.width; fc.height = anim.height;
+        for (let i = 0; i < anim.frames.length; i++) {
+          if (i % 5 === 0) { saveMsg.textContent = `Saving frame ${i + 1} of ${anim.frames.length}…`; await new Promise((r) => setTimeout(r, 0)); }
+          fc.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(anim.frames[i].data), anim.width, anim.height), 0, 0);
+          const pic = i ? finish(render(fc, fc.width, fc.height, edits, { second })) : out;
+          frames.push({ data: pic.getContext("2d")!.getImageData(0, 0, pic.width, pic.height).data, ms: anim.frames[i].ms });
+        }
+        const m = await engine();
+        blob = new Blob([encodeFrames(m, { width: out.width, height: out.height, frames, loops: anim.loops }, id, Number(saveQ.value) / 100) as BlobPart], { type: `image/${id}` });
+      } else blob = await save(out, id, Number(saveQ.value) / 100, () => { saveMsg.textContent = `Saving (loading the format writer, about ${ENGINE_SIZE}, once)…`; });
       const name = saveName.value.trim() || outName(file!.name, id, "edited");
       download(blob, name);
       savedAt = at;
-      saveMsg.textContent = `Saved ${name}: ${size(blob.size)}, ${out.width} × ${out.height} pixels (the original was ${size(file!.size)}).`;
+      saveMsg.textContent = `Saved ${name}: ${size(blob.size)}, ${out.width} × ${out.height} pixels${anim && (id === "gif" || id === "webp") ? `, ${anim.frames.length} frames` : ""} (the original was ${size(file!.size)}).`;
     } catch (e) { saveMsg.textContent = `Couldn't save: ${(e as Error).message}`; }
   }
 }

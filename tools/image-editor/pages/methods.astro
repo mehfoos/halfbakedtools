@@ -174,7 +174,12 @@ const SOURCES = [
     <li><strong>Background blur:</strong> the picture blurred (three box blurs) over Blur ÷ 100 × 3% of the shorter
     side, mixed in by t² (3 − 2t), where t runs from 0 at the edge of the sharp circle or band to 1 a Fade's width
     further out. A band's distance is measured at right angles to its centre line. It is a soft blur, not a model of
-    a camera lens.</li>
+    a camera lens. <strong>Motion</strong> instead averages up to 25 evenly spaced pixels on a line through each
+    pixel, Blur ÷ 100 × 10% of the shorter side long, at the chosen direction. "Whole picture" blurs everywhere.</li>
+    <li><strong>Double exposure</strong> (More tools): the second picture is enlarged just enough to cover this one,
+    then by Size; Across and Up and down choose which part shows. It is drawn over the edited picture (after the
+    sliders, looks and retouching, before drawing and text) with the browser's blend mode of that name
+    (screen, multiply, overlay, soft light, lighten, darken or normal) at the chosen strength.</li>
   </ul>
 
   <h3>Drawing</h3>
@@ -218,7 +223,7 @@ const SOURCES = [
   <h2>Missing data, assumptions and exclusions</h2>
   <ul class="prose">
     <li>Colour profiles: pictures are shown and saved as your browser draws them (sRGB on most devices). A picture with a wide-gamut profile (for example Display P3 from some phones) may lose some colour range when saved.</li>
-    <li>Animated GIF and WebP open as their first frame; TIFF and PSD files with several pages or layers open as the first page or the flattened picture.</li>
+    <li>Animated GIF and WebP keep every frame in Edit a photo when saved as GIF or WebP (each frame edited the same way; frames together are held to the same pixel limit, reducing their size if needed); saved in another format, or on the many-file pages, they keep their first frame only; TIFF and PSD files with several pages or layers open as the first page or the flattened picture.</li>
     <li>16-bit and HDR pictures are reduced to 8 bits per channel.</li>
     <li>Camera RAW files are opened with the engine's default development and have not been tried with real camera files.</li>
   </ul>
@@ -247,5 +252,5 @@ const SOURCES = [
   <p class="small">HEIC pictures use the HEVC video format, which is covered by patents; opening them uses libde265.</p>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>18 December 2026:</strong> Retouch (heal, brush, point, background blur); more text options; text can be moved again; .cube tables read as their specification says.</li><li><strong>13 December 2026:</strong> first version; later the same day: filters, colour looks, curves, colour bands, black and white, details, perspective, drawing, frame and white balance pick.</li></ul>
+  <ul class="prose small"><li><strong>18 December 2026:</strong> animated GIF and WebP kept when editing; motion blur; double exposure. Retouch (heal, brush, point, background blur); more text options; text can be moved again; .cube tables read as their specification says.</li><li><strong>13 December 2026:</strong> first version; later the same day: filters, colour looks, curves, colour bands, black and white, details, perspective, drawing, frame and white balance pick.</li></ul>
 </ToolLayout>

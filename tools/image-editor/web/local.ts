@@ -21,8 +21,10 @@ export type Local = Heal | Brush | Point;
 /** Background blur: sharp inside a circle (centre x, y, radius r) or a band (centre line through x, y at `angle`
  *  degrees, half-width r), blurring over `feather` (fraction of the shorter side) up to `strength` (0-100, where
  *  100 blurs over 3% of the shorter side). */
-export type LensBlur = { shape: "none" | "circle" | "band"; x: number; y: number; r: number; feather: number; angle: number; strength: number };
-export const NO_LENS: LensBlur = { shape: "none", x: 0.5, y: 0.5, r: 0.25, feather: 0.2, angle: 0, strength: 50 };
+export type LensBlur = { shape: "none" | "circle" | "band" | "all"; x: number; y: number; r: number; feather: number; angle: number; strength: number;
+  /** Added 18 Dec 2026 (absent = soft): soft blur, or motion blur along `dir` degrees (0 = left to right). */
+  type?: "soft" | "motion"; dir?: number };
+export const NO_LENS: LensBlur = { shape: "none", x: 0.5, y: 0.5, r: 0.25, feather: 0.2, angle: 0, strength: 50, type: "soft", dir: 0 };
 
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 /** Soft dot: 1 at the centre, (1 - d²)² out to the edge (d = distance / radius), 0 beyond. */
@@ -103,6 +105,7 @@ export function heal(src: Uint8ClampedArray, w: number, h: number, s: Heal): Uin
 export function lensMask(b: LensBlur, w: number, h: number): Float32Array {
   const m = new Float32Array(w * h), side = Math.min(w, h), R = b.r * side, F = Math.max(1, b.feather * side);
   const cx = b.x * w, cy = b.y * h, a = b.angle * Math.PI / 180, nx = -Math.sin(a), ny = Math.cos(a);
+  if (b.shape === "all") return m.fill(1);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const dx = x + 0.5 - cx, dy = y + 0.5 - cy;
     const d = b.shape === "circle" ? Math.hypot(dx, dy) : Math.abs(dx * nx + dy * ny);   // band: distance from its centre line
@@ -112,10 +115,36 @@ export function lensMask(b: LensBlur, w: number, h: number): Float32Array {
   return m;
 }
 
-/** Background blur: the picture blurred over strength × 3% of the shorter side, mixed in by lensMask. */
+/** Motion blur: each pixel becomes the average of up to 25 evenly spaced pixels on a line of `len` pixels centred on it,
+ *  at `dir` degrees (nearest pixel; points beyond the edge use the edge). */
+export function motionBlur(src: Uint8ClampedArray, w: number, h: number, len: number, dir: number): Uint8ClampedArray {
+  const n = Math.max(3, Math.min(25, Math.ceil(len))), a = dir * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a);
+  const offs: [number, number][] = [];
+  for (let k = 0; k < n; k++) { const t = (k / (n - 1) - 0.5) * (len - 1); offs.push([Math.round(t * ux), Math.round(t * uy)]); }
+  const out = new Uint8ClampedArray(src.length);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    let r = 0, g = 0, bl = 0, al = 0;
+    for (const [ox, oy] of offs) {
+      const i = ((Math.min(h - 1, Math.max(0, y + oy)) * w) + Math.min(w - 1, Math.max(0, x + ox))) * 4;
+      r += src[i]; g += src[i + 1]; bl += src[i + 2]; al += src[i + 3];
+    }
+    const o = (y * w + x) * 4;
+    out[o] = r / n; out[o + 1] = g / n; out[o + 2] = bl / n; out[o + 3] = al / n;
+  }
+  return out;
+}
+
+/** Background blur: the picture blurred (soft: three box blurs over strength x 3% of the shorter side; motion: along
+ *  a line of strength x 10% of the shorter side), mixed in by lensMask. */
 export function applyLens(src: Uint8ClampedArray, w: number, h: number, b: LensBlur): Uint8ClampedArray {
   if (b.shape === "none" || !b.strength) return src;
-  const radius = Math.max(1, b.strength / 100 * 0.03 * Math.min(w, h)), m = lensMask(b, w, h), out = new Uint8ClampedArray(src), n = w * h;
+  const side = Math.min(w, h), m = lensMask(b, w, h), out = new Uint8ClampedArray(src), n = w * h;
+  if (b.type === "motion") {
+    const bl = motionBlur(src, w, h, Math.max(1, b.strength / 100 * 0.1 * side), b.dir ?? 0);
+    for (let i = 0; i < n; i++) for (let c = 0; c < 3; c++) out[i * 4 + c] = src[i * 4 + c] + (bl[i * 4 + c] - src[i * 4 + c]) * m[i];
+    return out;
+  }
+  const radius = Math.max(1, b.strength / 100 * 0.03 * side);
   for (let c = 0; c < 3; c++) {
     const p = new Float32Array(n);
     for (let i = 0; i < n; i++) p[i] = src[i * 4 + c];
@@ -123,6 +152,17 @@ export function applyLens(src: Uint8ClampedArray, w: number, h: number, b: LensB
     for (let i = 0; i < n; i++) out[i * 4 + c] = src[i * 4 + c] + (bl[i] - src[i * 4 + c]) * m[i];
   }
   return out;
+}
+
+/** Double exposure: a second picture laid over this one. It is scaled to cover the picture, then by `scale`
+ *  (100-400%), centred at (x, y) of the second picture, and blended with a canvas blend mode at `opacity`. */
+export type Blend = { on: boolean; mode: "screen" | "multiply" | "overlay" | "soft-light" | "lighten" | "darken" | "source-over"; opacity: number; scale: number; x: number; y: number };
+export const NO_BLEND: Blend = { on: false, mode: "screen", opacity: 60, scale: 100, x: 0.5, y: 0.5 };
+/** Where to draw a second picture of sw x sh over a picture of w x h: the source rectangle shown. */
+export function blendSource(sw: number, sh: number, w: number, h: number, b: Blend) {
+  const cover = Math.max(w / sw, h / sh) * (b.scale / 100), vw = w / cover, vh = h / cover;
+  const x = Math.min(sw - vw, Math.max(0, b.x * sw - vw / 2)), y = Math.min(sh - vh, Math.max(0, b.y * sh - vh / 2));
+  return { x, y, w: vw, h: vh };
 }
 
 /** All retouching in order: healed spots first (on the picture before the sliders), then painted and placed

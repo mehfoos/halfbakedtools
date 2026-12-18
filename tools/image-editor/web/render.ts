@@ -7,7 +7,7 @@ import { coverScale, cropPixels, turnedSize, FULL, type Geometry } from "./geome
 import { warp } from "./warp.ts";
 import { drawMark, blurRgba, type Mark } from "./marks.ts";
 import { framePad, isNoFrame, type Frame } from "./frame.ts";
-import { applyHeals, applyLocalAdjusts, applyLens, type Local, type LensBlur } from "./local.ts";
+import { applyHeals, applyLocalAdjusts, applyLens, blendSource, type Local, type LensBlur, type Blend } from "./local.ts";
 
 export type TextItem = {
   text: string;
@@ -36,7 +36,9 @@ export type TextItem = {
 
 export type Edits = { geo: Geometry; adj: Adjust; look: Look; marks: Mark[]; texts: TextItem[]; frame: Frame;
   /** Step 3 (18 Dec 2026): healed spots, painted and placed adjustments, background blur. */
-  local: Local[]; lens: LensBlur };
+  local: Local[]; lens: LensBlur;
+  /** Double exposure; the second picture itself is passed to render() as opts.second (kept out of the undo history). */
+  blend: Blend };
 
 /** Size of the picture after crop (before frame and before any resize on saving), for a source of w x h. */
 export function croppedSize(w: number, h: number, geo: Geometry) {
@@ -51,7 +53,9 @@ export function finishedSize(w: number, h: number, e: Edits) {
 
 /** `scale`: output size relative to `src`. `view`: this drawing's size relative to the full picture (a preview drawn
  *  from a smaller copy), so effects that reach across pixels (sharpen, structure, dehaze, glow) look the same. */
-export type RenderOpts = { scale?: number; view?: number; crop?: boolean; texts?: boolean; marks?: boolean; frame?: boolean };
+export type RenderOpts = { scale?: number; view?: number; crop?: boolean; texts?: boolean; marks?: boolean; frame?: boolean;
+  /** The second picture for a double exposure. */
+  second?: HTMLCanvasElement | null };
 
 /** Draws `src` (w x h) with the edits. `crop` false draws the whole frame with only geometry and colour (for the crop
  *  screen). `scale` < 1 draws smaller (the preview). `texts`, `marks`, `frame` false leave those out (their screens
@@ -100,6 +104,12 @@ export function render(src: CanvasImageSource, w: number, h: number, e: Edits, o
     ctx.putImageData(d, 0, 0);
   }
   if (whole) return out;
+  // 4b. Double exposure: the second picture laid over with a blend mode.
+  if (e.blend.on && opts.second && e.blend.opacity > 0) {
+    const sec = opts.second, r = blendSource(sec.width, sec.height, out.width, out.height, e.blend);
+    ctx.save(); ctx.globalCompositeOperation = e.blend.mode; ctx.globalAlpha = e.blend.opacity / 100; ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(sec, r.x, r.y, r.w, r.h, 0, 0, out.width, out.height); ctx.restore();
+  }
   // 5. Drawing and text.
   if (opts.marks !== false) for (const m of e.marks) drawMark(ctx, m, out.width, out.height);
   if (opts.texts !== false) for (const item of e.texts) drawText(ctx, item, out.width, out.height);

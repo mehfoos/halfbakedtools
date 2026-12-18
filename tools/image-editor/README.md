@@ -17,10 +17,10 @@ PDF tools: the pages can't send data and set a policy blocking other sites (`web
 - **Plan agreed 13 Dec 2026** (owner): Google Photos and Snapseed's non-AI edits, with crop, rotate, brightness and
   text most prominent; compression like Compress PDF; many formats. Engine: ImageMagick in WebAssembly
   (`@imagemagick/magick-wasm` 0.0.47). HEIC opened, not saved (owner's choice, DECISIONS.md).
-- **Step 3, part 1 built, not yet live (18 Dec 2026):** a Retouch mode with Heal (tap a spot), Brush (paint the
-  Adjust sliders onto an area), Point (adjust around a point) and Background blur (sharp circle or band). Waiting for
-  the owner's OK of a preview. Still to come in step 3: motion blur, double exposure, animated GIF/WebP; RAW
-  sliders need a raw decoder that keeps the raw data (not offered by the engine).
+- **Step 3 live in part (18 Dec 2026):** Retouch (heal, brush, point, blur) live 3aa2503. **Part 2 built, not yet
+  live:** motion blur (Retouch > Blur), double exposure (More tools), animated GIF/WebP kept through Edit (all
+  frames edited, saved as GIF or WebP). Waiting for the owner's OK of a preview. Not offered: RAW sliders (the engine
+  turns RAW files into ordinary pictures on opening).
 - **18 Dec 2026 (later), live:** text can be dragged again (the outline being dragged was rebuilt on every move, which
   ended the drag); text options added: italic, underline, shadow, outline, box colour, opacity, turn. Live (59fd2e0).
 - **18 Dec 2026:** .cube reading checked against Adobe's Cube LUT Specification 1.0 (owner's copy filed): input
