@@ -17,8 +17,8 @@ OCI, Nigeria, Brazil, Kuwait (pages didn't load or refused), Indonesia (page rep
 2. Countries not yet done: no official photo rules found for Saudi Arabia, Oman (searches in English and
    Arabic found only photo-shop and news sites), Qatar (Hukoomi asks for photos but gives no size); India driving
    licence (only resizer sites); Portugal (gov.pt service page gives no photo rules); UAE (only a 2021 ICP leaflet with
-   no height); Philippines (DFA site behind a bot check); India driving licence and passport surrender (Passport Seva
-   and consulate pages didn't load on 18 Dec).
+   no height); Philippines (DFA site behind a bot check); India passport surrender (Passport Seva and consulate pages
+   didn't load on 18 Dec).
 3. South Africa's template diagram shows 29 to 34 mm: read what it measures before using it.
 4. Later: let the visitor correct the top-of-head and chin lines by hand; offline copy.
 
