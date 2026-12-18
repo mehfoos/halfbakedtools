@@ -13,6 +13,7 @@ import { FILTERS, applyFilter } from "./filters.ts";
 import { open, save, download, scaled, Unsupported, MAX_PIXELS } from "./codec.ts";
 import { ENGINE_SIZE } from "./engine.ts";
 import { size } from "./target.ts";
+import { warnIfUnsaved } from "@site/lib/unsaved.ts";
 
 type Mode = "crop" | "adjust" | "filters" | "retouch" | "text" | "draw" | "more" | "save";
 type Retouch = "heal" | "brush" | "point" | "blur";
@@ -36,9 +37,11 @@ export function start(root: HTMLElement) {
   let file: File | null = null, source: HTMLCanvasElement | null = null, preview: HTMLCanvasElement | null = null;
   let format: FormatId = "jpeg";
   let edits = blank();
+  let savedAt = 0;   // the history step last saved; edits after it are unsaved
   let history: Edits[] = [], at = -1, mode: Mode = "crop", more: More = "curves", ratioId = "free", selected = -1, comparing = false;
   let band: Band = "red", markKind: MarkKind = "pen", markColour = "#ff2d2d", markWidth = 0.008, picking = false;
   let retouch: Retouch = "heal", healSize = 0.03, brushSize = 0.06, brushAdj: LocalAdj = { brightness: 30 }, chosenPoint = -1;
+  warnIfUnsaved(() => at > 0 && at !== savedAt);
   const view = () => preview!.width / source!.width;
 
   const input = el("input", { type: "file", accept: ACCEPT, hidden: true });
@@ -81,7 +84,7 @@ export function start(root: HTMLElement) {
       const o = await open(f, () => { status.textContent = `Opening ${f.name} (loading the format reader, about ${ENGINE_SIZE}, once)…`; });
       file = f; source = o.canvas; format = o.format;
       preview = scaled(source, Math.min(1, PREVIEW_LONG / Math.max(source.width, source.height)));
-      history = []; at = -1; ratioId = "free"; selected = -1;
+      history = []; at = -1; savedAt = 0; ratioId = "free"; selected = -1;
       commit(blank());
       saveName.value = outName(f.name, defaultOut(), "edited");
       drop.hidden = true; work.hidden = false; mode = "crop";
@@ -691,6 +694,7 @@ export function start(root: HTMLElement) {
       const blob = await save(out, id, Number(saveQ.value) / 100, () => { saveMsg.textContent = `Saving (loading the format writer, about ${ENGINE_SIZE}, once)…`; });
       const name = saveName.value.trim() || outName(file!.name, id, "edited");
       download(blob, name);
+      savedAt = at;
       saveMsg.textContent = `Saved ${name}: ${size(blob.size)}, ${out.width} × ${out.height} pixels (the original was ${size(file!.size)}).`;
     } catch (e) { saveMsg.textContent = `Couldn't save: ${(e as Error).message}`; }
   }
