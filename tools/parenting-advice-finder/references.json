@@ -5188,7 +5188,7 @@
       "post": "HSE.ie (Ireland). Page last reviewed 7 Oct. 2022.",
       "url": "https://www2.hse.ie/babies-children/weaning-eating/allergies-fussy-eating/children/",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 1-3 years (first pass and independent check, 6 Dec 2026); 3-5 years: eating and mealtimes (10 Dec 2026)",
+      "usedFor": "Advice for parents on eating and mealtimes, 1-3 years (first pass and independent check, 6 Dec 2026); 3-5 years: eating and mealtimes (10 Dec 2026); 5-12 years: eating and mealtimes (18 Dec 2026)",
       "accessed": "2026-12-06",
       "archive": [],
       "noPublicCopy": {
@@ -6353,7 +6353,7 @@
       "post": "En Familia (Spain). No date shown. In Spanish.",
       "url": "https://www.aeped.es/enfamilia/salud-en-familia/comer-en-familia-educa",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 1-3 years (first pass and independent check, 6 Dec 2026); 3-5 years: eating and mealtimes (10 Dec 2026)",
+      "usedFor": "Advice for parents on eating and mealtimes, 1-3 years (first pass and independent check, 6 Dec 2026); 3-5 years: eating and mealtimes (10 Dec 2026); 5-12 years: eating and mealtimes (18 Dec 2026)",
       "accessed": "2026-12-06",
       "archive": [],
       "noPublicCopy": {
@@ -6375,7 +6375,7 @@
       "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 27 Jun. 2025.",
       "url": "https://www.healthhub.sg/well-being-and-lifestyle/food-diet-and-nutrition/the-dinner-table-is-a-battlefield-what-can-i-do",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026); 1-3 years: eating and mealtimes, as no age given (12 Dec 2026)",
+      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026); 1-3 years: eating and mealtimes, as no age given (12 Dec 2026); 5-12 years: eating and mealtimes (18 Dec 2026)",
       "accessed": "2026-12-10",
       "archive": [],
       "noPublicCopy": {
@@ -7409,7 +7409,7 @@
       "post": "HealthyChildren.org (US). Last updated 21 Jun. 2024.",
       "url": "https://www.healthychildren.org/English/tips-tools/ask-the-pediatrician/Pages/How-Do-I-Help-My-Picky-Eater-Try-More-Foods.aspx",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026)",
+      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026); 5-12 years: eating and mealtimes (18 Dec 2026)",
       "accessed": "2026-12-10",
       "archive": [],
       "noPublicCopy": {
@@ -7431,7 +7431,7 @@
       "post": "kidshealth.org.nz (New Zealand). Last reviewed 5 Jun. 2023.",
       "url": "https://www.kidshealth.org.nz/eating-disorders/fussy-eating-in-children",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026)",
+      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026); 5-12 years: eating and mealtimes (18 Dec 2026)",
       "accessed": "2026-12-10",
       "archive": [],
       "noPublicCopy": {
@@ -8509,7 +8509,7 @@
       "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 7 Nov. 2025.",
       "url": "https://www.healthhub.sg/well-being-and-lifestyle/child-and-teens-health/small-wins-in-parenting-healthy-mealtime-habits",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026)",
+      "usedFor": "Advice for parents on eating and mealtimes, 3-5 years (first pass and independent check, 10 Dec 2026); 5-12 years: eating and mealtimes (18 Dec 2026)",
       "accessed": "2026-12-10",
       "archive": [],
       "noPublicCopy": {
@@ -10196,6 +10196,72 @@
       ]
     },
     {
+      "id": "kidshealth-healthy-eating",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Healthy Eating For Children & Young People",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 20 Mar. 2026.",
+      "url": "https://www.kidshealth.org.nz/healthy-eating/healthy-eating-for-children-young-people",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_healthy-eating.html",
+          "sha256": "07ab433c967132db0214c7bb8cc6116cffe933217d4eb253e980ea5270169bf6"
+        }
+      ]
+    },
+    {
+      "id": "aap-monitoring-eats",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Monitoring What Your Child Eats",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 3 Nov. 2009.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/nutrition/Pages/Monitoring-What-Your-Child-Eats.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_monitoring-what-child-eats.html",
+          "sha256": "efc5fbad12ea53575bb47bb06d83cd8b4c7165a182ed023741404782cd8bd192"
+        }
+      ]
+    },
+    {
+      "id": "cps-healthy-eating",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Healthy eating for children",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Jan. 2020.",
+      "url": "https://caringforkids.cps.ca/handouts/healthy-living/healthy_eating_for_children",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_healthy-eating.html",
+          "sha256": "9a63122aa121d0ab35bc3f2ec0e45ffbe67facc429200eaf2822d36d856c3ae2"
+        }
+      ]
+    },
+    {
       "id": "nji-kind-6-12-vriendschap-anderen",
       "pre": "Nederlands Jeugdinstituut (NJi),",
       "title": "Kind 6-12 jaar | Vriendschap: omgaan met andere kinderen",
@@ -11142,6 +11208,402 @@
       ]
     },
     {
+      "id": "nhs-early-delayed-puberty",
+      "pre": "NHS,",
+      "title": "Early or delayed puberty",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 2 Apr. 2026.",
+      "url": "https://www.nhs.uk/conditions/early-or-delayed-puberty/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_early-or-delayed-puberty.html",
+          "sha256": "cf88dd82c2bc0d751ad73e54eb150b82f7ed1215f5ade4a6aa598ea74d87af59"
+        }
+      ]
+    },
+    {
+      "id": "hse-early-delayed-puberty",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Early or delayed puberty",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 10 Oct. 2026.",
+      "url": "https://www2.hse.ie/conditions/early-or-delayed-puberty/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_early-or-delayed-puberty.html",
+          "sha256": "bfdd31dcedd0f3dd1dd0e36f7eb75c8ca4166eca726f5fbd01200df6f433b32a"
+        }
+      ]
+    },
+    {
+      "id": "aap-physical-changes-puberty",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Physical Changes During Puberty",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 19 Dec. 2014.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Physical-Development-of-School-Age-Children.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_physical-changes-during-puberty.html",
+          "sha256": "f57bdbb0b9667636e3a9269ae5d2304e1465f2654c44f0d90af540553e0cc368"
+        }
+      ]
+    },
+    {
+      "id": "rcn-physical-changes-puberty",
+      "pre": "Raising Children Network,",
+      "title": "Physical changes in puberty",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 2 Sep. 2026.",
+      "url": "https://raisingchildren.net.au/pre-teens/development/puberty-sexual-development/physical-changes-in-puberty",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_physical-changes-in-puberty.html",
+          "sha256": "17641635dc7790ef88ee6c64c3cf6a50f6bb099dad0b5bc9e0161cbe0d23f2fb"
+        }
+      ]
+    },
+    {
+      "id": "aep-pubertad-chicas",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Pubertad en las chicas",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/pubertad-en-chicas",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_pubertad-chicas.html",
+          "sha256": "8fb054030b7171f56ad0cadde014dffdd8e704c8d2a336da2c5620474ad68b1e"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-pubertet-kroppen",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Så utvecklas kroppen under puberteten",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 19 Oct. 2022. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/kroppen/sa-utvecklas-kroppen-under-puberteten/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_sa-utvecklas-kroppen-under-puberteten.html",
+          "sha256": "2895740472e379c045e8601146e339843065c17dad1396edcb6d6affc4e8b27a"
+        }
+      ]
+    },
+    {
+      "id": "hse-talking-growing-up",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Talking with your child about relationships and growing up",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 18 Sep. 2026.",
+      "url": "https://www2.hse.ie/services/sexual-health/talking-with-your-child-about-growing-up/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_talking-growing-up.html",
+          "sha256": "6ca024fdb91199d0a39d2fcb504776bb8f3606f235668c58f537cb61f1fb5ec0"
+        }
+      ]
+    },
+    {
+      "id": "nji-puberteit",
+      "pre": "Nederlands Jeugdinstituut (NJi),",
+      "title": "Puber | De puberteit: volwassen worden",
+      "style": "quoted",
+      "post": "nji.nl (Netherlands). No date shown. In Dutch.",
+      "url": "https://www.nji.nl/kennis/ontwikkeling/puber-puberteit-volwassen-worden",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nji_puberteit-volwassen-worden.html",
+          "sha256": "9d34e2a47be99a179193c60b21a8d72a23beca801e4177a1238e992b0533224a"
+        }
+      ]
+    },
+    {
+      "id": "aap-physical-development-girls",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Physical Development in Girls: What to Expect During Puberty",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 4 Jun. 2019.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/physical-development-girls-what-to-expect.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_physical-development-girls-puberty.html",
+          "sha256": "cb99481a57f3fdf55e4019fb149e68af286f63492b35e204a91e457f131b3ae1"
+        }
+      ]
+    },
+    {
+      "id": "aap-physical-development-boys",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Physical Development in Boys: What to Expect",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 22 May 2015.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Physical-Development-Boys-What-to-Expect.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_physical-development-boys.html",
+          "sha256": "bad3c49469962b75dbbb395264b23239a6a078ccdd64eca57cc3c580b6330664"
+        }
+      ]
+    },
+    {
+      "id": "aep-pubertad-chicos",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Pubertad en los chicos",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/pubertad-en-chicos",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_pubertad-chicos.html",
+          "sha256": "dd6e7005e92100298a78d7a7bf0c381b0eb7e1e5af9beb1f0b2dfc085afa1b29"
+        }
+      ]
+    },
+    {
+      "id": "hpb-puberty-self-esteem",
+      "pre": "Health Promotion Board,",
+      "title": "Help Your Child Cope With Puberty and Self-esteem",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 15 Nov. 2022.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/child-and-teens-health/help-your-child-cope-with-puberty-and-self-esteem",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_puberty-self-esteem.html",
+          "sha256": "2dda377c001d2483d6dc9ac1185c66683fe3de296b710e5c262768bcef3d9f6f"
+        }
+      ]
+    },
+    {
+      "id": "aap-concerns-boys-puberty",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Concerns Boys Have About Puberty",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 8 Jan. 2015.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/puberty/pages/Concerns-Boys-Have-About-Puberty.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_concerns-boys-puberty.html",
+          "sha256": "25c627cb43156eda1911f6cc424a8d13455358b65ba73f57a714fa96944b4f7b"
+        }
+      ]
+    },
+    {
+      "id": "rcn-periods",
+      "pre": "Raising Children Network,",
+      "title": "Periods",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 22 May 2024.",
+      "url": "https://raisingchildren.net.au/pre-teens/development/periods-hygiene/periods",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_periods.html",
+          "sha256": "168fb03fa984dd01e4a90c414be43ac8d2900ec7620089555f0e2fe044134682"
+        }
+      ]
+    },
+    {
+      "id": "nhs-starting-periods",
+      "pre": "NHS,",
+      "title": "Starting your periods",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 5 Jan. 2023.",
+      "url": "https://www.nhs.uk/conditions/periods/starting-periods/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_starting-periods.html",
+          "sha256": "3aed129ca0665cc564e7d75a20330f0bf0e1c2c1a042e1d3e435b63ae4e05505"
+        }
+      ]
+    },
+    {
+      "id": "unicef-talking-periods",
+      "pre": "UNICEF,",
+      "title": "Talking about periods at home",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/health/talking-about-periods-at-home",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_talking-about-periods.html",
+          "sha256": "a6582c0dcab43a37614f13c7fd61242a1a4502e91b98995caa6e50abfec22590"
+        }
+      ]
+    },
+    {
+      "id": "aap-concerns-girls-puberty",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Concerns Girls Have About Puberty",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 8 Jan. 2015.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/puberty/Pages/Concerns-Girls-Have-About-Puberty.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_concerns-girls-puberty.html",
+          "sha256": "2d01a460469bf3410823090b380cc5667843c7b3c9e200786329b931bfdde6dd"
+        }
+      ]
+    },
+    {
+      "id": "rcn-puberty-helping",
+      "pre": "Raising Children Network,",
+      "title": "Puberty: helping pre-teens and teenagers handle the changes",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 2 Sep. 2026.",
+      "url": "https://raisingchildren.net.au/pre-teens/development/puberty-sexual-development/puberty-helping-your-child",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_puberty-helping-child.html",
+          "sha256": "6dafab1215110eab6366e3420f8877c26dda63af385d886415a972e43a2d960d"
+        }
+      ]
+    },
+    {
       "id": "aap-chores",
       "pre": "American Academy of Pediatrics,",
       "title": "Age-Appropriate Chores for Children",
@@ -11248,6 +11710,28 @@
         {
           "file": "kidshealth_emotions-behaviour-support.html",
           "sha256": "317fa70ce912bca7034db2715464a0243aef98cca09f32ca8fe2fe2630bc531c"
+        }
+      ]
+    },
+    {
+      "id": "nhs-gain-weight",
+      "pre": "NHS,",
+      "title": "How to help your child gain weight",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 28 Mar. 2023.",
+      "url": "https://www.nhs.uk/live-well/healthy-weight/childrens-weight/how-to-help-your-child-gain-weight/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_underweight-6-12.html",
+          "sha256": "45d251b3128a68811213d1aeae8c67fdada0f6257af24245da9bfb492bbe8fc6"
         }
       ]
     },
@@ -11780,6 +12264,28 @@
       ]
     },
     {
+      "id": "rcn-puberty-early-late",
+      "pre": "Raising Children Network,",
+      "title": "Puberty: when it’s early or late",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 23 May 2024.",
+      "url": "https://raisingchildren.net.au/pre-teens/development/puberty-sexual-development/puberty-early-or-late",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-10",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_puberty-early-or-late.html",
+          "sha256": "06ce74f4dba58fdc2d7b8b6762cb4efcd5e0553b22131b94726f46c189c58613"
+        }
+      ]
+    },
+    {
       "id": "rcn-attention",
       "pre": "Raising Children Network,",
       "title": "Positive attention for positive behaviour",
@@ -12132,6 +12638,270 @@
       ]
     },
     {
+      "id": "hpb-always-hungry",
+      "pre": "Health Promotion Board,",
+      "title": "Healthy Eating Tips For Kids With Hearty Appetites",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 15 Nov. 2022.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/food-diet-and-nutrition/child-always-hungry-never-stops-eating-what-to-do",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_always-hungry.html",
+          "sha256": "9aac9c5d03fa2f0fa76a34c1f1a0dcd9181dc6ad13b852e89a295f03928d40b7"
+        }
+      ]
+    },
+    {
+      "id": "nhs-healthy-weight-children",
+      "pre": "NHS,",
+      "title": "Healthy weight children: advice for parents",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 4 Oct. 2023.",
+      "url": "https://www.nhs.uk/live-well/healthy-weight/childrens-weight/healthy-weight-children-advice-for-parents/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_healthy-weight-parents.html",
+          "sha256": "44fdd2e7ee7e4c30aa85dfac0067b607e01bac0e9e77c20356d3a214326e99c2"
+        }
+      ]
+    },
+    {
+      "id": "rcn-family-meals-school-age",
+      "pre": "Raising Children Network,",
+      "title": "Family mealtimes: why they’re important and how to make them fun",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 30 Sep. 2025.",
+      "url": "https://raisingchildren.net.au/school-age/nutrition-fitness/family-meals/family-meals-tips",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_family-meals-school-age.html",
+          "sha256": "077c6290c2b44ecd4420a20ddfbd78323532f666068184bbbf6913e642de569c"
+        }
+      ]
+    },
+    {
+      "id": "unicef-healthy-eater",
+      "pre": "UNICEF,",
+      "title": "How to raise a healthy eater",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/food-nutrition/how-to-raise-healthy-eater",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_raise-healthy-eater.html",
+          "sha256": "c8ed6980275edb94d160ed325c0b4d8d979fd438ca62639240f2fc051a4e983b"
+        }
+      ]
+    },
+    {
+      "id": "hpb-junk-food",
+      "pre": "Health Promotion Board,",
+      "title": "My Child Won’t Eat Anything But Junk Food. What Should I Do?",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 15 Nov. 2022.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/food-diet-and-nutrition/my-child-eats-nuggets-and-junk-food-what-should-i-do",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_junk-food.html",
+          "sha256": "baaae2b135eefef09faad54603540f58d02105ee24a146571d4b42780d019215"
+        }
+      ]
+    },
+    {
+      "id": "aap-family-meals",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Benefits of Family Meals: Eat Together, Thrive Together",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 14 May 2024.",
+      "url": "https://www.healthychildren.org/English/family-life/family-dynamics/Pages/Family-Meals-Eat-Together-Thrive-Together.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_family-meals.html",
+          "sha256": "e5b7e74fe71ce377a97caefb6715636088cb13dab2bdd846bde7e6548789470e"
+        }
+      ]
+    },
+    {
+      "id": "aep-alimentacion-6-11",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Alimentación en la etapa escolar (de los 6 a los 11 años)",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/alimentacion-en-etapa-escolar-6-11-anos",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_alimentacion-6-11.html",
+          "sha256": "dfda296c8da4e694f8f45040599a072ec7ac2464903a2d52fad6dda00ec640b3"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-friska-tander",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Råd för friska tänder hos barn",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 29 Apr. 2025. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/att-ta-hand-om-barn/mat-och-dryck-for-barn/rad-for-friska-tander-hos-barn/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on teeth, 5-12 years (first pass and independent check, 13 Dec 2026)",
+      "accessed": "2026-12-13",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_friska-tander-barn.html",
+          "sha256": "b62382b13b634504c3309aed1bbb68f77acf447d76bc0924b2158ed9830e4b8f"
+        }
+      ]
+    },
+    {
+      "id": "rcn-cooking-kids-teens",
+      "pre": "Raising Children Network,",
+      "title": "Cooking with kids and teens: recipe ideas and practical tips",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 30 Sep. 2025.",
+      "url": "https://raisingchildren.net.au/school-age/nutrition-fitness/cooking-with-kids/cooking-with-kids-teens",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_cooking-with-kids-teens.html",
+          "sha256": "d34df5ec952f75ee1f87be4d47873f9b61d6da04286b626b8bb4af7c1f19048e"
+        }
+      ]
+    },
+    {
+      "id": "nhs-lunchboxes",
+      "pre": "NHS,",
+      "title": "Healthier lunchbox recipes (Healthier Families)",
+      "style": "quoted",
+      "post": "NHS website (UK). No date shown.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/healthier-lunchboxes/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_hf-lunchboxes.html",
+          "sha256": "ecee166ad711faaafde9c1b79d6872590b9f526eda7b0fea56896939f4e19127"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-snack-meal-ideas",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Healthy Snack & Meal Ideas For Children & Young People",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 26 Jun. 2026.",
+      "url": "https://www.kidshealth.org.nz/healthy-eating/healthy-snack-meal-ideas-for-children-young-people",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_snack-meal-ideas.html",
+          "sha256": "d3fac88620ce6ad66847c80e22ce1bc464c67fd04647c450e4dbbd9436b85030"
+        }
+      ]
+    },
+    {
+      "id": "rcn-school-canteen",
+      "pre": "Raising Children Network,",
+      "title": "Healthy canteen food for kids",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 30 Sep. 2025.",
+      "url": "https://raisingchildren.net.au/pre-teens/healthy-lifestyle/healthy-eating-habits/school-canteen",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on eating and mealtimes, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_school-canteen.html",
+          "sha256": "f2fed6de03dde99b9bd3ad44c2d92966e0c78b562d318ecf9ad028c5b781814d"
+        }
+      ]
+    },
+    {
       "id": "aap-bedtime-routines-school-age",
       "pre": "American Academy of Pediatrics,",
       "title": "Bedtime Routines for School-Aged Children: Tips for Parents",
@@ -12264,28 +13034,6 @@
       ]
     },
     {
-      "id": "se-1177-friska-tander",
-      "pre": "1177 (Inera, for Sweden's regions),",
-      "title": "Råd för friska tänder hos barn",
-      "style": "quoted",
-      "post": "1177.se (Sweden). Updated 29 Apr. 2025. In Swedish.",
-      "url": "https://www.1177.se/Blekinge/barn--gravid/att-ta-hand-om-barn/mat-och-dryck-for-barn/rad-for-friska-tander-hos-barn/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on teeth, 5-12 years (first pass and independent check, 13 Dec 2026)",
-      "accessed": "2026-12-13",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "1177_friska-tander-barn.html",
-          "sha256": "b62382b13b634504c3309aed1bbb68f77acf447d76bc0924b2158ed9830e4b8f"
-        }
-      ]
-    },
-    {
       "id": "aap-safety-8-years",
       "pre": "American Academy of Pediatrics,",
       "title": "Safety for Your Child: 8 Years",
@@ -12304,6 +13052,28 @@
         {
           "file": "aap_safety-8-years.html",
           "sha256": "09d57012d653614227f6603268501b0b4af9244774f69c2ac42a7c34ee5ef6ce"
+        }
+      ]
+    },
+    {
+      "id": "rcn-hygiene-pre-teens",
+      "pre": "Raising Children Network,",
+      "title": "Hygiene: pre-teens and teenagers",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 22 May 2024.",
+      "url": "https://raisingchildren.net.au/pre-teens/healthy-lifestyle/hygiene-dental-care/hygiene-pre-teens-teens",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on puberty and growing up, 5-12 years (first pass, 18 Dec 2026)",
+      "accessed": "2026-12-18",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_hygiene-pre-teens-teens.html",
+          "sha256": "07128dcedf9806b2b2cb31f4614e22d58dc212ac01dbba490c0c6dada5adf32a"
         }
       ]
     },

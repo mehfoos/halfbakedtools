@@ -5,6 +5,7 @@
 import { buildPage, type ThemeId } from "./themes.ts";
 import type { TopicModule } from "./points.ts";
 import { TOPIC as BEHAVIOUR } from "./behaviour-5-12y.ts";
+import { TOPIC as EATING } from "./eating-5-12y.ts";
 import { TOPIC as FRIENDS } from "./friends-5-12y.ts";
 import { TOPIC as SCHOOL } from "./school-5-12y.ts";
 import { TOPIC as SLEEP } from "./sleep-5-12y.ts";
@@ -12,15 +13,17 @@ import { TOPIC as SCREENS } from "./screens-5-12y.ts";
 import { TOPIC as ACTIVE } from "./active-5-12y.ts";
 import { TOPIC as TEETH } from "./teeth-5-12y.ts";
 import { TOPIC as SAFETY } from "./safety-5-12y.ts";
+import { TOPIC as PUBERTY } from "./puberty-5-12y.ts";
 
 export const TOPICS: TopicModule[] = [
-  BEHAVIOUR as unknown as TopicModule, FRIENDS as unknown as TopicModule, SCHOOL as unknown as TopicModule,
+  BEHAVIOUR as unknown as TopicModule, EATING as unknown as TopicModule, FRIENDS as unknown as TopicModule, SCHOOL as unknown as TopicModule,
   SLEEP as unknown as TopicModule, SCREENS as unknown as TopicModule, ACTIVE as unknown as TopicModule,
-  TEETH as unknown as TopicModule, SAFETY as unknown as TopicModule,
+  TEETH as unknown as TopicModule, SAFETY as unknown as TopicModule, PUBERTY as unknown as TopicModule,
 ];
 
 // Theme titles that differ at this age (the shared title speaks of a baby or a preschooler).
 const TITLES: Partial<Record<ThemeId, string>> = {
+  feeding: "Eating and mealtimes",
   preschool: "School",
   moving: "Being active",
   screens: "Screens and online safety",
@@ -33,6 +36,7 @@ const TITLES: Partial<Record<ThemeId, string>> = {
 const BLURBS: Partial<Record<ThemeId, string>> = {
   normal: "What to expect between the fifth and 13th birthdays",
   behaviour: "Praise, rules and consequences, feelings, worries, confidence and independence",
+  feeding: "Fussy eating, who decides what, family meals, new foods and lunch boxes",
   friends: "Making friends, falling out, and what to do about bullying",
   preschool: "Starting school, mornings, homework, reading, working with teachers, and not wanting to go",
   calming: "Bedtime routines, worries at night, nightmares, night terrors and sleepwalking",

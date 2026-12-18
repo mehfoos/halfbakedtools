@@ -5,6 +5,7 @@ import AgePage from "../components/AgePage.astro";
 import { bandById } from "../web/bands.ts";
 import { PAGE, TOPICS } from "../web/age-5-12y.ts";
 import { FRESHNESS_FLAGS as BEHAVIOUR_FLAGS } from "../web/behaviour-5-12y.ts";
+import { FRESHNESS_FLAGS as EATING_FLAGS } from "../web/eating-5-12y.ts";
 import { FRESHNESS_FLAGS as FRIENDS_FLAGS } from "../web/friends-5-12y.ts";
 import { FRESHNESS_FLAGS as SCHOOL_FLAGS } from "../web/school-5-12y.ts";
 import { FRESHNESS_FLAGS as SLEEP_FLAGS } from "../web/sleep-5-12y.ts";
@@ -12,9 +13,10 @@ import { FRESHNESS_FLAGS as SCREENS_FLAGS } from "../web/screens-5-12y.ts";
 import { FRESHNESS_FLAGS as ACTIVE_FLAGS } from "../web/active-5-12y.ts";
 import { FRESHNESS_FLAGS as TEETH_FLAGS } from "../web/teeth-5-12y.ts";
 import { FRESHNESS_FLAGS as SAFETY_FLAGS } from "../web/safety-5-12y.ts";
+import { FRESHNESS_FLAGS as PUBERTY_FLAGS } from "../web/puberty-5-12y.ts";
 const band = bandById("5-12y");
-// In the order of TOPICS: behaviour, friends, school, sleep, screens, being active, teeth, safety.
-const flags = [BEHAVIOUR_FLAGS, FRIENDS_FLAGS, SCHOOL_FLAGS, SLEEP_FLAGS, SCREENS_FLAGS, ACTIVE_FLAGS, TEETH_FLAGS, SAFETY_FLAGS].flatMap((fs, i) => fs.map((f) => ({ ...f, topic: TOPICS[i] })));
+// In the order of TOPICS: behaviour, eating, friends, school, sleep, screens, being active, teeth, safety, puberty.
+const flags = [BEHAVIOUR_FLAGS, EATING_FLAGS, FRIENDS_FLAGS, SCHOOL_FLAGS, SLEEP_FLAGS, SCREENS_FLAGS, ACTIVE_FLAGS, TEETH_FLAGS, SAFETY_FLAGS, PUBERTY_FLAGS].flatMap((fs, i) => fs.map((f) => ({ ...f, topic: TOPICS[i] })));
 ---
 <ToolLayout slug="parenting-advice-finder" page={band.page} title={`${band.title} · Parenting Advice Finder`}>
   <AgePage band={band} topics={TOPICS} page={PAGE} flags={flags} lastChecked="13 December 2026"
