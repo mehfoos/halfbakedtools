@@ -21,3 +21,4 @@
 | 2026-12-18 | Indonesia's visa preset kept, labelled "Not yet checked". | Its page was replaced by a general FAQ after it was read on 13 Dec; the value was read from the official page, but it can no longer be checked there. |
 | 2026-12-18 | Spain's "32 x 26 mm" read as 32 mm high, 26 mm wide; Thailand's e-Visa size taken from the page's diagram (472 × 709 px); both shown with an Assumption label. | Neither page states it in words. |
 | 2026-12-18 | No UAE preset yet. | The ICP service pages only say the photo must meet ICAO standards; the one ICP leaflet found (2021) gives a width but no height and a light background, while 2024 news reports a change, so it may be out of date. |
+| 2026-12-18 | South Korea's head size (3.2–3.6 cm) is shown but not compared; Pakistan's online diagram value (29–34 mm) is compared as chin to top of hair, with an Assumption label. | Korea measures to the top of the head without the hair; Pakistan's diagram doesn't say. |
