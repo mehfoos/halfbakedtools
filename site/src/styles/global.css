@@ -168,3 +168,9 @@ a.cite { text-decoration: none; white-space: nowrap; }
 .tool-tabs a { text-decoration: none; }
 .tool-tabs a[aria-current="page"] { font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .tool-group { margin-top: 1.5rem; }
+
+/* "Leave this page?" box shown before a link would lose unsaved work (site/src/lib/unsaved.ts). */
+dialog.unsaved { box-sizing: border-box; width: min(30rem, calc(100vw - 2rem)); max-width: none; border: 1px solid var(--line); border-radius: 4px; padding: 18px 22px; background: var(--bg); color: var(--text); }
+dialog.unsaved::backdrop { background: rgba(0, 0, 0, 0.35); }
+dialog.unsaved h2 { margin: 0 0 8px; font-size: 1.25rem; }
+dialog.unsaved .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 0; }
