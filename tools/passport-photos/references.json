@@ -78,11 +78,11 @@
       "url": "https://www.hcigaborone.gov.in/docs/1764218847Notice%20_%20New%20ICAO-Guidelines.pdf",
       "licence": "Not yet checked",
       "usedFor": "India passport photo: pixels, face share, background, no software changes",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "india_passport-icao-notice.pdf",
-          "pending": true
+          "sha256": "96302e68144bcaa184b043d2fdeadadd61e7a54e09ea7cc7f167cf1d216e7e77"
         }
       ]
     },
@@ -99,7 +99,7 @@
       "ownerCopy": [
         {
           "file": "india_evisa-requirements.html",
-          "pending": true
+          "sha256": "cdbd164f8905df73bff398e40470d8bf807185dc11e283534e7016a6b28f4606"
         }
       ]
     },
@@ -129,11 +129,11 @@
       "url": "https://stadt.muenchen.de/news/digitale-passbilder.html",
       "licence": "Not yet checked",
       "usedFor": "Germany: printed photos no longer accepted",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "germany_muenchen-digitale-passbilder.html",
-          "pending": true
+          "sha256": "6dc706aecae8cd5607a21a2b259733caae23bc6597d8db0cd7fc368a59402c86"
         }
       ]
     },
@@ -146,11 +146,11 @@
       "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F10619",
       "licence": "Not yet checked",
       "usedFor": "France passport and ID card photo: size, face size, background, approved photographer",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "france_service-public-photo.html",
-          "pending": true
+          "sha256": "57534d36189694f288249bb0fda1e96012fb468b7f5fd9d8d8b1798299183354"
         }
       ]
     },
@@ -163,11 +163,11 @@
       "url": "https://www.ireland.ie/en/dfa/passports/photo-guidelines/",
       "licence": "Not yet checked",
       "usedFor": "Ireland passport photos: size, face share, pixels, file size, background, no changes",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "ireland_passport-photo-guidelines.html",
-          "pending": true
+          "sha256": "23773efa3ba075c9bbc0cec3b2f7b6987ed9fb9ed314b6d94da16045504722b3"
         }
       ]
     },
@@ -180,11 +180,11 @@
       "url": "https://www.esteri.it/en/servizi-opportunita/italiani-all-estero/documenti_di_viaggio/linee-guida-foto-icao/",
       "licence": "Not yet checked",
       "usedFor": "Italy passport and ID card photo: size, face share, background",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "italy_esteri-linee-guida-foto.html",
-          "pending": true
+          "sha256": "9195d7f9f534c402463fae921fa6eb86bdbbe07847df75b213b825b9277ab93c"
         }
       ]
     },
@@ -197,11 +197,11 @@
       "url": "https://www.government.nl/themes/justice-security-and-defence/identification-documents/requirements-for-photos",
       "licence": "Not yet checked",
       "usedFor": "Netherlands passport and ID card photo: size, head size by age, background, no software changes",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "netherlands_requirements-for-photos.html",
-          "pending": true
+          "sha256": "a9bd087b6540e82d023fc3d1e7c49fddc290906f8002e69731301e80a49494fc"
         }
       ]
     },
@@ -214,11 +214,11 @@
       "url": "https://www.ch.ch/en/documents-and-register-extracts/passport-and-identity-card/applying-for-a-passport-or-an-identity-card/",
       "licence": "Not yet checked",
       "usedFor": "Switzerland: photo generally taken when biometric data is recorded; some cantons allow your own photo",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "switzerland_chch-apply-passport-id.html",
-          "pending": true
+          "sha256": "97423556d81c9e8e0b60dd681ca625500af1d6aa9de7c1da480b06c9dc96368e"
         }
       ]
     },
@@ -231,11 +231,11 @@
       "url": "https://www.udi.no/en/word-definitions/photopassport-photo/",
       "licence": "Not yet checked",
       "usedFor": "Norway: the police take the photo",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "norway_udi-photo.html",
-          "pending": true
+          "sha256": "5580ce573b06637d4513a33e9cb9e7d52141144ce7a19089050469919e5d2db1"
         }
       ]
     },
@@ -248,11 +248,11 @@
       "url": "https://polisen.se/en/services-and-permits/passport-and-national-id-card/",
       "licence": "Not yet checked",
       "usedFor": "Sweden: photo taken at the passport office",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "sweden_polisen-passport.html",
-          "pending": true
+          "sha256": "c7b60a969eb84dadde16baaddb6b451e8523421e2d4f044d77f3af05800f6663"
         }
       ]
     },
@@ -265,11 +265,11 @@
       "url": "https://www.passports.gov.au/help/passport-photos",
       "licence": "Not yet checked",
       "usedFor": "Australia passport photo: size, head size, background, no retouching, print quality",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "australia_passport-photos.html",
-          "pending": true
+          "sha256": "6f3267d528eb131481fd3c0536c73e5d59a7ce7774ab922bbb392c80cde5bb52"
         }
       ]
     },
@@ -282,11 +282,11 @@
       "url": "https://www.passports.govt.nz/passport-photos",
       "licence": "Not yet checked",
       "usedFor": "New Zealand digital passport photo: shape, pixels, file size, no edits",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "nz_passport-photos.html",
-          "pending": true
+          "sha256": "3eb97eea123456eb1a00500d818f3f399d3a0610d860ab4a4667474ec6d8b390"
         }
       ]
     },
@@ -299,11 +299,11 @@
       "url": "https://www.ica.gov.sg/photo-guidelines",
       "licence": "Not yet checked",
       "usedFor": "Singapore e-Services photo: pixels, file size",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "singapore_ica-photo-guidelines.html",
-          "pending": true
+          "sha256": "6b41296396bc4f8c4324c4ce7d10fec8229f469f03c03e44b2e05b5c2caf1f0e"
         }
       ]
     },
@@ -316,11 +316,11 @@
       "url": "https://www.mofa.go.jp/mofaj/files/100171389.pdf",
       "licence": "Not yet checked",
       "usedFor": "Japan passport photo: size, face size, background, no retouching",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "japan_mofa-photo-standard.pdf",
-          "pending": true
+          "sha256": "de3a22132e0bb5069880acd26d0f825eb304d46fab8ff15208cb26cf922bd06c"
         }
       ]
     },
@@ -333,11 +333,11 @@
       "url": "https://www.immigration.go.kr/sites/immigration/file/photo-size.html",
       "licence": "Not yet checked",
       "usedFor": "Korea foreigner registration photo: size, head size, background",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "korea_immigration-photo-size.html",
-          "pending": true
+          "sha256": "50a16d66bec519de31da94dc2f03107e50d79c5f5969b3b9db242ae82317b387"
         }
       ]
     },
@@ -350,11 +350,11 @@
       "url": "https://www.kln.gov.my/uploads/can_vancouver/page/0/ba82dbb2-48ae-4a3e-876a-f6545b52bb4f-PASSPORT+PHOTO+SPECIFICATION+AND+SAMPLE+MALAYSIA.pdf",
       "licence": "Not yet checked",
       "usedFor": "Malaysia passport photo: size, head size, background",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "malaysia_passport-photo-spec.pdf",
-          "pending": true
+          "sha256": "1f33d158c853e8eee994b0600a8e6d284a6908c506e7db953ca54b04f3208f9b"
         }
       ]
     },
@@ -367,11 +367,11 @@
       "url": "https://losangeles.china-consulate.gov.cn/eng/visa/chinavisa/201611/t20161122_5421687.htm",
       "licence": "Not yet checked",
       "usedFor": "China visa photo: size, head size, background",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "china_visa-photo-requirements.html",
-          "pending": true
+          "sha256": "1f3ef720f09d9079c86761965066bcde7485c1953f5c23f7be7db6b6ad602c97"
         }
       ]
     },
@@ -384,11 +384,11 @@
       "url": "https://www.boca.gov.tw/cp-140-467-29b1d-2.html",
       "licence": "Not yet checked",
       "usedFor": "Taiwan passport photo: size, head size, background, no alteration or resampling",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "taiwan_boca-passport-photos.html",
-          "pending": true
+          "sha256": "d6664dd4eabeefa282825d20f59b6bb5ca47b770201659803ec1c30a5e476ffe"
         }
       ]
     },
@@ -418,11 +418,11 @@
       "url": "https://www.immigration.gov.lk/pages_e.php?id=7",
       "licence": "Not yet checked",
       "usedFor": "Sri Lanka: printed photos no longer accepted",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "srilanka_immigration-photos.html",
-          "pending": true
+          "sha256": "c7e0d8d46c6bf8e1fc9169be23875f4dd8e29c3b1f2daef1ca02718b0ca4ed22"
         }
       ]
     },
@@ -435,11 +435,11 @@
       "url": "https://dgip.gov.pk/passport/process.php",
       "licence": "Not yet checked",
       "usedFor": "Pakistan: photo captured at the passport office",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "pakistan_dgip-process.html",
-          "pending": true
+          "sha256": "e3ba4bcb0c926f889df4e82377124645d86c90da6b867fdca3b7d3fdcd6712c3"
         }
       ]
     },
@@ -452,11 +452,11 @@
       "url": "https://dirco.gov.za/uk/wp-content/uploads/sites/5/2024/04/Passport_Photo_Requirements.pdf",
       "licence": "Not yet checked",
       "usedFor": "South Africa passport and ID photo: size, face share, background",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "southafrica_dirco-photo-requirements.pdf",
-          "pending": true
+          "sha256": "5f3d3bd1eb7affb00dd04c12b300554f788b9e1e19e986b45844ae14c498d6b0"
         }
       ]
     },
@@ -486,11 +486,11 @@
       "url": "https://kenyahighcommission.ca/services/e-passport-info/",
       "licence": "Not yet checked",
       "usedFor": "Kenya passport photo: size, background",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "kenya_epassport-info.html",
-          "pending": true
+          "sha256": "727a4b4361d6c19e502d97887540475597256fe783db098e7116c18408c28609"
         }
       ]
     },
@@ -537,11 +537,11 @@
       "url": "https://consulmex.sre.gob.mx/calgary/servicios-consulares/129-pasaportes",
       "licence": "Not yet checked",
       "usedFor": "Mexico: no photos needed, taken at the office",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "mexico_consulmex-calgary-pasaportes.html",
-          "pending": true
+          "sha256": "5f805094e4a10dcb060edccc052f20bc3c1f9a5ca335a4b9bda673b512eb5285"
         }
       ]
     },
@@ -554,11 +554,11 @@
       "url": "https://cancilleria.gov.co/atencion-y-servicio-al-ciudadano/tramites-y-servicios/visa/abece-de-visas",
       "licence": "Not yet checked",
       "usedFor": "Colombia online visa photo: file size, background",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "colombia_cancilleria-abc-visas.html",
-          "pending": true
+          "sha256": "7d1dc8f057e852a672e1bb6d446930094d028821cfbb00911f99f021cd2c6b71"
         }
       ]
     },
@@ -588,11 +588,11 @@
       "url": "https://huggingface.co/litert-community/MediaPipe-FaceLandmarker",
       "licence": "Apache-2.0",
       "usedFor": "The face points model: licence and intended uses",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "mediapipe_face-landmarker-model-card.html",
-          "pending": true
+          "sha256": "e799fa45499c8c37a12cb4c2bd606ac72f9f8f527c235478d6d076ac8c19f116"
         }
       ]
     },
@@ -605,11 +605,11 @@
       "url": "https://huggingface.co/litert-community/MediaPipe-ImageSegmenter-Selfie-Multiclass",
       "licence": "Apache-2.0",
       "usedFor": "The person outline model: licence and intended uses",
-      "accessed": "2026-12-13",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
           "file": "mediapipe_selfie-multiclass-model-card.html",
-          "pending": true
+          "sha256": "c114fd33cf33e78c8169f81ff79015a4bf15e9aaeeee0bde429098645b26e33e"
         }
       ]
     }
