@@ -44,7 +44,7 @@ export const BW_WEIGHTS: Record<BwFilter, [number, number, number]> = {
 const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 
 /** A 256-entry table for a tone curve through the points, by monotone cubic interpolation (Fritsch and Carlson's
- *  method: no overshoot between points, so the curve never turns back). */
+ *  method, as set out in Wikipedia's "Monotone cubic interpolation", revision 1318930684: no overshoot between points, so the curve never turns back). */
 export function curveTable(points: [number, number][]): Uint8ClampedArray {
   const p = [...points].sort((a, b) => a[0] - b[0]);
   const n = p.length, out = new Uint8ClampedArray(256);

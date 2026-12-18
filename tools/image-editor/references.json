@@ -19,19 +19,19 @@
       ]
     },
     {
-      "id": "fritsch-carlson-1980",
-      "pre": "F. N. Fritsch and R. E. Carlson,",
-      "title": "Monotone Piecewise Cubic Interpolation",
+      "id": "wikipedia-monotone-cubic",
+      "pre": "Wikipedia contributors,",
+      "title": "Monotone cubic interpolation",
       "style": "quoted",
-      "post": "SIAM Journal on Numerical Analysis, vol. 17, no. 2, pp. 238–246, 1980.",
-      "url": "https://doi.org/10.1137/0717021",
-      "licence": "Copyright SIAM; cited only, not copied",
-      "usedFor": "Tone curve: a smooth curve through the points that never turns back (monotone cubic interpolation)",
-      "accessed": "2026-12-13",
+      "post": "Wikipedia, revision 1318930684, section \"Interpolant selection\" (the Fritsch–Carlson method, from F. N. Fritsch and R. E. Carlson, SIAM J. Numer. Anal., vol. 17, no. 2, pp. 238–246, 1980).",
+      "url": "https://en.wikipedia.org/w/index.php?title=Monotone_cubic_interpolation&oldid=1318930684",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "Tone curve: tangents, flat runs and the radius-3 circle that stop the curve turning back",
+      "accessed": "2026-12-18",
       "ownerCopy": [
         {
-          "file": "imageeditor_fritsch-carlson-1980.pdf",
-          "pending": true
+          "file": "imageeditor_wikipedia-monotone-cubic-interpolation-1318930684.html",
+          "sha256": "04494dcdbfa923b19de1cd20eeb95eceba87baa2493eaeaa1d2eafe4f6bc9e38"
         }
       ]
     },

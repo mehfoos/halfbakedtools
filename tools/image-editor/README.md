@@ -19,7 +19,7 @@ PDF tools: the pages can't send data and set a policy blocking other sites (`web
   (`@imagemagick/magick-wasm` 0.0.47). HEIC opened, not saved (owner's choice, DECISIONS.md).
 - **18 Dec 2026:** .cube reading checked against Adobe's Cube LUT Specification 1.0 (owner's copy filed): input
   domain now scales the input (it wrongly scaled the output before), lookup is tetrahedral as the specification
-  recommends. **Next:** owner's copy of Fritsch and Carlson 1980 (SIAM, paywalled; pending). **Step 3 (if
+  recommends. Curve method now cited from Wikipedia's account of Fritsch and Carlson (owner's choice: the 1980 paper is paywalled). **Step 3 (if
   wanted):** healing, brush and selective adjustments, lens and motion blur, double exposure, RAW sliders, animated
   GIF/WebP.
 - **Known gaps:** checked in headless Chrome only; not tried on real phones, Safari or Firefox; camera RAW not tried

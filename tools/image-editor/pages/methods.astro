@@ -117,8 +117,12 @@ const SOURCES = [
   that are stretched lose some of the picture.</p>
 
   <h3>Curves, colour and black and white</h3>
-  <p>The tone curve passes through the points you set and is drawn as a monotone cubic, so it never turns back on
-  itself <Fragment set:html={cite("fritsch-carlson-1980")} />; it is applied to red, green and blue alike.</p>
+  <p>The tone curve passes through the points you set and never turns back on itself (Fritsch and Carlson's
+  monotone cubic method, as set out in <Fragment set:html={cite("wikipedia-monotone-cubic")} />): the slope at each
+  point starts as the average of the straight-line slopes on either side (at the ends, the one slope there), is 0
+  where those slopes have opposite signs or a run is flat, and on each stretch the pair (start slope, end slope) ÷
+  straight-line slope is pulled back onto a circle of radius 3 if it lies outside it. Between points the curve is
+  a cubic Hermite curve. It is applied to red, green and blue alike.</p>
   <p>Colour works on eight hue bands centred at {Object.entries(BAND_HUE).map(([b, h]) => `${b} ${h}°`).join(", ")}.
   A pixel belongs fully to a band at its centre, falling in a straight line to 0 at the next band's centre. Per band:
   Hue moves the hue up to 30°, Saturation multiplies saturation by 1 + s, Lightness moves lightness by up to 0.25
