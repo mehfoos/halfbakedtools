@@ -110,7 +110,7 @@ export const PRESETS: Preset[] = [
     px: { w: 630, h: 810 }, headPct: [80, 85],
     assumption: "The page says the face takes up 80 to 85% of the photograph; this site reads that as chin to top of hair as a share of the photo's height.",
     background: "White", noEdits: "unaltered by computer software",
-    source: "in-mea-icao-2025", read: R,
+    source: "in-mea-icao-2025", read: R, verified: "2026-12-18",
     quotes: {
       pixels: "dimensions should be 630*810 Pixels",
       head: "the face takes up 80-85% of the photograph",
@@ -249,10 +249,10 @@ export const PRESETS: Preset[] = [
   {
     id: "nz-passport-digital", cc: "NZ", country: "New Zealand", document: "Passport, digital photo",
     ratio: { w: 3, h: 4 }, minPx: { w: 900, h: 1200 }, maxPx: { w: 4500, h: 6000 }, fileKB: { min: 250, max: 5000 },
-    background: "plain, light-coloured", noEdits: "Do not edit, apply filters, or use AI tools to modify how you look.",
+    background: "plain, light-coloured", noEdits: "Do not edit your passport photo using filters, beauty effects, artificial intelligence (AI) or other digital tools.",
     note: "“There must be a clear gap around the sides and top of your head. Your shoulders and upper chest should be included in the photo.” No head size is given.",
-    source: "nz-passports-technical", read: R, verified: R,
-    quotes: { ratio: "a colour portrait photo with a 3:4 aspect ratio", pixels: "900–4500 pixels wide and 1200–6000 pixels high", file: "between 250KB and 5MB in size", background: "Use a plain, light-coloured background", edits: "Do not edit, apply filters, or use AI tools to modify how you look." },
+    source: "nz-passports-technical", read: R, verified: "2026-12-18",
+    quotes: { ratio: "a colour portrait photo with a 3:4 aspect ratio", pixels: "900–4500 pixels wide and 1200–6000 pixels high", file: "between 250KB and 5MB in size", background: "Use a plain, light-coloured background", edits: "Do not edit your passport photo using filters, beauty effects, artificial intelligence (AI) or other digital tools." },
   },
 
   {
@@ -270,7 +270,7 @@ export const PRESETS: Preset[] = [
     headOther: "顔の寸法は頭頂から顎まで 34±2 mm; the guide takes the top of the head as a point above the eyes the same distance as eyes to chin, not the top of the hair.",
     background: "白色を推奨 (white recommended; light blue also accepted; no gradients)",
     noEdits: "目を大きく見せたり、美白処理、顔パーツやほくろ、しわ等を修正する等して、本人のイメージを変えたものは不適当です",
-    source: "jp-mofa-photo", read: R,
+    source: "jp-mofa-photo", read: R, verified: "2026-12-18",
     quotes: { head: "34±2 mm (diagram)" },
   },
   {
@@ -285,7 +285,7 @@ export const PRESETS: Preset[] = [
     id: "my-passport", cc: "MY", country: "Malaysia", document: "Passport",
     widthMm: 35, heightMm: 50, headMm: [25, 30],
     background: "plain white or off-white",
-    source: "my-passport-spec", read: R,
+    source: "my-passport-spec", read: R, verified: "2026-12-18",
     quotes: { size: "3.5cm/35mm x 5.0cm/50mm", head: "The head measurement is between 2.5cm/25mm –3.0cm/30mm" },
   },
   {
@@ -315,7 +315,7 @@ export const PRESETS: Preset[] = [
   {
     id: "id-visa-online", cc: "ID", country: "Indonesia", document: "Visa (online application)",
     noCrop: true, fileKB: { max: 200 },
-    source: "id-imigrasi-faq", read: R, verified: R,
+    source: "id-imigrasi-faq", read: R,
     quotes: { file: "Passport size photo (JPG/JPEG/PNG format with maximum size of 200 kb)" },
   },
   {
@@ -337,8 +337,9 @@ export const PRESETS: Preset[] = [
     widthMm: 35, heightMm: 45,
     headOther: "your face takes up 70 – 80% of the photograph",
     background: "light grey or plain cream-coloured",
-    source: "za-dirco-photos", read: R,
-    quotes: { size: "35mm in width and 45mm in height" },
+    note: "“be printed professionally - photographs printed at home are not likely to be of an acceptable quality”",
+    source: "za-dirco-photos", read: R, verified: "2026-12-18",
+    quotes: { size: "35mm in width and 45mm in height", printing: "be printed professionally - photographs printed at home are not likely to be of an acceptable quality" },
   },
   {
     id: "ng-passport", cc: "NG", country: "Nigeria", document: "Passport",
