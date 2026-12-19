@@ -18,7 +18,9 @@ First topic: crying, 0 to 3 months.
   "substances"), being active (`web/active-13-17y.ts`) and safety (`web/safety-13-17y.ts`); 439 points, each topic
   with an independent check applied. The modules are generated: change the scripts in the project files
   (`parenting/13-18y/scripts/`), not the `.ts` files. `.FILED` markers made for the 165 cited copies (19 Dec 2026).
-  Next: read the 8 large HPB copies (owner's ask, 19 Dec 2026) and count them where they apply. Open, owner's call: the topics left out (sex, relationships and consent; puberty; eating and body image; teeth);
+  Singapore's 8 large HPB copies read 19 Dec 2026 (owner's ask): six MindSG pages now count on the lines of their
+  teen age panels, its eating disorders page is in the mental health signpost, and its screen-use hub (teaser cards
+  only) is not used (branch `parenting-13-18y-hpb`, waiting for the owner's merge). Open, owner's call: the topics left out (sex, relationships and consent; puberty; eating and body image; teeth);
   whether single-author pages and expert interviews on a body's site (UNICEF, AAP) count as the body's (counted, and
   listed in each check); KidsHealth NZ's "if you choose to supply" alcohol guidance at 15 to 17 (a note on R9, not
   "Bodies differ"); a signpost on substance use; the Ireland HSE exam page (counted on its own lines only); pages worth saving (Raising Children Network on part-time work and friendships, AAP driving,

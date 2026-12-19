@@ -37,7 +37,7 @@ export const BODIES: Body[] = [
   { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-school-problems-teens", "rcn-stress-in-teens", "rcn-independence-teens", "rcn-managing-screen-time-teens", "rcn-homework"] },
   { code: "NL", name: "Netherlands Youth Institute (NJi)", country: "Netherlands", refs: ["nji-jongere-studiekeuze", "nji-jongere-stress-groepsdruk", "nji-jongere-vrienden-relaties"] },
   { code: "1177", name: "1177", country: "Sweden", refs: ["1177-elevhalsan", "se-1177-skolfranvaro", "1177-barn-och-skarmar", "se-1177-mobbning"] },
-  { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-bonding-with-teenager", "hpb-14-ways-mental-wellbeing"] },
+  { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-bonding-with-teenager", "hpb-14-ways-mental-wellbeing", "hpb-mindsg-teen-coping-with-stress", "hpb-mindsg-teen-transitions"] },
   { code: "UNICEF", name: "UNICEF", country: "International", refs: ["unicef-motivate-teen", "unicef-teens-social-media-ban", "unicef-eca-teen-tired"] },
   { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-parenting-teens-quality-time"] },
 ];
@@ -52,7 +52,7 @@ export type Point = PointOf<BodyCode, Section>;
 // Generated from the first-pass evidence (project files parenting/13-18y/scripts/): one point per line.
 export const POINTS: Point[] = [
   {"id": "N1", "section": "normal", "text": "Occasional struggles at school are common in the teenage years.", "says": {"AAP": ["aap-falling-behind-in-school"], "RCN": ["rcn-school-problems-teens"]}, "detail": {"RCN": "They can be big or small. Some go away by themselves; others need help from you or other adults."}},
-  {"id": "N2", "section": "normal", "text": "Feeling nervous about exams is normal, and some stress can help your teen get things done.", "says": {"NHS": ["nhs-exam-stress"], "RCN": ["rcn-stress-in-teens"]}, "range": {"NHS": "no age given"}, "detail": {"NHS": "The key is to put these nerves to positive use.", "RCN": "For example, stress about an upcoming test can motivate your teen to study."}},
+  {"id": "N2", "section": "normal", "text": "Feeling nervous about exams is normal, and some stress can help your teen get things done.", "says": {"NHS": ["nhs-exam-stress"], "RCN": ["rcn-stress-in-teens"], "HPB": ["hpb-mindsg-teen-coping-with-stress", "hpb-mindsg-teen-transitions"]}, "range": {"NHS": "no age given"}, "detail": {"NHS": "The key is to put these nerves to positive use.", "RCN": "For example, stress about an upcoming test can motivate your teen to study."}},
   {"id": "N3", "section": "normal", "text": "Stress can show in your teen's body and mood, for example as headaches, poor sleep or irritability.", "says": {"NHS": ["nhs-exam-stress"], "RCN": ["rcn-stress-in-teens"], "UNICEF": ["unicef-eca-teen-tired"]}, "range": {"NHS": "no age given", "UNICEF": "no age given"}},
   {"id": "N4", "section": "normal", "text": "Problems at school can have many causes, such as bullying, stress, learning difficulties, illness or worries at home.", "says": {"AAP": ["aap-falling-behind-in-school"], "RCN": ["rcn-school-problems-teens"], "1177": ["se-1177-skolfranvaro"]}, "range": {"1177": "no age given"}, "detail": {"1177": "About reasons for missing school, such as not getting the help they need with schoolwork, too much pressure, or problems at home."}},
   {"id": "N5", "section": "normal", "text": "Not wanting to go to school, or skipping it, can be a sign that something is wrong.", "says": {"AAP": ["aap-cyberbullying"], "RCN": ["rcn-school-problems-teens"], "1177": ["se-1177-skolfranvaro", "se-1177-mobbning"]}, "range": {"AAP": "no age given", "1177": "no age given"}, "detail": {"AAP": "Teens who are bullied may avoid going to school.", "1177": "Children miss school for many reasons; bullying is one."}},
@@ -66,7 +66,7 @@ export const POINTS: Point[] = [
   {"id": "H2", "section": "homework", "text": "Keep the TV off during homework time.", "says": {"AAP": ["aap-teen-succeed-in-school"], "RCN": ["rcn-homework"]}},
   {"id": "H3", "section": "homework", "text": "Talk with your teen about keeping phones, games and social media from distracting them while they study.", "says": {"AAP": ["aap-teen-succeed-in-school", "aap-5cs-older-teens"], "RCN": ["rcn-managing-screen-time-teens", "rcn-homework"], "UNICEF": ["unicef-teens-social-media-ban"]}, "range": {"UNICEF": "no age given"}, "detail": {"AAP": "For example, \"do not disturb\" or focus mode on their phone.", "RCN": "For example, no screens for fun until homework is finished.", "UNICEF": "For example, silencing notifications when studying."}},
   {"id": "H4", "section": "homework", "text": "Help your teen have a regular routine for homework.", "says": {"RCN": ["rcn-homework"], "1177": ["1177-barn-och-skarmar"]}},
-  {"id": "H5", "section": "homework", "text": "Help your teen plan their study, for example with a revision timetable or a planner.", "says": {"NHS": ["nhs-exam-stress"], "AAP": ["aap-teen-succeed-in-school"], "RCN": ["rcn-stress-in-teens", "rcn-homework"]}, "range": {"NHS": "no age given"}, "detail": {"NHS": "Past papers can help with practice."}},
+  {"id": "H5", "section": "homework", "text": "Help your teen plan their study, for example with a revision timetable or a planner.", "says": {"NHS": ["nhs-exam-stress"], "AAP": ["aap-teen-succeed-in-school"], "RCN": ["rcn-stress-in-teens", "rcn-homework"], "HPB": ["hpb-mindsg-teen-transitions"]}, "range": {"NHS": "no age given"}, "detail": {"NHS": "Past papers can help with practice."}},
   {"id": "H6", "section": "homework", "text": "Help your teen break big tasks into smaller parts.", "says": {"AAP": ["aap-teen-succeed-in-school"], "RCN": ["rcn-stress-in-teens", "rcn-homework"]}},
   {"id": "H7", "section": "homework", "text": "Short breaks help your teen keep going with study.", "says": {"RCN": ["rcn-homework"], "UNICEF": ["unicef-motivate-teen"]}, "range": {"UNICEF": "no age given"}, "detail": {"RCN": "Encourage them to move around and stretch.", "UNICEF": "For example, 5-minute breaks between 25-minute periods of work."}},
   {"id": "H8", "section": "homework", "text": "Be there to help if your teen gets stuck, but let them do the homework themselves.", "says": {"AAP": ["aap-teen-succeed-in-school"], "RCN": ["rcn-homework"]}, "detail": {"RCN": "If you do it for them, they won't develop important skills."}},
@@ -75,7 +75,7 @@ export const POINTS: Point[] = [
   {"id": "E1", "section": "exams", "text": "Help your teen get enough sleep, including around exams: it helps them think, concentrate and learn.", "says": {"NHS": ["nhs-exam-stress"], "AAP": ["aap-teen-succeed-in-school"], "RCN": ["rcn-stress-in-teens"]}, "range": {"NHS": "no age given"}, "detail": {"NHS": "Cramming all night before an exam is usually a bad idea."}},
   {"id": "E2", "section": "exams", "text": "Encourage your teen to eat well: it helps them feel well and concentrate, including at exam time.", "says": {"NHS": ["nhs-exam-stress"], "RCN": ["rcn-stress-in-teens"], "1177": ["se-1177-skolfranvaro"]}, "range": {"NHS": "no age given", "1177": "no age given"}},
   {"id": "E3", "section": "exams", "text": "Encourage your teen to stay active: it can help with mood and stress, including at exam time.", "says": {"NHS": ["nhs-exam-stress"], "RCN": ["rcn-stress-in-teens"], "1177": ["se-1177-skolfranvaro"]}, "range": {"NHS": "no age given", "1177": "no age given"}},
-  {"id": "E4", "section": "exams", "text": "If your teen is stressed, listen and let them know you're there to support them.", "says": {"NHS": ["nhs-exam-stress"], "RCN": ["rcn-stress-in-teens"], "UNICEF": ["unicef-eca-teen-tired"]}, "range": {"NHS": "no age given", "UNICEF": "no age given"}, "detail": {"NHS": "And avoid criticism."}},
+  {"id": "E4", "section": "exams", "text": "If your teen is stressed, listen and let them know you're there to support them.", "says": {"NHS": ["nhs-exam-stress"], "RCN": ["rcn-stress-in-teens"], "HPB": ["hpb-mindsg-teen-coping-with-stress"], "UNICEF": ["unicef-eca-teen-tired"]}, "range": {"NHS": "no age given", "UNICEF": "no age given"}, "detail": {"NHS": "And avoid criticism."}},
   {"id": "E5", "section": "exams", "text": "Encourage your teen without adding to the pressure on them.", "says": {"NHS": ["nhs-exam-stress"], "UNICEF": ["unicef-motivate-teen"]}, "range": {"NHS": "no age given", "UNICEF": "no age given"}, "detail": {"NHS": "Many children feel that most pressure at exam time comes from their family."}},
   {"id": "E6", "section": "exams", "text": "Help your teen keep exams in perspective: a test that goes badly is not the end of the world.", "says": {"NHS": ["nhs-exam-stress"], "RCN": ["rcn-homework"], "NL": ["nji-jongere-stress-groepsdruk"]}, "range": {"NHS": "no age given", "NL": "16 and over"}, "detail": {"NHS": "If things don't go well, they may be able to take the exam again.", "NL": "If your teen is afraid of exams, talk about how bad it really is not to know everything."}},
   {"id": "E8", "section": "exams", "text": "Stay calm yourself when your teen is stressed, for example at exam time.", "says": {"NHS": ["nhs-exam-stress"], "AAP": ["aap-teenage-brain"], "NL": ["nji-jongere-stress-groepsdruk"]}, "range": {"NHS": "no age given", "NL": "16 and over"}},
@@ -86,7 +86,7 @@ export const POINTS: Point[] = [
   {"id": "M4", "section": "motivation", "text": "Small rewards can help your teen get going with study, such as something they enjoy once the work is done.", "says": {"NHS": ["nhs-exam-stress"], "AAP": ["aap-teen-succeed-in-school"], "RCN": ["rcn-homework"], "UNICEF": ["unicef-motivate-teen"]}, "range": {"NHS": "no age given", "UNICEF": "no age given"}, "note": "Ireland's HSE says not to use rewards as bribes, and to encourage your teen to work for their own satisfaction."},
   {"id": "M5", "section": "motivation", "text": "Encourage your teen to think about their goals for the future: it can help them keep going.", "says": {"NHS": ["nhs-exam-stress"], "AAP": ["aap-teenage-brain"]}, "range": {"NHS": "no age given"}, "detail": {"NHS": "And how their revision and exams relate to those goals.", "AAP": "A plan will likely change; teens aren't expected to have it all mapped out."}},
   {"id": "M6", "section": "motivation", "text": "Encourage your teen to take part in activities they enjoy outside lessons, such as sport, hobbies or volunteering.", "says": {"RCN": ["rcn-school-problems-teens"], "NL": ["nji-jongere-vrienden-relaties"], "HPB": ["hpb-bonding-with-teenager"]}, "range": {"NL": "16 and over", "HPB": "no age given"}, "detail": {"RCN": "They can bring joy, keep your teen motivated and help them do well at school.", "NL": "Trying new things helps them find out what they like and are good at.", "HPB": "Activities can build self-esteem."}},
-  {"id": "M7", "section": "motivation", "text": "Help your teen keep a balance between schoolwork, other commitments, and time to rest and have fun.", "says": {"AAP": ["aap-teen-succeed-in-school", "aap-summer-jobs", "aap-sleep-hours", "aap-teen-trouble-falling-asleep"], "RCN": ["rcn-stress-in-teens"], "1177": ["1177-barn-och-skarmar"]}, "detail": {"AAP": "If there isn't time for homework, suggest cutting back on activities or hours at a job. Working more than 20 hours a week is linked with lower grades."}},
+  {"id": "M7", "section": "motivation", "text": "Help your teen keep a balance between schoolwork, other commitments, and time to rest and have fun.", "says": {"AAP": ["aap-teen-succeed-in-school", "aap-summer-jobs", "aap-sleep-hours", "aap-teen-trouble-falling-asleep"], "RCN": ["rcn-stress-in-teens"], "1177": ["1177-barn-och-skarmar"], "HPB": ["hpb-mindsg-teen-transitions"]}, "detail": {"AAP": "If there isn't time for homework, suggest cutting back on activities or hours at a job. Working more than 20 hours a week is linked with lower grades."}},
   {"id": "P1", "section": "problems", "text": "If you think something isn't right at school, act early: it helps your teen get back on track.", "says": {"AAP": ["aap-teen-succeed-in-school", "aap-falling-behind-in-school"], "RCN": ["rcn-school-problems-teens", "rcn-homework"], "1177": ["se-1177-skolfranvaro"]}, "range": {"1177": "no age given"}},
   {"id": "P2", "section": "problems", "text": "If something is wrong at school, talk with your teen calmly and listen to their side.", "says": {"RCN": ["rcn-school-problems-teens"], "1177": ["se-1177-skolfranvaro"]}, "range": {"1177": "no age given"}, "detail": {"1177": "They may not be ready to talk straight away."}},
   {"id": "P3", "section": "problems", "text": "Try to find out why your teen is struggling, so they can get the right help.", "says": {"AAP": ["aap-falling-behind-in-school"], "RCN": ["rcn-school-problems-teens"], "1177": ["se-1177-skolfranvaro", "1177-elevhalsan"]}, "range": {"1177": "no age given"}},
@@ -97,7 +97,7 @@ export const POINTS: Point[] = [
   {"id": "C3", "section": "choices", "text": "Plans for after school can change, and that's OK (agreed for 16 and 17-year-olds).", "says": {"AAP": ["aap-teenage-brain"], "NL": ["nji-jongere-studiekeuze"]}, "range": {"NL": "16 and over"}, "detail": {"NL": "If your teen feels pressure to choose, explain that they can always change course later."}},
   {"id": "C4", "section": "choices", "text": "A part-time or holiday job can be good for your teen, for example for confidence and experience.", "says": {"AAP": ["aap-summer-jobs"], "RCN": ["rcn-school-problems-teens", "rcn-independence-teens"], "NL": ["nji-jongere-vrienden-relaties"]}, "range": {"NL": "16 and over"}, "detail": {"AAP": "Keep the hours in check so the job doesn't get in the way of school."}},
   {"id": "X1", "section": "help", "text": "If your teen is struggling at school or not coping, talk to their teachers.", "says": {"NHS": ["nhs-exam-stress"], "RCN": ["rcn-school-problems-teens", "rcn-homework"], "1177": ["se-1177-skolfranvaro"]}, "range": {"NHS": "no age given", "1177": "no age given"}, "detail": {"RCN": "At secondary school, start with the home-room teacher or year coordinator."}},
-  {"id": "X2", "section": "help", "text": "The school's support staff, such as the counsellor or school nurse, can help too.", "says": {"RCN": ["rcn-school-problems-teens", "rcn-stress-in-teens"], "1177": ["se-1177-skolfranvaro", "1177-elevhalsan"]}, "range": {"1177": "no age given"}, "detail": {"1177": "The school health service (elevhälsan); if unsure, start with the school nurse or your teen's mentor."}},
+  {"id": "X2", "section": "help", "text": "The school's support staff, such as the counsellor or school nurse, can help too.", "says": {"RCN": ["rcn-school-problems-teens", "rcn-stress-in-teens"], "1177": ["se-1177-skolfranvaro", "1177-elevhalsan"], "HPB": ["hpb-mindsg-teen-coping-with-stress"]}, "range": {"1177": "no age given"}, "detail": {"1177": "The school health service (elevhälsan); if unsure, start with the school nurse or your teen's mentor."}},
   {"id": "X3", "section": "help", "text": "If your teen keeps struggling with schoolwork, talk to a doctor: there may be a health or learning reason.", "says": {"AAP": ["aap-falling-behind-in-school"], "RCN": ["rcn-school-problems-teens", "rcn-homework"], "1177": ["1177-elevhalsan"]}, "range": {"1177": "no age given"}, "detail": {"1177": "The school doctor, for example for problems with concentration, language or learning."}},
   {"id": "X4", "section": "help", "text": "If stress or low mood is severe, lasting or getting in the way of everyday life, get help: a GP is a good place to start.", "says": {"NHS": ["nhs-exam-stress"], "AAP": ["aap-teenage-brain"], "RCN": ["rcn-stress-in-teens"]}, "range": {"NHS": "no age given"}},
 ];
@@ -132,7 +132,7 @@ export const BAND_MONTHS: [number, number] = [156, 216];
 export const TOPIC_AGE: { from: number; to: number; words: string } | null = null;
 export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | null)[]>>> = {
   "N1": {"AAP": [[144, 216]], "RCN": [[108, 228]]},
-  "N2": {"NHS": [null], "RCN": [[108, 228]]},
+  "N2": {"NHS": [null], "RCN": [[108, 228]], "HPB": [[132, 228]]},
   "N3": {"NHS": [null], "RCN": [[108, 228]], "UNICEF": [null]},
   "N4": {"AAP": [[144, 216]], "RCN": [[108, 228]], "1177": [null]},
   "N5": {"AAP": [null], "RCN": [[108, 228]], "1177": [null]},
@@ -146,7 +146,7 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "H2": {"AAP": [[144, 216]], "RCN": [[60, 228]]},
   "H3": {"AAP": [[144, 216], [180, 216]], "RCN": [[60, 228], [144, 228]], "UNICEF": [null]},
   "H4": {"RCN": [[60, 228]], "1177": [[156, 228]]},
-  "H5": {"NHS": [null], "AAP": [[144, 216]], "RCN": [[60, 228], [108, 228]]},
+  "H5": {"NHS": [null], "AAP": [[144, 216]], "RCN": [[60, 228], [108, 228]], "HPB": [[132, 228]]},
   "H6": {"AAP": [[144, 216]], "RCN": [[60, 228], [108, 228]]},
   "H7": {"RCN": [[60, 228]], "UNICEF": [null]},
   "H8": {"AAP": [[144, 216]], "RCN": [[60, 228]]},
@@ -155,7 +155,7 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "E1": {"NHS": [null], "AAP": [[144, 216]], "RCN": [[108, 228]]},
   "E2": {"NHS": [null], "RCN": [[108, 228]], "1177": [null]},
   "E3": {"NHS": [null], "RCN": [[108, 228]], "1177": [null]},
-  "E4": {"NHS": [null], "RCN": [[108, 228]], "UNICEF": [null]},
+  "E4": {"NHS": [null], "RCN": [[108, 228]], "HPB": [[132, 228]], "UNICEF": [null]},
   "E5": {"NHS": [null], "UNICEF": [null]},
   "E6": {"NHS": [null], "RCN": [[60, 228]], "NL": [[192, 264]]},
   "E8": {"NHS": [null], "AAP": [[144, 216]], "NL": [[192, 264]]},
@@ -166,7 +166,7 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "M4": {"NHS": [null], "AAP": [[144, 216]], "RCN": [[60, 228]], "UNICEF": [null]},
   "M5": {"NHS": [null], "AAP": [[144, 216]]},
   "M6": {"RCN": [[108, 228]], "NL": [[192, 264]], "HPB": [null]},
-  "M7": {"AAP": [[144, 216], null], "RCN": [[108, 228]], "1177": [[156, 228]]},
+  "M7": {"AAP": [[144, 216], null], "RCN": [[108, 228]], "1177": [[156, 228]], "HPB": [[132, 228]]},
   "P1": {"AAP": [[144, 216]], "RCN": [[60, 228], [108, 228]], "1177": [null]},
   "P2": {"RCN": [[108, 228]], "1177": [null]},
   "P3": {"AAP": [[144, 216]], "RCN": [[108, 228]], "1177": [null]},
@@ -177,7 +177,7 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "C3": {"AAP": [[144, 216]], "NL": [[192, 264]]},
   "C4": {"AAP": [[144, 216]], "RCN": [[108, 228]], "NL": [[192, 264]]},
   "X1": {"NHS": [null], "RCN": [[60, 228], [108, 228]], "1177": [null]},
-  "X2": {"RCN": [[108, 228]], "1177": [null]},
+  "X2": {"RCN": [[108, 228]], "1177": [null], "HPB": [[132, 228]]},
   "X3": {"AAP": [[144, 216]], "RCN": [[60, 228], [108, 228]], "1177": [null]},
   "X4": {"NHS": [null], "AAP": [[144, 216]], "RCN": [[108, 228]]},
 };
@@ -201,6 +201,8 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "nji-jongere-studiekeuze", body: "NL", flag: "no date shown" },
   { ref: "nji-jongere-stress-groepsdruk", body: "NL", flag: "no date shown" },
   { ref: "nji-jongere-vrienden-relaties", body: "NL", flag: "no date shown" },
+  { ref: "hpb-mindsg-teen-coping-with-stress", body: "HPB", flag: "no date shown" },
+  { ref: "hpb-mindsg-teen-transitions", body: "HPB", flag: "no date shown" },
 ];
 
 // References this module cites that references.json doesn't hold yet (owner's copies saved and checksummed
