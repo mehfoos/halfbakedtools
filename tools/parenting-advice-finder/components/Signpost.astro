@@ -1,5 +1,6 @@
 ---
 import { referencesFor } from "@site/lib/references.ts";
+import { pageHref, toolBySlug } from "@site/lib/tools.ts";
 import references from "../references.json";
 import type { TopicModule, Point } from "../web/points.ts";
 
@@ -15,6 +16,11 @@ const { tp, sp, helpException } = Astro.props;
 const { cite } = referencesFor(references);
 const urlOf = Object.fromEntries(references.sources.map((s) => [s.id, s.url]));
 type Says = Point["says"];
+// The Milestone Age Finder's puberty page, from the site's tool registry (owner's OK, 19 Dec 2026): a link, not an
+// import, so the tools stay independent. The build fails if the tool or its page goes away.
+const milestones = toolBySlug("milestone-age-finder");
+if (!milestones.pages.some((p) => p.page === "puberty")) throw new Error("Milestone Age Finder has no puberty page");
+const pubertyHref = pageHref(import.meta.env.BASE_URL, milestones, "puberty");
 // Link text for a signposted page: the body, or the publication where a body has two (the Netherlands).
 const REF_NAME: Record<string, string> = { "thuisarts-baby-huilt": "Thuisarts", "jgz-excessief-huilen-2025": "Dutch youth health care guideline" };
 const linkName = (t: TopicModule, says: Says, c: string) => {
@@ -82,7 +88,7 @@ const signpostLinks = (t: TopicModule, says: Says) => t.bodiesOf(says)
 {sp.kind === "puberty" && (
   <div class="signpost sans">
     <p><strong>Puberty itself is outside this page's scope.</strong> It comes up here only where it affects sleep, eating, body image and sport.</p>
-    <p>This site's Milestone Age Finder has a page, "When puberty starts", that shows the ages bodies give for when puberty starts. These bodies' own pages cover puberty: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+    <p>This site's Milestone Age Finder has a page, <a href={pubertyHref}>"When puberty starts"</a>, that shows the ages bodies give for when puberty starts. These bodies' own pages cover puberty: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
   </div>
 )}
 
