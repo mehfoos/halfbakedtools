@@ -9,7 +9,7 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (19 Dec 2026)
 
-- **Teenagers, 13 to 17 years: built 19 Dec 2026, awaiting the owner's merge (calls by Claude under the owner's
+- **Teenagers, 13 to 17 years: live since 19 Dec 2026 (PR 43, merged 03:22 UTC on the owner's card tap; calls by Claude under the owner's
   delegation of 18 Dec 2026, "proceed without my involvement and make a judgement call yourself"; DECISIONS.md rows of
   19 Dec 2026):** `pages/13-17-years.astro` through `web/age-13-17y.ts`, eight topics: behaviour, feelings and family
   life (`web/behaviour-13-17y.ts`, with the band's mental health signpost), friends, peer pressure and bullying
@@ -17,12 +17,11 @@ First topic: crying, 0 to 3 months.
   online safety (`web/screens-13-17y.ts`), alcohol, smoking, vaping and drugs (`web/substances-13-17y.ts`, new theme
   "substances"), being active (`web/active-13-17y.ts`) and safety (`web/safety-13-17y.ts`); 439 points, each topic
   with an independent check applied. The modules are generated: change the scripts in the project files
-  (`parenting/13-18y/scripts/`), not the `.ts` files. Next: owner's merge; then `.FILED` markers for the cited copies.
-  Open, owner's call: the topics left out (sex, relationships and consent; puberty; eating and body image; teeth);
+  (`parenting/13-18y/scripts/`), not the `.ts` files. `.FILED` markers made for the 165 cited copies (19 Dec 2026).
+  Next: read the 8 large HPB copies (owner's ask, 19 Dec 2026) and count them where they apply. Open, owner's call: the topics left out (sex, relationships and consent; puberty; eating and body image; teeth);
   whether single-author pages and expert interviews on a body's site (UNICEF, AAP) count as the body's (counted, and
   listed in each check); KidsHealth NZ's "if you choose to supply" alcohol guidance at 15 to 17 (a note on R9, not
-  "Bodies differ"); a signpost on substance use; the Ireland HSE exam page (counted on its own lines only); 8 large HPB
-  copies not yet read; pages worth saving (Raising Children Network on part-time work and friendships, AAP driving,
+  "Bodies differ"); a signpost on substance use; the Ireland HSE exam page (counted on its own lines only); pages worth saving (Raising Children Network on part-time work and friendships, AAP driving,
   AEP bike helmets and sport, NJi performance pressure).
 - **5 to 12 years, two more topics: live since 18 Dec 2026 (PR 42, merged on the owner's card tap; owner's card
   "Both, eating first"):** eating and mealtimes (`web/eating-5-12y.ts`, 29 points, independent check applied) and
