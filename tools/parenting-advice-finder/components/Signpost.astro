@@ -4,7 +4,8 @@ import references from "../references.json";
 import type { TopicModule, Point } from "../web/points.ts";
 
 // The note that sends parents to the bodies' own pages for what this site doesn't restate (medicines, signs that need
-// medical advice, feeding problems, solids, stopping breastfeeding, development). One per group that has one.
+// medical advice, feeding problems, solids, stopping breastfeeding, development) or leaves out of a page's scope (sex,
+// relationships and consent; puberty). A group can have more than one.
 interface Props {
   tp: TopicModule;
   sp: TopicModule["signposts"][number];
@@ -68,6 +69,20 @@ const signpostLinks = (t: TopicModule, says: Says) => t.bodiesOf(says)
   <div class="signpost sans">
     <p><strong>If you're worried about your teenager's mental health, including low mood, anxiety, self-harm or eating problems, talk to your doctor.</strong></p>
     <p>Mental health, self-harm and eating disorders are outside this page's scope, so this site doesn't describe their signs or treatment. These bodies' own pages cover them: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+  </div>
+)}
+
+{sp.kind === "sexrelationships" && (
+  <div class="signpost sans">
+    <p><strong>Sex, relationships and consent are outside this page's scope.</strong></p>
+    <p>This site doesn't cover them, apart from online safety (under Screens and online safety). These bodies' own pages for parents do: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+  </div>
+)}
+
+{sp.kind === "puberty" && (
+  <div class="signpost sans">
+    <p><strong>Puberty itself is outside this page's scope.</strong> It comes up here only where it affects sleep, eating, body image and sport.</p>
+    <p>This site's Milestone Age Finder has a page, "When puberty starts", that shows the ages bodies give for when puberty starts. These bodies' own pages cover puberty: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
   </div>
 )}
 

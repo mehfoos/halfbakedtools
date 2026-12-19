@@ -8,8 +8,9 @@
 // family rules, consequences, arguments, privacy and trust, independence and responsibility, self-esteem, feelings and
 // stress, being a role model, looking after yourself, and when to get help. Mental health, self-harm and eating
 // disorders are a signpost only (kind "mentalhealth", links to bodies' own pages for parents), not restated. Sex,
-// relationships and consent are out of scope (owner). Curfews, friends, parties, risk-taking and exams are left to
-// other topics.
+// relationships and consent, and puberty, are outside this page's scope (owner, 19 Dec 2026): signposts (kinds
+// "sexrelationships" and "puberty") link to bodies' own pages, and the puberty one names the Milestone Age Finder (in words: a link to another tool's folder is a site change).
+// Curfews, friends, parties, risk-taking and exams are left to other topics.
 // Age rule (brief, 19 Dec 2026): Raising Children Network by its printed "Suitable for" label (9-18 and 11-18 count);
 // AAP teen-hub pages without their own ages = 12 to 17 years, the AAP's "Middle Adolescence (Ages 14 to 17)" section
 // by its heading; KidsHealth NZ pages tagged 13-15 and 16-18 = 13 to 18 years; NJi "Jongere" = 16 and over. Pages that
@@ -33,18 +34,18 @@ export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
 export const BODIES: Body[] = [
-  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-cope-with-your-teenager", "nhs-teen-aggression-arguments", "nhs-talk-to-your-teenager", "nhs-emm-childrens-mental-health", "nhs-eating-disorders-advice-parents", "nhs-self-harm-help-someone"] },
-  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-depression-children-teenagers", "hse-help-someone-who-self-harms"] },
-  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-stages-of-adolescence", "aap-teenage-brain", "aap-disciplining-older-children", "aap-next-stop-adulthood", "aap-teen-mental-health-signs", "aap-self-harm", "aap-eating-disorders"] },
+  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-cope-with-your-teenager", "nhs-teen-aggression-arguments", "nhs-talk-to-your-teenager", "nhs-emm-childrens-mental-health", "nhs-eating-disorders-advice-parents", "nhs-self-harm-help-someone", "nhs-early-delayed-puberty"] },
+  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-depression-children-teenagers", "hse-help-someone-who-self-harms", "hse-eating-disorders", "hse-talking-growing-up", "hse-early-delayed-puberty"] },
+  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-stages-of-adolescence", "aap-teenage-brain", "aap-disciplining-older-children", "aap-next-stop-adulthood", "aap-teen-mental-health-signs", "aap-self-harm", "aap-eating-disorders", "aap-teens-choices-about-sex"] },
   { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-talk-with-your-teen", "cps-mental-health"] },
-  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-behaviour-overview-teens", "rcn-encouraging-positive-behaviour-teens", "rcn-disrespectful-behaviour", "rcn-conflict-management-teens", "rcn-communicating-teens", "rcn-privacy-trust-teen-years", "rcn-independence-teens", "rcn-teen-development", "rcn-stress-in-teens", "rcn-risky-behaviour", "rcn-teen-mental-health", "rcn-self-harm-teens"] },
-  { code: "NL", name: "Netherlands Youth Institute (NJi)", country: "Netherlands", refs: ["nji-jongere-algemeen", "nji-jongere-structuur-grenzen", "nji-jongere-relatie-met-kind", "nji-jongere-stress-groepsdruk", "nji-gaat-het-goed-met-mijn-puber"] },
+  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-behaviour-overview-teens", "rcn-encouraging-positive-behaviour-teens", "rcn-disrespectful-behaviour", "rcn-conflict-management-teens", "rcn-communicating-teens", "rcn-privacy-trust-teen-years", "rcn-independence-teens", "rcn-teen-development", "rcn-stress-in-teens", "rcn-risky-behaviour", "rcn-teen-mental-health", "rcn-self-harm-teens", "rcn-sexual-consent-teens", "rcn-teen-relationships", "rcn-puberty-early-late", "rcn-physical-changes-puberty", "rcn-puberty-helping"] },
+  { code: "NL", name: "Netherlands Youth Institute (NJi)", country: "Netherlands", refs: ["nji-jongere-algemeen", "nji-jongere-structuur-grenzen", "nji-jongere-relatie-met-kind", "nji-jongere-stress-groepsdruk", "nji-gaat-het-goed-met-mijn-puber", "nji-seksuele-opvoeding-pubers", "nji-puberteit"] },
   { code: "SST", name: "Danish Health Authority (Sundhedsstyrelsen)", country: "Denmark", refs: ["sst-tf-teenager-i-trivsel", "sst-tf-du-goer-en-forskel", "sst-tf-tillid-og-respekt", "sst-tf-beloenning-konsekvenser", "sst-tf-til-diskussion", "sst-tf-vaer-nysgerrig", "sst-tf-forstaa-hjernen", "sst-tf-hjernens-udvikling", "sst-tf-relation-overvaagning", "sst-tf-hvornaar-bekymre"] },
-  { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-padres-adolescentes-relacion", "aep-comunicarnos-con-hijos", "aep-padres-adolescentes-situacion", "aep-entendiendo-cerebro", "aep-resiliencia-infancia-adolescencia", "aep-salud-mental-adolescencia"] },
-  { code: "1177", name: "1177", country: "Sweden", refs: ["1177-nar-barn-mar-psykiskt-daligt"] },
+  { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-padres-adolescentes-relacion", "aep-comunicarnos-con-hijos", "aep-padres-adolescentes-situacion", "aep-entendiendo-cerebro", "aep-resiliencia-infancia-adolescencia", "aep-salud-mental-adolescencia", "aep-educacion-sexual-adolescentes", "aep-pubertad-chicas", "aep-pubertad-chicos"] },
+  { code: "1177", name: "1177", country: "Sweden", refs: ["1177-nar-barn-mar-psykiskt-daligt", "1177-atstorningar", "1177-tonaringar-13-18-ar", "se-1177-pubertet-kroppen"] },
   { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-bonding-with-teenager", "hpb-nurturing-self-esteem", "hpb-14-ways-mental-wellbeing", "hpb-mindsg-my-child-teenager", "hpb-mindsg-teen-managing-emotions", "hpb-mindsg-teen-coping-with-stress", "hpb-mindsg-teen-transitions", "hpb-eating-disorders-teens"] },
   { code: "UNICEF", name: "UNICEF", country: "International", refs: ["unicef-11-tips-communicating-teen", "unicef-teen-meltdown", "unicef-teen-self-confidence", "unicef-mh-conversation-14-18"] },
-  { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-parenting-teens-introduction", "kidshealth-parenting-teens-boundaries", "kidshealth-parenting-teens-communication", "kidshealth-parenting-teens-relationships", "kidshealth-parenting-teens-quality-time", "kidshealth-parenting-teens-role-model", "kidshealth-parenting-teens-know-what-up-to", "kidshealth-parenting-teens-teenage-brain", "kidshealth-adolescent-brain-development", "kidshealth-eating-disorders", "kidshealth-self-harm"] },
+  { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-parenting-teens-introduction", "kidshealth-parenting-teens-boundaries", "kidshealth-parenting-teens-communication", "kidshealth-parenting-teens-relationships", "kidshealth-parenting-teens-quality-time", "kidshealth-parenting-teens-role-model", "kidshealth-parenting-teens-know-what-up-to", "kidshealth-parenting-teens-teenage-brain", "kidshealth-adolescent-brain-development", "kidshealth-eating-disorders", "kidshealth-self-harm", "kidshealth-talk-child-about-sex"] },
 ];
 
 export const { BODY, bodiesOf, refsOf, labelFor } = helpers(BODIES);
@@ -136,7 +137,9 @@ export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: str
 
 // Signposts: links to each body's own pages for what this site doesn't restate (components/Signpost.astro).
 export const SIGNPOSTS: TopicModule<BodyCode, Section>["signposts"] = [
-  {"section": "help", "kind": "mentalhealth", "says": {"NHS": ["nhs-emm-childrens-mental-health", "nhs-eating-disorders-advice-parents", "nhs-self-harm-help-someone"], "HSE": ["hse-depression-children-teenagers", "hse-help-someone-who-self-harms"], "AAP": ["aap-teen-mental-health-signs", "aap-self-harm", "aap-eating-disorders"], "CPS": ["cps-mental-health"], "RCN": ["rcn-teen-mental-health", "rcn-self-harm-teens"], "NL": ["nji-gaat-het-goed-met-mijn-puber"], "SST": ["sst-tf-hvornaar-bekymre"], "AEP": ["aep-salud-mental-adolescencia"], "1177": ["1177-nar-barn-mar-psykiskt-daligt"], "UNICEF": ["unicef-mh-conversation-14-18"], "KH": ["kidshealth-eating-disorders", "kidshealth-self-harm"], "HPB": ["hpb-eating-disorders-teens"]}},
+  {"section": "help", "kind": "mentalhealth", "says": {"NHS": ["nhs-emm-childrens-mental-health", "nhs-eating-disorders-advice-parents", "nhs-self-harm-help-someone"], "HSE": ["hse-depression-children-teenagers", "hse-help-someone-who-self-harms", "hse-eating-disorders"], "AAP": ["aap-teen-mental-health-signs", "aap-self-harm", "aap-eating-disorders"], "CPS": ["cps-mental-health"], "RCN": ["rcn-teen-mental-health", "rcn-self-harm-teens"], "NL": ["nji-gaat-het-goed-met-mijn-puber"], "SST": ["sst-tf-hvornaar-bekymre"], "AEP": ["aep-salud-mental-adolescencia"], "1177": ["1177-nar-barn-mar-psykiskt-daligt", "1177-atstorningar"], "UNICEF": ["unicef-mh-conversation-14-18"], "KH": ["kidshealth-eating-disorders", "kidshealth-self-harm"], "HPB": ["hpb-eating-disorders-teens"]}},
+  {"section": "help", "kind": "sexrelationships", "says": {"HSE": ["hse-talking-growing-up"], "AAP": ["aap-teens-choices-about-sex"], "RCN": ["rcn-sexual-consent-teens", "rcn-teen-relationships"], "NL": ["nji-seksuele-opvoeding-pubers"], "AEP": ["aep-educacion-sexual-adolescentes"], "1177": ["1177-tonaringar-13-18-ar"], "KH": ["kidshealth-talk-child-about-sex"]}},
+  {"section": "help", "kind": "puberty", "says": {"NHS": ["nhs-early-delayed-puberty"], "HSE": ["hse-talking-growing-up", "hse-early-delayed-puberty"], "RCN": ["rcn-puberty-early-late", "rcn-physical-changes-puberty", "rcn-puberty-helping"], "NL": ["nji-puberteit"], "AEP": ["aep-pubertad-chicas", "aep-pubertad-chicos"], "1177": ["se-1177-pubertet-kroppen"]}},
 ];
 
 /** This topic, for the age page (themes.ts, and the 13–17 years page when it is built). */
@@ -250,6 +253,11 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "hpb-mindsg-teen-coping-with-stress", body: "HPB", flag: "no date shown" },
   { ref: "hpb-mindsg-teen-transitions", body: "HPB", flag: "no date shown" },
   { ref: "hpb-eating-disorders-teens", body: "HPB", flag: "no date shown" },
+  { ref: "nji-seksuele-opvoeding-pubers", body: "NL", flag: "no date shown" },
+  { ref: "aep-educacion-sexual-adolescentes", body: "AEP", flag: "no date shown" },
+  { ref: "nji-puberteit", body: "NL", flag: "no date shown" },
+  { ref: "aep-pubertad-chicas", body: "AEP", flag: "no date shown" },
+  { ref: "aep-pubertad-chicos", body: "AEP", flag: "no date shown" },
 ];
 
 // References this module cites that references.json doesn't hold yet (owner's copies saved and checksummed

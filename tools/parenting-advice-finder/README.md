@@ -9,6 +9,13 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (19 Dec 2026)
 
+- **Teenagers, 13 to 17 years, round 2 (19 Dec 2026, branch `parenting-13-18y-round2`, not merged yet; owner's ask of
+  12:11 UTC; on substances, "I think you can keep it", 12:51 UTC):** two new topics, eating and body image
+  (`web/eating-13-17y.ts`, 38 points) and teeth (`web/teeth-13-17y.ts`, 27 points), from 18 pages saved 19 Dec 2026
+  (ledger `parenting/13-18y/saved-E.tsv`; 3 Singapore HPB pages blocked) and copies filed for 5–12 years; independent
+  checks applied. Signposts under When to get help for sex, relationships and consent, and for puberty, each saying it
+  is outside this page's scope. Alcohol, smoking, vaping and drugs stays a topic. Next: the owner's merge; then
+  `.FILED` markers for the 18 new copies.
 - **Footnotes (19 Dec 2026, site change, pushed on the owner's card tap of 12:35 UTC):** on age pages, `†` after a
   translated body's name and `*` after "The same advice is given for" replace two lines repeated under hundreds of
   points; each note is written once under "About this page and its sources" and a tap shows it in place.
@@ -24,10 +31,10 @@ First topic: crying, 0 to 3 months.
   Singapore's 8 large HPB copies read 19 Dec 2026 (owner's ask): six MindSG pages now count on the lines of their
   teen age panels, its eating disorders page is in the mental health signpost, and its screen-use hub (teaser cards
   only) is not used; independent check applied (sleep "breakfast and regular meals" split in two). Live since
-  19 Dec 2026 (PR 44, merged 11:41 UTC on the owner's card tap); `.FILED` markers made for the 7 cited HPB copies. Open, owner's call: the topics left out (sex, relationships and consent; puberty; eating and body image; teeth);
+  19 Dec 2026 (PR 44, merged 11:41 UTC on the owner's card tap); `.FILED` markers made for the 7 cited HPB copies. Open, owner's call:
   whether single-author pages and expert interviews on a body's site (UNICEF, AAP) count as the body's (counted, and
   listed in each check); KidsHealth NZ's "if you choose to supply" alcohol guidance at 15 to 17 (a note on R9, not
-  "Bodies differ"); a signpost on substance use; the Ireland HSE exam page (counted on its own lines only); pages worth saving (Raising Children Network on part-time work and friendships, AAP driving,
+  "Bodies differ"); the Ireland HSE exam page (counted on its own lines only); pages worth saving (Raising Children Network on part-time work and friendships, AAP driving,
   AEP bike helmets and sport, NJi performance pressure).
 - **5 to 12 years, two more topics: live since 18 Dec 2026 (PR 42, merged on the owner's card tap; owner's card
   "Both, eating first"):** eating and mealtimes (`web/eating-5-12y.ts`, 29 points, independent check applied) and
