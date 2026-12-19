@@ -32,7 +32,7 @@ visitors build their own day and see how it measures up. Live at https://halfbak
   tables (recipes usable today depend on the tables loaded: UK default 30 of 46, US 22, EU 4), and whether to cap
   recipes per day (the first UK option with recipes on had 5 recipes).
 
-- **Status:** beta; the Blended table is alpha. Food data defaults to Blended plus the standard's own table (UK
+- **Current state:** the Blended table carries its own Early version caveat. Food data defaults to Blended plus the standard's own table (UK
   CoFID, EU BLS 4.0, US USDA); tick boxes add others. "Suggest a combination / Suggest another" adds one option per
   press, all compared at the bottom; "Only combinations that include a recipe" uses 67 published recipes (55 NHS, 12 Canada's food guide)
   (`RECIPES-DESIGN.md`), each linked, with cited food-safety steps (`pipeline/recipes/safety.json`).
