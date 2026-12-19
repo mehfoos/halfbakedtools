@@ -1,0 +1,139 @@
+{
+  "id": "nhs-asaro-potato-pottage",
+  "title": "Asaro potato porridge",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-asaro-mpoto-mpoto-potato-casserole-pottage",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170106",
+      "alt": [
+        "blend:ciqual-20151"
+      ],
+      "grams": 45,
+      "state": "raw",
+      "measure": {
+        "text": "1 scotch bonnet pepper",
+        "usda": 170106,
+        "portion": "pepper",
+        "portionGrams": 45,
+        "count": 1,
+        "assume": "scotch bonnet taken as USDA's red hot chilli pepper"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium chopped onion",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 238,
+      "state": "raw",
+      "measure": {
+        "text": "2 red bell peppers, deseeded and chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-463",
+      "alt": [
+        "cnf:2240",
+        "ciqual:4101",
+        "frida:714",
+        "bls:k420100"
+      ],
+      "grams": 425,
+      "state": "raw",
+      "measure": {
+        "text": "425g sweet potato, peeled and cut into cubes"
+      }
+    },
+    {
+      "food": "cofid:13-489",
+      "grams": 425,
+      "state": "raw",
+      "measure": {
+        "text": "425g white potato, peeled and cut into cubes"
+      }
+    },
+    {
+      "food": "blend:ciqual-16150",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons red palm oil",
+        "usda": 171015,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2,
+        "assume": "the tables have refined palm oil only; red (unrefined) palm oil has much more carotene, so vitamin A is understated"
+      }
+    },
+    {
+      "food": "usda:168421",
+      "alt": [
+        "cofid:13-234"
+      ],
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "80g kale, washed"
+      }
+    },
+    {
+      "food": "blend:egg",
+      "grams": 200,
+      "state": "cooked",
+      "measure": {
+        "text": "4 hard-boiled eggs, peeled",
+        "usda": 173424,
+        "portion": "large",
+        "portionGrams": 50,
+        "count": 4,
+        "assume": "size not given: USDA's only whole hard-boiled egg weight (large)"
+      }
+    }
+  ],
+  "steps": [
+    "Blend the scotch bonnet, onion and red peppers with the 300ml water to a smooth paste.",
+    "Pour into a large pot with both potatoes, the palm oil, stock cube (and crayfish, if using), add water to cover the potatoes by about 3cm, cover and boil on a medium-low heat for about 20 minutes until soft.",
+    "Crush the potatoes gently into the sauce, stir in the kale for 3 to 5 minutes, then add the hard-boiled eggs and serve hot."
+  ],
+  "notCounted": [
+    {
+      "text": "300ml water",
+      "why": "water"
+    },
+    {
+      "text": "1 tablespoon ground crayfish (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "1 small (5g) lower-salt stock cube",
+      "why": "stock cube: kind not given, and no table holds lower-salt stock cubes",
+      "diet": "meat"
+    }
+  ]
+}

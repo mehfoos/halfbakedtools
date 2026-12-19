@@ -1,0 +1,102 @@
+{
+  "id": "nhs-healthier-full-english-breakfast",
+  "title": "Healthier full English breakfast",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-healthier-full-english-breakfast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:19-499",
+      "grams": 55.2,
+      "state": "cooked",
+      "measure": {
+        "text": "4 lean back bacon rashers, fat trimmed",
+        "usda": 168383,
+        "portion": "slice",
+        "portionGrams": 13.8,
+        "count": 4,
+        "assume": "taken as CoFID's grilled, fat-trimmed back bacon; a rasher weighed as USDA's cooked slice of Canadian bacon (the closest cut USDA weighs)"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 984,
+      "state": "raw",
+      "measure": {
+        "text": "8 tomatoes, halved",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 8,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 250,
+      "state": "raw",
+      "measure": {
+        "text": "250g closed-cup mushrooms, washed and thickly sliced",
+        "assume": "closed-cup mushrooms taken as white mushrooms"
+      }
+    },
+    {
+      "food": "cofid:13-535",
+      "grams": 420,
+      "state": "as sold",
+      "measure": {
+        "text": "420g reduced-salt and sugar baked beans in tomato sauce"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tsp vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 176,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "4 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    }
+  ],
+  "steps": [
+    "Grill the bacon and halved tomatoes for 5 to 6 minutes, turning the bacon once. Meanwhile simmer the mushrooms in the water for 5 minutes and heat the beans.",
+    "Fry the eggs in the oil in a non-stick pan over a medium heat for about 2 minutes, then set the tops under the grill.",
+    "Share everything between 4 plates, season with pepper and serve."
+  ],
+  "notCounted": [
+    {
+      "text": "50ml cold water",
+      "why": "water"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

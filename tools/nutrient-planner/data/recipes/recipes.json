@@ -1,6 +1,139 @@
 {
  "recipes": [
   {
+   "id": "hc-caprese-muffin-tin-frittatas",
+   "title": "Caprese muffin-tin frittatas",
+   "servings": 6,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "hc-caprese-muffin-tin-frittatas",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/caprese-muffin-tin-frittatas.html"
+   },
+   "ingredients": [
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 264,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "6 eggs",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 6,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:skimmed-milk",
+     "alt": [
+      "blend:skimmed-milk-2",
+      "usda:173432",
+      "frida:1596",
+      "fineli:29211",
+      "bls:m113100",
+      "cofid:12-307",
+      "ciqual:19051",
+      "bls:m111100"
+     ],
+     "name": "Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim)",
+     "grams": 88.0,
+     "state": "as sold",
+     "measure": {
+      "text": "85 mL (⅓ cup) skim milk or unsweetened fortified plant-based beverages",
+      "usda": 173432,
+      "portion": "cup",
+      "portionGrams": 245,
+      "ml": 85,
+      "assume": "skim milk (the first named)"
+     }
+    },
+    {
+     "food": "blend:cnf-214",
+     "alt": [
+      "cnf:214",
+      "frida:417"
+     ],
+     "name": "Salt, table",
+     "grams": 2.4,
+     "state": "as sold",
+     "measure": {
+      "text": "2 mL (½ tsp) salt",
+      "usda": 173468,
+      "portion": "tsp",
+      "portionGrams": 6,
+      "ml": 2
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 246,
+     "state": "raw",
+     "measure": {
+      "text": "2 tomatoes, diced",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:171244",
+     "alt": [],
+     "name": "Cheese, mozzarella, low moisture, part-skim",
+     "grams": 59.7,
+     "state": "as sold",
+     "measure": {
+      "text": "125 mL (½ cup) grated lower fat mozzarella cheese",
+      "usda": 171244,
+      "portion": "cup, shredded",
+      "portionGrams": 113,
+      "ml": 125,
+      "assume": "lower fat mozzarella taken as USDA's low-moisture part-skim mozzarella"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oven to 200C (400F) and lightly spray or paper-line 6 muffin tins.",
+    "Whisk the eggs, milk, salt and pepper, then whisk in the tomatoes and basil; share the batter between the tins and top each with a tablespoon of cheese.",
+    "Bake for about 15 minutes, until the eggs reach 74C (165F) inside, and cool for 3 to 5 minutes before serving."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 mL (½ tsp) pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "5 mL (1 tsp) dried basil",
+     "why": "herb"
+    }
+   ]
+  },
+  {
    "id": "hc-carrot-ginger-lentil-soup",
    "title": "Carrot ginger lentil soup",
    "servings": 6,
@@ -1803,6 +1936,186 @@
    ]
   },
   {
+   "id": "nhs-asaro-potato-pottage",
+   "title": "Asaro potato porridge",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-asaro-mpoto-mpoto-potato-casserole-pottage",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/asaro-mpoto-mpoto-potato-casserole-pottage/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170106",
+     "alt": [
+      "blend:ciqual-20151",
+      "ciqual:20151",
+      "frida:808"
+     ],
+     "name": "Peppers, hot chili, red, raw",
+     "grams": 45,
+     "state": "raw",
+     "measure": {
+      "text": "1 scotch bonnet pepper",
+      "usda": 170106,
+      "portion": "pepper",
+      "portionGrams": 45,
+      "count": 1,
+      "assume": "scotch bonnet taken as USDA's red hot chilli pepper"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium chopped onion",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 238,
+     "state": "raw",
+     "measure": {
+      "text": "2 red bell peppers, deseeded and chopped",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-463",
+     "alt": [
+      "cnf:2240",
+      "ciqual:4101",
+      "frida:714",
+      "bls:k420100"
+     ],
+     "name": "Sweet potato, raw, flesh only",
+     "grams": 425,
+     "state": "raw",
+     "measure": {
+      "text": "425g sweet potato, peeled and cut into cubes"
+     }
+    },
+    {
+     "food": "cofid:13-489",
+     "alt": [],
+     "name": "Potatoes, old, raw, flesh only",
+     "grams": 425,
+     "state": "raw",
+     "measure": {
+      "text": "425g white potato, peeled and cut into cubes"
+     }
+    },
+    {
+     "food": "blend:ciqual-16150",
+     "alt": [
+      "ciqual:16150",
+      "bls:q150000"
+     ],
+     "name": "Palm oil, refined",
+     "grams": 9.0,
+     "state": "as sold",
+     "measure": {
+      "text": "2 teaspoons red palm oil",
+      "usda": 171015,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 2,
+      "assume": "the tables have refined palm oil only; red (unrefined) palm oil has much more carotene, so vitamin A is understated"
+     }
+    },
+    {
+     "food": "usda:168421",
+     "alt": [
+      "cofid:13-234"
+     ],
+     "name": "Kale, raw",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "80g kale, washed"
+     }
+    },
+    {
+     "food": "blend:egg",
+     "alt": [
+      "usda:173424",
+      "cofid:12-940"
+     ],
+     "name": "Eggs (hard-boiled)",
+     "grams": 200,
+     "state": "cooked",
+     "measure": {
+      "text": "4 hard-boiled eggs, peeled",
+      "usda": 173424,
+      "portion": "large",
+      "portionGrams": 50,
+      "count": 4,
+      "assume": "size not given: USDA's only whole hard-boiled egg weight (large)"
+     }
+    }
+   ],
+   "steps": [
+    "Blend the scotch bonnet, onion and red peppers with the 300ml water to a smooth paste.",
+    "Pour into a large pot with both potatoes, the palm oil, stock cube (and crayfish, if using), add water to cover the potatoes by about 3cm, cover and boil on a medium-low heat for about 20 minutes until soft.",
+    "Crush the potatoes gently into the sauce, stir in the kale for 3 to 5 minutes, then add the hard-boiled eggs and serve hot."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "300ml water",
+     "why": "water"
+    },
+    {
+     "text": "1 tablespoon ground crayfish (optional)",
+     "why": "optional in the recipe"
+    },
+    {
+     "text": "1 small (5g) lower-salt stock cube",
+     "why": "stock cube: kind not given, and no table holds lower-salt stock cubes"
+    }
+   ]
+  },
+  {
    "id": "nhs-avocado-cheese-toast",
    "title": "Mashed avocado cheese on toast",
    "servings": 4,
@@ -1891,6 +2204,317 @@
    "notCounted": [
     {
      "text": "1 pinch of ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-baked-potatoes-with-mince",
+   "title": "Baked potatoes with mince",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-baked-potatoes-with-mince",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/baked-potatoes-with-mince/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170028",
+     "alt": [
+      "cofid:13-489"
+     ],
+     "name": "Potatoes, white, flesh and skin, raw",
+     "grams": 1476,
+     "state": "raw",
+     "measure": {
+      "text": "4 baking potato, scrubbed clean",
+      "usda": 170028,
+      "portion": "large (3\" to 4-1/4\" dia.)",
+      "portionGrams": 369,
+      "count": 4,
+      "assume": "size not given: baking potatoes taken as USDA's large potato"
+     }
+    },
+    {
+     "food": "usda:171790",
+     "alt": [],
+     "name": "Beef, ground, 95% lean meat / 5% fat, raw",
+     "grams": 250,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "250g extra-lean minced beef",
+      "assume": "extra-lean taken as USDA's 95% lean beef mince"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small onion, finely chopped",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 3,
+     "state": "raw",
+     "measure": {
+      "text": "1 garlic clove, crushed",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 40,
+     "state": "raw",
+     "measure": {
+      "text": "1 handful cup or button mushrooms, finely chopped",
+      "count": 1,
+      "rule": "handful",
+      "assume": "cup or button mushrooms taken as white mushrooms"
+     }
+    },
+    {
+     "food": "cofid:13-531",
+     "alt": [],
+     "name": "Tomato puree",
+     "grams": 5.3,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teapsoon tomato purée",
+      "usda": 170459,
+      "portion": "tbsp",
+      "portionGrams": 16,
+      "count": 1,
+      "unit": "tsp",
+      "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+     }
+    },
+    {
+     "food": "blend:lettuce",
+     "alt": [
+      "usda:169247",
+      "afcd:f005191",
+      "cnf:2116",
+      "ciqual:20171",
+      "frida:600",
+      "fineli:34233",
+      "bls:g107100"
+     ],
+     "name": "Lettuce (cos)",
+     "grams": 40,
+     "state": "raw",
+     "measure": {
+      "text": "1 handful shredded lettuce leaves",
+      "count": 1,
+      "rule": "handful",
+      "assume": "kind not given: cos lettuce"
+     }
+    },
+    {
+     "food": "ciqual:20238",
+     "alt": [],
+     "name": "Red onion, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium red onion, sliced",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1,
+      "assume": "weighed as USDA's medium onion"
+     }
+    },
+    {
+     "food": "blend:cofid-13-519",
+     "alt": [
+      "cofid:13-519",
+      "kfcdb:f1860010000a"
+     ],
+     "name": "Tomatoes, cherry, raw",
+     "grams": 40,
+     "state": "raw",
+     "measure": {
+      "text": "1 handful cherry tomatoes",
+      "count": 1,
+      "rule": "handful"
+     }
+    }
+   ],
+   "steps": [
+    "Bake the pricked potatoes at 200C (180C fan, gas 6) for about 1 hour until soft in the middle (or microwave them).",
+    "Meanwhile brown the mince in a large pan, a handful at a time; add the onion and garlic for 1 minute, then the mushrooms, stock and purée, and simmer part-covered for 20 to 25 minutes.",
+    "Split the potatoes, fill with the mince and serve with the lettuce, red onion and tomato salad."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "mince",
+     "text": "Don't serve burgers or mince rare or pink.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "100ml reduced-salt vegetable stock",
+     "why": "stock: no table holds made-up stock"
+    }
+   ]
+  },
+  {
+   "id": "nhs-baked-tomatoes-on-toast",
+   "title": "Baked tomatoes on toast",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-baked-tomatoes-on-toast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/baked-tomatoes-on-toast/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 984,
+     "state": "raw",
+     "measure": {
+      "text": "8 tomatoes, halved",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 8,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:cofid-13-519",
+     "alt": [
+      "cofid:13-519",
+      "kfcdb:f1860010000a"
+     ],
+     "name": "Tomatoes, cherry, raw",
+     "grams": 120,
+     "state": "raw",
+     "measure": {
+      "text": "3 handfuls cherry tomatoes, halved",
+      "count": 3,
+      "rule": "handful"
+     }
+    },
+    {
+     "food": "usda:174928",
+     "alt": [
+      "ciqual:7500"
+     ],
+     "name": "Bread, crumbs, dry, grated, plain",
+     "grams": 13.5,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tablespoons white or wholemeal dried breadcrumbs",
+      "usda": 174928,
+      "portion": "cup",
+      "portionGrams": 108,
+      "count": 2,
+      "unit": "tbsp",
+      "assume": "white (the first named), taken as USDA's plain dry breadcrumbs"
+     }
+    },
+    {
+     "food": "cofid:12-348",
+     "alt": [],
+     "name": "Cheese, Cheddar type, half fat",
+     "grams": 9.4,
+     "state": "as sold",
+     "measure": {
+      "text": "4 teaspoons reduced-fat hard cheese, finely grated",
+      "usda": 173439,
+      "portion": "cup, shredded",
+      "portionGrams": 113,
+      "count": 4,
+      "unit": "tsp",
+      "assume": "taken as half-fat Cheddar; spoon weight from USDA's cup of shredded low-fat Cheddar"
+     }
+    },
+    {
+     "food": "cofid:11-981",
+     "alt": [
+      "usda:172688"
+     ],
+     "name": "Wholemeal bread",
+     "grams": 128,
+     "state": "as sold",
+     "measure": {
+      "text": "4 slices wholemeal bread",
+      "usda": 172688,
+      "portion": "slice",
+      "portionGrams": 32,
+      "count": 4,
+      "assume": "USDA's slice of whole-wheat bread"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oven to 190C (170C fan, gas 5). Put the tomatoes cut side up on a baking sheet, sprinkle with the herbs (and chives, if using), season with pepper and bake for 10 minutes.",
+    "Sprinkle over the breadcrumbs and cheese and bake for 5 minutes more.",
+    "Meanwhile toast the bread, then top each slice with the baked tomatoes."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 teaspoon dried mixed herbs",
+     "why": "herb"
+    },
+    {
+     "text": "2 teaspoons fresh chives, chopped (optional)",
+     "why": "herb, optional"
+    },
+    {
+     "text": "1 pinch ground black pepper",
      "why": "seasoning"
     }
    ]
@@ -3669,6 +4293,212 @@
    ]
   },
   {
+   "id": "nhs-easy-vegetable-soup",
+   "title": "Classic vegetable soup",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-easy-vegetable-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/easy-vegetable-soup/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium onion, peeled and chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 122,
+     "state": "raw",
+     "measure": {
+      "text": "2 carrots, chopped",
+      "usda": 170393,
+      "portion": "medium",
+      "portionGrams": 61,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169246",
+     "alt": [
+      "cofid:13-624"
+     ],
+     "name": "Leeks, (bulb and lower leaf-portion), raw",
+     "grams": 89,
+     "state": "raw",
+     "measure": {
+      "text": "1 leek, sliced",
+      "usda": 169246,
+      "portion": "leek",
+      "portionGrams": 89,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:celery",
+     "alt": [
+      "usda:169988",
+      "cofid:13-636",
+      "afcd:f002390",
+      "cnf:2386",
+      "frida:13",
+      "fineli:339",
+      "kfcdb:f1070000000a"
+     ],
+     "name": "Celery",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "2 celery sticks, sliced",
+      "usda": 169988,
+      "portion": "stalk, medium (7-1/2\" - 8\" long)",
+      "portionGrams": 40,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 400,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tin chopped tomatoes or 400g passata",
+      "count": 1,
+      "rule": "tin",
+      "assume": "chopped tomatoes (the first named); size not given: a standard 400g tin"
+     }
+    },
+    {
+     "food": "cofid:13-531",
+     "alt": [],
+     "name": "Tomato puree",
+     "grams": 16,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon tomato purée",
+      "usda": 170459,
+      "portion": "tbsp",
+      "portionGrams": 16,
+      "count": 1,
+      "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+     }
+    },
+    {
+     "food": "cofid:13-143",
+     "alt": [
+      "usda:170010",
+      "fineli:34244"
+     ],
+     "name": "Peas, sugar-snap, raw",
+     "grams": 50,
+     "state": "raw",
+     "measure": {
+      "text": "50g sugar snap peas or green beans, sliced",
+      "assume": "sugar snap peas (the first named)"
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 50,
+     "state": "raw",
+     "measure": {
+      "text": "50g frozen peas"
+     }
+    },
+    {
+     "food": "blend:u168927",
+     "alt": [
+      "cofid:11-716",
+      "usda:168927",
+      "cnf:4522",
+      "ciqual:9810",
+      "frida:305"
+     ],
+     "name": "Pasta, dry, unenriched",
+     "grams": 40,
+     "state": "dry",
+     "measure": {
+      "text": "40g dried pasta shapes",
+      "assume": "taken as dried pasta, weighed dry"
+     }
+    }
+   ],
+   "steps": [
+    "Fry the onion, carrots, leek and celery gently in the oil in a large saucepan for 3 or 4 minutes.",
+    "Add the tomatoes, purée, sugar snap peas or beans, frozen peas and stock; bring to the boil, then add the pasta, herbs and pepper.",
+    "Simmer for about 15 minutes, stirring often, until the pasta is cooked. Leave to cool for a few minutes before serving."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1L reduced-salt vegetable stock",
+     "why": "stock: no table holds made-up stock"
+    },
+    {
+     "text": "1.5 teaspoon dried mixed herbs",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "nhs-eggs-paprika",
    "title": "Eggs paprika",
    "servings": 4,
@@ -4113,6 +4943,150 @@
     {
      "text": "4 tablespoons zero-fat Greek-style yoghurt",
      "why": "no published weight for a tablespoon of fat-free Greek yoghurt"
+    }
+   ]
+  },
+  {
+   "id": "nhs-fruity-french-toast",
+   "title": "Fruity French toast",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-fruity-french-toast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/fruity-french-toast/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:172680",
+     "alt": [],
+     "name": "Bread, raisin, enriched",
+     "grams": 104,
+     "state": "as sold",
+     "measure": {
+      "text": "4 slices fruit bread",
+      "usda": 172680,
+      "portion": "slice",
+      "portionGrams": 26,
+      "count": 4,
+      "assume": "fruit bread taken as USDA's raisin bread"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 44,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "1 egg",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:u173441",
+     "alt": [
+      "usda:173441",
+      "afcd:f005614",
+      "kfcdb:m0090040009a"
+     ],
+     "name": "Milk, fluid, 1% fat, without added vitamin A and vitamin D",
+     "grams": 154.7,
+     "state": "as sold",
+     "measure": {
+      "text": "150ml 1% fat milk",
+      "usda": 173441,
+      "portion": "cup",
+      "portionGrams": 244,
+      "ml": 150
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 2.2,
+     "state": "as sold",
+     "measure": {
+      "text": "1/2 teaspoon vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 0.5,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "blend:banana",
+     "alt": [
+      "usda:173944",
+      "cofid:14-318",
+      "cnf:1704",
+      "frida:3",
+      "fineli:11049",
+      "bls:f503100",
+      "kfcdb:h0370000000a",
+      "japan:07107"
+     ],
+     "name": "Bananas",
+     "grams": 472,
+     "state": "raw",
+     "measure": {
+      "text": "4 bananas, peeled and sliced",
+      "usda": 173944,
+      "portion": "medium (7\" to 7-7/8\" long)",
+      "portionGrams": 118,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "frida:1831",
+     "alt": [
+      "afcd:f009881"
+     ],
+     "name": "Mixed berries. frozen",
+     "grams": 200,
+     "state": "raw",
+     "measure": {
+      "text": "200g defrosted frozen summer berries, or forest fruits",
+      "assume": "taken as frozen mixed berries"
+     }
+    }
+   ],
+   "steps": [
+    "Cut the bread slices in half diagonally. Beat the egg, milk and vanilla in a shallow dish and soak the bread for 2 to 3 minutes, turning once.",
+    "Cook the soaked bread in the oil in a hot non-stick frying pan for 1 to 2 minutes a side, until set and golden.",
+    "Share between 4 plates, slice the bananas over and serve with the thawed berries."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 teaspoon vanilla extract",
+     "why": "flavouring"
     }
    ]
   },
@@ -4662,6 +5636,326 @@
     {
      "text": "4 wholemeal rolls (optional)",
      "why": "optional, served alongside"
+    }
+   ]
+  },
+  {
+   "id": "nhs-healthier-full-english-breakfast",
+   "title": "Healthier full English breakfast",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-healthier-full-english-breakfast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/healthier-full-english-breakfast/"
+   },
+   "ingredients": [
+    {
+     "food": "cofid:19-499",
+     "alt": [],
+     "name": "Bacon rashers, back, fat trimmed, grilled",
+     "grams": 55.2,
+     "state": "cooked",
+     "measure": {
+      "text": "4 lean back bacon rashers, fat trimmed",
+      "usda": 168383,
+      "portion": "slice",
+      "portionGrams": 13.8,
+      "count": 4,
+      "assume": "taken as CoFID's grilled, fat-trimmed back bacon; a rasher weighed as USDA's cooked slice of Canadian bacon (the closest cut USDA weighs)"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 984,
+     "state": "raw",
+     "measure": {
+      "text": "8 tomatoes, halved",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 8,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 250,
+     "state": "raw",
+     "measure": {
+      "text": "250g closed-cup mushrooms, washed and thickly sliced",
+      "assume": "closed-cup mushrooms taken as white mushrooms"
+     }
+    },
+    {
+     "food": "cofid:13-535",
+     "alt": [],
+     "name": "Baked beans, canned in tomato sauce, reduced sugar, reduced salt",
+     "grams": 420,
+     "state": "as sold",
+     "measure": {
+      "text": "420g reduced-salt and sugar baked beans in tomato sauce"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tsp vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 176,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "4 eggs",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    }
+   ],
+   "steps": [
+    "Grill the bacon and halved tomatoes for 5 to 6 minutes, turning the bacon once. Meanwhile simmer the mushrooms in the water for 5 minutes and heat the beans.",
+    "Fry the eggs in the oil in a non-stick pan over a medium heat for about 2 minutes, then set the tops under the grill.",
+    "Share everything between 4 plates, season with pepper and serve."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "50ml cold water",
+     "why": "water"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-herby-pasta-with-veg",
+   "title": "Herby pasta with veg",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-herby-pasta-with-veg",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/herby-pasta-with-veg/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:u168927",
+     "alt": [
+      "cofid:11-716",
+      "usda:168927",
+      "cnf:4522",
+      "ciqual:9810",
+      "frida:305"
+     ],
+     "name": "Pasta, dry, unenriched",
+     "grams": 250,
+     "state": "dry",
+     "measure": {
+      "text": "250g pasta (any shape)",
+      "assume": "taken as dried pasta, weighed dry"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170005",
+     "alt": [
+      "cofid:13-352"
+     ],
+     "name": "Spring onions, raw",
+     "grams": 75,
+     "state": "raw",
+     "measure": {
+      "text": "5 spring onions, trimmed and chopped",
+      "usda": 170005,
+      "portion": "medium (4-1/8\" long)",
+      "portionGrams": 15,
+      "count": 5,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-143",
+     "alt": [
+      "usda:170010",
+      "fineli:34244"
+     ],
+     "name": "Peas, sugar-snap, raw",
+     "grams": 100,
+     "state": "raw",
+     "measure": {
+      "text": "100g sugar-snap peas or green beans, sliced",
+      "assume": "sugar snap peas (the first named)"
+     }
+    },
+    {
+     "food": "cofid:13-502",
+     "alt": [],
+     "name": "Broccoli, green, raw",
+     "grams": 200,
+     "state": "raw",
+     "measure": {
+      "text": "200g broccoli, broken into small florets"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 pepper (any colour), deseeded and chopped",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "colour not given: red; size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 75,
+     "state": "raw",
+     "measure": {
+      "text": "75g peas (defrosted, if frozen)",
+      "assume": "taken as frozen peas"
+     }
+    },
+    {
+     "food": "blend:cofid-13-519",
+     "alt": [
+      "cofid:13-519",
+      "kfcdb:f1860010000a"
+     ],
+     "name": "Tomatoes, cherry, raw",
+     "grams": 120,
+     "state": "raw",
+     "measure": {
+      "text": "3 handfuls cherry tomatoes, halved",
+      "count": 3,
+      "rule": "handful"
+     }
+    },
+    {
+     "food": "cofid:12-538",
+     "alt": [],
+     "name": "Cheese, spreadable, medium fat, soft, white",
+     "grams": 200,
+     "state": "as sold",
+     "measure": {
+      "text": "200g lower-fat soft cheese with garlic and herbs",
+      "assume": "taken as plain medium-fat soft cheese; the garlic and herbs are not counted"
+     }
+    },
+    {
+     "food": "blend:milk",
+     "alt": [
+      "usda:172205",
+      "cofid:12-313"
+     ],
+     "name": "Semi-skimmed milk",
+     "grams": 52.0,
+     "state": "as sold",
+     "measure": {
+      "text": "50ml semi-skimmed milk",
+      "usda": 172205,
+      "portion": "cup",
+      "portionGrams": 246,
+      "ml": 50
+     }
+    }
+   ],
+   "steps": [
+    "Cook the pasta as the packet says, until just tender.",
+    "Meanwhile stir-fry the spring onions, sugar snap peas or beans, broccoli and pepper in the oil for 3 to 4 minutes, then stir in the peas and tomatoes and take off the heat.",
+    "Drain the pasta, keeping 2 tablespoons of its water; heat that water with the cheese, milk and lemon zest, whisking until smooth, then stir in the pasta and vegetables to heat through."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "zest of 1 lemon",
+     "why": "no weight given"
     }
    ]
   },
@@ -5616,6 +6910,169 @@
     {
      "text": "4 teaspoons lower-fat spread",
      "why": "no published teaspoon weight for a UK lower-fat spread (about 1 teaspoon a serving)"
+    }
+   ]
+  },
+  {
+   "id": "nhs-pancakes-tomato-mushrooms",
+   "title": "Flippin' tasty tomato pancakes",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pancakes-with-tomato-and-mushrooms",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/pancakes-with-tomato-and-mushrooms/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:u169761",
+     "alt": [
+      "usda:169761",
+      "kfcdb:a0160080005a"
+     ],
+     "name": "Wheat flour, white, all-purpose, unenriched",
+     "grams": 100,
+     "state": "as sold",
+     "measure": {
+      "text": "100g plain flour",
+      "assume": "USDA's unenriched white flour (UK flour is fortified differently)"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 44,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "1 egg",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:u170886",
+     "alt": [
+      "usda:170886",
+      "fineli:11736"
+     ],
+     "name": "Yoghurt, plain, low fat",
+     "grams": 45.9,
+     "state": "as sold",
+     "measure": {
+      "text": "3 tablespoons lower-fat natural yoghurt",
+      "usda": 170886,
+      "portion": "cup (8 fl oz)",
+      "portionGrams": 245,
+      "count": 3,
+      "unit": "tbsp",
+      "assume": "taken as low-fat plain yoghurt"
+     }
+    },
+    {
+     "food": "blend:u173441",
+     "alt": [
+      "usda:173441",
+      "afcd:f005614",
+      "kfcdb:m0090040009a"
+     ],
+     "name": "Milk, fluid, 1% fat, without added vitamin A and vitamin D",
+     "grams": 257.8,
+     "state": "as sold",
+     "measure": {
+      "text": "250ml 1%-fat milk",
+      "usda": 173441,
+      "portion": "cup",
+      "portionGrams": 244,
+      "ml": 250
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 200,
+     "state": "raw",
+     "measure": {
+      "text": "200g closed-cup mushrooms, sliced",
+      "assume": "closed-cup mushrooms taken as white mushrooms"
+     }
+    },
+    {
+     "food": "blend:cofid-13-519",
+     "alt": [
+      "cofid:13-519",
+      "kfcdb:f1860010000a"
+     ],
+     "name": "Tomatoes, cherry, raw",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "2 handfuls cherry tomatoes, halved",
+      "count": 2,
+      "rule": "handful"
+     }
+    }
+   ],
+   "steps": [
+    "Whisk the flour, egg, yoghurt and milk into a smooth batter.",
+    "Heat a few drops of oil in a non-stick frying pan, pour in a quarter of the batter and tilt to spread it; cook until set, flip and cook the other side. Make 4 pancakes and keep them warm.",
+    "Meanwhile simmer the mushrooms in the stock for 5 to 6 minutes, add the tomatoes for 2 to 3 minutes more, and serve on the pancakes."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "50ml reduced-salt vegetable or chicken stock",
+     "why": "stock: no table holds made-up stock"
+    },
+    {
+     "text": "1 teaspoon dried mixed herbs",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
     }
    ]
   },

@@ -1,0 +1,148 @@
+{
+  "id": "nhs-baked-potatoes-with-mince",
+  "title": "Baked potatoes with mince",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-baked-potatoes-with-mince",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170028",
+      "alt": [
+        "cofid:13-489"
+      ],
+      "grams": 1476,
+      "state": "raw",
+      "measure": {
+        "text": "4 baking potato, scrubbed clean",
+        "usda": 170028,
+        "portion": "large (3\" to 4-1/4\" dia.)",
+        "portionGrams": 369,
+        "count": 4,
+        "assume": "size not given: baking potatoes taken as USDA's large potato"
+      }
+    },
+    {
+      "food": "usda:171790",
+      "grams": 250,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "250g extra-lean minced beef",
+        "assume": "extra-lean taken as USDA's 95% lean beef mince"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, finely chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 garlic clove, crushed",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 40,
+      "state": "raw",
+      "measure": {
+        "text": "1 handful cup or button mushrooms, finely chopped",
+        "count": 1,
+        "rule": "handful",
+        "assume": "cup or button mushrooms taken as white mushrooms"
+      }
+    },
+    {
+      "food": "cofid:13-531",
+      "grams": 5.3,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teapsoon tomato purée",
+        "usda": 170459,
+        "portion": "tbsp",
+        "portionGrams": 16,
+        "count": 1,
+        "unit": "tsp",
+        "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+      }
+    },
+    {
+      "food": "blend:lettuce",
+      "grams": 40,
+      "state": "raw",
+      "measure": {
+        "text": "1 handful shredded lettuce leaves",
+        "count": 1,
+        "rule": "handful",
+        "assume": "kind not given: cos lettuce"
+      }
+    },
+    {
+      "food": "ciqual:20238",
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium red onion, sliced",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "weighed as USDA's medium onion"
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 40,
+      "state": "raw",
+      "measure": {
+        "text": "1 handful cherry tomatoes",
+        "count": 1,
+        "rule": "handful"
+      }
+    }
+  ],
+  "steps": [
+    "Bake the pricked potatoes at 200C (180C fan, gas 6) for about 1 hour until soft in the middle (or microwave them).",
+    "Meanwhile brown the mince in a large pan, a handful at a time; add the onion and garlic for 1 minute, then the mushrooms, stock and purée, and simmer part-covered for 20 to 25 minutes.",
+    "Split the potatoes, fill with the mince and serve with the lettuce, red onion and tomato salad."
+  ],
+  "notCounted": [
+    {
+      "text": "100ml reduced-salt vegetable stock",
+      "why": "stock: no table holds made-up stock",
+      "diet": "vegan"
+    }
+  ]
+}

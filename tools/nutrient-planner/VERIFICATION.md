@@ -47,6 +47,12 @@ The exact copies of the documents used for checking are kept in [`sources/`](../
   ingredient and not-counted lines compared word for word with the page's `recipeIngredient` in the owner's Chrome
   (both directions: none missing, none extra); all give "serves 4". Owner's copies' SHA-256 from the Drive download
   matched the value computed in the page.
+- Batches 15 and 16 (19 Dec 2026): `check_portions.py`, 323 portion weights checked (with three Canada recipes since
+  held back), 0 mismatches. The eight NHS recipes' ingredient and not-counted lines compared word for word with each
+  page's visible ingredient list in the owner's Chrome (both directions); the only difference: the tomato pancakes page
+  lists "1 teaspoon dried mixed herbs" and "1 pinch ground black pepper", which its `recipeIngredient` leaves out, so
+  both were added as not counted. All give "Serves 4". Caprese muffin-tin frittatas: lines compared both ways on the
+  Canada.ca page, "Servings 6". Owner's copies' SHA-256 taken from the Drive download.
 - Measures from NIST Handbook 44 (2026), Appendix C: 1 fl oz = 29.573 53 mL (p. C-16); 1 cup = 8 fl oz exactly,
   1 tablespoon = ½ fl oz = 3 teaspoons exactly, about 15 mL (p. C-26).
 - Food-safety quotes in `safety.json` found word for word on the FSA page and, for rice, in the "Rice" section of

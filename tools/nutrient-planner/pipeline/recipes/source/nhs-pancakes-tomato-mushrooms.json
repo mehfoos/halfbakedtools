@@ -1,0 +1,118 @@
+{
+  "id": "nhs-pancakes-tomato-mushrooms",
+  "title": "Flippin' tasty tomato pancakes",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pancakes-with-tomato-and-mushrooms",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u169761",
+      "grams": 100,
+      "state": "as sold",
+      "measure": {
+        "text": "100g plain flour",
+        "assume": "USDA's unenriched white flour (UK flour is fortified differently)"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 44,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "1 egg",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u170886",
+      "grams": 45.9,
+      "state": "as sold",
+      "measure": {
+        "text": "3 tablespoons lower-fat natural yoghurt",
+        "usda": 170886,
+        "portion": "cup (8 fl oz)",
+        "portionGrams": 245,
+        "count": 3,
+        "unit": "tbsp",
+        "assume": "taken as low-fat plain yoghurt"
+      }
+    },
+    {
+      "food": "blend:u173441",
+      "grams": 257.8,
+      "state": "as sold",
+      "measure": {
+        "text": "250ml 1%-fat milk",
+        "usda": 173441,
+        "portion": "cup",
+        "portionGrams": 244,
+        "ml": 250
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 200,
+      "state": "raw",
+      "measure": {
+        "text": "200g closed-cup mushrooms, sliced",
+        "assume": "closed-cup mushrooms taken as white mushrooms"
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 handfuls cherry tomatoes, halved",
+        "count": 2,
+        "rule": "handful"
+      }
+    }
+  ],
+  "steps": [
+    "Whisk the flour, egg, yoghurt and milk into a smooth batter.",
+    "Heat a few drops of oil in a non-stick frying pan, pour in a quarter of the batter and tilt to spread it; cook until set, flip and cook the other side. Make 4 pancakes and keep them warm.",
+    "Meanwhile simmer the mushrooms in the stock for 5 to 6 minutes, add the tomatoes for 2 to 3 minutes more, and serve on the pancakes."
+  ],
+  "notCounted": [
+    {
+      "text": "50ml reduced-salt vegetable or chicken stock",
+      "why": "stock: no table holds made-up stock",
+      "diet": "vegan"
+    },
+    {
+      "text": "1 teaspoon dried mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

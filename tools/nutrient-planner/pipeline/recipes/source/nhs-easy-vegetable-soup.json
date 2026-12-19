@@ -1,0 +1,165 @@
+{
+  "id": "nhs-easy-vegetable-soup",
+  "title": "Classic vegetable soup",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-easy-vegetable-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium onion, peeled and chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 122,
+      "state": "raw",
+      "measure": {
+        "text": "2 carrots, chopped",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169246",
+      "alt": [
+        "cofid:13-624"
+      ],
+      "grams": 89,
+      "state": "raw",
+      "measure": {
+        "text": "1 leek, sliced",
+        "usda": 169246,
+        "portion": "leek",
+        "portionGrams": 89,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:celery",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 celery sticks, sliced",
+        "usda": 169988,
+        "portion": "stalk, medium (7-1/2\" - 8\" long)",
+        "portionGrams": 40,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tin chopped tomatoes or 400g passata",
+        "count": 1,
+        "rule": "tin",
+        "assume": "chopped tomatoes (the first named); size not given: a standard 400g tin"
+      }
+    },
+    {
+      "food": "cofid:13-531",
+      "grams": 16,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon tomato purée",
+        "usda": 170459,
+        "portion": "tbsp",
+        "portionGrams": 16,
+        "count": 1,
+        "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+      }
+    },
+    {
+      "food": "cofid:13-143",
+      "alt": [
+        "usda:170010",
+        "fineli:34244"
+      ],
+      "grams": 50,
+      "state": "raw",
+      "measure": {
+        "text": "50g sugar snap peas or green beans, sliced",
+        "assume": "sugar snap peas (the first named)"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 50,
+      "state": "raw",
+      "measure": {
+        "text": "50g frozen peas"
+      }
+    },
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 40,
+      "state": "dry",
+      "measure": {
+        "text": "40g dried pasta shapes",
+        "assume": "taken as dried pasta, weighed dry"
+      }
+    }
+  ],
+  "steps": [
+    "Fry the onion, carrots, leek and celery gently in the oil in a large saucepan for 3 or 4 minutes.",
+    "Add the tomatoes, purée, sugar snap peas or beans, frozen peas and stock; bring to the boil, then add the pasta, herbs and pepper.",
+    "Simmer for about 15 minutes, stirring often, until the pasta is cooked. Leave to cool for a few minutes before serving."
+  ],
+  "notCounted": [
+    {
+      "text": "1L reduced-salt vegetable stock",
+      "why": "stock: no table holds made-up stock",
+      "diet": "vegan"
+    },
+    {
+      "text": "1.5 teaspoon dried mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

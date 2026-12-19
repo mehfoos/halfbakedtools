@@ -1,0 +1,138 @@
+{
+  "id": "nhs-herby-pasta-with-veg",
+  "title": "Herby pasta with veg",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-herby-pasta-with-veg",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 250,
+      "state": "dry",
+      "measure": {
+        "text": "250g pasta (any shape)",
+        "assume": "taken as dried pasta, weighed dry"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 75,
+      "state": "raw",
+      "measure": {
+        "text": "5 spring onions, trimmed and chopped",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 5,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-143",
+      "alt": [
+        "usda:170010",
+        "fineli:34244"
+      ],
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g sugar-snap peas or green beans, sliced",
+        "assume": "sugar snap peas (the first named)"
+      }
+    },
+    {
+      "food": "cofid:13-502",
+      "grams": 200,
+      "state": "raw",
+      "measure": {
+        "text": "200g broccoli, broken into small florets"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 pepper (any colour), deseeded and chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "colour not given: red; size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 75,
+      "state": "raw",
+      "measure": {
+        "text": "75g peas (defrosted, if frozen)",
+        "assume": "taken as frozen peas"
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 120,
+      "state": "raw",
+      "measure": {
+        "text": "3 handfuls cherry tomatoes, halved",
+        "count": 3,
+        "rule": "handful"
+      }
+    },
+    {
+      "food": "cofid:12-538",
+      "grams": 200,
+      "state": "as sold",
+      "measure": {
+        "text": "200g lower-fat soft cheese with garlic and herbs",
+        "assume": "taken as plain medium-fat soft cheese; the garlic and herbs are not counted"
+      }
+    },
+    {
+      "food": "blend:milk",
+      "grams": 52.0,
+      "state": "as sold",
+      "measure": {
+        "text": "50ml semi-skimmed milk",
+        "usda": 172205,
+        "portion": "cup",
+        "portionGrams": 246,
+        "ml": 50
+      }
+    }
+  ],
+  "steps": [
+    "Cook the pasta as the packet says, until just tender.",
+    "Meanwhile stir-fry the spring onions, sugar snap peas or beans, broccoli and pepper in the oil for 3 to 4 minutes, then stir in the peas and tomatoes and take off the heat.",
+    "Drain the pasta, keeping 2 tablespoons of its water; heat that water with the cheese, milk and lemon zest, whisking until smooth, then stir in the pasta and vegetables to heat through."
+  ],
+  "notCounted": [
+    {
+      "text": "zest of 1 lemon",
+      "why": "no weight given"
+    }
+  ]
+}

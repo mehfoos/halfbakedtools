@@ -1,0 +1,100 @@
+{
+  "id": "nhs-fruity-french-toast",
+  "title": "Fruity French toast",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-fruity-french-toast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:172680",
+      "grams": 104,
+      "state": "as sold",
+      "measure": {
+        "text": "4 slices fruit bread",
+        "usda": 172680,
+        "portion": "slice",
+        "portionGrams": 26,
+        "count": 4,
+        "assume": "fruit bread taken as USDA's raisin bread"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 44,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "1 egg",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u173441",
+      "grams": 154.7,
+      "state": "as sold",
+      "measure": {
+        "text": "150ml 1% fat milk",
+        "usda": 173441,
+        "portion": "cup",
+        "portionGrams": 244,
+        "ml": 150
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 2.2,
+      "state": "as sold",
+      "measure": {
+        "text": "1/2 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 0.5,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "blend:banana",
+      "grams": 472,
+      "state": "raw",
+      "measure": {
+        "text": "4 bananas, peeled and sliced",
+        "usda": 173944,
+        "portion": "medium (7\" to 7-7/8\" long)",
+        "portionGrams": 118,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "frida:1831",
+      "alt": [
+        "afcd:f009881"
+      ],
+      "grams": 200,
+      "state": "raw",
+      "measure": {
+        "text": "200g defrosted frozen summer berries, or forest fruits",
+        "assume": "taken as frozen mixed berries"
+      }
+    }
+  ],
+  "steps": [
+    "Cut the bread slices in half diagonally. Beat the egg, milk and vanilla in a shallow dish and soak the bread for 2 to 3 minutes, turning once.",
+    "Cook the soaked bread in the oil in a hot non-stick frying pan for 1 to 2 minutes a side, until set and golden.",
+    "Share between 4 plates, slice the bananas over and serve with the thawed berries."
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon vanilla extract",
+      "why": "flavouring"
+    }
+  ]
+}

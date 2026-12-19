@@ -1,0 +1,101 @@
+{
+  "id": "nhs-baked-tomatoes-on-toast",
+  "title": "Baked tomatoes on toast",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-baked-tomatoes-on-toast",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 984,
+      "state": "raw",
+      "measure": {
+        "text": "8 tomatoes, halved",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 8,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 120,
+      "state": "raw",
+      "measure": {
+        "text": "3 handfuls cherry tomatoes, halved",
+        "count": 3,
+        "rule": "handful"
+      }
+    },
+    {
+      "food": "usda:174928",
+      "alt": [
+        "ciqual:7500"
+      ],
+      "grams": 13.5,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tablespoons white or wholemeal dried breadcrumbs",
+        "usda": 174928,
+        "portion": "cup",
+        "portionGrams": 108,
+        "count": 2,
+        "unit": "tbsp",
+        "assume": "white (the first named), taken as USDA's plain dry breadcrumbs"
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 9.4,
+      "state": "as sold",
+      "measure": {
+        "text": "4 teaspoons reduced-fat hard cheese, finely grated",
+        "usda": 173439,
+        "portion": "cup, shredded",
+        "portionGrams": 113,
+        "count": 4,
+        "unit": "tsp",
+        "assume": "taken as half-fat Cheddar; spoon weight from USDA's cup of shredded low-fat Cheddar"
+      }
+    },
+    {
+      "food": "cofid:11-981",
+      "alt": [
+        "usda:172688"
+      ],
+      "grams": 128,
+      "state": "as sold",
+      "measure": {
+        "text": "4 slices wholemeal bread",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 4,
+        "assume": "USDA's slice of whole-wheat bread"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oven to 190C (170C fan, gas 5). Put the tomatoes cut side up on a baking sheet, sprinkle with the herbs (and chives, if using), season with pepper and bake for 10 minutes.",
+    "Sprinkle over the breadcrumbs and cheese and bake for 5 minutes more.",
+    "Meanwhile toast the bread, then top each slice with the baked tomatoes."
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon dried mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "2 teaspoons fresh chives, chopped (optional)",
+      "why": "herb, optional"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

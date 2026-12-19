@@ -1,0 +1,95 @@
+{
+  "id": "hc-caprese-muffin-tin-frittatas",
+  "title": "Caprese muffin-tin frittatas",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-caprese-muffin-tin-frittatas",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:171287",
+      "grams": 264,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "6 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 6,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:skimmed-milk",
+      "alt": [
+        "blend:skimmed-milk-2"
+      ],
+      "grams": 88.0,
+      "state": "as sold",
+      "measure": {
+        "text": "85 mL (⅓ cup) skim milk or unsweetened fortified plant-based beverages",
+        "usda": 173432,
+        "portion": "cup",
+        "portionGrams": 245,
+        "ml": 85,
+        "assume": "skim milk (the first named)"
+      }
+    },
+    {
+      "food": "blend:cnf-214",
+      "grams": 2.4,
+      "state": "as sold",
+      "measure": {
+        "text": "2 mL (½ tsp) salt",
+        "usda": 173468,
+        "portion": "tsp",
+        "portionGrams": 6,
+        "ml": 2
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 246,
+      "state": "raw",
+      "measure": {
+        "text": "2 tomatoes, diced",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:171244",
+      "grams": 59.7,
+      "state": "as sold",
+      "measure": {
+        "text": "125 mL (½ cup) grated lower fat mozzarella cheese",
+        "usda": 171244,
+        "portion": "cup, shredded",
+        "portionGrams": 113,
+        "ml": 125,
+        "assume": "lower fat mozzarella taken as USDA's low-moisture part-skim mozzarella"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "2 mL (½ tsp) pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "5 mL (1 tsp) dried basil",
+      "why": "herb"
+    }
+  ],
+  "steps": [
+    "Heat the oven to 200C (400F) and lightly spray or paper-line 6 muffin tins.",
+    "Whisk the eggs, milk, salt and pepper, then whisk in the tomatoes and basil; share the batter between the tins and top each with a tablespoon of cheese.",
+    "Bake for about 15 minutes, until the eggs reach 74C (165F) inside, and cool for 3 to 5 minutes before serving."
+  ]
+}
