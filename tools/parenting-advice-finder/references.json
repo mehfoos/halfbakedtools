@@ -15784,6 +15784,28 @@
       ]
     },
     {
+      "id": "hpb-developing-healthy-habits-teens",
+      "pre": "Health Promotion Board,",
+      "title": "Developing Healthy Habits - A Guide for Teens",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 17 Jun. 2026.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/personal-care/dont-let-baby-fat-follow-you-to-adulthood",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on being active; eating and body image, 13-17 years (first pass and independent check, 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_developing-healthy-habits-teens.mhtml",
+          "sha256": "88768a1fc0755efa399bb2948be40fa0482862f54697bb4e03c31f0b3fcbbe74"
+        }
+      ]
+    },
+    {
       "id": "rcn-better-sleep-for-teens",
       "pre": "Raising Children Network,",
       "title": "How to help your teen get more sleep: illustrated tips",
@@ -15868,28 +15890,6 @@
         {
           "file": "1177_tonaringar-13-18-ar.html",
           "sha256": "b53ad6ca628e1b7c607d4bbf38786fcb4a57bdec9311b8e717cd9456b0625ab2"
-        }
-      ]
-    },
-    {
-      "id": "hpb-developing-healthy-habits-teens",
-      "pre": "Health Promotion Board,",
-      "title": "Developing Healthy Habits - A Guide for Teens",
-      "style": "quoted",
-      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 17 Jun. 2026.",
-      "url": "https://www.healthhub.sg/well-being-and-lifestyle/personal-care/dont-let-baby-fat-follow-you-to-adulthood",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on being active; eating and body image, 13-17 years (first pass and independent check, 19 Dec 2026)",
-      "accessed": "2026-12-19",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hpb_developing-healthy-habits-teens.mhtml",
-          "sha256": "88768a1fc0755efa399bb2948be40fa0482862f54697bb4e03c31f0b3fcbbe74"
         }
       ]
     },
