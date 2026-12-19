@@ -1,5 +1,7 @@
 ---
 import Caveat from "@site/components/Caveat.astro";
+import Footnote from "@site/components/Footnote.astro";
+import { fnMark, fnSym } from "@site/lib/footnotes.ts";
 import { referencesFor } from "@site/lib/references.ts";
 import { site } from "@site/site.config.ts";
 import references from "../references.json";
@@ -30,15 +32,17 @@ const topicOf = (title: string) => TOPICS.find((t) => t.title === title)!;
 const { cite } = referencesFor(references);
 const multiTopic = TOPICS.length > 1;
 const themeTitle = Object.fromEntries(THEMES.map((t) => [t.id, t.title]));
-type Says = Point["says"];
 const place = (t: TopicModule, c: string) => t.BODY[c].country === "International" ? t.BODY[c].name : `${t.BODY[c].name} (${t.BODY[c].country})`;
 // "Body (country) [n]" for each body, in reference order.
 // Where a point gives a body's own age range (the band it writes this advice for), it is shown after the body's name.
 // "for 3 to 6 months"; ranges such as "no age given" or "from 4 months" read without "for".
 const rangeText = (r?: string) => (!r ? "" : /^(no age given|colic page|from |before |while |as |until |after |by |around )/.test(r) ? `, ${r}` : `, for ${r}`);
+// Footnotes (site/src/lib/footnotes.ts): notes that would repeat on many points are said once, under "About this page".
+// † after a body's name: its pages were translated by this site. * after "the same advice is given for": who is listed.
+const FN_TRANSLATED = fnMark("fn-translated", "†", "translated by this site");
+const FN_CARRIED = fnMark("fn-carried", "*", "which bodies are listed");
 const listBodies = (t: TopicModule, p: Point, codes: string[]) =>
-  codes.map((c) => `${place(t, c)}${rangeText(p.range?.[c])} ${cite(...t.refsOf(p.says, c))}`).join(", ");
-const translated = (t: TopicModule, says: Says) => t.bodiesOf(says).some((c) => t.translated.includes(c));
+  codes.map((c) => `${place(t, c)}${t.translated.includes(c) ? FN_TRANSLATED : ""}${rangeText(p.range?.[c])} ${cite(...t.refsOf(p.says, c))}`).join(", ");
 const chipKind = (t: TopicModule, p: Point) => (p.differ ? "differ" : t.bodiesOf(p.says).length >= 2 ? "agree" : "one");
 // Every theme a point is shown in, other than the one being read.
 const otherThemes = (t: TopicModule, p: Point, here: string) =>
@@ -49,6 +53,7 @@ const andList = (xs: string[]) => xs.length < 2 ? xs.join("") : `${xs.slice(0, -
 const flagText = FLAGS.map((f) => `${f.topic.BODY[f.body].name}, ${f.topic.title.toLowerCase()} page (${f.flag})`).join("; ");
 const countries = new Set(TOPICS.flatMap((t) => t.bodies.map((b) => b.country)).filter((c) => c !== "International"));
 const translatedCountries = [...new Set(TOPICS.flatMap((t) => t.bodies.filter((b) => t.translated.includes(b.code)).map((b) => b.country)))];
+const hasCarried = page.some(({ groups }) => groups.some((g) => g.items.some(({ point }) => point.carriedFrom)));
 const startPage = page.filter(({ theme }) => START_HERE.includes(theme.id));
 const restPage = page.filter(({ theme }) => !START_HERE.includes(theme.id));
 const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.title}`);
@@ -123,7 +128,6 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
                 )) : (
                   <p class="who">Said by <Fragment set:html={listBodies(tp, p, tp.bodiesOf(p.says))} />.</p>
                 )}
-                {translated(tp, p.says) && <p class="who">Some of these pages were translated by this site.</p>}
                 {p.note && <p>{p.note}</p>}
                 {p.detail && (
                   <>
@@ -136,7 +140,7 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
                   </>
                 )}
                 {p.carriedFrom && (
-                  <p class="also">The same advice is given for <a href={`../${bandById(p.carriedFrom.band).page}/#${p.carriedFrom.topic}-${p.carriedFrom.id}`}>{bandById(p.carriedFrom.band).short}</a>; the bodies listed here are those that say it for this age.</p>
+                  <p class="also">The same advice is given for <a href={`../${bandById(p.carriedFrom.band).page}/#${p.carriedFrom.topic}-${p.carriedFrom.id}`}>{bandById(p.carriedFrom.band).short}</a><Fragment set:html={FN_CARRIED} />.</p>
                 )}
                 {otherThemes(tp, p, theme.id).length > 0 && (
                   <p class="also">Also under: <Fragment set:html={otherThemes(tp, p, theme.id).map((x) => `<a href="#${x}">${themeTitle[x]}</a>`).join(", ")} /></p>
@@ -161,7 +165,8 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
     <div class="details-body sans">
       <p>Collated from independent public health and professional bodies: {andList(TOPICS.map((tp) => `${tp.bodies.length} for ${tp.title.toLowerCase()}`))}, from {countries.size} countries plus UNICEF and WHO. Last checked against sources: {LAST_CHECKED}. This site doesn't add advice of its own; see <a href="../methods/">Methods and sources</a> for how points were chosen and labelled.</p>
       <p>Flagged sources (no date shown, or older than 10 years): {flagText}.</p>
-      <Caveat kind="translated">Pages from {translatedCountries.join(", ")} were translated by this site, not by their publishers. Points that rely on them say so.</Caveat>
+      {translatedCountries.length > 0 && <Caveat kind="translated" id="fn-translated"><Fragment set:html={fnSym("†")} /> Bodies marked † write in another language: their pages (from {translatedCountries.join(", ")}) were translated by this site, not by their publishers.</Caveat>}
+      {hasCarried && <Footnote id="fn-carried" sym="*">Where a point says the same advice is given for another age, the bodies listed with it are those that say it for this age.</Footnote>}
       <p><strong>Limits</strong></p>
       <ul>
         <li>This is a collation of what bodies have published for parents, not medical advice, and not a diagnosis. It can't tell you what is wrong with your child.</li>

@@ -9,6 +9,9 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (19 Dec 2026)
 
+- **Footnotes (19 Dec 2026, site change awaiting the owner's OK, branch `site-footnotes`):** on age pages, `†` after a
+  translated body's name and `*` after "The same advice is given for" replace two lines repeated under hundreds of
+  points; each note is written once under "About this page and its sources" and a tap shows it in place.
 - **Teenagers, 13 to 17 years: live since 19 Dec 2026 (PR 43, merged 03:22 UTC on the owner's card tap; calls by Claude under the owner's
   delegation of 18 Dec 2026, "proceed without my involvement and make a judgement call yourself"; DECISIONS.md rows of
   19 Dec 2026):** `pages/13-17-years.astro` through `web/age-13-17y.ts`, eight topics: behaviour, feelings and family
