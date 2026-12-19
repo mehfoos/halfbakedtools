@@ -90,6 +90,7 @@ const SAMPLES = [["plate", "Plate"], ["assembly", "Assembly"], ["inch", "Plate s
           <label data-step data-cad-only>STEP version <select id="schema"><option>AP214</option><option>AP242</option><option>AP203</option></select></label>
           <label data-step data-cad-only>Units <select id="unit"><option value="mm">mm</option><option value="inch">inches</option></select></label>
           <label data-mesh>Triangle detail <select id="detail"><option value="0.002">Fine (0.2% of edge length)</option><option value="0.01" selected>Normal (1%)</option><option value="0.05">Coarse (5%)</option></select></label>
+          <label data-glb>Compression <select id="squeeze"><option value="">None (opens everywhere)</option><option value="meshopt">Meshopt: smaller, positions exact</option><option value="draco">Draco: smallest, positions rounded slightly</option></select></label>
           <label data-cad-only>Part names <select id="names"><option value="keep">Keep</option><option value="numbered">Replace with Part 1, Part 2…</option><option value="random">Replace with random codes</option></select></label>
           <label data-cad-only><input id="colours" type="checkbox" checked /> Keep colours</label>
           <label data-cad-only>Remove parts smaller than <input id="minSize" type="number" min="0" step="any" placeholder="0" /> mm (diagonal of the part's box)</label>
@@ -97,6 +98,7 @@ const SAMPLES = [["plate", "Plate"], ["assembly", "Assembly"], ["inch", "Plate s
           <label><input id="zip" type="checkbox" checked /> Zip it (STEP as .stpZ, the zipped STEP that CAx-IF describes; others as .zip)</label>
           <label data-cad-only><input id="useTarget" type="checkbox" /> Make it no bigger than <input id="target" type="number" min="0" step="any" /> MB</label>
         </div>
+        <p class="muted" id="squeezeNote" hidden>Some programs can't open compressed GLB files: they need Draco or meshopt support. Methods lists the ones checked.</p>
         <p class="muted" data-cad-only>To reach a size, STEP files lose their smallest parts first (up to 90% of them); STL and GLB use coarser triangles. The real size is shown before you download.</p>
         <p><button id="make" type="button" data-needs-model>Make file</button></p>
         <div id="exportResult"></div>

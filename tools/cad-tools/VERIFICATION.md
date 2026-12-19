@@ -19,4 +19,7 @@ The tool takes no values from sources; its numbers come from the visitor's file.
 | Viewer in Safari (Mac) | Checked | Owner tried it, 5 Dec 2026: "seems okay" | 2026-12-05 |
 | Offline copy in Safari (Mac), opened from disk | Checked | Owner tried it, 5 Dec 2026: works as expected | 2026-12-05 |
 | Real-world STEP files (single files) | Checked | Owner opened real STEP files from work, 5 Dec 2026: "working fine" | 2026-12-05 |
-| Firefox; large real assemblies; phones with real files | Not yet checked | – | – |
+| Compressed GLB (Draco, meshopt): saving and opening | Checked | `web/gltf-codec.test.ts` (meshopt positions exact; Draco rounding within the stated bound; tidying; KHR_meshopt name); Chrome headless on the built site and the offline copy (`file://`): assembly, 500 parts, 2000 bolts saved both ways and opened again; every file passes the Khronos glTF Validator 2.0.0-dev.3.10 with 0 errors and 0 warnings (first meshopt files failed it, normals needed `KHR_mesh_quantization`: fixed) and opens in three.js 0.187.0's own GLTFLoader with DRACOLoader and MeshoptDecoder with the same triangle counts (1,168; 116,800; 408,012) and envelopes | 2026-12-19 |
+| Codec frame: opaque origin, can't read the page, can't fetch | Checked | Chrome headless: `self.origin` is "null", `parent.document` throws SecurityError, `fetch("/")` refused by `connect-src 'none'` | 2026-12-19 |
+| Codec libraries and their source match what we ship | Checked | npm packages' SHA-512 = package-lock.json; source archives made with `git archive` at the tags' commits (owner's copy, with SHA-256 sums) | 2026-12-19 |
+| Firefox; large real assemblies; phones with real files; compressed GLB in programs other than three.js (Blender, CAD programs) | Not yet checked | – | – |

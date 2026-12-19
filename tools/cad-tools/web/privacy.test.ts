@@ -65,3 +65,15 @@ test("cad-tools: the single-file copy blocks every connection", () => {
   for (const rule of ["default-src 'none'", "connect-src blob: data:\"", "worker-src blob:", "form-action 'none'", "frame-src 'none'", "base-uri 'none'"]) assert.ok(csp.includes(rule), `offline policy is missing: ${rule}`);
   assert.doesNotMatch(csp, /'self'|https?:|\*|unsafe-inline'[^;]*script|script-src[^"]*unsafe-inline/, "the offline copy must reach no address and allow only its own scripts");
 });
+
+test("cad-tools: glTF compression runs in a sandboxed frame whose policy blocks every connection", () => {
+  const host = readFileSync(join(DIR, "web", "codec-host.ts"), "utf8");
+  assert.match(host, /frame\.sandbox\.add\("allow-scripts"\);/);
+  assert.doesNotMatch(host, /allow-same-origin|allow-top-navigation|allow-popups|allow-forms|allow-downloads|allow-modals/, "the frame gets scripts only");
+  for (const w of host.matchAll(/new\s+(?:Shared)?Worker\s*\(([^)]*\))/g)) assert.match(w[1], /createObjectURL/, "start workers from a blob");
+  const page = readFileSync(join(DIR, "pages", "codec.astro"), "utf8");
+  assert.match(page, /<meta http-equiv="Content-Security-Policy" content=\{policy\} \/>/);
+  const csp = /const CODEC_CSP\s*=\s*\[([\s\S]*?)\]\.join/.exec(page)?.[1] ?? "";
+  for (const rule of ["default-src 'none'", "connect-src 'none'", "worker-src blob:", "form-action 'none'", "base-uri 'none'"]) assert.ok(csp.includes(rule), `codec policy is missing: ${rule}`);
+  assert.doesNotMatch(csp, /'self'|https?:|\*|unsafe-inline|'unsafe-eval'/, "the codec frame must reach no address and allow WebAssembly only, not other run-time code");
+});

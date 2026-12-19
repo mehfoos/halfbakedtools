@@ -5,6 +5,7 @@ import { GLTFExporter } from "three/examples/jsm/exporters/GLTFExporter.js";
 import { zipSync, unzipSync } from "fflate";
 import { View, type Hit } from "./view.ts";
 import { readMesh, MESH_EXT } from "./meshfiles.ts";
+import { packGlb, unpackGlb, glbCompression } from "./codec-host.ts";
 import { smallestBox, hull } from "./minbox.ts";
 import { fitToSize, meshTolerance, partShareRemoved } from "./fit.ts";
 import { engineFiles, frameTransport, directTransport, singleFile, type Transport } from "./engine-host.ts";
@@ -22,6 +23,7 @@ const view = new View($<HTMLCanvasElement>("view"));
 // ---------- engine: runs in a locked-down frame (see engine-host.ts), or in the page in the single-file copy
 const OCCT_BASE = new URL(`${import.meta.env.BASE_URL}tools/cad-tools/vendor/occt/`, location.href).href;
 const ENGINE_PAGE = new URL(`${import.meta.env.BASE_URL}tools/cad-tools/engine/`, location.href).href;
+const CODEC_PAGE = new URL(`${import.meta.env.BASE_URL}tools/cad-tools/codec/`, location.href).href;
 let engine: Transport, req = 0, ready: Promise<void>;
 const waits = new Map<number, { res: (m: any) => void; rej: (e: Error) => void; prog?: (m: any) => void }>();
 function onReply(m: any) {
@@ -87,11 +89,13 @@ async function openSource(src: Source, keepAsOriginal = true) {
   try {
     const ext = src.name.split(".").pop()!.toLowerCase();
     if (!src.sample && MESH_EXT.includes(ext)) {
-      const r = await readMesh(src.name, src.bytes!.slice().buffer);
+      let b = src.bytes!, packedAs = "";
+      if (ext === "glb") { const c = glbCompression(b); packedAs = [c.draco && "Draco", c.meshopt && "meshopt"].filter(Boolean).join(" and "); if (packedAs) { busy(`Unpacking ${packedAs} compression…`, true); b = await unpackGlb(CODEC_PAGE, b); } }
+      const r = await readMesh(src.name, b.slice().buffer);
       meshMode = true; model = null; meshItems = r.items;
       view.showMeshes(r.items); afterOpen(r.tree, r.items.map((x, i) => ({ node: x.node, i })));
       const s = view.box.getSize(new THREE.Vector3());
-      $("info").innerHTML = `<b>Envelope</b> (from the triangles, along the file's axes, in the file's units): ${fmt(s.x)} × ${fmt(s.y)} × ${fmt(s.z)}<br><span class="muted">Mesh file: no exact surfaces, so holes and arcs can't be measured; points measure to the drawn triangles.</span>`;
+      $("info").innerHTML = `<b>Envelope</b> (from the triangles, along the file's axes, in the file's units): ${fmt(s.x)} × ${fmt(s.y)} × ${fmt(s.z)}<br><span class="muted">Mesh file: no exact surfaces, so holes and arcs can't be measured; points measure to the drawn triangles.${packedAs ? ` Compressed with ${packedAs}, which may have rounded the positions.` : ""}</span>`;
       setMode("points");
       log(`${src.name}: read in ${fmt((performance.now() - t0) / 1000, 2)} s, ${r.items.length} meshes.`);
     } else {
@@ -329,9 +333,18 @@ const opt = () => ({
   format: ($<HTMLSelectElement>("format")).value, schema: ($<HTMLSelectElement>("schema")).value, unit: ($<HTMLSelectElement>("unit")).value,
   names: ($<HTMLSelectElement>("names")).value, colours: ($<HTMLInputElement>("colours")).checked, zip: ($<HTMLInputElement>("zip")).checked,
   minSize: +($<HTMLInputElement>("minSize")).value || 0, holeMax: +($<HTMLInputElement>("holeMax")).value || 0,
-  tolerance: +($<HTMLSelectElement>("detail")).value, target: ($<HTMLInputElement>("useTarget")).checked ? +($<HTMLInputElement>("target")).value * 1e6 : 0,
+  tolerance: +($<HTMLSelectElement>("detail")).value, squeeze: ($<HTMLSelectElement>("squeeze")).value as "" | "draco" | "meshopt", target: ($<HTMLInputElement>("useTarget")).checked ? +($<HTMLInputElement>("target")).value * 1e6 : 0,
 });
-function updateExportControls() { const f = ($<HTMLSelectElement>("format")).value; document.querySelectorAll<HTMLElement>("[data-step]").forEach((e) => (e.hidden = f !== "step")); document.querySelectorAll<HTMLElement>("[data-mesh]").forEach((e) => (e.hidden = f === "step")); }
+function updateExportControls() { const f = ($<HTMLSelectElement>("format")).value; document.querySelectorAll<HTMLElement>("[data-step]").forEach((e) => (e.hidden = f !== "step")); document.querySelectorAll<HTMLElement>("[data-mesh]").forEach((e) => (e.hidden = f === "step")); document.querySelectorAll<HTMLElement>("[data-glb]").forEach((e) => (e.hidden = f !== "glb")); $("squeezeNote").hidden = f !== "glb" || !($<HTMLSelectElement>("squeeze")).value; }
+$("squeeze").addEventListener("input", updateExportControls);
+/** GLB compression, when chosen: the bytes, and a note saying what it changed. unit: millimetres per file unit (0 if unknown). */
+async function squeezeGlb(b: Uint8Array, how: "" | "draco" | "meshopt", unit: number) {
+  if (!how) return { bytes: b, note: "" };
+  setStatus(`Compressing with ${how === "draco" ? "Draco" : "meshopt"}…`);
+  const r = await packGlb(CODEC_PAGE, b, how);
+  const note = how === "draco" ? `Draco compression: positions rounded by up to ${unit ? `${fmt(r.maxRound * unit, 4)} mm` : `${fmt(r.maxRound, 6)} file units`} (at most 1/131,070 of a part's size)` : "meshopt compression: positions kept exactly, directions for shading rounded";
+  return { bytes: r.bytes, note };
+}
 $("format").addEventListener("input", updateExportControls);
 function defaultTarget() { if (source) ($<HTMLInputElement>("target")).value = String(Number(((source.size || 1e6) / 2e6).toPrecision(2))); }
 const baseName = () => (source?.name || "model").replace(/\.[^.]+$/, "").replace(/^Sample: /, "sample-").replace(/\s+/g, "-");
@@ -351,17 +364,22 @@ async function makeFile() {
       if (o.format === "stl") { const dv = new STLExporter().parse(group, { binary: true }) as DataView; b = new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength); }
       else if (o.format === "glb") b = new Uint8Array((await new GLTFExporter().parseAsync(group, { binary: true })) as ArrayBuffer);
       else throw new Error("A mesh file can't be saved as STEP: it has no exact surfaces.");
-      b = zipIfAsked(b, inner, o.zip); result = { bytes: b, size: b.length, note: "" };
+      let note = "";
+      if (o.format === "glb") ({ bytes: b, note } = await squeezeGlb(b, o.squeeze, 0));
+      b = zipIfAsked(b, inner, o.zip); result = { bytes: b, size: b.length, note };
     } else {
       const shown = shownInstances(); if (!shown.length) throw new Error("Nothing is shown, so there is nothing to save.");
       const run = async (t: number) => {
         const r = await call({ type: "export", options: { ...o, keep: shown, colourOf, removeShare: o.format === "step" ? partShareRemoved(t) : 0, tolerance: o.format === "step" ? o.tolerance : t === 0 && !o.target ? o.tolerance : meshTolerance(t) } });
-        const b = zipIfAsked(r.bytes, inner, o.zip);
+        // The engine writes GLB in metres: 1000 mm per unit.
+        const sq = o.format === "glb" ? await squeezeGlb(r.bytes, o.squeeze, 1000) : { bytes: r.bytes, note: "" };
+        const b = zipIfAsked(sq.bytes, inner, o.zip);
         const notes = [`${r.kept} placed part${r.kept === 1 ? "" : "s"}`];
         if (r.removedParts) notes.push(`${r.removedParts} small part${r.removedParts === 1 ? "" : "s"} removed`);
         if (r.holes) notes.push(`${r.holes} hole${r.holes === 1 ? "" : "s"} filled`);
         if (r.holeFailures) notes.push(`${r.holeFailures} part${r.holeFailures === 1 ? "" : "s"} where holes could not be filled`);
         if (o.format !== "step" && (o.target || t > 0)) notes.push(`triangle tolerance ${fmt(meshTolerance(t) * 100, 1)}% of edge length`);
+        if (sq.note) notes.push(sq.note);
         return { bytes: b, size: b.length, note: notes.join(", ") };
       };
       if (o.target > 0) {

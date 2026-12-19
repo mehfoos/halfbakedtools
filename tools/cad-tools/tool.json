@@ -22,6 +22,11 @@
       "nav": false
     },
     {
+      "page": "codec",
+      "label": "glTF compression (hidden frame)",
+      "nav": false
+    },
+    {
       "page": "offline",
       "label": "Offline copy (download)",
       "nav": false
@@ -44,6 +49,10 @@
     "licenses/occt-wasm-SOURCE.txt": "occt-wasm/SOURCE.txt",
     "licenses/occt-wasm-LICENSE-MIT.txt": "occt-wasm/LICENSE-MIT",
     "licenses/occt-wasm-LICENSE-APACHE.txt": "occt-wasm/LICENSE-APACHE",
-    "licenses/three-LICENSE.txt": "three/LICENSE"
+    "licenses/three-LICENSE.txt": "three/LICENSE",
+    "licenses/gltf-transform-LICENSE.txt": "@gltf-transform/core/LICENSE.md",
+    "licenses/property-graph-LICENSE.txt": "property-graph/LICENSE",
+    "licenses/ktx-parse-LICENSE.txt": "ktx-parse/LICENSE",
+    "licenses/meshoptimizer-LICENSE.txt": "meshoptimizer/LICENSE.md"
   }
 }

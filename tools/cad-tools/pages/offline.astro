@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { createHash } from "node:crypto";
 import Workspace from "../web/Workspace.astro";
 import cadCss from "../web/cad.css?raw";
+import { codecBundle, CODEC_LICENCES } from "../web/codec-build.ts";
 
 const ROOT = process.cwd(), TOOL = join(ROOT, "tools/cad-tools"), OCCT = join(ROOT, "node_modules/occt-wasm/dist");
 const SITE = "https://halfbakedtools.com";
@@ -35,6 +36,9 @@ const engineBundle = (Array.isArray(eng) ? eng[0] : eng).output.find((o: any) =>
 if (engineBundle.includes("data:application/wasm")) throw new Error("offline copy: the engine bundle packed the .wasm file");
 const packedScript = `globalThis.CAD_ENGINE_PACKED = ${json({ engineBundle, wasmBase64: readFileSync(join(OCCT, "occt-wasm.wasm")).toString("base64") })};`;
 
+// glTF compression (Draco, meshopt): its worker code and the Draco WebAssembly files, for a worker started from this page.
+const codecScript = `globalThis.CAD_CODEC_PACKED = ${json(await codecBundle())};`;
+
 // The site's styles, with its fonts packed in.
 const fonts = join(ROOT, "site/src/assets/fonts");
 const globalCss = readFileSync(join(ROOT, "site/src/styles/global.css"), "utf8")
@@ -48,12 +52,14 @@ const licences: [string, string][] = [
   ["occt-wasm bindings: MIT", "occt-wasm/LICENSE-MIT"],
   ["occt-wasm bindings: Apache-2.0", "occt-wasm/LICENSE-APACHE"],
   ["three.js: MIT", "three/LICENSE"],
+  ...CODEC_LICENCES,
 ].map(([t, f]) => [t, readFileSync(join(ROOT, "node_modules", f), "utf8")] as [string, string]);
+licences.push(["Draco (glTF build, draco3dgltf): Apache-2.0", readFileSync(join(TOOL, "public/vendor/licenses/draco-LICENSE.txt"), "utf8")]);
 licences.push(["Alegreya fonts: SIL Open Font License 1.1", readFileSync(join(fonts, "OFL-Alegreya.txt"), "utf8")], ["Alegreya Sans fonts: SIL Open Font License 1.1", readFileSync(join(fonts, "OFL-AlegreyaSans.txt"), "utf8")]);
 
 const OFFLINE_CSP = [
   "default-src 'none'",
-  `script-src ${sha(packedScript)} ${sha(appScript)} 'unsafe-eval' 'wasm-unsafe-eval' blob:`,
+  `script-src ${sha(packedScript)} ${sha(codecScript)} ${sha(appScript)} 'unsafe-eval' 'wasm-unsafe-eval' blob:`,
   "style-src 'unsafe-inline'",
   "img-src blob: data:",
   "font-src data:",
@@ -89,6 +95,7 @@ const built = new Date().toISOString().slice(0, 10);
       </details>
     </main>
     <script is:inline set:html={packedScript}></script>
+    <script is:inline set:html={codecScript}></script>
     <script is:inline set:html={appScript}></script>
   </body>
 </html>
