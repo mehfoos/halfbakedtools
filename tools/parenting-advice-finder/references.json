@@ -14486,6 +14486,50 @@
       ]
     },
     {
+      "id": "nji-omgaan-met-prestatiedruk",
+      "pre": "Nederlands Jeugdinstituut (NJi),",
+      "title": "Omgaan met prestatiedruk",
+      "style": "quoted",
+      "post": "nji.nl (Netherlands). No date shown. In Dutch.",
+      "url": "https://www.nji.nl/kennis/welbevinden/omgaan-met-prestatiedruk",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on school and exams, 13-17 years (first pass and independent check, 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nji_omgaan-met-prestatiedruk.html",
+          "sha256": "675c03e57c69b2cd8e753e0b89968f506c71fb5bcee4858540b2baa64036d7af"
+        }
+      ]
+    },
+    {
+      "id": "nji-examenstress",
+      "pre": "Nederlands Jeugdinstituut (NJi),",
+      "title": "Mijn kind heeft examenstress. Wat kan ik doen?",
+      "style": "quoted",
+      "post": "nji.nl (Netherlands). No date shown. In Dutch.",
+      "url": "https://www.nji.nl/kennis/welbevinden/mijn-kind-heeft-examenstress-wat-kan-ik-doen",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on school and exams, 13-17 years (first pass and independent check, 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nji_examenstress.html",
+          "sha256": "c72af9d54c4c8d464c763efdbdb78e9cc2425e8d740a40a67d8d937825e78a3d"
+        }
+      ]
+    },
+    {
       "id": "hpb-mindsg-teen-coping-with-stress",
       "pre": "Health Promotion Board,",
       "title": "Coping With Stress (MindSG, Caring for Others: My Child/Teen)",
@@ -17016,6 +17060,28 @@
       ]
     },
     {
+      "id": "rcn-family-rules-teens",
+      "pre": "Raising Children Network,",
+      "title": "Family rules",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 1 Jul. 2025.",
+      "url": "https://raisingchildren.net.au/teens/family-life/routines-rituals-rules/family-rules",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on behaviour, feelings and family life, 13-17 years (first pass and independent check, 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_family-rules-teens.html",
+          "sha256": "d745b03fc839da12cbb194ed02833eb334ee0557f2e5f9464b9b4dfe7d1c2063"
+        }
+      ]
+    },
+    {
       "id": "sst-tf-beloenning-konsekvenser",
       "pre": "Sundhedsstyrelsen,",
       "title": "Belønning og konsekvenser",
@@ -17232,6 +17298,28 @@
         {
           "file": "aep_comunicarnos-con-hijos.html",
           "sha256": "c4bd17b470eaea871aef61a8bece5d636e79d6143166a8367556334df82216f2"
+        }
+      ]
+    },
+    {
+      "id": "rcn-frenemies-teens",
+      "pre": "Raising Children Network,",
+      "title": "'Frenemies' and toxic friendships: pre-teens and teenagers",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 10 Dec. 2025.",
+      "url": "https://raisingchildren.net.au/teens/communicating-relationships/friends-peers/frenemies",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on friends, peer pressure and bullying, 13-17 years (first pass and independent check, 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_frenemies-teens.html",
+          "sha256": "2afd312bd0512da70f8b1ff2c557a28cd47ffac81aac2873f6f08dc7dc4d2d5f"
         }
       ]
     },
@@ -17522,6 +17610,28 @@
       ]
     },
     {
+      "id": "rcn-casual-work-part-time-jobs",
+      "pre": "Raising Children Network,",
+      "title": "Casual work and part-time jobs for teenagers",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 10 Dec. 2025.",
+      "url": "https://raisingchildren.net.au/teens/school-education-work/work-careers-further-study/casual-work-part-time-jobs-teenagers",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on school and exams, 13-17 years (first pass and independent check, 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_casual-work-part-time-jobs.html",
+          "sha256": "5ea941214cfbd761645c2cc3c159294bc2711e6fe92db4625d28f189823d02ec"
+        }
+      ]
+    },
+    {
       "id": "unicef-motivate-teen",
       "pre": "UNICEF,",
       "title": "3 ways to help motivate your teen",
@@ -17650,6 +17760,28 @@
         {
           "file": "aap_early-late-bloomer-sports.html",
           "sha256": "b24fb34348b84c3440b5c35f2c1356efea36bd90e0c0199415cd96bdff963415"
+        }
+      ]
+    },
+    {
+      "id": "aep-deporte-prevencion-lesiones",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Deporte y prevención de lesiones",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/deporte-prevencion-lesiones",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on being active, 13-17 years (first pass and independent check, 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_deporte-prevencion-lesiones.html",
+          "sha256": "f42833aadd4981a51debc2dcb52d0e7b5408d08617b66cf4a5c76517188db80c"
         }
       ]
     },
@@ -17786,6 +17918,28 @@
       ]
     },
     {
+      "id": "aep-utilizacion-cascos-bicicleta",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Utilización de los cascos de bicicleta",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/utilizacion-cascos-bicicleta",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on safety, 13-17 years (first pass and independent check, 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_utilizacion-cascos-bicicleta.html",
+          "sha256": "c8f24145c735d83b09c7b1622b6132a03bf3c16a0c5c9428162ec7fbfaca1b13"
+        }
+      ]
+    },
+    {
       "id": "cps-off-road-vehicles",
       "pre": "Canadian Paediatric Society,",
       "title": "Are off-road vehicles safe for children and youth?",
@@ -17804,6 +17958,50 @@
         {
           "file": "cps_off-road-vehicles.html",
           "sha256": "69ecab6fddf4cf65eb55fae238ce1e1d3e4c2f97098b55e9192594b95e88efe8"
+        }
+      ]
+    },
+    {
+      "id": "aap-message-parents-teen-drivers",
+      "pre": "American Academy of Pediatrics,",
+      "title": "A Message to Parents of Teen Drivers",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 10 Dec. 2026.",
+      "url": "https://www.healthychildren.org/English/ages-stages/teen/safety/Pages/A-Message-to-Parents-of-Teen-Drivers-.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on safety, 13-17 years (first pass and independent check, 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_message-parents-teen-drivers.html",
+          "sha256": "d7f0d41d1ee990272d20cc9f9ce89bebc26b01d5d11da43a5d1cd27d7918aa0a"
+        }
+      ]
+    },
+    {
+      "id": "aap-teen-driving-agreement",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Parent-Teen Driving Agreement",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 18 Nov. 2025.",
+      "url": "https://www.healthychildren.org/English/ages-stages/teen/safety/Pages/Teen-Driving-Agreement.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on safety, 13-17 years (first pass and independent check, 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_teen-driving-agreement.html",
+          "sha256": "b0668f05cf0012c8f4034df42647b4165e98fe238444588d96f360393a48498e"
         }
       ]
     }

@@ -9,6 +9,7 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (19 Dec 2026)
 
+- **Teenagers, 13 to 17 years, round 3 (19 Dec 2026, owner's ask of 19:36 UTC; branch `parenting-13-18y-extras`, not merged):** 9 pages saved through the owner's Chrome (ledger `parenting/13-18y/saved-F.tsv`) and read into behaviour (family rules), school (part-time jobs, exam stress, pressure to perform), friends (frenemies), safety (teen driving, bike helmets) and being active (sports injuries). New points on bike helmets, night driving, warming up, recovering from injuries and chores at exam time; independent check applied. The 3 Singapore pages are still blocked by healthhub.sg. Next: preview, PR, merge card; after merge, `.FILED` markers for the 9 copies.
 - **Teenagers, 13 to 17 years, round 2: live since 19 Dec 2026 (PR 45, merged 14:05 UTC on the owner's card tap; owner's
   ask of 12:11 UTC; on substances, "I think you can keep it", 12:51 UTC):** two new topics, eating and body image
   (`web/eating-13-17y.ts`, 38 points) and teeth (`web/teeth-13-17y.ts`, 27 points), from 18 pages saved 19 Dec 2026
