@@ -9,13 +9,13 @@ First topic: crying, 0 to 3 months.
 
 ## Status and next (19 Dec 2026)
 
-- **Teenagers, 13 to 17 years, round 2 (19 Dec 2026, branch `parenting-13-18y-round2`, not merged yet; owner's ask of
-  12:11 UTC; on substances, "I think you can keep it", 12:51 UTC):** two new topics, eating and body image
+- **Teenagers, 13 to 17 years, round 2: live since 19 Dec 2026 (PR 45, merged 14:05 UTC on the owner's card tap; owner's
+  ask of 12:11 UTC; on substances, "I think you can keep it", 12:51 UTC):** two new topics, eating and body image
   (`web/eating-13-17y.ts`, 38 points) and teeth (`web/teeth-13-17y.ts`, 27 points), from 18 pages saved 19 Dec 2026
   (ledger `parenting/13-18y/saved-E.tsv`; 3 Singapore HPB pages blocked) and copies filed for 5–12 years; independent
   checks applied. Signposts under When to get help for sex, relationships and consent, and for puberty, each saying it
-  is outside this page's scope. Alcohol, smoking, vaping and drugs stays a topic. Next: the owner's merge; then
-  `.FILED` markers for the 18 new copies.
+  is outside this page's scope. Alcohol, smoking, vaping and drugs stays a topic. `.FILED` markers made for the 18
+  new copies (19 Dec 2026).
 - **Footnotes (19 Dec 2026, site change, pushed on the owner's card tap of 12:35 UTC):** on age pages, `†` after a
   translated body's name and `*` after "The same advice is given for" replace two lines repeated under hundreds of
   points; each note is written once under "About this page and its sources" and a tap shows it in place.
