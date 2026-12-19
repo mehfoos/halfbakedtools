@@ -8,8 +8,7 @@
 // Bodies: the American Academy of Pediatrics, the Canadian Paediatric Society, Raising Children Network, Ireland's HSE,
 // KidsHealth NZ (its own sentences only; its Parenting Teens pages are reproduced from Northland DHB's Whanau pack),
 // UNICEF, the Netherlands Youth Institute, the Danish Health Authority and the Spanish Paediatric Association.
-// Online safety is under Screens. Alcohol, smoking, vaping and drugs are outside this page's scope (owner, 19 Dec 2026):
-// a signpost (kind "substances", after the help section) links to bodies' own pages; nothing is restated.
+// Online safety is under Screens; alcohol and drugs have their own topic.
 // Age rule for this band (brief, 19 Dec 2026): a page counts if its range covers all of 13–17, starts inside the band
 // and runs to the 18th birthday or later, or lies wholly inside it; not if it starts before 13 and ends before 18. A
 // page with no age counts as "no age given"; a line that states its own age counts for that age. Safeguard for wide
@@ -29,24 +28,21 @@ import type { ThemeId } from "./themes.ts";
 import { helpers, type Body as BodyOf, type Point as PointOf, type TopicModule } from "./points.ts";
 
 export type BodyCode =
-  | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "NL" | "SST"
-  | "AEP" | "1177" | "HPB" | "UNICEF" | "KH";
+  | "HSE" | "AAP" | "CPS" | "RCN" | "NL" | "SST" | "AEP"
+  | "UNICEF" | "KH";
 export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
 export const BODIES: Body[] = [
-  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-young-people-vaping"] },
-  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-preventing-alcohol-drug-use", "hse-talking-about-alcohol-drugs", "hse-if-child-uses-alcohol-drugs", "hse-vaping-young-people"] },
-  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-teen-parties", "aap-teen-curfews", "aap-teen-driving", "aap-talk-teen-drugs-alcohol", "aap-underage-drinking-talk", "aap-checkup-13-years", "aap-next-stop-adulthood", "aap-stages-of-adolescence", "aap-disciplining-older-children", "aap-e-cigarettes-vaping"] },
-  { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-bike-helmets", "cps-e-scooters-bikes", "cps-off-road-vehicles", "cps-cannabis", "cps-vaping", "cps-smoking-child-or-teen", "cps-inhalant-abuse"] },
-  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-going-out-independently-teens", "rcn-teenage-party", "rcn-risky-behaviour", "rcn-learning-to-drive", "rcn-privacy-trust-teen-years", "rcn-alcohol-underage-drinking", "rcn-teen-drug-use", "rcn-vaping-teens"] },
-  { code: "NL", name: "Netherlands Youth Institute (NJi)", country: "Netherlands", refs: ["nji-jongere-risicogedrag", "nji-opvoeding-middelenmisbruik", "nji-middelengebruik-vragen-ouders"] },
-  { code: "SST", name: "Danish Health Authority (Sundhedsstyrelsen)", country: "Denmark", refs: ["sst-10-gode-raad-alkohol", "sst-tf-relation-overvaagning", "sst-unge-og-alkohol", "sst-tf-aftaler-om-alkohol", "sst-tf-indflydelse-alkoholvaner", "sst-tf-aftaler-stoffer", "sst-tf-hjernen-alkohol", "sst-nikotin-til-foraeldre"] },
-  { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-prevencion-accidentes-trafico", "aep-bicicleta-uso-seguro", "aep-prevenir-alcohol-adolescentes", "aep-se-droga-mi-hijo", "aep-es-vapeo-seguro"] },
-  { code: "1177", name: "1177", country: "Sweden", refs: ["1177-vitt-snus-och-vejp"] },
-  { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-smoking-alcohol-drugs-teens", "hpb-teen-vaping-smoking", "hpb-teen-drug-abuse"] },
+  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-preventing-alcohol-drug-use"] },
+  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-teen-parties", "aap-teen-curfews", "aap-teen-driving", "aap-talk-teen-drugs-alcohol", "aap-underage-drinking-talk", "aap-checkup-13-years", "aap-next-stop-adulthood", "aap-stages-of-adolescence", "aap-disciplining-older-children"] },
+  { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-bike-helmets", "cps-e-scooters-bikes", "cps-off-road-vehicles", "cps-cannabis"] },
+  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-going-out-independently-teens", "rcn-teenage-party", "rcn-risky-behaviour", "rcn-learning-to-drive", "rcn-privacy-trust-teen-years", "rcn-alcohol-underage-drinking"] },
+  { code: "NL", name: "Netherlands Youth Institute (NJi)", country: "Netherlands", refs: ["nji-jongere-risicogedrag"] },
+  { code: "SST", name: "Danish Health Authority (Sundhedsstyrelsen)", country: "Denmark", refs: ["sst-10-gode-raad-alkohol", "sst-tf-relation-overvaagning"] },
+  { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-prevencion-accidentes-trafico", "aep-bicicleta-uso-seguro", "aep-prevenir-alcohol-adolescentes"] },
   { code: "UNICEF", name: "UNICEF", country: "International", refs: ["unicef-teens-risky-behaviour"] },
-  { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-parenting-teens-know-what-up-to", "kidshealth-parenting-teens-parties", "kidshealth-parenting-teens-role-model", "kidshealth-parenting-teens-quality-time", "kidshealth-teens-talk-about-drugs", "kidshealth-teens-alcohol-young-people", "kidshealth-teens-alcohol-guidelines", "kidshealth-teens-alcohol-facts", "kidshealth-vaping-young-people", "kidshealth-parenting-teens-when-things-go-wrong"] },
+  { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-parenting-teens-know-what-up-to", "kidshealth-parenting-teens-parties", "kidshealth-parenting-teens-role-model", "kidshealth-parenting-teens-quality-time"] },
 ];
 
 export const { BODY, bodiesOf, refsOf, labelFor } = helpers(BODIES);
@@ -122,8 +118,8 @@ export const POINTS: Point[] = [
 ];
 
 export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
-  { id: "out", theme: "safety", title: "Going out on their own", intro: "Advice for parents of teenagers between the 13th and 18th birthdays. Many bodies' pages give no age range; where a body's page is for part of 13 to 17 years, its age range is shown beside its name. Online safety is under Screens. Alcohol and drugs are outside this page's scope: bodies' own pages are linked under When to get help." },
-  { id: "parties", theme: "safety", title: "Parties", intro: "Keeping teenagers safe at parties, whether your teen is going to one or you are hosting. Alcohol and drugs, including at parties, are outside this page's scope: bodies' own pages are linked under When to get help." },
+  { id: "out", theme: "safety", title: "Going out on their own", intro: "Advice for parents of teenagers between the 13th and 18th birthdays. Many bodies' pages give no age range; where a body's page is for part of 13 to 17 years, its age range is shown beside its name. Online safety is under Screens, and alcohol and drugs have their own topic." },
+  { id: "parties", theme: "safety", title: "Parties", intro: "Keeping teenagers safe at parties, whether your teen is going to one or you are hosting. What bodies advise about alcohol and drugs, including at parties, is in the alcohol and drugs topic." },
   { id: "risk", theme: "safety", title: "Risk-taking" },
   { id: "wheels", theme: "safety", title: "Bikes, e-scooters and helmets" },
   { id: "driving", theme: "safety", title: "Learning to drive and being a passenger", intro: "The age at which teenagers can start learning to drive depends on where you live. Raising Children Network's page is for 15 to 18 years; the AAP's driving page is on its teen pages (12 to 18)." },
@@ -132,7 +128,7 @@ export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: str
 
 // Signposts: links to each body's own pages for what this site doesn't restate (components/Signpost.astro).
 export const SIGNPOSTS: TopicModule<BodyCode, Section>["signposts"] = [
-  {"section": "help", "kind": "substances", "says": {"NHS": ["nhs-young-people-vaping"], "HSE": ["hse-talking-about-alcohol-drugs", "hse-preventing-alcohol-drug-use", "hse-if-child-uses-alcohol-drugs", "hse-vaping-young-people"], "AAP": ["aap-talk-teen-drugs-alcohol", "aap-underage-drinking-talk", "aap-e-cigarettes-vaping"], "CPS": ["cps-cannabis", "cps-vaping", "cps-smoking-child-or-teen", "cps-inhalant-abuse"], "RCN": ["rcn-alcohol-underage-drinking", "rcn-teen-drug-use", "rcn-vaping-teens"], "NL": ["nji-opvoeding-middelenmisbruik", "nji-middelengebruik-vragen-ouders"], "SST": ["sst-unge-og-alkohol", "sst-10-gode-raad-alkohol", "sst-tf-aftaler-om-alkohol", "sst-tf-indflydelse-alkoholvaner", "sst-tf-aftaler-stoffer", "sst-tf-hjernen-alkohol", "sst-nikotin-til-foraeldre"], "AEP": ["aep-prevenir-alcohol-adolescentes", "aep-se-droga-mi-hijo", "aep-es-vapeo-seguro"], "1177": ["1177-vitt-snus-och-vejp"], "HPB": ["hpb-smoking-alcohol-drugs-teens", "hpb-teen-vaping-smoking", "hpb-teen-drug-abuse"], "KH": ["kidshealth-teens-talk-about-drugs", "kidshealth-teens-alcohol-young-people", "kidshealth-teens-alcohol-guidelines", "kidshealth-teens-alcohol-facts", "kidshealth-vaping-young-people", "kidshealth-parenting-teens-when-things-go-wrong"]}},
+
 ];
 
 /** This topic, for the age page (themes.ts, and the 13–17 years page when it is built). */
@@ -231,15 +227,6 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "aap-next-stop-adulthood", body: "AAP", flag: "last Updated 11/17/2009: older than 10 years" },
   { ref: "aap-disciplining-older-children", body: "AAP", flag: "last Updated 11/21/2015: older than 10 years" },
   { ref: "aep-prevenir-alcohol-adolescentes", body: "AEP", flag: "no date shown" },
-  { ref: "nhs-young-people-vaping", body: "NHS", flag: "no date shown" },
-  { ref: "cps-inhalant-abuse", body: "CPS", flag: "last updated: November 2017: older than 10 years" },
-  { ref: "nji-opvoeding-middelenmisbruik", body: "NL", flag: "no date shown" },
-  { ref: "nji-middelengebruik-vragen-ouders", body: "NL", flag: "no date shown" },
-  { ref: "sst-unge-og-alkohol", body: "SST", flag: "no date shown" },
-  { ref: "sst-nikotin-til-foraeldre", body: "SST", flag: "no date shown" },
-  { ref: "aep-se-droga-mi-hijo", body: "AEP", flag: "no date shown" },
-  { ref: "aep-es-vapeo-seguro", body: "AEP", flag: "no date shown" },
-  { ref: "1177-vitt-snus-och-vejp", body: "1177", flag: "no date shown" },
 ];
 
 // References this module cites that references.json doesn't hold yet (owner's copies saved and checksummed

@@ -1,10 +1,6 @@
 // Alcohol, smoking, vaping and drugs, 13–17 years (13th to 18th birthday): what public health and professional
 // bodies advise parents about talking with teenagers, family rules and their own example, parties, what to do if
 // worried, and where to get help.
-// NOT ON ANY PAGE since 19 Dec 2026: the owner chose to replace this topic on the 13–17 years page with a signpost to
-// bodies' own pages (card "For substances on the teens page, keep the full topic or replace it with a signpost?",
-// option "Replace topic with a signpost"). The module and its test are kept, checked as before, so the topic can come
-// back; every reference it cites stays in references.json through the signpost (build_safety.py, signposts_13_17.py).
 // First pass, 19 Dec 2026, by Claude (Opus 5.5, high effort), under the owner's delegation of judgement calls (18 Dec
 // 2026). Independent check to follow. For the 13–17 years page.
 // Every tick was matched by program to the owner's copy; the exact words are in the project file parenting/13-18y/substances-13-17y-first-pass-quotes.md. This file is generated:

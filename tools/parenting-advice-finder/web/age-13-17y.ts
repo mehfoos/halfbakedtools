@@ -9,8 +9,7 @@ import { TOPIC as FRIENDS } from "./friends-13-17y.ts";
 import { TOPIC as SCHOOL } from "./school-13-17y.ts";
 import { TOPIC as SLEEP } from "./sleep-13-17y.ts";
 import { TOPIC as SCREENS } from "./screens-13-17y.ts";
-// The alcohol, smoking, vaping and drugs topic (substances-13-17y.ts) is not on this page since 19 Dec 2026: the owner
-// chose to replace it with a signpost to bodies' own pages (in the safety topic). The module is kept for a later round.
+import { TOPIC as SUBSTANCES } from "./substances-13-17y.ts";
 import { TOPIC as ACTIVE } from "./active-13-17y.ts";
 import { TOPIC as EATING } from "./eating-13-17y.ts";
 import { TOPIC as TEETH } from "./teeth-13-17y.ts";
@@ -18,8 +17,9 @@ import { TOPIC as SAFETY } from "./safety-13-17y.ts";
 
 export const TOPICS: TopicModule[] = [
   BEHAVIOUR as unknown as TopicModule, FRIENDS as unknown as TopicModule, SCHOOL as unknown as TopicModule,
-  SLEEP as unknown as TopicModule, SCREENS as unknown as TopicModule, ACTIVE as unknown as TopicModule,
-  EATING as unknown as TopicModule, TEETH as unknown as TopicModule, SAFETY as unknown as TopicModule,
+  SLEEP as unknown as TopicModule, SCREENS as unknown as TopicModule, SUBSTANCES as unknown as TopicModule,
+  ACTIVE as unknown as TopicModule, EATING as unknown as TopicModule, TEETH as unknown as TopicModule,
+  SAFETY as unknown as TopicModule,
 ];
 
 // Theme titles that differ at this age (the shared title speaks of a baby or a preschooler).
@@ -44,6 +44,7 @@ const BLURBS: Partial<Record<ThemeId, string>> = {
   calming: "Winding down and worries at bedtime",
   daynight: "How much sleep teenagers need, regular times, screens in the bedroom, and busy schedules and curfews",
   screens: "How much screen time, family rules, phones at night, social media, gaming and staying safe online",
+  substances: "Talking about them, family rules, parties, and what to do if you're worried",
   feeding: "Healthy eating habits, family meals, body image, talking about weight, and dieting",
   teeth: "Brushing and flossing, toothpaste, sugary drinks, the dentist, mouthguards and injuries",
   moving: "How much activity, strength, sitting less, staying active and sport",
