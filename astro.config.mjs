@@ -1,5 +1,6 @@
 import { defineConfig } from "astro/config";
 import { readdirSync, existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 
@@ -36,6 +37,48 @@ function toolRoutes() {
   };
 }
 
+/**
+ * Stops the build if a page that sets a security policy (Content-Security-Policy) has an inline script the policy
+ * doesn't allow by its hash. Tool pages allow scripts only as files from this site ('self'), never 'unsafe-inline',
+ * so a script slipped into a page's text would not run; this check keeps the site's own pages working under that.
+ */
+export function inlineScriptProblems(html) {
+  const meta = /<meta http-equiv="Content-Security-Policy" content="([^"]*)"/i.exec(html);
+  if (!meta) return [];
+  const policy = meta[1].replace(/&#39;/g, "'").replace(/&amp;/g, "&");
+  const scriptSrc = /(?:^|;)\s*script-src ([^;]*)/.exec(policy)?.[1] ?? /(?:^|;)\s*default-src ([^;]*)/.exec(policy)?.[1] ?? "";
+  const problems = [];
+  if (/'unsafe-inline'/.test(scriptSrc)) problems.push("its policy allows any inline script ('unsafe-inline')");
+  if (/\son[a-z]+\s*=/i.test(html.replace(/<script\b[\s\S]*?<\/script>/gi, "").replace(/<style\b[\s\S]*?<\/style>/gi, "")))
+    problems.push("it has an inline event handler (on...=), which the policy blocks");
+  for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+    if (/\bsrc\s*=/i.test(m[1]) || /type="(?:application\/(?:ld\+)?json|text\/template)"/i.test(m[1])) continue;
+    const hash = `'sha256-${createHash("sha256").update(m[2]).digest("base64")}'`;
+    if (!scriptSrc.includes(hash)) problems.push(`an inline script (${m[2].trim().slice(0, 60)}...) isn't allowed by its hash`);
+  }
+  return problems;
+}
+
+function checkInlineScripts() {
+  return {
+    name: "halfbakedtools:check-inline-scripts",
+    hooks: {
+      "astro:build:done": ({ dir }) => {
+        const out = fileURLToPath(dir), bad = [];
+        const walk = (d) => {
+          for (const e of readdirSync(d, { withFileTypes: true })) {
+            const p = join(d, e.name);
+            if (e.isDirectory()) walk(p);
+            else if (e.name.endsWith(".html")) for (const why of inlineScriptProblems(readFileSync(p, "utf8"))) bad.push(`${p.slice(out.length)}: ${why}`);
+          }
+        };
+        walk(out);
+        if (bad.length) throw new Error(`Security policy check failed:\n${bad.join("\n")}`);
+      },
+    },
+  };
+}
+
 // SITE_URL / SITE_BASE let the same build work on the custom domain
 // (https://halfbakedtools.com, base "/") or on a github.io project URL
 // (https://<user>.github.io/halfbakedtools, base "/halfbakedtools/").
@@ -47,8 +90,11 @@ export default defineConfig({
   outDir: "./dist",
   trailingSlash: "always",
   build: { format: "directory" },
-  integrations: [toolRoutes()],
+  integrations: [toolRoutes(), checkInlineScripts()],
   vite: {
+    // Scripts are always served as files, never copied into the page, so tool pages need no 'unsafe-inline' for
+    // scripts (see checkInlineScripts). Other assets keep the default (inlined below 4 KB).
+    build: { assetsInlineLimit: (file) => (file.endsWith(".js") ? false : undefined) },
     worker: { format: "es" },
     resolve: { alias: { "@site": join(ROOT, "site/src"), "@tools": TOOLS, "@sources": join(ROOT, "sources") } },
   },

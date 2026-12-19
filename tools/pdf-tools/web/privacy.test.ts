@@ -49,6 +49,7 @@ test("pdf-tools: the tool page sets a browser security policy that blocks connec
   const csp = /export const CSP\s*=\s*\[([\s\S]*?)\]\.join/.exec(readFileSync(join(DIR, "web", "csp.ts"), "utf8"))?.[1] ?? "";
   for (const rule of ["default-src 'self'", "connect-src 'self'", "form-action 'none'", "object-src 'none'", "frame-src 'none'"]) assert.ok(csp.includes(rule), `policy is missing: ${rule}`);
   assert.doesNotMatch(csp, /https?:|\*/, "the policy must not allow any other site");
+  assert.doesNotMatch(csp, /script-src[^"]*unsafe-inline/, "scripts must come from files, not text in the page");
 });
 
 test("pdf-tools: background workers are started from memory, so the security policy binds them", () => {

@@ -38,8 +38,9 @@ test("cad-tools: the viewer sets a security policy that blocks connections to ot
   assert.match(page, /<meta slot="head" http-equiv="Content-Security-Policy" content=\{policy\} \/>/);
   assert.match(page, /const policy = import\.meta\.env\.PROD \? CSP : "";/);
   const csp = /export const CSP\s*=\s*\[([\s\S]*?)\]\.join/.exec(readFileSync(join(DIR, "web", "csp.ts"), "utf8"))?.[1] ?? "";
-  for (const rule of ["default-src 'self'", "script-src 'self' 'unsafe-inline'\"", "connect-src 'self' blob: data:\"", "form-action 'none'", "object-src 'none'", "frame-src 'self'\"", "worker-src 'none'"]) assert.ok(csp.includes(rule), `policy is missing: ${rule}`);
+  for (const rule of ["default-src 'self'", "script-src 'self'\"", "connect-src 'self' blob: data:\"", "form-action 'none'", "object-src 'none'", "frame-src 'self'\"", "worker-src 'none'"]) assert.ok(csp.includes(rule), `policy is missing: ${rule}`);
   assert.doesNotMatch(csp, /https?:|\*|unsafe-eval/, "the policy must not allow any other site or run-time code");
+  assert.doesNotMatch(csp, /script-src[^"]*unsafe-inline/, "scripts must come from files, not text in the page");
 });
 
 test("cad-tools: the engine runs in a sandboxed frame whose policy blocks every connection", () => {
