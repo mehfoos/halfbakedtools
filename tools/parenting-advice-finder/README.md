@@ -10,13 +10,12 @@ First topic: crying, 0 to 3 months.
 ## Status and next (19 Dec 2026)
 
 - **Teenagers, 13 to 17 years, round 2 (19 Dec 2026, branch `parenting-13-18y-round2`, not merged yet; owner's ask of
-  12:11 UTC and card "Replace topic with a signpost"):** two new topics, eating and body image (`web/eating-13-17y.ts`,
-  38 points) and teeth (`web/teeth-13-17y.ts`, 27 points), from 18 pages saved 19 Dec 2026 (ledger
-  `parenting/13-18y/saved-E.tsv`; 3 Singapore HPB pages blocked) and copies filed for 5–12 years. Signposts under When
-  to get help for sex, relationships and consent; puberty; and alcohol, smoking, vaping and drugs, each saying it is
-  outside this page's scope. The substances topic is off the page (module and test kept, unused). Next: independent
-  checks of eating, teeth and the signposts, then preview, PR and the owner's merge; then `.FILED` markers for the 18
-  new copies.
+  12:11 UTC; on substances, "I think you can keep it", 12:51 UTC):** two new topics, eating and body image
+  (`web/eating-13-17y.ts`, 38 points) and teeth (`web/teeth-13-17y.ts`, 27 points), from 18 pages saved 19 Dec 2026
+  (ledger `parenting/13-18y/saved-E.tsv`; 3 Singapore HPB pages blocked) and copies filed for 5–12 years; independent
+  checks applied. Signposts under When to get help for sex, relationships and consent, and for puberty, each saying it
+  is outside this page's scope. Alcohol, smoking, vaping and drugs stays a topic. Next: the owner's merge; then
+  `.FILED` markers for the 18 new copies.
 - **Teenagers, 13 to 17 years: live since 19 Dec 2026 (PR 43, merged 03:22 UTC on the owner's card tap; calls by Claude under the owner's
   delegation of 18 Dec 2026, "proceed without my involvement and make a judgement call yourself"; DECISIONS.md rows of
   19 Dec 2026):** `pages/13-17-years.astro` through `web/age-13-17y.ts`, eight topics: behaviour, feelings and family
