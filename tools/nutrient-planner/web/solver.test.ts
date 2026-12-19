@@ -444,3 +444,42 @@ test("LAYERS is not used without penalties, or when it would rule nothing out", 
   await plan({ ...layered, start: [{ id: "L4", grams: 200 }] }, logged, keys);
   assert.deepEqual(cutoffs, []);
 });
+
+test("FLOOR: the first finished option reports its objective; a later option holding a plan that cheap stops without proving it again", async () => {
+  const [first] = await plan(layered, solve, keys);
+  assert.ok(typeof first.objective === "number" && first.objective > 0);
+  const previous = [first.items.map((i) => i.id)];
+  const [plain] = await plan({ ...layered, previous }, solve, keys);
+  const start = plain.items.map((i) => ({ id: i.id, grams: i.grams }));
+  // whole-number searches run for the second option from its own plan, without and with a floor at least as high as its cost
+  const count = async (extra: object) => {
+    let n = 0;
+    const logged: Solver = async (lp, opts) => { if (/General/.test(lp) && !opts?.share) n++; return solve(lp, opts); };
+    const [p] = await plan({ ...layered, previous, start, ...extra }, logged, keys);
+    assert.deepEqual(p.items, plain.items);
+    assert.equal(p.timedOut, undefined);
+    assert.equal(p.objective, undefined);   // only the first option's objective is a floor
+    return n;
+  };
+  const without = await count({}), withFloor = await count({ floor: 10 }), below = await count({ floor: 0 });
+  assert.ok(withFloor < without, `${withFloor} < ${without}`);
+  assert.equal(below, without);   // a floor below the plan in hand changes nothing
+});
+
+test("variety steps are compared in cost, penalties included: a varied option within the slack of the first ends the search", async () => {
+  // two recipes and two foods for vitamin C, each loose food costing 0.04 as with recipes on (more than the slack)
+  const R2 = food("R2", { energy: 100, protein: 20, vitaminC: 0 }, { recipeId: "r2" });
+  const L5 = food("L5", { energy: 50, protein: 0, vitaminC: 50 }, { penalty: 0.04 });
+  const input = { foods: [R, R2, L1, L5], targets: targets.slice(0, 2), energyLow: 300, energyHigh: 1500, maxIngredients: 4, options: 1 };
+  const costOf = (p: { score: number; items: { id: string }[] }) => p.score + p.items.reduce((s, i) => s + (input.foods.find((f) => f.id === i.id)!.penalty ?? 0), 0);
+  const [first] = await plan(input, solve, keys);
+  assert.ok(costOf(first) > DIVERSITY.slack);
+  const rules: string[] = [];
+  const logged: Solver = async (lp, opts) => { if (/General/.test(lp)) rules.push(/ half\d+:/.test(lp) ? "varied" : "loose"); return solve(lp, opts); };
+  const [second] = await plan({ ...input, previous: [first.items.map((i) => i.id)], previousBest: costOf(first) }, logged, keys);
+  assert.ok(costOf(second) <= costOf(first) + DIVERSITY.slack);
+  assert.deepEqual(new Set(second.items.map((i) => i.id)).size, second.items.length);
+  assert.ok(!second.items.some((i) => first.items.some((j) => j.id === i.id)), "a varied option shares no food here");
+  assert.ok(rules.length > 0 && !rules.includes("loose"), rules.join());   // the loose step isn't needed
+  assert.equal(second.relaxed, undefined);
+});
