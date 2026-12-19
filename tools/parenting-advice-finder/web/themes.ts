@@ -4,7 +4,7 @@
 // see DECISIONS.md (5 Dec 2026) for why there is no database.
 
 export type ThemeId =
-  | "normal" | "behaviour" | "friends" | "feeding" | "calming" | "daynight" | "safesleep" | "toilet" | "teeth" | "puberty" | "bonding" | "preschool" | "talking"
+  | "normal" | "behaviour" | "friends" | "feeding" | "calming" | "daynight" | "safesleep" | "toilet" | "teeth" | "puberty" | "substances" | "bonding" | "preschool" | "talking"
   | "play" | "moving" | "screens" | "safety" | "yourself" | "help";
 
 export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
@@ -24,6 +24,8 @@ export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
   { id: "teeth", title: "Teeth", blurb: "Brushing, toothpaste, food and drinks, and the dentist" },
   // Added with the 5–12 years puberty topic (18 Dec 2026); no other page has points in it.
   { id: "puberty", title: "Puberty and growing up", blurb: "Body changes, periods, hygiene, feelings, and talking with your child" },
+  // Added with the 13–17 years page (19 Dec 2026); no other page has points in it.
+  { id: "substances", title: "Alcohol, smoking, vaping and drugs", blurb: "Talking about them, family rules, parties, and what to do if you're worried" },
   { id: "bonding", title: "Closeness and bonding", blurb: "Cuddles, responding to your baby, and building a bond" },
   // Added with the 3–5 years page (10 Dec 2026); no earlier page has points in it.
   { id: "preschool", title: "Starting preschool or school", blurb: "Getting ready, saying goodbye and settling in" },
