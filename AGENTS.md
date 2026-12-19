@@ -17,7 +17,8 @@ Its value is that people can check the work, so it is honest about what it does 
    Missing data is shown as "NA" ("no data, not zero"); a total that includes it is "at least", and a result is
    never a plain pass when missing data could change it. Values a source itself marks as estimated may be used,
    labelled as the source labels them. A derived value needs all its parts; any unavoidable
-   assumption is stated where it applies, with its source. Status: `alpha` early; `beta` complete and checked; `stable` unlikely to change.
+   assumption is stated where it applies, with its source. A tool's status label (`alpha`, `beta`, `stable`) is set
+   only in its `tool.json`; what each label means is defined once, in `STATUS` in `site/src/lib/tools.ts`.
 3. **Traceable.** Every fact cites a source with `cite("id")`, listed in the tool's `references.json` (IEEE numbers,
    in order of first citation) with a link to the original and an access date. Each tool's methods page lets anyone
    reproduce a result by hand and changes in the same commit as the method. Every source must have an owner's copy
@@ -31,6 +32,7 @@ Its value is that people can check the work, so it is honest about what it does 
    Use official values as defaults and show when a visitor's settings differ. Charts: linear scales, no silent
    clipping, a named colour scheme, never colour alone. British English, plain words; information, not advice.
    Every caveat uses `caveat()` or `<Caveat>` from `site/src/lib/caveats.ts`.
+   A note that would repeat on many items of a page is written once, as a footnote: `site/src/lib/footnotes.ts`.
 6. **Self-contained and open.** Each tool lives entirely in `tools/<slug>/` and never imports from another tool's
    folder; the shared shell and look live in `site/`. Static site (GitHub Pages), MIT code, licence notices next to
    bundled fonts or code. A tool's data is a snapshot built only by its `pipeline/` scripts (Python standard
@@ -66,7 +68,8 @@ Its value is that people can check the work, so it is honest about what it does 
   before pushing. Create branches only when the owner asks.
 - Change anything visitors see only after the owner approves a rendered preview (desktop and phone).
 - Do big jobs in small committed steps and pause after each.
-- Keep the tool's status and next steps at the top of its `README.md`; record decisions with the reason in the
+- Keep the tool's work status and next steps at the top of its `README.md` (not its status label, which is only in
+  `tool.json`); record decisions with the reason in the
   tool's `DECISIONS.md` (site-wide ones in `docs/DECISIONS.md`) and checks in its `VERIFICATION.md`.
 
 ## Adding a tool

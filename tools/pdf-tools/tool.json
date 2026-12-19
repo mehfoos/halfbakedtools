@@ -5,7 +5,7 @@
   "tagline": "Merge, split, convert and edit PDFs without uploading them.",
   "order": 1,
   "topic": "Documents",
-  "status": "alpha",
+  "status": "beta",
   "health": false,
   "added": "2026-11-16",
   "pages": [

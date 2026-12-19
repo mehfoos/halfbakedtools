@@ -1,0 +1,8 @@
+---
+// A plain footnote in an Astro page: the same markup as footnote() in site/src/lib/footnotes.ts.
+// For a note that is a data caveat, use <Caveat id=...> and put <Fragment set:html={fnSym(sym)} /> first inside it.
+import { fnSym, type FnSymbol } from "../lib/footnotes.ts";
+interface Props { id: string; sym: FnSymbol }
+const { id, sym } = Astro.props;
+---
+<p class="footnote small" id={id}><Fragment set:html={fnSym(sym)} /> <slot /></p>

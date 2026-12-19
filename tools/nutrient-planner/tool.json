@@ -5,7 +5,7 @@
   "tagline": "Find a handful of everyday foods that together come close to a day's recommended nutrients, or build your own day.",
   "order": 1,
   "topic": "Health",
-  "status": "beta",
+  "status": "alpha",
   "health": true,
   "added": "2026-11-08",
   "pages": [

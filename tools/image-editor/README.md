@@ -3,8 +3,6 @@
 Edit, compress, resize and convert pictures in the visitor's browser. **No picture ever leaves the device**, as with
 PDF tools: the pages can't send data and set a policy blocking other sites (`web/privacy.test.ts`).
 
-**Status: alpha.**
-
 ## Status and next (13 Dec 2026)
 
 - **Step 1 live** (13 Dec 2026, 08:00 UTC, owner approved): home grid (Edit a photo, Compress, Convert, Resize,

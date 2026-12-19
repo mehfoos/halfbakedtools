@@ -4,7 +4,7 @@ View STEP files in 3D and measure them from the exact CAD geometry, all inside t
 
 ## Status and next (19 Dec 2026)
 
-- **Status: alpha.** Opens STEP (exact geometry; several files can be added, placed and saved together; zipped .stpZ too) and STL, OBJ, PLY, glTF/GLB and 3MF (triangles only). Orbit, pan,
+- **Built so far:** Opens STEP (exact geometry; several files can be added, placed and saved together; zipped .stpZ too) and STL, OBJ, PLY, glTF/GLB and 3MF (triangles only). Orbit, pan,
   zoom, standard views, saved views with a tour, turntable and video, grid, clickable axis indicator, section view, part tree (hide, isolate, colour), in a
   desktop-CAD layout (tree left, view centre, commands on top, panels right). Measures the exact envelope, the smallest rotated box, picked faces
   (holes, arcs, areas), two faces (distance, angle), points, and volume, mass and centre of mass. Saves STEP, STL or

@@ -16,6 +16,9 @@ First topic: crying, 0 to 3 months.
   checks applied. Signposts under When to get help for sex, relationships and consent, and for puberty, each saying it
   is outside this page's scope. Alcohol, smoking, vaping and drugs stays a topic. Next: the owner's merge; then
   `.FILED` markers for the 18 new copies.
+- **Footnotes (19 Dec 2026, site change, pushed on the owner's card tap of 12:35 UTC):** on age pages, `†` after a
+  translated body's name and `*` after "The same advice is given for" replace two lines repeated under hundreds of
+  points; each note is written once under "About this page and its sources" and a tap shows it in place.
 - **Teenagers, 13 to 17 years: live since 19 Dec 2026 (PR 43, merged 03:22 UTC on the owner's card tap; calls by Claude under the owner's
   delegation of 18 Dec 2026, "proceed without my involvement and make a judgement call yourself"; DECISIONS.md rows of
   19 Dec 2026):** `pages/13-17-years.astro` through `web/age-13-17y.ts`, eight topics: behaviour, feelings and family

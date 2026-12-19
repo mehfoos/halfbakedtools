@@ -5,7 +5,7 @@
   "tagline": "Choose what you want to train and what equipment you have, and get a few short lists of exercises that cover it.",
   "order": 2,
   "topic": "Health",
-  "status": "alpha",
+  "status": "beta",
   "health": true,
   "added": "2026-11-15",
   "pages": [
