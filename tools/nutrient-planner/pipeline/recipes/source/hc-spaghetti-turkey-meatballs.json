@@ -1,0 +1,142 @@
+{
+  "id": "hc-spaghetti-turkey-meatballs",
+  "title": "Spaghetti and turkey meatballs",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-spaghetti-turkey-meatballs",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:172850",
+      "grams": 450,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "1 pkg (450 g) lean ground turkey",
+        "assume": "lean taken as USDA's 93% lean raw ground turkey"
+      }
+    },
+    {
+      "food": "usda:172806",
+      "grams": 22.8,
+      "state": "as sold",
+      "measure": {
+        "text": "45 mL (3 tbsp) seasoned whole grain breadcrumbs",
+        "usda": 172806,
+        "portion": "cup",
+        "portionGrams": 120,
+        "ml": 45,
+        "assume": "taken as USDA's seasoned dry breadcrumbs"
+      }
+    },
+    {
+      "food": "usda:171247",
+      "grams": 30.4,
+      "state": "as sold",
+      "measure": {
+        "text": "90 mL (6 tbsp) freshly grated Parmesan cheese, divided",
+        "usda": 171247,
+        "portion": "tbsp",
+        "portionGrams": 5,
+        "ml": 90
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 807.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 can (796 mL/28 oz) no salt added tomatoes, pureed",
+        "usda": 170051,
+        "portion": "cup",
+        "portionGrams": 240,
+        "ml": 796,
+        "assume": "a tin sized in mL, weighed with USDA's cup weight of tinned tomatoes in juice"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, grated",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, finely chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 6,
+      "state": "raw",
+      "measure": {
+        "text": "2 cloves garlic, minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 2
+      }
+    },
+    {
+      "food": "bls:e510000",
+      "grams": 375,
+      "state": "dry",
+      "measure": {
+        "text": "1 pkg (375 g) whole grain spaghetti",
+        "assume": "taken as wholemeal pasta"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oven to 180°C (350°F). Mix the turkey, breadcrumbs, 45 mL (3 tbsp) of the cheese, parsley and pepper, roll into 24 small meatballs and bake on a lined tray for 10 minutes, until they reach 74°C (165°F).",
+    "Simmer the puréed tomatoes with the carrot, onion, garlic, basil and pepper flakes, add the meatballs and simmer, partly covered, for about 30 minutes until thickened.",
+    "Cook the spaghetti for about 10 minutes, drain, toss with the sauce and meatballs and sprinkle with the rest of the cheese."
+  ],
+  "notCounted": [
+    {
+      "text": "30 mL (2 tbsp) chopped fresh parsley",
+      "why": "herb"
+    },
+    {
+      "text": "1 mL (¼ tsp) ground pepper",
+      "why": "spice"
+    },
+    {
+      "text": "2 sprigs of fresh basil",
+      "why": "herb"
+    },
+    {
+      "text": "1 mL (¼ tsp) hot pepper flakes",
+      "why": "spice"
+    }
+  ]
+}

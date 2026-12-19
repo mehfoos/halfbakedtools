@@ -1,0 +1,141 @@
+{
+  "id": "hc-chickpea-carrot-salad",
+  "title": "Chickpea and carrot salad",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-chickpea-carrot-salad",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:cucumber",
+      "grams": 301,
+      "state": "raw",
+      "measure": {
+        "text": "1 large cucumber, sliced",
+        "usda": 168409,
+        "portion": "cucumber (8-1/4\")",
+        "portionGrams": 301,
+        "count": 1,
+        "assume": "large taken as USDA's 8¼-inch cucumber"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 122,
+      "state": "raw",
+      "measure": {
+        "text": "2 carrots, peeled and grated",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:173800",
+      "grams": 309.4,
+      "state": "as sold",
+      "measure": {
+        "text": "1 can (540 mL/19 oz) chickpeas, drained and rinsed",
+        "tin": {
+          "ml": 540,
+          "cup": {
+            "usda": 175206,
+            "portion": "cup",
+            "grams": 240
+          },
+          "drained": {
+            "usda": 173800,
+            "portion": "can drained",
+            "grams": 253
+          },
+          "total": {
+            "usda": 175206,
+            "portion": "can (total can contents)",
+            "grams": 448
+          }
+        },
+        "assume": "a tin sized in mL: USDA's cup weight of the tinned food with its liquid, then USDA's drained share for chickpeas (253 g of 448 g)"
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 314.9,
+      "state": "raw",
+      "measure": {
+        "text": "500 mL (1 pint) grape tomatoes, halved lengthwise",
+        "usda": 170457,
+        "portion": "cup cherry tomatoes",
+        "portionGrams": 149,
+        "ml": 500,
+        "assume": "grape tomatoes taken as cherry tomatoes"
+      }
+    },
+    {
+      "food": "usda:172241",
+      "grams": 48.7,
+      "state": "as sold",
+      "measure": {
+        "text": "45 mL (3 tbsp) balsamic vinegar",
+        "usda": 172241,
+        "portion": "tbsp",
+        "portionGrams": 16,
+        "ml": 45
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 9.1,
+      "state": "as sold",
+      "measure": {
+        "text": "10 mL (2 tsp) extra virgin olive oil",
+        "usda": 171413,
+        "portion": "tablespoon",
+        "portionGrams": 13.5,
+        "ml": 10
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 clove garlic, minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    }
+  ],
+  "steps": [
+    "Put the cucumber, dill, carrots, chickpeas, tomatoes and basil in a large bowl.",
+    "Whisk the vinegar, pesto, oil, garlic and pepper.",
+    "Pour over the salad and toss."
+  ],
+  "notCounted": [
+    {
+      "text": "15 mL (1 tbsp) chopped fresh dill or 2 mL (½ tsp) dried dill weed",
+      "why": "herb"
+    },
+    {
+      "text": "60 mL (¼ cup) chopped fresh basil",
+      "why": "herb"
+    },
+    {
+      "text": "15 mL (1 tbsp) basil pesto",
+      "why": "no table holds basil pesto",
+      "diet": "vegetarian"
+    },
+    {
+      "text": "1 mL (¼ tsp) ground pepper",
+      "why": "spice"
+    }
+  ]
+}

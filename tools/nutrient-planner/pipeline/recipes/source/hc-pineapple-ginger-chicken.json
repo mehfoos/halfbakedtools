@@ -1,0 +1,119 @@
+{
+  "id": "hc-pineapple-ginger-chicken",
+  "title": "Pineapple ginger chicken",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-pineapple-ginger-chicken",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:169126",
+      "grams": 200.0,
+      "state": "as sold",
+      "measure": {
+        "text": "190 mL (¾ cup) no sugar added canned crushed pineapple",
+        "usda": 169126,
+        "portion": "cup, crushed, sliced, or chunks",
+        "portionGrams": 249,
+        "ml": 190
+      }
+    },
+    {
+      "food": "usda:169231",
+      "alt": [
+        "cofid:13-890"
+      ],
+      "grams": 6.1,
+      "state": "raw",
+      "measure": {
+        "text": "15 mL (1 tbsp) fresh ginger, grated or minced",
+        "usda": 169231,
+        "portion": "tsp",
+        "portionGrams": 2,
+        "ml": 15
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 clove garlic, grated or minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:172473",
+      "grams": 14.4,
+      "state": "as sold",
+      "measure": {
+        "text": "15 mL (1 tbsp) lower sodium soy sauce",
+        "usda": 172473,
+        "portion": "tbsp",
+        "portionGrams": 14.2,
+        "ml": 15,
+        "assume": "lower sodium soy sauce taken as USDA's soy sauce"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 9.5,
+      "state": "as sold",
+      "measure": {
+        "text": "10 mL (2 tsp) vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 10,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:171077",
+      "grams": 500,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "3 boneless skinless chicken breasts (about 500 g/1 lb)",
+        "assume": "the published total weight"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 bell pepper, chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "colour not given: red; size not given: medium"
+      }
+    }
+  ],
+  "steps": [
+    "Mix 60 mL (¼ cup) of the pineapple with the ginger, garlic, soy sauce and 5 mL (1 tsp) of the oil.",
+    "Cut the chicken into cubes, turn it in the marinade, cover and chill for 30 minutes to 4 hours.",
+    "Heat the rest of the oil and stir-fry the chicken and marinade with the pepper for about 8 minutes, until the chicken reaches 74°C (165°F).",
+    "Stir in the mint, hot pepper sauce and the rest of the pineapple."
+  ],
+  "notCounted": [
+    {
+      "text": "30 mL (2 tbsp) fresh mint, chopped",
+      "why": "herb"
+    },
+    {
+      "text": "2 mL (½ tsp) hot pepper sauce",
+      "why": "seasoning"
+    }
+  ]
+}

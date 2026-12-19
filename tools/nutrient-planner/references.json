@@ -2510,6 +2510,237 @@
       ]
     },
     {
+      "id": "nhs-hf-english-breakfast-muffins",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "English breakfast muffins",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/english-breakfast-muffins/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_english-breakfast-muffins.html",
+          "sha256": "78a175a52b11f3bad6bc2112d67d99d224fa80f10a1237c338199a578716ab84"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-eyeball-halloween-meatballs",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Eyeball halloween meatballs",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/eyeball-halloween-meatballs/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_eyeball-halloween-meatballs.html",
+          "sha256": "bd91c4a55e1f24a49bb7fa0210e8390e1e0e3619b7e3a6a82eb62fe9b9e1f82d"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-turkey-burgers",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Homemade turkey burgers",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/turkey-burgers/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_turkey-burgers.html",
+          "sha256": "cd0e14f9bd0d3fc22a4214d38061d317fb3aea84582332f1f9f417e11e11444f"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-pepper-and-onion-melts",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Pepper and onion cheese melts",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/pepper-and-onion-melts/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_pepper-and-onion-melts.html",
+          "sha256": "a8086d40a3335215fefe0ae3b266d6e5a89e3f86886b5c0cf9675118fad9d3ba"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-salmon-and-courgette-bagels",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Salmon and courgette bagels",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/salmon-and-courgette-bagels/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_salmon-and-courgette-bagels.html",
+          "sha256": "ec69e58846d995bc78e5bd7cde45cc33a2ba272f98f7bd18911998025e3ad9ae"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-turkey-sarnie-with-coleslaw",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Turkey sarnie with coleslaw",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/turkey-sarnie-with-coleslaw/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_turkey-sarnie-with-coleslaw.html",
+          "sha256": "1657859feda6309651be481bec32419862afc84a53409e9583510b9b18a13b5e"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-chicken-and-vegetable-parcels",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Chicken and vegetable parcels",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/chicken-and-vegetable-parcels/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_chicken-and-vegetable-parcels.html",
+          "sha256": "a0272c092aeb42c1e07c8a0f18c0ff83dcf91b1585fb55d1f95c7d8a40240d3d"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-caribbean-chicken-salad",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Caribbean chicken salad",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/caribbean-chicken-salad/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_caribbean-chicken-salad.html",
+          "sha256": "03c23eea6a411ce5c1c012090232710f404c19ace6c39c7efea90a1a120b81d8"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-fast-chicken-noodle-soup",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Fast chicken noodle soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/fast-chicken-noodle-soup/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_fast-chicken-noodle-soup.html",
+          "sha256": "a558fa725c5fe5e19d3f0d0d4d71842b629e2a128d4faebfd1ce8f52120f2ccb"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-no-pastry-mini-mushroom-quiches",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "No-pastry mini mushroom quiches",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/no-pastry-mini-mushroom-quiches/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_no-pastry-mini-mushroom-quiches.html",
+          "sha256": "2806400f8c0c40b0b6c19807f055ff1b1e1dab4421087a1da2221ff6c295d197"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-bajan-cou-cou-with-spicy-fish",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Bajan cou cou with spicy fish",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/bajan-cou-cou-with-spicy-fish/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_bajan-cou-cou-with-spicy-fish.html",
+          "sha256": "dd21874688271fffb6d5b4d462d9e9a4bc0be790ee3811d247019ba1db6e4406"
+        }
+      ]
+    },
+    {
       "id": "hc-carrot-ginger-lentil-soup",
       "pre": "Health Canada, Canada's food guide,",
       "title": "Carrot ginger lentil soup",
@@ -2947,6 +3178,258 @@
         {
           "file": "hc-fg_curried-chickpea-salad.html",
           "sha256": "4dcc021ec5ebc8ce5e2440f891359e4d480b97edf9ffc4fd1c203f269de484bb"
+        }
+      ]
+    },
+    {
+      "id": "hc-shakshouka-poached-eggs",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Shakshouka (poached eggs)",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/shakshouka-poached-eggs.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_shakshouka-poached-eggs.html",
+          "sha256": "fc2500bbc060fc62a0be2a5aa149d6e957740b724e0f3e20cfe043f9ae99d733"
+        }
+      ]
+    },
+    {
+      "id": "hc-spaghetti-turkey-meatballs",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Spaghetti and turkey meatballs",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/spaghetti-turkey-meatballs.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_spaghetti-turkey-meatballs.html",
+          "sha256": "a7e28a01b126e4eb076140823598211c249acdbd1f97903a23b4a23e07563f81"
+        }
+      ]
+    },
+    {
+      "id": "hc-turkey-stir-fry",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Turkey stir-fry",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/turkey-stir-fry.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_turkey-stir-fry.html",
+          "sha256": "7c4591d726bddfddc1534b6b486e8d2dd94eecb417280e92cff8a3ed6d63a12a"
+        }
+      ]
+    },
+    {
+      "id": "hc-macaroni-cheese-vegetables",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Macaroni and cheese with vegetables",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/macaroni-cheese-vegetables.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_macaroni-cheese-vegetables.html",
+          "sha256": "0a14beda4854f8bdff6f8edbc4366fb114370c254e4eb733e0bde3576ab0b962"
+        }
+      ]
+    },
+    {
+      "id": "hc-tomato-ricotta-pasta",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Tomato and ricotta pasta",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/tomato-ricotta-pasta.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_tomato-ricotta-pasta.html",
+          "sha256": "e67dcfb60dccbe4eb1f7c4b012db567b682c6ec3c442645ea1243533c95c7120"
+        }
+      ]
+    },
+    {
+      "id": "hc-pineapple-ginger-chicken",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Pineapple ginger chicken",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/pineapple-ginger-chicken.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_pineapple-ginger-chicken.html",
+          "sha256": "0126ae24928ab0118d7f65d1f27b5f9da04e962c92efcef9151f5b89fde90211"
+        }
+      ]
+    },
+    {
+      "id": "hc-pork-apple-skillet-dinner",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Pork and apple skillet dinner",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/pork-apple-skillet-dinner.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_pork-apple-skillet-dinner.html",
+          "sha256": "7d10abc86a4771e712cf02b9e4ffc797c185aa441567139818fa025bfaaa4fdb"
+        }
+      ]
+    },
+    {
+      "id": "hc-chicken-noodle-soup",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Chicken noodle soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/chicken-noodle-soup.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_chicken-noodle-soup.html",
+          "sha256": "b799c0f4ce2f595b75976570213ba75c2b252a89a5c9694dbf37ea2d08d801b1"
+        }
+      ]
+    },
+    {
+      "id": "hc-cheesy-broccoli-toast",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Cheesy broccoli toast",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/cheesy-broccoli-toast.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_cheesy-broccoli-toast.html",
+          "sha256": "ad17c1944e2549ddd42e4d70fa394c8b00c29503f92ac45972eb358a7c1f6f83"
+        }
+      ]
+    },
+    {
+      "id": "hc-tuna-tomato-salad",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Tuna and tomato salad",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/tuna-tomato-salad.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_tuna-tomato-salad.html",
+          "sha256": "51935698c3f4e9555d88beb2bff6070e6dddc40023af2ba3a66c72e020bec23e"
+        }
+      ]
+    },
+    {
+      "id": "hc-chickpea-carrot-salad",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Chickpea and carrot salad",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/chickpea-carrot-salad.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_chickpea-carrot-salad.html",
+          "sha256": "4a87dbeced2ea4c722f150f712db41e2022ff2ab4552c0dcad3dc1113e9af463"
+        }
+      ]
+    },
+    {
+      "id": "hc-braised-lentils-greens",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Braised lentils with greens",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/braised-lentils-greens.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_braised-lentils-greens.html",
+          "sha256": "4993220e1fbb77a1b58a65c5c06d005e8872d746f8b3b32b9b62a9f883127099"
         }
       ]
     },

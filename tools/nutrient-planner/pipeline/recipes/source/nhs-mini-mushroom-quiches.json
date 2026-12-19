@@ -1,0 +1,181 @@
+{
+  "id": "nhs-mini-mushroom-quiches",
+  "title": "No-pastry mini mushroom quiches",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-no-pastry-mini-mushroom-quiches",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:12-504",
+      "grams": 4.8,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon lower-fat spread to grease tin",
+        "usda": 171039,
+        "portion": "teaspoon",
+        "portionGrams": 4.8,
+        "count": 1,
+        "assume": "lower-fat spread taken as CoFID's reduced-fat spread (41-62%)"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 14,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g button mushrooms, cut into quarters",
+        "assume": "button mushrooms taken as white mushrooms"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, finely chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 88,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "2 eggs, beaten",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:milk",
+      "grams": 52.0,
+      "state": "as sold",
+      "measure": {
+        "text": "50ml semi-skimmed milk",
+        "usda": 172205,
+        "portion": "cup",
+        "portionGrams": 246,
+        "ml": 50
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 10,
+      "state": "as sold",
+      "measure": {
+        "text": "10g reduced-fat cheddar, finely grated",
+        "assume": "taken as half-fat Cheddar"
+      }
+    },
+    {
+      "food": "usda:169248",
+      "grams": 134.8,
+      "state": "raw",
+      "measure": {
+        "text": "quarter of an iceberg lettuce, shredded",
+        "usda": 169248,
+        "portion": "head, medium (6\" dia)",
+        "portionGrams": 539,
+        "count": 0.25,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170427",
+      "alt": [
+        "ciqual:20085"
+      ],
+      "grams": 59.5,
+      "state": "raw",
+      "measure": {
+        "text": "half a green pepper, diced",
+        "usda": 170427,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2\" dia)",
+        "portionGrams": 119,
+        "count": 0.5,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:celery",
+      "grams": 40,
+      "state": "raw",
+      "measure": {
+        "text": "1 celery stick, sliced",
+        "usda": 169988,
+        "portion": "stalk, medium (7-1/2\" - 8\" long)",
+        "portionGrams": 40,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:cucumber",
+      "grams": 75.2,
+      "state": "raw",
+      "measure": {
+        "text": "quarter of a cucumber, chopped",
+        "usda": 168409,
+        "portion": "cucumber (8-1/4\")",
+        "portionGrams": 301,
+        "count": 0.25,
+        "assume": "size not given: USDA's 8¼-inch cucumber"
+      }
+    }
+  ],
+  "steps": [
+    "Grease 4 holes of a muffin tin and line the bottoms with circles of baking paper.",
+    "Soften the onion in the oil for a couple of minutes, add the mushrooms for a few minutes more, then share between the 4 holes.",
+    "Beat the eggs with the milk, pepper and nutmeg, pour over and sprinkle with the cheese. Bake at 180C (160C fan, gas 4) for 15 minutes until risen and brown.",
+    "Cool in the tin for 10 minutes, loosen with a knife and serve with a salad of the lettuce, pepper, celery, cucumber and chives."
+  ],
+  "notCounted": [
+    {
+      "text": "large pinch of black pepper",
+      "why": "spice"
+    },
+    {
+      "text": "large pinch of nutmeg",
+      "why": "spice"
+    },
+    {
+      "text": "a few stems of fresh chives, chopped",
+      "why": "herb"
+    }
+  ]
+}

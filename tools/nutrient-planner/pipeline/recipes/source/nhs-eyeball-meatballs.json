@@ -1,0 +1,132 @@
+{
+  "id": "nhs-eyeball-meatballs",
+  "title": "Eyeball halloween meatballs",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-eyeball-halloween-meatballs",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:171505",
+      "grams": 400,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "400g lean minced turkey breast",
+        "assume": "taken as USDA's raw ground turkey"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "1 large onion, finely chopped",
+        "usda": 170000,
+        "portion": "large",
+        "portionGrams": 150,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, grated",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "400g chopped tomatoes"
+      }
+    },
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 200,
+      "state": "dry",
+      "measure": {
+        "text": "200g green tagliatelle or spaghetti",
+        "assume": "taken as dried pasta, weighed dry"
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 136,
+      "state": "raw",
+      "measure": {
+        "text": "8 cherry tomatoes, halved",
+        "usda": 170457,
+        "portion": "cherry",
+        "portionGrams": 17,
+        "count": 8
+      }
+    }
+  ],
+  "steps": [
+    "Mix the turkey with half the onion, all the carrot and the herbs, season with pepper and shape into 8 meatballs with wet hands.",
+    "Brown the meatballs gently in the oil in a large non-stick frying pan, turning now and then.",
+    "Dissolve the stock cube in the water, add it to the pan with the rest of the onion and the tomatoes, bring to the boil and simmer for 15 minutes, stirring gently now and then.",
+    "Meanwhile cook the pasta for 10 to 12 minutes. Serve the meatballs and sauce on the pasta, each topped with a mozzarella ball and a cherry tomato half, and garnish with basil."
+  ],
+  "notCounted": [
+    {
+      "text": "2 teaspoons dried mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "Half a stock cube (reduced-salt vegetable or chicken stock), with 150ml boiled water",
+      "why": "stock: no table holds made-up stock; chicken or vegetable not chosen",
+      "diet": "meat"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "8 reduced-fat mini mozzarella balls",
+      "why": "no published weight for a mini mozzarella ball",
+      "diet": "vegetarian"
+    },
+    {
+      "text": "1 tablespoon fresh basil, to garnish",
+      "why": "herb"
+    }
+  ]
+}

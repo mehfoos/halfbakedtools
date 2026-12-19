@@ -1,0 +1,103 @@
+{
+  "id": "nhs-chicken-vegetable-parcels",
+  "title": "Chicken and vegetable parcels",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-chicken-and-vegetable-parcels",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:171077",
+      "grams": 1088,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "4 uncooked skinless, boneless chicken breasts",
+        "usda": 171077,
+        "portion": "piece",
+        "portionGrams": 272,
+        "count": 4,
+        "assume": "USDA's only raw breast weight (272 g each); UK breasts are often smaller"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 60,
+      "state": "raw",
+      "measure": {
+        "text": "4 spring onions, trimmed and sliced",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, cut into matchstick strips",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 196,
+      "state": "raw",
+      "measure": {
+        "text": "1 courgette, cut into matchstick strips",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:172473",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoon reduced-salt soy sauce",
+        "usda": 172473,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2,
+        "assume": "reduced-salt soy sauce taken as USDA's soy sauce"
+      }
+    }
+  ],
+  "steps": [
+    "Put each chicken breast on a 30cm square of baking paper and top with the mixed vegetables, the spices, soy sauce and pepper.",
+    "Fold the paper to wrap each parcel completely and steam, covered, for 35 to 40 minutes, topping up the water so it never boils dry.",
+    "Check that the chicken is cooked through with clear juices and no pink in the thickest part, and serve."
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon Chinese 5-spice powder",
+      "why": "spice"
+    },
+    {
+      "text": "1 teaspoon ground ginger",
+      "why": "spice"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

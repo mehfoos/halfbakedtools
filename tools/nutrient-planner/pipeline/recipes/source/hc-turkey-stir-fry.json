@@ -1,0 +1,167 @@
+{
+  "id": "hc-turkey-stir-fry",
+  "title": "Turkey stir-fry",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-turkey-stir-fry",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 28.4,
+      "state": "as sold",
+      "measure": {
+        "text": "30 mL (2 tbsp) canola oil, divided",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 30,
+        "assume": "canola oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:172850",
+      "grams": 500,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "500 g (1 lb) ground turkey",
+        "assume": "lean taken as USDA's 93% lean raw ground turkey"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, thinly sliced",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 onion, thinly sliced",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169975",
+      "alt": [
+        "blend:cofid-13-509"
+      ],
+      "grams": 227.0,
+      "state": "raw",
+      "measure": {
+        "text": "¼ head cabbage, shredded",
+        "usda": 169975,
+        "portion": "head, medium (about 5-3/4\" dia)",
+        "portionGrams": 908,
+        "count": 0.25,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 6,
+      "state": "raw",
+      "measure": {
+        "text": "2 cloves garlic, chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 2
+      }
+    },
+    {
+      "food": "usda:172473",
+      "grams": 9.6,
+      "state": "as sold",
+      "measure": {
+        "text": "10 mL (2 tsp) lower sodium soy sauce",
+        "usda": 172473,
+        "portion": "tbsp",
+        "portionGrams": 14.2,
+        "ml": 10,
+        "assume": "lower sodium soy sauce taken as USDA's soy sauce"
+      }
+    },
+    {
+      "food": "usda:168556",
+      "grams": 17.2,
+      "state": "as sold",
+      "measure": {
+        "text": "15 mL (1 tbsp) ketchup",
+        "usda": 168556,
+        "portion": "tbsp",
+        "portionGrams": 17,
+        "ml": 15
+      }
+    },
+    {
+      "food": "usda:169962",
+      "grams": 63.9,
+      "state": "raw",
+      "measure": {
+        "text": "125 mL (½ cup) frozen green beans",
+        "usda": 169962,
+        "portion": "cup",
+        "portionGrams": 121,
+        "ml": 125
+      }
+    },
+    {
+      "food": "cofid:13-622",
+      "grams": 71.9,
+      "state": "raw",
+      "measure": {
+        "text": "125 mL (½ cup) frozen corn",
+        "usda": 168398,
+        "portion": "cup",
+        "portionGrams": 136,
+        "ml": 125
+      }
+    }
+  ],
+  "steps": [
+    "Heat half the oil in a large pan and cook the turkey with the cumin, breaking it up, until it reaches 74°C (165°F); set aside.",
+    "Heat the rest of the oil and stir-fry the carrot, onion and cayenne, then the cabbage and garlic, until just tender.",
+    "Add the soy sauce, ketchup, beans, corn and turkey and stir-fry until hot. Season to taste."
+  ],
+  "notCounted": [
+    {
+      "text": "Pinch ground cumin",
+      "why": "spice"
+    },
+    {
+      "text": "Pinch cayenne",
+      "why": "spice"
+    },
+    {
+      "text": "Salt and pepper to taste",
+      "why": "to taste: no amount given"
+    }
+  ]
+}

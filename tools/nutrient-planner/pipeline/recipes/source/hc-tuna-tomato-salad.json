@@ -1,0 +1,118 @@
+{
+  "id": "hc-tuna-tomato-salad",
+  "title": "Tuna and tomato salad",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-tuna-tomato-salad",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 629.8,
+      "state": "raw",
+      "measure": {
+        "text": "1 L (2 pints) grape tomatoes, halved lengthwise",
+        "usda": 170457,
+        "portion": "cup cherry tomatoes",
+        "portionGrams": 149,
+        "ml": 1000,
+        "assume": "grape tomatoes taken as cherry tomatoes"
+      }
+    },
+    {
+      "food": "blend:celery",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 stalks celery, thinly sliced",
+        "usda": 169988,
+        "portion": "stalk, medium (7-1/2\" - 8\" long)",
+        "portionGrams": 40,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:173709",
+      "grams": 240,
+      "state": "as sold",
+      "measure": {
+        "text": "2 cans (each 120 g drained weight) light flaked tuna in water, drained",
+        "assume": "the published drained weight"
+      }
+    },
+    {
+      "food": "blend:cucumber",
+      "grams": 140.5,
+      "state": "raw",
+      "measure": {
+        "text": "250 mL (1 cup) chopped cucumber",
+        "usda": 169225,
+        "portion": "cup, pared, chopped",
+        "portionGrams": 133,
+        "ml": 250,
+        "assume": "weighed with USDA's cup of chopped peeled cucumber"
+      }
+    },
+    {
+      "food": "usda:172240",
+      "grams": 45.3,
+      "state": "as sold",
+      "measure": {
+        "text": "45 mL (3 tbsp) red wine vinegar",
+        "usda": 172240,
+        "portion": "tbsp",
+        "portionGrams": 14.9,
+        "ml": 45
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 9.1,
+      "state": "as sold",
+      "measure": {
+        "text": "10 mL (2 tsp) extra virgin olive oil",
+        "usda": 171413,
+        "portion": "tablespoon",
+        "portionGrams": 13.5,
+        "ml": 10
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 clove garlic, minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    }
+  ],
+  "steps": [
+    "Put the tomatoes, celery, tuna and cucumber in a large bowl.",
+    "Whisk the vinegar, oil, garlic and pepper flakes, pour over and add the herbs.",
+    "Toss gently and serve."
+  ],
+  "notCounted": [
+    {
+      "text": "Pinch hot pepper flakes",
+      "why": "spice"
+    },
+    {
+      "text": "85 mL (⅓ cup) chopped fresh basil",
+      "why": "herb"
+    },
+    {
+      "text": "30 mL (2 tbsp) chopped fresh oregano",
+      "why": "herb"
+    }
+  ]
+}

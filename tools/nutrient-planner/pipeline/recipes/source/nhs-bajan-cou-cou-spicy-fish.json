@@ -1,0 +1,250 @@
+{
+  "id": "nhs-bajan-cou-cou-spicy-fish",
+  "title": "Bajan cou cou with spicy fish",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-bajan-cou-cou-with-spicy-fish",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:169997",
+      "grams": 60,
+      "state": "raw",
+      "measure": {
+        "text": "60g fresh coriander"
+      }
+    },
+    {
+      "food": "usda:170416",
+      "grams": 35,
+      "state": "raw",
+      "measure": {
+        "text": "35g fresh parsley"
+      }
+    },
+    {
+      "food": "blend:celery",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 stalks celery, roughly chopped",
+        "usda": 169988,
+        "portion": "stalk, medium (7-1/2\" - 8\" long)",
+        "portionGrams": 40,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 45,
+      "state": "raw",
+      "measure": {
+        "text": "3 spring onions, chopped",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 3,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 15,
+      "state": "raw",
+      "measure": {
+        "text": "5 garlic cloves",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 5
+      }
+    },
+    {
+      "food": "cofid:13-499",
+      "alt": [
+        "usda:170000"
+      ],
+      "grams": 35.0,
+      "state": "raw",
+      "measure": {
+        "text": "half a small onion",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 0.5,
+        "assume": "CoFID's values, as the recipe lists onion twice"
+      }
+    },
+    {
+      "food": "blend:u168156",
+      "grams": 10.1,
+      "state": "raw",
+      "measure": {
+        "text": "2 teaspoons lime juice",
+        "usda": 168156,
+        "portion": "cup",
+        "portionGrams": 242,
+        "count": 2,
+        "unit": "tsp"
+      }
+    },
+    {
+      "food": "cofid:16-383",
+      "grams": 650,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "650g white fish fillets (such as coley, cod or pollock), cleaned and washed",
+        "assume": "coley (the first named), raw"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 14,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, sliced",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:u169383",
+      "alt": [
+        "cofid:13-526"
+      ],
+      "grams": 59.5,
+      "state": "raw",
+      "measure": {
+        "text": "half a yellow pepper, deseeded and cut into strips",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 0.5,
+        "assume": "size not given: weighed as USDA's medium red pepper (USDA weighs only a large yellow pepper)"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 59.5,
+      "state": "raw",
+      "measure": {
+        "text": "half a red pepper, deseeded and cut into strips",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 0.5,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "400g tin chopped tomatoes"
+      }
+    },
+    {
+      "food": "usda:168929",
+      "grams": 200,
+      "state": "as sold",
+      "measure": {
+        "text": "200g cornmeal powder",
+        "assume": "taken as USDA's degermed yellow cornmeal"
+      }
+    },
+    {
+      "food": "cofid:13-300",
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g raw okra, diced"
+      }
+    },
+    {
+      "food": "usda:172336",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil (USDA's values, as the recipe lists oil twice)"
+      }
+    }
+  ],
+  "steps": [
+    "Pulse the parsley, celery, spring onions, onion, ginger, 4 sprigs of thyme, chillies and lime juice in a food processor to a coarse marinade, coat the fish in it, cover and chill for at least 30 minutes.",
+    "Soften the sliced onion and peppers in the oil for about 5 minutes, add the rest of the thyme (and the scotch bonnet if using) for 1 minute, then add the fish, tomatoes and salt. Cover and simmer gently for 10 to 15 minutes.",
+    "For the cou cou, mix the cornmeal with just enough cold water to make a smooth paste. Simmer the okra in about 400ml of water for 5 minutes, drain and keep the water.",
+    "Over a low heat whisk the cornmeal paste and oil into the okra water a little at a time until smooth, then stir hard with a wooden spoon for a few minutes as it thickens, mix in the okra and take off the heat.",
+    "Scatter the chopped parsley over the fish and serve with the cou cou."
+  ],
+  "notCounted": [
+    {
+      "text": "2.5cm (1 inch) chunk of fresh ginger, peeled",
+      "why": "no published weight for a piece of ginger by length"
+    },
+    {
+      "text": "4 sprigs thyme",
+      "why": "herb"
+    },
+    {
+      "text": "4 red mild chillis",
+      "why": "seasoning; USDA's red chilli weight is for a larger pepper than a UK mild chilli"
+    },
+    {
+      "text": "2 sprigs fresh thyme",
+      "why": "herb"
+    },
+    {
+      "text": "1 small scotch bonnet pepper, finely chopped (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "0.5 teaspoon salt (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "600ml water",
+      "why": "water"
+    }
+  ]
+}

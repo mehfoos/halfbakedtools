@@ -1,0 +1,70 @@
+{
+  "id": "hc-cheesy-broccoli-toast",
+  "title": "Cheesy broccoli toast",
+  "servings": 2,
+  "source": {
+    "kind": "published",
+    "ref": "hc-cheesy-broccoli-toast",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:169968",
+      "grams": 329.7,
+      "state": "raw",
+      "measure": {
+        "text": "500 mL (2 cups) frozen broccoli",
+        "usda": 169968,
+        "portion": "cup",
+        "portionGrams": 156,
+        "ml": 500,
+        "assume": "taken as USDA's frozen chopped broccoli"
+      }
+    },
+    {
+      "food": "cofid:11-981",
+      "grams": 64,
+      "state": "as sold",
+      "measure": {
+        "text": "2 slices whole grain bread",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 2,
+        "assume": "whole grain bread taken as wholemeal"
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 28.7,
+      "state": "as sold",
+      "measure": {
+        "text": "60 mL (¼ cup) shredded lower fat cheddar cheese",
+        "usda": 173439,
+        "portion": "cup, shredded",
+        "portionGrams": 113,
+        "ml": 60,
+        "assume": "lower fat Cheddar taken as half-fat Cheddar"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oven to 200°C (400°F). Microwave the frozen broccoli, covered, for about 5 minutes, cool slightly and mash roughly with the pepper flakes and garlic powder.",
+    "Lightly toast the bread and put it on a baking tray.",
+    "Spread the broccoli over the toast, sprinkle with the cheese and bake for about 5 minutes until melted and golden."
+  ],
+  "notCounted": [
+    {
+      "text": "2 slices whole grain bread",
+      "why": "the recipe lists this line twice; taken as a repeat (one slice per serving, as the method tops each slice)"
+    },
+    {
+      "text": "1 mL (¼ tsp) red pepper flakes",
+      "why": "spice"
+    },
+    {
+      "text": "2 mL (½ tsp) garlic powder",
+      "why": "spice"
+    }
+  ]
+}

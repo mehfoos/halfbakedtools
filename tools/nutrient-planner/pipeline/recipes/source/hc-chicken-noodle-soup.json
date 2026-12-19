@@ -1,0 +1,130 @@
+{
+  "id": "hc-chicken-noodle-soup",
+  "title": "Chicken noodle soup",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-chicken-noodle-soup",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:173627",
+      "grams": 565,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "6 boneless skinless chicken thighs (about 565 g/1¼ lb)",
+        "assume": "the published total weight"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 onion, chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, chopped",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 clove garlic, minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169731",
+      "grams": 40.2,
+      "state": "dry",
+      "measure": {
+        "text": "250 mL (1 cup) whole grain egg noodles",
+        "usda": 169731,
+        "portion": "cup",
+        "portionGrams": 38,
+        "ml": 250,
+        "assume": "taken as USDA's dry egg noodles"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 141.6,
+      "state": "raw",
+      "measure": {
+        "text": "250 mL (1 cup) frozen peas",
+        "usda": 170016,
+        "portion": "cup",
+        "portionGrams": 134,
+        "ml": 250
+      }
+    },
+    {
+      "food": "usda:171247",
+      "grams": 20.3,
+      "state": "as sold",
+      "measure": {
+        "text": "60 mL (¼ cup) grated Parmesan cheese",
+        "usda": 171247,
+        "portion": "tbsp",
+        "portionGrams": 5,
+        "ml": 60
+      }
+    }
+  ],
+  "steps": [
+    "Bring the water, parsley sprigs, onion, carrot, garlic and chicken thighs to the boil, skim, and simmer for about 15 minutes until the chicken reaches 74°C (165°F).",
+    "Lift out the chicken, cool slightly and chop into bite-size pieces.",
+    "Return the chicken to the pot with the noodles, peas, Parmesan and basil and cook for about 5 minutes until the noodles are tender. Add hot pepper sauce to each bowl if you like."
+  ],
+  "notCounted": [
+    {
+      "text": "2 L (8 cups) water",
+      "why": "water"
+    },
+    {
+      "text": "2 sprigs fresh parsley",
+      "why": "herb"
+    },
+    {
+      "text": "30 mL (2 tbsp) chopped fresh basil or parsley",
+      "why": "herb"
+    },
+    {
+      "text": "Hot pepper sauce (optional)",
+      "why": "optional in the recipe"
+    }
+  ]
+}

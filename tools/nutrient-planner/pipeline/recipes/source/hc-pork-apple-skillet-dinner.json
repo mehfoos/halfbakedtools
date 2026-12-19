@@ -1,0 +1,108 @@
+{
+  "id": "hc-pork-apple-skillet-dinner",
+  "title": "Pork and apple skillet dinner",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-pork-apple-skillet-dinner",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.7,
+      "state": "as sold",
+      "measure": {
+        "text": "5 mL (1 tsp) vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 5,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 6,
+      "state": "raw",
+      "measure": {
+        "text": "2 cloves garlic, minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 2
+      }
+    },
+    {
+      "food": "usda:168263",
+      "grams": 450,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "4 boneless pork loin chops (about 450 g/1 lb)",
+        "assume": "the published total weight; taken as USDA's lean boneless loin chops"
+      }
+    },
+    {
+      "food": "blend:apple",
+      "grams": 364,
+      "state": "raw",
+      "measure": {
+        "text": "2 red skinned apples, cored and sliced",
+        "usda": 171688,
+        "portion": "medium (3\" dia)",
+        "portionGrams": 182,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:172234",
+      "grams": 5,
+      "state": "as sold",
+      "measure": {
+        "text": "5 mL (1 tsp) Dijon mustard",
+        "usda": 172234,
+        "portion": "tsp or 1 packet",
+        "portionGrams": 5,
+        "count": 1,
+        "assume": "Dijon mustard weighed and counted as USDA's prepared mustard"
+      }
+    },
+    {
+      "food": "blend:ciqual-9510",
+      "grams": 1.1,
+      "state": "as sold",
+      "measure": {
+        "text": "2 mL (½ tsp) cornstarch",
+        "usda": 169698,
+        "portion": "cup",
+        "portionGrams": 128,
+        "ml": 2
+      }
+    }
+  ],
+  "steps": [
+    "Mix the oil, garlic, thyme and pepper and rub it over the pork chops.",
+    "Brown the chops on both sides in a large non-stick pan and set aside, then cook the apple slices for 2 minutes.",
+    "Whisk the broth, mustard and cornstarch, pour over the apples, return the chops and cook for about 3 minutes, turning once, until the pork reaches 71°C (160°F)."
+  ],
+  "notCounted": [
+    {
+      "text": "5 mL (1 tsp) dried thyme leaves",
+      "why": "herb"
+    },
+    {
+      "text": "1 mL (¼ tsp) ground pepper",
+      "why": "spice"
+    },
+    {
+      "text": "125 mL (½ cup) sodium-reduced chicken or vegetable broth",
+      "why": "broth: no table holds made-up broth; chicken or vegetable not chosen",
+      "diet": "meat"
+    }
+  ]
+}

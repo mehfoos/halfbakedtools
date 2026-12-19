@@ -1,0 +1,81 @@
+{
+  "id": "nhs-salmon-courgette-bagels",
+  "title": "Salmon and courgette bagels",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-salmon-and-courgette-bagels",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 196,
+      "state": "raw",
+      "measure": {
+        "text": "1 courgette, thinly sliced",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:167533",
+      "grams": 392,
+      "state": "as sold",
+      "measure": {
+        "text": "4 wholemeal bagels, halved",
+        "usda": 167533,
+        "portion": "bagel",
+        "portionGrams": 98,
+        "count": 4,
+        "assume": "wholemeal bagel taken as USDA's wheat bagel"
+      }
+    },
+    {
+      "food": "cofid:12-538",
+      "grams": 40,
+      "state": "as sold",
+      "measure": {
+        "text": "40g lower-fat soft cheese",
+        "assume": "taken as medium-fat soft white cheese"
+      }
+    },
+    {
+      "food": "usda:170068",
+      "grams": 40,
+      "state": "raw",
+      "measure": {
+        "text": "1 small handful watercress",
+        "count": 1,
+        "rule": "handful",
+        "assume": "a small handful counted as a handful"
+      }
+    },
+    {
+      "food": "usda:175168",
+      "grams": 100,
+      "state": "cooked",
+      "measure": {
+        "text": "100g flaked cooked salmon fillet",
+        "assume": "taken as USDA's cooked farmed Atlantic salmon"
+      }
+    }
+  ],
+  "steps": [
+    "Grill or chargrill the courgette slices for a few minutes, turning once, until tender, then leave to cool.",
+    "Toast the bagels on the cut sides and spread with the soft cheese.",
+    "Fill with the watercress, salmon and courgette, season with pepper and put the tops on. Eat straight away or keep cool until lunch."
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "id": "nhs-turkey-sarnie-coleslaw",
+  "title": "Turkey sarnie with coleslaw",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-turkey-sarnie-with-coleslaw",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:11-981",
+      "grams": 256,
+      "state": "as sold",
+      "measure": {
+        "text": "8 slices wholemeal bread",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 8
+      }
+    },
+    {
+      "food": "cofid:12-504",
+      "grams": 38.4,
+      "state": "as sold",
+      "measure": {
+        "text": "8 teaspoons lower-fat spread",
+        "usda": 171039,
+        "portion": "teaspoon",
+        "portionGrams": 4.8,
+        "count": 8,
+        "assume": "lower-fat spread taken as CoFID's reduced-fat spread (41-62%)"
+      }
+    },
+    {
+      "food": "usda:170068",
+      "grams": 40,
+      "state": "raw",
+      "measure": {
+        "text": "1 small handful of watercress",
+        "count": 1,
+        "rule": "handful",
+        "assume": "a small handful counted as a handful"
+      }
+    },
+    {
+      "food": "usda:171496",
+      "grams": 120,
+      "state": "cooked",
+      "measure": {
+        "text": "120g skinless turkey breast, sliced",
+        "assume": "taken as USDA's roast turkey breast"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, grated",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:apple",
+      "grams": 182,
+      "state": "raw",
+      "measure": {
+        "text": "1 apple, cored and grated",
+        "usda": 171688,
+        "portion": "medium (3\" dia)",
+        "portionGrams": 182,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:cofid-14-263",
+      "grams": 30,
+      "state": "as sold",
+      "measure": {
+        "text": "30g sultanas"
+      }
+    },
+    {
+      "food": "usda:170887",
+      "grams": 45.9,
+      "state": "as sold",
+      "measure": {
+        "text": "3 tablespoons 0%-fat yoghurt",
+        "usda": 170887,
+        "portion": "cup (8 fl oz)",
+        "portionGrams": 245,
+        "count": 3,
+        "unit": "tbsp",
+        "assume": "taken as USDA's plain skim-milk yoghurt"
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 40,
+      "state": "raw",
+      "measure": {
+        "text": "1 handful cherry tomatoes",
+        "count": 1,
+        "rule": "handful"
+      }
+    },
+    {
+      "food": "blend:celery",
+      "grams": 40,
+      "state": "raw",
+      "measure": {
+        "text": "1 celery stick",
+        "usda": 169988,
+        "portion": "stalk, medium (7-1/2\" - 8\" long)",
+        "portionGrams": 40,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    }
+  ],
+  "steps": [
+    "Spread the bread with the lower-fat spread, add watercress to 4 slices and lay the turkey on top.",
+    "Mix the carrot, apple, sultanas and yoghurt, pile onto the turkey, add the chives if using and season with pepper.",
+    "Top with the other slices and cut in half. Serve with the cherry tomatoes and celery; if not eating straight away, wrap and keep chilled."
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon fresh chives, chopped (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

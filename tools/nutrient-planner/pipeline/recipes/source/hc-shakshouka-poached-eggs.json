@@ -1,0 +1,117 @@
+{
+  "id": "hc-shakshouka-poached-eggs",
+  "title": "Shakshouka (poached eggs)",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-shakshouka-poached-eggs",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 yellow onion, diced",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 bell pepper, diced",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "colour not given: red; size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 12,
+      "state": "raw",
+      "measure": {
+        "text": "4 cloves garlic, minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 4
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 807.5,
+      "state": "as sold",
+      "measure": {
+        "text": "796 mL (28 oz) can of no salt added diced tomatoes",
+        "usda": 170051,
+        "portion": "cup",
+        "portionGrams": 240,
+        "ml": 796,
+        "assume": "a tin sized in mL, weighed with USDA's cup weight of tinned tomatoes in juice"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 200,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "4 eggs",
+        "usda": 171287,
+        "portion": "large",
+        "portionGrams": 50,
+        "count": 4,
+        "assume": "size not given: large"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oven to 190°C (375°F). Cook the onion in a lightly oiled oven-safe pan for 3 minutes, then the pepper and garlic for 2 minutes.",
+    "Add the tomatoes and spices, bring to the boil and simmer for 10 minutes.",
+    "Make 4 hollows in the sauce and crack an egg into each, then bake for 10 to 15 minutes until the eggs are set but still slightly soft. Top with parsley if you like."
+  ],
+  "notCounted": [
+    {
+      "text": "5 mL (1 tsp) cumin",
+      "why": "spice"
+    },
+    {
+      "text": "10 mL (2 tsp) paprika",
+      "why": "spice"
+    },
+    {
+      "text": "2.5 mL (½ tsp) ground coriander",
+      "why": "spice"
+    },
+    {
+      "text": "1.25 mL (¼ tsp) red pepper flakes",
+      "why": "spice"
+    },
+    {
+      "text": "Optional topping: parsley",
+      "why": "optional in the recipe"
+    }
+  ]
+}

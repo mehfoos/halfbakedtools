@@ -1,0 +1,96 @@
+{
+  "id": "hc-braised-lentils-greens",
+  "title": "Braised lentils with greens",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-braised-lentils-greens",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:172420",
+      "grams": 405.8,
+      "state": "dry",
+      "measure": {
+        "text": "500 mL (2 cups) dry brown or green lentils",
+        "usda": 172420,
+        "portion": "cup",
+        "portionGrams": 192,
+        "ml": 500
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 41.1,
+      "state": "as sold",
+      "measure": {
+        "text": "45 mL (3 tbsp) olive oil",
+        "usda": 171413,
+        "portion": "tablespoon",
+        "portionGrams": 13.5,
+        "ml": 45
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 15,
+      "state": "raw",
+      "measure": {
+        "text": "5 cloves garlic, smashed and chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 5
+      }
+    },
+    {
+      "food": "usda:169991",
+      "grams": 152.2,
+      "state": "raw",
+      "measure": {
+        "text": "1 bunch swiss chard, stems removed and thinly sliced, and leaves very thinly sliced (about 1 L/4 cups)",
+        "usda": 169991,
+        "portion": "cup",
+        "portionGrams": 36,
+        "ml": 1000,
+        "assume": "a bunch taken as the published 'about 1 L (4 cups)'"
+      }
+    },
+    {
+      "food": "blend:u167747",
+      "grams": 46.4,
+      "state": "raw",
+      "measure": {
+        "text": "45 mL (3 tbsp) lemon juice (about 1 lemon)",
+        "usda": 167747,
+        "portion": "fl oz",
+        "portionGrams": 30.5,
+        "ml": 45
+      }
+    }
+  ],
+  "steps": [
+    "Rinse the lentils, cover with a few inches of water and cook for 20 to 30 minutes until just tender.",
+    "Cook the garlic in the oil for a minute, then the chard stems for a minute and the sliced chard for 2 minutes more.",
+    "Add the lentils, lemon juice and pomegranate molasses and cook for 10 minutes until a little mushy, adding water if it dries out. Cool slightly before serving."
+  ],
+  "notCounted": [
+    {
+      "text": "1 bunch cilantro, leaves and some stems, very finely chopped (about 250 mL/1 cup)",
+      "why": "herb"
+    },
+    {
+      "text": "45 mL (3 tbsp) pomegranate molasses",
+      "why": "no table holds pomegranate molasses",
+      "diet": "vegan"
+    },
+    {
+      "text": "Salt and pepper to taste",
+      "why": "to taste: no amount given"
+    }
+  ]
+}

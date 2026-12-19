@@ -1,0 +1,129 @@
+{
+  "id": "hc-tomato-ricotta-pasta",
+  "title": "Tomato and ricotta pasta",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-tomato-ricotta-pasta",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "bls:e510000",
+      "grams": 375,
+      "state": "dry",
+      "measure": {
+        "text": "1 package (375 g) whole grain rotini or fusilli",
+        "assume": "taken as wholemeal pasta"
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 9.1,
+      "state": "as sold",
+      "measure": {
+        "text": "10 mL (2 tsp) extra virgin olive oil",
+        "usda": 171413,
+        "portion": "tablespoon",
+        "portionGrams": 13.5,
+        "ml": 10
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 196,
+      "state": "raw",
+      "measure": {
+        "text": "1 zucchini, grated",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, grated",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 59.5,
+      "state": "raw",
+      "measure": {
+        "text": "½ red bell pepper, finely sliced",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 0.5,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170460",
+      "grams": 739.7,
+      "state": "as sold",
+      "measure": {
+        "text": "1 jar (700 mL) passata (strained crushed tomatoes)",
+        "usda": 170460,
+        "portion": "cup",
+        "portionGrams": 250,
+        "ml": 700,
+        "assume": "passata taken as USDA's canned tomato purée"
+      }
+    },
+    {
+      "food": "usda:171248",
+      "grams": 259.9,
+      "state": "as sold",
+      "measure": {
+        "text": "250 mL (1 cup) light ricotta cheese",
+        "usda": 171248,
+        "portion": "cup",
+        "portionGrams": 246,
+        "ml": 250,
+        "assume": "light ricotta taken as USDA's part-skim ricotta"
+      }
+    }
+  ],
+  "steps": [
+    "Cook the pasta for about 8 minutes until tender but firm, drain and set aside.",
+    "Cook the courgette, carrot, pepper, oregano and basil in the oil in a large non-stick pan for about 5 minutes until starting to turn golden.",
+    "Stir in the passata, water and fresh herbs, bring to the boil and simmer for 5 minutes.",
+    "Stir in the ricotta, the Parmesan if using, and the pasta."
+  ],
+  "notCounted": [
+    {
+      "text": "15 mL (1 tbsp) dried oregano",
+      "why": "herb"
+    },
+    {
+      "text": "5 mL (1 tsp) dried basil",
+      "why": "herb"
+    },
+    {
+      "text": "125 mL (½ cup) water",
+      "why": "water"
+    },
+    {
+      "text": "45 mL (3 tbsp) chopped fresh parsley or basil",
+      "why": "herb"
+    },
+    {
+      "text": "30 mL (2 tbsp) grated Parmesan cheese (optional)",
+      "why": "optional in the recipe"
+    }
+  ]
+}

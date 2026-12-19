@@ -1,0 +1,97 @@
+{
+  "id": "nhs-english-breakfast-muffins",
+  "title": "English breakfast muffins",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-english-breakfast-muffins",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:174994",
+      "grams": 228,
+      "state": "as sold",
+      "measure": {
+        "text": "4 English muffins, sliced in half",
+        "usda": 174994,
+        "portion": "muffin",
+        "portionGrams": 57,
+        "count": 4
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 176,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "4 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u173441",
+      "grams": 30.5,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tablespoons 1% fat milk",
+        "usda": 173441,
+        "portion": "cup",
+        "portionGrams": 244,
+        "count": 2,
+        "unit": "tbsp"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 2.2,
+      "state": "as sold",
+      "measure": {
+        "text": "1/2 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 0.5,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "cofid:12-538",
+      "grams": 40,
+      "state": "as sold",
+      "measure": {
+        "text": "40g lower-fat soft cheese",
+        "assume": "taken as medium-fat soft white cheese"
+      }
+    },
+    {
+      "food": "usda:173864",
+      "grams": 112,
+      "state": "as sold",
+      "measure": {
+        "text": "4 slices lean roast ham",
+        "usda": 173864,
+        "portion": "slice",
+        "portionGrams": 28,
+        "count": 4,
+        "assume": "taken as USDA's sliced ham"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the grill and toast the muffins on their cut sides only.",
+    "Beat the eggs with the milk, heat the oil in a non-stick pan and scramble the eggs (or poach them for 3 to 4 minutes if you prefer).",
+    "Spread the bottom halves with the soft cheese, add a slice of ham and the egg, season with pepper and put the tops on."
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

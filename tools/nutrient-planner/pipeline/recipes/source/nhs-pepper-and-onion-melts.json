@@ -1,0 +1,91 @@
+{
+  "id": "nhs-pepper-and-onion-melts",
+  "title": "Pepper and onion cheese melts",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pepper-and-onion-melts",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:red-pepper",
+      "grams": 238,
+      "state": "raw",
+      "measure": {
+        "text": "2 peppers, any colour, halved and sliced",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 2,
+        "assume": "colour not given: red; size not given: medium"
+      }
+    },
+    {
+      "food": "ciqual:20238",
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small red onion, cut into thin wedges",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons olive oil",
+        "usda": 171413,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2
+      }
+    },
+    {
+      "food": "cofid:11-981",
+      "grams": 128,
+      "state": "as sold",
+      "measure": {
+        "text": "4 slices wholemeal bread",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 4
+      }
+    },
+    {
+      "food": "usda:171244",
+      "grams": 125,
+      "state": "as sold",
+      "measure": {
+        "text": "125g sliced light mozzarella cheese",
+        "assume": "light mozzarella taken as USDA's part-skim mozzarella"
+      }
+    },
+    {
+      "food": "blend:lettuce",
+      "grams": 40,
+      "state": "raw",
+      "measure": {
+        "text": "1 handful mixed salad leaves",
+        "count": 1,
+        "rule": "handful",
+        "assume": "mixed salad leaves taken as cos lettuce"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the grill. Spread the peppers and onion on a baking sheet, drizzle with the oil and grill for 6 to 8 minutes until soft and lightly browned.",
+    "Toast the bread, share the peppers and onion between the slices, lay the mozzarella on top and grill for 1 to 2 minutes until it starts to melt. Serve with the salad leaves."
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

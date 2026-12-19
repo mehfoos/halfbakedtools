@@ -1,0 +1,67 @@
+{
+  "id": "nhs-fast-chicken-noodle-soup",
+  "title": "Fast chicken noodle soup",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-fast-chicken-noodle-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:169731",
+      "grams": 125,
+      "state": "dry",
+      "measure": {
+        "text": "125g dried egg noodles (medium or fine)"
+      }
+    },
+    {
+      "food": "usda:170471",
+      "grams": 300,
+      "state": "raw",
+      "measure": {
+        "text": "300g fresh or frozen stir-fry vegetables",
+        "assume": "stir-fry vegetables taken as USDA's frozen mixed vegetables"
+      }
+    },
+    {
+      "food": "blend:chicken-breast",
+      "grams": 250,
+      "state": "cooked",
+      "measure": {
+        "text": "250g boneless, skinless roast chicken breasts, sliced",
+        "assume": "taken as roast chicken breast"
+      }
+    },
+    {
+      "food": "usda:172473",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon reduced-salt soy sauce",
+        "usda": 172473,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "reduced-salt soy sauce taken as USDA's soy sauce"
+      }
+    }
+  ],
+  "steps": [
+    "Cover the noodles with boiling water and leave for 6 minutes.",
+    "Bring the stock to the boil, add the vegetables and simmer for 5 minutes.",
+    "Drain the noodles and add them with the chicken, season with pepper and heat for 1 to 2 minutes. Serve with a few drops of soy sauce on each bowl."
+  ],
+  "notCounted": [
+    {
+      "text": "1.2L reduced-salt vegetable or chicken stock",
+      "why": "stock: no table holds made-up stock; chicken or vegetable not chosen",
+      "diet": "meat"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

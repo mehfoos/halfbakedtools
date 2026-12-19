@@ -1,0 +1,113 @@
+{
+  "id": "nhs-turkey-burgers",
+  "title": "Homemade turkey burgers",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-turkey-burgers",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:171505",
+      "grams": 450,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "450g minced turkey",
+        "assume": "taken as USDA's raw ground turkey"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, very finely chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, grated",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-529",
+      "grams": 50,
+      "state": "raw",
+      "measure": {
+        "text": "50g sweetcorn"
+      }
+    },
+    {
+      "food": "usda:172796",
+      "grams": 176,
+      "state": "as sold",
+      "measure": {
+        "text": "4 standard burger buns, cut in half",
+        "usda": 172796,
+        "portion": "roll 1 serving",
+        "portionGrams": 44,
+        "count": 4
+      }
+    },
+    {
+      "food": "blend:lettuce",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 handfuls lettuce leaves",
+        "count": 2,
+        "rule": "handful",
+        "assume": "kind not given: cos lettuce"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 160,
+      "state": "raw",
+      "measure": {
+        "text": "8 tomato slices",
+        "usda": 170457,
+        "portion": "slice, medium (1/4\" thick)",
+        "portionGrams": 20,
+        "count": 8,
+        "assume": "size not given: medium slices"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the grill to medium-high. Mix the turkey, onion, carrot, sweetcorn and herbs with some pepper and shape into 4 burgers.",
+    "Grill for 12 to 15 minutes, turning once, until browned and cooked through, then rest for a couple of minutes.",
+    "Toast the buns on the cut side, then fill with lettuce, a burger and 2 slices of tomato."
+  ],
+  "notCounted": [
+    {
+      "text": "2 teaspoons dried mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}
