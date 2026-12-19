@@ -1,6 +1,6 @@
 # Passport and ID photos
 
-**Status (18 Dec 2026): alpha, on the site.** 44 presets for 33 countries: UK (printed, digital), US, Canada, India
+**Status (18 Dec 2026): on the site.** 44 presets for 33 countries: UK (printed, digital), US, Canada, India
 (passport, e-Visa, OCI), Germany, France, Spain, Belgium, Ireland (printed, online), Italy, Netherlands (11+, under 11), Switzerland,
 Norway, Sweden, Australia, New Zealand, Singapore, Japan, South Korea (passport printed and online, foreigner registration), Malaysia, China (visa),
 Taiwan, Thailand (e-Visa), Indonesia (visa), Sri Lanka, Pakistan (office, online renewal), Egypt (applying abroad), Mauritius, South Africa, Nigeria, Kenya, Brazil (5+, under 5), Mexico, Colombia
