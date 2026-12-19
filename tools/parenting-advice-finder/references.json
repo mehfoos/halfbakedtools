@@ -17060,6 +17060,28 @@
       ]
     },
     {
+      "id": "rcn-family-rules-teens",
+      "pre": "Raising Children Network,",
+      "title": "Family rules",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 1 Jul. 2025.",
+      "url": "https://raisingchildren.net.au/teens/family-life/routines-rituals-rules/family-rules",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on behaviour, feelings and family life, 13-17 years (first pass and independent check, 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_family-rules-teens.html",
+          "sha256": "d745b03fc839da12cbb194ed02833eb334ee0557f2e5f9464b9b4dfe7d1c2063"
+        }
+      ]
+    },
+    {
       "id": "sst-tf-beloenning-konsekvenser",
       "pre": "Sundhedsstyrelsen,",
       "title": "Belønning og konsekvenser",
