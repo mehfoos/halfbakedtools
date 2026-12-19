@@ -22,6 +22,8 @@ export async function start(root: HTMLElement) {
   const booted = await boot(root);
   if (!booted) return;
   const { app, charts } = booted;
+  // A search waits for this: the food data for the current settings, loaded and applied (see setupSuggest).
+  let ready: Promise<unknown> = Promise.resolve();
   const recipesLoaded = loadRecipes(root).then((r) => app.setRecipes(r.recipes, r.tables));   // optional; shown under suggested options once loaded
 
   // Section 3 has two modes: "Suggest foods for me" and "Build my own".
@@ -87,8 +89,8 @@ export async function start(root: HTMLElement) {
     const first = ticked.includes("blend") ? "blend" : ticked.includes(app.tableId()) ? app.tableId() : ticked[0];
     app.s.source = first as Settings["source"];
     app.s.extra = ticked.filter((id) => id !== first);
-    await ensureSource();
-    changed({ foods: true });
+    ready = ensureSource().then(() => changed({ foods: true }));
+    await ready;
   }));
 
   // A food was switched on or off: nothing about the person changed, so only the count and the stale flag update.
@@ -100,7 +102,7 @@ export async function start(root: HTMLElement) {
   // Any other setting changed: redraw what depends on it. Suggestions are flagged, not recalculated.
   function changed(opts: { foods?: boolean } = {}) {
     // With no table picked, the table follows the standard: a new standard may need another table loaded first.
-    if (dataKey(app.data) !== app.dataKey()) { void ensureSource().then(() => changed({ foods: true })); return; }
+    if (dataKey(app.data) !== app.dataKey()) { ready = ensureSource().then(() => changed({ foods: true })); return; }
     renderSource();   // the standard may have changed, and the blend's values depend on it
     app.save();
     you.render();
@@ -117,7 +119,7 @@ export async function start(root: HTMLElement) {
     app.s.builder = plan.items.map((i) => ({ id: i.id, grams: i.grams }));
     setMode("build");
     $(root, "#h-plan").scrollIntoView({ behavior: "smooth", block: "start" });
-  }, () => builder.ownDay());
+  }, () => builder.ownDay(), () => Promise.all([ready, recipesLoaded]));
   $$<HTMLInputElement>(root, 'input[name="mode"]').forEach((r) => r.addEventListener("change", () => setMode(r.value as Settings["mode"])));
 
   // Draw everything from the settings: at start-up, and again after settings are imported from a file.
@@ -131,8 +133,9 @@ export async function start(root: HTMLElement) {
     suggest.reset();
     setMode(app.s.mode);
   }
-  setupShare(app, () => void showAll());
-  await showAll();
+  setupShare(app, () => void (ready = showAll()));
+  ready = showAll();
+  await ready;
   // A day built from a link may hold recipe ingredients from tables not loaded: they are known once the recipes are.
   void recipesLoaded.then(() => { if (app.s.mode === "build") builder.render(); });
 }

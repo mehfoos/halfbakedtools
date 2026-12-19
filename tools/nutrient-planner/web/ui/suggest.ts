@@ -19,7 +19,12 @@ import { exportAll, exportContext, exportOption, type ExportContext, type Export
 const LOOSE_FOOD_COST = 0.02;
 
 /** `ownDay()` gives the day in "Build my own" for "Export all", or null when it has no foods. */
-export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Plan, "items">) => void, ownDay: () => ExportPart | null) {
+/**
+ * `whenReady`: resolves once the food data for the current settings (and the recipes) has loaded. A search started
+ * sooner would run on foods whose values aren't there yet (19 Dec 2026: a click straight after the page loaded gave
+ * a wrong plan and recipe cards with no values), so the search waits for it.
+ */
+export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Plan, "items">) => void, ownDay: () => ExportPart | null, whenReady: () => Promise<unknown> = () => Promise.resolve()) {
   const { root } = app;
   const results = $(root, "#results");
   // The search can be started from the top row or from the row below the options ("Suggest more"), so the person
@@ -231,7 +236,12 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
       + (avoided.length ? aside(`Left out of these suggestions: ${avoided.map((r) => `${esc(r.text)} ${cite(r.ref)}`).join(" ")}`) : "");
     input.options = 1;
     input.previous = previous.map((p) => p.items.map((i) => i.id));
-    if (previous.length) input.previousBest = Math.min(...previous.map((p) => p.score));
+    // judged in cost, as the solver compares plans: shortfalls plus each loose food's small cost
+    const penalty = new Map(input.foods.map((f) => [f.id, f.penalty ?? 0]));
+    if (previous.length) input.previousBest = Math.min(...previous.map((p) => p.score + p.items.reduce((t, i) => t + (penalty.get(i.id) ?? 0), 0)));
+    // the first option's proven cost: a later option that matches it needn't prove it again (solver.ts FLOOR)
+    const floor = previous.find((p) => p.objective !== undefined)?.objective;
+    if (floor !== undefined) input.floor = floor;
     search(input, 0, null, previous.length > 0);
   }
 
@@ -310,8 +320,15 @@ export function setupSuggest(app: App, charts: Charts, onAdjust: (plan: Pick<Pla
   }
 
   // The time-limit prompt sits under the row whose button was pressed.
-  runBtns[0].addEventListener("click", () => { results.before(prompt); run(); });
-  runBtns[1].addEventListener("click", () => { moreRow.after(prompt); run(); });
+  // Wait for the food data first (see whenReady); the buttons stay disabled meanwhile.
+  async function start() {
+    runBtns.forEach((b) => (b.disabled = true));
+    setStatus("Loading the food data…");
+    try { await whenReady(); } finally { runBtns.forEach((b) => (b.disabled = false)); setStatus(""); }
+    run();
+  }
+  runBtns[0].addEventListener("click", () => { results.before(prompt); void start(); });
+  runBtns[1].addEventListener("click", () => { moreRow.after(prompt); void start(); });
   stopBtns.forEach((b) => b.addEventListener("click", () => {
     if (!workers.length) return;
     stopWorkers();
