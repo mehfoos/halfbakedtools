@@ -64,6 +64,13 @@ const signpostLinks = (t: TopicModule, says: Says) => t.bodiesOf(says)
   </div>
 )}
 
+{sp.kind === "mentalhealth" && (
+  <div class="signpost sans">
+    <p><strong>If you're worried about your teenager's mental health, including low mood, anxiety, self-harm or eating problems, talk to your doctor.</strong></p>
+    <p>Mental health, self-harm and eating disorders are outside this page's scope, so this site doesn't describe their signs or treatment. These bodies' own pages cover them: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
+  </div>
+)}
+
 {sp.kind === "bedwetting" && (
   <div class="signpost sans">
     <p><strong>If bedwetting worries you or your child, talk to your doctor or practice nurse.</strong></p>
