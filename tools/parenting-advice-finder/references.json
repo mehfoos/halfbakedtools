@@ -14332,6 +14332,28 @@
       ]
     },
     {
+      "id": "hpb-mindsg-teen-cyber-wellness",
+      "pre": "Health Promotion Board,",
+      "title": "Practising Cyber Wellness (MindSG, Caring for Others: My Child/Teen)",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). No date shown.",
+      "url": "https://www.healthhub.sg/programmes/mindsg/caring-for-others/my-child-teen-practising-cyber-wellness",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on friends, peer pressure and bullying; sleep; screens and online safety, 13-17 years (read 19 Dec 2026, no independent check yet)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_mindsg-teen-cyber-wellness.html",
+          "sha256": "1bc30a15f0010427c1211f78e9ed1799784459c188c4ae5618b2eb01664c0ccc"
+        }
+      ]
+    },
+    {
       "id": "sst-tf-bliver-mit-barn-mobbet",
       "pre": "Sundhedsstyrelsen,",
       "title": "Bliver mit barn mobbet?",
@@ -14464,6 +14486,50 @@
       ]
     },
     {
+      "id": "hpb-mindsg-teen-coping-with-stress",
+      "pre": "Health Promotion Board,",
+      "title": "Coping With Stress (MindSG, Caring for Others: My Child/Teen)",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). No date shown.",
+      "url": "https://www.healthhub.sg/programmes/mindsg/caring-for-others/my-child-teen-coping-with-stress",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on behaviour, feelings and family life; school and exams, 13-17 years (read 19 Dec 2026, no independent check yet)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_mindsg-teen-coping-with-stress.html",
+          "sha256": "f1ecf48f021edacad059423ea730afa58735515da2fdc316ab6f8653f193389f"
+        }
+      ]
+    },
+    {
+      "id": "hpb-mindsg-teen-transitions",
+      "pre": "Health Promotion Board,",
+      "title": "Undergoing Transitions (MindSG, Caring for Others: My Child/Teen)",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). No date shown.",
+      "url": "https://www.healthhub.sg/programmes/mindsg/caring-for-others/my-child-teen-transitions",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on behaviour, feelings and family life; school and exams; sleep, 13-17 years (read 19 Dec 2026, no independent check yet)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_mindsg-teen-transitions.html",
+          "sha256": "edd01447a9d84391e0ea9feffc3dd95d3670dc2ad9c91cef48ee4cf60539d76c"
+        }
+      ]
+    },
+    {
       "id": "unicef-eca-teen-tired",
       "pre": "UNICEF,",
       "title": "Why does my teenager seem so tired?",
@@ -14570,6 +14636,28 @@
         {
           "file": "kidshealth_parenting-teens-sleep.html",
           "sha256": "f18753dbf34e7cf76d1d0d2758f3b1c7b0d0dfacd2af93b8373c815861789a50"
+        }
+      ]
+    },
+    {
+      "id": "hpb-mindsg-teen-sleeping-well",
+      "pre": "Health Promotion Board,",
+      "title": "Sleeping Well (MindSG, Caring for Others: My Child/Teen)",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). No date shown.",
+      "url": "https://www.healthhub.sg/programmes/mindsg/caring-for-others/my-child-teen-sleeping-well",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sleep, 13-17 years (read 19 Dec 2026, no independent check yet)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_mindsg-teen-sleeping-well.html",
+          "sha256": "07c82a006cb9a1b66c068f10407d5a233cfd14fdd80ed746c39b388f8bdc8527"
         }
       ]
     },
@@ -16004,6 +16092,28 @@
       ]
     },
     {
+      "id": "hpb-eating-disorders-teens",
+      "pre": "Health Promotion Board,",
+      "title": "Understanding Eating Disorders: Teens",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). No date shown.",
+      "url": "https://www.healthhub.sg/programmes/mindsg/caring-for-others/understanding-eating-disorders-teens",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the 13-17 years page, When to get help (a signpost on mental health, not restated; 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_eating-disorders-teens.html",
+          "sha256": "3408d5e32e7fe4678bc89adcbd60487d09e25c18e583167bde058978af904846"
+        }
+      ]
+    },
+    {
       "id": "unicef-mh-conversation-14-18",
       "pre": "UNICEF,",
       "title": "Mental health conversation starters: 14-18 years",
@@ -16418,6 +16528,50 @@
         {
           "file": "sst_tf-vaer-nysgerrig.html",
           "sha256": "624eaa2efa9ca52b0df5d987768490718f8d8d7e8b41bbb14423ca7b37b30513"
+        }
+      ]
+    },
+    {
+      "id": "hpb-mindsg-teen-managing-emotions",
+      "pre": "Health Promotion Board,",
+      "title": "Managing Emotions (MindSG, Caring for Others: My Child/Teen)",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). No date shown.",
+      "url": "https://www.healthhub.sg/programmes/mindsg/caring-for-others/my-child-teen-managing-emotions",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on behaviour, feelings and family life, 13-17 years (read 19 Dec 2026, no independent check yet)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_mindsg-teen-managing-emotions.html",
+          "sha256": "6af87b136fc700f44e827e99476835ab71021d8fbd7384a8bdde89e1734cfa38"
+        }
+      ]
+    },
+    {
+      "id": "hpb-mindsg-my-child-teenager",
+      "pre": "Health Promotion Board,",
+      "title": "Supporting our child (MindSG, Caring for Others: My Child/Teen)",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). No date shown.",
+      "url": "https://www.healthhub.sg/programmes/mindsg/caring-for-others/my-child-teenager",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on behaviour, feelings and family life, 13-17 years (read 19 Dec 2026, no independent check yet)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_mindsg-my-child-teenager.html",
+          "sha256": "8eb9ed07d908799794b3593e307617504a7c11b9313869003abc9f7074e53643"
         }
       ]
     },
