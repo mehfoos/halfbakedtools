@@ -1,0 +1,96 @@
+{
+  "id": "nhs-chicken-tomato-jacket-potato",
+  "title": "Chicken and tomato jacket potato",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-chicken-and-tomato-jacket-potato",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170028",
+      "alt": [
+        "cofid:13-489"
+      ],
+      "grams": 900,
+      "state": "raw",
+      "measure": {
+        "text": "4 baking potatoes (each needs to be around 225g)",
+        "count": 4,
+        "assume": "weighed as the recipe's 225g each"
+      }
+    },
+    {
+      "food": "usda:171077",
+      "grams": 1088,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "4 boneless, skinless uncooked chicken breasts",
+        "usda": 171077,
+        "portion": "piece",
+        "portionGrams": 272,
+        "count": 4,
+        "assume": "size not given: USDA's only weight for one raw skinless breast (272g); UK breasts are often smaller"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 984,
+      "state": "raw",
+      "measure": {
+        "text": "8 tomatoes (ripe is best)",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 8,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170903",
+      "grams": 150,
+      "state": "as sold",
+      "measure": {
+        "text": "150g low-fat Greek-style natural yoghurt",
+        "assume": "taken as low-fat Greek yoghurt"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 60,
+      "state": "raw",
+      "measure": {
+        "text": "4 spring onions, finely chopped",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    }
+  ],
+  "steps": [
+    "Scrub, dry and prick the potatoes, then bake at 200C (180C fan, gas 6) for about 1 hour 15 minutes, or microwave (about 6 minutes per 225g potato at 800W, turning halfway), until tender.",
+    "When the potatoes are nearly ready, cut the chicken into bite-size chunks and pan fry in a non-stick pan for 6 to 8 minutes until browned and cooked through, adding a pinch of oregano per person.",
+    "Chop the tomatoes into chunks, discarding the seeds, and mix with the chicken, spring onions and yoghurt (and the pesto, if using). Serve on the jacket potatoes."
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon dried oregano",
+      "why": "herb"
+    },
+    {
+      "text": "1 teaspoon red pesto (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "a few drops of olive oil on the skins (oven method only)",
+      "why": "no amount given"
+    }
+  ]
+}

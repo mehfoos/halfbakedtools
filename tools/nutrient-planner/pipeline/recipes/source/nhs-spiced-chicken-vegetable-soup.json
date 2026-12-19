@@ -1,0 +1,164 @@
+{
+  "id": "nhs-spiced-chicken-vegetable-soup",
+  "title": "Spiced chicken and vegetable soup",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-spiced-chicken-and-vegetable-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium onion, chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 garlic clove, crushed",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 122,
+      "state": "raw",
+      "measure": {
+        "text": "2 carrots, chopped",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:168454",
+      "alt": [
+        "cofid:13-359"
+      ],
+      "grams": 250,
+      "state": "raw",
+      "measure": {
+        "text": "250g swede, turnip or parnsip, chopped",
+        "assume": "swede (the first named)"
+      }
+    },
+    {
+      "food": "blend:apple",
+      "grams": 182,
+      "state": "raw",
+      "measure": {
+        "text": "1 apple, peeled, cored and chopped",
+        "usda": 171688,
+        "portion": "medium (3\" dia)",
+        "portionGrams": 182,
+        "count": 1,
+        "assume": "size not given: medium; weighed with its peel"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 400,
+      "state": "raw",
+      "measure": {
+        "text": "400g tomatoes, chopped",
+        "assume": "taken as fresh tomatoes (no tin is named)"
+      }
+    },
+    {
+      "food": "blend:chicken-breast",
+      "grams": 200,
+      "state": "cooked",
+      "measure": {
+        "text": "200g cooked chicken, skin removed, chopped",
+        "assume": "cut not given: roast chicken breast"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 50,
+      "state": "raw",
+      "measure": {
+        "text": "50g frozen peas"
+      }
+    },
+    {
+      "food": "blend:u170886",
+      "grams": 61.2,
+      "state": "as sold",
+      "measure": {
+        "text": "4 tablespoons low-fat natural yoghurt",
+        "usda": 170886,
+        "portion": "cup (8 fl oz)",
+        "portionGrams": 245,
+        "count": 4,
+        "unit": "tbsp"
+      }
+    }
+  ],
+  "steps": [
+    "Gently fry the onion and garlic in the oil for 2 to 3 minutes, then add the carrots, swede or turnip and apple and cook for 2 minutes more.",
+    "Stir in the curry powder (and cumin seeds, if using) for a few seconds, add the stock and tomatoes, bring to the boil and simmer, partly covered, for about 20 minutes until the vegetables are tender.",
+    "Add the chicken and peas and simmer for 3 to 4 minutes. Serve each bowl topped with a tablespoon of yoghurt (and mint, if using)."
+  ],
+  "notCounted": [
+    {
+      "text": "1 tablespoon curry powder",
+      "why": "spice"
+    },
+    {
+      "text": "0.5 teaspoon cumin seeds (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "1 litre reduced-salt vegetable or chicken stock",
+      "why": "stock: no table holds made-up stock; chicken or vegetable not chosen",
+      "diet": "meat"
+    },
+    {
+      "text": "1 pinch fresh mint (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "a wholemeal roll with each portion (named in the method, not in the ingredients)",
+      "why": "no amount given"
+    }
+  ]
+}

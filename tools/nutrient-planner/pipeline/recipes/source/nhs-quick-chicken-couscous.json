@@ -1,0 +1,92 @@
+{
+  "id": "nhs-quick-chicken-couscous",
+  "title": "Quick chicken couscous",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-quick-chicken-couscous",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:ciqual-9681",
+      "alt": [
+        "cofid:11-901"
+      ],
+      "grams": 200,
+      "state": "dry",
+      "measure": {
+        "text": "200g couscous"
+      }
+    },
+    {
+      "food": "blend:chicken-breast",
+      "grams": 250,
+      "state": "cooked",
+      "measure": {
+        "text": "250g skinless, boneless roast chicken breasts, chopped"
+      }
+    },
+    {
+      "food": "cofid:13-529",
+      "grams": 100,
+      "state": "as sold",
+      "measure": {
+        "text": "100g sweetcorn",
+        "assume": "kind not given: tinned, drained"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 246,
+      "state": "raw",
+      "measure": {
+        "text": "2 tomatoes, chopped",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:cucumber",
+      "grams": 75.2,
+      "state": "raw",
+      "measure": {
+        "text": "quarter of a cucumber, chopped",
+        "usda": 168409,
+        "portion": "cucumber (8-1/4\")",
+        "portionGrams": 301,
+        "count": 0.25
+      }
+    },
+    {
+      "food": "blend:u167747",
+      "grams": 15.5,
+      "state": "raw",
+      "measure": {
+        "text": "1 tablespoon lemon juice",
+        "usda": 167747,
+        "portion": "fl oz",
+        "portionGrams": 30.5,
+        "ml": 15
+      }
+    }
+  ],
+  "steps": [
+    "Pour the hot stock over the couscous in a large bowl and leave for 10 to 15 minutes to swell and cool, then fluff up the grains with a fork.",
+    "Stir in the chicken, sweetcorn, tomatoes, cucumber, lemon juice and pepper, and share between 4 bowls."
+  ],
+  "notCounted": [
+    {
+      "text": "450ml reduced-salt chicken or vegetable stock",
+      "why": "stock: no table holds made-up stock; chicken or vegetable not chosen",
+      "diet": "meat"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

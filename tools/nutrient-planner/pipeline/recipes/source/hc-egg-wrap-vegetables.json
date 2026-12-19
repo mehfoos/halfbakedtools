@@ -1,0 +1,92 @@
+{
+  "id": "hc-egg-wrap-vegetables",
+  "title": "Egg wrap with vegetables",
+  "servings": 1,
+  "source": {
+    "kind": "published",
+    "ref": "hc-egg-wrap-vegetables",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:171287",
+      "grams": 44,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "1 egg or 2 egg whites",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 18.9,
+      "state": "raw",
+      "measure": {
+        "text": "30 mL (2 tbsp) diced red bell pepper",
+        "usda": 170108,
+        "portion": "cup, chopped",
+        "portionGrams": 149,
+        "ml": 30
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 13.9,
+      "state": "raw",
+      "measure": {
+        "text": "30 mL (2 tbsp) grated zucchini or carrot",
+        "usda": 170393,
+        "portion": "cup grated",
+        "portionGrams": 110,
+        "ml": 30,
+        "assume": "carrot (the second named): USDA gives no cup weight for grated zucchini"
+      }
+    },
+    {
+      "food": "usda:174081",
+      "grams": 41,
+      "state": "as sold",
+      "measure": {
+        "text": "1 small whole grain flour tortilla",
+        "usda": 174081,
+        "portion": "tortilla 1 serving",
+        "portionGrams": 41,
+        "count": 1,
+        "assume": "small taken as USDA's one-serving whole-wheat tortilla"
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 7.2,
+      "state": "as sold",
+      "measure": {
+        "text": "15 mL (1 tbsp) grated lower fat old Cheddar or Swiss cheese",
+        "usda": 173439,
+        "portion": "cup, shredded",
+        "portionGrams": 113,
+        "ml": 15,
+        "assume": "Cheddar (the first named); lower fat Cheddar taken as half-fat Cheddar"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "Pinch of ground black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "cooking spray",
+      "why": "no amount given"
+    }
+  ],
+  "steps": [
+    "Beat the egg with the red pepper, grated vegetable and black pepper.",
+    "Pour into a small non-stick pan sprayed with cooking spray over a medium heat, swirling to coat; cook for about 2 minutes until the edge is light golden, flip and cook about 30 seconds more until set.",
+    "Slide the egg onto the tortilla, sprinkle with the cheese and roll up."
+  ]
+}

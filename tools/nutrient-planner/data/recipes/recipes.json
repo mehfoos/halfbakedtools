@@ -280,6 +280,179 @@
    ]
   },
   {
+   "id": "hc-classic-overnight-oats",
+   "title": "Classic overnight oats",
+   "servings": 1,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "hc-classic-overnight-oats",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/classic-overnight-oats.html"
+   },
+   "ingredients": [
+    {
+     "food": "blend:u170886",
+     "alt": [
+      "usda:170886",
+      "fineli:11736"
+     ],
+     "name": "Yoghurt, plain, low fat",
+     "grams": 88.0,
+     "state": "as sold",
+     "measure": {
+      "text": "85 mL (1⁄3 cup) lower fat plain yogurt",
+      "usda": 170886,
+      "portion": "cup (8 fl oz)",
+      "portionGrams": 245,
+      "ml": 85,
+      "assume": "taken as low-fat plain yogurt"
+     }
+    },
+    {
+     "food": "usda:173904",
+     "alt": [
+      "blend:frida-59",
+      "cofid:11-788",
+      "frida:59",
+      "fineli:153",
+      "bls:c133000"
+     ],
+     "name": "Porridge oats (dry)",
+     "grams": 29.1,
+     "state": "dry",
+     "measure": {
+      "text": "85 mL (1⁄3 cup) large flake oats",
+      "usda": 173904,
+      "portion": "cup",
+      "portionGrams": 81,
+      "ml": 85,
+      "assume": "large flake (rolled) oats taken as USDA's regular oats"
+     }
+    },
+    {
+     "food": "blend:milk",
+     "alt": [
+      "usda:172205",
+      "cofid:12-313"
+     ],
+     "name": "Semi-skimmed milk",
+     "grams": 88.4,
+     "state": "as sold",
+     "measure": {
+      "text": "85 mL (1⁄3 cup) lower fat milk, unsweetened fortified soy beverage or water",
+      "usda": 172205,
+      "portion": "cup",
+      "portionGrams": 246,
+      "ml": 85,
+      "assume": "lower fat milk (the first named), taken as semi-skimmed (2%) milk"
+     }
+    },
+    {
+     "food": "cnf:1750",
+     "alt": [
+      "frida:1819",
+      "afcd:f008951"
+     ],
+     "name": "Strawberry, frozen, unsweetened",
+     "grams": 78.7,
+     "state": "raw",
+     "measure": {
+      "text": "125 mL (1⁄2 cup) frozen strawberries",
+      "usda": 168173,
+      "portion": "cup, unthawed",
+      "portionGrams": 149,
+      "ml": 125,
+      "assume": "weighed with USDA's cup of unthawed frozen strawberries"
+     }
+    }
+   ],
+   "steps": [
+    "Whisk everything except the strawberries together and spoon into a jar or container with a tight lid.",
+    "Refrigerate for at least 4 hours, preferably overnight.",
+    "Top with the strawberries and eat cold, or warmed in the microwave."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "2 mL (1⁄2 tsp) cinnamon",
+     "why": "spice"
+    }
+   ]
+  },
+  {
+   "id": "hc-classic-poached-eggs",
+   "title": "Classic poached eggs",
+   "servings": 2,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "hc-classic-poached-eggs",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/classic-poached-eggs.html"
+   },
+   "ingredients": [
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 88,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "2 eggs",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:172762",
+     "alt": [],
+     "name": "Muffins, English, whole-wheat",
+     "grams": 66,
+     "state": "as sold",
+     "measure": {
+      "text": "1 whole grain English muffin, split and toasted",
+      "usda": 172762,
+      "portion": "muffin",
+      "portionGrams": 66,
+      "count": 1,
+      "assume": "taken as USDA's whole-wheat English muffin"
+     }
+    }
+   ],
+   "steps": [
+    "Bring a pan of water just to the boil, then keep it at a simmer and stir in the vinegar.",
+    "Crack each egg into a small bowl and slip it gently into the water; cook for about 3 minutes, until the whites are set (longer for firmer yolks), and lift out with a slotted spoon.",
+    "Put an egg on each toasted muffin half and sprinkle with pepper."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "15 mL (1 tbsp) white vinegar",
+     "why": "stirred into the poaching water"
+    },
+    {
+     "text": "Pinch of ground pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "hc-corn-lentil-soup",
    "title": "Corn and lentil soup",
    "servings": 8,
@@ -437,6 +610,136 @@
     {
      "text": "750 mL (3 cups) water",
      "why": "water"
+    }
+   ]
+  },
+  {
+   "id": "hc-egg-wrap-vegetables",
+   "title": "Egg wrap with vegetables",
+   "servings": 1,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "hc-egg-wrap-vegetables",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/egg-wrap-vegetables.html"
+   },
+   "ingredients": [
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 44,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "1 egg or 2 egg whites",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 18.9,
+     "state": "raw",
+     "measure": {
+      "text": "30 mL (2 tbsp) diced red bell pepper",
+      "usda": 170108,
+      "portion": "cup, chopped",
+      "portionGrams": 149,
+      "ml": 30
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 13.9,
+     "state": "raw",
+     "measure": {
+      "text": "30 mL (2 tbsp) grated zucchini or carrot",
+      "usda": 170393,
+      "portion": "cup grated",
+      "portionGrams": 110,
+      "ml": 30,
+      "assume": "carrot (the second named): USDA gives no cup weight for grated zucchini"
+     }
+    },
+    {
+     "food": "usda:174081",
+     "alt": [],
+     "name": "Tortillas, ready-to-bake or -fry, whole wheat",
+     "grams": 41,
+     "state": "as sold",
+     "measure": {
+      "text": "1 small whole grain flour tortilla",
+      "usda": 174081,
+      "portion": "tortilla 1 serving",
+      "portionGrams": 41,
+      "count": 1,
+      "assume": "small taken as USDA's one-serving whole-wheat tortilla"
+     }
+    },
+    {
+     "food": "cofid:12-348",
+     "alt": [],
+     "name": "Cheese, Cheddar type, half fat",
+     "grams": 7.2,
+     "state": "as sold",
+     "measure": {
+      "text": "15 mL (1 tbsp) grated lower fat old Cheddar or Swiss cheese",
+      "usda": 173439,
+      "portion": "cup, shredded",
+      "portionGrams": 113,
+      "ml": 15,
+      "assume": "Cheddar (the first named); lower fat Cheddar taken as half-fat Cheddar"
+     }
+    }
+   ],
+   "steps": [
+    "Beat the egg with the red pepper, grated vegetable and black pepper.",
+    "Pour into a small non-stick pan sprayed with cooking spray over a medium heat, swirling to coat; cook for about 2 minutes until the edge is light golden, flip and cook about 30 seconds more until set.",
+    "Slide the egg onto the tortilla, sprinkle with the cheese and roll up."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "Pinch of ground black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "cooking spray",
+     "why": "no amount given"
     }
    ]
   },
@@ -2968,6 +3271,134 @@
     {
      "text": "a pinch of salt in the cooking water (in the method)",
      "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-chicken-tomato-jacket-potato",
+   "title": "Chicken and tomato jacket potato",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-chicken-and-tomato-jacket-potato",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/chicken-and-tomato-jacket-potato/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170028",
+     "alt": [
+      "cofid:13-489"
+     ],
+     "name": "Potatoes, white, flesh and skin, raw",
+     "grams": 900,
+     "state": "raw",
+     "measure": {
+      "text": "4 baking potatoes (each needs to be around 225g)",
+      "count": 4,
+      "assume": "weighed as the recipe's 225g each"
+     }
+    },
+    {
+     "food": "usda:171077",
+     "alt": [],
+     "name": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+     "grams": 1088,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "4 boneless, skinless uncooked chicken breasts",
+      "usda": 171077,
+      "portion": "piece",
+      "portionGrams": 272,
+      "count": 4,
+      "assume": "size not given: USDA's only weight for one raw skinless breast (272g); UK breasts are often smaller"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 984,
+     "state": "raw",
+     "measure": {
+      "text": "8 tomatoes (ripe is best)",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 8,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:170903",
+     "alt": [],
+     "name": "Yoghurt, Greek, plain, lowfat",
+     "grams": 150,
+     "state": "as sold",
+     "measure": {
+      "text": "150g low-fat Greek-style natural yoghurt",
+      "assume": "taken as low-fat Greek yoghurt"
+     }
+    },
+    {
+     "food": "usda:170005",
+     "alt": [
+      "cofid:13-352"
+     ],
+     "name": "Spring onions, raw",
+     "grams": 60,
+     "state": "raw",
+     "measure": {
+      "text": "4 spring onions, finely chopped",
+      "usda": 170005,
+      "portion": "medium (4-1/8\" long)",
+      "portionGrams": 15,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    }
+   ],
+   "steps": [
+    "Scrub, dry and prick the potatoes, then bake at 200C (180C fan, gas 6) for about 1 hour 15 minutes, or microwave (about 6 minutes per 225g potato at 800W, turning halfway), until tender.",
+    "When the potatoes are nearly ready, cut the chicken into bite-size chunks and pan fry in a non-stick pan for 6 to 8 minutes until browned and cooked through, adding a pinch of oregano per person.",
+    "Chop the tomatoes into chunks, discarding the seeds, and mix with the chicken, spring onions and yoghurt (and the pesto, if using). Serve on the jacket potatoes."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 teaspoon dried oregano",
+     "why": "herb"
+    },
+    {
+     "text": "1 teaspoon red pesto (optional)",
+     "why": "optional in the recipe"
+    },
+    {
+     "text": "a few drops of olive oil on the skins (oven method only)",
+     "why": "no amount given"
     }
    ]
   },
@@ -7764,6 +8195,291 @@
    "safety": []
   },
   {
+   "id": "nhs-potato-poached-egg-hash",
+   "title": "Potato and poached egg hash",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-potato-and-poached-egg-hash",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/potato-and-poached-egg-hash/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 9.0,
+     "state": "as sold",
+     "measure": {
+      "text": "2 teaspoons vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 2,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "cofid:19-499",
+     "alt": [],
+     "name": "Bacon rashers, back, fat trimmed, grilled",
+     "grams": 27.6,
+     "state": "cooked",
+     "measure": {
+      "text": "2 rashers lean back bacon, chopped",
+      "usda": 168383,
+      "portion": "slice",
+      "portionGrams": 13.8,
+      "count": 2,
+      "assume": "taken as CoFID's grilled, fat-trimmed back bacon; a rasher weighed as USDA's cooked slice of Canadian bacon (the closest cut USDA weighs)"
+     }
+    },
+    {
+     "food": "blend:u170438",
+     "alt": [
+      "usda:170438",
+      "cnf:2421",
+      "frida:801"
+     ],
+     "name": "Potatoes, boiled, cooked in skin, flesh, without salt",
+     "grams": 400,
+     "state": "cooked",
+     "measure": {
+      "text": "400g potatoes, pre-cooked and cut into chunks",
+      "assume": "pre-cooked taken as boiled potatoes, weighed cooked"
+     }
+    },
+    {
+     "food": "usda:170005",
+     "alt": [
+      "cofid:13-352"
+     ],
+     "name": "Spring onions, raw",
+     "grams": 60,
+     "state": "raw",
+     "measure": {
+      "text": "4 spring onions, finely chopped",
+      "usda": 170005,
+      "portion": "medium (4-1/8\" long)",
+      "portionGrams": 15,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 492,
+     "state": "raw",
+     "measure": {
+      "text": "4 tomatoes, chopped",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 176,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "4 eggs",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    }
+   ],
+   "steps": [
+    "Fry the bacon in the oil in a large non-stick frying pan for 1 to 2 minutes, then add the potatoes and cook over a medium heat for 12 to 15 minutes, turning now and then, until browned.",
+    "Add the spring onions and tomatoes and cook gently for 4 to 5 minutes more while you poach the eggs in simmering water for 3 to 4 minutes (longer for a firm yolk).",
+    "Share the hash between 4 plates, top each with an egg and season with pepper."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-quick-chicken-couscous",
+   "title": "Quick chicken couscous",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-quick-chicken-couscous",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/quick-chicken-couscous/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:ciqual-9681",
+     "alt": [
+      "cofid:11-901",
+      "ciqual:9681",
+      "fineli:29208"
+     ],
+     "name": "Couscous (pre-cooked durum wheat semolina), raw",
+     "grams": 200,
+     "state": "dry",
+     "measure": {
+      "text": "200g couscous"
+     }
+    },
+    {
+     "food": "blend:chicken-breast",
+     "alt": [
+      "usda:171477",
+      "afcd:f002590"
+     ],
+     "name": "Chicken breast (roasted)",
+     "grams": 250,
+     "state": "cooked",
+     "measure": {
+      "text": "250g skinless, boneless roast chicken breasts, chopped"
+     }
+    },
+    {
+     "food": "cofid:13-529",
+     "alt": [],
+     "name": "Sweetcorn kernels, canned in water, drained",
+     "grams": 100,
+     "state": "as sold",
+     "measure": {
+      "text": "100g sweetcorn",
+      "assume": "kind not given: tinned, drained"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 246,
+     "state": "raw",
+     "measure": {
+      "text": "2 tomatoes, chopped",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:cucumber",
+     "alt": [
+      "usda:168409",
+      "afcd:f003320",
+      "cnf:2363",
+      "ciqual:20019",
+      "frida:388",
+      "fineli:346",
+      "bls:g520100"
+     ],
+     "name": "Cucumber",
+     "grams": 75.2,
+     "state": "raw",
+     "measure": {
+      "text": "quarter of a cucumber, chopped",
+      "usda": 168409,
+      "portion": "cucumber (8-1/4\")",
+      "portionGrams": 301,
+      "count": 0.25
+     }
+    },
+    {
+     "food": "blend:u167747",
+     "alt": [
+      "usda:167747",
+      "frida:268",
+      "bls:f601600",
+      "japan:07156"
+     ],
+     "name": "Lemon juice, raw",
+     "grams": 15.5,
+     "state": "raw",
+     "measure": {
+      "text": "1 tablespoon lemon juice",
+      "usda": 167747,
+      "portion": "fl oz",
+      "portionGrams": 30.5,
+      "ml": 15
+     }
+    }
+   ],
+   "steps": [
+    "Pour the hot stock over the couscous in a large bowl and leave for 10 to 15 minutes to swell and cool, then fluff up the grains with a fork.",
+    "Stir in the chicken, sweetcorn, tomatoes, cucumber, lemon juice and pepper, and share between 4 bowls."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "450ml reduced-salt chicken or vegetable stock",
+     "why": "stock: no table holds made-up stock; chicken or vegetable not chosen"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "nhs-roasted-veg-couscous",
    "title": "Roasted veg and couscous",
    "servings": 4,
@@ -8505,6 +9221,419 @@
     {
      "text": "15g fresh coriander to serve, chopped (optional)",
      "why": "herb, optional"
+    }
+   ]
+  },
+  {
+   "id": "nhs-spiced-chicken-vegetable-soup",
+   "title": "Spiced chicken and vegetable soup",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-spiced-chicken-and-vegetable-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/spiced-chicken-and-vegetable-soup/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 9.0,
+     "state": "as sold",
+     "measure": {
+      "text": "2 teaspoons vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 2,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium onion, chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 3,
+     "state": "raw",
+     "measure": {
+      "text": "1 garlic clove, crushed",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 122,
+     "state": "raw",
+     "measure": {
+      "text": "2 carrots, chopped",
+      "usda": 170393,
+      "portion": "medium",
+      "portionGrams": 61,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:168454",
+     "alt": [
+      "cofid:13-359"
+     ],
+     "name": "Swede, raw",
+     "grams": 250,
+     "state": "raw",
+     "measure": {
+      "text": "250g swede, turnip or parnsip, chopped",
+      "assume": "swede (the first named)"
+     }
+    },
+    {
+     "food": "blend:apple",
+     "alt": [
+      "usda:171688",
+      "cnf:1696",
+      "ciqual:13039",
+      "frida:2",
+      "bls:f110100",
+      "japan:07176"
+     ],
+     "name": "Apples (with skin)",
+     "grams": 182,
+     "state": "raw",
+     "measure": {
+      "text": "1 apple, peeled, cored and chopped",
+      "usda": 171688,
+      "portion": "medium (3\" dia)",
+      "portionGrams": 182,
+      "count": 1,
+      "assume": "size not given: medium; weighed with its peel"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 400,
+     "state": "raw",
+     "measure": {
+      "text": "400g tomatoes, chopped",
+      "assume": "taken as fresh tomatoes (no tin is named)"
+     }
+    },
+    {
+     "food": "blend:chicken-breast",
+     "alt": [
+      "usda:171477",
+      "afcd:f002590"
+     ],
+     "name": "Chicken breast (roasted)",
+     "grams": 200,
+     "state": "cooked",
+     "measure": {
+      "text": "200g cooked chicken, skin removed, chopped",
+      "assume": "cut not given: roast chicken breast"
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 50,
+     "state": "raw",
+     "measure": {
+      "text": "50g frozen peas"
+     }
+    },
+    {
+     "food": "blend:u170886",
+     "alt": [
+      "usda:170886",
+      "fineli:11736"
+     ],
+     "name": "Yoghurt, plain, low fat",
+     "grams": 61.2,
+     "state": "as sold",
+     "measure": {
+      "text": "4 tablespoons low-fat natural yoghurt",
+      "usda": 170886,
+      "portion": "cup (8 fl oz)",
+      "portionGrams": 245,
+      "count": 4,
+      "unit": "tbsp"
+     }
+    }
+   ],
+   "steps": [
+    "Gently fry the onion and garlic in the oil for 2 to 3 minutes, then add the carrots, swede or turnip and apple and cook for 2 minutes more.",
+    "Stir in the curry powder (and cumin seeds, if using) for a few seconds, add the stock and tomatoes, bring to the boil and simmer, partly covered, for about 20 minutes until the vegetables are tender.",
+    "Add the chicken and peas and simmer for 3 to 4 minutes. Serve each bowl topped with a tablespoon of yoghurt (and mint, if using)."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 tablespoon curry powder",
+     "why": "spice"
+    },
+    {
+     "text": "0.5 teaspoon cumin seeds (optional)",
+     "why": "optional in the recipe"
+    },
+    {
+     "text": "1 litre reduced-salt vegetable or chicken stock",
+     "why": "stock: no table holds made-up stock; chicken or vegetable not chosen"
+    },
+    {
+     "text": "1 pinch fresh mint (optional)",
+     "why": "optional in the recipe"
+    },
+    {
+     "text": "a wholemeal roll with each portion (named in the method, not in the ingredients)",
+     "why": "no amount given"
+    }
+   ]
+  },
+  {
+   "id": "nhs-spicy-turkey-stuffed-peppers",
+   "title": "Peppers with spicy turkey stuffing",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-spicy-turkey-stuffed-peppers",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/spicy-turkey-stuffed-peppers/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 476,
+     "state": "raw",
+     "measure": {
+      "text": "4 peppers, any colour, deseeded and cut in half",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 4,
+      "assume": "colour not given: red; size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:11-863",
+     "alt": [],
+     "name": "Rice, white, long grain, easy cook, raw",
+     "grams": 150,
+     "state": "dry",
+     "measure": {
+      "text": "150g easy-cook long grain white rice"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small onion, finely chopped",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 3,
+     "state": "raw",
+     "measure": {
+      "text": "1 garlic glove, crushed",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:171098",
+     "alt": [
+      "cofid:18-349"
+     ],
+     "name": "Turkey, whole, breast, meat only, raw",
+     "grams": 300,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "300g skinless turkey breasts, cut into chunks",
+      "assume": "taken as USDA's raw turkey breast, meat only"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 246,
+     "state": "raw",
+     "measure": {
+      "text": "2 tomatoes, chopped",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 75,
+     "state": "raw",
+     "measure": {
+      "text": "75g frozen peas, thawed"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oven to 190C (170C fan, gas 5) and put the pepper halves in a roasting tin, cut side up. Simmer the rice for 12 to 15 minutes, or as the pack says, until tender.",
+    "Meanwhile stir-fry the onion and garlic in the oil for about 3 minutes, add the turkey and stir-fry for about 5 minutes, then stir in the tomatoes, peas, paprika and herbs and take off the heat.",
+    "Drain the rice, mix it into the turkey mixture, season with pepper and spoon into the peppers (any extra goes in the tin). Cover with foil and bake for 20 to 25 minutes."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 teaspoon mild paprika",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon dried mixed herbs",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
     }
    ]
   },

@@ -47,6 +47,16 @@ The exact copies of the documents used for checking are kept in [`sources/`](../
   ingredient and not-counted lines compared word for word with the page's `recipeIngredient` in the owner's Chrome
   (both directions: none missing, none extra); all give "serves 4". Owner's copies' SHA-256 from the Drive download
   matched the value computed in the page.
+- Batch 17 (19 Dec 2026): `check_portions.py`, 345 portion weights checked (with the three Canada breakfasts added
+  back), 0 mismatches. The three breakfasts' lines were compared both ways on their Canada.ca pages earlier the same
+  day (all match; the egg wrap's cooking spray is in the method, not the list). The five NHS recipes'
+  ingredient lines compared word for word with each page's visible ingredient list in the owner's Chrome (both
+  directions), and "Serves 4" on each: all match. Two not-counted lines come from the method, not the list, and say so
+  (a wholemeal roll with the spiced chicken soup; olive oil on the jacket potatoes' skins).
+- Search speed and the recipe rule (19 Dec 2026): `benchrace.mjs` (page-like 10/30/90 s steps, both searches, inputs
+  captured from the built page) on 7 settings × up to 3 options, before and after; plans checked to use the same
+  rules (a recipe in every option, every checked target met, as the page's report shows: US default option 1, 40 of
+  40 checked targets met, 2 can't be confirmed). Unit tests for the floor, the variety steps and the recipe rule.
 - Batches 15 and 16 (19 Dec 2026): `check_portions.py`, 323 portion weights checked (with three Canada recipes since
   held back), 0 mismatches. The eight NHS recipes' ingredient and not-counted lines compared word for word with each
   page's visible ingredient list in the owner's Chrome (both directions); the only difference: the tomato pancakes page

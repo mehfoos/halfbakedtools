@@ -1,0 +1,83 @@
+{
+  "id": "hc-classic-overnight-oats",
+  "title": "Classic overnight oats",
+  "servings": 1,
+  "source": {
+    "kind": "published",
+    "ref": "hc-classic-overnight-oats",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u170886",
+      "grams": 88.0,
+      "state": "as sold",
+      "measure": {
+        "text": "85 mL (1⁄3 cup) lower fat plain yogurt",
+        "usda": 170886,
+        "portion": "cup (8 fl oz)",
+        "portionGrams": 245,
+        "ml": 85,
+        "assume": "taken as low-fat plain yogurt"
+      }
+    },
+    {
+      "food": "usda:173904",
+      "alt": [
+        "blend:frida-59",
+        "cofid:11-788"
+      ],
+      "grams": 29.1,
+      "state": "dry",
+      "measure": {
+        "text": "85 mL (1⁄3 cup) large flake oats",
+        "usda": 173904,
+        "portion": "cup",
+        "portionGrams": 81,
+        "ml": 85,
+        "assume": "large flake (rolled) oats taken as USDA's regular oats"
+      }
+    },
+    {
+      "food": "blend:milk",
+      "grams": 88.4,
+      "state": "as sold",
+      "measure": {
+        "text": "85 mL (1⁄3 cup) lower fat milk, unsweetened fortified soy beverage or water",
+        "usda": 172205,
+        "portion": "cup",
+        "portionGrams": 246,
+        "ml": 85,
+        "assume": "lower fat milk (the first named), taken as semi-skimmed (2%) milk"
+      }
+    },
+    {
+      "food": "cnf:1750",
+      "alt": [
+        "frida:1819",
+        "afcd:f008951"
+      ],
+      "grams": 78.7,
+      "state": "raw",
+      "measure": {
+        "text": "125 mL (1⁄2 cup) frozen strawberries",
+        "usda": 168173,
+        "portion": "cup, unthawed",
+        "portionGrams": 149,
+        "ml": 125,
+        "assume": "weighed with USDA's cup of unthawed frozen strawberries"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "2 mL (1⁄2 tsp) cinnamon",
+      "why": "spice"
+    }
+  ],
+  "steps": [
+    "Whisk everything except the strawberries together and spoon into a jar or container with a tight lid.",
+    "Refrigerate for at least 4 hours, preferably overnight.",
+    "Top with the strawberries and eat cold, or warmed in the microwave."
+  ]
+}

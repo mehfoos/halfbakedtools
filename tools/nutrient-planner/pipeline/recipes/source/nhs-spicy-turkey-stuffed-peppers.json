@@ -1,0 +1,133 @@
+{
+  "id": "nhs-spicy-turkey-stuffed-peppers",
+  "title": "Peppers with spicy turkey stuffing",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-spicy-turkey-stuffed-peppers",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:red-pepper",
+      "grams": 476,
+      "state": "raw",
+      "measure": {
+        "text": "4 peppers, any colour, deseeded and cut in half",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 4,
+        "assume": "colour not given: red; size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:11-863",
+      "grams": 150,
+      "state": "dry",
+      "measure": {
+        "text": "150g easy-cook long grain white rice"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, finely chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 garlic glove, crushed",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:171098",
+      "alt": [
+        "cofid:18-349"
+      ],
+      "grams": 300,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "300g skinless turkey breasts, cut into chunks",
+        "assume": "taken as USDA's raw turkey breast, meat only"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 246,
+      "state": "raw",
+      "measure": {
+        "text": "2 tomatoes, chopped",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 75,
+      "state": "raw",
+      "measure": {
+        "text": "75g frozen peas, thawed"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oven to 190C (170C fan, gas 5) and put the pepper halves in a roasting tin, cut side up. Simmer the rice for 12 to 15 minutes, or as the pack says, until tender.",
+    "Meanwhile stir-fry the onion and garlic in the oil for about 3 minutes, add the turkey and stir-fry for about 5 minutes, then stir in the tomatoes, peas, paprika and herbs and take off the heat.",
+    "Drain the rice, mix it into the turkey mixture, season with pepper and spoon into the peppers (any extra goes in the tin). Cover with foil and bake for 20 to 25 minutes."
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon mild paprika",
+      "why": "spice"
+    },
+    {
+      "text": "1 teaspoon dried mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

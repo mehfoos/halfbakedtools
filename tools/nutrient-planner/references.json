@@ -1943,6 +1943,111 @@
       ]
     },
     {
+      "id": "nhs-hf-spicy-turkey-stuffed-peppers",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Peppers with spicy turkey stuffing",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/spicy-turkey-stuffed-peppers/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_spicy-turkey-stuffed-peppers.html",
+          "sha256": "7cb72cff1e914c770f2b4b1a72a8d9844b526f04fa3fc019ee401f0968d0fa7e"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-potato-and-poached-egg-hash",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Potato and poached egg hash",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/potato-and-poached-egg-hash/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_potato-and-poached-egg-hash.html",
+          "sha256": "ee679efa6050aeca7d85408c1db6b81f4352832b3b25f94b8cad82a82e62bcc0"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-spiced-chicken-and-vegetable-soup",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Spiced chicken and vegetable soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/spiced-chicken-and-vegetable-soup/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_spiced-chicken-and-vegetable-soup.html",
+          "sha256": "fe3d9b7a1a01fc29de97a5b43045d087267cba36ce1e98f5934a62d40d6c9cc0"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-quick-chicken-couscous",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Quick chicken couscous",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/quick-chicken-couscous/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_quick-chicken-couscous.html",
+          "sha256": "d7c356e18ba8501e4c9e0bfff61f1161d7d85e93eac687c918b2d632b27d74cf"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-chicken-and-tomato-jacket-potato",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Chicken and tomato jacket potato",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/chicken-and-tomato-jacket-potato/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_chicken-and-tomato-jacket-potato.html",
+          "sha256": "86a8dbcf69dbf64234c9c1d1980ebb7cc0229113a6416a9ccf7465fc47c64196"
+        }
+      ]
+    },
+    {
       "id": "hc-carrot-ginger-lentil-soup",
       "pre": "Health Canada, Canada's food guide,",
       "title": "Carrot ginger lentil soup",
@@ -2191,6 +2296,69 @@
         {
           "file": "hc-fg_caprese-muffin-tin-frittatas.html",
           "sha256": "35179e2e867d39c6e5e859a5989fe884e5d66b726fe3afe9cfa8e2fcd4482a87"
+        }
+      ]
+    },
+    {
+      "id": "hc-classic-overnight-oats",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Classic overnight oats",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/classic-overnight-oats.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_classic-overnight-oats.html",
+          "sha256": "759045c754be4b0154b5b60bf2b6ecbc877f9e238e7accd3759b24d6c229e4e5"
+        }
+      ]
+    },
+    {
+      "id": "hc-classic-poached-eggs",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Classic poached eggs",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/classic-poached-eggs.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_classic-poached-eggs.html",
+          "sha256": "8ca3d7207624aa51730fbd120a1e5cc623635022994454b16ffeb9677906e6f1"
+        }
+      ]
+    },
+    {
+      "id": "hc-egg-wrap-vegetables",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Egg wrap with vegetables",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/egg-wrap-vegetables.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_egg-wrap-vegetables.html",
+          "sha256": "9a2c1678d7a07e0401edfd338460b448a0d6027515a7c49d54a0b121c359b481"
         }
       ]
     },

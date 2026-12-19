@@ -1,0 +1,54 @@
+{
+  "id": "hc-classic-poached-eggs",
+  "title": "Classic poached eggs",
+  "servings": 2,
+  "source": {
+    "kind": "published",
+    "ref": "hc-classic-poached-eggs",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:171287",
+      "grams": 88,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "2 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:172762",
+      "grams": 66,
+      "state": "as sold",
+      "measure": {
+        "text": "1 whole grain English muffin, split and toasted",
+        "usda": 172762,
+        "portion": "muffin",
+        "portionGrams": 66,
+        "count": 1,
+        "assume": "taken as USDA's whole-wheat English muffin"
+      }
+    }
+  ],
+  "notCounted": [
+    {
+      "text": "15 mL (1 tbsp) white vinegar",
+      "why": "stirred into the poaching water"
+    },
+    {
+      "text": "Pinch of ground pepper",
+      "why": "seasoning"
+    }
+  ],
+  "steps": [
+    "Bring a pan of water just to the boil, then keep it at a simmer and stir in the vinegar.",
+    "Crack each egg into a small bowl and slip it gently into the water; cook for about 3 minutes, until the whites are set (longer for firmer yolks), and lift out with a slotted spoon.",
+    "Put an egg on each toasted muffin half and sprinkle with pepper."
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "nhs-potato-poached-egg-hash",
+  "title": "Potato and poached egg hash",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-potato-and-poached-egg-hash",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "cofid:19-499",
+      "grams": 27.6,
+      "state": "cooked",
+      "measure": {
+        "text": "2 rashers lean back bacon, chopped",
+        "usda": 168383,
+        "portion": "slice",
+        "portionGrams": 13.8,
+        "count": 2,
+        "assume": "taken as CoFID's grilled, fat-trimmed back bacon; a rasher weighed as USDA's cooked slice of Canadian bacon (the closest cut USDA weighs)"
+      }
+    },
+    {
+      "food": "blend:u170438",
+      "grams": 400,
+      "state": "cooked",
+      "measure": {
+        "text": "400g potatoes, pre-cooked and cut into chunks",
+        "assume": "pre-cooked taken as boiled potatoes, weighed cooked"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 60,
+      "state": "raw",
+      "measure": {
+        "text": "4 spring onions, finely chopped",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 492,
+      "state": "raw",
+      "measure": {
+        "text": "4 tomatoes, chopped",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 176,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "4 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    }
+  ],
+  "steps": [
+    "Fry the bacon in the oil in a large non-stick frying pan for 1 to 2 minutes, then add the potatoes and cook over a medium heat for 12 to 15 minutes, turning now and then, until browned.",
+    "Add the spring onions and tomatoes and cook gently for 4 to 5 minutes more while you poach the eggs in simmering water for 3 to 4 minutes (longer for a firm yolk).",
+    "Share the hash between 4 plates, top each with an egg and season with pepper."
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

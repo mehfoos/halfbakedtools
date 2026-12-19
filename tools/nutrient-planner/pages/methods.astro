@@ -349,7 +349,7 @@ const basisLists = (s: typeof uk) => {
         <p>
           Further options are made to differ: each one shares fewer than half of its foods with any earlier option,
           and no food is used in more than half of the options (at least two). Where that would leave an option
-          meeting the targets noticeably less well than the first option (by more than 2% of one target), a food may
+          meeting the targets noticeably less well than the first option (by more than 2% of one target, counting the small cost of each food outside a recipe when recipes are used), a food may
           repeat more often, and if that still isn't enough, an option only has to change a third of each earlier
           option's foods. Such an option says so.
         </p>
@@ -470,13 +470,13 @@ const basisLists = (s: typeof uk) => {
         age or pregnancy status. Foods outside any recipe can be added only if they can be eaten as they are (not raw meat
         or fish, not dry or uncooked grains, pulses or flour) and each costs the search a little (about 2% of one target),
         so recipes come first and a loose food such as a banana or a glass of milk is used where it clearly helps. A
-        recipe's values per 100 g are its serving's values (worked out as below) over the serving's weight, and a nutrient
-        any ingredient lacks is left out, never zero. The search then runs as usual and the result is reported ingredient
+        recipe's values per 100 g are its serving's values (worked out as below) over the serving's weight; an ingredient
+        with no value for a nutrient adds nothing to it, as in the report, which then says the target can't be confirmed. The search then runs as usual and the result is reported ingredient
         by ingredient, as if you had added the foods yourself, so the totals, ranges and notes come from the food tables,
         not from the recipe. Oily fish in a recipe counts toward the
         daily oily-fish cap together with any oily fish eaten loose. A recipe is one to two servings a day, in halves (never
         half a serving, never three portions of one dish). The box is not offered for children's
-        portions yet. There are few recipes so far (sixty-seven), so few sets meet every target; more are being added.
+        portions yet. There are few recipes so far (seventy-five), so few sets meet every target; more are being added.
       </p>
       <p>
         Recipes written for the site list each ingredient in the state it is eaten in, matching the food's own name (a cooked
@@ -594,6 +594,7 @@ const basisLists = (s: typeof uk) => {
 
   <h2>Changes</h2>
   <ul class="prose small">
+        <li><strong>19 Dec 2026, later:</strong> eight more published recipes (75 in all): from NHS Healthier Families, peppers with spicy turkey stuffing, potato and poached egg hash, spiced chicken and vegetable soup, quick chicken couscous, and chicken and tomato jacket potato; from Canada's food guide, classic overnight oats, classic poached eggs and egg wrap with vegetables. The search now counts a recipe's nutrients as the report does (an ingredient with no value adds nothing), so suggestions with recipes are much faster and use fewer foods outside recipes. Later options finish sooner, and a search started before the food data had loaded no longer gives a wrong plan.</li>
         <li><strong>19 Dec 2026:</strong> nine more published recipes (67 in all): from NHS Healthier Families, classic vegetable soup, herby pasta with veg, fruity French toast, healthier full English breakfast, baked potatoes with mince, tomato pancakes with mushrooms, asaro potato porridge and baked tomatoes on toast; from Canada's food guide, caprese muffin-tin frittatas.</li>
         <li><strong>13 Dec 2026:</strong> fixed: with "Only combinations that include a recipe", each food outside a recipe cost the search about 4% of one target instead of the 2% described under "Recipes", because the cost was added twice to common foods (since 28 Nov); common foods also cost more than less familiar ones. Suggestions with recipes may change.</li>
         <li><strong>13 Dec 2026:</strong> faster searches, most of all with US targets when USDA is mixed with other food tables, which before often ran out of time at 90 seconds: the search now shows sooner that no better combination exists (see "Preferences and time limits"). The rules and the stopping point are unchanged.</li>
