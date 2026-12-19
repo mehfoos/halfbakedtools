@@ -53,7 +53,7 @@ export type Point = PointOf<BodyCode, Section>;
 export const POINTS: Point[] = [
   {"id": "N1", "section": "normal", "text": "Occasional struggles at school are common in the teenage years.", "says": {"AAP": ["aap-falling-behind-in-school"], "RCN": ["rcn-school-problems-teens"]}, "detail": {"RCN": "They can be big or small. Some go away by themselves; others need help from you or other adults."}},
   {"id": "N2", "section": "normal", "text": "Feeling nervous about exams is normal, and some stress can help your teen get things done.", "says": {"NHS": ["nhs-exam-stress"], "RCN": ["rcn-stress-in-teens"], "HPB": ["hpb-mindsg-teen-coping-with-stress", "hpb-mindsg-teen-transitions"]}, "range": {"NHS": "no age given"}, "detail": {"NHS": "The key is to put these nerves to positive use.", "RCN": "For example, stress about an upcoming test can motivate your teen to study."}},
-  {"id": "N3", "section": "normal", "text": "Stress can show in your teen's body and mood, for example as headaches, poor sleep or irritability.", "says": {"NHS": ["nhs-exam-stress"], "RCN": ["rcn-stress-in-teens"], "UNICEF": ["unicef-eca-teen-tired"]}, "range": {"NHS": "no age given", "UNICEF": "no age given"}},
+  {"id": "N3", "section": "normal", "text": "Stress can show in your teen's body and mood, for example as headaches, poor sleep or irritability.", "says": {"NHS": ["nhs-exam-stress"], "RCN": ["rcn-stress-in-teens"], "HPB": ["hpb-mindsg-teen-transitions"], "UNICEF": ["unicef-eca-teen-tired"]}, "range": {"NHS": "no age given", "UNICEF": "no age given"}},
   {"id": "N4", "section": "normal", "text": "Problems at school can have many causes, such as bullying, stress, learning difficulties, illness or worries at home.", "says": {"AAP": ["aap-falling-behind-in-school"], "RCN": ["rcn-school-problems-teens"], "1177": ["se-1177-skolfranvaro"]}, "range": {"1177": "no age given"}, "detail": {"1177": "About reasons for missing school, such as not getting the help they need with schoolwork, too much pressure, or problems at home."}},
   {"id": "N5", "section": "normal", "text": "Not wanting to go to school, or skipping it, can be a sign that something is wrong.", "says": {"AAP": ["aap-cyberbullying"], "RCN": ["rcn-school-problems-teens"], "1177": ["se-1177-skolfranvaro", "se-1177-mobbning"]}, "range": {"AAP": "no age given", "1177": "no age given"}, "detail": {"AAP": "Teens who are bullied may avoid going to school.", "1177": "Children miss school for many reasons; bullying is one."}},
   {"id": "I1", "section": "involved", "text": "Stay in touch with your teen's school, even when things are going well.", "says": {"AAP": ["aap-teen-succeed-in-school"], "RCN": ["rcn-school-problems-teens", "rcn-homework"]}, "detail": {"AAP": "Parents may think their involvement isn't needed after primary school, but staying connected is still important."}},
@@ -133,7 +133,7 @@ export const TOPIC_AGE: { from: number; to: number; words: string } | null = nul
 export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | null)[]>>> = {
   "N1": {"AAP": [[144, 216]], "RCN": [[108, 228]]},
   "N2": {"NHS": [null], "RCN": [[108, 228]], "HPB": [[132, 228]]},
-  "N3": {"NHS": [null], "RCN": [[108, 228]], "UNICEF": [null]},
+  "N3": {"NHS": [null], "RCN": [[108, 228]], "HPB": [[132, 228]], "UNICEF": [null]},
   "N4": {"AAP": [[144, 216]], "RCN": [[108, 228]], "1177": [null]},
   "N5": {"AAP": [null], "RCN": [[108, 228]], "1177": [null]},
   "I1": {"AAP": [[144, 216]], "RCN": [[60, 228], [108, 228]]},
