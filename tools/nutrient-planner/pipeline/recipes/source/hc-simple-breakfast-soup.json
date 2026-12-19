@@ -1,0 +1,157 @@
+{
+  "id": "hc-simple-breakfast-soup",
+  "title": "Simple breakfast soup",
+  "servings": 3,
+  "source": {
+    "kind": "published",
+    "ref": "hc-simple-breakfast-soup",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:olive-oil",
+      "grams": 27.4,
+      "state": "as sold",
+      "measure": {
+        "text": "30 mL (2 tbsp) olive oil",
+        "usda": 171413,
+        "portion": "tablespoon",
+        "portionGrams": 13.5,
+        "ml": 30
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 55.0,
+      "state": "raw",
+      "measure": {
+        "text": "½ yellow onion, finely chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 0.5,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 6,
+      "state": "raw",
+      "measure": {
+        "text": "2 garlic cloves, minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 2
+      }
+    },
+    {
+      "food": "blend:celery",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 celery stalks, small diced",
+        "usda": 169988,
+        "portion": "stalk, medium (7-1/2\" - 8\" long)",
+        "portionGrams": 40,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 122,
+      "state": "raw",
+      "measure": {
+        "text": "2 carrots, peeled and small diced",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170379",
+      "grams": 288.5,
+      "state": "raw",
+      "measure": {
+        "text": "½ bunch broccoli, including stems, trimmed and finely chopped (about 750 mL/3 cups)",
+        "usda": 170379,
+        "portion": "cup chopped",
+        "portionGrams": 91,
+        "ml": 750,
+        "assume": "weighed from the stated 750 mL"
+      }
+    },
+    {
+      "food": "usda:173800",
+      "grams": 309.4,
+      "state": "as sold",
+      "measure": {
+        "text": "1 can (540 mL/19 oz) no salt added chickpeas, drained and rinsed",
+        "tin": {
+          "ml": 540,
+          "cup": {
+            "usda": 175206,
+            "portion": "cup",
+            "grams": 240
+          },
+          "drained": {
+            "usda": 173800,
+            "portion": "can drained",
+            "grams": 253
+          },
+          "total": {
+            "usda": 175206,
+            "portion": "can (total can contents)",
+            "grams": 448
+          }
+        },
+        "assume": "a tin sized in mL: USDA's cup weight of the tinned food with its liquid, then USDA's drained share for chickpeas (253 g of 448 g)"
+      }
+    },
+    {
+      "food": "usda:172442",
+      "grams": 17.2,
+      "state": "as sold",
+      "measure": {
+        "text": "15 mL (1 tbsp) white miso",
+        "usda": 172442,
+        "portion": "tbsp",
+        "portionGrams": 17,
+        "ml": 15,
+        "assume": "taken as USDA's miso"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oil in a pot over a medium heat and cook the onion, garlic, celery and carrots for 6 to 8 minutes until the carrots are tender, then add the broccoli and chickpeas for 2 minutes.",
+    "Add the water, bring to the boil and simmer for about 10 minutes until the vegetables are tender, then take off the heat.",
+    "Whisk the miso with the cold water and stir it into the soup. Let it cool a little and season to taste."
+  ],
+  "notCounted": [
+    {
+      "text": "1 L (4 cups) water",
+      "why": "water"
+    },
+    {
+      "text": "30 mL (2 tbsp) cold water",
+      "why": "water"
+    },
+    {
+      "text": "Salt and pepper to taste",
+      "why": "to taste: no amount given"
+    }
+  ]
+}

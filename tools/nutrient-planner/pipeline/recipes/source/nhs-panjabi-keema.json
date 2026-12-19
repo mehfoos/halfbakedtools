@@ -1,0 +1,135 @@
+{
+  "id": "nhs-panjabi-keema",
+  "title": "Panjabi keema",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-panjabi-keema",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 28.4,
+      "state": "as sold",
+      "measure": {
+        "text": "30ml rapeseed oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 30
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 220,
+      "state": "raw",
+      "measure": {
+        "text": "2 onions, finely chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 12,
+      "state": "raw",
+      "measure": {
+        "text": "4 garlic cloves, finely chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 4
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "400g tin of chopped tomatoes"
+      }
+    },
+    {
+      "food": "usda:169231",
+      "alt": [
+        "cofid:13-890"
+      ],
+      "grams": 20,
+      "state": "raw",
+      "measure": {
+        "text": "20g fresh ginger, peeled and chopped"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "150g frozen peas"
+      }
+    },
+    {
+      "food": "usda:171505",
+      "grams": 700,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "700g turkey mince",
+        "assume": "taken as USDA's raw ground turkey"
+      }
+    }
+  ],
+  "steps": [
+    "Blend the tinned tomatoes, ginger and green chillies together and set aside.",
+    "Cook the onions in the oil in a non-stick pan on a medium heat for about 5 minutes until soft and starting to brown, then add the garlic for 3 minutes more.",
+    "Add the tomato mixture, turmeric and peas and cook for 3 minutes.",
+    "Add the turkey mince and the remaining spices and cook on a medium heat until the meat has turned white, then cover and cook on a low heat for 5 minutes. Uncover for a few minutes to let excess water evaporate, and top with coriander."
+  ],
+  "notCounted": [
+    {
+      "text": "4 green chillies",
+      "why": "seasoning; USDA's green chilli weight is for a larger pepper than a UK green chilli"
+    },
+    {
+      "text": "1.5 teaspoons turmeric",
+      "why": "spice"
+    },
+    {
+      "text": "1 teaspoon of salt (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "1.5 teaspoon cumin powder",
+      "why": "spice"
+    },
+    {
+      "text": "1.5 teaspoon coriander",
+      "why": "spice"
+    },
+    {
+      "text": "2 teaspoons garam masala",
+      "why": "spice"
+    },
+    {
+      "text": "Fresh coriander (to serve), finely chopped",
+      "why": "herb"
+    }
+  ]
+}

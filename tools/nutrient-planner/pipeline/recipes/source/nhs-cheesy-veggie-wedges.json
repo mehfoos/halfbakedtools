@@ -1,0 +1,124 @@
+{
+  "id": "nhs-cheesy-veggie-wedges",
+  "title": "Cheesy veggie wedges",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pasta-vegetable-cheese-wedges",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 100,
+      "state": "dry",
+      "measure": {
+        "text": "100g pasta shapes (or 300g cooked potato, in chunks)",
+        "assume": "taken as dried pasta, weighed dry"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 196,
+      "state": "raw",
+      "measure": {
+        "text": "1 courgette, grated",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, grated",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 176,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "4 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 50,
+      "state": "as sold",
+      "measure": {
+        "text": "50g reduced-fat hard cheese, grated",
+        "assume": "taken as half-fat Cheddar"
+      }
+    }
+  ],
+  "steps": [
+    "Cook the pasta in boiling water for 10 to 12 minutes until just tender, then drain and rinse in cold water.",
+    "Meanwhile cook the onion gently in the oil in a non-stick frying pan for 3 to 4 minutes, take off the heat and mix in the courgette, carrot and pasta.",
+    "Beat the eggs with the cheese and herbs and season with pepper, pour into the pan and cook over a low heat for 4 to 5 minutes without stirring to set the base. Heat the grill to medium-high.",
+    "Grill for 4 to 5 minutes until set and golden, cool for a minute and cut into 4 slices."
+  ],
+  "notCounted": [
+    {
+      "text": "2 teaspoons dried mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

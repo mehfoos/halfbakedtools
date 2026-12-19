@@ -1,0 +1,182 @@
+{
+  "id": "hc-turkey-chili",
+  "title": "Turkey chili",
+  "servings": 8,
+  "source": {
+    "kind": "published",
+    "ref": "hc-turkey-chili",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:172850",
+      "grams": 500,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "500 g (1 lb) lean ground turkey",
+        "assume": "lean taken as USDA's 93% lean raw ground turkey"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 9.5,
+      "state": "as sold",
+      "measure": {
+        "text": "10 mL (2 tsp) vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 10,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 onion, finely chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170427",
+      "alt": [
+        "ciqual:20085"
+      ],
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 green pepper, chopped",
+        "usda": 170427,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2\" dia)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 12,
+      "state": "raw",
+      "measure": {
+        "text": "4 cloves garlic, minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 4
+      }
+    },
+    {
+      "food": "usda:168576",
+      "grams": 14,
+      "state": "raw",
+      "measure": {
+        "text": "1 jalapeño pepper, seeded and minced",
+        "usda": 168576,
+        "portion": "pepper",
+        "portionGrams": 14,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 807.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 can (796 mL/28 oz) diced tomatoes",
+        "usda": 170051,
+        "portion": "cup",
+        "portionGrams": 240,
+        "ml": 796,
+        "assume": "a tin sized in mL, weighed with USDA's cup weight of tinned tomatoes in juice"
+      }
+    },
+    {
+      "food": "usda:175243",
+      "grams": 356.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 can (540 mL/19 oz) red kidney beans, drained and rinsed",
+        "tin": {
+          "ml": 540,
+          "cup": {
+            "usda": 175195,
+            "portion": "cup",
+            "grams": 256
+          },
+          "drained": {
+            "usda": 174285,
+            "portion": "can drained solids",
+            "grams": 266
+          },
+          "total": {
+            "usda": 175195,
+            "portion": "can",
+            "grams": 436
+          }
+        },
+        "assume": "a tin sized in mL: USDA's cup weight of the tinned food with its liquid, then USDA's drained share for red kidney beans (266 g of 436 g)"
+      }
+    },
+    {
+      "food": "cofid:13-531",
+      "grams": 66.4,
+      "state": "as sold",
+      "measure": {
+        "text": "60 mL (¼ cup) tomato paste",
+        "usda": 170459,
+        "portion": "cup",
+        "portionGrams": 262,
+        "ml": 60
+      }
+    }
+  ],
+  "steps": [
+    "Brown the turkey in a large saucepan, breaking it up, until it reaches 74°C (165°F) on a food thermometer; drain and set aside.",
+    "Heat the oil in the same pot over a medium heat and cook the onion, green pepper, garlic, chili powder, oregano and cumin until softened.",
+    "Stir in the turkey and jalapeño and cook for 1 minute.",
+    "Add the tomatoes, beans, broth or water, tomato paste and bay leaves, bring to the boil, then simmer, partly covered, for about 20 minutes, stirring now and then, until thickened. Remove the bay leaves."
+  ],
+  "notCounted": [
+    {
+      "text": "15 mL (1 tbsp) chili powder",
+      "why": "spice"
+    },
+    {
+      "text": "10 mL (2 tsp) dried oregano",
+      "why": "herb"
+    },
+    {
+      "text": "5 mL (1 tsp) ground cumin",
+      "why": "spice"
+    },
+    {
+      "text": "125 mL (½ cup) lower sodium vegetable broth or water",
+      "why": "broth: no table holds made-up broth (water is the other choice)",
+      "diet": "vegan"
+    },
+    {
+      "text": "2 bay leaves",
+      "why": "herb"
+    }
+  ]
+}

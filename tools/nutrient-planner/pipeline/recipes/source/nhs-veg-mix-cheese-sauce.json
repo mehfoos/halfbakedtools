@@ -1,0 +1,144 @@
+{
+  "id": "nhs-veg-mix-cheese-sauce",
+  "title": "Veg mix with cheese sauce",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-veg-mix-with-cheese-sauce",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:169986",
+      "alt": [
+        "cofid:13-512"
+      ],
+      "grams": 588,
+      "state": "raw",
+      "measure": {
+        "text": "1 cauliflower, broken into florets",
+        "usda": 169986,
+        "portion": "head medium (5-6\" dia.)",
+        "portionGrams": 588,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-502",
+      "grams": 200,
+      "state": "raw",
+      "measure": {
+        "text": "200g broccoli, broken into florets"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 244,
+      "state": "raw",
+      "measure": {
+        "text": "4 carrots, sliced",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-143",
+      "alt": [
+        "usda:170010",
+        "fineli:34244"
+      ],
+      "grams": 200,
+      "state": "raw",
+      "measure": {
+        "text": "200g sugar snap peas or green beans, trimmed",
+        "assume": "sugar snap peas (the first named)"
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 392,
+      "state": "raw",
+      "measure": {
+        "text": "2 courgettes, sliced",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:12-504",
+      "grams": 20,
+      "state": "as sold",
+      "measure": {
+        "text": "20g lower-fat spread",
+        "assume": "lower-fat spread taken as CoFID's reduced-fat spread (41-62%)"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 90,
+      "state": "raw",
+      "measure": {
+        "text": "6 spring onions, trimmed and finely chopped",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 6,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u169761",
+      "grams": 40,
+      "state": "as sold",
+      "measure": {
+        "text": "40g plain flour"
+      }
+    },
+    {
+      "food": "blend:u173441",
+      "grams": 309.4,
+      "state": "as sold",
+      "measure": {
+        "text": "300ml or 1%-fat or semi-skimmed milk",
+        "usda": 173441,
+        "portion": "cup",
+        "portionGrams": 244,
+        "ml": 300
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 50,
+      "state": "as sold",
+      "measure": {
+        "text": "50g reduced-fat mature cheddar cheese, grated",
+        "assume": "taken as half-fat Cheddar"
+      }
+    }
+  ],
+  "steps": [
+    "Steam the cauliflower, broccoli and carrots over a pan of boiling water for 5 to 6 minutes, then add the sugar snap peas (or green beans) and courgettes and steam for about 5 minutes more, until just tender.",
+    "Meanwhile melt the spread in a saucepan and cook the spring onions gently for 2 to 3 minutes, stir in the flour for a minute, then take off the heat.",
+    "Gradually stir in the milk, then bring to the boil, stirring all the time, until the sauce thickens. Stir in the cheese over a low heat until melted and season with pepper.",
+    "Pour the sauce over the vegetables and serve at once."
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

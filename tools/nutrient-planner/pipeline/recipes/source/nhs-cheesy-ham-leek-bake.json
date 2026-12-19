@@ -1,0 +1,90 @@
+{
+  "id": "nhs-cheesy-ham-leek-bake",
+  "title": "Cheesy ham and leek bake",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-cheesy-ham-and-leek-bake",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:169246",
+      "alt": [
+        "cofid:13-624"
+      ],
+      "grams": 534,
+      "state": "raw",
+      "measure": {
+        "text": "6 leek, washed and trimmed",
+        "usda": 169246,
+        "portion": "leek",
+        "portionGrams": 89,
+        "count": 6
+      }
+    },
+    {
+      "food": "usda:173864",
+      "grams": 180,
+      "state": "as sold",
+      "measure": {
+        "text": "180g wafer-thin ham slices",
+        "assume": "taken as USDA's sliced ham"
+      }
+    },
+    {
+      "food": "blend:u169761",
+      "grams": 35,
+      "state": "as sold",
+      "measure": {
+        "text": "35g plain flour"
+      }
+    },
+    {
+      "food": "cofid:12-504",
+      "grams": 20,
+      "state": "as sold",
+      "measure": {
+        "text": "20g lower-fat spread",
+        "assume": "lower-fat spread taken as CoFID's reduced-fat spread (41-62%)"
+      }
+    },
+    {
+      "food": "blend:milk",
+      "grams": 311.9,
+      "state": "as sold",
+      "measure": {
+        "text": "300ml semi-skimmed milk",
+        "usda": 172205,
+        "portion": "cup",
+        "portionGrams": 246,
+        "ml": 300
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 75,
+      "state": "as sold",
+      "measure": {
+        "text": "75g reduced-fat mature cheddar, grated",
+        "assume": "taken as half-fat Cheddar"
+      }
+    }
+  ],
+  "steps": [
+    "Simmer the leeks for 10 to 12 minutes until just tender, drain well and let them cool a little.",
+    "Wrap a slice of ham around each leek and lay them in a large shallow baking dish. Heat the oven to 200C (180C fan, gas 6).",
+    "Heat the flour, spread and milk in a non-stick saucepan, whisking all the time, until thick and smooth, then take off the heat.",
+    "Stir in all but 1 tablespoon of the cheese and the mustard, season with pepper and stir until melted. Pour over the leeks, sprinkle with the rest of the cheese and bake for 15 to 20 minutes until golden."
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon wholegrain mustard",
+      "why": "condiment, a small amount"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

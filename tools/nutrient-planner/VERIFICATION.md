@@ -47,6 +47,19 @@ The exact copies of the documents used for checking are kept in [`sources/`](../
   ingredient and not-counted lines compared word for word with the page's `recipeIngredient` in the owner's Chrome
   (both directions: none missing, none extra); all give "serves 4". Owner's copies' SHA-256 from the Drive download
   matched the value computed in the page.
+- Batch 18 and tins in mL (19 Dec 2026): `check_portions.py`, 496 portion weights checked (now including each mL
+  tin's USDA cup weight), 0 mismatches. All 28 recipes' ingredient and not-counted lines and servings compared by
+  script with the published lines read in the owner's Chrome (NHS: the page's `recipeIngredient`; Canada.ca: the
+  page's ingredient list), both directions; two differences found and fixed (a "150ml water" line in the meatballs
+  that is only in the method, removed; the prawn salad's pepper line reworded to the page's). Owner's copies'
+  SHA-256 from the Drive download recorded in `references.json`. Unit test for the mL tin rule (540 mL chickpeas;
+  grams, a missing cup, or a non-cup portion are refused). Energy and grams per serving looked over for outliers: the
+  highest, roast chicken breast with peppers (about 850 g, 710 kcal a serving), follows from USDA's large potato and
+  breast weights, stated on the recipe.
+  Speed: `benchrace.mjs` on inputs captured from the built page (same foods and targets as the 75-recipe run, 28 more
+  recipes), 7 settings, two streams side by side: US default 3 options 12.7 → 14.8 s, USDA + CoFID 10.4 → 14.4 s,
+  Blended + all ten 12.8 → 16.7 s, UK 0.9 → 0.9 s, UK vegan 4.0 → 0.9 s, EU 1.4 → 1.1 s, man of 60 vegan 1.2 → 1.0 s;
+  no option timed out; plan costs the same except US option 2 (0.000 → 0.001, a near-tie).
 - Batch 17 (19 Dec 2026): `check_portions.py`, 345 portion weights checked (with the three Canada breakfasts added
   back), 0 mismatches. The three breakfasts' lines were compared both ways on their Canada.ca pages earlier the same
   day (all match; the egg wrap's cooking spray is in the method, not the list). The five NHS recipes'

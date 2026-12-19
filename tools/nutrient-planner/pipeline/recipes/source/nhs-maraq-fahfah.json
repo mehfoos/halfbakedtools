@@ -1,0 +1,156 @@
+{
+  "id": "nhs-maraq-fahfah",
+  "title": "Maraq fahfah (Somali soup)",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-maraq-fahfah-somali-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:172508",
+      "grams": 300,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "300g lean stewing lamb (cut into medium pieces)",
+        "assume": "taken as USDA's raw lean lamb for stew"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 220,
+      "state": "raw",
+      "measure": {
+        "text": "2 medium white onions, roughly chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 2
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 18,
+      "state": "raw",
+      "measure": {
+        "text": "6 to 8 garlic cloves, finely chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 6
+      }
+    },
+    {
+      "food": "usda:170026",
+      "alt": [
+        "cofid:13-489"
+      ],
+      "grams": 350,
+      "state": "raw",
+      "measure": {
+        "text": "350g white potato, scrubbed and cut into small cubes"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 120,
+      "state": "raw",
+      "measure": {
+        "text": "120g carrots, peeled and diced"
+      }
+    },
+    {
+      "food": "cofid:13-312",
+      "alt": [
+        "usda:170417"
+      ],
+      "grams": 170,
+      "state": "raw",
+      "measure": {
+        "text": "170g parsnip, peeled and diced"
+      }
+    },
+    {
+      "food": "blend:cofid-13-509",
+      "grams": 600,
+      "state": "raw",
+      "measure": {
+        "text": "600g white cabbage, roughly chopped"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 240,
+      "state": "raw",
+      "measure": {
+        "text": "240g fresh tomatoes, chopped"
+      }
+    },
+    {
+      "food": "blend:u167747",
+      "grams": 15.5,
+      "state": "raw",
+      "measure": {
+        "text": "1 tablespoon lemon juice",
+        "usda": 167747,
+        "portion": "fl oz",
+        "portionGrams": 30.5,
+        "ml": 15
+      }
+    },
+    {
+      "food": "blend:afcd-f007648",
+      "grams": 130,
+      "state": "dry",
+      "measure": {
+        "text": "130g brown basmati rice, washed and steamed",
+        "assume": "weighed dry"
+      }
+    }
+  ],
+  "steps": [
+    "Put the lamb, onions, garlic and stock cube in a large pot, cover with the water and cook on a medium-low heat for about 40 minutes until the meat is tender.",
+    "Add the potato, carrots, parsnip, cabbage and tomatoes and cook over a medium heat for about 15 minutes until the vegetables are tender.",
+    "Lower the heat, stir in the chilli and ground coriander and simmer for 5 minutes, then stir in the fresh coriander, lemon juice and black pepper and simmer for a couple of minutes more.",
+    "Serve over the steamed brown rice."
+  ],
+  "notCounted": [
+    {
+      "text": "10g lamb stock cube",
+      "why": "stock cube: no table holds lamb stock cubes",
+      "diet": "meat"
+    },
+    {
+      "text": "1.5L water",
+      "why": "water"
+    },
+    {
+      "text": "1 small green chilli, diced",
+      "why": "seasoning; USDA's green chilli weight is for a larger pepper than a UK green chilli"
+    },
+    {
+      "text": "2 teaspoons ground coriander",
+      "why": "spice"
+    },
+    {
+      "text": "10g fresh coriander, chopped",
+      "why": "herb"
+    },
+    {
+      "text": "1 teaspoon black pepper",
+      "why": "spice"
+    }
+  ]
+}

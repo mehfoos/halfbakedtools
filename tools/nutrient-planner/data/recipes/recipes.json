@@ -280,6 +280,213 @@
    ]
   },
   {
+   "id": "hc-chickpea-vegetable-curry",
+   "title": "Chickpea and vegetable curry",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "hc-chickpea-vegetable-curry",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/chickpea-vegetable-curry.html"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170924",
+     "alt": [
+      "cnf:183"
+     ],
+     "name": "Curry powder",
+     "grams": 19.2,
+     "state": "as sold",
+     "measure": {
+      "text": "45 mL (3 tbsp) curry powder",
+      "usda": 170924,
+      "portion": "tbsp",
+      "portionGrams": 6.3,
+      "ml": 45
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 55.0,
+     "state": "raw",
+     "measure": {
+      "text": "½ yellow onion, cut in quarters",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 0.5,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 9,
+     "state": "raw",
+     "measure": {
+      "text": "3 cloves garlic",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 3
+     }
+    },
+    {
+     "food": "blend:celery",
+     "alt": [
+      "usda:169988",
+      "cofid:13-636",
+      "afcd:f002390",
+      "cnf:2386",
+      "frida:13",
+      "fineli:339",
+      "kfcdb:f1070000000a"
+     ],
+     "name": "Celery",
+     "grams": 40,
+     "state": "raw",
+     "measure": {
+      "text": "1 stalk of celery",
+      "usda": 169988,
+      "portion": "stalk, medium (7-1/2\" - 8\" long)",
+      "portionGrams": 40,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:170427",
+     "alt": [
+      "ciqual:20085"
+     ],
+     "name": "Peppers, green, raw",
+     "grams": 37.8,
+     "state": "raw",
+     "measure": {
+      "text": "60 mL (¼ cup) diced green bell pepper",
+      "usda": 170427,
+      "portion": "cup, chopped",
+      "portionGrams": 149,
+      "ml": 60
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 123,
+     "state": "raw",
+     "measure": {
+      "text": "1 tomato, cut in half",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:173800",
+     "alt": [],
+     "name": "Chickpeas, mature seeds, canned, drained solids",
+     "grams": 309.4,
+     "state": "as sold",
+     "measure": {
+      "text": "1 can (540 mL/19 oz) no salt added chickpeas, drained and rinsed",
+      "tin": {
+       "ml": 540,
+       "cup": {
+        "usda": 175206,
+        "portion": "cup",
+        "grams": 240
+       },
+       "drained": {
+        "usda": 173800,
+        "portion": "can drained",
+        "grams": 253
+       },
+       "total": {
+        "usda": 175206,
+        "portion": "can (total can contents)",
+        "grams": 448
+       }
+      },
+      "assume": "a tin sized in mL: USDA's cup weight of the tinned food with its liquid, then USDA's drained share for chickpeas (253 g of 448 g)"
+     }
+    },
+    {
+     "food": "usda:169986",
+     "alt": [
+      "cofid:13-512"
+     ],
+     "name": "Cauliflower, raw",
+     "grams": 226.1,
+     "state": "raw",
+     "measure": {
+      "text": "500 mL (2 cups) cauliflower, cut in bite-sized pieces",
+      "usda": 169986,
+      "portion": "cup chopped (1/2\" pieces)",
+      "portionGrams": 107,
+      "ml": 500
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 141.6,
+     "state": "raw",
+     "measure": {
+      "text": "250 mL (1 cup) frozen peas, thawed",
+      "usda": 170016,
+      "portion": "cup",
+      "portionGrams": 134,
+      "ml": 250
+     }
+    }
+   ],
+   "steps": [
+    "Mix the curry powder with 45 mL (3 tbsp) of the water to a loose paste.",
+    "Purée a quarter of the onion with the garlic, celery, green pepper and half the tomato; dice the rest of the onion and tomato.",
+    "Cook the curry paste for about 30 seconds in a lightly oiled large non-stick pan over a medium-high heat, add the purée and the diced onion and tomato, lower the heat to medium and cook for 10 minutes, stirring often.",
+    "Add 375 mL (1 ½ cups) of water, the garam masala and salt and simmer, covered, on a medium-low heat for 10 minutes.",
+    "Raise the heat, add the chickpeas and cauliflower and cook until the cauliflower is done as you like it, then stir in the peas to warm through."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "420 mL (1 ½ cups + 3 tbsp) water, divided",
+     "why": "water"
+    },
+    {
+     "text": "5 mL (1 tsp) garam masala",
+     "why": "spice"
+    },
+    {
+     "text": "2.5 mL (½ tsp) salt",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "hc-classic-overnight-oats",
    "title": "Classic overnight oats",
    "servings": 1,
@@ -614,6 +821,199 @@
    ]
   },
   {
+   "id": "hc-curried-chickpea-salad",
+   "title": "Curried chickpea salad",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "hc-curried-chickpea-salad",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/curried-chickpea-salad.html"
+   },
+   "ingredients": [
+    {
+     "food": "usda:173800",
+     "alt": [],
+     "name": "Chickpeas, mature seeds, canned, drained solids",
+     "grams": 309.4,
+     "state": "as sold",
+     "measure": {
+      "text": "1 can (540 mL/19 oz) lower sodium chickpeas, drained and rinsed",
+      "tin": {
+       "ml": 540,
+       "cup": {
+        "usda": 175206,
+        "portion": "cup",
+        "grams": 240
+       },
+       "drained": {
+        "usda": 173800,
+        "portion": "can drained",
+        "grams": 253
+       },
+       "total": {
+        "usda": 175206,
+        "portion": "can (total can contents)",
+        "grams": 448
+       }
+      },
+      "assume": "a tin sized in mL: USDA's cup weight of the tinned food with its liquid, then USDA's drained share for chickpeas (253 g of 448 g)"
+     }
+    },
+    {
+     "food": "blend:u170886",
+     "alt": [
+      "usda:170886",
+      "fineli:11736"
+     ],
+     "name": "Yoghurt, plain, low fat",
+     "grams": 46.6,
+     "state": "as sold",
+     "measure": {
+      "text": "45 mL (3 tbsp) lower fat yogurt",
+      "usda": 170886,
+      "portion": "cup (8 fl oz)",
+      "portionGrams": 245,
+      "ml": 45,
+      "assume": "taken as plain low-fat yogurt"
+     }
+    },
+    {
+     "food": "blend:celery",
+     "alt": [
+      "usda:169988",
+      "cofid:13-636",
+      "afcd:f002390",
+      "cnf:2386",
+      "frida:13",
+      "fineli:339",
+      "kfcdb:f1070000000a"
+     ],
+     "name": "Celery",
+     "grams": 25.6,
+     "state": "raw",
+     "measure": {
+      "text": "60 mL (¼ cup) diced celery",
+      "usda": 169988,
+      "portion": "cup chopped",
+      "portionGrams": 101,
+      "ml": 60
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 27.5,
+     "state": "raw",
+     "measure": {
+      "text": "¼ red onion, diced",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 0.25,
+      "assume": "red onion weighed and counted as onion; size not given: medium"
+     }
+    },
+    {
+     "food": "usda:168165",
+     "alt": [],
+     "name": "Raisins",
+     "grams": 36.8,
+     "state": "as sold",
+     "measure": {
+      "text": "60 mL (¼ cup) raisins",
+      "usda": 168165,
+      "portion": "cup (not packed)",
+      "portionGrams": 145,
+      "ml": 60
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 123,
+     "state": "raw",
+     "measure": {
+      "text": "1 tomato, diced",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:170924",
+     "alt": [
+      "cnf:183"
+     ],
+     "name": "Curry powder",
+     "grams": 0.9,
+     "state": "as sold",
+     "measure": {
+      "text": "2 mL (½ tsp) curry powder",
+      "usda": 170924,
+      "portion": "tbsp",
+      "portionGrams": 6.3,
+      "ml": 2
+     }
+    },
+    {
+     "food": "blend:u167747",
+     "alt": [
+      "usda:167747",
+      "frida:268",
+      "bls:f601600",
+      "japan:07156"
+     ],
+     "name": "Lemon juice, raw",
+     "grams": 7.2,
+     "state": "raw",
+     "measure": {
+      "text": "7 mL (½ tbsp) lemon juice (about ½ lemon)",
+      "usda": 167747,
+      "portion": "fl oz",
+      "portionGrams": 30.5,
+      "ml": 7
+     }
+    }
+   ],
+   "steps": [
+    "Roughly mash the chickpeas with a fork or potato masher in a large bowl.",
+    "Add everything else and toss to combine.",
+    "Cover and leave in the fridge for 10 to 15 minutes before serving."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "15 mL (1 tbsp) apricot jam (optional)",
+     "why": "optional in the recipe"
+    },
+    {
+     "text": "1 mL (¼ tsp) black pepper",
+     "why": "spice"
+    },
+    {
+     "text": "Pinch of salt",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "hc-egg-wrap-vegetables",
    "title": "Egg wrap with vegetables",
    "servings": 1,
@@ -740,6 +1140,170 @@
     {
      "text": "cooking spray",
      "why": "no amount given"
+    }
+   ]
+  },
+  {
+   "id": "hc-kale-chickpea-curry",
+   "title": "Kale and chickpea curry",
+   "servings": 4,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "hc-kale-chickpea-curry",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/kale-chickpea-curry.html"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 28.4,
+     "state": "as sold",
+     "measure": {
+      "text": "30 mL (2 tbsp) vegetable oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "ml": 30,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 6,
+     "state": "raw",
+     "measure": {
+      "text": "2 cloves garlic, peeled and thinly sliced",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 2
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 onion, peeled and thinly sliced",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:168421",
+     "alt": [],
+     "name": "Kale, raw",
+     "grams": 66.6,
+     "state": "raw",
+     "measure": {
+      "text": "750 mL (3 cups) kale, stems removed and finely chopped, leaves roughly torn",
+      "usda": 168421,
+      "portion": "cup",
+      "portionGrams": 21,
+      "ml": 750
+     }
+    },
+    {
+     "food": "usda:173800",
+     "alt": [],
+     "name": "Chickpeas, mature seeds, canned, drained solids",
+     "grams": 309.4,
+     "state": "as sold",
+     "measure": {
+      "text": "1 can (540 mL/19 oz) no salt added chickpeas, drained and rinsed",
+      "tin": {
+       "ml": 540,
+       "cup": {
+        "usda": 175206,
+        "portion": "cup",
+        "grams": 240
+       },
+       "drained": {
+        "usda": 173800,
+        "portion": "can drained",
+        "grams": 253
+       },
+       "total": {
+        "usda": 175206,
+        "portion": "can (total can contents)",
+        "grams": 448
+       }
+      },
+      "assume": "a tin sized in mL: USDA's cup weight of the tinned food with its liquid, then USDA's drained share for chickpeas (253 g of 448 g)"
+     }
+    },
+    {
+     "food": "cofid:14-890",
+     "alt": [
+      "usda:170173"
+     ],
+     "name": "Coconut milk, reduced fat, retail",
+     "grams": 95.5,
+     "state": "as sold",
+     "measure": {
+      "text": "100 mL (⅓ cup + 1 tbsp) light coconut milk",
+      "usda": 170173,
+      "portion": "cup",
+      "portionGrams": 226,
+      "ml": 100,
+      "assume": "light coconut milk taken as CoFID's reduced-fat coconut milk, weighed with USDA's coconut milk cup"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oil in a pan over a medium-high heat, add the chili, garlic and cumin seeds for 15 to 20 seconds, then the onion and kale stems for about 1 minute until the onion softens; add the kale leaves and cook until wilted.",
+    "Stir in the coriander, turmeric and cayenne, add the chickpeas and 250 mL (1 cup) of water and cook for 5 minutes.",
+    "Add the coconut milk, simmer for 5 minutes more and serve."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 green chili, thinly sliced",
+     "why": "seasoning"
+    },
+    {
+     "text": "5 mL (1 tsp) cumin seeds",
+     "why": "spice"
+    },
+    {
+     "text": "5 mL (1 tsp) ground coriander",
+     "why": "spice"
+    },
+    {
+     "text": "2 mL (½ tsp) turmeric powder",
+     "why": "spice"
+    },
+    {
+     "text": "2 mL (½ tsp) cayenne powder",
+     "why": "spice"
+    },
+    {
+     "text": "Salt to taste",
+     "why": "to taste: no amount given"
     }
    ]
   },
@@ -1964,6 +2528,202 @@
    ]
   },
   {
+   "id": "hc-simple-breakfast-soup",
+   "title": "Simple breakfast soup",
+   "servings": 3,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "hc-simple-breakfast-soup",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/simple-breakfast-soup.html"
+   },
+   "ingredients": [
+    {
+     "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
+     "name": "Olive oil",
+     "grams": 27.4,
+     "state": "as sold",
+     "measure": {
+      "text": "30 mL (2 tbsp) olive oil",
+      "usda": 171413,
+      "portion": "tablespoon",
+      "portionGrams": 13.5,
+      "ml": 30
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 55.0,
+     "state": "raw",
+     "measure": {
+      "text": "½ yellow onion, finely chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 0.5,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 6,
+     "state": "raw",
+     "measure": {
+      "text": "2 garlic cloves, minced",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 2
+     }
+    },
+    {
+     "food": "blend:celery",
+     "alt": [
+      "usda:169988",
+      "cofid:13-636",
+      "afcd:f002390",
+      "cnf:2386",
+      "frida:13",
+      "fineli:339",
+      "kfcdb:f1070000000a"
+     ],
+     "name": "Celery",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "2 celery stalks, small diced",
+      "usda": 169988,
+      "portion": "stalk, medium (7-1/2\" - 8\" long)",
+      "portionGrams": 40,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 122,
+     "state": "raw",
+     "measure": {
+      "text": "2 carrots, peeled and small diced",
+      "usda": 170393,
+      "portion": "medium",
+      "portionGrams": 61,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:170379",
+     "alt": [],
+     "name": "Broccoli, raw",
+     "grams": 288.5,
+     "state": "raw",
+     "measure": {
+      "text": "½ bunch broccoli, including stems, trimmed and finely chopped (about 750 mL/3 cups)",
+      "usda": 170379,
+      "portion": "cup chopped",
+      "portionGrams": 91,
+      "ml": 750,
+      "assume": "weighed from the stated 750 mL"
+     }
+    },
+    {
+     "food": "usda:173800",
+     "alt": [],
+     "name": "Chickpeas, mature seeds, canned, drained solids",
+     "grams": 309.4,
+     "state": "as sold",
+     "measure": {
+      "text": "1 can (540 mL/19 oz) no salt added chickpeas, drained and rinsed",
+      "tin": {
+       "ml": 540,
+       "cup": {
+        "usda": 175206,
+        "portion": "cup",
+        "grams": 240
+       },
+       "drained": {
+        "usda": 173800,
+        "portion": "can drained",
+        "grams": 253
+       },
+       "total": {
+        "usda": 175206,
+        "portion": "can (total can contents)",
+        "grams": 448
+       }
+      },
+      "assume": "a tin sized in mL: USDA's cup weight of the tinned food with its liquid, then USDA's drained share for chickpeas (253 g of 448 g)"
+     }
+    },
+    {
+     "food": "usda:172442",
+     "alt": [],
+     "name": "Miso",
+     "grams": 17.2,
+     "state": "as sold",
+     "measure": {
+      "text": "15 mL (1 tbsp) white miso",
+      "usda": 172442,
+      "portion": "tbsp",
+      "portionGrams": 17,
+      "ml": 15,
+      "assume": "taken as USDA's miso"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oil in a pot over a medium heat and cook the onion, garlic, celery and carrots for 6 to 8 minutes until the carrots are tender, then add the broccoli and chickpeas for 2 minutes.",
+    "Add the water, bring to the boil and simmer for about 10 minutes until the vegetables are tender, then take off the heat.",
+    "Whisk the miso with the cold water and stir it into the soup. Let it cool a little and season to taste."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 L (4 cups) water",
+     "why": "water"
+    },
+    {
+     "text": "30 mL (2 tbsp) cold water",
+     "why": "water"
+    },
+    {
+     "text": "Salt and pepper to taste",
+     "why": "to taste: no amount given"
+    }
+   ]
+  },
+  {
    "id": "hc-spicy-vegetable-frittata",
    "title": "Spicy vegetable frittata",
    "servings": 4,
@@ -2235,6 +2995,396 @@
     {
      "text": "Salt to taste",
      "why": "to taste: no amount given"
+    }
+   ]
+  },
+  {
+   "id": "hc-tofu-masala-curry",
+   "title": "Tofu masala curry",
+   "servings": 6,
+   "diet": "vegan",
+   "source": {
+    "kind": "published",
+    "ref": "hc-tofu-masala-curry",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/tofu-masala-curry.html"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 14.2,
+     "state": "as sold",
+     "measure": {
+      "text": "15 mL (1 tbsp) vegetable oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "ml": 15,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 onion, chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 24,
+     "state": "raw",
+     "measure": {
+      "text": "8 cloves garlic, minced",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 8
+     }
+    },
+    {
+     "food": "usda:169231",
+     "alt": [
+      "cofid:13-890"
+     ],
+     "name": "Ginger root, raw",
+     "grams": 12.2,
+     "state": "raw",
+     "measure": {
+      "text": "30 ml (2 tbsp) minced ginger",
+      "usda": 169231,
+      "portion": "tsp",
+      "portionGrams": 2,
+      "ml": 30
+     }
+    },
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 807.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 can (796 mL/28 oz) diced tomatoes",
+      "usda": 170051,
+      "portion": "cup",
+      "portionGrams": 240,
+      "ml": 796,
+      "assume": "a tin sized in mL, weighed with USDA's cup weight of tinned tomatoes in juice"
+     }
+    },
+    {
+     "food": "usda:170173",
+     "alt": [],
+     "name": "Coconut milk, canned (liquid expressed from grated meat and water)",
+     "grams": 81.2,
+     "state": "as sold",
+     "measure": {
+      "text": "85 mL (⅓ cup) coconut milk",
+      "usda": 170173,
+      "portion": "cup",
+      "portionGrams": 226,
+      "ml": 85
+     }
+    },
+    {
+     "food": "usda:174290",
+     "alt": [],
+     "name": "Tofu, extra firm, prepared with nigari",
+     "grams": 400,
+     "state": "as sold",
+     "measure": {
+      "text": "1 package (400 g/14 oz) extra firm tofu, diced"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oil in a large pot and cook the onion for 2 to 3 minutes until translucent, then stir in the garlic, ginger, spices and salt for 1 minute.",
+    "Add the tomatoes, water and coconut milk and simmer for 20 minutes to thicken.",
+    "Blend the sauce until smooth, stir in the tofu gently and simmer for 5 minutes."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "10 mL (2 tsp) cumin",
+     "why": "spice"
+    },
+    {
+     "text": "10 mL (2 tsp) paprika",
+     "why": "spice"
+    },
+    {
+     "text": "10 mL (2 tsp) chili powder",
+     "why": "spice"
+    },
+    {
+     "text": "10 mL (2 tsp) Garam masala",
+     "why": "spice"
+    },
+    {
+     "text": "10 mL (2 tsp) coriander",
+     "why": "spice"
+    },
+    {
+     "text": "2 mL (½ tsp) salt",
+     "why": "seasoning"
+    },
+    {
+     "text": "250 mL (1 cup) water",
+     "why": "water"
+    }
+   ]
+  },
+  {
+   "id": "hc-turkey-chili",
+   "title": "Turkey chili",
+   "servings": 8,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "hc-turkey-chili",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/turkey-chili.html"
+   },
+   "ingredients": [
+    {
+     "food": "usda:172850",
+     "alt": [],
+     "name": "Turkey, ground, 93% lean, 7% fat, raw",
+     "grams": 500,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "500 g (1 lb) lean ground turkey",
+      "assume": "lean taken as USDA's 93% lean raw ground turkey"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 9.5,
+     "state": "as sold",
+     "measure": {
+      "text": "10 mL (2 tsp) vegetable oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "ml": 10,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 onion, finely chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:170427",
+     "alt": [
+      "ciqual:20085"
+     ],
+     "name": "Peppers, green, raw",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 green pepper, chopped",
+      "usda": 170427,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2\" dia)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 12,
+     "state": "raw",
+     "measure": {
+      "text": "4 cloves garlic, minced",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 4
+     }
+    },
+    {
+     "food": "usda:168576",
+     "alt": [],
+     "name": "Peppers, jalapeno, raw",
+     "grams": 14,
+     "state": "raw",
+     "measure": {
+      "text": "1 jalapeño pepper, seeded and minced",
+      "usda": 168576,
+      "portion": "pepper",
+      "portionGrams": 14,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 807.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 can (796 mL/28 oz) diced tomatoes",
+      "usda": 170051,
+      "portion": "cup",
+      "portionGrams": 240,
+      "ml": 796,
+      "assume": "a tin sized in mL, weighed with USDA's cup weight of tinned tomatoes in juice"
+     }
+    },
+    {
+     "food": "usda:175243",
+     "alt": [],
+     "name": "Beans, kidney, red, mature seeds, canned, drained solids, rinsed in tap water",
+     "grams": 356.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 can (540 mL/19 oz) red kidney beans, drained and rinsed",
+      "tin": {
+       "ml": 540,
+       "cup": {
+        "usda": 175195,
+        "portion": "cup",
+        "grams": 256
+       },
+       "drained": {
+        "usda": 174285,
+        "portion": "can drained solids",
+        "grams": 266
+       },
+       "total": {
+        "usda": 175195,
+        "portion": "can",
+        "grams": 436
+       }
+      },
+      "assume": "a tin sized in mL: USDA's cup weight of the tinned food with its liquid, then USDA's drained share for red kidney beans (266 g of 436 g)"
+     }
+    },
+    {
+     "food": "cofid:13-531",
+     "alt": [],
+     "name": "Tomato puree",
+     "grams": 66.4,
+     "state": "as sold",
+     "measure": {
+      "text": "60 mL (¼ cup) tomato paste",
+      "usda": 170459,
+      "portion": "cup",
+      "portionGrams": 262,
+      "ml": 60
+     }
+    }
+   ],
+   "steps": [
+    "Brown the turkey in a large saucepan, breaking it up, until it reaches 74°C (165°F) on a food thermometer; drain and set aside.",
+    "Heat the oil in the same pot over a medium heat and cook the onion, green pepper, garlic, chili powder, oregano and cumin until softened.",
+    "Stir in the turkey and jalapeño and cook for 1 minute.",
+    "Add the tomatoes, beans, broth or water, tomato paste and bay leaves, bring to the boil, then simmer, partly covered, for about 20 minutes, stirring now and then, until thickened. Remove the bay leaves."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "mince",
+     "text": "Don't serve burgers or mince rare or pink.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "15 mL (1 tbsp) chili powder",
+     "why": "spice"
+    },
+    {
+     "text": "10 mL (2 tsp) dried oregano",
+     "why": "herb"
+    },
+    {
+     "text": "5 mL (1 tsp) ground cumin",
+     "why": "spice"
+    },
+    {
+     "text": "125 mL (½ cup) lower sodium vegetable broth or water",
+     "why": "broth: no table holds made-up broth (water is the other choice)"
+    },
+    {
+     "text": "2 bay leaves",
+     "why": "herb"
     }
    ]
   },
@@ -3066,6 +4216,184 @@
    ]
   },
   {
+   "id": "nhs-breakfast-burritos",
+   "title": "Breakfast burritos",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-breakfast-burritos",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/breakfast-burritos/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:174081",
+     "alt": [],
+     "name": "Tortillas, ready-to-bake or -fry, whole wheat",
+     "grams": 164,
+     "state": "as sold",
+     "measure": {
+      "text": "4 soft wholewheat flour tortillas",
+      "usda": 174081,
+      "portion": "tortilla 1 serving",
+      "portionGrams": 41,
+      "count": 4
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 264,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "6 eggs",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 6,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:u173441",
+     "alt": [
+      "usda:173441",
+      "afcd:f005614",
+      "kfcdb:m0090040009a"
+     ],
+     "name": "Milk, fluid, 1% fat, without added vitamin A and vitamin D",
+     "grams": 61.9,
+     "state": "as sold",
+     "measure": {
+      "text": "4 tablespoons 1%-fat milk",
+      "usda": 173441,
+      "portion": "cup",
+      "portionGrams": 244,
+      "ml": 60
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 246,
+     "state": "raw",
+     "measure": {
+      "text": "2 tomatoes, finely chopped",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:170005",
+     "alt": [
+      "cofid:13-352"
+     ],
+     "name": "Spring onions, raw",
+     "grams": 30,
+     "state": "raw",
+     "measure": {
+      "text": "2 spring onions, finely chopped",
+      "usda": 170005,
+      "portion": "medium (4-1/8\" long)",
+      "portionGrams": 15,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 pepper, any colour, deseeded and finely chopped",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "colour not given: red; size not given: medium"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 9.0,
+     "state": "as sold",
+     "measure": {
+      "text": "2 teaspoons vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 2,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "cofid:12-348",
+     "alt": [],
+     "name": "Cheese, Cheddar type, half fat",
+     "grams": 40,
+     "state": "as sold",
+     "measure": {
+      "text": "40g reduced-fat hard cheese, grated",
+      "assume": "taken as half-fat Cheddar"
+     }
+    }
+   ],
+   "steps": [
+    "Lay out the tortillas and heat the grill. Beat the eggs with the milk; in another bowl mix the tomatoes, spring onions and pepper and season with black pepper.",
+    "Heat half a teaspoon of oil in a non-stick frying pan, pour in a quarter of the egg and cook over a medium heat for a few moments to set the base.",
+    "Top a tortilla with the egg, a quarter of the tomato mixture and 10g of cheese, and grill to finish setting the egg and melt the cheese.",
+    "Roll up and cut in half (or wrap in foil for later). Repeat for the other 3 tortillas."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "nhs-breakfast-fruit-salad",
    "title": "Breakfast fruit salad",
    "servings": 4,
@@ -3160,6 +4488,482 @@
     {
      "text": "1 pinch of ground ginger (optional)",
      "why": "spice, optional"
+    }
+   ]
+  },
+  {
+   "id": "nhs-cheesy-ham-leek-bake",
+   "title": "Cheesy ham and leek bake",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-cheesy-ham-and-leek-bake",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/cheesy-ham-and-leek-bake/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:169246",
+     "alt": [
+      "cofid:13-624"
+     ],
+     "name": "Leeks, (bulb and lower leaf-portion), raw",
+     "grams": 534,
+     "state": "raw",
+     "measure": {
+      "text": "6 leek, washed and trimmed",
+      "usda": 169246,
+      "portion": "leek",
+      "portionGrams": 89,
+      "count": 6
+     }
+    },
+    {
+     "food": "usda:173864",
+     "alt": [],
+     "name": "Ham (sliced)",
+     "grams": 180,
+     "state": "as sold",
+     "measure": {
+      "text": "180g wafer-thin ham slices",
+      "assume": "taken as USDA's sliced ham"
+     }
+    },
+    {
+     "food": "blend:u169761",
+     "alt": [
+      "usda:169761",
+      "kfcdb:a0160080005a"
+     ],
+     "name": "Wheat flour, white, all-purpose, unenriched",
+     "grams": 35,
+     "state": "as sold",
+     "measure": {
+      "text": "35g plain flour"
+     }
+    },
+    {
+     "food": "cofid:12-504",
+     "alt": [],
+     "name": "Fat spread, reduced fat (41-62%), not polyunsaturated",
+     "grams": 20,
+     "state": "as sold",
+     "measure": {
+      "text": "20g lower-fat spread",
+      "assume": "lower-fat spread taken as CoFID's reduced-fat spread (41-62%)"
+     }
+    },
+    {
+     "food": "blend:milk",
+     "alt": [
+      "usda:172205",
+      "cofid:12-313"
+     ],
+     "name": "Semi-skimmed milk",
+     "grams": 311.9,
+     "state": "as sold",
+     "measure": {
+      "text": "300ml semi-skimmed milk",
+      "usda": 172205,
+      "portion": "cup",
+      "portionGrams": 246,
+      "ml": 300
+     }
+    },
+    {
+     "food": "cofid:12-348",
+     "alt": [],
+     "name": "Cheese, Cheddar type, half fat",
+     "grams": 75,
+     "state": "as sold",
+     "measure": {
+      "text": "75g reduced-fat mature cheddar, grated",
+      "assume": "taken as half-fat Cheddar"
+     }
+    }
+   ],
+   "steps": [
+    "Simmer the leeks for 10 to 12 minutes until just tender, drain well and let them cool a little.",
+    "Wrap a slice of ham around each leek and lay them in a large shallow baking dish. Heat the oven to 200C (180C fan, gas 6).",
+    "Heat the flour, spread and milk in a non-stick saucepan, whisking all the time, until thick and smooth, then take off the heat.",
+    "Stir in all but 1 tablespoon of the cheese and the mustard, season with pepper and stir until melted. Pour over the leeks, sprinkle with the rest of the cheese and bake for 15 to 20 minutes until golden."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 teaspoon wholegrain mustard",
+     "why": "condiment, a small amount"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-cheesy-veggie-wedges",
+   "title": "Cheesy veggie wedges",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pasta-vegetable-cheese-wedges",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/pasta-vegetable-cheese-wedges/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:u168927",
+     "alt": [
+      "cofid:11-716",
+      "usda:168927",
+      "cnf:4522",
+      "ciqual:9810",
+      "frida:305"
+     ],
+     "name": "Pasta, dry, unenriched",
+     "grams": 100,
+     "state": "dry",
+     "measure": {
+      "text": "100g pasta shapes (or 300g cooked potato, in chunks)",
+      "assume": "taken as dried pasta, weighed dry"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small onion, chopped",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1
+     }
+    },
+    {
+     "food": "cofid:13-627",
+     "alt": [
+      "usda:169291"
+     ],
+     "name": "Courgette, raw",
+     "grams": 196,
+     "state": "raw",
+     "measure": {
+      "text": "1 courgette, grated",
+      "usda": 169291,
+      "portion": "medium",
+      "portionGrams": 196,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 61,
+     "state": "raw",
+     "measure": {
+      "text": "1 carrot, grated",
+      "usda": 170393,
+      "portion": "medium",
+      "portionGrams": 61,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 176,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "4 eggs",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:12-348",
+     "alt": [],
+     "name": "Cheese, Cheddar type, half fat",
+     "grams": 50,
+     "state": "as sold",
+     "measure": {
+      "text": "50g reduced-fat hard cheese, grated",
+      "assume": "taken as half-fat Cheddar"
+     }
+    }
+   ],
+   "steps": [
+    "Cook the pasta in boiling water for 10 to 12 minutes until just tender, then drain and rinse in cold water.",
+    "Meanwhile cook the onion gently in the oil in a non-stick frying pan for 3 to 4 minutes, take off the heat and mix in the courgette, carrot and pasta.",
+    "Beat the eggs with the cheese and herbs and season with pepper, pour into the pan and cook over a low heat for 4 to 5 minutes without stirring to set the base. Heat the grill to medium-high.",
+    "Grill for 4 to 5 minutes until set and golden, cool for a minute and cut into 4 slices."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 teaspoons dried mixed herbs",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-chicken-jalfrezi",
+   "title": "Chicken jalfrezi",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-chicken-jalfrezi",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/chicken-jalfrezi/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 28.4,
+     "state": "as sold",
+     "measure": {
+      "text": "30ml rapeseed oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "ml": 30
+     }
+    },
+    {
+     "food": "usda:171077",
+     "alt": [],
+     "name": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+     "grams": 700,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "700g boneless chicken, cut into cubes",
+      "assume": "cut not given: taken as USDA's raw skinless breast"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 330,
+     "state": "raw",
+     "measure": {
+      "text": "3 medium onions, chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 3
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 238,
+     "state": "raw",
+     "measure": {
+      "text": "2 bell peppers (any colour), chopped",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 2,
+      "assume": "colour not given: red; size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 12,
+     "state": "raw",
+     "measure": {
+      "text": "4 garlic cloves, finely chopped",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 4
+     }
+    },
+    {
+     "food": "usda:169231",
+     "alt": [
+      "cofid:13-890"
+     ],
+     "name": "Ginger root, raw",
+     "grams": 20,
+     "state": "raw",
+     "measure": {
+      "text": "20g fresh ginger, peeled and sliced into thin pieces"
+     }
+    },
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 400,
+     "state": "as sold",
+     "measure": {
+      "text": "400g tin of chopped tomatoes"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oil in a non-stick pan on a high heat, add the chicken and cook for 2 minutes, then add the cumin, turmeric, chilli powder (and half the salt, if using) and fry on a medium heat for 3 to 4 minutes, stirring, until the chicken starts to turn white.",
+    "Lift out the chicken, then fry the onions in the same pan for about 7 minutes until soft and turning golden. Meanwhile blend or mash the tinned tomatoes.",
+    "Add the ginger, garlic and peppers for 2 minutes, then the tomatoes for 2 minutes, then the coriander powder, garam masala and cumin seeds (and the rest of the salt, if using) for 1 minute.",
+    "Return the chicken for a couple of minutes, add the green chillies for 2 minutes, pour in the water, cover and simmer on a low heat for 10 to 15 minutes until the chicken is tender and the sauce has thickened. Scatter with coriander."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "4 green chillies, sliced",
+     "why": "seasoning; USDA's green chilli weight is for a larger pepper than a UK green chilli"
+    },
+    {
+     "text": "1 teaspoon salt (optional)",
+     "why": "optional in the recipe"
+    },
+    {
+     "text": "1 teaspoon turmeric powder",
+     "why": "spice"
+    },
+    {
+     "text": "1 heaped teaspoon cumin seeds",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon red chilli powder",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon of garam masala",
+     "why": "spice"
+    },
+    {
+     "text": "1.5 teaspoon coriander powder",
+     "why": "spice"
+    },
+    {
+     "text": "250ml water",
+     "why": "water"
+    },
+    {
+     "text": "fresh coriander to serve, finely chopped (optional)",
+     "why": "herb"
     }
    ]
   },
@@ -3271,6 +5075,164 @@
     {
      "text": "a pinch of salt in the cooking water (in the method)",
      "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-chicken-sweetcorn-soup",
+   "title": "Chunky chicken and sweetcorn soup",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-chicken-and-sweetcorn-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/chicken-and-sweetcorn-soup/"
+   },
+   "ingredients": [
+    {
+     "food": "cofid:12-504",
+     "alt": [],
+     "name": "Fat spread, reduced fat (41-62%), not polyunsaturated",
+     "grams": 15,
+     "state": "as sold",
+     "measure": {
+      "text": "15g lower-fat spread",
+      "assume": "lower-fat spread taken as CoFID's reduced-fat spread (41-62%)"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small onion, finely chopped",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:170026",
+     "alt": [
+      "cofid:13-489"
+     ],
+     "name": "Potatoes, flesh and skin, raw",
+     "grams": 250,
+     "state": "raw",
+     "measure": {
+      "text": "250g potatoes, scrubbed and chopped into small chunks"
+     }
+    },
+    {
+     "food": "cofid:13-622",
+     "alt": [],
+     "name": "Sweetcorn, kernels, raw",
+     "grams": 100,
+     "state": "raw",
+     "measure": {
+      "text": "100g sweetcorn (fresh or tinned)",
+      "assume": "fresh (the first named)"
+     }
+    },
+    {
+     "food": "blend:chicken-breast",
+     "alt": [
+      "usda:171477",
+      "afcd:f002590"
+     ],
+     "name": "Chicken breast (roasted)",
+     "grams": 100,
+     "state": "cooked",
+     "measure": {
+      "text": "100g cooked chicken, chopped",
+      "assume": "taken as roast chicken breast"
+     }
+    },
+    {
+     "food": "blend:milk",
+     "alt": [
+      "usda:172205",
+      "cofid:12-313"
+     ],
+     "name": "Semi-skimmed milk",
+     "grams": 311.9,
+     "state": "as sold",
+     "measure": {
+      "text": "300ml semi-skimmed milk",
+      "usda": 172205,
+      "portion": "cup",
+      "portionGrams": 246,
+      "ml": 300
+     }
+    },
+    {
+     "food": "blend:ciqual-9510",
+     "alt": [
+      "ciqual:9510",
+      "bls:c446000"
+     ],
+     "name": "Maize/corn starch",
+     "grams": 16.0,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tablespoons cornflour, mixed with 2 tablespoons cold water",
+      "usda": 169698,
+      "portion": "cup",
+      "portionGrams": 128,
+      "count": 2,
+      "unit": "tbsp"
+     }
+    }
+   ],
+   "steps": [
+    "Melt the spread in a large saucepan and cook the onion gently for 2 to 3 minutes until starting to soften.",
+    "Add the potatoes and stock, bring to the boil and simmer, part-covered, for about 20 minutes until the potatoes are tender.",
+    "Add the sweetcorn (drained if tinned), milk and chicken and cook gently for 3 or 4 minutes, stirring often.",
+    "Stir in the cornflour mixture until thickened, add the parsley and cook for a few moments more. Serve with the rolls, if having."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "600ml reduced-salt vegetable stock",
+     "why": "stock: no table holds made-up stock"
+    },
+    {
+     "text": "2 tablespoons fresh parsley, chopped",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "4 wholemeal rolls (optional)",
+     "why": "optional in the recipe"
     }
    ]
   },
@@ -5182,6 +7144,135 @@
    ]
   },
   {
+   "id": "nhs-fabulous-fish-pie",
+   "title": "Fabulous fish pie",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-fabulous-fish-pie",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/fabulous-fish-pie/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170026",
+     "alt": [
+      "cofid:13-489"
+     ],
+     "name": "Potatoes, flesh and skin, raw",
+     "grams": 700,
+     "state": "raw",
+     "measure": {
+      "text": "700g potatoes, peeled and chopped"
+     }
+    },
+    {
+     "food": "blend:u173441",
+     "alt": [
+      "usda:173441",
+      "afcd:f005614",
+      "kfcdb:m0090040009a"
+     ],
+     "name": "Milk, fluid, 1% fat, without added vitamin A and vitamin D",
+     "grams": 438.3,
+     "state": "as sold",
+     "measure": {
+      "text": "425ml 1%-fat milk",
+      "usda": 173441,
+      "portion": "cup",
+      "portionGrams": 244,
+      "ml": 425
+     }
+    },
+    {
+     "food": "cofid:12-504",
+     "alt": [],
+     "name": "Fat spread, reduced fat (41-62%), not polyunsaturated",
+     "grams": 25,
+     "state": "as sold",
+     "measure": {
+      "text": "25g lower-fat spread",
+      "assume": "lower-fat spread taken as CoFID's reduced-fat spread (41-62%)"
+     }
+    },
+    {
+     "food": "blend:u169761",
+     "alt": [
+      "usda:169761",
+      "kfcdb:a0160080005a"
+     ],
+     "name": "Wheat flour, white, all-purpose, unenriched",
+     "grams": 25,
+     "state": "as sold",
+     "measure": {
+      "text": "25g plain flour"
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 100,
+     "state": "raw",
+     "measure": {
+      "text": "100g frozen peas"
+     }
+    },
+    {
+     "food": "usda:175129",
+     "alt": [],
+     "name": "Fish, pollock, Atlantic, raw",
+     "grams": 300,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "300g coley, pollock or other fish fillets",
+      "assume": "taken as USDA's raw Atlantic pollock (coley)"
+     }
+    },
+    {
+     "food": "cofid:12-348",
+     "alt": [],
+     "name": "Cheese, Cheddar type, half fat",
+     "grams": 25,
+     "state": "as sold",
+     "measure": {
+      "text": "25g reduced-fat mature cheddar, grated",
+      "assume": "taken as half-fat Cheddar"
+     }
+    }
+   ],
+   "steps": [
+    "Boil the potatoes for 15 to 20 minutes until tender, drain and mash with 2 tablespoons of the milk. Heat the oven to 200C (180C fan, gas 6).",
+    "Put the rest of the milk, the spread and the flour in a saucepan and bring to the boil over a medium heat, whisking all the time, until the sauce bubbles and thickens. Stir in the parsley (if using) and peas, season with pepper and take off the heat.",
+    "Put the fish chunks in an ovenproof dish, pour the sauce over, spread the mash on top and sprinkle with the cheese.",
+    "Bake in the centre of the oven for 25 to 30 minutes until golden brown on top."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 tablespoons fresh parsley, chopped",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "nhs-falafels",
    "title": "Falafel",
    "servings": 4,
@@ -5374,6 +7465,132 @@
     {
      "text": "4 tablespoons zero-fat Greek-style yoghurt",
      "why": "no published weight for a tablespoon of fat-free Greek yoghurt"
+    }
+   ]
+  },
+  {
+   "id": "nhs-fish-fingers-sweet-potato-wedges",
+   "title": "Crunchy fish fingers with wedges",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-homemade-fish-fingers-with-sweet-potato-wedges",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/homemade-fish-fingers-with-sweet-potato-wedges/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 56,
+     "state": "as sold",
+     "measure": {
+      "text": "4 tablespoons vegetable oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "count": 4,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "cofid:13-463",
+     "alt": [
+      "usda:168482"
+     ],
+     "name": "Sweet potato, raw, flesh only",
+     "grams": 520,
+     "state": "raw",
+     "measure": {
+      "text": "4 medium-sized sweet potatoes, scrubbed clean, halved and each half cut into 4 wedges",
+      "usda": 168482,
+      "portion": "sweetpotato, 5\" long",
+      "portionGrams": 130,
+      "count": 4,
+      "assume": "medium-sized taken as USDA's 5-inch sweet potato (130g)"
+     }
+    },
+    {
+     "food": "usda:175129",
+     "alt": [],
+     "name": "Fish, pollock, Atlantic, raw",
+     "grams": 500,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "500g pollock, cod, skinless haddock or similar white fish",
+      "assume": "taken as USDA's raw Atlantic pollock (the first named)"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 44,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "1 egg",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:174928",
+     "alt": [
+      "ciqual:7500"
+     ],
+     "name": "Bread, crumbs, dry, grated, plain",
+     "grams": 100,
+     "state": "as sold",
+     "measure": {
+      "text": "100g dried golden breadcrumbs"
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 200,
+     "state": "raw",
+     "measure": {
+      "text": "200g frozen peas, or frozen mixed veg"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oven to 200C (180C fan, gas 6). Toss the wedges with 2 tablespoons of the oil in a roasting tin, season with pepper and bake for 45 minutes.",
+    "Grease a baking tray with a little of the oil. Beat the egg with 3 tablespoons of cold water in a shallow dish and put the breadcrumbs on a plate.",
+    "Cut the fish into even fingers, season with pepper, dip in the egg, roll in the breadcrumbs and lay them on the tray.",
+    "After 25 minutes turn the wedges and put the fish in the oven for 20 minutes until crisp and golden. Cook the peas in a little boiling water for the last 5 minutes, drain and serve together."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 teaspoon ground black pepper",
+     "why": "spice"
     }
    ]
   },
@@ -6525,6 +8742,273 @@
    ]
   },
   {
+   "id": "nhs-kedgeree-with-a-kick",
+   "title": "Kedgeree with a kick",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-kedgeree-with-a-kick",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/kedgeree-with-a-kick/"
+   },
+   "ingredients": [
+    {
+     "food": "cofid:11-863",
+     "alt": [],
+     "name": "Rice, white, long grain, easy cook, raw",
+     "grams": 300,
+     "state": "dry",
+     "measure": {
+      "text": "300g easy-cook white or brown rice",
+      "assume": "white (the first named)"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 176,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "4 eggs",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:171955",
+     "alt": [],
+     "name": "Fish, cod, Atlantic, raw",
+     "grams": 200,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "200g skinless cod fillet (or pollock), cut into chunks",
+      "assume": "taken as USDA's raw Atlantic cod"
+     }
+    },
+    {
+     "food": "blend:cofid-16-492",
+     "alt": [
+      "cofid:16-492",
+      "bls:t206600"
+     ],
+     "name": "Haddock, flesh only, smoked, raw",
+     "grams": 120,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "120g skinless smoked haddock fillet, cut into chunks"
+     }
+    },
+    {
+     "food": "usda:175167",
+     "alt": [],
+     "name": "Fish, salmon, Atlantic, farmed, raw",
+     "grams": 120,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "120g skinless salmon fillet, cut into chunks",
+      "assume": "taken as USDA's raw farmed Atlantic salmon"
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "150g frozen peas, thawed"
+     }
+    }
+   ],
+   "steps": [
+    "Cook the rice in boiling water until tender, as the pack says, and hard-boil the eggs for 10 minutes at the same time.",
+    "Put the fish chunks in a large frying pan with a little water and simmer for 3 to 4 minutes until opaque, then drain.",
+    "Shell and quarter the eggs. Add the drained rice, curry powder, peas and parsley to the fish and heat gently, stirring, for 2 to 3 minutes. Season and serve topped with the eggs."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 tsp curry powder",
+     "why": "spice"
+    },
+    {
+     "text": "2 tablespoon fresh parsley, chopped",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-kicking-prawn-salad",
+   "title": "Kicking prawn salad",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-kicking-prawn-salad",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/kicking-prawn-salad/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
+     "name": "Olive oil",
+     "grams": 9.0,
+     "state": "as sold",
+     "measure": {
+      "text": "2 teaspoons olive oil",
+      "usda": 171413,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 2
+     }
+    },
+    {
+     "food": "blend:u168156",
+     "alt": [
+      "usda:168156",
+      "bls:f602600",
+      "japan:07145"
+     ],
+     "name": "Lime juice, raw",
+     "grams": 44,
+     "state": "raw",
+     "measure": {
+      "text": "juice of 1 lime",
+      "usda": 168156,
+      "portion": "lime yields",
+      "portionGrams": 44,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:171971",
+     "alt": [],
+     "name": "Prawns (cooked)",
+     "grams": 200,
+     "state": "cooked",
+     "measure": {
+      "text": "200g peeled cooked prawns",
+      "assume": "taken as USDA's cooked shrimp"
+     }
+    },
+    {
+     "food": "blend:lettuce",
+     "alt": [
+      "usda:169247",
+      "afcd:f005191",
+      "cnf:2116",
+      "ciqual:20171",
+      "frida:600",
+      "fineli:34233",
+      "bls:g107100"
+     ],
+     "name": "Lettuce (cos)",
+     "grams": 626,
+     "state": "raw",
+     "measure": {
+      "text": "1 romaine or cos lettuce",
+      "usda": 169247,
+      "portion": "head",
+      "portionGrams": 626,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:u170438",
+     "alt": [
+      "usda:170438",
+      "cnf:2421",
+      "frida:801"
+     ],
+     "name": "Potatoes, boiled, cooked in skin, flesh, without salt",
+     "grams": 480,
+     "state": "cooked",
+     "measure": {
+      "text": "480g pre-cooked new potatoes, quartered",
+      "assume": "pre-cooked taken as boiled potatoes, weighed cooked"
+     }
+    },
+    {
+     "food": "blend:cofid-13-519",
+     "alt": [
+      "cofid:13-519",
+      "kfcdb:f1860010000a"
+     ],
+     "name": "Tomatoes, cherry, raw",
+     "grams": 320,
+     "state": "raw",
+     "measure": {
+      "text": "320g cherry tomatoes, halved"
+     }
+    }
+   ],
+   "steps": [
+    "Mix the oil, lime juice, chillies and coriander (or parsley) in a salad bowl to make the dressing.",
+    "Stir in the prawns to coat. If making ahead, cover and keep in the fridge for no more than a few hours.",
+    "Add the potatoes and tomatoes, season with black pepper and mix well.",
+    "Arrange the lettuce leaves on 4 plates and spoon the prawn mixture on top."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 green chillies, deseeded and finely chopped",
+     "why": "seasoning; USDA's green chilli weight is for a larger pepper than a UK green chilli"
+    },
+    {
+     "text": "2 tablespoons fresh coriander (or parsley), finely chopped",
+     "why": "herb"
+    },
+    {
+     "text": "pinch of ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "nhs-kidney-bean-rajma-curry",
    "title": "Simple rajma curry",
    "servings": 4,
@@ -6725,6 +9209,183 @@
    ]
   },
   {
+   "id": "nhs-mac-and-veg-slices",
+   "title": "Mac and veg slices",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-macaroni-and-vegetable-slices",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/macaroni-and-vegetable-slices/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:u168927",
+     "alt": [
+      "cofid:11-716",
+      "usda:168927",
+      "cnf:4522",
+      "ciqual:9810",
+      "frida:305"
+     ],
+     "name": "Pasta, dry, unenriched",
+     "grams": 100,
+     "state": "dry",
+     "measure": {
+      "text": "100g macaroni",
+      "assume": "taken as dried pasta, weighed dry"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 pepper, any colour, deseeded and chopped",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "colour not given: red; size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-627",
+     "alt": [
+      "usda:169291"
+     ],
+     "name": "Courgette, raw",
+     "grams": 118,
+     "state": "raw",
+     "measure": {
+      "text": "1 small courgette, grated",
+      "usda": 169291,
+      "portion": "small",
+      "portionGrams": 118,
+      "count": 1
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 100,
+     "state": "raw",
+     "measure": {
+      "text": "100g frozen peas (or sweetcorn)"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 176,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "4 eggs",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:milk",
+     "alt": [
+      "usda:172205",
+      "cofid:12-313"
+     ],
+     "name": "Semi-skimmed milk",
+     "grams": 31.2,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tablespoons semi-skimmed or 1%-fat milk",
+      "usda": 172205,
+      "portion": "cup",
+      "portionGrams": 246,
+      "ml": 30
+     }
+    },
+    {
+     "food": "cofid:12-348",
+     "alt": [],
+     "name": "Cheese, Cheddar type, half fat",
+     "grams": 50,
+     "state": "as sold",
+     "measure": {
+      "text": "50g grated reduced-fat cheddar",
+      "assume": "taken as half-fat Cheddar"
+     }
+    }
+   ],
+   "steps": [
+    "Cook the macaroni in boiling water for 10 to 12 minutes until just tender, rinse in cold water and drain well.",
+    "Stir-fry the pepper in the oil in a non-stick frying pan for 3 to 4 minutes, take off the heat and add the courgette, peas and macaroni.",
+    "Beat the eggs with the milk, stir in the cheese and herbs and season with pepper. Pour into the pan and cook over a low heat for 4 to 5 minutes without stirring to set the base. Heat the grill to medium-high.",
+    "Grill the pan for 4 to 5 minutes until set and golden. Serve hot, warm or cold in wedges, with salad."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 teaspoons dried mixed herbs",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "salad, to serve",
+     "why": "no amount given"
+    }
+   ]
+  },
+  {
    "id": "nhs-macaroni-cheese-tomatoes",
    "title": "Healthy mac and cheese",
    "servings": 4,
@@ -6863,6 +9524,217 @@
    ]
   },
   {
+   "id": "nhs-maraq-fahfah",
+   "title": "Maraq fahfah (Somali soup)",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-maraq-fahfah-somali-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/maraq-fahfah-somali-soup/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:172508",
+     "alt": [],
+     "name": "Lamb, cubed for stew or kabob (leg and shoulder), lean, trimmed to 1/4\" fat, raw",
+     "grams": 300,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "300g lean stewing lamb (cut into medium pieces)",
+      "assume": "taken as USDA's raw lean lamb for stew"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 220,
+     "state": "raw",
+     "measure": {
+      "text": "2 medium white onions, roughly chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 2
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 18,
+     "state": "raw",
+     "measure": {
+      "text": "6 to 8 garlic cloves, finely chopped",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 6
+     }
+    },
+    {
+     "food": "usda:170026",
+     "alt": [
+      "cofid:13-489"
+     ],
+     "name": "Potatoes, flesh and skin, raw",
+     "grams": 350,
+     "state": "raw",
+     "measure": {
+      "text": "350g white potato, scrubbed and cut into small cubes"
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 120,
+     "state": "raw",
+     "measure": {
+      "text": "120g carrots, peeled and diced"
+     }
+    },
+    {
+     "food": "cofid:13-312",
+     "alt": [
+      "usda:170417"
+     ],
+     "name": "Parsnip, raw",
+     "grams": 170,
+     "state": "raw",
+     "measure": {
+      "text": "170g parsnip, peeled and diced"
+     }
+    },
+    {
+     "food": "blend:cofid-13-509",
+     "alt": [
+      "cofid:13-509",
+      "afcd:f002015",
+      "frida:26",
+      "fineli:320",
+      "bls:g342100"
+     ],
+     "name": "Cabbage, white, raw",
+     "grams": 600,
+     "state": "raw",
+     "measure": {
+      "text": "600g white cabbage, roughly chopped"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 240,
+     "state": "raw",
+     "measure": {
+      "text": "240g fresh tomatoes, chopped"
+     }
+    },
+    {
+     "food": "blend:u167747",
+     "alt": [
+      "usda:167747",
+      "frida:268",
+      "bls:f601600",
+      "japan:07156"
+     ],
+     "name": "Lemon juice, raw",
+     "grams": 15.5,
+     "state": "raw",
+     "measure": {
+      "text": "1 tablespoon lemon juice",
+      "usda": 167747,
+      "portion": "fl oz",
+      "portionGrams": 30.5,
+      "ml": 15
+     }
+    },
+    {
+     "food": "blend:afcd-f007648",
+     "alt": [
+      "afcd:f007648",
+      "frida:156",
+      "bls:c351000"
+     ],
+     "name": "Rice, brown, uncooked",
+     "grams": 130,
+     "state": "dry",
+     "measure": {
+      "text": "130g brown basmati rice, washed and steamed",
+      "assume": "weighed dry"
+     }
+    }
+   ],
+   "steps": [
+    "Put the lamb, onions, garlic and stock cube in a large pot, cover with the water and cook on a medium-low heat for about 40 minutes until the meat is tender.",
+    "Add the potato, carrots, parsnip, cabbage and tomatoes and cook over a medium heat for about 15 minutes until the vegetables are tender.",
+    "Lower the heat, stir in the chilli and ground coriander and simmer for 5 minutes, then stir in the fresh coriander, lemon juice and black pepper and simmer for a couple of minutes more.",
+    "Serve over the steamed brown rice."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "10g lamb stock cube",
+     "why": "stock cube: no table holds lamb stock cubes"
+    },
+    {
+     "text": "1.5L water",
+     "why": "water"
+    },
+    {
+     "text": "1 small green chilli, diced",
+     "why": "seasoning; USDA's green chilli weight is for a larger pepper than a UK green chilli"
+    },
+    {
+     "text": "2 teaspoons ground coriander",
+     "why": "spice"
+    },
+    {
+     "text": "10g fresh coriander, chopped",
+     "why": "herb"
+    },
+    {
+     "text": "1 teaspoon black pepper",
+     "why": "spice"
+    }
+   ]
+  },
+  {
    "id": "nhs-masala-curry-potatoes",
    "title": "Masala curry potatoes",
    "servings": 4,
@@ -6971,6 +9843,189 @@
     {
      "text": "2 tablespoons fresh coriander, chopped",
      "why": "herb"
+    }
+   ]
+  },
+  {
+   "id": "nhs-meatballs-and-sauce",
+   "title": "Meatballs and sauce",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-meatballs-and-sauce",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/meatballs-and-sauce/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium onion, finely chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 6,
+     "state": "raw",
+     "measure": {
+      "text": "2 garlic cloves, finely chopped",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 2
+     }
+    },
+    {
+     "food": "usda:171790",
+     "alt": [],
+     "name": "Beef, ground, 95% lean meat / 5% fat, raw",
+     "grams": 200,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "200g any type of mince (lean if possible)",
+      "assume": "kind not given: taken as USDA's 95% lean beef mince"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 14,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon olive or sunflower oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "count": 1,
+      "assume": "oil taken as rapeseed oil, as in the site's other recipes"
+     }
+    },
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 400,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tin chopped tomatoes (400g)"
+     }
+    },
+    {
+     "food": "blend:u168927",
+     "alt": [
+      "cofid:11-716",
+      "usda:168927",
+      "cnf:4522",
+      "ciqual:9810",
+      "frida:305"
+     ],
+     "name": "Pasta, dry, unenriched",
+     "grams": 200,
+     "state": "dry",
+     "measure": {
+      "text": "200g any type of dried pasta, like fusilli",
+      "assume": "taken as dried pasta, weighed dry"
+     }
+    },
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 200,
+     "state": "raw",
+     "measure": {
+      "text": "200g mushrooms, sliced",
+      "assume": "closed-cup mushrooms taken as white mushrooms"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 pepper, any colour, chopped",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "colour not given: red; size not given: medium"
+     }
+    }
+   ],
+   "steps": [
+    "Mix some of the onion and garlic into the mince and shape it into small balls, about half the size of a golf ball.",
+    "Brown the meatballs all over in the oil in a non-stick frying pan, then lift them out.",
+    "Soften the rest of the onion in the pan for 2 to 3 minutes, add the rest of the garlic for 1 minute, then add the tomatoes, purée (if using), herbs, mushrooms and pepper with 150ml water. Bring to the boil, add the meatballs, cover and simmer for 30 minutes.",
+    "About 10 minutes before serving, cook the pasta in plenty of boiling water, drain and serve with the meatballs and sauce."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "mince",
+     "text": "Don't serve burgers or mince rare or pink.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 teaspoons dried mixed herbs",
+     "why": "herb"
+    },
+    {
+     "text": "2 tablespoons tomato purée (optional)",
+     "why": "optional in the recipe"
     }
    ]
   },
@@ -7633,6 +10688,181 @@
    ]
   },
   {
+   "id": "nhs-panjabi-keema",
+   "title": "Panjabi keema",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-panjabi-keema",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/panjabi-keema/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 28.4,
+     "state": "as sold",
+     "measure": {
+      "text": "30ml rapeseed oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "ml": 30
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 220,
+     "state": "raw",
+     "measure": {
+      "text": "2 onions, finely chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 12,
+     "state": "raw",
+     "measure": {
+      "text": "4 garlic cloves, finely chopped",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 4
+     }
+    },
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 400,
+     "state": "as sold",
+     "measure": {
+      "text": "400g tin of chopped tomatoes"
+     }
+    },
+    {
+     "food": "usda:169231",
+     "alt": [
+      "cofid:13-890"
+     ],
+     "name": "Ginger root, raw",
+     "grams": 20,
+     "state": "raw",
+     "measure": {
+      "text": "20g fresh ginger, peeled and chopped"
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "150g frozen peas"
+     }
+    },
+    {
+     "food": "usda:171505",
+     "alt": [],
+     "name": "Turkey, Ground, raw",
+     "grams": 700,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "700g turkey mince",
+      "assume": "taken as USDA's raw ground turkey"
+     }
+    }
+   ],
+   "steps": [
+    "Blend the tinned tomatoes, ginger and green chillies together and set aside.",
+    "Cook the onions in the oil in a non-stick pan on a medium heat for about 5 minutes until soft and starting to brown, then add the garlic for 3 minutes more.",
+    "Add the tomato mixture, turmeric and peas and cook for 3 minutes.",
+    "Add the turkey mince and the remaining spices and cook on a medium heat until the meat has turned white, then cover and cook on a low heat for 5 minutes. Uncover for a few minutes to let excess water evaporate, and top with coriander."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "mince",
+     "text": "Don't serve burgers or mince rare or pink.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "4 green chillies",
+     "why": "seasoning; USDA's green chilli weight is for a larger pepper than a UK green chilli"
+    },
+    {
+     "text": "1.5 teaspoons turmeric",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon of salt (optional)",
+     "why": "optional in the recipe"
+    },
+    {
+     "text": "1.5 teaspoon cumin powder",
+     "why": "spice"
+    },
+    {
+     "text": "1.5 teaspoon coriander",
+     "why": "spice"
+    },
+    {
+     "text": "2 teaspoons garam masala",
+     "why": "spice"
+    },
+    {
+     "text": "Fresh coriander (to serve), finely chopped",
+     "why": "herb"
+    }
+   ]
+  },
+  {
    "id": "nhs-pasta-ratatouille-bake",
    "title": "Pasta ratatouille bake",
    "servings": 4,
@@ -8130,6 +11360,203 @@
    ]
   },
   {
+   "id": "nhs-pork-apples-celery",
+   "title": "Pork with apples and celery",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pork-with-apples-and-celery",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/pork-with-apples-and-celery/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170026",
+     "alt": [
+      "cofid:13-489"
+     ],
+     "name": "Potatoes, flesh and skin, raw",
+     "grams": 750,
+     "state": "raw",
+     "measure": {
+      "text": "750g potatoes, scrubbed and cut into chunks"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 9.0,
+     "state": "as sold",
+     "measure": {
+      "text": "2 teaspoons vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 2,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "blend:apple",
+     "alt": [
+      "usda:171688",
+      "cnf:1696",
+      "ciqual:13039",
+      "frida:2",
+      "bls:f110100",
+      "japan:07176"
+     ],
+     "name": "Apples (with skin)",
+     "grams": 182,
+     "state": "raw",
+     "measure": {
+      "text": "1 red apple, cored and cut into 1cm-thick slices",
+      "usda": 171688,
+      "portion": "medium (3\" dia)",
+      "portionGrams": 182,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:168249",
+     "alt": [],
+     "name": "Pork, loin, tenderloin, lean, raw",
+     "grams": 400,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "400g pork fillet (tenderloin), sliced into chunks and fat trimmed"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium onion, thinly sliced",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:celery",
+     "alt": [
+      "usda:169988",
+      "cofid:13-636",
+      "afcd:f002390",
+      "cnf:2386",
+      "frida:13",
+      "fineli:339",
+      "kfcdb:f1070000000a"
+     ],
+     "name": "Celery",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "2 celery sticks, thinly sliced",
+      "usda": 169988,
+      "portion": "stalk, medium (7-1/2\" - 8\" long)",
+      "portionGrams": 40,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:173933",
+     "alt": [],
+     "name": "Apple juice, canned or bottled, unsweetened, without added ascorbic acid",
+     "grams": 157.2,
+     "state": "as sold",
+     "measure": {
+      "text": "150ml unsweetened apple juice",
+      "usda": 173933,
+      "portion": "fl oz",
+      "portionGrams": 31,
+      "ml": 150
+     }
+    },
+    {
+     "food": "blend:u173441",
+     "alt": [
+      "usda:173441",
+      "afcd:f005614",
+      "kfcdb:m0090040009a"
+     ],
+     "name": "Milk, fluid, 1% fat, without added vitamin A and vitamin D",
+     "grams": 61.9,
+     "state": "as sold",
+     "measure": {
+      "text": "4 tablespoons 1%-fat milk",
+      "usda": 173441,
+      "portion": "cup",
+      "portionGrams": 244,
+      "ml": 60
+     }
+    }
+   ],
+   "steps": [
+    "Simmer the potatoes for about 20 minutes until tender, then drain.",
+    "Meanwhile fry the apple slices in 1 teaspoon of the oil in a large non-stick frying pan over a medium-high heat for 2 to 3 minutes a side, add the sugar and cook for 1 to 2 minutes more until browned, then lift out and wipe the pan.",
+    "Roll the pork in the dried herbs and brown it in the rest of the oil over a medium heat for a few minutes.",
+    "Add the onion and celery, pour in the stock and apple juice and simmer for 10 to 15 minutes, stirring now and then, until the liquid has reduced a little. Season with pepper.",
+    "Mash the potatoes with the milk and serve with the pork and apples, and some vegetables such as broccoli."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "half a teaspoon caster sugar",
+     "why": "sugar, a small amount"
+    },
+    {
+     "text": "2 teaspoons dried mixed herbs",
+     "why": "herb"
+    },
+    {
+     "text": "150ml reduced-salt vegetable or chicken stock",
+     "why": "stock: no table holds made-up stock; chicken or vegetable not chosen"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "nhs-porridge-yoghurt-berries",
    "title": "Porridge with yoghurt and berries",
    "servings": 4,
@@ -8336,6 +11763,194 @@
    ]
   },
   {
+   "id": "nhs-prawn-jambalaya",
+   "title": "Prawn jambalaya",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-prawn-jambalaya",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/prawn-jambalaya/"
+   },
+   "ingredients": [
+    {
+     "food": "cofid:11-863",
+     "alt": [],
+     "name": "Rice, white, long grain, easy cook, raw",
+     "grams": 250,
+     "state": "dry",
+     "measure": {
+      "text": "250g easy-cook long grain white rice"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium onion, finely chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:celery",
+     "alt": [
+      "usda:169988",
+      "cofid:13-636",
+      "afcd:f002390",
+      "cnf:2386",
+      "frida:13",
+      "fineli:339",
+      "kfcdb:f1070000000a"
+     ],
+     "name": "Celery",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "2 celery sticks, thickly sliced",
+      "usda": 169988,
+      "portion": "stalk, medium (7-1/2\" - 8\" long)",
+      "portionGrams": 40,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:170427",
+     "alt": [
+      "ciqual:20085"
+     ],
+     "name": "Peppers, green, raw",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 green pepper, deseeded and chopped",
+      "usda": 170427,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2\" dia)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "2 handfuls of cup or button mushrooms, sliced",
+      "count": 2,
+      "rule": "handful",
+      "assume": "cup or button mushrooms taken as white mushrooms"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 492,
+     "state": "raw",
+     "measure": {
+      "text": "4 tomatoes, chopped",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:171971",
+     "alt": [],
+     "name": "Prawns (cooked)",
+     "grams": 250,
+     "state": "cooked",
+     "measure": {
+      "text": "250g cooked peeled prawns (defrosted if frozen)",
+      "assume": "taken as USDA's cooked shrimp"
+     }
+    }
+   ],
+   "steps": [
+    "Simmer the rice for 12 to 15 minutes, or as the pack says, until tender, then drain well.",
+    "Meanwhile soften the onion and celery in the oil in a large non-stick frying pan for 3 to 4 minutes, then add the green pepper, mushrooms, tomatoes and prawns and stir-fry for 4 minutes.",
+    "Stir in the hot rice, parsley, cajun seasoning and chilli powder and cook for 2 minutes more, stirring, until heated through. Season with pepper and serve at once."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 tablespoons fresh parsley, chopped",
+     "why": "herb"
+    },
+    {
+     "text": "2 teaspoon cajun seasoning",
+     "why": "spice"
+    },
+    {
+     "text": "half a teaspoon chilli powder",
+     "why": "spice"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "nhs-quick-chicken-couscous",
    "title": "Quick chicken couscous",
    "servings": 4,
@@ -8476,6 +12091,204 @@
     {
      "text": "1 pinch ground black pepper",
      "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-roast-chicken-breast-peppers",
+   "title": "Roast chicken breast with peppers",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-roast-chicken-breast-with-peppers",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/roast-chicken-breast-with-peppers/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:170026",
+     "alt": [
+      "cofid:13-489"
+     ],
+     "name": "Potatoes, flesh and skin, raw",
+     "grams": 1476,
+     "state": "raw",
+     "measure": {
+      "text": "4 baking potatoes, scrubbed",
+      "usda": 170026,
+      "portion": "Potato large (3\" to 4-1/4\" dia)",
+      "portionGrams": 369,
+      "count": 4,
+      "assume": "baking potato taken as USDA's large potato"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small onion, peeled and sliced",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 red pepper, deseeded and cut into strips",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:u169383",
+     "alt": [
+      "cofid:13-526",
+      "usda:169383",
+      "cnf:2344",
+      "ciqual:20168",
+      "frida:1721",
+      "fineli:388",
+      "bls:g542100"
+     ],
+     "name": "Peppers, yellow, raw",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 yellow pepper, deseeded and cut into strips",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "size not given: weighed as USDA's medium red pepper (USDA weighs only a large yellow pepper)"
+     }
+    },
+    {
+     "food": "blend:u169761",
+     "alt": [
+      "usda:169761",
+      "kfcdb:a0160080005a"
+     ],
+     "name": "Wheat flour, white, all-purpose, unenriched",
+     "grams": 30,
+     "state": "as sold",
+     "measure": {
+      "text": "30g plain flour"
+     }
+    },
+    {
+     "food": "usda:171077",
+     "alt": [],
+     "name": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+     "grams": 1088,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "4 skinless, boneless uncooked chicken breasts",
+      "usda": 171077,
+      "portion": "piece",
+      "portionGrams": 272,
+      "count": 4,
+      "assume": "size not given: USDA's only weight for one raw skinless breast (272g); UK breasts are often smaller"
+     }
+    },
+    {
+     "food": "cofid:13-502",
+     "alt": [],
+     "name": "Broccoli, green, raw",
+     "grams": 500,
+     "state": "raw",
+     "measure": {
+      "text": "500g (or one head) broccoli, broken into florets"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oven to 190C (170C fan, gas 5) and put the potatoes on the top shelf to bake.",
+    "Stir-fry the onion and peppers in the oil in a flameproof casserole over a high heat for about 3 minutes until softened.",
+    "Mix the paprika, herbs, flour and some pepper on a plate, coat each chicken breast on both sides and lay them on the vegetables. Pour in the stock and cover.",
+    "Once the potatoes have baked for 30 minutes, put the casserole in the oven for 35 minutes. For the last 10 minutes, boil the broccoli for 8 to 10 minutes, drain and serve with the chicken and potatoes."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "3 teaspoons mild paprika",
+     "why": "spice"
+    },
+    {
+     "text": "2 teaspoons dried oregano or mixed herbs",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    },
+    {
+     "text": "300ml reduced-salt vegetable or chicken stock",
+     "why": "stock: no table holds made-up stock; chicken or vegetable not chosen"
     }
    ]
   },
@@ -9221,6 +13034,195 @@
     {
      "text": "15g fresh coriander to serve, chopped (optional)",
      "why": "herb, optional"
+    }
+   ]
+  },
+  {
+   "id": "nhs-slow-cooked-lamb-leek-bake",
+   "title": "Slow-cooked lamb and leek bake",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-slow-cooked-lamb-and-leek-bake",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/slow-cooked-lamb-and-leek-bake/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:172508",
+     "alt": [],
+     "name": "Lamb, cubed for stew or kabob (leg and shoulder), lean, trimmed to 1/4\" fat, raw",
+     "grams": 350,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "350g lamb neck fillet, trimmed and chopped into bite-sized chunks",
+      "assume": "neck fillet taken as USDA's raw lean lamb for stew (leg and shoulder); USDA has no neck cut"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "1 large onion, peeled and chopped",
+      "usda": 170000,
+      "portion": "large",
+      "portionGrams": 150,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:169246",
+     "alt": [
+      "cofid:13-624"
+     ],
+     "name": "Leeks, (bulb and lower leaf-portion), raw",
+     "grams": 89,
+     "state": "raw",
+     "measure": {
+      "text": "1 leek, sliced",
+      "usda": 169246,
+      "portion": "leek",
+      "portionGrams": 89,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 122,
+     "state": "raw",
+     "measure": {
+      "text": "2 carrots, peeled and sliced",
+      "usda": 170393,
+      "portion": "medium",
+      "portionGrams": 61,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:frida-1799",
+     "alt": [
+      "frida:1799",
+      "kfcdb:d020001c021a"
+     ],
+     "name": "Lentils, red, dried, raw",
+     "grams": 100,
+     "state": "dry",
+     "measure": {
+      "text": "100g dried red lentils"
+     }
+    },
+    {
+     "food": "cofid:13-527",
+     "alt": [],
+     "name": "Peas, frozen, raw",
+     "grams": 50,
+     "state": "raw",
+     "measure": {
+      "text": "50g frozen peas"
+     }
+    },
+    {
+     "food": "cofid:13-531",
+     "alt": [],
+     "name": "Tomato puree",
+     "grams": 32,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tablespoons tomato purée",
+      "usda": 170459,
+      "portion": "tbsp",
+      "portionGrams": 16,
+      "count": 2,
+      "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+     }
+    },
+    {
+     "food": "usda:170026",
+     "alt": [
+      "cofid:13-489"
+     ],
+     "name": "Potatoes, flesh and skin, raw",
+     "grams": 400,
+     "state": "raw",
+     "measure": {
+      "text": "400g potatoes, washed and thinly sliced"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oven to 180C (160C fan, gas 4). Brown the lamb in the oil in a large flameproof casserole for 3 to 4 minutes.",
+    "Add the onion, leek, carrots, lentils, peas, stock, tomato purée, cumin and paprika, season with pepper, stir and bring to the boil, then take off the heat.",
+    "Cover the top with overlapping potato slices. Cover and bake for 75 minutes, taking the lid off for the last 30 minutes to brown the potatoes. Leave to stand for 5 minutes before serving."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "750ml reduced-salt vegetable or chicken stock",
+     "why": "stock: no table holds made-up stock; chicken or vegetable not chosen"
+    },
+    {
+     "text": "1 teaspoon ground cumin",
+     "why": "spice"
+    },
+    {
+     "text": "1 teaspoon ground paprika",
+     "why": "spice"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
     }
    ]
   },
@@ -10016,6 +14018,244 @@
    ]
   },
   {
+   "id": "nhs-sweet-and-sour-chicken",
+   "title": "Sweet and sour chicken",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-sweet-and-sour-chicken",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/sweet-and-sour-chicken/"
+   },
+   "ingredients": [
+    {
+     "food": "blend:afcd-f007648",
+     "alt": [
+      "afcd:f007648",
+      "frida:156",
+      "bls:c351000"
+     ],
+     "name": "Rice, brown, uncooked",
+     "grams": 150,
+     "state": "dry",
+     "measure": {
+      "text": "150g easy-cook brown or white rice",
+      "assume": "brown rice (the first named), weighed dry"
+     }
+    },
+    {
+     "food": "blend:u169126",
+     "alt": [
+      "usda:169126",
+      "cofid:14-211"
+     ],
+     "name": "Pineapple, canned, juice pack, solids and liquids",
+     "grams": 227,
+     "state": "as sold",
+     "measure": {
+      "text": "227g pineapple pieces, in natural juice",
+      "assume": "the juice is used in the sauce, so fruit and juice are counted"
+     }
+    },
+    {
+     "food": "blend:ciqual-9510",
+     "alt": [
+      "ciqual:9510",
+      "bls:c446000"
+     ],
+     "name": "Maize/corn starch",
+     "grams": 8.0,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon cornflour",
+      "usda": 169698,
+      "portion": "cup",
+      "portionGrams": 128,
+      "count": 1,
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": "cofid:13-531",
+     "alt": [],
+     "name": "Tomato puree",
+     "grams": 32,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tablespoons tomato purée",
+      "usda": 170459,
+      "portion": "tbsp",
+      "portionGrams": 16,
+      "count": 2,
+      "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+     }
+    },
+    {
+     "food": "usda:172473",
+     "alt": [],
+     "name": "Soy sauce made from soy and wheat (shoyu), low sodium",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon reduced-salt soy sauce",
+      "usda": 172473,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1,
+      "assume": "taken as USDA's low-sodium soy sauce"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 9.0,
+     "state": "as sold",
+     "measure": {
+      "text": "2 teaspoons vegetable oil",
+      "usda": 172336,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 2,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:171077",
+     "alt": [],
+     "name": "Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",
+     "grams": 300,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "300g skinless chicken breast or thigh, cut into chunks",
+      "assume": "breast (the first named), raw"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium onion, thinly sliced",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 pepper (any colour), deseeded and cut into chunks",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "colour not given: red; size not given: medium"
+     }
+    },
+    {
+     "food": "blend:celery",
+     "alt": [
+      "usda:169988",
+      "cofid:13-636",
+      "afcd:f002390",
+      "cnf:2386",
+      "frida:13",
+      "fineli:339",
+      "kfcdb:f1070000000a"
+     ],
+     "name": "Celery",
+     "grams": 120,
+     "state": "raw",
+     "measure": {
+      "text": "3 celery sticks, sliced",
+      "usda": 169988,
+      "portion": "stalk, medium (7-1/2\" - 8\" long)",
+      "portionGrams": 40,
+      "count": 3,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:cofid-13-517",
+     "alt": [
+      "cofid:13-517",
+      "afcd:f009193",
+      "bls:g561100",
+      "kfcdb:f1860000000a"
+     ],
+     "name": "Tomatoes, standard, raw",
+     "grams": 246,
+     "state": "raw",
+     "measure": {
+      "text": "2 medium tomatoes, cut into wedges",
+      "usda": 170457,
+      "portion": "medium whole (2-3/5\" dia)",
+      "portionGrams": 123,
+      "count": 2
+     }
+    }
+   ],
+   "steps": [
+    "Cook the rice in plenty of boiling water until tender (about 30 minutes for brown rice, 12 for white).",
+    "Drain the juice from the pineapple into a jug and cut the fruit into chunks. Stir the cornflour into the juice until smooth, then mix in the tomato purée and soy sauce.",
+    "When the rice is 10 minutes from ready, stir-fry the chicken in the oil in a wok over a high heat for 3 to 4 minutes, then add the onion, pepper and celery for 3 to 4 minutes more, then the tomatoes and pineapple.",
+    "Stir the juice mixture, add it to the pan and keep stirring until the sauce is hot and thickened. Season and serve with the drained rice."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 pinch ground black pepper (optional)",
+     "why": "optional in the recipe"
+    }
+   ]
+  },
+  {
    "id": "nhs-sweet-potato-pea-pasta",
    "title": "Sweet potato pasta",
    "servings": 4,
@@ -10398,6 +14638,162 @@
    "safety": []
   },
   {
+   "id": "nhs-tuna-carrot-cheddar-patties",
+   "title": "Tuna, carrot and cheddar patties",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-tuna-carrot-cheddar-patties",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/tuna-carrot-cheddar-patties/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:173709",
+     "alt": [],
+     "name": "Tinned tuna in water",
+     "grams": 330,
+     "state": "as sold",
+     "measure": {
+      "text": "2 cans tuna in water, drained",
+      "usda": 173709,
+      "portion": "can",
+      "portionGrams": 165,
+      "count": 2,
+      "assume": "size not given: USDA's drained weight of a can of light tuna in water (165g); UK tins often hold less"
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 122,
+     "state": "raw",
+     "measure": {
+      "text": "2 carrots, grated",
+      "usda": 170393,
+      "portion": "medium",
+      "portionGrams": 61,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 70,
+     "state": "raw",
+     "measure": {
+      "text": "1 small onion, finely chopped",
+      "usda": 170000,
+      "portion": "small",
+      "portionGrams": 70,
+      "count": 1
+     }
+    },
+    {
+     "food": "cofid:11-1145",
+     "alt": [],
+     "name": "Bread, white, average",
+     "grams": 100,
+     "state": "as sold",
+     "measure": {
+      "text": "100g white or wholemeal breadcrumbs",
+      "assume": "fresh breadcrumbs taken as white bread (the first named)"
+     }
+    },
+    {
+     "food": "usda:171287",
+     "alt": [],
+     "name": "Egg, whole, raw, fresh",
+     "grams": 44,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "1 egg, beaten",
+      "usda": 171287,
+      "portion": "medium",
+      "portionGrams": 44,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:12-348",
+     "alt": [],
+     "name": "Cheese, Cheddar type, half fat",
+     "grams": 50,
+     "state": "as sold",
+     "measure": {
+      "text": "50g reduced-fat mature cheddar cheese, grated",
+      "assume": "taken as half-fat Cheddar"
+     }
+    },
+    {
+     "food": "blend:lettuce",
+     "alt": [
+      "usda:169247",
+      "afcd:f005191",
+      "cnf:2116",
+      "ciqual:20171",
+      "frida:600",
+      "fineli:34233",
+      "bls:g107100"
+     ],
+     "name": "Lettuce (cos)",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "2 handfuls lettuce leaves, to serve",
+      "count": 2,
+      "rule": "handful",
+      "assume": "lettuce taken as cos"
+     }
+    }
+   ],
+   "steps": [
+    "Heat the oven to 200C (180C fan, gas 6) and grease a large baking sheet with a little vegetable oil.",
+    "Mash the tuna in a large bowl with a fork, then mix in the carrots, onion, breadcrumbs, egg, cheese and herbs, and season with pepper.",
+    "Shape into 6 patties, put them on the baking sheet and bake for 20 to 25 minutes until golden brown. Cool for a few minutes and serve on the lettuce."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 tablespoons fresh parsley or coriander, chopped",
+     "why": "herb"
+    },
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
    "id": "nhs-tuna-potato-salad",
    "title": "Tuna and potato salad",
    "servings": 4,
@@ -10554,6 +14950,582 @@
     {
      "text": "basil leaves to garnish (optional)",
      "why": "herb"
+    }
+   ]
+  },
+  {
+   "id": "nhs-tuna-sweetcorn-pasta",
+   "title": "Tasty tuna and sweetcorn pasta",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-tasty-tuna-and-sweetcorn-pasta",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/tasty-tuna-and-sweetcorn-pasta/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:169738",
+     "alt": [
+      "bls:e510000"
+     ],
+     "name": "Pasta, whole-wheat, dry",
+     "grams": 300,
+     "state": "dry",
+     "measure": {
+      "text": "300g wholemeal pasta shapes",
+      "assume": "weighed dry"
+     }
+    },
+    {
+     "food": "blend:olive-oil",
+     "alt": [
+      "usda:171413",
+      "cofid:17-038",
+      "afcd:f006177",
+      "frida:1467",
+      "fineli:536",
+      "bls:q120000",
+      "kfcdb:n0170000009a"
+     ],
+     "name": "Olive oil",
+     "grams": 4.5,
+     "state": "as sold",
+     "measure": {
+      "text": "1 teaspoon olive oil",
+      "usda": 171413,
+      "portion": "tsp",
+      "portionGrams": 4.5,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:170000",
+     "alt": [
+      "cofid:13-499",
+      "bls:g480100",
+      "ciqual:20034",
+      "frida:716",
+      "cnf:2401"
+     ],
+     "name": "Onions, raw",
+     "grams": 110,
+     "state": "raw",
+     "measure": {
+      "text": "1 medium red onion, chopped",
+      "usda": 170000,
+      "portion": "medium (2-1/2\" dia)",
+      "portionGrams": 110,
+      "count": 1,
+      "assume": "red onion weighed and counted as onion"
+     }
+    },
+    {
+     "food": "usda:169230",
+     "alt": [
+      "cofid:13-244"
+     ],
+     "name": "Garlic",
+     "grams": 3,
+     "state": "raw",
+     "measure": {
+      "text": "1 garlic clove, crushed or finely chopped",
+      "usda": 169230,
+      "portion": "clove",
+      "portionGrams": 3,
+      "count": 1
+     }
+    },
+    {
+     "food": "usda:170051",
+     "alt": [
+      "cofid:13-530"
+     ],
+     "name": "Chopped tomatoes (tinned)",
+     "grams": 400,
+     "state": "as sold",
+     "measure": {
+      "text": "400g chopped tomatoes (1 tin, or fresh)",
+      "assume": "tinned (the first named)"
+     }
+    },
+    {
+     "food": "cofid:13-531",
+     "alt": [],
+     "name": "Tomato puree",
+     "grams": 16,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon tomato purée",
+      "usda": 170459,
+      "portion": "tbsp",
+      "portionGrams": 16,
+      "count": 1,
+      "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+     }
+    },
+    {
+     "food": "cofid:13-622",
+     "alt": [],
+     "name": "Sweetcorn, kernels, raw",
+     "grams": 150,
+     "state": "raw",
+     "measure": {
+      "text": "150g sweetcorn (fresh, or tinned and drained)",
+      "assume": "fresh (the first named)"
+     }
+    },
+    {
+     "food": "usda:173709",
+     "alt": [],
+     "name": "Tinned tuna in water",
+     "grams": 330,
+     "state": "as sold",
+     "measure": {
+      "text": "2 tins tuna in water, drained and flaked",
+      "usda": 173709,
+      "portion": "can",
+      "portionGrams": 165,
+      "count": 2,
+      "assume": "size not given: USDA's drained weight of a can of light tuna in water (165g); UK tins often hold less"
+     }
+    }
+   ],
+   "steps": [
+    "Cook the pasta as the pack says.",
+    "Meanwhile soften the onion and garlic in the oil in a large non-stick frying pan for 4 to 5 minutes, then add the tomatoes, purée, sweetcorn and herbs and cook for 5 minutes more.",
+    "A couple of minutes before serving, gently stir in the tuna. Drain the pasta and serve with the sauce."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "2 teaspoons dried mixed herbs",
+     "why": "herb"
+    }
+   ]
+  },
+  {
+   "id": "nhs-turkey-stir-fry",
+   "title": "Turkey stir-fry",
+   "servings": 4,
+   "diet": "meat",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-turkey-stir-fry",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/turkey-stir-fry/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:169731",
+     "alt": [],
+     "name": "Noodles, egg, dry, enriched",
+     "grams": 125,
+     "state": "dry",
+     "measure": {
+      "text": "125g dried egg noodles, medium or fine"
+     }
+    },
+    {
+     "food": "usda:169098",
+     "alt": [],
+     "name": "Orange juice, raw",
+     "grams": 86,
+     "state": "raw",
+     "measure": {
+      "text": "1 small orange, juiced",
+      "usda": 169098,
+      "portion": "fruit yields",
+      "portionGrams": 86,
+      "count": 1,
+      "assume": "USDA's juice from one orange (86g); size not given in USDA's weight"
+     }
+    },
+    {
+     "food": "usda:172473",
+     "alt": [],
+     "name": "Soy sauce made from soy and wheat (shoyu), low sodium",
+     "grams": 14.2,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon reduced-salt soy sauce",
+      "usda": 172473,
+      "portion": "tbsp",
+      "portionGrams": 14.2,
+      "count": 1,
+      "assume": "taken as USDA's low-sodium soy sauce"
+     }
+    },
+    {
+     "food": "blend:ciqual-9510",
+     "alt": [
+      "ciqual:9510",
+      "bls:c446000"
+     ],
+     "name": "Maize/corn starch",
+     "grams": 8.0,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon cornflour",
+      "usda": 169698,
+      "portion": "cup",
+      "portionGrams": 128,
+      "count": 1,
+      "unit": "tbsp"
+     }
+    },
+    {
+     "food": "blend:rapeseed-oil",
+     "alt": [
+      "usda:172336",
+      "cofid:17-041",
+      "afcd:f006159",
+      "fineli:535",
+      "bls:q180000"
+     ],
+     "name": "Rapeseed oil",
+     "grams": 14,
+     "state": "as sold",
+     "measure": {
+      "text": "1 tablespoon vegetable oil",
+      "usda": 172336,
+      "portion": "tbsp",
+      "portionGrams": 14,
+      "count": 1,
+      "assume": "vegetable oil taken as rapeseed oil"
+     }
+    },
+    {
+     "food": "usda:171098",
+     "alt": [
+      "cofid:18-349"
+     ],
+     "name": "Turkey, whole, breast, meat only, raw",
+     "grams": 350,
+     "state": "raw",
+     "cookedInRecipe": true,
+     "measure": {
+      "text": "350g skinless turkey breast, cut into strips",
+      "assume": "taken as USDA's raw turkey breast, meat only"
+     }
+    },
+    {
+     "food": "usda:170005",
+     "alt": [
+      "cofid:13-352"
+     ],
+     "name": "Spring onions, raw",
+     "grams": 75,
+     "state": "raw",
+     "measure": {
+      "text": "5 spring onions, thinly sliced",
+      "usda": 170005,
+      "portion": "medium (4-1/8\" long)",
+      "portionGrams": 15,
+      "count": 5,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:red-pepper",
+     "alt": [
+      "usda:170108",
+      "cofid:13-524",
+      "cnf:2484",
+      "frida:38",
+      "fineli:386",
+      "bls:g543100",
+      "kfcdb:f196000c020a"
+     ],
+     "name": "Red pepper (raw)",
+     "grams": 119,
+     "state": "raw",
+     "measure": {
+      "text": "1 pepper, any colour, deseeded and thinly sliced",
+      "usda": 170108,
+      "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+      "portionGrams": 119,
+      "count": 1,
+      "assume": "colour not given: red; size not given: medium"
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 61,
+     "state": "raw",
+     "measure": {
+      "text": "1 carrot, cut into thin strips",
+      "usda": 170393,
+      "portion": "medium",
+      "portionGrams": 61,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:celery",
+     "alt": [
+      "usda:169988",
+      "cofid:13-636",
+      "afcd:f002390",
+      "cnf:2386",
+      "frida:13",
+      "fineli:339",
+      "kfcdb:f1070000000a"
+     ],
+     "name": "Celery",
+     "grams": 80,
+     "state": "raw",
+     "measure": {
+      "text": "2 celery sticks, thinly sliced",
+      "usda": 169988,
+      "portion": "stalk, medium (7-1/2\" - 8\" long)",
+      "portionGrams": 40,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "usda:169251",
+     "alt": [
+      "cofid:13-505",
+      "cnf:2399",
+      "afcd:f005946"
+     ],
+     "name": "Mushrooms, white, raw",
+     "grams": 40,
+     "state": "raw",
+     "measure": {
+      "text": "1 handfuls mushrooms (cup or button), sliced",
+      "count": 1,
+      "rule": "handful",
+      "assume": "cup or button mushrooms taken as white mushrooms"
+     }
+    }
+   ],
+   "steps": [
+    "Soak the noodles in boiling water for about 6 minutes, or as the pack says.",
+    "Mix the orange juice, soy sauce and cornflour until smooth and set aside. Heat the oil in a wok or very large frying pan.",
+    "Stir-fry the turkey briskly for 3 to 4 minutes, add the spring onions, pepper, carrot, celery and mushrooms and stir-fry over a high heat for 3 to 4 minutes more until the turkey is cooked; the vegetables should stay crisp.",
+    "Stir the orange mixture, add it and cook for a few moments until thickened, then add the drained noodles and serve at once."
+   ],
+   "safety": [
+    {
+     "id": "cook-through",
+     "text": "Cook until the middle of the food reaches 70°C for 2 minutes.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "poultry-pork",
+     "text": "Cook chicken, other poultry and pork all the way through.",
+     "ref": "fsa-cooking"
+    },
+    {
+     "id": "reheat",
+     "text": "If you reheat it, make it steaming hot throughout, and reheat only once.",
+     "ref": "fsa-cooking"
+    }
+   ],
+   "notCounted": [
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
+    }
+   ]
+  },
+  {
+   "id": "nhs-veg-mix-cheese-sauce",
+   "title": "Veg mix with cheese sauce",
+   "servings": 4,
+   "diet": "vegetarian",
+   "source": {
+    "kind": "published",
+    "ref": "nhs-hf-veg-mix-with-cheese-sauce",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe.",
+    "url": "https://www.nhs.uk/healthier-families/recipes/veg-mix-with-cheese-sauce/"
+   },
+   "ingredients": [
+    {
+     "food": "usda:169986",
+     "alt": [
+      "cofid:13-512"
+     ],
+     "name": "Cauliflower, raw",
+     "grams": 588,
+     "state": "raw",
+     "measure": {
+      "text": "1 cauliflower, broken into florets",
+      "usda": 169986,
+      "portion": "head medium (5-6\" dia.)",
+      "portionGrams": 588,
+      "count": 1,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-502",
+     "alt": [],
+     "name": "Broccoli, green, raw",
+     "grams": 200,
+     "state": "raw",
+     "measure": {
+      "text": "200g broccoli, broken into florets"
+     }
+    },
+    {
+     "food": "blend:carrot",
+     "alt": [
+      "usda:170393",
+      "cnf:2380",
+      "frida:24",
+      "fineli:300",
+      "bls:g620100"
+     ],
+     "name": "Carrots (raw)",
+     "grams": 244,
+     "state": "raw",
+     "measure": {
+      "text": "4 carrots, sliced",
+      "usda": 170393,
+      "portion": "medium",
+      "portionGrams": 61,
+      "count": 4,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:13-143",
+     "alt": [
+      "usda:170010",
+      "fineli:34244"
+     ],
+     "name": "Peas, sugar-snap, raw",
+     "grams": 200,
+     "state": "raw",
+     "measure": {
+      "text": "200g sugar snap peas or green beans, trimmed",
+      "assume": "sugar snap peas (the first named)"
+     }
+    },
+    {
+     "food": "cofid:13-627",
+     "alt": [
+      "usda:169291"
+     ],
+     "name": "Courgette, raw",
+     "grams": 392,
+     "state": "raw",
+     "measure": {
+      "text": "2 courgettes, sliced",
+      "usda": 169291,
+      "portion": "medium",
+      "portionGrams": 196,
+      "count": 2,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "cofid:12-504",
+     "alt": [],
+     "name": "Fat spread, reduced fat (41-62%), not polyunsaturated",
+     "grams": 20,
+     "state": "as sold",
+     "measure": {
+      "text": "20g lower-fat spread",
+      "assume": "lower-fat spread taken as CoFID's reduced-fat spread (41-62%)"
+     }
+    },
+    {
+     "food": "usda:170005",
+     "alt": [
+      "cofid:13-352"
+     ],
+     "name": "Spring onions, raw",
+     "grams": 90,
+     "state": "raw",
+     "measure": {
+      "text": "6 spring onions, trimmed and finely chopped",
+      "usda": 170005,
+      "portion": "medium (4-1/8\" long)",
+      "portionGrams": 15,
+      "count": 6,
+      "assume": "size not given: medium"
+     }
+    },
+    {
+     "food": "blend:u169761",
+     "alt": [
+      "usda:169761",
+      "kfcdb:a0160080005a"
+     ],
+     "name": "Wheat flour, white, all-purpose, unenriched",
+     "grams": 40,
+     "state": "as sold",
+     "measure": {
+      "text": "40g plain flour"
+     }
+    },
+    {
+     "food": "blend:u173441",
+     "alt": [
+      "usda:173441",
+      "afcd:f005614",
+      "kfcdb:m0090040009a"
+     ],
+     "name": "Milk, fluid, 1% fat, without added vitamin A and vitamin D",
+     "grams": 309.4,
+     "state": "as sold",
+     "measure": {
+      "text": "300ml or 1%-fat or semi-skimmed milk",
+      "usda": 173441,
+      "portion": "cup",
+      "portionGrams": 244,
+      "ml": 300
+     }
+    },
+    {
+     "food": "cofid:12-348",
+     "alt": [],
+     "name": "Cheese, Cheddar type, half fat",
+     "grams": 50,
+     "state": "as sold",
+     "measure": {
+      "text": "50g reduced-fat mature cheddar cheese, grated",
+      "assume": "taken as half-fat Cheddar"
+     }
+    }
+   ],
+   "steps": [
+    "Steam the cauliflower, broccoli and carrots over a pan of boiling water for 5 to 6 minutes, then add the sugar snap peas (or green beans) and courgettes and steam for about 5 minutes more, until just tender.",
+    "Meanwhile melt the spread in a saucepan and cook the spring onions gently for 2 to 3 minutes, stir in the flour for a minute, then take off the heat.",
+    "Gradually stir in the milk, then bring to the boil, stirring all the time, until the sauce thickens. Stir in the cheese over a low heat until melted and season with pepper.",
+    "Pour the sauce over the vegetables and serve at once."
+   ],
+   "safety": [],
+   "notCounted": [
+    {
+     "text": "1 pinch ground black pepper",
+     "why": "seasoning"
     }
    ]
   },

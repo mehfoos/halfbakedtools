@@ -1,0 +1,126 @@
+{
+  "id": "nhs-breakfast-burritos",
+  "title": "Breakfast burritos",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-breakfast-burritos",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:174081",
+      "grams": 164,
+      "state": "as sold",
+      "measure": {
+        "text": "4 soft wholewheat flour tortillas",
+        "usda": 174081,
+        "portion": "tortilla 1 serving",
+        "portionGrams": 41,
+        "count": 4
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 264,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "6 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 6,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u173441",
+      "grams": 61.9,
+      "state": "as sold",
+      "measure": {
+        "text": "4 tablespoons 1%-fat milk",
+        "usda": 173441,
+        "portion": "cup",
+        "portionGrams": 244,
+        "ml": 60
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 246,
+      "state": "raw",
+      "measure": {
+        "text": "2 tomatoes, finely chopped",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 30,
+      "state": "raw",
+      "measure": {
+        "text": "2 spring onions, finely chopped",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 pepper, any colour, deseeded and finely chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "colour not given: red; size not given: medium"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 40,
+      "state": "as sold",
+      "measure": {
+        "text": "40g reduced-fat hard cheese, grated",
+        "assume": "taken as half-fat Cheddar"
+      }
+    }
+  ],
+  "steps": [
+    "Lay out the tortillas and heat the grill. Beat the eggs with the milk; in another bowl mix the tomatoes, spring onions and pepper and season with black pepper.",
+    "Heat half a teaspoon of oil in a non-stick frying pan, pour in a quarter of the egg and cook over a medium heat for a few moments to set the base.",
+    "Top a tortilla with the egg, a quarter of the tomato mixture and 10g of cheese, and grill to finish setting the egg and melt the cheese.",
+    "Roll up and cut in half (or wrap in foil for later). Repeat for the other 3 tortillas."
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

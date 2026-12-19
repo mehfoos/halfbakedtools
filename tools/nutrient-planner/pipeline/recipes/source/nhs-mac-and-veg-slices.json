@@ -1,0 +1,128 @@
+{
+  "id": "nhs-mac-and-veg-slices",
+  "title": "Mac and veg slices",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-macaroni-and-vegetable-slices",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 100,
+      "state": "dry",
+      "measure": {
+        "text": "100g macaroni",
+        "assume": "taken as dried pasta, weighed dry"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 pepper, any colour, deseeded and chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "colour not given: red; size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 118,
+      "state": "raw",
+      "measure": {
+        "text": "1 small courgette, grated",
+        "usda": 169291,
+        "portion": "small",
+        "portionGrams": 118,
+        "count": 1
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g frozen peas (or sweetcorn)"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 176,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "4 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:milk",
+      "grams": 31.2,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tablespoons semi-skimmed or 1%-fat milk",
+        "usda": 172205,
+        "portion": "cup",
+        "portionGrams": 246,
+        "ml": 30
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 50,
+      "state": "as sold",
+      "measure": {
+        "text": "50g grated reduced-fat cheddar",
+        "assume": "taken as half-fat Cheddar"
+      }
+    }
+  ],
+  "steps": [
+    "Cook the macaroni in boiling water for 10 to 12 minutes until just tender, rinse in cold water and drain well.",
+    "Stir-fry the pepper in the oil in a non-stick frying pan for 3 to 4 minutes, take off the heat and add the courgette, peas and macaroni.",
+    "Beat the eggs with the milk, stir in the cheese and herbs and season with pepper. Pour into the pan and cook over a low heat for 4 to 5 minutes without stirring to set the base. Heat the grill to medium-high.",
+    "Grill the pan for 4 to 5 minutes until set and golden. Serve hot, warm or cold in wedges, with salad."
+  ],
+  "notCounted": [
+    {
+      "text": "2 teaspoons dried mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "salad, to serve",
+      "why": "no amount given"
+    }
+  ]
+}

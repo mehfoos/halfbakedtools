@@ -1,0 +1,142 @@
+{
+  "id": "nhs-prawn-jambalaya",
+  "title": "Prawn jambalaya",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-prawn-jambalaya",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:11-863",
+      "grams": 250,
+      "state": "dry",
+      "measure": {
+        "text": "250g easy-cook long grain white rice"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium onion, finely chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:celery",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 celery sticks, thickly sliced",
+        "usda": 169988,
+        "portion": "stalk, medium (7-1/2\" - 8\" long)",
+        "portionGrams": 40,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170427",
+      "alt": [
+        "ciqual:20085"
+      ],
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 green pepper, deseeded and chopped",
+        "usda": 170427,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2\" dia)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 handfuls of cup or button mushrooms, sliced",
+        "count": 2,
+        "rule": "handful",
+        "assume": "cup or button mushrooms taken as white mushrooms"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 492,
+      "state": "raw",
+      "measure": {
+        "text": "4 tomatoes, chopped",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:171971",
+      "grams": 250,
+      "state": "cooked",
+      "measure": {
+        "text": "250g cooked peeled prawns (defrosted if frozen)",
+        "assume": "taken as USDA's cooked shrimp"
+      }
+    }
+  ],
+  "steps": [
+    "Simmer the rice for 12 to 15 minutes, or as the pack says, until tender, then drain well.",
+    "Meanwhile soften the onion and celery in the oil in a large non-stick frying pan for 3 to 4 minutes, then add the green pepper, mushrooms, tomatoes and prawns and stir-fry for 4 minutes.",
+    "Stir in the hot rice, parsley, cajun seasoning and chilli powder and cook for 2 minutes more, stirring, until heated through. Season with pepper and serve at once."
+  ],
+  "notCounted": [
+    {
+      "text": "2 tablespoons fresh parsley, chopped",
+      "why": "herb"
+    },
+    {
+      "text": "2 teaspoon cajun seasoning",
+      "why": "spice"
+    },
+    {
+      "text": "half a teaspoon chilli powder",
+      "why": "spice"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

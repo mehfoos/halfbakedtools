@@ -1,0 +1,147 @@
+{
+  "id": "nhs-chicken-jalfrezi",
+  "title": "Chicken jalfrezi",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-chicken-jalfrezi",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 28.4,
+      "state": "as sold",
+      "measure": {
+        "text": "30ml rapeseed oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 30
+      }
+    },
+    {
+      "food": "usda:171077",
+      "grams": 700,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "700g boneless chicken, cut into cubes",
+        "assume": "cut not given: taken as USDA's raw skinless breast"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 330,
+      "state": "raw",
+      "measure": {
+        "text": "3 medium onions, chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 3
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 238,
+      "state": "raw",
+      "measure": {
+        "text": "2 bell peppers (any colour), chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 2,
+        "assume": "colour not given: red; size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 12,
+      "state": "raw",
+      "measure": {
+        "text": "4 garlic cloves, finely chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 4
+      }
+    },
+    {
+      "food": "usda:169231",
+      "alt": [
+        "cofid:13-890"
+      ],
+      "grams": 20,
+      "state": "raw",
+      "measure": {
+        "text": "20g fresh ginger, peeled and sliced into thin pieces"
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "400g tin of chopped tomatoes"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oil in a non-stick pan on a high heat, add the chicken and cook for 2 minutes, then add the cumin, turmeric, chilli powder (and half the salt, if using) and fry on a medium heat for 3 to 4 minutes, stirring, until the chicken starts to turn white.",
+    "Lift out the chicken, then fry the onions in the same pan for about 7 minutes until soft and turning golden. Meanwhile blend or mash the tinned tomatoes.",
+    "Add the ginger, garlic and peppers for 2 minutes, then the tomatoes for 2 minutes, then the coriander powder, garam masala and cumin seeds (and the rest of the salt, if using) for 1 minute.",
+    "Return the chicken for a couple of minutes, add the green chillies for 2 minutes, pour in the water, cover and simmer on a low heat for 10 to 15 minutes until the chicken is tender and the sauce has thickened. Scatter with coriander."
+  ],
+  "notCounted": [
+    {
+      "text": "4 green chillies, sliced",
+      "why": "seasoning; USDA's green chilli weight is for a larger pepper than a UK green chilli"
+    },
+    {
+      "text": "1 teaspoon salt (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "1 teaspoon turmeric powder",
+      "why": "spice"
+    },
+    {
+      "text": "1 heaped teaspoon cumin seeds",
+      "why": "spice"
+    },
+    {
+      "text": "1 teaspoon red chilli powder",
+      "why": "spice"
+    },
+    {
+      "text": "1 teaspoon of garam masala",
+      "why": "spice"
+    },
+    {
+      "text": "1.5 teaspoon coriander powder",
+      "why": "spice"
+    },
+    {
+      "text": "250ml water",
+      "why": "water"
+    },
+    {
+      "text": "fresh coriander to serve, finely chopped (optional)",
+      "why": "herb"
+    }
+  ]
+}

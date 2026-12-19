@@ -1,0 +1,140 @@
+{
+  "id": "nhs-pork-apples-celery",
+  "title": "Pork with apples and celery",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pork-with-apples-and-celery",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170026",
+      "alt": [
+        "cofid:13-489"
+      ],
+      "grams": 750,
+      "state": "raw",
+      "measure": {
+        "text": "750g potatoes, scrubbed and cut into chunks"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "blend:apple",
+      "grams": 182,
+      "state": "raw",
+      "measure": {
+        "text": "1 red apple, cored and cut into 1cm-thick slices",
+        "usda": 171688,
+        "portion": "medium (3\" dia)",
+        "portionGrams": 182,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:168249",
+      "grams": 400,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "400g pork fillet (tenderloin), sliced into chunks and fat trimmed"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium onion, thinly sliced",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:celery",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 celery sticks, thinly sliced",
+        "usda": 169988,
+        "portion": "stalk, medium (7-1/2\" - 8\" long)",
+        "portionGrams": 40,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:173933",
+      "grams": 157.2,
+      "state": "as sold",
+      "measure": {
+        "text": "150ml unsweetened apple juice",
+        "usda": 173933,
+        "portion": "fl oz",
+        "portionGrams": 31,
+        "ml": 150
+      }
+    },
+    {
+      "food": "blend:u173441",
+      "grams": 61.9,
+      "state": "as sold",
+      "measure": {
+        "text": "4 tablespoons 1%-fat milk",
+        "usda": 173441,
+        "portion": "cup",
+        "portionGrams": 244,
+        "ml": 60
+      }
+    }
+  ],
+  "steps": [
+    "Simmer the potatoes for about 20 minutes until tender, then drain.",
+    "Meanwhile fry the apple slices in 1 teaspoon of the oil in a large non-stick frying pan over a medium-high heat for 2 to 3 minutes a side, add the sugar and cook for 1 to 2 minutes more until browned, then lift out and wipe the pan.",
+    "Roll the pork in the dried herbs and brown it in the rest of the oil over a medium heat for a few minutes.",
+    "Add the onion and celery, pour in the stock and apple juice and simmer for 10 to 15 minutes, stirring now and then, until the liquid has reduced a little. Season with pepper.",
+    "Mash the potatoes with the milk and serve with the pork and apples, and some vegetables such as broccoli."
+  ],
+  "notCounted": [
+    {
+      "text": "half a teaspoon caster sugar",
+      "why": "sugar, a small amount"
+    },
+    {
+      "text": "2 teaspoons dried mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "150ml reduced-salt vegetable or chicken stock",
+      "why": "stock: no table holds made-up stock; chicken or vegetable not chosen",
+      "diet": "meat"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

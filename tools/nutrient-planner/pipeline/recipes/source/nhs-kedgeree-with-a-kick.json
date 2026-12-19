@@ -1,0 +1,91 @@
+{
+  "id": "nhs-kedgeree-with-a-kick",
+  "title": "Kedgeree with a kick",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-kedgeree-with-a-kick",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:11-863",
+      "grams": 300,
+      "state": "dry",
+      "measure": {
+        "text": "300g easy-cook white or brown rice",
+        "assume": "white (the first named)"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 176,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "4 eggs",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 4,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:171955",
+      "grams": 200,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "200g skinless cod fillet (or pollock), cut into chunks",
+        "assume": "taken as USDA's raw Atlantic cod"
+      }
+    },
+    {
+      "food": "blend:cofid-16-492",
+      "grams": 120,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "120g skinless smoked haddock fillet, cut into chunks"
+      }
+    },
+    {
+      "food": "usda:175167",
+      "grams": 120,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "120g skinless salmon fillet, cut into chunks",
+        "assume": "taken as USDA's raw farmed Atlantic salmon"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "150g frozen peas, thawed"
+      }
+    }
+  ],
+  "steps": [
+    "Cook the rice in boiling water until tender, as the pack says, and hard-boil the eggs for 10 minutes at the same time.",
+    "Put the fish chunks in a large frying pan with a little water and simmer for 3 to 4 minutes until opaque, then drain.",
+    "Shell and quarter the eggs. Add the drained rice, curry powder, peas and parsley to the fish and heat gently, stirring, for 2 to 3 minutes. Season and serve topped with the eggs."
+  ],
+  "notCounted": [
+    {
+      "text": "2 tsp curry powder",
+      "why": "spice"
+    },
+    {
+      "text": "2 tablespoon fresh parsley, chopped",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

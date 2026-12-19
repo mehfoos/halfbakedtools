@@ -1,0 +1,129 @@
+{
+  "id": "nhs-tuna-sweetcorn-pasta",
+  "title": "Tasty tuna and sweetcorn pasta",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-tasty-tuna-and-sweetcorn-pasta",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:169738",
+      "alt": [
+        "bls:e510000"
+      ],
+      "grams": 300,
+      "state": "dry",
+      "measure": {
+        "text": "300g wholemeal pasta shapes",
+        "assume": "weighed dry"
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon olive oil",
+        "usda": 171413,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium red onion, chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "red onion weighed and counted as onion"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 3,
+      "state": "raw",
+      "measure": {
+        "text": "1 garlic clove, crushed or finely chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "400g chopped tomatoes (1 tin, or fresh)",
+        "assume": "tinned (the first named)"
+      }
+    },
+    {
+      "food": "cofid:13-531",
+      "grams": 16,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon tomato purée",
+        "usda": 170459,
+        "portion": "tbsp",
+        "portionGrams": 16,
+        "count": 1,
+        "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+      }
+    },
+    {
+      "food": "cofid:13-622",
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "150g sweetcorn (fresh, or tinned and drained)",
+        "assume": "fresh (the first named)"
+      }
+    },
+    {
+      "food": "usda:173709",
+      "grams": 330,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tins tuna in water, drained and flaked",
+        "usda": 173709,
+        "portion": "can",
+        "portionGrams": 165,
+        "count": 2,
+        "assume": "size not given: USDA's drained weight of a can of light tuna in water (165g); UK tins often hold less"
+      }
+    }
+  ],
+  "steps": [
+    "Cook the pasta as the pack says.",
+    "Meanwhile soften the onion and garlic in the oil in a large non-stick frying pan for 4 to 5 minutes, then add the tomatoes, purée, sweetcorn and herbs and cook for 5 minutes more.",
+    "A couple of minutes before serving, gently stir in the tuna. Drain the pasta and serve with the sauce."
+  ],
+  "notCounted": [
+    {
+      "text": "2 teaspoons dried mixed herbs",
+      "why": "herb"
+    }
+  ]
+}

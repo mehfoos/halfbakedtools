@@ -1,0 +1,94 @@
+{
+  "id": "nhs-kicking-prawn-salad",
+  "title": "Kicking prawn salad",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-kicking-prawn-salad",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:olive-oil",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons olive oil",
+        "usda": 171413,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2
+      }
+    },
+    {
+      "food": "blend:u168156",
+      "grams": 44,
+      "state": "raw",
+      "measure": {
+        "text": "juice of 1 lime",
+        "usda": 168156,
+        "portion": "lime yields",
+        "portionGrams": 44,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:171971",
+      "grams": 200,
+      "state": "cooked",
+      "measure": {
+        "text": "200g peeled cooked prawns",
+        "assume": "taken as USDA's cooked shrimp"
+      }
+    },
+    {
+      "food": "blend:lettuce",
+      "grams": 626,
+      "state": "raw",
+      "measure": {
+        "text": "1 romaine or cos lettuce",
+        "usda": 169247,
+        "portion": "head",
+        "portionGrams": 626,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:u170438",
+      "grams": 480,
+      "state": "cooked",
+      "measure": {
+        "text": "480g pre-cooked new potatoes, quartered",
+        "assume": "pre-cooked taken as boiled potatoes, weighed cooked"
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 320,
+      "state": "raw",
+      "measure": {
+        "text": "320g cherry tomatoes, halved"
+      }
+    }
+  ],
+  "steps": [
+    "Mix the oil, lime juice, chillies and coriander (or parsley) in a salad bowl to make the dressing.",
+    "Stir in the prawns to coat. If making ahead, cover and keep in the fridge for no more than a few hours.",
+    "Add the potatoes and tomatoes, season with black pepper and mix well.",
+    "Arrange the lettuce leaves on 4 plates and spoon the prawn mixture on top."
+  ],
+  "notCounted": [
+    {
+      "text": "2 green chillies, deseeded and finely chopped",
+      "why": "seasoning; USDA's green chilli weight is for a larger pepper than a UK green chilli"
+    },
+    {
+      "text": "2 tablespoons fresh coriander (or parsley), finely chopped",
+      "why": "herb"
+    },
+    {
+      "text": "pinch of ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

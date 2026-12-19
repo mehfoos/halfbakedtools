@@ -1,0 +1,155 @@
+{
+  "id": "hc-curried-chickpea-salad",
+  "title": "Curried chickpea salad",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-curried-chickpea-salad",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:173800",
+      "grams": 309.4,
+      "state": "as sold",
+      "measure": {
+        "text": "1 can (540 mL/19 oz) lower sodium chickpeas, drained and rinsed",
+        "tin": {
+          "ml": 540,
+          "cup": {
+            "usda": 175206,
+            "portion": "cup",
+            "grams": 240
+          },
+          "drained": {
+            "usda": 173800,
+            "portion": "can drained",
+            "grams": 253
+          },
+          "total": {
+            "usda": 175206,
+            "portion": "can (total can contents)",
+            "grams": 448
+          }
+        },
+        "assume": "a tin sized in mL: USDA's cup weight of the tinned food with its liquid, then USDA's drained share for chickpeas (253 g of 448 g)"
+      }
+    },
+    {
+      "food": "blend:u170886",
+      "grams": 46.6,
+      "state": "as sold",
+      "measure": {
+        "text": "45 mL (3 tbsp) lower fat yogurt",
+        "usda": 170886,
+        "portion": "cup (8 fl oz)",
+        "portionGrams": 245,
+        "ml": 45,
+        "assume": "taken as plain low-fat yogurt"
+      }
+    },
+    {
+      "food": "blend:celery",
+      "grams": 25.6,
+      "state": "raw",
+      "measure": {
+        "text": "60 mL (¼ cup) diced celery",
+        "usda": 169988,
+        "portion": "cup chopped",
+        "portionGrams": 101,
+        "ml": 60
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 27.5,
+      "state": "raw",
+      "measure": {
+        "text": "¼ red onion, diced",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 0.25,
+        "assume": "red onion weighed and counted as onion; size not given: medium"
+      }
+    },
+    {
+      "food": "usda:168165",
+      "grams": 36.8,
+      "state": "as sold",
+      "measure": {
+        "text": "60 mL (¼ cup) raisins",
+        "usda": 168165,
+        "portion": "cup (not packed)",
+        "portionGrams": 145,
+        "ml": 60
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 123,
+      "state": "raw",
+      "measure": {
+        "text": "1 tomato, diced",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170924",
+      "alt": [
+        "cnf:183"
+      ],
+      "grams": 0.9,
+      "state": "as sold",
+      "measure": {
+        "text": "2 mL (½ tsp) curry powder",
+        "usda": 170924,
+        "portion": "tbsp",
+        "portionGrams": 6.3,
+        "ml": 2
+      }
+    },
+    {
+      "food": "blend:u167747",
+      "grams": 7.2,
+      "state": "raw",
+      "measure": {
+        "text": "7 mL (½ tbsp) lemon juice (about ½ lemon)",
+        "usda": 167747,
+        "portion": "fl oz",
+        "portionGrams": 30.5,
+        "ml": 7
+      }
+    }
+  ],
+  "steps": [
+    "Roughly mash the chickpeas with a fork or potato masher in a large bowl.",
+    "Add everything else and toss to combine.",
+    "Cover and leave in the fridge for 10 to 15 minutes before serving."
+  ],
+  "notCounted": [
+    {
+      "text": "15 mL (1 tbsp) apricot jam (optional)",
+      "why": "optional in the recipe"
+    },
+    {
+      "text": "1 mL (¼ tsp) black pepper",
+      "why": "spice"
+    },
+    {
+      "text": "Pinch of salt",
+      "why": "seasoning"
+    }
+  ]
+}

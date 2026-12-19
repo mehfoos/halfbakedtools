@@ -2048,6 +2048,468 @@
       ]
     },
     {
+      "id": "nhs-hf-chicken-jalfrezi",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Chicken jalfrezi",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/chicken-jalfrezi/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_chicken-jalfrezi.html",
+          "sha256": "ec421a50bc630e628ca5e4fbb261758aef7b50d656482273e868e6445f8d9bc1"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-panjabi-keema",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Panjabi keema",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/panjabi-keema/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_panjabi-keema.html",
+          "sha256": "3b87d79bbd0b546935febb1fa7747a07cbcad73510ce5ec8e2223f6d571bd09b"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-meatballs-and-sauce",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Meatballs and sauce",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/meatballs-and-sauce/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_meatballs-and-sauce.html",
+          "sha256": "ce9454663c01c285d115a90350e87a093145d6a1d66c90f25382a595114f6848"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-fabulous-fish-pie",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Fabulous fish pie",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/fabulous-fish-pie/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_fabulous-fish-pie.html",
+          "sha256": "cc71019dfb32f02f6f18c75f0877b5cbea1af5e0bb126884d72e261b7c2d4551"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-pork-with-apples-and-celery",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Pork with apples and celery",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/pork-with-apples-and-celery/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_pork-with-apples-and-celery.html",
+          "sha256": "d251881d2259c98f6a2cca36cea6d94b7771dfcab9a617ca5395a7309792b36c"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-prawn-jambalaya",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Prawn jambalaya",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/prawn-jambalaya/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_prawn-jambalaya.html",
+          "sha256": "f37fa1e0e917d0b1805cddfaf8b3327a79ce33d3400c09ede76e1c8b08da3967"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-roast-chicken-breast-with-peppers",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Roast chicken breast with peppers",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/roast-chicken-breast-with-peppers/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_roast-chicken-breast-with-peppers.html",
+          "sha256": "a3b0f4e0516a9319d31025bfaabeca64815d03014ada842b337b0e15392aeb2d"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-sweet-and-sour-chicken",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Sweet and sour chicken",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/sweet-and-sour-chicken/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_sweet-and-sour-chicken.html",
+          "sha256": "f003d112bf2fdc686487eecdb74f68969e367f3957277c08e3b647b6ce8abc73"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-turkey-stir-fry",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Turkey stir-fry",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/turkey-stir-fry/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_turkey-stir-fry.html",
+          "sha256": "f5f4ea54d2470c6413e08cd39b2dfef632fafa8357fc11118b9c9e28a8006924"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-slow-cooked-lamb-and-leek-bake",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Slow-cooked lamb and leek bake",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/slow-cooked-lamb-and-leek-bake/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_slow-cooked-lamb-and-leek-bake.html",
+          "sha256": "16b60078476f8a3c22d81473848e2f1bf99349e0bdded8145265455f00131a2b"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-breakfast-burritos",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Breakfast burritos",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/breakfast-burritos/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_breakfast-burritos.html",
+          "sha256": "932ec9a6ecfc43648f65f4a8ee7e5ecceb116b26473c8c53dbb7100f877d78a1"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-tuna-carrot-cheddar-patties",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Tuna, carrot and cheddar patties",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/tuna-carrot-cheddar-patties/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_tuna-carrot-cheddar-patties.html",
+          "sha256": "5bb396015226c92e834b07e08b337b4c68ac49d640192f640cacab4b22ed10ef"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-chicken-and-sweetcorn-soup",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Chunky chicken and sweetcorn soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/chicken-and-sweetcorn-soup/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_chicken-and-sweetcorn-soup.html",
+          "sha256": "93a224b0ac2454ccc2bf71f581aa8e21975a7b74d4f2e5a743a347f5c9ff6fbc"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-veg-mix-with-cheese-sauce",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Veg mix with cheese sauce",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/veg-mix-with-cheese-sauce/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_veg-mix-with-cheese-sauce.html",
+          "sha256": "8eae14cd738be606311374ef3701a40c087f9c62521abcf5ce32890bca2a0322"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-macaroni-and-vegetable-slices",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Mac and veg slices",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/macaroni-and-vegetable-slices/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_macaroni-and-vegetable-slices.html",
+          "sha256": "1ef002364affb494ecf9629b176ef073d6cf79bca80e5b6ff53e17244c7f2670"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-kicking-prawn-salad",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Kicking prawn salad",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/kicking-prawn-salad/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_kicking-prawn-salad.html",
+          "sha256": "d97400a3523931633d216c008491f3c390ccd57e259e3671af102f10789ab539"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-maraq-fahfah-somali-soup",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Maraq fahfah (Somali soup)",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/maraq-fahfah-somali-soup/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_maraq-fahfah-somali-soup.html",
+          "sha256": "42e4a8cd42cbcfc63db08599027306eadcc835372800d3c069e1c60606c43b88"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-cheesy-ham-and-leek-bake",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Cheesy ham and leek bake",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/cheesy-ham-and-leek-bake/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_cheesy-ham-and-leek-bake.html",
+          "sha256": "66576a44ef73db1cedc75bfb853e1f867c94b340af7a30dac44b91fdd07d7d35"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-tasty-tuna-and-sweetcorn-pasta",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Tasty tuna and sweetcorn pasta",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/tasty-tuna-and-sweetcorn-pasta/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_tasty-tuna-and-sweetcorn-pasta.html",
+          "sha256": "197d66b912c32c880fdc5bfdbc830c884fc5e452ff95ea11db5ff70f404ceb23"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-pasta-vegetable-cheese-wedges",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Cheesy veggie wedges",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/pasta-vegetable-cheese-wedges/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_pasta-vegetable-cheese-wedges.html",
+          "sha256": "0fa4bad1f8544fa6375822f1fedabb7d9c228985490fb517c36d234024efcbd6"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-kedgeree-with-a-kick",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Kedgeree with a kick",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/kedgeree-with-a-kick/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_kedgeree-with-a-kick.html",
+          "sha256": "fa1e2deee52f081ff7da62ae97c542b56511a4638046b019efe5cad4d1bda2da"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-homemade-fish-fingers-with-sweet-potato-wedges",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Crunchy fish fingers with wedges",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/homemade-fish-fingers-with-sweet-potato-wedges/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_homemade-fish-fingers-with-sweet-potato-wedges.html",
+          "sha256": "b074c060d6929e03459c312b6a851331e462378a46c195e445cbcead825692ec"
+        }
+      ]
+    },
+    {
       "id": "hc-carrot-ginger-lentil-soup",
       "pre": "Health Canada, Canada's food guide,",
       "title": "Carrot ginger lentil soup",
@@ -2359,6 +2821,132 @@
         {
           "file": "hc-fg_egg-wrap-vegetables.html",
           "sha256": "9a2c1678d7a07e0401edfd338460b448a0d6027515a7c49d54a0b121c359b481"
+        }
+      ]
+    },
+    {
+      "id": "hc-kale-chickpea-curry",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Kale and chickpea curry",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/kale-chickpea-curry.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_kale-chickpea-curry.html",
+          "sha256": "57cb4043737e767fc2c2e0e7ad45eb448b50866f5c3002e32e8d5754ef6ec2d3"
+        }
+      ]
+    },
+    {
+      "id": "hc-chickpea-vegetable-curry",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Chickpea and vegetable curry",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/chickpea-vegetable-curry.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_chickpea-vegetable-curry.html",
+          "sha256": "d6bf5e502c787798966ff67f99d60de6472b40716c0ed3d98e1aecb619c294cd"
+        }
+      ]
+    },
+    {
+      "id": "hc-simple-breakfast-soup",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Simple breakfast soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/simple-breakfast-soup.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_simple-breakfast-soup.html",
+          "sha256": "37ebec0f9ab7ccb625d5df299c4a55019289d4c1d16fc3581d8d265d3a05d5d1"
+        }
+      ]
+    },
+    {
+      "id": "hc-turkey-chili",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Turkey chili",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/turkey-chili.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_turkey-chili.html",
+          "sha256": "76c36d5bb3e0751e57e9c28e131085108f6817883780d38a312ba42987a9cd5b"
+        }
+      ]
+    },
+    {
+      "id": "hc-tofu-masala-curry",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Tofu masala curry",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/tofu-masala-curry.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_tofu-masala-curry.html",
+          "sha256": "915b28d0bc43740be06e4cd13a02679d9771a713588aaddcdc99985c1d6c065c"
+        }
+      ]
+    },
+    {
+      "id": "hc-curried-chickpea-salad",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Curried chickpea salad",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/curried-chickpea-salad.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_curried-chickpea-salad.html",
+          "sha256": "4dcc021ec5ebc8ce5e2440f891359e4d480b97edf9ffc4fd1c203f269de484bb"
         }
       ]
     },

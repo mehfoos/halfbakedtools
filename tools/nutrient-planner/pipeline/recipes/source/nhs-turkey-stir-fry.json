@@ -1,0 +1,168 @@
+{
+  "id": "nhs-turkey-stir-fry",
+  "title": "Turkey stir-fry",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-turkey-stir-fry",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:169731",
+      "grams": 125,
+      "state": "dry",
+      "measure": {
+        "text": "125g dried egg noodles, medium or fine"
+      }
+    },
+    {
+      "food": "usda:169098",
+      "grams": 86,
+      "state": "raw",
+      "measure": {
+        "text": "1 small orange, juiced",
+        "usda": 169098,
+        "portion": "fruit yields",
+        "portionGrams": 86,
+        "count": 1,
+        "assume": "USDA's juice from one orange (86g); size not given in USDA's weight"
+      }
+    },
+    {
+      "food": "usda:172473",
+      "grams": 14.2,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon reduced-salt soy sauce",
+        "usda": 172473,
+        "portion": "tbsp",
+        "portionGrams": 14.2,
+        "count": 1,
+        "assume": "taken as USDA's low-sodium soy sauce"
+      }
+    },
+    {
+      "food": "blend:ciqual-9510",
+      "grams": 8.0,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon cornflour",
+        "usda": 169698,
+        "portion": "cup",
+        "portionGrams": 128,
+        "count": 1,
+        "unit": "tbsp"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 14,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:171098",
+      "alt": [
+        "cofid:18-349"
+      ],
+      "grams": 350,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "350g skinless turkey breast, cut into strips",
+        "assume": "taken as USDA's raw turkey breast, meat only"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 75,
+      "state": "raw",
+      "measure": {
+        "text": "5 spring onions, thinly sliced",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 5,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 pepper, any colour, deseeded and thinly sliced",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "colour not given: red; size not given: medium"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 61,
+      "state": "raw",
+      "measure": {
+        "text": "1 carrot, cut into thin strips",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:celery",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 celery sticks, thinly sliced",
+        "usda": 169988,
+        "portion": "stalk, medium (7-1/2\" - 8\" long)",
+        "portionGrams": 40,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 40,
+      "state": "raw",
+      "measure": {
+        "text": "1 handfuls mushrooms (cup or button), sliced",
+        "count": 1,
+        "rule": "handful",
+        "assume": "cup or button mushrooms taken as white mushrooms"
+      }
+    }
+  ],
+  "steps": [
+    "Soak the noodles in boiling water for about 6 minutes, or as the pack says.",
+    "Mix the orange juice, soy sauce and cornflour until smooth and set aside. Heat the oil in a wok or very large frying pan.",
+    "Stir-fry the turkey briskly for 3 to 4 minutes, add the spring onions, pepper, carrot, celery and mushrooms and stir-fry over a high heat for 3 to 4 minutes more until the turkey is cooked; the vegetables should stay crisp.",
+    "Stir the orange mixture, add it and cook for a few moments until thickened, then add the drained noodles and serve at once."
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

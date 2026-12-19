@@ -1,0 +1,96 @@
+{
+  "id": "nhs-fish-fingers-sweet-potato-wedges",
+  "title": "Crunchy fish fingers with wedges",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-homemade-fish-fingers-with-sweet-potato-wedges",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 56,
+      "state": "as sold",
+      "measure": {
+        "text": "4 tablespoons vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "count": 4,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "cofid:13-463",
+      "alt": [
+        "usda:168482"
+      ],
+      "grams": 520,
+      "state": "raw",
+      "measure": {
+        "text": "4 medium-sized sweet potatoes, scrubbed clean, halved and each half cut into 4 wedges",
+        "usda": 168482,
+        "portion": "sweetpotato, 5\" long",
+        "portionGrams": 130,
+        "count": 4,
+        "assume": "medium-sized taken as USDA's 5-inch sweet potato (130g)"
+      }
+    },
+    {
+      "food": "usda:175129",
+      "grams": 500,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "500g pollock, cod, skinless haddock or similar white fish",
+        "assume": "taken as USDA's raw Atlantic pollock (the first named)"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 44,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "1 egg",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:174928",
+      "alt": [
+        "ciqual:7500"
+      ],
+      "grams": 100,
+      "state": "as sold",
+      "measure": {
+        "text": "100g dried golden breadcrumbs"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 200,
+      "state": "raw",
+      "measure": {
+        "text": "200g frozen peas, or frozen mixed veg"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oven to 200C (180C fan, gas 6). Toss the wedges with 2 tablespoons of the oil in a roasting tin, season with pepper and bake for 45 minutes.",
+    "Grease a baking tray with a little of the oil. Beat the egg with 3 tablespoons of cold water in a shallow dish and put the breadcrumbs on a plate.",
+    "Cut the fish into even fingers, season with pepper, dip in the egg, roll in the breadcrumbs and lay them on the tray.",
+    "After 25 minutes turn the wedges and put the fish in the oven for 20 minutes until crisp and golden. Cook the peas in a little boiling water for the last 5 minutes, drain and serve together."
+  ],
+  "notCounted": [
+    {
+      "text": "1 teaspoon ground black pepper",
+      "why": "spice"
+    }
+  ]
+}

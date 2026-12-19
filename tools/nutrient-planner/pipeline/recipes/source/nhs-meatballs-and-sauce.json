@@ -1,0 +1,135 @@
+{
+  "id": "nhs-meatballs-and-sauce",
+  "title": "Meatballs and sauce",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-meatballs-and-sauce",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 medium onion, finely chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 6,
+      "state": "raw",
+      "measure": {
+        "text": "2 garlic cloves, finely chopped",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 2
+      }
+    },
+    {
+      "food": "usda:171790",
+      "grams": 200,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "200g any type of mince (lean if possible)",
+        "assume": "kind not given: taken as USDA's 95% lean beef mince"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 14,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon olive or sunflower oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "count": 1,
+        "assume": "oil taken as rapeseed oil, as in the site's other recipes"
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tin chopped tomatoes (400g)"
+      }
+    },
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 200,
+      "state": "dry",
+      "measure": {
+        "text": "200g any type of dried pasta, like fusilli",
+        "assume": "taken as dried pasta, weighed dry"
+      }
+    },
+    {
+      "food": "usda:169251",
+      "alt": [
+        "cofid:13-505",
+        "cnf:2399",
+        "afcd:f005946"
+      ],
+      "grams": 200,
+      "state": "raw",
+      "measure": {
+        "text": "200g mushrooms, sliced",
+        "assume": "closed-cup mushrooms taken as white mushrooms"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 pepper, any colour, chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "colour not given: red; size not given: medium"
+      }
+    }
+  ],
+  "steps": [
+    "Mix some of the onion and garlic into the mince and shape it into small balls, about half the size of a golf ball.",
+    "Brown the meatballs all over in the oil in a non-stick frying pan, then lift them out.",
+    "Soften the rest of the onion in the pan for 2 to 3 minutes, add the rest of the garlic for 1 minute, then add the tomatoes, purée (if using), herbs, mushrooms and pepper with 150ml water. Bring to the boil, add the meatballs, cover and simmer for 30 minutes.",
+    "About 10 minutes before serving, cook the pasta in plenty of boiling water, drain and serve with the meatballs and sauce."
+  ],
+  "notCounted": [
+    {
+      "text": "2 teaspoons dried mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "2 tablespoons tomato purée (optional)",
+      "why": "optional in the recipe"
+    }
+  ]
+}

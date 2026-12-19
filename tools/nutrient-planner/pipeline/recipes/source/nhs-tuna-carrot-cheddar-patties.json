@@ -1,0 +1,115 @@
+{
+  "id": "nhs-tuna-carrot-cheddar-patties",
+  "title": "Tuna, carrot and cheddar patties",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-tuna-carrot-cheddar-patties",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:173709",
+      "grams": 330,
+      "state": "as sold",
+      "measure": {
+        "text": "2 cans tuna in water, drained",
+        "usda": 173709,
+        "portion": "can",
+        "portionGrams": 165,
+        "count": 2,
+        "assume": "size not given: USDA's drained weight of a can of light tuna in water (165g); UK tins often hold less"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 122,
+      "state": "raw",
+      "measure": {
+        "text": "2 carrots, grated",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, finely chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "cofid:11-1145",
+      "grams": 100,
+      "state": "as sold",
+      "measure": {
+        "text": "100g white or wholemeal breadcrumbs",
+        "assume": "fresh breadcrumbs taken as white bread (the first named)"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 44,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "1 egg, beaten",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 50,
+      "state": "as sold",
+      "measure": {
+        "text": "50g reduced-fat mature cheddar cheese, grated",
+        "assume": "taken as half-fat Cheddar"
+      }
+    },
+    {
+      "food": "blend:lettuce",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 handfuls lettuce leaves, to serve",
+        "count": 2,
+        "rule": "handful",
+        "assume": "lettuce taken as cos"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oven to 200C (180C fan, gas 6) and grease a large baking sheet with a little vegetable oil.",
+    "Mash the tuna in a large bowl with a fork, then mix in the carrots, onion, breadcrumbs, egg, cheese and herbs, and season with pepper.",
+    "Shape into 6 patties, put them on the baking sheet and bake for 20 to 25 minutes until golden brown. Cool for a few minutes and serve on the lettuce."
+  ],
+  "notCounted": [
+    {
+      "text": "1 tablespoons fresh parsley or coriander, chopped",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

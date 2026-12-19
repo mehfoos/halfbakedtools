@@ -1,0 +1,146 @@
+{
+  "id": "nhs-slow-cooked-lamb-leek-bake",
+  "title": "Slow-cooked lamb and leek bake",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-slow-cooked-lamb-and-leek-bake",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:172508",
+      "grams": 350,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "350g lamb neck fillet, trimmed and chopped into bite-sized chunks",
+        "assume": "neck fillet taken as USDA's raw lean lamb for stew (leg and shoulder); USDA has no neck cut"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 150,
+      "state": "raw",
+      "measure": {
+        "text": "1 large onion, peeled and chopped",
+        "usda": 170000,
+        "portion": "large",
+        "portionGrams": 150,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:169246",
+      "alt": [
+        "cofid:13-624"
+      ],
+      "grams": 89,
+      "state": "raw",
+      "measure": {
+        "text": "1 leek, sliced",
+        "usda": 169246,
+        "portion": "leek",
+        "portionGrams": 89,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 122,
+      "state": "raw",
+      "measure": {
+        "text": "2 carrots, peeled and sliced",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:frida-1799",
+      "grams": 100,
+      "state": "dry",
+      "measure": {
+        "text": "100g dried red lentils"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 50,
+      "state": "raw",
+      "measure": {
+        "text": "50g frozen peas"
+      }
+    },
+    {
+      "food": "cofid:13-531",
+      "grams": 32,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tablespoons tomato purée",
+        "usda": 170459,
+        "portion": "tbsp",
+        "portionGrams": 16,
+        "count": 2,
+        "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+      }
+    },
+    {
+      "food": "usda:170026",
+      "alt": [
+        "cofid:13-489"
+      ],
+      "grams": 400,
+      "state": "raw",
+      "measure": {
+        "text": "400g potatoes, washed and thinly sliced"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oven to 180C (160C fan, gas 4). Brown the lamb in the oil in a large flameproof casserole for 3 to 4 minutes.",
+    "Add the onion, leek, carrots, lentils, peas, stock, tomato purée, cumin and paprika, season with pepper, stir and bring to the boil, then take off the heat.",
+    "Cover the top with overlapping potato slices. Cover and bake for 75 minutes, taking the lid off for the last 30 minutes to brown the potatoes. Leave to stand for 5 minutes before serving."
+  ],
+  "notCounted": [
+    {
+      "text": "750ml reduced-salt vegetable or chicken stock",
+      "why": "stock: no table holds made-up stock; chicken or vegetable not chosen",
+      "diet": "meat"
+    },
+    {
+      "text": "1 teaspoon ground cumin",
+      "why": "spice"
+    },
+    {
+      "text": "1 teaspoon ground paprika",
+      "why": "spice"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

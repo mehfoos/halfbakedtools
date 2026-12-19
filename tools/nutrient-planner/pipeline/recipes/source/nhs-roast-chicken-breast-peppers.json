@@ -1,0 +1,144 @@
+{
+  "id": "nhs-roast-chicken-breast-peppers",
+  "title": "Roast chicken breast with peppers",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-roast-chicken-breast-with-peppers",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170026",
+      "alt": [
+        "cofid:13-489"
+      ],
+      "grams": 1476,
+      "state": "raw",
+      "measure": {
+        "text": "4 baking potatoes, scrubbed",
+        "usda": 170026,
+        "portion": "Potato large (3\" to 4-1/4\" dia)",
+        "portionGrams": 369,
+        "count": 4,
+        "assume": "baking potato taken as USDA's large potato"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, peeled and sliced",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 red pepper, deseeded and cut into strips",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u169383",
+      "alt": [
+        "cofid:13-526"
+      ],
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 yellow pepper, deseeded and cut into strips",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: weighed as USDA's medium red pepper (USDA weighs only a large yellow pepper)"
+      }
+    },
+    {
+      "food": "blend:u169761",
+      "grams": 30,
+      "state": "as sold",
+      "measure": {
+        "text": "30g plain flour"
+      }
+    },
+    {
+      "food": "usda:171077",
+      "grams": 1088,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "4 skinless, boneless uncooked chicken breasts",
+        "usda": 171077,
+        "portion": "piece",
+        "portionGrams": 272,
+        "count": 4,
+        "assume": "size not given: USDA's only weight for one raw skinless breast (272g); UK breasts are often smaller"
+      }
+    },
+    {
+      "food": "cofid:13-502",
+      "grams": 500,
+      "state": "raw",
+      "measure": {
+        "text": "500g (or one head) broccoli, broken into florets"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oven to 190C (170C fan, gas 5) and put the potatoes on the top shelf to bake.",
+    "Stir-fry the onion and peppers in the oil in a flameproof casserole over a high heat for about 3 minutes until softened.",
+    "Mix the paprika, herbs, flour and some pepper on a plate, coat each chicken breast on both sides and lay them on the vegetables. Pour in the stock and cover.",
+    "Once the potatoes have baked for 30 minutes, put the casserole in the oven for 35 minutes. For the last 10 minutes, boil the broccoli for 8 to 10 minutes, drain and serve with the chicken and potatoes."
+  ],
+  "notCounted": [
+    {
+      "text": "3 teaspoons mild paprika",
+      "why": "spice"
+    },
+    {
+      "text": "2 teaspoons dried oregano or mixed herbs",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "300ml reduced-salt vegetable or chicken stock",
+      "why": "stock: no table holds made-up stock; chicken or vegetable not chosen",
+      "diet": "meat"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "hc-kale-chickpea-curry",
+  "title": "Kale and chickpea curry",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-kale-chickpea-curry",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 28.4,
+      "state": "as sold",
+      "measure": {
+        "text": "30 mL (2 tbsp) vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 30,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 6,
+      "state": "raw",
+      "measure": {
+        "text": "2 cloves garlic, peeled and thinly sliced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 2
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 onion, peeled and thinly sliced",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:168421",
+      "grams": 66.6,
+      "state": "raw",
+      "measure": {
+        "text": "750 mL (3 cups) kale, stems removed and finely chopped, leaves roughly torn",
+        "usda": 168421,
+        "portion": "cup",
+        "portionGrams": 21,
+        "ml": 750
+      }
+    },
+    {
+      "food": "usda:173800",
+      "grams": 309.4,
+      "state": "as sold",
+      "measure": {
+        "text": "1 can (540 mL/19 oz) no salt added chickpeas, drained and rinsed",
+        "tin": {
+          "ml": 540,
+          "cup": {
+            "usda": 175206,
+            "portion": "cup",
+            "grams": 240
+          },
+          "drained": {
+            "usda": 173800,
+            "portion": "can drained",
+            "grams": 253
+          },
+          "total": {
+            "usda": 175206,
+            "portion": "can (total can contents)",
+            "grams": 448
+          }
+        },
+        "assume": "a tin sized in mL: USDA's cup weight of the tinned food with its liquid, then USDA's drained share for chickpeas (253 g of 448 g)"
+      }
+    },
+    {
+      "food": "cofid:14-890",
+      "alt": [
+        "usda:170173"
+      ],
+      "grams": 95.5,
+      "state": "as sold",
+      "measure": {
+        "text": "100 mL (⅓ cup + 1 tbsp) light coconut milk",
+        "usda": 170173,
+        "portion": "cup",
+        "portionGrams": 226,
+        "ml": 100,
+        "assume": "light coconut milk taken as CoFID's reduced-fat coconut milk, weighed with USDA's coconut milk cup"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oil in a pan over a medium-high heat, add the chili, garlic and cumin seeds for 15 to 20 seconds, then the onion and kale stems for about 1 minute until the onion softens; add the kale leaves and cook until wilted.",
+    "Stir in the coriander, turmeric and cayenne, add the chickpeas and 250 mL (1 cup) of water and cook for 5 minutes.",
+    "Add the coconut milk, simmer for 5 minutes more and serve."
+  ],
+  "notCounted": [
+    {
+      "text": "1 green chili, thinly sliced",
+      "why": "seasoning"
+    },
+    {
+      "text": "5 mL (1 tsp) cumin seeds",
+      "why": "spice"
+    },
+    {
+      "text": "5 mL (1 tsp) ground coriander",
+      "why": "spice"
+    },
+    {
+      "text": "2 mL (½ tsp) turmeric powder",
+      "why": "spice"
+    },
+    {
+      "text": "2 mL (½ tsp) cayenne powder",
+      "why": "spice"
+    },
+    {
+      "text": "Salt to taste",
+      "why": "to taste: no amount given"
+    }
+  ]
+}

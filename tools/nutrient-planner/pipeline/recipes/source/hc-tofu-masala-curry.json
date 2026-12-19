@@ -1,0 +1,146 @@
+{
+  "id": "hc-tofu-masala-curry",
+  "title": "Tofu masala curry",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-tofu-masala-curry",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 14.2,
+      "state": "as sold",
+      "measure": {
+        "text": "15 mL (1 tbsp) vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 15,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 onion, chopped",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 24,
+      "state": "raw",
+      "measure": {
+        "text": "8 cloves garlic, minced",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 8
+      }
+    },
+    {
+      "food": "usda:169231",
+      "alt": [
+        "cofid:13-890"
+      ],
+      "grams": 12.2,
+      "state": "raw",
+      "measure": {
+        "text": "30 ml (2 tbsp) minced ginger",
+        "usda": 169231,
+        "portion": "tsp",
+        "portionGrams": 2,
+        "ml": 30
+      }
+    },
+    {
+      "food": "usda:170051",
+      "alt": [
+        "cofid:13-530"
+      ],
+      "grams": 807.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 can (796 mL/28 oz) diced tomatoes",
+        "usda": 170051,
+        "portion": "cup",
+        "portionGrams": 240,
+        "ml": 796,
+        "assume": "a tin sized in mL, weighed with USDA's cup weight of tinned tomatoes in juice"
+      }
+    },
+    {
+      "food": "usda:170173",
+      "grams": 81.2,
+      "state": "as sold",
+      "measure": {
+        "text": "85 mL (⅓ cup) coconut milk",
+        "usda": 170173,
+        "portion": "cup",
+        "portionGrams": 226,
+        "ml": 85
+      }
+    },
+    {
+      "food": "usda:174290",
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "1 package (400 g/14 oz) extra firm tofu, diced"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oil in a large pot and cook the onion for 2 to 3 minutes until translucent, then stir in the garlic, ginger, spices and salt for 1 minute.",
+    "Add the tomatoes, water and coconut milk and simmer for 20 minutes to thicken.",
+    "Blend the sauce until smooth, stir in the tofu gently and simmer for 5 minutes."
+  ],
+  "notCounted": [
+    {
+      "text": "10 mL (2 tsp) cumin",
+      "why": "spice"
+    },
+    {
+      "text": "10 mL (2 tsp) paprika",
+      "why": "spice"
+    },
+    {
+      "text": "10 mL (2 tsp) chili powder",
+      "why": "spice"
+    },
+    {
+      "text": "10 mL (2 tsp) Garam masala",
+      "why": "spice"
+    },
+    {
+      "text": "10 mL (2 tsp) coriander",
+      "why": "spice"
+    },
+    {
+      "text": "2 mL (½ tsp) salt",
+      "why": "seasoning"
+    },
+    {
+      "text": "250 mL (1 cup) water",
+      "why": "water"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "id": "nhs-fabulous-fish-pie",
+  "title": "Fabulous fish pie",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-fabulous-fish-pie",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170026",
+      "alt": [
+        "cofid:13-489"
+      ],
+      "grams": 700,
+      "state": "raw",
+      "measure": {
+        "text": "700g potatoes, peeled and chopped"
+      }
+    },
+    {
+      "food": "blend:u173441",
+      "grams": 438.3,
+      "state": "as sold",
+      "measure": {
+        "text": "425ml 1%-fat milk",
+        "usda": 173441,
+        "portion": "cup",
+        "portionGrams": 244,
+        "ml": 425
+      }
+    },
+    {
+      "food": "cofid:12-504",
+      "grams": 25,
+      "state": "as sold",
+      "measure": {
+        "text": "25g lower-fat spread",
+        "assume": "lower-fat spread taken as CoFID's reduced-fat spread (41-62%)"
+      }
+    },
+    {
+      "food": "blend:u169761",
+      "grams": 25,
+      "state": "as sold",
+      "measure": {
+        "text": "25g plain flour"
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g frozen peas"
+      }
+    },
+    {
+      "food": "usda:175129",
+      "grams": 300,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "300g coley, pollock or other fish fillets",
+        "assume": "taken as USDA's raw Atlantic pollock (coley)"
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 25,
+      "state": "as sold",
+      "measure": {
+        "text": "25g reduced-fat mature cheddar, grated",
+        "assume": "taken as half-fat Cheddar"
+      }
+    }
+  ],
+  "steps": [
+    "Boil the potatoes for 15 to 20 minutes until tender, drain and mash with 2 tablespoons of the milk. Heat the oven to 200C (180C fan, gas 6).",
+    "Put the rest of the milk, the spread and the flour in a saucepan and bring to the boil over a medium heat, whisking all the time, until the sauce bubbles and thickens. Stir in the parsley (if using) and peas, season with pepper and take off the heat.",
+    "Put the fish chunks in an ovenproof dish, pour the sauce over, spread the mash on top and sprinkle with the cheese.",
+    "Bake in the centre of the oven for 25 to 30 minutes until golden brown on top."
+  ],
+  "notCounted": [
+    {
+      "text": "2 tablespoons fresh parsley, chopped",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "hc-chickpea-vegetable-curry",
+  "title": "Chickpea and vegetable curry",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-chickpea-vegetable-curry",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170924",
+      "alt": [
+        "cnf:183"
+      ],
+      "grams": 19.2,
+      "state": "as sold",
+      "measure": {
+        "text": "45 mL (3 tbsp) curry powder",
+        "usda": 170924,
+        "portion": "tbsp",
+        "portionGrams": 6.3,
+        "ml": 45
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 55.0,
+      "state": "raw",
+      "measure": {
+        "text": "½ yellow onion, cut in quarters",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 0.5,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 9,
+      "state": "raw",
+      "measure": {
+        "text": "3 cloves garlic",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 3
+      }
+    },
+    {
+      "food": "blend:celery",
+      "grams": 40,
+      "state": "raw",
+      "measure": {
+        "text": "1 stalk of celery",
+        "usda": 169988,
+        "portion": "stalk, medium (7-1/2\" - 8\" long)",
+        "portionGrams": 40,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170427",
+      "alt": [
+        "ciqual:20085"
+      ],
+      "grams": 37.8,
+      "state": "raw",
+      "measure": {
+        "text": "60 mL (¼ cup) diced green bell pepper",
+        "usda": 170427,
+        "portion": "cup, chopped",
+        "portionGrams": 149,
+        "ml": 60
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 123,
+      "state": "raw",
+      "measure": {
+        "text": "1 tomato, cut in half",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:173800",
+      "grams": 309.4,
+      "state": "as sold",
+      "measure": {
+        "text": "1 can (540 mL/19 oz) no salt added chickpeas, drained and rinsed",
+        "tin": {
+          "ml": 540,
+          "cup": {
+            "usda": 175206,
+            "portion": "cup",
+            "grams": 240
+          },
+          "drained": {
+            "usda": 173800,
+            "portion": "can drained",
+            "grams": 253
+          },
+          "total": {
+            "usda": 175206,
+            "portion": "can (total can contents)",
+            "grams": 448
+          }
+        },
+        "assume": "a tin sized in mL: USDA's cup weight of the tinned food with its liquid, then USDA's drained share for chickpeas (253 g of 448 g)"
+      }
+    },
+    {
+      "food": "usda:169986",
+      "alt": [
+        "cofid:13-512"
+      ],
+      "grams": 226.1,
+      "state": "raw",
+      "measure": {
+        "text": "500 mL (2 cups) cauliflower, cut in bite-sized pieces",
+        "usda": 169986,
+        "portion": "cup chopped (1/2\" pieces)",
+        "portionGrams": 107,
+        "ml": 500
+      }
+    },
+    {
+      "food": "cofid:13-527",
+      "grams": 141.6,
+      "state": "raw",
+      "measure": {
+        "text": "250 mL (1 cup) frozen peas, thawed",
+        "usda": 170016,
+        "portion": "cup",
+        "portionGrams": 134,
+        "ml": 250
+      }
+    }
+  ],
+  "steps": [
+    "Mix the curry powder with 45 mL (3 tbsp) of the water to a loose paste.",
+    "Purée a quarter of the onion with the garlic, celery, green pepper and half the tomato; dice the rest of the onion and tomato.",
+    "Cook the curry paste for about 30 seconds in a lightly oiled large non-stick pan over a medium-high heat, add the purée and the diced onion and tomato, lower the heat to medium and cook for 10 minutes, stirring often.",
+    "Add 375 mL (1 ½ cups) of water, the garam masala and salt and simmer, covered, on a medium-low heat for 10 minutes.",
+    "Raise the heat, add the chickpeas and cauliflower and cook until the cauliflower is done as you like it, then stir in the peas to warm through."
+  ],
+  "notCounted": [
+    {
+      "text": "420 mL (1 ½ cups + 3 tbsp) water, divided",
+      "why": "water"
+    },
+    {
+      "text": "5 mL (1 tsp) garam masala",
+      "why": "spice"
+    },
+    {
+      "text": "2.5 mL (½ tsp) salt",
+      "why": "seasoning"
+    }
+  ]
+}

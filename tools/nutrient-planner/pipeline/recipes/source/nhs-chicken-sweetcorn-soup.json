@@ -1,0 +1,119 @@
+{
+  "id": "nhs-chicken-sweetcorn-soup",
+  "title": "Chunky chicken and sweetcorn soup",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-chicken-and-sweetcorn-soup",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:12-504",
+      "grams": 15,
+      "state": "as sold",
+      "measure": {
+        "text": "15g lower-fat spread",
+        "assume": "lower-fat spread taken as CoFID's reduced-fat spread (41-62%)"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small onion, finely chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "usda:170026",
+      "alt": [
+        "cofid:13-489"
+      ],
+      "grams": 250,
+      "state": "raw",
+      "measure": {
+        "text": "250g potatoes, scrubbed and chopped into small chunks"
+      }
+    },
+    {
+      "food": "cofid:13-622",
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g sweetcorn (fresh or tinned)",
+        "assume": "fresh (the first named)"
+      }
+    },
+    {
+      "food": "blend:chicken-breast",
+      "grams": 100,
+      "state": "cooked",
+      "measure": {
+        "text": "100g cooked chicken, chopped",
+        "assume": "taken as roast chicken breast"
+      }
+    },
+    {
+      "food": "blend:milk",
+      "grams": 311.9,
+      "state": "as sold",
+      "measure": {
+        "text": "300ml semi-skimmed milk",
+        "usda": 172205,
+        "portion": "cup",
+        "portionGrams": 246,
+        "ml": 300
+      }
+    },
+    {
+      "food": "blend:ciqual-9510",
+      "grams": 16.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 tablespoons cornflour, mixed with 2 tablespoons cold water",
+        "usda": 169698,
+        "portion": "cup",
+        "portionGrams": 128,
+        "count": 2,
+        "unit": "tbsp"
+      }
+    }
+  ],
+  "steps": [
+    "Melt the spread in a large saucepan and cook the onion gently for 2 to 3 minutes until starting to soften.",
+    "Add the potatoes and stock, bring to the boil and simmer, part-covered, for about 20 minutes until the potatoes are tender.",
+    "Add the sweetcorn (drained if tinned), milk and chicken and cook gently for 3 or 4 minutes, stirring often.",
+    "Stir in the cornflour mixture until thickened, add the parsley and cook for a few moments more. Serve with the rolls, if having."
+  ],
+  "notCounted": [
+    {
+      "text": "600ml reduced-salt vegetable stock",
+      "why": "stock: no table holds made-up stock",
+      "diet": "vegan"
+    },
+    {
+      "text": "2 tablespoons fresh parsley, chopped",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    },
+    {
+      "text": "4 wholemeal rolls (optional)",
+      "why": "optional in the recipe"
+    }
+  ]
+}
