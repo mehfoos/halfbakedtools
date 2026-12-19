@@ -23,8 +23,9 @@ interface Props {
   // The "worried" box: link for "Who says this", and the wording for toddlers (default: the crying point, for babies).
   worriedWho?: string;
   worriedChild?: boolean;
+  worriedTeen?: boolean;
 }
-const { band, topics: TOPICS, page, flags: FLAGS, lastChecked: LAST_CHECKED, helpException = "the point on a very sleepy newborn in this theme", worriedWho = "#crying-P2", worriedChild = false } = Astro.props;
+const { band, topics: TOPICS, page, flags: FLAGS, lastChecked: LAST_CHECKED, helpException = "the point on a very sleepy newborn in this theme", worriedWho = "#crying-P2", worriedChild = false, worriedTeen = false } = Astro.props;
 const topicOf = (title: string) => TOPICS.find((t) => t.title === title)!;
 const { cite } = referencesFor(references);
 const multiTopic = TOPICS.length > 1;
@@ -71,7 +72,7 @@ const errorUrl = site.issueUrl("", `Parenting Advice Finder: error on ${band.tit
     })}
   </nav>
 
-  <div class="worried-gap"><Worried who={worriedWho} child={worriedChild} /></div>
+  <div class="worried-gap"><Worried who={worriedWho} child={worriedChild} teen={worriedTeen} /></div>
 
   <p class="toc-group sans">Everyday advice</p>
   <nav class="toc sans" aria-label="Everyday advice">
