@@ -33,8 +33,14 @@ export const toolBySlug = (slug: string) => {
 export const pageHref = (base: string, t: Tool, page: string) =>
   `${base}tools/${t.slug}/${page === "index" ? "" : page + "/"}`;
 
-export const STATUS_LABEL: Record<Tool["status"], string> = {
-  alpha: "Early version",
-  beta: "Beta",
-  stable: "Stable",
+/** The one definition of the status labels: shown on every tool, and explained on the About page. Each tool's
+ * label is set only in its tool.json. */
+export const STATUS: Record<Tool["status"], { label: string; meaning: string }> = {
+  alpha: { label: "Early version", meaning: "still being built or changing often; some results or data not yet checked." },
+  beta: { label: "Beta", meaning: "the main features are in place and change less often; data and results checked, with the gaps that remain listed on its methods page." },
+  stable: { label: "Stable", meaning: "checked, with no known gaps left open; expected to change little." },
 };
+
+export const STATUS_LABEL = Object.fromEntries(
+  Object.entries(STATUS).map(([k, v]) => [k, v.label]),
+) as Record<Tool["status"], string>;
