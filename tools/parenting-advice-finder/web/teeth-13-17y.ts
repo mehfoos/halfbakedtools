@@ -22,7 +22,8 @@ import type { ThemeId } from "./themes.ts";
 import { helpers, type Body as BodyOf, type Point as PointOf, type TopicModule } from "./points.ts";
 
 export type BodyCode =
-  | "NHS" | "HSE" | "AAP" | "RCN" | "AEP" | "1177" | "KH";
+  | "NHS" | "HSE" | "AAP" | "RCN" | "AEP" | "1177" | "HPB"
+  | "KH";
 export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
@@ -33,6 +34,7 @@ export const BODIES: Body[] = [
   { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-tooth-decay", "rcn-teen-dental-care"] },
   { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-cepillado-dientes"] },
   { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-friska-tander", "se-1177-borsta-tander"] },
+  { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-dental-checkups-teens"] },
   { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-teeth-5-to-18"] },
 ];
 
@@ -65,7 +67,7 @@ export const POINTS: Point[] = [
   {"id": "F2", "section": "food", "text": "Keep to regular meals and a few snacks a day, so the teeth get a rest in between.", "says": {"RCN": ["rcn-tooth-decay"], "1177": ["se-1177-friska-tander"], "KH": ["kidshealth-teeth-5-to-18"]}, "range": {"1177": "no age given"}, "detail": {"RCN": "Leave 1½ to 2 hours between meals and snacks.", "1177": "Breakfast, lunch and dinner, and 1 to 3 snacks. Avoid nibbling to pass the time or for comfort.", "KH": "Limit snacks to 2 to 3 times a day."}},
   {"id": "F7", "section": "food", "text": "Water is the best drink for teeth.", "says": {"HSE": ["hse-childs-teeth"], "AAP": ["aap-teen-dental-risks"], "RCN": ["rcn-tooth-decay"], "1177": ["se-1177-friska-tander"], "KH": ["kidshealth-teeth-5-to-18"]}, "range": {"HSE": "no age given", "AAP": "no age given", "1177": "no age given"}, "detail": {"HSE": "Milk or plain water.", "AAP": "Plain, still water with no added sugar.", "1177": "Milk or water with meals.", "KH": "Water and plain milk."}},
   {"id": "SV1", "section": "food", "text": "Smoking and vaping are bad for teeth and gums.", "says": {"AAP": ["aap-teen-dental-risks"], "RCN": ["rcn-teen-dental-care"]}, "range": {"AAP": "no age given"}, "detail": {"AAP": "Vaping, tobacco, nicotine and cannabis can cause dry mouth, gum irritation, stained teeth, bad breath and more tooth decay.", "RCN": "So are alcohol and other drugs."}},
-  {"id": "V1", "section": "dentist", "text": "Take your teen for regular dental check-ups.", "says": {"NHS": ["nhs-childrens-teeth"], "HSE": ["hse-childs-teeth"], "AAP": ["aap-teen-dental-risks"], "RCN": ["rcn-tooth-decay", "rcn-teen-dental-care"], "KH": ["kidshealth-teeth-5-to-18"]}, "range": {"NHS": "no age given", "HSE": "no age given", "AAP": "no age given"}, "detail": {"NHS": "As often as the dentist advises.", "AAP": "Check-ups and cleanings twice a year.", "RCN": "Even if their teeth seem healthy. Dentists usually recommend every 6 to 12 months."}},
+  {"id": "V1", "section": "dentist", "text": "Take your teen for regular dental check-ups.", "says": {"NHS": ["nhs-childrens-teeth"], "HSE": ["hse-childs-teeth"], "AAP": ["aap-teen-dental-risks"], "RCN": ["rcn-tooth-decay", "rcn-teen-dental-care"], "HPB": ["hpb-dental-checkups-teens"], "KH": ["kidshealth-teeth-5-to-18"]}, "range": {"NHS": "no age given", "HSE": "no age given", "AAP": "no age given", "HPB": "no age given"}, "detail": {"NHS": "As often as the dentist advises.", "AAP": "Check-ups and cleanings twice a year.", "RCN": "Even if their teeth seem healthy. Dentists usually recommend every 6 to 12 months.", "HPB": "Singapore's school dental service gives free check-ups in Secondary 1 and 3; parents sign a consent form to enrol."}},
   {"id": "V5", "section": "dentist", "text": "Ask your dentist about sealants on the chewing surfaces of the back teeth: they help protect them from decay.", "says": {"NHS": ["nhs-childrens-teeth"], "RCN": ["rcn-teen-dental-care"]}, "range": {"NHS": "no age given"}},
   {"id": "M1", "section": "injuries", "text": "Make sure your teen wears a mouthguard for contact sports, to protect their teeth.", "says": {"AAP": ["aap-teen-dental-risks"], "KH": ["kidshealth-teeth-5-to-18"]}, "safety": true, "range": {"AAP": "no age given"}, "detail": {"AAP": "Every time, in practice and games, and for activities such as skateboarding, gymnastics and biking too. A custom-fitted guard from a dentist protects best.", "KH": "It protects the teeth and gums."}},
   {"id": "I1", "section": "injuries", "text": "If an adult tooth is knocked out, get your teen and the tooth to a dentist or emergency department as quickly as possible.", "says": {"AAP": ["aap-teen-dental-risks"], "KH": ["kidshealth-teeth-5-to-18"]}, "safety": true, "range": {"AAP": "no age given"}, "detail": {"AAP": "Keep the tooth in saliva or milk.", "KH": "Put the tooth back in its socket if you can. If you can't, keep it moist in your teen's mouth next to the cheek, or in a cup of milk."}},
@@ -122,7 +124,7 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "F2": {"RCN": [[0, 216]], "1177": [null], "KH": [[60, 228]]},
   "F7": {"HSE": [null], "AAP": [null], "RCN": [[0, 216]], "1177": [null], "KH": [[60, 228]]},
   "SV1": {"AAP": [null], "RCN": [[144, 216]]},
-  "V1": {"NHS": [null], "HSE": [null], "AAP": [null], "RCN": [[0, 216], [144, 216]], "KH": [[60, 228]]},
+  "V1": {"NHS": [null], "HSE": [null], "AAP": [null], "RCN": [[0, 216], [144, 216]], "HPB": [null], "KH": [[60, 228]]},
   "V5": {"NHS": [null], "RCN": [[144, 216]]},
   "M1": {"AAP": [null], "KH": [[60, 228]]},
   "I1": {"AAP": [null], "KH": [[60, 228]]},

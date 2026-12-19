@@ -15872,6 +15872,28 @@
       ]
     },
     {
+      "id": "hpb-developing-healthy-habits-teens",
+      "pre": "Health Promotion Board,",
+      "title": "Developing Healthy Habits - A Guide for Teens",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 17 Jun. 2026.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/personal-care/dont-let-baby-fat-follow-you-to-adulthood",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on being active; eating and body image, 13-17 years (first pass and independent check, 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_developing-healthy-habits-teens.mhtml",
+          "sha256": "88768a1fc0755efa399bb2948be40fa0482862f54697bb4e03c31f0b3fcbbe74"
+        }
+      ]
+    },
+    {
       "id": "rcn-body-image-teens",
       "pre": "Raising Children Network,",
       "title": "How to promote a positive body image in your child: 9-18 years",
@@ -16550,6 +16572,28 @@
         {
           "file": "aep_educacion-sexual-adolescentes.html",
           "sha256": "cf6cc164431f885423d8b661cc56a88a4e349eabf6923b14787ef6374023231b"
+        }
+      ]
+    },
+    {
+      "id": "hpb-talk-teen-sex-sexuality",
+      "pre": "Health Promotion Board,",
+      "title": "\"The Talk\": What to say to your Teen about Sex and Sexuality",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 15 Nov. 2022.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/child-and-teens-health/talking-to-teen-about-sex-and-sexuality",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the 13-17 years page, When to get help (a signpost on sex, relationships and consent, not restated; 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_talk-teen-sex-sexuality.mhtml",
+          "sha256": "0459ffd4f609a0bc1f4599c7cfbd1d0a9ad0c8a19ce1fa6362a8b8280aa1ddcf"
         }
       ]
     },
@@ -17518,6 +17562,28 @@
         {
           "file": "sst_tf-hjernen-skaerm.html",
           "sha256": "0dc971d6b17c9a3366b0abd8d2b2da114d7582b10548c83cd895fa1523eb1bbb"
+        }
+      ]
+    },
+    {
+      "id": "hpb-dental-checkups-teens",
+      "pre": "Health Promotion Board,",
+      "title": "Dental Check-ups for Teens",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 19 Dec. 2022.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/personal-care/dentalcheckupsforteens",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on teeth, 13-17 years (first pass and independent check, 19 Dec 2026)",
+      "accessed": "2026-12-19",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_dental-checkups-teens.mhtml",
+          "sha256": "6bfe64189c863301acd56ebc1e876fedbf91d545d5bb560fa50cd0aad449abfd"
         }
       ]
     },
