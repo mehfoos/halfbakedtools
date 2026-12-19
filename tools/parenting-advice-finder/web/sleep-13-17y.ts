@@ -25,21 +25,20 @@ import type { ThemeId } from "./themes.ts";
 import { helpers, type Body as BodyOf, type Point as PointOf, type TopicModule } from "./points.ts";
 
 export type BodyCode =
-  | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "NL" | "SST"
-  | "AEP" | "1177" | "UNICEF" | "KH";
+  | "NHS" | "AAP" | "CPS" | "RCN" | "NL" | "SST" | "AEP"
+  | "1177" | "UNICEF" | "KH";
 export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
 export const BODIES: Body[] = [
   { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-exam-stress"] },
-  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-depression-children-teenagers"] },
-  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-teen-curfews", "aap-teen-trouble-falling-asleep", "aap-sleep-hours", "aap-teen-succeed-in-school", "aap-teen-media-smart-safe", "aap-5cs-older-teens", "aap-teen-mental-health-signs"] },
+  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-teen-curfews", "aap-teen-trouble-falling-asleep", "aap-sleep-hours", "aap-teen-succeed-in-school", "aap-teen-media-smart-safe", "aap-5cs-older-teens"] },
   { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-screen-use-school-age"] },
-  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-sleep-teens", "rcn-better-sleep-for-teens", "rcn-screen-time-sleep", "rcn-healthy-screen-time-teens", "rcn-stress-in-teens", "rcn-going-out-independently-teens", "rcn-learning-to-drive", "rcn-teen-mental-health"] },
+  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-sleep-teens", "rcn-better-sleep-for-teens", "rcn-screen-time-sleep", "rcn-healthy-screen-time-teens", "rcn-stress-in-teens", "rcn-going-out-independently-teens", "rcn-learning-to-drive"] },
   { code: "NL", name: "Netherlands Youth Institute (NJi)", country: "Netherlands", refs: ["nji-regels-mediagebruik"] },
   { code: "SST", name: "Danish Health Authority (Sundhedsstyrelsen)", country: "Denmark", refs: ["sst-skaermbrug", "sst-tf-skaermvaner-aftenen", "sst-tf-hjernen-skaerm", "sst-tf-forstaa-hjernen"] },
-  { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-sueno-adolescente", "aep-salud-mental-adolescencia"] },
-  { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-barns-somn", "se-1177-somnbesvar", "1177-barn-och-skarmar", "1177-nar-barn-mar-psykiskt-daligt"] },
+  { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-sueno-adolescente"] },
+  { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-barns-somn", "se-1177-somnbesvar", "1177-barn-och-skarmar"] },
   { code: "UNICEF", name: "UNICEF", country: "International", refs: ["unicef-eca-teen-tired"] },
   { code: "KH", name: "KidsHealth (Paediatric Society of New Zealand)", country: "New Zealand", refs: ["kidshealth-parenting-teens-sleep", "kidshealth-parenting-teens-parties", "kidshealth-screen-time-tips"] },
 ];
@@ -114,7 +113,7 @@ export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: str
 
 // Signposts: links to each body's own pages for what this site doesn't restate (components/Signpost.astro).
 export const SIGNPOSTS: TopicModule<BodyCode, Section>["signposts"] = [
-  {"section": "help", "kind": "conditions", "says": {"HSE": ["hse-depression-children-teenagers"], "AAP": ["aap-teen-mental-health-signs"], "RCN": ["rcn-teen-mental-health"], "AEP": ["aep-salud-mental-adolescencia"], "1177": ["1177-nar-barn-mar-psykiskt-daligt"]}},
+
 ];
 
 /** This topic, for the age page (themes.ts, and the 13–17 years page when it is built). */
@@ -194,7 +193,6 @@ export const AGE_STATED: Record<string, { from: number; to: number; words: strin
 // Freshness rule (scope doc): pages with no date, or older than 10 years, are flagged on the site.
 export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = [
   { ref: "aep-sueno-adolescente", body: "AEP", flag: "no date shown" },
-  { ref: "aep-salud-mental-adolescencia", body: "AEP", flag: "no date shown" },
   { ref: "nji-regels-mediagebruik", body: "NL", flag: "no date shown" },
 ];
 
@@ -202,28 +200,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 19 Dec 2026; ledgers: project files parenting/13-18y/saved-A.tsv to saved-D.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "rcn-sleep-teens", file: "rcn_sleep-teens.html" },
-  { id: "rcn-better-sleep-for-teens", file: "rcn_better-sleep-for-teens.html" },
-  { id: "rcn-healthy-screen-time-teens", file: "rcn_healthy-screen-time-teens.html" },
-  { id: "rcn-stress-in-teens", file: "rcn_stress-in-teens.html" },
-  { id: "rcn-going-out-independently-teens", file: "rcn_going-out-independently-teens.html" },
-  { id: "rcn-learning-to-drive", file: "rcn_learning-to-drive.html" },
-  { id: "rcn-teen-mental-health", file: "rcn_teen-mental-health.html" },
-  { id: "aap-teen-curfews", file: "aap_teen-curfews.html" },
-  { id: "aap-teen-trouble-falling-asleep", file: "aap_teen-trouble-falling-asleep.html" },
-  { id: "aap-teen-succeed-in-school", file: "aap_teen-succeed-in-school.html" },
-  { id: "aap-teen-media-smart-safe", file: "aap_teen-media-smart-safe.html" },
-  { id: "aap-5cs-older-teens", file: "aap_5cs-older-teens.html" },
-  { id: "aap-teen-mental-health-signs", file: "aap_teen-mental-health-signs.html" },
-  { id: "nhs-exam-stress", file: "nhs_exam-stress.html" },
-  { id: "unicef-eca-teen-tired", file: "unicef_eca-teen-tired.html" },
-  { id: "aep-sueno-adolescente", file: "aep_sueno-adolescente.html" },
-  { id: "aep-salud-mental-adolescencia", file: "aep_salud-mental-adolescencia.html" },
-  { id: "kidshealth-parenting-teens-sleep", file: "kidshealth_parenting-teens-sleep.html" },
-  { id: "kidshealth-parenting-teens-parties", file: "kidshealth_parenting-teens-parties.html" },
-  { id: "1177-nar-barn-mar-psykiskt-daligt", file: "1177_nar-barn-mar-psykiskt-daligt.html" },
-  { id: "sst-tf-skaermvaner-aftenen", file: "sst_tf-skaermvaner-aftenen.html" },
-  { id: "sst-tf-hjernen-skaerm", file: "sst_tf-hjernen-skaerm.html" },
-  { id: "sst-tf-forstaa-hjernen", file: "sst_tf-forstaa-hjernen.html" },
-  { id: "hse-depression-children-teenagers", file: "hse_depression-children-teenagers.html" },
+
 ];
