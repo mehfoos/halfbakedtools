@@ -191,6 +191,17 @@ class Published(unittest.TestCase):
             br.measure_grams({"tin": {"grams": 400}}, "x")
         self.assertAlmostEqual(br.measure_grams({"portion": "tbsp", "portionGrams": 14, "ml": 30}, "x"), 28.40, places=2)
 
+    def test_a_tin_in_millilitres_is_weighed_with_usdas_cup_of_the_tinned_food(self):
+        tin = {"ml": 540, "cup": {"usda": 175206, "portion": "cup", "grams": 240},
+               "drained": {"usda": 173800, "portion": "can drained", "grams": 253},
+               "total": {"usda": 175206, "portion": "can (total can contents)", "grams": 448}}
+        net = 540 / br.UNIT_ML["cup"] * 240
+        self.assertAlmostEqual(br.measure_grams({"text": "x", "tin": tin}, "x"), net * 253 / 448, places=6)
+        for bad in ({**tin, "grams": 400}, {k: v for k, v in tin.items() if k != "cup"},
+                    {**tin, "cup": {**tin["cup"], "portion": "can"}}):
+            with self.assertRaises(br.RecipeError):
+                br.measure_grams({"text": "x", "tin": bad}, "x")
+
     def test_a_wrong_amount_is_refused(self):
         src = copy.deepcopy(self.PUB["nhs-panjabi-dhal"])
         src["ingredients"][2]["grams"] = 100   # 1 large onion is 150 g

@@ -31,7 +31,7 @@ def main():
     for p in sorted((HERE / "source").glob("*.json")):
         for ing in json.loads(p.read_text(encoding="utf-8"))["ingredients"]:
             m = ing.get("measure") or {}
-            for part in ("drained", "total") if "tin" in m else ():
+            for part in [k for k in ("drained", "total", "cup") if k in m["tin"]] if "tin" in m else ():
                 w = m["tin"][part]
                 checked += 1
                 got = portions.get((str(w["usda"]), w["portion"]))

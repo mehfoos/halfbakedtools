@@ -202,6 +202,12 @@ def measure_grams(meas: dict, where: str) -> float | None:
         tin = meas["tin"]
         if tin.get("unsized") and tin.get("grams") != RULE_GRAMS["tin"] * tin.get("count", 1):
             raise RecipeError(f"{where}: a tin with no size counts as {RULE_GRAMS['tin']} g each")
+        if "ml" in tin:   # a tin sized in millilitres (owner, 19 Dec 2026): USDA's cup weight of the same tinned
+            # food with its liquid gives the contents' grams ("cup": its FDC id, portion name and grams)
+            cup = tin.get("cup") or {}
+            if "grams" in tin or not (tin["ml"] > 0 and cup.get("grams", 0) > 0 and portion_ml(cup.get("portion", "")) == UNIT_ML["cup"]):
+                raise RecipeError(f"{where}: a tin in millilitres needs ml and cup (a USDA cup portion with grams), not grams")
+            tin = {**tin, "grams": tin["ml"] / UNIT_ML["cup"] * cup["grams"]}
         try:
             net, drained, total = tin["grams"], tin["drained"]["grams"], tin["total"]["grams"]
         except (KeyError, TypeError):
