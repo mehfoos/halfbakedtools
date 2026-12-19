@@ -56,6 +56,15 @@ The exact copies of the documents used for checking are kept in [`sources/`](../
   grams, a missing cup, or a non-cup portion are refused). Energy and grams per serving looked over for outliers: the
   highest, roast chicken breast with peppers (about 850 g, 710 kcal a serving), follows from USDA's large potato and
   breast weights, stated on the recipe.
+- Batch 20 (19 Dec 2026): `check_portions.py`, 708 portion weights checked, 0 mismatches. All 16 recipes' ingredient and
+  not-counted lines and servings compared by script with the published lines (NHS: the page's `recipeIngredient`;
+  Canada.ca: the page's ingredient list), both directions: all match. Methods rewritten and read against each page's
+  steps. Owner's copies' SHA-256 from the Drive download matched the value computed in the page for 15; for the pasta
+  carbonara the in-page value was not returned, so the hash recorded is the Drive file's own. Grams per serving: 164 to
+  366 g; the highest, sweet potato chips with salsa, is the page's 1 kg of sweet potatoes for 4.
+  Speed: `benchrace.mjs` on inputs captured from the built page, 7 settings, 3 options each: US default 8.5 s (33 s with
+  126 recipes; repeated twice, 8.5 s each), USDA + CoFID 7.4 s, Blended + all ten 7.9 s, UK 1.4 s, UK vegan 8.8 s, EU
+  2.1 s, man of 60 vegan 17.2 s (12.2 s with 126 recipes); no option timed out.
 - Batch 19 (19 Dec 2026): `check_portions.py`, 627 portion weights checked, 0 mismatches. All 23 recipes' ingredient and
   not-counted lines and servings compared by script with the published lines (NHS: the page's `recipeIngredient`;
   Canada.ca: the page's ingredient list), both directions; one difference: the cheesy broccoli toast page lists its bread

@@ -1,0 +1,144 @@
+{
+  "id": "nhs-mediterranean-veg-sandwiches",
+  "title": "Mixed Mediterranean vegetable sandwiches",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-mediterranean-vegetable-sandwiches",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 pepper, any colour, deseeded and chopped",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "colour not given: red; size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 196,
+      "state": "raw",
+      "measure": {
+        "text": "1 courgette, sliced",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small red onion, chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 136,
+      "state": "raw",
+      "measure": {
+        "text": "8 cherry tomatoes, halved",
+        "usda": 170457,
+        "portion": "cherry",
+        "portionGrams": 17,
+        "count": 8
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons olive oil",
+        "usda": 171413,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2
+      }
+    },
+    {
+      "food": "cofid:11-981",
+      "grams": 256,
+      "state": "as sold",
+      "measure": {
+        "text": "8 slices wholemeal bread",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 8
+      }
+    },
+    {
+      "food": "usda:174289",
+      "grams": 45,
+      "state": "as sold",
+      "measure": {
+        "text": "3 tablespoons reduced-fat hummus",
+        "usda": 174289,
+        "portion": "tbsp",
+        "portionGrams": 15,
+        "count": 3,
+        "assume": "reduced-fat hummus taken as USDA's commercial hummus"
+      }
+    },
+    {
+      "food": "blend:chicken-breast",
+      "grams": 100,
+      "state": "cooked",
+      "measure": {
+        "text": "100g skinless and boneless roast chicken breasts, sliced",
+        "assume": "taken as roast chicken breast"
+      }
+    },
+    {
+      "food": "blend:lettuce",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 handfuls mixed salad leaves",
+        "count": 2,
+        "rule": "handful",
+        "assume": "mixed salad leaves taken as cos lettuce"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oven to 200C (180C fan, gas mark 6).",
+    "Put the vegetables on a baking sheet, sprinkle with the oil and rosemary, season with pepper and roast for 20 to 25 minutes until tender. Let them cool.",
+    "Spread every slice of bread with hummus, top 4 slices with the chicken, the vegetables and some salad leaves, close with the other slices and cut in half."
+  ],
+  "notCounted": [
+    {
+      "text": "2 teaspoons fresh rosemary, chopped (dried is also fine)",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

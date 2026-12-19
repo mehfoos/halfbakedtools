@@ -1,0 +1,60 @@
+{
+  "id": "nhs-banana-apricot-bagels",
+  "title": "Banana and apricot bagels",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-banana-and-apricot-bagels",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:167533",
+      "grams": 392,
+      "state": "as sold",
+      "measure": {
+        "text": "4 wholemeal bagels, sliced in half",
+        "usda": 167533,
+        "portion": "bagel",
+        "portionGrams": 98,
+        "count": 4,
+        "assume": "wholemeal bagel taken as USDA's wheat bagel"
+      }
+    },
+    {
+      "food": "cofid:12-538",
+      "grams": 80,
+      "state": "as sold",
+      "measure": {
+        "text": "80g low-fat soft cheese",
+        "assume": "taken as medium-fat soft white cheese"
+      }
+    },
+    {
+      "food": "cofid:14-031",
+      "grams": 40,
+      "state": "as sold",
+      "measure": {
+        "text": "40g ready-to-eat dried apricots, chopped"
+      }
+    },
+    {
+      "food": "blend:banana",
+      "grams": 236,
+      "state": "raw",
+      "measure": {
+        "text": "2 bananas, sliced",
+        "usda": 173944,
+        "portion": "medium (7\" to 7-7/8\" long)",
+        "portionGrams": 118,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the grill and lightly toast the cut sides of the bagels.",
+    "Mix the soft cheese with the apricots and spread it on the bagel bases.",
+    "Top with the sliced banana and put the bagel tops on."
+  ]
+}

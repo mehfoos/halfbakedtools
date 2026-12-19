@@ -1,0 +1,125 @@
+{
+  "id": "nhs-pasta-salad-lettuce",
+  "title": "Pasta salad on lettuce",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pasta-salad-on-lettuce",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 200,
+      "state": "dry",
+      "measure": {
+        "text": "200g dried pasta shapes or spaghetti",
+        "assume": "taken as dried pasta, weighed dry"
+      }
+    },
+    {
+      "food": "blend:u170886",
+      "grams": 45.9,
+      "state": "as sold",
+      "measure": {
+        "text": "3 tablespoons low-fat natural yoghurt",
+        "usda": 170886,
+        "portion": "cup (8 fl oz)",
+        "portionGrams": 245,
+        "count": 3,
+        "unit": "tbsp"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 246,
+      "state": "raw",
+      "measure": {
+        "text": "2 tomatoes, chopped",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:cucumber",
+      "grams": 75.2,
+      "state": "raw",
+      "measure": {
+        "text": "quarter of a cucumber cucumber, chopped",
+        "usda": 168409,
+        "portion": "cucumber (8-1/4\")",
+        "portionGrams": 301,
+        "count": 0.25,
+        "assume": "size not given: USDA's 8¼-inch cucumber"
+      }
+    },
+    {
+      "food": "blend:cofid-14-263",
+      "grams": 9.1,
+      "state": "as sold",
+      "measure": {
+        "text": "1 tablespoon sultanas (or raisins)",
+        "usda": 168165,
+        "portion": "cup (not packed)",
+        "portionGrams": 145,
+        "count": 1,
+        "unit": "tbsp",
+        "assume": "the first named: sultanas; spoon weighed from USDA's cup of raisins"
+      }
+    },
+    {
+      "food": "blend:lettuce",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 handfuls lettuce leaves",
+        "count": 2,
+        "rule": "handful",
+        "assume": "kind not given: cos lettuce"
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 75,
+      "state": "as sold",
+      "measure": {
+        "text": "75g reduced-fat hard cheese, cut into small cubes",
+        "assume": "taken as half-fat Cheddar"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 45,
+      "state": "raw",
+      "measure": {
+        "text": "3 spring onions, sliced",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 3,
+        "assume": "size not given: medium"
+      }
+    }
+  ],
+  "steps": [
+    "Cook the pasta as the packet says, then drain, rinse in cold water and drain well.",
+    "Mix the yoghurt and mayonnaise in a salad bowl, add the tomatoes, cucumber and sultanas, then stir in the pasta.",
+    "Serve each portion on lettuce leaves with the cheese cubes and spring onions on top."
+  ],
+  "notCounted": [
+    {
+      "text": "2 tablespoons reduced-fat mayonnaise",
+      "why": "the only tables with reduced-fat mayonnaise do not say who can eat it",
+      "diet": "vegetarian"
+    }
+  ]
+}

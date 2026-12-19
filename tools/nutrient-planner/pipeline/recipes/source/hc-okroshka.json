@@ -1,0 +1,121 @@
+{
+  "id": "hc-okroshka",
+  "title": "Okroshka (cold summer soup)",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-okroshka",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170440",
+      "grams": 167,
+      "state": "cooked",
+      "measure": {
+        "text": "1 boiled potato, cubed",
+        "usda": 170440,
+        "portion": "medium (2-1/4\" to 3-1/4\" dia.)",
+        "portionGrams": 167,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 150,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "3 hard-boiled eggs, cubed",
+        "usda": 171287,
+        "portion": "large",
+        "portionGrams": 50,
+        "count": 3,
+        "assume": "size not given: large"
+      }
+    },
+    {
+      "food": "blend:cucumber",
+      "grams": 301,
+      "state": "raw",
+      "measure": {
+        "text": "1 large cucumber, halved, seeds removed and diced into small cubes",
+        "usda": 168409,
+        "portion": "cucumber (8-1/4\")",
+        "portionGrams": 301,
+        "count": 1,
+        "assume": "large taken as USDA's 8¼-inch cucumber; seeds not taken off"
+      }
+    },
+    {
+      "food": "blend:u169276",
+      "grams": 122.6,
+      "state": "raw",
+      "measure": {
+        "text": "1 bunch radishes, thinly sliced (about 250 mL/1 cup)",
+        "usda": 169276,
+        "portion": "cup slices",
+        "portionGrams": 116,
+        "ml": 250,
+        "assume": "a bunch taken as the published 'about 250 mL (1 cup)'"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 105.7,
+      "state": "raw",
+      "measure": {
+        "text": "1 bunch scallions, dark and light green parts, thinly sliced (about 250 mL/1 cup)",
+        "usda": 170005,
+        "portion": "cup, chopped",
+        "portionGrams": 100,
+        "ml": 250,
+        "assume": "a bunch taken as the published 'about 250 mL (1 cup)'"
+      }
+    },
+    {
+      "food": "bls:m130200",
+      "grams": 513.6,
+      "state": "as sold",
+      "measure": {
+        "text": "500 mL (2 cups) 1% kefir",
+        "usda": 170904,
+        "portion": "cup",
+        "portionGrams": 243,
+        "ml": 500,
+        "assume": "1% kefir taken as BLS's low-fat kefir (1.5 to 1.8% fat), weighed with USDA's cup of low-fat kefir"
+      }
+    },
+    {
+      "food": "blend:u167747",
+      "grams": 46.4,
+      "state": "raw",
+      "measure": {
+        "text": "45 mL (3 tbsp) of lemon juice (about 1 lemon)",
+        "usda": 167747,
+        "portion": "fl oz",
+        "portionGrams": 30.5,
+        "ml": 45
+      }
+    }
+  ],
+  "steps": [
+    "Cut the radishes into thin matchsticks.",
+    "Put the potato, eggs, cucumber, radish, scallions and dill in a large bowl, pour over the kefir, add the lemon juice and stir well.",
+    "Chill and serve."
+  ],
+  "notCounted": [
+    {
+      "text": "250 mL (1 cup) fresh dill, finely chopped",
+      "why": "herb"
+    },
+    {
+      "text": "Salt to taste",
+      "why": "to taste: no amount given"
+    }
+  ]
+}

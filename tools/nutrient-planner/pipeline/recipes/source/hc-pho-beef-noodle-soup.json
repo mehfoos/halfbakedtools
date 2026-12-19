@@ -1,0 +1,138 @@
+{
+  "id": "hc-pho-beef-noodle-soup",
+  "title": "Pho (beef noodle soup)",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-pho-beef-noodle-soup",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:carrot",
+      "grams": 58.1,
+      "state": "raw",
+      "measure": {
+        "text": "125 mL (½ cup) matchstick or shredded carrot",
+        "usda": 170393,
+        "portion": "cup grated",
+        "portionGrams": 110,
+        "ml": 125
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 red bell pepper, thinly sliced",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u168156",
+      "grams": 15.3,
+      "state": "raw",
+      "measure": {
+        "text": "15 mL (1 tbsp) lime juice",
+        "usda": 168156,
+        "portion": "cup",
+        "portionGrams": 242,
+        "ml": 15
+      }
+    },
+    {
+      "food": "usda:172473",
+      "grams": 4.8,
+      "state": "as sold",
+      "measure": {
+        "text": "5 mL (1 tsp) lower sodium soy sauce",
+        "usda": 172473,
+        "portion": "tbsp",
+        "portionGrams": 14.2,
+        "ml": 5,
+        "assume": "lower sodium soy sauce taken as USDA's soy sauce"
+      }
+    },
+    {
+      "food": "usda:169742",
+      "grams": 125,
+      "state": "dry",
+      "measure": {
+        "text": "125 g (4 oz) brown rice vermicelli noodles",
+        "assume": "brown rice vermicelli taken as USDA's dry rice noodles"
+      }
+    },
+    {
+      "food": "usda:171814",
+      "grams": 225,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "225 g/½ lb striploin steak, well-trimmed and very thinly sliced",
+        "assume": "striploin taken as USDA's raw top loin steak, lean only"
+      }
+    },
+    {
+      "food": "blend:frida-970",
+      "grams": 109.9,
+      "state": "raw",
+      "measure": {
+        "text": "250 mL (1 cup) bean sprouts",
+        "usda": 169957,
+        "portion": "cup",
+        "portionGrams": 104,
+        "ml": 250
+      }
+    }
+  ],
+  "steps": [
+    "Brown the onion and ginger all over in a deep non-stick pan, then lower the heat and stir in the cinnamon, star anise, garlic and pepper flakes. Add the broth and water, bring to the boil and simmer for 10 minutes.",
+    "Strain out and discard the solid pieces, then stir in the carrot, red pepper, lime juice and soy sauce.",
+    "Soften the noodles in boiling water for about 2 minutes and drain.",
+    "Divide the noodles between bowls, top with the steak and ladle the hot broth over it to cook it. Top with bean sprouts and herbs."
+  ],
+  "notCounted": [
+    {
+      "text": "1 onion, quartered",
+      "why": "simmered in the broth, then taken out"
+    },
+    {
+      "text": "3.5 cm (1 ½ inch) piece fresh ginger, peeled and halved",
+      "why": "simmered in the broth, then taken out"
+    },
+    {
+      "text": "1 cinnamon stick",
+      "why": "simmered in the broth, then taken out"
+    },
+    {
+      "text": "1 star anise",
+      "why": "simmered in the broth, then taken out"
+    },
+    {
+      "text": "2 cloves garlic, whole",
+      "why": "simmered in the broth, then taken out"
+    },
+    {
+      "text": "Pinch hot pepper flakes",
+      "why": "spice"
+    },
+    {
+      "text": "1 L (4 cups) lower sodium beef broth",
+      "why": "broth: no table holds made-up broth",
+      "diet": "meat"
+    },
+    {
+      "text": "250 mL (1 cup) water",
+      "why": "water"
+    },
+    {
+      "text": "60 mL (¼ cup) fresh cilantro, mint and basil leaves, chopped",
+      "why": "herb"
+    }
+  ]
+}

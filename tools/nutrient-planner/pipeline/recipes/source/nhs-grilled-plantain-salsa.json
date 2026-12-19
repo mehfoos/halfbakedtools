@@ -1,0 +1,79 @@
+{
+  "id": "nhs-grilled-plantain-salsa",
+  "title": "Grilled plantain with fresh salsa",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-grilled-plantain-with-fresh-salsa-recipe",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:169130",
+      "grams": 540,
+      "state": "raw",
+      "measure": {
+        "text": "2 ripe plantains",
+        "usda": 169130,
+        "portion": "plantain",
+        "portionGrams": 270,
+        "count": 2,
+        "assume": "ripe taken as USDA's yellow plantain"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 123,
+      "state": "raw",
+      "measure": {
+        "text": "1 tomato, finely chopped",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:cucumber",
+      "grams": 75.2,
+      "state": "raw",
+      "measure": {
+        "text": "quarter of a cucumber, finely chopped",
+        "usda": 168409,
+        "portion": "cucumber (8-1/4\")",
+        "portionGrams": 301,
+        "count": 0.25,
+        "assume": "size not given: USDA's 8¼-inch cucumber"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 45,
+      "state": "raw",
+      "measure": {
+        "text": "3 spring onions, finely chopped",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 3,
+        "assume": "size not given: medium"
+      }
+    }
+  ],
+  "steps": [
+    "Cut the ends off the plantains, slit the skins along their length and peel them.",
+    "Cut each plantain in half and then lengthways, to make 8 pieces.",
+    "Grill on a low heat for about 10 minutes, turning now and then, until cooked: soft inside but not sticky.",
+    "Meanwhile mix the tomato, cucumber and spring onions for the salsa, season with pepper and serve with the warm plantain."
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

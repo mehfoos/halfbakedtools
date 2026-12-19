@@ -1,0 +1,83 @@
+{
+  "id": "nhs-tropical-fruits-banana-dip",
+  "title": "Tropical fruits with banana dip",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-tropical-fruits-with-banana-dip",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:mango",
+      "grams": 336,
+      "state": "raw",
+      "measure": {
+        "text": "1 fresh mango, peeled, pitted and sliced",
+        "usda": 169910,
+        "portion": "fruit without refuse",
+        "portionGrams": 336,
+        "count": 1
+      }
+    },
+    {
+      "food": "blend:u169926",
+      "grams": 157,
+      "state": "raw",
+      "measure": {
+        "text": "1 fresh papaya, peeled, deseeded and sliced",
+        "usda": 169926,
+        "portion": "fruit, small",
+        "portionGrams": 157,
+        "count": 1,
+        "assume": "size not given: USDA's small papaya (USDA gives only small and large)"
+      }
+    },
+    {
+      "food": "usda:167767",
+      "grams": 200,
+      "state": "as sold",
+      "measure": {
+        "text": "200g pineapple pieces in natural juice, drained"
+      }
+    },
+    {
+      "food": "blend:strawberries",
+      "grams": 100,
+      "state": "raw",
+      "measure": {
+        "text": "100g strawberries, halved and stalks removed"
+      }
+    },
+    {
+      "food": "blend:banana",
+      "grams": 118,
+      "state": "raw",
+      "measure": {
+        "text": "1 banana",
+        "usda": 173944,
+        "portion": "medium (7\" to 7-7/8\" long)",
+        "portionGrams": 118,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u170886",
+      "grams": 61.2,
+      "state": "as sold",
+      "measure": {
+        "text": "4 tablespoons low-fat natural yoghurt",
+        "usda": 170886,
+        "portion": "cup (8 fl oz)",
+        "portionGrams": 245,
+        "count": 4,
+        "unit": "tbsp"
+      }
+    }
+  ],
+  "steps": [
+    "Arrange the mango, papaya, pineapple and strawberries on a plate.",
+    "Mash the banana in a bowl, stir in the yoghurt and serve as a dip for the fruit."
+  ]
+}

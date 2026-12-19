@@ -1,0 +1,150 @@
+{
+  "id": "hc-mapo-tofu-chicken",
+  "title": "Mapo tofu with chicken",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-mapo-tofu-chicken",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:cofid-17-043",
+      "alt": [
+        "cofid:17-043"
+      ],
+      "grams": 41.4,
+      "state": "as sold",
+      "measure": {
+        "text": "45 mL (3 tbsp) sesame oil",
+        "usda": 171016,
+        "portion": "tablespoon",
+        "portionGrams": 13.6,
+        "ml": 45
+      }
+    },
+    {
+      "food": "usda:171116",
+      "grams": 454,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "454 g (1 lb) ground chicken",
+        "assume": "taken as USDA's raw ground chicken"
+      }
+    },
+    {
+      "food": "usda:169231",
+      "alt": [
+        "cofid:13-890"
+      ],
+      "grams": 6.1,
+      "state": "raw",
+      "measure": {
+        "text": "15 mL (1 tbsp) chopped ginger",
+        "usda": 169231,
+        "portion": "tsp",
+        "portionGrams": 2,
+        "ml": 15
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 8.5,
+      "state": "raw",
+      "measure": {
+        "text": "15 mL (1 tbsp) chopped garlic",
+        "usda": 169230,
+        "portion": "tsp",
+        "portionGrams": 2.8,
+        "ml": 15
+      }
+    },
+    {
+      "food": "cofid:13-531",
+      "grams": 16.2,
+      "state": "as sold",
+      "measure": {
+        "text": "15 mL (1 tbsp) tomato paste",
+        "usda": 170459,
+        "portion": "tbsp",
+        "portionGrams": 16,
+        "ml": 15
+      }
+    },
+    {
+      "food": "usda:172473",
+      "grams": 43.2,
+      "state": "as sold",
+      "measure": {
+        "text": "45 mL (3 tbsp) lower sodium soy sauce",
+        "usda": 172473,
+        "portion": "tbsp",
+        "portionGrams": 14.2,
+        "ml": 45,
+        "assume": "lower sodium soy sauce taken as USDA's soy sauce"
+      }
+    },
+    {
+      "food": "blend:ciqual-9510",
+      "grams": 8.1,
+      "state": "as sold",
+      "measure": {
+        "text": "15 mL (1 tbsp) cornstarch",
+        "usda": 169698,
+        "portion": "cup",
+        "portionGrams": 128,
+        "ml": 15
+      }
+    },
+    {
+      "food": "usda:172476",
+      "grams": 400,
+      "state": "as sold",
+      "measure": {
+        "text": "1 package (400 g/14 oz) medium-firm tofu, cubed",
+        "assume": "medium-firm tofu taken as USDA's regular tofu"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 25.4,
+      "state": "raw",
+      "measure": {
+        "text": "60 mL (¼ cup) sliced green onion",
+        "usda": 170005,
+        "portion": "cup, chopped",
+        "portionGrams": 100,
+        "ml": 60
+      }
+    }
+  ],
+  "steps": [
+    "Heat the sesame oil in a large pan over medium heat and toast the chili flakes for a few seconds.",
+    "Brown the chicken, then add the ginger and garlic and cook for 2 to 3 minutes more.",
+    "Stir in the tomato paste, soy sauce and broth and simmer until reduced by half.",
+    "Mix the cornstarch with the water, stir it in and simmer on low for 2 minutes until a little thicker.",
+    "Gently stir in the tofu and green onions and cook for 5 minutes until the tofu is hot."
+  ],
+  "notCounted": [
+    {
+      "text": "5 mL (1 tsp) chili flakes",
+      "why": "spice"
+    },
+    {
+      "text": "500 mL (2 cups) lower sodium vegetable broth",
+      "why": "broth: no table holds made-up broth",
+      "diet": "vegan"
+    },
+    {
+      "text": "60 mL (¼ cup) water",
+      "why": "water"
+    }
+  ]
+}

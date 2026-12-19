@@ -1,0 +1,120 @@
+{
+  "id": "hc-peach-chickpea-halloumi-salad",
+  "title": "Peach, roasted chickpeas and halloumi cheese salad",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-peach-chickpea-halloumi-salad",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:olive-oil",
+      "grams": 27.4,
+      "state": "as sold",
+      "measure": {
+        "text": "30 mL (2 tbsp) olive oil, divided",
+        "usda": 171413,
+        "portion": "tablespoon",
+        "portionGrams": 13.5,
+        "ml": 30
+      }
+    },
+    {
+      "food": "usda:173800",
+      "grams": 309.4,
+      "state": "as sold",
+      "measure": {
+        "text": "1 can (540 mL/19 oz) lower sodium chickpeas, drained and rinsed",
+        "tin": {
+          "ml": 540,
+          "cup": {
+            "usda": 175206,
+            "portion": "cup",
+            "grams": 240
+          },
+          "drained": {
+            "usda": 173800,
+            "portion": "can drained",
+            "grams": 253
+          },
+          "total": {
+            "usda": 175206,
+            "portion": "can (total can contents)",
+            "grams": 448
+          }
+        },
+        "assume": "a tin sized in mL: USDA's cup weight of the tinned food with its liquid, then USDA's drained share for chickpeas (253 g of 448 g)"
+      }
+    },
+    {
+      "food": "blend:u169928",
+      "grams": 450,
+      "state": "raw",
+      "measure": {
+        "text": "3 peaches, sliced in wedges",
+        "usda": 169928,
+        "portion": "medium (2-2/3\" dia)",
+        "portionGrams": 150,
+        "count": 3,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:12-496",
+      "grams": 100,
+      "state": "as sold",
+      "measure": {
+        "text": "½ package (100 g/3.5 oz) halloumi cheese, sliced"
+      }
+    },
+    {
+      "food": "blend:cofid-13-519",
+      "grams": 314.9,
+      "state": "raw",
+      "measure": {
+        "text": "500 mL (2 cups) cherry tomatoes, halved",
+        "usda": 170457,
+        "portion": "cup cherry tomatoes",
+        "portionGrams": 149,
+        "ml": 500
+      }
+    },
+    {
+      "food": "blend:u167747",
+      "grams": 15.5,
+      "state": "raw",
+      "measure": {
+        "text": "15 mL (1 tbsp) lemon juice (about ½ lemon)",
+        "usda": 167747,
+        "portion": "fl oz",
+        "portionGrams": 30.5,
+        "ml": 15
+      }
+    }
+  ],
+  "steps": [
+    "Toast the chickpeas in 15 mL (1 tbsp) of the oil in a non-stick pan over medium-high heat for 10 minutes or until golden, then toss with the paprika, thyme and garlic powder in a large bowl.",
+    "Grill the peaches and halloumi on a hot grill pan for 3 minutes, until marked.",
+    "Dice the halloumi and add it and the peaches to the chickpeas.",
+    "Stir in the tomatoes, basil and lemon juice and the rest of the oil."
+  ],
+  "notCounted": [
+    {
+      "text": "2 mL (½ tsp) paprika",
+      "why": "spice"
+    },
+    {
+      "text": "5 mL (1 tsp) dried thyme",
+      "why": "herb"
+    },
+    {
+      "text": "5 mL (1 tsp) garlic powder",
+      "why": "spice"
+    },
+    {
+      "text": "1 mL (¼ tsp) dried basil",
+      "why": "herb"
+    }
+  ]
+}

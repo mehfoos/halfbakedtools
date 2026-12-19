@@ -1,0 +1,88 @@
+{
+  "id": "hc-ginger-scallion-noodles",
+  "title": "Ginger scallion noodles",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-ginger-scallion-noodles",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 211.3,
+      "state": "raw",
+      "measure": {
+        "text": "500 mL (2 cups) scallions (green onions), roots trimmed, thinly sliced (about 2 bunches)",
+        "usda": 170005,
+        "portion": "cup, chopped",
+        "portionGrams": 100,
+        "ml": 500
+      }
+    },
+    {
+      "food": "usda:169231",
+      "alt": [
+        "cofid:13-890"
+      ],
+      "grams": 50.7,
+      "state": "raw",
+      "measure": {
+        "text": "125 mL (½ cup) fresh ginger, peeled and minced",
+        "usda": 169231,
+        "portion": "tsp",
+        "portionGrams": 2,
+        "ml": 125
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 14.2,
+      "state": "as sold",
+      "measure": {
+        "text": "15 mL (1 tbsp) vegetable oil",
+        "usda": 172336,
+        "portion": "tbsp",
+        "portionGrams": 14,
+        "ml": 15,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "usda:172473",
+      "grams": 14.4,
+      "state": "as sold",
+      "measure": {
+        "text": "15 mL (1 tbsp) lower sodium soy sauce",
+        "usda": 172473,
+        "portion": "tbsp",
+        "portionGrams": 14.2,
+        "ml": 15,
+        "assume": "lower sodium soy sauce taken as USDA's soy sauce"
+      }
+    },
+    {
+      "food": "usda:169742",
+      "grams": 454,
+      "state": "dry",
+      "measure": {
+        "text": "1 package (454 g) uncooked brown rice noodles",
+        "assume": "brown rice noodles taken as USDA's dry rice noodles"
+      }
+    }
+  ],
+  "steps": [
+    "Mix the scallions, ginger, oil, soy sauce and vinegar in a large bowl and leave for 20 minutes at room temperature, stirring now and then.",
+    "Meanwhile cook the noodles until tender and drain.",
+    "Toss the noodles with half the sauce and serve with the rest on top."
+  ],
+  "notCounted": [
+    {
+      "text": "5 mL (1 tsp) rice vinegar",
+      "why": "a teaspoon of vinegar; no table holds rice vinegar"
+    }
+  ]
+}

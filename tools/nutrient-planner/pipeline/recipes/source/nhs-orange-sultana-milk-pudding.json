@@ -1,0 +1,67 @@
+{
+  "id": "nhs-orange-sultana-milk-pudding",
+  "title": "Orange and sultana milk pudding",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-orange-and-sultana-milk-pudding",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:orange",
+      "grams": 262,
+      "state": "raw",
+      "measure": {
+        "text": "2 oranges",
+        "usda": 169097,
+        "portion": "fruit (2-5/8\" dia)",
+        "portionGrams": 131,
+        "count": 2,
+        "assume": "size not given: USDA's orange of 2⅝ inches; zest not counted"
+      }
+    },
+    {
+      "food": "blend:milk",
+      "grams": 623.9,
+      "state": "as sold",
+      "measure": {
+        "text": "600ml semi-skimmed milk",
+        "usda": 172205,
+        "portion": "cup",
+        "portionGrams": 246,
+        "ml": 600
+      }
+    },
+    {
+      "food": "usda:169714",
+      "grams": 80,
+      "state": "as sold",
+      "measure": {
+        "text": "80g ground rice",
+        "assume": "ground rice taken as USDA's white rice flour"
+      }
+    },
+    {
+      "food": "blend:cofid-14-263",
+      "grams": 60,
+      "state": "as sold",
+      "measure": {
+        "text": "60g sultanas or raisins",
+        "assume": "the first named: sultanas"
+      }
+    }
+  ],
+  "steps": [
+    "Grate a teaspoon of zest from one orange and squeeze its juice. Peel the other orange, removing the pith, and cut it into segments.",
+    "Bring the milk, ground rice, zest and mixed spice to the boil in a non-stick pan, stirring all the time, until it thickens.",
+    "Add the orange juice and most of the sultanas and cook on a very low heat for 1 to 2 minutes, stirring.",
+    "Share between 4 bowls and top with the orange segments and the rest of the sultanas."
+  ],
+  "notCounted": [
+    {
+      "text": "quarter teaspoon ground mixed spice",
+      "why": "spice"
+    }
+  ]
+}

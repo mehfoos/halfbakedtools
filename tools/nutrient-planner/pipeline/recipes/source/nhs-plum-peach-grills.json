@@ -1,0 +1,79 @@
+{
+  "id": "nhs-plum-peach-grills",
+  "title": "Plum and peach grills",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-plum-and-peach-grills",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:11-981",
+      "grams": 128,
+      "state": "as sold",
+      "measure": {
+        "text": "4 slices wholemeal bread",
+        "usda": 172688,
+        "portion": "slice",
+        "portionGrams": 32,
+        "count": 4
+      }
+    },
+    {
+      "food": "cofid:12-538",
+      "grams": 80,
+      "state": "as sold",
+      "measure": {
+        "text": "80g lower-fat soft cheese",
+        "assume": "taken as medium-fat soft white cheese"
+      }
+    },
+    {
+      "food": "blend:u169928",
+      "grams": 300,
+      "state": "raw",
+      "measure": {
+        "text": "2 peaches, pitted and thinly sliced",
+        "usda": 169928,
+        "portion": "medium (2-2/3\" dia)",
+        "portionGrams": 150,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:plums",
+      "grams": 264,
+      "state": "raw",
+      "measure": {
+        "text": "4 plums, pitted and thinly sliced",
+        "usda": 169949,
+        "portion": "fruit (2-1/8\" dia)",
+        "portionGrams": 66,
+        "count": 4
+      }
+    }
+  ],
+  "steps": [
+    "Heat the grill and lightly toast the bread on both sides.",
+    "Mix the soft cheese with the vanilla and spread it on the toast, then top with the plums and peaches.",
+    "Grill for 3 to 4 minutes more.",
+    "Top each one with a tablespoon of crème fraîche and a little nutmeg."
+  ],
+  "notCounted": [
+    {
+      "text": "half a teaspoon vanilla extract",
+      "why": "flavouring"
+    },
+    {
+      "text": "4 tablespoons half-fat crème fraîche",
+      "why": "no published weight for a tablespoon of crème fraîche",
+      "diet": "vegetarian"
+    },
+    {
+      "text": "1 pinch ground nutmeg",
+      "why": "spice"
+    }
+  ]
+}

@@ -2741,6 +2741,195 @@
       ]
     },
     {
+      "id": "nhs-hf-banana-and-apricot-bagels",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Banana and apricot bagels",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/banana-and-apricot-bagels/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_banana-and-apricot-bagels.html",
+          "sha256": "3857872c17a69ceb027321293761408eaca44a1956dbbcfb9c7299b60822be8a"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-grilled-plantain-with-fresh-salsa-recipe",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Grilled plantain with fresh salsa",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/grilled-plantain-with-fresh-salsa-recipe/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_grilled-plantain-with-fresh-salsa-recipe.html",
+          "sha256": "8bdf9b8135e28035d7dc0d0a8b2cb3899645bb620dcc2e80ebd8b8d0cbee0668"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-mediterranean-vegetable-sandwiches",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Mixed Mediterranean vegetable sandwiches",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/mediterranean-vegetable-sandwiches/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_mediterranean-vegetable-sandwiches.html",
+          "sha256": "62491b3fac49b74c08f0524bf6d1448a35f00de6ce3b43cd15afd1e9d8ac9ef5"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-orange-and-sultana-milk-pudding",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Orange and sultana milk pudding",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/orange-and-sultana-milk-pudding/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_orange-and-sultana-milk-pudding.html",
+          "sha256": "8ec4b640ce07eaac12586f7a180341a0bf42bb0aabd6aac4e995cf7273cec50f"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-pasta-carbonara",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Spaghetti carbonara",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/pasta-carbonara/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_pasta-carbonara.html",
+          "sha256": "04f2eb9fe396e29d229f8080a54d5bfaf3b4862e2c29b293b24b954a81ad0ab6"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-plum-and-peach-grills",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Plum and peach grills",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/plum-and-peach-grills/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_plum-and-peach-grills.html",
+          "sha256": "a7ff9d86e1648e705b854d158444eea3727f94417cbb51071c37a3b45b908b32"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-sweet-potato-chips-with-salsa",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Sweet potato chips with salsa",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/sweet-potato-chips-with-salsa/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_sweet-potato-chips-with-salsa.html",
+          "sha256": "1fda49f85885785b5d144b3d8e63f3d83be7e5dce134202ab9f4a7ce8f8c2aff"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-tropical-fruits-with-banana-dip",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Tropical fruits with banana dip",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/tropical-fruits-with-banana-dip/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_tropical-fruits-with-banana-dip.html",
+          "sha256": "7051d2ef2d21e8f1ee2a8b3b0136dba0d8625be6a1a807f75aff5ceab25d17fb"
+        }
+      ]
+    },
+    {
+      "id": "nhs-hf-pasta-salad-on-lettuce",
+      "pre": "NHS Better Health, Healthier Families,",
+      "title": "Pasta salad on lettuce",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.nhs.uk/healthier-families/recipes/pasta-salad-on-lettuce/",
+      "licence": "© Crown copyright; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; reuse terms for these recipes are unclear, so only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs-hf_pasta-salad-on-lettuce.html",
+          "sha256": "e08280e9e2c6d805d0b334dbfa45679e6dff51dbaf7682608b904da140e5445c"
+        }
+      ]
+    },
+    {
       "id": "hc-carrot-ginger-lentil-soup",
       "pre": "Health Canada, Canada's food guide,",
       "title": "Carrot ginger lentil soup",
@@ -3430,6 +3619,153 @@
         {
           "file": "hc-fg_braised-lentils-greens.html",
           "sha256": "4993220e1fbb77a1b58a65c5c06d005e8872d746f8b3b32b9b62a9f883127099"
+        }
+      ]
+    },
+    {
+      "id": "hc-cajun-lentil-soup",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Cajun lentil soup",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/cajun-lentil-soup.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_cajun-lentil-soup.html",
+          "sha256": "bc65d901f3cc9d4b70bcd4f38e626a2e093e222d67787c8106f6c1124e9e988b"
+        }
+      ]
+    },
+    {
+      "id": "hc-okroshka",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Okroshka (cold summer soup)",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/okroshka-cold-summer-soup.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_okroshka-cold-summer-soup.html",
+          "sha256": "7cc9ad3c7e2c1b11c90b0dfc821a7ee7cd9455ed39bb5aa67cd8e8cec49dede8"
+        }
+      ]
+    },
+    {
+      "id": "hc-ginger-scallion-noodles",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Ginger scallion noodles",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/ginger-scallion-noodles.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_ginger-scallion-noodles.html",
+          "sha256": "565d1c8fb40ea180685b7d52500fee54563de1ecff88a1b68011e85c4282c996"
+        }
+      ]
+    },
+    {
+      "id": "hc-pho-beef-noodle-soup",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Pho (beef noodle soup)",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/pho-beef-noodle-soup.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_pho-beef-noodle-soup.html",
+          "sha256": "fce93c6ab61be6685f2649e6d56179c0086078e6ef4ac85deaa884257c98d952"
+        }
+      ]
+    },
+    {
+      "id": "hc-mapo-tofu-chicken",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Mapo tofu with chicken",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/mapo-tofu-chicken.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_mapo-tofu-chicken.html",
+          "sha256": "76088a329b5bbb2a60db96c77171c1a7f58dab39d948e2fbb4753079e378fa47"
+        }
+      ]
+    },
+    {
+      "id": "hc-grilled-flank-steak-veggies",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Grilled flank steak with BBQ vegetables",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/grilled-flank-steak-bbq-veggies.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_grilled-flank-steak-bbq-veggies.html",
+          "sha256": "1701dff4244cfd0e2c9f5c4c329eb1e95ac731643731487ee52130c075d3cc96"
+        }
+      ]
+    },
+    {
+      "id": "hc-peach-chickpea-halloumi-salad",
+      "pre": "Health Canada, Canada's food guide,",
+      "title": "Peach, roasted chickpeas and halloumi cheese salad",
+      "style": "quoted",
+      "post": "Recipe.",
+      "url": "https://www.canada.ca/en/health-canada/services/food-guide/eating-support/kitchen/recipes/peach-roasted-chickpeas-halloumi-cheese-salad.html",
+      "licence": "Government of Canada web page; linked and summarised, not copied",
+      "usedFor": "A recipe in \"Only combinations that include a recipe\": its ingredients and amounts (method summarised)",
+      "accessed": "2026-12-19",
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "Recipe page; only linked"
+      },
+      "ownerCopy": [
+        {
+          "file": "hc-fg_peach-roasted-chickpeas-halloumi-cheese-salad.html",
+          "sha256": "f33781888ec9099eeb267d4f80a078bcff2f8248e762c59d204eee1ce4a6f481"
         }
       ]
     },

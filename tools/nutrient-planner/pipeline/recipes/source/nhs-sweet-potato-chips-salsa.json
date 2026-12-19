@@ -1,0 +1,111 @@
+{
+  "id": "nhs-sweet-potato-chips-salsa",
+  "title": "Sweet potato chips with salsa",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-sweet-potato-chips-with-salsa",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "cofid:13-463",
+      "alt": [
+        "cnf:2240",
+        "ciqual:4101",
+        "frida:714",
+        "bls:k420100"
+      ],
+      "grams": 1000,
+      "state": "raw",
+      "measure": {
+        "text": "4 medium-sized sweet potatoes (about 1kg total), scrubbed",
+        "assume": "the published total weight (about 1kg), with skin"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 9.0,
+      "state": "as sold",
+      "measure": {
+        "text": "2 teaspoons vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 2,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    },
+    {
+      "food": "blend:cofid-13-517",
+      "grams": 246,
+      "state": "raw",
+      "measure": {
+        "text": "2 tomatoes, finely chopped",
+        "usda": 170457,
+        "portion": "medium whole (2-3/5\" dia)",
+        "portionGrams": 123,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small red onion, or 4 spring onions, finely chopped",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1,
+        "assume": "the first named: a small red onion"
+      }
+    },
+    {
+      "food": "blend:cucumber",
+      "grams": 75.2,
+      "state": "raw",
+      "measure": {
+        "text": "a quarter of a cucumber, finely chopped",
+        "usda": 168409,
+        "portion": "cucumber (8-1/4\")",
+        "portionGrams": 301,
+        "count": 0.25,
+        "assume": "size not given: USDA's 8¼-inch cucumber"
+      }
+    },
+    {
+      "food": "cofid:13-531",
+      "grams": 64,
+      "state": "as sold",
+      "measure": {
+        "text": "4 tablespoons tomato purée",
+        "usda": 170459,
+        "portion": "tbsp",
+        "portionGrams": 16,
+        "count": 4,
+        "assume": "spoon weight of USDA tomato paste (tomato purée in the UK)"
+      }
+    }
+  ],
+  "steps": [
+    "Heat the oven to 200C (180C fan, gas mark 6).",
+    "Cut each sweet potato lengthways into 6 wedges, toss in a roasting tin with the oil and some pepper and roast for 35 to 40 minutes, turning after 20 minutes, until tender.",
+    "Meanwhile mix the tomatoes, onion, cucumber and tomato purée for the salsa.",
+    "Serve the wedges with the salsa on the side."
+  ],
+  "notCounted": [
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

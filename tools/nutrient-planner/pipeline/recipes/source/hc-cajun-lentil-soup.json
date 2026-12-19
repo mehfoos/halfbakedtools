@@ -1,0 +1,113 @@
+{
+  "id": "hc-cajun-lentil-soup",
+  "title": "Cajun lentil soup",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "hc-cajun-lentil-soup",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:172420",
+      "grams": 405.8,
+      "state": "dry",
+      "measure": {
+        "text": "500 mL (2 cups) uncooked dried green or red lentils, rinsed and drained",
+        "usda": 172420,
+        "portion": "cup",
+        "portionGrams": 192,
+        "ml": 500,
+        "assume": "taken as USDA's dry lentils (green or brown)"
+      }
+    },
+    {
+      "food": "usda:168454",
+      "grams": 147.9,
+      "state": "raw",
+      "measure": {
+        "text": "250 mL (1 cup) yellow turnip, diced",
+        "usda": 168454,
+        "portion": "cup, cubes",
+        "portionGrams": 140,
+        "ml": 250,
+        "assume": "yellow turnip taken as swede (rutabaga)"
+      }
+    },
+    {
+      "food": "blend:carrot",
+      "grams": 122,
+      "state": "raw",
+      "measure": {
+        "text": "2 carrots, diced",
+        "usda": 170393,
+        "portion": "medium",
+        "portionGrams": 61,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:celery",
+      "grams": 80,
+      "state": "raw",
+      "measure": {
+        "text": "2 stalks celery, diced",
+        "usda": 169988,
+        "portion": "stalk, medium (7-1/2\" - 8\" long)",
+        "portionGrams": 40,
+        "count": 2,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 110,
+      "state": "raw",
+      "measure": {
+        "text": "1 onion, diced",
+        "usda": 170000,
+        "portion": "medium (2-1/2\" dia)",
+        "portionGrams": 110,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    }
+  ],
+  "steps": [
+    "Bring the broth, water and lentils to the boil, lower the heat to medium, stir in the Cajun seasoning and simmer for 15 minutes or until soft.",
+    "Add the turnip, carrots, celery and onion and simmer for 20 minutes more, adding water if it gets too thick.",
+    "Stir in the Worcestershire sauce and parsley to serve."
+  ],
+  "notCounted": [
+    {
+      "text": "1 L (4 cups) lower sodium vegetable broth",
+      "why": "broth: no table holds made-up broth",
+      "diet": "vegan"
+    },
+    {
+      "text": "1 L (4 cups) water",
+      "why": "water"
+    },
+    {
+      "text": "20 mL (1 ½ tbsp) Cajun seasoning",
+      "why": "spice"
+    },
+    {
+      "text": "2 mL (½ tsp) Worcestershire sauce",
+      "why": "a small amount, held only in tables that do not say what it is made from; it usually contains anchovies",
+      "diet": "meat"
+    },
+    {
+      "text": "5 mL (1 tsp) fresh parsley, minced",
+      "why": "herb"
+    }
+  ]
+}

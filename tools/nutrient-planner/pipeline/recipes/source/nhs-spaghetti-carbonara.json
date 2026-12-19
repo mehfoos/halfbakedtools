@@ -1,0 +1,126 @@
+{
+  "id": "nhs-spaghetti-carbonara",
+  "title": "Spaghetti carbonara",
+  "servings": 4,
+  "source": {
+    "kind": "published",
+    "ref": "nhs-hf-pasta-carbonara",
+    "note": "Published by NHS Healthier Families. Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "blend:u168927",
+      "alt": [
+        "cofid:11-716"
+      ],
+      "grams": 300,
+      "state": "dry",
+      "measure": {
+        "text": "300g dried spaghetti (but any pasta shape is fine)",
+        "assume": "taken as dried pasta, weighed dry"
+      }
+    },
+    {
+      "food": "cofid:19-499",
+      "grams": 55.2,
+      "state": "cooked",
+      "measure": {
+        "text": "4 slices lean back-bacon rashers, cut into pieces",
+        "usda": 168383,
+        "portion": "slice",
+        "portionGrams": 13.8,
+        "count": 4,
+        "assume": "taken as CoFID's grilled, fat-trimmed back bacon; a rasher weighed as USDA's cooked slice of Canadian bacon (the closest cut USDA weighs)"
+      }
+    },
+    {
+      "food": "usda:170005",
+      "alt": [
+        "cofid:13-352"
+      ],
+      "grams": 75,
+      "state": "raw",
+      "measure": {
+        "text": "5 spring onions, trimmed and finely chopped",
+        "usda": 170005,
+        "portion": "medium (4-1/8\" long)",
+        "portionGrams": 15,
+        "count": 5,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "cofid:12-538",
+      "grams": 150,
+      "state": "as sold",
+      "measure": {
+        "text": "150g lower-fat soft cheese with garlic and herbs",
+        "assume": "taken as plain medium-fat soft cheese; the garlic and herbs are not counted"
+      }
+    },
+    {
+      "food": "usda:171287",
+      "grams": 44,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "1 egg",
+        "usda": 171287,
+        "portion": "medium",
+        "portionGrams": 44,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:milk",
+      "grams": 156.0,
+      "state": "as sold",
+      "measure": {
+        "text": "150ml semi-skimmed milk",
+        "usda": 172205,
+        "portion": "cup",
+        "portionGrams": 246,
+        "ml": 150
+      }
+    },
+    {
+      "food": "cofid:12-348",
+      "grams": 40,
+      "state": "as sold",
+      "measure": {
+        "text": "40g reduced-fat hard cheese, finely grated",
+        "assume": "taken as half-fat Cheddar"
+      }
+    },
+    {
+      "food": "blend:rapeseed-oil",
+      "grams": 4.5,
+      "state": "as sold",
+      "measure": {
+        "text": "1 teaspoon vegetable oil",
+        "usda": 172336,
+        "portion": "tsp",
+        "portionGrams": 4.5,
+        "count": 1,
+        "assume": "vegetable oil taken as rapeseed oil"
+      }
+    }
+  ],
+  "steps": [
+    "Cook the pasta in a large pan of boiling water for 8 to 12 minutes, as the packet says.",
+    "Meanwhile heat the oil in a large non-stick frying pan and cook the bacon and spring onions for about 5 minutes, stirring often.",
+    "Beat the soft cheese with the egg, then stir in the bacon and onions, the milk, half the hard cheese and the parsley, and season with pepper.",
+    "Drain the pasta, return it to the pan, add the egg mixture and heat gently for 2 to 3 minutes, stirring all the time, until it thickens. Serve with the rest of the cheese on top."
+  ],
+  "notCounted": [
+    {
+      "text": "2 tablespoons fresh parsley, chopped",
+      "why": "herb"
+    },
+    {
+      "text": "1 pinch ground black pepper",
+      "why": "seasoning"
+    }
+  ]
+}

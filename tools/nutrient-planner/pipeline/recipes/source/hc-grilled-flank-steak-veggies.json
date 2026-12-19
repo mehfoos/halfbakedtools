@@ -1,0 +1,176 @@
+{
+  "id": "hc-grilled-flank-steak-veggies",
+  "title": "Grilled flank steak with BBQ vegetables",
+  "servings": 6,
+  "source": {
+    "kind": "published",
+    "ref": "hc-grilled-flank-steak-veggies",
+    "note": "Published by Health Canada (Canada's food guide). Amounts are the published ones; the method is summarised in this site's words, so follow the full recipe."
+  },
+  "ingredients": [
+    {
+      "food": "usda:174776",
+      "grams": 565,
+      "state": "raw",
+      "cookedInRecipe": true,
+      "measure": {
+        "text": "1 flank steak (about 565 g/1¼ lb)",
+        "assume": "the published weight; taken as USDA's raw flank steak, lean only"
+      }
+    },
+    {
+      "food": "usda:172241",
+      "grams": 64.9,
+      "state": "as sold",
+      "measure": {
+        "text": "60 mL (¼ cup) balsamic vinegar",
+        "usda": 172241,
+        "portion": "tbsp",
+        "portionGrams": 16,
+        "ml": 60
+      }
+    },
+    {
+      "food": "usda:172473",
+      "grams": 14.4,
+      "state": "as sold",
+      "measure": {
+        "text": "15 mL (1 tbsp) sodium-reduced soy",
+        "usda": 172473,
+        "portion": "tbsp",
+        "portionGrams": 14.2,
+        "ml": 15,
+        "assume": "lower sodium soy sauce taken as USDA's soy sauce"
+      }
+    },
+    {
+      "food": "usda:169230",
+      "alt": [
+        "cofid:13-244"
+      ],
+      "grams": 6,
+      "state": "raw",
+      "measure": {
+        "text": "2 cloves garlic, grated",
+        "usda": 169230,
+        "portion": "clove",
+        "portionGrams": 3,
+        "count": 2
+      }
+    },
+    {
+      "food": "blend:olive-oil",
+      "grams": 9.1,
+      "state": "as sold",
+      "measure": {
+        "text": "10 mL (2 tsp) extra virgin olive oil",
+        "usda": 171413,
+        "portion": "tablespoon",
+        "portionGrams": 13.5,
+        "ml": 10
+      }
+    },
+    {
+      "food": "usda:172234",
+      "grams": 5,
+      "state": "as sold",
+      "measure": {
+        "text": "5 mL (1 tsp) Dijon mustard",
+        "usda": 172234,
+        "portion": "tsp or 1 packet",
+        "portionGrams": 5,
+        "count": 1,
+        "assume": "Dijon mustard weighed and counted as USDA's prepared mustard"
+      }
+    },
+    {
+      "food": "usda:169255",
+      "alt": [
+        "cnf:4973"
+      ],
+      "grams": 170,
+      "state": "raw",
+      "measure": {
+        "text": "1 pkg (170 g/6 oz) sliced portabella mushrooms"
+      }
+    },
+    {
+      "food": "usda:170000",
+      "alt": [
+        "cofid:13-499",
+        "bls:g480100",
+        "ciqual:20034",
+        "frida:716",
+        "cnf:2401"
+      ],
+      "grams": 70,
+      "state": "raw",
+      "measure": {
+        "text": "1 small red onion, cut into wedges",
+        "usda": 170000,
+        "portion": "small",
+        "portionGrams": 70,
+        "count": 1
+      }
+    },
+    {
+      "food": "cofid:13-627",
+      "alt": [
+        "usda:169291"
+      ],
+      "grams": 196,
+      "state": "raw",
+      "measure": {
+        "text": "1 zucchini, sliced",
+        "usda": 169291,
+        "portion": "medium",
+        "portionGrams": 196,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:red-pepper",
+      "grams": 119,
+      "state": "raw",
+      "measure": {
+        "text": "1 red pepper, quartered",
+        "usda": 170108,
+        "portion": "medium (approx 2-3/4\" long, 2-1/2 dia.)",
+        "portionGrams": 119,
+        "count": 1,
+        "assume": "size not given: medium"
+      }
+    },
+    {
+      "food": "blend:u168462",
+      "grams": 95.1,
+      "state": "raw",
+      "measure": {
+        "text": "750 mL (3 cups) baby spinach",
+        "usda": 168462,
+        "portion": "cup",
+        "portionGrams": 30,
+        "ml": 750,
+        "assume": "baby spinach weighed with USDA's cup of raw spinach"
+      }
+    }
+  ],
+  "steps": [
+    "Pierce the steak all over with a fork and put it in a resealable bag.",
+    "Whisk the vinegar, soy sauce, Worcestershire sauce, garlic, rosemary, oil and mustard. Keep 30 mL (2 tbsp) aside, pour the rest over the steak and refrigerate for at least 1 hour or up to a day.",
+    "Spray the mushrooms, onion, zucchini and pepper lightly with oil and grill over medium-high heat for about 10 minutes, turning, until tender-crisp. Toss with the reserved dressing and the spinach to wilt it slightly.",
+    "Grill the steak for about 12 minutes, turning, until it reaches 74°C (165°F) inside. Rest for 5 minutes and slice thinly across the grain."
+  ],
+  "notCounted": [
+    {
+      "text": "15 mL (1 tbsp) Worcestershire sauce",
+      "why": "held only in tables that do not say what it is made from; it usually contains anchovies",
+      "diet": "meat"
+    },
+    {
+      "text": "10 mL (2 tsp) chopped fresh rosemary",
+      "why": "herb"
+    }
+  ]
+}
