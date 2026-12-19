@@ -76,11 +76,17 @@ test("a recipe as a food: one or two servings in halves, values per 100 g are th
   assert.ok(Math.abs(f.per100g.protein - (13.41878 / 358) * 100) < 1e-9);
 });
 
-test("a recipe food leaves out a nutrient an ingredient lacks (never zero), and is dropped if an ingredient is missing or capped", () => {
+test("a recipe food counts the ingredients that have a value (as the report does), is left without one only if none has it, and is dropped if an ingredient is missing", () => {
   const r = recipe("porridge-banana");
+  const grams = (k: number, key: string) => (asFood(r.ingredients[k].food)!.per100g[key] ?? 0) * r.ingredients[k].grams / 100;
   const lacking = (id: string) => { const f = asFood(id); if (f && id === r.ingredients[0].food) delete f.per100g.fibre; return f; };
   const f = recipeFood(r, lacking)!;
-  assert.ok(!("fibre" in f.per100g));
+  const rest = r.ingredients.reduce((s, _, k) => s + (k === 0 ? 0 : grams(k, "fibre")), 0) / r.servings;
+  assert.ok(Math.abs(f.per100g.fibre - (rest / f.unitGrams) * 100) < 1e-9);   // the other ingredients' fibre, nothing for the first
+  // the recipe card still shows "not available" when any ingredient lacks a value
+  assert.equal(perServing(r, (id) => lacking(id)?.per100g).fibre, null);
+  const none = (id: string) => { const x = asFood(id); if (x) delete x.per100g.fibre; return x; };
+  assert.ok(!("fibre" in recipeFood(r, none)!.per100g));
   assert.ok("energy" in f.per100g);
   assert.equal(recipeFood(r, (id) => (id === r.ingredients[0].food ? undefined : asFood(id))), null);
 });

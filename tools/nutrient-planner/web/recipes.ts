@@ -72,18 +72,20 @@ export function resolveRecipe(recipe: Recipe, keys: Map<string, PlannerFood>, fa
 export const SUMMARY_KEYS = ["energy", "protein", "fat", "carbohydrate", "fibre"] as const;
 /**
  * A recipe's values per serving: the sum over its ingredients of (value per 100 g × grams ÷ 100), ÷ servings.
- * A nutrient is null (not available, never zero) if any ingredient has no value for it.
+ * A nutrient is null (not available, never zero) if any ingredient has no value for it; with `known`, it is the sum
+ * over the ingredients that have a value (null only if none has), as the day's report adds up ingredients (see recipeFood).
  */
-export function perServing(recipe: Recipe, per100g: (foodId: string) => Record<string, number> | undefined, keys: readonly string[] = SUMMARY_KEYS): Record<string, number | null> {
+export function perServing(recipe: Recipe, per100g: (foodId: string) => Record<string, number> | undefined, keys: readonly string[] = SUMMARY_KEYS, known = false): Record<string, number | null> {
   const out: Record<string, number | null> = {};
   for (const key of keys) {
-    let sum = 0;
-    out[key] = recipe.ingredients.every((i) => {
+    let sum = 0, have = 0;
+    for (const i of recipe.ingredients) {
       const v = per100g(i.food)?.[key];
-      if (v === undefined) return false;
+      if (v === undefined) continue;
       sum += (v * i.grams) / 100;
-      return true;
-    }) ? sum / recipe.servings : null;
+      have++;
+    }
+    out[key] = have === recipe.ingredients.length || (known && have > 0) ? sum / recipe.servings : null;
   }
   return out;
 }
@@ -108,8 +110,11 @@ export const RECIPE_STEP = 0.5, RECIPE_MIN_SERVINGS = 1, RECIPE_MAX_SERVINGS = 2
 
 /**
  * A recipe as one food for the optimiser: a serving is its unit (one or two servings, in halves), and its values per 100 g
- * are its ingredients' values added up for a serving, then divided by the serving's weight. A nutrient any
- * ingredient lacks is left out (not available, never zero). Null if an ingredient isn't in the table in use, or has a
+ * are its ingredients' values added up for a serving, then divided by the serving's weight. An ingredient with no value
+ * for a nutrient adds nothing to it, as in the day's report, which adds up a recipe ingredient by ingredient and says
+ * where a value is missing (19 Dec 2026; before, the recipe then had no value at all for the search, so the search
+ * counted less than the report showed, and with mixed tables most recipes gave no biotin, chloride or amino acids and
+ * loose foods had to make up for them). Null if an ingredient isn't in the table in use, or has a
  * daily cap of its own (such as oily fish): its weight in the capped group is carried in capShares, so it counts toward
  * that cap like the food would.
  */
@@ -123,7 +128,7 @@ export function recipeFood(recipe: Recipe, get: (id: string) => PlannerFood | un
     if (g) capShares[g] = (capShares[g] ?? 0) + i.grams / recipe.servings / servingGrams;
   });
   const keys = [...new Set(ingredients.flatMap((f) => Object.keys(f!.per100g)))];
-  const per = perServing(recipe, (id) => get(id)?.per100g, keys);
+  const per = perServing(recipe, (id) => get(id)?.per100g, keys, true);
   const per100g: Record<string, number> = {};
   for (const k of keys) if (per[k] !== null) per100g[k] = (per[k]! / servingGrams) * 100;
   return {
