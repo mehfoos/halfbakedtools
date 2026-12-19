@@ -9,7 +9,7 @@
 // stress, being a role model, looking after yourself, and when to get help. Mental health, self-harm and eating
 // disorders are a signpost only (kind "mentalhealth", links to bodies' own pages for parents), not restated. Sex,
 // relationships and consent, and puberty, are outside this page's scope (owner, 19 Dec 2026): signposts (kinds
-// "sexrelationships" and "puberty") link to bodies' own pages, and the puberty one names the Milestone Age Finder (in words: a link to another tool's folder is a site change).
+// "sexrelationships" and "puberty") link to bodies' own pages, and the puberty one links the Milestone Age Finder's puberty page through the site's tool registry (owner, 19 Dec 2026).
 // Curfews, friends, parties, risk-taking and exams are left to other topics.
 // Age rule (brief, 19 Dec 2026): Raising Children Network by its printed "Suitable for" label (9-18 and 11-18 count);
 // AAP teen-hub pages without their own ages = 12 to 17 years, the AAP's "Middle Adolescence (Ages 14 to 17)" section
