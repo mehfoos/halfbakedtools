@@ -4,7 +4,7 @@ Merge, split, reorder, rotate and resize PDF pages; save pages as images or plai
 Everything runs in the visitor's browser. **No file content ever leaves the device**: that is the tool's central
 promise, and it is enforced (see "The no-upload guarantee" below).
 
-**Status: alpha.** The interface is task-first (one page per job), modelled on how ilovepdf.com works but in this
+The interface is task-first (one page per job), modelled on how ilovepdf.com works but in this
 site's theme. Compression, in-page editing, PDF to Word/PowerPoint/Excel/HTML and Word/Excel/PowerPoint to PDF are built; HTML files to PDF is not.
 **If you are continuing this work, start with [`ROADMAP.md`](ROADMAP.md).**
 
