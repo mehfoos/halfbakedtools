@@ -4,6 +4,8 @@
 // foot of the page (References.astro) stays as it is: the pop-up shows a copy of the list's own entry (minus its small
 // print) and links to it. A citation with no entry on the page, or a page without JavaScript, behaves as before.
 // Nothing is fetched and nothing leaves the page.
+// A footnote mark (site/src/lib/footnotes.ts, such as † after a body's name) works the same way: a tap shows the note
+// it links to, in place.
 ---
 <script>
   import { place } from "../lib/ref-popup.ts";
@@ -83,6 +85,51 @@
     return true;
   };
 
+  /** Shows the note a footnote mark links to. False when the page has no such note (the link then works as usual). */
+  const showNote = (a: HTMLAnchorElement): boolean => {
+    const note = document.getElementById(decodeURIComponent(a.hash.slice(1)));
+    if (!note) return false;
+    const same = from === a;
+    close();
+    if (same) return true;
+
+    const sym = a.textContent ?? "";
+    pop = document.createElement("div");
+    pop.className = "ref-pop";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-label", `Note ${sym}`);
+    pop.tabIndex = -1;
+
+    const head = document.createElement("div");
+    head.className = "ref-pop-head";
+    const num = document.createElement("span");
+    num.className = "ref-pop-n";
+    num.textContent = `Note ${sym}`;
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "ref-pop-close";
+    x.setAttribute("aria-label", "Close");
+    x.textContent = "×";
+    head.append(num, x);
+
+    // A copy of the note without its own symbol (shown in the heading). Its links open in a new tab.
+    const copy = note.cloneNode(true) as HTMLElement;
+    copy.removeAttribute("id");
+    copy.removeAttribute("hidden");
+    copy.classList.add("ref-pop-body");
+    copy.querySelector(".fn-sym")?.remove();
+    copy.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
+    copy.querySelectorAll("a[href]").forEach((l) => { l.setAttribute("target", "_blank"); l.setAttribute("rel", "noopener noreferrer"); });
+
+    pop.append(head, copy);
+    document.body.append(pop);
+    from = a;
+    a.setAttribute("data-ref-open", "");
+    position();
+    pop.focus({ preventScroll: true });
+    return true;
+  };
+
   // Runs before the site's own citation handler (which jumps to the list), and replaces it for citations in the text.
   document.addEventListener("click", (e) => {
     const t = e.target as Element | null;
@@ -95,6 +142,8 @@
     const a = t.closest<HTMLAnchorElement>("a.cite");
     const plain = !(e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) && e.button === 0;
     if (a && plain && show(a)) { e.preventDefault(); e.stopPropagation(); return; }
+    const m = t.closest<HTMLAnchorElement>("a.fn-mark");
+    if (m && plain && showNote(m)) { e.preventDefault(); e.stopPropagation(); return; }
     close();
   }, true);
 
@@ -124,5 +173,6 @@
   .ref-pop-foot { margin: 8px 0 0; padding-top: 6px; border-top: 1px solid var(--line-soft); font-family: var(--sans); font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 2px 12px; justify-content: space-between; }
   .ref-pop-foot a.cite { text-decoration: underline; white-space: normal; }
   .ref-pop-note { color: var(--muted); }
-  a.cite[data-ref-open] { background: #fff6c9; }
+  a.cite[data-ref-open], a.fn-mark[data-ref-open] { background: #fff6c9; }
+  .ref-pop .ref-pop-body.caveat, .ref-pop .ref-pop-body.footnote { margin: 4px 0 0; }
 </style>

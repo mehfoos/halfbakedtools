@@ -31,6 +31,7 @@ Its value is that people can check the work, so it is honest about what it does 
    Use official values as defaults and show when a visitor's settings differ. Charts: linear scales, no silent
    clipping, a named colour scheme, never colour alone. British English, plain words; information, not advice.
    Every caveat uses `caveat()` or `<Caveat>` from `site/src/lib/caveats.ts`.
+   A note that would repeat on many items of a page is written once, as a footnote: `site/src/lib/footnotes.ts`.
 6. **Self-contained and open.** Each tool lives entirely in `tools/<slug>/` and never imports from another tool's
    folder; the shared shell and look live in `site/`. Static site (GitHub Pages), MIT code, licence notices next to
    bundled fonts or code. A tool's data is a snapshot built only by its `pipeline/` scripts (Python standard
