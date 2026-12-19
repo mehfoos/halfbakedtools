@@ -251,28 +251,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 19 Dec 2026; ledgers: project files parenting/13-18y/saved-A.tsv to saved-D.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "rcn-healthy-screen-time-teens", file: "rcn_healthy-screen-time-teens.html" },
-  { id: "rcn-managing-screen-time-teens", file: "rcn_managing-screen-time-teens.html" },
-  { id: "rcn-internet-safety-teens", file: "rcn_internet-safety-teens.html" },
-  { id: "rcn-social-media-teens", file: "rcn_social-media-teens.html" },
-  { id: "rcn-healthy-gaming-children-teens", file: "rcn_healthy-gaming-children-teens.html" },
-  { id: "rcn-cyberbullying-helping", file: "rcn_cyberbullying-helping.html" },
-  { id: "aap-5cs-older-teens", file: "aap_5cs-older-teens.html" },
-  { id: "aap-teen-media-smart-safe", file: "aap_teen-media-smart-safe.html" },
-  { id: "aap-social-media-body-image", file: "aap_social-media-body-image.html" },
-  { id: "aap-sextortion", file: "aap_sextortion.html" },
-  { id: "aap-unhealthy-video-gaming", file: "aap_unhealthy-video-gaming.html" },
-  { id: "unicef-teens-screen-time", file: "unicef_teens-screen-time.html" },
-  { id: "unicef-teens-social-media-ban", file: "unicef_teens-social-media-ban.html" },
-  { id: "unicef-teens-social-media-mh", file: "unicef_teens-social-media-mh.html" },
-  { id: "unicef-online-privacy", file: "unicef_online-privacy.html" },
-  { id: "nji-sociale-media-identiteit", file: "nji_sociale-media-identiteit.html" },
-  { id: "nji-online-pesten", file: "nji_online-pesten.html" },
-  { id: "sst-tf-god-skaermtid", file: "sst_tf-god-skaermtid.html" },
-  { id: "sst-tf-skaermvaner-aftenen", file: "sst_tf-skaermvaner-aftenen.html" },
-  { id: "sst-tf-digitale-verden", file: "sst_tf-digitale-verden.html" },
-  { id: "aep-cerebro-infantil-pantallas", file: "aep_cerebro-infantil-pantallas.html" },
-  { id: "hpb-untangle-from-the-web", file: "hpb_untangle-from-the-web.html" },
-  { id: "hpb-peer-pressure-media", file: "hpb_peer-pressure-media.html" },
-  { id: "hse-cyberbullying", file: "hse_cyberbullying.html" },
+
 ];

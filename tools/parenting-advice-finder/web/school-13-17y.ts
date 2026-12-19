@@ -209,26 +209,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 19 Dec 2026; ledgers: project files parenting/13-18y/saved-A.tsv to saved-D.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "aap-teen-succeed-in-school", file: "aap_teen-succeed-in-school.html" },
-  { id: "aap-falling-behind-in-school", file: "aap_falling-behind-in-school.html" },
-  { id: "aap-summer-jobs", file: "aap_summer-jobs.html" },
-  { id: "aap-next-stop-adulthood", file: "aap_next-stop-adulthood.html" },
-  { id: "aap-teenage-brain", file: "aap_teenage-brain.html" },
-  { id: "aap-5cs-older-teens", file: "aap_5cs-older-teens.html" },
-  { id: "aap-teen-trouble-falling-asleep", file: "aap_teen-trouble-falling-asleep.html" },
-  { id: "rcn-school-problems-teens", file: "rcn_school-problems-teens.html" },
-  { id: "rcn-stress-in-teens", file: "rcn_stress-in-teens.html" },
-  { id: "rcn-independence-teens", file: "rcn_independence-teens.html" },
-  { id: "rcn-managing-screen-time-teens", file: "rcn_managing-screen-time-teens.html" },
-  { id: "nhs-exam-stress", file: "nhs_exam-stress.html" },
-  { id: "hse-supporting-through-exams", file: "hse_supporting-through-exams.html" },
-  { id: "unicef-motivate-teen", file: "unicef_motivate-teen.html" },
-  { id: "unicef-teens-social-media-ban", file: "unicef_teens-social-media-ban.html" },
-  { id: "unicef-eca-teen-tired", file: "unicef_eca-teen-tired.html" },
-  { id: "1177-elevhalsan", file: "1177_elevhalsan.html" },
-  { id: "nji-jongere-studiekeuze", file: "nji_jongere-studiekeuze.html" },
-  { id: "nji-jongere-stress-groepsdruk", file: "nji_jongere-stress-groepsdruk.html" },
-  { id: "nji-jongere-vrienden-relaties", file: "nji_jongere-vrienden-relaties.html" },
-  { id: "hpb-bonding-with-teenager", file: "hpb_bonding-with-teenager.html" },
-  { id: "kidshealth-parenting-teens-quality-time", file: "kidshealth_parenting-teens-quality-time.html" },
+
 ];

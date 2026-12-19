@@ -186,23 +186,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 19 Dec 2026; ledgers: project files parenting/13-18y/saved-A.tsv to saved-D.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "rcn-physical-activity-teens", file: "rcn_physical-activity-teens.html" },
-  { id: "rcn-healthy-screen-time-teens", file: "rcn_healthy-screen-time-teens.html" },
-  { id: "rcn-going-out-independently-teens", file: "rcn_going-out-independently-teens.html" },
-  { id: "rcn-stress-in-teens", file: "rcn_stress-in-teens.html" },
-  { id: "rcn-teen-mental-health", file: "rcn_teen-mental-health.html" },
-  { id: "rcn-better-sleep-for-teens", file: "rcn_better-sleep-for-teens.html" },
-  { id: "rcn-sleep-teens", file: "rcn_sleep-teens.html" },
-  { id: "aap-early-late-bloomer-sports", file: "aap_early-late-bloomer-sports.html" },
-  { id: "aap-teen-media-smart-safe", file: "aap_teen-media-smart-safe.html" },
-  { id: "aap-teen-trouble-falling-asleep", file: "aap_teen-trouble-falling-asleep.html" },
-  { id: "aap-unhealthy-video-gaming", file: "aap_unhealthy-video-gaming.html" },
-  { id: "cps-physical-activity-adolescent", file: "cps_physical-activity-adolescent.html" },
-  { id: "nhs-exam-stress", file: "nhs_exam-stress.html" },
-  { id: "sst-fysisk-aktivitet-5-17", file: "sst_fysisk-aktivitet-5-17.pdf" },
-  { id: "sst-tf-god-skaermtid", file: "sst_tf-god-skaermtid.html" },
-  { id: "kidshealth-parenting-teens-role-model", file: "kidshealth_parenting-teens-role-model.html" },
-  { id: "kidshealth-parenting-teens-sleep", file: "kidshealth_parenting-teens-sleep.html" },
-  { id: "kidshealth-adolescent-brain-development", file: "kidshealth_adolescent-brain-development.html" },
-  { id: "unicef-eca-teen-tired", file: "unicef_eca-teen-tired.html" },
+
 ];

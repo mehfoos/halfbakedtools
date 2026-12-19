@@ -230,27 +230,5 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
 // 19 Dec 2026; ledgers: project files parenting/13-18y/saved-A.tsv to saved-D.tsv). They move into
 // references.json with the band page.
 export const NEW_REFERENCES: { id: string; file: string }[] = [
-  { id: "aap-teen-parties", file: "aap_teen-parties.html" },
-  { id: "aap-teen-curfews", file: "aap_teen-curfews.html" },
-  { id: "aap-teen-driving", file: "aap_teen-driving.html" },
-  { id: "aap-talk-teen-drugs-alcohol", file: "aap_talk-teen-drugs-alcohol.html" },
-  { id: "aap-underage-drinking-talk", file: "aap_underage-drinking-talk.html" },
-  { id: "aap-checkup-13-years", file: "aap_checkup-13-years.html" },
-  { id: "cps-off-road-vehicles", file: "cps_off-road-vehicles.html" },
-  { id: "rcn-going-out-independently-teens", file: "rcn_going-out-independently-teens.html" },
-  { id: "rcn-teenage-party", file: "rcn_teenage-party.html" },
-  { id: "rcn-risky-behaviour", file: "rcn_risky-behaviour.html" },
-  { id: "rcn-learning-to-drive", file: "rcn_learning-to-drive.html" },
-  { id: "rcn-privacy-trust-teen-years", file: "rcn_privacy-trust-teen-years.html" },
-  { id: "rcn-alcohol-underage-drinking", file: "rcn_alcohol-underage-drinking.html" },
-  { id: "kidshealth-parenting-teens-know-what-up-to", file: "kidshealth_parenting-teens-know-what-up-to.html" },
-  { id: "kidshealth-parenting-teens-parties", file: "kidshealth_parenting-teens-parties.html" },
-  { id: "kidshealth-parenting-teens-role-model", file: "kidshealth_parenting-teens-role-model.html" },
-  { id: "hse-preventing-alcohol-drug-use", file: "hse_preventing-alcohol-drug-use.html" },
-  { id: "unicef-teens-risky-behaviour", file: "unicef_teens-risky-behaviour.html" },
-  { id: "nji-jongere-risicogedrag", file: "nji_jongere-risicogedrag.html" },
-  { id: "sst-10-gode-raad-alkohol", file: "sst_10-gode-raad-alkohol.html" },
-  { id: "sst-tf-relation-overvaagning", file: "sst_tf-relation-overvaagning.html" },
-  { id: "aep-prevencion-accidentes-trafico", file: "aep_prevencion-accidentes-trafico.html" },
-  { id: "aep-bicicleta-uso-seguro", file: "aep_bicicleta-uso-seguro.html" },
+
 ];
