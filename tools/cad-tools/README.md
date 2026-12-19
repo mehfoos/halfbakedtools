@@ -11,7 +11,7 @@ View STEP files in 3D and measure them from the exact CAD geometry, all inside t
   GLB with options: drop small parts, fill small holes, numbered or random names, unit, coarser triangles, zip, a size target,
   and (GLB only) Draco or meshopt compression; compressed GLB files open too. Shrink-wrap: outer skin (hollow) or filled solid. Large assemblies: streamed drawing (tree first, parts biggest first), instanced repeated parts, size-aware
   triangles, simplified view while turning, no redrawing when idle. Engine runs in a sandboxed frame; an offline
-  single-file copy (`pages/offline.astro`, about 31 MB) can be downloaded and run from disk.
+  single-file copy (`pages/offline.astro`, about 32 MB) can be downloaded and run from disk.
 - **Next:** Firefox check skipped for now (owner, 10 Dec); when any browser is checked, update the "Browsers" line on the methods page (the only place the page says it); Draco/meshopt compression built 19 Dec (owner asked for both); its package.json change (four packages) waits for the owner's OK, and a release with our copy of their source (as for the engine) is proposed; until then the copy is in the owner's project files (`cad-tools/codec-source/`). Plan: https://claude.ai/artifact/BMYra8vj43AtA88BUduojY
 - **Known gaps:** viewer and offline copy checked in Chrome and (by the owner) Safari on Mac; Firefox not yet; real single STEP files checked by the owner; large real assemblies not yet; shrink-wrap is slow and can fail on
   complex models (the page says so); IGES skipped.
