@@ -29,7 +29,7 @@ import { helpers, type Body as BodyOf, type Point as PointOf, type TopicModule }
 
 export type BodyCode =
   | "NHS" | "HSE" | "AAP" | "CPS" | "RCN" | "NL" | "SST"
-  | "1177" | "HPB" | "UNICEF" | "KH" | "WHO";
+  | "AEP" | "1177" | "HPB" | "UNICEF" | "KH" | "WHO";
 export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
@@ -41,6 +41,7 @@ export const BODIES: Body[] = [
   { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-physical-activity-teens", "rcn-healthy-screen-time-teens", "rcn-going-out-independently-teens", "rcn-stress-in-teens", "rcn-teen-mental-health", "rcn-better-sleep-for-teens", "rcn-sleep-teens"] },
   { code: "NL", name: "Netherlands Youth Institute (NJi)", country: "Netherlands", refs: ["nji-goede-schermtijd"] },
   { code: "SST", name: "Danish Health Authority (Sundhedsstyrelsen)", country: "Denmark", refs: ["sst-fysisk-aktivitet-5-17", "sst-skaermbrug", "sst-tf-god-skaermtid"] },
+  { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-deporte-prevencion-lesiones"] },
   { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-rora-pa-sig", "1177-barn-och-skarmar"] },
   { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-14-ways-mental-wellbeing"] },
   { code: "UNICEF", name: "UNICEF", country: "International", refs: ["unicef-safe-online", "unicef-eca-teen-tired"] },
@@ -87,11 +88,13 @@ export const POINTS: Point[] = [
   {"id": "EN3", "section": "encourage", "text": "Be active together as a family.", "says": {"NHS": ["nhs-healthy-weight-children"], "CPS": ["cps-physical-activity-children-youth"], "RCN": ["rcn-physical-activity-teens"], "1177": ["1177-barn-och-skarmar"], "HPB": ["hpb-14-ways-mental-wellbeing"], "KH": ["kidshealth-parenting-teens-role-model"]}, "range": {"NHS": "no age given", "CPS": "no age given", "HPB": "no age given"}},
   {"id": "EN4", "section": "encourage", "text": "Encourage your teen to be active with friends.", "says": {"CPS": ["cps-physical-activity-children-youth"], "RCN": ["rcn-physical-activity-teens"]}},
   {"id": "EN5", "section": "encourage", "text": "Help your teen plan how to fit activity into a busy week.", "says": {"RCN": ["rcn-physical-activity-teens", "rcn-healthy-screen-time-teens"], "KH": ["kidshealth-screen-time-tips"]}, "detail": {"RCN": "For example, a weekly plan that balances activity with homework, work, friends and screen time.", "KH": "Plan physical activity to balance it with time on screens."}},
-  {"id": "SP1", "section": "sport", "text": "Sport doesn't have to be about winning or being the best.", "says": {"AAP": ["aap-early-late-bloomer-sports"], "1177": ["se-1177-rora-pa-sig"]}, "detail": {"AAP": "Don't be downhearted if your teen isn't the star: what matters is that they keep playing, improving and learning new skills. Success depends on skills, not just size, which matters for teens who develop later than others.", "1177": "It is about finding joy in moving, not competing and performing."}},
+  {"id": "SP1", "section": "sport", "text": "Sport doesn't have to be about winning or being the best.", "says": {"AAP": ["aap-early-late-bloomer-sports"], "AEP": ["aep-deporte-prevencion-lesiones"], "1177": ["se-1177-rora-pa-sig"]}, "range": {"AEP": "no age given"}, "detail": {"AAP": "Don't be downhearted if your teen isn't the star: what matters is that they keep playing, improving and learning new skills. Success depends on skills, not just size, which matters for teens who develop later than others.", "1177": "It is about finding joy in moving, not competing and performing."}},
   {"id": "SP3", "section": "sport", "text": "Make sure sport and other after-school activities leave enough time for sleep.", "says": {"AAP": ["aap-teen-trouble-falling-asleep", "aap-sleep-hours"], "RCN": ["rcn-sleep-teens"]}, "range": {"AAP": "no age given"}, "detail": {"AAP": "Avoid overscheduling.", "RCN": "If activities cut into your teen's sleep, talk about it; some may be moved to another time."}},
   {"id": "SF2", "section": "safe", "text": "Choose activities that suit your teen's age, ability and experience.", "says": {"NHS": ["nhs-physical-activity-5-18"], "CPS": ["cps-physical-activity-children-youth"], "WHO": ["who-pa-sedentary-2020"]}, "safety": true, "range": {"CPS": "no age given"}},
   {"id": "SF3", "section": "safe", "text": "Start new activities gently and build up bit by bit.", "says": {"NHS": ["nhs-physical-activity-5-18"], "SST": ["sst-fysisk-aktivitet-5-17"], "WHO": ["who-pa-sedentary-2020"]}, "safety": true},
-  {"id": "SF4", "section": "safe", "text": "Make sure your teen uses the right protective equipment for their sport or activity.", "says": {"NHS": ["nhs-physical-activity-5-18"], "AAP": ["aap-early-late-bloomer-sports"], "CPS": ["cps-physical-activity-children-youth"]}, "safety": true, "range": {"CPS": "no age given"}, "detail": {"NHS": "For example, for cycling and skateboarding.", "AAP": "Check that it fits properly, from pads and helmets to mouthguards and shoes.", "CPS": "For example, for cycling, skating, skateboarding and soccer."}},
+  {"id": "SF4", "section": "safe", "text": "Make sure your teen uses the right protective equipment for their sport or activity.", "says": {"NHS": ["nhs-physical-activity-5-18"], "AAP": ["aap-early-late-bloomer-sports"], "CPS": ["cps-physical-activity-children-youth"], "AEP": ["aep-deporte-prevencion-lesiones"]}, "safety": true, "range": {"CPS": "no age given", "AEP": "no age given"}, "detail": {"NHS": "For example, for cycling and skateboarding.", "AAP": "Check that it fits properly, from pads and helmets to mouthguards and shoes.", "CPS": "For example, for cycling, skating, skateboarding and soccer."}},
+  {"id": "SPw", "section": "safe", "text": "Before hard exercise, your teen should warm up and stretch.", "says": {"AEP": ["aep-deporte-prevencion-lesiones"]}, "safety": true, "range": {"AEP": "no age given"}},
+  {"id": "SPr", "section": "safe", "text": "After an injury, your teen should recover properly before going back to their sport.", "says": {"AEP": ["aep-deporte-prevencion-lesiones"]}, "safety": true, "range": {"AEP": "no age given"}},
   {"id": "SF5", "section": "safe", "text": "Look for coaches who understand how puberty and growth spurts affect young athletes.", "says": {"AAP": ["aap-early-late-bloomer-sports"]}, "safety": true, "detail": {"AAP": "Teens are more likely to be injured during the growth spurt, and poor coaching is a key reason for many sports injuries."}},
   {"id": "HL1", "section": "help", "text": "If your teen has a health condition or disability, get medical advice on the right kind and amount of exercise.", "says": {"NHS": ["nhs-physical-activity-5-18"], "CPS": ["cps-physical-activity-children-youth"], "WHO": ["who-pa-sedentary-2020"]}, "safety": true, "range": {"CPS": "no age given"}, "detail": {"CPS": "Talk to their doctor before they start any type of physical activity.", "WHO": "For young people living with a disability: a health professional or a disability and activity specialist."}},
 ];
@@ -155,11 +158,13 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "EN3": {"NHS": [null], "CPS": [null], "RCN": [[108, 216]], "1177": [[0, 216]], "HPB": [null], "KH": [[156, 228]]},
   "EN4": {"CPS": [[156, 216], null], "RCN": [[108, 216]]},
   "EN5": {"RCN": [[108, 216], [144, 216]], "KH": [[0, 216]]},
-  "SP1": {"AAP": [[144, 216]], "1177": [[72, 216]]},
+  "SP1": {"AAP": [[144, 216]], "AEP": [null], "1177": [[72, 216]]},
   "SP3": {"AAP": [null], "RCN": [[144, 216]]},
   "SF2": {"NHS": [[60, 216]], "CPS": [null], "WHO": [[60, 216]]},
   "SF3": {"NHS": [[60, 216]], "SST": [[60, 216]], "WHO": [[60, 216]]},
-  "SF4": {"NHS": [[60, 216]], "AAP": [[144, 216]], "CPS": [null]},
+  "SF4": {"NHS": [[60, 216]], "AAP": [[144, 216]], "CPS": [null], "AEP": [null]},
+  "SPw": {"AEP": [null]},
+  "SPr": {"AEP": [null]},
   "SF5": {"AAP": [[144, 216]]},
   "HL1": {"NHS": [[60, 216]], "CPS": [null], "WHO": [[60, 216]]},
 };
@@ -180,6 +185,7 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "aap-early-late-bloomer-sports", body: "AAP", flag: "last Updated 7/29/2016: older than 10 years" },
   { ref: "unicef-safe-online", body: "UNICEF", flag: "no date shown" },
   { ref: "nji-goede-schermtijd", body: "NL", flag: "no date shown" },
+  { ref: "aep-deporte-prevencion-lesiones", body: "AEP", flag: "no date shown" },
 ];
 
 // References this module cites that references.json doesn't hold yet (owner's copies saved and checksummed
