@@ -8,18 +8,19 @@ DBC databases. Later phases add J1939, plots and conversion.
 - **Live:** phases 1 and 2 (main 7469cf6, 20 Dec 2026): tool folder, security policy and its test, background worker,
   frame store with chunk index, readers for Vector ASC, PEAK TRC, Vector BLF and candump logs (classic CAN and CAN FD),
   trace in time order and one row per identifier, with filters by identifier, channel, type, direction and time.
-- **Built and committed locally, not yet live (phase 3, commits 4317345 to 92e4842):** DBC decoding: the DBC parser
+- **Phase 3 built, checked, going live (commits 4317345 onwards):** DBC decoding: the DBC parser
   (`dbc.ts`), the signal decoder with Intel and Motorola layouts, signed and floating-point signals, scaling, value
   tables and simple and extended multiplexing (`decode.ts`), the database set with clash finding and choices
   (`dbset.ts`), the Databases and Channels panels, signals in the trace rows, and the project file that saves settings
-  (`project.ts`). Waiting for its independent check, then it goes live.
+  (`project.ts`). Independent check done and its 17 findings fixed (20 Dec 2026).
 - **Checks:** every reader compared frame by frame with python-can 4.7.0 on python-can's sample files and on larger
   made-up files; all differences explained (`VERIFICATION.md`). Independent check of the readers against their
   sources: done 20 Dec 2026, all findings fixed and re-checked. The DBC parser and decoder compared with cantools
   46.0.0 (92 DBC files, 1.3 million signal values): no differences apart from those explained in `VERIFICATION.md`.
-  Independent check of the database parts: in progress. No file from a current Vector, PEAK or Kvaser tool read yet,
-  and no DBC with a recording from the same device; the owner can test from about January 2027 (D2). Browsers:
-  headless Chrome only.
+  Independent check of the database parts: done 20 Dec 2026, no error on valid files, 17 findings on damaged files,
+  edge cases and wording, all fixed and the comparisons re-run (0 differences from cantools on valid files). No file
+  from a current Vector, PEAK or Kvaser tool read yet, and no DBC with a recording from the same device; the owner can
+  test from about January 2027 (D2). Browsers: headless Chrome only.
 - **Open questions:** ASC `timestamps relative` with status or statistics lines between frames (do they count in
   the running sum?); TRC and BLF start times have no time zone; the bits of BRS and ESI in BLF type 104 (sources
   disagree); where `SG_MUL_VAL_` ranges and the `m<k>` of the `SG_` line would disagree (this tool follows the
