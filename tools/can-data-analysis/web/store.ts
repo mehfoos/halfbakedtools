@@ -258,7 +258,8 @@ export class FrameStore implements ReadSink {
   id(i: number): number { return this.chunks[i >>> this.shift].id[i & this.mask]; }
   ch(i: number): number { return this.chunks[i >>> this.shift].ch[i & this.mask]; }
   flags(i: number): number { return this.chunks[i >>> this.shift].flags[i & this.mask]; }
-  dlc(i: number): number { return this.chunks[i >>> this.shift].dlc[i & this.mask]; }
+  /** Length code as the file gives it, or -1 when the file gives none (stored as 255). */
+  dlc(i: number): number { const d = this.chunks[i >>> this.shift].dlc[i & this.mask]; return d === 255 ? -1 : d; }
   len(i: number): number { return this.chunks[i >>> this.shift].len[i & this.mask]; }
   key(i: number): number { const c = this.chunks[i >>> this.shift], k = i & this.mask; return idKey(c.ch[k], c.id[k], c.flags[k]); }
   /** The data bytes of frame i (a view into the store: copy before keeping). */

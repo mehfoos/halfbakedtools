@@ -340,8 +340,8 @@ function chronoRowHtml(r: number, row: RowOut | undefined): string {
   const f = merged ? cell("c-f", fileName(row.slot)) : "";
   const ch = cell("c-ch num", row.ch === null ? "NA" : String(row.ch));
   if (row.ev) return t + f + ch + cell("c-ev", `<span class="kw">Event: ${esc(EVENT_WORD[row.kind] ?? row.kind)}</span>${esc(row.text)}`, esc(row.text));
-  return t + f + ch + cell("c-id", fmtId(row.id, row.ext)) + cell("c-dir", dirWord(row.dir)) + cell("c-type", typeWord(row.type)) +
-    cell("c-dlc num", String(row.dlc)) + cell("c-len num", String(row.len)) + cell("c-data", row.type === "remote" ? "<span class=\"muted\">no data (remote)</span>" : row.type === "error" && row.text ? esc(row.text) : row.data);
+  return t + f + ch + cell("c-id", row.type === "error" ? "<span class=\"muted\">none</span>" : fmtId(row.id, row.ext)) + cell("c-dir", dirWord(row.dir)) + cell("c-type", typeWord(row.type)) +
+    cell("c-dlc num", row.dlc < 0 ? "NA" : String(row.dlc)) + cell("c-len num", String(row.len)) + cell("c-data", row.type === "remote" ? "<span class=\"muted\">no data (remote)</span>" : row.type === "error" && row.text ? esc(row.text) : row.data);
 }
 
 function dataHtml(data: number[], changed: boolean[] | null): string {
@@ -358,7 +358,7 @@ function fixedRowHtml(x: FixedRow): string {
     cell("c-id", (now ? "▸ " : "") + (x.err ? "error" : fmtId(x.id, x.ext)), now ? "The frame at the current position" : undefined) +
     cell("c-type", TYPE_WORD[x.type]) + cell("c-dir", dirWord(x.dir)) + cell("c-n num", nf(x.count)) +
     cell("c-t", timeText(x.t, x.ft, null, x.slot, false)) + cell("c-since num", fmtSeconds(x.since)) + cell("c-mean num", fmtSeconds(x.mean)) +
-    cell("c-dlc num", String(x.dlc)) + cell("c-data", x.type === "remote" ? `<span class="muted">no data (remote)</span>` : dataHtml(x.data, x.changed));
+    cell("c-dlc num", x.dlc < 0 ? "NA" : String(x.dlc)) + cell("c-data", x.type === "remote" ? `<span class="muted">no data (remote)</span>` : dataHtml(x.data, x.changed));
 }
 
 function draw(): void {
@@ -421,7 +421,7 @@ function showDetail(): void {
       ? `${head}<p>Event (${esc(EVENT_WORD[row.kind] ?? row.kind)}), channel ${row.ch ?? "NA"}: <code>${esc(row.text)}</code></p>`
       : row.type === "error"
         ? `${head}<p>Channel ${row.ch}, ${typeWord(row.type)}, direction ${dirWord(row.dir)}.</p>${row.text ? `<p><code>${esc(row.text)}</code></p>` : `<p class="muted">The file gives no details for this error frame.</p>`}${row.fields ? `<dl class="facts">${Object.entries(row.fields).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(String(v))}</dd>`).join("")}</dl>` : ""}`
-        : `${head}<p>Channel ${row.ch}, identifier ${fmtId(row.id, row.ext)} (${row.ext ? "29" : "11"}-bit), ${typeWord(row.type)}, direction ${dirWord(row.dir)}, length code ${row.dlc}, ${row.len} data bytes${row.len ? `: <code>${row.data}</code>` : ""}.</p>`;
+        : `${head}<p>Channel ${row.ch}, ${row.type === "error" ? "no identifier (error frame)" : `identifier ${fmtId(row.id, row.ext)} (${row.ext ? "29" : "11"}-bit)`}, ${typeWord(row.type)}, direction ${dirWord(row.dir)}, length code ${row.dlc < 0 ? "NA (not in the file)" : row.dlc}, ${row.len} data bytes${row.len ? `: <code>${row.data}</code>` : ""}.</p>`;
   } else {
     const x = fixedRows[fixedSel];
     const at = fixedAt ? `Position: row ${nf(pos + 1)} of ${nf(viewN)}, ${fmtSeconds(fixedAt.t)} s from start.` : "";

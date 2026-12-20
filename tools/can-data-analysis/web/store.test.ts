@@ -192,3 +192,9 @@ test("store: an error event right after its error frame is attached to it; any o
   assert.equal(s.eventCounts.get("error"), 7, "attached events are still counted");
   assert.equal(s.events[0].text, "details");
 });
+
+test("store: a length code the file does not give (-1) comes back as -1, never 0", () => {
+  const s = new FrameStore({ chunkFrames: 4 });
+  s.frame(0, 0x123, 1, 16, -1, new Uint8Array(0), 0, 0);
+  assert.equal(s.dlc(0), -1);
+});
