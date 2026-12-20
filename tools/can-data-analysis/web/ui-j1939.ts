@@ -6,6 +6,7 @@ import { esc, nf } from "./ui-common.ts";
 import type { FileSummary, J1939Out, SessOut, DecodeOut } from "./worker.ts";
 import type { Dtc } from "./j1939types.ts";
 import { fmtSeconds } from "./trace.ts";
+import { requestNote, reservedBitSet, RESERVED_BIT_NOTE } from "./j1939.ts";
 
 /** The trace's type word for a transport session row. */
 export const SESSION_TYPE = "J1939 TP";
@@ -30,7 +31,8 @@ export function jCellsFrame(id: number, ext: boolean, isJ: boolean): string {
   let pgn = (id >>> 8) & 0x3ffff;
   if (!pdu2) pgn &= 0x3ff00;
   const sa = id & 0xff;
-  return cell("c-pri num", String((id >>> 26) & 7)) + cell("c-pgn", pgnHex(pgn), `PGN 0x${pgnHex(pgn)} = ${pgn}`) +
+  const r = reservedBitSet(id);
+  return cell("c-pri num", String((id >>> 26) & 7)) + cell("c-pgn", pgnHex(pgn) + (r ? "*" : ""), `PGN 0x${pgnHex(pgn)} = ${pgn}${r ? `. * ${RESERVED_BIT_NOTE}` : ""}`) +
     daCell(pdu2 ? null : (id >>> 8) & 0xff, pdu2) + cell("c-sa", hex2(sa), `Source address 0x${hex2(sa)} = ${sa}`);
 }
 
@@ -74,7 +76,8 @@ export function sessDetail(s: SessOut, msg: string | null, clash: boolean): stri
 
 function dtcLine(d: Dtc): string {
   const g = (html: string, cls = "") => `<span role="gridcell"${cls ? ` class="${cls}"` : ""}>${html}</span>`;
-  return g(d.spn === null ? `NA <span class="small">(CM = 1)</span>` : String(d.spn), "s-name") + g(String(d.fmi), "num") + g(String(d.cm), "num") + g(String(d.oc), "num") +
+  const na = d.raw === "FF FF FF FF" ? "NA" : `NA <span class="small">(CM = 1)</span>`;
+  return g(d.spn === null ? na : String(d.spn), "s-name") + g(d.fmi === null ? "NA" : String(d.fmi), "num") + g(String(d.cm), "num") + g(d.oc === null ? "NA" : String(d.oc), "num") +
     g(`<span class="mono">${d.raw}</span>`) + `<span role="gridcell" class="s-note" title="${esc(d.note ?? "")}">${esc(d.note ?? "")}</span>`;
 }
 
@@ -90,10 +93,14 @@ export function jLines(j: J1939Out, subAll: (html: string) => string): string[] 
     if (res.dtcs.length) {
       out.push(`<span role="columnheader" class="s-h">SPN</span><span role="columnheader" class="s-h num">FMI</span><span role="columnheader" class="s-h num">CM</span><span role="columnheader" class="s-h num">OC</span><span role="columnheader" class="s-h">Bytes as sent</span><span role="columnheader" class="s-h">Note</span>`);
       for (const d of res.dtcs) out.push(dtcLine(d));
-      if (res.dtcs.some((d) => d.cm === 1)) out.push(subAll(`<span class="small">CM = 1: the fault code uses one of the older SPN layouts, which the message does not say; the SPN is not shown rather than guessed.</span>`));
+      if (res.dtcs.some((d) => d.cm === 1 && d.raw !== "FF FF FF FF")) out.push(subAll(`<span class="small">CM = 1: the fault code uses one of the older SPN layouts, which the message does not say; the SPN is not shown rather than guessed, and neither are the FMI and occurrence count, whose places under CM = 1 no source read gives. NA = not available, not zero.</span>`));
     }
   }
-  if (j.request !== undefined) out.push(subAll(j.request === null ? "Request (PGN 59904) with fewer than 3 data bytes: no PGN to read." : `<strong>Request</strong> (PGN 59904) for PGN ${pgnWords(j.request)}.`));
+  if (j.request !== undefined) {
+    const rn = j.request === null ? null : requestNote(j.request);
+    out.push(subAll(j.request === null ? "Request (PGN 59904) with fewer than 3 data bytes: no PGN to read."
+      : rn ? `<strong>Request</strong> (PGN 59904): ${esc(rn)}.` : `<strong>Request</strong> (PGN 59904) for PGN ${pgnWords(j.request)}.`));
+  }
   if (j.claim !== undefined) {
     const c = j.claim;
     out.push(subAll(c ? `<strong>Address claim</strong>, NAME 0x${c.hex}: identity number ${c.identity}, manufacturer code ${c.manufacturer}, ECU instance ${c.ecuInstance}, function instance ${c.functionInstance}, function ${c.func}, vehicle system ${c.vehicleSystem}, vehicle system instance ${c.vehicleSystemInstance}, industry group ${c.industryGroup}, arbitrary address capable ${c.arbitraryAddressCapable}. Raw numbers as sent.`

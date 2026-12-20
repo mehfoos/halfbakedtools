@@ -88,3 +88,30 @@ test("j1939: decodeRequest (CSS example payload E5 FE 00)", () => {
   assert.equal(decodeRequest(new Uint8Array([0xe5, 0xfe]), 2), null);
   assert.equal(decodeRequest(new Uint8Array([0xe5, 0xfe, 0x00]), 2), null);
 });
+
+test("j1939 (F9): values outside the PGN range and the reserved bit are marked", async () => {
+  const { MAX_PGN, requestNote, reservedBitSet, RESERVED_BIT_NOTE } = await import("./j1939.ts");
+  assert.equal(MAX_PGN, 0x3ffff);
+  assert.equal(decodeRequest(new Uint8Array([0xe5, 0xfe, 0xff]), 3), 16776933);
+  assert.equal(requestNote(16776933), "the value asked for, 16776933 (0xFFFEE5), is above 0x3FFFF, the largest 18-bit PGN, so it is not a PGN");
+  assert.equal(requestNote(0x3ffff), null);
+  assert.equal(requestNote(0xfee5), null);
+  assert.equal(reservedBitSet(0x1af00400), true);
+  assert.equal(reservedBitSet(0x19f00400), false);
+  assert.equal(reservedBitSet(0x18fef100), false);
+  assert.equal(RESERVED_BIT_NOTE, "reserved bit (bit 25) set; J1939 reading not confirmed");
+});
+
+test("(F15) pretty_j1939's licence is shipped in full and named in every file that follows pretty_j1939", async () => {
+  const { readFileSync } = await import("node:fs");
+  const lic = readFileSync(new URL("../public/licenses/pretty_j1939-LICENSE.txt", import.meta.url), "utf8");
+  assert.match(lic, /^\s+Apache License\n\s+Version 2\.0, January 2004\n/);
+  assert.match(lic, /4\. Redistribution\./);
+  assert.match(lic, /END OF TERMS AND CONDITIONS/);
+  assert.equal(lic.split("\n").length, 202); // 201 lines, as in pretty_j1939 at commit 8dcd955
+  for (const f of ["j1939.ts", "tp.ts", "dm.ts", "annex.ts"]) {
+    const head = readFileSync(new URL(`./${f}`, import.meta.url), "utf8").slice(0, 4000);
+    assert.match(head, /Copyright \(c\) 2019-2026 National Motor Freight Traffic Association Inc\./, f);
+    assert.match(head, /public\/licenses\/pretty_j1939-LICENSE\.txt/, f);
+  }
+});

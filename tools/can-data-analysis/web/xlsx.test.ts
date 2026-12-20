@@ -174,3 +174,16 @@ test("a big sheet: 40,000 rows of 12 cells", () => {
   assert.deepEqual(last[11], { t: "n", v: N * 12 + 11, raw: String(N * 12 + 11) });
   assert.ok(ms < 10000, `took ${ms} ms`);
 });
+
+test("(F14) an empty <v/> in a number cell is an empty cell; formula cells with no stored result are counted", () => {
+  // openpyxl writes <c r="A2"><f>1+1</f><v /></c> for a formula whose result was never stored.
+  const sheet = `<worksheet ${NS}><sheetData><row r="1"><c r="A1"><v>4</v></c><c r="B1"><f>1+1</f><v /></c><c r="C1"><f>2+2</f></c><c r="D1"><v></v></c></row></sheetData></worksheet>`;
+  const book = openXlsx(basicBook(sheet));
+  const got: [number, XCell[]][] = [];
+  const stats = book.forEachRow("Data", (r, c) => { got.push([r, c]); });
+  assert.deepEqual(got, [[1, [{ t: "n", v: 4, raw: "4" }, null, null, null]]]);
+  assert.deepEqual(stats, { formulasWithoutResult: 2 });
+  // Text that is not a number still stops the reading.
+  const bad = `<worksheet ${NS}><sheetData><row r="1"><c r="A1"><v>x</v></c></row></sheetData></worksheet>`;
+  assert.throws(() => openXlsx(basicBook(bad)).forEachRow("Data", () => {}), /A number cell holds "x"/);
+});

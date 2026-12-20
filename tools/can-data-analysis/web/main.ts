@@ -343,7 +343,7 @@ function setGridClasses(): void {
   const F: Col[] = merged ? [["c-f", "File", undefined, "12ch", "10ch"]] : [];
   const J: Col[] = jCols ? [
     ["c-pri num", "Pri", "J1939 priority (bits 28 to 26)", "3ch", null],
-    ["c-pgn", "PGN", "J1939 parameter group number in hexadecimal; point at a value for its decimal form", "6ch", "6ch"],
+    ["c-pgn", "PGN", "J1939 parameter group number in hexadecimal; point at a value for its decimal form. * after it: the reserved bit (bit 25) is set, and how to read such a frame is not confirmed", "6ch", "6ch"],
     ["c-da", "DA", "J1939 destination address (PDU1); \"global\" for 0xFF; – for PDU2, which has none", "6ch", "6ch"],
     ["c-sa", "SA", "J1939 source address", "3ch", "3ch"],
   ] : [];

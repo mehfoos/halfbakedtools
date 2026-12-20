@@ -43,6 +43,9 @@ export class J1939Log {
 
   /** One frame, as stored (index in the store). */
   frame(i: number, t: number, ch: number, id: number, flags: number, data: Uint8Array, off: number, len: number): void {
+    // Every frame goes to the assembler: it uses only TP.CM / TP.DT frames, but every frame's time counts for its
+    // end-of-file time rule (tp.ts, "TIMING").
+    this.tp.frame(i, t, ch, id, flags, data, off, len);
     if (!(flags & F_EXT) || flags & (F_RTR | F_ERR | F_FD)) return;
     // Address claim: PF 0xEE with EDP and DP 0 (PDU1: the PS byte is the destination, usually global).
     if (((id >>> 16) & 0x3ff) === PGN_ADDRESS_CLAIM >>> 8) {
@@ -56,12 +59,10 @@ export class J1939Log {
       if (last && last.name.hex === name.hex) { last.last = t; last.count++; }
       else if (this.segs < MAX_CLAIM_SEGS) { tr.segs.push({ name, first: t, last: t, count: 1 }); this.segs++; }
       else this.segsDropped++;
-      return;
     }
-    this.tp.frame(i, t, ch, id, flags, data, off, len);
   }
 
-  /** End of the file (or of what was read): open sessions are reported as incomplete. */
+  /** End of the file (or of what was read): open sessions are reported (incomplete, out of sequence or timed out). */
   end(): void {
     if (this.ended) return;
     this.ended = true;

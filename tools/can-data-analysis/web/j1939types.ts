@@ -50,11 +50,13 @@ export interface DmLamps {
 }
 
 export interface Dtc {
-  /** Suspect parameter number, or null when the conversion method bit says an older layout (it can't be known). */
+  /** Suspect parameter number, or null when the conversion method bit is 1 or all four bytes are 0xFF (not known). */
   spn: number | null;
-  fmi: number;
+  /** Failure mode identifier, or null in the same cases as spn: no source read gives its place when CM = 1. */
+  fmi: number | null;
   cm: number;          // conversion method bit, 0 or 1
-  oc: number;          // occurrence count, 0-127 (127 = not available, per the sources; shown as given)
+  /** Occurrence count, 0-127 (127 = not available, per the sources; shown as given); null in the same cases as fmi. */
+  oc: number | null;
   /** The 4 bytes as hex, as sent. */
   raw: string;
   note?: string;
@@ -63,7 +65,8 @@ export interface Dtc {
 export interface DmResult {
   lamps: DmLamps | null;
   dtcs: Dtc[];
-  /** "no active fault codes" when the code bytes are all zero; problems such as a length that isn't 2 + 4n. */
+  /** "no active fault codes" (DM2: "no previously active fault codes") when the code bytes are all zero; problems
+   *  such as a length that isn't 2 + 4n. */
   note?: string;
 }
 

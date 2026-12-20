@@ -48,23 +48,20 @@ test("dm: occurrence count 127 is shown as given", () => {
   assert.equal(dm(0, 0, 0x64, 0, 0x03, 0x7f).dtcs[0].oc, 127);
 });
 
-test("dm: conversion method 1 -> no SPN, with a note", () => {
-  // 10 00 03 81: byte 6 = 0x81 = 1 0000001: CM 1, OC 1. FMI = 0x03 & 0x1F = 3.
+test("dm (F8): conversion method 1 -> no SPN, FMI or occurrence count; the 4 bytes as sent, with a note", () => {
+  // 10 00 03 81: byte 6 = 0x81: CM (bit 7) = 1. No source read gives the FMI and OC places under CM = 1.
   const r = dm(0x04, 0xff, 0x10, 0x00, 0x03, 0x81, 0xff, 0xff);
-  assert.equal(r.dtcs.length, 1);
-  const d = r.dtcs[0];
-  assert.equal(d.spn, null);
-  assert.equal(d.fmi, 3);
-  assert.equal(d.cm, 1);
-  assert.equal(d.oc, 1);
-  assert.equal(d.raw, "10 00 03 81");
-  assert.match(d.note ?? "", /older SPN layout.*cannot be determined/);
+  assert.deepEqual(r.dtcs, [{
+    spn: null, fmi: null, cm: 1, oc: null, raw: "10 00 03 81",
+    note: "conversion method 1: the SPN uses an older layout that the message does not identify, so it is not shown; " +
+      "no source read gives the places of the FMI and occurrence count under it, so they are not shown either",
+  }]);
 });
 
 test("dm: a transported DM1 with three DTCs (14 bytes = 2 + 3 x 4)", () => {
   // DTC 1: 6E 00 03 01 -> SPN 0x006E = 110, FMI 3, OC 1.
   // DTC 2: BE 00 64 02 -> SPN 0x00BE | (0x64 & 0xE0 = 0x60) << 11 = 0xBE + 0x30000 = 196798, FMI 0x64 & 0x1F = 4, OC 2.
-  // DTC 3: 5B 02 1F 81 -> CM 1: SPN null, FMI 31, OC 1.
+  // DTC 3: 5B 02 1F 81 -> CM 1: SPN, FMI and OC not shown.
   const r = dm(0x04, 0xff, 0x6e, 0x00, 0x03, 0x01, 0xbe, 0x00, 0x64, 0x02, 0x5b, 0x02, 0x1f, 0x81);
   assert.equal(r.note, undefined);
   assert.equal(r.dtcs.length, 3);
@@ -72,8 +69,7 @@ test("dm: a transported DM1 with three DTCs (14 bytes = 2 + 3 x 4)", () => {
     { spn: 110, fmi: 3, cm: 0, oc: 1, raw: "6E 00 03 01" },
     { spn: 196798, fmi: 4, cm: 0, oc: 2, raw: "BE 00 64 02" },
   ]);
-  assert.equal(r.dtcs[2].spn, null);
-  assert.equal(r.dtcs[2].fmi, 31);
+  assert.deepEqual([r.dtcs[2].spn, r.dtcs[2].fmi, r.dtcs[2].oc, r.dtcs[2].raw], [null, null, null, "5B 02 1F 81"]);
 });
 
 test("dm: lengths that are not 2 + 4n", () => {
@@ -101,13 +97,21 @@ test("dm: an all-zero code among real ones is kept, with a note; 0xFF codes are 
   assert.match(r.dtcs[1].note ?? "", /all four bytes are zero/);
   const f = dm(0, 0, 0x6e, 0, 0x03, 0x01, 0xff, 0xff, 0xff, 0xff);
   assert.equal(f.dtcs.length, 2);
-  // FF FF FF FF: CM = 1, so no SPN; FMI 31, OC 127.
-  assert.deepEqual([f.dtcs[1].spn, f.dtcs[1].fmi, f.dtcs[1].cm, f.dtcs[1].oc], [null, 31, 1, 127]);
-  assert.match(f.dtcs[1].note ?? "", /all four bytes are 0xFF/);
+  // FF FF FF FF (F7b): nothing read from it, and no claim that an older layout is in use.
+  assert.deepEqual(f.dtcs[1], { spn: null, fmi: null, cm: 1, oc: null, raw: "FF FF FF FF",
+    note: "all four bytes are 0xFF: not read as a fault code (SPN, FMI and occurrence count not shown)" });
+  assert.doesNotMatch(f.dtcs[1].note!, /older|layout|conversion/);
 });
 
 test("dm: len shorter than the array is respected", () => {
   const r = decodeDm(bytes(0, 0xff, 0x6e, 0, 0x03, 0x01, 0xbe, 0x00, 0x64, 0x02), 6);
   assert.equal(r.dtcs.length, 1);
   assert.equal(r.dtcs[0].spn, 110);
+});
+
+test("dm (F7a): the no-fault note of a DM2 does not say active", () => {
+  const z = bytes(0x00, 0xff, 0, 0, 0, 0, 0xff, 0xff);
+  assert.equal(decodeDm(z, 8).note, "no active fault codes");
+  assert.equal(decodeDm(z, 8, 1).note, "no active fault codes");
+  assert.equal(decodeDm(z, 8, 2).note, "no previously active fault codes");
 });

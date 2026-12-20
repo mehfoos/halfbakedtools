@@ -23,7 +23,8 @@
 //    shared strings; "b" = boolean ("0"/"1"); "str" = text result of a formula; "inlineStr" = text in <is> (same
 //    rule as <si>); "e" = error text such as "#N/A"; "d" = ISO 8601 date text. A formula's <f> is ignored and its
 //    stored result <v> used, as openpyxl does with data_only=True (the way pretty_j1939 opens the file). A cell with
-//    no <v> is empty. Number formats (dates shown from serial numbers) are not read: numbers stay numbers.
+//    no <v>, or an empty <v/> in a number cell (openpyxl writes <v /> for a formula with no stored result), is empty;
+//    forEachRow counts the formula cells read as empty this way. Number formats (dates shown from serial numbers) are not read: numbers stay numbers.
 //  - XML: entities &amp; &lt; &gt; &quot; &apos; and character references; line ends CR LF and CR read as LF
 //    (XML 1.0, section 2.11); CDATA sections; comments and processing instructions skipped. Namespace prefixes are
 //    ignored (local names are matched).
@@ -47,8 +48,9 @@ export interface XlsxBook {
   /**
    * Calls `onRow` for every row that has at least one element in the file, in file order, with the 1-based row
    * number and its cells (index 0 = column A; missing cells are null). Return false from onRow to stop early.
+   * Returns how many formula cells were met that hold no stored result (read as empty cells), up to where it stopped.
    */
-  forEachRow(sheet: string, onRow: (row: number, cells: XCell[]) => boolean | void): void;
+  forEachRow(sheet: string, onRow: (row: number, cells: XCell[]) => boolean | void): { formulasWithoutResult: number };
 }
 
 export class XlsxError extends Error {}
@@ -324,7 +326,7 @@ export function openXlsx(bytes: Uint8Array): XlsxBook {
       const path = s.path;
       const xml = decodeXml(readParts((nm) => nm === path)[path]);
       const sst = sharedStrings();
-      readSheet(xml, sst, onRow);
+      return readSheet(xml, sst, onRow);
     },
   };
 }
@@ -334,8 +336,10 @@ class StopScan extends Error {}
 /** A number as Excel writes it in <v>: decimal, optional fraction and exponent. */
 const NUM_RE = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
 
-function readSheet(xml: string, sst: string[], onRow: (row: number, cells: XCell[]) => boolean | void): void {
+function readSheet(xml: string, sst: string[], onRow: (row: number, cells: XCell[]) => boolean | void): { formulasWithoutResult: number } {
   let rowNum = 0;
+  let hasF = false;
+  let noResult = 0;
   let cells: XCell[] = [];
   let inRow = false;
   let inCell = false;
@@ -362,8 +366,10 @@ function readSheet(xml: string, sst: string[], onRow: (row: number, cells: XCell
           type = a.t ?? "n";
           v = null;
           isText = null;
+          hasF = false;
         } else if (inCell) {
           if (name === "v" && !inIs) { inV = true; v = ""; }
+          else if (name === "f") hasF = true;
           else if (name === "is") { inIs = true; rt.take(); }
           else if (inIs) rt.open(name);
         }
@@ -375,7 +381,9 @@ function readSheet(xml: string, sst: string[], onRow: (row: number, cells: XCell
         } else if (name === "c" && inCell) {
           inCell = false;
           while (cells.length < col) cells.push(null);
-          cells[col] = makeCell(type, v, isText, sst);
+          const c = makeCell(type, v, isText, sst);
+          if (hasF && c === null) noResult++;
+          cells[col] = c;
         } else if (inCell) {
           if (name === "v") inV = false;
           else if (name === "is") { inIs = false; isText = rt.take(); }
@@ -388,6 +396,7 @@ function readSheet(xml: string, sst: string[], onRow: (row: number, cells: XCell
   } catch (e) {
     if (!(e instanceof StopScan)) throw e;
   }
+  return { formulasWithoutResult: noResult };
 }
 
 function makeCell(type: string, v: string | null, isText: string | null, sst: string[]): XCell {
@@ -405,6 +414,8 @@ function makeCell(type: string, v: string | null, isText: string | null, sst: st
     case "d": return { t: "d", v };
     default: {
       const raw = v.trim();
+      // An empty <v/> (openpyxl writes one for a formula with no stored result) is an empty cell, as openpyxl reads it.
+      if (raw === "") return null;
       if (!NUM_RE.test(raw)) throw new XlsxError(`A number cell holds "${raw.slice(0, 40)}", which is not a number.`);
       return { t: "n", v: Number(raw), raw };
     }

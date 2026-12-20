@@ -23,7 +23,7 @@ import { Sha256, sha256Hex } from "./project.ts";
 import { readDigitalAnnex } from "./annex.ts";
 import type { AnnexResult } from "./annex.ts";
 import { J1939Log } from "./j1939log.ts";
-import { splitId, decodeName, decodeRequest, PGN_DM1, PGN_DM2, PGN_REQUEST, PGN_ADDRESS_CLAIM, PGN_TP_CM, PGN_TP_DT } from "./j1939.ts";
+import { splitId, decodeName, decodeRequest, requestNote, PGN_DM1, PGN_DM2, PGN_REQUEST, PGN_ADDRESS_CLAIM, PGN_TP_CM, PGN_TP_DT } from "./j1939.ts";
 import { decodeDm } from "./dm.ts";
 import { TP_BAM, TP_RTS, TP_CTS, TP_EOMA, TP_ABORT } from "./tp.ts";
 import type { DmResult, J1939Name, TpSession } from "./j1939types.ts";
@@ -523,16 +523,15 @@ const pgnText = (p: number) => `${p} (0x${p.toString(16).toUpperCase().padStart(
 /** The J1939 meaning of a PGN's bytes: DM1/DM2, request, address claim, TP.CM / TP.DT words. Null for others. */
 function j1939Of(pgn: number, data: Uint8Array, len: number): J1939Out | null {
   if (pgn === PGN_DM1 || pgn === PGN_DM2) {
-    const res = decodeDm(data, len);
-    if (pgn === PGN_DM2 && res.note) res.note = dmNote(2, res.note);
-    return { pgn, dm: { which: pgn === PGN_DM1 ? 1 : 2, res } };
+    const which = pgn === PGN_DM1 ? 1 : 2;
+    return { pgn, dm: { which, res: decodeDm(data, len, which) } };
   }
   if (pgn === PGN_REQUEST) return { pgn, request: decodeRequest(data, len) };
   if (pgn === PGN_ADDRESS_CLAIM) return { pgn, claim: len >= 8 ? decodeName(data, 0) : null };
   if (pgn === PGN_TP_CM) {
     if (len < 1) return { pgn, tp: "TP.CM with no data" };
     const c = data[0];
-    const words = c === TP_BAM ? "broadcast announce (BAM)" : c === TP_RTS ? "request to send (RTS)" : c === TP_CTS ? "clear to send (CTS; control byte 17 not confirmed by the sources)"
+    const words = c === TP_BAM ? "broadcast announce (BAM)" : c === TP_RTS ? "request to send (RTS)" : c === TP_CTS ? "clear to send (CTS)"
       : c === TP_EOMA ? "end-of-message acknowledgement" : c === TP_ABORT ? "connection abort" : `control byte ${c}`;
     const what = (c === TP_BAM || c === TP_RTS) && len >= 8 ? `, ${data[1] | (data[2] << 8)} bytes in ${data[3]} packets, PGN ${pgnText(data[5] | (data[6] << 8) | (data[7] << 16))}` : "";
     return { pgn, tp: `TP.CM ${words}${what}` };
@@ -542,17 +541,13 @@ function j1939Of(pgn: number, data: Uint8Array, len: number): J1939Out | null {
 }
 
 /** "no active fault codes" is the module's words; for DM2 the page says "no previously active fault codes". */
-function dmNote(which: 1 | 2, note: string): string {
-  return which === 2 ? note.replace("no active fault codes", "no previously active fault codes") : note;
-}
-
 /** Short words for the trace's message column. */
 function jWords(j: J1939Out): string {
   if (j.dm) {
     const n = j.dm.res.dtcs.length;
     return `DM${j.dm.which}: ${n ? `${n} fault code${n > 1 ? "s" : ""}` : j.dm.res.note ?? ""}`;
   }
-  if (j.request !== undefined) return j.request === null ? "request with fewer than 3 data bytes" : `request for PGN ${pgnText(j.request)}`;
+  if (j.request !== undefined) return j.request === null ? "request with fewer than 3 data bytes" : requestNote(j.request) ? "request for a value above the PGN range" : `request for PGN ${pgnText(j.request)}`;
   if (j.claim !== undefined) return j.claim ? `address claim, NAME ${j.claim.hex}` : "address claim with fewer than 8 data bytes";
   return j.tp ?? "";
 }

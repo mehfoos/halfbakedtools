@@ -14,22 +14,23 @@ const bam = (size: number, packets: number, pgn: number) =>
   [32, size & 0xff, size >> 8, packets, 0xff, pgn & 0xff, (pgn >> 8) & 0xff, pgn >> 16];
 const rts = (size: number, packets: number, pgn: number) =>
   [16, size & 0xff, size >> 8, packets, 0xff, pgn & 0xff, (pgn >> 8) & 0xff, pgn >> 16];
-// CTS and EOMA bytes: the assembler reads only the control byte (byte 1) of these.
-const cts = (next: number, pgn: number) => [17, 1, next, 0xff, 0xff, pgn & 0xff, (pgn >> 8) & 0xff, pgn >> 16];
+// CTS bytes: control 17, packets that may be sent, next packet number, 2 x 0xFF, PGN. EOMA: control 19, size, packets.
+const cts = (next: number, pgn: number, count = 1) => [17, count, next, 0xff, 0xff, pgn & 0xff, (pgn >> 8) & 0xff, pgn >> 16];
 const eoma = (size: number, packets: number, pgn: number) =>
   [19, size & 0xff, size >> 8, packets, 0xff, pgn & 0xff, (pgn >> 8) & 0xff, pgn >> 16];
 
 type F = { id: number; b: number[]; ch?: number; flags?: number };
 const f = (id: number, b: number[], ch = 1, flags = F_EXT): F => ({ id, b, ch, flags });
 
-function run(frames: F[]): { s: TpSession[]; o: TpOrphan[] } {
+/** Frames 1 ms apart, unless a frame gives its own time `t` (ns). */
+function run(frames: (F & { t?: number })[]): { s: TpSession[]; o: TpOrphan[] } {
   const s: TpSession[] = [];
   const tp = new TpAssembler((x) => s.push(x));
   frames.forEach((fr, i) => {
     // Each frame's bytes at offset 3 of a larger buffer, to check that `off` is used.
     const buf = new Uint8Array(3 + fr.b.length + 2).fill(0xee);
     buf.set(fr.b, 3);
-    tp.frame(i, i * 1_000_000, fr.ch ?? 1, fr.id, fr.flags ?? F_EXT, buf, 3, fr.b.length);
+    tp.frame(i, fr.t ?? i * 1_000_000, fr.ch ?? 1, fr.id, fr.flags ?? F_EXT, buf, 3, fr.b.length);
   });
   tp.end();
   return { s, o: tp.orphans() };
@@ -105,22 +106,22 @@ test("tp: three sessions interleaved on different source and destination address
   assert.equal(hex(s[3].data), "b1 b2 b3 b4 b5 b6 b7 b8");
 });
 
-test("tp: abort from the receiver keeps the frame raw; abort from the sender of a BAM", () => {
+test("tp: abort from the receiver keeps the frame raw; an abort sent to 0xFF is not used", () => {
   const { s, o } = run([
     f(CM(0x00, 0xf9), rts(20, 3, 0xfeda)),
     f(CM(0xf9, 0x00), cts(1, 0xfeda)),
     f(DT(0x00, 0xf9), [1, 1, 2, 3, 4, 5, 6, 7]),
     f(CM(0xf9, 0x00), [255, 3, 0xff, 0xff, 0xff, 0xda, 0xfe, 0x00]),
     f(CM(0x0b, 0xff), bam(9, 2, 0xfeca)),
-    f(CM(0x0b, 0xff), [255, 1, 0xff, 0xff, 0xff, 0xca, 0xfe, 0x00]),
+    f(CM(0x0b, 0xff), [255, 1, 0xff, 0xff, 0xff, 0xca, 0xfe, 0x00]),  // 5: abort to the global address
   ]);
-  assert.deepEqual(o, []);
+  assert.deepEqual(o, [{ index: 5, reason: "connection abort (255) from 0x0B sent to the global address 0xFF: not used (the Linux kernel J1939 stack ignores it)" }]);
   assert.equal(s[0].status, "aborted");
   assert.equal(s[0].data, null);
   assert.deepEqual(s[0].frames, [0, 1, 2, 3]);
-  assert.equal(s[0].note, "connection abort from 0xF9, bytes FF 03 FF FF FF DA FE 00");
-  assert.equal(s[1].status, "aborted");
-  assert.deepEqual(s[1].frames, [4, 5]);
+  assert.equal(s[0].note, "connection abort from 0xF9, reason byte 3, bytes FF 03 FF FF FF DA FE 00");
+  assert.equal(s[1].status, "incomplete at end of file");
+  assert.deepEqual(s[1].frames, [4]);
 });
 
 test("tp: a missing packet makes a BAM out of sequence; no data", () => {
@@ -163,7 +164,8 @@ test("tp: RTS/CTS retransmission after a CTS replaces the earlier copies", () =>
   ]);
   assert.equal(s[0].status, "complete");
   assert.equal(hex(s[0].data), "01 01 01 01 01 01 01 02 02 02 02 02 02 02 04 04 04 04 04 04 04");
-  assert.equal(s[0].note, "sent again from packet 2 after a clear to send");
+  assert.equal(s[0].note, "sent again from packet 2 after a clear to send; packet 2 was sent again with different bytes; " +
+    "the later copy is used; packet 3 was sent again with different bytes; the later copy is used");
   assert.equal(s[0].frames.length, 9);
 });
 
@@ -241,7 +243,7 @@ test("tp: a new announce replaces an open session", () => {
   ]);
   assert.equal(s.length, 2);
   assert.equal(s[0].status, "replaced by a new announce");
-  assert.equal(s[0].note, "1 of 3 packets had arrived when a new announce came (frame 2)");
+  assert.equal(s[0].note, "1 of 3 packets had arrived when a new announce came (frame 3)");
   assert.deepEqual(s[0].frames, [0, 1]);
   assert.equal(s[0].end, 1_000_000);
   assert.equal(s[1].status, "complete");
@@ -310,17 +312,19 @@ test("tp: frames that are not classic 29-bit TP data frames are ignored, not lis
 
 test("tp: notes on odd announcements and on padding that is not 0xFF", () => {
   const { s } = run([
-    f(CM(0x0b, 0x21), bam(9, 3, 0xfeca)),
-    f(DT(0x0b, 0x21), [1, 1, 2, 3, 4, 5, 6, 7]),
-    f(DT(0x0b, 0x21), [2, 8, 9, 0, 0, 0, 0, 0]),
-    f(DT(0x0b, 0x21), [3, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff]),
+    f(CM(0x0b, 0xff), bam(9, 3, 0xfeca)),
+    f(DT(0x0b, 0xff), [1, 1, 2, 3, 4, 5, 6, 7]),
+    f(DT(0x0b, 0xff), [2, 8, 9, 0, 0, 0, 0, 0]),
+    f(DT(0x0b, 0xff), [3, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff]),
+    f(CM(0x0c, 0xff), bam(5, 1, 0xfeca)),            // fewer than 9 bytes
+    f(DT(0x0c, 0xff), [1, 1, 2, 3, 4, 5, 0xff, 0xff]),
   ]);
   assert.equal(s[0].status, "complete");
-  assert.equal(s[0].da, 0x21);
   assert.deepEqual(Array.from(s[0].data!), [1, 2, 3, 4, 5, 6, 7, 8, 9]);
   assert.equal(s[0].note,
-    "BAM sent to 0x21, not to the global address 0xFF; 3 packets announced; 2 would hold 9 bytes; " +
-    "the bytes after the announced size in the last packet are not all 0xFF");
+    "3 packets announced; 2 would hold 9 bytes; the bytes after the announced size in the last packet are not all 0xFF");
+  assert.equal(s[1].status, "complete");
+  assert.equal(s[1].note, "only 5 bytes announced: the Linux kernel J1939 stack refuses announces of fewer than 9 bytes (it sends 8 or fewer in one frame)");
 });
 
 test("tp: the largest message, 1785 bytes in 255 packets", () => {
@@ -335,4 +339,168 @@ test("tp: the largest message, 1785 bytes in 255 packets", () => {
   assert.equal(s[0].data!.length, 1785);
   for (let k = 0; k < 1785; k++) assert.equal(s[0].data![k], k & 0xff);
   assert.equal(s[0].frames.length, 256);
+});
+
+// ---- Checks added after the independent check of 20 Dec 2026 (findings F1-F5).
+
+const MS = 1_000_000;
+
+test("tp (F1): the time rule closes a BAM after 750 ms and an RTS/CTS session after 1250 ms without a frame", () => {
+  // BAM: announce, packet 1, then packet 2 one hour later: timed out; packet 2 belongs to no session.
+  const b = run([
+    f(CM(0x0b, 0xff), bam(14, 2, 0xfeca)),
+    f(DT(0x0b, 0xff), [1, 1, 2, 3, 4, 5, 6, 7]),
+    { ...f(DT(0x0b, 0xff), [2, 8, 9, 10, 11, 12, 13, 14]), t: 3600_001 * MS },
+  ]);
+  assert.equal(b.s.length, 1);
+  assert.equal(b.s[0].status, "timed out");
+  assert.equal(b.s[0].data, null);
+  assert.deepEqual(b.s[0].frames, [0, 1]);
+  assert.equal(b.s[0].note, "3600.000 s passed after its last frame before the next frame between these addresses (frame 3); " +
+    "this tool closes a BAM session after 750 ms without a frame (the Linux kernel J1939 stack's receive timer, used as the rule)");
+  assert.deepEqual(b.o, [{ index: 2, reason: "TP.DT packet 2 with no open session from 0x0B to 0xFF (the last one ended: timed out)" }]);
+  // Exactly at the limit is still in time; 1 ns more is not.
+  const edge = (gapMs: number, extra: number) => run([
+    f(CM(0x0b, 0xff), bam(14, 2, 0xfeca)),
+    { ...f(DT(0x0b, 0xff), [1, 1, 2, 3, 4, 5, 6, 7]), t: 1 * MS },
+    { ...f(DT(0x0b, 0xff), [2, 8, 9, 10, 11, 12, 13, 14]), t: (1 + gapMs) * MS + extra },
+  ]).s[0].status;
+  assert.equal(edge(750, 0), "complete");
+  assert.equal(edge(750, 1), "timed out");
+  // RTS/CTS: 1250 ms is in time, more is not (scenario of the check: a CTS and packets 10 minutes later).
+  const rtsRun = (gapNs: number) => run([
+    f(CM(0x0a, 0x0b), rts(14, 2, 0xd300)),
+    f(CM(0x0b, 0x0a), cts(1, 0xd300, 2)),
+    f(DT(0x0a, 0x0b), [1, 1, 2, 3, 4, 5, 6, 7]),
+    { ...f(CM(0x0b, 0x0a), cts(1, 0xd300, 2)), t: 2 * MS + gapNs },
+    { ...f(DT(0x0a, 0x0b), [1, 1, 2, 3, 4, 5, 6, 7]), t: 3 * MS + gapNs },
+    { ...f(DT(0x0a, 0x0b), [2, 8, 9, 10, 11, 12, 13, 14]), t: 4 * MS + gapNs },
+    { ...f(CM(0x0b, 0x0a), eoma(14, 2, 0xd300)), t: 5 * MS + gapNs },
+  ]);
+  assert.equal(rtsRun(1250 * MS).s[0].status, "complete");
+  const late = rtsRun(600_000 * MS);
+  assert.equal(late.s[0].status, "timed out");
+  assert.match(late.s[0].note!, /^600\.000 s passed .* \(frame 4\); this tool closes an RTS\/CTS session after 1250 ms/);
+  assert.equal(late.o.length, 4);
+});
+
+test("tp (F1): a session left open well before the end of the file is timed out, not incomplete at end of file", () => {
+  const s: TpSession[] = [];
+  const tp = new TpAssembler((x) => s.push(x));
+  const b = new Uint8Array(bam(14, 2, 0xfeca));
+  tp.frame(0, 0, 1, CM(0x0b, 0xff), F_EXT, b, 0, 8);
+  tp.frame(1, 1 * MS, 1, CM(0x0c, 0xff), F_EXT, b, 0, 8);
+  tp.frame(2, 700 * MS, 1, 0x123, 0, new Uint8Array(8), 0, 8); // an 11-bit frame: only its time counts
+  tp.end();
+  assert.deepEqual(s.map((x) => [x.sa, x.status]), [[0x0b, "incomplete at end of file"], [0x0c, "incomplete at end of file"]]);
+  const s2: TpSession[] = [];
+  const tp2 = new TpAssembler((x) => s2.push(x));
+  tp2.frame(0, 0, 1, CM(0x0b, 0xff), F_EXT, b, 0, 8);
+  tp2.frame(1, 2000 * MS, 1, 0x123, 0, new Uint8Array(8), 0, 8);
+  tp2.end();
+  assert.equal(s2[0].status, "timed out");
+  assert.equal(s2[0].note, "no frame of this session in the last 2.000 s of the file; this tool closes a BAM session after 750 ms without one (the Linux kernel J1939 stack's receive timer, used as the rule)");
+});
+
+test("tp (F1): a CTS or end-of-message acknowledgement naming another PGN is not used for the session", () => {
+  // The check's scenario without the long gap: the second message's RTS is missing from the log.
+  const { s, o } = run([
+    f(CM(0x0a, 0x0b), rts(14, 2, 0xd300)),
+    f(CM(0x0b, 0x0a), cts(1, 0xd300, 2)),
+    f(DT(0x0a, 0x0b), [1, 1, 2, 3, 4, 5, 6, 7]),
+    f(CM(0x0b, 0x0a), cts(1, 0xfee3, 2)),                               // 3
+    f(DT(0x0a, 0x0b), [1, 0xa1, 0xa2, 0xa3, 0xa4, 0xa5, 0xa6, 0xa7]),
+    f(DT(0x0a, 0x0b), [2, 0xa8, 0xa9, 0xaa, 0xab, 0xac, 0xad, 0xae]),
+    f(CM(0x0b, 0x0a), eoma(14, 2, 0xfee3)),                              // 6
+  ]);
+  assert.equal(s.length, 1);
+  assert.equal(s[0].pgn, 0xd300);
+  assert.equal(s[0].status, "out of sequence");
+  assert.equal(s[0].data, null);
+  assert.equal(s[0].note, "packet 1 came when packet 2 was expected; a clear to send naming PGN 0xFEE3 (frame 4) was not used; " +
+    "an end-of-message acknowledgement naming PGN 0xFEE3 (frame 7) was not used; the file ended before the session closed");
+  assert.deepEqual(o, [
+    { index: 3, reason: "clear to send (17) from 0x0B to 0x0A names PGN 0xFEE3, but the open session between them carries PGN 0xD300: not used" },
+    { index: 6, reason: "end-of-message acknowledgement (19) from 0x0B to 0x0A names PGN 0xFEE3, but the open session between them carries PGN 0xD300: not used" },
+  ]);
+  // For a PDU1 PGN the low byte is not compared (as the Linux stack does).
+  const pdu1 = run([
+    f(CM(0x0a, 0x0b), rts(9, 2, 0xef00)),
+    f(CM(0x0b, 0x0a), cts(1, 0xef0b, 2)),
+    f(DT(0x0a, 0x0b), [1, 1, 2, 3, 4, 5, 6, 7]),
+    f(DT(0x0a, 0x0b), [2, 8, 9, 0xff, 0xff, 0xff, 0xff, 0xff]),
+    f(CM(0x0b, 0x0a), eoma(9, 2, 0xef0b)),
+  ]);
+  assert.equal(pdu1.s[0].status, "complete");
+  assert.deepEqual(pdu1.o, []);
+});
+
+test("tp (F2): an abort closes the session whose PGN it names, in either direction", () => {
+  // Sessions open both ways between 0x0A and 0x0B; the abort from 0x0B names 0x0A's PGN (0xD300), not its own.
+  const base = [
+    f(CM(0x0a, 0x0b), rts(14, 2, 0xd300)),                // 0: 0x0A -> 0x0B
+    f(CM(0x0b, 0x0a), rts(14, 2, 0xd400)),                // 1: 0x0B -> 0x0A
+    f(CM(0x0a, 0x0b), cts(1, 0xd400, 2)),                 // 2: CTS for 0x0B's session
+  ];
+  const a = run([...base,
+    f(CM(0x0b, 0x0a), [255, 2, 0xff, 0xff, 0xff, 0x00, 0xd3, 0x00]), // 3: abort from 0x0B naming 0xD300
+    f(DT(0x0b, 0x0a), [1, 1, 2, 3, 4, 5, 6, 7]),
+    f(DT(0x0b, 0x0a), [2, 8, 9, 10, 11, 12, 13, 14]),
+    f(CM(0x0a, 0x0b), eoma(14, 2, 0xd400)),
+  ]);
+  assert.deepEqual(a.o, []);
+  assert.deepEqual(a.s.map((x) => [x.sa, x.pgn, x.status, x.frames.join(",")]), [
+    [0x0a, 0xd300, "aborted", "0,3"],
+    [0x0b, 0xd400, "complete", "1,2,4,5,6"],
+  ]);
+  // An abort naming neither, or a PGN both sessions carry, closes none.
+  const none = run([...base, f(CM(0x0b, 0x0a), [255, 2, 0xff, 0xff, 0xff, 0x00, 0xd5, 0x00])]);
+  assert.deepEqual(none.o, [{ index: 3, reason: "connection abort (255) from 0x0B to 0x0A names PGN 0xD500; no open session between them carries it: not used" }]);
+  assert.deepEqual(none.s.map((x) => x.status), ["incomplete at end of file", "incomplete at end of file"]);
+  const both = run([
+    f(CM(0x0a, 0x0b), rts(14, 2, 0xd300)),
+    f(CM(0x0b, 0x0a), rts(14, 2, 0xd300)),
+    f(CM(0x0b, 0x0a), [255, 2, 0xff, 0xff, 0xff, 0x00, 0xd3, 0x00]),
+  ]);
+  assert.deepEqual(both.o, [{ index: 2, reason: "connection abort (255) from 0x0B to 0x0A names PGN 0xD300; both open sessions between them carry it, so it cannot tell which session: not used" }]);
+});
+
+test("tp (F3): a BAM not sent to 0xFF and an RTS sent to 0xFF open and replace nothing", () => {
+  const { s, o } = run([
+    f(CM(0x0a, 0x0b), rts(14, 2, 0xd300)),                 // 0
+    f(CM(0x0a, 0x0b), bam(9, 2, 0xfeca)),                  // 1: BAM to 0x0B
+    f(CM(0x0a, 0xff), bam(9, 2, 0xfeca)),                  // 2
+    f(CM(0x0a, 0xff), rts(14, 2, 0xd300)),                 // 3: RTS to 0xFF
+    f(DT(0x0a, 0xff), [1, 1, 2, 3, 4, 5, 6, 7]),
+    f(DT(0x0a, 0xff), [2, 8, 9, 0xff, 0xff, 0xff, 0xff, 0xff]),
+    f(CM(0x0b, 0x0a), cts(1, 0xd300, 2)),
+    f(DT(0x0a, 0x0b), [1, 1, 2, 3, 4, 5, 6, 7]),
+    f(DT(0x0a, 0x0b), [2, 8, 9, 10, 11, 12, 13, 14]),
+    f(CM(0x0b, 0x0a), eoma(14, 2, 0xd300)),
+  ]);
+  assert.deepEqual(o, [
+    { index: 1, reason: "BAM sent to 0x0B, not to the global address 0xFF: not used (the Linux kernel J1939 stack ignores it)" },
+    { index: 3, reason: "RTS sent to the global address 0xFF: not used (an RTS needs one destination; the Linux kernel J1939 stack ignores it)" },
+  ]);
+  assert.deepEqual(s.map((x) => [x.kind, x.status, x.note]), [["bam", "complete", undefined], ["rts", "complete", undefined]]);
+});
+
+test("tp (F5): notes on a resend from another packet than the CTS asked for, a packet after a hold, and an acknowledgement with other numbers", () => {
+  const { s, o } = run([
+    f(CM(0x00, 0xf9), rts(21, 3, 0xfeda)),
+    f(CM(0xf9, 0x00), cts(1, 0xfeda, 3)),
+    f(DT(0x00, 0xf9), [1, 1, 1, 1, 1, 1, 1, 1]),
+    f(DT(0x00, 0xf9), [2, 2, 2, 2, 2, 2, 2, 2]),
+    f(CM(0xf9, 0x00), cts(1, 0xfeda, 0)),               // hold
+    f(DT(0x00, 0xf9), [3, 3, 3, 3, 3, 3, 3, 3]),        // after a hold
+    f(CM(0xf9, 0x00), cts(1, 0xfeda, 2)),               // asks for 1 again
+    f(DT(0x00, 0xf9), [2, 2, 2, 2, 2, 2, 2, 2]),        // sends 2 (same bytes)
+    f(CM(0xf9, 0x00), eoma(20, 3, 0xfeda)),             // 8: size 20, not 21: not used
+    f(CM(0xf9, 0x00), eoma(21, 3, 0xfeda)),             // 9
+  ]);
+  assert.equal(s[0].status, "complete");
+  assert.deepEqual(s[0].frames, [0, 1, 2, 3, 4, 5, 6, 7, 9]);
+  assert.equal(s[0].note, "packet 3 came after a clear to send that asked for no packets (a hold); the clear to send asked for packet 1; packet 2 came; " +
+    "sent again from packet 2 after a clear to send; an end-of-message acknowledgement for 20 bytes in 3 packets (frame 9) was not used");
+  assert.deepEqual(o, [{ index: 8, reason: "end-of-message acknowledgement (19) from 0xF9 to 0x00 gives 20 bytes in 3 packets, but the open session between them announced 21 bytes in 3: not used" }]);
 });

@@ -9,16 +9,19 @@
 // that code closely (ported to TypeScript and changed: stricter, see "Agreement rule"); its notice applies to them:
 //   Copyright (c) 2019-2026 National Motor Freight Traffic Association Inc. All Rights Reserved.
 //   Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance
-//   with the License. A copy is in pretty_j1939's LICENSE file at that commit. Distributed on an "AS IS" BASIS,
-//   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND.
+//   with the License. A copy of the License, verbatim from pretty_j1939 at that commit, is in
+//   tools/can-data-analysis/public/licenses/pretty_j1939-LICENSE.txt (served with the site at
+//   /tools/can-data-analysis/licenses/pretty_j1939-LICENSE.txt). Distributed on an "AS IS" BASIS, WITHOUT WARRANTIES
+//   OR CONDITIONS OF ANY KIND. Changes: ported to TypeScript; stricter (see "Agreement rule" and the departures below).
 // pretty_j1939's J1939db.json (which may hold SAE content) was never read. None of these rules has been checked against
 // the SAE standards or a real Digital Annex file: "Not yet checked against the SAE standard".
 //
 // What is read, and from where
 //  - Sheet: the first of "SPNs & PGNs", "SPs & PGs" that exists, by exact name [C 784-788].
 //  - Header row: the first of sheet rows 1-10 with at least 2 filled cells whose texts (spaces as "_", upper case)
-//    include "PGN" and "SPN" or "SP" (or one of the other sheets' key names) [C 462-512]. pretty_j1939 falls back to
-//    row 1 when none is found; here that is an error.
+//    include "PGN" and "SPN" or "SP" [C 462-512]. pretty_j1939 also takes a row holding one of the other sheets' key
+//    names (such as "FUNCTION"); this reader reads only the main sheet, so such a row is passed over. pretty_j1939
+//    falls back to row 1 when none is found; here that is an error.
 //  - Cell text: as pretty_j1939 cleans it [C 64-78]: _xHHHH_ escapes become a space, line ends LF, trailing spaces of
 //    each line removed, runs of spaces and tabs become one space, then trimmed. Numbers are turned to text as Python's
 //    str() does (4 -> "4", 4.0 -> "4.0", 2.1 -> "2.1"), since pretty_j1939 parses str(cell) [C 250-277, 372].
@@ -38,19 +41,35 @@
 //    becomes starts [0, 16] and is read in two halves (checked by decoding a made-up frame with its describer; see
 //    VERIFICATION.md). Here a whole-byte range is one field when the bytes it covers match the length
 //    exactly ("1-3" with 24 bits); otherwise it is not decodable.
+//    A two-part position must name the byte the field ends in: the field's last bit is in the last byte given
+//    ("4.1-5" with 64 bits is refused). A single position for a field that does not fit in its byte ("1" with 16 bits,
+//    "7.5" with 8 bits) is refused: pretty_j1939's own comment [D 335-340] says such fields are written with two values,
+//    so the row contradicts the notation.
 //    The bits of a field run from the least significant up (Intel order; describe.py 1384-1418). Values are unsigned.
 //  - Length ("SP length") [D 92-122]: a number of bits; "N byte(s)" = 8N bits; "N bit(s)"; "Variable", "max N bytes",
 //    any text with "to", or empty = variable length.
 //  - Resolution [D 191-231]: "... states" and "0 to 255 per byte": 1 (raw value); "bit-mapped", "binary": raw value;
-//    "x unit/bit" or "x unit per bit", x a number or a fraction a/b; "x unit/N bits" = x/N; "microsiemens/mm",
+//    "x unit/bit" or "x unit per bit", x a number or a fraction a/b, followed by nothing or by plain words ("gage");
+//    words about the sign, two's complement or an offset, brackets and other marks after "bit" are refused (a field
+//    is read unsigned); "x unit/N bits": pretty_j1939 reads x/N, but the text can equally mean x per count
+//    of an N-bit field, so here only N = 1 is decoded until checked against a real sheet; "microsiemens/mm",
 //    "kW/s": the first word is the number. Not decoded here (pretty_j1939 takes 1): "ASCII" and "7 bit ISO Latin 1
 //    characters" (text fields), "Not defined", "Variant determined", "Data Specific" and an empty cell. A resolution
 //    of 0 or below is not decoded (pretty_j1939 takes 1, describe.py 842-843).
 //  - Offset [D 251-269]: the number at the start, for example "-40 deg C" = -40; "manufacturer defined",
 //    "not defined" and empty give no offset.
 //  - Data range [D 273-311]: "lo to hi unit" fills the signal's min and max.
-//  - SPN-specific corrections [C 306-319, 384-385]: pretty_j1939 moves the position of six SPNs and drops two; those
-//    corrections are not repeated here: such SPNs are listed as not decodable with the reason.
+//  - Numbers: a comma between digits is read as a thousands separator ("1,125" = 1125), as pretty_j1939 does (it
+//    deletes commas); a sheet that writes decimal commas would be misread. Only a comma followed by exactly three digits
+//    is accepted, so "1,5" is refused.
+//  - pretty_j1939 also corrects the position of some SPNs by hand and drops others [C 306-319, 384-385]. Those
+//    corrections are about the content of SAE's sheet, so this tool does not carry them: every row is read by the
+//    general rules above and below. A wrong position in the sheet shows as an overlap with another SPN (below).
+//  - Rows that disagree: an SPN listed more than once in a PGN with different position, length, resolution, offset or
+//    units is not decoded from any of its rows (all are listed); an identical repeat is listed and the SPN used once.
+//    SPNs of one PGN whose bits overlap are none of them decoded (each is listed, naming the others). A PG data length
+//    that differs between rows of a PGN is treated as not given (listed). Formula cells with no stored result are
+//    read as empty and counted in one listed line.
 //
 // Agreement rule (this tool's own, stricter than pretty_j1939; whole-byte ranges excepted, above). pretty_j1939 reads
 // numbers by deleting every character other than digits, ".", "-" and "/" and evaluating what is left [D 147-161]
@@ -110,26 +129,8 @@ export const COLS: [ColKey, string, string[]][] = [
   ["description", "SP description", ["SPN_DESCRIPTION", "SP_DESCRIPTION"]],
 ];
 
-/** Key names that mark a header row [C 486-510]. */
-const HEADER_KEYS_ANY = [
-  "SOURCE_ADDRESS_ID", "SOURCE_ADDRESS", "MANUFACTURER_CODE", "MANUFACTURER_ID", "MFR_ID", "MANUFACTURER",
-  "INDUSTRY_GROUP_CODE", "INDUSTRY_GROUP_ID", "INDUSTRY_GROUP", "VEHICLE_SYSTEM_CODE", "VEHICLE_SYSTEM_ID",
-  "VEHICLE_SYSTEM", "FUNCTION_CODE", "FUNCTION_ID", "FUNCTION",
-];
-
 /** Transport protocol PGNs: TP.DT, TP.CM, acknowledgement [P 26-28]. */
 const TRANSPORT_PGNS = new Set([0xeb00, 0xec00, 0xe800]);
-
-/** SPNs whose position pretty_j1939 corrects by hand, or drops [C 308-319, 384-385]. */
-const PJ_CORRECTED: Record<string, (pos: string) => boolean> = {
-  "5998": (p) => p === "4.4",
-  "3036": (p) => p === "6-8.6",
-  "6062": (p) => p === "4.4",
-  "6030": (p) => p === "4.4",
-  "1836": (p) => p.includes("8.5"),
-  "7941": (p) => p.includes("8.1"),
-};
-const PJ_DROPPED = new Set(["6610", "6815"]);
 
 // ---------------------------------------------------------------------------------------------------------------
 // Cell text
@@ -370,6 +371,9 @@ export function readPosition(text: string, len: number): PosRead {
   let start: number;
   if (pieces.length === 1) {
     start = sb(pieces[0]);
+    if ((start % 8) + len > 8) {
+      return bad(`one position for a field of ${len} bits that does not fit in byte ${pieces[0].byte}; such fields are written with two values (pretty_j1939's comment, da_parsers.py 335-340), so the row contradicts the notation`);
+    }
   } else if (pieces.every((p) => p.bit === null)) {
     for (let k = 1; k < pieces.length; k++) {
       if (pieces[k].byte !== pieces[k - 1].byte + 1) {
@@ -388,17 +392,19 @@ export function readPosition(text: string, len: number): PosRead {
     const firstPart = 8 - (s1 % 8);
     if (s2 !== s1 - (s1 % 8) + 8) return bad("the second part does not start at the byte after the first part");
     if (len <= firstPart) return bad(`two parts given, but ${len} bits fit in the first byte`);
+    const last = pieces[1].byte;
+    if (s1 + len > 8 * last) return bad(`the field of ${len} bits from bit ${s1} goes past byte ${last}, the last byte named`);
     start = s1;
   } else {
     return bad("more than two parts; not understood");
   }
   // Agreement with pretty_j1939's reading.
   const pj = prettyStartBits(t);
-  if (pj === "error" || pj.includes(-1)) return bad("pretty_j1939 cannot read it");
+  if (pj === "error" || pj.includes(-1)) return bad("this reader's copy of pretty_j1939's rule cannot read it");
   const a = prettyBits(pj, len);
   for (let k = 0; k < len; k++) {
     if (a[k] !== start + k) {
-      return bad(`pretty_j1939 reads it as ${pj.length > 1 ? `two parts (low ${Math.floor(len / 2)} bits from bit ${pj[0]}, the rest from bit ${pj[1]})` : `starting at bit ${pj[0]}`}, `
+      return bad(`this reader's copy of pretty_j1939's rule reads it as ${pj.length > 1 ? `two parts (low ${Math.floor(len / 2)} bits from bit ${pj[0]}, the rest from bit ${pj[1]})` : `starting at bit ${pj[0]}`}, `
         + `which differs from one field of ${len} bits from bit ${start}; not decoded`);
     }
   }
@@ -410,7 +416,9 @@ export function readPosition(text: string, len: number): PosRead {
 
 export type ResRead = { factor: number; raw: boolean } | { error: string };
 
-/** pretty_j1939's resolution: a number (0 = none), or "error" where it raises. */
+/** pretty_j1939's resolution: a number (0 = none), or "error" where it raises. This reader's copy leaves out
+ *  pretty_j1939's unidecode step (only micro signs are mapped), so for texts with other characters outside ASCII it can
+ *  differ from pretty_j1939; readResolution refuses such texts before using it. */
 export function prettyResolution(text: string): number | "error" {
   const norm = lowerU(text);
   if (norm.includes("0 to 255 per byte") || norm.includes(" states") || norm === "data specific") return 1.0;
@@ -452,18 +460,24 @@ export function readResolution(text: string): ResRead {
   let strict: number | null = null;
   let m: RegExpExecArray | null;
   if (norm.includes("per bit") || norm.includes("/bit")) {
-    m = new RegExp(String.raw`^(${NUM})(?:\s*/\s*(${NUM}))?\s*([^\d]*?)\s*(?:per bit|/bit)([^\d]*)$`, "i").exec(t);
+    m = new RegExp(String.raw`^(${NUM})(?:\s*/\s*(${NUM}))?\s*([^\d]*?)\s*(?:per bit|/bit)((?: [a-z]+)*)\s*$`, "i").exec(t);
+    // Words after "bit" are accepted ("gage"), but not ones about the sign or an offset, nor brackets or other marks.
+    if (m && /sign|complement|offset/i.test(m[4])) return bad(`"${m[4].trim()}" after "bit" changes how the value is read; not interpreted here`);
     if (m) strict = m[2] === undefined ? toNum(m[1]) : toNum(m[1]) / toNum(m[2]);
+    else if (/(?:per bit|\/bit)\s*\S/i.test(t)) return bad("text after \"bit\" that this reader does not interpret");
   } else if (norm.includes("bit") && norm.includes("/")) {
     m = new RegExp(String.raw`^(${NUM})\s*([^\d/]*)/\s*(${NUM})\s*bits?$`, "i").exec(t);
+    if (m && toNum(m[3]) !== 1) {
+      return bad(`"x/${m[3]} bits" can mean x divided by ${m[3]} or x per count of a field of ${m[3]} bits; not decoded until the form is checked against a real sheet`);
+    }
     if (m) strict = toNum(m[1]) / toNum(m[3]);
   } else if (norm.includes("microsiemens/mm") || norm.includes("usiemens/mm") || norm.includes("kw/s")) {
     m = new RegExp(String.raw`^(${NUM}) ([^\d]*)$`, "i").exec(t);
     if (m) strict = toNum(m[1]);
   }
   if (strict === null || !Number.isFinite(strict)) return bad("not understood");
-  if (pj === "error") return bad("pretty_j1939 cannot read it");
-  if (pj !== strict) return bad(`pretty_j1939 reads ${pj}, the text says ${strict}; not decoded`);
+  if (pj === "error") return bad("this reader's copy of pretty_j1939's rule cannot read it");
+  if (pj !== strict) return bad(`this reader's copy of pretty_j1939's rule reads ${pj}, the text says ${strict}; not decoded`);
   if (strict <= 0) return bad("not a positive number");
   return { factor: strict, raw: false };
 }
@@ -473,6 +487,7 @@ export function readResolution(text: string): ResRead {
 
 export type OffRead = { offset: number; given: boolean } | { error: string };
 
+/** pretty_j1939's offset; as prettyResolution, without its unidecode step (readOffset refuses such texts first). */
 export function prettyOffset(text: string): number | "error" {
   const norm = lowerU(text);
   if (norm.includes("manufacturer defined") || norm.includes("not defined") || norm.trim() === "") return 0;
@@ -489,8 +504,8 @@ export function readOffset(text: string): OffRead {
   if (!m) return bad("not understood");
   const strict = toNum(m[1]);
   const pj = prettyOffset(t);
-  if (pj === "error") return bad("pretty_j1939 cannot read it");
-  if (pj !== strict) return bad(`pretty_j1939 reads ${pj}, the text says ${strict}; not decoded`);
+  if (pj === "error") return bad("this reader's copy of pretty_j1939's rule cannot read it");
+  if (pj !== strict) return bad(`this reader's copy of pretty_j1939's rule reads ${pj}, the text says ${strict}; not decoded`);
   return { offset: strict, given: true };
 }
 
@@ -533,13 +548,17 @@ function numText(x: number): string {
 // ---------------------------------------------------------------------------------------------------------------
 
 export function readDigitalAnnex(bytes: Uint8Array, fileName: string): AnnexResult {
-  let book;
   try {
-    book = openXlsx(bytes);
+    return readAnnex(bytes, fileName);
   } catch (e) {
+    // Every problem with the package or its XML reaches the caller as a plain Error with the reader's words.
     if (e instanceof XlsxError) throw new Error(e.message);
     throw e;
   }
+}
+
+function readAnnex(bytes: Uint8Array, fileName: string): AnnexResult {
+  const book = openXlsx(bytes);
   const sheet = MAIN_SHEETS.find((s) => book.sheets.includes(s));
   if (sheet === undefined) {
     throw new Error(`No sheet named "${MAIN_SHEETS.join('" or "')}" in this workbook (sheets: ${book.sheets.map((s) => `"${s}"`).join(", ")}). `
@@ -561,9 +580,13 @@ export function readDigitalAnnex(bytes: Uint8Array, fileName: string): AnnexResu
     notDecodable.push({ pgn, spn, reason });
     db.problems.push({ line: row, kind, text: ((spn !== null ? `SPN ${spn}: ` : "") + reason).slice(0, 120) });
   };
-  const seen = new Map<number, Set<number>>(); // SPNs met so far in each PGN
+  /** Each SPN met so far in each PGN ("pgn:spn"): its first row, the cells that decide decoding, its signal if
+   *  placed, and whether its rows were found to differ. */
+  const seen = new Map<string, { row: number; cells: string; sig: DbSignal | null; differs: boolean }>();
+  /** The PG data length text of each PGN's first row, and whether a later row differed. */
+  const pgLenText = new Map<number, { row: number; text: string; differs: boolean }>();
 
-  book.forEachRow(sheet, (rowNum, cells) => {
+  const stats = book.forEachRow(sheet, (rowNum, cells) => {
     if (!headerRow) {
       if (rowNum > 10) return false;
       const texts = cells.map((c) => cellText(c ?? undefined));
@@ -571,7 +594,7 @@ export function readDigitalAnnex(bytes: Uint8Array, fileName: string): AnnexResu
       if (filled < 2) return;
       const keys = texts.map((x) => x.replace(/ /g, "_").toUpperCase());
       const has = (k: string): boolean => keys.includes(k);
-      if (!((has("PGN") && (has("SPN") || has("SP"))) || HEADER_KEYS_ANY.some(has))) return;
+      if (!(has("PGN") && (has("SPN") || has("SP")))) return;
       headerRow = rowNum;
       for (const [key, label, names] of COLS) {
         let found = -1;
@@ -620,6 +643,16 @@ export function readDigitalAnnex(bytes: Uint8Array, fileName: string): AnnexResu
       if (rm) msg.cycleTimeMs = Number(rm[1]);
       msgs.set(pgn, msg);
       db.messages.push(msg);
+      pgLenText.set(pgn, { row: rowNum, text: lenText, differs: false });
+    } else {
+      const first = pgLenText.get(pgn)!;
+      const lenText = text("pgDataLength");
+      if (lenText && first.text && lenText !== first.text && !first.differs) {
+        first.differs = true;
+        pgBytes.set(pgn, null);
+        msg.attrs.PGDataLength = `${first.text} (row ${first.row}); ${lenText} (row ${rowNum})`;
+        nd(rowNum, pgn, null, "PG data length", `PG data length "${lenText}" differs from "${first.text}" in row ${first.row}; taken as not given`);
+      }
     }
     if (spnNa) return;
     const spn = readWhole(cell("spn"));
@@ -629,20 +662,26 @@ export function readDigitalAnnex(bytes: Uint8Array, fileName: string): AnnexResu
       return;
     }
     const posText = text("position");
-    if (PJ_DROPPED.has(String(spn)) || PJ_CORRECTED[String(spn)]?.(posText)) {
-      nd(rowNum, pgn, spn, "corrected by pretty_j1939",
-        `pretty_j1939 corrects or drops this SPN's entry by hand (create_j1939db_json.py lines 306-319, 384); not decoded`);
-      return;
-    }
     const missing = (["position", "length", "resolution", "offset"] as ColKey[]).filter((k) => col[k] === undefined);
     if (missing.length) { nd(rowNum, pgn, spn, "column missing", `no column for ${missing.join(", ")}`); return; }
-    let seenHere = seen.get(pgn);
-    if (!seenHere) seen.set(pgn, (seenHere = new Set()));
-    if (seenHere.has(spn)) {
-      nd(rowNum, pgn, spn, "SPN repeated", "listed more than once in this PGN; only its first row is used");
+    const decisive = JSON.stringify([posText, text("length"), text("resolution"), text("offset"), text("units")]);
+    const prev = seen.get(`${pgn}:${spn}`);
+    if (prev) {
+      if (prev.cells === decisive && !prev.differs) {
+        nd(rowNum, pgn, spn, "SPN repeated", `listed again in this PGN with the same cells as row ${prev.row}; used once`);
+        return;
+      }
+      nd(rowNum, pgn, spn, "SPN repeated", `listed more than once in this PGN with different cells (first in row ${prev.row}); none of its rows is used`);
+      if (prev.sig) {
+        msg.signals.splice(msg.signals.indexOf(prev.sig), 1);
+        nd(prev.row, pgn, spn, "SPN repeated", `listed again in this PGN with different cells (row ${rowNum}); none of its rows is used`);
+        prev.sig = null;
+      }
+      prev.differs = true;
       return;
     }
-    seenHere.add(spn);
+    const entry = { row: rowNum, cells: decisive, sig: null as DbSignal | null, differs: false };
+    seen.set(`${pgn}:${spn}`, entry);
     const lenR = readLength(cell("length"));
     if ("variable" in lenR) { nd(rowNum, pgn, spn, "variable length", "variable length; not decoded as a number"); return; }
     if ("error" in lenR) { nd(rowNum, pgn, spn, "length", lenR.error); return; }
@@ -681,12 +720,40 @@ export function readDigitalAnnex(bytes: Uint8Array, fileName: string): AnnexResu
     const desc = text("description");
     if (desc) sig.comment = desc;
     msg.signals.push(sig);
+    entry.sig = sig;
   });
 
   if (!headerRow) {
     throw new Error(`No header row found in the first 10 rows of the sheet "${sheet}" (looked for columns named "PGN" and "SPN").`);
   }
+  if (stats.formulasWithoutResult) {
+    nd(0, null, null, "formula without result", `${stats.formulasWithoutResult} formula cell${stats.formulasWithoutResult === 1 ? " holds" : "s hold"} no stored result; read as empty`);
+  }
   for (const m of db.messages) {
+    // SPNs whose bits overlap: the sheet contradicts itself, so none of them is decoded; each is listed.
+    const sigs = m.signals;
+    const clash = new Map<DbSignal, DbSignal[]>();
+    for (let a = 0; a < sigs.length; a++) {
+      for (let b = a + 1; b < sigs.length; b++) {
+        const x = sigs[a], y = sigs[b];
+        if (x.startBit < y.startBit + y.length && y.startBit < x.startBit + x.length) {
+          if (!clash.has(x)) clash.set(x, []);
+          if (!clash.has(y)) clash.set(y, []);
+          clash.get(x)!.push(y);
+          clash.get(y)!.push(x);
+        }
+      }
+    }
+    if (clash.size) {
+      const pgn = Number(m.attrs.PGN);
+      for (const x of sigs) {
+        const others = clash.get(x);
+        if (!others) continue;
+        nd(x.line, pgn, Number(x.attrs.SPN), "overlap",
+          `bits ${x.startBit}-${x.startBit + x.length - 1} overlap ${others.map((o) => `SPN ${o.attrs.SPN} (row ${o.line}, bits ${o.startBit}-${o.startBit + o.length - 1})`).join(", ")} in this PGN; none of them is decoded`);
+      }
+      m.signals = sigs.filter((x) => !clash.has(x));
+    }
     m.signals.sort((a, b) => a.startBit - b.startBit);
     if (pgBytes.get(Number(m.attrs.PGN)) == null) {
       let end = 0;

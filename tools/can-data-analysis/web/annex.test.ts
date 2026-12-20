@@ -13,8 +13,9 @@ const NS = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xm
 const RELNS = 'xmlns="http://schemas.openxmlformats.org/package/2006/relationships"';
 const T = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/";
 
-/** A cell: text (shared string), number (written as given), { raw } (number written exactly so), null (no cell). */
-type V = string | number | { raw: string } | null;
+/** A cell: text (shared string), number (written as given), { raw } (number written exactly so), { f } (a formula
+ *  with no stored result, written as openpyxl writes it: <f>..</f><v />), null (no cell). */
+type V = string | number | { raw: string } | { f: string } | null;
 
 const esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -33,6 +34,8 @@ function workbook(sheets: { name: string; rows: V[][] }[]): Uint8Array {
           let i = sIndex.get(v);
           if (i === undefined) { i = sst.length; sst.push(v); sIndex.set(v, i); }
           xml += `<c r="${ref}" t="s"><v>${i}</v></c>`;
+        } else if (typeof v === "object" && "f" in v) {
+          xml += `<c r="${ref}"><f>${esc(v.f)}</f><v /></c>`;
         } else {
           xml += `<c r="${ref}"><v>${typeof v === "number" ? String(v) : v.raw}</v></c>`;
         }
@@ -134,7 +137,7 @@ test("positions: every form pretty_j1939 reads, and the agreement rule", () => {
   assert.deepEqual(readPosition("1-3", 24), { start: 0 });
   assert.deepEqual(readPosition("5 to 8", 32), { start: 32 });
   assert.match(err("1-3", 16), /covers 3 bytes \(24 bits\) but the length is 16 bits/);
-  assert.match(err("2.5,3", 12), /pretty_j1939 reads it as two parts/);
+  assert.match(err("2.5,3", 12), /this reader's copy of pretty_j1939's rule reads it as two parts/);
   assert.match(err("1.5,3", 8), /second part does not start at the byte after/);
   assert.match(err("1.1,2", 4), /fit in the first byte/);
   assert.match(err("6-7,8.6", 24), /mixes separators/);
@@ -167,7 +170,16 @@ test("resolutions", () => {
   assert.deepEqual(readResolution("10 kPa per bit"), { factor: 10, raw: false });
   assert.deepEqual(readResolution("0.05 kPa/bit gage"), { factor: 0.05, raw: false });
   assert.deepEqual(readResolution("1,000 m/bit"), { factor: 1000, raw: false });
-  assert.deepEqual(readResolution("1 count/2 bits"), { factor: 0.5, raw: false });
+  assert.deepEqual(readResolution("1 count/1 bit"), { factor: 1, raw: false });
+  // (F12) "x/N bits" with N > 1 is ambiguous; words about the sign after "bit" are refused; plain words are not.
+  assert.match((readResolution("1 count/2 bits") as { error: string }).error, /can mean x divided by 2 or x per count of a field of 2 bits/);
+  assert.match((readResolution("1 kPa/8 bit") as { error: string }).error, /can mean x divided by 8/);
+  assert.match((readResolution("0.5 deg/bit (signed)") as { error: string }).error, /text after "bit" that this reader does not interpret/);
+  assert.match((readResolution("0.5 deg/bit signed") as { error: string }).error, /"signed" after "bit" changes how the value is read/);
+  assert.match((readResolution("0.5 deg per bit twos complement") as { error: string }).error, /changes how the value is read/);
+  // (F13a) A comma followed by three digits is a thousands separator, as pretty_j1939 reads it; "1,5" is refused.
+  assert.deepEqual(readResolution("1,125 A/bit"), { factor: 1125, raw: false });
+  assert.match((readResolution("1,5 A/bit") as { error: string }).error, /not understood/);
   assert.deepEqual(readResolution("5 microsiemens/mm"), { factor: 5, raw: false });
   assert.deepEqual(readResolution("0.1 kW/s"), { factor: 0.1, raw: false });
   assert.deepEqual(readResolution("4 states/2 bit"), { factor: 1, raw: true });
@@ -241,23 +253,23 @@ function oldBook(): Uint8Array {
     row(65280, 520001, "4-5", "2 bytes", "0.125 rpm/bit", "0", null, "rpm", "Made-up engine speed again"),
     // PGN 65281: variable PG length; more formats.
     row(65281, 520010, "1.5,2", "8 bits", "10 kPa per bit", "0", null, "kPa", "Made-up split byte", { acr: "", lbl: "Made-up variable PG", dl: "Variable", rate: "On request" }),
-    row(65281, 520011, "3", "Variable", "ASCII", null, null, null, "Made-up text"),
-    row(65281, 520012, "4", "1 byte", "Not defined", null, null, null, "Made-up undefined"),
-    row(65281, 520013, "5", "1 byte", "0.5 m/s2 per bit", "0", null, "m/s2", "Made-up odd unit"),
-    row(65281, 520014, "6", "1 byte", "1 bar/bit", "Manufacturer defined", null, "bar", "Made-up no offset"),
-    row(65281, 520015, "", "1 byte", "1 bar/bit", "0", null, "bar", "Made-up no position"),
-    row(65281, 520016, "a+1", "1 byte", "1 bar/bit", "0", null, "bar", "Made-up after previous"),
-    row(65281, 520017, "3-5", "3 bytes", "1 bar/bit", "0", null, "bar", "Made-up three bytes"),
-    row(65281, 520018, { raw: "4.0" }, "1 byte", "1 bar/bit", "0", null, "bar", "Made-up number cell 4.0"),
-    row(65281, 520019, 7, "1 byte", "0 to 255 per byte", null, null, null, "Made-up number cell 7"),
-    row(65281, 520020, "8", "72 bits", "1 bar/bit", "0", null, "bar", "Made-up too long"),
-    row(65281, 520021, "8", "2bits", "1 bar/bit", "0", null, "bar", "Made-up bad length"),
+    row(65281, 520011, "3", "Variable", "ASCII", null, null, null, "Made-up text", { dl: "Variable" }),
+    row(65281, 520012, "4", "1 byte", "Not defined", null, null, null, "Made-up undefined", { dl: "Variable" }),
+    row(65281, 520013, "5", "1 byte", "0.5 m/s2 per bit", "0", null, "m/s2", "Made-up odd unit", { dl: "Variable" }),
+    row(65281, 520014, "6", "1 byte", "1 bar/bit", "Manufacturer defined", null, "bar", "Made-up no offset", { dl: "Variable" }),
+    row(65281, 520015, "", "1 byte", "1 bar/bit", "0", null, "bar", "Made-up no position", { dl: "Variable" }),
+    row(65281, 520016, "a+1", "1 byte", "1 bar/bit", "0", null, "bar", "Made-up after previous", { dl: "Variable" }),
+    row(65281, 520017, "3-5", "3 bytes", "1 bar/bit", "0", null, "bar", "Made-up three bytes", { dl: "Variable" }),
+    row(65281, 520018, { raw: "4.0" }, "1 byte", "1 bar/bit", "0", null, "bar", "Made-up number cell 4.0", { dl: "Variable" }),
+    row(65281, 520019, 7, "1 byte", "0 to 255 per byte", null, null, null, "Made-up number cell 7", { dl: "Variable" }),
+    row(65281, 520020, "8", "72 bits", "1 bar/bit", "0", null, "bar", "Made-up too long", { dl: "Variable" }),
+    row(65281, 520021, "8", "2bits", "1 bar/bit", "0", null, "bar", "Made-up bad length", { dl: "Variable" }),
     // A PG row with no SPN; a transport PGN; no PGN; a bad PGN; an SPN pretty_j1939 corrects by hand.
     row(65282, null, null, null, null, null, null, null, null, { acr: "MUP", lbl: "Made-up PG with no SPN", dl: "8 bytes", rate: "1000 ms" }),
     row(60416, 520030, "1", "1 byte", "Binary", null, null, null, "Made-up transport byte", { acr: "TPX", lbl: "Made-up transport", dl: "8 bytes" }),
     row("N/A", 520031, "1", "1 byte", "Binary", null, null, null, "Made-up orphan"),
     row("abc", 520032, "1", "1 byte", "Binary", null, null, null, "Made-up bad PGN"),
-    row(65283, 5998, "4.4", "2 bits", "4 states/2 bit", null, null, null, "Made-up corrected", { acr: "MUC", lbl: "Made-up corrections" }),
+    row(65283, 520040, "4.4", "2 bits", "4 states/2 bit", null, null, null, "Made-up ordinary row", { acr: "MUC", lbl: "Made-up corrections" }),
     [],
     ["Made-up footnote with no PGN"],
   ];
@@ -327,9 +339,9 @@ test("older layout: signals placed exactly, in bit order", () => {
 
 test("older layout: every SPN that can't be placed exactly is listed with its reason", () => {
   const r = readDigitalAnnex(oldBook(), "made-up.xlsx");
-  assert.match(why(r, 520005), /position "2\.5,3": pretty_j1939 reads it as two parts/);
+  assert.match(why(r, 520005), /position "2\.5,3": this reader's copy of pretty_j1939's rule reads it as two parts/);
   assert.match(why(r, 520007), /go past the PG data length \(8 bytes\)/);
-  assert.match(why(r, 520001), /listed more than once in this PGN/);
+  assert.equal(why(r, 520001), "listed again in this PGN with the same cells as row 4; used once");
   assert.match(why(r, 520011), /variable length/);
   assert.match(why(r, 520012), /no scaling given/);
   assert.match(why(r, 520013), /not understood/);
@@ -342,14 +354,16 @@ test("older layout: every SPN that can't be placed exactly is listed with its re
   assert.match(why(r, 520030), /transport protocol/);
   assert.match(why(r, 520031), /no PGN given/);
   assert.match(why(r, 520032), /PGN "abc" is not a whole number/);
-  assert.match(why(r, 5998), /pretty_j1939 corrects or drops this SPN/);
+  // (F15) No SPN-specific corrections: a row pretty_j1939 would correct by its SPN number is read by the general rules.
+  assert.equal(why(r, 520040), "");
+  assert.deepEqual(r.db.messages[4].signals.map((x) => [x.attrs.SPN, x.startBit, x.length]), [[520040, 27, 2]]);
   // The footnote row has text where the PGN goes: listed too (pretty_j1939 would stop with an error there).
   assert.deepEqual(r.notDecodable.at(-1), { pgn: null, spn: null, reason: 'PGN "Made-up footnote with no PGN" is not a whole number from 0 to 262143' });
-  assert.equal(r.notDecodable.length, 17);
+  assert.equal(r.notDecodable.length, 16);
   assert.deepEqual(r.notDecodable.find((x) => x.spn === 520031), { pgn: null, spn: 520031, reason: "no PGN given for this SPN" });
   assert.equal(r.notDecodable.find((x) => x.spn === 520005)!.pgn, 65280);
   // The same list, with sheet rows, as the database's problems (shown by the database panel).
-  assert.equal(r.db.problems.length, 17);
+  assert.equal(r.db.problems.length, 16);
   assert.deepEqual(r.db.problems.find((p) => p.line === 26), { line: 26, kind: "no PGN", text: "SPN 520031: no PGN given for this SPN" });
   // Every SPN row is either a signal or listed: none is dropped silently.
   const signals = r.db.messages.reduce((n, m) => n + m.signals.length, 0);
@@ -393,8 +407,72 @@ test("clear errors: no main sheet, no header row, old .xls", () => {
   const late: V[][] = Array.from({ length: 10 }, () => ["filler", "filler"]);
   late.push(["PGN", "SPN"]);
   assert.throws(() => readDigitalAnnex(workbook([{ name: "SPs & PGs", rows: late }]), "a.xlsx"), /No header row found in the first 10 rows/);
-  assert.throws(() => readDigitalAnnex(workbook([{ name: "SPs & PGs", rows: [["Made-up", "Source Address"]] }]), "a.xlsx"), /no "PGN" or no "SPN" column/);
+  // (F13c) A row holding another sheet's key name (here "Function") is passed over, not taken as the header.
+  assert.throws(() => readDigitalAnnex(workbook([{ name: "SPs & PGs", rows: [["Made-up", "Source Address"], ["Function", "x"]] }]), "a.xlsx"), /No header row found/);
+  const fn = readDigitalAnnex(workbook([{ name: "SPs & PGs", rows: [["Function", "Made-up"], ["PGN", "SPN", "SP Position in PG", "SP Length", "Scaling", "Offset"], [65400, 520201, "1", "1 byte", "1 L/bit", "0"]] }]), "a.xlsx");
+  assert.equal(fn.headerRow, 2);
+  assert.throws(() => readDigitalAnnex(workbook([{ name: "SPs & PGs", rows: [["PGN", "SP"]] }]), "a.xlsx"), /no "PGN" or no "SPN" column/);
   const xls = new Uint8Array(512);
   xls.set([0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]);
   assert.throws(() => readDigitalAnnex(xls, "annex.xls"), /Save it as \.xlsx in Excel first/);
+});
+
+// ---- Checks added after the independent check of 20 Dec 2026 (findings F10-F14).
+
+test("(F10, F11d) positions: a two-part position must end in the last byte named; one value for a field that leaves its byte is refused", () => {
+  const err = (t: string, n: number): string => (readPosition(t, n) as { error: string }).error ?? "";
+  assert.match(err("4.1-5", 64), /goes past byte 5, the last byte named/);
+  assert.match(err("2,3.1", 40), /goes past byte 3/);
+  assert.match(err("4-5", 64), /covers 2 bytes/);
+  assert.match(err("1", 16), /does not fit in byte 1; such fields are written with two values/);
+  assert.match(err("7.5", 8), /does not fit in byte 7/);
+  assert.deepEqual(readPosition("1", 8), { start: 0 });
+  assert.deepEqual(readPosition("7.5", 4), { start: 52 });
+  assert.deepEqual(readPosition("1-2", 16), { start: 0 });
+  assert.deepEqual(readPosition("1.5,2", 8), { start: 4 });   // 4 bits in byte 1, 4 in byte 2: ends in byte 2
+});
+
+test("(F11, F14) rows that disagree: repeated SPNs, overlaps, PG data lengths; formula cells with no stored result", () => {
+  const H = ["PGN", "SPN", "PG Data Length", "SP Position in PG", "SP Length", "Scaling", "Offset", "Unit"];
+  const rows: V[][] = [
+    H,
+    [65400, 900001, "8 bytes", "1", "1 byte", "1 x/bit", "0", "x"],          // 2: repeated below with other cells
+    [65400, 900002, "8 bytes", "2-3", "2 bytes", "1 x/bit", "0", "x"],       // 3: overlaps 900004
+    [65400, 900003, "8 bytes", "5", "1 byte", "1 x/bit", "0", "x"],          // 4: placed
+    [65400, 900004, "8 bytes", "2", "1 byte", "1 x/bit", "0", "x"],          // 5: overlaps 900002
+    [65400, 900001, "8 bytes", "6", "1 byte", "2 x/bit", "-40", "x"],        // 6: differs from row 2
+    [65400, 900001, "8 bytes", "1", "1 byte", "1 x/bit", "0", "x"],          // 7: same as row 2, but the SPN already differs
+    [65401, 900010, "8 bytes", "1", "1 byte", "1 x/bit", "0", "x"],          // 8
+    [65401, 900011, "4 bytes", "7", "1 byte", "1 x/bit", "0", "x"],          // 9: another PG data length
+    [65402, 900020, "8 bytes", "1", { f: "1+0" }, "1 x/bit", "0", "x"],      // 10: formula with no stored result
+  ];
+  const r = readDigitalAnnex(workbook([{ name: "SPs & PGs", rows }]), "m.xlsx");
+  const m = r.db.messages;
+  assert.deepEqual(m.map((x) => [x.attrs.PGN, x.length, x.signals.map((s) => s.attrs.SPN)]), [
+    [65400, 8, [900003]],
+    [65401, 7, [900010, 900011]],
+    [65402, 8, []],
+  ]);
+  assert.equal(m[1].attrs.PGDataLength, "8 bytes (row 8); 4 bytes (row 9)");
+  assert.deepEqual(r.notDecodable, [
+    { pgn: 65400, spn: 900001, reason: "listed more than once in this PGN with different cells (first in row 2); none of its rows is used" },
+    { pgn: 65400, spn: 900001, reason: "listed again in this PGN with different cells (row 6); none of its rows is used" },
+    { pgn: 65400, spn: 900001, reason: "listed more than once in this PGN with different cells (first in row 2); none of its rows is used" },
+    { pgn: 65401, spn: null, reason: 'PG data length "4 bytes" differs from "8 bytes" in row 8; taken as not given' },
+    { pgn: 65402, spn: 900020, reason: "variable length; not decoded as a number" },  // an empty length cell reads as variable
+    { pgn: null, spn: null, reason: "1 formula cell holds no stored result; read as empty" },
+    { pgn: 65400, spn: 900002, reason: "bits 8-23 overlap SPN 900004 (row 5, bits 8-15) in this PGN; none of them is decoded" },
+    { pgn: 65400, spn: 900004, reason: "bits 8-15 overlap SPN 900002 (row 3, bits 8-23) in this PGN; none of them is decoded" },
+  ]);
+  // Each listed entry is also a database problem with its sheet row, in the same order (the worker pairs them).
+  assert.deepEqual(r.db.problems.map((p) => p.line), [6, 2, 7, 9, 10, 0, 3, 5]);
+});
+
+test("(F14) a sheet the xlsx reader cannot read gives a plain Error with its words, from the rows too", async () => {
+  const { XlsxError } = await import("./xlsx.ts");
+  const rows: V[][] = [["PGN", "SPN"], [{ raw: "x" }, 1]];
+  let e: unknown = null;
+  try { readDigitalAnnex(workbook([{ name: "SPs & PGs", rows }]), "m.xlsx"); } catch (x) { e = x; }
+  assert.ok(e instanceof Error && !(e instanceof XlsxError));
+  assert.match((e as Error).message, /A number cell holds "x"/);
 });

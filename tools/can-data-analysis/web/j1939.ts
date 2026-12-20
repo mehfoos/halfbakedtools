@@ -12,7 +12,8 @@
 // - [pj] pretty_j1939 (Apache-2.0, Copyright (c) 2019-2026 National Motor Freight Traffic Association Inc.), commit
 //   8dcd955: parse.py lines 33-54 (identifier split, with the EDP bit as bit 25), describe.py lines 1444-1488 (NAME
 //   field positions), lines 1019-1027 (request), line 1048 (DM1 65226 and DM2 65227). The NAME field positions below
-//   follow describe.py closely; that file is licensed under the Apache License 2.0.
+//   follow describe.py closely (changed: ported to TypeScript). Its licence, the Apache License 2.0, is shipped in full in tools/can-data-analysis/public/licenses/pretty_j1939-LICENSE.txt
+//   (served at /tools/can-data-analysis/licenses/pretty_j1939-LICENSE.txt).
 
 import type { J1939Id, J1939Name } from "./j1939types.ts";
 
@@ -30,6 +31,21 @@ export const PGN_DM1 = 65226;
 export const PGN_DM2 = 65227;
 /** The global (broadcast) destination address. */
 export const GLOBAL_ADDRESS = 0xff;
+/** The largest PGN: 18 bits ([css] "18-bit PGN"; [kernel] lines 156-210). A requested value above it is not a PGN. */
+export const MAX_PGN = 0x3ffff;
+/**
+ * Bit 25 of the identifier: "R (Reserved)" in [kernel] and reserved in [css]; only [pj] calls it EDP and puts it in
+ * the PGN. No source read says how a frame with it set is to be read, so such frames are marked with this note.
+ */
+export const RESERVED_BIT_NOTE = "reserved bit (bit 25) set; J1939 reading not confirmed";
+/** True when bit 25 (reserved / EDP) of a 29-bit identifier is set. */
+export function reservedBitSet(id: number): boolean {
+  return ((id >>> 25) & 1) === 1;
+}
+/** Words for a requested value above MAX_PGN, or null when it is within the PGN range. */
+export function requestNote(pgn: number): string | null {
+  return pgn > MAX_PGN ? `the value asked for, ${pgn} (0x${pgn.toString(16).toUpperCase()}), is above 0x3FFFF, the largest 18-bit PGN, so it is not a PGN` : null;
+}
 
 /**
  * Splits a 29-bit identifier into J1939 fields [kernel] lines 156-210, [pj] parse.py lines 33-54.
@@ -88,6 +104,7 @@ export function decodeName(data: Uint8Array, off: number): J1939Name {
  * The PGN asked for by a request (PGN 59904): data bytes 1-3, least significant first ([css]: "the requested PGN in
  * Intel byte order"; [pj] describe.py lines 1020-1025). Returns the 24-bit value as sent. Null when fewer than 3
  * bytes are present. [pj] also reads requests longer than 3 bytes this way; extra bytes are ignored here too.
+ * The value is returned as sent even when above MAX_PGN: the caller marks it (requestNote).
  */
 export function decodeRequest(data: Uint8Array, len: number): number | null {
   if (len < 3 || data.length < 3) return null;

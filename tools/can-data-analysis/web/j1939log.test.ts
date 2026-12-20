@@ -52,3 +52,12 @@ test("remote frames and 11-bit frames are not J1939 transport or claims", () => 
   assert.equal(log.claims.size, 0);
   assert.equal(log.sessions, 0);
 });
+
+test("every frame's time reaches the transport time rule: a session left open 2 s before the last frame is timed out", () => {
+  const { s, log } = run([
+    [0, 0x1cecff00, 1, [32, 10, 0, 2, 0xff, 0xca, 0xfe, 0]],   // BAM, never finished
+    [2000, 0x123, 1, [1, 2, 3]],                                // an 11-bit frame 2 s later
+  ]);
+  assert.deepEqual(s.sessions.map((x) => x.status), ["timed out"]);
+  assert.deepEqual([...log.byStatus], [["timed out", 1]]);
+});
