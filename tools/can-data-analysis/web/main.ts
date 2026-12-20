@@ -18,6 +18,11 @@ import { initConvert } from "./ui-convert.ts";
 import { initDiag } from "./ui-diag.ts";
 import { setCatalogue } from "./ui-signals.ts";
 import { jCellsFrame, jCellsSession, jLines, sessLines, sessSummary, sessDetail, renderClaims, fileJ1939Facts, fileOrphansHtml, SESSION_TYPE } from "./ui-j1939.ts";
+import { initCollapse } from "./ui-collapse.ts";
+import { compileSearch, scopesText, SCOPES, EVENT_WORD } from "./search.ts";
+import type { Scope, SearchSpec } from "./search.ts";
+import { parseRowNumber, parseSeconds, parseClock } from "./goto.ts";
+import type { GotoKind } from "./goto.ts";
 
 const worker: Worker = new CanWorker();
 const send = (m: ToWorker) => worker.postMessage(m);
@@ -43,7 +48,6 @@ const fileUis = new Map<number, FileUi>();
 let nextFileId = 1;
 let budgetUsed = 0, budgetLimit = 0;
 
-const EVENT_WORD: Record<string, string> = { error: "Error", status: "Status", stats: "Statistics", marker: "Marker", comment: "Comment", j1939tp: "J1939 transport", other: "Other" };
 const FORMAT_SHORT: Record<string, string> = { asc: "ASC", blf: "BLF", trc: "TRC", candump: "candump" };
 
 /** Sends each dropped or chosen file where it belongs: .dbc and .xlsx/.xls (Digital Annex) to Databases, .json to Project, the rest to Files. */
@@ -64,8 +68,9 @@ function addLogs(list: File[]): void {
     const el = document.createElement("li");
     el.className = "file";
     el.innerHTML = `
-      <div class="fhead"><span class="fname"></span><span class="muted small fsize"></span><span class="grow"></span>
+      <div class="fhead"><button type="button" class="ftoggle" aria-expanded="true" aria-controls="fbody-${id}" title="Show or hide this file's details"><span class="tri" aria-hidden="true"></span><span class="fname"></span></button><span class="muted small fsize"></span><span class="small fbrief"></span><span class="grow"></span>
         <button type="button" class="small fremove">Remove</button></div>
+      <div class="fbody" id="fbody-${id}">
       <div class="frow"><label>Format <select class="ffmt"></select></label><span class="small muted fdet"></span></div>
       <div class="frow fprog"><progress max="1" value="0"></progress><span class="small fpct"></span>
         <button type="button" class="small fcancel">Cancel</button></div>
@@ -74,16 +79,19 @@ function addLogs(list: File[]): void {
       <p class="status"></p>
       <dl class="facts"></dl>
       <div class="fskip"></div>
-      <details class="fnotes" hidden><summary>Header facts <span class="summary-note"></span></summary><div class="details-body"><dl class="facts"></dl></div></details>`;
+      <details class="fnotes" hidden><summary>Header facts <span class="summary-note"></span></summary><div class="details-body"><dl class="facts"></dl></div></details>
+      </div>`;
     const q = (sel: string) => el.querySelector(sel) as HTMLElement;
     q(".fname").textContent = file.name;
     q(".fsize").textContent = size(file.size);
     const ui: FileUi = { id, file, s: null, el, q, skipKey: "", notesKey: "", offset: 0, sha256: "" };
     fileUis.set(id, ui);
+    (q(".fremove") as HTMLButtonElement).setAttribute("aria-label", `Remove ${file.name}`);
     q(".fremove").addEventListener("click", () => {
       send({ type: "remove", fileId: id });
       fileUis.delete(id);
       el.remove();
+      updateFilesNote();
       for (const k of Object.keys(app.assign)) if (k.startsWith(`${id}:`)) delete app.assign[k];
       filesChanged(true);
       viewsChanged();
@@ -106,6 +114,32 @@ function addLogs(list: File[]): void {
     $("fileList").append(el);
     send({ type: "open", fileId: id, file });
   }
+  updateFilesNote();
+}
+
+/** The Files heading's summary (shown also when the section is collapsed) and the "every file" buttons. */
+function updateFilesNote(): void {
+  const list = [...fileUis.values()];
+  const frames = list.reduce((n, u) => n + (u.s?.frames ?? 0), 0);
+  const reading = list.filter((u) => u.s?.status === "reading" || !u.s).length;
+  const bad = list.filter((u) => u.s && (u.s.status === "error" || u.s.status === "budget" || u.s.status === "unknown")).length;
+  $("filesNote").textContent = list.length
+    ? `${nf(list.length)} file${list.length > 1 ? "s" : ""}, ${nf(frames)} frames${reading ? `, ${nf(reading)} being read` : ""}${bad ? `, ${nf(bad)} needing attention` : ""}`
+    : "";
+  $("fileListBar").hidden = list.length < 2;
+}
+
+/** One line for a file's collapsed entry: format, frames, and anything that needs attention. */
+function fileBrief(s: FileSummary): string {
+  if (s.status === "reading") return `reading: ${s.size ? Math.floor((100 * s.bytesRead) / s.size) : 100}%, ${nf(s.frames)} frames`;
+  const parts = [s.format ? FORMAT_SHORT[s.format] ?? s.format : "format not recognised", `${nf(s.frames)} frames`];
+  if (s.tMin !== null && s.tMax !== null) parts.push(`${fmtSeconds(s.tMax - s.tMin, 3)} s`);
+  if (s.status === "budget") parts.push("stopped: memory budget full");
+  else if (s.status === "error") parts.push("the reader stopped with an error");
+  else if (s.status === "cancelled") parts.push("reading cancelled");
+  else if (s.status === "unknown") parts.push("choose the format");
+  if (s.skippedTotal) parts.push(`${nf(s.skippedTotal)} lines or objects not used`);
+  return parts.join(", ");
 }
 
 function alertFiles(text: string): void {
@@ -184,6 +218,8 @@ function fileUpdate(s: FileSummary): void {
     (d.querySelector(".summary-note") as HTMLElement).textContent = `${notes.length}`;
     (d.querySelector(".facts") as HTMLElement).innerHTML = notes.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   }
+  q(".fbrief").textContent = fileBrief(s);
+  updateFilesNote();
   if (!before || before.channels.join() !== s.channels.join() || before.format !== s.format) { dbPanel.channelsChanged(); projectPanel.update(); }
   const framesChanged = !before || before.frames !== s.frames || before.events.length !== s.events.length || before.status !== s.status || before.j1939.sessions !== s.j1939.sessions;
   if (framesChanged) filesChanged(s.status !== "reading");
@@ -282,6 +318,11 @@ function refreshView(): void {
   cache.clear();
   pending.clear();
   if (!keepExpanded) { expanded.clear(); expKeys = []; layoutOpen = false; layoutWant = -1; $("layoutBox").hidden = true; }
+  // Row numbers change with the view: an earlier search or go-to answer no longer applies.
+  noMore = null;
+  if (searchJob) { send({ type: "searchCancel", job: searchJob }); searchJob = 0; searchBusy(false); }
+  findStatus("");
+  gotoMsg("");
   if (!ids.length) { viewN = 0; setCount(); return; }
   const offsets: Record<number, number> = {};
   for (const id of ids) offsets[id] = fileUis.get(id)?.offset ?? 0;
@@ -360,9 +401,11 @@ function setGridClasses(): void {
     ? [X, ["c-t", tHead, undefined, abs ? "30ch" : "13ch", abs ? "28ch" : "11ch"], ...F, ["c-ch", "Ch", undefined, "4ch", "3ch"], ["c-id", "Identifier", undefined, "9ch", "9ch"], ...J, M,
       ["c-dir", "Dir", "Rx or Tx; NA when the file does not say", "3ch", null], ["c-type", "Type", undefined, jCols ? "8ch" : "7ch", "6ch"],
       ["c-dlc", "DLC", "Length code as in the file", "3ch", null], ["c-len", "Len", "Number of data bytes", jCols ? "4ch" : "3ch", null], ["c-data", "Data (hex)", undefined, "minmax(24ch, 1fr)", "minmax(24ch, 1fr)"]]
-    : [X, ...F, ["c-ch", "Ch", undefined, "4ch", "3ch"], ["c-id", "Identifier", undefined, "9ch", "9ch"], ...J, M, ["c-type", "Type", undefined, "7ch", "6ch"], ["c-dir", "Dir", undefined, "3ch", null],
-      ["c-n num", "Count", undefined, "9ch", "7ch"], ["c-t", abs ? "Latest (date and time)" : "Latest (s)", undefined, abs ? "30ch" : "13ch", abs ? "28ch" : "11ch"],
-      ["c-since num", "Since previous (s)", undefined, "11ch", "10ch"], ["c-mean num", "Mean cycle (s)", undefined, "11ch", "10ch"], ["c-dlc", "DLC", undefined, "3ch", null], ["c-data", "Data (hex)", undefined, "minmax(24ch, 1fr)", "minmax(24ch, 1fr)"]];
+    : [X, fixedTimeCol(), ...F, ["c-ch", "Ch", undefined, "4ch", "3ch"], ["c-id", "Identifier", undefined, "9ch", "9ch"], ...J, M, ["c-type", "Type", undefined, "7ch", "6ch"], ["c-dir", "Dir", undefined, "3ch", null],
+      ["c-n num", "Count", undefined, "9ch", "7ch"],
+      // With "Since previous row" chosen, the first column already is the time since the identifier's previous frame.
+      ...(timeMode === "delta" ? [] : [["c-since num", "Since previous (s)", "Time from this identifier's previous frame to its latest", "11ch", "10ch"] as Col]),
+      ["c-mean num", "Mean cycle (s)", undefined, "11ch", "10ch"], ["c-dlc", "DLC", undefined, "3ch", null], ["c-data", "Data (hex)", undefined, "minmax(24ch, 1fr)", "minmax(24ch, 1fr)"]];
   const small = phone.matches;
   const shown = cols.filter((c) => (small ? c[4] : c[3]) !== null);
   // Widths are written in characters of the rows' monospace font and set in pixels, so that the heading (in the
@@ -374,8 +417,18 @@ function setGridClasses(): void {
   grid.style.setProperty("--minw", `${Math.ceil((chSum + 4) * chPx + (shown.length - 1) * 10 + 16)}px`);
   $("ghead").innerHTML = cols.map(([c, t, title]) => `<span role="columnheader" class="${c}"${title ? ` title="${esc(title)}"` : ""}>${t}</span>`).join("");
   $("legend").hidden = mode !== "fixed";
-  $("posBar").hidden = mode !== "fixed";
+  $("posSlider").hidden = mode !== "fixed";
   updateJ1939Bar();
+}
+
+/**
+ * The first column of "One row per identifier": the time of each identifier's last frame at or before the position,
+ * in the chosen time format; with "Since previous row", the time from that identifier's previous frame to it.
+ */
+function fixedTimeCol(): Col {
+  if (timeMode === "abs") return ["c-t", "Latest (date and time)", "Date and time of this identifier's last frame at or before the position", "30ch", "28ch"];
+  if (timeMode === "delta") return ["c-t num", "Since previous (s)", "Time from this identifier's previous frame to its last frame at or before the position", "13ch", "11ch"];
+  return ["c-t", "Latest (s)", "Time of this identifier's last frame at or before the position", "13ch", "11ch"];
 }
 
 /** Items in the list: frame rows plus the sub-rows of expanded ones. */
@@ -538,10 +591,11 @@ function dataHtml(data: number[], changed: boolean[] | null): string {
 function fixedRowHtml(x: FixedRow, i: number): string {
   const merged = slots.length > 1;
   const now = x.row === pos;
-  return (x.err ? cell("c-x", "") : discHtml(i, fixedExp.has(x.key), `identifier ${fmtId(x.id, x.ext)}`)) + (merged ? cell("c-f", fileName(x.slot)) : "") + cell("c-ch num", String(x.ch)) +
+  const t = timeMode === "delta" ? cell("c-t num", x.since === null ? "first frame" : fmtSeconds(x.since)) : cell("c-t", timeText(x.t, x.ft, null, x.slot, false));
+  return (x.err ? cell("c-x", "") : discHtml(i, fixedExp.has(x.key), `identifier ${fmtId(x.id, x.ext)}`)) + t + (merged ? cell("c-f", fileName(x.slot)) : "") + cell("c-ch num", String(x.ch)) +
     cell("c-id", (now ? "• " : "") + (x.err ? "error" : fmtId(x.id, x.ext)), now ? "The frame at the current position" : undefined) + (jCols ? jCellsFrame(x.id, x.ext && !x.err, isJRow(x.slot, x.ch)) : "") + msgHtml(x.msg, x.clash) +
     cell("c-type", TYPE_WORD[x.type]) + cell("c-dir", dirWord(x.dir)) + cell("c-n num", nf(x.count)) +
-    cell("c-t", timeText(x.t, x.ft, null, x.slot, false)) + cell("c-since num", fmtSeconds(x.since)) + cell("c-mean num", fmtSeconds(x.mean)) +
+    (timeMode === "delta" ? "" : cell("c-since num", fmtSeconds(x.since))) + cell("c-mean num", fmtSeconds(x.mean)) +
     cell("c-dlc num", x.dlc < 0 ? "NA" : String(x.dlc)) + cell("c-data", x.type === "remote" ? `<span class="muted">no data (remote)</span>` : dataHtml(x.data, x.changed));
 }
 
@@ -911,6 +965,153 @@ function clearFilter(): void {
   applyFilter();
 }
 
+// ---------------------------------------------------------------- find and go to
+
+/** Moves to a row: selects it (in time order) or makes it the position (one row per identifier). */
+function goRow(row: number, key = -1): void {
+  if (mode === "chrono") { select(row); return; }
+  if (key >= 0) { fixedSelKey = key; fixedScroll = true; }
+  setPos(row);
+}
+let fixedScroll = false;   // fixed: scroll to the selected identifier once the rows for the new position arrive
+
+let searchSeq = 0;
+let searchJob = 0;         // the running search, 0 = none
+let searchCtx: { dir: 1 | -1; count: boolean; key: string; at: number; wrapped: boolean; query: string } | null = null;
+/** After "no more matches", the same search again from the same row goes round from the other end. */
+let noMore: { key: string; dir: 1 | -1; at: number } | null = null;
+
+function readSearch(): SearchSpec {
+  const scopes = {} as Record<Scope, boolean>;
+  for (const b of document.querySelectorAll<HTMLInputElement>("#findOpts input[data-scope]")) scopes[b.dataset.scope as Scope] = b.checked;
+  for (const k of SCOPES) scopes[k] ??= false;
+  return { query: ($("findText") as HTMLInputElement).value, scopes, matchCase: ($("findCase") as HTMLInputElement).checked, wholeWord: ($("findWord") as HTMLInputElement).checked };
+}
+
+function findNote(): void {
+  const s = readSearch();
+  $("findNote").textContent = scopesText(s.scopes) + (s.matchCase ? "; match case" : "") + (s.wholeWord ? "; whole word" : "");
+}
+
+function findStatus(html: string, bad = false): void {
+  const el = $("findStatus");
+  el.innerHTML = html;
+  el.classList.toggle("bad", bad);
+}
+
+function searchBusy(on: boolean): void {
+  $("findCancel").hidden = !on;
+  if (!on) $("findProg").hidden = true;
+}
+
+/** Find next (dir 1) or previous (-1) from the selected row, or count every match; `wrap`: from the other end. */
+function runFind(dir: 1 | -1, count = false, wrap = false): void {
+  const spec = readSearch();
+  const ok = compileSearch(spec);
+  if (typeof ok === "string") { findStatus(esc(ok), true); return; }
+  if (!viewN) { findStatus("There are no rows to search in this view.", true); return; }
+  if (searchJob) send({ type: "searchCancel", job: searchJob });
+  const key = JSON.stringify(spec);
+  const at = mode === "chrono" ? sel : pos;
+  let from = at < 0 ? (dir > 0 ? -1 : viewN) : at;
+  const wrapped = !count && (wrap || (!!noMore && noMore.key === key && noMore.dir === dir && noMore.at === at));
+  if (wrapped) from = dir > 0 ? -1 : viewN;
+  noMore = null;
+  searchJob = ++searchSeq;
+  searchCtx = { dir, count, key, at, wrapped, query: spec.query.trim() };
+  findStatus(count ? "Counting…" : "Searching…");
+  searchBusy(true);
+  send({ type: "search", job: searchJob, qid, spec, from: count ? -1 : from, dir: count ? 1 : dir, count });
+}
+
+function onSearched(m: Extract<FromWorker, { type: "searched" }>): void {
+  if (m.job !== searchJob || !searchCtx) return;
+  const c = searchCtx;
+  searchJob = 0;
+  searchBusy(false);
+  const q = `"${esc(c.query)}"`;
+  if (m.error) { findStatus(esc(m.error), m.error !== "Cancelled."); return; }
+  if (m.qid !== qid) { findStatus("The view changed: search again.", true); return; }
+  if (c.count) { findStatus(`${nf(m.count ?? 0)} of the ${nf(viewN)} rows in this view match ${q}.`); return; }
+  if (m.row >= 0) {
+    goRow(m.row, m.key);
+    const where = c.wrapped ? ` Searched from the ${c.dir > 0 ? "first" : "last"} row.` : "";
+    const only = c.wrapped && m.row === c.at ? " It is the only match." : "";
+    findStatus(`Match at row ${nf(m.row + 1)} of ${nf(viewN)} (time ${fmtSeconds(m.t)} s): ${esc(m.where)}.${where}${only}`);
+    return;
+  }
+  if (c.wrapped || c.at < 0) { findStatus(`No match for ${q} in the ${nf(viewN)} rows of this view.`); return; }
+  noMore = { key: c.key, dir: c.dir, at: c.at };
+  const next = c.dir > 0 ? "Find next" : "Find previous";
+  findStatus(`No more matches for ${q} ${c.dir > 0 ? "after" : "before"} row ${nf(c.at + 1)}. <button type="button" class="small" data-wrap="${c.dir}">Search from the ${c.dir > 0 ? "first" : "last"} row</button> or press ${next} again.`);
+}
+
+/** Where 0 ns of the view's time line is on the log's clock, or why there is no clock. */
+function viewClock(): { ms: number; utc: boolean } | { why: string } {
+  if (!slots.length) return { why: "no rows" };
+  if (slots.length === 1) return slots[0].startMs !== null ? { ms: slots[0].startMs, utc: slots[0].utc } : { why: "the log gives no date and time" };
+  if (byStart) return { ms: Math.min(...slots.map((s) => s.startMs as number)), utc: slots.every((s) => s.utc) };
+  return { why: "not every file gives a start time, so the merged view has no single clock" };
+}
+
+const GOTO_HINT: Record<GotoKind, string> = { row: "e.g. 1234", time: "e.g. 12.5", clock: "" };
+let viewTLast: number | null = null;
+let gotoCtx: { kind: GotoKind; text: string } | null = null;
+
+function updateGoto(): void {
+  const k = $("gotoKind") as HTMLSelectElement;
+  const clock = viewClock();
+  const opt = k.querySelector('option[value="clock"]') as HTMLOptionElement;
+  opt.disabled = "why" in clock;
+  opt.textContent = "why" in clock ? `date and time (not available: ${clock.why})` : "date and time";
+  if (opt.disabled && k.value === "clock") k.value = "time";
+  const inp = $("gotoVal") as HTMLInputElement;
+  inp.placeholder = k.value === "clock" && "ms" in clock ? `e.g. ${fmtDateTime(clock.ms, 0, clock.utc)}` : GOTO_HINT[k.value as GotoKind];
+}
+
+function gotoMsg(text: string, bad = false): void {
+  const el = $("gotoMsg");
+  el.textContent = text;
+  el.classList.toggle("bad", bad);
+}
+
+function goTo(): void {
+  const kind = ($("gotoKind") as HTMLSelectElement).value as GotoKind;
+  const text = ($("gotoVal") as HTMLInputElement).value;
+  if (!viewN) { gotoMsg("There are no rows in this view.", true); return; }
+  if (kind === "row") {
+    const r = parseRowNumber(text, viewN);
+    if ("error" in r) { gotoMsg(r.error, true); return; }
+    goRow(r.row);
+    gotoMsg(`Row ${nf(r.row + 1)} of ${nf(viewN)}.`);
+    return;
+  }
+  let ns: number;
+  if (kind === "time") {
+    const r = parseSeconds(text);
+    if ("error" in r) { gotoMsg(r.error, true); return; }
+    ns = r.ns;
+  } else {
+    const clock = viewClock();
+    if ("why" in clock) { gotoMsg(`Date and time cannot be used: ${clock.why}.`, true); return; }
+    const r = parseClock(text, clock.ms, viewTLast ?? 0);
+    if ("error" in r) { gotoMsg(r.error, true); return; }
+    ns = r.ns;
+  }
+  gotoCtx = { kind, text: text.trim() };
+  send({ type: "goto", qid, t: ns });
+}
+
+function onGotoRow(m: Extract<FromWorker, { type: "gotoRow" }>): void {
+  if (m.qid !== qid || !gotoCtx) return;
+  const clock = viewClock();
+  const when = (t: number | null) => `${fmtSeconds(t)} s${gotoCtx!.kind === "clock" && "ms" in clock && t !== null ? `, ${fmtDateTime(clock.ms, t, clock.utc)}` : ""}`;
+  if (m.row < 0) { gotoMsg(`${gotoCtx.text} is before the first row, which is at ${when(m.first)}: nothing moved.`, true); return; }
+  goRow(m.row);
+  const after = m.last !== null && m.row === viewN - 1 && m.t !== null && m.last === m.t ? " (the last row of the view)" : "";
+  gotoMsg(`Row ${nf(m.row + 1)} of ${nf(viewN)}, at ${when(m.t)}: the last row at or before ${gotoCtx.text}${after}.`);
+}
+
 // ---------------------------------------------------------------- worker messages
 
 worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
@@ -937,6 +1138,9 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       viewN = m.n;
       slots = m.slots;
       byStart = m.byStart;
+      viewTLast = m.tLast;
+      noMore = null;
+      updateGoto();
       if (m.error) $("countLine").textContent = m.error;
       setGridClasses();
       if (keepExpanded) {
@@ -971,11 +1175,24 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       buildFixedItems();
       $("posText").textContent = fixedAt ? `Row ${nf(pos + 1)} of ${nf(viewN)}, ${fmtSeconds(fixedAt.t)} s` : "";
       setCount();
+      if (fixedScroll && m.pos === pos) { fixedScroll = false; if (fixedSel >= 0) { scrollToRow(fixedSel); draw(); } }
       if (fixedWant >= 0 && fixedWant !== m.pos) requestFixed();
       break;
     case "found":
       if (m.qid !== qid) break;
       found(m.row);
+      break;
+    case "gotoRow":
+      onGotoRow(m);
+      break;
+    case "searchProgress":
+      if (m.job !== searchJob) break;
+      ($("findProg") as HTMLProgressElement).hidden = false;
+      ($("findProg") as HTMLProgressElement).value = m.total ? m.done / m.total : 0;
+      findStatus(`${searchCtx?.count ? "Counting" : "Searching"}: ${m.total ? Math.floor((100 * m.done) / m.total) : 0}% of ${nf(m.total)} rows…`);
+      break;
+    case "searched":
+      onSearched(m);
       break;
     case "decoded":
       if (m.qid !== qid || !expanded.has(m.r)) break;
@@ -1090,12 +1307,30 @@ $("prevFrame").addEventListener("click", () => stepFrame(-1));
 $("nextFrame").addEventListener("click", () => stepFrame(1));
 $("prevSame").addEventListener("click", () => stepSame(-1));
 $("nextSame").addEventListener("click", () => stepSame(1));
-$("gotoTime").addEventListener("change", (e) => {
-  const v = Number((e.target as HTMLInputElement).value);
-  if (!Number.isFinite(v) || !viewN) return;
-  findCtx = mode;
-  send({ type: "findTime", qid, t: v * 1e9 });
+$("gotoBtn").addEventListener("click", goTo);
+$("gotoVal").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); goTo(); } });
+$("gotoKind").addEventListener("change", () => { updateGoto(); gotoMsg(""); });
+$("findNext").addEventListener("click", () => runFind(1));
+$("findPrev").addEventListener("click", () => runFind(-1));
+$("findCount").addEventListener("click", () => runFind(1, true));
+$("findCancel").addEventListener("click", () => { if (searchJob) send({ type: "searchCancel", job: searchJob }); });
+$("findText").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); runFind(e.shiftKey ? -1 : 1); } });
+$("findOpts").addEventListener("change", findNote);
+$("findStatus").addEventListener("click", (e) => {
+  const b = (e.target as HTMLElement).closest("button[data-wrap]") as HTMLElement | null;
+  if (b) runFind(Number(b.dataset.wrap) > 0 ? 1 : -1, false, true);
 });
+// F3 and Shift+F3 repeat the search while the trace has the focus (or nothing has). Ctrl+G is left to the browser,
+// whose own "find next" it is.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "F3" || activeTab !== 0 || $("tracePanel").hidden) return;
+  const a = document.activeElement;
+  if (a && a !== document.body && !$("tracePanel").contains(a)) return;
+  e.preventDefault();
+  if (!($("findText") as HTMLInputElement).value.trim()) { $("findText").focus(); findStatus("Type what to find, then press Enter."); return; }
+  runFind(e.shiftKey ? -1 : 1);
+});
+initCollapse([$("filesPanel"), $("dbPanel")]);
 $("pos").addEventListener("input", (e) => setPos(Number((e.target as HTMLInputElement).value)));
 $("fApply").addEventListener("click", applyFilter);
 $("fClear").addEventListener("click", clearFilter);
@@ -1242,6 +1477,8 @@ function viewsChanged(): void {
 
 setGridClasses();
 updateMemLine();
+findNote();
+updateGoto();
 dbPanel.channelsChanged();
 // The column widths depend on the monospace font: measure again once the page's fonts have loaded.
 document.fonts?.ready.then(() => { chPxCache = 0; setGridClasses(); layout(); }).catch(() => {});

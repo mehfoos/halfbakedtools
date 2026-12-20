@@ -21,11 +21,13 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
   <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
 
   <section class="panel" id="filesPanel" aria-labelledby="filesH">
-    <h2 id="filesH">Files</h2>
+    <h2 id="filesH" class="phead"><button type="button" class="ptoggle" aria-expanded="true" aria-controls="filesBody"><span class="tri" aria-hidden="true"></span>Files</button> <span class="summary-note" id="filesNote"></span></h2>
+    <div id="filesBody">
     <div class="drop" id="drop">
       <p><label class="button primary">Choose log files<input id="pick" class="sr-only" type="file" multiple /></label></p>
       <p>or drop them here. Vector ASC and BLF, PEAK TRC and candump logs; several at once.</p>
     </div>
+    <div class="listbar" id="fileListBar" hidden><button type="button" class="small" data-all="collapse" data-list="fileList">Collapse every file</button> <button type="button" class="small" data-all="expand" data-list="fileList">Expand every file</button></div>
     <ul class="files" id="fileList" aria-live="polite"></ul>
     <p class="memline" id="memLine"></p>
     <details id="memory">
@@ -35,21 +37,25 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
         <p>Frames from all open files are kept in this much memory, about 21 bytes per frame plus its data bytes. When the next frames would need more, reading stops, the frames read so far are kept and shown, and the file's entry says where it stopped. A new budget applies to files opened or read again after the change. Reading the rest of a large file on demand comes in a later version.</p>
       </div>
     </details>
+    </div>
   </section>
 
   <section class="panel" id="dbPanel" aria-labelledby="dbH">
-    <h2 id="dbH">Databases <span class="summary-note" id="dbPanelNote"></span></h2>
+    <h2 id="dbH" class="phead"><button type="button" class="ptoggle" aria-expanded="true" aria-controls="dbBody"><span class="tri" aria-hidden="true"></span>Databases</button> <span class="summary-note" id="dbPanelNote"></span></h2>
+    <div id="dbBody">
     <div class="drop small-drop" id="dbDrop">
       <p><label class="button">Choose DBC files or a J1939 Digital Annex<input id="dbPick" class="sr-only" type="file" multiple accept=".dbc,.xlsx,.xls" /></label> or drop them here.</p>
       <p class="small">Every database applies to every channel until you change it under Channels below. The J1939 Digital Annex is SAE's spreadsheet: this tool does not include it, but reads your own copy (.xlsx) here in the page.</p>
     </div>
     <p class="small" id="dbStatus" role="status"></p>
     <p class="clashline" id="clashLine" hidden><button type="button" id="clashBtn" class="badge" aria-haspopup="dialog">No clashes</button> <span class="small" id="clashNote"></span></p>
+    <div class="listbar" id="dbListBar" hidden><button type="button" class="small" data-all="collapse" data-list="dbList">Collapse every database</button> <button type="button" class="small" data-all="expand" data-list="dbList">Expand every database</button></div>
     <ul class="files" id="dbList" aria-live="polite"></ul>
     <details id="channels">
       <summary>Channels <span class="summary-note" id="chanNote">every database on every channel</span></summary>
       <div class="details-body sans small" id="chanBody"></div>
     </details>
+    </div>
   </section>
 
   <dialog id="clashDlg" aria-labelledby="clashDlgH" class="clashdlg">
@@ -92,6 +98,38 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
         <option value="delta">Since previous row (s)</option>
       </select></label>
     </div>
+    <div class="tbar findbar" role="search" aria-label="Find in the trace">
+      <label class="grp" for="findText">Find</label>
+      <input id="findText" type="search" spellcheck="false" autocomplete="off" placeholder="identifier, bytes, name or value" aria-describedby="findKeys" />
+      <div class="grp">
+        <button type="button" id="findPrev" title="Find previous (Shift+Enter in the box, or Shift+F3)">Find previous</button>
+        <button type="button" id="findNext" title="Find next (Enter in the box, or F3)">Find next</button>
+        <button type="button" id="findCount" title="Count the rows of this view that match">Count matches</button>
+        <button type="button" id="findCancel" hidden>Cancel</button>
+        <progress id="findProg" max="1" value="0" hidden></progress>
+      </div>
+      <span class="small muted" id="findKeys">Enter finds the next, Shift+Enter the previous; F3 and Shift+F3 repeat from anywhere in the trace.</span>
+    </div>
+    <details class="findopts" id="findOpts">
+      <summary>Search in <span class="summary-note" id="findNote"></span></summary>
+      <div class="details-body sans small">
+        <div class="opts" role="group" aria-label="Search in">
+          <label><input type="checkbox" data-scope="id" checked /> Identifiers</label>
+          <label><input type="checkbox" data-scope="data" checked /> Data bytes</label>
+          <label><input type="checkbox" data-scope="msg" checked /> Message names</label>
+          <label><input type="checkbox" data-scope="sig" checked /> Signal names</label>
+          <label><input type="checkbox" data-scope="val" /> Signal values</label>
+          <label><input type="checkbox" data-scope="j1939" checked /> J1939 fields</label>
+          <label><input type="checkbox" data-scope="text" checked /> Event and error text</label>
+        </div>
+        <div class="opts">
+          <label><input type="checkbox" id="findCase" /> Match case</label>
+          <label><input type="checkbox" id="findWord" /> Whole word</label>
+        </div>
+        <p>The search runs over the rows of this view, with the filters applied and in the order shown, from the selected row (in "One row per identifier", from the position). It looks only at what the trace shows. <strong>Identifiers</strong>, <strong>J1939 fields</strong> (PGN, source and destination address) and <strong>data bytes</strong> are hexadecimal, in any case; spaces in the bytes are optional, so <code>DE AD</code> and <code>dead</code> both find the bytes DE AD, and a match starts at the start of a byte. A leading <code>0x</code> is allowed for identifiers and the PGN also matches in decimal. <strong>Message and signal names</strong> include long names. <strong>Signal values</strong> are the physical value as shown (NA when missing) and the value-table text; they need every frame with a message decoded, so they are off by default and slower. <strong>Event and error text</strong> covers comments, markers, status and error details, and the J1939 words of diagnostic messages, requests and address claims are under J1939 fields. <strong>Whole word</strong>: no letter, digit or _ just before or after the match; for a number, the whole value; for bytes, whole bytes.</p>
+      </div>
+    </details>
+    <p class="small sans findstatus" id="findStatus" role="status"></p>
     <div class="tbar" role="toolbar" aria-label="Step through the recording">
       <div class="grp">
         <button type="button" id="prevFrame" title="Previous row (in one row per identifier: one frame back)">Previous frame</button>
@@ -101,19 +139,32 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
         <button type="button" id="prevSame" title="Previous frame with the selected row's identifier">Previous of this identifier</button>
         <button type="button" id="nextSame" title="Next frame with the selected row's identifier">Next of this identifier</button>
       </div>
-      <label class="grp">Go to time (s) <input id="gotoTime" type="number" step="any" /></label>
     </div>
+    <div class="posbar" id="posBar">
+      <div class="grp posslider" id="posSlider" hidden>
+        <label for="pos">Position</label>
+        <input id="pos" type="range" min="0" max="0" value="0" step="1" />
+        <span id="posText" aria-live="polite"></span>
+      </div>
+      <div class="grp" role="group" aria-labelledby="gotoLab">
+        <span id="gotoLab">Go to</span>
+        <select id="gotoKind" aria-label="Go to by">
+          <option value="row">row number</option>
+          <option value="time">time from start (s)</option>
+          <option value="clock">date and time</option>
+        </select>
+        <input id="gotoVal" type="text" spellcheck="false" autocomplete="off" aria-label="Row number, time or date and time to go to" aria-describedby="gotoHelp" />
+        <button type="button" id="gotoBtn">Go</button>
+      </div>
+      <span class="small" id="gotoMsg" role="status"></span>
+    </div>
+    <p class="small muted sans gotohelp" id="gotoHelp">A time, or a date and time, goes to the last row at or before it. Date and time is the log's clock as the trace shows it: <code>YYYY-MM-DD HH:MM:SS.ffffff</code>, or <code>HH:MM:SS.ff</code> on the date the log starts.</p>
     <div class="tbar" role="toolbar" aria-label="J1939">
       <label class="grp"><input type="checkbox" id="j1939All" /> Show J1939 columns on every channel</label>
       <label class="grp" id="hideTpWrap" hidden><input type="checkbox" id="hideTp" checked /> Hide transport packets <span class="small muted">(the TP.CM and TP.DT frames of each session; its row stays)</span></label>
       <span class="small muted">J1939 columns show by themselves on channels matched by PGN (Databases, Channels).</span>
     </div>
     <Caveat kind="unverified" id="jCaveat" hidden>J1939: priority, PGN and addresses, transport sessions, DM1 and DM2, requests and address claims are read by rules from open descriptions (the Linux kernel's J1939 documentation, CSS Electronics' guides and the pretty_j1939 program), not from the SAE standards, which this project has not read. Not yet checked against the SAE standard. See <a href={methods}>Methods and limits</a>.</Caveat>
-    <div class="posbar" id="posBar" hidden>
-      <label for="pos">Position</label>
-      <input id="pos" type="range" min="0" max="0" value="0" step="1" />
-      <span id="posText" aria-live="polite"></span>
-    </div>
 
     <details class="filters" id="filters">
       <summary>Filters <span class="summary-note" id="filterNote">none</span></summary>
@@ -181,7 +232,7 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
     </details>
 
     <p class="countline" id="countLine" aria-live="polite"></p>
-    <p class="small muted sans" id="legend" hidden>Underlined bytes changed since that identifier's previous frame. "Since previous" is the time from its previous frame; "Mean cycle" the mean time between its frames up to this position.</p>
+    <p class="small muted sans" id="legend" hidden>The first column is the time of each identifier's last frame at or before the position (with "Since previous row" chosen under Time: the time from its previous frame to that frame). Underlined bytes changed since that identifier's previous frame. "Since previous" is the time from its previous frame; "Mean cycle" the mean time between its frames up to this position.</p>
     <div class="gwrap">
       <div class="grid chrono" id="grid" role="grid" aria-label="Trace" aria-rowcount="0">
         <div class="ghead" role="row" id="ghead"></div>

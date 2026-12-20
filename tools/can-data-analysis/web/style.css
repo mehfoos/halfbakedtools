@@ -222,3 +222,33 @@ ul.plain { list-style: none; padding: 0; margin: 0; }
   .cgrid .help { grid-column: 1; }
 }
 #convPanel .row, #diagPanel .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+
+/* Collapsing (ui-collapse.ts): the Files and Databases sections, and each file and database. The name stays in view. */
+.phead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
+button.ptoggle, button.ftoggle { font: inherit; color: inherit; background: none; border: none; border-radius: 2px; padding: 0; margin: 0; cursor: pointer; text-align: left; display: inline-flex; align-items: baseline; gap: 0.3em; }
+button.ptoggle:hover, button.ftoggle:hover { background: none; color: var(--link-hover); }
+button.ptoggle:focus-visible, button.ftoggle:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 2px; }
+.tri::before { content: "▾"; display: inline-block; width: 0.9em; font-family: var(--sans); }
+[aria-expanded=false] > .tri::before { content: "▸"; }
+.phead .summary-note { font-size: 0.9rem; }
+.phead .tri { font-size: 0.7em; color: var(--navy); }
+.file .ftoggle .fname { font-weight: 700; overflow-wrap: anywhere; }
+.file .fbrief { color: var(--muted); }
+.file:not(.collapsed) .fbrief { display: none; }
+.file.collapsed { padding-top: 6px; padding-bottom: 6px; }
+.listbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; font-family: var(--sans); }
+
+/* Find and go to (trace) */
+.findbar input[type=search] { width: min(22em, 100%); font-family: var(--mono); padding: 4px 6px; }
+.findopts { margin: 4px 0; }
+.findopts .opts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 6px; }
+.findopts p { margin: 6px 0 0; }
+.findstatus { margin: 4px 0; min-height: 1.3em; }
+.findstatus.bad, #gotoMsg.bad { color: var(--bad); font-weight: 700; }
+.findbar progress { width: 120px; }
+.posbar .posslider { flex: 1 1 320px; display: flex; gap: 6px 10px; align-items: center; flex-wrap: wrap; }
+.posbar .grp { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
+#gotoVal { width: 17em; font-family: var(--mono); padding: 4px 6px; }
+.posbar button { padding: 4px 10px; font-size: 0.9rem; }
+.gotohelp { margin: 0 0 6px; }
+@media (max-width: 640px) { #findKeys { display: none; } }

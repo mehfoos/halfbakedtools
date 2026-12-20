@@ -10,8 +10,8 @@ import { FORMATS, formatById, detectFormat } from "./formats.ts";
 import { F_EXT, F_ERR, F_RTR, F_FD } from "./frames.ts";
 import type { FileInfo, FormatId } from "./frames.ts";
 import {
-  buildView, mergeShifts, rowTime, rowKey, findKey, rowAtTime, FixedTracker, changedBytes, frameType, frameDir,
-  fmtBytes, SLOT_SPAN, isSess, sessOf,
+  buildView, mergeShifts, rowTime, rowKey, findKey, FixedTracker, changedBytes, frameType, frameDir,
+  fmtBytes, fmtId, fmtPhys, idPgn, idDa, SLOT_SPAN, isSess, sessOf,
 } from "./trace.ts";
 import type { FilterSpec, View, ViewFile, FrameType, Dir, NameTest } from "./trace.ts";
 import { parseDbc } from "./dbc.ts";
@@ -46,6 +46,9 @@ import type { ExportPlan, ExportTable, TimeSpec, ExportMeta } from "./export.ts"
 import type { FillMethod } from "./resample.ts";
 import type { Series } from "./series.ts";
 import { TOOL_VERSION } from "./version.ts";
+import { compileSearch, searchRange, EVENT_WORD } from "./search.ts";
+import type { CompiledSearch, SearchSpec } from "./search.ts";
+import { lastAtOrBefore } from "./goto.ts";
 
 // ---------------------------------------------------------------- messages
 
@@ -63,7 +66,14 @@ export type ToWorker =
   | { type: "rows"; qid: number; from: number; to: number }
   | { type: "fixed"; qid: number; pos: number; expanded: number[] }
   | { type: "find"; qid: number; from: number; dir: 1 | -1; key: number }
-  | { type: "findTime"; qid: number; t: number }
+  /** Go to a time (ns on the view's time line): the last row at or before it. */
+  | { type: "goto"; qid: number; t: number }
+  /**
+   * Search the view from row `from` (exclusive) in direction `dir`; -1 or n = from the first or the last row. With
+   * `count`, every row of the view is tested and the matches counted.
+   */
+  | { type: "search"; job: number; qid: number; spec: SearchSpec; from: number; dir: 1 | -1; count: boolean }
+  | { type: "searchCancel"; job: number }
   | { type: "dbAdd"; dbId: number; name: string; bytes: Uint8Array; encoding: string }
   | { type: "dbEncoding"; dbId: number; encoding: string }
   | { type: "dbRemove"; dbId: number }
@@ -339,10 +349,19 @@ export type FromWorker =
   | { type: "formats"; list: { id: FormatId; label: string }[]; budget: number }
   | { type: "file"; summary: FileSummary; budgetUsed: number; budgetLimit: number }
   | { type: "removed"; fileId: number; budgetUsed: number }
-  | { type: "view"; qid: number; n: number; byStart: boolean; slots: { fileId: number; startMs: number | null; utc: boolean; offsetNs: number }[]; error?: string }
+  /** `tLast`: time of the view's last row (ns on its time line), null when it has none. */
+  | { type: "view"; qid: number; n: number; byStart: boolean; slots: { fileId: number; startMs: number | null; utc: boolean; offsetNs: number }[]; tLast: number | null; error?: string }
   | { type: "rows"; qid: number; from: number; rows: RowOut[] }
   | { type: "fixed"; qid: number; pos: number; rows: FixedRow[]; at: RowOut | null }
   | { type: "found"; qid: number; row: number }
+  /** The last row at or before the time asked (-1: before the first row), its time, and the view's first and last times. */
+  | { type: "gotoRow"; qid: number; row: number; t: number | null; first: number | null; last: number | null }
+  | { type: "searchProgress"; job: number; done: number; total: number }
+  /**
+   * A search's answer: the row found (-1 = none) with its identifier key (-1 = not a frame), time and where it matched
+   * (words); for a count, the number of rows that match. `error`: it could not run, or was cancelled.
+   */
+  | { type: "searched"; job: number; qid: number; row: number; key: number; t: number | null; where: string; count: number | null; scanned: number; error?: string }
   | { type: "db"; summary: DbSummary }
   | { type: "dbRemoved"; dbId: number }
   | { type: "dbset"; groups: GroupReport[]; unresolved: number; chans: ChanReport[] }
@@ -733,7 +752,7 @@ function setView(qid: number, fileIds: number[], filter: FilterSpec, offsets: Re
   try { view = buildView(vf, filter, nameTest, { j1939: (slot, ch) => isJ(open[slot].fileId, ch), hideTp, sessName }); } catch (e) { error = (e as Error).message; }
   cur.view = view;
   post({
-    type: "view", qid, n: view.n, byStart: open.length > 1 && byStart, error,
+    type: "view", qid, n: view.n, byStart: open.length > 1 && byStart, error, tLast: view.n ? rowTime(vf, view, view.n - 1) : null,
     slots: open.map((f, k) => ({ fileId: f.fileId, startMs: f.store.fileInfo?.start?.ms ?? null, utc: f.store.fileInfo?.start?.utc ?? false, offsetNs: offNs[k] })),
   });
 }
@@ -799,6 +818,144 @@ function fixedRows(pos: number, expanded: Set<number>): FixedRow[] {
   return out;
 }
 
+
+// ---------------------------------------------------------------- search
+
+const pgnHex = (p: number) => p.toString(16).toUpperCase().padStart(4, "0");
+
+/** The messages a resolution names (a clash names every party's message). */
+function resMsgs(res: Resolution) {
+  return res.kind === "one" ? [res.party.msg] : res.kind === "both" ? res.parties.map((p) => p.msg) : res.clash.parties.map((p) => p.msg);
+}
+
+/** What is known about one identifier of one file and channel, worked out once per search. */
+interface KeyFacts {
+  /** The identifier, message name or J1939 fields matched: words for where. */
+  hit: string | null;
+  /** Some signal of its message may match by name (decode to check which are present in the frame). */
+  sig: boolean;
+  /** Its message has signals (values need decoding). */
+  val: boolean;
+  /** 29-bit on a J1939 channel: the J1939 words (DM1, request, claim, TP) may match. */
+  jw: boolean;
+}
+
+/**
+ * The search test for each row of view `c`: words for where the row matches, or null. Only what the trace shows is
+ * tested; signals are decoded only when signal names or values are ticked, and only for frames whose message could
+ * match. Identifier, message name and J1939 fields are worked out once per identifier.
+ */
+function rowSearcher(c: NonNullable<typeof cur>, cs: CompiledSearch): (r: number) => string | null {
+  const sc = cs.scopes, v = c.view;
+  const memo = new Map<number, KeyFacts>();
+  const msgHit = (res: Resolution | null): boolean => !!res && (cs.text(res.label) || resMsgs(res).some((m) => cs.text(m.name) || (!!m.longName && cs.text(m.longName))));
+  const sigCand = (res: Resolution | null): boolean => !!res && res.kind !== "clash" && (res.kind === "both" || resMsgs(res).some((m) => m.signals.some((g) => cs.text(g.name) || (!!g.longName && cs.text(g.longName)))));
+  const valCand = (res: Resolution | null): boolean => !!res && res.kind !== "clash" && resMsgs(res).some((m) => m.signals.length > 0);
+  const jFields = (pgn: number, sa: number, da: number | null): string | null =>
+    cs.hex(pgnHex(pgn)) || cs.value(String(pgn)) ? `J1939 PGN ${pgnHex(pgn)} (${pgn})`
+      : cs.hex(hex2(sa)) ? `J1939 source address ${hex2(sa)}`
+        : da !== null && (cs.hex(hex2(da)) || (da === 0xff && cs.text("global"))) ? `J1939 destination address ${hex2(da)}${da === 0xff ? " (global)" : ""}` : null;
+  const sigHit = (d: DecodeOut): string | null => {
+    for (const p of d.parts) for (const x of p.signals) {
+      const shown = x.longName ?? x.name;
+      if (sc.sig && (cs.text(x.name) || (!!x.longName && cs.text(x.longName)))) return `signal name ${shown}`;
+      if (sc.val && (cs.value(fmtPhys(x.phys)) || (!!x.text && cs.text(x.text)))) return `value of ${shown}: ${fmtPhys(x.phys)}${x.unit ? ` ${x.unit}` : ""}${x.text ? ` (${x.text})` : ""}`;
+    }
+    return null;
+  };
+  return (r: number): string | null => {
+    const slot = v.file[r], s = c.files[slot].store, i = v.idx[r], fileId = c.fileIds[slot];
+    if (isSess(i)) {
+      const k = sessOf(i), x = s.sessions[k];
+      const complete = x.status === "complete" && !!x.data;
+      if (sc.data && complete && cs.bytes(x.data!)) return "data bytes";
+      const res = sc.msg || cs.needDecode ? resolveSession(fileId, x) : null;
+      if (sc.msg && msgHit(res)) return "message name";
+      if (sc.j1939) {
+        const jf = jFields(x.pgn, x.sa, ((x.pgn >>> 8) & 0xff) < 240 ? x.da : null);
+        if (jf) return jf;
+        const j = complete ? j1939Of(x.pgn, x.data!, x.data!.length) : null;
+        if (j && cs.text(jWords(j))) return `J1939 words "${jWords(j)}"`;
+      }
+      if (complete && ((sc.sig && sigCand(res)) || (sc.val && valCand(res)))) return sigHit(decodeSession(s, fileId, k));
+      return null;
+    }
+    if (i < 0) {
+      if (!sc.text) return null;
+      const e = s.events[-1 - i];
+      return cs.text(e.text) || cs.text(EVENT_WORD[e.kind] ?? e.kind) ? `event text (${(EVENT_WORD[e.kind] ?? e.kind).toLowerCase()})` : null;
+    }
+    const flags = s.flags(i);
+    if (flags & F_ERR) {
+      if (!sc.text) return null;
+      const ej = s.errorEventOf.get(i);
+      return cs.text("Error frame") || (ej !== undefined && cs.text(s.events[ej].text)) ? "error frame text" : null;
+    }
+    const key = slot * SLOT_SPAN + s.key(i);
+    let kf = memo.get(key);
+    if (!kf) {
+      const id = s.id(i), ext = (flags & F_EXT) !== 0, ch = s.ch(i);
+      const res = sc.msg || cs.needDecode ? resolveFrame(fileId, ch, id, flags) : null;
+      const isJ = ext && c.isJ(fileId, ch);
+      const hit = sc.id && cs.hex(fmtId(id, ext)) ? "identifier"
+        : sc.msg && msgHit(res) ? "message name"
+          : sc.j1939 && isJ ? jFields(idPgn(id), id & 0xff, idDa(id)) : null;
+      kf = { hit, sig: sc.sig && sigCand(res), val: sc.val && valCand(res), jw: sc.j1939 && isJ };
+      memo.set(key, kf);
+    }
+    if (kf.hit) return kf.hit;
+    if (flags & F_RTR) return null;   // a remote frame has no data and no signals
+    if (sc.data && cs.bytes(s.data(i))) return "data bytes";
+    if (kf.jw && !(flags & F_FD)) {
+      const d = s.data(i);
+      const j = j1939Of(splitId(s.id(i)).pgn, d, d.length);
+      if (j && cs.text(jWords(j))) return `J1939 words "${jWords(j)}"`;
+    }
+    if (kf.sig || kf.val) return sigHit(decodeFrame(s, fileId, i));
+    return null;
+  };
+}
+
+/** Searches running, so the page can cancel one. */
+const searchJobs = new Map<number, { cancel: boolean }>();
+
+/** Runs a search over the current view in steps, so the page's other requests (and Cancel) get through. */
+async function runSearch(m: Extract<ToWorker, { type: "search" }>): Promise<void> {
+  const job = { cancel: false };
+  searchJobs.set(m.job, job);
+  const c = cur;
+  const answer = (o: Partial<Extract<FromWorker, { type: "searched" }>>) =>
+    post({ type: "searched", job: m.job, qid: m.qid, row: -1, key: -1, t: null, where: "", count: null, scanned: 0, ...o });
+  try {
+    if (!c || c.qid !== m.qid) { answer({ error: "The view changed: search again." }); return; }
+    const cs = compileSearch(m.spec);
+    if (typeof cs === "string") { answer({ error: cs }); return; }
+    const test = rowSearcher(c, cs);
+    const n = c.view.n;
+    const { start, count: total } = m.count ? { start: 0, count: n } : searchRange(n, m.from, m.dir);
+    const dir = m.count ? 1 : m.dir;
+    let found = -1, where = "", hits = 0, done = 0, last = Date.now();
+    for (let r = start; done < total; r += dir) {
+      if ((done & 1023) === 0 && Date.now() - last > 100) {
+        post({ type: "searchProgress", job: m.job, done, total });
+        await pause();
+        last = Date.now();
+        if (job.cancel) { answer({ error: "Cancelled.", scanned: done, count: m.count ? hits : null }); return; }
+        if (cur !== c) { answer({ error: "The view changed while searching: search again.", scanned: done }); return; }
+      }
+      const w = test(r);
+      done++;
+      if (!w) continue;
+      if (m.count) hits++;
+      else { found = r; where = w; break; }
+    }
+    answer({ row: found, key: found >= 0 ? rowKey(c.files, c.view, found) : -1, t: found >= 0 ? rowTime(c.files, c.view, found) : null, where, count: m.count ? hits : null, scanned: done });
+  } catch (e) {
+    answer({ error: `The search stopped: ${(e as Error).message}` });
+  } finally {
+    searchJobs.delete(m.job);
+  }
+}
 
 // ---------------------------------------------------------------- plots, convert, diagnostics
 
@@ -1063,10 +1220,24 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
       if (!cur || cur.qid !== m.qid) break;
       post({ type: "found", qid: m.qid, row: findKey(cur.files, cur.view, m.from, m.dir, m.key) });
       break;
-    case "findTime":
+    case "goto": {
       if (!cur || cur.qid !== m.qid) break;
-      post({ type: "found", qid: m.qid, row: Math.min(cur.view.n - 1, rowAtTime(cur.files, cur.view, m.t)) });
+      const c = cur, n = c.view.n;
+      const at = (r: number) => rowTime(c.files, c.view, r);
+      // Rows are in time order unless a file has frames out of time order; then the rows are read in order.
+      const sorted = c.files.every((f) => f.store.backwards === 0);
+      const row = lastAtOrBefore(n, at, m.t, sorted);
+      post({ type: "gotoRow", qid: m.qid, row, t: row >= 0 ? at(row) : null, first: n ? at(0) : null, last: n ? at(n - 1) : null });
       break;
+    }
+    case "search":
+      void runSearch(m);
+      break;
+    case "searchCancel": {
+      const j = searchJobs.get(m.job);
+      if (j) j.cancel = true;
+      break;
+    }
     case "decode":
     case "layout": {
       if (!cur || cur.qid !== m.qid || m.r < 0 || m.r >= cur.view.n) break;

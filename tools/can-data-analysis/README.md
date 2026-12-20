@@ -6,6 +6,12 @@ codes and bus problems. Later phases add calculated signals, large files and mor
 
 ## Status and next (20 Dec 2026)
 
+- **Owner's UI requests (20 Dec 2026), built, waiting for the owner's preview:** the Files and Databases sections and
+  each file and database can be collapsed, name always in view, with "Collapse every / Expand every" (`ui-collapse.ts`);
+  trace search with places to search, match case, whole word, Find next / previous (Enter, Shift+Enter, F3,
+  Shift+F3), offer to go round at the end, Count matches, progress and Cancel, run in the worker (`search.ts`);
+  "Go to" a row, a time or a date and time, the last row at or before it, replacing "Go to time" (`goto.ts`); time as
+  the first column in "One row per identifier". Checked in Chromium on a hand-made log and on 1.5 million frames.
 - **Phases 1-7 live** (20 Dec 2026; tool version 0.7.0, 2026-12-20): **5 plots** (`plot.ts`, `plot-decimate.ts`, `plot-axes.ts`, `signals.ts`,
   `ui-plots.ts`: step lines, NA breaks lines, cursors, XY plots, all open files on one time line); **6 convert**
   (`writers.ts` with `write-asc.ts`, `write-trc.ts`, `write-blf.ts`, `write-candump.ts`; `convert.ts`; signals to CSV

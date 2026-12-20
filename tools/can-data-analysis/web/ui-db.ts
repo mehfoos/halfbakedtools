@@ -37,16 +37,20 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
     const el = document.createElement("li");
     el.className = `file db${annex ? " annex" : ""}`;
     el.innerHTML = `
-      <div class="fhead"><span class="fname"></span><span class="muted small fsize"></span><span class="grow"></span>
+      <div class="fhead"><button type="button" class="ftoggle" aria-expanded="true" aria-controls="dbody-${dbId}" title="Show or hide this database's details"><span class="tri" aria-hidden="true"></span><span class="fname"></span></button><span class="muted small fsize"></span><span class="small fbrief"></span><span class="grow"></span>
         <button type="button" class="small dremove">Remove</button></div>
+      <div class="fbody" id="dbody-${dbId}">
       ${annex ? `<p class="small muted">Your J1939 Digital Annex: read here only, never put in a project file.</p>` : `<div class="frow"><label>Text encoding <select class="denc"><option value="windows-1252">Windows-1252 (usual for DBC files)</option><option value="utf-8">UTF-8</option></select></label></div>`}
       <p class="status"></p>
       <dl class="facts"></dl>
       <div class="dannex"></div>
-      <div class="dprob"></div>`;
+      <div class="dprob"></div>
+      </div>`;
     const q = (sel: string) => el.querySelector(sel) as HTMLElement;
     q(".fname").textContent = name;
     q(".fsize").textContent = size(bytes.length);
+    q(".fbrief").textContent = "reading";
+    q(".dremove").setAttribute("aria-label", `Remove ${name}`);
     if (!annex) {
       (q(".denc") as HTMLSelectElement).value = encoding;
       q(".denc").addEventListener("change", (e) => app.send({ type: "dbEncoding", dbId, encoding: (e.target as HTMLSelectElement).value }));
@@ -56,6 +60,7 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
     // The page keeps a DBC file's bytes for "include the database text"; an Annex is never included, so not kept.
     db.set(dbId, { s: { dbId, name, size: bytes.length, key: "", sha256: "", encoding, status: "reading", message: "", messages: 0, signals: 0, nodes: 0, problems: [], kind: annex ? "annex" : "dbc" }, bytes: annex ? new Uint8Array(0) : bytes, el });
     app.send({ type: "dbAdd", dbId, name, bytes: bytes.slice(), encoding });
+    refreshSummary();
   }
 
   function addFiles(files: File[]): void {
@@ -74,6 +79,7 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
       db.delete(s.dbId);
       d.el.remove();
       $("dbStatus").textContent = `${s.name} is already open (same name and SHA-256), so it was not added again.`;
+      refreshSummary();
       return;
     }
     const st = q(".status");
@@ -111,8 +117,17 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
         s.problems.length > shown.length ? `<p class="small">The first ${nf(shown.length)} are listed.</p>` : ""}<table class="ptable"><thead><tr><th>Line</th><th>Kind</th><th>Text</th></tr></thead><tbody>${
         shown.map((p) => `<tr><td class="num">${p.line ? nf(p.line) : "NA"}</td><td>${esc(p.kind)}</td><td><code>${esc(p.text)}</code></td></tr>`).join("")}</tbody></table></div></details>`;
     }
+    q(".fbrief").textContent = dbBrief(s);
     refreshSummary();
     renderChannels();
+  }
+
+  /** One line for a database's collapsed entry. */
+  function dbBrief(s: DbSummary): string {
+    if (s.status === "reading") return "reading";
+    if (s.status === "error") return "could not be read";
+    if (s.annex) return `J1939 Digital Annex, ${nf(s.annex.pgns)} PGNs, ${nf(s.annex.spns)} SPNs that can be decoded, ${nf(s.annex.notDecodable.length)} not decodable`;
+    return `DBC, ${nf(s.messages)} messages, ${nf(s.signals)} signals${s.problems.length ? `, ${nf(s.problems.length)} lines not used` : ""}`;
   }
 
   function onDbRemoved(dbId: number): void {
@@ -137,7 +152,10 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
       identical ? `${nf(identical)} defined the same way in more than one database` : "",
       names ? `${nf(names)} message names used for more than one identifier` : "",
     ].filter(Boolean).join("; ");
-    $("dbPanelNote").textContent = ready.length ? `${nf(ready.length)} open` : "";
+    const all = db.size, failed = [...db.values()].filter((d) => d.s.status === "error").length, reading = all - ready.length - failed;
+    $("dbPanelNote").textContent = all ? [`${nf(all)} database${all > 1 ? "s" : ""}`, reading ? `${nf(reading)} being read` : "", failed ? `${nf(failed)} could not be read` : "",
+      unresolved ? `${nf(unresolved)} clash${unresolved > 1 ? "es" : ""} to choose` : ""].filter(Boolean).join(", ") : "";
+    $("dbListBar").hidden = all < 2;
   }
 
   // ---------------------------------------------------------------- channels
