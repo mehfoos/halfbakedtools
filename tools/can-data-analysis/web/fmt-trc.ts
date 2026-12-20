@@ -9,7 +9,10 @@
 //    (Major.Minor, p.6), $STARTTIME (p.6), $COLUMNS (2.0 and later, p.12). Any other $-keyword goes to FileInfo.notes.
 //    Version 1.0 has no $FILEVERSION (it was added in 1.1, p.6), so a file without one is read as 1.0.
 //  - $STARTTIME: "Integral part = Number of days that have passed since 30. December 1899. Fractional Part = Fraction
-//    of a 24-hour day" (p.6). Read exactly from its digits and rounded to the microsecond. The spec gives no time zone.
+//    of a 24-hour day that has elapsed, resolution is 1 millisecond" (p.6). Read exactly from its digits and rounded
+//    to the microsecond; the text says how fine its decimals of a day are (10 decimals: steps of 8.64 µs), so that
+//    the microseconds shown are not taken for more than the file holds. The spec gives no time zone. Values past
+//    the year 9999 are not read.
 //  - Time offset column, in milliseconds: resolution 1 ms in 1.0 (p.3), 0.1 ms in 1.1 (p.7), 1 µs from 1.2 (p.8, 10,
 //    13, 17, 21). Converted to ns exactly from its digits.
 //  - Identifier: 4 hex digits = 11-bit, 8 = 29-bit (p.3, 7, 9, 11, 13, 17); in 3.0, 3 digits = 11-bit (p.20, 21).
@@ -19,6 +22,7 @@
 //  - J1939 long messages (version 1.3 and 2.1+, data length 9 to 1785, p.11, 17-18) are reported as events of kind
 //    "j1939tp" with the data as hex text, not as frames: the tool reassembles J1939 transport itself.
 //  - Anything else (CAN XL rows, unknown types, malformed rows) goes to sink.skipped with a stable kind.
+//  - A UTF-8 byte-order mark at the start of the file is ignored.
 import { F_EXT, F_FD, F_BRS, F_ESI, F_RTR, F_ERR, F_TX, F_DIR_KNOWN, DLC_TO_LEN } from "./frames.ts";
 import type { FileInfo, LogEvent, ReaderFactory, ReadSink } from "./frames.ts";
 import { LineSplitter } from "./lines.ts";
@@ -30,6 +34,9 @@ const RESOLUTION_NS: Record<string, number> = {
 
 // Days from 1899-12-30 to 1970-01-01, times µs per day: the offset between the $STARTTIME origin and the Unix epoch.
 const US_1899_TO_1970 = 25569n * 86_400_000_000n;
+// 10000-01-01T00:00 in ms since the Unix epoch: $STARTTIME values from there on are not read.
+const MS_YEAR_10000 = 253402300800000n;
+const BOM = "\u00ef\u00bb\u00bf"; // UTF-8 byte-order mark, read one byte per character
 
 // Error frame fields (v1 p.4-5, v2 p.14-15, v3 additions p.22).
 const ERROR_TYPE: Record<number, string> = { 1: "bit error", 2: "form error", 4: "stuff error", 8: "other error" };
@@ -54,7 +61,8 @@ const STATUS_FLAGS: [number, string][] = [[0x2, "OVERRUN"], [0x8, "BUSWARNING"],
 
 // $COLUMNS: allowed column order per version (p.12, 17, 20). Each slot lists the letters it accepts; "?" = optional.
 // "lL" is the l/L slot: either the data length (l) or the data length code (L). The 3.0 order on p.20 shows only L,
-// but its column table on p.21 says either may be given, as in 2.x.
+// but its column table on p.21 says either may be given, as in 2.x. A $COLUMNS line with both is not read: the
+// order lines (p.12, 17, 20) show one slot for the two, and nothing says what a row with both looks like.
 type Slot = [string, boolean];
 const COLUMN_ORDER: Record<string, Slot[]> = {
   "2.0": [["N", true], ["O", false], ["T", false], ["I", false], ["d", false], ["lL", false], ["D", false]],
@@ -92,7 +100,8 @@ export function msTextToNs(s: string): number | null {
   return Number.isSafeInteger(ns) ? ns : null;
 }
 
-/** $STARTTIME text (days since 1899-12-30) to { readable, ms }, or null if it is not a plain decimal number. */
+/** $STARTTIME text (days since 1899-12-30) to { readable, ms }, or null if it is not a plain decimal number or is
+ *  past the year 9999. */
 export function startTime(raw: string): { readable: string; ms: number } | null {
   const m = /^(\d{1,7})(?:\.(\d{1,30}))?$/.exec(raw);
   if (!m) return null;
@@ -104,6 +113,7 @@ export function startTime(raw: string): { readable: string; ms: number } | null 
   let msWhole = epochUs / 1000n;
   let usRest = epochUs % 1000n;
   if (usRest < 0n) { usRest += 1000n; msWhole -= 1n; }
+  if (msWhole >= MS_YEAR_10000) return null;
   const iso = new Date(Number(msWhole)).toISOString(); // only used to spell the date; the value is not UTC
   const readable = `${iso.slice(0, 10)} ${iso.slice(11, 23)}${usRest.toString().padStart(3, "0")}`;
   return { readable, ms: Number(epochUs) / 1000 };
@@ -115,6 +125,15 @@ function flagNames(code: number, table: [number, string][]): string {
   for (const [bit, name] of table) if (rest & bit) { names.push(name); rest = (rest & ~bit) >>> 0; }
   if (rest) names.push(`other bits 0x${hex(rest, 8)}`);
   return names.join(", ");
+}
+
+/** How fine a $STARTTIME with this many decimals of a day is, in words; "" when finer than the µs shown. */
+export function startStep(decimals: number): string {
+  const s = 86400 / 10 ** decimals;
+  if (s >= 1) return `${Math.round(s)} s`;
+  if (s >= 1e-3) return `${Math.round(s * 1e3)} ms`;
+  if (s >= 1e-6) return `${Math.round(s * 1e6)} µs`;
+  return "";
 }
 
 const named = (v: number, table: Record<number, string>) => (table[v] ? `${table[v]} (${v})` : `${v}`);
@@ -138,7 +157,7 @@ function split(line: string): { s: string[]; at: number[] } {
 /** How rows are laid out, fixed when the first row arrives (after the header). */
 interface Layout {
   version: string;
-  mode: "v1" | "v2" | "unsupported" | "no-columns" | "bad-columns";
+  mode: "v1" | "v2" | "unsupported" | "no-columns" | "bad-columns" | "two-lengths";
   cols: string[];
 }
 
@@ -158,6 +177,7 @@ export const readTrc: ReaderFactory = (sink: ReadSink) => {
     if (!(v in RESOLUTION_NS)) lay = { version: v, mode: "unsupported", cols: [] };
     else if (v.startsWith("1.")) lay = { version: v, mode: "v1", cols: [] };
     else if (!columns) lay = { version: v, mode: "no-columns", cols: [] };
+    else if (columns.includes("l") && columns.includes("L")) lay = { version: v, mode: "two-lengths", cols: columns };
     else if (!columnsValid(columns, v)) lay = { version: v, mode: "bad-columns", cols: columns };
     else lay = { version: v, mode: "v2", cols: columns };
     const hasBus = lay.mode === "v1" ? v === "1.2" || v === "1.3" : lay.cols.includes("B");
@@ -187,15 +207,22 @@ export const readTrc: ReaderFactory = (sink: ReadSink) => {
     if (key === "FILEVERSION" && version === null) version = value;
     else if (key === "STARTTIME" && !start) {
       const st = startTime(value);
-      if (st) start = { text: `${value} days since 1899-12-30 = ${st.readable} (clock of the recording PC; no time zone given)`, ms: st.ms, utc: false };
-      else notes.push(["$STARTTIME", `${value} (not read: not a decimal number)`]);
+      const step = st ? startStep((value.split(".")[1] ?? "").length) : "";
+      if (st) {
+        start = {
+          text: `${value} days since 1899-12-30 = ${st.readable} (clock of the recording PC; no time zone given` +
+            `${step ? `; as written, exact to about ${step}` : ""})`,
+          ms: st.ms, utc: false,
+        };
+      } else notes.push(["$STARTTIME", `${value} (not read: not a decimal number up to the year 9999)`]);
     } else if (key === "COLUMNS" && columns === null) {
       columns = value.split(",").map((c) => c.trim());
       notes.push(["Columns", value]);
     } else notes.push([`$${key}`, value]);
   };
 
-  const onLine = (line: string, lineNo: number) => {
+  const onLine = (raw: string, lineNo: number) => {
+    const line = lineNo === 1 && raw.startsWith(BOM) ? raw.slice(BOM.length) : raw;
     const text = line.trimStart();
     if (text === "") return;
     if (text[0] === ";") return onHeader(text, lineNo, line);
@@ -205,6 +232,7 @@ export const readTrc: ReaderFactory = (sink: ReadSink) => {
       case "unsupported": return skip("TRC version not supported");
       case "no-columns": return skip("TRC 2.x or 3.0 row without a $COLUMNS line");
       case "bad-columns": return skip("$COLUMNS not in an order the specification allows");
+      case "two-lengths": return skip("$COLUMNS has both l and L (the specification shows one or the other)");
       case "v1": return rowV1(line, layout.version, skip);
       case "v2": return rowV2(line, layout, skip);
     }
@@ -238,7 +266,7 @@ export const readTrc: ReaderFactory = (sink: ReadSink) => {
     let dirFlags = 0;
     if (type === "Rx") dirFlags = F_DIR_KNOWN;
     else if (type === "Tx") dirFlags = F_DIR_KNOWN | F_TX;
-    else if (type === "Warng") return warningV1(t, ch, len, rest, skip);
+    else if (type === "Warng") return warningV1(t, ch, len, rest, v, skip);
     else if (type === "Error") return errorV1(t, ch, idText, len, rest, skip);
     else if (type !== "") return skip("unknown message type");
 
@@ -259,10 +287,11 @@ export const readTrc: ReaderFactory = (sink: ReadSink) => {
     sink.frame(t, id.id, ch, id.flags | dirFlags, len, buf, 0, len);
   };
 
-  // Error warning (p.4): the code in the first 2 or 4 data bytes, most significant first; unused bytes '--';
-  // optionally the flags' short names at the end of the line (ignored by PEAK when loading; kept here as given).
-  const warningV1 = (t: number, ch: number, len: number, rest: string[], skip: (k: string) => void) => {
-    if (len !== 2 && len !== 4) return skip("error warning length not 2 or 4");
+  // Error warning: the code in the data bytes, most significant first: "2-byte or 4-byte" in 1.0 (p.4), "4-byte" in
+  // 1.1 to 1.3 (p.7, 9, 11); unused bytes '--'; optionally the flags' short names at the end of the line (ignored by
+  // PEAK when loading; kept here as given).
+  const warningV1 = (t: number, ch: number, len: number, rest: string[], v: string, skip: (k: string) => void) => {
+    if (len !== 4 && !(v === "1.0" && len === 2)) return skip(v === "1.0" ? "error warning length not 2 or 4" : "error warning length not 4");
     if (rest.length < len) return skip("data bytes do not match the length");
     let code = 0;
     for (let i = 0; i < len; i++) {
@@ -349,7 +378,10 @@ export const readTrc: ReaderFactory = (sink: ReadSink) => {
     const col = (c: string): string | undefined => { const i = cols.indexOf(c); return i >= 0 ? tok[i] : undefined; };
     const data = tok.slice(nFixed);
     const d = col("d");
-    if (d !== "Rx" && d !== "Tx") return skip("direction not Rx or Tx");
+    if (d !== "Rx" && d !== "Tx") {
+      // A 2.1-style row (ID '-', length filled) in a 2.0 file puts something else where 2.0 has the direction.
+      return skip(cols !== lay.cols ? `${type} row not laid out as TRC 2.0 says (ID and length empty)` : "direction not Rx or Tx");
+    }
     const dirFlags = F_DIR_KNOWN | (d === "Tx" ? F_TX : 0);
     const lText = col("l"), LText = col("L");
     const lenText = lText ?? LText;

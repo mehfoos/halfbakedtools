@@ -28,13 +28,33 @@
 //    have none [V CanMessage.cpp:14-21 and the other CAN readers]. Both readers then look for the next "LOBJ"
 //    rather than trust the rule: [V ObjectHeaderBase.cpp:18-40] scans forward, [P blf.py:259-260] allows up to
 //    4 bytes. Confirmed in Vector-written samples: app text of 51 bytes then 3 zero bytes, global marker of 81
-//    bytes then 1. This reader does the same: up to 3 bytes before the next "LOBJ" are padding; more are reported.
+//    bytes then 1; in all 182 sample files every padding byte is 0. This reader's own rule: up to 3 zero bytes
+//    before the next "LOBJ" are padding; more bytes, or any byte that is not 0, are reported.
 //  - Object header version 1 [V ObjectHeader.h:32-81]: flags u32 (16), client index u16 (20), object version u16
 //    (22), time stamp u64 (24). Version 2 [V ObjectHeader2.h:32-120]: flags u32 (16), time stamp status u8 (20),
 //    reserved u8 (21), object version u16 (22), time stamp u64 (24), original time stamp u64 (32). [P blf.py:51-55]
 //    agrees. Flags: 1 = time stamp in 10 µs units, 2 = in nanoseconds [V ObjectHeader.h:41-49; P blf.py:108-109].
-//    The type's own fields start at the header size.
+//    Other flag values: [P blf.py:310] reads them as nanoseconds, [V] says nothing; this reader skips such objects.
+//    Time stamps above 2^53 ns can't be held exactly (frames.ts); they are rounded and counted once per file.
+//  - Where the type's own fields start is this reader's own rule: at the header size the object states. Neither
+//    source says so; both read a fixed 32 or 40 bytes, chosen per type [V ObjectHeader.cpp:15-21, ObjectHeader2.cpp:
+//    14-22; P blf.py:298-303]. Evidence for the rule: in vector_blf's converter-written samples, 67 MOST objects
+//    (types 33-39, 67-70, 76-85, 95) state header version 1 with header size 40; vector_blf reads them with its
+//    40-byte header (for example MostEcl.h:22) and their fields begin at byte 40 (test_MostEcl.cpp:103, channel 1).
+//    Every CAN object in the samples has header version 1 and header size 32, where the two rules agree.
 //  - Object type numbers [V ObjectHeaderBase.h:23-156].
+//  - zlib containers are unpacked by fflate in slices of a fixed size, whatever the size of the pieces pushed, so
+//    the output never depends on how the file is cut, and one push can't unpack without limit. A container is
+//    stopped once its output passes its stated unpacked size ([V LogContainer.cpp:82-83] rejects a size that
+//    differs), and a container that unpacks to less, or whose zlib check value (Adler-32 of the unpacked data,
+//    stored most significant byte first after the packed data [RFC 1950 section 2.2, zlib doc/rfc1950.txt at tag
+//    v1.3.1]) does not match, is reported. fflate does not check that value itself.
+//  - Texts (app text, event comment, global marker) end at their first 0 byte: Vector's converter writes the
+//    stated length with 0 bytes and leftover bytes after the text, and vector_blf's own tests cut it there, calling
+//    it a "Vector bug" [V tests/unittests/test_EventComment.cpp:101, test_GlobalMarker.cpp:118-122].
+//  - Some things are counted once per file rather than once per object, as one "skipped" entry giving the count and
+//    the first object (the frames themselves are kept): data shorter than stated, data length that differs between
+//    the sources (types 101 and 104), texts shorter than stated, and time stamps above 2^53 ns.
 // Object layouts (offsets from the start of the object's own fields) are given at each reader function below.
 import { Unzlib } from "fflate";
 import { F_EXT, F_FD, F_BRS, F_ESI, F_RTR, F_ERR, F_TX, F_DIR_KNOWN } from "./frames.ts";
@@ -44,14 +64,19 @@ const HEADER_FIELDS = 72;      // bytes of the file header this reader uses
 const BASE = 16;               // object header base
 const CONTAINER_HEAD = 32;     // base + container fields
 const MAX_OBJECT = 1 << 20;    // objects of a read type larger than this are skipped unread (corrupt size)
-const CAN_MSG_EXT = 0x80000000; // identifier bit for a 29-bit identifier [P blf.py:101, 317-318]
-const ID_MASK = 0x1fffffff;
+const ZLIB_SLICE = 16384;      // packed bytes given to the unpacker at a time
+const EXT_ID_BIT = 0x80000000; // identifier bit for a 29-bit identifier [P blf.py:101, 317-318]
+const ID_MASK = 0x1fffffff;    // [P blf.py:317]
 
 const READ_TYPES = new Set([1, 2, 3, 4, 31, 65, 73, 74, 86, 92, 96, 100, 101, 104]);
 
 /** True when the n bytes at i are the start of "LOBJ" (an object cut short, not padding). */
 const isSigStart = (b: Uint8Array, i: number, n: number) => n > 0 && [0x4c, 0x4f, 0x42, 0x4a].slice(0, n).every((c, k) => b[i + k] === c);
 const isSig = (b: Uint8Array, i: number) => b[i] === 0x4c && b[i + 1] === 0x4f && b[i + 2] === 0x42 && b[i + 3] === 0x4a;
+const anyNonZero = (b: Uint8Array, from: number, to: number) => {
+  for (let i = from; i < to; i++) if (b[i] !== 0) return true;
+  return false;
+};
 
 function hex(n: number, digits = 0): string {
   return "0x" + (n >>> 0).toString(16).padStart(digits, "0");
@@ -61,6 +86,12 @@ function latin1(b: Uint8Array, off: number, len: number): string {
   let s = "";
   for (let i = 0; i < len; i += 4096) s += String.fromCharCode(...b.subarray(off + i, off + Math.min(len, i + 4096)));
   return s;
+}
+
+/** A text of at most len bytes, ending at its first 0 byte (see the header comment). */
+function cText(b: Uint8Array, off: number, len: number): string {
+  const z = b.subarray(off, off + len).indexOf(0);
+  return latin1(b, off, z >= 0 ? z : len);
 }
 
 function sampleHex(b: Uint8Array, off: number, len: number): string {
@@ -84,17 +115,31 @@ function systemTime(dv: DataView, o: number): { text: string; ms: number | null 
   return { text: `${y}-${p2(mo)}-${p2(d)} ${p2(h)}:${p2(mi)}:${p2(s)}.${String(ms).padStart(3, "0")}`, ms: t };
 }
 
+/** Things counted once per file: kind -> count, where and description of the first. Reported at the end. */
+type Tally = Map<string, { n: number; where: number; first: string }>;
+
+function note(tally: Tally, kind: string, where: number, first: string) {
+  const e = tally.get(kind);
+  if (e) e.n++;
+  else tally.set(kind, { n: 1, where, first });
+}
+
+/** What was left unfinished when the object stream broke, for the caller to report. */
+interface Cut { where: number; what: string }
+
 /**
  * The stream of objects inside the containers. Holds at most one object (plus what has arrived of the next).
  * `where` for anything reported is the file offset of the container in which the object begins.
  */
-function objectStream(sink: ReadSink, units: Set<number>) {
+function objectStream(sink: ReadSink, units: Set<number>, tally: Tally) {
   let buf = new Uint8Array(1 << 16);
   let dv = new DataView(buf.buffer);
   let bs = 0, be = 0;          // unread bytes are buf[bs..be)
   let abs = 0;                 // position of buf[bs] in the joined unpacked stream
   let skipLeft = 0;            // bytes of an unread object still to pass over
+  let skipType = 0, skipAt = 0;
   let junk = 0, junkAt = 0;    // bytes passed over while looking for "LOBJ"
+  let junkNZ = false;          // ... and whether any of them is not 0
   const starts: number[] = []; // pairs: unpacked position where a container's data begins, its file offset
 
   function containerAt(pos: number): number {
@@ -108,8 +153,9 @@ function objectStream(sink: ReadSink, units: Set<number>) {
   }
 
   function reportJunk() {
-    if (junk > 3) sink.skipped("BLF unreadable bytes", junkAt, `${junk} bytes that are not a BLF object`);
+    if (junk > 3 || junkNZ) sink.skipped("BLF unreadable bytes", junkAt, `${junk} bytes that are not a BLF object`);
     junk = 0;
+    junkNZ = false;
   }
 
   function append(chunk: Uint8Array) {
@@ -147,6 +193,7 @@ function objectStream(sink: ReadSink, units: Set<number>) {
         let i = bs + 1;
         while (i + 4 <= be && !isSig(buf, i)) i++;
         if (i + 4 > be) i = Math.max(bs + 1, be - 3); // keep a possible start of "LOBJ"
+        if (!junkNZ) junkNZ = anyNonZero(buf, bs, i);
         junk += i - bs;
         consume(i - bs);
         continue;
@@ -166,6 +213,8 @@ function objectStream(sink: ReadSink, units: Set<number>) {
         const k = Math.min(n, size);
         consume(k);
         skipLeft = size - k;
+        skipType = type;
+        skipAt = where;
         if (skipLeft > 0) return;
         prune();
         continue;
@@ -197,7 +246,12 @@ function objectStream(sink: ReadSink, units: Set<number>) {
       return;
     }
     units.add(unit);
-    const t = (dv.getUint32(o + 24, true) + dv.getUint32(o + 28, true) * 4294967296) * unit;
+    const tLo = dv.getUint32(o + 24, true), tHi = dv.getUint32(o + 28, true);
+    const t = (tLo + tHi * 4294967296) * unit;
+    if (t > Number.MAX_SAFE_INTEGER) {
+      note(tally, "BLF time stamp above 2^53 ns (rounded)", where,
+        `object type ${type}: time stamp ${hex(tHi, 8)}${(tLo >>> 0).toString(16).padStart(8, "0")} in ${unit === 1 ? "ns" : "10 µs"} units`);
+    }
     const p = o + hs;
     const plen = size - hs;
     const short = (need: number) => {
@@ -217,9 +271,25 @@ function objectStream(sink: ReadSink, units: Set<number>) {
     };
     const cutShort = (stated: number, present: number) => {
       if (present < stated) {
-        sink.skipped("BLF data shorter than stated", where,
-          `object type ${type}: ${stated} data bytes stated, ${present} present; the frame keeps the ${present}`);
+        note(tally, "BLF data shorter than stated", where,
+          `object type ${type}: ${stated} data bytes stated, ${present} present; frames keep the bytes present`);
       }
+    };
+    /**
+     * Data length of types 101 and 104 (fields of `head` bytes before the data). vector_blf reads `valid` bytes
+     * whatever the ext data offset says [V CanFdMessage64.cpp:32-33, CanFdErrorFrame64.cpp:34-35]; python-can stops at the
+     * ext data offset when it is not 0 [P blf.py:387-390, 413-416]. This reader keeps the valid bytes that are in
+     * the object, and counts the objects where python-can's reading would give a different length.
+     */
+    const fd64Len = (valid: number, ext: number, head: number) => {
+      const present = Math.max(0, Math.min(valid, plen - head));
+      const byOffset = Math.max(0, Math.min(valid, (ext !== 0 ? ext : size) - hs - head));
+      cutShort(valid, present);
+      if (byOffset !== present) {
+        note(tally, "BLF FD 64: data length differs between sources (valid bytes used)", where,
+          `object type ${type}: ${valid} valid bytes, ext data offset ${ext}: python-can ${byOffset}, kept ${present}`);
+      }
+      return present;
     };
 
     switch (type) {
@@ -228,11 +298,12 @@ function objectStream(sink: ReadSink, units: Set<number>) {
         // flags u8 (2: bit 0 Tx, bit 5 NERR, bit 6 WU, bit 7 remote), dlc u8 (3), id u32 (4), data 8 bytes (8).
         // CAN_MESSAGE2 (86) [V CanMessage2.h:32-94, CanMessage2.cpp:14-25]: the same first 8 bytes, then data
         // (all bytes but the last 8), then frame length u32, bit count u8 and 3 reserved bytes.
+        // The NERR and WU bits are described only by [V] and are not used.
         if (short(16)) return;
         const fl = u8(2), dlc = u8(3), rawId = u32(4);
         if (badDlc(dlc)) return;
         const area = type === 1 ? 8 : plen - 16;
-        let flags = F_DIR_KNOWN | (fl & 0x01 ? F_TX : 0) | (rawId & CAN_MSG_EXT ? F_EXT : 0);
+        let flags = F_DIR_KNOWN | (fl & 0x01 ? F_TX : 0) | (rawId & EXT_ID_BIT ? F_EXT : 0);
         let len = Math.min(dlc, 8);
         if (fl & 0x80) { flags |= F_RTR; len = 0; }
         else { cutShort(len, Math.min(len, area)); len = Math.min(len, area); }
@@ -247,12 +318,12 @@ function objectStream(sink: ReadSink, units: Set<number>) {
         if (short(20)) return;
         const fl = u8(2), dlc = u8(3), rawId = u32(4), fd = u8(13), valid = u8(14);
         if (badDlc(dlc)) return;
-        let flags = F_DIR_KNOWN | (fl & 0x01 ? F_TX : 0) | (rawId & CAN_MSG_EXT ? F_EXT : 0)
+        let flags = F_DIR_KNOWN | (fl & 0x01 ? F_TX : 0) | (rawId & EXT_ID_BIT ? F_EXT : 0)
           | (fd & 0x01 ? F_FD : 0) | (fd & 0x02 ? F_BRS : 0) | (fd & 0x04 ? F_ESI : 0);
         let len = 0;
         if (fl & 0x80) flags |= F_RTR;
         else {
-          len = Math.min(valid, 64, plen - 20);
+          len = Math.max(0, Math.min(valid, 64, plen - 20));
           cutShort(valid, len);
         }
         sink.frame(t, rawId & ID_MASK, u16(0), flags, dlc, buf, p + 20, len);
@@ -264,48 +335,50 @@ function objectStream(sink: ReadSink, units: Set<number>) {
         // flags u32 (12: 0x0010 remote, 0x1000 EDL, 0x2000 BRS, 0x4000 ESI), bit timing u32 x2 (16, 20),
         // BRS and CRC-delimiter time offsets u32 x2 (24, 28), bit count u16 (32), direction u8 (34),
         // ext data offset u8 (35, from the start of the object; 0 = none), CRC u32 (36), data (40).
-        // The data ends at the ext data offset, or else at the object's end [P blf.py:385-390].
-        // Direction: [P blf.py:401] reads 0 as received; this reader takes 0 = Rx, 1 = Tx, other = not known.
+        // Data length: see fd64Len above.
+        // Direction: [V CanFdMessage64.h:161-164] gives no values; [P blf.py:401] reads 0 as received and anything
+        // else as transmitted. This reader takes 0 = Rx and 1 = Tx (1 = Tx inferred from [P]); other = not known.
         if (short(40)) return;
         const dlc = u8(1), valid = u8(2), rawId = u32(4), fl = u32(12), dir = u8(34), ext = u8(35);
         if (badDlc(dlc)) return;
-        let flags = (rawId & CAN_MSG_EXT ? F_EXT : 0) | (fl & 0x1000 ? F_FD : 0) | (fl & 0x2000 ? F_BRS : 0)
+        let flags = (rawId & EXT_ID_BIT ? F_EXT : 0) | (fl & 0x1000 ? F_FD : 0) | (fl & 0x2000 ? F_BRS : 0)
           | (fl & 0x4000 ? F_ESI : 0);
         if (dir === 0) flags |= F_DIR_KNOWN;
         else if (dir === 1) flags |= F_DIR_KNOWN | F_TX;
         let len = 0;
         if (fl & 0x0010) flags |= F_RTR;
-        else {
-          const end = ext !== 0 && ext <= size ? ext : size;
-          len = Math.max(0, Math.min(valid, end - hs - 40));
-          cutShort(valid, len);
-        }
+        else len = fd64Len(valid, ext, 40);
         sink.frame(t, rawId & ID_MASK, u8(0), flags, dlc, buf, p + 40, len);
         return;
       }
       case 2: {
         // CAN_ERROR [V CanErrorFrame.h:30-44, CanErrorFrame.cpp:14-19]: channel u16 (0), length u16 (2; "can be
-        // left 0"), then a reserved u32 if length > 0. No identifier: the frame record carries id 0.
+        // left 0"), then a reserved u32 if length > 0. No identifier and no length code: the frame record carries
+        // id 0 and length code -1 (frames.ts).
         if (short(4)) return;
         const ch = u16(0);
-        sink.frame(t, 0, ch, F_ERR, 0, buf, p, 0);
+        sink.frame(t, 0, ch, F_ERR, -1, buf, p, 0);
         ev("error", ch, `Error frame (BLF type 2), length ${u16(2)}`, { "BLF type": 2, length: u16(2) });
         return;
       }
       case 73: {
         // CAN_ERROR_EXT [V CanErrorFrameExt.h:36-152, CanErrorFrameExt.cpp:14-28; P blf.py:74-75, 325-339]:
-        // channel u16 (0), length u16 (2), flags u32 (4), ecc u8 (8), position u8 (9), dlc u8 (10: lower 4 bits are
-        // the length code), reserved u8 (11), frame length in ns u32 (12), id u32 (16), ext flags u16 (20),
-        // reserved u16 (22), data (24 to the end).
+        // channel u16 (0), length u16 (2), flags u32 (4), ecc u8 (8), position u8 (9), dlc u8 (10), reserved u8 (11),
+        // frame length in ns u32 (12), id u32 (16), ext flags u16 (20), reserved u16 (22), data (24 to the end).
+        // [V] says the id, dlc and data are "from CAN-Core" / "only for CAN-Core" (CanErrorFrameExt.h:96, 115-118,
+        // 148-150) and that `flags` says which information is valid (h:46-55), with no flag for the id; the sources
+        // also read the dlc byte differently ([V h:96] lower 4 bits, [P blf.py:328, 336-337] whole byte). So the frame
+        // record carries id 0 and length code -1, and the raw id, dlc byte and data are shown only in the event.
         if (short(24)) return;
-        const ch = u16(0), dlc = u8(10) & 0x0f, rawId = u32(16);
-        const len = Math.max(0, Math.min(dlc, 8, plen - 24));
-        sink.frame(t, rawId & ID_MASK, ch, F_ERR | (rawId & CAN_MSG_EXT ? F_EXT : 0), dlc, buf, p + 24, len);
+        const ch = u16(0), rawId = u32(16);
+        const nData = plen - 24;
+        sink.frame(t, 0, ch, F_ERR, -1, buf, p, 0);
+        const data = sampleHex(buf, p + 24, nData);
         ev("error", ch,
           `Error frame (BLF type 73): flags ${hex(u32(4))}, ecc ${hex(u8(8), 2)}, position ${u8(9)}, dlc byte ${u8(10)}, ` +
-          `frame length ${u32(12)} ns, id ${hex(rawId)}, ext flags ${hex(u16(20), 4)}`,
+          `frame length ${u32(12)} ns, id ${hex(rawId)}, ext flags ${hex(u16(20), 4)}, data (${nData} bytes) ${data}`,
           { "BLF type": 73, length: u16(2), flags: hex(u32(4)), ecc: hex(u8(8), 2), position: u8(9), dlc: u8(10),
-            "frame length ns": u32(12), id: hex(rawId), "ext flags": hex(u16(20), 4) });
+            "frame length ns": u32(12), id: hex(rawId), "ext flags": hex(u16(20), 4), data });
         return;
       }
       case 104: {
@@ -315,15 +388,18 @@ function objectStream(sink: ReadSink, units: Set<number>) {
         // bit timing u32 x2 (20, 24), time offsets u32 x2 (28, 32), CRC u32 (36), error position u16 (40),
         // reserved u16 (42), data (44). The two sources give different bits for EDL, BRS and ESI in the FD ext flags
         // ([P blf.py:103-105, 420]: bits 0-2; [V CanFdErrorFrame64.h:79-92]: bits 7, 6, 5), so those are not used;
-        // the frame is marked FD only when it carries more than 8 data bytes.
+        // the frame is marked FD only when it carries more than 8 data bytes. The dlc is that "of the corrupted
+        // message" [V h:44], so a dlc above 15 does not drop the error: the frame keeps length code -1 and no data,
+        // and the event shows the raw values. Data length: see fd64Len above.
         if (short(44)) return;
         const ch = u8(0), dlc = u8(1), valid = u8(2), rawId = u32(12), ext = u8(10);
-        if (badDlc(dlc)) return;
-        const end = ext !== 0 && ext <= size ? ext : size;
-        const len = Math.max(0, Math.min(valid, end - hs - 44));
-        cutShort(valid, len);
-        const flags = F_ERR | (rawId & CAN_MSG_EXT ? F_EXT : 0) | (len > 8 ? F_FD : 0);
-        sink.frame(t, rawId & ID_MASK, ch, flags, dlc, buf, p + 44, len);
+        let len = 0;
+        if (dlc > 15) {
+          sink.skipped("BLF error frame length code above 15", where,
+            `object type 104, length code ${dlc}: error frame kept without length code or data`);
+        } else len = fd64Len(valid, ext, 44);
+        const flags = F_ERR | (rawId & EXT_ID_BIT ? F_EXT : 0) | (len > 8 ? F_FD : 0);
+        sink.frame(t, rawId & ID_MASK, ch, flags, dlc > 15 ? -1 : dlc, buf, p + 44, len);
         ev("error", ch,
           `Error frame (BLF type 104): ecc ${hex(u8(3), 2)}, flags ${hex(u16(4), 4)}, error code ext ${hex(u16(6), 4)}, ` +
           `FD flags ${hex(u16(8), 4)}, id ${hex(rawId)}, frame length ${u32(16)} ns, CRC ${hex(u32(36))}, ` +
@@ -363,12 +439,24 @@ function objectStream(sink: ReadSink, units: Set<number>) {
       }
       case 96: {
         // GLOBAL_MARKER [V GlobalMarker.h:31-104, GlobalMarker.cpp:18-34; P blf.py:84-86]: commented event type u32
-        // (0), colours u32 x2 (4, 8), relocatable u8 (12), reserved (13-15), group name length u32 (16), marker name
-        // length u32 (20), description length u32 (24), reserved (28-39), then the three texts, without ending 0.
+        // (0), colours u32 x2 (4, 8), group name length u32 (16), marker name length u32 (20), description length u32
+        // (24), reserved (28-39), then the three texts. Bytes 12-15: [V GlobalMarker.cpp:22-24] reads a relocatable
+        // byte at 12, [P blf.py:84-86] at 15; not used. A text that runs past the object's end is read up to the end
+        // and counted once per file: Vector's converter writes an object size 24 bytes too small, a "Vector bug"
+        // [V tests/unittests/test_GlobalMarker.cpp:99] (vector_blf reads on into the following bytes).
         if (short(40)) return;
-        const a = u32(16), b = u32(20), c = u32(24);
-        if (short(40 + a + b + c)) return;
-        const group = latin1(buf, p + 40, a), marker = latin1(buf, p + 40 + a, b), desc = latin1(buf, p + 40 + a + b, c);
+        const lens = [u32(16), u32(20), u32(24)];
+        let at = 40;
+        const [group, marker, desc] = lens.map((n) => {
+          const k = Math.max(0, Math.min(n, plen - at));
+          const s = cText(buf, p + at, k);
+          at += k;
+          return s;
+        });
+        if (40 + lens[0] + lens[1] + lens[2] > plen) {
+          note(tally, "BLF text shorter than stated", where,
+            `object type 96: ${lens.join(" + ")} text bytes stated, ${plen - 40} in the object; texts read to its end`);
+        }
         ev("marker", null, `Marker: ${[group, marker, desc].filter((s) => s !== "").join(" / ")}`,
           { "BLF type": 96, group, marker, description: desc, "commented event type": u32(0) });
         return;
@@ -378,11 +466,14 @@ function objectStream(sink: ReadSink, units: Set<number>) {
         // channel information, 2 metadata), reserved u32 (4), text length u32 (8), reserved u32 (12), text (16).
         // EVENT_COMMENT (92) [V EventComment.h:32-55, EventComment.cpp:18-22]: commented event type u32 (0),
         // text length u32 (4), reserved u64 (8), text (16). Texts are in the Windows code page (MBCS); read here
-        // one byte to one character.
+        // one byte to one character. A text past the object's end is read to the end and counted, as for type 96.
         if (short(16)) return;
         const n = type === 65 ? u32(8) : u32(4);
-        if (short(16 + n)) return;
-        const text = latin1(buf, p + 16, n);
+        if (16 + n > plen) {
+          note(tally, "BLF text shorter than stated", where,
+            `object type ${type}: ${n} text bytes stated, ${plen - 16} in the object; text read to its end`);
+        }
+        const text = cText(buf, p + 16, Math.min(n, plen - 16));
         if (type === 65) ev("comment", null, `Text (source ${u32(0)}): ${text}`, { "BLF type": 65, source: u32(0), text });
         else ev("comment", null, `Comment: ${text}`, { "BLF type": 92, "commented event type": u32(0), text });
         return;
@@ -409,31 +500,52 @@ function objectStream(sink: ReadSink, units: Set<number>) {
       append(c);
       run();
     },
-    /** The stream breaks here (lost container, or end of file): reports whatever object was left unfinished. */
-    flush() {
+    /**
+     * The stream breaks here (lost container, or end of file). Reports bytes that are not objects, and returns the
+     * object left unfinished, if any, for the caller to report together with the reason for the break.
+     */
+    flush(): Cut | null {
       // After run(), what is held either starts with "LOBJ" or is at most 3 bytes (padding, by the rule above).
       const n = be - bs;
-      if (n >= 4 || isSigStart(buf, bs, n)) {
-        const where = containerAt(abs);
+      let cut: Cut | null = null;
+      if (skipLeft > 0) {
+        cut = { where: skipAt, what: `skipped object type ${skipType}: its last ${skipLeft} bytes missing` };
+      } else if (n >= 4 || isSigStart(buf, bs, n)) {
         const what = n >= BASE ? `object type ${dv.getUint32(bs + 12, true)}: ${n} of ${dv.getUint32(bs + 8, true)} bytes`
           : `${n} bytes: ${sampleHex(buf, bs, n)}`;
-        sink.skipped("BLF object cut short", where, what);
+        cut = { where: containerAt(abs), what };
       } else if (n > 0) {
         if (junk === 0) junkAt = containerAt(abs);
         junk += n;
+        if (!junkNZ) junkNZ = anyNonZero(buf, bs, be);
       }
       reportJunk();
       abs += n;
       bs = be = 0;
       skipLeft = 0;
       starts.length = 0;
+      return cut;
     },
   };
 }
 
+/** Adler-32 sums [RFC 1950 section 2.2]: s1 = 1 + sum of bytes, s2 = sum of s1 values, both modulo 65521. */
+function adlerAdd(s: { a: number; b: number }, d: Uint8Array) {
+  let a = s.a, b = s.b;
+  for (let i = 0; i < d.length;) {
+    const end = Math.min(d.length, i + 3800); // small enough that the sums can't lose precision before the modulo
+    for (; i < end; i++) { a += d[i]; b += a; }
+    a %= 65521;
+    b %= 65521;
+  }
+  s.a = a;
+  s.b = b;
+}
+
 export const readBlf: ReaderFactory = (sink: ReadSink) => {
   const units = new Set<number>();
-  const inner = objectStream(sink, units);
+  const tally: Tally = new Map();
+  const inner = objectStream(sink, units, tally);
   let info: FileInfo | null = null;
 
   // Top level: 0 file header, 1 rest of file header, 2 object header, 3 container data, 4 passing over, 5 stopped.
@@ -443,10 +555,17 @@ export const readBlf: ReaderFactory = (sink: ReadSink) => {
   let headN = 0;
   const top = new Uint8Array(CONTAINER_HEAD);
   let topN = 0, topAt = 0;
-  let topJunk = 0, topJunkAt = 0;
+  let topJunk = 0, topJunkAt = 0, topJunkNZ = false;
   let left = 0;                      // bytes left in state 1, 3 or 4
+  // The zlib container being read: its unpacker, packed bytes not yet given to it, unpacked bytes so far and stated.
   let inflater: Unzlib | null = null;
-  let broken = false;                // the current container could not be unpacked
+  let broken = false;                // the current container could not be unpacked, or was stopped
+  let stage = new Uint8Array(ZLIB_SLICE);
+  let stageN = 0;
+  let outN = 0, stated = 0;
+  const adler = { a: 1, b: 0 };
+  const tail = new Uint8Array(4);    // the last 4 packed bytes seen: the zlib check value at the container's end
+  let tailN = 0;
 
   function readHeader() {
     const dv = new DataView(head.buffer);
@@ -480,14 +599,66 @@ export const readBlf: ReaderFactory = (sink: ReadSink) => {
     state = left > 0 ? 1 : 2;
   }
 
-  function endInflate(final: boolean, data: Uint8Array) {
+  /** Reports a break in the object stream, with the object it left unfinished, if any. */
+  function breakStream(kind: string, where: number, why: string) {
+    const cut = inner.flush();
+    sink.skipped(kind, where, cut ? `${why}; ${cut.what}` : why);
+  }
+
+  /** Unpacked bytes of the current zlib container, up to its stated size. */
+  function unpacked(chunk: Uint8Array) {
+    if (broken) return;
+    const room = stated - outN;
+    const c = chunk.length > room ? chunk.subarray(0, room) : chunk;
+    outN += c.length;
+    adlerAdd(adler, c);
+    if (c.length) inner.feed(c);
+    if (chunk.length > room) {
+      broken = true;
+      breakStream("BLF container larger than stated", topAt, `unpacks to more than the ${stated} bytes stated; the rest is not read`);
+    }
+  }
+
+  /** Gives the staged packed bytes to the unpacker. `quiet`: the file is cut short, which is reported instead. */
+  function pushStage(final: boolean, quiet = false) {
+    const c = stage.subarray(0, stageN);
+    stage = new Uint8Array(ZLIB_SLICE);
+    stageN = 0;
     if (!inflater || broken) return;
     try {
-      inflater.push(data, final);
+      inflater.push(c, final);
     } catch (e) {
       broken = true;
-      sink.skipped("BLF container could not be unpacked", topAt, `zlib: ${(e as Error).message}`);
-      inner.flush();
+      if (!quiet) breakStream("BLF container could not be unpacked", topAt, `zlib: ${(e as Error).message}`);
+    }
+  }
+
+  /** Packed bytes of a zlib container, staged so that the unpacker always gets the same slices. */
+  function stageIn(piece: Uint8Array) {
+    if (piece.length >= 4) { tail.set(piece.subarray(piece.length - 4)); tailN = 4; }
+    else for (const x of piece) { tail.copyWithin(0, 1); tail[3] = x; tailN = Math.min(4, tailN + 1); }
+    let i = 0;
+    while (i < piece.length) {
+      if (stageN === ZLIB_SLICE) pushStage(false);
+      const k = Math.min(piece.length - i, ZLIB_SLICE - stageN);
+      stage.set(piece.subarray(i, i + k), stageN);
+      stageN += k;
+      i += k;
+    }
+  }
+
+  /** The whole of a zlib container has arrived. */
+  function finishZlib() {
+    pushStage(true);
+    if (broken) return;
+    if (outN < stated) {
+      sink.skipped("BLF container smaller than stated", topAt, `unpacks to ${outN} bytes, ${stated} stated`);
+    }
+    const want = tailN === 4 ? ((tail[0] << 24) | (tail[1] << 16) | (tail[2] << 8) | tail[3]) >>> 0 : -1;
+    const got = ((adler.b << 16) | adler.a) >>> 0;
+    if (want !== got) {
+      sink.skipped("BLF container check value wrong", topAt,
+        `zlib check value ${tailN === 4 ? hex(want, 8) : "missing"}, unpacked data gives ${hex(got, 8)} (damaged data, or bytes after the packed data)`);
     }
   }
 
@@ -520,14 +691,27 @@ export const readBlf: ReaderFactory = (sink: ReadSink) => {
     broken = false;
     inflater = null;
     if (method !== 0 && method !== 2) {
-      sink.skipped(`BLF container compression method ${method}`, topAt, `${size} bytes`);
-      inner.flush();
+      breakStream(`BLF container compression method ${method}`, topAt, `${size} bytes`);
       state = left > 0 ? 4 : 2;
       return;
     }
     inner.container(topAt);
-    if (left === 0) { state = 2; return; }
-    if (method === 2) inflater = new Unzlib((chunk) => inner.feed(chunk));
+    if (method === 2) {
+      // Unpacked size u32 (24) [V LogContainer.cpp:18-27; P blf.py:57-58, 648].
+      stated = dv.getUint32(24, true);
+      outN = 0;
+      adler.a = 1;
+      adler.b = 0;
+      stageN = 0;
+      tailN = 0;
+      inflater = new Unzlib((chunk) => unpacked(chunk));
+    }
+    if (left === 0) {
+      if (inflater) finishZlib();
+      inflater = null;
+      state = 2;
+      return;
+    }
     state = 3;
   }
 
@@ -536,8 +720,9 @@ export const readBlf: ReaderFactory = (sink: ReadSink) => {
     for (;;) {
       while (topN >= 4 && !isSig(top, 0)) dropTop(1);
       if (topN >= 4 && topJunk > 0) {
-        if (topJunk > 3) sink.skipped("BLF unreadable bytes", topJunkAt, `${topJunk} bytes that are not a BLF object`);
+        if (topJunk > 3 || topJunkNZ) sink.skipped("BLF unreadable bytes", topJunkAt, `${topJunk} bytes that are not a BLF object`);
         topJunk = 0;
+        topJunkNZ = false;
       }
       if (state !== 2 || topN < BASE) return;
       const before = topN;
@@ -550,6 +735,7 @@ export const readBlf: ReaderFactory = (sink: ReadSink) => {
   function dropTop(k: number) {
     if (topJunk === 0) topJunkAt = topAt;
     topJunk += k;
+    if (!topJunkNZ) topJunkNZ = anyNonZero(top, 0, k);
     top.copyWithin(0, k, topN);
     topN -= k;
     topAt += k;
@@ -585,8 +771,10 @@ export const readBlf: ReaderFactory = (sink: ReadSink) => {
         const k = Math.min(avail, left);
         const piece = b.subarray(i, i + k);
         left -= k;
-        if (inflater) endInflate(left === 0, piece);
-        else inner.feed(piece);
+        if (inflater) {
+          stageIn(piece);
+          if (left === 0) finishZlib();
+        } else inner.feed(piece);
         if (left === 0) { inflater = null; state = 2; }
         return k;
       }
@@ -605,23 +793,33 @@ export const readBlf: ReaderFactory = (sink: ReadSink) => {
       }
     },
     end() {
+      // A cut inside a zlib container: unpack what arrived, not as the end of the zlib data (an error here is part of
+      // the cut, which is reported below).
+      if (state === 3 && inflater) pushStage(false, true);
+      inflater = null;
+      const cut = state === 5 ? null : inner.flush();
+      const also = cut ? `; ${cut.what}` : "";
+      let reported = false;
       if (state === 0) sink.skipped("BLF file cut short", 0, `file header: ${headN} of ${HEADER_FIELDS} bytes`);
       else if (state === 1) sink.skipped("BLF file cut short", HEADER_FIELDS, "inside the file header");
-      else if (state === 3 || state === 4) sink.skipped("BLF file cut short", topAt, `${left} bytes missing from the last object`);
-      else if (state === 2) {
-        // Up to 3 bytes after the last object are padding; anything that starts "LOBJ" is an object cut short.
-        if (topN >= 4 || isSigStart(top, 0, topN)) sink.skipped("BLF file cut short", topAt, `${topN} bytes of an object header`);
-        else {
+      else if (state === 3 || state === 4) {
+        sink.skipped("BLF file cut short", topAt, `${left} bytes missing from the last ${state === 3 ? "container" : "object"}${also}`);
+        reported = true;
+      } else if (state === 2) {
+        // Up to 3 zero bytes after the last object are padding; anything that starts "LOBJ" is an object cut short.
+        if (topN >= 4 || isSigStart(top, 0, topN)) {
+          sink.skipped("BLF file cut short", topAt, `${topN} bytes of an object header${also}`);
+          reported = true;
+        } else {
           if (topJunk === 0) topJunkAt = topAt;
           topJunk += topN;
+          if (!topJunkNZ) topJunkNZ = anyNonZero(top, 0, topN);
         }
-        if (topJunk > 3) sink.skipped("BLF unreadable bytes", topJunkAt, `${topJunk} bytes that are not a BLF object`);
+        if (topJunk > 3 || topJunkNZ) sink.skipped("BLF unreadable bytes", topJunkAt, `${topJunk} bytes that are not a BLF object`);
       }
-      if (state === 3 && inflater && !broken) {
-        try { inflater.push(new Uint8Array(0), true); } catch { /* already reported as cut short */ }
-      }
-      inflater = null;
-      if (state !== 5) inner.flush();
+      if (cut && !reported) sink.skipped("BLF object cut short", cut.where, cut.what);
+      for (const [kind, e] of tally) sink.skipped(kind, e.where, e.n === 1 ? e.first : `${e.n} objects; first: ${e.first}`);
+      tally.clear();
       state = 5;
       if (info && units.size === 1) {
         info = { ...info, resolutionNs: units.has(1) ? 1 : 10000 };

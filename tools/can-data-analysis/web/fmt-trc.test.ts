@@ -119,7 +119,7 @@ test("trc 1.1: spec p.6 example (Rx, Tx, Warng, Error, RTR); 0.1 ms resolution; 
   assert.deepEqual(r.infos[0], {
     format: "trc", version: "1.1", resolutionNs: 100000, notes: [NO_BUS],
     start: {
-      text: "37704.5364870833 days since 1899-12-30 = 2003-03-24 12:52:32.483997 (clock of the recording PC; no time zone given)",
+      text: "37704.5364870833 days since 1899-12-30 = 2003-03-24 12:52:32.483997 (clock of the recording PC; no time zone given; as written, exact to about 9 µs)",
       ms: 1048510352483.997, utc: false,
     },
   });
@@ -427,7 +427,7 @@ test("trc: rows that cannot be read are skipped with a stable kind, never droppe
     ";$FILEVERSION=2.0",
     "16 16.000 DT 1 0100 Rx - 0",
   ]));
-  assert.deepEqual(r.infos[0].notes, [["$STARTTIME", "1,5 (not read: not a decimal number)"], ["Columns", "N,O,T,B,I,d,R,L,D"], ["$CUSTOM", "hello"]]);
+  assert.deepEqual(r.infos[0].notes, [["$STARTTIME", "1,5 (not read: not a decimal number up to the year 9999)"], ["Columns", "N,O,T,B,I,d,R,L,D"], ["$CUSTOM", "hello"]]);
   assert.deepEqual(r.out.map((l) => l.split(" | ")[0]), [
     "S 5 time offset not readable",
     "S 6 identifier not readable",
@@ -477,12 +477,67 @@ test("trc: unknown version, 2.x without $COLUMNS, $COLUMNS out of order, header-
   assert.deepEqual(read(file([";$FILEVERSION=2.1", "1 1.000 DT 1 0100 Rx - 1 01"])).out,
     ["S 2 TRC 2.x or 3.0 row without a $COLUMNS line | 1 1.000 DT 1 0100 Rx - 1 01"]);
   // B is only allowed in 2.1 and later (p.12, 17); V only in 3.0 (p.20).
-  for (const [v, c] of [["2.0", "N,O,T,B,I,d,L,D"], ["2.1", "N,O,T,I,B,d,L,D"], ["2.1", "N,O,T,I,d,V,L,D"], ["3.0", "N,O,T,I,d,l,L,D"]]) {
+  for (const [v, c] of [["2.0", "N,O,T,B,I,d,L,D"], ["2.1", "N,O,T,I,B,d,L,D"], ["2.1", "N,O,T,I,d,V,L,D"], ["3.0", "N,O,T,I,d,L,V,D"]]) {
     assert.deepEqual(read(file([`;$FILEVERSION=${v}`, `;$COLUMNS=${c}`, "1 1.000 DT 0100 Rx 1 01"])).out.map((l) => l.split(" | ")[0]),
       ["S 3 $COLUMNS not in an order the specification allows"], c);
   }
+  // both length columns: the order lines show one slot for l and L (p.12, 17, 20)
+  assert.deepEqual(read(file([";$FILEVERSION=3.0", ";$COLUMNS=N,O,T,I,d,l,L,D", "1 1.000 DT 100 Rx 1 1 01"])).out.map((l) => l.split(" | ")[0]),
+    ["S 3 $COLUMNS has both l and L (the specification shows one or the other)"]);
   const h = read(file([";$FILEVERSION=2.1", ";$STARTTIME=25569.5", ";$COLUMNS=N,O,T,B,I,d,R,L,D"]));
   assert.deepEqual(h.out, []);
-  assert.deepEqual(h.infos[0].start, { text: "25569.5 days since 1899-12-30 = 1970-01-01 12:00:00.000000 (clock of the recording PC; no time zone given)", ms: 43200000, utc: false });
+  assert.deepEqual(h.infos[0].start, { text: "25569.5 days since 1899-12-30 = 1970-01-01 12:00:00.000000 (clock of the recording PC; no time zone given; as written, exact to about 8640 s)", ms: 43200000, utc: false });
   assert.deepEqual(read("").infos[0], { format: "trc", version: "", start: null, resolutionNs: 1000000, notes: [NO_VERSION, NO_BUS] });
+});
+
+test("trc: exact long time offsets; 8-digit identifiers are 29-bit whatever their value", () => {
+  assert.equal(msTextToNs("8865991436.040038"), 8865991436040038);
+  const r = read(file([
+    ";$FILEVERSION=2.1",
+    ";$COLUMNS=N,O,T,B,I,d,R,L,D",
+    "      1         1.000 DT 1 00000100 Rx - 1    11",
+    "      2         2.000 DT 1     0100 Rx - 1    22",
+    "      3         3.000 EC 1        - Rx - 2    01 02",
+  ]));
+  assert.deepEqual(r.out, [
+    "F 1000000 100 ch1 Rx EXT 1 [11]",
+    "F 2000000 100 ch1 Rx . 1 [22]",
+    "E 3000000 ch1 status: Error counters changed: RX 1, TX 2",
+  ]);
+  assert.deepEqual(r.events[0].fields, { rxErrors: 1, txErrors: 2 });
+});
+
+test("trc: every error frame bit position code has the specification's name (p.14-15)", () => {
+  // Typed from the table on p.14-15, in its order.
+  const names: [number, string][] = [
+    [2, "ID.28 to ID.21"], [3, "start of frame"], [4, "bit SRTR"], [5, "bit IDE"], [6, "ID.20 to ID.18"],
+    [7, "ID.17 to ID.13"], [8, "CRC sequence"], [9, "reserved bit 0"], [10, "data field"], [11, "data length code"],
+    [12, "bit RTR"], [13, "reserved bit 1"], [14, "ID.4 to ID.0"], [15, "ID.12 to ID.5"], [17, "active error flag"],
+    [18, "intermission"], [19, "tolerate dominant bits"], [23, "error delimiter"], [24, "CRC delimiter"],
+    [25, "acknowledge slot"], [26, "end of frame"], [27, "acknowledge limiter"], [28, "overload flag"],
+  ];
+  const hex2 = (v: number) => v.toString(16).toUpperCase().padStart(2, "0");
+  const rows = names.map(([code], k) => `${k + 1} ${k + 1}.000 ER Rx 01 00 ${hex2(code)} 03 04`);
+  const r = read(file([";$FILEVERSION=2.0", ";$COLUMNS=N,O,T,I,d,l,D", ...rows, "99 99.000 ER Rx 01 00 10 03 04"]));
+  const texts = r.events.map((e) => e.text);
+  assert.deepEqual(texts.slice(0, names.length), names.map(([code, name]) =>
+    `Error frame: bit error (1), while sending (0), bit position ${code} (${name}), RX error counter 3, TX error counter 4`));
+  // a code the table does not list keeps its number only
+  assert.equal(texts[names.length], "Error frame: bit error (1), while sending (0), bit position 16, RX error counter 3, TX error counter 4");
+});
+
+test("trc: byte-order mark, $STARTTIME past 9999, a 2.1-style error row in a 2.0 file, 4-byte warnings from 1.1", () => {
+  const r = read(file([
+    "\u00ef\u00bb\u00bf;$FILEVERSION=2.0",
+    ";$STARTTIME=2958466",
+    ";$COLUMNS=N,O,T,I,d,l,D",
+    "      1         1.000 ER - Rx 5 04 00 02 00 00",
+  ]));
+  assert.equal(r.infos[0].version, "2.0");
+  assert.equal(r.infos[0].start, null);
+  assert.deepEqual(r.infos[0].notes[0], ["$STARTTIME", "2958466 (not read: not a decimal number up to the year 9999)"]);
+  assert.deepEqual(r.out, ["S 4 ER row not laid out as TRC 2.0 says (ID and length empty) |       1         1.000 ER - Rx 5 04 00 02 00 00"]);
+  assert.equal(startTime("2958465.5")?.readable, "9999-12-31 12:00:00.000000");
+  const w = read(file([";$FILEVERSION=1.1", "     1)      10.0 Warng FFFFFFFF 2 00 12"]));
+  assert.deepEqual(w.out, ["S 2 error warning length not 4 |      1)      10.0 Warng FFFFFFFF 2 00 12"]);
 });

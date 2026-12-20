@@ -6,7 +6,9 @@
 //
 // Times: `t` is nanoseconds from the file's own time zero, as a 64-bit float (exact to 2^53 ns, about 104 days).
 // The time zero is whatever the file counts from (ASC and TRC: start of measurement; BLF: the time stamps' origin;
-// candump: the Unix epoch). FileInfo.start says how that zero maps to a calendar time, when the file says.
+// candump: the whole second of the first frame, so that nanoseconds stay exact; FileInfo.start gives that second).
+// FileInfo.start says how that zero maps to a calendar time, when the file says.
+// Error frames: when the format records no identifier for an error frame, `id` is 0 and the views show no identifier.
 
 /** Frame flag bits. Several can be set at once. */
 export const F_EXT = 1;      // 29-bit identifier (otherwise 11-bit)
@@ -59,7 +61,8 @@ export interface ReadSink {
   info(info: FileInfo): void;
   /**
    * One frame. `data` holds `len` bytes starting at `off`; the sink must copy them before returning.
-   * `dlc` is the length code as the file gives it (0 to 15). `len` is the number of data bytes actually present
+   * `dlc` is the length code as the file gives it (0 to 15), or -1 when the file gives none (for example an old
+   * ASC remote frame line with no length): never 0 for a missing value (AGENTS.md principle 2). `len` is the number of data bytes actually present
    * (0 for remote frames). `ch` is the channel number as the file numbers it (candump: index of the interface name,
    * starting at 1, in order of first appearance; the names are in FileInfo.notes as "Channel n" = name).
    */

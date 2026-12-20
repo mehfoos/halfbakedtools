@@ -95,3 +95,67 @@ test("candump: no frames still reports header info; 6-digit times give 1 us", ()
   const r = run(["(5.000100) can0 001#\n"]);
   assert.equal(r.info?.resolutionNs, 1000);
 });
+
+/** Reads the text whole, byte by byte and split in two at every position; all must give the same result. */
+function readAll(text: string) {
+  const want = run([text]);
+  same(run([...text]), want);
+  for (let i = 0; i <= text.length; i++) same(run([text.slice(0, i), text.slice(i)]), want);
+  return want;
+}
+
+test("candump: only 6 or 9 fraction digits, as can-utils' own readers require", () => {
+  const { out } = readAll("(1700000000.5) can0 123#\n(1700000000.0000001) can0 123#\n(1700000000.000000001) can0 123#\n");
+  same(out, [
+    { skipped: "time stamp fraction not 6 or 9 digits", where: 1, sample: "(1700000000.5) can0 123#" },
+    { skipped: "time stamp fraction not 6 or 9 digits", where: 2, sample: "(1700000000.0000001) can0 123#" },
+    { t: 1, id: 0x123, ch: 1, flags: 0, dlc: 0, data: [] },
+  ]);
+});
+
+test("candump: a log made with -tz (seconds under 10 digits) counts from its first frame, with no calendar time", () => {
+  const { out, info } = readAll("(000.000000) can0 123#11\n(001.500000000) can0 124#\n(1234.000001) can0 125#\n");
+  same(info, {
+    format: "candump", version: "", start: null, resolutionNs: 1,
+    notes: [["Channel 1", "can0"], ["Time stamps", "times count from the first frame; no calendar time in the file (its seconds have " +
+      "fewer than 10 digits; candump writes 10 for times since the Unix epoch, candump.c:234-244, 264-283)"]],
+  });
+  same(out.map((o) => (o as { t: number }).t), [0, 1.5e9, 1234000001000]);
+  // 10 digits, even at 1970 (a device whose clock was not set): a time since the epoch
+  same(readAll("(0000000012.000001) can0 123#\n").info?.start, { text: "Unix epoch + 12 s", ms: 12000, utc: true });
+});
+
+test("candump: times beyond 2^53 ns from the first whole second are skipped and counted", () => {
+  const { out } = readAll("(0000000012.000001) can0 123#\n(1700000000.000001) can0 123#\n(0009007211.254740) can0 124#\n");
+  same(out, [
+    { t: 1000, id: 0x123, ch: 1, flags: 0, dlc: 0, data: [] },
+    { skipped: "time more than 104 days from the file's time zero", where: 2, sample: "(1700000000.000001) can0 123#" },
+    { t: 9007199254740000, id: 0x124, ch: 1, flags: 0, dlc: 0, data: [] },
+  ]);
+});
+
+test("candump: DROPCOUNT lines say frames are missing", () => {
+  const { out } = readAll([
+    "\u00ef\u00bb\u00bf(1700000000.000001) can0 123#",
+    "DROPCOUNT: dropped 3 CAN frames on 'can0' socket (total drops 5)",
+    "DROPCOUNT: dropped 1 CAN frame on 'can9' socket (total drops 1)",
+  ].join("\n"));
+  same(out, [
+    { t: 1000, id: 0x123, ch: 1, flags: 0, dlc: 0, data: [] },
+    { event: { t: null, ch: 1, kind: "other", text: "DROPCOUNT: dropped 3 CAN frames on 'can0' socket (total drops 5)", fields: { dropped: 3, total: 5, interface: "can0" } } },
+    { event: { t: null, ch: null, kind: "other", text: "DROPCOUNT: dropped 1 CAN frame on 'can9' socket (total drops 1)", fields: { dropped: 1, total: 1, interface: "can9" } } },
+  ]);
+});
+
+test("candump: the FDF flag bit 0x04 that current kernels write", () => {
+  same(parseCanText("123##4"), { id: 0x123, flags: F_FD, dlc: 0, data: [], error: false });
+  same(parseCanText("123##5AA"), { id: 0x123, flags: F_FD | F_BRS, dlc: 1, data: [0xaa], error: false });
+  same(parseCanText("123##7AA"), { id: 0x123, flags: F_FD | F_BRS | F_ESI, dlc: 1, data: [0xaa], error: false });
+  same(parseCanText("123##0" + "11".repeat(12)), { id: 0x123, flags: F_FD, dlc: 9, data: Array(12).fill(0x11), error: false });
+  same(parseCanText("123#11."), { id: 0x123, flags: 0, dlc: 1, data: [0x11], error: false });
+  same(parseCanText("123#1122334455667788."), { skip: "too many data bytes" });
+  same(parseCanText("123#11_9"), { skip: "bad data" });
+  same(parseCanText("123##"), { skip: "bad CAN FD flags" });
+  same(parseCanText("12#"), { skip: "frame text not recognised" });
+  same(parseCanText("12G#"), { skip: "bad identifier" });
+});

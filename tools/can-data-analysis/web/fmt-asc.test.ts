@@ -69,11 +69,10 @@ test("asc: header, frames, events and skipped lines", () => {
     notes: [
       ["Date", "Sam Sep 30 15:06:13.191 2017"], ["Number base", "hex"], ["Time stamps", "absolute"],
       ["Internal events", "logged"], ["Trigger block", "Sat Sep 30 10:06:13.191 PM 2017"],
-      ["Remote frames without a length code", "2 (the file does not give the length code; shown as 0)"],
     ],
   });
-  // before the first record, again when the trigger block gives the start time, and at the end with the remote count
-  assert.equal(infos.length, 3);
+  // before the first record, and again when the trigger block gives the start time
+  assert.equal(infos.length, 2);
   same(infos[0].start, { text: "Sam Sep 30 15:06:13.191 2017", ms: Date.UTC(2017, 8, 30, 15, 6, 13) + 191, utc: false });
   const expected: unknown[] = [
     { info: true },
@@ -89,8 +88,9 @@ test("asc: header, frames, events and skipped lines", () => {
     { event: { t: 2501010000, ch: 1, kind: "error", text: "ErrorFrame ECC: 10100010", fields: { ECC: "10100010" } } },
     { t: 2501020000, id: 0, ch: 2, flags: F_ERR, dlc: 0, data: [] },
     { event: { t: 2501020000, ch: 2, kind: "error", text: "ErrorFrame Flags = 0xe Code = 0x82 Position = 5", fields: { Flags: "0xe", Code: "0x82", Position: "5" } } },
-    { t: 2510001000, id: 0x100, ch: 2, flags: F_RTR | TX, dlc: 0, data: [] },
-    { t: 2520002000, id: 0x200, ch: 3, flags: F_RTR | RX, dlc: 0, data: [] },
+    // no length code in the file: dlc -1, never 0
+    { t: 2510001000, id: 0x100, ch: 2, flags: F_RTR | TX, dlc: -1, data: [] },
+    { t: 2520002000, id: 0x200, ch: 3, flags: F_RTR | RX, dlc: -1, data: [] },
     { t: 2584921000, id: 0x300, ch: 4, flags: F_RTR | TX, dlc: 8, data: [] },
     { t: 3098426000, id: 0x18ebff00, ch: 1, flags: F_EXT | RX, dlc: 8, data: [0x01, 0xa0, 0x0f, 0xa6, 0x60, 0x3b, 0xd1, 0x40] },
     { event: { t: 3297743000, ch: 1, kind: "j1939tp", text: "J1939TP FEE3p        6    0  0   -   Rx   d 3 A0 0F A6" } },
@@ -101,15 +101,15 @@ test("asc: header, frames, events and skipped lines", () => {
     { t: 30005071000, id: 0x30a, ch: 3, flags: F_FD | F_BRS | F_ESI | TX, dlc: 9, data: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
     { t: 30300981000, id: 0x50005, ch: 3, flags: F_EXT | F_RTR | TX, dlc: 5, data: [] },
     { t: 30400000000, id: 0x123, ch: 2, flags: RX, dlc: 1, data: [0xab] },
-    { t: 30806898000, id: 0, ch: 5, flags: F_ERR | F_FD | TX, dlc: 0, data: [] },
+    // a CANFD record also holds Classical CAN frames, so its error frame is not marked CAN FD
+    { t: 30806898000, id: 0, ch: 5, flags: F_ERR | TX, dlc: 0, data: [] },
     { event: { t: 30806898000, ch: 5, kind: "error", text: "CANFD   5 Tx ErrorFrame Not Acknowledge error, dominant error flag fffe c7 31ca" } },
     { event: { t: 31000000000, ch: 1, kind: "other", text: "CANFD   1 TxRq 1 0 0 1 1 01" } },
     { skipped: "CANFD line in CANoe 7 column order", where: 27, sample: "31.100000 CANFD   1 1d3 Rx 1 0 d 8 8 78 88 00 00 00 00 0c e6" },
-    { skipped: "CANFD line with no flags field and no data", where: 28, sample: "31.200000 CANFD   1 Rx 1d3 1 0 0 0" },
+    { skipped: "CANFD line without a flags field", where: 28, sample: "31.200000 CANFD   1 Rx 1d3 1 0 0 0" },
     { skipped: "unknown line", where: 29, sample: "31.300000 SV: 1 0 1 Env::Var = 3" },
     { skipped: "unknown line", where: 30, sample: "something else" },
     { event: { t: null, ch: null, kind: "marker", text: "End TriggerBlock" } },
-    { info: true },
   ];
   same(out, expected);
 });
@@ -155,8 +155,8 @@ test("asc: base dec and relative time stamps", () => {
     { t: 100000000, id: 291, ch: 1, flags: RX, dlc: 3, data: [1, 200, 255] },
     { t: 350000000, id: 1000, ch: 2, flags: F_EXT | TX, dlc: 2, data: [16, 0] },
     { t: 1850001000, id: 2047, ch: 1, flags: F_FD | F_BRS | RX, dlc: 10, data: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
-    // the second trigger block starts the sum again
-    { t: 500000000, id: 7, ch: 1, flags: RX, dlc: 1, data: [99] },
+    // the second trigger block starts the sum again, from its own date: 307.52 s after the first block's date
+    { t: 308020000000, id: 7, ch: 1, flags: RX, dlc: 1, data: [99] },
   ]);
   // 2048 is over the 11-bit range
   assert.ok(out.some((o) => (o as { skipped?: string }).skipped === "identifier not understood"));
@@ -206,4 +206,114 @@ test("asc: dates as python-can reads them", () => {
 test("asc: unrecognised date keeps the text with no time", () => {
   const { info } = runText("date 2017-09-30 15:06\nbase hex timestamps absolute\n");
   same(info?.start, { text: "2017-09-30 15:06", ms: null, utc: false });
+});
+
+/** Reads the text whole, byte by byte and split in two at every position; all must give the same result. */
+function readAll(s: string) {
+  const all = bytesOf(s);
+  const whole = run([all]);
+  same(run(Array.from(all, (x) => Uint8Array.of(x))).out, whole.out);
+  for (let i = 1; i < all.length; i++) same(run([all.subarray(0, i), all.subarray(i)]).out, whole.out);
+  return whole;
+}
+const skips = (out: unknown[]) => out.filter((o) => (o as { skipped?: string }).skipped !== undefined)
+  .map((o) => [(o as { where: number }).where, (o as { skipped: string }).skipped]);
+
+const twoBlocks = (mode: string) => [
+  `base hex  timestamps ${mode}`,
+  "Begin Triggerblock Mon Oct 12 10:00:00.000 2026",
+  "   0.250000 1  100 Rx d 1 01",
+  "End TriggerBlock",
+  "Begin Triggerblock Mon Oct 12 11:00:00.000250 2026",
+  "   0.500000 1  101 Rx d 1 02",
+  "   0.500000 1  102 Rx d 1 03",
+  "End TriggerBlock",
+  "Begin Triggerblock not a date",
+  "   0.100000 1  103 Rx d 1 04",
+].join("\n");
+
+test("asc: later trigger blocks are placed by their own date, in both time stamp modes", () => {
+  const ts = (mode: string) => frames(readAll(twoBlocks(mode)).out).map((f) => (f as { t: number }).t);
+  // block 2 starts 3600.000250 s after block 1; block 3's date can't be read, so its times stay as written
+  same(ts("absolute"), [250000000, 3600500250000, 3600500250000, 100000000]);
+  same(ts("relative"), [250000000, 3600500250000, 3601000250000, 100000000]);
+  const { info } = readAll(twoBlocks("absolute"));
+  same(info?.start, { text: "Mon Oct 12 10:00:00.000 2026", ms: Date.UTC(2026, 9, 12, 10), utc: false });
+  same(info?.notes.filter((n) => n[0].startsWith("Trigger block")), [
+    ["Trigger block", "Mon Oct 12 10:00:00.000 2026"], ["Trigger block", "Mon Oct 12 11:00:00.000250 2026"],
+    ["Trigger block 3", "its date could not be read, so its times are not placed relative to block 1"],
+    ["Trigger block", "not a date"],
+  ]);
+  // the first block has no readable date: later blocks can't be placed either
+  const r = readAll("Begin Triggerblock\n1.0 1 1 Rx d 0\nBegin Triggerblock Mon Oct 12 11:00:00 2026\n1.0 1 2 Rx d 0\n");
+  same(frames(r.out).map((f) => (f as { t: number }).t), [1e9, 1e9]);
+  same(r.info?.notes.find((n) => n[0] === "Trigger block 2"), ["Trigger block 2", "the first block's date could not be read, so its times are not placed relative to block 1"]);
+});
+
+test("asc: times beyond 2^53 ns are skipped and counted, not shown inexact", () => {
+  const far = "time more than 104 days from the file's time zero";
+  const a = readAll("9007199.254740 1 1 Rx d 0\n9007199.254741 1 2 Rx d 0\n99999999999.5 1 123 Rx d 0\n");
+  same(frames(a.out).map((f) => (f as { t: number }).t), [9007199254740000]);
+  same(skips(a.out), [[2, far], [3, far]]);
+  const r = readAll("base hex timestamps relative\n9000000.0 1 1 Rx d 0\n7199.254741 1 2 Rx d 0\n0.000001 1 3 Rx d 0\n");
+  same(frames(r.out).length, 1);
+  same(skips(r.out), [[3, far], [4, far]]);
+});
+
+test("asc: CANFD records: flags, length codes in the base, and lines that can't be read safely", () => {
+  const b64 = Array.from({ length: 64 }, (_, k) => k.toString(16).padStart(2, "0")).join(" ");
+  const { out } = readAll([
+    "base hex  timestamps absolute",
+    "1.0 CANFD 1 Rx 123 1 1 9 8 01 02 03 04 05 06 07 08 0 0 1000",        // 2: code 9 is 12 bytes, 8 given
+    "1.1 CANFD 1 Rx 124 1 0 9 12 01 02 03 04 05 06 07 08 09 0A 0B 0C",     // 3: no flags, over 8 bytes: CAN FD
+    "1.2 CANFD 1 Rx 125 1 0 8 8 01 02 03 04 05 06 07 08",                 // 4: no flags, 8 bytes: type unknown
+    "1.3 CANFD 1 Rx 126 0 0 3 2 01 02 0 0 0",                             // 5: classic, code 3, 2 bytes
+    "1.4 CANFD 1 Rx 127 1 0 8 8 11 22 33 44 55 66 77 88 0 0 1000",        // 6: only the FD bit 0x1000
+    "1.5 CANFD 1 Rx 128 1 1 8 8 11 22 33 44 55 66 77 88 0 0 2000",        // 7: 0x2000 is not the FD bit
+    `1.6 CANFD 1 Tx 129 0 0 f 64 ${b64} 0 0 1000`,                       // 8: length code f (hex), 64 bytes
+    "1.7 CANFD 0 Rx 12A 0 0 1 1 01 0 0 0",                                // 9: channel 0
+  ].join("\n"));
+  const s8 = [0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88];
+  same(frames(out), [
+    { t: 1.1e9, id: 0x124, ch: 1, flags: F_FD | F_BRS | RX, dlc: 9, data: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] },
+    { t: 1.4e9, id: 0x127, ch: 1, flags: F_FD | F_BRS | RX, dlc: 8, data: s8 },
+    { t: 1.5e9, id: 0x128, ch: 1, flags: RX, dlc: 8, data: s8 },
+    { t: 1.6e9, id: 0x129, ch: 1, flags: F_FD | TX, dlc: 15, data: Array.from({ length: 64 }, (_, k) => k) },
+  ]);
+  same(skips(out), [[2, "length code and data length disagree"], [4, "CANFD line without a flags field"],
+    [5, "length code and data length disagree"], [9, "channel not understood"]]);
+});
+
+test("asc: header lines after the first record, odd channels and remote length codes", () => {
+  const { out, info } = readAll([
+    "date Mon Oct 12 10:00:00 2026",
+    "base hex  timestamps absolute",
+    "1.0 1  10 Rx d 1 10",
+    "base dec  timestamps relative",          // 4: not obeyed
+    "date Tue Oct 13 10:00:00 2026",          // 5: not obeyed
+    "2.0 1  10 Rx d 1 10",
+    "3.0 0  10 Rx d 1 10",                    // 7: channel 0
+    "4.0 99999999999999999999  10 Rx d 1 10", // 8: channel too large
+    "5.0 1  10 Rx r D = 5",                   // a trailing field named D: no length code
+    "6.0 1  10 Rx r D",
+  ].join("\n"));
+  same(info?.start, { text: "Mon Oct 12 10:00:00 2026", ms: Date.UTC(2026, 9, 12, 10), utc: false });
+  same(info?.notes, [["Date", "Mon Oct 12 10:00:00 2026"], ["Number base", "hex"], ["Time stamps", "absolute"]]);
+  same(frames(out), [
+    { t: 1e9, id: 0x10, ch: 1, flags: RX, dlc: 1, data: [0x10] },
+    { t: 2e9, id: 0x10, ch: 1, flags: RX, dlc: 1, data: [0x10] },
+    { t: 5e9, id: 0x10, ch: 1, flags: F_RTR | RX, dlc: -1, data: [] },
+    { t: 6e9, id: 0x10, ch: 1, flags: F_RTR | RX, dlc: 13, data: [] },
+  ]);
+  same(skips(out), [[4, "header line after the first record"], [5, "header line after the first record"],
+    [7, "channel not understood"], [8, "channel not understood"]]);
+});
+
+test("asc: base dec length codes; UTF-8 byte-order mark and UTF-8 month names", () => {
+  same(frames(readAll("base dec timestamps absolute\n1.0 1 100 Rx d 10 1 2 3 4 5 6 7 8\n").out),
+    [{ t: 1e9, id: 100, ch: 1, flags: RX, dlc: 10, data: [1, 2, 3, 4, 5, 6, 7, 8] }]);
+  // "Mär" and "MÄR" as UTF-8 bytes, after a UTF-8 byte-order mark
+  const { info } = readAll("\u00ef\u00bb\u00bfdate Mit M\u00c3\u00a4r 1 01:02:03 2023\nbase hex timestamps absolute\n");
+  same(info?.start, { text: "Mit M\u00c3\u00a4r 1 01:02:03 2023", ms: Date.UTC(2023, 2, 1, 1, 2, 3), utc: false });
+  same(parseAscDate("Mit M\u00c3\u0084R 1 01:02:03 2023"), Date.UTC(2023, 2, 1, 1, 2, 3));
 });
