@@ -8,8 +8,9 @@
 // File layout written
 //  - `date <weekday> <month> <day> <hh:mm:ss.mmm> <year>` (asc.py:444, 495, 505-511: English names, milliseconds with 3
 //    digits because "CANoe requires that the microsecond field only have 3 digits"; samples test/data/logfile.asc:1),
-//    then `base hex  timestamps absolute` (asc.py:496; logfile.asc:2), then `no internal events logged` (the opposite
-//    form `internal events logged` is in logfile.asc:3; this file holds no internal events), then `Begin Triggerblock`
+//    then `base hex  timestamps absolute` (asc.py:496; logfile.asc:2), then `no internal events logged` (the exact line
+//    can-utils' log2asc writes, log2asc.c:443@23e29e5; the opposite form `internal events logged` is in logfile.asc:3;
+//    this file holds no internal events), then `Begin Triggerblock`
 //    with the same date (asc.py:544; logfile.asc:6), then `0.000000 Start of measurement` (asc.py:546; logfile.asc:7),
 //    the frames, and `End TriggerBlock` (asc.py:516). The date is the start time cut to the whole millisecond; frame
 //    times are offsets from it, so the rest of the start (below 1 ms) is added to every time, as python-can's writer

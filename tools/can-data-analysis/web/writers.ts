@@ -45,6 +45,8 @@ export interface WriteOptions {
   channelMap?: Record<number, number>;
   /** candump only: interface name for each output channel; default "can" + (channel - 1), as python-can names them. */
   channelNames?: Record<number, string>;
+  /** candump only: write 9 fraction digits (ns), as candump -N does, instead of 6 (µs, candump's default). */
+  candumpNs?: boolean;
   /** BLF only: pack the containers with zlib (default true); false stores them unpacked. */
   compress?: boolean;
 }
@@ -181,7 +183,8 @@ export const WHY = {
  * no format can hold as given. A data frame with no length code gets the one its length implies (Classical CAN: the
  * length; CAN FD: the code of that exact length), which is not a guess. `fdFewerBytes`: the format can hold a CAN FD
  * frame with fewer data bytes than its length code says (BLF type 101, whose valid data bytes "can differ from DLC
- * value"); otherwise such a frame is not written.
+ * value"); otherwise such a frame is not written. A CAN FD frame with no length code and a byte count that is not a
+ * CAN FD length (9, for example) has no exact code and is not written, in every format.
  */
 export function prepare(f: WriteFrame, opts: WriteOptions, tally: Tally, fdFewerBytes = false): Frame | null {
   if (!Number.isFinite(f.t) || f.t < 0) return tally.skip(WHY.time);
@@ -207,7 +210,11 @@ export function prepare(f: WriteFrame, opts: WriteOptions, tally: Tally, fdFewer
   }
   let dlc = f.dlc;
   if (fd) {
-    if (dlc === -1) dlc = lenToDlc(f.len);
+    if (dlc === -1) {
+      // Only a length that is itself a CAN FD length implies a code; for any other (9, 13, ...) the code would be a guess.
+      dlc = lenToDlc(f.len);
+      if (DLC_TO_LEN[dlc] !== f.len) return tally.skip(WHY.length);
+    }
     if (DLC_TO_LEN[dlc] !== f.len && !(fdFewerBytes && f.len < DLC_TO_LEN[dlc])) return tally.skip(WHY.length);
   } else {
     if (dlc === -1) dlc = f.len;

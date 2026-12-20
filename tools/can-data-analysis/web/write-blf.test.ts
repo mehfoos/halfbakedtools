@@ -196,3 +196,23 @@ test("BLF: a CAN FD frame with fewer data bytes than its length code is written 
     assert.deepEqual(writeAll(format, [f], { start: null }).report.notWritten, { [WHY.length]: 1 });
   }
 });
+
+test("BLF: the header's last object time is the latest time written, also when frames are out of order (W3)", () => {
+  const frames = [fr(0, 1, 1, RX, 0, []), fr(5_000_000_000, 2, 1, RX, 0, []), fr(1_000_000_000, 3, 1, RX, 0, [])];
+  const { bytes } = writeAll("blf", frames, { start: START });
+  const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.length);
+  // SYSTEMTIME at 56: year, month, day of week, day, hour, minute, second, ms. Start 10:06:13.191, latest + 5 s.
+  assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7].map((i) => dv.getUint16(56 + 2 * i, true)), [2026, 12, 0, 20, 10, 6, 18, 191]);
+});
+
+test("BLF: a CAN FD frame with no length code and a byte count that is no CAN FD length is not written (W4)", () => {
+  const f = fr(0, 1, 1, RX | F_FD, -1, [1, 2, 3, 4, 5, 6, 7, 8, 9]);
+  for (const format of ["blf", "asc", "trc", "candump"] as const) {
+    const { report } = writeAll(format, [f], { start: null });
+    assert.equal(report.written, 0, format);
+    assert.deepEqual(report.notWritten, { [WHY.length]: 1 }, format);
+  }
+  // A CAN FD length with no code still gets the exact code (12 bytes: code 9).
+  const ok = writeAll("blf", [fr(0, 1, 1, RX | F_FD, -1, Array(12).fill(0))], { start: null });
+  assert.deepEqual(read(ok.bytes).frames.map((x) => x.dlc), [9]);
+});

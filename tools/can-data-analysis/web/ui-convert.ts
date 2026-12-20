@@ -45,7 +45,7 @@ export function initConvert(app: App, plotted: () => SigRef[], requestCatalogue:
   // The same names and extensions as writers.ts WRITERS (not imported here, so the writers stay in the worker only).
 const OUT_FORMATS: [FormatId, string, string][] = [["asc", "Vector ASC", ".asc"], ["trc", "PEAK TRC 2.1", ".trc"], ["blf", "Vector BLF", ".blf"], ["candump", "candump log", ".log"]];
 fmt.innerHTML = OUT_FORMATS.map(([k, label, ext]) => `<option value="${k}">${esc(label)} (${ext})</option>`).join("");
-  const syncFmt = () => { $("cvCompressWrap").hidden = fmt.value !== "blf"; };
+  const syncFmt = () => { $("cvCompressWrap").hidden = fmt.value !== "blf"; $("cvNsWrap").hidden = fmt.value !== "candump"; };
   fmt.addEventListener("change", syncFmt);
   syncFmt();
 
@@ -100,6 +100,7 @@ fmt.innerHTML = OUT_FORMATS.map(([k, label, ext]) => `<option value="${k}">${esc
         format: fmt.value as FormatId, channels, channelMap, from, to, ids,
         idMode: (document.querySelector('input[name="cvIdMode"]:checked') as HTMLInputElement).value as "include" | "exclude",
         compress: ($("cvCompress") as HTMLInputElement).checked,
+        candumpNs: ($("cvNs") as HTMLInputElement).checked,
       },
     };
   }

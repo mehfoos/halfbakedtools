@@ -40,6 +40,8 @@ export interface ConvertSpec {
   idMode: "include" | "exclude";
   /** BLF only: pack containers with zlib (default true). */
   compress?: boolean;
+  /** candump only: 9 fraction digits (ns, as candump -N) instead of 6 (µs). Default false. */
+  candumpNs?: boolean;
 }
 
 export interface ConvertResult {
@@ -84,7 +86,7 @@ export async function convertLog(
   const keep = spec.channels ? new Set(spec.channels) : null;
   // Sessions get rows (so they can be counted); their TP frames stay in (hideTp off).
   const view = buildView(vf, filter, undefined, { j1939: () => true, hideTp: false });
-  const w = WRITERS[spec.format].create({ start, compress: spec.compress });
+  const w = WRITERS[spec.format].create({ start, compress: spec.compress, candumpNs: spec.candumpNs });
   const events: Record<string, number> = {};
   let sessions = 0, chosen = 0;
   const BATCH = 4096;

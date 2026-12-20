@@ -19,7 +19,8 @@
 //  - SYSTEMTIME: eight u16, year, month, day of week (0 = Sunday), day, hour, minute, second, milliseconds
 //    [V FileStatistics.h:75-100; P blf.py:115-129]. The start is cut to the whole millisecond and the rest added to
 //    every time stamp (as [P blf.py:600-604] does). With no start time both are written as 0, which the reader reads
-//    as "no start time". The last object time is the start plus the time of the last object written.
+//    as "no start time". The last object time is the start plus the latest object time written (the latest, not the
+//    last in the file, so that frames out of time order do not give an earlier end than the file holds).
 //  - The header is only known at the end: push() first returns a placeholder of 144 bytes, and header() returns the
 //    real one after end(); the caller writes it over the first 144 bytes (as [V File.cpp:172-180] and
 //    [P blf.py:662-673] seek back to the start).
@@ -48,7 +49,11 @@
 //    u8 0, identifier u32, frame length u32, flags u32 (0x0010 remote, 0x1000 EDL = CAN FD, 0x2000 BRS, 0x4000 ESI,
 //    CanFdMessage64.h:97-107), bit timing u32 x2 ("may be 0", h:117-130), BRS and CRC-delimiter offsets u32 x2, bit
 //    count u16, direction u8 (0 Rx, 1 Tx: values from [P blf.py:401], [V] gives none), ext data offset u8 0 (no
-//    extension), CRC u32, then the data bytes. 72 bytes plus the data; no padding (CanFdMessage64.cpp writes none).
+//    extension), CRC u32, then the data bytes. 72 bytes plus the data, and nothing after the data: CanFdMessage64.cpp:41-64
+//    writes the fields and the data and no bytes after them. python-can's writer instead pads every object to a
+//    multiple of 4 bytes (blf.py:616-618) and its reader looks up to 8 bytes ahead for the next "LOBJ" (blf.py:258-260).
+//    No Vector-written file read here has a type 101 object whose size is not a multiple of 4, so which a Vector tool
+//    expects is not known: part of the owner's check (D2), with CAN FD frames of 1, 2, 3, 5, 6 and 7 data bytes.
 //  - CAN_ERROR (2) for error frames [V CanErrorFrame.h:30-44, CanErrorFrame.cpp]: channel u16, length u16 = 0 ("can
 //    be left 0", h:39), and nothing more when the length is 0. 36 bytes. An error frame that had an identifier,
 //    length code, data or direction loses them and is counted. python-can's reader does not read this type.
@@ -128,7 +133,7 @@ export class BlfWriter implements LogWriter {
     fill(dv, b, o + OBJ_HEAD);
     this.n += size;
     this.objects++;
-    this.lastT = t;
+    this.lastT = this.lastT === null ? t : Math.max(this.lastT, t);
     this.tally.written++;
   }
 

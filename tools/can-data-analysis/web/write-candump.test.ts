@@ -108,3 +108,27 @@ test("candump: error frames, remote frames with no length code and channel 0 wit
   const named = writeAll("candump", [frames[2]], { start: null, channelNames: { 0: "can9" } });
   assert.equal(text(named.bytes), "(000.000000) can9 006# R\n");
 });
+
+test("candump: a channel with no name whose default name is given to another channel is counted, not joined to it (W1)", () => {
+  const frames = [fr(0, 1, 1, RX, 0, []), fr(1000, 3, 3, RX, 0, [])];
+  const { bytes, report } = writeAll("candump", frames, { start: null, channelNames: { 3: "can0" } });
+  assert.equal(text(bytes), "(000.000000) can0 003# R\n");
+  assert.equal(report.written, 1);
+  assert.deepEqual(report.notWritten, { "no interface name given and the default name (can + channel - 1) is the name given to another channel": 1 });
+  assert.throws(() => WRITERS.candump.create({ start: null, channelNames: { 1: "vcan0", 2: "vcan0" } }), /given to channels 1 and 2/);
+});
+
+test("candump: with candumpNs, 9 fraction digits as candump -N writes them, nothing cut; default 6 digits, cut counted (W2)", () => {
+  const frames = [fr(1_234_567_891, 1, 1, RX, 0, []), fr(2_000_000_000, 2, 1, RX, 0, [])];
+  const us = writeAll("candump", frames, { start: UTC });
+  assert.equal(text(us.bytes), "(1700000001.234567) can0 001# R\n(1700000002.000000) can0 002# R\n");
+  assert.deepEqual(us.report.changed, { "time cut to the whole µs": 1 });
+  const ns = writeAll("candump", frames, { start: UTC, candumpNs: true });
+  assert.equal(text(ns.bytes), "(1700000001.234567891) can0 001# R\n(1700000002.000000000) can0 002# R\n");
+  assert.deepEqual(ns.report.changed, {});
+  const back = read(ns.bytes);
+  // The reader counts from the first frame's whole second (1700000001 s): every ns digit is back.
+  assert.deepEqual(back.frames.map((f) => (f as { t: number }).t), [234_567_891, 1_000_000_000]);
+  const tz = writeAll("candump", frames, { start: null, candumpNs: true });
+  assert.equal(text(tz.bytes), "(000.000000000) can0 001# R\n(000.765432109) can0 002# R\n");
+});
