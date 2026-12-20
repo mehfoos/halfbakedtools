@@ -182,3 +182,22 @@ test("message name filter: only frames whose name test passes; error frames and 
   assert.equal(buildView(files, spec({ name: "speed" })).n, 0, "no test given (no databases): nothing matches");
   assert.equal(buildView(files, spec({ name: "  " }), test).n, 5, "blank text is no filter");
 });
+
+test("F9: physical values shown to 15 significant digits, trailing zeros trimmed; full value kept", async () => {
+  const { fmtPhys, fmtPhysFull } = await import("./trace.ts");
+  // J1939 EngCoolantPumpDiffPress: raw 150 x 1.64 - 7 = 239 exactly; as 64-bit floats 238.99999999999997.
+  const v = 150 * 1.64 - 7;
+  assert.equal(v, 238.99999999999997);
+  assert.equal(fmtPhys(v), "239");
+  assert.equal(fmtPhysFull(v), "238.99999999999997");
+  assert.equal(fmtPhys(0.1 + 0.2), "0.3");
+  assert.equal(fmtPhys(-0.0049999999999954525), "-0.00499999999999545");
+  assert.equal(fmtPhys(106.08000000000001), "106.08");
+  assert.equal(fmtPhys(123.456), "123.456");
+  assert.equal(fmtPhys(9007199254740991), "9007199254740991", "whole numbers up to 2^53 are exact and shown in full");
+  assert.equal(fmtPhys(10484990965485472), "1.04849909654855e+16");
+  assert.equal(fmtPhys(1e-7), "1e-7");
+  assert.equal(fmtPhys(2.5e-300), "2.5e-300");
+  assert.equal(fmtPhys(null), "NA");
+  assert.equal(fmtPhysFull(null), "NA");
+});

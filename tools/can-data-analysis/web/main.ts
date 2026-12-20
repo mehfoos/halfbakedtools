@@ -5,7 +5,7 @@ import CanWorker from "./worker.ts?worker&inline";
 import type { ToWorker, FromWorker, FileSummary, RowOut, FixedRow, DecodeOut, LayoutOut, DbSummary } from "./worker.ts";
 import type { FormatId } from "./frames.ts";
 import type { FilterSpec, FrameType, Dir } from "./trace.ts";
-import { defaultFilter, parseIdRules, fmtId, fmtSeconds, fmtDateTime, fmtBytes, TYPE_WORD, MAX_VIEW_FILES } from "./trace.ts";
+import { defaultFilter, parseIdRules, fmtId, fmtSeconds, fmtDateTime, fmtBytes, fmtPhys, fmtPhysFull, TYPE_WORD, MAX_VIEW_FILES } from "./trace.ts";
 import { $, esc, nf, mb, size } from "./ui-common.ts";
 import type { App, Mode, TimeMode } from "./ui-common.ts";
 import { emptyChoices } from "./dbset.ts";
@@ -444,7 +444,12 @@ function fixedRowHtml(x: FixedRow, i: number): string {
 /** A sub-row cell spanning the whole sub-row. */
 function subAll(html: string): string { return `<span role="gridcell" class="s-all">${html}</span>`; }
 
-const num = (v: number | null) => (v === null ? "NA" : String(v));
+/** A physical value cell: 15 significant digits; the full value in the tooltip when it has more. */
+function physCell(v: number | null): string {
+  const shown = fmtPhys(v);
+  const full = fmtPhysFull(v);
+  return `<span role="gridcell" class="num"${full !== shown ? ` title="Full value: ${esc(full)}"` : ""}>${esc(shown)}</span>`;
+}
 
 /** Sub-rows of an expanded frame: headings and one line per decoded signal. */
 function subLines(d: DecodeOut): string[] {
@@ -460,13 +465,13 @@ function subLines(d: DecodeOut): string[] {
   if (!total) return [subAll(`${esc(d.label ?? "")}: no signal of this message is present in this frame.`)];
   const header = `<span role="columnheader" class="s-h">Signal</span><span role="columnheader" class="s-h num">Raw</span><span role="columnheader" class="s-h num">Physical</span><span role="columnheader" class="s-h">Unit</span><span role="columnheader" class="s-h">Value text</span><span role="columnheader" class="s-h">Note</span>`;
   for (const p of d.parts) {
-    if (d.parts.length > 1) out.push(subAll(`<span class="s-part">${esc(p.msgName)} from ${esc(p.dbName)}, line ${nf(p.line)}</span>`));
+    if (d.parts.length > 1) out.push(subAll(`<span class="s-part">${esc(p.msgLongName ?? p.msgName)} from ${esc(p.dbName)}, line ${nf(p.line)}</span>`));
     if (d.parts.length > 1 || p === d.parts[0]) out.push(header);
     for (const v of p.signals) {
       const shown = v.longName ?? v.name;
       const title = `${v.longName ? `Name in the file: ${v.name}. ` : ""}Defined on line ${v.line}.`;
       out.push(`<span role="gridcell" class="s-name" title="${esc(title)}">${esc(shown)}</span><span role="gridcell" class="num">${v.raw === "" ? "NA" : esc(v.raw)}</span>` +
-        `<span role="gridcell" class="num">${num(v.phys)}</span><span role="gridcell">${esc(v.unit)}</span><span role="gridcell">${esc(v.text ?? "")}</span>` +
+        `${physCell(v.phys)}<span role="gridcell">${esc(v.unit)}</span><span role="gridcell">${esc(v.text ?? "")}</span>` +
         `<span role="gridcell" class="s-note" title="${esc(v.note ?? "")}">${esc(v.note ?? "")}</span>`);
     }
   }
@@ -609,13 +614,14 @@ function renderLayout(r: number, o: LayoutOut): void {
     }
     const legend = d.signals.map((s) => {
       const k = present.indexOf(s);
-      return `<tr${k < 0 ? ' class="muted"' : ""}><td>${k < 0 ? "–" : `<span class="swatch" style="background:${SIG_TINTS[k % SIG_TINTS.length]}"></span>${k + 1}`}</td><td>${esc(s.name)}${s.longName ? `<br><span class="small">${esc(s.longName)}</span>` : ""}</td><td class="num">${s.startBit}</td><td class="num">${s.length}</td><td>${s.byteOrder === "intel" ? "Intel (little-endian, @1)" : "Motorola (big-endian, @0)"}</td><td>${s.valueType === "int" ? (s.signed ? "signed" : "unsigned") : s.valueType === "float32" ? "IEEE float (32 bits)" : "IEEE double (64 bits)"}</td><td class="mono">${esc(s.factorText)}</td><td class="mono">${esc(s.offsetText)}</td><td>${esc(s.unit)}</td><td>${esc(s.mux)}${k < 0 ? `${s.mux ? "; " : ""}not in this frame` : ""}</td><td class="num">${nf(s.line)}</td></tr>`;
+      return `<tr${k < 0 ? ' class="muted"' : ""}><td>${k < 0 ? "–" : `<span class="swatch" style="background:${SIG_TINTS[k % SIG_TINTS.length]}"></span>${k + 1}`}</td><td>${esc(s.name)}${s.longName ? `<br><span class="small">${esc(s.longName)}</span>` : ""}</td><td class="num">${s.startBit}</td><td class="num">${s.length}</td><td>${s.byteOrder === "intel" ? "Intel (little-endian, @1)" : "Motorola (big-endian, @0)"}</td><td>${s.valueType === "int" ? (s.signed ? "signed" : "unsigned") : s.valueType === "float32" ? "IEEE float (32 bits)" : "IEEE double (64 bits)"}</td><td class="mono">${esc(s.factorText)}</td><td class="mono">${esc(s.offsetText)}</td><td>${esc(s.unit)}</td><td>${esc(s.mux)}${k < 0 ? `${s.mux ? "; " : ""}not in this frame` : ""}</td><td class="num">${s.value ? (s.value.raw === "" ? "NA" : esc(s.value.raw)) : ""}</td><td class="num">${s.value ? esc(fmtPhysFull(s.value.phys)) : ""}</td><td class="num">${nf(s.line)}</td></tr>`;
     }).join("");
     const facts = [`defined in ${esc(d.dbName)}, line ${nf(d.line)}`, `${nf(d.length)} bytes in the database`, d.sender ? `sender ${esc(d.sender)}` : "", d.frameFormat ? `frame format ${esc(d.frameFormat)}` : "", d.cycleTimeMs !== undefined ? `cycle time ${d.cycleTimeMs} ms` : ""].filter(Boolean).join("; ");
-    return `<section class="ldef"><h4>${esc(d.name)}</h4><p class="small">${facts}.${d.length !== o.len ? ` <strong>This frame has ${o.len} bytes, the database says ${d.length}.</strong>` : ""}</p>${d.comment ? `<p class="small">Comment in the file: ${esc(d.comment)}</p>` : ""}
+    return `<section class="ldef"><h4>${esc(d.longName ?? d.name)}${d.longName ? ` <span class="small">(name in the file: ${esc(d.name)})</span>` : ""}</h4><p class="small">${facts}.${d.length !== o.len ? ` <strong>This frame has ${o.len} bytes, the database says ${d.length}.</strong>` : ""}</p>${d.comment ? `<p class="small">Comment in the file: ${esc(d.comment)}</p>` : ""}
       <div class="twrap"><table class="bits"><caption class="sr-only">Bits of each byte, 7 (most significant) to 0; the number under each bit names the signal that owns it (M = its most significant bit, L = its least significant bit)</caption><thead><tr><th scope="col">Byte</th><th scope="col">Hex</th>${[7, 6, 5, 4, 3, 2, 1, 0].map((b) => `<th scope="col">bit ${b}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
       <p class="small muted">Each cell shows the bit's value and the number of the signal that owns it; M marks a signal's most significant bit and L its least significant bit. A dash means the frame has no such byte.</p>
-      <div class="twrap"><table class="ctable legend"><thead><tr><th scope="col">#</th><th scope="col">Signal</th><th scope="col">Start bit</th><th scope="col">Bits</th><th scope="col">Byte order</th><th scope="col">Type</th><th scope="col">Factor</th><th scope="col">Offset</th><th scope="col">Unit</th><th scope="col">Multiplexing</th><th scope="col">Line</th></tr></thead><tbody>${legend}</tbody></table></div></section>`;
+      <div class="twrap"><table class="ctable legend"><thead><tr><th scope="col">#</th><th scope="col">Signal</th><th scope="col">Start bit</th><th scope="col">Bits</th><th scope="col">Byte order</th><th scope="col">Type</th><th scope="col">Factor</th><th scope="col">Offset</th><th scope="col">Unit</th><th scope="col">Multiplexing</th><th scope="col">Raw</th><th scope="col">Physical (full value)</th><th scope="col">Line</th></tr></thead><tbody>${legend}</tbody></table></div>
+      <p class="small muted">Physical values are 64-bit floats, as cantools gives them. The trace rounds them to 15 significant digits for reading (238.99999999999997 is shown as 239); this table shows each one in full.</p></section>`;
   }).join("");
 }
 

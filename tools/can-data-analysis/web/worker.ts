@@ -17,7 +17,7 @@ import { parseDbc } from "./dbc.ts";
 import { decodeMessage } from "./decode.ts";
 import { buildDbSet, dbKey, decodeResolution, nameMatches, signalBits, emptyChoices } from "./dbset.ts";
 import type { Choices, DbRef, DbSet, DecodedPart, Resolution, Same, NameClash } from "./dbset.ts";
-import type { Database, DbProblem } from "./dbtypes.ts";
+import type { Database, DbProblem, DecodedSignal } from "./dbtypes.ts";
 import { Sha256, sha256Hex } from "./project.ts";
 
 // ---------------------------------------------------------------- messages
@@ -114,6 +114,8 @@ export interface LayoutSignal {
   bits: number[];
   /** Present in this frame (multiplexing), as the decoder says. */
   present: boolean;
+  /** The decoded value in this frame, when present: raw text, physical value at full precision, text and note. */
+  value?: { raw: string; phys: number | null; text?: string; note?: string };
 }
 
 /** The details of one frame: its bytes and every definition that applies. */
@@ -122,7 +124,7 @@ export interface LayoutOut {
   ch: number | null; id: number; ext: boolean; len: number; data: number[];
   label: string | null;
   /** Each definition: one normally; several for "decode with both" or an unresolved clash. */
-  defs: { dbName: string; line: number; name: string; length: number; sender: string; comment?: string; frameFormat?: string; cycleTimeMs?: number; signals: LayoutSignal[] }[];
+  defs: { dbName: string; line: number; name: string; longName?: string; length: number; sender: string; comment?: string; frameFormat?: string; cycleTimeMs?: number; signals: LayoutSignal[] }[];
 }
 
 export interface DbSummary {
@@ -374,16 +376,17 @@ function layoutFrame(s: FrameStore, fileId: number, i: number): LayoutOut {
   const parties = res.kind === "one" ? [res.party] : res.kind === "both" ? res.parties : res.clash.parties;
   for (const p of parties) {
     // Present signals: as decoded for this frame (multiplexing); for a clash nothing is decoded, so all are listed.
-    let present: Set<string> | null = null;
-    if (d.state === "ok") { try { present = new Set(decodeMessage(p.msg, data, data.length).map((x) => x.name)); } catch { present = null; } }
+    let present: Map<string, DecodedSignal> | null = null;
+    if (d.state === "ok") { try { present = new Map(decodeMessage(p.msg, data, data.length).map((x) => [x.name, x])); } catch { present = null; } }
     out.defs.push({
-      dbName: p.dbName, line: p.msg.line, name: p.msg.name, length: p.msg.length, sender: p.msg.sender, comment: p.msg.comment,
+      dbName: p.dbName, line: p.msg.line, name: p.msg.name, longName: p.msg.longName, length: p.msg.length, sender: p.msg.sender, comment: p.msg.comment,
       frameFormat: p.msg.frameFormat, cycleTimeMs: p.msg.cycleTimeMs,
       signals: p.msg.signals.map((g) => ({
         name: g.name, longName: g.longName, line: g.line, startBit: g.startBit, length: g.length, byteOrder: g.byteOrder, signed: g.signed,
         valueType: g.valueType, factorText: g.factorText, offsetText: g.offsetText, unit: g.unit,
         mux: g.mux.selector ? (g.mux.when !== null ? `selector, selected by ${g.mux.when}` : "selector") : g.mux.when !== null ? `when the selector is ${g.mux.when}` : g.muxRanges ? "selected by ranges (SG_MUL_VAL_)" : "",
         bits: signalBits(g), present: present ? present.has(g.name) : true,
+        value: present?.get(g.name),
       })),
     });
   }

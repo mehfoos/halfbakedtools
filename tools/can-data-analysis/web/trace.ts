@@ -369,3 +369,24 @@ export function fmtDateTime(startMs: number, tNs: number, utc: boolean): string 
   const p = (n: number, w = 2) => String(n).padStart(w, "0");
   return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}.${p(us, 6)}${utc ? " UTC" : ""}`;
 }
+
+/**
+ * A physical value as the trace shows it: 15 significant digits with trailing zeros trimmed, so the last-digit noise
+ * of 64-bit float arithmetic is hidden (1.64 x 150 - 7 is 238.99999999999997 as a float; shown "239"). Whole
+ * numbers up to 2^53 are exact in a 64-bit float and shown in full. This is display only: the value is not changed,
+ * and fmtPhysFull gives it in full (details panel, tooltip). "NA" for null.
+ */
+export function fmtPhys(v: number | null): string {
+  if (v === null) return "NA";
+  if (Number.isSafeInteger(v)) return String(v);
+  const t = v.toPrecision(15);
+  const e = t.indexOf("e");
+  let m = e < 0 ? t : t.slice(0, e);
+  if (m.includes(".")) m = m.replace(/0+$/, "").replace(/\.$/, "");
+  return e < 0 ? m : m + t.slice(e);
+}
+
+/** A physical value in full: the shortest text that gives back the same 64-bit float. "NA" for null. */
+export function fmtPhysFull(v: number | null): string {
+  return v === null ? "NA" : String(v);
+}
