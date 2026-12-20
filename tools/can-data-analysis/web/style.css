@@ -1,6 +1,7 @@
 /* CAN data analysis page. Uses the site's colours (site/src/styles/global.css). Pasted into the page at build time. */
 /* Rules below that set display would otherwise show elements the page hides. */
-#filesPanel [hidden], #tracePanel [hidden], #dbPanel [hidden], #projPanel [hidden] { display: none !important; }
+#filesPanel [hidden], #tracePanel [hidden], #dbPanel [hidden], #projPanel [hidden], #plotsPanel [hidden], #diagPanel [hidden],
+#convPanel [hidden], .tabs[hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* The trace is wider than the text column on large screens. */
 .can-wide { width: min(calc(100vw - 24px), 1400px); position: relative; left: 50%; transform: translateX(-50%); }
@@ -157,3 +158,67 @@ td.bad, .bad { color: var(--bad); }
 .chantable select { max-width: 16em; font-size: 0.85rem; }
 .chantable .dbcell { margin-right: 2px; }
 #claims .details-body { overflow-x: auto; }
+
+/* Tabs: Trace, Plots, Diagnostics, Convert */
+.tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 18px 0 0; border-bottom: 2px solid var(--navy); font-family: var(--sans); }
+.tabs [role=tab] { border: 1px solid var(--line); border-bottom: none; background: var(--beige); padding: 6px 16px; font-size: 0.95rem; border-radius: 4px 4px 0 0; cursor: pointer; color: inherit; }
+.tabs [role=tab][aria-selected=true] { background: var(--navy); color: #fff; border-color: var(--navy); font-weight: 700; }
+.tabs [role=tab]:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 2px; }
+#tracePanel, #plotsPanel, #diagPanel, #convPanel { margin-top: 0; }
+
+/* Plots */
+.plots-layout, .exp-layout { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 14px; align-items: start; }
+.picker { display: flex; flex-direction: column; gap: 4px; font-family: var(--sans); }
+.picker input[type=search] { width: 100%; padding: 4px 6px; }
+.siglist { list-style: none; margin: 0; padding: 0; max-height: 520px; overflow-y: auto; border: 1px solid var(--line); background: #fff; }
+.siglist li { border-bottom: 1px solid #f1efe2; }
+.sigitem { display: block; width: 100%; text-align: left; background: #fff; border: none; padding: 4px 6px; font: inherit; font-size: 0.82rem; cursor: grab; }
+.sigitem:hover { background: #eef0fb; }
+.sigitem:focus-visible { outline: 2px solid var(--link-hover); outline-offset: -2px; }
+.sigitem.on { box-shadow: inset 4px 0 0 var(--navy); }
+.sigitem .sname { display: block; overflow-wrap: anywhere; }
+.sigitem .smeta { display: block; font-size: 0.74rem; }
+.plotarea { min-width: 0; }
+.canvaswrap { position: relative; border: 1px solid var(--line); background: #fff; min-height: 120px; }
+.canvaswrap.over, #plotCanvas.over { outline: 3px dashed var(--navy); }
+#plotCanvas { display: block; touch-action: none; }
+#plotCanvas:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 2px; }
+.plotempty { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; padding: 16px; text-align: center; margin: 0; }
+.newpanel { border: 2px dashed var(--line); padding: 8px; text-align: center; color: var(--muted); margin: 6px 0; }
+.newpanel.over { border-color: var(--navy); background: #eef0fb; }
+.plotmsgs { margin: 4px 0; padding-left: 1.2em; }
+.tablewrap { overflow-x: auto; }
+table.data { border-collapse: collapse; margin: 6px 0; font-family: var(--sans); }
+table.data caption { text-align: left; padding: 4px 0; }
+table.data th, table.data td { border: 1px solid var(--line-soft); padding: 3px 6px; text-align: left; vertical-align: top; }
+table.data thead th { background: var(--beige); }
+.pset { border-top: 1px solid var(--line-soft); margin-top: 8px; }
+.pset h3 { margin: 8px 0 4px; }
+.psigs, .paxes { list-style: none; padding: 0; margin: 0; }
+.psigs li, .paxes li { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; padding: 3px 0; }
+.psigs .swatch { width: 24px; height: 0; border: none; }
+.paxes input[type=number] { width: 7em; }
+ul.plain { list-style: none; padding: 0; margin: 0; }
+
+/* Convert */
+.cgrid { display: grid; grid-template-columns: max-content 1fr; gap: 8px 14px; align-items: start; margin: 8px 0; }
+.cgrid .lab { font-weight: 700; color: var(--muted); }
+.cgrid .opts { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.cgrid .help { grid-column: 2; margin: -4px 0 0; }
+.cgrid input[type=text] { width: min(24em, 100%); font-family: var(--mono); }
+.cgrid input[type=number] { width: 7em; }
+.chmap { display: inline-flex; gap: 6px; align-items: center; border: 1px solid var(--line-soft); padding: 2px 6px; border-radius: 3px; }
+.chmap input[type=number] { width: 4.5em; }
+.chosen { padding-left: 1.2em; }
+.err { color: var(--bad); font-weight: 700; }
+#convPanel h3, #diagPanel h3 { margin-top: 18px; }
+#diagPanel h4 { margin: 12px 0 2px; font-size: 0.95rem; }
+#ftTable input { font-size: 0.85rem; }
+
+@media (max-width: 760px) {
+  .plots-layout, .exp-layout { grid-template-columns: 1fr; }
+  .siglist { max-height: 240px; }
+  .cgrid { grid-template-columns: 1fr; }
+  .cgrid .help { grid-column: 1; }
+}
+#convPanel .row, #diagPanel .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }

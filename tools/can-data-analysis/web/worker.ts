@@ -28,6 +28,24 @@ import { decodeDm } from "./dm.ts";
 import { TP_BAM, TP_RTS, TP_CTS, TP_EOMA, TP_ABORT } from "./tp.ts";
 import type { DmResult, J1939Name, TpSession } from "./j1939types.ts";
 import type { StoredSession } from "./store.ts";
+import { catalogue, decodeSeries, sessionFields } from "./signals.ts";
+import type { Catalogue, SigRef, SeriesOut, SignalFile } from "./signals.ts";
+import { buildPyramid, PYRAMID_FROM } from "./plot-decimate.ts";
+import type { Pyramid } from "./plot-decimate.ts";
+import { convertLog, outputStart } from "./convert.ts";
+import type { ConvertSpec, ConvertResult } from "./convert.ts";
+import { diagnose } from "./diag.ts";
+import type { FileDiag } from "./diag.ts";
+import { spnNames } from "./faulttext.ts";
+import type { SpnName } from "./faulttext.ts";
+import { WRITERS } from "./writers.ts";
+import {
+  groupByMessage, ownTables, commonTable, addTextColumns, planExport, aboutRows, writeCsvZip, writeXlsx,
+} from "./export.ts";
+import type { ExportPlan, ExportTable, TimeSpec, ExportMeta } from "./export.ts";
+import type { FillMethod } from "./resample.ts";
+import type { Series } from "./series.ts";
+import { TOOL_VERSION } from "./version.ts";
 
 // ---------------------------------------------------------------- messages
 
@@ -55,7 +73,48 @@ export type ToWorker =
    */
   | { type: "dbConfig"; assign: Record<string, string[]>; choices: Choices; modes: Record<string, MatchMode>; dbModes: Record<string, Record<string, MatchMode>> }
   | { type: "decode"; qid: number; r: number }
-  | { type: "layout"; qid: number; r: number };
+  | { type: "layout"; qid: number; r: number }
+  /** Plots, Convert and Diagnostics place every open file on one time line; `offsets`: seconds typed per file id. */
+  | { type: "catalogue"; qid: number; offsets: Record<number, number> }
+  | { type: "series"; qid: number; refs: SigRef[]; offsets: Record<number, number> }
+  | { type: "convert"; job: number; fileIds: number[]; spec: ConvertSpec; offsets: Record<number, number> }
+  | { type: "exportPlan"; job: number; refs: SigRef[]; spec: SigExportSpec; offsets: Record<number, number> }
+  | { type: "export"; job: number; refs: SigRef[]; spec: SigExportSpec; offsets: Record<number, number>; exportedAt: string }
+  | { type: "cancelJob"; job: number }
+  | { type: "diag"; qid: number; fileIds: number[]; offsets: Record<number, number>; j1939: { all: boolean; chans: string[] }; opts: DiagRequest };
+
+/** Signal export settings (export.ts does the work). */
+export interface SigExportSpec {
+  format: "csv" | "xlsx";
+  layout: "own" | "common";
+  /** Common time base: every instant a chosen signal has a sample, or a fixed step in seconds. */
+  base: { kind: "updates" } | { kind: "step"; stepS: number };
+  fill: FillMethod;
+  /** Maximum age in seconds, or null: none. */
+  maxAgeS: number | null;
+  time: "seconds" | "datetime";
+  tooManyRows: "split" | "stop";
+  textColumns: boolean;
+}
+
+export interface DiagRequest {
+  dm1GapS: number;
+  cycleMultiple: number;
+  /** The user's gap threshold in seconds, or null. */
+  gapS: number | null;
+  userOverCycle: boolean;
+  /** Bit rate in bit/s, or null. */
+  bitRate: number | null;
+}
+
+/** The shared time line of Plots, Convert and Diagnostics: what its 0 ns is as a calendar time. */
+export interface Timeline {
+  /** Calendar time of 0 ns (wall clock read as UTC, as FileInfo.start.ms), or null when not known. */
+  zeroMs: number | null;
+  utc: boolean;
+  byStart: boolean;
+  files: { fileId: number; name: string; shift: number }[];
+}
 
 export type FileStatus = "reading" | "done" | "cancelled" | "budget" | "error" | "unknown";
 
@@ -289,7 +348,14 @@ export type FromWorker =
   | { type: "dbset"; groups: GroupReport[]; unresolved: number; chans: ChanReport[] }
   | { type: "hash"; fileId: number; sha256: string }
   | { type: "decoded"; qid: number; r: number; out: DecodeOut }
-  | { type: "layout"; qid: number; r: number; out: LayoutOut };
+  | { type: "layout"; qid: number; r: number; out: LayoutOut }
+  | { type: "catalogue"; qid: number; cat: Catalogue; timeline: Timeline }
+  | { type: "series"; qid: number; out: (SeriesOut & { pyr: Pyramid | null })[]; timeline: Timeline }
+  | { type: "progress"; job: number; done: number; total: number }
+  | { type: "converted"; job: number; blob: Blob | null; name: string; result: (ConvertResult & { format: string }) | null; error?: string }
+  | { type: "exportPlan"; job: number; plan: ExportPlan | null; signals: number; skipped: string[]; error?: string }
+  | { type: "exported"; job: number; blob: Blob | null; name: string; plan: ExportPlan | null; skipped: string[]; error?: string }
+  | { type: "diag"; qid: number; files: FileDiag[]; spn: [number, SpnName[]][]; timeline: Timeline; error?: string };
 
 // ---------------------------------------------------------------- state
 
@@ -305,6 +371,8 @@ interface OpenFile {
   bytesRead: number;
   cancel: boolean;
   lastSent: number;
+  /** SHA-256 in hex once computed (for the record that goes with exports), else "". */
+  sha256: string;
 }
 
 const budget = new Budget(DEFAULT_BUDGET);
@@ -410,7 +478,7 @@ async function hashFile(f: OpenFile): Promise<void> {
       }
       hex = h.hex();
     }
-    if (files.has(f.fileId)) post({ type: "hash", fileId: f.fileId, sha256: hex });
+    if (files.has(f.fileId)) { f.sha256 = hex; post({ type: "hash", fileId: f.fileId, sha256: hex }); }
   } catch { /* no checksum: the project file then cannot name this file, and the page says so */ }
 }
 
@@ -731,12 +799,207 @@ function fixedRows(pos: number, expanded: Set<number>): FixedRow[] {
   return out;
 }
 
+
+// ---------------------------------------------------------------- plots, convert, diagnostics
+
+/** Every open file with frames, placed on one time line as the trace merges files (offsets apply with several). */
+function timeline(offsets: Record<number, number>, only?: number[]): { list: OpenFile[]; shifts: number[]; tl: Timeline } {
+  const list = [...files.values()].filter((f) => f.store.count > 0 || f.store.events.length > 0).filter((f) => !only || only.includes(f.fileId));
+  const starts = list.map((f) => f.store.fileInfo?.start?.ms ?? null);
+  const off = list.map((f) => (list.length > 1 && Number.isFinite(offsets[f.fileId]) ? offsets[f.fileId] * 1e9 : 0));
+  const { shifts, byStart } = mergeShifts(starts, off);
+  let zeroMs: number | null = null, utc = false;
+  if (list.length === 1) { zeroMs = starts[0]; utc = list[0].store.fileInfo?.start?.utc ?? false; }
+  else if (list.length > 1 && byStart) { zeroMs = Math.min(...(starts as number[])); utc = list.every((f) => f.store.fileInfo?.start?.utc); }
+  // With offsets and no common start, 0 ns is each file's own zero: no single calendar time.
+  if (list.length > 1 && !byStart) zeroMs = null;
+  return { list, shifts, tl: { zeroMs, utc, byStart: list.length > 1 && byStart, files: list.map((f, k) => ({ fileId: f.fileId, name: f.file.name, shift: shifts[k] })) } };
+}
+
+function signalFiles(list: OpenFile[], shifts: number[]): SignalFile[] {
+  return list.map((f, k) => ({
+    fileId: f.fileId, name: f.file.name, store: f.store, shift: shifts[k],
+    resolve: (ch: number, id: number, ext: boolean) => resolveFrame(f.fileId, ch, id, ext ? F_EXT : 0),
+    resolveSession: (x: TpSession) => (dbset ? dbset.resolveFields(`${f.fileId}:${x.ch}`, sessionFields(x)) : null),
+  }));
+}
+
+/** Decodes the refs, file by file. */
+function seriesFor(refs: SigRef[], offsets: Record<number, number>): { out: SeriesOut[]; tl: Timeline } {
+  const { list, shifts, tl } = timeline(offsets);
+  const sf = signalFiles(list, shifts);
+  const out: SeriesOut[] = [];
+  const byKey = new Map<SigRef, SeriesOut>();
+  for (const f of sf) for (const o of decodeSeries(f, refs)) byKey.set(o.ref, o);
+  for (const r of refs) out.push(byKey.get(r) ?? { ref: r, series: null, reordered: 0, note: "the file is no longer open" });
+  return { out, tl };
+}
+
+/** Running jobs (conversion, export) that the page may cancel. */
+const jobs = new Map<number, { cancel: boolean }>();
+const pause = () => new Promise<void>((r) => setTimeout(r, 0));
+
+/** Gathers output pieces into a Blob as they come, so the bytes leave this worker's own memory in steps. */
+class BlobSink {
+  private blob: Blob;
+  private pending: Uint8Array[] = [];
+  private size = 0;
+  private readonly type: string;
+  constructor(type: string) { this.type = type; this.blob = new Blob([], { type }); }
+  push(b: Uint8Array): void {
+    if (!b.length) return;
+    this.pending.push(b);
+    this.size += b.length;
+    if (this.size >= 8 << 20) this.flush();
+  }
+  private flush(): void {
+    if (!this.pending.length) return;
+    this.blob = new Blob([this.blob, ...(this.pending as BlobPart[])], { type: this.type });
+    this.pending = [];
+    this.size = 0;
+  }
+  /** The whole output; `head`, when given, replaces its first bytes (BLF file header). */
+  done(head?: Uint8Array): Blob {
+    this.flush();
+    if (head) this.blob = new Blob([head as BlobPart, this.blob.slice(head.length)], { type: this.type });
+    return this.blob;
+  }
+}
+
+const stem = (name: string) => { const k = name.lastIndexOf("."); return k > 0 ? name.slice(0, k) : name; };
+
+async function runConvert(m: Extract<ToWorker, { type: "convert" }>): Promise<void> {
+  const job = { cancel: false };
+  jobs.set(m.job, job);
+  try {
+    const { list, shifts, tl } = timeline(m.offsets, m.fileIds);
+    if (!list.length) throw new Error("No open file with frames was chosen.");
+    const info = WRITERS[m.spec.format];
+    const { start, zero } = outputStart(list.map((f) => ({ name: f.file.name, info: f.store.fileInfo })), tl.byStart);
+    const sink = new BlobSink("application/octet-stream");
+    let head: Uint8Array | undefined;
+    let last = 0;
+    const res = await convertLog(
+      list.map((f, k) => ({ fileId: f.fileId, name: f.file.name, store: f.store, shift: shifts[k] })), m.spec, start,
+      (b) => sink.push(b), (h) => { head = h; },
+      async (done, total) => { if (Date.now() - last > 150) { last = Date.now(); post({ type: "progress", job: m.job, done, total }); } await pause(); },
+      () => job.cancel,
+    );
+    const name = (list.length === 1 ? stem(list[0].file.name) : "merged") + "-converted" + info.extension;
+    if (res.cancelled) { post({ type: "converted", job: m.job, blob: null, name, result: { ...res, zero, format: info.label }, error: "Cancelled: nothing was saved." }); return; }
+    post({ type: "converted", job: m.job, blob: sink.done(head), name, result: { ...res, zero, format: info.label } });
+  } catch (e) {
+    post({ type: "converted", job: m.job, blob: null, name: "", result: null, error: (e as Error).message });
+  } finally {
+    jobs.delete(m.job);
+  }
+}
+
+/** The export's tables, time column and the signals left out (no samples, or no longer decodable). */
+function exportTables(refs: SigRef[], spec: SigExportSpec, offsets: Record<number, number>): { tables: ExportTable[]; time: TimeSpec; series: Series[]; skipped: string[]; tl: Timeline; notes: string[] } {
+  const { out, tl } = seriesFor(refs, offsets);
+  const skipped: string[] = [];
+  const notes: string[] = [];
+  const series: Series[] = [];
+  for (const o of out) {
+    if (!o.series) { skipped.push(`${o.ref.signal}: ${o.note ?? "not decoded"}`); continue; }
+    if (!o.series.t.length) { skipped.push(`${o.series.key}: no samples in the open files`); continue; }
+    if (o.note) notes.push(`${o.series.key}: ${o.note}`);
+    series.push(o.series);
+  }
+  if (!series.length) throw new Error("None of the chosen signals has a sample.");
+  let time: TimeSpec;
+  if (spec.time === "datetime") {
+    if (tl.zeroMs === null) throw new Error("Date and time cannot be written: the open files give no common start time. Choose seconds from the start.");
+    time = { kind: "datetime", zero: { ms: tl.zeroMs, utc: tl.utc } };
+  } else {
+    time = { kind: "seconds", originNs: 0, originText: tl.files.length > 1 ? (tl.byStart ? "the earliest start time of the open files" : "each file's own time zero (no common start time)") : "the start of the recording (the file's time zero)" };
+  }
+  let tables: ExportTable[];
+  if (spec.layout === "own") tables = ownTables(groupByMessage(series));
+  else {
+    const maxAgeNs = spec.maxAgeS === null ? null : Math.round(spec.maxAgeS * 1e9);
+    let base: Parameters<typeof commonTable>[2];
+    if (spec.base.kind === "step") {
+      if (!(spec.base.stepS > 0)) throw new Error("The time step must be above zero.");
+      let a = Infinity, b = -Infinity;
+      for (const s of series) { a = Math.min(a, s.t[0]); b = Math.max(b, s.t[s.t.length - 1]); }
+      base = { kind: "step", startNs: a, endNs: b, stepNs: Math.round(spec.base.stepS * 1e9) };
+    } else base = { kind: "updates" };
+    tables = [commonTable("signals", series, base, { method: spec.fill, maxAgeNs })];
+  }
+  if (spec.textColumns) tables = addTextColumns(tables);
+  return { tables, time, series, skipped, tl, notes };
+}
+
+function exportMeta(refs: SigRef[], exportedAt: string, notes: string[]): ExportMeta {
+  const used = new Set(refs.map((r) => r.file));
+  return {
+    toolVersion: TOOL_VERSION, exportedAt,
+    sources: [...files.values()].filter((f) => used.has(f.fileId)).map((f) => ({ name: f.file.name, sha256: f.sha256 || null, ...(f.sha256 ? {} : { note: "checksum not computed yet" }) })),
+    databases: [...dbs.values()].filter((d) => d.db).map((d) => ({ name: d.name, sha256: d.sha256 || null })),
+    notes: [
+      "Signals are decoded with the databases, channel assignments, matching modes and clash choices in force at export time.",
+      "On channels matched by PGN (J1939), each source address is its own signal; nothing from two senders is mixed.",
+      ...notes,
+    ],
+  };
+}
+
+async function runExport(m: Extract<ToWorker, { type: "export" | "exportPlan" }>): Promise<void> {
+  const job = { cancel: false };
+  jobs.set(m.job, job);
+  let plan: ExportPlan | null = null, skipped: string[] = [];
+  try {
+    const x = exportTables(m.refs, m.spec, m.offsets);
+    skipped = x.skipped;
+    plan = planExport(x.tables, m.spec.format, x.time, { tooManyRows: m.spec.tooManyRows });
+    if (m.type === "exportPlan") { post({ type: "exportPlan", job: m.job, plan, signals: x.series.length, skipped }); return; }
+    if (plan.problems.length) throw new Error(plan.problems.join(" "));
+    const about = aboutRows(exportMeta(m.refs, m.exportedAt, x.notes), x.tables, m.spec.layout, x.time, plan);
+    const type = m.spec.format === "csv" ? "application/zip" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+    const sink = new BlobSink(type);
+    post({ type: "progress", job: m.job, done: 0, total: plan.totalRows });
+    await pause();
+    if (job.cancel) throw new Error("Cancelled: nothing was saved.");
+    if (m.spec.format === "csv") writeCsvZip(x.tables, x.time, about, (c) => sink.push(c), { bom: true });
+    else writeXlsx(x.tables, plan, x.time, about, (c) => sink.push(c));
+    const base = x.tl.files.length === 1 ? stem(x.tl.files[0].name) : "signals";
+    post({ type: "exported", job: m.job, blob: sink.done(), name: `${base}-signals${m.spec.format === "csv" ? ".zip" : ".xlsx"}`, plan, skipped });
+  } catch (e) {
+    const msg = (e as Error).message;
+    if (m.type === "exportPlan") post({ type: "exportPlan", job: m.job, plan, signals: 0, skipped, error: msg });
+    else post({ type: "exported", job: m.job, blob: null, name: "", plan, skipped, error: msg });
+  } finally {
+    jobs.delete(m.job);
+  }
+}
+
+function runDiag(m: Extract<ToWorker, { type: "diag" }>): void {
+  const { list, shifts, tl } = timeline(m.offsets, m.fileIds);
+  const jset = new Set(m.j1939.chans);
+  const o = m.opts;
+  const out: FileDiag[] = list.map((f, k) => diagnose(f.fileId, f.file.name, shifts[k], f.store, {
+    dm1GapNs: o.dm1GapS * 1e9, cycleMultiple: o.cycleMultiple, gapNs: o.gapS === null ? null : o.gapS * 1e9, userOverCycle: o.userOverCycle,
+    bitRate: o.bitRate, resolutionNs: f.store.fileInfo?.resolutionNs ?? 0,
+    isJ: (ch) => m.j1939.all || jset.has(`${f.fileId}:${ch}`),
+    channels: [...f.store.channels].sort((a, b) => a - b),
+    findMessage: (ch, id, ext) => {
+      const r = resolveFrame(f.fileId, ch, id, ext ? F_EXT : 0);
+      if (!r) return null;
+      return r.kind === "one" ? r.party.msg : r.kind === "both" ? r.parties[0].msg : r.clash.parties[0].msg;
+    },
+  }));
+  const names = spnNames([...dbs.values()].filter((d) => d.db).map((d) => d.db!));
+  post({ type: "diag", qid: m.qid, files: out, spn: [...names.entries()], timeline: tl });
+}
+
 self.onmessage = (ev: MessageEvent<ToWorker>) => {
   const m = ev.data;
   switch (m.type) {
     case "open": {
       let detected: FormatId | null = null;
-      const f: OpenFile = { fileId: m.fileId, file: m.file, ...newStore(), format: null, detected, status: "reading", message: "", bytesRead: 0, cancel: false, lastSent: 0 };
+      const f: OpenFile = { fileId: m.fileId, file: m.file, ...newStore(), format: null, detected, status: "reading", message: "", bytesRead: 0, cancel: false, lastSent: 0, sha256: "" };
       files.set(m.fileId, f);
       m.file.slice(0, 4096).arrayBuffer().then((buf) => {
         try { detected = detectFormat(new Uint8Array(buf), m.file.name); } catch { detected = null; }
@@ -834,6 +1097,44 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
     }
     case "dbRemove":
       if (dbs.delete(m.dbId)) { post({ type: "dbRemoved", dbId: m.dbId }); rebuildDbSet(); }
+      break;
+    case "catalogue": {
+      const { list, shifts, tl } = timeline(m.offsets);
+      post({ type: "catalogue", qid: m.qid, cat: catalogue(signalFiles(list, shifts)), timeline: tl });
+      break;
+    }
+    case "series": {
+      const { out, tl } = seriesFor(m.refs, m.offsets);
+      const transfer: ArrayBuffer[] = [];
+      const list = out.map((o) => {
+        let pyr: Pyramid | null = null;
+        if (o.series) {
+          // The plot's lowest/highest index is built here, next to the decoding, so the page's first draw is quick.
+          if (o.series.v.length >= PYRAMID_FROM) {
+            pyr = buildPyramid(o.series.v);
+            for (const L of pyr.levels) transfer.push(L.lo.buffer as ArrayBuffer, L.hi.buffer as ArrayBuffer, L.nan.buffer as ArrayBuffer);
+          }
+          transfer.push(o.series.t.buffer as ArrayBuffer, o.series.v.buffer as ArrayBuffer);
+        }
+        return { ...o, pyr };
+      });
+      (self as unknown as Worker).postMessage({ type: "series", qid: m.qid, out: list, timeline: tl } as FromWorker, transfer);
+      break;
+    }
+    case "convert":
+      void runConvert(m);
+      break;
+    case "exportPlan":
+    case "export":
+      void runExport(m);
+      break;
+    case "cancelJob": {
+      const j = jobs.get(m.job);
+      if (j) j.cancel = true;
+      break;
+    }
+    case "diag":
+      try { runDiag(m); } catch (e) { post({ type: "diag", qid: m.qid, files: [], spn: [], timeline: timeline(m.offsets).tl, error: (e as Error).message }); }
       break;
     case "dbConfig":
       dbAssign = m.assign;

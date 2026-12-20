@@ -1,4 +1,5 @@
-// The tool page: Files, Databases, Channels and Project panels and the trace. All reading, filtering, database
+// The tool page: Files, Databases, Channels and Project panels, and the views: the trace here, and the Plots,
+// Diagnostics and Convert tabs in ui-plots.ts, ui-diag.ts and ui-convert.ts (shown as tabs by this file). All reading, filtering, database
 // lookup and decoding happens in the worker (worker.ts); this file only asks it for what is on screen and draws it.
 // The Databases and Channels panels and the clash dialog are in ui-db.ts, the Project panel in ui-project.ts, the
 // J1939 parts of the trace (fields, sessions, DM1/DM2, address claims) in ui-j1939.ts.
@@ -12,6 +13,10 @@ import type { App, Mode, TimeMode } from "./ui-common.ts";
 import { emptyChoices } from "./dbset.ts";
 import { initDbPanel } from "./ui-db.ts";
 import { initProjectPanel } from "./ui-project.ts";
+import { initPlots } from "./ui-plots.ts";
+import { initConvert } from "./ui-convert.ts";
+import { initDiag } from "./ui-diag.ts";
+import { setCatalogue } from "./ui-signals.ts";
 import { jCellsFrame, jCellsSession, jLines, sessLines, sessSummary, sessDetail, renderClaims, fileJ1939Facts, fileOrphansHtml, SESSION_TYPE } from "./ui-j1939.ts";
 
 const worker: Worker = new CanWorker();
@@ -81,6 +86,7 @@ function addLogs(list: File[]): void {
       el.remove();
       for (const k of Object.keys(app.assign)) if (k.startsWith(`${id}:`)) delete app.assign[k];
       filesChanged(true);
+      viewsChanged();
       dbPanel.channelsChanged();
       projectPanel.update();
     });
@@ -89,6 +95,7 @@ function addLogs(list: File[]): void {
       ui.offset = Number.isFinite(v) ? v : 0;
       if (!Number.isFinite(v)) (e.target as HTMLInputElement).value = "0";
       filesChanged(true);
+      viewsChanged();
     });
     q(".fcancel").addEventListener("click", () => send({ type: "cancel", fileId: id }));
     q(".ffmt").addEventListener("change", (e) => {
@@ -180,6 +187,7 @@ function fileUpdate(s: FileSummary): void {
   if (!before || before.channels.join() !== s.channels.join() || before.format !== s.format) { dbPanel.channelsChanged(); projectPanel.update(); }
   const framesChanged = !before || before.frames !== s.frames || before.events.length !== s.events.length || before.status !== s.status || before.j1939.sessions !== s.j1939.sessions;
   if (framesChanged) filesChanged(s.status !== "reading");
+  if (s.status !== "reading" && (!before || before.status !== s.status || before.frames !== s.frames)) viewsChanged();
   updateClaims();
 }
 
@@ -246,7 +254,7 @@ function filesChanged(now: boolean): void {
   sel.innerHTML = (ready.length > 1 ? `<option value="all">All files, merged by time</option>` : "") + ready.map((u) => `<option value="${u.id}">${esc(u.file.name)}</option>`).join("");
   if (wantShow !== null && [...sel.options].some((o) => o.value === String(wantShow))) { sel.value = String(wantShow); viewChosen = true; wantShow = null; }
   else if (viewChosen && [...sel.options].some((o) => o.value === old)) sel.value = old;
-  $("tracePanel").hidden = ready.length === 0;
+  setReady(ready.length > 0);
   for (const u of fileUis.values()) u.q(".foffset").hidden = ready.length < 2;
   updateChannelFilter();
   updateMemLine();
@@ -1003,8 +1011,18 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       keepExpanded = !filter.name && beforeJ === afterJ;
       refreshView();
       updateClaims();
+      viewsChanged();
       break;
     }
+    case "catalogue":
+      if (m.qid !== catQid) break;
+      setCatalogue(m.cat, m.timeline);
+      plots.onMessage(m);
+      break;
+    default:
+      plots.onMessage(m);
+      convert.onMessage(m);
+      diag.onMessage(m);
   }
 });
 worker.addEventListener("error", (e) => {
@@ -1065,7 +1083,7 @@ for (const r of document.querySelectorAll<HTMLInputElement>('input[name="mode"]'
   });
 }
 $("timeMode").addEventListener("change", (e) => { timeMode = (e.target as HTMLSelectElement).value as TimeMode; setGridClasses(); draw(); });
-$("j1939All").addEventListener("change", (e) => { j1939All = (e.target as HTMLInputElement).checked; sel = -1; refreshView(); updateClaims(); });
+$("j1939All").addEventListener("change", (e) => { j1939All = (e.target as HTMLInputElement).checked; sel = -1; refreshView(); updateClaims(); viewsChanged(); });
 $("hideTp").addEventListener("change", (e) => { hideTp = (e.target as HTMLInputElement).checked; sel = -1; refreshView(); });
 phone.addEventListener("change", () => { setGridClasses(); layout(); });
 $("prevFrame").addEventListener("click", () => stepFrame(-1));
@@ -1160,6 +1178,67 @@ const app: App = {
 };
 const dbPanel = initDbPanel(app, dbViews);
 const projectPanel = initProjectPanel(app);
+
+// ---------------------------------------------------------------- tabs: Trace, Plots, Diagnostics, Convert
+
+let catQid = 0;
+function requestCatalogue(): void {
+  const offsets: Record<number, number> = {};
+  for (const u of fileUis.values()) offsets[u.id] = u.offset;
+  send({ type: "catalogue", qid: ++catQid, offsets });
+}
+const plots = initPlots(app, requestCatalogue);
+const convert = initConvert(app, () => plots.plotted(), requestCatalogue);
+const diag = initDiag(app, () => {
+  const ids = [...fileUis.values()].map((u) => u.id);
+  return { all: j1939All, chans: jChans(ids) };
+}, (v) => app.setView({ j1939: v }));
+
+const TABS = [
+  { tab: "tab-trace", panel: "tracePanel", ui: null },
+  { tab: "tab-plots", panel: "plotsPanel", ui: plots },
+  { tab: "tab-diag", panel: "diagPanel", ui: diag },
+  { tab: "tab-conv", panel: "convPanel", ui: convert },
+] as const;
+let activeTab = 0;
+let anyReady = false;
+
+function setReady(ready: boolean): void {
+  anyReady = ready;
+  $("tabs").hidden = !ready;
+  TABS.forEach((t, k) => { $(t.panel).hidden = !ready || k !== activeTab; });
+  const ui = TABS[activeTab].ui;
+  if (ui) { if (ready) ui.shown(); else ui.hidden(); }
+}
+function selectTab(k: number, focus = false): void {
+  if (k === activeTab) return;
+  TABS[activeTab].ui?.hidden();
+  activeTab = k;
+  TABS.forEach((t, j) => {
+    const b = $(t.tab);
+    b.setAttribute("aria-selected", String(j === k));
+    b.tabIndex = j === k ? 0 : -1;
+  });
+  if (focus) $(TABS[k].tab).focus();
+  setReady(anyReady);
+  if (k === 0) layout();
+}
+TABS.forEach((t, k) => {
+  const b = $(t.tab);
+  b.addEventListener("click", () => selectTab(k));
+  b.addEventListener("keydown", (ev) => {
+    const n = TABS.length;
+    const to = ev.key === "ArrowRight" ? (k + 1) % n : ev.key === "ArrowLeft" ? (k + n - 1) % n : ev.key === "Home" ? 0 : ev.key === "End" ? n - 1 : -1;
+    if (to >= 0) { ev.preventDefault(); selectTab(to, true); }
+  });
+});
+
+/** Files, databases, offsets or J1939 reading changed: the open tab asks the worker again (others when shown). */
+let viewsTimer = 0;
+function viewsChanged(): void {
+  clearTimeout(viewsTimer);
+  viewsTimer = window.setTimeout(() => { plots.dataChanged(); convert.dataChanged(); diag.dataChanged(); }, 250);
+}
 
 setGridClasses();
 updateMemLine();

@@ -1,9 +1,11 @@
 ---
-// The tool page: Files, Databases and Project panels, and the trace. Files are read by a background worker inside this page; see ../web/main.ts.
+// The tool page: Files, Databases and Project panels, then the views (tabs): Trace, Plots, Diagnostics and Convert. Files are read by a background worker inside this page; see ../web/main.ts.
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
 import { CSP } from "../web/csp.ts";
 import { DEFAULT_BUDGET } from "../web/store.ts";
+import { DEFAULT_DM1_GAP_NS } from "../web/faults.ts";
+import { DEFAULT_CYCLE_MULTIPLE } from "../web/health.ts";
 import css from "../web/style.css?raw";
 const base = import.meta.env.BASE_URL;
 const methods = `${base}tools/can-data-analysis/methods/`;
@@ -14,8 +16,8 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
 <ToolLayout slug="can-data-analysis" page="index">
   {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
   <h1>CAN data analysis</h1>
-  <p class="lede">Open CAN bus log files and look through every frame, in time order or one row per identifier, with signals decoded from DBC files or your own J1939 Digital Annex. On J1939 channels it shows each frame's PGN and addresses, rebuilds transport sessions, and reads DM1 and DM2 fault codes and address claims. Your files are read inside this page and never uploaded.</p>
-  <Caveat kind="alpha">Under development: plots, diagnostics over time and conversion come later. Keep your original files and check results against another tool before relying on them. See <a href={methods}>Methods and limits</a>.</Caveat>
+  <p class="lede">Open CAN bus log files and look through every frame, in time order or one row per identifier, with signals decoded from DBC files or your own J1939 Digital Annex. Plot signals, list fault codes from J1939 DM1 and DM2 and check the bus, convert logs to another format, and export signals to CSV or Excel. Your files are read inside this page and never uploaded.</p>
+  <Caveat kind="alpha">Under development. Keep your original files and check results against another tool before relying on them. See <a href={methods}>Methods and limits</a>.</Caveat>
   <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
 
   <section class="panel" id="filesPanel" aria-labelledby="filesH">
@@ -68,7 +70,14 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
     <div class="small" id="projNeeds"></div>
   </section>
 
-  <section class="panel can-wide" id="tracePanel" aria-labelledby="traceH" hidden>
+  <div class="tabs can-wide" id="tabs" role="tablist" aria-label="Views of the open files" hidden>
+    <button type="button" role="tab" id="tab-trace" aria-controls="tracePanel" aria-selected="true">Trace</button>
+    <button type="button" role="tab" id="tab-plots" aria-controls="plotsPanel" aria-selected="false" tabindex="-1">Plots</button>
+    <button type="button" role="tab" id="tab-diag" aria-controls="diagPanel" aria-selected="false" tabindex="-1">Diagnostics</button>
+    <button type="button" role="tab" id="tab-conv" aria-controls="convPanel" aria-selected="false" tabindex="-1">Convert</button>
+  </div>
+
+  <section class="panel can-wide" id="tracePanel" role="tabpanel" aria-labelledby="traceH" hidden>
     <h2 id="traceH">Trace</h2>
     <p class="notice" id="tzNote" role="status" hidden></p>
     <div class="tbar" role="toolbar" aria-label="Trace view">
@@ -188,6 +197,151 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
       <summary>Address claims (J1939) <span class="summary-note" id="claimsNote"></span></summary>
       <div class="details-body sans small" id="claimsBody"></div>
     </details>
+  </section>
+
+  <section class="panel can-wide" id="plotsPanel" role="tabpanel" aria-labelledby="plotsH" hidden>
+    <h2 id="plotsH">Plots</h2>
+    <p class="small muted sans">Signals come from the messages your files' frames match in the loaded databases, with each channel's matching: on channels matched by PGN (J1939) each source address is its own signal. Times are on one line for all open files, as in the trace's "All files, merged by time".</p>
+    <div class="plots-layout">
+      <div class="picker" id="plotPicker">
+        <label class="sans small" for="sigSearch">Find a signal</label>
+        <input id="sigSearch" type="search" spellcheck="false" autocomplete="off" placeholder="message or signal name" />
+        <label class="sans small">Add to <select id="sigTarget"></select></label>
+        <p class="small muted sans" id="sigNote" role="status"></p>
+        <ul class="siglist" id="sigList" aria-label="Signals: press Enter or click to add, or drag onto a plot"></ul>
+      </div>
+      <div class="plotarea">
+        <div class="tbar" role="toolbar" aria-label="Plot view">
+          <div class="grp segmented" role="radiogroup" aria-label="Plot type">
+            <label><input type="radio" name="plotKind" value="time" checked /><span>Against time</span></label>
+            <label><input type="radio" name="plotKind" value="xy" /><span>XY</span></label>
+          </div>
+          <div class="grp">
+            <button type="button" id="plotFit">Fit all</button>
+            <button type="button" id="plotIn" aria-label="Zoom in">Zoom in</button>
+            <button type="button" id="plotOut" aria-label="Zoom out">Zoom out</button>
+          </div>
+          <label class="grp">Time <select id="plotTime"><option value="rel">Seconds from the start</option><option value="abs">Clock as recorded</option></select></label>
+          <div class="grp segmented" role="radiogroup" aria-label="Dragging on the plot">
+            <label><input type="radio" name="plotDrag" value="pan" checked /><span>Drag pans</span></label>
+            <label><input type="radio" name="plotDrag" value="box" /><span>Drag zooms to a box</span></label>
+          </div>
+          <div class="grp segmented" role="radiogroup" aria-label="A click places">
+            <label><input type="radio" name="plotCur" value="a" checked /><span>Click sets cursor A</span></label>
+            <label><input type="radio" name="plotCur" value="b" /><span>cursor B</span></label>
+          </div>
+          <button type="button" id="plotClearCur">Clear cursors</button>
+        </div>
+        <div class="tbar" id="xyBar" role="toolbar" aria-label="XY plot" hidden>
+          <label class="grp">X <select id="xySel"></select></label>
+          <label class="grp">Y <select id="ySel"></select></label>
+          <label class="grp">One point per sample of <select id="xyBase"><option value="x">X</option><option value="y">Y</option></select></label>
+          <label class="grp">paired with <select id="xyRule"><option value="previous">the other's last sample at or before</option><option value="nearest">the other's nearest sample</option></select></label>
+          <label class="grp">no more than <input id="xyAge" type="number" min="0" step="any" placeholder="any" /> s apart</label>
+          <label class="grp"><input type="checkbox" id="xyLines" /> Join points</label>
+        </div>
+        <p class="small muted sans">Mouse wheel zooms the time axis; drag pans (or zooms to a box); a click places a cursor. With the plot selected: arrow keys pan, + and − zoom, 0 fits all, A and B place a cursor at the middle. Lines hold each value until the next sample, as the bus carried it; for each pixel column the lowest and highest real sample are drawn, so peaks show and nothing is made up.</p>
+        <div class="canvaswrap" id="plotWrap">
+          <canvas id="plotCanvas" tabindex="0" role="img" aria-label="Plot of the chosen signals; the cursor table below gives their values"></canvas>
+          <p class="plotempty sans muted" id="plotEmpty">Choose signals on the left: click one, press Enter on it, or drag it onto a plot.</p>
+        </div>
+        <div class="newpanel sans small" id="newPanelDrop" aria-hidden="true">Drop a signal here for a new plot</div>
+        <p class="small sans" id="plotHover" aria-live="polite"></p>
+        <ul class="small sans plotmsgs" id="plotMsgs"></ul>
+        <div class="tablewrap"><table class="small sans data" id="cursorTable" aria-label="Values at the cursors"></table></div>
+        <div id="panelList" class="sans small"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel can-wide" id="diagPanel" role="tabpanel" aria-labelledby="diagH" hidden>
+    <h2 id="diagH">Diagnostics</h2>
+    <Caveat kind="unverified">DM1 and DM2 are read by rules from open descriptions (CSS Electronics' J1939-73 guide, the Linux kernel's J1939 documentation, pretty_j1939), not from the SAE standards, which this project has not read. Not yet checked against the SAE standard. See <a href={methods}>Methods and limits</a>.</Caveat>
+    <div class="tbar sans" role="group" aria-label="Diagnostics settings">
+      <label class="grp"><input type="checkbox" id="diagJAll" /> Read every channel as J1939</label>
+      <label class="grp">DM1 silence after <input id="diagGap" type="number" min="0.001" step="any" value={DEFAULT_DM1_GAP_NS / 1e9} /> s</label>
+      <label class="grp">Gap: cycle time × <input id="diagMult" type="number" min="0.001" step="any" value={DEFAULT_CYCLE_MULTIPLE} /></label>
+      <label class="grp">or your threshold <input id="diagUserGap" type="number" min="0" step="any" placeholder="none" /> s</label>
+      <label class="grp"><input type="checkbox" id="diagUserOver" /> use yours even where a database gives a cycle time</label>
+      <label class="grp">Bit rate <input id="diagRate" type="number" min="1" step="any" placeholder="none" /> kbit/s</label>
+      <button type="button" id="diagRun" class="primary">Compute again</button>
+    </div>
+    <p class="small muted sans">DM1 and DM2 are read on channels matched by PGN (Databases, Channels), or on every channel with the box above ticked. Times are seconds from the start, on the same line as the plots.</p>
+    <p class="small sans" id="diagStatus" role="status"></p>
+    <div id="diagFaults"></div>
+    <details id="faultText" class="sans">
+      <summary>Fault texts <span class="summary-note" id="ftNote">built-in FMI words only</span></summary>
+      <div class="details-body small">
+        <p>A fault code's words come from, in order: a row of your table for that source address; a row with no source address; otherwise the SPN's name from a loaded database (a signal with the attribute SPN) and the tool's own short words for the FMI. Your table is kept in this page only; save it as CSV to keep it. Columns: source address (optional), SPN, FMI, text, note.</p>
+        <div class="row">
+          <label class="button">Load CSV<input id="ftLoad" class="sr-only" type="file" accept=".csv,text/csv" /></label>
+          <button type="button" id="ftSave">Save as CSV</button>
+          <button type="button" id="ftAdd">Add a row</button>
+        </div>
+        <p id="ftStatus" role="status"></p>
+        <div class="tablewrap"><table class="data" id="ftTable" aria-label="Your fault texts"></table></div>
+      </div>
+    </details>
+    <div id="diagHealth"></div>
+  </section>
+
+  <section class="panel can-wide" id="convPanel" role="tabpanel" aria-labelledby="convH" hidden>
+    <h2 id="convH">Convert</h2>
+    <h3>Log file to another format</h3>
+    <Caveat kind="unverified">The files are written by this tool's own code from published format facts. Not yet checked by opening them in Vector's or PEAK's own tools. Keep your original files.</Caveat>
+    <div class="cgrid sans small">
+      <span class="lab">Files</span><div class="opts" id="cvFiles"></div>
+      <label class="lab" for="cvFormat">Format</label>
+      <div class="opts"><select id="cvFormat"></select> <label id="cvCompressWrap"><input type="checkbox" id="cvCompress" checked /> Pack the BLF containers (zlib)</label></div>
+      <span class="lab">Channels</span><div class="opts" id="cvChans"></div>
+      <span class="lab">Time (s)</span>
+      <div class="opts"><label>from <input id="cvFrom" type="number" step="any" /></label><label>to <input id="cvTo" type="number" step="any" /></label><span class="muted">seconds from the start; empty = all</span></div>
+      <label class="lab" for="cvIds">Identifiers</label>
+      <div class="opts">
+        <input id="cvIds" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. 123, 100-1FF, 18FEF100" />
+        <label><input type="radio" name="cvIdMode" value="include" checked /> Only these</label>
+        <label><input type="radio" name="cvIdMode" value="exclude" /> All but these</label>
+      </div>
+    </div>
+    <p class="small muted sans">Hexadecimal, as in the trace's filter. Events (error details, controller states, statistics, comments) and J1939 transport sessions are not frames and are not written; the result counts them. A session's own TP.CM and TP.DT frames are written.</p>
+    <div class="row sans"><button type="button" id="cvRun" class="primary">Convert</button> <button type="button" id="cvCancel" hidden>Cancel</button> <progress id="cvProg" max="1" value="0" hidden></progress> <span id="cvErr" class="err small" role="alert"></span></div>
+    <div id="cvResult" class="sans small" aria-live="polite"></div>
+
+    <h3>Signals to CSV or Excel</h3>
+    <div class="exp-layout">
+      <div class="picker">
+        <label class="sans small" for="exSearch">Find a signal</label>
+        <input id="exSearch" type="search" spellcheck="false" autocomplete="off" placeholder="message or signal name" />
+        <p class="small muted sans" id="exNote"></p>
+        <ul class="siglist" id="exList" aria-label="Signals: press Enter or click to add to the export"></ul>
+      </div>
+      <div class="sans small">
+        <p><strong>Chosen signals</strong> <button type="button" id="exFromPlots">Add the plotted signals</button> <button type="button" id="exClear">Clear</button></p>
+        <ul class="chosen" id="exChosen"></ul>
+        <div class="cgrid">
+          <span class="lab">Format</span>
+          <div class="opts"><label><input type="radio" name="exFmt" value="csv" checked /> CSV (a .zip with one file per table and about.csv)</label><label><input type="radio" name="exFmt" value="xlsx" /> Excel (.xlsx)</label></div>
+          <span class="lab">Layout</span>
+          <div class="opts"><label><input type="radio" name="exLayout" value="own" checked /> One table per message, each on its own time stamps (nothing resampled)</label><label><input type="radio" name="exLayout" value="common" /> One table on a common time base</label></div>
+          <span class="lab exCommon" hidden>Time base</span>
+          <div class="opts exCommon" hidden><label><input type="radio" name="exBase" value="updates" checked /> every instant at which a chosen signal has a sample</label><label><input type="radio" name="exBase" value="step" /> a fixed step of <input id="exStep" type="number" min="0" step="any" value="0.1" /> s</label></div>
+          <label class="lab exCommon" for="exFill" hidden>Fill</label>
+          <div class="opts exCommon" hidden>
+            <select id="exFill"><option value="previous">Previous value (the latest sample at or before)</option><option value="nearest">Nearest sample</option><option value="linear">Linear between samples</option></select>
+            <label>Maximum age <input id="exAge" type="number" min="0" step="any" placeholder="none" /> s</label>
+          </div>
+          <p class="help muted exCommon" hidden>Values on a common time base are filled, not measured; the method is written in the export. One-bit, whole-number and value-table signals take the previous value only. A row before a signal's first sample is empty, and so is a held value older than the maximum age.</p>
+          <span class="lab">Time column</span>
+          <div class="opts"><label><input type="radio" name="exTime" value="seconds" checked /> seconds from the start</label><label><input type="radio" name="exTime" value="datetime" /> date and time as recorded</label></div>
+          <span class="lab">Excel rows</span>
+          <div class="opts"><label><input type="radio" name="exMany" value="split" checked /> a table too long for one sheet goes on to further sheets</label><label><input type="radio" name="exMany" value="stop" /> stop instead</label></div>
+          <span class="lab">Value tables</span>
+          <div class="opts"><label><input type="checkbox" id="exText" /> Add a text column after each signal with a value table (the numbers stay)</label></div>
+        </div>
+        <div class="row"><button type="button" id="exCheck">Check the size</button> <button type="button" id="exRun" class="primary">Export</button> <button type="button" id="exCancel" hidden>Cancel</button> <span id="exErr" class="err" role="alert"></span></div>
+        <div id="exResult" aria-live="polite"></div>
+      </div>
+    </div>
   </section>
 
   <script>
