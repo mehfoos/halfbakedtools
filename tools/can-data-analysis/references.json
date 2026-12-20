@@ -153,6 +153,23 @@
           "pending": true
         }
       ]
+    },
+    {
+      "id": "rfc1950",
+      "pre": "P. Deutsch and J.-L. Gailly,",
+      "title": "ZLIB Compressed Data Format Specification version 3.3",
+      "style": "quoted",
+      "post": "RFC 1950, IETF, May 1996.",
+      "url": "https://www.rfc-editor.org/rfc/rfc1950",
+      "licence": "IETF RFC; free to read",
+      "usedFor": "The zlib stream layout and its Adler-32 check value, used to report damaged BLF containers",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_rfc1950.txt",
+          "pending": true
+        }
+      ]
     }
   ]
 }
