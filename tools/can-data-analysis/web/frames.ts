@@ -6,7 +6,8 @@
 //
 // Times: `t` is nanoseconds from the file's own time zero, as a 64-bit float (exact to 2^53 ns, about 104 days).
 // The time zero is whatever the file counts from (ASC and TRC: start of measurement; BLF: the time stamps' origin;
-// candump: the whole second of the first frame, so that nanoseconds stay exact; FileInfo.start gives that second).
+// candump: the whole second of the first frame, so that nanoseconds stay exact; FileInfo.start gives that second;
+// a candump -tz file, whose times count from candump's first frame, keeps them as written).
 // FileInfo.start says how that zero maps to a calendar time, when the file says.
 // Error frames: when the format records no identifier for an error frame, `id` is 0 and the views show no identifier.
 

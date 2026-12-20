@@ -68,8 +68,9 @@ test("candump: same result in one piece, byte by byte and split at every positio
 test("candump: CRLF line ends and no final line break", () => {
   const { out } = run(["(1.000000) vcan0 001#8D00\r\n(2.000000) vcan0 002#"]);
   same(out, [
-    { t: 0, id: 1, ch: 1, flags: 0, dlc: 2, data: [0x8d, 0] },
-    { t: 1e9, id: 2, ch: 1, flags: 0, dlc: 0, data: [] },
+    // Relative (-tz) times are kept as written.
+    { t: 1e9, id: 1, ch: 1, flags: 0, dlc: 2, data: [0x8d, 0] },
+    { t: 2e9, id: 2, ch: 1, flags: 0, dlc: 0, data: [] },
   ]);
 });
 
@@ -117,12 +118,23 @@ test("candump: a log made with -tz (seconds under 10 digits) counts from its fir
   const { out, info } = readAll("(000.000000) can0 123#11\n(001.500000000) can0 124#\n(1234.000001) can0 125#\n");
   same(info, {
     format: "candump", version: "", start: null, resolutionNs: 1,
-    notes: [["Channel 1", "can0"], ["Time stamps", "times count from the first frame; no calendar time in the file (its seconds have " +
+    notes: [["Channel 1", "can0"], ["Time stamps", "times as written, counting from the first frame candump recorded; no calendar time in the file (its seconds have " +
       "fewer than 10 digits; candump writes 10 for times since the Unix epoch, candump.c:234-244, 264-283)"]],
   });
   same(out.map((o) => (o as { t: number }).t), [0, 1.5e9, 1234000001000]);
   // 10 digits, even at 1970 (a device whose clock was not set): a time since the epoch
   same(readAll("(0000000012.000001) can0 123#\n").info?.start, { text: "Unix epoch + 12 s", ms: 12000, utc: true });
+});
+
+test("candump: a -tz file whose first frame is not at 0 s keeps its times as written", () => {
+  // Hand-typed: a piece cut from a longer -tz log. Its first frame is 13.2 s after candump started, not 0.2 s.
+  const { out, info } = readAll("(013.200000) can0 123#11\n(014.000001) can0 124#\n");
+  same(info?.start, null);
+  same(out.map((o) => (o as { t: number }).t), [13.2e9, 14000001000]);
+  // A file with epoch times still counts from the whole second of its first frame (start says which second).
+  const e = readAll("(1700000013.200000) can0 123#11\n");
+  same(e.out.map((o) => (o as { t: number }).t), [0.2e9]);
+  same(e.info?.start, { text: "Unix epoch + 1700000013 s", ms: 1700000013000, utc: true });
 });
 
 test("candump: times beyond 2^53 ns from the first whole second are skipped and counted", () => {

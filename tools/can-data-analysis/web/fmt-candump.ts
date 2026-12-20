@@ -134,7 +134,7 @@ export const readCandump: ReaderFactory = (sink: ReadSink) => {
   const sendInfo = () => {
     const notes: [string, string][] = names.map((nm, k): [string, string] => [`Channel ${k + 1}`, nm]);
     if (fromFirstFrame) {
-      notes.push(["Time stamps", "times count from the first frame; no calendar time in the file (its seconds have " +
+      notes.push(["Time stamps", "times as written, counting from the first frame candump recorded; no calendar time in the file (its seconds have " +
         "fewer than 10 digits; candump writes 10 for times since the Unix epoch, candump.c:234-244, 264-283)"]);
     }
     const info: FileInfo = {
@@ -176,7 +176,10 @@ export const readCandump: ReaderFactory = (sink: ReadSink) => {
     if ("skip" in p) return skip(p.skip);
 
     const sec = Number(m[1]);
-    if (baseSec === null) { baseSec = sec; fromFirstFrame = m[1].length < 10; }
+    // Times since the epoch count from the whole second of the first frame (see sendInfo). A -tz file's times already
+    // count from candump's first frame, so they are kept as written (time zero = 0 s): a file cut from a longer
+    // -tz log, whose first line says 13.2 s, keeps 13.2 s.
+    if (baseSec === null) { fromFirstFrame = m[1].length < 10; baseSec = fromFirstFrame ? 0 : sec; }
     const t = (sec - baseSec) * 1e9 + Number(m[2].padEnd(9, "0"));
     if (!Number.isSafeInteger(t)) return skip("time more than 104 days from the file's time zero");
     let changed = !infoSent;
