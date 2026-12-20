@@ -204,6 +204,14 @@ function floatText(x: number): string {
   return Object.is(x, -0) ? "-0" : String(x);
 }
 
+/**
+ * Whether the 64-bit float x, made from the exact whole number e, differs from it. A value beyond the float range is
+ * Infinity: not compared here (BigInt(Infinity) throws); the caller then reports it as too large.
+ */
+function roundedFrom(x: number, e: bigint): boolean {
+  return Number.isFinite(x) && BigInt(x) !== e;
+}
+
 function decodeOne(p: SigPlan, data: Uint8Array, have: number, out: DecodedSignal[], extraNote: string): void {
   const sig = p.sig;
   if (p.firstByte < 0) {
@@ -232,7 +240,7 @@ function decodeOne(p: SigPlan, data: Uint8Array, have: number, out: DecodedSigna
         else {
           const e = BigInt(r) * p.factorBig + p.offsetBig;
           phys = Number(e);
-          if (BigInt(phys) !== e) note = NOTE_PHYS_BIG;
+          if (roundedFrom(phys, e)) note = NOTE_PHYS_BIG;
         }
       } else {
         // Python: int * float converts the int to a float first (exact here, |r| < 2^53); an int factor multiplies
@@ -243,7 +251,7 @@ function decodeOne(p: SigPlan, data: Uint8Array, have: number, out: DecodedSigna
           else {
             const e = BigInt(r) * p.factorBig;
             const mn = Number(e);
-            if (BigInt(mn) !== e) note = NOTE_PHYS_BIG;
+            if (roundedFrom(mn, e)) note = NOTE_PHYS_BIG;
             phys = mn + p.offset;
           }
         } else phys = r * p.factor + p.offset;
@@ -256,12 +264,12 @@ function decodeOne(p: SigPlan, data: Uint8Array, have: number, out: DecodedSigna
       else if (p.conv === CONV_INTEGER) {
         const e = r * p.factorBig + p.offsetBig;
         phys = Number(e);
-        if (!note && BigInt(phys) !== e) note = NOTE_PHYS_BIG;
+        if (!note && roundedFrom(phys, e)) note = NOTE_PHYS_BIG;
       } else {
         if (p.factorIsInt) {
           const m = r * p.factorBig;
           const mn = Number(m);
-          if (!note && BigInt(mn) !== m) note = NOTE_PHYS_BIG;
+          if (!note && roundedFrom(mn, m)) note = NOTE_PHYS_BIG;
           phys = mn + p.offset;
         } else phys = Number(r) * p.factor + p.offset;
         if (!note && Math.abs(phys) > 2 ** 53) note = NOTE_PHYS_BIG_MAY;

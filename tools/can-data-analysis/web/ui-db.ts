@@ -50,9 +50,9 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
       <div class="dprob"></div>
       <div class="dsave">
         ${annex ? `<h4 class="dsaveh">Convert this Digital Annex to a DBC</h4>
-        <p class="small">Writes the PGNs and SPNs this tool decodes from your sheet as a DBC file, made here in the page and saved only to your computer. <strong>The DBC file holds content from your own copy of the SAE J1939 Digital Annex, so it is covered by your SAE licence terms</strong>, like the spreadsheet itself. Rows the tool does not decode are not in it; the report says which.</p>` : ""}
+        <p class="small">Writes the PGNs and SPNs this tool decodes from your sheet as a DBC file, made here in the page and saved only to your computer. <strong>The DBC file holds content from your own copy of the SAE J1939 Digital Annex, so it is covered by your SAE licence terms</strong>, like the spreadsheet itself. Rows the tool does not decode are not in it: the report counts them by reason, and the list "Not decodable from this sheet" above names them with the reason (an SPN listed twice with the same cells is in the file once).</p>` : ""}
         <div class="frow"><button type="button" class="dsavebtn" disabled>Save as DBC</button>
-          <label class="small">Encoding of the saved file <select class="dsaveenc"><option value="windows-1252">Windows-1252 (as cantools writes DBC files)</option><option value="utf-8">UTF-8</option></select></label></div>
+          <label class="small">Encoding of the saved file <select class="dsaveenc"><option value="windows-1252">Windows-1252 (as cantools writes DBC files)</option><option value="utf-8">UTF-8 (then open it as UTF-8: the file does not say so itself)</option></select></label></div>
         <div class="dsaveout" aria-live="polite"></div>
       </div>
       </div>`;

@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { zipSync, strToU8 } from "fflate";
-import { writeDbc, writeDbcReport, encodeDbc, dbcName, dbcNames, reportText } from "./dbc-write.ts";
+import { writeDbc, writeDbcReport, encodeDbc, dbcName, dbcNames, reportText, NAME_ATTR } from "./dbc-write.ts";
 import { parseDbc } from "./dbc.ts";
 import { decodeMessage } from "./decode.ts";
 import { readDigitalAnnex } from "./annex.ts";
@@ -19,14 +19,22 @@ const dbOf = (o: Partial<Database>): Database => ({
   attrDefs: {}, attrs: {}, problems: [], ...o,
 });
 
-/** Everything a DBC file holds, in a form two Databases can be compared in: names by their long name, attribute
- *  values equal to their default left out (the Database holds values after defaults), line numbers left out. */
-function held(db: Database, reportPrefix = "") {
-  const LONG = new Set(["SystemSignalLongSymbol", "SystemMessageLongSymbol", "SystemNodeLongSymbol"]);
+/** The name an item had before writing: the writer's *NameInSource attribute, else its long name, else its name. A
+ *  Digital Annex message's long name is its group label, which the writer keeps only in the Label attribute. */
+const nameOf = (x: { name: string; longName?: string; attrs?: Record<string, string | number> }, useLong = true): string => {
+  const before = x.attrs?.[NAME_ATTR.signal] ?? x.attrs?.[NAME_ATTR.message];
+  return before !== undefined && before !== "" ? String(before) : (useLong ? x.longName : undefined) ?? x.name;
+};
+
+/** Everything a DBC file holds, in a form two Databases can be compared in: names as before writing (nameOf),
+ *  attribute values equal to their default left out (the Database holds values after defaults), line numbers left
+ *  out. */
+function held(db: Database, reportPrefix = "", source: "dbc" | "annex" = "dbc") {
+  const LONG = new Set(["SystemSignalLongSymbol", "SystemMessageLongSymbol", "SystemNodeLongSymbol", NAME_ATTR.signal, NAME_ATTR.message]);
   const attrs = (a: Record<string, string | number>, drop: string[] = []) => Object.fromEntries(Object.keys(a).sort()
     .filter((k) => !LONG.has(k) && !drop.includes(k) && !(db.attrDefs[k]?.default !== undefined && a[k] === db.attrDefs[k].default))
     .map((k) => [k, a[k]]));
-  const nm = (x: { name: string; longName?: string }) => x.longName ?? x.name;
+  const nm = (x: { name: string; longName?: string; attrs?: Record<string, string | number> }) => nameOf(x);
   const sg = (m: { signals: DbSignal[] }, s: DbSignal) => ({
     name: nm(s), startBit: s.startBit, length: s.length, byteOrder: s.byteOrder, signed: s.signed, valueType: s.valueType,
     factor: s.factor, offset: s.offset, min: s.min, max: s.max, unit: s.unit, receivers: s.receivers, mux: s.mux,
@@ -38,7 +46,7 @@ function held(db: Database, reportPrefix = "") {
   return JSON.parse(JSON.stringify({
     version: db.version, nodes: db.nodes, valueTables: Object.values(db.valueTables), attrs: attrs(db.attrs), comment,
     messages: db.messages.map((m: DbMessage) => ({
-      id: m.id, ext: m.ext, name: nm(m), length: m.length, sender: m.sender, comment: m.comment, frameFormat: m.frameFormat,
+      id: m.id, ext: m.ext, name: nameOf(m, source !== "annex"), length: m.length, sender: m.sender, comment: m.comment, frameFormat: m.frameFormat,
       cycleTimeMs: m.cycleTimeMs, attrs: attrs(m.attrs, ["VFrameFormat", "GenMsgCycleTime"]), signals: m.signals.map((s) => sg(m, s)),
     })),
     unassigned: db.unassigned.map((s) => sg({ signals: db.unassigned }, s)),
@@ -50,9 +58,9 @@ function roundTrip(db: Database, source: "dbc" | "annex" = "dbc", notHeld?: (h: 
   const w = writeDbcReport(db, { source });
   const back = parseDbc(encodeDbc(w.text), "back.dbc");
   assert.deepEqual(back.problems, [], "the written file reads back without problems");
-  const want = held(db);
+  const want = held(db, "", source);
   notHeld?.(want);
-  assert.deepEqual(held(back, reportText(db, w.report, source)), want);
+  assert.deepEqual(held(back, reportText(db, w.report, source), source), want);
   return back;
 }
 
@@ -63,10 +71,10 @@ function sameDecoding(a: Database, b: Database): number {
   a.messages.forEach((m, i) => {
     for (let k = 0; k < 50; k++) {
       const data = new Uint8Array(Math.max(m.length, 1)).map(rnd);
-      // Signals by their long name (the name before any change), as the tool shows them.
+      // Signals by their name before any change.
       const named = (msg: DbMessage, out: ReturnType<typeof decodeMessage>) => out.map((d) => {
         const g = msg.signals.find((x) => x.name === d.name);
-        return { ...d, name: g?.longName ?? d.name };
+        return { ...d, name: g ? nameOf(g) : d.name };
       });
       assert.deepEqual(named(b.messages[i], decodeMessage(b.messages[i], data, m.length)), named(m, decodeMessage(m, data, m.length)), `${m.name} ${data}`);
       n++;
@@ -106,7 +114,7 @@ const SMALL = dbOf({
         sig({ name: "Temp", startBit: 31, length: 8, byteOrder: "motorola", signed: true, offset: -40, offsetText: "-40", min: -40, max: 87, unit: "°C" }),
       ] },
     { id: 0x18ff1000, ext: true, name: "Cruise", length: 8, sender: "", line: 0, attrs: {}, frameFormat: "J1939PG",
-      signals: [sig({ name: "Ratio", startBit: 0, length: 32, valueType: "float32", attrs: { SPN: 600084 } })] },
+      signals: [sig({ name: "Ratio", startBit: 0, length: 32, valueType: "float32", attrs: { SPN: 500084 } })] },
   ],
   valueTables: { "On off": [["1", "On"], ["0", "Off"]] },
   attrDefs: { GenMsgCycleTime: { object: "BO_", type: "INT", range: ["0", "65535"], default: 0 } },
@@ -132,25 +140,26 @@ const SMALL_TEXT = [
   "", "", "", "",
   'CM_ "Written by the CAN data analysis tool of halfbakedtools.com from small.dbc.',
   "Messages: 2. Signals: 4.",
-  "Names changed to fit DBC names (ASCII letters, digits and _, not starting with a digit, at most 32 characters, unique): 3. The name before is kept in the attributes SystemMessageLongSymbol, SystemSignalLongSymbol and SystemNodeLongSymbol (value tables have no such attribute).",
-  "Everything the tool read is in this file.",
+  "Names changed to fit DBC names (ASCII letters, digits and _, not starting with a digit, at most 32 characters, unique): 3. A name cut to 32 characters keeps its full DBC name in SystemMessageLongSymbol or SystemSignalLongSymbol (not a multiplexor); a message or signal name that changed otherwise is kept as it was in MessageNameInSource or SignalNameInSource; a node's name before is kept in SystemNodeLongSymbol; value tables have no such attribute.",
+  "Everything the tool kept from the source is in this file.",
+  "End of the report of the CAN data analysis tool.",
   '";',
   'CM_ BO_ 291 "Made-up \\"status\\"";',
   'CM_ SG_ 291 Speed "Two',
   'lines";',
   'BA_DEF_ BO_  "GenMsgCycleTime" INT 0 65535;',
   'BA_DEF_ BU_  "SystemNodeLongSymbol" STRING ;',
-  'BA_DEF_ BO_  "SystemMessageLongSymbol" STRING ;',
+  'BA_DEF_ BO_  "MessageNameInSource" STRING ;',
   'BA_DEF_ BO_  "VFrameFormat" ENUM  "StandardCAN","ExtendedCAN","reserved","J1939PG","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","reserved","StandardCAN_FD","ExtendedCAN_FD";',
   'BA_DEF_ SG_  "SPN" INT 0 524287;',
   'BA_DEF_DEF_  "GenMsgCycleTime" 0;',
   'BA_DEF_DEF_  "SystemNodeLongSymbol" "";',
-  'BA_DEF_DEF_  "SystemMessageLongSymbol" "";',
+  'BA_DEF_DEF_  "MessageNameInSource" "";',
   'BA_ "SystemNodeLongSymbol" BU_ Engine_ECU "Engine ECU";',
   'BA_ "GenMsgCycleTime" BO_ 291 100;',
-  'BA_ "SystemMessageLongSymbol" BO_ 291 "Engine status";',
+  'BA_ "MessageNameInSource" BO_ 291 "Engine status";',
   'BA_ "VFrameFormat" BO_ 2566852608 3;',
-  'BA_ "SPN" SG_ 2566852608 Ratio 600084;',
+  'BA_ "SPN" SG_ 2566852608 Ratio 500084;',
   'VAL_ 291 Mode 0 "Off" 1 "On" ;',
   "SIG_VALTYPE_ 2566852608 Ratio : 1;",
   "", "", "",
@@ -160,10 +169,11 @@ test("writer: a small made-up Database gives exactly the text typed here", () =>
   assert.equal(writeDbc(SMALL), SMALL_TEXT);
 });
 
-test("writer: the small Database reads back the same (names by their long name)", () => {
+test("writer: the small Database reads back the same (names as before writing)", () => {
   const back = roundTrip(SMALL);
   assert.equal(back.messages[0].name, "Engine_status");
-  assert.equal(back.messages[0].longName, "Engine status");
+  assert.equal(back.messages[0].longName, undefined, "text that is not a DBC name is never a long symbol");
+  assert.equal(back.messages[0].attrs[NAME_ATTR.message], "Engine status");
   assert.deepEqual(back.nodes, ["Engine ECU", "Dash"]); // node long names replace the short ones when read
   assert.equal(back.messages[1].frameFormat, "J1939PG");
   assert.equal(back.messages[0].frameFormat, undefined, "no frame format is made up for a message that had none");
@@ -261,7 +271,7 @@ test("writer: a made-up DBC with most statements reads back the same and decodes
   assert.match(w1, / SG_ Temp : 23\|8@0- \(1E-001,-40\)/, "factor and offset exactly as read");
 });
 
-test("writer: names that need changing keep the name before as the long name, and references follow them", () => {
+test("writer: names that need changing keep the name before, and references follow them", () => {
   const db = dbOf({
     nodes: ["ECU"],
     messages: [{ id: 1, ext: false, name: "Two words", length: 8, sender: "ECU", line: 0, attrs: {}, signals: [
@@ -276,8 +286,8 @@ test("writer: names that need changing keep the name before as the long name, an
   assert.match(w.text, /\r\nSG_MUL_VAL_ 1 Dup Sel_ector 1-2;\r\n/);
   assert.match(w.text, /\r\nCM_ SG_ 1 Dup_2 "second of the same name";\r\n/);
   const back = roundTrip(db);
-  assert.deepEqual(back.messages[0].signals.map((s) => [s.name, s.longName]),
-    [["Sel_ector", "Sel ector"], ["Dup", undefined], ["Dup_2", "Dup"], ["a".repeat(32), "a".repeat(40)]]);
+  assert.deepEqual(back.messages[0].signals.map((s) => [s.name, s.longName, s.attrs[NAME_ATTR.signal] || undefined]),
+    [["Sel_ector", undefined, "Sel ector"], ["Dup", undefined, undefined], ["Dup_2", undefined, "Dup"], ["a".repeat(32), "a".repeat(40), undefined]]);
 });
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -390,18 +400,251 @@ test("annex: a made-up Digital Annex becomes a DBC that decodes the same; the re
   assert.deepEqual(w.report.notHeld.map((x) => `${x.what}: ${x.count}`), [
     "Rows or SPNs of the Digital Annex this tool does not decode (variable length): 1",
     "Cycle times that are not a whole number of milliseconds from 0 to 65535: 1",
+    // The made-up SPNs are above cantools' SPN range (INT 0 524287), so none can be taken for a real one.
+    "Attribute values outside their definition's range: 4",
   ]);
   // J1939 frame format and SPN numbers are written; every message is J1939PG, so VFrameFormat may have its default.
   assert.match(w.text, /\r\nBA_ "VFrameFormat" BO_ 2164200702 3;\r\n/);
   assert.match(w.text, /\r\nBA_ "SPN" SG_ 2164200702 SPN_600001_Made_up_alpha_speed__ 600001;\r\n/);
-  assert.match(w.text, /\r\nBA_ "SystemSignalLongSymbol" SG_ 2164200702 SPN_600001_Made_up_alpha_speed__ "SPN 600001 Made-up alpha speed \(front\)";\r\n/);
+  // The long symbol holds the full DBC name (cut to 32 above); the sheet's own text is in SignalNameInSource.
+  assert.match(w.text, /\r\nBA_ "SystemSignalLongSymbol" SG_ 2164200702 SPN_600001_Made_up_alpha_speed__ "SPN_600001_Made_up_alpha_speed__front_";\r\n/);
+  assert.match(w.text, /\r\nBA_ "SignalNameInSource" SG_ 2164200702 SPN_600001_Made_up_alpha_speed__ "SPN 600001 Made-up alpha speed \(front\)";\r\n/);
   assert.match(w.text, /\r\nBA_ "GenMsgCycleTime" BO_ 2164200702 100;\r\n/);
-  assert.equal(back.messages[0].signals[0].longName, "SPN 600001 Made-up alpha speed (front)");
+  assert.doesNotMatch(w.text, /BA_ "SystemMessageLongSymbol"/, "the group label is not a name: it is only in Label");
+  assert.match(w.text, /\r\nBA_ "Label" BO_ 2164200702 "Made-up alpha group";\r\n/);
+  assert.equal(back.messages[0].signals[0].longName, "SPN_600001_Made_up_alpha_speed__front_");
+  assert.equal(back.messages[0].signals[0].attrs[NAME_ATTR.signal], "SPN 600001 Made-up alpha speed (front)");
   assert.equal(back.messages[0].signals[0].comment, "Made-up.\nTwo lines.");
   assert.equal(back.messages[0].signals[0].attrs.SPN, 600001);
   assert.equal(back.messages[0].frameFormat, "J1939PG");
-  assert.equal(back.messages[0].longName, "Made-up alpha group");
+  assert.equal(back.messages[0].name, "MUA");
+  assert.equal(back.messages[0].longName, undefined);
   assert.equal(back.messages[1].name, "PGN_65301");
-  assert.equal(back.messages[1].longName, "PGN 65301");
+  assert.equal(back.messages[1].longName, undefined);
+  assert.equal(back.messages[1].attrs[NAME_ATTR.message], "PGN 65301");
   assert.equal(back.messages[1].cycleTimeMs, undefined);
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// Findings of the independent check of the writer (20 Dec 2026, B1 to B13): each test failed before its fix.
+
+const LINES = (text: string): string[] => text.split("\r\n");
+
+test("B1: attribute values the file gives are written even when equal to the default (cantools reads some only from BA_)", () => {
+  const db = parseDbc(strToU8(`VERSION ""
+BU_: A
+BO_ 5 M: 8 A
+ SG_ S : 0|8@1+ (1,0) [0|0] "" A
+ SG_ T : 8|8@1+ (1,0) [0|0] "" A
+BA_DEF_ "Baudrate" INT 0 1000000;
+BA_DEF_ SG_ "GenSigStartValue" INT 0 255;
+BA_DEF_ BO_ "VFrameFormat" ENUM "StandardCAN","ExtendedCAN";
+BA_DEF_DEF_ "Baudrate" 500000;
+BA_DEF_DEF_ "GenSigStartValue" 0;
+BA_DEF_DEF_ "VFrameFormat" "StandardCAN";
+BA_ "Baudrate" 500000;
+BA_ "GenSigStartValue" SG_ 5 S 0;
+BA_ "VFrameFormat" BO_ 5 0;
+`), "b1.dbc");
+  assert.deepEqual(db.problems, []);
+  const text = writeDbc(db);
+  const ba = LINES(text).filter((l) => l.startsWith("BA_ "));
+  assert.deepEqual(ba, ['BA_ "Baudrate" 500000;', 'BA_ "VFrameFormat" BO_ 5 0;', 'BA_ "GenSigStartValue" SG_ 5 S 0;'],
+    "the three values the file gives; T's start value only came from the default and is not written");
+  const back = parseDbc(encodeDbc(text), "back.dbc");
+  assert.deepEqual(back.attrsInFile, ["Baudrate"]);
+  assert.deepEqual(back.messages[0].signals.map((s) => s.attrsInFile), [["GenSigStartValue"], undefined]);
+  assert.equal(writeDbc(back, { reportComment: false }), writeDbc(db, { reportComment: false }), "stable when written again");
+});
+
+test("B2: a Digital Annex's group label is not written as a long symbol, and no long symbol holds text that is not a name", () => {
+  const book = workbook("SPNs & PGNs", [
+    HEAD,
+    ["65310", "", "Made-up shared label", "8 bytes", "", "600101", "1", "Made-up one", "1 byte", "1 count/bit", "0", "0 to 250 count", "count", ""],
+    ["65311", "", "Made-up shared label", "8 bytes", "", "600102", "1", "Made-up two", "1 byte", "1 count/bit", "0", "0 to 250 count", "count", ""],
+    ["65312", "MUSAME", "First", "8 bytes", "", "600103", "1", "Made-up three", "1 byte", "1 count/bit", "0", "0 to 250 count", "count", ""],
+    ["65313", "MUSAME", "First", "8 bytes", "", "600104", "1", "Made-up four with a name longer than thirty-two", "1 byte", "1 count/bit", "0", "0 to 250 count", "count", ""],
+  ]);
+  const a = readDigitalAnnex(book, "made-up-b2.xlsx");
+  const w = writeDbcReport(a.db, { source: "annex" });
+  const longs = LINES(w.text).filter((l) => /^BA_ "System\w+LongSymbol"/.test(l)).map((l) => /"([^"]*)";$/.exec(l)![1]);
+  assert.ok(longs.length > 0);
+  for (const t of longs) assert.match(t, /^[A-Za-z_][A-Za-z0-9_]*$/, `long symbol ${t} is a DBC name`);
+  assert.deepEqual(LINES(w.text).filter((l) => l.startsWith("BO_ ")).map((l) => l.split(" ")[2]),
+    ["PGN_65310:", "PGN_65311:", "MUSAME:", "MUSAME_2:"], "four different names");
+  assert.equal(LINES(w.text).filter((l) => l.startsWith('BA_ "Label" BO_')).length, 4);
+  const back = roundTrip(a.db, "annex");
+  // Read back, every message has a different name and long name, and the sheet's names are kept as plain text.
+  const shown = back.messages.map((m) => m.longName ?? m.name);
+  assert.equal(new Set(shown).size, 4);
+  assert.deepEqual(back.messages.map((m) => m.attrs[NAME_ATTR.message] || null), ["PGN 65310", "PGN 65311", null, "MUSAME"]);
+  assert.equal(back.messages[3].signals[0].attrs[NAME_ATTR.signal], "SPN 600104 Made-up four with a name longer than thirty-two");
+});
+
+const LONGMUX = `VERSION ""
+BU_: A
+BO_ 1 M: 8 A
+ SG_ Selector_with_a_name_longer_than_32_chars M : 0|8@1+ (1,0) [0|0] "" A
+ SG_ First m0 : 8|16@1+ (1,0) [0|0] "" A
+ SG_ Second m1 : 8|16@1+ (1,0) [0|0] "" A
+`;
+
+test("B3: a multiplexor cut to 32 characters gets no long symbol (cantools would lose its signals) and is reported", () => {
+  const db = parseDbc(strToU8(LONGMUX), "longmux.dbc");
+  const w = writeDbcReport(db);
+  assert.doesNotMatch(w.text, /BA_ "SystemSignalLongSymbol"/);
+  assert.match(w.text, /\r\nBA_ "SignalNameInSource" SG_ 1 Selector_with_a_name_longer_than "Selector_with_a_name_longer_than_32_chars";\r\n/);
+  const item = w.report.notHeld.find((x) => x.what === "Multiplexor names cut to 32 characters");
+  assert.equal(item?.count, 1);
+  const back = roundTrip(db);
+  sameDecoding(db, back);
+  // A multiplexor that has a long name in the source keeps it (the file is written as read), with a note.
+  const withLong = parseDbc(strToU8(LONGMUX.replace("BO_ 1 M: 8 A", "BO_ 1 M: 8 A") + `BA_DEF_ SG_ "SystemSignalLongSymbol" STRING;
+BA_DEF_DEF_ "SystemSignalLongSymbol" "";
+BA_ "SystemSignalLongSymbol" SG_ 1 Selector_with_a_name_longer_than_32_chars "Selector_long";
+`), "x.dbc");
+  const w2 = writeDbcReport(withLong);
+  assert.match(w2.text, /\r\nBA_ "SystemSignalLongSymbol" SG_ 1 Selector_with_a_name_longer_than "Selector_long";\r\n/);
+  assert.ok(w2.report.notes.some((n) => /^1 multiplexor with a long name in SystemSignalLongSymbol, as in the source: cantools/.test(n)));
+});
+
+test("B4: a range or factor beyond 2^53 is reported whatever the source, a Digital Annex too", () => {
+  const db = dbOf({ messages: [{ id: 0x18fe00fe, ext: true, name: "M", length: 8, sender: "", line: 0, attrs: {}, signals: [
+    sig({ name: "S", startBit: 0, length: 64, max: 2 ** 64 }),
+    sig({ name: "T", startBit: 0, length: 8, factor: 2 ** 60, factorText: String(2 ** 60) }),
+  ] }] });
+  const w = writeDbcReport(db, { source: "annex" });
+  assert.deepEqual(w.report.notHeld.map((x) => `${x.what}: ${x.count}`), ["Signal ranges beyond 2^53: 1", "Signal factors or offsets beyond 2^53: 1"]);
+  // From a DBC file the factor is written as its own text, so only the range is counted.
+  assert.deepEqual(writeDbcReport(db).report.notHeld.map((x) => `${x.what}: ${x.count}`), ["Signal ranges beyond 2^53: 1"]);
+});
+
+test("B5: problems the reader did not list are counted with their number, not as one warning written as read", () => {
+  const bad = "BO_ x M: 8 A\n".repeat(5000);
+  const unknown = Array.from({ length: 40 }, (_, i) => `CM_ SG_ 9 Nope${i} "made-up";\n`).join("");
+  const db = parseDbc(strToU8(`VERSION ""\n${bad}${unknown}`), "cap.dbc");
+  const w = writeDbcReport(db);
+  const item = w.report.notHeld.find((x) => x.what.startsWith("Problems the reader found but did not list"));
+  assert.equal(item?.count, 40);
+  assert.ok(!w.report.notes.some((n) => n.includes("more problems not listed")));
+});
+
+test("B6: Digital Annex rows that are in the file are notes, not rows left out", () => {
+  const book = workbook("SPNs & PGNs", [
+    HEAD,
+    ["65320", "MUREP", "Made-up", "8 bytes", "", "600201", "1", "Made-up kept", "1 byte", "1 count/bit", "0", "0 to 250 count", "count", ""],
+    ["65320", "MUREP", "Made-up", "8 bytes", "", "600201", "1", "Made-up kept", "1 byte", "1 count/bit", "0", "0 to 250 count", "count", ""],
+    ["65320", "MUREP", "Made-up", "6 bytes", "", "600202", "2", "Made-up other", "1 byte", "1 count/bit", "0", "0 to 250 count", "count", ""],
+    ["65321", "MUDIF", "Made-up", "8 bytes", "", "600203", "1", "Made-up differs", "1 byte", "1 count/bit", "0", "0 to 250 count", "count", ""],
+    ["65321", "MUDIF", "Made-up", "8 bytes", "", "600203", "2", "Made-up differs", "1 byte", "1 count/bit", "0", "0 to 250 count", "count", ""],
+  ]);
+  const a = readDigitalAnnex(book, "made-up-b6.xlsx");
+  const w = writeDbcReport(a.db, { source: "annex" });
+  assert.match(w.text, / SG_ SPN_600201_Made_up_kept : /, "the repeated SPN is in the file");
+  assert.deepEqual(w.report.notHeld.filter((x) => x.what.startsWith("Rows or SPNs")).map((x) => `${x.what}: ${x.count}`), [
+    "Rows or SPNs of the Digital Annex this tool does not decode (SPN repeated with different cells): 2",
+  ]);
+  assert.ok(w.report.notes.includes("1 row repeating an SPN of the same PGN with the same cells: the SPN is in this file once."));
+  assert.ok(w.report.notes.some((n) => n.startsWith("1 PGN whose rows give different PG data lengths")));
+});
+
+test("B7: the report of an earlier save is replaced, not added to, when a written file is saved again", () => {
+  const db = parseDbc(strToU8(`VERSION ""\nBO_ 5 M: 1 Vector__XXX\nCM_ "my comment";\n`), "a.dbc");
+  const once = parseDbc(encodeDbc(writeDbc(db)), "a-written.dbc");
+  const w2 = writeDbcReport(once);
+  const twice = parseDbc(encodeDbc(w2.text), "a-written-written.dbc");
+  assert.equal(twice.comment, reportText(once, w2.report, "dbc") + "my comment");
+  assert.equal(twice.comment!.split("Written by the CAN data analysis tool").length, 2, "one report");
+  assert.ok(w2.report.notes.some((n) => n.startsWith("The report of an earlier save by this tool")));
+  // Without the report the comment is the source's own again.
+  assert.equal(parseDbc(encodeDbc(writeDbc(once, { reportComment: false })), "x").comment, "my comment");
+});
+
+test("B8: an attribute named __proto__ keeps its range and default and is defined once", () => {
+  const db = parseDbc(strToU8(`VERSION ""\nBA_DEF_ "__proto__" INT 0 10;\nBA_DEF_DEF_ "__proto__" 3;\n`), "proto.dbc");
+  const lines = LINES(writeDbc(db));
+  assert.deepEqual(lines.filter((l) => l.includes('"__proto__"')), ['BA_DEF_  "__proto__" INT 0 10;', 'BA_DEF_DEF_  "__proto__" 3;']);
+});
+
+test("B9: a message named like Vector's pseudo-message gets _ in front, so readers do not drop it", () => {
+  const db = dbOf({ messages: [{ id: 0x10, ext: false, name: "VECTOR__INDEPENDENT_SIG_MSG", length: 1, sender: "", line: 0, attrs: {}, signals: [sig({ name: "S", startBit: 0, length: 8 })] }] });
+  const w = writeDbcReport(db);
+  assert.deepEqual(w.report.renamed, [{ kind: "message", from: "VECTOR__INDEPENDENT_SIG_MSG", to: "_VECTOR__INDEPENDENT_SIG_MSG" }]);
+  const back = roundTrip(db);
+  assert.equal(back.messages.length, 1);
+  assert.equal(back.unassigned.length, 0);
+});
+
+test("B10: nodes with long names are written under the source's own short names, not counted as changed", () => {
+  const long0 = "N12345678901234567890123456789_long_zero", long1 = "N12345678901234567890123456789_long_one";
+  const db = parseDbc(strToU8(`VERSION ""
+BU_: N12345678901234567890123456_0000 N12345678901234567890123456_0001
+BO_ 5 M: 1 N12345678901234567890123456_0000
+ SG_ S : 0|8@1+ (1,0) [0|0] "" N12345678901234567890123456_0001
+BA_DEF_ BU_ "SystemNodeLongSymbol" STRING;
+BA_DEF_DEF_ "SystemNodeLongSymbol" "";
+BA_ "SystemNodeLongSymbol" BU_ N12345678901234567890123456_0000 "${long0}";
+BA_ "SystemNodeLongSymbol" BU_ N12345678901234567890123456_0001 "${long1}";
+`), "nodes.dbc");
+  assert.deepEqual(db.nodes, [long0, long1]);
+  const w = writeDbcReport(db);
+  assert.deepEqual(w.report.renamed, []);
+  assert.match(w.text, /\r\nBU_: N12345678901234567890123456_0000 N12345678901234567890123456_0001\r\n/);
+  assert.match(w.text, /\r\nBA_ "SystemNodeLongSymbol" BU_ N12345678901234567890123456_0000 "N12345678901234567890123456789_long_zero";\r\n/);
+  assert.match(w.text, /\r\nBO_ 5 M: 1 N12345678901234567890123456_0000\r\n SG_ S : 0\|8@1\+ \(1,0\) \[0\|0\] "" N12345678901234567890123456_0001\r\n/);
+  roundTrip(db);
+});
+
+test("B11: a UTF-8 file with characters outside ASCII says to open it as UTF-8", () => {
+  const db = dbOf({ messages: [{ id: 2, ext: false, name: "M", length: 1, sender: "", line: 0, attrs: {}, signals: [sig({ name: "S", startBit: 0, length: 8, unit: "°C" })] }] });
+  const note = (enc: "utf-8" | "windows-1252") => writeDbcReport(db, { encoding: enc }).report.notes.some((n) => n.includes("open it as UTF-8"));
+  assert.equal(note("utf-8"), true);
+  assert.equal(note("windows-1252"), false);
+  assert.equal(writeDbcReport(dbOf({}), { encoding: "utf-8" }).report.notes.length, 0, "a plain ASCII file reads the same either way");
+});
+
+test("B12: values the reader drops are counted, and the report claims only what the tool kept", () => {
+  const db = parseDbc(strToU8(`VERSION "one"
+VERSION "two"
+BU_: A
+BO_ 5 M: 8 A
+ SG_ Sel M : 0|8@1+ (1,0) [0|0] "" A
+ SG_ S m1 : 8|8@1+ (1,0) [0|0] "" A
+ SG_ T : 16|8@1+ (1,0) [0|0] "" A
+BA_DEF_ SG_ "X" INT 0 10;
+BA_DEF_ BO_ "Three" INT 3;
+BA_DEF_ BO_ "Frac" INT 0 10;
+BA_ "X" SG_ 5 S SG_ 5 T 4;
+BA_ "Frac" BO_ 5 5.7;
+VAL_ 5 T 1 "first" 1 "second" ;
+SG_MUL_VAL_ 5 S Sel 1-1;
+SG_MUL_VAL_ 5 S Sel 1-2;
+`), "silent.dbc");
+  const w = writeDbcReport(db);
+  assert.deepEqual(w.report.notHeld.map((x) => `${x.what}: ${x.count}`), [
+    "Lines of the source file the reader could not use (repeated VERSION statement (the first one is used)): 1",
+    "Lines of the source file the reader could not use (attribute range with one number (not used)): 1",
+    "Lines of the source file the reader could not use (BA_ with more than one object (only the first is used)): 1",
+    "Lines of the source file the reader could not use (attribute value with a fraction for a whole-number attribute (the fraction is dropped, as cantools does)): 1",
+    "Lines of the source file the reader could not use (value description repeated for one value (the last one is used)): 1",
+    "Lines of the source file the reader could not use (SG_MUL_VAL_ repeated for one signal and multiplexor (the last one is used)): 1",
+  ]);
+  assert.match(reportText(dbOf({}), writeDbcReport(dbOf({})).report, "dbc"), /\nEverything the tool kept from the source is in this file\.\n/);
+});
+
+test("B13: attribute values outside their definition's range are reported", () => {
+  const db = dbOf({
+    attrDefs: { Level: { object: "BO_", type: "INT", range: ["0", "10"] } },
+    messages: [
+      { id: 1, ext: false, name: "In", length: 1, sender: "", line: 0, attrs: { Level: 10 }, signals: [sig({ name: "S", startBit: 0, length: 8, attrs: { SPN: 524287 } })] },
+      { id: 2, ext: false, name: "Out", length: 1, sender: "", line: 0, attrs: { Level: 11 }, signals: [sig({ name: "S", startBit: 0, length: 8, attrs: { SPN: 524288 } })] },
+    ],
+  });
+  const item = writeDbcReport(db).report.notHeld.find((x) => x.what === "Attribute values outside their definition's range");
+  assert.equal(item?.count, 2);
+  assert.deepEqual(item?.examples, ["Level = 11 on Out (range 0 to 10)", "SPN = 524288 on Out.S (range 0 to 524287)"]);
+  // A range of 0 to 0 is taken as no range (cantools writes INT 0 0 for GenMsgCycleTime with other values).
+  const none = dbOf({ attrDefs: { GenMsgCycleTime: { object: "BO_", type: "INT", range: ["0", "0"] } },
+    messages: [{ id: 1, ext: false, name: "M", length: 1, sender: "", line: 0, attrs: { GenMsgCycleTime: 100 }, signals: [] }] });
+  assert.deepEqual(writeDbcReport(none).report.notHeld, []);
 });

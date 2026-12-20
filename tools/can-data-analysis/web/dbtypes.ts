@@ -39,6 +39,12 @@ export interface DbSignal {
   comment?: string;
   /** Attributes (BA_ ... SG_) after defaults are applied: name -> value (enum attributes as their text). */
   attrs: Record<string, string | number>;
+  /**
+   * Names of the attributes in `attrs` that a BA_ line of the file gives (the others come from defaults), so the DBC
+   * writer writes them even when equal to the default, as cantools does. Absent: not known (a Database not read from
+   * a DBC file).
+   */
+  attrsInFile?: string[];
   /** 1-based line of the SG_ line in the file. */
   line: number;
 }
@@ -56,6 +62,8 @@ export interface DbMessage {
   signals: DbSignal[];
   comment?: string;
   attrs: Record<string, string | number>;
+  /** As DbSignal.attrsInFile (BO_TX_BU_ is kept in attrs as an attribute too). */
+  attrsInFile?: string[];
   /** VFrameFormat attribute as text (StandardCAN, ExtendedCAN, J1939PG, StandardCAN_FD, ExtendedCAN_FD, ...). */
   frameFormat?: string;
   /** Cycle time in ms from GenMsgCycleTime, when given. */
@@ -89,6 +97,13 @@ export interface Database {
   attrDefs: Record<string, { object: string; type: string; enumValues?: string[]; range?: [string, string]; default?: string | number }>;
   /** Database attributes (BA_ with no object), after defaults. */
   attrs: Record<string, string | number>;
+  /** As DbSignal.attrsInFile, for the database attributes. */
+  attrsInFile?: string[];
+  /**
+   * Nodes whose name in `nodes` is the long name from SystemNodeLongSymbol: [long name, name on the BU_ line], so the
+   * DBC writer can write the file's own short name again.
+   */
+  nodeShortNames?: [string, string][];
   comment?: string;
   /** Lines the parser could not use or that refer to something missing. Counted and shown; never silently dropped. */
   problems: DbProblem[];

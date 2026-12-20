@@ -301,6 +301,23 @@ test("decode: a physical value beyond the 64-bit float range is not shown", () =
   assert.match(d.note ?? "", /beyond the 64-bit float range/);
 });
 
+test("decode: a whole-number factor whose product is beyond the float range is not shown, and does not throw", () => {
+  // Found by the independent check of the DBC writer (O1): SG_ S : 0|32@1+ (1e300,0), raw 4294967295. The exact
+  // product 4294967295 x 10^300 is beyond the largest double; it used to throw on BigInt(Infinity).
+  const s = sig({ name: "S", startBit: 0, length: 32, factor: 1e300, factorText: "1e300" });
+  const d = one(s, bytes(0xff, 0xff, 0xff, 0xff, 0, 0, 0, 0));
+  assert.equal(d.raw, "4294967295");
+  assert.equal(d.phys, null);
+  assert.match(d.note ?? "", /beyond the 64-bit float range/);
+  // The same through the other paths: a 64-bit raw value (bigint), and a factor with an offset that is not whole.
+  const s64 = sig({ name: "S64", startBit: 0, length: 64, factor: 1e300, factorText: "1e300" });
+  assert.equal(one(s64, bytes(0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff)).phys, null);
+  const sOff = sig({ name: "SOff", startBit: 0, length: 32, factor: 1e300, factorText: "1e300", offset: 0.5, offsetText: "0.5" });
+  assert.equal(one(sOff, bytes(0xff, 0xff, 0xff, 0xff, 0, 0, 0, 0)).phys, null);
+  const s64Off = sig({ name: "S64Off", startBit: 0, length: 64, factor: 1e300, factorText: "1e300", offset: 0.5, offsetText: "0.5" });
+  assert.equal(one(s64Off, bytes(0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff)).phys, null);
+});
+
 // ---- Independent check of the database parts, 20 Dec 2026 ---------------------------------------------------------
 
 test("decode F3: a start bit of 2^31 or more is not cut to 32 bits", () => {

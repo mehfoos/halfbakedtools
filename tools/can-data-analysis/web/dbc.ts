@@ -390,10 +390,11 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
 
   // Each handler parses one statement starting at p (a keyword) and leaves p after it.
   const handlers: Record<string, (ln: number) => void> = {
-    VERSION: () => {
+    VERSION: (ln) => {
       p++;
       const v = take(T_STR);
       if (version === null) version = v;
+      else problem(ln, "repeated VERSION statement (the first one is used)");
     },
     NS_: () => {
       p++;
@@ -493,6 +494,7 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
       const v = value[p++];
       punct(";");
       // cantools uses the first object when several are given.
+      if (objs.length > 1) problem(ln, "BA_ with more than one object (only the first is used)");
       const o = objs[0] ?? ["", "", ""];
       ba.push({ line: ln, v: [name, o[0], o[1], o[2], v] });
     },
@@ -644,6 +646,9 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
     if (type === "ENUM") def.enumValues = extra;
     // INT, HEX, FLOAT: "min max" as written (kept for the DBC writer; cantools reads the first two, dbc_loader.py:1362-1371).
     else if (extra.length >= 2) def.range = [extra[0], extra[1]];
+    if (type !== "ENUM" && extra.length !== 0 && extra.length !== 2) {
+      problem(s.line, extra.length === 1 ? "attribute range with one number (not used)" : "attribute range with more than two numbers (the first two are used)");
+    }
     setKey(attrDefs, name, def);
   }
   /** Converts an attribute value as written to the definition's type, or returns undefined (and records why). */
@@ -655,6 +660,7 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
       // cantools: int(Decimal(text)), which drops any fraction.
       if (!DECIMAL_RE.test(text)) { problem(ln, `bad ${what} value`); return undefined; }
       const n = Math.trunc(Number(text));
+      if (n !== Number(text)) problem(ln, `${what} value with a fraction for a whole-number attribute (the fraction is dropped, as cantools does)`);
       if (def.type !== "ENUM") return n;
       const ev = def.enumValues ?? [];
       if (n < 0 || n >= ev.length) { problem(ln, "enum attribute value out of range"); return undefined; }
@@ -827,7 +833,9 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
     const m = new Map<string, string>();
     for (let i = from; i + 1 < v.length; i += 2) {
       if (!INT_RE.test(v[i])) { problem(ln, "value description with a non-integer value"); continue; }
-      m.set(BigInt(v[i]).toString(), v[i + 1]);
+      const key = BigInt(v[i]).toString();
+      if (m.has(key)) problem(ln, "value description repeated for one value (the last one is used)");
+      m.set(key, v[i + 1]);
     }
     return [...m];
   };
@@ -883,12 +891,14 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
     // The range is kept even when the multiplexor is unknown (its SG_ line may be damaged): the decoder then shows
     // the signal with no value and says why, instead of tying it to another multiplexor.
     if (!findSignals(idText, selName)) problem(s.line, "SG_MUL_VAL_ names an unknown multiplexor");
+    let replaced = false;
     for (const sig of ss) {
       const list = sig.muxRanges ?? (sig.muxRanges = []);
       const at = list.findIndex((r) => r.selector === selName);
-      if (at >= 0) list[at] = { selector: selName, ranges };
+      if (at >= 0) { list[at] = { selector: selName, ranges }; replaced = true; }
       else list.push({ selector: selName, ranges });
     }
+    if (replaced) problem(s.line, "SG_MUL_VAL_ repeated for one signal and multiplexor (the last one is used)");
   }
 
   // Extra senders (_load_message_senders, dbc_loader.py:742-757): kept as the attribute "BO_TX_BU_".
@@ -917,6 +927,8 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
   const vff = hasKey(attrDefs, "VFrameFormat") ? attrDefs["VFrameFormat"] : undefined;
   const cyc = hasKey(attrDefs, "GenMsgCycleTime") ? attrDefs["GenMsgCycleTime"] : undefined;
   const outMessages: DbMessage[] = [];
+  // The file's own short name of each node that has a long name, so the DBC writer can write it again.
+  const nodeShortNames: [string, string][] = nodes.filter((n) => nodeLong.has(n) && nodeLong.get(n) !== n).map((n) => [nodeLong.get(n)!, n]);
   nodes = nodes.map(nodeName);
   for (const b of built) {
     const msg = b.msg;
@@ -925,6 +937,7 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
       sig.receivers = sig.receivers.map(nodeName);
       const ex = sigExplicit.get(sig)!;
       sig.attrs = withDefaults("SG_", ex);
+      if (Object.keys(ex).length) sig.attrsInFile = Object.keys(ex);
       if (hasKey(ex, "SystemSignalLongSymbol")) sig.longName = String(ex["SystemSignalLongSymbol"]);
     }
     if (hasKey(b.explicit, "SystemMessageLongSymbol")) msg.longName = String(b.explicit["SystemMessageLongSymbol"]);
@@ -936,6 +949,7 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
       continue;
     }
     msg.attrs = withDefaults("BO_", b.explicit);
+    if (Object.keys(b.explicit).length) msg.attrsInFile = Object.keys(b.explicit);
     // Frame format (get_message_frame_format, dbc_loader.py:1169-1186; INT form 1060-1085).
     if (vff !== undefined && hasKey(msg.attrs, "VFrameFormat")) {
       const v = msg.attrs["VFrameFormat"];
@@ -985,6 +999,8 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
     valueTables,
     attrDefs,
     attrs: withDefaults("", dbExplicit),
+    ...(Object.keys(dbExplicit).length ? { attrsInFile: Object.keys(dbExplicit) } : {}),
+    ...(nodeShortNames.length ? { nodeShortNames } : {}),
     ...(dbComment !== undefined ? { comment: dbComment } : {}),
     problems,
   };

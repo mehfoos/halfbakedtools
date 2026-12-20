@@ -1117,7 +1117,13 @@ the database before and after. The sample files are not part of this repository;
   example DBC files (`example.dbc` `5a1e5707…`, `example-b.dbc` `c059fa7a…`, `j1939-demo.dbc` `37509342…`): 95 files,
   982 messages, 4,985 signals and 28 in no message. Read, written (Windows-1252), read again: **0 differences** with this
   tool's parser in every file (names compared by their long name; attribute values equal to the default left out) and
-  0 differences in 19,640 random frames decoded by the tool. With cantools: 0 differences in 92 files. Explained:
+  0 differences in 19,640 random frames decoded by the tool. With cantools: the claim first recorded here ("0 differences
+  in 92 files") was wrong: the comparison left out values cantools takes only from `BA_` lines, and the writer did not
+  write values equal to their default, so bus baud rates (`bus_fd_baudrate.dbc`, `foobar.dbc`), signal start values
+  (`vehicle.dbc`) and 741 messages' `VFrameFormat` in the J1939 file were lost to cantools (independent check B1).
+  After the fix, re-run with the checker's own comparison (`ct.py`, which also compares buses, `signal.initial`,
+  attribute definitions and every message, signal and database attribute): cantools loads 93 originals; 92 files with
+  0 differences (before the fix: 76 of 92, 778 differences), and `padding_bit_order.dbc` with 2. Explained:
   `padding_bit_order.dbc` has a range of 2^64 − 1, which this tool holds as a 64-bit float (2^64) and so writes as
   18446744073709551616 (listed in the report as "Signal ranges beyond 2^53"); cantools refuses the originals of
   `issue_199.dbc` and `issue_199_extended.dbc` (identifiers too wide), whose 11 messages this tool leaves out and lists.
@@ -1126,10 +1132,12 @@ the database before and after. The sample files are not part of this repository;
 - **Digital Annex (b):** the example `demo-annex.xlsx` (sha256 `bb37d0ac…a50ff5`; 2 PGNs, 5 SPNs) and a made-up Annex
   (sha256 `65c2824f…14312b`; 120 PGNs, 880 decodable SPNs, 24 not decodable; invented numbers and "Made-up" labels, made by
   a generator outside the repository, no SAE content). The written DBC read back by this tool and by cantools gives the
-  same messages, signals (by long name) and decoded values as the Annex Database: 2,440 frames, 0 value differences.
+  same messages, signals (by SPN, and by the name before writing) and decoded values as the Annex Database: 2,440
+  frames, 0 value differences (re-run after the fixes below, both encodings, and 240 frames of the checker's made-up
+  `probe-annex.xlsx`; cantools now gives every message its own name: 120 of 120, 12 of 12).
   The only differences are those the report lists: 24 cycle times of 12.5 ms not written (GenMsgCycleTime is a whole
   number) and, in Windows-1252, 5 "Ω" signs written as "?" (kept with UTF-8).
-- **Tests** (`dbc-write.test.ts`, 12): the name rule; a hand-made Database written to exactly the text typed in the
+- **Tests** (`dbc-write.test.ts`, 12 at first, 25 after the fixes below): the name rule; a hand-made Database written to exactly the text typed in the
   test; read back equal; a hand-made DBC with most statements (multiplexing with `SG_MUL_VAL_`, floats, `BO_TX_BU_`,
   signals in no message, enum, HEX, FLOAT and STRING attributes) read, written and read back equal and decoded equal,
   and written the same a second time; renamed names with their references (`SG_MUL_VAL_`, `CM_`); each report item; a
@@ -1149,6 +1157,33 @@ the database before and after. The sample files are not part of this repository;
   export, plots and diagnostics". The fixes are being applied; each gets a test, and the reviewer's runs are repeated on the
   fixed code and recorded here.
 - 2026-12-20, independent check of the database parts (findings F1 to F17): see the table in the section above.
+- 2026-12-20, independent check of the DBC writer at e318b25 (findings B1 to B13, observation O1). Each fix has a test in
+  `dbc-write.test.ts` named after the finding ("B1: ..." to "B13: ...") or, for O1, in `decode.test.ts` ("a whole-number
+  factor whose product is beyond the float range ..."); every one of them was run on the code before the fix and failed.
+
+  | # | Finding | Fix |
+  |---|---|---|
+  | B1 | attribute values equal to the default dropped; cantools lost bus baud rates and signal start values | the parser keeps which attributes the file gives (`attrsInFile`); those are written even when equal to the default, as cantools writes every value it read |
+  | B2 | an Annex group label written as the message's long symbol; texts with spaces as long symbols; two PGs with one label collided in cantools | long symbols hold only DBC names (the source DBC's own long name, or the cleaned name before the cut); the name before any other change in `MessageNameInSource` / `SignalNameInSource`; the label only in `Label` |
+  | B3 | a multiplexor cut to 32 characters stopped its signals decoding in cantools | such a multiplexor gets no long symbol (full name in `SignalNameInSource`) and is counted in the report; a multiplexor whose long name comes from the source is written as read, with a note. The 32-character limit is kept: it is the limit the writer follows for other tools, and cantools then decodes the file the same (made-up selectors: 355 of 800 frames differed in cantools, now 0) |
+  | B4 | an Annex range beyond 2^53 written without a report line | numbers beyond 2^53 reported whatever the source; factors and offsets too unless written as the DBC file's own text |
+  | B5 | problems beyond the reader's 5,000 reported as "1 warning ... written as read" | their number is reported as its own item, saying it is not known which lines they were |
+  | B6 | Annex rows that are in the file listed as "Not in this file"; the page said the report names them | a repeated SPN with the same cells, a PG data length that differs and formula cells without a result are notes; the page says the report counts them and the not-decodable list names them |
+  | B7 | the report piled up in the database comment on each save | the report ends with a fixed line; a report at the start of the comment is replaced on the next save |
+  | B8 | an attribute named `__proto__` lost its range and default | definitions held in a Map |
+  | B9 | a message named `VECTOR__INDEPENDENT_SIG_MSG` was lost on reading | "_" put in front, counted as a changed name |
+  | B10 | nodes with long names counted as changed, short names could swap | the parser keeps each node's short name (`nodeShortNames`); the writer uses it |
+  | B11 | a UTF-8 file read back wrong by default, with no note | a report note, and the encoding choice says to open the file as UTF-8 |
+  | B12 | parts of the source dropped while the report said "Everything the tool read is in this file" | the reader counts a second `VERSION`, a `BA_` with several objects, an attribute range with one or more than two numbers, a whole-number attribute with a fraction, a repeated value key and a repeated `SG_MUL_VAL_`; the report says "Everything the tool kept from the source"; the methods page lists the reader's rules |
+  | B13 | SPN numbers above the declared range written with no note | attribute values outside their definition's range are reported (a range of 0 to 0 is taken as none, as files cantools wrote use it). The demo and test Annexes keep their made-up SPNs above 524,287 on purpose, so none can be taken for a real one; their reports now say so |
+  | O1 | the decoder threw for a whole-number factor whose product is beyond the float range | such a value is shown as NA, "beyond the 64-bit float range", on all four paths |
+
+  Re-runs on the fixed code (the checker's scripts with their imports pointed at the working tree): 95 DBC files read,
+  written and read again by this tool, 0 differences; cantools as above; the made-up multiplexor file decodes in
+  cantools as in the tool; the checker's random databases (4 seeds, 2,080 databases, both encodings) show no long symbol
+  that is not a DBC name, every non-empty name before kept, and no other difference than characters Windows-1252 cannot hold
+  (reported); its made-up Annex workbooks give 12 messages with 12 names in cantools, and the 64-bit range is reported.
+  Not changed: an enum attribute whose list repeats a text is written with the first index of that text (same text).
 
 - 2026-12-20, independent check of the text readers (ASC, TRC, candump, format recognition):
   - ASC: frames in a second or later trigger block now count from that block's date, placed after the first block's

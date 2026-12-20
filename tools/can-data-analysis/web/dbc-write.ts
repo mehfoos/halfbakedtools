@@ -24,12 +24,20 @@
 //    written again keeps its order; the decoder lists signals in that order.
 //  - A valid name that repeats another name in the same scope also gets a suffix (cantools keeps exact repeats), so
 //    every comment, attribute and value table points at one item. The name before is kept as the long name.
-//  - The name before any change is kept in the System*LongSymbol attribute (cantools keeps only the cleaned name
-//    there); a name that is a DBC keyword ("BO_", "VERSION", ...) gets "_" in front, since a reader would take it
-//    for the keyword.
-//  - Attribute values equal to their definition's default are not written (the Database holds values after
-//    defaults, so it cannot tell a value written in the file from one taken from the default; reading the file gives
-//    the same values either way).
+//  - System*LongSymbol holds, as in cantools, a full DBC name: the long name the source DBC gave, or the cleaned
+//    name before it was cut to 32 characters. Readers such as cantools take it as the item's name, so text that is
+//    not a DBC name (a Digital Annex label, a name with spaces) never goes there: the name before any change is kept
+//    in the attribute MessageNameInSource or SignalNameInSource instead (plain text to other readers). Nodes have no
+//    such attribute (this tool's reader keeps no node attributes), so a node's name before goes in
+//    SystemNodeLongSymbol as before. A multiplexor whose name is cut gets no long symbol, because cantools would then
+//    rename the multiplexor but not the signals that refer to it (dbc_loader.py:1243-1250 keeps the short name).
+//  - A name that is a DBC keyword ("BO_", "VERSION", ...) or Vector's pseudo-message name gets "_" in front, since a
+//    reader would take it for the keyword or the pseudo-message.
+//  - Attribute values are written when the source file gave them (DbSignal.attrsInFile and the like), even when equal
+//    to the default, as cantools writes every value it read (dbc_writer.py:1010-1221); other readers take some values
+//    only from a BA_ line (cantools: bus baud rates, signal start values). A value that only came from the default is
+//    not written.
+//  - The report of an earlier save by this tool, at the start of the database comment, is replaced by the new one.
 //  - The receivers of a signal follow the unit after one space (cantools writes two).
 //  - Anything this file cannot hold is listed in a report: returned with the text and written as the first CM_
 //    comment of the file.
@@ -89,14 +97,22 @@ const KEYWORDS = new Set([
 /** Longest name written; longer names are cut, the full name kept as a long-name attribute (dbc_writer.py:188). */
 export const MAX_NAME = 32;
 
+/** Vector's pseudo-message for signals that are in no message, with the identifier CANdb++ gives it (0xC0000000). */
+const PSEUDO_NAME = "VECTOR__INDEPENDENT_SIG_MSG";
+const PSEUDO_ID = 0xc0000000;
+const NO_NODE = "Vector__XXX";
+/** Names a message may not have: a reader takes a message of this name for the pseudo-message. */
+const MESSAGE_RESERVED: ReadonlySet<string> = new Set([PSEUDO_NAME]);
+
 /**
  * cantools get_dbc_name (dbc_writer.py:198-206): every character other than ASCII letters, digits and "_" becomes
- * "_"; "_" goes in front of an empty name or one that starts with a digit. Here also in front of a DBC keyword.
+ * "_"; "_" goes in front of an empty name or one that starts with a digit. Here also in front of a DBC keyword or a
+ * name in `reserved`.
  */
-export function dbcName(name: string): string {
+export function dbcName(name: string, reserved?: ReadonlySet<string>): string {
   let out = "";
   for (const ch of name) out += /^[A-Za-z0-9_]$/.test(ch) ? ch : "_";
-  if (out === "" || /^[0-9]/.test(out) || KEYWORDS.has(out)) out = "_" + out;
+  if (out === "" || /^[0-9]/.test(out) || KEYWORDS.has(out) || reserved?.has(out)) out = "_" + out;
   return out;
 }
 
@@ -106,8 +122,13 @@ export function dbcName(name: string): string {
  * name that repeats one before it gets a suffix too), then cut to 32 characters, a clash of cut names getting
  * _0000, _0001, ... after 27 characters (LongNamesConverter, dbc_writer.py:181-195).
  */
-export function dbcNames(names: string[]): string[] {
-  const clean = names.map(dbcName);
+export function dbcNames(names: string[], reserved?: ReadonlySet<string>): string[] {
+  return namesOf(names, reserved).short;
+}
+
+/** dbcNames, with the unique names before the cut to 32 characters (`full`). */
+function namesOf(names: string[], reserved?: ReadonlySet<string>): { full: string[]; short: string[] } {
+  const clean = names.map((n) => dbcName(n, reserved));
   const used = new Set<string>();
   const uniq: (string | undefined)[] = new Array(names.length);
   names.forEach((n, i) => { if (n === clean[i] && !used.has(n)) { used.add(n); uniq[i] = n; } });
@@ -129,7 +150,7 @@ export function dbcNames(names: string[]): string[] {
     toShort.set(long, s);
     shorts.add(s);
   }
-  return u.map((n) => toShort.get(n)!);
+  return { full: u, short: u.map((n) => toShort.get(n)!) };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -200,14 +221,13 @@ const KNOWN_DEFS: Record<string, AttrDef> = {
   SystemSignalLongSymbol: { object: "SG_", type: "STRING", default: "" },
   SystemMessageLongSymbol: { object: "BO_", type: "STRING", default: "" },
   SystemNodeLongSymbol: { object: "BU_", type: "STRING", default: "" },
+  MessageNameInSource: { object: "BO_", type: "STRING", default: "" },
+  SignalNameInSource: { object: "SG_", type: "STRING", default: "" },
 };
 
 const LONG_ATTR = { message: "SystemMessageLongSymbol", signal: "SystemSignalLongSymbol", node: "SystemNodeLongSymbol" } as const;
-
-/** Vector's pseudo-message for signals that are in no message, with the identifier CANdb++ gives it (0xC0000000). */
-const PSEUDO_NAME = "VECTOR__INDEPENDENT_SIG_MSG";
-const PSEUDO_ID = 0xc0000000;
-const NO_NODE = "Vector__XXX";
+/** This tool's own attributes for a name before any change, when it is not a DBC name (plain text to readers). */
+export const NAME_ATTR = { message: "MessageNameInSource", signal: "SignalNameInSource" } as const;
 
 /**
  * Problem kinds of dbc.ts that are warnings: the item is in the Database all the same, and is written as read.
@@ -217,8 +237,23 @@ const KEPT_KINDS = new Set([
   "duplicate message identifier", "signal outside the message length", "duplicate signal name", "enum default not in its list",
   "float signal with the wrong length", "SG_MUL_VAL_ names an unknown multiplexor", "VFrameFormat value out of range",
   "multiplexed signal without a multiplexor", "an unreadable SG_ line may be a multiplexor: m<k> signals may follow the wrong one",
-  "m<k> value outside its SG_MUL_VAL_ ranges", "unknown text encoding", "more problems not listed",
+  "m<k> value outside its SG_MUL_VAL_ ranges", "unknown text encoding",
 ]);
+
+/**
+ * Problem kinds of annex.ts that are notes, not losses: what is in the file and how. Every other kind of an Annex
+ * problem is a row or SPN that is not in the file. "SPN repeated" is a note only when the row repeats the same cells
+ * (the SPN is in the file once); its other texts mean none of the rows is used.
+ */
+const ANNEX_NOTES: Record<string, (n: number, ex: string[]) => string> = {
+  "SPN repeated": (n) => `${plural(n, "row")} repeating an SPN of the same PGN with the same cells: the SPN is in this file once.`,
+  "PG data length": (n) => `${plural(n, "PGN")} whose rows give different PG data lengths: the length is taken as not given (the message length is where its last signal ends); the texts are kept in PGDataLength.`,
+  "formula without result": (_n, ex) => `Formula cells with no stored result: ${ex.join("; ")}. They are read as empty cells; any row that needed them is counted with the rows not decoded.`,
+};
+
+/** The first line of the report comment, and its last line, so a later save can find and replace it. */
+const REPORT_HEAD = "Written by the CAN data analysis tool of halfbakedtools.com from ";
+const REPORT_END = "End of the report of the CAN data analysis tool.";
 
 function plural(n: number, word: string): string {
   return `${n} ${word}${n === 1 ? "" : "s"}`;
@@ -277,36 +312,46 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
     for (const s of m.signals) for (const r of s.receivers) if (!nodeNames.includes(r)) nodeNames.push(r);
   }
   for (const s of db.unassigned) for (const r of s.receivers) if (!nodeNames.includes(r)) nodeNames.push(r);
-  const nodeNew = dbcNames(nodeNames);
+  // A node whose name is the long name of the source's SystemNodeLongSymbol is written under the source's own short
+  // name again (not counted as a change); its long name goes back in SystemNodeLongSymbol.
+  const shortOf = new Map(db.nodeShortNames ?? []);
+  const nodeIn = nodeNames.map((n) => (db.nodes.includes(n) ? shortOf.get(n) : undefined) ?? n);
+  const nodeNew = dbcNames(nodeIn);
   const nodeMap = new Map(nodeNames.map((n, i) => [n, nodeNew[i]]));
   const node = (n: string): string => nodeMap.get(n) ?? dbcName(n);
   nodeNames.forEach((n, i) => {
-    if (nodeNew[i] === n) return;
+    if (nodeNew[i] === nodeIn[i]) return;
     renamed.push({ kind: "node", from: n, to: nodeNew[i] });
     // A node's long name is a node attribute; a sender or receiver that is not in the node list has no place for it.
     if (!db.nodes.includes(n)) lose("nodelong", "Sender or receiver names that are not in the node list and had to change", "The name before is not kept.", `${n} -> ${nodeNew[i]}`);
   });
 
-  const msgNew = dbcNames(db.messages.map((m) => m.name));
+  const msgN = namesOf(db.messages.map((m) => m.name), MESSAGE_RESERVED);
+  const msgNew = msgN.short;
   const tableNames = Object.keys(db.valueTables);
   const tableNew = dbcNames(tableNames);
   tableNames.forEach((n, i) => { if (tableNew[i] !== n) renamed.push({ kind: "value table", from: n, to: tableNew[i] }); });
 
-  interface Out { msg: DbMessage | null; id: number; name: string; signals: DbSignal[]; sigNames: string[]; sigMap: Map<string, string> }
+  interface Out {
+    msg: DbMessage | null; id: number; name: string; full: string; signals: DbSignal[]; sigNames: string[]; sigFull: string[];
+    sigMap: Map<string, string>;
+  }
   const outs: Out[] = db.messages.map((m, i) => {
-    const sigNames = dbcNames(m.signals.map((s) => s.name));
+    const sn = namesOf(m.signals.map((s) => s.name));
+    const sigNames = sn.short;
     if (msgNew[i] !== m.name) renamed.push({ kind: "message", from: m.name, to: msgNew[i] });
     m.signals.forEach((s, k) => { if (sigNames[k] !== s.name) renamed.push({ kind: "signal", from: `${m.name}.${s.name}`, to: `${msgNew[i]}.${sigNames[k]}` }); });
     const sigMap = new Map<string, string>();
     m.signals.forEach((s, k) => { if (!sigMap.has(s.name)) sigMap.set(s.name, sigNames[k]); });
-    return { msg: m, id: m.ext ? (m.id | 0x80000000) >>> 0 : m.id, name: msgNew[i], signals: m.signals, sigNames, sigMap };
+    return { msg: m, id: m.ext ? (m.id | 0x80000000) >>> 0 : m.id, name: msgNew[i], full: msgN.full[i], signals: m.signals, sigNames, sigFull: sn.full, sigMap };
   });
   if (db.unassigned.length) {
-    const sigNames = dbcNames(db.unassigned.map((s) => s.name));
+    const sn = namesOf(db.unassigned.map((s) => s.name));
+    const sigNames = sn.short;
     db.unassigned.forEach((s, k) => { if (sigNames[k] !== s.name) renamed.push({ kind: "signal", from: `${PSEUDO_NAME}.${s.name}`, to: `${PSEUDO_NAME}.${sigNames[k]}` }); });
     const sigMap = new Map<string, string>();
     db.unassigned.forEach((s, k) => { if (!sigMap.has(s.name)) sigMap.set(s.name, sigNames[k]); });
-    outs.push({ msg: null, id: PSEUDO_ID, name: PSEUDO_NAME, signals: db.unassigned, sigNames, sigMap });
+    outs.push({ msg: null, id: PSEUDO_ID, name: PSEUDO_NAME, full: PSEUDO_NAME, signals: db.unassigned, sigNames, sigFull: sn.full, sigMap });
     notes.push(`${db.unassigned.length} signal${db.unassigned.length === 1 ? "" : "s"} in no message: written in Vector's pseudo-message ${PSEUDO_NAME}.`);
   }
 
@@ -319,26 +364,28 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
     else seenId.set(o.id, o.name);
   }
 
-  // ---- attribute definitions: the Database's own, then any this file needs
-  const defs: Record<string, AttrDef> = {};
+  // ---- attribute definitions: the Database's own, then any this file needs (a Map: a name may be "__proto__")
+  const defs = new Map<string, AttrDef>();
   const defOrder: string[] = [];
   const created = new Set<string>();
-  for (const name of Object.keys(db.attrDefs)) { defs[name] = db.attrDefs[name]; defOrder.push(name); }
+  for (const name of Object.keys(db.attrDefs)) { defs.set(name, db.attrDefs[name]); defOrder.push(name); }
   const need = (name: string): AttrDef => {
-    if (!has(defs, name)) {
-      defs[name] = KNOWN_DEFS[name];
+    if (!defs.has(name)) {
+      defs.set(name, KNOWN_DEFS[name]);
       defOrder.push(name);
       created.add(name);
     }
-    return defs[name];
+    return defs.get(name)!;
   };
 
-  /** Attribute values to write per object, by kind; filled below, then checked against the definitions. */
-  interface Obj { kind: "" | "BO_" | "SG_" | "BU_"; ref: string; where: string; attrs: [string, string | number][] }
+  /** Attribute values to write per object, by kind; filled below, then checked against the definitions. `given`:
+   *  the attributes the source file gave (written even when equal to the default). */
+  interface Obj { kind: "" | "BO_" | "SG_" | "BU_"; ref: string; where: string; attrs: [string, string | number][]; given?: ReadonlySet<string> }
   const objs: Obj[] = [];
+  const givenOf = (list: string[] | undefined): ReadonlySet<string> | undefined => (list && list.length ? new Set(list) : undefined);
 
   // Database attributes.
-  objs.push({ kind: "", ref: "", where: "database", attrs: Object.entries(db.attrs) });
+  objs.push({ kind: "", ref: "", where: "database", attrs: Object.entries(db.attrs), given: givenOf(db.attrsInFile) });
 
   // Nodes: only their long names (the Database holds no other node attributes).
   nodeNames.forEach((n, i) => {
@@ -347,13 +394,19 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
     objs.push({ kind: "BU_", ref: nodeNew[i], where: `node ${n}`, attrs: [[LONG_ATTR.node, n]] });
   });
 
+  let muxLong = 0;
   for (const o of outs) {
     const m = o.msg;
     if (m) {
       const attrs: [string, string | number][] = [];
-      for (const [k, v] of Object.entries(m.attrs)) if (k !== "BO_TX_BU_" && k !== LONG_ATTR.message) attrs.push([k, v]);
-      const long = m.longName ?? (o.name !== m.name ? m.name : undefined);
+      for (const [k, v] of Object.entries(m.attrs)) if (k !== "BO_TX_BU_" && k !== LONG_ATTR.message && k !== NAME_ATTR.message) attrs.push([k, v]);
+      // A Digital Annex's group label is in its Label attribute: it is not a name, so it is not a long symbol.
+      const long = (source === "dbc" ? m.longName : undefined) ?? (o.name !== o.full ? o.full : undefined);
       if (long !== undefined) { need(LONG_ATTR.message); attrs.push([LONG_ATTR.message, long]); }
+      // The name as it was, when the written name and the long symbol do not hold it: this change, or one an earlier
+      // save by this tool recorded.
+      const before = o.name !== m.name && long !== m.name ? m.name : has(m.attrs, NAME_ATTR.message) ? m.attrs[NAME_ATTR.message] : undefined;
+      if (before !== undefined && before !== "") { need(NAME_ATTR.message); attrs.push([NAME_ATTR.message, before]); }
       if (m.cycleTimeMs !== undefined && !has(m.attrs, "GenMsgCycleTime")) {
         const c = m.cycleTimeMs;
         if (Number.isInteger(c) && c >= 0 && c <= 65535) { need("GenMsgCycleTime"); attrs.push(["GenMsgCycleTime", c]); }
@@ -363,28 +416,43 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
         need("VFrameFormat");
         attrs.push(["VFrameFormat", m.frameFormat]);
       }
-      objs.push({ kind: "BO_", ref: String(o.id), where: o.name, attrs });
+      objs.push({ kind: "BO_", ref: String(o.id), where: o.name, attrs, given: givenOf(m.attrsInFile) });
     }
+    // Multiplexors of this message: M or m<k>M signals, and any signal an SG_MUL_VAL_ names.
+    const muxNames = new Set(o.signals.filter((s) => s.mux.selector).map((s) => s.name));
+    for (const s of o.signals) for (const r of s.muxRanges ?? []) muxNames.add(r.selector);
     o.signals.forEach((s, k) => {
       const attrs: [string, string | number][] = [];
-      for (const [a, v] of Object.entries(s.attrs)) if (a !== LONG_ATTR.signal) attrs.push([a, v]);
-      const long = s.longName ?? (o.sigNames[k] !== s.name ? s.name : undefined);
+      for (const [a, v] of Object.entries(s.attrs)) if (a !== LONG_ATTR.signal && a !== NAME_ATTR.signal) attrs.push([a, v]);
+      const where = `${o.name}.${o.sigNames[k]}`;
+      const srcLong = source === "dbc" ? s.longName : undefined;
+      const cut = o.sigNames[k] !== o.sigFull[k];
+      const isMux = muxNames.has(s.name);
+      // cantools names a signal by its long symbol but finds a multiplexor by the short name on the SG_ lines, so a
+      // multiplexor cut here gets no long symbol; its full name goes in SignalNameInSource.
+      const muxCut = cut && isMux && srcLong === undefined;
+      if (muxCut) lose("muxcut", "Multiplexor names cut to 32 characters", "Written without SystemSignalLongSymbol, since cantools would name the multiplexor by it but look it up by the short name, so the signals it selects would not decode there; the full name is in SignalNameInSource.", `${s.name} -> ${where}`);
+      const long = srcLong ?? (cut && !isMux ? o.sigFull[k] : undefined);
       if (long !== undefined) { need(LONG_ATTR.signal); attrs.push([LONG_ATTR.signal, long]); }
+      if (isMux && long !== undefined && long !== o.sigNames[k]) muxLong++;
+      const before = o.sigNames[k] !== s.name && long !== s.name ? s.name : has(s.attrs, NAME_ATTR.signal) ? s.attrs[NAME_ATTR.signal] : undefined;
+      if (before !== undefined && before !== "") { need(NAME_ATTR.signal); attrs.push([NAME_ATTR.signal, before]); }
       if (has(s.attrs, "SPN")) need("SPN");
-      objs.push({ kind: "SG_", ref: `${o.id} ${o.sigNames[k]}`, where: `${o.name}.${o.sigNames[k]}`, attrs });
+      objs.push({ kind: "SG_", ref: `${o.id} ${o.sigNames[k]}`, where, attrs, given: givenOf(s.attrsInFile) });
     });
   }
+  if (muxLong) notes.push(`${plural(muxLong, "multiplexor")} with a long name in SystemSignalLongSymbol, as in the source: cantools (46.0.0) names a signal by its long name but looks a multiplexor up by its short name, so it does not decode the signals ${muxLong === 1 ? "it selects" : "they select"}. This tool decodes them.`);
 
   // A definition this writer adds gets cantools' default only where the default means "none" (an empty long name,
   // cycle time 0) or where every object of its kind has its own value; otherwise readers would give the default
   // (VFrameFormat "StandardCAN", SPN 0) to objects the Database says nothing about.
   for (const name of created) {
-    const d = defs[name];
+    const d = defs.get(name)!;
     if (d.default === undefined || d.default === "" || name === "GenMsgCycleTime") continue;
     const all = objs.filter((ob) => ob.kind === d.object && (ob.kind !== "BO_" || ob.ref !== String(PSEUDO_ID)));
     if (!all.every((ob) => ob.attrs.some(([a]) => a === name))) {
       const { default: _, ...rest } = d;
-      defs[name] = rest;
+      defs.set(name, rest);
     }
   }
 
@@ -396,7 +464,7 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
   const undefInt = new Map<string, boolean>();
   for (const ob of objs) {
     for (const [a, v] of ob.attrs) {
-      if (has(defs, a)) continue;
+      if (defs.has(a)) continue;
       if (!undefKind.has(a)) undefKind.set(a, ob.kind);
       undefNum.set(a, (undefNum.get(a) ?? true) && typeof v === "number");
       undefInt.set(a, (undefInt.get(a) ?? true) && typeof v === "number" && Number.isSafeInteger(v));
@@ -404,7 +472,7 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
   }
   for (const [a, kind] of undefKind) {
     const type = !undefNum.get(a) ? "STRING" : undefInt.get(a) ? "INT" : "FLOAT";
-    defs[a] = type === "STRING" ? { object: kind, type, default: "" } : { object: kind, type };
+    defs.set(a, type === "STRING" ? { object: kind, type, default: "" } : { object: kind, type });
     defOrder.push(a);
     created.add(a);
   }
@@ -413,12 +481,14 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
   const BA: string[] = [];
   for (const ob of objs) {
     for (const [a, v] of ob.attrs) {
-      const d = defs[a];
+      const d = defs.get(a)!;
       if (d.object !== ob.kind && created.has(a)) {
         lose("attrkind", "Attribute values on a different kind of object than the attribute's first use (a DBC attribute belongs to one kind)", "Not written.", `${a} on ${ob.where}`);
         continue;
       }
-      if (d.default !== undefined && v === d.default) continue;
+      // A value the source file gave is written even when equal to the default (some readers, cantools among them,
+      // take some values only from a BA_ line); one that only came from the default is not.
+      if (d.default !== undefined && v === d.default && !ob.given?.has(a)) continue;
       let val: string | null;
       if (d.type === "ENUM") {
         const i = typeof v === "number" ? v : (d.enumValues ?? []).indexOf(v);
@@ -437,6 +507,13 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
           lose("attrnum", "Attribute values that are not numbers for a number attribute", "Not written.", `${a} = ${v} on ${ob.where}`);
           continue;
         }
+        // A range of 0 to 0 is taken as no range given: files cantools wrote use it with other values (its test
+        // files socialledge*.dbc, GenMsgCycleTime INT 0 0 with values 100 and 1000).
+        const r = d.range;
+        const checked = r && NUMBER_RE.test(r[0]) && NUMBER_RE.test(r[1]) && !(Number(r[0]) === 0 && Number(r[1]) === 0);
+        if (checked && (Number(val) < Number(r[0]) || Number(val) > Number(r[1]))) {
+          lose("attrrange", "Attribute values outside their definition's range", "Written as they are; programs that check ranges may refuse them.", `${a} = ${val} on ${ob.where} (range ${r[0]} to ${r[1]})`);
+        }
       }
       if (typeof v === "number" && created.has(a) && d.type === "STRING") {
         lose("attrmix", "Attributes with both numbers and text as values", "Written as text (STRING).", `${a} = ${v} on ${ob.where}`);
@@ -450,7 +527,7 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
   const BA_DEF: string[] = [];
   const BA_DEF_DEF: string[] = [];
   for (const name of defOrder) {
-    const d = defs[name];
+    const d = defs.get(name)!;
     const kind = d.object ? `${d.object} ` : "";
     const q = quote(name);
     if (d.type === "ENUM") {
@@ -496,8 +573,14 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
         lose("scale", "Signals whose factor or offset is not a finite number", "Not written.", where);
         return;
       }
-      if (source === "dbc" && (beyond53(s.min) || beyond53(s.max))) {
+      // A number beyond 2^53 is held rounded, whatever the source (a DBC file or a Digital Annex's range text). A
+      // factor or offset from a DBC file is written as its own text, so only one from elsewhere is counted.
+      if (beyond53(s.min) || beyond53(s.max)) {
         lose("big", "Signal ranges beyond 2^53", "This tool holds numbers as 64-bit floating point, so they are written as the value held, which may differ from the source in the last digits.", where);
+      }
+      const heldText = (text: string) => source !== "dbc" || !NUMBER_RE.test(text);
+      if ((heldText(s.factorText) && beyond53(s.factor)) || (heldText(s.offsetText) && beyond53(s.offset))) {
+        lose("bigscale", "Signal factors or offsets beyond 2^53", "This tool holds numbers as 64-bit floating point, so they are written as the value held, which may differ from the source in the last digits.", where);
       }
       let min = numText(s.min), max = numText(s.max);
       if (min === null || max === null) {
@@ -525,17 +608,30 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
   const VALTABLE = tableNames.map((n, i) => `VAL_TABLE_ ${tableNew[i]} ${db.valueTables[n].map(([v, t]) => `${v} ${str(t, `value table ${n}`)}`).join(" ")} ;`);
 
   // ---- what the Database does not hold, from the source's own list of problems
-  const probKinds = new Map<string, { count: number; examples: string[] }>();
+  const probKinds = new Map<string, { count: number; examples: string[]; texts: string[] }>();
   for (const p of db.problems) {
-    let e = probKinds.get(p.kind);
-    if (!e) { e = { count: 0, examples: [] }; probKinds.set(p.kind, e); }
+    // An Annex row that repeats an SPN with the same cells is a note (the SPN is in the file); other repeats are not.
+    const kind = source === "annex" && p.kind === "SPN repeated" && /; used once$/.test(p.text) ? "SPN repeated" : source === "annex" && p.kind === "SPN repeated" ? "SPN repeated with different cells" : p.kind;
+    let e = probKinds.get(kind);
+    if (!e) { e = { count: 0, examples: [], texts: [] }; probKinds.set(kind, e); }
     e.count++;
+    e.texts.push(p.text);
     if (e.examples.length < 3) e.examples.push(`${source === "annex" ? "row" : "line"} ${p.line}: ${p.text}`);
   }
   const fromSource: ReportItem[] = [];
   for (const [kind, e] of probKinds) {
     if (source === "dbc" && KEPT_KINDS.has(kind)) {
       notes.push(`${plural(e.count, "warning")} from reading the source (${kind}): written as read.`);
+      continue;
+    }
+    if (source === "annex" && has(ANNEX_NOTES, kind)) {
+      notes.push(ANNEX_NOTES[kind](e.count, e.texts));
+      continue;
+    }
+    if (source === "dbc" && kind === "more problems not listed") {
+      // dbc.ts lists at most 5,000 problems and then one line with the number left out.
+      const n = e.texts.reduce((t, x) => t + (Number(/^(\d+)/.exec(x)?.[1]) || 0), 0);
+      fromSource.push({ what: "Problems the reader found but did not list (it lists at most 5,000)", count: n, outcome: "Not known which: some may be lines or statements that are not in this file.", examples: [] });
       continue;
     }
     fromSource.push({
@@ -556,14 +652,28 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
     notes.push("Identifiers are the PGN with priority 0 and source address 0xFE as placeholders, as this tool reads the Digital Annex; every message is marked J1939PG (VFrameFormat), so tools that match J1939 messages by PGN do not use them.");
   }
 
+  // The report of an earlier save by this tool is at the start of the database comment (dbc.ts joins all database
+  // comments): it is replaced by this one, so reports do not pile up.
+  let dbComment = db.comment;
+  if (dbComment !== undefined && dbComment.startsWith(REPORT_HEAD)) {
+    const end = dbComment.indexOf(REPORT_END);
+    if (end >= 0) {
+      dbComment = dbComment.slice(end + REPORT_END.length).replace(/^\n/, "");
+      if (dbComment === "") dbComment = undefined;
+      notes.push("The report of an earlier save by this tool, at the start of the source's database comment, is replaced by this one.");
+    }
+  }
+
   // Characters the chosen encoding cannot hold (counted on the text without the report, which is plain ASCII).
-  const body = [VALTABLE, BO, TXBU, CM, BA_DEF, BA_DEF_DEF, BA, VAL, SIGTYPE, MULVAL, nodeNew, [db.version, db.comment ?? ""]].flat().join("\n");
+  const body = [VALTABLE, BO, TXBU, CM, BA_DEF, BA_DEF_DEF, BA, VAL, SIGTYPE, MULVAL, nodeNew, [db.version, dbComment ?? ""]].flat().join("\n");
   if (encoding === "windows-1252") {
     const map = cp1252Map();
     let bad = 0;
     const ex = new Set<string>();
     for (const ch of body) if (!map.has(ch.codePointAt(0)!)) { bad++; if (ex.size < 5) ex.add(`U+${ch.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")} ${ch}`); }
     if (bad) items.set("cp1252", { what: "Characters that Windows-1252 cannot hold", count: bad, outcome: "Written as \"?\" (choose UTF-8 to keep them).", examples: [...ex] });
+  } else if (/[^\x00-\x7f]/.test(body)) {
+    notes.push("This file is written in UTF-8 and holds characters outside ASCII, with nothing in the file that says so: open it as UTF-8 (this tool and cantools read DBC files as Windows-1252 unless told otherwise).");
   }
 
   const notHeld = [...fromSource, ...items.values()];
@@ -571,7 +681,7 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
 
   const cmTop: string[] = [];
   if (withReport) cmTop.push(`CM_ ${comment(reportText(db, report, source), "report")};`);
-  if (db.comment !== undefined) cmTop.push(`CM_ ${comment(db.comment, "database comment")};`);
+  if (dbComment !== undefined) cmTop.push(`CM_ ${comment(dbComment, "database comment")};`);
 
   // Layout of cantools DBC_FMT (dbc_writer.py:34-90).
   const NS = ["NS_DESC_", "CM_", "BA_DEF_", "BA_", "VAL_", "CAT_DEF_", "CAT_", "FILTER", "BA_DEF_DEF_", "EV_DATA_",
@@ -602,19 +712,20 @@ export function writeDbcReport(db: Database, opts: DbcWriteOptions = {}): DbcWri
 /** The report in words, as written in the file's first CM_ comment and shown with the download. Plain ASCII. */
 export function reportText(db: Database, r: DbcReport, source: "dbc" | "annex"): string {
   const L: string[] = [];
-  L.push(`Written by the CAN data analysis tool of halfbakedtools.com from ${asciiOnly(db.fileName)}.`);
+  L.push(`${REPORT_HEAD}${asciiOnly(db.fileName)}.`);
   if (source === "annex") {
     L.push("This file holds content from your own copy of the SAE J1939 Digital Annex; it is covered by your SAE licence terms.");
   }
   L.push(`Messages: ${r.messages}. Signals: ${r.signals}.`);
   if (r.renamed.length) {
-    L.push(`Names changed to fit DBC names (ASCII letters, digits and _, not starting with a digit, at most ${MAX_NAME} characters, unique): ${r.renamed.length}. The name before is kept in the attributes SystemMessageLongSymbol, SystemSignalLongSymbol and SystemNodeLongSymbol (value tables have no such attribute).`);
+    L.push(`Names changed to fit DBC names (ASCII letters, digits and _, not starting with a digit, at most ${MAX_NAME} characters, unique): ${r.renamed.length}. A name cut to ${MAX_NAME} characters keeps its full DBC name in SystemMessageLongSymbol or SystemSignalLongSymbol (not a multiplexor); a message or signal name that changed otherwise is kept as it was in MessageNameInSource or SignalNameInSource; a node's name before is kept in SystemNodeLongSymbol; value tables have no such attribute.`);
   }
   if (r.notHeld.length) {
     L.push("Not in this file, or written differently:");
     for (const it of r.notHeld) L.push(`- ${it.what}: ${it.count}. ${it.outcome}`);
-  } else L.push("Everything the tool read is in this file.");
+  } else L.push("Everything the tool kept from the source is in this file.");
   for (const n of r.notes) L.push(n);
+  L.push(REPORT_END);
   return asciiOnly(L.join("\n")) + "\n";
 }
 

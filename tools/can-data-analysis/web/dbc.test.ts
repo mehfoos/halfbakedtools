@@ -172,6 +172,7 @@ test("dbc: signals: every field of an SG_ line, comments, value tables, attribut
     values: [["0", "Stopped"], ["65535", "Invalid"]],
     comment: 'Vehicle speed with a "quoted" word\nand a second line',
     attrs: { SystemSignalLongSymbol: "Vehicle_speed_with_a_name_longer_than_32", GenSigStartValue: 2.5, SigType: "Default" },
+    attrsInFile: ["SystemSignalLongSymbol"],
     line: lineOf(MAIN, " SG_ Speed"),
   });
   const temp = sig(db, "Engine", "Temp");
@@ -220,6 +221,7 @@ test("dbc: statements without a place in the Database are counted, not dropped",
   const db = parseDbc(cp1252(MAIN), "main.dbc");
   const l = (needle: string) => lineOf(MAIN, needle);
   assert.deepEqual(kinds(db), [
+    `${l("VAL_TABLE_ OnOff")} value description repeated for one value (the last one is used)`,
     `${l("EV_ EnvVar:")} not used: environment variable`,
     `${l("ENVVAR_DATA_")} not used: environment variable`,
     `${l("CM_ BU_ ECU1")} not used: node comment`,
@@ -233,7 +235,7 @@ test("dbc: statements without a place in the Database are counted, not dropped",
     `${l("SIG_GROUP_")} not used: signal group`,
   ]);
   for (const p of db.problems) assert.ok(p.text.length <= 120);
-  assert.equal(db.problems[0].text, "EV_ EnvVar: 0 [0|1] \"\" 0 1 DUMMY_NODE_VECTOR0 Vector__XXX;");
+  assert.equal(db.problems[1].text, "EV_ EnvVar: 0 [0|1] \"\" 0 1 DUMMY_NODE_VECTOR0 Vector__XXX;");
 });
 
 test("dbc: CRLF and LF files give the same result, CR inside comments becomes LF", () => {
