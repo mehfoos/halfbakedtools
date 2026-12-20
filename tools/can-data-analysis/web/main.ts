@@ -1,16 +1,16 @@
-// The tool page: Files panel and trace. All reading, filtering and row building happens in the worker (worker.ts);
-// this file only asks it for the rows on screen and draws them.
+// The tool page: Files, Databases, Channels and Project panels and the trace. All reading, filtering, database
+// lookup and decoding happens in the worker (worker.ts); this file only asks it for what is on screen and draws it.
+// The Databases and Channels panels and the clash dialog are in ui-db.ts, the Project panel in ui-project.ts.
 import CanWorker from "./worker.ts?worker&inline";
-import type { ToWorker, FromWorker, FileSummary, RowOut, FixedRow } from "./worker.ts";
+import type { ToWorker, FromWorker, FileSummary, RowOut, FixedRow, DecodeOut, LayoutOut, DbSummary } from "./worker.ts";
 import type { FormatId } from "./frames.ts";
 import type { FilterSpec, FrameType, Dir } from "./trace.ts";
-import { defaultFilter, parseIdRules, fmtId, fmtSeconds, fmtDateTime, TYPE_WORD, MAX_VIEW_FILES } from "./trace.ts";
-
-const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
-const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-const nf = (n: number) => n.toLocaleString("en-GB");
-const mb = (b: number) => (b / (1024 * 1024)).toLocaleString("en-GB", { maximumFractionDigits: 1 });
-const size = (b: number) => (b < 1024 * 1024 ? `${(b / 1024).toLocaleString("en-GB", { maximumFractionDigits: 1 })} kB` : `${mb(b)} MB`);
+import { defaultFilter, parseIdRules, fmtId, fmtSeconds, fmtDateTime, fmtBytes, TYPE_WORD, MAX_VIEW_FILES } from "./trace.ts";
+import { $, esc, nf, mb, size } from "./ui-common.ts";
+import type { App, Mode, TimeMode } from "./ui-common.ts";
+import { emptyChoices } from "./dbset.ts";
+import { initDbPanel } from "./ui-db.ts";
+import { initProjectPanel } from "./ui-project.ts";
 
 const worker: Worker = new CanWorker();
 const send = (m: ToWorker) => worker.postMessage(m);
@@ -27,6 +27,8 @@ interface FileUi {
   notesKey: string;
   /** Time offset the user typed, seconds (merged view only). */
   offset: number;
+  /** SHA-256 of the file in hex, "" until the worker has computed it (for the project file). */
+  sha256: string;
 }
 
 let formats: { id: FormatId; label: string }[] = [];
@@ -37,8 +39,19 @@ let budgetUsed = 0, budgetLimit = 0;
 const EVENT_WORD: Record<string, string> = { error: "Error", status: "Status", stats: "Statistics", marker: "Marker", comment: "Comment", j1939tp: "J1939 transport", other: "Other" };
 const FORMAT_SHORT: Record<string, string> = { asc: "ASC", blf: "BLF", trc: "TRC", candump: "candump" };
 
+/** Sends each dropped or chosen file where it belongs: .dbc to Databases, .json to Project, the rest to Files. */
 function addFiles(list: FileList | File[]): void {
-  for (const file of Array.from(list)) {
+  const all = Array.from(list);
+  const isDb = (f: File) => /\.dbc$/i.test(f.name);
+  const isProject = (f: File) => /\.json$/i.test(f.name);
+  const dbFiles = all.filter(isDb);
+  if (dbFiles.length) dbPanel.addFiles(dbFiles);
+  for (const f of all.filter(isProject)) projectPanel.load(f);
+  addLogs(all.filter((f) => !isDb(f) && !isProject(f)));
+}
+
+function addLogs(list: File[]): void {
+  for (const file of list) {
     if (fileUis.size >= MAX_VIEW_FILES) { alertFiles(`At most ${MAX_VIEW_FILES} files can be open at once.`); break; }
     const id = nextFileId++;
     const el = document.createElement("li");
@@ -58,13 +71,16 @@ function addFiles(list: FileList | File[]): void {
     const q = (sel: string) => el.querySelector(sel) as HTMLElement;
     q(".fname").textContent = file.name;
     q(".fsize").textContent = size(file.size);
-    const ui: FileUi = { id, file, s: null, el, q, skipKey: "", notesKey: "", offset: 0 };
+    const ui: FileUi = { id, file, s: null, el, q, skipKey: "", notesKey: "", offset: 0, sha256: "" };
     fileUis.set(id, ui);
     q(".fremove").addEventListener("click", () => {
       send({ type: "remove", fileId: id });
       fileUis.delete(id);
       el.remove();
+      for (const k of Object.keys(app.assign)) if (k.startsWith(`${id}:`)) delete app.assign[k];
       filesChanged(true);
+      dbPanel.channelsChanged();
+      projectPanel.update();
     });
     q(".foff").addEventListener("change", (e) => {
       const v = Number((e.target as HTMLInputElement).value);
@@ -157,6 +173,7 @@ function fileUpdate(s: FileSummary): void {
     (d.querySelector(".summary-note") as HTMLElement).textContent = `${notes.length}`;
     (d.querySelector(".facts") as HTMLElement).innerHTML = notes.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   }
+  if (!before || before.channels.join() !== s.channels.join() || before.format !== s.format) { dbPanel.channelsChanged(); projectPanel.update(); }
   const framesChanged = !before || before.frames !== s.frames || before.events.length !== s.events.length || before.status !== s.status;
   if (framesChanged) filesChanged(s.status !== "reading");
 }
@@ -168,8 +185,6 @@ function updateMemLine(): void {
 
 // ---------------------------------------------------------------- view of the trace
 
-type Mode = "chrono" | "fixed";
-type TimeMode = "start" | "abs" | "delta";
 let mode: Mode = "chrono";
 let timeMode: TimeMode = "start";
 let filter: FilterSpec = defaultFilter();
@@ -189,6 +204,17 @@ let fixedSel = -1;           // fixed: selected index in fixedRows
 let fixedSelKey = -1;
 let fixedBusy = false, fixedWant = -1;
 let findCtx: Mode = "chrono";
+// Expanded rows. Each expanded frame adds sub-rows (one per signal, plus headings) under it in the list, all of the
+// same height, so the virtual list stays simple: list item = frame row or one of its sub-rows.
+const expanded = new Map<number, string[]>();   // chrono: view row -> sub-row html
+let expKeys: number[] = [];                      // chrono: expanded rows, sorted
+const fixedExp = new Set<number>();              // fixed: identifier keys expanded
+let fixedItems: { r: number; sub: number }[] = [];
+let fixedLines = new Map<number, string[]>();
+let keepExpanded = false;                        // the next view keeps expanded rows (same rows, new database set)
+let layoutOpen = false, layoutWant = -1;         // "Details" panel and the view row it shows
+let wantShow: number | "all" | null = null;      // file to show once it is open (from a project)
+let dbOpen = 0;                                  // databases open, for wording
 
 const grid = $("grid"), gbody = $("gbody"), rowsEl = $("rows"), spacer = $("spacer");
 
@@ -207,7 +233,8 @@ function filesChanged(now: boolean): void {
   const old = sel.value;
   const ready = [...fileUis.values()].filter((u) => u.s && (u.s.frames > 0 || u.s.events.length > 0));
   sel.innerHTML = (ready.length > 1 ? `<option value="all">All files, merged by time</option>` : "") + ready.map((u) => `<option value="${u.id}">${esc(u.file.name)}</option>`).join("");
-  if (viewChosen && [...sel.options].some((o) => o.value === old)) sel.value = old;
+  if (wantShow !== null && [...sel.options].some((o) => o.value === String(wantShow))) { sel.value = String(wantShow); viewChosen = true; wantShow = null; }
+  else if (viewChosen && [...sel.options].some((o) => o.value === old)) sel.value = old;
   $("tracePanel").hidden = ready.length === 0;
   for (const u of fileUis.values()) u.q(".foffset").hidden = ready.length < 2;
   updateChannelFilter();
@@ -235,6 +262,7 @@ function refreshView(): void {
   qid++;
   cache.clear();
   pending.clear();
+  if (!keepExpanded) { expanded.clear(); expKeys = []; layoutOpen = false; layoutWant = -1; $("layoutBox").hidden = true; }
   if (!ids.length) { viewN = 0; setCount(); return; }
   const offsets: Record<number, number> = {};
   for (const id of ids) offsets[id] = fileUis.get(id)?.offset ?? 0;
@@ -246,14 +274,55 @@ function setGridClasses(): void {
   const merged = slots.length > 1;
   const H = (cells: [string, string, string?][]) => cells.map(([c, t, title]) => `<span role="columnheader" class="${c}"${title ? ` title="${esc(title)}"` : ""}>${t}</span>`).join("");
   const tHead = timeMode === "abs" ? "Date and time" : timeMode === "delta" ? "Since previous (s)" : "Time (s)";
+  const X: [string, string, string?] = ["c-x", `<span class="sr-only">Signals</span>`];
+  const M: [string, string, string?] = ["c-msg", "Message", "Message name from the databases; blank when no database defines it"];
   $("ghead").innerHTML = mode === "chrono"
-    ? H([["c-t", tHead], ...(merged ? [["c-f", "File"] as [string, string]] : []), ["c-ch", "Ch"], ["c-id", "Identifier"], ["c-dir", "Dir", "Rx or Tx; NA when the file does not say"], ["c-type", "Type"], ["c-dlc", "DLC", "Length code as in the file"], ["c-len", "Len", "Number of data bytes"], ["c-data", "Data (hex)"]])
-    : H([...(merged ? [["c-f", "File"] as [string, string]] : []), ["c-ch", "Ch"], ["c-id", "Identifier"], ["c-type", "Type"], ["c-dir", "Dir"], ["c-n num", "Count"], ["c-t", timeMode === "abs" ? "Latest (date and time)" : "Latest (s)"], ["c-since num", "Since previous (s)"], ["c-mean num", "Mean cycle (s)"], ["c-dlc", "DLC"], ["c-data", "Data (hex)"]]);
+    ? H([X, ["c-t", tHead], ...(merged ? [["c-f", "File"] as [string, string]] : []), ["c-ch", "Ch"], ["c-id", "Identifier"], M, ["c-dir", "Dir", "Rx or Tx; NA when the file does not say"], ["c-type", "Type"], ["c-dlc", "DLC", "Length code as in the file"], ["c-len", "Len", "Number of data bytes"], ["c-data", "Data (hex)"]])
+    : H([X, ...(merged ? [["c-f", "File"] as [string, string]] : []), ["c-ch", "Ch"], ["c-id", "Identifier"], M, ["c-type", "Type"], ["c-dir", "Dir"], ["c-n num", "Count"], ["c-t", timeMode === "abs" ? "Latest (date and time)" : "Latest (s)"], ["c-since num", "Since previous (s)"], ["c-mean num", "Mean cycle (s)"], ["c-dlc", "DLC"], ["c-data", "Data (hex)"]]);
   $("legend").hidden = mode !== "fixed";
   $("posBar").hidden = mode !== "fixed";
 }
 
-function listCount(): number { return mode === "chrono" ? viewN : fixedRows.length; }
+/** Items in the list: frame rows plus the sub-rows of expanded ones. */
+function listCount(): number {
+  if (mode === "fixed") return fixedItems.length;
+  let n = viewN;
+  for (const r of expKeys) n += expanded.get(r)!.length;
+  return n;
+}
+
+/** The frame row (view row, or index in fixedRows) and sub-row (-1 = the frame row itself) of list item li. */
+function itemAt(li: number): { r: number; sub: number } {
+  if (mode === "fixed") return fixedItems[li] ?? { r: -1, sub: -1 };
+  let off = 0;
+  for (const e of expKeys) {
+    const c = expanded.get(e)!.length;
+    if (li <= e + off) return { r: li - off, sub: -1 };
+    if (li <= e + off + c) return { r: e, sub: li - (e + off) - 1 };
+    off += c;
+  }
+  return { r: li - off, sub: -1 };
+}
+
+/** List item of frame row r. */
+function itemOf(r: number): number {
+  if (mode === "fixed") { const k = fixedItems.findIndex((x) => x.r === r && x.sub < 0); return k < 0 ? r : k; }
+  let off = 0;
+  for (const e of expKeys) { if (e >= r) break; off += expanded.get(e)!.length; }
+  return r + off;
+}
+
+function buildFixedItems(): void {
+  fixedItems = [];
+  fixedLines = new Map();
+  fixedRows.forEach((x, i) => {
+    fixedItems.push({ r: i, sub: -1 });
+    if (!fixedExp.has(x.key)) return;
+    const lines = x.sigs ? subLines(x.sigs) : [subAll(`<span class="muted">Decoding…</span>`)];
+    fixedLines.set(i, lines);
+    for (let k = 0; k < lines.length; k++) fixedItems.push({ r: i, sub: k });
+  });
+}
 
 /** Plain notice above the trace when files with a stated UTC start and files with a local clock start are merged. */
 function updateTzNote(): void {
@@ -304,7 +373,8 @@ function topExact(): number {
   return g.range > 0 ? (gbody.scrollTop / g.range) * g.maxTop : 0;
 }
 
-function scrollToRow(r: number): void {
+function scrollToRow(row: number): void {
+  const r = itemOf(row);
   const g = geom();
   const top = topExact();
   let want = top;
@@ -333,14 +403,24 @@ const dirWord = (d: Dir | null) => (d === "rx" ? "Rx" : d === "tx" ? "Tx" : "NA"
 const typeWord = (t: FrameType | null) => (t ? TYPE_WORD[t] : "");
 const cell = (c: string, html: string, title?: string) => `<span role="gridcell" class="${c}"${title ? ` title="${title}"` : ""}>${html}</span>`;
 
+function discHtml(r: number, open: boolean, what: string): string {
+  return cell("c-x", `<button type="button" class="disc" data-disc="${r}" aria-expanded="${open}" aria-label="${open ? "Hide" : "Show"} the signals of ${what}">${open ? "▾" : "▸"}</button>`);
+}
+
+function msgHtml(msg: string | null, clash: boolean): string {
+  if (clash) return cell("c-msg", `<button type="button" class="clashbtn" data-clash="1" title="Databases define this identifier differently: choose which to use">clash: choose</button>`);
+  return cell("c-msg", msg ? esc(msg) : "", msg ? esc(msg) : undefined);
+}
+
 function chronoRowHtml(r: number, row: RowOut | undefined): string {
-  if (!row) return cell("c-t", "…") ;
+  if (!row) return cell("c-x", "") + cell("c-t", "…") ;
   const merged = slots.length > 1;
+  const x = row.ev ? cell("c-x", "") : discHtml(r, expanded.has(r), `row ${nf(r + 1)}`);
   const t = cell("c-t", timeText(row.t, row.ft, row.dt, row.slot, true));
   const f = merged ? cell("c-f", fileName(row.slot)) : "";
   const ch = cell("c-ch num", row.ch === null ? "NA" : String(row.ch));
-  if (row.ev) return t + f + ch + cell("c-ev", `<span class="kw">Event: ${esc(EVENT_WORD[row.kind] ?? row.kind)}</span>${esc(row.text)}`, esc(row.text));
-  return t + f + ch + cell("c-id", row.type === "error" ? "<span class=\"muted\">none</span>" : fmtId(row.id, row.ext)) + cell("c-dir", dirWord(row.dir)) + cell("c-type", typeWord(row.type)) +
+  if (row.ev) return x + t + f + ch + cell("c-ev", `<span class="kw">Event: ${esc(EVENT_WORD[row.kind] ?? row.kind)}</span>${esc(row.text)}`, esc(row.text));
+  return x + t + f + ch + cell("c-id", row.type === "error" ? "<span class=\"muted\">none</span>" : fmtId(row.id, row.ext)) + msgHtml(row.msg, row.clash) + cell("c-dir", dirWord(row.dir)) + cell("c-type", typeWord(row.type)) +
     cell("c-dlc num", row.dlc < 0 ? "NA" : String(row.dlc)) + cell("c-len num", String(row.len)) + cell("c-data", row.type === "remote" ? "<span class=\"muted\">no data (remote)</span>" : row.type === "error" && row.text ? esc(row.text) : row.data);
 }
 
@@ -351,17 +431,50 @@ function dataHtml(data: number[], changed: boolean[] | null): string {
   }).join(" ");
 }
 
-function fixedRowHtml(x: FixedRow): string {
+function fixedRowHtml(x: FixedRow, i: number): string {
   const merged = slots.length > 1;
   const now = x.row === pos;
-  return (merged ? cell("c-f", fileName(x.slot)) : "") + cell("c-ch num", String(x.ch)) +
-    cell("c-id", (now ? "▸ " : "") + (x.err ? "error" : fmtId(x.id, x.ext)), now ? "The frame at the current position" : undefined) +
+  return (x.err ? cell("c-x", "") : discHtml(i, fixedExp.has(x.key), `identifier ${fmtId(x.id, x.ext)}`)) + (merged ? cell("c-f", fileName(x.slot)) : "") + cell("c-ch num", String(x.ch)) +
+    cell("c-id", (now ? "• " : "") + (x.err ? "error" : fmtId(x.id, x.ext)), now ? "The frame at the current position" : undefined) + msgHtml(x.msg, x.clash) +
     cell("c-type", TYPE_WORD[x.type]) + cell("c-dir", dirWord(x.dir)) + cell("c-n num", nf(x.count)) +
     cell("c-t", timeText(x.t, x.ft, null, x.slot, false)) + cell("c-since num", fmtSeconds(x.since)) + cell("c-mean num", fmtSeconds(x.mean)) +
     cell("c-dlc num", x.dlc < 0 ? "NA" : String(x.dlc)) + cell("c-data", x.type === "remote" ? `<span class="muted">no data (remote)</span>` : dataHtml(x.data, x.changed));
 }
 
+/** A sub-row cell spanning the whole sub-row. */
+function subAll(html: string): string { return `<span role="gridcell" class="s-all">${html}</span>`; }
+
+const num = (v: number | null) => (v === null ? "NA" : String(v));
+
+/** Sub-rows of an expanded frame: headings and one line per decoded signal. */
+function subLines(d: DecodeOut): string[] {
+  switch (d.state) {
+    case "none": return [subAll(dbOpen ? `<span class="muted">No open database defines this identifier on this channel.</span>` : `<span class="muted">No database is open. Add a DBC file under Databases to see signals.</span>`)];
+    case "clash": return [subAll(`Databases define this identifier differently (${esc(d.label ?? "")}): nothing is decoded until you choose. <button type="button" class="clashbtn" data-clash="1">Choose</button>`)];
+    case "remote": return [subAll(`${esc(d.label ?? "")}: a remote frame carries no data, so there is nothing to decode.`)];
+    case "error": return [subAll(`<span class="muted">Error frame: nothing to decode.</span>`)];
+    case "failed": return [subAll(`<span class="bad">The decoder stopped: ${esc(d.text ?? "no details")}</span>`)];
+  }
+  const out: string[] = [];
+  const total = d.parts.reduce((n, p) => n + p.signals.length, 0);
+  if (!total) return [subAll(`${esc(d.label ?? "")}: no signal of this message is present in this frame.`)];
+  const header = `<span role="columnheader" class="s-h">Signal</span><span role="columnheader" class="s-h num">Raw</span><span role="columnheader" class="s-h num">Physical</span><span role="columnheader" class="s-h">Unit</span><span role="columnheader" class="s-h">Value text</span><span role="columnheader" class="s-h">Note</span>`;
+  for (const p of d.parts) {
+    if (d.parts.length > 1) out.push(subAll(`<span class="s-part">${esc(p.msgName)} from ${esc(p.dbName)}, line ${nf(p.line)}</span>`));
+    if (d.parts.length > 1 || p === d.parts[0]) out.push(header);
+    for (const v of p.signals) {
+      const shown = v.longName ?? v.name;
+      const title = `${v.longName ? `Name in the file: ${v.name}. ` : ""}Defined on line ${v.line}.`;
+      out.push(`<span role="gridcell" class="s-name" title="${esc(title)}">${esc(shown)}</span><span role="gridcell" class="num">${v.raw === "" ? "NA" : esc(v.raw)}</span>` +
+        `<span role="gridcell" class="num">${num(v.phys)}</span><span role="gridcell">${esc(v.unit)}</span><span role="gridcell">${esc(v.text ?? "")}</span>` +
+        `<span role="gridcell" class="s-note" title="${esc(v.note ?? "")}">${esc(v.note ?? "")}</span>`);
+    }
+  }
+  return out;
+}
+
 function draw(): void {
+  const focusDisc = (document.activeElement as HTMLElement | null)?.dataset?.disc;
   const g = geom();
   const top = topExact();
   const first = Math.max(0, Math.floor(top));
@@ -377,11 +490,19 @@ function draw(): void {
   const missing: number[] = [];
   const selected = mode === "chrono" ? sel : fixedSel;
   for (let k = 0; k < count; k++) {
-    const r = first + k;
+    const li = first + k;
+    const { r, sub } = itemAt(li);
     const el = rowsEl.children[k] as HTMLElement;
-    el.id = `row-${r}`;
     el.dataset.r = String(r);
-    el.setAttribute("aria-rowindex", String(r + 2));
+    el.setAttribute("aria-rowindex", String(li + 2));
+    if (sub >= 0) {
+      el.id = `row-${r}-s${sub}`;
+      el.removeAttribute("aria-selected");
+      el.className = "grow sub";
+      el.innerHTML = (mode === "chrono" ? expanded.get(r) : fixedLines.get(r))?.[sub] ?? "";
+      continue;
+    }
+    el.id = `row-${r}`;
     el.setAttribute("aria-selected", r === selected ? "true" : "false");
     if (mode === "chrono") {
       const row = cache.get(r);
@@ -391,10 +512,11 @@ function draw(): void {
     } else {
       const x = fixedRows[r];
       el.className = `grow${r === selected ? " sel" : ""}${x.err ? " err" : ""}`;
-      el.innerHTML = fixedRowHtml(x);
+      el.innerHTML = fixedRowHtml(x, r);
     }
   }
-  if (selected >= first && selected < first + count) gbody.setAttribute("aria-activedescendant", `row-${selected}`);
+  if (focusDisc !== undefined) (rowsEl.querySelector(`button[data-disc="${focusDisc}"]`) as HTMLElement | null)?.focus({ preventScroll: true });
+  if (selected >= 0 && rowsEl.querySelector(`#row-${selected}`)) gbody.setAttribute("aria-activedescendant", `row-${selected}`);
   else gbody.removeAttribute("aria-activedescendant");
   if (!g.n) rowsEl.innerHTML = `<div class="empty">${mode === "fixed" && viewN ? "No frames up to this position." : "No rows match the filters."}</div>`;
   for (const r of missing) {
@@ -413,7 +535,7 @@ function showDetail(): void {
   const d = $("detail");
   if (mode === "chrono") {
     const row = sel >= 0 ? cache.get(sel) : undefined;
-    if (!row) { if (sel < 0) d.innerHTML = `<p class="muted">Select a row to see all of it here. Arrow keys move the selection; Page Up and Page Down move by a screen.</p>`; return; }
+    if (!row) { if (sel < 0) d.innerHTML = `<p class="muted">Select a row to see all of it here. Arrow keys move the selection; Page Up and Page Down move by a screen; Enter shows or hides a frame's signals.</p>`; return; }
     const s = slots[row.slot];
     const abs = s && s.startMs !== null ? fmtDateTime(s.startMs, row.ft + s.offsetNs, s.utc) : "NA (the file gives no start time)";
     const head = `<p><strong>Row ${nf(sel + 1)} of ${nf(viewN)}</strong>${slots.length > 1 ? `, ${fileName(row.slot)}` : ""}: ${fmtSeconds(row.t)} s from start; ${esc(abs)}; ${row.dt === null ? "first row" : `${fmtSeconds(row.dt)} s after the row before`}.</p>`;
@@ -421,17 +543,108 @@ function showDetail(): void {
       ? `${head}<p>Event (${esc(EVENT_WORD[row.kind] ?? row.kind)}), channel ${row.ch ?? "NA"}: <code>${esc(row.text)}</code></p>`
       : row.type === "error"
         ? `${head}<p>Channel ${row.ch}, ${typeWord(row.type)}, direction ${dirWord(row.dir)}.</p>${row.text ? `<p><code>${esc(row.text)}</code></p>` : `<p class="muted">The file gives no details for this error frame.</p>`}${row.fields ? `<dl class="facts">${Object.entries(row.fields).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(String(v))}</dd>`).join("")}</dl>` : ""}`
-        : `${head}<p>Channel ${row.ch}, ${row.type === "error" ? "no identifier (error frame)" : `identifier ${fmtId(row.id, row.ext)} (${row.ext ? "29" : "11"}-bit)`}, ${typeWord(row.type)}, direction ${dirWord(row.dir)}, length code ${row.dlc < 0 ? "NA (not in the file)" : row.dlc}, ${row.len} data bytes${row.len ? `: <code>${row.data}</code>` : ""}.</p>`;
+        : `${head}<p>Channel ${row.ch}, ${row.type === "error" ? "no identifier (error frame)" : `identifier ${fmtId(row.id, row.ext)} (${row.ext ? "29" : "11"}-bit)`}${row.clash ? `, databases define it differently (${esc(row.msg ?? "")}): nothing decoded until you choose` : row.msg ? `, message ${esc(row.msg)}` : ""}, ${typeWord(row.type)}, direction ${dirWord(row.dir)}, length code ${row.dlc < 0 ? "NA (not in the file)" : row.dlc}, ${row.len} data bytes${row.len ? `: <code>${row.data}</code>` : ""}.</p>${detailButtons(sel)}`;
+    followLayout(row.ev || row.type === "error" ? -1 : sel);
   } else {
     const x = fixedRows[fixedSel];
     const at = fixedAt ? `Position: row ${nf(pos + 1)} of ${nf(viewN)}, ${fmtSeconds(fixedAt.t)} s from start.` : "";
-    if (!x) { d.innerHTML = `<p>${at}</p><p class="muted">Select an identifier; Next and Previous of this identifier then jump between its frames. Left and right arrow keys step one frame.</p>`; return; }
-    d.innerHTML = `<p>${at}</p><p><strong>${x.err ? "Error frames" : `Identifier ${fmtId(x.id, x.ext)}`}</strong>, channel ${x.ch}${slots.length > 1 ? `, ${fileName(x.slot)}` : ""}: ${nf(x.count)} frames so far; latest ${fmtSeconds(x.t)} s, ${x.data.length} data bytes${x.data.length ? `: <code>${dataHtml(x.data, x.changed)}</code>` : ""}${x.changed === null ? " (first frame, nothing to compare)" : ""}.</p>`;
+    if (!x) { d.innerHTML = `<p>${at}</p><p class="muted">Select an identifier; Next and Previous of this identifier then jump between its frames. Left and right arrow keys step one frame; Enter shows or hides its signals.</p>`; return; }
+    d.innerHTML = `<p>${at}</p><p><strong>${x.err ? "Error frames" : `Identifier ${fmtId(x.id, x.ext)}`}</strong>${x.clash ? " (databases define it differently: nothing decoded until you choose)" : x.msg ? ` (${esc(x.msg)})` : ""}, channel ${x.ch}${slots.length > 1 ? `, ${fileName(x.slot)}` : ""}: ${nf(x.count)} frames so far; latest ${fmtSeconds(x.t)} s, ${x.data.length} data bytes${x.data.length ? `: <code>${dataHtml(x.data, x.changed)}</code>` : ""}${x.changed === null ? " (first frame, nothing to compare)" : ""}.</p>${x.err ? "" : detailButtons(x.row)}`;
+    followLayout(x.err ? -1 : x.row);
   }
 }
 
+function frameCount(): number { return mode === "chrono" ? viewN : fixedRows.length; }
+
+function detailButtons(r: number): string {
+  return `<p><button type="button" class="small" data-details="${r}" aria-controls="layoutBox">Details: bit layout and where it is defined</button></p>`;
+}
+
+/** While the Details panel is open, it follows the selected frame. */
+function followLayout(r: number): void {
+  if (!layoutOpen || r === layoutWant) return;
+  layoutWant = r;
+  if (r < 0) { $("layoutBox").hidden = true; return; }
+  send({ type: "layout", qid, r });
+}
+
+function openLayout(r: number): void {
+  layoutOpen = true;
+  layoutWant = -1;
+  followLayout(r);
+}
+
+const SIG_TINTS = ["#dbe4ff", "#ffe3c4", "#d3f0d8", "#f6d5e6", "#fff1a8", "#d5eef2", "#e8dcf5", "#f2e0cf"];
+
+/** The Details panel: the frame's bytes, which signal owns each bit, and the file and line of every definition. */
+function renderLayout(r: number, o: LayoutOut): void {
+  const box = $("layoutBox");
+  box.hidden = false;
+  const head = `<div class="lhead"><h3 id="layoutH">Details of row ${nf(r + 1)}: identifier ${fmtId(o.id, o.ext)} (${o.ext ? "29" : "11"}-bit), channel ${o.ch ?? "NA"}, ${o.len} data bytes</h3><button type="button" class="small" id="layoutClose">Close details</button></div>`;
+  if (!o.defs.length) {
+    box.innerHTML = head + `<p>${dbOpen ? "No open database defines this identifier on this channel." : "No database is open."} Bytes: <code>${fmtBytes(o.data) || "none"}</code></p>`;
+    return;
+  }
+  const intro = o.state === "clash" ? `<p class="notice bad">The databases define this identifier differently, and no choice has been made: nothing is decoded. Every definition is shown. <button type="button" class="clashbtn" data-clash="1">Choose</button></p>`
+    : o.defs.length > 1 ? `<p>Decoded with every definition, as chosen; signal names in the trace have the database name in front.</p>` : "";
+  box.innerHTML = head + intro + o.defs.map((d) => {
+    const present = d.signals.filter((s) => s.present);
+    const owners = new Map<number, { n: number; pos: number; of: number }[]>();
+    present.forEach((s, k) => s.bits.forEach((b, j) => { if (!owners.has(b)) owners.set(b, []); owners.get(b)!.push({ n: k, pos: s.length - 1 - j, of: s.length }); }));
+    const bytes = Math.min(64, Math.max(o.len, d.length, ...present.flatMap((s) => s.bits).map((b) => (b >> 3) + 1)));
+    let rows = "";
+    for (let B = 0; B < bytes; B++) {
+      const have = B < o.len;
+      let cells = "";
+      for (let bit = 7; bit >= 0; bit--) {
+        const b = B * 8 + bit;
+        const own = owners.get(b) ?? [];
+        const v = have ? (o.data[B] >> bit) & 1 : null;
+        const who = own.map((w) => `${present[w.n].name} bit ${w.pos} of ${w.of}${w.pos === w.of - 1 ? " (most significant)" : w.pos === 0 ? " (least significant)" : ""}`).join("; ");
+        const title = `Byte ${B} bit ${bit} (bit ${b}): ${v === null ? "not in this frame" : `value ${v}`}${who ? `; ${who}` : "; no signal"}`;
+        const tint = own.length === 1 ? ` style="background:${SIG_TINTS[own[0].n % SIG_TINTS.length]}"` : own.length > 1 ? ` class="overlap"` : "";
+        cells += `<td${tint} title="${esc(title)}"><span class="bv">${v === null ? "–" : v}</span><span class="bo">${own.map((w) => w.n + 1).join("/") || ""}${own.some((w) => w.pos === w.of - 1) ? "M" : own.some((w) => w.pos === 0) ? "L" : ""}</span></td>`;
+      }
+      rows += `<tr${have ? "" : ' class="missing"'}><th scope="row">${B}</th><td class="hexv">${have ? fmtBytes([o.data[B]]) : "NA"}</td>${cells}</tr>`;
+    }
+    const legend = d.signals.map((s) => {
+      const k = present.indexOf(s);
+      return `<tr${k < 0 ? ' class="muted"' : ""}><td>${k < 0 ? "–" : `<span class="swatch" style="background:${SIG_TINTS[k % SIG_TINTS.length]}"></span>${k + 1}`}</td><td>${esc(s.name)}${s.longName ? `<br><span class="small">${esc(s.longName)}</span>` : ""}</td><td class="num">${s.startBit}</td><td class="num">${s.length}</td><td>${s.byteOrder === "intel" ? "Intel (little-endian, @1)" : "Motorola (big-endian, @0)"}</td><td>${s.valueType === "int" ? (s.signed ? "signed" : "unsigned") : s.valueType === "float32" ? "IEEE float (32 bits)" : "IEEE double (64 bits)"}</td><td class="mono">${esc(s.factorText)}</td><td class="mono">${esc(s.offsetText)}</td><td>${esc(s.unit)}</td><td>${esc(s.mux)}${k < 0 ? `${s.mux ? "; " : ""}not in this frame` : ""}</td><td class="num">${nf(s.line)}</td></tr>`;
+    }).join("");
+    const facts = [`defined in ${esc(d.dbName)}, line ${nf(d.line)}`, `${nf(d.length)} bytes in the database`, d.sender ? `sender ${esc(d.sender)}` : "", d.frameFormat ? `frame format ${esc(d.frameFormat)}` : "", d.cycleTimeMs !== undefined ? `cycle time ${d.cycleTimeMs} ms` : ""].filter(Boolean).join("; ");
+    return `<section class="ldef"><h4>${esc(d.name)}</h4><p class="small">${facts}.${d.length !== o.len ? ` <strong>This frame has ${o.len} bytes, the database says ${d.length}.</strong>` : ""}</p>${d.comment ? `<p class="small">Comment in the file: ${esc(d.comment)}</p>` : ""}
+      <div class="twrap"><table class="bits"><caption class="sr-only">Bits of each byte, 7 (most significant) to 0; the number under each bit names the signal that owns it (M = its most significant bit, L = its least significant bit)</caption><thead><tr><th scope="col">Byte</th><th scope="col">Hex</th>${[7, 6, 5, 4, 3, 2, 1, 0].map((b) => `<th scope="col">bit ${b}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table></div>
+      <p class="small muted">Each cell shows the bit's value and the number of the signal that owns it; M marks a signal's most significant bit and L its least significant bit. A dash means the frame has no such byte.</p>
+      <div class="twrap"><table class="ctable legend"><thead><tr><th scope="col">#</th><th scope="col">Signal</th><th scope="col">Start bit</th><th scope="col">Bits</th><th scope="col">Byte order</th><th scope="col">Type</th><th scope="col">Factor</th><th scope="col">Offset</th><th scope="col">Unit</th><th scope="col">Multiplexing</th><th scope="col">Line</th></tr></thead><tbody>${legend}</tbody></table></div></section>`;
+  }).join("");
+}
+
+/** Shows or hides the signals of a frame row (chrono: view row; fixed: index in fixedRows). */
+function toggleExpand(r: number): void {
+  if (mode === "chrono") {
+    const row = cache.get(r);
+    if (!row || row.ev) return;
+    if (expanded.has(r)) expanded.delete(r);
+    else { expanded.set(r, [subAll(`<span class="muted">Decoding…</span>`)]); send({ type: "decode", qid, r }); }
+    expKeys = [...expanded.keys()].sort((a, b) => a - b);
+    layout();
+  } else {
+    const x = fixedRows[r];
+    if (!x || x.err) return;
+    if (fixedExp.has(x.key)) fixedExp.delete(x.key); else fixedExp.add(x.key);
+    buildFixedItems();
+    layout();
+    requestFixed();
+  }
+}
+
+function toggleSelected(): void {
+  const r = mode === "chrono" ? sel : fixedSel;
+  if (r >= 0) toggleExpand(r);
+}
+
 function select(r: number): void {
-  const n = listCount();
+  const n = frameCount();
   if (!n) return;
   r = Math.max(0, Math.min(n - 1, r));
   if (mode === "chrono") sel = r;
@@ -452,7 +665,7 @@ function requestFixed(): void {
   if (fixedBusy) { fixedWant = pos; return; }
   fixedBusy = true;
   fixedWant = -1;
-  send({ type: "fixed", qid, pos });
+  send({ type: "fixed", qid, pos, expanded: [...fixedExp] });
 }
 
 function stepFrame(d: 1 | -1): void {
@@ -477,12 +690,13 @@ function found(row: number): void {
 
 function filterActive(): boolean {
   const f = filter;
-  return !!f.ids.trim() || !!f.channels || f.from !== null || f.to !== null || !Object.values(f.types).every(Boolean) || !Object.values(f.dirs).every(Boolean);
+  return !!f.ids.trim() || !!f.name.trim() || !!f.channels || f.from !== null || f.to !== null || !Object.values(f.types).every(Boolean) || !Object.values(f.dirs).every(Boolean);
 }
 
 function readFilter(): FilterSpec | string {
   const f = defaultFilter();
   f.ids = ($("fIds") as HTMLInputElement).value.trim();
+  f.name = ($("fName") as HTMLInputElement).value.trim();
   const errs = parseIdRules(f.ids).errors;
   if (errs.length) return `Not understood: ${errs.join(", ")}`;
   f.idMode = (document.querySelector('input[name="fIdMode"]:checked') as HTMLInputElement).value as "include" | "exclude";
@@ -503,13 +717,38 @@ function applyFilter(): void {
   if (typeof f === "string") { $("fErr").textContent = f; return; }
   $("fErr").textContent = "";
   filter = f;
+  filterNote();
+  sel = -1;
+  pos = -1;
+  followEnd = true;
+  refreshView();
+}
+
+function filterNote(): void {
+  const f = filter;
   const parts: string[] = [];
   if (f.ids) parts.push(`${f.idMode === "include" ? "only" : "not"} ${f.ids}`);
+  if (f.name) parts.push(`message name contains "${f.name}"`);
   if (f.channels) parts.push(`channels ${f.channels.join(", ") || "none"}`);
   if (!Object.values(f.types).every(Boolean)) parts.push("some types hidden");
   if (!Object.values(f.dirs).every(Boolean)) parts.push("some directions hidden");
   if (f.from !== null || f.to !== null) parts.push(`time ${f.from ?? "start"} to ${f.to ?? "end"} s`);
   $("filterNote").textContent = parts.length ? parts.join("; ") : "none";
+}
+
+/** Puts a saved filter (from a project file) into the form and applies it. */
+function setFilter(f: FilterSpec): void {
+  filter = JSON.parse(JSON.stringify(f));
+  ($("fIds") as HTMLInputElement).value = f.ids;
+  ($("fName") as HTMLInputElement).value = f.name;
+  (document.querySelector(`input[name="fIdMode"][value="${f.idMode}"]`) as HTMLInputElement).checked = true;
+  for (const b of document.querySelectorAll<HTMLInputElement>("input[data-type]")) b.checked = f.types[b.dataset.type as FrameType | "event"];
+  for (const b of document.querySelectorAll<HTMLInputElement>("input[data-dir]")) b.checked = f.dirs[b.dataset.dir as Dir];
+  ($("fFrom") as HTMLInputElement).value = f.from === null ? "" : String(f.from);
+  ($("fTo") as HTMLInputElement).value = f.to === null ? "" : String(f.to);
+  delete $("fChannels").dataset.key;
+  updateChannelFilter();
+  filterNote();
   sel = -1;
   pos = -1;
   followEnd = true;
@@ -518,6 +757,7 @@ function applyFilter(): void {
 
 function clearFilter(): void {
   ($("fIds") as HTMLInputElement).value = "";
+  ($("fName") as HTMLInputElement).value = "";
   (document.querySelector('input[name="fIdMode"][value="include"]') as HTMLInputElement).checked = true;
   for (const b of document.querySelectorAll<HTMLInputElement>("#filters input[type=checkbox]")) b.checked = true;
   ($("fFrom") as HTMLInputElement).value = "";
@@ -553,6 +793,13 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       byStart = m.byStart;
       if (m.error) $("countLine").textContent = m.error;
       setGridClasses();
+      if (keepExpanded) {
+        // Same rows, new database set: ask again for every expanded row's signals.
+        keepExpanded = false;
+        for (const r of expKeys) if (r < viewN) send({ type: "decode", qid, r }); else expanded.delete(r);
+        expKeys = [...expanded.keys()].sort((a, b) => a - b);
+        if (layoutOpen && layoutWant >= 0) { const r = layoutWant; layoutWant = -1; followLayout(r); }
+      }
       if (mode === "chrono") { if (sel >= viewN) sel = viewN - 1; setCount(); }
       else {
         ($("pos") as HTMLInputElement).max = String(Math.max(0, viewN - 1));
@@ -575,6 +822,7 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       fixedRows = m.rows;
       fixedAt = m.at;
       fixedSel = fixedSelKey >= 0 ? fixedRows.findIndex((x) => x.key === fixedSelKey) : -1;
+      buildFixedItems();
       $("posText").textContent = fixedAt ? `Row ${nf(pos + 1)} of ${nf(viewN)}, ${fmtSeconds(fixedAt.t)} s` : "";
       setCount();
       if (fixedWant >= 0 && fixedWant !== m.pos) requestFixed();
@@ -582,6 +830,34 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
     case "found":
       if (m.qid !== qid) break;
       found(m.row);
+      break;
+    case "decoded":
+      if (m.qid !== qid || !expanded.has(m.r)) break;
+      expanded.set(m.r, subLines(m.out));
+      layout();
+      break;
+    case "layout":
+      if (m.qid !== qid || !layoutOpen || m.r !== layoutWant) break;
+      renderLayout(m.r, m.out);
+      break;
+    case "hash": {
+      const ui = fileUis.get(m.fileId);
+      if (ui) { ui.sha256 = m.sha256; projectPanel.update(); }
+      break;
+    }
+    case "db":
+      dbPanel.onDb(m.summary);
+      dbOpen = [...dbViews.values()].filter((d) => d.s.status === "done").length;
+      projectPanel.update();
+      break;
+    case "dbRemoved":
+      dbPanel.onDbRemoved(m.dbId);
+      dbOpen = [...dbViews.values()].filter((d) => d.s.status === "done").length;
+      break;
+    case "dbset":
+      dbPanel.onDbSet(m.groups, m.unresolved);
+      keepExpanded = !filter.name;
+      refreshView();
       break;
   }
 });
@@ -656,15 +932,29 @@ $("gotoTime").addEventListener("change", (e) => {
 $("pos").addEventListener("input", (e) => setPos(Number((e.target as HTMLInputElement).value)));
 $("fApply").addEventListener("click", applyFilter);
 $("fClear").addEventListener("click", clearFilter);
-for (const id of ["fIds", "fFrom", "fTo"]) $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") applyFilter(); });
+for (const id of ["fIds", "fName", "fFrom", "fTo"]) $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") applyFilter(); });
 
 gbody.addEventListener("scroll", queueDraw, { passive: true });
 window.addEventListener("resize", () => layout());
 rowsEl.addEventListener("click", (e) => {
-  const el = (e.target as HTMLElement).closest(".grow") as HTMLElement | null;
+  const t = e.target as HTMLElement;
+  const disc = t.closest("button[data-disc]") as HTMLElement | null;
+  if (disc) { const r = Number(disc.dataset.disc); select(r); toggleExpand(r); return; }
+  if (t.closest("button[data-clash]")) { dbPanel.openDialog(); return; }
+  const el = t.closest(".grow") as HTMLElement | null;
   if (el?.dataset.r) { select(Number(el.dataset.r)); gbody.focus({ preventScroll: true }); }
 });
+$("detail").addEventListener("click", (e) => {
+  const b = (e.target as HTMLElement).closest("button[data-details]") as HTMLElement | null;
+  if (b) openLayout(Number(b.dataset.details));
+});
+$("layoutBox").addEventListener("click", (e) => {
+  const t = e.target as HTMLElement;
+  if (t.id === "layoutClose") { layoutOpen = false; layoutWant = -1; $("layoutBox").hidden = true; return; }
+  if (t.closest("button[data-clash]")) dbPanel.openDialog();
+});
 gbody.addEventListener("keydown", (e) => {
+  if ((e.target as HTMLElement).tagName === "BUTTON" && (e.key === "Enter" || e.key === " ")) return;  // the button's own click
   const cur = mode === "chrono" ? sel : fixedSel;
   const page = Math.max(1, Math.floor(geom().visN) - 1);
   const keys: Record<string, () => void> = {
@@ -673,12 +963,50 @@ gbody.addEventListener("keydown", (e) => {
     PageDown: () => select(cur + page),
     PageUp: () => select(cur - page),
     Home: () => select(0),
-    End: () => select(listCount() - 1),
+    End: () => select(frameCount() - 1),
+    Enter: () => toggleSelected(),
   };
   if (mode === "fixed") { keys.ArrowRight = () => setPos(pos + 1); keys.ArrowLeft = () => setPos(pos - 1); }
   const k = keys[e.key];
   if (k) { e.preventDefault(); k(); }
 });
 
+// ---------------------------------------------------------------- databases and project
+
+const dbViews = new Map<number, { s: DbSummary; bytes: Uint8Array; el: HTMLLIElement }>();
+const app: App = {
+  send,
+  logs: () => [...fileUis.values()].map((u) => ({ id: u.id, name: u.file.name, size: u.file.size, sha256: u.sha256, format: u.s?.format ?? null, offset: u.offset, channels: u.s?.channels ?? [] })),
+  dbs: () => [...dbViews.values()].map((d) => ({ s: d.s, bytes: d.bytes })),
+  assign: {},
+  choices: emptyChoices(),
+  configChanged: () => { send({ type: "dbConfig", assign: app.assign, choices: app.choices }); dbPanel.channelsChanged(); },
+  addLogs: (files) => addLogs(files),
+  addDbBytes: (name, bytes, encoding) => dbPanel.addBytes(name, bytes, encoding),
+  rereadAs: (fileId, format) => send({ type: "reread", fileId, format: format as FormatId }),
+  setOffset: (fileId, seconds) => {
+    const ui = fileUis.get(fileId);
+    if (!ui) return;
+    ui.offset = seconds;
+    (ui.q(".foff") as HTMLInputElement).value = String(seconds);
+    filesChanged(true);
+  },
+  getFilter: () => JSON.parse(JSON.stringify(filter)),
+  setFilter,
+  getView: () => {
+    const v = ($("viewFiles") as HTMLSelectElement).value;
+    return { mode, timeMode, show: !v || v === "all" ? "all" : Number(v) };
+  },
+  setView: (v) => {
+    if (v.timeMode && v.timeMode !== timeMode) { const t = $("timeMode") as HTMLSelectElement; t.value = v.timeMode; t.dispatchEvent(new Event("change")); }
+    if (v.mode && v.mode !== mode) { const r = document.querySelector(`input[name="mode"][value="${v.mode}"]`) as HTMLInputElement; r.checked = true; r.dispatchEvent(new Event("change")); }
+    if (v.show !== undefined) { wantShow = v.show; filesChanged(true); }
+  },
+  openClashes: () => dbPanel.openDialog(),
+};
+const dbPanel = initDbPanel(app, dbViews);
+const projectPanel = initProjectPanel(app);
+
 setGridClasses();
 updateMemLine();
+dbPanel.channelsChanged();

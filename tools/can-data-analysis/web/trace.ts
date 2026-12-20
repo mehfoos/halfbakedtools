@@ -93,19 +93,27 @@ export interface FilterSpec {
   /** Time range in seconds on the view's time line; null = open. */
   from: number | null;
   to: number | null;
+  /**
+   * Text to find in the message name from the databases (any case). Empty = no test. When set, only frames whose
+   * message name contains it are shown; frames with no message, error frames and events are hidden.
+   */
+  name: string;
 }
+
+/** Tells whether the frame (file slot in the view, identifier, flags, channel) has a message name holding the text. */
+export type NameTest = (slot: number, id: number, flags: number, ch: number) => boolean;
 
 export function defaultFilter(): FilterSpec {
   return {
     ids: "", idMode: "include", channels: null,
     types: { data: true, remote: true, fd: true, fdbrs: true, error: true, event: true },
     dirs: { rx: true, tx: true, unknown: true },
-    from: null, to: null,
+    from: null, to: null, name: "",
   };
 }
 
 export interface CompiledFilter {
-  frame(id: number, flags: number, ch: number, tNs: number): boolean;
+  frame(id: number, flags: number, ch: number, tNs: number, slot?: number): boolean;
   event(ch: number | null, tNs: number): boolean;
   /** True when it lets everything through (the view can skip testing). */
   all: boolean;
@@ -118,8 +126,10 @@ export interface CompiledFilter {
  *    (error frames and events have no identifier to match, so they are hidden); with "exclude" rules, matching frames
  *    are hidden and everything else is shown.
  *  - Channel, direction (frames only) and time apply to every row; an event with no channel passes the channel test.
+ *  - Message name text applies to data, remote and FD frames through `nameTest` (the worker's database lookup); with
+ *    it set, error frames and events are hidden (they have no message), and so is everything when no test is given.
  */
-export function compileFilter(spec: FilterSpec): CompiledFilter {
+export function compileFilter(spec: FilterSpec, nameTest?: NameTest): CompiledFilter {
   const { rules, errors } = parseIdRules(spec.ids);
   const chans = spec.channels ? new Set(spec.channels) : null;
   const lo = spec.from === null ? -Infinity : spec.from * 1e9;
@@ -128,22 +138,24 @@ export function compileFilter(spec: FilterSpec): CompiledFilter {
   const exclude = spec.idMode === "exclude" && rules.length > 0;
   const allTypes = Object.values(spec.types).every(Boolean);
   const allDirs = spec.dirs.rx && spec.dirs.tx && spec.dirs.unknown;
-  const all = rules.length === 0 && !chans && allTypes && allDirs && lo === -Infinity && hi === Infinity;
+  const byName = !!(spec.name ?? "").trim();
+  const all = rules.length === 0 && !chans && allTypes && allDirs && lo === -Infinity && hi === Infinity && !byName;
   return {
     all, errors,
-    frame(id, flags, ch, t) {
+    frame(id, flags, ch, t, slot = 0) {
       if (t < lo || t > hi) return false;
       if (chans && !chans.has(ch)) return false;
       const type = frameType(flags);
       if (!spec.types[type]) return false;
       if (!spec.dirs[frameDir(flags)]) return false;
-      if (type === "error") return !include;
+      if (type === "error") return !include && !byName;
+      if (byName && !(nameTest && nameTest(slot, id, flags, ch))) return false;
       if (include) return matchId(rules, id, (flags & F_EXT) !== 0);
       if (exclude) return !matchId(rules, id, (flags & F_EXT) !== 0);
       return true;
     },
     event(ch, t) {
-      if (!spec.types.event || include) return false;
+      if (!spec.types.event || include || byName) return false;
       if (t < lo || t > hi) return false;
       if (chans && ch !== null && !chans.has(ch)) return false;
       return true;
@@ -201,7 +213,7 @@ function fileRows(f: ViewFile, filt: CompiledFilter, slot: number, out: Grow): v
         if (ev[j].attached < 0 && filt.event(ev[j].ch, s.eventTime(j) + f.shift)) out.push(slot, -1 - j);
         j++;
       }
-      if (filt.all || filt.frame(ch.id[k], ch.flags[k], ch.ch[k], ch.t[k] + f.shift)) out.push(slot, i);
+      if (filt.all || filt.frame(ch.id[k], ch.flags[k], ch.ch[k], ch.t[k] + f.shift, slot)) out.push(slot, i);
     }
   }
   for (; j < ev.length; j++) if (ev[j].attached < 0 && filt.event(ev[j].ch, s.eventTime(j) + f.shift)) out.push(slot, -1 - j);
@@ -217,9 +229,9 @@ export function rowTime(files: ViewFile[], v: View, r: number): number {
  * Builds a view. One file: its rows in file order. Several: each file's rows merged by time on the shared time line
  * (each file's own order is kept; on equal times the earlier file in the list comes first).
  */
-export function buildView(files: ViewFile[], spec: FilterSpec): View {
+export function buildView(files: ViewFile[], spec: FilterSpec, nameTest?: NameTest): View {
   if (files.length > MAX_VIEW_FILES) throw new Error(`A view holds at most ${MAX_VIEW_FILES} files`);
-  const filt = compileFilter(spec);
+  const filt = compileFilter(spec, nameTest);
   if (files.length === 1) { const g = new Grow(); fileRows(files[0], filt, 0, g); return g.done(); }
   const parts = files.map((f, slot) => { const g = new Grow(); fileRows(f, filt, slot, g); return g.done(); });
   const out = new Grow();

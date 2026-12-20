@@ -169,3 +169,16 @@ test("view: an error event attached to its error frame is not a row of its own",
   assert.deepEqual(rowsOf(f, { types: { ...defaultFilter().types, event: false } }), [1, 2, 4]);
   assert.equal(TYPE_WORD.error, "Error frame");
 });
+
+test("message name filter: only frames whose name test passes; error frames and events hidden", () => {
+  const s = store([[0, 0x100, 1, 0, [1]], [1, 0x200, 1, 0, [2]], [2, 0, 1, F_ERR, []], [3, 0x100, 2, 0, [3]]]);
+  s.event({ kind: "marker", t: 4 * ms, ch: null, text: "m" });
+  const files: ViewFile[] = [{ store: s, shift: 0 }];
+  const seen: [number, number, number][] = [];
+  const test = (slot: number, id: number, _flags: number, ch: number) => { seen.push([slot, id, ch]); return id === 0x100 && ch === 1; };
+  const v = buildView(files, spec({ name: "speed" }), test);
+  assert.deepEqual([...v.idx], [0]);
+  assert.deepEqual(seen, [[0, 0x100, 1], [0, 0x200, 1], [0, 0x100, 2]], "the test is asked for data frames only, with the file slot");
+  assert.equal(buildView(files, spec({ name: "speed" })).n, 0, "no test given (no databases): nothing matches");
+  assert.equal(buildView(files, spec({ name: "  " }), test).n, 5, "blank text is no filter");
+});

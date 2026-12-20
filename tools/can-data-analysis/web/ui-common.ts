@@ -1,0 +1,49 @@
+// Small helpers shared by the page's scripts (main.ts, ui-db.ts, ui-project.ts), and the interface through which the
+// Databases and Project panels reach the rest of the page. Browser only.
+import type { ToWorker, DbSummary } from "./worker.ts";
+import type { FilterSpec } from "./trace.ts";
+import type { Choices } from "./dbset.ts";
+
+export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
+export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+export const nf = (n: number) => n.toLocaleString("en-GB");
+export const mb = (b: number) => (b / (1024 * 1024)).toLocaleString("en-GB", { maximumFractionDigits: 1 });
+export const size = (b: number) => (b < 1024 * 1024 ? `${(b / 1024).toLocaleString("en-GB", { maximumFractionDigits: 1 })} kB` : `${mb(b)} MB`);
+
+/** An open log file as the panels see it. */
+export interface LogFileView {
+  id: number;
+  name: string;
+  size: number;
+  /** SHA-256 in hex, or "" until the worker has computed it. */
+  sha256: string;
+  format: string | null;
+  offset: number;
+  channels: number[];
+}
+
+/** An open database as the panels see it; `bytes` are kept for "include the database text". */
+export interface DbView { s: DbSummary; bytes: Uint8Array }
+
+export type Mode = "chrono" | "fixed";
+export type TimeMode = "start" | "abs" | "delta";
+
+/** What the panels may ask of the page. */
+export interface App {
+  send(m: ToWorker): void;
+  logs(): LogFileView[];
+  dbs(): DbView[];
+  assign: Record<string, string[]>;
+  choices: Choices;
+  /** Sends channel assignment and choices to the worker. */
+  configChanged(): void;
+  addLogs(files: File[]): void;
+  addDbBytes(name: string, bytes: Uint8Array, encoding: string): void;
+  rereadAs(fileId: number, format: string): void;
+  setOffset(fileId: number, seconds: number): void;
+  getFilter(): FilterSpec;
+  setFilter(f: FilterSpec): void;
+  getView(): { mode: Mode; timeMode: TimeMode; show: number | "all" };
+  setView(v: { mode?: Mode; timeMode?: TimeMode; show?: number | "all" }): void;
+  openClashes(): void;
+}

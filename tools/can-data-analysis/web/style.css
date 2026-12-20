@@ -1,6 +1,6 @@
 /* CAN data analysis page. Uses the site's colours (site/src/styles/global.css). Pasted into the page at build time. */
 /* Rules below that set display would otherwise show elements the page hides. */
-#filesPanel [hidden], #tracePanel [hidden] { display: none !important; }
+#filesPanel [hidden], #tracePanel [hidden], #dbPanel [hidden], #projPanel [hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* The trace is wider than the text column on large screens. */
 .can-wide { width: min(calc(100vw - 24px), 1400px); position: relative; left: 50%; transform: translateX(-50%); }
@@ -66,34 +66,94 @@
 .grid .chg { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 700; }
 .grid .empty { padding: 16px; font-family: var(--sans); color: var(--muted); }
 
-/* Columns (chronological): time, [file], channel, identifier, direction, type, length code, length, data. */
-.grid.chrono { --cols: 13ch 4ch 9ch 3ch 7ch 3ch 3ch minmax(24ch, 1fr); --minw: 820px; }
-.grid.chrono.merged { --cols: 13ch 12ch 4ch 9ch 3ch 7ch 3ch 3ch minmax(24ch, 1fr); --minw: 940px; }
-.grid.chrono.abs { --cols: 30ch 4ch 9ch 3ch 7ch 3ch 3ch minmax(24ch, 1fr); --minw: 1000px; }
-.grid.chrono.merged.abs { --cols: 30ch 12ch 4ch 9ch 3ch 7ch 3ch 3ch minmax(24ch, 1fr); --minw: 1120px; }
-.grid.chrono .c-ev { grid-column: 3 / -1; }
-.grid.chrono.merged .c-ev { grid-column: 4 / -1; }
-/* Fixed position: [file], channel, identifier, type, direction, count, latest, since previous, mean cycle, length code, data. */
-.grid.fixed { --cols: 4ch 9ch 7ch 3ch 9ch 13ch 11ch 11ch 3ch minmax(24ch, 1fr); --minw: 1000px; }
-.grid.fixed.merged { --cols: 12ch 4ch 9ch 7ch 3ch 9ch 13ch 11ch 11ch 3ch minmax(24ch, 1fr); --minw: 1120px; }
-.grid.fixed.abs { --cols: 4ch 9ch 7ch 3ch 9ch 30ch 11ch 11ch 3ch minmax(24ch, 1fr); --minw: 1160px; }
-.grid.fixed.merged.abs { --cols: 12ch 4ch 9ch 7ch 3ch 9ch 30ch 11ch 11ch 3ch minmax(24ch, 1fr); --minw: 1280px; }
+/* Columns (chronological): signals button, time, [file], channel, identifier, message, direction, type, length code,
+   length, data. */
+.grid.chrono { --cols: 3ch 13ch 4ch 9ch 18ch 3ch 7ch 3ch 3ch minmax(24ch, 1fr); --minw: 1000px; }
+.grid.chrono.merged { --cols: 3ch 13ch 12ch 4ch 9ch 18ch 3ch 7ch 3ch 3ch minmax(24ch, 1fr); --minw: 1120px; }
+.grid.chrono.abs { --cols: 3ch 30ch 4ch 9ch 18ch 3ch 7ch 3ch 3ch minmax(24ch, 1fr); --minw: 1180px; }
+.grid.chrono.merged.abs { --cols: 3ch 30ch 12ch 4ch 9ch 18ch 3ch 7ch 3ch 3ch minmax(24ch, 1fr); --minw: 1300px; }
+.grid.chrono .c-ev { grid-column: 4 / -1; }
+.grid.chrono.merged .c-ev { grid-column: 5 / -1; }
+/* Fixed position: signals button, [file], channel, identifier, message, type, direction, count, latest, since previous,
+   mean cycle, length code, data. */
+.grid.fixed { --cols: 3ch 4ch 9ch 18ch 7ch 3ch 9ch 13ch 11ch 11ch 3ch minmax(24ch, 1fr); --minw: 1180px; }
+.grid.fixed.merged { --cols: 3ch 12ch 4ch 9ch 18ch 7ch 3ch 9ch 13ch 11ch 11ch 3ch minmax(24ch, 1fr); --minw: 1300px; }
+.grid.fixed.abs { --cols: 3ch 4ch 9ch 18ch 7ch 3ch 9ch 30ch 11ch 11ch 3ch minmax(24ch, 1fr); --minw: 1340px; }
+.grid.fixed.merged.abs { --cols: 3ch 12ch 4ch 9ch 18ch 7ch 3ch 9ch 30ch 11ch 11ch 3ch minmax(24ch, 1fr); --minw: 1460px; }
+
+/* Signals of an expanded frame: one sub-row each, the same height as a frame row. */
+.grid .disc { font: inherit; line-height: 1; padding: 1px 4px; border: 1px solid var(--line); background: #fff; border-radius: 3px; cursor: pointer; min-width: 2.4ch; }
+.grid .disc:focus-visible, .clashbtn:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 1px; }
+.grid .grow.sub { grid-template-columns: minmax(16ch, 30ch) minmax(8ch, 14ch) minmax(10ch, 18ch) minmax(5ch, 10ch) minmax(8ch, 20ch) minmax(12ch, 1fr); padding-left: calc(8px + 3ch + 10px); background: #fbfaf4; cursor: default; }
+.grid .grow.sub .s-all { grid-column: 1 / -1; font-family: var(--sans); }
+.grid .grow.sub .s-h { font-family: var(--sans); font-weight: 700; color: var(--muted); }
+.grid .grow.sub .s-part { font-family: var(--sans); font-weight: 700; }
+.grid .grow.sub .s-note { font-family: var(--sans); color: var(--muted); }
+.clashbtn { font: inherit; font-family: var(--sans); font-size: 0.85em; color: var(--bad); font-weight: 700; background: none; border: 1px solid var(--bad); border-radius: 3px; padding: 0 5px; line-height: 1.5; cursor: pointer; }
 
 .detail { font-family: var(--sans); font-size: 0.9rem; margin: 8px 0; padding: 8px 10px; background: var(--beige); border: 1px solid var(--line-soft); min-height: 2.6em; }
 .detail code { overflow-wrap: anywhere; white-space: pre-wrap; background: #fff; }
 .detail p { margin: 0 0 4px; }
 
+/* Databases, channels, project */
+.small-drop { padding: 10px 12px; }
+.clashline { font-family: var(--sans); margin: 10px 0 0; }
+.badge { font-family: var(--sans); font-weight: 700; border-radius: 999px; padding: 3px 12px; }
+.badge.bad { border-color: var(--bad); color: var(--bad); }
+.file.db .mono, .mono { font-family: var(--mono); overflow-wrap: anywhere; }
+.twrap { overflow-x: auto; max-width: 100%; }
+.ctable, .ptable { border-collapse: collapse; font-family: var(--sans); font-size: 0.86rem; margin: 6px 0; }
+.ctable th, .ctable td, .ptable th, .ptable td { border: 1px solid var(--line-soft); padding: 3px 8px; text-align: left; vertical-align: top; }
+.ctable th, .ptable th { background: var(--beige); }
+.ctable td.num, .ptable td.num { text-align: right; }
+.ptable code { white-space: pre-wrap; overflow-wrap: anywhere; }
+td.bad, .bad { color: var(--bad); }
+.ok { color: var(--good, #1f6f3a); font-weight: 700; }
+#projPanel .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--sans); }
+#projPanel label.button:focus-within, #dbDrop label.button:focus-within { outline: 2px solid var(--link-hover); outline-offset: 2px; }
+
+/* Clash dialog */
+.clashdlg { width: min(980px, calc(100vw - 16px)); max-height: calc(100vh - 32px); border: 1px solid var(--line); border-radius: 6px; padding: 14px 18px; font-family: var(--sans); font-size: 0.92rem; }
+.clashdlg::backdrop { background: rgba(20, 24, 40, 0.45); }
+.clashdlg .dhead { display: flex; gap: 12px; align-items: center; justify-content: space-between; position: sticky; top: -14px; background: #fff; padding: 4px 0; }
+.clashdlg h2 { margin: 0; font-size: 1.2rem; }
+.clashdlg h3 { font-size: 1rem; margin: 16px 0 2px; }
+.clashdlg h4 { font-size: 0.95rem; margin: 12px 0 4px; }
+.clashdlg .cgroup { border-top: 1px solid var(--line-soft); }
+.clashdlg .prio ol { margin: 4px 0 6px; padding-left: 1.6em; }
+.clashdlg .prio li { margin: 2px 0; }
+.clashdlg .prio li span { display: inline-block; min-width: 14em; }
+.clashdlg select { max-width: 100%; }
+
+/* Details: bit layout */
+.layout { font-family: var(--sans); font-size: 0.9rem; margin: 8px 0; padding: 8px 10px; border: 1px solid var(--line); background: #fff; }
+.layout .lhead { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+.layout h3 { font-size: 1rem; margin: 0; }
+.layout h4 { font-size: 0.95rem; margin: 10px 0 2px; }
+.bits { border-collapse: collapse; font-family: var(--mono); font-size: 0.82rem; margin: 6px 0; }
+.bits th, .bits td { border: 1px solid var(--line); padding: 2px 4px; text-align: center; min-width: 3.4ch; }
+.bits thead th { background: var(--beige); font-family: var(--sans); font-weight: 700; font-size: 0.78rem; }
+.bits tbody th { background: var(--beige); }
+.bits td .bv { display: block; font-weight: 700; }
+.bits td .bo { display: block; font-size: 0.72rem; color: #333; min-height: 1em; }
+.bits td.overlap { background: repeating-linear-gradient(45deg, #fff, #fff 3px, #e6e6e6 3px, #e6e6e6 6px); }
+.bits tr.missing td { color: var(--muted); background: #f4f4f4; }
+.swatch { display: inline-block; width: 0.9em; height: 0.9em; border: 1px solid var(--line); vertical-align: -0.1em; margin-right: 4px; }
+.legend tr.muted td { color: var(--muted); }
+
 /* Narrow screens: fewer columns (direction, length code and length drop out; the detail box shows them). */
 @media (max-width: 640px) {
   .can-wide { width: auto; left: 0; transform: none; }
   .grid .c-dir, .grid .c-dlc, .grid .c-len { display: none; }
-  .grid.chrono { --cols: 11ch 3ch 9ch 6ch minmax(24ch, 1fr); --minw: 560px; }
-  .grid.chrono.merged { --cols: 11ch 10ch 3ch 9ch 6ch minmax(24ch, 1fr); --minw: 660px; }
-  .grid.chrono.abs { --cols: 28ch 3ch 9ch 6ch minmax(24ch, 1fr); --minw: 720px; }
-  .grid.chrono.merged.abs { --cols: 28ch 10ch 3ch 9ch 6ch minmax(24ch, 1fr); --minw: 820px; }
-  .grid.fixed { --cols: 3ch 9ch 6ch 7ch 11ch 10ch 10ch minmax(24ch, 1fr); --minw: 760px; }
-  .grid.fixed.merged { --cols: 10ch 3ch 9ch 6ch 7ch 11ch 10ch 10ch minmax(24ch, 1fr); --minw: 860px; }
-  .grid.fixed.abs { --cols: 3ch 9ch 6ch 7ch 28ch 10ch 10ch minmax(24ch, 1fr); --minw: 900px; }
-  .grid.fixed.merged.abs { --cols: 10ch 3ch 9ch 6ch 7ch 28ch 10ch 10ch minmax(24ch, 1fr); --minw: 1000px; }
+  .grid.chrono { --cols: 3ch 11ch 3ch 9ch 14ch 6ch minmax(24ch, 1fr); --minw: 700px; }
+  .grid.chrono.merged { --cols: 3ch 11ch 10ch 3ch 9ch 14ch 6ch minmax(24ch, 1fr); --minw: 800px; }
+  .grid.chrono.abs { --cols: 3ch 28ch 3ch 9ch 14ch 6ch minmax(24ch, 1fr); --minw: 860px; }
+  .grid.chrono.merged.abs { --cols: 3ch 28ch 10ch 3ch 9ch 14ch 6ch minmax(24ch, 1fr); --minw: 960px; }
+  .grid.fixed { --cols: 3ch 3ch 9ch 14ch 6ch 7ch 11ch 10ch 10ch minmax(24ch, 1fr); --minw: 900px; }
+  .grid.fixed.merged { --cols: 3ch 10ch 3ch 9ch 14ch 6ch 7ch 11ch 10ch 10ch minmax(24ch, 1fr); --minw: 1000px; }
+  .grid.fixed.abs { --cols: 3ch 3ch 9ch 14ch 6ch 7ch 28ch 10ch 10ch minmax(24ch, 1fr); --minw: 1040px; }
+  .grid.fixed.merged.abs { --cols: 3ch 10ch 3ch 9ch 14ch 6ch 7ch 28ch 10ch 10ch minmax(24ch, 1fr); --minw: 1140px; }
+  .clashdlg { padding: 10px 10px; }
+  .clashdlg .prio li span { min-width: 0; margin-right: 6px; }
   .tbar { gap: 6px 10px; }
 }

@@ -1,5 +1,5 @@
 ---
-// The tool page: Files panel and trace. Files are read by a background worker inside this page; see ../web/main.ts.
+// The tool page: Files, Databases and Project panels, and the trace. Files are read by a background worker inside this page; see ../web/main.ts.
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
 import { CSP } from "../web/csp.ts";
@@ -14,8 +14,8 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
 <ToolLayout slug="can-data-analysis" page="index">
   {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
   <h1>CAN data analysis</h1>
-  <p class="lede">Open CAN bus log files and look through every frame, in time order or one row per identifier. Your files are read inside this page and never uploaded.</p>
-  <Caveat kind="alpha">Under development: this version shows raw frames only. Keep your original files and check results against another tool before relying on them. See <a href={methods}>Methods and limits</a>.</Caveat>
+  <p class="lede">Open CAN bus log files and look through every frame, in time order or one row per identifier, with signals decoded from DBC files. Your files are read inside this page and never uploaded.</p>
+  <Caveat kind="alpha">Under development: this version shows frames and decodes signals with DBC files; J1939 and plots come later. Keep your original files and check results against another tool before relying on them. See <a href={methods}>Methods and limits</a>.</Caveat>
   <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
 
   <section class="panel" id="filesPanel" aria-labelledby="filesH">
@@ -33,6 +33,39 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
         <p>Frames from all open files are kept in this much memory, about 21 bytes per frame plus its data bytes. When the next frames would need more, reading stops, the frames read so far are kept and shown, and the file's entry says where it stopped. A new budget applies to files opened or read again after the change. Reading the rest of a large file on demand comes in a later version.</p>
       </div>
     </details>
+  </section>
+
+  <section class="panel" id="dbPanel" aria-labelledby="dbH">
+    <h2 id="dbH">Databases <span class="summary-note" id="dbPanelNote"></span></h2>
+    <div class="drop small-drop" id="dbDrop">
+      <p><label class="button">Choose DBC files<input id="dbPick" class="sr-only" type="file" multiple accept=".dbc" /></label> or drop them here.</p>
+      <p class="small">Every database applies to every channel until you change it under Channels below.</p>
+    </div>
+    <p class="small" id="dbStatus" role="status"></p>
+    <p class="clashline" id="clashLine" hidden><button type="button" id="clashBtn" class="badge" aria-haspopup="dialog">No clashes</button> <span class="small" id="clashNote"></span></p>
+    <ul class="files" id="dbList" aria-live="polite"></ul>
+    <details id="channels">
+      <summary>Channels <span class="summary-note" id="chanNote">every database on every channel</span></summary>
+      <div class="details-body sans small" id="chanBody"></div>
+    </details>
+  </section>
+
+  <dialog id="clashDlg" aria-labelledby="clashDlgH" class="clashdlg">
+    <div class="dhead"><h2 id="clashDlgH">Database clashes</h2><button type="button" id="clashClose">Close</button></div>
+    <p class="small">Choices are kept with the databases' file names and SHA-256 checksums, and saved in the project file, so they are not asked again for the same files. Same-PGN definitions that differ by source address (J1939) are not looked for yet: that comes with J1939 decoding.</p>
+    <div id="clashBody"></div>
+  </dialog>
+
+  <section class="panel" id="projPanel" aria-labelledby="projH">
+    <h2 id="projH">Project</h2>
+    <p class="small">Save this set-up as a .json file and load it later: the files' names, sizes and SHA-256 checksums, the databases and their text encodings, which databases apply to each channel, clash choices, filters, time offsets and view settings. The log files themselves are not saved in it; on loading, the page lists them so you can open them again.</p>
+    <div class="row">
+      <button type="button" id="projSave">Save project</button>
+      <label class="button">Load project<input id="projLoad" class="sr-only" type="file" accept=".json,application/json" /></label>
+    </div>
+    <p class="small"><label><input type="checkbox" id="projEmbed" /> Include the database text in the project file</label> <span class="muted">(off by default: the project file then holds your DBC files' whole content, so anyone you give it to can read them)</span></p>
+    <p class="small" id="projStatus" role="status"></p>
+    <div class="small" id="projNeeds"></div>
   </section>
 
   <section class="panel can-wide" id="tracePanel" aria-labelledby="traceH" hidden>
@@ -78,6 +111,11 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
             <label><input type="radio" name="fIdMode" value="exclude" /> Hide these</label>
           </div>
           <p class="help small muted">Hexadecimal. Up to 3 digits is an 11-bit identifier, 4 to 8 digits a 29-bit one. <code>lo-hi</code> is a range; <code>value/mask</code> matches when the identifier's bits under the mask equal the value's. With "Show only these", error frames and events are hidden too, as they have no identifier to match.</p>
+          <label class="lab" for="fName">Message name</label>
+          <div class="opts">
+            <input id="fName" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. engine" />
+          </div>
+          <p class="help small muted">Text in the message name from the databases, in any case. While it is set, frames no database names, error frames and events are hidden.</p>
           <span class="lab">Channels</span>
           <div class="opts" id="fChannels"><span class="muted small">All</span></div>
           <span class="lab">Types</span>
@@ -121,7 +159,8 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
         </div>
       </div>
     </div>
-    <div class="detail" id="detail" aria-live="polite"><p class="muted">Select a row to see all of it here. Arrow keys move the selection; Page Up and Page Down move by a screen.</p></div>
+    <div class="detail" id="detail" aria-live="polite"><p class="muted">Select a row to see all of it here. Arrow keys move the selection; Page Up and Page Down move by a screen; Enter shows or hides a frame's signals.</p></div>
+    <div class="layout" id="layoutBox" aria-labelledby="layoutH" role="region" hidden></div>
   </section>
 
   <script>
