@@ -12,8 +12,8 @@ Open CAN bus log files in the browser and look through every frame, without uplo
   phone) before visitors see it.
 - **Checks:** every reader compared frame by frame with python-can 4.7.0 on python-can's sample files and on larger
   made-up files; all differences explained (`VERIFICATION.md`). Independent check of the readers against their
-  sources: in progress. No file from a current Vector, PEAK or Kvaser tool read yet; the owner can test from about
-  January 2027 (D2). Browsers: headless Chrome only.
+  sources: done 20 Dec 2026, all findings fixed and re-checked. No file from a current Vector, PEAK or Kvaser tool
+  read yet; the owner can test from about January 2027 (D2). Browsers: headless Chrome only.
 - **Open questions:** ASC `timestamps relative` with status or statistics lines between frames (do they count in
   the running sum?); TRC and BLF start times have no time zone; the bits of BRS and ESI in BLF type 104 (sources
   disagree). See `DECISIONS.md`.
