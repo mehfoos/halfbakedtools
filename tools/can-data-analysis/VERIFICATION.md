@@ -24,6 +24,14 @@ was read at commit 0d07870: see "DBC parser" and "Decoder" below.
 | Worked example of the methods page (Intel and Motorola signal from 8 made-up bytes) | Checked: worked out by hand, then run through `decodeMessage`: the same | The tool's decoder | 2026-12-20 |
 | Database set (clashes, priority, choices) and project file | Own design, no reference; covered by hand-written tests (see below) | – | 2026-12-20 |
 | Independent check of the database parts (DBC parser, decoder, database set; separate reviewer) | Done: no error on valid files (0 differences from cantools and from the reviewer's own decoder); 17 findings on damaged or inconsistent files, edge cases, the licence notice and wording, all fixed with a test each; the reviewer's and the builders' comparisons re-run on the fixed code: valid files unchanged, 0 differences (section below) | cantools 46.0.0 and source at 0d07870; the reviewer's reference decoder written from the definitions; cantools' 91 test DBCs; the public J1939 DBC; random layouts | 2026-12-20 |
+| J1939 identifier, NAME, request (web/j1939.ts) | Checked against pretty_j1939 (5,003 identifiers, 2,002 NAMEs, every field equal) and by hand at the PDU1/PDU2 edge, EDP/DP and NAME field edges. Every rule: Not yet checked against the SAE standard (J1939-CHECKLIST.md) | pretty_j1939 at 8dcd955; Linux kernel j1939.rst, transport.c and j1939-priv.h (master, 20 Dec 2026, short id 1e61db4); CSS Electronics pages | 2026-12-20 |
+| J1939 transport reassembly (web/tp.ts) | Checked against the builder's generator (3 seeds, 1,275 sessions, all equal), a reviewer's own reassembler (9 seeds, 4,860 sessions, 234,757 frames after the fixes: no complete session with wrong data) and pretty_j1939's tracker (differences explained). Made-up logs only; no real J1939 log | as above | 2026-12-20 |
+| J1939 DM1/DM2 (web/dm.ts) | Checked against pretty_j1939 (3 runs; differs only for CM = 1, on purpose) and a reviewer's decoder (20,000 random payloads, 0 differences) | as above | 2026-12-20 |
+| Digital Annex reader (web/annex.ts, web/xlsx.ts) | Checked on made-up workbooks only (no SAE content) against pretty_j1939's converter and openpyxl 3.1.5: 240,246 cells and 13,165 signals, 0 differences after the fixes; intended differences explained. No real Annex, no Excel-written file | pretty_j1939 8dcd955; openpyxl 3.1.5; xlsxwriter; LibreOffice | 2026-12-20 |
+| Worked example of the methods page (a DM1 frame and a 2-packet BAM from made-up bytes) | Checked: worked out by hand, then run through `splitId`, `decodeDm` and `TpAssembler`: the same (SPN 132306, FMI 5, OC 3; 10 bytes complete) | The tool's modules | 2026-12-20 |
+| Independent check of the J1939 parts (separate reviewer) | Done: 16 findings (F1 to F16), 3 of them able to give a wrong value in edge cases (transport); all fixed with a test each; reviewer's runs repeated on the fixed code (section below) | Linux kernel files above; pretty_j1939; own reference reassembler and DM decoder | 2026-12-20 |
+| Every J1939 rule against the SAE standards (J1939-21, -71, -73, -81, Digital Annex) | Not yet checked: the owner's hand check, from J1939-CHECKLIST.md | – | – |
+| A real J1939 log with transport frames; a real Digital Annex file; a workbook written by Microsoft Excel | Not yet checked | – | – |
 | A DBC file and a recording from the same vehicle or device, or a decoded export from a Vector tool | Not yet checked | – | – |
 | Files from a current Vector (CANalyzer, CANoe), PEAK (PCAN-View) or Kvaser tool | Not yet checked (owner can test from about January 2027, D2) | – | – |
 | Browsers other than Chrome (headless); phones | Not yet checked | – | – |
@@ -865,6 +873,66 @@ a warning", not agreement with CANdb++. In a message whose unreadable `SG_` line
 has no `SG_MUL_VAL_` lines, the `m<k>` signals follow the multiplexor that is left, with a problem on the message but no
 note on each value (the decoder cannot know which line was lost).
 
+## J1939 and the Digital Annex reader (2026-12-20)
+
+Everything below was run on made-up data only (own generators, made-up workbooks with invented PGNs and SPNs). No SAE
+document was read, no SAE content was used or produced, and pretty_j1939's `J1939db.json` was never opened (describe.py
+opens it only when given a path, lines 442-446; the scripts passed a stub or no path). Full records, kept outside the
+repository: `/tmp/work/verify-j1939.md`, `/tmp/work/verify-annex.md`, `/tmp/work/check-j1939.md`; scripts in
+`/tmp/check/` (`j1939`, `annex`, `fable-j1939`, `j1939-fix`).
+
+Sources read: Linux kernel `Documentation/networking/j1939.rst` (sha256 `2e48c57da60816a3722f1051694ba18faffcfa07e83bdf81cf2e4380cca91b38`),
+`net/can/j1939/transport.c` (`08fa56bc2d84ef4575f6c0cd2468443e2211b4d6c8f3e9d0ab21942f8eeb8714`) and `j1939-priv.h`
+(`26a6f08a295de01dbe95ff24bcddd31f23b0dbbdce040fbf9e1bb18c233dfa11`), all master as fetched 20 Dec 2026 (short commit id
+1e61db4; the full 40-character id could not be read because the GitHub API was blocked); pretty_j1939 at
+8dcd95549338796ffe6f5b59bb3dc0b49a6a13fc; CSS Electronics' "J1939 Explained" and "J1939-73 Diagnostics Explained",
+read through an automated page summary because the site is blocked from the build machine (every CSS quotation in the
+code needs a person to re-read the page, the byte-numbering sentence of the DM1 page especially).
+
+Builders' runs (reference: pretty_j1939 8dcd955 with bitstring 4.x):
+- Transport: own generator, 3 seeds (15,851, 13,772 and 16,488 frames; 425 sessions each): every session matched the
+  generator's ground truth on first frame, addresses, PGN, size, status and data; exactly the 2 planted frames in no
+  session per file. Against pretty_j1939's tracker: 243 BAM and 68 RTS/CTS complete in both with the same data; the
+  differences are explained: pretty_j1939 stores an RTS session under the wrong addresses for the acknowledgement (37
+  RTS/CTS sessions lost, 22 emitted early on another session's acknowledgement), takes a BAM with a repeated packet
+  (11) and a message with all packets but no acknowledgement (3), which this tool calls out of sequence or incomplete.
+- DM1/DM2: 3 seeds, 420 single-frame DM1 and 184, 170 and 186 transported messages per seed: lamps, SPN, FMI, OC and CM
+  equal except for CM = 1 (this tool shows no SPN; pretty_j1939 prints one from the current layout). The flash byte is
+  not decoded by pretty_j1939: checked by hand-worked tests only.
+- Identifiers and NAMEs: 5,003 identifiers (PGN, destination, source) and 2,002 NAMEs (nine fields), 0 differences.
+- Annex: 4 made-up workbooks (3,001 and 401 PGNs; written by openpyxl, xlsxwriter and LibreOffice): cells 240,246 and
+  33,002, 0 differences from openpyxl with pretty_j1939's cleaning; signals compared with pretty_j1939's converter field by
+  field: 0 differences except the whole-byte ranges of 3 or more bytes (pretty_j1939 reads two halves against its own
+  comment; settled by decoding a made-up frame with its describer) and one SPN that pretty_j1939 moves to bit 0 by a
+  special case (it is wrong; this tool keeps the sheet's bit and lists the neighbour as not decodable). Reading speed:
+  0.55 to 0.68 s for 16,110 rows.
+
+Independent check (`/tmp/work/check-j1939.md`, findings F1 to F16): own reference reassembler and generator (7 ECUs, 2
+channels, 54 session lanes, 25 fault kinds plus noise, 9 seeds, 4,860 sessions), 20,000 random DM payloads, hand-made
+identifier and NAME cases, 10 hand-written xlsx packages, 5,503 made-up cell texts. Findings and what was done:
+
+| # | Finding | Fix |
+|---|---|---|
+| F1 | Sessions joined across any time and across a lost announce; CTS and acknowledgement bytes not compared (wrong value, needs one missing frame) | Time rule (750 and 1250 ms, status "timed out", kernel receive timers as the tool's rule); CTS, acknowledgement and abort must name the session's PGN; an acknowledgement with another size or packet count is not used |
+| F2 | An abort applied without reading which message it names; an abort to 0xFF closed a BAM | Matched on the PGN in either direction; both or none: listed; to 0xFF: listed |
+| F3 | A unicast BAM or an RTS to 0xFF opened or replaced a session | Listed with the reason; nothing opened or closed |
+| F4 | CTS = 0x11 and other layouts can cite the kernel's transport.c | Cited (references and checklist) |
+| F5 | Accepted without a note: resend from another packet, differing resent bytes, announce under 9 bytes | One note each |
+| F6, F7, F8 | Out-of-date rule list in tp.ts; DM wording (DM2 "no active", all-0xFF, CSS byte numbering); FMI and OC under CM = 1 not sourced | Headers rewritten; DM2 note; under CM = 1 SPN, FMI and OC are NA |
+| F9 | Values outside the PGN range unflagged | Request above 0x3FFFF "not a PGN"; * after a PGN when bit 25 is set |
+| F10 to F13 | Annex: two-part position not checked against length; inconsistent rows, overlaps and differing PG lengths placed silently; "x unit/N bits" read as x/N; trailing words after "bit"; thousands comma; pretty_j1939's unidecode step | Refused or listed as described in DECISIONS.md; wording says "this reader's copy" |
+| F14 | An empty `<v/>` stopped the whole workbook; XlsxError escaped | Empty cell, counted; error wrapped |
+| F15 | Apache-2.0 licence text not shipped | `public/licenses/pretty_j1939-LICENSE.txt`, named in the headers and on the methods page, with a test |
+| F16 | Checklist had no Annex section and some identifiers from no source; verify-j1939.md said `J1939db.json` was loaded on import | Checklist extended (95 rules); sentence corrected |
+
+Re-run on the fixed code: 9 seeds, 4,860 sessions, 234,757 frames: 0 complete sessions with wrong data; 20,000 DM
+payloads: 0 differences; Annex: 13,165 signals match pretty_j1939 with 0 differences.
+
+Still open, for the owner: every rule against the SAE standards (J1939-CHECKLIST.md); a real J1939 log; a real Digital
+Annex and an Excel-written workbook; ECMA-376 (the site was unreachable; xlsx facts come from openpyxl 3.1.5); the
+CSS quotations. The generator and the references come from the same open sources, so agreement is not proof against
+the standard.
+
 ## Fixes
 
 - 2026-12-20, independent check of the database parts (findings F1 to F17): see the table in the section above.
@@ -912,3 +980,4 @@ note on each value (the decoder cannot know which line was lost).
     input. Before: 21 of the checker's 50 went unnoticed.
   - Not changed: a corrupt container size that swallows the following containers (F12, E15) is still counted as
     "BLF object type 10" inside it; restarting at the top level is left for the owner.
+- 2026-12-20, independent check of the J1939 parts (findings F1 to F16): see the table in "J1939 and the Digital Annex reader".

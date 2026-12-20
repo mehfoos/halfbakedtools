@@ -255,6 +255,108 @@
           "pending": true
         }
       ]
+    },
+    {
+      "id": "kernel-j1939",
+      "pre": "Linux kernel contributors,",
+      "title": "Documentation/networking/j1939.rst",
+      "style": "quoted",
+      "post": "Linux kernel, master as fetched 20 December 2026 (short commit id 1e61db4; the full 40-character id could not be read), sha256 2e48c57da60816a3722f1051694ba18faffcfa07e83bdf81cf2e4380cca91b38.",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/master/Documentation/networking/j1939.rst",
+      "licence": "GPL-2.0 (documentation read for facts only; nothing copied)",
+      "usedFor": "The 29-bit identifier fields and the PGN (lines 156-210), the address claim PGN and the NAME sent least significant byte first (lines 887, 927, 936), the 1785-byte transport limit (line 90), duplicate sequence numbers as an error (line 1106)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_kernel_j1939-rst_1e61db4.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "css-j1939",
+      "pre": "CSS Electronics,",
+      "title": "J1939 Explained - A Simple Intro [2026]",
+      "style": "quoted",
+      "post": "CSS Electronics web page.",
+      "url": "https://www.csselectronics.com/pages/j1939-explained-simple-intro-tutorial",
+      "licence": "Web page; read for facts only, nothing copied",
+      "usedFor": "Identifier fields and PGN masks, PGN 60416 (TP.CM) and 60160 (TP.DT), BAM and RTS/CTS control bytes, the TP.DT layout, the request message (PGN 59904)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_css_j1939-explained.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pj1939",
+      "pre": "NMFTA and contributors,",
+      "title": "pretty_j1939",
+      "style": "italic",
+      "post": "Commit 8dcd95549338796ffe6f5b59bb3dc0b49a6a13fc (8dcd955); also the reference in the checking runs. J1939db.json was never read.",
+      "url": "https://github.com/nmfta-repo/pretty_j1939/tree/8dcd95549338796ffe6f5b59bb3dc0b49a6a13fc",
+      "licence": "Apache-2.0 (followed closely; its copyright notice is kept in the code and its licence is served with the tool)",
+      "usedFor": "Identifier split (parse.py), NAME field positions, request, DM1/DM2 layout and PGNs and the transport control bytes (describe.py), and the way the Digital Annex sheet is read (create_j1939db_json.py, da_parsers.py)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_pretty-j1939_8dcd955.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "kernel-transport",
+      "pre": "Linux kernel contributors,",
+      "title": "net/can/j1939/transport.c",
+      "style": "quoted",
+      "post": "Linux kernel, master as fetched 20 December 2026 (short commit id 1e61db4), sha256 08fa56bc2d84ef4575f6c0cd2468443e2211b4d6c8f3e9d0ab21942f8eeb8714.",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/master/net/can/j1939/transport.c",
+      "licence": "GPL-2.0 (read for facts only; no code taken)",
+      "usedFor": "Transport control bytes including CTS 0x11, the layout of TP.CM messages, which frames the Linux stack ignores, and its receive timers (750 ms and 1250 ms), which this tool uses as its own time rule",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_kernel_transport-c_1e61db4.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "kernel-priv",
+      "pre": "Linux kernel contributors,",
+      "title": "net/can/j1939/j1939-priv.h",
+      "style": "quoted",
+      "post": "Linux kernel, master as fetched 20 December 2026, sha256 26a6f08a295de01dbe95ff24bcddd31f23b0dbbdce040fbf9e1bb18c233dfa11.",
+      "url": "https://raw.githubusercontent.com/torvalds/linux/master/net/can/j1939/j1939-priv.h",
+      "licence": "GPL-2.0 (read for facts only; no code taken)",
+      "usedFor": "The smallest and largest transport message sizes (lines 339-340) and the PDU1 test for comparing PGNs (lines 120-124)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_kernel_j1939-priv-h_master-2026-12-20.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "css-j1939-73",
+      "pre": "CSS Electronics,",
+      "title": "J1939-73 Diagnostics Explained - A Simple Intro [DM1, DTCs]",
+      "style": "quoted",
+      "post": "CSS Electronics web page.",
+      "url": "https://www.csselectronics.com/pages/j1939-73-dm1-diagnostic-message-dtc",
+      "licence": "Web page; read for facts only, nothing copied",
+      "usedFor": "DM1 PGN 65226, the lamp bytes, the 4-byte fault code layout, conversion method and occurrence count",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_css_j1939-73-diagnostics.html",
+          "pending": true
+        }
+      ]
     }
   ]
 }
