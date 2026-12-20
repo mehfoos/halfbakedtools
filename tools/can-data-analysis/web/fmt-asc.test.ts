@@ -82,11 +82,11 @@ test("asc: header, frames, events and skipped lines", () => {
     { event: { t: 0, ch: null, kind: "marker", text: "Start of measurement" } },
     { event: { t: 15991000, ch: 1, kind: "status", text: "chip status error passive - TxErr: 132 RxErr: 0", fields: { TxErr: "132", RxErr: "0" } } },
     { event: { t: 1015991000, ch: 2, kind: "stats", text: "Statistic: D 0 R 0 XD 0 XR 0 E 0 O 0 B 0.00%", fields: { D: "0", R: "0", XD: "0", XR: "0", E: "0", O: "0", B: "0.00%" } } },
-    { t: 2501000000, id: 0, ch: 1, flags: F_ERR, dlc: 0, data: [] },
+    { t: 2501000000, id: 0, ch: 1, flags: F_ERR, dlc: -1, data: [] },
     { event: { t: 2501000000, ch: 1, kind: "error", text: "ErrorFrame" } },
-    { t: 2501010000, id: 0, ch: 1, flags: F_ERR, dlc: 0, data: [] },
+    { t: 2501010000, id: 0, ch: 1, flags: F_ERR, dlc: -1, data: [] },
     { event: { t: 2501010000, ch: 1, kind: "error", text: "ErrorFrame ECC: 10100010", fields: { ECC: "10100010" } } },
-    { t: 2501020000, id: 0, ch: 2, flags: F_ERR, dlc: 0, data: [] },
+    { t: 2501020000, id: 0, ch: 2, flags: F_ERR, dlc: -1, data: [] },
     { event: { t: 2501020000, ch: 2, kind: "error", text: "ErrorFrame Flags = 0xe Code = 0x82 Position = 5", fields: { Flags: "0xe", Code: "0x82", Position: "5" } } },
     // no length code in the file: dlc -1, never 0
     { t: 2510001000, id: 0x100, ch: 2, flags: F_RTR | TX, dlc: -1, data: [] },
@@ -102,7 +102,7 @@ test("asc: header, frames, events and skipped lines", () => {
     { t: 30300981000, id: 0x50005, ch: 3, flags: F_EXT | F_RTR | TX, dlc: 5, data: [] },
     { t: 30400000000, id: 0x123, ch: 2, flags: RX, dlc: 1, data: [0xab] },
     // a CANFD record also holds Classical CAN frames, so its error frame is not marked CAN FD
-    { t: 30806898000, id: 0, ch: 5, flags: F_ERR | TX, dlc: 0, data: [] },
+    { t: 30806898000, id: 0, ch: 5, flags: F_ERR | TX, dlc: -1, data: [] },
     { event: { t: 30806898000, ch: 5, kind: "error", text: "CANFD   5 Tx ErrorFrame Not Acknowledge error, dominant error flag fffe c7 31ca" } },
     { event: { t: 31000000000, ch: 1, kind: "other", text: "CANFD   1 TxRq 1 0 0 1 1 01" } },
     { skipped: "CANFD line in CANoe 7 column order", where: 27, sample: "31.100000 CANFD   1 1d3 Rx 1 0 d 8 8 78 88 00 00 00 00 0c e6" },

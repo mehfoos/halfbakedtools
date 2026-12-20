@@ -265,7 +265,7 @@ export const readAsc: ReaderFactory = (sink: ReadSink) => {
       return skip("frame line not understood", lineNo, line);
     }
     if (tok[4] === "ErrorFrame") {
-      frame(t, 0, ch, F_ERR | dirFlags(dir), 0, 0);
+      frame(t, 0, ch, F_ERR | dirFlags(dir), -1, 0);
       return event({ t, ch, kind: "error", text: afterTime });
     }
     const id = parseId(tok[4]);
@@ -331,7 +331,7 @@ export const readAsc: ReaderFactory = (sink: ReadSink) => {
     if (ch === null) return skip("channel not understood", lineNo, line);
     const afterCh = afterTime.slice(afterTime.indexOf(tok[1]) + tok[1].length).trim();
     if (tok[2] === "ErrorFrame") {
-      frame(t, 0, ch, F_ERR, 0, 0);
+      frame(t, 0, ch, F_ERR, -1, 0);
       const e: LogEvent = { t, ch, kind: "error", text: afterCh };
       const f = pairFields(afterCh.slice(10));
       if (f) e.fields = f;

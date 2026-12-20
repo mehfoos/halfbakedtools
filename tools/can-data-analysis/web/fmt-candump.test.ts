@@ -50,7 +50,7 @@ test("candump: classic, extended, remote, FD, error, skipped lines", () => {
   same(out[4], { t: 1e9 + 200000, id: 0x123, ch: 1, flags: F_TX | F_DIR_KNOWN, dlc: 14, data: [0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88] });
   same(out[5], { t: 2e9, id: 0x1abcde12, ch: 2, flags: F_EXT | F_FD | F_BRS | F_ESI | F_DIR_KNOWN, dlc: 9, data: [0, 0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88, 0x99, 0xaa, 0xbb] });
   same(out[6], { t: 2e9 + 100000, id: 0x123, ch: 1, flags: F_FD | F_BRS, dlc: 0, data: [] });
-  same(out[7], { t: 3e9, id: 0x80, ch: 1, flags: F_ERR, dlc: 8, data: [0, 0, 0, 0, 0, 0, 0, 0] });
+  same(out[7], { t: 3e9, id: 0, ch: 1, flags: F_ERR, dlc: 8, data: [0, 0, 0, 0, 0, 0, 0, 0] });
   const ev = (out[8] as { event: LogEvent }).event;
   same([ev.kind, ev.t, ev.ch, ev.fields], ["error", 3e9, 1, { id: "0x20000080", data: "00 00 00 00 00 00 00 00" }]);
   same(out[9], { skipped: "CAN XL frame", where: 9, sample: "(1700000003.000001) can0 45123#81:00:12345678#11223344" });

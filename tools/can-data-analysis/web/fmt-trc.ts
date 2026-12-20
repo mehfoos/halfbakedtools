@@ -316,7 +316,7 @@ export const readTrc: ReaderFactory = (sink: ReadSink) => {
     if (!rest.every((b) => HEX2.test(b))) return skip("data bytes not readable");
     const type = parseInt(idText, 16);
     const [dir, pos, rx, tx] = rest.map((b) => parseInt(b, 16));
-    sink.frame(t, 0, ch, F_ERR, 0, buf, 0, 0);
+    sink.frame(t, 0, ch, F_ERR, -1, buf, 0, 0);
     sink.event({
       t, ch, kind: "error", text: errorText("Error frame", type, dir, pos, rx, tx, false),
       fields: { type, direction: dir, position: pos, rxErrors: rx, txErrors: tx },
@@ -444,7 +444,7 @@ export const readTrc: ReaderFactory = (sink: ReadSink) => {
       e = { t, ch, kind: "status", fields: { rxErrors: b[0], txErrors: b[1] }, text: `Error counters changed: RX ${b[0]}, TX ${b[1]}` };
     } else if (type === "ER" || type === "EN") {
       // Error frame (p.14-15, 22) and error notification (p.24-25): type, direction, position, RX and TX counters.
-      if (type === "ER" && ch !== null) sink.frame(t, 0, ch, F_ERR, 0, buf, 0, 0);
+      if (type === "ER" && ch !== null) sink.frame(t, 0, ch, F_ERR, -1, buf, 0, 0);
       e = {
         t, ch, kind: "error", text: errorText(type === "ER" ? "Error frame" : "Error notification", b[0], b[1], b[2], b[3], b[4], v3),
         fields: { type: b[0], direction: b[1], position: b[2], rxErrors: b[3], txErrors: b[4], dirColumn: d },

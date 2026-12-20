@@ -185,7 +185,9 @@ export const readCandump: ReaderFactory = (sink: ReadSink) => {
     if (ch === undefined) { names.push(tok[1]); ch = names.length; chOf.set(tok[1], ch); changed = true; }
     if (changed) sendInfo();
     for (let k = 0; k < p.data.length; k++) buf[k] = p.data[k];
-    sink.frame(t, p.id, ch, p.flags | dirFlags, p.dlc, buf, 0, p.data.length);
+    // An error frame's identifier field holds error class bits, not an identifier: the frame gets id 0 (shown as
+    // "none") and the raw value goes in the error's details below.
+    sink.frame(t, p.error ? 0 : p.id, ch, p.flags | dirFlags, p.dlc, buf, 0, p.data.length);
     if (p.error) {
       const dataHex = p.data.map((b) => hex(b, 2)).join(" ");
       const idHex = "0x" + hex(p.id | CAN_ERR_FLAG, 8);
