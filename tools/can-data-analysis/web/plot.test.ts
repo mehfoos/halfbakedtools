@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   COLOUR_SCHEME, defaultStyle, layoutStack, renderPanel, renderStack, readAt, cursorTable, hitTest, pairXY, renderXY,
-  stateBands, zoomView, panView, boxView, fitAll, valueText, hitTestXY,
+  stateBands, zoomView, panView, boxView, fitAll, valueText, tableText, hitTestXY,
 } from "./plot.ts";
 import type { Ctx2D, PanelSpec, PlotOptions, SignalStyle, PanelState } from "./plot.ts";
 import { linearScale } from "./plot-axes.ts";
@@ -193,6 +193,21 @@ test("value-table signal: labelled state bands, gaps at NA, several states in a 
   assert.ok(r.bands[0].mixed && Math.abs(r.bands[0].x1 - 50) < 1e-9);
   assert.equal(r.bands[1].v, 1);
   assert.equal(r.bands[1].mixed, false);
+});
+
+test("value table on a scaled signal: entries are keyed by raw value and matched to physical values", () => {
+  // Hand-made: raw 0, 1, 2 with factor 0.5 and offset 10 give physical 10, 10.5, 11.
+  const values: [string, string][] = [["0", "Low"], ["1", "Mid"], ["2", "High"]];
+  const sig = S("Level", [0, 1, 2], [10, 10.5, 11], { values, factor: 0.5, offset: 10 });
+  assert.equal(tableText(sig, 10.5), "Mid");
+  assert.equal(valueText(sig, 11), "High (11)");
+  assert.equal(tableText(sig, 1), undefined); // the raw value itself is not a physical value of this signal
+  const spec: PanelSpec = { axes: [], signals: [{ series: sig, axis: "", style: blue }] };
+  const tx = texts(draw(spec).ops);
+  assert.ok(tx.includes("Low") && tx.includes("Mid")); // the last sample marks only its own time: too narrow for a label
+  // Factor 2, offset -1 (whole numbers): raw 3 is physical 5.
+  const g = S("Gear", [0], [5], { values: [["3", "Third"]], factor: 2, offset: -1 });
+  assert.equal(valueText(g, 5), "Third (5)");
 });
 
 // ---------------------------------------------------------------- cursors and hits

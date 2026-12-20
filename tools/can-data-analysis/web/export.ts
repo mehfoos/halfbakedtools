@@ -19,6 +19,7 @@ import {
   type FillMethod, type FillRule, type ResolvedFill, type TimeBase,
 } from "./resample.ts";
 import { CsvWriter, aboutLines, csvRecord, numberText, secondsText, dateTimeText, type CalendarZero } from "./export-csv.ts";
+import { tableText } from "./plot.ts";
 import { XlsxWriter, sheetName, K_EMPTY, K_NUM, K_STR, EXCEL_MAX_ROWS, EXCEL_MAX_COLS, type XlsxSheet } from "./xlsx-write.ts";
 
 export type Layout = "own" | "common";
@@ -38,6 +39,11 @@ export interface ExportColumn {
   series: Series;
   /** Null in the "own" layout (nothing filled). */
   fill: ResolvedFill | null;
+  /**
+   * A text column (addTextColumns): the value table's text for the number in the column before it, empty where the
+   * value has no text or there is no value. The number column is always kept.
+   */
+  text?: boolean;
 }
 
 export interface ExportTable {
@@ -136,6 +142,35 @@ export function commonTable(
       tb.forEach((t) => { for (let k = 0; k < samplers.length; k++) cells[k] = samplers[k](t); fn(t, cells); });
     },
   };
+}
+
+/**
+ * Adds, after each column of a signal with a value table, a column with the table's text for its value (optional;
+ * the numbers stay). The text is looked up from the raw-keyed table through the signal's scaling (plot.ts tableText).
+ */
+export function addTextColumns(tables: ExportTable[]): ExportTable[] {
+  return tables.map((tb) => {
+    const map: number[] = [];
+    const columns: ExportColumn[] = [];
+    tb.columns.forEach((c, k) => {
+      columns.push(c); map.push(k);
+      if (c.series.values && c.series.values.length) {
+        columns.push({ header: c.header.replace(/ \(previous value\)$/, "") + " (text)", series: c.series, fill: c.fill, text: true });
+        map.push(k);
+      }
+    });
+    if (columns.length === tb.columns.length) return tb;
+    const cells = new Float64Array(columns.length);
+    return {
+      name: tb.name, rowCount: tb.rowCount, rowsText: tb.rowsText, columns,
+      forEachRow(fn) { tb.forEachRow((t, inner) => { for (let k = 0; k < map.length; k++) cells[k] = inner[map[k]]; fn(t, cells); }); },
+    };
+  });
+}
+
+/** A cell of a text column: the value table's text, or empty. */
+function textCell(c: ExportColumn, v: number): string {
+  return Number.isNaN(v) ? "" : tableText(c.series, v) ?? "";
 }
 
 // ---- Size check ------------------------------------------------------------------------------------------------
@@ -263,7 +298,7 @@ export function aboutRows(meta: ExportMeta, tables: ExportTable[], layout: Layou
         f ? FILL_LABEL[f.method] : "none: own time stamps",
         f && f.maxAgeNs !== null ? nsText(f.maxAgeNs) : f ? "none" : "",
         f ? (f.from === "signal" ? "rule for this signal" : f.from === "unit" ? `rule for unit "${c.series.unit}"` : "default") : "",
-        f ? f.note : "",
+        c.text ? "value-table text for the value in the column before; empty where that value has no text" + (f?.note ? "; " + f.note : "") : f ? f.note : "",
       ]);
     }
   }
@@ -301,7 +336,7 @@ export function writeCsvTable(
   let rows = 0;
   table.forEachRow((t, cells) => {
     fields[0] = timeCell(t, time);
-    for (let k = 0; k < cells.length; k++) fields[k + 1] = numberText(cells[k]);
+    for (let k = 0; k < cells.length; k++) fields[k + 1] = table.columns[k].text ? textCell(table.columns[k], cells[k]) : numberText(cells[k]);
     w.record(fields);
     rows++;
   });
@@ -387,7 +422,8 @@ export function writeXlsx(
       texts[0] = timeCell(t, time);
       for (let k = 0; k < cells.length; k++) {
         const v = cells[k];
-        if (Number.isNaN(v)) { texts[k + 1] = ""; kinds[k + 1] = K_EMPTY; }
+        if (tb.columns[k].text) { texts[k + 1] = textCell(tb.columns[k], v); kinds[k + 1] = texts[k + 1] ? K_STR : K_EMPTY; }
+        else if (Number.isNaN(v)) { texts[k + 1] = ""; kinds[k + 1] = K_EMPTY; }
         else if (Number.isFinite(v)) { texts[k + 1] = String(v); kinds[k + 1] = K_NUM; }
         else { texts[k + 1] = numberText(v); kinds[k + 1] = K_STR; }
       }

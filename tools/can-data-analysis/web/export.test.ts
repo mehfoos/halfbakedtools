@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { unzipSync, strFromU8 } from "fflate";
 import {
-  groupByMessage, ownTables, commonTable, planExport, aboutRows, aboutCsv, writeCsvTable, writeCsvZip, writeXlsx, fileName,
+  groupByMessage, ownTables, commonTable, planExport, addTextColumns, aboutRows, aboutCsv, writeCsvTable, writeCsvZip, writeXlsx, fileName,
   type ExportTable, type TimeSpec,
 } from "./export.ts";
 import { openXlsx } from "./xlsx.ts";
@@ -185,4 +185,18 @@ test("CSV with the about block as comment lines, when asked", () => {
   const parts: Uint8Array[] = [];
   writeCsvTable(t, SEC, (b) => parts.push(b), { aboutComment: [["Tool version", "test"]] });
   assert.equal(Buffer.concat(parts).toString("utf8"), "# Tool version,test\r\ntime [s],x\r\n0,1\r\n");
+});
+
+test("text columns: after each value-table signal, its text through the signal's scaling; numbers kept", () => {
+  // Raw 0 "Off", 1 "On" with factor 2 and offset -1: physical -1 and 1. A value with no text (3) and NA stay empty.
+  const mode = S("1/M/Mode", [10, 20, 30, 40], [-1, 1, 3, NaN], { values: [["0", "Off"], ["1", "On"]], factor: 2, offset: -1 });
+  const sp = S("1/M/Speed", [10, 40], [5, 6]);
+  const [t] = addTextColumns(ownTables([{ name: "1/M", series: [mode, sp] }]));
+  assert.deepEqual(t.columns.map((c) => [c.header, !!c.text]), [["Mode", false], ["Mode (text)", true], ["Speed", false]]);
+  assert.equal(csv(t), "time [s],Mode,Mode (text),Speed\r\n0.00000001,-1,Off,5\r\n0.00000002,1,On,\r\n0.00000003,3,,\r\n0.00000004,,,6\r\n");
+  const about = aboutRows(META, [t], "own", SEC);
+  assert.ok(about.some((r) => r[1] === "Mode (text)" && /value-table text/.test(r[7])));
+  // A table with no value-table signal is returned as it was.
+  const [u] = ownTables([{ name: "1/N", series: [sp] }]);
+  assert.equal(addTextColumns([u])[0], u);
 });

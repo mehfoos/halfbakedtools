@@ -830,13 +830,19 @@ export function fmtNum(v: number): string {
 
 const valueMaps = new WeakMap<object, Map<number, string>>();
 /**
- * The value table's text for a sample value, if it has one. The table is keyed by raw value; the series holds
- * physical values, so this matches only where they are equal (factor 1, offset 0, as value-table signals usually are).
+ * The value table's text for a sample value, if it has one. The table is keyed by raw value and the series holds
+ * physical values, so each entry is turned into its physical value, raw x factor + offset (Series.factor and offset;
+ * 1 and 0 when absent), with the same 64-bit arithmetic the decoder uses for a plain scaled signal (decode.ts), so a
+ * decoded value and its table entry are the same number.
  */
 export function tableText(s: Series, v: number): string | undefined {
   if (!s.values || !s.values.length || v !== v) return undefined;
-  let m = valueMaps.get(s.values);
-  if (!m) { m = new Map(s.values.map(([raw, text]) => [Number(raw), text])); valueMaps.set(s.values, m); }
+  let m = valueMaps.get(s);
+  if (!m) {
+    const f = s.factor ?? 1, o = s.offset ?? 0;
+    m = new Map(s.values.map(([raw, text]) => [f === 1 && o === 0 ? Number(raw) : Number(raw) * f + o, text]));
+    valueMaps.set(s, m);
+  }
   return m.get(v);
 }
 

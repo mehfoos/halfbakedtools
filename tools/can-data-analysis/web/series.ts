@@ -10,8 +10,14 @@ export interface Series {
   t: Float64Array;
   /** Physical values. NaN means no value for that frame (NA: shown as "NA", never as 0, never drawn as a point). */
   v: Float64Array;
-  /** Value table (raw value as decimal string -> text), when the signal has one: plots draw state bands. */
+  /**
+   * Value table (raw value as decimal string -> text), when the signal has one: plots draw state bands. Keyed by RAW
+   * value, while `v` holds physical values: the physical value of a table entry is raw x factor + offset (below).
+   */
   values?: [string, string][];
+  /** The signal's scaling, so that a value-table entry (raw) can be matched to a physical value. Absent = 1 and 0. */
+  factor?: number;
+  offset?: number;
   /** True when every value is a whole number from an integer signal with factor 1 and offset 0 (no linear fill). */
   integer?: boolean;
   /** Signal length in bits (1-bit signals and value-table signals allow only previous-value fill on export). */

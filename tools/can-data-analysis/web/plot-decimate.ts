@@ -109,6 +109,14 @@ export function pyramidFor(v: Float64Array): Pyramid | null {
   return p;
 }
 
+/**
+ * Uses a pyramid built elsewhere for these values (the page's worker builds it next to the decoding, then sends it
+ * with the values, so the first draw does not stop the page). It must have been built from exactly these values.
+ */
+export function adoptPyramid(v: Float64Array, p: Pyramid): void {
+  if (p.n === v.length && v.length >= PYRAMID_FROM) cache.set(v, p);
+}
+
 /** Forget the cached pyramid (only needed if a values array is changed in place). */
 export function forgetPyramid(v: Float64Array): void { cache.delete(v); }
 

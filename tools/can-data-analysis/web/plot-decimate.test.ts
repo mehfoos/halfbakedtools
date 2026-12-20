@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   lowerBound, upperBound, buildPyramid, pyramidFor, PYRAMID_FROM, firstFinite, lastFinite, nanCount, hasNaN, argMinMax,
-  countOutside, valueRange, decimate,
+  countOutside, valueRange, decimate, adoptPyramid,
 } from "./plot-decimate.ts";
 import type { Pyramid } from "./plot-decimate.ts";
 
@@ -74,6 +74,20 @@ test("pyramidFor caches long series only", () => {
   const p = pyramidFor(v);
   assert.ok(p);
   assert.equal(pyramidFor(v), p);
+});
+
+test("adoptPyramid uses a pyramid built elsewhere (the worker) only when it fits", () => {
+  const v = new Float64Array(PYRAMID_FROM).map((_, i) => i % 7);
+  const built = buildPyramid(v);
+  const copy = new Float64Array(v);
+  adoptPyramid(copy, built);
+  assert.equal(pyramidFor(copy), built);
+  const short = new Float64Array(PYRAMID_FROM + 1);
+  adoptPyramid(short, built); // wrong length: ignored, a fresh one is built
+  const own = pyramidFor(short);
+  assert.ok(own);
+  assert.notEqual(own, built);
+  assert.equal(own.n, short.length);
 });
 
 test("decimate: hand-typed example", () => {
