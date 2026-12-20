@@ -8,9 +8,11 @@
 //    to the EARLIER sample, in line with D5's preference for earlier values.
 //  - linear: a straight line between the sample at or before the row time and the first sample after it. Never
 //    extrapolated: no value after a signal's last sample (unless a sample is exactly at the row time).
-//  - Signals with a value table, one-bit signals and integer-coded signals allow previous only: a value halfway
-//    between two states or two whole numbers would be a value the signal cannot take. resolveFill enforces this and
-//    says so in its `note`.
+//  - Signals with a value table and one-bit signals allow previous only (D5): a value halfway between two states would
+//    be a value the signal cannot take, and nearest would pick a state from a later frame by distance alone.
+//    Integer-coded signals allow previous and nearest (nearest gives a value the signal actually took) but not
+//    linear: a straight line between two whole numbers gives values the signal cannot take (lead decision on the
+//    checker's finding E3). resolveFill enforces this, uses previous instead, and says why in its `note`.
 //  - Rows before a signal's first sample are empty for every method (nearest never reaches forward to fill them).
 //  - An optional maximum age empties a value when a sample it uses is more than that far from the row time (previous:
 //    the held sample's age; nearest: the distance to the chosen sample; linear: the distance to either neighbour).
@@ -22,7 +24,9 @@
 //
 // Time arithmetic: times are whole nanoseconds held in doubles. Every whole number up to 2^53 (about 104 days in ns)
 // is exact in a double (ECMA-262 Number type), and sums, differences and comparisons of such numbers are exact, so no
-// time is rounded here. Only the linear value v0 + (v1 - v0) * (t - t0) / (t1 - t0) is a rounded double.
+// time is rounded here. Only the linear value v0 + (v1 - v0) * f, f = (t - t0) / (t1 - t0), is a rounded double. The
+// fraction f is formed first, so (v1 - v0) * (t - t0) cannot overflow for finite values whose result is finite; when
+// v1 - v0 itself overflows (values beyond about 9e307 of opposite sign), v0 * (1 - f) + v1 * f is used.
 
 import type { Series } from "./series.ts";
 
@@ -59,17 +63,26 @@ export interface ResolvedFill {
   note: string;
 }
 
-/** Why a signal allows only previous-value fill, or "" when it allows all three methods. */
+/** Why a signal allows only previous-value fill, or "" when it allows more. */
 export function previousOnlyReason(s: Series): string {
   if (s.values && s.values.length > 0) return "it has a value table (states, not a scale)";
   if (s.bits === 1) return "it is a one-bit signal";
-  if (s.integer) return "it is integer-coded (whole numbers only)";
+  return "";
+}
+
+/** Why a signal does not allow linear fill, or "" when it does. */
+export function noLinearReason(s: Series): string {
+  const why = previousOnlyReason(s);
+  if (why) return why;
+  if (s.integer) return "it is integer-coded: a straight line between two whole numbers gives values the signal cannot take";
   return "";
 }
 
 /** The fill methods a signal allows. */
 export function allowedMethods(s: Series): FillMethod[] {
-  return previousOnlyReason(s) ? ["previous"] : [...FILL_METHODS];
+  if (previousOnlyReason(s)) return ["previous"];
+  if (noLinearReason(s)) return ["previous", "nearest"];
+  return [...FILL_METHODS];
 }
 
 /**
@@ -83,10 +96,15 @@ export function resolveFill(s: Series, rules: FillRule[], def: { method: FillMet
   const byUnit = byKey ? undefined : rules.find((r) => r.key === undefined && r.unit !== undefined && r.unit === s.unit);
   if (byKey) { chosen = byKey; from = "signal"; } else if (byUnit) { chosen = byUnit; from = "unit"; }
   checkMaxAge(chosen.maxAgeNs);
-  const why = previousOnlyReason(s);
-  if (chosen.method !== "previous" && why) {
+  const only = previousOnlyReason(s);
+  if (chosen.method !== "previous" && only) {
     return { method: "previous", requested: chosen.method, maxAgeNs: chosen.maxAgeNs, from,
-      note: `${chosen.method} was asked for, but ${s.name} allows previous value only because ${why}; previous value used.` };
+      note: `${chosen.method} was asked for, but ${s.name} allows previous value only because ${only}; previous value used.` };
+  }
+  const noLin = noLinearReason(s);
+  if (chosen.method === "linear" && noLin) {
+    return { method: "previous", requested: "linear", maxAgeNs: chosen.maxAgeNs, from,
+      note: `linear was asked for, but ${s.name} allows previous or nearest value only because ${noLin}; previous value used.` };
   }
   return { method: chosen.method, requested: chosen.method, maxAgeNs: chosen.maxAgeNs, from, note: "" };
 }
@@ -140,7 +158,10 @@ export function makeSampler(s: Series, fill: { method: FillMethod; maxAgeNs: num
     if (tooOld(T - t0) || tooOld(t1 - T)) return NaN;
     const v0 = v[i], v1 = v[lastAt(i + 1)];
     if (Number.isNaN(v0) || Number.isNaN(v1)) return NaN;
-    return v0 + ((v1 - v0) * (T - t0)) / (t1 - t0);
+    const f = (T - t0) / (t1 - t0);
+    const d = v1 - v0;
+    if (Number.isFinite(d) || !Number.isFinite(v0) || !Number.isFinite(v1)) return v0 + d * f;
+    return v0 * (1 - f) + v1 * f; // v1 - v0 overflowed: both finite, of opposite sign
   };
 }
 

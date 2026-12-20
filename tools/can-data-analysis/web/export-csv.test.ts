@@ -75,3 +75,12 @@ test("CsvWriter refuses a record with a different number of fields (RFC 4180 rul
   w.record(["a", "b"]);
   assert.throws(() => w.record(["a"]));
 });
+
+test("date and time text: a start with a part below 1 ms is taken to the whole µs, no invented digits (E1)", () => {
+  // A TRC start as fmt-trc.ts gives it; as a double this is 1766224573012.199951... ms.
+  assert.equal(dateTimeText(0, { ms: 1766224573012.2, utc: false }), "2025-12-20T09:56:13.012200000");
+  assert.equal(dateTimeText(0, { ms: 1766224573191.457, utc: false }), "2025-12-20T09:56:13.191457000");
+  assert.equal(dateTimeText(5, { ms: 1766224573191.457, utc: false }), "2025-12-20T09:56:13.191457005");
+  // A part that rounds up to a whole ms carries into the next ms.
+  assert.equal(dateTimeText(0, { ms: 1766224573191.9999, utc: true }), "2025-12-20T09:56:13.192000000Z");
+});

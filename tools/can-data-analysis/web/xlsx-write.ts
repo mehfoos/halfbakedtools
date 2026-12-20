@@ -82,13 +82,20 @@ function esc(c: number): string { return "_x" + c.toString(16).toUpperCase().pad
  * A sheet name Excel accepts, unique among `used` (compared ignoring letter case): disallowed characters become "_",
  * leading and trailing apostrophes are dropped, the name is cut to 31 characters, and " (2)", " (3)" ... is added
  * (cutting the name further) when it is taken. An empty name becomes "Sheet". `used` gets the result added.
+ * Also made "_": control characters (below U+0020, and U+007F), which a name in workbook.xml's attribute would carry
+ * only as literal "_xHHHH_" text or, for tab and line breaks, as a space (XML attribute rules); U+FFFE, U+FFFF and
+ * unpaired surrogates, which XML does not allow. The 31 characters are counted in UTF-16 units, the stricter count
+ * (whether Excel counts units or code points is not checked), never splitting a surrogate pair. "History" is avoided
+ * (commonly reported as a name Excel reserves; not checked against a Microsoft source).
  */
 export function sheetName(want: string, used: Set<string>): string {
-  let base = want.replace(/[\\*?:/[\]]/g, "_").replace(/^'+|'+$/g, "").trim();
+  let base = want.replace(/[\\*?:/[\]\x00-\x1f\x7f\ufffe\uffff]|[\ud800-\udbff](?![\udc00-\udfff])|(?<![\ud800-\udbff])[\udc00-\udfff]/g, "_")
+    .replace(/^'+|'+$/g, "").trim();
   if (!base) base = "Sheet";
   base = cutTo(base, EXCEL_MAX_SHEET_NAME);
   let name = base;
-  for (let k = 2; used.has(name.toLowerCase()); k++) {
+  const taken = (x: string) => used.has(x.toLowerCase()) || x.toLowerCase() === "history";
+  for (let k = 2; taken(name); k++) {
     const tail = ` (${k})`;
     name = cutTo(base, EXCEL_MAX_SHEET_NAME - tail.length).replace(/'+$/, "") + tail;
   }
@@ -96,9 +103,13 @@ export function sheetName(want: string, used: Set<string>): string {
   return name;
 }
 
+/** The longest start of `s` with at most n UTF-16 units that does not split a surrogate pair. */
 function cutTo(s: string, n: number): string {
-  const cps = Array.from(s); // count by code point so a surrogate pair is never split
-  return cps.length <= n ? s : cps.slice(0, n).join("");
+  if (s.length <= n) return s;
+  let k = n;
+  const c = s.charCodeAt(k - 1);
+  if (c >= 0xd800 && c <= 0xdbff) k--; // the cut would fall inside a pair
+  return s.slice(0, k);
 }
 
 export interface XlsxSheet {

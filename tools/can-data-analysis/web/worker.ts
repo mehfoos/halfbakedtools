@@ -901,11 +901,15 @@ function exportTables(refs: SigRef[], spec: SigExportSpec, offsets: Record<numbe
   const skipped: string[] = [];
   const notes: string[] = [];
   const series: Series[] = [];
+  const frameOf = new Map<Series, Float64Array | undefined>();
   for (const o of out) {
     if (!o.series) { skipped.push(`${o.ref.signal}: ${o.note ?? "not decoded"}`); continue; }
     if (!o.series.t.length) { skipped.push(`${o.series.key}: no samples in the open files`); continue; }
     if (o.note) notes.push(`${o.series.key}: ${o.note}`);
     series.push(o.series);
+    // Frame numbers are unique within a file; the file's number makes them unique across files (two open files may
+    // share a name, and so a message group).
+    frameOf.set(o.series, o.frames && o.frames.map((x) => o.ref.file * 2 ** 32 + x));
   }
   if (!series.length) throw new Error("None of the chosen signals has a sample.");
   let time: TimeSpec;
@@ -916,7 +920,7 @@ function exportTables(refs: SigRef[], spec: SigExportSpec, offsets: Record<numbe
     time = { kind: "seconds", originNs: 0, originText: tl.files.length > 1 ? (tl.byStart ? "the earliest start time of the open files" : "each file's own time zero (no common start time)") : "the start of the recording (the file's time zero)" };
   }
   let tables: ExportTable[];
-  if (spec.layout === "own") tables = ownTables(groupByMessage(series));
+  if (spec.layout === "own") tables = ownTables(groupByMessage(series).map((g) => ({ ...g, frames: g.series.map((x) => frameOf.get(x)) })));
   else {
     const maxAgeNs = spec.maxAgeS === null ? null : Math.round(spec.maxAgeS * 1e9);
     let base: Parameters<typeof commonTable>[2];

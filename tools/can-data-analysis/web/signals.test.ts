@@ -71,6 +71,10 @@ test("decodeSeries: physical values on the shared time line, NA kept, multiplexe
   assert.equal(mo.offset, -1);
   assert.deepEqual([...a.t, ...a.v], [5e9, 7]);
   assert.deepEqual([...b.t, ...b.v], [5.1e9, 9]);
+  // Each sample's frame (its place in the file): Speed from frames 0, 1 and 3, A from frame 0, B from frame 1 (E2).
+  assert.deepEqual([...out[0].frames!], [0, 1, 3]);
+  assert.deepEqual([...out[2].frames!], [0]);
+  assert.deepEqual([...out[3].frames!], [1]);
 });
 
 test("decodeSeries: J1939 senders stay apart", () => {
@@ -99,4 +103,5 @@ test("decodeSeries: whole-identifier matching gives no J1939 sender split; backw
   assert.deepEqual([...r.series!.t], [5e9, 5.05e9, 5.1e9, 5.2e9]);
   assert.deepEqual([...r.series!.v], [15, 30, 20, 25]);
   assert.equal(r.reordered, 3);
+  assert.deepEqual([...r.frames!], [0, 6, 1, 3]); // frame numbers move with their samples
 });

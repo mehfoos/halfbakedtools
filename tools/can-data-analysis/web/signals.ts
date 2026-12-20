@@ -156,6 +156,12 @@ export interface SeriesOut {
   note?: string;
   /** Samples moved because the file's times go backwards. */
   reordered: number;
+  /**
+   * For each sample of `series`, in the same order, the frame (or transport session) it came from: a number unique
+   * within the file (frames by their place in the file, transport sessions numbered after them). The export's "own" layout uses it to put samples of one frame in one
+   * row when several frames of a message share a time stamp.
+   */
+  frames?: Float64Array;
 }
 
 /** Text used in a Series key: "/" separates its parts, so it is replaced inside them. */
@@ -175,12 +181,12 @@ export function msgLabel(m: { msgName: string; sa: number | null; id: number | n
 export function decodeSeries(f: SignalFile, refs: SigRef[], shortName = false): SeriesOut[] {
   const s = f.store;
   // Requests grouped by message entry.
-  interface Want { ref: SigRef; sig: DbSignal | null; t: Grow; v: Grow; msg: DbMessage | null }
+  interface Want { ref: SigRef; sig: DbSignal | null; t: Grow; v: Grow; fr: Grow; msg: DbMessage | null }
   const byMsg = new Map<string, Want[]>();
   const wants: Want[] = [];
   for (const r of refs) {
     if (r.file !== f.fileId) continue;
-    const w: Want = { ref: r, sig: null, t: new Grow(), v: new Grow(), msg: null };
+    const w: Want = { ref: r, sig: null, t: new Grow(), v: new Grow(), fr: new Grow(), msg: null };
     wants.push(w);
     const k = msgKey(r.file, r.ch, r.pid, r.sa, r.id, r.ext);
     let l = byMsg.get(k);
@@ -206,16 +212,17 @@ export function decodeSeries(f: SignalFile, refs: SigRef[], shortName = false): 
     }
     return out;
   };
-  const feed = (hits: Hit[], t: number, data: Uint8Array) => {
+  // fi: the frame's index in the store, or (count + session index) for a transport session.
+  const feed = (hits: Hit[], t: number, data: Uint8Array, fi: number) => {
     for (const h of hits) {
       let dec: DecodedSignal[] | null;
       try { dec = decodeMessage(h.party.msg, data, data.length); } catch { dec = null; }
       for (const w of h.list) {
         if (!w.sig) continue;
-        if (dec === null) { w.t.push(t); w.v.push(NaN); continue; }
+        if (dec === null) { w.t.push(t); w.v.push(NaN); w.fr.push(fi); continue; }
         const d = dec.find((x) => x.name === w.ref.signal);
         if (!d) continue; // not carried in this frame (multiplexing)
-        w.t.push(t); w.v.push(sampleOf(d));
+        w.t.push(t); w.v.push(sampleOf(d)); w.fr.push(fi);
       }
     }
   };
@@ -228,26 +235,26 @@ export function decodeSeries(f: SignalFile, refs: SigRef[], shortName = false): 
       const mk = (ch * 2 + (ext ? 1 : 0)) * 0x20000000 + id;
       let hits = memo.get(mk);
       if (!hits) memo.set(mk, (hits = hitsFor(ch, id, ext, () => f.resolve(ch, id, ext), null)));
-      if (hits.length) feed(hits, s.t(i) + f.shift, s.data(i));
+      if (hits.length) feed(hits, s.t(i) + f.shift, s.data(i), i);
     }
     while (q < ses.length && ses[q].after <= i) {
       const x = ses[q++];
       if (x.status !== "complete" || !x.data) continue;
       const hits = hitsFor(x.ch, 0, true, () => f.resolveSession(x), x.sa);
-      if (hits.length) feed(hits, x.end + f.shift, x.data);
+      if (hits.length) feed(hits, x.end + f.shift, x.data, s.count + q - 1);
     }
   }
   while (q < ses.length) {
     const x = ses[q++];
     if (x.status !== "complete" || !x.data) continue;
     const hits = hitsFor(x.ch, 0, true, () => f.resolveSession(x), x.sa);
-    if (hits.length) feed(hits, x.end + f.shift, x.data);
+    if (hits.length) feed(hits, x.end + f.shift, x.data, s.count + q - 1);
   }
   return wants.map((w) => {
     if (!w.sig || !w.msg) {
       return { ref: w.ref, series: null, reordered: 0, note: w.msg ? `no signal "${w.ref.signal}" in ${w.msg.name}` : "no frame of this file matches this message with the databases as they are now" };
     }
-    const { t, v, reordered } = sorted(w.t.done(), w.v.done());
+    const { t, v, frames, reordered } = sorted(w.t.done(), w.v.done(), w.fr.done());
     const g = w.sig;
     const label = msgLabel({ msgName: w.msg.longName ?? w.msg.name, sa: w.ref.sa, id: w.ref.id, ext: w.ref.ext });
     const series: Series = {
@@ -259,7 +266,7 @@ export function decodeSeries(f: SignalFile, refs: SigRef[], shortName = false): 
     if (g.factor !== 1) series.factor = g.factor;
     if (g.offset !== 0) series.offset = g.offset;
     if (g.valueType === "int" && g.factor === 1 && g.offset === 0) series.integer = true;
-    const out: SeriesOut = { ref: w.ref, series, reordered };
+    const out: SeriesOut = { ref: w.ref, series, reordered, frames };
     if (reordered) out.note = `${reordered} samples were put in time order (the file's times go backwards)`;
     return out;
   });
@@ -276,15 +283,15 @@ class Grow {
   done(): Float64Array { return this.a.length === this.n ? this.a : this.a.slice(0, this.n); }
 }
 
-/** Times and values sorted by time (stable) when they are not already in order. */
-function sorted(t: Float64Array, v: Float64Array): { t: Float64Array; v: Float64Array; reordered: number } {
+/** Times, values and frame numbers sorted by time (stable) when they are not already in order. */
+function sorted(t: Float64Array, v: Float64Array, fr: Float64Array): { t: Float64Array; v: Float64Array; frames: Float64Array; reordered: number } {
   let ok = true;
   for (let k = 1; k < t.length; k++) if (t[k] < t[k - 1]) { ok = false; break; }
-  if (ok) return { t, v, reordered: 0 };
+  if (ok) return { t, v, frames: fr, reordered: 0 };
   const idx = Array.from(t, (_, k) => k).sort((a, b) => t[a] - t[b] || a - b);
   let moved = 0;
   idx.forEach((k, j) => { if (k !== j) moved++; });
-  return { t: Float64Array.from(idx, (k) => t[k]), v: Float64Array.from(idx, (k) => v[k]), reordered: moved };
+  return { t: Float64Array.from(idx, (k) => t[k]), v: Float64Array.from(idx, (k) => v[k]), frames: Float64Array.from(idx, (k) => fr[k]), reordered: moved };
 }
 
 /** Sessions' match fields: the PGN, source and (PDU1) destination, no priority (as the worker's trace does). */

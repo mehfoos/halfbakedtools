@@ -5,9 +5,11 @@
 // Layouts:
 //  - "own" (the default): one table per message, each on its own time stamps. Nothing is resampled. A row is one
 //    instant at which a signal of the message has a sample; a signal with no sample at that instant (for example a
-//    multiplexed signal) has an empty cell. When a signal has several samples at the same instant (two frames with the
-//    same time stamp), that instant gets as many rows as the most samples any signal has there, in file order, so no
-//    sample is lost.
+//    multiplexed signal) has an empty cell. When several frames of the message share a time stamp, that instant gets
+//    one row per frame, in file order, each holding only that frame's samples, so no sample is lost and no value is
+//    shown beside another frame's. This needs each sample's frame (the `frames` given with a group, from
+//    signals.ts decodeSeries); a group given without them pairs the samples at such an instant by their order instead
+//    (as many rows as the most samples any signal has there).
 //  - "common": one table on a common time base (a fixed step, or every instant at which any chosen signal has a
 //    sample), each column filled by its method (resample.ts), recorded per column.
 // An empty cell always means "no value" (no sample, NA, before the first sample or past the maximum age); never 0.
@@ -18,7 +20,7 @@ import {
   FILL_LABEL, makeSampler, resolveFill, fixedStepBase, updateInstantsBase, nsText,
   type FillMethod, type FillRule, type ResolvedFill, type TimeBase,
 } from "./resample.ts";
-import { CsvWriter, aboutLines, csvRecord, numberText, secondsText, dateTimeText, type CalendarZero } from "./export-csv.ts";
+import { CsvWriter, aboutLines, aboutSafe, csvRecord, numberText, secondsText, dateTimeText, type CalendarZero } from "./export-csv.ts";
 import { tableText } from "./plot.ts";
 import { XlsxWriter, sheetName, K_EMPTY, K_NUM, K_STR, EXCEL_MAX_ROWS, EXCEL_MAX_COLS, type XlsxSheet } from "./xlsx-write.ts";
 
@@ -54,6 +56,11 @@ export interface ExportTable {
   rowsText: string;
   /** Calls fn for each row in time order; `cells` (one per column, NaN = empty) is reused between calls. */
   forEachRow(fn: (tNs: number, cells: Float64Array) => void): void;
+  /**
+   * The first and last row time when rows can lie outside the samples' own times (a fixed-step time base); absent
+   * when every row time is a sample time.
+   */
+  rowSpan?: [number, number];
 }
 
 /** Splits chosen signals into one group per message, using the key "<channel>/<message>/<signal>" (text before the last "/"). */
@@ -81,10 +88,15 @@ function headers(series: Series[], fills: (ResolvedFill | null)[]): string[] {
   });
 }
 
-/** One table on each group's own time stamps. Groups default to groupByMessage. */
-export function ownTables(groups: { name: string; series: Series[] }[]): ExportTable[] {
-  return groups.map(({ name, series }) => {
+/**
+ * One table on each group's own time stamps. Groups default to groupByMessage. `frames` (optional, one per series, in
+ * the same order) gives each sample's frame number (signals.ts SeriesOut.frames), so that samples sharing a time stamp
+ * are put in rows by frame; without it they are paired by their order at that instant.
+ */
+export function ownTables(groups: { name: string; series: Series[]; frames?: (Float64Array | undefined)[] }[]): ExportTable[] {
+  return groups.map(({ name, series, frames }) => {
     const n = series.length;
+    const byFrame = !!frames && frames.length === n && frames.every((f, k) => f !== undefined && f.length === series[k].t.length);
     const walk = (fn: (tNs: number, cells: Float64Array) => void): number => {
       const pos = new Array<number>(n).fill(0);
       const cnt = new Array<number>(n).fill(0);
@@ -102,10 +114,43 @@ export function ownTables(groups: { name: string; series: Series[] }[]): ExportT
           cnt[k] = c;
           if (c > most) most = c;
         }
-        for (let r = 0; r < most; r++) {
-          for (let k = 0; k < n; k++) cells[k] = r < cnt[k] ? series[k].v[pos[k] + r] : NaN;
-          fn(m, cells);
-          rows++;
+        let oneFrame = most <= 1;
+        if (byFrame && oneFrame) {
+          let id = NaN;
+          for (let k = 0; k < n && oneFrame; k++) {
+            if (!cnt[k]) continue;
+            const f = frames![k]![pos[k]];
+            if (Number.isNaN(id)) id = f; else if (f !== id) oneFrame = false;
+          }
+        }
+        if (byFrame && !oneFrame) {
+          // One row per frame at this instant (frame numbers in ascending order); a frame that gave one signal two
+          // samples (it cannot from one decoding, but nothing is assumed) gets a row per sample.
+          const ids = new Set<number>();
+          for (let k = 0; k < n; k++) for (let c = 0; c < cnt[k]; c++) ids.add(frames![k]![pos[k] + c]);
+          for (const id of [...ids].sort((x, y) => x - y)) {
+            const used = new Array<number>(n).fill(0);
+            for (;;) {
+              let any = false;
+              for (let k = 0; k < n; k++) {
+                cells[k] = NaN;
+                let seen = 0;
+                for (let c = 0; c < cnt[k]; c++) {
+                  if (frames![k]![pos[k] + c] !== id) continue;
+                  if (seen++ === used[k]) { cells[k] = series[k].v[pos[k] + c]; used[k]++; any = true; break; }
+                }
+              }
+              if (!any) break;
+              fn(m, cells);
+              rows++;
+            }
+          }
+        } else {
+          for (let r = 0; r < most; r++) {
+            for (let k = 0; k < n; k++) cells[k] = r < cnt[k] ? series[k].v[pos[k] + r] : NaN;
+            fn(m, cells);
+            rows++;
+          }
         }
         for (let k = 0; k < n; k++) pos[k] += cnt[k];
       }
@@ -115,7 +160,7 @@ export function ownTables(groups: { name: string; series: Series[] }[]): ExportT
     const hs = headers(series, series.map(() => null));
     return {
       name, rowCount,
-      rowsText: "own time stamps: one row per instant at which a signal of this message has a sample; nothing resampled",
+      rowsText: "own time stamps: one row per instant at which a signal of this message has a sample (one per frame where frames share a time stamp); nothing resampled",
       columns: series.map((s, i) => ({ header: hs[i], series: s, fill: null })),
       forEachRow(fn) { walk(fn); },
     };
@@ -133,8 +178,10 @@ export function commonTable(
     : updateInstantsBase(series, base.fromNs, base.toNs);
   const fills = series.map((s) => resolveFill(s, rules, fillDefault));
   const hs = headers(series, fills);
+  const rowSpan: [number, number] | undefined = base.kind === "step" && tb.count > 0
+    ? [base.startNs, base.startNs + (tb.count - 1) * base.stepNs] : undefined;
   return {
-    name, rowCount: tb.count, rowsText: "common time base: " + tb.describe,
+    name, rowCount: tb.count, rowsText: "common time base: " + tb.describe, rowSpan,
     columns: series.map((s, i) => ({ header: hs[i], series: s, fill: fills[i] })),
     forEachRow(fn) {
       const samplers = series.map((s, i) => makeSampler(s, fills[i]));
@@ -162,7 +209,7 @@ export function addTextColumns(tables: ExportTable[]): ExportTable[] {
     if (columns.length === tb.columns.length) return tb;
     const cells = new Float64Array(columns.length);
     return {
-      name: tb.name, rowCount: tb.rowCount, rowsText: tb.rowsText, columns,
+      name: tb.name, rowCount: tb.rowCount, rowsText: tb.rowsText, rowSpan: tb.rowSpan, columns,
       forEachRow(fn) { tb.forEachRow((t, inner) => { for (let k = 0; k < map.length; k++) cells[k] = inner[map[k]]; fn(t, cells); }); },
     };
   });
@@ -202,7 +249,7 @@ export function planExport(tables: ExportTable[], format: "csv" | "xlsx", time: 
   const maxRows = opts.maxRows ?? EXCEL_MAX_ROWS, maxCols = opts.maxCols ?? EXCEL_MAX_COLS;
   const plan: ExportPlan = { tables: [], totalRows: 0, sheets: [], problems: [], warnings: [] };
   const used = new Set<string>(["about"]);
-  let far = 0; // largest distance of a sample from the time origin, ns
+  let far = 0; // largest distance of a sample or a row time from the time origin, ns
   tables.forEach((tb, i) => {
     const cols = tb.columns.length + 1;
     plan.tables.push({ name: tb.name, rows: tb.rowCount, columns: cols });
@@ -212,6 +259,7 @@ export function planExport(tables: ExportTable[], format: "csv" | "xlsx", time: 
         const t = c.series.t;
         if (t.length) far = Math.max(far, Math.abs(t[0] - time.originNs), Math.abs(t[t.length - 1] - time.originNs));
       }
+      if (tb.rowSpan) far = Math.max(far, Math.abs(tb.rowSpan[0] - time.originNs), Math.abs(tb.rowSpan[1] - time.originNs));
     }
     if (format !== "xlsx") return;
     if (cols > maxCols) {
@@ -253,8 +301,8 @@ function timeText(time: TimeSpec): string {
       "Excel keeps 15 significant digits";
   }
   return time.zero.utc
-    ? "date and time in UTC (ISO 8601, ending Z), to the nanosecond"
-    : "date and time as the log recorded it, to the nanosecond; the log records no time zone, so none is given (ISO 8601 local time)";
+    ? "date and time in UTC (ISO 8601, ending Z), to the nanosecond; the start time is taken to the whole µs"
+    : "date and time as the log recorded it, to the nanosecond; the start time is taken to the whole µs; the log records no time zone, so none is given (ISO 8601 local time)";
 }
 
 /** The header of the time column. */
@@ -316,9 +364,9 @@ function timeCell(t: number, time: TimeSpec): string {
   return time.kind === "seconds" ? secondsText(t, time.originNs) : dateTimeText(t, time.zero);
 }
 
-/** The about block as its own RFC 4180 file (rows padded to one width). */
+/** The about block as its own RFC 4180 file (rows padded to one width; text cells kept from being read as formulas). */
 export function aboutCsv(rows: string[][]): string {
-  return pad(rows).map((r) => csvRecord(r) + "\r\n").join("");
+  return pad(aboutSafe(rows)).map((r) => csvRecord(r) + "\r\n").join("");
 }
 
 /**

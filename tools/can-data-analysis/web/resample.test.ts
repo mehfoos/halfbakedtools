@@ -123,9 +123,8 @@ test("which signals allow only previous value, and resolveFill enforces it", () 
   const plain = S([0], [0], { name: "speed", unit: "km/h" });
   const table = S([0], [0], { name: "gear", values: [["0", "Park"]] });
   const bit = S([0], [0], { name: "brake", bits: 1 });
-  const int = S([0], [0], { name: "count", integer: true });
   assert.deepEqual(allowedMethods(plain), ["previous", "nearest", "linear"]);
-  for (const s of [table, bit, int]) {
+  for (const s of [table, bit]) {
     assert.deepEqual(allowedMethods(s), ["previous"]);
     assert.ok(previousOnlyReason(s));
     const f = resolveFill(s, [], { method: "linear", maxAgeNs: null });
@@ -161,4 +160,33 @@ test("nsText: exact decimal seconds", () => {
   assert.equal(nsText(12_000_010_000), "12.00001");
   assert.equal(nsText(2 ** 53 - 1), "9007199.254740991");
   assert.equal(lowerBound(Float64Array.from([1, 2, 2, 3]), 2), 1);
+});
+
+test("integer-coded signals allow previous and nearest, not linear, and the note says why (E3)", () => {
+  const int = S([0, 10], [1, 4], { name: "count", integer: true });
+  assert.deepEqual(allowedMethods(int), ["previous", "nearest"]);
+  assert.equal(previousOnlyReason(int), "");
+  const n = resolveFill(int, [], { method: "nearest", maxAgeNs: null });
+  assert.deepEqual([n.method, n.requested, n.note], ["nearest", "nearest", ""]);
+  assert.deepEqual([...resample(int, [3, 7], n)], [1, 4]); // real samples, never 2.5
+  const l = resolveFill(int, [], { method: "linear", maxAgeNs: null });
+  assert.deepEqual([l.method, l.requested], ["previous", "linear"]);
+  assert.match(l.note, /allows previous or nearest value only because it is integer-coded: a straight line between two whole numbers gives values the signal cannot take/);
+  // An integer-coded signal with a value table or one bit stays previous only.
+  const both = S([0], [0], { name: "gear", integer: true, values: [["0", "Park"]] });
+  assert.deepEqual(allowedMethods(both), ["previous"]);
+  assert.match(resolveFill(both, [], { method: "nearest", maxAgeNs: null }).note, /allows previous value only because it has a value table/);
+});
+
+test("linear: no overflow to Infinity where the true value is finite (E4)", () => {
+  const lin = { method: "linear" as const, maxAgeNs: null };
+  assert.deepEqual([...resample(S([0, 2e9], [0, 1e300]), [1e9], lin)], [5e299]);
+  assert.deepEqual([...resample(S([0, 2e9], [-1e308, 1e308]), [1e9], lin)], [0]);
+  const q = resample(S([0, 4], [-1.6e308, 1.6e308]), [1], lin)[0];
+  assert.ok(Math.abs(q - -0.8e308) / 0.8e308 < 1e-15, String(q)); // -8e307 to the last bits of a double
+  // Infinite samples behave as before: no line through an infinity, the row is NA.
+  assert.ok(Number.isNaN(resample(S([0, 2], [Infinity, 1]), [1], lin)[0]));
+  assert.ok(Number.isNaN(resample(S([0, 2], [Infinity, -Infinity]), [1], lin)[0]));
+  // Ordinary values unchanged.
+  assert.deepEqual([...resample(S([0, 4], [0, 10]), [1, 2, 3], lin)], [2.5, 5, 7.5]);
 });

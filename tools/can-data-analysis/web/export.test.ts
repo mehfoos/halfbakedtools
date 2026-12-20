@@ -200,3 +200,42 @@ test("text columns: after each value-table signal, its text through the signal's
   const [u] = ownTables([{ name: "1/N", series: [sp] }]);
   assert.equal(addTextColumns([u])[0], u);
 });
+
+test("own time stamps: frames sharing a time stamp get a row each, samples kept with their own frame (E2)", () => {
+  // Frames A (number 4) and B (number 7) of one message at t = 5: Z is in both, X (multiplexed) only in B.
+  const z = S("1/M/Z", [5, 5], [1, 2]);
+  const x = S("1/M/X", [5], [10]);
+  const N = NaN;
+  const [t] = ownTables([{ name: "1/M", series: [z, x], frames: [Float64Array.from([4, 7]), Float64Array.from([7])] }]);
+  assert.equal(t.rowCount, 2);
+  assert.deepEqual(rows(t), [[5, [1, N]], [5, [2, 10]]]);
+  // One sample each, from different frames: two rows, not one.
+  const [u] = ownTables([{ name: "1/M", series: [S("1/M/P", [5], [1]), S("1/M/Q", [5], [2])], frames: [Float64Array.from([1]), Float64Array.from([2])] }]);
+  assert.deepEqual(rows(u), [[5, [1, N]], [5, [N, 2]]]);
+  // Same frame: one row.
+  const [w] = ownTables([{ name: "1/M", series: [S("1/M/P", [5, 6], [1, 3]), S("1/M/Q", [5], [2])], frames: [Float64Array.from([1, 2]), Float64Array.from([1])] }]);
+  assert.deepEqual(rows(w), [[5, [1, 2]], [6, [3, N]]]);
+});
+
+test("about.csv: a text cell starting with =, +, - or @ gets an apostrophe and a note; numbers and data unchanged (E6)", () => {
+  const meta = { ...META, sources: [{ name: "=cmd|' /C calc'!A0.asc", sha256: null }] };
+  const [t] = ownTables([{ name: "m", series: [S("1/m/x", [0], [-1])] }]);
+  const text = aboutCsv(aboutRows(meta, [t], "own", SEC));
+  const recs = parseCsv(text);
+  assert.ok(recs.some((r) => r[0] === "Source file" && r[1] === "'=cmd|' /C calc'!A0.asc"));
+  assert.ok(recs.some((r) => r[0] === "Note" && /apostrophe/.test(r[1])));
+  assert.equal(aboutCsv([["-0.5", "+x", "@y", "-Infinity", "plain"]]), "-0.5,'+x,'@y,-Infinity,plain\r\nNote,\"A text cell above that starts with =, +, - or @ has an apostrophe put before it, so that spreadsheet programs show it as text and do not run it as a formula.\",,,\r\n");
+  assert.equal(aboutCsv([["a", "b"]]), "a,b\r\n"); // nothing changed: no note
+  assert.equal(csv(t), "time [s],x\r\n0,-1\r\n");   // data cells written exactly
+});
+
+test("Excel digits warning looks at a fixed-step base's row times too, not only the samples (E7)", () => {
+  const s = S("1/m/x", [1e9, 2e9], [1, 2]);
+  const t = commonTable("all", [s], { kind: "step", startNs: 0, endNs: 1.2e15, stepNs: 1e14 });
+  assert.deepEqual(t.rowSpan, [0, 1.2e15]);
+  assert.equal(planExport([t], "xlsx", SEC, { tooManyRows: "stop" }).warnings.length, 1);
+  const near = commonTable("all", [s], { kind: "step", startNs: 0, endNs: 3e9, stepNs: 1e9 });
+  assert.equal(planExport([near], "xlsx", SEC, { tooManyRows: "stop" }).warnings.length, 0);
+  // Kept through addTextColumns.
+  assert.deepEqual(addTextColumns([t])[0].rowSpan, [0, 1.2e15]);
+});

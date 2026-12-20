@@ -292,7 +292,7 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
     <div class="cgrid sans small">
       <span class="lab">Files</span><div class="opts" id="cvFiles"></div>
       <label class="lab" for="cvFormat">Format</label>
-      <div class="opts"><select id="cvFormat"></select> <label id="cvCompressWrap"><input type="checkbox" id="cvCompress" checked /> Pack the BLF containers (zlib)</label></div>
+      <div class="opts"><select id="cvFormat"></select> <label id="cvCompressWrap"><input type="checkbox" id="cvCompress" checked /> Pack the BLF containers (zlib)</label> <label id="cvNsWrap" hidden><input type="checkbox" id="cvNs" /> Times to the nanosecond (9 digits, as candump -N writes them; the default is microseconds, and any part cut off is counted)</label></div>
       <span class="lab">Channels</span><div class="opts" id="cvChans"></div>
       <span class="lab">Time (s)</span>
       <div class="opts"><label>from <input id="cvFrom" type="number" step="any" /></label><label>to <input id="cvTo" type="number" step="any" /></label><span class="muted">seconds from the start; empty = all</span></div>
@@ -330,7 +330,7 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
             <select id="exFill"><option value="previous">Previous value (the latest sample at or before)</option><option value="nearest">Nearest sample</option><option value="linear">Linear between samples</option></select>
             <label>Maximum age <input id="exAge" type="number" min="0" step="any" placeholder="none" /> s</label>
           </div>
-          <p class="help muted exCommon" hidden>Values on a common time base are filled, not measured; the method is written in the export. One-bit, whole-number and value-table signals take the previous value only. A row before a signal's first sample is empty, and so is a held value older than the maximum age.</p>
+          <p class="help muted exCommon" hidden>Values on a common time base are filled, not measured; the method is written in the export. One-bit and value-table signals take the previous value only; whole-number signals take the previous or the nearest value, never a value between samples. A row before a signal's first sample is empty, and so is a held value older than the maximum age.</p>
           <span class="lab">Time column</span>
           <div class="opts"><label><input type="radio" name="exTime" value="seconds" checked /> seconds from the start</label><label><input type="radio" name="exTime" value="datetime" /> date and time as recorded</label></div>
           <span class="lab">Excel rows</span>

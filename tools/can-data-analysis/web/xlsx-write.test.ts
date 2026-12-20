@@ -122,3 +122,19 @@ test("limits: a full sheet refuses the next row, too many columns and too long t
   assert.throws(() => v.rowValues(["x".repeat(32768)]), /32767/);
   assert.throws(() => v.row(["1,5"], [K_NUM]), /Not a number/);
 });
+
+test("sheet names: control characters and characters XML refuses become _, 31 UTF-16 units, History avoided (E5)", () => {
+  const used = new Set<string>();
+  assert.equal(sheetName("2\u0001Ctl\u0008\ufffe<&>", used), "2_Ctl__<&>");
+  assert.equal(sheetName("a\tb\nc\rd\u007f", used), "a_b_c_d_");
+  assert.equal(sheetName("x\ud800y\udc00z", used), "x_y_z"); // unpaired surrogates
+  // 31 emoji are 62 UTF-16 units: cut to 15 whole pairs (30 units), never half a pair.
+  const emoji = "\u{1F697}".repeat(31);
+  const e = sheetName(emoji, used);
+  assert.equal(e, "\u{1F697}".repeat(15));
+  assert.equal(e.length, 30);
+  assert.equal(sheetName("A".repeat(30) + "\u{1F697}", used), "A".repeat(30)); // the pair would end at unit 32
+  assert.equal(sheetName("History", used), "History (2)");
+  assert.equal(sheetName("history", used), "history (3)");
+  assert.equal(sheetName("Histories", used), "Histories");
+});

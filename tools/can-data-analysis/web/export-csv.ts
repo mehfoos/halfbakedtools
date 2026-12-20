@@ -36,9 +36,32 @@ export function csvRecord(fields: string[]): string {
   return out;
 }
 
+/**
+ * Text for a cell of the about record that a spreadsheet program must not read as a formula. RFC 4180 has no rule for
+ * this; spreadsheet programs read a cell starting with "=", "+", "-" or "@" (and some a tab or CR first) as a formula,
+ * so such a text gets an apostrophe put before it, the usual mark for "text" in those programs. Text that reads as a
+ * number ("-0.5", "-Infinity") is left as it is. Used for the about record only (it holds file names, which a visitor
+ * does not choose for safety); data cells and headers are written exactly.
+ */
+export function aboutField(s: string): string {
+  return /^[=+\-@\t\r]/.test(s) && Number.isNaN(Number(s)) ? "'" + s : s;
+}
+
+/** The note added to an about record in which aboutField changed a cell. */
+export const ABOUT_FIELD_NOTE =
+  "A text cell above that starts with =, +, - or @ has an apostrophe put before it, so that spreadsheet programs show it as text and do not run it as a formula.";
+
+/** The about rows with aboutField applied, and the note added when anything was changed. */
+export function aboutSafe(rows: string[][]): string[][] {
+  let changed = false;
+  const out = rows.map((r) => r.map((f) => { const g = aboutField(f); if (g !== f) changed = true; return g; }));
+  if (changed) out.push(["Note", ABOUT_FIELD_NOTE]);
+  return out;
+}
+
 /** The about rows as comment lines ("# " then the RFC 4180 record), each ended by CRLF. */
 export function aboutLines(rows: string[][]): string {
-  return rows.map((r) => "# " + csvRecord(r) + "\r\n").join("");
+  return aboutSafe(rows).map((r) => "# " + csvRecord(r) + "\r\n").join("");
 }
 
 /**
@@ -73,11 +96,15 @@ export function secondsText(tNs: number, originNs: number): string {
 /**
  * A time as ISO 8601 date and time text with nine decimals, "2026-12-20T13:45:01.000010000". With `zero.utc` the text
  * ends in "Z"; otherwise it carries no time-zone suffix, because the log did not record one (ISO 8601 local time).
- * Exact: the sum is done in BigInt ns. Dates use the proleptic Gregorian calendar of ECMA-262 Date.
+ * The start's part below 1 ms is taken to the whole µs, as writers.ts splitStart does: no reader gives a start finer
+ * than 1 µs (fmt-trc.ts rounds $STARTTIME to the µs; ASC dates hold at most 6 decimals), and a double of about
+ * 1.8e12 ms has steps of about 244 ns, so digits below the µs taken from it would be invented. The digits below the
+ * µs come from the frame time only. The sum is done in BigInt ns. Dates use the proleptic Gregorian calendar of
+ * ECMA-262 Date.
  */
 export function dateTimeText(tNs: number, zero: CalendarZero): string {
   const msInt = Math.floor(zero.ms);
-  const subNs = Math.round((zero.ms - msInt) * 1e6);
+  const subNs = Math.round((zero.ms - msInt) * 1000) * 1000;   // 0 to 1,000,000 (a carry into the next ms is fine)
   const total = BigInt(msInt) * 1000000n + BigInt(subNs) + BigInt(Math.round(tNs));
   let sec = total / 1000000000n;
   let frac = total % 1000000000n;
