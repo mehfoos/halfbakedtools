@@ -7,6 +7,9 @@ made for the check. Fields compared for every frame: time, identifier, 29-bit fl
 direction, channel, length code, data. Sample files are never committed (D10); the scripts and files were kept
 outside the repository. "python-can" and "ours" give the number of frames each reader returned.
 
+The DBC parser and the signal decoder (phase 3) were compared in the same way with cantools 46.0.0 (MIT), whose source
+was read at commit 0d07870: see "DBC parser" and "Decoder" below.
+
 | Item | Status | Checked against | Date |
 |---|---|---|---|
 | ASC reader | Checked against python-can, with every difference explained (tables below); re-run after the independent check's fixes | python-can 4.7.0 reader; python-can test data at 81c2712; 7 synthetic files (3 with three trigger blocks) | 2026-12-20 |
@@ -16,6 +19,12 @@ outside the repository. "python-can" and "ours" give the number of frames each r
 | Format recognition | Checked: every .asc, .blf and .trc file in python-can's test data recognised as its format (including TRC 1.0 with no `$FILEVERSION`); .gz, .py and .json files give none; every synthetic ASC, TRC and candump file of these checks recognised (a TRC 1.0 file with no header by its `.trc` name) | python-can test data at 81c2712 | 2026-12-20 |
 | Worked examples on the methods page (one ASC, TRC and candump line each) | Checked: each line run through the reader gives the values worked out by hand | The tool's readers and `fmtDateTime` | 2026-12-20 |
 | Independent check of each reader against its sources (separate reviewer) | Done: TRC sound; BLF 13 findings and text readers 18 findings, all fixed; a re-check of the fixes found 29 of 31 fixed, 1 partly (a container object inside the stream still hides the containers after it, counted), 1 needing no change, and 5 new small items, of which the length code of ASC and TRC error frames (now NA) and the candump error frame identifier (now none) are fixed | PEAK TRC specification 2025-08-04; python-can 81c2712; vector_blf 3512fc2 and its Vector-written test files; can-utils 23e29e5 | 2026-12-20 |
+| DBC parser (web/dbc.ts) | Checked against cantools: 92 files read with Windows-1252 and again with UTF-8; 966 messages, 4,937 signals and 8,871 attribute values compared, 0 differences; the 2 files cantools refuses are read, with their problems listed (tables below) | cantools 46.0.0 and its source at 0d07870c353312d8bbb9d7b0fc271c1e999ac286; the 91 DBC files of cantools' tests; the public J1939 DBC (ecu 0.0.8, sha256 `5e49ed159863089f263a72952eac2caa2f3b3ee86354d3cbb3f2952d464b524d`, D4) | 2026-12-20 |
+| Signal decoder (web/decode.ts) | Checked against cantools: 370,803 frames, 1,303,086 signal values, raw value, physical value (bit for bit) and value-table text all equal; every difference explained (tables below) | cantools 46.0.0 and source at 0d07870; the same DBC files and a made-up database of 78 messages | 2026-12-20 |
+| Worked example of the methods page (Intel and Motorola signal from 8 made-up bytes) | Checked: worked out by hand, then run through `decodeMessage`: the same | The tool's decoder | 2026-12-20 |
+| Database set (clashes, priority, choices) and project file | Own design, no reference; covered by hand-written tests (see below) | – | 2026-12-20 |
+| Independent check of the database parts (DBC parser, decoder, database set) | In progress | – | – |
+| A DBC file and a recording from the same vehicle or device, or a decoded export from a Vector tool | Not yet checked | – | – |
 | Files from a current Vector (CANalyzer, CANoe), PEAK (PCAN-View) or Kvaser tool | Not yet checked (owner can test from about January 2027, D2) | – | – |
 | Browsers other than Chrome (headless); phones | Not yet checked | – | – |
 
@@ -473,6 +482,328 @@ gave the same result on 400,018 strings (random and structured, 19,002 of them v
 same frames and skips on gen.log, edge.log and edge2.log.
 
 Not yet checked: a real `candump -tz` log, and candump-style lines written by programs other than candump.
+
+## DBC parser (web/dbc.ts)
+
+Reference: cantools 46.0.0 (`database.load_file(path, database_format='dbc', strict=False)`, default encoding cp1252),
+source read at commit 0d07870c353312d8bbb9d7b0fc271c1e999ac286 (MIT). Files: every `*.dbc` / `*.DBC` in cantools'
+`tests/files/dbc/` (91) and the public J1939 DBC `j1939_utf8.dbc` from ecu 0.0.8 (owner decision D4: only in this
+uncommitted checking run, never saved in the repository). Third-party files are not committed (D10). Run on 2026-12-20
+twice, with the default encoding on both sides (Windows-1252 / cp1252) and with `utf-8` on both sides; the scripts
+(`compare.py`, `dump.ts`) were kept outside the repository.
+
+Both runs: 92 files, 2 refused by cantools, **966 messages, 4,937 signals and 8,871 explicit attribute values compared,
+0 differences**.
+
+What is compared:
+- Database: version, node names, value tables (`VAL_TABLE_`), attribute definitions (object, type, enumeration list,
+  default), database attributes, database comment.
+- Per message (file order; cantools drops `VECTOR__INDEPENDENT_SIG_MSG`, so ours does too in `messages`): identifier,
+  extended flag, name (cantools uses `SystemMessageLongSymbol` when given; ours keeps the short name and the long one
+  in `attrs`), length, senders (cantools' list = ours `sender` plus `BO_TX_BU_`), CAN FD and J1939 from `VFrameFormat`,
+  cycle time, comment, every explicit attribute (enumeration index mapped to its text).
+- Per signal (matched by name; cantools sorts by start bit, ours keeps file order): start bit, length, byte order,
+  signedness, floating-point type, factor, offset, minimum and maximum, unit, receivers, comment, value table,
+  multiplexor flag, multiplexer ids and signal (cantools' rules, dbc_loader.py:902-955, replayed on ours), every
+  explicit attribute, long name.
+- The comparator itself was tested by changing our output on purpose (every `m<k>` plus one, the first value-table
+  entry dropped): it then reported 2,406 differences.
+
+Representation differences that are not counted: a range written `[0|0]` is minimum and maximum None in cantools and 0
+and 0 in ours; an empty unit is None in cantools and "" in ours; sender `Vector__XXX` is an empty list in cantools and ""
+in ours; ours apply `BA_DEF_DEF_` defaults to attributes, so only cantools' explicit values were compared.
+
+Files cantools refuses (nothing to compare):
+- `issue_199.dbc`: cantools stops with "Standard frame id 0x10630000 is more than 11 bits in message DriverDoorStatus".
+  Ours reads all 11 messages and 25 signals and lists 11 problems "identifier out of range".
+- `issue_199_extended.dbc`: cantools stops with "Extended frame id 0x7fffffff is more than 29 bits". Ours: the same, 11
+  messages, 11 problems.
+
+Not comparable with cantools (it refuses the whole file at the first statement it cannot match): recovery from broken
+statements. Covered by hand-written tests in `dbc.test.ts` and a fuzz run: 3,680 random cuts and byte changes of these
+92 files, 20 MB of random bytes, 500,000 stray `SG_` lines and a 2 MB unterminated string gave no exception; the slowest
+was 1.7 s (the 20 MB of random bytes). Line numbers: every `BO_` and `SG_` line number reported for these 92 files
+(5,975 items) points at the line that starts with that `BO_` or `SG_` and name.
+
+Speed (Node 22.23.5, this machine): `j1939_utf8.dbc` (1,551,673 bytes, 20,110 lines; 545 messages, 3,818 signals, 10
+unassigned) takes 73 to 115 ms (warm), 118 ms on the first call; cantools takes 0.69 s.
+
+Per file (sha256; messages and signals ours / cantools; unassigned signals; the problems our parser lists, as "kind:
+count"; no differences in any file):
+
+| File | sha256 | Messages ours / cantools | Signals ours / cantools | Unassigned | Our problems |
+|---|---|---|---|---|---|
+| BU_BO_REL_.dbc | `366e708fbdff72b13d34f0b46ae1c401b9dedf45ea00c2882fdffec7826c9236` | 1 / 1 | 1 / 1 | 0 | not used: relation attribute: 2 |
+| BU_BO_REL_Message.dbc | `926b47400bd32ff0b44035f0cc348b19fce835bb7e24e266e98563240bf3130b` | 1 / 1 | 1 / 1 | 0 | not used: relation attribute: 3 |
+| BU_EV_REL_.dbc | `c5acbef42bafcffdb99efe7bbf64d30dca8fd095acc16c46833428caed98f420` | 0 / 0 | 0 / 0 | 0 | not used: environment variable: 1; not used: relation attribute: 2 |
+| CamelCaseEmpty.dbc | `730e48ba2200642dcf0c3e9932710d584d15f52b61f8362569991a29d0a93bcd` | 1 / 1 | 0 / 0 | 0 | - |
+| abs.dbc | `5a6be1679a9575eaa57e98369b388ae0ec8c795473407770a700efffd0ee597e` | 18 / 18 | 89 / 89 | 0 | - |
+| add_two_dbc_files_1.dbc | `87d63ea1df7ef51f8363a3aea7a5585dd1a3fdead8098ce6aae4ec72c8718d38` | 2 / 2 | 0 / 0 | 0 | - |
+| add_two_dbc_files_2.dbc | `8957c1de2eff78fd3cf593bc567a15d59042c5e60846e688a111317e1c9444f2` | 1 / 1 | 0 / 0 | 0 | - |
+| attribute_Event.dbc | `999586cf2e447aef6b5cfb4e2dbea6279c03decabcff7bc08de9e173b857a2d5` | 1 / 1 | 1 / 1 | 0 | - |
+| attributes.dbc | `658331c8dbee3d45d13b70b9abcc28003152b2e304088ce5196d7953d8fd3571` | 2 / 2 | 2 / 2 | 0 | not used: node comment: 1; not used: node attribute: 1 |
+| bad_message_length.dbc | `c46fed438b4a2cf80020c6d83ab4449c3645af0c4e5d2ee83cbc11bef7db3a8d` | 1 / 1 | 1 / 1 | 0 | - |
+| big_numbers.dbc | `9335158afda4cff0572dc5bbd1d406c57b4cf79a946a9bd20eacb28308435d8c` | 2 / 2 | 2 / 2 | 0 | not used: node comment: 1; not used: node attribute: 1 |
+| bus_comment.dbc | `680c43dcae5644be89562f3be2bdfe7d030db8a753775394ddbdb5bb621efe57` | 1 / 1 | 12 / 12 | 0 | - |
+| bus_comment_bare.dbc | `abb001da8be74dad9ed654c1615ffaec88b1270fb631ff60cb88ce66f22bd672` | 0 / 0 | 0 / 0 | 0 | - |
+| bus_comment_bare_out.dbc | `a38b32bd90dd4a4beb10ee1f9bc506b85bbd0582c40717e6c8ae30a984a899fa` | 0 / 0 | 0 / 0 | 0 | - |
+| bus_fd_baudrate.dbc | `2e1e69b9404df51885e078fd509853e4890ae363b8f3dbf15cfaae14897d509b` | 0 / 0 | 0 / 0 | 0 | - |
+| bus_fd_baudrate_alias.dbc | `e4a6427edd96cf35cd20bc813d2f71fb671694fb8afa2b28be0bd8d889373568` | 0 / 0 | 0 / 0 | 0 | - |
+| c_keyword_signal_names.dbc | `793abbdcb98180494ba91974083278b50b1cd6fa49374d831d6ba3c3fd152809` | 3 / 3 | 12 / 12 | 0 | - |
+| choices.dbc | `30a760dcbd3ddf6b737274f4164cd702c25e4906acc3e13d80de8bbc9617c0b5` | 1 / 1 | 1 / 1 | 0 | - |
+| choices_issue_with_name.dbc | `8e65f29d6b72b66bc8192fb2ced636ecddbcded304391c75a30fd34078a630a0` | 1 / 1 | 1 / 1 | 0 | - |
+| comments_hex_and_motorola_converted_from_sym.dbc | `ad1f03cbd74e180f5f08774ff20f42777642eb9b4484b32e9515254bc73a40a9` | 2 / 2 | 11 / 11 | 0 | - |
+| cp1252.dbc | `cdd06bd74b6e8e8d4fbff4176f0c6ed5b3242cddd77c54a2c0b890dd3216fc22` | 0 / 0 | 0 / 0 | 0 | not used: node comment: 1 |
+| dump_signal_choices.dbc | `afe1c50d2f9b9c3af4a3b8c040abe3a57d8e31ee701855c690171f71438a1d55` | 1 / 1 | 2 / 2 | 0 | - |
+| emc32.dbc | `2dce40bfc95a6b2d66fd96d4805b75048f6eb70ef442d93ce6b2951a35296cca` | 1 / 1 | 5 / 5 | 0 | not used: environment variable: 18 |
+| empty_choice.dbc | `af7e4c15a7dd6963e0a085deb4ef77677989fc9d19855ade53908204eb7eb255` | 1 / 1 | 3 / 3 | 0 | - |
+| empty_ns.dbc | `43b3393e4d9cadb6c50086fc5bb73fc3a196e94f532c3528f89e365a4c362edc` | 0 / 0 | 0 / 0 | 0 | - |
+| environment_variable_data.dbc | `a74e6d235b77feaa19ff5e757d91632996b662312652948589cd08abddb8f05b` | 0 / 0 | 0 / 0 | 0 | not used: environment variable: 3 |
+| environment_variable_multiple_access_nodes.dbc | `0b2c93291567580f51a0136865feb5b1417c823695d405c7a9a01f9d640625f7` | 0 / 0 | 0 / 0 | 0 | not used: environment variable: 2 |
+| fd_test.dbc | `525136162176e531f0ce508038c31f81e52efdf52691fed9bfd2ec01fd80efcb` | 4 / 4 | 4 / 4 | 0 | - |
+| fd_test_int.dbc | `ed62fa8736730b0b2ccc6b876fe15a4657d9e32ed82ae21e228ca23349928337` | 4 / 4 | 4 / 4 | 0 | - |
+| floating_point.dbc | `b50c9bbf22bcdd899e91668007b235103fd897d844170b96e4bfcd932fda09b4` | 2 / 2 | 3 / 3 | 0 | not used: node comment: 1 |
+| floating_point_use_float.dbc | `7134ba40ca1a754df22dbedf66bf4d580a8c065cbd994403d428a0d303298b3f` | 3 / 3 | 4 / 4 | 0 | not used: node comment: 1 |
+| foobar.dbc | `d467486c4f745475f311e0e9ff9392ed18e7e3e961c6c26846e20f005764a4a8` | 5 / 5 | 8 / 8 | 0 | not used: node comment: 1; not used: relation attribute: 7; not used: node attribute: 2; not used: signal group: 1 |
+| is_in_phys_range.dbc | `e25948936b359347747ab049269e42711418ab148950dcefd5b9f67ee3fd72e8` | 2 / 2 | 4 / 4 | 0 | - |
+| issue_163_newline.dbc | `1c0143d242aa05afff65d356589e5af499194cc1ddef3e54d6af450b5cc89fa5` | 1 / 1 | 0 / 0 | 0 | - |
+| issue_168.DBC | `898573ae0772d6d8f3e0667c5353fb685fd2b502a7c7754be130be2dfa80b8fd` | 5 / 5 | 8 / 8 | 0 | not used: node comment: 1; not used: relation attribute: 6; not used: node attribute: 2; not used: signal group: 1 |
+| issue_184_extended_mux_cascaded.dbc | `4d753054addc9d5f52fc06af82a99bc5461eea8f35388de364557f4c2e7ae253` | 1 / 1 | 5 / 5 | 0 | - |
+| issue_184_extended_mux_cascaded_dumped.dbc | `dc7b471628a5db9dfd1111ef7654bc803e0102a90f89a40178a580a4c3bcbb77` | 1 / 1 | 5 / 5 | 0 | - |
+| issue_184_extended_mux_independent_multiplexors.dbc | `ba80180b5f53e7d1413661862ec3487e09787a85ce21a1e0c5e920aa07f81489` | 1 / 1 | 6 / 6 | 0 | - |
+| issue_184_extended_mux_independent_multiplexors_dumped.dbc | `6357609687274ae8a5381abbff590e7c7712d99e65d085df3ae3d70059c1b5d8` | 1 / 1 | 6 / 6 | 0 | - |
+| issue_184_extended_mux_multiple_values.dbc | `a7a3574958a724612bed2e67b516b4ba7c1d915fc0ba18e07ca1eb652b6d89b8` | 1 / 1 | 4 / 4 | 0 | - |
+| issue_184_extended_mux_multiple_values_dumped.dbc | `d6018eb4aaab77c10dfd19a51a379f9828872f5a2d037ab79d3cb9f1b285a456` | 1 / 1 | 4 / 4 | 0 | - |
+| issue_199.dbc | `12d72b38fa72c35f08a511c98d909f59146da4751fa90afdc524a17507378591` | 11 / refused | 25 / refused | 0 | identifier out of range: 11 |
+| issue_199_extended.dbc | `7ed6f8192ed404ccbde18fd02a2f7258c9996d8c925a0bb8d428fb80db8ba2e1` | 11 / refused | 25 / refused | 0 | identifier out of range: 11 |
+| issue_207_sig_plus.dbc | `f4d08b991eb06d2938a331a30b4bafc6a764be935be95f941eabff0f5ae9c35c` | 1 / 1 | 2 / 2 | 0 | - |
+| issue_228.dbc | `bd337ae80949c814b0a265b1634eead8943d3ef75bcaac7db46a704c259a40fe` | 2 / 2 | 5 / 5 | 0 | not used: signal group: 1 |
+| issue_62.dbc | `de6734c62c231b5d7e7b9dccd188f9d4849f5393010c062e119417c99b733f11` | 0 / 0 | 0 / 0 | 18 | - |
+| issue_63.dbc | `9ba2375d856bf0bf5e37d45220ed73c1f92e3a3b4170745afabcee68909c0c3b` | 1 / 1 | 6 / 6 | 0 | - |
+| issue_636_negative_scaling.dbc | `3a2228e566585d02285cec10231c439cc5641683f6adc5c3beca0f5e49a20128` | 1 / 1 | 1 / 1 | 0 | - |
+| issue_725.dbc | `919882a3cbda26ab66d3d65fb98fbd4d87215f4913bce621b8b70d451d7e737b` | 1 / 1 | 1 / 1 | 0 | - |
+| issue_784.dbc | `9146a7fcbfc17305648843667dba10bd33776ad96049b73d27662e23cfac057f` | 2 / 2 | 3 / 3 | 0 | not used: node comment: 1; not used: relation attribute: 6 |
+| j1939.dbc | `c24d30144bc314ea20061fcdba8e9fc75c8be74623ee06c90cd03ae025c0a935` | 2 / 2 | 2 / 2 | 0 | not used: node attribute: 2 |
+| long_names.dbc | `0129560173f14755ff428046c7c7274d1cd0d6008cc3d77029ef16ae744fd9b0` | 10 / 10 | 13 / 13 | 0 | not used: environment variable: 3; not used: signal group: 1 |
+| long_names_multiple_relations.dbc | `46d2dd34ad2f5783efbee4bb66cbd6d898876a686798d073076165a313d4061e` | 8 / 8 | 13 / 13 | 0 | - |
+| long_names_multiple_relations_dumped.dbc | `7a835d074f7656ad4d254503c7a2763e982d377345ee2700792c3f562f40a21d` | 8 / 8 | 13 / 13 | 0 | - |
+| message-dlc-zero.dbc | `55b18ccefce084ef82e51c7e16ffc694c8a5bc6bd6f94ba8b26da1fb44052f0a` | 1 / 1 | 0 / 0 | 0 | - |
+| mod_name_len_dest.dbc | `83fbacdc7f671e6efb3e027f8da323be6dfbfa501964c1e4350704cfa789bc76` | 1 / 1 | 1 / 1 | 0 | not used: node comment: 1 |
+| mod_name_len_src.dbc | `360c40f615310b3af8638d87c60597a5c143640eeacff5704ee7c3d8af4d955d` | 1 / 1 | 1 / 1 | 0 | not used: node comment: 1 |
+| motohawk.dbc | `e077649cd9653268f94ca088cfb17363b6732667f400c92eda6c8446c74821f1` | 1 / 1 | 3 / 3 | 0 | - |
+| motohawk_fd.dbc | `aebc768a77a1b57ab5206e784f3c75ba380b11a7001b96a6277cd762ee1eb8c2` | 1 / 1 | 3 / 3 | 0 | - |
+| motohawk_use_round.dbc | `7180dacc9ba2f996652d976863fd1588ae7feeaddbfd7732f324402c277f1290` | 1 / 1 | 3 / 3 | 0 | - |
+| motohawk_with_comments.dbc | `b4f1f778e681d69686d779dbd109296c70a20bb0b646d2d4c5672d96d83a6663` | 1 / 1 | 3 / 3 | 0 | - |
+| msxii_system_can.dbc | `ab72b73c353d1d1868a26e61ae4b827999bf3bd9928d69d13e4e0a488eb1221b` | 1 / 1 | 73 / 73 | 0 | - |
+| multiple_senders.dbc | `843a898fa280cc33bcfae3e6751b5cb7e061076498a2307ff79f1fc32449f3d9` | 1 / 1 | 1 / 1 | 0 | - |
+| multiplex.dbc | `2b34c7ade5bb1e0f3f4ae512d78b41a49adb23a2e9f870d3f48054865ae30293` | 1 / 1 | 12 / 12 | 0 | - |
+| multiplex_2.dbc | `95f99e88fbb8693f7e78735c570a630a9ec2cd6f76efaef7ed556db698340090` | 4 / 4 | 19 / 19 | 0 | - |
+| multiplex_2_dumped.dbc | `f3d92996d6d9cb24e389bf476a91b37a0dee6e8f73a39f006456edde78ed0e11` | 4 / 4 | 19 / 19 | 0 | - |
+| multiplex_choices.dbc | `a5957fed9cb049f7865f7a5105b469b0a9ee7f9b3c77dd0f7a003347a6f2b683` | 3 / 3 | 29 / 29 | 0 | - |
+| multiplex_choices_dumped.dbc | `4d3786e4c39d217528ab86a454c5b8c8000f8afab5863b750780d32f3f59ebb0` | 3 / 3 | 29 / 29 | 0 | - |
+| multiplex_dumped.dbc | `f21945f238fe940c481a629813034225c91a9bc7810ea8ed789b0a6d3a678c3e` | 1 / 1 | 12 / 12 | 0 | - |
+| no_sender.dbc | `724fa21647871581aba91f6d7d47e6faa0d10342f0bd6a6bec9da9de16d7dbea` | 1 / 1 | 1 / 1 | 0 | - |
+| no_signals.dbc | `623ac5063a7bdf87ec4eefc350ed94c250c230392865128c58e07d82afc463df` | 2 / 2 | 0 / 0 | 0 | - |
+| open_actuator.dbc | `4870580e5f477d30f8fe58c47c215dce2445ee6f7e517bd782386796e7f4eded` | 5 / 5 | 21 / 21 | 0 | - |
+| padding_bit_order.dbc | `f9d574accc969687909a2457ebd87c5b886ac451590c3c770e6f8b4313500341` | 5 / 5 | 13 / 13 | 0 | - |
+| relation_attributes.dbc | `afec1543c19bfb416cf78843bc19057be667873a61c27f58fedf995fea8899c7` | 2 / 2 | 2 / 2 | 0 | not used: node comment: 1; not used: relation attribute: 6 |
+| sig_groups.dbc | `a764dff4afa62c1554edc283fc49265c1d65c91c929c2b1d07d13075b3395f39` | 4 / 4 | 10 / 10 | 0 | not used: signal group: 3 |
+| sig_groups_del.dbc | `07dd3ee117637d5cd196849b77edcf9e91627cf24692f824ff303bcb54f7fa49` | 4 / 4 | 10 / 10 | 0 | - |
+| sig_groups_out.dbc | `c0f718f067a23b7858d6863d940d6c7cef32075b413f93aea7508c299f45753a` | 4 / 4 | 10 / 10 | 0 | not used: signal group: 4 |
+| signed.dbc | `1c274239787a2b2c14f132373a7d191a6ee31b6ca7e81a196142e544a934cb0b` | 11 / 11 | 18 / 18 | 0 | - |
+| socialledge-written-by-cantools-with-default-sort-signals.dbc | `6f770028100036c855301823ef0d92f3e444cd22c6b94ecb9ca62d3515bbe71c` | 5 / 5 | 19 / 19 | 0 | not used: node comment: 3 |
+| socialledge-written-by-cantools-with-sort-signals-by-name.dbc | `2ce4b00d9d182930cf579fadca0cd4d4b7de1186af3a67604629785736ad9927` | 5 / 5 | 19 / 19 | 0 | not used: node comment: 3 |
+| socialledge-written-by-cantools.dbc | `2ea2a562060d3f62651c2f3186b2fa72aeb15e8ec50b04efe59e925716fc4895` | 5 / 5 | 19 / 19 | 0 | not used: node comment: 3 |
+| socialledge.dbc | `e3769d6b84eb3df186492690f26da314f233b6ea474a7f1a1edd960d7f27bff4` | 5 / 5 | 19 / 19 | 0 | not used: node comment: 3 |
+| string_attribute_escaping.dbc | `4eea3f00ae4d740744e3057f5ed6c5d13951421d00e11ef4103d3f28b9c4d5b4` | 1 / 1 | 1 / 1 | 0 | not used: environment variable: 2; not used: relation attribute: 4; not used: node attribute: 1 |
+| test_extended_id_dump.dbc | `25aeaa0638bf761114a98847dd1814f27c618c8c20685886379c2ad895e1009d` | 2 / 2 | 2 / 2 | 0 | - |
+| test_multiplex_dump.dbc | `88619da0699d0fefb29557272cba54842b50f26116ee5e09a9484b8f55795443` | 1 / 1 | 3 / 3 | 0 | - |
+| timing.dbc | `5237c226806f9700eac934cdb2925926f5756e3e96698f5b70dc2e0513d124e8` | 2 / 2 | 2 / 2 | 0 | - |
+| unquoted_attributes.dbc | `3fca1a3952c73899b548854c7581a7ed9187b242bd627178c376e8f460ea1c07` | 1 / 1 | 1 / 1 | 0 | not used: environment variable: 2; not used: node attribute: 1 |
+| val_table.dbc | `3d71e08b866cf6e496f97080e7adcfef535db1c50573d0097f0338bf6ed6a5e7` | 1 / 1 | 1 / 1 | 0 | - |
+| variable_dlc.dbc | `61311d236f77ca788d5ce0b3133fd334ca008dd26d0b3f5a7abcc7f34590b83a` | 2 / 2 | 8 / 8 | 0 | - |
+| vehicle.dbc | `55692e14309ed8dd3a73c646fa99138d0edd496193a3a8c2e7c42e58ecc39796` | 217 / 217 | 462 / 462 | 0 | - |
+| vframeformat_int.dbc | `7836f2b2ba2b0333b4b7b859f8cff6093b02634d4987ea08c0df128096d7fcf6` | 2 / 2 | 2 / 2 | 0 | - |
+| j1939_utf8.dbc | `5e49ed159863089f263a72952eac2caa2f3b3ee86354d3cbb3f2952d464b524d` | 545 / 545 | 3818 / 3818 | 10 | not used: attribute or comment of VECTOR__INDEPENDENT_SIG_MSG: 1; not used: node attribute: 220 |
+
+Not yet checked: bytes hex 81, 8D, 8F, 90 and 9D (Python's cp1252 with `errors='replace'` gives U+FFFD, the browser's
+`TextDecoder('windows-1252')` gives the control character; none of the 92 files has one); a DBC written by Vector's
+CANdb++ (cantools' test files are cantools' own, some from other tools); text encodings other than Windows-1252 and
+UTF-8.
+
+## Decoder (web/decode.ts)
+
+Reference: cantools 46.0.0 from the same environment, read alongside commit 0d07870. The installed 46.0.0 differs from
+0d07870 in the files that matter only in `conversion.py` NamedSignalConversion.raw_to_scaled (46.0.0 looks up a float
+raw value's text with `int(raw)`, so 2.5 gives the text of 2; 0d07870 only for a whole number; decode.ts follows
+0d07870), `_get_mux_number` (encoding only) and send-type / SecOC changes; `Message._decode` and `utils.decode_data`
+are the same. Scripts and data in `/tmp/check/decode/` (not committed).
+
+Method: each DBC was loaded with cantools (`strict=False`, `sort_signals=None`; the J1939 file as UTF-8) and exported
+to the tool's message and signal shape (multiplexing markers and `SG_MUL_VAL_` ranges read from the `SG_` lines). Frames
+per message: all zeros, all ones, for each signal its most significant (sign) bit alone and all bits but it, all sign
+bits together, and random frames (200 for cantools' files, 300 for the made-up file, 100 for J1939), and for every
+multiplexor each of its defined values (3 random frames each, with parent multiplexors set to a value that enables it).
+Each frame was decoded at full length, also cut to a random shorter length (`allow_truncated=True`), and for about 10
+% with 1 to 8 extra bytes. cantools was called as `Message.decode(data, decode_choices=False|True, scaling=True|False,
+allow_truncated=..., decode_containers=False, allow_unknown_mux=True)`, which is what `Database.decode_message()` calls
+after the identifier lookup. Compared for every signal cantools returned: raw value (exact; floats by value including
+-0 and NaN), physical value (bit for bit), value-table text, and that no signal is in one result and not the other (a
+signal ours lists with no value and the note "frame shorter than the signal" must be one cantools dropped as
+truncated). Run twice: on messages exported from cantools (decoder alone), and on messages from this tool's `parseDbc()`
+(parser and decoder together): the same result.
+
+| Set | Files (loaded) | Messages | Frames | Signals compared | Raw equal | Physical equal | Text equal | Signals with text | Multiplexed signals | In one only |
+|---|---|---|---|---|---|---|---|---|---|---|
+| cantools tests/files/dbc (all 91) | 91 (89) | 421 | 184,726 | 279,231 | all | all | all | 9,436 | 4,222 | 0 |
+| synthetic.dbc (78 messages of 8 to 200 bytes, random Intel and Motorola layouts of 1 to 64 bits, signed, float32/64, 15 factor and offset pairs; sha256 starts `e8b96b806254c16d`) | 1 | 78 | 51,849 | 252,786 | all | all | all | 1,864 | 0 | 0 |
+| J1939 public DBC (j1939_utf8.dbc, sha256 `5e49ed159863089f263a72952eac2caa2f3b3ee86354d3cbb3f2952d464b524d`) | 1 | 545 | 134,228 | 771,069 | all | all | all | 373,858 | 2,422 | 0 |
+
+Signals that ours listed as "frame shorter than the signal" and cantools dropped as truncated: 98,757 / 106,358 /
+242,572 (the three sets; all matched; none decoded from missing bytes).
+
+Differences that are not errors:
+- Files cantools cannot load: `issue_199.dbc` and `issue_199_extended.dbc` (above).
+- 430 frames where cantools raised `DecodeError: unpacking failed`, all in `bad_message_length.dbc`, whose message is 1
+  byte long but whose signal sits at bit 8 (byte 1). Ours gives no value and the note "frame shorter than the signal".
+- Physical values that are whole numbers above 2^53 (cantools returns a Python integer): 3,336 / 20,305 / 275 cases
+  (the three sets), where ours returns the nearest 64-bit float with a note ("raw value above 2^53: physical value
+  rounded" or "physical value above 2^53: rounded"). The raw text is always exact. Notes given: raw above 2^53 3,374 /
+  27,200 / 331; physical above 2^53 0 / 6,765 / 0.
+- NaN and infinite floats: cantools returns nan and inf; ours gives no physical value and a note (54 and 1,104 NaN in two
+  sets; 19 values in the made-up set where a huge float times the factor passes the 64-bit range: "physical value beyond
+  the 64-bit float range").
+- Multiplexing, where ours deliberately differs (when a signal has `SG_MUL_VAL_` ranges, the ranges alone decide;
+  cantools also adds the `m<k>` value of the `SG_` line when the message has a single `M`): not exercised. In all 106
+  signals with `SG_MUL_VAL_` in cantools' files, `m<k>` lies inside the ranges; the J1939 file has none.
+
+Rounding. cantools and ours compute raw x factor + offset in two rounded 64-bit float steps, so the result can differ in
+the last digits from the exact decimal result (factor and offset as written, computed exactly, rounded once). Of the
+floating-point physical values compared, 22,157 of 95,831 (cantools' files), 18,689 of 143,572 (made-up) and 31,744 of
+195,799 (J1939) differ from the exactly rounded value. Examples (abs.dbc): Yaw_Rate raw 32767 x 0.005 + -163.84 =
+-0.0049999999999954525 (exact: -0.005); raw 53984 gives 106.08000000000001 (exact: 106.08); AY1 raw 32768 x 0.000127465
++ -4.1768 = -2.688000000006241e-05 (exact: -2.688e-05). The error is about 1e-16 of the larger of raw x factor and the
+offset, except near zero after a large offset (cancellation). Ours keeps cantools' arithmetic so the two agree and shows
+every digit. Whole-number factors and offsets are exact (integers, BigInt where needed), as in cantools.
+
+Speed (J1939 file, Node 22, this machine): 4,096 random frames cycled 1,000,000 times through `decodeMessage` with full
+result objects: 0.70 s per million frames (about 1.4 million frames a second, 9.3 million signals a second).
+
+Worked example on the methods page (8 made-up bytes, one Intel and one Motorola signal, a value text and a 5-byte
+frame): worked out by hand and run through `decodeMessage`; raw 2035, -180 and 1, physical 87.1875, -18 and 1, text
+"On", and NA with the note "frame shorter than the signal" for the signal beyond the 5 bytes: the same.
+
+Per file (sha256 first 16 digits; the full checksums are in the parser table above):
+
+| File | sha256 (first 16) | Messages | Frames | Signals compared | Result |
+|---|---|---|---|---|---|
+| BU_BO_REL_.dbc | `366e708fbdff72b1…` | 1 | 439 | 415 | all equal |
+| BU_BO_REL_Message.dbc | `926b47400bd32ff0…` | 1 | 438 | 406 | all equal |
+| BU_EV_REL_.dbc | `c5acbef42bafcffd…` | 0 | 0 | 0 | no messages |
+| CamelCaseEmpty.dbc | `730e48ba2200642d…` | 1 | 425 | 0 | all equal |
+| abs.dbc | `5a6be1679a9575ea…` | 18 | 8082 | 17560 | all equal |
+| add_two_dbc_files_1.dbc | `87d63ea1df7ef51f…` | 2 | 850 | 0 | all equal |
+| add_two_dbc_files_2.dbc | `8957c1de2eff78fd…` | 1 | 420 | 0 | all equal |
+| attribute_Event.dbc | `999586cf2e447aef…` | 1 | 435 | 406 | all equal |
+| attributes.dbc | `658331c8dbee3d45…` | 2 | 858 | 803 | all equal |
+| bad_message_length.dbc | `c46fed438b4a2cf8…` | 1 | 430 | 0 | cantools raised an error on 430 frames (see below) |
+| big_numbers.dbc | `9335158afda4cff0…` | 2 | 869 | 813 | all equal |
+| bus_comment.dbc | `680c43dcae5644be…` | 1 | 497 | 681 | all equal |
+| bus_comment_bare.dbc | `abb001da8be74dad…` | 0 | 0 | 0 | no messages |
+| bus_comment_bare_out.dbc | `a38b32bd90dd4a4b…` | 0 | 0 | 0 | no messages |
+| bus_fd_baudrate.dbc | `2e1e69b9404df518…` | 0 | 0 | 0 | no messages |
+| bus_fd_baudrate_alias.dbc | `e4a6427edd96cf35…` | 0 | 0 | 0 | no messages |
+| c_keyword_signal_names.dbc | `793abbdcb9818049…` | 3 | 1343 | 3294 | all equal |
+| choices.dbc | `30a760dcbd3ddf6b…` | 1 | 432 | 406 | all equal |
+| choices_issue_with_name.dbc | `8e65f29d6b72b66b…` | 1 | 435 | 230 | all equal |
+| comments_hex_and_motorola_converted_from_sym.dbc | `ad1f03cbd74e180f…` | 2 | 927 | 3110 | all equal |
+| cp1252.dbc | `cdd06bd74b6e8e8d…` | 0 | 0 | 0 | no messages |
+| dump_signal_choices.dbc | `afe1c50d2f9b9c3a…` | 1 | 426 | 792 | all equal |
+| emc32.dbc | `2dce40bfc95a6b2d…` | 1 | 442 | 2105 | all equal |
+| empty_choice.dbc | `af7e4c15a7dd6963…` | 1 | 440 | 914 | all equal |
+| empty_ns.dbc | `43b3393e4d9cadb6…` | 0 | 0 | 0 | no messages |
+| environment_variable_data.dbc | `a74e6d235b77feaa…` | 0 | 0 | 0 | no messages |
+| environment_variable_multiple_access_nodes.dbc | `0b2c93291567580f…` | 0 | 0 | 0 | no messages |
+| fd_test.dbc | `525136162176e531…` | 4 | 1729 | 1637 | all equal |
+| fd_test_int.dbc | `ed62fa8736730b0b…` | 4 | 1725 | 1629 | all equal |
+| floating_point.dbc | `b50c9bbf22bcdd89…` | 2 | 879 | 820 | all equal |
+| floating_point_use_float.dbc | `7134ba40ca1a754d…` | 3 | 1287 | 1163 | all equal |
+| foobar.dbc | `d467486c4f745475…` | 5 | 2176 | 2669 | all equal |
+| is_in_phys_range.dbc | `e25948936b359347…` | 2 | 878 | 1130 | all equal |
+| issue_163_newline.dbc | `1c0143d242aa05af…` | 1 | 425 | 0 | all equal |
+| issue_168.DBC | `898573ae0772d6d8…` | 5 | 2167 | 2672 | all equal |
+| issue_184_extended_mux_cascaded.dbc | `4d753054addc9d5f…` | 1 | 476 | 492 | all equal |
+| issue_184_extended_mux_cascaded_dumped.dbc | `dc7b471628a5db9d…` | 1 | 483 | 499 | all equal |
+| issue_184_extended_mux_independent_multiplexors.dbc | `ba80180b5f53e7d1…` | 1 | 477 | 880 | all equal |
+| issue_184_extended_mux_independent_multiplexors_dumped.dbc | `6357609687274ae8…` | 1 | 474 | 853 | all equal |
+| issue_184_extended_mux_multiple_values.dbc | `a7a3574958a72461…` | 1 | 478 | 483 | all equal |
+| issue_184_extended_mux_multiple_values_dumped.dbc | `d6018eb4aaab77c1…` | 1 | 480 | 511 | all equal |
+| issue_199.dbc | `12d72b38fa72c35f…` | – | – | – | cantools could not load it: UnsupportedDatabaseFormatError: DBC: "Standard frame id 0x10630000 is more than 11 bits in |
+| issue_199_extended.dbc | `7ed6f8192ed404cc…` | – | – | – | cantools could not load it: UnsupportedDatabaseFormatError: DBC: "Extended frame id 0x7fffffff is more than 29 bits in |
+| issue_207_sig_plus.dbc | `f4d08b991eb06d29…` | 1 | 432 | 782 | all equal |
+| issue_228.dbc | `bd337ae80949c814…` | 2 | 870 | 1940 | all equal |
+| issue_62.dbc | `de6734c62c231b5d…` | 0 | 0 | 0 | no messages |
+| issue_63.dbc | `9ba2375d856bf0bf…` | 1 | 450 | 2132 | all equal |
+| issue_636_negative_scaling.dbc | `3a2228e566585d02…` | 1 | 429 | 224 | all equal |
+| issue_725.dbc | `919882a3cbda26ab…` | 1 | 432 | 227 | all equal |
+| issue_784.dbc | `9146a7fcbfc17305…` | 2 | 867 | 1217 | all equal |
+| j1939.dbc | `c24d30144bc314ea…` | 2 | 849 | 786 | all equal |
+| long_names.dbc | `0129560173f14755…` | 10 | 4334 | 4966 | all equal |
+| long_names_multiple_relations.dbc | `46d2dd34ad2f5783…` | 8 | 3471 | 4497 | all equal |
+| long_names_multiple_relations_dumped.dbc | `7a835d074f7656ad…` | 8 | 3459 | 4487 | all equal |
+| message-dlc-zero.dbc | `55b18ccefce084ef…` | 1 | 216 | 0 | all equal |
+| mod_name_len_dest.dbc | `83fbacdc7f671e6e…` | 1 | 430 | 383 | all equal |
+| mod_name_len_src.dbc | `360c40f615310b3a…` | 1 | 430 | 377 | all equal |
+| motohawk.dbc | `e077649cd9653268…` | 1 | 440 | 1214 | all equal |
+| motohawk_fd.dbc | `aebc768a77a1b57a…` | 1 | 440 | 1194 | all equal |
+| motohawk_use_round.dbc | `7180dacc9ba2f996…` | 1 | 444 | 1202 | all equal |
+| motohawk_with_comments.dbc | `b4f1f778e681d696…` | 1 | 431 | 1192 | all equal |
+| msxii_system_can.dbc | `ab72b73c353d1d18…` | 1 | 967 | 1277 | all equal |
+| multiple_senders.dbc | `843a898fa280cc33…` | 1 | 426 | 221 | all equal |
+| multiplex.dbc | `2b34c7ade5bb1e0f…` | 1 | 499 | 638 | all equal |
+| multiplex_2.dbc | `95f99e88fbb8693f…` | 4 | 1894 | 2610 | all equal |
+| multiplex_2_dumped.dbc | `f3d92996d6d9cb24…` | 4 | 1907 | 2567 | all equal |
+| multiplex_choices.dbc | `a5957fed9cb049f7…` | 3 | 1447 | 1772 | all equal |
+| multiplex_choices_dumped.dbc | `4d3786e4c39d2175…` | 3 | 1437 | 1803 | all equal |
+| multiplex_dumped.dbc | `f21945f238fe940c…` | 1 | 498 | 658 | all equal |
+| no_sender.dbc | `724fa21647871581…` | 1 | 427 | 222 | all equal |
+| no_signals.dbc | `623ac5063a7bdf87…` | 2 | 640 | 0 | all equal |
+| open_actuator.dbc | `4870580e5f477d30…` | 5 | 2213 | 6597 | all equal |
+| padding_bit_order.dbc | `f9d574accc969687…` | 5 | 2178 | 4526 | all equal |
+| relation_attributes.dbc | `afec1543c19bfb41…` | 2 | 856 | 806 | all equal |
+| sig_groups.dbc | `a764dff4afa62c15…` | 4 | 1742 | 3836 | all equal |
+| sig_groups_del.dbc | `07dd3ee117637d5c…` | 4 | 1755 | 3877 | all equal |
+| sig_groups_out.dbc | `c0f718f067a23b78…` | 4 | 1740 | 3821 | all equal |
+| signed.dbc | `1c274239787a2b2c…` | 11 | 4767 | 5194 | all equal |
+| socialledge-written-by-cantools-with-default-sort-signals.dbc | `6f770028100036c8…` | 5 | 2229 | 3624 | all equal |
+| socialledge-written-by-cantools-with-sort-signals-by-name.dbc | `2ce4b00d9d182930…` | 5 | 2224 | 3663 | all equal |
+| socialledge-written-by-cantools.dbc | `2ea2a562060d3f62…` | 5 | 2227 | 3601 | all equal |
+| socialledge.dbc | `e3769d6b84eb3df1…` | 5 | 2227 | 3588 | all equal |
+| string_attribute_escaping.dbc | `4eea3f00ae4d7407…` | 1 | 433 | 228 | all equal |
+| test_extended_id_dump.dbc | `25aeaa0638bf7611…` | 2 | 856 | 798 | all equal |
+| test_multiplex_dump.dbc | `88619da0699d0fef…` | 1 | 444 | 791 | all equal |
+| timing.dbc | `5237c226806f9700…` | 2 | 857 | 704 | all equal |
+| unquoted_attributes.dbc | `3fca1a3952c73899…` | 1 | 425 | 220 | all equal |
+| val_table.dbc | `3d71e08b866cf6e4…` | 1 | 425 | 395 | all equal |
+| variable_dlc.dbc | `61311d236f77ca78…` | 2 | 877 | 2467 | all equal |
+| vehicle.dbc | `55692e14309ed8dd…` | 217 | 94506 | 143721 | all equal |
+| vframeformat_int.dbc | `7836f2b2ba2b0333…` | 2 | 857 | 813 | all equal |
+| synthetic.dbc | `e8b96b806254c16d…` | 78 | 51849 | 252786 | all equal |
+| j1939_utf8.dbc | `5e49ed159863089f…` | 545 | 134228 | 771069 | all equal |
+
+Not yet checked: a decoded export from a Vector tool for the same file and recording; Motorola signals against a real
+recording; the `SG_MUL_VAL_` rule where ours differs from cantools.
+
+## Database set and project file (web/dbset.ts, web/project.ts)
+
+These are the tool's own design, not a sourced format, so there is no reference to compare with: they are covered by the
+hand-written tests `dbset.test.ts` and `project.test.ts` (clash kinds, the test for identical definitions, priority and
+choices keyed by SHA-256 and file name; the project file's layout, refusal of other kinds and newer versions, SHA-256
+fed in pieces against known values and the browser's own function, base64, matching of files by SHA-256). Not yet
+checked: the clash dialog, saving and loading a project and the "open these files again" list in browsers other than
+headless Chrome and on phones.
+
+Independent check of the database parts (parser, decoder, database set): in progress.
 
 ## Fixes
 

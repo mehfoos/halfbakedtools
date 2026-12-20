@@ -1,28 +1,34 @@
 # CAN data analysis
 
-Open CAN bus log files in the browser and look through every frame, without uploading them. Later phases add database
-(DBC) decoding, J1939, plots and conversion.
+Open CAN bus log files in the browser and look through every frame, without uploading them, and decode signals with
+DBC databases. Later phases add J1939, plots and conversion.
 
 ## Status and next (20 Dec 2026)
 
-- **Built, not yet live:** phase 1 (tool folder, security policy and its test, background worker, frame store with
-  chunk index, readers for Vector ASC, PEAK TRC and candump logs, classic CAN and CAN FD, trace in time order and one
-  row per identifier, with filters by identifier, channel, type, direction and time) and phase 2 (Vector BLF reader,
-  with counts of the object types it skips). Waiting for the owner's approval of a rendered preview (desktop and
-  phone) before visitors see it.
+- **Live:** phases 1 and 2 (main 7469cf6, 20 Dec 2026): tool folder, security policy and its test, background worker,
+  frame store with chunk index, readers for Vector ASC, PEAK TRC, Vector BLF and candump logs (classic CAN and CAN FD),
+  trace in time order and one row per identifier, with filters by identifier, channel, type, direction and time.
+- **Built and committed locally, not yet live (phase 3, commits 4317345 to 92e4842):** DBC decoding: the DBC parser
+  (`dbc.ts`), the signal decoder with Intel and Motorola layouts, signed and floating-point signals, scaling, value
+  tables and simple and extended multiplexing (`decode.ts`), the database set with clash finding and choices
+  (`dbset.ts`), the Databases and Channels panels, signals in the trace rows, and the project file that saves settings
+  (`project.ts`). Waiting for its independent check, then it goes live.
 - **Checks:** every reader compared frame by frame with python-can 4.7.0 on python-can's sample files and on larger
   made-up files; all differences explained (`VERIFICATION.md`). Independent check of the readers against their
-  sources: done 20 Dec 2026, all findings fixed and re-checked. No file from a current Vector, PEAK or Kvaser tool
-  read yet; the owner can test from about January 2027 (D2). Browsers: headless Chrome only.
+  sources: done 20 Dec 2026, all findings fixed and re-checked. The DBC parser and decoder compared with cantools
+  46.0.0 (92 DBC files, 1.3 million signal values): no differences apart from those explained in `VERIFICATION.md`.
+  Independent check of the database parts: in progress. No file from a current Vector, PEAK or Kvaser tool read yet,
+  and no DBC with a recording from the same device; the owner can test from about January 2027 (D2). Browsers:
+  headless Chrome only.
 - **Open questions:** ASC `timestamps relative` with status or statistics lines between frames (do they count in
   the running sum?); TRC and BLF start times have no time zone; the bits of BRS and ESI in BLF type 104 (sources
-  disagree). See `DECISIONS.md`.
-- **Next phases (plan):** 3 DBC decoding (with the project file that saves settings), 4 J1939 (identifier fields,
-  matching modes, transport reassembly, address claims, DM1 and DM2), 5 plots and playback, 6 convert (CSV, XLSX and
-  writers for ASC, TRC, BLF and candump), 7 diagnostics, 8 calculated signals, 9 several files and large files
-  (alignment, read-on-demand under the memory budget, opt-in on-device cache), 10 more formats (CSV import, MF4,
-  Kvaser KME, ETP, J1939 on CAN FD) and an offline copy, 11 live adapters. Phases 4, 5 and 6 can come in any order
-  after 3.
+  disagree); where `SG_MUL_VAL_` ranges and the `m<k>` of the `SG_` line would disagree (this tool follows the
+  ranges). See `DECISIONS.md`.
+- **Next phases (plan):** 4 J1939 (identifier fields, matching modes, transport reassembly, address claims, DM1 and
+  DM2), 5 plots and playback, 6 convert (CSV, XLSX and writers for ASC, TRC, BLF and candump), 7 diagnostics, 8
+  calculated signals, 9 several files and large files (alignment, read-on-demand under the memory budget, opt-in
+  on-device cache), 10 more formats (CSV import, MF4, Kvaser KME, ETP, J1939 on CAN FD) and an offline copy, 11 live
+  adapters. Phases 4, 5 and 6 can come in any order after 3.
 
 ## Files and how the parts fit
 
@@ -49,6 +55,12 @@ Everything is in `web/`, flat, with tests beside the code (`*.test.ts`).
 - `main.ts`, `style.css`: the page (Files panel, trace grid, detail panel); it draws only the rows on screen.
 - `csp.ts`: the security policy (no connections at all); `privacy.test.ts` checks the policy and that no code can
   send data or start a worker from a web address.
+- Databases: `dbtypes.ts` (the shared types: `Database`, `DbMessage`, `DbSignal`, `DecodedSignal`), `dbc.ts`
+  (`parseDbc`: DBC text to `Database`, following cantools, problems listed with line numbers), `decode.ts`
+  (`decodeMessage`, `extractRaw`: bytes to raw and physical values, following cantools), `dbset.ts` (databases per
+  channel, one lookup per channel, clashes and the user's choices, keyed by SHA-256 and file name), `project.ts` (the
+  project file, and SHA-256 fed in pieces), `ui-db.ts` and `ui-project.ts` (the Databases, Channels and Project
+  panels), `ui-common.ts`.
 - `pages/index.astro`: the tool page; `pages/methods.astro`: methods and limits.
 - `references.json`: sources, in citation order. `DECISIONS.md`: decisions with reasons. `VERIFICATION.md`: checks.
 
@@ -70,7 +82,10 @@ that feeding a fixture in one piece, byte by byte, and split at every position g
 The comparisons with python-can in `VERIFICATION.md` are run outside the repository: python-can 4.7.0 reads each
 file, a small Node script reads it with this tool's reader, and a script compares every frame. Third-party sample
 files (python-can's test data, vector_blf's binlog test files) are never committed or copied into the repository
-(owner decision D10); only their names, SHA-256 checksums and results are recorded. The public J1939 DBC chosen for
-later checks (`j1939_utf8.dbc` from the Haskell package ecu 0.0.8) is never saved in the repository either (D4). To
+(owner decision D10); only their names, SHA-256 checksums and results are recorded. The public J1939 DBC used in
+the DBC checks (`j1939_utf8.dbc` from the Haskell package ecu 0.0.8) is never saved in the repository either (D4). To
 repeat a run: get python-can at commit 81c2712 (or `pip install python-can==4.7.0`) and vector_blf at commit
 3512fc2, check the files' SHA-256 against `VERIFICATION.md`, and compare the fields listed there.
+For the database checks, get cantools at commit 0d07870 (or `pip install cantools==46.0.0`), load each DBC file with
+it and with `parseDbc`, and compare the fields listed in `VERIFICATION.md`; decode the same frames with
+`Message.decode(...)` and `decodeMessage`.

@@ -155,6 +155,91 @@
       ]
     },
     {
+      "id": "cantools-dbc",
+      "pre": "E. Moqvist and contributors,",
+      "title": "dbc_loader.py",
+      "style": "quoted",
+      "post": "cantools, commit 0d07870 (version 46.0.0 used for the checking runs).",
+      "url": "https://raw.githubusercontent.com/cantools/cantools/0d07870c353312d8bbb9d7b0fc271c1e999ac286/src/cantools/database/can/formats/dbc/dbc_loader.py",
+      "licence": "MIT (followed closely; its copyright notice is kept in the code)",
+      "usedFor": "The DBC grammar and tokeniser (lines 208-427), loading of messages, signals, comments, attributes, value tables, floats and multiplexing (lines 453-1511); the reference parser in the checking run",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_cantools_dbc-loader-py_0d07870.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cantools-init",
+      "pre": "E. Moqvist and contributors,",
+      "title": "database/__init__.py",
+      "style": "quoted",
+      "post": "cantools, commit 0d07870 (version 46.0.0 used for the checking runs).",
+      "url": "https://raw.githubusercontent.com/cantools/cantools/0d07870c353312d8bbb9d7b0fc271c1e999ac286/src/cantools/database/__init__.py",
+      "licence": "MIT (followed closely; its copyright notice is kept in the code)",
+      "usedFor": "The default text encoding of DBC files, Windows-1252 (lines 51-66)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_cantools_database-init-py_0d07870.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cantools-utils",
+      "pre": "E. Moqvist and contributors,",
+      "title": "database/utils.py",
+      "style": "quoted",
+      "post": "cantools, commit 0d07870 (version 46.0.0 used for the checking runs).",
+      "url": "https://raw.githubusercontent.com/cantools/cantools/0d07870c353312d8bbb9d7b0fc271c1e999ac286/src/cantools/database/utils.py",
+      "licence": "MIT (followed closely; its copyright notice is kept in the code)",
+      "usedFor": "Start bit conventions for Intel and Motorola signals (start_bit, line 63; sawtooth_to_network_bitnum, line 374), dropping of signals a short frame cannot hold (decode_data, lines 183-196), float formats (line 261)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_cantools_database-utils-py_0d07870.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cantools-conversion",
+      "pre": "E. Moqvist and contributors,",
+      "title": "database/conversion.py",
+      "style": "quoted",
+      "post": "cantools, commit 0d07870 (version 46.0.0 used for the checking runs).",
+      "url": "https://raw.githubusercontent.com/cantools/cantools/0d07870c353312d8bbb9d7b0fc271c1e999ac286/src/cantools/database/conversion.py",
+      "licence": "MIT (followed closely; its copyright notice is kept in the code)",
+      "usedFor": "Scaling: physical = raw x factor + offset, with exact integer arithmetic for whole-number factor and offset (lines 50-65, 125-199), value-table text (lines 243-255)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_cantools_database-conversion-py_0d07870.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cantools-message",
+      "pre": "E. Moqvist and contributors,",
+      "title": "database/can/message.py",
+      "style": "quoted",
+      "post": "cantools, commit 0d07870 (version 46.0.0 used for the checking runs).",
+      "url": "https://raw.githubusercontent.com/cantools/cantools/0d07870c353312d8bbb9d7b0fc271c1e999ac286/src/cantools/database/can/message.py",
+      "licence": "MIT (followed closely; its copyright notice is kept in the code)",
+      "usedFor": "Which signals are present under multiplexing (_create_codec, lines 147-214; _decode, lines 994-1036); the reference decoder in the checking run",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_cantools_message-py_0d07870.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "rfc1950",
       "pre": "P. Deutsch and J.-L. Gailly,",
       "title": "ZLIB Compressed Data Format Specification version 3.3",
