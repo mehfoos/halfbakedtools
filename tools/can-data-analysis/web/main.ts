@@ -601,6 +601,7 @@ drop.addEventListener("dragover", (e) => { e.preventDefault(); drop.classList.ad
 drop.addEventListener("dragleave", () => drop.classList.remove("over"));
 drop.addEventListener("drop", (e) => {
   e.preventDefault();
+  e.stopPropagation();   // the page-wide handler below would add the same files again
   drop.classList.remove("over");
   if (e.dataTransfer?.files.length) addFiles(e.dataTransfer.files);
 });
