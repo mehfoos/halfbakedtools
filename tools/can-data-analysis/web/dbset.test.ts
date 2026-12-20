@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  buildDbSet, dbKey, splitDbKey, emptyChoices, signalBits, decodeResolution, nameMatches, matchKey, defKey, dbStem,
+  buildDbSet, dbKey, splitDbKey, emptyChoices, signalBits, decodeResolution, nameMatches, matchKey, defKey, dbStem, idFits,
 } from "./dbset.ts";
 import type { DbRef, Choices, Decoder } from "./dbset.ts";
 import type { Database, DbMessage, DbSignal } from "./dbtypes.ts";
@@ -178,4 +178,53 @@ test("message name filter test", () => {
   assert.ok(nameMatches(set.resolve("c", 0x100, false), "enginedata"), "a clash matches on its definitions' names");
   assert.ok(!nameMatches(null, "x"));
   assert.equal(matchKey("whole", 0x100, true) !== matchKey("whole", 0x100, false), true);
+});
+
+// ---- Independent check of the database parts, 20 Dec 2026 ---------------------------------------------------------
+
+test("F1: a message whose identifier is too wide for its frame type is never matched to a frame", () => {
+  // 0x40000001 (29-bit) would match frame 0x1 once cut to 29 bits; 0x20000100 (11-bit) would match 29-bit 0x100.
+  const W = db("wide.dbc", "f", [msg(0x40000001, "Wide", [sig("w", 0, 8)], 3, true), msg(0x20000100, "Wide11", [sig("v", 0, 8)], 5), msg(0x7ff, "Ok", [sig("o", 0, 8)], 7)]);
+  const set = buildDbSet([W], ["c"], {}, emptyChoices());
+  assert.equal(set.groups[0].outOfRange, 2);
+  assert.equal(set.resolve("c", 0x1, true), null);
+  assert.equal(set.resolve("c", 0x100, true), null);
+  assert.equal(set.resolve("c", 0x40000001, true), null, "a frame identifier that cannot exist finds nothing either");
+  assert.equal(set.resolve("c", 0x7ff, false)!.label, "Ok");
+  assert.ok(idFits(0x1fffffff, true) && !idFits(0x20000000, true) && idFits(0x7ff, false) && !idFits(0x800, false));
+});
+
+test("F12: decode with both, two different files of the same name: the SHA-256 keeps their names apart", () => {
+  const B1 = db("b.dbc", "c", [msg(0x10, "Msg", [sig("x", 0, 8)], 3)]);
+  const B2 = db("b.dbc", "d", [msg(0x10, "Msg", [sig("x", 0, 8, { factor: 2, factorText: "2" })], 3)]);
+  const g0 = buildDbSet([B1, B2], ["c"], {}, emptyChoices()).groups[0];
+  const set = buildDbSet([B1, B2], ["c"], {}, { messages: { [g0.different[0].key]: { both: true } }, priority: {} });
+  const parts = decodeResolution(set.resolve("c", 0x10, false)!, new Uint8Array([1]), 1, (m) => m.signals.map((s) => ({ name: s.name, raw: "1", phys: s.factor, unit: "" })))!;
+  assert.deepEqual(parts.map((p) => p.signals.map((s) => [s.name, s.phys])), [[["b#cccccccc.x", 1]], [["b#dddddddd.x", 2]]]);
+});
+
+test("F13: a priority list naming none of the group's databases sets no order", () => {
+  const g0 = buildDbSet([A, B], ["c"], {}, emptyChoices()).groups[0];
+  const set = buildDbSet([A, B], ["c"], {}, { messages: {}, priority: { [g0.key]: ["0".repeat(64) + " gone.dbc"] } });
+  assert.equal(set.groups[0].priority, null);
+  assert.equal(set.resolve("c", 0x100, false)!.kind, "clash");
+  assert.equal(set.unresolved, 1);
+});
+
+test("F15: definitions that differ in a long name or frame format are not identical", () => {
+  const m1 = msg(0x1, "M", [sig("s", 0, 8)], 1);
+  assert.notEqual(defKey(m1), defKey(msg(0x1, "M", [sig("s", 0, 8, { longName: "Signal_s_long" })], 1)));
+  assert.notEqual(defKey(m1), defKey({ ...m1, frameFormat: "ExtendedCAN" }));
+  assert.notEqual(defKey(m1), defKey({ ...m1, longName: "Message_M_long" }));
+  assert.equal(defKey(m1), defKey({ ...m1 }));
+});
+
+test("long message names: the trace shows SystemMessageLongSymbol, the filter finds both names", () => {
+  const L = db("long.dbc", "a", [{ ...msg(0x10, "Short_cut_name", [sig("x", 0, 8)], 3), longName: "A_message_name_longer_than_32_characters" }]);
+  const set = buildDbSet([L], ["c"], {}, emptyChoices());
+  const r = set.resolve("c", 0x10, false)!;
+  assert.equal(r.label, "A_message_name_longer_than_32_characters");
+  assert.ok(nameMatches(r, "short_cut") && nameMatches(r, "longer_than"));
+  const parts = decodeResolution(r, new Uint8Array([1]), 1, (m) => m.signals.map((s) => ({ name: s.name, raw: "1", phys: 1, unit: "" })))!;
+  assert.deepEqual([parts[0].msgName, parts[0].msgLongName], ["Short_cut_name", "A_message_name_longer_than_32_characters"]);
 });

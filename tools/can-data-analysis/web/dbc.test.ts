@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { parseDbc } from "./dbc.ts";
+import { decodeMessage } from "./decode.ts";
+import { readFileSync } from "node:fs";
 import type { Database, DbSignal } from "./dbtypes.ts";
 
 // All fixtures are written by hand here. Expected values are typed by hand from the DBC text.
@@ -341,10 +343,17 @@ test("dbc: broken lines are reported and the rest is still read", () => {
   assert.equal(db.messages[2].attrs["E"], "b"); // same identifier: both get it, as in cantools
 });
 
-test("dbc: identifiers out of range are kept and reported", () => {
-  const db = parseDbc(cp1252("BO_ 2048 Std: 8 N\nBO_ 4294967295 Ext: 8 N\nBO_ 2047 Ok: 8 N\n"), "r.dbc");
-  assert.deepEqual(kinds(db), ["1 identifier out of range", "2 identifier out of range"]);
-  assert.deepEqual(db.messages.map((m) => [m.id, m.ext]), [[2048, false], [0x7fffffff, true], [2047, false]]);
+test("dbc: identifiers out of range are reported and left out (check F1)", () => {
+  // 2048 needs 12 bits (11-bit frame); 4294967295 = 0x80000000 + 0x7FFFFFFF needs 31 bits (29-bit frame);
+  // 3221225473 = 0x80000000 + 0x40000001. Kept, they would be matched to frames 0x000, 0x1FFFFFFF and 0x1 once the
+  // extra bits were cut off. A CM_ for one of them is not "for an unknown message".
+  const db = parseDbc(cp1252('BO_ 2048 Std: 8 N\nBO_ 4294967295 Ext: 8 N\nBO_ 2047 Ok: 8 N\nBO_ 3221225473 W: 8 N\nCM_ BO_ 2048 "x";\n'), "r.dbc");
+  assert.deepEqual(kinds(db), [
+    "1 identifier out of range: message not used",
+    "2 identifier out of range: message not used",
+    "4 identifier out of range: message not used",
+  ]);
+  assert.deepEqual(db.messages.map((m) => [m.id, m.ext]), [[2047, false]]);
 });
 
 test("dbc: node long names replace short names (SystemNodeLongSymbol), VFrameFormat as INT", () => {
@@ -411,4 +420,190 @@ test("dbc: garbage gives problems, not a hang; problems are capped with a count 
   const many = parseDbc(cp1252('SG_ x : 1|2@1+ (1,0) [0|0] "" X\n'.repeat(6000)), "many.dbc");
   assert.equal(many.problems.length, 5001);
   assert.deepEqual(many.problems[5000], { line: 0, kind: "more problems not listed", text: "1000 more problems not listed" });
+});
+
+// ---- Independent check of the database parts, 20 Dec 2026 (findings F1 to F17): one test per finding ----------
+
+const H = 'VERSION ""\nBU_: A\n';
+const parse = (body: string) => parseDbc(cp1252(H + body), "t.dbc");
+/** Decodes hex bytes with message k: "name=raw" or "name=NA [note]" per signal. */
+const show = (db: Database, hex: string, k = 0) => {
+  const d = new Uint8Array(hex.length / 2).map((_, i) => parseInt(hex.slice(2 * i, 2 * i + 2), 16));
+  return decodeMessage(db.messages[k], d, d.length).map((v) => `${v.name}=${v.raw === "" ? "NA" : v.raw}${v.note ? ` [${v.note}]` : ""}`);
+};
+
+test("dbc F2: a damaged multiplexor line leaves its SG_MUL_VAL_ signals with no value and a note, never tied to another", () => {
+  // S2's line has no sign after @1, so it cannot be read. X belongs to S2 (SG_MUL_VAL_); without the fix it fell back
+  // to m1 of the only multiplexor left, S1, and was decoded when S1 = 1.
+  const db = parse([
+    "BO_ 1 M: 8 A",                                        // 3
+    ' SG_ S1 M : 0|4@1+ (1,0) [0|0] "" A',                 // 4
+    ' SG_ S2 M : 4|4@1 (1,0) [0|0] "" A',                  // 5 damaged
+    ' SG_ X m1 : 8|8@1+ (1,0) [0|0] "" A',                 // 6
+    "SG_MUL_VAL_ 1 X S2 1-1;",                             // 7
+  ].join("\n") + "\n");
+  assert.deepEqual(kinds(db), ["5 bad SG_ line", "7 SG_MUL_VAL_ names an unknown multiplexor"]);
+  assert.deepEqual(sig(db, "M", "X").muxRanges, [{ selector: "S2", ranges: [[1, 1]] }]);
+  // Byte 0 = 0x01: S1 = 1 (low nibble). X is listed with no value either way.
+  const note = "its multiplexor S2 is not in the database: presence not known";
+  assert.deepEqual(show(db, "01ee"), ["S1=1", `X=NA [${note}]`]);
+  assert.deepEqual(show(db, "10ee"), ["S1=0", `X=NA [${note}]`]);
+});
+
+test("dbc F4: m<k>M with no SG_MUL_VAL_ in a message with two multiplexors is reported and noted", () => {
+  const db = parse([
+    "BO_ 1 M: 8 A",                                        // 3
+    ' SG_ Top M : 0|8@1+ (1,0) [0|0] "" A',                // 4
+    ' SG_ Mid m1M : 8|8@1+ (1,0) [0|0] "" A',              // 5
+    ' SG_ Leaf m2 : 16|8@1+ (1,0) [0|0] "" A',             // 6
+  ].join("\n") + "\n");
+  assert.deepEqual(kinds(db), ["5 multiplexed signal without a multiplexor", "6 multiplexed signal without a multiplexor"]);
+  const note = "marked as multiplexed, but the message has no single multiplexor: decoded in every frame";
+  assert.deepEqual(show(db, "010200"), ["Top=1", `Mid=2 [${note}]`, `Leaf=0 [${note}]`]);
+});
+
+test("dbc F5: SG_MUL_VAL_ naming the signal itself, or with a range upside down, is reported and not used", () => {
+  const db = parse([
+    "BO_ 1 M: 8 A",                                        // 3
+    ' SG_ Sel M : 0|8@1+ (1,0) [0|0] "" A',                // 4
+    ' SG_ X m1 : 8|8@1+ (1,0) [0|0] "" A',                 // 5
+    "SG_MUL_VAL_ 1 Sel Sel 0-3;",                          // 6
+    "SG_MUL_VAL_ 1 X Sel 7-3;",                            // 7
+  ].join("\n") + "\n");
+  assert.deepEqual(kinds(db), ["6 SG_MUL_VAL_ names the signal itself: not used", "7 SG_MUL_VAL_ range upside down: not used"]);
+  assert.equal(sig(db, "M", "Sel").muxRanges, undefined);
+  assert.equal(sig(db, "M", "X").muxRanges, undefined);
+  // Sel is in every frame (as cantools); X follows its m1.
+  assert.deepEqual(show(db, "0122"), ["Sel=1", "X=34"]);
+  assert.deepEqual(show(db, "0522"), ["Sel=5"]);
+});
+
+test("dbc F6: an m<k> value outside the signal's own SG_MUL_VAL_ ranges is reported", () => {
+  const db = parse([
+    "BO_ 1 M: 8 A",                                        // 3
+    ' SG_ Sel M : 0|8@1+ (1,0) [0|0] "" A',                // 4
+    ' SG_ X m3 : 8|8@1+ (1,0) [0|0] "" A',                 // 5
+    ' SG_ Y m6 : 16|8@1+ (1,0) [0|0] "" A',                // 6 inside its range: no problem
+    "SG_MUL_VAL_ 1 X Sel 5-7;",
+    "SG_MUL_VAL_ 1 Y Sel 5-7;",
+  ].join("\n") + "\n");
+  assert.deepEqual(kinds(db), ["5 m<k> value outside its SG_MUL_VAL_ ranges"]);
+  // The ranges decide (stated difference from cantools, which would also show X at 3).
+  assert.deepEqual(show(db, "03aabb"), ["Sel=3"]);
+  assert.deepEqual(show(db, "05aabb"), ["Sel=5", "X=170", "Y=187"]);
+});
+
+test("dbc F7: a signal outside the message's length is reported; its values say so", () => {
+  // Message of 1 byte. a: Intel 8|8 needs byte 1. b: Intel 4|8 needs bytes 0..1. m: Motorola 7|8 is byte 0 (fits).
+  // c: Motorola 6|8 runs from byte 0 bit 6 into byte 1 bit 7.
+  const db = parse([
+    "BO_ 1 M: 1 A",                                        // 3
+    ' SG_ a : 8|8@1+ (1,0) [0|0] "" A',                    // 4
+    ' SG_ b : 4|8@1+ (1,0) [0|0] "" A',                    // 5
+    ' SG_ m : 7|8@0+ (1,0) [0|0] "" A',                    // 6
+    ' SG_ c : 6|8@0+ (1,0) [0|0] "" A',                    // 7
+  ].join("\n") + "\n");
+  assert.deepEqual(kinds(db), ["4 signal outside the message length", "5 signal outside the message length", "7 signal outside the message length"]);
+  const beyond = "beyond the message's length in the database (1 bytes)";
+  // A 2-byte frame: 11 22. b = bits 4..11 = 0x2 << 4 | 0x1 = 0x21 = 33; c = byte 0 bits 6..0 then byte 1 bit 7:
+  // 0010001 then 0 = 0x22 = 34.
+  assert.deepEqual(show(db, "1122"), ["a=34 [" + beyond + "]", "b=33 [" + beyond + "]", "m=17", "c=34 [" + beyond + "]"]);
+  assert.deepEqual(show(db, "11"), [`a=NA [frame shorter than the signal; ${beyond}]`, `b=NA [frame shorter than the signal; ${beyond}]`, "m=17", `c=NA [frame shorter than the signal; ${beyond}]`]);
+});
+
+test("dbc F10: a text in quotes with no closing quote does not swallow the lines after it", () => {
+  const db = parse([
+    "BO_ 1 M: 8 A",                                        // 3
+    ' SG_ a : 0|8@1+ (1,0) [0|0] "km/h A',                 // 4 closing quote missing
+    ' SG_ b : 8|8@1+ (1,0) [0|0] "rpm" A',                 // 5
+    ' SG_ c : 16|8@1+ (1,0) [0|0] "V" A',                  // 6
+    "BO_ 2 N: 8 A",                                        // 7
+    ' SG_ d : 0|8@1+ (1,0) [0|0] "x" A',                   // 8
+    'VAL_ 2 d 0 "zero 1 "one";',                           // 9 closing quote missing in a value text
+    "BO_ 3 O: 8 A",                                        // 10
+    'CM_ BO_ 3 "a comment over two lines,',                // 11 comments may hold keyword lines
+    'BO_ 4 is still the comment";',                        // 12
+  ].join("\n") + "\n");
+  assert.deepEqual(kinds(db), [
+    "4 text in quotes runs over a keyword line: closing quote may be missing",
+    "9 text in quotes runs over a keyword line: closing quote may be missing",
+  ]);
+  assert.deepEqual(db.messages.map((m) => [m.name, m.signals.map((s) => `${s.name} ${s.unit}`)]),
+    [["M", ["b rpm", "c V"]], ["N", ["d x"]], ["O", []]]);
+  assert.equal(db.messages[2].comment, "a comment over two lines,\nBO_ 4 is still the comment");
+});
+
+test("dbc F11: more text after an SG_ line's receivers spoils that line only, not the message's later signals", () => {
+  const db = parse([
+    "BO_ 1 M: 8 A",                                        // 3
+    ' SG_ s : 0|8@1+ (1,0) [0|0] "" A B C D,',             // 4 extra words
+    ' SG_ t : 8|8@1+ (1,0) [0|0] "" A',                    // 5
+    ' SG_ u : 16|8@1+ (1,0) [0|0] "" A,B',                 // 6 a proper list
+  ].join("\n") + "\n");
+  assert.deepEqual(kinds(db), ["4 bad SG_ line"]);
+  assert.deepEqual(db.messages[0].signals.map((s) => [s.name, s.receivers]), [["t", ["A"]], ["u", ["A", "B"]]]);
+});
+
+test("dbc F14: multiplexor values above 2^53 are reported, as they cannot be compared exactly", () => {
+  const db = parse([
+    "BO_ 1 M: 16 A",                                       // 3
+    ' SG_ S1 M : 0|64@1+ (1,0) [0|0] "" A',                // 4
+    ' SG_ X m9007199254740993 : 64|8@1+ (1,0) [0|0] "" A', // 5 2^53 + 1
+    ' SG_ Y m1 : 72|8@1+ (1,0) [0|0] "" A',                // 6
+    "SG_MUL_VAL_ 1 Y S1 1-9007199254740993;",              // 7
+  ].join("\n") + "\n");
+  assert.deepEqual(kinds(db), ["5 multiplexor value above 2^53: signal not used", "7 SG_MUL_VAL_ value above 2^53: not used"]);
+  assert.deepEqual(db.messages[0].signals.map((s) => s.name), ["S1", "Y"]);
+  // S1 = 2^53 (bytes 0..7 little-endian: 00 00 00 00 00 00 20 00): X is not there to be shown wrongly; Y follows m1.
+  assert.deepEqual(show(db, "000000000000200022"), ["S1=9007199254740992"]);
+  assert.deepEqual(show(db, "0100000000000000aabb"), ["S1=1", "Y=187"]);
+});
+
+test("dbc F17: where the reader is stricter than cantools: byte order other than 0 or 1, marker words other than M, m<k>, m<k>M", () => {
+  const db = parse([
+    "BO_ 1 M: 8 A",                                        // 3
+    ' SG_ a : 0|8@2+ (1,0) [0|0] "" A',                    // 4 cantools: Intel
+    ' SG_ b xM : 8|8@1+ (1,0) [0|0] "" A',                 // 5 cantools: a multiplexor
+    ' SG_ c : 16|8@1+ (1,0) [0|0] "" A',                   // 6
+  ].join("\n") + "\n");
+  assert.deepEqual(kinds(db), ["4 bad SG_ line", "5 bad SG_ line"]);
+  assert.deepEqual(db.messages[0].signals.map((s) => s.name), ["c"]);
+  const methods = readFileSync(new URL("../pages/methods.astro", import.meta.url), "utf8");
+  assert.match(methods, /Where it is stricter: [^\n]*<code>@2<\/code>[^\n]*<code>xM<\/code>/);
+  assert.match(methods, /<code>xM<\/code>/);
+});
+
+test("dbc F16: cantools' licence is shipped in full and named in the files that follow cantools", () => {
+  const lic = readFileSync(new URL("../public/licenses/cantools-LICENSE.txt", import.meta.url), "utf8");
+  assert.match(lic, /^The MIT License \(MIT\)\n\nCopyright \(c\) 2015-2019 Erik Moqvist\n/);
+  assert.match(lic, /The above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software\./);
+  assert.match(lic, /THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND/);
+  for (const f of ["dbc.ts", "decode.ts"]) {
+    const head = readFileSync(new URL(`./${f}`, import.meta.url), "utf8").slice(0, 3000);
+    assert.match(head, /Copyright \(c\) 2015-2019 Erik Moqvist\n/, f);
+    assert.match(head, /public\/licenses\/cantools-LICENSE\.txt/, f);
+  }
+  const methods = readFileSync(new URL("../pages/methods.astro", import.meta.url), "utf8");
+  assert.match(methods, /tools\/can-data-analysis\/licenses\/cantools-LICENSE\.txt/);
+});
+
+test("dbc: an unreadable SG_ line that may be a multiplexor is reported when m<k> signals follow the single one left", () => {
+  // Sel2's byte order @3 makes its line unreadable. Without it, Sel is the only multiplexor and Y (meant for Sel2,
+  // perhaps) follows Sel: the file cannot say, so the message gets a problem.
+  const db = parse([
+    "BO_ 1 M: 8 A",                                        // 3
+    ' SG_ Sel M : 0|8@1+ (1,0) [0|0] "" A',                // 4
+    ' SG_ X m1 : 8|8@1+ (1,0) [0|0] "" A',                 // 5
+    ' SG_ Sel2 M : 16|8@3+ (1,0) [0|0] "" A',              // 6
+    ' SG_ Y m2 : 24|8@1+ (1,0) [0|0] "" A',                // 7
+    "BO_ 2 N: 8 A",                                        // 8
+    ' SG_ Sel M : 0|8@1+ (1,0) [0|0] "" A',                // 9
+    ' SG_ Z m1 : 8|8@1+ (1,0) [0|0] "" A',                 // 10
+    ' SG_ W : 16|8@1+ (1,0 [0|0] "" A',                    // 11 unreadable, but it had no marker
+  ].join("\n") + "\n");
+  assert.deepEqual(kinds(db), [
+    "3 an unreadable SG_ line may be a multiplexor: m<k> signals may follow the wrong one",
+    "6 bad SG_ line",
+    "11 bad SG_ line",
+  ]);
 });

@@ -300,3 +300,58 @@ test("decode: a physical value beyond the 64-bit float range is not shown", () =
   assert.equal(d.phys, null);
   assert.match(d.note ?? "", /beyond the 64-bit float range/);
 });
+
+// ---- Independent check of the database parts, 20 Dec 2026 ---------------------------------------------------------
+
+test("decode F3: a start bit of 2^31 or more is not cut to 32 bits", () => {
+  // 4294967296 = 2^32: with 32-bit >> and & it became bit 0 and read byte 0 (0x11 = 17). It needs byte 2^29.
+  const data = bytes(0x11, 0x22, 0x33, 0x44, 0x55, 0x66, 0x77, 0x88);
+  for (const s of [
+    sig({ name: "a", startBit: 4294967296, length: 8 }),
+    sig({ name: "b", startBit: 2147483656, length: 8 }),
+    sig({ name: "c", startBit: 4294967303, length: 8, byteOrder: "motorola" }),
+  ]) {
+    assert.equal(extractRaw(s, data, 8), null, s.name);
+    const d = decodeMessage(msg([s], 8), data, 8)[0];
+    assert.equal(d.raw, "");
+    assert.equal(d.phys, null);
+    assert.match(d.note ?? "", /^frame shorter than the signal/);
+  }
+});
+
+test("decode F8: a whole-number result above 2^53 from a non-integer factor carries a note", () => {
+  // SG_ S : 7|56@0- (1.5,0). Motorola from byte 0 bit 7 for 56 bits = bytes 0..6 big-endian: 0x18D55CCBFB0A6A =
+  // 6989993976990314 (top bit 0: positive). Exact physical value 6989993976990314 x 1.5 = 10484990965485471; the
+  // nearest 64-bit float is 10484990965485472, as cantools gives.
+  const s = sig({ name: "S", startBit: 7, length: 56, byteOrder: "motorola", signed: true, factor: 1.5, factorText: "1.5" });
+  const d = one(s, bytes(0x18, 0xd5, 0x5c, 0xcb, 0xfb, 0x0a, 0x6a, 0));
+  assert.deepEqual(d, { name: "S", raw: "6989993976990314", phys: 10484990965485472, unit: "", note: "physical value above 2^53: may be rounded" });
+  // Below 2^53 there is no note.
+  assert.equal(one(s, bytes(0, 0, 0, 0, 0, 0, 3, 0)).note, undefined);
+});
+
+test("decode F2: a signal whose multiplexor is missing is listed with no value and a note; so are the signals under it", () => {
+  // X is selected by S2 (not in the message), Y by X, Z by S1 = 1; W names itself.
+  const m = msg([
+    sig({ name: "S1", startBit: 0, length: 4, mux: { selector: true, when: null } }),
+    sig({ name: "X", startBit: 8, length: 8, mux: { selector: true, when: 1 }, muxRanges: [{ selector: "S2", ranges: [[1, 1]] }] }),
+    sig({ name: "Y", startBit: 16, length: 8, mux: { selector: false, when: 2 }, muxRanges: [{ selector: "X", ranges: [[2, 2]] }] }),
+    sig({ name: "Z", startBit: 24, length: 8, mux: { selector: false, when: 1 }, muxRanges: [{ selector: "S1", ranges: [[1, 1]] }] }),
+    sig({ name: "W", startBit: 32, length: 8, mux: { selector: false, when: 1 }, muxRanges: [{ selector: "W", ranges: [[1, 1]] }] }),
+  ]);
+  const r = decodeMessage(m, bytes(1, 2, 3, 4, 5, 0, 0, 0), 8);
+  assert.deepEqual(r.map((v) => [v.name, v.raw, v.phys, v.note]), [
+    ["S1", "1", 1, undefined],
+    ["X", "", null, "its multiplexor S2 is not in the database: presence not known"],
+    ["Y", "", null, "the presence of its multiplexor X is not known, so neither is its own"],
+    ["Z", "4", 4, undefined],
+    ["W", "", null, "named as its own multiplexor: presence not known"],
+  ]);
+  // A condition known to fail wins over one that is not known: with S1 = 0, a signal needing S1 = 1 and S2 is absent.
+  const m2 = msg([
+    sig({ name: "S1", startBit: 0, length: 4, mux: { selector: true, when: null } }),
+    sig({ name: "V", startBit: 8, length: 8, mux: { selector: false, when: 1 }, muxRanges: [{ selector: "S2", ranges: [[1, 1]] }, { selector: "S1", ranges: [[1, 1]] }] }),
+  ]);
+  assert.deepEqual(decodeMessage(m2, bytes(0, 9), 2).map((v) => v.name), ["S1"]);
+  assert.deepEqual(decodeMessage(m2, bytes(1, 9), 2).map((v) => [v.name, v.raw]), [["S1", "1"], ["V", ""]]);
+});

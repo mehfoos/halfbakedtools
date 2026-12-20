@@ -4,9 +4,12 @@
 //   src/cantools/database/can/formats/dbc/dbc_loader.py  (tokeniser: lines 208-301, grammar: 303-427,
 //   loading: 453-1511) and src/cantools/database/can/formats/utils.py (num, parse_int);
 //   default text encoding cp1252 from src/cantools/database/__init__.py:51-66.
-//   cantools is Copyright (c) 2015-2019 Erik Moqvist, MIT licence: "Permission is hereby granted, free of charge,
-//   to any person obtaining a copy of this software ... The above copyright notice and this permission notice shall
-//   be included in all copies or substantial portions of the Software."
+//   Parts of this file are a close port of that code (the tokeniser, the grammar, the keyword list, the VFrameFormat
+//   table), so cantools' copyright and permission notice apply to them:
+//     Copyright (c) 2015-2019 Erik Moqvist
+//     Licensed under the MIT License; the full licence text, as in cantools' LICENSE file at that commit, is in
+//     tools/can-data-analysis/public/licenses/cantools-LICENSE.txt (served with the site at
+//     /tools/can-data-analysis/licenses/cantools-LICENSE.txt and linked from the methods page).
 //
 // Like cantools, the whole file is cut into tokens first (statements may span lines) and each statement is matched
 // against the same grammar. Unlike cantools, which refuses the whole file at the first statement it cannot match,
@@ -38,6 +41,23 @@ const T_KW = 4;    // a keyword
 const T_PUNCT = 5; // ( ) [ ] , | @ ; : + -
 const T_BAD = 6;   // any other character (cantools: TokenizeError for the whole file)
 const T_EOF = 7;
+/**
+ * The opening quote of a text in quotes that would run over a line starting with a DBC keyword (outside a CM_
+ * comment): its closing quote is most likely missing. The text is not taken; reading goes on after the quote, so
+ * the lines after it are read as they stand (cantools takes the text up to the next quote, swallowing those lines).
+ */
+const T_OPENQ = 8;
+
+/** Problem label for a T_OPENQ. */
+const OPEN_QUOTE = "text in quotes runs over a keyword line: closing quote may be missing";
+
+/** Whether a DBC keyword, as a whole word, starts at s[i] after spaces or tabs. */
+function keywordAt(s: string, i: number): boolean {
+  while (s.charCodeAt(i) === 32 || s.charCodeAt(i) === 9 || s.charCodeAt(i) === 13) i++;
+  let j = i;
+  while (j < s.length && isWordChar(s.charCodeAt(j))) j++;
+  return j > i && KEYWORDS.has(s.slice(i, j));
+}
 
 interface Tokens {
   n: number;
@@ -72,6 +92,9 @@ function tokenize(s: string): Tokens {
   let count = 0;
   let ln = 1;
   let lastEndLine = 0;
+  // Index of the last CM_ token while its statement can still be reading the comment text; -1 otherwise. Comments
+  // may hold lines that start with keywords; other texts in quotes may not (see T_OPENQ).
+  let cmAt = -1;
 
   const push = (k: number, v: string, startLine: number, endLine: number) => {
     if (count === cap) {
@@ -124,7 +147,11 @@ function tokenize(s: string): Tokens {
       let j = i + 1;
       while (j < n && isWordChar(s.charCodeAt(j))) j++;
       const w = s.slice(i, j);
-      push(KEYWORDS.has(w) ? T_KW : T_WORD, w, ln, ln);
+      if (KEYWORDS.has(w)) {
+        if (w === "CM_") cmAt = count;
+        else if (!(cmAt === count - 1 && (w === "SG_" || w === "BO_" || w === "EV_" || w === "BU_"))) cmAt = -1;
+        push(T_KW, w, ln, ln);
+      } else push(T_WORD, w, ln, ln);
       i = j;
       continue;
     }
@@ -134,11 +161,18 @@ function tokenize(s: string): Tokens {
       let j = i + 1;
       let lastEsc = -1;
       let end = -1;
+      let runsOver = false;
       while (j < n) {
         const d = s.charCodeAt(j);
         if (d === 92 && s.charCodeAt(j + 1) === 34) { lastEsc = j; j += 2; continue; }
         if (d === 34) { end = j; break; }
+        if (d === 10 && cmAt < 0 && keywordAt(s, j + 1)) { runsOver = true; break; }
         j++;
+      }
+      if (runsOver) {
+        push(T_OPENQ, '"', ln, ln);
+        i++;
+        continue;
       }
       if (end < 0 && lastEsc >= 0) end = lastEsc + 1;
       if (end < 0) {
@@ -192,6 +226,8 @@ interface RawMessage {
   sender: string;
   line: number;
   signals: RawSignal[];
+  /** An SG_ line of this message could not be read and may have been a multiplexor (M or m<k>M). */
+  lostMux: boolean;
 }
 
 /** A statement kept for the second pass: its tokens' values and the line it starts on. */
@@ -207,6 +243,16 @@ const VFRAMEFORMAT_INT_CHOICES = [
 ];
 
 const PSEUDO_MESSAGE = "VECTOR__INDEPENDENT_SIG_MSG";
+
+/**
+ * The last byte a signal touches, as the decoder reads it (decode.ts makePlan): Intel up to bit start + length - 1;
+ * Motorola from the start bit's place in network order (cantools utils.py start_bit()) on for length bits.
+ */
+function lastByteOf(start: number, len: number, order: "intel" | "motorola"): number {
+  if (order === "intel") return Math.floor((start + len - 1) / 8);
+  const msbNet = 8 * Math.floor(start / 8) + 7 - (start % 8);
+  return Math.floor((msbNet + len - 1) / 8);
+}
 const NO_NODE = "Vector__XXX";
 const MAX_PROBLEMS = 5000;
 
@@ -285,6 +331,11 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
     q++;
     while (q < N && !(kind[q] === T_KW && first[q] === 1)) q++;
     return q;
+  };
+  /** Whether an opening quote with no closing quote (T_OPENQ) lies in tokens a .. b-1. */
+  const openQuoteIn = (a: number, b: number): boolean => {
+    for (let q = a; q < b; q++) if (kind[q] === T_OPENQ) return true;
+    return false;
   };
   /** Skips an unsupported statement: up to and including the next ';', but not past a line-start keyword. */
   const skipStatement = (q: number): number => {
@@ -370,16 +421,24 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
       punct(":");
       const lengthText = take(T_NUM);
       const sender = take(T_WORD);
-      const msg: RawMessage = { idText, name, lengthText, sender, line: ln, signals: [] };
+      const msg: RawMessage = { idText, name, lengthText, sender, line: ln, signals: [], lostMux: false };
       messages.push(msg);
       while (isKw(p, "SG_")) {
         const at = p;
         try {
-          msg.signals.push(parseSignal());
+          const sig = parseSignal();
+          // More text on the same line after the receivers is not part of the grammar: the line is bad, but the
+          // message goes on with its next SG_ line. (A line that starts with something else ends the message and
+          // is reported by the statement loop.)
+          if (kind[p] !== T_KW && kind[p] !== T_EOF && first[p] !== 1) throw new Mismatch(p);
+          msg.signals.push(sig);
         } catch (e) {
           if (!(e instanceof Mismatch)) throw e;
-          problem(line[at], "bad SG_ line");
-          p = resync(at);
+          const next = resync(at);
+          problem(line[at], openQuoteIn(at, next) ? OPEN_QUOTE : "bad SG_ line");
+          // Unknown what the line was; if its second token is a marker word ending in M, it was a multiplexor.
+          if (!(kind[at + 2] === T_WORD && !value[at + 2].endsWith("M") && isP(at + 3, ":")) && !isP(at + 2, ":")) msg.lostMux = true;
+          p = next;
         }
       }
     },
@@ -546,7 +605,7 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
     const at = p;
     const ln = line[p];
     if (kind[p] !== T_KW) {
-      problem(ln, kind[p] === T_WORD ? "unknown keyword" : "unexpected text");
+      problem(ln, kind[p] === T_WORD ? "unknown keyword" : kind[p] === T_OPENQ ? OPEN_QUOTE : "unexpected text");
       p = resync(at);
       continue;
     }
@@ -568,9 +627,10 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
       lastMessageUnreadable = false;
     } catch (e) {
       if (!(e instanceof Mismatch)) throw e;
-      problem(ln, k === "BO_" ? "bad BO_ line" : `bad ${k} statement`);
+      const next = resync(at);
+      problem(ln, openQuoteIn(at, next) ? OPEN_QUOTE : k === "BO_" ? "bad BO_ line" : `bad ${k} statement`);
       if (k === "BO_") lastMessageUnreadable = true;
-      p = resync(at);
+      p = next;
     }
   }
 
@@ -619,11 +679,16 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
   }
 
   // Messages.
-  interface Built { msg: DbMessage; dbcId: number; pseudo: boolean; byName: Map<string, DbSignal[]>; explicit: Record<string, string | number>; }
+  interface Built {
+    msg: DbMessage; dbcId: number; pseudo: boolean; byName: Map<string, DbSignal[]>; explicit: Record<string, string | number>;
+    /** Identifier too wide for its frame type: read (so later lines find it) but left out of the messages. */
+    outOfRange: boolean;
+  }
   const byId = new Map<number, Built[]>();
   const built: Built[] = [];
   const unassigned: DbSignal[] = [];
   const sigExplicit = new Map<DbSignal, Record<string, string | number>>();
+  const lostMux = new Set<Built>();
 
   const toInt = (t: string): number | null => (INT_RE.test(t) ? Number(t) : null);
 
@@ -638,12 +703,15 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
     const pseudo = rm.name === PSEUDO_MESSAGE;
     const ext = dbcId >= 0x80000000;
     const id = dbcId % 0x80000000;
-    if (!pseudo && (ext ? id > 0x1fffffff : id > 0x7ff)) problem(rm.line, "identifier out of range");
+    // cantools refuses such a file. Kept, it would be matched to another frame (the extra bits cut off), so it is
+    // left out of the messages and reported.
+    const outOfRange = !pseudo && (ext ? id > 0x1fffffff : id > 0x7ff);
+    if (outOfRange) problem(rm.line, "identifier out of range: message not used");
     const msg: DbMessage = {
       id, ext, name: rm.name, length, sender: rm.sender === NO_NODE ? "" : rm.sender, signals: [], attrs: {},
       line: rm.line,
     };
-    const b: Built = { msg, dbcId, pseudo, byName: new Map(), explicit: {} };
+    const b: Built = { msg, dbcId, pseudo, byName: new Map(), explicit: {}, outOfRange };
     const dup = byId.get(dbcId);
     if (dup) {
       if (!pseudo) problem(rm.line, "duplicate message identifier");
@@ -664,6 +732,13 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
       }
       if (startBit === null || len === null || len < 1 || order === null || mux === null) {
         problem(rs.line, "bad SG_ line");
+        if (rs.mux !== null && rs.mux.endsWith("M")) rm.lostMux = true;
+        continue;
+      }
+      // A multiplexor value must be exact as a number to be compared with the selector's raw value.
+      if (mux.when !== null && !Number.isSafeInteger(mux.when)) {
+        problem(rs.line, "multiplexor value above 2^53: signal not used");
+        if (mux.selector) rm.lostMux = true;
         continue;
       }
       const sig: DbSignal = {
@@ -673,12 +748,16 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
         receivers: rs.receivers.length === 1 && rs.receivers[0] === NO_NODE ? [] : rs.receivers,
         mux, attrs: {}, line: rs.line,
       };
+      if (!pseudo && startBit >= 0 && lastByteOf(startBit, len, order) >= length) {
+        problem(rs.line, "signal outside the message length");
+      }
       const same = b.byName.get(rs.name);
       if (same) { problem(rs.line, "duplicate signal name"); same.push(sig); }
       else b.byName.set(rs.name, [sig]);
       msg.signals.push(sig);
       sigExplicit.set(sig, {});
     }
+    if (rm.lostMux) lostMux.add(b);
   }
 
   const findMessages = (idText: string): Built[] | undefined => {
@@ -788,9 +867,20 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
       ranges.push([Number(lo), Number(hi.slice(1))]);
     }
     if (bad) { problem(s.line, "bad SG_MUL_VAL_ statement"); continue; }
+    // Bounds must be exact as numbers to be compared with the selector's raw value.
+    if (ranges.some(([a, z]) => !Number.isSafeInteger(a) || !Number.isSafeInteger(z))) {
+      problem(s.line, "SG_MUL_VAL_ value above 2^53: not used");
+      continue;
+    }
+    // A range that is upside down never matches; a signal cannot select itself (cantools ignores that line and
+    // decodes the signal in every frame). Either way the line is not used, and the m<k> value decides instead.
+    if (ranges.some(([a, z]) => a > z)) { problem(s.line, "SG_MUL_VAL_ range upside down: not used"); continue; }
+    if (sigName === selName) { problem(s.line, "SG_MUL_VAL_ names the signal itself: not used"); continue; }
     const ss = findSignals(idText, sigName);
     if (!ss) { problem(s.line, "SG_MUL_VAL_ for unknown signal"); continue; }
-    if (!findSignals(idText, selName)) { problem(s.line, "SG_MUL_VAL_ names an unknown multiplexor"); continue; }
+    // The range is kept even when the multiplexor is unknown (its SG_ line may be damaged): the decoder then shows
+    // the signal with no value and says why, instead of tying it to another multiplexor.
+    if (!findSignals(idText, selName)) problem(s.line, "SG_MUL_VAL_ names an unknown multiplexor");
     for (const sig of ss) {
       const list = sig.muxRanges ?? (sig.muxRanges = []);
       const at = list.findIndex((r) => r.selector === selName);
@@ -857,13 +947,24 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
       const v = msg.attrs["GenMsgCycleTime"];
       if (typeof v === "number" && v !== 0) msg.cycleTimeMs = v;
     }
-    // m<k> signals need a multiplexor in the message, or SG_MUL_VAL_ lines.
-    const hasSelector = msg.signals.some((s) => s.mux.selector);
+    // m<k> signals need SG_MUL_VAL_ lines, or a message with exactly one multiplexor (M or m<k>M) other than
+    // themselves (cantools dbc_loader.py:1242-1253). When SG_MUL_VAL_ lines decide, m<k> should be inside them.
+    const selectors = msg.signals.filter((s) => s.mux.selector);
+    let warned = false;
     for (const sig of msg.signals) {
-      if (sig.mux.when !== null && !hasSelector && sig.muxRanges === undefined) {
-        problem(sig.line, "multiplexed signal without a multiplexor");
+      if (sig.mux.when === null) continue;
+      if (sig.muxRanges === undefined) {
+        if (!(selectors.length === 1 && selectors[0] !== sig)) problem(sig.line, "multiplexed signal without a multiplexor");
+        else if (lostMux.has(b) && !warned) {
+          // The single multiplexor left may not be the one the file meant.
+          problem(msg.line, "an unreadable SG_ line may be a multiplexor: m<k> signals may follow the wrong one");
+          warned = true;
+        }
+      } else if (!sig.muxRanges.some((r) => r.ranges.some(([a, z]) => sig.mux.when! >= a && sig.mux.when! <= z))) {
+        problem(sig.line, "m<k> value outside its SG_MUL_VAL_ ranges");
       }
     }
+    if (b.outOfRange) continue;
     outMessages.push(msg);
   }
 

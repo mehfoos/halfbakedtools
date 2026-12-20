@@ -26,9 +26,17 @@ export type MatchMode = "whole";
 
 const ID29 = 0x20000000;
 
-/** The lookup key of a frame or a message under a matching mode. Whole identifier: the 29-bit flag and all bits. */
+/** Whether an identifier fits its frame type (11 or 29 bits). */
+export function idFits(id: number, ext: boolean): boolean {
+  return Number.isInteger(id) && id >= 0 && id <= (ext ? 0x1fffffff : 0x7ff);
+}
+
+/**
+ * The lookup key of a frame or a message under a matching mode. Whole identifier: the 29-bit flag and all bits. Only
+ * for identifiers that fit their frame type (idFits): nothing is cut off, so a key never stands for another frame.
+ */
 export function matchKey(_mode: MatchMode, id: number, ext: boolean): number {
-  return (ext ? ID29 : 0) + (id & 0x1fffffff);
+  return (ext ? ID29 : 0) + id;
 }
 
 /** One definition of a message: the database it is in and where. `pid` names it in choices. */
@@ -72,6 +80,11 @@ export interface Group {
   names: NameClash[];
   /** Priority order in force for this group, or null. */
   priority: string[] | null;
+  /**
+   * Messages left out because their identifier does not fit their frame type (the parser already leaves them out
+   * and lists a problem; this guards any other source of messages).
+   */
+  outOfRange: number;
 }
 
 export interface DbSet {
@@ -92,14 +105,20 @@ export function dbStem(name: string): string {
 
 /**
  * Text that is equal for two messages exactly when they decode the same frame to the same names, values, units and
- * value-table texts: message name and length, and for each signal in order its name, layout, type, scaling, unit,
- * multiplexing and value table. Comments, attributes, senders, receivers, limits and line numbers are left out.
+ * value-table texts: message name, long name, length and frame format, and for each signal in order its name, long
+ * name, layout, type, scaling, unit, multiplexing and value table. Comments, other attributes, senders, receivers,
+ * limits and line numbers are left out.
  */
 export function defKey(m: DbMessage): string {
-  return JSON.stringify([m.name, m.length, m.signals.map((s: DbSignal) => [
-    s.name, s.startBit, s.length, s.byteOrder, s.signed, s.valueType, s.factor, s.offset, s.unit,
+  return JSON.stringify([m.name, m.longName ?? null, m.length, m.frameFormat ?? null, m.signals.map((s: DbSignal) => [
+    s.name, s.longName ?? null, s.startBit, s.length, s.byteOrder, s.signed, s.valueType, s.factor, s.offset, s.unit,
     s.mux.selector, s.mux.when, s.muxRanges ?? null, s.values ?? null,
   ])]);
+}
+
+/** The name the trace shows for a message: its long name when the file gives one, else its name. */
+export function shownName(m: DbMessage): string {
+  return m.longName ?? m.name;
 }
 
 /** Bits a signal occupies, most significant first. A bit is numbered byte x 8 + bit in byte (0 = least significant). */
@@ -150,18 +169,19 @@ export function buildDbSet(dbs: DbRef[], channels: string[], assign: Record<stri
     unresolved: groups.reduce((n, g) => n + g.unresolved, 0),
     resolve(chan, id, ext) {
       const g = byChannel.get(chan);
-      return g ? g.lookup.get(matchKey(g.mode, id, ext)) ?? null : null;
+      return g && idFits(id, ext) ? g.lookup.get(matchKey(g.mode, id, ext)) ?? null : null;
     },
   };
 }
 
 function makeGroup(key: string, mode: MatchMode, dbs: DbRef[], choices: Choices): Group {
-  const g: Group = { key, mode, dbs: dbs.map((d) => d.key), channels: [], lookup: new Map(), identical: [], different: [], unresolved: 0, names: [], priority: null };
+  const g: Group = { key, mode, dbs: dbs.map((d) => d.key), channels: [], lookup: new Map(), identical: [], different: [], unresolved: 0, names: [], priority: null, outOfRange: 0 };
   // Every definition per lookup key, in load order (and file order within a database).
   const parties = new Map<number, Party[]>();
   const nameWhere = new Map<string, Map<number, { dbName: string; id: number; ext: boolean }[]>>();
   for (const d of dbs) {
     for (const msg of d.db.messages) {
+      if (!idFits(msg.id, msg.ext)) { g.outOfRange++; continue; }
       const mk = matchKey(mode, msg.id, msg.ext);
       let list = parties.get(mk);
       if (!list) parties.set(mk, (list = []));
@@ -181,15 +201,19 @@ function makeGroup(key: string, mode: MatchMode, dbs: DbRef[], choices: Choices)
     g.names.push({ name, where: [...byMk.values()].flat() });
   }
   g.names.sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0));
-  const label = (p: Party) => (clashedNames.has(p.msg.name) ? `${p.msg.name} (${p.dbName})` : p.msg.name);
+  // The trace shows a message's long name (SystemMessageLongSymbol) when the file gives one; clashes are by short name.
+  const label = (p: Party) => (clashedNames.has(p.msg.name) ? `${shownName(p.msg)} (${p.dbName})` : shownName(p.msg));
 
   // Priority order for this group: only databases of the group, each once; others keep load order after them.
   const pr = choices.priority[key];
   if (pr && pr.length) {
     const inGroup = new Set(g.dbs);
     const order = [...new Set(pr.filter((k) => inGroup.has(k)))];
-    for (const k of g.dbs) if (!order.includes(k)) order.push(k);
-    g.priority = order;
+    // A list that names none of this group's databases (all stale) sets no order: load order must not decide.
+    if (order.length) {
+      for (const k of g.dbs) if (!order.includes(k)) order.push(k);
+      g.priority = order;
+    }
   }
 
   for (const [mk, list] of parties) {
@@ -204,7 +228,7 @@ function makeGroup(key: string, mode: MatchMode, dbs: DbRef[], choices: Choices)
     const clash: Clash = { key: `${mode}:${mk}|${list.map((p) => p.pid).sort().join("|")}`, mk, id: first.msg.id, ext: first.msg.ext, parties: list };
     g.different.push(clash);
     const choice = choices.messages[clash.key];
-    const names = sortedUnique(list.map((p) => p.msg.name)).join(" / ");
+    const names = sortedUnique(list.map((p) => shownName(p.msg))).join(" / ");
     if (choice && "pick" in choice) {
       const p = list.find((x) => x.pid === choice.pick);
       if (p) { g.lookup.set(mk, { kind: "one", party: p, label: label(p), by: "pick" }); continue; }
@@ -234,7 +258,7 @@ function makeGroup(key: string, mode: MatchMode, dbs: DbRef[], choices: Choices)
 /** A decoded signal with where it came from. `name` has the database name in front when decoding with several definitions. */
 export interface SignalValue extends DecodedSignal { longName?: string; line: number }
 
-export interface DecodedPart { dbName: string; msgName: string; line: number; signals: SignalValue[] }
+export interface DecodedPart { dbName: string; msgName: string; msgLongName?: string; line: number; signals: SignalValue[] }
 
 export type Decoder = (msg: DbMessage, data: Uint8Array, len: number) => DecodedSignal[];
 
@@ -248,8 +272,11 @@ export function decodeResolution(res: Resolution, data: Uint8Array, len: number,
   const prefix = res.kind === "both";
   const stems = parts.map((p) => dbStem(p.dbName));
   return parts.map((p, k) => {
-    // Two definitions in one file get the line number too, so their names stay apart.
-    const stem = stems.filter((s) => s === stems[k]).length > 1 ? `${stems[k]}@${p.msg.line}` : stems[k];
+    // Two different files with the same name get the first 8 hex digits of their SHA-256; two definitions in one
+    // file get the line number too, so their names stay apart.
+    let stem = stems[k];
+    if (parts.some((q, j) => stems[j] === stems[k] && q.db !== p.db)) stem += `#${splitDbKey(p.db).sha256.slice(0, 8)}`;
+    if (parts.some((q, j) => j !== k && stems[j] === stems[k] && q.db === p.db)) stem += `@${p.msg.line}`;
     const byName = new Map(p.msg.signals.map((s) => [s.name, s]));
     const signals: SignalValue[] = decode(p.msg, data, len).map((v) => {
       const s = byName.get(v.name);
@@ -257,15 +284,18 @@ export function decodeResolution(res: Resolution, data: Uint8Array, len: number,
       if (s?.longName) out.longName = prefix ? `${stem}.${s.longName}` : s.longName;
       return out;
     });
-    return { dbName: p.dbName, msgName: p.msg.name, line: p.msg.line, signals };
+    const part: DecodedPart = { dbName: p.dbName, msgName: p.msg.name, line: p.msg.line, signals };
+    if (p.msg.longName) part.msgLongName = p.msg.longName;
+    return part;
   });
 }
 
-/** Whether a resolution's names contain the text (any case): the trace's message name filter. */
+/** Whether a resolution's names (short or long) contain the text (any case): the trace's message name filter. */
 export function nameMatches(res: Resolution | null, text: string): boolean {
   if (!res) return false;
   const t = text.trim().toLowerCase();
   if (!t) return true;
-  const names = res.kind === "one" ? [res.party.msg.name] : res.kind === "both" ? res.parties.map((p) => p.msg.name) : res.clash.parties.map((p) => p.msg.name);
+  const msgs = res.kind === "one" ? [res.party.msg] : res.kind === "both" ? res.parties.map((p) => p.msg) : res.clash.parties.map((p) => p.msg);
+  const names = msgs.flatMap((m) => (m.longName ? [m.name, m.longName] : [m.name]));
   return names.some((n) => n.toLowerCase().includes(t)) || res.label.toLowerCase().includes(t);
 }

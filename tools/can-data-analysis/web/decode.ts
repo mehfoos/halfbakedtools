@@ -1,7 +1,11 @@
 // Signal decoder: turns a frame's bytes into raw and physical signal values using a DbMessage from a DBC file.
 //
-// The bit layout, the scaling and the multiplexing rules follow cantools (MIT licence, Copyright (c) 2015-2019 Erik
-// Moqvist and contributors), read at commit 0d07870 and checked against the released cantools 46.0.0:
+// The bit layout, the scaling and the multiplexing rules follow cantools closely, read at commit 0d07870 and checked
+// against the released cantools 46.0.0. cantools' copyright and permission notice apply to the parts that follow it:
+//   Copyright (c) 2015-2019 Erik Moqvist
+//   Licensed under the MIT License; the full licence text, as in cantools' LICENSE file at that commit, is in
+//   tools/can-data-analysis/public/licenses/cantools-LICENSE.txt (served with the site at
+//   /tools/can-data-analysis/licenses/cantools-LICENSE.txt and linked from the methods page).
 // - Bit positions: src/cantools/database/utils.py, start_bit() (line 63) and sawtooth_to_network_bitnum() (line 374).
 //   Intel (little-endian, @1): the start bit is the least significant bit, bit k = bit (k mod 8) of byte k div 8.
 //   Motorola (big-endian, @0): the start bit is the most significant bit, numbered in the "sawtooth" way (byte 0 holds
@@ -36,6 +40,7 @@ import type { DbMessage, DbSignal, DecodedSignal } from "./dbtypes.ts";
 const NOTE_SHORT = "frame shorter than the signal";
 const NOTE_RAW_BIG = "raw value above 2^53: physical value rounded";
 const NOTE_PHYS_BIG = "physical value above 2^53: rounded";
+const NOTE_PHYS_BIG_MAY = "physical value above 2^53: may be rounded";
 const NOTE_NAN = "IEEE value is not a number (NaN): no physical value";
 const NOTE_INF = "IEEE value is infinite: no physical value";
 const NOTE_OVER = "physical value beyond the 64-bit float range: not shown";
@@ -104,17 +109,18 @@ function makePlan(sig: DbSignal): SigPlan {
   else if (vt === VT_F32 && len !== 32) p.badNote = `marked as a 32-bit float but is ${len} bits long: not decoded`;
   else if (vt === VT_F64 && len !== 64) p.badNote = `marked as a 64-bit float but is ${len} bits long: not decoded`;
   if (!p.badNote) {
+    // Division, not >> and &, which would cut a start bit of 2^31 or more to 32 bits.
     if (p.motorola) {
       // cantools utils.py start_bit(): the most significant bit's position in network order.
-      const msbNet = 8 * (start >> 3) + 7 - (start & 7);
+      const msbNet = 8 * Math.floor(start / 8) + 7 - (start % 8);
       const lsbNet = msbNet + len - 1;
-      p.firstByte = msbNet >> 3;
-      p.lastByte = lsbNet >> 3;
-      p.shift = 7 - (lsbNet & 7);
+      p.firstByte = Math.floor(msbNet / 8);
+      p.lastByte = Math.floor(lsbNet / 8);
+      p.shift = 7 - (lsbNet % 8);
     } else {
-      p.firstByte = start >> 3;
-      p.lastByte = (start + len - 1) >> 3;
-      p.shift = start & 7;
+      p.firstByte = Math.floor(start / 8);
+      p.lastByte = Math.floor((start + len - 1) / 8);
+      p.shift = start % 8;
     }
     p.need = p.lastByte + 1;
     p.small = p.lastByte - p.firstByte + 1 <= 6;
@@ -241,6 +247,8 @@ function decodeOne(p: SigPlan, data: Uint8Array, have: number, out: DecodedSigna
             phys = mn + p.offset;
           }
         } else phys = r * p.factor + p.offset;
+        // Above 2^53 a 64-bit float holds no fraction and not every whole number.
+        if (!note && Math.abs(phys) > 2 ** 53) note = NOTE_PHYS_BIG_MAY;
       }
     } else {
       if (r > BIG53 || r < -BIG53) note = NOTE_RAW_BIG;
@@ -249,12 +257,15 @@ function decodeOne(p: SigPlan, data: Uint8Array, have: number, out: DecodedSigna
         const e = r * p.factorBig + p.offsetBig;
         phys = Number(e);
         if (!note && BigInt(phys) !== e) note = NOTE_PHYS_BIG;
-      } else if (p.factorIsInt) {
-        const m = r * p.factorBig;
-        const mn = Number(m);
-        if (!note && BigInt(mn) !== m) note = NOTE_PHYS_BIG;
-        phys = mn + p.offset;
-      } else phys = Number(r) * p.factor + p.offset;
+      } else {
+        if (p.factorIsInt) {
+          const m = r * p.factorBig;
+          const mn = Number(m);
+          if (!note && BigInt(mn) !== m) note = NOTE_PHYS_BIG;
+          phys = mn + p.offset;
+        } else phys = Number(r) * p.factor + p.offset;
+        if (!note && Math.abs(phys) > 2 ** 53) note = NOTE_PHYS_BIG_MAY;
+      }
     }
   } else {
     let x: number;
@@ -285,8 +296,13 @@ function decodeOne(p: SigPlan, data: Uint8Array, have: number, out: DecodedSigna
 // ---- multiplexing --------------------------------------------------------------------------------------------------
 
 interface Cond {
-  /** Index of the selector signal in msg.signals. -1: the selector named does not exist, so never present. */
+  /**
+   * Index of the selector signal in msg.signals. -1: the selector named is not in the message (or is the signal
+   * itself), so whether the signal is in a frame is not known: it is listed with no value and a note.
+   */
   sel: number;
+  /** The selector's name, for notes. */
+  name: string;
   /** Flat list of inclusive ranges: lo0, hi0, lo1, hi1, ... */
   ranges: number[];
 }
@@ -298,8 +314,10 @@ interface MsgPlan {
   /** Per signal: a note added to every value (e.g. a multiplexed signal with no multiplexor). */
   notes: string[];
   muxed: boolean;
-  /** Scratch, per call: presence state of each signal. */
+  /** Scratch, per call: presence state of each signal (see presence()). */
   state: Int8Array;
+  /** Scratch, per call: why a signal's presence is not known (state UNKNOWN). */
+  why: string[];
 }
 
 const msgPlans = new WeakMap<DbMessage, MsgPlan>();
@@ -321,20 +339,29 @@ function makeMsgPlan(msg: DbMessage): MsgPlan {
       // SG_MUL_VAL_ ranges decide (also for a multiplexor marked plain "M", as cantools-written files have).
       conds[i] = s.muxRanges.map((r) => {
         const sel = byName.get(r.selector);
-        return { sel: sel === undefined || sel === i ? -1 : sel, ranges: r.ranges.flat() };
+        return { sel: sel === undefined || sel === i ? -1 : sel, name: r.selector, ranges: r.ranges.flat() };
       });
       muxed = true;
     } else if (s.mux.when === null) {
       return; // a multiplexor with no value of its own: present in every frame
     } else if (selectors.length === 1 && selectors[0] !== i) {
-      conds[i] = [{ sel: selectors[0], ranges: [s.mux.when, s.mux.when] }];
+      conds[i] = [{ sel: selectors[0], name: msg.signals[selectors[0]].name, ranges: [s.mux.when, s.mux.when] }];
       muxed = true;
-    } else if (!s.mux.selector) {
-      // cantools decodes such a signal in every frame (no multiplexor to tie it to); say so.
+    } else {
+      // cantools decodes such a signal in every frame (no multiplexor to tie it to); say so. This includes an m<k>M
+      // signal in a message with several multiplexors and no SG_MUL_VAL_ line for it.
       notes[i] = NOTE_NO_MUX;
     }
   });
-  return { sigs, conds, notes, muxed, state: new Int8Array(n) };
+  // A signal that lies beyond the message's length in the database is read from the frame's own bytes when the
+  // frame has them (the file is inconsistent and lists a problem); its values say so.
+  sigs.forEach((p, i) => {
+    if (p.firstByte >= 0 && p.need > msg.length) {
+      const nb = `beyond the message's length in the database (${msg.length} bytes)`;
+      notes[i] = notes[i] ? `${notes[i]}; ${nb}` : nb;
+    }
+  });
+  return { sigs, conds, notes, muxed, state: new Int8Array(n), why: new Array(n).fill("") };
 }
 
 function msgPlanOf(msg: DbMessage): MsgPlan {
@@ -343,26 +370,48 @@ function msgPlanOf(msg: DbMessage): MsgPlan {
   return p;
 }
 
-// Presence states: 0 not worked out, 1 working (cycle guard), 2 present, 3 absent.
-function present(mp: MsgPlan, i: number, data: Uint8Array, have: number): boolean {
+// Presence states: 0 not worked out, 1 working (cycle guard), then PRESENT, ABSENT or UNKNOWN.
+const PRESENT = 2;
+const ABSENT = 3;
+const UNKNOWN = 4;
+
+/**
+ * Whether signal i is in this frame. Absent when any condition is known to fail (a selector absent, too short to
+ * read, or outside the ranges); otherwise unknown when a selector is missing from the message (or its own presence
+ * is unknown); otherwise present.
+ */
+function presence(mp: MsgPlan, i: number, data: Uint8Array, have: number): number {
   const st = mp.state[i];
-  if (st === 2) return true;
-  if (st === 3 || st === 1) return false;
+  if (st >= PRESENT) return st;
+  if (st === 1) return ABSENT;
   const cs = mp.conds[i];
-  if (!cs) { mp.state[i] = 2; return true; }
+  if (!cs) { mp.state[i] = PRESENT; return PRESENT; }
   mp.state[i] = 1;
-  let ok = true;
+  let res = PRESENT;
+  let why = "";
   for (const c of cs) {
-    if (c.sel < 0 || !present(mp, c.sel, data, have)) { ok = false; break; }
+    if (c.sel < 0) {
+      if (!why) why = c.name === mp.sigs[i].sig.name ? "named as its own multiplexor: presence not known" : `its multiplexor ${c.name} is not in the database: presence not known`;
+      res = UNKNOWN;
+      continue;
+    }
+    const ps = presence(mp, c.sel, data, have);
+    if (ps === ABSENT) { res = ABSENT; break; }
+    if (ps === UNKNOWN) {
+      if (!why) why = `the presence of its multiplexor ${c.name} is not known, so neither is its own`;
+      res = UNKNOWN;
+      continue;
+    }
     const v = selectorValue(mp, c.sel, data, have);
-    if (v !== v) { ok = false; break; }
+    if (v !== v) { res = ABSENT; break; }
     let inRange = false;
     const r = c.ranges;
     for (let k = 0; k < r.length; k += 2) if (v >= r[k] && v <= r[k + 1]) { inRange = true; break; }
-    if (!inRange) { ok = false; break; }
+    if (!inRange) { res = ABSENT; break; }
   }
-  mp.state[i] = ok ? 2 : 3;
-  return ok;
+  mp.state[i] = res;
+  if (res === UNKNOWN) mp.why[i] = why;
+  return res;
 }
 
 /** A selector's raw value (whole number, as cantools' int(mux)); NaN when the frame is too short for it. */
@@ -381,7 +430,8 @@ function selectorValue(mp: MsgPlan, i: number, data: Uint8Array, have: number): 
 /**
  * Decode one frame: every signal present under multiplexing, in DBC order. `len` is the frame's length in bytes
  * (only data[0 .. len-1] is used). A signal the frame is too short for is listed with no value (phys null) and the
- * note "frame shorter than the signal". When a multiplexor cannot be read, the signals it selects are left out.
+ * note "frame shorter than the signal". When a multiplexor cannot be read, the signals it selects are left out. A
+ * signal whose multiplexor is not in the message (a damaged file) is listed with no value and a note saying so.
  */
 export function decodeMessage(msg: DbMessage, data: Uint8Array, len: number): DecodedSignal[] {
   const mp = msgPlanOf(msg);
@@ -394,7 +444,13 @@ export function decodeMessage(msg: DbMessage, data: Uint8Array, len: number): De
   }
   mp.state.fill(0);
   for (let i = 0; i < n; i++) {
-    if (!present(mp, i, data, have)) continue;
+    const ps = presence(mp, i, data, have);
+    if (ps === ABSENT) continue;
+    if (ps === UNKNOWN) {
+      const note = mp.notes[i] ? `${mp.why[i]}; ${mp.notes[i]}` : mp.why[i];
+      out.push({ name: mp.sigs[i].sig.name, raw: "", phys: null, unit: mp.sigs[i].unit, note });
+      continue;
+    }
     decodeOne(mp.sigs[i], data, have, out, mp.notes[i]);
   }
   return out;
