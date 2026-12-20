@@ -43,7 +43,7 @@ function sample(): Project {
     channels: [{ file: 1, ch: 2, databases: [] }, { file: 0, ch: 1, databases: [0] }],
     choices: { messages: { "whole:256|x@1|y@2": { pick: "y@2" }, "whole:300|x@3|y@4": { both: true } }, priority: { "whole\nk1\nk2": ["k2", "k1"] } },
     filter,
-    view: { mode: "fixed", timeMode: "abs", show: 1 },
+    view: { mode: "fixed", timeMode: "abs", show: 1, j1939: true, hideTp: false },
   };
 }
 
@@ -97,4 +97,39 @@ test("matching offered files: by SHA-256; same name with another SHA-256 is repo
   // Each offered file supplies one need; the one with the same name is preferred.
   assert.deepEqual(matchFiles([{ name: "a", sha256: SHA_A }, { name: "b", sha256: SHA_A }], [{ name: "b", size: 1, sha256: SHA_A }, { name: "a", size: 1, sha256: SHA_A }]),
     [{ state: "found", offered: 1 }, { state: "found", offered: 0 }]);
+});
+
+test("version 2: matching modes per channel and per database, the Annex kind (never embedded), J1939 filters and choices", () => {
+  const p = sample();
+  p.databases.push({ name: "da.xlsx", size: 5, sha256: SHA_B, encoding: "utf-8", kind: "annex" });
+  p.channels.push({ file: 0, ch: 3, mode: "pgn" }, { file: 1, ch: 1, databases: [0, 1], mode: "pgn-sa", dbModes: [{ db: 0, mode: "id" }] });
+  p.choices.messages["x@1|y@2"] = { bySa: true };
+  p.filter.pgns = "65226, 0xFECA"; p.filter.saMode = "exclude"; p.filter.sas = "3"; p.filter.das = "0x21"; p.filter.types.session = false;
+  const back = parseProject(serialiseProject(p));
+  assert.deepEqual(back.errors, []);
+  assert.deepEqual(back.project, p);
+  // An Annex entry never brings its bytes back, even if a file holds some.
+  const j = JSON.parse(serialiseProject(p));
+  j.databases[1].base64 = "AAAA";
+  j.channels[2].mode = "fast";
+  j.channels[3].dbModes.push({ db: 7, mode: "pgn" });
+  const r = parseProject(JSON.stringify(j));
+  assert.equal(r.project!.databases[1].base64, undefined);
+  assert.equal(r.project!.channels[2].mode, undefined);
+  assert.deepEqual(r.project!.channels[3].dbModes, [{ db: 0, mode: "id" }]);
+  assert.equal(r.errors.length, 2);
+});
+
+test("version 1 files still read: defaults for what they lack", () => {
+  const j = JSON.parse(serialiseProject(sample()));
+  j.version = 1;
+  delete j.view.j1939; delete j.view.hideTp;
+  for (const k of ["pgns", "pgnMode", "sas", "saMode", "das", "daMode"]) delete j.filter[k];
+  delete j.filter.types.session;
+  const r = parseProject(JSON.stringify(j));
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.project!.view.hideTp, true);
+  assert.equal(r.project!.view.j1939, false);
+  assert.equal(r.project!.filter.pgns, "");
+  assert.equal(r.project!.filter.types.session, true);
 });

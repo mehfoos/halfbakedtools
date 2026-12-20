@@ -12,6 +12,7 @@
 
 import { F_EXT, F_ERR } from "./frames.ts";
 import type { FileInfo, LogEvent, ReadSink, ReaderFactory } from "./frames.ts";
+import type { TpSession } from "./j1939types.ts";
 
 /** Frames per chunk. Must be a power of two. */
 export const CHUNK_FRAMES = 65536;
@@ -57,6 +58,8 @@ export class Chunk {
    */
   byteFrom = -1;
   byteTo = -1;
+  /** One bit per frame: set when the frame is a TP.CM or TP.DT frame of a J1939 transport session (null: none). */
+  tp: Uint8Array | null = null;
   constructor(cap: number, dataBytes: number) {
     this.t = new Float64Array(cap);
     this.id = new Uint32Array(cap);
@@ -93,6 +96,12 @@ export interface SkipKind { kind: string; count: number; samples: { where: numbe
  * `attached`: the index of the error frame it describes (-1 when it is a row of its own, see FrameStore.event).
  */
 export interface StoredEvent extends LogEvent { seq: number; attached: number }
+
+/** A J1939 transport session as stored: `after` is the index of its last frame (the trace shows it right after). */
+export interface StoredSession extends TpSession { after: number }
+
+/** Bytes a stored session is counted as: its data, its list of frames and a fixed part for the rest. */
+export function sessionBytes(s: TpSession): number { return 200 + (s.data ? s.data.length : 0) + 8 * s.frames.length + 2 * (s.note?.length ?? 0); }
 
 const ID_SPAN = 0x20000000; // 2^29
 
@@ -135,6 +144,10 @@ export class FrameStore implements ReadSink {
   /** True once the memory budget stopped the store taking more frames. */
   full = false;
   stoppedAt: { t: number | null; frames: number } | null = null;
+  /** J1939 transport sessions, ordered by their last frame (`after`). */
+  sessions: StoredSession[] = [];
+  /** Called with each frame once it is stored (index, then the reader's arguments): the J1939 collector listens here. */
+  tap: ((i: number, t: number, ch: number, id: number, flags: number, data: Uint8Array, off: number, len: number) => void) | null = null;
   /** The piece of the file being fed to the reader now; set by the reading loop. */
   pieceFrom = 0;
   pieceTo = 0;
@@ -160,6 +173,7 @@ export class FrameStore implements ReadSink {
     this.budget.give(this.allocated);
     this.allocated = 0;
     this.chunks = [];
+    this.sessions = [];
   }
 
   // ---- ReadSink ----
@@ -212,6 +226,47 @@ export class FrameStore implements ReadSink {
       s.count++;
       s.last = t;
     }
+    if (this.tap) this.tap(this.count - 1, t, ch, id, flags, data, off, len);
+  }
+
+  /**
+   * Keeps a transport session (counted against the budget) and marks its frames as transport frames. Sessions can
+   * close out of order (one replaced by a new announce closes later than its last frame), so each is put in place.
+   */
+  addSession(x: TpSession): void {
+    if (this.full || !x.frames.length) return;
+    const cost = sessionBytes(x);
+    if (!this.budget.take(cost)) { this.stop(); return; }
+    this.allocated += cost;
+    for (const i of x.frames) this.markTp(i);
+    const s: StoredSession = { ...x, after: x.frames[x.frames.length - 1] };
+    const a = this.sessions;
+    let lo = 0, hi = a.length;
+    while (lo < hi) { const mid = (lo + hi) >>> 1; if (a[mid].after <= s.after) lo = mid + 1; else hi = mid; }
+    a.splice(lo, 0, s);
+  }
+
+  /** Marks frame i as a frame of a transport session. */
+  markTp(i: number): void {
+    const c = this.chunks[i >>> this.shift];
+    if (!c) return;
+    if (!c.tp) {
+      const n = Math.ceil(c.t.length / 8);
+      // 1 bit per frame (8 kB per chunk of 65,536 frames): always kept, and counted even past the budget.
+      this.budget.used += n;
+      this.allocated += n;
+      c.tp = new Uint8Array(n);
+    }
+    const k = i & this.mask;
+    c.tp[k >> 3] |= 1 << (k & 7);
+  }
+
+  /** Whether frame i belongs to a transport session. */
+  isTp(i: number): boolean {
+    const c = this.chunks[i >>> this.shift];
+    if (!c || !c.tp) return false;
+    const k = i & this.mask;
+    return (c.tp[k >> 3] & (1 << (k & 7))) !== 0;
   }
 
   event(e: LogEvent): void {

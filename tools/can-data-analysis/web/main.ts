@@ -1,16 +1,18 @@
 // The tool page: Files, Databases, Channels and Project panels and the trace. All reading, filtering, database
 // lookup and decoding happens in the worker (worker.ts); this file only asks it for what is on screen and draws it.
-// The Databases and Channels panels and the clash dialog are in ui-db.ts, the Project panel in ui-project.ts.
+// The Databases and Channels panels and the clash dialog are in ui-db.ts, the Project panel in ui-project.ts, the
+// J1939 parts of the trace (fields, sessions, DM1/DM2, address claims) in ui-j1939.ts.
 import CanWorker from "./worker.ts?worker&inline";
-import type { ToWorker, FromWorker, FileSummary, RowOut, FixedRow, DecodeOut, LayoutOut, DbSummary } from "./worker.ts";
+import type { ToWorker, FromWorker, FileSummary, RowOut, FixedRow, DecodeOut, LayoutOut, DbSummary, ChanReport } from "./worker.ts";
 import type { FormatId } from "./frames.ts";
 import type { FilterSpec, FrameType, Dir } from "./trace.ts";
-import { defaultFilter, parseIdRules, fmtId, fmtSeconds, fmtDateTime, fmtBytes, fmtPhys, fmtPhysFull, TYPE_WORD, MAX_VIEW_FILES } from "./trace.ts";
+import { defaultFilter, parseIdRules, parseNumRules, fmtId, fmtSeconds, fmtDateTime, fmtBytes, fmtPhys, fmtPhysFull, TYPE_WORD, MAX_VIEW_FILES } from "./trace.ts";
 import { $, esc, nf, mb, size } from "./ui-common.ts";
 import type { App, Mode, TimeMode } from "./ui-common.ts";
 import { emptyChoices } from "./dbset.ts";
 import { initDbPanel } from "./ui-db.ts";
 import { initProjectPanel } from "./ui-project.ts";
+import { jCellsFrame, jCellsSession, jLines, sessLines, sessSummary, sessDetail, renderClaims, fileJ1939Facts, fileOrphansHtml, SESSION_TYPE } from "./ui-j1939.ts";
 
 const worker: Worker = new CanWorker();
 const send = (m: ToWorker) => worker.postMessage(m);
@@ -39,10 +41,10 @@ let budgetUsed = 0, budgetLimit = 0;
 const EVENT_WORD: Record<string, string> = { error: "Error", status: "Status", stats: "Statistics", marker: "Marker", comment: "Comment", j1939tp: "J1939 transport", other: "Other" };
 const FORMAT_SHORT: Record<string, string> = { asc: "ASC", blf: "BLF", trc: "TRC", candump: "candump" };
 
-/** Sends each dropped or chosen file where it belongs: .dbc to Databases, .json to Project, the rest to Files. */
+/** Sends each dropped or chosen file where it belongs: .dbc and .xlsx/.xls (Digital Annex) to Databases, .json to Project, the rest to Files. */
 function addFiles(list: FileList | File[]): void {
   const all = Array.from(list);
-  const isDb = (f: File) => /\.dbc$/i.test(f.name);
+  const isDb = (f: File) => /\.(dbc|xlsx|xls)$/i.test(f.name);
   const isProject = (f: File) => /\.json$/i.test(f.name);
   const dbFiles = all.filter(isDb);
   if (dbFiles.length) dbPanel.addFiles(dbFiles);
@@ -148,10 +150,11 @@ function fileUpdate(s: FileSummary): void {
   const errEvents = s.events.find(([k]) => k === "error")?.[1] ?? 0;
   if (s.status !== "reading") facts.push(["Error records", s.errorFrames || errEvents ? `${nf(s.errorFrames)} error frames, ${nf(errEvents)} error events` : "This file holds no error records. That does not mean the bus had no errors: many loggers do not record them."]);
   if (s.backwards) facts.push(["Time order", `${nf(s.backwards)} frames have an earlier time than the frame before them. The trace keeps the file's order.`]);
+  facts.push(...fileJ1939Facts(s));
   facts.push(["Memory", size(s.bytes)]);
   q(".facts").innerHTML = facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
 
-  const skipKey = `${s.skippedTotal}`;
+  const skipKey = `${s.skippedTotal}/${s.j1939.orphans}`;
   if (skipKey !== ui.skipKey) {
     ui.skipKey = skipKey;
     const where = s.format === "blf" ? "byte" : "line";
@@ -163,6 +166,7 @@ function fileUpdate(s: FileSummary): void {
         s.skips.map((k) => `<p><strong>${esc(k.kind)}</strong>: ${nf(k.count)}${k.count > k.samples.length ? `, the first ${k.samples.length} shown` : ""}</p><ul class="samples">${
           k.samples.map((x) => `<li>${where} ${nf(x.where)}: <code>${esc(x.sample)}</code></li>`).join("")}</ul>`).join("")}</div></details>`;
     }
+    box.insertAdjacentHTML("beforeend", fileOrphansHtml(s));
   }
   const notes = info?.notes ?? [];
   const notesKey = JSON.stringify(notes);
@@ -174,8 +178,9 @@ function fileUpdate(s: FileSummary): void {
     (d.querySelector(".facts") as HTMLElement).innerHTML = notes.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   }
   if (!before || before.channels.join() !== s.channels.join() || before.format !== s.format) { dbPanel.channelsChanged(); projectPanel.update(); }
-  const framesChanged = !before || before.frames !== s.frames || before.events.length !== s.events.length || before.status !== s.status;
+  const framesChanged = !before || before.frames !== s.frames || before.events.length !== s.events.length || before.status !== s.status || before.j1939.sessions !== s.j1939.sessions;
   if (framesChanged) filesChanged(s.status !== "reading");
+  updateClaims();
 }
 
 function updateMemLine(): void {
@@ -215,6 +220,12 @@ let keepExpanded = false;                        // the next view keeps expanded
 let layoutOpen = false, layoutWant = -1;         // "Details" panel and the view row it shows
 let wantShow: number | "all" | null = null;      // file to show once it is open (from a project)
 let dbOpen = 0;                                  // databases open, for wording
+// J1939: the matching mode in force on each channel ("fileId:channel"), from the worker; "Show J1939 columns" on every
+// channel; "Hide transport packets".
+const chanModes = new Map<string, ChanReport>();
+let j1939All = false;
+let hideTp = true;
+let jCols = false;                               // the J1939 columns are shown (some channel in the view is J1939)
 
 const grid = $("grid"), gbody = $("gbody"), rowsEl = $("rows"), spacer = $("spacer");
 
@@ -266,21 +277,97 @@ function refreshView(): void {
   if (!ids.length) { viewN = 0; setCount(); return; }
   const offsets: Record<number, number> = {};
   for (const id of ids) offsets[id] = fileUis.get(id)?.offset ?? 0;
-  send({ type: "view", qid, fileIds: ids, filter, offsets });
+  const chans = jChans(ids);
+  jCols = j1939All || chans.length > 0;
+  send({ type: "view", qid, fileIds: ids, filter, offsets, j1939: { all: j1939All, chans }, hideTp: jCols && hideTp });
+}
+
+/** Channels of these files read as J1939: their matching mode is not the whole identifier. */
+function jChans(ids: number[]): string[] {
+  const out: string[] = [];
+  for (const id of ids) for (const c of fileUis.get(id)?.s?.channels ?? []) {
+    const k = `${id}:${c}`;
+    const m = chanModes.get(k);
+    if (m && m.mode !== "id") out.push(k);
+  }
+  return out;
+}
+
+/** Whether a row of the view (file slot, channel) is read as J1939. */
+function isJRow(slot: number, ch: number | null): boolean {
+  if (j1939All) return true;
+  const f = slots[slot];
+  if (!f || ch === null) return false;
+  const m = chanModes.get(`${f.fileId}:${ch}`);
+  return !!m && m.mode !== "id";
+}
+
+function updateJ1939Bar(): void {
+  $("hideTpWrap").hidden = !jCols;
+  $("jCaveat").hidden = !jCols;
+}
+
+function updateClaims(): void {
+  const list = [...fileUis.values()].filter((u) => u.s).map((u) => ({ id: u.id, name: u.file.name, s: u.s! }));
+  const isJ = (fileId: number, ch: number) => j1939All || (chanModes.get(`${fileId}:${ch}`)?.mode ?? "id") !== "id";
+  const r = renderClaims(list, isJ);
+  const box = $("claims") as HTMLDetailsElement;
+  box.hidden = !r.any;
+  $("claimsNote").textContent = r.note;
+  if ($("claimsBody").dataset.key !== r.key) { $("claimsBody").dataset.key = r.key; $("claimsBody").innerHTML = r.html; }
+}
+
+/** One trace column: class, heading, tooltip, width on a wide screen and on a phone (null = not shown there). */
+type Col = [cls: string, head: string, title: string | undefined, w: string, wPhone: string | null];
+const phone = window.matchMedia("(max-width: 640px)");
+
+let chPxCache = 0;
+/** Width of one character of the trace rows' monospace font, in pixels. */
+function monoCh(): number {
+  if (chPxCache) return chPxCache;
+  const probe = document.createElement("span");
+  probe.style.cssText = "position:absolute;visibility:hidden;width:100ch;height:1px";
+  rowsEl.append(probe);
+  const w = probe.getBoundingClientRect().width / 100;
+  probe.remove();
+  if (w > 0) chPxCache = w;
+  return w > 0 ? w : 7.7;
 }
 
 function setGridClasses(): void {
-  grid.className = `grid ${mode}${slots.length > 1 ? " merged" : ""}${timeMode === "abs" ? " abs" : ""}`;
+  grid.className = `grid ${mode}${slots.length > 1 ? " merged" : ""}${timeMode === "abs" ? " abs" : ""}${jCols ? " j1939" : ""}`;
   const merged = slots.length > 1;
-  const H = (cells: [string, string, string?][]) => cells.map(([c, t, title]) => `<span role="columnheader" class="${c}"${title ? ` title="${esc(title)}"` : ""}>${t}</span>`).join("");
   const tHead = timeMode === "abs" ? "Date and time" : timeMode === "delta" ? "Since previous (s)" : "Time (s)";
-  const X: [string, string, string?] = ["c-x", `<span class="sr-only">Signals</span>`];
-  const M: [string, string, string?] = ["c-msg", "Message", "Message name from the databases; blank when no database defines it"];
-  $("ghead").innerHTML = mode === "chrono"
-    ? H([X, ["c-t", tHead], ...(merged ? [["c-f", "File"] as [string, string]] : []), ["c-ch", "Ch"], ["c-id", "Identifier"], M, ["c-dir", "Dir", "Rx or Tx; NA when the file does not say"], ["c-type", "Type"], ["c-dlc", "DLC", "Length code as in the file"], ["c-len", "Len", "Number of data bytes"], ["c-data", "Data (hex)"]])
-    : H([X, ...(merged ? [["c-f", "File"] as [string, string]] : []), ["c-ch", "Ch"], ["c-id", "Identifier"], M, ["c-type", "Type"], ["c-dir", "Dir"], ["c-n num", "Count"], ["c-t", timeMode === "abs" ? "Latest (date and time)" : "Latest (s)"], ["c-since num", "Since previous (s)"], ["c-mean num", "Mean cycle (s)"], ["c-dlc", "DLC"], ["c-data", "Data (hex)"]]);
+  const abs = timeMode === "abs";
+  const X: Col = ["c-x", `<span class="sr-only">Signals</span>`, undefined, "3ch", "3ch"];
+  const F: Col[] = merged ? [["c-f", "File", undefined, "12ch", "10ch"]] : [];
+  const J: Col[] = jCols ? [
+    ["c-pri num", "Pri", "J1939 priority (bits 28 to 26)", "3ch", null],
+    ["c-pgn", "PGN", "J1939 parameter group number in hexadecimal; point at a value for its decimal form", "6ch", "6ch"],
+    ["c-da", "DA", "J1939 destination address (PDU1); \"global\" for 0xFF; – for PDU2, which has none", "6ch", "6ch"],
+    ["c-sa", "SA", "J1939 source address", "3ch", "3ch"],
+  ] : [];
+  const M: Col = ["c-msg", "Message", "Message name from the databases; blank when no database defines it" + (jCols ? ". On J1939 channels, the J1939 meaning follows (DM1/DM2, requests, address claims, transport)" : ""), jCols ? "30ch" : "18ch", "14ch"];
+  const cols: Col[] = mode === "chrono"
+    ? [X, ["c-t", tHead, undefined, abs ? "30ch" : "13ch", abs ? "28ch" : "11ch"], ...F, ["c-ch", "Ch", undefined, "4ch", "3ch"], ["c-id", "Identifier", undefined, "9ch", "9ch"], ...J, M,
+      ["c-dir", "Dir", "Rx or Tx; NA when the file does not say", "3ch", null], ["c-type", "Type", undefined, jCols ? "8ch" : "7ch", "6ch"],
+      ["c-dlc", "DLC", "Length code as in the file", "3ch", null], ["c-len", "Len", "Number of data bytes", jCols ? "4ch" : "3ch", null], ["c-data", "Data (hex)", undefined, "minmax(24ch, 1fr)", "minmax(24ch, 1fr)"]]
+    : [X, ...F, ["c-ch", "Ch", undefined, "4ch", "3ch"], ["c-id", "Identifier", undefined, "9ch", "9ch"], ...J, M, ["c-type", "Type", undefined, "7ch", "6ch"], ["c-dir", "Dir", undefined, "3ch", null],
+      ["c-n num", "Count", undefined, "9ch", "7ch"], ["c-t", abs ? "Latest (date and time)" : "Latest (s)", undefined, abs ? "30ch" : "13ch", abs ? "28ch" : "11ch"],
+      ["c-since num", "Since previous (s)", undefined, "11ch", "10ch"], ["c-mean num", "Mean cycle (s)", undefined, "11ch", "10ch"], ["c-dlc", "DLC", undefined, "3ch", null], ["c-data", "Data (hex)", undefined, "minmax(24ch, 1fr)", "minmax(24ch, 1fr)"]];
+  const small = phone.matches;
+  const shown = cols.filter((c) => (small ? c[4] : c[3]) !== null);
+  // Widths are written in characters of the rows' monospace font and set in pixels, so that the heading (in the
+  // page's text font, where "ch" is narrower) lines up with the rows.
+  const chPx = monoCh();
+  const widths = shown.map((c) => (small ? c[4] : c[3])!.replace(/(\d+)ch/g, (_, n) => `${(Number(n) * chPx).toFixed(1)}px`));
+  const chSum = shown.reduce((n, c) => n + Number(/^(?:minmax\()?(\d+)ch/.exec((small ? c[4] : c[3])!)?.[1] ?? 0), 0);
+  grid.style.setProperty("--cols", widths.join(" "));
+  grid.style.setProperty("--minw", `${Math.ceil((chSum + 4) * chPx + (shown.length - 1) * 10 + 16)}px`);
+  $("ghead").innerHTML = cols.map(([c, t, title]) => `<span role="columnheader" class="${c}"${title ? ` title="${esc(title)}"` : ""}>${t}</span>`).join("");
   $("legend").hidden = mode !== "fixed";
   $("posBar").hidden = mode !== "fixed";
+  updateJ1939Bar();
 }
 
 /** Items in the list: frame rows plus the sub-rows of expanded ones. */
@@ -407,9 +494,11 @@ function discHtml(r: number, open: boolean, what: string): string {
   return cell("c-x", `<button type="button" class="disc" data-disc="${r}" aria-expanded="${open}" aria-label="${open ? "Hide" : "Show"} the signals of ${what}">${open ? "▾" : "▸"}</button>`);
 }
 
-function msgHtml(msg: string | null, clash: boolean): string {
-  if (clash) return cell("c-msg", `<button type="button" class="clashbtn" data-clash="1" title="Databases define this identifier differently: choose which to use">clash: choose</button>`);
-  return cell("c-msg", msg ? esc(msg) : "", msg ? esc(msg) : undefined);
+function msgHtml(msg: string | null, clash: boolean, jn: string | null = null): string {
+  const jt = jn ? `<span class="jn">${msg || clash ? " · " : ""}${esc(jn)}</span>` : "";
+  if (clash) return cell("c-msg", `<button type="button" class="clashbtn" data-clash="1" title="Databases define this identifier differently: choose which to use">clash: choose</button>${jt}`);
+  const all = [msg, jn].filter(Boolean).join(" · ");
+  return cell("c-msg", (msg ? esc(msg) : "") + jt, all ? esc(all) : undefined);
 }
 
 function chronoRowHtml(r: number, row: RowOut | undefined): string {
@@ -420,7 +509,14 @@ function chronoRowHtml(r: number, row: RowOut | undefined): string {
   const f = merged ? cell("c-f", fileName(row.slot)) : "";
   const ch = cell("c-ch num", row.ch === null ? "NA" : String(row.ch));
   if (row.ev) return x + t + f + ch + cell("c-ev", `<span class="kw">Event: ${esc(EVENT_WORD[row.kind] ?? row.kind)}</span>${esc(row.text)}`, esc(row.text));
-  return x + t + f + ch + cell("c-id", row.type === "error" ? "<span class=\"muted\">none</span>" : fmtId(row.id, row.ext)) + msgHtml(row.msg, row.clash) + cell("c-dir", dirWord(row.dir)) + cell("c-type", typeWord(row.type)) +
+  if (row.ss && row.sess) {
+    const sum = sessSummary(row.sess);
+    return x + t + f + ch + cell("c-id", `<span class="muted">none</span>`, "A transport session has no identifier of its own; its frames are listed when the row is expanded") + (jCols ? jCellsSession(row.sess) : "") +
+      msgHtml(row.msg, row.clash, row.jn) + cell("c-dir", dirWord(row.dir)) + cell("c-type", `<strong>${SESSION_TYPE}</strong>`) + cell("c-dlc num", "–") + cell("c-len num", String(row.len)) +
+      cell("c-data", `<span class="sstat">${esc(sum)}</span>${row.data ? ` ${row.data}` : ""}`, esc(sum));
+  }
+  const j = jCols ? jCellsFrame(row.id, row.ext && row.type !== "error", isJRow(row.slot, row.ch)) : "";
+  return x + t + f + ch + cell("c-id", row.type === "error" ? "<span class=\"muted\">none</span>" : fmtId(row.id, row.ext)) + j + msgHtml(row.msg, row.clash, row.jn) + cell("c-dir", dirWord(row.dir)) + cell("c-type", typeWord(row.type)) +
     cell("c-dlc num", row.dlc < 0 ? "NA" : String(row.dlc)) + cell("c-len num", String(row.len)) + cell("c-data", row.type === "remote" ? "<span class=\"muted\">no data (remote)</span>" : row.type === "error" && row.text ? esc(row.text) : row.data);
 }
 
@@ -435,7 +531,7 @@ function fixedRowHtml(x: FixedRow, i: number): string {
   const merged = slots.length > 1;
   const now = x.row === pos;
   return (x.err ? cell("c-x", "") : discHtml(i, fixedExp.has(x.key), `identifier ${fmtId(x.id, x.ext)}`)) + (merged ? cell("c-f", fileName(x.slot)) : "") + cell("c-ch num", String(x.ch)) +
-    cell("c-id", (now ? "• " : "") + (x.err ? "error" : fmtId(x.id, x.ext)), now ? "The frame at the current position" : undefined) + msgHtml(x.msg, x.clash) +
+    cell("c-id", (now ? "• " : "") + (x.err ? "error" : fmtId(x.id, x.ext)), now ? "The frame at the current position" : undefined) + (jCols ? jCellsFrame(x.id, x.ext && !x.err, isJRow(x.slot, x.ch)) : "") + msgHtml(x.msg, x.clash) +
     cell("c-type", TYPE_WORD[x.type]) + cell("c-dir", dirWord(x.dir)) + cell("c-n num", nf(x.count)) +
     cell("c-t", timeText(x.t, x.ft, null, x.slot, false)) + cell("c-since num", fmtSeconds(x.since)) + cell("c-mean num", fmtSeconds(x.mean)) +
     cell("c-dlc num", x.dlc < 0 ? "NA" : String(x.dlc)) + cell("c-data", x.type === "remote" ? `<span class="muted">no data (remote)</span>` : dataHtml(x.data, x.changed));
@@ -451,14 +547,28 @@ function physCell(v: number | null): string {
   return `<span role="gridcell" class="num"${full !== shown ? ` title="Full value: ${esc(full)}"` : ""}>${esc(shown)}</span>`;
 }
 
-/** Sub-rows of an expanded frame: headings and one line per decoded signal. */
+/** Sub-rows of an expanded frame or transport session: J1939 meaning, then one line per decoded signal. */
 function subLines(d: DecodeOut): string[] {
+  const head = [...(d.sess ? sessLines(d.sess, subAll) : []), ...(d.j ? jLines(d.j, subAll) : [])];
+  const tail = d.sess ? sessMembers(d) : [];
+  return [...head, ...signalLines(d), ...tail];
+}
+
+function sessMembers(d: DecodeOut): string[] {
+  const s = d.sess!;
+  return [subAll(`<span class="s-part">Frames of this session (${nf(s.members.length)}), in file order:</span>`),
+    ...s.members.map((m) => subAll(`<span class="mono">${fmtSeconds(m.t)} s · ${fmtId(m.id, true)} · ${esc(m.what)} · ${m.data}</span>`))];
+}
+
+function signalLines(d: DecodeOut): string[] {
+  const what = d.sess ? "the PGN this session carries" : "this identifier";
   switch (d.state) {
-    case "none": return [subAll(dbOpen ? `<span class="muted">No open database defines this identifier on this channel.</span>` : `<span class="muted">No database is open. Add a DBC file under Databases to see signals.</span>`)];
-    case "clash": return [subAll(`Databases define this identifier differently (${esc(d.label ?? "")}): nothing is decoded until you choose. <button type="button" class="clashbtn" data-clash="1">Choose</button>`)];
+    case "none": return [subAll(dbOpen ? `<span class="muted">No open database defines ${what} on this channel.</span>` : `<span class="muted">No database is open. Add a DBC file or a J1939 Digital Annex under Databases to see signals.</span>`)];
+    case "clash": return [subAll(`Databases define ${what} differently (${esc(d.label ?? "")}): nothing is decoded until you choose. <button type="button" class="clashbtn" data-clash="1">Choose</button>`)];
     case "remote": return [subAll(`${esc(d.label ?? "")}: a remote frame carries no data, so there is nothing to decode.`)];
     case "error": return [subAll(`<span class="muted">Error frame: nothing to decode.</span>`)];
     case "failed": return [subAll(`<span class="bad">The decoder stopped: ${esc(d.text ?? "no details")}</span>`)];
+    case "incomplete": return [subAll(`<strong>Not decoded:</strong> the session did not complete, so its bytes are not a whole message.`)];
   }
   const out: string[] = [];
   const total = d.parts.reduce((n, p) => n + p.signals.length, 0);
@@ -512,7 +622,7 @@ function draw(): void {
     if (mode === "chrono") {
       const row = cache.get(r);
       if (!row) missing.push(r);
-      el.className = `grow${r === selected ? " sel" : ""}${row?.ev ? " ev" : ""}${row?.type === "error" ? " err" : ""}`;
+      el.className = `grow${r === selected ? " sel" : ""}${row?.ev ? " ev" : ""}${row?.ss ? " ss" : ""}${row?.type === "error" ? " err" : ""}`;
       el.innerHTML = chronoRowHtml(r, row);
     } else {
       const x = fixedRows[r];
@@ -544,11 +654,12 @@ function showDetail(): void {
     const s = slots[row.slot];
     const abs = s && s.startMs !== null ? fmtDateTime(s.startMs, row.ft + s.offsetNs, s.utc) : "NA (the file gives no start time)";
     const head = `<p><strong>Row ${nf(sel + 1)} of ${nf(viewN)}</strong>${slots.length > 1 ? `, ${fileName(row.slot)}` : ""}: ${fmtSeconds(row.t)} s from start; ${esc(abs)}; ${row.dt === null ? "first row" : `${fmtSeconds(row.dt)} s after the row before`}.</p>`;
+    if (row.ss && row.sess) { d.innerHTML = head + sessDetail(row.sess, row.msg, row.clash) + `<p class="small muted">Expand the row (Enter) to see its frames${row.sess.status === "complete" ? ", its signals and its full bytes" : ""}.</p>`; followLayout(-1); return; }
     d.innerHTML = row.ev
       ? `${head}<p>Event (${esc(EVENT_WORD[row.kind] ?? row.kind)}), channel ${row.ch ?? "NA"}: <code>${esc(row.text)}</code></p>`
       : row.type === "error"
         ? `${head}<p>Channel ${row.ch}, ${typeWord(row.type)}, direction ${dirWord(row.dir)}.</p>${row.text ? `<p><code>${esc(row.text)}</code></p>` : `<p class="muted">The file gives no details for this error frame.</p>`}${row.fields ? `<dl class="facts">${Object.entries(row.fields).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(String(v))}</dd>`).join("")}</dl>` : ""}`
-        : `${head}<p>Channel ${row.ch}, ${row.type === "error" ? "no identifier (error frame)" : `identifier ${fmtId(row.id, row.ext)} (${row.ext ? "29" : "11"}-bit)`}${row.clash ? `, databases define it differently (${esc(row.msg ?? "")}): nothing decoded until you choose` : row.msg ? `, message ${esc(row.msg)}` : ""}, ${typeWord(row.type)}, direction ${dirWord(row.dir)}, length code ${row.dlc < 0 ? "NA (not in the file)" : row.dlc}, ${row.len} data bytes${row.len ? `: <code>${row.data}</code>` : ""}.</p>${detailButtons(sel)}`;
+        : `${head}<p>Channel ${row.ch}, ${row.type === "error" ? "no identifier (error frame)" : `identifier ${fmtId(row.id, row.ext)} (${row.ext ? "29" : "11"}-bit)`}${row.clash ? `, databases define it differently (${esc(row.msg ?? "")}): nothing decoded until you choose` : row.msg ? `, message ${esc(row.msg)}` : ""}${jDetail(row)}, ${typeWord(row.type)}, direction ${dirWord(row.dir)}, length code ${row.dlc < 0 ? "NA (not in the file)" : row.dlc}, ${row.len} data bytes${row.len ? `: <code>${row.data}</code>` : ""}.</p>${detailButtons(sel)}`;
     followLayout(row.ev || row.type === "error" ? -1 : sel);
   } else {
     const x = fixedRows[fixedSel];
@@ -557,6 +668,15 @@ function showDetail(): void {
     d.innerHTML = `<p>${at}</p><p><strong>${x.err ? "Error frames" : `Identifier ${fmtId(x.id, x.ext)}`}</strong>${x.clash ? " (databases define it differently: nothing decoded until you choose)" : x.msg ? ` (${esc(x.msg)})` : ""}, channel ${x.ch}${slots.length > 1 ? `, ${fileName(x.slot)}` : ""}: ${nf(x.count)} frames so far; latest ${fmtSeconds(x.t)} s, ${x.data.length} data bytes${x.data.length ? `: <code>${dataHtml(x.data, x.changed)}</code>` : ""}${x.changed === null ? " (first frame, nothing to compare)" : ""}.</p>${x.err ? "" : detailButtons(x.row)}`;
     followLayout(x.err ? -1 : x.row);
   }
+}
+
+/** J1939 fields of a frame row on a J1939 channel, for the detail box. */
+function jDetail(row: RowOut): string {
+  if (!row.ext || row.type === "error" || !isJRow(row.slot, row.ch)) return "";
+  const id = row.id, pf = (id >>> 16) & 0xff;
+  const pgn = pf < 240 ? (id >>> 8) & 0x3ff00 : (id >>> 8) & 0x3ffff;
+  const h = (b: number) => "0x" + b.toString(16).toUpperCase().padStart(2, "0");
+  return ` (J1939: priority ${(id >>> 26) & 7}, PGN ${pgn} = 0x${pgn.toString(16).toUpperCase().padStart(4, "0")}, source ${h(id & 0xff)}, ${pf < 240 ? `destination ${h((id >>> 8) & 0xff)}${((id >>> 8) & 0xff) === 0xff ? " (global)" : ""}` : "no destination (PDU2)"}${row.jn ? `; ${esc(row.jn)}` : ""})`;
 }
 
 function frameCount(): number { return mode === "chrono" ? viewN : fixedRows.length; }
@@ -696,19 +816,26 @@ function found(row: number): void {
 
 function filterActive(): boolean {
   const f = filter;
-  return !!f.ids.trim() || !!f.name.trim() || !!f.channels || f.from !== null || f.to !== null || !Object.values(f.types).every(Boolean) || !Object.values(f.dirs).every(Boolean);
+  return !!f.ids.trim() || !!f.name.trim() || !!f.pgns.trim() || !!f.sas.trim() || !!f.das.trim() || !!f.channels || f.from !== null || f.to !== null || !Object.values(f.types).every(Boolean) || !Object.values(f.dirs).every(Boolean);
 }
+
+const J_LISTS = [["pgns", "pgnMode", "fPgn", 0x3ffff], ["sas", "saMode", "fSa", 255], ["das", "daMode", "fDa", 255]] as const;
 
 function readFilter(): FilterSpec | string {
   const f = defaultFilter();
   f.ids = ($("fIds") as HTMLInputElement).value.trim();
   f.name = ($("fName") as HTMLInputElement).value.trim();
   const errs = parseIdRules(f.ids).errors;
+  for (const [k, m, id, max] of J_LISTS) {
+    f[k] = ($(id) as HTMLInputElement).value.trim();
+    f[m] = ($(`${id}Mode`) as HTMLSelectElement).value === "exclude" ? "exclude" : "include";
+    errs.push(...parseNumRules(f[k], max).errors);
+  }
   if (errs.length) return `Not understood: ${errs.join(", ")}`;
   f.idMode = (document.querySelector('input[name="fIdMode"]:checked') as HTMLInputElement).value as "include" | "exclude";
   const boxes = [...document.querySelectorAll<HTMLInputElement>("#fChannels input[data-ch]")];
   if (boxes.length && !boxes.every((b) => b.checked)) f.channels = boxes.filter((b) => b.checked).map((b) => Number(b.dataset.ch));
-  for (const b of document.querySelectorAll<HTMLInputElement>("input[data-type]")) f.types[b.dataset.type as FrameType | "event"] = b.checked;
+  for (const b of document.querySelectorAll<HTMLInputElement>("input[data-type]")) f.types[b.dataset.type as FrameType | "event" | "session"] = b.checked;
   for (const b of document.querySelectorAll<HTMLInputElement>("input[data-dir]")) f.dirs[b.dataset.dir as Dir] = b.checked;
   const num = (id: string) => { const v = ($(id) as HTMLInputElement).value.trim(); return v === "" ? null : Number(v); };
   f.from = num("fFrom");
@@ -735,6 +862,9 @@ function filterNote(): void {
   const parts: string[] = [];
   if (f.ids) parts.push(`${f.idMode === "include" ? "only" : "not"} ${f.ids}`);
   if (f.name) parts.push(`message name contains "${f.name}"`);
+  if (f.pgns) parts.push(`PGN ${f.pgnMode === "include" ? "only" : "not"} ${f.pgns}`);
+  if (f.sas) parts.push(`source ${f.saMode === "include" ? "only" : "not"} ${f.sas}`);
+  if (f.das) parts.push(`destination ${f.daMode === "include" ? "only" : "not"} ${f.das}`);
   if (f.channels) parts.push(`channels ${f.channels.join(", ") || "none"}`);
   if (!Object.values(f.types).every(Boolean)) parts.push("some types hidden");
   if (!Object.values(f.dirs).every(Boolean)) parts.push("some directions hidden");
@@ -747,8 +877,9 @@ function setFilter(f: FilterSpec): void {
   filter = JSON.parse(JSON.stringify(f));
   ($("fIds") as HTMLInputElement).value = f.ids;
   ($("fName") as HTMLInputElement).value = f.name;
+  for (const [k, m, id] of J_LISTS) { ($(id) as HTMLInputElement).value = f[k]; ($(`${id}Mode`) as HTMLSelectElement).value = f[m]; }
   (document.querySelector(`input[name="fIdMode"][value="${f.idMode}"]`) as HTMLInputElement).checked = true;
-  for (const b of document.querySelectorAll<HTMLInputElement>("input[data-type]")) b.checked = f.types[b.dataset.type as FrameType | "event"];
+  for (const b of document.querySelectorAll<HTMLInputElement>("input[data-type]")) b.checked = f.types[b.dataset.type as FrameType | "event" | "session"] !== false;
   for (const b of document.querySelectorAll<HTMLInputElement>("input[data-dir]")) b.checked = f.dirs[b.dataset.dir as Dir];
   ($("fFrom") as HTMLInputElement).value = f.from === null ? "" : String(f.from);
   ($("fTo") as HTMLInputElement).value = f.to === null ? "" : String(f.to);
@@ -764,6 +895,7 @@ function setFilter(f: FilterSpec): void {
 function clearFilter(): void {
   ($("fIds") as HTMLInputElement).value = "";
   ($("fName") as HTMLInputElement).value = "";
+  for (const [, , id] of J_LISTS) { ($(id) as HTMLInputElement).value = ""; ($(`${id}Mode`) as HTMLSelectElement).value = "include"; }
   (document.querySelector('input[name="fIdMode"][value="include"]') as HTMLInputElement).checked = true;
   for (const b of document.querySelectorAll<HTMLInputElement>("#filters input[type=checkbox]")) b.checked = true;
   ($("fFrom") as HTMLInputElement).value = "";
@@ -860,11 +992,19 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       dbPanel.onDbRemoved(m.dbId);
       dbOpen = [...dbViews.values()].filter((d) => d.s.status === "done").length;
       break;
-    case "dbset":
+    case "dbset": {
+      const beforeJ = [...chanModes.values()].map((c) => `${c.key}=${c.mode}`).join();
+      chanModes.clear();
+      for (const c of m.chans) chanModes.set(c.key, c);
+      app.chanModes = chanModes;
       dbPanel.onDbSet(m.groups, m.unresolved);
-      keepExpanded = !filter.name;
+      // The rows stay the same unless a channel's J1939 reading changed (sessions and hidden packets) or the name filter is on.
+      const afterJ = m.chans.map((c) => `${c.key}=${c.mode}`).join();
+      keepExpanded = !filter.name && beforeJ === afterJ;
       refreshView();
+      updateClaims();
       break;
+    }
   }
 });
 worker.addEventListener("error", (e) => {
@@ -925,6 +1065,9 @@ for (const r of document.querySelectorAll<HTMLInputElement>('input[name="mode"]'
   });
 }
 $("timeMode").addEventListener("change", (e) => { timeMode = (e.target as HTMLSelectElement).value as TimeMode; setGridClasses(); draw(); });
+$("j1939All").addEventListener("change", (e) => { j1939All = (e.target as HTMLInputElement).checked; sel = -1; refreshView(); updateClaims(); });
+$("hideTp").addEventListener("change", (e) => { hideTp = (e.target as HTMLInputElement).checked; sel = -1; refreshView(); });
+phone.addEventListener("change", () => { setGridClasses(); layout(); });
 $("prevFrame").addEventListener("click", () => stepFrame(-1));
 $("nextFrame").addEventListener("click", () => stepFrame(1));
 $("prevSame").addEventListener("click", () => stepSame(-1));
@@ -938,7 +1081,7 @@ $("gotoTime").addEventListener("change", (e) => {
 $("pos").addEventListener("input", (e) => setPos(Number((e.target as HTMLInputElement).value)));
 $("fApply").addEventListener("click", applyFilter);
 $("fClear").addEventListener("click", clearFilter);
-for (const id of ["fIds", "fName", "fFrom", "fTo"]) $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") applyFilter(); });
+for (const id of ["fIds", "fName", "fFrom", "fTo", "fPgn", "fSa", "fDa"]) $(id).addEventListener("keydown", (e) => { if (e.key === "Enter") applyFilter(); });
 
 gbody.addEventListener("scroll", queueDraw, { passive: true });
 window.addEventListener("resize", () => layout());
@@ -986,7 +1129,10 @@ const app: App = {
   dbs: () => [...dbViews.values()].map((d) => ({ s: d.s, bytes: d.bytes })),
   assign: {},
   choices: emptyChoices(),
-  configChanged: () => { send({ type: "dbConfig", assign: app.assign, choices: app.choices }); dbPanel.channelsChanged(); },
+  modes: {},
+  dbModes: {},
+  chanModes,
+  configChanged: () => { send({ type: "dbConfig", assign: app.assign, choices: app.choices, modes: app.modes, dbModes: app.dbModes }); dbPanel.channelsChanged(); },
   addLogs: (files) => addLogs(files),
   addDbBytes: (name, bytes, encoding) => dbPanel.addBytes(name, bytes, encoding),
   rereadAs: (fileId, format) => send({ type: "reread", fileId, format: format as FormatId }),
@@ -1001,9 +1147,11 @@ const app: App = {
   setFilter,
   getView: () => {
     const v = ($("viewFiles") as HTMLSelectElement).value;
-    return { mode, timeMode, show: !v || v === "all" ? "all" : Number(v) };
+    return { mode, timeMode, show: !v || v === "all" ? "all" : Number(v), j1939: j1939All, hideTp };
   },
   setView: (v) => {
+    if (v.j1939 !== undefined && v.j1939 !== j1939All) { const b = $("j1939All") as HTMLInputElement; b.checked = v.j1939; b.dispatchEvent(new Event("change")); }
+    if (v.hideTp !== undefined && v.hideTp !== hideTp) { const b = $("hideTp") as HTMLInputElement; b.checked = v.hideTp; b.dispatchEvent(new Event("change")); }
     if (v.timeMode && v.timeMode !== timeMode) { const t = $("timeMode") as HTMLSelectElement; t.value = v.timeMode; t.dispatchEvent(new Event("change")); }
     if (v.mode && v.mode !== mode) { const r = document.querySelector(`input[name="mode"][value="${v.mode}"]`) as HTMLInputElement; r.checked = true; r.dispatchEvent(new Event("change")); }
     if (v.show !== undefined) { wantShow = v.show; filesChanged(true); }
@@ -1016,3 +1164,5 @@ const projectPanel = initProjectPanel(app);
 setGridClasses();
 updateMemLine();
 dbPanel.channelsChanged();
+// The column widths depend on the monospace font: measure again once the page's fonts have loaded.
+document.fonts?.ready.then(() => { chPxCache = 0; setGridClasses(); layout(); }).catch(() => {});

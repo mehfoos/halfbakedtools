@@ -28,21 +28,30 @@ export function initProjectPanel(app: App): ProjectPanel {
     const fileIdx = new Map(logs.map((l, i) => [l.id, i]));
     const dbIdx = new Map(dbs.map((d, i) => [d.s.key, i]));
     const channels: ProjectChannel[] = [];
-    for (const [key, list] of Object.entries(app.assign)) {
+    for (const key of new Set([...Object.keys(app.assign), ...Object.keys(app.modes), ...Object.keys(app.dbModes)])) {
       const [f, ch] = key.split(":").map(Number);
       const file = fileIdx.get(f);
       if (file === undefined) continue;
-      channels.push({ file, ch, databases: list.filter((k) => dbIdx.has(k)).map((k) => dbIdx.get(k)!) });
+      const e: ProjectChannel = { file, ch };
+      const list = app.assign[key];
+      if (list) e.databases = list.filter((k) => dbIdx.has(k)).map((k) => dbIdx.get(k)!);
+      if (app.modes[key]) e.mode = app.modes[key];
+      const dm = Object.entries(app.dbModes[key] ?? {}).filter(([k]) => dbIdx.has(k)).map(([k, mode]) => ({ db: dbIdx.get(k)!, mode }));
+      if (dm.length) e.dbModes = dm;
+      if (e.databases || e.mode || e.dbModes) channels.push(e);
     }
     const v = app.getView();
     return {
       kind: PROJECT_KIND, version: PROJECT_VERSION, saved: new Date().toISOString(),
       files: logs.map((l) => ({ name: l.name, size: l.size, sha256: l.sha256, format: l.format, offset: l.offset })),
-      databases: dbs.map((d) => ({ name: d.s.name, size: d.s.size, sha256: d.s.sha256, encoding: d.s.encoding, ...(embed ? { base64: toBase64(d.bytes) } : {}) })),
+      // The Digital Annex is never embedded, whatever the tick box says: it is the visitor's licensed copy.
+      databases: dbs.map((d) => (d.s.kind === "annex"
+        ? { name: d.s.name, size: d.s.size, sha256: d.s.sha256, encoding: d.s.encoding, kind: "annex" as const }
+        : { name: d.s.name, size: d.s.size, sha256: d.s.sha256, encoding: d.s.encoding, ...(embed ? { base64: toBase64(d.bytes) } : {}) })),
       channels,
       choices: JSON.parse(JSON.stringify(app.choices)),
       filter: app.getFilter(),
-      view: { mode: v.mode, timeMode: v.timeMode, show: v.show === "all" ? "all" : fileIdx.get(v.show) ?? "all" },
+      view: { mode: v.mode, timeMode: v.timeMode, show: v.show === "all" ? "all" : fileIdx.get(v.show) ?? "all", j1939: v.j1939, hideTp: v.hideTp },
     };
   }
 
@@ -58,7 +67,7 @@ export function initProjectPanel(app: App): ProjectPanel {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
-    status(`Saved ${a.download}: ${nf(p.files.length)} log file${p.files.length === 1 ? "" : "s"} and ${nf(p.databases.length)} database${p.databases.length === 1 ? "" : "s"} named${p.databases.some((d) => d.base64) ? ", database text included" : ""}. The log files themselves are not in it.`);
+    status(`Saved ${a.download}: ${nf(p.files.length)} log file${p.files.length === 1 ? "" : "s"} and ${nf(p.databases.length)} database${p.databases.length === 1 ? "" : "s"} named${p.databases.some((d) => d.base64) ? ", database text included" : ""}${p.databases.some((d) => d.kind === "annex") ? " (the Digital Annex by name and checksum only)" : ""}. The log files themselves are not in it.`);
   }
 
   async function load(file: File): Promise<void> {
@@ -71,7 +80,7 @@ export function initProjectPanel(app: App): ProjectPanel {
     Object.assign(app.choices.messages, project.choices.messages);
     Object.assign(app.choices.priority, project.choices.priority);
     app.setFilter(project.filter);
-    app.setView({ mode: project.view.mode, timeMode: project.view.timeMode });
+    app.setView({ mode: project.view.mode, timeMode: project.view.timeMode, j1939: project.view.j1939, hideTp: project.view.hideTp });
     // Databases whose text is in the file: checked against their SHA-256, then opened.
     const open = new Set(app.dbs().map((d) => d.s.key));
     for (const d of project.databases) {
@@ -106,7 +115,14 @@ export function initProjectPanel(app: App): ProjectPanel {
       const l = logs[st.offered], want = p.files[i];
       if (want.offset) app.setOffset(l.id, want.offset);
       if (want.format && l.format !== want.format) app.rereadAs(l.id, want.format);
-      for (const c of p.channels) if (c.file === i) app.assign[`${l.id}:${c.ch}`] = c.databases.map((d) => dbKey(p.databases[d].name, p.databases[d].sha256));
+      for (const c of p.channels) {
+        if (c.file !== i) continue;
+        const key = `${l.id}:${c.ch}`;
+        const dk = (d: number) => dbKey(p.databases[d].name, p.databases[d].sha256);
+        if (c.databases) app.assign[key] = c.databases.map(dk);
+        if (c.mode) app.modes[key] = c.mode;
+        if (c.dbModes) app.dbModes[key] = Object.fromEntries(c.dbModes.map((x) => [dk(x.db), x.mode]));
+      }
       if (p.view.show === i) app.setView({ show: l.id });
       changed = true;
     });

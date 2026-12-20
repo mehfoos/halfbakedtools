@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   buildDbSet, dbKey, splitDbKey, emptyChoices, signalBits, decodeResolution, nameMatches, matchKey, defKey, dbStem, idFits,
+  frameFields, proposeMode,
 } from "./dbset.ts";
 import type { DbRef, Choices, Decoder } from "./dbset.ts";
 import type { Database, DbMessage, DbSignal } from "./dbtypes.ts";
@@ -177,7 +178,7 @@ test("message name filter test", () => {
   assert.ok(nameMatches(set.resolve("c", 0x300, false), "powertrain"), "the database name shown with a clashing name counts");
   assert.ok(nameMatches(set.resolve("c", 0x100, false), "enginedata"), "a clash matches on its definitions' names");
   assert.ok(!nameMatches(null, "x"));
-  assert.equal(matchKey("whole", 0x100, true) !== matchKey("whole", 0x100, false), true);
+  assert.equal(matchKey("id", 0x100, true) !== matchKey("id", 0x100, false), true);
 });
 
 // ---- Independent check of the database parts, 20 Dec 2026 ---------------------------------------------------------
@@ -227,4 +228,132 @@ test("long message names: the trace shows SystemMessageLongSymbol, the filter fi
   assert.ok(nameMatches(r, "short_cut") && nameMatches(r, "longer_than"));
   const parts = decodeResolution(r, new Uint8Array([1]), 1, (m) => m.signals.map((s) => ({ name: s.name, raw: "1", phys: 1, unit: "" })))!;
   assert.deepEqual([parts[0].msgName, parts[0].msgLongName], ["Short_cut_name", "A_message_name_longer_than_32_characters"]);
+});
+
+// ---- J1939 matching modes (phase 4) ---------------------------------------------------------------------------------
+
+// Made-up J1939 messages. 0x18FECA00: priority 6, PGN 0xFECA (PDU2), source 0x00. 0x18EF2103: priority 6, PGN 0xEF00
+// (PDU1), destination 0x21, source 0x03.
+function jmsg(id: number, name: string, line: number, factor = 1, frameFormat = "J1939PG"): DbMessage {
+  return { ...msg(id, name, [sig("v", 0, 8, { factor, factorText: String(factor) })], line, true), frameFormat };
+}
+
+test("matching modes: which bits a message pins (keys)", () => {
+  assert.equal(matchKey("id", 0x18feca00, true), `x${0x800 + 0xfeca}:6:0:*`);
+  assert.equal(matchKey("pgn", 0x18feca00, true), `x${0x800 + 0xfeca}:*:*:*`);
+  assert.equal(matchKey("pgn-sa", 0x18feca00, true), `x${0x800 + 0xfeca}:*:0:*`);
+  assert.equal(matchKey("pgn-sa-da", 0x18feca00, true), `x${0x800 + 0xfeca}:*:0:*`, "PDU2 has no destination");
+  assert.equal(matchKey("pgn-sa-da", 0x18ef2103, true), `x${0x800 + 0xef00}:*:3:33`, "PDU1: destination 0x21 = 33");
+  assert.equal(matchKey("pgn", 0x18ef2103, true), `x${0x800 + 0xef00}:*:*:*`, "PDU1: the destination is not part of the PGN");
+  assert.equal(matchKey("pgn", 0x123, false), "s291:*:*:*", "11-bit identifiers are matched whole in every mode");
+  const f = frameFields(0x0cfeca17, true);
+  assert.deepEqual([f.prio, f.pgn, f.sa, f.da], [3, 0xfeca, 0x17, null]);
+});
+
+test("matching modes: a frame from another source address or priority matches by PGN, not by whole identifier", () => {
+  const J = db("j.dbc", "1", [jmsg(0x18feca00, "DM1", 10), jmsg(0x18ef2103, "PropA", 20), msg(0x123, "Plain", [sig("p", 0, 8)], 30)]);
+  const byId = buildDbSet([J], ["c"], {}, emptyChoices(), () => "id");
+  assert.equal(byId.resolve("c", 0x18feca00, true)!.label, "DM1");
+  assert.equal(byId.resolve("c", 0x18feca17, true), null, "other source address");
+  assert.equal(byId.resolve("c", 0x0cfeca00, true), null, "other priority");
+  const byPgn = buildDbSet([J], ["c"], {}, emptyChoices(), () => "pgn");
+  assert.equal(byPgn.resolve("c", 0x0cfeca17, true)!.label, "DM1");
+  assert.equal(byPgn.resolve("c", 0x18ef9903, true)!.label, "PropA", "PDU1: any destination");
+  assert.equal(byPgn.resolve("c", 0x123, false)!.label, "Plain");
+  assert.equal(byPgn.resolve("c", 0x18fecb00, true), null, "other PGN");
+  const bySa = buildDbSet([J], ["c"], {}, emptyChoices(), () => "pgn-sa");
+  assert.equal(bySa.resolve("c", 0x0cfeca00, true)!.label, "DM1", "priority ignored");
+  assert.equal(bySa.resolve("c", 0x18feca17, true), null, "source address tested");
+  assert.equal(bySa.resolve("c", 0x18ef9903, true)!.label, "PropA", "destination ignored");
+  const bySaDa = buildDbSet([J], ["c"], {}, emptyChoices(), () => "pgn-sa-da");
+  assert.equal(bySaDa.resolve("c", 0x18ef9903, true), null, "destination tested for PDU1");
+  assert.equal(bySaDa.resolve("c", 0x14ef2103, true)!.label, "PropA");
+  // A transported message has no priority: fields with prio null skip the priority test, even in whole-identifier mode.
+  const fields = { ext: true, id: 0, prio: null, pgn: 0xfeca, sa: 0, da: null };
+  assert.equal(byId.resolveFields("c", fields)!.label, "DM1");
+  assert.equal(byId.resolveFields("c", { ...fields, sa: 5 }), null);
+});
+
+test("matching modes: per-database override on a channel, and an Annex is always matched by PGN", () => {
+  const J = db("j.dbc", "1", [jmsg(0x18feca00, "DM1", 10)]);
+  const X: DbRef = { ...db("annex.xlsx", "2", [{ ...jmsg(0x00fecafe, "DM1A", 3) }]), pgnOnly: true };
+  // Channel in whole-identifier mode; J overridden to PGN.
+  const set = buildDbSet([J], ["c"], {}, emptyChoices(), () => "id", (_c, k) => (k === J.key ? "pgn" : undefined));
+  assert.equal(set.groups[0].modes[J.key], "pgn");
+  assert.equal(set.resolve("c", 0x18feca33, true)!.label, "DM1");
+  // The Annex's placeholder priority 0 and source 0xFE are never tested.
+  const ax = buildDbSet([X], ["c"], {}, emptyChoices(), () => "id");
+  assert.equal(ax.groups[0].modes[X.key], "pgn");
+  assert.equal(ax.resolve("c", 0x18feca00, true)!.label, "DM1A");
+  // Both on one channel, J in whole-identifier mode: a frame from J's exact identifier matches both (a clash); from
+  // another source only the Annex.
+  const both = buildDbSet([J, X], ["c"], {}, emptyChoices(), () => "id");
+  assert.equal(both.resolve("c", 0x18feca00, true)!.kind, "clash");
+  assert.equal(both.resolve("c", 0x18feca44, true)!.label, "DM1A");
+  assert.equal(both.groups[0].different.length, 1);
+  assert.equal(both.groups[0].different[0].kind, "id");
+  assert.match(both.groups[0].key, /^mixed\n/);
+});
+
+test("proposed mode: PGN when a DBC marks messages J1939PG or an Annex is assigned", () => {
+  const J = db("j.dbc", "1", [jmsg(0x18feca00, "DM1", 10), msg(0x123, "Plain", [sig("p", 0, 8)], 30)]);
+  assert.deepEqual(proposeMode([A]), null);
+  const p = proposeMode([A, J])!;
+  assert.equal(p.mode, "pgn");
+  assert.match(p.why, /j\.dbc marks 1 of its 2 messages as J1939 parameter groups/);
+  const X: DbRef = { ...db("annex.xlsx", "2", []), pgnOnly: true };
+  assert.match(proposeMode([X])!.why, /annex\.xlsx is a J1939 Digital Annex/);
+});
+
+test("source address clash: same PGN from two sources, found once the mode ignores the source address", () => {
+  // The same PGN (0xFF10, proprietary B) from source 0x10 and 0x20, laid out differently.
+  const P = db("prop.dbc", "3", [jmsg(0x18ff1010, "FromTen", 10, 1), jmsg(0x18ff1020, "FromTwenty", 20, 2)]);
+  // Whole identifier and PGN + source: no clash.
+  assert.equal(buildDbSet([P], ["c"], {}, emptyChoices(), () => "pgn-sa").unresolved, 0);
+  assert.equal(buildDbSet([P], ["c"], {}, emptyChoices(), () => "id").unresolved, 0);
+  const g0 = buildDbSet([P], ["c"], {}, emptyChoices(), () => "pgn").groups[0];
+  assert.equal(g0.unresolved, 1);
+  const c = g0.different[0];
+  assert.equal(c.kind, "sa");
+  assert.equal(c.pgn, 0xff10);
+  assert.deepEqual(c.parties.map((p) => p.msg.name), ["FromTen", "FromTwenty"]);
+  // Choice: match on the source address for this PGN.
+  const set = buildDbSet([P], ["c"], {}, { messages: { [c.key]: { bySa: true } }, priority: {} }, () => "pgn");
+  assert.equal(set.unresolved, 0);
+  assert.equal(set.groups[0].different.length, 0, "the clash is settled by splitting it");
+  assert.equal(set.resolve("c", 0x0cff1010, true)!.label, "FromTen", "priority still ignored");
+  assert.equal(set.resolve("c", 0x18ff1020, true)!.label, "FromTwenty");
+  assert.equal(set.resolve("c", 0x18ff1030, true), null, "a source neither definition names");
+  // Or pick one for every source.
+  const pick = buildDbSet([P], ["c"], {}, { messages: { [c.key]: { pick: c.parties[1].pid } }, priority: {} }, () => "pgn");
+  assert.equal(pick.resolve("c", 0x18ff1010, true)!.label, "FromTwenty");
+  assert.equal(pick.resolve("c", 0x18ff1077, true)!.label, "FromTwenty");
+  // Identical definitions from two sources: nothing to choose.
+  const Q = db("q.dbc", "4", [jmsg(0x18ff1010, "Same", 10), jmsg(0x18ff1020, "Same", 20)]);
+  const gq = buildDbSet([Q], ["c"], {}, emptyChoices(), () => "pgn").groups[0];
+  assert.equal(gq.unresolved, 0);
+  assert.equal(gq.identical.length, 1);
+});
+
+test("source address clash: matching on source leaves a clash between two definitions from the same source", () => {
+  const P = db("p.dbc", "5", [jmsg(0x18ff1010, "A10", 10, 1), jmsg(0x18ff1020, "A20", 20, 2)]);
+  const Q = db("q.dbc", "6", [jmsg(0x18ff1010, "B10", 10, 3)]);
+  const g0 = buildDbSet([P, Q], ["c"], {}, emptyChoices(), () => "pgn").groups[0];
+  assert.equal(g0.different.length, 1);
+  const set = buildDbSet([P, Q], ["c"], {}, { messages: { [g0.different[0].key]: { bySa: true } }, priority: {} }, () => "pgn");
+  assert.equal(set.unresolved, 1);
+  const left = set.groups[0].different[0];
+  assert.equal(left.kind, "id");
+  assert.deepEqual(left.parties.map((p) => p.msg.name), ["A10", "B10"]);
+  assert.equal(set.resolve("c", 0x18ff1020, true)!.label, "A20");
+  assert.equal(set.resolve("c", 0x18ff1010, true)!.kind, "clash");
+});
+
+test("choices saved in phase 3 (whole-identifier keys) still apply", () => {
+  const g0 = buildDbSet([A, B], ["c"], {}, emptyChoices()).groups[0];
+  assert.equal(g0.key.startsWith("whole\n"), true, "group key unchanged for whole-identifier mode");
+  const old = `whole:${0x100}|${g0.different[0].key}`;
+  const set = buildDbSet([A, B], ["c"], {}, { messages: { [old]: { pick: g0.different[0].parties[1].pid } }, priority: {} });
+  const r = set.resolve("c", 0x100, false)!;
+  assert.equal(r.kind === "one" && r.party.dbName, "body.dbc");
 });

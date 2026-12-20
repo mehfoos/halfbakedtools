@@ -1,8 +1,8 @@
 // Small helpers shared by the page's scripts (main.ts, ui-db.ts, ui-project.ts), and the interface through which the
 // Databases and Project panels reach the rest of the page. Browser only.
-import type { ToWorker, DbSummary } from "./worker.ts";
+import type { ToWorker, DbSummary, ChanReport } from "./worker.ts";
 import type { FilterSpec } from "./trace.ts";
-import type { Choices } from "./dbset.ts";
+import type { Choices, MatchMode } from "./dbset.ts";
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -35,6 +35,12 @@ export interface App {
   dbs(): DbView[];
   assign: Record<string, string[]>;
   choices: Choices;
+  /** Matching mode the visitor chose per channel key (absent = automatic). */
+  modes: Record<string, MatchMode>;
+  /** Per channel key, per database key: a matching mode that overrides the channel's. */
+  dbModes: Record<string, Record<string, MatchMode>>;
+  /** The mode in force on each channel, as the worker last reported it. */
+  chanModes: Map<string, ChanReport>;
   /** Sends channel assignment and choices to the worker. */
   configChanged(): void;
   addLogs(files: File[]): void;
@@ -43,7 +49,7 @@ export interface App {
   setOffset(fileId: number, seconds: number): void;
   getFilter(): FilterSpec;
   setFilter(f: FilterSpec): void;
-  getView(): { mode: Mode; timeMode: TimeMode; show: number | "all" };
-  setView(v: { mode?: Mode; timeMode?: TimeMode; show?: number | "all" }): void;
+  getView(): { mode: Mode; timeMode: TimeMode; show: number | "all"; j1939: boolean; hideTp: boolean };
+  setView(v: { mode?: Mode; timeMode?: TimeMode; show?: number | "all"; j1939?: boolean; hideTp?: boolean }): void;
   openClashes(): void;
 }

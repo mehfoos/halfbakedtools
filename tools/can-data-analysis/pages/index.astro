@@ -14,8 +14,8 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
 <ToolLayout slug="can-data-analysis" page="index">
   {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
   <h1>CAN data analysis</h1>
-  <p class="lede">Open CAN bus log files and look through every frame, in time order or one row per identifier, with signals decoded from DBC files. Your files are read inside this page and never uploaded.</p>
-  <Caveat kind="alpha">Under development: this version shows frames and decodes signals with DBC files; J1939 and plots come later. Keep your original files and check results against another tool before relying on them. See <a href={methods}>Methods and limits</a>.</Caveat>
+  <p class="lede">Open CAN bus log files and look through every frame, in time order or one row per identifier, with signals decoded from DBC files or your own J1939 Digital Annex. On J1939 channels it shows each frame's PGN and addresses, rebuilds transport sessions, and reads DM1 and DM2 fault codes and address claims. Your files are read inside this page and never uploaded.</p>
+  <Caveat kind="alpha">Under development: plots, diagnostics over time and conversion come later. Keep your original files and check results against another tool before relying on them. See <a href={methods}>Methods and limits</a>.</Caveat>
   <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
 
   <section class="panel" id="filesPanel" aria-labelledby="filesH">
@@ -38,8 +38,8 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
   <section class="panel" id="dbPanel" aria-labelledby="dbH">
     <h2 id="dbH">Databases <span class="summary-note" id="dbPanelNote"></span></h2>
     <div class="drop small-drop" id="dbDrop">
-      <p><label class="button">Choose DBC files<input id="dbPick" class="sr-only" type="file" multiple accept=".dbc" /></label> or drop them here.</p>
-      <p class="small">Every database applies to every channel until you change it under Channels below.</p>
+      <p><label class="button">Choose DBC files or a J1939 Digital Annex<input id="dbPick" class="sr-only" type="file" multiple accept=".dbc,.xlsx,.xls" /></label> or drop them here.</p>
+      <p class="small">Every database applies to every channel until you change it under Channels below. The J1939 Digital Annex is SAE's spreadsheet: this tool does not include it, but reads your own copy (.xlsx) here in the page.</p>
     </div>
     <p class="small" id="dbStatus" role="status"></p>
     <p class="clashline" id="clashLine" hidden><button type="button" id="clashBtn" class="badge" aria-haspopup="dialog">No clashes</button> <span class="small" id="clashNote"></span></p>
@@ -52,18 +52,18 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
 
   <dialog id="clashDlg" aria-labelledby="clashDlgH" class="clashdlg">
     <div class="dhead"><h2 id="clashDlgH">Database clashes</h2><button type="button" id="clashClose">Close</button></div>
-    <p class="small">Choices are kept with the databases' file names and SHA-256 checksums, and saved in the project file, so they are not asked again for the same files. Same-PGN definitions that differ by source address (J1939) are not looked for yet: that comes with J1939 decoding.</p>
+    <p class="small">Choices are kept with the databases' file names and SHA-256 checksums, and saved in the project file, so they are not asked again for the same files. On channels matched by PGN, definitions of the same PGN that differ by source address are a clash too: you can keep them all and match them on the source address, or pick one.</p>
     <div id="clashBody"></div>
   </dialog>
 
   <section class="panel" id="projPanel" aria-labelledby="projH">
     <h2 id="projH">Project</h2>
-    <p class="small">Save this set-up as a .json file and load it later: the files' names, sizes and SHA-256 checksums, the databases and their text encodings, which databases apply to each channel, clash choices, filters, time offsets and view settings. The log files themselves are not saved in it; on loading, the page lists them so you can open them again.</p>
+    <p class="small">Save this set-up as a .json file and load it later: the files' names, sizes and SHA-256 checksums, the databases and their text encodings, which databases apply to each channel and how frames are matched to them, clash choices, filters, time offsets and view settings. The log files themselves are not saved in it; on loading, the page lists them so you can open them again.</p>
     <div class="row">
       <button type="button" id="projSave">Save project</button>
       <label class="button">Load project<input id="projLoad" class="sr-only" type="file" accept=".json,application/json" /></label>
     </div>
-    <p class="small"><label><input type="checkbox" id="projEmbed" /> Include the database text in the project file</label> <span class="muted">(off by default: the project file then holds your DBC files' whole content, so anyone you give it to can read them)</span></p>
+    <p class="small"><label><input type="checkbox" id="projEmbed" /> Include the database text in the project file</label> <span class="muted">(off by default: the project file then holds your DBC files' whole content, so anyone you give it to can read them). A J1939 Digital Annex is never included, even with this ticked: the project names it by file name and checksum only, and you open it again yourself.</span></p>
     <p class="small" id="projStatus" role="status"></p>
     <div class="small" id="projNeeds"></div>
   </section>
@@ -94,6 +94,12 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
       </div>
       <label class="grp">Go to time (s) <input id="gotoTime" type="number" step="any" /></label>
     </div>
+    <div class="tbar" role="toolbar" aria-label="J1939">
+      <label class="grp"><input type="checkbox" id="j1939All" /> Show J1939 columns on every channel</label>
+      <label class="grp" id="hideTpWrap" hidden><input type="checkbox" id="hideTp" checked /> Hide transport packets <span class="small muted">(the TP.CM and TP.DT frames of each session; its row stays)</span></label>
+      <span class="small muted">J1939 columns show by themselves on channels matched by PGN (Databases, Channels).</span>
+    </div>
+    <Caveat kind="unverified" id="jCaveat" hidden>J1939: priority, PGN and addresses, transport sessions, DM1 and DM2, requests and address claims are read by rules from open descriptions (the Linux kernel's J1939 documentation, CSS Electronics' guides and the pretty_j1939 program), not from the SAE standards, which this project has not read. Not yet checked against the SAE standard. See <a href={methods}>Methods and limits</a>.</Caveat>
     <div class="posbar" id="posBar" hidden>
       <label for="pos">Position</label>
       <input id="pos" type="range" min="0" max="0" value="0" step="1" />
@@ -116,6 +122,22 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
             <input id="fName" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. engine" />
           </div>
           <p class="help small muted">Text in the message name from the databases, in any case. While it is set, frames no database names, error frames and events are hidden.</p>
+          <label class="lab" for="fPgn">J1939 PGN</label>
+          <div class="opts">
+            <input id="fPgn" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. 65226, 0xFECA, 0xFF00-0xFFFF" />
+            <select id="fPgnMode" aria-label="PGN list"><option value="include">Show only these</option><option value="exclude">Hide these</option></select>
+          </div>
+          <label class="lab" for="fSa">J1939 source</label>
+          <div class="opts">
+            <input id="fSa" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. 0, 0x17, 0x20-0x2F" />
+            <select id="fSaMode" aria-label="Source address list"><option value="include">Show only these</option><option value="exclude">Hide these</option></select>
+          </div>
+          <label class="lab" for="fDa">J1939 destination</label>
+          <div class="opts">
+            <input id="fDa" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. 0xFF, 33" />
+            <select id="fDaMode" aria-label="Destination address list"><option value="include">Show only these</option><option value="exclude">Hide these</option></select>
+          </div>
+          <p class="help small muted">Decimal, or hexadecimal with 0x in front; <code>lo-hi</code> is a range. These test every 29-bit frame, and transport sessions by the PGN they carry. With "Show only these", 11-bit frames, error frames and events are hidden; a destination list also hides PDU2 frames, which have no destination address.</p>
           <span class="lab">Channels</span>
           <div class="opts" id="fChannels"><span class="muted small">All</span></div>
           <span class="lab">Types</span>
@@ -126,6 +148,7 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
             <label><input type="checkbox" data-type="fdbrs" checked /> FD+BRS</label>
             <label><input type="checkbox" data-type="error" checked /> Error frames</label>
             <label><input type="checkbox" data-type="event" checked /> Events</label>
+            <label><input type="checkbox" data-type="session" checked /> J1939 transport sessions</label>
           </div>
           <span class="lab">Direction</span>
           <div class="opts">
@@ -161,6 +184,10 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
     </div>
     <div class="detail" id="detail" aria-live="polite"><p class="muted">Select a row to see all of it here. Arrow keys move the selection; Page Up and Page Down move by a screen; Enter shows or hides a frame's signals.</p></div>
     <div class="layout" id="layoutBox" aria-labelledby="layoutH" role="region" hidden></div>
+    <details id="claims" class="claims" hidden>
+      <summary>Address claims (J1939) <span class="summary-note" id="claimsNote"></span></summary>
+      <div class="details-body sans small" id="claimsBody"></div>
+    </details>
   </section>
 
   <script>

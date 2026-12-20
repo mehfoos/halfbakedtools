@@ -5,8 +5,9 @@ import { F_EXT, F_FD, F_BRS, F_RTR, F_ERR, F_TX, F_DIR_KNOWN } from "./frames.ts
 import {
   parseIdRules, matchId, compileFilter, defaultFilter, buildView, mergeShifts, rowTime, rowKey, findKey, rowAtTime,
   FixedTracker, changedBytes, SLOT_SPAN, TYPE_WORD, frameType, frameDir, fmtId, fmtBytes, fmtSeconds, fmtDateTime,
+  parseNumRules, idPgn, idDa, isSess, sessOf,
 } from "./trace.ts";
-import type { FilterSpec, ViewFile } from "./trace.ts";
+import type { FilterSpec, ViewFile, ViewOpts } from "./trace.ts";
 
 const ms = 1e6;
 function store(rows: [number, number, number, number, number[]][], chunkFrames = 4): FrameStore {
@@ -200,4 +201,86 @@ test("F9: physical values shown to 15 significant digits, trailing zeros trimmed
   assert.equal(fmtPhys(2.5e-300), "2.5e-300");
   assert.equal(fmtPhys(null), "NA");
   assert.equal(fmtPhysFull(null), "NA");
+});
+
+// ---- J1939 (phase 4) ------------------------------------------------------------------------------------------------
+
+test("number lists for PGN, source and destination: decimal, 0x hexadecimal, ranges; others are errors", () => {
+  assert.deepEqual(parseNumRules("65226, 0xFECA 0xF000-0xF0FF 300", 0x3ffff), { rules: [[65226, 65226], [0xfeca, 0xfeca], [0xf000, 0xf0ff], [300, 300]], errors: [] });
+  assert.deepEqual(parseNumRules("FECA 256 0x1FF 7", 255), { rules: [[7, 7]], errors: ["FECA", "256", "0x1FF"] }, "hex needs 0x; above the limit is an error");
+  assert.deepEqual(parseNumRules("20-10", 255).rules, [[10, 20]]);
+  assert.equal(idPgn(0x18feca00), 0xfeca);
+  assert.equal(idPgn(0x18ef2103), 0xef00, "PDU1: the destination is not part of the PGN");
+  assert.equal(idPgn(0x19ef2103), 0x1ef00, "data page bit");
+  assert.equal(idDa(0x18ef2103), 0x21);
+  assert.equal(idDa(0x18feca00), null);
+});
+
+const J1 = () => store([
+  [0, 0x18feca00, 1, F_EXT, [0, 0, 0, 0, 0, 0, 0xff, 0xff]],   // DM1 from 0x00 (PDU2)
+  [1, 0x18ef2103, 1, F_EXT, [1]],                              // PGN 0xEF00 from 0x03 to 0x21
+  [2, 0x123, 1, 0, [1]],                                       // 11-bit
+  [3, 0x18eaff03, 1, F_EXT, [0xca, 0xfe, 0]],                  // request from 0x03 to global
+  [4, 0, 1, F_ERR, []],
+]);
+
+test("filters by PGN, source and destination: show only or hide; 11-bit and error frames have no J1939 fields", () => {
+  const f = [{ store: J1(), shift: 0 }];
+  assert.deepEqual(rowsOf(f, { pgns: "65226" }), [0]);
+  assert.deepEqual(rowsOf(f, { pgns: "0xFECA", pgnMode: "exclude" }), [1, 2, 3, 4], "hiding a PGN keeps everything else");
+  assert.deepEqual(rowsOf(f, { sas: "3" }), [1, 3]);
+  assert.deepEqual(rowsOf(f, { sas: "0x03", saMode: "exclude" }), [0, 2, 4]);
+  assert.deepEqual(rowsOf(f, { das: "0x21" }), [1], "PDU2 frames have no destination address");
+  assert.deepEqual(rowsOf(f, { das: "255" }), [3]);
+  assert.deepEqual(rowsOf(f, { das: "0x21", daMode: "exclude" }), [0, 2, 3, 4], "PDU2 frames are not hidden by a destination list");
+  assert.deepEqual(rowsOf(f, { pgns: "0xEA00", sas: "3" }), [3], "lists combine");
+  assert.deepEqual(compileFilter(spec({ pgns: "xyz", das: "300" })).errors, ["xyz", "300"]);
+});
+
+/** A store with one transport session (frames 1-3) and one orphan TP.DT (frame 5). */
+function J2() {
+  const s = new FrameStore({ chunkFrames: 4 });
+  const fr: [number, number, number[]][] = [
+    [0, 0x18feca00, [0, 0, 0, 0, 0, 0, 0xff, 0xff]],
+    [1, 0x1cecff00, [32, 10, 0, 2, 0xff, 0xca, 0xfe, 0]],    // BAM, 10 bytes, 2 packets, PGN 0xFECA
+    [2, 0x1cebff00, [1, 1, 2, 3, 4, 5, 6, 7]],
+    [3, 0x1cebff00, [2, 8, 9, 10, 0xff, 0xff, 0xff, 0xff]],
+    [4, 0x123, [1]],
+    [5, 0x1cebff07, [1, 0, 0, 0, 0, 0, 0, 0]],
+  ];
+  for (const [t, id, d] of fr) s.frame(t * ms, id, 1, id > 0x7ff ? F_EXT : 0, 8, new Uint8Array(d), 0, d.length);
+  s.addSession({ ch: 1, sa: 0, da: 0xff, pgn: 0xfeca, kind: "bam", size: 10, packets: 2, start: 1 * ms, end: 3 * ms, status: "complete", data: new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]), frames: [1, 2, 3] });
+  return s;
+}
+
+test("transport sessions: one row after the session's last frame, only on J1939 channels; member frames can be hidden", () => {
+  const s = J2();
+  const f = [{ store: s, shift: 0 }];
+  const show = (over: Partial<FilterSpec>, opts: ViewOpts) => {
+    const v = buildView(f, spec(over), undefined, opts);
+    return Array.from({ length: v.n }, (_, r) => (isSess(v.idx[r]) ? `S${sessOf(v.idx[r])}@${rowTime(f, v, r) / ms}` : v.idx[r] < 0 ? "E" : rowTime(f, v, r) / ms));
+  };
+  assert.deepEqual(show({}, {}), [0, 1, 2, 3, 4, 5], "not J1939: no session rows, nothing hidden");
+  const J = { j1939: () => true };
+  assert.deepEqual(show({}, J), [0, 1, 2, 3, "S0@3", 4, 5]);
+  assert.deepEqual(show({}, { ...J, hideTp: true }), [0, "S0@3", 4, 5], "member frames hidden; the orphan TP.DT (5) stays");
+  assert.deepEqual(show({}, { j1939: (_s, ch) => ch === 2 }), [0, 1, 2, 3, 4, 5], "another channel");
+  // Filters: the session's PGN is the one it carries; its source and destination are the session's.
+  assert.deepEqual(show({ pgns: "65226" }, { ...J, hideTp: true }), [0, "S0@3"]);
+  assert.deepEqual(show({ pgns: "0xEB00" }, J), [2, 3, 5]);
+  assert.deepEqual(show({ das: "255" }, { ...J, hideTp: true }), [5], "PGN 0xFECA is PDU2: no destination, even sent by BAM");
+  assert.deepEqual(show({ types: { ...defaultFilter().types, session: false } }, J), [0, 1, 2, 3, 4, 5]);
+  assert.deepEqual(show({ ids: "123" }, J), [4], "identifier lists hide sessions (no identifier of their own)");
+  assert.deepEqual(show({ from: 0.0029 }, J), [3, "S0@3", 4, 5], "time of a session = its last frame");
+  assert.deepEqual(show({ name: "x" }, { ...J, sessName: (_slot, k) => k === 0 }), ["S0@3"]);
+  assert.equal(rowKey(f, buildView(f, spec({}), undefined, J), 4), -1, "a session has no identifier key");
+});
+
+test("transport sessions closing out of order are kept in order of their last frame", () => {
+  const s = J2();
+  const base = { ch: 1, sa: 9, da: 0xff, pgn: 1, kind: "bam" as const, size: 9, packets: 2, start: 0, end: 0, status: "aborted" as const, data: null };
+  s.addSession({ ...base, frames: [5] });
+  s.addSession({ ...base, frames: [0] });
+  assert.deepEqual(s.sessions.map((x) => x.after), [0, 3, 5]);
+  assert.ok(s.isTp(0) && s.isTp(2) && !s.isTp(4));
 });

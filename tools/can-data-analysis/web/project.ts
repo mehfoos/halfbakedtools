@@ -2,15 +2,24 @@
 // Files are named, not stored: logs by name, size and SHA-256; databases by name, SHA-256 and text encoding. A
 // browser cannot reopen a file by path, so loading a project lists the files it needs and the visitor drops them in
 // again; they are matched by SHA-256. The database text can be put in the file on request (off by default, owner
-// decision D14). The SAE J1939 Digital Annex (a later phase) is never put in it. Nothing here touches the network.
+// decision D14). The SAE J1939 Digital Annex is never put in it, even when the visitor asks for the database text: it is
+// the visitor's licensed copy (plan, "Saving and loading"). Nothing here touches the network.
+//
+// Version 2 (phase 4, J1939) adds: matching modes per channel and per database on a channel, the database kind
+// ("annex"), the PGN, source and destination filters, the "J1939 transport sessions" row type, the J1939 view
+// settings, and the clash choice "match on source address". Version 1 files are read as before.
 
 import type { FilterSpec } from "./trace.ts";
 import type { Choices, MessageChoice } from "./dbset.ts";
+import type { MatchMode } from "./j1939types.ts";
 import { defaultFilter } from "./trace.ts";
 
 export const PROJECT_KIND = "halfbakedtools.com/can-data-analysis project";
 /** Version of the project file layout. A reader refuses a newer one it does not know. */
-export const PROJECT_VERSION = 1;
+export const PROJECT_VERSION = 2;
+
+const MODES: MatchMode[] = ["id", "pgn", "pgn-sa", "pgn-sa-da"];
+const isMode = (x: unknown): x is MatchMode => MODES.includes(x as MatchMode);
 
 export interface ProjectLog {
   name: string;
@@ -27,18 +36,27 @@ export interface ProjectDb {
   size: number;
   sha256: string;
   encoding: string;
-  /** The file's bytes in base64, only when the visitor asked for the text to be included. */
+  /** The file's bytes in base64, only when the visitor asked for the text to be included (never for an Annex). */
   base64?: string;
+  /** "annex": the visitor's J1939 Digital Annex (.xlsx); absent: a DBC file. */
+  kind?: "annex";
 }
 
-/** Databases that apply to one channel of one log, when the visitor changed them from "all". */
-export interface ProjectChannel { file: number; ch: number; databases: number[] }
+/**
+ * Settings of one channel of one log that differ from the defaults: the databases that apply (absent = all), the
+ * matching mode (absent = automatic) and per-database modes (index into `databases`).
+ */
+export interface ProjectChannel { file: number; ch: number; databases?: number[]; mode?: MatchMode; dbModes?: { db: number; mode: MatchMode }[] }
 
 export interface ProjectView {
   mode: "chrono" | "fixed";
   timeMode: "start" | "abs" | "delta";
   /** Which file the trace shows: index into `files`, or "all" (merged). */
   show: number | "all";
+  /** "Show J1939 columns" on every channel, whatever its matching mode. */
+  j1939: boolean;
+  /** "Hide transport packets" (TP.CM and TP.DT frames that belong to a session). */
+  hideTp: boolean;
 }
 
 export interface Project {
@@ -181,21 +199,32 @@ export function parseProject(text: string): { project: Project | null; errors: s
   (Array.isArray(j.databases) ? j.databases : []).forEach((d: unknown, k: number) => {
     if (isObj(d) && isStr(d.name) && isSha(d.sha256)) {
       const e: ProjectDb = { name: d.name, size: isNum(d.size) ? d.size : -1, sha256: d.sha256, encoding: d.encoding === "utf-8" ? "utf-8" : "windows-1252" };
-      if (isStr(d.base64)) e.base64 = d.base64;
+      if (d.kind === "annex") e.kind = "annex";
+      else if (isStr(d.base64)) e.base64 = d.base64;
       databases.push(e);
     } else { errors.push(`Database entry ${k + 1} is incomplete and was left out.`); databases.push(null as unknown as ProjectDb); }
   });
   const channels: ProjectChannel[] = [];
   for (const c of Array.isArray(j.channels) ? j.channels : []) {
-    if (isObj(c) && isNum(c.file) && isNum(c.ch) && Array.isArray(c.databases) && c.databases.every(isNum) && files[c.file] &&
-      (c.databases as number[]).every((d) => !!databases[d])) channels.push({ file: c.file, ch: c.ch, databases: c.databases as number[] });
-    else errors.push("A channel's database list names a file that is not in the project and was left out.");
+    const dbsOk = c && isObj(c) && (c.databases === undefined || (Array.isArray(c.databases) && c.databases.every(isNum) && (c.databases as number[]).every((d) => !!databases[d])));
+    if (isObj(c) && isNum(c.file) && isNum(c.ch) && files[c.file] && dbsOk) {
+      const e: ProjectChannel = { file: c.file, ch: c.ch };
+      if (Array.isArray(c.databases)) e.databases = c.databases as number[];
+      if (c.mode !== undefined) { if (isMode(c.mode)) e.mode = c.mode; else errors.push(`A channel's matching mode "${String(c.mode)}" is not known and was left out.`); }
+      if (Array.isArray(c.dbModes)) {
+        const ok = c.dbModes.filter((x: unknown) => isObj(x) && isNum(x.db) && !!databases[x.db as number] && isMode(x.mode)) as { db: number; mode: MatchMode }[];
+        if (ok.length < c.dbModes.length) errors.push("A channel's database matching mode names a database that is not in the project, or an unknown mode, and was left out.");
+        if (ok.length) e.dbModes = ok.map((x) => ({ db: x.db, mode: x.mode }));
+      }
+      channels.push(e);
+    } else errors.push("A channel's database list names a file that is not in the project and was left out.");
   }
   const choices: Choices = { messages: {}, priority: {} };
   if (isObj(j.choices)) {
     if (isObj(j.choices.messages)) for (const [k, v] of Object.entries(j.choices.messages)) {
       if (isObj(v) && isStr(v.pick)) choices.messages[k] = { pick: v.pick } as MessageChoice;
       else if (isObj(v) && v.both === true) choices.messages[k] = { both: true };
+      else if (isObj(v) && v.bySa === true) choices.messages[k] = { bySa: true };
     }
     if (isObj(j.choices.priority)) for (const [k, v] of Object.entries(j.choices.priority)) if (Array.isArray(v) && v.every(isStr)) choices.priority[k] = v;
   }
@@ -210,10 +239,16 @@ export function parseProject(text: string): { project: Project | null; errors: s
     if (isNum(f.from)) filter.from = f.from;
     if (isNum(f.to)) filter.to = f.to;
     if (isStr(f.name)) filter.name = f.name;
+    for (const [k, m] of [["pgns", "pgnMode"], ["sas", "saMode"], ["das", "daMode"]] as const) {
+      if (isStr(f[k])) filter[k] = f[k] as string;
+      if (f[m] === "exclude") filter[m] = "exclude";
+    }
   }
-  const view: ProjectView = { mode: "chrono", timeMode: "start", show: "all" };
+  const view: ProjectView = { mode: "chrono", timeMode: "start", show: "all", j1939: false, hideTp: true };
   if (isObj(j.view)) {
     if (j.view.mode === "fixed") view.mode = "fixed";
+    if (j.view.j1939 === true) view.j1939 = true;
+    if (j.view.hideTp === false) view.hideTp = false;
     if (j.view.timeMode === "abs" || j.view.timeMode === "delta") view.timeMode = j.view.timeMode;
     if (isNum(j.view.show) && files[j.view.show]) view.show = j.view.show;
   }

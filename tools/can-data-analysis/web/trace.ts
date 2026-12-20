@@ -80,6 +80,51 @@ export function matchId(rules: IdRule[], id: number, ext: boolean): boolean {
   return false;
 }
 
+/** A list of numbers typed by the user (PGN, source or destination addresses): inclusive ranges. */
+export type NumRule = [number, number];
+
+/**
+ * Parses a list of numbers: decimal (65226), or hexadecimal with 0x in front (0xFECA), separated by commas or spaces;
+ * `lo-hi` is a range. Numbers above `max` are errors.
+ */
+export function parseNumRules(text: string, max: number): { rules: NumRule[]; errors: string[] } {
+  const rules: NumRule[] = [];
+  const errors: string[] = [];
+  const num = (t: string): number | null => {
+    const m = /^(?:0x([0-9a-f]{1,8})|([0-9]{1,9}))$/i.exec(t.trim());
+    if (!m) return null;
+    const v = m[1] !== undefined ? parseInt(m[1], 16) : parseInt(m[2], 10);
+    return v <= max ? v : null;
+  };
+  for (const tok of text.split(/[\s,;]+/).filter(Boolean)) {
+    const m = /^([^-]+)-([^-]+)$/.exec(tok);
+    if (m) {
+      const a = num(m[1]), b = num(m[2]);
+      if (a === null || b === null) { errors.push(tok); continue; }
+      rules.push([Math.min(a, b), Math.max(a, b)]);
+    } else {
+      const a = num(tok);
+      if (a === null) { errors.push(tok); continue; }
+      rules.push([a, a]);
+    }
+  }
+  return { rules, errors };
+}
+
+function inRules(rules: NumRule[], v: number): boolean {
+  for (const [lo, hi] of rules) if (v >= lo && v <= hi) return true;
+  return false;
+}
+
+/** PGN, source and destination of a 29-bit identifier, without building an object (the view's hot loop). */
+export function idPgn(id: number): number {
+  const pgn = (id >>> 8) & 0x3ffff;
+  return ((id >>> 16) & 0xff) < 240 ? pgn & 0x3ff00 : pgn;
+}
+export function idDa(id: number): number | null {
+  return ((id >>> 16) & 0xff) < 240 ? (id >>> 8) & 0xff : null;
+}
+
 // ---------------------------------------------------------------- filters
 
 export interface FilterSpec {
@@ -88,7 +133,8 @@ export interface FilterSpec {
   idMode: "include" | "exclude";
   /** Channels to show; null = all. */
   channels: number[] | null;
-  types: Record<FrameType | "event", boolean>;
+  /** "session": J1939 transport sessions (one row each). */
+  types: Record<FrameType | "event" | "session", boolean>;
   dirs: Record<Dir, boolean>;
   /** Time range in seconds on the view's time line; null = open. */
   from: number | null;
@@ -98,6 +144,18 @@ export interface FilterSpec {
    * message name contains it are shown; frames with no message, error frames and events are hidden.
    */
   name: string;
+  /**
+   * J1939 lists (see parseNumRules): PGN, source address, destination address, each shown only or hidden. They test
+   * 29-bit frames and transport sessions (a session's PGN is the one it carries). With "Show only these", 11-bit
+   * frames, error frames and events are hidden, and so are PDU2 frames for a destination list (they have no
+   * destination address).
+   */
+  pgns: string;
+  pgnMode: "include" | "exclude";
+  sas: string;
+  saMode: "include" | "exclude";
+  das: string;
+  daMode: "include" | "exclude";
 }
 
 /** Tells whether the frame (file slot in the view, identifier, flags, channel) has a message name holding the text. */
@@ -106,15 +164,24 @@ export type NameTest = (slot: number, id: number, flags: number, ch: number) => 
 export function defaultFilter(): FilterSpec {
   return {
     ids: "", idMode: "include", channels: null,
-    types: { data: true, remote: true, fd: true, fdbrs: true, error: true, event: true },
+    types: { data: true, remote: true, fd: true, fdbrs: true, error: true, event: true, session: true },
     dirs: { rx: true, tx: true, unknown: true },
     from: null, to: null, name: "",
+    pgns: "", pgnMode: "include", sas: "", saMode: "include", das: "", daMode: "include",
   };
 }
+
+/** What the filter needs to know about a transport session row. */
+export interface SessionFacts { pgn: number; sa: number; da: number; ch: number }
+
+/** Tells whether transport session `k` of file `slot` has a message name holding the text. */
+export type SessionNameTest = (slot: number, k: number) => boolean;
 
 export interface CompiledFilter {
   frame(id: number, flags: number, ch: number, tNs: number, slot?: number): boolean;
   event(ch: number | null, tNs: number): boolean;
+  /** A transport session row: its facts, time (view line), the flags of its last frame (direction), file and index. */
+  session(s: SessionFacts, tNs: number, flags: number, slot: number, k: number): boolean;
   /** True when it lets everything through (the view can skip testing). */
   all: boolean;
   errors: string[];
@@ -129,8 +196,23 @@ export interface CompiledFilter {
  *  - Message name text applies to data, remote and FD frames through `nameTest` (the worker's database lookup); with
  *    it set, error frames and events are hidden (they have no message), and so is everything when no test is given.
  */
-export function compileFilter(spec: FilterSpec, nameTest?: NameTest): CompiledFilter {
+export function compileFilter(spec: FilterSpec, nameTest?: NameTest, sessName?: SessionNameTest): CompiledFilter {
   const { rules, errors } = parseIdRules(spec.ids);
+  const pg = parseNumRules(spec.pgns ?? "", 0x3ffff), sa = parseNumRules(spec.sas ?? "", 255), da = parseNumRules(spec.das ?? "", 255);
+  errors.push(...pg.errors, ...sa.errors, ...da.errors);
+  const pgIn = spec.pgnMode !== "exclude", saIn = spec.saMode !== "exclude", daIn = spec.daMode !== "exclude";
+  const jAny = pg.rules.length > 0 || sa.rules.length > 0 || da.rules.length > 0;
+  /** A J1939 "show only these" list is set: rows with no J1939 fields are hidden. */
+  const jInclude = (pg.rules.length > 0 && pgIn) || (sa.rules.length > 0 && saIn) || (da.rules.length > 0 && daIn);
+  const jTest = (p: number, s: number, d: number | null): boolean => {
+    if (pg.rules.length && inRules(pg.rules, p) !== pgIn) return false;
+    if (sa.rules.length && inRules(sa.rules, s) !== saIn) return false;
+    if (da.rules.length) {
+      const hit = d !== null && inRules(da.rules, d);
+      if (hit !== daIn) return false;
+    }
+    return true;
+  };
   const chans = spec.channels ? new Set(spec.channels) : null;
   const lo = spec.from === null ? -Infinity : spec.from * 1e9;
   const hi = spec.to === null ? Infinity : spec.to * 1e9;
@@ -139,7 +221,7 @@ export function compileFilter(spec: FilterSpec, nameTest?: NameTest): CompiledFi
   const allTypes = Object.values(spec.types).every(Boolean);
   const allDirs = spec.dirs.rx && spec.dirs.tx && spec.dirs.unknown;
   const byName = !!(spec.name ?? "").trim();
-  const all = rules.length === 0 && !chans && allTypes && allDirs && lo === -Infinity && hi === Infinity && !byName;
+  const all = rules.length === 0 && !chans && allTypes && allDirs && lo === -Infinity && hi === Infinity && !byName && !jAny;
   return {
     all, errors,
     frame(id, flags, ch, t, slot = 0) {
@@ -148,16 +230,31 @@ export function compileFilter(spec: FilterSpec, nameTest?: NameTest): CompiledFi
       const type = frameType(flags);
       if (!spec.types[type]) return false;
       if (!spec.dirs[frameDir(flags)]) return false;
-      if (type === "error") return !include && !byName;
+      if (type === "error") return !include && !byName && !jInclude;
+      if (jAny) {
+        if (flags & F_EXT) { if (!jTest(idPgn(id), id & 0xff, idDa(id))) return false; }
+        else if (jInclude) return false;
+      }
       if (byName && !(nameTest && nameTest(slot, id, flags, ch))) return false;
       if (include) return matchId(rules, id, (flags & F_EXT) !== 0);
       if (exclude) return !matchId(rules, id, (flags & F_EXT) !== 0);
       return true;
     },
     event(ch, t) {
-      if (!spec.types.event || include || byName) return false;
+      if (!spec.types.event || include || byName || jInclude) return false;
       if (t < lo || t > hi) return false;
       if (chans && ch !== null && !chans.has(ch)) return false;
+      return true;
+    },
+    session(s, t, flags, slot, k) {
+      // A session has no identifier of its own: "Show only these" identifiers hides it, as it hides events.
+      if (spec.types.session === false || include) return false;
+      if (t < lo || t > hi) return false;
+      if (chans && !chans.has(s.ch)) return false;
+      if (!spec.dirs[frameDir(flags)]) return false;
+      // The destination of a PDU2 PGN carried by a broadcast announce is the global address; the PGN says broadcast.
+      if (jAny && !jTest(s.pgn, s.sa, ((s.pgn >>> 8) & 0xff) < 240 ? s.da : null)) return false;
+      if (byName && !(sessName && sessName(slot, k))) return false;
       return true;
     },
   };
@@ -169,9 +266,22 @@ export function compileFilter(spec: FilterSpec, nameTest?: NameTest): CompiledFi
 export interface ViewFile { store: FrameStore; shift: number }
 
 /**
- * The rows a view shows, in order. Row r is frame `idx[r]` of file `file[r]`, or event `-1 - idx[r]` when negative.
+ * The rows a view shows, in order. Row r is frame `idx[r]` of file `file[r]`; event `-1 - idx[r]` when negative and
+ * above -SESS_BASE; transport session `sessOf(idx[r])` below that.
  */
 export interface View { n: number; file: Uint16Array; idx: Int32Array }
+
+/** Row indices below -SESS_BASE name transport sessions (events stay above: a store never holds 2^30 events). */
+export const SESS_BASE = 0x40000000;
+export const sessIdx = (k: number): number => -SESS_BASE - 1 - k;
+export const sessOf = (idx: number): number => -SESS_BASE - 1 - idx;
+export const isSess = (idx: number): boolean => idx < -SESS_BASE;
+
+/**
+ * What a view needs beyond the filter. `j1939(slot, ch)`: the channel is read as J1939, so its transport sessions get
+ * rows; `hideTp`: on those channels, the TP.CM and TP.DT frames that belong to a session are left out (orphans stay).
+ */
+export interface ViewOpts { j1939?: (slot: number, ch: number) => boolean; hideTp?: boolean; sessName?: SessionNameTest }
 
 /**
  * Shifts that merge files onto one time line. When every file states a calendar start time, files are placed by it
@@ -200,12 +310,18 @@ class Grow {
   done(): View { return { n: this.n, file: this.file.subarray(0, this.n), idx: this.idx.subarray(0, this.n) }; }
 }
 
-/** The rows of one file that pass the filter, frames and events in file order (an event goes before frame `seq`). */
-function fileRows(f: ViewFile, filt: CompiledFilter, slot: number, out: Grow): void {
-  const s = f.store, ev = s.events;
-  let j = 0;
+/**
+ * The rows of one file that pass the filter, frames and events in file order (an event goes before frame `seq`); a
+ * transport session goes right after its last frame, on channels read as J1939.
+ */
+function fileRows(f: ViewFile, filt: CompiledFilter, slot: number, out: Grow, opts: ViewOpts): void {
+  const s = f.store, ev = s.events, ss = s.sessions;
+  const isJ = opts.j1939 ?? (() => false);
+  const hideTp = !!opts.hideTp && ss.length > 0;
+  let j = 0, q = 0;
   for (let c = 0, base = 0; c < s.chunks.length; c++, base += s.chunkFrames) {
     const ch = s.chunks[c];
+    const tp = hideTp ? ch.tp : null;
     for (let k = 0; k < ch.n; k++) {
       const i = base + k;
       while (j < ev.length && ev[j].seq <= i) {
@@ -213,7 +329,13 @@ function fileRows(f: ViewFile, filt: CompiledFilter, slot: number, out: Grow): v
         if (ev[j].attached < 0 && filt.event(ev[j].ch, s.eventTime(j) + f.shift)) out.push(slot, -1 - j);
         j++;
       }
-      if (filt.all || filt.frame(ch.id[k], ch.flags[k], ch.ch[k], ch.t[k] + f.shift, slot)) out.push(slot, i);
+      const hidden = tp !== null && (tp[k >> 3] & (1 << (k & 7))) !== 0 && isJ(slot, ch.ch[k]);
+      if (!hidden && (filt.all || filt.frame(ch.id[k], ch.flags[k], ch.ch[k], ch.t[k] + f.shift, slot))) out.push(slot, i);
+      while (q < ss.length && ss[q].after <= i) {
+        const x = ss[q];
+        if (isJ(slot, x.ch) && filt.session(x, x.end + f.shift, ch.flags[k], slot, q)) out.push(slot, sessIdx(q));
+        q++;
+      }
     }
   }
   for (; j < ev.length; j++) if (ev[j].attached < 0 && filt.event(ev[j].ch, s.eventTime(j) + f.shift)) out.push(slot, -1 - j);
@@ -222,18 +344,18 @@ function fileRows(f: ViewFile, filt: CompiledFilter, slot: number, out: Grow): v
 /** Time of row r of a view on the view's time line, ns. */
 export function rowTime(files: ViewFile[], v: View, r: number): number {
   const f = files[v.file[r]], i = v.idx[r];
-  return (i >= 0 ? f.store.t(i) : f.store.eventTime(-1 - i)) + f.shift;
+  return (i >= 0 ? f.store.t(i) : i < -SESS_BASE ? f.store.sessions[sessOf(i)].end : f.store.eventTime(-1 - i)) + f.shift;
 }
 
 /**
  * Builds a view. One file: its rows in file order. Several: each file's rows merged by time on the shared time line
  * (each file's own order is kept; on equal times the earlier file in the list comes first).
  */
-export function buildView(files: ViewFile[], spec: FilterSpec, nameTest?: NameTest): View {
+export function buildView(files: ViewFile[], spec: FilterSpec, nameTest?: NameTest, opts: ViewOpts = {}): View {
   if (files.length > MAX_VIEW_FILES) throw new Error(`A view holds at most ${MAX_VIEW_FILES} files`);
-  const filt = compileFilter(spec, nameTest);
-  if (files.length === 1) { const g = new Grow(); fileRows(files[0], filt, 0, g); return g.done(); }
-  const parts = files.map((f, slot) => { const g = new Grow(); fileRows(f, filt, slot, g); return g.done(); });
+  const filt = compileFilter(spec, nameTest, opts.sessName);
+  if (files.length === 1) { const g = new Grow(); fileRows(files[0], filt, 0, g, opts); return g.done(); }
+  const parts = files.map((f, slot) => { const g = new Grow(); fileRows(f, filt, slot, g, opts); return g.done(); });
   const out = new Grow();
   const pos = parts.map(() => 0);
   const head = parts.map((p) => (p.n ? rowTime(files, p, 0) : Infinity));

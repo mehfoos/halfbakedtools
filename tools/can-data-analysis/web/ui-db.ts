@@ -1,9 +1,16 @@
-// The Databases panel (DBC files), the Channels table (which databases apply to each channel) and the clash dialog.
-// Databases are read and checked in the worker; this file only shows what it reports and sends the visitor's choices.
+// The Databases panel (DBC files and the visitor's J1939 Digital Annex), the Channels table (which databases apply to
+// each channel, and how frames are matched to them) and the clash dialog. Databases are read and checked in the
+// worker; this file only shows what it reports and sends the visitor's choices.
 import { $, esc, nf, size } from "./ui-common.ts";
 import type { App } from "./ui-common.ts";
 import type { DbSummary, GroupReport } from "./worker.ts";
 import { fmtId } from "./trace.ts";
+import { MATCH_MODES, MODE_WORD } from "./dbset.ts";
+import type { MatchMode } from "./dbset.ts";
+
+const isAnnexName = (name: string) => /\.xlsx?$/i.test(name);
+const pgnText = (p: number) => `${p} (0x${p.toString(16).toUpperCase().padStart(4, "0")})`;
+const hex2 = (b: number) => (b < 16 ? "0" : "") + b.toString(16).toUpperCase();
 
 const PROBLEMS_SHOWN = 300;
 
@@ -26,23 +33,28 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
 
   function addBytes(name: string, bytes: Uint8Array, encoding: string): void {
     const dbId = nextDbId++;
+    const annex = isAnnexName(name);
     const el = document.createElement("li");
-    el.className = "file db";
+    el.className = `file db${annex ? " annex" : ""}`;
     el.innerHTML = `
       <div class="fhead"><span class="fname"></span><span class="muted small fsize"></span><span class="grow"></span>
         <button type="button" class="small dremove">Remove</button></div>
-      <div class="frow"><label>Text encoding <select class="denc"><option value="windows-1252">Windows-1252 (usual for DBC files)</option><option value="utf-8">UTF-8</option></select></label></div>
+      ${annex ? `<p class="small muted">Your J1939 Digital Annex: read here only, never put in a project file.</p>` : `<div class="frow"><label>Text encoding <select class="denc"><option value="windows-1252">Windows-1252 (usual for DBC files)</option><option value="utf-8">UTF-8</option></select></label></div>`}
       <p class="status"></p>
       <dl class="facts"></dl>
+      <div class="dannex"></div>
       <div class="dprob"></div>`;
     const q = (sel: string) => el.querySelector(sel) as HTMLElement;
     q(".fname").textContent = name;
     q(".fsize").textContent = size(bytes.length);
-    (q(".denc") as HTMLSelectElement).value = encoding;
-    q(".dremove").addEventListener("click", () => { app.send({ type: "dbRemove", dbId }); db.delete(dbId); el.remove(); refreshSummary(); });
-    q(".denc").addEventListener("change", (e) => app.send({ type: "dbEncoding", dbId, encoding: (e.target as HTMLSelectElement).value }));
+    if (!annex) {
+      (q(".denc") as HTMLSelectElement).value = encoding;
+      q(".denc").addEventListener("change", (e) => app.send({ type: "dbEncoding", dbId, encoding: (e.target as HTMLSelectElement).value }));
+    }
+    q(".dremove").addEventListener("click", () => { app.send({ type: "dbRemove", dbId }); db.delete(dbId); el.remove(); refreshSummary(); renderChannels(); });
     $("dbList").append(el);
-    db.set(dbId, { s: { dbId, name, size: bytes.length, key: "", sha256: "", encoding, status: "reading", message: "", messages: 0, signals: 0, nodes: 0, problems: [] }, bytes, el });
+    // The page keeps a DBC file's bytes for "include the database text"; an Annex is never included, so not kept.
+    db.set(dbId, { s: { dbId, name, size: bytes.length, key: "", sha256: "", encoding, status: "reading", message: "", messages: 0, signals: 0, nodes: 0, problems: [], kind: annex ? "annex" : "dbc" }, bytes: annex ? new Uint8Array(0) : bytes, el });
     app.send({ type: "dbAdd", dbId, name, bytes: bytes.slice(), encoding });
   }
 
@@ -68,14 +80,30 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
     st.textContent = s.status === "reading" ? "Reading…" : s.message;
     st.className = `status${s.status === "error" ? " notice bad" : ""}`;
     const facts: [string, string][] = [];
-    if (s.status === "done") {
+    const a = s.annex;
+    if (s.status === "done" && a) {
+      facts.push(["Sheet", `"${a.sheet}", header on row ${nf(a.headerRow)}`], ["PGNs", `${nf(a.pgns)} (${nf(a.pgnsWithSignals)} with at least one SPN that can be decoded)`],
+        ["SPNs that can be decoded", nf(a.spns)], ["Not decodable from this sheet", nf(a.notDecodable.length)]);
+    } else if (s.status === "done") {
       facts.push(["Messages", nf(s.messages)], ["Signals", nf(s.signals)], ["Nodes", nf(s.nodes)]);
     }
     if (s.sha256) facts.push(["SHA-256", s.sha256]);
     q(".facts").innerHTML = facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd${k === "SHA-256" ? ' class="mono small"' : ""}>${esc(v)}</dd>`).join("");
+    const abox = q(".dannex");
+    if (a && s.status === "done") {
+      const openCols = abox.querySelector("details.acols")?.hasAttribute("open") ?? false;
+      const openNd = abox.querySelector("details.and")?.hasAttribute("open") ?? false;
+      const nd = a.notDecodable.slice(0, PROBLEMS_SHOWN);
+      abox.innerHTML = `<details class="acols"${openCols ? " open" : ""}><summary>Columns matched: ${nf(a.columns.filter(([, h]) => h).length)} of ${nf(a.columns.length)}</summary><div class="details-body">
+        <p class="small">Column names differ between revisions of the Digital Annex, so they are found by name. A field with no column is not read.</p>
+        <table class="ptable"><thead><tr><th>Used for</th><th>Column found in the sheet</th></tr></thead><tbody>${a.columns.map(([what, h]) => `<tr><td>${esc(what)}</td><td>${h ? esc(h) : `<span class="muted">none</span>`}</td></tr>`).join("")}</tbody></table></div></details>` +
+        (a.notDecodable.length ? `<details class="and"${openNd ? " open" : ""}><summary>Not decodable from this sheet: ${nf(a.notDecodable.length)}</summary><div class="details-body">
+        <p class="small">Each of these is listed rather than guessed: the sheet does not give its place, length or scaling in a form the tool reads exactly.${a.notDecodable.length > nd.length ? ` The first ${nf(nd.length)} are listed.` : ""}</p>
+        <table class="ptable"><thead><tr><th>Row</th><th>PGN</th><th>SPN</th><th>Reason</th></tr></thead><tbody>${nd.map((x) => `<tr><td class="num">${x.row ? nf(x.row) : "NA"}</td><td class="num">${x.pgn === null ? "NA" : x.pgn}</td><td class="num">${x.spn === null ? "NA" : x.spn}</td><td>${esc(x.reason)}</td></tr>`).join("")}</tbody></table></div></details>` : "");
+    } else abox.innerHTML = "";
     const box = q(".dprob");
     const open = box.querySelector("details")?.open ?? false;
-    if (s.status !== "done") box.innerHTML = "";
+    if (s.status !== "done" || a) box.innerHTML = "";
     else if (!s.problems.length) box.innerHTML = `<p class="small">Lines the reader could not use: none</p>`;
     else {
       const shown = s.problems.slice(0, PROBLEMS_SHOWN);
@@ -119,25 +147,55 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
     const dbs = [...db.values()].filter((d) => d.s.key);
     const body = $("chanBody");
     const overrides = Object.keys(app.assign).length;
-    $("chanNote").textContent = overrides ? `changed on ${nf(overrides)} channels` : "every database on every channel";
-    if (!logs.some((l) => l.channels.length) || !dbs.length) {
-      body.innerHTML = `<p class="small muted">Open a log file and a database to choose which databases apply to each channel. Until you change it, every database applies to every channel.</p>`;
+    const jCount = [...app.chanModes.values()].filter((c) => c.mode !== "id").length;
+    $("chanNote").textContent = [overrides ? `databases changed on ${nf(overrides)} channels` : "every database on every channel", jCount ? `J1939 matching on ${nf(jCount)} channel${jCount > 1 ? "s" : ""}` : ""].filter(Boolean).join("; ");
+    if (!logs.some((l) => l.channels.length)) {
+      body.innerHTML = `<p class="small muted">Open a log file to choose, for each channel, which databases apply and how frames are matched to them. Until you change it, every database applies to every channel.</p>`;
       return;
     }
-    const focus = document.activeElement instanceof HTMLInputElement ? document.activeElement.dataset.cell : undefined;
-    body.innerHTML = `<p class="small">Tick the databases that apply to each channel. A channel you have not changed uses every database, including ones opened later.</p>
-      <div class="twrap"><table class="ctable"><thead><tr><th scope="col">File</th><th scope="col">Channel</th>${dbs.map((d) => `<th scope="col">${esc(d.s.name)}</th>`).join("")}</tr></thead><tbody>${
+    const act = document.activeElement as HTMLElement | null;
+    const focus = act && (act instanceof HTMLInputElement || act instanceof HTMLSelectElement) ? act.dataset.cell : undefined;
+    const modeOpts = (cur: string, first: string) => first + MATCH_MODES.map((m) => `<option value="${m}" ${cur === m ? "selected" : ""}>${esc(MODE_WORD[m])}</option>`).join("");
+    const why: [string[], string][] = [];
+    body.innerHTML = `<p class="small">Choose how frames on each channel are matched to database messages, and tick the databases that apply. A channel you have not changed uses every database, including ones opened later. Whole identifier: all bits equal. The J1939 modes compare the parameter group number (PGN) and, if chosen, the source and destination addresses; priority is ignored. A database's own mode, set beside its tick box, wins over the channel's. A J1939 Digital Annex is always matched by PGN, as it names no source addresses.</p>
+      <div class="twrap"><table class="ctable chantable"><thead><tr><th scope="col">File</th><th scope="col">Channel</th><th scope="col">Matching mode</th>${dbs.map((d) => `<th scope="col">${esc(d.s.name)}</th>`).join("")}</tr></thead><tbody>${
       logs.flatMap((l) => l.channels.map((ch) => {
         const key = `${l.id}:${ch}`;
         const list = app.assign[key];
-        return `<tr><td>${esc(l.name)}</td><td class="num">${ch}${list ? ` <span class="small muted">(changed)</span>` : ""}</td>${dbs.map((d) => `<td><input type="checkbox" data-chan="${key}" data-db="${esc(d.s.key)}" data-cell="${esc(key + "|" + d.s.key)}" aria-label="${esc(`${d.s.name} on ${l.name} channel ${ch}`)}" ${!list || list.includes(d.s.key) ? "checked" : ""} /></td>`).join("")}</tr>`;
+        const r = app.chanModes.get(key);
+        const chosen = app.modes[key];
+        if (r?.why && r.auto) { const w = why.find((x) => x[1] === r.why); if (w) w[0].push(`${l.name} channel ${ch}`); else why.push([[`${l.name} channel ${ch}`], r.why]); }
+        const sel = `<select data-mode="${key}" data-cell="${esc(key + "|mode")}" aria-label="${esc(`Matching mode on ${l.name} channel ${ch}`)}">${modeOpts(chosen ?? "", `<option value="">Automatic: ${r?.why ? `${esc(MODE_WORD.pgn)} (proposed)` : esc(MODE_WORD.id)}</option>`)}</select>`;
+        return `<tr><td>${esc(l.name)}</td><td class="num">${ch}${list ? ` <span class="small muted">(changed)</span>` : ""}</td><td>${sel}</td>${dbs.map((d) => {
+          const on = !list || list.includes(d.s.key);
+          const own = app.dbModes[key]?.[d.s.key];
+          const dsel = d.s.kind === "annex" ? `<span class="small muted">PGN</span>`
+            : on ? `<select class="small" data-dbmode="${key}" data-db="${esc(d.s.key)}" data-cell="${esc(key + "|m|" + d.s.key)}" aria-label="${esc(`Matching mode for ${d.s.name} on ${l.name} channel ${ch}`)}">${modeOpts(own ?? "", `<option value="">as the channel</option>`)}</select>` : "";
+          return `<td><label class="dbcell"><input type="checkbox" data-chan="${key}" data-db="${esc(d.s.key)}" data-cell="${esc(key + "|" + d.s.key)}" aria-label="${esc(`${d.s.name} on ${l.name} channel ${ch}`)}" ${on ? "checked" : ""} /></label> ${dsel}</td>`;
+        }).join("")}</tr>`;
       })).join("")}</tbody></table></div>
-      <p><button type="button" id="chanReset" ${overrides ? "" : "disabled"}>Every database on every channel</button></p>`;
-    if (focus) (body.querySelector(`input[data-cell="${CSS.escape(focus)}"]`) as HTMLInputElement | null)?.focus();
+      ${why.length ? `<p class="small">${why.map(([chs, w]) => `PGN matching is proposed for ${esc(chs.join(", "))} because ${esc(w)}.`).join("<br>")} Choose another mode in the list to change it.</p>` : ""}
+      ${dbs.length ? "" : `<p class="small muted">No database is open yet: open a DBC file or a J1939 Digital Annex under Databases to decode signals.</p>`}
+      <p><button type="button" id="chanReset" ${overrides || Object.keys(app.modes).length || Object.keys(app.dbModes).length ? "" : "disabled"}>Every database on every channel, modes automatic</button></p>`;
+    if (focus) (body.querySelector(`[data-cell="${CSS.escape(focus)}"]`) as HTMLElement | null)?.focus();
   }
 
   $("chanBody").addEventListener("change", (e) => {
     const t = e.target as HTMLInputElement;
+    if (t.dataset.mode) {
+      const v = t.value as MatchMode | "";
+      if (v) app.modes[t.dataset.mode] = v; else delete app.modes[t.dataset.mode];
+      app.configChanged();
+      return;
+    }
+    if (t.dataset.dbmode) {
+      const key = t.dataset.dbmode, v = t.value as MatchMode | "";
+      const m = (app.dbModes[key] ??= {});
+      if (v) m[t.dataset.db!] = v; else delete m[t.dataset.db!];
+      if (!Object.keys(m).length) delete app.dbModes[key];
+      app.configChanged();
+      return;
+    }
     if (!t.dataset.chan) return;
     const key = t.dataset.chan;
     const all = [...db.values()].filter((d) => d.s.key).map((d) => d.s.key);
@@ -150,6 +208,8 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
   $("chanBody").addEventListener("click", (e) => {
     if ((e.target as HTMLElement).id !== "chanReset") return;
     for (const k of Object.keys(app.assign)) delete app.assign[k];
+    for (const k of Object.keys(app.modes)) delete app.modes[k];
+    for (const k of Object.keys(app.dbModes)) delete app.dbModes[k];
     app.configChanged();
     renderChannels();
   });
@@ -173,13 +233,13 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
     const focusKey = (document.activeElement as HTMLElement | null)?.dataset?.fkey;
     const shown = groups.filter((g) => g.different.length || g.identical.length || g.names.length);
     if (!shown.length) {
-      body.innerHTML = `<p>No clashes: no identifier is defined by more than one open database on the same channel, and no message name is used for two identifiers.</p>`;
+      body.innerHTML = `<p>No clashes: no frame on any channel is matched by more than one definition, and no message name is used for two identifiers.</p>`;
     } else body.innerHTML = shown.map((g, gi) => {
       const prio = g.priority;
       const order = prio ?? g.dbs.map((d) => d.key);
       const nameOf = new Map(g.dbs.map((d) => [d.key, d.name]));
       const diff = g.different.length ? `
-        <h4>Same identifier, different definition: ${nf(g.different.length)}${g.unresolved ? `, ${nf(g.unresolved)} waiting for a choice` : ""}</h4>
+        <h4>Same identifier (or PGN), different definition: ${nf(g.different.length)}${g.unresolved ? `, ${nf(g.unresolved)} waiting for a choice` : ""}</h4>
         <p class="small">Frames with these identifiers are not decoded until you choose. You can set an order of databases for these channels, choose for each identifier (that wins over the order), or decode with every definition; signal names then get the database name in front.</p>
         <fieldset class="prio"><legend>Order of databases for these channels</legend>
           <ol>${order.map((k, i) => `<li><span>${esc(nameOf.get(k) ?? k)}</span>
@@ -187,18 +247,22 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
             <button type="button" class="small" data-act="down" data-g="${gi}" data-i="${i}" data-fkey="down${gi}-${i}" ${i < order.length - 1 ? "" : "disabled"} aria-label="Move ${esc(nameOf.get(k) ?? k)} down">Down</button></li>`).join("")}</ol>
           <label><input type="checkbox" data-act="prio" data-g="${gi}" data-fkey="prio${gi}" ${prio ? "checked" : ""} /> Use this order for every identifier below that has no choice of its own (the first database in the list that defines it wins)</label>
         </fieldset>
-        <div class="twrap"><table class="ctable"><thead><tr><th scope="col">Identifier</th><th scope="col">Definitions</th><th scope="col">Choice</th><th scope="col">Now</th></tr></thead><tbody>${
-          g.different.map((c, ci) => `<tr><td class="mono">${fmtId(c.id, c.ext)}${c.ext ? " (29-bit)" : ""}</td><td>${c.parties.map((p) => `${esc(p.name)} <span class="small muted">in ${esc(p.dbName)}, line ${nf(p.line)}: ${nf(p.signals)} signals, ${nf(p.length)} bytes</span>`).join("<br>")}</td>
-            <td><select data-act="pick" data-g="${gi}" data-c="${ci}" data-fkey="pick${gi}-${ci}" aria-label="Choice for identifier ${fmtId(c.id, c.ext)}">
+        <div class="twrap"><table class="ctable"><thead><tr><th scope="col">Identifier or PGN</th><th scope="col">Definitions</th><th scope="col">Choice</th><th scope="col">Now</th></tr></thead><tbody>${
+          g.different.map((c, ci) => {
+            const what = c.kind === "sa" && c.pgn !== null ? `PGN ${pgnText(c.pgn)}` : `${fmtId(c.id, c.ext)}${c.ext ? " (29-bit)" : ""}`;
+            return `<tr><td><span class="mono">${what}</span>${c.kind === "sa" ? `<br><span class="small">Same PGN from different source addresses: the matching mode ignores the source address.</span>` : ""}</td><td>${c.parties.map((p) => `${esc(p.name)} <span class="small muted">in ${esc(p.dbName)}, line ${nf(p.line)}${p.ext && p.mode !== "id" ? `: identifier ${fmtId(p.id, true)}, source 0x${hex2(p.id & 0xff)}, matched by ${esc(MODE_WORD[p.mode])}` : ""}; ${nf(p.signals)} signals, ${nf(p.length)} bytes</span>`).join("<br>")}</td>
+            <td><select data-act="pick" data-g="${gi}" data-c="${ci}" data-fkey="pick${gi}-${ci}" aria-label="Choice for ${esc(what)}">
               <option value="">No choice${prio ? " (the order decides)" : ""}</option>
-              ${c.parties.map((p) => `<option value="${esc(p.pid)}" ${c.choice === p.pid ? "selected" : ""}>Use ${esc(p.dbName)}, line ${nf(p.line)} (${esc(p.name)})</option>`).join("")}
+              ${c.kind === "sa" ? `<option value="bySa" ${c.choice === "bySa" ? "selected" : ""}>Keep every definition and match these on the source address</option>` : ""}
+              ${c.parties.map((p) => `<option value="${esc(p.pid)}" ${c.choice === p.pid ? "selected" : ""}>Use ${esc(p.dbName)}, line ${nf(p.line)} (${esc(p.name)})${c.kind === "sa" ? " for every source" : ""}</option>`).join("")}
               <option value="both" ${c.choice === "both" ? "selected" : ""}>Decode with every definition (names prefixed)</option>
-            </select></td><td class="${c.state === "waiting" ? "bad" : ""}">${c.state === "waiting" ? "waiting: nothing decoded" : esc(c.state)}</td></tr>`).join("")}</tbody></table></div>` : "";
+            </select></td><td class="${c.state === "waiting" ? "bad" : ""}">${c.state === "waiting" ? "waiting: nothing decoded" : esc(c.state)}</td></tr>`;
+          }).join("")}</tbody></table></div>` : "";
       const same = g.identical.length ? `<details><summary>Same identifier, identical definition: ${nf(g.identical.length)} (nothing to choose)</summary><div class="details-body"><ul class="small">${
-        g.identical.map((s) => `<li><span class="mono">${fmtId(s.id, s.ext)}</span> ${esc(s.name)}: ${s.dbNames.map(esc).join(", ")}</li>`).join("")}</ul></div></details>` : "";
+        g.identical.map((s) => `<li><span class="mono">${fmtId(s.id, s.ext)}</span>${s.pgn !== null && g.mode !== "id" ? ` (PGN ${pgnText(s.pgn)})` : ""} ${esc(s.name)}: ${s.dbNames.map(esc).join(", ")}</li>`).join("")}</ul></div></details>` : "";
       const names = g.names.length ? `<details><summary>Same message name, different identifier: ${nf(g.names.length)} (both kept; the trace shows the database name)</summary><div class="details-body"><ul class="small">${
         g.names.map((n) => `<li>${esc(n.name)}: ${n.where.map((w) => `<span class="mono">${fmtId(w.id, w.ext)}</span> in ${esc(w.dbName)}`).join(", ")}</li>`).join("")}</ul></div></details>` : "";
-      return `<section class="cgroup"><h3>${esc(chanText(g.channels))}</h3><p class="small">Databases: ${g.dbs.map((d) => esc(d.name)).join(", ")}</p>${diff}${same}${names}</section>`;
+      return `<section class="cgroup"><h3>${esc(chanText(g.channels))}</h3><p class="small">Databases: ${g.dbs.map((d) => `${esc(d.name)} (matched by ${esc(MODE_WORD[d.mode])})`).join(", ")}</p>${diff}${same}${names}</section>`;
     }).join("");
     if (focusKey) (body.querySelector(`[data-fkey="${CSS.escape(focusKey)}"]`) as HTMLElement | null)?.focus();
   }
@@ -215,7 +279,7 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
     } else if (t.dataset.act === "pick") {
       const c = g.different[Number(t.dataset.c)];
       if (!t.value) delete app.choices.messages[c.key];
-      else app.choices.messages[c.key] = t.value === "both" ? { both: true } : { pick: t.value };
+      else app.choices.messages[c.key] = t.value === "both" ? { both: true } : t.value === "bySa" ? { bySa: true } : { pick: t.value };
     } else return;
     app.configChanged();
   });
@@ -246,6 +310,7 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
     groups = g;
     unresolved = n;
     refreshSummary();
+    renderChannels();
     if (dlg.open) renderDialog();
   }
 

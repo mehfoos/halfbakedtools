@@ -66,20 +66,14 @@
 .grid .chg { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; font-weight: 700; }
 .grid .empty { padding: 16px; font-family: var(--sans); color: var(--muted); }
 
-/* Columns (chronological): signals button, time, [file], channel, identifier, message, direction, type, length code,
+/* Columns: their widths (--cols) and the grid's smallest width (--minw) are set by main.ts (setGridClasses), which
+   adds the J1939 columns (priority, PGN, destination, source) after the identifier when a channel is read as J1939.
+   Chronological: signals button, time, [file], channel, identifier, [J1939], message, direction, type, length code,
    length, data. */
-.grid.chrono { --cols: 3ch 13ch 4ch 9ch 18ch 3ch 7ch 3ch 3ch minmax(24ch, 1fr); --minw: 1000px; }
-.grid.chrono.merged { --cols: 3ch 13ch 12ch 4ch 9ch 18ch 3ch 7ch 3ch 3ch minmax(24ch, 1fr); --minw: 1120px; }
-.grid.chrono.abs { --cols: 3ch 30ch 4ch 9ch 18ch 3ch 7ch 3ch 3ch minmax(24ch, 1fr); --minw: 1180px; }
-.grid.chrono.merged.abs { --cols: 3ch 30ch 12ch 4ch 9ch 18ch 3ch 7ch 3ch 3ch minmax(24ch, 1fr); --minw: 1300px; }
 .grid.chrono .c-ev { grid-column: 4 / -1; }
 .grid.chrono.merged .c-ev { grid-column: 5 / -1; }
-/* Fixed position: signals button, [file], channel, identifier, message, type, direction, count, latest, since previous,
-   mean cycle, length code, data. */
-.grid.fixed { --cols: 3ch 4ch 9ch 18ch 7ch 3ch 9ch 13ch 11ch 11ch 3ch minmax(24ch, 1fr); --minw: 1180px; }
-.grid.fixed.merged { --cols: 3ch 12ch 4ch 9ch 18ch 7ch 3ch 9ch 13ch 11ch 11ch 3ch minmax(24ch, 1fr); --minw: 1300px; }
-.grid.fixed.abs { --cols: 3ch 4ch 9ch 18ch 7ch 3ch 9ch 30ch 11ch 11ch 3ch minmax(24ch, 1fr); --minw: 1340px; }
-.grid.fixed.merged.abs { --cols: 3ch 12ch 4ch 9ch 18ch 7ch 3ch 9ch 30ch 11ch 11ch 3ch minmax(24ch, 1fr); --minw: 1460px; }
+/* Fixed position: signals button, [file], channel, identifier, [J1939], message, type, direction, count, latest,
+   since previous, mean cycle, length code, data. */
 
 /* Signals of an expanded frame: one sub-row each, the same height as a frame row. */
 .grid .disc { font: inherit; line-height: 1; padding: 1px 4px; border: 1px solid var(--line); background: #fff; border-radius: 3px; cursor: pointer; min-width: 2.4ch; }
@@ -144,16 +138,22 @@ td.bad, .bad { color: var(--bad); }
 /* Narrow screens: fewer columns (direction, length code and length drop out; the detail box shows them). */
 @media (max-width: 640px) {
   .can-wide { width: auto; left: 0; transform: none; }
-  .grid .c-dir, .grid .c-dlc, .grid .c-len { display: none; }
-  .grid.chrono { --cols: 3ch 11ch 3ch 9ch 14ch 6ch minmax(24ch, 1fr); --minw: 700px; }
-  .grid.chrono.merged { --cols: 3ch 11ch 10ch 3ch 9ch 14ch 6ch minmax(24ch, 1fr); --minw: 800px; }
-  .grid.chrono.abs { --cols: 3ch 28ch 3ch 9ch 14ch 6ch minmax(24ch, 1fr); --minw: 860px; }
-  .grid.chrono.merged.abs { --cols: 3ch 28ch 10ch 3ch 9ch 14ch 6ch minmax(24ch, 1fr); --minw: 960px; }
-  .grid.fixed { --cols: 3ch 3ch 9ch 14ch 6ch 7ch 11ch 10ch 10ch minmax(24ch, 1fr); --minw: 900px; }
-  .grid.fixed.merged { --cols: 3ch 10ch 3ch 9ch 14ch 6ch 7ch 11ch 10ch 10ch minmax(24ch, 1fr); --minw: 1000px; }
-  .grid.fixed.abs { --cols: 3ch 3ch 9ch 14ch 6ch 7ch 28ch 10ch 10ch minmax(24ch, 1fr); --minw: 1040px; }
-  .grid.fixed.merged.abs { --cols: 3ch 10ch 3ch 9ch 14ch 6ch 7ch 28ch 10ch 10ch minmax(24ch, 1fr); --minw: 1140px; }
+  .grid .c-dir, .grid .c-dlc, .grid .c-len, .grid .c-pri { display: none; }
   .clashdlg { padding: 10px 10px; }
   .clashdlg .prio li span { min-width: 0; margin-right: 6px; }
   .tbar { gap: 6px 10px; }
 }
+
+/* J1939 */
+.grid .jn { color: var(--muted); }
+.grid .grow.ss { background: #eef4ea; }
+.grid .grow.ss.sel { background: #e3e6fa; }
+.grid .sstat { font-family: var(--sans); font-weight: 700; }
+#tracePanel .caveat { margin: 6px 0; }
+.claims { margin: 10px 0 0; }
+.claims h3 { font-size: 0.95rem; margin: 10px 0 2px; }
+.ctable.claims th[scope=rowgroup] { background: #fff; vertical-align: top; }
+.ctable.claims td.mono { white-space: nowrap; overflow-wrap: normal; }
+.chantable select { max-width: 16em; font-size: 0.85rem; }
+.chantable .dbcell { margin-right: 2px; }
+#claims .details-body { overflow-x: auto; }
