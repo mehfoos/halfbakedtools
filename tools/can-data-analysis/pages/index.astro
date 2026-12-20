@@ -1,0 +1,131 @@
+---
+// The tool page: Files panel and trace. Files are read by a background worker inside this page; see ../web/main.ts.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { CSP } from "../web/csp.ts";
+import { DEFAULT_BUDGET } from "../web/store.ts";
+import css from "../web/style.css?raw";
+const base = import.meta.env.BASE_URL;
+const methods = `${base}tools/can-data-analysis/methods/`;
+// The security policy is left off the development server only, whose live-reload needs connections it would block.
+const policy = import.meta.env.PROD ? CSP : "";
+const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
+---
+<ToolLayout slug="can-data-analysis" page="index">
+  {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
+  <h1>CAN data analysis</h1>
+  <p class="lede">Open CAN bus log files and look through every frame, in time order or one row per identifier. Your files are read inside this page and never uploaded.</p>
+  <Caveat kind="alpha">Under development: this version shows raw frames only. Keep your original files and check results against another tool before relying on them. See <a href={methods}>Methods and limits</a>.</Caveat>
+  <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
+
+  <section class="panel" id="filesPanel" aria-labelledby="filesH">
+    <h2 id="filesH">Files</h2>
+    <div class="drop" id="drop">
+      <p><label class="button primary">Choose log files<input id="pick" class="sr-only" type="file" multiple /></label></p>
+      <p>or drop them here. Vector ASC and BLF, PEAK TRC and candump logs; several at once.</p>
+    </div>
+    <ul class="files" id="fileList" aria-live="polite"></ul>
+    <p class="memline" id="memLine"></p>
+    <details id="memory">
+      <summary>Memory <span class="summary-note" id="memNote">Budget {budgetMb} MB</span></summary>
+      <div class="details-body sans small">
+        <p><label>Memory budget for frames (MB): <input id="budget" type="number" min="16" step="16" value={budgetMb} /></label></p>
+        <p>Frames from all open files are kept in this much memory, about 21 bytes per frame plus its data bytes. When the next frames would need more, reading stops, the frames read so far are kept and shown, and the file's entry says where it stopped. A new budget applies to files opened or read again after the change. Reading the rest of a large file on demand comes in a later version.</p>
+      </div>
+    </details>
+  </section>
+
+  <section class="panel can-wide" id="tracePanel" aria-labelledby="traceH" hidden>
+    <h2 id="traceH">Trace</h2>
+    <p class="notice" id="tzNote" role="status" hidden></p>
+    <div class="tbar" role="toolbar" aria-label="Trace view">
+      <label class="grp">Show <select id="viewFiles"></select></label>
+      <div class="grp segmented" role="radiogroup" aria-label="Rows">
+        <label><input type="radio" name="mode" value="chrono" checked /><span>In time order</span></label>
+        <label><input type="radio" name="mode" value="fixed" /><span>One row per identifier</span></label>
+      </div>
+      <label class="grp">Time <select id="timeMode">
+        <option value="start">From start of recording (s)</option>
+        <option value="abs">Date and time</option>
+        <option value="delta">Since previous row (s)</option>
+      </select></label>
+    </div>
+    <div class="tbar" role="toolbar" aria-label="Step through the recording">
+      <div class="grp">
+        <button type="button" id="prevFrame" title="Previous row (in one row per identifier: one frame back)">Previous frame</button>
+        <button type="button" id="nextFrame" title="Next row (in one row per identifier: one frame on)">Next frame</button>
+      </div>
+      <div class="grp">
+        <button type="button" id="prevSame" title="Previous frame with the selected row's identifier">Previous of this identifier</button>
+        <button type="button" id="nextSame" title="Next frame with the selected row's identifier">Next of this identifier</button>
+      </div>
+      <label class="grp">Go to time (s) <input id="gotoTime" type="number" step="any" /></label>
+    </div>
+    <div class="posbar" id="posBar" hidden>
+      <label for="pos">Position</label>
+      <input id="pos" type="range" min="0" max="0" value="0" step="1" />
+      <span id="posText" aria-live="polite"></span>
+    </div>
+
+    <details class="filters" id="filters">
+      <summary>Filters <span class="summary-note" id="filterNote">none</span></summary>
+      <div class="details-body">
+        <div class="fgrid">
+          <label class="lab" for="fIds">Identifiers</label>
+          <div class="opts">
+            <input id="fIds" type="text" spellcheck="false" autocomplete="off" placeholder="e.g. 123, 100-1FF, 18FEF100, 18FF0000/1FFF0000" />
+            <label><input type="radio" name="fIdMode" value="include" checked /> Show only these</label>
+            <label><input type="radio" name="fIdMode" value="exclude" /> Hide these</label>
+          </div>
+          <p class="help small muted">Hexadecimal. Up to 3 digits is an 11-bit identifier, 4 to 8 digits a 29-bit one. <code>lo-hi</code> is a range; <code>value/mask</code> matches when the identifier's bits under the mask equal the value's. With "Show only these", error frames and events are hidden too, as they have no identifier to match.</p>
+          <span class="lab">Channels</span>
+          <div class="opts" id="fChannels"><span class="muted small">All</span></div>
+          <span class="lab">Types</span>
+          <div class="opts">
+            <label><input type="checkbox" data-type="data" checked /> Data</label>
+            <label><input type="checkbox" data-type="remote" checked /> Remote</label>
+            <label><input type="checkbox" data-type="fd" checked /> FD</label>
+            <label><input type="checkbox" data-type="fdbrs" checked /> FD+BRS</label>
+            <label><input type="checkbox" data-type="error" checked /> Error frames</label>
+            <label><input type="checkbox" data-type="event" checked /> Events</label>
+          </div>
+          <span class="lab">Direction</span>
+          <div class="opts">
+            <label><input type="checkbox" data-dir="rx" checked /> Rx</label>
+            <label><input type="checkbox" data-dir="tx" checked /> Tx</label>
+            <label><input type="checkbox" data-dir="unknown" checked /> Not stated in the file</label>
+          </div>
+          <span class="lab">Time (s)</span>
+          <div class="opts">
+            <label>from <input id="fFrom" type="number" step="any" /></label>
+            <label>to <input id="fTo" type="number" step="any" /></label>
+            <span class="small muted">seconds from the start of recording</span>
+          </div>
+        </div>
+        <div class="row">
+          <button type="button" id="fApply" class="primary">Apply filters</button>
+          <button type="button" id="fClear">Clear filters</button>
+          <span id="fErr" class="err sans small" role="alert"></span>
+        </div>
+      </div>
+    </details>
+
+    <p class="countline" id="countLine" aria-live="polite"></p>
+    <p class="small muted sans" id="legend" hidden>Underlined bytes changed since that identifier's previous frame. "Since previous" is the time from its previous frame; "Mean cycle" the mean time between its frames up to this position.</p>
+    <div class="gwrap">
+      <div class="grid chrono" id="grid" role="grid" aria-label="Trace" aria-rowcount="0">
+        <div class="ghead" role="row" id="ghead"></div>
+        <div class="gbody" id="gbody" tabindex="0" aria-label="Trace rows: arrow keys move the selection">
+          <div class="spacer" id="spacer"></div>
+          <div class="rows" id="rows" role="rowgroup"></div>
+        </div>
+      </div>
+    </div>
+    <div class="detail" id="detail" aria-live="polite"><p class="muted">Select a row to see all of it here. Arrow keys move the selection; Page Up and Page Down move by a screen.</p></div>
+  </section>
+
+  <script>
+    import "../web/main.ts";
+  </script>
+  <style is:inline set:html={css}></style>
+</ToolLayout>

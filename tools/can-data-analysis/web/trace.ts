@@ -1,0 +1,359 @@
+// The trace's logic: filters, the list of rows a view shows (one file or several merged by time), the
+// fixed-position state (one row per identifier, as of a chosen row), changed-byte marking and display formats.
+// Pure: it works on FrameStore objects and plain numbers, so it runs in the worker and in tests alike.
+
+import { F_EXT, F_FD, F_BRS, F_RTR, F_ERR, F_TX, F_DIR_KNOWN } from "./frames.ts";
+import type { FrameStore } from "./store.ts";
+
+// ---------------------------------------------------------------- frame types and directions
+
+export type FrameType = "data" | "remote" | "fd" | "fdbrs" | "error";
+export const TYPE_WORD: Record<FrameType, string> = { data: "Data", remote: "Remote", fd: "FD", fdbrs: "FD+BRS", error: "Error frame" };
+
+export function frameType(flags: number): FrameType {
+  if (flags & F_ERR) return "error";
+  if (flags & F_RTR) return "remote";
+  if (flags & F_FD) return flags & F_BRS ? "fdbrs" : "fd";
+  return "data";
+}
+
+export type Dir = "rx" | "tx" | "unknown";
+export function frameDir(flags: number): Dir {
+  if (flags & F_TX) return "tx";
+  return flags & F_DIR_KNOWN ? "rx" : "unknown";
+}
+
+// ---------------------------------------------------------------- identifier rules
+
+/** One identifier rule typed by the user. `ext` says which identifiers it matches: 29-bit (true) or 11-bit. */
+export type IdRule =
+  | { kind: "one"; ext: boolean; id: number }
+  | { kind: "range"; ext: boolean; lo: number; hi: number }
+  | { kind: "mask"; ext: boolean; value: number; mask: number };
+
+const HEX = /^(?:0x)?([0-9a-f]{1,8})$/i;
+
+/** Digits typed decide the identifier size: up to 3 hex digits = 11-bit, 4 to 8 = 29-bit. */
+function hexToken(s: string): { v: number; ext: boolean } | null {
+  const m = HEX.exec(s.trim());
+  if (!m) return null;
+  const v = parseInt(m[1], 16);
+  const ext = m[1].length > 3;
+  if (!ext && v > 0x7ff) return null;
+  if (ext && v > 0x1fffffff) return null;
+  return { v, ext };
+}
+
+/**
+ * Parses an identifier list: hex identifiers separated by commas or spaces; `lo-hi` for a range;
+ * `value/mask` for a mask (an identifier matches when identifier AND mask equals value AND mask).
+ */
+export function parseIdRules(text: string): { rules: IdRule[]; errors: string[] } {
+  const rules: IdRule[] = [];
+  const errors: string[] = [];
+  for (const tok of text.split(/[\s,;]+/).filter(Boolean)) {
+    let m: RegExpExecArray | null;
+    if ((m = /^([^-/]+)-([^-/]+)$/.exec(tok))) {
+      const a = hexToken(m[1]), b = hexToken(m[2]);
+      if (!a || !b) { errors.push(tok); continue; }
+      const ext = a.ext || b.ext;
+      if (ext && Math.max(a.v, b.v) > 0x1fffffff) { errors.push(tok); continue; }
+      rules.push({ kind: "range", ext, lo: Math.min(a.v, b.v), hi: Math.max(a.v, b.v) });
+    } else if ((m = /^([^-/]+)\/([^-/]+)$/.exec(tok))) {
+      const a = hexToken(m[1]), b = hexToken(m[2]);
+      if (!a || !b) { errors.push(tok); continue; }
+      rules.push({ kind: "mask", ext: a.ext || b.ext, value: a.v, mask: b.v });
+    } else {
+      const a = hexToken(tok);
+      if (!a) { errors.push(tok); continue; }
+      rules.push({ kind: "one", ext: a.ext, id: a.v });
+    }
+  }
+  return { rules, errors };
+}
+
+export function matchId(rules: IdRule[], id: number, ext: boolean): boolean {
+  for (const r of rules) {
+    if (r.ext !== ext) continue;
+    if (r.kind === "one" ? id === r.id : r.kind === "range" ? id >= r.lo && id <= r.hi : ((id & r.mask) >>> 0) === ((r.value & r.mask) >>> 0)) return true;
+  }
+  return false;
+}
+
+// ---------------------------------------------------------------- filters
+
+export interface FilterSpec {
+  /** Identifier list as typed (see parseIdRules). Empty = every identifier. */
+  ids: string;
+  idMode: "include" | "exclude";
+  /** Channels to show; null = all. */
+  channels: number[] | null;
+  types: Record<FrameType | "event", boolean>;
+  dirs: Record<Dir, boolean>;
+  /** Time range in seconds on the view's time line; null = open. */
+  from: number | null;
+  to: number | null;
+}
+
+export function defaultFilter(): FilterSpec {
+  return {
+    ids: "", idMode: "include", channels: null,
+    types: { data: true, remote: true, fd: true, fdbrs: true, error: true, event: true },
+    dirs: { rx: true, tx: true, unknown: true },
+    from: null, to: null,
+  };
+}
+
+export interface CompiledFilter {
+  frame(id: number, flags: number, ch: number, tNs: number): boolean;
+  event(ch: number | null, tNs: number): boolean;
+  /** True when it lets everything through (the view can skip testing). */
+  all: boolean;
+  errors: string[];
+}
+
+/**
+ * Builds the row test. Rules:
+ *  - Identifier rules apply to data, remote and FD frames. With "include" rules, only matching frames are shown
+ *    (error frames and events have no identifier to match, so they are hidden); with "exclude" rules, matching frames
+ *    are hidden and everything else is shown.
+ *  - Channel, direction (frames only) and time apply to every row; an event with no channel passes the channel test.
+ */
+export function compileFilter(spec: FilterSpec): CompiledFilter {
+  const { rules, errors } = parseIdRules(spec.ids);
+  const chans = spec.channels ? new Set(spec.channels) : null;
+  const lo = spec.from === null ? -Infinity : spec.from * 1e9;
+  const hi = spec.to === null ? Infinity : spec.to * 1e9;
+  const include = spec.idMode === "include" && rules.length > 0;
+  const exclude = spec.idMode === "exclude" && rules.length > 0;
+  const allTypes = Object.values(spec.types).every(Boolean);
+  const allDirs = spec.dirs.rx && spec.dirs.tx && spec.dirs.unknown;
+  const all = rules.length === 0 && !chans && allTypes && allDirs && lo === -Infinity && hi === Infinity;
+  return {
+    all, errors,
+    frame(id, flags, ch, t) {
+      if (t < lo || t > hi) return false;
+      if (chans && !chans.has(ch)) return false;
+      const type = frameType(flags);
+      if (!spec.types[type]) return false;
+      if (!spec.dirs[frameDir(flags)]) return false;
+      if (type === "error") return !include;
+      if (include) return matchId(rules, id, (flags & F_EXT) !== 0);
+      if (exclude) return !matchId(rules, id, (flags & F_EXT) !== 0);
+      return true;
+    },
+    event(ch, t) {
+      if (!spec.types.event || include) return false;
+      if (t < lo || t > hi) return false;
+      if (chans && ch !== null && !chans.has(ch)) return false;
+      return true;
+    },
+  };
+}
+
+// ---------------------------------------------------------------- views
+
+/** A file in a view: its store and the shift (ns) that puts its times on the view's time line. */
+export interface ViewFile { store: FrameStore; shift: number }
+
+/**
+ * The rows a view shows, in order. Row r is frame `idx[r]` of file `file[r]`, or event `-1 - idx[r]` when negative.
+ */
+export interface View { n: number; file: Uint16Array; idx: Int32Array }
+
+/**
+ * Shifts that merge files onto one time line. When every file states a calendar start time, files are placed by it
+ * (the earliest start is time zero); otherwise each file's own time zero is used. `offsets` (ns, one per file, from
+ * the user; zero for now) is added on top. Returns the shifts and which rule was used.
+ */
+export function mergeShifts(starts: (number | null)[], offsets?: number[]): { shifts: number[]; byStart: boolean } {
+  const byStart = starts.length > 0 && starts.every((s) => s !== null);
+  const base = byStart ? Math.min(...(starts as number[])) : 0;
+  const shifts = starts.map((s, f) => (byStart ? ((s as number) - base) * 1e6 : 0) + (offsets?.[f] ?? 0));
+  return { shifts, byStart };
+}
+
+class Grow {
+  file = new Uint16Array(1024);
+  idx = new Int32Array(1024);
+  n = 0;
+  push(f: number, i: number): void {
+    if (this.n === this.idx.length) {
+      const nf = new Uint16Array(this.n * 2); nf.set(this.file); this.file = nf;
+      const ni = new Int32Array(this.n * 2); ni.set(this.idx); this.idx = ni;
+    }
+    this.file[this.n] = f;
+    this.idx[this.n++] = i;
+  }
+  done(): View { return { n: this.n, file: this.file.subarray(0, this.n), idx: this.idx.subarray(0, this.n) }; }
+}
+
+/** The rows of one file that pass the filter, frames and events in file order (an event goes before frame `seq`). */
+function fileRows(f: ViewFile, filt: CompiledFilter, slot: number, out: Grow): void {
+  const s = f.store, ev = s.events;
+  let j = 0;
+  for (let c = 0, base = 0; c < s.chunks.length; c++, base += s.chunkFrames) {
+    const ch = s.chunks[c];
+    for (let k = 0; k < ch.n; k++) {
+      const i = base + k;
+      while (j < ev.length && ev[j].seq <= i) {
+        // An event attached to an error frame is shown on that frame's row, not as a row of its own.
+        if (ev[j].attached < 0 && filt.event(ev[j].ch, s.eventTime(j) + f.shift)) out.push(slot, -1 - j);
+        j++;
+      }
+      if (filt.all || filt.frame(ch.id[k], ch.flags[k], ch.ch[k], ch.t[k] + f.shift)) out.push(slot, i);
+    }
+  }
+  for (; j < ev.length; j++) if (ev[j].attached < 0 && filt.event(ev[j].ch, s.eventTime(j) + f.shift)) out.push(slot, -1 - j);
+}
+
+/** Time of row r of a view on the view's time line, ns. */
+export function rowTime(files: ViewFile[], v: View, r: number): number {
+  const f = files[v.file[r]], i = v.idx[r];
+  return (i >= 0 ? f.store.t(i) : f.store.eventTime(-1 - i)) + f.shift;
+}
+
+/**
+ * Builds a view. One file: its rows in file order. Several: each file's rows merged by time on the shared time line
+ * (each file's own order is kept; on equal times the earlier file in the list comes first).
+ */
+export function buildView(files: ViewFile[], spec: FilterSpec): View {
+  if (files.length > MAX_VIEW_FILES) throw new Error(`A view holds at most ${MAX_VIEW_FILES} files`);
+  const filt = compileFilter(spec);
+  if (files.length === 1) { const g = new Grow(); fileRows(files[0], filt, 0, g); return g.done(); }
+  const parts = files.map((f, slot) => { const g = new Grow(); fileRows(f, filt, slot, g); return g.done(); });
+  const out = new Grow();
+  const pos = parts.map(() => 0);
+  const head = parts.map((p) => (p.n ? rowTime(files, p, 0) : Infinity));
+  for (;;) {
+    let best = -1;
+    for (let p = 0; p < parts.length; p++) if (pos[p] < parts[p].n && (best < 0 || head[p] < head[best])) best = p;
+    if (best < 0) break;
+    const p = parts[best];
+    out.push(best, p.idx[pos[best]]);
+    pos[best]++;
+    head[best] = pos[best] < p.n ? rowTime(files, p, pos[best]) : Infinity;
+  }
+  return out.done();
+}
+
+/** Room for every store.idKey value (they are below 2^47); a view key adds the file's place in the view above it. */
+export const SLOT_SPAN = 2 ** 47;
+/** Files a view can hold so that view keys stay exact integers (64 * 2^47 = 2^53). */
+export const MAX_VIEW_FILES = 64;
+
+/** Identifier key of row r: file slot and store.idKey, so equal identifiers in two files stay apart; -1 for an event. */
+export function rowKey(files: ViewFile[], v: View, r: number): number {
+  const i = v.idx[r];
+  return i >= 0 ? v.file[r] * SLOT_SPAN + files[v.file[r]].store.key(i) : -1;
+}
+
+/** The next row after `from` (dir 1) or before it (dir -1) with this identifier key, or -1. */
+export function findKey(files: ViewFile[], v: View, from: number, dir: 1 | -1, key: number): number {
+  for (let r = from + dir; r >= 0 && r < v.n; r += dir) if (rowKey(files, v, r) === key) return r;
+  return -1;
+}
+
+/** The first row at or after time tNs (view time line), or v.n. Rows are assumed to be in time order. */
+export function rowAtTime(files: ViewFile[], v: View, tNs: number): number {
+  let lo = 0, hi = v.n;
+  while (lo < hi) { const mid = (lo + hi) >>> 1; if (rowTime(files, v, mid) < tNs) lo = mid + 1; else hi = mid; }
+  return lo;
+}
+
+// ---------------------------------------------------------------- fixed position
+
+/** State of one identifier as of a position: rows are row numbers in the view. */
+export interface IdState { count: number; first: number; prev: number; last: number }
+
+/** Anything with rows and an identifier key per row (-1 = not a frame). */
+export interface KeySource { n: number; keyAt(r: number): number }
+
+/**
+ * Per-identifier state as of a row, for the fixed-position trace. Moving forward is incremental; moving back
+ * restarts from the nearest saved checkpoint (one every `every` rows), so stepping and dragging the slider stay quick
+ * on long recordings.
+ */
+export class FixedTracker {
+  private src: KeySource;
+  private every: number;
+  private done = 0; // rows processed: state covers rows [0, done)
+  private state = new Map<number, IdState>();
+  private checkpoints: { done: number; state: Map<number, IdState> }[] = [];
+  constructor(src: KeySource, every = Math.max(65536, Math.ceil(src.n / 64))) {
+    this.src = src;
+    this.every = every;
+  }
+  private static copy(m: Map<number, IdState>): Map<number, IdState> {
+    const c = new Map<number, IdState>();
+    for (const [k, v] of m) c.set(k, { ...v });
+    return c;
+  }
+  /** State including row `pos` (pos = -1 gives the empty state). */
+  at(pos: number): Map<number, IdState> {
+    const target = Math.max(0, Math.min(this.src.n, pos + 1));
+    if (target < this.done) {
+      let cp: { done: number; state: Map<number, IdState> } | null = null;
+      for (const c of this.checkpoints) if (c.done <= target && (!cp || c.done > cp.done)) cp = c;
+      this.done = cp ? cp.done : 0;
+      this.state = cp ? FixedTracker.copy(cp.state) : new Map();
+    }
+    while (this.done < target) {
+      const r = this.done;
+      const key = this.src.keyAt(r);
+      if (key >= 0) {
+        const s = this.state.get(key);
+        if (s) { s.count++; s.prev = s.last; s.last = r; }
+        else this.state.set(key, { count: 1, first: r, prev: -1, last: r });
+      }
+      this.done++;
+      if (this.done % this.every === 0 && !this.checkpoints.some((c) => c.done === this.done)) {
+        this.checkpoints.push({ done: this.done, state: FixedTracker.copy(this.state) });
+      }
+    }
+    return this.state;
+  }
+}
+
+/**
+ * Which bytes of `cur` differ from `prev`, the identifier's previous frame. A byte present in only one of them counts
+ * as changed. Null when there is no previous frame (nothing to compare with).
+ */
+export function changedBytes(prev: Uint8Array | null, cur: Uint8Array): boolean[] | null {
+  if (!prev) return null;
+  const out: boolean[] = [];
+  for (let k = 0; k < cur.length; k++) out.push(k >= prev.length || prev[k] !== cur[k]);
+  return out;
+}
+
+// ---------------------------------------------------------------- display
+
+/** Identifier in hex: 3 digits for 11-bit, 8 for 29-bit. */
+export function fmtId(id: number, ext: boolean): string {
+  return id.toString(16).toUpperCase().padStart(ext ? 8 : 3, "0");
+}
+
+export function fmtBytes(b: ArrayLike<number>): string {
+  let s = "";
+  for (let k = 0; k < b.length; k++) s += (k ? " " : "") + (b[k] < 16 ? "0" : "") + b[k].toString(16).toUpperCase();
+  return s;
+}
+
+/** Seconds with 6 decimals (µs) from ns; "NA" for null. */
+export function fmtSeconds(ns: number | null, digits = 6): string {
+  if (ns === null || !Number.isFinite(ns)) return "NA";
+  return (ns / 1e9).toFixed(digits);
+}
+
+/**
+ * Calendar time as "YYYY-MM-DD hh:mm:ss.ffffff" from the file's start (ms, read as UTC as FileInfo.start says) plus
+ * t ns. The text has no time zone unless the file gives one (candump: UTC).
+ */
+export function fmtDateTime(startMs: number, tNs: number, utc: boolean): string {
+  const totalUs = Math.round(startMs * 1000 + tNs / 1000);
+  const sec = Math.floor(totalUs / 1e6);
+  const us = totalUs - sec * 1e6;
+  const d = new Date(sec * 1000);
+  const p = (n: number, w = 2) => String(n).padStart(w, "0");
+  return `${d.getUTCFullYear()}-${p(d.getUTCMonth() + 1)}-${p(d.getUTCDate())} ${p(d.getUTCHours())}:${p(d.getUTCMinutes())}:${p(d.getUTCSeconds())}.${p(us, 6)}${utc ? " UTC" : ""}`;
+}

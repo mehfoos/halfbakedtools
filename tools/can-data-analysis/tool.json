@@ -1,0 +1,14 @@
+{
+  "slug": "can-data-analysis",
+  "name": "CAN data analysis",
+  "summary": "Open CAN bus log files (Vector ASC and BLF, PEAK TRC, candump) in your browser and look through every frame, in time order or one row per identifier. Your files are never uploaded. Under development: decoding with databases, J1939, plots and conversion come in later phases.",
+  "tagline": "Under development: read CAN log files without uploading them.",
+  "order": 2,
+  "topic": "Science and engineering",
+  "status": "alpha",
+  "added": "2026-12-20",
+  "pages": [
+    { "page": "index", "label": "Tool" },
+    { "page": "methods", "label": "Methods and limits" }
+  ]
+}

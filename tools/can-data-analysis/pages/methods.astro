@@ -1,0 +1,201 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import { CSP } from "../web/csp.ts";
+import { DLC_TO_LEN } from "../web/frames.ts";
+import { DEFAULT_BUDGET, FRAME_BYTES, CHUNK_FRAMES, SKIP_SAMPLES } from "../web/store.ts";
+const { cite } = referencesFor(references);
+// Principle 3 (AGENTS.md): record the method in enough detail for someone to reproduce every result by hand.
+// Numbers that live in the code (memory budget, bytes per frame, length table, security policy) are read from it here,
+// so this page can't drift from it. Format facts are traced to their sources in the readers' header comments
+// (web/fmt-*.ts); the checking runs are recorded in VERIFICATION.md.
+const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
+const nf = (n: number) => n.toLocaleString("en-GB");
+const lib = (name: string) => {
+  const p = JSON.parse(readFileSync(join(process.cwd(), "node_modules", name, "package.json"), "utf8"));
+  return { version: p.version as string, licence: p.license as string };
+};
+const fflate = lib("fflate");
+const repo = "https://github.com/mehfoos/halfbakedtools/blob/main/tools/can-data-analysis";
+---
+<ToolLayout slug="can-data-analysis" page="methods">
+  <h1>Methods and limits</h1>
+  <p class="lede">The tool reads CAN bus log files inside your browser and lists every frame they hold, as the file states it. This version (phases 1 and 2 of the plan) shows raw frames and the file's other records; it does not decode signals yet.</p>
+  <Caveat kind="alpha">An early version. Its readers have been compared with another program's readers on sample files (see "What has been checked"), but not yet with files written by current Vector, PEAK or Kvaser tools.</Caveat>
+
+  <h2>Your files are not uploaded</h2>
+  <p>When you choose a log file, your browser reads it in pieces of about 1 MB, and the code on this page turns each piece into frames in the page's memory. Nothing is sent anywhere. Closing or reloading the tab discards everything.</p>
+  <ul class="prose">
+    <li><strong>There is nowhere to upload to.</strong> This site is a set of fixed files served by GitHub Pages, with no server program that could receive a file.</li>
+    <li><strong>The browser is told to block it.</strong> The tool page carries a security policy (a Content-Security-Policy) that makes your browser refuse every connection from the page, even to this site, and any form submission. The files are read in a background "worker", which is started from code held inside the page, because browsers apply a page's policy to such a worker but not always to one started from a web address. The policy is: <code>{CSP}</code></li>
+    <li><strong>The code is open and tested for it.</strong> The tool's <a href={`${repo}/web`}>source code</a> is public, and an <a href={`${repo}/web/privacy.test.ts`}>automated check</a> fails, and stops the site being published, if the tool's code ever contains a way of sending data over the network, loads anything from another site, loses the policy above, or starts a worker from a web address.</li>
+  </ul>
+  <p>To check for yourself: open your browser's developer tools (F12), choose the Network tab, then open a log file. You will see nothing being sent. This covers this page, not your device: browser extensions and other software can see what you open, as with any website, and GitHub, which hosts the site, sees that your browser requested the page. See the <a href={`${import.meta.env.BASE_URL}privacy/`}>privacy page</a>.</p>
+
+  <h2>Inputs and defaults</h2>
+  <ul class="prose">
+    <li><strong>Files:</strong> Vector ASC (text), Vector BLF (binary), PEAK TRC (text) and candump logs (text, as written by <code>candump -L</code>). Several files can be open at once.</li>
+    <li><strong>Format:</strong> recognised from the first 4 kB of the file, not from its name: a BLF file starts with the four letters <code>LOGG</code>; a TRC file starts with <code>;</code> comment lines or has a <code>;$FILEVERSION=</code> line; an ASC file has a <code>base hex|dec timestamps ...</code> or <code>Begin Triggerblock</code> line; a candump file has lines like <code>(1700000000.250000) can0 123#...</code>. The file name's extension is used only when the content fits more than one format, or when the only hint of ASC is a <code>date</code> or <code>//</code> line. If the format is not recognised, or is wrong, you can choose it by hand and the file is read again.</li>
+    <li><strong>Rows:</strong> "In time order" (default), or "One row per identifier", which shows the latest frame of each identifier on each channel as of a chosen row, with its count, the time since its previous frame, its mean cycle time so far, and the bytes that changed since its previous frame underlined.</li>
+    <li><strong>Time:</strong> "From start of recording (s)" (default), "Date and time", or "Since previous row (s)". See "Time" below for what the start is in each format.</li>
+    <li><strong>Filters:</strong> none by default. Identifiers (single, range, or value and mask, in hexadecimal: up to 3 digits is an 11-bit identifier, 4 to 8 digits a 29-bit one), channels, frame types (data, remote, FD, FD with bit rate switch, error frames, events), direction (Rx, Tx, not stated in the file) and a time range.</li>
+    <li><strong>Memory budget:</strong> {nf(budgetMb)} MB by default, at least 16 MB. See "Memory" below.</li>
+    <li><strong>Time offset (s):</strong> one for each file, 0 by default, used only when several files are shown merged.</li>
+    <li><strong>Settings are not kept.</strong> Nothing is stored in your browser or in the page address; closing the tab forgets the files and settings. A project file to save and load settings is planned with database decoding (phase 3).</li>
+  </ul>
+
+  <h2>Data</h2>
+  <p>The tool uses no outside data: every value shown comes from the file you open. What the sources below give is the layout of each file format, so that each value is read from the right place. All four readers are this tool's own code, written from the facts in these sources; no code was copied from them.</p>
+  <ul class="prose">
+    <li><strong>Vector ASC</strong> and <strong>Vector BLF</strong> have no public specification from Vector. python-can's documentation says of ASC that "no official specification exists for the format" <Fragment set:html={cite("pycan-docs")} />, and its ASC reader <Fragment set:html={cite("pycan-asc")} /> is the source of every ASC fact used here, with its test files. Its BLF reader says "No official specification of the binary logging format is available" <Fragment set:html={cite("pycan-blf")} />. The BLF facts come from that reader and from the vector_blf library <Fragment set:html={cite("vector-blf")} />, where the two agree; where they disagree, the value is not used (see "Vector BLF" below). Both projects describe the formats from their own behaviour and from files they have seen; neither is Vector's.</li>
+    <li><strong>PEAK TRC</strong> is read from PEAK-System's own specification, "PEAK CAN TRC File Format", last updated 4 August 2025, versions 1.0 to 3.0 <Fragment set:html={cite("peak-trc")} />. python-can's TRC reader <Fragment set:html={cite("pycan-trc")} /> was read only as a second opinion.</li>
+    <li><strong>candump logs</strong> are read from the can-utils source code: the line layout from candump.c <Fragment set:html={cite("canutils-candump")} />, the frame text from lib.c and lib.h <Fragment set:html={cite("canutils-lib")} />, and the CAN FD and error flag values from the Linux header can.h that can-utils carries <Fragment set:html={cite("canutils-can-h")} />.</li>
+  </ul>
+  <p>Each reader's source file begins with the list of every format fact it relies on, with the file and line (or page) it comes from.</p>
+
+  <h2>How it works</h2>
+  <h3>What a frame is</h3>
+  <p>Every reader reports three kinds of record:</p>
+  <ul class="prose">
+    <li><strong>Frames</strong>: a time, a channel, an identifier (11-bit or 29-bit), the length code as the file gives it (0 to 15), the data bytes actually present, and flags: remote frame, CAN FD, bit rate switch (BRS), error state indicator (ESI), error frame, and direction (Rx, Tx, or not stated).</li>
+    <li><strong>Events</strong>: records that are not frames, such as error details, controller status, statistics, markers and comments. They are shown in the trace in file order, as text, with raw values as the file gives them.</li>
+    <li><strong>Skipped</strong>: anything a reader can't use. Nothing is dropped silently: every skipped line or object is counted by kind, and the first {SKIP_SAMPLES} of each kind are shown with their line number (text files) or byte position (BLF), so you can look at them in the file.</li>
+  </ul>
+  <p>Channels are numbered as the file numbers them (1, 2, ... in ASC, TRC and BLF). candump logs name interfaces instead (<code>can0</code>, <code>vcan1</code>), so they are numbered 1, 2, ... in the order they first appear, and the names are listed with the file.</p>
+
+  <h3>Vector ASC</h3>
+  <p>All facts from python-can's reader and writer and their test files <Fragment set:html={cite("pycan-asc")} />.</p>
+  <ul class="prose">
+    <li><strong>Header:</strong> <code>date</code>, <code>base hex|dec timestamps absolute|relative</code>, <code>internal events logged</code>, and the version comment <code>// version ...</code> are shown as file facts. Without a <code>base</code> line the numbers are read as hexadecimal and the times as absolute, as python-can does; the file's details say so. Month names are read in English and the German abbreviations python-can knows (Mär, Mai, Okt, Dez).</li>
+    <li><strong>Frames:</strong> classic data lines <code>time channel identifier Rx|Tx d length-code bytes...</code> (an <code>x</code> after the identifier marks a 29-bit one; identifier, length code and bytes are in the file's number base); remote lines with <code>r</code> and, in newer files, a length code; <code>CANFD</code> lines, with BRS and ESI columns, length code and data length; error frames (<code>ErrorFrame</code>, also in <code>CANFD</code> lines). A <code>CANFD</code> line whose flags field does not mark CAN FD, and whose data length is 8 or less, holds a Classical CAN frame, and its BRS and ESI columns are not used. A classic length code of 9 to 15 still carries 8 bytes; the code is kept as written.</li>
+    <li><strong>Events:</strong> <code>Start of measurement</code>, <code>Begin Triggerblock</code> and <code>End TriggerBlock</code> (markers), chip status lines <code>CAN n Status:</code>, <code>Statistic:</code> lines, <code>J1939TP</code> lines (see "J1939 messages" below), transmit requests (<code>TxRq</code>), the details of each error frame, and <code>//</code> comments.</li>
+    <li><strong>Skipped and counted:</strong> lines not understood; length codes over 15; fewer data bytes than the length; <code>CANFD</code> lines in the older CANoe 7 column order (known only from python-can's test strings, which write length codes in two different number bases, so the facts are not clear); <code>CANFD</code> lines with neither a flags field nor data.</li>
+  </ul>
+
+  <h3>Vector BLF</h3>
+  <p>Facts from python-can's BLF reader <Fragment set:html={cite("pycan-blf")} /> and vector_blf <Fragment set:html={cite("vector-blf")} />. All numbers in the file are little-endian.</p>
+  <ul class="prose">
+    <li><strong>File:</strong> a header starting <code>LOGG</code> (with the measurement start time and the last object's time, each as year, month, day, hour, minute, second and millisecond), then log containers, stored as they are or packed with zlib. The unpacked containers, joined in order, are one stream of objects, each starting <code>LOBJ</code>; an object can begin in one container and end in the next. Up to 3 bytes of padding between objects are passed over; more are reported as skipped. Containers are unpacked with fflate.</li>
+    <li><strong>Frames:</strong> object types 1 and 86 (CAN message), 100 (CAN FD message) and 101 (CAN FD message, 64-byte form), and the error frame types 2, 73 and 104. Type 2 has no identifier, so its frame carries identifier 0.</li>
+    <li><strong>Events:</strong> the details of each error frame (types 2, 73 and 104), overload frames (type 3), driver statistics (type 4), driver errors (types 31 and 74), global markers (type 96), and texts and comments (types 65 and 92).</li>
+    <li><strong>Skipped and counted:</strong> every other object type, by number (for example "BLF object type 115"); length codes over 15; objects with a broken size or header; containers that can't be unpacked; an object cut short at the end of the file. Where an object states more data bytes than it holds, the frame keeps the bytes that are there and the object is also counted as "BLF data shorter than stated"; the missing bytes are not filled in.</li>
+    <li><strong>Type 104 BRS and ESI:</strong> the two sources put the CAN FD, BRS and ESI bits of this error frame type in different places (python-can bits 0 to 2, vector_blf bits 7, 6 and 5), so neither reading is used: BRS and ESI are never set on these frames, the frame is marked CAN FD only when it carries more than 8 data bytes, and the raw flags are shown in its details.</li>
+    <li><strong>Direction</strong> of type 101: 0 is Rx and 1 is Tx; any other value is shown as not stated.</li>
+  </ul>
+
+  <h3>PEAK TRC</h3>
+  <p>All facts from the specification <Fragment set:html={cite("peak-trc")} />; page numbers are given in the reader's source.</p>
+  <ul class="prose">
+    <li><strong>Versions:</strong> 1.0, 1.1, 1.2, 1.3, 2.0 and 2.1, and the classic CAN and CAN FD rows of 3.0. A file with no <code>$FILEVERSION</code> line is read as 1.0, which has none. Versions 2.0 and later need the <code>$COLUMNS</code> line, which says which columns are present; columns in an order the specification does not allow are reported.</li>
+    <li><strong>Frames:</strong> data rows (1.x Rx and Tx rows; 2.x and 3.0 types DT, FD, FB, FE and BI), remote request rows (RR, or <code>RTR</code> in 1.x), and error frames (1.x <code>Error</code> rows and the 1.0 <code>ERROR</code> form; type ER from 2.0). An identifier of 4 hex digits (3 in version 3.0) is 11-bit, 8 digits 29-bit. FB sets BRS, FE sets ESI, BI sets both. The length column is either the byte count (<code>l</code>) or the length code (<code>L</code>), as <code>$COLUMNS</code> says.</li>
+    <li><strong>Events:</strong> error frame details (error type, direction, bit position, receive and transmit error counters, named as on pages 4 to 5, 14 to 15 and 22 of the specification), error warnings (1.x), hardware status (ST) and error counter changes (EC), user text (EV), and in 3.0 protocol exceptions (PE), error notifications (EN) and overload frames (OF). J1939 long messages become events (see "J1939 messages" below).</li>
+    <li><strong>Skipped and counted:</strong> CAN XL rows of version 3.0; rows of an unknown type; rows whose number of data bytes differs from the length column; a Classical CAN data row with a length over 8 where the version does not allow J1939 (the specification allows 0 to 8 for these rows, so a raw length code of 9 to 15 can't be told apart from a mistake); CAN FD rows with a byte count CAN FD can't have; and malformed rows.</li>
+    <li>Version 1.0 has no direction column, so its frames show the direction as not stated. Error frames are not given a direction either; the direction the row states is in the details.</li>
+  </ul>
+
+  <h3>candump logs</h3>
+  <p>Line layout from candump.c <Fragment set:html={cite("canutils-candump")} />, frame text from lib.c and lib.h <Fragment set:html={cite("canutils-lib")} />, flag values from can.h <Fragment set:html={cite("canutils-can-h")} />.</p>
+  <ul class="prose">
+    <li><strong>Lines:</strong> <code>(seconds.fraction) interface frame</code>, with an optional <code>R</code> (received) or <code>T</code> (sent by this computer) at the end, which candump writes only when run with <code>-x</code>. Without it the direction is not stated.</li>
+    <li><strong>Frames:</strong> 3 hex digits then <code>#</code> is an 11-bit identifier, 8 digits a 29-bit one. <code>#R</code> is a remote frame, optionally with the requested length. <code>##</code> marks CAN FD, followed by one hex digit of flags (1 = BRS, 2 = ESI, 4 = CAN FD frame). Data bytes may be separated by dots. A Classical CAN frame with exactly 8 bytes may end <code>_9</code> to <code>_F</code>, the raw length code, which is kept.</li>
+    <li><strong>Error frames:</strong> an 8-digit identifier with the error flag (hex 20000000) set. The frame and an event with its identifier and data bytes are reported; the bits are not interpreted.</li>
+    <li><strong>Skipped and counted:</strong> CAN XL lines, lines that are not in this layout, and frame text that isn't valid.</li>
+  </ul>
+
+  <h3>J1939 messages that the logger already put together</h3>
+  <p>A J1939 message longer than 8 bytes travels as several frames (the transport protocol). Some loggers also write the message they put together: TRC versions 1.3 and 2.1 and later allow data rows of 9 to 1785 bytes for J1939 <Fragment set:html={cite("peak-trc")} />, and ASC files can hold <code>J1939TP</code> lines <Fragment set:html={cite("pycan-asc")} />. These are shown as events, with their data as text, not as frames: they are not single frames on the bus, and the tool will do its own transport reassembly from the frames themselves in a later phase (J1939, phase 4), so the two can then be compared rather than counted twice.</p>
+
+  <h3>Time</h3>
+  <ul class="prose">
+    <li><strong>Exact to the nanosecond.</strong> Each time is converted from the digits in the file to whole nanoseconds without going through a binary fraction, and kept as a 64-bit number, which is exact up to 2<sup>53</sup> ns (about 104 days) from the file's time zero. The trace shows times to the microsecond.</li>
+    <li><strong>ASC:</strong> seconds from the date on the <code>Begin Triggerblock</code> line (or, without one, the <code>date</code> line), which is the start time <Fragment set:html={cite("pycan-asc")} />. With <code>timestamps relative</code>, each time is the gap since the line before, so the times are added up, starting again at each trigger block.</li>
+    <li><strong>TRC:</strong> the time offset column, in milliseconds, from the start time in <code>$STARTTIME</code>: "Number of days that have passed since 30. December 1899" with the fraction of a day <Fragment set:html={cite("peak-trc")} />. That value is converted exactly from its digits and rounded to the microsecond. The offsets step by 1 ms in version 1.0, 0.1 ms in 1.1 and 1 µs from 1.2. Version 1.0 has no start time.</li>
+    <li><strong>BLF:</strong> each object's time stamp, in units of 10 µs or 1 ns as the object says <Fragment set:html={cite("pycan-blf", "vector-blf")} />. The start is the measurement start time in the file header, to the millisecond; python-can, too, adds the time stamps to that start time <Fragment set:html={cite("pycan-blf")} />.</li>
+    <li><strong>candump:</strong> seconds since 1 January 1970 UTC (the Unix epoch) <Fragment set:html={cite("canutils-candump")} />. Such a number is too large to hold to the nanosecond, so the time zero is the whole second of the file's first frame, and the start is shown as "Unix epoch + that many seconds".</li>
+    <li><strong>No time zone.</strong> ASC, TRC and BLF give the start as the clock time of the recording computer, with no time zone. It is shown as written, with "no time zone in the file". candump times are UTC and are shown with "UTC". "Date and time" is the start plus the frame's time; it shows NA when the file gives no start time.</li>
+    <li><strong>Several files merged:</strong> when every file states a start time, the files are placed on one time line by those start times, and the earliest start is time zero; otherwise each file's own time zero is used, and the trace says that times between files may not line up. Each file's time offset, which you set, is then added. On equal times, the file listed first comes first. Mixing candump (UTC) with other formats (local clock) is flagged, because they can be out by the time-zone difference; the time offset is there to line them up by hand.</li>
+  </ul>
+
+  <h3>CAN FD length codes</h3>
+  <p>The length code (DLC) is shown as the file gives it, and the byte count beside it. For CAN FD frames, codes 0 to 8 mean that many bytes and codes 9 to 15 mean the following byte counts <Fragment set:html={cite("canutils-lib")} />:</p>
+  <table class="small">
+    <thead><tr><th scope="row">Length code</th>{DLC_TO_LEN.slice(9).map((_, k) => <th scope="col">{k + 9}</th>)}</tr></thead>
+    <tbody><tr><th scope="row">Bytes</th>{DLC_TO_LEN.slice(9).map((n) => <td>{n}</td>)}</tr></tbody>
+  </table>
+  <p>A Classical CAN frame can carry a code of 9 to 15 with 8 bytes; ASC, BLF and candump files can record that, and the code is kept as written. Where a file gives only the byte count of a CAN FD frame (candump, and TRC with the <code>l</code> column), the code is the one for that byte count.</p>
+
+  <h3>Error records</h3>
+  <p>None of these files holds the bits on the wire. An error shows up only as a record that the logging interface chose to write, with whatever detail it gave. Each error frame is one row in the trace (type "Error frame") with its details, as the file gives them, in the row's detail panel; error records that are not frames (TRC 3.0 error notifications and protocol exceptions) are rows of their own. The meaning of the details in ASC <code>ErrorFrame</code> lines is not covered by any source read, so they are shown as text. When a file holds no error records, the file's details say "This file holds no error records". That never means the bus had no errors: many loggers do not record them.</p>
+
+  <h3>Memory</h3>
+  <p>Frames are kept in blocks of {nf(CHUNK_FRAMES)} frames, {FRAME_BYTES} bytes per frame (time 8, identifier 4, channel 2, flags 1, length code 1, byte count 1, data position 4) plus its data bytes. The frames and events of all open files share one memory budget, {nf(budgetMb)} MB unless you change it. When the next block would go over it, reading stops: the frames read so far are kept and shown, and the file's entry says the time and frame number where it stopped. A new budget applies to files opened or read again after the change. Reading the rest of a large file on demand, block by block, is planned for phase 9; the file position of each block is recorded for it.</p>
+
+  <h3>Worked examples</h3>
+  <p>Each line below can be read by hand to the values the trace shows. The lines are made up for this page.</p>
+  <p><strong>ASC.</strong> The header has <code>base hex  timestamps absolute</code> and <code>Begin Triggerblock Sat Sep 30 10:06:13.191 PM 2017</code>, followed by the line</p>
+  <pre><code>   2.501000 1  0CF00400x       Rx   d 8 F0 7D 82 10 27 00 F4 7D  Length = 272000 BitCount = 140 ID = 217056256x</code></pre>
+  <ul class="prose">
+    <li>Time: 2.501000 s = 2,501,000,000 ns from the trigger block's date. PM with an hour of 10 is 22:06:13.191, so "Date and time" is 2017-09-30 22:06:13.191 + 2.501 s = 2017-09-30 22:06:15.692000 (no time zone).</li>
+    <li>Channel 1. Identifier 0CF00400, 29-bit because of the <code>x</code>. Rx. <code>d</code> = data frame, length code 8, so 8 bytes: F0 7D 82 10 27 00 F4 7D. The fields after the data (<code>Length = ...</code>) are not used.</li>
+  </ul>
+  <p><strong>TRC.</strong> The header has <code>;$FILEVERSION=2.1</code>, <code>;$STARTTIME=45000.5</code> and <code>;$COLUMNS=N,O,T,B,I,d,R,L,D</code>, followed by the row</p>
+  <pre><code>      1      1059.900 DT 1       0300 Rx - 7     00 11 22 33 44 55 66</code></pre>
+  <ul class="prose">
+    <li>Start: 45000 days after 30 December 1899. 1 January 1970 is day 25569, so this is day 19431 after 1 January 1970: 2023-03-15. The fraction 0.5 of a day is 12:00:00. Start: 2023-03-15 12:00:00.000000 (no time zone).</li>
+    <li>Columns in <code>$COLUMNS</code> order: N = 1 (row number), O = 1059.900 ms = 1.059900 s = 1,059,900,000 ns, T = DT (data frame), B = bus 1, I = 0300 (4 digits, so 11-bit: shown as 300), d = Rx, R = - (reserved), L = 7, D = the 7 bytes 00 11 22 33 44 55 66. "Date and time": 2023-03-15 12:00:01.059900.</li>
+  </ul>
+  <p><strong>candump.</strong> Two lines:</p>
+  <pre><code>(1700000000.250000) can0 123#DEADBEEF
+(1700000000.500000) can1 18FEF100##1112233445566778899AABBCC</code></pre>
+  <ul class="prose">
+    <li>Time zero is the whole second of the first line, 1700000000 s after the Unix epoch = 2023-11-14 22:13:20 UTC. The first line is at 0.250000 s (250,000,000 ns), "Date and time" 2023-11-14 22:13:20.250000 UTC; the second at 0.500000 s.</li>
+    <li>First line: channel 1 (<code>can0</code>, first name seen), identifier 123 (3 digits, 11-bit), 4 bytes DE AD BE EF, length code 4. No <code>R</code> or <code>T</code> at the end, so the direction is not stated.</li>
+    <li>Second line: channel 2 (<code>can1</code>), identifier 18FEF100 (8 digits, 29-bit, error flag not set). <code>##</code> = CAN FD; flags digit 1 = BRS only. 12 bytes 11 22 33 44 55 66 77 88 99 AA BB CC, so length code 9.</li>
+  </ul>
+
+  <h2>Missing data, assumptions and exclusions</h2>
+  <ul class="prose">
+    <li>A value the file does not give is shown as NA, never as zero: the direction when the file does not state it, and the date and time when the file gives no start time.</li>
+    <li>An ASC remote frame line written without a length code (older files) is shown with length code 0, and the file's details count how many such frames there are. The 0 is not from the file.</li>
+    <li>Events without a time in the file (comments and trigger block lines in ASC) are placed after the frame before them.</li>
+  </ul>
+  <Caveat kind="assumption">ASC with <code>timestamps relative</code>: python-can's writer says each time is the gap since "the preceding event" <Fragment set:html={cite("pycan-asc")} />, but writes only frames, and its reader adds up only frame lines. Neither says whether status and statistics lines count. This tool counts every line that starts with a time, so where a file has such lines between frames, its times can differ from python-can's. Not yet checked against a file from a Vector tool.</Caveat>
+  <Caveat kind="assumption">candump times are taken as seconds since the Unix epoch. A log made with <code>candump -tz</code> counts from the first frame instead <Fragment set:html={cite("canutils-candump")} />, and the file does not say which; for such a file, "Date and time" is wrong, but the times from the start are right.</Caveat>
+
+  <h2>What has been checked</h2>
+  <p>On 20 December 2026, each reader was compared frame by frame with python-can 4.7.0's reader for the same format, on python-can's own sample files and on larger files made for the check: time, identifier, 29-bit flag, remote, error, CAN FD, BRS, ESI, direction, channel, length code and data. Every difference was explained; the full record, with each file's SHA-256, is in <a href={`${repo}/VERIFICATION.md`}>VERIFICATION.md</a>. The sample files are not part of this site (they are other people's files); only the results are recorded.</p>
+  <ul class="prose">
+    <li><strong>ASC:</strong> 12 sample files, 1,510 frames from python-can and 1,509 from this tool: the one difference is a line from python-can's own writer with a length code of hex 40 on a Classical CAN frame, which this tool skips and counts rather than guess which bytes count. 4 larger made-up files (20,000 lines, 19,164 frames): the same frames. Other differences are of convention (python-can numbers channels from 0, keeps at most 8 as a classic length code, and gives error frames a 29-bit flag and Rx direction they don't have in the file) or listed under "Assumption" above.</li>
+    <li><strong>TRC:</strong> 6 sample files (57 frames) and 5 larger made-up files in versions 1.0, 1.1, 1.3, 2.0 and 2.1 (73,874 frames): the same frames, apart from the direction of version 1.0 frames, which python-can gives as Rx and this tool as not stated (the format has no direction column). The specification's own examples for versions 1.0 to 3.0, typed into 10 files, are read as the specification describes them; python-can stops with an error on 4 of them (a version 1.0 error frame, the trailing <code>;</code> in the 1.2 example's start time, and versions 1.2 and 3.0, which it does not know), and gives J1939 long messages as frames where this tool gives events.</li>
+    <li><strong>BLF:</strong> 7 sample files: 24 frames from this tool and 34 from python-can. The difference is explained in full: 5 of the files were written by Vector's binlog library with filler length codes (hex 22 and 33) that no CAN frame can have, which this tool skips and counts; with only that byte changed to a valid code, the frames match, apart from BRS and ESI on type 104 (sources disagree, above). In one file each object states 64 data bytes but holds 48; python-can adds 16 zero bytes, this tool keeps the 48. 109 files written by Vector's binlog library for vector_blf's tests were all read with every object read or counted, and the events' values match what the test programs wrote. 4 larger files from python-can's writer, up to 400,000 frames, plain, zlib-packed and with objects split across containers: 413,000 frames, the same.</li>
+    <li><strong>candump:</strong> one made-up 600-line file written by python-can: the same 600 frames. Hand-written lines with raw length codes, dotted data and CAN XL were read as can-utils' lib.c describes them.</li>
+    <li><strong>Format recognition:</strong> every .asc, .blf and .trc sample file in python-can's test folder was recognised as its format, and its other files as none.</li>
+    <li><strong>Independent check: in progress.</strong> A second, separate review of each reader against its sources has started; its result will be recorded here.</li>
+    <li><strong>Browsers:</strong> tested only in Chrome (headless) so far.</li>
+  </ul>
+  <Caveat kind="unverified">No file from a current Vector, PEAK or Kvaser tool has been read yet: the sample files are hand-made, from older CANoe versions, from Vector's binlog library, or from python-can's writers. The site's owner can test files from CANalyzer, PCAN-View and Kvaser tools from about January 2027. Also not yet checked: BLF object header version 2 and 10 µs time stamps (only with the tool's own test files), TRC files from a PEAK tool in versions 1.2 or 3.0 or holding J1939 long messages, error, status or user text rows, CAN FD rows from a real recording, and ASC files with relative times, several trigger blocks or decimal numbers from a Vector tool.</Caveat>
+
+  <h2>Limitations</h2>
+  <ul class="prose">
+    <li>Raw frames only: no signal decoding (DBC), no J1939 names or transport reassembly, no plots and no export yet. These are later phases.</li>
+    <li>Large files stop at the memory budget; the rest of the file is not read in this version.</li>
+    <li>Not read: CAN XL (candump and TRC 3.0), BLF object types other than those above (including LIN, FlexRay, Ethernet and other buses), Kvaser, MDF/MF4 and CSV logs.</li>
+    <li>Start times in ASC, TRC and BLF have no time zone, so files from computers in different time zones or with clocks set differently need the time offset to line up.</li>
+    <li>Tested only in Chrome. Firefox, Safari and phones have not been tried.</li>
+  </ul>
+
+  <h2>Software and licences</h2>
+  <ul class="prose small">
+    <li>fflate {fflate.version} ({fflate.licence} licence): unpacks the zlib-packed containers in BLF files.</li>
+    <li>The readers are this tool's own code (MIT licence, as the rest of the site). python-can (LGPL-3.0), vector_blf (GPL-3.0) and can-utils (GPL-2.0 or BSD-3-Clause) were read for format facts only.</li>
+  </ul>
+
+  <h2>Changes</h2>
+  <ul class="prose small">
+    <li><strong>20 December 2026:</strong> first version: ASC, TRC and candump readers and the raw trace (phase 1), and the BLF reader (phase 2).</li>
+  </ul>
+</ToolLayout>

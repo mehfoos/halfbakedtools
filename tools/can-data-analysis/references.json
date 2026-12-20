@@ -1,0 +1,158 @@
+{
+  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". Each needs 'url', 'accessed' (ISO date the original was last read) and 'ownerCopy' ([{\"file\": ..., \"sha256\": ...}], or \"pending\": true in place of sha256 until saved). Optional: 'webArchive' ({\"url\": Wayback link, \"date\": ...}). Title style: 'quoted' for articles, web pages and parts of books; 'italic' for books, reports and datasets.",
+  "sources": [
+    {
+      "id": "pycan-docs",
+      "pre": "python-can contributors,",
+      "title": "File IO (doc/file_io.rst)",
+      "style": "quoted",
+      "post": "python-can documentation source, commit 81c2712 (version 4.7.0).",
+      "url": "https://raw.githubusercontent.com/hardbyte/python-can/81c271235029b6b176719291aad8030c5d3050a6/doc/file_io.rst",
+      "licence": "LGPL-3.0 (read for facts only)",
+      "usedFor": "The statement that no official specification of the ASC format exists (lines 70-71)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_python-can_file-io-rst_81c2712.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pycan-asc",
+      "pre": "python-can contributors,",
+      "title": "can/io/asc.py",
+      "style": "quoted",
+      "post": "python-can, commit 81c2712 (version 4.7.0).",
+      "url": "https://raw.githubusercontent.com/hardbyte/python-can/81c271235029b6b176719291aad8030c5d3050a6/can/io/asc.py",
+      "licence": "LGPL-3.0 (read for facts only; no code copied)",
+      "usedFor": "Vector ASC line layouts, dates, relative time stamps (no public Vector specification exists)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_python-can_asc-py_81c2712.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pycan-blf",
+      "pre": "python-can contributors,",
+      "title": "can/io/blf.py",
+      "style": "quoted",
+      "post": "python-can, commit 81c2712 (version 4.7.0).",
+      "url": "https://raw.githubusercontent.com/hardbyte/python-can/81c271235029b6b176719291aad8030c5d3050a6/can/io/blf.py",
+      "licence": "LGPL-3.0 (read for facts only; no code copied)",
+      "usedFor": "The statement that no official specification of BLF is available (line 5); BLF layout facts; and the reference reader in the checking run",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_python-can_blf-py_81c2712.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "vector-blf",
+      "pre": "T. Lobig and contributors,",
+      "title": "vector_blf: Vector Binary Log File support library",
+      "style": "italic",
+      "post": "Commit 3512fc2.",
+      "url": "https://github.com/Technica-Engineering/vector_blf/tree/3512fc2ddca43248c95b773905d9c3ba46bc6570/src/Vector/BLF",
+      "licence": "GPL-3.0 or later (read for facts only; no code copied)",
+      "usedFor": "BLF file header, object headers, containers, padding and the CAN object layouts",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_vector-blf_src-tree_3512fc2.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "peak-trc",
+      "pre": "PEAK-System Technik GmbH,",
+      "title": "PEAK CAN TRC File Format",
+      "style": "italic",
+      "post": "Last update 4 August 2025, covering versions 1.0 to 3.0.",
+      "url": "https://www.peak-system.com/produktcd/Pdf/English/PEAK_CAN_TRC_File_Format.pdf",
+      "licence": "Copyright PEAK-System; free to read",
+      "usedFor": "Layout of TRC files, all versions: header keywords, columns, message types, time resolution, error frame fields",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_peak-can-trc-file-format_2025-08-04.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pycan-trc",
+      "pre": "python-can contributors,",
+      "title": "can/io/trc.py",
+      "style": "quoted",
+      "post": "python-can, commit 81c2712 (version 4.7.0).",
+      "url": "https://raw.githubusercontent.com/hardbyte/python-can/81c271235029b6b176719291aad8030c5d3050a6/can/io/trc.py",
+      "licence": "LGPL-3.0 (read for facts only; no code copied)",
+      "usedFor": "Second opinion on TRC, and the reference reader in the checking run",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_python-can_trc-py_81c2712.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "canutils-candump",
+      "pre": "Linux CAN project,",
+      "title": "candump.c",
+      "style": "quoted",
+      "post": "can-utils, commit 23e29e5.",
+      "url": "https://raw.githubusercontent.com/linux-can/can-utils/23e29e5d5a997066387d4e452939586059f2f540/candump.c",
+      "licence": "GPL-2.0 or BSD-3-Clause (read for facts only)",
+      "usedFor": "candump log line layout: time stamp, interface name, direction marker",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_can-utils_candump-c_23e29e5.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "canutils-lib",
+      "pre": "Linux CAN project,",
+      "title": "lib.c and lib.h",
+      "style": "quoted",
+      "post": "can-utils, commit 23e29e5.",
+      "url": "https://raw.githubusercontent.com/linux-can/can-utils/23e29e5d5a997066387d4e452939586059f2f540/lib.c",
+      "licence": "GPL-2.0 or BSD-3-Clause (read for facts only)",
+      "usedFor": "candump frame text (identifier lengths, remote, CAN FD flags, length codes) and the CAN FD length table",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_can-utils_lib-c_23e29e5.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "canutils-can-h",
+      "pre": "Linux CAN project,",
+      "title": "include/linux/can.h",
+      "style": "quoted",
+      "post": "can-utils, commit 23e29e5.",
+      "url": "https://raw.githubusercontent.com/linux-can/can-utils/23e29e5d5a997066387d4e452939586059f2f540/include/linux/can.h",
+      "licence": "GPL-2.0 with the Linux syscall note, or BSD-3-Clause (read for facts only)",
+      "usedFor": "candump flag values: error frame flag 0x20000000 (line 58) and the CAN FD flags BRS 0x01, ESI 0x02, FDF 0x04 (lines 160-162)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_can-utils_can-h_23e29e5.txt",
+          "pending": true
+        }
+      ]
+    }
+  ]
+}
