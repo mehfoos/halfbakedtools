@@ -82,8 +82,11 @@ export interface Database {
   unassigned: DbSignal[];
   /** Named value tables (VAL_TABLE_). */
   valueTables: Record<string, [string, string][]>;
-  /** Attribute definitions: name -> { object: "" | "BU_" | "BO_" | "SG_" | "EV_", type text, default if any }. */
-  attrDefs: Record<string, { object: string; type: string; enumValues?: string[]; default?: string | number }>;
+  /**
+   * Attribute definitions: name -> { object: "" | "BU_" | "BO_" | "SG_" | "EV_", type text, default if any, and for
+   * INT, HEX and FLOAT the minimum and maximum exactly as written, when the file gives them }.
+   */
+  attrDefs: Record<string, { object: string; type: string; enumValues?: string[]; range?: [string, string]; default?: string | number }>;
   /** Database attributes (BA_ with no object), after defaults. */
   attrs: Record<string, string | number>;
   comment?: string;

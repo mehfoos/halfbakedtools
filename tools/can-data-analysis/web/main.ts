@@ -1213,6 +1213,9 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       dbOpen = [...dbViews.values()].filter((d) => d.s.status === "done").length;
       projectPanel.update();
       break;
+    case "dbcWritten":
+      dbPanel.onDbcWritten(m);
+      break;
     case "dbRemoved":
       dbPanel.onDbRemoved(m.dbId);
       dbOpen = [...dbViews.values()].filter((d) => d.s.status === "done").length;

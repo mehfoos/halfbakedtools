@@ -131,10 +131,10 @@ test("dbc: database-level items (VERSION, BU_, VAL_TABLE_, CM_, BA_DEF_, BA_DEF_
   assert.deepEqual(db.attrs, { BusType: "CAN FD" });
   assert.deepEqual(db.attrDefs["VFrameFormat"],
     { object: "BO_", type: "ENUM", enumValues: ["StandardCAN", "ExtendedCAN", "reserved", "J1939PG"], default: "StandardCAN" });
-  assert.deepEqual(db.attrDefs["GenMsgCycleTime"], { object: "BO_", type: "INT", default: 0 });
-  assert.deepEqual(db.attrDefs["GenSigStartValue"], { object: "SG_", type: "FLOAT", default: 2.5 });
+  assert.deepEqual(db.attrDefs["GenMsgCycleTime"], { object: "BO_", type: "INT", range: ["0", "65535"], default: 0 });
+  assert.deepEqual(db.attrDefs["GenSigStartValue"], { object: "SG_", type: "FLOAT", range: ["0", "100"], default: 2.5 });
   assert.deepEqual(db.attrDefs["BusType"], { object: "", type: "STRING", default: "CAN" });
-  assert.deepEqual(db.attrDefs["NmStationAddress"], { object: "BU_", type: "HEX" });
+  assert.deepEqual(db.attrDefs["NmStationAddress"], { object: "BU_", type: "HEX", range: ["0", "255"] });
   assert.equal(db.attrDefs["RelAttr"], undefined);
 });
 

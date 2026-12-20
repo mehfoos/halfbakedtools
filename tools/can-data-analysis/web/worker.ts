@@ -21,6 +21,8 @@ import type { Choices, DbRef, DbSet, DecodedPart, Resolution, Same, NameClash, M
 import type { Database, DbProblem, DecodedSignal } from "./dbtypes.ts";
 import { Sha256, sha256Hex } from "./project.ts";
 import { readDigitalAnnex } from "./annex.ts";
+import { writeDbcReport, encodeDbc, reportText } from "./dbc-write.ts";
+import type { DbcEncoding, DbcReport } from "./dbc-write.ts";
 import type { AnnexResult } from "./annex.ts";
 import { J1939Log } from "./j1939log.ts";
 import { splitId, decodeName, decodeRequest, requestNote, PGN_DM1, PGN_DM2, PGN_REQUEST, PGN_ADDRESS_CLAIM, PGN_TP_CM, PGN_TP_DT } from "./j1939.ts";
@@ -77,6 +79,8 @@ export type ToWorker =
   | { type: "dbAdd"; dbId: number; name: string; bytes: Uint8Array; encoding: string }
   | { type: "dbEncoding"; dbId: number; encoding: string }
   | { type: "dbRemove"; dbId: number }
+  /** "Save as DBC": writes the database (a DBC file or a Digital Annex) as DBC text in the chosen encoding. */
+  | { type: "dbcWrite"; job: number; dbId: number; encoding: DbcEncoding }
   /**
    * Channel keys are "fileId:channel". A channel not in `assign` gets every database. `modes`: matching mode chosen
    * per channel (absent = automatic); `dbModes`: per channel, per database key, an override.
@@ -364,6 +368,7 @@ export type FromWorker =
   | { type: "searched"; job: number; qid: number; row: number; key: number; t: number | null; where: string; count: number | null; scanned: number; error?: string }
   | { type: "db"; summary: DbSummary }
   | { type: "dbRemoved"; dbId: number }
+  | { type: "dbcWritten"; job: number; dbId: number; blob: Blob | null; name: string; report: DbcReport | null; text: string; error?: string }
   | { type: "dbset"; groups: GroupReport[]; unresolved: number; chans: ChanReport[] }
   | { type: "hash"; fileId: number; sha256: string }
   | { type: "decoded"; qid: number; r: number; out: DecodeOut }
@@ -1273,6 +1278,21 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
     case "dbRemove":
       if (dbs.delete(m.dbId)) { post({ type: "dbRemoved", dbId: m.dbId }); rebuildDbSet(); }
       break;
+    case "dbcWrite": {
+      const d = dbs.get(m.dbId);
+      const stem = (d?.name ?? "database").replace(/\.(dbc|xlsx?)$/i, "");
+      const name = d?.kind === "annex" ? `${stem}.dbc` : `${stem}-written.dbc`;
+      if (!d || !d.db) { post({ type: "dbcWritten", job: m.job, dbId: m.dbId, blob: null, name, report: null, text: "", error: "The database has not been read." }); break; }
+      try {
+        const source = d.kind;
+        const w = writeDbcReport(d.db, { encoding: m.encoding, source });
+        const blob = new Blob([encodeDbc(w.text, m.encoding) as BlobPart], { type: "application/octet-stream" });
+        post({ type: "dbcWritten", job: m.job, dbId: m.dbId, blob, name, report: w.report, text: reportText(d.db, w.report, source) });
+      } catch (e) {
+        post({ type: "dbcWritten", job: m.job, dbId: m.dbId, blob: null, name, report: null, text: "", error: (e as Error).message });
+      }
+      break;
+    }
     case "catalogue": {
       const { list, shifts, tl } = timeline(m.offsets);
       post({ type: "catalogue", qid: m.qid, cat: catalogue(signalFiles(list, shifts)), timeline: tl });

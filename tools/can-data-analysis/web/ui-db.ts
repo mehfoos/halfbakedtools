@@ -3,7 +3,7 @@
 // worker; this file only shows what it reports and sends the visitor's choices.
 import { $, esc, nf, size } from "./ui-common.ts";
 import type { App } from "./ui-common.ts";
-import type { DbSummary, GroupReport } from "./worker.ts";
+import type { DbSummary, GroupReport, FromWorker } from "./worker.ts";
 import { fmtId } from "./trace.ts";
 import { MATCH_MODES, MODE_WORD } from "./dbset.ts";
 import type { MatchMode } from "./dbset.ts";
@@ -23,10 +23,13 @@ export interface DbPanel {
   /** The list of channels may have changed (files read, opened or removed). */
   channelsChanged(): void;
   openDialog(): void;
+  /** The worker wrote a database as DBC ("Save as DBC"). */
+  onDbcWritten(m: Extract<FromWorker, { type: "dbcWritten" }>): void;
 }
 
 export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uint8Array; el: HTMLLIElement }>): DbPanel {
   let nextDbId = 1;
+  let saveJob = 0;
   let groups: GroupReport[] = [];
   let unresolved = 0;
   const dlg = $("clashDlg") as HTMLDialogElement;
@@ -45,6 +48,13 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
       <dl class="facts"></dl>
       <div class="dannex"></div>
       <div class="dprob"></div>
+      <div class="dsave">
+        ${annex ? `<h4 class="dsaveh">Convert this Digital Annex to a DBC</h4>
+        <p class="small">Writes the PGNs and SPNs this tool decodes from your sheet as a DBC file, made here in the page and saved only to your computer. <strong>The DBC file holds content from your own copy of the SAE J1939 Digital Annex, so it is covered by your SAE licence terms</strong>, like the spreadsheet itself. Rows the tool does not decode are not in it; the report says which.</p>` : ""}
+        <div class="frow"><button type="button" class="dsavebtn" disabled>Save as DBC</button>
+          <label class="small">Encoding of the saved file <select class="dsaveenc"><option value="windows-1252">Windows-1252 (as cantools writes DBC files)</option><option value="utf-8">UTF-8</option></select></label></div>
+        <div class="dsaveout" aria-live="polite"></div>
+      </div>
       </div>`;
     const q = (sel: string) => el.querySelector(sel) as HTMLElement;
     q(".fname").textContent = name;
@@ -55,6 +65,12 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
       (q(".denc") as HTMLSelectElement).value = encoding;
       q(".denc").addEventListener("change", (e) => app.send({ type: "dbEncoding", dbId, encoding: (e.target as HTMLSelectElement).value }));
     }
+    q(".dsavebtn").addEventListener("click", () => {
+      const b = q(".dsavebtn") as HTMLButtonElement;
+      b.disabled = true;
+      q(".dsaveout").innerHTML = `<p class="small">Writing…</p>`;
+      app.send({ type: "dbcWrite", job: ++saveJob, dbId, encoding: (q(".dsaveenc") as HTMLSelectElement).value as "windows-1252" | "utf-8" });
+    });
     q(".dremove").addEventListener("click", () => { app.send({ type: "dbRemove", dbId }); db.delete(dbId); el.remove(); refreshSummary(); renderChannels(); });
     $("dbList").append(el);
     // The page keeps a DBC file's bytes for "include the database text"; an Annex is never included, so not kept.
@@ -118,6 +134,7 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
         shown.map((p) => `<tr><td class="num">${p.line ? nf(p.line) : "NA"}</td><td>${esc(p.kind)}</td><td><code>${esc(p.text)}</code></td></tr>`).join("")}</tbody></table></div></details>`;
     }
     q(".fbrief").textContent = dbBrief(s);
+    (q(".dsavebtn") as HTMLButtonElement).disabled = s.status !== "done";
     refreshSummary();
     renderChannels();
   }
@@ -349,5 +366,36 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
     if (e.dataTransfer?.files.length) addFiles([...e.dataTransfer.files]);
   });
 
-  return { onDb, onDbRemoved, onDbSet, addFiles, addBytes, channelsChanged: renderChannels, openDialog };
+  function onDbcWritten(m: Extract<FromWorker, { type: "dbcWritten" }>): void {
+    const d = db.get(m.dbId);
+    if (!d) return;
+    const out = d.el.querySelector(".dsaveout") as HTMLElement;
+    (d.el.querySelector(".dsavebtn") as HTMLButtonElement).disabled = d.s.status !== "done";
+    const old = out.querySelector<HTMLAnchorElement>("a[download]");
+    if (old) URL.revokeObjectURL(old.href);
+    if (!m.blob || !m.report) {
+      out.innerHTML = `<p class="notice bad">The DBC file could not be written: ${esc(m.error ?? "unknown error")}</p>`;
+      return;
+    }
+    const r = m.report;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(m.blob);
+    a.download = m.name;
+    a.className = "button";
+    a.textContent = `Save ${m.name} again (${size(m.blob.size)})`;
+    const lost = r.notHeld.reduce((n, x) => n + x.count, 0);
+    out.innerHTML = `<p class="small">Written: ${nf(r.messages)} messages, ${nf(r.signals)} signals. ${r.renamed.length ? `${nf(r.renamed.length)} names changed to fit DBC names (the name before is kept as the long name). ` : ""}${lost ? `<strong>Not in the file, or written differently: ${nf(lost)}</strong> (see the report).` : "Everything the tool read is in the file."}</p>
+      <p class="dsavelink"></p>
+      <details class="dsaverep"><summary>Report (also the first comment in the file)</summary><div class="details-body">
+        ${r.notHeld.length ? `<table class="ptable"><thead><tr><th>What</th><th>How many</th><th>What was done</th><th>Examples</th></tr></thead><tbody>${r.notHeld.map((x) => `<tr><td>${esc(x.what)}</td><td class="num">${nf(x.count)}</td><td>${esc(x.outcome)}</td><td class="small">${x.examples.map(esc).join("<br>")}</td></tr>`).join("")}</tbody></table>` : ""}
+        ${r.renamed.length ? `<details><summary>Names changed: ${nf(r.renamed.length)}</summary><div class="details-body"><table class="ptable"><thead><tr><th>Kind</th><th>Name before</th><th>Name in the file</th></tr></thead><tbody>${r.renamed.slice(0, PROBLEMS_SHOWN).map((x) => `<tr><td>${esc(x.kind)}</td><td>${esc(x.from)}</td><td class="mono">${esc(x.to)}</td></tr>`).join("")}</tbody></table>${r.renamed.length > PROBLEMS_SHOWN ? `<p class="small">The first ${nf(PROBLEMS_SHOWN)} are listed.</p>` : ""}</div></details>` : ""}
+        <pre class="small dsavetext"></pre>
+      </div></details>`;
+    (out.querySelector(".dsavelink") as HTMLElement).append(a);
+    (out.querySelector(".dsavetext") as HTMLElement).textContent = m.text;
+    // The file is offered at once; the link stays for saving it again.
+    a.click();
+  }
+
+  return { onDb, onDbRemoved, onDbSet, addFiles, addBytes, channelsChanged: renderChannels, openDialog, onDbcWritten };
 }

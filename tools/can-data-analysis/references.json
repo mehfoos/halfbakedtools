@@ -444,6 +444,23 @@
       ]
     },
     {
+      "id": "cantools-dbcwriter",
+      "pre": "E. Moqvist and contributors,",
+      "title": "dbc_writer.py",
+      "style": "quoted",
+      "post": "cantools, commit 0d07870 (version 46.0.0 used for the checking runs).",
+      "url": "https://raw.githubusercontent.com/cantools/cantools/0d07870c353312d8bbb9d7b0fc271c1e999ac286/src/cantools/database/can/formats/dbc/dbc_writer.py",
+      "licence": "MIT (followed closely; its copyright notice is kept in the code)",
+      "usedFor": "Save as DBC: the file layout (lines 34-90), name rules (get_dbc_name 198-206, unique names 209-241, 32-character names with long-name attributes 181-195 and 432-533), statement formats (587-1373) and the attribute definitions it adds (111-178)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_cantools_dbc-writer-py_0d07870.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "schneider-fmi",
       "pre": "Schneider Electric,",
       "title": "FMI (ENUM), IoDrvJ1939 library",

@@ -642,6 +642,8 @@ export function parseDbc(bytes: Uint8Array, fileName: string, encoding = "window
     const [obj, name, type, ...extra] = s.v;
     const def: Database["attrDefs"][string] = { object: obj, type };
     if (type === "ENUM") def.enumValues = extra;
+    // INT, HEX, FLOAT: "min max" as written (kept for the DBC writer; cantools reads the first two, dbc_loader.py:1362-1371).
+    else if (extra.length >= 2) def.range = [extra[0], extra[1]];
     setKey(attrDefs, name, def);
   }
   /** Converts an attribute value as written to the definition's type, or returns undefined (and records why). */

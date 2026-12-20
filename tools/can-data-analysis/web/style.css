@@ -252,3 +252,7 @@ button.ptoggle:focus-visible, button.ftoggle:focus-visible { outline: 2px solid 
 .posbar button { padding: 4px 10px; font-size: 0.9rem; }
 .gotohelp { margin: 0 0 6px; }
 @media (max-width: 640px) { #findKeys { display: none; } }
+/* "Save as DBC" in each database entry. */
+.file.db .dsave { border-top: 1px solid var(--line-soft); margin-top: 8px; padding-top: 6px; }
+.file.db .dsaveh { font-family: var(--sans); font-size: 0.95rem; margin: 4px 0; }
+.file.db .dsavetext { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--mono); background: #fff; padding: 6px; }

@@ -6,6 +6,11 @@ codes and bus problems. Later phases add calculated signals, large files and mor
 
 ## Status and next (20 Dec 2026)
 
+- **Save as DBC (20 Dec 2026), built, waiting for the owner's preview:** every database entry, DBC or Digital
+  Annex, can be saved as a DBC file (`dbc-write.ts`, following cantools' writer), with a report of what DBC cannot
+  hold (also the file's first comment); an Annex entry says the file holds content from the visitor's Annex and is
+  covered by their SAE licence terms. Checked: 95 DBC files and 2 made-up Annexes read back by this tool and cantools,
+  every difference listed in the report (`VERIFICATION.md`). Not yet checked in CANdb++ (D2).
 - **Owner's UI requests (20 Dec 2026), built, waiting for the owner's preview:** the Files and Databases sections and
   each file and database can be collapsed, name always in view, with "Collapse every / Expand every" (`ui-collapse.ts`);
   trace search with places to search, match case, whole word, Find next / previous (Enter, Shift+Enter, F3,

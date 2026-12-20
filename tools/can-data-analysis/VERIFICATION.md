@@ -1106,6 +1106,43 @@ the signals' sheets; plots drew, cursors read values, the limits notice "25 samp
 pairing note showed; Diagnostics showed SPN 100, FMI 1, active from 2.500 to 4.500 s; no console errors and no requests to
 other sites. Only Chromium: Firefox, Safari and phones not yet checked.
 
+## DBC writer, "Save as DBC" (web/dbc-write.ts) (2026-12-20)
+
+Follows cantools `dbc_writer.py` at commit 0d07870 (MIT); its header lists the lines. Checked by reading what it writes
+back with this tool's parser and with cantools 46.0.0 (`load_file`, `strict=False`), and by decoding random frames with
+the database before and after. The sample files are not part of this repository; only the results are recorded.
+
+- **DBC files (a):** cantools' 91 test files (the SHA-256 of each is in "DBC parser" above), the public J1939 DBC
+  `j1939_utf8.dbc` (sha256 `5e49ed159863089f263a72952eac2caa2f3b3ee86354d3cbb3f2952d464b524d`) and the tool's three
+  example DBC files (`example.dbc` `5a1e5707…`, `example-b.dbc` `c059fa7a…`, `j1939-demo.dbc` `37509342…`): 95 files,
+  982 messages, 4,985 signals and 28 in no message. Read, written (Windows-1252), read again: **0 differences** with this
+  tool's parser in every file (names compared by their long name; attribute values equal to the default left out) and
+  0 differences in 19,640 random frames decoded by the tool. With cantools: 0 differences in 92 files. Explained:
+  `padding_bit_order.dbc` has a range of 2^64 − 1, which this tool holds as a 64-bit float (2^64) and so writes as
+  18446744073709551616 (listed in the report as "Signal ranges beyond 2^53"); cantools refuses the originals of
+  `issue_199.dbc` and `issue_199_extended.dbc` (identifiers too wide), whose 11 messages this tool leaves out and lists.
+  cantools decoded every random frame the same with the original and the written file. The J1939 file read and written
+  as UTF-8: 0 differences in both readers.
+- **Digital Annex (b):** the example `demo-annex.xlsx` (sha256 `bb37d0ac…a50ff5`; 2 PGNs, 5 SPNs) and a made-up Annex
+  (sha256 `65c2824f…14312b`; 120 PGNs, 880 decodable SPNs, 24 not decodable; invented numbers and "Made-up" labels, made by
+  a generator outside the repository, no SAE content). The written DBC read back by this tool and by cantools gives the
+  same messages, signals (by long name) and decoded values as the Annex Database: 2,440 frames, 0 value differences.
+  The only differences are those the report lists: 24 cycle times of 12.5 ms not written (GenMsgCycleTime is a whole
+  number) and, in Windows-1252, 5 "Ω" signs written as "?" (kept with UTF-8).
+- **Tests** (`dbc-write.test.ts`, 12): the name rule; a hand-made Database written to exactly the text typed in the
+  test; read back equal; a hand-made DBC with most statements (multiplexing with `SG_MUL_VAL_`, floats, `BO_TX_BU_`,
+  signals in no message, enum, HEX, FLOAT and STRING attributes) read, written and read back equal and decoded equal,
+  and written the same a second time; renamed names with their references (`SG_MUL_VAL_`, `CM_`); each report item; a
+  made-up Annex workbook to DBC and back.
+- **Browser (Chromium, Playwright, deviceScaleFactor 1):** the example `j1939.log` and `example-10s.asc` with
+  `demo-annex.xlsx` and `example.dbc`; "Save as DBC" on each downloaded `demo-annex.dbc` and `example-written.dbc`; the
+  originals removed and the downloaded files opened: J1939 matching proposed again from VFrameFormat, the plot picker
+  listed the same 17 signals as with the originals, and SPN 590003 (made up) plotted 29 samples from the saved file. No
+  console errors, no requests to other sites.
+- **Not yet checked:** any DBC written here in Vector CANdb++ or another vendor's tool (D2); attribute definitions the
+  writer makes for Annex texts have no range, which cantools accepts and CANdb++ has not been tried with; a real
+  Digital Annex.
+
 ## Fixes
 
 - 2026-12-20, independent check of phases 5 to 7 (findings W1 to W6, E1 to E7, D1 to D11): see the table in "Log writers,
