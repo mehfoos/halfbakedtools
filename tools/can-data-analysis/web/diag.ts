@@ -7,7 +7,7 @@
 //  - J1939 transport sessions carrying those PGNs that completed. A session that did not complete has no bytes: it
 //    gives no message, so it shows as a missing DM1, never as a list.
 // Each is decoded with dm.ts decodeDm(data, len, which); DM2 is decoded as DM2 so that "no codes" reads "no previously
-// active fault codes".
+// active fault codes". The end of the log, for an address that falls silent before it, is the latest frame time.
 import { F_ERR, F_EXT, F_FD, F_RTR } from "./frames.ts";
 import { splitId, PGN_DM1, PGN_DM2 } from "./j1939.ts";
 import { decodeDm } from "./dm.ts";
@@ -47,6 +47,7 @@ export function trackFaults(s: DiagFrames, isJ: (ch: number) => boolean, gapNs: 
   let dm1 = 0, dm2 = 0;
   const ses = s.sessions;
   let q = 0;
+  let end = -Infinity; // the end of the log: the latest frame time
   const session = (x: TpSession) => {
     if (x.status !== "complete" || !x.data || !isJ(x.ch)) return;
     if (x.pgn !== PGN_DM1 && x.pgn !== PGN_DM2) return;
@@ -55,6 +56,8 @@ export function trackFaults(s: DiagFrames, isJ: (ch: number) => boolean, gapNs: 
     tracker.add({ t: x.end, ch: x.ch, sa: x.sa, dm: which, result: decodeDm(x.data, x.data.length, which), via: "transport" });
   };
   for (let i = 0; i < s.count; i++) {
+    const ti = s.t(i);
+    if (ti > end) end = ti;
     const flags = s.flags(i);
     if ((flags & F_EXT) && !(flags & (F_ERR | F_RTR | F_FD))) {
       const ch = s.ch(i);
@@ -71,6 +74,8 @@ export function trackFaults(s: DiagFrames, isJ: (ch: number) => boolean, gapNs: 
     while (q < ses.length && ses[q].after <= i) session(ses[q++]);
   }
   while (q < ses.length) session(ses[q++]);
+  // An address silent from its last DM1 to the end of the log: its open periods end "no DM1 ... until the end of the log".
+  if (end > -Infinity) tracker.finish(end);
   return { tracker, dm1, dm2 };
 }
 

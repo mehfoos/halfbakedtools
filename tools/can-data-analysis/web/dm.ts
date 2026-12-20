@@ -31,6 +31,17 @@
 
 import type { DmLamps, Dtc, DmResult } from "./j1939types.ts";
 
+/**
+ * Whether a group of four bytes that decodeDm returned is filler rather than a fault code: "ff" for four 0xFF bytes
+ * (not read as a fault code, see above), "zero" for four zero bytes among other codes (the no-fault filler [css73]),
+ * null for a fault code. Read from the bytes, not from the note.
+ */
+export function dtcFiller(d: Dtc): "ff" | "zero" | null {
+  if (d.raw === "FF FF FF FF") return "ff";
+  if (d.raw === "00 00 00 00") return "zero";
+  return null;
+}
+
 function hex2(b: number): string {
   return (b < 16 ? "0" : "") + b.toString(16).toUpperCase();
 }

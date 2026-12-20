@@ -126,3 +126,17 @@ test("faulttext: lookup order: user row for the address, user row for any addres
   // Conversion method 1: no SPN or FMI, no words.
   assert.equal(faultWords(3, null, null, table, names), null);
 });
+
+test("fault text CSV: more fields than columns are listed, not cut; spaces before a quote are ignored (D4)", () => {
+  const { table, problems } = FaultTextTable.parse("SPN,FMI,text\n100,1,Oil pressure, low\n110,2, \"a, b\"\n120,3,ok,\n");
+  assert.deepEqual(table.rows.map((r) => [r.spn, r.text]), [[110, "a, b"], [120, "ok"]]);
+  assert.deepEqual(problems, [{ line: 2, reason: "4 fields but the header names 3 columns; this row is not used (put text with commas in double quotes)" }]);
+});
+
+test("fault text CSV: a quote never closed is listed with the line where it opened (D5)", () => {
+  const { table, problems } = FaultTextTable.parse("SPN,FMI,text\n100,1,\"Bad text\n200,2,Other\n300,3,Third\n");
+  assert.deepEqual(table.rows, []);
+  assert.deepEqual(problems, [{ line: 2, reason: "a double quote opened on line 2 is never closed, so the rest of the file (lines 2 to 4) was read as one field; this row is not used" }]);
+  const rows = splitCsv("a,\"b", ",");
+  assert.deepEqual(rows, [{ line: 1, fields: ["a", "b"], unclosedQuote: 1, lastLine: 1 }]);
+});

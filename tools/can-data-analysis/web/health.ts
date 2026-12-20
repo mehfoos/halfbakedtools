@@ -4,8 +4,12 @@
 //
 // What it gives:
 // - Per identifier on each channel, and per PGN and source address on channels read as J1939 (j1939.ts splitId): the
-//   frame count, the smallest, mean and largest time between frames, and gaps longer than a threshold. The threshold
+//   frame count, the smallest, mean and largest time between frames (intervals that go backwards, where the file's
+//   times do, are counted in `backwards` and left out of these three), and gaps longer than a threshold. The threshold
 //   is the user's, or the database cycle time (GenMsgCycleTime, dbc.ts) times `cycleMultiple`; each row says which.
+//   A message that stops before the end of the log, or starts after its beginning, gets a gap from its last frame to
+//   the end of the log (`toEnd`), or from the beginning of the log to its first frame (`fromStart`), when that is
+//   longer than the threshold. The log's beginning and end are the earliest and latest frame times in the file.
 //   The default multiple (DEFAULT_CYCLE_MULTIPLE = 2) is the tool's own choice, to leave room for timing jitter; the
 //   user can set 1 to flag every interval longer than the cycle time.
 // - Frames whose length differs from the database message's length, and identifiers with no database entry (only when
@@ -58,6 +62,12 @@ export interface HealthFrames {
 }
 
 export const DEFAULT_CYCLE_MULTIPLE = 2;
+/** Note on an "at least" figure when the file's time resolution is not known. */
+export const RES_UNKNOWN = "the file does not state its time resolution, so the stretch is not widened for it: " +
+  "if the time stamps are coarse (for example cut to the ms), the figure can be higher than the true load";
+/** Note on an "at least" figure (whole or a window) above 100 %. */
+export const OVER_100 = "a figure above 100 % is not possible: the bit rate entered is lower than the bus's, " +
+  "or the time stamps are coarser than the file states";
 /** Gaps kept per row; any more are counted, not kept. */
 export const MAX_GAPS_PER_ROW = 1000;
 /** Error and state events kept in the lists; any more are counted, not kept. */
@@ -113,7 +123,9 @@ export interface RateRow {
   /** The database message, when a lookup was given and found one (for "pgn-sa" rows: that of the first identifier). */
   msg: { name: string; length: number; cycleTimeMs: number | null } | null;
   threshold: { ns: number; from: "user" | "cycle time" } | null;
-  gaps: { from: number; to: number }[];
+  /** Gaps between two frames, and (flagged) from the beginning of the log to the first frame and from the last frame
+   *  to the end of the log. */
+  gaps: { from: number; to: number; fromStart?: boolean; toEnd?: boolean }[];
   gapCount: number;
   /** Frames whose data length differs from the database message's length. */
   lengthDiffers: number;
@@ -160,9 +172,11 @@ export interface Health {
   /** "this file holds no error records" when there are none; null otherwise. */
   errorWords: string | null;
   busLoad: BusLoad[];
+  /** Statistics records with no channel (kept here, as no channel's bus load can use them). */
+  statsNoChannel: StatsRecord[];
 }
 
-interface RowWork { row: RateRow; lastT: number; sum: number; dbLen: number | null }
+interface RowWork { row: RateRow; lastT: number; sum: number; intervals: number; minT: number; maxT: number; dbLen: number | null }
 
 interface LoadWork {
   n: number; bits: number; firstBits: number; lastBits: number; firstT: number; lastT: number; unordered: boolean;
@@ -212,7 +226,7 @@ export function computeHealth(src: HealthFrames, opts: HealthOptions = {}): Heal
       msg: msg ? { name: msg.name, length: msg.length, cycleTimeMs: cyc } : null,
       threshold, gaps: [], gapCount: 0, lengthDiffers: 0, lengthExamples: [], lengthNotCompared: 0, lengths: [],
     };
-    const w: RowWork = { row, lastT: t, sum: 0, dbLen: msg ? msg.length : null };
+    const w: RowWork = { row, lastT: t, sum: 0, intervals: 0, minT: t, maxT: t, dbLen: msg ? msg.length : null };
     rows.set(key, w);
     return w;
   };
@@ -222,9 +236,12 @@ export function computeHealth(src: HealthFrames, opts: HealthOptions = {}): Heal
     if (r.count > 0) {
       const d = t - w.lastT;
       if (d < 0) r.backwards++;
-      r.minNs = r.minNs === null ? d : Math.min(r.minNs, d);
-      r.maxNs = r.maxNs === null ? d : Math.max(r.maxNs, d);
-      w.sum += d;
+      else {
+        r.minNs = r.minNs === null ? d : Math.min(r.minNs, d);
+        r.maxNs = r.maxNs === null ? d : Math.max(r.maxNs, d);
+        w.sum += d;
+        w.intervals++;
+      }
       if (r.threshold && d > r.threshold.ns) {
         r.gapCount++;
         if (r.gaps.length < MAX_GAPS_PER_ROW) r.gaps.push({ from: w.lastT, to: t });
@@ -233,6 +250,8 @@ export function computeHealth(src: HealthFrames, opts: HealthOptions = {}): Heal
     r.count++;
     r.last = t;
     w.lastT = t;
+    if (t < w.minT) w.minT = t;
+    if (t > w.maxT) w.maxT = t;
     if (r.kind === "pgn-sa" && r.ids.length < 16 && !r.ids.includes(id)) r.ids.push(id);
     if (flags & F_RTR) { r.remote++; return; }
     if (!r.lengths.includes(len)) { r.lengths.push(len); r.lengths.sort((a, b) => a - b); }
@@ -244,8 +263,11 @@ export function computeHealth(src: HealthFrames, opts: HealthOptions = {}): Heal
     }
   };
 
+  let logFirst = Infinity, logLast = -Infinity;
   for (let i = 0; i < src.count; i++) {
     const t = src.t(i), id = src.id(i), ch = src.ch(i), flags = src.flags(i), len = src.len(i);
+    if (t < logFirst) logFirst = t;
+    if (t > logLast) logLast = t;
     let lw = loads.get(ch);
     if (!lw) loads.set(ch, (lw = { n: 0, bits: 0, firstBits: 0, lastBits: 0, firstT: 0, lastT: 0, unordered: false, fd: 0, err: 0, win: new Map() }));
     if (flags & F_ERR) { errorFrames.set(ch, (errorFrames.get(ch) ?? 0) + 1); lw.err++; continue; }
@@ -273,8 +295,21 @@ export function computeHealth(src: HealthFrames, opts: HealthOptions = {}): Heal
 
   const out: RateRow[] = [];
   for (const w of rows.values()) {
-    if (w.row.count > 1) w.row.meanNs = w.sum / (w.row.count - 1);
-    out.push(w.row);
+    const r = w.row;
+    if (w.intervals > 0) r.meanNs = w.sum / w.intervals;
+    if (r.threshold) {
+      // A message that starts late or stops early: gaps from the beginning of the log and to its end.
+      if (w.minT - logFirst > r.threshold.ns) {
+        r.gapCount++;
+        r.gaps.unshift({ from: logFirst, to: w.minT, fromStart: true });
+        if (r.gaps.length > MAX_GAPS_PER_ROW) r.gaps.pop();
+      }
+      if (logLast - w.maxT > r.threshold.ns) {
+        r.gapCount++;
+        if (r.gaps.length < MAX_GAPS_PER_ROW) r.gaps.push({ from: w.maxT, to: logLast, toEnd: true });
+      }
+    }
+    out.push(r);
   }
   out.sort((a, b) => a.ch - b.ch || (a.kind === b.kind ? 0 : a.kind === "id" ? -1 : 1) ||
     (a.kind === "id" ? (a.ext === b.ext ? a.id - b.id : a.ext ? 1 : -1) : (a.pgn! - b.pgn! || a.sa! - b.sa!)));
@@ -283,6 +318,7 @@ export function computeHealth(src: HealthFrames, opts: HealthOptions = {}): Heal
   const errorEvents: Health["errorEvents"] = [];
   const stateEvents: Health["stateEvents"] = [];
   const stats = new Map<number, StatsRecord[]>();
+  const statsNoChannel: StatsRecord[] = [];
   let errorEventCount = 0, stateEventCount = 0, unattachedErrors = 0;
   for (const e of src.events) {
     if (e.kind === "error") {
@@ -293,11 +329,13 @@ export function computeHealth(src: HealthFrames, opts: HealthOptions = {}): Heal
     } else if (e.kind === "status") {
       stateEventCount++;
       if (stateEvents.length < MAX_EVENTS_LISTED) stateEvents.push({ t: e.t, ch: e.ch, text: e.text });
-    } else if (e.kind === "stats" && e.ch !== null) {
+    } else if (e.kind === "stats") {
       const l = statsLoad(e);
+      const rec: StatsRecord = { t: e.t, text: e.text, value: l ? l.value : null, percent: l ? l.percent : null };
+      if (e.ch === null) { statsNoChannel.push(rec); continue; }
       let list = stats.get(e.ch);
       if (!list) stats.set(e.ch, (list = []));
-      list.push({ t: e.t, text: e.text, value: l ? l.value : null, percent: l ? l.percent : null });
+      list.push(rec);
     }
   }
   let errorFrameTotal = 0;
@@ -337,7 +375,11 @@ export function computeHealth(src: HealthFrames, opts: HealthOptions = {}): Heal
           atLeastPct: ((x.n >= 3 ? x.bits - x.firstBits - x.lastBits : 0) / ((W + 2 * res) / 1e9 * br)) * 100,
         }));
       }
-      if (lw.fd) b.note = "not computed for CAN FD frames: they are left out, so the figure is lower than it could be";
+      const notes: string[] = [];
+      if (lw.fd) notes.push("not computed for CAN FD frames: they are left out, so the figure is lower than it could be");
+      if (res === 0) notes.push(RES_UNKNOWN);
+      if ((b.atLeastPct ?? 0) > 100 || (b.windows ?? []).some((x) => x.atLeastPct > 100)) notes.push(OVER_100);
+      if (notes.length) b.note = notes.join("; ");
     }
     busLoad.push(b);
   }
@@ -358,5 +400,6 @@ export function computeHealth(src: HealthFrames, opts: HealthOptions = {}): Heal
     stateEvents, stateEventCount,
     errorWords,
     busLoad,
+    statsNoChannel,
   };
 }

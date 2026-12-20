@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { computeHealth, classicFrameBits, statsLoad, DEFAULT_CYCLE_MULTIPLE } from "./health.ts";
+import { computeHealth, classicFrameBits, statsLoad, DEFAULT_CYCLE_MULTIPLE, OVER_100 } from "./health.ts";
 import type { HealthFrames } from "./health.ts";
 import { F_EXT, F_FD, F_RTR, F_ERR } from "./frames.ts";
 import type { LogEvent } from "./frames.ts";
@@ -51,7 +51,8 @@ test("health: no threshold -> no gaps; times going backwards are counted", () =>
   assert.equal(r.threshold, null);
   assert.equal(r.gapCount, 0);
   assert.equal(r.backwards, 1);
-  assert.equal(r.minNs, -5 * MS);
+  // The backwards interval (-5 ms) is counted, not used for smallest, mean and largest (D8).
+  assert.deepEqual([r.minNs, r.meanNs, r.maxNs], [95 * MS, 95 * MS, 95 * MS]);
 });
 
 test("health: database cycle time x multiple is the threshold, unless the user's is set to override it", () => {
@@ -60,7 +61,8 @@ test("health: database cycle time x multiple is the threshold, unless the user's
   const find = (_ch: number, id: number) => (id === 0x100 ? msg("Cyclic", 8, 10) : null);
   let h = computeHealth(src(frames), { findMessage: find, gapNs: 50 * MS });
   assert.deepEqual(h.rows[0].threshold, { ns: 20 * MS, from: "cycle time" });
-  assert.deepEqual(h.rows[0].gaps, [{ from: 10 * MS, to: 35 * MS }]);
+  // 0x100 stops at 35 ms while the log runs to 100 ms: a gap to the end of the log too.
+  assert.deepEqual(h.rows[0].gaps, [{ from: 10 * MS, to: 35 * MS }, { from: 35 * MS, to: 100 * MS, toEnd: true }]);
   assert.deepEqual(h.rows[0].msg, { name: "Cyclic", length: 8, cycleTimeMs: 10 });
   // 0x300 has no database entry: the user's threshold applies to it.
   assert.deepEqual(h.rows[1].threshold, { ns: 50 * MS, from: "user" });
@@ -68,10 +70,10 @@ test("health: database cycle time x multiple is the threshold, unless the user's
   assert.deepEqual(h.noDbEntry.map((r) => r.id), [0x300]);
   h = computeHealth(src(frames), { findMessage: find, gapNs: 50 * MS, userOverCycle: true });
   assert.deepEqual(h.rows[0].threshold, { ns: 50 * MS, from: "user" });
-  assert.equal(h.rows[0].gapCount, 0);
+  assert.equal(h.rows[0].gapCount, 1); // only the 65 ms to the end of the log
   h = computeHealth(src(frames), { findMessage: find, cycleMultiple: 1 });
   assert.deepEqual(h.rows[0].threshold, { ns: 10 * MS, from: "cycle time" });
-  assert.equal(h.rows[0].gapCount, 1); // 25 ms > 10 ms; 10 ms is not more than 10 ms
+  assert.equal(h.rows[0].gapCount, 2); // 25 ms > 10 ms; 10 ms is not more than 10 ms; 65 ms to the end of the log
 });
 
 test("health: lengths that differ from the database; remote frames and transported lengths not compared", () => {
@@ -200,7 +202,58 @@ test("health: runs on a FrameStore (the page's store)", () => {
   st.frame(60 * MS, 0, 1, F_ERR, -1, d, 0, 0);
   st.event({ t: 60 * MS, ch: 1, kind: "error", text: "ErrorFrame" });
   const h = computeHealth(st, { gapNs: 5 * MS });
-  assert.deepEqual([h.rows.length, h.rows[0].count, h.rows[0].gapCount, h.rows[0].meanNs], [1, 6, 5, 10 * MS]);
+  // Five 10 ms intervals, and 10 ms from the last frame to the error frame that ends the log.
+  assert.deepEqual([h.rows.length, h.rows[0].count, h.rows[0].gapCount, h.rows[0].meanNs], [1, 6, 6, 10 * MS]);
   assert.deepEqual(h.errorEvents, [{ t: 60 * MS, ch: 1, text: "ErrorFrame", attachedToFrame: true }]);
   assert.equal(h.errorWords, null);
+});
+
+test("health: a message that stops before the end of the log, or starts late, has a gap to the end / from the start (D3)", () => {
+  const frames: F[] = [];
+  for (let k = 0; k < 100; k++) frames.push([k * 10 * MS, 1, 0x100, 0, 8]);          // 0x100 every 10 ms to 0.99 s
+  for (let k = 0; k < 1000; k++) frames.push([k * 10 * MS, 1, 0x200, 0, 8]);         // 0x200 runs on to 9.99 s
+  for (let k = 500; k < 1000; k++) frames.push([k * 10 * MS, 1, 0x300, 0, 8]);       // 0x300 starts at 5 s
+  const h = computeHealth(src(frames), { gapNs: 50 * MS });
+  const [a, b, c] = h.rows;
+  assert.deepEqual([a.gapCount, a.gaps], [1, [{ from: 990 * MS, to: 9990 * MS, toEnd: true }]]);
+  assert.deepEqual([b.gapCount, b.gaps], [0, []]);
+  assert.deepEqual([c.gapCount, c.gaps], [1, [{ from: 0, to: 5000 * MS, fromStart: true }]]);
+  // Not longer than the threshold: no gap.
+  assert.equal(computeHealth(src(frames), { gapNs: 10000 * MS }).rows[0].gapCount, 0);
+});
+
+test("health: smallest, mean and largest leave out intervals that go backwards (D8)", () => {
+  const h = computeHealth(src([[0, 1, 1, 0, 8], [100 * MS, 1, 1, 0, 8], [50 * MS, 1, 1, 0, 8], [150 * MS, 1, 1, 0, 8]]));
+  const r = h.rows[0];
+  assert.equal(r.backwards, 1);
+  assert.deepEqual([r.minNs, r.meanNs, r.maxNs], [100 * MS, 100 * MS, 100 * MS]);
+});
+
+test("health: unknown time resolution and figures above 100 % are said beside the bus load (D7)", () => {
+  // Frames back to back, stamps cut to the ms, resolution not given: the figure can pass 100 %.
+  const frames: F[] = [];
+  for (let k = 0; k < 10; k++) frames.push([Math.floor(k * 0.444) * MS, 1, 0x100, 0, 8]); // 111 bits at 250 kbit/s = 0.444 ms
+  const b = computeHealth(src(frames), { bitRate: 250000 }).busLoad[0];
+  assert.ok(b.atLeastPct! > 100, String(b.atLeastPct));
+  assert.match(b.note!, /does not state its time resolution/);
+  assert.match(b.note!, /above 100 % is not possible/);
+  // With the resolution given: no resolution note, and (here) no figure above 100 %.
+  const r = computeHealth(src(frames), { bitRate: 250000, resolutionNs: 1 * MS }).busLoad[0];
+  assert.ok(r.atLeastPct! <= 100);
+  assert.equal(r.note, undefined);
+  // A bit rate entered too low: 111-bit frames 1 ms apart at 50 kbit/s (2.22 ms each). Resolution known, so only the
+  // 100 % note: whole 8 x 111 / (11 ms x 50 kbit/s) = 161 %; the 10 ms window 888 / 600 = 148 %.
+  const low: F[] = [];
+  for (let k = 0; k < 10; k++) low.push([k * MS, 1, 0x100, 0, 8]);
+  const w = computeHealth(src(low), { bitRate: 50000, resolutionNs: 1 * MS, windowNs: 10 * MS }).busLoad[0];
+  assert.ok(Math.abs(w.atLeastPct! - 888 / 550 * 100) < 1e-9);
+  assert.ok(Math.abs(w.windows![0].atLeastPct - 888 / 600 * 100) < 1e-9);
+  assert.equal(w.note, OVER_100);
+});
+
+test("health: statistics records with no channel are kept, not dropped (D9)", () => {
+  const e: LogEvent = { t: 1e9, ch: null, kind: "stats", text: "Statistic: D 2 B 0.04%", fields: { B: "0.04%" } };
+  const h = computeHealth(src([[0, 1, 1, 0, 8]], [e]));
+  assert.deepEqual(h.statsNoChannel, [{ t: 1e9, text: e.text, value: "0.04%", percent: 0.04 }]);
+  assert.deepEqual(h.busLoad.map((x) => x.ch), [1]);
 });

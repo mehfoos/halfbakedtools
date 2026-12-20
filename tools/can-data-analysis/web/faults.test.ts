@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { FaultTracker, DEFAULT_DM1_GAP_NS, periodEndText } from "./faults.ts";
+import { FaultTracker, DEFAULT_DM1_GAP_NS, periodEndText, TWICE_NOTE } from "./faults.ts";
 import type { DmInput } from "./faults.ts";
-import { decodeDm } from "./dm.ts";
+import { decodeDm, dtcFiller } from "./dm.ts";
 
 const S = 1e9; // one second in ns
 const dm = (...b: number[]) => { const u = new Uint8Array(b); return decodeDm(u, u.length); };
@@ -208,4 +208,55 @@ test("faults: OC 127 (not available, per the sources) is kept as sent", () => {
   const f = run([[0, dm(0x00, 0xff, 0x6e, 0x00, 0x01, 0x7f, 0xff, 0xff)]]);
   const c = f.faultCodes()[0];
   assert.deepEqual([c.spn, c.fmi, c.dm1!.oc], [110, 1, [{ t: 0, oc: 127 }]]);
+});
+
+test("faults: a DM1 silence ends the lamp run as it ends code periods (D1)", () => {
+  const f = run([[0, A], [1 * S, A], [3601 * S, A], [3602 * S, A]]);
+  const a = f.addresses()[0];
+  assert.deepEqual(a.gaps, [{ from: 1 * S, to: 3601 * S }]);
+  assert.deepEqual(a.lamps1.map((l) => [l.first, l.last, l.count]), [[0, 1 * S, 2], [3601 * S, 3602 * S, 2]]);
+  const [c] = f.faultCodes();
+  assert.equal(periodEndText(c.dm1!.periods[0]), "no DM1 for 3600.0 s");
+  // DM2 has no silence rule: its lamp runs are not cut.
+  const g = run([[0, A, { dm: 2 }], [3600 * S, A, { dm: 2 }]]);
+  assert.deepEqual(g.addresses()[0].lamps2.map((l) => l.count), [2]);
+});
+
+test("faults: filler groups (four 0xFF, four zero among codes) are counted, never codes or periods (D2)", () => {
+  const ff = dm(0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff);
+  const withZero = dm(0x04, 0xff, 0xe7, 0x0a, 0x0d, 0x02, 0x00, 0x00, 0x00, 0x00);
+  assert.deepEqual(ff.dtcs.map(dtcFiller), ["ff"]);
+  assert.deepEqual(withZero.dtcs.map(dtcFiller), [null, "zero"]);
+  const f = run([[0, ff], [1 * S, ff], [2 * S, withZero], [3 * S, withZero], [4 * S, ff]]);
+  const cs = f.faultCodes();
+  assert.deepEqual(cs.map((c) => c.key), ["1:0:2791:13"]);
+  assert.deepEqual(cs[0].dm1!.periods, [{ start: 2 * S, startKnown: true, lastListed: 3 * S, endKind: "not listed", end: 4 * S }]);
+  assert.deepEqual(f.addresses()[0].filler, { ff: 3, zero: 2 });
+  // A DM2 holding only filler: no code, and the list says why.
+  const g = run([[0, ff, { dm: 2 }]]);
+  assert.deepEqual(g.faultCodes(), []);
+  assert.deepEqual(g.addresses()[0].dm2Lists.map((l) => [l.codes, l.note]), [[[], "only filler groups, no fault code"]]);
+});
+
+test("faults: the same code twice in one message with different counts gets a note (D6)", () => {
+  const twice = dm(0x04, 0xff, 0xe7, 0x0a, 0x0d, 0x05, 0xe7, 0x0a, 0x0d, 0x09);
+  const [c] = run([[0, twice]]).faultCodes();
+  assert.deepEqual(c.dm1!.oc, [{ t: 0, oc: 5 }]);
+  assert.deepEqual(c.notes, [TWICE_NOTE]);
+  const same = dm(0x04, 0xff, 0xe7, 0x0a, 0x0d, 0x02, 0xe7, 0x0a, 0x0d, 0x02);
+  assert.deepEqual(run([[0, same]]).faultCodes()[0].notes, []);
+});
+
+test("faults: finish() ends periods of an address silent until the end of the log (D10)", () => {
+  const f = run([[0, A], [1 * S, A]]);
+  f.finish(10 * S);
+  const [c] = f.faultCodes();
+  assert.deepEqual(c.dm1!.periods, [{ start: 0, startKnown: false, lastListed: 1 * S, endKind: "no DM1", end: null, gapNs: 9 * S, toEnd: true }]);
+  assert.equal(periodEndText(c.dm1!.periods[0]), "no DM1 for 9.0 s until the end of the log");
+  assert.deepEqual(f.addresses()[0].gaps, [{ from: 1 * S, to: 10 * S, toEnd: true }]);
+  // Within the threshold of the end: still open.
+  const g = run([[0, A], [1 * S, A]]);
+  g.finish(1 * S + DEFAULT_DM1_GAP_NS);
+  assert.equal(g.faultCodes()[0].dm1!.periods[0].endKind, "open");
+  assert.throws(() => g.add({ t: 5 * S, ch: 1, sa: 0, dm: 1, result: A, via: "single" }), /after finish/);
 });

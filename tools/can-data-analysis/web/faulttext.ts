@@ -13,7 +13,11 @@
 // fields in double quotes may hold commas, quotes (doubled) and line breaks (RFC 4180). The first row is the header;
 // columns are found by name, in any order, ignoring case: "source address" (or "SA"), "SPN", "FMI", "text", "note".
 // Source address, SPN and FMI are whole numbers, decimal or hexadecimal with 0x. Rows that cannot be used are listed
-// with their line and the reason, never dropped silently.
+// with their line and the reason, never dropped silently. Among them: a row with more (non-empty) fields than the
+// header has columns is NOT used (its text would be cut at a comma: put text with commas in double quotes), and a
+// double quote that is never closed takes the rest of the file into one field, so that row is not used and the
+// problem names the line where the quote opened. Spaces before an opening quote are ignored (`100,1, "a, b"` reads
+// the text a, b).
 
 import type { Database } from "./dbtypes.ts";
 import { fmiText } from "./fmi.ts";
@@ -51,10 +55,13 @@ export function readWhole(s: string): number | null {
   return null;
 }
 
-/** Splits CSV text into rows of fields, with the 1-based line each row starts on. */
-export function splitCsv(text: string, sep: string): { line: number; fields: string[] }[] {
-  const rows: { line: number; fields: string[] }[] = [];
-  let line = 1, rowLine = 1;
+/**
+ * Splits CSV text into rows of fields, with the 1-based line each row starts on. A row whose last field is inside a
+ * double quote that is never closed has `unclosedQuote` (the line where that quote opened) and `lastLine`.
+ */
+export function splitCsv(text: string, sep: string): { line: number; fields: string[]; unclosedQuote?: number; lastLine?: number }[] {
+  const rows: { line: number; fields: string[]; unclosedQuote?: number; lastLine?: number }[] = [];
+  let line = 1, rowLine = 1, quoteLine = 0;
   let field = "", fields: string[] = [];
   let quoted = false, any = false;
   for (let i = 0; i < text.length; i++) {
@@ -68,7 +75,7 @@ export function splitCsv(text: string, sep: string): { line: number; fields: str
       }
       continue;
     }
-    if (c === "\"" && field === "") { quoted = true; any = true; continue; }
+    if (c === "\"" && field.trim() === "") { quoted = true; any = true; field = ""; quoteLine = line; continue; }
     if (c === sep) { fields.push(field); field = ""; any = true; continue; }
     if (c === "\r" || c === "\n") {
       if (c === "\r" && text[i + 1] === "\n") i++;
@@ -80,7 +87,10 @@ export function splitCsv(text: string, sep: string): { line: number; fields: str
     field += c;
     any = true;
   }
-  if (any || field !== "") { fields.push(field); rows.push({ line: rowLine, fields }); }
+  if (any || field !== "") {
+    fields.push(field);
+    rows.push(quoted ? { line: rowLine, fields, unclosedQuote: quoteLine, lastLine: /[\r\n]$/.test(text) ? line - 1 : line } : { line: rowLine, fields });
+  }
   return rows;
 }
 
@@ -110,9 +120,19 @@ export class FaultTextTable {
       throw new Error(`The first row must name the columns; not found: ${missing.map((m) => m === "spn" || m === "fmi" ? m.toUpperCase() : m).join(", ")} (expected ${CSV_HEADER.join(", ")}).`);
     }
     const seen = new Map<string, number>();
+    const width = rows[0].fields.length;
     for (const r of rows.slice(1)) {
       const get = (n: keyof FaultTextRow) => (col[n] === undefined ? "" : r.fields[col[n]!] ?? "");
+      if (r.unclosedQuote !== undefined) {
+        const span = r.lastLine! > r.unclosedQuote ? `lines ${r.unclosedQuote} to ${r.lastLine}` : `line ${r.unclosedQuote}`;
+        problems.push({ line: r.unclosedQuote, reason: `a double quote opened on line ${r.unclosedQuote} is never closed, so the rest of the file (${span}) was read as one field; this row is not used` });
+        continue;
+      }
       if (r.fields.every((f) => f.trim() === "")) continue;
+      if (r.fields.length > width && r.fields.slice(width).some((f) => f.trim() !== "")) {
+        problems.push({ line: r.line, reason: `${r.fields.length} fields but the header names ${width} columns; this row is not used (put text with commas in double quotes)` });
+        continue;
+      }
       const saText = get("sa").trim();
       const sa = saText === "" ? null : readWhole(saText);
       const spn = readWhole(get("spn"));
