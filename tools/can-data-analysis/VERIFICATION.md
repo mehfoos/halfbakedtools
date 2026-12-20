@@ -30,7 +30,17 @@ was read at commit 0d07870: see "DBC parser" and "Decoder" below.
 | Digital Annex reader (web/annex.ts, web/xlsx.ts) | Checked on made-up workbooks only (no SAE content) against pretty_j1939's converter and openpyxl 3.1.5: 240,246 cells and 13,165 signals, 0 differences after the fixes; intended differences explained. No real Annex, no Excel-written file | pretty_j1939 8dcd955; openpyxl 3.1.5; xlsxwriter; LibreOffice | 2026-12-20 |
 | Worked example of the methods page (a DM1 frame and a 2-packet BAM from made-up bytes) | Checked: worked out by hand, then run through `splitId`, `decodeDm` and `TpAssembler`: the same (SPN 132306, FMI 5, OC 3; 10 bytes complete) | The tool's modules | 2026-12-20 |
 | Independent check of the J1939 parts (separate reviewer) | Done: 16 findings (F1 to F16), 3 of them able to give a wrong value in edge cases (transport); all fixed with a test each; reviewer's runs repeated on the fixed code (section below) | Linux kernel files above; pretty_j1939; own reference reassembler and DM decoder | 2026-12-20 |
+| Log writers (web/writers.ts, write-asc.ts, write-trc.ts, write-blf.ts, write-candump.ts) | Checked: 49 own tests (round trip through the tool's readers); 25 python-can sample files written to all 4 formats (100 files, 0 differences on read-back); 104 files and 18,049 frames read by python-can 4.7.0, every difference explained (section below). Not checked in any vendor tool | python-can 4.7.0; python-can's sample files at 81c2712; PEAK TRC specification 2025-08-04; vector_blf 3512fc2; can-utils 23e29e5 | 2026-12-20 |
+| Resampling for export (web/resample.ts) | Checked against pandas `merge_asof` and numpy `interp`: previous and nearest 46,080 rows each equal bit for bit, linear equal within 7.4e-13 relative (rounding only); a second run with repeated sample times 23,781 rows, 0 differences | pandas 3.1.2, numpy 2.5.5 | 2026-12-20 |
+| CSV and XLSX writers (web/export-csv.ts, xlsx-write.ts, export.ts) | Checked: files read by pandas and openpyxl 3.1.5 and converted by LibreOffice 24.2.7.2, every cell equal (to 15 significant digits after LibreOffice); a table of 1,048,580 rows split into 2 sheets and read back in full. Not checked in Excel or against ECMA-376 | RFC 4180; Microsoft "Excel specifications and limits"; openpyxl 3.1.5 source | 2026-12-20 |
+| Plot engine (web/plot.ts, plot-decimate.ts, plot-axes.ts) | Checked: the per-pixel-column reduction against brute force in automated tests (random data, NA, ties, spikes, with and without the index); benchmark: 10 million samples reduced in 2 to 13 ms, index built once in about 100 ms | The tool's own brute-force reference; Node 22 on the build machine | 2026-12-20 |
+| Fault tracking, bus health, fault texts (web/faults.ts, health.ts, faulttext.ts, fmi.ts) | Checked on made-up logs and by the reviewer's scenarios, with the bit counts re-read in Bosch's CAN 2.0 Part B; the FMI wording compared with two public pages. Every rule: Not yet checked against J1939-73 | CSS Electronics DM1 page; Schneider Electric and Diesel Laptops FMI pages; Bosch CAN Specification 2.0 | 2026-12-20 |
+| Independent check of phases 5 to 7 (separate reviewer) | Done: 24 findings (W1 to W6, E1 to E7, D1 to D11): 2 wrong output, 4 silently lost data, 6 misleading, 12 minor; no finding breaks a normal round trip of the writers. All are being fixed, with a test each (section below) | The reviewer's own models and generators; python-can 4.7.0; pandas; numpy; openpyxl; LibreOffice | 2026-12-20 |
+| Browser check of phases 5 to 7 | Done in Chromium driven by Playwright, on a hand-made ASC file (sha256 `083df6ac8f3e8311af53560f535ddbe23e1d77f5943894565f6140c3e0a3580d`): see section below | The built page | 2026-12-20 |
 | Every J1939 rule against the SAE standards (J1939-21, -71, -73, -81, Digital Annex) | Not yet checked: the owner's hand check, from J1939-CHECKLIST.md | – | – |
+| Output of any log writer opened in a vendor's tool (CANalyzer or CANoe for ASC and BLF, PCAN-View or PCAN-Explorer for TRC, can-utils for candump); BLF header bytes 8 to 15 and 36 to 39 written as zeros; CAN FD frames of 1 to 7 data bytes in BLF type 101 (written without padding) | Not yet checked (owner can test from about January 2027, D2) | – | – |
+| Exported workbooks in Microsoft Excel; the XLSX package against ECMA-376; Excel's rules for sheet names | Not yet checked | – | – |
+| The SAE standards (J1939-73 for DM1, DM2 and the fault modes, and the rest); the exact wording of each FMI page as a person reads it; the table picture on the CSS page; the Okabe-Ito hex values against the original page | Not yet checked | – | – |
 | A real J1939 log with transport frames; a real Digital Annex file; a workbook written by Microsoft Excel | Not yet checked | – | – |
 | A DBC file and a recording from the same vehicle or device, or a decoded export from a Vector tool | Not yet checked | – | – |
 | Files from a current Vector (CANalyzer, CANoe), PEAK (PCAN-View) or Kvaser tool | Not yet checked (owner can test from about January 2027, D2) | – | – |
@@ -933,8 +943,174 @@ Annex and an Excel-written workbook; ECMA-376 (the site was unreachable; xlsx fa
 CSS quotations. The generator and the references come from the same open sources, so agreement is not proof against
 the standard.
 
+## Log writers, export, plots and diagnostics (2026-12-20)
+
+Made-up and python-can sample data only. Full records, kept outside the repository: `/tmp/work/verify-writers.md`,
+`/tmp/work/verify-export.md`, `/tmp/work/verify-faults.md`, the independent check `check-phase5-7.md`; scripts in
+`/tmp/check/` (`writers`, `export`, `faults`, `plot`, `fable57`, `integrate`). Third-party sample files are never
+committed (D10).
+
+### Log writers
+
+- **Own round trip:** 49 tests (`write-*.test.ts`, `writers.test.ts`): identifiers 0, 0x7FF and 0x1FFFFFFF, 0 to 8 bytes,
+  length codes 9 to 15 on Classical frames, remote frames with and without a code, every CAN FD length code and every
+  BRS/ESI pair, 64 bytes, channels 1 to 16, Rx, Tx and unknown direction, error frames; each written, read back by the
+  tool's readers and compared field by field; the text of each text format line by line; BLF bytes field by field;
+  output independent of batch size; every refusal reason. Times equal to each format's resolution.
+- **python-can on synthetic files:** 3,000 seeded random frames per format (40 % 29-bit, Classical, remote, CAN FD
+  with BRS/ESI, 3 % error frames, 8 or 16 channels, sub-microsecond parts, a start with a sub-millisecond part). Frames
+  written 3,000 in ASC and BLF, 2,900 in TRC and candump (100 error frames left out, counted); largest time difference
+  0.119 µs (BLF, TRC), 0 in ASC and candump.
+- **python-can on converted sample files:** all 25 sample files of python-can's `test/data` (12 ASC, 7 BLF, 6 TRC)
+  written to all four formats: 100 files, our own read-back equal to the frames written in all 100. With the 4
+  synthetic files, 104 files and 18,049 frames were compared with python-can's reading of the same file.
+  Frames left out in the conversions, by reason (each reported by the writer): CAN FD frames with fewer data bytes than
+  their length code (22 in issue_1905.blf, in ASC, TRC and candump; BLF keeps them); error frames in TRC and candump;
+  remote frames without a length code in TRC, BLF and candump; the two BLF error-frame samples whose made-up time
+  stamps (0x2222222222222222 ns) are above 2^53.
+- **Every difference from python-can:** apart from these, identifiers, flags, channels, direction and data agree on
+  every frame; times to 1 µs in the text formats and within 0.119 µs in BLF and TRC (python-can holds absolute times as
+  a binary float).
+
+| Count | Difference | Which is right |
+|---|---|---|
+| 300 | Classical CAN length code 9 to 15 (ASC `d D`, candump `_D`): python-can gives 8 | Both read the same 8 bytes; python-can keeps the byte count, not the code. The code is what the file says (asc.py:244-245; lib.c:307-313) |
+| 157 | The same in BLF (type 101 without the CAN FD bit): python-can gives the CAN FD byte count (12 to 64) | The data bytes agree (8). vector_blf CanFdMessage64.h:41-51 says length code 9 to 15 means 8 bytes for CAN; python-can applies the CAN FD table regardless |
+| 5 | ASC remote frame with no length code (`r`): ours -1 (not given), python-can 0 | AGENTS.md principle 2: unknown is not zero |
+| 111 | BLF error frames (type 2) not read by python-can | python-can 4.7.0 reads only types 73 and 104 for errors; type 2 is in vector_blf (CanErrorFrame.h:30-44) and is read by this tool's reader |
+
+- Files written with no start time were also read by python-can (ASC, TRC without `$STARTTIME`, BLF with SYSTEMTIME 0,
+  candump): times from 0.
+- Note: the TRC specification's own 2.1 example (p.16) gives `$STARTTIME=41766.4648963872` and "Start time:
+  07.05.2015"; 41766 days from 30 December 1899 is 7 May 2014. The writer follows the definition (p.6), and its tests
+  check against the definition, not the example.
+
+### Export
+
+- **Sources read** (20 Dec 2026, through a page reader): RFC 4180 section 2 rules 1 to 7 and the ABNF; Microsoft's
+  "Excel specifications and limits" (1,048,576 rows by 16,384 columns; 15 digits of precision; 32,767 characters in a
+  cell; the 31-character sheet-name limit is not on that page, it is openpyxl's `child.py:98-99`); openpyxl 3.1.5's
+  installed source for the package layout (xml/constants.py:26-36, 47-63, 91-108; packaging/manifest.py:58-61;
+  cell/_writer.py:21-22, 113-123; workbook/child.py:12, 98-99; utils/escape.py:10-23; reader/strings.py:19;
+  styles/numbers.py:54), as ECMA-376 could not be reached.
+- **Fill methods against pandas and numpy:** 600 seeded series of 1 to 60 samples (gaps of 1 to 5 ns or up to 1 ms, a
+  fifth starting near 1e15 ns, about 10 % NA, row times a fixed step or the series' own update instants, a maximum age on
+  about 40 % of the cases). previous = `merge_asof(direction="backward", tolerance=maximum age)`; nearest =
+  `merge_asof(direction="nearest")` with rows before the first sample emptied (pandas would fill them from the later
+  sample; ties go to the earlier sample in both); linear = `numpy.interp(left=NaN, right=NaN)`, with rows at a sample
+  time taken from that sample.
+
+| Method | Rows | Empty or NA rows | Equal | Differences |
+|---|---|---|---|---|
+| previous | 46,080 | 10,980 | 46,080 bit for bit | 0 |
+| nearest | 46,080 | 8,732 | 46,080 bit for bit | 0 |
+| linear | 46,080 | 16,889 | 40,859 bit for bit, the rest within 7.4e-13 relative | 0 |
+
+  The linear differences are rounding only (this tool computes v0 + (v1 - v0)(t - t0)/(t1 - t0); numpy slope × (t - t0)
+  + v0). A second run with many repeated sample times (4,373 repeats) compared previous with `merge_asof` backward:
+  23,781 rows, 0 differences.
+- **CSV and XLSX:** workbooks written for names with Unicode, `&`, `"`, `<%>`, `[ ] : * ?` and a literal `_x0041_`, values NA,
+  Infinity, 1e-7, 1.5e21, 0.1 + 0.2 and a repeated time stamp, in both layouts. openpyxl opened every workbook and every
+  data cell equalled the CSV for the same table; pandas read every CSV; LibreOffice converted every workbook to CSV and
+  to .xlsx without an error (16 cells kept only 15 significant digits, for example 0.30000000000000004 became 0.3, the
+  precision Excel states). A table of 1,048,580 rows (sha256 `44cc1923...4490`, 14.6 MB, about 7 s) was split into
+  "(1 of 2)" with 1,048,575 data rows and "(2 of 2)" with 5, and read back in full; with "stop" nothing was written. One
+  difference between readers: a literal `_x0041_` in a header is written `_x005F_x0041_`; LibreOffice shows it correctly,
+  openpyxl 3.1.5 does not undo the escape in inline strings.
+- **Unit tests:** `resample.test.ts` 17, `export-csv.test.ts` 6, `xlsx-write.test.ts` 7, `export.test.ts` 11; all tool
+  tests 413 pass at that time.
+
+### Plots
+
+- The reduction to each pixel column's first, lowest, highest and last real sample (`plot-decimate.ts`) is compared with
+  a brute-force version in `plot-decimate.test.ts` (random data, NA, ties, spikes, with and without the lowest/highest
+  index; index queries against plain scans). Benchmark on the build machine (`/tmp/check/plot/bench.ts`): 10 million
+  samples reduced in 2 to 13 ms; the index is built once in about 100 ms, in the worker.
+- The colour hex values are the ones in R's `colorstuff.R` at commit 03fb944, lines 277 to 281 (the file was fetched and
+  is the same as the one the author read). Not yet checked against the Okabe-Ito page itself.
+
+### Diagnostics
+
+- **FMI wording** (`/tmp/work/verify-faults.md`): the Schneider Electric Machine Expert page and the Diesel Laptops page
+  were read through a page reader that paraphrases; every entry 0 to 21 and 31 has the meaning both pages give; 22 to 30 are
+  absent from the first and "reserved for SAE assignment" in the second; the CSS page names 0, 4, 5, 13 and 31 with the same
+  meanings (its table is an image). No entry repeats a page's phrase. Not yet checked: the exact wording as a person sees it.
+- **Bit counts** re-read in the Bosch CAN Specification 2.0 Part B (stored copy through a page reader): start of frame 1
+  (p.43); arbitration 12 standard or 32 extended (p.43-45); control 6 (p.45); data 0 to 8 bytes (p.47); CRC 15 + delimiter 1
+  (p.47-48); acknowledgement 2 (p.48); end of frame 7 (p.49); intermission 3 (p.53); stuffing covers start of frame to CRC
+  sequence (p.58). So 47 + 8n and 67 + 8n. The frame sizes 111, 131, 47 (remote) and 67 were recomputed by hand, and the
+  bus load of 1,100 frames (1,098 × 111 bits / ((9.991 s + 2 µs) × 250,000) = 4.879510583623144 %) equals the module's
+  figure exactly; a saturated bus gives 99.90 % whole and 99.0 to 99.5 % per window, below 100 as a lower bound must be.
+- **Tracker scenarios** (independent check): on/off/on, silence, the 3 s boundary (exactly 3 s is not a silence, 3.000000001 s
+  is), out-of-order and equal times, CM = 1, DM1 and DM2 mixed, a too-short message, the same code twice in one message,
+  occurrence count 127: correct apart from findings D1, D2, D6, D10. The modules' own tests passed (133 of 133).
+- Made-up logs only; no real J1939 log.
+
+### Independent check of phases 5 to 7 (`check-phase5-7.md`)
+
+A separate reviewer, on a snapshot at commit 8ad3a18, with their own fixtures and models.
+
+What was found correct:
+- **Writers:** random fixtures (seeds 1, 2, 3 and 5; 2,500 to 9,000 frames; Classical, CAN FD with every length code and
+  BRS/ESI, remote, error frames, 11/29-bit, channels 0 to 70000, hour-long jumps, start time none, whole ms, with a
+  sub-ms part, UTC) written with the four writers and read back by the tool's readers and python-can 4.7.0, compared with
+  the reviewer's separate model: 0 differences in time, identifier, channel, flags, length code and data in all four formats.
+  python-can's own writers' files for 1,435 frames read identically (TRC: note N1 below). BLF header counts (file size,
+  unpacked size, object count, start and last-object time) correct on a 5-container file of 8,639 objects. A start time with
+  a sub-ms part: start + time unchanged in all formats.
+- **Resampling:** 400 random cases against a brute-force model of D5, pandas and numpy (17,682 cells): 0 differences.
+- **CSV and XLSX:** the reviewer's own strict RFC 4180 tokenizer and Python's csv module; numbers printed with the shortest
+  round-trip text read back exactly (0.1 + 0.2, 1e21, 5e-324 and others); openpyxl and LibreOffice agreed on every cell.
+- **Diagnostics:** active periods, silences, occurrence counts, CM = 1 and DM2 as in the tracker scenarios above; bus
+  load recomputed by hand; the CSV reader of fault texts (BOM, CR LF, quotes, semicolons, hex numbers, lookup order).
+
+The 24 findings and what was done (each code fix has a test that fails on the code before the fix; the lead's decisions are in DECISIONS.md):
+
+| Finding | Kind | Subject | Fix or decision |
+|---|---|---|---|
+| W1 | silently lost data | candump default interface name `can<ch-1>` can equal a name given for another channel | fixed: a channel whose default name is taken is left out and counted; the same name for two channels is refused |
+| W2 | minor | candump times always cut to 1 µs although the format has a 9-digit form | fixed: new option for 9-digit nanosecond times (as candump -N); microseconds stay the default, cut counted |
+| W3 | minor | BLF header "last object time" is that of the last object written, not the latest | fixed: the header holds the latest time |
+| W4 | minor | CAN FD frame with no length code and an odd byte count written to BLF with the next length code, not counted | fixed: left out and counted unless the byte count is an exact CAN FD length |
+| W5 | minor | BLF type 101 objects written without padding | comment states what each source does; for the owner's check (CAN FD frames of 1, 2, 3, 5, 6, 7 bytes) |
+| W6 | minor | the ASC header line "no internal events logged" cited an opposite form only | fixed: cites log2asc.c:443 (in references.json) |
+| E1 | wrong output | date-time cells of a start with a sub-ms part carry invented digits (e.g. `.012199951` for `.012200000`) | fixed: start rounded to the whole microsecond, no invented digits |
+| E2 | misleading | several frames at one instant: samples of different frames paired by rank | fixed: each sample keeps its frame; one row per frame |
+| E3 | misleading | integer-coded signals limited to previous for nearest too | decided and fixed: previous or nearest, not linear |
+| E4 | wrong output (extreme values) | linear fill overflows to Infinity above about 1e290 | fixed: no overflow |
+| E5 | minor | sheet names: control characters, 31 characters in UTF-16 units, "History" | fixed |
+| E6 | minor | CSV cells starting with `=`, `+`, `-` or `@` are read as formulas by spreadsheet programs | fixed in the about file: an apostrophe goes before such text, with a note row |
+| E7 | minor | the 15-digit warning misses a time base whose ends are far from the origin | fixed: fixed-step row times are checked too |
+| D1 | misleading | lamp runs not ended at a DM1 silence | fixed: a DM1 silence ends a lamp run |
+| D2 | misleading | filler groups shown as faults with periods | fixed: filler groups counted per address, never shown as faults |
+| D3 | misleading | a cyclic message that stops is not reported | fixed: a gap "until the end of the log", and from the start of the log for a message that starts late |
+| D4 | silently lost data | fault text CSV: fields beyond the header, or a space before a quote, dropped | fixed: a row with extra non-empty fields is rejected, with its line and the reason; spaces before an opening quote are ignored |
+| D5 | silently lost data | an unclosed quote swallows the rest of the fault text file | fixed: listed with the line where the quote opened; that row is not used |
+| D6 | silently lost data | the same SPN and FMI twice in one message with different counts: the second dropped | fixed: noted on the code |
+| D7 | misleading | "at least" figure above 100 % when the resolution is unknown or the bit rate too low | fixed: notes beside the figure when the resolution is unknown or it is above 100 % |
+| D8 | minor | a backwards interval enters the smallest interval | fixed: backwards intervals left out of smallest, mean and largest |
+| D9 | minor | statistics events with no channel not kept | fixed: kept and shown |
+| D10 | minor | no end-of-log step: an address that stops sending is not reported at the end | fixed: an end-of-log step |
+| D11 | minor | "DM2 is sent only on request" attributed to a page that does not say it | comment now states only what the page reader returned; the tool assumes no timing for DM2 |
+
+(The fixes have not been re-checked by an independent reader; the browser check below was re-run after them with no console errors.) Note N1: python-can's TRC writer prints 29-bit
+identifiers without leading zeros (7 digits); the PEAK specification says 8 and this tool's reader skips such rows as
+"identifier not readable", counted (360 of 1,435 frames). A reader decision from phase 1.
+
+### Browser check
+
+Chromium driven by Playwright, on a hand-made ASC file (sha256 `083df6ac8f3e8311af53560f535ddbe23e1d77f5943894565f6140c3e0a3580d`):
+all four writers wrote 130 frames, which were read back with identical identifiers, data and flags and a time difference
+of 0 ns; a filtered output held 20 frames; the zip held `about.csv` and 2 CSV files; the workbook had an About sheet and
+the signals' sheets; plots drew, cursors read values, the limits notice "25 samples above the axis limits" and the XY
+pairing note showed; Diagnostics showed SPN 100, FMI 1, active from 2.500 to 4.500 s; no console errors and no requests to
+other sites. Only Chromium: Firefox, Safari and phones not yet checked.
+
 ## Fixes
 
+- 2026-12-20, independent check of phases 5 to 7 (findings W1 to W6, E1 to E7, D1 to D11): see the table in "Log writers,
+  export, plots and diagnostics". The fixes are being applied; each gets a test, and the reviewer's runs are repeated on the
+  fixed code and recorded here.
 - 2026-12-20, independent check of the database parts (findings F1 to F17): see the table in the section above.
 
 - 2026-12-20, independent check of the text readers (ASC, TRC, candump, format recognition):

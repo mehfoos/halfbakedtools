@@ -1,9 +1,41 @@
 # CAN data analysis
 
 Open CAN bus log files in the browser and look through every frame, without uploading them, and decode signals with
-DBC databases and J1939. Later phases add plots and conversion.
+DBC databases and J1939, plot signals, convert logs to other formats and signals to CSV and Excel, and look for fault
+codes and bus problems. Later phases add calculated signals, large files and more formats.
 
 ## Status and next (20 Dec 2026)
+
+- **Phases 1-7 built.** Phases 1 to 4 are live (main a325c7f). Phases 5 to 7 are built and checked, not yet live
+  (tool version 0.7.0, 2026-12-20): **5 plots** (`plot.ts`, `plot-decimate.ts`, `plot-axes.ts`, `signals.ts`,
+  `ui-plots.ts`: step lines, NA breaks lines, cursors, XY plots, all open files on one time line); **6 convert**
+  (`writers.ts` with `write-asc.ts`, `write-trc.ts`, `write-blf.ts`, `write-candump.ts`; `convert.ts`; signals to CSV
+  and XLSX with `resample.ts`, `export.ts`, `export-csv.ts`, `xlsx-write.ts`; `ui-convert.ts`; `version.ts`);
+  **7 diagnostics** (`faults.ts`, `health.ts`, `fmi.ts`, `faulttext.ts`, `diag.ts`, `ui-diag.ts`).
+- **Checks of phases 5-7** (`VERIFICATION.md`): writers 104 files and 18,049 frames read by python-can 4.7.0, every
+  difference explained; fill methods equal to pandas `merge_asof` and numpy `interp`; workbooks read by openpyxl and
+  LibreOffice; plot reduction against brute force (10 million samples in 2 to 13 ms); browser check in Chromium
+  (Playwright). Independent check done 20 Dec 2026: 24 findings, all being fixed now (each with a test), then re-run.
+  **Not yet checked:** every writer in the vendors' own tools, Excel, ECMA-376, the SAE standards (J1939-73).
+- **Next steps, for the owner:**
+  - Save owner copies of the new sources (`references.json`, all `"pending": true`): Okabe and Ito's page, R's
+    `colorstuff.R`, can-utils `log2asc.c`, RFC 4180, Microsoft's Excel limits page, the Schneider Electric and Diesel
+    Laptops FMI pages, the Bosch CAN 2.0 specification.
+  - From about January 2027 (D2) open each writer's output in the vendor's tool: CANalyzer or CANoe (ASC, BLF),
+    PCAN-View or PCAN-Explorer (TRC), can-utils (candump), and the workbooks in Excel. Include in the BLF test the
+    header bytes 8 to 15 and 36 to 39 (written as zeros) and CAN FD frames of 1 to 7 data bytes (BLF type 101, written
+    without padding).
+  - Re-read the FMI pages and the CSS Electronics DM1 page by hand (they were read through a page reader that
+    paraphrases), and the hex values of the Okabe-Ito colours against the original page.
+  - Later phases (plan): **8** calculated signals; **9** several and large files (alignment, read-on-demand under the
+    memory budget, opt-in on-device cache); **10** more formats (CSV import, MF4, Kvaser KME, ETP, J1939 on CAN FD)
+    and an offline copy; **11** live adapters.
+- **Not done yet in phases 5-7:** plot layouts are not saved in the project file; no colour, line or limit-line
+  editing; no image or CSV export of the plot view; no time range for signal export; a fill method cannot be set per
+  signal in the page; XY axes are automatic only; the trace's filters cannot be reused in Convert.
+- **Site change to propose later** (not made; it needs the owner): a `docs/DECISIONS.md` row for clearly labelled
+  resampling (D5 as built: filled values are labelled and the method is recorded in every export).
+- **Earlier status (phases 1-4):**
 
 - **Live:** phases 1 and 2 (main 7469cf6, 20 Dec 2026), and phase 3 (below): tool folder, security policy and its test, background worker,
   frame store with chunk index, readers for Vector ASC, PEAK TRC, Vector BLF and candump logs (classic CAN and CAN FD),
@@ -34,10 +66,7 @@ DBC databases and J1939. Later phases add plots and conversion.
   the running sum?); TRC and BLF start times have no time zone; the bits of BRS and ESI in BLF type 104 (sources
   disagree); where `SG_MUL_VAL_` ranges and the `m<k>` of the `SG_` line would disagree (this tool follows the
   ranges). See `DECISIONS.md`.
-- **Next phases (plan):** 5 plots and playback, 6 convert (CSV, XLSX and writers for ASC, TRC, BLF and candump), 7 diagnostics, 8
-  calculated signals, 9 several files and large files (alignment, read-on-demand under the memory budget, opt-in
-  on-device cache), 10 more formats (CSV import, MF4, Kvaser KME, ETP, J1939 on CAN FD) and an offline copy, 11 live
-  adapters. Phases 5 and 6 can come in any order.
+- **Next phases (plan):** see "Next steps" above.
 
 ## Files and how the parts fit
 
@@ -75,6 +104,10 @@ Everything is in `web/`, flat, with tests beside the code (`*.test.ts`).
   gathered while a file is read), `annex.ts` and `xlsx.ts` (`readDigitalAnnex`: the user's own Digital Annex .xlsx to a
   `Database`, with a list of what is not decodable), `ui-j1939.ts` (the J1939 columns, session rows, DM lines and the
   Address claims table). `J1939-CHECKLIST.md`: the rules for the owner's hand check against the SAE standards.
+- Phases 5-7: `series.ts` (the `Series` type), `signals.ts` (decoded signals as series), `plot*.ts` (plot engine),
+  `writers.ts` and `write-*.ts` (log writers), `convert.ts`, `resample.ts`, `export*.ts`, `xlsx-write.ts` (signal
+  export), `faults.ts`, `health.ts`, `fmi.ts`, `faulttext.ts`, `diag.ts` (diagnostics), `version.ts`, and the pages
+  `ui-plots.ts`, `ui-convert.ts`, `ui-diag.ts`. Each file's header comment lists its sources.
 - `pages/index.astro`: the tool page; `pages/methods.astro`: methods and limits.
 - `references.json`: sources, in citation order. `DECISIONS.md`: decisions with reasons. `VERIFICATION.md`: checks.
 

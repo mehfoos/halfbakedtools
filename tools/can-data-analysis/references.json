@@ -357,6 +357,142 @@
           "pending": true
         }
       ]
+    },
+    {
+      "id": "okabe-ito",
+      "pre": "M. Okabe and K. Ito,",
+      "title": "Color Universal Design (CUD): how to make figures and presentations that are friendly to colorblind people",
+      "style": "quoted",
+      "post": "J*FLY web page, University of Tokyo (published first at jfly.iam.u-tokyo.ac.jp/color/).",
+      "url": "https://jfly.uni-koeln.de/color/",
+      "licence": "Web page; read for the name and purpose of the colour scheme only, nothing copied",
+      "usedFor": "The Okabe-Ito colour scheme for the plot lines (not yet checked: the hex values were taken from R's source below, not from this page)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_jfly_color-universal-design.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "r-colorstuff",
+      "pre": "R Core Team,",
+      "title": "src/library/grDevices/R/colorstuff.R",
+      "style": "quoted",
+      "post": "R source code (wch/r-source mirror), commit 03fb944.",
+      "url": "https://raw.githubusercontent.com/wch/r-source/03fb944/src/library/grDevices/R/colorstuff.R",
+      "licence": "GPL-2.0 or later (read for the colour values only; no code copied)",
+      "usedFor": "The hex values of the Okabe-Ito colours (lines 277-281)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_r-source_colorstuff-r_03fb944.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "canutils-log2asc",
+      "pre": "Linux CAN project,",
+      "title": "log2asc.c",
+      "style": "quoted",
+      "post": "can-utils, commit 23e29e5.",
+      "url": "https://raw.githubusercontent.com/linux-can/can-utils/23e29e5d5a997066387d4e452939586059f2f540/log2asc.c",
+      "licence": "GPL-2.0 or BSD-3-Clause (read for facts only)",
+      "usedFor": "The ASC header line \"no internal events logged\" (line 443)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_can-utils_log2asc-c_23e29e5.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "rfc4180",
+      "pre": "Y. Shafranovich,",
+      "title": "Common Format and MIME Type for Comma-Separated Values (CSV) Files",
+      "style": "quoted",
+      "post": "RFC 4180, Internet Engineering Task Force, Oct. 2005.",
+      "url": "https://www.rfc-editor.org/rfc/rfc4180",
+      "licence": "IETF document",
+      "usedFor": "CSV layout of the export files: line ends, header line, quoting (section 2, rules 1 to 7)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_rfc4180.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ms-excel-limits",
+      "pre": "Microsoft,",
+      "title": "Excel specifications and limits",
+      "style": "quoted",
+      "post": "Microsoft Support web page.",
+      "url": "https://support.microsoft.com/en-us/office/excel-specifications-and-limits-1672b34d-7043-467e-8e27-269d656771c3",
+      "licence": "Web page; read for facts only, nothing copied",
+      "usedFor": "Worksheet size (1,048,576 rows by 16,384 columns), number precision (15 digits) and cell size (32,767 characters)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_microsoft_excel-specifications-and-limits.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "schneider-fmi",
+      "pre": "Schneider Electric,",
+      "title": "FMI (ENUM), IoDrvJ1939 library",
+      "style": "quoted",
+      "post": "EcoStruxure Machine Expert V1.1 online help.",
+      "url": "https://product-help.schneider-electric.com/Machine%20Expert/V1.1/en/IoDrvJ1939/topics/fmi.htm",
+      "licence": "Web page; read for the meaning of each number only, the tool's wording is its own",
+      "usedFor": "The meaning of fault mode identifiers 0 to 21 and 31 (the page gives nothing for 22 to 30)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_schneider_j1939-fmi.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "diesellaptops-fmi",
+      "pre": "Diesel Laptops,",
+      "title": "Truck SAE Codes Such as J1939, J1708, SPN, FMI, & MID Explained",
+      "style": "quoted",
+      "post": "Diesel Laptops blog, undated.",
+      "url": "https://www.diesellaptops.com/blogs/tool-tutorials/truck-sae-codes-such-as-j1939-j1708-spn-fmi-mid-explained",
+      "licence": "Web page; read for the meaning of each number only, the tool's wording is its own",
+      "usedFor": "The meaning of fault mode identifiers 0 to 21 and 31, and that 22 to 30 are reserved for SAE to assign",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_diesellaptops_j1939-fmi.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "bosch-can2",
+      "pre": "Robert Bosch GmbH,",
+      "title": "CAN Specification, Version 2.0",
+      "style": "italic",
+      "post": "Sep. 1991 (copy hosted at Sabanci University).",
+      "url": "https://acoustics.sabanciuniv.edu/ee308/doc/can2spec.pdf",
+      "licence": "Specification; read for the bit counts of a frame only, nothing copied",
+      "usedFor": "Number of bits in each field of a Classical CAN data frame (Part B, pages 43-49, 53) and bit stuffing (page 58)",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "canlog_bosch_can-spec-2-0.pdf",
+          "pending": true
+        }
+      ]
     }
   ]
 }
