@@ -6,8 +6,7 @@ codes and bus problems. Later phases add calculated signals, large files and mor
 
 ## Status and next (20 Dec 2026)
 
-- **Phases 1-7 built.** Phases 1 to 4 are live (main a325c7f). Phases 5 to 7 are built and checked, not yet live
-  (tool version 0.7.0, 2026-12-20): **5 plots** (`plot.ts`, `plot-decimate.ts`, `plot-axes.ts`, `signals.ts`,
+- **Phases 1-7 live** (20 Dec 2026; tool version 0.7.0, 2026-12-20): **5 plots** (`plot.ts`, `plot-decimate.ts`, `plot-axes.ts`, `signals.ts`,
   `ui-plots.ts`: step lines, NA breaks lines, cursors, XY plots, all open files on one time line); **6 convert**
   (`writers.ts` with `write-asc.ts`, `write-trc.ts`, `write-blf.ts`, `write-candump.ts`; `convert.ts`; signals to CSV
   and XLSX with `resample.ts`, `export.ts`, `export-csv.ts`, `xlsx-write.ts`; `ui-convert.ts`; `version.ts`);
@@ -15,7 +14,8 @@ codes and bus problems. Later phases add calculated signals, large files and mor
 - **Checks of phases 5-7** (`VERIFICATION.md`): writers 104 files and 18,049 frames read by python-can 4.7.0, every
   difference explained; fill methods equal to pandas `merge_asof` and numpy `interp`; workbooks read by openpyxl and
   LibreOffice; plot reduction against brute force (10 million samples in 2 to 13 ms); browser check in Chromium
-  (Playwright). Independent check done 20 Dec 2026: 24 findings, all being fixed now (each with a test), then re-run.
+  (Playwright). Independent check done 20 Dec 2026: 24 findings, all fixed or answered (each code fix with a test); the fixes
+  have not had a second independent read, and the browser check was re-run after them.
   **Not yet checked:** every writer in the vendors' own tools, Excel, ECMA-376, the SAE standards (J1939-73).
 - **Next steps, for the owner:**
   - Save owner copies of the new sources (`references.json`, all `"pending": true`): Okabe and Ito's page, R's
