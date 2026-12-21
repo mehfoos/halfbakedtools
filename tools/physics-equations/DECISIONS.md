@@ -1,0 +1,34 @@
+# Physics equations: design decisions
+
+Tool-specific intent and decisions, newest first. The site-wide rules are in
+[`AGENTS.md`](../../AGENTS.md).
+
+## Intent
+
+For anyone who wants to know what an equation means, when it holds, where it comes from and what it gives for their
+numbers. Simple and fuller versions of the same equation sit side by side with what the simple one ignores. It is not a
+textbook: it does not repeat derivations, and it leaves out pure mathematics.
+
+## Decisions
+
+"D" numbers are those of the plan the owner reviewed on 20 Dec 2026.
+
+| Date | Decision | Reason |
+|---|---|---|
+| 2026-12-21 | D14: all four map views of the trial are kept (Atlas, Step by step, From one equation, From the key equations), on a Map page of their own. Which stay, and what sits in the middle, is decided once real equations show how they link | Owner. A page of its own lets a phone scroll past the map |
+| 2026-12-21 | Several starting points, not one. A handful of theories underlie most tested physics in principle, but there is no confirmed single one, and many formulas rest on experiment | Asked by the owner. The map shows only links a source supports |
+| 2026-12-21 | The count of what follows from chosen laws treats definitions as given | A definition names a quantity and claims nothing about nature. Told to the owner; open to change |
+| 2026-12-21 | Versions of one equation are tagged General form and Approximation, linked from the first to the second; other entries stay Definition, Law or Derived | Owner. "Derived" on the fuller version read as if it came from the simple one |
+| 2026-12-21 | Newton's second law for constant mass is tagged Law, though it is linked from the momentum form | Second reading: the source states it first, as the law itself, and later shows the momentum form reduces to it |
+| 2026-12-21 | D8: formulas drawn with KaTeX, an npm package served from this site; drawn at build time wherever possible | Owner: consistent drawing, and no limit when harder notation comes. MathML's look depends on the visitor's fonts |
+| 2026-12-21 | Records are typed by hand in `web/records/`, with no pipeline | Each is a reading of a book section, not a dataset. Tests check every one |
+| 2026-12-21 | Pages are static, one per equation and quantity; each carries only the records it needs | Works without JavaScript, stays quick with thousands of equations |
+| 2026-12-20 | D1: OpenStax books may be used and cited | Owner's reading of their terms: the use is educational and non-commercial |
+| 2026-12-20 | D4: equations about rates of change (statements) get pages too, with calculators for their standard solved cases. Solving differential equations in general is out | Owner |
+| 2026-12-20 | D5: simple and fuller versions on linked pages with a switch, and suggested simplifications | Owner |
+| 2026-12-20 | D6: SI units in the equations; other units for input and output | Agreed |
+| 2026-12-20 | D7: a log axis if the visitor chooses it | Owner; a site rule since 21 Dec (`docs/DECISIONS.md`) |
+| 2026-12-20 | D9: inputs start empty but offer cited common values; constants are filled in; "Load the source's example" | Owner |
+| 2026-12-20 | D10: built from the fundamentals outward; contents can be switched between orders | Owner |
+| 2026-12-20 | D11: plain-word explanations, with other names, symbols and common values folded away; a page per quantity | Owner |
+| 2026-12-20 | D12: constants from the start; tables of material and engineering data later | Owner |

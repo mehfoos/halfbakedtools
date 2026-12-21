@@ -1,0 +1,27 @@
+// Subjects and their topics, and the levels. Both are this tool's own grouping, not a source's.
+// Only subjects that hold entries are shown.
+export type Topic = { id: string; name: string };
+export type Subject = { id: string; name: string; short: string; topics: Topic[] };
+
+export const SUBJECTS: Subject[] = [
+  {
+    id: "mechanics", name: "Mechanics", short: "Mechanics",
+    topics: [
+      { id: "motion-along-a-line", name: "Motion along a line" },
+      { id: "forces-and-momentum", name: "Forces and momentum" },
+      { id: "work-and-energy", name: "Work and energy" },
+      { id: "gravitation", name: "Gravitation" },
+    ],
+  },
+  {
+    id: "relativity", name: "Relativity", short: "Relativity",
+    topics: [{ id: "special-relativity", name: "Special relativity" }],
+  },
+];
+
+export const LEVELS: Record<number, { name: string; text: string }> = {
+  1: { name: "Introductory", text: "Needs algebra only." },
+  2: { name: "Intermediate", text: "Needs derivatives, vectors or a longer chain of ideas." },
+  3: { name: "Advanced", text: "Needs more advanced mathematics." },
+  4: { name: "Specialist", text: "Belongs to one specialist field." },
+};

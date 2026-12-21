@@ -1,0 +1,125 @@
+// The quantities: what each one is, its units, its other names and symbols, and common values with their sources.
+import type { Quantity, UnitChoice } from "./types.ts";
+
+const C_LIGHT = 299792458; // m/s, exact (constants.ts)
+const LENGTH_UNITS: UnitChoice[] = ["m", "km", "cm", "mm"];
+const SPEED_UNITS: UnitChoice[] = ["m/s", "km/s", "km/h", { label: "c", factor: C_LIGHT, note: "as a fraction of the speed of light" }];
+const ENERGY_UNITS: UnitChoice[] = ["J", "kJ", "MJ", "eV", "keV", "MeV"];
+
+export const QUANTITIES: Quantity[] = [
+  {
+    id: "position", name: "Position", symbol: "x", si: "m", units: LENGTH_UNITS,
+    plain: "Where something is along a line, measured from a chosen zero point. It can be negative: that means on the other side of the zero point.",
+    aka: ["displacement, when measured from the starting position (x − x₀)"],
+    otherSymbols: ["x₀ for the position at the start (time zero)"],
+    refValues: [],
+  },
+  {
+    id: "distance", name: "Distance", symbol: "r", si: "m", units: LENGTH_UNITS,
+    plain: "How far apart two points are. It is never negative.",
+    aka: ["separation", "radius, for the distance from the centre of a body"],
+    otherSymbols: ["d for the distance moved", "R for the radius of a planet or other body"],
+    refValues: [
+      { label: "Average radius of Earth", value: 6.37e6, unit: "m", ref: "openstax-up1", where: "Section 13.2 (\"about 6370 km\"); written as 6.37 × 10⁶ m in its examples" },
+      { label: "Earth to Sun", value: 1.5e11, unit: "m", ref: "openstax-up1", where: "Section 13.3, worked example \"Escape from Earth\"" },
+    ],
+  },
+  {
+    id: "time", name: "Time", symbol: "t", si: "s", units: ["s", "ms", "min", "h"],
+    plain: "How long has passed since the clock was started.",
+    aka: ["elapsed time"],
+    otherSymbols: ["Δt for the time between two moments"],
+    refValues: [],
+  },
+  {
+    id: "velocity", name: "Velocity", symbol: "v", si: "m/s", units: SPEED_UNITS,
+    plain: "How fast position changes, and in which direction. Along a line, the direction is carried by the sign. Its size alone is called speed.",
+    aka: ["speed (the size of the velocity, without its direction)"],
+    otherSymbols: ["v₀ for the velocity at the start", "u in the source's chapter on relativity, for the velocity of a particle"],
+    refValues: [
+      { label: "Escape speed from Earth's surface", value: 1.12e4, unit: "m/s", ref: "openstax-up1", where: "Section 13.3, worked example \"Escape from Earth\"" },
+    ],
+  },
+  {
+    id: "acceleration", name: "Acceleration", symbol: "a", si: "m/s^2", units: ["m/s^2", "cm/s^2", "km/s^2"],
+    plain: "How fast velocity changes. A negative value along a line means the velocity is changing towards the negative direction.",
+    aka: [],
+    otherSymbols: [],
+    refValues: [
+      { label: "Free fall on Earth", value: 9.8, unit: "m/s^2", ref: "openstax-up1", where: "Section 5.4 (\"g = 9.80 m/s² on Earth\")" },
+    ],
+  },
+  {
+    id: "free-fall-acceleration", name: "Acceleration due to gravity", symbol: "g", si: "m/s^2", units: ["m/s^2", "cm/s^2"],
+    plain: "The acceleration of an object that is falling freely, with gravity as the only force on it. It depends on where you are.",
+    aka: ["free-fall acceleration"],
+    otherSymbols: [],
+    refValues: [
+      { label: "On Earth's surface", value: 9.8, unit: "m/s^2", ref: "openstax-up1", where: "Section 5.4 (\"g = 9.80 m/s² on Earth\"); the source adds that it varies slightly over the surface" },
+      { label: "On the Moon's surface", value: 1.62, unit: "m/s^2", ref: "openstax-up1", where: "Section 5.4; a later example in the same section uses 1.67 m/s²" },
+      { label: "400 km above Earth's surface", value: 8.67, unit: "m/s^2", ref: "openstax-up1", where: "Section 13.2, worked example \"Gravity above Earth's Surface\"" },
+      { label: "Standard acceleration of gravity (a fixed conventional value)", value: 9.80665, unit: "m/s^2", ref: "codata-2022", where: "Line \"standard acceleration of gravity\" (exact)" },
+    ],
+  },
+  {
+    id: "mass", name: "Mass", symbol: "m", si: "kg", units: ["kg", "g", "t"],
+    plain: "How much matter an object has. It measures how hard the object is to speed up or slow down, and it is the same wherever the object is.",
+    aka: ["inertia (what mass measures)"],
+    otherSymbols: ["M for the mass of a large body such as a planet", "M_E for the mass of Earth"],
+    refValues: [
+      { label: "Earth", value: 5.97e24, unit: "kg", ref: "openstax-up1", where: "Appendix D, Astronomical Data" },
+      { label: "Moon", value: 7.36e22, unit: "kg", ref: "openstax-up1", where: "Appendix D, Astronomical Data" },
+      { label: "Sun", value: 1.99e30, unit: "kg", ref: "openstax-up1", where: "Appendix D, Astronomical Data" },
+      { label: "Electron", value: 9.1093837139e-31, unit: "kg", ref: "codata-2022", where: "Line \"electron mass\"" },
+    ],
+  },
+  {
+    id: "momentum", name: "Momentum", symbol: "p", si: "kg*m/s", units: ["kg*m/s"],
+    plain: "Mass times velocity. The source quotes Newton's description of it as the \"quantity of motion\".",
+    aka: ["linear momentum"],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "force", name: "Force", symbol: "F", si: "N", units: ["N", "kN", "MN", "mN"],
+    plain: "A push or a pull. One newton is one kilogram metre per second squared.",
+    aka: ["weight, for the force of gravity on an object"],
+    otherSymbols: ["F_net for the sum of all forces on an object", "w for weight"],
+    refValues: [],
+  },
+  {
+    id: "work", name: "Work", symbol: "W", si: "J", units: ENERGY_UNITS,
+    plain: "Energy transferred to an object when a force acts on it while it moves. It can be positive, negative or zero.",
+    aka: [],
+    otherSymbols: ["W_net for the work done by all forces together"],
+    refValues: [],
+  },
+  {
+    id: "energy", name: "Energy", symbol: "E", si: "J", units: ENERGY_UNITS,
+    plain: "Kinetic energy is the energy an object has because it is moving. Potential energy is energy stored in the position of objects that pull or push on each other.",
+    aka: ["kinetic energy", "potential energy"],
+    otherSymbols: ["K for kinetic energy", "U for potential energy"],
+    refValues: [],
+  },
+  {
+    id: "angle", name: "Angle", symbol: "theta", si: "rad", units: ["rad", "deg"],
+    plain: "The opening between two directions. Formulas use radians; the calculator also takes degrees.",
+    aka: [],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "lorentz-factor", name: "Relativistic factor", symbol: "gamma", si: "", units: [""],
+    plain: "A pure number, 1 or more, that says how strongly the effects of special relativity show at a given speed. It is 1 at rest and grows without limit as the speed approaches that of light.",
+    aka: ["Lorentz factor"],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "unit-vector", name: "Unit vector", symbol: "r", si: "", units: [""],
+    plain: "An arrow of length 1 that carries only a direction.",
+    aka: [],
+    otherSymbols: [],
+    refValues: [],
+  },
+];

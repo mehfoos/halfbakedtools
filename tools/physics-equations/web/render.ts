@@ -1,0 +1,257 @@
+// Build-time HTML for the contents, equation and quantity pages: formulas (KaTeX with MathML), cards and tables.
+/// <reference types="astro/client" />
+import katex from "katex";
+import { referencesFor, type ReferenceFile } from "@site/lib/references.ts";
+import references from "../references.json";
+import { CONSTANTS, ENTRIES, FAMILIES, QUANTITIES, byId } from "./records.ts";
+import type { Entry, Quantity } from "./records.ts";
+import type { Equation, Node } from "./types.ts";
+import { approximationsOf, calcEquation, childrenOf, depthOf, fromSIValue, labelOfUnit, parentsOf, tagOf, toSIValue, unitKey } from "./model.ts";
+import { parseEquation, parseExpr, sym } from "./expr.ts";
+import { toTeX } from "./print.ts";
+import { esc, numText, plainNum, plainSym, withUnit } from "./format.ts";
+import { checksOf, versionValues } from "./checks.ts";
+import { ancestors, linkUp } from "./maplinks.ts";
+import { mapFile } from "./mapdata.ts";
+import { SIGS, defaultState, otherVersion, solvableOf, unitsFor, variablesOf, type CalcData } from "./calculator.ts";
+
+export const E = byId(ENTRIES), Q = byId(QUANTITIES), C = byId(CONSTANTS), F = byId(FAMILIES);
+
+export const toolUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}tools/physics-equations/`;
+export const entryUrl = (id: string): string => `${toolUrl}${id}/`;
+export const quantityUrl = (id: string): string => `${toolUrl}quantity-${id}/`;
+
+export const { cite } = referencesFor(references as ReferenceFile);
+
+/** JSON that is safe inside a script element. */
+export const json = (x: unknown): string => JSON.stringify(x).replace(/</g, "\\u003c");
+
+export const maths = (x: Node | Equation, block = false): string =>
+  katex.renderToString(toTeX(x), { displayMode: block, output: "htmlAndMathml" });
+export const symHtml = (name: string, show?: string): string => maths(show ? parseExpr(show) : sym(name));
+export const formula = (e: Entry, block = false): string => maths(parseEquation(e.formula), block);
+
+/** The kind tag (and "Statement") shown on cards and page heads. */
+export function tags(e: Entry): string {
+  const t = tagOf(e, ENTRIES);
+  return `<span class="tag pe-tag-${t.id}">${t.label}</span>` + (e.form === "statement" ? ` <span class="tag pe-tag-plain">Statement</span>` : "");
+}
+
+export function card(e: Entry, extra = "", attrs = ""): string {
+  return `<a class="pe-card" href="${entryUrl(e.id)}"${attrs}><span>${tags(e)}</span><span class="pe-card-name">${esc(e.name)}</span><span class="pe-card-formula">${formula(e, true)}</span>${extra}</a>`;
+}
+export const cards = (list: Entry[]): string => `<div class="pe-cards">${list.map((e) => card(e)).join("")}</div>`;
+
+export const entriesUsing = (qid: string): Entry[] => ENTRIES.filter((e) => Object.values(e.symbols).some((s) => s.q === qid));
+
+const where = (x: { ref: string; where: string }): string => `${cite(x.ref)} <span class="muted">(${esc(x.where)})</span>`;
+
+/** Where in the source: "[1], section 3.4 …, equation 3.12". */
+export function sourceLine(e: Entry, short = false): string {
+  const numbered = /^\d/.test(e.source.eq);
+  if (short) return `${cite(e.source.ref)}, ${numbered ? `equation ${esc(e.source.eq)}` : `section ${esc(e.source.section.split(" ")[0])}`}`;
+  const section = `<a href="${esc(e.source.url)}" target="_blank" rel="noopener">section ${esc(e.source.section)}</a>`;
+  return `${cite(e.source.ref)}, ${section}, ${numbered ? `equation ${esc(e.source.eq)}` : `where the equation is ${esc(e.source.eq)}`}`;
+}
+
+const link = (e: Entry): string => `<a href="${entryUrl(e.id)}">${esc(e.name)}</a>`;
+
+/** The lines under the formula that say which way a general form and its approximation relate. */
+export function approxNotes(e: Entry): string {
+  const out: string[] = [];
+  if (e.approxOf) out.push(`<p class="pe-approx"><b>An approximation.</b> This is what the general form, ${link(E[e.approxOf.id])}, becomes when ${esc(e.approxOf.when)}. ${where(e.approxOf)}</p>`);
+  for (const a of approximationsOf(e.id, ENTRIES)) out.push(`<p class="pe-approx"><b>The general form.</b> Its approximation, ${link(a)}, is what this becomes when ${esc(a.approxOf!.when)}. ${where(a.approxOf!)}</p>`);
+  return out.join("");
+}
+
+export function symbolTable(e: Entry): string {
+  const rows = Object.entries(e.symbols).map(([name, u]) => {
+    const q = Q[u.q];
+    const more = `<details class="pe-more"><summary>More about ${esc(q.name.toLowerCase())}</summary><div class="details-body">
+      <p>${esc(q.plain)}</p>
+      ${q.aka.length ? `<p><b>Other names:</b> ${q.aka.map(esc).join("; ")}.</p>` : ""}
+      ${q.otherSymbols.length ? `<p><b>Other symbols:</b> ${q.otherSymbols.map(esc).join("; ")}.</p>` : ""}
+      ${q.refValues.length ? `<p><b>Common values:</b></p><ul>${q.refValues.map((v) => `<li>${esc(v.label)}: ${esc(withUnit(v.value, v.unit, 10))} ${where(v)}</li>`).join("")}</ul>` : ""}
+      <p><a href="${quantityUrl(q.id)}">Everything about ${esc(q.name.toLowerCase())}</a></p>
+    </div></details>`;
+    return `<tr><th scope="row" class="pe-symcell">${symHtml(name, u.show)}</th><td>${esc(u.meaning)}${more}</td><td class="pe-unitcell">${q.si ? esc(labelOfUnit(q.si)) : "pure number"}</td></tr>`;
+  });
+  for (const c of e.constants) {
+    const k = C[c];
+    rows.push(`<tr><th scope="row" class="pe-symcell">${symHtml(c)}</th><td>${esc(k.name)}, a physical constant: ${esc(k.printed ?? numText(k.value, 10))} ${esc(labelOfUnit(k.unit))}${k.exact ? " (exact)" : ` (uncertainty ${esc(k.uncertainty ?? "")})`}. ${where(k)}</td><td class="pe-unitcell">${esc(labelOfUnit(k.unit))}</td></tr>`);
+  }
+  return `<div class="table-scroll"><table class="pe-symbols"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">SI unit</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+}
+
+/** "Where it sits": what an entry follows from and what it leads to. */
+export function connections(e: Entry): string {
+  const item = (k: Entry, text: string): string => `<div class="pe-link-item">${card(k)}<p>${text}</p></div>`;
+  const general = e.approxOf;
+  const fromItems = e.from.filter((f) => f.id !== general?.id).map((f) => item(E[f.id], esc(f.how)));
+  if (general) fromItems.unshift(item(E[general.id], `This equation is what its general form becomes when ${esc(general.when)}. ${where(general)}`));
+  const inSource = e.from.length ? "" : `<p class="muted">${general ? "In the source" : "Nothing in this set. In the source"} it is stated as ${e.kind === "law" ? "a law, which rests on experiment" : "a definition"}, without being derived from another equation here. ${cite(e.source.ref)}</p>`;
+  const kids = childrenOf(e.id, ENTRIES).sort((a, b) => Number(b.approxOf?.id === e.id) - Number(a.approxOf?.id === e.id));
+  const toItems = kids.map((k) => k.approxOf?.id === e.id
+    ? item(k, `When ${esc(k.approxOf.when)}, this equation becomes its approximation. ${where(k.approxOf)}`)
+    : item(k, esc(k.from.find((f) => f.id === e.id)!.how)));
+  return `<div class="pe-links">
+    <div><h3>Follows from</h3>${fromItems.join("")}${inSource}</div>
+    <div><h3>Leads to</h3>${toItems.join("") || `<p class="muted">Nothing in this set yet.</p>`}</div>
+  </div>
+  ${e.derivation ? `<p class="pe-derivation"><b>How the source gets there:</b> ${esc(e.derivation)} The steps themselves are in ${cite(e.source.ref)}, <a href="${esc(e.source.url)}" target="_blank" rel="noopener">section ${esc(e.source.section)}</a>.</p>` : ""}`;
+}
+
+export const STEP_NAMES = ["Starting points", "One step on", "Two steps on", "Three steps on", "Four steps on", "Five steps on"];
+export const stepName = (i: number): string => STEP_NAMES[i] ?? `${i} steps on`;
+
+const whole = linkUp(mapFile());
+/** An entry and everything it rests on: the data for the drawing, and the same as a list by step. */
+export function path(e: Entry): { data: ReturnType<typeof mapFile>; list: string } {
+  const ids = new Set([e.id, ...ancestors(whole, e.id)]);
+  const rows: Entry[][] = [];
+  for (const x of ENTRIES) if (ids.has(x.id)) (rows[depthOf(x.id, E)] ??= []).push(x);
+  const list = ids.size === 1
+    ? `<p>This is a starting point: it rests on nothing else in this set.</p>`
+    : rows.map((row, i) => `<h3>${stepName(i)}</h3><ul>${row.map((x) => `<li>${x.id === e.id ? `<b>${esc(x.name)}</b> (this page)` : link(x)}${parentsOf(x).length ? `<span class="muted">, from: ${parentsOf(x).map((p) => esc(E[p].name)).join("; ")}</span>` : ""}</li>`).join("")}</ul>`).join("");
+  return { data: mapFile(ids), list };
+}
+
+// ---------- calculator ----------
+
+/** Only the records the named calculators use: the entries, what they expand, and the other version to compare with. */
+export function calcData(ids: string[]): CalcData {
+  const d: CalcData = { ids, entries: {}, quantities: {}, constants: {}, families: {}, cites: {} };
+  const add = (id: string): void => {
+    if (d.entries[id]) return;
+    const e = (d.entries[id] = E[id]);
+    for (const x of Object.values(e.expand ?? {})) add(x.entry);
+    for (const s of Object.values(e.symbols)) d.quantities[s.q] = Q[s.q];
+    for (const c of e.constants) { d.constants[c] = C[c]; d.cites[C[c].ref] = cite(C[c].ref); }
+    d.cites[e.source.ref] = cite(e.source.ref);
+    if (e.family) {
+      d.families[e.family] = F[e.family];
+      for (const v of F[e.family].versions) add(v.entry);
+    }
+  };
+  ids.forEach(add);
+  return d;
+}
+
+/** The calculator and graph as they stand before any script runs; hidden until the script takes them over. */
+export function calculatorHtml(d: CalcData, id: string): string {
+  const e = d.entries[id];
+  const st = defaultState(d, e);
+  const vars = variablesOf(d, e);
+  const option = (value: string, label: string, on = false): string => `<option value="${esc(value)}"${on ? " selected" : ""}>${esc(label)}</option>`;
+  const fields = vars.map((v) => {
+    const q = Q[e.symbols[v].q];
+    const units = unitsFor(d, e, v);
+    const unitSel = units.length > 1 || units[0] !== ""
+      ? `<select data-unit="${v}" aria-label="Unit of ${esc(plainSym(v))}">${units.map((u) => option(u, labelOfUnit(u) || "no unit", st.units[v] === u)).join("")}</select>`
+      : "";
+    const pick = q.refValues.length
+      ? `<select class="pe-pick" data-pick="${v}" aria-label="Common values of ${esc(q.name.toLowerCase())}">${option("", "Common values…")}${q.refValues.map((r, i) => option(String(i), `${r.label}: ${withUnit(r.value, r.unit, 10)}`)).join("")}</select>`
+      : "";
+    return `<div class="pe-field" data-field="${v}">
+      <label for="v-${id}-${v}"><span class="pe-fsym" data-sym="${v}">${symHtml(v)}</span> <span>${esc(e.symbols[v].meaning)}</span></label>
+      <div class="pe-field-row">
+        <input class="pe-num" type="text" inputmode="decimal" autocomplete="off" id="v-${id}-${v}" data-value="${v}" placeholder="number">
+        ${unitSel}${pick}
+        <span class="pe-out" data-out="${v}"></span>
+      </div>
+    </div>`;
+  }).join("");
+  const consts = e.constants.map((c) => `<div class="pe-field">
+      <label for="c-${id}-${c}"><span class="pe-fsym" data-sym="${c}">${symHtml(c)}</span> <span>${esc(C[c].name)} (filled in from CODATA 2022)</span></label>
+      <div class="pe-field-row">
+        <input class="pe-num" type="text" inputmode="decimal" autocomplete="off" id="c-${id}-${c}" data-const="${c}" value="${esc(plainNum(C[c].value))}">
+        <span class="muted">${esc(labelOfUnit(C[c].unit))}</span>
+        <button type="button" class="link" data-reset="${c}" hidden>Reset</button>
+      </div>
+    </div>`).join("");
+  const simp = (e.simplifications ?? []).map((s, i) => `<li><button type="button" class="small" data-simp="${i}">${esc(s.title)}</button> <span>${esc(s.text)}${s.result ? ` The formula becomes ${maths(parseEquation(s.result))}.` : ""} ${where(s)}</span></li>`).join("");
+  const other = otherVersion(d, e);
+  const num = (data: string, label: string, extra = ""): string => `<label>${label} <input class="pe-short" type="text" inputmode="decimal" autocomplete="off" ${data}${extra}></label>`;
+  return `<noscript><p class="notice info">The calculator and graph need JavaScript. Everything else on this page works without it.</p></noscript>
+  <div class="pe-calc" data-calc="${id}" hidden>
+    ${e.calc ? `<p class="muted">${esc(e.calc.note)} It uses ${maths(calcEquation(e, d.entries))}.</p>` : ""}
+    ${e.expand ? `<p class="muted">The calculator writes ${Object.keys(e.expand).map((k) => symHtml(k)).join(", ")} out in full:</p><div class="pe-mathblock">${maths(calcEquation(e, d.entries), true)}</div>` : ""}
+    <div class="pe-calc-top">
+      <label for="k-${id}">Find</label>
+      <select id="k-${id}" data-unknown>${solvableOf(d, e).map((v) => option(v, `${plainSym(v)}: ${e.symbols[v].meaning}`, st.unknown === v)).join("")}</select>
+      ${e.example ? `<button type="button" class="primary" data-example>Load the source's example</button>` : ""}
+      <button type="button" data-clear>Clear</button>
+    </div>
+    ${vars.filter((v) => e.symbols[v].noSolve).map((v) => `<p class="muted">${esc(e.symbols[v].noSolve!)}</p>`).join("")}
+    ${simp ? `<div class="pe-simp"><p><b>Suggested values</b></p><ul>${simp}</ul></div>` : ""}
+    <div class="pe-fields">${fields}${consts}</div>
+    <div class="pe-result" data-result aria-live="polite"></div>
+    <details class="pe-working" data-working hidden><summary>Show the working</summary><div class="details-body"></div></details>
+    <p class="pe-figs"><label>Figures shown <select data-sig>${SIGS.map((n) => option(String(n), String(n), st.sig === n)).join("")}</select></label></p>
+    <h3>Graph</h3>
+    <div class="pe-controls">
+      <label>Across: <select data-gx aria-label="Quantity along the bottom of the graph"></select></label>
+      ${num("data-gmin", "from")}
+      ${num("data-gmax", "to")}
+      <span class="muted" data-gxunit></span>
+      <label class="pe-check"><input type="checkbox" data-glogx> Log scale across</label>
+      <label class="pe-check"><input type="checkbox" data-glogy> Log scale up</label>
+    </div>
+    <div class="pe-controls">
+      <label>Also vary: <select data-g2 aria-label="A second quantity, drawn as several curves"></select></label>
+      <label>values <input class="pe-num" type="text" autocomplete="off" data-g2v placeholder="for example 1, 2, 5"></label>
+      <span class="muted" data-g2unit></span>
+      ${num("data-gymin", "Up from", ` placeholder="auto"`)}
+      ${num("data-gymax", "to", ` placeholder="auto"`)}
+      ${other ? `<label class="pe-check"><input type="checkbox" data-gcompare> Compare with the other version: ${esc(other.label)}</label>` : ""}
+    </div>
+    <div class="pe-graph" data-graph></div>
+  </div>`;
+}
+
+/** The solved cases of a statement, each with its own conditions and calculator. */
+export function solvedCases(e: Entry, d: CalcData): string {
+  return (e.solved ?? []).map((s) => {
+    const t = E[s.entry];
+    return `<section class="pe-solved"><h3>${esc(s.when)}</h3><p>${formula(t)} <a href="${entryUrl(t.id)}">Open this equation's own page</a></p><ul class="pe-assume">${t.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>${calculatorHtml(d, t.id)}</section>`;
+  }).join("");
+}
+
+// ---------- versions and checks ----------
+
+export function familyBox(e: Entry): string {
+  if (!e.family) return "";
+  const fam = F[e.family], c = fam.compare;
+  const fullId = fam.versions[0].entry === e.id ? fam.versions[1].entry : e.id;
+  const simple = E[fam.versions[0].entry];
+  const xq = Q[simple.symbols[c.x].q], yUnit = labelOfUnit(Q[simple.symbols[c.y].q].si);
+  const rows = c.xValues.map((xv) => {
+    const x = toSIValue(xv, c.xUnit);
+    const { simple: a, full: b } = versionValues(fam, fullId, x, E, C);
+    const diff = (a - b) / b * 100;
+    return `<tr><td>${esc(numText(xv))} ${esc(labelOfUnit(c.xUnit))}</td><td>${esc(numText(fromSIValue(x, xq.si), 3))} ${esc(labelOfUnit(xq.si))}</td><td>${esc(numText(a, 5))} ${esc(yUnit)}</td><td>${esc(numText(b, 5))} ${esc(yUnit)}</td><td>${esc(numText(Math.abs(diff), Math.abs(diff) < 0.001 ? 2 : 3))} %</td></tr>`;
+  }).join("");
+  const fixed = Object.entries(c.fixed).map(([s, [v, u]]) => `${plainSym(s)} = ${withUnit(v, u)}`).join(", ");
+  return `<section>
+    <h2>Simple and fuller versions</h2>
+    <div class="pe-cards pe-two">${fam.versions.map((v) => card(E[v.entry], `<span class="pe-card-extra">${esc(v.label)}${v.entry === e.id ? " · this page" : ""}</span>`)).join("")}</div>
+    <ul>${fam.ignores.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+    <p>${esc(fam.limit)} ${where(fam)}</p>
+    <h3>How far apart are they?</h3>
+    <p class="muted">Worked out here for ${esc(fixed)}. The last column is how much the simple version differs from the fuller one.</p>
+    <div class="table-scroll"><table class="pe-numbers"><thead><tr><th scope="col" colspan="2">${xq.id === "velocity" ? "Speed" : esc(xq.name)}</th><th scope="col">Simple</th><th scope="col">Fuller</th><th scope="col">Difference</th></tr></thead><tbody>${rows}</tbody></table></div>
+  </section>`;
+}
+
+const CHECK = {
+  pass: ["✓ Pass", "pe-pill-good"], fail: ["✗ Fails", "pe-pill-bad"],
+  todo: ["Not yet checked", "pe-pill-warn"], na: ["Does not apply", "pe-pill-quiet"],
+} as const;
+
+export function checksTable(e: Entry): string {
+  const rows = checksOf(e, { E, Q, C, families: FAMILIES })
+    .map((c) => `<tr><th scope="row">${esc(c.name)}</th><td><span class="pe-pill ${CHECK[c.state][1]}">${CHECK[c.state][0]}</span></td><td>${esc(c.text)}</td></tr>`).join("");
+  return `<div class="table-scroll"><table class="pe-checks"><thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">Detail</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+export const unitNames = (q: Quantity): string => q.units.map((u) => esc(labelOfUnit(unitKey(u))) + (typeof u === "string" ? "" : ` (${esc(u.note)})`)).join(", ");

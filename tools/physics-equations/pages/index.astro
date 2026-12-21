@@ -1,0 +1,127 @@
+---
+// Contents: every equation as a card, grouped from fundamentals outward, by subject, by level or by quantity.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import "katex/dist/katex.min.css";
+import "../web/style.css";
+import { ENTRIES, QUANTITIES, SUBJECTS, LEVELS } from "../web/records.ts";
+import { depthOf, labelOfUnit, parentsOf } from "../web/model.ts";
+import { esc } from "../web/format.ts";
+import { E, Q, card, entriesUsing, json, quantityUrl, stepName, symHtml, toolUrl } from "../web/render.ts";
+
+const orders = [["fundamentals", "Fundamentals first"], ["subject", "By subject"], ["level", "By level"], ["quantity", "By quantity"]];
+// Each card is in the page once; its data attributes say which groups it belongs to in each order.
+const made = ENTRIES.map((e, n) => {
+  const quantities = [...new Set(Object.values(e.symbols).map((s) => s.q))];
+  const search = [e.name, ...e.aka, ...quantities.map((q) => Q[q].name)].join(" · ").toLowerCase();
+  const from = parentsOf(e).length ? `<span class="pe-card-extra pe-from">From: ${parentsOf(e).map((p) => esc(E[p].name)).join("; ")}</span>` : "";
+  const depth = depthOf(e.id, E);
+  return { depth, html: card(e, from, ` data-n="${n}" data-fundamentals="${depth}" data-subject="${e.subject}--${e.topic}" data-level="${e.level}" data-quantity="${quantities.join(" ")}" data-search="${esc(search)}"`) };
+});
+const steps = [...new Set(made.map((m) => m.depth))].sort((a, b) => a - b);
+type Group = { key: string; title: string; text?: string };
+const orderData: Record<string, { intro: string; groups: Group[] }> = {
+  fundamentals: {
+    intro: "Starting points are definitions and laws that this set takes as given. Every equation in a later step follows from equations in the steps before it, with the extra conditions named on its page. Where an equation has a simple and a fuller version, the fuller one is marked General form and the simple one Approximation, and the approximation sits below its general form.",
+    groups: steps.map((i) => ({ key: String(i), title: stepName(i) })),
+  },
+  subject: { intro: "", groups: SUBJECTS.flatMap((s) => s.topics.map((t) => ({ key: `${s.id}--${t.id}`, title: esc(`${s.name}: ${t.name}`) }))) },
+  level: { intro: "The levels are this tool's own grouping, not the source's.", groups: Object.entries(LEVELS).map(([k, l]) => ({ key: k, title: esc(l.name), text: l.text })) },
+  quantity: {
+    intro: "An equation appears under every quantity it uses.",
+    groups: QUANTITIES.filter((q) => entriesUsing(q.id).length).map((q) => ({
+      key: q.id,
+      title: `<a href="${quantityUrl(q.id)}">${esc(q.name)}</a> <span class="pe-qsym">${symHtml(q.symbol)}</span>${q.si ? ` <span class="muted pe-unit">${esc(labelOfUnit(q.si))}</span>` : ""}`,
+      text: q.plain,
+    })),
+  },
+};
+const readTwice = ENTRIES.filter((e) => e.checks?.reread).length, compared = ENTRIES.filter((e) => e.checks?.second).length;
+const subjects = SUBJECTS.filter((s) => ENTRIES.some((e) => e.subject === s.id)).map((s) => s.name.toLowerCase());
+const subjectList = subjects.length > 1 ? `${subjects.slice(0, -1).join(", ")} and ${subjects.at(-1)}` : subjects[0];
+---
+<ToolLayout slug="physics-equations" page="index">
+  <h1>Physics equations</h1>
+  <p class="lede">Each equation comes with the meaning of every symbol, the conditions it holds under, what it follows from, its source, a calculator and a graph. There are {ENTRIES.length} equations so far, from {subjectList}.</p>
+  <Caveat kind="alpha">A first set, still being built. {readTwice === ENTRIES.length ? "Every entry has" : `${readTwice} of the ${ENTRIES.length} entries have`} been read against its source twice, the second time by an AI model. {compared === 0 ? "None has" : `${compared} have`} been compared with a second source yet. Each page lists its own checks.</Caveat>
+  <p><a class="button pe-maplink" href={`${toolUrl}map/`}>Explore the map of how they connect</a></p>
+  <div id="pe-tools" hidden>
+    <label class="pe-search">Search by name or quantity <input type="search" id="pe-search" autocomplete="off" placeholder="for example escape, momentum or mass"></label>
+    <div class="pe-orderbar" role="group" aria-label="Order of the contents">
+      <span class="muted">Order:</span>
+      {orders.map(([id, label]) => <button type="button" class:list={["pe-seg", { on: id === "fundamentals" }]} data-order={id} aria-pressed={id === "fundamentals" ? "true" : "false"}>{label}</button>)}
+    </div>
+    <p class="muted" id="pe-count" role="status"></p>
+  </div>
+  <div id="pe-list" data-order="fundamentals">
+    <p>{orderData.fundamentals.intro}</p>
+    {steps.map((i) => (
+      <section>
+        <h2 class="pe-stepname">{stepName(i)}</h2>
+        <div class="pe-cards" set:html={made.filter((m) => m.depth === i).map((m) => m.html).join("")} />
+      </section>
+    ))}
+  </div>
+  <script is:inline type="application/json" id="pe-groups" set:html={json(orderData)} />
+</ToolLayout>
+
+<script>
+  // Regroups the cards already in the page, filters them by the search box and keeps the order in the address.
+  type Group = { key: string; title: string; text?: string };
+  const data = JSON.parse(document.getElementById("pe-groups")!.textContent!) as Record<string, { intro: string; groups: Group[] }>;
+  const list = document.getElementById("pe-list")!;
+  const search = document.getElementById("pe-search") as HTMLInputElement;
+  const count = document.getElementById("pe-count")!;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-order][type=button]")];
+  const cards = [...list.querySelectorAll<HTMLElement>(".pe-card")].sort((a, b) => Number(a.dataset.n) - Number(b.dataset.n));
+  const asked = new URLSearchParams(location.search).get("order") ?? "";
+  let order = Object.hasOwn(data, asked) ? asked : "fundamentals";
+
+  const el = (tag: string, className = "", html = "") => {
+    const x = document.createElement(tag);
+    x.className = className;
+    x.innerHTML = html;
+    return x;
+  };
+
+  function draw() {
+    const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const shown = cards.filter((c) => words.every((w) => c.dataset.search!.includes(w)));
+    const { intro, groups } = data[order];
+    const out: HTMLElement[] = [];
+    if (intro && !words.length) out.push(el("p", "", intro));
+    for (const g of groups) {
+      const members = shown.filter((c) => c.dataset[order]!.split(" ").includes(g.key));
+      if (!members.length) continue;
+      const section = el("section"), box = el("div", "pe-cards");
+      section.append(el("h2", order === "fundamentals" ? "pe-stepname" : "", g.title));
+      if (g.text) section.append(el("p", "muted", g.text));
+      // By quantity a card can belong to several groups, so each gets its own copy.
+      box.append(...members.map((c) => (order === "quantity" ? (c.cloneNode(true) as HTMLElement) : c)));
+      section.append(box);
+      out.push(section);
+    }
+    list.replaceChildren(...out);
+    list.dataset.order = order;
+    count.textContent = words.length ? (shown.length ? `${shown.length} of ${cards.length} equations match.` : "No equation matches. Try a name or a quantity, such as force.") : "";
+    for (const b of buttons) {
+      const on = b.dataset.order === order;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", String(on));
+    }
+  }
+
+  for (const b of buttons) {
+    b.addEventListener("click", () => {
+      order = b.dataset.order!;
+      const params = new URLSearchParams(location.search);
+      if (order === "fundamentals") params.delete("order"); else params.set("order", order);
+      const q = params.toString();
+      history.replaceState(history.state, "", location.pathname + (q ? `?${q}` : "") + location.hash);
+      draw();
+    });
+  }
+  search.addEventListener("input", draw);
+  document.getElementById("pe-tools")!.hidden = false;
+  if (order !== "fundamentals" || search.value) draw();
+</script>

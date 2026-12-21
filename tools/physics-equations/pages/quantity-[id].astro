@@ -1,0 +1,42 @@
+---
+// One quantity's page: what it is, its units, names, symbols and common values, and the equations that use it.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import "katex/dist/katex.min.css";
+import "../web/style.css";
+import { QUANTITIES } from "../web/records.ts";
+import { labelOfUnit } from "../web/model.ts";
+import { withUnit } from "../web/format.ts";
+import { cards, cite, entriesUsing, symHtml, toolUrl, unitNames } from "../web/render.ts";
+
+export const getStaticPaths = () => QUANTITIES.map((q) => ({ params: { id: q.id } }));
+const q = QUANTITIES.find((x) => x.id === Astro.params.id)!;
+const used = entriesUsing(q.id);
+---
+<ToolLayout slug="physics-equations" page="quantity" title={q.name} description={q.plain}>
+  <p class="pe-crumbs"><a href={toolUrl}>Contents</a> › <a href={`${toolUrl}?order=quantity`}>Quantities</a></p>
+  <h1 class="pe-title">{q.name} <span class="pe-qsym" set:html={symHtml(q.symbol)} /></h1>
+  <p class="lede">{q.plain}</p>
+  <dl class="pe-facts">
+    <dt>SI unit</dt><dd>{q.si ? labelOfUnit(q.si) : "None: it is a pure number"}</dd>
+    {q.units.length > 1 && <><dt>Units the calculators take</dt><dd set:html={unitNames(q)} /></>}
+    {q.aka.length > 0 && <><dt>Other names</dt><dd>{q.aka.join("; ")}</dd></>}
+    {q.otherSymbols.length > 0 && <><dt>Other symbols</dt><dd>{q.otherSymbols.join("; ")}</dd></>}
+  </dl>
+  {q.refValues.length > 0 && (
+    <section>
+      <h2>Common values</h2>
+      <div class="table-scroll">
+        <table class="pe-values">
+          <thead><tr><th scope="col">What</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead>
+          <tbody>
+            {q.refValues.map((v) => <tr><td>{v.label}</td><td class="pe-unitcell">{withUnit(v.value, v.unit, 10)}</td><td><Fragment set:html={cite(v.ref)} /> {v.where}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  )}
+  <section>
+    <h2>Equations that use it</h2>
+    {used.length ? <Fragment set:html={cards(used)} /> : <p>No equation in this set uses it yet.</p>}
+  </section>
+</ToolLayout>

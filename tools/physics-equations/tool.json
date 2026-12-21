@@ -1,0 +1,17 @@
+{
+  "slug": "physics-equations",
+  "name": "Physics equations",
+  "summary": "Physics equations with the meaning of every symbol, the conditions each one holds under, what it follows from, its source, and a calculator and graph. Under development: a first set from mechanics and special relativity.",
+  "tagline": "Under development: physics equations explained, linked, calculated and graphed.",
+  "order": 3,
+  "topic": "Science and engineering",
+  "status": "alpha",
+  "added": "2026-12-21",
+  "pages": [
+    { "page": "index", "label": "Equations" },
+    { "page": "map", "label": "Map" },
+    { "page": "methods", "label": "Methods and sources" },
+    { "page": "[id]", "label": "Equation", "nav": false },
+    { "page": "quantity-[id]", "label": "Quantity", "nav": false }
+  ]
+}

@@ -1,0 +1,2 @@
+// Second readings: who read a batch of entries against its source again, and when. The findings are in VERIFICATION.md.
+export const REREAD_1 = { by: "a second reader (an AI model working from the source alone)", date: "2026-12-21" };

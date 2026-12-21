@@ -1,0 +1,43 @@
+---
+// The map: four views of how the equations are linked, all drawn in the browser from one small copy of the records.
+import "katex/dist/katex.min.css";
+import "../web/map.css";
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import { ENTRIES, byId } from "../web/records.ts";
+import { mapFile } from "../web/mapdata.ts";
+import { parseEquation, symbolsOf } from "../web/expr.ts";
+
+const tool = `${import.meta.env.BASE_URL}tools/physics-equations/`;
+// Grouping by quantity puts an entry under the first quantity it lists: the one on the left of its formula, if there is
+// only one there.
+const all = byId(ENTRIES), file = mapFile();
+for (const e of file.entries) {
+  const left = [...new Set(symbolsOf(parseEquation(all[e.id].formula).lhs).map((s) => all[e.id].symbols[s]?.q).filter(Boolean))];
+  if (left.length === 1) e.quantities = [left[0], ...e.quantities.filter((q) => q !== left[0])];
+}
+const json = JSON.stringify(file).replace(/</g, "\\u003c");
+const views = [["atlas", "Atlas"], ["steps", "Step by step"], ["one", "From one equation"], ["key", "From the key equations"]];
+---
+<ToolLayout slug="physics-equations" page="map" description="Four maps of how the equations in this set follow from one another.">
+  <h1>Map of the equations</h1>
+  <p>The map shows how the {file.entries.length} equations in this set follow from one another. There are four views of the same links. Choose an equation in any of them to see its details and to open its page.</p>
+  <noscript>
+    <p class="notice">The map is drawn in your browser and needs JavaScript. The <a href={tool}>contents page</a> lists every equation without it.</p>
+    <style>.mp-frame { display: none; }</style>
+  </noscript>
+  <div class="mp mp-frame" id="map" data-tool={tool}>
+    <div class="mp-top">
+      <div class="mp-switch" role="group" aria-label="View of the map">
+        {views.map(([id, name]) => <button type="button" class="seg" data-view={id}>{name}</button>)}
+      </div>
+      <button type="button" class="btn btn-quiet" data-fill>Fill the window</button>
+    </div>
+    <div class="mp-stage" role="region" aria-label="Map"></div>
+    <dialog class="mp-sheet" tabindex="-1" aria-label="Details of the equation"></dialog>
+  </div>
+  <script type="application/json" id="map-data" set:html={json} />
+  <script>
+    import { start } from "../web/map-page.ts";
+    start(document.getElementById("map")!, JSON.parse(document.getElementById("map-data")!.textContent!));
+  </script>
+</ToolLayout>

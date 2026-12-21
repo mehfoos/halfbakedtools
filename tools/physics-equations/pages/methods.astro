@@ -1,0 +1,116 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import "katex/dist/katex.min.css";
+import "../web/style.css";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import { CONSTANTS, ENTRIES, FAMILIES, LEVELS, QUANTITIES, SUBJECTS, byId } from "../web/records.ts";
+import { depthOf, labelOfUnit, parentsOf, tagOf } from "../web/model.ts";
+import { checksOf } from "../web/checks.ts";
+import { numText } from "../web/format.ts";
+import { formula, symHtml, toolUrl, entryUrl } from "../web/render.ts";
+const { cite } = referencesFor(references);
+// Principle 3 (AGENTS.md): record the method in enough detail for someone to reproduce every result by hand.
+// Counts, constants and check results are read from the records at build time, so this page can't drift from them.
+const E = byId(ENTRIES), r = { E, Q: byId(QUANTITIES), C: byId(CONSTANTS), families: FAMILIES };
+const starts = ENTRIES.filter((e) => parentsOf(e).length === 0);
+const laws = starts.filter((e) => e.kind === "law"), defs = starts.filter((e) => e.kind === "definition");
+const deepest = Math.max(...ENTRIES.map((e) => depthOf(e.id, E)));
+const names = checksOf(ENTRIES[0], r).map((c) => c.name);
+const tally = names.map((name) => {
+  const got = ENTRIES.map((e) => checksOf(e, r).find((c) => c.name === name)!.state);
+  const n = (s: string) => got.filter((x) => x === s).length;
+  return { name, pass: n("pass"), fail: n("fail"), todo: n("todo"), na: n("na") };
+});
+const what: Record<string, string> = {
+  "Dimensions": "Both sides of the formula, and every pair of terms added together, have the same dimensions when each symbol is given the SI unit of its quantity.",
+  "Source's worked example": "The calculator, given the source's numbers and the source's own rounded constants, gives the source's answer to the number of figures the source prints.",
+  "Round trip": "Starting from the example's answer, solving for each other symbol in turn gives back the number it started with, to one part in a million.",
+  "Limit": "Where a fuller and a simple version exist, their difference shrinks steadily as the conditions approach those of the simple version.",
+  "Second source": "The formula and its conditions agree with a second source that is independent of the first.",
+  "Second reading": "Someone other than the first reader has read the whole entry against the source again. So far both readers have been AI models.",
+};
+const katex = JSON.parse(readFileSync(join(process.cwd(), "node_modules/katex/package.json"), "utf8")) as { version: string; license: string };
+const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
+---
+<ToolLayout slug="physics-equations" page="methods">
+  <h1>Methods and sources</h1>
+  <p>This page says where the equations come from, how the calculator, the graphs and the map work, and what has and has not been checked.</p>
+  <Caveat kind="alpha">The set is small and still being built: {ENTRIES.length} entries in {new Set(ENTRIES.map((e) => e.subject)).size} subjects. Check a result against the source before you rely on it.</Caveat>
+
+  <h2>Inputs and defaults</h2>
+  <p>A calculator's fields start empty, except physical constants, which are filled in from CODATA 2022 <Fragment set:html={cite("codata-2022")} /> and can be changed. Each field starts in its SI unit unless its page shows another, and other units can be chosen. "Load the source's example" fills in the numbers of a worked example in the source, including any constant the source rounded. "Common values" fills in one value with its source shown on the quantity's page. Answers show 4 significant figures at first; you can choose from 3 to 10.</p>
+  <p>Numbers can be typed as 1200, 0.05, 6.37e6 or 6.37 × 10^6. What you enter is kept in the page's address, so a link or a bookmark brings it back. It is not sent anywhere or stored.</p>
+
+  <h2>Data</h2>
+  <p>Each equation is one record, typed by hand from its source: the formula, the meaning of each symbol, the conditions, what it follows from, and a worked example where the source has one that uses the equation in a single step. The formula is typed once. The page, the calculator, the graph, the map and the checks are all made from it.</p>
+  <ul class="prose">
+    <li>Mechanics and gravitation: <i>University Physics Volume 1</i> <Fragment set:html={cite("openstax-up1")} />.</li>
+    <li>Special relativity: <i>University Physics Volume 3</i> <Fragment set:html={cite("openstax-up3")} />.</li>
+    <li>Constants, and the standard acceleration of gravity: CODATA 2022 <Fragment set:html={cite("codata-2022")} />.</li>
+  </ul>
+  <p>The formulas, conditions and example numbers are the source's. The explanations are in this tool's own words. The order of topics and the levels ({Object.values(LEVELS).map((l) => l.name.toLowerCase()).join(", ")}) are this tool's own.</p>
+  <details>
+    <summary>Constants in use</summary>
+    <div class="details-body table-scroll"><table>
+      <thead><tr><th scope="col">Symbol</th><th scope="col">Constant</th><th scope="col">Value</th><th scope="col">Uncertainty</th></tr></thead>
+      <tbody>{CONSTANTS.map((c) => <tr><th scope="row"><Fragment set:html={symHtml(c.id)} /></th><td>{c.name}</td><td>{c.printed ?? numText(c.value, 10)} {labelOfUnit(c.unit)}</td><td>{c.exact ? "Exact" : c.uncertainty}</td></tr>)}</tbody>
+    </table></div>
+  </details>
+
+  <h2>How it works</h2>
+  <h3>What counts as a starting point</h3>
+  <p>An entry that rests on no other entry in the set is a starting point. There are {starts.length}: {defs.length} definitions, which name a quantity, and {laws.length} laws, which say something about nature and rest on experiment. This is a convention. Another book could start elsewhere, and a starting point here may gain a deeper origin when more equations are added.</p>
+  <p>There is no single equation at the top. The map shows several starting points because that is what the records hold.</p>
+  <h3>How entries are linked</h3>
+  <p>An entry "follows from" the equations its source uses to derive it, each with a line saying how. The steps of the algebra are not repeated here; the page points to the section of the source that has them. A law can also follow from a more general statement of the same law: the source states Newton's second law for constant mass as the law itself and then shows that the momentum form reduces to it.</p>
+  <p>Where a source has a simple and a fuller version of one equation, the fuller one is marked General form and the simple one Approximation, with the condition under which the first becomes the second. The link runs from the general form to the approximation because the general form holds more widely, not because the simple one was discovered or derived that way. For example, <a href={entryUrl(ke.id)}>{ke.name.toLowerCase()}</a> (<Fragment set:html={formula(ke)} />) is a definition in its source, and it is also what <a href={entryUrl(keRel.id)}>{keRel.name.toLowerCase()}</a> becomes at low speed <Fragment set:html={cite("openstax-up3")} />.</p>
+  <p>An entry's number of steps is one more than the largest number of steps among the entries it rests on. Starting points have none. The longest chain so far has {deepest}.</p>
+  <h3>Calculator</h3>
+  <ol class="prose">
+    <li>Every value is converted to SI units.</li>
+    <li>If the unknown can be isolated by undoing one operation at a time, or the equation is linear or quadratic in it, the formula is rearranged. "Show the working" gives the rearranged formula, each step and the numbers put in.</li>
+    <li>Otherwise the answer is found by a numeric search. The unknown is tried at many values between 10<sup>−12</sup> and 10<sup>12</sup> in SI units, on both sides of zero, within the range the symbol may take, and each place where the two sides of the equation cross is closed in on. A search can miss an answer outside that range, or two answers very close together.</li>
+    <li>Each answer is put back into the original equation. It is kept only if the two sides agree, to about one part in a thousand million, and if it is inside the range the symbol may take, such as a mass that is not negative. Answers set aside are listed with the reason.</li>
+    <li>When an equation has two answers, both are shown.</li>
+  </ol>
+  <p>Worked by hand: a mower of mass 24 kg pushed with a net force of 51 N. From <Fragment set:html={formula(E["newton-second-law-constant-mass"])} />, the acceleration is 51 ÷ 24 = 2.125 m/s². The source prints 2.1 m/s² <Fragment set:html={cite("openstax-up1")} />.</p>
+  <p>Two versions of a formula can be equal in algebra but not on a computer, which keeps about 16 figures. At low speed the relativistic factor is so close to 1 that subtracting 1 loses most of them, so for relativistic kinetic energy the calculator uses an equal form without that subtraction. The page shows it, and a test compares the two.</p>
+  <h3>Graphs</h3>
+  <p>A graph draws the unknown against one other quantity, with the rest held at the values you entered. The curve is worked out point by point from the same formula, not joined up between data. You set the limits. When the limits upwards are left on automatic, they fit the curve; any part cut off, and any stretch where the equation has no real answer, is stated under the graph. Scales are linear unless you choose a log scale. Lines use the Okabe-Ito colours <Fragment set:html={cite("r-colorstuff")} /> and each also has its own dash pattern.</p>
+  <h3>Map</h3>
+  <p>The <a href={`${toolUrl}map/`}>map</a> has four views of the same links. In "From the key equations", an entry that rests on several others is drawn under one of them: the first one listed that is a single step nearer the middle. "Other links" shows the rest. The count of what follows from the laws you tick treats definitions as given, since a definition names a quantity and claims nothing about nature. The links are only those recorded in this set, so how far a law reaches there will grow as equations are added. Subject colours are ColorBrewer's scheme Set3 <Fragment set:html={cite("colorbrewer")} />, and a subject's name is always printed too.</p>
+  <h3>Drawing the formulas</h3>
+  <p>Formulas are drawn with KaTeX {katex.version} ({katex.license} licence), served from this site, so that they look the same in every browser. A hidden copy in MathML is there for screen readers.</p>
+
+  <h2>Missing data, assumptions and exclusions</h2>
+  <ul class="prose">
+    <li>An answer is given only when every other value is filled in. Nothing is assumed for an empty field.</li>
+    <li>Conditions the source states are listed on each page under "When it holds". The calculator cannot tell whether your case meets them. It warns only about values a symbol cannot take, and about distances inside Earth where a formula for outside Earth is used.</li>
+    <li>Equations about rates of change, such as the definition of velocity, are statements. They cannot be worked with plain numbers, so their pages carry calculators for standard solved cases instead.</li>
+    <li>Results have no error bars. They are only as good as the numbers entered, and extra figures shown do not make them more certain.</li>
+    <li>Pure mathematics is left out.</li>
+  </ul>
+
+  <h2>What has been checked</h2>
+  <p>Every page shows the result of six checks. The first four are worked out by the site each time it is built, and the build stops if one fails.</p>
+  <div class="table-scroll"><table>
+    <thead><tr><th scope="col">Check</th><th scope="col">What it means</th><th scope="col" class="num">Pass</th><th scope="col" class="num">Not yet checked</th><th scope="col" class="num">Does not apply</th></tr></thead>
+    <tbody>{tally.map((t) => <tr><th scope="row">{t.name}</th><td>{what[t.name]}</td><td class="num">{t.pass}</td><td class="num">{t.todo}</td><td class="num">{t.na}</td></tr>)}</tbody>
+  </table></div>
+  <p>The second reading, on 21 December 2026, found no wrong formula or example value. It did find a missing condition (that the formula for gravity from Earth's mass does not hold inside Earth) and several links and notes to correct. All were corrected. The list is in the tool's <a href="https://github.com/mehfoos/halfbakedtools/blob/main/tools/physics-equations/VERIFICATION.md">verification log</a>.</p>
+  <Caveat kind="unverified">No entry has been compared with a second, independent source yet, and no person has read the entries against the source line by line.</Caveat>
+
+  <h2>Limitations</h2>
+  <ul class="prose">
+    <li>The set covers {SUBJECTS.filter((s) => ENTRIES.some((e) => e.subject === s.id)).map((s) => s.name.toLowerCase()).join(" and ")} only, and not all of either.</li>
+    <li>A link shows how this source gets to an equation. Other books may take another route.</li>
+    <li>Agreement with the source shows that an entry was copied and worked correctly, not that the source is right.</li>
+  </ul>
+
+  <h2>Changes</h2>
+  <ul class="prose small"><li><strong>21 December 2026:</strong> first version.</li></ul>
+</ToolLayout>

@@ -1,0 +1,90 @@
+{
+  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". The records in web/records/ cite these by id; a test checks that every id is here.",
+  "sources": [
+    {
+      "id": "openstax-up1",
+      "pre": "W. Moebs, S. J. Ling and J. Sanny,",
+      "title": "University Physics Volume 1",
+      "style": "italic",
+      "post": "Houston, TX, USA: OpenStax, Sep. 19, 2016.",
+      "url": "https://openstax.org/books/university-physics-volume-1/pages/1-introduction",
+      "licence": "CC BY-NC-SA 4.0 (as stated by OpenStax). Access for free at https://openstax.org/books/university-physics-volume-1/pages/1-introduction",
+      "usedFor": "Formulas, the conditions they hold under, worked examples and common values for motion, forces, energy and gravitation",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "openstax_university-physics-vol-1.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "codata-2022",
+      "pre": "National Institute of Standards and Technology (NIST),",
+      "title": "Fundamental physical constants: Complete listing, 2022 CODATA adjustment",
+      "style": "quoted",
+      "post": "Text table from physics.nist.gov/constants.",
+      "url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+      "licence": "Licence not stated in the file read",
+      "usedFor": "Values of the physical constants and of the standard acceleration of gravity",
+      "accessed": "2026-12-21",
+      "ownerCopy": [
+        {
+          "file": "nist_codata-2022-allascii.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "openstax-up3",
+      "pre": "S. J. Ling, J. Sanny and W. Moebs,",
+      "title": "University Physics Volume 3",
+      "style": "italic",
+      "post": "Houston, TX, USA: OpenStax, Sep. 29, 2016.",
+      "url": "https://openstax.org/books/university-physics-volume-3/pages/1-introduction",
+      "licence": "CC BY-NC-SA 4.0 (as stated by OpenStax). Access for free at https://openstax.org/books/university-physics-volume-3/pages/1-introduction",
+      "usedFor": "Formulas, the conditions they hold under and worked examples for special relativity",
+      "accessed": "2026-12-20",
+      "ownerCopy": [
+        {
+          "file": "openstax_university-physics-vol-3.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "r-colorstuff",
+      "pre": "R Core Team,",
+      "title": "src/library/grDevices/R/colorstuff.R",
+      "style": "quoted",
+      "post": "R source code (wch/r-source mirror), commit 03fb944.",
+      "url": "https://raw.githubusercontent.com/wch/r-source/03fb944/src/library/grDevices/R/colorstuff.R",
+      "licence": "GPL-2.0 or later (read for the colour values only; no code copied)",
+      "usedFor": "The hex values of the Okabe-Ito colours of the graph lines",
+      "accessed": "2026-12-21",
+      "ownerCopy": [
+        {
+          "file": "r-source_colorstuff-r_03fb944.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "colorbrewer",
+      "pre": "M. A. Harrower and C. A. Brewer,",
+      "title": "ColorBrewer: export/colorbrewer.js",
+      "style": "quoted",
+      "post": "Source code of colorbrewer2.org (axismaps/colorbrewer).",
+      "url": "https://raw.githubusercontent.com/axismaps/colorbrewer/master/export/colorbrewer.js",
+      "licence": "Apache License 2.0 (the project's LICENCE.txt)",
+      "usedFor": "The 12 colours of the scheme Set3, used for the subjects on the map",
+      "accessed": "2026-12-21",
+      "ownerCopy": [
+        {
+          "file": "colorbrewer_colorbrewer-js.txt",
+          "pending": true
+        }
+      ]
+    }
+  ]
+}
