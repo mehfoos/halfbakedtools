@@ -29,8 +29,9 @@ Its value is that people can check the work, so it is honest about what it does 
    opens visitors' files sets a content security policy blocking other sites, with a test proving its code can't
    send data.
 5. **Clear.** The default view asks for the minimum; everything else is one click away in a collapsible section.
-   Use official values as defaults and show when a visitor's settings differ. Charts: linear scales, no silent
-   clipping, a named colour scheme, never colour alone. British English, plain words; information, not advice.
+   Use official values as defaults and show when a visitor's settings differ. Charts: linear scales
+   (a log axis only when the visitor chooses it, and labelled as one), no silent clipping, a named colour scheme,
+   never colour alone. British English, plain words; information, not advice.
    Every caveat uses `caveat()` or `<Caveat>` from `site/src/lib/caveats.ts`.
    A note that would repeat on many items of a page is written once, as a footnote: `site/src/lib/footnotes.ts`.
 6. **Self-contained and open.** Each tool lives entirely in `tools/<slug>/` and never imports from another tool's
