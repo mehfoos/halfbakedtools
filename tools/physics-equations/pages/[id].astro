@@ -6,7 +6,7 @@ import "katex/dist/katex.min.css";
 import "../web/map.css";
 import "../web/style.css";
 import { ENTRIES, SUBJECTS, LEVELS } from "../web/records.ts";
-import { F, approxNotes, calcData, calculatorHtml, checksTable, cite, connections, entryUrl, familyBox, formula, json, path, solvedCases, secondLine, secondNotes, sourceLine, symbolTable, tags, toolUrl } from "../web/render.ts";
+import { F, approxNotes, calcData, calculatorHtml, checksTable, cite, connections, dimensionsHtml, entryUrl, familyBox, formula, json, path, solvedCases, secondLine, secondNotes, sourceLine, symbolTable, tags, toolUrl } from "../web/render.ts";
 
 export const getStaticPaths = () => ENTRIES.map((e) => ({ params: { id: e.id } }));
 const e = ENTRIES.find((x) => x.id === Astro.params.id)!;
@@ -41,6 +41,7 @@ const whole = path(e);
 
   <section><h2>Symbols</h2><Fragment set:html={symbolTable(e)} /></section>
   <section><h2>When it holds</h2><ul class="pe-assume">{e.assumptions.map((a) => <li>{a}</li>)}</ul></section>
+  <section><h2>Dimensions</h2><Fragment set:html={dimensionsHtml(e)} /></section>
   <section>
     <h2>Where it sits</h2>
     <Fragment set:html={connections(e)} />

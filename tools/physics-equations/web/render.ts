@@ -11,6 +11,8 @@ import { parseEquation, parseExpr, sym } from "./expr.ts";
 import { toTeX } from "./print.ts";
 import { esc, numText, plainNum, plainSym, withUnit } from "./format.ts";
 import { checksOf, versionValues } from "./checks.ts";
+import { analyse, dimTeX, isPlain, sameDimension } from "./dimensions.ts";
+import type { Dim } from "./types.ts";
 import { ancestors, linkUp } from "./maplinks.ts";
 import { mapFile } from "./mapdata.ts";
 import { SIGS, defaultState, otherVersion, solvableOf, unitsFor, variablesOf, type CalcData } from "./calculator.ts";
@@ -94,6 +96,27 @@ export function symbolTable(e: Entry): string {
     rows.push(`<tr><th scope="row" class="pe-symcell">${symHtml(c)}</th><td>${esc(k.name)}, a physical constant: ${esc(k.printed ?? numText(k.value, 10))} ${esc(labelOfUnit(k.unit))}${k.exact ? " (exact)" : ` (uncertainty ${esc(k.uncertainty ?? "")})`}. ${where(k)}</td><td class="pe-unitcell">${esc(labelOfUnit(k.unit))}</td></tr>`);
   }
   return `<div class="table-scroll"><table class="pe-symbols"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">SI unit</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+}
+
+export const dimHtml = (d: Dim): string => katex.renderToString(dimTeX(d), { output: "htmlAndMathml" });
+const quantityLink = (q: Quantity): string => `<a href="${quantityUrl(q.id)}">${esc(q.name.toLowerCase())}</a>`;
+/** Said wherever quantities share a dimension. */
+export const NOT_THE_SAME = "Equal dimensions do not make two quantities the same thing. Torque and energy both have mass times length squared over time squared, but torque is a turning effect and energy is not.";
+
+/** "Dimensions": both sides, each symbol, and each term where terms are added. */
+export function dimensionsHtml(e: Entry): string {
+  const a = analyse(e, Q, C), own = new Set(Object.values(e.symbols).map((u) => u.q));
+  const others = isPlain(a.both) ? [] : sameDimension(a.both, QUANTITIES), shown = others.some((q) => own.has(q.id)) && others.length > 1;
+  const rows = a.symbols.map(({ name, dim }) => `<tr><th scope="row" class="pe-symcell">${symHtml(name, e.symbols[name]?.show)}</th><td>${esc(e.symbols[name] ? Q[e.symbols[name].q].name : C[name].name)}</td><td class="pe-unitcell">${dimHtml(dim)}</td></tr>`).join("");
+  const added = a.terms.length > 2 ? `<p>Only quantities of the same kind of dimension can be added, so each of these parts has the dimensions of the whole: ${a.terms.map((t) => `<span class="pe-term">${maths(t.node)}</span>`).join(", ")}.</p>` : "";
+  return `<p class="pe-dimline">${isPlain(a.both) ? "Both sides are pure numbers: they have no dimensions." : `Both sides have the dimensions ${dimHtml(a.both)}.`}</p>
+    <details><summary>Dimensions of each symbol</summary><div class="details-body">
+      <div class="table-scroll"><table><thead><tr><th scope="col">Symbol</th><th scope="col">Quantity</th><th scope="col">Dimensions</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${added}
+      <p class="muted">M is mass, L length, T time, I electric current, Θ temperature, N amount of substance and J luminous intensity ${cite("openstax-up1")} (section 1.4). A 1 stands for a pure number. If the two sides differed, the formula would be wrong. That they agree does not prove it right: a wrong number in front, such as 2 for ½, would not show.</p>
+    </div></details>
+    ${shown ? `<p>These quantities have the same dimensions as the two sides: ${others.map(quantityLink).join(", ")}. ${NOT_THE_SAME}</p>` : ""}
+    <p><a href="${toolUrl}?order=dimensions">Equations grouped by dimensions</a></p>`;
 }
 
 /** "Where it sits": what an entry follows from and what it leads to. */

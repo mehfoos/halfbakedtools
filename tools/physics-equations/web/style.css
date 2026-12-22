@@ -131,3 +131,7 @@ details.pe-more { margin: 4px 0 0; }
   [class*="pe-"] details > summary { min-height: 40px; }
 }
 @media (prefers-reduced-motion: no-preference) { .pe-card { transition: box-shadow 0.15s ease; } }
+
+/* dimensions */
+.pe-dimline { font-size: 1.1rem; }
+.pe-term { white-space: nowrap; }

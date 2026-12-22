@@ -7,16 +7,19 @@ import "../web/style.css";
 import { ENTRIES, QUANTITIES, SUBJECTS, LEVELS } from "../web/records.ts";
 import { depthOf, labelOfUnit, parentsOf } from "../web/model.ts";
 import { esc } from "../web/format.ts";
-import { E, Q, card, entriesUsing, json, quantityUrl, stepName, symHtml, toolUrl } from "../web/render.ts";
+import { analyse, dimKey, isPlain, sameDimension } from "../web/dimensions.ts";
+import { C, E, NOT_THE_SAME, Q, card, dimHtml, entriesUsing, json, quantityUrl, stepName, symHtml, toolUrl } from "../web/render.ts";
 
-const orders = [["fundamentals", "Fundamentals first"], ["subject", "By subject"], ["level", "By level"], ["quantity", "By quantity"]];
+const orders = [["fundamentals", "Fundamentals first"], ["subject", "By subject"], ["level", "By level"], ["quantity", "By quantity"], ["dimensions", "By dimensions"]];
 // Each card is in the page once; its data attributes say which groups it belongs to in each order.
+const dims = new Map<string, ReturnType<typeof analyse>["both"]>();
 const made = ENTRIES.map((e, n) => {
   const quantities = [...new Set(Object.values(e.symbols).map((s) => s.q))];
   const search = [e.name, ...e.aka, ...(e.empirical ? ["empirical law"] : []), ...quantities.map((q) => Q[q].name)].join(" · ").toLowerCase();
   const from = parentsOf(e).length ? `<span class="pe-card-extra pe-from">From: ${parentsOf(e).map((p) => esc(E[p].name)).join("; ")}</span>` : "";
-  const depth = depthOf(e.id, E);
-  return { depth, html: card(e, from, ` data-n="${n}" data-fundamentals="${depth}" data-subject="${e.subject}--${e.topic}" data-level="${e.level}" data-quantity="${quantities.join(" ")}" data-search="${esc(search)}"`) };
+  const depth = depthOf(e.id, E), both = analyse(e, Q, C).both, dim = dimKey(both);
+  dims.set(dim, both);
+  return { depth, html: card(e, from, ` data-n="${n}" data-fundamentals="${depth}" data-subject="${e.subject}--${e.topic}" data-level="${e.level}" data-quantity="${quantities.join(" ")}" data-dimensions="${dim}" data-search="${esc(search)}"`) };
 });
 const steps = [...new Set(made.map((m) => m.depth))].sort((a, b) => a - b);
 type Group = { key: string; title: string; text?: string };
@@ -35,6 +38,16 @@ const orderData: Record<string, { intro: string; groups: Group[] }> = {
       text: q.plain,
     })),
   },
+};
+// The dimensions shared by most equations first. Pure numbers come last.
+const sharing = new Map<string, number>();
+for (const e of ENTRIES) { const k = dimKey(analyse(e, Q, C).both); sharing.set(k, (sharing.get(k) ?? 0) + 1); }
+orderData.dimensions = {
+  intro: `The two sides of an equation must have the same dimensions. Here the equations are grouped by them: M is mass, L length, T time, I electric current, Θ temperature and N amount of substance. ${NOT_THE_SAME}`,
+  groups: [...dims].sort((a, b) => Number(isPlain(a[1])) - Number(isPlain(b[1])) || sharing.get(b[0])! - sharing.get(a[0])!).map(([key, d]) => ({
+    key, title: isPlain(d) ? "Pure numbers" : dimHtml(d),
+    text: isPlain(d) ? "Both sides have no dimensions." : esc(sameDimension(d, QUANTITIES).map((q) => q.name).join(", ")),
+  })),
 };
 const readTwice = ENTRIES.filter((e) => e.checks?.reread).length, compared = ENTRIES.filter((e) => e.checks?.second).length;
 const subjects = SUBJECTS.filter((s) => ENTRIES.some((e) => e.subject === s.id)).map((s) => s.name.toLowerCase());
