@@ -49,6 +49,10 @@ Every number or classification the tool relies on, what it was checked against (
 
 ## Notes
 
+- 22 Dec 2026: the OpenStax licence was recorded as CC BY 4.0. The saved pages (`openstax-ap2e-11-5-owner-saved.mht`,
+  page footer) say CC BY-NC-SA, and that the book may not be "ingested into large language models or generative AI
+  offerings without OpenStax's prior written permission". The licence in `references.json` is corrected.
+
 - 19 Nov 2026: the 15 Nov OpenStax checks were made against the first automatic copies, which have since been
   deleted and are not in the release, so every muscle action the planner uses was re-checked against the owner-saved
   copies (rows above dated 19 Nov). Nothing changed.
