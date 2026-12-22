@@ -182,3 +182,10 @@ test("number TeX and MathML", () => {
   assert.equal(numberMathML(-1.5), "<mo>−</mo><mn>1.5</mn>");
   assert.equal(numberMathML(6.6743e-11), "<mn>6.674</mn><mo>×</mo><msup><mn>10</mn><mrow><mo>−</mo><mn>11</mn></mrow></msup>");
 });
+
+test("second derivatives, ordinary and partial, and primes", () => {
+  assert.equal(ex("deriv2(x, t)"), "\\frac{\\mathrm{d}^{2} x}{\\mathrm{d} t^{2}}");
+  assert.equal(ex("pderiv2(y, x)"), "\\frac{\\partial^{2} y}{\\partial x^{2}}");
+  assert.equal(symbolTeX("u_prime"), "u'");
+  for (const s of ["deriv2(x, t)", "pderiv2(y, t)", "u_prime + v_a_prime"]) assert.ok(wellFormed(toMathML(parseExpr(s))), s);
+});

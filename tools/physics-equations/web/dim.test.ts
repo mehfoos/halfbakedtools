@@ -52,6 +52,7 @@ test("display functions", () => {
   assert.ok(check("W = integral(F, x)").ok);
   assert.ok(!check("W = integral(F, x, t, x)").ok);
   assert.ok(check("mag(vec(v)) = v*mag(unit(vec(v)))").ok);
+  assert.ok(check("a = deriv2(x, t)").ok && check("a = pderiv2(x, t)").ok && !check("a = deriv2(x, x)").ok);
 });
 
 test("unsound formulas", () => {
@@ -70,4 +71,9 @@ test("dimOf throws DimError and handles pi and dimensionless bases", () => {
   assert.ok(dimEq(dimOf(parseExpr("2*pi*sqrt(x/a)"), dims), T));
   assert.ok(dimEq(dimOf(parseExpr("2^t"), { t: DIMLESS }), DIMLESS));
   assert.throws(() => dimOf(parseExpr("x^v"), dims), DimError);
+});
+
+test("a written zero fits any dimension, another number does not", () => {
+  assert.ok(check("F = 0").ok && check("0 = F + 0").ok);
+  assert.ok(!check("F = 1").ok && !check("F + m = 0").ok);
 });

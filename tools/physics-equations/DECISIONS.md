@@ -34,3 +34,5 @@ textbook: it does not repeat derivations, and it leaves out pure mathematics.
 | 2026-12-20 | D12: constants from the start; tables of material and engineering data later | Owner |
 | 2026-12-22 | Second source for mechanics and relativity: B. Crowell, *Simple Nature* (independent author, calculus-based, CC BY-SA, one book for most of physics). An entry it has only in part or not at all says so | Claude |
 | 2026-12-22 | The map opens grouped by topic while there are fewer than four subjects | Claude |
+| 2026-12-22 | Quality of an oscillator: the width is measured at half the largest energy, where the two sources differ; the page says so (`VERIFICATION.md`) | Claude |
+| 2026-12-22 | Batches of equations go live once their checks pass, without a preview to approve, until the set is comprehensive. The records stay separate from the pages and the map, so that those can change later | Owner |

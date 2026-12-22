@@ -20,6 +20,14 @@ export const SUBJECTS: Subject[] = [
     ],
   },
   {
+    id: "waves", name: "Oscillations and waves", short: "Waves",
+    topics: [
+      { id: "oscillations", name: "Oscillations" },
+      { id: "waves", name: "Waves" },
+      { id: "sound", name: "Sound" },
+    ],
+  },
+  {
     id: "relativity", name: "Relativity", short: "Relativity",
     topics: [{ id: "special-relativity", name: "Special relativity" }],
   },

@@ -10,4 +10,8 @@ export const CONSTANTS: Constant[] = [
     id: "c", name: "Speed of light in vacuum", value: 299792458, unit: "m/s", exact: true,
     ref: "codata-2022", where: "Line \"speed of light in vacuum\"",
   },
+  {
+    id: "R", name: "Molar gas constant", value: 8.314462618, unit: "J/mol/K", exact: true,
+    printed: "8.314 462 618...", ref: "codata-2022", where: "Line \"molar gas constant\"",
+  },
 ];

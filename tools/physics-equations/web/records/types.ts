@@ -38,6 +38,7 @@ export type SymbolUse = {
   exclusiveMin?: boolean;
   exclusiveMax?: boolean;
   warnBelow?: { value: number; text: string }; // SI value below which the formula stops holding, and what to say then
+  whole?: "any" | "odd"; // counts something: only whole numbers, or only odd ones, have a meaning here
   noSolve?: string; // why this symbol cannot be the unknown
 };
 

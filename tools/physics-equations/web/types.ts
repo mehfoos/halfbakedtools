@@ -21,5 +21,6 @@ export const EVAL_FUNCTIONS = ["sqrt", "sin", "cos", "tan", "asin", "acos", "ata
  *  They can be printed and dimension-checked, never evaluated or solved.
  *  deriv(y, x): derivative of y with respect to x.   diff(x): the differential dx.
  *  vec(x): a vector.   unit(x): a unit vector.   mag(x): the magnitude |x|.   dot(a, b): scalar product.   cross(a, b): vector product.
+ *  deriv2(y, x): second derivative of y with respect to x.   pderiv2(y, x): the same, as a partial derivative.
  *  integral(f, x) or integral(f, x, a, b): integral of f with respect to x, optionally from a to b. */
-export const DISPLAY_FUNCTIONS = ["deriv", "diff", "vec", "unit", "mag", "dot", "cross", "integral"] as const;
+export const DISPLAY_FUNCTIONS = ["deriv", "diff", "vec", "unit", "mag", "dot", "cross", "integral", "deriv2", "pderiv2"] as const;

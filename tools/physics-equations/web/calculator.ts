@@ -148,6 +148,12 @@ export function compute(d: CalcData, e: Entry, st: CalcState): Computed {
   }
 }
 
+/** What to say about a value of a symbol that counts something, or "" when it is fine. */
+export function wholeWarning(e: Entry, name: string, v: number): string {
+  const w = e.symbols[name]?.whole, near = Math.round(v), whole = Math.abs(v - near) < 1e-6;
+  return !w || (whole && (w === "any" || Math.abs(near) % 2 === 1)) ? "" : `${plainSym(name)} should be ${w === "odd" ? "an odd whole number (1, 3, 5, …)" : "a whole number"} here.`;
+}
+
 export function rangeWarnings(e: Entry, st: CalcState, env: Record<string, number>): string[] {
   const out: string[] = [];
   for (const [name, v] of Object.entries(env)) {
@@ -157,6 +163,8 @@ export function rangeWarnings(e: Entry, st: CalcState, env: Record<string, numbe
     if (u.min !== undefined && (u.exclusiveMin ? v <= u.min : v < u.min)) out.push(`${plainSym(name)} should be ${u.exclusiveMin ? "more than" : "at least"} ${withUnit(fromSIValue(u.min, unit), unit)} here.`);
     if (u.max !== undefined && (u.exclusiveMax ? v >= u.max : v > u.max)) out.push(`${plainSym(name)} should be ${u.exclusiveMax ? "less than" : "at most"} ${withUnit(fromSIValue(u.max, unit), unit)} here.`);
     if (u.warnBelow && v < u.warnBelow.value && !(u.min !== undefined && v < u.min)) out.push(`${plainSym(name)}: ${u.warnBelow.text}`);
+    const w = wholeWarning(e, name, v);
+    if (w) out.push(w);
   }
   return out;
 }
@@ -418,6 +426,8 @@ function calculator(d: CalcData, root: HTMLElement, st: CalcState, changed: () =
     if (res) {
       const limit = e.symbols[st.unknown].warnBelow, low = limit && res.roots.some((r) => r.value < limit.value);
       const warns = [...rangeWarnings(e, st, comp.env), ...(low ? [`${plainSym(st.unknown)}: ${limit.text}`] : [])];
+      const odd = res.roots.length ? res.roots.map((r) => wholeWarning(e, st.unknown, r.value)) : [];
+      if (odd.length && odd.every(Boolean)) warns.push(`${odd[0]} With these numbers no such value fits exactly.`);
       if (warns.length) html += `<p class="pe-warn">${warns.map(esc).join(" ")}</p>`;
       if (res.roots.length) {
         const iso = res.isolation;

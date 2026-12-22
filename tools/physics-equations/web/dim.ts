@@ -44,6 +44,9 @@ export class DimError extends Error {}
 
 const NEEDS_DIMLESS_ARG = ["sin", "cos", "tan", "asin", "acos", "atan", "exp", "ln", "log10"];
 
+// Zero has every dimension: "… = 0" and "0 + x" make sense for any quantity.
+const isZero = (n: Node): boolean => n.t === "num" && n.v === 0;
+
 export function dimOf(n: Node, dims: Record<string, Dim>): Dim {
   switch (n.t) {
     case "num": return DIMLESS;
@@ -61,7 +64,8 @@ export function dimOf(n: Node, dims: Record<string, Dim>): Dim {
         case "*": return dimMul(a, b);
         case "/": return dimDiv(a, b);
         default:
-          if (!dimEq(a, b)) {
+          if (isZero(n.l)) return b;
+          if (!isZero(n.r) && !dimEq(a, b)) {
             const verb = n.op === "+" ? "added together" : "subtracted";
             throw new DimError(
               `Two quantities with different dimensions cannot be ${verb}: one is ${dimToString(a)} and the other is ${dimToString(b)}.`,
@@ -105,6 +109,8 @@ function callDim(n: Extract<Node, { t: "call" }>, dims: Record<string, Dim>): Di
   }
   switch (n.fn) {
     case "sqrt": return dimPow(first, 0.5);
+    case "deriv2":
+    case "pderiv2": return dimDiv(first, dimPow(a[1] ?? DIMLESS, 2));
     case "deriv": return dimDiv(first, a[1] ?? DIMLESS);
     case "unit": return DIMLESS;
     case "dot":
@@ -132,7 +138,8 @@ export function checkEquation(
   try {
     const l = dimOf(eq.lhs, dims);
     const r = dimOf(eq.rhs, dims);
-    if (!dimEq(l, r)) {
+    if (isZero(eq.lhs)) return { ok: true, dim: r };
+    if (!isZero(eq.rhs) && !dimEq(l, r)) {
       return {
         ok: false,
         message: `The two sides have different dimensions: the left is ${dimToString(l)}, the right is ${dimToString(r)}.`,

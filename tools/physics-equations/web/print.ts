@@ -123,6 +123,7 @@ export const symbolMathML = (name: string): string => buildSymbol(name).mml;
 const INVISIBLE_TIMES = "<mo>&#x2062;</mo>";
 const APPLY = "<mo>&#x2061;</mo>";
 const DIFF_D: Piece = { tex: "\\mathrm{d}", mml: '<mi mathvariant="normal">d</mi>' };
+const DIFF_PARTIAL: Piece = { tex: "\\partial", mml: "<mo>∂</mo>" };
 
 const tall = (s: string) => /\\(frac|int|sqrt)/.test(s);
 const paren = (r: Piece): Piece => ({
@@ -301,6 +302,8 @@ class Printer {
         }
         break;
       case "deriv": if (a.length === 2) return this.deriv(a[0], a[1]); break;
+      case "deriv2":
+      case "pderiv2": if (a.length === 2) return this.second(a[0], a[1], n.fn === "pderiv2" ? DIFF_PARTIAL : DIFF_D); break;
       case "integral": if (a.length === 2 || a.length === 4) return this.integral(a); break;
       default:
         if (one && PLAIN_FN[n.fn]) return this.apply(PLAIN_FN[n.fn], this.go(a[0]));
@@ -329,6 +332,15 @@ class Printer {
       tex: `\\frac{${DIFF_D.tex}}{${dx.tex}}\\left(${yr.tex}\\right)`,
       mml: row(`<mfrac>${DIFF_D.mml}${dx.mml}</mfrac>`, paren(yr).mml),
       k: "prod",
+    };
+  }
+
+  second(y: Node, x: Node, d: Piece): R {
+    const yr = this.operand(this.go(y)), xr = this.operand(this.go(x));
+    return {
+      tex: `\\frac{${d.tex.trim()}^{2} ${yr.tex}}{${d.tex} ${xr.tex}^{2}}`,
+      mml: `<mfrac>${row(`<msup>${d.mml}<mn>2</mn></msup>`, yr.mml)}${row(d.mml, `<msup>${xr.mml}<mn>2</mn></msup>`)}</mfrac>`,
+      k: "frac",
     };
   }
 

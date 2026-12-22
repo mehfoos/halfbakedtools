@@ -11,11 +11,15 @@ import { COLLISIONS } from "./records/collisions.ts";
 import { ROTATION } from "./records/rotation.ts";
 import { ELASTICITY } from "./records/elasticity.ts";
 import { FLUIDS } from "./records/fluids.ts";
+import { OSCILLATIONS } from "./records/oscillations.ts";
+import { WAVES } from "./records/waves.ts";
+import { SOUND } from "./records/sound.ts";
 import { QUANTITIES as QUANTITIES_BASIC } from "./records/quantities.ts";
 import { QUANTITIES_FORCES } from "./records/quantities-forces.ts";
 import { QUANTITIES_ENERGY } from "./records/quantities-energy.ts";
 import { QUANTITIES_ROTATION } from "./records/quantities-rotation.ts";
 import { SECOND_ABSENT, SECOND_AGREES, SECOND_DATE, SECOND_PARTLY, SECOND_REF } from "./records/second-source.ts";
+import { QUANTITIES_WAVES } from "./records/quantities-waves.ts";
 import type { Quantity } from "./records/types.ts";
 
 export type * from "./records/types.ts";
@@ -34,8 +38,8 @@ function secondSource(id: string): Checks {
 }
 
 export const ENTRIES: Entry[] = [
-  ...MECHANICS, ...MOTION, ...FORCES, ...ENERGY, ...COLLISIONS, ...ROTATION, ...ELASTICITY, ...FLUIDS, ...ORBITS, ...RELATIVITY,
+  ...MECHANICS, ...MOTION, ...FORCES, ...ENERGY, ...COLLISIONS, ...ROTATION, ...ELASTICITY, ...FLUIDS, ...ORBITS, ...OSCILLATIONS, ...WAVES, ...SOUND, ...RELATIVITY,
 ].map((e) => ({ ...e, checks: { ...e.checks, ...secondSource(e.id) } }));
-export const QUANTITIES: Quantity[] = [...QUANTITIES_BASIC, ...QUANTITIES_FORCES, ...QUANTITIES_ENERGY, ...QUANTITIES_ROTATION];
+export const QUANTITIES: Quantity[] = [...QUANTITIES_BASIC, ...QUANTITIES_FORCES, ...QUANTITIES_ENERGY, ...QUANTITIES_ROTATION, ...QUANTITIES_WAVES];
 
 export const byId = <T extends { id: string }>(list: T[]): Record<string, T> => Object.fromEntries(list.map((x) => [x.id, x]));

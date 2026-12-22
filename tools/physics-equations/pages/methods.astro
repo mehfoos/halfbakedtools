@@ -49,7 +49,7 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
   <h2>Data</h2>
   <p>Each equation is one record, typed by hand from its source: the formula, the meaning of each symbol, the conditions, what it follows from, and a worked example where the source has one that uses the equation in a single step. The formula is typed once. The page, the calculator, the graph, the map and the checks are all made from it.</p>
   <ul class="prose">
-    <li>Mechanics and gravitation: <i>University Physics Volume 1</i> <Fragment set:html={cite("openstax-up1")} />.</li>
+    <li>Mechanics, gravitation, oscillations, waves and sound: <i>University Physics Volume 1</i> <Fragment set:html={cite("openstax-up1")} />.</li>
     <li>Special relativity: <i>University Physics Volume 3</i> <Fragment set:html={cite("openstax-up3")} />.</li>
     <li>Constants, and the standard acceleration of gravity: CODATA 2022 <Fragment set:html={cite("codata-2022")} />.</li>
   </ul>
@@ -102,17 +102,17 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
     <thead><tr><th scope="col">Check</th><th scope="col">What it means</th><th scope="col" class="num">Pass</th><th scope="col" class="num">Not yet checked</th><th scope="col" class="num">Not confirmed</th><th scope="col" class="num">Does not apply</th></tr></thead>
     <tbody>{tally.map((t) => <tr><th scope="row">{t.name}</th><td>{what[t.name]}</td><td class="num">{t.pass}</td><td class="num">{t.todo}</td><td class="num">{t.gap}</td><td class="num">{t.na}</td></tr>)}</tbody>
   </table></div>
-  <p>The second source is B. Crowell's <em>Simple Nature</em> <Fragment set:html={cite("crowell-sn")} />. The comparison, on 22 December 2026, found no entry whose formula or conditions contradict it. {second.pass} of the {ENTRIES.length} equations are stated there too. {second.gap} are there only in part or not at all, and each of their pages says which.</p>
-  <p>The second readings, on 21 and 22 December 2026, found no wrong formula or example value. They did find two conditions to correct (the formula for gravity from Earth's mass does not hold inside Earth; centripetal acceleration is not limited to constant speed) and several links and notes. All were corrected. The list is in the tool's <a href="https://github.com/mehfoos/halfbakedtools/blob/main/tools/physics-equations/VERIFICATION.md">verification log</a>.</p>
+  <p>The second source is B. Crowell's <em>Simple Nature</em> <Fragment set:html={cite("crowell-sn")} />. The comparison, on 22 December 2026, found no entry whose formula contradicts it. In one case the two books differ on a meaning: where to measure the width behind the <a href={entryUrl("quality-factor")}>quality of an oscillator</a>. {second.pass} of the {ENTRIES.length} equations are stated there too. {second.gap} are there only in part or not at all, and each of their pages says which.</p>
+  <p>The second readings, on 21 and 22 December 2026, found no wrong formula or example value. They did find two conditions to correct (the formula for gravity from Earth's mass does not hold inside Earth; centripetal acceleration is not limited to constant speed) and several links, notes and wordings. All were corrected. The list is in the tool's <a href="https://github.com/mehfoos/halfbakedtools/blob/main/tools/physics-equations/VERIFICATION.md">verification log</a>.</p>
   <Caveat kind="unverified">Both readings and the comparison with the second source were made by AI models. No person has read the entries against the sources line by line.</Caveat>
 
   <h2>Limitations</h2>
   <ul class="prose">
-    <li>The set covers {SUBJECTS.filter((s) => ENTRIES.some((e) => e.subject === s.id)).map((s) => s.name.toLowerCase()).join(" and ")} only, and not all of either.</li>
+    <li>The set covers {SUBJECTS.filter((s) => ENTRIES.some((e) => e.subject === s.id)).map((s) => s.name.toLowerCase()).join("; ")}. It does not have every equation of any of them, and the other areas of physics are still missing.</li>
     <li>A link shows how this source gets to an equation. Other books may take another route.</li>
     <li>Agreement with the source shows that an entry was copied and worked correctly, not that the source is right.</li>
   </ul>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>22 December 2026:</strong> the rest of mechanics, more of special relativity, and a comparison with a second source.</li><li><strong>21 December 2026:</strong> first version.</li></ul>
+  <ul class="prose small"><li><strong>22 December 2026:</strong> oscillations, waves and sound; the rest of mechanics, more of special relativity, and a comparison with a second source.</li><li><strong>21 December 2026:</strong> first version.</li></ul>
 </ToolLayout>
