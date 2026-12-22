@@ -32,7 +32,7 @@ export const WIDTH_MAX = 100;
 export const STROKES_MAX = 200, STROKE_NUMBERS_MAX = 20000;
 
 /** The two font measurements needed to lay text out (pdf-lib's fonts provide them). */
-export type Measurer = { widthOfTextAtSize(text: string, size: number): number; heightAtSize(size: number, options?: { descender?: boolean }): number };
+export type Measurer = { widthOfTextAtSize(text: string, size: number): number; heightAtSize(size: number, options?: { descender?: boolean; text?: string }): number };
 /** The part of the page that is displayed (its crop box), in the PDF's own coordinates. */
 export type Box = { x: number; y: number; width: number; height: number };
 export type Quarter = 0 | 90 | 180 | 270;
@@ -72,13 +72,15 @@ export function turn(dx: number, dy: number, deg: number): { dx: number; dy: num
 }
 
 /** Width and height of a text mark's box, its lines (wrapped to the box's width if it has one), how far below the
- *  top of a line its baseline sits, and whether the lines run below a box of set height. */
-export function textBox(m: TextMark, font: Measurer): { w: number; h: number; ascent: number; lines: string[]; over: boolean } {
+ *  top of a line its baseline sits, how far apart the lines are, and whether the lines run below a box of set height. */
+export function textBox(m: TextMark, font: Measurer): { w: number; h: number; ascent: number; step: number; lines: string[]; over: boolean } {
   const lines = m.w ? wrapText(m.text, (s) => font.widthOfTextAtSize(s, m.size), m.w) : m.text.split("\n");
-  const tall = lines.length * m.size * LINE_HEIGHT;
+  // the height of the fonts this text uses, so tall scripts (Burmese, Tibetan, Nastaliq) don't run into the line above
+  const text = m.text.replace(/\n/g, " "), step = Math.max(m.size * LINE_HEIGHT, font.heightAtSize(m.size, { text }));
+  const tall = lines.length * step;
   return {
     w: m.w ?? Math.max(1, ...lines.map((l) => font.widthOfTextAtSize(l, m.size))),
-    h: m.h ?? tall, ascent: font.heightAtSize(m.size, { descender: false }), lines, over: m.h !== undefined && tall > m.h + 0.01,
+    h: m.h ?? tall, ascent: font.heightAtSize(m.size, { descender: false, text }), step, lines, over: m.h !== undefined && tall > m.h + 0.01,
   };
 }
 
@@ -90,7 +92,7 @@ export function placeText(m: TextMark, font: Measurer, box: Box, rotation: Quart
     angle: rotation - m.rotate,
     lines: t.lines.map((text, i) => {
       const k = m.align === "center" ? 0.5 : m.align === "right" ? 1 : 0, dx = k ? (t.w - font.widthOfTextAtSize(text, m.size)) * k : 0;
-      const o = turn(dx, t.ascent + i * m.size * LINE_HEIGHT, m.rotate);   // start of this line's baseline, as displayed
+      const o = turn(dx, t.ascent + i * t.step, m.rotate);   // start of this line's baseline, as displayed
       return { text, ...toUser(m.x + o.dx, m.y + o.dy, box, rotation) };
     }),
   };

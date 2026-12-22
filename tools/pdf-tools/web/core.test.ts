@@ -348,7 +348,7 @@ test("marks: base view and turned view convert both ways", () => {
 const FONT = { widthOfTextAtSize: (t: string, s: number) => t.length * s * 0.5, heightAtSize: (s: number) => s * 0.7 };
 const T: TextMark = { type: "text", x: 20, y: 30, rotate: 0, text: "ab\nabcd", size: 10, color: "#ff0000", font: "sans", bold: false };
 test("marks: text is laid out line by line from its top-left corner", () => {
-  assert.deepEqual(textBox(T, FONT), { w: 20, h: 24, ascent: 7, lines: ["ab", "abcd"], over: false });
+  assert.deepEqual(textBox(T, FONT), { w: 20, h: 24, ascent: 7, step: 12, lines: ["ab", "abcd"], over: false });
   const p = placeText(T, FONT, BOX, 0);
   assert.equal(p.angle, 0);
   assert.deepEqual(p.lines, [{ text: "ab", x: 20, y: 300 - 37 }, { text: "abcd", x: 20, y: 300 - 49 }]);
@@ -1086,7 +1086,7 @@ test("own font: a WOFF file is unpacked to the plain font; WOFF 2 is refused wit
 import { NOTO_FILES, notoId } from "./notofiles.ts";
 import { notoFilesFor, notoMissing, notoFace, notoLibrary, loadCjkIndex, hanStyleFor, notoOrder, arabicStyleFor } from "./noto.ts";
 import { CJK_FILES } from "./cjkfiles.ts";
-const fsNoto = async (id: string, weight: 400 | 700 = 400) => { const fam = id.match(/^(noto-nastaliq-urdu|noto-sans(?:-(?:sc|tc|jp|kr|malayalam|arabic|hebrew|devanagari|bengali|gurmukhi|tamil|telugu|kannada|thai))?)-/)![1]; return new Uint8Array(readFileSync(new URL(`../../../node_modules/@fontsource/${fam}/files/${id}-${weight}-normal.woff`, import.meta.url))); };
+const fsNoto = async (id: string, weight: 400 | 700 = 400) => { const fam = id.match(/^(noto-nastaliq-urdu|noto-serif-tibetan|noto-sans(?:-(?:sc|tc|jp|kr|malayalam|arabic|hebrew|devanagari|bengali|gurmukhi|tamil|telugu|kannada|thai|gujarati|oriya|sinhala|lao|khmer|myanmar|georgian|armenian|ethiopic))?)-/)![1]; return new Uint8Array(readFileSync(new URL(`../../../node_modules/@fontsource/${fam}/files/${id}-${weight}-normal.woff`, import.meta.url))); };
 test("noto: the list of shipped files matches the installed packages' coverage", () => {
   for (const f of NOTO_FILES) {
     const u = JSON.parse(readFileSync(new URL(`../../../node_modules/@fontsource/${f.family}/unicode.json`, import.meta.url), "utf8")) as Record<string, string>;
@@ -1738,4 +1738,41 @@ test("look scanned: the scanner edge is a thin border, dark or light as chosen, 
   }
   const none = white(); scanPixels(none, w, h, pageLook(scanOptions({ strength: 0, tilt: 0, edge: "none" }), 0), "grey", 150);
   assert.ok(none.every((v) => v === 255));
+});
+
+// ---- more scripts ----
+import { breakable } from "./textpdf.ts";
+const NEW_SCRIPTS: [string, string, string][] = [
+  ["Gujarati", "નમસ્તે દુનિયા ક્ષત્રિય", "noto-sans-gujarati"], ["Odia", "ନମସ୍କାର ଓଡ଼ିଆ କ୍ଷେତ୍ର", "noto-sans-oriya"], ["Sinhala", "ආයුබෝවන් ශ්‍රී ලංකා", "noto-sans-sinhala"], ["Lao", "ສະບາຍດີຊາວໂລກ", "noto-sans-lao"], ["Khmer", "សួស្តីពិភពលោក", "noto-sans-khmer"],
+  ["Burmese", "မင်္ဂလာပါကမ္ဘာလောက", "noto-sans-myanmar"], ["Tibetan", "བཀྲ་ཤིས་བདེ་ལེགས།", "noto-serif-tibetan"], ["Georgian", "გამარჯობა მსოფლიო", "noto-sans-georgian"], ["Armenian", "Բարեւ աշխարհ։", "noto-sans-armenian"], ["Amharic", "ሰላም ለዓለም።", "noto-sans-ethiopic"],
+];
+test("noto: Gujarati, Odia, Sinhala, Lao, Khmer, Burmese, Tibetan, Georgian, Armenian and Ethiopic each use their own font, regular and bold", async () => {
+  const lib = notoLibrary(fsNoto);
+  for (const [name, text, family] of NEW_SCRIPTS) for (const bold of [false, true]) {
+    assert.deepEqual(notoMissing(text), [], name);
+    assert.deepEqual(notoFilesFor(text).map((f) => f.family).filter((f) => f !== "noto-sans"), [family], name);
+    const doc = await PDFDocument.create(), face = notoFace(doc, lib, "auto", bold); await face.prepare!(text);
+    assert.deepEqual(face.missing(text), [], name);
+    face.draw(doc.addPage([400, 100]), text, { x: 10, y: 40, size: 20, color: { r: 0, g: 0, b: 0 }, rotate: 0, opacity: 1 });
+    const back = await PDFDocument.load(await doc.save()), used = back.context.enumerateIndirectObjects().map(([, o]) => (o as { get?: (n: PDFName) => unknown }).get?.(PDFName.of("BaseFont"))?.toString() ?? "").filter((n) => /Noto/.test(n));
+    assert.ok(used.length > 0 && used.every((n) => (bold ? /Bold/ : /Regular/).test(n)), `${name}: ${used.join(" ")}`);
+  }
+});
+
+test("wrapping: scripts written without spaces break between words, and never inside a letter with its marks", () => {
+  const graphemes = (s: string) => [...new Intl.Segmenter("th", { granularity: "grapheme" }).segment(s)].map((g) => g.index), m = (s: string) => s.length;
+  for (const t of ["ສະບາຍດີຊາວໂລກ", "សួស្តីពិភពលោក", "မင်္ဂလာပါကမ္ဘာလောက", "བཀྲ་ཤིས་བདེ་ལེགས།", "สวัสดีชาวโลก"]) {
+    const parts = breakable(t); assert.equal(parts.join(""), t); assert.ok(parts.length > 1, t);
+    for (const width of [9, 5, 2]) { const lines = wrapText(t, m, width); assert.equal(lines.join(""), t); let at = 0; for (const l of lines) { assert.ok(graphemes(t).includes(at), `${t} cut inside a letter at ${at}`); at += l.length; } }
+  }
+  assert.deepEqual(breakable("สวัสดี (ชาวโลก)!").join("|").includes("|)"), false, "punctuation stays with the word before");
+  assert.deepEqual(wrapText("aaa bbb-ccc", m, 7), ["aaa", "bbb-ccc"], "other scripts still break at spaces only");
+});
+
+test("noto: lines of tall scripts are spaced by the fonts the text uses, whatever else is loaded", async () => {
+  const face = notoFace(await PDFDocument.create(), notoLibrary(fsNoto)), mark = (text: string) => ({ type: "text" as const, x: 0, y: 0, rotate: 0, text, size: 10, color: "#000000", font: "noto" as const, bold: false });
+  await face.prepare!("Hello"); const before = textBox(mark("Hello\nthere"), face);
+  await face.prepare!("བོད་སྐད་"); const tall = textBox(mark("བོད་སྐད་\nབོད་སྐད་"), face);
+  assert.ok(tall.step > 25, String(tall.step)); assert.equal(tall.h, 2 * tall.step);
+  assert.deepEqual(textBox(mark("Hello\nthere"), face), before, "text in another alphabet keeps its own spacing and place");
 });

@@ -183,7 +183,8 @@ Test with pdf-lib-generated fixtures in Node where possible; pixel work needs th
       numbers, postcodes, card numbers); searching scans by reading them first; keeping the text of a redacted page
       as text outside the areas (needs exact letter positions and a content rewrite, with a check that nothing
       under an area survives); screen-reader tags on the pages that are kept (all tasks drop them today).
-- [ ] More scripts for added text: embed a font with `@pdf-lib/fontkit`, served from this site, licence checked.
+- [x] More scripts for added text (2026-11-19; Gujarati, Odia, Sinhala, Lao, Khmer, Burmese, Tibetan, Georgian, Armenian
+      and Ethiopic 2026-12-22).
 - [ ] Resize handles and on-canvas typing for text; touch gestures; keyboard-only editing checked.
 - [ ] Shapes, lines, highlights, tick/cross marks; a freehand signature pad.
 - [ ] Show additions in the small page previews.
