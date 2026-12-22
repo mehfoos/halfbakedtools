@@ -206,7 +206,7 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
     if (isNew) defs.push(d); else defs[editing!] = d;
     close();
     send();
-    say(isNew ? `Added ${d.name}. It is in the signal lists of Plots and Convert as "Calculated · ${d.name}".`
+    say(isNew ? `Added ${d.name}. It is in the signal lists of Plots and Convert, under "Calculated".`
       : `Saved ${d.name}.${old && old.name !== d.name ? ` It was called ${old.name}: plots and formulas that used that name need the new one.` : ""}`);
   }
 
@@ -214,10 +214,9 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
 
   function renderPick(): void {
     const editingName = editing !== null && editing >= 0 ? defs[editing].name : null;
-    $("calcPickNote").textContent = renderPicker($("calcPickList"), search.value, insert, () => false);
-    if (editingName) $("calcPickList").querySelectorAll<HTMLButtonElement>("button.sigitem").forEach((b) => {
-      if (b.textContent?.startsWith(`Calculated · ${editingName}`)) b.disabled = true;
-    });
+    // A calculated signal cannot use itself: its own entry is shown but cannot be picked.
+    $("calcPickNote").textContent = renderPicker($("calcPickList"), search.value, insert, () => false,
+      (e) => editingName !== null && e.msg.file === CALC_FILE && e.sig.name === editingName);
   }
 
   function refFor(e: SigEntry): string {
@@ -284,13 +283,12 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
       if (first) { ev.preventDefault(); first.focus(); }
     } else if (ev.key === "Enter" && (ev.ctrlKey || ev.metaKey)) { ev.preventDefault(); save(); }
   });
+  // Up and down move within the list (ui-signals.ts); up from its first button, or Escape, goes back to the formula.
   $("calcPickList").addEventListener("keydown", (ev) => {
-    const items = [...$("calcPickList").querySelectorAll<HTMLButtonElement>("button.sigitem:not([disabled])")];
+    const items = [...$("calcPickList").querySelectorAll<HTMLButtonElement>("button.ghead, button.sigitem:not([disabled])")];
     const k = items.indexOf(document.activeElement as HTMLButtonElement);
     if (k < 0) return;
-    if (ev.key === "ArrowDown" && k + 1 < items.length) { ev.preventDefault(); items[k + 1].focus(); }
-    else if (ev.key === "ArrowUp") { ev.preventDefault(); (k > 0 ? items[k - 1] : formula).focus(); }
-    else if (ev.key === "Escape") { ev.preventDefault(); formula.focus(); }
+    if ((ev.key === "ArrowUp" && k === 0) || ev.key === "Escape") { ev.preventDefault(); formula.focus(); }
   });
   search.addEventListener("input", renderPick);
   onCatalogue(() => {

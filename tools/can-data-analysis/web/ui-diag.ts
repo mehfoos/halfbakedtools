@@ -32,6 +32,10 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
   let result: { files: FileDiag[]; spn: Map<number, SpnName[]> } | null = null;
   let table = new FaultTextTable();
   let problems: FaultTextProblem[] = [];
+  // The per-identifier tables are closed until the visitor opens one (kept open across new results); "Only rows with
+  // gaps" applies to all of them.
+  const openIds = new Set<string>();
+  let gapsOnly = false;
 
   const offsets = () => { const o: Record<number, number> = {}; for (const f of app.logs()) o[f.id] = f.offset; return o; };
   const num = (id: string): number | null => { const v = ($(id) as HTMLInputElement).value.trim(); return v === "" ? null : Number(v); };
@@ -49,7 +53,18 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
     $("diagStatus").textContent = "Computing…";
     return null;
   }
+  /** The Settings heading's summary, so the settings can stay folded. */
+  function settingsNote(): void {
+    const v = (id: string) => ($(id) as HTMLInputElement).value.trim();
+    const parts = [`DM1 silence ${v("diagGap") || "NA"} s`, `gap cycle time × ${v("diagMult") || "NA"}`];
+    if (v("diagUserGap")) parts.push(`your gap ${v("diagUserGap")} s${($("diagUserOver") as HTMLInputElement).checked ? " everywhere" : ""}`);
+    parts.push(`bit rate ${v("diagRate") ? `${v("diagRate")} kbit/s` : "none"}`);
+    if (jAll.checked) parts.push("every channel read as J1939");
+    $("diagSetNote").textContent = parts.join(", ");
+  }
+
   function run(): void {
+    settingsNote();
     stale = false;
     const err = request();
     if (err) $("diagStatus").textContent = err;
@@ -57,7 +72,9 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
   $("diagRun").addEventListener("click", run);
   for (const id of ["diagGap", "diagMult", "diagUserGap", "diagUserOver", "diagRate"]) $(id).addEventListener("change", run);
   const jAll = $("diagJAll") as HTMLInputElement;
-  jAll.addEventListener("change", () => { setJ1939All(jAll.checked); });
+  jAll.addEventListener("change", () => { setJ1939All(jAll.checked); settingsNote(); });
+  for (const id of ["diagGap", "diagMult", "diagUserGap", "diagRate"]) $(id).addEventListener("input", settingsNote);
+  settingsNote();
 
   // ---------------------------------------------------------------- fault codes
 
@@ -87,11 +104,11 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
     const dm1 = result.files.reduce((n, f) => n + f.dm1, 0), dm2 = result.files.reduce((n, f) => n + f.dm2, 0);
     let h = `<h3>Fault codes (DM1 and DM2)</h3>`;
     if (!jch) {
-      h += `<p class="small">No channel is read as J1939, so DM1 and DM2 are not looked for. Tick "Read every channel as J1939" above, or open a J1939 database (Databases, Channels).</p>`;
+      h += `<p class="small">No channel is read as J1939, so DM1 and DM2 are not looked for. Tick "Read every channel as J1939" under Settings above, or open a J1939 database (Databases, Channels).</p>`;
       box.innerHTML = h;
       return;
     }
-    h += `<p class="small">${nf(dm1)} DM1 and ${nf(dm2)} DM2 messages on ${nf(jch)} J1939 ${jch === 1 ? "channel" : "channels"}. A code is active from the first DM1 of its source address that lists it until the first later DM1 from that address that does not; both ends are times of DM1 messages, and the change happened at or before them. A silence longer than the DM1 silence set above ends what is known.</p>`;
+    h += `<p class="small">${nf(dm1)} DM1 and ${nf(dm2)} DM2 messages on ${nf(jch)} J1939 ${jch === 1 ? "channel" : "channels"}. A code is active from the first DM1 of its source address that lists it until the first later DM1 from that address that does not; both ends are times of DM1 messages, and the change happened at or before them. A silence longer than the DM1 silence (under Settings) ends what is known.</p>`;
     if (!codes.length) h += `<p class="small">No fault code was listed in any DM1 or DM2 message.</p>`;
     else {
       h += `<div class="tablewrap"><table class="data small"><thead><tr>${several ? "<th scope=\"col\">File</th>" : ""}<th scope="col">Ch</th><th scope="col">Source</th><th scope="col">SPN</th><th scope="col">FMI</th><th scope="col">Words</th><th scope="col">Active (DM1)</th><th scope="col">Occurrence count as sent</th><th scope="col">Previously active (DM2)</th></tr></thead><tbody>`;
@@ -106,7 +123,7 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
     }
     // Lamps, silences, DM2 lists, unreadable messages, per source address.
     if (addrs.length) {
-      h += `<h3>By source address</h3><p class="small muted">Lamps are the raw 2-bit values as sent (status/flash), not interpreted. "No DM1 for …": the address sent no DM1 for longer than the DM1 silence set above, so nothing is known in between.</p>`;
+      h += `<h3>By source address</h3><p class="small muted">Lamps are the raw 2-bit values as sent (status/flash), not interpreted. "No DM1 for …": the address sent no DM1 for longer than the DM1 silence (under Settings), so nothing is known in between.</p>`;
       for (const { f, a } of addrs) h += addrHtml(f, a, several);
     }
     box.innerHTML = h;
@@ -153,13 +170,25 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
         const lenRows = hl.rows.filter((r) => r.lengthDiffers > 0);
         h += `<p class="small">Identifiers with no database entry: ${hl.noDbEntry.length ? hl.noDbEntry.slice(0, 200).map((r) => `channel ${r.ch} ${idText(r)} (${nf(r.count)})`).join(", ") + (hl.noDbEntry.length > 200 ? `, and ${nf(hl.noDbEntry.length - 200)} more` : "") : "none"}. Frames whose length differs from the database: ${lenRows.length ? lenRows.map((r) => `channel ${r.ch} ${idText(r)}: ${nf(r.lengthDiffers)} (database ${r.msg?.length} bytes; seen ${r.lengths.join(", ")})`).join("; ") : "none"}.</p>`;
       } else h += `<p class="small">No database is open, so lengths and unknown identifiers are not checked.</p>`;
-      const rows = hl.rows;
-      h += `<details class="small" open><summary>Frames per identifier, time between them, and gaps (${nf(rows.length)} rows)</summary><p>Gap rule: longer than the database cycle time × ${esc(($("diagMult") as HTMLInputElement).value)}${num("diagUserGap") !== null ? `, or longer than your ${esc(($("diagUserGap") as HTMLInputElement).value)} s${($("diagUserOver") as HTMLInputElement).checked ? " (yours used everywhere)" : " where no cycle time is given"}` : "; identifiers without a cycle time get no gap check unless you set a threshold"}. Each row says which rule applied.</p>
+      const all = hl.rows;
+      const withGaps = all.filter((r) => r.threshold && r.gapCount > 0);
+      const rows = gapsOnly ? withGaps : all;
+      const key = `${f.name}`;
+      const unchecked = all.filter((r) => !r.threshold).length;
+      h += `<details class="small idtable" data-key="${esc(key)}"${openIds.has(key) ? " open" : ""}><summary>Frames per identifier, time between them, and gaps <span class="summary-note">${plural(all.length, "identifier")}, ${nf(withGaps.length)} with gaps${unchecked ? `, ${nf(unchecked)} not checked (no cycle time or threshold)` : ""}</span></summary>
+        <p><label><input type="checkbox" class="gapsonly"${gapsOnly ? " checked" : ""} /> Only rows with gaps</label></p><p>Gap rule: longer than the database cycle time × ${esc(($("diagMult") as HTMLInputElement).value)}${num("diagUserGap") !== null ? `, or longer than your ${esc(($("diagUserGap") as HTMLInputElement).value)} s${($("diagUserOver") as HTMLInputElement).checked ? " (yours used everywhere)" : " where no cycle time is given"}` : "; identifiers without a cycle time get no gap check unless you set a threshold"}. Each row says which rule applied.</p>
         <div class="tablewrap"><table class="data"><thead><tr><th scope="col">Ch</th><th scope="col">Identifier</th><th scope="col">Message</th><th scope="col">Frames</th><th scope="col">Smallest</th><th scope="col">Mean</th><th scope="col">Largest</th><th scope="col">Gap threshold</th><th scope="col">Gaps</th></tr></thead><tbody>
         ${rows.slice(0, ROWS_SHOWN).map((r) => `<tr><td>${r.ch}</td><td class="mono">${idText(r)}</td><td>${esc(r.msg?.name ?? "")}</td><td>${nf(r.count)}${r.remote ? ` (${nf(r.remote)} remote)` : ""}</td><td>${dur(r.minNs)}</td><td>${dur(r.meanNs)}</td><td>${dur(r.maxNs)}</td><td>${r.threshold ? `${dur(r.threshold.ns)} (${r.threshold.from === "user" ? "yours" : `cycle time ${r.msg?.cycleTimeMs} ms`})` : "none"}</td><td>${r.threshold ? nf(r.gapCount) + (r.gaps.length ? `: ${r.gaps.slice(0, 3).map((g) => g.fromStart ? `from the start of the log to ${sec(g.to + f.shift)} s` : g.toEnd ? `${sec(g.from + f.shift)} s until the end of the log` : `${sec(g.from + f.shift)} to ${sec(g.to + f.shift)} s`).join("; ")}${r.gapCount > 3 ? "; …" : ""}` : "") : "not checked"}</td></tr>`).join("")}
-        </tbody></table></div>${rows.length > ROWS_SHOWN ? `<p>The first ${ROWS_SHOWN} rows are listed.</p>` : ""}</details>`;
+        </tbody></table></div>${rows.length > ROWS_SHOWN ? `<p>The first ${ROWS_SHOWN} rows are listed.</p>` : ""}${gapsOnly && !rows.length ? `<p>No identifier has a gap.</p>` : ""}</details>`;
     }
     box.innerHTML = h;
+    box.querySelectorAll<HTMLDetailsElement>("details.idtable").forEach((d) => d.addEventListener("toggle", () => { if (d.open) openIds.add(d.dataset.key!); else openIds.delete(d.dataset.key!); }));
+    box.querySelectorAll<HTMLInputElement>("input.gapsonly").forEach((b) => b.addEventListener("change", () => {
+      gapsOnly = b.checked;
+      const key = b.closest<HTMLElement>("details")?.dataset.key;
+      renderHealth();
+      (box.querySelector(`details.idtable[data-key="${CSS.escape(key ?? "")}"] input.gapsonly`) as HTMLElement | null)?.focus();
+    }));
   }
 
   // ---------------------------------------------------------------- fault text table

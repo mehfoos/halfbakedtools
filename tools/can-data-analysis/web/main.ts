@@ -16,11 +16,13 @@ import { initProjectPanel } from "./ui-project.ts";
 import { initPlots } from "./ui-plots.ts";
 import { initConvert } from "./ui-convert.ts";
 import { initDiag } from "./ui-diag.ts";
-import { setCatalogue } from "./ui-signals.ts";
+import { setCatalogue, timelineOf } from "./ui-signals.ts";
 import { initCalc } from "./ui-calc.ts";
 import type { CalcUi } from "./ui-calc.ts";
 import { jCellsFrame, jCellsSession, jLines, sessLines, sessSummary, sessDetail, renderClaims, fileJ1939Facts, fileOrphansHtml, SESSION_TYPE } from "./ui-j1939.ts";
 import { initCollapse } from "./ui-collapse.ts";
+import { initTips } from "./tip.ts";
+import { icon } from "./icons.ts";
 import { compileSearch, scopesText, SCOPES, EVENT_WORD } from "./search.ts";
 import type { Scope, SearchSpec } from "./search.ts";
 import { parseRowNumber, parseSeconds, parseClock } from "./goto.ts";
@@ -70,8 +72,8 @@ function addLogs(list: File[]): void {
     const el = document.createElement("li");
     el.className = "file";
     el.innerHTML = `
-      <div class="fhead"><button type="button" class="ftoggle" aria-expanded="true" aria-controls="fbody-${id}" title="Show or hide this file's details"><span class="tri" aria-hidden="true"></span><span class="fname"></span></button><span class="muted small fsize"></span><span class="small fbrief"></span><span class="grow"></span>
-        <button type="button" class="small fremove">Remove</button></div>
+      <div class="fhead"><button type="button" class="ftoggle" aria-expanded="true" aria-controls="fbody-${id}" data-tip="Show or hide this file's details"><span class="tri" aria-hidden="true">${icon("chevron")}</span><span class="fname"></span></button><span class="muted small fsize"></span><span class="small fbrief"></span><span class="grow"></span>
+        <button type="button" class="ibtn fremove" data-tip="Remove this file">${icon("close")}</button></div>
       <div class="fbody" id="fbody-${id}">
       <div class="frow"><label>Format <select class="ffmt"></select></label><span class="small muted fdet"></span></div>
       <div class="frow fprog"><progress max="1" value="0"></progress><span class="small fpct"></span>
@@ -124,11 +126,19 @@ function updateFilesNote(): void {
   const list = [...fileUis.values()];
   const frames = list.reduce((n, u) => n + (u.s?.frames ?? 0), 0);
   const reading = list.filter((u) => u.s?.status === "reading" || !u.s).length;
-  const bad = list.filter((u) => u.s && (u.s.status === "error" || u.s.status === "budget" || u.s.status === "unknown")).length;
-  $("filesNote").textContent = list.length
-    ? `${nf(list.length)} file${list.length > 1 ? "s" : ""}, ${nf(frames)} frames${reading ? `, ${nf(reading)} being read` : ""}${bad ? `, ${nf(bad)} needing attention` : ""}`
+  const bad = list.filter((u) => u.s && stoppedEarly(u.s)).length;
+  // A file that stopped early (or whose format is not known) shows a warning mark in the heading, so the section can be
+  // collapsed without hiding it.
+  const warn = bad ? `${nf(bad)} not read to the end or needing a format` : "";
+  $("filesNote").innerHTML = list.length
+    ? `${nf(list.length)} file${list.length > 1 ? "s" : ""}, ${nf(frames)} frames${reading ? `, ${nf(reading)} being read` : ""}${warn ? `, <span class="warnmark">${icon("warn")}${esc(warn)}</span>` : ""}`
     : "";
   $("fileListBar").hidden = list.length < 2;
+}
+
+/** The file was not read to its end, or its format is not known: its entry and the Files heading say so. */
+function stoppedEarly(s: FileSummary): boolean {
+  return s.status === "error" || s.status === "budget" || s.status === "cancelled" || s.status === "unknown";
 }
 
 /** One line for a file's collapsed entry: format, frames, and anything that needs attention. */
@@ -220,7 +230,7 @@ function fileUpdate(s: FileSummary): void {
     (d.querySelector(".summary-note") as HTMLElement).textContent = `${notes.length}`;
     (d.querySelector(".facts") as HTMLElement).innerHTML = notes.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   }
-  q(".fbrief").textContent = fileBrief(s);
+  q(".fbrief").innerHTML = stoppedEarly(s) ? `<span class="warnmark">${icon("warn")}<span class="sr-only">Needs attention: </span></span>${esc(fileBrief(s))}` : esc(fileBrief(s));
   updateFilesNote();
   if (!before || before.channels.join() !== s.channels.join() || before.format !== s.format) { dbPanel.channelsChanged(); projectPanel.update(); }
   const framesChanged = !before || before.frames !== s.frames || before.events.length !== s.events.length || before.status !== s.status || before.j1939.sessions !== s.j1939.sessions;
@@ -388,26 +398,27 @@ function monoCh(): number {
 function setGridClasses(): void {
   grid.className = `grid ${mode}${slots.length > 1 ? " merged" : ""}${timeMode === "abs" ? " abs" : ""}${jCols ? " j1939" : ""}`;
   const merged = slots.length > 1;
-  const tHead = timeMode === "abs" ? "Date and time" : timeMode === "delta" ? "Since previous (s)" : "Time (s)";
+  const tHead = timeMode === "abs" ? "Date and time" : timeMode === "delta" ? "Δt (s)" : "Time (s)";
+  const tTip = timeMode === "abs" ? "Date and time of the row, on the log's clock" : timeMode === "delta" ? "Since previous row: the time from the row before in this view" : "Time from the start of the recording";
   const abs = timeMode === "abs";
   const X: Col = ["c-x", `<span class="sr-only">Signals</span>`, undefined, "3ch", "3ch"];
-  const F: Col[] = merged ? [["c-f", "File", undefined, "12ch", "10ch"]] : [];
+  const F: Col[] = merged ? [["c-f", "File", "The file the row comes from; point at a name to read it in full", "12ch", "10ch"]] : [];
   const J: Col[] = jCols ? [
     ["c-pri num", "Pri", "J1939 priority (bits 28 to 26)", "3ch", null],
     ["c-pgn", "PGN", "J1939 parameter group number in hexadecimal; point at a value for its decimal form. * after it: the reserved bit (bit 25) is set, and how to read such a frame is not confirmed", "6ch", "6ch"],
-    ["c-da", "DA", "J1939 destination address (PDU1); \"global\" for 0xFF; – for PDU2, which has none", "6ch", "6ch"],
+    ["c-da", "DA", "J1939 destination address (PDU1) in hexadecimal; FF is the global address (all); – for PDU2, which has none", "3ch", "3ch"],
     ["c-sa", "SA", "J1939 source address", "3ch", "3ch"],
   ] : [];
   const M: Col = ["c-msg", "Message", "Message name from the databases; blank when no database defines it" + (jCols ? ". On J1939 channels, the J1939 meaning follows (DM1/DM2, requests, address claims, transport)" : ""), jCols ? "30ch" : "18ch", "14ch"];
   const cols: Col[] = mode === "chrono"
-    ? [X, ["c-t", tHead, undefined, abs ? "30ch" : "13ch", abs ? "28ch" : "11ch"], ...F, ["c-ch", "Ch", undefined, "4ch", "3ch"], ["c-id", "Identifier", undefined, "9ch", "9ch"], ...J, M,
+    ? [X, ["c-t", tHead, tTip, abs ? "30ch" : "13ch", abs ? "28ch" : "11ch"], ...F, ["c-ch", "Ch", "Channel", "4ch", "3ch"], ["c-id", "Identifier", "CAN identifier in hexadecimal: 3 digits for 11-bit, 8 for 29-bit", "9ch", "9ch"], ...J, M,
       ["c-dir", "Dir", "Rx or Tx; NA when the file does not say", "3ch", null], ["c-type", "Type", undefined, jCols ? "8ch" : "7ch", "6ch"],
       ["c-dlc", "DLC", "Length code as in the file", "3ch", null], ["c-len", "Len", "Number of data bytes", jCols ? "4ch" : "3ch", null], ["c-data", "Data (hex)", undefined, "minmax(24ch, 1fr)", "minmax(24ch, 1fr)"]]
     : [X, fixedTimeCol(), ...F, ["c-ch", "Ch", undefined, "4ch", "3ch"], ["c-id", "Identifier", undefined, "9ch", "9ch"], ...J, M, ["c-type", "Type", undefined, "7ch", "6ch"], ["c-dir", "Dir", undefined, "3ch", null],
       ["c-n num", "Count", undefined, "9ch", "7ch"],
       // With "Since previous row" chosen, the first column already is the time since the identifier's previous frame.
-      ...(timeMode === "delta" ? [] : [["c-since num", "Since previous (s)", "Time from this identifier's previous frame to its latest", "11ch", "10ch"] as Col]),
-      ["c-mean num", "Mean cycle (s)", undefined, "11ch", "10ch"], ["c-dlc", "DLC", undefined, "3ch", null], ["c-data", "Data (hex)", undefined, "minmax(24ch, 1fr)", "minmax(24ch, 1fr)"]];
+      ...(timeMode === "delta" ? [] : [["c-since num", "Δt (s)", "Since previous: the time from this identifier's previous frame to its latest", "11ch", "10ch"] as Col]),
+      ["c-mean num", "Mean cycle (s)", "The mean time between this identifier's frames up to the position", "11ch", "10ch"], ["c-dlc", "DLC", undefined, "3ch", null], ["c-data", "Data (hex)", undefined, "minmax(24ch, 1fr)", "minmax(24ch, 1fr)"]];
   const small = phone.matches;
   const shown = cols.filter((c) => (small ? c[4] : c[3]) !== null);
   // Widths are written in characters of the rows' monospace font and set in pixels, so that the heading (in the
@@ -417,9 +428,10 @@ function setGridClasses(): void {
   const chSum = shown.reduce((n, c) => n + Number(/^(?:minmax\()?(\d+)ch/.exec((small ? c[4] : c[3])!)?.[1] ?? 0), 0);
   grid.style.setProperty("--cols", widths.join(" "));
   grid.style.setProperty("--minw", `${Math.ceil((chSum + 4) * chPx + (shown.length - 1) * 10 + 16)}px`);
-  $("ghead").innerHTML = cols.map(([c, t, title]) => `<span role="columnheader" class="${c}"${title ? ` title="${esc(title)}"` : ""}>${t}</span>`).join("");
+  $("ghead").innerHTML = cols.map(([c, t, title]) => `<span role="columnheader" class="${c}"${title ? ` data-tip="${esc(title)}"` : ""}>${t}</span>`).join("");
   $("legend").hidden = mode !== "fixed";
   $("posSlider").hidden = mode !== "fixed";
+  $("posBar").hidden = mode !== "fixed";
   updateJ1939Bar();
 }
 
@@ -429,7 +441,7 @@ function setGridClasses(): void {
  */
 function fixedTimeCol(): Col {
   if (timeMode === "abs") return ["c-t", "Latest (date and time)", "Date and time of this identifier's last frame at or before the position", "30ch", "28ch"];
-  if (timeMode === "delta") return ["c-t num", "Since previous (s)", "Time from this identifier's previous frame to its last frame at or before the position", "13ch", "11ch"];
+  if (timeMode === "delta") return ["c-t num", "Δt (s)", "Since previous: the time from this identifier's previous frame to its last frame at or before the position", "13ch", "11ch"];
   return ["c-t", "Latest (s)", "Time of this identifier's last frame at or before the position", "13ch", "11ch"];
 }
 
@@ -497,7 +509,9 @@ function setCount(): void {
 
 // ---------------------------------------------------------------- virtual list
 
-const ROWH = 24;
+// Rows are taller on touch screens, so that the show-signals button in each is an easy target.
+const ROWH = window.matchMedia("(pointer: coarse)").matches ? 28 : 24;
+grid.style.setProperty("--rowh", `${ROWH}px`);
 const MAXH = 8_000_000; // keep the scroll height well under browsers' element-size limits; scrolling is scaled above it
 
 function geom() {
@@ -549,6 +563,8 @@ function timeText(t: number, ft: number, dt: number | null, slot: number, delta:
   return fmtSeconds(t);
 }
 const fileName = (slot: number) => esc(fileUis.get(slots[slot]?.fileId)?.file.name ?? "");
+/** The File column's cell: the name, cut to fit, with the full name on pointing. */
+const fileCell = (slot: number) => cell("c-f", fileName(slot), fileName(slot));
 const dirWord = (d: Dir | null) => (d === "rx" ? "Rx" : d === "tx" ? "Tx" : "NA");
 const typeWord = (t: FrameType | null) => (t ? TYPE_WORD[t] : "");
 const cell = (c: string, html: string, title?: string) => `<span role="gridcell" class="${c}"${title ? ` title="${title}"` : ""}>${html}</span>`;
@@ -569,7 +585,7 @@ function chronoRowHtml(r: number, row: RowOut | undefined): string {
   const merged = slots.length > 1;
   const x = row.ev ? cell("c-x", "") : discHtml(r, expanded.has(r), `row ${nf(r + 1)}`);
   const t = cell("c-t", timeText(row.t, row.ft, row.dt, row.slot, true));
-  const f = merged ? cell("c-f", fileName(row.slot)) : "";
+  const f = merged ? fileCell(row.slot) : "";
   const ch = cell("c-ch num", row.ch === null ? "NA" : String(row.ch));
   if (row.ev) return x + t + f + ch + cell("c-ev", `<span class="kw">Event: ${esc(EVENT_WORD[row.kind] ?? row.kind)}</span>${esc(row.text)}`, esc(row.text));
   if (row.ss && row.sess) {
@@ -594,7 +610,7 @@ function fixedRowHtml(x: FixedRow, i: number): string {
   const merged = slots.length > 1;
   const now = x.row === pos;
   const t = timeMode === "delta" ? cell("c-t num", x.since === null ? "first frame" : fmtSeconds(x.since)) : cell("c-t", timeText(x.t, x.ft, null, x.slot, false));
-  return (x.err ? cell("c-x", "") : discHtml(i, fixedExp.has(x.key), `identifier ${fmtId(x.id, x.ext)}`)) + t + (merged ? cell("c-f", fileName(x.slot)) : "") + cell("c-ch num", String(x.ch)) +
+  return (x.err ? cell("c-x", "") : discHtml(i, fixedExp.has(x.key), `identifier ${fmtId(x.id, x.ext)}`)) + t + (merged ? fileCell(x.slot) : "") + cell("c-ch num", String(x.ch)) +
     cell("c-id", (now ? "• " : "") + (x.err ? "error" : fmtId(x.id, x.ext)), now ? "The frame at the current position" : undefined) + (jCols ? jCellsFrame(x.id, x.ext && !x.err, isJRow(x.slot, x.ch)) : "") + msgHtml(x.msg, x.clash) +
     cell("c-type", TYPE_WORD[x.type]) + cell("c-dir", dirWord(x.dir)) + cell("c-n num", nf(x.count)) +
     (timeMode === "delta" ? "" : cell("c-since num", fmtSeconds(x.since))) + cell("c-mean num", fmtSeconds(x.mean)) +
@@ -714,7 +730,8 @@ function showDetail(): void {
   const d = $("detail");
   if (mode === "chrono") {
     const row = sel >= 0 ? cache.get(sel) : undefined;
-    if (!row) { if (sel < 0) d.innerHTML = `<p class="muted">Select a row to see all of it here. Arrow keys move the selection; Page Up and Page Down move by a screen; Enter shows or hides a frame's signals.</p>`; return; }
+    if (!row) { if (sel < 0) { d.innerHTML = `<p class="muted">Select a row to see all of it here. Keys are listed under the help button (?).</p>`; traceMark(null); } return; }
+    traceMark(slots[row.slot] ? { fileId: slots[row.slot].fileId, ft: row.ft } : null);
     const s = slots[row.slot];
     const abs = s && s.startMs !== null ? fmtDateTime(s.startMs, row.ft + s.offsetNs, s.utc) : "NA (the file gives no start time)";
     const head = `<p><strong>Row ${nf(sel + 1)} of ${nf(viewN)}</strong>${slots.length > 1 ? `, ${fileName(row.slot)}` : ""}: ${fmtSeconds(row.t)} s from start; ${esc(abs)}; ${row.dt === null ? "first row" : `${fmtSeconds(row.dt)} s after the row before`}.</p>`;
@@ -728,7 +745,8 @@ function showDetail(): void {
   } else {
     const x = fixedRows[fixedSel];
     const at = fixedAt ? `Position: row ${nf(pos + 1)} of ${nf(viewN)}, ${fmtSeconds(fixedAt.t)} s from start.` : "";
-    if (!x) { d.innerHTML = `<p>${at}</p><p class="muted">Select an identifier; Next and Previous of this identifier then jump between its frames. Left and right arrow keys step one frame; Enter shows or hides its signals.</p>`; return; }
+    traceMark(fixedAt && slots[fixedAt.slot] ? { fileId: slots[fixedAt.slot].fileId, ft: fixedAt.ft } : null);
+    if (!x) { d.innerHTML = `<p>${at}</p><p class="muted">Select an identifier; the Same ID buttons then jump between its frames. Keys are listed under the help button (?).</p>`; return; }
     d.innerHTML = `<p>${at}</p><p><strong>${x.err ? "Error frames" : `Identifier ${fmtId(x.id, x.ext)}`}</strong>${x.clash ? " (databases define it differently: nothing decoded until you choose)" : x.msg ? ` (${esc(x.msg)})` : ""}, channel ${x.ch}${slots.length > 1 ? `, ${fileName(x.slot)}` : ""}: ${nf(x.count)} frames so far; latest ${fmtSeconds(x.t)} s, ${x.data.length} data bytes${x.data.length ? `: <code>${dataHtml(x.data, x.changed)}</code>` : ""}${x.changed === null ? " (first frame, nothing to compare)" : ""}.</p>${x.err ? "" : detailButtons(x.row)}`;
     followLayout(x.err ? -1 : x.row);
   }
@@ -968,6 +986,30 @@ function clearFilter(): void {
 }
 
 // ---------------------------------------------------------------- find and go to
+
+/** The plots mark the trace's selected row (or the position); set once the Plots tab is set up. */
+let traceMarkTo: (m: { fileId: number; ft: number } | null) => void = () => {};
+function traceMark(m: { fileId: number; ft: number } | null): void { traceMarkTo(m); }
+
+/**
+ * From the plots: goes to the last row at or before time t of the plots' time line (all open files merged, as the
+ * trace's "All files, merged by time"). With one file shown alone, the trace uses that file's own times, so t is
+ * moved back by the shift that placed the file on the plots' line.
+ */
+function showInTrace(t: number): void {
+  selectTab(0);
+  $("tabs").scrollIntoView({ block: "start" });
+  if (!viewN) { gotoMsg("There are no rows in this view.", true); return; }
+  let tv = t;
+  if (slots.length === 1) {
+    const f = timelineOf().files.find((x) => x.fileId === slots[0].fileId);
+    if (!f) { gotoMsg("The file shown is not on the plots' time line.", true); return; }
+    tv = t - f.shift;
+  }
+  gotoCtx = { kind: "time", text: `${fmtSeconds(tv)} s (the time chosen on the plot)` };
+  send({ type: "goto", qid, t: tv });
+  gbody.focus({ preventScroll: true });
+}
 
 /** Moves to a row: selects it (in time order) or makes it the position (one row per identifier). */
 function goRow(row: number, key = -1): void {
@@ -1337,7 +1379,19 @@ document.addEventListener("keydown", (e) => {
   if (!($("findText") as HTMLInputElement).value.trim()) { $("findText").focus(); findStatus("Type what to find, then press Enter."); return; }
   runFind(e.shiftKey ? -1 : 1);
 });
-initCollapse([$("filesPanel"), $("dbPanel")]);
+initCollapse([$("filesPanel"), $("dbPanel"), $("projPanel")]);
+initTips();
+// "/" goes to the Find box while the trace has the focus (or nothing has), as in many viewers; Ctrl+F stays the
+// browser's own find.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || activeTab !== 0 || $("tracePanel").hidden) return;
+  const a = document.activeElement as HTMLElement | null;
+  if (a && a !== document.body && (!$("tracePanel").contains(a) || a.matches("input, select, textarea, [contenteditable]"))) return;
+  e.preventDefault();
+  const f = $("findText") as HTMLInputElement;
+  f.focus();
+  f.select();
+});
 $("pos").addEventListener("input", (e) => setPos(Number((e.target as HTMLInputElement).value)));
 $("fApply").addEventListener("click", applyFilter);
 $("fClear").addEventListener("click", clearFilter);
@@ -1432,7 +1486,8 @@ function requestCatalogue(): void {
   for (const u of fileUis.values()) offsets[u.id] = u.offset;
   send({ type: "catalogue", qid: ++catQid, offsets });
 }
-const plots = initPlots(app, requestCatalogue);
+const plots = initPlots(app, requestCatalogue, showInTrace);
+traceMarkTo = (m) => plots.setTraceMark(m);
 const convert = initConvert(app, () => plots.plotted(), requestCatalogue);
 const diag = initDiag(app, () => {
   const ids = [...fileUis.values()].map((u) => u.id);

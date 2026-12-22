@@ -327,3 +327,27 @@ test("auto limits come from the points that show: a view of only NA says so and 
   assert.equal(held.st.axes[0].empty, false);
   assert.ok(held.st.axes[0].min < 344 && held.st.axes[0].max > 344);
 });
+
+test("legend note (values at the cursors) is drawn after the name, on the next row when the plot is narrow", () => {
+  const sig = S("Speed", [0, 1, 2], [1, 2, 3], { unit: "km/h" });
+  const spec: PanelSpec = { axes: [{ id: "a", label: "Speed", unit: "km/h", side: "left", limits: "auto" }], signals: [{ series: sig, axis: "a", legendNote: "A 2 km/h   B 3 km/h   B−A 1 km/h" }] };
+  const wide = draw(spec, { t0: 0, t1: 4e9 }, 600);
+  const t = texts(wide.ctx.ops);
+  assert.ok(t.includes("Speed (km/h)") && t.includes("A 2 km/h   B 3 km/h   B−A 1 km/h"));
+  // The legend's texts: those drawn above the plot area (the axis title is drawn at y 0 after a rotation).
+  const ys = (d: ReturnType<typeof draw>) => d.ops.filter((o) => o.op === "fillText" && Number(o.args[2]) > 0 && Number(o.args[2]) < d.st.layout.plot.y && (o.args[0] === "Speed (km/h)" || String(o.args[0]).startsWith("A 2"))).map((o) => o.args[2]);
+  const [y1, y2] = ys(wide);
+  assert.equal(y1, y2, "same row when it fits");
+  const narrow = draw(spec, { t0: 0, t1: 4e9 }, 300);
+  const [n1, n2] = ys(narrow);
+  assert.ok(Number(n2) > Number(n1), "the note goes on to the next row");
+});
+
+test("the trace's selected row is a dotted line labelled T, with no reading ring", () => {
+  const ctx = fakeCtx();
+  const spec: PanelSpec = { axes: [{ id: "a", label: "x", unit: "", side: "left", limits: "auto" }], signals: [{ series: S("x", [0, 1, 2], [1, 2, 3]), axis: "a" }] };
+  renderStack(ctx, [spec], { x: 0, y: 0, w: 462, h: 300 }, { t0: 0, t1: 4e9 }, OPTS, { trace: 1.5e9 });
+  assert.ok(texts(ctx.ops).includes("T"));
+  assert.ok(ctx.ops.some((o) => o.op === "stroke" && o.dash.length === 2 && o.dash[0] === 1.5));
+  assert.ok(!ctx.ops.some((o) => o.op === "arc" && o.args[2] === 5), "no ring: the mark reads no value");
+});

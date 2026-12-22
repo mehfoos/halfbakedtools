@@ -6,12 +6,17 @@ import { CSP } from "../web/csp.ts";
 import { DEFAULT_BUDGET } from "../web/store.ts";
 import { DEFAULT_DM1_GAP_NS } from "../web/faults.ts";
 import { DEFAULT_CYCLE_MULTIPLE } from "../web/health.ts";
+import { icon } from "../web/icons.ts";
 import css from "../web/style.css?raw";
 const base = import.meta.env.BASE_URL;
 const methods = `${base}tools/can-data-analysis/methods/`;
 // The security policy is left off the development server only, whose live-reload needs connections it would block.
 const policy = import.meta.env.PROD ? CSP : "";
 const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
+// Icons are drawn by hand for this tool (web/icons.ts) and put into the page here, each hidden from screen readers;
+// the control carries the name.
+const I = (name: string) => icon(name);
+const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
 ---
 <ToolLayout slug="can-data-analysis" page="index">
   {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
@@ -21,13 +26,13 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
   <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
 
   <section class="panel" id="filesPanel" aria-labelledby="filesH">
-    <h2 id="filesH" class="phead"><button type="button" class="ptoggle" aria-expanded="true" aria-controls="filesBody"><span class="tri" aria-hidden="true"></span>Files</button> <span class="summary-note" id="filesNote"></span></h2>
+    <h2 id="filesH" class="phead"><button type="button" class="ptoggle" aria-expanded="true" aria-controls="filesBody"><Fragment set:html={TRI} />Files</button> <span class="summary-note" id="filesNote"></span></h2>
     <div id="filesBody">
     <div class="drop" id="drop">
       <p><label class="button primary">Choose log files<input id="pick" class="sr-only" type="file" multiple /></label></p>
       <p>or drop them here. Vector ASC and BLF, PEAK TRC and candump logs; several at once.</p>
     </div>
-    <div class="listbar" id="fileListBar" hidden><button type="button" class="small" data-all="collapse" data-list="fileList">Collapse every file</button> <button type="button" class="small" data-all="expand" data-list="fileList">Expand every file</button></div>
+    <div class="listbar" id="fileListBar" hidden><button type="button" class="ibtn" data-all="collapse" data-list="fileList" aria-label="Collapse every file" data-tip="Collapse every file"><Fragment set:html={I("collapseAll")} /></button><button type="button" class="ibtn" data-all="expand" data-list="fileList" aria-label="Expand every file" data-tip="Expand every file"><Fragment set:html={I("expandAll")} /></button></div>
     <ul class="files" id="fileList" aria-live="polite"></ul>
     <p class="memline" id="memLine"></p>
     <details id="memory">
@@ -41,15 +46,15 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
   </section>
 
   <section class="panel" id="dbPanel" aria-labelledby="dbH">
-    <h2 id="dbH" class="phead"><button type="button" class="ptoggle" aria-expanded="true" aria-controls="dbBody"><span class="tri" aria-hidden="true"></span>Databases</button> <span class="summary-note" id="dbPanelNote"></span></h2>
+    <h2 id="dbH" class="phead"><button type="button" class="ptoggle" aria-expanded="true" aria-controls="dbBody"><Fragment set:html={TRI} />Databases</button> <span class="summary-note" id="dbPanelNote"></span></h2>
     <div id="dbBody">
     <div class="drop small-drop" id="dbDrop">
       <p><label class="button">Choose DBC files or a J1939 Digital Annex<input id="dbPick" class="sr-only" type="file" multiple accept=".dbc,.xlsx,.xls" /></label> or drop them here.</p>
-      <p class="small">Every database applies to every channel until you change it under Channels below. The J1939 Digital Annex is SAE's spreadsheet: this tool does not include it, but reads your own copy (.xlsx) here in the page.</p>
+      <p class="small">The J1939 Digital Annex is SAE's spreadsheet: this tool does not include it, but reads your own copy (.xlsx) here in the page.</p>
     </div>
     <p class="small" id="dbStatus" role="status"></p>
     <p class="clashline" id="clashLine" hidden><button type="button" id="clashBtn" class="badge" aria-haspopup="dialog">No clashes</button> <span class="small" id="clashNote"></span></p>
-    <div class="listbar" id="dbListBar" hidden><button type="button" class="small" data-all="collapse" data-list="dbList">Collapse every database</button> <button type="button" class="small" data-all="expand" data-list="dbList">Expand every database</button></div>
+    <div class="listbar" id="dbListBar" hidden><button type="button" class="ibtn" data-all="collapse" data-list="dbList" aria-label="Collapse every database" data-tip="Collapse every database"><Fragment set:html={I("collapseAll")} /></button><button type="button" class="ibtn" data-all="expand" data-list="dbList" aria-label="Expand every database" data-tip="Expand every database"><Fragment set:html={I("expandAll")} /></button></div>
     <ul class="files" id="dbList" aria-live="polite"></ul>
     <details id="channels">
       <summary>Channels <span class="summary-note" id="chanNote">every database on every channel</span></summary>
@@ -65,13 +70,17 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
   </dialog>
 
   <section class="panel" id="projPanel" aria-labelledby="projH">
-    <h2 id="projH">Project</h2>
-    <p class="small">Save this set-up as a .json file and load it later: the files' names, sizes and SHA-256 checksums, the databases and their text encodings, which databases apply to each channel and how frames are matched to them, clash choices, filters, time offsets, view settings and calculated signals. The log files themselves are not saved in it; on loading, the page lists them so you can open them again.</p>
-    <div class="row">
-      <button type="button" id="projSave">Save project</button>
-      <label class="button">Load project<input id="projLoad" class="sr-only" type="file" accept=".json,application/json" /></label>
+    <div class="pheadrow">
+      <h2 id="projH" class="phead"><button type="button" class="ptoggle" aria-expanded="false" aria-controls="projBody"><Fragment set:html={TRI} />Project</button> <span class="summary-note">your set-up as a file, without the log files</span></h2>
+      <div class="hbtns">
+        <button type="button" id="projSave" class="tb"><Fragment set:html={I("download")} /><span>Save project</span></button>
+        <label class="button tb"><Fragment set:html={I("upload")} /><span>Load project</span><input id="projLoad" class="sr-only" type="file" accept=".json,application/json" /></label>
+      </div>
     </div>
-    <p class="small"><label><input type="checkbox" id="projEmbed" /> Include the database text in the project file</label> <span class="muted">(off by default: the project file then holds your DBC files' whole content, so anyone you give it to can read them). A J1939 Digital Annex is never included, even with this ticked: the project names it by file name and checksum only, and you open it again yourself.</span></p>
+    <div id="projBody" hidden>
+      <p class="small">Save this set-up as a .json file and load it later: the files' names, sizes and SHA-256 checksums, the databases and their text encodings, which databases apply to each channel and how frames are matched to them, clash choices, filters, time offsets, view settings and calculated signals. The log files themselves are not saved in it; on loading, the page lists them so you can open them again.</p>
+      <p class="small"><label><input type="checkbox" id="projEmbed" /> Include the database text in the project file</label> <span class="muted">(off by default: the project file then holds your DBC files' whole content, so anyone you give it to can read them). A J1939 Digital Annex is never included, even with this ticked: the project names it by file name and checksum only, and you open it again yourself.</span></p>
+    </div>
     <p class="small" id="projStatus" role="status"></p>
     <div class="small" id="projNeeds"></div>
   </section>
@@ -85,7 +94,7 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
   </div>
 
   <section class="panel can-wide" id="tracePanel" role="tabpanel" aria-labelledby="traceH" hidden>
-    <h2 id="traceH">Trace</h2>
+    <h2 id="traceH" class="sr-only">Trace</h2>
     <p class="notice" id="tzNote" role="status" hidden></p>
     <div class="tbar" role="toolbar" aria-label="Trace view">
       <label class="grp">Show <select id="viewFiles"></select></label>
@@ -98,54 +107,71 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
         <option value="abs">Date and time</option>
         <option value="delta">Since previous row (s)</option>
       </select></label>
+      <details class="menu" id="viewMenu">
+        <summary class="tb" data-tip="J1939 columns and transport packets"><span>View</span><Fragment set:html={I("chevron")} /></summary>
+        <div class="menubody">
+          <label><input type="checkbox" id="j1939All" /> Show J1939 columns on every channel</label>
+          <label id="hideTpWrap" hidden><input type="checkbox" id="hideTp" checked /> Hide transport packets</label>
+          <p class="small muted">J1939 columns show by themselves on channels matched by PGN (Databases, Channels). Hiding transport packets hides the TP.CM and TP.DT frames of each session; the session's own row stays.</p>
+        </div>
+      </details>
+      <span class="tgrow"></span>
+      <button type="button" class="ibtn helpbtn" aria-controls="traceHelp" aria-label="Help: how to use the trace, and its keys" data-tip="Help and keys"><Fragment set:html={I("help")} /></button>
+      <div class="helppop sans small" id="traceHelp" hidden>
+        <h3>Keys</h3>
+        <ul>
+          <li>In the rows: <kbd>↑</kbd> <kbd>↓</kbd> move the selection, <kbd>Page Up</kbd> <kbd>Page Down</kbd> by a screen, <kbd>Home</kbd> <kbd>End</kbd> to the first or last; <kbd>Enter</kbd> shows or hides a frame's signals. In "One row per identifier", <kbd>←</kbd> <kbd>→</kbd> step the position one frame.</li>
+          <li>Find: <kbd>Enter</kbd> in the box finds the next, <kbd>Shift</kbd>+<kbd>Enter</kbd> the previous; <kbd>F3</kbd> and <kbd>Shift</kbd>+<kbd>F3</kbd> repeat from anywhere in the trace; <kbd>/</kbd> goes to the Find box. <kbd>Ctrl</kbd>+<kbd>F</kbd> stays the browser's own find.</li>
+          <li>Go to: <kbd>Enter</kbd> in the box.</li>
+        </ul>
+        <h3>Find</h3>
+        <p>The search runs over the rows of this view, with the filters applied and in the order shown, from the selected row (in "One row per identifier", from the position). It looks only at what the trace shows; choose where under <strong>Where</strong>. <strong>Identifiers</strong>, <strong>J1939 fields</strong> (PGN, source and destination address) and <strong>data bytes</strong> are hexadecimal, in any case; spaces in the bytes are optional, so <code>DE AD</code> and <code>dead</code> both find the bytes DE AD, and a match starts at the start of a byte. A leading <code>0x</code> is allowed for identifiers and the PGN also matches in decimal. <strong>Message and signal names</strong> include long names. <strong>Signal values</strong> are the physical value as shown (NA when missing) and the value-table text; they need every frame with a message decoded, so they are off by default and slower. <strong>Event and error text</strong> covers comments, markers, status and error details, and the J1939 words of diagnostic messages, requests and address claims are under J1939 fields. <strong>Whole word</strong>: no letter, digit or _ just before or after the match; for a number, the whole value; for bytes, whole bytes.</p>
+        <h3>Go to</h3>
+        <p id="gotoHelp">A row number goes to that row. A time, or a date and time, goes to the last row at or before it. Date and time is the log's clock as the trace shows it: <code>YYYY-MM-DD HH:MM:SS.ffffff</code>, or <code>HH:MM:SS.ff</code> on the date the log starts.</p>
+        <h3>One row per identifier</h3>
+        <p>The first column is the time of each identifier's last frame at or before the position (with "Since previous row" chosen under Time: the time from its previous frame to that frame). Underlined bytes changed since that identifier's previous frame. "Δt" is the time from its previous frame; "Mean cycle" the mean time between its frames up to this position.</p>
+        <h3>With the plots</h3>
+        <p>The selected row (or the position) is marked on the plots as a dotted line labelled T. On the plots, "Show in trace" goes to the last row at or before cursor A.</p>
+      </div>
     </div>
-    <div class="tbar findbar" role="search" aria-label="Find in the trace">
-      <label class="grp" for="findText">Find</label>
-      <input id="findText" type="search" spellcheck="false" autocomplete="off" placeholder="identifier, bytes, name or value" aria-describedby="findKeys" />
-      <div class="grp">
-        <button type="button" id="findPrev" title="Find previous (Shift+Enter in the box, or Shift+F3)">Find previous</button>
-        <button type="button" id="findNext" title="Find next (Enter in the box, or F3)">Find next</button>
-        <button type="button" id="findCount" title="Count the rows of this view that match">Count matches</button>
-        <button type="button" id="findCancel" hidden>Cancel</button>
+    <div class="tbar findbar" role="toolbar" aria-label="Find, step and go to">
+      <div class="grp" role="search" aria-label="Find in the trace">
+        <label for="findText">Find</label>
+        <span class="joined">
+          <input id="findText" type="search" spellcheck="false" autocomplete="off" placeholder="identifier, bytes, name, value" aria-describedby="findNote" />
+          <button type="button" class="ibtn" id="findPrev" aria-label="Find previous" data-tip="Find previous (Shift+Enter, Shift+F3)"><Fragment set:html={I("up")} /></button>
+          <button type="button" class="ibtn" id="findNext" aria-label="Find next" data-tip="Find next (Enter, F3)"><Fragment set:html={I("down")} /></button>
+        </span>
+        <details class="menu findopts" id="findOpts">
+          <summary class="tb" data-tip="Where to search"><Fragment set:html={I("sliders")} /><span>Where</span></summary>
+          <div class="menubody">
+            <div class="opts" role="group" aria-label="Search in">
+              <label><input type="checkbox" data-scope="id" checked /> Identifiers</label>
+              <label><input type="checkbox" data-scope="data" checked /> Data bytes</label>
+              <label><input type="checkbox" data-scope="msg" checked /> Message names</label>
+              <label><input type="checkbox" data-scope="sig" checked /> Signal names</label>
+              <label><input type="checkbox" data-scope="val" /> Signal values</label>
+              <label><input type="checkbox" data-scope="j1939" checked /> J1939 fields</label>
+              <label><input type="checkbox" data-scope="text" checked /> Event and error text</label>
+            </div>
+            <div class="opts">
+              <label><input type="checkbox" id="findCase" /> Match case</label>
+              <label><input type="checkbox" id="findWord" /> Whole word</label>
+            </div>
+            <p class="small"><span class="muted">Searching:</span> <span id="findNote"></span>. Identifiers, J1939 fields and bytes are hexadecimal; signal values are slower. More under the help button (?).</p>
+          </div>
+        </details>
+        <button type="button" class="tb" id="findCount" data-tip="Count the rows of this view that match">Count</button>
+        <button type="button" class="tb" id="findCancel" hidden>Cancel</button>
         <progress id="findProg" max="1" value="0" hidden></progress>
       </div>
-      <span class="small muted" id="findKeys">Enter finds the next, Shift+Enter the previous; F3 and Shift+F3 repeat from anywhere in the trace.</span>
-    </div>
-    <details class="findopts" id="findOpts">
-      <summary>Search in <span class="summary-note" id="findNote"></span></summary>
-      <div class="details-body sans small">
-        <div class="opts" role="group" aria-label="Search in">
-          <label><input type="checkbox" data-scope="id" checked /> Identifiers</label>
-          <label><input type="checkbox" data-scope="data" checked /> Data bytes</label>
-          <label><input type="checkbox" data-scope="msg" checked /> Message names</label>
-          <label><input type="checkbox" data-scope="sig" checked /> Signal names</label>
-          <label><input type="checkbox" data-scope="val" /> Signal values</label>
-          <label><input type="checkbox" data-scope="j1939" checked /> J1939 fields</label>
-          <label><input type="checkbox" data-scope="text" checked /> Event and error text</label>
-        </div>
-        <div class="opts">
-          <label><input type="checkbox" id="findCase" /> Match case</label>
-          <label><input type="checkbox" id="findWord" /> Whole word</label>
-        </div>
-        <p>The search runs over the rows of this view, with the filters applied and in the order shown, from the selected row (in "One row per identifier", from the position). It looks only at what the trace shows. <strong>Identifiers</strong>, <strong>J1939 fields</strong> (PGN, source and destination address) and <strong>data bytes</strong> are hexadecimal, in any case; spaces in the bytes are optional, so <code>DE AD</code> and <code>dead</code> both find the bytes DE AD, and a match starts at the start of a byte. A leading <code>0x</code> is allowed for identifiers and the PGN also matches in decimal. <strong>Message and signal names</strong> include long names. <strong>Signal values</strong> are the physical value as shown (NA when missing) and the value-table text; they need every frame with a message decoded, so they are off by default and slower. <strong>Event and error text</strong> covers comments, markers, status and error details, and the J1939 words of diagnostic messages, requests and address claims are under J1939 fields. <strong>Whole word</strong>: no letter, digit or _ just before or after the match; for a number, the whole value; for bytes, whole bytes.</p>
-      </div>
-    </details>
-    <p class="small sans findstatus" id="findStatus" role="status"></p>
-    <div class="tbar" role="toolbar" aria-label="Step through the recording">
-      <div class="grp">
-        <button type="button" id="prevFrame" title="Previous row (in one row per identifier: one frame back)">Previous frame</button>
-        <button type="button" id="nextFrame" title="Next row (in one row per identifier: one frame on)">Next frame</button>
-      </div>
-      <div class="grp">
-        <button type="button" id="prevSame" title="Previous frame with the selected row's identifier">Previous of this identifier</button>
-        <button type="button" id="nextSame" title="Next frame with the selected row's identifier">Next of this identifier</button>
-      </div>
-    </div>
-    <div class="posbar" id="posBar">
-      <div class="grp posslider" id="posSlider" hidden>
-        <label for="pos">Position</label>
-        <input id="pos" type="range" min="0" max="0" value="0" step="1" />
-        <span id="posText" aria-live="polite"></span>
+      <div class="grp" role="group" aria-label="Step through the recording">
+        <span class="glab" aria-hidden="true">Row</span>
+        <button type="button" class="ibtn" id="prevFrame" aria-label="Previous row" data-tip="Previous row (in one row per identifier: one frame back)"><Fragment set:html={I("prev")} /></button>
+        <button type="button" class="ibtn" id="nextFrame" aria-label="Next row" data-tip="Next row (in one row per identifier: one frame on)"><Fragment set:html={I("next")} /></button>
+        <span class="glab" aria-hidden="true">Same ID</span>
+        <button type="button" class="ibtn" id="prevSame" aria-label="Previous frame of this identifier" data-tip="Previous frame with the selected row's identifier"><Fragment set:html={I("prev")} /></button>
+        <button type="button" class="ibtn" id="nextSame" aria-label="Next frame of this identifier" data-tip="Next frame with the selected row's identifier"><Fragment set:html={I("next")} /></button>
       </div>
       <div class="grp" role="group" aria-labelledby="gotoLab">
         <span id="gotoLab">Go to</span>
@@ -154,16 +180,19 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
           <option value="time">time from start (s)</option>
           <option value="clock">date and time</option>
         </select>
-        <input id="gotoVal" type="text" spellcheck="false" autocomplete="off" aria-label="Row number, time or date and time to go to" aria-describedby="gotoHelp" />
-        <button type="button" id="gotoBtn">Go</button>
+        <span class="joined">
+          <input id="gotoVal" type="text" spellcheck="false" autocomplete="off" aria-label="Row number, time or date and time to go to" aria-describedby="gotoHelp" />
+          <button type="button" class="tb" id="gotoBtn" data-tip="Go (Enter)"><Fragment set:html={I("go")} /><span>Go</span></button>
+        </span>
       </div>
-      <span class="small" id="gotoMsg" role="status"></span>
     </div>
-    <p class="small muted sans gotohelp" id="gotoHelp">A time, or a date and time, goes to the last row at or before it. Date and time is the log's clock as the trace shows it: <code>YYYY-MM-DD HH:MM:SS.ffffff</code>, or <code>HH:MM:SS.ff</code> on the date the log starts.</p>
-    <div class="tbar" role="toolbar" aria-label="J1939">
-      <label class="grp"><input type="checkbox" id="j1939All" /> Show J1939 columns on every channel</label>
-      <label class="grp" id="hideTpWrap" hidden><input type="checkbox" id="hideTp" checked /> Hide transport packets <span class="small muted">(the TP.CM and TP.DT frames of each session; its row stays)</span></label>
-      <span class="small muted">J1939 columns show by themselves on channels matched by PGN (Databases, Channels).</span>
+    <p class="small sans tstatus"><span class="findstatus" id="findStatus" role="status"></span> <span id="gotoMsg" role="status"></span></p>
+    <div class="posbar" id="posBar" hidden>
+      <div class="grp posslider" id="posSlider" hidden>
+        <label for="pos">Position</label>
+        <input id="pos" type="range" min="0" max="0" value="0" step="1" />
+        <span id="posText" aria-live="polite"></span>
+      </div>
     </div>
     <Caveat kind="unverified" id="jCaveat" hidden>J1939: priority, PGN and addresses, transport sessions, DM1 and DM2, requests and address claims are read by rules from open descriptions (the Linux kernel's J1939 documentation, CSS Electronics' guides and the pretty_j1939 program), not from the SAE standards, which this project has not read. Not yet checked against the SAE standard. See <a href={methods}>Methods and limits</a>.</Caveat>
 
@@ -233,7 +262,7 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
     </details>
 
     <p class="countline" id="countLine" aria-live="polite"></p>
-    <p class="small muted sans" id="legend" hidden>The first column is the time of each identifier's last frame at or before the position (with "Since previous row" chosen under Time: the time from its previous frame to that frame). Underlined bytes changed since that identifier's previous frame. "Since previous" is the time from its previous frame; "Mean cycle" the mean time between its frames up to this position.</p>
+    <p class="small muted sans" id="legend" hidden>Underlined bytes changed since that identifier's previous frame. Point at a column heading, or open the help (?), for what each column shows.</p>
     <div class="gwrap">
       <div class="grid chrono" id="grid" role="grid" aria-label="Trace" aria-rowcount="0">
         <div class="ghead" role="row" id="ghead"></div>
@@ -243,7 +272,7 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
         </div>
       </div>
     </div>
-    <div class="detail" id="detail" aria-live="polite"><p class="muted">Select a row to see all of it here. Arrow keys move the selection; Page Up and Page Down move by a screen; Enter shows or hides a frame's signals.</p></div>
+    <div class="detail" id="detail" aria-live="polite"><p class="muted">Select a row to see all of it here.</p></div>
     <div class="layout" id="layoutBox" aria-labelledby="layoutH" role="region" hidden></div>
     <details id="claims" class="claims" hidden>
       <summary>Address claims (J1939) <span class="summary-note" id="claimsNote"></span></summary>
@@ -252,37 +281,57 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
   </section>
 
   <section class="panel can-wide" id="plotsPanel" role="tabpanel" aria-labelledby="plotsH" hidden>
-    <h2 id="plotsH">Plots</h2>
-    <p class="small muted sans">Signals come from the messages your files' frames match in the loaded databases, with each channel's matching: on channels matched by PGN (J1939) each source address is its own signal. Times are on one line for all open files, as in the trace's "All files, merged by time".</p>
+    <h2 id="plotsH" class="sr-only">Plots</h2>
     <div class="plots-layout">
       <div class="picker" id="plotPicker">
         <label class="sans small" for="sigSearch">Find a signal</label>
-        <input id="sigSearch" type="search" spellcheck="false" autocomplete="off" placeholder="message or signal name" />
+        <input id="sigSearch" type="search" spellcheck="false" autocomplete="off" placeholder="signal, message, identifier or SPN" />
         <label class="sans small">Add to <select id="sigTarget"></select></label>
         <p class="small muted sans" id="sigNote" role="status"></p>
-        <ul class="siglist" id="sigList" aria-label="Signals: press Enter or click to add, or drag onto a plot"></ul>
+        <div class="siglist" id="sigList" role="group" aria-label="Signals by message: press Enter or click a signal to add it, or drag it onto a plot"></div>
+        <p class="small muted sans">From the messages your files' frames match in the loaded databases. On channels matched by PGN (J1939) each source address is its own message. Times are on one line for all open files, as in the trace's "All files, merged by time".</p>
       </div>
       <div class="plotarea">
-        <div class="tbar" role="toolbar" aria-label="Plot view">
+        <div class="tbar plotbar" role="toolbar" aria-label="Plot view">
           <div class="grp segmented" role="radiogroup" aria-label="Plot type">
             <label><input type="radio" name="plotKind" value="time" checked /><span>Against time</span></label>
             <label><input type="radio" name="plotKind" value="xy" /><span>XY</span></label>
           </div>
-          <div class="grp">
-            <button type="button" id="plotFit">Fit all</button>
-            <button type="button" id="plotIn" aria-label="Zoom in">Zoom in</button>
-            <button type="button" id="plotOut" aria-label="Zoom out">Zoom out</button>
+          <div class="grp" role="group" aria-label="Zoom">
+            <button type="button" class="ibtn" id="plotIn" aria-label="Zoom in" data-tip="Zoom in on time (I or +)"><Fragment set:html={I("zoomIn")} /></button>
+            <button type="button" class="ibtn" id="plotOut" aria-label="Zoom out" data-tip="Zoom out on time (O or −)"><Fragment set:html={I("zoomOut")} /></button>
+            <button type="button" class="ibtn" id="plotFit" aria-label="Fit all" data-tip="Fit all: whole time range and every value (W or 0)"><Fragment set:html={I("fitAll")} /></button>
+            <button type="button" class="ibtn" id="plotFitY" aria-label="Fit the value axes" data-tip="Fit the value axes to what is in view, keeping the time range (F)"><Fragment set:html={I("fitY")} /></button>
           </div>
+          <div class="grp segmented iseg" role="radiogroup" aria-label="Dragging on the plot">
+            <label data-tip="Drag pans"><input type="radio" name="plotDrag" value="pan" checked /><span><Fragment set:html={I("pan")} /><i class="sr-only">Drag pans</i></span></label>
+            <label data-tip="Drag zooms to a box (or Shift+drag)"><input type="radio" name="plotDrag" value="box" /><span><Fragment set:html={I("boxZoom")} /><i class="sr-only">Drag zooms to a box</i></span></label>
+          </div>
+          <div class="grp" role="group" aria-label="Cursors">
+            <span class="glab" aria-hidden="true">Cursor</span>
+            <div class="segmented iseg" role="radiogroup" aria-label="A click places">
+              <label data-tip="A click places cursor A (solid line; key A)"><input type="radio" name="plotCur" value="a" checked /><span><Fragment set:html={I("cursorA")} /><i aria-hidden="true">A</i><i class="sr-only">Cursor A</i></span></label>
+              <label data-tip="A click places cursor B (dashed line; key B)"><input type="radio" name="plotCur" value="b" /><span><Fragment set:html={I("cursorB")} /><i aria-hidden="true">B</i><i class="sr-only">Cursor B</i></span></label>
+            </div>
+            <button type="button" class="ibtn" id="plotClearCur" aria-label="Clear cursors" data-tip="Clear cursors A and B"><Fragment set:html={I("clearCursors")} /></button>
+          </div>
+          <button type="button" class="tb" id="plotToTrace" data-tip="Go to the last trace row at or before cursor A (or double-click the plot)"><Fragment set:html={I("trace")} /><span>Show in trace</span></button>
           <label class="grp">Time <select id="plotTime"><option value="rel">Seconds from the start</option><option value="abs">Clock as recorded</option></select></label>
-          <div class="grp segmented" role="radiogroup" aria-label="Dragging on the plot">
-            <label><input type="radio" name="plotDrag" value="pan" checked /><span>Drag pans</span></label>
-            <label><input type="radio" name="plotDrag" value="box" /><span>Drag zooms to a box</span></label>
+          <span class="tgrow"></span>
+          <button type="button" class="ibtn helpbtn" aria-controls="plotHelp" aria-label="Help: how to use the plots, and their keys" data-tip="Help and keys"><Fragment set:html={I("help")} /></button>
+          <div class="helppop sans small" id="plotHelp" hidden>
+            <h3>Mouse</h3>
+            <p>The mouse wheel zooms the time axis. Dragging pans, or zooms to a box (choose with the hand and box buttons, or hold Shift). A click places cursor A or B, as chosen. A double-click shows that time in the trace. Drag a signal from the list onto a plot, or onto "Drop a signal here for a new plot".</p>
+            <h3>Keys, with the plot selected</h3>
+            <ul>
+              <li><kbd>←</kbd> <kbd>→</kbd> pan; <kbd>I</kbd> or <kbd>+</kbd> zoom in, <kbd>O</kbd> or <kbd>−</kbd> zoom out (time).</li>
+              <li><kbd>W</kbd> or <kbd>0</kbd> fit all; <kbd>F</kbd> fit the value axes, keeping the time range.</li>
+              <li><kbd>A</kbd> and <kbd>B</kbd> place a cursor at the middle; <kbd>Shift</kbd>+<kbd>←</kbd> <kbd>→</kbd> move the chosen cursor to the previous or next sample of any plotted signal.</li>
+              <li><kbd>G</kbd> grid on or off; <kbd>.</kbd> sample markers on or off (every plot).</li>
+            </ul>
+            <h3>Values</h3>
+            <p>The legend above each plot gives each signal's value at cursor A and B and the difference B − A; the table under the plot gives the same with the time of each sample read. A value at a cursor is the last real sample at or before it, as the step line shows. The trace's selected row is marked as a dotted line labelled T.</p>
           </div>
-          <div class="grp segmented" role="radiogroup" aria-label="A click places">
-            <label><input type="radio" name="plotCur" value="a" checked /><span>Click sets cursor A</span></label>
-            <label><input type="radio" name="plotCur" value="b" /><span>cursor B</span></label>
-          </div>
-          <button type="button" id="plotClearCur">Clear cursors</button>
         </div>
         <div class="tbar" id="xyBar" role="toolbar" aria-label="XY plot" hidden>
           <label class="grp">X <select id="xySel"></select></label>
@@ -292,33 +341,39 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
           <label class="grp">no more than <input id="xyAge" type="number" min="0" step="any" placeholder="any" /> s apart</label>
           <label class="grp"><input type="checkbox" id="xyLines" /> Join points</label>
         </div>
-        <p class="small muted sans">Mouse wheel zooms the time axis; drag pans (or zooms to a box); a click places a cursor. With the plot selected: arrow keys pan, + and − zoom, 0 fits all, A and B place a cursor at the middle. Lines hold each value until the next sample, as the bus carried it; for each pixel column the lowest and highest real sample are drawn, so peaks show and nothing is made up.</p>
         <div class="canvaswrap" id="plotWrap">
-          <canvas id="plotCanvas" tabindex="0" role="img" aria-label="Plot of the chosen signals; the cursor table below gives their values"></canvas>
+          <canvas id="plotCanvas" tabindex="0" role="img" aria-label="Plot of the chosen signals; the table of values at the cursors is below it"></canvas>
           <p class="plotempty sans muted" id="plotEmpty">Choose signals on the left: click one, press Enter on it, or drag it onto a plot.</p>
         </div>
-        <div class="newpanel sans small" id="newPanelDrop" aria-hidden="true">Drop a signal here for a new plot</div>
+        <p class="small muted sans plotmethod">Lines hold each value until the next sample, as the bus carried it; for each pixel column the lowest and highest real sample are drawn, so peaks show and nothing is made up.</p>
         <p class="small sans" id="plotHover" aria-live="polite"></p>
-        <ul class="small sans plotmsgs" id="plotMsgs"></ul>
         <div class="tablewrap"><table class="small sans data" id="cursorTable" aria-label="Values at the cursors"></table></div>
+        <ul class="small sans plotmsgs" id="plotMsgs"></ul>
+        <div class="newpanel sans small" id="newPanelDrop" aria-hidden="true">Drop a signal here for a new plot</div>
         <div id="panelList" class="sans small"></div>
       </div>
     </div>
   </section>
 
   <section class="panel can-wide" id="diagPanel" role="tabpanel" aria-labelledby="diagH" hidden>
-    <h2 id="diagH">Diagnostics</h2>
+    <h2 id="diagH" class="sr-only">Diagnostics</h2>
     <Caveat kind="unverified">DM1 and DM2 are read by rules from open descriptions (CSS Electronics' J1939-73 guide, the Linux kernel's J1939 documentation, pretty_j1939), not from the SAE standards, which this project has not read. Not yet checked against the SAE standard. See <a href={methods}>Methods and limits</a>.</Caveat>
-    <div class="tbar sans" role="group" aria-label="Diagnostics settings">
-      <label class="grp"><input type="checkbox" id="diagJAll" /> Read every channel as J1939</label>
-      <label class="grp">DM1 silence after <input id="diagGap" type="number" min="0.001" step="any" value={DEFAULT_DM1_GAP_NS / 1e9} /> s</label>
-      <label class="grp">Gap: cycle time × <input id="diagMult" type="number" min="0.001" step="any" value={DEFAULT_CYCLE_MULTIPLE} /></label>
-      <label class="grp">or your threshold <input id="diagUserGap" type="number" min="0" step="any" placeholder="none" /> s</label>
-      <label class="grp"><input type="checkbox" id="diagUserOver" /> use yours even where a database gives a cycle time</label>
-      <label class="grp">Bit rate <input id="diagRate" type="number" min="1" step="any" placeholder="none" /> kbit/s</label>
-      <button type="button" id="diagRun" class="primary">Compute again</button>
-    </div>
-    <p class="small muted sans">DM1 and DM2 are read on channels matched by PGN (Databases, Channels), or on every channel with the box above ticked. Times are seconds from the start, on the same line as the plots.</p>
+    <details class="settings" id="diagSettings">
+      <summary>Settings <span class="summary-note" id="diagSetNote"></span></summary>
+      <div class="details-body sans small">
+        <div class="tbar" role="group" aria-label="Diagnostics settings">
+          <label class="grp"><input type="checkbox" id="diagJAll" /> Read every channel as J1939</label>
+          <label class="grp">DM1 silence after <input id="diagGap" type="number" min="0.001" step="any" value={DEFAULT_DM1_GAP_NS / 1e9} /> s</label>
+          <label class="grp">Gap: cycle time × <input id="diagMult" type="number" min="0.001" step="any" value={DEFAULT_CYCLE_MULTIPLE} /></label>
+          <label class="grp">or your threshold <input id="diagUserGap" type="number" min="0" step="any" placeholder="none" /> s</label>
+          <label class="grp"><input type="checkbox" id="diagUserOver" /> use yours even where a database gives a cycle time</label>
+          <label class="grp">Bit rate <input id="diagRate" type="number" min="1" step="any" placeholder="none" /> kbit/s</label>
+          <button type="button" id="diagRun" class="tb">Compute again</button>
+        </div>
+        <p class="muted">DM1 silence: a source address that sends no DM1 for longer than this ends what is known about its fault codes. Gap: frames of an identifier further apart than its database cycle time times this, or than your threshold, are a gap. Bit rate: needed to work out the bus load from the frames, when the file gives none.</p>
+      </div>
+    </details>
+    <p class="small muted sans">DM1 and DM2 are read on channels matched by PGN (Databases, Channels), or on every channel with "Read every channel as J1939" ticked under Settings. Times are seconds from the start, on the same line as the plots.</p>
     <p class="small sans" id="diagStatus" role="status"></p>
     <div id="diagFaults"></div>
     <details id="faultText" class="sans">
@@ -338,7 +393,7 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
   </section>
 
   <section class="panel can-wide" id="convPanel" role="tabpanel" aria-labelledby="convH" hidden>
-    <h2 id="convH">Convert</h2>
+    <h2 id="convH" class="sr-only">Convert</h2>
     <h3>Log file to another format</h3>
     <Caveat kind="unverified">The files are written by this tool's own code from published format facts. Not yet checked by opening them in Vector's or PEAK's own tools. Keep your original files.</Caveat>
     <div class="cgrid sans small">
@@ -363,9 +418,9 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
     <div class="exp-layout">
       <div class="picker">
         <label class="sans small" for="exSearch">Find a signal</label>
-        <input id="exSearch" type="search" spellcheck="false" autocomplete="off" placeholder="message or signal name" />
+        <input id="exSearch" type="search" spellcheck="false" autocomplete="off" placeholder="signal, message, identifier or SPN" />
         <p class="small muted sans" id="exNote"></p>
-        <ul class="siglist" id="exList" aria-label="Signals: press Enter or click to add to the export"></ul>
+        <div class="siglist" id="exList" role="group" aria-label="Signals by message: press Enter or click a signal to add it to the export"></div>
       </div>
       <div class="sans small">
         <p><strong>Chosen signals</strong> <button type="button" id="exFromPlots">Add the plotted signals</button> <button type="button" id="exClear">Clear</button></p>
@@ -397,7 +452,7 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
   </section>
 
   <section class="panel can-wide" id="calcPanel" role="tabpanel" aria-labelledby="calcH" hidden>
-    <h2 id="calcH">Calculated signals</h2>
+    <h2 id="calcH" class="sr-only">Calculated signals</h2>
     <p class="small muted sans">A calculated signal is worked out with a formula from decoded signals or other calculated signals, at each sample of its trigger signal; every other input is taken at its latest sample at or before that time, and is NA before its first sample. Use it in Plots, in the export (Convert) and in other formulas; it is saved in the project file. <a href={`${methods}#calculated`}>How formulas work</a>.</p>
     <ul class="calclist sans small" id="calcList" aria-label="Calculated signals"></ul>
     <div class="row sans">
@@ -432,9 +487,9 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
       </div>
       <div class="picker">
         <label class="sans small" for="calcSearch">Insert a signal</label>
-        <input id="calcSearch" type="search" spellcheck="false" autocomplete="off" placeholder="message or signal name" />
+        <input id="calcSearch" type="search" spellcheck="false" autocomplete="off" placeholder="signal, message, identifier or SPN" />
         <p class="small muted sans" id="calcPickNote" role="status"></p>
-        <ul class="siglist" id="calcPickList" aria-label="Signals: press Enter or click to insert into the formula at the cursor"></ul>
+        <div class="siglist" id="calcPickList" role="group" aria-label="Signals by message: press Enter or click a signal to insert it into the formula at the cursor"></div>
       </div>
     </div>
   </section>

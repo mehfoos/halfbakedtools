@@ -19,7 +19,7 @@ const cell = (c: string, html: string, title?: string) => `<span role="gridcell"
 
 function daCell(da: number | null, pdu2: boolean): string {
   if (pdu2 || da === null) return cell("c-da", "–", "PDU2: no destination address (sent to all)");
-  if (da === 0xff) return cell("c-da", "global", "0xFF, the global address");
+  if (da === 0xff) return cell("c-da", "FF", "0xFF, the global address (sent to all)");
   return cell("c-da", hex2(da), `Destination address 0x${hex2(da)} = ${da}`);
 }
 

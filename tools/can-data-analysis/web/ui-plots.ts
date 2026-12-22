@@ -1,5 +1,5 @@
-// The Plots tab: signal picker, stacked plots sharing the time axis, per-plot axes, cursors A and B with their table,
-// zoom and pan, and XY plots. The worker decodes each signal and builds its lowest/highest index (plot-decimate.ts);
+// The Plots tab: signal picker, stacked plots sharing the time axis, per-plot axes, cursors A and B with their values
+// in the legend and in a table, the trace's selected row as a mark (T), zoom, pan, fit and keys, and XY plots. The worker decodes each signal and builds its lowest/highest index (plot-decimate.ts);
 // this file draws with the plot engine (plot.ts) on a canvas sized for the screen's pixel ratio. Browser only.
 import type { FromWorker } from "./worker.ts";
 import type { SigRef } from "./signals.ts";
@@ -8,14 +8,15 @@ import type { Series } from "./series.ts";
 import type { App } from "./ui-common.ts";
 import { $, esc, nf } from "./ui-common.ts";
 import {
-  renderStack, renderXY, drawCursors, cursorTable, hitTest, hitTestXY, zoomView, panView, boxView, fitAll, defaultStyle, valueText, fmtNum,
+  renderStack, renderXY, cursorTable, hitTest, hitTestXY, zoomView, panView, boxView, fitAll, defaultStyle, valueText, fmtNum, readAt,
 } from "./plot.ts";
-import type { AxisSpec, PanelSpec, PlotOptions, SignalStyle, StackState, View, XYState, Cursors, LineMode } from "./plot.ts";
+import type { AxisSpec, PanelSpec, PlotOptions, SignalStyle, StackState, View, XYState, Cursors, LineMode, MarkerShape } from "./plot.ts";
 import { formatTime, formatDuration, linearScale } from "./plot-axes.ts";
 import type { TimeMode } from "./plot-axes.ts";
 import { adoptPyramid } from "./plot-decimate.ts";
 import { renderPicker, onCatalogue, timelineOf, setTimeline, entryOf } from "./ui-signals.ts";
 import type { SigEntry } from "./ui-signals.ts";
+import { icon } from "./icons.ts";
 
 interface PSig {
   ref: SigRef;
@@ -30,6 +31,8 @@ interface PSig {
   style: SignalStyle;
   line: LineMode;
   markers: boolean;
+  /** Hidden from the plot (eye button); it stays in the list. */
+  hidden: boolean;
 }
 interface PAxis { unit: string; side: "left" | "right"; auto: boolean; min: string; max: string }
 interface PPanel { id: number; sigs: PSig[]; axes: Map<string, PAxis>; grid: boolean }
@@ -41,11 +44,27 @@ export interface PlotsUi {
   dataChanged(): void;
   /** Signals now in the plots (for "Add the plotted signals" in Convert). */
   plotted(): SigRef[];
+  /** The trace's selected row (its file and time in the file's own count, ns), marked T on the plots; null: none. */
+  setTraceMark(m: { fileId: number; ft: number } | null): void;
+}
+
+/** A small picture of a signal's line (colour and dash) and marker shape, for its row under the plot. */
+function swatchSvg(st: SignalStyle): string {
+  const shapes: Record<MarkerShape, string> = {
+    circle: `<circle cx="17" cy="7" r="3.5"/>`,
+    square: `<rect x="14" y="4" width="6" height="6"/>`,
+    triangle: `<path d="M17 3 20.5 10h-7z"/>`,
+    "triangle-down": `<path d="M17 11 20.5 4h-7z"/>`,
+    diamond: `<path d="M17 2.5 20.5 7 17 11.5 13.5 7z"/>`,
+    cross: `<path d="M14 4l6 6M20 4l-6 6" fill="none" stroke-width="2"/>`,
+    plus: `<path d="M13.5 7h7M17 3.5v7" fill="none" stroke-width="2"/>`,
+  };
+  return `<svg class="sw" viewBox="0 0 34 14" aria-hidden="true" focusable="false"><path d="M1 7h32" stroke="${st.colour}" stroke-width="2.5" fill="none"${st.dash.length ? ` stroke-dasharray="${st.dash.join(" ")}"` : ""}/><g fill="${st.colour}" stroke="${st.colour}">${shapes[st.marker]}</g></svg>`;
 }
 
 const PANEL_H = 230, TIME_AXIS_H = 48, XY_H = 440;
 
-export function initPlots(app: App, requestCatalogue: () => void): PlotsUi {
+export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (t: number) => void): PlotsUi {
   const canvas = $("plotCanvas") as HTMLCanvasElement;
   const wrap = $("plotWrap");
   const panels: PPanel[] = [];
@@ -57,6 +76,7 @@ export function initPlots(app: App, requestCatalogue: () => void): PlotsUi {
   let xyState: XYState | null = null;
   let visible = false, stale = true;
   let kind: "time" | "xy" = "time";
+  let traceMark: { fileId: number; ft: number } | null = null;
   const waiting = new Map<number, string[]>();
 
   const allSigs = () => panels.flatMap((p) => p.sigs);
@@ -86,7 +106,7 @@ export function initPlots(app: App, requestCatalogue: () => void): PlotsUi {
     if (p.sigs.some((s) => s.rk === e.rk)) { status(`${e.label} is already in that plot.`); return; }
     const sig: PSig = {
       ref: e.ref, rk: e.rk, label: `${msgLabel(e.msg)} · ${e.sig.longName ?? e.sig.name}`, unit: e.sig.unit, states: e.sig.states, series: null, state: "loading", note: "",
-      style: defaultStyle(styleIndex++), line: "step", markers: false,
+      style: defaultStyle(styleIndex++), line: "step", markers: false, hidden: false,
     };
     p.sigs.push(sig);
     const ak = axisKey(e.sig.unit);
@@ -140,41 +160,58 @@ export function initPlots(app: App, requestCatalogue: () => void): PlotsUi {
     fillTargets(); renderPanels(); draw();
   }
 
-  /** Settings under the plot: per plot its signals (line, markers, move, remove) and its axes (side, limits). */
+  /**
+   * Under the plot, per plot: one compact row per signal (line and marker swatch, name, samples, hide or show, a
+   * menu for line, markers and moving it, remove), the grid button and the axes (folded; side and limits).
+   */
   function renderPanels(): void {
     const box = $("panelList");
+    // Keep what was open and where the focus was across the redraw.
+    const openAxes = new Set([...box.querySelectorAll<HTMLDetailsElement>("details.axes[open]")].map((d) => d.closest<HTMLElement>(".pset")?.dataset.p));
+    const openMenu = (box.querySelector("details.rowmenu[open]")?.closest("li") as HTMLElement | null)?.dataset.rk;
+    const act = document.activeElement as HTMLElement | null;
+    const focus = act && box.contains(act) ? { p: act.closest<HTMLElement>(".pset")?.dataset.p, rk: act.closest<HTMLElement>("li")?.dataset.rk ?? act.closest<HTMLElement>("li")?.dataset.ax, act: act.dataset.act ?? (act.tagName === "SUMMARY" ? "menu" : "") } : null;
     box.innerHTML = panels.map((p, k) => {
-      const sigs = p.sigs.map((s) => `
-        <li data-rk="${esc(s.rk)}"><span class="swatch" style="border-top: 3px ${s.style.dash.length ? "dashed" : "solid"} ${s.style.colour}"></span>
-          <span class="pname" title="${esc(s.ref.signal)}">${esc(s.label)}${s.unit ? ` (${esc(s.unit)})` : ""}</span>
-          <span class="muted">${s.state === "loading" ? "decoding…" : s.state === "none" ? esc(s.note || "no samples") : `${nf(s.series!.t.length)} samples${s.note ? "; " + esc(s.note) : ""}`}</span>
-          <label>Line <select data-act="line"><option value="step"${s.line === "step" ? " selected" : ""}>steps</option><option value="straight"${s.line === "straight" ? " selected" : ""}>straight</option></select></label>
-          <label><input type="checkbox" data-act="markers"${s.markers ? " checked" : ""} /> sample markers</label>
-          <label>Move to <select data-act="move"><option value="">—</option>${panels.filter((q) => q !== p).map((q) => `<option value="${q.id}">Plot ${panels.indexOf(q) + 1}</option>`).join("")}<option value="new">a new plot</option></select></label>
-          <button type="button" data-act="remove" aria-label="Remove ${esc(s.label)}">Remove</button></li>`).join("");
+      const sigs = p.sigs.map((s) => {
+        const name = `${s.label}${s.unit ? ` (${s.unit})` : ""}`;
+        const state = s.state === "loading" ? "decoding…" : s.state === "none" ? s.note || "no samples" : `${nf(s.series!.t.length)} samples${s.note ? "; " + s.note : ""}`;
+        return `
+        <li class="psig${s.hidden ? " off" : ""}" data-rk="${esc(s.rk)}">${swatchSvg(s.style)}
+          <span class="pname" title="${esc(s.ref.signal)}">${esc(name)}</span>
+          <span class="pstate">${esc(state)}${s.hidden ? ", hidden" : ""}</span>
+          <button type="button" class="ibtn" data-act="hide" aria-pressed="${s.hidden}" aria-label="Hide ${esc(s.label)}" data-tip="${s.hidden ? "Show on the plot" : "Hide from the plot"}">${icon(s.hidden ? "eyeOff" : "eye")}</button>
+          <details class="menu rowmenu"${openMenu === s.rk ? " open" : ""}><summary aria-label="Line, markers and plot for ${esc(s.label)}" data-tip="Line, markers, move to another plot">${icon("more")}</summary><div class="menubody">
+            <label>Line <select data-act="line"><option value="step"${s.line === "step" ? " selected" : ""}>steps (hold each value)</option><option value="straight"${s.line === "straight" ? " selected" : ""}>straight between samples</option></select></label>
+            <label><input type="checkbox" data-act="markers"${s.markers ? " checked" : ""} /> Sample markers</label>
+            <label>Move to <select data-act="move"><option value="">—</option>${panels.filter((q) => q !== p).map((q) => `<option value="${q.id}">Plot ${panels.indexOf(q) + 1}</option>`).join("")}<option value="new">a new plot</option></select></label>
+          </div></details>
+          <button type="button" class="ibtn" data-act="remove" aria-label="Remove ${esc(s.label)}" data-tip="Remove from the plot">${icon("close")}</button></li>`;
+      }).join("");
       const axes = [...p.axes.entries()].map(([ak, a]) => `
         <li data-ax="${esc(ak)}"><strong>${esc(ak)}</strong>
           <label>Side <select data-act="side"><option value="left"${a.side === "left" ? " selected" : ""}>left</option><option value="right"${a.side === "right" ? " selected" : ""}>right</option></select></label>
           <label><input type="checkbox" data-act="auto"${a.auto ? " checked" : ""} /> automatic limits</label>
           <label>lowest <input type="number" step="any" data-act="min" value="${esc(a.min)}"${a.auto ? " disabled" : ""} /></label>
           <label>highest <input type="number" step="any" data-act="max" value="${esc(a.max)}"${a.auto ? " disabled" : ""} /></label></li>`).join("");
-      return `<div class="pset" data-p="${p.id}"><h3 class="small">Plot ${k + 1} <label class="small"><input type="checkbox" data-act="grid"${p.grid ? " checked" : ""} /> grid</label></h3>
-        <ul class="psigs">${sigs}</ul><p class="muted">Axes (signals with the same unit share one; fixed limits that hide samples say so on the plot)</p><ul class="paxes">${axes}</ul></div>`;
+      const axNote = [...p.axes.entries()].map(([ak, a]) => `${ak} ${a.side}, ${a.auto ? "automatic" : `fixed ${a.min || "NA"} to ${a.max || "NA"}`}`).join("; ");
+      return `<div class="pset" data-p="${p.id}"><h3 class="small">Plot ${k + 1} <button type="button" class="ibtn" data-act="grid" aria-pressed="${p.grid}" aria-label="Grid on plot ${k + 1}" data-tip="Grid on or off (G: every plot)">${icon("grid")}</button></h3>
+        <ul class="psigs">${sigs}</ul>${axes ? `<details class="axes"${openAxes.has(String(p.id)) ? " open" : ""}><summary>Axes <span class="summary-note">${esc(axNote)}</span></summary><div class="details-body"><p class="muted">Signals with the same unit share one axis; fixed limits that hide samples say so on the plot.</p><ul class="paxes">${axes}</ul></div></details>` : ""}</div>`;
     }).join("");
     box.querySelectorAll<HTMLElement>(".pset").forEach((el) => {
       const p = panels.find((x) => x.id === Number(el.dataset.p))!;
-      el.querySelector<HTMLInputElement>('[data-act="grid"]')!.addEventListener("change", (ev) => { p.grid = (ev.target as HTMLInputElement).checked; draw(); });
+      el.querySelector<HTMLElement>('[data-act="grid"]')!.addEventListener("click", () => { p.grid = !p.grid; renderPanels(); draw(); });
       el.querySelectorAll<HTMLElement>("li[data-rk]").forEach((li) => {
         const rk = li.dataset.rk!;
         const s = p.sigs.find((x) => x.rk === rk)!;
+        li.querySelector('[data-act="hide"]')!.addEventListener("click", () => { s.hidden = !s.hidden; renderPanels(); draw(); status(`${s.label} ${s.hidden ? "hidden from" : "shown on"} the plot.`); });
         li.querySelector('[data-act="line"]')!.addEventListener("change", (ev) => { s.line = (ev.target as HTMLSelectElement).value as LineMode; draw(); });
         li.querySelector('[data-act="markers"]')!.addEventListener("change", (ev) => { s.markers = (ev.target as HTMLInputElement).checked; draw(); });
         li.querySelector('[data-act="move"]')!.addEventListener("change", (ev) => { const v = (ev.target as HTMLSelectElement).value; if (v) moveSignal(p, rk, v === "new" ? null : Number(v)); });
-        li.querySelector('[data-act="remove"]')!.addEventListener("click", () => removeSignal(p, rk));
+        li.querySelector('[data-act="remove"]')!.addEventListener("click", () => { removeSignal(p, rk); status(`${s.label} removed.`); });
       });
       el.querySelectorAll<HTMLElement>("li[data-ax]").forEach((li) => {
         const a = p.axes.get(li.dataset.ax!)!;
-        li.querySelector('[data-act="side"]')!.addEventListener("change", (ev) => { a.side = (ev.target as HTMLSelectElement).value as "left" | "right"; draw(); });
+        li.querySelector('[data-act="side"]')!.addEventListener("change", (ev) => { a.side = (ev.target as HTMLSelectElement).value as "left" | "right"; renderPanels(); draw(); });
         li.querySelector('[data-act="auto"]')!.addEventListener("change", (ev) => {
           a.auto = (ev.target as HTMLInputElement).checked;
           if (!a.auto && st) {
@@ -185,20 +222,42 @@ export function initPlots(app: App, requestCatalogue: () => void): PlotsUi {
           }
           renderPanels(); draw();
         });
-        for (const which of ["min", "max"] as const) li.querySelector(`[data-act="${which}"]`)!.addEventListener("change", (ev) => { a[which] = (ev.target as HTMLInputElement).value; draw(); });
+        for (const which of ["min", "max"] as const) li.querySelector(`[data-act="${which}"]`)!.addEventListener("change", (ev) => { a[which] = (ev.target as HTMLInputElement).value; renderPanels(); draw(); });
       });
     });
+    if (focus) {
+      const ps = box.querySelector<HTMLElement>(`.pset[data-p="${focus.p}"]`);
+      const row = focus.rk ? ps?.querySelector<HTMLElement>(`li[data-rk="${CSS.escape(focus.rk)}"], li[data-ax="${CSS.escape(focus.rk)}"]`) : ps;
+      const el = focus.act === "menu" ? row?.querySelector<HTMLElement>("summary") : focus.act ? row?.querySelector<HTMLElement>(`[data-act="${focus.act}"]`) : null;
+      (el ?? ps?.querySelector<HTMLElement>("button"))?.focus({ preventScroll: true });
+    }
+  }
+
+  /** Each shown signal's values at the cursors, for its legend line: "A 12.5  B 14  B−A 1.5". */
+  function legendNote(s: Series): string | undefined {
+    if (cursors.a === undefined && cursors.b === undefined) return undefined;
+    const at = (t: number | undefined) => { if (t === undefined) return null; const r = readAt(s, t); return r ? r : undefined; };
+    const a = at(cursors.a), b = at(cursors.b);
+    const txt = (r: ReturnType<typeof at>) => (r === undefined ? "no sample" : r ? valueText(s, r.v) : "");
+    const parts: string[] = [];
+    if (cursors.a !== undefined) parts.push(`A ${txt(a)}`);
+    if (cursors.b !== undefined) parts.push(`B ${txt(b)}`);
+    if (a && b && !s.values?.length) { const d = b.v - a.v; parts.push(`B−A ${Number.isNaN(d) ? "NA" : fmtNum(d) + (s.unit ? ` ${s.unit}` : "")}`); }
+    return parts.join("   ");
   }
 
   function specs(): PanelSpec[] {
-    return panels.map((p) => ({
-      grid: p.grid,
-      axes: [...p.axes.entries()].map(([ak, a]): AxisSpec => ({
-        id: ak, label: p.sigs.filter((s) => !s.states && axisKey(s.unit) === ak).map((s) => s.series?.name ?? s.ref.signal).join(", "), unit: a.unit, side: a.side,
-        limits: a.auto ? "auto" : { min: a.min === "" ? NaN : Number(a.min), max: a.max === "" ? NaN : Number(a.max) },
-      })),
-      signals: p.sigs.filter((s) => s.series).map((s) => ({ series: s.series!, axis: axisKey(s.unit), style: s.style, line: s.line, markers: s.markers })),
-    }));
+    return panels.map((p) => {
+      const shown = p.sigs.filter((s) => s.series && !s.hidden);
+      return {
+        grid: p.grid,
+        axes: [...p.axes.entries()].filter(([ak]) => shown.some((s) => !s.states && axisKey(s.unit) === ak)).map(([ak, a]): AxisSpec => ({
+          id: ak, label: shown.filter((s) => !s.states && axisKey(s.unit) === ak).map((s) => s.series?.name ?? s.ref.signal).join(", "), unit: a.unit, side: a.side,
+          limits: a.auto ? "auto" : { min: a.min === "" ? NaN : Number(a.min), max: a.max === "" ? NaN : Number(a.max) },
+        })),
+        signals: shown.map((s) => ({ series: s.series!, axis: axisKey(s.unit), style: s.style, line: s.line, markers: s.markers, legendNote: legendNote(s.series!) })),
+      };
+    });
   }
 
   // ---------------------------------------------------------------- XY
@@ -289,7 +348,7 @@ export function initPlots(app: App, requestCatalogue: () => void): PlotsUi {
         msgs.push("Choose an X and a Y signal that have been decoded.");
       }
     } else {
-      st = renderStack(ctx, specs(), rect, view, o, cursors);
+      st = renderStack(ctx, specs(), rect, view, o, { ...cursors, trace: traceTime() });
       st.panels.forEach((ps, k) => { for (const n of ps.notices) msgs.push(`Plot ${k + 1}: ${n}`); for (const n of ps.messages) msgs.push(`Plot ${k + 1}: ${n}`); });
       if (boxSel && st.panels[0]) {
         const pl = st.layout;
@@ -305,16 +364,16 @@ export function initPlots(app: App, requestCatalogue: () => void): PlotsUi {
 
   function renderCursorTable(): void {
     const tbl = $("cursorTable");
-    const sigs = allSigs().filter((s) => s.series);
+    const sigs = allSigs().filter((s) => s.series && !s.hidden);
     if (!sigs.length || (cursors.a === undefined && cursors.b === undefined)) {
-      tbl.innerHTML = sigs.length ? `<caption>Click the plot to place cursor A (and B: choose it above) to see values here.</caption>` : "";
+      tbl.innerHTML = sigs.length ? `<caption>Click the plot to place cursor A (and B: choose it in the toolbar) to see values here and in the legend.</caption>` : "";
       return;
     }
     const o = opts();
     const rows = cursorTable(sigs.map((s) => s.series!), cursors.a, cursors.b);
     const t = (x: number | undefined) => (x === undefined ? "not placed" : formatTime(x, o.time, 6));
     const cell = (r: (typeof rows)[number]["a"], s: Series) => (r ? `${esc(valueText(s, r.v))} <span class="muted">at ${esc(formatTime(r.t, o.time, 6))}</span>` : `<span class="muted">no sample yet</span>`);
-    tbl.innerHTML = `<caption>Values at the cursors: each the last real sample at or before the cursor (what the step line shows there). A at ${esc(t(cursors.a))}; B at ${esc(t(cursors.b))}${cursors.a !== undefined && cursors.b !== undefined ? `; B − A = ${esc(formatDuration(cursors.b - cursors.a))}` : ""}.</caption>
+    tbl.innerHTML = `<caption>Values at the cursors, each the last real sample at or before the cursor (what the step line shows there). A at ${esc(t(cursors.a))}; B at ${esc(t(cursors.b))}${cursors.a !== undefined && cursors.b !== undefined ? `; B − A = ${esc(formatDuration(cursors.b - cursors.a))}` : ""}.</caption>
       <thead><tr><th scope="col">Signal</th><th scope="col">A</th><th scope="col">B</th><th scope="col">B − A</th><th scope="col">Time between the samples</th></tr></thead>
       <tbody>${rows.map((r, k) => {
         const s = sigs[k].series!;
@@ -392,17 +451,57 @@ export function initPlots(app: App, requestCatalogue: () => void): PlotsUi {
     }
   }
 
+  /** The time of the trace's selected row on the plots' time line, or undefined. */
+  function traceTime(): number | undefined {
+    if (!traceMark) return undefined;
+    const f = timelineOf().files.find((x) => x.fileId === traceMark!.fileId);
+    return f ? traceMark.ft + f.shift : undefined;
+  }
+
+  const zoomBy = (f: number) => { if (view) { const s = view.t1 - view.t0, m = (view.t0 + view.t1) / 2; setView({ t0: m - s * f / 2, t1: m + s * f / 2 }); } };
+  /** Fit Y: every value axis back to automatic limits, which fit the samples in view; the time range stays. */
+  function fitY(): void {
+    let fixed = 0;
+    for (const p of panels) for (const a of p.axes.values()) { if (!a.auto) fixed++; a.auto = true; }
+    renderPanels(); draw();
+    status(`Value axes fitted to the samples in view${fixed ? ` (${nf(fixed)} fixed ${fixed === 1 ? "axis" : "axes"} set back to automatic limits)` : ""}; the time range is kept.`);
+  }
+  /** Moves the chosen cursor to the previous or next sample time of any shown signal. */
+  function stepCursor(dir: 1 | -1): void {
+    const which = (document.querySelector('input[name="plotCur"]:checked') as HTMLInputElement).value as "a" | "b";
+    const at = cursors[which] ?? (view ? (view.t0 + view.t1) / 2 : undefined);
+    if (at === undefined) return;
+    let best: number | undefined;
+    for (const s of allSigs()) {
+      if (!s.series || s.hidden) continue;
+      const t = s.series.t;
+      // Binary search for the first sample after (or the last before) the cursor.
+      let lo = 0, hi = t.length;
+      while (lo < hi) { const m = (lo + hi) >> 1; if (dir > 0 ? t[m] <= at : t[m] < at) lo = m + 1; else hi = m; }
+      const i = dir > 0 ? lo : lo - 1;
+      if (i < 0 || i >= t.length) continue;
+      if (best === undefined || (dir > 0 ? t[i] < best : t[i] > best)) best = t[i];
+    }
+    if (best === undefined) { status(`No sample ${dir > 0 ? "after" : "before"} cursor ${which.toUpperCase()}.`); return; }
+    cursors = { ...cursors, [which]: best };
+    if (view && (best < view.t0 || best > view.t1)) { const span = view.t1 - view.t0; view = { t0: best - span / 2, t1: best + span / 2 }; userView = true; }
+    draw();
+  }
+
   canvas.addEventListener("keydown", (ev) => {
-    if (!view) return;
+    if (!view || ev.ctrlKey || ev.metaKey || ev.altKey) return;
     const span = view.t1 - view.t0;
     const mid = (view.t0 + view.t1) / 2;
     let done = true;
     switch (ev.key) {
-      case "ArrowLeft": setView({ t0: view.t0 - span * 0.1, t1: view.t1 - span * 0.1 }); break;
-      case "ArrowRight": setView({ t0: view.t0 + span * 0.1, t1: view.t1 + span * 0.1 }); break;
-      case "+": case "=": setView({ t0: mid - span * 0.4, t1: mid + span * 0.4 }); break;
-      case "-": case "_": setView({ t0: mid - span * 0.625, t1: mid + span * 0.625 }); break;
-      case "0": case "Home": fit(); break;
+      case "ArrowLeft": if (ev.shiftKey) stepCursor(-1); else setView({ t0: view.t0 - span * 0.1, t1: view.t1 - span * 0.1 }); break;
+      case "ArrowRight": if (ev.shiftKey) stepCursor(1); else setView({ t0: view.t0 + span * 0.1, t1: view.t1 + span * 0.1 }); break;
+      case "+": case "=": case "i": case "I": zoomBy(0.8); break;
+      case "-": case "_": case "o": case "O": zoomBy(1.25); break;
+      case "0": case "Home": case "w": case "W": fit(); break;
+      case "f": case "F": fitY(); break;
+      case "g": case "G": { const on = !panels.every((p) => p.grid); for (const p of panels) p.grid = on; renderPanels(); draw(); status(`Grid ${on ? "on" : "off"} on every plot.`); break; }
+      case ".": { const shown = allSigs().filter((x) => !x.hidden); const on = !shown.every((x) => x.markers); for (const x of shown) x.markers = on; renderPanels(); draw(); status(`Sample markers ${on ? "on" : "off"}.`); break; }
       case "a": case "A": cursors = { ...cursors, a: mid }; draw(); break;
       case "b": case "B": cursors = { ...cursors, b: mid }; draw(); break;
       default: done = false;
@@ -413,12 +512,25 @@ export function initPlots(app: App, requestCatalogue: () => void): PlotsUi {
   function fit(): void {
     userView = false;
     view = fitAll(allSigs().filter((s) => s.series).map((s) => s.series!));
+    for (const p of panels) for (const a of p.axes.values()) a.auto = true;
+    renderPanels();
     draw();
   }
   $("plotFit").addEventListener("click", fit);
-  $("plotIn").addEventListener("click", () => { if (view) { const s = view.t1 - view.t0, m = (view.t0 + view.t1) / 2; setView({ t0: m - s * 0.4, t1: m + s * 0.4 }); } });
-  $("plotOut").addEventListener("click", () => { if (view) { const s = view.t1 - view.t0, m = (view.t0 + view.t1) / 2; setView({ t0: m - s * 0.625, t1: m + s * 0.625 }); } });
+  $("plotFitY").addEventListener("click", fitY);
+  $("plotIn").addEventListener("click", () => zoomBy(0.8));
+  $("plotOut").addEventListener("click", () => zoomBy(1.25));
   $("plotClearCur").addEventListener("click", () => { cursors = {}; draw(); });
+  $("plotToTrace").addEventListener("click", () => {
+    if (cursors.a === undefined) { status("Place cursor A first: click the plot (with A chosen), or press A with the plot selected."); return; }
+    showInTrace(cursors.a);
+  });
+  // A double-click shows that time in the trace (the two clicks also place the chosen cursor there).
+  canvas.addEventListener("dblclick", (ev) => {
+    const ts = timeScale();
+    if (!ts || kind === "xy") return;
+    showInTrace(ts.toData(localXY(ev).x));
+  });
 
   // Drag a signal from the list onto a plot, or onto "new plot".
   const rkOf = (ev: DragEvent) => ev.dataTransfer?.getData("text/plain") ?? "";
@@ -499,5 +611,10 @@ export function initPlots(app: App, requestCatalogue: () => void): PlotsUi {
     },
     hidden() { visible = false; },
     plotted: () => allSigs().map((s) => s.ref),
+    setTraceMark(m) {
+      if (m?.fileId === traceMark?.fileId && m?.ft === traceMark?.ft) return;
+      traceMark = m;
+      if (visible) draw();
+    },
   };
 }

@@ -131,6 +131,8 @@ export interface SignalSpec {
   /** "step" (default): each value holds until the next sample. "straight": straight lines between samples. */
   line?: LineMode;
   markers?: boolean;
+  /** Words after the signal's name in the legend (the page puts the values at the cursors here). */
+  legendNote?: string;
 }
 export interface PanelSpec { axes: AxisSpec[]; signals: SignalSpec[]; grid?: boolean; /** relative height, default 1 */ weight?: number }
 /** The visible time range, ns on the timeline. */
@@ -181,10 +183,23 @@ function legendText(sig: SignalSpec, spec: PanelSpec): string {
   return `${s.name}${unit}${ax ? ` [${ax.label || ax.id}]` : ""}`;
 }
 
+/** The legend's pieces: each signal's swatch and name, then its note (if any) as a piece of its own, so that on a
+ * narrow plot the note goes on to the next row rather than being cut off. */
+interface LegendItem { text: string; signal: number; swatch: boolean }
+function legendItems(spec: PanelSpec): LegendItem[] {
+  const out: LegendItem[] = [];
+  spec.signals.forEach((sig, i) => {
+    out.push({ text: legendText(sig, spec), signal: i, swatch: true });
+    if (sig.legendNote) out.push({ text: sig.legendNote, signal: i, swatch: false });
+  });
+  return out;
+}
+const itemWidth = (ctx: Ctx2D, it: LegendItem) => (it.swatch ? SWATCH + 4 : 0) + ctx.measureText(it.text).width + 14;
+
 function legendRows(ctx: Ctx2D, spec: PanelSpec, width: number): number {
   let rows = spec.signals.length ? 1 : 0, x = 0;
-  for (const sig of spec.signals) {
-    const w = SWATCH + 4 + ctx.measureText(legendText(sig, spec)).width + 14;
+  for (const it of legendItems(spec)) {
+    const w = itemWidth(ctx, it);
     if (x > 0 && x + w > width) { rows++; x = 0; }
     x += w;
   }
@@ -450,7 +465,8 @@ export function renderStack(ctx: Ctx2D, panels: PanelSpec[], rect: Rect, view: V
 
 // ---------------------------------------------------------------- cursors
 
-export interface Cursors { a?: number; b?: number }
+/** Cursor times, ns on the time line; `trace`: the time of the row selected in the trace (a mark only, no values). */
+export interface Cursors { a?: number; b?: number; trace?: number }
 /** "previous": the last sample at or before the cursor (what a step line shows there). "nearest": closest in time (earlier on a tie). */
 export type ReadRule = "previous" | "nearest";
 export interface CursorSample {
@@ -504,11 +520,27 @@ export function cursorTable(series: Series[], ta: number | undefined, tb: number
   });
 }
 
-/** Draws cursor lines A (solid) and B (dashed), labelled, across every panel, with a ring on the sample each reads. */
+/**
+ * Draws cursor lines A (solid) and B (dashed), labelled, across every panel, with a ring on the sample each reads;
+ * and the trace's selected row as a dotted line labelled T (no ring: it is a mark, not a reading).
+ */
 export function drawCursors(ctx: Ctx2D, st: StackState, cursors: Cursors, opts: PlotOptions, rule: ReadRule = "previous"): void {
   const th = themeOf(opts);
-  const marks: [string, number | undefined, number[]][] = [["A", cursors.a, []], ["B", cursors.b, [6, 4]]];
   ctx.save();
+  if (cursors.trace !== undefined && Number.isFinite(cursors.trace)) {
+    for (const p of st.panels) {
+      const x = p.time.toPx(cursors.trace), pl = p.layout.plot;
+      if (x < pl.x - 0.5 || x > pl.x + pl.w + 0.5) continue;
+      ctx.strokeStyle = th.muted; ctx.lineWidth = 1.5; ctx.setLineDash([1.5, 3]);
+      ctx.beginPath(); ctx.moveTo(snap(x), pl.y); ctx.lineTo(snap(x), pl.y + pl.h); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.font = th.smallFont; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+      ctx.fillStyle = th.background; ctx.fillRect(x - 7, pl.y + pl.h - 14, 14, 14);
+      ctx.strokeStyle = th.muted; ctx.lineWidth = 1; ctx.beginPath(); ctx.rect(snap(x - 7), snap(pl.y + pl.h - 14), 14, 14); ctx.stroke();
+      ctx.fillStyle = th.text; ctx.fillText("T", x, pl.y + pl.h - 1);
+    }
+  }
+  const marks: [string, number | undefined, number[]][] = [["A", cursors.a, []], ["B", cursors.b, [6, 4]]];
   for (const [name, t, dash] of marks) {
     if (t === undefined || !Number.isFinite(t)) continue;
     for (const p of st.panels) {
@@ -980,13 +1012,14 @@ function drawSwatch(ctx: Ctx2D, x: number, y: number, style: SignalStyle, th: Pl
 function drawLegend(ctx: Ctx2D, spec: PanelSpec, signals: SignalState[], r: Rect, th: PlotTheme): void {
   ctx.font = th.smallFont; ctx.textAlign = "left"; ctx.textBaseline = "middle";
   let x = 0, row = 0;
-  for (let i = 0; i < signals.length; i++) {
-    const text = legendText(spec.signals[i], spec), w = SWATCH + 4 + ctx.measureText(text).width + 14;
+  for (const it of legendItems(spec)) {
+    const w = itemWidth(ctx, it);
     if (x > 0 && x + w > r.w) { row++; x = 0; }
     const yy = r.y + row * LEGEND_ROW + LEGEND_ROW / 2;
-    drawSwatch(ctx, r.x + x, yy, signals[i].style, th);
+    const tx = it.swatch ? SWATCH + 4 : 0;
+    if (it.swatch) drawSwatch(ctx, r.x + x, yy, signals[it.signal].style, th);
     ctx.fillStyle = th.text;
-    ctx.fillText(text, r.x + x + SWATCH + 4, yy);
+    ctx.fillText(fitText(ctx, it.text, r.w - tx), r.x + x + tx, yy);
     x += w;
   }
 }

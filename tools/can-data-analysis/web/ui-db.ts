@@ -7,6 +7,7 @@ import type { DbSummary, GroupReport, FromWorker } from "./worker.ts";
 import { fmtId } from "./trace.ts";
 import { MATCH_MODES, MODE_WORD } from "./dbset.ts";
 import type { MatchMode } from "./dbset.ts";
+import { icon } from "./icons.ts";
 
 const isAnnexName = (name: string) => /\.xlsx?$/i.test(name);
 const pgnText = (p: number) => `${p} (0x${p.toString(16).toUpperCase().padStart(4, "0")})`;
@@ -40,8 +41,8 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
     const el = document.createElement("li");
     el.className = `file db${annex ? " annex" : ""}`;
     el.innerHTML = `
-      <div class="fhead"><button type="button" class="ftoggle" aria-expanded="true" aria-controls="dbody-${dbId}" title="Show or hide this database's details"><span class="tri" aria-hidden="true"></span><span class="fname"></span></button><span class="muted small fsize"></span><span class="small fbrief"></span><span class="grow"></span>
-        <button type="button" class="small dremove">Remove</button></div>
+      <div class="fhead"><button type="button" class="ftoggle" aria-expanded="true" aria-controls="dbody-${dbId}" data-tip="Show or hide this database's details"><span class="tri" aria-hidden="true">${icon("chevron")}</span><span class="fname"></span></button><span class="muted small fsize"></span><span class="small fbrief"></span><span class="grow"></span>
+        <button type="button" class="ibtn dremove" data-tip="Remove this database">${icon("close")}</button></div>
       <div class="fbody" id="dbody-${dbId}">
       ${annex ? `<p class="small muted">Your J1939 Digital Annex: read here only, never put in a project file.</p>` : `<div class="frow"><label>Text encoding <select class="denc"><option value="windows-1252">Windows-1252 (usual for DBC files)</option><option value="utf-8">UTF-8</option></select></label></div>`}
       <p class="status"></p>
@@ -51,7 +52,7 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
       <div class="dsave">
         ${annex ? `<h4 class="dsaveh">Convert this Digital Annex to a DBC</h4>
         <p class="small">Writes the PGNs and SPNs this tool decodes from your sheet as a DBC file, made here in the page and saved only to your computer. <strong>The DBC file holds content from your own copy of the SAE J1939 Digital Annex, so it is covered by your SAE licence terms</strong>, like the spreadsheet itself. Rows the tool does not decode are not in it: the report counts them by reason, and the list "Not decodable from this sheet" above names them with the reason (an SPN listed twice with the same cells is in the file once).</p>` : ""}
-        <div class="frow"><button type="button" class="dsavebtn" disabled>Save as DBC</button>
+        <div class="frow"><button type="button" class="dsavebtn tb" disabled>${icon("download")}<span>Save as DBC</span></button>
           <label class="small">Encoding of the saved file <select class="dsaveenc"><option value="windows-1252">Windows-1252 (as cantools writes DBC files)</option><option value="utf-8">UTF-8 (then open it as UTF-8: the file does not say so itself)</option></select></label></div>
         <div class="dsaveout" aria-live="polite"></div>
       </div>
@@ -133,7 +134,8 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
         s.problems.length > shown.length ? `<p class="small">The first ${nf(shown.length)} are listed.</p>` : ""}<table class="ptable"><thead><tr><th>Line</th><th>Kind</th><th>Text</th></tr></thead><tbody>${
         shown.map((p) => `<tr><td class="num">${p.line ? nf(p.line) : "NA"}</td><td>${esc(p.kind)}</td><td><code>${esc(p.text)}</code></td></tr>`).join("")}</tbody></table></div></details>`;
     }
-    q(".fbrief").textContent = dbBrief(s);
+    const warn = s.status === "error" || (!s.annex && s.problems.length > 0);
+    q(".fbrief").innerHTML = warn ? `<span class="warnmark">${icon("warn")}<span class="sr-only">Needs attention: </span></span>${esc(dbBrief(s))}` : esc(dbBrief(s));
     (q(".dsavebtn") as HTMLButtonElement).disabled = s.status !== "done";
     refreshSummary();
     renderChannels();
@@ -170,8 +172,13 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
       names ? `${nf(names)} message names used for more than one identifier` : "",
     ].filter(Boolean).join("; ");
     const all = db.size, failed = [...db.values()].filter((d) => d.s.status === "error").length, reading = all - ready.length - failed;
-    $("dbPanelNote").textContent = all ? [`${nf(all)} database${all > 1 ? "s" : ""}`, reading ? `${nf(reading)} being read` : "", failed ? `${nf(failed)} could not be read` : "",
-      unresolved ? `${nf(unresolved)} clash${unresolved > 1 ? "es" : ""} to choose` : ""].filter(Boolean).join(", ") : "";
+    // Anything that needs attention (a database not read, lines not used, clashes to choose) has a warning mark, so the
+    // section can be collapsed without hiding it.
+    const unread = [...db.values()].filter((d) => d.s.status === "done" && !d.s.annex && d.s.problems.length > 0).length;
+    const warn = [failed ? `${nf(failed)} could not be read` : "", unread ? `${nf(unread)} with lines not used` : "",
+      unresolved ? `${nf(unresolved)} clash${unresolved > 1 ? "es" : ""} to choose` : ""].filter(Boolean).join(", ");
+    $("dbPanelNote").innerHTML = all ? esc([`${nf(all)} database${all > 1 ? "s" : ""}`, reading ? `${nf(reading)} being read` : ""].filter(Boolean).join(", "))
+      + (warn ? `, <span class="warnmark">${icon("warn")}${esc(warn)}</span>` : "") : "";
     $("dbListBar").hidden = all < 2;
   }
 

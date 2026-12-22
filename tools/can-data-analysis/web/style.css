@@ -11,7 +11,10 @@
 .drop.over { border-color: var(--navy); background: #eef0fb; }
 .drop p { margin: 4px 0; }
 .drop label.button:focus-within { outline: 2px solid var(--link-hover); outline-offset: 2px; }
-.files { list-style: none; padding: 0; margin: 12px 0 0; display: grid; gap: 10px; }
+/* minmax(0, 1fr): an entry never grows wider than the column (a long option in a select would push it out on a phone). */
+.files { list-style: none; padding: 0; margin: 12px 0 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.file select { max-width: calc(100vw - 72px); }
+.file .frow label { min-width: 0; max-width: 100%; }
 .file { border: 1px solid var(--line-soft); border-radius: 4px; padding: 10px 12px; font-family: var(--sans); font-size: 0.92rem; background: #fff; }
 .file .fhead { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
 .file .fname { font-weight: 700; overflow-wrap: anywhere; }
@@ -31,10 +34,8 @@
 .memline { font-family: var(--sans); font-size: 0.88rem; color: var(--muted); margin: 8px 0 0; }
 
 /* Trace controls */
-.tbar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-family: var(--sans); font-size: 0.92rem; margin: 8px 0; }
+.tbar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-family: var(--sans); font-size: 0.85rem; margin: 6px 0; position: relative; }
 .tbar .grp { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
-.tbar button { padding: 4px 10px; font-size: 0.9rem; }
-.tbar select { padding: 4px 6px; }
 .posbar { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-family: var(--sans); font-size: 0.9rem; margin: 6px 0; }
 .posbar input[type=range] { flex: 1; min-width: 160px; }
 .filters .fgrid { display: grid; grid-template-columns: max-content 1fr; gap: 10px 14px; align-items: start; font-family: var(--sans); font-size: 0.92rem; }
@@ -171,7 +172,6 @@ td.bad, .bad { color: var(--bad); }
 .picker { display: flex; flex-direction: column; gap: 4px; font-family: var(--sans); }
 .picker input[type=search] { width: 100%; padding: 4px 6px; }
 .siglist { list-style: none; margin: 0; padding: 0; max-height: 520px; overflow-y: auto; border: 1px solid var(--line); background: #fff; }
-.siglist li { border-bottom: 1px solid #f1efe2; }
 .sigitem { display: block; width: 100%; text-align: left; background: #fff; border: none; padding: 4px 6px; font: inherit; font-size: 0.82rem; cursor: grab; }
 .sigitem:hover { background: #eef0fb; }
 .sigitem:focus-visible { outline: 2px solid var(--link-hover); outline-offset: -2px; }
@@ -228,10 +228,11 @@ ul.plain { list-style: none; padding: 0; margin: 0; }
 button.ptoggle, button.ftoggle { font: inherit; color: inherit; background: none; border: none; border-radius: 2px; padding: 0; margin: 0; cursor: pointer; text-align: left; display: inline-flex; align-items: baseline; gap: 0.3em; }
 button.ptoggle:hover, button.ftoggle:hover { background: none; color: var(--link-hover); }
 button.ptoggle:focus-visible, button.ftoggle:focus-visible { outline: 2px solid var(--link-hover); outline-offset: 2px; }
-.tri::before { content: "▾"; display: inline-block; width: 0.9em; font-family: var(--sans); }
-[aria-expanded=false] > .tri::before { content: "▸"; }
+.tri { display: inline-flex; align-self: center; color: var(--navy); }
+.tri .ic { width: 1em; height: 1em; transition: transform 0.15s; }
+[aria-expanded=false] > .tri .ic { transform: rotate(-90deg); }
 .phead .summary-note { font-size: 0.9rem; }
-.phead .tri { font-size: 0.7em; color: var(--navy); }
+.phead .tri .ic { width: 0.8em; height: 0.8em; }
 .file .ftoggle .fname { font-weight: 700; overflow-wrap: anywhere; }
 .file .fbrief { color: var(--muted); }
 .file:not(.collapsed) .fbrief { display: none; }
@@ -239,19 +240,16 @@ button.ptoggle:focus-visible, button.ftoggle:focus-visible { outline: 2px solid 
 .listbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 0; font-family: var(--sans); }
 
 /* Find and go to (trace) */
-.findbar input[type=search] { width: min(22em, 100%); font-family: var(--mono); padding: 4px 6px; }
-.findopts { margin: 4px 0; }
-.findopts .opts { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 6px; }
-.findopts p { margin: 6px 0 0; }
-.findstatus { margin: 4px 0; min-height: 1.3em; }
+.findbar input[type=search] { width: min(19em, 52vw); font-family: var(--mono); }
+.findopts .opts { display: flex; flex-wrap: wrap; gap: 2px 16px; }
+.findopts p { margin: 0; }
+.tstatus { margin: 0; }
+.tstatus:has(span:not(:empty)) { margin: 2px 0 4px; }
 .findstatus.bad, #gotoMsg.bad { color: var(--bad); font-weight: 700; }
 .findbar progress { width: 120px; }
 .posbar .posslider { flex: 1 1 320px; display: flex; gap: 6px 10px; align-items: center; flex-wrap: wrap; }
 .posbar .grp { display: flex; flex-wrap: wrap; gap: 4px 6px; align-items: center; }
-#gotoVal { width: 17em; font-family: var(--mono); padding: 4px 6px; }
-.posbar button { padding: 4px 10px; font-size: 0.9rem; }
-.gotohelp { margin: 0 0 6px; }
-@media (max-width: 640px) { #findKeys { display: none; } }
+#gotoVal { width: 15em; font-family: var(--mono); }
 /* "Save as DBC" in each database entry. */
 .file.db .dsave { border-top: 1px solid var(--line-soft); margin-top: 8px; padding-top: 6px; }
 .file.db .dsaveh { font-family: var(--sans); font-size: 0.95rem; margin: 4px 0; }
@@ -278,4 +276,122 @@ button.ptoggle:focus-visible, button.ftoggle:focus-visible { outline: 2px solid 
   .calc-layout { grid-template-columns: 1fr; }
   .calclist li { grid-template-columns: 1fr; }
   .calclist .cbtns { grid-column: 1; grid-row: auto; }
+}
+
+/* ---------------------------------------------------------------- Toolbars, icons, tooltips, help pop-ups, menus
+   Inside the tool's toolbars only: sans, 0.85 rem, regular weight, 28 px high; icon buttons 28 x 28. The site's
+   button style (global.css) is unchanged everywhere else. Icons: web/icons.ts. Tooltips and pop-ups: web/tip.ts. */
+.ic { width: 1.25em; height: 1.25em; flex: none; vertical-align: -0.25em; }
+.tb { display: inline-flex; align-items: center; gap: 4px; }
+.tbar button, .tbar .button, .hbtns .tb, .listbar .ibtn, .tbar details.menu > summary, .pset .ibtn, .psig .ibtn, details.menu.rowmenu > summary {
+  font-family: var(--sans); font-weight: 400; font-size: 0.85rem; height: 28px; min-width: 28px; padding: 0 8px; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box; border-radius: 3px; }
+.tbar button.primary { padding: 0 12px; }
+.ibtn { width: 28px; padding: 0 !important; }
+.ibtn .ic, .tb .ic, .tbar summary .ic { width: 18px; height: 18px; }
+.tbar select, .tbar input[type=text], .tbar input[type=search], .tbar input[type=number] { height: 28px; padding: 0 6px; font-size: 0.85rem; box-sizing: border-box; }
+.tbar .segmented span { display: inline-flex; align-items: center; gap: 3px; height: 26px; padding: 0 10px; font-weight: 400; }
+.tbar .segmented.iseg span { padding: 0 5px; min-width: 26px; justify-content: center; }
+.tbar .segmented .ic { width: 18px; height: 18px; }
+.tbar .segmented i { font-style: normal; }
+.tbar label.grp, .tbar .opts label, .menubody label { min-height: 24px; }
+.tbar .glab { color: var(--muted); }
+.tbar .tgrow { flex: 1 1 0; min-width: 0; }
+.joined { display: inline-flex; align-items: stretch; }
+.joined > input { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.joined > button { border-radius: 0 !important; margin-left: -1px; }
+.joined > button:last-child { border-top-right-radius: 3px !important; border-bottom-right-radius: 3px !important; }
+.hbtns { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.hbtns .tb { font-size: 0.85rem; }
+label.button:focus-within { outline: 2px solid var(--link-hover); outline-offset: 2px; }
+.pheadrow { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: center; justify-content: space-between; }
+.pheadrow h2 { margin: 0.4em 0; }
+#projPanel .phead .summary-note { font-size: 0.86rem; }
+kbd { font-family: var(--mono); font-size: 0.82em; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; background: var(--beige); white-space: nowrap; }
+
+/* Tooltip (one for the page). */
+.tip { position: absolute; z-index: 60; max-width: 22rem; background: var(--navy-deep); color: #fff; font-family: var(--sans); font-size: 0.8rem; line-height: 1.3; padding: 4px 8px; border-radius: 4px; pointer-events: none; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); }
+.tip[hidden] { display: none; }
+
+/* "?" help pop-ups: under the toolbar, at its right end. */
+.helppop { position: absolute; right: 0; top: calc(100% + 4px); z-index: 50; box-sizing: border-box; width: min(38rem, calc(100vw - 16px)); max-height: min(70vh, 640px); overflow: auto; background: #fff; color: var(--text); border: 1px solid var(--navy); border-radius: 6px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); padding: 6px 14px 10px; font-size: 0.88rem; line-height: 1.45; }
+.helppop[hidden] { display: none !important; }
+.helppop h3 { font-family: var(--sans); font-size: 0.95rem; margin: 8px 0 2px; }
+.helppop p { margin: 2px 0 6px; }
+.helppop ul { padding-left: 1.2em; margin: 2px 0 6px; }
+.helppop li { margin: 2px 0; }
+button.helpbtn[aria-expanded=true] { background: var(--navy); color: #fff; }
+
+/* Menus: a details whose body pops up under its summary. Overrides the site's look for details here only. */
+details.menu { position: relative; background: none; margin: 0; border-radius: 0; }
+details.menu > summary { list-style: none; border: 1px solid var(--navy); background: #fff; color: var(--navy); position: static; flex-wrap: nowrap; transition: none; }
+details.menu > summary::before { content: none; }
+details.menu > summary:hover { border-bottom-color: var(--navy); background: var(--beige); }
+details.menu[open] > summary { background: var(--navy); color: #fff; }
+details.menu > summary .ic { transition: transform 0.15s; }
+details.menu:not([open]) > .menubody { display: none; }
+details.menu > .menubody { position: absolute; left: 0; top: calc(100% + 4px); z-index: 50; box-sizing: border-box; width: max-content; max-width: min(30rem, calc(100vw - 24px)); background: #fff; color: var(--text); border: 1px solid var(--navy); border-radius: 6px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25); padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; font-family: var(--sans); font-size: 0.88rem; line-height: 1.4; }
+details.menu > .menubody label { display: flex; gap: 6px; align-items: center; }
+details.menu > .menubody .opts label { display: inline-flex; }
+details.menu > .menubody p { margin: 0; }
+details.menu.right > .menubody { left: auto; right: 0; }
+
+/* Warning marks in collapsed headings and entries: an icon and words, never colour alone. */
+.warnmark { display: inline-flex; align-items: center; gap: 3px; color: var(--bad); font-weight: 700; }
+.warnmark .ic { width: 1.05em; height: 1.05em; }
+
+/* Sticky tab bar: the views stay one click away while scrolling. */
+/* Sticky takes "left" as its own offset, so the tab bar is widened with a margin rather than the shift .can-wide uses. */
+.tabs.can-wide { position: sticky; top: 0; z-index: 20; background: var(--bg, #fff); padding-top: 4px; left: auto; transform: none; margin-left: calc((100% - min(calc(100vw - 24px), 1400px)) / 2); }
+@media (max-width: 640px) {
+  .tabs.can-wide { margin-left: 0; flex-wrap: nowrap; overflow-x: auto; gap: 2px; }
+  .tabs [role=tab] { padding: 6px 9px; font-size: 0.88rem; flex: none; }
+}
+
+/* Signal picker: grouped by message, signal name first (ui-signals.ts). */
+.siglist .sgroup { border-bottom: 1px solid #f1efe2; }
+.siglist .ghead { display: grid; grid-template-columns: auto 1fr; column-gap: 4px; width: 100%; align-items: center; text-align: left; background: var(--beige); border: none; border-radius: 0; padding: 4px 6px; min-height: 28px; font: inherit; font-family: var(--sans); font-size: 0.8rem; font-weight: 400; color: var(--text); cursor: pointer; }
+.siglist .ghead:hover { background: var(--beige-deep, #ebe8c8); }
+.siglist .ghead:focus-visible { outline: 2px solid var(--link-hover); outline-offset: -2px; }
+.siglist .ghead .gname { font-weight: 700; overflow-wrap: anywhere; }
+.siglist .ghead .gmeta { grid-column: 2; color: var(--muted); font-size: 0.74rem; overflow-wrap: anywhere; }
+.siglist ul { list-style: none; margin: 0; padding: 0; }
+.siglist ul li { border-top: 1px solid #f1efe2; }
+.sigitem { padding: 4px 6px 4px 22px; min-height: 28px; }
+.sigitem .sname { font-weight: 700; }
+.sigitem .sname .unit { font-weight: 400; }
+.sigitem[disabled] { color: var(--muted); cursor: not-allowed; }
+
+/* Per-signal legend rows under the plot. */
+.pset h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-family: var(--sans); }
+.psigs li.psig { display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; padding: 2px 0; border-bottom: 1px solid #f1efe2; }
+.psig .sw { flex: none; width: 34px; height: 14px; }
+.psig .pname { flex: 1 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.psig .pstate { color: var(--muted); white-space: nowrap; }
+.psig.off .pname { color: var(--muted); text-decoration: line-through; }
+.psig .ibtn, .pset .ibtn { flex: none; }
+.psig .ibtn[aria-pressed=true], .pset h3 .ibtn[aria-pressed=true] { background: var(--beige); box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3); }
+details.menu.rowmenu > summary { width: 28px; padding: 0; }
+details.menu.rowmenu > .menubody { left: auto; right: 0; }
+.pset details.axes { margin: 4px 0 6px; }
+.pset details.axes > summary { font-size: 0.85rem; padding: 3px 8px 3px 26px; }
+.pset details.axes > summary::before { top: 3px; }
+
+/* Diagnostics */
+#diagSettings .tbar { margin: 0 0 6px; }
+#diagSettings p { margin: 4px 0 0; }
+
+/* Touch targets of at least 24 x 24 px (WCAG 2.2, 2.5.8). */
+.grid .grow > .c-x { overflow: visible; display: flex; align-items: center; }
+.grid .disc { width: 24px; height: 24px; min-width: 24px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+button.ptoggle, button.ftoggle { min-height: 24px; align-items: center; }
+.opts label, .cgrid .opts label, .paxes label, .chantable .dbcell { min-height: 24px; display: inline-flex; align-items: center; gap: 4px; }
+.chantable .dbcell { min-width: 24px; justify-content: center; }
+.file .fremove, .file .dremove { height: 28px; width: 28px; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
+
+@media (max-width: 640px) {
+  .findbar input[type=search] { width: min(15em, 44vw); }
+  #gotoKind { max-width: 9em; }
+  #gotoVal { width: 7.5em; }
+  .tbar { gap: 6px 10px; }
 }

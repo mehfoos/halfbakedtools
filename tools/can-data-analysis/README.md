@@ -6,6 +6,18 @@ codes and bus problems, and work out calculated signals with formulas. Later pha
 
 ## Status and next (22 Dec 2026)
 
+- **Interface review applied (22 Dec 2026), built, waiting for the owner's preview (desktop and phone):** from
+  `ux-review.md` (proposals 1a, 1c, 2 to 10, 13, 14, 16; 1b replaced by warning marks, D-rows in `DECISIONS.md`).
+  Drawn icons (`icons.ts`), tooltips, "?" help pop-ups and menus (`tip.ts`); compact trace and plot toolbars (one row
+  each on a 1440 px screen); Project folded by default with Save and Load in its heading; sticky tab bar; warning
+  marks in folded Files and Databases headings; signal lists grouped by message, name first, searching identifiers and
+  SPNs (`ui-signals.ts`, shared by Plots, Convert and Calculated); values at the cursors in the legend and the table
+  under the plot; Fit the value axes; per-signal rows with hide, remove and a menu; trace row marked T on the plots,
+  "Show in trace" and double-click; plot keys; Diagnostics settings folded, per-identifier tables closed with "Only
+  rows with gaps"; DA FF, File column tooltip, "Δt"; 24 px targets; the phone page no longer overflows. Measured
+  (2 logs + 1 DBC, nothing folded by hand): trace grid at 2,536 px on desktop (was 2,993) and 3,364 px on the phone
+  (was 4,098); 943 and 1,320 px with Files and Databases folded. Not done: proposals 11, 12, 15, 17, 18, 25 (later);
+  screen readers, Safari and Firefox not tried.
 - **Phase 8, calculated signals (22 Dec 2026), built, waiting for the owner's preview:** a "Calculated" tab with a
   list of signals (name, unit, formula, trigger), an editor with a live preview worked out in the worker (first values,
   counts of NA by reason) and a signal picker with "[" autocomplete; the tool's own parser and interpreter
