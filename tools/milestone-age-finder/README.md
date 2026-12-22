@@ -7,8 +7,8 @@ averaged or merged, and the tool asks nothing about a child.
 
 ## Status and next (22 Dec 2026)
 
-- **Seven missed milestones, on branch `milestones-missed`, not live** (first pass and independent check 22 Dec 2026, no wrong age,
-  findings applied; the owner's preview and merge still to come). The owner asked for a search for new and important milestones the tool lacks, not for
+- **Seven missed milestones, live since PR 50 merged on 22 Dec 2026 (owner's merge)** (first pass and independent check
+  the same day, no wrong age, findings applied; rows changed after the check not independently checked again). The owner asked for a search for new and important milestones the tool lacks, not for
   more bodies on topics it has. Added: rolling over, first tooth (birth to 2, new area "Body changes"); staying dry in
   the day (2 to 5); all adult teeth except wisdom teeth, all speech sounds, coping with traffic alone, understanding
   that death is permanent (school-age page). 15 new owner's copies saved 22 Dec, 12 Parenting copies reused. New label
