@@ -60,6 +60,11 @@ export interface ProjectView {
   j1939: boolean;
   /** "Hide transport packets" (TP.CM and TP.DT frames that belong to a session). */
   hideTp: boolean;
+  /**
+   * "Compact" (smaller rows and toolbars, large screens). Optional, added 22 Dec 2026 without a new version: left out
+   * when off, and an older page ignores it.
+   */
+  compact?: boolean;
 }
 
 export interface Project {
@@ -257,6 +262,7 @@ export function parseProject(text: string): { project: Project | null; errors: s
     if (j.view.mode === "fixed") view.mode = "fixed";
     if (j.view.j1939 === true) view.j1939 = true;
     if (j.view.hideTp === false) view.hideTp = false;
+    if (j.view.compact === true) view.compact = true;
     if (j.view.timeMode === "abs" || j.view.timeMode === "delta") view.timeMode = j.view.timeMode;
     if (isNum(j.view.show) && files[j.view.show]) view.show = j.view.show;
   }

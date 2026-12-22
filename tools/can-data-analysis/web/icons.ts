@@ -34,6 +34,8 @@ const P: Record<string, string> = {
   trace: `<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1.2" fill="currentColor"/><circle cx="4.5" cy="12" r="1.2" fill="currentColor"/><circle cx="4.5" cy="18" r="1.2" fill="currentColor"/>`,
   warn: `<path d="M12 3.5 21.5 20h-19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r="1" fill="currentColor" stroke="none"/>`,
   plus: `<path d="M12 5v14M5 12h14"/>`,
+  split: `<rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M12 4v16"/>`,
+  compact: `<path d="M4 4.5h16M4 8.5h16M4 12.5h16M4 16.5h16M4 20.5h16"/>`,
 };
 
 export type IconName = keyof typeof P;

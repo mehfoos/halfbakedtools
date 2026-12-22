@@ -6,6 +6,12 @@ codes and bus problems, and work out calculated signals with formulas. Later pha
 
 ## Status and next (22 Dec 2026)
 
+- **Layout (22 Dec 2026), built, waiting for the owner's preview (desktop and phone):** a first tab, Set-up (Files,
+  Databases, Project), with the other tabs usable once a log file has been read; no automatic tab change, "Next: Trace"
+  at its foot, a status line and warning mark for Set-up in the sticky tab bar (`tabs.ts`); "Trace beside plot" on
+  windows at least 1400 px wide, with a bar to share the width (review No. 11); active filters as removable chips
+  (`chips.ts`, No. 18); "Compact" rows and toolbars, saved in the project file (No. 25). Checked in Chromium at
+  1440x900, 1920x1080 and iPhone 13. Not done: the open tab and the split are not saved; per-column filters.
 - **Interface review applied (22 Dec 2026), built, waiting for the owner's preview (desktop and phone):** from
   `ux-review.md` (proposals 1a, 1c, 2 to 10, 13, 14, 16; 1b replaced by warning marks, D-rows in `DECISIONS.md`).
   Drawn icons (`icons.ts`), tooltips, "?" help pop-ups and menus (`tip.ts`); compact trace and plot toolbars (one row
@@ -16,7 +22,7 @@ codes and bus problems, and work out calculated signals with formulas. Later pha
   "Show in trace" and double-click; plot keys; Diagnostics settings folded, per-identifier tables closed with "Only
   rows with gaps"; DA FF, File column tooltip, "Δt"; 24 px targets; the phone page no longer overflows. Measured
   (2 logs + 1 DBC, nothing folded by hand): trace grid at 2,536 px on desktop (was 2,993) and 3,364 px on the phone
-  (was 4,098); 943 and 1,320 px with Files and Databases folded. Not done: proposals 11, 12, 15, 17, 18, 25 (later);
+  (was 4,098); 943 and 1,320 px with Files and Databases folded. Not done: proposals 12, 15, 17 (later; 11, 18 and 25 done in the layout entry above);
   screen readers, Safari and Firefox not tried.
 - **Phase 8, calculated signals (22 Dec 2026), built, waiting for the owner's preview:** a "Calculated" tab with a
   list of signals (name, unit, formula, trigger), an editor with a live preview worked out in the worker (first values,

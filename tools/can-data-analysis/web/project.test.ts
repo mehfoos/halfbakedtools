@@ -133,3 +133,13 @@ test("version 1 files still read: defaults for what they lack", () => {
   assert.equal(r.project!.filter.pgns, "");
   assert.equal(r.project!.filter.types.session, true);
 });
+
+test("view setting compact: kept when on, left out when off or not true", () => {
+  const p = sample();
+  p.view.compact = true;
+  assert.equal(parseProject(serialiseProject(p)).project!.view.compact, true);
+  const j = JSON.parse(serialiseProject(sample()));
+  assert.equal(parseProject(JSON.stringify(j)).project!.view.compact, undefined);
+  j.view.compact = "yes";
+  assert.equal(parseProject(JSON.stringify(j)).project!.view.compact, undefined);
+});

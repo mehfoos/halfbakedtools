@@ -1,5 +1,6 @@
-// The tool page: Files, Databases, Channels and Project panels, and the views: the trace here, and the Plots,
-// Diagnostics and Convert tabs in ui-plots.ts, ui-diag.ts and ui-convert.ts (shown as tabs by this file). All reading, filtering, database
+// The tool page, as tabs in the order of the work (shown by this file; pure rules in tabs.ts): Set-up (the Files,
+// Databases, Channels and Project panels), then the views: the trace here, and the Plots, Diagnostics, Convert and
+// Calculated tabs in ui-plots.ts, ui-diag.ts, ui-convert.ts and ui-calc.ts. All reading, filtering, database
 // lookup and decoding happens in the worker (worker.ts); this file only asks it for what is on screen and draws it.
 // The Databases and Channels panels and the clash dialog are in ui-db.ts, the Project panel in ui-project.ts, the
 // J1939 parts of the trace (fields, sessions, DM1/DM2, address claims) in ui-j1939.ts.
@@ -27,8 +28,15 @@ import { compileSearch, scopesText, SCOPES, EVENT_WORD } from "./search.ts";
 import type { Scope, SearchSpec } from "./search.ts";
 import { parseRowNumber, parseSeconds, parseClock } from "./goto.ts";
 import type { GotoKind } from "./goto.ts";
+import { stepTab, shownTabs, splitShare, clampShare, setupStatus } from "./tabs.ts";
+import { filterChips, withoutChip } from "./chips.ts";
+import type { ChipKey } from "./chips.ts";
 
 const worker: Worker = new CanWorker();
+/** The tabs' order: Set-up, Trace, Plots, Diagnostics, Convert, Calculated (see "tabs" below). */
+const TRACE = 1, PLOTS = 2;
+/** The Databases panel's counts for the Set-up status line; set once the panel is made. */
+let dbFacts = () => ({ databases: 0, dbsReading: 0, dbsFailed: 0, dbsUnread: 0, clashes: 0 });
 const send = (m: ToWorker) => worker.postMessage(m);
 
 // ---------------------------------------------------------------- files
@@ -134,6 +142,7 @@ function updateFilesNote(): void {
     ? `${nf(list.length)} file${list.length > 1 ? "s" : ""}, ${nf(frames)} frames${reading ? `, ${nf(reading)} being read` : ""}${warn ? `, <span class="warnmark">${icon("warn")}${esc(warn)}</span>` : ""}`
     : "";
   $("fileListBar").hidden = list.length < 2;
+  updateSetupStatus();
 }
 
 /** The file was not read to its end, or its format is not known: its entry and the Files heading say so. */
@@ -509,9 +518,32 @@ function setCount(): void {
 
 // ---------------------------------------------------------------- virtual list
 
-// Rows are taller on touch screens, so that the show-signals button in each is an easy target.
-const ROWH = window.matchMedia("(pointer: coarse)").matches ? 28 : 24;
+// Rows are taller on touch screens, so that the show-signals button in each is an easy target; "Compact" (large
+// screens with a mouse only) makes them 20 px.
+const coarse = window.matchMedia("(pointer: coarse)").matches;
+const compactRoom = window.matchMedia("(min-width: 761px)");
+let compact = false;
+let ROWH = coarse ? 28 : 24;
 grid.style.setProperty("--rowh", `${ROWH}px`);
+
+/** Turns "Compact" on or off (smaller rows, fonts and toolbars), keeping the trace's top row in view. */
+function setCompact(on: boolean): void {
+  compact = on;
+  const active = on && compactRoom.matches && !coarse;
+  document.body.classList.toggle("can-compact", active);
+  const b = $("compactBtn");
+  b.setAttribute("aria-pressed", String(on));
+  const h = coarse ? 28 : active ? 20 : 24;
+  if (h === ROWH) return;
+  const top = topExact();
+  ROWH = h;
+  grid.style.setProperty("--rowh", `${ROWH}px`);
+  chPxCache = 0;
+  setGridClasses();
+  layout();
+  const g = geom();
+  if (g.maxTop > 0) gbody.scrollTop = (Math.min(top, g.maxTop) / g.maxTop) * g.range;
+}
 const MAXH = 8_000_000; // keep the scroll height well under browsers' element-size limits; scrolling is scaled above it
 
 function geom() {
@@ -939,20 +971,26 @@ function applyFilter(): void {
   refreshView();
 }
 
+/** The Filters heading's note and the chips beside it: one per active part of the filter, each with a remove button. */
 function filterNote(): void {
-  const f = filter;
-  const parts: string[] = [];
-  if (f.ids) parts.push(`${f.idMode === "include" ? "only" : "not"} ${f.ids}`);
-  if (f.name) parts.push(`message name contains "${f.name}"`);
-  if (f.pgns) parts.push(`PGN ${f.pgnMode === "include" ? "only" : "not"} ${f.pgns}`);
-  if (f.sas) parts.push(`source ${f.saMode === "include" ? "only" : "not"} ${f.sas}`);
-  if (f.das) parts.push(`destination ${f.daMode === "include" ? "only" : "not"} ${f.das}`);
-  if (f.channels) parts.push(`channels ${f.channels.join(", ") || "none"}`);
-  if (!Object.values(f.types).every(Boolean)) parts.push("some types hidden");
-  if (!Object.values(f.dirs).every(Boolean)) parts.push("some directions hidden");
-  if (f.from !== null || f.to !== null) parts.push(`time ${f.from ?? "start"} to ${f.to ?? "end"} s`);
-  $("filterNote").textContent = parts.length ? parts.join("; ") : "none";
+  const chips = filterChips(filter);
+  $("filterNote").textContent = chips.length ? `${nf(chips.length)} active` : "none";
+  const box = $("filterChips");
+  box.hidden = !chips.length;
+  box.innerHTML = chips.map((c) => `<li class="chip"><span class="clab">${esc(c.label)}</span><button type="button" class="chipx" data-chip="${c.key}" aria-label="Remove filter: ${esc(c.full)}" data-tip="Remove: ${esc(c.full)}">${icon("close")}</button></li>`).join("")
+    + (chips.length > 1 ? `<li><button type="button" class="tb chipclear" data-chip="all">Clear all</button></li>` : "");
 }
+$("filterChips").addEventListener("click", (e) => {
+  const b = (e.target as HTMLElement).closest("button[data-chip]") as HTMLElement | null;
+  if (!b) return;
+  const key = b.dataset.chip as ChipKey | "all";
+  if (key === "all") { clearFilter(); $("filters").querySelector("summary")?.focus(); return; }
+  // Focus goes to the next chip (or the Filters heading when none is left), so a keyboard user is not dropped.
+  const idx = [...$("filterChips").querySelectorAll("button.chipx")].indexOf(b);
+  setFilter(withoutChip(filter, key));
+  const rest = $("filterChips").querySelectorAll<HTMLElement>("button.chipx");
+  (rest[Math.min(idx, rest.length - 1)] ?? $("filters").querySelector("summary"))?.focus();
+});
 
 /** Puts a saved filter (from a project file) into the form and applies it. */
 function setFilter(f: FilterSpec): void {
@@ -997,8 +1035,8 @@ function traceMark(m: { fileId: number; ft: number } | null): void { traceMarkTo
  * moved back by the shift that placed the file on the plots' line.
  */
 function showInTrace(t: number): void {
-  selectTab(0);
-  $("tabs").scrollIntoView({ block: "start" });
+  selectTab(TRACE);
+  toPanelTop();
   if (!viewN) { gotoMsg("There are no rows in this view.", true); return; }
   let tv = t;
   if (slots.length === 1) {
@@ -1372,7 +1410,7 @@ $("findStatus").addEventListener("click", (e) => {
 // F3 and Shift+F3 repeat the search while the trace has the focus (or nothing has). Ctrl+G is left to the browser,
 // whose own "find next" it is.
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "F3" || activeTab !== 0 || $("tracePanel").hidden) return;
+  if (e.key !== "F3" || $("tracePanel").hidden) return;
   const a = document.activeElement;
   if (a && a !== document.body && !$("tracePanel").contains(a)) return;
   e.preventDefault();
@@ -1384,7 +1422,7 @@ initTips();
 // "/" goes to the Find box while the trace has the focus (or nothing has), as in many viewers; Ctrl+F stays the
 // browser's own find.
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || activeTab !== 0 || $("tracePanel").hidden) return;
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || $("tracePanel").hidden) return;
   const a = document.activeElement as HTMLElement | null;
   if (a && a !== document.body && (!$("tracePanel").contains(a) || a.matches("input, select, textarea, [contenteditable]"))) return;
   e.preventDefault();
@@ -1461,24 +1499,27 @@ const app: App = {
   setFilter,
   getView: () => {
     const v = ($("viewFiles") as HTMLSelectElement).value;
-    return { mode, timeMode, show: !v || v === "all" ? "all" : Number(v), j1939: j1939All, hideTp };
+    return { mode, timeMode, show: !v || v === "all" ? "all" : Number(v), j1939: j1939All, hideTp, compact };
   },
   setView: (v) => {
     if (v.j1939 !== undefined && v.j1939 !== j1939All) { const b = $("j1939All") as HTMLInputElement; b.checked = v.j1939; b.dispatchEvent(new Event("change")); }
     if (v.hideTp !== undefined && v.hideTp !== hideTp) { const b = $("hideTp") as HTMLInputElement; b.checked = v.hideTp; b.dispatchEvent(new Event("change")); }
     if (v.timeMode && v.timeMode !== timeMode) { const t = $("timeMode") as HTMLSelectElement; t.value = v.timeMode; t.dispatchEvent(new Event("change")); }
     if (v.mode && v.mode !== mode) { const r = document.querySelector(`input[name="mode"][value="${v.mode}"]`) as HTMLInputElement; r.checked = true; r.dispatchEvent(new Event("change")); }
+    if (v.compact !== undefined) setCompact(v.compact);
     if (v.show !== undefined) { wantShow = v.show; filesChanged(true); }
   },
   openClashes: () => dbPanel.openDialog(),
+  setupChanged: () => updateSetupStatus(),
   getCalc: () => calcUi?.get() ?? [],
   setCalc: (defs) => calcUi?.set(defs),
 };
 let calcUi: CalcUi | null = null;
 const dbPanel = initDbPanel(app, dbViews);
+dbFacts = () => dbPanel.facts();
 const projectPanel = initProjectPanel(app);
 
-// ---------------------------------------------------------------- tabs: Trace, Plots, Diagnostics, Convert
+// ---------------------------------------------------------------- tabs: Set-up, Trace, Plots, Diagnostics, Convert, Calculated
 
 let catQid = 0;
 function requestCatalogue(): void {
@@ -1496,7 +1537,10 @@ const diag = initDiag(app, () => {
 const calc = initCalc(app, requestCatalogue, () => viewsChanged());
 calcUi = calc;
 
+// Set-up (Files, Databases, Project) comes first; the views open once a log file has been read, and the page never
+// switches tab by itself: "Next: Trace" at the foot of Set-up, or the tabs, move on.
 const TABS = [
+  { tab: "tab-setup", panel: "setupPanel", ui: null },
   { tab: "tab-trace", panel: "tracePanel", ui: null },
   { tab: "tab-plots", panel: "plotsPanel", ui: plots },
   { tab: "tab-diag", panel: "diagPanel", ui: diag },
@@ -1505,36 +1549,138 @@ const TABS = [
 ] as const;
 let activeTab = 0;
 let anyReady = false;
+/** "Trace beside plot": chosen by the visitor; shown only on a window at least 1400 px wide. */
+let beside = false;
+const besideRoom = window.matchMedia("(min-width: 1400px)");
+let shownNow = new Set<number>([0]);
+let splitShareNow = 0.5;
+let wasBoth = false;
+
+const enabledTabs = () => TABS.map((_, k) => k === 0 || anyReady);
+
+/** Shows the panels of the chosen tab (both Trace and Plots when side by side) and marks which tabs can be used. */
+function renderTabs(): void {
+  const split = beside && anyReady && besideRoom.matches;
+  const want = new Set(shownTabs(activeTab, split, [TRACE, PLOTS]));
+  const both = want.has(TRACE) && want.has(PLOTS);
+  TABS.forEach((t, k) => {
+    const b = $(t.tab);
+    const on = enabledTabs()[k];
+    b.setAttribute("aria-selected", String(k === activeTab));
+    b.tabIndex = k === activeTab ? 0 : -1;
+    if (k) {
+      if (on) { b.removeAttribute("aria-disabled"); delete b.dataset.tip; }
+      else { b.setAttribute("aria-disabled", "true"); b.dataset.tip = "Open a log file first"; }
+    }
+    b.classList.toggle("alsoshown", both && k !== activeTab && want.has(k));
+    $(t.panel).hidden = !want.has(k);
+  });
+  $("splitBox").classList.toggle("split", both);
+  document.body.classList.toggle("can-split", both);
+  $("splitter").hidden = !both;
+  if (both) applyShare();
+  const bb = $("besideBtn");
+  bb.hidden = !anyReady || !besideRoom.matches;
+  bb.setAttribute("aria-pressed", String(beside));
+  $("nextTrace").hidden = !anyReady;
+  $("nextNone").hidden = anyReady;
+  // The views' own scripts hear when their panel is shown (asked on every change, as before) or hidden.
+  TABS.forEach((t, k) => {
+    if (!t.ui) return;
+    if (want.has(k)) t.ui.shown();
+    else if (shownNow.has(k)) t.ui.hidden();
+  });
+  const traceNew = want.has(TRACE) && !shownNow.has(TRACE);
+  shownNow = want;
+  if (traceNew || both !== wasBoth) layout();
+  wasBoth = both;
+}
 
 function setReady(ready: boolean): void {
+  if (ready === anyReady) { if (ready) renderTabs(); return; }
   anyReady = ready;
-  $("tabs").hidden = !ready;
-  TABS.forEach((t, k) => { $(t.panel).hidden = !ready || k !== activeTab; });
-  const ui = TABS[activeTab].ui;
-  if (ui) { if (ready) ui.shown(); else ui.hidden(); }
+  if (!ready) activeTab = 0;
+  renderTabs();
 }
 function selectTab(k: number, focus = false): void {
-  if (k === activeTab) return;
-  TABS[activeTab].ui?.hidden();
-  activeTab = k;
-  TABS.forEach((t, j) => {
-    const b = $(t.tab);
-    b.setAttribute("aria-selected", String(j === k));
-    b.tabIndex = j === k ? 0 : -1;
-  });
-  if (focus) $(TABS[k].tab).focus();
-  setReady(anyReady);
-  if (k === 0) layout();
+  if (!enabledTabs()[k]) return;
+  if (k !== activeTab) { activeTab = k; renderTabs(); toPanelTop(); }
+  if (focus) $(TABS[k].tab).focus({ preventScroll: true });
+}
+/**
+ * When the tab bar is stuck at the top of the window (the page scrolled past it), scrolls so the chosen panel starts
+ * just under it, so a new tab opens at its top rather than somewhere in its middle.
+ */
+function toPanelTop(): void {
+  const bar = $("tabs").getBoundingClientRect();
+  const panel = $(TABS[activeTab].panel).getBoundingClientRect();
+  if (panel.top < bar.bottom - 1) window.scrollTo({ top: Math.max(0, scrollY + panel.top - bar.height) });
 }
 TABS.forEach((t, k) => {
   const b = $(t.tab);
   b.addEventListener("click", () => selectTab(k));
   b.addEventListener("keydown", (ev) => {
-    const n = TABS.length;
-    const to = ev.key === "ArrowRight" ? (k + 1) % n : ev.key === "ArrowLeft" ? (k + n - 1) % n : ev.key === "Home" ? 0 : ev.key === "End" ? n - 1 : -1;
+    const to = stepTab(k, ev.key, enabledTabs());
     if (to >= 0) { ev.preventDefault(); selectTab(to, true); }
   });
 });
+$("nextTrace").addEventListener("click", () => {
+  selectTab(TRACE, true);
+  toPanelTop();
+});
+
+// "Trace beside plot" and the split between them: drag the bar, or use the arrow keys on it.
+function applyShare(): void {
+  $("splitBox").style.gridTemplateColumns = `minmax(0, ${splitShareNow}fr) 12px minmax(0, ${1 - splitShareNow}fr)`;
+  $("splitter").setAttribute("aria-valuenow", String(Math.round(splitShareNow * 100)));
+  $("splitter").setAttribute("aria-valuetext", `Trace ${Math.round(splitShareNow * 100)} %, plots ${Math.round((1 - splitShareNow) * 100)} %`);
+}
+$("besideBtn").addEventListener("click", () => {
+  beside = !beside;
+  if (beside && activeTab !== TRACE && activeTab !== PLOTS) activeTab = TRACE;
+  renderTabs();
+});
+besideRoom.addEventListener("change", () => renderTabs());
+{
+  const sp = $("splitter");
+  let dragging = false;
+  sp.addEventListener("pointerdown", (e) => { dragging = true; sp.setPointerCapture(e.pointerId); e.preventDefault(); });
+  sp.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const r = $("splitBox").getBoundingClientRect();
+    splitShareNow = splitShare(e.clientX, r.left, r.width);
+    applyShare();
+  });
+  const end = () => { if (dragging) { dragging = false; layout(); } };
+  sp.addEventListener("pointerup", end);
+  sp.addEventListener("pointercancel", end);
+  sp.addEventListener("keydown", (e) => {
+    const d = e.key === "ArrowLeft" ? -0.05 : e.key === "ArrowRight" ? 0.05 : 0;
+    const v = e.key === "Home" ? 0.3 : e.key === "End" ? 0.7 : d ? clampShare(splitShareNow + d) : null;
+    if (v === null) return;
+    e.preventDefault();
+    splitShareNow = v;
+    applyShare();
+    layout();
+  });
+}
+$("compactBtn").addEventListener("click", () => setCompact(!compact));
+compactRoom.addEventListener("change", () => setCompact(compact));
+
+// The status line of Set-up, in the tab bar, and the warning mark on its tab.
+function updateSetupStatus(): void {
+  const list = [...fileUis.values()];
+  const st = setupStatus({
+    files: list.length,
+    frames: list.reduce((n, u) => n + (u.s?.frames ?? 0), 0),
+    filesReading: list.filter((u) => u.s?.status === "reading" || !u.s).length,
+    filesStopped: list.filter((u) => u.s && stoppedEarly(u.s)).length,
+    ...dbFacts(),
+  });
+  $("setupStatus").textContent = st.text;
+  $("setupWarn").hidden = !st.warn;
+  $("tab-setup").dataset.tip = st.warn ? `Needs attention: ${st.warn}` : "Files, databases, channels and the project file";
+}
 
 /** Files, databases, offsets or J1939 reading changed: the open tab asks the worker again (others when shown). */
 let viewsTimer = 0;
@@ -1544,6 +1690,8 @@ function viewsChanged(): void {
 }
 
 setGridClasses();
+renderTabs();
+updateSetupStatus();
 updateMemLine();
 findNote();
 updateGoto();

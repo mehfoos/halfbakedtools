@@ -24,6 +24,8 @@ export interface DbPanel {
   /** The list of channels may have changed (files read, opened or removed). */
   channelsChanged(): void;
   openDialog(): void;
+  /** Counts for the Setup tab's status line: databases, being read, failed, with lines not used, clashes to choose. */
+  facts(): { databases: number; dbsReading: number; dbsFailed: number; dbsUnread: number; clashes: number };
   /** The worker wrote a database as DBC ("Save as DBC"). */
   onDbcWritten(m: Extract<FromWorker, { type: "dbcWritten" }>): void;
 }
@@ -33,6 +35,7 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
   let saveJob = 0;
   let groups: GroupReport[] = [];
   let unresolved = 0;
+  let sums = { databases: 0, dbsReading: 0, dbsFailed: 0, dbsUnread: 0, clashes: 0 };
   const dlg = $("clashDlg") as HTMLDialogElement;
 
   function addBytes(name: string, bytes: Uint8Array, encoding: string): void {
@@ -180,6 +183,8 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
     $("dbPanelNote").innerHTML = all ? esc([`${nf(all)} database${all > 1 ? "s" : ""}`, reading ? `${nf(reading)} being read` : ""].filter(Boolean).join(", "))
       + (warn ? `, <span class="warnmark">${icon("warn")}${esc(warn)}</span>` : "") : "";
     $("dbListBar").hidden = all < 2;
+    sums = { databases: all, dbsReading: reading, dbsFailed: failed, dbsUnread: unread, clashes: unresolved };
+    app.setupChanged();
   }
 
   // ---------------------------------------------------------------- channels
@@ -404,5 +409,5 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
     a.click();
   }
 
-  return { onDb, onDbRemoved, onDbSet, addFiles, addBytes, channelsChanged: renderChannels, openDialog, onDbcWritten };
+  return { onDb, onDbRemoved, onDbSet, addFiles, addBytes, channelsChanged: renderChannels, openDialog, onDbcWritten, facts: () => ({ ...sums }) };
 }

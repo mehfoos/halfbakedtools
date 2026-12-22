@@ -1,5 +1,5 @@
 ---
-// The tool page: Files, Databases and Project panels, then the views (tabs): Trace, Plots, Diagnostics, Convert and Calculated (signals). Files are read by a background worker inside this page; see ../web/main.ts.
+// The tool page: tabs in the order of the work. Set-up (the Files, Databases and Project panels), then the views: Trace, Plots, Diagnostics, Convert and Calculated (signals); the views open once a log file has been read. Files are read by a background worker inside this page; see ../web/main.ts.
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
 import { CSP } from "../web/csp.ts";
@@ -25,6 +25,24 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
   <Caveat kind="alpha">Under development. Keep your original files and check results against another tool before relying on them. See <a href={methods}>Methods and limits</a>.</Caveat>
   <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
 
+  <div class="tabbar can-wide" id="tabs">
+    <div class="tabs" role="tablist" aria-label="Steps and views">
+      <button type="button" role="tab" id="tab-setup" aria-controls="setupPanel" aria-selected="true" data-tip="Files, databases, channels and the project file">Set-up<span class="warnmark tabwarn" id="setupWarn" hidden><Fragment set:html={I("warn")} /><span class="sr-only">, needs attention</span></span></button>
+      <button type="button" role="tab" id="tab-trace" aria-controls="tracePanel" aria-selected="false" tabindex="-1" aria-disabled="true" data-tip="Open a log file first">Trace</button>
+      <button type="button" role="tab" id="tab-plots" aria-controls="plotsPanel" aria-selected="false" tabindex="-1" aria-disabled="true" data-tip="Open a log file first">Plots</button>
+      <button type="button" role="tab" id="tab-diag" aria-controls="diagPanel" aria-selected="false" tabindex="-1" aria-disabled="true" data-tip="Open a log file first">Diagnostics</button>
+      <button type="button" role="tab" id="tab-conv" aria-controls="convPanel" aria-selected="false" tabindex="-1" aria-disabled="true" data-tip="Open a log file first">Convert</button>
+      <button type="button" role="tab" id="tab-calc" aria-controls="calcPanel" aria-selected="false" tabindex="-1" aria-disabled="true" data-tip="Open a log file first">Calculated</button>
+    </div>
+    <p class="tabstatus" id="setupStatus">no log file · no database</p>
+    <div class="tabopts">
+      <button type="button" class="tb" id="besideBtn" aria-pressed="false" data-tip="Show the trace and the plots side by side (windows at least 1400 px wide)" hidden><Fragment set:html={I("split")} /><span>Trace beside plot</span></button>
+      <button type="button" class="tb" id="compactBtn" aria-pressed="false" data-tip="Smaller rows, text and toolbars, for large screens; saved with the project's view settings"><Fragment set:html={I("compact")} /><span>Compact</span></button>
+    </div>
+  </div>
+
+  <section class="panel can-wide" id="setupPanel" role="tabpanel" aria-labelledby="tab-setup">
+    <div class="setupgrid">
   <section class="panel" id="filesPanel" aria-labelledby="filesH">
     <h2 id="filesH" class="phead"><button type="button" class="ptoggle" aria-expanded="true" aria-controls="filesBody"><Fragment set:html={TRI} />Files</button> <span class="summary-note" id="filesNote"></span></h2>
     <div id="filesBody">
@@ -63,11 +81,8 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
     </div>
   </section>
 
-  <dialog id="clashDlg" aria-labelledby="clashDlgH" class="clashdlg">
-    <div class="dhead"><h2 id="clashDlgH">Database clashes</h2><button type="button" id="clashClose">Close</button></div>
-    <p class="small">Choices are kept with the databases' file names and SHA-256 checksums, and saved in the project file, so they are not asked again for the same files. On channels matched by PGN, definitions of the same PGN that differ by source address are a clash too: you can keep them all and match them on the source address, or pick one.</p>
-    <div id="clashBody"></div>
-  </dialog>
+
+    </div>
 
   <section class="panel" id="projPanel" aria-labelledby="projH">
     <div class="pheadrow">
@@ -85,13 +100,19 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
     <div class="small" id="projNeeds"></div>
   </section>
 
-  <div class="tabs can-wide" id="tabs" role="tablist" aria-label="Views of the open files" hidden>
-    <button type="button" role="tab" id="tab-trace" aria-controls="tracePanel" aria-selected="true">Trace</button>
-    <button type="button" role="tab" id="tab-plots" aria-controls="plotsPanel" aria-selected="false" tabindex="-1">Plots</button>
-    <button type="button" role="tab" id="tab-diag" aria-controls="diagPanel" aria-selected="false" tabindex="-1">Diagnostics</button>
-    <button type="button" role="tab" id="tab-conv" aria-controls="convPanel" aria-selected="false" tabindex="-1">Convert</button>
-    <button type="button" role="tab" id="tab-calc" aria-controls="calcPanel" aria-selected="false" tabindex="-1">Calculated</button>
-  </div>
+    <div class="nextbar sans" id="nextBar">
+      <p class="small muted" id="nextNone">Open a log file first: the Trace, Plots, Diagnostics, Convert and Calculated tabs then open.</p>
+      <button type="button" class="primary" id="nextTrace" hidden><span>Next: Trace</span><Fragment set:html={I("next")} /></button>
+    </div>
+  </section>
+
+  <dialog id="clashDlg" aria-labelledby="clashDlgH" class="clashdlg">
+    <div class="dhead"><h2 id="clashDlgH">Database clashes</h2><button type="button" id="clashClose">Close</button></div>
+    <p class="small">Choices are kept with the databases' file names and SHA-256 checksums, and saved in the project file, so they are not asked again for the same files. On channels matched by PGN, definitions of the same PGN that differ by source address are a clash too: you can keep them all and match them on the source address, or pick one.</p>
+    <div id="clashBody"></div>
+  </dialog>
+
+  <div class="splitbox can-wide" id="splitBox">
 
   <section class="panel can-wide" id="tracePanel" role="tabpanel" aria-labelledby="traceH" hidden>
     <h2 id="traceH" class="sr-only">Trace</h2>
@@ -196,6 +217,7 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
     </div>
     <Caveat kind="unverified" id="jCaveat" hidden>J1939: priority, PGN and addresses, transport sessions, DM1 and DM2, requests and address claims are read by rules from open descriptions (the Linux kernel's J1939 documentation, CSS Electronics' guides and the pretty_j1939 program), not from the SAE standards, which this project has not read. Not yet checked against the SAE standard. See <a href={methods}>Methods and limits</a>.</Caveat>
 
+    <div class="filtwrap">
     <details class="filters" id="filters">
       <summary>Filters <span class="summary-note" id="filterNote">none</span></summary>
       <div class="details-body">
@@ -260,6 +282,8 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
         </div>
       </div>
     </details>
+    <ul class="chips sans" id="filterChips" aria-label="Active filters" hidden></ul>
+    </div>
 
     <p class="countline" id="countLine" aria-live="polite"></p>
     <p class="small muted sans" id="legend" hidden>Underlined bytes changed since that identifier's previous frame. Point at a column heading, or open the help (?), for what each column shows.</p>
@@ -280,6 +304,8 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
     </details>
   </section>
 
+  <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-controls="tracePanel plotsPanel" aria-label="Width of the trace beside the plots" aria-valuemin="30" aria-valuemax="70" aria-valuenow="50" tabindex="0" data-tip="Drag, or use the arrow keys, to share the width" hidden></div>
+
   <section class="panel can-wide" id="plotsPanel" role="tabpanel" aria-labelledby="plotsH" hidden>
     <h2 id="plotsH" class="sr-only">Plots</h2>
     <div class="plots-layout">
@@ -291,15 +317,22 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
         <div class="siglist" id="sigList" role="group" aria-label="Signals by message: press Enter or click a signal to add it, or drag it onto a plot"></div>
         <p class="small muted sans">From the messages your files' frames match in the loaded databases. On channels matched by PGN (J1939) each source address is its own message. Times are on one line for all open files, as in the trace's "All files, merged by time".</p>
       </div>
+      <dialog class="sigsheet" id="sigSheet" aria-labelledby="sigSheetH"><div class="sheetbox">
+        <div class="sheethead sans"><h3 id="sigSheetH">Add a signal</h3><button type="button" class="ibtn" id="sigSheetClose" aria-label="Close the list of signals"><Fragment set:html={I("close")} /></button></div>
+      </div></dialog>
       <div class="plotarea">
+        <div class="tbar plotbarwrap">
         <div class="tbar plotbar" role="toolbar" aria-label="Plot view">
+          <button type="button" class="tb" id="sigSheetOpen" aria-haspopup="dialog"><Fragment set:html={I("plus")} /><span>Add signal</span></button>
           <div class="grp segmented" role="radiogroup" aria-label="Plot type">
             <label><input type="radio" name="plotKind" value="time" checked /><span>Against time</span></label>
             <label><input type="radio" name="plotKind" value="xy" /><span>XY</span></label>
           </div>
-          <div class="grp" role="group" aria-label="Zoom">
-            <button type="button" class="ibtn" id="plotIn" aria-label="Zoom in" data-tip="Zoom in on time (I or +)"><Fragment set:html={I("zoomIn")} /></button>
-            <button type="button" class="ibtn" id="plotOut" aria-label="Zoom out" data-tip="Zoom out on time (O or −)"><Fragment set:html={I("zoomOut")} /></button>
+          <div class="grp" role="group" aria-label="Zoom and pan">
+            <button type="button" class="ibtn" id="plotIn" aria-label="Zoom in" data-tip="Zoom in on time (I or +; Ctrl + scroll)"><Fragment set:html={I("zoomIn")} /></button>
+            <button type="button" class="ibtn" id="plotOut" aria-label="Zoom out" data-tip="Zoom out on time (O or −; Ctrl + scroll)"><Fragment set:html={I("zoomOut")} /></button>
+            <button type="button" class="ibtn" id="plotPanL" aria-label="Earlier" data-tip="Earlier: move a quarter of the view (← moves a tenth)"><Fragment set:html={I("prev")} /></button>
+            <button type="button" class="ibtn" id="plotPanR" aria-label="Later" data-tip="Later: move a quarter of the view (→ moves a tenth)"><Fragment set:html={I("next")} /></button>
             <button type="button" class="ibtn" id="plotFit" aria-label="Fit all" data-tip="Fit all: whole time range and every value (W or 0)"><Fragment set:html={I("fitAll")} /></button>
             <button type="button" class="ibtn" id="plotFitY" aria-label="Fit the value axes" data-tip="Fit the value axes to what is in view, keeping the time range (F)"><Fragment set:html={I("fitY")} /></button>
           </div>
@@ -317,11 +350,15 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
           </div>
           <button type="button" class="tb" id="plotToTrace" data-tip="Go to the last trace row at or before cursor A (or double-click the plot)"><Fragment set:html={I("trace")} /><span>Show in trace</span></button>
           <label class="grp">Time <select id="plotTime"><option value="rel">Seconds from the start</option><option value="abs">Clock as recorded</option></select></label>
-          <span class="tgrow"></span>
+          <button type="button" class="tb" id="plotExport" data-tip="Export the plotted signals to CSV or Excel: opens Convert with them chosen"><Fragment set:html={I("download")} /><span>Export…</span></button>
+        </div>
           <button type="button" class="ibtn helpbtn" aria-controls="plotHelp" aria-label="Help: how to use the plots, and their keys" data-tip="Help and keys"><Fragment set:html={I("help")} /></button>
           <div class="helppop sans small" id="plotHelp" hidden>
-            <h3>Mouse</h3>
-            <p>The mouse wheel zooms the time axis. Dragging pans, or zooms to a box (choose with the hand and box buttons, or hold Shift). A click places cursor A or B, as chosen. A double-click shows that time in the trace. Drag a signal from the list onto a plot, or onto "Drop a signal here for a new plot".</p>
+            <h3>Mouse and trackpad</h3>
+            <p>The mouse wheel scrolls the page, also over a plot, so the plot never zooms by accident. To zoom the time axis, hold <kbd>Ctrl</kbd> (<kbd>⌘</kbd> on a Mac) while scrolling, pinch on a trackpad, or use the zoom buttons. <kbd>Shift</kbd> + scroll, or a sideways swipe on a trackpad, moves to earlier or later times; so do the ‹ › buttons.</p>
+            <p>Dragging pans, or zooms to a box (choose with the hand and box buttons, or hold Shift). A click places cursor A or B, as chosen. A double-click shows that time in the trace. Drag a signal from the list onto a plot, or onto "Drop a signal here for a new plot".</p>
+            <h3>Touch</h3>
+            <p>Drag up or down to scroll the page; drag sideways to pan; pinch with two fingers to zoom the time axis. A tap places the chosen cursor. "Add signal" opens the list of signals.</p>
             <h3>Keys, with the plot selected</h3>
             <ul>
               <li><kbd>←</kbd> <kbd>→</kbd> pan; <kbd>I</kbd> or <kbd>+</kbd> zoom in, <kbd>O</kbd> or <kbd>−</kbd> zoom out (time).</li>
@@ -330,7 +367,7 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
               <li><kbd>G</kbd> grid on or off; <kbd>.</kbd> sample markers on or off (every plot).</li>
             </ul>
             <h3>Values</h3>
-            <p>The legend above each plot gives each signal's value at cursor A and B and the difference B − A; the table under the plot gives the same with the time of each sample read. A value at a cursor is the last real sample at or before it, as the step line shows. The trace's selected row is marked as a dotted line labelled T.</p>
+            <p>The legend above each plot gives each signal's value at cursor A and B and the difference B − A; the table under the plot gives the same with the time of each sample read. A value at a cursor is the last real sample at or before it, as the step line shows. With both cursors placed, the table also gives, from A to B, the number of samples, their lowest, highest and plain mean, and the time-weighted mean of the step line. The trace's selected row is marked as a dotted line labelled T.</p>
           </div>
         </div>
         <div class="tbar" id="xyBar" role="toolbar" aria-label="XY plot" hidden>
@@ -343,7 +380,8 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
         </div>
         <div class="canvaswrap" id="plotWrap">
           <canvas id="plotCanvas" tabindex="0" role="img" aria-label="Plot of the chosen signals; the table of values at the cursors is below it"></canvas>
-          <p class="plotempty sans muted" id="plotEmpty">Choose signals on the left: click one, press Enter on it, or drag it onto a plot.</p>
+          <p class="wheelhint sans" id="plotWheelHint" aria-hidden="true" hidden>Use Ctrl + scroll to zoom (⌘ on Mac), or the zoom buttons</p>
+          <p class="plotempty sans muted" id="plotEmpty"><span class="wide-only">Choose signals on the left: click one, press Enter on it, or drag it onto a plot.</span><span class="narrow-only">Choose signals with "Add signal" above.</span></p>
         </div>
         <p class="small muted sans plotmethod">Lines hold each value until the next sample, as the bus carried it; for each pixel column the lowest and highest real sample are drawn, so peaks show and nothing is made up.</p>
         <p class="small sans" id="plotHover" aria-live="polite"></p>
@@ -354,6 +392,8 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
       </div>
     </div>
   </section>
+
+  </div>
 
   <section class="panel can-wide" id="diagPanel" role="tabpanel" aria-labelledby="diagH" hidden>
     <h2 id="diagH" class="sr-only">Diagnostics</h2>
@@ -394,13 +434,18 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
 
   <section class="panel can-wide" id="convPanel" role="tabpanel" aria-labelledby="convH" hidden>
     <h2 id="convH" class="sr-only">Convert</h2>
-    <h3>Log file to another format</h3>
+    <div class="cvtabs sans" role="tablist" aria-label="What to convert">
+      <button type="button" role="tab" id="cvTabLog" aria-controls="cvLog" aria-selected="true"><span class="cvname">Log files to another format</span> <span class="cvsum" id="cvLogSum"></span></button>
+      <button type="button" role="tab" id="cvTabSig" aria-controls="cvSig" aria-selected="false" tabindex="-1"><span class="cvname">Signals to CSV or Excel</span> <span class="cvsum" id="cvSigSum"></span></button>
+    </div>
+    <div class="cvpart" id="cvLog" role="tabpanel" aria-labelledby="cvTabLog">
+    <p class="small muted sans cvintro">The frames of the open log files, written again as Vector ASC or BLF, PEAK TRC or a candump log, with a choice of files, channels, time and identifiers.</p>
     <Caveat kind="unverified">The files are written by this tool's own code from published format facts. Not yet checked by opening them in Vector's or PEAK's own tools. Keep your original files.</Caveat>
     <div class="cgrid sans small">
       <span class="lab">Files</span><div class="opts" id="cvFiles"></div>
       <label class="lab" for="cvFormat">Format</label>
       <div class="opts"><select id="cvFormat"></select> <label id="cvCompressWrap"><input type="checkbox" id="cvCompress" checked /> Pack the BLF containers (zlib)</label> <label id="cvNsWrap" hidden><input type="checkbox" id="cvNs" /> Times to the nanosecond (9 digits, as candump -N writes them; the default is microseconds, and any part cut off is counted)</label></div>
-      <span class="lab">Channels</span><div class="opts" id="cvChans"></div>
+      <span class="lab">Channels</span><div class="opts"><table class="data small cvchans" id="cvChans" aria-label="Channels to write, and the channel number each is written as"></table></div>
       <span class="lab">Time (s)</span>
       <div class="opts"><label>from <input id="cvFrom" type="number" step="any" /></label><label>to <input id="cvTo" type="number" step="any" /></label><span class="muted">seconds from the start; empty = all</span></div>
       <label class="lab" for="cvIds">Identifiers</label>
@@ -413,8 +458,10 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
     <p class="small muted sans">Hexadecimal, as in the trace's filter. Events (error details, controller states, statistics, comments) and J1939 transport sessions are not frames and are not written; the result counts them. A session's own TP.CM and TP.DT frames are written.</p>
     <div class="row sans"><button type="button" id="cvRun" class="primary">Convert</button> <button type="button" id="cvCancel" hidden>Cancel</button> <progress id="cvProg" max="1" value="0" hidden></progress> <span id="cvErr" class="err small" role="alert"></span></div>
     <div id="cvResult" class="sans small" aria-live="polite"></div>
+    </div>
 
-    <h3>Signals to CSV or Excel</h3>
+    <div class="cvpart" id="cvSig" role="tabpanel" aria-labelledby="cvTabSig" hidden>
+    <p class="small muted sans cvintro">Decoded signal values, with their times, as CSV or an Excel workbook. "Export…" on the Plots toolbar opens this with the plotted signals chosen.</p>
     <div class="exp-layout">
       <div class="picker">
         <label class="sans small" for="exSearch">Find a signal</label>
@@ -423,7 +470,7 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
         <div class="siglist" id="exList" role="group" aria-label="Signals by message: press Enter or click a signal to add it to the export"></div>
       </div>
       <div class="sans small">
-        <p><strong>Chosen signals</strong> <button type="button" id="exFromPlots">Add the plotted signals</button> <button type="button" id="exClear">Clear</button></p>
+        <p><strong>Chosen signals</strong> <button type="button" id="exFromPlots">Add the plotted signals</button> <button type="button" id="exClear">Clear</button> <span id="exStatus" role="status"></span></p>
         <ul class="chosen" id="exChosen"></ul>
         <div class="cgrid">
           <span class="lab">Format</span>
@@ -448,6 +495,7 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
         <div class="row"><button type="button" id="exCheck">Check the size</button> <button type="button" id="exRun" class="primary">Export</button> <button type="button" id="exCancel" hidden>Cancel</button> <span id="exErr" class="err" role="alert"></span></div>
         <div id="exResult" aria-live="polite"></div>
       </div>
+    </div>
     </div>
   </section>
 

@@ -1,5 +1,7 @@
 // The Plots tab: signal picker, stacked plots sharing the time axis, per-plot axes, cursors A and B with their values
-// in the legend and in a table, the trace's selected row as a mark (T), zoom, pan, fit and keys, and XY plots. The worker decodes each signal and builds its lowest/highest index (plot-decimate.ts);
+// in the legend and in a table with statistics from A to B (plot-stats.ts), the trace's selected row as a mark (T), zoom,
+// pan, fit and keys, wheel and touch gestures (plot-gesture.ts: the wheel scrolls the page unless Ctrl or ⌘ is held),
+// "Add signal" as a sheet on narrow screens, "Export…" to Convert, and XY plots. The worker decodes each signal and builds its lowest/highest index (plot-decimate.ts);
 // this file draws with the plot engine (plot.ts) on a canvas sized for the screen's pixel ratio. Browser only.
 import type { FromWorker } from "./worker.ts";
 import type { SigRef } from "./signals.ts";
@@ -17,6 +19,9 @@ import { adoptPyramid } from "./plot-decimate.ts";
 import { renderPicker, onCatalogue, timelineOf, setTimeline, entryOf } from "./ui-signals.ts";
 import type { SigEntry } from "./ui-signals.ts";
 import { icon } from "./icons.ts";
+import { rangeStats, TW_GAP_TEXT } from "./plot-stats.ts";
+import type { RangeStats } from "./plot-stats.ts";
+import { wheelAction, pinchView, shiftView } from "./plot-gesture.ts";
 
 interface PSig {
   ref: SigRef;
@@ -97,6 +102,24 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
   }
   search.addEventListener("input", renderList);
   onCatalogue(() => { renderList(); fillXY(); });
+
+  // On a narrow screen the picker is not above the plot: "+ Add signal" opens it as a sheet (a modal dialog), and
+  // closing the sheet puts it back where it was. The same element and its handlers serve both.
+  const picker = $("plotPicker"), sheet = $("sigSheet") as HTMLDialogElement;
+  const pickerHome = picker.parentElement!, pickerNext = picker.nextSibling;
+  const narrow = window.matchMedia("(max-width: 760px)");
+  const closeSheet = () => { if (sheet.open) sheet.close(); };
+  $("sigSheetOpen").addEventListener("click", () => {
+    if (sheet.open) return;
+    sheet.querySelector(".sheetbox")!.append(picker);
+    sheet.showModal();
+    renderList();
+  });
+  sheet.addEventListener("close", () => { pickerHome.insertBefore(picker, pickerNext); });
+  // A click on the dimmed backdrop (the dialog itself, outside its box) closes it too.
+  sheet.addEventListener("click", (ev) => { if (ev.target === sheet) closeSheet(); });
+  $("sigSheetClose").addEventListener("click", closeSheet);
+  narrow.addEventListener("change", () => { if (!narrow.matches) closeSheet(); });
 
   // ---------------------------------------------------------------- panels and signals
 
@@ -362,23 +385,45 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
     renderCursorTable();
   }
 
+  /** Statistics between A and B, kept per series while the cursors stay put (a redraw while panning reuses them). */
+  const statsMemo = new WeakMap<Series, { a: number; b: number; r: RangeStats }>();
+  function statsOf(s: Series, a: number, b: number): RangeStats {
+    const m = statsMemo.get(s);
+    if (m && m.a === a && m.b === b) return m.r;
+    const r = rangeStats(s, a, b);
+    statsMemo.set(s, { a, b, r });
+    return r;
+  }
+
   function renderCursorTable(): void {
     const tbl = $("cursorTable");
     const sigs = allSigs().filter((s) => s.series && !s.hidden);
     if (!sigs.length || (cursors.a === undefined && cursors.b === undefined)) {
-      tbl.innerHTML = sigs.length ? `<caption>Click the plot to place cursor A (and B: choose it in the toolbar) to see values here and in the legend.</caption>` : "";
+      tbl.innerHTML = sigs.length ? `<caption>Click the plot to place cursor A (and B: choose it in the toolbar) to see values here and in the legend. With both placed, the table also gives statistics from A to B.</caption>` : "";
       return;
     }
     const o = opts();
     const rows = cursorTable(sigs.map((s) => s.series!), cursors.a, cursors.b);
+    const both = cursors.a !== undefined && cursors.b !== undefined;
     const t = (x: number | undefined) => (x === undefined ? "not placed" : formatTime(x, o.time, 6));
     const cell = (r: (typeof rows)[number]["a"], s: Series) => (r ? `${esc(valueText(s, r.v))} <span class="muted">at ${esc(formatTime(r.t, o.time, 6))}</span>` : `<span class="muted">no sample yet</span>`);
-    tbl.innerHTML = `<caption>Values at the cursors, each the last real sample at or before the cursor (what the step line shows there). A at ${esc(t(cursors.a))}; B at ${esc(t(cursors.b))}${cursors.a !== undefined && cursors.b !== undefined ? `; B − A = ${esc(formatDuration(cursors.b - cursors.a))}` : ""}.</caption>
-      <thead><tr><th scope="col">Signal</th><th scope="col">A</th><th scope="col">B</th><th scope="col">B − A</th><th scope="col">Time between the samples</th></tr></thead>
+    const na = `<abbr title="no data, not zero">NA</abbr>`;
+    const num = (v: number, s: Series) => (Number.isNaN(v) ? na : esc(fmtNum(v) + (s.unit ? " " + s.unit : "")));
+    const statCells = (s: Series): string => {
+      if (!both) return "";
+      const r = statsOf(s, cursors.a!, cursors.b!);
+      const count = `${nf(r.count)}${r.na ? ` <span class="muted">(${nf(r.na)} NA)</span>` : ""}`;
+      if (s.values?.length) return `<td class="num">${count}</td><td colspan="4" class="muted">states: no minimum or mean</td>`;
+      const tw = r.twGap ? `${na} <span class="muted">(${esc(TW_GAP_TEXT[r.twGap])})</span>` : num(r.twMean, s);
+      return `<td class="num">${count}</td><td class="num">${num(r.min, s)}</td><td class="num">${num(r.max, s)}</td><td class="num">${num(r.mean, s)}</td><td class="num">${tw}</td>`;
+    };
+    const statHead = both ? `<th scope="col" class="num">Samples</th><th scope="col">Min</th><th scope="col">Max</th><th scope="col" data-tip="The plain average of the real samples from A to B">Mean of samples</th><th scope="col" data-tip="The area under the step line from A to B, divided by B − A">Time-weighted mean</th>` : "";
+    tbl.innerHTML = `<caption>Values at the cursors, each the last real sample at or before the cursor (what the step line shows there). A at ${esc(t(cursors.a))}; B at ${esc(t(cursors.b))}${both ? `; B − A = ${esc(formatDuration(cursors.b! - cursors.a!))}` : ""}.${both ? ` From A to B: the samples with times from A to B (both included), their lowest, highest and plain mean (NA samples left out), and the time-weighted mean of the step line, which also counts the value held into A; NA where the step line does not cover all of A to B.` : " Place cursor B too for statistics from A to B."}</caption>
+      <thead>${both ? `<tr><td></td><th scope="colgroup" colspan="4">At the cursors</th><th scope="colgroup" colspan="5">From A to B</th></tr>` : ""}<tr><th scope="col">Signal</th><th scope="col">A</th><th scope="col">B</th><th scope="col">B − A</th><th scope="col">Time between the samples</th>${statHead}</tr></thead>
       <tbody>${rows.map((r, k) => {
         const s = sigs[k].series!;
         const dv = Number.isNaN(r.dv) ? "NA" : fmtNum(r.dv) + (s.unit ? " " + s.unit : "");
-        return `<tr><th scope="row" title="${esc(s.key)}">${esc(sigs[k].label)}</th><td>${cell(r.a, s)}</td><td>${cell(r.b, s)}</td><td>${s.values?.length ? '<span class="muted">states</span>' : esc(dv)}</td><td>${Number.isNaN(r.dt) ? "NA" : esc(formatDuration(r.dt))}</td></tr>`;
+        return `<tr><th scope="row" title="${esc(s.key)}">${esc(sigs[k].label)}</th><td>${cell(r.a, s)}</td><td>${cell(r.b, s)}</td><td>${s.values?.length ? '<span class="muted">states</span>' : esc(dv)}</td><td>${Number.isNaN(r.dt) ? "NA" : esc(formatDuration(r.dt))}</td>${statCells(s)}</tr>`;
       }).join("")}</tbody>`;
   }
 
@@ -392,23 +437,72 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
   const localXY = (ev: MouseEvent) => { const r = canvas.getBoundingClientRect(); return { x: ev.clientX - r.left, y: ev.clientY - r.top }; };
   const setView = (v: View) => { if (v.t1 > v.t0 && Number.isFinite(v.t0) && Number.isFinite(v.t1)) { view = v; userView = true; draw(); } };
 
+  // The wheel scrolls the page; Ctrl or ⌘ with it (or a trackpad pinch) zooms, Shift or a sideways swipe pans
+  // (plot-gesture.ts). A plain wheel over the plot shows a short hint, as map widgets do.
+  const hintEl = $("plotWheelHint");
+  let hintTimer = 0;
+  function wheelHint(y: number): void {
+    // At the pointer's height: a stack of plots can be taller than the window.
+    hintEl.style.top = `${Math.max(24, Math.min(wrap.clientHeight - 24, y))}px`;
+    hintEl.hidden = false;
+    hintEl.classList.add("on");
+    clearTimeout(hintTimer);
+    hintTimer = window.setTimeout(() => { hintEl.classList.remove("on"); hintTimer = window.setTimeout(() => { hintEl.hidden = true; }, 250); }, 1500);
+  }
   canvas.addEventListener("wheel", (ev) => {
+    if (!view || kind === "xy" || !st) return;
+    const a = wheelAction(ev, window.innerHeight);
+    if (a.kind === "page") { if (ev.deltaY !== 0) wheelHint(localXY(ev).y); return; }
     const ts = timeScale();
-    if (!ts || !view || kind === "xy") return;
+    if (!ts) return;
     ev.preventDefault();
-    setView(zoomView(view, ts, localXY(ev).x, ev.deltaY > 0 ? 1.25 : 0.8));
+    if (a.kind === "zoom") setView(zoomView(view, ts, localXY(ev).x, a.factor));
+    else setView(panView(view, ts, -a.px));
   }, { passive: false });
 
+  // Pointers: a mouse drag or a sideways one-finger drag pans (or zooms to a box); a click or tap places a cursor;
+  // two fingers zoom the time axis. A vertical finger drag is left to the browser (touch-action: pan-y), which
+  // scrolls the page and cancels the pointer.
   let drag: { x: number; view: View; box: boolean; moved: boolean } | null = null;
+  const touches = new Map<number, { x: number; y: number }>();
+  let pinch: { v0: View; mid0: number; d0: number } | null = null;
+  /** A pinch ended: ignore the fingers left on the screen until they all lift (no pan, no cursor). */
+  let afterPinch = false;
+  const fingers = () => { const [p, q] = [...touches.values()]; return { mid: (p.x + q.x) / 2, d: Math.hypot(p.x - q.x, p.y - q.y) }; };
+
   canvas.addEventListener("pointerdown", (ev) => {
-    if (!view || ev.button !== 0) return;
-    canvas.focus();
+    if (!view) return;
+    if (ev.pointerType === "touch") {
+      touches.set(ev.pointerId, localXY(ev));
+      if (touches.size >= 2) {
+        if (touches.size === 2 && kind === "time" && st) {
+          // Start from the view before any one-finger pan this gesture began.
+          const f = fingers();
+          pinch = { v0: drag?.view ?? { ...view }, mid0: f.mid, d0: f.d };
+          if (drag?.moved) view = { ...drag.view };
+        }
+        drag = null; boxSel = null;
+        return;
+      }
+      if (afterPinch) return;
+    }
+    if (ev.button !== 0) return;
+    canvas.focus({ preventScroll: true });
     const box = ev.shiftKey || (document.querySelector('input[name="plotDrag"]:checked') as HTMLInputElement).value === "box";
     drag = { x: localXY(ev).x, view: { ...view }, box, moved: false };
-    canvas.setPointerCapture(ev.pointerId);
+    if (ev.pointerType !== "touch") canvas.setPointerCapture(ev.pointerId);
   });
   canvas.addEventListener("pointermove", (ev) => {
     const p = localXY(ev);
+    if (ev.pointerType === "touch" && touches.has(ev.pointerId)) {
+      touches.set(ev.pointerId, p);
+      if (pinch && touches.size >= 2) {
+        const ts = timeScale(), f = fingers();
+        if (ts) setView(pinchView(pinch.v0, ts.p0, ts.p1, pinch.mid0, pinch.d0, f.mid, f.d));
+        return;
+      }
+      if (afterPinch) return;
+    }
     if (drag && kind === "time") {
       const ts = timeScale();
       if (!ts) return;
@@ -420,7 +514,21 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
     }
     hover(p.x, p.y);
   });
+  function fingerUp(ev: PointerEvent): boolean {
+    if (ev.pointerType !== "touch") return false;
+    touches.delete(ev.pointerId);
+    if (pinch && touches.size < 2) { pinch = null; afterPinch = true; }
+    if (!touches.size && afterPinch) { afterPinch = false; drag = null; return true; }
+    return afterPinch;
+  }
+  canvas.addEventListener("pointercancel", (ev) => {
+    // The browser took the gesture (a vertical drag scrolls the page): drop the drag; no cursor is placed.
+    fingerUp(ev);
+    drag = null;
+    if (boxSel) { boxSel = null; draw(); }
+  });
   canvas.addEventListener("pointerup", (ev) => {
+    if (fingerUp(ev)) return;
     if (!drag) return;
     const p = localXY(ev), d = drag;
     drag = null;
@@ -520,6 +628,13 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
   $("plotFitY").addEventListener("click", fitY);
   $("plotIn").addEventListener("click", () => zoomBy(0.8));
   $("plotOut").addEventListener("click", () => zoomBy(1.25));
+  $("plotPanL").addEventListener("click", () => { if (view) setView(shiftView(view, -0.25)); });
+  $("plotPanR").addEventListener("click", () => { if (view) setView(shiftView(view, 0.25)); });
+  // Export plotted signals: the Convert tab opens on its signal export with these signals chosen (ui-convert.ts).
+  $("plotExport").addEventListener("click", () => {
+    if (!allSigs().length) { status("Add signals to the plots first; Export then opens with them chosen."); return; }
+    document.dispatchEvent(new CustomEvent("can-export-plotted"));
+  });
   $("plotClearCur").addEventListener("click", () => { cursors = {}; draw(); });
   $("plotToTrace").addEventListener("click", () => {
     if (cursors.a === undefined) { status("Place cursor A first: click the plot (with A chosen), or press A with the plot selected."); return; }

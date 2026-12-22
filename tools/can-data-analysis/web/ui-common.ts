@@ -50,9 +50,11 @@ export interface App {
   setOffset(fileId: number, seconds: number): void;
   getFilter(): FilterSpec;
   setFilter(f: FilterSpec): void;
-  getView(): { mode: Mode; timeMode: TimeMode; show: number | "all"; j1939: boolean; hideTp: boolean };
-  setView(v: { mode?: Mode; timeMode?: TimeMode; show?: number | "all"; j1939?: boolean; hideTp?: boolean }): void;
+  getView(): { mode: Mode; timeMode: TimeMode; show: number | "all"; j1939: boolean; hideTp: boolean; compact: boolean };
+  setView(v: { mode?: Mode; timeMode?: TimeMode; show?: number | "all"; j1939?: boolean; hideTp?: boolean; compact?: boolean }): void;
   openClashes(): void;
+  /** Something the Setup tab's status line counts changed (files, databases, clashes). */
+  setupChanged(): void;
   /** The calculated signals (Calculated tab), and replacing them (a loaded project). */
   getCalc(): CalcDef[];
   setCalc(defs: CalcDef[]): void;

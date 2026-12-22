@@ -51,7 +51,7 @@ export function initProjectPanel(app: App): ProjectPanel {
       channels,
       choices: JSON.parse(JSON.stringify(app.choices)),
       filter: app.getFilter(),
-      view: { mode: v.mode, timeMode: v.timeMode, show: v.show === "all" ? "all" : fileIdx.get(v.show) ?? "all", j1939: v.j1939, hideTp: v.hideTp },
+      view: { mode: v.mode, timeMode: v.timeMode, show: v.show === "all" ? "all" : fileIdx.get(v.show) ?? "all", j1939: v.j1939, hideTp: v.hideTp, ...(v.compact ? { compact: true } : {}) },
       ...(app.getCalc().length ? { calculated: app.getCalc() } : {}),
     };
   }
@@ -81,7 +81,7 @@ export function initProjectPanel(app: App): ProjectPanel {
     Object.assign(app.choices.messages, project.choices.messages);
     Object.assign(app.choices.priority, project.choices.priority);
     app.setFilter(project.filter);
-    app.setView({ mode: project.view.mode, timeMode: project.view.timeMode, j1939: project.view.j1939, hideTp: project.view.hideTp });
+    app.setView({ mode: project.view.mode, timeMode: project.view.timeMode, j1939: project.view.j1939, hideTp: project.view.hideTp, compact: project.view.compact === true });
     if (project.calculated) app.setCalc(project.calculated);
     // Databases whose text is in the file: checked against their SHA-256, then opened.
     const open = new Set(app.dbs().map((d) => d.s.key));
