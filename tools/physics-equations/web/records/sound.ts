@@ -105,7 +105,7 @@ export const SOUND: Entry[] = [
       rho: { q: "density", meaning: "density of the solid", min: 0, exclusiveMin: true },
     },
     constants: [],
-    assumptions: ["The medium is a solid. The source adds that a solid carries both longitudinal and transverse sound waves, and that in earthquakes the two travel at different speeds."],
+    assumptions: ["The solid is a bar or wire that is thin compared with the wavelength. The second source adds this condition: in a wide block, sound along it is faster.", "The medium is a solid. The source adds that a solid carries both longitudinal and transverse sound waves, and that in earthquakes the two travel at different speeds."],
     from: [
       { id: "youngs-modulus", how: "This is the elastic property of the solid." },
       { id: "density", how: "This is its inertial property: mass per unit volume." },

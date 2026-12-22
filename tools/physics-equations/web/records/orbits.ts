@@ -140,7 +140,7 @@ export const ORBITS: Entry[] = [
       alpha: { q: "distance", meaning: "constant of the orbit, a length. For a circle it is the radius", min: 0, exclusiveMin: true },
       r: { q: "distance", meaning: "distance between the orbiting body and the large mass, such as a planet and the Sun", min: 0, exclusiveMin: true },
       e: { q: "eccentricity", meaning: "eccentricity of the orbit", min: 0 },
-      theta: { q: "angle", meaning: "angle of the orbiting body, seen from the large mass and measured from the long axis of the orbit. Both halves of the orbit are alike, so 0° to 180° is enough", unit: "deg", min: 0, max: Math.PI },
+      theta: { q: "angle", meaning: "angle of the orbiting body, seen from the large mass and measured from the direction of the closest point of the orbit. Both halves of the orbit are alike, so 0° to 180° is enough", unit: "deg", min: 0, max: Math.PI },
     },
     constants: [],
     assumptions: [

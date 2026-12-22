@@ -91,6 +91,1134 @@
       ]
     },
     {
+      "id": "mit-8-01",
+      "pre": "D. Chakrabarty, P. Dourmashkin, M. Tomasik, A. Frebel and V. Vuletic,",
+      "title": "Classical Mechanics",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 8.01SC, Fall 2016.",
+      "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: mechanics, oscillations and fluids",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_8-01sc_chapter-04.pdf",
+          "sha256": "acff3282002ca05f25bd5b0395bcddb78a1144008050130165004d747ab88000"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-05.pdf",
+          "sha256": "688a232388f914ed834e02b28ba343c10b3866e23c3cd94ff38f859957d0c5ec"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-06.pdf",
+          "sha256": "6c6b09ad0f212d4685037e860824e5a4ec6a02ff24c0a7ad205649e36faac152"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-08.pdf",
+          "sha256": "ff69cdebcf8128842a2c0b71e441e19f1861a55020042ccde7c882d8ae6d0e19"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-10.pdf",
+          "sha256": "d6c8907971c0678128defc79ccf8d6e7c7c3c2a44761e7b046794716763eed83"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-11.pdf",
+          "sha256": "c4b6cf223d6ee86f8fc1b8df751d0dd509774208d3dde6a831d30467d92ec020"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-12.pdf",
+          "sha256": "240351f1c5c399b9b4e57b1c272641f8b9f41b68884e9f01c8b224040329bd8b"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-13.pdf",
+          "sha256": "a6bf0626b4c9446a7b6aec206024b90f611403eb059a8dd7ffc45fe1a98fec00"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-14.pdf",
+          "sha256": "0d6ae83530b60e38939f1ba1b34b08833a498c93e92b2529a4af2933157d0097"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-15.pdf",
+          "sha256": "10c17ec7cdfc4d1598179bc814db992fb61de9faa96a63017e02aaccb1712f7a"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-17.pdf",
+          "sha256": "ea120262b7edf0959de5195ef5f2b80d595baf24394eb4bc5b0541a951a23614"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-19.pdf",
+          "sha256": "1f7ca3ddabbf80ea377a72380b7e782ed8bfefcfb6013e5f078e8c64a2ab2347"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-20.pdf",
+          "sha256": "b96a076e89b630d8e45f81a4465afa23d91bfd0f54a7bdee4187b11f0e75d0be"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-22.pdf",
+          "sha256": "35fd037addc18217d05f5cd41b6d8e6f118a346880673efeee2f4065941532d1"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-23.pdf",
+          "sha256": "e950d874692071a2329d78ba0e952756e9fb1289c019e5e670a1a8171429b611"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-24.pdf",
+          "sha256": "db1998793a55520fd7e60314eefb76303281b7f14feb32d8f5c488357dd220a5"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-25.pdf",
+          "sha256": "089b760e04e9292ea066ef8d75e48d8a185d71456781e11010854d48b510056d"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-26.pdf",
+          "sha256": "8f25b5f48999311d32b51699a4709371fa7a353b2becb7aaf1be7b2e36fef911"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-27.pdf",
+          "sha256": "ed9e424b8eb942135209bd8868923d64add870d098d97803b4a46b68abd336e4"
+        },
+        {
+          "file": "mit-ocw_8-01sc_chapter-28.pdf",
+          "sha256": "7c638717b540137b4ce03efb46e2e6556952707790feab624dadae1a60960dc6"
+        }
+      ]
+    },
+    {
+      "id": "mit-8-02",
+      "pre": "P. Dourmashkin et al.,",
+      "title": "Physics II: Electricity and Magnetism, course textbook",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 8.02, Spring 2007.",
+      "url": "https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: electricity, magnetism, electromagnetic waves and interference",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_8-02_course-textbook.pdf",
+          "sha256": "30fbb236816eae15106854eba9a75b48d9a45a968697aad7a970e451f00d9f2b"
+        }
+      ]
+    },
+    {
+      "id": "tudelft-optics",
+      "pre": "S. Konijnenberg, A. J. L. Adam and H. P. Urbach,",
+      "title": "BSc Optics",
+      "style": "italic",
+      "post": "2nd ed. Delft, The Netherlands: TU Delft OPEN Books, 2024, doi: 10.59490/tb.91.",
+      "url": "https://books.open.tudelft.nl/home/catalog/book/174",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: lenses, mirrors, polarisation and interference",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "tudelft_bsc-optics-2nd-ed.pdf",
+          "sha256": "28d9e8dcab4da68dee894323c6f02d552e9aa5c6b1dd475c5da3407eb0412efa"
+        }
+      ]
+    },
+    {
+      "id": "garrett-acoustics",
+      "pre": "S. L. Garrett,",
+      "title": "Understanding Acoustics: An Experimentalist's View of Sound and Vibration",
+      "style": "italic",
+      "post": "Cham, Switzerland: Springer, 2020, doi: 10.1007/978-3-030-44787-8.",
+      "url": "https://link.springer.com/book/10.1007/978-3-030-44787-8",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: waves, sound and gases",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "garrett_understanding-acoustics_chapter-03.pdf",
+          "sha256": "fcfedd81ed3aa2ce54a6fcc966c37e411c9ff6a2322259e95d0bb3186e67c011"
+        },
+        {
+          "file": "garrett_understanding-acoustics_chapter-04.pdf",
+          "sha256": "735395d31c18235e07004b4782a2dde39d04cdfa7981dc7de17491ca6b2676f2"
+        },
+        {
+          "file": "garrett_understanding-acoustics_chapter-05.pdf",
+          "sha256": "8ea761905b31cc98d769c05d4f29e73982ed3dccd27a55141e3343be1f8882f6"
+        },
+        {
+          "file": "garrett_understanding-acoustics_chapter-07.pdf",
+          "sha256": "1268f25b787dd76be7f4546c3823297609618e6d5d58462eb564f43927a509c7"
+        },
+        {
+          "file": "garrett_understanding-acoustics_chapter-09.pdf",
+          "sha256": "73b050189febb8329f86fb88bc292d1baba9fedeabd1d938dc269f8d443e7e46"
+        },
+        {
+          "file": "garrett_understanding-acoustics_chapter-10.pdf",
+          "sha256": "044e7ac6fabca61c3449bb5a01093b6fe9fac66c0c7e28fdb8f04966c44b01ea"
+        },
+        {
+          "file": "garrett_understanding-acoustics_chapter-12.pdf",
+          "sha256": "3f304b5ab4de905fd6215d943bf8d6052b23c86f9d323ac7fbec2191305aee51"
+        }
+      ]
+    },
+    {
+      "id": "mit-5-61",
+      "pre": "R. Field,",
+      "title": "Physical Chemistry, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 5.61, Fall 2017.",
+      "url": "https://ocw.mit.edu/courses/5-61-physical-chemistry-fall-2017/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: atoms and molecules",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_5-61_lec17.pdf",
+          "sha256": "2a9a78cb93d46c45154a94aa0c018d78de9718d109de9f83f2eb018f0492bba6"
+        },
+        {
+          "file": "mit-ocw_5-61_lec18.pdf",
+          "sha256": "24c59b75b2b3793a7fe198dd8d342f231351a20f07c2e6c35a84134854a809cb"
+        },
+        {
+          "file": "mit-ocw_5-61_lec2.pdf",
+          "sha256": "e39cb9fd860c849b031e3176d7c5702b47b8e4d077ff42552e603ca7fa7227e0"
+        },
+        {
+          "file": "mit-ocw_5-61_lec20.pdf",
+          "sha256": "8e35698a905310e188364d6f6fa9990f79ea6d4bffe4217df0cd6097ab3c6828"
+        },
+        {
+          "file": "mit-ocw_5-61_lec8.pdf",
+          "sha256": "f4a13525f283863e28187e2cd2653a4b6e53df117d1c25206c3fba2569d8602c"
+        }
+      ]
+    },
+    {
+      "id": "mit-5-62",
+      "pre": "R. Field and R. G. Griffin,",
+      "title": "Physical Chemistry II, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 5.62, Spring 2008.",
+      "url": "https://ocw.mit.edu/courses/5-62-physical-chemistry-ii-spring-2008/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: kinetic theory of gases and free electrons",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_5-62_24_562ln08.pdf",
+          "sha256": "17270fb819eb8b44cf2683ddbf1075f6fd8be9add1752a65f57af240d978f67d"
+        },
+        {
+          "file": "mit-ocw_5-62_28_562ln08.pdf",
+          "sha256": "41953ea9345dd8293b467a29f93fe6796b79dec17a37453ee5167e500b7cdbab"
+        },
+        {
+          "file": "mit-ocw_5-62_31_562ln08.pdf",
+          "sha256": "0e4c12ea00b62ab38a4aa2e81e6d0d2f4c1d04b22d7f50c9574c55caa82beaa5"
+        }
+      ]
+    },
+    {
+      "id": "mit-5-60",
+      "pre": "K. A. Nelson and M. Bawendi,",
+      "title": "Thermodynamics & Kinetics, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 5.60, Spring 2008.",
+      "url": "https://ocw.mit.edu/courses/5-60-thermodynamics-kinetics-spring-2008/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: thermodynamics",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_5-60_5_60_lecture1.pdf",
+          "sha256": "9a6972c99214ed9894652f9c0c8c01ff5c9952daf34ee25fa9605679e35922a3"
+        },
+        {
+          "file": "mit-ocw_5-60_5_60_lecture11.pdf",
+          "sha256": "8eef2300e3f92ab98a41262fc9acb50021a16b089b45f825f6d14ef91e9d0a2c"
+        },
+        {
+          "file": "mit-ocw_5-60_5_60_lecture3.pdf",
+          "sha256": "4c24d367f944dc489ca9ee463b1a186951ee86cb499d48a8b5fea1cb8876b772"
+        },
+        {
+          "file": "mit-ocw_5-60_5_60_lecture8_9.pdf",
+          "sha256": "0425b46194b204cded7c636c6193909a767c1dab7aa45af62320140cb1f34ac0"
+        }
+      ]
+    },
+    {
+      "id": "mit-16-050",
+      "pre": "Z. Spakovszky,",
+      "title": "Thermal Energy, course notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 16.050, Fall 2002.",
+      "url": "https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: thermodynamics and heat radiation",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_16-050_02_part0.pdf",
+          "sha256": "f55e5ab877082d8dc11f25df14468a35e47eecb1e916aa149c5ded770201bffd"
+        },
+        {
+          "file": "mit-ocw_16-050_04_part1b.pdf",
+          "sha256": "44e52fdf1923312dad87d2ff04106f1725910ba91fcf12ad8d8014365bbc6340"
+        },
+        {
+          "file": "mit-ocw_16-050_05_part1c.pdf",
+          "sha256": "540160110c37e2e11cc2d26666dd22c374d4acf465866e0fd3fbc1cbf209ca2c"
+        },
+        {
+          "file": "mit-ocw_16-050_10_part3.pdf",
+          "sha256": "bf64eb1e5c8ec46662fd5364ddf3a895ceb277f9c5de4e64cd91d2204fe085c3"
+        }
+      ]
+    },
+    {
+      "id": "mit-8-04",
+      "pre": "B. Zwiebach,",
+      "title": "Quantum Physics I, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 8.04, Spring 2016.",
+      "url": "https://ocw.mit.edu/courses/8-04-quantum-physics-i-spring-2016/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: quantum mechanics",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_8-04_lecnotes11.pdf",
+          "sha256": "e297030f8fa2b4b9ad8f49436c206e3d3fb69cf2aee6e96132c91700a3d5ad60"
+        },
+        {
+          "file": "mit-ocw_8-04_lecnotes13.pdf",
+          "sha256": "a88f4830afcfd5849a243a40654941ca673fa64c279cb33e70d6fc24011e68e8"
+        },
+        {
+          "file": "mit-ocw_8-04_lecnotes22.pdf",
+          "sha256": "b9fb5af74d639ea2d0293e5bea4e0ffb70663f2c21c433e9dbf9b2efa4f26a4f"
+        },
+        {
+          "file": "mit-ocw_8-04_lecnotes3.pdf",
+          "sha256": "090b5fe2e6808db83defa197410d3b25d6ad2e1fcb9fce7f755933917e50d660"
+        }
+      ]
+    },
+    {
+      "id": "mit-8-06",
+      "pre": "B. Zwiebach,",
+      "title": "Quantum Physics III, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 8.06, Spring 2018.",
+      "url": "https://ocw.mit.edu/courses/8-06-quantum-physics-iii-spring-2018/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: the hydrogen atom and electron spin",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_8-06_chapter-2-hydrogen-fine-structure.pdf",
+          "sha256": "e5db5d75669f4c87a5ad7c9d18717524f1be56b1650e3fcb1a9a3fba3607982b"
+        }
+      ]
+    },
+    {
+      "id": "mit-8-033",
+      "pre": "M. Tegmark,",
+      "title": "Relativity, lecture slides",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 8.033, Fall 2006.",
+      "url": "https://ocw.mit.edu/courses/8-033-relativity-fall-2006/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: special relativity",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_8-033_lecture4_kinem1.pdf",
+          "sha256": "d297ca84c1e36015166938b2340917be6e54d63243b174a21c47ca9f9480ec76"
+        },
+        {
+          "file": "mit-ocw_8-033_lecture6_kinem3.pdf",
+          "sha256": "03bbd806d75961c829855e10d39f97a955e62c41bcb3c3b907183516321e2877"
+        }
+      ]
+    },
+    {
+      "id": "mit-8-044",
+      "pre": "T. Greytak,",
+      "title": "Statistical Physics I, lecture slides",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 8.044, Spring 2013.",
+      "url": "https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: the Fermi energy",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_8-044_l19.pdf",
+          "sha256": "6119beb8bef13b01364c8f25131fc933a6a8c1d229a05f56f99e8c3b78f89c44"
+        }
+      ]
+    },
+    {
+      "id": "mit-8-333",
+      "pre": "M. Kardar,",
+      "title": "Statistical Mechanics I: Statistical Mechanics of Particles, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 8.333, Fall 2013.",
+      "url": "https://ocw.mit.edu/courses/8-333-statistical-mechanics-i-statistical-mechanics-of-particles-fall-2013/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: the Fermi temperature",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_8-333_lec24.pdf",
+          "sha256": "de5aeebb3caed71206fe4644bae04360c04ab6f64524799a6abeec402267d4c5"
+        }
+      ]
+    },
+    {
+      "id": "mit-22-101",
+      "pre": "S. Yip,",
+      "title": "Applied Nuclear Physics, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 22.101, Fall 2006.",
+      "url": "https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2006/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: nuclei and tunnelling",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_22-101_lec01.pdf",
+          "sha256": "2e9fa9ea9849cc92d3ce05ea23e0525950af855bf8d7e0d0f28460a03a75c44b"
+        },
+        {
+          "file": "mit-ocw_22-101_lec05.pdf",
+          "sha256": "a37b5e1de1614b0ba1d48f0207e2c918cc9445d0e4a784b751213f8074e5c886"
+        },
+        {
+          "file": "mit-ocw_22-101_lec11.pdf",
+          "sha256": "7fed2328e1375c79cea459a248a1231cac9f0650500bb07d04d1aca806211a9a"
+        }
+      ]
+    },
+    {
+      "id": "mit-3-091",
+      "pre": "D. Sadoway,",
+      "title": "Introduction to Solid State Chemistry, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 3.091SC, Fall 2010.",
+      "url": "https://ocw.mit.edu/courses/3-091sc-introduction-to-solid-state-chemistry-fall-2010/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: atoms, X-rays and ionic bonds",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_3-091sc_aln01.pdf",
+          "sha256": "6d817c2199bf997012201035d2e03bb83814c781f8b628e05689af452095fd46"
+        },
+        {
+          "file": "mit-ocw_3-091sc_aln02.pdf",
+          "sha256": "3626aa05cf0c6eebc7321b44472a5226164c16b71c9d5fcee299965e7270335d"
+        },
+        {
+          "file": "mit-ocw_3-091sc_aln05.pdf",
+          "sha256": "89fea0b8c8fcd19068c5541e8071e410fab2ec5d2dab2c756e8067512f558269"
+        }
+      ]
+    },
+    {
+      "id": "mit-3-11",
+      "pre": "D. Roylance,",
+      "title": "Mechanics of Materials, course modules",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 3.11, Fall 1999.",
+      "url": "https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: thermal expansion and ionic crystals",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_3-11_elas_2.pdf",
+          "sha256": "39635cb48f5fb327aec7ba06f36df95815f7f6b46f2ede9671361fef7dc084f2"
+        }
+      ]
+    },
+    {
+      "id": "mit-3-024",
+      "pre": "P. Anikeeva, G. Beach and N. Holten-Andersen,",
+      "title": "Electronic, Optical and Magnetic Properties of Materials, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 3.024, Spring 2013.",
+      "url": "https://ocw.mit.edu/courses/3-024-electronic-optical-and-magnetic-properties-of-materials-spring-2013/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: the density of states of electrons",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_3-024_lec14.pdf",
+          "sha256": "52def20aa5aace0375544297f58e5da6a0730760f5ad64f2c3f36e959e574079"
+        }
+      ]
+    },
+    {
+      "id": "mit-6-012",
+      "pre": "C. Fonstad,",
+      "title": "Microelectronic Devices and Circuits, lecture slides",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 6.012, Fall 2009.",
+      "url": "https://ocw.mit.edu/courses/6-012-microelectronic-devices-and-circuits-fall-2009/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: diodes and transistors",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_6-012_lec06.pdf",
+          "sha256": "3ed7d24a98d469cd91f70d65461c872effe83c58d74e751dab110e561a203b2d"
+        },
+        {
+          "file": "mit-ocw_6-012_lec07.pdf",
+          "sha256": "f080bb5dd6800618abcc1707c7a4536107c5c3aa1414f4880aac6d1c06093f82"
+        }
+      ]
+    },
+    {
+      "id": "mit-6-763",
+      "pre": "T. Orlando,",
+      "title": "Applied Superconductivity, lecture slides",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 6.763, Fall 2005.",
+      "url": "https://ocw.mit.edu/courses/6-763-applied-superconductivity-fall-2005/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: superconductors",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_6-763_lecture16.pdf",
+          "sha256": "843d904beba3fab1e4fb68e0df046e52c0e5862d3ef68650fe0b8595b1d69a4d"
+        }
+      ]
+    },
+    {
+      "id": "doe-1010",
+      "pre": "U.S. Department of Energy,",
+      "title": "DOE Fundamentals Handbook: Classical Physics",
+      "style": "italic",
+      "post": "Washington, DC, USA, DOE-HDBK-1010-92, Jun. 1992.",
+      "url": "https://www.osti.gov/biblio/10170060",
+      "licence": "\"Approved for public release; distribution is unlimited\"",
+      "usedFor": "Second source: forces and momentum",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "doe-hdbk-1010-92_classical-physics.pdf",
+          "sha256": "28c3ecc396f5b8c5831627cf3def477fb73affffb3cc78191b5b33aa55bbfec0"
+        }
+      ]
+    },
+    {
+      "id": "doe-1011",
+      "pre": "U.S. Department of Energy,",
+      "title": "DOE Fundamentals Handbook: Electrical Science, Volume 1 of 4",
+      "style": "italic",
+      "post": "Washington, DC, USA, DOE-HDBK-1011/1-92, Jun. 1992.",
+      "url": "https://www.energy.gov/node/4857897",
+      "licence": "\"Approved for public release; distribution is unlimited\"",
+      "usedFor": "Second source: the resistance of metals",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "doe-hdbk-1011-1-92_electrical-science-vol-1.pdf",
+          "sha256": "6b70b143a998b6f5d006dabbfbf0c29c857a8ed2a3b74e43b1fd98b59106fdf7"
+        }
+      ]
+    },
+    {
+      "id": "doe-1012",
+      "pre": "U.S. Department of Energy,",
+      "title": "DOE Fundamentals Handbook: Thermodynamics, Heat Transfer, and Fluid Flow, Volumes 1 to 3",
+      "style": "italic",
+      "post": "Washington, DC, USA, DOE-HDBK-1012-92, Jun. 1992.",
+      "url": "https://www.energy.gov/node/4857901",
+      "licence": "\"Approved for public release; distribution is unlimited\"",
+      "usedFor": "Second source: heat transfer and fluid flow",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "doe-hdbk-1012-1-92_thermodynamics-heat-transfer-fluid-flow-vol-1.pdf",
+          "sha256": "3c4ef4ad700cfd64444677404956ec2237bb5e24e31f7e591b1767526ec0b2c9"
+        },
+        {
+          "file": "doe-hdbk-1012-2-92_thermodynamics-heat-transfer-fluid-flow-vol-2.pdf",
+          "sha256": "1261936f3985477e85c694f27dd8ffd56ca95130e44f3f1bbc64d30de540e2b2"
+        },
+        {
+          "file": "doe-hdbk-1012-3-92_thermodynamics-heat-transfer-fluid-flow-vol-3.pdf",
+          "sha256": "0135196976fc613fa7e0129776e9fd74ead03e6cc3a37bab65803d5484140974"
+        }
+      ]
+    },
+    {
+      "id": "doe-1019",
+      "pre": "U.S. Department of Energy,",
+      "title": "DOE Fundamentals Handbook: Nuclear Physics and Reactor Theory, Volume 1 of 2",
+      "style": "italic",
+      "post": "Washington, DC, USA, DOE-HDBK-1019/1-93, Jan. 1993.",
+      "url": "https://www.energy.gov/node/4857936",
+      "licence": "\"Approved for public release; distribution is unlimited\"",
+      "usedFor": "Second source: the binding of nuclei",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "doe-hdbk-1019-1-93_nuclear-physics-vol-1.pdf",
+          "sha256": "7acb55d13898930bb18daee31d2ef02df422597af00b58cca350347460b56796"
+        }
+      ]
+    },
+    {
+      "id": "pdg-2026",
+      "pre": "Particle Data Group,",
+      "title": "Review of Particle Physics, 2026 edition: reviews on kinematics, particle detectors and Big-Bang cosmology",
+      "style": "italic",
+      "post": "Berkeley, CA, USA: Lawrence Berkeley National Laboratory, 2026.",
+      "url": "https://pdg.lbl.gov/2026/reviews/contents_sports.html",
+      "licence": "CC BY 4.0 for its data (https://pdgapi.lbl.gov/doc/about.html). No licence is stated on the review articles",
+      "usedFor": "Second source: accelerators and cosmology",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "pdg_rpp2026_bbang-cosmology.pdf",
+          "sha256": "aa5e91406d77447ac6e40588fb5fe336678384f50f8fd905a58865b236d6e03c"
+        },
+        {
+          "file": "pdg_rpp2026_kinematics.pdf",
+          "sha256": "efeed70237c95801a2dd1f1a7156e9063b5c2a6ba9dca3a1368595c436782809"
+        },
+        {
+          "file": "pdg_rpp2026_particle-detectors-accel.pdf",
+          "sha256": "1d7aa2283f49922e3b97e82186459b8b7e534426e0579935d0125eb4aa66ee5d"
+        }
+      ]
+    },
+    {
+      "id": "raymond-rm",
+      "pre": "D. J. Raymond,",
+      "title": "A Radically Modern Approach to Introductory Physics, Volume 1",
+      "style": "italic",
+      "post": "The New Mexico Tech Press, read on LibreTexts. Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/Radically_Modern_Introductory_Physics_Text_I_(Raymond)",
+      "licence": "CC BY-NC-SA 3.0 (as stated on its pages)",
+      "usedFor": "Second source: relative motion, interference and matter waves",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "raymond_radically-modern-vol-1_section-1-6.pdf",
+          "sha256": "c1902f99e281c2671ab5c8e2c7516c3f932c1a1f058d35c02a47d20b86e08c84"
+        },
+        {
+          "file": "raymond_radically-modern-vol-1_section-1-7.pdf",
+          "sha256": "977f490d96ae9de8fba9e8d999670ed743322b46142110535885cb74264cd60f"
+        },
+        {
+          "file": "raymond_radically-modern-vol-1_section-5-4.pdf",
+          "sha256": "9e2c7474dc4f275bc1841c477b2da238a71834ae7fcccb73f80b221efa4a51e7"
+        },
+        {
+          "file": "raymond_radically-modern-vol-1_section-6-5.pdf",
+          "sha256": "149188d474e916ad5876048cd3560d856cab0e91a6701281c209c22e91c1907c"
+        }
+      ]
+    },
+    {
+      "id": "schnick-cb",
+      "pre": "J. W. Schnick,",
+      "title": "Calculus-Based Physics",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/Calculus-Based_Physics_(Schnick)",
+      "licence": "CC BY-SA 2.5 (as stated on its pages)",
+      "usedFor": "Second source: oscillations, sound and changes of state",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "schnick_calculus-based-physics_chapter-19a.pdf",
+          "pending": true
+        },
+        {
+          "file": "schnick_calculus-based-physics_chapter-27a.pdf",
+          "pending": true
+        },
+        {
+          "file": "schnick_calculus-based-physics_chapter-32a.pdf",
+          "pending": true
+        },
+        {
+          "file": "schnick_calculus-based-physics_chapter-34a.pdf",
+          "pending": true
+        },
+        {
+          "file": "schnick_calculus-based-physics_chapter-36a.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tatum-cm",
+      "pre": "J. Tatum,",
+      "title": "Classical Mechanics",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Classical_Mechanics_(Tatum)",
+      "licence": "CC BY-NC 4.0 (as stated on its pages)",
+      "usedFor": "Second source: projectiles, orbits and oscillations",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "tatum_classical-mechanics_section-11-2.pdf",
+          "pending": true
+        },
+        {
+          "file": "tatum_classical-mechanics_section-21-6.pdf",
+          "pending": true
+        },
+        {
+          "file": "tatum_classical-mechanics_section-7-1.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tatum-em",
+      "pre": "J. Tatum,",
+      "title": "Electricity and Magnetism",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electricity_and_Magnetism_(Tatum)",
+      "licence": "CC BY-NC 4.0 (as stated on its pages)",
+      "usedFor": "Second source: charged spheres and capacitors",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "tatum_electricity-and-magnetism_section-1-6b.pdf",
+          "pending": true
+        },
+        {
+          "file": "tatum_electricity-and-magnetism_section-5-16.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tatum-heat",
+      "pre": "J. Tatum,",
+      "title": "Heat and Thermodynamics",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/Thermodynamics_and_Statistical_Mechanics/Heat_and_Thermodynamics_(Tatum)",
+      "licence": "CC BY-NC 4.0 (as stated on its pages)",
+      "usedFor": "Second source: expansion, heat capacity and refrigerators",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "tatum_heat-and-thermodynamics_section-11-8.pdf",
+          "pending": true
+        },
+        {
+          "file": "tatum_heat-and-thermodynamics_section-13-1.pdf",
+          "pending": true
+        },
+        {
+          "file": "tatum_heat-and-thermodynamics_section-6-6.pdf",
+          "pending": true
+        },
+        {
+          "file": "tatum_heat-and-thermodynamics_section-8-1.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tatum-stellar",
+      "pre": "J. Tatum,",
+      "title": "Stellar Atmospheres",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Stellar_Atmospheres_(Tatum)",
+      "licence": "CC BY-NC 4.0 (as stated on its pages)",
+      "usedFor": "Second source: radiation and hydrogen-like atoms",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "tatum_stellar-atmospheres_section-2-5.pdf",
+          "sha256": "98b7a30119b55959a1278ad1113a62458ad11e4210bd2c7b0dbcdcca937034c3"
+        },
+        {
+          "file": "tatum_stellar-atmospheres_section-2-6.pdf",
+          "sha256": "0bfaeefbaf79b5d215398820d88a26e5c1d029545b656a4c137d2377c19e4283"
+        },
+        {
+          "file": "tatum_stellar-atmospheres_section-7-21.pdf",
+          "sha256": "e0c9e68ee96b2b0de6832cd4ce0c6dc623af7f51e9e801ae49f3ccf5ba86e192"
+        },
+        {
+          "file": "tatum_stellar-atmospheres_section-7-4.pdf",
+          "sha256": "2b320da2d2cdec7cbab43f405b89797596188f6b6e715947938028ba929429d0"
+        },
+        {
+          "file": "tatum_stellar-atmospheres_section-7-9.pdf",
+          "sha256": "8e3e9441b70d568a930004f5c07fa6b587168845025d581d277e6efeb1ae8884"
+        }
+      ]
+    },
+    {
+      "id": "martin-models",
+      "pre": "R. D. Martin, E. Neary, J. Rinaldo and O. Woodman,",
+      "title": "Introductory Physics: Building Models to Describe Our World",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/Book%3A_Introductory_Physics_-_Building_Models_to_Describe_Our_World_(Martin_Neary_Rinaldo_and_Woodman)",
+      "licence": "CC BY-SA 4.0 (as stated on its pages)",
+      "usedFor": "Second source: potential energy, waves and the Hall effect",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "martin_building-models_section-14-5.pdf",
+          "sha256": "a3dc6061dd7fbac2c9cd7cde5aa74fb7c0678251a7c7817333f279b17c7da9cb"
+        },
+        {
+          "file": "martin_building-models_section-21-5.pdf",
+          "sha256": "626a667430189aa035ae7077c1174d577315666d56872efcb2a87479bf987c41"
+        },
+        {
+          "file": "martin_building-models_section-8-1.pdf",
+          "sha256": "33ce4ef1832e3f4351a9f5e2edd037277db341221847c1def06d61416e8b623e"
+        }
+      ]
+    },
+    {
+      "id": "gea-banacloche-cm",
+      "pre": "J. Gea-Banacloche,",
+      "title": "University Physics I: Classical Mechanics",
+      "style": "italic",
+      "post": "University of Arkansas, read on LibreTexts. Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/University_Physics_I_-_Classical_Mechanics_(Gea-Banacloche)",
+      "licence": "CC BY-NC 4.0 (as stated on its pages)",
+      "usedFor": "Second source: speed, banked curves and rolling",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "gea-banacloche_classical-mechanics_section-1-2.pdf",
+          "sha256": "5ad165887da654870d7bfb304f796eb979194e1d3b6b1497fa5c78b705a721bd"
+        },
+        {
+          "file": "gea-banacloche_classical-mechanics_section-8-2.pdf",
+          "pending": true
+        },
+        {
+          "file": "gea-banacloche_classical-mechanics_section-8-7.pdf",
+          "sha256": "acaaf5a19c6b968125fed6b2024cf551f2962bef1c4dda600c0111e01552bfe6"
+        },
+        {
+          "file": "gea-banacloche_classical-mechanics_section-9-6.pdf",
+          "sha256": "8a06f48889ac77549f59c80bf253f04ee6b16229fc34e7b0ab5a66d8810c0ad5"
+        }
+      ]
+    },
+    {
+      "id": "ellingson-em",
+      "pre": "S. W. Ellingson,",
+      "title": "Electromagnetics I",
+      "style": "italic",
+      "post": "Virginia Tech, read on LibreTexts. Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_I_(Ellingson)",
+      "licence": "CC BY-SA 4.0 (as stated on its pages)",
+      "usedFor": "Second source: the inductance of a coaxial cable",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "ellingson_electromagnetics-i_section-7-14.pdf",
+          "sha256": "4564f554132f35f0892fb3d933af8efb3d7a32a34ae6a9c8fbddeda6a84f5f7a"
+        }
+      ]
+    },
+    {
+      "id": "coble-cosmology",
+      "pre": "K. Coble, K. McLin and L. Cominsky,",
+      "title": "Big Ideas in Cosmology",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/Astronomy__Cosmology/Big_Ideas_in_Cosmology_(Coble_et_al.)",
+      "licence": "CC BY-NC-SA 4.0 (as stated on its pages)",
+      "usedFor": "Second source: telescopes and black holes",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "coble_big-ideas-in-cosmology_section-11-3.pdf",
+          "sha256": "26da6de971533c1512761dca87ee3bfdf57946cffdbee2b7b5cf0e075d73ba72"
+        },
+        {
+          "file": "coble_big-ideas-in-cosmology_section-11-4.pdf",
+          "sha256": "c3888a3c0bb655e2f05172881d91799cbdf33e14855e9d9a6a46ad1821fad4b4"
+        },
+        {
+          "file": "coble_big-ideas-in-cosmology_section-3-1.pdf",
+          "sha256": "ce42729ad5eca6c182bd7fce91826758e3f4644ec5c5fbb4d5c9d3a321193221"
+        }
+      ]
+    },
+    {
+      "id": "crowell-gr",
+      "pre": "B. Crowell,",
+      "title": "General Relativity",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/Relativity/General_Relativity_(Crowell)",
+      "licence": "CC BY-SA 4.0 (as stated on its pages)",
+      "usedFor": "Second source: exchange particles",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "crowell_general-relativity_section-4-2.pdf",
+          "sha256": "9a8c86a9f82de1af1c0d0afed099d85467827abc156c6d7d5a1f8ee00b94ca1e"
+        }
+      ]
+    },
+    {
+      "id": "walet-nuclear",
+      "pre": "N. Walet,",
+      "title": "Nuclear and Particle Physics",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/Nuclear_and_Particle_Physics/Nuclear_and_Particle_Physics_(Walet)",
+      "licence": "CC BY-NC-SA 2.0 (as stated on its pages)",
+      "usedFor": "Second source: the cyclotron",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "walet_nuclear-and-particle-physics_section-2-1.pdf",
+          "sha256": "d8808a3617cee7e065833c3fa93be86b64b81f1b2572a1cf2741e68134cc2102"
+        }
+      ]
+    },
+    {
+      "id": "idema-mr",
+      "pre": "T. Idema,",
+      "title": "Introduction to Physics: Mechanics and Relativity",
+      "style": "italic",
+      "post": "TU Delft Open, read on LibreTexts. Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/University_Physics/Mechanics_and_Relativity_(Idema)",
+      "licence": "CC BY-NC-SA 4.0 (as stated on its pages)",
+      "usedFor": "Second source: shock waves",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "idema_mechanics-and-relativity_section-9-7.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "knox-cosmology",
+      "pre": "L. Knox,",
+      "title": "Physics 156: A Cosmology Workbook",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Courses/University_of_California_Davis/Physics_156%3A_A_Cosmology_Workbook",
+      "licence": "CC BY 4.0 (as stated on its pages)",
+      "usedFor": "Second source: temperature and energy in the early universe",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "knox_cosmology-workbook_section-1-12.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mit-sts-042",
+      "pre": "D. Kaiser,",
+      "title": "Einstein, Oppenheimer, Feynman: Physics in the 20th Century, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course STS.042J, Fall 2020.",
+      "url": "https://ocw.mit.edu/courses/sts-042-einstein-oppenheimer-feynman-physics-in-the-20th-century-fall-2020/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Second source: Planck's energy quanta",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_sts-042_blackbody.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "kuphaldt-dc",
+      "pre": "T. R. Kuphaldt,",
+      "title": "Electric Circuits I: Direct Current",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://workforce.libretexts.org/Bookshelves/Electronics_Technology/Electric_Circuits_I_-_Direct_Current_(Kuphaldt)",
+      "licence": "GNU Free Documentation License 1.3 (as stated on its pages)",
+      "usedFor": "Second source: batteries in series and in parallel",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "kuphaldt_electric-circuits-dc_section-11-2.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "stull-meteorology",
+      "pre": "R. Stull,",
+      "title": "Practical Meteorology: An Algebra-based Survey of Atmospheric Science, chapter 4",
+      "style": "italic",
+      "post": "Vancouver, BC, Canada: University of British Columbia, 2015.",
+      "url": "https://www.eoas.ubc.ca/books/Practical_Meteorology/prmet/Ch04-Moist.pdf",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Second source: relative humidity",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "stull_practical-meteorology_chapter-4.pdf",
+          "sha256": "f4250ee706f713df53b135501b5bda97fad39e89eb29d66eea4b1880a0266696"
+        }
+      ]
+    },
+    {
+      "id": "nist-hall",
+      "pre": "National Institute of Standards and Technology (NIST),",
+      "title": "The Hall Effect",
+      "style": "quoted",
+      "post": "Gaithersburg, MD, USA, updated Mar. 1, 2023.",
+      "url": "https://www.nist.gov/pml/nanoscale-device-characterization-division/popular-links/hall-effect/hall-effect",
+      "licence": "Public information that may be distributed or copied, unless marked otherwise (https://www.nist.gov/copyrights-disclaimers)",
+      "usedFor": "Second source: the Hall voltage",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "nist_hall-effect.html",
+          "sha256": "8a0b01886afca817f9245a7c50b2a8039eb49da425981ea763a6ed4866a6dab1"
+        }
+      ]
+    },
+    {
+      "id": "ncert-physics",
+      "pre": "National Council of Educational Research and Training (NCERT),",
+      "title": "Physics: Textbooks for Classes XI and XII",
+      "style": "italic",
+      "post": "New Delhi, India: NCERT, reprint 2026-27.",
+      "url": "https://ncert.nic.in/textbook.php",
+      "licence": "\"Material on this website may be reproduced free of charge with proper acknowledgement of the source\" (NCERT website policies)",
+      "usedFor": "Second source: projectiles, radiation, gases, batteries and the microscope",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "ncert_physics-class-11-part-1_chapter-3.pdf",
+          "sha256": "7619da28a2e58c099426fe256a966383a8d7da6e23c69deee42b62481aecd355"
+        },
+        {
+          "file": "ncert_physics-class-11-part-2_answers.pdf",
+          "sha256": "abed24380ce644a461d13743c7a180cc53f3941976c7560e8d81cc781765709c"
+        },
+        {
+          "file": "ncert_physics-class-11-part-2_chapter-10.pdf",
+          "sha256": "b062894aea80298f8df2f83e34dc11f5f96577bfe08d0ad35e2e647a8446854e"
+        },
+        {
+          "file": "ncert_physics-class-12-part-1_chapter-3.pdf",
+          "sha256": "a00ff04c376523c1e368ee80ef8338b615afceade4f5b293d5bb5849bb3cd894"
+        },
+        {
+          "file": "ncert_physics-class-12-part-2_chapter-9.pdf",
+          "sha256": "5c9570cc9f45cbe8f8d62100ccecd3370f8d8085f57041764bd1940bf467d235"
+        }
+      ]
+    },
+    {
+      "id": "fowler-quantum",
+      "pre": "M. Fowler,",
+      "title": "Quantum Mechanics",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/Quantum_Mechanics/Quantum_Mechanics_(Fowler)",
+      "licence": "Not declared (as stated on its pages)",
+      "usedFor": "Second source: Planck's energy quanta",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "fowler_quantum-mechanics_section-1-2.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nasa-mach-angle",
+      "pre": "NASA Glenn Research Center,",
+      "title": "Mach Angle",
+      "style": "quoted",
+      "post": "Cleveland, OH, USA, updated May 13, 2021.",
+      "url": "https://www.grc.nasa.gov/WWW/k-12/airplane/machang.html",
+      "licence": "Licence not stated on the page",
+      "usedFor": "Second source: shock waves",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "nasa-glenn_mach-angle.html",
+          "sha256": "9799a17a2878ca48e60888adf7781180ee196fcd2c6382fe9b9de16fa2796cb9"
+        }
+      ]
+    },
+    {
+      "id": "houde-2102",
+      "pre": "M. Houde,",
+      "title": "Physics 2102 lecture notes, Chapter 5: Wave Properties of Matter",
+      "style": "quoted",
+      "post": "London, ON, Canada: University of Western Ontario.",
+      "url": "https://physics.uwo.ca/~mhoude2/courses/PDF%20files/physics2102/Ch5-Wave_Properties_of_Matter.pdf",
+      "licence": "Licence not stated",
+      "usedFor": "Second source: the de Broglie wavelength at high speed",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "houde_physics-2102_chapter-5.pdf",
+          "sha256": "54dc648c518edefa129261ccb1c45e413378d7652c1e8e782d773f941bb26c37"
+        }
+      ]
+    },
+    {
+      "id": "fsu-2048",
+      "pre": "Florida State University,",
+      "title": "PHY 2048 lecture 16: Rotational Motion",
+      "style": "quoted",
+      "post": "Tallahassee, FL, USA, Spring 2011.",
+      "url": "https://fs.magnet.fsu.edu/~shill/Teaching/2048%20Spring11/Lecture16.pdf",
+      "licence": "Licence not stated",
+      "usedFor": "Second source: rotation at constant angular acceleration",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "fsu_phy2048-spring-2011_lecture-16.pdf",
+          "sha256": "a5cd24de51b4aa67ba02af3c473bf0862d40dbbcea02d85b3124840e849084e3"
+        }
+      ]
+    },
+    {
+      "id": "myers-universe",
+      "pre": "S. T. Myers,",
+      "title": "Lecture 26: The Early Universe",
+      "style": "quoted",
+      "post": "National Radio Astronomy Observatory, Apr. 22, 1999.",
+      "url": "https://www.aoc.nrao.edu/~smyers/courses/astro12/L26.html",
+      "licence": "Licence not stated",
+      "usedFor": "Second source: temperature and energy in the early universe",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "myers-universe_lecture-26.html",
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "r-colorstuff",
       "pre": "R Core Team,",
       "title": "src/library/grDevices/R/colorstuff.R",

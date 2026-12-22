@@ -4,6 +4,8 @@ import assert from "node:assert/strict";
 import { ENTRIES, QUANTITIES, CONSTANTS, FAMILIES, SUBJECTS, byId } from "./records.ts";
 import { calcEquation, arithmeticEquation, symbolDims, fromSIValue, matchesPrinted, toSIValue, depthOf, unitDim, unitKey } from "./model.ts";
 import { readFileSync } from "node:fs";
+import { FURTHER } from "./records/further-sources.ts";
+import { SECOND_AGREES, SECOND_PARTLY } from "./records/second-source.ts";
 import { parseEquation, evaluate, symbolsOf, isEvaluable } from "./expr.ts";
 import { checkEquation } from "./dim.ts";
 import { solveFor } from "./solve.ts";
@@ -22,7 +24,9 @@ test("ids are unique and every link resolves", () => {
     assert.ok(R[e.source.ref], `${e.id}: source`);
     assert.ok(SUBJECTS.find((s) => s.id === e.subject)?.topics.some((t) => t.id === e.topic), `${e.id}: subject and topic`);
     if (e.approxOf) assert.ok(E[e.approxOf.id] && R[e.approxOf.ref], `${e.id}: general form and its source`);
-    if (e.checks?.second) assert.ok(R[e.checks.second.ref], `${e.id}: second source`);
+    const second = e.checks?.second;
+    assert.ok(second && R[second.ref] && second.name && second.where, `${e.id}: every equation has a second source`);
+    assert.notEqual(second.ref, e.source.ref, `${e.id}: the second source is another one`);
     for (const s of e.simplifications ?? []) assert.ok(R[s.ref], `${e.id}: ${s.title}`);
     for (const f of e.from) assert.ok(E[f.id], `${e.id}: from ${f.id}`);
     for (const s of e.solved ?? []) assert.ok(E[s.entry], `${e.id}: solved ${s.entry}`);
@@ -36,6 +40,11 @@ test("ids are unique and every link resolves", () => {
   for (const c of CONSTANTS) assert.ok(R[c.ref], c.id);
   for (const f of FAMILIES) assert.ok(R[f.ref], f.id);
   for (const list of [QUANTITIES, CONSTANTS, FAMILIES, SUBJECTS] as { id: string }[][]) assert.equal(new Set(list.map((x) => x.id)).size, list.length);
+});
+
+test("the lists of second sources name existing entries, each once", () => {
+  for (const id of [...Object.keys(SECOND_AGREES), ...Object.keys(SECOND_PARTLY), ...Object.keys(FURTHER)]) assert.ok(E[id], id);
+  for (const id of Object.keys(FURTHER)) assert.ok(!SECOND_AGREES[id], `${id}: already has its second source`);
 });
 
 test("every symbol in every formula is explained, and nothing unused is listed", () => {

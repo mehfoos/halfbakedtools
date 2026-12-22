@@ -54,6 +54,17 @@ export function sourceLine(e: Entry, short = false): string {
   return `${cite(e.source.ref)}, ${section}, ${numbered ? `equation ${esc(e.source.eq)}` : `where the equation is ${esc(e.source.eq)}`}`;
 }
 
+/** The second source, for the same place: "[5], chapter 5, section 5.1, equation 5.8". */
+export function secondLine(e: Entry): string {
+  const s = e.checks?.second;
+  return s ? `${cite(s.ref)}, ${esc(s.where)}` : "";
+}
+/** How the second source puts the equation differently, and what a book that has only part of it says. */
+export function secondNotes(e: Entry): string {
+  const s = e.checks?.second;
+  return (s?.note ? `<p>${esc(s.note)}</p>` : "") + (s?.also ? `<p class="muted">${esc(s.also.name)} ${cite(s.also.ref)} was compared too. ${esc(s.also.text)}</p>` : "");
+}
+
 const link = (e: Entry): string => `<a href="${entryUrl(e.id)}">${esc(e.name)}</a>`;
 
 /** The lines under the formula that say which way a general form and its approximation relate. */
@@ -245,7 +256,7 @@ export function familyBox(e: Entry): string {
 
 const CHECK = {
   pass: ["✓ Pass", "pe-pill-good"], fail: ["✗ Fails", "pe-pill-bad"],
-  todo: ["Not yet checked", "pe-pill-warn"], gap: ["Not confirmed", "pe-pill-warn"], na: ["Does not apply", "pe-pill-quiet"],
+  todo: ["Not yet checked", "pe-pill-warn"], na: ["Does not apply", "pe-pill-quiet"],
 } as const;
 
 export function checksTable(e: Entry): string {

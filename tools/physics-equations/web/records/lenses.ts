@@ -244,7 +244,7 @@ export const LENSES: Entry[] = [
       f: { q: "focal-length", meaning: "focal length of the lens. For a power in dioptres it is in metres" },
     },
     constants: [],
-    assumptions: ["One dioptre is one per metre: a lens of 1 dioptre has a focal length of 1 m.", "It has nothing to do with power in watts."],
+    assumptions: ["One dioptre is one per metre: a lens of 1 dioptre has a focal length of 1 m.", "The lens is in air.", "It has nothing to do with power in watts."],
     from: [],
     derivation: "With this definition the source also writes the thin-lens equation as P = 1/d_o + 1/d_i (equation 2.24). It uses this to find the glasses that a short-sighted or long-sighted person needs.",
     example: {
@@ -408,7 +408,7 @@ export const LENSES: Entry[] = [
     statement: "A telescope magnifies most with a long focal length at the front and a short one at the eye. The minus sign means that the image is upside down, which does not matter for looking at stars.",
     symbols: {
       M: { q: "magnification", meaning: "angular magnification: negative for an upside-down image" },
-      f_obj: { q: "focal-length", meaning: "focal length of the objective, the lens or mirror that collects the light", min: 0, exclusiveMin: true },
+      f_obj: { q: "focal-length", meaning: "focal length of the objective, the lens or mirror that collects the light", min: 0, exclusiveMin: true, unit: "cm" },
       f_eye: { q: "focal-length", meaning: "focal length of the eyepiece, the lens near the eye", unit: "cm" },
     },
     constants: [],

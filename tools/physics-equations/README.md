@@ -20,16 +20,27 @@ Pure mathematics is left out.
   the lowest state is in). This completes a first pass through the three volumes of *University Physics*.
 - **Going live (owner, 22 Dec 2026):** each batch of equations goes live by itself once its checks pass, without a preview to
   approve, until the set is comprehensive. A change to the pages' or the map's design still needs a preview.
-- **Checks:** each entry read against its source twice, the second time by an AI model that had not made the records, and
-  compared with a second textbook, Crowell's *Simple Nature*: 255 agree, 136 are there only in part and 155 are not there. In a few
-  places the two books define or describe something differently; those pages say so (`VERIFICATION.md`, `web/records/second-source.ts`). Browser checks were in headless Chrome only; no real phone,
-  Safari, Firefox or screen reader.
-- **Sources:** the owner's copies of all sources in `references.json` are filed.
+- **Two sources for every equation (owner, 22 Dec 2026; also for every future batch).** Crowell's *Simple Nature* confirms 255
+  entries (`second-source.ts`), 42 other sources the other 291 (`further-sources.ts`): MIT OpenCourseWare notes, Garrett's
+  *Understanding Acoustics*, TU Delft's *BSc Optics*, US Department of Energy handbooks, the Particle Data Group's review, NIST,
+  and books on LibreTexts. A page names both sources and says where they put it differently.
+- **Licences (owner, 22 Dec 2026):** using OpenStax is fine, and non-commercial teaching notes such as MIT's may be used as second
+  sources. This does not cover other restrictions: read the terms of any new source first and tell the owner about them. NCERT's
+  textbooks (all rights reserved) and NASA's pages (its terms do not let AI output be credited to NASA) may be used as extra sources
+  by link only: no copied text or pictures, no saved NCERT copy, and NASA cited as a source that was checked, never as the author of
+  our words. None is used yet. Lecture notes that state no licence were set aside.
+- **Checks:** each entry read against its source twice, the second time by an AI model that had not made the records, and compared
+  with a second source (`VERIFICATION.md`). Browser checks were in headless Chrome only; no real phone, Safari, Firefox or screen
+  reader (low priority, owner, 22 Dec 2026).
+- **Sources:** the owner's copies of the first five sources in `references.json` are filed. Those of the second sources are being
+  saved and filed; `pending` marks the ones not saved yet.
 - **Next steps:**
-  1. Other areas, which need new sources; the owner is asked which first: engineering, plasma physics, analytical and statistical mechanics, the physics side of chemistry and biology.
-  2. A second source for the 291 entries *Simple Nature* does not confirm (among them elasticity, viscosity, sound, heat transfer,
-     alternating-current circuits, optical instruments, atoms, solids, particles).
-  3. Decide the map: which views stay, and how starting points are ringed (D14). With nine subjects it opens grouped by subject.
+  1. One preview for the owner's approval: dimensions on each page and in the contents (with a note that equal dimensions need not
+     mean the same quantity, such as torque and energy), and a sample of original drawings or animations, 0 to 3 for each equation,
+     inspired by the sources but never copied.
+  2. Other areas, which need new sources; the owner is asked which first: engineering, plasma physics, analytical and statistical
+     mechanics, the physics side of chemistry and biology.
+  3. The map keeps all four views for now (owner, 22 Dec 2026). With nine subjects it opens grouped by subject.
   4. Later: material and engineering data tables (D12), numerical solving of simple time-dependent cases (D4).
 
 ## Files
@@ -42,7 +53,7 @@ Pure mathematics is left out.
   `thermodynamics.ts`, `electric-field.ts`, `electric-potential.ts`, `capacitors.ts`, `circuits.ts`, `alternating-current.ts`,
   `magnetism.ts`, `induction.ts`, `em-waves.ts`, `reflection-refraction.ts`, `lenses.ts`, `interference.ts`, `relativity.ts`,
   `photons.ts`, `quantum-mechanics.ts`, `atoms.ts`, `molecules-solids.ts`, `nuclei.ts`, `particles.ts`), `quantities*.ts`,
-  `second-source.ts` (the comparison with the second source), `constants.ts`, `families.ts` (simple and fuller versions compared), `subjects.ts`,
+  `second-source.ts` and `further-sources.ts` (the second source of each entry), `constants.ts`, `families.ts` (simple and fuller versions compared), `subjects.ts`,
   `readings.ts` (who read a batch a second time). `web/records.ts` gathers them.
 - Engine, all pure: `expr.ts` (formula language), `units.ts`, `dim.ts` (dimensions), `solve.ts` (rearranging and numeric
   search), `print.ts` (TeX, MathML, numbers), `plot.ts` (graph as SVG), `model.ts` (links, tags, calculator form),
@@ -59,6 +70,8 @@ Pure mathematics is left out.
    the top of `expr.ts`; every symbol with its quantity and meaning; the conditions the source states; `from`, with a line
    on how the source gets there; `approxOf` if it is an approximation; a worked example that uses it in one step.
 2. Add any new quantity, constant or topic, and the source to `references.json` if it is new.
-3. Run `npm test`: it checks links, symbols, dimensions, the worked example, the round trip and loops.
-4. Leave out `checks` until a second reader has read the entry against the source; then record it in `readings.ts` and
+3. Find a second, independent source that states the same relation, read its terms, and add it to `further-sources.ts` with the place
+   and a note on any difference.
+4. Run `npm test`: it checks links, that there is a second source, symbols, dimensions, the worked example, the round trip and loops.
+5. Leave out `checks` until a second reader has read the entry against the source; then record it in `readings.ts` and
    `VERIFICATION.md`.

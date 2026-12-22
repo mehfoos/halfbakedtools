@@ -38,7 +38,8 @@ import { QUANTITIES as QUANTITIES_BASIC } from "./records/quantities.ts";
 import { QUANTITIES_FORCES } from "./records/quantities-forces.ts";
 import { QUANTITIES_ENERGY } from "./records/quantities-energy.ts";
 import { QUANTITIES_ROTATION } from "./records/quantities-rotation.ts";
-import { SECOND_ABSENT, SECOND_AGREES, SECOND_DATE, SECOND_PARTLY, SECOND_REF } from "./records/second-source.ts";
+import { SECOND_AGREES, SECOND_DATE, SECOND_PARTLY, SECOND_REF } from "./records/second-source.ts";
+import { FURTHER, FURTHER_DATE, FURTHER_NAMES } from "./records/further-sources.ts";
 import { QUANTITIES_WAVES } from "./records/quantities-waves.ts";
 import { QUANTITIES_HEAT } from "./records/quantities-heat.ts";
 import { QUANTITIES_ELECTRIC } from "./records/quantities-electric.ts";
@@ -53,13 +54,15 @@ export { FAMILIES } from "./records/families.ts";
 export { SUBJECTS, LEVELS } from "./records/subjects.ts";
 export type { Subject, Topic } from "./records/subjects.ts";
 
-/** The comparison with the second source (records/second-source.ts), as this entry's own check. */
+/** This entry's second source: Simple Nature (records/second-source.ts) or, where that has it only in part or not at all, another
+ *  one (records/further-sources.ts). */
 function secondSource(id: string): Checks {
-  const at = { ref: SECOND_REF, date: SECOND_DATE };
-  if (SECOND_AGREES[id]) return { second: { ...at, where: `Simple Nature, ${SECOND_AGREES[id]}` } };
-  if (SECOND_PARTLY[id]) return { unconfirmed: { ...at, text: `The second source, Simple Nature, has only part of this. ${SECOND_PARTLY[id]}` } };
-  if (SECOND_ABSENT.includes(id)) return { unconfirmed: { ...at, text: "This equation was not found in the second source, Simple Nature." } };
-  return {};
+  const simpleNature = { ref: SECOND_REF, name: "Simple Nature" };
+  if (SECOND_AGREES[id]) return { second: { ...simpleNature, where: SECOND_AGREES[id], date: SECOND_DATE } };
+  const f = FURTHER[id];
+  if (!f) return {};
+  const also = SECOND_PARTLY[id] ? { also: { ...simpleNature, text: SECOND_PARTLY[id] } } : {};
+  return { second: { ref: f.ref, name: FURTHER_NAMES[f.ref], where: f.where, date: FURTHER_DATE, ...(f.note ? { note: f.note } : {}), ...also } };
 }
 
 export const ENTRIES: Entry[] = [

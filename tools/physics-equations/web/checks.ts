@@ -10,7 +10,7 @@ import { numText, plainSym, printedWithUnit, withUnit } from "./format.ts";
 
 export type Check = {
   name: string;
-  state: "pass" | "fail" | "todo" | "gap" | "na"; // gap: looked for, but not confirmed
+  state: "pass" | "fail" | "todo" | "na";
   text: string;
 };
 export type Records = { E: Record<string, Entry>; Q: Record<string, Quantity>; C: Record<string, Constant>; families: Family[] };
@@ -75,9 +75,8 @@ export function checksOf(e: Entry, r: Records): Check[] {
     out.push({ name: "Limit", state: diff < fam.approach.within ? "pass" : "fail", text: `At ${plainSym(fam.map[e.id][fam.compare.x])} = ${withUnit(x, q.si)} this version and the simple one agree to within ${numText(diff * 100, 2)} %.` });
   } else out.push({ name: "Limit", state: "na", text: fam ? "This is the simple version. The limit is tested on the fuller version." : "No simpler or fuller version is in this set yet." });
 
-  const s = e.checks?.second, gap = e.checks?.unconfirmed, rr = e.checks?.reread;
-  out.push(s ? { name: "Second source", state: "pass", text: `Agrees with a second source, ${s.where}. Compared on ${s.date}.` }
-    : gap ? { name: "Second source", state: "gap", text: `${gap.text} Compared on ${gap.date}.` }
+  const s = e.checks?.second, rr = e.checks?.reread;
+  out.push(s ? { name: "Second source", state: "pass", text: `The same relation is in ${s.name}, ${s.where}. Compared on ${s.date}.` }
     : { name: "Second source", state: "todo", text: "Not yet compared with a second, independent source." });
   out.push(rr ? { name: "Second reading", state: "pass", text: `Read against the source again by ${rr.by} on ${rr.date}.` } : { name: "Second reading", state: "todo", text: "Not yet read against the source a second time." });
   return out;
