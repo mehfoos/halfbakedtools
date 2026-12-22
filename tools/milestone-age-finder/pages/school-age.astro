@@ -25,14 +25,14 @@ const bodies = new Set(SECTIONS_SA.flatMap((s) => s.rows.map((r) => r.body)));
 <ToolLayout slug="milestone-age-finder" page="school-age">
   <div class="ms-page">
   <h1>School age: about 5 to 12 years</h1>
-  <p class="lede">The ages that {bodies.size} public health and professional bodies give for losing the first baby tooth, staying dry at night, and six everyday skills, side by side. Each age is shown with what that body means by it, and with the body's own line on when to get help where it gives one. Younger children are on the <a href={younger}>2 to 5 years page</a>; the start of puberty is on the <a href={puberty}>Puberty page</a>.</p>
+  <p class="lede">The ages that {bodies.size} public health and professional bodies give for {SECTIONS_SA.length} topics, side by side: changes in the body such as losing baby teeth, everyday skills, and understanding that death is permanent. Some ages run past 12. Each age is shown with what that body means by it, and with the body's own line on when to get help where it gives one. Younger children are on the <a href={younger}>2 to 5 years page</a>; the start of puberty is on the <a href={puberty}>Puberty page</a>.</p>
 
   <details class="read-first sans">
     <summary>Read first: these ages are not a test</summary>
     <div class="details-body">
     <p class="notice">Children of school age differ widely, and skills like riding a bike or tying shoelaces depend a lot on practice. An age below is one body's figure, not a deadline. This page collates what bodies have published and adds no advice of its own. It is not medical advice. If you are worried about your child, the bodies say to speak to your GP, doctor, nurse or dentist.</p>
-    <Caveat kind="alpha">Early version: {SECTIONS_SA.length} topics. Every age was read from a saved copy of the body's own page and checked once by a separate reader; changes made after that check have not been checked again. See <a href={methods}>Methods and sources</a>.</Caveat>
-    <Caveat kind="translated">1177 publishes in Swedish; its rows are given here in this site's own English. Every row is this site's short description of what the body says, not the body's own sentence; the body's page is in the reference list.</Caveat>
+    <Caveat kind="alpha">Early version: {SECTIONS_SA.length} topics. Every age was read from a saved copy of the body's own page. The first {SECTIONS_SA.length - 4} were checked once by a separate reader; changes made after that check have not been checked again. Adult teeth, speech sounds, traffic and death have not been checked yet. See <a href={methods}>Methods and sources</a>.</Caveat>
+    <Caveat kind="translated">1177 publishes in Swedish and the Netherlands Youth Institute in Dutch; their rows are given here in this site's own English. Every row is this site's short description of what the body says, not the body's own sentence; the body's page is in the reference list.</Caveat>
     </div>
   </details>
 

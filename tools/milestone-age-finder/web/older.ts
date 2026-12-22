@@ -13,6 +13,7 @@ export const KINDS_2_5: Record<Kind, { label: string; meaning: string }> = {
   list: { label: "Checklist age", meaning: "The check-up age at which CDC lists the skill: CDC says its lists show what most children (75% or more) can do by each age. After 2 years its lists are for 30 months, 3, 4 and 5 years, so the age can be later than when most children do it." },
   most: { label: "Most can at this age", meaning: "What the body says most children can do at, or by, the stated age. No share is given." },
   typ: { label: "Typical", meaning: "An age or age band (for example 3 to 4 years) for which the body lists what is common or what many children do." },
+  seekonly: { label: "Seek-advice age only", meaning: "The body gives no age for the thing itself; the diamonds mark the ages in its line on when to get help." },
 };
 
 export const AREAS_2_5: Record<Area, { title: string; blurb: string }> = {
@@ -21,6 +22,7 @@ export const AREAS_2_5: Record<Area, { title: string; blurb: string }> = {
   speech: { title: "Speech and language", blurb: "Longer sentences, being understood and telling stories." },
   thinking: { title: "Thinking", blurb: "Naming colours and counting." },
   social: { title: "Social", blurb: "Pretend play and taking turns." },
+  body: { title: "Body changes", blurb: "Staying dry in the day." },
 };
 
 const HSE_5 = "Its list for 5 years also says to contact the GP or public health nurse if the child cannot hop 5 times on 1 leg, or cannot stand on 1 leg for 5 seconds.";
@@ -263,6 +265,22 @@ export const SECTIONS_2_5: Section[] = [
     ],
     none: "Not comparable: the American Academy of Pediatrics says at 3 to 4 years that children cooperate with other children and share. Seek-advice line only: Singapore's 4 to 6 years checklist asks parents to tell the doctor if the child is unable to sit through, follow instructions and take turns when playing.",
     noneRefs: [AAP34, "hpb-health-booklet"],
+  },
+  {
+    id: "dry-day", area: "body", short: "Dry in the day", title: "Staying dry in the day",
+    intro: "Using the potty or toilet and staying dry in the daytime. Bodies describe it differently (dry most days, reliably dry, toilet trained); each row says which. Ages at which a child may be ready to start are not ages for being dry; they are named under the rows. Staying dry at night is on the 5 to 12 years page, and how to do toilet training is in the Parenting Advice Finder.",
+    rows: [
+      { body: "NHS 111 Wales", age: "By 3 years; by 4 years", kind: "most", what: "By 3 years, 9 out of 10 children are dry most days, with the odd accident. By 4 years, most are reliably dry in the day. It says some are dry in the day by 2 years, which it calls quite early; that is not drawn. The page is adapted from an NHS page and dated 2021.", refs: ["nhs111wales-potty"], points: [36, 48] },
+      { body: AAP, age: "By 4 years", kind: "most", what: "Most children in the United States are bowel and bladder trained by 4 years. It says children generally show signs of bladder and bowel control between 18 and 24 months; that is not drawn.", refs: ["aap-toilet-right-age"], points: [48] },
+      { body: "NHS Best Start in Life (England)", age: "18 months to 2 and a half years", kind: "most", what: "Almost all children can be potty trained between these ages. The dot is at the end of that range, 30 months; its start, 18 months, is before this scale.", refs: ["nhs-potty-training"], points: [30] },
+      { body: CDC, age: "2 to 3 years", kind: "typ", what: "Most children are not successful at toilet training until 2 to 3 years. This is a tip for parents beside its lists for 18 months and 2 years, not one of its milestones.", refs: ["cdc-milestone-checklists"], range: [24, 36] },
+      { body: SE, age: "Around 3 years", kind: "typ", what: "Many children stop using nappies at around 3 years. Those who have can often go to the potty or toilet themselves but still need help with wiping and washing hands.", refs: ["se-1177-utveckling-3-4y", "se-1177-pottan"], points: [36], seek: "Contact the child health centre for advice if, for example, the child wets in the day or at night at 5 years, or is older than 4 years and soils.", seekAt: [48, 60] },
+      { body: HSE, age: "No age; seek advice at 3 years", kind: "seekonly", what: "It gives ages for being ready to start, not for being dry.", refs: ["hse-my-child-2-5"], seek: "Contact the public health nurse or GP if you are concerned; its list of possible problems at 3 years includes having no interest in being toilet trained or in dressing themselves (its book My Child: 2 to 5 Years, printed p. 74).", seekAt: [36], undrawn: "no age for being dry" },
+      { body: CPS, age: "No age; seek advice at 4 years", kind: "seekonly", what: "It gives an age for starting, not for being dry: most start between 2 and 4 years.", refs: ["cps-toilet-learning"], seek: "Talk to the doctor if the child is not using the toilet by 4 years, or used it well for 6 months or more and now seems to be slipping back.", seekAt: [48], undrawn: "no age for being dry" },
+      { body: "Raising Children Network (Australia)", age: "No age; a concern after 5 years", kind: "seekonly", what: "It gives an age for being ready to start, not for being dry.", refs: ["rcn-toilet-training"], seek: "Daytime wetting is a concern only if it happens regularly in children older than 5 years. Check with the GP or child and family health nurse if you are concerned about how toilet training is going.", seekAt: [60], undrawn: "no age for being dry" },
+    ],
+    none: "Ages for being ready to start, which are not comparable: HSE, usually between one and a half and 3 years on its website and between 2 and 3 in its book; the Raising Children Network and KidsHealth (New Zealand), from around 2 years, some earlier; Health New Zealand, between about 20 months and about 3 years. No item: the checklists of Singapore and the milestone table of the Canadian Paediatric Society.",
+    noneRefs: ["hse-toilet-training-when", "hse-my-child-2-5", "rcn-toilet-training", "kidshealth-toilet-training", "healthnz-he7012"],
   },
 ];
 
