@@ -59,11 +59,13 @@ export function cardHtml(e: MapEntry, data: MapData, opts: { tag?: "div" | "butt
     + (opts.extra ?? "") + `</${tag}>`;
 }
 
-export type GroupingId = "subject" | "level" | "quantity" | "steps";
+export type GroupingId = "subject" | "topic" | "level" | "quantity" | "steps";
 export type Group = { id: string; name: string; colour?: string; entries: MapEntry[]; sub: { id: string; name: string; entries: MapEntry[] }[] };
 export const GROUPINGS: { id: GroupingId; name: string }[] = [
-  { id: "subject", name: "By subject" }, { id: "level", name: "By level" }, { id: "quantity", name: "By quantity" }, { id: "steps", name: "By steps from the fundamentals" },
+  { id: "subject", name: "By subject" }, { id: "topic", name: "By topic" }, { id: "level", name: "By level" }, { id: "quantity", name: "By quantity" }, { id: "steps", name: "By steps from the fundamentals" },
 ];
+/** The grouping a view opens with. Two or three subjects say little as a map, so topics come first until there are more. */
+export const firstGrouping = (data: MapData): GroupingId => (data.subjects.length < 4 ? "topic" : "subject");
 const STEP_NAMES = ["Starting points", "One step on", "Two steps on", "Three steps on", "Four steps on", "Five steps on", "Six steps on", "Seven steps on", "Eight steps on"];
 export const stepName = (d: number): string => STEP_NAMES[d] ?? `${d} steps on`;
 /** The entries split into groups, each with sub-groups (topics inside a subject; subjects inside any other group).
@@ -83,6 +85,8 @@ export function groupsFor(data: MapData, by: GroupingId): Group[] {
   if (by === "subject") {
     const topic = pick(inOrder, (e) => e.topic);
     groups = split((e) => e.subject, data.subjects).map((g, i) => ({ id: g.id, name: g.name, entries: g.entries, colour: subjectColour(data, g.id), sub: data.subjects[i].topics.map((t) => ({ id: t.id, name: t.name, entries: topic(t.id) })) }));
+  } else if (by === "topic") {
+    groups = split((e) => e.topic, data.subjects.flatMap((s) => s.topics)).map((g) => ({ ...g, colour: subjectColour(data, data.topics[g.id].subject) }));
   } else if (by === "level") groups = split((e) => String(e.level), data.levels.map((l) => ({ id: String(l.id), name: l.name })));
   else if (by === "quantity") groups = split((e) => e.quantities[0] ?? "", [...data.quantities, { id: "", name: "No quantity recorded" }]);
   else groups = split((e) => String(e.depth), [...new Set(inOrder.map((e) => e.depth))].map((d) => ({ id: String(d), name: stepName(d) })));

@@ -1,6 +1,6 @@
 // The map's "Step by step" view: a drill-down in discrete taps. Overview of groups, then one group, then its sections.
 import type { MapData, MapEntry } from "./mapdata.ts";
-import { esc, cardHtml, fitFormulas, groupsFor, has, shortSubject, stepName, GROUPINGS } from "./map-shared.ts";
+import { esc, cardHtml, firstGrouping, fitFormulas, groupsFor, has, shortSubject, stepName, GROUPINGS } from "./map-shared.ts";
 import type { Api, Group, GroupingId, Mounted } from "./map-shared.ts";
 import { layered } from "./map-layout.ts";
 import type { LEdge } from "./map-layout.ts";
@@ -101,7 +101,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   // What is open and which presentation is chosen, remembered for every group visited.
   const memory = new Map<string, { open: Set<string>; list: Record<string, boolean> }>();
   const fewest = data.entries.length < 100 ? 1 : 2;
-  let by: GroupingId = "subject";
+  let by: GroupingId = firstGrouping(data);
   let group: string | null = null;
   let overviewScroll = 0;
   let narrow = root.clientWidth < NARROW;
@@ -165,7 +165,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   }
 
   // ---------- level 0 ----------
-  const overviewTitle = (): string => ({ subject: "Subjects", level: "Levels", quantity: "Main quantities", steps: "Steps from the fundamentals" })[by];
+  const overviewTitle = (): string => ({ subject: "Subjects", topic: "Topics", level: "Levels", quantity: "Main quantities", steps: "Steps from the fundamentals" })[by];
 
   function renderOverview(): void {
     const m = model();
