@@ -162,10 +162,10 @@
       "pre": "Sundhedsstyrelsen and Komiteen for Sundhedsoplysning,",
       "title": "Sunde børn: til forældre med børn i alderen 0-2 år",
       "style": "italic",
-      "post": "22nd ed. Copenhagen, Denmark: Sundhedsstyrelsen, Feb. 2019. ISBN 978-87-7014-090-4. Pages 53-55 and 72-79. In Danish. Play and development: pp. 10-13 and 53-55. Feeding: pp. 8-9, 12, 22, 35, 37, 46-50 and 53. A very sleepy newborn, bed sharing and pram naps: pp. 12, 19-20, 26 and 114. 3-6 months: sleep, pp. 56-57 and 66-68; play and development, p. 56.",
+      "post": "22nd ed. Copenhagen, Denmark: Sundhedsstyrelsen, Feb. 2019. ISBN 978-87-7014-090-4. Pages 53-55 and 72-79. In Danish. Play and development: pp. 10-13 and 53-55. Feeding: pp. 8-9, 12, 22, 35, 37, 46-50 and 53. A very sleepy newborn, bed sharing and pram naps: pp. 12, 19-20, 26 and 114. 3-6 months: sleep, pp. 56-57 and 66-68; play and development, p. 56. Sun safety: pp. 126-127.",
       "url": "https://www.sst.dk/-/media/Udgivelser/2019/SundeBoern_2019.ashx",
       "licence": "© Sundhedsstyrelsen og Komiteen for Sundhedsoplysning, 2019; the text may be quoted with clear attribution; images may not be reused",
-      "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass); 1-3 years: sleep (6 Dec 2026); stopping breastfeeding, 6-12 months and 1-3 years (7 Dec 2026)",
+      "usedFor": "Advice for parents of crying babies aged 0-3 months (planning table, first pass); 1-3 years: sleep (6 Dec 2026); stopping breastfeeding, 6-12 months and 1-3 years (7 Dec 2026); also: advice for parents on sun safety (22 Dec 2026)",
       "accessed": "2026-11-28",
       "archive": [],
       "webArchive": {
@@ -1041,6 +1041,666 @@
       ]
     },
     {
+      "id": "hse-prepare-emergency",
+      "pre": "Health Service Executive (HSE),",
+      "title": "How to prepare for an emergency",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 19 Oct. 2022.",
+      "url": "https://www2.hse.ie/emergencies/preparing-for-an-emergency/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on first aid (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_preparing-for-emergency.html",
+          "sha256": "0163b6aa69c08f7df8e96c0eca205844cc3f8d546234fb74a9575d05312616bf"
+        }
+      ]
+    },
+    {
+      "id": "hse-first-aid-kit",
+      "pre": "Health Service Executive (HSE),",
+      "title": "First aid kit for babies and children",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 6 Mar. 2023.",
+      "url": "https://www2.hse.ie/babies-children/first-aid/first-aid-kit-child/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on first aid (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_first-aid-kit-child.html",
+          "sha256": "4c4dc86e95bb2384ef312b35af99f4f4871656fc8290dd0133e7cf3388f5801a"
+        }
+      ]
+    },
+    {
+      "id": "rcn-home-safety",
+      "pre": "Raising Children Network,",
+      "title": "Home safety for babies and kids: parent tips and resources",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 17 Aug. 2026.",
+      "url": "https://raisingchildren.net.au/preschoolers/safety/home-pets/home-safety",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on safety at home and in the car, 3-5 years (round 3 with its independent check, 12 Dec 2026); also: advice for parents on first aid (22 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_home-safety-preschoolers.html",
+          "sha256": "dfeb0bca8f844ba1ed2165b8069bb27ac6878912e14f97d4719a6ff9987d5306"
+        }
+      ]
+    },
+    {
+      "id": "rcn-indoor-safety",
+      "pre": "Raising Children Network,",
+      "title": "Indoor safety at home for kids: in pictures",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 18 Aug. 2026.",
+      "url": "https://raisingchildren.net.au/preschoolers/safety/home-pets/indoor-safety",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on safety at home and in the car, 3-5 years (round 3 with its independent check, 12 Dec 2026); also: advice for parents on first aid (22 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_indoor-safety-preschoolers.html",
+          "sha256": "777b1cd1695b3b48919c80842503d4f2d3c05ef8bc43d4282cd013e5cdcfa35f"
+        }
+      ]
+    },
+    {
+      "id": "hpb-home-safety-hazards",
+      "pre": "Health Promotion Board,",
+      "title": "Keep Your Home Free From These Safety Hazards",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 4 Jan. 2023.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/personal-care/keepingyourhomepoisonfree",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on safety, 5-12 years (first pass and independent check, 13 Dec 2026); also: advice for parents on first aid (22 Dec 2026)",
+      "accessed": "2026-12-13",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_home-safety-hazards.html",
+          "sha256": "62db7ff1ef5d4973cf38dc4a1118803d7b344c8514e2c5103ef02ca6523ddf69"
+        }
+      ]
+    },
+    {
+      "id": "healthnz-he7012",
+      "pre": "Health New Zealand (Te Whatu Ora),",
+      "title": "Well Child Tamariki Ora My Health Book",
+      "style": "italic",
+      "post": "HE7012, version 5.0. Jun. 2025. 0-3 months: pp. 117, 120, 121 and 130 (the first 6 weeks); feeding: pp. 121-123, 130 and 131. 3-6 months (the 6 weeks to 6 months pages, and lines elsewhere that state their own age or that those pages point to): crying, pp. 133, 137 and 142; sleep, pp. 132, 133, 136 and 137; play and development, pp. 130, 133-135 and 194. Sun safety: p. 199. First aid: pp. 142, 192 and 222.",
+      "url": "https://healthed.govt.nz/products/well-child-tamariki-ora-my-health-book",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026); 1-3 years: behaviour and emotions and toilet training and sleep and eating and mealtimes and play, talking and screens (6 Dec 2026); stopping breastfeeding, 6-12 months and 1-3 years (7 Dec 2026); 3-5 years: sleep and behaviour and emotions and play, talking and screens and eating and mealtimes (10 Dec 2026); 3-5 years: toilet training and wet nights (11 Dec 2026); 3-5 years: safety at play (11 Dec 2026); 3-5 years: teeth (12 Dec 2026); 3-5 years: safety at home and in the car (12 Dec 2026); also: advice for parents on sun safety and first aid (22 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf",
+          "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"
+        }
+      ]
+    },
+    {
+      "id": "nhs-child-accident",
+      "pre": "NHS,",
+      "title": "What to do if your child has an accident",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 18 Dec. 2025.",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/what-to-do-if-your-child-has-an-accident/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on first aid; linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_child-accident-what-to-do.html",
+          "sha256": "c767c18756017a2fed874b4aa7a23467a86a4cf6659d30e40551ef9029e3a290"
+        }
+      ]
+    },
+    {
+      "id": "nhs-choking",
+      "pre": "NHS,",
+      "title": "How to stop a child from choking",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 28 Oct. 2024.",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-stop-a-child-from-choking/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_stop-child-choking.html",
+          "sha256": "d895ee6693b8481c34a4ab85f93e1e63124d72faf530e02604b83ba835da07d4"
+        }
+      ]
+    },
+    {
+      "id": "nhs-resuscitate",
+      "pre": "NHS,",
+      "title": "How to resuscitate a child",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 21 May 2026.",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_resuscitate-child.html",
+          "sha256": "6caf9782e76a6d38f3c77f530963e0257aaf2228c98a69d8b83f4caafde1539b"
+        }
+      ]
+    },
+    {
+      "id": "nhs-sunscreen",
+      "pre": "NHS,",
+      "title": "Sunscreen and sun safety",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 24 Mar. 2026.",
+      "url": "https://www.nhs.uk/live-well/seasonal-health/sunscreen-and-sun-safety/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety; linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_sunscreen-and-sun-safety.html",
+          "sha256": "7ffbfc1b872b829b1f15b32caa3c857275acd7d64fc31515839364d237a0c700"
+        }
+      ]
+    },
+    {
+      "id": "hse-choking-babies",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Choking in babies under 1 year",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 16 Jul. 2026.",
+      "url": "https://www2.hse.ie/babies-children/first-aid/choking-in-babies/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_choking-in-babies.html",
+          "sha256": "dd6293ae463bfb3d79e672a7a45c57ffdc79001feb74bdc2a707bd7fac031a1f"
+        }
+      ]
+    },
+    {
+      "id": "hse-cpr",
+      "pre": "Health Service Executive (HSE),",
+      "title": "How to give CPR (mouth-to-mouth) to your child",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 19 Jul. 2026.",
+      "url": "https://www2.hse.ie/babies-children/first-aid/how-to-give-cpr/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_how-to-give-cpr.html",
+          "sha256": "a6ef298c92f1b29f7f381f8fced255e747f80a1b92a853b149e7be51e4f926ea"
+        }
+      ]
+    },
+    {
+      "id": "hse-burns",
+      "pre": "Health Service Executive (HSE),",
+      "title": "First aid for burns and scalds",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 19 Jul. 2026.",
+      "url": "https://www2.hse.ie/babies-children/first-aid/burns-scalds/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_first-aid-burns-scalds.html",
+          "sha256": "58167672a932d20e98a2aceb86cd214a6abc6765cd18bce8b7e0ab4feab3cba1"
+        }
+      ]
+    },
+    {
+      "id": "hse-poisoning",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Poisoning in children",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 19 Jul. 2026.",
+      "url": "https://www2.hse.ie/babies-children/first-aid/poisoning-in-children/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_poisoning-in-children.html",
+          "sha256": "d91681605d49943bc58323b36c25810a9731eec95dac9bd9da0088e1f88b4c29"
+        }
+      ]
+    },
+    {
+      "id": "aap-emergency-services",
+      "pre": "American Academy of Pediatrics,",
+      "title": "When Your Child Needs Emergency Medical Services",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 18 Aug. 2025.",
+      "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/When-Your-Child-Needs-Emergency-Medical-Services.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on first aid; linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_child-needs-emergency-services.html",
+          "sha256": "3f658e9bd5a02fdcf7ec554176d21b987eb16c9d1f9ea36e947a3148a58f9c4a"
+        }
+      ]
+    },
+    {
+      "id": "aap-choking-prevention",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Choking Prevention for Babies & Children: What Every Parent Needs to Know",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 27 Feb. 2026.",
+      "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on first aid; linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_choking-prevention.html",
+          "sha256": "53075218ccd9e1e045bf56ffd31719137a809e0549e2993687c25c6237a0b5b7"
+        }
+      ]
+    },
+    {
+      "id": "aap-burns-first-aid",
+      "pre": "American Academy of Pediatrics,",
+      "title": "First Aid for Burns: Parent FAQs",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 25 Mar. 2022.",
+      "url": "https://www.healthychildren.org/English/safety-prevention/all-around/Pages/First-Aid-For-Burns.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_first-aid-for-burns.html",
+          "sha256": "e3fa45594741bd64598884d08521934b3f1554738ba9be887b6b7984cd753e99"
+        }
+      ]
+    },
+    {
+      "id": "aap-poison-prevention",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Poison Prevention & Treatment Tips for Parents",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 3 Apr. 2026.",
+      "url": "https://www.healthychildren.org/English/safety-prevention/all-around/Pages/Poison-Prevention.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_poison-prevention.html",
+          "sha256": "8a650d378d3160b65f7e02b8f38a74e158305910ff17c7247211bc4461003893"
+        }
+      ]
+    },
+    {
+      "id": "aap-sun-safety",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Sun Safety: Information for Parents About Sunburn & Sunscreen",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 9 Aug. 2024.",
+      "url": "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Sun-Safety.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety; linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_sun-safety.html",
+          "sha256": "50331b5c9df65ae94136ad05feeb357e42f7d50efa2225b5ea2acdd08b92467e"
+        }
+      ]
+    },
+    {
+      "id": "rcn-choking-first-aid",
+      "pre": "Raising Children Network,",
+      "title": "Choking first aid: what to do if a child is choking",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 22 Dec. 2026.",
+      "url": "https://raisingchildren.net.au/guides/a-z-health-reference/choking-first-aid",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on first aid; linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_choking-first-aid.html",
+          "sha256": "7f4f174199a73474052d97e855b55ec21474e3b9d75a4f28787faadb9ea37b51"
+        }
+      ]
+    },
+    {
+      "id": "rcn-cpr-babies",
+      "pre": "Raising Children Network,",
+      "title": "CPR for babies under 12 months: in pictures",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 19 Nov. 2026.",
+      "url": "https://raisingchildren.net.au/newborns/safety/cpr/cpr-for-babies",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_cpr-babies.html",
+          "sha256": "18881bec0df96b8b1fe624bc428a440c4dfa3c2b9c1e71edcf5fe765d8999da2"
+        }
+      ]
+    },
+    {
+      "id": "rcn-burns-first-aid",
+      "pre": "Raising Children Network,",
+      "title": "How to treat burns and scalds to babies, kids and teens: first aid",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 21 Dec. 2026.",
+      "url": "https://raisingchildren.net.au/guides/a-z-health-reference/burns-scalds-first-aid",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on first aid; linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_burns-scalds-first-aid.html",
+          "sha256": "6c118613eb7029db8b6ae9d0752a2ca9061088fcfd9100b826f33653a1a354c6"
+        }
+      ]
+    },
+    {
+      "id": "aep-atragantamiento",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Atragantamiento en la infancia: prevención y tratamiento",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/atragantamiento-infancia-prevencion-tratamiento",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_atragantamiento.html",
+          "sha256": "b13b48f62525139cf791f6016e40383f6d0f1a0db681012ed1d9c6d41dbb6a8f"
+        }
+      ]
+    },
+    {
+      "id": "aep-quemaduras",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Quemaduras",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/quemaduras",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_quemaduras.html",
+          "sha256": "748da778198f47ec5228392248ac8659816e01d904cf015cdd38e44834589eb0"
+        }
+      ]
+    },
+    {
+      "id": "1177-akuta-rad",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Akuta råd – första hjälpen",
+      "style": "quoted",
+      "post": "1177.se (Sweden). No date shown. In Swedish.",
+      "url": "https://www.1177.se/olyckor--skador/akuta-rad---forsta-hjalpen/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_akuta-rad-forsta-hjalpen.html",
+          "sha256": "a7628e1c1038ca78a60684b0593a4e70c1a2ae16b317e19fad2270baaadff94b"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-baby-chokes",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "What To Do If Your Baby Chokes",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 23 Oct. 2026.",
+      "url": "https://www.kidshealth.org.nz/emergencies/what-to-do-if-your-baby-chokes",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_baby-chokes.html",
+          "sha256": "e18e3b5f3253f36e8843138a088717d9a79ae751a7868a6cab76e3ed8c8431e4"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-cpr-babies",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Emergencies - CPR For Babies Under 12 Months",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 7 Oct. 2026.",
+      "url": "https://www.kidshealth.org.nz/cpr/emergencies-cpr-for-babies-under-12-months",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on first aid; linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_cpr-babies.html",
+          "sha256": "ab8cf25e3a976bce40c244d24f597d41ad2cbd53b0270f109197c14f5b300b71"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-burns",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "First Aid For Burns & Scalds In Children",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 7 Oct. 2024.",
+      "url": "https://www.kidshealth.org.nz/first-aid/first-aid-for-burns-scalds",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_first-aid-burns-scalds.html",
+          "sha256": "3d337c9f88408cf8c0fdad6c83f781660403a55c71b27b6bde234df22ea40ec6"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-poisoning",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Poisoning - What To Do",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 13 Apr. 2026.",
+      "url": "https://www.kidshealth.org.nz/emergencies/poisoning-what-to-do",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_poisoning-what-to-do.html",
+          "sha256": "1f55febadaf5fcc93343808b4a50a7b998656ee3bb33c98d8065a44e79eb8cf4"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-sunburn",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Sunburn In Children",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 7 Oct. 2024.",
+      "url": "https://www.kidshealth.org.nz/first-aid/sunburn-in-children",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety; linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_sunburn-in-children.html",
+          "sha256": "de4aad6876b120123ae87bf16acb6fa6d81a05b91edd2fe9a7e68279d12dcb40"
+        }
+      ]
+    },
+    {
       "id": "spf-lien-attachement",
       "pre": "Santé publique France,",
       "title": "L'impact du lien d'attachement",
@@ -1081,28 +1741,6 @@
         {
           "file": "nzfh_eltern-kind-bindung.html",
           "sha256": "342028749774538e043a0fa1310122de3f753f64c3c64642e3e76a1f4a691034"
-        }
-      ]
-    },
-    {
-      "id": "healthnz-he7012",
-      "pre": "Health New Zealand (Te Whatu Ora),",
-      "title": "Well Child Tamariki Ora My Health Book",
-      "style": "italic",
-      "post": "HE7012, version 5.0. Jun. 2025. 0-3 months: pp. 117, 120, 121 and 130 (the first 6 weeks); feeding: pp. 121-123, 130 and 131. 3-6 months (the 6 weeks to 6 months pages, and lines elsewhere that state their own age or that those pages point to): crying, pp. 133, 137 and 142; sleep, pp. 132, 133, 136 and 137; play and development, pp. 130, 133-135 and 194.",
-      "url": "https://healthed.govt.nz/products/well-child-tamariki-ora-my-health-book",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (first pass and independent check, 5 Dec 2026); 1-3 years: behaviour and emotions and toilet training and sleep and eating and mealtimes and play, talking and screens (6 Dec 2026); stopping breastfeeding, 6-12 months and 1-3 years (7 Dec 2026); 3-5 years: sleep and behaviour and emotions and play, talking and screens and eating and mealtimes (10 Dec 2026); 3-5 years: toilet training and wet nights (11 Dec 2026); 3-5 years: safety at play (11 Dec 2026); 3-5 years: teeth (12 Dec 2026); 3-5 years: safety at home and in the car (12 Dec 2026)",
-      "accessed": "2026-12-05",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf",
-          "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"
         }
       ]
     },
@@ -2527,6 +3165,358 @@
       ]
     },
     {
+      "id": "nhs-safety-in-the-sun",
+      "pre": "NHS,",
+      "title": "Keeping your baby safe in the sun",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 27 Sep. 2024.",
+      "url": "https://www.nhs.uk/baby/first-aid-and-safety/safety/safety-in-the-sun/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_safety-in-the-sun.html",
+          "sha256": "44a196d5dae7373750457950b20c1f5385443fae12c8c1fef86e25f55208b171"
+        }
+      ]
+    },
+    {
+      "id": "hse-preventing-sunburn",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Preventing sunburn in children",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 16 Jun. 2026.",
+      "url": "https://www2.hse.ie/babies-children/child-safety/outdoors/preventing-sunburn/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_preventing-sunburn.html",
+          "sha256": "1b60486d6018cc2d3294c9158e19cc1336047385570549b88792f71b5396535b"
+        }
+      ]
+    },
+    {
+      "id": "aap-baby-sunburn",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Baby Sunburn Prevention Tips",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 13 Apr. 2026.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/bathing-skin-care/Pages/Baby-Sunburn-Prevention.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_baby-sunburn-prevention.html",
+          "sha256": "18415d2ea2207c565fe41a76c5857dce42d85d14e39902449266a0db3ebf1b76"
+        }
+      ]
+    },
+    {
+      "id": "rcn-sun-safety",
+      "pre": "Raising Children Network,",
+      "title": "Sun safety for babies, kids and teens: sunscreen, shade and clothing",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 18 Aug. 2026.",
+      "url": "https://raisingchildren.net.au/newborns/safety/outdoor-sun-safety/sun-safety",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on sun safety (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_sun-safety.html",
+          "sha256": "2cf2db915e77aed505b5d6d125e4d97623c0fbf28719a072095acdb463f6866e"
+        }
+      ]
+    },
+    {
+      "id": "sst-sol-spaedboern-2025",
+      "pre": "Sundhedsstyrelsen,",
+      "title": "Faktaark: Sol og spædbørn",
+      "style": "quoted",
+      "post": "sst.dk (Denmark). 2025. In Danish.",
+      "url": "https://www.sst.dk/media/mmpdmyx2/faktaark-om-sol-og-spaedboern-2025.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "sst_sol-og-spaedboern-2025.pdf",
+          "sha256": "a7b391fb9e68314aeba865ecba6384e44c9d37fc52ec61158306a333690bf364"
+        }
+      ]
+    },
+    {
+      "id": "aep-cuidar-piel-sol",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Cuidar la piel. Protegerla del sol",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/cuidar-piel-protegerla-sol",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_cuidar-piel-protegerla-sol.html",
+          "sha256": "91a919bf55786bd44c12237589413b460e4728de4b70c5b59779c2ed3e0b9c65"
+        }
+      ]
+    },
+    {
+      "id": "1177-skydda-mot-solen",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Så skyddar du dig mot solen",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 25 Apr. 2025. In Swedish.",
+      "url": "https://www.1177.se/liv--halsa/sol-och-varme/sa-skyddar-du-dig-mot-solen/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "1177_skydda-dig-mot-solen.html",
+          "sha256": "cd1ae9110ac2650e8d249536b0856dd4374f94be06f4d39978f31d29903527fb"
+        }
+      ]
+    },
+    {
+      "id": "healthnz-sun-smart",
+      "pre": "Health New Zealand (Te Whatu Ora),",
+      "title": "Be sun smart",
+      "style": "quoted",
+      "post": "healthnz.govt.nz (New Zealand). Updated 22 Dec. 2025.",
+      "url": "https://www.healthnz.govt.nz/health-topics/keeping-healthy/healthy-homes-environments/water-activities/sun-safety/sun-smart",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "healthnz_sun-smart.html",
+          "sha256": "3bc465e77f28088071691a94b1302c907cf6b38717aaba5e48c229bf72957792"
+        }
+      ]
+    },
+    {
+      "id": "cps-sun-safety",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Sun safety",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Aug. 2021.",
+      "url": "https://caringforkids.cps.ca/handouts/safety-and-injury-prevention/sun_safety",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_sun-safety.html",
+          "sha256": "522c7cee2d67e2754886aa1dcd7d886b763f0b5673c7e86a7862fbdd473c70f6"
+        }
+      ]
+    },
+    {
+      "id": "sst-sol-boern-2025",
+      "pre": "Sundhedsstyrelsen,",
+      "title": "Faktaark: Solbeskyttelse for børn",
+      "style": "quoted",
+      "post": "sst.dk (Denmark). 2025. In Danish.",
+      "url": "https://www.sst.dk/media/qcmbmxzw/faktaark-om-solbeskyttelse-for-boern-2025.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "sst_solbeskyttelse-boern-2025.pdf",
+          "sha256": "184b6efa2e29f507efeda091716643156c50911dcc2a8576f8de5f4a509b7b7d"
+        }
+      ]
+    },
+    {
+      "id": "aep-fotoproteccion",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Preguntas y respuestas sobre fotoprotección",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/preguntas-respuestas-sobre-fotoproteccion",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_preguntas-fotoproteccion.html",
+          "sha256": "d3f0b41412448a5a1a2a7a65b601af3737788de214de90af107ab0ee28a26a23"
+        }
+      ]
+    },
+    {
+      "id": "cps-water-safety",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Water safety",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Mar. 2023.",
+      "url": "https://caringforkids.cps.ca/handouts/water_safety",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on safety at home and in the car, 3-5 years (round 3 with its independent check, 12 Dec 2026); 5-12 years: safety (13 Dec 2026); also: advice for parents on first aid (22 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_water-safety.html",
+          "sha256": "e035fbfcbac11586858b5abb17597e9187d1e7152a3863992bcb4ce36b6a56f0"
+        }
+      ]
+    },
+    {
+      "id": "rcn-water-safety",
+      "pre": "Raising Children Network,",
+      "title": "Water safety and drowning prevention for kids: essential parent guide",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 19 Aug. 2026.",
+      "url": "https://raisingchildren.net.au/preschoolers/safety/bath-water-safety/water-safety",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on safety at home and in the car, 3-5 years (round 3 with its independent check, 12 Dec 2026); also: advice for parents on first aid (22 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_water-safety-preschoolers.html",
+          "sha256": "b9ca52b5af6895ba93042750dd29ae848c3943bfd463d98fe5b12c8455df0b98"
+        }
+      ]
+    },
+    {
+      "id": "hpb-child-safe-home",
+      "pre": "Health Promotion Board,",
+      "title": "Common Childhood Injuries and Childhood Injury Prevention",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 17 Jun. 2026.",
+      "url": "https://www.healthhub.sg/health-conditions/common-childhood-injuries-a-child-safe-home",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on safety at home and in the car, 3-5 years (round 3 with its independent check, 12 Dec 2026); also: advice for parents on first aid (22 Dec 2026)",
+      "accessed": "2026-12-12",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_child-safe-home.html",
+          "sha256": "62268f7b132943726537cb89dbd8b337c9e1923aabcd580abb871743c4c8ab04"
+        }
+      ]
+    },
+    {
+      "id": "aep-botiquin",
+      "pre": "Asociación Española de Pediatría,",
+      "title": "Botiquín en casa: sencillo, seguro y con lo imprescindible",
+      "style": "quoted",
+      "post": "En Familia (Spain). No date shown. In Spanish.",
+      "url": "https://www.aeped.es/enfamilia/salud-en-familia/botiquin-en-casa-sencillo-seguro-imprescindible",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on first aid (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aep_botiquin-en-casa.html",
+          "sha256": "8aa5819f3b46185d98a5b5d7e7b1c90a7443ecbb6737a121334110a1e9172a51"
+        }
+      ]
+    },
+    {
+      "id": "hpb-first-aid-kit",
+      "pre": "Health Promotion Board,",
+      "title": "For Every Home, a First-Aid Kit for Home Safety",
+      "style": "quoted",
+      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 30 Apr. 2022.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/personal-care/first-aid-for-every-home",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on first aid (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hpb_first-aid-for-every-home.html",
+          "sha256": "14f87780ea672b0f7bf3d817a54ff73c68a30652f131276b6395bbac24e59c84"
+        }
+      ]
+    },
+    {
       "id": "nhs-understanding-your-baby",
       "pre": "NHS Best Start in Life,",
       "title": "Understanding your baby",
@@ -3903,6 +4893,28 @@
         {
           "file": "rcn_weaning-stopping-breastfeeding.html",
           "sha256": "2b2874bc8c00faef72dba47260931f9c1d634138ae1a3325d3e0a4777ee03783"
+        }
+      ]
+    },
+    {
+      "id": "nhs-help-baby-enjoy-new-foods",
+      "pre": "NHS,",
+      "title": "Help your baby enjoy new foods",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 9 Jul. 2026.",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/help-your-baby-enjoy-new-foods/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on feeding at 6 to 12 months (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_help-baby-enjoy-new-foods.html",
+          "sha256": "b5533fd76a96dd0cea762006c1bda1958ff5ca7a3b4086809af0f7503752c3f7"
         }
       ]
     },
@@ -6104,6 +7116,94 @@
       ]
     },
     {
+      "id": "hse-my-child-2-5",
+      "pre": "Health Service Executive (HSE),",
+      "title": "My Child: 2 to 5 Years",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Version 7.0, May 2024.",
+      "url": "https://www2.hse.ie/documents/317/HSE_My_Child_2_to_5_years_book_version_7_0_May_2024.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on toilet training and wet nights, 3-5 years (round 2 with its independent check, 11 Dec 2026); 3-5 years: teeth (12 Dec 2026); 3-5 years: safety at home and in the car (12 Dec 2026); also: advice for parents on sun safety and first aid (22 Dec 2026)",
+      "accessed": "2026-12-11",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_my-child-2-to-5-years-2024.pdf",
+          "sha256": "41fa3f48e3823330ce6307669d68e5d692795deab8e7442e76e772b4d07e2f1c"
+        }
+      ]
+    },
+    {
+      "id": "hse-choking-children",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Choking in children age 1 year or older",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 16 Jul. 2026.",
+      "url": "https://www2.hse.ie/babies-children/first-aid/choking-in-children/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_choking-in-children.html",
+          "sha256": "342029ed9dc51c2d5a56e9f8c53a54bfb777d8fcc426910a757dfb52c91995b5"
+        }
+      ]
+    },
+    {
+      "id": "rcn-cpr-children",
+      "pre": "Raising Children Network,",
+      "title": "CPR for children and teenagers: in pictures",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 19 Nov. 2026.",
+      "url": "https://raisingchildren.net.au/toddlers/safety/cpr-first-aid/cpr-for-children",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "licence",
+        "note": "All rights reserved."
+      },
+      "ownerCopy": [
+        {
+          "file": "rcn_cpr-children.html",
+          "sha256": "726187fa3cc17d207b5defacc4d5ae54184a882b9d6288ff58c92d6f7f63d5a5"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-cpr-children",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Emergencies - CPR For Children Over 12 Months",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 7 Oct. 2026.",
+      "url": "https://www.kidshealth.org.nz/cpr/emergencies-cpr-for-children-over-12-months",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on first aid; linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "kidshealth_cpr-children.html",
+          "sha256": "a3aae4ba08c9d6dd27c520f9b587ba8740bcc9dac33b06612f6985257ebf914d"
+        }
+      ]
+    },
+    {
       "id": "aap-shape-behavior",
       "pre": "American Academy of Pediatrics,",
       "title": "How to Shape & Manage Your Young Child's Behavior",
@@ -6452,6 +7552,28 @@
         {
           "file": "rcn_messy-eating.html",
           "sha256": "d70be5f9b3fe06dda7e44cb85cabe59cf8e4091a958dc93f45d7daffbcb6121b"
+        }
+      ]
+    },
+    {
+      "id": "nhs-what-to-feed-young-children",
+      "pre": "NHS,",
+      "title": "What to feed young children",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 28 Mar. 2023.",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/what-to-feed-young-children/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating at 1 to 5 years (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_what-to-feed-young-children.html",
+          "sha256": "14da52cb22ece2df5b64aae9edff519da1e7e9199bc27a60f352b3a1cd739138"
         }
       ]
     },
@@ -7596,28 +8718,6 @@
         {
           "file": "rcn_settling-in-at-preschool.html",
           "sha256": "d4c2a0323b1017addd574640a3e5e39aafe93860d9e2fffa6a227009657cebdb"
-        }
-      ]
-    },
-    {
-      "id": "hse-my-child-2-5",
-      "pre": "Health Service Executive (HSE),",
-      "title": "My Child: 2 to 5 Years",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Version 7.0, May 2024.",
-      "url": "https://www2.hse.ie/documents/317/HSE_My_Child_2_to_5_years_book_version_7_0_May_2024.pdf",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on toilet training and wet nights, 3-5 years (round 2 with its independent check, 11 Dec 2026); 3-5 years: teeth (12 Dec 2026); 3-5 years: safety at home and in the car (12 Dec 2026)",
-      "accessed": "2026-12-11",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hse_my-child-2-to-5-years-2024.pdf",
-          "sha256": "41fa3f48e3823330ce6307669d68e5d692795deab8e7442e76e772b4d07e2f1c"
         }
       ]
     },
@@ -9448,28 +10548,6 @@
       ]
     },
     {
-      "id": "rcn-home-safety",
-      "pre": "Raising Children Network,",
-      "title": "Home safety for babies and kids: parent tips and resources",
-      "style": "quoted",
-      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 17 Aug. 2026.",
-      "url": "https://raisingchildren.net.au/preschoolers/safety/home-pets/home-safety",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on safety at home and in the car, 3-5 years (round 3 with its independent check, 12 Dec 2026)",
-      "accessed": "2026-12-12",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "licence",
-        "note": "All rights reserved."
-      },
-      "ownerCopy": [
-        {
-          "file": "rcn_home-safety-preschoolers.html",
-          "sha256": "dfeb0bca8f844ba1ed2165b8069bb27ac6878912e14f97d4719a6ff9987d5306"
-        }
-      ]
-    },
-    {
       "id": "aap-home-safety",
       "pre": "American Academy of Pediatrics,",
       "title": "Home Safety: Tips for Families With Young Children",
@@ -9492,28 +10570,6 @@
       ]
     },
     {
-      "id": "hpb-child-safe-home",
-      "pre": "Health Promotion Board,",
-      "title": "Common Childhood Injuries and Childhood Injury Prevention",
-      "style": "quoted",
-      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 17 Jun. 2026.",
-      "url": "https://www.healthhub.sg/health-conditions/common-childhood-injuries-a-child-safe-home",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on safety at home and in the car, 3-5 years (round 3 with its independent check, 12 Dec 2026)",
-      "accessed": "2026-12-12",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hpb_child-safe-home.html",
-          "sha256": "62268f7b132943726537cb89dbd8b337c9e1923aabcd580abb871743c4c8ab04"
-        }
-      ]
-    },
-    {
       "id": "hse-poison-risks",
       "pre": "Health Service Executive (HSE),",
       "title": "Poison risks to your child",
@@ -9532,72 +10588,6 @@
         {
           "file": "hse_poison-risks.html",
           "sha256": "ce39380f98db79c9d44aac19f0f7944cb1bcafcf9e5d6da8861c215681fb566c"
-        }
-      ]
-    },
-    {
-      "id": "cps-water-safety",
-      "pre": "Canadian Paediatric Society,",
-      "title": "Water safety",
-      "style": "quoted",
-      "post": "Caring for Kids (Canada). Last updated Mar. 2023.",
-      "url": "https://caringforkids.cps.ca/handouts/water_safety",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on safety at home and in the car, 3-5 years (round 3 with its independent check, 12 Dec 2026); 5-12 years: safety (13 Dec 2026)",
-      "accessed": "2026-12-12",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "cps_water-safety.html",
-          "sha256": "e035fbfcbac11586858b5abb17597e9187d1e7152a3863992bcb4ce36b6a56f0"
-        }
-      ]
-    },
-    {
-      "id": "rcn-water-safety",
-      "pre": "Raising Children Network,",
-      "title": "Water safety and drowning prevention for kids: essential parent guide",
-      "style": "quoted",
-      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 19 Aug. 2026.",
-      "url": "https://raisingchildren.net.au/preschoolers/safety/bath-water-safety/water-safety",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on safety at home and in the car, 3-5 years (round 3 with its independent check, 12 Dec 2026)",
-      "accessed": "2026-12-12",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "licence",
-        "note": "All rights reserved."
-      },
-      "ownerCopy": [
-        {
-          "file": "rcn_water-safety-preschoolers.html",
-          "sha256": "b9ca52b5af6895ba93042750dd29ae848c3943bfd463d98fe5b12c8455df0b98"
-        }
-      ]
-    },
-    {
-      "id": "rcn-indoor-safety",
-      "pre": "Raising Children Network,",
-      "title": "Indoor safety at home for kids: in pictures",
-      "style": "quoted",
-      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 18 Aug. 2026.",
-      "url": "https://raisingchildren.net.au/preschoolers/safety/home-pets/indoor-safety",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on safety at home and in the car, 3-5 years (round 3 with its independent check, 12 Dec 2026)",
-      "accessed": "2026-12-12",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "licence",
-        "note": "All rights reserved."
-      },
-      "ownerCopy": [
-        {
-          "file": "rcn_indoor-safety-preschoolers.html",
-          "sha256": "777b1cd1695b3b48919c80842503d4f2d3c05ef8bc43d4282cd013e5cdcfa35f"
         }
       ]
     },
@@ -12132,50 +13122,6 @@
       ]
     },
     {
-      "id": "aap-safety-10-years",
-      "pre": "American Academy of Pediatrics,",
-      "title": "Safety for Your Child: 10 Years",
-      "style": "quoted",
-      "post": "HealthyChildren.org (US). Last updated 8 Apr. 2013.",
-      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/Pages/Safety-for-Your-Child-10-Years.aspx",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on being active and teeth and safety, 5-12 years (first pass and independent check, 13 Dec 2026)",
-      "accessed": "2026-12-13",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "aap_safety-10-years.html",
-          "sha256": "a40b2b54f5494ee22aff9b0f2f14d8d1dfdfbf846a7178a6ff01971f5558fceb"
-        }
-      ]
-    },
-    {
-      "id": "aap-water-teens",
-      "pre": "American Academy of Pediatrics,",
-      "title": "Water Safety for Teens",
-      "style": "quoted",
-      "post": "HealthyChildren.org (US). Last updated 18 May 2026.",
-      "url": "https://www.healthychildren.org/english/safety-prevention/at-play/pages/water-safety-for-older-children.aspx",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on safety, 5-12 years (first pass and independent check, 13 Dec 2026)",
-      "accessed": "2026-12-13",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "aap_water-safety-older-children.html",
-          "sha256": "c8809f88fde2c5b8bcc021605e7d54698437ce333a7831306b10e1f6f721027f"
-        }
-      ]
-    },
-    {
       "id": "aap-home-alone",
       "pre": "American Academy of Pediatrics,",
       "title": "Safety at Home Alone: Information for Parents",
@@ -12183,7 +13129,7 @@
       "post": "HealthyChildren.org (US). Last updated 14 May 2015.",
       "url": "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Safe-at-Home-Alone.aspx",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on safety, 5-12 years (first pass and independent check, 13 Dec 2026)",
+      "usedFor": "Advice for parents on safety, 5-12 years (first pass and independent check, 13 Dec 2026); also: advice for parents on first aid (22 Dec 2026)",
       "accessed": "2026-12-13",
       "archive": [],
       "noPublicCopy": {
@@ -12194,28 +13140,6 @@
         {
           "file": "aap_home-alone.html",
           "sha256": "f72fc0d20182e95b09891713c2c6ef5e50937104bf6703b03de7f21b31f43442"
-        }
-      ]
-    },
-    {
-      "id": "rcn-home-alone",
-      "pre": "Raising Children Network,",
-      "title": "Leaving children home alone: when is it OK?",
-      "style": "quoted",
-      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 2 Sep. 2025.",
-      "url": "https://raisingchildren.net.au/school-age/safety/home-pets/home-alone",
-      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
-      "usedFor": "Advice for parents on safety, 5-12 years (first pass and independent check, 13 Dec 2026)",
-      "accessed": "2026-12-13",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "licence",
-        "note": "All rights reserved."
-      },
-      "ownerCopy": [
-        {
-          "file": "rcn_home-alone.html",
-          "sha256": "2930fd143f78ae4609be41a3357eb63ac4a3b4bf3d970a2c80975e74602555a6"
         }
       ]
     },
@@ -12242,24 +13166,24 @@
       ]
     },
     {
-      "id": "hpb-home-safety-hazards",
-      "pre": "Health Promotion Board,",
-      "title": "Keep Your Home Free From These Safety Hazards",
+      "id": "rcn-home-alone",
+      "pre": "Raising Children Network,",
+      "title": "Leaving children home alone: when is it OK?",
       "style": "quoted",
-      "post": "HealthHub (Ministry of Health, Singapore). Article last reviewed 4 Jan. 2023.",
-      "url": "https://www.healthhub.sg/well-being-and-lifestyle/personal-care/keepingyourhomepoisonfree",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on safety, 5-12 years (first pass and independent check, 13 Dec 2026)",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 2 Sep. 2025.",
+      "url": "https://raisingchildren.net.au/school-age/safety/home-pets/home-alone",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Advice for parents on safety, 5-12 years (first pass and independent check, 13 Dec 2026); also: advice for parents on first aid (22 Dec 2026)",
       "accessed": "2026-12-13",
       "archive": [],
       "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
+        "why": "licence",
+        "note": "All rights reserved."
       },
       "ownerCopy": [
         {
-          "file": "hpb_home-safety-hazards.html",
-          "sha256": "62db7ff1ef5d4973cf38dc4a1118803d7b344c8514e2c5103ef02ca6523ddf69"
+          "file": "rcn_home-alone.html",
+          "sha256": "2930fd143f78ae4609be41a3357eb63ac4a3b4bf3d970a2c80975e74602555a6"
         }
       ]
     },
@@ -12282,6 +13206,28 @@
         {
           "file": "rcn_puberty-early-or-late.html",
           "sha256": "06ce74f4dba58fdc2d7b8b6762cb4efcd5e0553b22131b94726f46c189c58613"
+        }
+      ]
+    },
+    {
+      "id": "aap-safety-10-years",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Safety for Your Child: 10 Years",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 8 Apr. 2013.",
+      "url": "https://www.healthychildren.org/English/ages-stages/gradeschool/Pages/Safety-for-Your-Child-10-Years.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on being active and teeth and safety, 5-12 years (first pass and independent check, 13 Dec 2026); also: advice for parents on first aid (22 Dec 2026)",
+      "accessed": "2026-12-13",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_safety-10-years.html",
+          "sha256": "a40b2b54f5494ee22aff9b0f2f14d8d1dfdfbf846a7178a6ff01971f5558fceb"
         }
       ]
     },
@@ -13496,6 +14442,28 @@
       ]
     },
     {
+      "id": "aap-water-teens",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Water Safety for Teens",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 18 May 2026.",
+      "url": "https://www.healthychildren.org/english/safety-prevention/at-play/pages/water-safety-for-older-children.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on safety, 5-12 years (first pass and independent check, 13 Dec 2026); also: advice for parents on first aid (22 Dec 2026)",
+      "accessed": "2026-12-13",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_water-safety-older-children.html",
+          "sha256": "c8809f88fde2c5b8bcc021605e7d54698437ce333a7831306b10e1f6f721027f"
+        }
+      ]
+    },
+    {
       "id": "kidshealth-water-safety",
       "pre": "KidsHealth (Paediatric Society of New Zealand),",
       "title": "Water Safety",
@@ -13536,6 +14504,28 @@
         {
           "file": "rcn_trampoline-safety.html",
           "sha256": "c4b16ff5765d4693ba617ba7687feb125cdb5c6840fb79760d6238db1a070f20"
+        }
+      ]
+    },
+    {
+      "id": "cps-tanning",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Tanning: Information for parents and teens",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Dec. 2022.",
+      "url": "https://caringforkids.cps.ca/handouts/preteens-and-teens/tanning",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on sun safety (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_tanning-teens.html",
+          "sha256": "b15baa8fe19702f4e943f44a6e91775bef67c703415993d45bc238d2efdf2464"
         }
       ]
     },

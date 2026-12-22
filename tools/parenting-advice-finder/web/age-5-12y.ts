@@ -14,11 +14,14 @@ import { TOPIC as ACTIVE } from "./active-5-12y.ts";
 import { TOPIC as TEETH } from "./teeth-5-12y.ts";
 import { TOPIC as SAFETY } from "./safety-5-12y.ts";
 import { TOPIC as PUBERTY } from "./puberty-5-12y.ts";
+import { TOPIC as SUN } from "./sun-5-12y.ts";
+import { TOPIC as FIRSTAID } from "./firstaid-5-12y.ts";
 
 export const TOPICS: TopicModule[] = [
   BEHAVIOUR as unknown as TopicModule, EATING as unknown as TopicModule, FRIENDS as unknown as TopicModule, SCHOOL as unknown as TopicModule,
   SLEEP as unknown as TopicModule, SCREENS as unknown as TopicModule, ACTIVE as unknown as TopicModule,
   TEETH as unknown as TopicModule, SAFETY as unknown as TopicModule, PUBERTY as unknown as TopicModule,
+  SUN as unknown as TopicModule, FIRSTAID as unknown as TopicModule,
 ];
 
 // Theme titles that differ at this age (the shared title speaks of a baby or a preschooler).
@@ -45,7 +48,7 @@ const BLURBS: Partial<Record<ThemeId, string>> = {
   moving: "How much activity, sitting less, sport and free play",
   play: "Free play and time outdoors",
   teeth: "Losing baby teeth, brushing, toothpaste, food and drinks, the dentist and tooth injuries",
-  safety: "Roads, bikes and scooters, water, staying home alone, the car, and medicines and chemicals at home",
+  safety: "Roads, bikes and scooters, water, staying home alone, the car, medicines and chemicals at home, sun safety and first aid",
 };
 
 export const PAGE = buildPage(TOPICS).map((x) => ({

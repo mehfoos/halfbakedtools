@@ -99,7 +99,19 @@ const signpostLinks = (t: TopicModule, says: Says) => t.bodiesOf(says)
   </div>
 )}
 
+{sp.kind === "firstaid" && (
+  <div class="signpost sans">
+    <p><strong>In an emergency, call your country's emergency number.</strong></p>
+    <p>First aid steps depend on your child's age and differ between bodies, so this site doesn't restate them. Read these bodies' own pages before you need them:</p>
+    <ul>
+      {(sp.groups ?? []).map((g) => <li><strong>{g.title}:</strong> <Fragment set:html={signpostLinks(tp, g.says)} />.</li>)}
+    </ul>
+  </div>
+)}
+
 <style>
   .signpost { border-left: 4px solid var(--navy); padding: 4px 0 4px 12px; margin: 12px 0; font-size: 0.95rem; }
   .signpost p { margin: 4px 0; }
+  .signpost ul { margin: 4px 0; padding-left: 20px; }
+  .signpost li { margin: 4px 0; }
 </style>

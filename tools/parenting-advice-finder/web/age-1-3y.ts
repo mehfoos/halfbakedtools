@@ -11,11 +11,19 @@ import { TOPIC as SLEEP } from "./sleep-1-3y.ts";
 import { TOPIC as TOILET } from "./toilet-1-3y.ts";
 import { TOPIC as PLAY } from "./play-1-3y.ts";
 import { TOPIC as WEANING } from "./weaning-1-3y.ts";
+import { TOPIC as SUN } from "./sun-1-3y.ts";
+import { TOPIC as FIRSTAID } from "./firstaid-1-3y.ts";
 
 export const TOPICS: TopicModule[] = [
   BEHAVIOUR as unknown as TopicModule, EATING as unknown as TopicModule, WEANING as unknown as TopicModule, SLEEP as unknown as TopicModule,
   TOILET as unknown as TopicModule, PLAY as unknown as TopicModule,
+  SUN as unknown as TopicModule, FIRSTAID as unknown as TopicModule,
 ];
+
+// Theme titles that differ at this age (the shared title speaks of a baby).
+const TITLES: Partial<Record<ThemeId, string>> = {
+  safety: "Keeping your child safe",
+};
 
 // Theme blurbs that differ at this age.
 const BLURBS: Partial<Record<ThemeId, string>> = {
@@ -28,9 +36,13 @@ const BLURBS: Partial<Record<ThemeId, string>> = {
   talking: "Talking together, books, songs and your home language",
   play: "Free play, pretend play, being active and outdoors",
   screens: "Screens under 2, from age 2, and your own screen use",
+  safety: "Sun safety and first aid",
 };
 
-export const PAGE = buildPage(TOPICS).map((x) => (BLURBS[x.theme.id] ? { ...x, theme: { ...x.theme, blurb: BLURBS[x.theme.id]! } } : x));
+export const PAGE = buildPage(TOPICS).map((x) => ({
+  ...x,
+  theme: { ...x.theme, title: TITLES[x.theme.id] ?? x.theme.title, blurb: BLURBS[x.theme.id] ?? x.theme.blurb },
+}));
 
 /** Topic of a group, by its title. */
 export const topicOf = (title: string) => TOPICS.find((t) => t.title === title)!;

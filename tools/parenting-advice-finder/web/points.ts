@@ -60,6 +60,6 @@ export interface TopicModule<C extends string = string, S extends string = strin
   labelFor: (p: Point<C>) => string | null;
   // Signposted bodies' pages shown after a section (remedies, medical warning signs, starting solid foods), and links
   // for subjects a page leaves out of its scope (sex, relationships and consent; puberty). A section can have more
-  // than one.
-  signposts: { section: S; kind: "remedies" | "help" | "development" | "feeding" | "solids" | "weaning" | "conditions" | "bedwetting" | "mentalhealth" | "sexrelationships" | "puberty"; says: Partial<Record<C, string[] | true>> }[];
+  // than one. A first aid signpost also groups its links by kind of emergency; says is then every link in groups.
+  signposts: { section: S; kind: "remedies" | "help" | "development" | "feeding" | "solids" | "weaning" | "conditions" | "bedwetting" | "mentalhealth" | "sexrelationships" | "puberty" | "firstaid"; says: Partial<Record<C, string[] | true>>; groups?: { title: string; says: Partial<Record<C, string[] | true>> }[] }[];
 }
