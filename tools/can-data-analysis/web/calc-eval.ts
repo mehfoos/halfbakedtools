@@ -7,6 +7,9 @@
 //  - Every other input is taken at its previous value: its latest sample at or before t (several at the same time:
 //    the last of them). Never a later sample; before an input's first sample there is no value (NA).
 //  - The trigger signal itself, where the formula uses it, is its value at that very sample.
+//  - An input from the trigger's own message (the caller gives both their frame numbers, EvalInput.f) is read from the
+//    same frame as the trigger's sample, or where that frame does not carry it (multiplexing), from the latest earlier
+//    frame that does: so two frames of one message with the same time stamp are never mixed.
 //  - NA ("no data, not zero") is carried as a reason code next to each value; a value is NA exactly when its reason
 //    is not 0. An operation on an NA gives NA with the reason of the first NA operand (left to right), except where
 //    the result does not depend on it: `0 and NA` is 0, `1 or NA` is 1, `if(c, a, b)` uses only the branch taken,
@@ -14,7 +17,7 @@
 //  - deriv, integral, movavg and delay see their argument only at the formula's own samples (the trigger's times).
 
 import type { Node } from "./calc-parse.ts";
-import { FUNCS, isConst } from "./calc-parse.ts";
+import { funcOf, isConst, parseFormula, FormulaError } from "./calc-parse.ts";
 
 /** Why a value is NA. 0 = not NA. */
 export const NA_NOSAMPLE = 1, NA_INPUT = 2, NA_DIV0 = 3, NA_DOMAIN = 4, NA_OVERFLOW = 5, NA_BITS = 6, NA_DERIV = 7,
@@ -33,8 +36,12 @@ export const NA_TEXT: Record<number, string> = {
   [NA_WINDOW]: "movavg: a value in the window was NA",
 };
 
-/** One input series: times in ns ascending, values (NaN = NA) and, for calculated inputs, the NA reasons. */
-export interface EvalInput { t: Float64Array; v: Float64Array; r?: Uint8Array }
+/**
+ * One input series: times in ns ascending, values (NaN = NA) and, for calculated inputs, the NA reasons. `f`: only for
+ * an input from the trigger's own message, each sample's frame number, ascending where times are equal (as is the
+ * trigger's `trigF`); such an input is read by frame, not by time.
+ */
+export interface EvalInput { t: Float64Array; v: Float64Array; r?: Uint8Array; f?: Float64Array }
 
 export interface EvalResult { v: Float64Array; r: Uint8Array }
 
@@ -103,15 +110,18 @@ export function compile(root: Node, slotOf: (text: string) => number): Program {
         return out;
       }
       case "call": {
-        const f = FUNCS[n.fn];
+        const f = funcOf(n.fn);
+        if (!f) throw new FormulaError(`Unknown function "${n.fn}".`, n.pos, n.end);
         if (f.constArgs) {
           const a = emit(n.args[0]);
-          const { v, r } = constValue(n.args[1]);
-          if (r) throw new Error(`The second argument of ${n.fn} gives NA (${NA_TEXT[r]}).`);
-          if (n.fn === "movavg" && !(v > 0)) throw new Error(`The window of movavg must be above 0 seconds, not ${v}.`);
-          if (n.fn === "delay" && !(v >= 0)) throw new Error(`The delay must be 0 seconds or more, not ${v}.`);
+          const w = n.args[1];
+          const bad = (m: string) => new FormulaError(m, w.pos, w.end);
+          const { v, r } = constValue(w);
+          if (r) throw bad(`The second argument of ${n.fn} gives NA (${NA_TEXT[r]}).`);
+          if (n.fn === "movavg" && !(v > 0)) throw bad(`The window of movavg must be above 0 seconds, not ${v}.`);
+          if (n.fn === "delay" && !(v >= 0)) throw bad(`The delay must be 0 seconds or more, not ${v}.`);
           const ns = Math.round(v * 1e9);
-          if (n.fn === "movavg" && ns < 1) throw new Error("The window of movavg must be at least 1 ns.");
+          if (n.fn === "movavg" && ns < 1) throw bad("The window of movavg must be at least 1 ns.");
           const out = slots++;
           steps.push({ op: n.fn, args: [a], out, c: ns, s: {} });
           return out;
@@ -125,6 +135,16 @@ export function compile(root: Node, slotOf: (text: string) => number): Program {
   };
   const r = emit(root);
   return { steps, slots, root: r, inputs };
+}
+
+/**
+ * Parses a formula and checks what can be checked without signals (the fixed arguments of movavg and delay): every
+ * problem is a FormulaError with its position. A formula that passes can be saved.
+ */
+export function checkFormula(src: string): Node {
+  const ast = parseFormula(src);
+  compile(ast, () => 0);
+  return ast;
 }
 
 /** The value of a constant tree (no signals, no state). */
@@ -141,7 +161,7 @@ const fin = (x: number) => x - x === 0;
  * Runs the program at each time of `trigT` (ns, ascending). `inputs[k]` is the series of reference k; the input at
  * `trigSlot` (or none: -1) is the trigger itself and is read at the same index, not by time.
  */
-export function evaluate(p: Program, trigT: Float64Array, inputs: EvalInput[], trigSlot: number, block = 4096): EvalResult {
+export function evaluate(p: Program, trigT: Float64Array, inputs: EvalInput[], trigSlot: number, block = 4096, trigF?: Float64Array): EvalResult {
   const N = trigT.length;
   const outV = new Float64Array(N);
   const outR = new Uint8Array(N);
@@ -153,10 +173,11 @@ export function evaluate(p: Program, trigT: Float64Array, inputs: EvalInput[], t
   const ptr = new Array<number>(inputs.length).fill(0);
   // Each step's state, fresh for this run.
   for (const st of p.steps) if (st.s) st.s = {};
+  const span: Span = { first: N ? trigT[0] : 0, last: N ? trigT[N - 1] : 0, f: trigF };
   for (let base = 0; base < N; base += B) {
     const L = Math.min(B, N - base);
     const T = trigT.subarray(base, base + L);
-    for (const st of p.steps) run(st, V, R, L, T, base, inputs, ptr, trigSlot);
+    for (const st of p.steps) run(st, V, R, L, T, base, inputs, ptr, trigSlot, span);
     const v = V[p.root], r = R[p.root];
     for (let i = 0; i < L; i++) {
       const ri = r[i];
@@ -167,7 +188,10 @@ export function evaluate(p: Program, trigT: Float64Array, inputs: EvalInput[], t
   return { v: outV, r: outR };
 }
 
-function run(st: Step, V: Float64Array[], R: Uint8Array[], L: number, T: Float64Array, base: number, inputs: EvalInput[], ptr: number[], trigSlot: number): void {
+/** The trigger's first and last times, and its frame numbers (when an input is read by frame). */
+interface Span { first: number; last: number; f?: Float64Array }
+
+function run(st: Step, V: Float64Array[], R: Uint8Array[], L: number, T: Float64Array, base: number, inputs: EvalInput[], ptr: number[], trigSlot: number, span: Span): void {
   const o = V[st.out], ro = R[st.out];
   const a = st.args.length > 0 ? V[st.args[0]] : o, ra = st.args.length > 0 ? R[st.args[0]] : ro;
   const b = st.args.length > 1 ? V[st.args[1]] : o, rb = st.args.length > 1 ? R[st.args[1]] : ro;
@@ -186,9 +210,14 @@ function run(st: Step, V: Float64Array[], R: Uint8Array[], L: number, T: Float64
       }
       const t = s.t, n = t.length;
       let j = ptr[k];
+      const sf = s.f, tf = span.f;
       for (let i = 0; i < L; i++) {
         const ti = T[i];
-        while (j < n && t[j] <= ti) j++;
+        if (sf && tf) {
+          // By frame: samples before this time, and those at this time from this frame or an earlier one.
+          const fi = tf[base + i];
+          while (j < n && (t[j] < ti || (t[j] === ti && sf[j] <= fi))) j++;
+        } else while (j < n && t[j] <= ti) j++;
         if (j === 0) { o[i] = NaN; ro[i] = NA_NOSAMPLE; continue; }
         const x = sv[j - 1];
         if (fin(x)) { o[i] = x; ro[i] = 0; } else { o[i] = NaN; ro[i] = (sr && sr[j - 1]) || NA_INPUT; }
@@ -324,7 +353,7 @@ function run(st: Step, V: Float64Array[], R: Uint8Array[], L: number, T: Float64
       for (let i = 0; i < L; i++) {
         if (ra[i] || rb[i]) { ro[i] = ra[i] || rb[i]; o[i] = NaN; continue; }
         if (a[i] === 0 && b[i] === 0) { o[i] = NaN; ro[i] = NA_DOMAIN; continue; }
-        o[i] = Math.atan2(a[i], b[i]); ro[i] = 0;
+        o[i] = Math.atan2(a[i] + 0, b[i]); ro[i] = 0; // + 0: −0 and 0 give the same angle (−0 is never a value here)
       }
       return;
     case "band": case "bor": case "bxor": {
@@ -395,9 +424,11 @@ function run(st: Step, V: Float64Array[], R: Uint8Array[], L: number, T: Float64
           continue;
         }
         if (s.broken) { o[i] = NaN; ro[i] = NA_INTEGRAL; continue; }
-        if (r) { s.broken = true; o[i] = NaN; ro[i] = r; continue; }
+        // The total up to t uses the value before the step only, so it is known even where x is NA at t; from the
+        // next sample on it would need that NA value.
         const y = s.total! + s.v! * ((t - s.t!) / 1e9);
         if (!fin(y)) { s.broken = true; o[i] = NaN; ro[i] = NA_OVERFLOW; continue; }
+        if (r) s.broken = true;
         s.total = y; s.t = t; s.v = x;
         o[i] = y; ro[i] = 0;
       }
@@ -405,6 +436,8 @@ function run(st: Step, V: Float64Array[], R: Uint8Array[], L: number, T: Float64
     }
     case "movavg": {
       const W = st.c!;
+      // A window longer than all the trigger's samples: NA at every sample, and nothing need be kept.
+      if (span.last - W < span.first) { for (let i = 0; i < L; i++) { o[i] = NaN; ro[i] = NA_HISTORY; } return; }
       const s = st.s as { q?: Hist; t0?: number; sum?: number; comp?: number; nas?: number };
       if (!s.q) { s.q = new Hist(); s.sum = 0; s.comp = 0; s.nas = 0; }
       const q = s.q;
@@ -417,9 +450,17 @@ function run(st: Step, V: Float64Array[], R: Uint8Array[], L: number, T: Float64
           if (q.r[q.head]) s.nas!--; else add(s, -q.v[q.head]);
           q.shift();
         }
+        // A running sum that has overflowed never comes back by itself: work out the window's sum again.
+        if (!fin(s.sum! + s.comp!)) { s.sum = 0; s.comp = 0; for (let k = q.head; k < q.tail; k++) if (!q.r[k]) add(s, q.v[k]); }
         if (t - W < s.t0) { o[i] = NaN; ro[i] = NA_HISTORY; continue; }
         if (s.nas) { o[i] = NaN; ro[i] = NA_WINDOW; continue; }
-        const y = (s.sum! + s.comp!) / q.size();
+        let y = (s.sum! + s.comp!) / q.size();
+        if (!fin(y)) {
+          // The sum is too large to hold, but the mean may not be: add each value divided by the count.
+          const m = { sum: 0, comp: 0 }, c = q.size();
+          for (let k = q.head; k < q.tail; k++) add(m, q.v[k] / c);
+          y = m.sum + m.comp;
+        }
         if (fin(y)) { o[i] = y; ro[i] = 0; } else { o[i] = NaN; ro[i] = NA_OVERFLOW; }
       }
       return;
@@ -429,12 +470,14 @@ function run(st: Step, V: Float64Array[], R: Uint8Array[], L: number, T: Float64
       const s = st.s as { q?: Hist };
       if (!s.q) s.q = new Hist();
       const q = s.q;
+      // A sample after (last time − D) is never looked back to: it is not kept (a delay longer than the data keeps none).
+      const keep = span.last - D;
       for (let i = 0; i < L; i++) {
         const t = T[i];
-        q.push(t, a[i], ra[i]);
+        if (t <= keep) q.push(t, a[i], ra[i]);
         const at = t - D;
         while (q.size() > 1 && q.t[q.head + 1] <= at) q.shift();
-        if (q.t[q.head] > at) { o[i] = NaN; ro[i] = NA_HISTORY; continue; }
+        if (!q.size() || q.t[q.head] > at) { o[i] = NaN; ro[i] = NA_HISTORY; continue; }
         const r = q.r[q.head];
         if (r) { o[i] = NaN; ro[i] = r; } else { o[i] = q.v[q.head]; ro[i] = 0; }
       }

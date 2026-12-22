@@ -29,6 +29,9 @@ codes and bus problems, and work out calculated signals with formulas. Later pha
   pandas implementation (22 formulas, 3 random sets: equal apart from the intended NaN^0 difference), and Chromium
   (`VERIFICATION.md`). 10 million samples in about 1.4 s. Not yet checked: other browsers; a vendor tool's calculated
   channels on a real log. Not done: units are not checked; no maximum age for held inputs; not shown in the trace.
+  Independent check (22 Dec 2026, C1 to C14, `check-calc.md`): all fixed, each with a test in `calc-check.test.ts`;
+  inputs from the trigger's own message now read from the same frame, `!` binds like a leading minus, the integral is
+  known at the first NA sample (rule changes in `DECISIONS.md`); the fixes have not had a second independent read.
 - **Save as DBC (20 Dec 2026), built, waiting for the owner's preview:** every database entry, DBC or Digital
   Annex, can be saved as a DBC file (`dbc-write.ts`, following cantools' writer), with a report of what DBC cannot
   hold (also the file's first comment); an Annex entry says the file holds content from the visitor's Annex and is

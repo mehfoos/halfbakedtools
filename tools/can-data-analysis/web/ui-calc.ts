@@ -6,9 +6,9 @@ import type { App } from "./ui-common.ts";
 import { $, esc, nf } from "./ui-common.ts";
 import type { CalcDef, CalcError } from "./calc.ts";
 import { Resolver, nameProblem, serialiseCalcFile, parseCalcFile, CALC_FILE } from "./calc.ts";
-import { parseFormula, refsOf, refText, errorText, FUNCS, FormulaError } from "./calc-parse.ts";
-import { NA_TEXT } from "./calc-eval.ts";
-import { renderPicker, onCatalogue, catalogueOf } from "./ui-signals.ts";
+import { parseFormula, refsOf, refText, errorText, FUNCS, FormulaError, unescRef, splitRef, openRefAt, columnOf } from "./calc-parse.ts";
+import { NA_TEXT, checkFormula } from "./calc-eval.ts";
+import { renderPicker, onCatalogue, catalogueOf, timelineOf } from "./ui-signals.ts";
 import type { SigEntry } from "./ui-signals.ts";
 
 export interface CalcUi {
@@ -22,18 +22,20 @@ export interface CalcUi {
 }
 
 const OPERATORS: [string, string][] = [
-  ["+ − * /", "add, subtract, multiply, divide; dividing by 0 gives NA"],
-  ["%", "remainder, with the sign of the left side (−7 % 3 = −1); % 0 gives NA"],
-  ["^ or **", "power, worked right to left (2^3^2 = 2^9) and before a leading minus (−2^2 = −4)"],
+  ["+ - * /", "add, subtract, multiply, divide; dividing by 0 gives NA"],
+  ["%", "remainder, with the sign of the left side (-7 % 3 = -1); % 0 gives NA"],
+  ["^ or **", "power, worked right to left (2^3^2 = 2^9) and before a leading minus (-2^2 = -4)"],
   ["< <= > >= == !=", "comparisons: 1 (true) or 0 (false); they do not chain"],
-  ["and && · or || · not !", "logic: 0 is false, anything else true; gives 1 or 0"],
+  ["and && · or || · not", "logic: 0 is false, anything else true; gives 1 or 0. not is worked after comparisons: not a < b is not (a < b)"],
+  ["!", "logical not, as tight as a leading minus: !a == b is (!a) == b"],
   ["pi", "3.14159…"],
   ["0x1F · 0b101 · 1e-3", "hexadecimal, binary and exponent numbers"],
 ];
 
 export function initCalc(app: App, requestCatalogue: () => void, changed: () => void): CalcUi {
   let defs: CalcDef[] = [];
-  let status = new Map<string, CalcStatus>();
+  /** The worker's status of each definition, by place in the list (each checked against its name). */
+  let status: CalcStatus[] = [];
   /** Index in `defs` being edited, or -1 for a new one; null when the editor is closed. */
   let editing: number | null = null;
   let visible = false;
@@ -63,8 +65,8 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
 
   // ---------------------------------------------------------------- list
 
-  function errLine(e: CalcError): string {
-    const where = e.where === "trigger" ? "Trigger: " : e.where === "name" ? "Name: " : e.pos !== undefined ? `Column ${e.pos + 1}: ` : "";
+  function errLine(e: CalcError, src?: string): string {
+    const where = e.where === "trigger" ? "Trigger: " : e.where === "name" ? "Name: " : e.pos !== undefined && src !== undefined ? `Column ${columnOf(src, e.pos)}: ` : "";
     return `<span class="bad">Not worked out.</span> ${esc(where + e.message)}`;
   }
 
@@ -72,9 +74,9 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
     const ul = $("calcList");
     if (!defs.length) { ul.innerHTML = `<li class="muted">No calculated signals yet.</li>`; return; }
     ul.innerHTML = defs.map((d, k) => {
-      const st = status.get(d.name.trim());
+      const st = status[k]?.name === d.name.trim() ? status[k] : undefined;
       const line = !st ? `<span class="muted">checked once a log with matching frames is open</span>`
-        : st.error ? errLine(st.error)
+        : st.error ? errLine(st.error, d.formula)
         : `<span class="ok">Ready.</span> Trigger ${esc(st.trigger)}${st.inputs.length ? `; inputs ${esc(st.inputs.join(", "))}` : ""}`;
       return `<li${editing === k ? ` class="editing"` : ""}><span><span class="cname">${esc(d.name)}</span>${d.unit ? ` <span class="muted">[${esc(d.unit)}]</span>` : ""}${d.trigger.trim() ? ` <span class="muted">· trigger ${esc(d.trigger)}</span>` : ""}</span>`
         + `<span class="cbtns"><button type="button" data-edit="${k}" aria-label="Edit ${esc(d.name)}">Edit</button><button type="button" data-del="${k}" aria-label="Remove ${esc(d.name)}">Remove</button></span>`
@@ -84,7 +86,7 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
     ul.querySelectorAll<HTMLButtonElement>("button[data-del]").forEach((b) => b.addEventListener("click", () => {
       const k = Number(b.dataset.del);
       const d = defs[k];
-      const users = defs.filter((x) => x !== d && refsOf(safeParse(x.formula) ?? { k: "num", v: 0, pos: 0, end: 0 }).some((r) => r.text === d.name.trim()));
+      const users = defs.filter((x) => x !== d && refsOf(safeParse(x.formula) ?? { k: "num", v: 0, pos: 0, end: 0 }).some((r) => unescRef(r.text).trim() === d.name.trim()));
       defs.splice(k, 1);
       removed = { def: d, at: k };
       if (editing === k) close(); else if (editing !== null && editing > k) editing--;
@@ -139,9 +141,10 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
     const d = current();
     fillTriggers();
     if (!d.formula.trim()) { showError(null); prev.innerHTML = `<p class="muted">Type a formula to see its first values here.</p>`; return; }
-    try { parseFormula(d.formula); } catch (e) {
-      if (e instanceof FormulaError) { showError(errorText(d.formula, e)); prev.innerHTML = ""; return; }
-      throw e;
+    try { checkFormula(d.formula); } catch (e) {
+      showError(e instanceof FormulaError ? errorText(d.formula, e) : `Formula: this formula could not be checked: ${(e as Error)?.message ?? String(e)}`);
+      prev.innerHTML = "";
+      return;
     }
     const others = defs.filter((_, k) => k !== editing).map((x) => x.name.trim());
     const np = d.name ? nameProblem(d.name, others) : null;
@@ -155,8 +158,8 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
   function fillTriggers(): void {
     const ast = safeParse(formula.value);
     const refs = ast ? refsOf(ast) : [];
-    $("calcTrigList").innerHTML = refs.map((r) => `<option value="${esc(refText(r.text))}"></option>`).join("");
-    trigger.placeholder = refs.length ? `${refText(refs[0].text)} (the first signal in the formula)` : "the first signal in the formula";
+    $("calcTrigList").innerHTML = refs.map((r) => `<option value="${esc(`[${r.text}]`)}"></option>`).join("");
+    trigger.placeholder = refs.length ? `[${refs[0].text}] (the first signal in the formula)` : "the first signal in the formula";
   }
 
   const num = (v: number) => v.toLocaleString("en-GB", { maximumSignificantDigits: 10 });
@@ -197,9 +200,10 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
     const others = defs.filter((_, k) => k !== editing).map((x) => x.name.trim());
     const np = nameProblem(d.name, others);
     if (np) { showError(`Name: ${np}`); name.focus(); return; }
-    try { parseFormula(d.formula); } catch (e) {
-      if (e instanceof FormulaError) { showError(errorText(d.formula, e)); formula.focus(); return; }
-      throw e;
+    try { checkFormula(d.formula); } catch (e) {
+      showError(e instanceof FormulaError ? errorText(d.formula, e) : `Formula: this formula could not be checked: ${(e as Error)?.message ?? String(e)}`);
+      formula.focus();
+      return;
     }
     const isNew = editing === null || editing < 0;
     const old = isNew ? null : defs[editing!];
@@ -220,7 +224,7 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
   }
 
   function refFor(e: SigEntry): string {
-    return e.msg.file === CALC_FILE ? refText(e.sig.name) : refText(resolver.shortest(e.msg, e.sig.name));
+    return e.msg.file === CALC_FILE ? refText(e.sig.name) : `[${resolver.shortest(e.msg, e.sig.name)}]`;
   }
 
   function insert(e: SigEntry): void {
@@ -248,11 +252,10 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
   /** Looks for an unclosed "[" before the cursor: its text becomes the picker's search. */
   function findPartial(): void {
     const c = formula.selectionStart ?? 0;
-    const before = formula.value.slice(0, c);
-    const i = before.lastIndexOf("[");
-    if (i >= 0 && !before.slice(i).includes("]")) {
+    const i = openRefAt(formula.value, c);
+    if (i !== null) {
       partial = i;
-      const q = before.slice(i + 1).replace(/@.*$/, "").replace(/\./g, " ");
+      const q = splitRef(formula.value.slice(i + 1, c)).body.replace(/\./g, " ");
       if (search.value !== q) { search.value = q; renderPick(); }
     } else partial = null;
   }
@@ -293,7 +296,7 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
   search.addEventListener("input", renderPick);
   onCatalogue(() => {
     const cat = catalogueOf();
-    resolver = new Resolver(cat.messages, defs.map((d) => d.name.trim()));
+    resolver = new Resolver(cat.messages, defs.map((d) => d.name.trim()), timelineOf().files);
     if (editing !== null) renderPick();
   });
 
@@ -317,10 +320,14 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
     try { text = await file.text(); } catch (e) { say(`${file.name} could not be read: ${(e as Error).message}`); return; }
     const r = parseCalcFile(text);
     if (!r.defs) { say(`${file.name}: ${r.errors.join(" ")}`); return; }
+    // A loaded signal replaces one already in the list with the same name; two with one name in the file are both
+    // added (the second is listed with its error, as the load reports).
     let replaced = 0;
+    const had = defs.length;
+    const taken = new Set<number>();
     for (const d of r.defs) {
-      const k = defs.findIndex((x) => x.name.trim() === d.name.trim());
-      if (k >= 0) { defs[k] = d; replaced++; } else defs.push(d);
+      const k = defs.findIndex((x, j) => j < had && !taken.has(j) && x.name.trim() === d.name.trim());
+      if (k >= 0) { defs[k] = d; taken.add(k); replaced++; } else defs.push(d);
     }
     close();
     send();
@@ -332,7 +339,7 @@ export function initCalc(app: App, requestCatalogue: () => void, changed: () => 
   return {
     onMessage(m) {
       if (m.type === "catalogue") {
-        status = new Map(m.calc.map((c) => [c.name.trim(), c]));
+        status = m.calc;
         renderList();
         return;
       }

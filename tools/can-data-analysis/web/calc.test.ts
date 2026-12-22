@@ -54,12 +54,13 @@ test("parser: numbers, references, functions", () => {
   assert.equal(P("0x1F + 0b101 + .5 + 1e-3 + 2.5E+2"), "((((31 + 5) + 0.5) + 0.001) + 250)");
   assert.equal(P("pi"), String(Math.PI));
   assert.equal(P("[EEC1 SA 0x00.Engine Speed] * 2"), "([EEC1 SA 0x00.Engine Speed] * 2)");
-  assert.equal(P("[a\\]b\\\\c]"), "[a]b\\c]");
+  // the tree keeps a reference as written (escapes and all); calc.ts undoes them once the "@" is found
+  assert.equal(P("[a\\]b\\\\c]"), "[a\\]b\\\\c]");
   assert.equal(P("if([a]>0, max([b], 1, 2), -1)"), "if(([a] > 0), max([b], 1, 2), (- 1))");
   assert.equal(P("movavg([a], 0.5 * 2)"), "movavg([a], (0.5 * 2))");
   assert.deepEqual(refsOf(parseFormula("[b] + [a] * [b]")).map((r) => [r.text, r.pos, r.end]), [["b", 0, 3], ["a", 6, 9]]);
   assert.equal(refText("x]y\\z"), "[x\\]y\\\\z]");
-  assert.equal(P(refText("x]y\\z")), "[x]y\\z]");
+  assert.equal(P(refText("x]y\\z")), "[x\\]y\\\\z]");
 });
 
 test("parser: errors give the position of the problem", () => {
@@ -238,9 +239,10 @@ test("deriv: backward difference per second; NA at the first sample, at equal ti
 test("integral: previous-value rectangles from the first known sample; NA from an NA on", () => {
   // trigger at 0..5 s; x unknown at 0 s (no sample yet), 2 at 1 s, 4 at 2 s, 4 at 3.5 s, NA at 4 s, 1 at 5 s
   const x = ev("integral([x])", { x: [[0.5, 1, 2, 3.5, 4, 5], [7, 2, 4, 4, NaN, 1]] }, [0, 1, 2, 3.5, 4, 5]);
-  // 0 s: NA (no sample); 1 s: start, 0; 2 s: 0 + 2*1 = 2; 3.5 s: 2 + 4*1.5 = 8; 4 s: x NA -> NA; 5 s: NA (total unknown)
-  assert.deepEqual(x.v, [NaN, 0, 2, 8, NaN, NaN]);
-  assert.deepEqual(x.r, [NA_NOSAMPLE, 0, 0, 0, NA_INPUT, NA_INTEGRAL]);
+  // 0 s: NA (no sample); 1 s: start, 0; 2 s: 0 + 2*1 = 2; 3.5 s: 2 + 4*1.5 = 8; 4 s: 8 + 4*0.5 = 10 (x is NA at 4 s, but
+  // the rectangle up to 4 s uses the value before it); 5 s: NA (the rectangle from 4 s would need the NA value)
+  assert.deepEqual(x.v, [NaN, 0, 2, 8, 10, NaN]);
+  assert.deepEqual(x.r, [NA_NOSAMPLE, 0, 0, 0, 0, NA_INTEGRAL]);
   // the rectangle uses the value before the step, not after: 0 to 1 s at value 10 gives 10, whatever the value at 1 s
   assert.deepEqual(ev("integral([x])", { x: [[0, 1, 3], [10, 1000, 0]] }, "x").v, [0, 10, 2010]);
 });
@@ -384,7 +386,7 @@ function brute(n: Node, T: number[], ins: Record<string, EvalInput>, trig: strin
             if (s < 0 || k < s) { out.push(A[0][k]); continue; }
             let bad = -1;
             for (let j = s; j <= k; j++) if (A[0][j].r) { bad = j; break; }
-            if (bad >= 0) { out.push(bad === k ? A[0][k] : NA(NA_INTEGRAL)); continue; }
+            if (bad >= 0 && bad < k) { out.push(NA(NA_INTEGRAL)); continue; } // the total at the NA sample itself is known
             let tot = 0;
             for (let j = s + 1; j <= k; j++) tot += A[0][j - 1].v * ((T[j] - T[j - 1]) / 1e9);
             out.push(ok(tot));
@@ -527,7 +529,7 @@ test("names of calculated signals", () => {
   assert.match(nameProblem("dup", ["dup"])!, /already/);
   assert.ok(isCalcRef(calcRef("x")) && !isCalcRef({ ...calcRef("x"), file: 0 }));
   assert.deepEqual(calcMessage([{ name: "n", unit: "u", formula: "1", trigger: "" }]).signals.map((s) => [s.name, s.unit, s.comment]), [["n", "u", "1"]]);
-  assert.equal(triggerText(" [a\\]b] "), "a]b");
+  assert.equal(triggerText(" [a\\]b] "), "a\\]b"); // as written, as in a formula
   assert.equal(triggerText("Engine.Speed@1"), "Engine.Speed@1");
 });
 
@@ -594,9 +596,9 @@ test("working out calculated signals that use each other, with decoded inputs", 
   // Power at 0 s: speed has no sample yet; at 1 s: 40 * 9549 / 9549 = 40; 2 s: NA (torque NA); 3 s: 80 * 2 = 160
   assert.deepEqual([...out.get("Power")!.series!.v], [NaN, 40, NaN, 160]);
   assert.deepEqual(out.get("Power")!.na, [[NA_NOSAMPLE, 1], [NA_INPUT, 1]]);
-  // Energy: starts at 1 s (0); 2 s: Power NA -> NA; 3 s: NA (total not known); the reason of the NA input passes through
-  assert.deepEqual([...out.get("Energy")!.series!.v], [NaN, 0, NaN, NaN]);
-  assert.deepEqual([...out.get("Energy")!.reasons!], [NA_NOSAMPLE, 0, NA_INPUT, NA_INTEGRAL]);
+  // Energy: starts at 1 s (0); 2 s: 0 + 40 * 1 = 40 (Power is NA at 2 s, but the step up to 2 s uses 40); 3 s: NA
+  assert.deepEqual([...out.get("Energy")!.series!.v], [NaN, 0, 40, NaN]);
+  assert.deepEqual([...out.get("Energy")!.reasons!], [NA_NOSAMPLE, 0, 0, NA_INTEGRAL]);
   const s = out.get("Power")!.series!;
   assert.equal(s.unit, "kW");
   assert.equal(s.formula, "[Torque2] * [Engine.Speed@2] / 9549");

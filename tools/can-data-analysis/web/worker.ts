@@ -51,7 +51,7 @@ import { TOOL_VERSION } from "./version.ts";
 import { compileSearch, searchRange, EVENT_WORD } from "./search.ts";
 import type { CompiledSearch, SearchSpec } from "./search.ts";
 import { lastAtOrBefore } from "./goto.ts";
-import { Resolver, compileAll, evaluateCalcs, decodedNeeds, calcNeeds, calcMessage, isCalcRef, targetText } from "./calc.ts";
+import { Resolver, compileList, evaluateCalcs, decodedNeeds, calcNeeds, calcMessage, isCalcRef, targetText } from "./calc.ts";
 import type { CalcDef, CalcError, CalcOut, Compiled, Decoded } from "./calc.ts";
 
 // ---------------------------------------------------------------- messages
@@ -1019,14 +1019,14 @@ function signalFiles(list: OpenFile[], shifts: number[]): SignalFile[] {
 let calcDefs: CalcDef[] = [];
 
 /** The definitions compiled against what the open files' frames match now. */
-function compileCalcs(sf: SignalFile[], defs = calcDefs): Map<string, Compiled> {
-  const cat = catalogue(sf);
-  return compileAll(defs, new Resolver(cat.messages, defs.map((d) => d.name.trim())));
+function compileCalcs(sf: SignalFile[], defs = calcDefs, cat = catalogue(sf)): { byName: Map<string, Compiled>; list: Compiled[] } {
+  return compileList(defs, new Resolver(cat.messages, defs.map((d) => d.name.trim()), sf.map((f) => ({ fileId: f.fileId, name: f.name }))));
 }
 
-function calcStatus(compiled: Map<string, Compiled>): CalcStatus[] {
-  return [...compiled.values()].map((c) => ({
-    name: c.def.name, error: c.error, trigger: c.trigger ? targetText(c.trigger) : "", inputs: c.inputs.map(targetText),
+/** One status per definition, in the list's order (the page matches them by place and name). */
+function calcStatus(list: Compiled[]): CalcStatus[] {
+  return list.map((c) => ({
+    name: c.name, error: c.error, trigger: c.trigger ? targetText(c.trigger) : "", inputs: c.inputs.map(targetText),
   }));
 }
 
@@ -1038,7 +1038,7 @@ function runCalcs(names: string[], compiled: Map<string, Compiled>, sf: SignalFi
   for (const f of sf) for (const o of decodeSeries(f, need)) got.set(o.ref, o);
   for (const r of need) {
     const o = got.get(r);
-    decoded.set(refKey(r), o ? { series: o.series, note: o.note } : { series: null, note: "the file is no longer open" });
+    decoded.set(refKey(r), o ? { series: o.series, note: o.note, frames: o.frames } : { series: null, note: "the file is no longer open" });
   }
   return evaluateCalcs(names, compiled, decoded);
 }
@@ -1054,7 +1054,7 @@ function seriesFor(refs: SigRef[], offsets: Record<number, number>): { out: Seri
   const calcRefs = refs.filter(isCalcRef);
   let compiled: Map<string, Compiled> | null = null, calcs: Map<string, CalcOut> | null = null;
   if (calcRefs.length) {
-    compiled = compileCalcs(sf);
+    compiled = compileCalcs(sf).byName;
     calcs = runCalcs(calcRefs.map((r) => r.signal), compiled, sf);
     for (const r of calcRefs) {
       const c = calcs.get(r.signal);
@@ -1075,7 +1075,7 @@ function runCalcTest(m: Extract<ToWorker, { type: "calcTest" }>): CalcTestOut {
   const sf = signalFiles(list, shifts);
   const defs = calcDefs.filter((d) => d.name.trim() !== (m.replaces ?? "").trim() && d.name.trim() !== m.def.name.trim());
   defs.push(m.def);
-  const compiled = compileCalcs(sf, defs);
+  const compiled = compileCalcs(sf, defs).byName;
   const name = m.def.name.trim();
   const c = compiled.get(name);
   const base: CalcTestOut = { name, error: c?.error ?? null, trigger: c?.trigger ? targetText(c.trigger) : "", inputs: c?.inputs.map(targetText) ?? [], n: 0, na: [], first: [], firstKnown: [], min: null, max: null, ms: 0, timeline: tl };
@@ -1419,9 +1419,13 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
       const { list, shifts, tl } = timeline(m.offsets);
       const sf = signalFiles(list, shifts);
       const cat = catalogue(sf);
-      const compiled = compileAll(calcDefs, new Resolver(cat.messages, calcDefs.map((d) => d.name.trim())));
-      if (calcDefs.length) cat.messages.push(calcMessage(calcDefs.filter((d, k) => d.name.trim() && calcDefs.findIndex((e) => e.name.trim() === d.name.trim()) === k)));
-      post({ type: "catalogue", qid: m.qid, cat, timeline: tl, calc: calcStatus(compiled) });
+      // One definition that cannot be checked must never keep the signal lists from updating.
+      let calc: CalcStatus[];
+      try { calc = calcStatus(compileCalcs(sf, calcDefs, cat).list); } catch (e) {
+        calc = calcDefs.map((d) => ({ name: d.name.trim(), error: { message: `The calculated signals could not be checked: ${(e as Error)?.message ?? String(e)}`, where: "formula" }, trigger: "", inputs: [] }));
+      }
+      if (calcDefs.length) cat.messages.push(calcMessage(calcDefs));
+      post({ type: "catalogue", qid: m.qid, cat, timeline: tl, calc });
       break;
     }
     case "calcDefs":

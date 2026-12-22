@@ -1182,6 +1182,43 @@ checked is that the interpreter follows them.
   out by hand: 87 km/h × 2 = 174), edited (the plot followed), exported to CSV and XLSX (the about block lists formula,
   trigger and inputs), saved in a project and loaded in a fresh page with the files opened again; no console errors,
   no requests to other sites. Phone width (390 px): usable in one column.
+- **Independent check (22 Dec 2026, snapshot e5927cc, `check-calc.md`):** a separate session wrote its own tokenizer,
+  parser and vectorised reference from the methods page (numpy `searchsorted`, `math.fsum`) and ran 1,500 random
+  formulas (block sizes 4096 and 7) and 39 hand-worked edge cases. No wrong value from ordinary data; 14 findings, all
+  fixed. Each fix has a test in `calc-check.test.ts` named after the finding ("check C1: ..." to "check C14: ..."),
+  and every one of them was run on the checked code (`git archive HEAD`) and failed there.
+
+  | # | Finding | Fix |
+  |---|---|---|
+  | C1 | two frames of one message with one time stamp were mixed (`[M.b] − 10·[M.a]` gave −10) | inputs from the trigger's own message read from the trigger's frame (DECISIONS) |
+  | C2 | 1,000 brackets or a 6,000-term sum overflowed the stack; the worker's signal list stopped | nesting limit 100, tree depth 1,000, FormulaError with a position; compileList never throws; the catalogue catches |
+  | C3 | `constructor(1)`, `toString(1)` parsed | `funcOf` with `Object.hasOwn` |
+  | C4 | `movavg(x, 0)` saved, error without a column | `checkFormula`: compile's checks are FormulaErrors at the argument |
+  | C5 | file `trace[1]@x.asc`, long names with "[", same-named files could not be written; the picker wrote text that did not parse | escapes `\[ \] \@`, split at the first unescaped "@", `file#n` (DECISIONS) |
+  | C6 | duplicate, " X " or "A.a" names from files: wrong status, a hidden decoded signal | names trimmed and checked on load, status per place, unusable names out of the Resolver and the catalogue |
+  | C7 | movavg NA for ever after an overflow of its running sum | sum worked out again from the window; mean as Σ x/n when the sum overflows |
+  | C8 | `atan2(-[y], [x])` gave −π for y = 0 | y + 0 |
+  | C9 | `!0+1` was 0 | `!` at unary precedence (DECISIONS) |
+  | C10 | the integral was NA at the first NA sample, where it is known | known there, NA from the next sample |
+  | C11 | 0/1 and whole-number results allowed linear fill | kind from the formula: one-bit or integer-coded |
+  | C12 | "samples put in time order" note of an input lost | passed on to the calculated signal's note |
+  | C13 | U+2212 in the tab's own help rejected; NBSP rejected invisibly; lone surrogates in messages | accepted; whole code point and U+ number named; columns by code point |
+  | C14 | `movavg([a], 1e6)` on 10 M samples used +320 MB to give NA | nothing kept when the window is longer than the data; delay keeps only samples it can use |
+
+  Re-runs on the fixed code (the checker's scripts in a copy with their imports pointed at the working tree):
+  `deep.ts` every deep or long case a FormulaError (was RangeError from 1,000 brackets, 5,000 signs, 10,000 terms);
+  `deep2.ts` compileAll returns for 3,000 to 10,000 terms (10,000 threw); `probe1.ts` `!0+1` = 2, `1 + !0` = 2,
+  `atan2(-0,-1)` = π, the five built-in object names "Unknown function", the five windows FormulaErrors with columns
+  9 to 11, `1−2` = −1, NBSP accepted, "😀 (U+1F600)"; `resolver.ts` (picker text in brackets) every signal's text
+  parses and resolves to it, including `trace[1]@x.asc` and both `drive.asc` files (`#1`, `#2`), and the suggestions
+  parse; `deps.ts` "A.a" no longer hides the decoded A.a; `space.ts` catalogue name "X"; `mavg.ts` 1.7e308 case
+  NaN NaN 8.5e307 1 1 1 (was NaN throughout); `perf.ts` `movavg([a], 1e6)` +3 MB, 138 ms (was +319 MB, 476 ms),
+  others unchanged in time; the same-frame case through `evaluateCalcs` with frame numbers: `[M.b] − 10·[M.a]` =
+  0, 0, 0, 0 (was 0, −10, 0, 0), `[M.a] − [M 0x001.a]` 0 throughout (`movavg([M.a], 1)` still 1 then 1.5 at one
+  instant: two samples, as documented). The 1,500 random formulas and 39 edge cases against the checker's reference:
+  the differences are only the two rules changed on purpose (`!`, the integral at an NA sample); with its reference
+  changed for those two rules, 0 differences apart from the kinds it had accepted (a number straight against a word
+  such as `2and`, an error; `[c] % cos(...)` with c up to 2^40, a 1-ulp cosine difference magnified by fmod).
 - **Not yet checked:** in browsers other than Chromium; against another program's calculated channels (for example a
   Vector or PEAK tool) on a real log; on files larger than the memory budget (phase 9).
 
