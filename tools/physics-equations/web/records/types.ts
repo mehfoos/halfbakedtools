@@ -95,7 +95,8 @@ export type ApproxOf = { id: string; when: string; ref: string; where: string };
 /** Each absent part is shown as "Not yet checked". */
 export type Checks = {
   reread?: { by: string; date: string };
-  second?: { ref: string; where: string; date: string };
+  second?: { ref: string; where: string; date: string }; // a second, independent source states the same equation
+  unconfirmed?: { ref: string; text: string; date: string }; // a second source was read, and has only part of it or nothing
 };
 
 export type Family = {

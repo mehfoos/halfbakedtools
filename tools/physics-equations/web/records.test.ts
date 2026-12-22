@@ -50,7 +50,8 @@ test("every symbol in every formula is explained, and nothing unused is listed",
 
 test("the links from fundamentals outward have no loops", () => {
   for (const e of ENTRIES) assert.ok(depthOf(e.id, E) >= 0);
-  assert.equal(depthOf("velocity", E), 0);
+  assert.equal(depthOf("average-velocity", E), 0);
+  assert.equal(depthOf("velocity", E), 1, "velocity is the limit of the average velocity");
   assert.equal(depthOf("kinetic-energy", E), depthOf("kinetic-energy-relativistic", E) + 1, "an approximation is one step after its general form");
 });
 

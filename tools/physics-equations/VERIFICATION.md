@@ -11,7 +11,9 @@ has read the entries line by line.
 | Equation numbers | 19 of 19 agree with a count of the numbered equations in each chapter; the source files do not print the numbers. 13.2, 13.3 and volume 3's 5.8 to 5.11 also seen on openstax.org through a page reader that summarises | as above | 2026-12-21 |
 | Common values of quantities (`records/quantities.ts`) | Read twice | Volume 1, sections 5.4, 13.2, 13.3 and Appendix D; CODATA 2022 | 2026-12-21 |
 | Constants G and c, electron mass, standard gravity | Read twice, both times through a page reader, not the raw file | NIST, CODATA 2022 `allascii.txt` | 2026-12-21 |
-| Every entry against a second, independent source | Not yet checked | – | – |
+| 85 entries of the second batch: motion, forces, orbits, energy, collisions, rotation, elasticity, fluids, relativity | Read twice; corrections below made | Volume 1, chapters 3 to 14, and volume 3, sections 5.3 to 5.9, same commit. Figures are not in the text read, except that for the solid sphere's moment of inertia, which the first reader looked at | 2026-12-22 |
+| Common values added with them (`quantities-*.ts`) | Read twice | Volume 1, tables and examples named beside each value | 2026-12-22 |
+| Every entry against a second, independent source (`second-source.ts`) | 60 agree, 23 only in part, 22 not found, 0 differ | B. Crowell, *Simple Nature*, LaTeX source of 5 May 2025 | 2026-12-22 |
 | Graph line colours (Okabe-Ito) | All six values agree | R's `colorstuff.R`, commit 03fb944 | 2026-12-21 |
 | Subject colours (ColorBrewer Set3, 12 classes) | All twelve values agree | axismaps/colorbrewer `export/colorbrewer.js` | 2026-12-21 |
 
@@ -34,6 +36,26 @@ No formula, sign, power, equation number, section or example value was wrong. Co
 - **Conservation of energy under gravity**: its first condition now says what the source says about conservative forces.
 - **G** is shown with the final zero CODATA prints. The Moon's g has a note: the source uses 1.62 and, later, 1.67 m/s².
 
-Known gaps in the links, for when their entries exist: average velocity (volume 1, 3.3); relativistic momentum (volume
-3, 5.8); potential energy and conservation of energy (volume 1, chapter 8), which the two energy entries of gravitation
-rest on in the source.
+The gaps in the links listed here on 21 December (average velocity, relativistic momentum, potential energy and
+conservation of energy) were closed on 22 December, when those entries were added.
+
+## Second batch (22 Dec 2026)
+
+**Second reading.** No formula, sign, factor, equation number or example value was wrong. Corrected: centripetal
+acceleration from angular velocity was limited to constant speed, which the source does not require; average power said
+"only if" where the source says "if"; the rod's moment of inertia grows fourfold with length only for the same mass; the
+places named for two common values and the wording on elastic springs. Left as they are, as judgement calls: conservation of
+mechanical energy and of angular momentum are tagged Derived because the source derives them, though it also calls them
+laws; the parallel-axis theorem and the solid sphere's moment of inertia are tagged Derived though the source only states
+them; the Schwarzschild radius is tagged Definition, and its page says the source gives it without a derivation.
+
+**Second source.** "Agrees" means the book states the same relation between the same quantities, as an equation or in plain
+words, or in a form that becomes the entry's by renaming or one line of algebra, with no conflicting condition. Text its
+source switches off for this edition does not count. An AI model made the comparison; a second one looked over all 60
+agreements, checked that the quoted formulas stand at the lines given, and moved two (constant angular acceleration, which the book leaves
+to an analogy) to "in part".
+
+**Slips the first readers noticed in the sources**, none of them copied: volume 1, 9.6 prints 4.64 × 10⁶ m for the Earth-Moon centre of mass
+where its numbers give 4.65; 9.2 prints 3.33 × 10¹² N where they give 3.34; 14.5 prints 25.5 m/s where they give 25.4;
+6.3 prints tan 31.0° as 0.6009 and then 0.609; 4.4 prints 134.0 cm/s where its inputs give 134.2; volume 3, 5.6 has "+ u" for "+ v" in the
+Galilean formula. *Simple Nature*'s summary prints U = −dF/dx for F = −dU/dx.

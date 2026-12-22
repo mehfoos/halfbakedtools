@@ -29,7 +29,7 @@ const UNITS: Record<string, Def> = {
   F: si(dimDiv(COULOMB, VOLT), "F"), T: si(dimDiv(WEBER, dimPow(LEN, 2)), "T"), Wb: si(WEBER, "Wb"),
   H: si(dimDiv(WEBER, CUR), "H"), rad: mk(DIMLESS, 1, "rad", false), sr: mk(DIMLESS, 1, "sr", false),
   min: mk(TIME, 60, "min", false), h: mk(TIME, 3600, "h", false), d: mk(TIME, 86400, "d", false),
-  deg: mk(DIMLESS, Math.PI / 180, "°", false), L: mk(dimPow(LEN, 3), 1e-3, "L", true),
+  deg: mk(DIMLESS, Math.PI / 180, "°", false), rev: mk(DIMLESS, 2 * Math.PI, "rev", false), L: mk(dimPow(LEN, 3), 1e-3, "L", true),
   t: mk(MASS, 1000, "t", false), eV: mk(JOULE, 1.602176634e-19, "eV", true),
   bar: mk(dimDiv(NEWTON, dimPow(LEN, 2)), 1e5, "bar", true),
   atm: mk(dimDiv(NEWTON, dimPow(LEN, 2)), 101325, "atm", false), au: mk(LEN, 149597870700, "au", false),

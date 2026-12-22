@@ -23,14 +23,15 @@ const names = checksOf(ENTRIES[0], r).map((c) => c.name);
 const tally = names.map((name) => {
   const got = ENTRIES.map((e) => checksOf(e, r).find((c) => c.name === name)!.state);
   const n = (s: string) => got.filter((x) => x === s).length;
-  return { name, pass: n("pass"), fail: n("fail"), todo: n("todo"), na: n("na") };
+  return { name, pass: n("pass"), fail: n("fail"), todo: n("todo"), gap: n("gap"), na: n("na") };
 });
+const second = tally.find((t) => t.name === "Second source")!;
 const what: Record<string, string> = {
   "Dimensions": "Both sides of the formula, and every pair of terms added together, have the same dimensions when each symbol is given the SI unit of its quantity.",
   "Source's worked example": "The calculator, given the source's numbers and the source's own rounded constants, gives the source's answer to the number of figures the source prints.",
   "Round trip": "Starting from the example's answer, solving for each other symbol in turn gives back the number it started with, to one part in a million.",
   "Limit": "Where a fuller and a simple version exist, their difference shrinks steadily as the conditions approach those of the simple version.",
-  "Second source": "The formula and its conditions agree with a second source that is independent of the first.",
+  "Second source": "The same relation is stated by a second textbook, written independently of the first. \"Not confirmed\" means that book has only a part or a special case of it, or does not have it at all.",
   "Second reading": "Someone other than the first reader has read the whole entry against the source again. So far both readers have been AI models.",
 };
 const katex = JSON.parse(readFileSync(join(process.cwd(), "node_modules/katex/package.json"), "utf8")) as { version: string; license: string };
@@ -98,11 +99,12 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
   <h2>What has been checked</h2>
   <p>Every page shows the result of six checks. The first four are worked out by the site each time it is built, and the build stops if one fails.</p>
   <div class="table-scroll"><table>
-    <thead><tr><th scope="col">Check</th><th scope="col">What it means</th><th scope="col" class="num">Pass</th><th scope="col" class="num">Not yet checked</th><th scope="col" class="num">Does not apply</th></tr></thead>
-    <tbody>{tally.map((t) => <tr><th scope="row">{t.name}</th><td>{what[t.name]}</td><td class="num">{t.pass}</td><td class="num">{t.todo}</td><td class="num">{t.na}</td></tr>)}</tbody>
+    <thead><tr><th scope="col">Check</th><th scope="col">What it means</th><th scope="col" class="num">Pass</th><th scope="col" class="num">Not yet checked</th><th scope="col" class="num">Not confirmed</th><th scope="col" class="num">Does not apply</th></tr></thead>
+    <tbody>{tally.map((t) => <tr><th scope="row">{t.name}</th><td>{what[t.name]}</td><td class="num">{t.pass}</td><td class="num">{t.todo}</td><td class="num">{t.gap}</td><td class="num">{t.na}</td></tr>)}</tbody>
   </table></div>
-  <p>The second reading, on 21 December 2026, found no wrong formula or example value. It did find a missing condition (that the formula for gravity from Earth's mass does not hold inside Earth) and several links and notes to correct. All were corrected. The list is in the tool's <a href="https://github.com/mehfoos/halfbakedtools/blob/main/tools/physics-equations/VERIFICATION.md">verification log</a>.</p>
-  <Caveat kind="unverified">No entry has been compared with a second, independent source yet, and no person has read the entries against the source line by line.</Caveat>
+  <p>The second source is B. Crowell's <em>Simple Nature</em> <Fragment set:html={cite("crowell-sn")} />. The comparison, on 22 December 2026, found no entry whose formula or conditions contradict it. {second.pass} of the {ENTRIES.length} equations are stated there too. {second.gap} are there only in part or not at all, and each of their pages says which.</p>
+  <p>The second readings, on 21 and 22 December 2026, found no wrong formula or example value. They did find two conditions to correct (the formula for gravity from Earth's mass does not hold inside Earth; centripetal acceleration is not limited to constant speed) and several links and notes. All were corrected. The list is in the tool's <a href="https://github.com/mehfoos/halfbakedtools/blob/main/tools/physics-equations/VERIFICATION.md">verification log</a>.</p>
+  <Caveat kind="unverified">Both readings and the comparison with the second source were made by AI models. No person has read the entries against the sources line by line.</Caveat>
 
   <h2>Limitations</h2>
   <ul class="prose">
@@ -112,5 +114,5 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
   </ul>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>21 December 2026:</strong> first version.</li></ul>
+  <ul class="prose small"><li><strong>22 December 2026:</strong> the rest of mechanics, more of special relativity, and a comparison with a second source.</li><li><strong>21 December 2026:</strong> first version.</li></ul>
 </ToolLayout>

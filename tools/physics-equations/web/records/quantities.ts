@@ -3,7 +3,7 @@ import type { Quantity, UnitChoice } from "./types.ts";
 
 const C_LIGHT = 299792458; // m/s, exact (constants.ts)
 const LENGTH_UNITS: UnitChoice[] = ["m", "km", "cm", "mm"];
-const SPEED_UNITS: UnitChoice[] = ["m/s", "km/s", "km/h", { label: "c", factor: C_LIGHT, note: "as a fraction of the speed of light" }];
+const SPEED_UNITS: UnitChoice[] = ["m/s", "km/s", "km/h", "km/min", { label: "c", factor: C_LIGHT, note: "as a fraction of the speed of light" }];
 const ENERGY_UNITS: UnitChoice[] = ["J", "kJ", "MJ", "eV", "keV", "MeV"];
 
 export const QUANTITIES: Quantity[] = [
@@ -102,7 +102,7 @@ export const QUANTITIES: Quantity[] = [
     refValues: [],
   },
   {
-    id: "angle", name: "Angle", symbol: "theta", si: "rad", units: ["rad", "deg"],
+    id: "angle", name: "Angle", symbol: "theta", si: "rad", units: ["rad", "deg", "rev"],
     plain: "The opening between two directions. Formulas use radians; the calculator also takes degrees.",
     aka: [],
     otherSymbols: [],

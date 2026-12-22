@@ -6,27 +6,31 @@ Pure mathematics is left out.
 
 ## Status and next (22 Dec 2026)
 
-- **First version live since 21 Dec 2026, on the owner's OK of a rendered preview:** 20 entries (mechanics, gravitation, special
-  relativity), contents in four orders, a page per equation and per quantity, the map with four views, methods page.
-- **Checks:** each entry read against its source twice, the second time by an AI model that had not made the records
-  (findings and corrections in `VERIFICATION.md`). No entry compared with a second source yet. Browser checks were in
-  headless Chrome only; no real phone, Safari, Firefox or screen reader.
-- **Sources:** the owner's copies of all five are filed (22 Dec 2026).
+- **First version live since 21 Dec 2026, on the owner's OK of a rendered preview** (20 entries). **Second batch, 22 Dec 2026:**
+  85 more, so 105 in all: the rest of mechanics (average and circular motion, projectiles, Newton's third law, friction,
+  springs, drag, energy, momentum and collisions, rotation, solids, fluids, orbits) and more of special relativity.
+- **Checks:** each entry read against its source twice, the second time by an AI model that had not made the records, and
+  compared with a second textbook, Crowell's *Simple Nature*: 60 agree, 23 are there only in part, 22 are not there, none
+  differs (`VERIFICATION.md`, `web/records/second-source.ts`). Browser checks were in headless Chrome only; no real phone,
+  Safari, Firefox or screen reader.
+- **Sources:** the owner's copies of all sources in `references.json` are filed.
 - **Next steps:**
-  1. Grow by subject, fundamentals first: finish mechanics (average velocity, circular motion, Newton's other laws,
-     potential energy and energy conservation, momentum conservation, relativistic momentum, rotation), then
-     oscillations and waves, thermodynamics, electricity and magnetism. Each batch: a second reading, and a second source.
-  2. Decide the map once real links show their shape: which views stay, and how starting points are ringed (D14).
-  3. Widen the numeric search beyond 10^12 before adding an equation that needs it for large numbers (`solve.ts`).
-  4. Later: material and engineering data tables (D12), numerical solving of simple time-dependent cases (D4).
+  1. Grow by subject: oscillations and waves (volume 1, chapters 15 to 17), thermodynamics, then electricity and magnetism
+     (volume 2, already filed). Each batch: a second reading, and the second source.
+  2. A second source for the 45 entries *Simple Nature* does not confirm (elasticity, viscosity, rocket, banked curve).
+  3. Decide the map: which views stay, and how starting points are ringed (D14). It opens grouped by topic while there are
+     fewer than four subjects.
+  4. Widen the numeric search beyond 10^12 before adding an equation that needs it for large numbers (`solve.ts`).
+  5. Later: material and engineering data tables (D12), numerical solving of simple time-dependent cases (D4).
 
 ## Files
 
 - `tool.json`: name, summary, order, topic, status label and pages. `pages/[id].astro` makes a page for every entry,
   `pages/quantity-[id].astro` one for every quantity.
 - `references.json`: the sources, in citation order. Records cite them by id.
-- `web/records/`: the records. `types.ts` (their shape), `mechanics.ts` and `relativity.ts` (entries, one file per
-  subject), `quantities.ts`, `constants.ts`, `families.ts` (simple and fuller versions compared), `subjects.ts`,
+- `web/records/`: the records. `types.ts` (their shape), the entries (`mechanics.ts`, `motion.ts`, `forces.ts`, `orbits.ts`,
+  `energy.ts`, `collisions.ts`, `rotation.ts`, `elasticity.ts`, `fluids.ts`, `relativity.ts`), `quantities*.ts`,
+  `second-source.ts` (the comparison with the second source), `constants.ts`, `families.ts` (simple and fuller versions compared), `subjects.ts`,
   `readings.ts` (who read a batch a second time). `web/records.ts` gathers them.
 - Engine, all pure: `expr.ts` (formula language), `units.ts`, `dim.ts` (dimensions), `solve.ts` (rearranging and numeric
   search), `print.ts` (TeX, MathML, numbers), `plot.ts` (graph as SVG), `model.ts` (links, tags, calculator form),

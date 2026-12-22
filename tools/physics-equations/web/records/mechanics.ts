@@ -22,7 +22,7 @@ export const MECHANICS: Entry[] = [
     },
     constants: [],
     assumptions: [STRAIGHT, "Position is a continuous function of time."],
-    from: [],
+    from: [{ id: "average-velocity", how: "It is the limit of the average velocity as the time between the two moments shrinks towards zero." }],
     solved: [
       { entry: "position-constant-acceleration", when: "Constant acceleration: position at a given time" },
       { entry: "velocity-position-constant-acceleration", when: "Constant acceleration: velocity at a given position" },
@@ -42,7 +42,10 @@ export const MECHANICS: Entry[] = [
     },
     constants: [],
     assumptions: [STRAIGHT],
-    from: [{ id: "velocity", how: "It is defined from velocity in the same way that velocity is defined from position." }],
+    from: [
+      { id: "average-acceleration", how: "It is the limit of the average acceleration as the time between the two moments shrinks towards zero." },
+      { id: "velocity", how: "It is defined from velocity in the same way that velocity is defined from position." },
+    ],
     solved: [{ entry: "velocity-constant-acceleration", when: "Constant acceleration: velocity at a given time" }],
     source: { ref: "openstax-up1", section: "3.3 Average and Instantaneous Acceleration", eq: "3.9", url: UP1 + "3-3-average-and-instantaneous-acceleration" },
     checks: { reread: REREAD_1 },
@@ -60,7 +63,10 @@ export const MECHANICS: Entry[] = [
     },
     constants: [],
     assumptions: [CONST_A, STRAIGHT, STOPWATCH],
-    from: [{ id: "acceleration", how: "When the acceleration is constant it equals the average acceleration, (v − v₀)/t. Solving that for v gives this equation." }],
+    from: [
+      { id: "average-acceleration", how: "When the acceleration is constant it equals the average acceleration, (v − v₀)/t. Solving that for v gives this equation." },
+      { id: "acceleration", how: "This is the acceleration that stays constant." },
+    ],
     derivation: "The source rearranges the definition of acceleration, a = Δv/Δt, with Δv = v − v₀ and Δt = t.",
     example: {
       title: "Calculating final velocity (an aeroplane slowing down after landing)", where: "Section 3.4, first worked example titled \"Calculating Final Velocity\" (the aeroplane)",
@@ -84,7 +90,7 @@ export const MECHANICS: Entry[] = [
     constants: [],
     assumptions: [CONST_A, STRAIGHT, STOPWATCH],
     from: [
-      { id: "velocity", how: "The source starts from the average velocity over the motion, which gives x = x₀ + (average velocity) × t. Average velocity does not have an entry of its own in this set yet." },
+      { id: "average-velocity", how: "The source starts from the average velocity over the motion, which gives x = x₀ + (average velocity) × t." },
       { id: "velocity-constant-acceleration", how: "With constant acceleration the average velocity is (v₀ + v)/2; putting v = v₀ + at into it gives v₀ + ½at." },
     ],
     derivation: "The source substitutes the average velocity v₀ + ½at into x = x₀ + (average velocity) × t (its equations 3.10 to 3.12).",
@@ -118,7 +124,7 @@ export const MECHANICS: Entry[] = [
     assumptions: [CONST_A, STRAIGHT],
     from: [
       { id: "velocity-constant-acceleration", how: "Solve v = v₀ + at for the time t." },
-      { id: "velocity", how: "Put that time, and the average velocity (v₀ + v)/2, into x = x₀ + (average velocity) × t. Average velocity does not have an entry of its own in this set yet." },
+      { id: "average-velocity", how: "Put that time, and the average velocity (v₀ + v)/2, into x = x₀ + (average velocity) × t." },
     ],
     derivation: "The source eliminates the time between its equations 3.10 to 3.12.",
     simplifications: [
@@ -138,7 +144,7 @@ export const MECHANICS: Entry[] = [
   },
   {
     id: "momentum", name: "Momentum", aka: ["linear momentum"], kind: "definition", form: "calculable",
-    subject: "mechanics", topic: "forces-and-momentum", level: 1,
+    subject: "mechanics", topic: "forces-and-momentum", level: 1, family: "momentum",
     formula: "vec(p) = m*vec(v)",
     calc: { formula: "p = m*v", note: "The calculator works along one line: p and v are the momentum and velocity in that direction." },
     statement: "Momentum is mass times velocity. It points the same way as the velocity.",
@@ -148,7 +154,11 @@ export const MECHANICS: Entry[] = [
       v: { q: "velocity", meaning: "velocity of the object", show: "vec(v)" },
     },
     constants: [],
-    assumptions: ["This is the classical definition. For speeds close to that of light, volume 3 of the same source (section 5.8) multiplies it by the relativistic factor γ. That form is not yet in this set."],
+    assumptions: ["This is the classical definition. For speeds close to that of light, volume 3 of the same source (section 5.8) multiplies it by the relativistic factor γ."],
+    approxOf: {
+      id: "momentum-relativistic", when: "the speed is small compared with the speed of light",
+      ref: "openstax-up3", where: "Section 5.8, \"Relativistic Momentum\"",
+    },
     from: [],
     source: { ref: "openstax-up1", section: "5.3 Newton's Second Law", eq: "5.7", url: UP1 + "5-3-newtons-second-law" },
     checks: { reread: REREAD_1 },
@@ -387,9 +397,10 @@ export const MECHANICS: Entry[] = [
     ],
     from: [
       { id: "gravitation", how: "Use the gravitational force between the object and Earth." },
-      { id: "work", how: "The change in potential energy is minus the work done by that force as the distance changes." },
+      { id: "potential-energy-difference", how: "The change in potential energy is minus the work done by that force." },
+      { id: "work", how: "That work is the integral of the force over the distance moved." },
     ],
-    derivation: "The source integrates the gravitational force from one distance to another (section 13.3). Its general definition of potential energy (chapter 8) is not yet in this set.",
+    derivation: "The source integrates the gravitational force from one distance to another (section 13.3).",
     source: { ref: "openstax-up1", section: "13.3 Gravitational Potential Energy and Total Energy", eq: "13.4", url: UP1 + "13-3-gravitational-potential-energy-and-total-energy" },
     checks: { reread: REREAD_1 },
   },
@@ -414,10 +425,11 @@ export const MECHANICS: Entry[] = [
       "It uses the classical kinetic energy, so the limits of that definition apply here too.",
     ],
     from: [
+      { id: "mechanical-energy-conservation", how: "Start from K₁ + U₁ = K₂ + U₂." },
       { id: "kinetic-energy", how: "The kinetic energy at each point is ½mv²." },
-      { id: "gravitational-potential-energy", how: "The potential energy at each point is −GMm/r. Their sum is the same at both points." },
+      { id: "gravitational-potential-energy", how: "The potential energy at each point is −GMm/r." },
     ],
-    derivation: "The source places its expression for U into the conservation of energy equation, K₁ + U₁ = K₂ + U₂. Conservation of mechanical energy itself (its chapter 8) is not yet in this set.",
+    derivation: "The source places its expression for U into the conservation of energy equation, K₁ + U₁ = K₂ + U₂.",
     source: { ref: "openstax-up1", section: "13.3 Gravitational Potential Energy and Total Energy", eq: "13.5", url: UP1 + "13-3-gravitational-potential-energy-and-total-energy" },
     checks: { reread: REREAD_1 },
   },

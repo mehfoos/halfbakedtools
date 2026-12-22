@@ -245,7 +245,7 @@ export function familyBox(e: Entry): string {
 
 const CHECK = {
   pass: ["✓ Pass", "pe-pill-good"], fail: ["✗ Fails", "pe-pill-bad"],
-  todo: ["Not yet checked", "pe-pill-warn"], na: ["Does not apply", "pe-pill-quiet"],
+  todo: ["Not yet checked", "pe-pill-warn"], gap: ["Not confirmed", "pe-pill-warn"], na: ["Does not apply", "pe-pill-quiet"],
 } as const;
 
 export function checksTable(e: Entry): string {

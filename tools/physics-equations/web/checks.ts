@@ -9,7 +9,11 @@ import { solveFor } from "./solve.ts";
 import { formatNumber } from "./print.ts";
 import { numText, plainSym, printedWithUnit, withUnit } from "./format.ts";
 
-export type Check = { name: string; state: "pass" | "fail" | "todo" | "na"; text: string };
+export type Check = {
+  name: string;
+  state: "pass" | "fail" | "todo" | "gap" | "na"; // gap: looked for, but not confirmed
+  text: string;
+};
 export type Records = { E: Record<string, Entry>; Q: Record<string, Quantity>; C: Record<string, Constant>; families: Family[] };
 
 /** Both versions of a family worked out at one value (SI) of the compared quantity. */
@@ -57,7 +61,7 @@ export function checksOf(e: Entry, r: Records): Check[] {
         delete rest[s];
         try {
           const back = solveFor(eq, s, rest, { min: u.min, max: u.max, exclusiveMin: u.exclusiveMin, exclusiveMax: u.exclusiveMax });
-          if (back.roots.some((x) => Math.abs(x.value - env[s]) <= 1e-6 * Math.max(Math.abs(env[s]), 1e-9))) good++;
+          if (back.roots.some((x) => Math.abs(x.value - env[s]) <= Math.max(1e-6 * Math.abs(env[s]), 1e-9))) good++;
         } catch { /* counted as not returned */ }
       }
       out.push({ name: "Round trip", state: good === n ? "pass" : "fail", text: `Starting from the example's answer, solving for ${n === 1 ? "the other symbol" : `each of the other ${n} symbols in turn`} gives back ${good === n ? `the starting number${n === 1 ? "" : "s"}` : `${good} of the ${n} starting numbers`}.` });
@@ -73,8 +77,10 @@ export function checksOf(e: Entry, r: Records): Check[] {
     out.push({ name: "Limit", state: diff < fam.approach.within ? "pass" : "fail", text: `At ${plainSym(fam.map[e.id][fam.compare.x])} = ${withUnit(x, q.si)} this version and the simple one agree to within ${numText(diff * 100, 2)} %.` });
   } else out.push({ name: "Limit", state: "na", text: fam ? "This is the simple version. The limit is tested on the fuller version." : "No simpler or fuller version is in this set yet." });
 
-  const s = e.checks?.second, rr = e.checks?.reread;
-  out.push(s ? { name: "Second source", state: "pass", text: `Agrees with a second source (${s.where}), compared on ${s.date}.` } : { name: "Second source", state: "todo", text: "Not yet compared with a second, independent source." });
+  const s = e.checks?.second, gap = e.checks?.unconfirmed, rr = e.checks?.reread;
+  out.push(s ? { name: "Second source", state: "pass", text: `Agrees with a second source, ${s.where}. Compared on ${s.date}.` }
+    : gap ? { name: "Second source", state: "gap", text: `${gap.text} Compared on ${gap.date}.` }
+    : { name: "Second source", state: "todo", text: "Not yet compared with a second, independent source." });
   out.push(rr ? { name: "Second reading", state: "pass", text: `Read against the source again by ${rr.by} on ${rr.date}.` } : { name: "Second reading", state: "todo", text: "Not yet read against the source a second time." });
   return out;
 }

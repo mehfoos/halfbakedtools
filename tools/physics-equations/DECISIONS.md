@@ -32,3 +32,5 @@ textbook: it does not repeat derivations, and it leaves out pure mathematics.
 | 2026-12-20 | D10: built from the fundamentals outward; contents can be switched between orders | Owner |
 | 2026-12-20 | D11: plain-word explanations, with other names, symbols and common values folded away; a page per quantity | Owner |
 | 2026-12-20 | D12: constants from the start; tables of material and engineering data later | Owner |
+| 2026-12-22 | Second source for mechanics and relativity: B. Crowell, *Simple Nature* (independent author, calculus-based, CC BY-SA, one book for most of physics). An entry it has only in part or not at all says so | Claude |
+| 2026-12-22 | The map opens grouped by topic while there are fewer than four subjects | Claude |

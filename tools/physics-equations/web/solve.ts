@@ -349,6 +349,13 @@ export function findRoots(f: (x: number) => number, lo: number, hi: number, opts
     const t = i / (n - 1);
     return useLog ? s * Math.exp(la + (lb - la) * t) : lo + (hi - lo) * t;
   });
+  // Where f runs off to infinity at an end (a speed limit, say), a crossing can hide between the last two samples:
+  // sample ever closer to that end.
+  const towards = (end: number, from: number): number[] =>
+    Number.isFinite(f(end)) || !Number.isFinite(f(from)) ? [] : Array.from({ length: 44 }, (_, j) => end - (end - from) / 2 ** (j + 1)).filter((x) => x !== end);
+  const atEnd = towards(hi, xs[n - 2]), atStart = towards(lo, xs[1]).reverse();
+  xs.splice(n - 1, 0, ...atEnd);
+  xs.splice(1, 0, ...atStart);
   const ys = xs.map(f);
   const roots: number[] = [];
   // A refined point counts only if f there is smaller than at both neighbouring samples; across a pole it is not.
@@ -356,15 +363,15 @@ export function findRoots(f: (x: number) => number, lo: number, hi: number, opts
     const r = bisect(f, a, b, fa);
     if (r !== null && Math.abs(f(r)) <= Math.min(Math.abs(fa), Math.abs(fb))) roots.push(r);
   };
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < xs.length; i++) {
     const ya = ys[i];
     if (ya === 0) { roots.push(xs[i]); continue; }
-    if (i + 1 < n) {
+    if (i + 1 < xs.length) {
       const yb = ys[i + 1];
       if (Number.isFinite(ya) && Number.isFinite(yb) && ya * yb < 0) refine(xs[i], xs[i + 1], ya, yb);
     }
     // Two roots closer than the sample spacing show as a dip that does not cross zero; look inside it.
-    if (i > 0 && i + 1 < n) {
+    if (i > 0 && i + 1 < xs.length) {
       const yl = ys[i - 1], yr = ys[i + 1];
       if (![yl, ya, yr].every(Number.isFinite) || sgn(yl) !== sgn(ya) || sgn(yr) !== sgn(ya)) continue;
       if (!(Math.abs(ya) < Math.abs(yl) && Math.abs(ya) <= Math.abs(yr))) continue;
@@ -472,7 +479,7 @@ export function solveFor(eq: Equation, unknown: string, env: Record<string, numb
       const log = a * b > 0 && Math.max(Math.abs(a), Math.abs(b)) / Math.min(Math.abs(a), Math.abs(b)) >= 1e3;
       xs.push(...findRoots(f, a, b, { log }));
     }
-    if (!opts.numericRange && lo <= 0 && hi >= 0 && f(0) === 0) xs.push(0);
+    if (!opts.numericRange && lo <= 0 && hi >= 0 && balances(0)) xs.push(0);
     found = xs.map((value) => ({ value, method: "numeric" as const }));
   }
 

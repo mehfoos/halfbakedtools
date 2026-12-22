@@ -328,7 +328,7 @@ function working(d: CalcData, e: Entry, st: CalcState, comp: Computed, katex: Ka
     h += shown.branches.map((b) => `<div class="pe-mathblock">${maths({ lhs: sym(st.unknown), rhs: b.expr }, true, comp.env)}</div>`).join("");
   } else h += `<p>${esc(shown.reason)}</p>`;
   if (res.method === "numeric") h += `<p>The answer was found by a numeric search: values of ${esc(plainSym(st.unknown))} were tried until both sides of the equation agreed.</p>`;
-  if (e.stable) h += `<p>For the arithmetic the calculator uses an equal form of the formula that does not lose digits at low speeds:</p><div class="pe-mathblock">${maths(parseEquation(e.stable), true)}</div>`;
+  if (e.stable) h += `<p>For the arithmetic the calculator uses an equal form of the formula that keeps its accuracy where the usual form loses digits:</p><div class="pe-mathblock">${maths(parseEquation(e.stable), true)}</div>`;
   if (res.rejected.length) h += `<p>Set aside:</p><ul>${res.rejected.map((r) => `<li>${r.value !== undefined ? esc(numText(r.value, st.sig)) + ": " : ""}${esc(r.reason)}</li>`).join("")}</ul>`;
   return h + `<p class="muted">Every value is converted to SI units before the calculation, and the answer is converted to the unit you chose.</p>`;
 }

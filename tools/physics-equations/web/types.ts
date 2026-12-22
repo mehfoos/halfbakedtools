@@ -20,6 +20,6 @@ export const EVAL_FUNCTIONS = ["sqrt", "sin", "cos", "tan", "asin", "acos", "ata
 /** Functions that exist only to write statement-only equations (derivatives, vectors, integrals).
  *  They can be printed and dimension-checked, never evaluated or solved.
  *  deriv(y, x): derivative of y with respect to x.   diff(x): the differential dx.
- *  vec(x): a vector.   unit(x): a unit vector.   mag(x): the magnitude |x|.   dot(a, b): scalar product.
+ *  vec(x): a vector.   unit(x): a unit vector.   mag(x): the magnitude |x|.   dot(a, b): scalar product.   cross(a, b): vector product.
  *  integral(f, x) or integral(f, x, a, b): integral of f with respect to x, optionally from a to b. */
-export const DISPLAY_FUNCTIONS = ["deriv", "diff", "vec", "unit", "mag", "dot", "integral"] as const;
+export const DISPLAY_FUNCTIONS = ["deriv", "diff", "vec", "unit", "mag", "dot", "cross", "integral"] as const;

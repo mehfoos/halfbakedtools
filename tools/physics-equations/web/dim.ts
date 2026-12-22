@@ -107,7 +107,8 @@ function callDim(n: Extract<Node, { t: "call" }>, dims: Record<string, Dim>): Di
     case "sqrt": return dimPow(first, 0.5);
     case "deriv": return dimDiv(first, a[1] ?? DIMLESS);
     case "unit": return DIMLESS;
-    case "dot": return dimMul(first, a[1] ?? DIMLESS);
+    case "dot":
+    case "cross": return dimMul(first, a[1] ?? DIMLESS);
     case "integral": {
       if (a.length === 4) {
         for (const lim of [a[2], a[3]]) {

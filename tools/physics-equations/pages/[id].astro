@@ -12,7 +12,7 @@ export const getStaticPaths = () => ENTRIES.map((e) => ({ params: { id: e.id } }
 const e = ENTRIES.find((x) => x.id === Astro.params.id)!;
 const family = e.family ? F[e.family] : undefined;
 const subject = SUBJECTS.find((s) => s.id === e.subject)!;
-const reread = !!e.checks?.reread, second = !!e.checks?.second;
+const reread = !!e.checks?.reread, second = !!e.checks?.second, gap = !!e.checks?.unconfirmed;
 const calculable = e.form === "calculable";
 const data = calcData(calculable ? [e.id] : (e.solved ?? []).map((s) => s.entry));
 const whole = path(e);
@@ -27,7 +27,7 @@ const whole = path(e);
       ? "Compared with a second source; not yet read against the source a second time."
       : "This entry has not yet been read against its source a second time, or compared with a second source."}</Caveat>
   )}
-  {reread && !second && <p><span class="pe-pill pe-pill-warn">Read twice against the source; not yet compared with a second source</span></p>}
+  {reread && !second && <p><span class="pe-pill pe-pill-warn">Read twice against the source; not {gap ? "confirmed by" : "yet compared with"} a second source</span></p>}
   {family && (
     <div class="pe-orderbar" role="group" aria-label="Version of this equation">
       <span class="muted">Version:</span>
@@ -59,7 +59,7 @@ const whole = path(e);
   ) : (
     <section>
       <h2>Solved cases</h2>
-      <p>This equation is a statement about rates of change, so it cannot be worked with plain numbers as it stands. Its standard solved cases can. Each has its own conditions.</p>
+      <p>This equation is a statement about {e.formula.includes("integral(") ? "adding up very many small parts (an integral)" : "rates of change"}, so it cannot be worked with plain numbers as it stands. {e.solved?.length ? "Its standard solved cases can. Each has its own conditions." : "No solved case of it is in this set yet."}</p>
       <Fragment set:html={solvedCases(e, data)} />
     </section>
   )}

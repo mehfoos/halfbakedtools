@@ -103,13 +103,16 @@ function buildSymbol(name: string, wrap?: Wrap): Piece & { delta: boolean } {
   const delta = /^Delta_./.test(rest);
   if (delta) rest = rest.slice(6);
   const [base, ...subs] = rest.split("_").filter((s, i) => i === 0 || s !== "");
+  const prime = subs.at(-1) === "prime"; // u_prime is u′, the same quantity in another frame of reference
+  if (prime) subs.pop();
   let b = atomPiece(base, true);
   if (delta) b = { tex: `\\Delta ${b.tex}`, mml: `<mrow><mi>Δ</mi>${b.mml}</mrow>` };
   if (wrap) b = wrap(b);
-  if (subs.length === 0) return { ...b, delta };
+  if (subs.length === 0) return prime ? { tex: `${b.tex}'`, mml: `<msup>${b.mml}<mo>′</mo></msup>`, delta } : { ...b, delta };
   const parts = subs.map((s) => atomPiece(s, false));
   const subMml = parts.length === 1 ? parts[0].mml : `<mrow>${parts.map((p) => p.mml).join("<mo>,</mo>")}</mrow>`;
-  return { tex: `${b.tex}_{${parts.map((p) => p.tex).join(",")}}`, mml: `<msub>${b.mml}${subMml}</msub>`, delta };
+  const tex = `${b.tex}_{${parts.map((p) => p.tex).join(",")}}`;
+  return prime ? { tex: `${tex}'`, mml: `<msubsup>${b.mml}${subMml}<mo>′</mo></msubsup>`, delta } : { tex, mml: `<msub>${b.mml}${subMml}</msub>`, delta };
 }
 
 export const symbolTeX = (name: string): string => buildSymbol(name).tex;
@@ -217,7 +220,7 @@ class Printer {
       return { tex: `\\frac{${a.tex}}{${b.tex}}`, mml: `<mfrac>${a.mml}${b.mml}</mfrac>`, k: "frac" };
     }
     const base = this.go(n.l), e = this.go(n.r);
-    const wrapBase = ["sum", "prod", "frac", "neg", "pow", "func"].includes(base.k) || base.sci;
+    const wrapBase = ["sum", "prod", "frac", "neg", "pow", "func"].includes(base.k) || base.sci || base.tex === "10" && base.num === "val"; // 80 × (10)², not 80 × 10²
     const b = wrapBase ? paren(base) : base;
     return { tex: `${b.tex}^{${e.tex}}`, mml: `<msup>${b.mml}${e.mml}</msup>`, k: "pow" };
   }
@@ -290,9 +293,11 @@ class Printer {
       case "unit": if (one) return this.accent(a[0], (s) => `\\hat{${s}}`, (s) => `<mover>${s}<mo>^</mo></mover>`); break;
       case "diff": if (one) return { ...this.differential(this.go(a[0])), k: "prod" }; break;
       case "dot":
+      case "cross":
         if (a.length === 2) {
           const [x, y] = a.map((m) => { const r = this.go(m); return r.k === "sum" || r.k === "neg" ? paren(r) : r; });
-          return { tex: `${x.tex} \\cdot ${y.tex}`, mml: row(x.mml, "<mo>·</mo>", y.mml), k: "prod" };
+          const [tex, mo] = n.fn === "dot" ? ["\\cdot", "·"] : ["\\times", "×"];
+          return { tex: `${x.tex} ${tex} ${y.tex}`, mml: row(x.mml, `<mo>${mo}</mo>`, y.mml), k: "prod" };
         }
         break;
       case "deriv": if (a.length === 2) return this.deriv(a[0], a[1]); break;

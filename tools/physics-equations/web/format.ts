@@ -41,7 +41,10 @@ const GREEK: Record<string, string> = {
 const SUBS = "₀₁₂₃₄₅₆₇₈₉";
 /** A symbol as plain text, for sentences and option lists. */
 export function plainSym(name: string): string {
+  if (/^Delta_./.test(name)) return "Δ" + plainSym(name.slice(6));
+  if (name.endsWith("_prime")) return plainSym(name.slice(0, -6)) + "′";
   const [head, ...rest] = name.split("_");
+  if (rest.length > 1 && /^\d+$/.test(rest[0])) return `${plainSym(`${head}_${rest[0]}`)}_${rest.slice(1).join("_")}`; // v₁_f
   const sub = rest.join("_");
   const h = GREEK[head] ?? head;
   if (!sub) return h;

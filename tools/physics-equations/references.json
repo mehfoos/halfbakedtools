@@ -9,7 +9,7 @@
       "post": "Houston, TX, USA: OpenStax, Sep. 19, 2016.",
       "url": "https://openstax.org/books/university-physics-volume-1/pages/1-introduction",
       "licence": "CC BY-NC-SA 4.0 (as stated by OpenStax). Access for free at https://openstax.org/books/university-physics-volume-1/pages/1-introduction",
-      "usedFor": "Formulas, the conditions they hold under, worked examples and common values for motion, forces, energy and gravitation",
+      "usedFor": "Formulas, the conditions they hold under, worked examples and common values for mechanics and gravitation",
       "accessed": "2026-12-20",
       "ownerCopy": [
         {
@@ -49,6 +49,27 @@
         {
           "file": "openstax_university-physics-vol-3.pdf",
           "sha256": "311c6beb70bb9cc6073d40a6085d290a82afde2b38e9aaf672ccb6de0542541b"
+        }
+      ]
+    },
+    {
+      "id": "crowell-sn",
+      "pre": "B. Crowell,",
+      "title": "Simple Nature",
+      "style": "italic",
+      "post": "Fullerton, CA, USA: Light and Matter. Read in its LaTeX source files, archive.org item light_and_matter_source_code.",
+      "url": "https://archive.org/details/simple_nature",
+      "licence": "CC BY-SA 4.0 (as stated on archive.org)",
+      "usedFor": "Second source: the entries' formulas and conditions compared with it",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "crowell_simple-nature.pdf",
+          "sha256": "02843c96c28f06face06a144c89da57f5ae865a8b7ba470c760098377b0db396"
+        },
+        {
+          "file": "crowell_simple-nature-source-extract.txt",
+          "sha256": "06d5df3462b382c7325ecfba3b8e91e3b3c958c8142019b3c3426acfe43ab6d9"
         }
       ]
     },
