@@ -18,7 +18,7 @@ export const KINDS: Record<Kind, { label: string; meaning: string }> = {
   normal: { label: "Normal range", meaning: "The ages between which the body says it is normal for something to happen. Used only on the puberty page." },
   should: { label: "Should be able", meaning: "Used only on the school-age page." },
   share: { label: "Share still wetting", meaning: "Used only on the school-age page." },
-  until: { label: "Not before", meaning: "Used only on the school-age page." },
+  until: { label: "Not before", meaning: "Not used on this page." },
   seekonly: { label: "Seek-advice age only", meaning: "Not used on this page." },
   undef: { label: "Not defined", meaning: "The page does not say what its ages mean, and shows no date or source." },
 };
@@ -76,7 +76,7 @@ export const SECTIONS: Section[] = [
       { body: "Health Promotion Board (Singapore)", age: "5 months", kind: "p90", what: "Rolls over from stomach to back or from back to stomach (\"Rolls over\").", refs: ["hpb-health-booklet"], points: [5], general: "hpb" },
       { body: "CDC (USA)", age: "6 months", kind: "list", what: "\"Rolls from tummy to back\". It has no item for rolling the other way.", refs: ["cdc-milestone-checklists", "cdc-checklists-key-points"], points: [6], general: "cdc" },
       { body: "HSE (Ireland)", age: "4 months; 6 months", kind: "avg", what: "4 months: may roll from front to back. 6 months: will roll from back to front.", refs: ["hse-milestones-0-6m", "hse-milestones-7-12m"], points: [4, 6], seek: "Contact the GP or public health nurse if the baby is not rolling at 9 months.", seekAt: [9] },
-      { body: "American Academy of Pediatrics", age: "4 to 7 months", kind: "typ", what: "By the end of this period the baby will probably be able to roll in both directions; it says the timing varies. Most roll from stomach to back first, and the reverse is normal.", refs: ["aap-movement-4-7m"], range: [4, 7] },
+      { body: "American Academy of Pediatrics", age: "By the end of 4 to 7 months", kind: "typ", what: "By the end of this period the baby will probably be able to roll in both directions; it says the timing varies. Most roll from stomach to back first, and the reverse is normal.", refs: ["aap-movement-4-7m"], range: [4, 7] },
       { body: "Canadian Paediatric Society", age: "End of 3 months; end of 8 months", kind: "most", what: "3 months: roll from front to back. 8 months: roll both ways.", refs: ["cps-childs-development"], points: [3, 8], general: "cps" },
       { body: "BIÖG (Germany)", age: "3 to 7 months", kind: "typ", what: "Starts to turn over by itself: first to the side, then from back to tummy and the reverse. It says many children roll very early and others only towards the end of the first year.", refs: ["bioeg-infografik-motorik", "bioeg-bewegungsentwicklung"], range: [3, 7] },
       { body: "1177 (Sweden)", age: "4 to 6 months (practising)", kind: "typ", what: "At this age some children begin to practise moving around, for example by rolling from tummy to back or the reverse.", refs: ["se-1177-utveckling-0-6m"], range: [4, 6] },
@@ -337,10 +337,11 @@ export const SECTIONS: Section[] = [
       { body: "Better Health Channel (Victoria, Australia)", age: "6 to 10 months", kind: "typ", what: "The age its table gives for the lower front teeth, the first to come through. It says one child may have a first tooth at only a few months old and another not until 12 months or more; those ages are not drawn.", refs: ["bhc-teeth-development"], range: [6, 10] },
       { body: "Health New Zealand", age: "About 5 or 6 months", kind: "typ", what: "The first tooth doesn't usually show until then. Its chart, which it says is approximate, gives 6 to 10 months for the lower front teeth; that is not drawn.", refs: ["healthnz-he7012"], range: [5, 6] },
       { body: "Danish Health Authority", age: "Around 6 months", kind: "typ", what: "The teeth begin to break through around this age. By 1 year most children have about 8 of their 20 baby teeth.", refs: ["sst-sunde-boern-2019"], points: [6] },
-      { body: "1177 (Sweden)", age: "8 to 10 months (perhaps)", kind: "typ", what: "Its section for this age says the first teeth may have come by now.", refs: ["se-1177-utveckling-6-12m"], range: [8, 10] },
+      { body: "1177 (Sweden)", age: "6 to 8 months", kind: "typ", what: "A baby's teeth begin to come through at this age. This is one line at the end of its page on brushing teeth.", refs: ["se-1177-borsta-tander"], range: [6, 8] },
+      { body: "Canadian Paediatric Society", age: "About 6 months", kind: "typ", what: "The first baby tooth usually comes at about 6 months, but teeth may appear as early as 3 months or as late as 12; those ages are not drawn.", refs: ["cps-healthy-teeth"], points: [6] },
       { body: "Uruguay (¡Hola, bebé!)", age: "Around 6 months", kind: "typ", what: "The first teeth usually appear around this age, with a lot of variation; for some children it is around 1 year.", refs: ["ucc-hola-bebe"], points: [6] },
     ],
-    none: "No item for teeth: the milestone lists of CDC, the Canadian Paediatric Society and UNICEF.",
+    none: "No item for teeth: the milestone lists of CDC and UNICEF.",
   },
 ];
 
