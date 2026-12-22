@@ -2,10 +2,21 @@
 
 Open CAN bus log files in the browser and look through every frame, without uploading them, and decode signals with
 DBC databases and J1939, plot signals, convert logs to other formats and signals to CSV and Excel, and look for fault
-codes and bus problems. Later phases add calculated signals, large files and more formats.
+codes and bus problems, and work out calculated signals with formulas. Later phases add large files and more formats.
 
-## Status and next (20 Dec 2026)
+## Status and next (22 Dec 2026)
 
+- **Phase 8, calculated signals (22 Dec 2026), built, waiting for the owner's preview:** a "Calculated" tab with a
+  list of signals (name, unit, formula, trigger), an editor with a live preview worked out in the worker (first values,
+  counts of NA by reason) and a signal picker with "[" autocomplete; the tool's own parser and interpreter
+  (`calc-parse.ts`, `calc-eval.ts`; no eval, as the security policy requires) and definitions, references, circles and
+  the part file (`calc.ts`). Arithmetic, comparisons, three-valued logic, if, min, max, maths, bit operations on whole
+  numbers to 2^53 − 1, deriv, integral (previous-value rectangles), movavg and delay. Usable in Plots, in Convert's
+  export (the about block lists formula, trigger and inputs) and in other formulas; saved in the project file (optional
+  field, version 2 kept) and as `calculated-signals.json`. Checked: unit tests with a brute-force reference, a separate
+  pandas implementation (22 formulas, 3 random sets: equal apart from the intended NaN^0 difference), and Chromium
+  (`VERIFICATION.md`). 10 million samples in about 1.4 s. Not yet checked: other browsers; a vendor tool's calculated
+  channels on a real log. Not done: units are not checked; no maximum age for held inputs; not shown in the trace.
 - **Save as DBC (20 Dec 2026), built, waiting for the owner's preview:** every database entry, DBC or Digital
   Annex, can be saved as a DBC file (`dbc-write.ts`, following cantools' writer), with a report of what DBC cannot
   hold (also the file's first comment); an Annex entry says the file holds content from the visitor's Annex and is
@@ -19,7 +30,7 @@ codes and bus problems. Later phases add calculated signals, large files and mor
   Shift+F3), offer to go round at the end, Count matches, progress and Cancel, run in the worker (`search.ts`);
   "Go to" a row, a time or a date and time, the last row at or before it, replacing "Go to time" (`goto.ts`); time as
   the first column in "One row per identifier". Checked in Chromium on a hand-made log and on 1.5 million frames.
-- **Phases 1-7 live** (20 Dec 2026; tool version 0.7.0, 2026-12-20): **5 plots** (`plot.ts`, `plot-decimate.ts`, `plot-axes.ts`, `signals.ts`,
+- **Phases 1-7 live** (20 Dec 2026; tool version 0.7.0, 2026-12-20; 0.8.0 with phase 8): **5 plots** (`plot.ts`, `plot-decimate.ts`, `plot-axes.ts`, `signals.ts`,
   `ui-plots.ts`: step lines, NA breaks lines, cursors, XY plots, all open files on one time line); **6 convert**
   (`writers.ts` with `write-asc.ts`, `write-trc.ts`, `write-blf.ts`, `write-candump.ts`; `convert.ts`; signals to CSV
   and XLSX with `resample.ts`, `export.ts`, `export-csv.ts`, `xlsx-write.ts`; `ui-convert.ts`; `version.ts`);
@@ -40,7 +51,7 @@ codes and bus problems. Later phases add calculated signals, large files and mor
     without padding).
   - Re-read the FMI pages and the CSS Electronics DM1 page by hand (they were read through a page reader that
     paraphrases), and the hex values of the Okabe-Ito colours against the original page.
-  - Later phases (plan): **8** calculated signals; **9** several and large files (alignment, read-on-demand under the
+  - Later phases (plan): **9** several and large files (alignment, read-on-demand under the
     memory budget, opt-in on-device cache); **10** more formats (CSV import, MF4, Kvaser KME, ETP, J1939 on CAN FD)
     and an offline copy; **11** live adapters.
 - **Not done yet in phases 5-7:** plot layouts are not saved in the project file; no colour, line or limit-line

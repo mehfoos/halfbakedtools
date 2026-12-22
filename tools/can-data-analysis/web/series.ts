@@ -22,4 +22,6 @@ export interface Series {
   integer?: boolean;
   /** Signal length in bits (1-bit signals and value-table signals allow only previous-value fill on export). */
   bits?: number;
+  /** A calculated signal's formula (calc.ts); absent for decoded signals. */
+  formula?: string;
 }

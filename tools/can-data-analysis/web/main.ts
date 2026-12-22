@@ -17,6 +17,8 @@ import { initPlots } from "./ui-plots.ts";
 import { initConvert } from "./ui-convert.ts";
 import { initDiag } from "./ui-diag.ts";
 import { setCatalogue } from "./ui-signals.ts";
+import { initCalc } from "./ui-calc.ts";
+import type { CalcUi } from "./ui-calc.ts";
 import { jCellsFrame, jCellsSession, jLines, sessLines, sessSummary, sessDetail, renderClaims, fileJ1939Facts, fileOrphansHtml, SESSION_TYPE } from "./ui-j1939.ts";
 import { initCollapse } from "./ui-collapse.ts";
 import { compileSearch, scopesText, SCOPES, EVENT_WORD } from "./search.ts";
@@ -1238,11 +1240,13 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       if (m.qid !== catQid) break;
       setCatalogue(m.cat, m.timeline);
       plots.onMessage(m);
+      calc.onMessage(m);
       break;
     default:
       plots.onMessage(m);
       convert.onMessage(m);
       diag.onMessage(m);
+      calc.onMessage(m);
   }
 });
 worker.addEventListener("error", (e) => {
@@ -1413,7 +1417,10 @@ const app: App = {
     if (v.show !== undefined) { wantShow = v.show; filesChanged(true); }
   },
   openClashes: () => dbPanel.openDialog(),
+  getCalc: () => calcUi?.get() ?? [],
+  setCalc: (defs) => calcUi?.set(defs),
 };
+let calcUi: CalcUi | null = null;
 const dbPanel = initDbPanel(app, dbViews);
 const projectPanel = initProjectPanel(app);
 
@@ -1431,12 +1438,15 @@ const diag = initDiag(app, () => {
   const ids = [...fileUis.values()].map((u) => u.id);
   return { all: j1939All, chans: jChans(ids) };
 }, (v) => app.setView({ j1939: v }));
+const calc = initCalc(app, requestCatalogue, () => viewsChanged());
+calcUi = calc;
 
 const TABS = [
   { tab: "tab-trace", panel: "tracePanel", ui: null },
   { tab: "tab-plots", panel: "plotsPanel", ui: plots },
   { tab: "tab-diag", panel: "diagPanel", ui: diag },
   { tab: "tab-conv", panel: "convPanel", ui: convert },
+  { tab: "tab-calc", panel: "calcPanel", ui: calc },
 ] as const;
 let activeTab = 0;
 let anyReady = false;
@@ -1475,7 +1485,7 @@ TABS.forEach((t, k) => {
 let viewsTimer = 0;
 function viewsChanged(): void {
   clearTimeout(viewsTimer);
-  viewsTimer = window.setTimeout(() => { plots.dataChanged(); convert.dataChanged(); diag.dataChanged(); }, 250);
+  viewsTimer = window.setTimeout(() => { plots.dataChanged(); convert.dataChanged(); diag.dataChanged(); calc.dataChanged(); }, 250);
 }
 
 setGridClasses();

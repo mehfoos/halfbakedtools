@@ -52,7 +52,8 @@ export function renderPicker(list: HTMLElement, q: string, pick: (e: SigEntry) =
   const hits = search(q);
   list.innerHTML = hits.slice(0, SHOWN).map((e, k) => {
     const g = e.sig;
-    const meta = [`ch ${e.msg.ch}`, e.msg.dbName, `${nf(e.msg.frames + e.msg.sessions)} ${e.msg.frames + e.msg.sessions === 1 ? "message" : "messages"}`, g.states ? "states" : "", g.mux ? "multiplexed" : ""].filter(Boolean).join(", ");
+    const meta = e.msg.file === -1 ? `calculated: ${g.comment ?? ""}`
+      : [`ch ${e.msg.ch}`, e.msg.dbName, `${nf(e.msg.frames + e.msg.sessions)} ${e.msg.frames + e.msg.sessions === 1 ? "message" : "messages"}`, g.states ? "states" : "", g.mux ? "multiplexed" : ""].filter(Boolean).join(", ");
     return `<li><button type="button" class="sigitem${chosen(e.rk) ? " on" : ""}" draggable="true" data-k="${k}" title="${esc(g.comment ?? "")}"><span class="sname">${esc(e.label)}${g.unit ? ` <span class="muted">(${esc(g.unit)})</span>` : ""}</span><span class="smeta muted">${esc(meta)}</span></button></li>`;
   }).join("");
   list.querySelectorAll<HTMLButtonElement>("button.sigitem").forEach((b) => {

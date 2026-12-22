@@ -7,12 +7,15 @@
 //
 // Version 2 (phase 4, J1939) adds: matching modes per channel and per database on a channel, the database kind
 // ("annex"), the PGN, source and destination filters, the "J1939 transport sessions" row type, the J1939 view
-// settings, and the clash choice "match on source address". Version 1 files are read as before.
+// settings, and the clash choice "match on source address". Version 1 files are read as before. Phase 8 adds the
+// optional field `calculated` (calculated signals) without a new version number.
 
 import type { FilterSpec } from "./trace.ts";
 import type { Choices, MessageChoice } from "./dbset.ts";
 import type { MatchMode } from "./j1939types.ts";
 import { defaultFilter } from "./trace.ts";
+import type { CalcDef } from "./calc.ts";
+import { readCalcDefs } from "./calc.ts";
 
 export const PROJECT_KIND = "halfbakedtools.com/can-data-analysis project";
 /** Version of the project file layout. A reader refuses a newer one it does not know. */
@@ -70,6 +73,11 @@ export interface Project {
   choices: Choices;
   filter: FilterSpec;
   view: ProjectView;
+  /**
+   * Calculated signals (phase 8; calc.ts). Optional, so the version stays 2: a page that does not know the field reads
+   * the rest of the file as before and leaves the calculated signals out.
+   */
+  calculated?: CalcDef[];
 }
 
 // ---------------------------------------------------------------- SHA-256
@@ -259,6 +267,7 @@ export function parseProject(text: string): { project: Project | null; errors: s
     project: {
       kind: PROJECT_KIND, version: j.version, saved: isStr(j.saved) ? j.saved : "",
       files: files.map((f) => f ?? { ...hole }), databases: databases.map((d) => d ?? { ...hole }), channels, choices, filter, view,
+      ...(j.calculated !== undefined ? { calculated: readCalcDefs(j.calculated, errors) } : {}),
     },
     errors,
   };

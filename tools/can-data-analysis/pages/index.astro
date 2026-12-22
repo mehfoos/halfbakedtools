@@ -1,5 +1,5 @@
 ---
-// The tool page: Files, Databases and Project panels, then the views (tabs): Trace, Plots, Diagnostics and Convert. Files are read by a background worker inside this page; see ../web/main.ts.
+// The tool page: Files, Databases and Project panels, then the views (tabs): Trace, Plots, Diagnostics, Convert and Calculated (signals). Files are read by a background worker inside this page; see ../web/main.ts.
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
 import { CSP } from "../web/csp.ts";
@@ -16,7 +16,7 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
 <ToolLayout slug="can-data-analysis" page="index">
   {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
   <h1>CAN data analysis</h1>
-  <p class="lede">Open CAN bus log files and look through every frame, in time order or one row per identifier, with signals decoded from DBC files or your own J1939 Digital Annex. Plot signals, list fault codes from J1939 DM1 and DM2 and check the bus, convert logs to another format, and export signals to CSV or Excel. Your files are read inside this page and never uploaded.</p>
+  <p class="lede">Open CAN bus log files and look through every frame, in time order or one row per identifier, with signals decoded from DBC files or your own J1939 Digital Annex. Work out new signals with formulas, plot signals, list fault codes from J1939 DM1 and DM2 and check the bus, convert logs to another format, and export signals to CSV or Excel. Your files are read inside this page and never uploaded.</p>
   <Caveat kind="alpha">Under development. Keep your original files and check results against another tool before relying on them. See <a href={methods}>Methods and limits</a>.</Caveat>
   <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
 
@@ -66,7 +66,7 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
 
   <section class="panel" id="projPanel" aria-labelledby="projH">
     <h2 id="projH">Project</h2>
-    <p class="small">Save this set-up as a .json file and load it later: the files' names, sizes and SHA-256 checksums, the databases and their text encodings, which databases apply to each channel and how frames are matched to them, clash choices, filters, time offsets and view settings. The log files themselves are not saved in it; on loading, the page lists them so you can open them again.</p>
+    <p class="small">Save this set-up as a .json file and load it later: the files' names, sizes and SHA-256 checksums, the databases and their text encodings, which databases apply to each channel and how frames are matched to them, clash choices, filters, time offsets, view settings and calculated signals. The log files themselves are not saved in it; on loading, the page lists them so you can open them again.</p>
     <div class="row">
       <button type="button" id="projSave">Save project</button>
       <label class="button">Load project<input id="projLoad" class="sr-only" type="file" accept=".json,application/json" /></label>
@@ -81,6 +81,7 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
     <button type="button" role="tab" id="tab-plots" aria-controls="plotsPanel" aria-selected="false" tabindex="-1">Plots</button>
     <button type="button" role="tab" id="tab-diag" aria-controls="diagPanel" aria-selected="false" tabindex="-1">Diagnostics</button>
     <button type="button" role="tab" id="tab-conv" aria-controls="convPanel" aria-selected="false" tabindex="-1">Convert</button>
+    <button type="button" role="tab" id="tab-calc" aria-controls="calcPanel" aria-selected="false" tabindex="-1">Calculated</button>
   </div>
 
   <section class="panel can-wide" id="tracePanel" role="tabpanel" aria-labelledby="traceH" hidden>
@@ -391,6 +392,49 @@ const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
         </div>
         <div class="row"><button type="button" id="exCheck">Check the size</button> <button type="button" id="exRun" class="primary">Export</button> <button type="button" id="exCancel" hidden>Cancel</button> <span id="exErr" class="err" role="alert"></span></div>
         <div id="exResult" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel can-wide" id="calcPanel" role="tabpanel" aria-labelledby="calcH" hidden>
+    <h2 id="calcH">Calculated signals</h2>
+    <p class="small muted sans">A calculated signal is worked out with a formula from decoded signals or other calculated signals, at each sample of its trigger signal; every other input is taken at its latest sample at or before that time, and is NA before its first sample. Use it in Plots, in the export (Convert) and in other formulas; it is saved in the project file. <a href={`${methods}#calculated`}>How formulas work</a>.</p>
+    <ul class="calclist sans small" id="calcList" aria-label="Calculated signals"></ul>
+    <div class="row sans">
+      <button type="button" id="calcNew" class="primary">Add a calculated signal</button>
+      <button type="button" id="calcSave">Save as a file</button>
+      <label class="button">Load a file<input id="calcLoad" class="sr-only" type="file" accept=".json,application/json" /></label>
+      <span class="small" id="calcStatus" role="status"></span>
+    </div>
+    <div class="calc-layout" id="calcEditor" hidden>
+      <div class="sans small" id="calcForm" role="group" aria-labelledby="calcFormH">
+        <h3 id="calcFormH">New calculated signal</h3>
+        <div class="cgrid">
+          <label class="lab" for="calcName">Name</label>
+          <input id="calcName" type="text" spellcheck="false" autocomplete="off" maxlength="80" placeholder="for example Power" />
+          <label class="lab" for="calcUnit">Unit</label>
+          <input id="calcUnit" type="text" spellcheck="false" autocomplete="off" maxlength="40" placeholder="optional, as text" />
+          <label class="lab" for="calcFormula">Formula</label>
+          <textarea id="calcFormula" class="mono" rows="3" spellcheck="false" autocomplete="off" placeholder="for example [EEC1.EngineSpeed] * [EEC1.ActualEnginePercentTorque] / 100" aria-describedby="calcFormulaHelp"></textarea>
+          <p class="help muted" id="calcFormulaHelp">Signals go in square brackets: [Message.Signal]. Type "[" and part of a name, or pick from the list, to insert one; Ctrl+Enter saves.</p>
+          <label class="lab" for="calcTrigger">Trigger</label>
+          <input id="calcTrigger" type="text" spellcheck="false" autocomplete="off" list="calcTrigList" placeholder="the first signal in the formula" aria-describedby="calcTrigHelp" />
+          <datalist id="calcTrigList"></datalist>
+          <p class="help muted" id="calcTrigHelp">The signal whose samples give this one its samples. Leave empty for the first signal in the formula.</p>
+        </div>
+        <pre class="err calcerr" id="calcErr" role="alert" hidden></pre>
+        <div id="calcPreview" class="calcprev" aria-live="polite"></div>
+        <div class="row"><button type="button" class="primary" id="calcOk">Add</button> <button type="button" id="calcCancel">Cancel</button></div>
+        <details class="calcfuncs" id="calcFuncs">
+          <summary>Operators and functions</summary>
+          <div class="details-body" id="calcFuncList"></div>
+        </details>
+      </div>
+      <div class="picker">
+        <label class="sans small" for="calcSearch">Insert a signal</label>
+        <input id="calcSearch" type="search" spellcheck="false" autocomplete="off" placeholder="message or signal name" />
+        <p class="small muted sans" id="calcPickNote" role="status"></p>
+        <ul class="siglist" id="calcPickList" aria-label="Signals: press Enter or click to insert into the formula at the cursor"></ul>
       </div>
     </div>
   </section>

@@ -82,6 +82,8 @@ export interface CatMessage {
   pid: string;
   dbName: string;
   msgName: string;
+  /** The message's name when `msgName` is its long name (formula references accept both). */
+  msgShort?: string;
   sa: number | null;
   id: number | null;
   ext: boolean;
@@ -121,6 +123,7 @@ export function catalogue(files: SignalFile[]): Catalogue {
     let m = out.get(k);
     if (!m) {
       m = { key: k, file: f.fileId, fileName: f.name, ch, pid: p.pid, dbName: p.dbName, msgName: p.msg.longName ?? p.msg.name, sa, id, ext, frames: 0, sessions: 0, signals: p.msg.signals.map(catSignal) };
+      if (p.msg.longName && p.msg.longName !== p.msg.name) m.msgShort = p.msg.name;
       out.set(k, m);
     }
     m.frames += frames;

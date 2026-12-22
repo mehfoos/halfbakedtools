@@ -3,6 +3,7 @@
 import type { ToWorker, DbSummary, ChanReport } from "./worker.ts";
 import type { FilterSpec } from "./trace.ts";
 import type { Choices, MatchMode } from "./dbset.ts";
+import type { CalcDef } from "./calc.ts";
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -52,4 +53,7 @@ export interface App {
   getView(): { mode: Mode; timeMode: TimeMode; show: number | "all"; j1939: boolean; hideTp: boolean };
   setView(v: { mode?: Mode; timeMode?: TimeMode; show?: number | "all"; j1939?: boolean; hideTp?: boolean }): void;
   openClashes(): void;
+  /** The calculated signals (Calculated tab), and replacing them (a loaded project). */
+  getCalc(): CalcDef[];
+  setCalc(defs: CalcDef[]): void;
 }

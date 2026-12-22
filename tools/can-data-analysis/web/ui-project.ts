@@ -52,6 +52,7 @@ export function initProjectPanel(app: App): ProjectPanel {
       choices: JSON.parse(JSON.stringify(app.choices)),
       filter: app.getFilter(),
       view: { mode: v.mode, timeMode: v.timeMode, show: v.show === "all" ? "all" : fileIdx.get(v.show) ?? "all", j1939: v.j1939, hideTp: v.hideTp },
+      ...(app.getCalc().length ? { calculated: app.getCalc() } : {}),
     };
   }
 
@@ -67,7 +68,7 @@ export function initProjectPanel(app: App): ProjectPanel {
     a.click();
     a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
-    status(`Saved ${a.download}: ${nf(p.files.length)} log file${p.files.length === 1 ? "" : "s"} and ${nf(p.databases.length)} database${p.databases.length === 1 ? "" : "s"} named${p.databases.some((d) => d.base64) ? ", database text included" : ""}${p.databases.some((d) => d.kind === "annex") ? " (the Digital Annex by name and checksum only)" : ""}. The log files themselves are not in it.`);
+    status(`Saved ${a.download}: ${nf(p.files.length)} log file${p.files.length === 1 ? "" : "s"} and ${nf(p.databases.length)} database${p.databases.length === 1 ? "" : "s"} named${p.calculated ? `, ${nf(p.calculated.length)} calculated signal${p.calculated.length === 1 ? "" : "s"}` : ""}${p.databases.some((d) => d.base64) ? ", database text included" : ""}${p.databases.some((d) => d.kind === "annex") ? " (the Digital Annex by name and checksum only)" : ""}. The log files themselves are not in it.`);
   }
 
   async function load(file: File): Promise<void> {
@@ -81,6 +82,7 @@ export function initProjectPanel(app: App): ProjectPanel {
     Object.assign(app.choices.priority, project.choices.priority);
     app.setFilter(project.filter);
     app.setView({ mode: project.view.mode, timeMode: project.view.timeMode, j1939: project.view.j1939, hideTp: project.view.hideTp });
+    if (project.calculated) app.setCalc(project.calculated);
     // Databases whose text is in the file: checked against their SHA-256, then opened.
     const open = new Set(app.dbs().map((d) => d.s.key));
     for (const d of project.databases) {

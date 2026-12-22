@@ -1151,6 +1151,40 @@ the database before and after. The sample files are not part of this repository;
   writer makes for Annex texts have no range, which cantools accepts and CANdb++ has not been tried with; a real
   Digital Annex.
 
+## Calculated signals (web/calc-parse.ts, web/calc-eval.ts, web/calc.ts) (2026-12-22)
+
+No outside values: the rules are the tool's own (methods page, "Calculated signals"; DECISIONS.md 2026-12-22). What is
+checked is that the interpreter follows them.
+
+- **Unit tests (`calc.test.ts`, 21 tests):** parser precedence, `^` right to left and before a leading minus, 26 error
+  cases each with its column; every operator and function with its NA rule and NA reason; bit operations above 32 bits
+  and at the 2^53 − 1 limit; the trigger and previous-value rule (equal time stamps, NA samples, a trigger the formula
+  does not use); deriv, integral, movavg and delay against examples worked out by hand in the test's comments; circles
+  (two and three signals, through a trigger) and their users; references (J1939 senders, channel and file qualifiers,
+  ambiguity, the shortest unique form); the part file and the project file round trip.
+- **Brute-force reference (in the same tests):** 300 random formulas (depth 4, every function) on random series with
+  NA values and repeated times, evaluated by the tool in random block sizes and by a sample-by-sample reference written
+  from the stated rules: every value (relative 1e-9) and every NA reason equal.
+- **Independent implementation with pandas 3.1.2 and numpy 2.5.5 (22 Dec 2026):** 22 formulas (arithmetic, division by
+  zero, sqrt and ln domains, min and max, deriv, integral with and without NA, movavg over 0.5, 1 and 2 s, delay 0.25,
+  0.3 and 1.5 s, bit operations, three-valued logic, power, round and %, atan2, isna) on 3 random sets (inputs of
+  100,000, 60,000 and 30,000 samples, about 3 % NA, about 5 % repeated times), written again by hand with `merge_asof`
+  (backward, exact matches allowed) for previous values, `rolling` with a time window, `diff` and `cumsum`. NA positions
+  compared exactly, values to 1e-9 relative: 21 of 22 formulas equal in each set (largest difference 2.2e-13 relative).
+  The one difference is intended: in `[a] ^ [b]` numpy follows IEEE 754 (NaN^0 = 1, 1^NaN = 1) where the tool gives NA
+  for an NA input (217, 233 and 224 rows; 0 once numpy's result is set to NA where an input is NA). Run files' SHA-256:
+  seed 1 `51d8f8a2…`, seed 2 `c1331338…`, seed 3 `95030c80…` (scripts and files kept outside the repository).
+- **Speed:** 10 million trigger samples, a second input, 9 steps: about 1.4 s in Node 22 (the decoding of the inputs is
+  not included; it is that of Plots and Convert).
+- **Browser (Chromium via Playwright, 22 Dec 2026):** on the hand-made ASC log and DBC used for phases 5 to 7: a formula
+  typed, one built with "[" autocomplete and the picker, a typing error (column and mark shown), a circle of two
+  (reported on both); part file saved, entries removed and loaded back; calculated signals plotted (cursor values worked
+  out by hand: 87 km/h × 2 = 174), edited (the plot followed), exported to CSV and XLSX (the about block lists formula,
+  trigger and inputs), saved in a project and loaded in a fresh page with the files opened again; no console errors,
+  no requests to other sites. Phone width (390 px): usable in one column.
+- **Not yet checked:** in browsers other than Chromium; against another program's calculated channels (for example a
+  Vector or PEAK tool) on a real log; on files larger than the memory budget (phase 9).
+
 ## Fixes
 
 - 2026-12-20, independent check of phases 5 to 7 (findings W1 to W6, E1 to E7, D1 to D11): see the table in "Log writers,
