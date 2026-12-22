@@ -4,6 +4,7 @@
 import { taskBySlug, ACCEPT } from "../web/tasks.ts";
 import { OCR_LANGS, langLabel } from "../web/ocrlangs.ts";
 import { FONT_ACCEPT } from "../web/ownfont.ts";
+import PasswordFields from "./PasswordFields.astro";
 interface Props {
   task: string; vendor: string; homeHref: string; methodsHref: string; taskHref: (slug: string) => string;
   offline?: boolean; ocrLangs?: string[];   // offline copy: only the OCR languages packed into the file
@@ -175,7 +176,7 @@ const langs = ocrLangs ? OCR_LANGS.filter((l) => ocrLangs.includes(l.code)) : OC
 
       <details id="ownFontBox" class="sans opts" data-part="marks numbers watermark forms">
         <summary>Fonts for other alphabets</summary>
-        <p class="small">Helvetica, Times and Courier cover Western European letters only. “Noto Sans (many alphabets)” in the Font lists covers Latin, Greek, Cyrillic, Vietnamese, Arabic (also Persian and Urdu), Hebrew, Devanagari (Hindi, Marathi, Nepali), Bengali, Gurmukhi (Punjabi), Tamil, Telugu, Malayalam, Kannada and Thai; Chinese, Japanese and Korean. It is part of this site and loads only the alphabets you use.</p>
+        <p class="small">Helvetica, Times and Courier cover Western European letters only. “Noto Sans (many alphabets)” in the Font lists covers Latin, Greek, Cyrillic, Vietnamese, Arabic (also Persian and Urdu), Hebrew, Devanagari (Hindi, Marathi, Nepali), Bengali, Gurmukhi (Punjabi), Gujarati, Odia, Tamil, Telugu, Malayalam, Kannada, Sinhala, Thai, Lao, Khmer, Burmese, Tibetan, Georgian, Armenian and Ethiopic (Amharic, Tigrinya); Chinese, Japanese and Korean. It is part of this site and loads only the alphabets you use.</p>
         <p><label class="field">Chinese characters in Noto Sans <select id="hanStyle"><option value="auto">Automatic (Japanese with kana, Korean with Hangul, otherwise Simplified Chinese)</option><option value="sc">Simplified Chinese</option><option value="tc">Traditional Chinese</option><option value="jp">Japanese</option><option value="kr">Korean</option></select></label><br /><span class="small muted">Chinese, Japanese and Korean share many characters but draw some of them differently.</span></p>
         <p><label class="field">Arabic script in Noto <select id="arabicStyle"><option value="auto">Automatic (Nastaliq for Urdu, Naskh for Arabic and Persian)</option><option value="naskh">Naskh</option><option value="nastaliq">Nastaliq</option></select></label><br /><span class="small muted">Urdu is usually printed in the Nastaliq style; Arabic and Persian in Naskh.</span></p>
         <p class="small">For anything else, or to use a typeface of your own, use a font file from this device:</p>
@@ -366,12 +367,7 @@ const langs = ocrLangs ? OCR_LANGS.filter((l) => ocrLangs.includes(l.code)) : OC
           <p><label class="field">Skip pictures smaller than <input id="exMin" type="number" min="1" max="2000" step="1" value="32" inputmode="numeric" /> pixels</label><br /><span class="small muted">On either side. Small ones are usually bullets, icons and lines. Skipped ones are counted in the message.</span></p>
           <p class="small muted">JPEG pictures are copied out exactly as stored, with no change in quality. Other pictures are saved as PNG, which keeps every pixel. Pictures with unusual colour setups (such as CMYK), scanned-fax kinds and black-and-white stencil masks are not extracted yet; the message says how many were left out. Clipping, scaling and colour effects the PDF applies when it draws a picture are not applied: you get the stored picture.</p>
         </div>
-        <div id="optProtect" data-part="protect">
-          <p><label class="field">Password <input id="pw1" type="password" autocomplete="off" size="16" /></label></p>
-          <p><label class="field">Type it again <input id="pw2" type="password" autocomplete="off" size="16" /></label></p>
-          <p><label><input id="pwShow" type="checkbox" /> Show the password</label></p>
-          <p class="small muted">Anyone opening the saved PDF must type this password. Keep it safe: if it is lost, the PDF cannot be opened and this tool cannot recover it. The password is not kept anywhere: not in the settings file, and not by this site.</p>
-        </div>
+        {task.parts.includes("protect") && <div id="optProtect"><PasswordFields /></div>}
         <div id="optCompress" data-part="compress">
           <p><label class="field">Compression
             <select id="cLevel">
@@ -408,6 +404,10 @@ const langs = ocrLangs ? OCR_LANGS.filter((l) => ocrLangs.includes(l.code)) : OC
             <p class="small muted">An image has pixels but no fixed paper size. At 96 dots per inch, an image 960 pixels wide becomes a page 10 inches (25.4 cm) wide. A higher number makes a smaller page; the image's detail is unchanged.</p>
           </div>
         </details>
+        {task.parts.includes("lock") && <details id="optLock">
+          <summary>Add a password (optional)<strong id="lockOn" hidden>✓ on</strong></summary>
+          <div class="details-body"><PasswordFields /></div>
+        </details>}
         <p><label class="field">File name <input id="outName" type="text" size="16" /></label><br /><span class="small muted">Starts out different from your original's name, so the original isn't replaced.</span></p>
       </div>
 

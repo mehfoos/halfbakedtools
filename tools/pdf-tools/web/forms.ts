@@ -2,6 +2,7 @@
  * Fill in PDF forms: the fillable fields a PDF already has (text boxes, tick boxes, choices). This does not
  * create fields and cannot fill a form that is only a picture of one (a scan, or lines drawn on the page).
  */
+import { openSource } from "./open.ts";
 import {
   PDFDocument, StandardFonts, PDFTextField, PDFCheckBox, PDFRadioGroup, PDFDropdown, PDFOptionList, PDFButton, PDFSignature, PDFName, PDFBool, PDFDict,
   PDFOperator, PDFRef, TextAlignment, layoutMultilineText, layoutSinglelineText, drawRectangle, rotateInPlace, adjustDimsForRotation, reduceRotation,
@@ -35,7 +36,7 @@ export function fieldInfo(f: PDFField): FieldInfo {
 /** The form's fields in reading order: by the page and place of each one's first box (top to bottom, then left to
  *  right), fields with no box on a page last, in the order the form stores them. */
 export async function listFields(bytes: Uint8Array, password?: string): Promise<FieldInfo[]> {
-  const doc = await PDFDocument.load(bytes, password === undefined ? {} : { password }), pages = doc.getPages();
+  const doc = await openSource(bytes, password), pages = doc.getPages();
   const annotPage = new Map<string, number>();
   pages.forEach((p, i) => p.node.Annots()?.asArray().forEach((r) => { if (r instanceof PDFRef) annotPage.set(r.toString(), i); }));
   const pageOf = (w: PDFWidgetAnnotation) => {
@@ -69,7 +70,7 @@ export type FormFonts = { choice: FormFont; faces(doc: PDFDocument): (key: "noto
 
 /** Puts `values` into the fields and saves. `problems` names fields that could not be set and why; `changed` counts fields set. */
 export async function fillForm(bytes: Uint8Array, password: string | undefined, values: Values, flatten: boolean, fonts?: FormFonts): Promise<{ bytes: Uint8Array; changed: number; problems: string[]; drawn: number }> {
-  const doc = await PDFDocument.load(bytes, password === undefined ? {} : { password }), form = doc.getForm(), problems: string[] = [];
+  const doc = await openSource(bytes, password), form = doc.getForm(), problems: string[] = [];
   let changed = 0;
   const helvetica = doc.embedStandardFont(StandardFonts.Helvetica), drawable = new Set(helvetica.getCharacterSet());   // the library's default font for fields
   const helvCan = (t: string) => [...t].every((c) => c === "\n" || drawable.has(c.codePointAt(0)!));

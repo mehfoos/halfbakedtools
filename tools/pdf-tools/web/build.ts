@@ -13,6 +13,8 @@ import type { PageItem, Rotation } from "./session.ts";
 import { OTHER_PAGE_KEYS, type RedactedPage } from "./redact.ts";
 import { addTextLayer } from "./ocr.ts";
 import { addGlyphlessFont } from "./glyphless.ts";
+import { keepOutline } from "./outline.ts";
+import { openSource } from "./open.ts";
 
 export type SourceData =
   | { kind: "pdf"; bytes: Uint8Array; password?: string }
@@ -25,6 +27,9 @@ export type BuildOptions = { imageDpi: number; images?: ImageLayout; crop?: Crop
   /** Redact PDF: drop comments, links, form fields and other page-level extras (OTHER_PAGE_KEYS) from the pages that
    *  are copied, before they are copied, so none of it reaches the saved file. */
   stripOthers?: boolean;
+  /** Keep the source's bookmarks and title when all the PDF pages of a saved file come from one PDF. Never set for
+   *  Redact PDF: a bookmark or the title can repeat the words being removed. */
+  outline?: boolean;
 };   // ownBold: an optional bold file for the own font
 /** For building one page out of a longer document (a preview): its position, and the document's length. */
 export type Place = { index: number; total: number };
@@ -92,7 +97,7 @@ export function makeBuilder(data: Map<string, SourceData>, opts: BuildOptions) {
     const d = data.get(id);
     if (!d || d.kind !== "pdf") throw new Error(`Source ${id} isn't loaded.`);
     let doc = open.get(id);
-    if (!doc) open.set(id, (doc = PDFDocument.load(d.bytes, d.password === undefined ? {} : { password: d.password }).then((loaded) => {
+    if (!doc) open.set(id, (doc = openSource(d.bytes, d.password).then((loaded) => {
       // This copy of the source is private to this builder, so its pages can be stripped before anything is copied.
       if (opts.stripOthers) for (const pg of loaded.getPages()) for (const k of OTHER_PAGE_KEYS) pg.node.delete(PDFName.of(k));
       return loaded;
@@ -197,6 +202,10 @@ export function makeBuilder(data: Map<string, SourceData>, opts: BuildOptions) {
         if (n) await drawMarks(page, [n]);
       }
     }
+    if (opts.outline && bySource.size === 1) {
+      const [[id]] = bySource;
+      keepOutline(await source(id), out, pages.map((p) => (p.src === id ? { page: p.page, scale: p.scale } : null)));
+    }
     return out.save();
   };
 }
@@ -237,7 +246,7 @@ export function marksDrawer(faces: ReturnType<typeof faceSet>, picture: (id: str
  * form fields among it) stays as it is. `marks` by page index; pictures come from `data`.
  */
 export async function addMarksInPlace(bytes: Uint8Array, password: string | undefined, marks: Map<number, Mark[]>, data: Map<string, SourceData>, opts: Pick<BuildOptions, "ownFont" | "ownBold" | "noto" | "han" | "arabic">): Promise<Uint8Array> {
-  const doc = await PDFDocument.load(bytes, password === undefined ? {} : { password });
+  const doc = await openSource(bytes, password);
   const embedded = new Map<string, Promise<PDFImage>>();
   const picture = (id: string) => {
     const d = data.get(id);

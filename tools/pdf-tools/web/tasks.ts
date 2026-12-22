@@ -7,7 +7,7 @@ export const GROUPS = ["Optimise", "Organise", "Convert to PDF", "Convert from P
 export type Group = (typeof GROUPS)[number];
 
 /** Toolbar and option groups a task can show. */
-export type Part = "select" | "move" | "turn" | "duplicate" | "remove" | "selectText" | "moveTo" | "scale" | "split" | "imageDpi" | "compress" | "marks" | "protect" | "numbers" | "watermark" | "crop" | "sign" | "shapes" | "imagePage" | "extractPics" | "compare" | "forms" | "ocr" | "preview" | "redact" | "pdfa" | "fill" | "scan";   // fill: the tick, cross, date and signature buttons of the page editor
+export type Part = "select" | "move" | "turn" | "duplicate" | "remove" | "selectText" | "moveTo" | "scale" | "split" | "imageDpi" | "compress" | "marks" | "protect" | "numbers" | "watermark" | "crop" | "sign" | "shapes" | "imagePage" | "extractPics" | "compare" | "forms" | "ocr" | "preview" | "redact" | "pdfa" | "fill" | "scan" | "lock";   // fill: the tick, cross, date and signature buttons of the page editor; lock: an optional password on what is saved
 
 export type Task = {
   slug: string;                 // page name: /tools/pdf-tools/<slug>/
@@ -37,48 +37,48 @@ export const showsPages = (t: Task): boolean => t.parts.some((p) => p === "selec
 export const TASKS: Task[] = [
   { slug: "merge", name: "Merge PDF", blurb: "Join several PDFs, or PDFs and images, into one file, in the order you choose.", group: "Organise", accept: "both",
     pick: "Select PDF files", hint: "Drag the pages into order, or tick pages and use the buttons. Add more files at any time.",
-    parts: ["select", "move", "remove"], formats: ["pdf"], which: "all", action: "Merge PDF", suffix: "merged", tag: "＋" },
+    parts: ["select", "move", "remove", "lock"], formats: ["pdf"], which: "all", action: "Merge PDF", suffix: "merged", tag: "＋" },
   { slug: "split", name: "Split PDF", blurb: "Cut a PDF into several files: one per page, every few pages, or at the pages you choose.", group: "Organise", accept: "pdf",
     pick: "Select PDF file", hint: "Choose how to split. The files are saved together as one .zip file.",
-    parts: ["split"], formats: ["pdf"], split: "each", which: "all", action: "Split PDF", suffix: "split", tag: "÷" },
+    parts: ["split", "lock"], formats: ["pdf"], split: "each", which: "all", action: "Split PDF", suffix: "split", tag: "÷" },
   { slug: "extract", name: "Extract pages", blurb: "Pick the pages you want from a PDF and save just those as a new PDF.", group: "Organise", accept: "pdf",
     pick: "Select PDF file", hint: "Tick the pages to keep, or type their numbers.",
-    parts: ["select", "selectText"], formats: ["pdf"], which: "selected", action: "Extract pages", suffix: "extracted", tag: "↗" },
+    parts: ["select", "selectText", "lock"], formats: ["pdf"], which: "selected", action: "Extract pages", suffix: "extracted", tag: "↗" },
   { slug: "remove-pages", name: "Remove pages", blurb: "Delete the pages you don't want from a PDF.", group: "Organise", accept: "pdf",
     pick: "Select PDF file", hint: "Tick the pages to delete and press Remove. Your original file is not changed.",
-    parts: ["select", "selectText", "remove"], formats: ["pdf"], which: "all", action: "Save PDF", suffix: "pages-removed", tag: "−" },
+    parts: ["select", "selectText", "remove", "lock"], formats: ["pdf"], which: "all", action: "Save PDF", suffix: "pages-removed", tag: "−" },
   { slug: "organise", name: "Organise PDF", blurb: "Reorder, duplicate, turn and delete pages, across one file or several.", group: "Organise", accept: "both",
     pick: "Select PDF files", hint: "Drag pages into order, or tick pages and use the buttons.",
-    parts: ["select", "move", "turn", "duplicate", "remove", "selectText", "moveTo"], formats: ["pdf"], which: "all", action: "Save PDF", suffix: "organised", tag: "⇄" },
+    parts: ["select", "move", "turn", "duplicate", "remove", "selectText", "moveTo", "lock"], formats: ["pdf"], which: "all", action: "Save PDF", suffix: "organised", tag: "⇄" },
   { slug: "rotate", name: "Rotate PDF", blurb: "Turn pages the right way up: all of them, or just the ones you tick.", group: "Edit", accept: "pdf",
     pick: "Select PDF files", hint: "Press a turn button to turn every page, or tick pages first to turn only those.",
-    parts: ["select", "turn"], formats: ["pdf"], which: "all", action: "Save PDF", turnAllIfNoneSelected: true, suffix: "rotated", tag: "⟳" , selectAll: true },
+    parts: ["select", "turn", "lock"], formats: ["pdf"], which: "all", action: "Save PDF", turnAllIfNoneSelected: true, suffix: "rotated", tag: "⟳" , selectAll: true },
   { slug: "resize", name: "Resize pages", blurb: "Make pages larger or smaller, scaling everything on them to match.", group: "Edit", accept: "pdf",
     pick: "Select PDF files", hint: "Type a percentage and press Resize. Tick pages first to resize only those.",
-    parts: ["select", "scale"], formats: ["pdf"], which: "all", action: "Save PDF", suffix: "resized", tag: "⤢" , selectAll: true },
+    parts: ["select", "scale", "lock"], formats: ["pdf"], which: "all", action: "Save PDF", suffix: "resized", tag: "⤢" , selectAll: true },
 
   { slug: "edit", name: "Edit PDF", blurb: "Add text, pictures, shapes, highlights and freehand drawing to pages: fill in a form, add a note, a date, a signature picture or a logo.", group: "Edit", accept: "both",
     pick: "Select PDF file", hint: "Press ＋ Text, a tick, the date, ＋ Picture, a shape, Highlight or Draw, then drag it into place. This adds to pages; it can't yet change or remove what is already on them.",
-    parts: ["marks", "shapes", "fill"], formats: ["pdf"], which: "all", action: "Save PDF", suffix: "edited", tag: "✎" },
+    parts: ["marks", "shapes", "fill", "lock"], formats: ["pdf"], which: "all", action: "Save PDF", suffix: "edited", tag: "✎" },
   { slug: "crop", name: "Crop PDF", blurb: "Trim the margins off pages: drag the edges of the page, or type the margins. Cut-off parts are hidden, not deleted.", group: "Edit", accept: "pdf",
     pick: "Select PDF files", hint: "Drag the edges of the box on the page, or type the margins. Everything outside the box is hidden when the PDF is opened, but is still stored in the file.",
-    parts: ["crop"], formats: ["pdf"], which: "all", action: "Crop PDF", perFile: true, suffix: "cropped", tag: "▢" },
+    parts: ["crop", "lock"], formats: ["pdf"], which: "all", action: "Crop PDF", perFile: true, suffix: "cropped", tag: "▢" },
   { slug: "page-numbers", name: "Page numbers", blurb: "Add page numbers to a PDF: choose where they go, how they read, and which page they start on.", group: "Edit", accept: "pdf",
     pick: "Select PDF files", hint: "Choose the position and style. The preview shows a page exactly as it will be saved.",
-    parts: ["numbers", "preview"], formats: ["pdf"], which: "all", action: "Add page numbers", perFile: true, suffix: "numbered", tag: "1,2" },
+    parts: ["numbers", "preview", "lock"], formats: ["pdf"], which: "all", action: "Add page numbers", perFile: true, suffix: "numbered", tag: "1,2" },
   { slug: "watermark", name: "Watermark", blurb: "Put words such as DRAFT or CONFIDENTIAL across every page, as faint or as bold as you like.", group: "Edit", accept: "pdf",
     pick: "Select PDF files", hint: "Type the words and choose how they look. The preview shows a page exactly as it will be saved.",
-    parts: ["watermark", "preview"], formats: ["pdf"], which: "all", action: "Add watermark", perFile: true, suffix: "watermarked", tag: "≋" },
+    parts: ["watermark", "preview", "lock"], formats: ["pdf"], which: "all", action: "Add watermark", perFile: true, suffix: "watermarked", tag: "≋" },
   { slug: "look-scanned", name: "Make PDF look scanned", blurb: "Make a PDF look like a paper copy put through a scanner: greyscale or black and white, a slight tilt, grain and specks, as strong as you choose.", group: "Edit", accept: "pdf",
     pick: "Select PDF files", hint: "Fill it in first if you like: open a page to add text, a tick, the date, a signature, a picture or drawing. Then choose how scanned it looks; the preview shows a page exactly as it will be saved. The saved pages are pictures, so their text can't be selected or searched.",
-    parts: ["scan", "marks", "shapes", "fill"], formats: ["pdf"], which: "all", action: "Make it look scanned", perFile: true, suffix: "scanned", tag: "SCN" },
+    parts: ["scan", "marks", "shapes", "fill", "lock"], formats: ["pdf"], which: "all", action: "Make it look scanned", perFile: true, suffix: "scanned", tag: "SCN" },
   { slug: "compress", name: "Compress PDF", blurb: "Make a PDF smaller, down to a size you choose (such as an upload limit), by shrinking the pictures inside it. You see the real new size before you download.", group: "Optimise", accept: "pdf",
     pick: "Select PDF files", hint: "Type the largest size you want (it starts at about half your file), or choose a level, then press Compress to see the new size and a before-and-after preview.",
-    parts: ["compress"], formats: ["pdf"], which: "all", action: "Compress PDF", perFile: true, suffix: "compressed", tag: "↓" },
+    parts: ["compress", "lock"], formats: ["pdf"], which: "all", action: "Compress PDF", perFile: true, suffix: "compressed", tag: "↓" },
 
   { slug: "ocr", name: "OCR PDF", blurb: "Make scanned PDFs searchable: the words in the page pictures are recognised and added as invisible text you can search, select and copy.", group: "Optimise", accept: "pdf",
     pick: "Select PDF files", hint: "Choose the language of the pages (40 are offered). The pages look the same afterwards; recognised text is added on top, invisibly. Recognition takes a few seconds a page and can make mistakes.",
-    parts: ["ocr"], formats: ["pdf"], which: "all", action: "Make searchable", perFile: true, suffix: "ocr", tag: "OCR" },
+    parts: ["ocr", "lock"], formats: ["pdf"], which: "all", action: "Make searchable", perFile: true, suffix: "ocr", tag: "OCR" },
   { slug: "repair", name: "Repair PDF", blurb: "Open a damaged PDF as far as possible and save a clean copy. It fixes damaged structure; it cannot bring back content that is missing.", group: "Optimise", accept: "pdf",
     pick: "Select PDF files", hint: "Each file is opened leniently and every page is checked. The message says what was found and which pages could not be read. Content missing from the file, for example from a cut-off download, cannot be recovered.",
     parts: [], formats: ["pdf"], which: "all", action: "Repair PDF", perFile: true, suffix: "repaired", tag: "✚" },
@@ -91,16 +91,16 @@ export const TASKS: Task[] = [
     pick: "Select Office files", hint: "", parts: [], formats: ["pdf"], which: "all", action: "Convert to PDF", suffix: "converted", tag: "DOC", online: true },
   { slug: "fill-forms", name: "Fill in PDF forms", blurb: "Type into the fillable fields of a PDF form, tick its boxes, choose from its lists, and save the filled copy.", group: "Edit", accept: "pdf",
     pick: "Select a PDF form", hint: "Fill in the fields listed here, or tap or click a field on the form to go to it; the form is redrawn as you go. This needs fillable fields: for a scan, or a form that is only lines and boxes, use Edit PDF.",
-    parts: ["forms"], formats: ["pdf"], which: "all", action: "Save filled form", suffix: "filled", tag: "☑" },
+    parts: ["forms", "lock"], formats: ["pdf"], which: "all", action: "Save filled form", suffix: "filled", tag: "☑" },
   { slug: "sign", name: "Sign PDF", blurb: "Draw your signature and place it on a page. It is a picture of your handwriting, not a digital signature.", group: "Security", accept: "pdf",
     pick: "Select PDF file", hint: "Press ✍ Signature, draw it, press Use, then drag it into place and resize it by its corner square. This adds a picture of your handwriting; it is not a cryptographic (digital) signature.",
-    parts: ["marks", "sign"], formats: ["pdf"], which: "all", action: "Save signed PDF", suffix: "signed", tag: "✍" },
+    parts: ["marks", "sign", "lock"], formats: ["pdf"], which: "all", action: "Save signed PDF", suffix: "signed", tag: "✍" },
   { slug: "unlock", name: "Unlock PDF", blurb: "Save a copy of a password-protected PDF that opens without the password. You need to know the password.", group: "Security", accept: "pdf",
     pick: "Select PDF files", hint: "You'll be asked for each file's password when you add it. Only unlock files you have the right to change.",
     parts: [], formats: ["pdf"], which: "all", action: "Unlock PDF", perFile: true, suffix: "unlocked", tag: "🔓" },
   { slug: "redact", name: "Redact PDF", blurb: "Remove names, numbers and other details for good: mark areas or find words, and those pages are rebuilt without them.", group: "Security", accept: "pdf",
     pick: "Select PDF file", hint: "Find words to remove, or open a page and drag over what to remove. Pages with areas are saved as pictures with the areas painted black, so nothing under them stays in the file.",
-    parts: ["redact"], formats: ["pdf"], which: "all", action: "Redact PDF", suffix: "redacted", tag: "▮" },
+    parts: ["redact", "lock"], formats: ["pdf"], which: "all", action: "Redact PDF", suffix: "redacted", tag: "▮" },
   { slug: "protect", name: "Protect PDF", blurb: "Lock a PDF with a password, so it can only be opened by someone who knows it.", group: "Security", accept: "pdf",
     pick: "Select PDF files", hint: "Choose a password. Everyone who opens the saved PDF will have to type it.",
     parts: ["protect"], formats: ["pdf"], which: "all", action: "Protect PDF", perFile: true, suffix: "protected", tag: "🔒" },
@@ -138,14 +138,14 @@ export const TASKS: Task[] = [
     parts: [], formats: ["html"], which: "all", action: "Convert to HTML", suffix: "html", tag: "WEB", selectAll: true },
   { slug: "image-to-pdf", name: "Images to PDF", blurb: "Turn JPG, PNG, TIFF, BMP, WebP, GIF or SVG pictures into a PDF, one picture per page.", group: "Convert to PDF", accept: "image",
     pick: "Select images", hint: "Drag the pictures into order and turn any that are sideways. Under Page, choose a page size and margin.",
-    parts: ["select", "move", "turn", "remove", "imageDpi", "imagePage"], formats: ["pdf"], which: "all", action: "Convert to PDF", suffix: "images", tag: "IMG" },
+    parts: ["select", "move", "turn", "remove", "imageDpi", "imagePage", "lock"], formats: ["pdf"], which: "all", action: "Convert to PDF", suffix: "images", tag: "IMG" },
 ];
 
 /** Everything at once, including saving in any format and the settings file. */
 export const WORKSPACE: Task = {
   slug: "workspace", name: "All-in-one workspace", blurb: "Every tool on one page, for jobs that need several steps: arrange, then split or convert, and save your settings to carry on later.", group: "Organise", accept: "both",
   pick: "Select PDFs or images", hint: "Tick pages to select them, then use the buttons. Drag pages to reorder them.",
-  parts: ["select", "move", "turn", "duplicate", "remove", "selectText", "moveTo", "scale", "split", "imageDpi", "compress", "marks", "shapes", "imagePage", "numbers", "watermark"],
+  parts: ["select", "move", "turn", "duplicate", "remove", "selectText", "moveTo", "scale", "split", "imageDpi", "compress", "marks", "shapes", "imagePage", "numbers", "watermark", "lock"],
   formats: ["pdf", "png", "jpeg", "webp", "tiff", "bmp", "txt"], which: "all", action: "Save all pages", suffix: "edited", tag: "ALL",
 };
 

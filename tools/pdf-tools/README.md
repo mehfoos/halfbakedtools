@@ -8,21 +8,26 @@ The interface is task-first (one page per job), modelled on how ilovepdf.com wor
 site's theme. Compression, in-page editing, PDF to Word/PowerPoint/Excel/HTML and Word/Excel/PowerPoint to PDF are built; HTML files to PDF is not.
 **If you are continuing this work, start with [`ROADMAP.md`](ROADMAP.md).**
 
-## Status and next (13 Dec 2026)
+## Status and next (22 Dec 2026)
 
+- **Last change 22 Dec 2026 (owner approved a preview):** bookmarks and title kept when a saved file's PDF pages come from one PDF
+  (`web/outline.ts`); an optional password on most saved PDFs ("lock" in `web/tasks.ts`, `components/PasswordFields.astro`);
+  ten more scripts in "Noto Sans (many alphabets)" and line breaks between words in scripts without spaces
+  (`breakable` in `web/textpdf.ts`); `web/open.ts` puts right two faults with password-protected sources. Checked in
+  headless Chrome and with qpdf and poppler (`VERIFICATION.md`). Possible next: bookmarks from several merged PDFs.
 - **18 Dec 2026 (owner approved a preview):** every task warns before leaving with files added and not yet saved
   (site helper `site/src/lib/unsaved.ts`, wired at the end of `web/ui.ts`; any download counts as saved).
-- **Last change 13 Dec 2026 (owner approved a preview):** Word, Excel, PowerPoint to PDF
+- **Change 13 Dec 2026 (owner approved a preview):** Word, Excel, PowerPoint to PDF
   (`pages/office-to-pdf.astro`, `web/officeui.ts`, `web/officeconv.ts`, `public/sw.js`), LibreOffice 24.8 in
   WebAssembly. The old "sometimes hangs" was a deadlock inside the engine, measured and mitigated (8 threads, a
   3-second pause after start-up, restart and retry); see `DECISIONS.md` and `VERIFICATION.md`. Uses the site's
   `tool.json` "vendorPatch" and "vendorGzip" and the copy of a tool's `public/` folder (`scripts/sync-data.mjs`).
   Checked in headless Chrome only. Next: Safari, Firefox, phones, large documents.
-- **Offline copy (5 Dec 2026, owner approved):** `/tools/pdf-tools/offline/` is one HTML file (about 59 MB) holding
+- **Offline copy (5 Dec 2026, owner approved):** `/tools/pdf-tools/offline/` is one HTML file (about 61 MB) holding
   every task, to save and run from disk; its policy blocks every connection. Linked as a download from the home page
   and the methods page. Left out to keep it small: OCR languages other than English
   (Chinese, Japanese and Korean fonts added at the owner's request). Tested from disk in headless Chrome only (see VERIFICATION.md).
-- **Last change 10 Dec 2026 (owner approved a preview):** "Make PDF look scanned"
+- **Change 10 Dec 2026 (owner approved a preview):** "Make PDF look scanned"
   (`web/scan.ts`, `web/scanui.ts`, `pages/look-scanned.astro`): strength, greyscale / black and white / colour,
   lighter or darker print, tilt up to 0 to 5°, scanner edge (grey line, dark border or none), and Edit PDF's additions (text, tick, date, signature, pictures, drawing) drawn in before the effect, different on each page, detail, and a page-by-page preview that is
   exactly the saved page. Checked in headless Chrome at desktop and Pixel 7 sizes only. Next:
@@ -71,6 +76,8 @@ Never add: a server-side step, a third-party script or font, telemetry, or "reme
 - `web/ranges.ts`: page-range text ("1-3, 5, 8-")
 - `web/session.ts`: session model, page edits, split plan, settings file (read and write)
 - `web/build.ts`: writes PDFs (pdf-lib). No DOM, so it is tested in Node
+- `web/outline.ts`: bookmarks and title carried into a file made of copied pages (pure, tested)
+- `web/open.ts`: opens source PDFs, password-protected ones included (use it rather than `PDFDocument.load` for sources)
 - `web/render.ts`: browser-only PDF.js wrapper (previews, page images, text)
 - `web/marks.ts`: text and pictures added to pages: model and geometry (pure, tested); `web/editor.ts`: the page editor
 - `web/scan.ts`: Make PDF look scanned: the look of each page and the pixel changes (pure, tested); `web/scanui.ts`: draws and stores the pages (browser)

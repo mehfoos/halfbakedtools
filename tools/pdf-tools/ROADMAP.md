@@ -120,9 +120,11 @@ items are listed at the bottom of [`VERIFICATION.md`](VERIFICATION.md).
 - [ ] Pages with a `UserUnit` other than 1 (rare, very large pages) are untested.
 - [ ] Multi-image TIFF: use every image, not only the first (`loadImage` in `web/ui.ts`; a source would then have
       several pages and `SourceData` needs one image per page).
-- [ ] Keep bookmarks (outline) and document title when the output comes from a single source PDF.
+- [x] Keep bookmarks (outline) and document title when the output comes from a single source PDF (`web/outline.ts`,
+      2026-12-22). Not yet: joining the bookmarks of several merged PDFs; links between pages.
 - [ ] `ui.ts` re-draws the whole page grid on every change. Fine for hundreds of pages; revisit if slow.
-- [ ] Optional password-protected output (the fork of pdf-lib can encrypt; check its API before promising).
+- [x] Optional password-protected output (2026-12-22): "Add a password (optional)" on every task with the "lock" part.
+      Not on Repair PDF, Text to PDF and Office to PDF; never on PDF/A, whose standard forbids encryption.
 
 ## How to extend the design
 
