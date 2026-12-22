@@ -11,12 +11,16 @@ import type { RateRow, BusLoad } from "./health.ts";
 import type { App } from "./ui-common.ts";
 import { $, esc, nf } from "./ui-common.ts";
 import type { DmLamps } from "./j1939types.ts";
+import type { DiagState } from "./config.ts";
 
 export interface DiagUi {
   onMessage(m: FromWorker): void;
   shown(): void;
   hidden(): void;
   dataChanged(): void;
+  /** The settings, the open parts and the fault text table, for the configuration file (config.ts). */
+  getState(): DiagState;
+  setState(s: DiagState): void;
 }
 
 const ROWS_SHOWN = 500;
@@ -252,7 +256,40 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
   });
   renderTable();
 
+  // ---------------------------------------------------------------- configuration file
+
+  const inp = (id: string) => $(id) as HTMLInputElement;
+  function getState(): DiagState {
+    return {
+      gap: inp("diagGap").value, mult: inp("diagMult").value, userGap: inp("diagUserGap").value, userOver: inp("diagUserOver").checked, rate: inp("diagRate").value,
+      open: { settings: ($("diagSettings") as HTMLDetailsElement).open, faultText: ($("faultText") as HTMLDetailsElement).open },
+      gapsOnly, openTables: [...openIds], faultText: table.rows.map((r) => ({ ...r })),
+    };
+  }
+  function setState(s: DiagState): void {
+    inp("diagGap").value = s.gap; inp("diagMult").value = s.mult; inp("diagUserGap").value = s.userGap; inp("diagUserOver").checked = s.userOver; inp("diagRate").value = s.rate;
+    ($("diagSettings") as HTMLDetailsElement).open = s.open.settings;
+    ($("faultText") as HTMLDetailsElement).open = s.open.faultText;
+    gapsOnly = s.gapsOnly;
+    openIds.clear();
+    for (const k of s.openTables) openIds.add(k);
+    table = new FaultTextTable();
+    for (const r of s.faultText) {
+      const why = table.add(r);
+      if (why) $("ftStatus").textContent = `A fault text row from the configuration was not used: ${why}.`;
+    }
+    problems = [];
+    settingsNote();
+    renderTable();
+    renderFaults();
+    renderHealth();
+    stale = true;
+    if (visible) run();
+  }
+
   return {
+    getState,
+    setState,
     onMessage(m) {
       if (m.type !== "diag" || m.qid !== qid) return;
       if (m.error) { $("diagStatus").textContent = `Diagnostics stopped with an error: ${m.error}`; return; }

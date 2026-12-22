@@ -6,6 +6,24 @@ codes and bus problems, and work out calculated signals with formulas. Later pha
 
 ## Status and next (22 Dec 2026)
 
+- **Configuration file (22 Dec 2026), built, waiting for the owner's preview (desktop and phone):** the project file is
+  now called the configuration file and, as version 3 (`config.ts`; versions 1 and 2 still load), saves every tab's
+  settings: plots (signals, styles, axes, zoom, cursors, XY), find and go-to, selected and expanded rows, Diagnostics
+  and Convert settings, fault texts, folded sections, the last tab used. Loading lists the files with "Choose these
+  files" (several at once), "Choose the folder they are in" and drop; anything not put back is listed. Optional
+  "Remember files on this computer" (file handles in IndexedDB, off by default, Chrome and Edge only, `ui-remember.ts`).
+  Checked in headless Chromium: save, reload, reopen by folder and by multi-select in another order, saved again: the
+  same JSON both ways; screenshots of every tab equal apart from status lines. Not tried: the browser's own permission
+  prompt and file picker for remembered files; Firefox and Safari.
+- **Export plots (22 Dec 2026), built, waiting for the owner's preview (desktop and phone):** one Export menu in the
+  plot toolbar ("Signals to CSV or Excel…" first, then the plot exports): a picture (PNG at ×1 or ×2 and a chosen
+  width, or SVG through `plot-svg.ts`), a set of pictures (one PNG per plot, zip), a report (one HTML file, no
+  script, prints to PDF) and an interactive page (one HTML file with the exact samples, packed by `plot-pack.ts`, and
+  a viewer, `viewer-main.ts`, built at site build time by `viewer-build.ts` and carried in the tool page as data).
+  Pure parts in `plot-export.ts`, page in `ui-plot-export.ts`. Checked in Chromium (1400 px): every kind saved; the
+  report and the interactive page opened from file:// with no console message and no request; zoom, cursors and
+  signal toggles in the interactive page. Not done: XY plots in the interactive page; Safari and Firefox not tried;
+  a phone check of the dialog.
 - **Layout (22 Dec 2026), built, waiting for the owner's preview (desktop and phone):** a first tab, Set-up (Files,
   Databases, Project), with the other tabs usable once a log file has been read; no automatic tab change, "Next: Trace"
   at its foot, a status line and warning mark for Set-up in the sticky tab bar (`tabs.ts`); "Trace beside plot" on

@@ -21,7 +21,7 @@ import { setCatalogue, timelineOf } from "./ui-signals.ts";
 import { initCalc } from "./ui-calc.ts";
 import type { CalcUi } from "./ui-calc.ts";
 import { jCellsFrame, jCellsSession, jLines, sessLines, sessSummary, sessDetail, renderClaims, fileJ1939Facts, fileOrphansHtml, SESSION_TYPE } from "./ui-j1939.ts";
-import { initCollapse } from "./ui-collapse.ts";
+import { initCollapse, setExpanded } from "./ui-collapse.ts";
 import { initTips } from "./tip.ts";
 import { icon } from "./icons.ts";
 import { compileSearch, scopesText, SCOPES, EVENT_WORD } from "./search.ts";
@@ -31,6 +31,8 @@ import type { GotoKind } from "./goto.ts";
 import { stepTab, shownTabs, splitShare, clampShare, setupStatus } from "./tabs.ts";
 import { filterChips, withoutChip } from "./chips.ts";
 import type { ChipKey } from "./chips.ts";
+import { TAB_NAMES } from "./config.ts";
+import type { RefMap, Settings, SetupState, TraceState } from "./config.ts";
 
 const worker: Worker = new CanWorker();
 /** The tabs' order: Set-up, Trace, Plots, Diagnostics, Convert, Calculated (see "tabs" below). */
@@ -73,10 +75,12 @@ function addFiles(list: FileList | File[]): void {
   addLogs(all.filter((f) => !isDb(f) && !isProject(f)));
 }
 
-function addLogs(list: File[]): void {
+function addLogs(list: File[]): number[] {
+  const ids: number[] = [];
   for (const file of list) {
     if (fileUis.size >= MAX_VIEW_FILES) { alertFiles(`At most ${MAX_VIEW_FILES} files can be open at once.`); break; }
     const id = nextFileId++;
+    ids.push(id);
     const el = document.createElement("li");
     el.className = "file";
     el.innerHTML = `
@@ -99,17 +103,7 @@ function addLogs(list: File[]): void {
     const ui: FileUi = { id, file, s: null, el, q, skipKey: "", notesKey: "", offset: 0, sha256: "" };
     fileUis.set(id, ui);
     (q(".fremove") as HTMLButtonElement).setAttribute("aria-label", `Remove ${file.name}`);
-    q(".fremove").addEventListener("click", () => {
-      send({ type: "remove", fileId: id });
-      fileUis.delete(id);
-      el.remove();
-      updateFilesNote();
-      for (const k of Object.keys(app.assign)) if (k.startsWith(`${id}:`)) delete app.assign[k];
-      filesChanged(true);
-      viewsChanged();
-      dbPanel.channelsChanged();
-      projectPanel.update();
-    });
+    q(".fremove").addEventListener("click", () => removeLog(id));
     q(".foff").addEventListener("change", (e) => {
       const v = Number((e.target as HTMLInputElement).value);
       ui.offset = Number.isFinite(v) ? v : 0;
@@ -127,6 +121,21 @@ function addLogs(list: File[]): void {
     send({ type: "open", fileId: id, file });
   }
   updateFilesNote();
+  return ids;
+}
+
+function removeLog(id: number): void {
+  const ui = fileUis.get(id);
+  if (!ui) return;
+  send({ type: "remove", fileId: id });
+  fileUis.delete(id);
+  ui.el.remove();
+  updateFilesNote();
+  for (const k of Object.keys(app.assign)) if (k.startsWith(`${id}:`)) delete app.assign[k];
+  filesChanged(true);
+  viewsChanged();
+  dbPanel.channelsChanged();
+  projectPanel.update();
 }
 
 /** The Files heading's summary (shown also when the section is collapsed) and the "every file" buttons. */
@@ -244,7 +253,7 @@ function fileUpdate(s: FileSummary): void {
   if (!before || before.channels.join() !== s.channels.join() || before.format !== s.format) { dbPanel.channelsChanged(); projectPanel.update(); }
   const framesChanged = !before || before.frames !== s.frames || before.events.length !== s.events.length || before.status !== s.status || before.j1939.sessions !== s.j1939.sessions;
   if (framesChanged) filesChanged(s.status !== "reading");
-  if (s.status !== "reading" && (!before || before.status !== s.status || before.frames !== s.frames)) viewsChanged();
+  if (s.status !== "reading" && (!before || before.status !== s.status || before.frames !== s.frames)) { viewsChanged(); if (before?.status !== s.status) projectPanel.update(); }
   updateClaims();
 }
 
@@ -317,7 +326,7 @@ function filesChanged(now: boolean): void {
   updateMemLine();
   clearTimeout(refreshTimer);
   const wait = now ? 30 : Math.max(30, 1500 - (Date.now() - lastRefresh));
-  refreshTimer = window.setTimeout(refreshView, wait);
+  refreshTimer = window.setTimeout(() => { refreshTimer = 0; refreshView(); }, wait);
 }
 
 function updateChannelFilter(): void {
@@ -1194,6 +1203,117 @@ function onGotoRow(m: Extract<FromWorker, { type: "gotoRow" }>): void {
   gotoMsg(`Row ${nf(m.row + 1)} of ${nf(viewN)}, at ${when(m.t)}: the last row at or before ${gotoCtx.text}${after}.`);
 }
 
+// ---------------------------------------------------------------- configuration file: Set-up and Trace settings
+
+/** Trace settings from a configuration, put back once the next view of the trace has arrived. */
+let wantTrace: { t: TraceState; report: (text: string) => void } | null = null;
+
+const toggleOf = (panel: string) => $(panel).querySelector<HTMLElement>("button.ptoggle")!;
+const isOpen = (panel: string) => toggleOf(panel).getAttribute("aria-expanded") === "true";
+const detailsEl = (id: string) => $(id) as HTMLDetailsElement;
+
+function getSetup(map: RefMap, dbIds: number[]): SetupState {
+  const logs = [...fileUis.values()];
+  return {
+    budget: ($("budget") as HTMLInputElement).value,
+    open: { files: isOpen("filesPanel"), databases: isOpen("dbPanel"), channels: detailsEl("channels").open, memory: detailsEl("memory").open },
+    foldedFiles: logs.filter((u) => u.el.classList.contains("collapsed")).map((u) => map.fileOut(u.id)).filter((k): k is number => k !== null),
+    foldedDbs: dbIds.flatMap((id, k) => (dbViews.get(id)?.el.classList.contains("collapsed") ? [k] : [])),
+    dbcUtf8: dbIds.flatMap((id, k) => (app.dbcUtf8(id) ? [k] : [])),
+  };
+}
+
+/** Set-up settings that name no file: the memory budget (for files opened after it), open sections. */
+function setSetupEarly(s: SetupState): void {
+  const b = $("budget") as HTMLInputElement;
+  if (b.value !== s.budget) { b.value = s.budget; b.dispatchEvent(new Event("change")); }
+  setExpanded(toggleOf("filesPanel"), s.open.files);
+  setExpanded(toggleOf("dbPanel"), s.open.databases);
+  detailsEl("channels").open = s.open.channels;
+  detailsEl("memory").open = s.open.memory;
+}
+
+function getTrace(): TraceState {
+  const f = readSearch();
+  return {
+    tab: TAB_NAMES[activeTab || lastView], beside, split: splitShareNow,
+    open: { filters: detailsEl("filters").open, claims: detailsEl("claims").open },
+    find: { query: f.query, scopes: { ...f.scopes }, matchCase: f.matchCase, wholeWord: f.wholeWord },
+    goto: { kind: ($("gotoKind") as HTMLSelectElement).value as GotoKind, text: ($("gotoVal") as HTMLInputElement).value },
+    sel, expanded: [...expKeys], pos, followEnd, fixedSel: fixedSelKey, fixedExpanded: [...fixedExp],
+    details: layoutOpen ? layoutWant : -1,
+  };
+}
+
+function setGotoKind(t: TraceState, report?: (text: string) => void): void {
+  const k = $("gotoKind") as HTMLSelectElement;
+  k.value = t.goto.kind;
+  updateGoto();
+  if (report && k.value !== t.goto.kind) report(`Trace, go to: "date and time" is not available with the files open now; "time" is chosen instead.`);
+}
+
+/** Trace settings that name no row: find, go to, open sections, "Trace beside plot" and its share. */
+function setTraceEarly(t: TraceState): void {
+  ($("findText") as HTMLInputElement).value = t.find.query;
+  for (const b of document.querySelectorAll<HTMLInputElement>("#findOpts input[data-scope]")) b.checked = t.find.scopes[b.dataset.scope as Scope] === true;
+  ($("findCase") as HTMLInputElement).checked = t.find.matchCase;
+  ($("findWord") as HTMLInputElement).checked = t.find.wholeWord;
+  findNote();
+  findStatus("");
+  setGotoKind(t);
+  ($("gotoVal") as HTMLInputElement).value = t.goto.text;
+  detailsEl("filters").open = t.open.filters;
+  detailsEl("claims").open = t.open.claims;
+  beside = t.beside;
+  splitShareNow = clampShare(t.split);
+  renderTabs();
+}
+
+/** The open tab now, and the selected row, position and expanded rows once the trace's view has arrived. */
+function setTraceFiles(t: TraceState, report: (text: string) => void): void {
+  setTraceEarly(t);
+  setGotoKind(t, report);
+  // The page does not change tab by itself: the configuration panel offers to open the saved tab.
+  const k = TAB_NAMES.indexOf(t.tab);
+  if (k > 0 && enabledTabs()[k]) lastView = k;
+  else if (k > 0) report(`The ${t.tab} tab cannot be opened: no log file with frames is open.`);
+  wantTrace = { t, report };
+  refreshView();
+}
+
+/** Called with each new view of the trace (current qid) while trace settings wait. */
+function applyWantTrace(): void {
+  if (!wantTrace) return;
+  const { t, report } = wantTrace;
+  wantTrace = null;
+  if (mode === "chrono") {
+    expanded.clear();
+    const lost = t.expanded.filter((r) => r >= viewN);
+    for (const r of t.expanded) if (r < viewN) { expanded.set(r, [subAll(`<span class="muted">Decoding…</span>`)]); send({ type: "decode", qid, r }); }
+    expKeys = [...expanded.keys()].sort((a, b) => a - b);
+    if (lost.length) report(`Trace: ${nf(lost.length)} expanded ${lost.length === 1 ? "row is" : "rows are"} past the last of the ${nf(viewN)} rows now in the view and ${lost.length === 1 ? "was" : "were"} not expanded.`);
+    if (t.sel >= viewN) report(`Trace: the selected row ${nf(t.sel + 1)} is past the last of the ${nf(viewN)} rows now in the view; no row is selected.`);
+    sel = t.sel < viewN ? t.sel : -1;
+    if (sel >= 0) scrollToRow(sel);
+    if (t.details >= 0 && t.details < viewN) openLayout(t.details);
+    else { layoutOpen = false; layoutWant = -1; $("layoutBox").hidden = true; }
+  } else {
+    fixedSelKey = t.fixedSel;
+    fixedExp.clear();
+    for (const key of t.fixedExpanded) fixedExp.add(key);
+    fixedScroll = t.fixedSel >= 0;
+    if (!t.followEnd && t.pos >= viewN) report(`Trace: the position, row ${nf(t.pos + 1)}, is past the last of the ${nf(viewN)} rows now in the view; the last row is used.`);
+    pos = t.followEnd || t.pos < 0 ? viewN - 1 : Math.min(t.pos, viewN - 1);
+    followEnd = pos === viewN - 1;
+    fixedWantSel = t.fixedSel >= 0 ? report : null;
+  }
+}
+/** One row per identifier: report it if the saved selected identifier is not among the rows. */
+let fixedWantSel: ((text: string) => void) | null = null;
+
+/** Callers waiting for the next list of signals (catalogue). */
+const catWaiters: (() => void)[] = [];
+
 // ---------------------------------------------------------------- worker messages
 
 worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
@@ -1232,6 +1352,8 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
         expKeys = [...expanded.keys()].sort((a, b) => a - b);
         if (layoutOpen && layoutWant >= 0) { const r = layoutWant; layoutWant = -1; followLayout(r); }
       }
+      // Trace settings wait for the last refresh already planned (files just read), which would clear expanded rows.
+      if (wantTrace && !refreshTimer) applyWantTrace();
       if (mode === "chrono") { if (sel >= viewN) sel = viewN - 1; setCount(); }
       else {
         ($("pos") as HTMLInputElement).max = String(Math.max(0, viewN - 1));
@@ -1254,6 +1376,7 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       fixedRows = m.rows;
       fixedAt = m.at;
       fixedSel = fixedSelKey >= 0 ? fixedRows.findIndex((x) => x.key === fixedSelKey) : -1;
+      if (fixedWantSel && m.pos === pos) { if (fixedSel < 0) fixedWantSel("Trace: the selected identifier is not among the identifiers up to the position; none is selected."); fixedWantSel = null; }
       buildFixedItems();
       $("posText").textContent = fixedAt ? `Row ${nf(pos + 1)} of ${nf(viewN)}, ${fmtSeconds(fixedAt.t)} s` : "";
       setCount();
@@ -1321,6 +1444,7 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       setCatalogue(m.cat, m.timeline);
       plots.onMessage(m);
       calc.onMessage(m);
+      for (const fn of catWaiters.splice(0)) fn();
       break;
     default:
       plots.onMessage(m);
@@ -1477,7 +1601,7 @@ gbody.addEventListener("keydown", (e) => {
 const dbViews = new Map<number, { s: DbSummary; bytes: Uint8Array; el: HTMLLIElement }>();
 const app: App = {
   send,
-  logs: () => [...fileUis.values()].map((u) => ({ id: u.id, name: u.file.name, size: u.file.size, sha256: u.sha256, format: u.s?.format ?? null, offset: u.offset, channels: u.s?.channels ?? [] })),
+  logs: () => [...fileUis.values()].map((u) => ({ id: u.id, name: u.file.name, size: u.file.size, sha256: u.sha256, format: u.s?.format ?? null, offset: u.offset, channels: u.s?.channels ?? [], reading: !u.s || u.s.status === "reading" })),
   dbs: () => [...dbViews.values()].map((d) => ({ s: d.s, bytes: d.bytes })),
   assign: {},
   choices: emptyChoices(),
@@ -1486,6 +1610,7 @@ const app: App = {
   chanModes,
   configChanged: () => { send({ type: "dbConfig", assign: app.assign, choices: app.choices, modes: app.modes, dbModes: app.dbModes }); dbPanel.channelsChanged(); },
   addLogs: (files) => addLogs(files),
+  removeLog: (fileId) => removeLog(fileId),
   addDbBytes: (name, bytes, encoding) => dbPanel.addBytes(name, bytes, encoding),
   rereadAs: (fileId, format) => send({ type: "reread", fileId, format: format as FormatId }),
   setOffset: (fileId, seconds) => {
@@ -1513,6 +1638,27 @@ const app: App = {
   setupChanged: () => updateSetupStatus(),
   getCalc: () => calcUi?.get() ?? [],
   setCalc: (defs) => calcUi?.set(defs),
+  folded: (kind, id) => !!(kind === "log" ? fileUis.get(id)?.el : dbViews.get(id)?.el)?.classList.contains("collapsed"),
+  setFolded: (kind, id, folded) => {
+    const btn = (kind === "log" ? fileUis.get(id)?.el : dbViews.get(id)?.el)?.querySelector<HTMLElement>(":scope > .fhead > button.ftoggle");
+    if (btn) setExpanded(btn, !folded);
+  },
+  dbcUtf8: (dbId) => (dbViews.get(dbId)?.el.querySelector<HTMLSelectElement>(".dsaveenc")?.value ?? "") === "utf-8",
+  setDbcUtf8: (dbId, on) => { const sel = dbViews.get(dbId)?.el.querySelector<HTMLSelectElement>(".dsaveenc"); if (sel) sel.value = on ? "utf-8" : "windows-1252"; },
+  getSettings: (map, dbIds): Settings => ({ setup: getSetup(map, dbIds), trace: getTrace(), plots: plots.getState(map), diag: diag.getState(), convert: convert.getState(map) }),
+  setSettings: (s, map, phase, report) => {
+    if (phase === "early") {
+      if (s.setup) setSetupEarly(s.setup);
+      if (s.trace) setTraceEarly(s.trace);
+      if (s.diag) diag.setState(s.diag);
+      return;
+    }
+    if (s.plots) plots.setState(s.plots, map, report);
+    if (s.convert) convert.setState(s.convert, map, report);
+    if (s.trace) setTraceFiles(s.trace, report);
+  },
+  whenCatalogue: (fn) => { catWaiters.push(fn); requestCatalogue(); },
+  openTab: (name) => { const k = TAB_NAMES.indexOf(name); if (k >= 0 && enabledTabs()[k]) { selectTab(k, true); toPanelTop(); } },
 };
 let calcUi: CalcUi | null = null;
 const dbPanel = initDbPanel(app, dbViews);
@@ -1548,6 +1694,8 @@ const TABS = [
   { tab: "tab-calc", panel: "calcPanel", ui: calc },
 ] as const;
 let activeTab = 0;
+/** The last tab opened after Set-up (saved in the configuration: Save is on Set-up, so the open tab is always that one). */
+let lastView = 0;
 let anyReady = false;
 /** "Trace beside plot": chosen by the visitor; shown only on a window at least 1400 px wide. */
 let beside = false;
@@ -1604,6 +1752,7 @@ function setReady(ready: boolean): void {
 }
 function selectTab(k: number, focus = false): void {
   if (!enabledTabs()[k]) return;
+  if (k) lastView = k;
   if (k !== activeTab) { activeTab = k; renderTabs(); toPanelTop(); }
   if (focus) $(TABS[k].tab).focus({ preventScroll: true });
 }
@@ -1679,7 +1828,7 @@ function updateSetupStatus(): void {
   });
   $("setupStatus").textContent = st.text;
   $("setupWarn").hidden = !st.warn;
-  $("tab-setup").dataset.tip = st.warn ? `Needs attention: ${st.warn}` : "Files, databases, channels and the project file";
+  $("tab-setup").dataset.tip = st.warn ? `Needs attention: ${st.warn}` : "Files, databases, channels and the configuration file";
 }
 
 /** Files, databases, offsets or J1939 reading changed: the open tab asks the worker again (others when shown). */

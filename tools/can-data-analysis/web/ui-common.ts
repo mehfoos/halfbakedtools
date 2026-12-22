@@ -4,6 +4,7 @@ import type { ToWorker, DbSummary, ChanReport } from "./worker.ts";
 import type { FilterSpec } from "./trace.ts";
 import type { Choices, MatchMode } from "./dbset.ts";
 import type { CalcDef } from "./calc.ts";
+import type { RefMap, Settings, TabName } from "./config.ts";
 
 export const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 export const esc = (s: string) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -21,6 +22,8 @@ export interface LogFileView {
   format: string | null;
   offset: number;
   channels: number[];
+  /** Still being read (or not started): its frames and channels may change. */
+  reading: boolean;
 }
 
 /** An open database as the panels see it; `bytes` are kept for "include the database text". */
@@ -44,7 +47,10 @@ export interface App {
   chanModes: Map<string, ChanReport>;
   /** Sends channel assignment and choices to the worker. */
   configChanged(): void;
-  addLogs(files: File[]): void;
+  /** Opens log files, in the order given; returns the page's number for each. */
+  addLogs(files: File[]): number[];
+  /** Closes a log file, as its remove button does. */
+  removeLog(fileId: number): void;
   addDbBytes(name: string, bytes: Uint8Array, encoding: string): void;
   rereadAs(fileId: number, format: string): void;
   setOffset(fileId: number, seconds: number): void;
@@ -58,4 +64,24 @@ export interface App {
   /** The calculated signals (Calculated tab), and replacing them (a loaded project). */
   getCalc(): CalcDef[];
   setCalc(defs: CalcDef[]): void;
+  /** A log file's or database's entry folded to its heading, and folding it (configuration file). */
+  folded(kind: "log" | "db", id: number): boolean;
+  setFolded(kind: "log" | "db", id: number, folded: boolean): void;
+  /** A database's "Save as DBC" encoding is UTF-8 (the default is Windows-1252), and setting it. */
+  dbcUtf8(dbId: number): boolean;
+  setDbcUtf8(dbId: number, on: boolean): void;
+  /**
+   * The settings of every tab for the configuration file (config.ts). `map` turns the page's file numbers into the
+   * file list's indices; `dbIds` lists the page's numbers of the databases in the file's order.
+   */
+  getSettings(map: RefMap, dbIds: number[]): Settings;
+  /**
+   * Puts saved settings back: phase "early" what names no file (as soon as the file is loaded), phase "files" the rest
+   * (once its files are open and read). Anything that cannot be put back is passed to `report`, now or later.
+   */
+  setSettings(s: Settings, map: RefMap, phase: "early" | "files", report: (text: string) => void): void;
+  /** Asks the worker for the list of signals again and calls `fn` once it has answered. */
+  whenCatalogue(fn: () => void): void;
+  /** Opens a tab (when it can be used). */
+  openTab(name: TabName): void;
 }

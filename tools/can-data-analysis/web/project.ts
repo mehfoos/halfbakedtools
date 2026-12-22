@@ -9,6 +9,11 @@
 // ("annex"), the PGN, source and destination filters, the "J1939 transport sessions" row type, the J1939 view
 // settings, and the clash choice "match on source address". Version 1 files are read as before. Phase 8 adds the
 // optional field `calculated` (calculated signals) without a new version number.
+//
+// Version 3 (22 Dec 2026; the page calls the file a "configuration") adds `settings`: everything else the visitor set
+// in each tab (plots, cursors and zoom, find and go to, the selected row, Diagnostics and Convert settings, the fault
+// text table, folded sections; config.ts). The version number changed so that an older page refuses the file rather
+// than quietly leaving most of it out. Versions 1 and 2 are read as before, with no settings.
 
 import type { FilterSpec } from "./trace.ts";
 import type { Choices, MessageChoice } from "./dbset.ts";
@@ -16,10 +21,12 @@ import type { MatchMode } from "./j1939types.ts";
 import { defaultFilter } from "./trace.ts";
 import type { CalcDef } from "./calc.ts";
 import { readCalcDefs } from "./calc.ts";
+import type { Settings } from "./config.ts";
+import { readSettings } from "./config.ts";
 
 export const PROJECT_KIND = "halfbakedtools.com/can-data-analysis project";
 /** Version of the project file layout. A reader refuses a newer one it does not know. */
-export const PROJECT_VERSION = 2;
+export const PROJECT_VERSION = 3;
 
 const MODES: MatchMode[] = ["id", "pgn", "pgn-sa", "pgn-sa-da"];
 const isMode = (x: unknown): x is MatchMode => MODES.includes(x as MatchMode);
@@ -83,6 +90,8 @@ export interface Project {
    * the rest of the file as before and leaves the calculated signals out.
    */
   calculated?: CalcDef[];
+  /** Version 3: the settings of each tab (config.ts). Absent in older files. */
+  settings?: Settings;
 }
 
 // ---------------------------------------------------------------- SHA-256
@@ -198,9 +207,9 @@ export function parseProject(text: string): { project: Project | null; errors: s
   const errors: string[] = [];
   let j: unknown;
   try { j = JSON.parse(text); } catch (e) { return { project: null, errors: [`Not a JSON file: ${(e as Error).message}`] }; }
-  if (!isObj(j) || j.kind !== PROJECT_KIND) return { project: null, errors: ["This is not a project file of this tool."] };
-  if (!isNum(j.version) || j.version < 1) return { project: null, errors: ["The project file has no valid version number."] };
-  if (j.version > PROJECT_VERSION) return { project: null, errors: [`The project file is version ${j.version}; this page reads up to version ${PROJECT_VERSION}. A newer version of the tool wrote it.`] };
+  if (!isObj(j) || j.kind !== PROJECT_KIND) return { project: null, errors: ["This is not a configuration (or project) file of this tool."] };
+  if (!isNum(j.version) || j.version < 1) return { project: null, errors: ["The configuration file has no valid version number."] };
+  if (j.version > PROJECT_VERSION) return { project: null, errors: [`The configuration file is version ${j.version}; this page reads up to version ${PROJECT_VERSION}. A newer version of the tool wrote it.`] };
 
   const files: ProjectLog[] = [];
   (Array.isArray(j.files) ? j.files : []).forEach((f: unknown, k: number) => {
@@ -274,6 +283,7 @@ export function parseProject(text: string): { project: Project | null; errors: s
       kind: PROJECT_KIND, version: j.version, saved: isStr(j.saved) ? j.saved : "",
       files: files.map((f) => f ?? { ...hole }), databases: databases.map((d) => d ?? { ...hole }), channels, choices, filter, view,
       ...(j.calculated !== undefined ? { calculated: readCalcDefs(j.calculated, errors) } : {}),
+      ...(j.settings !== undefined && j.version >= 3 ? { settings: readSettings(j.settings, files.length, databases.length, errors) } : {}),
     },
     errors,
   };

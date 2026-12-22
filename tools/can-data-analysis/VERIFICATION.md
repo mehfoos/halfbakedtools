@@ -1300,3 +1300,33 @@ checked is that the interpreter follows them.
   - Not changed: a corrupt container size that swallows the following containers (F12, E15) is still counted as
     "BLF object type 10" inside it; restarting at the top level is left for the owner.
 - 2026-12-20, independent check of the J1939 parts (findings F1 to F16): see the table in "J1939 and the Digital Annex reader".
+
+## Configuration file, version 3 (web/config.ts, web/ui-project.ts, web/ui-remember.ts), 22 Dec 2026
+
+- Unit tests (`config.test.ts`): a configuration with every setting away from its default, and one with every default,
+  read back equal and saved again to the same text; a damaged file: 13 kinds of unusable field each listed and replaced
+  by its default, references to files not in the file left out, and what was read reads back with no further loss;
+  version 2 files load with no settings and nothing reported; a version 4 file is refused; file numbers mapped both
+  ways, calculated signals kept as -1. `project.test.ts` (versions 1 and 2) unchanged and passing.
+- Headless Chromium (Playwright 1.63, 1600x1000, device scale 1; script and pictures outside the repository): two
+  hand-made ASC logs and one DBC opened; set a time offset, a folded file, a DBC save encoding, open Channels and
+  Memory, budget 512 MB, a calculated signal, an identifier filter, "Since previous row", find text with a scope and
+  match case, go to a time, one expanded and one selected row, two plots with four signals (one calculated), zoom and
+  pan, cursors A and B, fixed and right-side axis limits, a hidden signal, straight line with markers, grid off, box
+  drag, clock time, XY settings, Diagnostics settings and a fault text row, Convert settings in both parts, "Trace
+  beside plot". Saved; page reloaded; configuration loaded; files opened with the folder picker (files in a folder and a
+  subfolder, plus one not named): saved again, the JSON equal to the first apart from the time saved. Again with
+  "Choose these files" in another order, with "Put the settings back again" pressed once more: the same. Screenshots of
+  Set-up, Diagnostics, Plots (with the trace beside), Convert and Calculated compared pixel by pixel: Set-up and
+  Diagnostics identical; the others differ only by status lines that are not settings ("4 added.", "Added Double
+  speed…", the go-to result, the plot's status line). A folder holding a log with the right name and size but other
+  content: opened, its SHA-256 found different, closed again and reported; "Put the settings back now" with no file
+  open listed each item not put back (the three files, each plot signal, the XY signal, the clock time, Convert's channels and export signals). A version 2 file loaded and said it holds no tab settings. No console errors; no
+  request to any other site.
+- Remembering files, headless Chromium: the option is shown; ticking it stores nothing (`indexedDB.databases()` empty);
+  a handle made by the page (origin private file system) stored in the same database was found after a reload,
+  offered for the configuration, and refused because its size had changed; "Forget" deleted the database. Not tried:
+  the browser's own file picker and permission prompt (they cannot be driven headless), and other browsers. Browser
+  support from MDN's browser-compat-data 8.1.14 (17 Dec 2026): `showOpenFilePicker`, `requestPermission` and
+  `getAsFileSystemHandle` Chrome 86 and Edge 86, not Firefox or Safari; `webkitdirectory` Chrome 7, Edge 13, Firefox 50,
+  Safari 11.1.

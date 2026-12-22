@@ -91,8 +91,11 @@
 .detail code { overflow-wrap: anywhere; white-space: pre-wrap; background: #fff; }
 .detail p { margin: 0 0 4px; }
 
-/* Databases, channels, project */
+/* Databases, channels, configuration */
 .small-drop { padding: 10px 12px; }
+.projpick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0; padding: 10px 12px; border: 2px dashed var(--line); background: var(--beige); border-radius: 4px; }
+.projpick.over { border-color: var(--navy); background: #eef0fb; }
+.projpick label.button:focus-within { outline: 2px solid var(--link-hover); outline-offset: 2px; }
 .clashline { font-family: var(--sans); margin: 10px 0 0; }
 .badge { font-family: var(--sans); font-weight: 700; border-radius: 999px; padding: 3px 12px; }
 .badge.bad { border-color: var(--bad); color: var(--bad); }
@@ -520,3 +523,21 @@ body.can-compact .countline, body.can-compact .posbar, body.can-compact .tstatus
 body.can-compact .detail { font-size: 0.82rem; }
 body.can-compact .siglist .ghead, body.can-compact .sigitem { min-height: 22px; padding-top: 2px; padding-bottom: 2px; }
 body.can-compact .psigs li.psig { padding: 0; }
+
+/* Export plots (ui-plot-export.ts): the menu in the plot toolbar and its dialog. */
+#plotSaveMenu .menubody button { text-align: left; justify-content: flex-start; width: 100%; }
+.pexpdlg { width: min(760px, calc(100vw - 16px)); }
+.pexpdlg fieldset { border: 1px solid var(--line); margin: 8px 0; padding: 4px 10px 8px; }
+.pexpdlg fieldset label { display: flex; gap: 6px; align-items: baseline; margin: 4px 0; }
+.pexpopts { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; margin: 8px 0; }
+.pexpopts [hidden] { display: none; }
+.pexpopts label, .pexpopts > span { display: inline-flex; gap: 6px; align-items: center; }
+.pexpopts .wide { flex: 1 1 100%; }
+.pexpopts .wide input { flex: 1; min-width: 12em; }
+.pexpopts input[type=number] { width: 6.5em; }
+.pexpdlg .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+/* On narrow screens the plot toolbar scrolls sideways, which would cut the menu off: it opens at the foot of the screen. */
+@media (max-width: 760px) {
+  #plotSaveMenu > .menubody { position: fixed; left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; max-width: none; padding: 10px 12px; }
+  #plotSaveMenu .menubody button { min-height: 40px; }
+}

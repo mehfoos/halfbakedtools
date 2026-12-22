@@ -47,7 +47,7 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
       <div class="fhead"><button type="button" class="ftoggle" aria-expanded="true" aria-controls="dbody-${dbId}" data-tip="Show or hide this database's details"><span class="tri" aria-hidden="true">${icon("chevron")}</span><span class="fname"></span></button><span class="muted small fsize"></span><span class="small fbrief"></span><span class="grow"></span>
         <button type="button" class="ibtn dremove" data-tip="Remove this database">${icon("close")}</button></div>
       <div class="fbody" id="dbody-${dbId}">
-      ${annex ? `<p class="small muted">Your J1939 Digital Annex: read here only, never put in a project file.</p>` : `<div class="frow"><label>Text encoding <select class="denc"><option value="windows-1252">Windows-1252 (usual for DBC files)</option><option value="utf-8">UTF-8</option></select></label></div>`}
+      ${annex ? `<p class="small muted">Your J1939 Digital Annex: read here only, never put in a configuration file.</p>` : `<div class="frow"><label>Text encoding <select class="denc"><option value="windows-1252">Windows-1252 (usual for DBC files)</option><option value="utf-8">UTF-8</option></select></label></div>`}
       <p class="status"></p>
       <dl class="facts"></dl>
       <div class="dannex"></div>

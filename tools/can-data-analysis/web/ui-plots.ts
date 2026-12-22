@@ -12,7 +12,7 @@ import { $, esc, nf } from "./ui-common.ts";
 import {
   renderStack, renderXY, cursorTable, hitTest, hitTestXY, zoomView, panView, boxView, fitAll, defaultStyle, valueText, fmtNum, readAt,
 } from "./plot.ts";
-import type { AxisSpec, PanelSpec, PlotOptions, SignalStyle, StackState, View, XYState, Cursors, LineMode, MarkerShape } from "./plot.ts";
+import type { AxisSpec, PanelSpec, PlotOptions, SignalStyle, StackState, View, XYState, XYSpec, Cursors, LineMode, MarkerShape } from "./plot.ts";
 import { formatTime, formatDuration, linearScale } from "./plot-axes.ts";
 import type { TimeMode } from "./plot-axes.ts";
 import { adoptPyramid } from "./plot-decimate.ts";
@@ -22,6 +22,8 @@ import { icon } from "./icons.ts";
 import { rangeStats, TW_GAP_TEXT } from "./plot-stats.ts";
 import type { RangeStats } from "./plot-stats.ts";
 import { wheelAction, pinchView, shiftView } from "./plot-gesture.ts";
+import { initPlotExport } from "./ui-plot-export.ts";
+import type { RefMap, PlotsState, PlotPanelState } from "./config.ts";
 
 interface PSig {
   ref: SigRef;
@@ -51,6 +53,10 @@ export interface PlotsUi {
   plotted(): SigRef[];
   /** The trace's selected row (its file and time in the file's own count, ns), marked T on the plots; null: none. */
   setTraceMark(m: { fileId: number; ft: number } | null): void;
+  /** Everything set in the tab, for the configuration file (config.ts). */
+  getState(map: RefMap): PlotsState;
+  /** Replaces the plots with saved ones; signals the open files do not give are passed to `report` and left out. */
+  setState(s: PlotsState, map: RefMap, report: (text: string) => void): void;
 }
 
 /** A small picture of a signal's line (colour and dash) and marker shape, for its row under the plot. */
@@ -334,6 +340,21 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
 
   let boxSel: { x0: number; x1: number } | null = null;
 
+  /** The XY plot as chosen in its toolbar, or null until both signals are decoded. */
+  function xySpec(): XYSpec | null {
+    const sigs = allSigs();
+    const xs = sigs.find((s) => s.rk === xSel.value)?.series, ys = sigs.find((s) => s.rk === ySel.value)?.series;
+    if (!xs || !ys) return null;
+    const age = ($("xyAge") as HTMLInputElement).value;
+    return {
+      x: xs, y: ys, grid: true, lines: ($("xyLines") as HTMLInputElement).checked,
+      xAxis: { id: "x", label: xs.name, unit: xs.unit, side: "left", limits: "auto" },
+      yAxis: { id: "y", label: ys.name, unit: ys.unit, side: "left", limits: "auto" },
+      pairing: { base: ($("xyBase") as HTMLSelectElement).value as "x" | "y", rule: ($("xyRule") as HTMLSelectElement).value as "previous" | "nearest", ...(age !== "" && Number(age) >= 0 ? { maxAgeNs: Number(age) * 1e9 } : {}) },
+      style: sigs.find((s) => s.rk === ySel.value)!.style,
+    };
+  }
+
   function drawNow(): void {
     if (!visible) return;
     const sigs = allSigs();
@@ -355,16 +376,9 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
     const o = opts();
     const rect = { x: 0, y: 0, w: cssW, h: cssH };
     if (kind === "xy") {
-      const xs = sigs.find((s) => s.rk === xSel.value)?.series, ys = sigs.find((s) => s.rk === ySel.value)?.series;
-      if (xs && ys) {
-        const age = ($("xyAge") as HTMLInputElement).value;
-        xyState = renderXY(ctx, {
-          x: xs, y: ys, grid: true, lines: ($("xyLines") as HTMLInputElement).checked,
-          xAxis: { id: "x", label: xs.name, unit: xs.unit, side: "left", limits: "auto" },
-          yAxis: { id: "y", label: ys.name, unit: ys.unit, side: "left", limits: "auto" },
-          pairing: { base: ($("xyBase") as HTMLSelectElement).value as "x" | "y", rule: ($("xyRule") as HTMLSelectElement).value as "previous" | "nearest", ...(age !== "" && Number(age) >= 0 ? { maxAgeNs: Number(age) * 1e9 } : {}) },
-          style: sigs.find((s) => s.rk === ySel.value)!.style,
-        }, rect, view, o);
+      const xy = xySpec();
+      if (xy) {
+        xyState = renderXY(ctx, xy, rect, view, o);
         msgs.push(`XY plot of the samples between ${formatTime(view.t0, o.time, 3)} and ${formatTime(view.t1, o.time, 3)} (the time view of the plots). ${xyState.pairs.count} points.`);
       } else {
         ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, cssW, cssH);
@@ -635,6 +649,16 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
     if (!allSigs().length) { status("Add signals to the plots first; Export then opens with them chosen."); return; }
     document.dispatchEvent(new CustomEvent("can-export-plotted"));
   });
+  // Export plots as pictures, a report or an interactive page (ui-plot-export.ts), from what the plots show now.
+  initPlotExport(app, () => ({
+    kind, specs: specs(), xy: kind === "xy" ? xySpec() : null, view: view && { ...view }, cursors: { a: cursors.a, b: cursors.b }, time: timeMode(),
+    cssWidth: Math.max(320, wrap.clientWidth), sizes: { panel: PANEL_H, timeAxis: TIME_AXIS_H, xy: XY_H },
+    panels: panels.map((p) => ({
+      grid: p.grid,
+      axes: [...p.axes.entries()].map(([ak, a]) => ({ id: ak, unit: a.unit, side: a.side, limits: a.auto ? "auto" as const : { min: a.min === "" ? NaN : Number(a.min), max: a.max === "" ? NaN : Number(a.max) } })),
+      sigs: p.sigs.map((s) => ({ label: s.label, unit: s.unit, ref: s.ref, series: s.series, style: s.style, line: s.line, markers: s.markers, hidden: s.hidden, states: s.states, axis: axisKey(s.unit), note: s.note })),
+    })),
+  }), status);
   $("plotClearCur").addEventListener("click", () => { cursors = {}; draw(); });
   $("plotToTrace").addEventListener("click", () => {
     if (cursors.a === undefined) { status("Place cursor A first: click the plot (with A chosen), or press A with the plot selected."); return; }
@@ -685,6 +709,98 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
     if (sigs.length) request(sigs);
   }
 
+  // ---------------------------------------------------------------- configuration file
+
+  function radioValue(name: string): string { return (document.querySelector(`input[name="${name}"]:checked`) as HTMLInputElement).value; }
+  function setRadio(name: string, value: string): void {
+    const r = document.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`);
+    if (r) r.checked = true;
+  }
+
+  function getState(map: RefMap): PlotsState {
+    const refOf = (rk: string) => { const s = allSigs().find((x) => x.rk === rk); return s ? map.refOut(s.ref) : null; };
+    return {
+      kind, time: ($("plotTime") as HTMLSelectElement).value === "abs" ? "abs" : "rel",
+      drag: radioValue("plotDrag") === "box" ? "box" : "pan", cursor: radioValue("plotCur") === "b" ? "b" : "a",
+      view: userView && view ? { t0: view.t0, t1: view.t1 } : null,
+      cursors: { a: cursors.a ?? null, b: cursors.b ?? null },
+      search: search.value, styleNext: styleIndex,
+      panels: panels.map((p): PlotPanelState => ({
+        grid: p.grid,
+        signals: p.sigs.flatMap((s) => {
+          const ref = map.refOut(s.ref);
+          return ref ? [{ ref, style: { colour: s.style.colour, dash: [...s.style.dash], marker: s.style.marker }, line: s.line, markers: s.markers, hidden: s.hidden }] : [];
+        }),
+        axes: [...p.axes.entries()].map(([key, a]) => ({ key, unit: a.unit, side: a.side, auto: a.auto, min: a.min, max: a.max })),
+        axesOpen: !!$("panelList").querySelector<HTMLDetailsElement>(`.pset[data-p="${p.id}"] details.axes`)?.open,
+      })),
+      xy: {
+        x: refOf(xSel.value), y: refOf(ySel.value),
+        base: ($("xyBase") as HTMLSelectElement).value === "y" ? "y" : "x", rule: ($("xyRule") as HTMLSelectElement).value === "nearest" ? "nearest" : "previous",
+        age: ($("xyAge") as HTMLInputElement).value, lines: ($("xyLines") as HTMLInputElement).checked,
+      },
+    };
+  }
+
+  /** Replaces every plot and plot setting; the same state given twice gives the same plots. */
+  function setState(s: PlotsState, map: RefMap, report: (text: string) => void): void {
+    panels.length = 0;
+    nextPanel = 1;
+    const axesOpen = new Set<number>();
+    s.panels.forEach((sp, k) => {
+      const p: PPanel = { id: nextPanel++, sigs: [], axes: new Map(), grid: sp.grid };
+      for (const ss of sp.signals) {
+        const ref = map.refIn(ss.ref);
+        const e = ref ? entryOf(refKey(ref)) : undefined;
+        if (!e) { report(`Plot ${k + 1}: ${map.words(ss.ref)} is not among the signals of the open files and databases, and was left out.`); continue; }
+        if (p.sigs.some((x) => x.rk === e.rk)) continue;
+        p.sigs.push({
+          ref: e.ref, rk: e.rk, label: `${msgLabel(e.msg)} · ${e.sig.longName ?? e.sig.name}`, unit: e.sig.unit, states: e.sig.states, series: null, state: "loading", note: "",
+          style: { colour: ss.style.colour, dash: [...ss.style.dash], marker: ss.style.marker }, line: ss.line, markers: ss.markers, hidden: ss.hidden,
+        });
+      }
+      if (!p.sigs.length) { if (sp.signals.length) report(`Plot ${k + 1} was left out: none of its signals is available.`); return; }
+      const units = p.sigs.filter((x) => !x.states).map((x) => axisKey(x.unit));
+      for (const a of sp.axes) if (units.includes(a.key)) p.axes.set(a.key, { unit: a.unit, side: a.side, auto: a.auto, min: a.min, max: a.max });
+      for (const x of p.sigs) if (!x.states && !p.axes.has(axisKey(x.unit))) p.axes.set(axisKey(x.unit), { unit: x.unit, side: p.axes.size % 2 ? "right" : "left", auto: true, min: "", max: "" });
+      panels.push(p);
+      if (sp.axesOpen) axesOpen.add(p.id);
+    });
+    styleIndex = s.styleNext;
+    kind = s.kind;
+    setRadio("plotKind", kind);
+    $("xyBar").hidden = kind !== "xy";
+    const time = $("plotTime") as HTMLSelectElement;
+    time.value = s.time;
+    if (s.time === "abs" && timelineOf().zeroMs === null) report("Plots: \"Clock as recorded\" is not available (the open files give no start time); seconds from the start are shown.");
+    setRadio("plotDrag", s.drag);
+    setRadio("plotCur", s.cursor);
+    view = s.view ? { t0: s.view.t0, t1: s.view.t1 } : null;
+    userView = s.view !== null;
+    cursors = {};
+    if (s.cursors.a !== null) cursors.a = s.cursors.a;
+    if (s.cursors.b !== null) cursors.b = s.cursors.b;
+    search.value = s.search;
+    fillTargets();
+    if (panels.length) target.value = String(panels[panels.length - 1].id);
+    renderList();
+    renderPanels();
+    for (const id of axesOpen) { const d = $("panelList").querySelector<HTMLDetailsElement>(`.pset[data-p="${id}"] details.axes`); if (d) d.open = true; }
+    fillXY();
+    for (const [sel, ref, which] of [[xSel, s.xy.x, "X"], [ySel, s.xy.y, "Y"]] as const) {
+      if (!ref) continue;
+      const r = map.refIn(ref);
+      const rk = r ? refKey(r) : "";
+      if (allSigs().some((x) => x.rk === rk)) sel.value = rk;
+      else report(`XY plot: the ${which} signal, ${map.words(ref)}, is not in the plots, so another is chosen.`);
+    }
+    ($("xyBase") as HTMLSelectElement).value = s.xy.base;
+    ($("xyRule") as HTMLSelectElement).value = s.xy.rule;
+    ($("xyAge") as HTMLInputElement).value = s.xy.age;
+    ($("xyLines") as HTMLInputElement).checked = s.xy.lines;
+    request(allSigs());
+    draw();
+  }
   fillTargets();
 
   return {
@@ -731,5 +847,7 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
       traceMark = m;
       if (visible) draw();
     },
+    getState,
+    setState,
   };
 }

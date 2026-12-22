@@ -11,12 +11,17 @@ import { parseIdRules } from "./trace.ts";
 import { renderPicker, onCatalogue, entryOf } from "./ui-signals.ts";
 import type { SigEntry } from "./ui-signals.ts";
 import { refKey } from "./signals.ts";
+import type { RefMap, ConvertState, ConvertChannel } from "./config.ts";
 
 export interface ConvertUi {
   onMessage(m: FromWorker): void;
   shown(): void;
   hidden(): void;
   dataChanged(): void;
+  /** Everything set in the tab, for the configuration file (config.ts). */
+  getState(map: RefMap): ConvertState;
+  /** Puts saved settings back; files and signals not open now are passed to `report`. */
+  setState(s: ConvertState, map: RefMap, report: (text: string) => void): void;
 }
 
 const EVENT_WORDS: Record<string, string> = { error: "error details", status: "controller states", stats: "statistics", marker: "markers", comment: "comments", j1939tp: "J1939 transport notes", other: "other records" };
@@ -282,8 +287,87 @@ fmt.innerHTML = OUT_FORMATS.map(([k, label, ext]) => `<option value="${k}">${esc
     requestCatalogue();
   }
 
+  // ---------------------------------------------------------------- configuration file
+
+  const setRadio = (name: string, value: string) => { const r = document.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`); if (r) r.checked = true; };
+  const val = (id: string) => ($(id) as HTMLInputElement).value;
+  const setVal = (id: string, v: string) => { ($(id) as HTMLInputElement).value = v; };
+  const ticked = (id: string) => ($(id) as HTMLInputElement).checked;
+  const tick = (id: string, on: boolean) => { ($(id) as HTMLInputElement).checked = on; };
+
+  function getState(map: RefMap): ConvertState {
+    const channels: ConvertChannel[] = [];
+    for (const el of $("cvChans").querySelectorAll<HTMLElement>("[data-ck]")) {
+      const [fid, ch] = el.dataset.ck!.split(":").map(Number);
+      const file = map.fileOut(fid);
+      if (file === null) continue;
+      channels.push({ file, ch, write: (el.querySelector("input[type=checkbox]") as HTMLInputElement).checked, as: (el.querySelector("input[type=number]") as HTMLInputElement).value });
+    }
+    return {
+      part: parts[1].panel.hidden ? "log" : "signals",
+      log: {
+        skipFiles: [...$("cvFiles").querySelectorAll<HTMLInputElement>("input[data-file]")].filter((i) => !i.checked).map((i) => map.fileOut(Number(i.dataset.file))).filter((k): k is number => k !== null),
+        format: fmt.value as ConvertState["log"]["format"], compress: ticked("cvCompress"), ns: ticked("cvNs"),
+        from: val("cvFrom"), to: val("cvTo"), ids: val("cvIds"), idMode: radio("cvIdMode") === "exclude" ? "exclude" : "include", channels,
+      },
+      signals: {
+        chosen: chosen.map((e) => map.refOut(e.ref)).filter((r): r is NonNullable<typeof r> => r !== null),
+        search: exSearch.value, format: radio("exFmt") as "csv" | "xlsx", layout: radio("exLayout") as "own" | "common", base: radio("exBase") as "updates" | "step",
+        step: val("exStep"), fill: ($("exFill") as HTMLSelectElement).value as ConvertState["signals"]["fill"], age: val("exAge"),
+        time: radio("exTime") as "seconds" | "datetime", many: radio("exMany") as "split" | "stop", text: ticked("exText"),
+      },
+    };
+  }
+
+  function setState(s: ConvertState, map: RefMap, report: (text: string) => void): void {
+    showPart(s.part === "signals" ? 1 : 0);
+    const l = s.log;
+    fmt.value = l.format;
+    tick("cvCompress", l.compress);
+    tick("cvNs", l.ns);
+    setVal("cvFrom", l.from); setVal("cvTo", l.to); setVal("cvIds", l.ids);
+    setRadio("cvIdMode", l.idMode);
+    delete $("cvFiles").dataset.key;
+    renderFiles();
+    const skip = new Set(l.skipFiles.map((k) => map.fileIn(k)));
+    for (const i of $("cvFiles").querySelectorAll<HTMLInputElement>("input[data-file]")) i.checked = !skip.has(Number(i.dataset.file));
+    renderChans();
+    const want = new Map<string, ConvertChannel>();
+    for (const c of l.channels) {
+      const fid = map.fileIn(c.file);
+      if (fid === null) { report(`Convert: channel ${c.ch} of ${map.name(c.file)} is not open; its settings were left out.`); continue; }
+      want.set(`${fid}:${c.ch}`, c);
+    }
+    for (const el of $("cvChans").querySelectorAll<HTMLElement>("[data-ck]")) {
+      const c = want.get(el.dataset.ck!);
+      if (!c) continue;
+      (el.querySelector("input[type=checkbox]") as HTMLInputElement).checked = c.write;
+      (el.querySelector("input[type=number]") as HTMLInputElement).value = c.as;
+      want.delete(el.dataset.ck!);
+    }
+    for (const c of want.values()) report(`Convert: channel ${c.ch} of ${map.name(c.file)} is not among the channels of the chosen files; its settings were left out.`);
+    syncFmt();
+    const g = s.signals;
+    chosen.length = 0;
+    for (const r of g.chosen) {
+      const ref = map.refIn(r);
+      const e = ref ? entryOf(refKey(ref)) : undefined;
+      if (e) { if (!chosen.some((c) => c.rk === e.rk)) chosen.push(e); }
+      else report(`Convert, signal export: ${map.words(r)} is not among the signals of the open files and databases, and was left out.`);
+    }
+    exSearch.value = g.search;
+    setRadio("exFmt", g.format); setRadio("exLayout", g.layout); setRadio("exBase", g.base);
+    setVal("exStep", g.step); ($("exFill") as HTMLSelectElement).value = g.fill; setVal("exAge", g.age);
+    setRadio("exTime", g.time); setRadio("exMany", g.many); tick("exText", g.text);
+    document.querySelectorAll<HTMLElement>(".exCommon").forEach((el) => { el.hidden = g.layout !== "common"; });
+    renderChosen();
+    renderExList();
+  }
+
   renderChosen();
   return {
+    getState,
+    setState,
     onMessage(m) {
       if (m.type === "progress") {
         if (m.job === cvJob) { const pr = $("cvProg") as HTMLProgressElement; pr.max = Math.max(1, m.total); pr.value = m.done; }
