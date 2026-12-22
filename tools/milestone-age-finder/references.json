@@ -2,6 +2,300 @@
   "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". Each needs 'url', 'accessed' (ISO date the original was last read) and 'ownerCopy' ([{\"file\": ..., \"sha256\": ...}]). 'accessed' here is the date the owner's copy was saved or last read. Title style: 'quoted' for web pages and tables; 'italic' for books and booklets.",
   "sources": [
     {
+      "id": "hpb-health-booklet",
+      "pre": "Health Promotion Board,",
+      "title": "Health Booklet",
+      "style": "italic",
+      "post": "Singapore's child health booklet, linked from HealthHub's Child Health Booklet page. Developmental checklists, printed pp. 11, 12, 16, 17, 21, 22, 26, 27, 31–33 and 37–39 (parents' concerns boxes on pp. 16, 21 and 26); what the ages mean, PDF p. 2. No date in the text; the file's properties say Dec. 2025.",
+      "url": "https://www.healthhub.sg/programmes/parent-hub/child-health-booklet",
+      "licence": "Not yet checked",
+      "usedFor": "Singapore's 90% ages and its general line on milestones not achieved; its speech items and its parents' concerns lines; added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "hpb_child-health-booklet-2025-12.pdf",
+          "sha256": "a7d6a68931248f088eb2ba62cc126ac5a4f05bcc562502f32e3363bd1a213c20"
+        },
+        {
+          "file": "hpb_parent-hub-child-health-booklet.html",
+          "sha256": "40a1e20aad6fde483ede0e79b91aae1776c7b55276979282210b8d64f59619a7",
+          "label": "The page that links the booklet (11.4 MB). Its checksum is the one the browser reported when saving; the file is too large to download again and check, and nothing is taken from it."
+        }
+      ]
+    },
+    {
+      "id": "cdc-milestone-checklists",
+      "pre": "Centers for Disease Control and Prevention,",
+      "title": "Milestone Checklists",
+      "style": "italic",
+      "post": "Learn the Signs. Act Early. 24 pp. No date in the text; the file's properties say 2025. Checklists for 2 months to 2 years: PDF pp. 1–15; 30 months to 5 years: PDF pp. 17, 19, 21 and 23.",
+      "url": "https://www.cdc.gov/act-early/media/pdfs/2025/10/cdc-milestone-checklists-ltsae-english-508.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "CDC's checklist ages and its general line on missed milestones; added 22 Dec 2026: rolling over, dry in the day",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "cdc_milestone-checklists-ltsae-english-508.pdf",
+          "sha256": "40b10b8a0fc05ca2ccf6d3a830bc7ed3b8c5f005c6fbf59d67af864016f7ed9a"
+        }
+      ]
+    },
+    {
+      "id": "cdc-checklists-key-points",
+      "pre": "Centers for Disease Control and Prevention,",
+      "title": "Key Points about CDC's Developmental Milestone Checklists",
+      "style": "quoted",
+      "post": "cdc.gov (US). Updated and reviewed 17 Feb. 2026.",
+      "url": "https://www.cdc.gov/act-early/milestones/key-points.html",
+      "licence": "Not yet checked",
+      "usedFor": "What CDC's checklist ages mean and how they were placed; added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "cdc_milestone-checklists-key-points.html",
+          "sha256": "8ff114e16e77f8f3c695bc50d97fadbc1011d9345f35c681107ea396a4139e27"
+        }
+      ]
+    },
+    {
+      "id": "hse-milestones-0-6m",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Your child's developmental milestones from 0 to 6 months",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 8 May 2025; next review due 8 May 2028.",
+      "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/0-6-months/",
+      "licence": "Not yet checked",
+      "usedFor": "Smiling back, babbling and passing things between hands; sitting with support (read; not shown in a row); added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "hse_milestones-0-6-months.html",
+          "sha256": "bf30ff7b791842aa4fa78ef945166dc3f250f63867dc39eda633282c0a5bf772"
+        }
+      ]
+    },
+    {
+      "id": "hse-milestones-7-12m",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Your child's developmental milestones 7 to 12 months",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 8 May 2025; next review due 8 May 2028.",
+      "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/7-12-months/",
+      "licence": "Not yet checked",
+      "usedFor": "HSE's ages and its contact-your-GP lines, 7 to 12 months; added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "hse_milestones-7-12-months.html",
+          "sha256": "fb15a4a51d02f368b1fe3e1e760e751fa5612d5acbc2933697b356fe540a3306"
+        }
+      ]
+    },
+    {
+      "id": "aap-movement-4-7m",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Movement Milestones: Babies 4 to 7 Months",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 8 Mar. 2021.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Movement-4-to-7-Months.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Sitting without leaning on the arms; added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "aap_movement-4-7m.html",
+          "sha256": "9f0b93716bf61253970d7c5efc184b7aadb79ed14502a5a128203b22abb7798a"
+        }
+      ]
+    },
+    {
+      "id": "cps-childs-development",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Your child's development: What to expect",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Oct. 2019.",
+      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/your_childs_development",
+      "licence": "Not yet checked",
+      "usedFor": "What most children can do at each age from 8 months to 4 years, and corrected age for premature babies; added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "cps_your-childs-development.html",
+          "sha256": "51e03b1d6e9ee76c5d2c96f6a8ddea2e07084c554f265e1c1c519a9604f128e6"
+        }
+      ]
+    },
+    {
+      "id": "bioeg-infografik-motorik",
+      "pre": "Bundesinstitut für Öffentliche Gesundheit (BIÖG),",
+      "title": "Infografik: Motorische Entwicklung des Kindes",
+      "style": "quoted",
+      "post": "kindergesundheit-info.de (Germany). Infographic dated Jan. 2026. In German.",
+      "url": "https://www.kindergesundheit-info.de/infomaterial-service/infografiken/motorische-entwicklung-des-kindes/",
+      "licence": "CC BY-NC-ND, as marked on the infographic",
+      "usedFor": "The infographic's age ranges; added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "bioeg_infografik-motorische-entwicklung.html",
+          "sha256": "622a37d13b23392ff60545fca5b74cee3929b6b007ed97a008c60e8a0faa7bf0"
+        }
+      ]
+    },
+    {
+      "id": "bioeg-bewegungsentwicklung",
+      "pre": "Bundesinstitut für Öffentliche Gesundheit (BIÖG),",
+      "title": "Die Bewegungsentwicklung beim Kind",
+      "style": "quoted",
+      "post": "kindergesundheit-info.de (Germany). Dated 25 Feb. 2026. In German.",
+      "url": "https://www.kindergesundheit-info.de/themen/entwicklung/entwicklungsschritte/motorische-entwicklung/",
+      "licence": "Text: CC BY-NC-ND 3.0 Germany, as stated on the page",
+      "usedFor": "Ages for sitting freely, pulling up and walking freely; added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "bioeg_motorische-entwicklung.html",
+          "sha256": "c83d8615e0826d5bb7ce8c409491f83cc92d2234336bc25c9dc42f21ead5b165"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-0-6m",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 0-6 månader",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
+      "url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-0-6-manader/",
+      "licence": "Not yet checked",
+      "usedFor": "Smiling back, babbling, responding to their name and finding a partly hidden object; sitting with support and standing when held (read; not shown in a row); added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-0-6-manader.html",
+          "sha256": "7110e22ce3544db8704e68970261f9c8aad6314aebebaacf4022a98a11fa9934"
+        }
+      ]
+    },
+    {
+      "id": "sst-sunde-boern-2019",
+      "pre": "Sundhedsstyrelsen and Komiteen for Sundhedsoplysning,",
+      "title": "Sunde børn: til forældre med børn i alderen 0-2 år",
+      "style": "italic",
+      "post": "22nd ed. Copenhagen, Denmark: Sundhedsstyrelsen, Feb. 2019. ISBN 978-87-7014-090-4. Printed pp. 54, 60, 62, 63, 89 and 107. In Danish.",
+      "url": "https://www.sst.dk/-/media/Udgivelser/2019/SundeBoern_2019.ashx",
+      "licence": "© Sundhedsstyrelsen og Komiteen for Sundhedsoplysning, 2019",
+      "usedFor": "Movement, speech, smiling back, strangers, hand to hand and the pincer grasp; corrected age for premature babies; added 22 Dec 2026: rolling over, the first tooth",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "sst_sunde-boern-2019.pdf",
+          "sha256": "145d294c3220f3a7e7326a582307a2db4e218f81d36d34bd2f14728a2dbe22cb"
+        }
+      ]
+    },
+    {
+      "id": "unicef-milestones-6m",
+      "pre": "UNICEF,",
+      "title": "Your baby's developmental milestones at 6 months",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/child-development/your-babys-developmental-milestones-6-months",
+      "licence": "Not yet checked",
+      "usedFor": "Sitting, babbling, responding to their name and passing things between hands at 6 months; added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "unicef_milestones-6-months.html",
+          "sha256": "2b779f8b1981df842e3cc77fca71395fac70785022c3a560c1e79fad15d6d793"
+        }
+      ]
+    },
+    {
+      "id": "healthnz-he7012",
+      "pre": "Health New Zealand (Te Whatu Ora),",
+      "title": "Well Child Tamariki Ora My Health Book",
+      "style": "italic",
+      "post": "HE7012, version 5.0. Jun. 2025. Searched for ages for the four movement milestones: none found. Speech items in its assessment pages, printed pp. 83, 89, 95 and 101; pincer grasp, printed p. 95; smiling back, printed pp. 77 and 209; speech and language table, printed pp. 209 and 210.",
+      "url": "https://healthed.govt.nz/products/well-child-tamariki-ora-my-health-book",
+      "licence": "Not yet checked",
+      "usedFor": "Speech items and the pincer grasp in its age checks; smiling back, first words, pointing and two-word sentences in its speech and language table; gives no age for the four movement milestones; added 22 Dec 2026: rolling over, the first tooth, dry in the day, traffic alone",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf",
+          "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"
+        }
+      ]
+    },
+    {
+      "id": "ucc-hola-bebe",
+      "pre": "Uruguay Crece Contigo (MIDES) and Ministerio de Salud Pública, with UNICEF,",
+      "title": "¡Hola, bebé!",
+      "style": "italic",
+      "post": "Booklet from the welcome kit given to every family with a newborn in Uruguay. No date shown (the PDF was made in October 2019). Pp. 49–55. In Spanish.",
+      "url": "https://www.unicef.org/uruguay/media/1916/file/Hola,%20beb%C3%A9.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Movement, babbling, smiling back, strangers and hand to hand by age band; added 22 Dec 2026: rolling over, the first tooth",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "ucc_hola-bebe.pdf",
+          "sha256": "327805f223b512ec368cbdc675ba9820c7fd633b896a30045b7522620a05ec1a"
+        }
+      ]
+    },
+    {
+      "id": "nji-baby-motoriek",
+      "pre": "Nederlands Jeugdinstituut (NJi),",
+      "title": "Baby | Motorische ontwikkeling: bewegen",
+      "style": "quoted",
+      "post": "nji.nl (Netherlands), for parents. No date shown. In Dutch.",
+      "url": "https://www.nji.nl/kennis/ontwikkeling/baby-motorische-ontwikkeling-bewegen",
+      "licence": "Not yet checked",
+      "usedFor": "Sitting, crawling and walking; added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "nji_baby-motorische-ontwikkeling.html",
+          "sha256": "fd93cc0c837f40ac8c9d31103532d83b51dceee8800833e8455bdf2289d3a8d8"
+        }
+      ]
+    },
+    {
+      "id": "nhs-baby-moves",
+      "pre": "NHS Best Start in Life,",
+      "title": "Baby moves",
+      "style": "quoted",
+      "post": "nhs.uk (UK). No date shown on the page; its metadata says modified 27 Mar. 2026.",
+      "url": "https://www.nhs.uk/best-start-in-life/baby/baby-moves/",
+      "licence": "© Crown copyright (no reuse licence stated on the page)",
+      "usedFor": "Crawling, and when to ask the health visitor; added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "nhs_baby-moves.html",
+          "sha256": "16d9638d028a8717666dcdcf84dbcf915bd8cafb166198a00ed133fb0670396e"
+        }
+      ]
+    },
+    {
+      "id": "spf-etapes",
+      "pre": "Santé publique France,",
+      "title": "Les étapes du développement de bébé",
+      "style": "quoted",
+      "post": "1000 premiers jours (France). Updated 14 Oct. 2026. In French.",
+      "url": "https://www.1000-premiers-jours.fr/fr/les-etapes-du-developpement-de-bebe",
+      "licence": "Not yet checked",
+      "usedFor": "Ages it quotes from the French child health record; added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "spf_etapes-du-developpement.html",
+          "sha256": "09b004ffdf28aad634a70e54ef23c8e93bc2a5d600b06ab4a91d0b5c7f0ec4d2"
+        }
+      ]
+    },
+    {
       "id": "who-motor-windows-table",
       "pre": "World Health Organization,",
       "title": "Windows of achievement for six gross motor milestones",
@@ -36,96 +330,6 @@
       ]
     },
     {
-      "id": "hpb-health-booklet",
-      "pre": "Health Promotion Board,",
-      "title": "Health Booklet",
-      "style": "italic",
-      "post": "Singapore's child health booklet, linked from HealthHub's Child Health Booklet page. Developmental checklists, printed pp. 11, 12, 16, 17, 21, 22, 26, 27, 31–33 and 37–39 (parents' concerns boxes on pp. 16, 21 and 26); what the ages mean, PDF p. 2. No date in the text; the file's properties say Dec. 2025.",
-      "url": "https://www.healthhub.sg/programmes/parent-hub/child-health-booklet",
-      "licence": "Not yet checked",
-      "usedFor": "Singapore's 90% ages and its general line on milestones not achieved; its speech items and its parents' concerns lines",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "hpb_child-health-booklet-2025-12.pdf",
-          "sha256": "a7d6a68931248f088eb2ba62cc126ac5a4f05bcc562502f32e3363bd1a213c20"
-        },
-        {
-          "file": "hpb_parent-hub-child-health-booklet.html",
-          "sha256": "40a1e20aad6fde483ede0e79b91aae1776c7b55276979282210b8d64f59619a7",
-          "label": "The page that links the booklet (11.4 MB). Its checksum is the one the browser reported when saving; the file is too large to download again and check, and nothing is taken from it."
-        }
-      ]
-    },
-    {
-      "id": "cdc-milestone-checklists",
-      "pre": "Centers for Disease Control and Prevention,",
-      "title": "Milestone Checklists",
-      "style": "italic",
-      "post": "Learn the Signs. Act Early. 24 pp. No date in the text; the file's properties say 2025. Checklists for 2 months to 2 years: PDF pp. 1–15; 30 months to 5 years: PDF pp. 17, 19, 21 and 23.",
-      "url": "https://www.cdc.gov/act-early/media/pdfs/2025/10/cdc-milestone-checklists-ltsae-english-508.pdf",
-      "licence": "Not yet checked",
-      "usedFor": "CDC's checklist ages and its general line on missed milestones",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "cdc_milestone-checklists-ltsae-english-508.pdf",
-          "sha256": "40b10b8a0fc05ca2ccf6d3a830bc7ed3b8c5f005c6fbf59d67af864016f7ed9a"
-        }
-      ]
-    },
-    {
-      "id": "cdc-checklists-key-points",
-      "pre": "Centers for Disease Control and Prevention,",
-      "title": "Key Points about CDC's Developmental Milestone Checklists",
-      "style": "quoted",
-      "post": "cdc.gov (US). Updated and reviewed 17 Feb. 2026.",
-      "url": "https://www.cdc.gov/act-early/milestones/key-points.html",
-      "licence": "Not yet checked",
-      "usedFor": "What CDC's checklist ages mean and how they were placed",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "cdc_milestone-checklists-key-points.html",
-          "sha256": "8ff114e16e77f8f3c695bc50d97fadbc1011d9345f35c681107ea396a4139e27"
-        }
-      ]
-    },
-    {
-      "id": "hse-milestones-7-12m",
-      "pre": "Health Service Executive (HSE),",
-      "title": "Your child's developmental milestones 7 to 12 months",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 8 May 2025; next review due 8 May 2028.",
-      "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/7-12-months/",
-      "licence": "Not yet checked",
-      "usedFor": "HSE's ages and its contact-your-GP lines, 7 to 12 months",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "hse_milestones-7-12-months.html",
-          "sha256": "fb15a4a51d02f368b1fe3e1e760e751fa5612d5acbc2933697b356fe540a3306"
-        }
-      ]
-    },
-    {
-      "id": "aap-movement-4-7m",
-      "pre": "American Academy of Pediatrics,",
-      "title": "Movement Milestones: Babies 4 to 7 Months",
-      "style": "quoted",
-      "post": "HealthyChildren.org (US). Last updated 8 Mar. 2021.",
-      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Movement-4-to-7-Months.aspx",
-      "licence": "© American Academy of Pediatrics",
-      "usedFor": "Sitting without leaning on the arms",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "aap_movement-4-7m.html",
-          "sha256": "9f0b93716bf61253970d7c5efc184b7aadb79ed14502a5a128203b22abb7798a"
-        }
-      ]
-    },
-    {
       "id": "aap-movement-8-12m",
       "pre": "American Academy of Pediatrics,",
       "title": "Movement Milestones in Babies 8 to 12 Months Old",
@@ -139,57 +343,6 @@
         {
           "file": "aap_movement-8-12m.html",
           "sha256": "26f7162e2059630243c24908f1c2cf5b9e5519f89e3457f8f6aae7acadbe53c7"
-        }
-      ]
-    },
-    {
-      "id": "cps-childs-development",
-      "pre": "Canadian Paediatric Society,",
-      "title": "Your child's development: What to expect",
-      "style": "quoted",
-      "post": "Caring for Kids (Canada). Last updated Oct. 2019.",
-      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/your_childs_development",
-      "licence": "Not yet checked",
-      "usedFor": "What most children can do at each age from 8 months to 4 years, and corrected age for premature babies",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "cps_your-childs-development.html",
-          "sha256": "51e03b1d6e9ee76c5d2c96f6a8ddea2e07084c554f265e1c1c519a9604f128e6"
-        }
-      ]
-    },
-    {
-      "id": "bioeg-bewegungsentwicklung",
-      "pre": "Bundesinstitut für Öffentliche Gesundheit (BIÖG),",
-      "title": "Die Bewegungsentwicklung beim Kind",
-      "style": "quoted",
-      "post": "kindergesundheit-info.de (Germany). Dated 25 Feb. 2026. In German.",
-      "url": "https://www.kindergesundheit-info.de/themen/entwicklung/entwicklungsschritte/motorische-entwicklung/",
-      "licence": "Text: CC BY-NC-ND 3.0 Germany, as stated on the page",
-      "usedFor": "Ages for sitting freely, pulling up and walking freely",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "bioeg_motorische-entwicklung.html",
-          "sha256": "c83d8615e0826d5bb7ce8c409491f83cc92d2234336bc25c9dc42f21ead5b165"
-        }
-      ]
-    },
-    {
-      "id": "bioeg-infografik-motorik",
-      "pre": "Bundesinstitut für Öffentliche Gesundheit (BIÖG),",
-      "title": "Infografik: Motorische Entwicklung des Kindes",
-      "style": "quoted",
-      "post": "kindergesundheit-info.de (Germany). Infographic dated Jan. 2026. In German.",
-      "url": "https://www.kindergesundheit-info.de/infomaterial-service/infografiken/motorische-entwicklung-des-kindes/",
-      "licence": "CC BY-NC-ND, as marked on the infographic",
-      "usedFor": "The infographic's age ranges",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "bioeg_infografik-motorische-entwicklung.html",
-          "sha256": "622a37d13b23392ff60545fca5b74cee3929b6b007ed97a008c60e8a0faa7bf0"
         }
       ]
     },
@@ -211,57 +364,6 @@
       ]
     },
     {
-      "id": "sst-sunde-boern-2019",
-      "pre": "Sundhedsstyrelsen and Komiteen for Sundhedsoplysning,",
-      "title": "Sunde børn: til forældre med børn i alderen 0-2 år",
-      "style": "italic",
-      "post": "22nd ed. Copenhagen, Denmark: Sundhedsstyrelsen, Feb. 2019. ISBN 978-87-7014-090-4. Printed pp. 54, 60, 62, 63, 89 and 107. In Danish.",
-      "url": "https://www.sst.dk/-/media/Udgivelser/2019/SundeBoern_2019.ashx",
-      "licence": "© Sundhedsstyrelsen og Komiteen for Sundhedsoplysning, 2019",
-      "usedFor": "Movement, speech, smiling back, strangers, hand to hand and the pincer grasp; corrected age for premature babies",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "sst_sunde-boern-2019.pdf",
-          "sha256": "145d294c3220f3a7e7326a582307a2db4e218f81d36d34bd2f14728a2dbe22cb"
-        }
-      ]
-    },
-    {
-      "id": "spf-etapes",
-      "pre": "Santé publique France,",
-      "title": "Les étapes du développement de bébé",
-      "style": "quoted",
-      "post": "1000 premiers jours (France). Updated 14 Oct. 2026. In French.",
-      "url": "https://www.1000-premiers-jours.fr/fr/les-etapes-du-developpement-de-bebe",
-      "licence": "Not yet checked",
-      "usedFor": "Ages it quotes from the French child health record",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "spf_etapes-du-developpement.html",
-          "sha256": "09b004ffdf28aad634a70e54ef23c8e93bc2a5d600b06ab4a91d0b5c7f0ec4d2"
-        }
-      ]
-    },
-    {
-      "id": "unicef-milestones-6m",
-      "pre": "UNICEF,",
-      "title": "Your baby's developmental milestones at 6 months",
-      "style": "quoted",
-      "post": "UNICEF Parenting. No date shown.",
-      "url": "https://www.unicef.org/parenting/child-development/your-babys-developmental-milestones-6-months",
-      "licence": "Not yet checked",
-      "usedFor": "Sitting, babbling, responding to their name and passing things between hands at 6 months",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "unicef_milestones-6-months.html",
-          "sha256": "2b779f8b1981df842e3cc77fca71395fac70785022c3a560c1e79fad15d6d793"
-        }
-      ]
-    },
-    {
       "id": "unicef-milestones-9m",
       "pre": "UNICEF,",
       "title": "Your baby's developmental milestones at 9 months",
@@ -275,57 +377,6 @@
         {
           "file": "unicef_milestones-9-months.html",
           "sha256": "196c9bb4663f8bc8fa85d0575969d0b1fb3bb70412385db433247e55e383cba7"
-        }
-      ]
-    },
-    {
-      "id": "ucc-hola-bebe",
-      "pre": "Uruguay Crece Contigo (MIDES) and Ministerio de Salud Pública, with UNICEF,",
-      "title": "¡Hola, bebé!",
-      "style": "italic",
-      "post": "Booklet from the welcome kit given to every family with a newborn in Uruguay. No date shown (the PDF was made in October 2019). Pp. 49–55. In Spanish.",
-      "url": "https://www.unicef.org/uruguay/media/1916/file/Hola,%20beb%C3%A9.pdf",
-      "licence": "Not yet checked",
-      "usedFor": "Movement, babbling, smiling back, strangers and hand to hand by age band",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "ucc_hola-bebe.pdf",
-          "sha256": "327805f223b512ec368cbdc675ba9820c7fd633b896a30045b7522620a05ec1a"
-        }
-      ]
-    },
-    {
-      "id": "nji-baby-motoriek",
-      "pre": "Nederlands Jeugdinstituut (NJi),",
-      "title": "Baby | Motorische ontwikkeling: bewegen",
-      "style": "quoted",
-      "post": "nji.nl (Netherlands), for parents. No date shown. In Dutch.",
-      "url": "https://www.nji.nl/kennis/ontwikkeling/baby-motorische-ontwikkeling-bewegen",
-      "licence": "Not yet checked",
-      "usedFor": "Sitting, crawling and walking",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "nji_baby-motorische-ontwikkeling.html",
-          "sha256": "fd93cc0c837f40ac8c9d31103532d83b51dceee8800833e8455bdf2289d3a8d8"
-        }
-      ]
-    },
-    {
-      "id": "nhs-baby-moves",
-      "pre": "NHS Best Start in Life,",
-      "title": "Baby moves",
-      "style": "quoted",
-      "post": "nhs.uk (UK). No date shown on the page; its metadata says modified 27 Mar. 2026.",
-      "url": "https://www.nhs.uk/best-start-in-life/baby/baby-moves/",
-      "licence": "© Crown copyright (no reuse licence stated on the page)",
-      "usedFor": "Crawling, and when to ask the health visitor",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "nhs_baby-moves.html",
-          "sha256": "16d9638d028a8717666dcdcf84dbcf915bd8cafb166198a00ed133fb0670396e"
         }
       ]
     },
@@ -398,53 +449,138 @@
       ]
     },
     {
-      "id": "hse-milestones-0-6m",
+      "id": "nhs-teething",
+      "pre": "NHS,",
+      "title": "Baby teething symptoms",
+      "style": "quoted",
+      "post": "nhs.uk (England). Page last reviewed 14 May 2026.",
+      "url": "https://www.nhs.uk/baby/babys-development/teething/baby-teething-symptoms/",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: the first tooth",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "nhs_baby-teething-symptoms.html",
+          "sha256": "a4929de0118d5aff3097a2d378ea5f7c4327f6f1d29b9d518c1fbc6a879ee993"
+        }
+      ]
+    },
+    {
+      "id": "hse-teething",
       "pre": "Health Service Executive (HSE),",
-      "title": "Your child's developmental milestones from 0 to 6 months",
+      "title": "Your baby and teething",
       "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 8 May 2025; next review due 8 May 2028.",
-      "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/0-6-months/",
+      "post": "HSE.ie (Ireland). Page last reviewed 16 Sep. 2025.",
+      "url": "https://www2.hse.ie/babies-children/parenting-advice/caring-for-a-new-baby/teething-gums/",
       "licence": "Not yet checked",
-      "usedFor": "Smiling back, babbling and passing things between hands; sitting with support (read; not shown in a row)",
-      "accessed": "2026-12-06",
+      "usedFor": "Added 22 Dec 2026: the first tooth",
+      "accessed": "2026-12-22",
       "ownerCopy": [
         {
-          "file": "hse_milestones-0-6-months.html",
-          "sha256": "bf30ff7b791842aa4fa78ef945166dc3f250f63867dc39eda633282c0a5bf772"
+          "file": "hse_teething-gums.html",
+          "sha256": "bf491b48f6036afb3f5d0509d1fe46eee4df95625b9b411c22ac32f4831f61c2"
         }
       ]
     },
     {
-      "id": "se-1177-utveckling-0-6m",
+      "id": "aap-first-tooth",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Baby’s First Tooth: 7 Facts Parents Should Know",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 19 Nov. 2022.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/teething-tooth-care/Pages/Babys-First-Tooth-Facts-Parents-Should-Know.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: the first tooth",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "aap_babys-first-tooth.html",
+          "sha256": "0c068a18520ebeb3550b9b9c6b06bb8924f90d71738584d2a91914ea1df7c99f"
+        }
+      ]
+    },
+    {
+      "id": "nhsinform-teeth",
+      "pre": "NHS inform,",
+      "title": "Everything you need to know about teeth",
+      "style": "quoted",
+      "post": "nhsinform.scot (Scotland). Last updated 26 Mar. 2025.",
+      "url": "https://www.nhsinform.scot/healthy-living/dental-health/your-teeth/everything-you-need-to-know-about-teeth/",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: the first tooth, all the adult teeth",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "nhsinform_everything-about-teeth.html",
+          "sha256": "e20b7b320c1b710db7eba53d66d30d25cc8757879dabcb3ad70e0c06410ac404"
+        }
+      ]
+    },
+    {
+      "id": "hpb-baby-teeth-fall-out",
+      "pre": "Health Promotion Board,",
+      "title": "When Do Baby Teeth Start Falling Out?",
+      "style": "quoted",
+      "post": "HealthHub (Singapore). Article last reviewed 15 Nov. 2022.",
+      "url": "https://www.healthhub.sg/well-being-and-lifestyle/pregnancy-and-infant-health/when-do-baby-teeth-start-falling-out",
+      "licence": "Not yet checked",
+      "usedFor": "School age: losing the first baby tooth; added 22 Dec 2026: the first tooth, all the adult teeth",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "hpb_when-baby-teeth-fall-out.html",
+          "sha256": "938e83a18aa5fcd23d6f6350f3a93f0f915b494ba96dcfc60c7efef8dbba9a94"
+        }
+      ]
+    },
+    {
+      "id": "bhc-teeth-development",
+      "pre": "Better Health Channel (Victoria State Government),",
+      "title": "Teeth development in children",
+      "style": "quoted",
+      "post": "betterhealth.vic.gov.au (Australia). Reviewed 16 Aug. 2023.",
+      "url": "https://www.betterhealth.vic.gov.au/health/ConditionsAndTreatments/teeth-development-in-children",
+      "licence": "Not yet checked",
+      "usedFor": "School age: losing the first baby tooth; added 22 Dec 2026: the first tooth, all the adult teeth",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "bhc_teeth-development-in-children.html",
+          "sha256": "399ed1d3240d4c809019671b1661b253e40e7c39954962b9c25a27b8dea91952"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-borsta-tander",
       "pre": "1177 (Inera, for Sweden's regions),",
-      "title": "Barnets utveckling 0-6 månader",
+      "title": "Borsta tänder på barn",
       "style": "quoted",
-      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
-      "url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-0-6-manader/",
+      "post": "1177.se (Sweden). Updated 25 Feb. 2022. In Swedish.",
+      "url": "https://www.1177.se/barn--gravid/att-ta-hand-om-barn/praktiska-rad-i-vardagen/borsta-tander-pa-barn/",
       "licence": "Not yet checked",
-      "usedFor": "Smiling back, babbling, responding to their name and finding a partly hidden object; sitting with support and standing when held (read; not shown in a row)",
-      "accessed": "2026-12-06",
+      "usedFor": "School age: losing the first baby tooth; added 22 Dec 2026: the first tooth",
+      "accessed": "2026-12-12",
       "ownerCopy": [
         {
-          "file": "1177_barnets-utveckling-0-6-manader.html",
-          "sha256": "7110e22ce3544db8704e68970261f9c8aad6314aebebaacf4022a98a11fa9934"
+          "file": "1177_borsta-tander-pa-barn.html",
+          "sha256": "ea017c69c03155524ea9a675e6f04f120e55c5fff5f4e39067eeb7819b4159c1"
         }
       ]
     },
     {
-      "id": "healthnz-he7012",
-      "pre": "Health New Zealand (Te Whatu Ora),",
-      "title": "Well Child Tamariki Ora My Health Book",
-      "style": "italic",
-      "post": "HE7012, version 5.0. Jun. 2025. Searched for ages for the four movement milestones: none found. Speech items in its assessment pages, printed pp. 83, 89, 95 and 101; pincer grasp, printed p. 95; smiling back, printed pp. 77 and 209; speech and language table, printed pp. 209 and 210.",
-      "url": "https://healthed.govt.nz/products/well-child-tamariki-ora-my-health-book",
+      "id": "cps-healthy-teeth",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Healthy teeth for children",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Apr. 2021.",
+      "url": "https://caringforkids.cps.ca/handouts/healthy_teeth_for_children",
       "licence": "Not yet checked",
-      "usedFor": "Speech items and the pincer grasp in its age checks; smiling back, first words, pointing and two-word sentences in its speech and language table; gives no age for the four movement milestones",
-      "accessed": "2026-12-06",
+      "usedFor": "School age: losing the first baby tooth; added 22 Dec 2026: the first tooth",
+      "accessed": "2026-12-12",
       "ownerCopy": [
         {
-          "file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf",
-          "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"
+          "file": "cps_healthy-teeth-for-children.html",
+          "sha256": "2e430f26d0cda102f451176b1b3a71254a956c955f8f15846b72b1f3173a6b67"
         }
       ]
     },
@@ -456,7 +592,7 @@
       "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
       "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-2-3-ar/",
       "licence": "Not yet checked",
-      "usedFor": "2 to 5 years: what is common at 2 to 3 years",
+      "usedFor": "2 to 5 years: what is common at 2 to 3 years; added 22 Dec 2026: dry in the day",
       "accessed": "2026-12-07",
       "ownerCopy": [
         {
@@ -473,7 +609,7 @@
       "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
       "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-3-4-ar/",
       "licence": "Not yet checked",
-      "usedFor": "2 to 5 years: what is common at 3 to 4 years",
+      "usedFor": "2 to 5 years: what is common at 3 to 4 years; added 22 Dec 2026: dry in the day",
       "accessed": "2026-12-07",
       "ownerCopy": [
         {
@@ -490,7 +626,7 @@
       "post": "HSE.ie (Ireland). Page last reviewed 27 Jun. 2025; next review due 27 Jun. 2028.",
       "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/3-5-years/",
       "licence": "Not yet checked",
-      "usedFor": "2 to 5 years: HSE's milestones by 3, 4 and 5 years and its contact-your-GP lines; school age: skipping by 5 years and its hopping line at 5 years",
+      "usedFor": "2 to 5 years: HSE's milestones by 3, 4 and 5 years and its contact-your-GP lines; school age: skipping by 5 years and its hopping line at 5 years; added 22 Dec 2026: speech sounds",
       "accessed": "2026-12-07",
       "ownerCopy": [
         {
@@ -507,7 +643,7 @@
       "post": "HealthyChildren.org (US). Last updated 4 Apr. 2023.",
       "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Developmental-Milestones-3-to-4-Year-Olds.aspx",
       "licence": "© American Academy of Pediatrics",
-      "usedFor": "2 to 5 years: milestones and signs to raise, 3 to 4 years",
+      "usedFor": "2 to 5 years: milestones and signs to raise, 3 to 4 years; added 22 Dec 2026: dry in the day",
       "accessed": "2026-12-07",
       "ownerCopy": [
         {
@@ -524,7 +660,7 @@
       "post": "HealthyChildren.org (US). Last updated 4 Apr. 2023.",
       "url": "https://www.healthychildren.org/English/ages-stages/preschool/Pages/Developmental-Milestones-4-to-5-Year-Olds.aspx",
       "licence": "© American Academy of Pediatrics",
-      "usedFor": "2 to 5 years: milestones, 4 to 5 years; school age: buttons and dressing before 5 years, named under the rows",
+      "usedFor": "2 to 5 years: milestones, 4 to 5 years; school age: buttons and dressing before 5 years, named under the rows; added 22 Dec 2026: dry in the day",
       "accessed": "2026-12-07",
       "ownerCopy": [
         {
@@ -541,7 +677,7 @@
       "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
       "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-4-5-ar/",
       "licence": "Not yet checked",
-      "usedFor": "2 to 5 years: what is common at 4 to 5 years; school age: buttons and dressing before 5 years, named under the rows",
+      "usedFor": "2 to 5 years: what is common at 4 to 5 years; school age: buttons and dressing before 5 years, named under the rows; added 22 Dec 2026: speech sounds, understanding death",
       "accessed": "2026-12-07",
       "ownerCopy": [
         {
@@ -585,19 +721,155 @@
       ]
     },
     {
-      "id": "hse-communication-2-5y",
-      "pre": "Health Service Executive (HSE),",
-      "title": "2 to 5 years: how to help your child's communication",
+      "id": "nhs111wales-potty",
+      "pre": "NHS 111 Wales,",
+      "title": "Learning to use the potty",
       "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 9 Jul. 2026; next review due 9 Jul. 2029.",
-      "url": "https://www2.hse.ie/babies-children/checks-milestones/communication-development/communication-development-2-5-years/",
+      "post": "111.wales.nhs.uk (Wales), in its Pregnancy Guide. Last updated 16 Apr. 2021. Adapted by NHS Wales from content supplied by nhs.uk.",
+      "url": "https://111.wales.nhs.uk/livewell/pregnancy/learningpotty/",
       "licence": "Not yet checked",
-      "usedFor": "Read for the 2 to 5 years pages: it gives tips, not ages",
-      "accessed": "2026-12-07",
+      "usedFor": "Added 22 Dec 2026: dry in the day",
+      "accessed": "2026-12-22",
       "ownerCopy": [
         {
-          "file": "hse_communication-2-5-years.html",
-          "sha256": "da9a26fce3640bca0b50da4c7d4db307138e467066f002811e67a34babb12e5f"
+          "file": "nhs111wales_learning-to-use-potty.html",
+          "sha256": "fd453a66c2b5e82e9fec3315212780987701cfb4f6440051e10827ef3f6ffa1c"
+        }
+      ]
+    },
+    {
+      "id": "aap-toilet-right-age",
+      "pre": "American Academy of Pediatrics,",
+      "title": "The Right Age to Potty Train",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 24 May 2022.",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/toilet-training/Pages/the-right-age-to-toilet-train.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: dry in the day",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "aap_right-age-to-toilet-train.html",
+          "sha256": "d9bd8fbecf39356efc69bde7ee59b43f1f09287b3b7e42d7d5d8e3d3c2c1a584"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-pottan",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Att börja gå på pottan eller toaletten",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 1 Feb. 2026. In Swedish.",
+      "url": "https://www.1177.se/barn--gravid/att-ta-hand-om-barn/praktiska-rad-i-vardagen/att-borja-ga-pa-pottan-eller-toaletten/",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: dry in the day",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "1177_att-borja-ga-pa-pottan.html",
+          "sha256": "c4997184ce1c879628961573607fe35f45dff9783409c52e4b1afc2e49cc33ef"
+        }
+      ]
+    },
+    {
+      "id": "hse-my-child-2-5",
+      "pre": "Health Service Executive (HSE),",
+      "title": "My Child: 2 to 5 Years",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Version 7.0, May 2024.",
+      "url": "https://www2.hse.ie/documents/317/HSE_My_Child_2_to_5_years_book_version_7_0_May_2024.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "School age: losing the first baby tooth (printed p. 65); added 22 Dec 2026: dry in the day, speech sounds",
+      "accessed": "2026-12-11",
+      "ownerCopy": [
+        {
+          "file": "hse_my-child-2-to-5-years-2024.pdf",
+          "sha256": "41fa3f48e3823330ce6307669d68e5d692795deab8e7442e76e772b4d07e2f1c"
+        }
+      ]
+    },
+    {
+      "id": "cps-toilet-learning",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Toilet learning",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Mar. 2023.",
+      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/toilet_learning",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: dry in the day",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "cps_toilet-learning.html",
+          "sha256": "736d7f1d675f77f5be244d23b3101650b561ede5d0012836081e14abd1693ab8"
+        }
+      ]
+    },
+    {
+      "id": "rcn-toilet-training",
+      "pre": "Raising Children Network,",
+      "title": "Toilet training: when and how to do it",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 22 May 2026.",
+      "url": "https://raisingchildren.net.au/toddlers/health-daily-care/from-nappy-to-toilet/toilet-training-guide",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Added 22 Dec 2026: dry in the day",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "rcn_toilet-training-guide.html",
+          "sha256": "d3121915343ccdfa22195818013e9d583d314dd0fde24168a70a7b7c03d3b489"
+        }
+      ]
+    },
+    {
+      "id": "nhs-potty-training",
+      "pre": "NHS Best Start in Life,",
+      "title": "Potty training your child",
+      "style": "quoted",
+      "post": "nhs.uk (UK). No date shown.",
+      "url": "https://www.nhs.uk/best-start-in-life/toddler/potty-training-your-child/",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: dry in the day",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "nhs_potty-training-your-child.html",
+          "sha256": "2268d6154e4e1a27b4b47aabdad9496057a30232c00f667ffdac3e045844ebaf"
+        }
+      ]
+    },
+    {
+      "id": "hse-toilet-training-when",
+      "pre": "Health Service Executive (HSE),",
+      "title": "When to start toilet training your child",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 25 Jan. 2021; next review due 25 Jan. 2024.",
+      "url": "https://www2.hse.ie/babies-children/parenting-advice/caring-for-a-child/when-to-start-toilet-training/",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: dry in the day",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "hse_when-to-start-toilet-training.html",
+          "sha256": "367e9f1aa48b9107f06bdba0e556400ff0edf9feb70105df729cb1655a6cc01c"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-toilet-training",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Toilet Training",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 31 Jan. 2024.",
+      "url": "https://www.kidshealth.org.nz/toilet-training",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: dry in the day",
+      "accessed": "2026-12-10",
+      "ownerCopy": [
+        {
+          "file": "kidshealth_toilet-training.html",
+          "sha256": "2a4c45cb0ce0b23ca200513282751c7f197c141365677685df67e7f506fc4f51"
         }
       ]
     },
@@ -728,7 +1000,7 @@
       "post": "HealthyChildren.org (USA). Last updated 16 Oct. 2026; adapted from Caring for Your School-Age Child: Ages 5 to 12, 3rd ed. (2018).",
       "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/When-Children-Begin-to-Lose-their-Baby-Teeth.aspx",
       "licence": "Not yet checked",
-      "usedFor": "School age: losing the first baby tooth",
+      "usedFor": "School age: losing the first baby tooth; added 22 Dec 2026: all the adult teeth",
       "accessed": "2026-12-13",
       "ownerCopy": [
         {
@@ -755,40 +1027,6 @@
       ]
     },
     {
-      "id": "bhc-teeth-development",
-      "pre": "Better Health Channel (Victoria State Government),",
-      "title": "Teeth development in children",
-      "style": "quoted",
-      "post": "betterhealth.vic.gov.au (Australia). Reviewed 16 Aug. 2023.",
-      "url": "https://www.betterhealth.vic.gov.au/health/ConditionsAndTreatments/teeth-development-in-children",
-      "licence": "Not yet checked",
-      "usedFor": "School age: losing the first baby tooth",
-      "accessed": "2026-12-13",
-      "ownerCopy": [
-        {
-          "file": "bhc_teeth-development-in-children.html",
-          "sha256": "399ed1d3240d4c809019671b1661b253e40e7c39954962b9c25a27b8dea91952"
-        }
-      ]
-    },
-    {
-      "id": "hpb-baby-teeth-fall-out",
-      "pre": "Health Promotion Board,",
-      "title": "When Do Baby Teeth Start Falling Out?",
-      "style": "quoted",
-      "post": "HealthHub (Singapore). Article last reviewed 15 Nov. 2022.",
-      "url": "https://www.healthhub.sg/well-being-and-lifestyle/pregnancy-and-infant-health/when-do-baby-teeth-start-falling-out",
-      "licence": "Not yet checked",
-      "usedFor": "School age: losing the first baby tooth",
-      "accessed": "2026-12-13",
-      "ownerCopy": [
-        {
-          "file": "hpb_when-baby-teeth-fall-out.html",
-          "sha256": "938e83a18aa5fcd23d6f6350f3a93f0f915b494ba96dcfc60c7efef8dbba9a94"
-        }
-      ]
-    },
-    {
       "id": "se-1177-utveckling-6-7y",
       "pre": "1177 (Inera, for Sweden's regions),",
       "title": "Barnets utveckling 6-7 år",
@@ -806,19 +1044,104 @@
       ]
     },
     {
-      "id": "se-1177-utveckling-5-6y",
-      "pre": "1177 (Inera, for Sweden's regions),",
-      "title": "Barnets utveckling 5-6 år",
+      "id": "kidshealth-teeth-1-5",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Caring For Your Child's Teeth: 1 To 5 Years",
       "style": "quoted",
-      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
-      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-5-6-ar/",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 8 Apr. 2026.",
+      "url": "https://www.kidshealth.org.nz/caring-your-childs-teeth-1-5-years",
       "licence": "Not yet checked",
-      "usedFor": "School age: dry at night, own name, bike, shoelaces, catching, hopping, buttons, dressing",
+      "usedFor": "School age: losing the first baby tooth",
+      "accessed": "2026-12-12",
+      "ownerCopy": [
+        {
+          "file": "kidshealth_caring-childs-teeth-1-5-years.html",
+          "sha256": "62104218cc33626797fb37d2ef1425b6996a5af8b4e6cb2b0ca9965d58f1088a"
+        }
+      ]
+    },
+    {
+      "id": "wales-child-5-7y",
+      "pre": "Welsh Government,",
+      "title": "Your child 5-7 years",
+      "style": "quoted",
+      "post": "Parenting. Give it time., gov.wales (Wales). No date on the page.",
+      "url": "https://www.gov.wales/parenting-give-it-time/your-childs-development/your-child-5-7-years",
+      "licence": "Not yet checked",
+      "usedFor": "School age: teeth (no age), own name, bike, shoelaces, skipping, catching, hopping",
       "accessed": "2026-12-13",
       "ownerCopy": [
         {
-          "file": "1177_barnets-utveckling-5-6-ar.html",
-          "sha256": "0f56fda903d53e5bb75092c07d4fcd937d0c292c380044a614a71e015fe7894f"
+          "file": "wales_your-child-5-7-years.html",
+          "sha256": "dc6f463004a39e85a7f03b573bf1a11237bd21cdf21aadb42c024f1be80765f5"
+        }
+      ]
+    },
+    {
+      "id": "rcn-dental-care-9-11",
+      "pre": "Raising Children Network,",
+      "title": "Teeth development, dental health and dental care for pre-teens",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 6 May 2025.",
+      "url": "https://raisingchildren.net.au/pre-teens/healthy-lifestyle/hygiene-dental-care/dental-care-9-11-years",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Added 22 Dec 2026: all the adult teeth",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "rcn_dental-care-9-11-years.html",
+          "sha256": "5381cc607e4c85fd67ddb237ed20f8835ddc9c29bbe7733956d06889533994f6"
+        }
+      ]
+    },
+    {
+      "id": "rcn-teen-dental-care",
+      "pre": "Raising Children Network,",
+      "title": "Teeth development, dental health and dental care for teenagers",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 6 May 2025.",
+      "url": "https://raisingchildren.net.au/teens/healthy-lifestyle/hygiene-dental-care/teen-dental-care",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Added 22 Dec 2026: all the adult teeth",
+      "accessed": "2026-12-19",
+      "ownerCopy": [
+        {
+          "file": "rcn_teen-dental-care.html",
+          "sha256": "9176802a19e7a21d751cda95ea018d2fd6cda8ac3359bc617d529b4827f8a668"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-teeth-5-to-18",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Caring For Your Child’s Teeth: 5 To 18 years",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 8 Apr. 2026.",
+      "url": "https://www.kidshealth.org.nz/caring-for-your-childs-teeth-5-to-18-years",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: all the adult teeth",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "kidshealth_teeth-5-to-18.html",
+          "sha256": "e7eca1f7ba3b59acb1b1ef10639b070f52615d8ab030626d8b67682ae30d15f1"
+        }
+      ]
+    },
+    {
+      "id": "nhs-childrens-teeth",
+      "pre": "NHS,",
+      "title": "Children's teeth",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 30 Jun. 2025.",
+      "url": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/",
+      "licence": "Not yet checked",
+      "usedFor": "School age: brushing teeth without help; added 22 Dec 2026: all the adult teeth",
+      "accessed": "2026-12-12",
+      "ownerCopy": [
+        {
+          "file": "nhs_taking-care-of-childrens-teeth.html",
+          "sha256": "1af5afde5c2076176ec23f185ff91dbd2833eccbf5c4d2e27679b6fe64f54c0c"
         }
       ]
     },
@@ -908,23 +1231,6 @@
       ]
     },
     {
-      "id": "rcn-development-6-8y",
-      "pre": "Raising Children Network,",
-      "title": "Child development at 6-8 years",
-      "style": "quoted",
-      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 6 Nov. 2025.",
-      "url": "https://raisingchildren.net.au/school-age/development/development-tracker/6-8-years",
-      "licence": "Not yet checked",
-      "usedFor": "School age: night wetting, brushing teeth, skipping, catching, hopping and dressing (seek lines)",
-      "accessed": "2026-12-13",
-      "ownerCopy": [
-        {
-          "file": "rcn_development-6-8-years.html",
-          "sha256": "cb032ad3756f319428bfa9ffb2e989bcf83c313bf5ce8a99b03930a0acbc53c0"
-        }
-      ]
-    },
-    {
       "id": "se-1177-sangvatning",
       "pre": "1177 (Inera, for Sweden's regions),",
       "title": "Sängvätning hos barn",
@@ -938,6 +1244,23 @@
         {
           "file": "1177_sangvatning-hos-barn.html",
           "sha256": "708e920273b666a4e5a32b7ee0654044bc6828e8739f710d62bc1245277013ae"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-5-6y",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 5-6 år",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-5-6-ar/",
+      "licence": "Not yet checked",
+      "usedFor": "School age: dry at night, own name, bike, shoelaces, catching, hopping, buttons, dressing",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-5-6-ar.html",
+          "sha256": "0f56fda903d53e5bb75092c07d4fcd937d0c292c380044a614a71e015fe7894f"
         }
       ]
     },
@@ -959,23 +1282,6 @@
       ]
     },
     {
-      "id": "wales-child-5-7y",
-      "pre": "Welsh Government,",
-      "title": "Your child 5-7 years",
-      "style": "quoted",
-      "post": "Parenting. Give it time., gov.wales (Wales). No date on the page.",
-      "url": "https://www.gov.wales/parenting-give-it-time/your-childs-development/your-child-5-7-years",
-      "licence": "Not yet checked",
-      "usedFor": "School age: teeth (no age), own name, bike, shoelaces, skipping, catching, hopping",
-      "accessed": "2026-12-13",
-      "ownerCopy": [
-        {
-          "file": "wales_your-child-5-7-years.html",
-          "sha256": "dc6f463004a39e85a7f03b573bf1a11237bd21cdf21aadb42c024f1be80765f5"
-        }
-      ]
-    },
-    {
       "id": "aap-biking",
       "pre": "American Academy of Pediatrics,",
       "title": "Biking",
@@ -989,6 +1295,23 @@
         {
           "file": "aap_biking.html",
           "sha256": "9ebab31be487583bbf9abafa0f8a39478d829651fa88643b5a017e34f2fe3466"
+        }
+      ]
+    },
+    {
+      "id": "aap-checkup-5y",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Your Checkup Checklist: 5 Years Old",
+      "style": "quoted",
+      "post": "HealthyChildren.org (USA). Last updated 23 Jun. 2023.",
+      "url": "https://www.healthychildren.org/English/ages-stages/Your-Childs-Checkups/Pages/your-checkup-checklist-5-years-old.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "School age: getting dressed without help",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "aap_checkup-checklist-5-years.html",
+          "sha256": "3be86be7948a7777f0e371654845b47ed3347bfc2dfe4981f994a821b4a312c9"
         }
       ]
     },
@@ -1010,104 +1333,274 @@
       ]
     },
     {
-      "id": "se-1177-borsta-tander",
-      "pre": "1177 (Inera, for Sweden's regions),",
-      "title": "Borsta tänder på barn",
+      "id": "rcn-development-6-8y",
+      "pre": "Raising Children Network,",
+      "title": "Child development at 6-8 years",
       "style": "quoted",
-      "post": "1177.se (Sweden). Updated 25 Feb. 2022. In Swedish.",
-      "url": "https://www.1177.se/barn--gravid/att-ta-hand-om-barn/praktiska-rad-i-vardagen/borsta-tander-pa-barn/",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 6 Nov. 2025.",
+      "url": "https://raisingchildren.net.au/school-age/development/development-tracker/6-8-years",
       "licence": "Not yet checked",
-      "usedFor": "School age: losing the first baby tooth",
-      "accessed": "2026-12-12",
-      "ownerCopy": [
-        {
-          "file": "1177_borsta-tander-pa-barn.html",
-          "sha256": "ea017c69c03155524ea9a675e6f04f120e55c5fff5f4e39067eeb7819b4159c1"
-        }
-      ]
-    },
-    {
-      "id": "hse-my-child-2-5",
-      "pre": "Health Service Executive (HSE),",
-      "title": "My Child: 2 to 5 Years",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Version 7.0, May 2024.",
-      "url": "https://www2.hse.ie/documents/317/HSE_My_Child_2_to_5_years_book_version_7_0_May_2024.pdf",
-      "licence": "Not yet checked",
-      "usedFor": "School age: losing the first baby tooth (printed p. 65)",
-      "accessed": "2026-12-11",
-      "ownerCopy": [
-        {
-          "file": "hse_my-child-2-to-5-years-2024.pdf",
-          "sha256": "41fa3f48e3823330ce6307669d68e5d692795deab8e7442e76e772b4d07e2f1c"
-        }
-      ]
-    },
-    {
-      "id": "cps-healthy-teeth",
-      "pre": "Canadian Paediatric Society,",
-      "title": "Healthy teeth for children",
-      "style": "quoted",
-      "post": "Caring for Kids (Canada). Last updated Apr. 2021.",
-      "url": "https://caringforkids.cps.ca/handouts/healthy_teeth_for_children",
-      "licence": "Not yet checked",
-      "usedFor": "School age: losing the first baby tooth",
-      "accessed": "2026-12-12",
-      "ownerCopy": [
-        {
-          "file": "cps_healthy-teeth-for-children.html",
-          "sha256": "2e430f26d0cda102f451176b1b3a71254a956c955f8f15846b72b1f3173a6b67"
-        }
-      ]
-    },
-    {
-      "id": "kidshealth-teeth-1-5",
-      "pre": "KidsHealth (Paediatric Society of New Zealand),",
-      "title": "Caring For Your Child's Teeth: 1 To 5 Years",
-      "style": "quoted",
-      "post": "kidshealth.org.nz (New Zealand). Last reviewed 8 Apr. 2026.",
-      "url": "https://www.kidshealth.org.nz/caring-your-childs-teeth-1-5-years",
-      "licence": "Not yet checked",
-      "usedFor": "School age: losing the first baby tooth",
-      "accessed": "2026-12-12",
-      "ownerCopy": [
-        {
-          "file": "kidshealth_caring-childs-teeth-1-5-years.html",
-          "sha256": "62104218cc33626797fb37d2ef1425b6996a5af8b4e6cb2b0ca9965d58f1088a"
-        }
-      ]
-    },
-    {
-      "id": "nhs-childrens-teeth",
-      "pre": "NHS,",
-      "title": "Children's teeth",
-      "style": "quoted",
-      "post": "NHS website (UK). Page last reviewed 30 Jun. 2025.",
-      "url": "https://www.nhs.uk/live-well/healthy-teeth-and-gums/taking-care-of-childrens-teeth/",
-      "licence": "Not yet checked",
-      "usedFor": "School age: brushing teeth without help",
-      "accessed": "2026-12-12",
-      "ownerCopy": [
-        {
-          "file": "nhs_taking-care-of-childrens-teeth.html",
-          "sha256": "1af5afde5c2076176ec23f185ff91dbd2833eccbf5c4d2e27679b6fe64f54c0c"
-        }
-      ]
-    },
-    {
-      "id": "aap-checkup-5y",
-      "pre": "American Academy of Pediatrics,",
-      "title": "Your Checkup Checklist: 5 Years Old",
-      "style": "quoted",
-      "post": "HealthyChildren.org (USA). Last updated 23 Jun. 2023.",
-      "url": "https://www.healthychildren.org/English/ages-stages/Your-Childs-Checkups/Pages/your-checkup-checklist-5-years-old.aspx",
-      "licence": "Not yet checked",
-      "usedFor": "School age: getting dressed without help",
+      "usedFor": "School age: night wetting, brushing teeth, skipping, catching, hopping and dressing (seek lines)",
       "accessed": "2026-12-13",
       "ownerCopy": [
         {
-          "file": "aap_checkup-checklist-5-years.html",
-          "sha256": "3be86be7948a7777f0e371654845b47ed3347bfc2dfe4981f994a821b4a312c9"
+          "file": "rcn_development-6-8-years.html",
+          "sha256": "cb032ad3756f319428bfa9ffb2e989bcf83c313bf5ce8a99b03930a0acbc53c0"
+        }
+      ]
+    },
+    {
+      "id": "rcn-speech-disorders",
+      "pre": "Raising Children Network,",
+      "title": "Speech disorders in children",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 13 Feb. 2025.",
+      "url": "https://raisingchildren.net.au/school-age/development/language-development/speech-disorders",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Added 22 Dec 2026: speech sounds",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "rcn_speech-disorders.html",
+          "sha256": "3eeb7f494eadb22c7d5c2842dafbca72761e7ecdbabeceb1b83f009c5b717415"
+        }
+      ]
+    },
+    {
+      "id": "ahs-speech-sounds",
+      "pre": "Alberta Health Services,",
+      "title": "Speech sound development: Supporting your child's speech (2/5)",
+      "style": "quoted",
+      "post": "MyHealth.Alberta.ca (Canada), a video page with its text, by Pediatric Rehabilitation Services. Current as of 27 June 2024.",
+      "url": "https://myhealth.alberta.ca/Health/Pages/supporting-child-speech-2-sound-dev.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: speech sounds",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "ahs_speech-sound-development.html",
+          "sha256": "9317162c7de79f272a1a114ed83a02f8f01f5b251f50ce9e1189ca91d4dfcdfe"
+        }
+      ]
+    },
+    {
+      "id": "pha-speak-clearly",
+      "pre": "Public Health Agency,",
+      "title": "Does my child speak clearly?",
+      "style": "quoted",
+      "post": "Speech and language therapy: factsheet for parents 1 (Northern Ireland, PDF). Feb. 2019.",
+      "url": "https://www.publichealth.hscni.net/sites/default/files/2019-08/Handout%20Does%20my%20child%20speak%20clearly%2002_19.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: speech sounds",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "pha_does-my-child-speak-clearly.pdf",
+          "sha256": "dc3aa8f7d52ae7272ccafa6ecc7d1a7dd2a9bcdd103cd6b58859174294ade1a9"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-speech-sounds",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Speech Sound Development",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand), with the Ministry of Education. Last reviewed 21 Mar. 2025.",
+      "url": "https://www.kidshealth.org.nz/speech-sound-development",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: speech sounds",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "kidshealth_speech-sound-development.html",
+          "sha256": "63896a7f19989355752425fd6a7620d9901f04da5561265cdefad8c972cb0b9d"
+        }
+      ]
+    },
+    {
+      "id": "aap-pedestrian-safety",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Pedestrian Safety Tips for Families",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 2 Mar. 2026.",
+      "url": "https://www.healthychildren.org/English/safety-prevention/all-around/Pages/pedestrian-safety-tips-for-families.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: traffic alone",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "aap_pedestrian-safety-tips.html",
+          "sha256": "c5a344b81d836232a3ee2b8547486a5b8a70c63cc88bc2f750d900ac7350a7dc"
+        }
+      ]
+    },
+    {
+      "id": "rcn-going-out-independently",
+      "pre": "Raising Children Network,",
+      "title": "Going out independently: children and pre-teens",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 8 Oct. 2026.",
+      "url": "https://raisingchildren.net.au/school-age/safety/car-pedestrian-safety/going-out-independently-children",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Added 22 Dec 2026: traffic alone",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "rcn_going-out-independently-children.html",
+          "sha256": "836df8901d2e5c8d21618937bd2e5b28b355792ef8d408a6e4b755c93e222c04"
+        }
+      ]
+    },
+    {
+      "id": "rcn-pedestrian-safety",
+      "pre": "Raising Children Network,",
+      "title": "Road safety, pedestrian safety and driveway safety for kids",
+      "style": "quoted",
+      "post": "raisingchildren.net.au (Australia). Last updated or reviewed 21 Aug. 2026.",
+      "url": "https://raisingchildren.net.au/school-age/safety/car-pedestrian-safety/pedestrian-safety",
+      "licence": "© 2006-2026 Raising Children Network (Australia) Limited. All rights reserved.",
+      "usedFor": "Added 22 Dec 2026: traffic alone",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "rcn_pedestrian-safety-school-age.html",
+          "sha256": "9a54e7159d0dfdd5fab284c70788ca181acccf6fb4e21e8cfd5a4c914b097fd9"
+        }
+      ]
+    },
+    {
+      "id": "hse-playgrounds-roads",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Playgrounds and play near roads",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 27 Mar. 2023.",
+      "url": "https://www2.hse.ie/babies-children/child-safety/outdoors/playgrounds-play-near-roads/",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: traffic alone",
+      "accessed": "2026-12-11",
+      "ownerCopy": [
+        {
+          "file": "hse_playgrounds-play-near-roads.html",
+          "sha256": "3d65175ebb9827b89858099c4c0e41c0b40a5a15fa999b41dfee626f70d46782"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-10-12y",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 10-12 år",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-10-12-ar/",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: traffic alone",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-10-12-ar.html",
+          "sha256": "82d29dcbb1990db798b68c4afb7114ea4c54a320a15e325237a6d085be133933"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-8-9y",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 8-9 år",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
+      "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-8-9-ar/",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: traffic alone",
+      "accessed": "2026-12-13",
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-8-9-ar.html",
+          "sha256": "d5d3ac21b9a5c3d0e252e4128a63ac1e48dcffad7d7716da31ca53bb62beecf4"
+        }
+      ]
+    },
+    {
+      "id": "aap-understand-death",
+      "pre": "American Academy of Pediatrics,",
+      "title": "How Children Understand Death: What to Say When a Loved One Dies",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 26 June 2024.",
+      "url": "https://www.healthychildren.org/English/healthy-living/emotional-wellness/Building-Resilience/Pages/How-Children-Understand-Death-What-You-Should-Say.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: understanding death",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "aap_how-children-understand-death.html",
+          "sha256": "f8b4b896133f3a1c3f3e55d66219b967ba20672bc7bac3492e61545943c90419"
+        }
+      ]
+    },
+    {
+      "id": "nji-verlies-rouw",
+      "pre": "Netherlands Youth Institute (NJi),",
+      "title": "Verlies en rouw in het gezin",
+      "style": "quoted",
+      "post": "nji.nl (Netherlands). No date shown; its sources run to 2024. In Dutch.",
+      "url": "https://www.nji.nl/kennis/opvoeden-ouderschap/verlies-rouw-gezin",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: understanding death",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "nji_verlies-en-rouw-in-het-gezin.html",
+          "sha256": "58510c14f5c597ed60fb02c5b81ac46ab6663e511fb858486ef98179e49c273d"
+        }
+      ]
+    },
+    {
+      "id": "hse-childrens-grief",
+      "pre": "Health Service Executive (HSE) and Irish Hospice Foundation,",
+      "title": "Children's Grief",
+      "style": "quoted",
+      "post": "Bereavement leaflet 8 (Ireland, PDF). Reviewed May 2022.",
+      "url": "https://www.healthpromotion.ie/media/documents/HAO01444_childrens_grief.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: understanding death",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "hse_childrens-grief.pdf",
+          "sha256": "44d9ab8ade96a6d4a7c11bd2ddf422f9b5874be2514dc9d2baa3ecbf02870932"
+        }
+      ]
+    },
+    {
+      "id": "kidshealth-bereavement",
+      "pre": "KidsHealth (Paediatric Society of New Zealand),",
+      "title": "Bereavement Reactions Of Children & Young People By Age Group",
+      "style": "quoted",
+      "post": "kidshealth.org.nz (New Zealand). Last reviewed 1 Dec. 2026.",
+      "url": "https://www.kidshealth.org.nz/death-grief/bereavement-reactions-of-children-young-people-by-age-group",
+      "licence": "Not yet checked",
+      "usedFor": "Added 22 Dec 2026: understanding death",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "kidshealth_bereavement-reactions-by-age.html",
+          "sha256": "8206748b9f4189aade38d7b85ccb24efadb03db22a9b6586ee5c6da7a2567c57"
+        }
+      ]
+    },
+    {
+      "id": "hse-communication-2-5y",
+      "pre": "Health Service Executive (HSE),",
+      "title": "2 to 5 years: how to help your child's communication",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 9 Jul. 2026; next review due 9 Jul. 2029.",
+      "url": "https://www2.hse.ie/babies-children/checks-milestones/communication-development/communication-development-2-5-years/",
+      "licence": "Not yet checked",
+      "usedFor": "Read for the 2 to 5 years pages: it gives tips, not ages",
+      "accessed": "2026-12-07",
+      "ownerCopy": [
+        {
+          "file": "hse_communication-2-5-years.html",
+          "sha256": "da9a26fce3640bca0b50da4c7d4db307138e467066f002811e67a34babb12e5f"
         }
       ]
     }

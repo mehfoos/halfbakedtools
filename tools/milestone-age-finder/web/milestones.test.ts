@@ -10,7 +10,7 @@ const ids = references.sources.map((s) => s.id);
 const rows = SECTIONS.flatMap((s) => s.rows.map((r) => ({ s: s.id, r })));
 
 test("each milestone has an area, rows, an introduction and a list of bodies with no age", () => {
-  assert.deepEqual(SECTIONS.map((s) => s.id), ["sitting", "crawling", "standing", "walking", "babbling", "name", "waving", "pointing", "words", "two-words", "smile", "strangers", "hand-to-hand", "pincer", "scribble", "hidden"]);
+  assert.deepEqual(SECTIONS.map((s) => s.id), ["rolling", "sitting", "crawling", "standing", "walking", "babbling", "name", "waving", "pointing", "words", "two-words", "smile", "strangers", "hand-to-hand", "pincer", "scribble", "hidden", "first-tooth-in"]);
   for (const s of SECTIONS) assert.ok(s.area in AREAS, `${s.id}: unknown area`);
   for (const s of SECTIONS) {
     assert.ok(s.rows.length > 0, `${s.id}: no rows`);

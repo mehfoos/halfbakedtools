@@ -4,7 +4,7 @@
 // Ages are in months. range = a range the body gives; points = single ages; ticks = WHO's 50th and 90th percentiles;
 // seekAt = the ages in a "seek advice if not by" line. A row with none of these has no single age to draw.
 
-export type Kind = "bounds" | "p90" | "list" | "avg" | "most" | "typ" | "all" | "check" | "normal" | "should" | "share" | "seekonly" | "undef";
+export type Kind = "bounds" | "p90" | "list" | "avg" | "most" | "typ" | "all" | "check" | "normal" | "should" | "share" | "until" | "seekonly" | "undef";
 
 export const KINDS: Record<Kind, { label: string; meaning: string }> = {
   bounds: { label: "WHO bounds", meaning: "The ages WHO prints as the earliest and latest bounds for the skill among the children it studied. They equal the 1st and 99th percentiles in its second table." },
@@ -18,7 +18,8 @@ export const KINDS: Record<Kind, { label: string; meaning: string }> = {
   normal: { label: "Normal range", meaning: "The ages between which the body says it is normal for something to happen. Used only on the puberty page." },
   should: { label: "Should be able", meaning: "Used only on the school-age page." },
   share: { label: "Share still wetting", meaning: "Used only on the school-age page." },
-  seekonly: { label: "Seek-advice age only", meaning: "Used only on the school-age page." },
+  until: { label: "Not before", meaning: "Not used on this page." },
+  seekonly: { label: "Seek-advice age only", meaning: "Not used on this page." },
   undef: { label: "Not defined", meaning: "The page does not say what its ages mean, and shows no date or source." },
 };
 
@@ -33,13 +34,14 @@ export interface Row {
   /** An age the body gives in weeks, as printed. Drawn at weeks / (52/12) months and used to place the row in a By age band; the text keeps the weeks. */
   weeks?: [number, number];
 }
-export type Area = "movement" | "speech" | "social" | "hands" | "thinking";
+export type Area = "movement" | "speech" | "social" | "hands" | "thinking" | "body";
 export const AREAS: Record<Area, { title: string; blurb: string }> = {
-  movement: { title: "Movement", blurb: "Sitting, crawling, standing and walking." },
+  movement: { title: "Movement", blurb: "Rolling over, sitting, crawling, standing and walking." },
   speech: { title: "Speech and language", blurb: "Babbling, responding to their name, waving, pointing, first words and joining two words." },
   social: { title: "Social", blurb: "Smiling back, and wariness of strangers." },
   hands: { title: "Hand skills", blurb: "Passing things from hand to hand, the pincer grasp and scribbling." },
   thinking: { title: "Thinking", blurb: "Looking for a hidden toy." },
+  body: { title: "Body changes", blurb: "The first tooth." },
 };
 export interface Section { id: string; area: Area; short: string; title: string; intro: string; rows: Row[]; none: string; noneRefs?: string[] }
 
@@ -67,6 +69,24 @@ const HPB_12 = "Tell the doctor if the child does not babble, point or use gestu
 const HPB_12_18 = "Tell the doctor if the child does not babble, point or use gestures by 12 months, or does not speak a single word by 18 months.";
 
 export const SECTIONS: Section[] = [
+  {
+    id: "rolling", area: "movement", short: "Rolling over", title: "Rolling over",
+    intro: "Rolling from the tummy to the back, or from the back to the tummy. Bodies differ on which comes first, and some give an age for only one of them; each row says which.",
+    rows: [
+      { body: "Health Promotion Board (Singapore)", age: "5 months", kind: "p90", what: "Rolls over from stomach to back or from back to stomach (\"Rolls over\").", refs: ["hpb-health-booklet"], points: [5], general: "hpb" },
+      { body: "CDC (USA)", age: "6 months", kind: "list", what: "\"Rolls from tummy to back\". It has no item for rolling the other way.", refs: ["cdc-milestone-checklists", "cdc-checklists-key-points"], points: [6], general: "cdc" },
+      { body: "HSE (Ireland)", age: "4 months; 6 months", kind: "avg", what: "4 months: may roll from front to back. 6 months: will roll from back to front.", refs: ["hse-milestones-0-6m", "hse-milestones-7-12m"], points: [4, 6], seek: "Contact the GP or public health nurse if the baby is not rolling at 9 months.", seekAt: [9] },
+      { body: "American Academy of Pediatrics", age: "By the end of 4 to 7 months", kind: "typ", what: "By the end of this period the baby will probably be able to roll in both directions; it says the timing varies. Most roll from stomach to back first, and the reverse is normal.", refs: ["aap-movement-4-7m"], range: [4, 7] },
+      { body: "Canadian Paediatric Society", age: "End of 3 months; end of 8 months", kind: "most", what: "3 months: roll from front to back. 8 months: roll both ways.", refs: ["cps-childs-development"], points: [3, 8], general: "cps" },
+      { body: "BIÖG (Germany)", age: "3 to 7 months", kind: "typ", what: "Starts to turn over by itself: first to the side, then from back to tummy and the reverse. It says many children roll very early and others only towards the end of the first year.", refs: ["bioeg-infografik-motorik", "bioeg-bewegungsentwicklung"], range: [3, 7] },
+      { body: "1177 (Sweden)", age: "4 to 6 months (practising)", kind: "typ", what: "At this age some children begin to practise moving around, for example by rolling from tummy to back or the reverse.", refs: ["se-1177-utveckling-0-6m"], range: [4, 6] },
+      { body: "Danish Health Authority", age: "4 to 5 months (practising); 6 to 8 months", kind: "typ", what: "4 to 5 months: practises rolling from back to tummy or the reverse; which comes first varies. 6 to 8 months: turns from back to tummy and back again.", refs: ["sst-sunde-boern-2019"], range: [4, 8] },
+      { body: "UNICEF", age: "6 months", kind: "undef", what: "Rolling over in both directions.", refs: ["unicef-milestones-6m"], points: [6] },
+      { body: "Health New Zealand", age: "5 or 6 months", kind: "typ", what: "May begin to roll from back to front. It says this in its advice on safe sleep, not in a list of milestones.", refs: ["healthnz-he7012"], range: [5, 6] },
+      { body: "Uruguay (¡Hola, bebé!)", age: "4 to 7 months", kind: "typ", what: "In this age band the baby likes to roll, turning onto the back and then onto the tummy.", refs: ["ucc-hola-bebe"], range: [4, 7] },
+    ],
+    none: "No age: the Netherlands Youth Institute says babies usually roll from tummy to back first and from back to tummy later. No mention found: NHS Best Start in Life's page on how babies move; Santé publique France.", noneRefs: ["nji-baby-motoriek", "nhs-baby-moves", "spf-etapes"],
+  },
   {
     id: "sitting", area: "movement", short: "Sitting", title: "Sitting without support",
     intro: "Bodies mean slightly different things: staying seated when placed upright, with or without the hands for balance. Getting into a sitting position unaided is a later skill and is not shown here.",
@@ -304,6 +324,24 @@ export const SECTIONS: Section[] = [
       { body: "UNICEF", age: "9 months; 1 year", kind: "undef", what: "9 months: likes to look for things you hide. 1 year: finds things that are hidden.", refs: ["unicef-milestones-9m", "unicef-milestones-1y"], points: [9, 12] },
     ],
     none: "Not comparable: Singapore's checklist has looking for a fallen object (7 months), not a hidden one. Uruguay suggests hiding games without giving an age for the skill.",
+  },
+  {
+    id: "first-tooth-in", area: "body", short: "First tooth", title: "Getting the first tooth",
+    intro: "When the first baby tooth comes through the gum, usually a front tooth at the bottom. This is a change in the body, not a skill. Losing the first baby tooth is on the 5 to 12 years page.",
+    rows: [
+      { body: "NHS (England)", age: "Around 6 months", kind: "typ", what: "Most babies start teething at around 6 months. Some start before 4 months and some after 12, and some are born with their first teeth; those ages are not drawn.", refs: ["nhs-teething"], points: [6] },
+      { body: "HSE (Ireland)", age: "6 months or later", kind: "typ", what: "Teeth do not usually appear until the baby is 6 months old or later. Signs of teething may show from about 13 weeks.", refs: ["hse-teething"], points: [6], seek: "Get dental advice if there are no signs of teeth appearing by 14 months.", seekAt: [14] },
+      { body: "American Academy of Pediatrics", age: "6 to 12 months; usually around 6", kind: "typ", what: "Most babies develop teeth between 6 and 12 months, and a first tooth usually appears at around 6 months. It says some babies have no teeth by their first birthday.", refs: ["aap-first-tooth"], range: [6, 12], points: [6] },
+      { body: "NHS inform (Scotland)", age: "6 to 12 months", kind: "typ", what: "Milk teeth normally start to come through at this age.", refs: ["nhsinform-teeth"], range: [6, 12] },
+      { body: "Health Promotion Board (Singapore)", age: "Around 6 months", kind: "typ", what: "Baby teeth start to come through at around 6 months; it says the time varies from child to child.", refs: ["hpb-baby-teeth-fall-out"], points: [6] },
+      { body: "Better Health Channel (Victoria, Australia)", age: "6 to 10 months", kind: "typ", what: "The age its table gives for the lower front teeth, the first to come through. It says one child may have a first tooth at only a few months old and another not until 12 months or more; those ages are not drawn.", refs: ["bhc-teeth-development"], range: [6, 10] },
+      { body: "Health New Zealand", age: "About 5 or 6 months", kind: "typ", what: "The first tooth doesn't usually show until then. Its chart, which it says is approximate, gives 6 to 10 months for the lower front teeth; that is not drawn.", refs: ["healthnz-he7012"], range: [5, 6] },
+      { body: "Danish Health Authority", age: "Around 6 months", kind: "typ", what: "The teeth begin to break through around this age. By 1 year most children have about 8 of their 20 baby teeth.", refs: ["sst-sunde-boern-2019"], points: [6] },
+      { body: "1177 (Sweden)", age: "6 to 8 months", kind: "typ", what: "A baby's teeth begin to come through at this age. This is one line at the end of its page on brushing teeth.", refs: ["se-1177-borsta-tander"], range: [6, 8] },
+      { body: "Canadian Paediatric Society", age: "About 6 months", kind: "typ", what: "The first baby tooth usually comes at about 6 months, but teeth may appear as early as 3 months or as late as 12; those ages are not drawn.", refs: ["cps-healthy-teeth"], points: [6] },
+      { body: "Uruguay (¡Hola, bebé!)", age: "Around 6 months", kind: "typ", what: "The first teeth usually appear around this age, with a lot of variation; for some children it is around 1 year.", refs: ["ucc-hola-bebe"], points: [6] },
+    ],
+    none: "No item for teeth: the milestone lists of CDC and UNICEF.",
   },
 ];
 
