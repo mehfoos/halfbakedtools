@@ -249,4 +249,25 @@ export const ENERGY: Entry[] = [
     source: { ...S83, eq: "not numbered (in the worked example \"Simple Pendulum\"); equation 8.13 says the same as 0 = Δ(K + U)" },
     checks: { reread: REREAD_2 },
   },
+  {
+    id: "conservative-force-condition", name: "Test for a conservative force", aka: ["condition for a conservative force in two dimensions"], kind: "derived", form: "statement",
+    subject: "mechanics", topic: "work-and-energy", level: 3,
+    formula: "pderiv(F_x, y) = pderiv(F_y, x)",
+    statement: "This tests whether the work done by a force depends on the path taken. If the x part of the force changes with y at the same rate as the y part changes with x, the force is conservative, and only the start and the end matter.",
+    symbols: {
+      F_x: { q: "force", meaning: "part of the force along the x-direction, as a function of x and y" },
+      F_y: { q: "force", meaning: "part of the force along the y-direction, as a function of x and y" },
+      x: { q: "position", meaning: "position along the x-direction" },
+      y: { q: "position", meaning: "position along the y-direction" },
+    },
+    constants: [],
+    assumptions: ["The force acts in two dimensions. In three dimensions there are similar conditions with more derivatives.", "Each derivative is taken with the other coordinate held constant."],
+    from: [
+      { id: "work", how: "The work over a very small movement is F_x dx + F_y dy. It does not depend on the path if this is an exact differential, the small change of one function of position, and this equation is the condition for that." },
+      { id: "force-from-potential-energy", how: "The source adds that the condition can be understood from the two parts of the force being minus the derivatives of the same potential energy." },
+    ],
+    derivation: "The source states the condition without proving it. It prints the derivatives with an ordinary d (equation 8.10) and explains later in the section that they are partial derivatives. For a force with F_x = (5 N/m)y and F_y = (10 N/m)x the two sides are 5 N/m and 10 N/m, so that force is not conservative.",
+    source: { ref: "openstax-up1", section: "8.2 Conservative and Non-Conservative Forces", eq: "8.10", url: UP1 + "8-2-conservative-and-non-conservative-forces" },
+    checks: { reread: REREAD_2 },
+  },
 ];

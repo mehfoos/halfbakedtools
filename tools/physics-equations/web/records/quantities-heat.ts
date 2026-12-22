@@ -212,4 +212,25 @@ export const QUANTITIES_HEAT: Quantity[] = [
       { label: "Best possible (Carnot) refrigerator between 0 °C and 25 °C", value: 10.9, unit: "", ref: "openstax-up2", where: "Section 4.5, Check Your Understanding (Carnot refrigerator)" },
     ],
   },
+  {
+    id: "r-factor", name: "R factor", symbol: "R", si: "m^2*K/W", units: ["m^2*K/W"],
+    plain: "How well a layer of a material keeps heat from passing through: the larger, the better it insulates. It depends on the material and on the thickness of the layer. In the United States it is given in ft²·°F·h/Btu, usually without naming the unit.",
+    aka: ["R value", "thermal resistance"],
+    otherSymbols: [],
+    refValues: [
+      { label: "Steel rod 25.0 cm long", value: 3.13e-3, unit: "m^2*K/W", ref: "openstax-up2", where: "Section 1.6, worked example \"Two Conductors End to End\"" },
+      { label: "Aluminium rod 25.0 cm long", value: 1.14e-3, unit: "m^2*K/W", ref: "openstax-up2", where: "Section 1.6, worked example \"Two Conductors End to End\"" },
+    ],
+  },
+  {
+    id: "relative-humidity", name: "Relative humidity", symbol: "RH", si: "", units: [""],
+    plain: "How close the air is to holding as much water vapour as it can at its temperature. It lies between 0 and 1 and is usually given in per cent: 0.5 is 50%.",
+    aka: [],
+    otherSymbols: ["R.H. in the source"],
+    refValues: [
+      { label: "Recommended for comfort indoors, lower end", value: 0.40, unit: "", ref: "openstax-up2", where: "Section 2.2, worked example \"Calculating Relative Humidity\", under \"Significance\" (printed as 40%)" },
+      { label: "Recommended for comfort indoors, upper end", value: 0.60, unit: "", ref: "openstax-up2", where: "Section 2.2, worked example \"Calculating Relative Humidity\", under \"Significance\" (printed as 60%)" },
+      { label: "Air saturated with water vapour", value: 1, unit: "", ref: "openstax-up2", where: "Section 2.2, text after the definition of relative humidity (printed as 100%)" },
+    ],
+  },
 ];

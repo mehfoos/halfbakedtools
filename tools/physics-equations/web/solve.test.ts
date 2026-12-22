@@ -224,3 +224,18 @@ test("findRoots", () => {
   assert.deepEqual(findRoots((x) => x, -1, 1, { samples: 3 }), [0]);
   assert.deepEqual(findRoots((x) => Math.tan(x), 1, 2), []);
 });
+
+test("hyperbolic functions are evaluated, and undone by the numeric search", () => {
+  const eq = parseEquation("T = 1/(cosh(x)^2 + sinh(x)^2)");
+  const T = 1 / (Math.cosh(1.5) ** 2 + Math.sinh(1.5) ** 2);
+  assert.ok(Math.abs(solveFor(eq, "T", { x: 1.5 }).roots[0].value - T) < 1e-15);
+  assert.ok(solveFor(eq, "x", { T }, { min: 0 }).roots.some((r) => Math.abs(r.value - 1.5) < 1e-6));
+});
+
+test("an unknown that drops out is reported, not answered with thousands of values", () => {
+  const eq = parseEquation("q = Q*exp(-t/tau)");
+  const none = solveFor(eq, "tau", { q: 2, Q: 2, t: 0 }, { min: 0, exclusiveMin: true });
+  assert.equal(none.roots.length, 0);
+  assert.match(none.message ?? "", /drops out/);
+  assert.equal(solveFor(eq, "tau", { q: 1, Q: 2, t: 3 }, { min: 0, exclusiveMin: true }).roots.length, 1);
+});

@@ -16,7 +16,7 @@ export type Equation = { lhs: Node; rhs: Node; rel?: ">=" | "<=" };
 export type Dim = readonly [number, number, number, number, number, number, number];
 
 /** Functions the evaluator can compute (one argument each). */
-export const EVAL_FUNCTIONS = ["sqrt", "sin", "cos", "tan", "asin", "acos", "atan", "exp", "ln", "log10", "abs"] as const;
+export const EVAL_FUNCTIONS = ["sqrt", "sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh", "exp", "ln", "log10", "abs"] as const;
 
 /** Functions that exist only to write statement-only equations (derivatives, vectors, integrals).
  *  They can be printed and dimension-checked, never evaluated or solved.
@@ -24,6 +24,7 @@ export const EVAL_FUNCTIONS = ["sqrt", "sin", "cos", "tan", "asin", "acos", "ata
  *  vec(x): a vector.   unit(x): a unit vector.   mag(x): the magnitude |x|.   dot(a, b): scalar product.   cross(a, b): vector product.
  *  deriv2(y, x): second derivative of y with respect to x.   pderiv2(y, x): the same, as a partial derivative.
  *  pderiv(y, x): partial derivative.   mean(x): the average of x, a bar over it.   oint(f, x): integral round a closed path or over a closed surface.
+ *  limit(y, x, a): the value y comes to as x goes to a.
  *  Where x is a vector, vec(x), an integral prints a dot before its element: oint(vec(E), vec(A)).
  *  integral(f, x) or integral(f, x, a, b): integral of f with respect to x, optionally from a to b. */
-export const DISPLAY_FUNCTIONS = ["deriv", "diff", "vec", "unit", "mag", "dot", "cross", "integral", "deriv2", "pderiv2", "pderiv", "oint", "mean"] as const;
+export const DISPLAY_FUNCTIONS = ["deriv", "diff", "vec", "unit", "mag", "dot", "cross", "integral", "deriv2", "pderiv2", "pderiv", "oint", "mean", "limit"] as const;

@@ -233,4 +233,22 @@ export const COLLISIONS: Entry[] = [
     source: { ref: "openstax-up1", section: "9.7 Rocket Propulsion", eq: "9.38", url: UP1 + "9-7-rocket-propulsion" },
     checks: { reread: REREAD_2 },
   },
+  {
+    id: "center-of-mass-continuous", name: "Centre of mass of a continuous object", aka: ["center of mass of a continuous object"], kind: "definition", form: "statement",
+    subject: "mechanics", topic: "forces-and-momentum", level: 2,
+    formula: "vec(r_CM) = (1/M)*integral(vec(r), m)",
+    statement: "To find the centre of mass of a whole object, multiply the position of each tiny piece by its mass, add up all the pieces, and divide by the total mass. The point found can lie where there is no material, as in the middle of a ring.",
+    symbols: {
+      r_CM: { q: "position", meaning: "position of the centre of mass", show: "vec(r_CM)" },
+      M: { q: "mass", meaning: "total mass of the object" },
+      r: { q: "position", meaning: "position of each small piece of mass", show: "vec(r)" },
+      m: { q: "mass", meaning: "mass; dm is a very small piece of it" },
+    },
+    constants: [],
+    assumptions: ["The mass is treated as spread continuously through the object, not as separate particles. The source introduces the formula for mass that is spread uniformly.", "All positions are measured from the same origin."],
+    from: [{ id: "center-of-mass", how: "It is the same average of positions weighted by mass. The separate masses become very small pieces dm, and the sum becomes an integral." }],
+    derivation: "To work out the integral, the source writes dm with the density of the object. For a uniform thin ring with the origin at its middle, the result is zero: the centre of mass is at the middle of the ring.",
+    source: { ref: "openstax-up1", section: "9.6 Center of Mass", eq: "9.34", url: UP1 + "9-6-center-of-mass" },
+    checks: { reread: REREAD_2 },
+  },
 ];

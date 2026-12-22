@@ -275,4 +275,24 @@ export const ELECTRIC_POTENTIAL: Entry[] = [
     source: { ...S74, eq: "7.13" },
     checks: { reread: REREAD_2 },
   },
+  {
+    id: "potential-continuous-charge", name: "Electric potential of spread-out charge", aka: ["potential of a continuous charge distribution"], kind: "derived", form: "statement",
+    subject: "electromagnetism", topic: "electric-potential", level: 3,
+    formula: "V_P = 1/(4*pi*epsilon_0)*integral(1/r, q)",
+    statement: "To find the potential made by charge that is spread over a wire, a surface or a volume, cut it into tiny parts. Each part acts as a point charge, and their potentials add up as plain numbers, without directions.",
+    symbols: {
+      V_P: { q: "electric-potential", meaning: "electric potential at the point P" },
+      r: { q: "distance", meaning: "distance from each small part of the charge to P" },
+      q: { q: "charge", meaning: "charge. dq is the charge of one very small part" },
+    },
+    constants: ["epsilon_0"],
+    assumptions: [ZERO_FAR, "The charge does not reach out to infinity. For an endless wire the source has to choose another place for the zero of the potential."],
+    from: [
+      { id: "potential-several-charges", how: "Treat the spread-out charge as a very large number of very small charges. The sum over them becomes an integral." },
+      { id: "potential-point-charge", how: "Each small part dq makes the potential dq/(4πε₀r)." },
+    ],
+    derivation: "The small charge dq is λ dl along a line, σ dA on a surface and ρ dV in a volume. One result of the source is the potential on the axis of an evenly charged ring of radius R, at the distance z from its centre: k_e q/√(z² + R²), because every part of the ring is equally far away. " + K_E,
+    source: { ...S73, eq: "7.12" },
+    checks: { reread: REREAD_2 },
+  },
 ];

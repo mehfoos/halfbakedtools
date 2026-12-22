@@ -291,6 +291,7 @@ export const INTERFERENCE: Entry[] = [
     assumptions: [ONE_COLOUR, "The light arrives in step across the whole width of the slit.", "The screen is very far away compared with the size of the slit.", "The angle β is in radians."],
     from: [
       { id: "single-slit-half-phase", how: "The source draws the waves from all parts of the slit as many small arrows, each turned a little from the last. Together they bend into an arc of angle φ = 2β, and the straight line across the arc is the resulting electric field: smaller than at the centre by the factor sin β/β." },
+      { id: "single-slit-amplitude", how: "This is the size of that resulting electric field." },
       { id: "intensity-electric-field", how: "The intensity grows with the square of the electric field." },
     ],
     derivation: "Where sin β is zero, but β is not, the light cancels. This gives back a sin θ = mλ for the dark places. The source's equation 4.4 writes β/2 in place of β, because equation 4.2 defines β as the full phase difference.",
@@ -371,6 +372,30 @@ export const INTERFERENCE: Entry[] = [
       given: { m: [1, ""], d: [0.252, "nm"], theta: [18.1, "deg"] }, find: "lambda", answer: [0.157, "nm"], sig: 3,
     },
     source: { ...S46, eq: "4.6" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "single-slit-amplitude", name: "Field amplitude behind a single slit", aka: ["amplitude in the diffraction pattern"], kind: "derived", form: "calculable",
+    subject: "optics", topic: "interference", level: 2,
+    formula: "E = N*Delta_E_0*(sin( beta )/beta)",
+    expand: { beta: { entry: "single-slit-half-phase", rename: {} } },
+    statement: "It gives the strength of the electric field of the light in each direction behind a narrow slit. At the centre all the wavelets from the slit are in step and the field is strongest. To the sides they partly cancel.",
+    symbols: {
+      E: { q: "electric-field", meaning: "amplitude of the total electric field in the direction θ. Where it comes out negative, only its size matters for the brightness" },
+      N: { q: "number-of-wavelets", meaning: "number of equal strips into which the slit is divided, each the source of one wavelet", min: 1, whole: "any" },
+      Delta_E_0: { q: "electric-field", meaning: "amplitude of the electric field of one wavelet", min: 0 },
+      beta: { q: "phase", meaning: "half the phase difference between the light from the two edges of the slit, πa sin θ/λ" },
+      a: { q: "distance", meaning: "width of the slit", unit: "um", min: 0, exclusiveMin: true, noSolve: SEVERAL_WIDTHS },
+      theta: { q: "angle", meaning: `${ANGLE}. At exactly 0 the formula reads 0/0 and the calculator gives no answer: the amplitude there is NΔE₀`, unit: "deg", min: -RIGHT_ANGLE, max: RIGHT_ANGLE, noSolve: SEVERAL_WIDTHS },
+      lambda: { q: "wavelength", meaning: "wavelength of the light", unit: "nm", min: 0, exclusiveMin: true, noSolve: SEVERAL_WIDTHS },
+    },
+    constants: [],
+    assumptions: [ONE_COLOUR, "The light arrives in step across the whole width of the slit.", "The slit is divided into a very large number of strips.", "The screen is very far away compared with the size of the slit.", "The angle β is in radians."],
+    from: [
+      { id: "single-slit-half-phase", how: "The source draws each wavelet as a small arrow, turned a little from the one before. Together they form an arc of length NΔE₀ and angle φ = 2β. The total field is the straight line from one end of the arc to the other, 2r sin(φ/2), where the radius is r = NΔE₀/φ." },
+    ],
+    derivation: "NΔE₀ is the amplitude at the centre of the pattern. The brightness goes with the square of the amplitude, which gives the formula for the intensity behind a single slit. The source's equation 4.3 writes β/2 in place of β, because equation 4.2 defines β as the full phase difference. Its list of key equations has the form used here.",
+    source: { ...S42, eq: "4.3 (in the form printed in the chapter's list of key equations)" },
     checks: { reread: REREAD_2 },
   },
 ];

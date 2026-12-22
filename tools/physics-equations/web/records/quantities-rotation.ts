@@ -57,7 +57,7 @@ export const QUANTITIES_ROTATION: Quantity[] = [
     refValues: [],
   },
   {
-    id: "pressure", name: "Pressure", symbol: "p", si: "Pa", units: ["Pa", "kPa", "MPa", "bar", "atm"],
+    id: "pressure", name: "Pressure", symbol: "p", si: "Pa", units: ["Pa", "kPa", "MPa", "bar", "atm", "psi"],
     plain: "Force spread over an area: the force on each square metre. Absolute pressure counts from zero; gauge pressure counts from the pressure of the atmosphere.",
     aka: ["bulk stress, for an increase in pressure"],
     otherSymbols: ["p₀ for the pressure of the atmosphere", "Δp for a change in pressure"],
@@ -122,6 +122,25 @@ export const QUANTITIES_ROTATION: Quantity[] = [
     refValues: [
       { label: "Flow in a tube is smooth (laminar) below about", value: 2000, unit: "", ref: "openstax-up1", where: "Section 14.7, \"Measuring Turbulence\"" },
       { label: "Flow in a tube is turbulent above about", value: 3000, unit: "", ref: "openstax-up1", where: "Section 14.7, \"Measuring Turbulence\"" },
+    ],
+  },
+  {
+    id: "flow-resistance", name: "Resistance to flow", symbol: "R", si: "Pa*s/m^3", units: ["Pa*s/m^3"],
+    plain: "How strongly a tube holds back a fluid: the pressure difference needed for each unit of flow rate.",
+    aka: [],
+    otherSymbols: [],
+    refValues: [
+      { label: "Concrete in a hose 50.0 m long and 8.00 cm wide", value: 2.40e9, unit: "Pa*s/m^3", ref: "openstax-up1", where: "Section 14.7, problem on pumping concrete (printed as 2.40 × 10⁹ N·s/m⁵, which is the same unit)" },
+    ],
+  },
+  {
+    id: "eccentricity", name: "Eccentricity", symbol: "e", si: "", units: [""],
+    plain: "A pure number that gives the shape of an orbit. It is 0 for a circle, and close to 1 for a very long, thin ellipse.",
+    aka: [],
+    otherSymbols: [],
+    refValues: [
+      { label: "Circle", value: 0, unit: "", ref: "openstax-up1", where: "Section 13.5, text after equation 13.10" },
+      { label: "Parabola", value: 1, unit: "", ref: "openstax-up1", where: "Section 13.5, text after equation 13.10" },
     ],
   },
 ];

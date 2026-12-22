@@ -8,6 +8,14 @@ const NO_AIR = "Gravity is the only thing that accelerates the projectile. Air r
 const STEADY_G = "The acceleration due to gravity is the same, in size and direction, all along the path.";
 const SAME_LEVEL = "The projectile lands at the same height as it was launched from.";
 const UNIFORM = "The object moves in a circle at a constant speed.";
+const S31 = { ref: "openstax-up1", section: "3.1 Position, Displacement, and Average Velocity", url: UP1 + "3-1-position-displacement-and-average-velocity" };
+const S32 = { ref: "openstax-up1", section: "3.2 Instantaneous Velocity and Speed", url: UP1 + "3-2-instantaneous-velocity-and-speed" };
+const S44 = { ref: "openstax-up1", section: "4.4 Uniform and Nonuniform Circular Motion", url: UP1 + "4-4-uniform-and-nonuniform-circular-motion" };
+const S45 = { ref: "openstax-up1", section: "4.5 Relative Motion in One and Two Dimensions", url: UP1 + "4-5-relative-motion-in-one-and-two-dimensions" };
+const LINE = "The motion is along a straight line.";
+const SLOW_FRAMES = "All the speeds are small compared with the speed of light. The source calls its method for relative motion an approximation that breaks down near that speed.";
+const FRAME_LETTERS = "The source writes this for a particle P and two frames of reference, S and S′. The letters here are those of its example of a person P in a train T on Earth E: E stands for S, and T for S′.";
+const ALONG_LINE = (what: string) => `The calculator works along one line: each ${what} is positive in one direction and negative in the other. In two or three dimensions, use it for each component separately.`;
 
 export const MOTION: Entry[] = [
   {
@@ -150,8 +158,11 @@ export const MOTION: Entry[] = [
     },
     constants: [],
     assumptions: [UNIFORM],
-    from: [{ id: "velocity", how: "Speed is the size of the velocity. Here it is constant, so it equals the average speed: distance covered divided by time taken." }],
-    derivation: "The source uses its definition of average speed, total distance divided by elapsed time (its equation 3.5), with the distance around the circle, 2πr, and one period T. Average speed does not have an entry of its own in this set.",
+    from: [
+      { id: "velocity", how: "Speed is the size of the velocity. Here it is constant, so it equals the average speed: distance covered divided by time taken." },
+      { id: "average-speed", how: "Take the distance around the circle, 2πr, as the total distance and one period T as the elapsed time." },
+    ],
+    derivation: "The source uses its definition of average speed, total distance divided by elapsed time (its equation 3.5), with the distance around the circle, 2πr, and one period T.",
     example: {
       title: "Period of a proton circling at 5.0 × 10⁶ m/s", where: "Section 4.4, worked example \"Circular Motion of a Proton\"",
       given: { r: [0.175, "m"], v: [5.0e6, "m/s"] }, find: "T", answer: [2.20e-7, "s"], sig: 3,
@@ -176,14 +187,189 @@ export const MOTION: Entry[] = [
       id: "velocity-addition-relativistic", when: "the speed of one frame of reference relative to the other is small compared with the speed of light",
       ref: "openstax-up3", where: "Section 5.6, \"Relativistic Transformation of Velocity\"",
     },
-    from: [{ id: "velocity", how: "The position of P relative to E is its position relative to T plus the position of T relative to E. Taking the rate of change of each with time gives the velocities." }],
-    derivation: "The source first adds the velocities for this train. It then derives the same rule for any particle and any two frames of reference (equation 4.35) from the sum of the positions (equation 4.34), which does not have an entry in this set.",
+    from: [
+      { id: "relative-position", how: "The position of P relative to E is its position relative to T plus the position of T relative to E." },
+      { id: "velocity", how: "Taking the rate of change of each position with time gives the velocities." },
+    ],
+    derivation: "The source first adds the velocities for this train. It then derives the same rule for any particle and any two frames of reference (equation 4.35) from the sum of the positions (equation 4.34).",
     example: {
       title: "A person walking at 2 m/s towards the back of a train that moves east at 10 m/s", where: "Section 4.5, text on either side of equation 4.33",
       given: { v_PT: [-2, "m/s"], v_TE: [10, "m/s"] }, find: "v_PE", answer: [8, "m/s"], sig: 1,
       note: "East is taken as the positive direction, so the walk towards the back of the train is negative.",
     },
     source: { ref: "openstax-up1", section: "4.5 Relative Motion in One and Two Dimensions", eq: "4.33", url: UP1 + "4-5-relative-motion-in-one-and-two-dimensions" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "displacement", name: "Displacement", aka: ["change in position"], kind: "definition", form: "calculable",
+    subject: "mechanics", topic: "motion-along-a-line", level: 1,
+    formula: "Delta_x = x_f - x_0",
+    statement: "Displacement is how far, and in which direction, an object has moved from where it started. Only the two end positions count, not the path between them.",
+    symbols: {
+      Delta_x: { q: "position", meaning: "displacement: the change in position. A minus sign means a move in the negative direction" },
+      x_f: { q: "position", meaning: "position at the end" },
+      x_0: { q: "position", meaning: "position at the start" },
+    },
+    constants: [],
+    assumptions: [LINE, "Both positions are measured from the same zero point, in the same frame of reference.", "It is not the distance travelled, which is the total length of the path and is never negative."],
+    from: [],
+    derivation: "For several moves one after another, the source defines the total displacement as the sum of the separate displacements, each with its sign (its equation 3.2). Moves of 2 m and −4 m give −2 m in total, although the distance travelled is 6 m.",
+    example: {
+      title: "Last part of a walk, from 1.0 km east of home to 0.75 km west of it", where: "Section 3.1, worked example \"Delivering Flyers\" (last row of its table)",
+      given: { x_f: [-0.75, "km"], x_0: [1.0, "km"] }, find: "Delta_x", answer: [-1.75, "km"], sig: 3,
+      note: "East is taken as the positive direction, so the minus sign means west.",
+    },
+    source: { ...S31, eq: "3.1" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "average-speed", name: "Average speed", aka: [], kind: "definition", form: "calculable",
+    subject: "mechanics", topic: "motion-along-a-line", level: 1,
+    formula: "s_avg = x_Total/Delta_t",
+    statement: "Average speed is the whole distance travelled divided by the time it took. A round trip has an average speed above zero, although its average velocity is zero.",
+    symbols: {
+      s_avg: { q: "velocity", meaning: "average speed. The source writes it as an s with a bar over it", min: 0 },
+      x_Total: { q: "distance", meaning: "distance travelled: the total length of the path", min: 0 },
+      Delta_t: { q: "time", meaning: "elapsed time", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: ["It uses the total distance travelled, not the displacement. For that reason it is not always the same as the size of the average velocity.", "Speed has no direction."],
+    from: [],
+    derivation: "The source writes the two quantities on the right in words, as total distance and elapsed time. The letters used here for them are the ones in its section 3.1.",
+    source: { ...S32, eq: "3.5" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "instantaneous-speed", name: "Instantaneous speed", aka: ["speed"], kind: "definition", form: "calculable",
+    subject: "mechanics", topic: "motion-along-a-line", level: 1,
+    formula: "s = abs(v)",
+    statement: "Speed is the size of the velocity, without its direction. Two objects that move at 7 m/s in opposite directions have different velocities but the same speed.",
+    symbols: {
+      s: { q: "velocity", meaning: "instantaneous speed: the speed at the moment t. The source writes the word and gives it no letter", min: 0 },
+      v: { q: "velocity", meaning: "velocity at the same moment, which the source writes v(t)" },
+    },
+    constants: [],
+    assumptions: ["Velocity and speed are taken at the same moment.", "The motion is along a straight line, so the direction of the velocity is only a sign."],
+    from: [{ id: "velocity", how: "Take the velocity at that moment and leave out its sign." }],
+    example: {
+      title: "Speed of a particle whose velocity is −3.0 m/s", where: "Section 3.2, worked example \"Instantaneous Velocity Versus Speed\", at t = 1.0 s",
+      given: { v: [-3.0, "m/s"] }, find: "s", answer: [3.0, "m/s"], sig: 2,
+    },
+    source: { ...S32, eq: "3.6" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "average-velocity-constant-acceleration", name: "Average velocity under constant acceleration", aka: [], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "motion-along-a-line", level: 1,
+    formula: "v_avg = (v_0 + v)/2",
+    statement: "With a steady acceleration, the average velocity lies exactly halfway between the velocity at the start and the velocity at the end.",
+    symbols: {
+      v_avg: { q: "velocity", meaning: "average velocity from the start to the time t. The source writes it as a v with a bar over it" },
+      v_0: { q: "velocity", meaning: "velocity at the start (t = 0)" },
+      v: { q: "velocity", meaning: "velocity at the end, at time t" },
+    },
+    constants: [],
+    assumptions: ["The acceleration is constant during the motion. If it changes, the average velocity is in general not halfway between the two.", LINE],
+    from: [
+      { id: "average-velocity", how: "This is the value of the average velocity, displacement divided by time, when the acceleration is constant." },
+      { id: "acceleration", how: "A constant acceleration means that the velocity changes at a constant rate, so its average is the simple average of its first and last values." },
+    ],
+    derivation: "The source states this and shows it on a graph of velocity against time, without working it out step by step.",
+    example: {
+      title: "Average velocity while speeding up steadily from 40 km/h to 80 km/h", where: "Section 3.4, text after equation 3.11",
+      given: { v_0: [40, "km/h"], v: [80, "km/h"] }, find: "v_avg", answer: [60, "km/h"], sig: 2,
+    },
+    source: { ref: "openstax-up1", section: "3.4 Motion with Constant Acceleration", eq: "3.11", url: UP1 + "3-4-motion-with-constant-acceleration" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "relative-position", name: "Relative position", aka: [], kind: "definition", form: "calculable",
+    subject: "mechanics", topic: "motion-along-a-line", level: 1,
+    formula: "vec(r_PE) = vec(r_PT) + vec(r_TE)",
+    calc: { formula: "r_PE = r_PT + r_TE", note: ALONG_LINE("position") },
+    statement: "Where something is depends on what its position is measured from. The position of a passenger relative to the ground is their position relative to the train plus the position of the train relative to the ground.",
+    symbols: {
+      r_PE: { q: "position", meaning: "position of the object P measured in the frame of reference E", show: "vec(r_PE)" },
+      r_PT: { q: "position", meaning: "position of P measured in the frame of reference T", show: "vec(r_PT)" },
+      r_TE: { q: "position", meaning: "position of the origin of T measured in E", show: "vec(r_TE)" },
+    },
+    constants: [],
+    assumptions: ["All three positions are taken at the same moment.", SLOW_FRAMES],
+    from: [],
+    derivation: FRAME_LETTERS + " The source reads the sum off a drawing of the three position vectors.",
+    source: { ...S45, eq: "4.34" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "relative-acceleration", name: "Relative acceleration", aka: [], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "motion-along-a-line", level: 2,
+    formula: "vec(a_PE) = vec(a_PT) + vec(a_TE)",
+    calc: { formula: "a_PE = a_PT + a_TE", note: ALONG_LINE("acceleration") },
+    statement: "Accelerations measured from two places add up in the same way as velocities. If one place moves at a constant velocity relative to the other, both observers measure the same acceleration.",
+    symbols: {
+      a_PE: { q: "acceleration", meaning: "acceleration of the object P measured in the frame of reference E", show: "vec(a_PE)" },
+      a_PT: { q: "acceleration", meaning: "acceleration of P measured in the frame of reference T", show: "vec(a_PT)" },
+      a_TE: { q: "acceleration", meaning: "acceleration of T measured in E", show: "vec(a_TE)" },
+    },
+    constants: [],
+    assumptions: [SLOW_FRAMES],
+    from: [
+      { id: "relative-velocity", how: "Differentiate the sum of the velocities with respect to time." },
+      { id: "acceleration", how: "The rate of change of each velocity is an acceleration." },
+    ],
+    derivation: FRAME_LETTERS,
+    simplifications: [
+      {
+        title: "Frames that move at a constant velocity relative to each other", text: "Take a_TE as zero. The object then has the same acceleration in both frames.",
+        set: { a_TE: [0, "m/s^2"] }, ref: "openstax-up1", where: "Section 4.5, equation 4.38",
+      },
+    ],
+    source: { ...S45, eq: "4.37" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "tangential-acceleration-from-speed", name: "Tangential acceleration from the change of speed", aka: ["tangential acceleration"], kind: "definition", form: "statement",
+    subject: "mechanics", topic: "motion-in-a-plane", level: 2,
+    formula: "a_T = deriv(mag(vec(v)), t)",
+    statement: "When something moves in a circle and its speed changes, the tangential acceleration is the rate at which the speed changes. It points along the circle, not towards the centre.",
+    symbols: {
+      a_T: { q: "acceleration", meaning: "tangential acceleration, at the moment t" },
+      v: { q: "velocity", meaning: "velocity of the object; the bars mean its size, the speed", show: "vec(v)" },
+      t: { q: "time", meaning: "time" },
+    },
+    constants: [],
+    assumptions: ["The object moves in a circle.", "It is only the part of the acceleration along the circle. The change in the direction of the velocity gives the centripetal acceleration."],
+    from: [
+      { id: "velocity", how: "Its size is the speed, and the tangential acceleration is the rate at which that size changes with time." },
+      { id: "acceleration", how: "It is the part of the acceleration that comes from a change of speed." },
+    ],
+    solved: [{ entry: "tangential-acceleration", when: "A point on a rotating body: from its distance to the axis and the angular acceleration" }],
+    source: { ...S44, eq: "4.31" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "total-acceleration", name: "Total acceleration in circular motion", aka: ["total linear acceleration"], kind: "definition", form: "calculable",
+    subject: "mechanics", topic: "motion-in-a-plane", level: 2,
+    formula: "vec(a) = vec(a_c) + vec(a_T)",
+    calc: { formula: "a = sqrt(a_c^2 + a_T^2)", note: "The calculator gives the size of the total acceleration. The two parts are at right angles to each other, so their squares add up (section 10.3 of the source)." },
+    statement: "Something that moves in a circle while its speed changes has two accelerations: one towards the centre and one along the circle. The total acceleration is the two together, and it points somewhere between them.",
+    symbols: {
+      a: { q: "acceleration", meaning: "total acceleration; in the calculator, its size", show: "vec(a)", min: 0 },
+      a_c: { q: "acceleration", meaning: "centripetal acceleration, towards the centre of the circle", show: "vec(a_c)", min: 0 },
+      a_T: { q: "acceleration", meaning: "tangential acceleration, along the circle. It may be negative when the object slows down; this makes no difference to the size of the total", show: "vec(a_T)" },
+    },
+    constants: [],
+    assumptions: ["The object moves in a circle.", "Both parts are taken at the same moment."],
+    from: [
+      { id: "centripetal-acceleration", how: "This is the part that comes from the change in the direction of the velocity." },
+      { id: "tangential-acceleration-from-speed", how: "This is the part that comes from the change in the speed." },
+    ],
+    derivation: "The source gives the sum again in section 10.3, for a point on a rotating body (its equation 10.15), and prints the formula for the size there. At a constant speed the tangential part is zero and only the centripetal part is left.",
+    example: {
+      title: "Total acceleration of a particle that speeds up on a circle of radius 2.0 m", where: "Section 4.4, worked example \"Total Acceleration during Circular Motion\"",
+      given: { a_c: [3.1, "m/s^2"], a_T: [1.5, "m/s^2"] }, find: "a", answer: [3.44, "m/s^2"], sig: 3,
+    },
+    source: { ...S44, eq: "4.32" },
     checks: { reread: REREAD_2 },
   },
 ];

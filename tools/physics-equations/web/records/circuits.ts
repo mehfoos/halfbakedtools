@@ -727,4 +727,21 @@ export const CIRCUITS: Entry[] = [
     source: { ...S144, eq: "14.31" },
     checks: { reread: REREAD_2 },
   },
+  {
+    id: "current-from-current-density", name: "Current through any surface", aka: ["current as the flux of the current density"], kind: "derived", form: "statement",
+    subject: "electromagnetism", topic: "circuits", level: 3,
+    formula: "I = integral(vec(J), vec(A))",
+    statement: "When a current is not spread evenly, cut the area into tiny patches. The current is the sum of the small currents through all the patches. Only the part of the flow that goes straight through a patch counts.",
+    symbols: {
+      I: { q: "current", meaning: "total current through the area" },
+      J: { q: "current-density", meaning: "current density at each patch of the area, in the direction in which positive charge flows", show: "vec(J)" },
+      A: { q: "area", meaning: "area. dA is a very small patch of it, as a vector at right angles to the patch", show: "vec(A)" },
+    },
+    constants: [],
+    assumptions: ["The integral covers the whole area that the current passes through."],
+    from: [{ id: "current-density", how: "The current density is the current through a very small area divided by that area. The current through one patch is therefore J · dA = J dA cos θ, where θ is the angle between the two vectors, and the patches are added up." }],
+    solved: [{ entry: "current-density", when: "Even current straight through the area" }],
+    source: { ...S92, eq: "9.5" },
+    checks: { reread: REREAD_2 },
+  },
 ];

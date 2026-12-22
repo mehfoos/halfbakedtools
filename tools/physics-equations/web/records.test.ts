@@ -70,7 +70,8 @@ test("both sides of every equation have the same dimensions", () => {
 test("calculable entries can be calculated; statement entries cannot", () => {
   for (const e of ENTRIES) {
     const eq = calcEquation(e, E);
-    assert.equal(isEvaluable(eq.lhs) && isEvaluable(eq.rhs), e.form === "calculable", e.id);
+    const imaginary = Object.values(e.symbols).some((s) => s.q === "imaginary-unit"); // no plain number can stand for it
+    assert.equal(isEvaluable(eq.lhs) && isEvaluable(eq.rhs) && !imaginary, e.form === "calculable", e.id);
   }
 });
 

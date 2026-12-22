@@ -112,7 +112,7 @@ export function parseEquation(src: string): Equation {
 
 const FN: Record<string, (x: number) => number> = {
   sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan,
-  exp: Math.exp, ln: Math.log, log10: Math.log10, abs: Math.abs,
+  sinh: Math.sinh, cosh: Math.cosh, exp: Math.exp, ln: Math.log, log10: Math.log10, abs: Math.abs,
 };
 
 /** The value of a formula. Every symbol except "pi" must be in env. The result may be NaN or infinite

@@ -16,9 +16,11 @@ has read the entries line by line.
 | 57 entries of the third batch: oscillations, waves, sound, with their common values and the gas constant R | Read twice; corrections below made | Volume 1, chapters 15 to 17, same commit; R: CODATA 2022 `allascii.txt` | 2026-12-22 |
 | 200 entries of the fourth batch: heat, gases, thermodynamics, electric fields, potential, capacitors, circuits, alternating current, magnetism, induction, electromagnetic waves, with their common values | Read twice; corrections below made | *University Physics Volume 2*, chapters 1 to 16, same commit. Figures are not in the text read | 2026-12-22 |
 | 138 entries of the fifth batch: light, photons, quantum mechanics, atoms, molecules, solids, nuclei, particles, cosmology, five more on relativity, with their common values | Read twice; corrections below made | Volume 3, chapters 1 to 11, same commit. Figures are not in the text read | 2026-12-22 |
+| 46 entries of the sixth batch, from the gaps in the books' lists of key equations; 13 older entries whose links changed | Read twice (the older ones: links and explanations); corrections below made | Volumes 1 to 3, same commit | 2026-12-22 |
+| Coverage: every key equation the three volumes list, from volume 1 chapter 3 on | 542 compared by an AI model; 488 were in the set, 46 pages were added for the other 54, and what is left out is in `README.md` | The "Key Equations" lists | 2026-12-22 |
 | Constants added with the fourth batch: k_B, N_A, σ, e, ε₀, μ₀, h, ħ, the masses of electron, proton and neutron, a₀, μ_B, R∞ | Typed from the file, then compared with it again, value by value | CODATA 2022 `allascii.txt` | 2026-12-22 |
 | Web addresses of the sections cited | All of volume 1 from chapter 3, volume 2 and volume 3 agree with the chapter outlines on openstax.org, read through a page reader; one was wrong (volume 2, 12.5) and is corrected | openstax.org | 2026-12-22 |
-| Every entry against a second, independent source (`second-source.ts`) | 247 agree, 118 only in part, 135 not found; no slip in a formula here. Where the two books define or describe something differently, the entry counts as "in part" and its page says how | B. Crowell, *Simple Nature*, LaTeX source of 5 May 2025 | 2026-12-22 |
+| Every entry against a second, independent source (`second-source.ts`) | 255 agree, 136 only in part, 155 not found; no slip in a formula here. Where the two books define or describe something differently, the entry counts as "in part" and its page says how | B. Crowell, *Simple Nature*, LaTeX source of 5 May 2025 | 2026-12-22 |
 | Graph line colours (Okabe-Ito) | All six values agree | R's `colorstuff.R`, commit 03fb944 | 2026-12-21 |
 | Subject colours (ColorBrewer Set3, 12 classes) | All twelve values agree | axismaps/colorbrewer `export/colorbrewer.js` | 2026-12-21 |
 
@@ -145,3 +147,17 @@ a formula that has the minus sign already, and h for ħ in a table; 8.2 has 10�
 equation 9.26, and 5.56 for 5.86 × 10²⁸; 9.7 divides by 19 where the logarithm is 16.8. Nuclei: 10.2 mixes the mass of a helium atom with that of bare protons (27.3 MeV; about
 28.3 is right); 10.3 has 693 million seconds called years; 10.4 has 0.0005631 for 0.005631 u, and a half-life of uranium-238 that does not fit
 its own decay constant. Particles: 11.4 has 0.543 for 0.540; 11.7 prints Boltzmann's constant with the minus sign of the power missing.
+
+## Sixth batch (22 Dec 2026)
+
+**Second reading.** One reader. No formula, sign, factor, equation number or example value was wrong. Corrected: the place of the example on tyre pressure, a
+sentence too close to the book's own words, one tag (flow resistance is now Derived; relative position stays a Definition, though the source reads the sum off a drawing, because it rests on no other entry), and the solved cases listed for
+Schrödinger's equation. The selection rules are tagged Law because the source quotes them without deriving them.
+
+**Second source.** Of the 46 entries 8 agree, 18 are there only in part and 20 were not found.
+
+**A fault in the calculator, found by a writer and fixed.** When the numbers entered make the unknown drop out (a time of zero in a decay, say), the numeric
+search listed thousands of values. It now says that every value fits. A test covers it.
+
+**Slips noticed in the sources**, none of them copied: volume 1, 14.7 misprints Q = (p₂ − p₁)/R in its summary; 10.2 has (5.0 rad/s)² for 5.0 s; volume 3,
+the summary of 6.5 gives the speed of a matter wave as that of the particle, against its own equation 6.57.

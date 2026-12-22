@@ -470,7 +470,7 @@ export function solveFor(eq: Equation, unknown: string, env: Record<string, numb
   }
   const evaluable = isEvaluable(eq.lhs) && isEvaluable(eq.rhs);
   // When algebra gives nothing usable (no closed form, or a degenerate case such as a zero coefficient), search.
-  let searched: [number, number][] = [];
+  let searched: [number, number][] = [], undetermined = false;
   if (found.length === 0 && evaluable) {
     method = "numeric";
     const lo = opts.min ?? -Infinity, hi = opts.max ?? Infinity;
@@ -480,12 +480,14 @@ export function solveFor(eq: Equation, unknown: string, env: Record<string, numb
       return findRoots(f, a, b, { log });
     });
     searched = opts.numericRange ? [opts.numericRange] : within(DEFAULT_RANGES);
-    const xs = search(searched);
-    if (xs.length === 0 && !opts.numericRange) {
+    let xs = search(searched);
+    // More answers than any formula here can have: the numbers make the unknown drop out (a time of zero in a decay, say).
+    if (xs.length > 200 && xs.every(balances)) { undetermined = true; xs = []; }
+    if (xs.length === 0 && !undetermined && !opts.numericRange) {
       const wide = search(within(WIDE_RANGES)).filter(balances);
       if (wide.length <= 3) xs.push(...wide); // more than that is rounding, not answers
     }
-    if (!opts.numericRange && lo <= 0 && hi >= 0 && balances(0)) xs.push(0);
+    if (!undetermined && !opts.numericRange && lo <= 0 && hi >= 0 && balances(0)) xs.push(0);
     found = xs.map((value) => ({ value, method: "numeric" as const }));
   }
 
@@ -503,6 +505,7 @@ export function solveFor(eq: Equation, unknown: string, env: Record<string, numb
   const result: SolveResult = { roots: kept, method, isolation, rejected };
   if (kept.length === 0) {
     if (!evaluable) result.message = "This equation can be shown but not calculated with numbers.";
+    else if (undetermined) result.message = `With these numbers ${unknown} drops out of the equation: every value fits, so it cannot be found.`;
     else if (found.length > 0) result.message = `Every value of ${unknown} that satisfies the equation lies outside the allowed range for this quantity.`;
     else if (isolation.kind === "closed") result.message = `No real value of ${unknown} satisfies the equation with these numbers.`;
     else result.message = `No value of ${unknown} that satisfies the equation was found in the range searched.`;

@@ -276,4 +276,25 @@ export const HEAT: Entry[] = [
     source: { ...S16, eq: "1.10" },
     checks: { reread: REREAD_2 },
   },
+  {
+    id: "r-factor", name: "R factor of an insulating layer", aka: ["R value", "thermal resistance"], kind: "definition", form: "calculable",
+    subject: "thermodynamics", topic: "heat", level: 1,
+    formula: "R = d/k",
+    statement: "The R factor says how well a layer keeps heat in. A thick layer of a material that conducts heat badly has a large R factor, and lets little heat through.",
+    symbols: {
+      R: { q: "r-factor", meaning: "R factor of the layer", min: 0 },
+      d: { q: "distance", meaning: "thickness of the layer, from the hot side to the cold side", unit: "cm", min: 0 },
+      k: { q: "thermal-conductivity", meaning: "thermal conductivity of the material", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: ["The heat crosses the layer by conduction.", "The R factors of layers that lie one behind the other can be added when the layers have the same area."],
+    from: [{ id: "heat-conduction", how: "In that formula the thickness and the conductivity appear only as d/k. The source gives this ratio its own name." }],
+    derivation: "With the R factor, the rate of heat flow is P = A(T_h − T_c)/R, so twice the R factor means half the heat flow. For two layers the source puts R₁ + R₂ in place of R. It gives R factors of 11 for fibreglass 3.5 inches thick and 19 for 6.5 inches, in the unit used in the United States, ft²·°F·h/Btu.",
+    example: {
+      title: "R factor of an aluminium rod 25.0 cm long", where: "Section 1.6, worked example \"Two Conductors End to End\", second solution",
+      given: { d: [0.25, "m"], k: [220, "W/m/K"] }, find: "R", answer: [1.14e-3, "m^2*K/W"], sig: 3,
+    },
+    source: { ...S16, eq: "not numbered (in the text after the worked example \"Calculating Heat Transfer through Conduction\")" },
+    checks: { reread: REREAD_2 },
+  },
 ];

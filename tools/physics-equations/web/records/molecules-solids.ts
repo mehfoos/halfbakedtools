@@ -380,4 +380,37 @@ export const MOLECULES_SOLIDS: Entry[] = [
     source: { ...S98, eq: "9.39" },
     checks: { reread: REREAD_2 },
   },
+  {
+    id: "selection-rule-rotational", name: "Selection rule for the rotation of a molecule", aka: ["selection rule for rotational transitions"], kind: "law", form: "statement",
+    subject: "matter", topic: "molecules", level: 1,
+    formula: "mag(Delta_l) = 1",
+    statement: "When a molecule absorbs or gives off light, its rotation can change by only one level at a time, up or down.",
+    symbols: {
+      Delta_l: { q: "quantum-number", meaning: "change in the rotational quantum number l of the molecule: +1 or −1" },
+    },
+    constants: [],
+    assumptions: [DIATOMIC, DIPOLE, "The change comes from light or other electromagnetic radiation that is absorbed or given off (an electric dipole transition)."],
+    from: [{ id: "rotational-energy-molecule", how: "It gives the levels, numbered by l, between which the molecule can change." }],
+    derivation: "The source prints the rule as Δl = ±1 and quotes it from a more detailed study, without deriving it. Because of the rule, only the steps between neighbouring levels show up in the spectrum of the molecule.",
+    source: { ...S92, eq: "9.10" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "selection-rule-vibrational", name: "Selection rule for the vibration of a molecule", aka: ["selection rule for vibrational transitions"], kind: "law", form: "statement",
+    subject: "matter", topic: "molecules", level: 1,
+    formula: "mag(Delta_n) = 1",
+    statement: "When a molecule absorbs or gives off light, its vibration can change by only one level at a time, up or down. Its rotation changes by one level in the same step.",
+    symbols: {
+      Delta_n: { q: "quantum-number", meaning: "change in the vibrational quantum number n of the molecule: +1 or −1" },
+    },
+    constants: [],
+    assumptions: [DIATOMIC, DIPOLE, "The change comes from light or other electromagnetic radiation that is absorbed or given off (an electric dipole transition)."],
+    from: [
+      { id: "vibrational-energy-molecule", how: "It gives the levels, numbered by n, between which the molecule can change." },
+      { id: "selection-rule-rotational", how: "The source applies both rules together: when n changes by 1, l changes by 1 as well." },
+    ],
+    derivation: "The source prints the rule as Δn = ±1 and quotes it from a more detailed study, without deriving it. The two rules together explain the two groups of lines in the spectrum of hydrogen chloride. In both groups the vibration goes from n = 0 to n = 1. In one group the rotation goes up by one level, and in the other it goes down.",
+    source: { ...S92, eq: "9.13" },
+    checks: { reread: REREAD_2 },
+  },
 ];

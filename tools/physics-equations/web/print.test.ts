@@ -196,5 +196,8 @@ test("signs for fields, circuits and averages", () => {
   assert.equal(ex("oint(vec(E), vec(A))"), "\\oint \\vec{E} \\cdot \\mathrm{d}\\vec{A}");
   assert.equal(ex("mean(v^2)"), "\\overline{v^{2}}");
   assert.equal(ex("pderiv(V, x)"), "\\frac{\\partial V}{\\partial x}");
+  assert.equal(ex("limit(Delta_S, T, 0)"), "\\lim_{T \\to 0} \\Delta S");
+  assert.ok(wellFormed(toMathML(parseExpr("limit(Delta_S, T, 0)"))));
+  assert.equal(ex("cosh(beta*L)"), "\\cosh\\left(\\beta L\\right)");
   assert.equal(eq("Delta_S >= 0"), "\\Delta S \\ge 0");
 });

@@ -2,6 +2,7 @@
 import type { Entry } from "./types.ts";
 import { REREAD_2 } from "./readings.ts";
 
+const C_LIGHT = 299792458; // m/s, exact (constants.ts)
 const UP3 = "https://openstax.org/books/university-physics-volume-3/pages/";
 const S61 = { ref: "openstax-up3", section: "6.1 Blackbody Radiation", url: UP3 + "6-1-blackbody-radiation" };
 const S62 = { ref: "openstax-up3", section: "6.2 Photoelectric Effect", url: UP3 + "6-2-photoelectric-effect" };
@@ -322,6 +323,30 @@ export const PHOTONS: Entry[] = [
       given: { K: [108, "keV"], E_0: [511, "keV"] }, find: "lambda", answer: [3.55, "pm"], sig: 3,
     },
     source: { ...S65, eq: "6.58" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "matter-wave-speed", name: "Wavelength times frequency of a matter wave", aka: ["frequency-wavelength relation for matter waves"], kind: "derived", form: "calculable",
+    subject: "quantum", topic: "photons", level: 2,
+    formula: "lambda*f = c/beta",
+    calc: { formula: "lambda*f = c^2/u", note: "The calculator uses the speed u of the particle itself, with β = u/c written out." },
+    statement: "For light, wavelength times frequency is the speed of light. For the wave of a particle that is slower than light, the product is larger than the speed of light. It is not the speed at which the particle moves.",
+    symbols: {
+      lambda: { q: "wavelength", meaning: "wavelength of the matter wave of the particle", unit: "nm", min: 0, exclusiveMin: true },
+      f: { q: "frequency", meaning: "frequency of the matter wave", min: 0, exclusiveMin: true },
+      beta: { q: "speed-fraction", meaning: "speed of the particle divided by the speed of light, u/c", min: 0, max: 1, exclusiveMin: true },
+      u: { q: "velocity", meaning: "speed of the particle", unit: "c", min: 0, max: C_LIGHT, exclusiveMin: true },
+    },
+    constants: ["c"],
+    assumptions: [ANY_PARTICLE, "The energy and the momentum of the particle are the relativistic ones."],
+    from: [
+      { id: "de-broglie-wavelength", how: "The wavelength is λ = h/p." },
+      { id: "de-broglie-frequency", how: "The frequency is f = E/h, so in the product Planck's constant drops out: λf = E/p." },
+      { id: "total-energy-relativistic", how: "The energy of the particle is E = γmc²." },
+      { id: "momentum-relativistic", how: "Its momentum is p = γmu. In E/p the mass and γ drop out, which leaves c²/u." },
+    ],
+    derivation: "The source writes the relativistic energy and momentum as mc² and mu here, with γ taken into m; the ratio is the same. The energy of the wave travels with its group velocity, and that is the speed u of the particle. For a particle without mass, u = c and the formula becomes λf = c.",
+    source: { ...S65, eq: "6.57" },
     checks: { reread: REREAD_2 },
   },
 ];

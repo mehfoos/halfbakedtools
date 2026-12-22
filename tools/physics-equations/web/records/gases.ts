@@ -401,4 +401,26 @@ export const GASES: Entry[] = [
     source: { ...S24, eq: "2.17" },
     checks: { reread: REREAD_2 },
   },
+  {
+    id: "relative-humidity", name: "Relative humidity", aka: ["R.H."], kind: "definition", form: "calculable",
+    subject: "thermodynamics", topic: "gases", level: 1,
+    formula: "RH = p_w/p_sat",
+    statement: "Relative humidity compares the water vapour in the air with the most that there can be at that temperature. At 100% the air is saturated: any more water vapour turns into drops.",
+    symbols: {
+      RH: { q: "relative-humidity", meaning: "relative humidity, as a fraction: 0.5 means 50%", min: 0, max: 1 },
+      p_w: { q: "pressure", meaning: "partial pressure of the water vapour in the air", min: 0 },
+      p_sat: { q: "pressure", meaning: "vapour pressure of water at the temperature of the air: the partial pressure at which water vapour and liquid water are in equilibrium", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: ["Both pressures belong to the same temperature, that of the air."],
+    from: [{ id: "partial-pressures", how: "The water vapour is one of the gases in the air and has a partial pressure of its own. The source compares it with the vapour pressure of water, which it takes from a table." }],
+    derivation: "The source prints × 100% after the fraction, which only turns the number into per cent. To find the partial pressure, cool the air until dew forms. At that temperature, the dew point, the partial pressure equals the vapour pressure in the table. The table gives 610.5 Pa at 0 °C, 2338 Pa at 20 °C and 4243 Pa at 30 °C.",
+    example: {
+      title: "Air at 25 °C with a dew point of 15 °C", where: "Section 2.2, worked example \"Calculating Relative Humidity\"",
+      given: { p_w: [1705, "Pa"], p_sat: [3167, "Pa"] }, find: "RH", answer: [0.538, ""], sig: 3,
+      note: "The source prints the answer as 53.8%.",
+    },
+    source: { ...S22, eq: "not numbered (under \"Vapor Pressure, Partial Pressure, and Dalton's Law\")" },
+    checks: { reread: REREAD_2 },
+  },
 ];

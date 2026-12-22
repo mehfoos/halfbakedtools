@@ -380,4 +380,32 @@ export const RELATIVITY: Entry[] = [
     source: { ref: "openstax-up3", section: "5.7 Doppler Effect for Light", eq: "not numbered", url: UP3 + "5-7-doppler-effect-for-light" },
     checks: { reread: REREAD_2 },
   },
+  {
+    id: "velocity-addition-relativistic-transverse", name: "Relativistic velocity addition across the motion", aka: ["transverse velocity transformation"], kind: "derived", form: "calculable",
+    subject: "relativity", topic: "special-relativity", level: 2,
+    formula: "u_y = (u_y_prime/gamma)/(1 + v*u_x_prime/c^2)",
+    expand: { gamma: { entry: "lorentz-factor", rename: {} } },
+    statement: "Two observers who move past each other also disagree about how fast an object moves sideways, at right angles to their own motion. They agree on the distance it covers sideways, but not on the time it takes.",
+    symbols: {
+      u_y: { q: "velocity", meaning: "velocity of the object at right angles to the motion of the observers, for the first observer", min: -C_LIGHT, max: C_LIGHT, unit: "c" },
+      u_y_prime: { q: "velocity", meaning: "velocity of the object in that same direction for the second observer, written u′ with the subscript y in the source", min: -C_LIGHT, max: C_LIGHT, unit: "c" },
+      gamma: { q: "lorentz-factor", meaning: "relativistic factor for the relative speed v of the two observers" },
+      v: { q: "velocity", meaning: "velocity of the second observer relative to the first, along the x-axis", min: -C_LIGHT, max: C_LIGHT, exclusiveMin: true, exclusiveMax: true, unit: "c" },
+      u_x_prime: { q: "velocity", meaning: "velocity of the object along the x-axis for the second observer", min: -C_LIGHT, max: C_LIGHT, unit: "c" },
+    },
+    constants: ["c"],
+    assumptions: [
+      "The second observer moves along the x-axis of the first. The formula for the z-direction is the same, with z in place of y.",
+      "The object moves at a constant velocity, and both observers are in inertial frames.",
+      "The relative speed of the observers is less than the speed of light, and the total speed of the object is not more than it.",
+    ],
+    from: [
+      { id: "velocity", how: "In each frame the velocity is a very small displacement divided by the very small time it takes. The displacement across the motion is the same in both frames, dy = dy′." },
+      { id: "lorentz-transformation-time", how: "It changes the time from one frame to the other: dt = γ(dt′ + v dx′/c²)." },
+      { id: "lorentz-factor", how: "It is the factor γ in the transformed time." },
+    ],
+    derivation: "The source divides dy = dy′ by the transformed time, and then divides the top and the bottom of the fraction by dt′. It finds the velocity along the motion in the same step; that is the formula for relativistic velocity addition. When the relative speed of the observers is much smaller than the speed of light, what is left is the everyday rule that the sideways velocity is the same for both.",
+    source: { ref: "openstax-up3", section: "5.6 Relativistic Velocity Transformation", eq: "not numbered", url: UP3 + "5-6-relativistic-velocity-transformation" },
+    checks: { reread: REREAD_2 },
+  },
 ];

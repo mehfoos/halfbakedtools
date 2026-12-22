@@ -91,7 +91,8 @@ export const MECHANICS: Entry[] = [
     assumptions: [CONST_A, STRAIGHT, STOPWATCH],
     from: [
       { id: "average-velocity", how: "The source starts from the average velocity over the motion, which gives x = x₀ + (average velocity) × t." },
-      { id: "velocity-constant-acceleration", how: "With constant acceleration the average velocity is (v₀ + v)/2; putting v = v₀ + at into it gives v₀ + ½at." },
+      { id: "average-velocity-constant-acceleration", how: "With constant acceleration the average velocity is (v₀ + v)/2." },
+      { id: "velocity-constant-acceleration", how: "Putting v = v₀ + at into that average gives v₀ + ½at." },
     ],
     derivation: "The source substitutes the average velocity v₀ + ½at into x = x₀ + (average velocity) × t (its equations 3.10 to 3.12).",
     simplifications: [
@@ -124,7 +125,8 @@ export const MECHANICS: Entry[] = [
     assumptions: [CONST_A, STRAIGHT],
     from: [
       { id: "velocity-constant-acceleration", how: "Solve v = v₀ + at for the time t." },
-      { id: "average-velocity", how: "Put that time, and the average velocity (v₀ + v)/2, into x = x₀ + (average velocity) × t." },
+      { id: "average-velocity-constant-acceleration", how: "The average velocity is (v₀ + v)/2." },
+      { id: "average-velocity", how: "Put that time and that average velocity into x = x₀ + (average velocity) × t." },
     ],
     derivation: "The source eliminates the time between its equations 3.10 to 3.12.",
     simplifications: [

@@ -165,4 +165,23 @@ export const PARTICLES: Entry[] = [
     source: { ...S117, eq: "11.16" },
     checks: { reread: REREAD_2 },
   },
+  {
+    id: "exchange-particle-time", name: "Lifetime of an exchange particle", aka: ["time for the exchange of a virtual particle"], kind: "derived", form: "calculable",
+    subject: "nuclear", topic: "particles", level: 1,
+    formula: "Delta_t = h/E",
+    statement: "Two particles can act on each other by passing a third one between them. That particle exists for so short a time that it cannot be observed. The more energy it has, the shorter this time is.",
+    symbols: {
+      Delta_t: { q: "time", meaning: "about how long the exchange takes", min: 0, exclusiveMin: true },
+      E: { q: "energy", meaning: "energy of the exchanged particle", unit: "eV", min: 0, exclusiveMin: true },
+    },
+    constants: ["h"],
+    assumptions: [
+      "It is only an estimate. The source writes ≈ in the text and = in its list of key equations.",
+      "The uncertainty in the energy is about as large as the energy of the exchanged particle itself.",
+    ],
+    from: [{ id: "uncertainty-energy-time", how: "The source uses the energy-time uncertainty principle in the rough form ΔE ≈ h/Δt, and puts the energy E of the exchanged particle in place of ΔE." }],
+    derivation: "For a photon, E = hf, so the time is about 1/f. In that time light travels one wavelength. The energy of the photon can be as small as you like and its wavelength as long, so the electromagnetic force has no limit to its range. For a particle with mass the source takes E ≈ mc², which gives the short range of the weak nuclear force.",
+    source: { ...S115, eq: "11.6 (printed there with ≈; with = in the chapter's list of key equations)" },
+    checks: { reread: REREAD_2 },
+  },
 ];

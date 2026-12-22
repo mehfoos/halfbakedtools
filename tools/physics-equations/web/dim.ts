@@ -42,7 +42,7 @@ export function dimToString(d: Dim): string {
 
 export class DimError extends Error {}
 
-const NEEDS_DIMLESS_ARG = ["sin", "cos", "tan", "asin", "acos", "atan", "exp", "ln", "log10"];
+const NEEDS_DIMLESS_ARG = ["sin", "cos", "tan", "asin", "acos", "atan", "sinh", "cosh", "exp", "ln", "log10"];
 
 // Zero has every dimension: "… = 0" and "0 + x" make sense for any quantity.
 const isZero = (n: Node): boolean => n.t === "num" && n.v === 0;
@@ -129,7 +129,7 @@ function callDim(n: Extract<Node, { t: "call" }>, dims: Record<string, Dim>): Di
       }
       return dimMul(first, a[1] ?? DIMLESS);
     }
-    default: return first; // abs, diff, vec, mag, mean
+    default: return first; // abs, diff, vec, mag, mean, limit
   }
 }
 

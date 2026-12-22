@@ -131,4 +131,35 @@ export const ORBITS: Entry[] = [
     source: { ref: "openstax-up1", section: "13.7 Einstein's Theory of Gravity", eq: "13.12", url: UP1 + "13-7-einsteins-theory-of-gravity" },
     checks: { reread: REREAD_2 },
   },
+  {
+    id: "orbit-conic-section", name: "Shape of an orbit", aka: ["conic section", "orbit equation", "Kepler's first law, for an ellipse"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "gravitation", level: 3,
+    formula: "alpha/r = 1 + e*cos(theta)",
+    statement: "Every path under the gravity of one large mass is a circle, an ellipse, a parabola or a hyperbola. One number, the eccentricity e, says which: 0 is a circle, below 1 an ellipse, exactly 1 a parabola, and above 1 a hyperbola.",
+    symbols: {
+      alpha: { q: "distance", meaning: "constant of the orbit, a length. For a circle it is the radius", min: 0, exclusiveMin: true },
+      r: { q: "distance", meaning: "distance between the orbiting body and the large mass, such as a planet and the Sun", min: 0, exclusiveMin: true },
+      e: { q: "eccentricity", meaning: "eccentricity of the orbit", min: 0 },
+      theta: { q: "angle", meaning: "angle of the orbiting body, seen from the large mass and measured from the long axis of the orbit. Both halves of the orbit are alike, so 0° to 180° is enough", unit: "deg", min: 0, max: Math.PI },
+    },
+    constants: [],
+    assumptions: [
+      "Gravity between the two bodies, which weakens with the square of the distance, is the only force.",
+      "The orbiting body is much lighter than the other, which stays at rest. The source adds that for any two masses each one follows such a curve, with the centre of mass of the two at the focus.",
+    ],
+    from: [
+      { id: "gravitation", how: "The force on the orbiting body falls off with the square of the distance." },
+      { id: "newton-second-law-constant-mass", how: "The source says that this law combined with that force gives a conic section as the path of any satellite. It does not show the steps." },
+    ],
+    derivation: "The constants α and e follow from the total energy and the angular momentum of the orbiting body. A negative total energy gives a closed orbit, a circle or an ellipse. Zero total energy gives a parabola and positive total energy a hyperbola: on these the body passes only once. Kepler found from measurements that the planets move along ellipses with the Sun at a focus.",
+    simplifications: [
+      {
+        title: "Circular orbit", text: "Take the eccentricity as zero. The distance r is then the same all the way round.",
+        set: { e: [0, ""] }, result: "alpha/r = 1",
+        ref: "openstax-up1", where: "Section 13.5, text after equation 13.10",
+      },
+    ],
+    source: { ref: "openstax-up1", section: "13.5 Kepler's Laws of Planetary Motion", eq: "13.10", url: UP1 + "13-5-keplers-laws-of-planetary-motion" },
+    checks: { reread: REREAD_2 },
+  },
 ];

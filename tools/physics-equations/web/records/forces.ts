@@ -4,6 +4,7 @@ import { REREAD_2 } from "./readings.ts";
 
 const UP1 = "https://openstax.org/books/university-physics-volume-1/pages/";
 const RIGHT_ANGLE = Math.PI / 2;
+const S56 = { ref: "openstax-up1", section: "5.6 Common Forces", url: UP1 + "5-6-common-forces" };
 const EMPIRICAL = "This is an approximate rule found by experiment, not a general principle of physics. The source says that in some cases it is not even a good approximation.";
 const NOT_OILED = "It is not accurate for lubricated surfaces, or for surfaces that slide across each other at high speed.";
 const SIZE_ONLY = "It gives only the size of the force, which acts along the surfaces.";
@@ -134,7 +135,7 @@ export const FORCES: Entry[] = [
       { id: "centripetal-force", how: "The horizontal part of the road's push is the whole centripetal force: N sin θ = mv²/r." },
       { id: "weight", how: "The vertical part of the road's push balances the weight: N cos θ = mg." },
     ],
-    derivation: "Putting N = mg/cos θ into the horizontal equation gives tan θ = v²/(rg); the mass cancels. N is the normal force, the push of the road at right angles to its surface, which does not have an entry of its own in this set.",
+    derivation: "Putting N = mg/cos θ into the horizontal equation gives tan θ = v²/(rg); the mass cancels. N is the normal force, the push of the road at right angles to its surface. It is larger here than the mg cos θ of an object at rest on a slope or sliding along it, because the vehicle accelerates towards the centre of the curve.",
     example: {
       title: "Ideal speed on a 100.0 m curve banked at 31.0°", where: "Section 6.3, worked example \"What Is the Ideal Speed to Take a Steeply Banked Tight Curve?\"",
       given: { theta: [31.0, "deg"], r: [100.0, "m"], g: [9.8, "m/s^2"] }, find: "v", answer: [24.3, "m/s"], sig: 3,
@@ -214,6 +215,76 @@ export const FORCES: Entry[] = [
     ],
     from: [],
     source: { ref: "openstax-up1", section: "6.4 Drag Force and Terminal Speed", eq: "6.6", url: UP1 + "6-4-drag-force-and-terminal-speed" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "normal-force-level-surface", name: "Normal force on a level surface", aka: ["support force"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "forces-and-momentum", level: 1,
+    formula: "vec(N) = -m*vec(g)",
+    calc: { formula: "N = m*g", note: "The calculator uses the sizes, as the source does in its second form of the equation. The normal force points up and g points down." },
+    statement: "A level surface pushes up on an object that rests on it, and this push is as strong as the object's weight. It is called the normal force because it acts at right angles to the surface.",
+    symbols: {
+      N: { q: "force", meaning: "normal force: the push of the surface on the object, at right angles to the surface", show: "vec(N)", min: 0 },
+      m: { q: "mass", meaning: "mass of the object", min: 0 },
+      g: { q: "free-fall-acceleration", meaning: "acceleration due to gravity, which points down", show: "vec(g)", min: 0 },
+    },
+    constants: [],
+    assumptions: ["The object rests on a horizontal surface that does not accelerate.", "The weight and the normal force are the only forces up or down on the object."],
+    from: [
+      { id: "weight", how: "The surface has to hold up the weight of the object, mg." },
+      { id: "newton-second-law-constant-mass", how: "The object stays at rest, so the net force on it is zero and the two forces are equal in size." },
+    ],
+    derivation: "The source explains that a table bends slightly under a load, and pushes back harder the more it bends, until its push equals the weight.",
+    example: {
+      title: "Normal force on a 20.0 kg crate on a floor", where: "Section 6.2, worked example \"Static and Kinetic Friction\"",
+      given: { m: [20.0, "kg"], g: [9.80, "m/s^2"] }, find: "N", answer: [196, "N"], sig: 3,
+    },
+    source: { ...S56, eq: "not numbered (in the text under \"Normal force\")" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "normal-force-incline", name: "Normal force on a slope", aka: ["normal force on an inclined plane"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "forces-and-momentum", level: 1,
+    formula: "N = m*g*cos(theta)",
+    statement: "A slope pushes on an object with less than the object's weight, because it only has to balance the part of the weight that presses straight into it. The steeper the slope, the smaller this push.",
+    symbols: {
+      N: { q: "force", meaning: "size of the normal force: the push of the slope on the object, at right angles to the slope", min: 0 },
+      m: { q: "mass", meaning: "mass of the object", min: 0 },
+      g: { q: "free-fall-acceleration", meaning: "acceleration due to gravity", min: 0 },
+      theta: { q: "angle", meaning: "angle of the slope above the horizontal", unit: "deg", min: 0, max: RIGHT_ANGLE },
+    },
+    constants: [],
+    assumptions: ["The object is at rest on the slope or slides along it, so it has no acceleration at right angles to the slope.", "The weight and the normal force are the only forces with a part at right angles to the slope."],
+    from: [
+      { id: "weight", how: "Split the weight mg into a part along the slope, mg sin θ, and a part at right angles to it, mg cos θ." },
+      { id: "newton-second-law-constant-mass", how: "There is no acceleration at right angles to the slope, so the normal force and that part of the weight are equal in size." },
+    ],
+    derivation: "The part along the slope, mg sin θ, is what makes the object slide. Without friction the acceleration down the slope is g sin θ, whatever the mass.",
+    source: { ...S56, eq: "not numbered (in the text after the worked example \"Weight on an Incline\")" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "tension-hanging-mass", name: "Tension in a rope that holds a hanging mass", aka: ["tension in a cable holding a mass at rest"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "forces-and-momentum", level: 1,
+    formula: "T = m*g",
+    statement: "Tension is the pull along a stretched rope or cable. When something hangs still from a rope, the tension equals its weight.",
+    symbols: {
+      T: { q: "force", meaning: "tension: the size of the pull of the rope", min: 0 },
+      m: { q: "mass", meaning: "mass of the hanging object", min: 0 },
+      g: { q: "free-fall-acceleration", meaning: "acceleration due to gravity", min: 0 },
+    },
+    constants: [],
+    assumptions: ["The object hangs at rest. If it accelerates, the tension is not equal to the weight.", "The weight and the pull of the rope are the only forces on the object.", "The mass of the rope is so small that it can be ignored. The tension is then the same all along the rope."],
+    from: [
+      { id: "newton-second-law-constant-mass", how: "The object does not accelerate, so the net force on it is zero: T − w = 0." },
+      { id: "weight", how: "The force that the rope balances is the weight, w = mg." },
+    ],
+    derivation: "The source prints the weight in the same line: T = w = mg.",
+    example: {
+      title: "Tension in a rope that holds a 5.00 kg mass", where: "Section 5.6, under \"Tension\"",
+      given: { m: [5.00, "kg"], g: [9.80, "m/s^2"] }, find: "T", answer: [49.0, "N"], sig: 3,
+    },
+    source: { ...S56, eq: "not numbered (in the text under \"Tension\")" },
     checks: { reread: REREAD_2 },
   },
 ];

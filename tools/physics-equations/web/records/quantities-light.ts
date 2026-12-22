@@ -95,4 +95,11 @@ export const QUANTITIES_LIGHT: Quantity[] = [
     otherSymbols: ["Δs²"],
     refValues: [],
   },
+  {
+    id: "number-of-wavelets", name: "Number of wavelet sources", symbol: "N", si: "", units: [""],
+    plain: "How many equal strips a slit is divided into, in thought. Each strip sends out a small wave of its own, called a Huygens wavelet.",
+    aka: ["number of Huygens sources"],
+    otherSymbols: [],
+    refValues: [],
+  },
 ];

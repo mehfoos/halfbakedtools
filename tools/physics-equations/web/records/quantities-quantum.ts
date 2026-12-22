@@ -297,4 +297,32 @@ export const QUANTITIES_QUANTUM: Quantity[] = [
       { label: "Alpha rays from radioactive decay, upper end of the range", value: 20, unit: "", ref: "openstax-up3", where: "Section 10.7, table \"Relative Biological Effectiveness\" (approximate)" },
     ],
   },
+  {
+    id: "wave-function-space", name: "Wave function (in space)", symbol: "psi", si: "m^-1.5", units: ["m^-1.5"],
+    plain: "The mathematical function that describes the state of a very small particle that can move in all three directions, such as the electron in an atom. The square of its size gives the probability, for each cubic metre, of finding the particle at a place.",
+    aka: ["three-dimensional wave function"],
+    otherSymbols: ["ψ with the quantum numbers n, l and m as subscripts, for a state of the hydrogen atom"],
+    refValues: [],
+  },
+  {
+    id: "speed-fraction", name: "Speed as a fraction of the speed of light", symbol: "beta", si: "", units: [""],
+    plain: "The speed of a particle divided by the speed of light. It is close to 0 for everyday objects and never more than 1.",
+    aka: [],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "oscillator-width-constant", name: "Width constant of a quantum oscillator", symbol: "beta", si: "1/m", units: ["1/m", "1/nm", "1/angstrom"],
+    plain: "Says how narrow the wave function of a quantum oscillator is. The larger it is, the closer the particle keeps to the middle.",
+    aka: [],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "barrier-parameter", name: "Barrier parameter", symbol: "gamma", si: "", units: [""],
+    plain: "A pure number that compares how fast a wave function dies away inside a barrier with how fast it swings up and down outside. It is zero when the two are equally fast.",
+    aka: [],
+    otherSymbols: [],
+    refValues: [],
+  },
 ];

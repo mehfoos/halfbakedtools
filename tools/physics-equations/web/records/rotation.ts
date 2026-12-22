@@ -9,11 +9,13 @@ const S104 = { ref: "openstax-up1", section: "10.4 Moment of Inertia and Rotatio
 const S105 = { ref: "openstax-up1", section: "10.5 Calculating Moments of Inertia", url: UP1 + "10-5-calculating-moments-of-inertia" };
 const S108 = { ref: "openstax-up1", section: "10.8 Work and Power for Rotational Motion", url: UP1 + "10-8-work-and-power-for-rotational-motion" };
 const S112 = { ref: "openstax-up1", section: "11.2 Angular Momentum", url: UP1 + "11-2-angular-momentum" };
+const S111 = { ref: "openstax-up1", section: "11.1 Rolling Motion", url: UP1 + "11-1-rolling-motion" };
 const CONST_ALPHA = "The angular acceleration is constant during the motion.";
 const FIXED_AXIS = "The body turns about a fixed axis.";
 const RIGID = "The body is rigid, so every part of it turns with the same angular velocity.";
 const STOPWATCH = "Time is counted from zero at the start.";
 const SIGN = "Turning anticlockwise counts as positive and turning clockwise as negative.";
+const NO_SLIP = "The object rolls without slipping: the point that touches the surface is at rest relative to the surface.";
 
 export const ROTATION: Entry[] = [
   {
@@ -28,8 +30,8 @@ export const ROTATION: Entry[] = [
     },
     constants: [],
     assumptions: ["The rotation is about a fixed axis.", "The angle is in radians.", SIGN],
-    from: [],
-    derivation: "The source takes the average angular velocity, Δθ/Δt, and lets the time interval shrink towards zero. The angle itself is the arc length divided by the radius, θ = s/r (its equation 10.1), which does not have an entry of its own in this set.",
+    from: [{ id: "angle-arc-length", how: "The angle whose rate of change is taken is the arc length divided by the radius, θ = s/r." }],
+    derivation: "The source takes the average angular velocity, Δθ/Δt, and lets the time interval shrink towards zero.",
     solved: [
       { entry: "angle-constant-angular-acceleration", when: "Constant angular acceleration: angle at a given time" },
       { entry: "angular-velocity-angle-constant-acceleration", when: "Constant angular acceleration: angular velocity after a given angle" },
@@ -141,10 +143,11 @@ export const ROTATION: Entry[] = [
     constants: [],
     assumptions: ["The point moves in a circle whose radius stays the same.", "The angular velocity is in radians per second. The calculator converts other units."],
     from: [
+      { id: "angle-arc-length", how: "Write the arc length as s = rθ." },
       { id: "angular-velocity", how: "Differentiate the arc length s = rθ with respect to time. With r constant, the rate of change of θ is the angular velocity." },
       { id: "velocity", how: "The rate of change of the arc length is the speed of the point along its circle." },
     ],
-    derivation: "The source starts from the arc length s = rθ, a form of its equation 10.1 (θ = s/r), which does not have an entry of its own in this set.",
+    derivation: "The source starts from the arc length s = rθ, a form of its equation 10.1 (θ = s/r).",
     example: {
       title: "Speed of a point on a flywheel 10 cm from the axis", where: "Section 10.1, worked example \"Rotation of a Flywheel\", part (d)",
       given: { r: [0.1, "m"], omega: [45.0, "rad/s"] }, find: "v_t", answer: [4.5, "m/s"], sig: 2,
@@ -556,6 +559,172 @@ export const ROTATION: Entry[] = [
       given: { r: [0.05, "m"], M: [0.3, "kg"], g: [9.8, "m/s^2"], I: [3.75e-4, "kg*m^2"], omega: [125.66, "rad/s"] }, find: "omega_P", answer: [3.12, "rad/s"], sig: 3,
     },
     source: { ref: "openstax-up1", section: "11.4 Precession of a Gyroscope", eq: "11.12", url: UP1 + "11-4-precession-of-a-gyroscope" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "angle-arc-length", name: "Angle from arc length", aka: ["angular position", "arc length, s = rθ"], kind: "definition", form: "calculable",
+    subject: "mechanics", topic: "rotation", level: 1,
+    formula: "theta = s/r",
+    statement: "The angle turned through, in radians, is the distance moved along the circle divided by the radius of the circle. An arc as long as the radius is an angle of one radian.",
+    symbols: {
+      theta: { q: "angle", meaning: "angular position: the angle turned through. After more than one full turn it is more than 2π", min: 0 },
+      s: { q: "distance", meaning: "arc length: the distance moved along the circle", min: 0 },
+      r: { q: "distance", meaning: "radius of the circle", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: ["The path is part of a circle.", "The angle is in radians. The calculator converts other units."],
+    from: [],
+    derivation: "The angle is a length divided by a length, so it has no dimension. A full turn is the distance 2πr, which gives 2π radians.",
+    example: {
+      title: "Distance travelled by a boy on a merry-go-round of radius 5.0 m", where: "Section 10.3, Check Your Understanding (the boy on the merry-go-round)",
+      given: { r: [5.0, "m"], theta: [50.0, "rad"] }, find: "s", answer: [250.0, "m"], sig: 4,
+    },
+    source: { ...S101, eq: "10.1" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "average-angular-velocity-constant-acceleration", name: "Average angular velocity under constant angular acceleration", aka: [],
+    kind: "derived", form: "calculable", subject: "mechanics", topic: "rotation", level: 1,
+    formula: "omega_avg = (omega_0 + omega_f)/2",
+    statement: "With a steady angular acceleration, the average angular velocity lies exactly halfway between the angular velocity at the start and the one at the end.",
+    symbols: {
+      omega_avg: { q: "angular-velocity", meaning: "average angular velocity. The source writes it as an ω with a bar over it" },
+      omega_0: { q: "angular-velocity", meaning: "angular velocity at the start" },
+      omega_f: { q: "angular-velocity", meaning: "angular velocity at the end" },
+    },
+    constants: [],
+    assumptions: [CONST_ALPHA, FIXED_AXIS],
+    from: [
+      { id: "angular-velocity", how: "This is the average of the angular velocity over the time of the motion." },
+      { id: "angular-acceleration", how: "A constant angular acceleration means that the angular velocity changes evenly with time, so its average is half the sum of its first and last values." },
+    ],
+    source: { ...S102, eq: "10.9" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "angle-from-average-angular-velocity", name: "Angle from the average angular velocity", aka: ["angular displacement from average angular velocity"],
+    kind: "derived", form: "calculable", subject: "mechanics", topic: "rotation", level: 1,
+    formula: "theta_f = theta_0 + omega_avg*t",
+    statement: "The angle turned through is the average angular velocity times the time taken. Add it to the angle at the start to get the angle at the end.",
+    symbols: {
+      theta_f: { q: "angle", meaning: "angular position at time t" },
+      theta_0: { q: "angle", meaning: "angular position at the start (t = 0)" },
+      omega_avg: { q: "angular-velocity", meaning: "average angular velocity from the start to the time t. The source writes it as an ω with a bar over it" },
+      t: { q: "time", meaning: "time since the start" },
+    },
+    constants: [],
+    assumptions: [FIXED_AXIS, STOPWATCH, "The source gives it as one of the equations for constant angular acceleration. The step itself uses only the definition of the average angular velocity."],
+    from: [
+      { id: "angular-velocity", how: "The source starts from the average angular velocity, Δθ/Δt, whose limit for a very short time is the angular velocity, and solves it for the final angle." },
+      { id: "average-angular-velocity-constant-acceleration", how: "This gives the average to put in when the angular acceleration is constant." },
+    ],
+    source: { ...S102, eq: "10.10" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "moment-of-inertia-sum", name: "Moment of inertia of a compound object", aka: ["adding moments of inertia"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "rotation", level: 1,
+    formula: "I_total = I_1 + I_2",
+    statement: "The moment of inertia of an object made of several parts is the sum of the moments of inertia of the parts, all taken about the same axis.",
+    symbols: {
+      I_total: { q: "moment-of-inertia", meaning: "moment of inertia of the whole object", min: 0 },
+      I_1: { q: "moment-of-inertia", meaning: "moment of inertia of the first part about the shared axis", min: 0 },
+      I_2: { q: "moment-of-inertia", meaning: "moment of inertia of the second part about the same axis", min: 0 },
+    },
+    constants: [],
+    assumptions: ["All the moments of inertia are about the same axis. If a part is known only about an axis through its own centre of mass, the parallel-axis theorem gives the value for the shared axis.", "The formula is written here for two parts. For more parts, add the moment of inertia of each one."],
+    from: [{ id: "moment-of-inertia", how: "It is a sum over all the pieces of mass, so it can be worked out for each part separately and then added up." }],
+    example: {
+      title: "A child of 25 kg on a merry-go-round", where: "Section 10.5, worked example \"Person on a Merry-Go-Round\"",
+      given: { I_1: [25, "kg*m^2"], I_2: [1000, "kg*m^2"] }, find: "I_total", answer: [1025, "kg*m^2"], sig: 4,
+      note: "Part 1 is the child, treated as a point 1.0 m from the axis. Part 2 is the merry-go-round, a uniform disk.",
+    },
+    source: { ...S105, eq: "10.21" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "rolling-acceleration", name: "Acceleration of a rolling wheel", aka: ["acceleration of the centre of mass in rolling"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "rotation", level: 1,
+    formula: "a_CM = R*alpha",
+    statement: "When a wheel rolls without slipping and turns faster and faster, its centre speeds up at the radius times the angular acceleration.",
+    symbols: {
+      a_CM: { q: "acceleration", meaning: "acceleration of the centre of mass of the wheel" },
+      R: { q: "distance", meaning: "radius of the wheel", min: 0, exclusiveMin: true },
+      alpha: { q: "angular-acceleration", meaning: "angular acceleration of the wheel about its axis" },
+    },
+    constants: [],
+    assumptions: [NO_SLIP, "The radius of the wheel stays the same."],
+    from: [
+      { id: "rolling-speed", how: "Differentiate v_CM = Rω with respect to time, with R constant." },
+      { id: "acceleration", how: "The rate of change of the velocity of the centre of mass is its acceleration." },
+      { id: "angular-acceleration", how: "The rate of change of ω is the angular acceleration." },
+    ],
+    source: { ...S111, eq: "11.2" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "rolling-distance", name: "Distance covered by a rolling wheel", aka: ["displacement of the centre of mass in rolling"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "rotation", level: 1,
+    formula: "d_CM = R*theta",
+    statement: "A wheel that rolls without slipping moves forward by its radius times the angle it turns through. In one full turn it covers a distance equal to its circumference.",
+    symbols: {
+      d_CM: { q: "distance", meaning: "distance that the centre of mass of the wheel moves", min: 0 },
+      R: { q: "distance", meaning: "radius of the wheel", min: 0, exclusiveMin: true },
+      theta: { q: "angle", meaning: "angle that the wheel turns through", min: 0 },
+    },
+    constants: [],
+    assumptions: [NO_SLIP, "The angle is in radians. The calculator converts other units."],
+    from: [{ id: "angle-arc-length", how: "The part of the rim that touches the ground during the motion is an arc of length Rθ. Without slipping, it is laid out along the ground, so the wheel moves on by the same length." }],
+    source: { ...S111, eq: "11.3" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "rolling-down-incline", name: "Acceleration of an object rolling down a slope", aka: ["rolling without slipping down an inclined plane"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "rotation", level: 2,
+    formula: "a_CM = m*g*sin(theta)/(m + I_CM/r^2)",
+    statement: "A round object that rolls down a slope speeds up less than one that slides without friction, because it also has to be set turning. The larger its moment of inertia for the same mass and radius, the slower it gathers speed.",
+    symbols: {
+      a_CM: { q: "acceleration", meaning: "acceleration of the centre of mass down the slope", min: 0 },
+      m: { q: "mass", meaning: "mass of the object", min: 0, exclusiveMin: true },
+      g: { q: "free-fall-acceleration", meaning: "acceleration due to gravity", min: 0 },
+      theta: { q: "angle", meaning: "angle of the slope above the horizontal", unit: "deg", min: 0, max: Math.PI / 2 },
+      I_CM: { q: "moment-of-inertia", meaning: "moment of inertia of the object about the axis through its centre of mass", min: 0 },
+      r: { q: "distance", meaning: "radius of the object", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: [NO_SLIP + " There must be enough static friction for this.", "The only forces on the object are its weight, the normal force of the slope and static friction."],
+    from: [
+      { id: "weight", how: "The part of the weight along the slope is mg sin θ." },
+      { id: "newton-second-law-constant-mass", how: "That part minus the static friction force equals the mass times the acceleration of the centre of mass." },
+      { id: "torque", how: "Friction gives the only torque about the centre of mass: the friction force times the radius." },
+      { id: "newton-second-law-rotation", how: "That torque equals the moment of inertia times the angular acceleration." },
+      { id: "rolling-acceleration", how: "Without slipping, the angular acceleration is a_CM/r. Friction can then be eliminated." },
+    ],
+    derivation: "The friction force comes out as I_CM a_CM/r². Putting this into the equation for the motion down the slope and solving for the acceleration gives the formula. For a solid cylinder, with I_CM = ½mr², it becomes (2/3)g sin θ.",
+    source: { ...S111, eq: "11.4" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "angular-momentum-system", name: "Angular momentum of a system of particles", aka: ["total angular momentum"], kind: "definition", form: "calculable",
+    subject: "mechanics", topic: "rotation", level: 2,
+    formula: "vec(L) = vec(l_1) + vec(l_2) + vec(l_3)",
+    calc: { formula: "L = l_1 + l_2 + l_3", note: "The calculator works along one axis: an angular momentum is positive in one direction along it and negative in the other, as for particles that all move in one plane." },
+    statement: "The total angular momentum of several particles is the sum of the angular momenta of the single particles. Particles that go round in opposite senses partly cancel each other.",
+    symbols: {
+      L: { q: "angular-momentum", meaning: "total angular momentum about the chosen origin", show: "vec(L)" },
+      l_1: { q: "angular-momentum", meaning: "angular momentum of particle 1 about the same origin", show: "vec(l_1)" },
+      l_2: { q: "angular-momentum", meaning: "angular momentum of particle 2 about the same origin", show: "vec(l_2)" },
+      l_3: { q: "angular-momentum", meaning: "angular momentum of particle 3 about the same origin", show: "vec(l_3)" },
+    },
+    constants: [],
+    assumptions: ["All the angular momenta are taken about the same origin.", "The formula is written here for three particles, as in the source's worked example. For any other number, add the angular momentum of each one; for two, take the third as zero."],
+    from: [{ id: "angular-momentum", how: "Work out r × p for each particle about the same origin, and add the results as vectors." }],
+    example: {
+      title: "Total angular momentum of three particles in a plane", where: "Section 11.2, worked example \"Angular Momentum of Three Particles\"",
+      given: { l_1: [-16.0, "kg*m^2/s"], l_2: [-20.0, "kg*m^2/s"], l_3: [6.0, "kg*m^2/s"] }, find: "L", answer: [-30, "kg*m^2/s"], sig: 2,
+      note: "All three point along the z-axis, at right angles to the plane.",
+    },
+    source: { ...S112, eq: "11.7" },
     checks: { reread: REREAD_2 },
   },
 ];

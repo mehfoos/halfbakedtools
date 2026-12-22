@@ -160,6 +160,7 @@ const PLAIN_FN: Record<string, { tex: string; mml: string }> = {
   tan: { tex: "\\tan", mml: "<mi>tan</mi>" }, asin: { tex: "\\arcsin", mml: "<mi>arcsin</mi>" },
   acos: { tex: "\\arccos", mml: "<mi>arccos</mi>" }, atan: { tex: "\\arctan", mml: "<mi>arctan</mi>" },
   ln: { tex: "\\ln", mml: "<mi>ln</mi>" },
+  sinh: { tex: "\\sinh", mml: "<mi>sinh</mi>" }, cosh: { tex: "\\cosh", mml: "<mi>cosh</mi>" },
   log10: { tex: "\\log_{10}", mml: "<msub><mi>log</mi><mn>10</mn></msub>" },
 };
 
@@ -315,6 +316,12 @@ class Printer {
       case "pderiv": if (a.length === 2) return this.deriv(a[0], a[1], n.fn === "pderiv" ? DIFF_PARTIAL : DIFF_D); break;
       case "deriv2":
       case "pderiv2": if (a.length === 2) return this.second(a[0], a[1], n.fn === "pderiv2" ? DIFF_PARTIAL : DIFF_D); break;
+      case "limit":
+        if (a.length === 3) {
+          const [y, x, to] = a.map((m) => this.go(m)), body = y.k === "sum" || y.k === "neg" ? paren(y) : y;
+          return { tex: `\\lim_{${x.tex} \\to ${to.tex}} ${body.tex}`, mml: row(`<munder><mo>lim</mo>${row(x.mml, "<mo>→</mo>", to.mml)}</munder>`, body.mml), k: "prod" };
+        }
+        break;
       case "integral": if (a.length === 2 || a.length === 4) return this.integral(a); break;
       case "oint": if (a.length === 2) return this.integral(a, true); break;
       default:
