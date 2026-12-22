@@ -38,7 +38,7 @@ export const QUANTITIES_WAVES: Quantity[] = [
     refValues: [],
   },
   {
-    id: "wavelength", name: "Wavelength", symbol: "lambda", si: "m", units: ["m", "cm", "mm", "km", "nm"],
+    id: "wavelength", name: "Wavelength", symbol: "lambda", si: "m", units: ["m", "cm", "mm", "um", "nm", "angstrom", "pm", "fm", "km"],
     plain: "The length of one complete wave: the distance between neighbouring identical points, such as two crests.",
     aka: [],
     otherSymbols: ["λₙ for the wavelength of a standing wave with mode number n"],

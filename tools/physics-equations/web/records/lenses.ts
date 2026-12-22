@@ -1,0 +1,421 @@
+// Mirrors, lenses and optical instruments. Typed from the source in the formula language of ../expr.ts.
+import type { Entry } from "./types.ts";
+import { REREAD_2 } from "./readings.ts";
+
+const UP3 = "https://openstax.org/books/university-physics-volume-3/pages/";
+const S21 = { ref: "openstax-up3", section: "2.1 Images Formed by Plane Mirrors", url: UP3 + "2-1-images-formed-by-plane-mirrors" };
+const S22 = { ref: "openstax-up3", section: "2.2 Spherical Mirrors", url: UP3 + "2-2-spherical-mirrors" };
+const S23 = { ref: "openstax-up3", section: "2.3 Images Formed by Refraction", url: UP3 + "2-3-images-formed-by-refraction" };
+const S24 = { ref: "openstax-up3", section: "2.4 Thin Lenses", url: UP3 + "2-4-thin-lenses" };
+const S25 = { ref: "openstax-up3", section: "2.5 The Eye", url: UP3 + "2-5-the-eye" };
+const S27 = { ref: "openstax-up3", section: "2.7 The Simple Magnifier", url: UP3 + "2-7-the-simple-magnifier" };
+const S28 = { ref: "openstax-up3", section: "2.8 Microscopes and Telescopes", url: UP3 + "2-8-microscopes-and-telescopes" };
+
+const SMALL_ANGLES = "The rays make only small angles with the axis and stay close to it. The source calls this the small-angle (or paraxial) approximation.";
+const MIRROR_SIGNS = "Signs: f is positive for a concave mirror and negative for a convex one. d_i is positive for a real image, in front of the mirror, and negative for a virtual image, behind it.";
+const LENS_SIGNS = "Signs: f is positive for a converging lens and negative for a diverging one. d_i is positive for a real image, on the far side of the lens, and negative for a virtual image, on the same side as the object.";
+const THIN = "The lens is thin: its thickness is much less than the radii of curvature of its faces.";
+const UPRIGHT = "A positive magnification means an upright image, a negative one an upside-down image. If its size is more than 1, the image is larger than the object.";
+const NEAR_MEANING = "distance to the near point: the closest that the eye can see an object clearly. The source takes 25 cm";
+const NEAR_POINT = "The object is compared with how it looks without the lens at the near point of the eye, where it looks largest. The source writes 25 cm in the formula. This entry has a symbol for it, because the near point moves away with age.";
+const SMALL_VIEW = "The angles are small.";
+const NEXT_TO_EYE = "The lens is held close to the eye.";
+const OBJECT = "distance from the object to the";
+const IMAGE_SIGN = "positive for a real image, negative for a virtual one";
+
+export const LENSES: Entry[] = [
+  {
+    id: "plane-mirror-image", name: "Image in a plane mirror", aka: ["image distance of a flat mirror"], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "d_o = -d_i",
+    statement: "In a flat mirror you see yourself as far behind the mirror as you stand in front of it. The minus sign says that the image is on the other side.",
+    symbols: {
+      d_o: { q: "image-distance", meaning: OBJECT + " mirror" },
+      d_i: { q: "image-distance", meaning: "distance from the image to the mirror. It is negative because the image is behind the mirror" },
+    },
+    constants: [],
+    assumptions: ["The mirror is flat.", "The image is virtual: the light only seems to come from it, so it cannot be caught on a screen. It has the same size as the object and is upright."],
+    from: [{ id: "law-of-reflection", how: "Two rays from the object leave the mirror at the angles at which they arrived. Drawn backwards, they meet behind the mirror, and equal triangles show that this point is as far from the mirror as the object." }],
+    derivation: "The source finds the same result from the mirror equation (its equation 2.6), because a flat mirror is like a curved one with an infinite radius.",
+    source: { ...S21, eq: "2.1" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "mirror-focal-length", name: "Focal length of a spherical mirror", aka: [], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "f = R/2",
+    statement: "A curved mirror brings parallel light together at its focal point. For a mirror shaped like a small part of a sphere, that point lies halfway between the mirror and the centre of the sphere.",
+    symbols: {
+      f: { q: "focal-length", meaning: "focal length: the distance from the mirror to its focal point. Positive for a concave mirror, negative for a convex one", unit: "cm" },
+      R: { q: "radius-of-curvature", meaning: "radius of curvature of the mirror: the radius of the sphere that it is a part of. Positive for a concave mirror, negative for a convex one", unit: "cm" },
+    },
+    constants: [],
+    assumptions: [SMALL_ANGLES, "The mirror is small compared with its radius of curvature. In a larger one, rays from the rim cross the axis at other points and the image is blurred (spherical aberration)."],
+    from: [{ id: "law-of-reflection", how: "A ray parallel to the axis is reflected at equal angles. This makes a triangle with two equal sides, and for small angles the ray crosses the axis halfway to the centre of the sphere." }],
+    example: {
+      title: "Radius of a mirror that focuses sunlight 40.0 cm away", where: "Section 2.2, worked example \"Solar Electric Generating System\", part (a)",
+      given: { f: [40.0, "cm"] }, find: "R", answer: [80.0, "cm"], sig: 3,
+    },
+    source: { ...S22, eq: "2.2" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "mirror-equation", name: "Mirror equation", aka: [], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "1/d_o + 1/d_i = 1/f",
+    statement: "It tells where a curved mirror forms the image of an object. An object that is very far away has its image at the focal point.",
+    symbols: {
+      d_o: { q: "image-distance", meaning: OBJECT + " mirror, along the axis", unit: "cm" },
+      d_i: { q: "image-distance", meaning: `distance from the image to the mirror, along the axis: ${IMAGE_SIGN}`, unit: "cm" },
+      f: { q: "focal-length", meaning: "focal length of the mirror: positive for a concave mirror, negative for a convex one", unit: "cm" },
+    },
+    constants: [],
+    assumptions: [SMALL_ANGLES, MIRROR_SIGNS],
+    from: [
+      { id: "law-of-reflection", how: "A ray from the tip of the object to the middle of the mirror, and the line from the tip through the centre of the sphere, each give a pair of triangles. Together they lead to 1/d_o + 1/d_i = 2/R." },
+      { id: "mirror-focal-length", how: "Replace 2/R by 1/f." },
+    ],
+    derivation: "The source derives it for a concave mirror and says that it also holds for a convex one. For a flat mirror the radius is infinite, and the equation becomes d_o = −d_i.",
+    example: {
+      title: "Focal length of the front of an eye, used as a mirror", where: "Section 2.2, worked example \"Image in a Convex Mirror\"",
+      given: { d_o: [12, "cm"], d_i: [-0.384, "cm"] }, find: "f", answer: [-0.40, "cm"], sig: 2,
+      note: "The source first finds the image distance, −0.384 cm, from the magnification.",
+    },
+    source: { ...S22, eq: "2.5" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "linear-magnification", name: "Magnification", aka: ["linear magnification"], kind: "definition", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "m = h_i/h_o",
+    statement: "How many times taller the image is than the object. A minus sign means that the image is upside down.",
+    symbols: {
+      m: { q: "magnification", meaning: "magnification: positive for an upright image, negative for an upside-down one" },
+      h_i: { q: "object-height", meaning: "height of the image: negative if the image is upside down", unit: "cm" },
+      h_o: { q: "object-height", meaning: "height of the object", unit: "cm" },
+    },
+    constants: [],
+    assumptions: ["It holds for mirrors and for lenses.", UPRIGHT],
+    from: [],
+    example: {
+      title: "A 3.0 mm diamond that has to look 15 mm wide", where: "Section 2.7, worked example \"Magnifying a Diamond\", part (a)",
+      given: { h_i: [15, "mm"], h_o: [3.0, "mm"] }, find: "m", answer: [5.0, ""], sig: 2,
+    },
+    source: { ...S22, eq: "2.8" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "mirror-magnification", name: "Magnification of a spherical mirror", aka: [], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "m = -d_i/d_o",
+    statement: "The size of the image in a curved mirror depends only on the two distances. An image twice as far from the mirror as the object is twice as large.",
+    symbols: {
+      m: { q: "magnification", meaning: "magnification: the height of the image divided by the height of the object" },
+      d_i: { q: "image-distance", meaning: `distance from the image to the mirror: ${IMAGE_SIGN}`, unit: "cm" },
+      d_o: { q: "image-distance", meaning: OBJECT + " mirror", unit: "cm" },
+    },
+    constants: [],
+    assumptions: [MIRROR_SIGNS, UPRIGHT],
+    from: [
+      { id: "linear-magnification", how: "The magnification is the ratio of the two heights." },
+      { id: "law-of-reflection", how: "A ray that hits the centre of the mirror leaves at the angle at which it arrived. So the heights are in the same ratio as the distances, with opposite signs." },
+    ],
+    example: {
+      title: "Where the front of an eye forms the image of a lamp 12 cm away", where: "Section 2.2, worked example \"Image in a Convex Mirror\"",
+      given: { m: [0.032, ""], d_o: [12, "cm"] }, find: "d_i", answer: [-0.384, "cm"], sig: 3,
+    },
+    source: { ...S22, eq: "2.9" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "apparent-depth", name: "Apparent depth", aka: [], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "h_i = (n_2/n_1)*h_o",
+    statement: "Things under water look closer to the surface than they are. Seen from straight above, a fish appears at about three quarters of its real depth.",
+    symbols: {
+      h_i: { q: "object-height", meaning: "apparent depth: how far below the surface the object seems to be", min: 0 },
+      n_2: { q: "refractive-index", meaning: "refractive index of the material that the observer is in, such as air", min: 1 },
+      n_1: { q: "refractive-index", meaning: "refractive index of the material that the object is in, such as water", min: 1 },
+      h_o: { q: "object-height", meaning: "real depth of the object below the surface", min: 0 },
+    },
+    constants: [],
+    assumptions: ["The surface is flat.", "The observer looks from straight above, or nearly so, so that the angles are small. Seen at a slant, the apparent depth is different."],
+    from: [{ id: "snells-law", how: "For small angles the sines in the law can be replaced by tangents, which are a sideways distance divided by each depth." }],
+    derivation: "The source leaves the steps as an exercise.",
+    source: { ...S23, eq: "2.10" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "refraction-spherical-surface", name: "Refraction at a spherical surface", aka: ["spherical interface equation"], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "n_1/d_o + n_2/d_i = (n_2 - n_1)/R",
+    statement: "It tells where one curved surface between two materials, such as the front of a glass rod, forms the image of an object. Two such surfaces together make a lens.",
+    symbols: {
+      n_1: { q: "refractive-index", meaning: "refractive index of the material that the object is in", min: 1 },
+      d_o: { q: "image-distance", meaning: OBJECT + " surface", unit: "cm" },
+      n_2: { q: "refractive-index", meaning: "refractive index of the material behind the curved surface", min: 1 },
+      d_i: { q: "image-distance", meaning: "distance from the image to the surface: positive for a real image, on the far side from the object, otherwise negative", unit: "cm" },
+      R: { q: "radius-of-curvature", meaning: "radius of curvature of the surface: positive if it bulges towards the object, otherwise negative", unit: "cm" },
+    },
+    constants: [],
+    assumptions: ["The angles are small, so that the sine and the tangent of each angle are close to the angle itself.", "The second material goes on behind the surface: there is no further surface."],
+    from: [{ id: "snells-law", how: "For small angles the law becomes n₁θ₁ = n₂θ₂. The angles are then written as a height divided by the distances d_o and d_i and by the radius R." }],
+    derivation: "The source derives it for a surface that bulges towards the object and says that it also holds for a hollow one, with the sign of R changed. A very distant object has its image at n₂R/(n₂ − n₁). An object at n₁R/(n₂ − n₁) has its image infinitely far away.",
+    source: { ...S23, eq: "2.11" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "thin-lens-equation", name: "Thin-lens equation", aka: ["lens equation"], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "1/d_o + 1/d_i = 1/f",
+    statement: "It tells where a lens forms the image of an object. The closer the object comes to the focal point, the further away the image is.",
+    symbols: {
+      d_o: { q: "image-distance", meaning: OBJECT + " centre of the lens", unit: "cm" },
+      d_i: { q: "image-distance", meaning: `distance from the image to the centre of the lens: ${IMAGE_SIGN}`, unit: "cm" },
+      f: { q: "focal-length", meaning: "focal length of the lens: positive for a converging lens, negative for a diverging one", unit: "cm" },
+    },
+    constants: [],
+    assumptions: [THIN, LENS_SIGNS],
+    from: [{ id: "refraction-spherical-surface", how: "Used for the two faces of the lens in turn, it shows that 1/d_o + 1/d_i has one fixed value for a given lens. That value is 1/f." }],
+    derivation: "The source says that tracing rays and geometry show the fixed value to be 1/f, and leaves the proof as an exercise. The equation looks the same as the one for mirrors.",
+    example: {
+      title: "Image of an object 50.0 cm from a lens of focal length 10.0 cm", where: "Section 2.4, worked example \"Converging Lens and Different Object Distances\", part (a)",
+      given: { d_o: [50.0, "cm"], f: [10.0, "cm"] }, find: "d_i", answer: [12.5, "cm"], sig: 3,
+    },
+    source: { ...S24, eq: "2.19" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "lens-makers-equation", name: "Lens maker's equation", aka: [], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "1/f = (n_2/n_1 - 1)*(1/R_1 - 1/R_2)",
+    statement: "It gives the focal length of a lens from its shape and its material. More strongly curved faces, or glass with a larger refractive index, make a stronger lens.",
+    symbols: {
+      f: { q: "focal-length", meaning: "focal length of the lens: positive for a converging lens, negative for a diverging one", unit: "cm" },
+      n_2: { q: "refractive-index", meaning: "refractive index of the lens", min: 1 },
+      n_1: { q: "refractive-index", meaning: "refractive index of the material around the lens (1.00 for air)", min: 1 },
+      R_1: { q: "radius-of-curvature", meaning: "radius of curvature of the face nearer to the object: positive if it bulges towards the object, otherwise negative", unit: "cm" },
+      R_2: { q: "radius-of-curvature", meaning: "radius of curvature of the other face: positive if it bulges towards the object, otherwise negative. In a lens that bulges on both sides it is negative", unit: "cm" },
+    },
+    constants: [],
+    assumptions: [THIN, "The same material is on both sides of the lens.", "The angles are small.", "The refractive index changes with colour, so the focal length does too. This gives images coloured edges (chromatic aberration)."],
+    from: [
+      { id: "refraction-spherical-surface", how: "The image made by the first face is the object for the second face. Adding the two equations, and leaving out the thickness of the lens, gives the right-hand side as the value of 1/d_o + 1/d_i." },
+      { id: "thin-lens-equation", how: "The left-hand side, 1/d_o + 1/d_i, is 1/f." },
+    ],
+    simplifications: [
+      {
+        title: "A lens in air", text: "Take the refractive index of the surroundings as 1. The source then writes n for the refractive index of the lens.",
+        set: { n_1: [1, ""] }, result: "1/f = (n_2 - 1)*(1/R_1 - 1/R_2)",
+        ref: "openstax-up3", where: "Section 2.4, equation 2.21",
+      },
+    ],
+    source: { ...S24, eq: "2.20" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "lens-magnification", name: "Magnification of a thin lens", aka: [], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "m = -d_i/d_o",
+    statement: "The size of the image made by a lens depends only on the two distances. An image at half the distance of the object is half as large.",
+    symbols: {
+      m: { q: "magnification", meaning: "magnification: the height of the image divided by the height of the object" },
+      d_i: { q: "image-distance", meaning: `distance from the image to the centre of the lens: ${IMAGE_SIGN}`, unit: "cm" },
+      d_o: { q: "image-distance", meaning: OBJECT + " centre of the lens", unit: "cm" },
+    },
+    constants: [],
+    assumptions: [THIN, LENS_SIGNS, UPRIGHT],
+    from: [{ id: "linear-magnification", how: "The magnification is the ratio of the two heights. Tracing rays through the lens shows that it equals the ratio of the distances, with a minus sign." }],
+    derivation: "The source does not write out the ray tracing. It points out that the result is the same as for mirrors.",
+    example: {
+      title: "Image 12.5 cm behind a lens, of an object 50.0 cm in front of it", where: "Section 2.4, worked example \"Converging Lens and Different Object Distances\", part (a)",
+      given: { d_i: [12.5, "cm"], d_o: [50.0, "cm"] }, find: "m", answer: [-0.250, ""], sig: 3,
+    },
+    source: { ...S24, eq: "2.22" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "optical-power", name: "Optical power", aka: ["power of a lens", "dioptres"], kind: "definition", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "P = 1/f",
+    statement: "Opticians describe glasses by their optical power, in dioptres. A stronger lens has a shorter focal length and a larger power. Glasses for short sight have a negative power.",
+    symbols: {
+      P: { q: "optical-power", meaning: "optical power of the lens: positive for a converging lens, negative for a diverging one" },
+      f: { q: "focal-length", meaning: "focal length of the lens. For a power in dioptres it is in metres" },
+    },
+    constants: [],
+    assumptions: ["One dioptre is one per metre: a lens of 1 dioptre has a focal length of 1 m.", "It has nothing to do with power in watts."],
+    from: [],
+    derivation: "With this definition the source also writes the thin-lens equation as P = 1/d_o + 1/d_i (equation 2.24). It uses this to find the glasses that a short-sighted or long-sighted person needs.",
+    example: {
+      title: "Optical power of the human eye", where: "Section 2.5, worked example \"Effective Focal Length of the Eye\"",
+      given: { f: [0.0169, "m"] }, find: "P", answer: [59, "D"], sig: 2,
+    },
+    source: { ...S25, eq: "2.23" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "combined-optical-power", name: "Optical power of lenses close together", aka: ["combined optical power"], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "P_total = P_1 + P_2 + P_3",
+    statement: "Thin lenses placed close together act like one lens whose optical power is the sum of theirs. This is why adding glasses in front of the eye can correct its power.",
+    symbols: {
+      P_total: { q: "optical-power", meaning: "optical power of all the lenses together" },
+      P_1: { q: "optical-power", meaning: "optical power of the first lens: negative for a diverging lens" },
+      P_2: { q: "optical-power", meaning: "optical power of the second lens" },
+      P_3: { q: "optical-power", meaning: "optical power of the third lens" },
+    },
+    constants: [],
+    assumptions: ["The lenses are close together. The source says that the sum is then approximately right.", "Written here for three lenses. For more, add the power of each. For two, take P₃ as zero."],
+    from: [{ id: "optical-power", how: "The sum is taken over the optical power of each lens, 1/f." }],
+    derivation: "The source states the rule without deriving it.",
+    source: { ...S25, eq: "2.25" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "angular-magnification", name: "Angular magnification", aka: ["magnifying power"], kind: "definition", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "M = theta_image/theta_object",
+    statement: "How large something looks depends on how much of your view it fills, which is an angle. The angular magnification says how many times larger that angle is with a magnifying glass, microscope or telescope than without.",
+    symbols: {
+      M: { q: "magnification", meaning: "angular magnification: negative if the image is upside down" },
+      theta_image: { q: "angle", meaning: "angle that the image fills as seen by the eye", unit: "deg" },
+      theta_object: { q: "angle", meaning: "angle that the object fills when seen without the instrument", unit: "deg" },
+    },
+    constants: [],
+    assumptions: ["For a magnifying glass or a microscope the object without the instrument is at the near point of the eye. For a telescope it is where it is, far away."],
+    from: [],
+    source: { ...S27, eq: "2.26" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "magnifier-magnification", name: "Magnification of a magnifying glass", aka: ["simple magnifier"], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "M = (d_near/L)*(1 + (L - l)/f)",
+    statement: "How much larger things look through a magnifying glass, for any distance of the glass and of the image from the eye. A lens with a shorter focal length magnifies more.",
+    symbols: {
+      M: { q: "magnification", meaning: "angular magnification", min: 0 },
+      d_near: { q: "image-distance", meaning: NEAR_MEANING, unit: "cm", min: 0, exclusiveMin: true },
+      L: { q: "image-distance", meaning: "distance from the eye to the image that the lens makes", unit: "cm", min: 0, exclusiveMin: true },
+      l: { q: "image-distance", meaning: "distance from the eye to the lens, written ℓ in the source", unit: "cm", min: 0 },
+      f: { q: "focal-length", meaning: "focal length of the lens", unit: "cm", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: [NEAR_POINT, "The lens is a converging one, and the object is closer to it than its focal length. The image is then virtual, upright and larger.", SMALL_VIEW],
+    from: [
+      { id: "angular-magnification", how: "For small angles each angle is a height divided by a distance: h_i/L with the lens, and h_o/(25 cm) without it. Their ratio is the magnification." },
+      { id: "lens-magnification", how: "Replace the ratio of the heights, h_i/h_o, by −d_i/d_o." },
+      { id: "thin-lens-equation", how: "Replace 1/d_o by 1/f − 1/d_i. The image is on the same side as the object, so −d_i = L − ℓ." },
+    ],
+    source: { ...S27, eq: "2.29" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "magnifier-image-at-near-point", name: "Largest magnification of a magnifying glass", aka: ["magnifier with the image at the near point"], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "M = 1 + d_near/f",
+    statement: "The most that a magnifying glass can do. You get it by holding the glass right at your eye, with the image as close as you can still see it clearly.",
+    symbols: {
+      M: { q: "magnification", meaning: "angular magnification", min: 1 },
+      d_near: { q: "image-distance", meaning: NEAR_MEANING, unit: "cm", min: 0, exclusiveMin: true },
+      f: { q: "focal-length", meaning: "focal length of the lens", unit: "cm", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: ["The image is at the near point of the eye.", NEXT_TO_EYE, NEAR_POINT, SMALL_VIEW],
+    from: [{ id: "magnifier-magnification", how: "Take the image at the near point, L = 25 cm, and the lens at the eye, ℓ = 0." }],
+    derivation: "With the image at the near point and the lens at the eye, the angular magnification equals the ordinary magnification h_i/h_o (equation 2.31).",
+    example: {
+      title: "Focal length for a magnification of 10", where: "Section 2.7, worked example \"Magnifying a Diamond\", part (b)",
+      given: { M: [10, ""], d_near: [25, "cm"] }, find: "f", answer: [2.8, "cm"], sig: 2,
+    },
+    source: { ...S27, eq: "2.30" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "magnifier-image-at-infinity", name: "Magnification of a magnifying glass for a relaxed eye", aka: ["magnifier with the image at infinity"], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "M = d_near/f",
+    statement: "The magnification when the image is very far away, so that the eye can look at it relaxed. It is smaller by 1 than the largest value, but more comfortable.",
+    symbols: {
+      M: { q: "magnification", meaning: "angular magnification", min: 0 },
+      d_near: { q: "image-distance", meaning: NEAR_MEANING, unit: "cm", min: 0, exclusiveMin: true },
+      f: { q: "focal-length", meaning: "focal length of the lens", unit: "cm", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: ["The image is infinitely far away.", NEAR_POINT, SMALL_VIEW],
+    from: [{ id: "magnifier-magnification", how: "Let the distance L to the image grow without limit." }],
+    derivation: "The source concludes that the magnification of a given lens lies between this value and the one for an image at the near point (equation 2.33).",
+    source: { ...S27, eq: "2.32" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "microscope-magnification", name: "Magnification of a microscope", aka: ["compound microscope"], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "M_net = -(d_i*(f_eye + d_near))/(f_obj*f_eye)",
+    statement: "A microscope magnifies twice. The first lens, near the object, makes an enlarged image, and the second one, at the eye, works as a magnifying glass on that image. The minus sign means that you see things upside down.",
+    symbols: {
+      M_net: { q: "magnification", meaning: "magnification of the whole microscope: negative, because the image is upside down" },
+      d_i: { q: "image-distance", meaning: "distance from the objective (the lens near the object) to the image that it makes", unit: "cm", min: 0, exclusiveMin: true },
+      f_eye: { q: "focal-length", meaning: "focal length of the eyepiece, the lens near the eye", unit: "cm", min: 0, exclusiveMin: true },
+      d_near: { q: "image-distance", meaning: NEAR_MEANING, unit: "cm", min: 0, exclusiveMin: true },
+      f_obj: { q: "focal-length", meaning: "focal length of the objective, the lens near the object", unit: "cm", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: [
+      "The object is only just outside the focal length of the objective, so that its distance is nearly equal to that focal length.",
+      "The final image is at the near point of the eye, which gives the largest magnification.",
+      "Each of the two parts is treated as one thin converging lens.",
+      "The source writes 25 cm for the near point. This entry has a symbol for it.",
+    ],
+    from: [
+      { id: "lens-magnification", how: "The objective magnifies by −d_i/d_o. The object is almost at its focal point, so this is close to −d_i/f_obj." },
+      { id: "magnifier-image-at-near-point", how: "The eyepiece is a magnifying glass for that image and magnifies by 1 + (25 cm)/f_eye. The product of the two is the whole magnification." },
+    ],
+    example: {
+      title: "A microscope with lenses of 6.00 mm and 50.0 mm focal length", where: "Section 2.8, worked example \"Microscope Magnification\"",
+      given: { d_i: [18.6, "cm"], f_eye: [5.00, "cm"], d_near: [25, "cm"], f_obj: [0.600, "cm"] }, find: "M_net", answer: [-186, ""], sig: 3,
+      note: "The source first finds the image distance of the objective, 18.6 cm, from the thin-lens equation.",
+    },
+    source: { ...S28, eq: "2.34" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "microscope-magnification-at-infinity", name: "Magnification of a microscope for a relaxed eye", aka: ["microscope with the image at infinity"], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "M_net = -(L*d_near)/(f_obj*f_eye)",
+    statement: "The magnification of a microscope set so that the eye can look relaxed, as at something far away. Only the focal lengths of the two lenses matter, because makers keep the tube length the same.",
+    symbols: {
+      M_net: { q: "magnification", meaning: "magnification of the whole microscope: negative, because the image is upside down" },
+      L: { q: "image-distance", meaning: "tube length: the distance between the inner focal points of the two lenses. In many microscopes it is 16 cm", unit: "cm", min: 0, exclusiveMin: true },
+      d_near: { q: "image-distance", meaning: NEAR_MEANING, unit: "cm", min: 0, exclusiveMin: true },
+      f_obj: { q: "focal-length", meaning: "focal length of the objective, the lens near the object", unit: "cm", min: 0, exclusiveMin: true },
+      f_eye: { q: "focal-length", meaning: "focal length of the eyepiece, the lens near the eye", unit: "cm", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: ["The final image is infinitely far away.", "The tube is much longer than the focal length of the objective.", SMALL_VIEW, "The source writes 16 cm for the tube length and 25 cm for the near point. This entry has symbols for them."],
+    from: [
+      { id: "lens-magnification", how: "The objective magnifies by −d_i/d_o. In a long tube this is close to −L/f_obj." },
+      { id: "angular-magnification", how: "For the eyepiece, the image that the objective makes fills an angle h/f_eye. At the near point without a lens it would fill h/(25 cm). The ratio is (25 cm)/f_eye." },
+    ],
+    derivation: "The whole magnification is the product of the two. The magnification of the eyepiece is the same as that of a magnifying glass with its image at infinity.",
+    source: { ...S28, eq: "2.38 (repeated as 2.42)" },
+    checks: { reread: REREAD_2 },
+  },
+  {
+    id: "telescope-magnification", name: "Magnification of a telescope", aka: [], kind: "derived", form: "calculable",
+    subject: "optics", topic: "lenses", level: 1,
+    formula: "M = -f_obj/f_eye",
+    statement: "A telescope magnifies most with a long focal length at the front and a short one at the eye. The minus sign means that the image is upside down, which does not matter for looking at stars.",
+    symbols: {
+      M: { q: "magnification", meaning: "angular magnification: negative for an upside-down image" },
+      f_obj: { q: "focal-length", meaning: "focal length of the objective, the lens or mirror that collects the light", min: 0, exclusiveMin: true },
+      f_eye: { q: "focal-length", meaning: "focal length of the eyepiece, the lens near the eye", unit: "cm" },
+    },
+    constants: [],
+    assumptions: ["The object is so far away that its light arrives as parallel rays.", "The focal planes of the two lenses lie on top of each other.", SMALL_VIEW, "It also holds for a telescope with a mirror as its objective."],
+    from: [{ id: "angular-magnification", how: "The objective makes an image of height h in its focal plane. Seen from the objective, the object fills the angle h/f_obj. Seen through the eyepiece, the image fills −h/f_eye. Their ratio is the magnification." }],
+    derivation: "The source adds that a front lens of 1 m with eyepieces of 2.5 cm and 1.25 cm makes objects look 40 times and 80 times closer.",
+    source: { ...S28, eq: "2.40 (repeated as 2.43)" },
+    checks: { reread: REREAD_2 },
+  },
+];

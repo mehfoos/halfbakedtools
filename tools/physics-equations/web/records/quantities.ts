@@ -2,7 +2,7 @@
 import type { Quantity, UnitChoice } from "./types.ts";
 
 const C_LIGHT = 299792458; // m/s, exact (constants.ts)
-const LENGTH_UNITS: UnitChoice[] = ["m", "km", "cm", "mm", "um", "nm", "angstrom", "pm", "fm"];
+const LENGTH_UNITS: UnitChoice[] = ["m", "km", "cm", "mm", "um", "nm", "angstrom", "pm", "fm", "ly", "pc", "Mpc"];
 const SPEED_UNITS: UnitChoice[] = ["m/s", "km/s", "km/h", "km/min", { label: "c", factor: C_LIGHT, note: "as a fraction of the speed of light" }];
 const ENERGY_UNITS: UnitChoice[] = ["J", "kJ", "MJ", "mJ", "uJ", "nJ", "eV", "keV", "MeV", "GeV"];
 
@@ -25,7 +25,7 @@ export const QUANTITIES: Quantity[] = [
     ],
   },
   {
-    id: "time", name: "Time", symbol: "t", si: "s", units: ["s", "ms", "us", "ns", "min", "h", "d"],
+    id: "time", name: "Time", symbol: "t", si: "s", units: ["s", "ms", "us", "ns", "min", "h", "d", "y"],
     plain: "How long has passed since the clock was started.",
     aka: ["elapsed time"],
     otherSymbols: ["Δt for the time between two moments"],
@@ -74,7 +74,7 @@ export const QUANTITIES: Quantity[] = [
     ],
   },
   {
-    id: "momentum", name: "Momentum", symbol: "p", si: "kg*m/s", units: ["kg*m/s", { label: "MeV/c", factor: 1.602176634e-13 / C_LIGHT, note: "1 MeV divided by the speed of light" }],
+    id: "momentum", name: "Momentum", symbol: "p", si: "kg*m/s", units: ["kg*m/s", { label: "MeV/c", factor: 1.602176634e-13 / C_LIGHT, note: "1 MeV divided by the speed of light" }, { label: "GeV/c", factor: 1.602176634e-10 / C_LIGHT, note: "1 GeV divided by the speed of light" }],
     plain: "Mass times velocity. The source quotes Newton's description of it as the \"quantity of motion\".",
     aka: ["linear momentum"],
     otherSymbols: [],

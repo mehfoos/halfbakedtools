@@ -48,5 +48,6 @@ export function plainSym(name: string): string {
   const sub = rest.join("_");
   const h = GREEK[head] ?? head;
   if (!sub) return h;
+  if (sub === "half") return `${h}_½`;
   return /^\d+$/.test(sub) ? h + sub.replace(/\d/g, (d) => SUBS[Number(d)]) : `${h}_${sub}`;
 }

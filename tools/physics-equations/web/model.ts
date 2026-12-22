@@ -4,10 +4,15 @@ import type { Entry, Quantity, Constant, UnitChoice } from "./records.ts";
 import type { Dim, Equation } from "./types.ts";
 import { parseEquation, parseExpr, substitute } from "./expr.ts";
 import { parseUnit, toSI, fromSI, unitLabel } from "./units.ts";
+import { formatNumber } from "./print.ts";
 import { DIMLESS } from "./dim.ts";
 
 const C_LIGHT = 299792458;
 const VELOCITY: Dim = [1, 0, -1, 0, 0, 0, 0];
+
+/** Whether x, in SI units, gives the answer a source prints, to as many figures as it prints. Compared in the source's own unit. */
+export const matchesPrinted = (x: number, [value, unit]: [number, string], sig: number): boolean =>
+  formatNumber(fromSIValue(x, unit), sig) === formatNumber(value, sig);
 
 /** Units the unit parser does not hold: fractions of a constant, and a few names. A quantity offers them as
  *  { label, factor, note } with the label used here. */
@@ -17,6 +22,7 @@ const SPECIAL: Record<string, { factor: number; dim: Dim; label: string }> = {
   e: { factor: 1.602176634e-19, dim: [0, 0, 1, 1, 0, 0, 0], label: "e" },
   "G (gauss)": { factor: 1e-4, dim: [0, 1, -2, -1, 0, 0, 0], label: "G" },
   "MeV/c²": { factor: 1.602176634e-13 / C_LIGHT ** 2, dim: [0, 1, 0, 0, 0, 0, 0], label: "MeV/c²" },
+  "GeV/c": { factor: 1.602176634e-10 / C_LIGHT, dim: [1, 1, -1, 0, 0, 0, 0], label: "GeV/c" },
   "MeV/c": { factor: 1.602176634e-13 / C_LIGHT, dim: [1, 1, -1, 0, 0, 0, 0], label: "MeV/c" },
   Ci: { factor: 3.7e10, dim: [0, 0, -1, 0, 0, 0, 0], label: "Ci" },
 };

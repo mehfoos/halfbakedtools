@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ENTRIES, QUANTITIES, CONSTANTS, FAMILIES, SUBJECTS, byId } from "./records.ts";
-import { calcEquation, arithmeticEquation, symbolDims, toSIValue, depthOf, unitDim, unitKey } from "./model.ts";
+import { calcEquation, arithmeticEquation, symbolDims, fromSIValue, matchesPrinted, toSIValue, depthOf, unitDim, unitKey } from "./model.ts";
 import { readFileSync } from "node:fs";
 import { parseEquation, evaluate, symbolsOf, isEvaluable } from "./expr.ts";
 import { checkEquation } from "./dim.ts";
@@ -84,9 +84,8 @@ test("each source's worked example is reproduced to the figures the source print
     for (const c of e.constants) env[c] = ex.constants?.[c] ?? C[c].value;
     for (const [s, [v, u]] of Object.entries(ex.given)) env[s] = toSIValue(v, u);
     const res = solveFor(arithmeticEquation(e, E), ex.find, env);
-    const want = formatNumber(toSIValue(ex.answer[0], ex.answer[1]), ex.sig);
-    const got = res.roots.map((r) => formatNumber(r.value, ex.sig));
-    assert.ok(got.includes(want), `${e.id}: wanted ${want}, got ${got.join(" or ")}`);
+    const got = res.roots.map((r) => formatNumber(fromSIValue(r.value, ex.answer[1]), ex.sig));
+    assert.ok(res.roots.some((r) => matchesPrinted(r.value, ex.answer, ex.sig)), `${e.id}: wanted ${ex.answer.join(" ")}, got ${got.join(" or ")}`);
   }
   assert.ok(n >= 11);
 });
@@ -99,7 +98,7 @@ test("round trip: solve for each symbol in turn and get the starting number back
     const env: Record<string, number> = {};
     for (const c of e.constants) env[c] = ex.constants?.[c] ?? C[c].value;
     for (const [s, [v, u]] of Object.entries(ex.given)) env[s] = toSIValue(v, u);
-    env[ex.find] = solveFor(eq, ex.find, env).roots.find((r) => formatNumber(r.value, ex.sig) === formatNumber(toSIValue(ex.answer[0], ex.answer[1]), ex.sig))!.value;
+    env[ex.find] = solveFor(eq, ex.find, env).roots.find((r) => matchesPrinted(r.value, ex.answer, ex.sig))!.value;
     for (const s of Object.keys(ex.given)) {
       if (e.symbols[s]?.noSolve) continue;
       const rest = { ...env };

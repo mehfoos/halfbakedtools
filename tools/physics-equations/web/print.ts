@@ -97,6 +97,7 @@ function atomPiece(s: string, base: boolean): Piece {
   if (base && Object.prototype.hasOwnProperty.call(SPECIAL, s)) return SPECIAL[s];
   if (GREEK.has(s)) return { tex: `\\${s}`, mml: `<mi>${GLYPH[s]}</mi>` };
   if (isLetter(s)) return { tex: s, mml: `<mi>${s}</mi>` };
+  if (!base && s === "half") return { tex: "1/2", mml: "<mn>1/2</mn>" }; // a half-life, T_half
   if (!base && /^\d+$/.test(s)) return { tex: s, mml: `<mn>${s}</mn>` };
   return base
     ? { tex: `\\mathrm{${s}}`, mml: `<mi mathvariant="normal">${s}</mi>` }

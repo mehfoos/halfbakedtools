@@ -35,6 +35,8 @@ const UNITS: Record<string, Def> = {
   Bq: si(dimPow(TIME, -1), "Bq"), Gy: si(dimPow(dimDiv(LEN, TIME), 2), "Gy"), Sv: si(dimPow(dimDiv(LEN, TIME), 2), "Sv"),
   y: mk(TIME, 365.25 * 86400, "y", false), t: mk(MASS, 1000, "t", false), eV: mk(JOULE, 1.602176634e-19, "eV", true),
   bar: mk(dimDiv(NEWTON, dimPow(LEN, 2)), 1e5, "bar", true),
+  // 1 parsec is 648000/π astronomical units (IAU 2015 Resolution B2); 1 light-year is the distance light travels in a year of 365.25 days.
+  pc: mk(LEN, (648000 / Math.PI) * 149597870700, "pc", true), ly: mk(LEN, 299792458 * 365.25 * 86400, "ly", false),
   atm: mk(dimDiv(NEWTON, dimPow(LEN, 2)), 101325, "atm", false), au: mk(LEN, 149597870700, "au", false),
 };
 

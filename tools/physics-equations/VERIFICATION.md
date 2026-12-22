@@ -15,9 +15,10 @@ has read the entries line by line.
 | Common values added with them (`quantities-*.ts`) | Read twice | Volume 1, tables and examples named beside each value | 2026-12-22 |
 | 57 entries of the third batch: oscillations, waves, sound, with their common values and the gas constant R | Read twice; corrections below made | Volume 1, chapters 15 to 17, same commit; R: CODATA 2022 `allascii.txt` | 2026-12-22 |
 | 200 entries of the fourth batch: heat, gases, thermodynamics, electric fields, potential, capacitors, circuits, alternating current, magnetism, induction, electromagnetic waves, with their common values | Read twice; corrections below made | *University Physics Volume 2*, chapters 1 to 16, same commit. Figures are not in the text read | 2026-12-22 |
-| Constants added with them: k_B, N_A, σ, e, ε₀, μ₀, h, ħ, the masses of electron, proton and neutron, a₀, μ_B, R∞ | Typed from the file, then compared with it again, value by value | CODATA 2022 `allascii.txt` | 2026-12-22 |
+| 138 entries of the fifth batch: light, photons, quantum mechanics, atoms, molecules, solids, nuclei, particles, cosmology, five more on relativity, with their common values | Read twice; corrections below made | Volume 3, chapters 1 to 11, same commit. Figures are not in the text read | 2026-12-22 |
+| Constants added with the fourth batch: k_B, N_A, σ, e, ε₀, μ₀, h, ħ, the masses of electron, proton and neutron, a₀, μ_B, R∞ | Typed from the file, then compared with it again, value by value | CODATA 2022 `allascii.txt` | 2026-12-22 |
 | Web addresses of the sections cited | All of volume 1 from chapter 3, volume 2 and volume 3 agree with the chapter outlines on openstax.org, read through a page reader; one was wrong (volume 2, 12.5) and is corrected | openstax.org | 2026-12-22 |
-| Every entry against a second, independent source (`second-source.ts`) | 191 agree, 81 only in part, 90 not found; no formula differs, one meaning does (quality of an oscillator) | B. Crowell, *Simple Nature*, LaTeX source of 5 May 2025 | 2026-12-22 |
+| Every entry against a second, independent source (`second-source.ts`) | 247 agree, 118 only in part, 135 not found; no slip in a formula here. Where the two books define or describe something differently, the entry counts as "in part" and its page says how | B. Crowell, *Simple Nature*, LaTeX source of 5 May 2025 | 2026-12-22 |
 | Graph line colours (Okabe-Ito) | All six values agree | R's `colorstuff.R`, commit 03fb944 | 2026-12-21 |
 | Subject colours (ColorBrewer Set3, 12 classes) | All twelve values agree | axismaps/colorbrewer `export/colorbrewer.js` | 2026-12-21 |
 
@@ -114,3 +115,33 @@ wrong sign in a loop equation; 15.4 gives the phase angles of a capacitor and an
 alpha-particle as 6.64 and 6.65 × 10⁻²⁷ kg, and an energy above the limit it states for that machine; 12.2 and 13.2 give μ₀ in T·m/s;
 12.4 says N loops per length for N loops; 13.6 calls 131 V the average, though it is the peak (the average is about 84 V); 16.1 leaves out
 1/ε₀ in a sentence on Gauss's law; 16.4 says energy intensity for energy density.
+
+## Fifth batch (22 Dec 2026)
+
+**Second reading.** Three readers. No formula, sign, factor, equation number or example value was wrong, and nothing was found that
+could mislead. Small corrections: which lines give the mirror equation; "proper time" is not another name for the space-time interval;
+Bohr's rule for angular momentum differs from the later one, not "slightly"; the sign of a stopping potential; Fermi temperatures of
+some metals are above 100,000 K; a rounded value in the example for silver; one problem does write a formula for the dose. Left as they are:
+four optics entries, the orbital angular momentum and a few others are tagged Derived though the source only states them, and their pages say so.
+
+**How the examples are compared.** An answer is now rounded in the unit the source prints. Before, it was rounded after changing it to SI
+units, which could fail a right answer in electronvolts or degrees.
+
+**Where the formula differs from the print, on purpose.** Momentum from a track is written p = eBr; the source's p = 0.3Br holds only in its own
+units. In the Friedmann equation the source leaves out c², so p there is the pressure divided by c², and the page says so. The range of an
+exchanged particle keeps the source's h, though the source works out its number with ħ; the page says so. The half-life uses ln 2 for 0.693.
+
+**Second source.** Of the 138 entries 56 agree, 37 are there only in part and 45 were not found. The model that made the comparison marked five as
+"differs"; the lines were read again and none is a slip here: *Simple Nature* defines the strength of a lens as 1/d_i, not 1/f;
+gives the spin of the electron as ħ/2 (its largest component) and not the size of the whole vector; gives (n + ½)hf where this entry is
+Planck's earlier nhf; gives the average energy of a gas particle as (3/2)kT where OpenStax uses kT as a rough size; and defines the g factor
+in its own way. Two agreements were moved to "in part" (the space-time interval, which it defines with the opposite sign, and the number of electrons in a subshell).
+
+**Slips noticed in volume 3**, none of them copied. Light: 1.5 has 0.3° for 0.6°; 2.2 has a wrong unit of specific heat; 2.4 has |m| > 0 for |m| > 1; equation 2.36
+lacks a minus sign; 4.2 uses β with two meanings; 4.4 calls the 656.3 nm line H-beta (it is H-alpha). Relativity: 5.5 prints 26 m/s for 26 m; 5.7 says in words that the
+wavelength gets shorter where its equation makes it longer. Quantum physics: 6.6 has 7.124 × 10¹⁶ W/m³ where equation 6.11 gives 7.14 × 10¹⁴;
+7.4 prints 1.700 for 3.400 × 10⁻⁶⁸ J; 7.6 has wrong or mislabelled tunnelling probabilities; equation 7.49 lacks L². Atoms: 8.1 has E₀ = −13.6 eV beside
+a formula that has the minus sign already, and h for ħ in a table; 8.2 has 10⁻²⁴ for 10⁻²³ J/T; equation 8.31 lacks a minus sign. Solids: 9.4 prints h for ħ in
+equation 9.26, and 5.56 for 5.86 × 10²⁸; 9.7 divides by 19 where the logarithm is 16.8. Nuclei: 10.2 mixes the mass of a helium atom with that of bare protons (27.3 MeV; about
+28.3 is right); 10.3 has 693 million seconds called years; 10.4 has 0.0005631 for 0.005631 u, and a half-life of uranium-238 that does not fit
+its own decay constant. Particles: 11.4 has 0.543 for 0.540; 11.7 prints Boltzmann's constant with the minus sign of the power missing.

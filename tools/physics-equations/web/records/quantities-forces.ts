@@ -14,7 +14,7 @@ export const QUANTITIES_FORCES: Quantity[] = [
     ],
   },
   {
-    id: "frequency", name: "Frequency", symbol: "f", si: "Hz", units: ["Hz", "kHz", "MHz"],
+    id: "frequency", name: "Frequency", symbol: "f", si: "Hz", units: ["Hz", "kHz", "MHz", "GHz", "THz"],
     plain: "How many complete cycles happen each second.",
     aka: [],
     otherSymbols: [],

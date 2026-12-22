@@ -98,7 +98,7 @@ export function connections(e: Entry): string {
     <div><h3>Follows from</h3>${fromItems.join("")}${inSource}</div>
     <div><h3>Leads to</h3>${toItems.join("") || `<p class="muted">Nothing in this set yet.</p>`}</div>
   </div>
-  ${e.derivation ? `<p class="pe-derivation"><b>How the source gets there:</b> ${esc(e.derivation)} The steps themselves are in ${cite(e.source.ref)}, <a href="${esc(e.source.url)}" target="_blank" rel="noopener">section ${esc(e.source.section)}</a>.</p>` : ""}`;
+  ${e.derivation ? `<p class="pe-derivation"><b>How the source gets there:</b> ${esc(e.derivation)} ${e.kind === "derived" ? "The steps themselves are in" : "Read more in"} ${cite(e.source.ref)}, <a href="${esc(e.source.url)}" target="_blank" rel="noopener">section ${esc(e.source.section)}</a>.</p>` : ""}`;
 }
 
 export const STEP_NAMES = ["Starting points", "One step on", "Two steps on", "Three steps on", "Four steps on", "Five steps on"];

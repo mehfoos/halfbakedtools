@@ -40,7 +40,7 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
 <ToolLayout slug="physics-equations" page="methods">
   <h1>Methods and sources</h1>
   <p>This page says where the equations come from, how the calculator, the graphs and the map work, and what has and has not been checked.</p>
-  <Caveat kind="alpha">The set is still being built: {ENTRIES.length} entries in {new Set(ENTRIES.map((e) => e.subject)).size} subjects. Check a result against the source before you rely on it.</Caveat>
+  <Caveat kind="alpha">The set is still growing: {ENTRIES.length} entries in {new Set(ENTRIES.map((e) => e.subject)).size} subjects. Check a result against the source before you rely on it.</Caveat>
 
   <h2>Inputs and defaults</h2>
   <p>A calculator's fields start empty, except physical constants, which are filled in from CODATA 2022 <Fragment set:html={cite("codata-2022")} /> and can be changed. Each field starts in its SI unit unless its page shows another, and other units can be chosen. "Load the source's example" fills in the numbers of a worked example in the source, including any constant the source rounded. "Common values" fills in one value with its source shown on the quantity's page. Answers show 4 significant figures at first; you can choose from 3 to 10.</p>
@@ -51,7 +51,7 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
   <ul class="prose">
     <li>Mechanics, gravitation, oscillations, waves and sound: <i>University Physics Volume 1</i> <Fragment set:html={cite("openstax-up1")} />.</li>
     <li>Heat, thermodynamics, electricity and magnetism: <i>University Physics Volume 2</i> <Fragment set:html={cite("openstax-up2")} />.</li>
-    <li>Special relativity: <i>University Physics Volume 3</i> <Fragment set:html={cite("openstax-up3")} />.</li>
+    <li>Special relativity, light, quantum physics, atoms, solids, nuclei, particles and cosmology: <i>University Physics Volume 3</i> <Fragment set:html={cite("openstax-up3")} />.</li>
     <li>Constants, and the standard acceleration of gravity: CODATA 2022 <Fragment set:html={cite("codata-2022")} />.</li>
   </ul>
   <p>The formulas, conditions and example numbers are the source's. The explanations are in this tool's own words. The order of topics and the levels ({Object.values(LEVELS).map((l) => l.name.toLowerCase()).join(", ")}) are this tool's own.</p>
@@ -103,17 +103,17 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
     <thead><tr><th scope="col">Check</th><th scope="col">What it means</th><th scope="col" class="num">Pass</th><th scope="col" class="num">Not yet checked</th><th scope="col" class="num">Not confirmed</th><th scope="col" class="num">Does not apply</th></tr></thead>
     <tbody>{tally.map((t) => <tr><th scope="row">{t.name}</th><td>{what[t.name]}</td><td class="num">{t.pass}</td><td class="num">{t.todo}</td><td class="num">{t.gap}</td><td class="num">{t.na}</td></tr>)}</tbody>
   </table></div>
-  <p>The second source is B. Crowell's <em>Simple Nature</em> <Fragment set:html={cite("crowell-sn")} />. The comparison, on 22 December 2026, found no entry whose formula contradicts it. In one case the two books differ on a meaning: where to measure the width behind the <a href={entryUrl("quality-factor")}>quality of an oscillator</a>. {second.pass} of the {ENTRIES.length} equations are stated there too. {second.gap} are there only in part or not at all, and each of their pages says which.</p>
+  <p>The second source is B. Crowell's <em>Simple Nature</em> <Fragment set:html={cite("crowell-sn")} />. The comparison, on 22 December 2026, found no slip in a formula here. In a few places the two books say different things, and those pages say how: where to measure the width behind the <a href={entryUrl("quality-factor")}>quality of an oscillator</a>, what the <a href={entryUrl("optical-power")}>optical power</a> of a lens is, how large the <a href={entryUrl("spin-angular-momentum")}>spin of an electron</a> is, where the <a href={entryUrl("energy-quanta-oscillator")}>energies of an oscillator</a> start, whether the <a href={entryUrl("early-universe-temperature")}>average energy of a particle</a> carries a factor 3/2, and which sign the <a href={entryUrl("spacetime-interval")}>space-time interval</a> has. {second.pass} of the {ENTRIES.length} equations are stated there too. {second.gap} are there only in part or not at all, and each of their pages says which.</p>
   <p>The second readings, on 21 and 22 December 2026, found no wrong formula or example value. They did find two conditions to correct (the formula for gravity from Earth's mass does not hold inside Earth; centripetal acceleration is not limited to constant speed) and several links, notes and wordings. All were corrected. The list is in the tool's <a href="https://github.com/mehfoos/halfbakedtools/blob/main/tools/physics-equations/VERIFICATION.md">verification log</a>.</p>
   <Caveat kind="unverified">Both readings and the comparison with the second source were made by AI models. No person has read the entries against the sources line by line.</Caveat>
 
   <h2>Limitations</h2>
   <ul class="prose">
-    <li>The set covers {SUBJECTS.filter((s) => ENTRIES.some((e) => e.subject === s.id)).map((s) => s.name.toLowerCase()).join("; ")}. It does not have every equation of any of them, and the other areas of physics are still missing.</li>
+    <li>The set covers {SUBJECTS.filter((s) => ENTRIES.some((e) => e.subject === s.id)).map((s) => s.name.toLowerCase()).join("; ")}. It does not have every equation of any of them. Engineering, plasma physics, general relativity beyond a few results, and the physics side of chemistry and biology are still missing.</li>
     <li>A link shows how this source gets to an equation. Other books may take another route.</li>
     <li>Agreement with the source shows that an entry was copied and worked correctly, not that the source is right.</li>
   </ul>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>22 December 2026:</strong> heat and thermodynamics, electricity, circuits and magnetism; oscillations, waves and sound; the rest of mechanics, more of special relativity, and a comparison with a second source.</li><li><strong>21 December 2026:</strong> first version.</li></ul>
+  <ul class="prose small"><li><strong>22 December 2026:</strong> light and optics; quantum, atomic, solid state, nuclear and particle physics; heat and thermodynamics, electricity, circuits and magnetism; oscillations, waves and sound; the rest of mechanics, more of special relativity, and a comparison with a second source.</li><li><strong>21 December 2026:</strong> first version.</li></ul>
 </ToolLayout>

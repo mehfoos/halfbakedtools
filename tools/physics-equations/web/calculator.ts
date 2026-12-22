@@ -2,7 +2,7 @@
 // Records come from the page's own JSON (never records.ts), so a page carries only what it shows.
 import type { Constant, Entry, Family, Quantity } from "./records.ts";
 import type { Equation, Node } from "./types.ts";
-import { arithmeticEquation, calcEquation, fromSIValue, labelOfUnit, toSIValue, unitKey } from "./model.ts";
+import { arithmeticEquation, calcEquation, fromSIValue, labelOfUnit, matchesPrinted, toSIValue, unitKey } from "./model.ts";
 import { evaluate, parseEquation, sym, symbolsOf } from "./expr.ts";
 import { formatNumber, toTeX } from "./print.ts";
 import { esc, numText, parseNum, plainNum, plainSym, printedWithUnit, withUnit } from "./format.ts";
@@ -177,8 +177,7 @@ export function exampleCheck(e: Entry, st: CalcState, comp: Computed): { match: 
     && Object.entries(ex.constants ?? {}).every(([c, v]) => comp.env[c] === v)
     && e.constants.every((c) => ex.constants?.[c] !== undefined || st.consts[c] === undefined);
   if (!same) return null;
-  const want = formatNumber(toSIValue(ex.answer[0], ex.answer[1]), ex.sig);
-  return { match: comp.res.roots.some((r) => formatNumber(r.value, ex.sig) === want) };
+  return { match: comp.res.roots.some((r) => matchesPrinted(r.value, ex.answer, ex.sig)) };
 }
 
 // ---------- curves and the graph ----------

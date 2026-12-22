@@ -25,6 +25,15 @@ import { ALTERNATING_CURRENT } from "./records/alternating-current.ts";
 import { MAGNETISM } from "./records/magnetism.ts";
 import { INDUCTION } from "./records/induction.ts";
 import { EM_WAVES } from "./records/em-waves.ts";
+import { REFLECTION_REFRACTION } from "./records/reflection-refraction.ts";
+import { LENSES } from "./records/lenses.ts";
+import { INTERFERENCE } from "./records/interference.ts";
+import { PHOTONS } from "./records/photons.ts";
+import { QUANTUM_MECHANICS } from "./records/quantum-mechanics.ts";
+import { ATOMS } from "./records/atoms.ts";
+import { MOLECULES_SOLIDS } from "./records/molecules-solids.ts";
+import { NUCLEI } from "./records/nuclei.ts";
+import { PARTICLES } from "./records/particles.ts";
 import { QUANTITIES as QUANTITIES_BASIC } from "./records/quantities.ts";
 import { QUANTITIES_FORCES } from "./records/quantities-forces.ts";
 import { QUANTITIES_ENERGY } from "./records/quantities-energy.ts";
@@ -34,6 +43,8 @@ import { QUANTITIES_WAVES } from "./records/quantities-waves.ts";
 import { QUANTITIES_HEAT } from "./records/quantities-heat.ts";
 import { QUANTITIES_ELECTRIC } from "./records/quantities-electric.ts";
 import { QUANTITIES_MAGNETIC } from "./records/quantities-magnetic.ts";
+import { QUANTITIES_LIGHT } from "./records/quantities-light.ts";
+import { QUANTITIES_QUANTUM } from "./records/quantities-quantum.ts";
 import type { Quantity } from "./records/types.ts";
 
 export type * from "./records/types.ts";
@@ -54,8 +65,9 @@ function secondSource(id: string): Checks {
 export const ENTRIES: Entry[] = [
   ...MECHANICS, ...MOTION, ...FORCES, ...ENERGY, ...COLLISIONS, ...ROTATION, ...ELASTICITY, ...FLUIDS, ...ORBITS, ...OSCILLATIONS, ...WAVES, ...SOUND,
   ...HEAT, ...GASES, ...THERMODYNAMICS, ...ELECTRIC_FIELD, ...ELECTRIC_POTENTIAL, ...CAPACITORS, ...CIRCUITS, ...ALTERNATING_CURRENT, ...MAGNETISM, ...INDUCTION, ...EM_WAVES,
-  ...RELATIVITY,
+  ...REFLECTION_REFRACTION, ...LENSES, ...INTERFERENCE, ...RELATIVITY,
+  ...PHOTONS, ...QUANTUM_MECHANICS, ...ATOMS, ...MOLECULES_SOLIDS, ...NUCLEI, ...PARTICLES,
 ].map((e) => ({ ...e, checks: { ...e.checks, ...secondSource(e.id) } }));
-export const QUANTITIES: Quantity[] = [...QUANTITIES_BASIC, ...QUANTITIES_FORCES, ...QUANTITIES_ENERGY, ...QUANTITIES_ROTATION, ...QUANTITIES_WAVES, ...QUANTITIES_HEAT, ...QUANTITIES_ELECTRIC, ...QUANTITIES_MAGNETIC];
+export const QUANTITIES: Quantity[] = [...QUANTITIES_BASIC, ...QUANTITIES_FORCES, ...QUANTITIES_ENERGY, ...QUANTITIES_ROTATION, ...QUANTITIES_WAVES, ...QUANTITIES_HEAT, ...QUANTITIES_ELECTRIC, ...QUANTITIES_MAGNETIC, ...QUANTITIES_LIGHT, ...QUANTITIES_QUANTUM];
 
 export const byId = <T extends { id: string }>(list: T[]): Record<string, T> => Object.fromEntries(list.map((x) => [x.id, x]));

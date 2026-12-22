@@ -73,3 +73,8 @@ test("half powers, for wave functions", () => {
   assert.equal(parseUnit("m^-1.5").label, "1/√(m³)");
   assert.deepEqual([...parseUnit("m^-0.5").dim], [-0.5, 0, 0, 0, 0, 0, 0]);
 });
+
+test("astronomical lengths: a parsec is 3.26 light-years, as OpenStax volume 3 section 11.6 has it", () => {
+  assert.equal((toSI(1, "pc") / toSI(1, "ly")).toFixed(2), "3.26");
+  assert.ok(Math.abs(toSI(70, "km/s/Mpc") / 2.2685e-18 - 1) < 1e-4);
+});

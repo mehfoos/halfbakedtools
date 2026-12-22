@@ -2,11 +2,10 @@
 // site is built (and by records.test.ts, which stops the build if one fails); the last two are made by a reader and
 // recorded in the entry's "checks".
 import type { Constant, Entry, Family, Quantity } from "./records.ts";
-import { arithmeticEquation, calcEquation, fromSIValue, symbolDims, toSIValue } from "./model.ts";
+import { arithmeticEquation, calcEquation, fromSIValue, matchesPrinted, symbolDims, toSIValue } from "./model.ts";
 import { evaluate, parseEquation } from "./expr.ts";
 import { checkEquation, dimToString } from "./dim.ts";
 import { solveFor } from "./solve.ts";
-import { formatNumber } from "./print.ts";
 import { numText, plainSym, printedWithUnit, withUnit } from "./format.ts";
 
 export type Check = {
@@ -44,8 +43,7 @@ export function checksOf(e: Entry, r: Records): Check[] {
     const eq = arithmeticEquation(e, E), env: Record<string, number> = {};
     for (const c of e.constants) env[c] = ex.constants?.[c] ?? C[c].value;
     for (const [s, [v, u]] of Object.entries(ex.given)) env[s] = toSIValue(v, u);
-    const want = formatNumber(toSIValue(ex.answer[0], ex.answer[1]), ex.sig);
-    const hit = solveFor(eq, ex.find, env).roots.find((x) => formatNumber(x.value, ex.sig) === want);
+    const hit = solveFor(eq, ex.find, env).roots.find((x) => matchesPrinted(x.value, ex.answer, ex.sig));
     const printed = printedWithUnit(ex.answer[0], ex.answer[1], ex.sig);
     out.push({ name: "Source's worked example", state: hit ? "pass" : "fail", text: hit
       ? `This tool works out ${printedWithUnit(fromSIValue(hit.value, ex.answer[1]), ex.answer[1], ex.sig)}. The source prints ${printed} (${ex.where}).`
