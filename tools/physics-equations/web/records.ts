@@ -39,6 +39,7 @@ import { QUANTITIES_FORCES } from "./records/quantities-forces.ts";
 import { QUANTITIES_ENERGY } from "./records/quantities-energy.ts";
 import { QUANTITIES_ROTATION } from "./records/quantities-rotation.ts";
 import { SECOND_AGREES, SECOND_DATE, SECOND_PARTLY, SECOND_REF } from "./records/second-source.ts";
+import { EMPIRICAL_LAWS } from "./records/empirical.ts";
 import { FURTHER, FURTHER_DATE, FURTHER_NAMES } from "./records/further-sources.ts";
 import { QUANTITIES_WAVES } from "./records/quantities-waves.ts";
 import { QUANTITIES_HEAT } from "./records/quantities-heat.ts";
@@ -70,7 +71,7 @@ export const ENTRIES: Entry[] = [
   ...HEAT, ...GASES, ...THERMODYNAMICS, ...ELECTRIC_FIELD, ...ELECTRIC_POTENTIAL, ...CAPACITORS, ...CIRCUITS, ...ALTERNATING_CURRENT, ...MAGNETISM, ...INDUCTION, ...EM_WAVES,
   ...REFLECTION_REFRACTION, ...LENSES, ...INTERFERENCE, ...RELATIVITY,
   ...PHOTONS, ...QUANTUM_MECHANICS, ...ATOMS, ...MOLECULES_SOLIDS, ...NUCLEI, ...PARTICLES,
-].map((e) => ({ ...e, checks: { ...e.checks, ...secondSource(e.id) } }));
+].map((e) => ({ ...e, ...(EMPIRICAL_LAWS[e.id] ? { empirical: EMPIRICAL_LAWS[e.id] } : {}), checks: { ...e.checks, ...secondSource(e.id) } }));
 export const QUANTITIES: Quantity[] = [...QUANTITIES_BASIC, ...QUANTITIES_FORCES, ...QUANTITIES_ENERGY, ...QUANTITIES_ROTATION, ...QUANTITIES_WAVES, ...QUANTITIES_HEAT, ...QUANTITIES_ELECTRIC, ...QUANTITIES_MAGNETIC, ...QUANTITIES_LIGHT, ...QUANTITIES_QUANTUM];
 
 export const byId = <T extends { id: string }>(list: T[]): Record<string, T> => Object.fromEntries(list.map((x) => [x.id, x]));

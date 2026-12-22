@@ -29,6 +29,8 @@ Pure mathematics is left out.
   textbooks (all rights reserved) and NASA's pages (its terms do not let AI output be credited to NASA) may be used as extra sources
   by link only: no copied text or pictures, no saved NCERT copy, and NASA cited as a source that was checked, never as the author of
   our words. None is used yet. Lecture notes that state no licence were set aside.
+- **"Empirical law" tag (owner, 22 Dec 2026):** on the laws that a source calls empirical or says were found from measurements
+  (`empirical.ts`, 17 so far).
 - **Checks:** each entry read against its source twice, the second time by an AI model that had not made the records, and compared
   with a second source (`VERIFICATION.md`). Browser checks were in headless Chrome only; no real phone, Safari, Firefox or screen
   reader (low priority, owner, 22 Dec 2026).
@@ -53,7 +55,7 @@ Pure mathematics is left out.
   `thermodynamics.ts`, `electric-field.ts`, `electric-potential.ts`, `capacitors.ts`, `circuits.ts`, `alternating-current.ts`,
   `magnetism.ts`, `induction.ts`, `em-waves.ts`, `reflection-refraction.ts`, `lenses.ts`, `interference.ts`, `relativity.ts`,
   `photons.ts`, `quantum-mechanics.ts`, `atoms.ts`, `molecules-solids.ts`, `nuclei.ts`, `particles.ts`), `quantities*.ts`,
-  `second-source.ts` and `further-sources.ts` (the second source of each entry), `constants.ts`, `families.ts` (simple and fuller versions compared), `subjects.ts`,
+  `second-source.ts` and `further-sources.ts` (the second source of each entry), `empirical.ts` (which laws are empirical), `constants.ts`, `families.ts` (simple and fuller versions compared), `subjects.ts`,
   `readings.ts` (who read a batch a second time). `web/records.ts` gathers them.
 - Engine, all pure: `expr.ts` (formula language), `units.ts`, `dim.ts` (dimensions), `solve.ts` (rearranging and numeric
   search), `print.ts` (TeX, MathML, numbers), `plot.ts` (graph as SVG), `model.ts` (links, tags, calculator form),

@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { ENTRIES, QUANTITIES, CONSTANTS, FAMILIES, SUBJECTS, byId } from "./records.ts";
 import { calcEquation, arithmeticEquation, symbolDims, fromSIValue, matchesPrinted, toSIValue, depthOf, unitDim, unitKey } from "./model.ts";
 import { readFileSync } from "node:fs";
+import { EMPIRICAL_LAWS } from "./records/empirical.ts";
 import { FURTHER } from "./records/further-sources.ts";
 import { SECOND_AGREES, SECOND_PARTLY } from "./records/second-source.ts";
 import { parseEquation, evaluate, symbolsOf, isEvaluable } from "./expr.ts";
@@ -45,6 +46,10 @@ test("ids are unique and every link resolves", () => {
 test("the lists of second sources name existing entries, each once", () => {
   for (const id of [...Object.keys(SECOND_AGREES), ...Object.keys(SECOND_PARTLY), ...Object.keys(FURTHER)]) assert.ok(E[id], id);
   for (const id of Object.keys(FURTHER)) assert.ok(!SECOND_AGREES[id], `${id}: already has its second source`);
+});
+
+test("every empirical law is a law and names the source that says so", () => {
+  for (const [id, x] of Object.entries(EMPIRICAL_LAWS)) assert.ok(E[id]?.kind === "law" && R[x.ref] && x.where && x.text, id);
 });
 
 test("every symbol in every formula is explained, and nothing unused is listed", () => {

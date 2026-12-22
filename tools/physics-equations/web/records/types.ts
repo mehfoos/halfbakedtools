@@ -87,6 +87,7 @@ export type Entry = {
   simplifications?: Simplification[];
   example?: Example;
   source: { ref: string; section: string; eq: string; url: string };
+  empirical?: { ref: string; where: string; text: string }; // a law that a source says was found from measurements (empirical.ts)
   checks?: Checks; // checks made by a person or an independent reader; the calculated ones run by themselves
 };
 

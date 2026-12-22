@@ -34,7 +34,8 @@ export const formula = (e: Entry, block = false): string => maths(parseEquation(
 /** The kind tag (and "Statement") shown on cards and page heads. */
 export function tags(e: Entry): string {
   const t = tagOf(e, ENTRIES);
-  return `<span class="tag pe-tag-${t.id}">${t.label}</span>` + (e.form === "statement" ? ` <span class="tag pe-tag-plain">Statement</span>` : "");
+  const law = e.empirical && t.id !== "law" ? ` <span class="tag pe-tag-law">Empirical law</span>` : "";
+  return `<span class="tag pe-tag-${t.id}">${t.label}</span>${law}` + (e.form === "statement" ? ` <span class="tag pe-tag-plain">Statement</span>` : "");
 }
 
 export function card(e: Entry, extra = "", attrs = ""): string {
@@ -67,9 +68,10 @@ export function secondNotes(e: Entry): string {
 
 const link = (e: Entry): string => `<a href="${entryUrl(e.id)}">${esc(e.name)}</a>`;
 
-/** The lines under the formula that say which way a general form and its approximation relate. */
+/** The lines under the formula that say where an empirical law comes from, and which way a general form and its approximation relate. */
 export function approxNotes(e: Entry): string {
   const out: string[] = [];
+  if (e.empirical) out.push(`<p class="pe-approx"><b>An empirical law.</b> It was found as a pattern in measurements. ${esc(e.empirical.text)} ${where(e.empirical)}</p>`);
   if (e.approxOf) out.push(`<p class="pe-approx"><b>An approximation.</b> This is what the general form, ${link(E[e.approxOf.id])}, becomes when ${esc(e.approxOf.when)}. ${where(e.approxOf)}</p>`);
   for (const a of approximationsOf(e.id, ENTRIES)) out.push(`<p class="pe-approx"><b>The general form.</b> Its approximation, ${link(a)}, is what this becomes when ${esc(a.approxOf!.when)}. ${where(a.approxOf!)}</p>`);
   return out.join("");

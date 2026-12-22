@@ -39,4 +39,5 @@ textbook: it does not repeat derivations, and it leaves out pure mathematics.
 | 2026-12-22 | Every equation has at least two sources, mixed and matched; also in every future batch | Owner |
 | 2026-12-22 | Non-commercial teaching notes, such as MIT's, may be second sources, cited with their licence. Any other restriction is raised with the owner first | Owner |
 | 2026-12-22 | NCERT's textbooks and NASA's pages may be extra sources by link only, with no copied text or pictures and no saved NCERT copy; NASA is cited as a source that was checked, not as the author of our words | Owner |
+| 2026-12-22 | An "Empirical law" tag. A law has it when a source calls it empirical or says it was found from measurements | Owner; the rule: Claude |
 | 2026-12-22 | All four map views stay for now | Owner |

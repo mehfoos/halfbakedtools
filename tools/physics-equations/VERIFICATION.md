@@ -188,3 +188,11 @@ for a lens in air (TU Delft, section 3.4.4). Differences between sources that a 
 non-commercial licence (MIT OpenCourseWare 185, books on LibreTexts and Stull 31). The owner approved this on 22 December 2026. Only
 facts, formulas and places are used; no text or picture is copied. The Particle Data Group states CC BY 4.0 for its data; no licence was found on its
 review articles.
+
+## Empirical laws (22 Dec 2026)
+
+The word "empirical" and phrases such as "experiments show" were searched for in the OpenStax sections that state the laws and in part of the second sources. A law has the tag
+when a source says it about that law: 17 so far, in `empirical.ts` with the source's place. Not tagged, because nothing found in that search says it:
+drag, Stokes' law, resistivity and temperature, radioactive decay. Moseley's law is called empirical in MIT 3.091SC, but here it is derived from
+Bohr's model, as in OpenStax, so it keeps its own tag. Kirchhoff's rules are not tagged either: OpenStax bases them on the conservation of
+charge and energy.

@@ -13,7 +13,7 @@ const orders = [["fundamentals", "Fundamentals first"], ["subject", "By subject"
 // Each card is in the page once; its data attributes say which groups it belongs to in each order.
 const made = ENTRIES.map((e, n) => {
   const quantities = [...new Set(Object.values(e.symbols).map((s) => s.q))];
-  const search = [e.name, ...e.aka, ...quantities.map((q) => Q[q].name)].join(" · ").toLowerCase();
+  const search = [e.name, ...e.aka, ...(e.empirical ? ["empirical law"] : []), ...quantities.map((q) => Q[q].name)].join(" · ").toLowerCase();
   const from = parentsOf(e).length ? `<span class="pe-card-extra pe-from">From: ${parentsOf(e).map((p) => esc(E[p].name)).join("; ")}</span>` : "";
   const depth = depthOf(e.id, E);
   return { depth, html: card(e, from, ` data-n="${n}" data-fundamentals="${depth}" data-subject="${e.subject}--${e.topic}" data-level="${e.level}" data-quantity="${quantities.join(" ")}" data-search="${esc(search)}"`) };
