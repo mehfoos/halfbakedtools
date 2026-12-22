@@ -339,9 +339,12 @@ const presetText = PRESETS.map((p) => `${p.label} (${p.equipment.map((e) => equi
     hatched, and one that only holds still is outlined with a dashed line and not counted. The same information is given
     in words above the drawing, so the drawing never carries it alone. The shading shows the planner's classification,
     not how hard each muscle works: it is not measured muscle activity (EMG), and it doesn't change with load or effort.
-    The forearms and side deltoids appear in both views; the calves only in the back view. The outlines, shapes and
-    positions are this site's own simplified drawing, not traced from an anatomy figure, and have not been checked
-    against one.
+    The side deltoids appear in both views; every other group is drawn in one. The outlines and shapes are this site's
+    own simplified drawing, not traced from an anatomy figure. The position of each group was compared by eye with the
+    figures in the OpenStax anatomy textbook <Fragment set:html={cite("openstax-ap2e")} /> (Figures 11.15, 11.16, 11.22,
+    11.23, 11.25, 11.29 and 11.32) on 22 December 2026. Sizes and edges are approximate, and some muscles in a group
+    aren't drawn: the brachialis (under the biceps), the brachioradialis (in the forearm), the teres major, and the
+    rhomboids (under the trapezius).
   </p>
 
   <h2>What has been checked</h2>
@@ -384,6 +387,7 @@ const presetText = PRESETS.map((p) => `${p.label} (${p.equipment.map((e) => equi
 
   <h2>Changes</h2>
   <ul class="prose small">
+    <li><strong>22 Dec 2026:</strong> muscle maps checked against the OpenStax anatomy figures and corrected: forearms moved up towards the elbow and drawn only in the front view (the group is the wrist and finger flexors); chest raised to the collarbone; upper back, lats and abs extended; obliques added to the abs; shoulders and thighs reshaped.</li>
     <li><strong>5 Dec 2026:</strong> defaults changed to up to 7 exercises in a suggestion (was 10) and 2 suggestions (was 3); among equally good lists, the one sharing the fewest exercises with earlier suggestions is chosen; front and back muscle maps added under each exercise.</li>
     <li><strong>20 Nov 2026:</strong> shoulders split into front, side and rear (15 muscle groups); only continuous, rhythmic activities count for heart and lungs (kettlebell swings and burpees shown, not counted); a † mark for classifications supported by muscle-growth studies (glutes, hamstrings, calves, push-up chest and triceps, lateral raise side deltoid); hamstrings no longer counted for the hip thrust or glute bridge; exercise names follow the equipment ticked; how-to links added; the WHO and Compendium wording matched to the sources; inputs, the score and a dated list of changes added to this page.</li>
     <li><strong>19 Nov 2026:</strong> where Table 1A classifies an exercise, it is followed for every muscle in its row; sources recorded per muscle; the same group of exercises can be used for different members, so 2 or 3 sets can be reached; the shared-exercise limit loosens 10% at a time; bodyweight exercises a separate option; nothing chosen when the page opens.</li>
