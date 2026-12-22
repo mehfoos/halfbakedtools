@@ -196,3 +196,12 @@ when a source says it about that law: 17 so far, in `empirical.ts` with the sour
 drag, Stokes' law, resistivity and temperature, radioactive decay. Moseley's law is called empirical in MIT 3.091SC, but here it is derived from
 Bohr's model, as in OpenStax, so it keeps its own tag. Kirchhoff's rules are not tagged either: OpenStax bases them on the conservation of
 charge and energy.
+
+## Dimensions and drawings (22 Dec 2026)
+
+A test works out the dimensions of both sides and of every added part of all 546 equations: they agree in each. That the base dimensions and
+the two rules are as described was read in *University Physics* volume 1, section 1.4.
+
+The six first drawings were looked at as stills at phone width, and Play and Pause were tried in headless Chrome. Tests compare the range in
+the projectile drawing with v₀² sin 2θ / g and the angles in the refraction drawing with Snell's law. Nobody but the owner and an AI model has
+looked at them; no physics teacher has reviewed them.

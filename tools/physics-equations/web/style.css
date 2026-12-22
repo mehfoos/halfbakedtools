@@ -132,6 +132,36 @@ details.pe-more { margin: 4px 0 0; }
 }
 @media (prefers-reduced-motion: no-preference) { .pe-card { transition: box-shadow 0.15s ease; } }
 
-/* dimensions */
+/* dimensions, and the drawings on equation pages */
 .pe-dimline { font-size: 1.1rem; }
 .pe-term { white-space: nowrap; }
+.pe-picture { margin: 16px 0; max-width: 520px; }
+.pe-picture svg { display: block; width: 100%; height: auto; border: 1px solid var(--line-soft); border-radius: 4px; background: #fff; }
+.pe-picture figcaption { font-family: var(--sans); font-size: 0.95rem; margin-top: 6px; }
+.pe-picture button { font-size: 0.9rem; padding: 2px 14px; margin-right: 6px; min-width: 5em; }
+.pe-picture text { font: 14px var(--sans); fill: var(--text); }
+.pe-picture .pp-small { font-size: 13px; }
+.pe-picture .pp-i { font-family: var(--serif); font-style: italic; font-size: 1.15em; }
+.pe-picture .pp-g { font-family: var(--serif); font-size: 1.15em; }
+.pe-picture .pp-on { paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.pe-picture :is(line, path, circle, polygon, rect) { fill: none; stroke-linejoin: round; }
+.pe-picture .pp-a { stroke: var(--navy); stroke-width: 2.5; }
+.pe-picture .pp-b { stroke: var(--accent); stroke-width: 2.2; }
+.pe-picture .pp-c { stroke: var(--good); stroke-width: 2.2; }
+.pe-picture .pp-thick { stroke-width: 3.6; }
+.pe-picture .pp-line { stroke: var(--text); stroke-width: 1.5; }
+.pe-picture .pp-thin { stroke: #8a8a8a; stroke-width: 1; }
+.pe-picture .pp-ground { stroke: var(--text); stroke-width: 2.5; }
+.pe-picture .pp-ring { stroke: var(--navy); stroke-width: 1.5; }
+.pe-picture .pp-front { stroke: var(--navy); stroke-width: 1.3; opacity: 0.55; }
+.pe-picture .pp-dash { stroke-dasharray: 7 5; }
+.pe-picture .pp-dots { stroke-dasharray: 2 4; }
+.pe-picture .pp-block { fill: var(--beige-deep); stroke: var(--text); stroke-width: 1.3; }
+.pe-picture .pp-nut { fill: #fff; stroke: var(--text); stroke-width: 1.3; }
+.pe-picture .pp-glass { fill: #e6eef7; }
+.pe-picture .pp-a:is(.pp-full, .pp-head) { fill: var(--navy); }
+.pe-picture .pp-b:is(.pp-full, .pp-head) { fill: var(--accent); }
+.pe-picture .pp-c:is(.pp-full, .pp-head) { fill: var(--good); }
+.pe-picture .pp-line.pp-head { fill: var(--text); }
+.pe-picture .pp-thin.pp-head { fill: #8a8a8a; }
+.pe-picture .pp-head { stroke-width: 1; stroke-dasharray: none; }

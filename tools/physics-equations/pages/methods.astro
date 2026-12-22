@@ -13,6 +13,7 @@ import { depthOf, labelOfUnit, parentsOf, tagOf } from "../web/model.ts";
 import { checksOf } from "../web/checks.ts";
 import { numText } from "../web/format.ts";
 import { NOT_THE_SAME, formula, symHtml, toolUrl, entryUrl } from "../web/render.ts";
+import { PICTURES } from "../web/pictures.ts";
 const { cite } = referencesFor(references);
 // Principle 3 (AGENTS.md): record the method in enough detail for someone to reproduce every result by hand.
 // Counts, constants and check results are read from the records at build time, so this page can't drift from them.
@@ -73,6 +74,9 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
   <p>There is no single equation at the top. The map shows several starting points because that is what the records hold.</p>
   <h3 id="dimensions">Dimensions</h3>
   <p>The dimensions of a quantity say how it is made of mass, length, time, electric current, temperature, amount of substance and luminous intensity <Fragment set:html={cite("openstax-up1")} /> (section 1.4). The site works them out from the units of the symbols each time it is built. The two sides of every equation, and all parts that are added, must agree. This finds many mistakes, such as a missing square. It does not find a wrong number in front, such as 2 for ½. {NOT_THE_SAME}</p>
+  <h3 id="drawings">Drawings</h3>
+  <p>Some pages have a drawing of the idea behind the equation, and some of these move when you press Play. So far there are {PICTURES.length}. All are made for this site and drawn from the formula itself. None is copied from a source. They are not to scale.</p>
+  <Caveat kind="illustration">The drawings show the general idea, usually for one simple case. Use the formula, its conditions and the calculator for results.</Caveat>
   <h3>How entries are linked</h3>
   <p>An entry "follows from" the equations its source uses to derive it, each with a line saying how. The steps of the algebra are not repeated here; the page points to the section of the source that has them. A law can also follow from a more general statement of the same law: the source states Newton's second law for constant mass as the law itself and then shows that the momentum form reduces to it.</p>
   <p>Where a source has a simple and a fuller version of one equation, the fuller one is marked General form and the simple one Approximation, with the condition under which the first becomes the second. The link runs from the general form to the approximation because the general form holds more widely, not because the simple one was discovered or derived that way. For example, <a href={entryUrl(ke.id)}>{ke.name.toLowerCase()}</a> (<Fragment set:html={formula(ke)} />) is a definition in its source, and it is also what <a href={entryUrl(keRel.id)}>{keRel.name.toLowerCase()}</a> becomes at low speed <Fragment set:html={cite("openstax-up3")} />.</p>
@@ -129,5 +133,5 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
   </ul>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>23 December 2026:</strong> dimensions on every equation and quantity page, and equations grouped by dimensions.</li><li><strong>22 December 2026:</strong> light and optics; quantum, atomic, solid state, nuclear and particle physics; heat and thermodynamics, electricity, circuits and magnetism; oscillations, waves and sound; the rest of mechanics, more of special relativity, and a second source for every equation.</li><li><strong>21 December 2026:</strong> first version.</li></ul>
+  <ul class="prose small"><li><strong>23 December 2026:</strong> dimensions on every equation and quantity page, equations grouped by dimensions, and the first drawings.</li><li><strong>22 December 2026:</strong> light and optics; quantum, atomic, solid state, nuclear and particle physics; heat and thermodynamics, electricity, circuits and magnetism; oscillations, waves and sound; the rest of mechanics, more of special relativity, and a second source for every equation.</li><li><strong>21 December 2026:</strong> first version.</li></ul>
 </ToolLayout>

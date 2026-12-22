@@ -41,3 +41,6 @@ textbook: it does not repeat derivations, and it leaves out pure mathematics.
 | 2026-12-22 | NCERT's textbooks and NASA's pages may be extra sources by link only, with no copied text or pictures and no saved NCERT copy; NASA is cited as a source that was checked, not as the author of our words | Owner |
 | 2026-12-22 | An "Empirical law" tag. A law has it when a source calls it empirical or says it was found from measurements | Owner; the rule: Claude |
 | 2026-12-22 | All four map views stay for now | Owner |
+| 2026-12-22 | A Dimensions section on every equation page, and an order of the contents by dimensions, always with the note that equal dimensions do not make two quantities the same | Owner, on a rendered preview |
+| 2026-12-22 | Original drawings on equation pages, drawn from the formula, still until the reader presses Play. Later batches in this style go live once their checks pass | Owner, on a rendered preview |
+| 2026-12-22 | The label "First-pass illustration" is on the methods page, linked from every caption, and not repeated on each page | Claude |

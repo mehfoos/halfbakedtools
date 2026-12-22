@@ -31,15 +31,17 @@ Pure mathematics is left out.
   our words. None is used yet. Lecture notes that state no licence were set aside.
 - **"Empirical law" tag (owner, 22 Dec 2026):** on the laws that a source calls empirical or says were found from measurements
   (`empirical.ts`, 17 so far).
+- **Dimensions and drawings (owner, 22 Dec 2026, on a rendered preview):** each equation page has a Dimensions section, quantity pages
+  list the quantities with the same dimensions, and the contents can be grouped by dimensions; all say that equal dimensions do not make
+  two quantities the same. Six original drawings so far (`pictures.ts`). Later batches of drawings in this style go live by
+  themselves once their checks pass: 0 to 3 for each equation, usually 1, inspired by the sources but never copied.
 - **Checks:** each entry read against its source twice, the second time by an AI model that had not made the records, and compared
   with a second source (`VERIFICATION.md`). Browser checks were in headless Chrome only; no real phone, Safari, Firefox or screen
   reader (low priority, owner, 22 Dec 2026).
 - **Sources:** the owner's copies of the first five sources in `references.json` are filed. Those of the second sources are being
   saved and filed; `pending` marks the ones not saved yet.
 - **Next steps:**
-  1. One preview for the owner's approval: dimensions on each page and in the contents (with a note that equal dimensions need not
-     mean the same quantity, such as torque and energy), and a sample of original drawings or animations, 0 to 3 for each equation,
-     inspired by the sources but never copied.
+  1. More drawings, mechanics first. Look at every one, still and moving, before it goes live.
   2. Other areas, which need new sources; the owner is asked which first: engineering, plasma physics, analytical and statistical
      mechanics, the physics side of chemistry and biology.
   3. The map keeps all four views for now (owner, 22 Dec 2026). With nine subjects it opens grouped by subject.
@@ -57,9 +59,10 @@ Pure mathematics is left out.
   `photons.ts`, `quantum-mechanics.ts`, `atoms.ts`, `molecules-solids.ts`, `nuclei.ts`, `particles.ts`), `quantities*.ts`,
   `second-source.ts` and `further-sources.ts` (the second source of each entry), `empirical.ts` (which laws are empirical), `constants.ts`, `families.ts` (simple and fuller versions compared), `subjects.ts`,
   `readings.ts` (who read a batch a second time). `web/records.ts` gathers them.
-- Engine, all pure: `expr.ts` (formula language), `units.ts`, `dim.ts` (dimensions), `solve.ts` (rearranging and numeric
+- Engine, all pure: `expr.ts` (formula language), `units.ts`, `dim.ts` and `dimensions.ts` (dimensions), `solve.ts` (rearranging and numeric
   search), `print.ts` (TeX, MathML, numbers), `plot.ts` (graph as SVG), `model.ts` (links, tags, calculator form),
   `checks.ts` (the six checks), `format.ts`.
+- Drawings: `pictures.ts` (each drawn by a function of time, for the page and for Play), `pictures-play.ts` (Play and Pause).
 - Pages: `render.ts` (HTML made at build time), `calculator.ts` (calculator and graph in the browser), `style.css`.
 - Map: `mapdata.ts` (what the map needs, made at build time), `maplinks.ts`, `map-page.ts` (view switch, details,
   address), `map-atlas.ts`, `map-steps.ts`, `map-one.ts` (also draws the path on an equation's page), `map-key.ts`,
