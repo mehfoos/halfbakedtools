@@ -14,7 +14,7 @@
       "ownerCopy": [
         {
           "file": "openstax_university-physics-vol-1.pdf",
-          "pending": true
+          "sha256": "93652b69c43197d10dc83438b813b5f7515e61e7ea4336da8636ff902cb4aba8"
         }
       ]
     },
@@ -31,7 +31,7 @@
       "ownerCopy": [
         {
           "file": "nist_codata-2022-allascii.txt",
-          "pending": true
+          "sha256": "77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67"
         }
       ]
     },
@@ -48,7 +48,7 @@
       "ownerCopy": [
         {
           "file": "openstax_university-physics-vol-3.pdf",
-          "pending": true
+          "sha256": "311c6beb70bb9cc6073d40a6085d290a82afde2b38e9aaf672ccb6de0542541b"
         }
       ]
     },
@@ -65,7 +65,7 @@
       "ownerCopy": [
         {
           "file": "r-source_colorstuff-r_03fb944.txt",
-          "pending": true
+          "sha256": "1ed5996914afbe70250cf3cf587b2d723969be2d6e29e9beea08f78851f2e945"
         }
       ]
     },
@@ -82,7 +82,7 @@
       "ownerCopy": [
         {
           "file": "colorbrewer_colorbrewer-js.txt",
-          "pending": true
+          "sha256": "9b80441360d0c919bc23f9264a5ff0093a849c3437c6b940a727acf281d6706c"
         }
       ]
     }
