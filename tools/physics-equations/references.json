@@ -711,19 +711,19 @@
       "ownerCopy": [
         {
           "file": "raymond_radically-modern-vol-1_section-1-6.pdf",
-          "sha256": "c1902f99e281c2671ab5c8e2c7516c3f932c1a1f058d35c02a47d20b86e08c84"
+          "pending": true
         },
         {
           "file": "raymond_radically-modern-vol-1_section-1-7.pdf",
-          "sha256": "977f490d96ae9de8fba9e8d999670ed743322b46142110535885cb74264cd60f"
+          "pending": true
         },
         {
           "file": "raymond_radically-modern-vol-1_section-5-4.pdf",
-          "sha256": "9e2c7474dc4f275bc1841c477b2da238a71834ae7fcccb73f80b221efa4a51e7"
+          "pending": true
         },
         {
           "file": "raymond_radically-modern-vol-1_section-6-5.pdf",
-          "sha256": "149188d474e916ad5876048cd3560d856cab0e91a6701281c209c22e91c1907c"
+          "pending": true
         }
       ]
     },
@@ -848,23 +848,23 @@
       "ownerCopy": [
         {
           "file": "tatum_stellar-atmospheres_section-2-5.pdf",
-          "sha256": "98b7a30119b55959a1278ad1113a62458ad11e4210bd2c7b0dbcdcca937034c3"
+          "pending": true
         },
         {
           "file": "tatum_stellar-atmospheres_section-2-6.pdf",
-          "sha256": "0bfaeefbaf79b5d215398820d88a26e5c1d029545b656a4c137d2377c19e4283"
+          "pending": true
         },
         {
           "file": "tatum_stellar-atmospheres_section-7-21.pdf",
-          "sha256": "e0c9e68ee96b2b0de6832cd4ce0c6dc623af7f51e9e801ae49f3ccf5ba86e192"
+          "pending": true
         },
         {
           "file": "tatum_stellar-atmospheres_section-7-4.pdf",
-          "sha256": "2b320da2d2cdec7cbab43f405b89797596188f6b6e715947938028ba929429d0"
+          "pending": true
         },
         {
           "file": "tatum_stellar-atmospheres_section-7-9.pdf",
-          "sha256": "8e3e9441b70d568a930004f5c07fa6b587168845025d581d277e6efeb1ae8884"
+          "pending": true
         }
       ]
     },
@@ -881,15 +881,15 @@
       "ownerCopy": [
         {
           "file": "martin_building-models_section-14-5.pdf",
-          "sha256": "a3dc6061dd7fbac2c9cd7cde5aa74fb7c0678251a7c7817333f279b17c7da9cb"
+          "pending": true
         },
         {
           "file": "martin_building-models_section-21-5.pdf",
-          "sha256": "626a667430189aa035ae7077c1174d577315666d56872efcb2a87479bf987c41"
+          "pending": true
         },
         {
           "file": "martin_building-models_section-8-1.pdf",
-          "sha256": "33ce4ef1832e3f4351a9f5e2edd037277db341221847c1def06d61416e8b623e"
+          "pending": true
         }
       ]
     },
@@ -906,7 +906,7 @@
       "ownerCopy": [
         {
           "file": "gea-banacloche_classical-mechanics_section-1-2.pdf",
-          "sha256": "5ad165887da654870d7bfb304f796eb979194e1d3b6b1497fa5c78b705a721bd"
+          "pending": true
         },
         {
           "file": "gea-banacloche_classical-mechanics_section-8-2.pdf",
@@ -914,11 +914,11 @@
         },
         {
           "file": "gea-banacloche_classical-mechanics_section-8-7.pdf",
-          "sha256": "acaaf5a19c6b968125fed6b2024cf551f2962bef1c4dda600c0111e01552bfe6"
+          "pending": true
         },
         {
           "file": "gea-banacloche_classical-mechanics_section-9-6.pdf",
-          "sha256": "8a06f48889ac77549f59c80bf253f04ee6b16229fc34e7b0ab5a66d8810c0ad5"
+          "pending": true
         }
       ]
     },
@@ -935,7 +935,7 @@
       "ownerCopy": [
         {
           "file": "ellingson_electromagnetics-i_section-7-14.pdf",
-          "sha256": "4564f554132f35f0892fb3d933af8efb3d7a32a34ae6a9c8fbddeda6a84f5f7a"
+          "pending": true
         }
       ]
     },
@@ -952,15 +952,15 @@
       "ownerCopy": [
         {
           "file": "coble_big-ideas-in-cosmology_section-11-3.pdf",
-          "sha256": "26da6de971533c1512761dca87ee3bfdf57946cffdbee2b7b5cf0e075d73ba72"
+          "pending": true
         },
         {
           "file": "coble_big-ideas-in-cosmology_section-11-4.pdf",
-          "sha256": "c3888a3c0bb655e2f05172881d91799cbdf33e14855e9d9a6a46ad1821fad4b4"
+          "pending": true
         },
         {
           "file": "coble_big-ideas-in-cosmology_section-3-1.pdf",
-          "sha256": "ce42729ad5eca6c182bd7fce91826758e3f4644ec5c5fbb4d5c9d3a321193221"
+          "pending": true
         }
       ]
     },
@@ -977,7 +977,7 @@
       "ownerCopy": [
         {
           "file": "crowell_general-relativity_section-4-2.pdf",
-          "sha256": "9a8c86a9f82de1af1c0d0afed099d85467827abc156c6d7d5a1f8ee00b94ca1e"
+          "pending": true
         }
       ]
     },
@@ -994,7 +994,7 @@
       "ownerCopy": [
         {
           "file": "walet_nuclear-and-particle-physics_section-2-1.pdf",
-          "sha256": "d8808a3617cee7e065833c3fa93be86b64b81f1b2572a1cf2741e68134cc2102"
+          "pending": true
         }
       ]
     },
@@ -1096,7 +1096,7 @@
       "ownerCopy": [
         {
           "file": "nist_hall-effect.html",
-          "sha256": "8a0b01886afca817f9245a7c50b2a8039eb49da425981ea763a6ed4866a6dab1"
+          "pending": true
         }
       ]
     },
