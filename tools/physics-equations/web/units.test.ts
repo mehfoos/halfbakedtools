@@ -67,3 +67,9 @@ test("round trips", () => {
     near(fromSI(toSI(12.5, u), u), 12.5);
   }
 });
+
+test("half powers, for wave functions", () => {
+  assert.equal(parseUnit("m^-0.5").label, "1/√m");
+  assert.equal(parseUnit("m^-1.5").label, "1/√(m³)");
+  assert.deepEqual([...parseUnit("m^-0.5").dim], [-0.5, 0, 0, 0, 0, 0, 0]);
+});

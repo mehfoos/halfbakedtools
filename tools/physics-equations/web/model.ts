@@ -9,9 +9,16 @@ import { DIMLESS } from "./dim.ts";
 const C_LIGHT = 299792458;
 const VELOCITY: Dim = [1, 0, -1, 0, 0, 0, 0];
 
-/** Units written as a fraction of a constant, which the unit parser does not hold. */
+/** Units the unit parser does not hold: fractions of a constant, and a few names. A quantity offers them as
+ *  { label, factor, note } with the label used here. */
 const SPECIAL: Record<string, { factor: number; dim: Dim; label: string }> = {
   c: { factor: C_LIGHT, dim: VELOCITY, label: "c" },
+  "°C": { factor: 1, dim: [0, 0, 0, 0, 1, 0, 0], label: "°C" }, // a difference of temperature
+  e: { factor: 1.602176634e-19, dim: [0, 0, 1, 1, 0, 0, 0], label: "e" },
+  "G (gauss)": { factor: 1e-4, dim: [0, 1, -2, -1, 0, 0, 0], label: "G" },
+  "MeV/c²": { factor: 1.602176634e-13 / C_LIGHT ** 2, dim: [0, 1, 0, 0, 0, 0, 0], label: "MeV/c²" },
+  "MeV/c": { factor: 1.602176634e-13 / C_LIGHT, dim: [1, 1, -1, 0, 0, 0, 0], label: "MeV/c" },
+  Ci: { factor: 3.7e10, dim: [0, 0, -1, 0, 0, 0, 0], label: "Ci" },
 };
 
 export const unitDim = (u: string): Dim => (u === "" ? DIMLESS : SPECIAL[u] ? SPECIAL[u].dim : parseUnit(u).dim);

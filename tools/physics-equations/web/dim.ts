@@ -111,10 +111,12 @@ function callDim(n: Extract<Node, { t: "call" }>, dims: Record<string, Dim>): Di
     case "sqrt": return dimPow(first, 0.5);
     case "deriv2":
     case "pderiv2": return dimDiv(first, dimPow(a[1] ?? DIMLESS, 2));
+    case "pderiv":
     case "deriv": return dimDiv(first, a[1] ?? DIMLESS);
     case "unit": return DIMLESS;
     case "dot":
-    case "cross": return dimMul(first, a[1] ?? DIMLESS);
+    case "cross":
+    case "oint": return dimMul(first, a[1] ?? DIMLESS);
     case "integral": {
       if (a.length === 4) {
         for (const lim of [a[2], a[3]]) {
@@ -127,7 +129,7 @@ function callDim(n: Extract<Node, { t: "call" }>, dims: Record<string, Dim>): Di
       }
       return dimMul(first, a[1] ?? DIMLESS);
     }
-    default: return first; // abs, diff, vec, mag
+    default: return first; // abs, diff, vec, mag, mean
   }
 }
 

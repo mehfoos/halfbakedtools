@@ -189,3 +189,12 @@ test("second derivatives, ordinary and partial, and primes", () => {
   assert.equal(symbolTeX("u_prime"), "u'");
   for (const s of ["deriv2(x, t)", "pderiv2(y, t)", "u_prime + v_a_prime"]) assert.ok(wellFormed(toMathML(parseExpr(s))), s);
 });
+
+test("signs for fields, circuits and averages", () => {
+  assert.equal(symbolTeX("emf_0"), "\\mathcal{E}_{0}");
+  assert.equal(symbolTeX("hbar"), "\\hbar");
+  assert.equal(ex("oint(vec(E), vec(A))"), "\\oint \\vec{E} \\cdot \\mathrm{d}\\vec{A}");
+  assert.equal(ex("mean(v^2)"), "\\overline{v^{2}}");
+  assert.equal(ex("pderiv(V, x)"), "\\frac{\\partial V}{\\partial x}");
+  assert.equal(eq("Delta_S >= 0"), "\\Delta S \\ge 0");
+});

@@ -2,9 +2,9 @@
 import type { Quantity, UnitChoice } from "./types.ts";
 
 const C_LIGHT = 299792458; // m/s, exact (constants.ts)
-const LENGTH_UNITS: UnitChoice[] = ["m", "km", "cm", "mm"];
+const LENGTH_UNITS: UnitChoice[] = ["m", "km", "cm", "mm", "um", "nm", "angstrom", "pm", "fm"];
 const SPEED_UNITS: UnitChoice[] = ["m/s", "km/s", "km/h", "km/min", { label: "c", factor: C_LIGHT, note: "as a fraction of the speed of light" }];
-const ENERGY_UNITS: UnitChoice[] = ["J", "kJ", "MJ", "eV", "keV", "MeV"];
+const ENERGY_UNITS: UnitChoice[] = ["J", "kJ", "MJ", "mJ", "uJ", "nJ", "eV", "keV", "MeV", "GeV"];
 
 export const QUANTITIES: Quantity[] = [
   {
@@ -25,7 +25,7 @@ export const QUANTITIES: Quantity[] = [
     ],
   },
   {
-    id: "time", name: "Time", symbol: "t", si: "s", units: ["s", "ms", "min", "h"],
+    id: "time", name: "Time", symbol: "t", si: "s", units: ["s", "ms", "us", "ns", "min", "h", "d"],
     plain: "How long has passed since the clock was started.",
     aka: ["elapsed time"],
     otherSymbols: ["Δt for the time between two moments"],
@@ -62,7 +62,7 @@ export const QUANTITIES: Quantity[] = [
     ],
   },
   {
-    id: "mass", name: "Mass", symbol: "m", si: "kg", units: ["kg", "g", "t"],
+    id: "mass", name: "Mass", symbol: "m", si: "kg", units: ["kg", "g", "t", "u", { label: "MeV/c²", factor: 1.602176634e-13 / C_LIGHT ** 2, note: "the mass whose rest energy is 1 MeV" }],
     plain: "How much matter an object has. It measures how hard the object is to speed up or slow down, and it is the same wherever the object is.",
     aka: ["inertia (what mass measures)"],
     otherSymbols: ["M for the mass of a large body such as a planet", "M_E for the mass of Earth"],
@@ -74,14 +74,14 @@ export const QUANTITIES: Quantity[] = [
     ],
   },
   {
-    id: "momentum", name: "Momentum", symbol: "p", si: "kg*m/s", units: ["kg*m/s"],
+    id: "momentum", name: "Momentum", symbol: "p", si: "kg*m/s", units: ["kg*m/s", { label: "MeV/c", factor: 1.602176634e-13 / C_LIGHT, note: "1 MeV divided by the speed of light" }],
     plain: "Mass times velocity. The source quotes Newton's description of it as the \"quantity of motion\".",
     aka: ["linear momentum"],
     otherSymbols: [],
     refValues: [],
   },
   {
-    id: "force", name: "Force", symbol: "F", si: "N", units: ["N", "kN", "MN", "mN"],
+    id: "force", name: "Force", symbol: "F", si: "N", units: ["N", "kN", "MN", "mN", "uN"],
     plain: "A push or a pull. One newton is one kilogram metre per second squared.",
     aka: ["weight, for the force of gravity on an object"],
     otherSymbols: ["F_net for the sum of all forces on an object", "w for weight"],

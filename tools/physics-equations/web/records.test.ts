@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ENTRIES, QUANTITIES, CONSTANTS, FAMILIES, SUBJECTS, byId } from "./records.ts";
-import { calcEquation, arithmeticEquation, symbolDims, toSIValue, depthOf, unitDim } from "./model.ts";
+import { calcEquation, arithmeticEquation, symbolDims, toSIValue, depthOf, unitDim, unitKey } from "./model.ts";
 import { readFileSync } from "node:fs";
 import { parseEquation, evaluate, symbolsOf, isEvaluable } from "./expr.ts";
 import { checkEquation } from "./dim.ts";
@@ -169,4 +169,12 @@ test("reference values and unit choices are in units of the right kind", () => {
     for (const v of q.refValues) assert.deepEqual(unitDim(v.unit), d, `${q.id}: ${v.label}`);
   }
   for (const c of CONSTANTS) assert.ok(unitDim(c.unit));
+});
+
+test("every unit offered for a quantity can be converted and has the quantity's dimension", () => {
+  for (const q of QUANTITIES) for (const u of q.units) {
+    const k = unitKey(u);
+    assert.deepEqual([...unitDim(k)], [...unitDim(q.si)], `${q.id}: ${k}`);
+    if (typeof u !== "string") assert.ok(Math.abs(toSIValue(1, k) / u.factor - 1) < 1e-12, `${q.id}: ${k}`);
+  }
 });

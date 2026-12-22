@@ -133,8 +133,10 @@ export const SOUND: Entry[] = [
       { id: "newton-second-law-constant-mass", how: "The difference in pressure between the two sides of the volume gives the net force on the gas in it, which equals its mass times its acceleration." },
       { id: "pressure", how: "The force on each side of the volume is pressure times area." },
       { id: "density", how: "The mass of the gas in the volume is its density times the volume." },
+      { id: "adiabatic-pressure-volume", how: "With no flow of heat, pV^γ stays constant. This gives how the pressure changes with the density: dp/dρ = γp/ρ." },
+      { id: "ideal-gas-law", how: "It replaces p/ρ by RT/M." },
     ],
-    derivation: "These steps give v = √(dp/dρ). With no flow of heat, pressure × volume to the power γ stays constant, so dp/dρ = γp/ρ. The ideal gas law then replaces p/ρ by RT/M. Neither of these two laws has an entry of its own in this set.",
+    derivation: "These steps give v = √(dp/dρ). With no flow of heat, pressure × volume to the power γ stays constant, so dp/dρ = γp/ρ. The ideal gas law then replaces p/ρ by RT/M.",
     example: {
       title: "Speed of sound in air at 20 °C (293 K)", where: "Section 17.2, text under \"Derivation of the Speed of Sound in Air\"",
       given: { gamma: [1.4, ""], T: [293, "K"], M: [0.02897, "kg/mol"] }, constants: { R: 8.31 }, find: "v", answer: [343, "m/s"], sig: 3,

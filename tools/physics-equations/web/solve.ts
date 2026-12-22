@@ -424,6 +424,8 @@ function whyNotReal(n: Node, env: Record<string, number>): string {
 }
 
 const DEFAULT_RANGES: [number, number][] = [[-1e12, -1e-12], [1e-12, 1e12]];
+// Atoms and galaxies lie outside those. Searched only when the first ranges hold no answer.
+const WIDE_RANGES: [number, number][] = [[-1e45, -1e12], [-1e-12, -1e-45], [1e-45, 1e-12], [1e12, 1e45]];
 
 export function solveFor(eq: Equation, unknown: string, env: Record<string, number>, opts: SolveOpts = {}): SolveResult {
   for (const s of symbolsOf(eq)) {
@@ -472,12 +474,16 @@ export function solveFor(eq: Equation, unknown: string, env: Record<string, numb
   if (found.length === 0 && evaluable) {
     method = "numeric";
     const lo = opts.min ?? -Infinity, hi = opts.max ?? Infinity;
-    searched = opts.numericRange ? [opts.numericRange]
-      : DEFAULT_RANGES.map(([a, b]): [number, number] => [Math.max(a, lo), Math.min(b, hi)]).filter(([a, b]) => a <= b);
-    const xs: number[] = [];
-    for (const [a, b] of searched) {
+    const within = (ranges: [number, number][]) => ranges.map(([a, b]): [number, number] => [Math.max(a, lo), Math.min(b, hi)]).filter(([a, b]) => a <= b);
+    const search = (ranges: [number, number][]): number[] => ranges.flatMap(([a, b]) => {
       const log = a * b > 0 && Math.max(Math.abs(a), Math.abs(b)) / Math.min(Math.abs(a), Math.abs(b)) >= 1e3;
-      xs.push(...findRoots(f, a, b, { log }));
+      return findRoots(f, a, b, { log });
+    });
+    searched = opts.numericRange ? [opts.numericRange] : within(DEFAULT_RANGES);
+    const xs = search(searched);
+    if (xs.length === 0 && !opts.numericRange) {
+      const wide = search(within(WIDE_RANGES)).filter(balances);
+      if (wide.length <= 3) xs.push(...wide); // more than that is rounding, not answers
     }
     if (!opts.numericRange && lo <= 0 && hi >= 0 && balances(0)) xs.push(0);
     found = xs.map((value) => ({ value, method: "numeric" as const }));

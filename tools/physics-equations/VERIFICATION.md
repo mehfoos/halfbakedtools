@@ -14,7 +14,10 @@ has read the entries line by line.
 | 85 entries of the second batch: motion, forces, orbits, energy, collisions, rotation, elasticity, fluids, relativity | Read twice; corrections below made | Volume 1, chapters 3 to 14, and volume 3, sections 5.3 to 5.9, same commit. Figures are not in the text read, except that for the solid sphere's moment of inertia, which the first reader looked at | 2026-12-22 |
 | Common values added with them (`quantities-*.ts`) | Read twice | Volume 1, tables and examples named beside each value | 2026-12-22 |
 | 57 entries of the third batch: oscillations, waves, sound, with their common values and the gas constant R | Read twice; corrections below made | Volume 1, chapters 15 to 17, same commit; R: CODATA 2022 `allascii.txt` | 2026-12-22 |
-| Every entry against a second, independent source (`second-source.ts`) | 83 agree, 40 only in part, 39 not found; no formula differs, one meaning does (quality of an oscillator) | B. Crowell, *Simple Nature*, LaTeX source of 5 May 2025 | 2026-12-22 |
+| 200 entries of the fourth batch: heat, gases, thermodynamics, electric fields, potential, capacitors, circuits, alternating current, magnetism, induction, electromagnetic waves, with their common values | Read twice; corrections below made | *University Physics Volume 2*, chapters 1 to 16, same commit. Figures are not in the text read | 2026-12-22 |
+| Constants added with them: k_B, N_A, σ, e, ε₀, μ₀, h, ħ, the masses of electron, proton and neutron, a₀, μ_B, R∞ | Typed from the file, then compared with it again, value by value | CODATA 2022 `allascii.txt` | 2026-12-22 |
+| Web addresses of the sections cited | All of volume 1 from chapter 3, volume 2 and volume 3 agree with the chapter outlines on openstax.org, read through a page reader; one was wrong (volume 2, 12.5) and is corrected | openstax.org | 2026-12-22 |
+| Every entry against a second, independent source (`second-source.ts`) | 191 agree, 81 only in part, 90 not found; no formula differs, one meaning does (quality of an oscillator) | B. Crowell, *Simple Nature*, LaTeX source of 5 May 2025 | 2026-12-22 |
 | Graph line colours (Okabe-Ito) | All six values agree | R's `colorstuff.R`, commit 03fb944 | 2026-12-21 |
 | Subject colours (ColorBrewer Set3, 12 classes) | All twelve values agree | axismaps/colorbrewer `export/colorbrewer.js` | 2026-12-21 |
 
@@ -85,3 +88,29 @@ and as a sine in the text; 16.2 puts crests at nπ + π/2 for every n, which inc
 also holds for a spherical one, against its own equation 16.12; 16.6 gives antinodes of ±A in a caption where the text has
 ±2A, and 42.87 Hz where its numbers give 42.86; 17.8 prints a largest displacement of 104.39 μm that should be about 104 nm,
 and angles of 30.02° and 56.47° where they give 30.00° and 56.44°.
+
+## Fourth batch (22 Dec 2026)
+
+**Second reading.** Four readers. No formula, sign, factor, equation number or example value was wrong. Two sentences could
+mislead and were corrected: squeezing a gas into half the space doubles its pressure only at the same temperature; and
+Coulomb's law credited the source with a remark on the surroundings of the charges that it does not make. Also corrected: the
+heat of vaporisation of water is about 8 % larger at body temperature than at 100 °C (the source says 10 %, against its own numbers);
+thermal expansion of a volume is now tagged Law; what pulls a dielectric into a capacitor; how the source proves the
+energy density of a field; which end of a solenoid each angle belongs to; what the minus sign in Faraday's law opposes; the
+address of section 12.5; the labels of four common values. Left as it is: the source prints the change of resistivity with
+temperature with "≈"; the entry has "=" and its page says so.
+
+**Second source.** Of the 200 entries 108 agree, 41 are there only in part and 51 were not found. The book writes Coulomb's k and k/c²
+where these entries have 1/(4πε₀) and μ₀/4π; that counts as renaming. The first reader's list of agreements was looked over by a second
+model, which opened the book at the lines of the doubtful ones.
+
+**Slips noticed in volume 2**, none of them copied. Chapter 1: 1.3 has a garbled answer on the pressure of ice; 1.5 gives the
+latent heat of melting ice as 333, 334 and 335 kJ/kg, and the heat of vaporisation at body temperature as 2428 and 2430;
+1.6 prints 86.400 s for 86,400 s and A_final for A_initial. Chapter 2: 2.1 uses 1.00 × 10⁵ Pa for 1.00 atm; 2.4 has 31.4 for
+34.1 g/mol for hydrogen sulphide. Chapter 3: an answer in 3.6 gives γ = 0.713. Chapter 4: 4.5 has Q_h = eW for W/e; 4.6 has the sign of the first
+law reversed for the Stirling engine. Electricity: 6.3 prints Rσ₀ for 2πRσ₀; 9.2 says charge density for current density; 10.1 prints
+11.90 and 11.88 V, and 10.2 prints 5.10 and 5.11 Ω, for the same thing; 10.3 loses a factor R in the text on batteries in parallel, and has a
+wrong sign in a loop equation; 15.4 gives the phase angles of a capacitor and an inductor with the opposite sign to the one 15.3 works with. Magnetism: 11.7 has the mass of an
+alpha-particle as 6.64 and 6.65 × 10⁻²⁷ kg, and an energy above the limit it states for that machine; 12.2 and 13.2 give μ₀ in T·m/s;
+12.4 says N loops per length for N loops; 13.6 calls 131 V the average, though it is the peak (the average is about 84 V); 16.1 leaves out
+1/ε₀ in a sentence on Gauss's law; 16.4 says energy intensity for energy density.

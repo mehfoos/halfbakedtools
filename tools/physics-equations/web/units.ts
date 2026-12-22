@@ -30,8 +30,10 @@ const UNITS: Record<string, Def> = {
   H: si(dimDiv(WEBER, CUR), "H"), rad: mk(DIMLESS, 1, "rad", false), sr: mk(DIMLESS, 1, "sr", false),
   min: mk(TIME, 60, "min", false), h: mk(TIME, 3600, "h", false), d: mk(TIME, 86400, "d", false),
   deg: mk(DIMLESS, Math.PI / 180, "°", false), rev: mk(DIMLESS, 2 * Math.PI, "rev", false), L: mk(dimPow(LEN, 3), 1e-3, "L", true),
-  dB: mk(DIMLESS, 1, "dB", false),
-  t: mk(MASS, 1000, "t", false), eV: mk(JOULE, 1.602176634e-19, "eV", true),
+  angstrom: mk(LEN, 1e-10, "Å", false), dB: mk(DIMLESS, 1, "dB", false), D: mk(dimPow(LEN, -1), 1, "D", false),
+  u: mk(MASS, 1.66053906892e-27, "u", false), // CODATA 2022, atomic mass constant
+  Bq: si(dimPow(TIME, -1), "Bq"), Gy: si(dimPow(dimDiv(LEN, TIME), 2), "Gy"), Sv: si(dimPow(dimDiv(LEN, TIME), 2), "Sv"),
+  y: mk(TIME, 365.25 * 86400, "y", false), t: mk(MASS, 1000, "t", false), eV: mk(JOULE, 1.602176634e-19, "eV", true),
   bar: mk(dimDiv(NEWTON, dimPow(LEN, 2)), 1e5, "bar", true),
   atm: mk(dimDiv(NEWTON, dimPow(LEN, 2)), 101325, "atm", false), au: mk(LEN, 149597870700, "au", false),
 };
@@ -71,7 +73,7 @@ function parseTerms(expr: string): { dim: Dim; factor: number; terms: Term[] } {
   if (src === "") throw new UnitError("No unit was given.");
   let dim = DIMLESS, factor = 1;
   const terms: Term[] = [];
-  const re = /([*/]?)\s*([^*/\s^]+)\s*(?:\^\s*(-?\d+))?\s*/y;
+  const re = /([*/]?)\s*([^*/\s^]+)\s*(?:\^\s*(-?\d+(?:\.5)?))?\s*/y;
   let pos = 0, inDenom = false, first = true;
   while (pos < src.length) {
     re.lastIndex = pos;
@@ -92,7 +94,8 @@ function parseTerms(expr: string): { dim: Dim; factor: number; terms: Term[] } {
 }
 
 function labelOf(terms: Term[]): string {
-  const fmt = (t: Term) => t.label + sup(Math.abs(t.power));
+  // A wave function is measured in one over the root of a length: half powers print as a root.
+  const fmt = (t: Term) => { const p = Math.abs(t.power); return Number.isInteger(p) ? t.label + sup(p) : `√${p === 0.5 ? t.label : `(${t.label}${sup(2 * p)})`}`; };
   const top = terms.filter((t) => t.power > 0).map(fmt);
   const bottom = terms.filter((t) => t.power < 0).map(fmt);
   const num = top.length ? top.join("·") : bottom.length ? "1" : "";

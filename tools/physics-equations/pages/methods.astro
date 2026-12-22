@@ -40,7 +40,7 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
 <ToolLayout slug="physics-equations" page="methods">
   <h1>Methods and sources</h1>
   <p>This page says where the equations come from, how the calculator, the graphs and the map work, and what has and has not been checked.</p>
-  <Caveat kind="alpha">The set is small and still being built: {ENTRIES.length} entries in {new Set(ENTRIES.map((e) => e.subject)).size} subjects. Check a result against the source before you rely on it.</Caveat>
+  <Caveat kind="alpha">The set is still being built: {ENTRIES.length} entries in {new Set(ENTRIES.map((e) => e.subject)).size} subjects. Check a result against the source before you rely on it.</Caveat>
 
   <h2>Inputs and defaults</h2>
   <p>A calculator's fields start empty, except physical constants, which are filled in from CODATA 2022 <Fragment set:html={cite("codata-2022")} /> and can be changed. Each field starts in its SI unit unless its page shows another, and other units can be chosen. "Load the source's example" fills in the numbers of a worked example in the source, including any constant the source rounded. "Common values" fills in one value with its source shown on the quantity's page. Answers show 4 significant figures at first; you can choose from 3 to 10.</p>
@@ -50,6 +50,7 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
   <p>Each equation is one record, typed by hand from its source: the formula, the meaning of each symbol, the conditions, what it follows from, and a worked example where the source has one that uses the equation in a single step. The formula is typed once. The page, the calculator, the graph, the map and the checks are all made from it.</p>
   <ul class="prose">
     <li>Mechanics, gravitation, oscillations, waves and sound: <i>University Physics Volume 1</i> <Fragment set:html={cite("openstax-up1")} />.</li>
+    <li>Heat, thermodynamics, electricity and magnetism: <i>University Physics Volume 2</i> <Fragment set:html={cite("openstax-up2")} />.</li>
     <li>Special relativity: <i>University Physics Volume 3</i> <Fragment set:html={cite("openstax-up3")} />.</li>
     <li>Constants, and the standard acceleration of gravity: CODATA 2022 <Fragment set:html={cite("codata-2022")} />.</li>
   </ul>
@@ -74,7 +75,7 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
   <ol class="prose">
     <li>Every value is converted to SI units.</li>
     <li>If the unknown can be isolated by undoing one operation at a time, or the equation is linear or quadratic in it, the formula is rearranged. "Show the working" gives the rearranged formula, each step and the numbers put in.</li>
-    <li>Otherwise the answer is found by a numeric search. The unknown is tried at many values between 10<sup>−12</sup> and 10<sup>12</sup> in SI units, on both sides of zero, within the range the symbol may take, and each place where the two sides of the equation cross is closed in on. A search can miss an answer outside that range, or two answers very close together.</li>
+    <li>Otherwise the answer is found by a numeric search. The unknown is tried at many values between 10<sup>−12</sup> and 10<sup>12</sup> in SI units, on both sides of zero, within the range the symbol may take, and each place where the two sides of the equation cross is closed in on. If nothing is found there, the search is repeated between 10<sup>−45</sup> and 10<sup>45</sup>. A search can miss an answer outside that range, or two answers very close together.</li>
     <li>Each answer is put back into the original equation. It is kept only if the two sides agree, to about one part in a thousand million, and if it is inside the range the symbol may take, such as a mass that is not negative. Answers set aside are listed with the reason.</li>
     <li>When an equation has two answers, both are shown.</li>
   </ol>
@@ -114,5 +115,5 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
   </ul>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>22 December 2026:</strong> oscillations, waves and sound; the rest of mechanics, more of special relativity, and a comparison with a second source.</li><li><strong>21 December 2026:</strong> first version.</li></ul>
+  <ul class="prose small"><li><strong>22 December 2026:</strong> heat and thermodynamics, electricity, circuits and magnetism; oscillations, waves and sound; the rest of mechanics, more of special relativity, and a comparison with a second source.</li><li><strong>21 December 2026:</strong> first version.</li></ul>
 </ToolLayout>

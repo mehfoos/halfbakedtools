@@ -87,7 +87,14 @@ const GLYPH: Record<string, string> = {
 
 const isLetter = (s: string) => /^[A-Za-z]$/.test(s);
 
+// Names that stand for one special sign: the electromotive force, and Planck's constant over 2π.
+const SPECIAL: Record<string, Piece> = {
+  emf: { tex: "\\mathcal{E}", mml: "<mi>ℰ</mi>" },
+  hbar: { tex: "\\hbar", mml: "<mi>ℏ</mi>" },
+};
+
 function atomPiece(s: string, base: boolean): Piece {
+  if (base && Object.prototype.hasOwnProperty.call(SPECIAL, s)) return SPECIAL[s];
   if (GREEK.has(s)) return { tex: `\\${s}`, mml: `<mi>${GLYPH[s]}</mi>` };
   if (isLetter(s)) return { tex: s, mml: `<mi>${s}</mi>` };
   if (!base && /^\d+$/.test(s)) return { tex: s, mml: `<mn>${s}</mn>` };
@@ -125,7 +132,7 @@ const APPLY = "<mo>&#x2061;</mo>";
 const DIFF_D: Piece = { tex: "\\mathrm{d}", mml: '<mi mathvariant="normal">d</mi>' };
 const DIFF_PARTIAL: Piece = { tex: "\\partial", mml: "<mo>∂</mo>" };
 
-const tall = (s: string) => /\\(frac|int|sqrt)/.test(s);
+const tall = (s: string) => /\\(frac|o?int|sqrt)/.test(s);
 const paren = (r: Piece): Piece => ({
   tex: tall(r.tex) ? `\\left(${r.tex}\\right)` : `(${r.tex})`,
   mml: `<mrow><mo>(</mo>${r.mml}<mo>)</mo></mrow>`,
@@ -262,9 +269,10 @@ class Printer {
     return r.k === "atom" || r.sym ? r : paren(r);
   }
 
-  differential(x: R): Piece {
+  differential(x: R, d: Piece = DIFF_D): Piece {
     const o = this.operand(x);
-    return { tex: `${DIFF_D.tex}${o.tex}`, mml: row(DIFF_D.mml, o.mml) };
+    const gap = d === DIFF_PARTIAL ? " " : "";
+    return { tex: `${d.tex}${gap}${o.tex}`, mml: row(d.mml, o.mml) };
   }
 
   accent(arg: Node, tex: (s: string) => string, mml: (s: string) => string): R {
@@ -292,6 +300,7 @@ class Printer {
       case "exp": if (one) { const x = this.go(a[0]); return { tex: `e^{${x.tex}}`, mml: `<msup><mi>e</mi>${x.mml}</msup>`, k: "pow" }; } break;
       case "vec": if (one) return this.accent(a[0], (s) => `\\vec{${s}}`, (s) => `<mover>${s}<mo>→</mo></mover>`); break;
       case "unit": if (one) return this.accent(a[0], (s) => `\\hat{${s}}`, (s) => `<mover>${s}<mo>^</mo></mover>`); break;
+      case "mean": if (one) return this.accent(a[0], (s) => `\\overline{${s}}`, (s) => `<mover>${s}<mo>¯</mo></mover>`); break;
       case "diff": if (one) return { ...this.differential(this.go(a[0])), k: "prod" }; break;
       case "dot":
       case "cross":
@@ -301,10 +310,12 @@ class Printer {
           return { tex: `${x.tex} ${tex} ${y.tex}`, mml: row(x.mml, `<mo>${mo}</mo>`, y.mml), k: "prod" };
         }
         break;
-      case "deriv": if (a.length === 2) return this.deriv(a[0], a[1]); break;
+      case "deriv":
+      case "pderiv": if (a.length === 2) return this.deriv(a[0], a[1], n.fn === "pderiv" ? DIFF_PARTIAL : DIFF_D); break;
       case "deriv2":
       case "pderiv2": if (a.length === 2) return this.second(a[0], a[1], n.fn === "pderiv2" ? DIFF_PARTIAL : DIFF_D); break;
       case "integral": if (a.length === 2 || a.length === 4) return this.integral(a); break;
+      case "oint": if (a.length === 2) return this.integral(a, true); break;
       default:
         if (one && PLAIN_FN[n.fn]) return this.apply(PLAIN_FN[n.fn], this.go(a[0]));
     }
@@ -317,20 +328,20 @@ class Printer {
     };
   }
 
-  deriv(y: Node, x: Node): R {
-    const dx = this.differential(this.go(x));
+  deriv(y: Node, x: Node, d: Piece = DIFF_D): R {
+    const dx = this.differential(this.go(x), d);
     const single = y.t === "sym" || (y.t === "call" && y.fn === "vec" && y.args.length === 1 && y.args[0].t === "sym");
     const yr = this.go(y);
     if (single) {
       return {
-        tex: `\\frac{${DIFF_D.tex}${yr.tex}}{${dx.tex}}`,
-        mml: `<mfrac>${row(DIFF_D.mml, yr.mml)}${dx.mml}</mfrac>`,
+        tex: `\\frac{${d.tex}${d === DIFF_PARTIAL ? " " : ""}${yr.tex}}{${dx.tex}}`,
+        mml: `<mfrac>${row(d.mml, yr.mml)}${dx.mml}</mfrac>`,
         k: "frac",
       };
     }
     return {
-      tex: `\\frac{${DIFF_D.tex}}{${dx.tex}}\\left(${yr.tex}\\right)`,
-      mml: row(`<mfrac>${DIFF_D.mml}${dx.mml}</mfrac>`, paren(yr).mml),
+      tex: `\\frac{${d.tex}}{${dx.tex}}\\left(${yr.tex}\\right)`,
+      mml: row(`<mfrac>${d.mml}${dx.mml}</mfrac>`, paren(yr).mml),
       k: "prod",
     };
   }
@@ -344,18 +355,20 @@ class Printer {
     };
   }
 
-  integral(a: Node[]): R {
+  integral(a: Node[], closed = false): R {
     const f = this.go(a[0]);
     const fp = f.k === "sum" ? paren(f) : f;
     const dx = this.differential(this.go(a[1]));
-    let head: Piece = { tex: "\\int", mml: "<mo>∫</mo>" };
+    let head: Piece = closed ? { tex: "\\oint", mml: "<mo>∮</mo>" } : { tex: "\\int", mml: "<mo>∫</mo>" };
     if (a.length === 4) {
       const lo = this.go(a[2]), hi = this.go(a[3]);
       head = { tex: `\\int_{${lo.tex}}^{${hi.tex}}`, mml: `<msubsup><mo>∫</mo>${lo.mml}${hi.mml}</msubsup>` };
     }
+    // A vector along a vector element, as in the work done along a path: a dot between the two.
+    const along = a[1].t === "call" && a[1].fn === "vec";
     return {
-      tex: `${head.tex} ${fp.tex} \\,${dx.tex}`,
-      mml: row(head.mml, fp.mml, '<mspace width="0.1667em"/>', dx.mml),
+      tex: `${head.tex} ${fp.tex} ${along ? "\\cdot " : "\\,"}${dx.tex}`,
+      mml: row(head.mml, fp.mml, along ? "<mo>·</mo>" : '<mspace width="0.1667em"/>', dx.mml),
       k: "prod",
     };
   }
@@ -365,7 +378,8 @@ function render(x: Node | Equation, opts: PrintOpts): Piece {
   const p = new Printer(opts);
   if ("lhs" in x) {
     const l = p.go(x.lhs), r = p.go(x.rhs);
-    return { tex: `${l.tex} = ${r.tex}`, mml: row(l.mml, "<mo>=</mo>", r.mml) };
+    const [tex, mo] = x.rel === ">=" ? ["\\ge", "≥"] : x.rel === "<=" ? ["\\le", "≤"] : ["=", "="];
+    return { tex: `${l.tex} ${tex} ${r.tex}`, mml: row(l.mml, `<mo>${mo}</mo>`, r.mml) };
   }
   return p.go(x);
 }

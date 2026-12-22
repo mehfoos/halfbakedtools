@@ -561,7 +561,7 @@ export const OSCILLATIONS: Entry[] = [
     constants: [],
     assumptions: ["The system is a driven oscillator with damping, so that its amplitude has a peak of some width near the natural angular frequency."],
     from: [{ id: "driven-amplitude", how: "The natural angular frequency and the width are read off the graph of this amplitude against the angular frequency of the driving force." }],
-    derivation: "The sources differ on where to measure the width. OpenStax says at half the largest amplitude; the second source, Simple Nature, says at half the largest energy. OpenStax also gives Q ≈ mω₀/b for small damping, and that agrees only with half the energy: by its own formula for the amplitude, the width at half the amplitude is about √3 times as large. This entry therefore uses half the energy.",
+    derivation: "The sources differ on where to measure the width. OpenStax says at half the largest amplitude; the second source, Simple Nature, says at half the largest energy. OpenStax also gives Q ≈ mω₀/b for small damping, and that agrees only with half the energy: by its own formula for the amplitude, the width at half the amplitude is about √3 times as large. OpenStax volume 2 (section 15.5) also measures the width for electric circuits at half the largest power. This entry therefore uses half the energy.",
     source: { ...S156, eq: "not numbered (in the text after equation 15.29)" },
     checks: { reread: REREAD_2 },
   },

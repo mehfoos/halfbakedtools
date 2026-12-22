@@ -28,8 +28,60 @@ export const SUBJECTS: Subject[] = [
     ],
   },
   {
+    id: "thermodynamics", name: "Heat and thermodynamics", short: "Heat",
+    topics: [
+      { id: "heat", name: "Temperature and heat" },
+      { id: "gases", name: "Gases and moving molecules" },
+      { id: "laws-of-thermodynamics", name: "Laws of thermodynamics" },
+    ],
+  },
+  {
+    id: "electromagnetism", name: "Electricity and magnetism", short: "Electricity",
+    topics: [
+      { id: "electric-field", name: "Electric charge and field" },
+      { id: "electric-potential", name: "Electric potential" },
+      { id: "capacitors", name: "Capacitors" },
+      { id: "circuits", name: "Currents and circuits" },
+      { id: "magnetism", name: "Magnetic fields and forces" },
+      { id: "induction", name: "Induction" },
+      { id: "alternating-current", name: "Oscillating and alternating currents" },
+      { id: "electromagnetic-waves", name: "Maxwell's equations and electromagnetic waves" },
+    ],
+  },
+  {
+    id: "optics", name: "Light and optics", short: "Light",
+    topics: [
+      { id: "reflection-refraction", name: "Reflection, refraction and polarisation" },
+      { id: "lenses", name: "Mirrors, lenses and instruments" },
+      { id: "interference", name: "Interference and diffraction" },
+    ],
+  },
+  {
     id: "relativity", name: "Relativity", short: "Relativity",
     topics: [{ id: "special-relativity", name: "Special relativity" }],
+  },
+  {
+    id: "quantum", name: "Quantum and atomic physics", short: "Quantum",
+    topics: [
+      { id: "photons", name: "Photons and matter waves" },
+      { id: "quantum-mechanics", name: "Quantum mechanics" },
+      { id: "atoms", name: "Atoms" },
+    ],
+  },
+  {
+    id: "matter", name: "Molecules and solids", short: "Solids",
+    topics: [
+      { id: "molecules", name: "Molecules" },
+      { id: "solids", name: "Crystals, metals and semiconductors" },
+    ],
+  },
+  {
+    id: "nuclear", name: "Nuclear and particle physics", short: "Nuclear",
+    topics: [
+      { id: "nuclei", name: "Nuclei and radioactivity" },
+      { id: "particles", name: "Particles and accelerators" },
+      { id: "cosmology", name: "Cosmology" },
+    ],
   },
 ];
 

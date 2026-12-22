@@ -2,7 +2,7 @@
 // text at run time (no eval, no Function).
 //
 // Grammar (usual precedence; ^ binds tighter than unary minus and is right-associative):
-//   equation := expr "=" expr
+//   equation := expr ("=" | ">=" | "<=") expr
 //   expr     := term (("+" | "-") term)*
 //   term     := unary (("*" | "/") unary)*
 //   unary    := "-" unary | power
@@ -34,6 +34,7 @@ function tokens(src: string): Tok[] {
     if (m) { out.push({ k: "num", s: m[0], at: i }); i += m[0].length; continue; }
     m = /^[A-Za-z][A-Za-z0-9_]*/.exec(rest);
     if (m) { out.push({ k: "name", s: m[0], at: i }); i += m[0].length; continue; }
+    if ((c === ">" || c === "<") && src[i + 1] === "=") { out.push({ k: "op", s: `${c}=`, at: i }); i += 2; continue; }
     if ("+-*/^(),=".includes(c)) { out.push({ k: "op", s: c, at: i }); i++; continue; }
     throw new FormulaError(`Unexpected character "${c}" at position ${i + 1} in "${src}"`);
   }
@@ -101,10 +102,12 @@ export function parseExpr(src: string): Node {
 export function parseEquation(src: string): Equation {
   const p = new Parser(src);
   const lhs = p.expr();
-  p.need("=");
+  const t = p.toks[p.p];
+  const rel = t && (t.s === ">=" || t.s === "<=") ? t.s : undefined;
+  if (rel) p.p++; else p.need("=");
   const rhs = p.expr();
   if (p.p < p.toks.length) p.fail(`Unexpected "${p.toks[p.p].s}"`);
-  return { lhs, rhs };
+  return rel ? { lhs, rhs, rel } : { lhs, rhs };
 }
 
 const FN: Record<string, (x: number) => number> = {

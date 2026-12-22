@@ -36,6 +36,23 @@
       ]
     },
     {
+      "id": "openstax-up2",
+      "pre": "S. J. Ling, W. Moebs and J. Sanny,",
+      "title": "University Physics Volume 2",
+      "style": "italic",
+      "post": "Houston, TX, USA: OpenStax, Oct. 6, 2016.",
+      "url": "https://openstax.org/books/university-physics-volume-2/pages/1-introduction",
+      "licence": "CC BY-NC-SA 4.0 (as stated by OpenStax). Access for free at https://openstax.org/books/university-physics-volume-2/pages/1-introduction",
+      "usedFor": "Formulas, the conditions they hold under, worked examples and common values for heat, thermodynamics, electricity and magnetism",
+      "accessed": "2026-12-22",
+      "ownerCopy": [
+        {
+          "file": "openstax_university-physics-vol-2.pdf",
+          "sha256": "3f5d8d0e38ba663c84a036b54cf6087bc2836adca553cb7849f2c0e85e97a445"
+        }
+      ]
+    },
+    {
       "id": "openstax-up3",
       "pre": "S. J. Ling, J. Sanny and W. Moebs,",
       "title": "University Physics Volume 3",

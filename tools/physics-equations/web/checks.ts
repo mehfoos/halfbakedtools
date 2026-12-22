@@ -64,7 +64,7 @@ export function checksOf(e: Entry, r: Records): Check[] {
           if (back.roots.some((x) => Math.abs(x.value - env[s]) <= Math.max(1e-6 * Math.abs(env[s]), 1e-9))) good++;
         } catch { /* counted as not returned */ }
       }
-      out.push({ name: "Round trip", state: good === n ? "pass" : "fail", text: `Starting from the example's answer, solving for ${n === 1 ? "the other symbol" : `each of the other ${n} symbols in turn`} gives back ${good === n ? `the starting number${n === 1 ? "" : "s"}` : `${good} of the ${n} starting numbers`}.` });
+      out.push({ name: "Round trip", state: good === n ? "pass" : "fail", text: n === 0 ? "The formula holds only constants, so there is nothing else to solve for." : `Starting from the example's answer, solving for ${n === 1 ? "the other symbol" : `each of the other ${n} symbols in turn`} gives back ${good === n ? `the starting number${n === 1 ? "" : "s"}` : `${good} of the ${n} starting numbers`}.` });
     } else out.push({ name: "Round trip", state: "fail", text: "Not possible, because the worked example does not match." });
   } else {
     out.push({ name: "Source's worked example", state: "na", text: e.form === "statement" ? "A statement cannot be worked with numbers. Its solved cases carry the examples." : "No single-step worked example has been found in this section of the source." });

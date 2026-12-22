@@ -43,7 +43,7 @@ const subjectList = subjects.length > 1 ? `${subjects.slice(0, -1).join(", ")} a
 <ToolLayout slug="physics-equations" page="index">
   <h1>Physics equations</h1>
   <p class="lede">Each equation comes with the meaning of every symbol, the conditions it holds under, what it follows from, its source, a calculator and a graph. There are {ENTRIES.length} equations so far, from {subjectList}.</p>
-  <Caveat kind="alpha">A first set, still being built. {readTwice === ENTRIES.length ? "Every entry has" : `${readTwice} of the ${ENTRIES.length} entries have`} been read against its source twice, the second time by an AI model. {compared} of them are also confirmed by a second, independent textbook. Each page lists its own checks.</Caveat>
+  <Caveat kind="alpha">Still being built. {readTwice === ENTRIES.length ? "Every entry has" : `${readTwice} of the ${ENTRIES.length} entries have`} been read against its source twice, the second time by an AI model. {compared} of them are also confirmed by a second, independent textbook. Each page lists its own checks.</Caveat>
   <p><a class="button pe-maplink" href={`${toolUrl}map/`}>Explore the map of how they connect</a></p>
   <div id="pe-tools" hidden>
     <label class="pe-search">Search by name or quantity <input type="search" id="pe-search" autocomplete="off" placeholder="for example escape, momentum or mass"></label>
