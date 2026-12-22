@@ -13,7 +13,7 @@ import { solveFor } from "./solve.ts";
 import { formatNumber } from "./print.ts";
 import { checksOf, versionDifference } from "./checks.ts";
 
-const REFERENCES = JSON.parse(readFileSync(new URL("../references.json", import.meta.url), "utf8")).sources as { id: string }[];
+const REFERENCES = JSON.parse(readFileSync(new URL("../references.json", import.meta.url), "utf8")).sources as { id: string; usedFor: string }[];
 const PAGES = JSON.parse(readFileSync(new URL("../tool.json", import.meta.url), "utf8")).pages.map((p: { page: string }) => p.page) as string[];
 const Q = byId(QUANTITIES), C = byId(CONSTANTS), R = byId(REFERENCES), E = byId(ENTRIES);
 
@@ -46,6 +46,11 @@ test("ids are unique and every link resolves", () => {
 test("the lists of second sources name existing entries, each once", () => {
   for (const id of [...Object.keys(SECOND_AGREES), ...Object.keys(SECOND_PARTLY), ...Object.keys(FURTHER)]) assert.ok(E[id], id);
   for (const id of Object.keys(FURTHER)) assert.ok(!SECOND_AGREES[id], `${id}: already has its second source`);
+});
+
+test("every second source in the reference list is used", () => {
+  const used = new Set(ENTRIES.map((e) => e.checks!.second!.ref));
+  for (const r of REFERENCES) if (r.usedFor.startsWith("Second source")) assert.ok(used.has(r.id), r.id);
 });
 
 test("every empirical law is a law and names the source that says so", () => {
