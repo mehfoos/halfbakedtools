@@ -1330,3 +1330,11 @@ checked is that the interpreter follows them.
   support from MDN's browser-compat-data 8.1.14 (17 Dec 2026): `showOpenFilePicker`, `requestPermission` and
   `getAsFileSystemHandle` Chrome 86 and Edge 86, not Firefox or Safari; `webkitdirectory` Chrome 7, Edge 13, Firefox 50,
   Safari 11.1.
+
+## Offline copy (pages/offline.astro), 22 Dec 2026
+
+| What | Result | How | Date |
+|---|---|---|---|
+| Offline copy opened from disk: every tab, Annex to DBC, BLF and CSV out, calculated signals, configuration save and load, plot export (PNG, report, interactive page, both opened from disk); no request other than the file itself and blob: worker; no console errors | Checked | Chromium 158 headless, file:// (/tmp/check/offline/check.cjs) | 2026-12-22 |
+
+Not tested: Firefox, Safari, Edge, real phones; "remember files" in the offline copy.

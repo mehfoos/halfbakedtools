@@ -9,6 +9,7 @@
   "added": "2026-12-20",
   "pages": [
     { "page": "index", "label": "Tool" },
+    { "page": "offline", "label": "Offline copy (download)", "nav": false },
     { "page": "methods", "label": "Methods and limits" }
   ]
 }

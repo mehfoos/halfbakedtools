@@ -12,14 +12,14 @@ const read = (sub: string) => readdirSync(join(DIR, sub)).filter((f) => !f.endsW
 const SENDERS = /\bfetch\s*\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|RTCPeerConnection|RTCDataChannel|WebTransport|\.submit\s*\(|\bimportScripts\b|serviceWorker|navigator\.serial|navigator\.usb/;
 
 test("can-data-analysis: its code has no way of sending data over the network", () => {
-  for (const f of [...read("web"), ...read("pages")]) {
+  for (const f of [...read("web"), ...read("pages"), ...read("components")]) {
     const hit = SENDERS.exec(f.text);
     assert.equal(hit, null, `${f.name} contains "${hit?.[0]}"`);
   }
 });
 
 test("can-data-analysis: its pages load nothing from other sites", () => {
-  for (const f of read("pages")) {
+  for (const f of [...read("pages"), ...read("components")]) {
     const hit = /(?:src|action|srcset|poster)\s*=\s*["'{`]\s*(?:https?:)?\/\/|<link[^>]+href\s*=\s*["'](?:https?:)?\/\/|<form\b|<iframe\b|<object\b|<embed\b/i.exec(f.text);
     assert.equal(hit, null, `${f.name} contains "${hit?.[0]}"`);
   }
@@ -31,10 +31,22 @@ test("can-data-analysis: every page that opens files sets a policy that blocks a
   assert.doesNotMatch(csp, /https?:|\*|unsafe-eval/, "the policy must not allow any other site or turning text into code");
   assert.doesNotMatch(csp, /script-src[^"]*unsafe-inline/, "scripts must come from files, not text in the page");
   for (const f of read("pages")) {
-    if (f.name === "pages/methods.astro") continue;
+    if (f.name === "pages/methods.astro" || f.name === "pages/offline.astro") continue;   // offline: its own policy, next test
     assert.match(f.text, /<meta slot="head" http-equiv="Content-Security-Policy" content=\{policy\} \/>/, `${f.name} must set the security policy`);
     assert.match(f.text, /const policy = import\.meta\.env\.PROD \? CSP : "";/, `${f.name} must use the policy from web/csp.ts`);
   }
+});
+
+test("can-data-analysis: the offline copy's policy blocks every connection and runs only its own script", () => {
+  const page = readFileSync(join(DIR, "pages", "offline.astro"), "utf8");
+  assert.match(page, /<meta http-equiv="Content-Security-Policy" content=\{OFFLINE_CSP\} \/>/);
+  const csp = /const OFFLINE_CSP\s*=\s*\[([\s\S]*?)\]\.join/.exec(page)?.[1] ?? "";
+  for (const rule of ["default-src 'none'", "connect-src 'none'", "worker-src blob:\"", "form-action 'none'", "object-src 'none'", "frame-src 'none'", "base-uri 'none'"]) assert.ok(csp.includes(rule), `offline policy is missing: ${rule}`);
+  assert.match(csp, /`script-src \$\{sha\(appScript\)\}`/, "the offline copy's only script is allowed by its hash");
+  assert.doesNotMatch(csp, /'self'|https?:|\*|unsafe-inline'[^;]*script|script-src[^"`]*(?:unsafe-inline|unsafe-eval|blob:)/, "the offline copy must reach no address and allow only its own script");
+  // The same markup as the tool page, so every element id the code looks for is there.
+  assert.match(page, /<CanApp methods=\{METHODS\} \/>/);
+  assert.match(readFileSync(join(DIR, "pages", "index.astro"), "utf8"), /<CanApp methods=\{methods\} \/>/);
 });
 
 test("can-data-analysis: background workers are started from memory, so the security policy binds them", () => {

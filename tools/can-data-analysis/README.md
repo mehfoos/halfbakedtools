@@ -6,6 +6,7 @@ codes and bus problems, and work out calculated signals with formulas. Later pha
 
 ## Status and next (22 Dec 2026)
 
+- **Offline copy (22 Dec 2026), built, waiting for the owner's preview:** `pages/offline.astro` builds one HTML file of about 2.3 MB at /tools/can-data-analysis/offline/ (classic worker, own policy with no connections), linked from the tool page and methods; the page markup now lives in `components/CanApp.astro`, shared by both pages. Checked from disk in Chromium only.
 - **Configuration file (22 Dec 2026), built, waiting for the owner's preview (desktop and phone):** the project file is
   now called the configuration file and, as version 3 (`config.ts`; versions 1 and 2 still load), saves every tab's
   settings: plots (signals, styles, axes, zoom, cursors, XY), find and go-to, selected and expanded rows, Diagnostics
