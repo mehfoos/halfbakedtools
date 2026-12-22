@@ -1,6 +1,7 @@
 // "Draw": pen, highlighter, arrow, box, redact (solid box), blur box and pixelate box. Positions are fractions of the
 // picture after crop, so marks stay in place at any size. The pixel work for blur and pixelate is pure (tested).
 import { blurPlane } from "./look.ts";
+import type { Job, Runner } from "./pixels.ts";
 
 export type MarkKind = "pen" | "highlighter" | "arrow" | "box" | "redact" | "blur" | "pixelate";
 export type Mark = { kind: MarkKind; points: [number, number][]; colour: string; /** line width, fraction of the shorter side */ width: number };
@@ -38,23 +39,32 @@ export function areaPx(m: Mark, w: number, h: number) {
   return { x, y, w: Math.max(1, Math.round(Math.max(x0, x1) * w) - x), h: Math.max(1, Math.round(Math.max(y0, y1) * h) - y) };
 }
 
-/** Draws a mark on a canvas of w x h. Blur and pixelate are sized from the box: blocks of 1/12 of its shorter
- *  side (at least 6 pixels), blur over 1/8 of it, so a face or a number can't be read back at any size. */
-export function drawMark(ctx: CanvasRenderingContext2D, m: Mark, w: number, h: number) {
+/** What a blur or pixelate mark does and where, or null if it covers nothing. Both are sized from the box: blocks of
+ *  1/12 of its shorter side (at least 6 pixels), blur over 1/8 of it, so a face or a number can't be read back at any
+ *  size. */
+function areaJob(m: Mark, w: number, h: number): { x: number; y: number; w: number; h: number; job: Job } | null {
+  const a = areaPx(m, w, h), x = Math.max(0, a.x), y = Math.max(0, a.y), ww = Math.min(w, a.x + a.w) - x, hh = Math.min(h, a.y + a.h) - y, side = Math.min(ww, hh);
+  if (side <= 0) return null;
+  return { x, y, w: ww, h: hh, job: m.kind === "pixelate" ? { op: "pixelate", block: Math.max(6, side / 12) } : { op: "blur", radius: Math.max(3, side / 8) } };
+}
+
+/** Draws a mark on a canvas of w x h. `run` does the pixel work of blur and pixelate (in the background, normally). */
+export async function drawMark(ctx: CanvasRenderingContext2D, m: Mark, w: number, h: number, run: Runner) {
+  if (m.kind !== "blur" && m.kind !== "pixelate") return drawLine(ctx, m, w, h);
+  const a = areaJob(m, w, h);
+  if (!a) return;
+  const d = ctx.getImageData(a.x, a.y, a.w, a.h);
+  ctx.putImageData(new ImageData(await run(a.job, d.data, a.w, a.h) as Uint8ClampedArray<ArrayBuffer>, a.w, a.h), a.x, a.y);
+}
+
+/** Draws a mark that needs no pixel work: all but blur and pixelate. */
+export function drawLine(ctx: CanvasRenderingContext2D, m: Mark, w: number, h: number) {
   const lw = Math.max(1, m.width * Math.min(w, h)), P = m.points.map(([x, y]) => [x * w, y * h] as [number, number]);
   ctx.save();
   if (isArea(m.kind)) {
     const a = areaPx(m, w, h);
     if (m.kind === "box") { ctx.strokeStyle = m.colour; ctx.lineWidth = lw; ctx.strokeRect(a.x, a.y, a.w, a.h); }
     else if (m.kind === "redact") { ctx.fillStyle = m.colour; ctx.fillRect(a.x, a.y, a.w, a.h); }
-    else {
-      const x = Math.max(0, a.x), y = Math.max(0, a.y), ww = Math.min(w, a.x + a.w) - x, hh = Math.min(h, a.y + a.h) - y;
-      if (ww > 0 && hh > 0) {
-        const d = ctx.getImageData(x, y, ww, hh), side = Math.min(ww, hh);
-        d.data.set(m.kind === "pixelate" ? pixelate(d.data, ww, hh, Math.max(6, side / 12)) : blurRgba(d.data, ww, hh, Math.max(3, side / 8)));
-        ctx.putImageData(d, x, y);
-      }
-    }
   } else {
     ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = m.colour;
     ctx.lineWidth = m.kind === "highlighter" ? lw * 3 : lw;

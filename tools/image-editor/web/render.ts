@@ -1,13 +1,14 @@
 // Draws an edited picture: geometry (web/geometry.ts, web/warp.ts), crop, then the sliders (web/adjust.ts), the
 // looks (web/look.ts), drawing (web/marks.ts), text, and the frame (web/frame.ts). The same code draws the small
-// on-screen preview and the full-size saved picture, so what you see is what is saved.
-import { applyAdjust, isNeutral as noAdjust, type Adjust } from "./adjust.ts";
-import { applyLook, isNeutralLook, type Look } from "./look.ts";
+// on-screen preview and the full-size saved picture, so what you see is what is saved. The heavy pixel work goes to
+// `run` (web/pixels.ts), normally a background worker, so drawing a large picture doesn't hold up the page.
+import { isNeutral as noAdjust, type Adjust } from "./adjust.ts";
+import { isNeutralLook, type Look } from "./look.ts";
 import { coverScale, cropPixels, turnedSize, FULL, type Geometry } from "./geometry.ts";
-import { warp } from "./warp.ts";
 import { drawMark, blurRgba, type Mark } from "./marks.ts";
+import { here, type Job, type Runner } from "./pixels.ts";
 import { framePad, isNoFrame, type Frame } from "./frame.ts";
-import { applyHeals, applyLocalAdjusts, applyLens, blendSource, type Local, type LensBlur, type Blend } from "./local.ts";
+import { blendSource, type Local, type LensBlur, type Blend } from "./local.ts";
 
 export type TextItem = {
   text: string;
@@ -53,15 +54,24 @@ export function finishedSize(w: number, h: number, e: Edits) {
 
 /** `scale`: output size relative to `src`. `view`: this drawing's size relative to the full picture (a preview drawn
  *  from a smaller copy), so effects that reach across pixels (sharpen, structure, dehaze, glow) look the same. */
-export type RenderOpts = { scale?: number; view?: number; crop?: boolean; texts?: boolean; marks?: boolean; frame?: boolean;
+export type RenderOpts = { scale?: number; view?: number;
+  /** Does the heavy pixel work; without it, it is done on the page. */
+  run?: Runner;
   /** The second picture for a double exposure. */
   second?: HTMLCanvasElement | null };
 
-/** Draws `src` (w x h) with the edits. `crop` false draws the whole frame with only geometry and colour (for the crop
- *  screen). `scale` < 1 draws smaller (the preview). `texts`, `marks`, `frame` false leave those out (their screens
- *  draw them on top so they can be moved). */
-export function render(src: CanvasImageSource, w: number, h: number, e: Edits, opts: RenderOpts = {}): HTMLCanvasElement {
-  const scale = opts.scale ?? 1, view = (opts.view ?? 1) * scale, g = e.geo, whole = opts.crop === false;
+/** Draws `src` (w x h) with all the edits. `scale` < 1 draws smaller. */
+export async function render(src: CanvasImageSource, w: number, h: number, e: Edits, opts: RenderOpts = {}): Promise<HTMLCanvasElement> {
+  return addOver(await renderPicture(src, w, h, e, opts), e, opts.run);
+}
+
+/** Steps 1 to 4b: everything but drawing, text and frame. */
+export async function renderPicture(src: CanvasImageSource, w: number, h: number, e: Edits, opts: RenderOpts = {}): Promise<HTMLCanvasElement> {
+  const scale = opts.scale ?? 1, view = (opts.view ?? 1) * scale, g = e.geo, run = opts.run ?? here;
+  const pixels = async (c: CanvasRenderingContext2D, job: Job) => {
+    const { width, height } = c.canvas, d = c.getImageData(0, 0, width, height);
+    c.putImageData(new ImageData(await run(job, d.data, width, height) as Uint8ClampedArray<ArrayBuffer>, width, height), 0, 0);
+  };
   const t = turnedSize(w, h, g.turns);
   // 1. The turned, flipped and straightened frame.
   const F = canvas(Math.max(1, Math.round(t.w * scale)), Math.max(1, Math.round(t.h * scale)));
@@ -75,47 +85,35 @@ export function render(src: CanvasImageSource, w: number, h: number, e: Edits, o
   ctx.drawImage(src, -w / 2, -h / 2, w, h);
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   // 2. Perspective.
-  if (g.persp.v || g.persp.h) {
-    const d = ctx.getImageData(0, 0, F.width, F.height);
-    d.data.set(warp(d.data, F.width, F.height, g.persp.v, g.persp.h));
-    ctx.putImageData(d, 0, 0);
-  }
+  if (g.persp.v || g.persp.h) await pixels(ctx, { op: "warp", v: g.persp.v, h: g.persp.h });
   // 3. Crop.
   let out = F;
-  if (!whole) {
+  if (g.crop.x || g.crop.y || g.crop.w !== 1 || g.crop.h !== 1) {
     const c = cropPixels(t.w, t.h, g.crop), sx = F.width / t.w, sy = F.height / t.h;
     out = canvas(Math.max(1, Math.round(c.w * scale)), Math.max(1, Math.round(c.h * scale)));
     ctx = out.getContext("2d", { willReadFrequently: true })!;
     ctx.drawImage(F, c.x * sx, c.y * sy, c.w * sx, c.h * sy, 0, 0, out.width, out.height);
   }
   // 4. Healing (on the picture before the sliders), sliders and looks, painted and placed adjustments, background
-  //    blur. Retouching is placed on the cropped picture, so it is left out while the crop is being changed.
-  const local = whole ? [] : e.local, lens = !whole && e.lens.shape !== "none" && e.lens.strength > 0;
-  if (!noAdjust(e.adj) || !isNeutralLook(e.look) || local.length || lens) {
-    const d = ctx.getImageData(0, 0, out.width, out.height);
-    let px: Uint8ClampedArray = local.some((l) => l.kind === "heal") ? applyHeals(d.data, out.width, out.height, local) : d.data;
-    // Sharpening works on neighbouring pixels, so on a smaller preview its strength is scaled to look the same.
-    const adj = e.adj.sharpen && view < 1 ? { ...e.adj, sharpen: e.adj.sharpen * Math.max(0.35, view) } : e.adj;
-    if (!noAdjust(adj)) px = applyAdjust(px, out.width, out.height, adj);
-    if (!isNeutralLook(e.look)) px = applyLook(px, out.width, out.height, e.look, view);
-    if (local.some((l) => l.kind !== "heal")) px = applyLocalAdjusts(px, out.width, out.height, local);
-    if (lens) px = applyLens(px, out.width, out.height, e.lens);
-    d.data.set(px);
-    ctx.putImageData(d, 0, 0);
-  }
-  if (whole) return out;
+  //    blur (web/pixels.ts, "colour").
+  const lens = e.lens.shape !== "none" && e.lens.strength > 0;
+  if (!noAdjust(e.adj) || !isNeutralLook(e.look) || e.local.length || lens)
+    await pixels(ctx, { op: "colour", adj: e.adj, look: e.look, local: e.local, lens: lens ? e.lens : null, view });
   // 4b. Double exposure: the second picture laid over with a blend mode.
   if (e.blend.on && opts.second && e.blend.opacity > 0) {
     const sec = opts.second, r = blendSource(sec.width, sec.height, out.width, out.height, e.blend);
     ctx.save(); ctx.globalCompositeOperation = e.blend.mode; ctx.globalAlpha = e.blend.opacity / 100; ctx.imageSmoothingQuality = "high";
     ctx.drawImage(sec, r.x, r.y, r.w, r.h, 0, 0, out.width, out.height); ctx.restore();
   }
-  // 5. Drawing and text.
-  if (opts.marks !== false) for (const m of e.marks) drawMark(ctx, m, out.width, out.height);
-  if (opts.texts !== false) for (const item of e.texts) drawText(ctx, item, out.width, out.height);
-  // 6. Frame.
-  if (opts.frame !== false && !isNoFrame(e.frame)) out = addFrame(out, e.frame);
   return out;
+}
+
+/** Steps 5 and 6 on a picture drawn by renderPicture: drawing and text (onto the canvas given), then the frame. */
+export async function addOver(pic: HTMLCanvasElement, e: Pick<Edits, "marks" | "texts" | "frame">, run: Runner = here): Promise<HTMLCanvasElement> {
+  const ctx = pic.getContext("2d", { willReadFrequently: true })!;
+  for (const m of e.marks) await drawMark(ctx, m, pic.width, pic.height, run);
+  for (const item of e.texts) drawText(ctx, item, pic.width, pic.height);
+  return isNoFrame(e.frame) ? pic : addFrame(pic, e.frame);
 }
 
 function canvas(w: number, h: number) { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; }

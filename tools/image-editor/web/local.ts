@@ -3,7 +3,7 @@
 // no DOM, tested in Node. Positions are fractions of the cropped picture; sizes are fractions of its shorter side,
 // so the small preview and the full-size picture match. Every formula here is this tool's own choice; the methods
 // page prints them.
-import { applyAdjust, NO_ADJUST, type Adjust } from "./adjust.ts";
+import { tone, isNeutral, NO_ADJUST, type Adjust } from "./adjust.ts";
 import { blurPlane } from "./look.ts";
 
 /** The sliders a painted or placed adjustment can use (each -100 to 100, like Adjust). */
@@ -30,16 +30,27 @@ const clamp01 = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 /** Soft dot: 1 at the centre, (1 - d²)² out to the edge (d = distance / radius), 0 beyond. */
 export const falloff = (d: number) => (d >= 1 ? 0 : (1 - d * d) ** 2);
 
-/** The weight (0-1) of a brush stroke or point at every pixel of a w x h picture. */
-export function maskOf(l: Brush | Point, w: number, h: number): Float32Array {
-  const m = new Float32Array(w * h), side = Math.min(w, h), R = Math.max(1, l.r * side);
+type Box = { x: number; y: number; w: number; h: number };
+/** The part of a w x h picture (in pixels) a brush stroke or point can reach. */
+function reach(l: Brush | Point, w: number, h: number): Box {
+  const R = Math.max(1, l.r * Math.min(w, h));
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const [x, y] of l.kind === "point" ? [[l.x, l.y]] : l.points) { x0 = Math.min(x0, x * w); x1 = Math.max(x1, x * w); y0 = Math.min(y0, y * h); y1 = Math.max(y1, y * h); }
+  const x = Math.max(0, Math.floor(x0 - R)), y = Math.max(0, Math.floor(y0 - R));
+  return { x, y, w: Math.max(0, Math.min(w, Math.ceil(x1 + R) + 1) - x), h: Math.max(0, Math.min(h, Math.ceil(y1 + R) + 1) - y) };
+}
+
+/** The weight (0-1) of a brush stroke or point at every pixel of a w x h picture, or of the part `box` of it (which
+ *  must hold everything the stroke reaches). */
+export function maskOf(l: Brush | Point, w: number, h: number, box: Box = { x: 0, y: 0, w, h }): Float32Array {
+  const m = new Float32Array(box.w * box.h), side = Math.min(w, h), R = Math.max(1, l.r * side);
   const pts = l.kind === "point" ? [[l.x, l.y] as [number, number]] : densify(l.points, w, h, R);
   for (const [fx, fy] of pts) {
     const cx = fx * w, cy = fy * h;
     const x0 = Math.max(0, Math.floor(cx - R)), x1 = Math.min(w - 1, Math.ceil(cx + R));
     const y0 = Math.max(0, Math.floor(cy - R)), y1 = Math.min(h - 1, Math.ceil(cy + R));
     for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
-      const v = falloff(Math.hypot(x + 0.5 - cx, y + 0.5 - cy) / R), i = y * w + x;
+      const v = falloff(Math.hypot(x + 0.5 - cx, y + 0.5 - cy) / R), i = (y - box.y) * box.w + x - box.x;
       if (v > m[i]) m[i] = v;
     }
   }
@@ -59,11 +70,17 @@ function densify(points: [number, number][], w: number, h: number, R: number): [
   return out;
 }
 
-/** A painted or placed adjustment: the whole picture adjusted with its sliders, mixed in by the mask. */
+/** A painted or placed adjustment: the picture adjusted with its sliders, mixed in by the mask. Only pixels under the
+ *  mask are worked out, so a small stroke on a large picture is quick. */
 export function applyLocalAdjust(src: Uint8ClampedArray, w: number, h: number, l: Brush | Point): Uint8ClampedArray {
-  const adjusted = applyAdjust(src, w, h, { ...NO_ADJUST, ...l.adj } as Adjust), m = maskOf(l, w, h);
-  const out = new Uint8ClampedArray(src);
-  for (let p = 0; p < m.length; p++) if (m[p]) for (let c = 0; c < 3; c++) out[p * 4 + c] = src[p * 4 + c] + (adjusted[p * 4 + c] - src[p * 4 + c]) * m[p];
+  const adj: Adjust = { ...NO_ADJUST, ...l.adj }, out = new Uint8ClampedArray(src);
+  if (isNeutral(adj)) return out;
+  const b = reach(l, w, h), m = maskOf(l, w, h, b), to = new Uint8ClampedArray(3);   // `to` rounds to 0-255 as applyAdjust does
+  for (let y = 0, p = 0; y < b.h; y++) for (let x = 0; x < b.w; x++, p++) {
+    if (!m[p]) continue;
+    const i = ((y + b.y) * w + x + b.x) * 4, v = tone([src[i] / 255, src[i + 1] / 255, src[i + 2] / 255], adj);
+    for (let c = 0; c < 3; c++) { to[c] = v[c] * 255; out[i + c] = src[i + c] + (to[c] - src[i + c]) * m[p]; }
+  }
   return out;
 }
 

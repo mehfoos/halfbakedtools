@@ -1,8 +1,7 @@
 // Opening a file into a canvas and saving a canvas as a file, in the browser. The browser's own decoders and
 // encoders are used where they work; ImageMagick (web/engine.ts) otherwise.
 import { detect, formatById, magickReadName, type FormatId } from "./formats.ts";
-import { decode, encode } from "./magick.ts";
-import { engine } from "./engine.ts";
+import { decode, encode } from "./engine.ts";
 
 /** Largest picture handled, in pixels: 16,777,216 (4096 x 4096), the canvas limit of Safari on iPhone and iPad.
  *  Bigger pictures are reduced to it when opened, and the page says so. */
@@ -23,12 +22,8 @@ export async function open(file: File, onEngine?: () => void): Promise<Opened> {
   }
   if (!f.engineRead) throw new Unsupported(`${file.name}: your browser couldn't open this ${f.label} file.`);
   onEngine?.();
-  const m = await engine();
-  const bytes = new Uint8Array(await file.arrayBuffer());
-  const rgba = (() => {
-    try { return decode(m, bytes, magickReadName(id, file.name), MAX_PIXELS); }
-    catch (e) { throw new Unsupported(`${file.name}: couldn't be read as ${f.label} (${(e as Error).message}).`); }
-  })();
+  const rgba = await decode(new Uint8Array(await file.arrayBuffer()), magickReadName(id, file.name), MAX_PIXELS)
+    .catch((e: Error) => { throw new Unsupported(`${file.name}: couldn't be read as ${f.label} (${e.message}).`); });
   const canvas = document.createElement("canvas");
   canvas.width = rgba.width; canvas.height = rgba.height;
   canvas.getContext("2d")!.putImageData(new ImageData(rgba.data as Uint8ClampedArray<ArrayBuffer>, rgba.width, rgba.height), 0, 0);
@@ -82,9 +77,8 @@ export async function save(c: HTMLCanvasElement, id: FormatId, quality = 0.9, on
   }
   if (!f.engineWrite) throw new Error(`${f.label} can't be saved by this tool.`);
   onEngine?.();
-  const m = await engine();
   const d = src.getContext("2d")!.getImageData(0, 0, src.width, src.height);
-  const bytes = encode(m, { width: d.width, height: d.height, data: d.data }, id, quality);
+  const bytes = await encode({ width: d.width, height: d.height, data: d.data }, id, quality);
   return new Blob([bytes as BlobPart], { type: f.mime });
 }
 

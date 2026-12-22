@@ -3,16 +3,18 @@
 // again from the original each time, so nothing is lost until the picture is saved. Undo and redo step through them.
 import { ACCEPT, WRITABLE, formatById, outName, type FormatId } from "./formats.ts";
 import { SLIDERS, NO_ADJUST, neutralise, type Adjust } from "./adjust.ts";
-import { NO_LOOK, BANDS, BAND_HUE, curveTable, parseCube, type Band, type BwFilter } from "./look.ts";
+import { NO_LOOK, BANDS, BAND_HUE, curveTable, parseCube, type Band, type BwFilter, type Lut } from "./look.ts";
 import { NO_GEOMETRY, FULL, RATIOS, drag, fitRatio, turnedSize, clampRect, resizeTo, type Handle, type Rect } from "./geometry.ts";
-import { render, croppedSize, finishedSize, textBox, drawText, FONT_LABEL, type Edits, type TextItem } from "./render.ts";
-import { drawMark, MARK_LABEL, isArea, type Mark, type MarkKind } from "./marks.ts";
+import { render, renderPicture, addOver, croppedSize, finishedSize, textBox, drawText, FONT_LABEL, type Edits, type TextItem } from "./render.ts";
+import { drawLine, drawMark, areaPx, MARK_LABEL, isArea, type Mark, type MarkKind } from "./marks.ts";
 import { NO_FRAME } from "./frame.ts";
 import { NO_LENS, NO_BLEND, LOCAL_SLIDERS, type Blend, type Local, type LocalAdj, type LensBlur } from "./local.ts";
 import { FILTERS, applyFilter } from "./filters.ts";
 import { open, save, download, scaled, Unsupported, MAX_PIXELS } from "./codec.ts";
-import { ENGINE_SIZE, engine } from "./engine.ts";
-import { decodeFrames, encodeFrames, isAnimated, type Frames } from "./magick.ts";
+import { ENGINE_SIZE, decodeFrames, encodeFrames } from "./engine.ts";
+import { isAnimated, type Frames } from "./magick.ts";
+import { forScreen, forSaving } from "./offpage.ts";
+import { here } from "./pixels.ts";
 import { size } from "./target.ts";
 import { warnIfUnsaved } from "@site/lib/unsaved.ts";
 
@@ -22,7 +24,8 @@ type More = "curves" | "colour" | "details" | "frame" | "double";
 
 const PREVIEW_LONG = 1400;   // longest side of the on-screen preview, in pixels
 const blank = (): Edits => ({ geo: structuredClone(NO_GEOMETRY), adj: { ...NO_ADJUST }, look: structuredClone(NO_LOOK), marks: [], texts: [], frame: { ...NO_FRAME }, local: [], lens: { ...NO_LENS }, blend: { ...NO_BLEND } });
-const clone = (e: Edits): Edits => structuredClone(e);
+/** A copy of the edits. A colour table is never changed once read, so copies share it (it can be many megabytes). */
+const clone = (e: Edits): Edits => { const { lut } = e.look, n = structuredClone({ ...e, look: { ...e.look, lut: null } }) as Edits; n.look.lut = lut; return n; };
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {}, ...kids: (Node | string)[]) => {
   const n = document.createElement(tag);
   const { class: cls, ...rest } = props as { class?: string };
@@ -82,22 +85,25 @@ export function start(root: HTMLElement) {
     t.addEventListener("drop", (e) => { e.preventDefault(); drop.classList.remove("over"); const f = e.dataTransfer?.files[0]; if (f) load(f); });
   }
 
+  let loads = 0;   // counts pictures opened, so one still opening gives way to a later choice
   async function load(f: File) {
+    const n = ++loads;
     status.textContent = `Opening ${f.name}…`;
     try {
       const o = await open(f, () => { status.textContent = `Opening ${f.name} (loading the format reader, about ${ENGINE_SIZE}, once)…`; });
-      file = f; source = o.canvas; format = o.format; anim = null; second = secondPreview = null;
+      let pic = o.canvas, moving: Frames | null = null;
       if ((o.format === "gif" || o.format === "webp") && isAnimated(new Uint8Array(await f.slice(0, 4 << 20).arrayBuffer()))) {
         status.textContent = `Opening the frames of ${f.name}…`;
-        const m = await engine();
-        const a = decodeFrames(m, new Uint8Array(await f.arrayBuffer()), undefined, MAX_PIXELS);
+        const a = await decodeFrames(new Uint8Array(await f.arrayBuffer()), MAX_PIXELS);
         if (a.frames.length > 1) {
-          anim = a;
+          moving = a;
           const c = document.createElement("canvas"); c.width = a.width; c.height = a.height;
           c.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(a.frames[0].data), a.width, a.height), 0, 0);
-          source = c;
+          pic = c;
         }
       }
+      if (n !== loads) return;
+      file = f; source = pic; format = o.format; anim = moving; setSecond(null); picture++;
       preview = scaled(source, Math.min(1, PREVIEW_LONG / Math.max(source.width, source.height)));
       history = []; at = -1; savedAt = 0; ratioId = "free"; selected = -1;
       commit(blank());
@@ -110,14 +116,18 @@ export function start(root: HTMLElement) {
         : "";
       show();
     } catch (e) {
-      status.textContent = e instanceof Unsupported ? e.message : `Couldn't open ${f.name}: ${(e as Error).message}`;
+      if (n === loads) status.textContent = e instanceof Unsupported ? e.message : `Couldn't open ${f.name}: ${(e as Error).message}`;
     }
   }
   const defaultOut = (): FormatId => (formatById(format).engineWrite || formatById(format).browserWrite ? format : "jpeg");
 
   // --- History ---------------------------------------------------------------------------------------------------
-  // A cheap fingerprint of edits for spotting a commit that changes nothing (a colour table counts by name and size).
-  const key = (e: Edits) => JSON.stringify({ ...e, look: { ...e.look, lut: e.look.lut ? [e.look.lut.name, e.look.lut.size, e.look.lut.data.length] : null } });
+  // A cheap fingerprint of edits, for spotting a commit that changes nothing and a drawing already made (a colour table
+  // counts by a number given to each one read).
+  const lutNo = new WeakMap<Lut, number>();
+  let luts = 0;
+  const lutId = (l: Lut) => { if (!lutNo.has(l)) lutNo.set(l, ++luts); return lutNo.get(l)!; };
+  const key = (e: Edits) => JSON.stringify({ ...e, look: { ...e.look, lut: e.look.lut && lutId(e.look.lut) } });
   function commit(next: Edits) {
     if (at >= 0 && key(history[at]) === key(next)) { edits = clone(next); return; }   // e.g. a text box losing focus after Undo
     history = history.slice(0, at + 1);
@@ -137,40 +147,99 @@ export function start(root: HTMLElement) {
   for (const ev of ["pointerup", "pointerleave", "pointercancel"]) compareB.addEventListener(ev, () => { if (comparing) { comparing = false; draw(); } });
 
   // --- Drawing ---------------------------------------------------------------------------------------------------
-  let raf = 0;
+  // The heavy work is done in the background (web/offpage.ts), one drawing at a time: while one is being made, later
+  // changes wait and only the newest is drawn next. The last few drawings are kept, so changing screens, comparing or
+  // undoing usually shows at once.
+  let raf = 0, picture = 0, seconds = 0, drawing = false, touching = false, held = false, shownScreen = "";
+  const setSecond = (c: HTMLCanvasElement | null) => { second = c; secondPreview = c && scaled(c, Math.min(1, PREVIEW_LONG / Math.max(c.width, c.height))); seconds++; };
+  const keeper = () => {
+    const kept = new Map<string, HTMLCanvasElement>();
+    return async (k: string, make: () => Promise<HTMLCanvasElement>) => {
+      const c = kept.get(k) ?? await make();
+      kept.delete(k); kept.set(k, c);
+      if (kept.size > 3) kept.delete(kept.keys().next().value!);
+      return c;
+    };
+  };
+  const pictures = keeper();
+  const finished = new Map<string, HTMLCanvasElement>();
+
+  /** What should be on screen now. Each screen leaves out what it draws on top itself, or what isn't placed yet. */
+  function wanted() {
+    const all = comparing ? blank() : edits, on = (m: Mode) => mode === m && !comparing, over = on("text") || on("draw") || on("retouch");
+    const e: Edits = on("crop")
+      ? { ...blank(), geo: { ...all.geo, crop: FULL }, adj: all.adj, look: all.look }   // retouching is placed on the cropped picture
+      : { ...all, texts: on("text") ? [] : all.texts, frame: over ? NO_FRAME : all.frame };
+    const base = `${picture} ${seconds} ${key({ ...e, marks: [], texts: [], frame: NO_FRAME })}`;
+    const screen = `${picture} ${mode} ${comparing}`;
+    return { e: clone(e), base, key: base + JSON.stringify([e.marks, e.texts, e.frame]), screen, place: screen + JSON.stringify(e.geo) };
+  }
+  type Wanted = ReturnType<typeof wanted>;
+  async function make(w: Wanted): Promise<HTMLCanvasElement> {
+    const src = preview!, sec = secondPreview, v = view(), { marks, texts, frame } = w.e;
+    const pic = await pictures(w.base, () => renderPicture(src, src.width, src.height, w.e, { second: sec, view: v, run: forScreen }));
+    if (!marks.length && !texts.length && !frame.space && !frame.ratio) return pic;
+    const copy = el("canvas", { width: pic.width, height: pic.height });
+    copy.getContext("2d", { willReadFrequently: true })!.drawImage(pic, 0, 0);
+    return addOver(copy, w.e, forScreen);
+  }
+
   function draw() { cancelAnimationFrame(raf); raf = requestAnimationFrame(drawNow); }
-  function drawNow() {
+  async function drawNow() {
     if (!preview || !source) return;
-    const overlay = mode === "crop" || mode === "text" || mode === "draw" || mode === "retouch";
-    const e = comparing ? blank() : edits;
-    const c = render(preview, preview.width, preview.height, e, { second: secondPreview,
-      view: view(), crop: mode !== "crop" || comparing, texts: mode !== "text" || comparing,
-      marks: mode !== "draw" || comparing, frame: !overlay || comparing,
-    });
-    c.className = "pic";
-    canvasBox.replaceChildren(c);
-    if (!comparing && mode === "crop") cropOverlay(c);
-    if (!comparing && mode === "text") textOverlay(c);
-    if (!comparing && mode === "draw") drawOverlay(c);
-    if (!comparing && mode === "retouch") retouchOverlay(c);
-    if (picking) c.style.cursor = "crosshair";
     const out = finishedSize(source.width, source.height, edits);
     info.textContent = `${file?.name ?? ""} · ${formatById(format).label} · ${size(file?.size ?? 0)} · ${source.width} × ${source.height}${out.w !== source.width || out.h !== source.height ? ` → ${out.w} × ${out.h}` : ""}`;
     undoB.disabled = at <= 0; redoB.disabled = at >= history.length - 1;
+    let w = wanted();
+    const ready = finished.get(w.key);
+    if (ready) return put(ready, w);
+    // Until the new drawing is there, handles of another screen or shape of picture must not be used.
+    canvasBox.classList.toggle("waiting", w.place !== shownScreen);
+    if (!shownScreen.startsWith(w.screen)) [...canvasBox.children].forEach((n) => { if (!n.classList.contains("pic")) n.remove(); });
+    if (drawing) return;
+    drawing = true; canvasBox.classList.add("working");
+    try {
+      for (;;) {
+        const c = finished.get(w.key) ?? await make(w);
+        finished.delete(w.key); finished.set(w.key, c);
+        if (finished.size > 3) finished.delete(finished.keys().next().value!);
+        const now = wanted();
+        if (now.screen === w.screen && (now.key === w.key || !finished.has(now.key))) { put(c, w); canvasBox.classList.toggle("waiting", now.place !== w.place); }
+        if (now.key === w.key && now.screen === w.screen) break;
+        w = now;
+      }
+    } catch (e) { status.textContent = `Couldn't draw the picture: ${(e as Error).message}`; }
+    finally { drawing = false; canvasBox.classList.remove("working"); }
   }
+  /** Shows a drawing and the handles of the current screen. Not while something on the picture is being dragged:
+   *  replacing the element under the finger would end the drag. It is shown on letting go. */
+  function put(c: HTMLCanvasElement, w: Wanted) {
+    if (touching) { held = true; return; }
+    c.className = "pic"; c.style.cursor = picking ? "crosshair" : "";
+    canvasBox.replaceChildren(c);
+    canvasBox.classList.remove("waiting");
+    shownScreen = w.place;
+    if (comparing) return;
+    if (mode === "crop") cropOverlay(c);
+    if (mode === "text") textOverlay(c);
+    if (mode === "draw") drawOverlay(c, w.e.marks);
+    if (mode === "retouch") retouchOverlay(c);
+  }
+  canvasBox.addEventListener("pointerdown", () => { touching = true; }, true);
+  for (const ev of ["pointerup", "pointercancel"]) window.addEventListener(ev, () => { touching = false; if (held) { held = false; draw(); } });
 
   // White balance: the next tap on the picture sets warmth and tint so that spot (5 x 5 pixels, before the sliders)
   // becomes neutral grey.
-  canvasBox.addEventListener("pointerdown", (ev) => {
+  canvasBox.addEventListener("pointerdown", async (ev) => {
     if (!picking || !preview) return;
+    picking = false;
     const c = canvasBox.querySelector<HTMLCanvasElement>("canvas.pic")!, r = c.getBoundingClientRect();
-    const plain = render(preview, preview.width, preview.height, { ...edits, adj: { ...NO_ADJUST }, look: structuredClone(NO_LOOK), marks: [], texts: [], frame: { ...NO_FRAME }, local: [], lens: { ...NO_LENS } });
+    const plain = await render(preview, preview.width, preview.height, { ...edits, adj: { ...NO_ADJUST }, look: structuredClone(NO_LOOK), marks: [], texts: [], frame: { ...NO_FRAME }, local: [], lens: { ...NO_LENS }, blend: { ...NO_BLEND } }, { run: forScreen });
     const x = Math.round((ev.clientX - r.left) / r.width * plain.width), y = Math.round((ev.clientY - r.top) / r.height * plain.height);
     const d = plain.getContext("2d")!.getImageData(Math.max(0, x - 2), Math.max(0, y - 2), 5, 5).data;
     let sr = 0, sg = 0, sb = 0, n = 0;
     for (let i = 0; i < d.length; i += 4) { sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; n++; }
     const wb = neutralise(sr / n / 255, sg / n / 255, sb / n / 255);
-    picking = false;
     commit({ ...edits, adj: { ...edits.adj, ...wb } });
     status.textContent = `White balance set from that spot: warmth ${wb.warmth}, tint ${wb.tint}.`;
     show();
@@ -256,19 +325,22 @@ export function start(root: HTMLElement) {
   }
 
   // --- Draw overlay ----------------------------------------------------------------------------------------------
-  function drawOverlay(c: HTMLCanvasElement) {
+  // `shown`: the marks already in the picture `c`. Marks added since are drawn on top until the picture has them too.
+  function drawOverlay(c: HTMLCanvasElement, shown: Mark[]) {
     const layer = el("canvas", { class: "drawlayer" });
     layer.width = c.width; layer.height = c.height;
     canvasBox.append(layer);
-    const ctx = layer.getContext("2d", { willReadFrequently: true })!;
+    const ctx = layer.getContext("2d")!;
     const paint = (extra?: Mark) => {
       ctx.clearRect(0, 0, layer.width, layer.height);
-      ctx.drawImage(c, 0, 0);
-      for (const m of [...edits.marks, ...(extra ? [extra] : [])]) drawMark(ctx, m, layer.width, layer.height);
-      if (extra && isArea(extra.kind) && extra.points.length > 1) {   // outline of the box being dragged
+      for (const m of [...edits.marks.slice(shown.length), ...(extra ? [extra] : [])]) {
+        if (m.kind !== "blur" && m.kind !== "pixelate") drawLine(ctx, m, layer.width, layer.height);
+        if (!isArea(m.kind) || m.points.length < 2 || (m !== extra && m.kind !== "blur" && m.kind !== "pixelate")) continue;
+        // Outline of a box being dragged, or of one whose blur is still being worked out.
+        const a = areaPx(m, layer.width, layer.height);
         ctx.save(); ctx.setLineDash([6, 4]); ctx.strokeStyle = "#fff"; ctx.lineWidth = 2;
-        const [[x0, y0], [x1, y1]] = [extra.points[0], extra.points[extra.points.length - 1]];
-        ctx.strokeRect(x0 * layer.width, y0 * layer.height, (x1 - x0) * layer.width, (y1 - y0) * layer.height); ctx.restore();
+        if (m.kind === "blur" || m.kind === "pixelate") { ctx.fillStyle = "rgba(128,128,128,0.6)"; ctx.fillRect(a.x, a.y, a.w, a.h); }
+        ctx.strokeRect(a.x, a.y, a.w, a.h); ctx.restore();
       }
     };
     paint();
@@ -346,7 +418,8 @@ export function start(root: HTMLElement) {
       JSON.stringify([a, { ...la, lut: la.lut?.name ?? null }]) === JSON.stringify([b, { ...lb, lut: lb.lut?.name ?? null }]);
     for (const f of FILTERS) {
       const fx = applyFilter(f);
-      const c = render(tiny, tiny.width, tiny.height, { ...edits, ...fx, marks: [], texts: [], frame: { ...NO_FRAME }, local: [], lens: { ...NO_LENS } }, { view: tiny.width / source!.width });
+      const c = el("canvas", { width: tiny.width, height: tiny.height });
+      render(tiny, tiny.width, tiny.height, { ...edits, ...fx, marks: [], texts: [], frame: { ...NO_FRAME }, local: [], lens: { ...NO_LENS } }, { view: tiny.width / source!.width, run: here }).then((pic) => c.replaceWith(pic));
       const b = el("button", { type: "button", class: "filter" }, c, el("span", { textContent: f.label }));
       b.setAttribute("aria-pressed", String(sameLook(edits.adj, fx.adj, edits.look, fx.look)));
       b.addEventListener("click", () => { commit({ ...edits, ...applyFilter(f) }); show(); });
@@ -579,26 +652,27 @@ export function start(root: HTMLElement) {
     const b = edits.blend;
     const pick = el("input", { type: "file", accept: ACCEPT, hidden: true });
     pick.addEventListener("change", async () => {
-      const f = pick.files?.[0]; pick.value = "";
+      const f = pick.files?.[0], n = loads; pick.value = "";
       if (!f) return;
       try {
         const o = await open(f, () => { status.textContent = `Opening ${f.name} (loading the format reader, about ${ENGINE_SIZE}, once)…`; });
-        second = o.canvas; secondPreview = scaled(o.canvas, Math.min(1, PREVIEW_LONG / Math.max(o.canvas.width, o.canvas.height)));
+        if (n !== loads) return;   // another picture was opened meanwhile
+        setSecond(o.canvas);
         status.textContent = `Second picture: ${f.name}.`;
-        commit({ ...edits, blend: { ...edits.blend, on: true } }); morePanel(); drawNow();
+        commit({ ...edits, blend: { ...edits.blend, on: true } }); if (mode === "more") morePanel(); drawNow();
       } catch (e) { status.textContent = e instanceof Unsupported ? e.message : `Couldn't open ${f.name}: ${(e as Error).message}`; }
     });
     const setB = (patch: Partial<Blend>, final = false) => { const n = { ...edits, blend: { ...edits.blend, ...patch } }; if (final) { commit(n); drawNow(); } else { edits = n; draw(); } };
     const MODES: [Blend["mode"], string][] = [["screen", "Lighten (screen)"], ["multiply", "Darken (multiply)"], ["overlay", "Overlay"], ["soft-light", "Soft light"], ["lighten", "Lighter of the two"], ["darken", "Darker of the two"], ["source-over", "Normal"]];
-    const mode = el("select", { ariaLabel: "Blend" }, ...MODES.map(([v, l]) => el("option", { value: v, textContent: l })));
-    mode.value = b.mode;
-    mode.addEventListener("change", () => setB({ mode: mode.value as Blend["mode"] }, true));
+    const how = el("select", { ariaLabel: "Blend" }, ...MODES.map(([v, l]) => el("option", { value: v, textContent: l })));
+    how.value = b.mode;
+    how.addEventListener("change", () => setB({ mode: how.value as Blend["mode"] }, true));
     const rows: (HTMLElement | string)[] = [
       el("p", { class: "small muted", textContent: "Lays a second picture over this one, like two photos taken on the same frame of film. The second picture stays on your device too." }),
       el("div", { class: "row" }, btn(second ? "Choose another second picture" : "Choose a second picture", () => pick.click(), second ? "" : "primary"), pick,
-        second ? btn("Remove it", () => { second = secondPreview = null; commit({ ...edits, blend: { ...NO_BLEND } }); morePanel(); drawNow(); }) : "")];
+        second ? btn("Remove it", () => { setSecond(null); commit({ ...edits, blend: { ...NO_BLEND } }); morePanel(); drawNow(); }) : "")];
     if (second) rows.push(
-      el("div", { class: "row" }, el("label", {}, "Blend ", mode)),
+      el("div", { class: "row" }, el("label", {}, "Blend ", how)),
       slider("Strength", 0, 100, b.opacity, (v) => setB({ opacity: v }), () => commit(edits), "", 1, "%"),
       slider("Size", 100, 400, b.scale, (v) => setB({ scale: v }), () => commit(edits), "Enlarges the second picture.", 1, "%"),
       slider("Across", 0, 100, Math.round(b.x * 100), (v) => setB({ x: v / 100 }), () => commit(edits), "Which part of the second picture shows, left to right.", 1, "%"),
@@ -722,13 +796,17 @@ export function start(root: HTMLElement) {
       !f.alpha ? el("p", { class: "small muted", textContent: `${f.label} can't store transparency: see-through parts become white.` }) : "",
       el("div", { class: "row" }, el("label", {}, "Width ", saveW), el("span", { class: "small muted", textContent: `pixels (now ${o.w} × ${o.h}; leave empty to keep; the height follows)` })),
       el("div", { class: "row" }, el("label", { class: "grow" }, "Name ", saveName)),
-      el("div", { class: "row" }, btn("Save picture", doSave, "primary")),
+      el("div", { class: "row" }, saveB),
       saveMsg,
       el("p", { class: "small muted", textContent: "Saving leaves out the photo's hidden details (camera, place, date)." }));
   }
+  // Saving works on the edits as they were when the button was pressed; you can go on editing meanwhile.
+  const saveB = btn("Save picture", doSave, "primary");
   async function doSave() {
-    if (!source) return;
-    const id = saveFmt.value as FormatId;
+    if (!source || !file) return;
+    const id = saveFmt.value as FormatId, src = source, sec = second, moving = anim, f = file, e = clone(edits), step = at, n = picture;
+    const q = Number(saveQ.value) / 100, name = saveName.value.trim() || outName(f.name, id, "edited"), opts = { second: sec, run: forSaving };
+    saveB.disabled = true;
     saveMsg.textContent = "Saving…";
     await new Promise((r) => setTimeout(r, 30));
     try {
@@ -742,25 +820,25 @@ export function start(root: HTMLElement) {
         ctx.imageSmoothingQuality = "high"; ctx.drawImage(pic, 0, 0, sz.w, sz.h);
         return c;
       };
-      let out = finish(render(source, source.width, source.height, edits, { second }));
+      const out = finish(await render(src, src.width, src.height, e, opts));
       let blob: Blob;
-      if (anim && (id === "gif" || id === "webp")) {
+      if (moving && (id === "gif" || id === "webp")) {
         // Every frame through the same edits, then written as one animation.
         const frames: Frames["frames"] = [], fc = document.createElement("canvas");
-        fc.width = anim.width; fc.height = anim.height;
-        for (let i = 0; i < anim.frames.length; i++) {
-          if (i % 5 === 0) { saveMsg.textContent = `Saving frame ${i + 1} of ${anim.frames.length}…`; await new Promise((r) => setTimeout(r, 0)); }
-          fc.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(anim.frames[i].data), anim.width, anim.height), 0, 0);
-          const pic = i ? finish(render(fc, fc.width, fc.height, edits, { second })) : out;
-          frames.push({ data: pic.getContext("2d")!.getImageData(0, 0, pic.width, pic.height).data, ms: anim.frames[i].ms });
+        fc.width = moving.width; fc.height = moving.height;
+        for (let i = 0; i < moving.frames.length; i++) {
+          saveMsg.textContent = `Saving frame ${i + 1} of ${moving.frames.length}…`;
+          await new Promise((r) => setTimeout(r, 0));
+          fc.getContext("2d")!.putImageData(new ImageData(new Uint8ClampedArray(moving.frames[i].data), moving.width, moving.height), 0, 0);
+          const pic = i ? finish(await render(fc, fc.width, fc.height, e, opts)) : out;
+          frames.push({ data: pic.getContext("2d")!.getImageData(0, 0, pic.width, pic.height).data, ms: moving.frames[i].ms });
         }
-        const m = await engine();
-        blob = new Blob([encodeFrames(m, { width: out.width, height: out.height, frames, loops: anim.loops }, id, Number(saveQ.value) / 100) as BlobPart], { type: `image/${id}` });
-      } else blob = await save(out, id, Number(saveQ.value) / 100, () => { saveMsg.textContent = `Saving (loading the format writer, about ${ENGINE_SIZE}, once)…`; });
-      const name = saveName.value.trim() || outName(file!.name, id, "edited");
+        blob = new Blob([await encodeFrames({ width: out.width, height: out.height, frames, loops: moving.loops }, id, q) as BlobPart], { type: `image/${id}` });
+      } else blob = await save(out, id, q, () => { saveMsg.textContent = `Saving (loading the format writer, about ${ENGINE_SIZE}, once)…`; });
       download(blob, name);
-      savedAt = at;
-      saveMsg.textContent = `Saved ${name}: ${size(blob.size)}, ${out.width} × ${out.height} pixels${anim && (id === "gif" || id === "webp") ? `, ${anim.frames.length} frames` : ""} (the original was ${size(file!.size)}).`;
-    } catch (e) { saveMsg.textContent = `Couldn't save: ${(e as Error).message}`; }
+      if (n === picture) savedAt = step;
+      saveMsg.textContent = `Saved ${name}: ${size(blob.size)}, ${out.width} × ${out.height} pixels${moving && (id === "gif" || id === "webp") ? `, ${moving.frames.length} frames` : ""} (the original was ${size(f.size)}).`;
+    } catch (err) { saveMsg.textContent = `Couldn't save: ${(err as Error).message}`; if (mode !== "save") status.textContent = saveMsg.textContent; }
+    finally { saveB.disabled = false; }
   }
 }

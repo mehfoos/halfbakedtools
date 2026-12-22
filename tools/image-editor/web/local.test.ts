@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { falloff, maskOf, applyLocalAdjust, heal, lensMask, applyLens, motionBlur, blendSource, NO_LENS, NO_BLEND } from "./local.ts";
+import { falloff, maskOf, applyLocalAdjust, heal, lensMask, applyLens, motionBlur, blendSource, NO_LENS, NO_BLEND, type Brush, type Point } from "./local.ts";
+import { applyAdjust, NO_ADJUST } from "./adjust.ts";
 
 const flat = (w: number, h: number, rgb: [number, number, number]) => {
   const d = new Uint8ClampedArray(w * h * 4);
@@ -73,4 +74,19 @@ test("double exposure placement covers the picture and stays inside the second p
   assert.deepEqual(r, { x: 50, y: 0, w: 100, h: 100 });
   const z = blendSource(200, 100, 100, 100, { ...NO_BLEND, scale: 200, x: 1, y: 1 });
   assert.deepEqual(z, { x: 150, y: 50, w: 50, h: 50 });
+});
+
+test("strokes and points: working out only the pixels under the mask gives the same as adjusting the whole picture", () => {
+  const w = 61, h = 47, src = new Uint8ClampedArray(w * h * 4);
+  for (let i = 0; i < src.length; i++) src[i] = (i * 7919 + (i >> 3) * 31) % 256;
+  const adj = { brightness: 40, contrast: -20, saturation: 55, warmth: 30, shadows: 25 };
+  const cases = [
+    { kind: "point", x: 0.02, y: 0.97, r: 0.4, adj }, { kind: "point", x: 0.5, y: 0.5, r: 3, adj },
+    { kind: "brush", points: [[0.1, 0.2], [0.9, 0.75], [1, 0]], r: 0.08, adj },
+  ] as (Brush | Point)[];
+  for (const l of cases) {
+    const all = applyAdjust(src, w, h, { ...NO_ADJUST, ...adj }), m = maskOf(l, w, h), want = new Uint8ClampedArray(src);
+    for (let p = 0; p < m.length; p++) if (m[p]) for (let c = 0; c < 3; c++) want[p * 4 + c] = src[p * 4 + c] + (all[p * 4 + c] - src[p * 4 + c]) * m[p];
+    assert.deepEqual(applyLocalAdjust(src, w, h, l), want);
+  }
 });
