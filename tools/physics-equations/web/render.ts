@@ -70,31 +70,34 @@ export function secondLine(e: Entry): string {
 /** How the second source puts the equation differently, and what a book that has only part of it says. */
 export function secondNotes(e: Entry): string {
   const s = e.checks?.second;
-  return (s?.note ? `<p>${esc(s.note)}</p>` : "") + (s?.also ? `<p class="muted">${esc(s.also.name)} ${cite(s.also.ref)} was compared too. ${esc(s.also.text)}</p>` : "");
+  return (s?.note ? `<p>${lowered(s.note)}</p>` : "") + (s?.also ? `<p class="muted">${esc(s.also.name)} ${cite(s.also.ref)} was compared too. ${lowered(s.also.text)}</p>` : "");
 }
 
+/** Prose with its lowered letters: E_cm becomes E with a small cm below. */
+export const lowered = (s: string): string => esc(s).replace(/([A-Za-zα-ωΑ-Ω])_([A-Za-z0-9]+(?:,[a-z]+)?)/g, "$1<sub>$2</sub>");
+const lowerName = (q: Quantity): string => (/^(Lagrangian|Hamiltonian|Reynolds|Mach|Poisson|Madelung|Hubble|Froude|Manning|Stanton|Prandtl|Biot|R factor)/.test(q.name) ? q.name : q.name[0]!.toLowerCase() + q.name.slice(1));
 const link = (e: Entry): string => `<a href="${entryUrl(e.id)}">${esc(e.name)}</a>`;
 
 /** The lines under the formula that say where an empirical law comes from, and which way a general form and its approximation relate. */
 export function approxNotes(e: Entry): string {
   const out: string[] = [];
-  if (e.empirical) out.push(`<p class="pe-approx"><b>An empirical law.</b> It was found as a pattern in measurements. ${esc(e.empirical.text)} ${where(e.empirical)}</p>`);
-  if (e.approxOf) out.push(`<p class="pe-approx"><b>An approximation.</b> This is what the general form, ${link(E[e.approxOf.id])}, becomes when ${esc(e.approxOf.when)}. ${where(e.approxOf)}</p>`);
-  for (const a of approximationsOf(e.id, ENTRIES)) out.push(`<p class="pe-approx"><b>The general form.</b> Its approximation, ${link(a)}, is what this becomes when ${esc(a.approxOf!.when)}. ${where(a.approxOf!)}</p>`);
+  if (e.empirical) out.push(`<p class="pe-approx"><b>An empirical law.</b> It was found as a pattern in measurements. ${lowered(e.empirical.text)} ${where(e.empirical)}</p>`);
+  if (e.approxOf) out.push(`<p class="pe-approx"><b>An approximation.</b> This is what the general form, ${link(E[e.approxOf.id])}, becomes when ${lowered(e.approxOf.when)}. ${where(e.approxOf)}</p>`);
+  for (const a of approximationsOf(e.id, ENTRIES)) out.push(`<p class="pe-approx"><b>The general form.</b> Its approximation, ${link(a)}, is what this becomes when ${lowered(a.approxOf!.when)}. ${where(a.approxOf!)}</p>`);
   return out.join("");
 }
 
 export function symbolTable(e: Entry): string {
   const rows = Object.entries(e.symbols).map(([name, u]) => {
     const q = Q[u.q];
-    const more = `<details class="pe-more"><summary>More about ${esc(q.name.toLowerCase())}</summary><div class="details-body">
-      <p>${esc(q.plain)}</p>
+    const more = `<details class="pe-more"><summary>More about ${esc(lowerName(q))}</summary><div class="details-body">
+      <p>${lowered(q.plain)}</p>
       ${q.aka.length ? `<p><b>Other names:</b> ${q.aka.map(esc).join("; ")}.</p>` : ""}
-      ${q.otherSymbols.length ? `<p><b>Other symbols:</b> ${q.otherSymbols.map(esc).join("; ")}.</p>` : ""}
+      ${q.otherSymbols.length ? `<p><b>Other symbols:</b> ${q.otherSymbols.map(lowered).join("; ")}.</p>` : ""}
       ${q.refValues.length ? `<p><b>Common values:</b></p><ul>${q.refValues.map((v) => `<li>${esc(v.label)}: ${esc(withUnit(v.value, v.unit, 10))} ${where(v)}</li>`).join("")}</ul>` : ""}
-      <p><a href="${quantityUrl(q.id)}">Everything about ${esc(q.name.toLowerCase())}</a></p>
+      <p><a href="${quantityUrl(q.id)}">Everything about ${esc(lowerName(q))}</a></p>
     </div></details>`;
-    return `<tr><th scope="row" class="pe-symcell">${symHtml(name, u.show)}</th><td>${esc(u.meaning)}${more}</td><td class="pe-unitcell">${q.si ? esc(labelOfUnit(q.si)) : "pure number"}</td></tr>`;
+    return `<tr><th scope="row" class="pe-symcell">${symHtml(name, u.show)}</th><td>${lowered(u.meaning)}${more}</td><td class="pe-unitcell">${q.si ? esc(labelOfUnit(q.si)) : "pure number"}</td></tr>`;
   });
   for (const c of e.constants) {
     const k = C[c];
@@ -104,7 +107,7 @@ export function symbolTable(e: Entry): string {
 }
 
 export const dimHtml = (d: Dim): string => katex.renderToString(dimTeX(d), { output: "htmlAndMathml" });
-const quantityLink = (q: Quantity): string => `<a href="${quantityUrl(q.id)}">${esc(q.name.toLowerCase())}</a>`;
+const quantityLink = (q: Quantity): string => `<a href="${quantityUrl(q.id)}">${esc(lowerName(q))}</a>`;
 /** Said wherever quantities share a dimension. */
 export const NOT_THE_SAME = "Equal dimensions do not make two quantities the same thing. Torque and energy both have mass times length squared over time squared, but torque is a turning effect and energy is not.";
 
@@ -125,7 +128,6 @@ export function dimensionsHtml(e: Entry): string {
 }
 
 /** Text with X_abc shown as a subscript. */
-const lowered = (s: string): string => esc(s).replace(/([A-Za-zα-ωΔΦ])_([A-Za-z]+(?:,[a-z]+)?)/g, "$1<sub>$2</sub>");
 
 /** The drawings of an entry, if it has any. */
 export const picturesHtml = (e: Entry): string => picturesOf(e.id).map(({ place, p }) => `<figure class="pe-picture" data-picture="${place}">
@@ -137,18 +139,18 @@ export const picturesHtml = (e: Entry): string => picturesOf(e.id).map(({ place,
 export function connections(e: Entry): string {
   const item = (k: Entry, text: string): string => `<div class="pe-link-item">${card(k)}<p>${text}</p></div>`;
   const general = e.approxOf;
-  const fromItems = e.from.filter((f) => f.id !== general?.id).map((f) => item(E[f.id], esc(f.how)));
-  if (general) fromItems.unshift(item(E[general.id], `This equation is what its general form becomes when ${esc(general.when)}. ${where(general)}`));
+  const fromItems = e.from.filter((f) => f.id !== general?.id).map((f) => item(E[f.id], lowered(f.how)));
+  if (general) fromItems.unshift(item(E[general.id], `This equation is what its general form becomes when ${lowered(general.when)}. ${where(general)}`));
   const inSource = e.from.length ? "" : `<p class="muted">${general ? "In the source" : "Nothing in this set. In the source"} it is stated as ${e.kind === "law" ? "a law, which rests on experiment" : "a definition"}, without being derived from another equation here. ${cite(e.source.ref)}</p>`;
   const kids = childrenOf(e.id, ENTRIES).sort((a, b) => Number(b.approxOf?.id === e.id) - Number(a.approxOf?.id === e.id));
   const toItems = kids.map((k) => k.approxOf?.id === e.id
-    ? item(k, `When ${esc(k.approxOf.when)}, this equation becomes its approximation. ${where(k.approxOf)}`)
-    : item(k, esc(k.from.find((f) => f.id === e.id)!.how)));
+    ? item(k, `When ${lowered(k.approxOf.when)}, this equation becomes its approximation. ${where(k.approxOf)}`)
+    : item(k, lowered(k.from.find((f) => f.id === e.id)!.how)));
   return `<div class="pe-links">
     <div><h3>Follows from</h3>${fromItems.join("")}${inSource}</div>
     <div><h3>Leads to</h3>${toItems.join("") || `<p class="muted">Nothing in this set yet.</p>`}</div>
   </div>
-  ${e.derivation ? `<p class="pe-derivation"><b>How the source gets there:</b> ${esc(e.derivation)} The source's own text is in ${cite(e.source.ref)}, <a href="${esc(e.source.url)}" target="_blank" rel="noopener">${esc(placeOf(e.source.section))}</a>.</p>` : ""}`;
+  ${e.derivation ? `<p class="pe-derivation"><b>How the source gets there:</b> ${lowered(e.derivation)} The source's own text is in ${cite(e.source.ref)}, <a href="${esc(e.source.url)}" target="_blank" rel="noopener">${esc(placeOf(e.source.section))}</a>.</p>` : ""}`;
 }
 
 export const STEP_NAMES = ["Starting points", "One step on", "Two steps on", "Three steps on", "Four steps on", "Five steps on"];
@@ -200,10 +202,10 @@ export function calculatorHtml(d: CalcData, id: string): string {
       ? `<select data-unit="${v}" aria-label="Unit of ${esc(plainSym(v))}">${units.map((u) => option(u, labelOfUnit(u) || "no unit", st.units[v] === u)).join("")}</select>`
       : "";
     const pick = q.refValues.length
-      ? `<select class="pe-pick" data-pick="${v}" aria-label="Common values of ${esc(q.name.toLowerCase())}">${option("", "Common values…")}${q.refValues.map((r, i) => option(String(i), `${r.label}: ${withUnit(r.value, r.unit, 10)}`)).join("")}</select>`
+      ? `<select class="pe-pick" data-pick="${v}" aria-label="Common values of ${esc(lowerName(q))}">${option("", "Common values…")}${q.refValues.map((r, i) => option(String(i), `${r.label}: ${withUnit(r.value, r.unit, 10)}`)).join("")}</select>`
       : "";
     return `<div class="pe-field" data-field="${v}">
-      <label for="v-${id}-${v}"><span class="pe-fsym" data-sym="${v}">${symHtml(v)}</span> <span>${esc(e.symbols[v].meaning)}</span></label>
+      <label for="v-${id}-${v}"><span class="pe-fsym" data-sym="${v}">${symHtml(v)}</span> <span>${lowered(e.symbols[v].meaning)}</span></label>
       <div class="pe-field-row">
         <input class="pe-num" type="text" inputmode="decimal" autocomplete="off" id="v-${id}-${v}" data-value="${v}" placeholder="number">
         ${unitSel}${pick}
@@ -219,12 +221,12 @@ export function calculatorHtml(d: CalcData, id: string): string {
         <button type="button" class="link" data-reset="${c}" hidden>Reset</button>
       </div>
     </div>`).join("");
-  const simp = (e.simplifications ?? []).map((s, i) => `<li><button type="button" class="small" data-simp="${i}">${esc(s.title)}</button> <span>${esc(s.text)}${s.result ? ` The formula becomes ${maths(parseEquation(s.result))}.` : ""} ${where(s)}</span></li>`).join("");
+  const simp = (e.simplifications ?? []).map((s, i) => `<li><button type="button" class="small" data-simp="${i}">${esc(s.title)}</button> <span>${lowered(s.text)}${s.result ? ` The formula becomes ${maths(parseEquation(s.result))}.` : ""} ${where(s)}</span></li>`).join("");
   const other = otherVersion(d, e);
   const num = (data: string, label: string, extra = ""): string => `<label>${label} <input class="pe-short" type="text" inputmode="decimal" autocomplete="off" ${data}${extra}></label>`;
   return `<noscript><p class="notice info">The calculator and graph need JavaScript. Everything else on this page works without it.</p></noscript>
   <div class="pe-calc" data-calc="${id}" hidden>
-    ${e.calc ? `<p class="muted">${esc(e.calc.note)} It uses ${maths(calcEquation(e, d.entries))}.</p>` : ""}
+    ${e.calc ? `<p class="muted">${lowered(e.calc.note)} It uses ${maths(calcEquation(e, d.entries))}.</p>` : ""}
     ${e.expand ? `<p class="muted">The calculator writes ${Object.keys(e.expand).map((k) => symHtml(k)).join(", ")} out in full:</p><div class="pe-mathblock">${maths(calcEquation(e, d.entries), true)}</div>` : ""}
     <div class="pe-calc-top">
       <label for="k-${id}">Find</label>
@@ -232,7 +234,7 @@ export function calculatorHtml(d: CalcData, id: string): string {
       ${e.example ? `<button type="button" class="primary" data-example>Load the source's example</button>` : ""}
       <button type="button" data-clear>Clear</button>
     </div>
-    ${vars.filter((v) => e.symbols[v].noSolve).map((v) => `<p class="muted">${esc(e.symbols[v].noSolve!)}</p>`).join("")}
+    ${vars.filter((v) => e.symbols[v].noSolve).map((v) => `<p class="muted">${lowered(e.symbols[v].noSolve!)}</p>`).join("")}
     ${simp ? `<div class="pe-simp"><p><b>Suggested values</b></p><ul>${simp}</ul></div>` : ""}
     <div class="pe-fields">${fields}${consts}</div>
     <div class="pe-result" data-result aria-live="polite"></div>
@@ -263,7 +265,7 @@ export function calculatorHtml(d: CalcData, id: string): string {
 export function solvedCases(e: Entry, d: CalcData): string {
   return (e.solved ?? []).map((s) => {
     const t = E[s.entry];
-    return `<section class="pe-solved"><h3>${esc(s.when)}</h3><p>${formula(t)} <a href="${entryUrl(t.id)}">Open this equation's own page</a></p><ul class="pe-assume">${t.assumptions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>${calculatorHtml(d, t.id)}</section>`;
+    return `<section class="pe-solved"><h3>${lowered(s.when)}</h3><p>${formula(t)} <a href="${entryUrl(t.id)}">Open this equation's own page</a></p><ul class="pe-assume">${t.assumptions.map((a) => `<li>${lowered(a)}</li>`).join("")}</ul>${calculatorHtml(d, t.id)}</section>`;
   }).join("");
 }
 
@@ -285,8 +287,8 @@ export function familyBox(e: Entry): string {
   return `<section>
     <h2>Simple and fuller versions</h2>
     <div class="pe-cards pe-two">${fam.versions.map((v) => card(E[v.entry], `<span class="pe-card-extra">${esc(v.label)}${v.entry === e.id ? " · this page" : ""}</span>`)).join("")}</div>
-    <ul>${fam.ignores.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
-    <p>${esc(fam.limit)} ${where(fam)}</p>
+    <ul>${fam.ignores.map((t) => `<li>${lowered(t)}</li>`).join("")}</ul>
+    <p>${lowered(fam.limit)} ${where(fam)}</p>
     <h3>How far apart are they?</h3>
     <p class="muted">Worked out here for ${esc(fixed)}. The last column is how much the simple version differs from the fuller one.</p>
     <div class="table-scroll"><table class="pe-numbers"><thead><tr><th scope="col" colspan="2">${xq.id === "velocity" ? "Speed" : esc(xq.name)}</th><th scope="col">Simple</th><th scope="col">Fuller</th><th scope="col">Difference</th></tr></thead><tbody>${rows}</tbody></table></div>

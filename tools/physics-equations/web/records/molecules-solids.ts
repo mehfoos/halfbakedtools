@@ -336,7 +336,7 @@ export const MOLECULES_SOLIDS: Entry[] = [
       "In the forward direction the positive side of the battery is connected to the p-type material, and in the reverse direction to the n-type material.",
       "The reverse voltage is less than the breakdown voltage. Beyond it the atoms in the material are ionised, and an avalanche of current flows.",
     ],
-    from: [{ id: "maxwell-boltzmann-distribution", how: "According to this distribution, the electrons with enough energy to cross the potential barrier V of the junction are a fraction proportional to e^(−eV/(k_BT)). A forward voltage V_b lowers the barrier, which multiplies the current by e^(eV_b/(k_BT))." }],
+    from: [{ id: "maxwell-boltzmann-distribution", how: "According to this distribution, the electrons with enough energy to cross the potential barrier V of the junction are a fraction proportional to e^(−eV/(k_B T)). A forward voltage V_b lowers the barrier, which multiplies the current by e^(eV_b/(k_B T))." }],
     derivation: "With no voltage applied, the current of the majority carriers is I₀. Heat always frees a few carriers of the other kind, the minority carriers, and they carry the same current I₀ the opposite way, whatever the voltage. Subtracting it gives the −1. For a large reverse voltage the net current is close to −I₀. In the formula, the e that is raised to a power is the base of the natural logarithm, and the e beside V_b is the elementary charge.",
     source: { ...S97, eq: "9.36" },
     checks: { reread: REREAD_2 },

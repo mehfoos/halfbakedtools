@@ -90,8 +90,8 @@ export const ENGINES: Entry[] = [
       "No heat is exchanged and no shaft work is done while the gas is slowed down. It does not matter whether this happens reversibly.",
     ],
     from: [
-      { id: "steady-flow-energy-equation", how: "Without heat or shaft work the stagnation enthalpy h + c²/2 stays the same. With h = c_pT, the gas at rest has the temperature T + c²/(2c_p)." },
-      { id: "sound-speed-gas", how: "The source writes the speed of sound as √(γRT), with R for one kilogram of the gas. This turns c²/(2c_pT) into (γ − 1)c²/(2a²)." },
+      { id: "steady-flow-energy-equation", how: "Without heat or shaft work the stagnation enthalpy h + c²/2 stays the same. With h = c_p T, the gas at rest has the temperature T + c²/(2c_p)." },
+      { id: "sound-speed-gas", how: "The source writes the speed of sound as √(γRT), with R for one kilogram of the gas. This turns c²/(2c_p T) into (γ − 1)c²/(2a²)." },
       { id: "mach-number", how: "The ratio of the speed c to the speed of sound a is the Mach number." },
     ],
     source: { ...C7, eq: "not numbered (part a, before equation C.7.1)" },

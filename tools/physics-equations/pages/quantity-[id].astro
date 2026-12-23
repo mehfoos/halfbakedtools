@@ -7,7 +7,7 @@ import { QUANTITIES } from "../web/records.ts";
 import { labelOfUnit, unitDim } from "../web/model.ts";
 import { isPlain, sameDimension } from "../web/dimensions.ts";
 import { withUnit } from "../web/format.ts";
-import { NOT_THE_SAME, cards, cite, dimHtml, entriesUsing, quantityUrl, symHtml, toolUrl, unitNames } from "../web/render.ts";
+import { NOT_THE_SAME, cards, cite, dimHtml, entriesUsing, lowered, quantityUrl, symHtml, toolUrl, unitNames } from "../web/render.ts";
 
 export const getStaticPaths = () => QUANTITIES.map((q) => ({ params: { id: q.id } }));
 const q = QUANTITIES.find((x) => x.id === Astro.params.id)!;
@@ -17,13 +17,13 @@ const dim = unitDim(q.si), alike = isPlain(dim) ? [] : sameDimension(dim, QUANTI
 <ToolLayout slug="physics-equations" page="quantity" title={q.name} description={q.plain}>
   <p class="pe-crumbs"><a href={toolUrl}>Contents</a> › <a href={`${toolUrl}?order=quantity`}>Quantities</a></p>
   <h1 class="pe-title">{q.name} <span class="pe-qsym" set:html={symHtml(q.symbol)} /></h1>
-  <p class="lede">{q.plain}</p>
+  <p class="lede" set:html={lowered(q.plain)} />
   <dl class="pe-facts">
     <dt>SI unit</dt><dd>{q.si ? labelOfUnit(q.si) : "None: it is a pure number"}</dd>
     <dt>Dimensions</dt><dd>{isPlain(dim) ? "None" : <Fragment set:html={dimHtml(dim)} />}</dd>
     {q.units.length > 1 && <><dt>Units the calculators take</dt><dd set:html={unitNames(q)} /></>}
     {q.aka.length > 0 && <><dt>Other names</dt><dd>{q.aka.join("; ")}</dd></>}
-    {q.otherSymbols.length > 0 && <><dt>Other symbols</dt><dd>{q.otherSymbols.join("; ")}</dd></>}
+    {q.otherSymbols.length > 0 && <><dt>Other symbols</dt><dd set:html={q.otherSymbols.map(lowered).join("; ")} /></>}
   </dl>
   {alike.length > 0 && <p>Same dimensions: {alike.map((x, i) => <>{i > 0 && ", "}<a href={quantityUrl(x.id)}>{x.name.toLowerCase()}</a></>)}. <span class="muted">{NOT_THE_SAME}</span></p>}
   {q.refValues.length > 0 && (

@@ -278,7 +278,7 @@ export const MAGNETISM: Entry[] = [
       "The charge has stopped building up at the edges: the electric force on the carriers balances the magnetic force.",
     ],
     from: [
-      { id: "velocity-selector", how: "The forces on a drifting carrier balance, so the electric field across the strip is E = v_dB." },
+      { id: "velocity-selector", how: "The forces on a drifting carrier balance, so the electric field across the strip is E = v_d B." },
       { id: "potential-uniform-field", how: "The voltage is that field times the width of the strip." },
     ],
     source: { ...S116, eq: "11.30" },

@@ -33,7 +33,7 @@ export const PHOTONS: Entry[] = [
     constants: ["h", "c", "k_B"],
     assumptions: [BLACKBODY, "The wavelength is the peak of the intensity for each unit of wavelength."],
     from: [{ id: "planck-radiation-law", how: "The source gives Wien's law as a finding of experiments. It adds that the law also follows from Planck's formula, by finding the wavelength at which that curve is highest." }],
-    derivation: "A problem in section 6.6 of the source sketches the step from Planck's formula. With x = hc/(λk_BT), the curve is highest at x = 4.965, whatever the temperature is.",
+    derivation: "A problem in section 6.6 of the source sketches the step from Planck's formula. With x = hc/(λk_B T), the curve is highest at x = 4.965, whatever the temperature is.",
     source: { ...S61, eq: "6.1" },
     checks: { reread: REREAD_2 },
   },
