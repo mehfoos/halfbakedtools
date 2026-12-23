@@ -1,6 +1,6 @@
 // First aid, 13 to 17 years: what public health and professional bodies advise parents.
 // First pass, 22 Dec 2026, by Claude (Opus 5.6), on the owner's ask of 22 Dec 2026 ("Pursue Sun Safety First Aid ...
-// That seems quite important"). Independent check: pending.
+// That seems quite important"). Independent check by a separate session, 23 Dec 2026 (checks/independent-check.md), applied.
 // Every tick was matched by program to the text of the owner's copy; the exact words are in the project file
 // parenting/sun-firstaid/quotes/firstaid-13-17y.md. This file is generated: change parenting/sun-firstaid/scripts/ (project
 // files), not this file. One evidence file serves all seven age bands; each page's own ages decide where it counts.
@@ -18,9 +18,9 @@ export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
 export const BODIES: Body[] = [
-  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-child-accident", "nhs-choking", "nhs-resuscitate", "nhs-sunscreen"] },
-  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-first-aid-kit", "hse-prepare-emergency", "hse-choking-children", "hse-cpr", "hse-burns", "hse-poisoning"] },
-  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-choking-prevention", "aap-emergency-services", "aap-burns-first-aid", "aap-poison-prevention", "aap-home-alone", "aap-water-teens", "aap-sun-safety"] },
+  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-child-accident", "nhs-resuscitate", "nhs-heatstroke", "nhs-sunscreen"] },
+  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-first-aid-kit", "hse-prepare-emergency", "hse-choking-children", "hse-cpr", "hse-burns", "hse-poisoning", "hse-heatstroke"] },
+  { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-choking-prevention", "aap-emergency-services", "aap-poison-prevention", "aap-home-alone", "aap-water-teens", "aap-sun-safety"] },
   { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-water-safety"] },
   { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-choking-first-aid", "rcn-burns-first-aid", "rcn-cpr-children", "rcn-home-alone"] },
   { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-botiquin", "aep-atragantamiento", "aep-quemaduras"] },
@@ -39,13 +39,15 @@ export type Point = PointOf<BodyCode, Section>;
 
 // Generated from the first-pass evidence (project files parenting/sun-firstaid/scripts/): one point per line.
 export const POINTS: Point[] = [
-  {"id": "F1", "section": "ready", "text": "Learn first aid and CPR, before you need them.", "says": {"NHS": ["nhs-child-accident"], "HSE": ["hse-prepare-emergency"], "AAP": ["aap-emergency-services", "aap-choking-prevention", "aap-water-teens"], "CPS": ["cps-water-safety"], "RCN": ["rcn-burns-first-aid"], "HPB": ["hpb-child-safe-home"], "KH": ["kidshealth-cpr-children"]}, "safety": true, "range": {"NHS": "no age given", "HSE": "no age given", "CPS": "no age given", "HPB": "no age given"}, "detail": {"AAP": "Everyone, including older children and teens, should learn CPR and how to respond safely when someone is in trouble in the water.", "CPS": "For parents and pool owners: keep first aid and CPR certificates up to date."}},
+  {"id": "F1", "section": "ready", "text": "Learn first aid and CPR, before you need them.", "says": {"NHS": ["nhs-child-accident", "nhs-resuscitate"], "HSE": ["hse-prepare-emergency"], "AAP": ["aap-emergency-services", "aap-choking-prevention", "aap-water-teens"], "CPS": ["cps-water-safety"], "RCN": ["rcn-burns-first-aid"], "HPB": ["hpb-child-safe-home"], "KH": ["kidshealth-cpr-children"]}, "safety": true, "range": {"NHS": "no age given", "HSE": "no age given", "CPS": "no age given", "HPB": "no age given"}, "detail": {"NHS": "A first aid course is highly recommended for every parent or carer.", "AAP": "Everyone, including older children and teens, should learn CPR and how to respond safely when someone is in trouble in the water.", "CPS": "For parents and pool owners: also learn to swim, and how to rescue someone who is drowning.", "HPB": "First aid.", "KH": "CPR."}},
+  {"id": "F1b", "section": "ready", "text": "Keep your first aid and CPR training up to date.", "says": {"NHS": ["nhs-child-accident"], "CPS": ["cps-water-safety"], "RCN": ["rcn-burns-first-aid"]}, "safety": true, "range": {"NHS": "no age given", "CPS": "no age given"}, "detail": {"NHS": "Go over what you already know.", "RCN": "First aid every 3 years, CPR every year."}},
   {"id": "F2", "section": "ready", "text": "Keep a first aid kit at home.", "says": {"HSE": ["hse-first-aid-kit"], "AEP": ["aep-botiquin"], "HPB": ["hpb-first-aid-kit", "hpb-child-safe-home", "hpb-home-safety-hazards"]}, "safety": true, "range": {"HSE": "no age given", "AEP": "no age given", "HPB": "no age given"}, "note": "Advice on medicines in the kit varies: Ireland's HSE says not to store any there, because a child might take them. The Spanish Paediatric Association's list includes a medicine for fever and pain, and Singapore's Health Promotion Board says you may add medicines for common ailments."},
-  {"id": "F2b", "section": "ready", "text": "Keep the kit out of children's reach, and locked if you can.", "says": {"HSE": ["hse-first-aid-kit"], "AEP": ["aep-botiquin"]}, "safety": true, "range": {"HSE": "no age given", "AEP": "no age given"}, "detail": {"HSE": "Tell anyone who cares for your children where it is."}},
+  {"id": "F2d", "section": "ready", "text": "Keep a small kit in the car, or take one when you travel.", "says": {"HSE": ["hse-first-aid-kit"], "AEP": ["aep-botiquin"]}, "range": {"HSE": "no age given", "AEP": "no age given"}, "detail": {"HSE": "Many people keep one in the car.", "AEP": "Take one when you go away."}},
   {"id": "F2c", "section": "ready", "text": "Check the kit now and then: replace what you've used and anything out of date.", "says": {"HSE": ["hse-first-aid-kit"], "AEP": ["aep-botiquin"]}, "range": {"HSE": "no age given", "AEP": "no age given"}, "detail": {"AEP": "Check the expiry dates."}},
   {"id": "F6", "section": "ready", "text": "Print a first aid guide and keep it handy.", "says": {"HSE": ["hse-first-aid-kit"], "RCN": ["rcn-choking-first-aid", "rcn-burns-first-aid"]}, "range": {"HSE": "no age given"}, "detail": {"HSE": "Keep it with your first aid kit.", "RCN": "For example, on the fridge."}},
   {"id": "F3", "section": "numbers", "text": "Keep a list of emergency numbers where everyone at home can find it.", "says": {"HSE": ["hse-prepare-emergency", "hse-first-aid-kit"], "AAP": ["aap-home-alone"], "HPB": ["hpb-home-safety-hazards"]}, "safety": true, "range": {"HSE": "no age given", "HPB": "no age given"}, "detail": {"HSE": "Include your address and postcode (Eircode), your GP and the nearest emergency department that sees children."}},
-  {"id": "F5", "section": "numbers", "text": "Make sure your teenager knows when and how to call the emergency number.", "says": {"HSE": ["hse-prepare-emergency"], "AAP": ["aap-home-alone"], "RCN": ["rcn-home-alone"]}, "safety": true, "range": {"HSE": "no age given"}, "detail": {"HSE": "In Ireland, 112 or 999. Teach them your home address too.", "AAP": "In the US, 911.", "RCN": "In Australia, 000. Agree when to call it."}},
+  {"id": "F3p", "section": "numbers", "text": "Have your country's poisons centre number ready too.", "says": {"HSE": ["hse-prepare-emergency"]}, "safety": true, "range": {"HSE": "no age given"}, "detail": {"HSE": "In Ireland: 01 809 2166, open 8am to 10pm. At other times, call your GP or hospital, or 112 or 999 in an emergency."}},
+  {"id": "F5", "section": "numbers", "text": "Make sure your teenager knows when and how to call the emergency number.", "says": {"HSE": ["hse-prepare-emergency"], "AAP": ["aap-home-alone"], "RCN": ["rcn-home-alone"]}, "safety": true, "range": {"HSE": "no age given"}, "detail": {"HSE": "In Ireland, 112 or 999. Teach them your home address too.", "AAP": "In the US, 911.", "RCN": "In Australia, 000. Agree when to call it, and when to call a neighbour."}},
 ];
 
 export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
@@ -55,7 +57,7 @@ export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: str
 
 // Signposts: links to each body's own pages for what this site doesn't restate (components/Signpost.astro).
 export const SIGNPOSTS: TopicModule<BodyCode, Section>["signposts"] = [
-  {"section": "numbers", "kind": "firstaid", "says": {"NHS": ["nhs-child-accident", "nhs-choking", "nhs-resuscitate", "nhs-sunscreen"], "HSE": ["hse-choking-children", "hse-cpr", "hse-burns", "hse-poisoning"], "AAP": ["aap-emergency-services", "aap-choking-prevention", "aap-burns-first-aid", "aap-poison-prevention", "aap-sun-safety"], "RCN": ["rcn-choking-first-aid", "rcn-cpr-children", "rcn-burns-first-aid"], "AEP": ["aep-atragantamiento", "aep-quemaduras"], "1177": ["1177-akuta-rad"], "KH": ["kidshealth-cpr-children", "kidshealth-burns", "kidshealth-poisoning", "kidshealth-sunburn"]}, "groups": [{"title": "Accidents and when to call for help", "says": {"NHS": ["nhs-child-accident"], "AAP": ["aap-emergency-services"], "1177": ["1177-akuta-rad"]}}, {"title": "Choking", "says": {"NHS": ["nhs-choking"], "HSE": ["hse-choking-children"], "AAP": ["aap-choking-prevention"], "RCN": ["rcn-choking-first-aid"], "AEP": ["aep-atragantamiento"]}}, {"title": "CPR", "says": {"NHS": ["nhs-resuscitate"], "HSE": ["hse-cpr"], "RCN": ["rcn-cpr-children"], "KH": ["kidshealth-cpr-children"]}}, {"title": "Burns and scalds", "says": {"HSE": ["hse-burns"], "AAP": ["aap-burns-first-aid"], "RCN": ["rcn-burns-first-aid"], "AEP": ["aep-quemaduras"], "KH": ["kidshealth-burns"]}}, {"title": "Poisoning", "says": {"HSE": ["hse-poisoning"], "AAP": ["aap-poison-prevention"], "KH": ["kidshealth-poisoning"]}}, {"title": "Sunburn", "says": {"NHS": ["nhs-sunscreen"], "AAP": ["aap-sun-safety"], "KH": ["kidshealth-sunburn"]}}]},
+  {"section": "numbers", "kind": "firstaid", "says": {"NHS": ["nhs-heatstroke", "nhs-sunscreen"], "HSE": ["hse-choking-children", "hse-cpr", "hse-burns", "hse-poisoning", "hse-heatstroke"], "AAP": ["aap-emergency-services", "aap-poison-prevention", "aap-sun-safety"], "RCN": ["rcn-choking-first-aid", "rcn-cpr-children", "rcn-burns-first-aid"], "AEP": ["aep-atragantamiento", "aep-quemaduras"], "1177": ["1177-akuta-rad"], "KH": ["kidshealth-cpr-children", "kidshealth-burns", "kidshealth-poisoning", "kidshealth-sunburn"]}, "groups": [{"title": "Accidents and when to call for help", "says": {"AAP": ["aap-emergency-services"], "1177": ["1177-akuta-rad"]}}, {"title": "Choking", "says": {"HSE": ["hse-choking-children"], "RCN": ["rcn-choking-first-aid"], "AEP": ["aep-atragantamiento"]}}, {"title": "CPR", "says": {"HSE": ["hse-cpr"], "RCN": ["rcn-cpr-children"], "KH": ["kidshealth-cpr-children"]}}, {"title": "Burns and scalds", "says": {"HSE": ["hse-burns"], "RCN": ["rcn-burns-first-aid"], "AEP": ["aep-quemaduras"], "KH": ["kidshealth-burns"]}}, {"title": "Poisoning", "says": {"HSE": ["hse-poisoning"], "AAP": ["aap-poison-prevention"], "KH": ["kidshealth-poisoning"]}}, {"title": "Heat exhaustion and heatstroke", "says": {"NHS": ["nhs-heatstroke"], "HSE": ["hse-heatstroke"]}}, {"title": "Sunburn", "says": {"NHS": ["nhs-sunscreen"], "AAP": ["aap-sun-safety"], "KH": ["kidshealth-sunburn"]}}]},
 ];
 
 /** This topic, for the age page. */
@@ -72,11 +74,13 @@ export const BAND_MONTHS: [number, number] = [156, 216];
 export const TOPIC_AGE: { from: number; to: number; words: string } | null = null;
 export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | null)[]>>> = {
   "F1": {"NHS": [null], "HSE": [null], "AAP": [[144, 216], null], "CPS": [null], "RCN": [[0, 216]], "HPB": [null], "KH": [[12, 216]]},
+  "F1b": {"NHS": [null], "CPS": [null], "RCN": [[0, 216]]},
   "F2": {"HSE": [null], "AEP": [null], "HPB": [null]},
-  "F2b": {"HSE": [null], "AEP": [null]},
+  "F2d": {"HSE": [null], "AEP": [null]},
   "F2c": {"HSE": [null], "AEP": [null]},
   "F6": {"HSE": [null], "RCN": [[0, 216]]},
   "F3": {"HSE": [null], "AAP": [[108, 216]], "HPB": [null]},
+  "F3p": {"HSE": [null]},
   "F5": {"HSE": [null], "AAP": [[108, 216]], "RCN": [[108, 216]]},
 };
 // Bodies with a page that makes the claim, but for an age the counted bodies don't share: not counted on that point.

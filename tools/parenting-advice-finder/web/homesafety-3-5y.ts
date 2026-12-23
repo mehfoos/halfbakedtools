@@ -30,7 +30,7 @@ export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
 export const BODIES: Body[] = [
-  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-baby-toddler-safety"] },
+  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-baby-toddler-safety", "nhs-safety-in-the-sun"] },
   { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-child-proof-home", "hse-poison-risks", "hse-preventing-falls", "hse-chemicals", "hse-water-home", "hse-water-outside", "hse-car-seats", "hse-my-child-2-5"] },
   { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-home-safety", "aap-forward-facing-seats", "aap-water-toddlers"] },
   { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-water-safety", "cps-preschooler-safety"] },
@@ -160,7 +160,7 @@ export const POINTS: Point[] = [
   {"id": "K13", "section": "car", "text": "Replace a car seat that has been in a crash.", "says": {"HSE": ["hse-car-seats"], "1177": ["se-1177-sakerhet"]}, "safety": true, "range": {"HSE": "no age given"}, "detail": {"HSE": "Don't use one that has been in a crash: it may be damaged even if the damage can't be seen.", "1177": "Replace both the seat belt and the child seat."}},
   {"id": "K19", "section": "car", "text": "If your child has to ride in the front, move the seat as far back as possible.", "says": {"HSE": ["hse-my-child-2-5"], "AAP": ["aap-forward-facing-seats"]}, "safety": true, "detail": {"AAP": "Only if absolutely necessary, in a forward-facing seat with a harness, away from the airbag."}},
   {"id": "K14", "section": "car", "text": "Never hold your child on your lap in a car.", "says": {"HSE": ["hse-car-seats"]}, "safety": true, "range": {"HSE": "no age given"}},
-  {"id": "K15", "section": "car", "text": "Never leave your child alone in a parked car, even for a short time.", "says": {"HSE": ["hse-my-child-2-5"]}, "safety": true},
+  {"id": "K15", "section": "car", "text": "Never leave your child alone in a parked car, even for a short time.", "says": {"NHS": ["nhs-safety-in-the-sun"], "HSE": ["hse-my-child-2-5"]}, "safety": true, "detail": {"NHS": "A parked car can get hot very quickly."}},
   {"id": "K18", "section": "car", "text": "Keep the car locked and car keys out of your child's reach.", "says": {"HSE": ["hse-child-proof-home", "hse-my-child-2-5"]}, "safety": true},
   {"id": "K17", "section": "car", "text": "Know where your child is when a car is moving on your driveway.", "says": {"HSE": ["hse-my-child-2-5"], "HNZ": ["healthnz-he7012"]}, "safety": true, "range": {"HNZ": "no age given"}, "detail": {"HSE": "Inside, in an adult's arms, or holding an adult's hand.", "HNZ": "Check the driveway is clear before you drive out."}},
 ];
@@ -303,7 +303,7 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "K13": {"HSE": [null], "1177": [[0, 72]]},
   "K19": {"HSE": [[24, 60]], "AAP": [[12, 60]]},
   "K14": {"HSE": [null]},
-  "K15": {"HSE": [[24, 60]]},
+  "K15": {"NHS": [[0, 60]], "HSE": [[24, 60]]},
   "K18": {"HSE": [[24, 60], null]},
   "K17": {"HSE": [[24, 60]], "HNZ": [null]},
 };

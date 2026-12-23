@@ -29,7 +29,7 @@ export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
 export const BODIES: Body[] = [
-  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-what-to-feed-young-children", "nhs-baby-toddler-safety"] },
+  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-baby-toddler-safety"] },
   { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-fussy-eating", "hse-my-child-2-5"] },
   { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-food-hassles", "aap-fussy-eaters", "aap-picky-eater-try", "aap-preschool-food"] },
   { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-picky-eater"] },
@@ -77,7 +77,7 @@ export const POINTS: Point[] = [
   {"id": "M10", "section": "meals", "text": "Encourage your child to feed themselves.", "says": {"AEP": ["aep-mi-nino-no-come"], "1177": ["se-1177-matlust"]}},
   {"id": "M10b", "section": "meals", "text": "Expect some mess, and try not to worry about it.", "says": {"RCN": ["rcn-fussy-eating"], "KH": ["kidshealth-fussy-eating"]}, "range": {"KH": "no age given"}},
   {"id": "M11", "section": "meals", "text": "Have your child sit down to eat: walking around or playing while eating raises the risk of choking.", "says": {"NHS": ["nhs-baby-toddler-safety"], "HSE": ["hse-my-child-2-5"], "RCN": ["rcn-family-meals-tips"], "1177": ["se-1177-sakerhet"], "HNZ": ["healthnz-he7012"]}, "safety": true, "range": {"HNZ": "no age given"}},
-  {"id": "E6", "section": "new", "text": "Keep offering foods your child has refused: it can take many tries before a child accepts a new food.", "says": {"NHS": ["nhs-what-to-feed-young-children"], "HSE": ["hse-fussy-eating"], "AAP": ["aap-food-hassles", "aap-picky-eater-try", "aap-preschool-food"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "AEP": ["aep-mi-nino-no-come"], "1177": ["se-1177-matlust"], "KH": ["kidshealth-fussy-eating"]}, "range": {"HSE": "no age given", "KH": "no age given"}, "detail": {"NHS": "Keep offering small amounts of other fruit and vegetables.", "HSE": "Up to 10 to 15 tries.", "AAP": "15 to 20 tries (one page).", "RCN": "10 to 15 tries, or even more.", "KH": "10 to 15 times."}},
+  {"id": "E6", "section": "new", "text": "Keep offering foods your child has refused: it can take many tries before a child accepts a new food.", "says": {"HSE": ["hse-fussy-eating"], "AAP": ["aap-food-hassles", "aap-picky-eater-try", "aap-preschool-food"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "AEP": ["aep-mi-nino-no-come"], "1177": ["se-1177-matlust"], "KH": ["kidshealth-fussy-eating"]}, "range": {"HSE": "no age given", "KH": "no age given"}, "detail": {"HSE": "Up to 10 to 15 tries.", "AAP": "15 to 20 tries (one page).", "RCN": "10 to 15 tries, or even more.", "KH": "10 to 15 times."}},
   {"id": "N2", "section": "new", "text": "Offer a new or refused food alongside foods your child already likes.", "says": {"HSE": ["hse-fussy-eating"], "AAP": ["aap-fussy-eaters", "aap-picky-eater-try", "aap-preschool-food"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"]}, "range": {"HSE": "no age given"}},
   {"id": "N3", "section": "new", "text": "Involve your child in shopping for and preparing food: children are more likely to eat what they helped make.", "says": {"HSE": ["hse-fussy-eating"], "AAP": ["aap-picky-eater-try", "aap-preschool-food"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating", "rcn-family-meals-tips"], "AEP": ["aep-comer-en-familia"], "1177": ["se-1177-matlust"], "HPB": ["hpb-dinner-table"], "KH": ["kidshealth-fussy-eating"]}, "range": {"HSE": "no age given", "HPB": "no age given", "KH": "no age given"}},
   {"id": "N5", "section": "new", "text": "Eating with other children can encourage your child to try foods.", "says": {"HSE": ["hse-fussy-eating"], "RCN": ["rcn-fussy-eating"], "1177": ["se-1177-matlust"]}, "range": {"HSE": "no age given"}},
@@ -139,7 +139,7 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "M10": {"AEP": [[12, 72]], "1177": [[12, 120]]},
   "M10b": {"RCN": [[12, 72]], "KH": [null]},
   "M11": {"NHS": [[0, 60]], "HSE": [[24, 60]], "RCN": [[24, 216]], "1177": [[0, 72]], "HNZ": [null]},
-  "E6": {"NHS": [[12, 60]], "HSE": [null], "AAP": [[12, 72], [36, 60], null], "CPS": [[12, 72]], "RCN": [[12, 72]], "AEP": [[12, 72]], "1177": [[12, 120]], "KH": [null]},
+  "E6": {"HSE": [null], "AAP": [[12, 72], [36, 60], null], "CPS": [[12, 72]], "RCN": [[12, 72]], "AEP": [[12, 72]], "1177": [[12, 120]], "KH": [null]},
   "N2": {"HSE": [null], "AAP": [[12, 72], [36, 60], null], "CPS": [[12, 72]], "RCN": [[12, 72]]},
   "N3": {"HSE": [null], "AAP": [[36, 60], null], "CPS": [[12, 72]], "RCN": [[12, 72], [24, 216]], "AEP": [[0, 216]], "1177": [[12, 120]], "HPB": [null], "KH": [null]},
   "N5": {"HSE": [null], "RCN": [[12, 72]], "1177": [[12, 120]]},

@@ -1224,7 +1224,7 @@
       "post": "NHS website (UK). Page last reviewed 21 May 2026.",
       "url": "https://www.nhs.uk/baby/first-aid-and-safety/first-aid/how-to-resuscitate-a-child/",
       "licence": "Not yet checked",
-      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "usedFor": "Advice for parents on first aid; linked from the first aid box under When to get help, not restated (22 Dec 2026)",
       "accessed": "2026-12-22",
       "archive": [],
       "noPublicCopy": {
@@ -1235,6 +1235,28 @@
         {
           "file": "nhs_resuscitate-child.html",
           "sha256": "6caf9782e76a6d38f3c77f530963e0257aaf2228c98a69d8b83f4caafde1539b"
+        }
+      ]
+    },
+    {
+      "id": "nhs-heatstroke",
+      "pre": "NHS,",
+      "title": "Heat exhaustion and heatstroke",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 28 May 2026.",
+      "url": "https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-23",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_heat-exhaustion-heatstroke.html",
+          "sha256": "7c96f6f93d82e410419fb262d28b711bea9b48d6e73971b3da080b69591bb986"
         }
       ]
     },
@@ -1349,6 +1371,28 @@
       ]
     },
     {
+      "id": "hse-heatstroke",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Heat exhaustion and heatstroke",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 20 Sep. 2024.",
+      "url": "https://www2.hse.ie/conditions/heat-exhaustion-heatstroke/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-23",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_heat-exhaustion-heatstroke.html",
+          "sha256": "327746c3171f6c9a01bcdc6f227c6547f8c43b84f1ba5b30a6cc9ced37a2adc4"
+        }
+      ]
+    },
+    {
       "id": "aap-emergency-services",
       "pre": "American Academy of Pediatrics,",
       "title": "When Your Child Needs Emergency Medical Services",
@@ -1367,50 +1411,6 @@
         {
           "file": "aap_child-needs-emergency-services.html",
           "sha256": "3f658e9bd5a02fdcf7ec554176d21b987eb16c9d1f9ea36e947a3148a58f9c4a"
-        }
-      ]
-    },
-    {
-      "id": "aap-choking-prevention",
-      "pre": "American Academy of Pediatrics,",
-      "title": "Choking Prevention for Babies & Children: What Every Parent Needs to Know",
-      "style": "quoted",
-      "post": "HealthyChildren.org (US). Last updated 27 Feb. 2026.",
-      "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on first aid; linked from the first aid box under When to get help, not restated (22 Dec 2026)",
-      "accessed": "2026-12-22",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "aap_choking-prevention.html",
-          "sha256": "53075218ccd9e1e045bf56ffd31719137a809e0549e2993687c25c6237a0b5b7"
-        }
-      ]
-    },
-    {
-      "id": "aap-burns-first-aid",
-      "pre": "American Academy of Pediatrics,",
-      "title": "First Aid for Burns: Parent FAQs",
-      "style": "quoted",
-      "post": "HealthyChildren.org (US). Last updated 25 Mar. 2022.",
-      "url": "https://www.healthychildren.org/English/safety-prevention/all-around/Pages/First-Aid-For-Burns.aspx",
-      "licence": "Not yet checked",
-      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
-      "accessed": "2026-12-22",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "aap_first-aid-for-burns.html",
-          "sha256": "e3fa45594741bd64598884d08521934b3f1554738ba9be887b6b7984cd753e99"
         }
       ]
     },
@@ -3172,7 +3172,7 @@
       "post": "NHS website (UK). Page last reviewed 27 Sep. 2024.",
       "url": "https://www.nhs.uk/baby/first-aid-and-safety/safety/safety-in-the-sun/",
       "licence": "Not yet checked",
-      "usedFor": "Advice for parents on sun safety (22 Dec 2026)",
+      "usedFor": "Advice for parents on sun safety and safety in the car at 3 to 5 years (22 Dec 2026)",
       "accessed": "2026-12-22",
       "archive": [],
       "noPublicCopy": {
@@ -3403,6 +3403,28 @@
         {
           "file": "aep_preguntas-fotoproteccion.html",
           "sha256": "d3f0b41412448a5a1a2a7a65b601af3737788de214de90af107ab0ee28a26a23"
+        }
+      ]
+    },
+    {
+      "id": "aap-choking-prevention",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Choking Prevention for Babies & Children: What Every Parent Needs to Know",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 27 Feb. 2026.",
+      "url": "https://www.healthychildren.org/English/health-issues/injuries-emergencies/Pages/Choking-Prevention.aspx",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on first aid (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "aap_choking-prevention.html",
+          "sha256": "53075218ccd9e1e045bf56ffd31719137a809e0549e2993687c25c6237a0b5b7"
         }
       ]
     },
@@ -7556,28 +7578,6 @@
       ]
     },
     {
-      "id": "nhs-what-to-feed-young-children",
-      "pre": "NHS,",
-      "title": "What to feed young children",
-      "style": "quoted",
-      "post": "NHS website (UK). Page last reviewed 28 Mar. 2023.",
-      "url": "https://www.nhs.uk/baby/weaning-and-feeding/what-to-feed-young-children/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on eating at 1 to 5 years (22 Dec 2026)",
-      "accessed": "2026-12-22",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "nhs_what-to-feed-young-children.html",
-          "sha256": "14da52cb22ece2df5b64aae9edff519da1e7e9199bc27a60f352b3a1cd739138"
-        }
-      ]
-    },
-    {
       "id": "aap-toddler-food",
       "pre": "American Academy of Pediatrics,",
       "title": "Toddler Food & Feeding",
@@ -7596,6 +7596,28 @@
         {
           "file": "aap_toddler-food-and-feeding.html",
           "sha256": "87acbdde3fe0eedb4e48bc4f9a6fc2d46c74e9a10290f438a23ec04fcffffbf4"
+        }
+      ]
+    },
+    {
+      "id": "nhs-what-to-feed-young-children",
+      "pre": "NHS,",
+      "title": "What to feed young children",
+      "style": "quoted",
+      "post": "NHS website (UK). Page last reviewed 28 Mar. 2023.",
+      "url": "https://www.nhs.uk/baby/weaning-and-feeding/what-to-feed-young-children/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on eating at 1 to 3 years (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_what-to-feed-young-children.html",
+          "sha256": "14da52cb22ece2df5b64aae9edff519da1e7e9199bc27a60f352b3a1cd739138"
         }
       ]
     },
