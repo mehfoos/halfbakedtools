@@ -100,6 +100,7 @@ export const QUANTITIES_SOLUTIONS: Quantity[] = [
       { label: "Ethanol at 25 °C", value: 21.97, unit: "mN/m", ref: "openstax-chem", where: T_SURFACE },
       { label: "Octane at 25 °C", value: 21.14, unit: "mN/m", ref: "openstax-chem", where: T_SURFACE },
       { label: "Ethylene glycol at 25 °C", value: 47.99, unit: "mN/m", ref: "openstax-chem", where: T_SURFACE },
+      { label: "Whole blood at 37 °C", value: 0.058, unit: "N/m", ref: "openstax-cp", where: "Section 11.8, table \"Surface Tension of Some Liquids\"" },
     ],
   },
   {

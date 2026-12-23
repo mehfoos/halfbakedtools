@@ -26,7 +26,7 @@ const UNITS: Record<string, Def> = {
   mol: si(AMT, "mol"), cd: si(LUM, "cd"), g: mk(MASS, 1e-3, "g", true),
   N: si(NEWTON, "N"), J: si(JOULE, "J"), W: si(WATT, "W"), Pa: si(dimDiv(NEWTON, dimPow(LEN, 2)), "Pa"),
   Hz: si(dimPow(TIME, -1), "Hz"), C: si(COULOMB, "C"), V: si(VOLT, "V"), ohm: si(dimDiv(VOLT, CUR), "Ω"),
-  F: si(dimDiv(COULOMB, VOLT), "F"), T: si(dimDiv(WEBER, dimPow(LEN, 2)), "T"), Wb: si(WEBER, "Wb"),
+  S: si(dimDiv(CUR, VOLT), "S"), F: si(dimDiv(COULOMB, VOLT), "F"), T: si(dimDiv(WEBER, dimPow(LEN, 2)), "T"), Wb: si(WEBER, "Wb"),
   H: si(dimDiv(WEBER, CUR), "H"), rad: mk(DIMLESS, 1, "rad", false), sr: mk(DIMLESS, 1, "sr", false),
   min: mk(TIME, 60, "min", false), h: mk(TIME, 3600, "h", false), d: mk(TIME, 86400, "d", false),
   deg: mk(DIMLESS, Math.PI / 180, "°", false), rev: mk(DIMLESS, 2 * Math.PI, "rev", false), L: mk(dimPow(LEN, 3), 1e-3, "L", true),
@@ -38,6 +38,8 @@ const UNITS: Record<string, Def> = {
   // 1 parsec is 648000/π astronomical units (IAU 2015 Resolution B2); 1 light-year is the distance light travels in a year of 365.25 days.
   pc: mk(LEN, (648000 / Math.PI) * 149597870700, "pc", true), ly: mk(LEN, 299792458 * 365.25 * 86400, "ly", false),
   psi: mk(dimDiv(NEWTON, dimPow(LEN, 2)), (0.45359237 * 9.80665) / 0.0254 ** 2, "psi", false), // pound-force per square inch, from the exact pound, inch and standard gravity
+  // Conventional millimetre of mercury and centimetre of water, and the thermochemical calorie (exact by definition).
+  mmHg: mk(dimDiv(NEWTON, dimPow(LEN, 2)), 13.5951 * 9.80665, "mmHg", false), cmH2O: mk(dimDiv(NEWTON, dimPow(LEN, 2)), 98.0665, "cmH₂O", false), cal: mk(JOULE, 4.184, "cal", true),
   atm: mk(dimDiv(NEWTON, dimPow(LEN, 2)), 101325, "atm", false), au: mk(LEN, 149597870700, "au", false),
 };
 

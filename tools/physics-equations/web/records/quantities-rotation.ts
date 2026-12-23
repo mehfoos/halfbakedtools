@@ -47,17 +47,26 @@ export const QUANTITIES_ROTATION: Quantity[] = [
     plain: "The size of an object along one direction.",
     aka: [],
     otherSymbols: ["l for the length of a tube", "L₀ for the length before stretching, ΔL for the change in length"],
-    refValues: [],
+    refValues: [
+      { label: "Thickness of a nerve cell membrane", value: 8, unit: "nm", ref: "openstax-cp", where: "Section 20.7, text" },
+      { label: "Leg of an average adult", value: 0.9, unit: "m", ref: "messina-biophysics", where: "Topic 1, text after equation 1.12 (\"approximately\")" },
+      { label: "Longest nerve fibres in the limbs, up to", value: 1.0, unit: "m", ref: "messina-biophysics", where: "Topic 11, Neural Conduction, \"Neurobiology Review\"" },
+    ],
   },
   {
-    id: "volume", name: "Volume", symbol: "V", si: "m^3", units: ["m^3", "L", "cm^3"],
+    id: "volume", name: "Volume", symbol: "V", si: "m^3", units: ["m^3", "L", "mL", "cm^3"],
     plain: "The amount of space something takes up. One litre (L) is one thousandth of a cubic metre.",
     aka: [],
     otherSymbols: ["V₀ for the volume before squeezing, ΔV for the change in volume"],
-    refValues: [],
+    refValues: [
+      { label: "Blood pumped by one ventricle in one beat, adult of 70 kg at rest, mean", value: 70, unit: "mL", ref: "openstax-ap", where: "Section 19.4, \"Resting Cardiac Output\"" },
+      { label: "Air of one quiet breath", value: 500, unit: "mL", ref: "openstax-ap", where: "Section 22.3, \"Respiratory Volumes and Capacities\"" },
+      { label: "Total air in the lungs, man", value: 6000, unit: "mL", ref: "openstax-ap", where: "Section 22.3, \"Respiratory Volumes and Capacities\"" },
+      { label: "Total air in the lungs, woman", value: 4200, unit: "mL", ref: "openstax-ap", where: "Section 22.3, \"Respiratory Volumes and Capacities\"" },
+    ],
   },
   {
-    id: "pressure", name: "Pressure", symbol: "p", si: "Pa", units: ["Pa", "kPa", "MPa", "bar", "atm", "psi"],
+    id: "pressure", name: "Pressure", symbol: "p", si: "Pa", units: ["Pa", "kPa", "MPa", "bar", "atm", "psi", "mmHg", "cmH2O"],
     plain: "Force spread over an area: the force on each square metre. Absolute pressure counts from zero; gauge pressure counts from the pressure of the atmosphere.",
     aka: ["bulk stress, for an increase in pressure"],
     otherSymbols: ["p₀ for the pressure of the atmosphere", "Δp for a change in pressure"],
@@ -67,6 +76,7 @@ export const QUANTITIES_ROTATION: Quantity[] = [
       { label: "Bicycle tyre (gauge pressure)", value: 3.5e5, unit: "Pa", ref: "openstax-up1", where: "Section 14.2, problem on bicycle tyres" },
       { label: "Normal blood pressure, higher reading (120 mm Hg)", value: 1.6e4, unit: "Pa", ref: "openstax-up1", where: "Chapter 14, Additional Problems (blood pressure)" },
       { label: "Water on a dam, 40.0 m deep (without the atmosphere)", value: 392e3, unit: "Pa", ref: "openstax-up1", where: "Section 14.1, worked example \"What Force Must a Dam Withstand?\"" },
+      { label: "Blood in large arteries, at rest, highest during a beat (systolic), upper end of the range", value: 140, unit: "mmHg", ref: "openstax-cp", where: "Section 11.9, table \"Typical Pressures in Humans\"" },
     ],
   },
   {
@@ -104,7 +114,7 @@ export const QUANTITIES_ROTATION: Quantity[] = [
     ],
   },
   {
-    id: "volume-flow-rate", name: "Volume flow rate", symbol: "Q", si: "m^3/s", units: ["m^3/s", "L/s", "L/min", "cm^3/s"],
+    id: "volume-flow-rate", name: "Volume flow rate", symbol: "Q", si: "m^3/s", units: ["m^3/s", "L/s", "L/min", "mL/min", "cm^3/s"],
     plain: "The volume of fluid passing a point each second.",
     aka: ["flow rate"],
     otherSymbols: [],
@@ -112,6 +122,9 @@ export const QUANTITIES_ROTATION: Quantity[] = [
       { label: "Heart of a resting adult", value: 5.0, unit: "L/min", ref: "openstax-up1", where: "Section 14.5, problem on the heart of a resting adult" },
       { label: "Garden hose filling a swimming pool", value: 60, unit: "L/min", ref: "openstax-up1", where: "Section 14.5, problem on filling a swimming pool" },
       { label: "Huka Falls, New Zealand (average)", value: 300000, unit: "L/s", ref: "openstax-up1", where: "Section 14.5, problem on the Huka Falls" },
+      { label: "Blood through the kidneys", value: 1050, unit: "mL/min", ref: "openstax-ap", where: "Section 25.5, table \"Calculating Urine Formation per Day\"" },
+      { label: "Liquid filtered by the kidneys, man, average", value: 125, unit: "mL/min", ref: "openstax-ap", where: "Section 25.5, \"Glomerular Filtration Rate (GFR)\"" },
+      { label: "Oxygen used by the body at rest", value: 250, unit: "mL/min", ref: "openstax-cp", where: "Section 7.8, table \"Basal Metabolic Rates (BMR)\"" },
     ],
   },
   {
@@ -125,7 +138,7 @@ export const QUANTITIES_ROTATION: Quantity[] = [
     ],
   },
   {
-    id: "flow-resistance", name: "Resistance to flow", symbol: "R", si: "Pa*s/m^3", units: ["Pa*s/m^3"],
+    id: "flow-resistance", name: "Resistance to flow", symbol: "R", si: "Pa*s/m^3", units: ["Pa*s/m^3", "mmHg*min/L"],
     plain: "How strongly a tube holds back a fluid: the pressure difference needed for each unit of flow rate.",
     aka: [],
     otherSymbols: [],

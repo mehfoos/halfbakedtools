@@ -200,6 +200,9 @@ export const QUANTITIES_HEAT: Quantity[] = [
     refValues: [
       { label: "Lawn mower engine", value: 0.25, unit: "", ref: "openstax-up2", where: "Section 4.2, worked example \"A Lawn Mower\"" },
       { label: "Best possible (Carnot) engine between 400 °C and 30 °C", value: 0.55, unit: "", ref: "openstax-up2", where: "Section 4.5, Check Your Understanding (Carnot engine)" },
+      { label: "Person cycling or climbing (20 per cent)", value: 0.2, unit: "", ref: "openstax-cp", where: "Section 7.6, table \"Efficiency of the Human Body and Mechanical Devices\"" },
+      { label: "Person lifting weights (9 per cent)", value: 0.09, unit: "", ref: "openstax-cp", where: "Section 7.6, table \"Efficiency of the Human Body and Mechanical Devices\"" },
+      { label: "Person shovelling (3 per cent)", value: 0.03, unit: "", ref: "openstax-cp", where: "Section 7.6, table \"Efficiency of the Human Body and Mechanical Devices\"" },
     ],
   },
   {

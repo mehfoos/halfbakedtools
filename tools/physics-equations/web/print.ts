@@ -105,6 +105,9 @@ function atomPiece(s: string, base: boolean): Piece {
     : { tex: `\\mathrm{${s}}`, mml: `<mtext>${s}</mtext>` };
 }
 
+/** A symbol whose name, before any subscript, is a word of several letters and not a Greek letter. */
+const WORD = new RegExp(`^(?!(${[...GREEK].join("|")})(_|$))[A-Za-z]{2,}(_|$)`);
+
 type Wrap = (p: Piece) => Piece;
 
 function buildSymbol(name: string, wrap?: Wrap): Piece & { delta: boolean } {
@@ -114,17 +117,20 @@ function buildSymbol(name: string, wrap?: Wrap): Piece & { delta: boolean } {
   const [base, ...subs] = rest.split("_").filter((s, i) => i === 0 || s !== "");
   const prime = subs.at(-1) === "prime"; // u_prime is u′, the same quantity in another frame of reference
   if (prime) subs.pop();
+  const star = subs.at(-1) === "star"; // T_2_star is T₂*, a relaxation time that includes the uneven field
+  if (star) subs.pop();
+  const mark = prime ? { tex: "'", mml: "<mo>′</mo>" } : star ? { tex: "^{*}", mml: "<mo>*</mo>" } : undefined;
   const dot = subs.at(-1) === "dot"; // m_f_dot is ṁ with the subscript f, a rate
   if (dot) subs.pop();
   let b = atomPiece(base, true);
   if (delta) b = { tex: `\\Delta ${b.tex}`, mml: `<mrow><mi>Δ</mi>${b.mml}</mrow>` };
   if (dot) b = { tex: `\\dot{${b.tex}}`, mml: `<mover accent="true">${b.mml}<mo>˙</mo></mover>` };
   if (wrap) b = wrap(b);
-  if (subs.length === 0) return prime ? { tex: `${b.tex}'`, mml: `<msup>${b.mml}<mo>′</mo></msup>`, delta } : { ...b, delta };
+  if (subs.length === 0) return mark ? { tex: `${b.tex}${mark.tex}`, mml: `<msup>${b.mml}${mark.mml}</msup>`, delta } : { ...b, delta };
   const parts = subs.map((s) => atomPiece(s, false));
   const subMml = parts.length === 1 ? parts[0].mml : `<mrow>${parts.map((p) => p.mml).join("<mo>,</mo>")}</mrow>`;
   const tex = `${b.tex}_{${parts.map((p) => p.tex).join(",")}}`;
-  return prime ? { tex: `${tex}'`, mml: `<msubsup>${b.mml}${subMml}<mo>′</mo></msubsup>`, delta } : { tex, mml: `<msub>${b.mml}${subMml}</msub>`, delta };
+  return mark ? { tex: `${tex}${mark.tex}`, mml: `<msubsup>${b.mml}${subMml}${mark.mml}</msubsup>`, delta } : { tex, mml: `<msub>${b.mml}${subMml}</msub>`, delta };
 }
 
 export const symbolTeX = (name: string): string => buildSymbol(name).tex;
@@ -261,8 +267,10 @@ class Printer {
       const p = wrap ? paren(r) : r;
       if (i > 0) {
         const times = r.num || rs[i - 1].num === "val";
-        tex += times ? " \\times " : " ";
-        items.push(times ? "<mo>×</mo>" : INVISIBLE_TIMES);
+        // A name of several letters (HR SV, a heart rate times a volume) needs a gap, or the two read as one word.
+        const gap = !times && [nodes[i - 1], nodes[i]].some((x) => x.t === "sym" && WORD.test(x.name) && !(x.name in SPECIAL));
+        tex += times ? " \\times " : gap ? " \\, " : " ";
+        items.push(times ? "<mo>×</mo>" : gap ? `${INVISIBLE_TIMES}<mspace width="0.17em"/>` : INVISIBLE_TIMES);
       }
       tex += p.tex;
       items.push(p.mml);

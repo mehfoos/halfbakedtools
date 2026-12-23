@@ -100,6 +100,20 @@ export const SUBJECTS: Subject[] = [
     ],
   },
   {
+    id: "biology", name: "Physics of living things", short: "Living things",
+    topics: [
+      { id: "circulation", name: "Blood and the heart" },
+      { id: "breathing", name: "Breathing" },
+      { id: "body-energy", name: "Body heat and energy" },
+      { id: "nerves", name: "Nerves and membranes" },
+      { id: "muscles", name: "Muscles and movement" },
+      { id: "cells-molecules", name: "Cells and molecules" },
+      { id: "senses", name: "Eyes and ears" },
+      { id: "medical-imaging", name: "Medical imaging" },
+      { id: "radiation-body", name: "Radiation and the body" },
+    ],
+  },
+  {
     id: "engineering", name: "Engineering", short: "Engineering",
     topics: [
       { id: "materials", name: "Stress and strain in materials" },

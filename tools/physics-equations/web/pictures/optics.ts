@@ -250,7 +250,7 @@ const telescope: Picture = {
 };
 export const MICRO = { obj: 20, i: 160, eye: 100, near: 200 };
 const microscope: Picture = {
-  entries: ["microscope-magnification"], title: "Magnified twice", w: 360, h: 240, still: 0,
+  entries: ["microscope-magnification", "microscope-total-magnification"], title: "Magnified twice", w: 360, h: 240, still: 0,
   alt: "A tiny object stands just in front of a first lens, which makes a larger upside-down image. A second lens near the eye turns this into a still larger image further away, also upside down compared with the object.",
   caption: "The first lens, the objective, makes a real, larger image of the tiny object. The eyepiece works as a magnifying glass on that image, and the eye sees the result at its near point. It is upside down compared with the object. In a real microscope both focal lengths are much smaller compared with d_near.",
   draw() {

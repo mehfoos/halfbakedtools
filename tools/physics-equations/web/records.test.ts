@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { EMPIRICAL_LAWS } from "./records/empirical.ts";
 import { FURTHER } from "./records/further-sources.ts";
 import { FURTHER_ENGINEERING } from "./records/further-sources-engineering.ts";
+import { FURTHER_BIOLOGY } from "./records/further-sources-biology.ts";
 import { FURTHER_CHEMISTRY } from "./records/further-sources-chemistry.ts";
 import { FURTHER_MECHANICS } from "./records/further-sources-mechanics.ts";
 import { SECOND_AGREES, SECOND_PARTLY } from "./records/second-source.ts";
@@ -47,11 +48,12 @@ test("ids are unique and every link resolves", () => {
 });
 
 test("the lists of second sources name existing entries, each once", () => {
-  for (const id of [...Object.keys(SECOND_AGREES), ...Object.keys(SECOND_PARTLY), ...Object.keys(FURTHER), ...Object.keys(FURTHER_ENGINEERING), ...Object.keys(FURTHER_MECHANICS), ...Object.keys(FURTHER_CHEMISTRY)]) assert.ok(E[id], id);
+  for (const id of [...Object.keys(SECOND_AGREES), ...Object.keys(SECOND_PARTLY), ...Object.keys(FURTHER), ...Object.keys(FURTHER_ENGINEERING), ...Object.keys(FURTHER_MECHANICS), ...Object.keys(FURTHER_CHEMISTRY), ...Object.keys(FURTHER_BIOLOGY)]) assert.ok(E[id], id);
   for (const id of Object.keys(FURTHER)) assert.ok(!SECOND_AGREES[id], `${id}: already has its second source`);
   for (const id of Object.keys(FURTHER_ENGINEERING)) assert.ok(!SECOND_AGREES[id] && !FURTHER[id], `${id}: already has its second source`);
   for (const id of Object.keys(FURTHER_MECHANICS)) assert.ok(!SECOND_AGREES[id] && !FURTHER[id] && !FURTHER_ENGINEERING[id], `${id}: already has its second source`);
   for (const id of Object.keys(FURTHER_CHEMISTRY)) assert.ok(!SECOND_AGREES[id] && !FURTHER[id] && !FURTHER_ENGINEERING[id] && !FURTHER_MECHANICS[id], `${id}: already has its second source`);
+  for (const id of Object.keys(FURTHER_BIOLOGY)) assert.ok(!SECOND_AGREES[id] && ![FURTHER, FURTHER_ENGINEERING, FURTHER_MECHANICS, FURTHER_CHEMISTRY].some((list) => list[id]), `${id}: already has its second source`);
 });
 
 test("every second source in the reference list is used", () => {

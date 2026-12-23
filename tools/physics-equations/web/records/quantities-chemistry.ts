@@ -13,6 +13,7 @@ export const QUANTITIES_CHEMISTRY: Quantity[] = [
       { label: "Glucose solution for infusion into a vein", value: 0.3, unit: "mol/L", ref: "openstax-chem", where: "Section 11.4, Colligative Properties, example on osmotic pressure" },
       { label: "Sugar in a soft drink", value: 0.375, unit: "mol/L", ref: "openstax-chem", where: "Section 3.3, Molarity, example on molar concentrations" },
       { label: "Acetic acid in white vinegar", value: 0.839, unit: "mol/L", ref: "openstax-chem", where: "Section 3.3, Molarity, example on molar concentrations" },
+      { label: "Potassium ions outside a nerve cell", value: 5, unit: "mmol/L", ref: "messina-biophysics", where: "Topic 8, table \"Ion concentrations outside and inside nerve cells\"" },
     ],
   },
   {

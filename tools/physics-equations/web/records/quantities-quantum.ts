@@ -218,7 +218,9 @@ export const QUANTITIES_QUANTUM: Quantity[] = [
     plain: "How much energy radiation leaves in each kilogram of tissue. One gray (Gy) is one joule for each kilogram. The older unit rad is one hundredth of a gray (1 cGy).",
     aka: ["radiation dose"],
     otherSymbols: [],
-    refValues: [],
+    refValues: [
+      { label: "Lungs that hold 1.00 µCi of plutonium-239, in one year", value: 0.489, unit: "Gy", ref: "openstax-cp", where: "Section 32.2, equation 32.10" },
+    ],
   },
   {
     id: "dose-equivalent", name: "Dose equivalent", symbol: "H", si: "Sv", units: ["Sv", "mSv", "uSv", "cSv"],
@@ -231,6 +233,7 @@ export const QUANTITIES_QUANTUM: Quantity[] = [
       { label: "CT scan of the abdomen", value: 10.0, unit: "mSv", ref: "openstax-up3", where: "Section 10.7, table \"Typical Doses Received During Diagnostic X-Ray Exams\"" },
       { label: "One year of natural and medical radiation, world average", value: 2.8, unit: "mSv", ref: "openstax-up3", where: "Section 10.7, table \"Background Radiation Sources and Average Doses\"" },
       { label: "Kills half of the people exposed, if untreated", value: 4.5, unit: "Sv", ref: "openstax-up3", where: "Section 10.7, table \"Immediate Effects of Radiation (Adults, Whole-Body, Single Exposure)\"" },
+      { label: "X-ray of the skull", value: 0.07, unit: "mSv", ref: "openstax-cp", where: "Section 32.2, table \"Typical Doses Received During Diagnostic X-ray Exams\"" },
     ],
   },
   {

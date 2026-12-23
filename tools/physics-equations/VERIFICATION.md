@@ -325,3 +325,45 @@ the formulas. No person has checked these entries or drawings.
 
 **Terms.** Read before use. OpenStax, Peverati, Rizzello: CC BY-NC-SA 4.0. Koizumi: CC BY-NC 4.0. Wexler: MIT licence. Schneider: GPL 3.0. Pagano: Apache 2.0. Keren: CC BY-SA 4.0. No
 text, code or picture is copied.
+
+## Physics of living things (23 Dec 2026)
+
+**Typing and second reading.** 144 entries were typed by AI models from OpenStax *College Physics 2e* and *Anatomy and Physiology 2e* (files of the books on GitHub),
+Messina's *BiophysicsBioImaging*, Barlow's *Part One*, O'Reilly's *Computational Cognitive Neuroscience* (chapter 2), the Neuromatch course, Duarte's notebooks (their state of 2022,
+91e8bed; the later ones look edited by an AI model and were not used), Larson's MRI course and a few others. Other AI models, which had not made them, read the 125 that go
+live against the sources and worked every formula and example out again. They found no wrong formula or number, and about 45 smaller points. The main ones: the formula for the
+detail of a microscope needs the wavelength inside the oil or water; the signals of MRI are set equal to the magnetisation, where the source writes "proportional to", which
+now stands among the conditions; the spin echo and the gradient echo need a first pulse of 90°; an air sac of the lungs has one surface, not two as a soap bubble; "normal" lung
+volumes now say that the source does not say for whom. All were corrected.
+
+**Equation numbers of *College Physics*.** The book's files have no numbers, and counting them went wrong, as the web pages do not number the equations in the section summaries.
+The numbers of 17 entries and four second sources were set again from the web pages, read through a tool that summarises them; the order of the equations there agrees with the files.
+
+**Second sources.** 125 entries, 51 sources, each read in its own files: Part One (7), Messina (9), OpenStax (18), chiarella's medical physics (5), manning's course on nerve cells (5),
+and others. About a third of the second sources are program code or notebooks of open scientific software and courses (BioGears, Pulse, OpenSim, Brian 2, BART, Pulseq and others): the formula stands in
+the code or its comments. Looser cases, each with a note on its page: tension in a hollow sphere (the source gives the stress), the pull of the biceps (without the weight of
+the forearm), a jump and a landing, both models of a swinging leg (a full swing), the power of accommodation (whole eye), the distance for visual acuity, both microscope
+formulas, the polarisation of spins, the scan time of MRI, filtering in a capillary, light taken in by a chain of atoms.
+
+**Held back, 19** (no second source that states the relation was found): helium dilution, venous return, oxygen delivery, the Fick principle, dead space (Bohr), shunt fraction, efficiency of the body,
+power of the heart, time constant of the lungs, threshold conductance, speed of a signal in a nerve fibre, forces at the elbow and in the back, standing sway (3), the middle ear, dose from an activity,
+velocity from Doppler ultrasound.
+
+**Units.** mmHg (133.322 Pa), cmH2O (98.0665 Pa), the calorie (4.184 J) and the siemens were added, and checked with the worked examples: all 41 match.
+
+**Slips found in the sources,** none copied. *College Physics 2e*: an air sac treated as a soap bubble with two surfaces (11.8). Messina: the resistance of a fibre with myelin printed as 1.3 × 10⁷ instead of
+10⁹ Ω (Topic 11), and the denominator of equation 8.4 printed with V_out. Part One: a stray thickness T in Laplace's law for the lungs, and 149 mmHg where the numbers give 149.7. O'Reilly: a factor −1/A
+dropped in one step of the appendix. Larson: a 1 where e^(−t/T₁) belongs in the matrix form of relaxation. Found by AI models and not reported to the authors.
+
+**Empirical laws.** Two more: the force of a muscle against its length, and Hill's force and velocity, so 28.
+
+**Drawings, 83** (25 on the body, 27 on nerves, cells and muscles, 31 on the senses and imaging; 26 of them moving), on 115 of the 125 equations. Made by AI models and checked by others that had not made
+them. Four real errors: the two activities of tracers were labelled twice too large; a caption on enzymes said "less and less" for equal steps; a caption said the ground takes up the energy of a landing; a
+reason given for the quick step of a real leg was not true. About 20 more points on conditions, labels and long captions. All were corrected. Tests compare the main numbers with the formulas.
+
+**Printing.** Names of several letters now have a thin space between them, so that HR SV does not read as one word (3 older pages changed: Moseley's law, dose equivalent, Colebrook's equation), and T₂* prints with its star.
+
+**Not medical advice.** The methods page says so. No doctor, biologist or other person has checked these entries or drawings.
+
+**Terms.** Read before use. OpenStax, Part One, Bois: CC BY-NC-SA 4.0. Messina: CC0. O'Reilly, Neuromatch, Duarte: CC BY 4.0. Larson, qMRLab and most software: MIT, BSD or Apache 2.0; some GPL, AGPL or CeCILL. No
+text, code or picture is copied.

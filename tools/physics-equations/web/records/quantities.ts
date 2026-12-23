@@ -29,7 +29,10 @@ export const QUANTITIES: Quantity[] = [
     plain: "How long has passed since the clock was started.",
     aka: ["elapsed time"],
     otherSymbols: ["Δt for the time between two moments"],
-    refValues: [],
+    refValues: [
+      { label: "Time in which a nerve cell cannot fire again (absolute refractory period), about", value: 1, unit: "ms", ref: "barlow-part-one", where: "Cellular, Excitable Cells, \"Phases of the Action Potential\"" },
+      { label: "Glucose spreading 1.0 cm through water", value: 75000.0, unit: "s", ref: "openstax-cp", where: "Section 12.7, worked example \"Calculating Diffusion: How Long Does Glucose Diffusion Take?\"" },
+    ],
   },
   {
     id: "velocity", name: "Velocity", symbol: "v", si: "m/s", units: SPEED_UNITS,
@@ -38,6 +41,11 @@ export const QUANTITIES: Quantity[] = [
     otherSymbols: ["v₀ for the velocity at the start", "u in the source's chapter on relativity, for the velocity of a particle"],
     refValues: [
       { label: "Escape speed from Earth's surface", value: 1.12e4, unit: "m/s", ref: "openstax-up1", where: "Section 13.3, worked example \"Escape from Earth\"" },
+      { label: "Blood in the aorta, for a flow of 5.0 L/min", value: 0.27, unit: "m/s", ref: "openstax-cp", where: "Section 12.1, worked example on the aorta and the capillaries" },
+      { label: "Blood in the capillaries", value: 0.00033, unit: "m/s", ref: "openstax-cp", where: "Section 12.1, worked example on the aorta and the capillaries" },
+      { label: "Signals along nerve fibres in the limbs", value: 100, unit: "m/s", ref: "messina-biophysics", where: "Topic 11, Neural Conduction, \"Neurobiology Review\"" },
+      { label: "Fastest type A nerve fibres, up to", value: 120, unit: "m/s", ref: "barlow-part-one", where: "Cellular, Excitable Cells, \"Classification of Nerve Fibres\"" },
+      { label: "Type B nerve fibres, at least", value: 4, unit: "m/s", ref: "barlow-part-one", where: "Cellular, Excitable Cells, \"Classification of Nerve Fibres\"" },
     ],
   },
   {
@@ -85,7 +93,14 @@ export const QUANTITIES: Quantity[] = [
     plain: "A push or a pull. One newton is one kilogram metre per second squared.",
     aka: ["weight, for the force of gravity on an object"],
     otherSymbols: ["F_net for the sum of all forces on an object", "w for weight"],
-    refValues: [],
+    refValues: [
+      { label: "Biceps holding a 4.00 kg book", value: 470, unit: "N", ref: "openstax-cp", where: "Section 9.6, worked example \"Muscles Exert Bigger Forces Than You Might Think\"" },
+      { label: "Elbow joint while holding the same book", value: 407, unit: "N", ref: "openstax-cp", where: "Section 9.6, text after the first worked example" },
+      { label: "Push of a 70.0 kg high jumper on the ground", value: 3430.0, unit: "N", ref: "openstax-cp", where: "Section 4.6, end-of-section problem on the high jumper" },
+      { label: "Back muscles lifting a 30.0 kg box with a bent back", value: 4200.0, unit: "N", ref: "openstax-cp", where: "Section 9.6, worked example \"Do Not Lift with Your Back\"" },
+      { label: "Spine in the same lift", value: 4660.0, unit: "N", ref: "openstax-cp", where: "Section 9.6, worked example \"Do Not Lift with Your Back\"" },
+      { label: "Knee joints on a stiff landing from 3.00 m", value: 353000.0, unit: "N", ref: "openstax-cp", where: "Section 7.3, worked example \"The Force to Stop Falling\"" },
+    ],
   },
   {
     id: "work", name: "Work", symbol: "W", si: "J", units: ENERGY_UNITS,

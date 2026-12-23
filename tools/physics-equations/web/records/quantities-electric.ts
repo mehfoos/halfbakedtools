@@ -87,6 +87,7 @@ export const QUANTITIES_ELECTRIC: Quantity[] = [
       { label: "Empty plates of 1.00 m², 1.00 mm apart", value: 8.85, unit: "nF", ref: "openstax-up2", where: "Section 8.1, worked example \"Capacitance and Charge Stored in a Parallel-Plate Capacitor\"" },
       { label: "Heart defibrillator", value: 8.00, unit: "uF", ref: "openstax-up2", where: "Section 8.3, worked example \"Capacitance of a Heart Defibrillator\"" },
       { label: "Largest of one type of aluminium electrolytic capacitor", value: 1.0, unit: "F", ref: "openstax-up2", where: "Section 8.1, text on electrolytic capacitors (\"as high as\")" },
+      { label: "Membrane of a nerve cell in a computer model", value: 281, unit: "pF", ref: "oreilly-ccn", where: "Chapter 2, table of parameters under \"Summary of Neuron Equations and Normalized Parameters\"" },
     ],
   },
   {

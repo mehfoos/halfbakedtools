@@ -63,6 +63,9 @@ export const QUANTITIES_LIGHT: Quantity[] = [
       { label: "Human eye", value: 59, unit: "D", ref: "openstax-up3", where: "Section 2.5, worked example \"Effective Focal Length of the Eye\"" },
       { label: "Glasses for a short-sighted person who sees clearly only up to 30.0 cm", value: -3.51, unit: "D", ref: "openstax-up3", where: "Section 2.5, worked example \"Correcting Nearsightedness\"" },
       { label: "Glasses for a long-sighted person who sees clearly only from 1.00 m", value: 3.24, unit: "D", ref: "openstax-up3", where: "Section 2.5, worked example \"Correcting Farsightedness\"" },
+      { label: "Eye looking far away, retina 2.00 cm from the lens", value: 50.0, unit: "D", ref: "openstax-cp", where: "Section 26.1, equation 26.7" },
+      { label: "The same eye looking at something 25.0 cm away", value: 54.0, unit: "D", ref: "openstax-cp", where: "Section 26.1, equation 26.8" },
+      { label: "Cornea with a radius of 8 mm", value: 41.25, unit: "D", ref: "messina-biophysics", where: "Topic 5, \"Refractive Power of the Eye\"" },
     ],
   },
   {

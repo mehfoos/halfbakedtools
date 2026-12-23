@@ -8,6 +8,9 @@ import * as an from "./pictures/analytical.ts";
 import * as re from "./pictures/reactions.ts";
 import * as so from "./pictures/solutions.ts";
 import * as st from "./pictures/statistical.ts";
+import * as bo from "./pictures/body.ts";
+import * as ne from "./pictures/nerves.ts";
+import * as im from "./pictures/imaging.ts";
 import * as flow from "./pictures/flow-heat.ts";
 import * as fr from "./pictures/frames.ts";
 import * as heat from "./pictures/heat.ts";
@@ -152,4 +155,39 @@ test("the drawings of energy levels follow their formulas", () => {
   near(st.einstein(50), 1, 1e-3);
   near(st.below(2) / st.below(1), 2);
   near(st.swing(100) / st.swing(10000), 10);
+});
+test("the drawings of the heart, the blood and breathing follow their formulas", () => {
+  near(bo.BEAT.EDV - bo.BEAT.ESV, bo.BEAT.SV);
+  near([...Array(4000).keys()].reduce((sum, i) => sum + bo.pulse((i + 0.5) / 4000), 0) / 4000, 1 / 3, 2e-3); // the mean lies one third of the way up
+  near(bo.NARROW[1].Q, 0.5);
+  near(bo.BRANCH.n * bo.BRANCH.A * bo.BRANCH.v2, bo.BRANCH.v1);
+  near(bo.RENAL.RBF * (1 - bo.RENAL.Hct), bo.RENAL.RPF, 0.5);
+  near(bo.RENAL.RPF * bo.RENAL.FF, bo.RENAL.GFR, 0.5);
+  near(bo.SAC.in - bo.SAC.CO2 / bo.SAC.R, bo.SAC.O2);
+  assert.deepEqual(bo.BUBBLES.map((b) => b.P), [4, 2, 2]);
+  for (const { P, t } of bo.MEAL.rates) near((P * t) / 1000, bo.MEAL.kJ);
+});
+test("the drawings of nerves, cells and muscles follow their formulas", () => {
+  near(ne.outMinusIn(5 / 140), 88, 0.5);
+  near(ne.TWO_IONS.E(0), ne.THERMAL * Math.log(5 / 140));
+  for (const r of ne.CLIMBS.runs.slice(1)) near(ne.CLIMBS.V(r, ne.CLIMBS.T(r)), ne.CLIMBS.threshold);
+  near(ne.DONNAN.A.Na * ne.DONNAN.A.Cl, ne.DONNAN.B.Na * ne.DONNAN.B.Cl);
+  near(ne.SWITCH.at(0.9, 1) / ne.SWITCH.at(0.1, 1), 81);
+  near(ne.handed(1), 50);
+  near(ne.ARM.F, 470.4);
+  for (const { N, d, h0 } of ne.STOPS) near((N - 1) * d, h0); // the push above the weight, over d, undoes the fall
+  for (const F of ne.HILL.loads) near((F + ne.HILL.a) * (ne.HILL.V(F) + 1), 1 + ne.HILL.a); // Hill's curve
+  near(ne.HILL.V(1), 0);
+});
+test("the drawings of the senses and of medical imaging follow their formulas", () => {
+  near(im.SIGHT.power(im.SIGHT.near) - 50, 14);
+  near(im.CORNEA.power(1), 41.25);
+  for (const { a, T } of im.WALLS) near(a + T, 1);
+  near((im.PING.v * im.PING.back) / 2, im.PING.d);
+  near(im.STAR.star, 100 / 3);
+  near(im.INVERT.Mz(im.INVERT.nil(1), 1), 0);
+  for (const { x, best } of im.ERNST) for (const off of [-0.05, 0.05]) assert.ok(im.gre(x, best) > im.gre(x, best + off));
+  // With the field along z, dM/dt = γM × B turns the magnetisation clockwise as seen with the field pointing at you.
+  assert.ok(im.turning(0.1, 4, 1)[1] < 0);
+  near(im.surplus(1.5), 9.9, 0.05);
 });

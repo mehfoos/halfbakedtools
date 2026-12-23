@@ -43,6 +43,7 @@ const SUBS = "₀₁₂₃₄₅₆₇₈₉";
 export function plainSym(name: string): string {
   if (/^Delta_./.test(name)) return "Δ" + plainSym(name.slice(6));
   if (name.endsWith("_prime")) return plainSym(name.slice(0, -6)) + "′";
+  if (name.endsWith("_star")) return plainSym(name.slice(0, -5)) + "*";
   if (name.endsWith("_dot")) { const [h, ...t] = name.slice(0, -4).split("_"); return plainSym([`${h}\u0307`, ...t].join("_")); }
   const [head, ...rest] = name.split("_");
   if (rest.length > 1 && /^\d+$/.test(rest[0])) return `${plainSym(`${head}_${rest[0]}`)}_${rest.slice(1).join("_")}`; // v₁_f
