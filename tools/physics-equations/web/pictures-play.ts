@@ -1,9 +1,15 @@
 // Plays the drawings on an equation's page. Nothing moves until the reader presses Play.
-import { PICTURES } from "./pictures.ts";
+import type { Picture } from "./pictures/draw.ts";
 
+const LOAD: Record<string, () => Promise<Picture[]>> = {
+  mechanics: () => import("./pictures/mechanics.ts").then((m) => m.MECHANICS),
+  waves: () => import("./pictures/waves.ts").then((m) => m.WAVES),
+  optics: () => import("./pictures/optics.ts").then((m) => m.OPTICS),
+};
 for (const box of document.querySelectorAll<HTMLElement>(".pe-picture[data-picture]")) {
-  const p = PICTURES[Number(box.dataset.picture)], stage = box.querySelector("svg g.pp-stage")!, button = box.querySelector("button");
-  if (!p.loop || !button) continue;
+  const button = box.querySelector("button"), stage = box.querySelector("svg g.pp-stage")!;
+  if (!button) continue;
+  const [set, i] = box.dataset.picture!.split(":"), p = (await LOAD[set]())[Number(i)];
   let t = p.still, last = 0, frame = 0;
   const step = (now: number): void => {
     t = (t + Math.min(now - last, 100) / 1000) % p.loop!;

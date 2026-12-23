@@ -12,7 +12,7 @@ import { toTeX } from "./print.ts";
 import { esc, numText, plainNum, plainSym, withUnit } from "./format.ts";
 import { checksOf, versionValues } from "./checks.ts";
 import { analyse, dimTeX, isPlain, sameDimension } from "./dimensions.ts";
-import { PICTURES } from "./pictures.ts";
+import { picturesOf } from "./pictures/index.ts";
 import type { Dim } from "./types.ts";
 import { ancestors, linkUp } from "./maplinks.ts";
 import { mapFile } from "./mapdata.ts";
@@ -121,7 +121,7 @@ export function dimensionsHtml(e: Entry): string {
 }
 
 /** The drawings of an entry, if it has any. */
-export const picturesHtml = (e: Entry): string => PICTURES.map((p, i) => !p.entries.includes(e.id) ? "" : `<figure class="pe-picture" data-picture="${i}">
+export const picturesHtml = (e: Entry): string => picturesOf(e.id).map(({ place, p }) => `<figure class="pe-picture" data-picture="${place}">
     <svg viewBox="0 0 ${p.w} ${p.h}" role="img" aria-label="${esc(p.alt)}"><g class="pp-stage">${p.draw(p.still)}</g></svg>
     <figcaption>${p.loop ? `<button type="button" hidden aria-label="Play or pause the drawing">Play</button> ` : ""}<b>${esc(p.title)}.</b> ${esc(p.caption)} <span class="muted">Drawn for this site from the formula, not to scale (<a href="${toolUrl}methods/#drawings">about the drawings</a>).</span></figcaption>
   </figure>`).join("");

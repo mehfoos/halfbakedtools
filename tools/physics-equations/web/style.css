@@ -165,3 +165,10 @@ details.pe-more { margin: 4px 0 0; }
 .pe-picture .pp-line.pp-head { fill: var(--text); }
 .pe-picture .pp-thin.pp-head { fill: #8a8a8a; }
 .pe-picture .pp-head { stroke-width: 1; stroke-dasharray: none; }
+.pe-picture .pp-area { fill: #000080; fill-opacity: 0.14; stroke: none; }
+.pe-picture .pp-area-b { fill: var(--accent); fill-opacity: 0.2; stroke: none; }
+.pe-picture .pp-water { fill: #d5e4f3; stroke: none; }
+.pe-picture .pp-wheel { fill: #fff; stroke: var(--text); stroke-width: 1.5; }
+.pe-picture .pp-frame { fill: none; stroke: var(--text); stroke-width: 1.3; }
+.pe-picture .pp-dashed { fill: none; stroke: #6b6b6b; stroke-width: 1.3; stroke-dasharray: 5 4; }
+.pe-picture .pp-line.pp-full { fill: var(--text); }

@@ -205,3 +205,9 @@ the two rules are as described was read in *University Physics* volume 1, sectio
 The six first drawings were looked at as stills at phone width, and Play and Pause were tried in headless Chrome. Tests compare the range in
 the projectile drawing with v₀² sin 2θ / g and the angles in the refraction drawing with Snell's law. Nobody but the owner and an AI model has
 looked at them; no physics teacher has reviewed them.
+
+**Second batch (23 Dec 2026), 36 drawings for mechanics.** All were looked at as stills and at four moments of their movement. Tests compare
+the collisions, the orbits and the race with their formulas. An AI model that had not made them checked every drawing, alt text and caption
+against the records. It found no error in the computed movements, and 19 points in 21 drawings: two wrong statements (the pistons of the
+hydraulic press were drawn with 16 times the area instead of 4; "easiest to turn about the centre of mass" holds only among parallel axes),
+missing conditions, and labels that did not match the records. All were corrected.
