@@ -27,7 +27,8 @@
 //      Bits per classic data frame, from Robert Bosch GmbH, "CAN Specification Version 2.0" (September 1991), Part B,
 //      "Data Frame" (pages 43-49) and "Interframe Space" (page 53), read on 20 Dec 2026 in the copy at
 //      https://acoustics.sabanciuniv.edu/ee308/doc/can2spec.pdf through an automated page reader (to be re-read by a
-//      person: Not yet checked), and the same counts in the Wikipedia article "CAN bus" (frame format tables, read
+//      person: Not yet checked). Since 23 Dec 2026 the cited copy is https://customdesignspros.github.io/wp-content/uploads/CAN-specification.pdf
+//      (same edition, 73 pages; pages 43, 49, 53 and 58 hold the same sections), and the same counts in the Wikipedia article "CAN bus" (frame format tables, read
 //      20 Dec 2026); not checked against ISO 11898-1:
 //        start of frame 1; arbitration field 12 (standard: 11-bit identifier, RTR) or 32 (extended: 11-bit identifier,
 //        SRR, IDE, 18-bit identifier, RTR); control field 6; data field 8 per byte (0 for a remote frame); CRC sequence

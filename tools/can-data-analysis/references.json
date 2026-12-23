@@ -461,19 +461,19 @@
       ]
     },
     {
-      "id": "schneider-fmi",
-      "pre": "Schneider Electric,",
+      "id": "codesys-fmi",
+      "pre": "CODESYS GmbH,",
       "title": "FMI (ENUM), IoDrvJ1939 library",
       "style": "quoted",
-      "post": "EcoStruxure Machine Expert V1.1 online help.",
-      "url": "https://product-help.schneider-electric.com/Machine%20Expert/V1.1/en/IoDrvJ1939/topics/fmi.htm",
+      "post": "CODESYS online help (the page shows no version or date; footer \u00a9 2022).",
+      "url": "https://content.helpme-codesys.com/en/libs/IoDrvJ1939/Current/API/Diagnosis/DMx/DTC/FMI.html",
       "licence": "Web page; read for the meaning of each number only, the tool's wording is its own",
       "usedFor": "The meaning of fault mode identifiers 0 to 21 and 31 (the page gives nothing for 22 to 30)",
-      "accessed": "2026-12-20",
+      "accessed": "2026-12-23",
       "ownerCopy": [
         {
-          "file": "canlog_schneider_j1939-fmi.html",
-          "pending": true
+          "file": "canlog_codesys_j1939-fmi.html",
+          "sha256": "31eb0f9794cb3995ad0e968ff8ef5acd7cacf362aba30f7cef4b8981acc35aec"
         }
       ]
     },
@@ -499,15 +499,15 @@
       "pre": "Robert Bosch GmbH,",
       "title": "CAN Specification, Version 2.0",
       "style": "italic",
-      "post": "Sep. 1991 (copy hosted at Sabanci University).",
-      "url": "https://acoustics.sabanciuniv.edu/ee308/doc/can2spec.pdf",
+      "post": "Sep. 1991 (copy hosted by Simma Software at customdesignspros.github.io; the Sabanci University copy cited before no longer responded).",
+      "url": "https://customdesignspros.github.io/wp-content/uploads/CAN-specification.pdf",
       "licence": "Specification; read for the bit counts of a frame only, nothing copied",
       "usedFor": "Number of bits in each field of a Classical CAN data frame (Part B, pages 43-49, 53) and bit stuffing (page 58)",
-      "accessed": "2026-12-20",
+      "accessed": "2026-12-23",
       "ownerCopy": [
         {
           "file": "canlog_bosch_can-spec-2-0.pdf",
-          "pending": true
+          "sha256": "a1e74ad6313c673ff921a87525dcb4334c46ebbccfa19c43e719e5d7653818ef"
         }
       ]
     }

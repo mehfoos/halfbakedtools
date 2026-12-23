@@ -7,8 +7,9 @@
 //
 // Sources (read 20 Dec 2026 through an automated page reader, which returned the tables paraphrased; every entry is
 // "Not yet checked" by a person against the page, and none against the SAE standard):
-// - [se] Schneider Electric, EcoStruxure Machine Expert V1.1 online help, IoDrvJ1939 library, "FMI (ENUM)",
-//   https://product-help.schneider-electric.com/Machine%20Expert/V1.1/en/IoDrvJ1939/topics/fmi.htm
+// - [se] CODESYS GmbH online help, IoDrvJ1939 library, "FMI (ENUM)" (read 23 Dec 2026; replaces the Schneider Electric
+//   Machine Expert page of the same library, which no longer exists; the id "se" is kept),
+//   https://content.helpme-codesys.com/en/libs/IoDrvJ1939/Current/API/Diagnosis/DMx/DTC/FMI.html
 //   Gives 0-21 and 31. Gives nothing for 22-30.
 // - [dl] Diesel Laptops, "Truck SAE Codes Such as J1939, J1708, SPN, FMI, & MID Explained" (no date on the page;
 //   comments from April 2020 to July 2022),
@@ -69,9 +70,9 @@ export const FMI_LIST: readonly FmiEntry[] = [
 /** The source pages, for the methods page and the fault table's footnote. */
 export const FMI_SOURCES: Record<string, { title: string; url: string; read: string }> = {
   se: {
-    title: "Schneider Electric, EcoStruxure Machine Expert V1.1 online help, IoDrvJ1939, \"FMI (ENUM)\"",
-    url: "https://product-help.schneider-electric.com/Machine%20Expert/V1.1/en/IoDrvJ1939/topics/fmi.htm",
-    read: "2026-12-20",
+    title: "CODESYS GmbH, online help, IoDrvJ1939, \"FMI (ENUM)\"",
+    url: "https://content.helpme-codesys.com/en/libs/IoDrvJ1939/Current/API/Diagnosis/DMx/DTC/FMI.html",
+    read: "2026-12-23",
   },
   dl: {
     title: "Diesel Laptops, \"Truck SAE Codes Such as J1939, J1708, SPN, FMI, & MID Explained\"",

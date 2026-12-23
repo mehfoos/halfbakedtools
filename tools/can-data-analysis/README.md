@@ -6,6 +6,7 @@ codes and bus problems, and work out calculated signals with formulas. Later pha
 
 ## Status and next (22 Dec 2026)
 
+- **Owner's copies (23 Dec 2026): all 30 sources filed.** The last two were replaced on the owner's yes: CODESYS help page for the Schneider FMI page (404), and a Simma Software copy of the Bosch CAN 2.0 specification for the Sabanci one (see `DECISIONS.md`). No tool wording changed.
 - **Offline copy (22 Dec 2026), built, waiting for the owner's preview:** `pages/offline.astro` builds one HTML file of about 2.3 MB at /tools/can-data-analysis/offline/ (classic worker, own policy with no connections), linked from the tool page and methods; the page markup now lives in `components/CanApp.astro`, shared by both pages. Checked from disk in Chromium only.
 - **Configuration file (22 Dec 2026), built, waiting for the owner's preview (desktop and phone):** the project file is
   now called the configuration file and, as version 3 (`config.ts`; versions 1 and 2 still load), saves every tab's
@@ -82,9 +83,6 @@ codes and bus problems, and work out calculated signals with formulas. Later pha
   have not had a second independent read, and the browser check was re-run after them.
   **Not yet checked:** every writer in the vendors' own tools, Excel, ECMA-376, the SAE standards (J1939-73).
 - **Next steps, for the owner:**
-  - Save owner copies of the new sources (`references.json`, all `"pending": true`): Okabe and Ito's page, R's
-    `colorstuff.R`, can-utils `log2asc.c`, RFC 4180, Microsoft's Excel limits page, the Schneider Electric and Diesel
-    Laptops FMI pages, the Bosch CAN 2.0 specification.
   - From about January 2027 (D2) open each writer's output in the vendor's tool: CANalyzer or CANoe (ASC, BLF),
     PCAN-View or PCAN-Explorer (TRC), can-utils (candump), and the workbooks in Excel. Include in the BLF test the
     header bytes 8 to 15 and 36 to 39 (written as zeros) and CAN FD frames of 1 to 7 data bytes (BLF type 101, written
