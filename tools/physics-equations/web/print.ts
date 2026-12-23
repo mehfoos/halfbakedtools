@@ -98,6 +98,7 @@ function atomPiece(s: string, base: boolean): Piece {
   if (GREEK.has(s)) return { tex: `\\${s}`, mml: `<mi>${GLYPH[s]}</mi>` };
   if (isLetter(s)) return { tex: s, mml: `<mi>${s}</mi>` };
   if (!base && s === "half") return { tex: "1/2", mml: "<mn>1/2</mn>" }; // a half-life, T_half
+  if (!base && s === "inf") return { tex: "\\infty", mml: "<mi>∞</mi>" };
   if (!base && /^\d+$/.test(s)) return { tex: s, mml: `<mn>${s}</mn>` };
   return base
     ? { tex: `\\mathrm{${s}}`, mml: `<mi mathvariant="normal">${s}</mi>` }
@@ -113,8 +114,11 @@ function buildSymbol(name: string, wrap?: Wrap): Piece & { delta: boolean } {
   const [base, ...subs] = rest.split("_").filter((s, i) => i === 0 || s !== "");
   const prime = subs.at(-1) === "prime"; // u_prime is u′, the same quantity in another frame of reference
   if (prime) subs.pop();
+  const dot = subs.at(-1) === "dot"; // m_f_dot is ṁ with the subscript f, a rate
+  if (dot) subs.pop();
   let b = atomPiece(base, true);
   if (delta) b = { tex: `\\Delta ${b.tex}`, mml: `<mrow><mi>Δ</mi>${b.mml}</mrow>` };
+  if (dot) b = { tex: `\\dot{${b.tex}}`, mml: `<mover accent="true">${b.mml}<mo>˙</mo></mover>` };
   if (wrap) b = wrap(b);
   if (subs.length === 0) return prime ? { tex: `${b.tex}'`, mml: `<msup>${b.mml}<mo>′</mo></msup>`, delta } : { ...b, delta };
   const parts = subs.map((s) => atomPiece(s, false));

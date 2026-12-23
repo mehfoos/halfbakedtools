@@ -221,3 +221,40 @@ electron cloud of hydrogen was thinnest at the nucleus, where it is densest; the
 energy free; and arrows in the salt crystal suggested that the pushes and pulls do not cancel. Values used: specific and latent heats of water (volume 2, sections 1.4 and 1.5), expansion
 (1.3), vapour pressure (2.2), and the masses of light nuclei (volume 3, 10.2 and 10.6). Tests compare the
 main numbers of each set with their formulas. No person has checked these drawings.
+
+## Engineering, first part (23 Dec 2026)
+
+**Typing and second reading.** 141 entries were typed by AI models from four sources: Lord and others, *Strength of Materials* (its chapter
+files), Maurer, *Hydraulics and Water Resources* (its files), DOE-HDBK-1012 and the notes of MIT 16.050 (PDF). Other AI models, which had not
+made them, then read all 141 against the sources. They found no wrong formula, example or number. They did find 6 remarks that could mislead
+and about 25 small points: missing conditions (far from the loads; one material across a shaft; a confined layer for the Theis equation;
+closed ends of a vessel), section names, and two places where the source prints a difference the other way round. All were corrected.
+
+**Second sources.** An entry goes live only when its second source was read in that source's own files: 111 of the 141. "States the same" is
+judged as for the other subjects. Looser cases, each with a note on its page: the source has the general formula and ours is a special case
+(inclined planes, plates that face each other, critical depth of a rectangular channel); it uses the relation in an example (pump head); it is
+computer code (three equations on wells; the series for the well function was compared with the exponential integral and is within 0.7 % up
+to u = 1); it says it in words (mass flow rate).
+
+**Slips found in the sources,** none copied: *Aircraft Structural Analysis and Design* prints M in place of σ in its boxed bending formula;
+the rivr vignette leaves out the depth in the second form of the specific energy and once calls R the hydraulic depth; the fluids library
+names the Haaland factor f_f although its formula gives the Darcy factor; MIT 16.050 names an equation 9.7 that is printed as 9.8.
+
+**Held back, 30.** Second source seen only as a summary made by another model, so not yet relied on: stress concentration, the three gear
+equations, safety factor, buckling load with an effective length, cantilever with an even load, greatest in-plane shear stress, absolute
+greatest shear stress, the three stresses in pressure vessels, least specific energy, depth after a hydraulic jump, compressor efficiency,
+Brayton efficiency, Breguet range. No source, or only part of the equation: bearing stress, bars in series, required section modulus, force and
+centre of pressure on a plane surface, power of a pump at another speed, energy lost in a hydraulic jump, system curve, conduction
+through a sphere, Reynolds analogy, Brayton net work. The sources differ: net positive suction head (MIT 16.512 calls the pressure NPSP and keeps NPSH for the head), overall
+propulsion efficiency (Weber divides by the heat added to the air, not by the energy of the fuel).
+
+**Empirical laws.** Seven more, each where a source says so: Hooke's law for stress and for shear, Fourier's, Darcy's and Manning's equations,
+and the Haaland and Swamee-Jain formulas, so 24.
+
+**Drawings, 62** (29 on structures, 33 on flow, heat and engines; 17 of them moving), on 102 of the 111 equations. Made by AI models and checked by others that
+had not made them, who worked every one out again from its code. They found one wrong sentence (the end of a fin was called nearly as cool as the
+fluid when it keeps 27 % of the difference) and 17 missing conditions or poor labels. All were corrected. Tests compare the main numbers with
+the formulas. No person has checked these entries or drawings.
+
+**Terms.** Read before use. All new sources state an open licence: Creative Commons (some non-commercial, which the owner allows for teaching
+material), the MIT licence for software, or, for the rivr package, the GPL. Only facts, formulas and places are used; no text, code or picture is copied.

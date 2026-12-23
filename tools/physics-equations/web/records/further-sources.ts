@@ -47,6 +47,22 @@ export const FURTHER_NAMES: Record<string, string> = {
   "kuphaldt-dc": "Electric Circuits I: Direct Current",
   "stull-meteorology": "Practical Meteorology",
   "nist-hall": "NIST page on the Hall effect",
+  "openstax-up2": "University Physics Volume 2",
+  "maurer-hydraulics": "Hydraulics and Water Resources",
+  "baker-statics": "Engineering Statics",
+  "woudenberg-ctb1310": "TU Delft course CTB1310",
+  "woudenberg-ceg": "TU Delft, Mechanics at BSc Civil Engineering",
+  "woudenberg-ctb3330": "TU Delft course CTB3330",
+  "rans-structures": "Aircraft Structural Analysis and Design",
+  "sectionproperties": "the documentation of sectionproperties",
+  "bell-fluids": "the documentation of the fluids library",
+  "epanet": "EPANET 2.2 User Manual",
+  "rivr": "the documentation of the rivr package",
+  "tudelft-hydrology": "Engineering Hydrology",
+  "bakker-post-code": "the code of Analytical Groundwater Modeling",
+  "pillai-heat": "Heat Transfer: An Interactive Introduction with Python",
+  "azarnoush-heat": "Intermediate Heat Transfer",
+  "weber-propulsion": "Notes for Propulsion",
 };
 
 export const FURTHER: Record<string, Further> = {

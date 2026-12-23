@@ -27,8 +27,8 @@ export const QUANTITIES_ROTATION: Quantity[] = [
   {
     id: "torque", name: "Torque", symbol: "tau", si: "N*m", units: ["N*m", "kN*m"],
     plain: "How strongly a force turns something about an axis. Pushing harder, or further from the axis, gives more torque.",
-    aka: [],
-    otherSymbols: ["τ_net for the sum of all the torques on an object"],
+    aka: ["moment", "bending moment, for the turning effect inside a loaded beam"],
+    otherSymbols: ["M for a bending moment", "T for the torque in a shaft", "τ_net for the sum of all the torques on an object"],
     refValues: [
       { label: "Tightening the cylinder head bolts of a car", value: 62, unit: "N*m", ref: "openstax-up1", where: "Section 10.6, problem on cylinder head bolts" },
       { label: "Car engine", value: 200, unit: "N*m", ref: "openstax-up1", where: "Chapter 10, Additional Problems (the automobile engine)" },
@@ -70,10 +70,10 @@ export const QUANTITIES_ROTATION: Quantity[] = [
     ],
   },
   {
-    id: "stress", name: "Stress", symbol: "sigma", si: "Pa", units: ["Pa", "kPa", "MPa", "GPa"],
-    plain: "The force on each square metre of a cross-section of a material when it is stretched or squeezed.",
-    aka: ["tensile stress, for stretching", "compressive stress, for squeezing"],
-    otherSymbols: ["The source writes the word \"stress\" and gives it no letter"],
+    id: "stress", name: "Stress", symbol: "sigma", si: "Pa", units: ["Pa", "kPa", "MPa", "GPa", "psi"],
+    plain: "The force on each square metre of a cross-section of a material when it is stretched, squeezed, or pushed sideways.",
+    aka: ["tensile stress, for stretching", "compressive stress, for squeezing", "shear stress, for a force along the surface"],
+    otherSymbols: ["τ for shear stress", "The physics source writes the word \"stress\" and gives it no letter"],
     refValues: [
       { label: "Aluminium breaks", value: 2.2e8, unit: "Pa", ref: "openstax-up1", where: "Section 12.4 (\"ultimate stress for aluminum\")" },
       { label: "Steel breaks, strongest kinds", value: 20.0e8, unit: "Pa", ref: "openstax-up1", where: "Section 12.4 (\"may be as high as\", depending on the kind of steel)" },
@@ -93,7 +93,7 @@ export const QUANTITIES_ROTATION: Quantity[] = [
     id: "elastic-modulus", name: "Elastic modulus", symbol: "Y", si: "Pa", units: ["Pa", "kPa", "MPa", "GPa"],
     plain: "How stiff a material is: the stress divided by the strain it causes. A large value means the material hardly changes shape.",
     aka: ["Young's modulus, for stretching", "bulk modulus, for squeezing from all sides", "shear modulus, for pushing sideways"],
-    otherSymbols: ["B for the bulk modulus", "S for the shear modulus"],
+    otherSymbols: ["E for Young's modulus in engineering", "B for the bulk modulus", "S or G for the shear modulus"],
     refValues: [
       { label: "Steel, Young's modulus", value: 20.0e10, unit: "Pa", ref: "openstax-up1", where: "Section 12.3, table \"Approximate Elastic Moduli for Selected Materials\"" },
       { label: "Aluminium, Young's modulus", value: 7.0e10, unit: "Pa", ref: "openstax-up1", where: "Section 12.3, table \"Approximate Elastic Moduli for Selected Materials\"" },

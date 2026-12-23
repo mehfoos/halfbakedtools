@@ -83,6 +83,19 @@ export const SUBJECTS: Subject[] = [
       { id: "cosmology", name: "Cosmology" },
     ],
   },
+  {
+    id: "engineering", name: "Engineering", short: "Engineering",
+    topics: [
+      { id: "materials", name: "Stress and strain in materials" },
+      { id: "shafts", name: "Shafts" },
+      { id: "beams", name: "Beams" },
+      { id: "vessels-columns", name: "Combined stress and columns" },
+      { id: "pipes", name: "Pipes and pumps" },
+      { id: "channels", name: "Open channels and groundwater" },
+      { id: "heat-transfer", name: "Heat transfer" },
+      { id: "engines", name: "Engines and turbines" },
+    ],
+  },
 ];
 
 export const LEVELS: Record<number, { name: string; text: string }> = {

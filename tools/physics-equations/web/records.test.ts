@@ -6,6 +6,7 @@ import { calcEquation, arithmeticEquation, symbolDims, fromSIValue, matchesPrint
 import { readFileSync } from "node:fs";
 import { EMPIRICAL_LAWS } from "./records/empirical.ts";
 import { FURTHER } from "./records/further-sources.ts";
+import { FURTHER_ENGINEERING } from "./records/further-sources-engineering.ts";
 import { SECOND_AGREES, SECOND_PARTLY } from "./records/second-source.ts";
 import { parseEquation, evaluate, symbolsOf, isEvaluable } from "./expr.ts";
 import { checkEquation } from "./dim.ts";
@@ -44,8 +45,9 @@ test("ids are unique and every link resolves", () => {
 });
 
 test("the lists of second sources name existing entries, each once", () => {
-  for (const id of [...Object.keys(SECOND_AGREES), ...Object.keys(SECOND_PARTLY), ...Object.keys(FURTHER)]) assert.ok(E[id], id);
+  for (const id of [...Object.keys(SECOND_AGREES), ...Object.keys(SECOND_PARTLY), ...Object.keys(FURTHER), ...Object.keys(FURTHER_ENGINEERING)]) assert.ok(E[id], id);
   for (const id of Object.keys(FURTHER)) assert.ok(!SECOND_AGREES[id], `${id}: already has its second source`);
+  for (const id of Object.keys(FURTHER_ENGINEERING)) assert.ok(!SECOND_AGREES[id] && !FURTHER[id], `${id}: already has its second source`);
 });
 
 test("every second source in the reference list is used", () => {

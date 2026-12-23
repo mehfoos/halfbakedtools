@@ -20,4 +20,11 @@ export const EMPIRICAL_LAWS: Record<string, Empirical> = {
   "hubble-law": { ref: "openstax-up3", where: "section 11.6", text: "The source reads it off a graph of measured speeds and distances of galaxies." },
   "snells-law": { ref: "openstax-up3", where: "section 1.3", text: "The source says that Snell's experiments showed it. It can also be derived from the wave nature of light." },
   "critical-magnetic-field": { ref: "mit-6-763", where: "lecture 16", text: "The second source says that this is the form found in experiments." },
+  "hookes-law-stress-strain": { ref: "mit-3-11", where: "Introduction to Elasticity", text: "The second source calls it an approximation that is seen to hold fairly well for many materials, as long as the stresses are not too large." },
+  "hookes-law-shear": { ref: "mit-8-01", where: "section 26.3", text: "Another source gives it as what experiment shows for many materials when the shear stress is small enough." },
+  "fourier-law": { ref: "mit-16-050", where: "Part 3, section 2.0", text: "The source says that the law is rooted in experiment, and adds a simple picture of why it is plausible." },
+  "darcys-law": { ref: "tudelft-hydrology", where: "chapter 6", text: "The second source calls it an empirical formula, and describes Darcy's experiment with water flowing through a cylinder of sand." },
+  "manning-equation": { ref: "rivr", where: "technical vignette, section 2", text: "The second source calls it semi-empirical: partly theory, partly fitted to measurements." },
+  "haaland-equation": { ref: "maurer-hydraulics", where: "section 4.4.2", text: "The source calls it an empirical approximation to the Colebrook equation." },
+  "swamee-jain-friction-factor": { ref: "maurer-hydraulics", where: "section 4.4.2", text: "The source calls it an empirical equation, one of many that stand in for the Colebrook equation." },
 };

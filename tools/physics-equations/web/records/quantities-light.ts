@@ -76,7 +76,7 @@ export const QUANTITIES_LIGHT: Quantity[] = [
   },
   {
     id: "radius-of-curvature", name: "Radius of curvature", symbol: "R", si: "m", units: ["m", "cm", "mm"],
-    plain: "The radius of the sphere that a curved mirror or the face of a lens is a part of. A flatter surface has a larger radius. By the sign rules of optics it can be negative, for a surface that curves the other way.",
+    plain: "The radius of the circle or sphere that a curved line or surface is a part of, such as a mirror, the face of a lens or a bent beam. A flatter curve has a larger radius. By sign rules it can be negative, for a curve that bends the other way.",
     aka: [],
     otherSymbols: ["R₁ and R₂ for the two faces of a lens"],
     refValues: [],

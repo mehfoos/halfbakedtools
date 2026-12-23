@@ -98,7 +98,7 @@
       "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 8.01SC, Fall 2016.",
       "url": "https://ocw.mit.edu/courses/8-01sc-classical-mechanics-fall-2016/",
       "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
-      "usedFor": "Second source: mechanics, oscillations and fluids",
+      "usedFor": "Second source: mechanics, oscillations, fluids, stress and beams",
       "accessed": "2026-12-22",
       "ownerCopy": [
         {
@@ -225,7 +225,7 @@
       "post": "Cham, Switzerland: Springer, 2020, doi: 10.1007/978-3-030-44787-8.",
       "url": "https://link.springer.com/book/10.1007/978-3-030-44787-8",
       "licence": "CC BY 4.0",
-      "usedFor": "Second source: waves, sound and gases",
+      "usedFor": "Second source: waves, sound, gases, twisted shafts and columns",
       "accessed": "2026-12-22",
       "ownerCopy": [
         {
@@ -353,7 +353,7 @@
       "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 16.050, Fall 2002.",
       "url": "https://ocw.mit.edu/courses/16-050-thermal-energy-fall-2002/",
       "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
-      "usedFor": "Second source: thermodynamics and heat radiation",
+      "usedFor": "Formulas for heat transfer and engines; second source: thermodynamics and heat radiation",
       "accessed": "2026-12-22",
       "ownerCopy": [
         {
@@ -371,6 +371,10 @@
         {
           "file": "mit-ocw_16-050_10_part3.pdf",
           "sha256": "bf64eb1e5c8ec46662fd5364ddf3a895ceb277f9c5de4e64cd91d2204fe085c3"
+        },
+        {
+          "file": "mit-ocw_16-050_07_part2a.pdf",
+          "pending": true
         }
       ]
     },
@@ -533,12 +537,20 @@
       "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 3.11, Fall 1999.",
       "url": "https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/",
       "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
-      "usedFor": "Second source: thermal expansion and ionic crystals",
+      "usedFor": "Second source: thermal expansion, ionic crystals, and stress and strain in materials",
       "accessed": "2026-12-22",
       "ownerCopy": [
         {
           "file": "mit-ocw_3-11_elas_2.pdf",
           "sha256": "39635cb48f5fb327aec7ba06f36df95815f7f6b46f2ede9671361fef7dc084f2"
+        },
+        {
+          "file": "mit-ocw_3-11_elas_1.pdf",
+          "pending": true
+        },
+        {
+          "file": "mit-ocw_3-11_const.pdf",
+          "pending": true
         }
       ]
     },
@@ -639,7 +651,7 @@
       "post": "Washington, DC, USA, DOE-HDBK-1012-92, Jun. 1992.",
       "url": "https://www.energy.gov/node/4857901",
       "licence": "\"Approved for public release; distribution is unlimited\"",
-      "usedFor": "Second source: heat transfer and fluid flow",
+      "usedFor": "Formulas for heat transfer, pumps and pipes; second source: heat transfer and fluid flow",
       "accessed": "2026-12-22",
       "ownerCopy": [
         {
@@ -1131,6 +1143,330 @@
         {
           "file": "colorbrewer_colorbrewer-js.txt",
           "sha256": "9b80441360d0c919bc23f9264a5ff0093a849c3437c6b940a727acf281d6706c"
+        }
+      ]
+    },
+    {
+      "id": "vt-strength",
+      "pre": "J. K. Lord, A. Richardson, S. Davison and D. A. Dillard,",
+      "title": "Strength of Materials",
+      "style": "italic",
+      "post": "Blacksburg, VA, USA: Virginia Tech Press, 2026, doi: 10.21061/strengthofmaterials.",
+      "url": "https://engineeringmechanicsoer.github.io/StrengthBook/",
+      "licence": "CC BY-NC-SA 4.0 (as stated in the book)",
+      "usedFor": "Formulas, the conditions they hold under and worked examples for stress, shafts, beams, pressure vessels and columns",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "vt_strength-of-materials_chapter-02.html",
+          "pending": true
+        },
+        {
+          "file": "vt_strength-of-materials_chapter-03.html",
+          "pending": true
+        },
+        {
+          "file": "vt_strength-of-materials_chapter-04.html",
+          "pending": true
+        },
+        {
+          "file": "vt_strength-of-materials_chapter-05.html",
+          "pending": true
+        },
+        {
+          "file": "vt_strength-of-materials_chapter-06.html",
+          "pending": true
+        },
+        {
+          "file": "vt_strength-of-materials_chapter-07.html",
+          "pending": true
+        },
+        {
+          "file": "vt_strength-of-materials_chapter-08.html",
+          "pending": true
+        },
+        {
+          "file": "vt_strength-of-materials_chapter-09.html",
+          "pending": true
+        },
+        {
+          "file": "vt_strength-of-materials_chapter-10.html",
+          "pending": true
+        },
+        {
+          "file": "vt_strength-of-materials_chapter-11.html",
+          "pending": true
+        },
+        {
+          "file": "vt_strength-of-materials_chapter-12.html",
+          "pending": true
+        },
+        {
+          "file": "vt_strength-of-materials_chapter-13.html",
+          "pending": true
+        },
+        {
+          "file": "vt_strength-of-materials_chapter-14.html",
+          "pending": true
+        },
+        {
+          "file": "vt_strength-of-materials_chapter-15.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "maurer-hydraulics",
+      "pre": "E. Maurer,",
+      "title": "Hydraulics and Water Resources: Examples Using R",
+      "style": "italic",
+      "post": "2024, doi: 10.5281/zenodo.7576843.",
+      "url": "https://edm44.github.io/hydr-watres-book/",
+      "licence": "CC BY-NC 4.0 (as stated on its pages)",
+      "usedFor": "Formulas, the conditions they hold under and worked examples for flow in pipes, open channels and the ground",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "maurer_hydraulics-and-water-resources.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "baker-statics",
+      "pre": "D. W. Baker and W. Haynes,",
+      "title": "Engineering Statics: Open and Interactive",
+      "style": "italic",
+      "post": "Open textbook, source files at version 531d6e6.",
+      "url": "https://engineeringstatics.org/",
+      "licence": "CC BY-NC-SA 4.0 (as stated in the book's front matter)",
+      "usedFor": "Second source: beams, areas and twisted shafts",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "baker-haynes_engineering-statics_531d6e6.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "woudenberg-ctb1310",
+      "pre": "T. van Woudenberg,",
+      "title": "CTB1310 Constructiemechanica 2",
+      "style": "italic",
+      "post": "Delft, The Netherlands: Delft University of Technology, 2026 (in Dutch), source files at version 01533a4.",
+      "url": "https://github.com/TUDelft-books/CTB1310",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: shear and torsion of cross-sections",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tudelft-books_ctb1310_01533a4.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "woudenberg-ceg",
+      "pre": "T. van Woudenberg,",
+      "title": "Mechanics at BSc Civil Engineering",
+      "style": "italic",
+      "post": "Delft, The Netherlands: Delft University of Technology, source files at version 0baadad.",
+      "url": "https://github.com/TUDelft-books/CEG-mechanics-BSc",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: turning of stresses and combined stress",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tudelft-books_ceg-mechanics-bsc_0baadad.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "woudenberg-ctb3330",
+      "pre": "T. van Woudenberg,",
+      "title": "CTB3330 Structural Mechanics 4",
+      "style": "italic",
+      "post": "Delft, The Netherlands: Delft University of Technology, 2025, source files at version 3e8c59d.",
+      "url": "https://github.com/TUDelft-books/CTB3330",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: deflection of a beam",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tudelft-books_ctb3330_3e8c59d.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "rans-structures",
+      "pre": "C. Rans,",
+      "title": "Aircraft Structural Analysis and Design",
+      "style": "italic",
+      "post": "Delft, The Netherlands: Delft University of Technology, 2025, source files at version 21a2c09.",
+      "url": "https://github.com/FreekPols/Structural_Analysis_Textbook",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: bending stress",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "rans_structural-analysis_21a2c09.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "sectionproperties",
+      "pre": "R. van Leeuwen,",
+      "title": "sectionproperties: documentation, theory",
+      "style": "italic",
+      "post": "Software documentation, source files at version 1e12d48.",
+      "url": "https://github.com/robbievanleeuwen/section-properties",
+      "licence": "MIT licence",
+      "usedFor": "Second source: section modulus",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "van-leeuwen_section-properties_1e12d48.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "bell-fluids",
+      "pre": "C. Bell and contributors,",
+      "title": "fluids: fluid dynamics component of the Chemical Engineering Design Library",
+      "style": "italic",
+      "post": "Software documentation, source files at version 7737f70.",
+      "url": "https://github.com/CalebBell/fluids",
+      "licence": "MIT licence",
+      "usedFor": "Second source: friction in pipes and pure numbers",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "bell_fluids_7737f70.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "epanet",
+      "pre": "L. A. Rossman, H. Woo, M. Tryby, F. Shang, R. Janke and T. Haxton,",
+      "title": "EPANET 2.2 User Manual",
+      "style": "italic",
+      "post": "Cincinnati, OH, USA: U.S. Environmental Protection Agency, 2020, source files at version d25bc94.",
+      "url": "https://github.com/USEPA/EPANET2.2",
+      "licence": "MIT licence (as stated for its files)",
+      "usedFor": "Second source: pipes and pumps",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "usepa_epanet-2-2_d25bc94.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "rivr",
+      "pre": "M. C. Koohafkan,",
+      "title": "rivr: Steady and Unsteady Open-Channel Flow Computation",
+      "style": "italic",
+      "post": "Documentation of an R package, version 1.2-3, source files at version 837fb8b.",
+      "url": "https://github.com/mkoohafkan/rivr",
+      "licence": "GPL, version 3 or later",
+      "usedFor": "Second source: open channels",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "koohafkan_rivr_837fb8b.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tudelft-hydrology",
+      "pre": "R. Uijlenhoet and R. van der Ent, Eds.,",
+      "title": "Engineering Hydrology",
+      "style": "italic",
+      "post": "Delft, The Netherlands: Delft University of Technology, source files at version efb28f1.",
+      "url": "https://github.com/TUDelft-books/Hydrology",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: flow through the ground",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tudelft-books_hydrology_efb28f1.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "bakker-post-code",
+      "pre": "M. Bakker and V. Post,",
+      "title": "Python code of \"Analytical Groundwater Modeling\"",
+      "style": "italic",
+      "post": "Computer code of the book, version 053ec53.",
+      "url": "https://github.com/pythongroundwaterbook/analytic_gw_book",
+      "licence": "MIT licence",
+      "usedFor": "Second source: wells",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "bakker-post_analytic-gw-book_053ec53.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pillai-heat",
+      "pre": "R. Pillai,",
+      "title": "Heat Transfer: An Interactive Introduction with Python",
+      "style": "italic",
+      "post": "2026, source files at version 90d8d7e.",
+      "url": "https://github.com/RohitWPillai/heat-transfer-textbook",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: heat transfer",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "pillai_heat-transfer-textbook_90d8d7e.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "azarnoush-heat",
+      "pre": "A. Azarnoush,",
+      "title": "Intermediate Heat Transfer",
+      "style": "italic",
+      "post": "Lecture notes, 2026, source files at version 95be29e.",
+      "url": "https://github.com/aiden-azarnoush/intermediate-heat-transfer",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: heat transfer",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "azarnoush_intermediate-heat-transfer_95be29e.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "weber-propulsion",
+      "pre": "B. Weber,",
+      "title": "Notes for Propulsion",
+      "style": "italic",
+      "post": "Lecture notes, 2021, source files at version ab09730.",
+      "url": "https://github.com/bryanwweber/propulsion-notes",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "Second source: thrust and engines",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "weber_propulsion-notes_ab09730.zip",
+          "pending": true
         }
       ]
     }

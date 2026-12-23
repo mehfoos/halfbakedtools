@@ -4,7 +4,9 @@ import { ENTRIES } from "./records.ts";
 import { PICTURES } from "./pictures/index.ts";
 import { HIT, KEPLER, ORBITS, RACE, REACH, planet, thrown } from "./pictures/mechanics.ts";
 import * as el from "./pictures/electricity.ts";
+import * as flow from "./pictures/flow-heat.ts";
 import * as heat from "./pictures/heat.ts";
+import * as str from "./pictures/structures.ts";
 import * as mag from "./pictures/magnetism.ts";
 import * as mod from "./pictures/modern.ts";
 import * as opt from "./pictures/optics.ts";
@@ -61,6 +63,25 @@ test("the drawings of heat follow their formulas", () => {
   near((V[2] / V[1]) ** (gamma - 1), Th / Tc);
   near(V[1] / V[0], V[2] / V[3]);
   near(heat.saturated(20) / heat.saturated(30), 2338 / 4243);
+});
+test("the engineering drawings follow their formulas", () => {
+  near(str.centreLoad(0.5), 1);
+  near(str.evenLoad(0.5), 1);
+  near(str.LENGTHS[1]!.y / str.LENGTHS[0]!.y, 2 ** 3);
+  near(str.COLUMNS[0]!.P / str.COLUMNS[1]!.P, 4);
+  near(str.RINGS.reduce((s, r) => s + r.J, 0), 1);
+  near(str.STATE.first + str.STATE.second, str.STATE.x + str.STATE.y);
+  near(str.onPlane(str.STATE.angle).n, str.STATE.first);
+  near(str.onPlane(str.STATE.angle).t, 0);
+  near(str.TUBE.J, 15 / 16);
+  near(flow.velocityHead * (1 + flow.GRADE.fLD), flow.GRADE.H);
+  near(flow.headOf(flow.critical), flow.critical / 2);
+  near(flow.FLOW.deep + flow.headOf(flow.FLOW.deep), flow.FLOW.shallow + flow.headOf(flow.FLOW.shallow), 2e-3); // the same specific energy
+  near(flow.taken, 2 / 3);
+  near(flow.thrust(flow.JETS[0]!), flow.thrust(flow.JETS[1]!));
+  near(flow.TURBINE.in + flow.TURBINE.heat, flow.TURBINE.shaft + flow.TURBINE.out);
+  near(flow.effectiveness(1, 0.5), (1 - Math.exp(-0.5)) / (1 - 0.5 * Math.exp(-0.5)));
+  near(flow.ottoEfficiency, 1 - 3 ** -0.4);
 });
 test("the drawings of electricity and magnetism follow their formulas", () => {
   near(el.ballField(1 - 1e-9), el.ballField(1 + 1e-9), 1e-6);

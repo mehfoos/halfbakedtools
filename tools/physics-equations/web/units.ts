@@ -76,7 +76,7 @@ function parseTerms(expr: string): { dim: Dim; factor: number; terms: Term[] } {
   if (src === "") throw new UnitError("No unit was given.");
   let dim = DIMLESS, factor = 1;
   const terms: Term[] = [];
-  const re = /([*/]?)\s*([^*/\s^]+)\s*(?:\^\s*(-?\d+(?:\.5)?))?\s*/y;
+  const re = /([*/]?)\s*([^*/\s^]+)\s*(?:\^\s*(-?\d+(?:\.5)?|\(-?\d+\/3\)))?\s*/y;
   let pos = 0, inDenom = false, first = true;
   while (pos < src.length) {
     re.lastIndex = pos;
@@ -88,7 +88,7 @@ function parseTerms(expr: string): { dim: Dim; factor: number; terms: Term[] } {
     else if (m[1] === "*") inDenom = false;
     if (m[2] === "1" && m[3] === undefined) continue;
     const u = lookup(m[2]);
-    const p = (m[3] === undefined ? 1 : Number(m[3])) * (inDenom ? -1 : 1);
+    const p = (m[3] === undefined ? 1 : m[3][0] === "(" ? Number(m[3].slice(1, -3)) / 3 : Number(m[3])) * (inDenom ? -1 : 1);
     dim = dimMul(dim, dimPow(u.dim, p));
     factor *= Math.pow(u.factor, p);
     terms.push({ label: u.label, power: p });
@@ -98,7 +98,7 @@ function parseTerms(expr: string): { dim: Dim; factor: number; terms: Term[] } {
 
 function labelOf(terms: Term[]): string {
   // A wave function is measured in one over the root of a length: half powers print as a root.
-  const fmt = (t: Term) => { const p = Math.abs(t.power); return Number.isInteger(p) ? t.label + sup(p) : `√${p === 0.5 ? t.label : `(${t.label}${sup(2 * p)})`}`; };
+  const fmt = (t: Term) => { const p = Math.abs(t.power), k = Math.round(3 * p); if (!Number.isInteger(2 * p) && Math.abs(3 * p - k) < 1e-9) return `∛${k === 1 ? t.label : `(${t.label}${sup(k)})`}`; return Number.isInteger(p) ? t.label + sup(p) : `√${p === 0.5 ? t.label : `(${t.label}${sup(2 * p)})`}`; };
   const top = terms.filter((t) => t.power > 0).map(fmt);
   const bottom = terms.filter((t) => t.power < 0).map(fmt);
   const num = top.length ? top.join("·") : bottom.length ? "1" : "";

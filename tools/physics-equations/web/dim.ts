@@ -29,6 +29,7 @@ function powerText(p: number): string {
     return String(Math.round(p)).split("").map((c) => SUP[c]).join("");
   }
   if (Math.abs(p * 2 - Math.round(p * 2)) < 1e-9) return `^(${Math.round(p * 2)}/2)`;
+  if (Math.abs(p * 3 - Math.round(p * 3)) < 1e-9) return `^(${Math.round(p * 3)}/3)`;
   return `^(${Number(p.toFixed(6))})`;
 }
 

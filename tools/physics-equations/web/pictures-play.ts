@@ -9,6 +9,8 @@ const LOAD: Record<string, () => Promise<Picture[]>> = {
   magnetism: () => import("./pictures/magnetism.ts").then((m) => m.MAGNETISM),
   optics: () => import("./pictures/optics.ts").then((m) => m.OPTICS),
   modern: () => import("./pictures/modern.ts").then((m) => m.MODERN),
+  structures: () => import("./pictures/structures.ts").then((m) => m.STRUCTURES),
+  "flow-heat": () => import("./pictures/flow-heat.ts").then((m) => m.FLOW_HEAT),
 };
 for (const box of document.querySelectorAll<HTMLElement>(".pe-picture[data-picture]")) {
   const button = box.querySelector("button"), stage = box.querySelector("svg g.pp-stage")!;
