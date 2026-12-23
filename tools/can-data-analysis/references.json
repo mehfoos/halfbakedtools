@@ -354,7 +354,7 @@
       "ownerCopy": [
         {
           "file": "canlog_css_j1939-73-diagnostics.html",
-          "pending": true
+          "sha256": "bd480c890b84c18584e8b3598080a5e1924856897ed167bd3c37d22cfd1bbd53"
         }
       ]
     },
@@ -422,7 +422,7 @@
       "ownerCopy": [
         {
           "file": "canlog_rfc4180.html",
-          "pending": true
+          "sha256": "bf8200b87e5085a46a090c8738a4263d7215650e2892b5bfb20f2b8c89527735"
         }
       ]
     },
