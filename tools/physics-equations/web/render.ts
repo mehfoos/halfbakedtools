@@ -75,7 +75,9 @@ export function secondNotes(e: Entry): string {
 
 /** Prose with its lowered letters: E_cm becomes E with a small cm below. */
 export const lowered = (s: string): string => esc(s).replace(/([A-Za-zα-ωΑ-Ω])_([A-Za-z0-9]+(?:,[a-z]+)?)/g, "$1<sub>$2</sub>");
-const lowerName = (q: Quantity): string => (/^(Lagrangian|Hamiltonian|Reynolds|Mach|Poisson|Madelung|Hubble|Froude|Manning|Stanton|Prandtl|Biot|R factor)/.test(q.name) ? q.name : q.name[0]!.toLowerCase() + q.name.slice(1));
+// A name that starts with a person's name or a symbol keeps its capital.
+const PROPER = /^(Alfvén|Biot|Coulomb|Curie|Debye|Einstein|Fresnel|Froude|Gibbs|Hall|Hamiltonian|Helmholtz|Henry|Hill|Hubble|Joule|Knudsen|Lagrangian|Landé|Mach|Madelung|Manning|Poisson|Prandtl|R factor|Rayleigh|Reynolds|Sellmeier|Stanton|Stokes|Toomre|V number|V parameter|Van)\b/;
+const lowerName = (q: Quantity): string => (PROPER.test(q.name) ? q.name : q.name[0]!.toLowerCase() + q.name.slice(1));
 const link = (e: Entry): string => `<a href="${entryUrl(e.id)}">${esc(e.name)}</a>`;
 
 /** The lines under the formula that say where an empirical law comes from, and which way a general form and its approximation relate. */
