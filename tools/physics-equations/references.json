@@ -4296,7 +4296,7 @@
       "ownerCopy": [
         {
           "file": "nalu-wind_2382077.zip",
-          "pending": true
+          "sha256": "4dcae7766f883ae5452653d0deb7e3eb58daada3e4aeba3f16cdae2ba4fce7c4"
         }
       ]
     },
@@ -4891,7 +4891,7 @@
       "ownerCopy": [
         {
           "file": "sympy-1-5-1_70381f2.zip",
-          "pending": true
+          "sha256": "18ad8858147553d97bde898fbe94aeacaddb90262572c63fafafd8d325e8fe6a"
         }
       ]
     },
@@ -4908,7 +4908,7 @@
       "ownerCopy": [
         {
           "file": "openmc-0-13_cff247e.zip",
-          "pending": true
+          "sha256": "11744dbc1c4e66b95dd4331b7626d575098b956ac1b83437a0e9993a6245a14c"
         }
       ]
     },
@@ -5503,7 +5503,7 @@
       "ownerCopy": [
         {
           "file": "pylife_8cc8a82.zip",
-          "pending": true
+          "sha256": "c55c1e1d7dbaede7261f5ca8e520ae4f1c2a6a7514ad7e3438ef6f61caa647bd"
         }
       ]
     },
@@ -5520,7 +5520,7 @@
       "ownerCopy": [
         {
           "file": "pyrato_034c860.zip",
-          "pending": true
+          "sha256": "2019c55bfdef2548c5956c54df89876c5f00d9d6f1fe7035a7753e87448f9e7b"
         }
       ]
     },
@@ -5537,7 +5537,7 @@
       "ownerCopy": [
         {
           "file": "python-acoustics_99d7920.zip",
-          "pending": true
+          "sha256": "dbf80e37ef5f38ac9310c5e8668071d2477b077e23d421fec9d30452b181d478"
         }
       ]
     },
@@ -5588,7 +5588,7 @@
       "ownerCopy": [
         {
           "file": "yang-a2physics_233c826.zip",
-          "pending": true
+          "sha256": "56dddbf8ffb4025b1888d2d145030b2e4d3a16bfa776eb86fa68444819369d42"
         }
       ]
     },
@@ -5605,7 +5605,7 @@
       "ownerCopy": [
         {
           "file": "vibration-toolbox_1bec7f1.zip",
-          "pending": true
+          "sha256": "7c62beb35df7ae207988b93684a7bbb8316884f9cb658016812187b508aa2557"
         }
       ]
     },
@@ -5622,7 +5622,7 @@
       "ownerCopy": [
         {
           "file": "resonance-python_f7f8550.zip",
-          "pending": true
+          "sha256": "daec0dc846e58d1b87e57fcf986c407eb1093d28253a00206e7a4bed0572fab1"
         }
       ]
     },
@@ -5639,7 +5639,7 @@
       "ownerCopy": [
         {
           "file": "vaughan-vibrations_6c8e4f5.zip",
-          "pending": true
+          "sha256": "f94ca81b137c9f53477a0c09767111affc2b0b9db7dcd3daaa70fb7f29ac4db2"
         }
       ]
     },
@@ -5673,7 +5673,7 @@
       "ownerCopy": [
         {
           "file": "scheibler-auxiva-ipa_ec9d17c.zip",
-          "pending": true
+          "sha256": "45cfb92a37cef4447adb347b62be1fdb538faf8f3c530b4eabc9ef312a35aba4"
         }
       ]
     },
@@ -5690,7 +5690,7 @@
       "ownerCopy": [
         {
           "file": "pyva_b66a321.zip",
-          "pending": true
+          "sha256": "619060d8734d3a75631f1031579a181d9499f051888fdea61f01e64a48c2706d"
         }
       ]
     },
@@ -5741,7 +5741,7 @@
       "ownerCopy": [
         {
           "file": "python-control_bfe9380.zip",
-          "pending": true
+          "sha256": "0045ef865f127619897c3db3154b01fe43d20f7fec97824a11e81035a203010d"
         }
       ]
     },
@@ -5758,7 +5758,7 @@
       "ownerCopy": [
         {
           "file": "py-fatigue_e14983f.zip",
-          "pending": true
+          "sha256": "9c6aac8e0c49920658ed0336f7764107db6ca45c8d6d825afcc85b02da14df8e"
         }
       ]
     },
@@ -5809,7 +5809,7 @@
       "ownerCopy": [
         {
           "file": "fatpack_9acb351.zip",
-          "pending": true
+          "sha256": "4342310e3a8a8e774e6c4d19e4d564d4c35c96c0003bcd423f41f79794a01112"
         }
       ]
     },
@@ -5826,7 +5826,7 @@
       "ownerCopy": [
         {
           "file": "reliability-python_86c9330.zip",
-          "pending": true
+          "sha256": "823113f56f001539cd7d52c30ae0079ea4c995770b7afe305431f39a742fda23"
         }
       ]
     },
@@ -5843,7 +5843,7 @@
       "ownerCopy": [
         {
           "file": "lamprop_ebf258e.zip",
-          "pending": true
+          "sha256": "10cc3230aca2fd544127bddeb40ca3cc75ba0d4f4fcbae1d92e54231475037df"
         }
       ]
     },
@@ -5877,7 +5877,7 @@
       "ownerCopy": [
         {
           "file": "python-mechanics_dfb7157.zip",
-          "pending": true
+          "sha256": "149a8982c7cc6353f83a76bcd1ded3e7f6013b7b74532831a40cddb78c74c7b4"
         }
       ]
     },
