@@ -196,7 +196,7 @@
       "ownerCopy": [
         {
           "file": "mit-ocw_8-02_course-textbook.pdf",
-          "pending": true
+          "sha256": "30fbb236816eae15106854eba9a75b48d9a45a968697aad7a970e451f00d9f2b"
         }
       ]
     },
@@ -1644,7 +1644,7 @@
       "ownerCopy": [
         {
           "file": "schneider_che30324-outline_6dd2e46.pdf",
-          "pending": true
+          "sha256": "6bc13c5b91cf95c8792f79d0edb92b818020e9bdb2e5e6751ceac7e41e1b2cdb"
         }
       ]
     },
@@ -1678,7 +1678,7 @@
       "ownerCopy": [
         {
           "file": "keren_statistical-and-thermal-physics_b28b427.pdf",
-          "pending": true
+          "sha256": "0a47911cd79099e081dd5d57762fba4a5554a8baee355df3020c12efa1e5df89"
         }
       ]
     },
@@ -3429,7 +3429,7 @@
       "ownerCopy": [
         {
           "file": "ellingson_electromagnetics-vol-1.pdf",
-          "pending": true
+          "sha256": "903f4c3fdc972e5cf37b59809e214e8583916f46dacec8f695e00670eda0f77a"
         }
       ]
     },
@@ -3446,7 +3446,7 @@
       "ownerCopy": [
         {
           "file": "ellingson_electromagnetics-vol-2.pdf",
-          "pending": true
+          "sha256": "8ea26b70012ed07906c43724d5b3e211cf7b4f76d7912ca46e9fe8fd688748c9"
         }
       ]
     },
@@ -3888,7 +3888,7 @@
       "ownerCopy": [
         {
           "file": "mit-8-03.pdf",
-          "pending": true
+          "sha256": "11649c735f929962bdca918af2277f195f3d9849f8a4606db7a5f93c7fa5c43f"
         }
       ]
     },
