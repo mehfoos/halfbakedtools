@@ -56,7 +56,7 @@
 //    the first object (the frames themselves are kept): data shorter than stated, data length that differs between
 //    the sources (types 101 and 104), texts shorter than stated, and time stamps above 2^53 ns.
 // Object layouts (offsets from the start of the object's own fields) are given at each reader function below.
-import { Unzlib } from "fflate";
+import { Unzlib, unzlibSync } from "fflate";
 import { F_EXT, F_FD, F_BRS, F_ESI, F_RTR, F_ERR, F_TX, F_DIR_KNOWN } from "./frames.ts";
 import type { FileInfo, LogEvent, ReaderFactory, ReadSink } from "./frames.ts";
 
@@ -65,6 +65,7 @@ const BASE = 16;               // object header base
 const CONTAINER_HEAD = 32;     // base + container fields
 const MAX_OBJECT = 1 << 20;    // objects of a read type larger than this are skipped unread (corrupt size)
 const ZLIB_SLICE = 16384;      // packed bytes given to the unpacker at a time
+const WHOLE_MAX = 1 << 24;      // largest stated size unpacked in one go (it is allocated on the file's word)
 const EXT_ID_BIT = 0x80000000; // identifier bit for a 29-bit identifier [P blf.py:101, 317-318]
 const ID_MASK = 0x1fffffff;    // [P blf.py:317]
 
@@ -126,6 +127,11 @@ function note(tally: Tally, kind: string, where: number, first: string) {
 
 /** What was left unfinished when the object stream broke, for the caller to report. */
 interface Cut { where: number; what: string }
+
+/** The object stream's state between two containers. */
+interface InnerState {
+  held: Uint8Array; abs: number; skipLeft: number; skipType: number; skipAt: number; junk: number; junkAt: number; junkNZ: boolean; starts: number[];
+}
 
 /**
  * The stream of objects inside the containers. Holds at most one object (plus what has arrived of the next).
@@ -482,6 +488,13 @@ function objectStream(sink: ReadSink, units: Set<number>, tally: Tally) {
   }
 
   return {
+    /** What is held of an unfinished object, to go on from at the start of a container. */
+    save: () => ({ held: buf.slice(bs, be), abs, skipLeft, skipType, skipAt, junk, junkAt, junkNZ, starts: starts.slice() }),
+    restore(s: InnerState) {
+      ({ abs, skipLeft, skipType, skipAt, junk, junkAt, junkNZ } = s);
+      starts.push(...s.starts);
+      append(s.held);
+    },
     /** A container's data begins here; `fileOffset` is where the container starts in the file. */
     container(fileOffset: number) {
       const pos = abs + (be - bs);
@@ -534,6 +547,11 @@ function adlerAdd(s: { a: number; b: number }, d: Uint8Array) {
   let a = s.a, b = s.b;
   for (let i = 0; i < d.length;) {
     const end = Math.min(d.length, i + 3800); // small enough that the sums can't lose precision before the modulo
+    // Eight bytes a turn: the same sums in the same order, several times faster.
+    for (; i + 8 <= end; i += 8) {
+      a += d[i]; b += a; a += d[i + 1]; b += a; a += d[i + 2]; b += a; a += d[i + 3]; b += a;
+      a += d[i + 4]; b += a; a += d[i + 5]; b += a; a += d[i + 6]; b += a; a += d[i + 7]; b += a;
+    }
     for (; i < end; i++) { a += d[i]; b += a; }
     a %= 65521;
     b %= 65521;
@@ -542,7 +560,16 @@ function adlerAdd(s: { a: number; b: number }, d: Uint8Array) {
   s.b = b;
 }
 
-export const readBlf: ReaderFactory = (sink: ReadSink) => {
+function blfReader(sink: ReadSink, useFast: boolean) {
+  // Frames reported so far, for save(). A place to start again from is the start of a container, as the unpacker's own
+  // state inside one can't be kept.
+  let frames = 0;
+  let mark: { from: number; frames: number; state: InnerState } | null = null;
+  const report = sink;
+  sink = {
+    info: (i) => report.info(i), event: (e) => report.event(e), skipped: (k, w, s) => report.skipped(k, w, s),
+    frame: (t, id, ch, flags, dlc, data, off, len) => { frames++; report.frame(t, id, ch, flags, dlc, data, off, len); },
+  };
   const units = new Set<number>();
   const tally: Tally = new Map();
   const inner = objectStream(sink, units, tally);
@@ -662,6 +689,31 @@ export const readBlf: ReaderFactory = (sink: ReadSink) => {
     }
   }
 
+  let out = new Uint8Array(0);        // reused by wholeZlib
+
+  /**
+   * A zlib container that lies whole in one piece, unpacked in one call, which is much faster than in slices. Only a
+   * sound one is taken: false, with nothing reported, leaves it to the sliced code, which says what is wrong with it.
+   */
+  function wholeZlib(piece: Uint8Array): boolean {
+    if (stated === 0 || stated > WHOLE_MAX || piece.length < 6) return false;
+    if (out.length < stated + 1) out = new Uint8Array(stated + 1); // one over, so that a longer result shows
+    let data: Uint8Array;
+    try {
+      data = unzlibSync(piece, { out: out.subarray(0, stated + 1) });
+    } catch {
+      return false;
+    }
+    if (data.length !== stated) return false;
+    const sums = { a: 1, b: 0 };
+    adlerAdd(sums, data);
+    const n = piece.length;
+    const want = ((piece[n - 4] << 24) | (piece[n - 3] << 16) | (piece[n - 2] << 8) | piece[n - 1]) >>> 0;
+    if (want !== ((sums.b << 16) | sums.a) >>> 0) return false;
+    inner.feed(data);
+    return true;
+  }
+
   function topObject() {
     const dv = new DataView(top.buffer);
     const size = dv.getUint32(8, true);
@@ -695,6 +747,7 @@ export const readBlf: ReaderFactory = (sink: ReadSink) => {
       state = left > 0 ? 4 : 2;
       return;
     }
+    mark = { from: topAt, frames, state: inner.save() };
     inner.container(topAt);
     if (method === 2) {
       // Unpacked size u32 (24) [V LogContainer.cpp:18-27; P blf.py:57-58, 648].
@@ -772,8 +825,11 @@ export const readBlf: ReaderFactory = (sink: ReadSink) => {
         const piece = b.subarray(i, i + k);
         left -= k;
         if (inflater) {
-          stageIn(piece);
-          if (left === 0) finishZlib();
+          // left is 0 and nothing has been staged: the piece is the whole of the packed data.
+          if (!(useFast && left === 0 && tailN === 0 && wholeZlib(piece))) {
+            stageIn(piece);
+            if (left === 0) finishZlib();
+          }
         } else inner.feed(piece);
         if (left === 0) { inflater = null; state = 2; }
         return k;
@@ -784,6 +840,14 @@ export const readBlf: ReaderFactory = (sink: ReadSink) => {
   }
 
   return {
+    save: () => mark && { from: mark.from, frames: mark.frames, state: mark },
+    restore(s: unknown) {
+      const m = s as NonNullable<typeof mark>;
+      state = 2;
+      pos = m.from;
+      frames = m.frames;
+      inner.restore(m.state);
+    },
     push(bytes: Uint8Array) {
       let i = 0;
       while (i < bytes.length) {
@@ -827,4 +891,8 @@ export const readBlf: ReaderFactory = (sink: ReadSink) => {
       }
     },
   };
-};
+}
+
+export const readBlf: ReaderFactory = (sink) => blfReader(sink, true);
+/** Unpacking every container in slices: the reference that the fast reader is tested against. */
+export const readBlfSlow: ReaderFactory = (sink) => blfReader(sink, false);

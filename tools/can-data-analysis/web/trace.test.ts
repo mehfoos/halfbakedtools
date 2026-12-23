@@ -58,7 +58,7 @@ const S1 = () => {
 };
 const rowsOf = (files: ViewFile[], over: Partial<FilterSpec>) => {
   const v = buildView(files, spec(over));
-  return Array.from({ length: v.n }, (_, r) => (v.idx[r] < 0 ? "E" : rowTime(files, v, r) / ms));
+  return Array.from({ length: v.n }, (_, r) => (v.row(r) < 0 ? "E" : rowTime(files, v, r) / ms));
 };
 
 test("view: every row in file order, events placed before the next frame", () => {
@@ -83,7 +83,7 @@ test("view: several files merged by time, keeping each file's order", () => {
   const b = store([[5, 2, 1, 0, []], [10, 2, 1, 0, []], [15, 2, 1, 0, []]]);
   const files = [{ store: a, shift: 0 }, { store: b, shift: 0 }];
   const v = buildView(files, defaultFilter());
-  assert.deepEqual(Array.from({ length: v.n }, (_, r) => `${v.file[r]}:${rowTime(files, v, r) / ms}`), ["0:0", "1:5", "0:10", "1:10", "1:15", "0:20"]);
+  assert.deepEqual(Array.from({ length: v.n }, (_, r) => `${v.slot(r)}:${rowTime(files, v, r) / ms}`), ["0:0", "1:5", "0:10", "1:10", "1:15", "0:20"]);
   // b started 12 ms after a: shift it.
   const { shifts, byStart } = mergeShifts([1000, 1012]);
   assert.equal(byStart, true);
@@ -164,7 +164,7 @@ test("view: an error event attached to its error frame is not a row of its own",
   const f = [{ store: s, shift: 0 }];
   assert.deepEqual(rowsOf(f, {}), [1, 2, "E", 4], "one row for the error frame, one for the unmatched event");
   const v = buildView(f, spec({}));
-  assert.equal(v.idx[2], -2, "the remaining event row is event 1");
+  assert.equal(v.row(2), -2, "the remaining event row is event 1");
   assert.equal(s.events[0].attached, 1);
   assert.deepEqual(rowsOf(f, { types: { ...defaultFilter().types, error: false } }), [1, "E", 4], "hiding error frames hides the attached text too");
   assert.deepEqual(rowsOf(f, { types: { ...defaultFilter().types, event: false } }), [1, 2, 4]);
@@ -178,7 +178,7 @@ test("message name filter: only frames whose name test passes; error frames and 
   const seen: [number, number, number][] = [];
   const test = (slot: number, id: number, _flags: number, ch: number) => { seen.push([slot, id, ch]); return id === 0x100 && ch === 1; };
   const v = buildView(files, spec({ name: "speed" }), test);
-  assert.deepEqual([...v.idx], [0]);
+  assert.deepEqual(Array.from({ length: v.n }, (_, r) => v.row(r)), [0]);
   assert.deepEqual(seen, [[0, 0x100, 1], [0, 0x200, 1], [0, 0x100, 2]], "the test is asked for data frames only, with the file slot");
   assert.equal(buildView(files, spec({ name: "speed" })).n, 0, "no test given (no databases): nothing matches");
   assert.equal(buildView(files, spec({ name: "  " }), test).n, 5, "blank text is no filter");
@@ -258,7 +258,7 @@ test("transport sessions: one row after the session's last frame, only on J1939 
   const f = [{ store: s, shift: 0 }];
   const show = (over: Partial<FilterSpec>, opts: ViewOpts) => {
     const v = buildView(f, spec(over), undefined, opts);
-    return Array.from({ length: v.n }, (_, r) => (isSess(v.idx[r]) ? `S${sessOf(v.idx[r])}@${rowTime(f, v, r) / ms}` : v.idx[r] < 0 ? "E" : rowTime(f, v, r) / ms));
+    return Array.from({ length: v.n }, (_, r) => (isSess(v.row(r)) ? `S${sessOf(v.row(r))}@${rowTime(f, v, r) / ms}` : v.row(r) < 0 ? "E" : rowTime(f, v, r) / ms));
   };
   assert.deepEqual(show({}, {}), [0, 1, 2, 3, 4, 5], "not J1939: no session rows, nothing hidden");
   const J = { j1939: () => true };

@@ -29,6 +29,8 @@
 import { F_EXT, F_FD, F_BRS, F_ESI, F_RTR, F_ERR, F_TX, F_DIR_KNOWN, DLC_TO_LEN, lenToDlc } from "./frames.ts";
 import type { FileInfo, ReaderFactory, ReadSink } from "./frames.ts";
 import { LineSplitter } from "./lines.ts";
+import type { FastLine } from "./lines.ts";
+import { HEX, num, digits, spaces, word } from "./fast-scan.ts";
 
 const CAN_ERR_FLAG = 0x20000000;
 const CAN_ERR_MASK = 0x1fffffff;
@@ -122,7 +124,14 @@ const TIME_STAMP = /^\((\d+)\.(\d+)\)$/;
 const DROPCOUNT = /^DROPCOUNT: dropped (\d+) CAN frames? on '(.*)' socket \(total drops (\d+)\)$/;
 const BOM = "\u00ef\u00bb\u00bf"; // UTF-8 byte-order mark, read one byte per character
 
-export const readCandump: ReaderFactory = (sink: ReadSink) => {
+function candumpReader(sink: ReadSink, useFast: boolean) {
+  // Frames reported and bytes read so far, for save().
+  let frames = 0, bytesIn = 0;
+  const report = sink;
+  sink = {
+    info: (i) => report.info(i), event: (e) => report.event(e), skipped: (k, w, s) => report.skipped(k, w, s),
+    frame: (t, id, ch, flags, dlc, data, off, len) => { frames++; report.frame(t, id, ch, flags, dlc, data, off, len); },
+  };
   const names: string[] = [];
   const chOf = new Map<string, number>();
   let baseSec: number | null = null;
@@ -198,9 +207,88 @@ export const readCandump: ReaderFactory = (sink: ReadSink) => {
     }
   };
 
-  const splitter = new LineSplitter(onLine);
+  /** True when b[s..e) is the name of channel k + 1. */
+  const isName = (k: number, b: Uint8Array, s: number, e: number): boolean => {
+    const name = names[k];
+    if (name.length !== e - s) return false;
+    for (let i = 0; i < name.length; i++) if (name.charCodeAt(i) !== b[s + i]) return false;
+    return true;
+  };
+
+  // Fast path for `(sec.fraction) name ID#DATA` and `ID##<flags>DATA`, with or without ` R` / ` T`. Anything else,
+  // and anything that would change what info says, is declined before the sink is called.
+  const fastLine: FastLine = (b, s, e) => {
+    if (baseSec === null || !infoSent || e - s < 16 || b[s] !== 40 /* ( */) return false;
+    let i = digits(b, s + 1, e);
+    const secLen = i - s - 1, sec = num;
+    if (secLen < 1 || secLen > 15 || i >= e || b[i] !== 46 /* . */) return false;
+    const f = i + 1;
+    i = digits(b, f, e);
+    const fracLen = i - f;
+    if ((fracLen !== 6 && fracLen !== 9) || fracLen > maxDigits || i >= e || b[i] !== 41 /* ) */) return false;
+    const t = (sec - baseSec) * 1e9 + (fracLen === 6 ? num * 1000 : num);
+    if (!Number.isSafeInteger(t)) return false;
+
+    const nameAt = spaces(b, i + 1, e);
+    if (nameAt === i + 1) return false;
+    const nameEnd = word(b, nameAt, e);
+    let ch = 0;
+    for (let k = 0; k < names.length; k++) if (isName(k, b, nameAt, nameEnd)) { ch = k + 1; break; }
+    if (ch === 0) return false;
+    i = spaces(b, nameEnd, e);
+    if (i === nameEnd) return false;
+
+    let id = 0, k = i;
+    while (k < e && k - i < 9 && HEX[b[k]] >= 0) id = id * 16 + HEX[b[k++]];
+    const idLen = k - i;
+    if ((idLen !== 3 && idLen !== 8) || k >= e || b[k] !== 35 /* # */) return false;
+    if (id > (idLen === 3 ? 0x7ff : CAN_ERR_MASK)) return false; // error frames take the slow path
+    let flags = idLen === 8 ? F_EXT : 0;
+    i = k + 1;
+
+    let max = 8;
+    if (i < e && b[i] === 35) {
+      if (i + 1 >= e) return false;
+      const v = HEX[b[i + 1]];
+      if (v < 0 || v & FD_FLAG_UNDEFINED) return false;
+      flags |= F_FD | (v & 0x01 ? F_BRS : 0) | (v & 0x02 ? F_ESI : 0);
+      max = 64;
+      i += 2;
+    }
+    let len = 0;
+    while (i + 1 < e && len < max) {
+      const hi = HEX[b[i]], lo = HEX[b[i + 1]];
+      if (hi < 0 || lo < 0) break;
+      buf[len++] = hi * 16 + lo;
+      i += 2;
+    }
+    if (i < e) {
+      if (i + 2 !== e || b[i] !== 32 || (b[i + 1] !== 82 /* R */ && b[i + 1] !== 84 /* T */)) return false;
+      flags |= F_DIR_KNOWN | (b[i + 1] === 84 ? F_TX : 0);
+    }
+    let dlc = len;
+    if (flags & F_FD) {
+      dlc = lenToDlc(len);
+      if (DLC_TO_LEN[dlc] !== len) return false;
+    }
+    sink.frame(t, id, ch, flags, dlc, buf, 0, len);
+    return true;
+  };
+
+  const splitter = new LineSplitter(onLine, useFast ? fastLine : null);
   return {
-    push(bytes) { splitter.push(bytes); },
+    push(bytes: Uint8Array) { bytesIn += bytes.length; splitter.push(bytes); },
+    save: () => ({ from: bytesIn, frames, state: { bytesIn, frames, names: names.slice(), baseSec, fromFirstFrame, maxDigits, infoSent, lines: splitter.save() } }),
+    restore(state: unknown) {
+      const s = state as { bytesIn: number; frames: number; names: string[]; baseSec: number | null; fromFirstFrame: boolean; maxDigits: number; infoSent: boolean; lines: unknown };
+      ({ bytesIn, frames, baseSec, fromFirstFrame, maxDigits, infoSent } = s);
+      s.names.forEach((nm, k) => { names[k] = nm; chOf.set(nm, k + 1); });
+      splitter.restore(s.lines);
+    },
     end() { splitter.end(); if (!infoSent) sendInfo(); },
   };
-};
+}
+
+export const readCandump: ReaderFactory = (sink) => candumpReader(sink, true);
+/** Without the byte-level fast path: the reference that the fast reader is tested against. */
+export const readCandumpSlow: ReaderFactory = (sink) => candumpReader(sink, false);

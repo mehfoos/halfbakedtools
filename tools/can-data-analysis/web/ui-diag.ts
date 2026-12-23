@@ -292,6 +292,11 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
     setState,
     onMessage(m) {
       if (m.type !== "diag" || m.qid !== qid) return;
+      if (m.error === "cancelled") {
+        $("diagStatus").innerHTML = `Cancelled${result?.files.length ? ": the results below are the earlier ones" : ""}. <button type="button" class="small" id="diagAgain">Compute again</button>`;
+        $("diagAgain").addEventListener("click", run);
+        return;
+      }
       if (m.error) { $("diagStatus").textContent = `Diagnostics stopped with an error: ${m.error}`; return; }
       result = { files: m.files, spn: new Map(m.spn) };
       $("diagStatus").textContent = `Computed for ${nf(m.files.length)} ${m.files.length === 1 ? "file" : "files"}.`;

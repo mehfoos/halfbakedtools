@@ -1338,3 +1338,43 @@ checked is that the interpreter follows them.
 | Offline copy opened from disk: every tab, Annex to DBC, BLF and CSV out, calculated signals, configuration save and load, plot export (PNG, report, interactive page, both opened from disk); no request other than the file itself and blob: worker; no console errors | Checked | Chromium 158 headless, file:// (/tmp/check/offline/check.cjs) | 2026-12-22 |
 
 Not tested: Firefox, Safari, Edge, real phones; "remember files" in the offline copy.
+
+## Large files and several files (web/store.ts, web/fast-scan.ts, web/align.ts), 23 Dec 2026
+
+All logs were made up (not committed): candump of 2, 10 and 37.75 million frames, ASC of 1.6 and 10 million, TRC and BLF of
+2 million. Times are from headless Chromium on a 4-core cloud computer; they will differ on other machines.
+
+| What | Before | After |
+|---|---|---|
+| 37.75 million frames, candump, 1.9 GB, 1,024 MB budget: read | 73 s, stopped at 36.96 million | 12 to 13 s, whole; 530 MB counted, page process at most 726 MB while reading |
+| The same with a 300 MB budget | not tried | 13 s, whole; a search in the data 17 s (3.6 s at 1,024 MB), one signal 16 s (2.4 s), Diagnostics 14 s (4.2 s) |
+| 10 million frames, ASC, 635 MB: read | 22.7 s | 5.1 s |
+| 10 million frames in 40 files, opened in reverse order | not measured | read in 7.6 s, merged view 0.1 s |
+| 5 million frames in 12 overlapping files | not measured | read in 5.1 s, merged view 0.3 s |
+
+An early Diagnostics run used about 4 GB; the made-up log had a different fault code in each DM2 message. With that
+corrected the page process stayed at 1.6 GB. A log that really holds hundreds of thousands of different fault codes would
+still use that much.
+
+- **Against python-can 4.7.0:** ASC 1,575,497 frames; TRC 2.1, BLF and candump 2,000,000 each; this tool with a 16 MB
+  budget, so that most data bytes were read again from the file: identifiers, 29-bit flag, lengths and data bytes all
+  the same; times from the first frame within 0.23 µs (the precision of python-can's times, held in seconds since 1970
+  as a double).
+- **Fast against slow readers:** the same calls on generated files and on every frame of the logs above
+  (`fast-readers.test.ts`). **Views** against a row-by-row definition, 120 random sets of 1 to 6 files
+  (`paging.test.ts`); **lining up** against the trace's own merge rule, 300 random cases (`align.test.ts`).
+- **Old against new version in Chromium:** the site's five example logs, the logs above and several together: file facts,
+  trace rows with and without filters, one row per identifier, search, signals, Diagnostics and CSV tables the same;
+  converted files byte for byte the same (ASC, BLF, TRC, candump), also with a 16 MB budget (32 MB for two files). The
+  XLSX export was not compared.
+- **Independent check** (another model, the code and awkward files): 9 findings, all fixed. The last frames of a log with no
+  final line break, or a BLF cut off, could not be read again; choosing a format for a waiting file read it twice;
+  a half-filled block could be taken for a whole one; merging more than 4 files with the budget full read the file at
+  nearly every row; transport sessions arriving during a paused pass were decoded twice; Cancel on a waiting file did
+  nothing until its turn; an offset was rounded in one place and not in another (up to 0.00025 ns); two on speed and the
+  progress figure. After the fixes its comparison of slow and fast readers with random re-reading ran on 4,704
+  made-up awkward files (3.2 million frames) with no difference. The fixes have not had a second independent read.
+- **On screen** (1440 x 900 and iPhone 13 size): lining up on an event, undo, one after another, the budget button, progress and
+  Cancel; no console errors and no sideways overflow. The offline copy opened the ASC log from disk.
+
+Not tested: Firefox, Safari, Edge, real phones, real recordings of this size, BLF files over 1 GB.

@@ -2,10 +2,22 @@
 
 Open CAN bus log files in the browser and look through every frame, without uploading them, and decode signals with
 DBC databases and J1939, plot signals, convert logs to other formats and signals to CSV and Excel, and look for fault
-codes and bus problems, and work out calculated signals with formulas. Later phases add large files and more formats.
+codes and bus problems, and work out calculated signals with formulas. Large logs and several logs at once are supported. Later phases add more formats.
 
-## Status and next (22 Dec 2026)
+## Status and next (23 Dec 2026)
 
+- **Phase 9, large and several files, live (23 Dec 2026, on the owner's OK):** byte-level readers for text
+  logs (`fast-scan.ts` and fast paths in `fmt-asc.ts`, `fmt-candump.ts`, `fmt-trc.ts`; each `read*Slow` stays as the
+  reference in tests); frames packed to about 6 bytes plus data; data bytes let go when the budget is full and read
+  from the file again (`store.ts`, `Pager`; readers `save` and `restore` their state); files read one after another;
+  merged views without a list per file; plots, Diagnostics and calculated signals in steps, with progress and Cancel;
+  "Read it again with a budget of … MB"; "Line up files" (`align.ts`, `ui-align.ts`). Measured in Chromium on a made-up
+  candump log of 37.75 million frames (1.9 GB): read in 12 to 13 s using 530 MB (before: 73 s, stopped at 36.96 million);
+  also opens with a 300 MB budget. Independent check (9 findings) fixed, each with a test or a repeat of its script.
+  **Not done:** the opt-in on-device cache (D11): it would save about 10 s on a 2 GB log and would put a copy of the log
+  on the device, so I recommend leaving it out (owner to decide); joining the parts of one recording into one log on
+  opening (today: convert to one file); BLF is unpacked at about 25 MB/s. Not tried: other browsers, phones with large
+  files, BLF over 1 GB, real recordings of this size.
 - **Owner's copies (23 Dec 2026): all 30 sources filed.** The last two were replaced on the owner's yes: CODESYS help page for the Schneider FMI page (404), and a Simma Software copy of the Bosch CAN 2.0 specification for the Sabanci one (see `DECISIONS.md`). No tool wording changed.
 - **Offline copy (22 Dec 2026), built, waiting for the owner's preview:** `pages/offline.astro` builds one HTML file of about 2.3 MB at /tools/can-data-analysis/offline/ (classic worker, own policy with no connections), linked from the tool page and methods; the page markup now lives in `components/CanApp.astro`, shared by both pages. Checked from disk in Chromium only.
 - **Configuration file (22 Dec 2026), built, waiting for the owner's preview (desktop and phone):** the project file is
@@ -89,9 +101,9 @@ codes and bus problems, and work out calculated signals with formulas. Later pha
     without padding).
   - Re-read the FMI pages and the CSS Electronics DM1 page by hand (they were read through a page reader that
     paraphrases), and the hex values of the Okabe-Ito colours against the original page.
-  - Later phases (plan): **9** several and large files (alignment, read-on-demand under the
-    memory budget, opt-in on-device cache); **10** more formats (CSV import, MF4, Kvaser KME, ETP, J1939 on CAN FD)
-    and an offline copy; **11** live adapters.
+  - Phase 9: decide on the on-device cache (D11); try a real log of 1 GB or more.
+  - Later phases (plan): **10** more formats (CSV import, MF4, Kvaser KME, ETP, J1939 on CAN FD)
+    **11** live adapters (on hold, owner 23 Dec 2026).
 - **Not done yet in phases 5-7:** plot layouts are not saved in the project file; no colour, line or limit-line
   editing; no image or CSV export of the plot view; no time range for signal export; a fill method cannot be set per
   signal in the page; XY axes are automatic only; the trace's filters cannot be reused in Convert.
@@ -144,10 +156,13 @@ Everything is in `web/`, flat, with tests beside the code (`*.test.ts`).
   `fmt-asc.ts` (`readAsc`), `fmt-trc.ts` (`readTrc`), `fmt-blf.ts` (`readBlf`, uses fflate for zlib), and
   `fmt-candump.ts` (`readCandump`). `detect.ts` (`detectFormat`) recognises the format from the first 4 kB;
   `formats.ts` lists the readers.
-- `store.ts`: `FrameStore`, the `ReadSink` that keeps one file's frames in typed arrays, in chunks of 65,536 frames,
-  with per-identifier summaries, events (an error frame's details are attached to it), skipped-line counts with
-  samples, and the byte range each chunk came from (for read-on-demand later). All stores share one `Budget`;
-  when it is full the store stops and says where. `readBlob` feeds a file to a reader in pieces.
+- `store.ts`: `FrameStore`, the `ReadSink` that keeps one file's frames in chunks of 65,536, packed when full, with
+  per-identifier summaries, events (an error frame's details are attached to it), skipped-line counts with samples, and
+  a mark per chunk (file position and reader state) from which `Pager` reads its data bytes again. All stores share one
+  `Budget`, which lets go of the data bytes used longest ago; when that is not enough the store stops and says where.
+  `readBlob` feeds a file to a reader in pieces.
+- `fast-scan.ts`: number and line scanning on bytes for the text readers' fast paths.
+- `align.ts`, `ui-align.ts`: offsets that line files up.
 - `trace.ts`: filters, views (one file, or several merged by time with per-file shifts), the one-row-per-identifier
   state, changed-byte marking and display formats. Pure.
 - `worker.ts`: the background worker. Reads files into stores, builds views and answers the page's requests for

@@ -93,7 +93,7 @@ export async function convertLog(
   let batch: WriteFrame[] = [];
   const flush = () => { if (batch.length) { const b = w.push(batch); if (b.length) sink(b); batch = []; } };
   for (let r = 0; r < view.n; r++) {
-    const slot = view.file[r], i = view.idx[r], f = files[slot], s = f.store;
+    const slot = view.slot(r), i = view.row(r), f = files[slot], s = f.store;
     if (i < 0) {
       if (isSess(i)) {
         const x = s.sessions[sessOf(i)];

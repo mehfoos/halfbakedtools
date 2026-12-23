@@ -179,6 +179,11 @@ export type SessionNameTest = (slot: number, k: number) => boolean;
 
 export interface CompiledFilter {
   frame(id: number, flags: number, ch: number, tNs: number, slot?: number): boolean;
+  /** The same test without the time: its answer is the same for every frame with these fields. */
+  kind(id: number, flags: number, ch: number, slot: number): boolean;
+  /** The time range, ns on the view's time line. */
+  lo: number;
+  hi: number;
   event(ch: number | null, tNs: number): boolean;
   /** A transport session row: its facts, time (view line), the flags of its last frame (direction), file and index. */
   session(s: SessionFacts, tNs: number, flags: number, slot: number, k: number): boolean;
@@ -223,9 +228,9 @@ export function compileFilter(spec: FilterSpec, nameTest?: NameTest, sessName?: 
   const byName = !!(spec.name ?? "").trim();
   const all = rules.length === 0 && !chans && allTypes && allDirs && lo === -Infinity && hi === Infinity && !byName && !jAny;
   return {
-    all, errors,
-    frame(id, flags, ch, t, slot = 0) {
-      if (t < lo || t > hi) return false;
+    all, errors, lo, hi,
+    frame(id, flags, ch, t, slot = 0) { return t >= lo && t <= hi && this.kind(id, flags, ch, slot); },
+    kind(id, flags, ch, slot) {
       if (chans && !chans.has(ch)) return false;
       const type = frameType(flags);
       if (!spec.types[type]) return false;
@@ -266,10 +271,19 @@ export function compileFilter(spec: FilterSpec, nameTest?: NameTest, sessName?: 
 export interface ViewFile { store: FrameStore; shift: number }
 
 /**
- * The rows a view shows, in order. Row r is frame `idx[r]` of file `file[r]`; event `-1 - idx[r]` when negative and
- * above -SESS_BASE; transport session `sessOf(idx[r])` below that.
+ * The rows a view shows, in order. Row r is frame `row(r)` of file `slot(r)`; event `-1 - row(r)` when negative and
+ * above -SESS_BASE; transport session `sessOf(row(r))` below that. The lists are left out when they say nothing: no
+ * file list for one file, and no row list when row r is frame r (one file, nothing filtered), so that a view of a very
+ * large file takes no memory.
  */
-export interface View { n: number; file: Uint16Array; idx: Int32Array }
+export class View {
+  readonly n: number;
+  private readonly file: Uint16Array | null;
+  private readonly idx: Int32Array | null;
+  constructor(n: number, file: Uint16Array | null, idx: Int32Array | null) { this.n = n; this.file = file; this.idx = idx; }
+  slot(r: number): number { return this.file === null ? 0 : this.file[r]; }
+  row(r: number): number { return this.idx === null ? r : this.idx[r]; }
+}
 
 /** Row indices below -SESS_BASE name transport sessions (events stay above: a store never holds 2^30 events). */
 export const SESS_BASE = 0x40000000;
@@ -295,55 +309,88 @@ export function mergeShifts(starts: (number | null)[], offsets?: number[]): { sh
   return { shifts, byStart };
 }
 
-class Grow {
-  file = new Uint16Array(1024);
-  idx = new Int32Array(1024);
+/** A growing list of rows of one file; `most` is the number it can never pass. */
+class Rows {
+  idx: Int32Array;
   n = 0;
-  push(f: number, i: number): void {
-    if (this.n === this.idx.length) {
-      const nf = new Uint16Array(this.n * 2); nf.set(this.file); this.file = nf;
-      const ni = new Int32Array(this.n * 2); ni.set(this.idx); this.idx = ni;
-    }
-    this.file[this.n] = f;
+  private readonly most: number;
+  constructor(most: number) { this.most = most; this.idx = new Int32Array(Math.min(most, 1024)); }
+  push(i: number): void {
+    if (this.n === this.idx.length) this.room(1);
     this.idx[this.n++] = i;
   }
-  done(): View { return { n: this.n, file: this.file.subarray(0, this.n), idx: this.idx.subarray(0, this.n) }; }
+  /** Makes room for k more rows. */
+  room(k: number): void {
+    if (this.n + k <= this.idx.length) return;
+    const ni = new Int32Array(Math.min(this.most, Math.max(this.n + k, this.idx.length * 2)));
+    ni.set(this.idx.subarray(0, this.n));
+    this.idx = ni;
+  }
+  done(): Int32Array { return this.idx.subarray(0, this.n); }
 }
 
 /**
  * The rows of one file that pass the filter, frames and events in file order (an event goes before frame `seq`); a
- * transport session goes right after its last frame, on channels read as J1939.
+ * transport session goes right after its last frame, on channels read as J1939. Null: every frame and nothing else.
  */
-function fileRows(f: ViewFile, filt: CompiledFilter, slot: number, out: Grow, opts: ViewOpts): void {
+function fileRows(f: ViewFile, filt: CompiledFilter, slot: number, opts: ViewOpts): Int32Array | null {
   const s = f.store, ev = s.events, ss = s.sessions;
   const isJ = opts.j1939 ?? (() => false);
   const hideTp = !!opts.hideTp && ss.length > 0;
+  if (filt.all && !ss.some((x) => isJ(slot, x.ch)) && ev.every((e) => e.attached >= 0)) return null;
+  const out = new Rows(s.count + ev.length + ss.length);
+  // Whether each combination of identifier, channel, flags and length passes: 1 yes, 0 no, -1 not asked yet.
+  const pass = new Int8Array(s.comboId.length).fill(-1);
+  const test = (q: number) => (pass[q] = filt.kind(s.comboId[q], s.comboFlags[q], s.comboCh[q], slot) ? 1 : 0);
+  const { lo, hi } = filt, shift = f.shift;
   let j = 0, q = 0;
+  const event = () => {
+    // An event attached to an error frame is shown on that frame's row, not as a row of its own.
+    if (ev[j].attached < 0 && filt.event(ev[j].ch, s.eventTime(j) + shift)) out.push(-1 - j);
+    j++;
+  };
+  const session = () => {
+    const x = ss[q];
+    if (isJ(slot, x.ch) && filt.session(x, x.end + shift, s.flags(x.after), slot, q)) out.push(sessIdx(q));
+    q++;
+  };
   for (let c = 0, base = 0; c < s.chunks.length; c++, base += s.chunkFrames) {
-    const ch = s.chunks[c];
+    const ch = s.chunks[c], n = ch.n, k = ch.k;
     const tp = hideTp ? ch.tp : null;
-    for (let k = 0; k < ch.n; k++) {
-      const i = base + k;
-      while (j < ev.length && ev[j].seq <= i) {
-        // An event attached to an error frame is shown on that frame's row, not as a row of its own.
-        if (ev[j].attached < 0 && filt.event(ev[j].ch, s.eventTime(j) + f.shift)) out.push(slot, -1 - j);
-        j++;
+    if (ch.tMin + shift > hi || ch.tMax + shift < lo) {
+      // No frame of this chunk is in the time range: only its events and sessions are looked at, in their order.
+      for (;;) {
+        const e = j < ev.length && ev[j].seq < base + n, x = q < ss.length && ss[q].after < base + n;
+        if (e && (!x || ev[j].seq <= ss[q].after)) event(); else if (x) session(); else break;
       }
-      const hidden = tp !== null && (tp[k >> 3] & (1 << (k & 7))) !== 0 && isJ(slot, ch.ch[k]);
-      if (!hidden && (filt.all || filt.frame(ch.id[k], ch.flags[k], ch.ch[k], ch.t[k] + f.shift, slot))) out.push(slot, i);
-      while (q < ss.length && ss[q].after <= i) {
-        const x = ss[q];
-        if (isJ(slot, x.ch) && filt.session(x, x.end + f.shift, ch.flags[k], slot, q)) out.push(slot, sessIdx(q));
-        q++;
+      continue;
+    }
+    const timed = ch.tMin + shift < lo || ch.tMax + shift > hi;
+    out.room(n);
+    for (let i = 0; i < n;) {
+      // Up to `stop` no event or session comes between the frames.
+      while (j < ev.length && ev[j].seq <= base + i) event();
+      const stop = Math.min(n, j < ev.length ? ev[j].seq - base : n, q < ss.length ? Math.max(i, ss[q].after - base) + 1 : n);
+      out.room(stop - i);
+      for (; i < stop; i++) {
+        const c1 = k[i], p = pass[c1];
+        if (p === 0 || (p < 0 && test(c1) === 0)) continue;
+        if (timed) { const t = ch.t(i) + shift; if (t < lo || t > hi) continue; }
+        if (tp !== null && (tp[i >> 3] & (1 << (i & 7))) !== 0 && isJ(slot, s.comboCh[c1])) continue;
+        out.idx[out.n++] = base + i;
       }
+      while (q < ss.length && ss[q].after < base + i) session();
     }
   }
-  for (; j < ev.length; j++) if (ev[j].attached < 0 && filt.event(ev[j].ch, s.eventTime(j) + f.shift)) out.push(slot, -1 - j);
+  while (j < ev.length) event();
+  return out.done();
 }
 
 /** Time of row r of a view on the view's time line, ns. */
 export function rowTime(files: ViewFile[], v: View, r: number): number {
-  const f = files[v.file[r]], i = v.idx[r];
+  return fileRowTime(files[v.slot(r)], v.row(r));
+}
+function fileRowTime(f: ViewFile, i: number): number {
   return (i >= 0 ? f.store.t(i) : i < -SESS_BASE ? f.store.sessions[sessOf(i)].end : f.store.eventTime(-1 - i)) + f.shift;
 }
 
@@ -354,21 +401,52 @@ export function rowTime(files: ViewFile[], v: View, r: number): number {
 export function buildView(files: ViewFile[], spec: FilterSpec, nameTest?: NameTest, opts: ViewOpts = {}): View {
   if (files.length > MAX_VIEW_FILES) throw new Error(`A view holds at most ${MAX_VIEW_FILES} files`);
   const filt = compileFilter(spec, nameTest, opts.sessName);
-  if (files.length === 1) { const g = new Grow(); fileRows(files[0], filt, 0, g, opts); return g.done(); }
-  const parts = files.map((f, slot) => { const g = new Grow(); fileRows(f, filt, slot, g, opts); return g.done(); });
-  const out = new Grow();
-  const pos = parts.map(() => 0);
-  const head = parts.map((p) => (p.n ? rowTime(files, p, 0) : Infinity));
-  for (;;) {
-    let best = -1;
-    for (let p = 0; p < parts.length; p++) if (pos[p] < parts[p].n && (best < 0 || head[p] < head[best])) best = p;
-    if (best < 0) break;
-    const p = parts[best];
-    out.push(best, p.idx[pos[best]]);
-    pos[best]++;
-    head[best] = pos[best] < p.n ? rowTime(files, p, pos[best]) : Infinity;
+  if (files.length === 1) {
+    const rows = fileRows(files[0], filt, 0, opts);
+    return rows ? new View(rows.length, null, rows) : new View(files[0].store.count, null, null);
   }
-  return out.done();
+  // One entry per file with rows left: the rows, how many are taken, and the time of the next one.
+  const all = files.map((f, slot) => {
+    const rows = fileRows(f, filt, slot, opts);
+    return { slot, f, rows, n: rows ? rows.length : f.store.count, pos: 0, t: 0 };
+  });
+  const next = (p: (typeof all)[number]) => fileRowTime(p.f, p.rows ? p.rows[p.pos] : p.pos);
+  const total = all.reduce((n, p) => n + p.n, 0);
+  const file = new Uint16Array(total), idx = new Int32Array(total);
+  // A heap with the earliest next row on top; on equal times the file earlier in the list.
+  const heap = all.filter((p) => p.n > 0);
+  const before = (a: number, b: number) => heap[a].t < heap[b].t || (heap[a].t === heap[b].t && heap[a].slot < heap[b].slot);
+  const sink = (i: number) => {
+    for (;;) {
+      let m = i;
+      if (2 * i + 1 < heap.length && before(2 * i + 1, m)) m = 2 * i + 1;
+      if (2 * i + 2 < heap.length && before(2 * i + 2, m)) m = 2 * i + 2;
+      if (m === i) return;
+      const x = heap[i]; heap[i] = heap[m]; heap[m] = x;
+      i = m;
+    }
+  };
+  for (const p of heap) p.t = next(p);
+  for (let i = (heap.length >> 1) - 1; i >= 0; i--) sink(i);
+  for (let o = 0; heap.length;) {
+    const p = heap[0];
+    // Rows are taken from this file for as long as they come before the next row of every other file.
+    let limit = Infinity, first = true;
+    for (let c = 1; c <= 2 && c < heap.length; c++) {
+      const x = heap[c];
+      if (x.t < limit || (x.t === limit && x.slot < p.slot)) { limit = x.t; first = p.slot < x.slot; }
+      else if (x.t === limit) first = first && p.slot < x.slot;
+    }
+    do {
+      file[o] = p.slot;
+      idx[o++] = p.rows ? p.rows[p.pos] : p.pos;
+      if (++p.pos === p.n) break;
+      p.t = next(p);
+    } while (p.t < limit || (first && p.t === limit));
+    if (p.pos === p.n) { const e = heap.pop()!; if (heap.length) heap[0] = e; }
+    if (heap.length) sink(0);
+  }
+  return new View(total, file, idx);
 }
 
 /** Room for every store.idKey value (they are below 2^47); a view key adds the file's place in the view above it. */
@@ -378,8 +456,8 @@ export const MAX_VIEW_FILES = 64;
 
 /** Identifier key of row r: file slot and store.idKey, so equal identifiers in two files stay apart; -1 for an event. */
 export function rowKey(files: ViewFile[], v: View, r: number): number {
-  const i = v.idx[r];
-  return i >= 0 ? v.file[r] * SLOT_SPAN + files[v.file[r]].store.key(i) : -1;
+  const i = v.row(r), slot = v.slot(r);
+  return i >= 0 ? slot * SLOT_SPAN + files[slot].store.key(i) : -1;
 }
 
 /** The next row after `from` (dir 1) or before it (dir -1) with this identifier key, or -1. */

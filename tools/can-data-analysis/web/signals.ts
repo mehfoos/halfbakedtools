@@ -183,11 +183,22 @@ export function msgLabel(m: { msgName: string; sa: number | null; id: number | n
   return m.msgName;
 }
 
+/** Frames between two steps of a long run (the caller can then show progress, or stop). */
+export const STEP_FRAMES = 1 << 16;
+
+/** Runs steps to their end in one go. */
+export function runSteps<T>(steps: Generator<number, T>): T {
+  for (;;) { const r = steps.next(); if (r.done) return r.value; }
+}
+
 /**
  * Decodes the chosen signals of one file in one pass over its frames: each matched frame is decoded once for every
  * signal asked of its message. Refs for other files are ignored (the caller groups them by file).
  */
-export function decodeSeries(f: SignalFile, refs: SigRef[], shortName = false): SeriesOut[] {
+export function decodeSeries(f: SignalFile, refs: SigRef[], shortName = false): SeriesOut[] { return runSteps(decodeSeriesSteps(f, refs, shortName)); }
+
+/** The same in steps, each giving the number of frames gone through. */
+export function* decodeSeriesSteps(f: SignalFile, refs: SigRef[], shortName = false): Generator<number, SeriesOut[]> {
   const s = f.store;
   // Requests grouped by message entry.
   interface Want { ref: SigRef; sig: DbSignal | null; t: Grow; v: Grow; fr: Grow; msg: DbMessage | null }
@@ -235,9 +246,11 @@ export function decodeSeries(f: SignalFile, refs: SigRef[], shortName = false): 
       }
     }
   };
-  const ses = s.sessions;
+  // As they are now: while the file is still read, frames are added between steps, and sessions in the middle of the list.
+  const ses = s.sessions.slice(), n = s.count;
   let q = 0;
-  for (let i = 0; i < s.count; i++) {
+  for (let i = 0; i < n; i++) {
+    if (i > 0 && i % STEP_FRAMES === 0) yield i;
     const flags = s.flags(i);
     if (!(flags & (F_ERR | F_RTR))) {
       const ch = s.ch(i), id = s.id(i), ext = (flags & F_EXT) !== 0;
@@ -250,14 +263,14 @@ export function decodeSeries(f: SignalFile, refs: SigRef[], shortName = false): 
       const x = ses[q++];
       if (x.status !== "complete" || !x.data) continue;
       const hits = hitsFor(x.ch, 0, true, () => f.resolveSession(x), x.sa);
-      if (hits.length) feed(hits, x.end + f.shift, x.data, s.count + q - 1);
+      if (hits.length) feed(hits, x.end + f.shift, x.data, n + q - 1);
     }
   }
   while (q < ses.length) {
     const x = ses[q++];
     if (x.status !== "complete" || !x.data) continue;
     const hits = hitsFor(x.ch, 0, true, () => f.resolveSession(x), x.sa);
-    if (hits.length) feed(hits, x.end + f.shift, x.data, s.count + q - 1);
+    if (hits.length) feed(hits, x.end + f.shift, x.data, n + q - 1);
   }
   return wants.map((w) => {
     if (!w.sig || !w.msg) {

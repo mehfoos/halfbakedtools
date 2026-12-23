@@ -73,6 +73,8 @@
 import { F_EXT, F_FD, F_BRS, F_ESI, F_RTR, F_ERR, F_TX, F_DIR_KNOWN, DLC_TO_LEN } from "./frames.ts";
 import type { FileInfo, LogEvent, ReaderFactory, ReadSink } from "./frames.ts";
 import { LineSplitter } from "./lines.ts";
+import type { FastLine } from "./lines.ts";
+import { HEX, num as scanned, digits, spaces, word, wordIs } from "./fast-scan.ts";
 
 const FLAG_REMOTE = 0x10;   // asc.py:23
 const FLAG_FD = 0x1000;     // asc.py:24
@@ -160,7 +162,14 @@ function pairFields(text: string): Record<string, string> | null {
   return n > 0 ? out : null;
 }
 
-export const readAsc: ReaderFactory = (sink: ReadSink) => {
+function ascReader(sink: ReadSink, useFast: boolean) {
+  // Frames reported and bytes read so far, for save().
+  let frames = 0, bytesIn = 0;
+  const report = sink;
+  sink = {
+    info: (i) => report.info(i), event: (e) => report.event(e), skipped: (k, w, s) => report.skipped(k, w, s),
+    frame: (t, id, ch, flags, dlc, data, off, len) => { frames++; report.frame(t, id, ch, flags, dlc, data, off, len); },
+  };
   const info: FileInfo = { format: "asc", version: "", start: null, resolutionNs: 0, notes: [] };
   let infoDirty = true;
   let infoSent = false;
@@ -413,13 +422,168 @@ export const readAsc: ReaderFactory = (sink: ReadSink) => {
     return skip("unknown line", lineNo, line);
   };
 
-  const splitter = new LineSplitter(onLine);
+  // Fast paths, for hex base and absolute times after the first record, with nothing left to say in info. They take
+  // only fields set apart by spaces, and decline everything else before the sink is called.
+
+  /** Reads `n` hex data bytes of 1 or 2 digits from b[i..e): where the last one ends, or -1. */
+  const fastBytes = (b: Uint8Array, i: number, e: number, n: number): number => {
+    for (let k = 0; k < n; k++) {
+      const s = spaces(b, i, e);
+      if (s === i || s >= e) return -1;
+      let v = HEX[b[s]];
+      if (v < 0) return -1;
+      i = s + 1;
+      if (i < e && HEX[b[i]] >= 0) v = v * 16 + HEX[b[i++]];
+      if (i < e && b[i] !== 32) return -1;
+      data[k] = v;
+    }
+    return i;
+  };
+
+  // Set by fastId and fastCode.
+  let id = 0, idFlags = 0, code = 0;
+  /** Identifier with optional x suffix: where it ends, or -1. */
+  const fastId = (b: Uint8Array, i: number, e: number): number => {
+    let v = 0, k = i;
+    while (k < e && k - i < 9 && HEX[b[k]] >= 0) v = v * 16 + HEX[b[k++]];
+    if (k === i || k - i > 8) return -1;
+    const ext = k < e && (b[k] === 120 /* x */ || b[k] === 88 /* X */);
+    if (ext) k++;
+    if ((k < e && b[k] !== 32) || v > (ext ? 0x1fffffff : 0x7ff)) return -1;
+    id = v;
+    idFlags = ext ? F_EXT : 0;
+    return k;
+  };
+  /** A length code of 1 or 2 hex digits, 0 to 15: where it ends, or -1. */
+  const fastCode = (b: Uint8Array, i: number, e: number): number => {
+    let v = 0, k = i;
+    while (k < e && k - i < 3 && HEX[b[k]] >= 0) v = v * 16 + HEX[b[k++]];
+    if (k === i || k - i > 2 || v > 15 || (k < e && b[k] !== 32)) return -1;
+    code = v;
+    return k;
+  };
+  /** `Rx` or `Tx` at b[i..]: its flags, or 0. */
+  const fastDir = (b: Uint8Array, i: number, e: number): number => {
+    if (i + 2 > e || b[i + 1] !== 120 /* x */ || (i + 2 < e && b[i + 2] !== 32)) return 0;
+    return b[i] === 82 /* R */ ? F_DIR_KNOWN : b[i] === 84 /* T */ ? F_TX | F_DIR_KNOWN : 0;
+  };
+
+  /** `CANFD <channel> Rx|Tx <id> [name] <brs> <esi> <dlc> <length> <data> <duration> <bits> <flags> ...` from i on. */
+  const fastFd = (t: number, b: Uint8Array, i: number, e: number): boolean => {
+    let s = spaces(b, i, e);
+    i = digits(b, s, e);
+    const ch = scanned;
+    if (i === s || i - s > 15 || ch < 1) return false;
+    s = spaces(b, i, e);
+    const dir = fastDir(b, s, e);
+    if (s === i || !dir) return false;
+    i = s + 2;
+    s = spaces(b, i, e);
+    if (s === i) return false;
+    i = fastId(b, s, e);
+    if (i < 0) return false;
+    s = spaces(b, i, e);
+    if (s === i) return false;
+    let w = word(b, s, e);
+    if (digits(b, s, e) !== w) { // the symbolic name
+      i = w;
+      s = spaces(b, i, e);
+      if (s === i) return false;
+      w = word(b, s, e);
+    }
+    if (w !== s + 1 || (b[s] !== 48 && b[s] !== 49) || w >= e || b[w] !== 32) return false;
+    const brs = b[s] === 49;
+    s = spaces(b, w, e);
+    if (s >= e || (b[s] !== 48 && b[s] !== 49) || s + 1 >= e || b[s + 1] !== 32) return false;
+    const esi = b[s] === 49;
+    i = s + 1;
+    s = spaces(b, i, e);
+    i = fastCode(b, s, e);
+    if (i < 0) return false;
+    const dlc = code;
+    s = spaces(b, i, e);
+    i = digits(b, s, e);
+    const len = scanned;
+    if (s >= e || i === s || i - s > 2 || len > 64 || (i < e && b[i] !== 32)) return false;
+    i = fastBytes(b, i, e, len);
+    if (i < 0) return false;
+    // Duration and bit count, then the flags.
+    for (let k = 0; k < 2; k++) {
+      s = spaces(b, i, e);
+      i = word(b, s, e);
+      if (s >= e || i === s || (i < e && b[i] !== 32)) return false;
+    }
+    s = spaces(b, i, e);
+    let bits = 0;
+    for (i = s; i < e && HEX[b[i]] >= 0; i++) bits = bits * 16 + HEX[b[i]];
+    if (i === s || i - s > 8 || (i < e && b[i] !== 32)) return false;
+    const fd = len > 8 || (bits & FLAG_FD) !== 0;
+    if (!fd && (bits & FLAG_REMOTE) !== 0) return false;
+    if ((fd ? DLC_TO_LEN[dlc] : Math.min(dlc, 8)) !== len) return false;
+    sink.frame(t, id, ch, idFlags | dir | (fd ? F_FD | (brs ? F_BRS : 0) | (esi ? F_ESI : 0) : 0), dlc, data, 0, len);
+    return true;
+  };
+
+  /** `<time> <channel> <id>[x] Rx|Tx d <dlc> <data> [anything]`, or a CANFD record. */
+  const fastLine: FastLine = (b, s, e) => {
+    if (!inRecords || relative || base !== 16 || infoDirty) return false;
+    let i = spaces(b, s, e);
+    let k = digits(b, i, e);
+    const whole = scanned;
+    if (k === i || k - i > 15 || k >= e || b[k] !== 46 /* . */) return false;
+    i = k + 1;
+    k = digits(b, i, e);
+    const places = k - i;
+    if (places === 0 || k >= e || b[k] !== 32) return false;
+    let ns = 0;
+    for (let p = 0; p < 9; p++) ns = ns * 10 + (p < places ? b[i + p] - 48 : 0);
+    if (places > 9 && b[i + 9] >= 53) ns += 1; // as secondsToNs rounds
+    const t = whole * 1e9 + ns + blockNs;
+    if (!Number.isSafeInteger(t)) return false;
+
+    i = spaces(b, k, e);
+    if (i < e && b[i] === 67 /* C */) return wordIs(b, i, e, "CANFD") && fastFd(t, b, i + 5, e);
+    k = digits(b, i, e);
+    const ch = scanned;
+    if (k === i || k - i > 15 || ch < 1) return false;
+    i = spaces(b, k, e);
+    if (i === k) return false;
+    k = fastId(b, i, e);
+    if (k < 0) return false;
+    i = spaces(b, k, e);
+    const dir = fastDir(b, i, e);
+    if (i === k || !dir) return false;
+    k = spaces(b, i + 2, e);
+    if (k >= e || b[k] !== 100 /* d */ || k + 1 >= e || b[k + 1] !== 32) return false;
+    i = fastCode(b, spaces(b, k + 1, e), e);
+    if (i < 0) return false;
+    const len = Math.min(code, 8);
+    // Whatever follows the data (Length = ..., BitCount = ...) is not used, as in classic().
+    if (fastBytes(b, i, e, len) < 0) return false;
+    sink.frame(t, id, ch, idFlags | dir, code, data, 0, len);
+    return true;
+  };
+
+  const splitter = new LineSplitter(onLine, useFast ? fastLine : null);
   return {
-    push(bytes: Uint8Array) { splitter.push(bytes); },
+    push(bytes: Uint8Array) { bytesIn += bytes.length; splitter.push(bytes); },
+    save: () => ({ from: bytesIn, frames, state: { bytesIn, frames, infoDirty, infoSent, base, baseSeen, relative, inRecords, blocks, firstBlockDate, blockNs, dateText, accNs, lines: splitter.save() } }),
+    restore(state: unknown) {
+      const s = state as {
+        bytesIn: number; frames: number; infoDirty: boolean; infoSent: boolean; base: number; baseSeen: boolean; relative: boolean; inRecords: boolean; blocks: number;
+        firstBlockDate: { ms: number; us: number } | null; blockNs: number; dateText: string | null; accNs: number; lines: unknown;
+      };
+      ({ bytesIn, frames, infoDirty, infoSent, base, baseSeen, relative, inRecords, blocks, firstBlockDate, blockNs, dateText, accNs } = s);
+      splitter.restore(s.lines);
+    },
     end() {
       splitter.end();
       if (!infoSent) infoDirty = true;
       flushInfo();
     },
   };
-};
+}
+
+export const readAsc: ReaderFactory = (sink) => ascReader(sink, true);
+/** Without the byte-level fast path: the reference that the fast reader is tested against. */
+export const readAscSlow: ReaderFactory = (sink) => ascReader(sink, false);

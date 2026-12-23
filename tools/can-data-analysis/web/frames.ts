@@ -80,6 +80,15 @@ export interface ReadSink {
 export interface LogReader {
   /** Feed the next piece of the file. Pieces arrive in order and can be split anywhere. */
   push(bytes: Uint8Array): void;
+  /**
+   * Between two pushes: where a new reader could start so as to report the frames that come after. `from` is a byte
+   * offset in the file, `frames` the frames reported before that place, `state` what restore() needs. Null: only from
+   * the start of the file. Restored readers are used for frames alone: what they say of the header, events and skipped
+   * lines may be incomplete.
+   */
+  save?(): { from: number; frames: number; state: unknown } | null;
+  /** On a new reader, before the first push: goes on from a saved place. */
+  restore?(state: unknown): void;
   /** No more data. Reports anything left over (an incomplete last line or object) through `skipped`. */
   end(): void;
 }

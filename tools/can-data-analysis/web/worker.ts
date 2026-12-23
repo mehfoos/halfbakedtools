@@ -11,9 +11,9 @@ import { F_EXT, F_ERR, F_RTR, F_FD } from "./frames.ts";
 import type { FileInfo, FormatId } from "./frames.ts";
 import {
   buildView, mergeShifts, rowTime, rowKey, findKey, FixedTracker, changedBytes, frameType, frameDir,
-  fmtBytes, fmtId, fmtPhys, idPgn, idDa, SLOT_SPAN, isSess, sessOf,
+  fmtBytes, fmtId, fmtPhys, idPgn, idDa, SLOT_SPAN, isSess, sessOf, View,
 } from "./trace.ts";
-import type { FilterSpec, View, ViewFile, FrameType, Dir, NameTest } from "./trace.ts";
+import type { FilterSpec, ViewFile, FrameType, Dir, NameTest } from "./trace.ts";
 import { parseDbc } from "./dbc.ts";
 import { decodeMessage } from "./decode.ts";
 import { buildDbSet, dbKey, decodeResolution, nameMatches, signalBits, emptyChoices, proposeMode } from "./dbset.ts";
@@ -30,13 +30,13 @@ import { decodeDm } from "./dm.ts";
 import { TP_BAM, TP_RTS, TP_CTS, TP_EOMA, TP_ABORT } from "./tp.ts";
 import type { DmResult, J1939Name, TpSession } from "./j1939types.ts";
 import type { StoredSession } from "./store.ts";
-import { catalogue, decodeSeries, sessionFields, refKey } from "./signals.ts";
+import { catalogue, decodeSeriesSteps, sessionFields, refKey } from "./signals.ts";
 import type { Catalogue, SigRef, SeriesOut, SignalFile } from "./signals.ts";
 import { buildPyramid, PYRAMID_FROM } from "./plot-decimate.ts";
 import type { Pyramid } from "./plot-decimate.ts";
 import { convertLog, outputStart } from "./convert.ts";
 import type { ConvertSpec, ConvertResult } from "./convert.ts";
-import { diagnose } from "./diag.ts";
+import { diagnoseSteps } from "./diag.ts";
 import type { FileDiag } from "./diag.ts";
 import { spnNames } from "./faulttext.ts";
 import type { SpnName } from "./faulttext.ts";
@@ -101,7 +101,12 @@ export type ToWorker =
   | { type: "exportPlan"; job: number; refs: SigRef[]; spec: SigExportSpec; offsets: Record<number, number> }
   | { type: "export"; job: number; refs: SigRef[]; spec: SigExportSpec; offsets: Record<number, number>; exportedAt: string }
   | { type: "cancelJob"; job: number }
+  /** Stops the long tasks of this kind that wait or run; `tell`: the visitor asked, so each is answered as cancelled. */
+  | { type: "stop"; kind: TaskKind; tell: boolean }
   | { type: "diag"; qid: number; fileIds: number[]; offsets: Record<number, number>; j1939: { all: boolean; chans: string[] }; opts: DiagRequest };
+
+/** Work that can take long on a large log; done one at a time, with "busy" messages while it runs. */
+export type TaskKind = "series" | "calcTest" | "diag";
 
 /** Signal export settings (export.ts does the work). */
 export interface SigExportSpec {
@@ -182,6 +187,11 @@ export interface FileSummary {
   errorFrames: number;
   stoppedAt: { t: number | null; frames: number } | null;
   bytes: number;
+  /** Chunks of frames whose data bytes are not kept in memory, and all chunks: those bytes are read from the file when needed. */
+  gone: number;
+  chunks: number;
+  /** Stopped by the memory budget: about how large the budget must be for the whole file (with the files open now). */
+  needBytes: number | null;
   j1939: J1939Summary;
 }
 
@@ -380,8 +390,8 @@ export type FromWorker =
   | { type: "formats"; list: { id: FormatId; label: string }[]; budget: number }
   | { type: "file"; summary: FileSummary; budgetUsed: number; budgetLimit: number }
   | { type: "removed"; fileId: number; budgetUsed: number }
-  /** `tLast`: time of the view's last row (ns on its time line), null when it has none. */
-  | { type: "view"; qid: number; n: number; byStart: boolean; slots: { fileId: number; startMs: number | null; utc: boolean; offsetNs: number }[]; tLast: number | null; error?: string }
+  /** `ms`: how long it took to build. `tLast`: time of the view's last row (ns on its time line), null when it has none. */
+  | { type: "view"; qid: number; n: number; ms: number; byStart: boolean; slots: { fileId: number; startMs: number | null; utc: boolean; offsetNs: number }[]; tLast: number | null; error?: string }
   | { type: "rows"; qid: number; from: number; rows: RowOut[] }
   | { type: "fixed"; qid: number; pos: number; rows: FixedRow[]; at: RowOut | null }
   | { type: "found"; qid: number; row: number }
@@ -404,6 +414,10 @@ export type FromWorker =
   | { type: "calcTest"; qid: number; out: CalcTestOut }
   | { type: "series"; qid: number; out: (SeriesOut & { pyr: Pyramid | null })[]; timeline: Timeline }
   | { type: "progress"; job: number; done: number; total: number }
+  /** A long task runs: frames gone through; `total` 0 when it has ended. `again`: data bytes are being read from the file again. */
+  | { type: "busy"; kind: TaskKind; done: number; total: number; again: boolean }
+  /** Something asked for could not be given (a file can no longer be read). */
+  | { type: "failed"; text: string }
   | { type: "converted"; job: number; blob: Blob | null; name: string; result: (ConvertResult & { format: string }) | null; error?: string }
   | { type: "exportPlan"; job: number; plan: ExportPlan | null; signals: number; skipped: string[]; error?: string }
   | { type: "exported"; job: number; blob: Blob | null; name: string; plan: ExportPlan | null; skipped: string[]; error?: string }
@@ -425,6 +439,8 @@ interface OpenFile {
   lastSent: number;
   /** SHA-256 in hex once computed (for the record that goes with exports), else "". */
   sha256: string;
+  /** Waiting for the files before it to be read. */
+  queued: boolean;
 }
 
 const budget = new Budget(DEFAULT_BUDGET);
@@ -465,6 +481,17 @@ function j1939Summary(f: OpenFile): J1939Summary {
 
 const post = (m: FromWorker) => (self as unknown as Worker).postMessage(m);
 
+/** About the budget a file needs that did not fit: what its frames take without their data bytes, for the whole file. */
+function budgetFor(f: OpenFile): number | null {
+  const s = f.store;
+  if (!s.full || !f.bytesRead) return null;
+  let data = 0;
+  for (const c of s.chunks) data += c.data.length;
+  const rest = (s.bytes - data) * Math.max(0, f.file.size / f.bytesRead - 1);
+  // One part in ten more, as the rest of the file may hold shorter frames, and room for some data bytes.
+  return Math.ceil((budget.used + rest * 1.1 + (64 << 20)) / (64 << 20)) * (64 << 20);
+}
+
 function summary(f: OpenFile): FileSummary {
   const s = f.store;
   return {
@@ -474,6 +501,7 @@ function summary(f: OpenFile): FileSummary {
     channels: [...s.channels].sort((a, b) => a - b), events: [...s.eventCounts], skippedTotal: s.skippedTotal,
     skips: [...s.skips.values()].map((k) => ({ ...k, samples: k.samples.slice() })), identifiers: s.ids.size,
     backwards: s.backwards, errorFrames: [...s.ids.values()].reduce((n, x) => n + (x.err ? x.count : 0), 0), stoppedAt: s.stoppedAt, bytes: s.bytes,
+    gone: s.goneChunks, chunks: s.chunks.length, needBytes: budgetFor(f),
     j1939: j1939Summary(f),
   };
 }
@@ -482,6 +510,29 @@ function send(f: OpenFile): void {
   f.lastSent = Date.now();
   post({ type: "file", summary: summary(f), budgetUsed: budget.used, budgetLimit: budget.limit });
   channelsMaybeChanged();
+}
+
+/** Part of a file at once: only a worker has this. */
+declare class FileReaderSync { readAsArrayBuffer(b: Blob): ArrayBuffer }
+
+// Files are read one after another, in the order opened: the first is ready soonest, and only one chunk fills at a
+// time. Checksums are worked out once nothing waits to be read.
+let reading: Promise<void> = Promise.resolve();
+let waiting = 0;
+const toHash: OpenFile[] = [];
+function queueRead(f: OpenFile): void {
+  const store = f.store;
+  f.queued = true;
+  if (waiting > 0 && f.format) { f.status = "reading"; f.message = "Waiting for the files before it to be read."; send(f); }
+  waiting++;
+  reading = reading.then(async () => {
+    try {
+      // Skipped when it was closed, cancelled or asked to be read another way (queued again) while it waited.
+      if (files.get(f.fileId) === f && f.store === store && f.queued) { f.queued = false; await read(f); }
+    } finally { waiting--; }
+    if (!f.sha256 && !toHash.includes(f)) toHash.push(f);
+    while (waiting === 0 && toHash.length) await hashFile(toHash.shift()!);
+  });
 }
 
 async function read(f: OpenFile): Promise<void> {
@@ -501,6 +552,7 @@ async function read(f: OpenFile): Promise<void> {
   try {
     const out = await readBlob(f.file, entry.read, store, {
       piece: 1 << 20,
+      readAgain: (from, to) => new Uint8Array(new FileReaderSync().readAsArrayBuffer(f.file.slice(from, to))),
       isCancelled: () => f.cancel || f.store !== store,
       onProgress: (b) => { f.bytesRead = b; if (Date.now() - f.lastSent > 200) send(f); },
     });
@@ -521,10 +573,13 @@ async function read(f: OpenFile): Promise<void> {
 async function hashFile(f: OpenFile): Promise<void> {
   try {
     let hex: string;
+    if (!files.has(f.fileId)) return;
     if (f.file.size <= 64 * 1024 * 1024) hex = await sha256Hex(new Uint8Array(await f.file.arrayBuffer()));
     else {
       const h = new Sha256();
       for (let p = 0; p < f.file.size; p += 4 << 20) {
+        // Another file waits to be read: that comes first, and this checksum starts over later.
+        if (waiting > 0) { toHash.push(f); return; }
         if (!files.has(f.fileId)) return;
         h.update(new Uint8Array(await f.file.slice(p, Math.min(f.file.size, p + (4 << 20))).arrayBuffer()));
       }
@@ -679,7 +734,8 @@ function isJ1939Frame(fileId: number, ch: number, flags: number): boolean {
 function decodeFrame(s: FrameStore, fileId: number, i: number): DecodeOut {
   const flags = s.flags(i);
   if (flags & F_ERR) return { state: "error", label: null, parts: [] };
-  const data = s.data(i);
+  let data: Uint8Array;
+  try { data = s.data(i); } catch (e) { return { state: "failed", label: null, parts: [], text: (e as Error).message }; }
   const j = isJ1939Frame(fileId, s.ch(i), flags) ? j1939Of(splitId(s.id(i)).pgn, data, data.length) : null;
   const res = resolveFrame(fileId, s.ch(i), s.id(i), flags);
   const out = (o: DecodeOut): DecodeOut => (j ? { ...o, j } : o);
@@ -761,12 +817,13 @@ function layoutFrame(s: FrameStore, fileId: number, i: number): LayoutOut {
 
 /** `offsets`: seconds the user typed per file id; they apply only when more than one file is in the view. */
 function setView(qid: number, fileIds: number[], filter: FilterSpec, offsets: Record<number, number>, j1939: { all: boolean; chans: string[] }, hideTp: boolean): void {
+  const t0 = Date.now();
   const open = fileIds.map((id) => files.get(id)).filter((f): f is OpenFile => !!f);
   const starts = open.map((f) => f.store.fileInfo?.start?.ms ?? null);
-  const offNs = open.map((f) => (open.length > 1 && Number.isFinite(offsets[f.fileId]) ? offsets[f.fileId] * 1e9 : 0));
+  const offNs = open.map((f) => (open.length > 1 && Number.isFinite(offsets[f.fileId]) ? Math.round(offsets[f.fileId] * 1e9) : 0));
   const { shifts, byStart } = mergeShifts(starts, offNs);
   const vf: ViewFile[] = open.map((f, k) => ({ store: f.store, shift: open.length > 1 ? shifts[k] : 0 }));
-  let view: View = { n: 0, file: new Uint16Array(0), idx: new Int32Array(0) };
+  let view = new View(0, null, null);
   let error: string | undefined;
   // The name test looks each identifier up once per file and channel.
   const memo = new Map<number, boolean>();
@@ -785,13 +842,24 @@ function setView(qid: number, fileIds: number[], filter: FilterSpec, offsets: Re
   try { view = buildView(vf, filter, nameTest, { j1939: (slot, ch) => isJ(open[slot].fileId, ch), hideTp, sessName }); } catch (e) { error = (e as Error).message; }
   cur.view = view;
   post({
-    type: "view", qid, n: view.n, byStart: open.length > 1 && byStart, error, tLast: view.n ? rowTime(vf, view, view.n - 1) : null,
+    type: "view", qid, n: view.n, ms: Date.now() - t0, byStart: open.length > 1 && byStart, error, tLast: view.n ? rowTime(vf, view, view.n - 1) : null,
     slots: open.map((f, k) => ({ fileId: f.fileId, startMs: f.store.fileInfo?.start?.ms ?? null, utc: f.store.fileInfo?.start?.utc ?? false, offsetNs: offNs[k] })),
   });
 }
 
+let toldUnread = "";
+/** A frame's data bytes for a row, or null when the file can no longer be read; the page is told once. */
+function rowData(s: FrameStore, i: number): Uint8Array | null {
+  try { return s.data(i); } catch (e) {
+    const text = (e as Error).message;
+    if (text !== toldUnread) { toldUnread = text; post({ type: "failed", text }); }
+    return null;
+  }
+}
+const UNREAD = "NA (the file could not be read again)";
+
 function rowOut(r: number): RowOut {
-  const c = cur!, v = c.view, slot = v.file[r], f = c.files[slot], s = f.store, i = v.idx[r];
+  const c = cur!, v = c.view, slot = v.slot(r), f = c.files[slot], s = f.store, i = v.row(r);
   const t = rowTime(c.files, v, r);
   const dt = r > 0 ? t - rowTime(c.files, v, r - 1) : null;
   if (isSess(i)) {
@@ -813,14 +881,14 @@ function rowOut(r: number): RowOut {
   const ee = ej === undefined ? null : s.events[ej];
   const res = resolveFrame(c.fileIds[slot], s.ch(i), s.id(i), flags);
   let jn: string | null = null;
-  if (isJ1939Frame(c.fileIds[slot], s.ch(i), flags)) {
-    const d = s.data(i);
+  const d = rowData(s, i);
+  if (d && isJ1939Frame(c.fileIds[slot], s.ch(i), flags)) {
     const j = j1939Of(splitId(s.id(i)).pgn, d, d.length);
     if (j) jn = jWords(j);
   }
   return {
     r, slot, ev: false, ss: false, t, ft: s.t(i), dt, ch: s.ch(i), key: rowKey(c.files, v, r), id: s.id(i), ext: (flags & F_EXT) !== 0,
-    type: frameType(flags), dir: frameDir(flags), dlc: s.dlc(i), len: s.len(i), data: fmtBytes(s.data(i)), kind: ee ? ee.kind : "", text: ee ? ee.text : "", fields: ee?.fields ?? null,
+    type: frameType(flags), dir: frameDir(flags), dlc: s.dlc(i), len: s.len(i), data: d ? fmtBytes(d) : UNREAD, kind: ee ? ee.kind : "", text: ee ? ee.text : "", fields: ee?.fields ?? null,
     msg: res ? res.label : null, clash: res?.kind === "clash", jn,
   };
 }
@@ -833,10 +901,10 @@ function fixedRows(pos: number, expanded: Set<number>): FixedRow[] {
   for (const [key, st] of state) {
     const slot = Math.floor(key / SLOT_SPAN);
     const k = splitKey(key - slot * SLOT_SPAN);
-    const s = c.files[slot].store, i = v.idx[st.last];
+    const s = c.files[slot].store, i = v.row(st.last);
     const t = rowTime(c.files, v, st.last);
-    const data = s.data(i);
-    const prev = st.prev >= 0 ? s.data(v.idx[st.prev]) : null;
+    const data = rowData(s, i) ?? new Uint8Array(0);
+    const prev = st.prev >= 0 ? rowData(s, v.row(st.prev)) : null;
     const flags = s.flags(i);
     const res = resolveFrame(c.fileIds[slot], k.ch, k.id, flags);
     out.push({
@@ -897,7 +965,7 @@ function rowSearcher(c: NonNullable<typeof cur>, cs: CompiledSearch): (r: number
     return null;
   };
   return (r: number): string | null => {
-    const slot = v.file[r], s = c.files[slot].store, i = v.idx[r], fileId = c.fileIds[slot];
+    const slot = v.slot(r), s = c.files[slot].store, i = v.row(r), fileId = c.fileIds[slot];
     if (isSess(i)) {
       const k = sessOf(i), x = s.sessions[k];
       const complete = x.status === "complete" && !!x.data;
@@ -990,13 +1058,72 @@ async function runSearch(m: Extract<ToWorker, { type: "search" }>): Promise<void
   }
 }
 
+// ---------------------------------------------------------------- long tasks
+
+class Stopped extends Error {}
+interface Task { kind: TaskKind | null; stop: boolean; tell: boolean; job?: number }
+const pause = () => new Promise<void>((r) => setTimeout(r, 0));
+
+/**
+ * Runs steps (each gives the frames gone through) without holding up the worker: the page's other requests get
+ * through about every 80 ms, and the page is told how far it is. Throws Stopped when the task is stopped, and an error
+ * when a file it reads is closed.
+ */
+async function drive<T>(steps: Generator<number, T>, stores: FrameStore[], before: number, total: number, task: Task): Promise<T> {
+  const open = new Set([...files.values()].map((f) => f.store));
+  let last = Date.now();
+  for (;;) {
+    const r = steps.next();
+    if (r.done) return r.value;
+    if (Date.now() - last < 80) continue;
+    if (task.kind) post({ type: "busy", kind: task.kind, done: before + r.value, total, again: stores.some((s) => s.goneChunks > 0) });
+    else if (task.job !== undefined) post({ type: "progress", job: task.job, done: before + r.value, total });
+    await pause();
+    last = Date.now();
+    if (task.stop) throw new Stopped("Cancelled.");
+    if (stores.some((s) => open.has(s) && ![...files.values()].some((f) => f.store === s))) throw new Error("A log file it was reading was closed.");
+  }
+}
+
+const tasks: { task: Task; run: (t: Task) => Promise<void>; failed: (words: string) => void }[] = [];
+let pumping = false;
+
+/** Queues a long task. A newer calcTest or diag replaces an older one, whose answer the page no longer waits for. */
+function enqueue(kind: TaskKind, run: (t: Task) => Promise<void>, failed: (words: string) => void): void {
+  if (kind !== "series") stopTasks(kind, false);
+  tasks.push({ task: { kind, stop: false, tell: false }, run, failed });
+  void pump();
+}
+
+function stopTasks(kind: TaskKind, tell: boolean): void {
+  for (const x of tasks) if (x.task.kind === kind && !x.task.stop) { x.task.stop = true; x.task.tell = tell; }
+}
+
+async function pump(): Promise<void> {
+  if (pumping) return;
+  pumping = true;
+  while (tasks.length) {
+    const x = tasks[0];
+    try {
+      if (x.task.stop) throw new Stopped("Cancelled.");
+      await x.run(x.task);
+    } catch (e) {
+      if (!(e instanceof Stopped)) x.failed((e as Error).message);
+      else if (x.task.tell) x.failed("cancelled");
+    }
+    tasks.shift();
+    post({ type: "busy", kind: x.task.kind!, done: 0, total: 0, again: false });
+  }
+  pumping = false;
+}
+
 // ---------------------------------------------------------------- plots, convert, diagnostics
 
 /** Every open file with frames, placed on one time line as the trace merges files (offsets apply with several). */
 function timeline(offsets: Record<number, number>, only?: number[]): { list: OpenFile[]; shifts: number[]; tl: Timeline } {
   const list = [...files.values()].filter((f) => f.store.count > 0 || f.store.events.length > 0).filter((f) => !only || only.includes(f.fileId));
   const starts = list.map((f) => f.store.fileInfo?.start?.ms ?? null);
-  const off = list.map((f) => (list.length > 1 && Number.isFinite(offsets[f.fileId]) ? offsets[f.fileId] * 1e9 : 0));
+  const off = list.map((f) => (list.length > 1 && Number.isFinite(offsets[f.fileId]) ? Math.round(offsets[f.fileId] * 1e9) : 0));
   const { shifts, byStart } = mergeShifts(starts, off);
   let zeroMs: number | null = null, utc = false;
   if (list.length === 1) { zeroMs = starts[0]; utc = list[0].store.fileInfo?.start?.utc ?? false; }
@@ -1030,12 +1157,26 @@ function calcStatus(list: Compiled[]): CalcStatus[] {
   }));
 }
 
+/** Decodes the refs of every file they name, one pass per file. */
+async function decodeAll(sf: SignalFile[], refs: SigRef[], task: Task): Promise<SeriesOut[]> {
+  const used = sf.filter((f) => refs.some((r) => r.file === f.fileId));
+  const stores = used.map((f) => f.store as FrameStore), total = stores.reduce((n, s) => n + s.count, 0);
+  const out: SeriesOut[] = [];
+  let before = 0;
+  for (const f of used) {
+    const n = f.store.count;
+    out.push(...await drive(decodeSeriesSteps(f, refs), stores, before, total, task));
+    before += n;
+  }
+  return out;
+}
+
 /** Works out calculated signals: decodes every decoded signal they need (one pass per file), then each in order. */
-function runCalcs(names: string[], compiled: Map<string, Compiled>, sf: SignalFile[]): Map<string, CalcOut> {
+async function runCalcs(names: string[], compiled: Map<string, Compiled>, sf: SignalFile[], task: Task): Promise<Map<string, CalcOut>> {
   const need = decodedNeeds(names, compiled);
   const decoded = new Map<string, Decoded>();
   const got = new Map<SigRef, SeriesOut>();
-  for (const f of sf) for (const o of decodeSeries(f, need)) got.set(o.ref, o);
+  for (const o of await decodeAll(sf, need, task)) got.set(o.ref, o);
   for (const r of need) {
     const o = got.get(r);
     decoded.set(refKey(r), o ? { series: o.series, note: o.note, frames: o.frames } : { series: null, note: "the file is no longer open" });
@@ -1044,18 +1185,18 @@ function runCalcs(names: string[], compiled: Map<string, Compiled>, sf: SignalFi
 }
 
 /** Decodes the refs, file by file, and works out the calculated ones. */
-function seriesFor(refs: SigRef[], offsets: Record<number, number>): { out: SeriesOut[]; tl: Timeline; compiled: Map<string, Compiled> | null; calcs: Map<string, CalcOut> | null } {
+async function seriesFor(refs: SigRef[], offsets: Record<number, number>, task: Task): Promise<{ out: SeriesOut[]; tl: Timeline; compiled: Map<string, Compiled> | null; calcs: Map<string, CalcOut> | null }> {
   const { list, shifts, tl } = timeline(offsets);
   const sf = signalFiles(list, shifts);
   const out: SeriesOut[] = [];
   const byKey = new Map<SigRef, SeriesOut>();
   const plain = refs.filter((r) => !isCalcRef(r));
-  for (const f of sf) for (const o of decodeSeries(f, plain)) byKey.set(o.ref, o);
+  for (const o of await decodeAll(sf, plain, task)) byKey.set(o.ref, o);
   const calcRefs = refs.filter(isCalcRef);
   let compiled: Map<string, Compiled> | null = null, calcs: Map<string, CalcOut> | null = null;
   if (calcRefs.length) {
     compiled = compileCalcs(sf).byName;
-    calcs = runCalcs(calcRefs.map((r) => r.signal), compiled, sf);
+    calcs = await runCalcs(calcRefs.map((r) => r.signal), compiled, sf, task);
     for (const r of calcRefs) {
       const c = calcs.get(r.signal);
       const o: SeriesOut = { ref: r, series: c?.series ?? null, reordered: 0 };
@@ -1070,7 +1211,7 @@ function seriesFor(refs: SigRef[], offsets: Record<number, number>): { out: Seri
   return { out, tl, compiled, calcs };
 }
 
-function runCalcTest(m: Extract<ToWorker, { type: "calcTest" }>): CalcTestOut {
+async function runCalcTest(m: Extract<ToWorker, { type: "calcTest" }>, task: Task): Promise<CalcTestOut> {
   const { list, shifts, tl } = timeline(m.offsets);
   const sf = signalFiles(list, shifts);
   const defs = calcDefs.filter((d) => d.name.trim() !== (m.replaces ?? "").trim() && d.name.trim() !== m.def.name.trim());
@@ -1081,7 +1222,7 @@ function runCalcTest(m: Extract<ToWorker, { type: "calcTest" }>): CalcTestOut {
   const base: CalcTestOut = { name, error: c?.error ?? null, trigger: c?.trigger ? targetText(c.trigger) : "", inputs: c?.inputs.map(targetText) ?? [], n: 0, na: [], first: [], firstKnown: [], min: null, max: null, ms: 0, timeline: tl };
   if (!c || c.error) return base;
   const t0 = Date.now();
-  const out = runCalcs([name], compiled, sf).get(name)!;
+  const out = (await runCalcs([name], compiled, sf, task)).get(name)!;
   base.ms = Date.now() - t0;
   if (out.note) base.note = out.note;
   const s = out.series;
@@ -1100,8 +1241,7 @@ function runCalcTest(m: Extract<ToWorker, { type: "calcTest" }>): CalcTestOut {
 }
 
 /** Running jobs (conversion, export) that the page may cancel. */
-const jobs = new Map<number, { cancel: boolean }>();
-const pause = () => new Promise<void>((r) => setTimeout(r, 0));
+const jobs = new Map<number, Task>();
 
 /** Gathers output pieces into a Blob as they come, so the bytes leave this worker's own memory in steps. */
 class BlobSink {
@@ -1132,22 +1272,33 @@ class BlobSink {
 
 const stem = (name: string) => { const k = name.lastIndexOf("."); return k > 0 ? name.slice(0, k) : name; };
 
+/** A file saved from a log that is only partly read would look whole. */
+const STILL_READING = "A log file is still being read: try again once every file has been read. Nothing was saved.";
 async function runConvert(m: Extract<ToWorker, { type: "convert" }>): Promise<void> {
-  const job = { cancel: false };
+  const job: Task = { kind: null, stop: false, tell: true, job: m.job };
   jobs.set(m.job, job);
   try {
     const { list, shifts, tl } = timeline(m.offsets, m.fileIds);
+    const stores = list.map((f) => f.store);
     if (!list.length) throw new Error("No open file with frames was chosen.");
+    if (list.some((f) => f.status === "reading")) throw new Error(STILL_READING);
     const info = WRITERS[m.spec.format];
     const { start, zero } = outputStart(list.map((f) => ({ name: f.file.name, info: f.store.fileInfo })), tl.byStart);
     const sink = new BlobSink("application/octet-stream");
     let head: Uint8Array | undefined;
-    let last = 0;
+    let last = Date.now(), told = 0;
     const res = await convertLog(
       list.map((f, k) => ({ fileId: f.fileId, name: f.file.name, store: f.store, shift: shifts[k] })), m.spec, start,
       (b) => sink.push(b), (h) => { head = h; },
-      async (done, total) => { if (Date.now() - last > 150) { last = Date.now(); post({ type: "progress", job: m.job, done, total }); } await pause(); },
-      () => job.cancel,
+      async (done, total) => {
+        // A pause costs about 4 ms (the browser's shortest timer), so not after every batch.
+        if (Date.now() - last < 50) return;
+        if (Date.now() - told > 150) { told = Date.now(); post({ type: "progress", job: m.job, done, total }); }
+        await pause();
+        last = Date.now();
+        if (list.some((f, k) => files.get(f.fileId)?.store !== stores[k])) throw new Error("A log file it was reading was closed: nothing was saved.");
+      },
+      () => job.stop,
     );
     const name = (list.length === 1 ? stem(list[0].file.name) : "merged") + "-converted" + info.extension;
     if (res.cancelled) { post({ type: "converted", job: m.job, blob: null, name, result: { ...res, zero, format: info.label }, error: "Cancelled: nothing was saved." }); return; }
@@ -1160,8 +1311,8 @@ async function runConvert(m: Extract<ToWorker, { type: "convert" }>): Promise<vo
 }
 
 /** The export's tables, time column and the signals left out (no samples, or no longer decodable). */
-function exportTables(refs: SigRef[], spec: SigExportSpec, offsets: Record<number, number>): { tables: ExportTable[]; time: TimeSpec; series: Series[]; skipped: string[]; tl: Timeline; notes: string[]; calc: ExportMeta["calculated"]; calcFiles: number[] } {
-  const { out, tl, compiled, calcs } = seriesFor(refs, offsets);
+async function exportTables(refs: SigRef[], spec: SigExportSpec, offsets: Record<number, number>, task: Task): Promise<{ tables: ExportTable[]; time: TimeSpec; series: Series[]; skipped: string[]; tl: Timeline; notes: string[]; calc: ExportMeta["calculated"]; calcFiles: number[] }> {
+  const { out, tl, compiled, calcs } = await seriesFor(refs, offsets, task);
   const skipped: string[] = [];
   const notes: string[] = [];
   const series: Series[] = [];
@@ -1235,21 +1386,22 @@ function exportMeta(refs: SigRef[], exportedAt: string, notes: string[], calc: E
 }
 
 async function runExport(m: Extract<ToWorker, { type: "export" | "exportPlan" }>): Promise<void> {
-  const job = { cancel: false };
+  const job: Task = { kind: null, stop: false, tell: true, job: m.job };
   jobs.set(m.job, job);
   let plan: ExportPlan | null = null, skipped: string[] = [];
   try {
-    const x = exportTables(m.refs, m.spec, m.offsets);
+    const x = await exportTables(m.refs, m.spec, m.offsets, job);
     skipped = x.skipped;
     plan = planExport(x.tables, m.spec.format, x.time, { tooManyRows: m.spec.tooManyRows });
     if (m.type === "exportPlan") { post({ type: "exportPlan", job: m.job, plan, signals: x.series.length, skipped }); return; }
+    if ([...files.values()].some((f) => f.status === "reading")) throw new Error(STILL_READING);
     if (plan.problems.length) throw new Error(plan.problems.join(" "));
     const about = aboutRows(exportMeta(m.refs, m.exportedAt, x.notes, x.calc, x.calcFiles), x.tables, m.spec.layout, x.time, plan);
     const type = m.spec.format === "csv" ? "application/zip" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     const sink = new BlobSink(type);
     post({ type: "progress", job: m.job, done: 0, total: plan.totalRows });
     await pause();
-    if (job.cancel) throw new Error("Cancelled: nothing was saved.");
+    if (job.stop) throw new Error("Cancelled: nothing was saved.");
     if (m.spec.format === "csv") writeCsvZip(x.tables, x.time, about, (c) => sink.push(c), { bom: true });
     else writeXlsx(x.tables, plan, x.time, about, (c) => sink.push(c));
     const base = x.tl.files.length === 1 ? stem(x.tl.files[0].name) : "signals";
@@ -1263,11 +1415,16 @@ async function runExport(m: Extract<ToWorker, { type: "export" | "exportPlan" }>
   }
 }
 
-function runDiag(m: Extract<ToWorker, { type: "diag" }>): void {
+async function runDiag(m: Extract<ToWorker, { type: "diag" }>, task: Task): Promise<void> {
   const { list, shifts, tl } = timeline(m.offsets, m.fileIds);
   const jset = new Set(m.j1939.chans);
   const o = m.opts;
-  const out: FileDiag[] = list.map((f, k) => diagnose(f.fileId, f.file.name, shifts[k], f.store, {
+  const out: FileDiag[] = [];
+  const stores = list.map((f) => f.store), total = 2 * stores.reduce((n, s) => n + s.count, 0);
+  let before = 0;
+  for (const [k, f] of list.entries()) {
+    const n = f.store.count;
+    out.push(await drive(diagnoseSteps(f.fileId, f.file.name, shifts[k], f.store, {
     dm1GapNs: o.dm1GapS * 1e9, cycleMultiple: o.cycleMultiple, gapNs: o.gapS === null ? null : o.gapS * 1e9, userOverCycle: o.userOverCycle,
     bitRate: o.bitRate, resolutionNs: f.store.fileInfo?.resolutionNs ?? 0,
     isJ: (ch) => m.j1939.all || jset.has(`${f.fileId}:${ch}`),
@@ -1277,24 +1434,30 @@ function runDiag(m: Extract<ToWorker, { type: "diag" }>): void {
       if (!r) return null;
       return r.kind === "one" ? r.party.msg : r.kind === "both" ? r.parties[0].msg : r.clash.parties[0].msg;
     },
-  }));
+    }), stores, before, total, task));
+    before += 2 * n;
+  }
   const names = spnNames([...dbs.values()].filter((d) => d.db).map((d) => d.db!));
   post({ type: "diag", qid: m.qid, files: out, spn: [...names.entries()], timeline: tl });
 }
 
 self.onmessage = (ev: MessageEvent<ToWorker>) => {
-  const m = ev.data;
+  // For example a file that was moved, so that the bytes asked for can't be read again.
+  try { handle(ev.data); } catch (e) { post({ type: "failed", text: (e as Error).message }); }
+};
+
+function handle(m: ToWorker): void {
   switch (m.type) {
     case "open": {
       let detected: FormatId | null = null;
-      const f: OpenFile = { fileId: m.fileId, file: m.file, ...newStore(), format: null, detected, status: "reading", message: "", bytesRead: 0, cancel: false, lastSent: 0, sha256: "" };
+      const f: OpenFile = { fileId: m.fileId, file: m.file, ...newStore(), format: null, detected, status: "reading", message: "", bytesRead: 0, cancel: false, lastSent: 0, sha256: "", queued: false };
       files.set(m.fileId, f);
+      budget.keepFor(files.size);
       m.file.slice(0, 4096).arrayBuffer().then((buf) => {
         try { detected = detectFormat(new Uint8Array(buf), m.file.name); } catch { detected = null; }
         f.detected = detected;
         f.format = m.format ?? detected;
-        void hashFile(f);
-        return read(f);
+        queueRead(f);
       }).catch((e) => { f.status = "error"; f.message = `The file could not be read: ${(e as Error).message}`; send(f); });
       break;
     }
@@ -1306,12 +1469,14 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
       f.format = m.format;
       f.cancel = false;
       if (cur?.fileIds.includes(f.fileId)) cur = null;
-      void read(f);
+      queueRead(f);
       break;
     }
     case "cancel": {
       const f = files.get(m.fileId);
-      if (f) f.cancel = true;
+      if (!f) break;
+      f.cancel = true;
+      if (f.queued) { f.queued = false; f.status = "cancelled"; f.message = "Reading was cancelled before it began."; send(f); }
       break;
     }
     case "remove": {
@@ -1320,6 +1485,7 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
       f.cancel = true;
       f.store.release();
       files.delete(m.fileId);
+      budget.keepFor(files.size);
       if (cur?.fileIds.includes(m.fileId)) cur = null;
       post({ type: "removed", fileId: m.fileId, budgetUsed: budget.used });
       channelsMaybeChanged();
@@ -1327,6 +1493,7 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
     }
     case "budget":
       budget.limit = m.bytes;
+      budget.makeRoom(0);
       for (const f of files.values()) send(f);
       break;
     case "view":
@@ -1368,7 +1535,7 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
     case "decode":
     case "layout": {
       if (!cur || cur.qid !== m.qid || m.r < 0 || m.r >= cur.view.n) break;
-      const slot = cur.view.file[m.r], i = cur.view.idx[m.r], s = cur.files[slot].store, fileId = cur.fileIds[slot];
+      const slot = cur.view.slot(m.r), i = cur.view.row(m.r), s = cur.files[slot].store, fileId = cur.fileIds[slot];
       if (m.type === "decode") post({ type: "decoded", qid: m.qid, r: m.r, out: isSess(i) ? decodeSession(s, fileId, sessOf(i)) : i < 0 ? { state: "error", label: null, parts: [] } : decodeFrame(s, fileId, i) });
       else if (i >= 0) post({ type: "layout", qid: m.qid, r: m.r, out: layoutFrame(s, fileId, i) });
       break;
@@ -1431,32 +1598,34 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
     case "calcDefs":
       calcDefs = m.defs;
       break;
-    case "calcTest": {
-      let out: CalcTestOut;
-      try { out = runCalcTest(m); } catch (e) {
-        out = { name: m.def.name, error: { message: `The working out stopped: ${(e as Error).message}`, where: "formula" }, trigger: "", inputs: [], n: 0, na: [], first: [], firstKnown: [], min: null, max: null, ms: 0, timeline: timeline(m.offsets).tl };
-      }
-      post({ type: "calcTest", qid: m.qid, out });
+    case "calcTest":
+      enqueue("calcTest", async (task) => post({ type: "calcTest", qid: m.qid, out: await runCalcTest(m, task) }), (words) => post({
+        type: "calcTest", qid: m.qid,
+        out: { name: m.def.name, error: { message: `The working out stopped: ${words}`, where: "formula" }, trigger: "", inputs: [], n: 0, na: [], first: [], firstKnown: [], min: null, max: null, ms: 0, timeline: timeline(m.offsets).tl },
+      }));
       break;
-    }
-    case "series": {
-      const { out, tl } = seriesFor(m.refs, m.offsets);
-      const transfer: ArrayBuffer[] = [];
-      const list = out.map((o) => {
-        let pyr: Pyramid | null = null;
-        if (o.series) {
-          // The plot's lowest/highest index is built here, next to the decoding, so the page's first draw is quick.
-          if (o.series.v.length >= PYRAMID_FROM) {
-            pyr = buildPyramid(o.series.v);
-            for (const L of pyr.levels) transfer.push(L.lo.buffer as ArrayBuffer, L.hi.buffer as ArrayBuffer, L.nan.buffer as ArrayBuffer);
+    case "series":
+      enqueue("series", async (task) => {
+        const { out, tl } = await seriesFor(m.refs, m.offsets, task);
+        const transfer: ArrayBuffer[] = [];
+        const list = out.map((o) => {
+          let pyr: Pyramid | null = null;
+          if (o.series) {
+            // The plot's lowest/highest index is built here, next to the decoding, so the page's first draw is quick.
+            if (o.series.v.length >= PYRAMID_FROM) {
+              pyr = buildPyramid(o.series.v);
+              for (const L of pyr.levels) transfer.push(L.lo.buffer as ArrayBuffer, L.hi.buffer as ArrayBuffer, L.nan.buffer as ArrayBuffer);
+            }
+            transfer.push(o.series.t.buffer as ArrayBuffer, o.series.v.buffer as ArrayBuffer);
           }
-          transfer.push(o.series.t.buffer as ArrayBuffer, o.series.v.buffer as ArrayBuffer);
-        }
-        return { ...o, pyr };
-      });
-      (self as unknown as Worker).postMessage({ type: "series", qid: m.qid, out: list, timeline: tl } as FromWorker, transfer);
+          return { ...o, pyr };
+        });
+        (self as unknown as Worker).postMessage({ type: "series", qid: m.qid, out: list, timeline: tl } as FromWorker, transfer);
+      }, (words) => post({ type: "series", qid: m.qid, out: m.refs.map((ref) => ({ ref, series: null, reordered: 0, note: `not decoded: ${words}`, pyr: null })), timeline: timeline(m.offsets).tl }));
       break;
-    }
+    case "stop":
+      stopTasks(m.kind, m.tell);
+      break;
     case "convert":
       void runConvert(m);
       break;
@@ -1466,11 +1635,11 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
       break;
     case "cancelJob": {
       const j = jobs.get(m.job);
-      if (j) j.cancel = true;
+      if (j) j.stop = true;
       break;
     }
     case "diag":
-      try { runDiag(m); } catch (e) { post({ type: "diag", qid: m.qid, files: [], spn: [], timeline: timeline(m.offsets).tl, error: (e as Error).message }); }
+      enqueue("diag", (task) => runDiag(m, task), (words) => post({ type: "diag", qid: m.qid, files: [], spn: [], timeline: timeline(m.offsets).tl, error: words }));
       break;
     case "dbConfig":
       dbAssign = m.assign;
@@ -1480,6 +1649,6 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
       rebuildDbSet();
       break;
   }
-};
+}
 
 post({ type: "formats", list: FORMATS.map((f) => ({ id: f.id, label: f.label })), budget: budget.limit });

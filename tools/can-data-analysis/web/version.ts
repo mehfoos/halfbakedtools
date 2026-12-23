@@ -1,2 +1,2 @@
 // The tool's version, written into the record of what was done that goes with every export (export.ts aboutRows).
-export const TOOL_VERSION = "0.8.0 (2026-12-22)";
+export const TOOL_VERSION = "0.9.0 (2026-12-23)";

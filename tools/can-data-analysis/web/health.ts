@@ -50,6 +50,7 @@ import type { LogEvent } from "./frames.ts";
 import type { DbMessage } from "./dbtypes.ts";
 import type { TpSession } from "./j1939types.ts";
 import { splitId } from "./j1939.ts";
+import { runSteps, STEP_FRAMES } from "./signals.ts";
 
 /** What health needs from the frame store (FrameStore has all of it). */
 export interface HealthFrames {
@@ -91,6 +92,8 @@ export interface HealthOptions {
   findMessage?: ((ch: number, id: number, ext: boolean) => DbMessage | null) | null;
   /** Channels read as J1939: their 29-bit frames also get rows per PGN and source address. */
   j1939Channels?: ReadonlySet<number>;
+  /** Only the first so many frames; none given: all there are at the start. */
+  count?: number;
   /** Transport sessions (FrameStore.sessions). */
   sessions?: readonly TpSession[];
   /** Bit rate in bit/s, the same for every channel or per channel. */
@@ -202,7 +205,10 @@ export function statsLoad(e: LogEvent): { value: string; percent: number | null 
   return null;
 }
 
-export function computeHealth(src: HealthFrames, opts: HealthOptions = {}): Health {
+export function computeHealth(src: HealthFrames, opts: HealthOptions = {}): Health { return runSteps(computeHealthSteps(src, opts)); }
+
+/** The same in steps, each giving the source's frames plus the number gone through (the second pass of diag.ts). */
+export function* computeHealthSteps(src: HealthFrames, opts: HealthOptions = {}): Generator<number, Health> {
   const mult = opts.cycleMultiple ?? DEFAULT_CYCLE_MULTIPLE;
   const userGap = opts.gapNs && opts.gapNs > 0 ? opts.gapNs : null;
   const find = opts.findMessage ?? null;
@@ -264,8 +270,24 @@ export function computeHealth(src: HealthFrames, opts: HealthOptions = {}): Heal
     }
   };
 
+  // The rows an identifier feeds, found once per identifier: by channel, size and identifier.
+  const feeds = new Map<number, { id: RowWork; pgn: RowWork | null }>();
+  const feedOf = (key: number, ch: number, id: number, ext: boolean, t: number) => {
+    const own = newRow(`${ch}:${ext ? "x" : "s"}:${id}`, "id", ch, id, ext, t);
+    let pgn: RowWork | null = null;
+    if (ext && j1939.has(ch)) {
+      const j = splitId(id), kp = `${ch}:p:${j.pgn}:${j.sa}`;
+      pgn = rows.get(kp) ?? newRow(kp, "pgn-sa", ch, id, ext, t);
+    }
+    const f = { id: own, pgn };
+    feeds.set(key, f);
+    return f;
+  };
+
   let logFirst = Infinity, logLast = -Infinity;
-  for (let i = 0; i < src.count; i++) {
+  const count = opts.count ?? src.count;
+  for (let i = 0; i < count; i++) {
+    if (i > 0 && i % STEP_FRAMES === 0) yield count + i;
     const t = src.t(i), id = src.id(i), ch = src.ch(i), flags = src.flags(i), len = src.len(i);
     if (t < logFirst) logFirst = t;
     if (t > logLast) logLast = t;
@@ -273,13 +295,10 @@ export function computeHealth(src: HealthFrames, opts: HealthOptions = {}): Heal
     if (!lw) loads.set(ch, (lw = { n: 0, bits: 0, firstBits: 0, lastBits: 0, firstT: 0, lastT: 0, unordered: false, fd: 0, err: 0, win: new Map() }));
     if (flags & F_ERR) { errorFrames.set(ch, (errorFrames.get(ch) ?? 0) + 1); lw.err++; continue; }
     const ext = (flags & F_EXT) !== 0;
-    const kid = `${ch}:${ext ? "x" : "s"}:${id}`;
-    step(rows.get(kid) ?? newRow(kid, "id", ch, id, ext, t), i, t, id, flags, len);
-    if (ext && j1939.has(ch)) {
-      const j = splitId(id);
-      const kp = `${ch}:p:${j.pgn}:${j.sa}`;
-      step(rows.get(kp) ?? newRow(kp, "pgn-sa", ch, id, ext, t), i, t, id, flags, len);
-    }
+    const key = (ch * 2 + (ext ? 1 : 0)) * 2 ** 32 + id;
+    const to = feeds.get(key) ?? feedOf(key, ch, id, ext, t);
+    step(to.id, i, t, id, flags, len);
+    if (to.pgn) step(to.pgn, i, t, id, flags, len);
     // Bus load.
     if (flags & F_FD) { lw.fd++; continue; }
     const bits = classicFrameBits(ext, (flags & F_RTR) !== 0, len);

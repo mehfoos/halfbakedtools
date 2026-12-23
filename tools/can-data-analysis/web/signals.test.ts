@@ -1,11 +1,12 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { catalogue, decodeSeries, sessionFields, msgLabel } from "./signals.ts";
+import { catalogue, decodeSeries, decodeSeriesSteps, sessionFields, msgLabel } from "./signals.ts";
 import type { SignalFile, SigRef } from "./signals.ts";
 import { parseDbc } from "./dbc.ts";
 import { buildDbSet, dbKey, emptyChoices } from "./dbset.ts";
 import type { MatchMode } from "./dbset.ts";
 import { FrameStore } from "./store.ts";
+import { diagnoseSteps } from "./diag.ts";
 import { F_EXT, F_RTR } from "./frames.ts";
 
 // Hand-typed DBC: one 11-bit message with a scaled value-table signal and a multiplexed pair, one J1939 message.
@@ -104,4 +105,29 @@ test("decodeSeries: whole-identifier matching gives no J1939 sender split; backw
   assert.deepEqual([...r.series!.v], [15, 30, 20, 25]);
   assert.equal(r.reordered, 3);
   assert.deepEqual([...r.frames!], [0, 6, 1, 3]); // frame numbers move with their samples
+});
+
+// Found by the independent check of 23 December 2026: frames and sessions can arrive between the steps of long work
+// while a file is still being read.
+test("steps: sessions put into the middle of the list while the work pauses change nothing", () => {
+  const { file, store } = setup("pgn");
+  for (let i = 0; i < 70000; i++) store.frame(1e9 + i * 1e5, 0x0CF00400, 1, F_EXT, 8, new Uint8Array(8), 0, 8);
+  const session = (k: number, after: number) => store.addSession({
+    ch: 1, sa: 0, da: 255, pgn: 0xF004, kind: "bam", size: 9, packets: 2, start: k, end: k, status: "complete",
+    data: Uint8Array.from([0, 0, 0, k * 8, 0, 0, 0, 0, 0]), frames: [after - 1, after],
+  } as Parameters<FrameStore["addSession"]>[0]);
+  for (let k = 0; k < 10; k++) session(k, 100 + 100 * k);
+  const ref: SigRef = { file: 1, ch: 1, pid: catalogue([file]).messages.find((m) => m.msgName === "EEC1" && m.sa === 0)!.pid, sa: 0, id: null, ext: true, signal: "Rpm" };
+  const whole = decodeSeries(file, [ref])[0].series!;
+  const opts = { channels: [1], isJ: () => true, dm1GapNs: 5e9, cycleMultiple: 2 };
+  const steps = decodeSeriesSteps(file, [ref]), diag = diagnoseSteps(1, "x", 0, store, opts);
+  const n = store.count;
+  let a = steps.next(), d = diag.next();
+  assert.ok(!a.done && !d.done);
+  session(15, 50);
+  store.frame(9e9, 0x0CF00400, 1, F_EXT, 8, new Uint8Array(8), 0, 8);
+  while (!a.done) a = steps.next();
+  while (!d.done) { assert.ok(d.value <= 2 * n); d = diag.next(); }
+  assert.deepEqual([...a.value[0].series!.v], [...whole.v]);
+  assert.equal(d.value.health.rows.filter((r) => r.kind === "id").reduce((x, r) => x + r.count, 0), n);
 });

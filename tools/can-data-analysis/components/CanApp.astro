@@ -37,6 +37,9 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
   </div>
 </div>
 
+<div class="busybar can-wide sans small" id="busy" role="status" hidden><span id="busyText"></span> <button type="button" class="small" id="busyCancel">Cancel</button></div>
+<div class="notice bad busybar can-wide sans small" id="failNote" role="alert" hidden><span id="failText"></span> <button type="button" class="small" id="failClose">Close</button></div>
+
 <section class="panel can-wide" id="setupPanel" role="tabpanel" aria-labelledby="tab-setup">
   <div class="setupgrid">
 <section class="panel" id="filesPanel" aria-labelledby="filesH">
@@ -48,12 +51,21 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
   </div>
   <div class="listbar" id="fileListBar" hidden><button type="button" class="ibtn" data-all="collapse" data-list="fileList" aria-label="Collapse every file" data-tip="Collapse every file"><Fragment set:html={I("collapseAll")} /></button><button type="button" class="ibtn" data-all="expand" data-list="fileList" aria-label="Expand every file" data-tip="Expand every file"><Fragment set:html={I("expandAll")} /></button></div>
   <ul class="files" id="fileList" aria-live="polite"></ul>
+  <details id="alignBox" hidden>
+    <summary>Line up files <span class="summary-note" id="alignNote"></span></summary>
+    <div class="details-body sans small">
+      <div class="tablewrap" id="alignTable"></div>
+      <p><strong>On an event both files recorded:</strong> in the Trace tab, select its row in one file and press "Line up another file with this row…" under the trace; then select the same event in the other file and press "Same moment as the reference". The second file's offset is worked out from the two times. Clocks that run at different speeds still drift apart away from that event.</p>
+      <p><button type="button" id="alignChain">Place files one after another</button> <span id="alignChainNote"></span></p>
+      <p><button type="button" id="alignClear">Set every offset to 0</button></p>
+    </div>
+  </details>
   <p class="memline" id="memLine"></p>
   <details id="memory">
     <summary>Memory <span class="summary-note" id="memNote">Budget {budgetMb} MB</span></summary>
     <div class="details-body sans small">
       <p><label>Memory budget for frames (MB): <input id="budget" type="number" min="16" step="16" value={budgetMb} /></label></p>
-      <p>Frames from all open files are kept in this much memory, about 21 bytes per frame plus its data bytes. When the next frames would need more, reading stops, the frames read so far are kept and shown, and the file's entry says where it stopped. A new budget applies to files opened or read again after the change. Reading the rest of a large file on demand comes in a later version.</p>
+      <p>Frames from all open files are kept in this much memory: about 6 bytes per frame plus its data bytes, so about 14 bytes for an ordinary 8-byte frame, and 1024 MB for about 75 million of them. When that is full, the data bytes used longest ago are let go and read from the file again when something needs them, which is slower (plots, exports and searches in the data then go through the file). Only when the rest does not fit either does reading stop; the frames read so far are kept and shown, and the file's entry says where it stopped. Nothing is stored on this device. Lists of rows and plotted signals come on top of the budget.</p>
     </div>
   </details>
   </div>
@@ -297,6 +309,7 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
       </div>
     </div>
   </div>
+  <p class="notice sans small" id="alignBar" role="status" hidden></p>
   <div class="detail" id="detail" aria-live="polite"><p class="muted">Select a row to see all of it here.</p></div>
   <div class="layout" id="layoutBox" aria-labelledby="layoutH" role="region" hidden></div>
   <details id="claims" class="claims" hidden>

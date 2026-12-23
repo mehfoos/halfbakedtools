@@ -706,6 +706,9 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
     stale = false;
     requestCatalogue();
     const sigs = allSigs();
+    // Decoding still under way would be out of date.
+    if (waiting.size) app.send({ type: "stop", kind: "series", tell: false });
+    waiting.clear();
     if (sigs.length) request(sigs);
   }
 

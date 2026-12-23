@@ -101,20 +101,25 @@ test("store: the memory budget stops the store and says where", () => {
   assert.equal(s.full, true);
   assert.equal(s.count, 8);
   assert.deepEqual(s.stoppedAt, { t: 7e6, frames: 8 });
+  for (let i = 0; i < 8; i++) assert.equal(s.data(i).length, 8, "without the file to read again, no bytes are let go");
   // Removing the file gives its memory back.
   s.release();
   assert.equal(budget.used, 0);
 });
 
 test("store: two stores share one budget", () => {
+  // Room for the two packed chunks of the first store and one chunk being filled, not for a second one.
   const budget = new Budget(3 * (2 * FRAME_BYTES + 2 * 8));
   const a = new FrameStore({ chunkFrames: 2, budget });
   const b = new FrameStore({ chunkFrames: 2, budget });
   for (let i = 0; i < 4; i++) a.frame(i, 1, 1, 0, 0, bytes(), 0, 0);
-  for (let i = 0; i < 4; i++) b.frame(i, 1, 1, 0, 0, bytes(), 0, 0);
+  assert.equal(budget.used, a.bytes);
+  for (let i = 0; i < 40; i++) b.frame(i, 1, 1, 0, 0, bytes(), 0, 0);
   assert.equal(a.full, false);
   assert.equal(b.full, true);
-  assert.equal(b.count, 2);
+  assert.ok(b.count >= 2 && b.count < 40);
+  assert.equal(budget.used, a.bytes + b.bytes);
+  assert.ok(budget.used <= budget.limit);
 });
 
 // A fake reader: one frame per text line "t id", any split of the input.
@@ -161,12 +166,13 @@ test("readBlob: cancelling stops between pieces; a full budget stops reading", a
   assert.equal(out, "cancelled");
   assert.ok(s.count > 0 && s.count < 100);
 
-  const budget = new Budget(2 * (8 * FRAME_BYTES + 8 * 8));
+  const budget = new Budget(3 * (8 * FRAME_BYTES + 8 * 8));
   const s2 = new FrameStore({ chunkFrames: 8, budget });
   let read = 0;
   const out2 = await readBlob(new Blob([text]), fakeReader, s2, { piece: 50, onProgress: (b) => (read = b) });
   assert.equal(out2, "budget");
-  assert.equal(s2.count, 16);
+  assert.ok(s2.count >= 16 && s2.count < 100);
+  for (let i = 0; i < s2.count; i++) assert.equal(s2.t(i), i);
   assert.ok(read < text.length, "stopped before the end of the file");
 });
 

@@ -5,7 +5,7 @@
 // The Databases and Channels panels and the clash dialog are in ui-db.ts, the Project panel in ui-project.ts, the
 // J1939 parts of the trace (fields, sessions, DM1/DM2, address claims) in ui-j1939.ts.
 import CanWorker from "./worker.ts?worker&inline";
-import type { ToWorker, FromWorker, FileSummary, RowOut, FixedRow, DecodeOut, LayoutOut, DbSummary, ChanReport } from "./worker.ts";
+import type { ToWorker, FromWorker, FileSummary, RowOut, FixedRow, DecodeOut, LayoutOut, DbSummary, ChanReport, TaskKind } from "./worker.ts";
 import type { FormatId } from "./frames.ts";
 import type { FilterSpec, FrameType, Dir } from "./trace.ts";
 import { defaultFilter, parseIdRules, parseNumRules, fmtId, fmtSeconds, fmtDateTime, fmtBytes, fmtPhys, fmtPhysFull, TYPE_WORD, MAX_VIEW_FILES } from "./trace.ts";
@@ -17,6 +17,7 @@ import { initProjectPanel } from "./ui-project.ts";
 import { initPlots } from "./ui-plots.ts";
 import { initConvert } from "./ui-convert.ts";
 import { initDiag } from "./ui-diag.ts";
+import { initAlign } from "./ui-align.ts";
 import { setCatalogue, timelineOf } from "./ui-signals.ts";
 import { initCalc } from "./ui-calc.ts";
 import type { CalcUi } from "./ui-calc.ts";
@@ -202,8 +203,18 @@ function fileUpdate(s: FileSummary): void {
   q(".fpct").textContent = `Reading: ${s.size ? Math.floor((100 * s.bytesRead) / s.size) : 100}%, ${nf(s.frames)} frames`;
   const st = q(".status");
   let msg = s.message;
-  if (s.status === "budget" && s.stoppedAt) msg = `Stopped at ${fmtSeconds(s.stoppedAt.t)} s, ${nf(s.stoppedAt.frames)} frames: the memory budget is full. The rest of the file was not read; the frames read are shown. A larger budget is under Memory below.`;
+  if (s.status === "budget" && s.stoppedAt) msg = `Stopped at ${fmtSeconds(s.stoppedAt.t)} s, ${nf(s.stoppedAt.frames)} frames: the memory budget is full. The rest of the file was not read; the frames read are shown.`;
   st.textContent = msg;
+  if (s.status === "budget" && s.needBytes && s.format) {
+    // Once other files are closed the same budget may do, so it is never set lower than it is.
+    const need = Math.max(s.needBytes, budgetLimit), format = s.format;
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "small";
+    b.textContent = `Read it again with a budget of ${mb(need)} MB`;
+    b.addEventListener("click", () => { setBudget(need); send({ type: "reread", fileId: s.fileId, format }); });
+    st.append(` The whole file needs a budget of about ${mb(need)} MB. If this device has less memory free than that, the page may stop working. `, b);
+  }
   st.className = `status${msg ? (s.status === "error" || s.status === "budget" ? " notice bad" : " notice") : ""}`;
 
   const facts: [string, string][] = [];
@@ -222,7 +233,7 @@ function fileUpdate(s: FileSummary): void {
   if (s.status !== "reading") facts.push(["Error records", s.errorFrames || errEvents ? `${nf(s.errorFrames)} error frames, ${nf(errEvents)} error events` : "This file holds no error records. That does not mean the bus had no errors: many loggers do not record them."]);
   if (s.backwards) facts.push(["Time order", `${nf(s.backwards)} frames have an earlier time than the frame before them. The trace keeps the file's order.`]);
   facts.push(...fileJ1939Facts(s));
-  facts.push(["Memory", size(s.bytes)]);
+  facts.push(["Memory", size(s.bytes) + (s.gone ? `. The data bytes of ${nf(s.gone)} of the file's ${nf(s.chunks)} parts do not fit in the budget: they are read from the file again when needed, so keep the file where it is` : "")]);
   q(".facts").innerHTML = facts.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
 
   const skipKey = `${s.skippedTotal}/${s.j1939.orphans}`;
@@ -255,6 +266,13 @@ function fileUpdate(s: FileSummary): void {
   if (framesChanged) filesChanged(s.status !== "reading");
   if (s.status !== "reading" && (!before || before.status !== s.status || before.frames !== s.frames)) { viewsChanged(); if (before?.status !== s.status) projectPanel.update(); }
   updateClaims();
+}
+
+/** Sets the memory budget, as if typed under Memory. */
+function setBudget(bytes: number): void {
+  const b = $("budget") as HTMLInputElement;
+  b.value = String(Math.ceil(bytes / (1024 * 1024)));
+  b.dispatchEvent(new Event("change"));
 }
 
 function updateMemLine(): void {
@@ -311,6 +329,7 @@ function viewFileIds(): number[] {
 }
 
 let refreshTimer = 0, lastRefresh = 0;
+let viewCost = 0;       // ms the last view took: while files are read, views take at most about a tenth of the time
 let viewChosen = false; // until the visitor picks a file to show, the trace shows all files
 function filesChanged(now: boolean): void {
   // File choice list and channel filter.
@@ -322,12 +341,31 @@ function filesChanged(now: boolean): void {
   else if (viewChosen && [...sel.options].some((o) => o.value === old)) sel.value = old;
   setReady(ready.length > 0);
   for (const u of fileUis.values()) u.q(".foffset").hidden = ready.length < 2;
+  align.update();
   updateChannelFilter();
   updateMemLine();
   clearTimeout(refreshTimer);
-  const wait = now ? 30 : Math.max(30, 1500 - (Date.now() - lastRefresh));
+  const wait = now ? 30 : Math.max(30, Math.max(1500, 10 * viewCost) - (Date.now() - lastRefresh));
   refreshTimer = window.setTimeout(() => { refreshTimer = 0; refreshView(); }, wait);
 }
+
+const align = initAlign({
+  files: () => [...fileUis.values()].filter((u) => u.s && (u.s.frames > 0 || u.s.events.length > 0)).map((u) => ({
+    id: u.id, name: u.file.name, startMs: u.s!.info?.start?.ms ?? null, utc: u.s!.info?.start?.utc ?? false, tMin: u.s!.tMin, tMax: u.s!.tMax,
+    offset: u.offset, reading: u.s!.status === "reading", whole: u.s!.status === "done",
+  })),
+  setOffsets: (m) => {
+    for (const [id, v] of m) {
+      const u = fileUis.get(id);
+      if (!u) continue;
+      u.offset = v;
+      (u.q(".foff") as HTMLInputElement).value = String(v);
+    }
+    filesChanged(true);
+    viewsChanged();
+  },
+  redraw: () => showDetail(),
+});
 
 function updateChannelFilter(): void {
   const box = $("fChannels");
@@ -510,14 +548,14 @@ function updateTzNote(): void {
   const mixed = slots.length > 1 && known.some((s) => s.utc) && known.some((s) => !s.utc);
   const el = $("tzNote");
   el.hidden = !mixed;
-  if (mixed) el.textContent = "These files recorded their start times differently: ASC, TRC and BLF files give the local clock time with no time zone, while candump gives UTC. When they are merged, files may be out by the time-zone difference. Use \"Time offset (s)\" for each file in the Files panel to line them up by hand.";
+  if (mixed) el.textContent = "These files recorded their start times differently: ASC, TRC and BLF files give the local clock time with no time zone, while candump gives UTC. When they are merged, files may be out by the time-zone difference. To correct that, pick the same event in two files (select a row, then \"Line up another file with this row…\" under the trace), or type a \"Time offset (s)\" for a file in the Files panel.";
 }
 
 function setCount(): void {
   updateTzNote();
   grid.setAttribute("aria-rowcount", String(listCount() + 1));
   const merged = slots.length > 1;
-  const mergeNote = merged ? (byStart ? " Files are lined up by the start time each file states." : " Not every file states a start time, so each file's own time zero is used; times between files may not line up.") : "";
+  const mergeNote = merged ? (byStart ? " Files are lined up by the start time each file states." : " Not every file states a start time, so each file's own time zero is used; times between files may not line up.") + (slots.some((s) => s.offsetNs !== 0) ? " The time offsets you set are added." : "") : "";
   const filtered = filterActive() ? " after filters" : "";
   $("countLine").textContent = mode === "chrono"
     ? `${nf(viewN)} rows${filtered}.${mergeNote}`
@@ -775,13 +813,16 @@ function showDetail(): void {
     traceMark(slots[row.slot] ? { fileId: slots[row.slot].fileId, ft: row.ft } : null);
     const s = slots[row.slot];
     const abs = s && s.startMs !== null ? fmtDateTime(s.startMs, row.ft + s.offsetNs, s.utc) : "NA (the file gives no start time)";
+    const buttons = s ? align.buttons(s.fileId) : "";
+    const lineUp = buttons ? `<p>${buttons}</p>` : "";
     const head = `<p><strong>Row ${nf(sel + 1)} of ${nf(viewN)}</strong>${slots.length > 1 ? `, ${fileName(row.slot)}` : ""}: ${fmtSeconds(row.t)} s from start; ${esc(abs)}; ${row.dt === null ? "first row" : `${fmtSeconds(row.dt)} s after the row before`}.</p>`;
-    if (row.ss && row.sess) { d.innerHTML = head + sessDetail(row.sess, row.msg, row.clash) + `<p class="small muted">Expand the row (Enter) to see its frames${row.sess.status === "complete" ? ", its signals and its full bytes" : ""}.</p>`; followLayout(-1); return; }
+    if (row.ss && row.sess) { d.innerHTML = head + sessDetail(row.sess, row.msg, row.clash) + `<p class="small muted">Expand the row (Enter) to see its frames${row.sess.status === "complete" ? ", its signals and its full bytes" : ""}.</p>` + lineUp; followLayout(-1); return; }
     d.innerHTML = row.ev
       ? `${head}<p>Event (${esc(EVENT_WORD[row.kind] ?? row.kind)}), channel ${row.ch ?? "NA"}: <code>${esc(row.text)}</code></p>`
       : row.type === "error"
         ? `${head}<p>Channel ${row.ch}, ${typeWord(row.type)}, direction ${dirWord(row.dir)}.</p>${row.text ? `<p><code>${esc(row.text)}</code></p>` : `<p class="muted">The file gives no details for this error frame.</p>`}${row.fields ? `<dl class="facts">${Object.entries(row.fields).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(String(v))}</dd>`).join("")}</dl>` : ""}`
         : `${head}<p>Channel ${row.ch}, ${row.type === "error" ? "no identifier (error frame)" : `identifier ${fmtId(row.id, row.ext)} (${row.ext ? "29" : "11"}-bit)`}${row.clash ? `, databases define it differently (${esc(row.msg ?? "")}): nothing decoded until you choose` : row.msg ? `, message ${esc(row.msg)}` : ""}${jDetail(row)}, ${typeWord(row.type)}, direction ${dirWord(row.dir)}, length code ${row.dlc < 0 ? "NA (not in the file)" : row.dlc}, ${row.len} data bytes${row.len ? `: <code>${row.data}</code>` : ""}.</p>${detailButtons(sel)}`;
+    if (lineUp) d.insertAdjacentHTML("beforeend", lineUp);
     followLayout(row.ev || row.type === "error" ? -1 : sel);
   } else {
     const x = fixedRows[fixedSel];
@@ -1337,6 +1378,7 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       break;
     case "view":
       if (m.qid !== qid) break;
+      viewCost = m.ms;
       viewN = m.n;
       slots = m.slots;
       byStart = m.byStart;
@@ -1446,6 +1488,13 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       calc.onMessage(m);
       for (const fn of catWaiters.splice(0)) fn();
       break;
+    case "busy":
+      showBusy(m);
+      break;
+    case "failed":
+      $("failText").textContent = m.text;
+      $("failNote").hidden = false;
+      break;
     default:
       plots.onMessage(m);
       convert.onMessage(m);
@@ -1458,6 +1507,18 @@ worker.addEventListener("error", (e) => {
 });
 
 // ---------------------------------------------------------------- controls
+
+// Long work in the background (worker.ts, "Long tasks"): what runs, how far it is, and Cancel, whatever tab is open.
+const BUSY_WORDS: Record<TaskKind, string> = { series: "Decoding signals", calcTest: "Working out the calculated signal", diag: "Computing diagnostics" };
+let busyKind: TaskKind | null = null;
+function showBusy(m: Extract<FromWorker, { type: "busy" }>): void {
+  busyKind = m.total ? m.kind : null;
+  $("busy").hidden = busyKind === null;
+  if (busyKind === null) return;
+  $("busyText").textContent = `${BUSY_WORDS[m.kind]}: ${Math.floor((100 * m.done) / m.total)}%${m.again ? " (reading the log file again, as it is larger than the memory budget)" : ""}`;
+}
+$("busyCancel").addEventListener("click", () => { if (busyKind) send({ type: "stop", kind: busyKind, tell: true }); });
+$("failClose").addEventListener("click", () => { $("failNote").hidden = true; });
 
 const drop = $("drop");
 $("pick").addEventListener("change", (e) => {
@@ -1572,6 +1633,9 @@ rowsEl.addEventListener("click", (e) => {
 $("detail").addEventListener("click", (e) => {
   const b = (e.target as HTMLElement).closest("button[data-details]") as HTMLElement | null;
   if (b) openLayout(Number(b.dataset.details));
+  const a = (e.target as HTMLElement).closest("button[data-align]") as HTMLElement | null;
+  const row = sel >= 0 ? cache.get(sel) : undefined;
+  if (a && row && slots[row.slot]) align.press(a.dataset.align ?? "", slots[row.slot].fileId, row.ft);
 });
 $("layoutBox").addEventListener("click", (e) => {
   const t = e.target as HTMLElement;

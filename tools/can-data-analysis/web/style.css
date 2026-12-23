@@ -1,10 +1,15 @@
 /* CAN data analysis page. Uses the site's colours (site/src/styles/global.css). Pasted into the page at build time. */
 /* Rules below that set display would otherwise show elements the page hides. */
 #filesPanel [hidden], #tracePanel [hidden], #dbPanel [hidden], #projPanel [hidden], #plotsPanel [hidden], #diagPanel [hidden],
-#convPanel [hidden], #calcPanel [hidden], #setupPanel [hidden], .tabbar [hidden], .splitter[hidden], .chips[hidden] { display: none !important; }
+#convPanel [hidden], #calcPanel [hidden], #setupPanel [hidden], .tabbar [hidden], .splitter[hidden], .chips[hidden], .busybar[hidden] { display: none !important; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* The trace is wider than the text column on large screens. */
 .can-wide { width: min(calc(100vw - 24px), 1400px); position: relative; left: 50%; transform: translateX(-50%); }
+
+/* Long work in the background: over the page, so that its Cancel is in reach on every tab. */
+.busybar { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 30; width: max-content; max-width: calc(100vw - 24px); margin: 0; padding: 7px 12px; background: #fff; border: 1px solid var(--navy); border-radius: 4px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.18); }
+.busybar.notice { bottom: 60px; }
+.busybar button { margin-left: 8px; }
 
 /* Files */
 .drop { border: 2px dashed var(--line); background: var(--beige); padding: 18px 16px; text-align: center; font-family: var(--sans); border-radius: 4px; }

@@ -26,6 +26,8 @@
 import { F_EXT, F_FD, F_BRS, F_ESI, F_RTR, F_ERR, F_TX, F_DIR_KNOWN, DLC_TO_LEN } from "./frames.ts";
 import type { FileInfo, LogEvent, ReaderFactory, ReadSink } from "./frames.ts";
 import { LineSplitter } from "./lines.ts";
+import type { FastLine } from "./lines.ts";
+import { HEX, num, digits, spaces, word } from "./fast-scan.ts";
 
 // Resolution of the time offset column, in ns (spec p.3, 7, 8, 10, 13, 17, 21).
 const RESOLUTION_NS: Record<string, number> = {
@@ -161,7 +163,14 @@ interface Layout {
   cols: string[];
 }
 
-export const readTrc: ReaderFactory = (sink: ReadSink) => {
+function trcReader(sink: ReadSink, useFast: boolean) {
+  // Frames reported and bytes read so far, for save().
+  let frames = 0, bytesIn = 0;
+  const report = sink;
+  sink = {
+    info: (i) => report.info(i), event: (e) => report.event(e), skipped: (k, w, s) => report.skipped(k, w, s),
+    frame: (t, id, ch, flags, dlc, data, off, len) => { frames++; report.frame(t, id, ch, flags, dlc, data, off, len); },
+  };
   let version: string | null = null;
   let columns: string[] | null = null;
   let start: FileInfo["start"] = null;
@@ -467,15 +476,169 @@ export const readTrc: ReaderFactory = (sink: ReadSink) => {
     sink.event(e);
   };
 
-  const splitter = new LineSplitter(onLine);
+  // Fast paths for data rows: versions 1.1 to 1.3 and 2.0, 2.1, 3.0 (classic data and CAN FD), fields set apart by
+  // spaces. Error, status, remote, J1939 and anything unusual is declined before the sink is called.
+
+  // Set by the field readers below.
+  let at = 0, ms = 0, id = 0, idFlags = 0;
+  /** Time offset in ms, as msTextToNs: false if the word at b[i..] is not one. Sets ms (in ns) and at. */
+  const fastTime = (b: Uint8Array, i: number, e: number): boolean => {
+    let k = digits(b, i, e);
+    if (k === i || k - i > 10) return false;
+    let ns = num * 1_000_000;
+    if (k < e && b[k] === 46 /* . */) {
+      const f = k + 1;
+      k = digits(b, f, e);
+      if (k === f || k - f > 6) return false;
+      let frac = num;
+      for (let p = k - f; p < 6; p++) frac *= 10;
+      ns += frac;
+    }
+    if (!Number.isSafeInteger(ns)) return false;
+    ms = ns;
+    at = k;
+    return true;
+  };
+  /** Identifier, as parseId. Sets id, idFlags and at. */
+  const fastId = (b: Uint8Array, i: number, e: number, shortLen: number): boolean => {
+    let v = 0, k = i;
+    while (k < e && k - i < 9 && HEX[b[k]] >= 0) v = v * 16 + HEX[b[k++]];
+    if (k - i === 8 ? v > 0x1fffffff : k - i !== shortLen || v > 0x7ff) return false;
+    id = v;
+    idFlags = k - i === 8 ? F_EXT : 0;
+    at = k;
+    return true;
+  };
+  /** Exactly `len` two-digit bytes to the end of the line (blanks may follow). */
+  const fastData = (b: Uint8Array, i: number, e: number, len: number): boolean => {
+    for (let n = 0; n < len; n++) {
+      const s = spaces(b, i, e);
+      if (s === i || s + 2 > e) return false;
+      const hi = HEX[b[s]], lo = HEX[b[s + 1]];
+      if (hi < 0 || lo < 0) return false;
+      buf[n] = hi * 16 + lo;
+      i = s + 2;
+    }
+    return spaces(b, i, e) === e;
+  };
+  /** `Rx` or `Tx`: flags, or 0. */
+  const fastDir = (b: Uint8Array, i: number, end: number): number =>
+    end - i !== 2 || b[i + 1] !== 120 /* x */ ? 0 : b[i] === 82 ? F_DIR_KNOWN : b[i] === 84 ? F_DIR_KNOWN | F_TX : 0;
+
+  /** `<n>) <time> [bus] Rx|Tx <id> [reserved] <len> <data>` */
+  const fastV1 = (b: Uint8Array, s: number, e: number, v: string): boolean => {
+    if (v !== "1.1" && v !== "1.3" && v !== "1.2") return false;
+    let i = spaces(b, s, e);
+    let k = digits(b, i, e);
+    if (k === i || k + 1 >= e || b[k] !== 41 /* ) */ || b[k + 1] !== 32) return false;
+    if (!fastTime(b, spaces(b, k + 1, e), e)) return false;
+    k = at;
+    i = spaces(b, k, e);
+    if (i === k) return false;
+    let ch = 1;
+    if (v !== "1.1") {
+      k = digits(b, i, e);
+      ch = num;
+      if (k === i || k - i > 15 || ch < 1) return false;
+      i = spaces(b, k, e);
+      if (i === k) return false;
+    }
+    k = word(b, i, e);
+    const dir = fastDir(b, i, k);
+    i = spaces(b, k, e);
+    if (i === k || !dir || !fastId(b, i, e, 4)) return false;
+    k = at;
+    i = spaces(b, k, e);
+    if (i === k) return false;
+    if (v === "1.3") {
+      k = word(b, i, e);
+      i = spaces(b, k, e);
+      if (i === k) return false;
+    }
+    k = digits(b, i, e);
+    const len = num;
+    if (k === i || k - i > 4 || len > 8 || !fastData(b, k, e, len)) return false;
+    sink.frame(ms, id, ch, idFlags | dir, len, buf, 0, len);
+    return true;
+  };
+
+  /** One word for each column of $COLUMNS; D, the data, is last. */
+  const fastV2 = (b: Uint8Array, s: number, e: number, lay: Layout): boolean => {
+    const cols = lay.cols, last = cols.length - 1;
+    let i = spaces(b, s, e);
+    let ch = 1, dir = 0, fdFlags = -1, lenVal = 0, isCode = false;
+    for (let c = 0; c < last; c++) {
+      const end = word(b, i, e);
+      if (end === i || end >= e || b[end] !== 32) return false;
+      switch (cols[c]) {
+        case "N": if (digits(b, i, end) !== end) return false; break;
+        case "O": if (!fastTime(b, i, end) || at !== end) return false; break;
+        case "T": {
+          if (end - i !== 2) return false;
+          const x = b[i], y = b[i + 1];
+          if (x === 68 && y === 84) fdFlags = -1; // DT
+          else if (x === 70 && y === 68) fdFlags = F_FD; // FD
+          else if (x === 70 && y === 66) fdFlags = F_FD | F_BRS; // FB
+          else if (x === 70 && y === 69) fdFlags = F_FD | F_ESI; // FE
+          else if (x === 66 && y === 73) fdFlags = F_FD | F_BRS | F_ESI; // BI
+          else return false;
+          break;
+        }
+        case "B": if (digits(b, i, end) !== end || end - i > 15 || num < 1) return false; ch = num; break;
+        case "I": if (!fastId(b, i, end, lay.version === "3.0" ? 3 : 4) || at !== end) return false; break;
+        case "d": if (!(dir = fastDir(b, i, end))) return false; break;
+        case "l": case "L":
+          if (digits(b, i, end) !== end || end - i > 4) return false;
+          lenVal = num;
+          isCode = cols[c] === "L";
+          break;
+        case "R": break;
+        default: return false;
+      }
+      i = spaces(b, end, e);
+    }
+    // columnsValid has made sure O, T, I, d and l or L are all there.
+    let dlc = lenVal, len = lenVal;
+    if (fdFlags < 0) {
+      if (lenVal > 8) return false;
+    } else if (isCode) {
+      if (lenVal > 15) return false;
+      len = DLC_TO_LEN[lenVal];
+    } else {
+      dlc = (DLC_TO_LEN as readonly number[]).indexOf(lenVal);
+      if (dlc < 0) return false;
+    }
+    // fastData wants the blank before each byte, which the loop above has passed.
+    if (!fastData(b, len ? i - 1 : i, e, len)) return false;
+    sink.frame(ms, id, ch, idFlags | dir | (fdFlags < 0 ? 0 : fdFlags), dlc, buf, 0, len);
+    return true;
+  };
+
+  const fastLine: FastLine = (b, s, e) => {
+    if (layout === null) return false; // the header is not finished until the first row
+    if (layout.mode === "v1") return fastV1(b, s, e, layout.version);
+    return layout.mode === "v2" && fastV2(b, s, e, layout);
+  };
+
+  const splitter = new LineSplitter(onLine, useFast ? fastLine : null);
   return {
-    push(bytes: Uint8Array) { splitter.push(bytes); },
+    push(bytes: Uint8Array) { bytesIn += bytes.length; splitter.push(bytes); },
+    save: () => ({ from: bytesIn, frames, state: { bytesIn, frames, version, columns, start, startComment, layout, lines: splitter.save() } }),
+    restore(state: unknown) {
+      const s = state as { bytesIn: number; frames: number; version: string | null; columns: string[] | null; start: FileInfo["start"]; startComment: string | null; layout: Layout | null; lines: unknown };
+      ({ bytesIn, frames, version, columns, start, startComment, layout } = s);
+      splitter.restore(s.lines);
+    },
     end() {
       splitter.end();
       if (!layout) layout = decideLayout(); // header only, or an empty file: still report what the header says
     },
   };
-};
+}
+
+export const readTrc: ReaderFactory = (sink) => trcReader(sink, true);
+/** Without the byte-level fast path: the reference that the fast reader is tested against. */
+export const readTrcSlow: ReaderFactory = (sink) => trcReader(sink, false);
 
 /** Identifier text to value and F_EXT, by digit count: 4 (3 in version 3.0) = 11-bit, 8 = 29-bit. */
 function parseId(s: string, version: string): { id: number; flags: number } | null {
