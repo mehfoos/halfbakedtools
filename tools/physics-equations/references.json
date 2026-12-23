@@ -4041,7 +4041,7 @@
       "ownerCopy": [
         {
           "file": "hjorth-jensen-cqmech_8395f08.zip",
-          "pending": true
+          "sha256": "cb1dafa70c465e3dc64799b1ca424f95bf49854203c943eb661d2174e91c4db8"
         }
       ]
     },
@@ -4058,7 +4058,7 @@
       "ownerCopy": [
         {
           "file": "bedaque-statmech_0f68cc2.zip",
-          "pending": true
+          "sha256": "3a022428a49c18fad3ce62a2c0f73ef120da9c6a5f71c5aef81288dc8a240b5e"
         }
       ]
     },
@@ -4075,7 +4075,7 @@
       "ownerCopy": [
         {
           "file": "oneale-phys708_ddfbc6b.zip",
-          "pending": true
+          "sha256": "41a827cb3be7d718c7d5b9709e9b8ac1ba7502271f370db1ecdfb83530b9175b"
         }
       ]
     },
@@ -4143,7 +4143,7 @@
       "ownerCopy": [
         {
           "file": "tilton-fluids_745e2a4.zip",
-          "pending": true
+          "sha256": "627659feb0017ace38d6e7c692e66fcfc7bcbcfed94c1f62480be172b44091e5"
         }
       ]
     },
@@ -4177,7 +4177,7 @@
       "ownerCopy": [
         {
           "file": "niemeyer-gas_a729a2c.zip",
-          "pending": true
+          "sha256": "4fe5f628aa1b4b5a1f3982dc4a73954f8aef0ece1f725c1956d1980e61107cab"
         }
       ]
     },
@@ -4228,7 +4228,7 @@
       "ownerCopy": [
         {
           "file": "hirasaki-transport_1dbb6af.zip",
-          "pending": true
+          "sha256": "8622a3808d950832f0cdfca0d05c1ffa51fcf040eeeece9d29a65feb8b7659fa"
         }
       ]
     },
@@ -4245,7 +4245,7 @@
       "ownerCopy": [
         {
           "file": "aeropython_b87af31.zip",
-          "pending": true
+          "sha256": "877b4178d58fceb377ecce392c56d5e6c3c49a222e77bbf32692d2ba1df2fe8e"
         }
       ]
     },
@@ -4262,7 +4262,7 @@
       "ownerCopy": [
         {
           "file": "tschanz-fluids_65e7f9e.zip",
-          "pending": true
+          "sha256": "2eb6c1f4992b7a386ed6bfd226a9fc179de42de10668cb70ce666c57942bf31b"
         }
       ]
     },
@@ -4313,7 +4313,7 @@
       "ownerCopy": [
         {
           "file": "oceananigans_3ae4df6.zip",
-          "pending": true
+          "sha256": "f7c46bcd96b644f4e67a902fa95cfb6c98eb48067ae1a1232de2187a8b29c6ba"
         }
       ]
     },
@@ -4381,7 +4381,7 @@
       "ownerCopy": [
         {
           "file": "scikit-aero_0695809.zip",
-          "pending": true
+          "sha256": "b751b2814aa57564facd2814296edced46a6c176f8facc5641000b272aaefddf"
         }
       ]
     },
@@ -4415,7 +4415,7 @@
       "ownerCopy": [
         {
           "file": "noaa-wave-utils_a1817cc.zip",
-          "pending": true
+          "sha256": "170841a067d4783a529de1c0ca5634546e1855b6d7fba1dfd5192bb63316a89f"
         }
       ]
     },
@@ -4483,7 +4483,7 @@
       "ownerCopy": [
         {
           "file": "morarescu-cambridge_f390690.zip",
-          "pending": true
+          "sha256": "32fdb5e02f325423d90da282713267f2555bf98ada2002d584f5e791f4305e2c"
         }
       ]
     },
@@ -4585,7 +4585,7 @@
       "ownerCopy": [
         {
           "file": "blengino-gearpy_b2b5b9b.zip",
-          "pending": true
+          "sha256": "f62c6b643660eee2e4f9042ad05132e3f770be5c81eb631c7f95c793069c2673"
         }
       ]
     },
@@ -4602,7 +4602,7 @@
       "ownerCopy": [
         {
           "file": "martin-classical_9778fb2.zip",
-          "pending": true
+          "sha256": "32cb35a7fc51ada18d21824f218abfc32cd02a158d41de45d8f13ec6ba7c3560"
         }
       ]
     },
@@ -4874,7 +4874,7 @@
       "ownerCopy": [
         {
           "file": "georges_ef856b6.zip",
-          "pending": true
+          "sha256": "ddf0a9a53815c3fdf27f4c0922129a442f6d8b28a5990fc18b1917ecc7b90368"
         }
       ]
     },
@@ -4925,7 +4925,7 @@
       "ownerCopy": [
         {
           "file": "radioactivedecay_95f428c.zip",
-          "pending": true
+          "sha256": "5f5efcf32a2945e72403327c47e2386eee50a04bbe1a47ea5890aede7f314a08"
         }
       ]
     },
@@ -5044,7 +5044,7 @@
       "ownerCopy": [
         {
           "file": "datseris-dynamical-systems_a97a755.zip",
-          "pending": true
+          "sha256": "4205729345e209d6d848c9a6eeb5b4396508db59680295135a46d702e6c17379"
         }
       ]
     },
@@ -5061,7 +5061,7 @@
       "ownerCopy": [
         {
           "file": "datseris-chaostools_f8c0eef.zip",
-          "pending": true
+          "sha256": "6a946a22d1782fa677a31a43c5b84b70875836af89ca3babb8e4fa9fc7004247"
         }
       ]
     },
@@ -5078,7 +5078,7 @@
       "ownerCopy": [
         {
           "file": "datseris-fractal-dimensions_08d931a.zip",
-          "pending": true
+          "sha256": "3b15d5f39749a2e38d6681c4d778336a09e5c263835d94f8a7dad9a168e14e39"
         }
       ]
     },
@@ -5095,7 +5095,7 @@
       "ownerCopy": [
         {
           "file": "constantinou-geophysicalflows_860674a.zip",
-          "pending": true
+          "sha256": "854f7069f3a1c641c045ac6ca319d40ba369ff743f09c9ab2eedb1b778d24168"
         }
       ]
     },
@@ -5163,7 +5163,7 @@
       "ownerCopy": [
         {
           "file": "menke-thesis_1fcf72f.zip",
-          "pending": true
+          "sha256": "673dba6943007eabed0bf0c58ebf1b0b4c3c1b29857cc96f5b0ea5bbc2209259"
         }
       ]
     },
@@ -5197,7 +5197,7 @@
       "ownerCopy": [
         {
           "file": "openfem_c8d0e4a.zip",
-          "pending": true
+          "sha256": "79c96c3be6f5d70308b2f454438a26c2145f49e3bc26940739f0153ced2f3d79"
         }
       ]
     },
@@ -5282,7 +5282,7 @@
       "ownerCopy": [
         {
           "file": "girardi-xeus-octave_9301d86.zip",
-          "pending": true
+          "sha256": "346a15679cb96870c76063daf689cda155305ced94805821f79fc917607f9d0f"
         }
       ]
     },
@@ -5333,7 +5333,7 @@
       "ownerCopy": [
         {
           "file": "wilshaw-cambridge_4310817.zip",
-          "pending": true
+          "sha256": "1e70bedb0953ebed8b3cdc17e8915f3184c1b0e18e5541cc505cc531c27479a3"
         }
       ]
     },
@@ -5367,7 +5367,7 @@
       "ownerCopy": [
         {
           "file": "hilditch-sawyer-eliassen_db9cee2.zip",
-          "pending": true
+          "sha256": "5c642e51beaf682cd5396e5670f315e3d8bf7d3a3a502a4f643e39778230cc4b"
         }
       ]
     },
@@ -5435,7 +5435,7 @@
       "ownerCopy": [
         {
           "file": "neml_65ab2a6.zip",
-          "pending": true
+          "sha256": "2d89f218bb826151e29f6b882dbace2c4d8f2b2a800f9368dc53bc78e5a90843"
         }
       ]
     },
@@ -5452,7 +5452,7 @@
       "ownerCopy": [
         {
           "file": "openhertz_ae84ba8.zip",
-          "pending": true
+          "sha256": "7c95749e2335931b52eb0b3f2de9d14690e0df94b94dd48ebbfb6a717a64c250"
         }
       ]
     },
@@ -5469,7 +5469,7 @@
       "ownerCopy": [
         {
           "file": "tucker-fiber-tools_266a6ee.zip",
-          "pending": true
+          "sha256": "03ee49f7a7f56f2b8152664d3f1edb00f16c547124e6f868a9218a1625f81dbe"
         }
       ]
     },
