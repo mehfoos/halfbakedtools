@@ -6,6 +6,8 @@ Pure mathematics is left out.
 
 ## Status and next (23 Dec 2026)
 
+- **Map on short windows, 23 Dec 2026:** on a laptop the foot of the map lay below the window, and so did the bar with the "Details" button. The bar now stays inside the window, and scrolling
+  over a map that is partly hidden first brings it into view and only then zooms (`DECISIONS.md`, `VERIFICATION.md`). Each equation's page links to all four map views.
 - **Source copies, 23 Dec 2026 (paused when the MacBook closed):** 84 GitHub zips are filed in the owner's Drive; 46 of them (10 MB or smaller) have their SHA-256 recorded here. The other 38 are filed but still marked `pending` here, because the Drive connector cannot download files over 10 MB to hash them. Still to save: about 49 GitHub zips, the OpenStax, MIT, TU Delft, Ellingson, Crowell, Tatum, Maurer and Virginia Tech chapter copies (about 33 files), and the four MIT lectures already in `_inbox` that only need filing.
 - **First version live since 21 Dec 2026, on the owner's OK of a rendered preview** (20 entries). **Second batch, 22 Dec 2026:**
   85 more, so 105 in all: the rest of mechanics (average and circular motion, projectiles, Newton's third law, friction,

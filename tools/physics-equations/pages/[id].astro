@@ -6,6 +6,7 @@ import "katex/dist/katex.min.css";
 import "../web/map.css";
 import "../web/style.css";
 import { ENTRIES, SUBJECTS, LEVELS } from "../web/records.ts";
+import { VIEW_NAMES } from "../web/map-shared.ts";
 import { F, approxNotes, calcData, calculatorHtml, checksTable, cite, connections, dimensionsHtml, entryUrl, familyBox, formula, json, lowered, path, picturesHtml, solvedCases, secondLine, secondNotes, sourceLine, symbolTable, tags, toolUrl } from "../web/render.ts";
 
 export const getStaticPaths = () => ENTRIES.map((e) => ({ params: { id: e.id } }));
@@ -45,7 +46,11 @@ const whole = path(e);
   <section><h2>When it holds</h2><ul class="pe-assume">{e.assumptions.map((a) => <li set:html={lowered(a)} />)}</ul></section>
   <section><h2>Dimensions</h2><Fragment set:html={dimensionsHtml(e)} /></section>
   <section>
-    <h2>Where it sits</h2>
+    <h2 id="connections">How it connects to other equations</h2>
+    <div class="pe-orderbar" role="group" aria-label="Show this equation on the map">
+      <span class="muted">Show it on the map:</span>
+      {VIEW_NAMES.map(([view, name]) => <a class="pe-seg" href={`${toolUrl}map/?view=${view}&at=${e.id}`}>{name}</a>)}
+    </div>
     <Fragment set:html={connections(e)} />
     <details>
       <summary>The whole path back to the starting points</summary>
@@ -53,7 +58,6 @@ const whole = path(e);
         <div id="path" data-id={e.id} data-tool={toolUrl}></div>
         <script is:inline type="application/json" id="path-data" set:html={json(whole.data)} />
         <div class="pe-path" set:html={whole.list} />
-        <p><a href={`${toolUrl}map/?view=one&at=${e.id}`}>See it on the map</a></p>
       </div>
     </details>
   </section>

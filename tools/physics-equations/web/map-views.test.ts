@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mapFile } from "./mapdata.ts";
 import { linkUp } from "./maplinks.ts";
-import { GROUPINGS, groupsFor } from "./map-shared.ts";
+import { GROUPINGS, groupsFor, pageFirst } from "./map-shared.ts";
 import { buildWorld } from "./map-atlas.ts";
 import { layered } from "./map-layout.ts";
 import { addressOf, readAddress } from "./map-page.ts";
@@ -48,4 +48,15 @@ test("the layered layout keeps boxes apart and draws every link downwards", () =
   assert.equal(r.paths.length, links.length);
   for (const l of links) assert.ok(r.pos[l.from].y + 90 < r.pos[l.to].y);
   for (const a of nodes) for (const b of nodes) if (a.id < b.id && a.layer === b.layer) assert.ok(Math.abs(r.pos[a.id].x - r.pos[b.id].x) >= 190, `${a.id} on ${b.id}`);
+});
+
+test("a turn of the wheel towards a hidden edge of the map scrolls the page first, and no further than that edge", () => {
+  // A 700 px window with the frame's top at 393 and the map's foot at 962: 262 px are hidden, and 8 px more leave a margin.
+  assert.equal(pageFirst(40, 393, 962, 700), 40);
+  assert.equal(pageFirst(400, 393, 962, 700), 270);
+  assert.equal(pageFirst(-40, 393, 962, 700), 0, "the top shows, so a turn up zooms");
+  assert.equal(pageFirst(40, 123, 692, 700), 0, "all of it shows, so a turn down zooms");
+  assert.equal(pageFirst(-400, -50, 519, 700), -58);
+  assert.equal(pageFirst(40, 0, 688, 700), 0, "the map fills the window");
+  assert.equal(pageFirst(-40, 0, 688, 700), 0, "the map fills the window");
 });

@@ -137,7 +137,7 @@ export const picturesHtml = (e: Entry): string => picturesOf(e.id).map(({ place,
     <figcaption>${p.loop ? `<button type="button" hidden aria-label="Play or pause the drawing">Play</button> ` : ""}<b>${esc(p.title)}${p.title.endsWith("?") ? "" : "."}</b> ${lowered(p.caption)} <span class="muted">Drawn for this site from the formula, not to scale unless the caption says so (<a href="${toolUrl}methods/#drawings">about the drawings</a>).</span></figcaption>
   </figure>`).join("");
 
-/** "Where it sits": what an entry follows from and what it leads to. */
+/** What an entry follows from and what it leads to. */
 export function connections(e: Entry): string {
   const item = (k: Entry, text: string): string => `<div class="pe-link-item">${card(k)}<p>${text}</p></div>`;
   const general = e.approxOf;

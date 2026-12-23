@@ -1,19 +1,14 @@
 // The map page: the switch between the four views, the details sheet, "Fill the window", and the address (?view=&at=).
 import type { MapData, MapFile } from "./mapdata.ts";
 import { ancestors, descendants, linkUp } from "./maplinks.ts";
-import { cardHtml, esc, has, sheetOpen, shortSubject, stepName } from "./map-shared.ts";
+import { VIEW_NAMES, cardHtml, esc, has, sheetOpen, shortSubject, stepName } from "./map-shared.ts";
 import type { Api, Mount, Mounted, ViewId } from "./map-shared.ts";
 import { mount as mountAtlas } from "./map-atlas.ts";
 import { mount as mountSteps } from "./map-steps.ts";
 import { mount as mountOne } from "./map-one.ts";
 import { mount as mountKey } from "./map-key.ts";
 
-const VIEWS: Record<ViewId, { name: string; mount: Mount }> = {
-  atlas: { name: "Atlas", mount: mountAtlas },
-  steps: { name: "Step by step", mount: mountSteps },
-  one: { name: "From one equation", mount: mountOne },
-  key: { name: "From the key equations", mount: mountKey },
-};
+const VIEWS: Record<ViewId, Mount> = { atlas: mountAtlas, steps: mountSteps, one: mountOne, key: mountKey };
 
 /** The view and entry an address asks for. Anything unknown is ignored. */
 export function readAddress(search: string, data: MapData): { view: ViewId; at: string | null } {
@@ -46,7 +41,7 @@ export function start(frame: HTMLElement, file: MapFile): void {
     stage.className = `mp-stage mp-stage-${to}`;
     stage.scrollTop = 0;
     for (const b of frame.querySelectorAll<HTMLElement>("[data-view]")) { const on = b.dataset.view === to; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }
-    mounted = VIEWS[to].mount(stage, data, api, kept[to]);
+    mounted = VIEWS[to](stage, data, api, kept[to]);
     if (at) mounted.focus(at);
     api.changed();
   }
@@ -61,7 +56,7 @@ export function start(frame: HTMLElement, file: MapFile): void {
       <div class="mp-sheet-head"><h2>Details</h2><button type="button" class="mp-close" data-close aria-label="Close">×</button></div>
       ${cardHtml(e, data, { tag: "div" })}
       <p class="mp-main"><a class="btn" href="${esc(tool + e.id)}/">Open the equation's page</a></p>
-      <div class="mp-go"><span class="muted">Show it in:</span>${(Object.keys(VIEWS) as ViewId[]).filter((v) => v !== view).map((v) => `<button type="button" class="btn btn-quiet" data-show="${v}" data-id="${id}">${esc(VIEWS[v].name)}</button>`).join("")}</div>
+      <div class="mp-go"><span class="muted">Show it in:</span>${VIEW_NAMES.filter(([v]) => v !== view).map(([v, name]) => `<button type="button" class="btn btn-quiet" data-show="${v}" data-id="${id}">${esc(name)}</button>`).join("")}</div>
       <dl class="facts"><dt>Subject</dt><dd>${esc(data.subjects.find((s) => s.id === e.subject)!.name)} › ${esc(data.topics[e.topic].name)}</dd>
       <dt>Level</dt><dd>${esc(data.levels.find((l) => l.id === e.level)!.name)}</dd>
       <dt>Position</dt><dd>${esc(stepName(e.depth))} · rests on ${ancestors(data, id).size} · ${descendants(data, id).size} rest on it</dd>
@@ -97,5 +92,7 @@ export function start(frame: HTMLElement, file: MapFile): void {
   frame.querySelector(".mp-switch")!.addEventListener("click", (ev) => { const b = (ev.target as Element).closest<HTMLElement>("[data-view]"); if (b && b.dataset.view !== view) show(b.dataset.view as ViewId); });
 
   const asked = readAddress(location.search, data);
+  // A link to one entry shows it: the page scrolls down to the map, whose foot would otherwise be below a laptop's window.
+  if (asked.at) frame.scrollIntoView({ block: "nearest" });
   show(asked.view, asked.at);
 }

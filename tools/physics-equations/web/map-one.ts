@@ -2,7 +2,7 @@
 // entry's whole path for its own page. Classes start "fo-".
 import type { MapData, MapEntry } from "./mapdata.ts";
 import { ancestors, descendants } from "./maplinks.ts";
-import { esc, cardHtml, fitFormulas, has, shortSubject, stepName } from "./map-shared.ts";
+import { esc, cardHtml, fitFormulas, has, seenBottom, shortSubject, stepName } from "./map-shared.ts";
 import type { Api, Mounted } from "./map-shared.ts";
 import { layered } from "./map-layout.ts";
 
@@ -286,9 +286,9 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
       .map((i) => view.querySelector(`[data-node="${i}"]`)?.getBoundingClientRect()).filter((r): r is DOMRect => !!r);
     const from = view.querySelector(`[data-node="${id}"]`)?.getBoundingClientRect();
     if (!rects.length || !from) return;
-    const box = root.getBoundingClientRect();
-    if (side === "up") root.scrollTop -= Math.max(0, Math.min(box.top + 30 - Math.min(...rects.map((r) => r.top)), box.bottom - 8 - from.bottom));
-    else root.scrollTop += Math.max(0, Math.min(Math.max(...rects.map((r) => r.bottom)) - box.bottom + 8, from.top - box.top - 8));
+    const box = root.getBoundingClientRect(), low = seenBottom(box);
+    if (side === "up") root.scrollTop -= Math.max(0, Math.min(box.top + 30 - Math.min(...rects.map((r) => r.top)), low - 8 - from.bottom));
+    else root.scrollTop += Math.max(0, Math.min(Math.max(...rects.map((r) => r.bottom)) - low + 8, from.top - box.top - 8));
   }
 
   /** Puts the centre card in view. */
@@ -299,7 +299,8 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
     const scroll = view.querySelector<HTMLElement>(".fo-scroll");
     const r = node.getBoundingClientRect(), box = root.getBoundingClientRect();
     if (scroll) scroll.scrollLeft += r.left + r.width / 2 - (scroll.getBoundingClientRect().left + scroll.clientWidth / 2);
-    if (r.bottom > box.bottom - 8) root.scrollTop += r.top - box.top - Math.max(8, (box.height - r.height) / 2);
+    const low = seenBottom(box);
+    if (r.bottom > low - 8) root.scrollTop += r.top - box.top - Math.max(8, (low - box.top - r.height) / 2);
   }
 
   // ---------- actions ----------

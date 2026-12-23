@@ -3,7 +3,7 @@
 // transform. Only the cards in or near the view are on the page; one drawing of plain boxes stands in for the rest.
 import type { MapData, MapEntry } from "./mapdata.ts";
 import { ancestors, descendants } from "./maplinks.ts";
-import { GROUPINGS, cardHtml, esc, firstGrouping, fitFormulas, formulaHtml, groupsFor, has, sheetOpen, wheelGuard } from "./map-shared.ts";
+import { GROUPINGS, cardHtml, esc, firstGrouping, fitFormulas, formulaHtml, groupsFor, has, seenBottom, sheetOpen, wheelGuard } from "./map-shared.ts";
 import type { Api, Group, GroupingId, Mounted } from "./map-shared.ts";
 
 type Rect = { x: number; y: number; w: number; h: number };
@@ -248,7 +248,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
       <div class="at-bands" role="group" aria-label="What to show">${(["far", "mid", "near"] as Band[]).map((b, i) => `<button type="button" class="seg" data-band="${b}">${["Groups", "Names", "Full cards"][i]}</button>`).join("")}</div>
     </div>
     <div class="at-hint"><b class="at-where"></b><span class="at-few"></span><span class="at-how">Drag to move. Pinch or scroll to zoom.</span></div>
-    <div class="at-bar" role="status" hidden></div>
+    <div class="mp-low"><div class="at-bar" role="status" hidden></div></div>
   </div>`;
   const q = <T extends Element>(sel: string): T => root.querySelector<T>(sel)!;
   const el = q<HTMLElement>(".at-root"), view = q<HTMLElement>(".at-view"), worldEl = q<HTMLElement>(".at-world"), panel = q<HTMLElement>(".at-panel"),
@@ -268,6 +268,8 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
     rect = view.getBoundingClientRect(); vw = Math.max(1, rect.width); vh = Math.max(1, rect.height);
     top = panel.offsetTop + panel.offsetHeight + 4;
   };
+  /** How far down the stage can be seen: the page may be scrolled so that its foot is below the window. */
+  const seenHeight = (): number => { const r = view.getBoundingClientRect(); return seenBottom(r) - r.top; };
   const limits = (): void => {
     fitK = Math.min(vw / (world.w + 1.5 * world.gut), (vh - top - BOTTOM) / (world.h + 1.5 * world.gut))   // with room for arrows along the outside;
     // On a large window, or with few entries, everything fits at a big scale, so the bands move up with it. Where the
@@ -442,7 +444,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
     mark();
     if (id && reveal) {
       // Moves the map only when the chosen card is partly hidden, for example behind the bar.
-      const c = world.cards[id], x = c.x * k + tx, y = c.y * k + ty, foot = vh - bar.offsetHeight - 20;
+      const c = world.cards[id], x = c.x * k + tx, y = c.y * k + ty, foot = seenHeight() - bar.offsetHeight - 20;
       const dx = Math.max(0, 8 - x) || Math.min(0, vw - 8 - (x + c.w * k)), dy = Math.max(0, top + 4 - y) || Math.min(0, foot - (y + c.h * k));
       if (dx || dy) { const m = centre(); go({ x: m.x - dx / k, y: m.y - dy / k }, k); }
     }
@@ -542,7 +544,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   };
   const wheel = wheelGuard(view);
   const onWheel = (ev: WheelEvent): void => {
-    if (!wheel.mine()) return;
+    if (!wheel.mine(ev)) return;
     ev.preventDefault();
     rect = view.getBoundingClientRect();
     const dy = Math.max(-240, Math.min(240, ev.deltaY * (ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? 200 : 1)));
@@ -582,7 +584,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
     if (!t.matches(".at-card:focus-visible")) return;
     setK(true);
     const c = world.cards[t.dataset.id!], x = c.x * k + tx, y = c.y * k + ty;
-    if (x < 0 || y < top || x + c.w * k > vw || y + c.h * k > vh - 80) go({ x: c.x + c.w / 2, y: c.y + c.h / 2 }, k);
+    if (x < 0 || y < top || x + c.w * k > vw || y + c.h * k > seenHeight() - 80) go({ x: c.x + c.w / 2, y: c.y + c.h / 2 }, k);
   });
   const unscroll = (): void => { root.scrollTop = 0; root.scrollLeft = 0; };
   root.addEventListener("scroll", unscroll);

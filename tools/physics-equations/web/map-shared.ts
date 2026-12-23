@@ -6,6 +6,8 @@ export const esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g,
 export const has = (data: MapData, id: unknown): id is string => typeof id === "string" && Object.hasOwn(data.byId, id);
 
 export type ViewId = "atlas" | "steps" | "one" | "key";
+/** The four views in the order they are offered: on the map page, in its details sheet and on each equation's page. */
+export const VIEW_NAMES: [ViewId, string][] = [["atlas", "Atlas"], ["steps", "Step by step"], ["one", "From one equation"], ["key", "From the key equations"]];
 /** What every view gets from the page. */
 export type Api = {
   /** Opens the details sheet for one entry. */
@@ -93,16 +95,42 @@ export function groupsFor(data: MapData, by: GroupingId): Group[] {
   return groups.filter((g) => g.entries.length).map((g) => ({ ...g, sub: g.sub.filter((s) => s.entries.length) }));
 }
 
+/** The bottom of a box, or of the window where the box runs on below it (px from the top of the window). */
+export const seenBottom = (box: DOMRect): number => Math.min(box.bottom, window.innerHeight);
 /** True while a details sheet is open over the map: then Escape belongs to the sheet. */
 export const sheetOpen = (): boolean => !!document.querySelector("dialog[open]");
-/** A wheel turn that began outside the map goes on scrolling the page when the pointer meets the map. Give it every wheel
- *  event of the window; it says whether one that lands on `view` belongs to the map. */
-export function wheelGuard(view: HTMLElement): { mine(): boolean; destroy(): void } {
-  let last = 0, passing = false;
+/** How far (px) the page must scroll before the map zooms: a turn towards a hidden edge of the map first brings that edge
+ *  into the window. Down looks at the foot of the map, up at the top of the frame around it. */
+export function pageFirst(dy: number, frameTop: number, stageBottom: number, windowHeight: number): number {
+  const margin = 8;
+  if (dy > 0 && stageBottom > windowHeight) return Math.min(dy, stageBottom + margin - windowHeight);
+  if (dy < 0 && frameTop < 0) return Math.max(dy, frameTop - margin);
+  return 0;
+}
+/** Shares the wheel between the page and the map. A turn that began outside the map goes on scrolling the page when the
+ *  pointer meets the map. One on a map that is partly out of the window scrolls the page until that edge shows, and zooms
+ *  only from the next turn on. A pinch always zooms. Ask mine() about each wheel event that lands on `view`. */
+export function wheelGuard(view: HTMLElement): { mine(ev: WheelEvent): boolean; destroy(): void } {
+  let last = 0, passing = false, scrolling = false;
+  const frame = view.closest(".mp-frame") ?? view;
   const watch = (ev: WheelEvent): void => {
-    if (ev.timeStamp - last > 250) passing = !view.contains(ev.target as Node);
+    if (ev.timeStamp - last > 250) { passing = !view.contains(ev.target as Node); scrolling = false; }
     last = ev.timeStamp;
   };
   window.addEventListener("wheel", watch, { capture: true, passive: true });
-  return { mine: () => !passing, destroy: () => window.removeEventListener("wheel", watch, true) };
+  return {
+    mine(ev) {
+      if (passing) return false;
+      if (ev.ctrlKey) return true;
+      const by = pageFirst(ev.deltaY * (ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? 200 : 1), frame.getBoundingClientRect().top, view.getBoundingClientRect().bottom, window.innerHeight);
+      if (by) {
+        const was = window.scrollY;
+        window.scrollBy({ top: by, behavior: "instant" });
+        if (window.scrollY !== was) scrolling = true;
+      }
+      if (scrolling) ev.preventDefault();
+      return !scrolling;
+    },
+    destroy: () => window.removeEventListener("wheel", watch, true),
+  };
 }

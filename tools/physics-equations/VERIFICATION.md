@@ -551,3 +551,11 @@ drawings are not in a source on file: Δm² = 0.0025 eV² for the neutrino, the 
 aside. No text, code or picture is copied.
 
 **Pages.** All 145 new pages and the new quantity pages, among 369 looked at by a script at 390 and 1280 px in headless Chromium: no error, nothing wider than the screen, 66 of 66 examples load and match.
+
+## Map on short windows (23 Dec 2026)
+
+**Fault.** Earlier page checks set the width of the window but not a laptop's height. With the browser's own bars taken off, a MacBook window is about 600 to 800 px high. At 1440 x 700 the map ran from 437 to 962 px,
+and the bar with "Details" from 885 to 951 px, below the window; the wheel over the map zoomed instead of scrolling to it. Seen in the Atlas and "From the key equations"; "From one equation" could leave "Details" below the window too.
+
+**Check after the fix.** A script chose an entry in the four views in headless Chromium at 1440 x 700, 1280 x 600, 1512 x 800, 1024 x 560, 390 x 664 and 844 x 390 px, with the page part-scrolled and with the window filled; and turned the wheel
+from the top of the page. Not checked: Safari, Firefox, a real trackpad.

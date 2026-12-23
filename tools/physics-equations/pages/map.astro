@@ -5,6 +5,7 @@ import "../web/map.css";
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import { ENTRIES, byId } from "../web/records.ts";
 import { mapFile } from "../web/mapdata.ts";
+import { VIEW_NAMES } from "../web/map-shared.ts";
 import { parseEquation, symbolsOf } from "../web/expr.ts";
 
 const tool = `${import.meta.env.BASE_URL}tools/physics-equations/`;
@@ -16,7 +17,6 @@ for (const e of file.entries) {
   if (left.length === 1) e.quantities = [left[0], ...e.quantities.filter((q) => q !== left[0])];
 }
 const json = JSON.stringify(file).replace(/</g, "\\u003c");
-const views = [["atlas", "Atlas"], ["steps", "Step by step"], ["one", "From one equation"], ["key", "From the key equations"]];
 ---
 <ToolLayout slug="physics-equations" page="map" description="Four maps of how the equations in this set follow from one another.">
   <h1>Map of the equations</h1>
@@ -28,7 +28,7 @@ const views = [["atlas", "Atlas"], ["steps", "Step by step"], ["one", "From one 
   <div class="mp mp-frame" id="map" data-tool={tool}>
     <div class="mp-top">
       <div class="mp-switch" role="group" aria-label="View of the map">
-        {views.map(([id, name]) => <button type="button" class="seg" data-view={id}>{name}</button>)}
+        {VIEW_NAMES.map(([id, name]) => <button type="button" class="seg" data-view={id}>{name}</button>)}
       </div>
       <button type="button" class="btn btn-quiet" data-fill>Fill the window</button>
     </div>

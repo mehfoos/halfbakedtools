@@ -3,7 +3,7 @@
 // a small HTML layer on top, moved with it.
 import type { MapData, MapEntry } from "./mapdata.ts";
 import { ancestors, descendants } from "./maplinks.ts";
-import { esc, formulaHtml, has, kindTag, sheetOpen, shortSubject, stepName, subjectColour, wheelGuard } from "./map-shared.ts";
+import { esc, formulaHtml, has, kindTag, seenBottom, sheetOpen, shortSubject, stepName, subjectColour, wheelGuard } from "./map-shared.ts";
 import type { Api, Mounted } from "./map-shared.ts";
 
 type Pt = { x: number; y: number };
@@ -167,7 +167,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
         ${key(dot("", 5), "Follows from others", false)}
         ${key(line(""), "Solid: link in the tree")}${key(line("rt-approx"), "Dashed: approximation")}${key(line("rt-other"), "Dotted: other link")}</ul>
         <ul class="rt-tickkey">${key(dot("rt-law", 5, `<circle class="rt-ring2" r="1.6"/>`), "Ticked key equation")}${key(dot("", 5), "Full strength: reached")}${key(dot("rt-s-part", 5), "Broken: needs more laws")}${key(dot("rt-s-off", 5), "Faint: not reached")}</ul></details></div>
-      <div class="rt-bar" role="status" hidden></div>
+      <div class="mp-low"><div class="rt-bar" role="status" hidden></div></div>
     </div></div>`;
   const q = <T extends Element>(sel: string): T => root.querySelector<T>(sel)!;
   const el = q<HTMLElement>(".rt-root"), view = q<HTMLElement>(".rt-view"), worldEl = q<SVGGElement>(".rt-world"), panel = q<HTMLElement>(".rt-panel"), tools = q<HTMLElement>(".rt-tools"),
@@ -409,7 +409,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
     if (whole) fitAll(reveal);
     else if (id && reveal) {
       // Moves the map only when the chosen mark is hidden, for example behind the bar.
-      const p = screen(at[id]), low = vh - bar.offsetHeight - 40, high = tools.offsetTop + tools.offsetHeight + 16;
+      const p = screen(at[id]), r = view.getBoundingClientRect(), low = seenBottom(r) - r.top - bar.offsetHeight - 40, high = tools.offsetTop + tools.offsetHeight + 16;
       const dx = Math.max(0, 40 - p.x) || Math.min(0, vw - 40 - p.x), dy = Math.max(0, (narrow.matches || p.x < tools.offsetWidth + 20 ? high : 20) - p.y) || Math.min(0, low - p.y);
       if (dx || dy) { const c = centre(); go({ x: c.x - dx / k, y: c.y - dy / k }, k); }
     }
@@ -492,7 +492,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   };
   const wheel = wheelGuard(view);
   const onWheel = (ev: WheelEvent): void => {
-    if (!wheel.mine()) return;
+    if (!wheel.mine(ev)) return;
     ev.preventDefault();
     rect = view.getBoundingClientRect();
     const dy = Math.max(-240, Math.min(240, ev.deltaY * (ev.deltaMode === 1 ? 16 : ev.deltaMode === 2 ? 200 : 1)));
