@@ -21,23 +21,19 @@ Pure mathematics is left out.
   the lowest state is in). This completes a first pass through the three volumes of *University Physics*.
 - **Engineering, first part, 23 Dec 2026:** 111 entries, so 657 in all: stress, shafts, beams, columns, pipes and pumps, open channels,
   groundwater, heat transfer, engines; with 62 drawings on 102 of them. Main sources: *Strength of Materials* (Virginia Tech),
-  Maurer's *Hydraulics and Water Resources*, the DOE handbook on heat and flow, and the notes of MIT 16.050. **30 more are written,
-  corrected and read twice, but held back** until a second source has been read on its own page, not through a summary: pressure
-  vessels, gears, stress concentration, greatest shear stress, buckling with other supports, force on a sluice gate, hydraulic
-  jumps, pump power, suction head, compressor, Brayton cycle, Breguet range and others (`VERIFICATION.md` lists them).
+  Maurer's *Hydraulics and Water Resources*, the DOE handbook on heat and flow, and the notes of MIT 16.050. 30 more were written and held back for
+  want of a second source; 23 of them joined with the statistical physics batch (below), 7 still wait (`VERIFICATION.md` lists them).
 - **Advanced mechanics, 23 Dec 2026:** 75 entries, so 732 in all: central forces and scattering (18), rotating frames, rigid bodies and
   coupled oscillators (25), Lagrangian and Hamiltonian mechanics (32), with 37 drawings. Main source: Cline's *Variational Principles in
-  Classical Mechanics*. Four more are written but held back, as no second source on file states them: the Lagrangian density and the field equation of a
-  rod, Liouville's theorem, and effective gravity at a latitude.
+  Classical Mechanics*. One more is written but held back for want of a second source: effective gravity at a latitude.
 - **Physical chemistry, 23 Dec 2026:** 125 entries, so 857 in all: mixtures and solutions (23), phase changes (13), heat and free energy of
   reactions (24), chemical equilibrium (7), acids and bases (11), electrochemistry (7), reaction rates (15), partition functions and energy
-  levels (25), with 49 drawings. Main sources: OpenStax *Chemistry 2e* and Wexler's course at Washington University. Four more are written but held back,
-  as their second source is missing or weak: parts per million, the Born-Haber cycle, the heat capacity of two levels, the entropy change from
-  microstates.
+  levels (25), with 49 drawings. Main sources: OpenStax *Chemistry 2e* and Wexler's course at Washington University. Two more are written but held back,
+  as their second source is missing or weak: parts per million and the Born-Haber cycle.
 - **Physics of living things, 23 Dec 2026:** 125 entries, so 982 in all: circulation (21), breathing (16), energy of the body (4), nerves (16),
   muscles and movement (11), cells and molecules (9), eyes and ears (10), medical imaging (36), radiation in the body (2), with 83 drawings. Main
   sources: OpenStax *College Physics 2e* and *Anatomy and Physiology 2e*, Messina's *BiophysicsBioImaging*, Barlow's *Part One*, Larson's MRI
-  course. **19 more are written but held back**, as no second source that states them was found: the Fick principle, oxygen delivery, dead
+  course. **18 more are written but held back**, as no second source that states them was found: oxygen delivery, dead
   space, shunt, the elbow and back joints, standing sway, the middle ear, Doppler ultrasound and others (`VERIFICATION.md` lists them).
 - **Stars, space and plasmas, 23 Dec 2026:** 175 entries, so 1,157 in all: spaceflight (45), planets (14), starlight (22), the inside of stars (28), white
   dwarfs (6), gas clouds (19), the growth of the universe (16), plasmas (25), with 97 drawings. New subject "Astronomy and space"; four older entries on cosmology
@@ -54,6 +50,10 @@ Pure mathematics is left out.
   New topics "Transmission lines and waveguides", "Antennas and radiation", "Beams, resonators and coherence" and "Statistical physics". Main sources: Ellingson's *Electromagnetics*,
   Lippitz's notes (in German), TU Delft's *BSc Optics*, MIT 8.06. **5 more are written but held back** for want of a second source: power given to a load, radiation resistance of a short
   dipole, directivity, and the phase and group velocity in a waveguide.
+- **Statistical physics, and the flow of fluids and gases, 23 Dec 2026:** 139 entries, so 1,526 in all: random walks, diffusion, Brownian motion, magnets, phase changes, quantum gases (50); stress and
+  rotation in fluids, potential flow, water waves, shock waves, winds and ocean currents (60); and 29 of the 69 held entries, now with a second source; with 54 drawings on 93 of them. New topic "Flow of fluids and
+  gases" under Mechanics. Main sources: Hjorth-Jensen's *Computational Physics*, Seago's notes, MacMillan's *Introduction to Fluid Dynamics*, Tilton's *Incompressible Fluid Mechanics*, Niemeyer's gas dynamics notes,
+  Klymak's *Introduction to Physical Oceanography*. **40 written entries are still held back** (7 engineering, 1 mechanics, 2 chemistry, 18 living things, 5 astronomy, 2 relativity, 5 electromagnetism).
 - **Going live (owner, 22 Dec 2026):** each batch of equations goes live by itself once its checks pass, without a preview to
   approve, until the set is comprehensive. A change to the pages' or the map's design still needs a preview.
 - **Two sources for every equation (owner, 22 Dec 2026; also for every future batch).** Crowell's *Simple Nature* confirms 255
@@ -62,7 +62,7 @@ Pure mathematics is left out.
   physical chemistry (`further-sources-chemistry.ts`), 51 those of living things (`further-sources-biology.ts`; about a third of these are
   program code or notebooks of open scientific software and courses, not a book), 57 those of stars, space and plasmas
   (`further-sources-astronomy.ts`; more than half of these are program code or its documentation), 17 those of general relativity (`further-sources-relativity.ts`),
-  and 37 those of the second part of electromagnetism, optics, quantum physics and solids (`further-sources-modern.ts`): MIT OpenCourseWare notes, Garrett's
+  37 those of the second part of electromagnetism, optics, quantum physics and solids (`further-sources-modern.ts`), and 50 those of statistical physics, flow and the entries that had been held (`further-sources-flow.ts`): MIT OpenCourseWare notes, Garrett's
   *Understanding Acoustics*, TU Delft's *BSc Optics*, US Department of Energy handbooks, the Particle Data Group's review, NIST,
   and books on LibreTexts. A page names both sources and says where they put it differently.
 - **Licences (owner, 22 Dec 2026):** using OpenStax is fine, and non-commercial teaching notes such as MIT's may be used as second
@@ -71,10 +71,10 @@ Pure mathematics is left out.
   by link only: no copied text or pictures, no saved NCERT copy, and NASA cited as a source that was checked, never as the author of
   our words. None is used yet. Lecture notes that state no licence were set aside.
 - **"Empirical law" tag (owner, 22 Dec 2026):** on the laws that a source calls empirical or says were found from measurements
-  (`empirical.ts`, 31 so far).
+  (`empirical.ts`, 33 so far).
 - **Dimensions and drawings (owner, 22 Dec 2026, on a rendered preview):** each equation page has a Dimensions section, quantity pages
   list the quantities with the same dimensions, and the contents can be grouped by dimensions; all say that equal dimensions do not make
-  two quantities the same. 663 original drawings on the pages of 1,132 equations, 276 of them moving
+  two quantities the same. 717 original drawings on the pages of 1,225 equations, 308 of them moving
   (`pictures/`; the briefs and what the checks found are in `VERIFICATION.md`). Later batches of drawings in this style go live by
   themselves once their checks pass: 0 to 3 for each equation, usually 1, inspired by the sources but never copied.
 - **Checks:** each entry read against its source twice, the second time by an AI model that had not made the records, and compared
@@ -86,14 +86,14 @@ Pure mathematics is left out.
   files that large, so each whole book still has to be saved through the owner's Chrome.
   The new engineering sources are `pending` too: 14 chapters of *Strength of Materials*, Maurer's PDF, three MIT PDFs, and one zip file
   for each source kept on GitHub (Code, Download ZIP, at the version named in `references.json`), now also Cline, Hjorth-Jensen, Seri
-  and the chemistry, biology, astronomy, relativity, electromagnetism, optics and solids sources. The OpenStax books are PDFs from openstax.org.
+  and the chemistry, biology, astronomy, relativity, electromagnetism, optics, solids, statistical physics and fluids sources. The OpenStax books are PDFs from openstax.org.
 - **Next steps:**
-  0. Engineering, second part: through the owner's Chrome, read the pages that were seen only through a summary (MIT 3.11 modules on
-     beams, pressure vessels, torsion and stress; MIT 1.72 lecture 8; MIT 12.090 chapter 5; others) and find second sources for the rest.
-  1. Drawings where one still helps: the 255 equations without one are mostly plain definitions, variants, or have a graph that
+  0. Second sources for the 40 held entries. The five on electromagnetism have not been searched for a second time.
+  1. Drawings where one still helps: the 301 equations without one are mostly plain definitions, variants, or have a graph that
      says it. Check a new one twice before it goes live: by its maker, and by a reader who did not make it.
   2. Other areas, which need new sources; engineering, advanced mechanics, physical chemistry, the physics of living things,
-     astronomy and general relativity are begun; next more statistical mechanics (its best sources, at MIT and LibreTexts, need the owner's Chrome).
+     astronomy, general relativity, statistical physics and fluid dynamics are begun. Gaps seen: nuclear reactors and the mass formula of nuclei, the Dirac and
+     Klein-Gordon equations, chaos, and in fluids boundary-layer drag of other shapes, instabilities, film flow, added mass and planetary waves.
   3. The map keeps all four views for now (owner, 22 Dec 2026). With thirteen subjects it opens grouped by subject.
   4. Later: material and engineering data tables (D12), numerical solving of simple time-dependent cases (D4).
 
@@ -107,7 +107,7 @@ Pure mathematics is left out.
   `thermodynamics.ts`, `electric-field.ts`, `electric-potential.ts`, `capacitors.ts`, `circuits.ts`, `alternating-current.ts`,
   `magnetism.ts`, `induction.ts`, `em-waves.ts`, `reflection-refraction.ts`, `lenses.ts`, `interference.ts`, `relativity.ts`,
   `photons.ts`, `quantum-mechanics.ts`, `atoms.ts`, `molecules-solids.ts`, `nuclei.ts`, `particles.ts`, those of engineering and advanced mechanics, and for chemistry `kinetics.ts`,
-  `equilibrium.ts`, `electrochemistry.ts`, `solutions.ts`, `thermochemistry.ts`, `statistical-thermo.ts`, and for living things `body.ts`, `nerves.ts`, `cells.ts`, `muscles.ts`, `senses.ts`, `imaging.ts`, and for astronomy and plasmas `spaceflight.ts`, `planets.ts`, `starlight.ts`, `stellar.ts`, `interstellar.ts`, `galaxies.ts`, `plasma.ts`, for general relativity `curved-spacetime.ts`, and `guided-waves.ts`, `wave-optics.ts`, `quantum-solids.ts`), `quantities*.ts`,
+  `equilibrium.ts`, `electrochemistry.ts`, `solutions.ts`, `thermochemistry.ts`, `statistical-thermo.ts`, and for living things `body.ts`, `nerves.ts`, `cells.ts`, `muscles.ts`, `senses.ts`, `imaging.ts`, and for astronomy and plasmas `spaceflight.ts`, `planets.ts`, `starlight.ts`, `stellar.ts`, `interstellar.ts`, `galaxies.ts`, `plasma.ts`, for general relativity `curved-spacetime.ts`, `guided-waves.ts`, `wave-optics.ts`, `quantum-solids.ts`, `random-motion.ts` and `fluid-dynamics.ts`), `quantities*.ts`,
   `second-source.ts` and `further-sources.ts` (the second source of each entry), `empirical.ts` (which laws are empirical), `constants.ts`, `families.ts` (simple and fuller versions compared), `subjects.ts`,
   `readings.ts` (who read a batch a second time). `web/records.ts` gathers them.
 - Engine, all pure: `expr.ts` (formula language), `units.ts`, `dim.ts` and `dimensions.ts` (dimensions), `solve.ts` (rearranging and numeric

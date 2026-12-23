@@ -32,6 +32,10 @@ export const QUANTITIES_HYDRAULICS: Quantity[] = [
       { label: "Water at 40 °C", value: 6.751e-7, unit: "m^2/s", ref: M, where: WATER },
       { label: "Water at 60 °C", value: 4.857e-7, unit: "m^2/s", ref: M, where: WATER },
       { label: "Water at 100 °C", value: 3.029e-7, unit: "m^2/s", ref: M, where: WATER },
+      { label: "Air, at 15 °C", value: 0.15, unit: "cm^2/s", ref: "macmillan-fluids", where: "section 1.6 \"Viscosity\", table of viscosities" },
+      { label: "Olive oil, at 15 °C", value: 1.0, unit: "cm^2/s", ref: "macmillan-fluids", where: "section 1.6 \"Viscosity\", table of viscosities" },
+      { label: "Glycerine, at 15 °C", value: 18, unit: "cm^2/s", ref: "macmillan-fluids", where: "section 1.6 \"Viscosity\", table of viscosities" },
+      { label: "Golden syrup, at 15 °C", value: 1200, unit: "cm^2/s", ref: "macmillan-fluids", where: "section 1.6 \"Viscosity\", table of viscosities" },
     ],
   },
   {

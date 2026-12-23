@@ -830,4 +830,22 @@ export const BODY: Entry[] = [
     source: { ...CP146, eq: "14.40" },
     checks: { reread: REREAD_3 },
   },
+  {
+    id: "fick-principle", name: "Fick principle", aka: ["Fick's principle for cardiac output"], kind: "law", form: "calculable",
+    subject: "biology", topic: "circulation", level: 2,
+    formula: "CO = V_O2_dot/(C_a - C_v)",
+    statement: "The blood flow can be found from the oxygen that the body uses. It is the oxygen used per unit of time divided by how much oxygen each unit of blood loses on its way from the arteries to the veins.",
+    symbols: {
+      CO: { q: "volume-flow-rate", meaning: "cardiac output: the blood flow through the whole body", unit: "L/min", min: 0 },
+      V_O2_dot: { q: "volume-flow-rate", meaning: "oxygen used by the body: volume of oxygen gas per unit of time", unit: "mL/min", min: 0 },
+      C_a: { q: "gas-content", meaning: "oxygen content of the blood in the arteries", unit: "mL/dL", min: 0 },
+      C_v: { q: "gas-content", meaning: "oxygen content of the mixed blood from all the veins, taken from the artery to the lungs", unit: "mL/dL", min: 0 },
+    },
+    constants: [],
+    assumptions: ["All the oxygen used is taken from the blood that flows through.", "The two blood samples must stand for all of the blood: mixed blood from the artery to the lungs, and blood from an artery of the body."],
+    from: [],
+    derivation: "The source states the principle for any organ and any substance that the organ takes up from the blood. Here the organ is the whole body and the substance is oxygen.",
+    checks: { reread: REREAD_3 },
+    source: barlow("Equipment, Cardiac Output Measurement"),
+  },
 ];

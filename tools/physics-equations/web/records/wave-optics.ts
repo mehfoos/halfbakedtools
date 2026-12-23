@@ -1061,10 +1061,10 @@ export const WAVE_OPTICS: Entry[] = [
     constants: [],
     assumptions: ["The light is in thermal equilibrium.", "All the photons belong to a single mode of the light, with one frequency, one direction and one polarisation."],
     from: [
-      { id: "boltzmann-distribution-levels", how: "The chance of n photons falls as exp(−nhν/(k_BT)), because n photons need the energy nhν." },
+      { id: "boltzmann-distribution-levels", how: "The chance of n photons falls as exp(−nhν/(k_B T)), because n photons need the energy nhν." },
       { id: "photon-energy", how: "It gives the energy hν of each photon." },
     ],
-    derivation: "The chances are scaled so that they add up to 1. The temperature is then replaced by the average number of photons, 1/(exp(hν/(k_BT)) − 1). The source prints this average as n̄.",
+    derivation: "The chances are scaled so that they add up to 1. The temperature is then replaced by the average number of photons, 1/(exp(hν/(k_B T)) − 1). The source prints this average as n̄.",
     checks: { reread: REREAD_3 },
     source: lippitz("Chapter 8, Photon stream of thermal light"),
   },

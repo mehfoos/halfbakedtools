@@ -43,7 +43,7 @@ export const CELLS: Entry[] = [
     constants: ["k_B"],
     assumptions: ["The particle is a sphere.", "The drag on it follows Stokes' law, so it moves slowly.", "The liquid itself does not flow."],
     from: [{ id: "stokes-law", how: "The drag on the particle is the friction factor 6πηr times its speed." }],
-    derivation: "The source treats the slope in concentration as a force that drives the particles. This gives them the speed DF/(k_BT). Setting the force equal to the drag, F = fs, gives D = k_BT/f, and Stokes' law gives f = 6πηr. The source prints these as two formulas.",
+    derivation: "The source treats the slope in concentration as a force that drives the particles. This gives them the speed DF/(k_B T). Setting the force equal to the drag, F = fs, gives D = k_B T/f, and Stokes' law gives f = 6πηr. The source prints these as two formulas.",
     source: { ...KOI, section: "Chemistry of Fluid, Diffusion, Convection, and Their Related Topics", eq: "not numbered" },
     checks: { reread: REREAD_3 },
   },

@@ -363,7 +363,7 @@ export const IMAGING: Entry[] = [
       T: { q: "temperature", meaning: T_BODY, min: 0, exclusiveMin: true },
     },
     constants: ["h", "k_B"],
-    assumptions: [SPIN_HALF, THERMAL, "The energy difference between the two states is much smaller than the thermal energy k_BT, so the polarisation is low."],
+    assumptions: [SPIN_HALF, THERMAL, "The energy difference between the two states is much smaller than the thermal energy k_B T, so the polarisation is low."],
     from: [{ id: "spin-polarisation", how: "For a small exponent x, 1 − e^(−x) is about x and 1 + e^(−x) is about 2, so the fraction is about x/2." }],
     approxOf: { id: "spin-polarisation", when: "the exponent is small, which is the case when the polarisation is low", ref: "larson-mri", where: "Chapter \"Spin Physics\", \"Fractional Polarization\"" },
     source: { ...SPIN, eq: "not numbered (under \"Fractional Polarization\")" },

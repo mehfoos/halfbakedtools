@@ -21,6 +21,8 @@ const S85 = { ...CLINE, section: "8.5 Applications of Hamiltonian Dynamics" };
 const S92 = { ...CLINE, section: "9.2 Hamilton's Principle of Stationary Action" };
 const S152 = { ...CLINE, section: "15.2 Poisson bracket Representation of Hamiltonian Mechanics" };
 const S155 = { ...CLINE, section: "15.5 Action-angle Variables" };
+const S162 = { ...CLINE, section: "16.2 The Continuous Uniform Linear Chain" };
+const S163 = { ...CLINE, section: "16.3 The Lagrangian density formulation for continuous systems" };
 
 const ANY_Q = "generalised coordinate: a quantity that says where a part of the system is. Here it is a length, so that the units can be checked. It can also be an angle or another quantity";
 const ANY_Q_DOT = "generalised velocity: how fast the coordinate q changes with time. If q is an angle, it is an angular velocity";
@@ -749,5 +751,90 @@ export const ANALYTICAL_MECHANICS: Entry[] = [
     derivation: "The equation for the angle gives θ̇² = (2g/R)(1 − cos θ), and putting this into the equation for the distance gives the force. It is zero when cos θ = 2/3, which is 48.2°, whatever the mass and the radius.",
     source: { ...S69, eq: "not numbered (Example 6.9.1)" },
     checks: { reread: REREAD_3 },
+  },
+  {
+    id: "lagrangian-density", name: "Lagrangian density of an elastic rod", aka: ["Lagrangian density of a continuous linear chain"], kind: "definition", form: "calculable",
+    subject: "mechanics", topic: "analytical-mechanics", level: 3,
+    formula: "L_dens = (1/2)*(rho*q_dot^2 - E*deriv(q, x)^2)",
+    calc: { formula: "L_dens = (1/2)*(rho*q_dot^2 - E*q_prime^2)", note: "The calculator uses q′ for the slope dq/dx." },
+    statement: "This is the Lagrangian of each cubic metre of a rod that carries waves along its length. Newton's laws deal with separate objects. This form deals with something continuous, in which every point has its own displacement.",
+    symbols: {
+      L_dens: { q: "lagrangian-density", meaning: "Lagrangian density: kinetic energy minus potential energy for each cubic metre of the rod" },
+      rho: { q: "density", meaning: "density of the rod", min: 0 },
+      q_dot: { q: "velocity", meaning: "velocity of the material at one point: how fast the displacement q changes with time" },
+      E: { q: "elastic-modulus", meaning: "Young's modulus of the rod: how stiff it is", min: 0, unit: "GPa" },
+      q: { q: "position", meaning: "displacement of the material at one point from its rest position, along the rod" },
+      x: { q: "position", meaning: "position along the rod. It only says which point is meant" },
+      q_prime: { q: "strain", meaning: "how much the displacement changes from point to point, dq/dx, for the calculator" },
+    },
+    constants: [],
+    assumptions: [
+      "The rod is uniform, and the displacements are along its length.",
+      "The stretching is elastic.",
+      "For waves across a stretched string, the source replaces Young's modulus by the tension and the density by the mass per length.",
+    ],
+    from: [
+      { id: "lagrangian", how: "Start from the Lagrangian of a row of equal masses joined by equal springs, and let the spacing shrink to zero." },
+      { id: "density", how: "The mass of each small piece is the density times its volume." },
+      { id: "youngs-modulus", how: "Young's modulus gives the stiffness of the spring that stands for each small piece." },
+    ],
+    derivation: "The source takes the Lagrangian of the row of masses from its chapter on coupled oscillators.",
+    checks: { reread: REREAD_3 },
+    source: { ...S162, eq: "16.5" },
+  },
+  {
+    id: "field-equation", name: "Lagrange's equation for a continuous system", aka: ["Euler-Lagrange equation for a field"], kind: "derived", form: "statement",
+    subject: "mechanics", topic: "analytical-mechanics", level: 3,
+    formula: "pderiv(pderiv(L_dens, q_dot), t) + pderiv(pderiv(L_dens, q_prime), x) - pderiv(L_dens, q) = 0",
+    statement: "This gives the equation of motion of something spread out, such as a rod or a string that carries waves. Newton's laws would need an equation for every small piece. Here one equation covers the displacement at all points and all times.",
+    symbols: {
+      L_dens: { q: "lagrangian-density", meaning: "Lagrangian density: kinetic energy minus potential energy for each cubic metre. For a string it is taken for each metre of length" },
+      q_dot: { q: "velocity", meaning: "how fast the displacement q changes with time at one point" },
+      t: { q: "time", meaning: "time" },
+      q_prime: { q: "strain", meaning: "how much the displacement changes from point to point, dq/dx" },
+      x: { q: "position", meaning: "position along the rod or string" },
+      q: { q: "position", meaning: "displacement at the point x at the time t. It plays the part of a generalised coordinate, with one value for each point" },
+    },
+    constants: [],
+    assumptions: ["The system extends along one direction, x. In three dimensions the source adds similar terms for the other two directions.", "The displacement is a smooth function of position and time."],
+    from: [
+      { id: "hamiltons-principle", how: "The action must not change to first order when the displacement is changed slightly between fixed limits." },
+      { id: "action", how: "The action is now an integral of the Lagrangian density over both position and time." },
+    ],
+    derivation: "The method is the same as for Euler's differential equation. Integrating by parts, now in both position and time, gives one term for each.",
+    solved: [
+      { entry: "sound-speed-solid", when: "the system is an elastic rod with waves along its length" },
+      { entry: "wave-speed-string", when: "the system is a stretched string with waves across it" },
+    ],
+    checks: { reread: REREAD_3 },
+    source: { ...S163, eq: "16.20" },
+  },
+  {
+    id: "liouville-theorem", name: "Liouville's theorem", aka: ["conservation of density in phase space"], kind: "derived", form: "statement",
+    subject: "mechanics", topic: "analytical-mechanics", level: 3,
+    formula: "pderiv(rho, t) + (pderiv(H, p)*pderiv(rho, q) - pderiv(H, q)*pderiv(rho, p)) = 0",
+    statement: "Mark many copies of a system, each as a point with a coordinate and a momentum. As they move, the points flow like a fluid that cannot be squeezed: the density around a moving point stays the same. Newton's laws follow one system. This describes many at once, which statistical physics needs.",
+    symbols: {
+      rho: { q: "phase-space-density", meaning: "density of the points in phase space, the space whose axes are the coordinate q and the momentum p" },
+      t: { q: "time", meaning: "time" },
+      H: { q: "hamiltonian", meaning: ANY_H },
+      q: { q: "generalised-coordinate", meaning: ANY_Q },
+      p: { q: "generalised-momentum", meaning: ANY_P },
+    },
+    constants: [],
+    assumptions: [
+      "The formula is written for one coordinate and its momentum. With more, add the two terms in the bracket for each pair.",
+      "Hamilton's equations hold. The theorem does not apply when energy is lost, for example to friction.",
+      "No points appear or disappear.",
+      "There are so many points that their density can be treated as smooth.",
+    ],
+    from: [
+      { id: "hamiltons-equation-position", how: "It gives the speed at which the points move along the q axis." },
+      { id: "hamiltons-equation-momentum", how: "It gives the speed at which they move along the p axis." },
+      { id: "poisson-bracket", how: "The part in brackets is the Poisson bracket {ρ, H}, so the theorem reads ∂ρ/∂t + {ρ, H} = 0." },
+    ],
+    derivation: "The source counts the points that flow into and out of a small rectangle in phase space. With Hamilton's equations, the terms that would squeeze the flow together cancel. The left side is the total rate of change dρ/dt seen by a moving point.",
+    checks: { reread: REREAD_3 },
+    source: { ...S152, eq: "15.70, written out as in the line before it" },
   },
 ];

@@ -34,4 +34,6 @@ export const EMPIRICAL_LAWS: Record<string, Empirical> = {
   "mass-luminosity-relation": { ref: "openstax-astro", where: "section 18.2", text: "The source reads it off a graph of the measured masses and luminosities of stars, and calls it an observed relation." },
   "stellar-mass-function-power-law": { ref: "brown-stellar", where: "chapter The Initial Mass Function", text: "The source gives an exponent that was fitted to measurements of the stars around the Sun." },
   "sellmeier-equation": { ref: "optcom", where: "refractive_index/sellmeier.py, description of the class Sellmeier", text: "The second source calls it an empirical relationship. Its numbers are fitted to measurements of each material." },
+  "virial-expansion": { ref: "pagano-statmech", where: "chapter 9", text: "A source says that it was first introduced as a formula to fit measurements." },
+  "ficks-law": { ref: "hjorth-jensen-cqmech", where: "chapter 12, Diffusion Equation", text: "The source says that experiments strongly indicate it." },
 };

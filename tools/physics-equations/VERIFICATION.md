@@ -485,3 +485,37 @@ GPL-3.0. Qucs: GPL-2.0 or later. Tissino, Kolatan, optcom: Apache 2.0. scikit-rf
 
 **Pages.** All 160 new pages and the quantity pages, among 278 looked at by a script at 390 and 1280 px in headless Chromium: no error, nothing wider than the screen, 59 of 59 examples load and match. The names of people in the
 names of quantities now keep their capital letter ("Curie constant").
+
+## Statistical physics, the flow of fluids and gases, and entries that had been held (23 Dec 2026)
+
+**Typing and second reading.** 110 new entries were typed by AI models from Hjorth-Jensen's *Computational Physics* (Oslo), Seago's notes, MacMillan's *Introduction to Fluid Dynamics*, Tilton's *Incompressible Fluid Mechanics*, Niemeyer's
+notes on gas dynamics, Klymak's *Introduction to Physical Oceanography*, Hetland's notes on coasts, and others. Other AI models, which had not made them, read all of them against the sources, worked the formulas and examples out again, and read the second
+sources of the 29 entries that had been held. No wrong formula was found. Four notes or meanings would have misled (the buoyancy frequency in air, the way a current turns round a hump of water, Kelvin's theorem, the
+heat flow through a sphere) and about 25 points of wording, conditions and places in sources were corrected.
+
+**Entries that had been held.** 29 of 69 now have a second source that was read in its own files: 23 on engineering, 3 on mechanics, 2 on chemistry, 1 on living things. All had been read against their first source twice, the Fick principle on this day. Suction head and overall propulsion efficiency are worded to say how the second
+source defines them. A source for the force at the elbow was set aside: it has only numbers, leaves out the weight of the forearm, and its history gave no confidence.
+
+**Still held, 40.** Engineering 7: stress concentration, safety factor, cantilever with an even load, axial stress in a cylinder, required section modulus, system curve, Brayton net work. Mechanics: effective gravity at a latitude. Chemistry: parts
+per million, the Born-Haber cycle. Living things 18 (those listed above without the Fick principle), astronomy 5, relativity 2. Electromagnetism 5, not searched for again.
+
+**Second sources that match only in part**, each with a note on its page: spin susceptibility of a metal (stops one step earlier), Bond number, temperature behind a shock, speed of a geostrophic current, buoyancy frequency (the form for air), bars in series,
+centre of pressure (upright surface only), conduction through a sphere, the three gear equations, the Fick principle (for a tracer in the brain), Lagrangian density, bearing stress. About a third of the second sources are program code or its documentation.
+
+**Slips found in the sources,** none copied. Hjorth-Jensen: D = l²/Δt (put right later in the same chapter), v₀²/ξ for v₀²/ξ², the density of states without the power 3/2 and with h for ħ. Seago: v₀/γ² for v₀²/γ², k_B missing in a critical temperature, π² for
+π⁵ in a heat capacity. Bedaque: ħ for h in the thermal wavelength, a missing 2π. Beddard: a stray factor 2. Pagano: 2.264 for 2.269. Niemeyer: a stray square, cos μ for cot μ. Tilton: ω = Ω for 2Ω. MacMillan: a missing minus in 4.35, a sign in 4.2.1, and Kelvin's
+theorem said to hold in a viscous fluid. Klymak: β at 30° is 2.0 × 10⁻¹¹, not 2.3 × 10⁻¹¹; the speed of deep-water waves said to depend on the depth. Hetland: (u_z)² printed as (u_zz)², the Ekman depth upside down. Tschanz: m for Γ. Ebtehaj: the sign of the
+energy lost. Schneider: a missing N k_B.
+
+**Empirical laws.** Two more, 33 in all: the virial expansion and Fick's law of diffusion.
+
+**Drawings, 54** (32 moving), on 93 of the 139 equations. Made by two AI models and checked by others that had not made them. Corrected: jump rates nine times too large for the picture (1 and 3 a second for 1/9 and 1/3), eddies in a hydraulic jump that turned
+the wrong way, a kink where two laws for the speed near a wall meet, and 14 smaller points on labels and wording. The samples of a magnet and the random walks are computed with fixed random numbers, and those shown were chosen to be typical. The oxygen numbers in
+the drawing of the Fick principle (20 and 15 mL in 100 mL of blood, 250 mL a minute) are usual resting values, not taken from a source on file; its caption calls them ordinary. Tests compare the main numbers with the formulas.
+
+**Not checked.** No engineer, oceanographer, statistical physicist or other person has checked these entries or drawings.
+
+**Terms.** Read before use. MacMillan, Martin: CC BY-SA 4.0. Klymak, Niemeyer, van Woudenberg, Ruijgrok, AeroPython's text: CC BY 4.0. Hirasaki: CC BY 3.0. Tilton: CC BY-NC-SA 4.0. Häfner: CC BY-NC-SA 3.0. Hetland: CC BY-NC 3.0. Hjorth-Jensen, NOAA's wave_utils: CC0 1.0.
+NIST's Fire Dynamics Simulator: free to use if its notice is kept. The rest: MIT, BSD, GPL or LGPL. No text, code or picture is copied.
+
+**Pages.** All 139 new pages and the new quantity pages, among 312 looked at by a script at 390 and 1280 px in headless Chromium: no error, nothing wider than the screen, 62 of 62 examples load and match.

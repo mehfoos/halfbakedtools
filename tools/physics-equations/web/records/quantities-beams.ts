@@ -55,4 +55,16 @@ export const QUANTITIES_BEAMS: Quantity[] = [
       { label: "Seam of a beam nailed from three boards, with a shear force of 4,500 N", value: 15247, unit: "N/m", ref: "vt-strength", where: "Example 10.5" },
     ],
   },
+  {
+    id: "effective-length-factor", name: "Effective length factor", symbol: "K", si: "", units: [""],
+    plain: "The number that turns the real length of a column into its effective length, the distance between the points where the bending moment is zero. It depends on how the two ends are held.",
+    aka: [],
+    otherSymbols: [],
+    refValues: [
+      { label: "Both ends pinned", value: 1, unit: "", ref: "vt-strength", where: "Figure 15.9" },
+      { label: "Both ends fixed", value: 0.5, unit: "", ref: "vt-strength", where: "Figure 15.9" },
+      { label: "One end pinned, the other fixed", value: 0.7, unit: "", ref: "vt-strength", where: "Figure 15.9" },
+      { label: "One end fixed, the other free", value: 2, unit: "", ref: "vt-strength", where: "Figure 15.9" },
+    ],
+  },
 ];

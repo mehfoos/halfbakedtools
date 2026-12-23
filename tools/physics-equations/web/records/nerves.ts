@@ -34,7 +34,7 @@ export const NERVES: Entry[] = [
       INSIDE,
     ],
     from: [{ id: "boltzmann-population-ratio", how: "The second source gets it from this ratio. An ion of charge q has the energy qV on each side of the membrane, and the concentrations on the two sides are in the ratio of the two probabilities." }],
-    derivation: "The source states the formula and does not derive it. The second source sets the ratio of the concentrations outside and inside equal to e to the power −q(V_out − V_in)/(k_BT) and solves for the potential difference. For a whole mole of ions, q becomes zF and k_B becomes R.",
+    derivation: "The source states the formula and does not derive it. The second source sets the ratio of the concentrations outside and inside equal to e to the power −q(V_out − V_in)/(k_B T) and solves for the potential difference. For a whole mole of ions, q becomes zF and k_B becomes R.",
     source: { ...BARLOW, eq: "not numbered (under \"Nernst Equation\")" },
     checks: { reread: REREAD_3 },
   },
@@ -57,7 +57,7 @@ export const NERVES: Entry[] = [
       "The potential is that outside the cell, measured from the inside.",
     ],
     from: [{ id: "nernst-potential", how: "Put in the temperature of 310 K and one positive elementary charge, change the natural logarithm to one with base ten, and count the potential the other way round (outside minus inside)." }],
-    derivation: "The source writes the natural logarithm as 2.3 times the logarithm with base ten. The number 61 mV is then 2.3 k_BT/q, rounded.",
+    derivation: "The source writes the natural logarithm as 2.3 times the logarithm with base ten. The number 61 mV is then 2.3 k_B T/q, rounded.",
     example: {
       title: "Potassium ions across the membrane of a nerve cell", where: "Topic 8, text after table 8.3",
       given: { s: [61, "mV"], C_out: [5, "mmol/L"], C_in: [140, "mmol/L"] }, find: "Delta_V", answer: [88, "mV"], sig: 2,

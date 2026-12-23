@@ -15,6 +15,8 @@ import * as sa from "./pictures/stars.ts";
 import * as pl from "./pictures/plasmas.ts";
 import * as im from "./pictures/imaging.ts";
 import * as gr from "./pictures/gravity.ts";
+import * as fl from "./pictures/flow.ts";
+import * as rn from "./pictures/random.ts";
 import * as gw from "./pictures/guided.ts";
 import * as bm from "./pictures/beams.ts";
 import * as sl from "./pictures/solids.ts";
@@ -413,4 +415,41 @@ test("the drawings of electrons and vibrations in solids follow their formulas",
   near(sl.shift(0.4), sum, 1e-6);
   const { rel, so, darwin, all } = sl.FINE;
   near(rel(2, 0) + darwin(2), all(2, 0.5)); near(rel(2, 1) + so(2, 1, 0.5), all(2, 0.5)); near(rel(2, 1) + so(2, 1, 1.5), all(2, 1.5));
+});
+test("the drawings of chance and of many particles follow their formulas", () => {
+  const { p, N } = rn.COINS;
+  for (const many of N) { let s = 0, m = 0; for (let k = 0; k <= many; k++) { s += rn.binomial(many, p, k); m += k * rn.binomial(many, p, k); } near(s, 1); near(m, many * p); }
+  let s = 0; for (let k = 0; k < 60; k++) s += rn.poisson(9, k); near(s, 1);
+  near(rn.within(1), 0.6827, 1e-4); near(rn.within(2), 0.9545, 1e-4); near(rn.within(3), 0.9973, 1e-4);
+  near(rn.logFactorial(10), Math.log(3628800));
+  for (const x of [0.02, 0.5, 3]) near(rn.msd(x), 2 * x - 3 + 4 * Math.exp(-x) - Math.exp(-2 * x), 1e-4);
+  near(rn.msd(1e4) / 2e4, 1, 1e-3); near(rn.meanV2(50), 1); near(rn.meanV2(0), rn.FAST ** 2);
+  near(rn.kick(4) / rn.kick(1), 2); near(rn.reach(1) / rn.reach(4), 2); near(rn.vrms(4) / rn.vrms(1), 2); near(rn.jitterWidth(1) / rn.jitterWidth(4), 2);
+  near(rn.condensed(0.5), 1 - 0.5 ** 1.5); near(rn.condensed(1.2), 0);
+  for (const T of rn.CHAIN.T) { near(1 - 2 * rn.flipped(T), Math.tanh(1 / T)); near(Math.exp(-1 / rn.corr(T)), Math.tanh(1 / T)); }
+  near(Math.sinh(2 / rn.CRITICAL), 1); near(rn.CRITICAL, 2.269, 1e-3);
+  const m0 = Math.sqrt(-rn.LANDAU.below); near(rn.landau(rn.LANDAU.below, m0), -(rn.LANDAU.below ** 2) / 4); // lowest where a + m² = 0
+  near(rn.reduced(1, 1), 1);
+  let b = 0; const q = 0.7; for (let i = 0; i < 200000; i++) { const r = 1 + ((i + 0.5) / 200000) * 60; b += (1 - Math.exp(q / r ** 6)) * r * r * (60 / 200000); } near(rn.virial(q), 1 + 3 * b, 1e-3); // B₂/b from the integral over r
+  const { p: [pi, pj], nu: [up, down] } = rn.BALANCE; near(pi! * up!, pj! * down!); near(rn.BALANCE.dots * pi! * up!, 1);
+});
+test("the drawings of flow, waves, machines and vessels follow their formulas", () => {
+  near(fl.SHAKEN[0]!.delta / fl.SHAKEN[1]!.delta, Math.sqrt(fl.SHAKEN[1]!.omega / fl.SHAKEN[0]!.omega));
+  for (const x of [0, 150, 300]) near(fl.narrowSpeed(x) * fl.halfHeight(x), fl.NARROW.slow * fl.NARROW.wide);
+  near(Object.values(fl.LOOP.sums).reduce((a, x) => a + x, 0), fl.LOOP.cells * fl.LOOP.cell); near((fl.TUBE.r1 / fl.TUBE.r2) ** 2, fl.TUBE.turns2 / fl.TUBE.turns1);
+  near(fl.stream(fl.POST.a, 0), 0); near(fl.stream(0, fl.POST.a), 0); near(fl.postPressure(Math.PI / 2), 1 - fl.postSpeed(fl.POST.a, Math.PI / 2).phi ** 2);
+  near(fl.lift, -fl.wingCirculation);
+  near(fl.wallSpeed(200) - fl.wallSpeed(100), Math.log(2) / fl.LOG.kappa); near(fl.wallSpeed(400) - fl.wallSpeed(200), fl.wallSpeed(100) - fl.wallSpeed(50));
+  near(Math.tanh((2 * Math.PI * fl.SEA.shallow) / fl.SEA.lambda), 4 / 9); near(fl.GROUP.group / fl.GROUP.crest, 0.5);
+  near(fl.rippleSpeed(fl.RIPPLE.slowest), (4 * fl.RIPPLE.g * fl.RIPPLE.Tr) ** 0.25);
+  near(fl.areaRatio(1), 1); near(fl.areaRatio(2), 1.6875); near(fl.pressureRatio(1), 0.5283, 1e-4);
+  near(fl.shockMach(2), 0.57735, 1e-5); near(fl.shockPressure(2), 4.5); near(fl.shockDensity(2), 8 / 3); near(fl.shockTemperature(2), 4.5 / (8 / 3));
+  near(fl.deflection(3, Math.asin(1 / 3)), 0, 1e-9); near(fl.prandtlMeyer(fl.fanMach), fl.FAN.turn); near(fl.coriolis(30), 0.5);
+  for (const u of [0, 0.4, 1]) near((fl.relativeSpin(u) + 1) / fl.columnHeight(u), 1 / fl.COLUMN.H0);
+  near((fl.BOB[1]!.N / fl.BOB[0]!.N) ** 2, fl.BOB[0]!.gap / fl.BOB[1]!.gap);
+  for (const w of fl.INNER.omega) { const a = fl.innerAngle(w); near(w * w, Math.cos(a) ** 2 + (fl.INNER.f * Math.sin(a)) ** 2); }
+  const { y1, Fr1 } = fl.JUMP, y2 = fl.jumpDepth; near(2 * Fr1 ** 2 * y1 ** 3, y1 * y2 * (y1 + y2)); near(fl.jumpLoss, (y2 - y1) ** 3 / (4 * y1 * y2));
+  near(fl.GEARS.teethB / fl.GEARS.teethA, fl.GEARS.rB / fl.GEARS.rA); near(fl.VESSEL.hoop / fl.VESSEL.sphere, 2);
+  let f = 0, moment = 0; for (let i = 0; i < 3000; i++) { const y = 50 + (i + 0.5) / 20; f += y; moment += y * y; } near(fl.gatePress, moment / f, 1e-5);
+  near(1 - fl.braytonHeat.out / fl.braytonHeat.in, 1 - fl.BRAYTON.PR ** (-0.4 / 1.4)); near(fl.bloodFlow, 5);
 });

@@ -23,6 +23,8 @@ import { SPACE } from "./space.ts";
 import { GUIDED } from "./guided.ts";
 import { BEAMS } from "./beams.ts";
 import { SOLIDS } from "./solids.ts";
+import { RANDOM } from "./random.ts";
+import { FLOW } from "./flow.ts";
 import { WAVES } from "./waves.ts";
 
 export const SETS: Record<string, Picture[]> = {
@@ -30,7 +32,7 @@ export const SETS: Record<string, Picture[]> = {
   structures: STRUCTURES, "flow-heat": FLOW_HEAT, frames: FRAMES, analytical: ANALYTICAL,
   body: BODY, nerves: NERVES, imaging: IMAGING, plasmas: PLASMAS, stars: STARS, space: SPACE, gravity: GRAVITY,
   reactions: REACTIONS, solutions: SOLUTIONS, statistical: STATISTICAL,
-  guided: GUIDED, beams: BEAMS, solids: SOLIDS,
+  guided: GUIDED, beams: BEAMS, solids: SOLIDS, random: RANDOM, flow: FLOW,
 };
 export const PICTURES: Picture[] = Object.values(SETS).flat();
 /** The drawings of an entry, each with its place: "set:number". */

@@ -21,7 +21,9 @@ export const QUANTITIES_FORCES: Quantity[] = [
     plain: "How many complete cycles happen each second.",
     aka: [],
     otherSymbols: [],
-    refValues: [],
+    refValues: [
+      { label: "Collisions of one oxygen molecule in a gas, at 300 K and 1 bar", value: 6200000000.0, unit: "Hz", ref: "mit-5-62", where: "lecture 31, page 1, table for O₂" },
+    ],
   },
   {
     id: "angular-velocity", name: "Angular velocity", symbol: "omega", si: "rad/s", units: ["rad/s", "rev/s", "rev/min", "deg/s"],

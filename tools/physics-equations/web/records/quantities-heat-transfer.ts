@@ -123,4 +123,13 @@ export const QUANTITIES_HEAT_TRANSFER: Quantity[] = [
       { label: "Centaur rocket stage", value: 450.5, unit: "s", ref: "weber-orbital", where: "Example: Hohmann Transfer" },
     ],
   },
+  {
+    id: "heating-value", name: "Heating value of a fuel", symbol: "Delta_h_fuel", si: "J/kg", units: ["J/kg", "kJ/kg", "MJ/kg"],
+    plain: "The chemical energy set free when one kilogram of a fuel burns.",
+    aka: ["heat of combustion", "heat of reaction"],
+    otherSymbols: [],
+    refValues: [
+      { label: "Petrol, rounded value used for an ideal engine", value: 4e7, unit: "J/kg", ref: "mit-16-050", where: "Part 2A, section 2.A.1 (the number put in for the heat of reaction of the fuel)" },
+    ],
+  },
 ];

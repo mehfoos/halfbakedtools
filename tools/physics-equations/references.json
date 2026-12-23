@@ -4027,6 +4027,584 @@
           "pending": true
         }
       ]
+    },
+    {
+      "id": "hjorth-jensen-cqmech",
+      "pre": "M. Hjorth-Jensen,",
+      "title": "Computational Physics",
+      "style": "italic",
+      "post": "University of Oslo, 2013, chapters on Monte Carlo methods of the repository CQMech, source files at version 8395f08, 2015.",
+      "url": "https://github.com/ManyBodyPhysics/CQMech",
+      "licence": "CC0 1.0",
+      "usedFor": "Random walks, Brownian motion and the Ising model",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "hjorth-jensen-cqmech_8395f08.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "bedaque-statmech",
+      "pre": "P. Bedaque, transcribed by J. Asercion,",
+      "title": "Lectures on Statistical Mechanics and Thermodynamics",
+      "style": "italic",
+      "post": "notes of the course PHYS 603, source files at version 0f68cc2, 2016.",
+      "url": "https://github.com/jasercion/PHYS-603",
+      "licence": "MIT",
+      "usedFor": "Second source: statistical physics",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "bedaque-statmech_0f68cc2.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "oneale-phys708",
+      "pre": "D. O'Neale,",
+      "title": "Physics 708: Statistical Mechanics",
+      "style": "italic",
+      "post": "University of Auckland, lecture notes, source files at version ddfbc6b, 2017.",
+      "url": "https://github.com/droneale/708Notes2017",
+      "licence": "MIT",
+      "usedFor": "Second source: statistics and ensembles",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "oneale-phys708_ddfbc6b.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-matter",
+      "pre": "W. Seago,",
+      "title": "Physics of Fields and Matter: Matter",
+      "style": "italic",
+      "post": "notes of a course at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-2/Physics-of-Fields-and-Matter/Matter",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: diffusion and entropy",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-statistics",
+      "pre": "W. Seago,",
+      "title": "Statistics",
+      "style": "italic",
+      "post": "notes of a course at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-3/Fourier-Analysis-and-Statistics/Statistics",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: the normal distribution",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ratt-interferometry",
+      "pre": "Community authors of the NASSP Masters' course,",
+      "title": "Fundamentals of Radio Interferometry",
+      "style": "italic",
+      "post": "community book, source files at version e590ab8, 2025.",
+      "url": "https://github.com/ratt-ru/fundamentals_of_interferometry",
+      "licence": "GPL-2.0",
+      "usedFor": "Second source: thermal noise",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "ratt-interferometry_e590ab8.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tilton-fluids",
+      "pre": "N. Tilton,",
+      "title": "Incompressible Fluid Mechanics",
+      "style": "italic",
+      "post": "Colorado School of Mines, book updated on January 11, source files at version 745e2a4, 2026.",
+      "url": "https://github.com/nilstilton/FluidMechBook",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "The flow of fluids with and without friction",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tilton-fluids_745e2a4.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "macmillan-fluids",
+      "pre": "J. D. MacMillan,",
+      "title": "Introduction to Fluid Dynamics",
+      "style": "italic",
+      "post": "source files at version 99a9bd8, 2026.",
+      "url": "https://github.com/josephmacmillan/IntroductionToFluidDynamics",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "The flow of fluids and water waves",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "macmillan-fluids_99a9bd8.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "niemeyer-gas",
+      "pre": "K. E. Niemeyer,",
+      "title": "Gas Dynamics Notes",
+      "style": "italic",
+      "post": "Oregon State University, notes of the course ME 461/561, 2026, doi:10.5281/zenodo.21684073, source files at version a729a2c, 2026.",
+      "url": "https://github.com/kyleniemeyer/gas-dynamics-notes",
+      "licence": "CC BY 4.0",
+      "usedFor": "Fast flow of gases and shock waves",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "niemeyer-gas_a729a2c.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "klymak-ocean",
+      "pre": "J. Klymak,",
+      "title": "Introduction to Physical Oceanography",
+      "style": "italic",
+      "post": "University of Victoria, notes of the course EOS 314, source files at version 5f58722, 2020.",
+      "url": "https://github.com/jklymak/Eos314Text",
+      "licence": "CC BY 4.0",
+      "usedFor": "Water waves and the turning Earth",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "klymak-ocean_5f58722.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "hetland-coastal",
+      "pre": "R. D. Hetland,",
+      "title": "Coastal Dynamics",
+      "style": "italic",
+      "post": "source files at version d9d3eb3, 2024.",
+      "url": "https://github.com/hetland/coastal_dynamics_book",
+      "licence": "CC BY-NC 3.0",
+      "usedFor": "Flows on the turning Earth",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "hetland-coastal_d9d3eb3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "hirasaki-transport",
+      "pre": "G. Hirasaki,",
+      "title": "Transport Phenomena",
+      "style": "italic",
+      "post": "Rice University, notes of the course CHBE 501, source files at version 1dbb6af, 2022.",
+      "url": "https://github.com/cnx-user-books/cnxbook-transport-phenomena",
+      "licence": "CC BY 3.0",
+      "usedFor": "The flow of fluids",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "hirasaki-transport_1dbb6af.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "aeropython",
+      "pre": "L. A. Barba and O. Mesnard,",
+      "title": "AeroPython: Classical Aerodynamics with Python",
+      "style": "italic",
+      "post": "George Washington University, version 1.0, doi:10.21105/jose.00045, source files at version b87af31, 2019.",
+      "url": "https://github.com/barbagroup/AeroPython",
+      "licence": "CC BY 4.0 (text), BSD-3-Clause (code)",
+      "usedFor": "Flow round bodies",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "aeropython_b87af31.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tschanz-fluids",
+      "pre": "T. Tschanz,",
+      "title": "Fluid Mechanics",
+      "style": "italic",
+      "post": "notes of the course ME-280 of T. Schneider at EPFL, source files at version 65e7f9e, 2026.",
+      "url": "https://github.com/ttschnz/ME-280-Fluid-Mechanics",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: the flow of fluids",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tschanz-fluids_65e7f9e.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nist-fds",
+      "pre": "K. McGrattan and others,",
+      "title": "Fire Dynamics Simulator, Technical Reference Guide, Volume 1: Mathematical Model",
+      "style": "italic",
+      "post": "National Institute of Standards and Technology, 2022 (FDS 6.7.9), source files at version ec52dee, 2022.",
+      "url": "https://github.com/firemodels/fds",
+      "licence": "NIST software licence: free to use, copy, change and distribute if the notice is kept; not under copyright in the USA",
+      "usedFor": "Turbulent flow near a wall",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "nist-fds_ec52dee.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nalu-wind",
+      "pre": "Sandia National Laboratories, National Renewable Energy Laboratory and others,",
+      "title": "Nalu-Wind Theory Manual",
+      "style": "italic",
+      "post": "version 2.5.0, source files at version 2382077, 2025.",
+      "url": "https://github.com/Exawind/nalu-wind",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: turbulent flow near a wall",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "nalu-wind_2382077.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "oceananigans",
+      "pre": "A. Ramadhan, G. L. Wagner, C. Hill and others,",
+      "title": "Oceananigans.jl, documentation and program",
+      "style": "italic",
+      "post": "version 0.89.0, source files at version 3ae4df6, 2023.",
+      "url": "https://github.com/CliMA/Oceananigans.jl",
+      "licence": "MIT",
+      "usedFor": "Turbulence and waves inside the ocean",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "oceananigans_3ae4df6.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mitgcm",
+      "pre": "A. Adcroft, J.-M. Campin and others,",
+      "title": "MITgcm Documentation",
+      "style": "italic",
+      "post": "source files at version 7a34ab6, 2026.",
+      "url": "https://github.com/MITgcm/MITgcm",
+      "licence": "MIT",
+      "usedFor": "Flow in layers of different density",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "mitgcm_7a34ab6.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "haefner-thesis",
+      "pre": "D. Häfner,",
+      "title": "Master's thesis, chapter Geophysical Concepts",
+      "style": "italic",
+      "post": "source files at version cc06f14, 2022.",
+      "url": "https://github.com/dionhaefner/dionsthesis",
+      "licence": "CC BY-NC-SA 3.0 (stated in the source file of the thesis)",
+      "usedFor": "Second source: flows on the turning Earth",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "haefner-thesis_cc06f14.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "metpy",
+      "pre": "R. May and others (Unidata),",
+      "title": "MetPy, a collection of tools in Python for weather data",
+      "style": "italic",
+      "post": "version 1.4.0, source files at version 8aa1073, 2022.",
+      "url": "https://github.com/Unidata/MetPy",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: air in layers",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "metpy_8aa1073.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "scikit-aero",
+      "pre": "J. L. Cano and contributors,",
+      "title": "scikit-aero, aeronautical engineering calculations in Python",
+      "style": "italic",
+      "post": "source files at version 0695809, 2020.",
+      "url": "https://github.com/AeroPython/scikit-aero",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: fast flow of gases",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "scikit-aero_0695809.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "aerosandbox",
+      "pre": "P. Sharpe,",
+      "title": "AeroSandbox, aircraft design optimization in Python",
+      "style": "italic",
+      "post": "source files at version 22a5b2d, 2024.",
+      "url": "https://github.com/peterdsharpe/AeroSandbox",
+      "licence": "MIT",
+      "usedFor": "Second source: shock waves, friction on a plate and columns",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "aerosandbox_22a5b2d.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "noaa-wave-utils",
+      "pre": "C. H. Barker,",
+      "title": "wave_utils, tools for linear wave theory",
+      "style": "italic",
+      "post": "National Oceanic and Atmospheric Administration, source files at version a1817cc, 2026.",
+      "url": "https://github.com/NOAA-ORR-ERD/wave_utils",
+      "licence": "CC0 1.0 (work of the US Government)",
+      "usedFor": "Second source: water waves",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "noaa-wave-utils_a1817cc.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "gordon-mechpy",
+      "pre": "Neal Gordon,",
+      "title": "mechpy: a mechanical engineer's toolbox",
+      "style": "italic",
+      "post": "source files at version aae2315, 2020.",
+      "url": "https://github.com/nagordon/mechpy",
+      "licence": "MIT",
+      "usedFor": "Second source: stress",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "gordon-mechpy_aae2315.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "woudenberg-ct1000",
+      "pre": "Tom van Woudenberg,",
+      "title": "CT1000 (TU Delft course book)",
+      "style": "italic",
+      "post": "source files at version bde3836, 2026.",
+      "url": "https://github.com/TUDelft-books/CT1000",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: bars in series",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "woudenberg-ct1000_bde3836.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "freecad-fem",
+      "pre": "Bernd Hahnebach and the FreeCAD contributors,",
+      "title": "FreeCAD, finite element module (femresult/resulttools.py)",
+      "style": "italic",
+      "post": "source files at version 8c123ba, 2022.",
+      "url": "https://github.com/FreeCAD/FreeCAD",
+      "licence": "LGPL-2.0-or-later",
+      "usedFor": "Second source: stress",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "freecad-fem_8c123ba.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "morarescu-cambridge",
+      "pre": "Mihnea Morărescu,",
+      "title": "Cambridge notes: Structures and Materials (1A, Paper 2)",
+      "style": "italic",
+      "post": "source files at version f390690, 2024.",
+      "url": "https://github.com/thmihnea/cambridge_notes",
+      "licence": "MIT",
+      "usedFor": "Second source: pressure vessels",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "morarescu-cambridge_f390690.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "modelica-buildings",
+      "pre": "Michael Wetter and others, Lawrence Berkeley National Laboratory,",
+      "title": "Modelica Buildings Library",
+      "style": "italic",
+      "post": "version 9.1.0, source files at version d34a259, 2022.",
+      "url": "https://github.com/lbl-srg/modelica-buildings",
+      "licence": "BSD 3-clause (modified, as stated in Buildings/legal.html)",
+      "usedFor": "Second source: pumps",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "modelica-buildings_d34a259.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "modelica-standard-library",
+      "pre": "Modelica Association and contributors,",
+      "title": "Modelica Standard Library, Modelica.Fluid",
+      "style": "italic",
+      "post": "source files at version 7ac7a11, 2026.",
+      "url": "https://github.com/modelica/ModelicaStandardLibrary",
+      "licence": "BSD 3-clause",
+      "usedFor": "Second source: pumps",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "modelica-standard-library_7ac7a11.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ebtehaj-hydrology",
+      "pre": "Ardeshir Ebtehaj,",
+      "title": "Hydrologic Design Notebook",
+      "style": "italic",
+      "post": "source files at version 300cf3b, 2024.",
+      "url": "https://github.com/aebtehaj/Hydrologic_Design_Notebook",
+      "licence": "MIT",
+      "usedFor": "Second source: open channels",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "ebtehaj-hydrology_300cf3b.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "phanikumar-tp",
+      "pre": "Gandham Phanikumar,",
+      "title": "Transport Phenomena (course notes, IIT Madras)",
+      "style": "italic",
+      "post": "source files at version 89b957b, 2025.",
+      "url": "https://github.com/gphanikumar/tpnotes",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: heat transfer",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "phanikumar-tp_89b957b.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ruijgrok-performance",
+      "pre": "G. J. J. Ruijgrok and M. Voskuijl,",
+      "title": "Elements of Airplane Performance, 3rd edition, TU Delft OPEN",
+      "style": "italic",
+      "post": "source files at version 887de6f, 2025.",
+      "url": "https://github.com/FLAPERON-Lab/ElementsOfAirplanePerformance",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: engines and range of aircraft",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "ruijgrok-performance_887de6f.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "blengino-gearpy",
+      "pre": "Andrea Blengino,",
+      "title": "gearpy",
+      "style": "italic",
+      "post": "source files at version b2b5b9b, 2024.",
+      "url": "https://github.com/AndreaBlengino/gearpy",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: gears",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "blengino-gearpy_b2b5b9b.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "martin-classical",
+      "pre": "Ryan D. Martin,",
+      "title": "Classical Mechanics (textbook)",
+      "style": "italic",
+      "post": "source files at version 9778fb2, 2018.",
+      "url": "https://github.com/OSTP/ClassicalMechanics",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "Second source: waves in a rod as a field",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "martin-classical_9778fb2.zip",
+          "pending": true
+        }
+      ]
     }
   ]
 }

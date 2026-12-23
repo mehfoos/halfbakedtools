@@ -16,6 +16,7 @@ export const SUBJECTS: Subject[] = [
       { id: "rotation", name: "Rotation" },
       { id: "elasticity", name: "Stretching and squeezing solids" },
       { id: "fluids", name: "Fluids" },
+      { id: "fluid-dynamics", name: "Flow of fluids and gases" },
       { id: "gravitation", name: "Gravitation" },
       { id: "central-forces", name: "Central forces and scattering" },
       { id: "moving-frames", name: "Rotating frames, rigid bodies and coupled oscillators" },
