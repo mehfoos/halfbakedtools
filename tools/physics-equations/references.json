@@ -1266,7 +1266,7 @@
       "ownerCopy": [
         {
           "file": "tudelft-books_ctb1310_01533a4.zip",
-          "pending": true
+          "sha256": "665cb726b08e13b11b13ab4f4a34d53d3c1a04257b381ff0aa719d043ce51ce6"
         }
       ]
     },
@@ -1317,7 +1317,7 @@
       "ownerCopy": [
         {
           "file": "rans_structural-analysis_21a2c09.zip",
-          "pending": true
+          "sha256": "13432afa51c4cee50d62792eed573a2bdf39c6267ea8c8efe5edc42aca04f704"
         }
       ]
     },
@@ -1351,7 +1351,7 @@
       "ownerCopy": [
         {
           "file": "bell_fluids_7737f70.zip",
-          "pending": true
+          "sha256": "558b73fe37e7098dd47bb53fddd92e330bff42f92ba0188c5f1ac2165d38e9f7"
         }
       ]
     },
@@ -1368,7 +1368,7 @@
       "ownerCopy": [
         {
           "file": "usepa_epanet-2-2_d25bc94.zip",
-          "pending": true
+          "sha256": "b8d7bc869a90a4a5aacdf3dfe03048f800847a221fc9b7ce9c7dc587601ce246"
         }
       ]
     },
@@ -1385,7 +1385,7 @@
       "ownerCopy": [
         {
           "file": "koohafkan_rivr_837fb8b.zip",
-          "pending": true
+          "sha256": "7ba443c8ea42f672ce49a3ab53ba4a1962c8ec70f5efe77ea884e3bab092a511"
         }
       ]
     },
@@ -1419,7 +1419,7 @@
       "ownerCopy": [
         {
           "file": "bakker-post_analytic-gw-book_053ec53.zip",
-          "pending": true
+          "sha256": "ceab15441cef4c4dff1df3b8d4520c3391620b539fecf6e23c86053e7c0065f0"
         }
       ]
     },
@@ -1436,7 +1436,7 @@
       "ownerCopy": [
         {
           "file": "pillai_heat-transfer-textbook_90d8d7e.zip",
-          "pending": true
+          "sha256": "4616f7c33eb0ea7b6d1885eb0025036c9fea76964390a47e94a8ac4fbe8f5226"
         }
       ]
     },
@@ -1470,7 +1470,7 @@
       "ownerCopy": [
         {
           "file": "weber_propulsion-notes_ab09730.zip",
-          "pending": true
+          "sha256": "d1fec8270ca64f2b47636395188687e5de54898386d3d0c18c938b800800049b"
         }
       ]
     },
@@ -1538,7 +1538,7 @@
       "ownerCopy": [
         {
           "file": "seri_hammech20_d4dc1af.zip",
-          "pending": true
+          "sha256": "7c7497950208d34221aea994340d627fcf006dce07f96e281fa83c2e05336276"
         }
       ]
     },
@@ -1916,7 +1916,7 @@
       "ownerCopy": [
         {
           "file": "mancilla-fick_fd2a6b5.zip",
-          "pending": true
+          "sha256": "b780ff087349dda464169493e77885677752c4d064a590f5e52404b880875f29"
         }
       ]
     },
@@ -1933,7 +1933,7 @@
       "ownerCopy": [
         {
           "file": "read-airway_50a2463.zip",
-          "pending": true
+          "sha256": "c92f3af00ffb23749f49398cd617d84643ce2b5a44bc0f21b07fb816410a6dce"
         }
       ]
     },
@@ -1950,7 +1950,7 @@
       "ownerCopy": [
         {
           "file": "hibbing-pautilities_bfde794.zip",
-          "pending": true
+          "sha256": "5b1a4faf33881d29f0bc3759c8ff36f6a51dd9a5f2db9de4005b0abf99945817"
         }
       ]
     },
@@ -1984,7 +1984,7 @@
       "ownerCopy": [
         {
           "file": "brian2_a37bee9.zip",
-          "pending": true
+          "sha256": "63b752eb1e2517a8735a94c71b0e34055373f8fdbb1b950f7099b500fe3ddc41"
         }
       ]
     },
@@ -2018,7 +2018,7 @@
       "ownerCopy": [
         {
           "file": "finsberg-physiology_903e3b6.zip",
-          "pending": true
+          "sha256": "677cc1680a7e4fa864cb03d2705e283b191854c7a2e25b3afa395531267c8465"
         }
       ]
     },
@@ -2035,7 +2035,7 @@
       "ownerCopy": [
         {
           "file": "hirsch-jump_10b66d3.zip",
-          "pending": true
+          "sha256": "eed246310edb207042040f7c399f2da83555de3a92d45acdf75fcb3e5ff51d33"
         }
       ]
     },
@@ -2086,7 +2086,7 @@
       "ownerCopy": [
         {
           "file": "nengo_440db63.zip",
-          "pending": true
+          "sha256": "f60e8712a504894076593d983e0825c1f5a22ad29d0e066a3024241254735cd5"
         }
       ]
     },
@@ -2120,7 +2120,7 @@
       "ownerCopy": [
         {
           "file": "ray-moose_d054f26.zip",
-          "pending": true
+          "sha256": "2d713b40faa56374e03a388789ccbc259fd47cc784d427ff864c0f60f2975c97"
         }
       ]
     },
@@ -2137,7 +2137,7 @@
       "ownerCopy": [
         {
           "file": "bart_731bfd3.zip",
-          "pending": true
+          "sha256": "5e87d5063f8460336aedcfe909fb31708c5caff036469fa5287ce25063db61ea"
         }
       ]
     },
@@ -2256,7 +2256,7 @@
       "ownerCopy": [
         {
           "file": "pulseq_a7dca97.zip",
-          "pending": true
+          "sha256": "b636308b9a2883a0b757d389227e07b4c0fa77443eb0391a8ee78cde13bc26a0"
         }
       ]
     },
@@ -2273,7 +2273,7 @@
       "ownerCopy": [
         {
           "file": "pypulseq_07a3038.zip",
-          "pending": true
+          "sha256": "e699f01f7e0065454c80d00cc071824bd5338340c77482aea78745b5c4ab6d0e"
         }
       ]
     },
@@ -2290,7 +2290,7 @@
       "ownerCopy": [
         {
           "file": "tyszka-mri_0d13e72.zip",
-          "pending": true
+          "sha256": "1f6b8109473b1b046c86776dc335eb3664b73b76934c709a6cd65c3b66fef5b9"
         }
       ]
     },
@@ -2375,7 +2375,7 @@
       "ownerCopy": [
         {
           "file": "brown_intro-stellar-physics_e6e42a5.zip",
-          "pending": true
+          "sha256": "6f461f1461691656f995831d4a4190930f15e12d844485d8874620a0de8e7425"
         }
       ]
     },
@@ -2392,7 +2392,7 @@
       "ownerCopy": [
         {
           "file": "brown_stellar-physics-notes_afecac2.zip",
-          "pending": true
+          "sha256": "a1ae1f23259ad515270952fd5f2e365d5a56ee6217f5e492b2b13e73c95df26f"
         }
       ]
     },
@@ -2409,7 +2409,7 @@
       "ownerCopy": [
         {
           "file": "brown_introductory-topics_04ab000.zip",
-          "pending": true
+          "sha256": "cafe2a3dc2f7d9b75ae2793ba73ca40d0319c37bb9af2a5c98e923505d7f8ebb"
         }
       ]
     },
@@ -2477,7 +2477,7 @@
       "ownerCopy": [
         {
           "file": "rebound_3a0b4e9.zip",
-          "pending": true
+          "sha256": "24cfb7b1cfe78432e71925bc52beefd901d5addf156508cdab734d318d804d7e"
         }
       ]
     },
@@ -2528,7 +2528,7 @@
       "ownerCopy": [
         {
           "file": "sixte_575fe09.zip",
-          "pending": true
+          "sha256": "7af51a1cbc0d38662a0efc77592dc7f037c01995f334ae3a2fc5fdf9fa3f1916"
         }
       ]
     },
@@ -2545,7 +2545,7 @@
       "ownerCopy": [
         {
           "file": "batman_3c69c43.zip",
-          "pending": true
+          "sha256": "3b3e082f8f652fb52cd2ce61f6c0f9522f2fd88472797a97322468611941d12c"
         }
       ]
     },
@@ -2562,7 +2562,7 @@
       "ownerCopy": [
         {
           "file": "tudat_02dbcb3.zip",
-          "pending": true
+          "sha256": "5beaf364236d689e57588d79e6821fb99d4082ab492b20f32fd11e4c817eefa0"
         }
       ]
     },
@@ -2579,7 +2579,7 @@
       "ownerCopy": [
         {
           "file": "merino-space_849c8e5.zip",
-          "pending": true
+          "sha256": "d4f5aa9c93d2a1d4021f46afb8754160284c95431cd4ed0f50cebade946676b5"
         }
       ]
     },
@@ -2630,7 +2630,7 @@
       "ownerCopy": [
         {
           "file": "pyastronomy_c0bbc3b.zip",
-          "pending": true
+          "sha256": "3e222332083cbee3caddea0037b3a708ddb8bd6e137fb1712128aa888ef096ef"
         }
       ]
     },
@@ -2664,7 +2664,7 @@
       "ownerCopy": [
         {
           "file": "longmantide_d56221d.zip",
-          "pending": true
+          "sha256": "27d8daa5611c6f9bc149aeab4bde5d7817af0a94330223e4fbb4090a4b31373e"
         }
       ]
     },
@@ -2698,7 +2698,7 @@
       "ownerCopy": [
         {
           "file": "exoplanet-code_6161d2b.zip",
-          "pending": true
+          "sha256": "766e2d8784d9f39261a2aa684bb6e65f50ed1f91dfb788d0958f83f973b9e0bd"
         }
       ]
     },
@@ -2766,7 +2766,7 @@
       "ownerCopy": [
         {
           "file": "astropy_859c5de.zip",
-          "pending": true
+          "sha256": "99a8b1e97f03a952ba4c92c5e24e02b071f7cb9645ad39ced75bd498b583103c"
         }
       ]
     },
@@ -2783,7 +2783,7 @@
       "ownerCopy": [
         {
           "file": "ccd-guide_8036850.zip",
-          "pending": true
+          "sha256": "f7661681d47116a3ee309388047758545c97e4b09d50117e471e95c8cee96db2"
         }
       ]
     },
@@ -2868,7 +2868,7 @@
       "ownerCopy": [
         {
           "file": "baldini-astropart_1920c29.zip",
-          "pending": true
+          "sha256": "83b10f03bd8fe05d5f67fa3887b11f612a48d6896487b011fdb969214833b07b"
         }
       ]
     },
@@ -2902,7 +2902,7 @@
       "ownerCopy": [
         {
           "file": "vpic_5d1aa3c.zip",
-          "pending": true
+          "sha256": "a272527cbaaecbcc8df7303baf18a04b8be618511f5eee30f527a6fde49f4ea9"
         }
       ]
     },
@@ -2919,7 +2919,7 @@
       "ownerCopy": [
         {
           "file": "mfe-formulary_948d0f5.zip",
-          "pending": true
+          "sha256": "54d67dc586be782a2409e81bd1f3a877347189e186ee1fc545e1ca76db37fbfa"
         }
       ]
     },
@@ -2936,7 +2936,7 @@
       "ownerCopy": [
         {
           "file": "jaxrts_867eb22.zip",
-          "pending": true
+          "sha256": "4269f76172eed08c39c6cdfaa1956dad5dfb0b7ade1bb07191e6d0e6b7a31be3"
         }
       ]
     },
@@ -2953,7 +2953,7 @@
       "ownerCopy": [
         {
           "file": "pyrfu_9f3aa0a.zip",
-          "pending": true
+          "sha256": "7a6eec1e43a211276d1276db81db14013de3f2fa795267c75ef023713618d9a2"
         }
       ]
     },
@@ -3055,7 +3055,7 @@
       "ownerCopy": [
         {
           "file": "zingale-hydro_2d00145.zip",
-          "pending": true
+          "sha256": "5f38e48b054a6a4d8734443d083a81afbd1186a911cedc81c36318edab8f32c8"
         }
       ]
     },
@@ -3157,7 +3157,7 @@
       "ownerCopy": [
         {
           "file": "diskpy_3b0f4fd.zip",
-          "pending": true
+          "sha256": "0ec55bc6c32d9e620b66b95ac943ffcf74508d7367949ecee85cbe1b69e806e8"
         }
       ]
     },
@@ -3276,7 +3276,7 @@
       "ownerCopy": [
         {
           "file": "legwork-paper_9f906db.zip",
-          "pending": true
+          "sha256": "5a0f887ab421367b6645d6bcf4bbe81c06c1a9365ea0eb1d0f0061c6d5da5fbf"
         }
       ]
     },
@@ -3310,7 +3310,7 @@
       "ownerCopy": [
         {
           "file": "rottler-gr_c3ca730.zip",
-          "pending": true
+          "sha256": "6440452c6ec12f2fb15b1a46e46f88bb77834ac6f916694838751b213a7219a7"
         }
       ]
     },
@@ -3327,7 +3327,7 @@
       "ownerCopy": [
         {
           "file": "brodskiy-gr_2cbe43a.zip",
-          "pending": true
+          "sha256": "12354d3c9248644371586df8bd6a08410c5e66552997d88e1473d88fdd8aef75"
         }
       ]
     },
@@ -3344,7 +3344,7 @@
       "ownerCopy": [
         {
           "file": "kerrgeodesics_3aae572.zip",
-          "pending": true
+          "sha256": "4adc8b3b22ab11517b77e63f0600f23302a53657221184f509e8966f2c7faffa"
         }
       ]
     },
@@ -3633,7 +3633,7 @@
       "ownerCopy": [
         {
           "file": "flint-commsb_2f293c6.zip",
-          "pending": true
+          "sha256": "ba11e94b061b74dda972f7ae037dc24c74edf58c314c7ed8e3ecd068e34451b8"
         }
       ]
     },
