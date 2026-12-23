@@ -1151,6 +1151,28 @@
       ]
     },
     {
+      "id": "hse-poisoning",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Poisoning in children",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 19 Jul. 2026.",
+      "url": "https://www2.hse.ie/babies-children/first-aid/poisoning-in-children/",
+      "licence": "Not yet checked",
+      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
+      "accessed": "2026-12-22",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_poisoning-in-children.html",
+          "sha256": "d91681605d49943bc58323b36c25810a9731eec95dac9bd9da0088e1f88b4c29"
+        }
+      ]
+    },
+    {
       "id": "healthnz-he7012",
       "pre": "Health New Zealand (Te Whatu Ora),",
       "title": "Well Child Tamariki Ora My Health Book",
@@ -1345,28 +1367,6 @@
         {
           "file": "hse_first-aid-burns-scalds.html",
           "sha256": "58167672a932d20e98a2aceb86cd214a6abc6765cd18bce8b7e0ab4feab3cba1"
-        }
-      ]
-    },
-    {
-      "id": "hse-poisoning",
-      "pre": "Health Service Executive (HSE),",
-      "title": "Poisoning in children",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 19 Jul. 2026.",
-      "url": "https://www2.hse.ie/babies-children/first-aid/poisoning-in-children/",
-      "licence": "Not yet checked",
-      "usedFor": "Linked from the first aid box under When to get help, not restated (22 Dec 2026)",
-      "accessed": "2026-12-22",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hse_poisoning-in-children.html",
-          "sha256": "d91681605d49943bc58323b36c25810a9731eec95dac9bd9da0088e1f88b4c29"
         }
       ]
     },
