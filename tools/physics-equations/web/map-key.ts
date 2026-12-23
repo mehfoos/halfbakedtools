@@ -32,7 +32,7 @@ function buildTree(data: MapData): Tree {
   const at: Record<string, Node> = {};
   const nodes = [...data.entries].sort((a, b) => a.depth - b.depth).map((e): Node => {
     const n = descendants(data, e.id).size, start = e.from.length === 0;
-    const sort: Sort = start && e.kind === "law" ? "law" : start && e.kind === "definition" ? "def" : "other";
+    const sort: Sort = !start ? "other" : e.kind === "law" ? "law" : "def"; // a start that is a result of mathematics is taken as given, like a definition
     const base = Math.min(21, 4 + 1.6 * Math.sqrt(n)), main = start ? null : at[e.from.find((f) => data.byId[f].depth === e.depth - 1)!];
     const most = Math.min(24, Math.floor((SPACING - base - 15) / (TYPE * 0.46)));
     const label = e.name.length > most ? e.name.slice(0, most - 1).trimEnd() + "…" : e.name;
@@ -135,7 +135,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   root.innerHTML = `<div class="rt-root">
     <section class="rt-panel" id="rt-panel" aria-label="Key equations">
       <div class="rt-head"><h2>Key equations</h2><button type="button" class="rt-close" data-panel="close" aria-label="Close the key equations panel">×</button></div>
-      <p class="rt-intro">The starting points are the entries that follow from nothing else here. ${plural(defs.length, "of them is a definition, which only names a quantity", "of them are definitions, which only name a quantity")}. ${laws.length === 1 ? "The other one is a law: the key equation" : `The other ${laws.length} are laws: the key equations`}. Tick some to see how far they reach. Definitions are counted as given.</p>
+      <p class="rt-intro">The starting points are the entries that follow from nothing else here. ${plural(defs.length, "of them is a definition, which only names a quantity", "of them are definitions, which only name a quantity, or results of mathematics")}. ${laws.length === 1 ? "The other one is a law: the key equation" : `The other ${laws.length} are laws: the key equations`}. Tick some to see how far they reach. Definitions are counted as given.</p>
       <div class="rt-quick" role="group" aria-label="Tick several at once">${[5, 10].filter((n) => n < laws.length).map((n) => `<button type="button" class="seg" data-top="${n}">Top ${n}</button>`).join("")}<button type="button" class="seg" data-top="${laws.length}">All ${laws.length}</button><button type="button" class="seg" data-top="0">None</button></div>
       <p class="rt-reach" role="status"></p>
       <div class="rt-lists${starts.length > 8 ? " rt-long" : ""}"><ul>${laws.map((n) => row(n, true)).join("")}</ul>

@@ -24,11 +24,15 @@ Pure mathematics is left out.
   corrected and read twice, but held back** until a second source has been read on its own page, not through a summary: pressure
   vessels, gears, stress concentration, greatest shear stress, buckling with other supports, force on a sluice gate, hydraulic
   jumps, pump power, suction head, compressor, Brayton cycle, Breguet range and others (`VERIFICATION.md` lists them).
+- **Advanced mechanics, 23 Dec 2026:** 75 entries, so 732 in all: central forces and scattering (18), rotating frames, rigid bodies and
+  coupled oscillators (25), Lagrangian and Hamiltonian mechanics (32), with 37 drawings. Main source: Cline's *Variational Principles in
+  Classical Mechanics*. Four more are written but held back, as no second source on file states them: the Lagrangian density and the field equation of a
+  rod, Liouville's theorem, and effective gravity at a latitude.
 - **Going live (owner, 22 Dec 2026):** each batch of equations goes live by itself once its checks pass, without a preview to
   approve, until the set is comprehensive. A change to the pages' or the map's design still needs a preview.
 - **Two sources for every equation (owner, 22 Dec 2026; also for every future batch).** Crowell's *Simple Nature* confirms 255
   entries (`second-source.ts`), 42 other sources another 291 (`further-sources.ts`), and 21 sources the engineering ones
-  (`further-sources-engineering.ts`): MIT OpenCourseWare notes, Garrett's
+  (`further-sources-engineering.ts`), and 7 those of advanced mechanics (`further-sources-mechanics.ts`): MIT OpenCourseWare notes, Garrett's
   *Understanding Acoustics*, TU Delft's *BSc Optics*, US Department of Energy handbooks, the Particle Data Group's review, NIST,
   and books on LibreTexts. A page names both sources and says where they put it differently.
 - **Licences (owner, 22 Dec 2026):** using OpenStax is fine, and non-commercial teaching notes such as MIT's may be used as second
@@ -40,7 +44,7 @@ Pure mathematics is left out.
   (`empirical.ts`, 24 so far).
 - **Dimensions and drawings (owner, 22 Dec 2026, on a rendered preview):** each equation page has a Dimensions section, quantity pages
   list the quantities with the same dimensions, and the contents can be grouped by dimensions; all say that equal dimensions do not make
-  two quantities the same. 279 original drawings on the pages of 501 equations, 120 of them moving
+  two quantities the same. 316 original drawings on the pages of 568 equations, 150 of them moving
   (`pictures/`; the briefs and what the checks found are in `VERIFICATION.md`). Later batches of drawings in this style go live by
   themselves once their checks pass: 0 to 3 for each equation, usually 1, inspired by the sources but never copied.
 - **Checks:** each entry read against its source twice, the second time by an AI model that had not made the records, and compared
@@ -51,14 +55,14 @@ Pure mathematics is left out.
   joined in order the parts are the complete books (SHA-256 `30fbb236…0d9f2b` and `28d9e8dc…0412efa`). The connector can't upload
   files that large, so each whole book still has to be saved through the owner's Chrome.
   The new engineering sources are `pending` too: 14 chapters of *Strength of Materials*, Maurer's PDF, three MIT PDFs, and one zip file
-  for each source kept on GitHub (Code, Download ZIP, at the version named in `references.json`).
+  for each source kept on GitHub (Code, Download ZIP, at the version named in `references.json`), now also Cline, Hjorth-Jensen and Seri.
 - **Next steps:**
   0. Engineering, second part: through the owner's Chrome, read the pages that were seen only through a summary (MIT 3.11 modules on
      beams, pressure vessels, torsion and stress; MIT 1.72 lecture 8; MIT 12.090 chapter 5; others) and find second sources for the rest.
-  1. Drawings where one still helps: the 147 equations without one are mostly plain definitions, variants, or have a graph that
+  1. Drawings where one still helps: the 164 equations without one are mostly plain definitions, variants, or have a graph that
      says it. Check a new one twice before it goes live: by its maker, and by a reader who did not make it.
-  2. Other areas, which need new sources; engineering is begun; then plasma physics, analytical and statistical
-     mechanics, the physics side of chemistry and biology.
+  2. Other areas, which need new sources; engineering and advanced mechanics are begun; next statistical mechanics and plasma
+     physics, the physics side of chemistry and biology.
   3. The map keeps all four views for now (owner, 22 Dec 2026). With ten subjects it opens grouped by subject.
   4. Later: material and engineering data tables (D12), numerical solving of simple time-dependent cases (D4).
 

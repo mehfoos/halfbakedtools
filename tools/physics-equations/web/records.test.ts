@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { EMPIRICAL_LAWS } from "./records/empirical.ts";
 import { FURTHER } from "./records/further-sources.ts";
 import { FURTHER_ENGINEERING } from "./records/further-sources-engineering.ts";
+import { FURTHER_MECHANICS } from "./records/further-sources-mechanics.ts";
 import { SECOND_AGREES, SECOND_PARTLY } from "./records/second-source.ts";
 import { parseEquation, evaluate, symbolsOf, isEvaluable } from "./expr.ts";
 import { checkEquation } from "./dim.ts";
@@ -35,7 +36,7 @@ test("ids are unique and every link resolves", () => {
     for (const c of e.constants) assert.ok(C[c], `${e.id}: constant ${c}`);
     for (const [name, u] of Object.entries(e.symbols)) assert.ok(Q[u.q], `${e.id}: quantity of ${name}`);
     if (e.family) assert.ok(FAMILIES.some((f) => f.id === e.family && f.versions.some((v) => v.entry === e.id)));
-    if (e.kind === "derived") assert.ok(e.from.length > 0, `${e.id}: a derived entry names what it follows from`);
+    if (e.kind === "derived") assert.ok(e.from.length > 0 || e.derivation?.startsWith("This is a result of mathematics"), `${e.id}: a derived entry names what it follows from`);
     if (e.kind !== "derived") assert.ok(e.kind === "definition" || e.kind === "law");
   }
   for (const q of QUANTITIES) for (const v of q.refValues) assert.ok(R[v.ref], `${q.id}: ${v.label}`);
@@ -45,9 +46,10 @@ test("ids are unique and every link resolves", () => {
 });
 
 test("the lists of second sources name existing entries, each once", () => {
-  for (const id of [...Object.keys(SECOND_AGREES), ...Object.keys(SECOND_PARTLY), ...Object.keys(FURTHER), ...Object.keys(FURTHER_ENGINEERING)]) assert.ok(E[id], id);
+  for (const id of [...Object.keys(SECOND_AGREES), ...Object.keys(SECOND_PARTLY), ...Object.keys(FURTHER), ...Object.keys(FURTHER_ENGINEERING), ...Object.keys(FURTHER_MECHANICS)]) assert.ok(E[id], id);
   for (const id of Object.keys(FURTHER)) assert.ok(!SECOND_AGREES[id], `${id}: already has its second source`);
   for (const id of Object.keys(FURTHER_ENGINEERING)) assert.ok(!SECOND_AGREES[id] && !FURTHER[id], `${id}: already has its second source`);
+  for (const id of Object.keys(FURTHER_MECHANICS)) assert.ok(!SECOND_AGREES[id] && !FURTHER[id] && !FURTHER_ENGINEERING[id], `${id}: already has its second source`);
 });
 
 test("every second source in the reference list is used", () => {

@@ -1,7 +1,9 @@
 // All drawings, by set. A page's player loads only the set it needs (pictures-play.ts).
 import type { Picture } from "./draw.ts";
+import { ANALYTICAL } from "./analytical.ts";
 import { ELECTRICITY } from "./electricity.ts";
 import { FLOW_HEAT } from "./flow-heat.ts";
+import { FRAMES } from "./frames.ts";
 import { HEAT } from "./heat.ts";
 import { MAGNETISM } from "./magnetism.ts";
 import { MECHANICS } from "./mechanics.ts";
@@ -12,7 +14,7 @@ import { WAVES } from "./waves.ts";
 
 export const SETS: Record<string, Picture[]> = {
   mechanics: MECHANICS, waves: WAVES, heat: HEAT, electricity: ELECTRICITY, magnetism: MAGNETISM, optics: OPTICS, modern: MODERN,
-  structures: STRUCTURES, "flow-heat": FLOW_HEAT,
+  structures: STRUCTURES, "flow-heat": FLOW_HEAT, frames: FRAMES, analytical: ANALYTICAL,
 };
 export const PICTURES: Picture[] = Object.values(SETS).flat();
 /** The drawings of an entry, each with its place: "set:number". */

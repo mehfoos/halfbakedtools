@@ -1,0 +1,595 @@
+// Accelerating and rotating frames of reference, turning rigid bodies, and coupled oscillators.
+import { REREAD_3 } from "./readings.ts";
+import type { Entry } from "./types.ts";
+
+const CLINE = "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Variational_Principles_in_Classical_Mechanics_(Cline)";
+const src = (section: string) => ({ ref: "cline-variational", section, url: CLINE });
+const S122 = src("12.2 Translational acceleration of a reference frame");
+const S123 = src("12.3 Rotating Reference Frame");
+const S124 = src("12.4 Reference Frame Undergoing Rotation Plus Translation");
+const S125 = src("12.5 Newton's Law of Motion in a Non-Inertial Frame");
+const S126 = src("12.6 Lagrangian Mechanics in a Non-Inertial Frame");
+const S127 = src("12.7 Centrifugal Force");
+const S128 = src("12.8 Coriolis Force");
+const S1210 = src("12.10 Effective gravitational force near the surface of the Earth");
+const S1211 = src("12.11 Free Motion on the Earth");
+const S1213 = src("12.13 Foucault pendulum");
+const S134 = src("13.4 Inertia Tensor");
+const S137 = src("13.7 Diagonalize the Inertia Tensor");
+const S138 = src("13.8 Parallel-Axis Theorem");
+const S1312 = src("13.12 Kinetic Energy of Rotating Rigid Body");
+const S1317 = src("13.17 Euler's equations of motion for rigid-body rotation");
+const S1320 = src("13.20 Torque-free rotation of an inertially-symmetric rigid rotor");
+const S1323 = src("13.23 Symmetric rigid rotor subject to torque about a fixed point");
+const S142 = src("14.2 Two Coupled Linear Oscillators");
+const S146 = src("14.6 General Analytic Theory for Coupled Linear Oscillators");
+
+const RIGHT = Math.PI / 2;
+const INERTIAL = "The fixed frame is an inertial frame: one in which Newton's laws hold as they are.";
+const INERTIAL_FORCE = "This force appears only because the motion is described in a frame that turns. Someone in the fixed frame does not need it.";
+const SAME_ORIGIN = "The position is measured from a point on the axis of rotation.";
+const RIGID = "The body is rigid: its parts keep their distances from each other.";
+const PRINCIPAL = "The axes 1, 2 and 3 are fixed in the body and are its principal axes, so that all products of inertia are zero.";
+const SYMMETRIC = "The body is symmetric about axis 3: its moments of inertia about axes 1 and 2 are equal.";
+const TORQUE_FREE = "No torque acts on the body. It turns about its centre of mass.";
+const EARTH_NORTH = "Earth turns at a steady rate.";
+const TWO_MASSES = "Two equal masses move along one line. Each is joined to a fixed wall by a spring with the constant κ, and the two are joined to each other by a spring with the constant κ′.";
+const HOOKE = "The springs follow Hooke's law and have no mass. There is no friction.";
+
+const MOMENT = (axis: string) => `principal moment of inertia about axis ${axis}`;
+const OMEGA_FRAME = "angular velocity of the rotating frame. The arrow points along the axis of rotation, by the right-hand rule";
+const TWO_PRODUCTS = "Two values can satisfy the equation.";
+const PHASE_SOLVE = "The motion repeats, so many values give the same displacement.";
+
+export const MOVING_FRAMES: Entry[] = [
+  {
+    id: "motion-accelerating-frame", name: "Newton's second law in an accelerating frame", aka: ["inertial force", "fictitious force in an accelerating frame"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 1,
+    formula: "m*vec(a_prime) = vec(F) - m*vec(A)",
+    calc: { formula: "m*a_prime = F - m*A", note: "The calculator is for motion along one line. Count one direction as positive for the force and for both accelerations." },
+    statement: "Newton's second law also works inside a car or a lift that speeds up, if you add one extra force. That force is the mass times the acceleration of the frame, and it points the opposite way.",
+    symbols: {
+      m: { q: "mass", meaning: "mass of the object", min: 0, exclusiveMin: true },
+      a_prime: { q: "acceleration", meaning: "acceleration of the object as seen in the accelerating frame", show: "vec(a_prime)" },
+      F: { q: "force", meaning: "net real force on the object, as in the fixed frame", show: "vec(F)" },
+      A: { q: "acceleration", meaning: "acceleration of the frame itself, as seen from the fixed frame", show: "vec(A)" },
+    },
+    constants: [],
+    assumptions: [INERTIAL, "The accelerating frame does not turn: its axes keep their directions."],
+    from: [
+      { id: "relative-acceleration", how: "The acceleration in the fixed frame is that of the moving frame plus that of the object within it, a = A + a′." },
+      { id: "newton-second-law-constant-mass", how: "In the fixed frame F = ma. Put in a = A + a′ and take mA to the other side." },
+    ],
+    source: { ...S122, eq: "12.6" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "rotating-frame-derivative", name: "Rate of change seen from a rotating frame", aka: ["transport theorem", "time derivative in a rotating frame"], kind: "derived", form: "statement",
+    subject: "mechanics", topic: "moving-frames", level: 3,
+    formula: "vec(G_fix_dot) = vec(G_rot_dot) + cross(vec(omega), vec(G))",
+    statement: "An arrow that stands still on a merry-go-round turns when it is seen from the ground. This rule adds that turning to any change seen on board. The formulas for velocity and acceleration in a rotating frame all come from it.",
+    symbols: {
+      G: { q: "position", meaning: "any quantity with a direction, written here for a position. It can also be a velocity, an angular momentum or another vector, and the rates then have other units", show: "vec(G)" },
+      G_fix_dot: { q: "velocity", meaning: "rate of change of G as seen from the fixed frame. The source writes (dG/dt) with the subscript fix", show: "vec(G_fix_dot)" },
+      G_rot_dot: { q: "velocity", meaning: "rate of change of G as seen from the rotating frame. The source writes (dG/dt) with the subscript rot", show: "vec(G_rot_dot)" },
+      omega: { q: "angular-velocity", meaning: OMEGA_FRAME, show: "vec(omega)" },
+    },
+    constants: [],
+    assumptions: [INERTIAL, "The origins of the two frames stay together."],
+    from: [{ id: "angular-velocity", how: "In a short time dt the frame turns through the angle ω dt. This moves the tip of an arrow r fixed in the frame by ω × r dt." }],
+    derivation: "The axes of the rotating frame are such arrows. Write G in parts along those axes and take its rate of change. The changing parts give the change seen on board, and the turning axes give ω × G.",
+    solved: [{ entry: "velocity-rotating-frame", when: "G is the position of an object" }],
+    source: { ...S123, eq: "12.16" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "velocity-rotating-frame", name: "Velocity seen from a moving and rotating frame", aka: ["velocity transformation to a rotating frame"], kind: "derived", form: "statement",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "vec(v_fix) = vec(V_fix) + vec(v_rot) + cross(vec(omega), vec(r_prime))",
+    statement: "It turns a velocity measured on board a moving, turning frame into the velocity seen from outside. Three parts add up: the motion of the frame's origin, the motion on board, and the motion caused by the turning.",
+    symbols: {
+      v_fix: { q: "velocity", meaning: "velocity of the object as seen from the fixed frame", show: "vec(v_fix)" },
+      V_fix: { q: "velocity", meaning: "velocity of the origin of the moving frame, as seen from the fixed frame", show: "vec(V_fix)" },
+      v_rot: { q: "velocity", meaning: "velocity of the object as seen from the rotating frame", show: "vec(v_rot)" },
+      omega: { q: "angular-velocity", meaning: OMEGA_FRAME, show: "vec(omega)" },
+      r_prime: { q: "position", meaning: "position of the object, measured from the origin of the moving frame", show: "vec(r_prime)" },
+    },
+    constants: [],
+    assumptions: [INERTIAL],
+    from: [
+      { id: "relative-velocity", how: "The velocity of the moving origin is added to the velocity relative to that origin." },
+      { id: "rotating-frame-derivative", how: "Used for the position r′, it splits the velocity relative to the origin into the part seen on board and ω × r′." },
+    ],
+    source: { ...S124, eq: "12.21" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "acceleration-rotating-frame", name: "Acceleration seen from a moving and rotating frame", aka: ["acceleration in a rotating frame"], kind: "derived", form: "statement",
+    subject: "mechanics", topic: "moving-frames", level: 3,
+    formula: "vec(a_fix) = vec(A_fix) + vec(a_rot) + 2*cross(vec(omega), vec(v_rot)) + cross(vec(omega), cross(vec(omega), vec(r_prime))) + cross(vec(omega_dot), vec(r_prime))",
+    statement: "It links the acceleration seen on board a turning frame to the one that counts in Newton's second law. The extra terms are what someone on board feels as forces, such as the centrifugal and the Coriolis force.",
+    symbols: {
+      a_fix: { q: "acceleration", meaning: "acceleration of the object as seen from the fixed frame", show: "vec(a_fix)" },
+      A_fix: { q: "acceleration", meaning: "acceleration of the origin of the moving frame, as seen from the fixed frame", show: "vec(A_fix)" },
+      a_rot: { q: "acceleration", meaning: "acceleration of the object as seen from the rotating frame", show: "vec(a_rot)" },
+      omega: { q: "angular-velocity", meaning: OMEGA_FRAME, show: "vec(omega)" },
+      v_rot: { q: "velocity", meaning: "velocity of the object as seen from the rotating frame", show: "vec(v_rot)" },
+      r_prime: { q: "position", meaning: "position of the object, measured from the origin of the moving frame", show: "vec(r_prime)" },
+      omega_dot: { q: "angular-acceleration", meaning: "angular acceleration of the frame: how fast ω changes. It is the same in both frames", show: "vec(omega_dot)" },
+    },
+    constants: [],
+    assumptions: [INERTIAL],
+    from: [
+      { id: "velocity-rotating-frame", how: "Take the rate of change of each of its terms, as seen from the fixed frame." },
+      { id: "rotating-frame-derivative", how: "Used once for v_rot and once for r′. Each time it gives a term ω × v_rot, and the two together are the Coriolis term with its factor 2." },
+    ],
+    solved: [
+      { entry: "motion-accelerating-frame", when: "The frame speeds up but does not turn" },
+      { entry: "coriolis-force", when: "The force from the term 2ω × v" },
+      { entry: "centrifugal-force", when: "The force from the term ω × (ω × r′)" },
+      { entry: "transverse-force", when: "The force from the term with the angular acceleration" },
+    ],
+    source: { ...S125, eq: "12.26" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "coriolis-force", name: "Coriolis force", aka: ["Coriolis effect"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "vec(F_cor) = -2*m*cross(vec(omega), vec(v_rot))",
+    calc: { formula: "F_cor = 2*m*omega*v_rot*sin(theta)", note: "The calculator gives the size of the force. The force is at right angles to both the axis of rotation and the velocity." },
+    statement: "An object that moves across a turning frame seems to be pushed sideways. On Earth this push makes winds turn round regions of low pressure. It acts only while the object moves relative to the frame.",
+    symbols: {
+      F_cor: { q: "force", meaning: "Coriolis force on the object, as felt in the rotating frame", show: "vec(F_cor)", min: 0 },
+      m: { q: "mass", meaning: "mass of the object", min: 0 },
+      omega: { q: "angular-velocity", meaning: OMEGA_FRAME, show: "vec(omega)", min: 0 },
+      v_rot: { q: "velocity", meaning: "velocity of the object as seen from the rotating frame", show: "vec(v_rot)", min: 0 },
+      theta: { q: "angle", meaning: "angle between the axis of rotation and the velocity", unit: "deg", min: 0, max: Math.PI },
+    },
+    constants: [],
+    assumptions: [INERTIAL_FORCE, "It does not depend on where in the rotating frame the object is."],
+    from: [{ id: "acceleration-rotating-frame", how: "Multiply by the mass and leave only m times the acceleration on board on one side. The term 2ω × v_rot then moves to the side of the forces with a minus sign." }],
+    source: { ...S128, eq: "12.41" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "centrifugal-force", name: "Centrifugal force", aka: [], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "vec(F_cf) = -m*cross(vec(omega), cross(vec(omega), vec(r_prime)))",
+    calc: { formula: "F_cf = m*omega^2*r_prime*sin(theta)", note: "The calculator gives the size of the force. The force points straight away from the axis of rotation." },
+    statement: "Everything in a turning frame seems to be pushed away from the axis, like a passenger in a car that takes a bend. The force grows with the square of the rate of turning and with the distance from the axis.",
+    symbols: {
+      F_cf: { q: "force", meaning: "centrifugal force on the object, as felt in the rotating frame", show: "vec(F_cf)", min: 0 },
+      m: { q: "mass", meaning: "mass of the object", min: 0 },
+      omega: { q: "angular-velocity", meaning: OMEGA_FRAME, show: "vec(omega)", min: 0 },
+      r_prime: { q: "position", meaning: "position of the object, measured from a point on the axis of rotation", show: "vec(r_prime)", min: 0 },
+      theta: { q: "angle", meaning: "angle between the axis of rotation and the position. At 90° the distance from the axis is r′ itself", unit: "deg", min: 0, max: Math.PI },
+    },
+    constants: [],
+    assumptions: [INERTIAL_FORCE, SAME_ORIGIN],
+    from: [{ id: "acceleration-rotating-frame", how: "Multiply by the mass. The term ω × (ω × r′) moves to the side of the forces with a minus sign." }],
+    derivation: "When the position is at right angles to the axis, the force is simply mω²r′ and points outwards (equation 12.40).",
+    source: { ...S127, eq: "12.37" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "transverse-force", name: "Transverse force", aka: ["Euler force", "azimuthal force"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "vec(F_az) = -m*cross(vec(omega_dot), vec(r_prime))",
+    calc: { formula: "F_az = m*omega_dot*r_prime*sin(theta)", note: "The calculator gives the size of the force." },
+    statement: "When a merry-go-round starts to turn, the riders feel pushed backwards. This is the force that they feel. It is there only while the rate of turning changes.",
+    symbols: {
+      F_az: { q: "force", meaning: "transverse force on the object, as felt in the rotating frame", show: "vec(F_az)", min: 0 },
+      m: { q: "mass", meaning: "mass of the object", min: 0 },
+      omega_dot: { q: "angular-acceleration", meaning: "angular acceleration of the rotating frame", show: "vec(omega_dot)", min: 0 },
+      r_prime: { q: "position", meaning: "position of the object, measured from a point on the axis of rotation", show: "vec(r_prime)", min: 0 },
+      theta: { q: "angle", meaning: "angle between the angular acceleration and the position. At 90° the distance from the axis is r′ itself", unit: "deg", min: 0, max: Math.PI },
+    },
+    constants: [],
+    assumptions: [INERTIAL_FORCE, SAME_ORIGIN],
+    from: [{ id: "acceleration-rotating-frame", how: "Multiply by the mass. The term with the angular acceleration moves to the side of the forces with a minus sign." }],
+    source: { ...S126, eq: "not numbered (in the list after equation 12.36)" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "falling-body-eastward-deflection", name: "Eastward deflection of a falling body", aka: ["Coriolis deflection of a falling object"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "x_prime = (1/3)*omega*cos(lambda)*sqrt(8*h^3/g)",
+    statement: "A stone dropped from a tower does not land exactly below the point where it was let go. Because Earth turns, it lands slightly to the east, and this gives how far.",
+    symbols: {
+      x_prime: { q: "distance", meaning: "distance to the east of the point straight below", unit: "cm", min: 0 },
+      omega: { q: "angular-velocity", meaning: "angular velocity of Earth", min: 0 },
+      lambda: { q: "angle", meaning: "latitude, north or south: 0° at the equator and 90° at a pole", unit: "deg", min: 0, max: RIGHT },
+      h: { q: "height", meaning: "height through which the body falls, starting from rest", min: 0 },
+      g: { q: "free-fall-acceleration", meaning: "acceleration due to gravity", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: [EARTH_NORTH, "Air resistance is left out.", "The body starts from rest relative to Earth.", "The centrifugal force and terms with the square of ω are so small that they are left out."],
+    from: [
+      { id: "coriolis-force", how: "For a body that falls with the speed gt, the acceleration to the east is 2ωgt cos λ. Adding it up twice over the time gives x′ = ⅓ωgt³ cos λ." },
+      { id: "position-constant-acceleration", how: "The time of the fall follows from h = ½gt². Put it in place of t." },
+    ],
+    source: { ...S1211, eq: "not numbered (Example 12.11.1, \"Free fall from rest\")" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "foucault-pendulum-rate", name: "Rate of turning of a Foucault pendulum", aka: ["Foucault pendulum", "precession of a Foucault pendulum"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "Omega_z = Omega*sin(lambda)",
+    statement: "The line along which a long pendulum swings slowly turns during the day, because Earth turns beneath it. At a pole it goes once round in a day, and at the equator it does not turn at all.",
+    symbols: {
+      Omega_z: { q: "angular-velocity", meaning: "how fast the plane of the swing turns relative to the ground", unit: "deg/d", min: 0 },
+      Omega: { q: "angular-velocity", meaning: "angular velocity of Earth: about 360° per day", unit: "deg/d", min: 0 },
+      lambda: { q: "angle", meaning: "latitude, north or south: 0° at the equator and 90° at a pole", unit: "deg", min: 0, max: RIGHT },
+    },
+    constants: [],
+    assumptions: ["The swings are small, so that the vertical motion of the bob can be left out.", "The pendulum swings much faster than Earth turns."],
+    from: [
+      { id: "coriolis-force", how: "It pushes the bob sideways, by an amount that depends only on the vertical part of Earth's angular velocity, Ω sin λ." },
+      { id: "simple-pendulum-angular-frequency", how: "Without the rotation the bob would swing with this frequency. The solution with rotation is the same swing, turning at the rate Ω sin λ." },
+    ],
+    example: {
+      title: "Foucault pendulum in Rochester, NY, at latitude 43° N", where: "Section 12.13, last paragraph",
+      given: { Omega: [360, "deg/d"], lambda: [43, "deg"] }, find: "Omega_z", answer: [245.5, "deg/d"], sig: 4,
+      note: "The source counts one turn of Earth, 360°, as one day.",
+    },
+    source: { ...S1213, eq: "not numbered (after equation 12.89)" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "inertia-tensor-moment", name: "Moment of inertia in the inertia tensor", aka: ["diagonal element of the inertia tensor"], kind: "definition", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "I_xx = m_1*(y_1^2 + z_1^2) + m_2*(y_2^2 + z_2^2)",
+    statement: "A body that can turn about any direction needs a table of nine numbers, the inertia tensor, instead of one moment of inertia. The three numbers on its diagonal are the ordinary moments of inertia about the x, y and z axes. This is the one for the x axis.",
+    symbols: {
+      I_xx: { q: "moment-of-inertia", meaning: "moment of inertia about the x axis", min: 0 },
+      m_1: { q: "mass", meaning: "mass of the first particle", min: 0 },
+      y_1: { q: "position", meaning: "y coordinate of the first particle" },
+      z_1: { q: "position", meaning: "z coordinate of the first particle" },
+      m_2: { q: "mass", meaning: "mass of the second particle", min: 0 },
+      y_2: { q: "position", meaning: "y coordinate of the second particle" },
+      z_2: { q: "position", meaning: "z coordinate of the second particle" },
+    },
+    constants: [],
+    assumptions: [RIGID, "It is written for two particles. For more, add one term m(y² + z²) for each. For a solid body the sum becomes an integral.", "For the other two axes, use x² + z² for I_yy and x² + y² for I_zz.", "The value depends on the point chosen as origin and on the directions of the axes."],
+    from: [{ id: "moment-of-inertia", how: "The distance of a particle from the x axis is √(y² + z²), so this is the mass times the square of that distance, added up." }],
+    source: { ...S134, eq: "not numbered (the diagonal elements, after equation 13.12)" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "inertia-tensor-product", name: "Product of inertia", aka: ["off-diagonal element of the inertia tensor"], kind: "definition", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "I_xy = -(m_1*x_1*y_1 + m_2*x_2*y_2)",
+    statement: "It measures how unevenly a body is spread round its axes. When it is not zero, a body that turns about the x axis also has angular momentum along the y axis, so a wheel on that axis would shake its bearings.",
+    symbols: {
+      I_xy: { q: "moment-of-inertia", meaning: "product of inertia for the x and y axes. It can be positive, negative or zero" },
+      m_1: { q: "mass", meaning: "mass of the first particle", min: 0 },
+      x_1: { q: "position", meaning: "x coordinate of the first particle" },
+      y_1: { q: "position", meaning: "y coordinate of the first particle" },
+      m_2: { q: "mass", meaning: "mass of the second particle", min: 0 },
+      x_2: { q: "position", meaning: "x coordinate of the second particle" },
+      y_2: { q: "position", meaning: "y coordinate of the second particle" },
+    },
+    constants: [],
+    assumptions: [RIGID, "It is written for two particles. For more, add one product mxy for each. For a solid body the sum becomes an integral.", "Sign convention of the source: the minus sign belongs to the product of inertia. Some books define it without the sign.", "I_yx is the same as I_xy. I_xz and I_yz are found in the same way."],
+    from: [],
+    derivation: "It is what multiplies ω_y when the angular momentum about the x axis, Σ m(r × (ω × r)), is written out in coordinates.",
+    source: { ...S134, eq: "not numbered (the products of inertia, after equation 13.12)" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "angular-momentum-inertia-tensor", name: "Angular momentum from the inertia tensor", aka: ["angular momentum of a rigid body in three dimensions"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "L_x = I_xx*omega_x + I_xy*omega_y + I_xz*omega_z",
+    statement: "The angular momentum of a turning body need not point along its axis of rotation. This gives one part of it. It takes the place of the simple rule L = Iω, which holds only for special axes.",
+    symbols: {
+      L_x: { q: "angular-momentum", meaning: "part of the angular momentum along the x axis" },
+      I_xx: { q: "moment-of-inertia", meaning: "moment of inertia about the x axis", min: 0 },
+      omega_x: { q: "angular-velocity", meaning: "part of the angular velocity along the x axis" },
+      I_xy: { q: "moment-of-inertia", meaning: "product of inertia for the x and y axes, with the minus sign included" },
+      omega_y: { q: "angular-velocity", meaning: "part of the angular velocity along the y axis" },
+      I_xz: { q: "moment-of-inertia", meaning: "product of inertia for the x and z axes, with the minus sign included" },
+      omega_z: { q: "angular-velocity", meaning: "part of the angular velocity along the z axis" },
+    },
+    constants: [],
+    assumptions: [RIGID, "The y and z parts follow from two more equations of the same form, such as L_y = I_yx ω_x + I_yy ω_y + I_yz ω_z.", "The inertia tensor and the angular momentum are taken about the same point."],
+    from: [
+      { id: "angular-momentum-system", how: "Add up r × mv for all the particles of the body, with v = ω × r for each." },
+      { id: "inertia-tensor-moment", how: "The sum that multiplies ω_x is the moment of inertia about the x axis." },
+      { id: "inertia-tensor-product", how: "The sums that multiply ω_y and ω_z are the products of inertia." },
+    ],
+    source: { ...S134, eq: "not numbered (\"Expanded in cartesian coordinates\")" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "principal-moments-of-inertia", name: "Equation for the principal moments of inertia", aka: ["principal axes", "secular equation of the inertia tensor", "characteristic equation of the inertia tensor"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 3,
+    formula: "(I_11 - I)*((I_22 - I)*(I_33 - I) - I_23^2) - I_12*(I_12*(I_33 - I) - I_23*I_13) + I_13*(I_12*I_23 - (I_22 - I)*I_13) = 0",
+    statement: "Every rigid body has three axes at right angles about which it can turn without wobbling: its principal axes. This equation gives the moments of inertia about those axes. It has three solutions, one for each axis.",
+    symbols: {
+      I: { q: "moment-of-inertia", meaning: "principal moment of inertia: one of the three solutions", min: 0 },
+      I_11: { q: "moment-of-inertia", meaning: "moment of inertia about axis 1 of the axes you started with", min: 0 },
+      I_22: { q: "moment-of-inertia", meaning: "moment of inertia about axis 2 of the axes you started with", min: 0 },
+      I_33: { q: "moment-of-inertia", meaning: "moment of inertia about axis 3 of the axes you started with", min: 0 },
+      I_12: { q: "moment-of-inertia", meaning: "product of inertia for axes 1 and 2, with the minus sign included", noSolve: TWO_PRODUCTS },
+      I_13: { q: "moment-of-inertia", meaning: "product of inertia for axes 1 and 3, with the minus sign included", noSolve: TWO_PRODUCTS },
+      I_23: { q: "moment-of-inertia", meaning: "product of inertia for axes 2 and 3, with the minus sign included", noSolve: TWO_PRODUCTS },
+    },
+    constants: [],
+    assumptions: [RIGID, "All elements of the inertia tensor are taken about the same point.", "The source writes this as a determinant set to zero. Here it is written out, with I₂₁ = I₁₂ and so on."],
+    from: [
+      { id: "angular-momentum-inertia-tensor", how: "On a principal axis the angular momentum is a single number I times the angular velocity. This gives three equations for the parts of ω, and they have a solution other than zero only if this determinant is zero." },
+    ],
+    derivation: "Put each solution back into the three equations to find the direction of its axis. For a cube of side b and mass M, taken about a corner, the source finds Mb²/6 once and 11Mb²/12 twice.",
+    source: { ...S137, eq: "not numbered (the determinant after equation 13.28)" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "parallel-axis-tensor", name: "Parallel-axis theorem for products of inertia", aka: ["Steiner's theorem for the inertia tensor", "parallel-axis theorem for the inertia tensor"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "J_12 = I_12 - M*a_1*a_2",
+    statement: "If the products of inertia are known for axes through the centre of mass, this gives them for parallel axes through any other point. It completes the parallel-axis theorem, which does the same for the ordinary moments of inertia.",
+    symbols: {
+      J_12: { q: "moment-of-inertia", meaning: "product of inertia for axes 1 and 2 through the new point" },
+      I_12: { q: "moment-of-inertia", meaning: "product of inertia for the parallel axes through the centre of mass" },
+      M: { q: "mass", meaning: "mass of the body", min: 0 },
+      a_1: { q: "position", meaning: "shift between the two origins along axis 1" },
+      a_2: { q: "position", meaning: "shift between the two origins along axis 2" },
+    },
+    constants: [],
+    assumptions: [RIGID, "The axes through the two points are parallel, and the first set passes through the centre of mass.", "The minus sign is part of the products of inertia, as in I₁₂ = −Σ m x₁x₂.", "The general form in the source is J_ij = I_ij + M(a²δ_ij − a_i a_j), where δ_ij is 1 for equal indices and 0 otherwise. For the other products, change the indices."],
+    from: [
+      { id: "inertia-tensor-product", how: "Write each coordinate as the shift plus the coordinate from the centre of mass. The terms with one shift add up to zero, because they are measured from the centre of mass." },
+    ],
+    derivation: "For equal indices the general form gives J₁₁ = I₁₁ + M(a₂² + a₃²), the ordinary parallel-axis theorem. For a cube of side b taken about a corner, a₁ = a₂ = b/2 and I₁₂ = 0, so J₁₂ = −Mb²/4.",
+    source: { ...S138, eq: "not numbered (the off-diagonal terms in the example of the cube)" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "rotational-energy-angular-momentum", name: "Rotational energy from angular momentum", aka: ["rotational kinetic energy in three dimensions"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "T_rot = (1/2)*dot(vec(omega), vec(L))",
+    calc: { formula: "T_rot = (1/2)*omega*L*cos(theta)", note: "The calculator uses the sizes of the angular velocity and of the angular momentum, and the angle between them." },
+    statement: "It gives the energy of any turning body, even when its angular momentum does not point along its axis of rotation. The simple rule ½Iω² is the case where the two point the same way.",
+    symbols: {
+      T_rot: { q: "energy", meaning: "kinetic energy of the rotation", min: 0 },
+      omega: { q: "angular-velocity", meaning: "angular velocity of the body", show: "vec(omega)", min: 0 },
+      L: { q: "angular-momentum", meaning: "angular momentum of the body", show: "vec(L)", min: 0 },
+      theta: { q: "angle", meaning: "angle between the angular velocity and the angular momentum. It cannot be more than 90°, because the energy is never negative", unit: "deg", min: 0, max: RIGHT },
+    },
+    constants: [],
+    assumptions: [RIGID, "The body turns about its centre of mass or about a point that stays fixed."],
+    from: [
+      { id: "kinetic-energy", how: "Add up ½mv² for all the particles, with v = ω × r for each." },
+      { id: "angular-momentum-inertia-tensor", how: "The sum contains the elements of the inertia tensor times the parts of ω, and these make up the angular momentum." },
+    ],
+    source: { ...S1312, eq: "not numbered (the same as equation 13.70)" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "rotational-energy-principal-axes", name: "Rotational energy about the principal axes", aka: ["rotational energy from the inertia tensor"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "T_rot = (1/2)*(I_1*omega_1^2 + I_2*omega_2^2 + I_3*omega_3^2)",
+    statement: "Split the rotation of a body into three parts along its principal axes. Its energy is then just the sum of three simple terms, one for each axis.",
+    symbols: {
+      T_rot: { q: "energy", meaning: "kinetic energy of the rotation", min: 0 },
+      I_1: { q: "moment-of-inertia", meaning: MOMENT("1"), min: 0 },
+      omega_1: { q: "angular-velocity", meaning: "part of the angular velocity along axis 1" },
+      I_2: { q: "moment-of-inertia", meaning: MOMENT("2"), min: 0 },
+      omega_2: { q: "angular-velocity", meaning: "part of the angular velocity along axis 2" },
+      I_3: { q: "moment-of-inertia", meaning: MOMENT("3"), min: 0 },
+      omega_3: { q: "angular-velocity", meaning: "part of the angular velocity along axis 3" },
+    },
+    constants: [],
+    assumptions: [RIGID, PRINCIPAL, "The body turns about its centre of mass or about a point that stays fixed."],
+    from: [
+      { id: "rotational-energy-angular-momentum", how: "Written out in parts it is ½(ω₁L₁ + ω₂L₂ + ω₃L₃)." },
+      { id: "principal-moments-of-inertia", how: "On the principal axes each part of the angular momentum is just I times the same part of ω, so L₁ = I₁ω₁ and so on." },
+    ],
+    source: { ...S1312, eq: "not numbered (after equation 13.68)" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "eulers-equations-rigid-body", name: "Euler's equations for a rigid body", aka: ["Euler's equations of motion"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 3,
+    formula: "N_1 = I_1*omega_1_dot - (I_2 - I_3)*omega_2*omega_3",
+    statement: "This is Newton's second law for a turning body, as seen from axes that turn with it. The second term is new compared with the simple rule that torque is moment of inertia times angular acceleration. It explains why a thrown body can tumble with no torque at all.",
+    symbols: {
+      N_1: { q: "torque", meaning: "part of the torque along axis 1" },
+      I_1: { q: "moment-of-inertia", meaning: MOMENT("1"), min: 0, exclusiveMin: true },
+      omega_1_dot: { q: "angular-acceleration", meaning: "rate of change of the part of the angular velocity along axis 1" },
+      I_2: { q: "moment-of-inertia", meaning: MOMENT("2"), min: 0 },
+      I_3: { q: "moment-of-inertia", meaning: MOMENT("3"), min: 0 },
+      omega_2: { q: "angular-velocity", meaning: "part of the angular velocity along axis 2" },
+      omega_3: { q: "angular-velocity", meaning: "part of the angular velocity along axis 3" },
+    },
+    constants: [],
+    assumptions: [RIGID, PRINCIPAL, "There is one such equation for each axis. For the other two, change the numbers in turn: 1 to 2, 2 to 3 and 3 to 1.", "The motion of the body as a whole from place to place is left out."],
+    from: [
+      { id: "torque-angular-momentum", how: "In the fixed frame the torque is the rate of change of the angular momentum." },
+      { id: "rotating-frame-derivative", how: "Seen from axes that turn with the body, that rate is the change on board plus ω × L." },
+      { id: "principal-moments-of-inertia", how: "On the principal axes L₁ = I₁ω₁ and so on, with constant moments of inertia." },
+    ],
+    source: { ...S1317, eq: "not numbered (the three components in body-fixed axes)" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "torque-free-precession-body", name: "Torque-free precession seen from the body", aka: ["free precession of a symmetric body", "Euler's free precession"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 3,
+    formula: "Omega = ((I_3 - I_1)/I_1)*omega_3",
+    statement: "When a symmetric body, such as a thrown plate, does not turn exactly about its symmetry axis, its axis of rotation wanders. Seen from the body it goes round the symmetry axis at this rate, with no torque needed.",
+    symbols: {
+      Omega: { q: "angular-velocity", meaning: "how fast the axis of rotation goes round the symmetry axis, as seen from the body. A minus sign means that it goes round against the spin" },
+      I_3: { q: "moment-of-inertia", meaning: "moment of inertia about the symmetry axis", min: 0 },
+      I_1: { q: "moment-of-inertia", meaning: "moment of inertia about any axis at right angles to the symmetry axis, through the centre of mass", min: 0, exclusiveMin: true },
+      omega_3: { q: "angular-velocity", meaning: "part of the angular velocity along the symmetry axis. It stays constant" },
+    },
+    constants: [],
+    assumptions: [RIGID, SYMMETRIC, TORQUE_FREE],
+    from: [
+      { id: "eulers-equations-rigid-body", how: "With no torque and I₁ = I₂ the third equation says that ω₃ is constant. The other two then link the rates of change of ω₁ and ω₂ to each other through the single number Ω." },
+      { id: "shm-equation-of-motion", how: "Combined, they are two such equations with the angular frequency Ω. So the tip of ω moves in a circle round the symmetry axis." },
+    ],
+    derivation: "A flat body, with I₃ greater than I₁, has a positive Ω. A long body, with I₃ smaller than I₁, has a negative one.",
+    source: { ...S1320, eq: "13.116" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "torque-free-precession-space", name: "Torque-free precession seen from outside", aka: ["wobble rate of a symmetric body"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 3,
+    formula: "phi_dot = omega*sqrt(1 + ((I_3/I_1)^2 - 1)*cos( alpha )^2)",
+    statement: "It gives how fast a thrown plate or a stick wobbles, as you see it from the ground. A thin plate that turns almost about its symmetry axis wobbles about twice as fast as it turns.",
+    symbols: {
+      phi_dot: { q: "angular-velocity", meaning: "how fast the symmetry axis goes round the fixed direction of the angular momentum", min: 0 },
+      omega: { q: "angular-velocity", meaning: "size of the angular velocity of the body", min: 0 },
+      I_3: { q: "moment-of-inertia", meaning: "moment of inertia about the symmetry axis", min: 0 },
+      I_1: { q: "moment-of-inertia", meaning: "moment of inertia about any axis at right angles to the symmetry axis, through the centre of mass", min: 0, exclusiveMin: true },
+      alpha: { q: "angle", meaning: "angle between the angular velocity and the symmetry axis. It stays the same", unit: "deg", min: 0, max: RIGHT, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: [RIGID, SYMMETRIC, TORQUE_FREE],
+    from: [
+      { id: "angular-momentum-inertia-tensor", how: "On the principal axes the parts of L along and across the symmetry axis are I₃ω cos α and I₁ω sin α. This gives the angle θ between L and the symmetry axis, tan θ = (I₁/I₃) tan α." },
+      { id: "angular-momentum-conservation", how: "With no torque the direction of L stays fixed, so it serves as the axis of the wobble." },
+    ],
+    derivation: "The part of ω at right angles to the symmetry axis comes from the wobble alone, so φ̇ sin θ = ω sin α. Taking θ out with the relation for tan θ gives the formula.",
+    source: { ...S1320, eq: "not numbered (after equation 13.138)" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "symmetric-top-precession", name: "Precession rate of a symmetric top", aka: ["precession of a spinning top at any speed"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 3,
+    formula: "phi_dot = (p_phi - p_psi*cos(theta))/(I_1*sin(theta)^2)",
+    statement: "It gives how fast the axis of a spinning top circles round the vertical at each moment. As the top nods up and down, the angle changes and the rate changes with it. It does not need the spin to be fast, unlike the simple gyroscope formula.",
+    symbols: {
+      phi_dot: { q: "angular-velocity", meaning: "how fast the axis of the top circles round the vertical" },
+      p_phi: { q: "angular-momentum", meaning: "part of the angular momentum along the vertical. It stays constant" },
+      p_psi: { q: "angular-momentum", meaning: "part of the angular momentum along the axis of the top, I₃ω₃. It stays constant" },
+      theta: { q: "angle", meaning: "angle between the axis of the top and the vertical", unit: "deg", min: 0, max: Math.PI, exclusiveMin: true, exclusiveMax: true, noSolve: "More than one angle can give the same rate." },
+      I_1: { q: "moment-of-inertia", meaning: "moment of inertia about an axis through the tip, at right angles to the axis of the top", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: [RIGID, SYMMETRIC, "The tip of the top stays at one point, and the moments of inertia are taken about that point.", "There is no friction."],
+    from: [
+      { id: "generalised-momentum", how: "The Lagrangian, kinetic minus potential energy, gives one momentum for the angle φ round the vertical and one for the spin angle ψ. Solving the two for φ̇ gives the formula." },
+      { id: "cyclic-coordinate-conservation", how: "The Lagrangian does not contain φ or ψ themselves, so both momenta stay constant." },
+    ],
+    source: { ...S1323, eq: "not numbered (after the generalised momenta p_φ and p_ψ)" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "symmetric-top-effective-potential", name: "Effective potential of a spinning top", aka: ["nutation of a spinning top"], kind: "definition", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 3,
+    formula: "V = (p_phi - p_psi*cos(theta))^2/(2*I_1*sin(theta)^2) + M*g*h*cos(theta)",
+    statement: "It turns the motion of a spinning top into a simple picture: a ball that rolls in a valley. The position in the valley is the tilt of the top. The top nods between two tilts, or stays at the bottom and circles steadily.",
+    symbols: {
+      V: { q: "energy", meaning: "effective potential: the energy that depends only on the tilt" },
+      p_phi: { q: "angular-momentum", meaning: "part of the angular momentum along the vertical. It stays constant", noSolve: "Two values can give the same effective potential." },
+      p_psi: { q: "angular-momentum", meaning: "part of the angular momentum along the axis of the top, I₃ω₃. It stays constant", noSolve: "Two values can give the same effective potential." },
+      theta: { q: "angle", meaning: "angle between the axis of the top and the vertical", unit: "deg", min: 0, max: Math.PI, exclusiveMin: true, exclusiveMax: true, noSolve: "More than one angle can give the same effective potential." },
+      I_1: { q: "moment-of-inertia", meaning: "moment of inertia about an axis through the tip, at right angles to the axis of the top", min: 0, exclusiveMin: true },
+      M: { q: "mass", meaning: "mass of the top", min: 0 },
+      g: { q: "free-fall-acceleration", meaning: "acceleration due to gravity", min: 0 },
+      h: { q: "distance", meaning: "distance from the tip to the centre of mass", min: 0 },
+    },
+    constants: [],
+    assumptions: [RIGID, SYMMETRIC, "The tip of the top stays at one point, and the moments of inertia are taken about that point.", "There is no friction."],
+    from: [
+      { id: "symmetric-top-precession", how: "Its rate of precession turns the energy of the circling, ½I₁φ̇² sin²θ, into the first term." },
+      { id: "potential-energy-near-earth", how: "The centre of mass is at the height h cos θ above the tip, which gives the second term." },
+      { id: "mechanical-energy-conservation", how: "The energy of the spin, I₃ω₃²/2, is constant and can be left out. What remains is ½I₁θ̇² plus this effective potential. The source prints this constant as p_ψ²/I₃, without the factor ½." },
+    ],
+    source: { ...S1323, eq: "13.188" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "coupled-oscillators-in-step", name: "Coupled oscillators moving in step", aka: ["symmetric normal mode of two coupled oscillators", "slow normal mode"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "omega_2 = sqrt(kappa/m)",
+    statement: "Two equal masses on springs that are joined by a third spring can swing in two simple ways, called normal modes. Here both move the same way at the same time. The spring between them is never stretched, so it has no effect.",
+    symbols: {
+      omega_2: { q: "angular-velocity", meaning: "angular frequency of the mode in which the two masses move together", min: 0 },
+      kappa: { q: "spring-constant", meaning: "spring constant of each outer spring", min: 0 },
+      m: { q: "mass", meaning: "mass of each of the two bodies", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: [TWO_MASSES, HOOKE],
+    from: [
+      { id: "normal-mode-condition", how: "For this system the condition is (κ + κ′ − mω²)² − κ′² = 0. This is one of its two solutions." },
+    ],
+    source: { ...S142, eq: "14.9" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "coupled-oscillators-opposite", name: "Coupled oscillators moving oppositely", aka: ["antisymmetric normal mode of two coupled oscillators", "fast normal mode"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "omega_1 = sqrt((kappa + 2*kappa_prime)/m)",
+    statement: "In the second normal mode of two joined oscillators the masses always move in opposite directions. The spring between them is stretched and squeezed twice as much as the others, so this mode is faster than the one in which they move together.",
+    symbols: {
+      omega_1: { q: "angular-velocity", meaning: "angular frequency of the mode in which the two masses move in opposite directions", min: 0 },
+      kappa: { q: "spring-constant", meaning: "spring constant of each outer spring", min: 0 },
+      kappa_prime: { q: "spring-constant", meaning: "spring constant of the spring that joins the two masses", min: 0 },
+      m: { q: "mass", meaning: "mass of each of the two bodies", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: [TWO_MASSES, HOOKE],
+    from: [
+      { id: "normal-mode-condition", how: "For this system the condition is (κ + κ′ − mω²)² − κ′² = 0. This is the larger of its two solutions." },
+    ],
+    source: { ...S142, eq: "14.8" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "coupled-oscillator-beats", name: "Beats between two coupled oscillators", aka: ["energy exchange between coupled oscillators"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 2,
+    formula: "x_2 = D*cos(((omega_1 + omega_2)/2)*t)*cos(((omega_1 - omega_2)/2)*t)",
+    statement: "Pull one of two joined oscillators aside and let go. Its swing slowly dies away while the other one starts to swing, and then the motion comes back. The formula gives the position of the one that was pulled.",
+    symbols: {
+      x_2: { q: "position", meaning: "displacement of the mass that was pulled aside" },
+      D: { q: "position", meaning: "displacement of that mass at the start" },
+      omega_1: { q: "angular-velocity", meaning: "angular frequency of the normal mode in which the masses move in opposite directions", min: 0, noSolve: PHASE_SOLVE },
+      omega_2: { q: "angular-velocity", meaning: "angular frequency of the normal mode in which the masses move together", min: 0, noSolve: PHASE_SOLVE },
+      t: { q: "time", meaning: "time since the mass was let go", noSolve: PHASE_SOLVE },
+    },
+    constants: [],
+    assumptions: [TWO_MASSES, HOOKE, "At t = 0 both masses are at rest, one at the displacement D and the other at zero."],
+    from: [
+      { id: "coupled-oscillators-opposite", how: "One half of the motion is this mode, with the amplitude D/2." },
+      { id: "coupled-oscillators-in-step", how: "The other half is this mode, also with the amplitude D/2. Adding the two cosines gives a product of a fast and a slow one." },
+    ],
+    derivation: "The other mass moves as x₁ = D sin((ω₁ + ω₂)t/2) sin((ω₁ − ω₂)t/2). When the slow factor of one mass is zero, that of the other is at its largest.",
+    source: { ...S142, eq: "not numbered (after equation 14.9)" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "normal-mode-condition", name: "Condition for normal modes", aka: ["secular equation", "characteristic equation of coupled oscillators", "secular determinant"], kind: "derived", form: "calculable",
+    subject: "mechanics", topic: "moving-frames", level: 3,
+    formula: "(V_11 - omega^2*T_11)*(V_22 - omega^2*T_22) - (V_12 - omega^2*T_12)^2 = 0",
+    statement: "It finds the special frequencies at which all parts of a system of joined oscillators swing together in one steady pattern. A system of two parts has two such patterns, called normal modes, and every small motion is a mixture of them.",
+    symbols: {
+      omega: { q: "angular-velocity", meaning: "angular frequency of a normal mode", min: 0 },
+      V_11: { q: "spring-constant", meaning: "how fast the force back on the first coordinate grows with that coordinate: the second derivative of the potential energy. A coordinate, here a length, describes where one part is" },
+      V_22: { q: "spring-constant", meaning: "the same for the second coordinate" },
+      V_12: { q: "spring-constant", meaning: "how the two coordinates act on each other through the potential energy: its mixed second derivative" },
+      T_11: { q: "mass", meaning: "mass that belongs to the first coordinate in the kinetic energy, ½T₁₁ times the square of its rate of change" },
+      T_22: { q: "mass", meaning: "mass that belongs to the second coordinate in the kinetic energy" },
+      T_12: { q: "mass", meaning: "what multiplies the product of the two rates of change in the kinetic energy. It is often zero" },
+    },
+    constants: [],
+    assumptions: [
+      "The position of rest is a stable one.",
+      "The swings about the position of rest are small, so that all forces grow in step with the displacements.",
+      "There is no friction.",
+      "It is written for two coordinates that are lengths. For more coordinates the source sets a larger determinant of the terms V_jk − ω²T_jk to zero. If a coordinate is an angle, the units of V and T change.",
+    ],
+    from: [
+      { id: "lagrange-equation", how: "With the energies written as sums of squares and products of the coordinates, it gives one equation of motion for each coordinate." },
+    ],
+    derivation: "Look for a motion in which every coordinate swings with the same ω. The equations then have a solution other than rest only if this determinant is zero.",
+    solved: [
+      { entry: "coupled-oscillators-in-step", when: "Two equal masses and three springs: the slower mode" },
+      { entry: "coupled-oscillators-opposite", when: "Two equal masses and three springs: the faster mode" },
+    ],
+    source: { ...S146, eq: "14.52" },
+    checks: { reread: REREAD_3 },
+  },
+];

@@ -1,0 +1,111 @@
+// web/records/quantities-analytical.ts
+// Quantities of advanced mechanics. Ids are used by the records; `symbol` is the usual one.
+import type { Quantity } from "./types.ts";
+
+export const QUANTITIES_ANALYTICAL: Quantity[] = [
+  {
+    id: "generalised-coordinate", name: "Generalised coordinate", symbol: "q", si: "m", units: ["m", "cm", "mm", "km"],
+    plain: "Any quantity that helps to say where the parts of a system are: a length, an angle or something else. A pendulum needs only one, the angle of its string. Here it is given as a length; for an angle the unit is the radian.",
+    aka: ["generalized coordinate"],
+    otherSymbols: ["θ or φ when the coordinate is an angle", "x, y, z when it is an ordinary position"],
+    refValues: [],
+  },
+  {
+    id: "generalised-velocity", name: "Generalised velocity", symbol: "q_dot", si: "m/s", units: ["m/s", "cm/s", "km/s"],
+    plain: "How fast a generalised coordinate changes. For a coordinate that is a length it is a velocity. For an angle it is an angular velocity, in radians per second.",
+    aka: ["generalized velocity"],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "generalised-momentum", name: "Generalised momentum", symbol: "p", si: "kg*m/s", units: ["kg*m/s"],
+    plain: "The momentum that belongs to one generalised coordinate. For a position it is often mass times velocity, and for an angle it is often an angular momentum, with the unit kg·m²/s. It can also hold other parts, as for a charge in a magnetic field.",
+    aka: ["generalized momentum", "conjugate momentum", "canonical momentum"],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "generalised-force", name: "Generalised force", symbol: "Q", si: "N", units: ["N", "kN", "mN"],
+    plain: "What pushes a generalised coordinate. For a coordinate that is a length it is a force. For an angle it is a torque, in newton metres. Multiplied by a small change of the coordinate, it always gives work.",
+    aka: ["generalized force"],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "lagrangian", name: "Lagrangian", symbol: "L", si: "J", units: ["J", "kJ", "mJ", "eV"],
+    plain: "The kinetic energy of a system minus its potential energy. It is one number for the whole system at each moment, and the equations of motion can be worked out from it.",
+    aka: ["Lagrange function"],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "action", name: "Action", symbol: "S", si: "J*s", units: ["J*s"],
+    plain: "The Lagrangian added up over the time that a motion takes. The motion that really happens is one for which a very small change of the path leaves the action the same.",
+    aka: ["action functional", "action integral"],
+    otherSymbols: ["I for the action variable of a motion that repeats, which has the same unit"],
+    refValues: [],
+  },
+  {
+    id: "hamiltonian", name: "Hamiltonian", symbol: "H", si: "J", units: ["J", "kJ", "mJ", "eV"],
+    plain: "An energy written in terms of the coordinates and momenta of a system, not its velocities. In many cases it is the total energy, kinetic plus potential.",
+    aka: ["Hamilton function", "Hamiltonian function"],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "variation-sign", name: "Variation sign", symbol: "delta", si: "", units: [""],
+    plain: "The sign δ in front of a quantity is not a number. It stands for the change in that quantity when the path is changed by a very small amount.",
+    aka: ["variation"],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "path-integrand", name: "Quantity added up along a curve", symbol: "f", si: "", units: [""],
+    plain: "What is added up along a curve to get the total that should be as small or as large as possible. For the length of a curve it is a pure number. In other problems it has other units.",
+    aka: ["integrand"],
+    otherSymbols: ["L, the Lagrangian, when the total is the action"],
+    refValues: [],
+  },
+  {
+    id: "curve-slope", name: "Slope of a curve", symbol: "y_prime", si: "", units: [""],
+    plain: "How much the height of a curve changes for each step along the horizontal axis.",
+    aka: ["gradient of a curve"],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "constraint-function", name: "Constraint function", symbol: "g", si: "m", units: ["m", "cm", "mm"],
+    plain: "An expression in the coordinates that must stay zero because something limits the motion. For a bead held at the distance R from a point it is r − R. Its unit depends on how the condition is written.",
+    aka: ["equation of constraint"],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "magnetic-vector-potential", name: "Magnetic vector potential", symbol: "A", si: "T*m", units: ["T*m"],
+    plain: "A vector at each point of space from which the magnetic field can be worked out: the magnetic field is its curl, a measure of how it turns from place to place.",
+    aka: ["vector potential"],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "poisson-bracket-value", name: "Value of a Poisson bracket", symbol: "PB_F_G", si: "", units: [""],
+    plain: "The result of combining two quantities that depend on the coordinates and momenta in a fixed way, called their Poisson bracket. It is a pure number for a coordinate and its momentum. For other pairs it has other units.",
+    aka: [],
+    otherSymbols: ["{F, G}, the usual way to write it", "[F, G] in some books"],
+    refValues: [],
+  },
+  {
+    id: "phase-space-density", name: "Density in phase space", symbol: "rho", si: "1/J/s", units: ["1/J/s"],
+    plain: "How closely packed the possible states of a system are, when each state is a point with a coordinate q and a momentum p. With one coordinate it is a number of points divided by an area of q times p.",
+    aka: ["phase-space density"],
+    otherSymbols: [],
+    refValues: [],
+  },
+  {
+    id: "lagrangian-density", name: "Lagrangian density", symbol: "L_dens", si: "J/m^3", units: ["J/m^3"],
+    plain: "The Lagrangian of each cubic metre of something spread out in space, such as an elastic rod. Adding it up over the volume gives the Lagrangian.",
+    aka: [],
+    otherSymbols: ["a script or Gothic L in most books"],
+    refValues: [],
+  },
+];

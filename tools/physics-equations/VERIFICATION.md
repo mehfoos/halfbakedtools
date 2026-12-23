@@ -258,3 +258,33 @@ the formulas. No person has checked these entries or drawings.
 
 **Terms.** Read before use. All new sources state an open licence: Creative Commons (some non-commercial, which the owner allows for teaching
 material), the MIT licence for software, or, for the rivr package, the GPL. Only facts, formulas and places are used; no text, code or picture is copied.
+
+## Advanced mechanics (23 Dec 2026)
+
+**Typing and second reading.** 79 entries were typed by AI models from the files of Cline's *Variational Principles in Classical Mechanics* (web
+edition, version 81ff9e4), and every formula was worked out again. Other AI models, which had not made them, read them against the
+source and worked the formulas out once more. They found no wrong formula and about 20 small points: a missing condition (Hamilton's principle in this form needs
+every force to be in the potential energy), the route of a derivation, and places. All were corrected or answered.
+
+**Second sources.** 75 entries go live. Their second sources, each read in its own files: Tatum's *Classical Mechanics*, Hjorth-Jensen's
+course PHY321 and Pratt's notes in the same place, Seri's *Hamiltonian Mechanics*, MIT 8.01, Garrett, and *University Physics*. Looser cases, each with a
+note on its page: the second source has only a special case (Lagrange's equation with a condition, for ordinary positions; the energy
+theorem and the rate of change with a Poisson bracket, when time does not appear; rotating frames without a moving origin; the
+circular orbit for one kind of pull); it writes other units (Gaussian) for a charge in a magnetic field; it solves for another symbol (Rutherford); it gives the
+same ratio for the power of a sound wave (differential cross section).
+
+**Held back, 4:** the Lagrangian density and the field equation of a rod (no second source), Liouville's theorem (Seri states it for volumes only), and
+effective gravity at a latitude (Hjorth-Jensen gives only the potential, and a vector form with a wrong sign).
+
+**Slips found in the sources,** none copied. Cline: the energy of a circular orbit lacks its ½ (section 11.8); a minus is missing or a sign swapped in 11.66,
+11.67, 11.125, 11.128, 11.149, 12.82, 12.86, 6.12 and 15.55; the greatest deflection of a plumb line is about 0.1°, not 0.0088° (12.10); the energy of the
+spin of a top lacks a ½ (13.20, 13.23). Hjorth-Jensen: a mass is missing in an accelerating frame, and the sign in g_eff. Tatum: one difference is
+printed as I₂ − I₂ (4.5.6). These were found by AI models and not reported to the authors.
+
+**Drawings, 37** (22 on orbits, scattering, frames and rigid bodies, 15 on Lagrangian and Hamiltonian mechanics; 30 of them moving). Made by AI models and
+checked by others that had not made them, who worked every one out again from its code. One was wrong: five particles that should come in side by side did not. Ten
+more points on captions and labels. All were corrected. Tests compare the main numbers with the formulas. No person has checked these entries or drawings.
+
+**Prose.** Letters such as E_cm were shown with an underscore in the text of about 200 entries. They now have a small lowered part, as in the formulas.
+
+**Terms.** Cline and Seri: CC BY-NC-SA 4.0. Hjorth-Jensen's course files: CC0. Read before use. No text, code or picture is copied.

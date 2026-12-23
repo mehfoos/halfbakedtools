@@ -1469,6 +1469,74 @@
           "pending": true
         }
       ]
+    },
+    {
+      "id": "cline-variational",
+      "pre": "D. Cline,",
+      "title": "Variational Principles in Classical Mechanics",
+      "style": "italic",
+      "post": "Rochester, NY, USA: University of Rochester River Campus Libraries, 2021, read in the web edition of its source files at version 81ff9e4.",
+      "url": "https://phys.libretexts.org/Bookshelves/Classical_Mechanics/Variational_Principles_in_Classical_Mechanics_(Cline)",
+      "licence": "CC BY-NC-SA 4.0 (as stated in the book)",
+      "usedFor": "Formulas and the conditions they hold under for central forces, rotating frames, rigid bodies, coupled oscillators and analytical mechanics",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "cline_variational-principles_81ff9e4.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "hjorth-jensen-phy321",
+      "pre": "M. Hjorth-Jensen,",
+      "title": "PHY321: Classical Mechanics",
+      "style": "italic",
+      "post": "East Lansing, MI, USA: Michigan State University, lecture notes, source files at version 1a996bf.",
+      "url": "https://github.com/mhjensen/Physics321",
+      "licence": "CC0 1.0",
+      "usedFor": "Second source: central forces, rotating frames and Lagrangian mechanics",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "hjorth-jensen_physics321_1a996bf.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pratt-phy321",
+      "pre": "S. Pratt,",
+      "title": "PHY 321 lecture notes",
+      "style": "italic",
+      "post": "East Lansing, MI, USA: Michigan State University, chapter 5, in M. Hjorth-Jensen's course files at version 1a996bf (doc/AdminBackground/lectures).",
+      "url": "https://github.com/mhjensen/Physics321",
+      "licence": "CC0 1.0 (as stated for the course files)",
+      "usedFor": "Second source: accelerating frames",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "hjorth-jensen_physics321_1a996bf.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seri-hamiltonian",
+      "pre": "M. Seri,",
+      "title": "Hamiltonian Mechanics",
+      "style": "italic",
+      "post": "Groningen, The Netherlands: University of Groningen, lecture notes, source files at version d4dc1af.",
+      "url": "https://github.com/mseri/hammech20",
+      "licence": "CC BY-NC-SA 4.0 (as stated in the notes)",
+      "usedFor": "Second source: Lagrangian and Hamiltonian mechanics",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seri_hammech20_d4dc1af.zip",
+          "pending": true
+        }
+      ]
     }
   ]
 }

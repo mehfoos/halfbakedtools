@@ -311,7 +311,7 @@ class Printer {
       case "dot":
       case "cross":
         if (a.length === 2) {
-          const [x, y] = a.map((m) => { const r = this.go(m); return r.k === "sum" || r.k === "neg" ? paren(r) : r; });
+          const [x, y] = a.map((m) => { const r = this.go(m); return r.k === "sum" || r.k === "neg" || (m.t === "call" && m.fn === "cross") ? paren(r) : r; });
           const [tex, mo] = n.fn === "dot" ? ["\\cdot", "·"] : ["\\times", "×"];
           return { tex: `${x.tex} ${tex} ${y.tex}`, mml: row(x.mml, `<mo>${mo}</mo>`, y.mml), k: "prod" };
         }

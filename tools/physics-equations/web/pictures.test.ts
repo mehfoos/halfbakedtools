@@ -4,7 +4,9 @@ import { ENTRIES } from "./records.ts";
 import { PICTURES } from "./pictures/index.ts";
 import { HIT, KEPLER, ORBITS, RACE, REACH, planet, thrown } from "./pictures/mechanics.ts";
 import * as el from "./pictures/electricity.ts";
+import * as an from "./pictures/analytical.ts";
 import * as flow from "./pictures/flow-heat.ts";
+import * as fr from "./pictures/frames.ts";
 import * as heat from "./pictures/heat.ts";
 import * as str from "./pictures/structures.ts";
 import * as mag from "./pictures/magnetism.ts";
@@ -103,4 +105,21 @@ test("the drawings of modern physics follow their formulas", () => {
   near((mod.HELIUM.parts - mod.HELIUM.whole) * 931.494, 28.3, 0.05); // MeV
   near((mod.FUSION.before - mod.FUSION.after) * 931.494, 17.6, 0.05); // MeV
   near(mod.left(mod.DECAY.half), mod.DECAY.start / 2);
+});
+test("the drawings of orbits, frames and coupled masses follow their formulas", () => {
+  const { WELL, TOP } = fr, near1 = WELL.a * (1 - WELL.e), far = WELL.a * (1 + WELL.e);
+  for (const r of [near1, far]) near(WELL.U(r) + WELL.turn(r), WELL.E); // the energy line meets the curve at the nearest and furthest distance
+  near(fr.missBy(Math.PI / 2), 1);
+  near(fr.topV(TOP.from), Math.cos(TOP.from));
+  near(fr.eulerRate([0, 1, 0])[0] ** 2 + fr.eulerRate([0, 1, 0])[2] ** 2, 0);
+  near(fr.MODES.fast / fr.MODES.slow, Math.sqrt(1 + 2 * fr.MODES.join));
+  near(fr.BEATS.fast / fr.BEATS.slow, Math.sqrt(1 + 2 * fr.BEATS.join));
+});
+test("the drawings of analytical mechanics follow their formulas", () => {
+  near(an.FLIGHT.T(0.3) + an.FLIGHT.U(0.3), 1);
+  near(3 * Math.cos(an.LEAVE) - 2, 0);
+  near(an.GROW, 2 ** (3 / 4));
+  near(an.ATWOOD.share, 1 / 3);
+  for (const w of [0, 1, 4]) near(an.CHARGE.state(w).mv + an.CHARGE.state(w).qA, an.CHARGE.d);
+  for (const o of an.LOOPS) near(o.q * o.p, o.I);
 });
