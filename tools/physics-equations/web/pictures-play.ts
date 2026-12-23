@@ -13,6 +13,9 @@ const LOAD: Record<string, () => Promise<Picture[]>> = {
   "flow-heat": () => import("./pictures/flow-heat.ts").then((m) => m.FLOW_HEAT),
   frames: () => import("./pictures/frames.ts").then((m) => m.FRAMES),
   analytical: () => import("./pictures/analytical.ts").then((m) => m.ANALYTICAL),
+  reactions: () => import("./pictures/reactions.ts").then((m) => m.REACTIONS),
+  solutions: () => import("./pictures/solutions.ts").then((m) => m.SOLUTIONS),
+  statistical: () => import("./pictures/statistical.ts").then((m) => m.STATISTICAL),
 };
 for (const box of document.querySelectorAll<HTMLElement>(".pe-picture[data-picture]")) {
   const button = box.querySelector("button"), stage = box.querySelector("svg g.pp-stage")!;

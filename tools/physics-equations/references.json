@@ -453,12 +453,16 @@
       "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 8.044, Spring 2013.",
       "url": "https://ocw.mit.edu/courses/8-044-statistical-physics-i-spring-2013/",
       "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
-      "usedFor": "Second source: the Fermi energy",
+      "usedFor": "Second source: the Fermi energy, and the vibrations of a molecule",
       "accessed": "2026-12-22",
       "ownerCopy": [
         {
           "file": "mit-ocw_8-044_l19.pdf",
           "sha256": "6119beb8bef13b01364c8f25131fc933a6a8c1d229a05f56f99e8c3b78f89c44"
+        },
+        {
+          "file": "mit-ocw_8-044_l15.pdf",
+          "pending": true
         }
       ]
     },
@@ -1534,6 +1538,146 @@
       "ownerCopy": [
         {
           "file": "seri_hammech20_d4dc1af.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "openstax-chem",
+      "pre": "P. Flowers, K. Theopold, R. Langley and W. R. Robinson,",
+      "title": "Chemistry 2e",
+      "style": "italic",
+      "post": "Houston, TX, USA: OpenStax, Feb. 14, 2019, read in its source files at version 78b742a.",
+      "url": "https://openstax.org/books/chemistry-2e/pages/1-introduction",
+      "licence": "CC BY-NC-SA 4.0 (as stated by OpenStax). Access for free at https://openstax.org/books/chemistry-2e/pages/1-introduction",
+      "usedFor": "Formulas, the conditions they hold under, worked examples and common values for physical chemistry",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "openstax_chemistry-2e.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "wexler-pchem",
+      "pre": "R. Wexler,",
+      "title": "Physical Chemistry II (\"Statistical Thermochemistry\"), Chem 4020/5020",
+      "style": "italic",
+      "post": "St. Louis, MO, USA: Washington University in St. Louis, lecture notes, source files at version 2f02334.",
+      "url": "https://github.com/wexlergroup/chem-4020-5020",
+      "licence": "MIT License",
+      "usedFor": "Formulas and the conditions they hold under for energy levels, partition functions and free energy",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "wexler_chem-4020-5020_2f02334.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "peverati-pchem1",
+      "pre": "R. Peverati,",
+      "title": "The Live Textbook of Physical Chemistry 1",
+      "style": "italic",
+      "post": "Melbourne, FL, USA: Florida Institute of Technology, section and equation numbers of the source files at version df12f6e. The statements were also read in the earlier version c243671, where some numbers differ.",
+      "url": "https://github.com/peverati/pchem1",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Second source: solutions, free energy, chemical equilibrium and reaction rates. Also reactions that follow each other or compete",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "peverati_pchem1_df12f6e.zip",
+          "pending": true
+        },
+        {
+          "file": "peverati_pchem1_c243671.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "rizzello-chimie",
+      "pre": "M. Rizzello,",
+      "title": "Cours de chimie générale",
+      "style": "italic",
+      "post": "Etoy, Switzerland: Gymnase d'Etoy, in French, source files at version f6989d9.",
+      "url": "https://chimiegenerale.ch/",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Second source: concentrations, chemical equilibrium, acids and bases, electrochemistry. Also the mass released in electrolysis",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "rizzello_chimie-generale_f6989d9.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "koizumi-pchem",
+      "pre": "E. Koizumi and H. Koizumi,",
+      "title": "Physical Chemistry Through Computer Simulations",
+      "style": "italic",
+      "post": "Arkansas School for Mathematics, Sciences, and the Arts, and Arkansas State University, USA, source files at version 1fc8c43.",
+      "url": "https://pinoji.github.io/PhysicalChemistryThroughComputerSimulations/",
+      "licence": "CC BY-NC 4.0",
+      "usedFor": "Second source: partition functions, colligative properties and reaction rates",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "koizumi_physical-chemistry-through-computer-simulations_1fc8c43.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "schneider-che30324",
+      "pre": "W. F. Schneider,",
+      "title": "Physical Chemistry for Chemical Engineers, CHE 30324, course outline",
+      "style": "italic",
+      "post": "Notre Dame, IN, USA: University of Notre Dame, source files at version 6dd2e46.",
+      "url": "https://github.com/wmfschneider/CHE30324",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: the canonical ensemble, the ideal gas and the Einstein crystal",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "schneider_che30324-outline_6dd2e46.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pagano-statmech",
+      "pre": "A. Pagano,",
+      "title": "Lecture Notes of Statistical Mechanics",
+      "style": "italic",
+      "post": "Padua, Italy: University of Padova, notes of the course of E. Orlandini, source files at version ac2c432.",
+      "url": "https://github.com/AlicePagano/Lecture-Notes-of-Statistical-Mechanics",
+      "licence": "Apache-2.0",
+      "usedFor": "Second source: energy fluctuations",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "pagano_statistical-mechanics_ac2c432.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "keren-statphys",
+      "pre": "A. Keren,",
+      "title": "Statistical and Thermal Physics, course 114036",
+      "style": "italic",
+      "post": "lecture notes, source files at version b28b427.",
+      "url": "https://github.com/Randl/114036---Statistical-and-Thermal-Physics",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "Second source: the ratio of the populations of two states",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "keren_statistical-and-thermal-physics_b28b427.pdf",
           "pending": true
         }
       ]

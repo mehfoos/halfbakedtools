@@ -23,6 +23,10 @@ export const CONSTANTS: Constant[] = [
     printed: "6.022 140 76 × 10²³", ref: "codata-2022", where: "Line \"Avogadro constant\"",
   },
   {
+    id: "F", name: "Faraday constant", value: 96485.3321233, unit: "C/mol", exact: true,
+    printed: "96 485.332 12...", ref: "codata-2022", where: "Line \"Faraday constant\"",
+  },
+  {
     id: "sigma", name: "Stefan-Boltzmann constant", value: 5.670374419e-8, unit: "W/m^2/K^4", exact: true,
     printed: "5.670 374 419... × 10⁻⁸", ref: "codata-2022", where: "Line \"Stefan-Boltzmann constant\"",
   },

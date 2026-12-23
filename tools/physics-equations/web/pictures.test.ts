@@ -5,6 +5,9 @@ import { PICTURES } from "./pictures/index.ts";
 import { HIT, KEPLER, ORBITS, RACE, REACH, planet, thrown } from "./pictures/mechanics.ts";
 import * as el from "./pictures/electricity.ts";
 import * as an from "./pictures/analytical.ts";
+import * as re from "./pictures/reactions.ts";
+import * as so from "./pictures/solutions.ts";
+import * as st from "./pictures/statistical.ts";
 import * as flow from "./pictures/flow-heat.ts";
 import * as fr from "./pictures/frames.ts";
 import * as heat from "./pictures/heat.ts";
@@ -122,4 +125,31 @@ test("the drawings of analytical mechanics follow their formulas", () => {
   near(an.ATWOOD.share, 1 / 3);
   for (const w of [0, 1, 4]) near(an.CHARGE.state(w).mv + an.CHARGE.state(w).qA, an.CHARGE.d);
   for (const o of an.LOOPS) near(o.q * o.p, o.I);
+});
+test("the drawings of reactions follow their formulas", () => {
+  re.LEFT.forEach((left, i) => re.HALVINGS[i].forEach((t, j) => near(left(t), 2 ** -(j + 1))));
+  for (const { k, B, top } of re.CHAIN) near(B(Math.log(k) / (k - 1)), top); // the highest level of the middle substance
+  near(re.SETTLE.Q(23, 20), re.SETTLE.K, 1e-6);
+  for (const { X, M } of re.SALT) near(X * M, 1);
+  near(re.FLAT.E(re.FLAT.Q(re.lastShare)), 0, 1e-6);
+  near(re.BUFFER.pH(0), re.BUFFER.pKa);
+});
+test("the drawings of solutions and phases follow their formulas", () => {
+  near(so.vdw(1, 1), 1); // the critical point in units of itself
+  near(so.vdw(so.BOIL.T, so.BOIL.liquid), so.BOIL.P, 1e-3);
+  near(so.vdw(so.BOIL.T, so.BOIL.vapour), so.BOIL.P, 1e-3);
+  near(so.coexist(278.15), 872.3, 0.1);
+  near(so.steam(so.boilsAt(so.HILL.denver)), so.HILL.denver);
+  for (const { r, h } of so.TUBES) near(r * h, so.TUBES[0].r * so.TUBES[0].h);
+  near(so.pull(so.settle), 0);
+  for (const { T, pairs, single } of so.BROWN) near((pairs * (pairs + single)) / single ** 2 / so.vantHoff(T), 1, 0.04); // whole molecules
+  assert.deepEqual(so.CELLS.map(so.inCell), [1, 2, 4]);
+});
+test("the drawings of energy levels follow their formulas", () => {
+  assert.deepEqual(st.WAYS.map((w) => w.length), [1, 4, 6, 4, 1]);
+  near(st.average(50) / 50, 1, 1e-3);
+  near([...Array(400).keys()].reduce((sum, k) => sum + st.share(k, 3), 0), 1);
+  near(st.einstein(50), 1, 1e-3);
+  near(st.below(2) / st.below(1), 2);
+  near(st.swing(100) / st.swing(10000), 10);
 });

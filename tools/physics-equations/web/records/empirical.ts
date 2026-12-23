@@ -27,4 +27,6 @@ export const EMPIRICAL_LAWS: Record<string, Empirical> = {
   "manning-equation": { ref: "rivr", where: "technical vignette, section 2", text: "The second source calls it semi-empirical: partly theory, partly fitted to measurements." },
   "haaland-equation": { ref: "maurer-hydraulics", where: "section 4.4.2", text: "The source calls it an empirical approximation to the Colebrook equation." },
   "swamee-jain-friction-factor": { ref: "maurer-hydraulics", where: "section 4.4.2", text: "The source calls it an empirical equation, one of many that stand in for the Colebrook equation." },
+  "arrhenius-equation": { ref: "mit-5-62", where: "lecture 29", text: "Another source calls it the empirical Arrhenius expression, and compares it with the result of a theory of collisions." },
+  "effusion-graham": { ref: "openstax-chem", where: "sections 9.4 and 9.5", text: "The source says that Graham formulated it in 1832 after studying how fast different gases escape. The kinetic theory of gases explained it later." },
 };

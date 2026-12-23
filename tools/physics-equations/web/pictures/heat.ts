@@ -171,9 +171,9 @@ const mixed: Picture = {
 };
 export const DALTON = [6, 3]; // molecules of each gas: at one volume and temperature the pressures are in the same ratio
 const dalton: Picture = {
-  entries: ["partial-pressures"], title: "Two gases in one box", w: 360, h: 164, still: 0.2, loop: 8,
+  entries: ["partial-pressures", "partial-pressure-mole-fraction"], title: "Two gases in one box", w: 360, h: 164, still: 0.2, loop: 8,
   alt: "Three boxes of the same size. The first holds six molecules of one gas, the second three of another, and the third holds all nine. The column for the pressure of the third is as high as the other two on top of each other.",
-  caption: "Each gas presses on the walls as if it had the box to itself. Put together in one box of the same size at the same temperature, their pressures add up. The second gas has half as many molecules as the first, so it adds half as much pressure.",
+  caption: "Each gas presses on the walls as if it had the box to itself. Put together in one box of the same size at the same temperature, their pressures add up. The second gas has half as many molecules as the first, so it adds half as much pressure. The first has 6 of the 9 molecules, a mole fraction of 2/3, and gives 2/3 of the whole pressure.",
   draw(t) {
     const g = 126, w = 78, k = 14, [a, b] = DALTON as [number, number], one = (x: number, first: boolean, second: boolean): string => box(x, g - 98, w, 98, "pp-frame") + (first ? gas(0, a, x, g - 98, w, 98, t, 8) : "") + (second ? gas(a, a + b, x, g - 98, w, 98, t, 8, { cls: "pp-b" }) : "") + (first ? bar(x + w + 8, g, 18, a * 10, "pp-area") : "") + (second ? bar(x + w + 8, g - (first ? a * 10 : 0), 18, b * 10, "pp-area-b") : "");
     return one(8, true, false) + one(126, false, true) + one(244, true, true) + text(8 + w + 17, g + k + 5, sym("p", "1")) + text(126 + w + 17, g + k + 5, sym("p", "2")) + text(352, g + k + 5, `${sym("p")} = ${sym("p", "1")} + ${sym("p", "2")}`, "end");

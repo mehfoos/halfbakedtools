@@ -288,3 +288,40 @@ more points on captions and labels. All were corrected. Tests compare the main n
 **Prose.** Letters such as E_cm were shown with an underscore in the text of about 200 entries. They now have a small lowered part, as in the formulas.
 
 **Terms.** Cline and Seri: CC BY-NC-SA 4.0. Hjorth-Jensen's course files: CC0. Read before use. No text, code or picture is copied.
+
+## Physical chemistry (23 Dec 2026)
+
+**Typing and second reading.** 129 entries were typed by AI models from the files of OpenStax *Chemistry 2e* (78b742a) and Wexler's lecture notes for Chem
+4020/5020 (2f02334), a few from Peverati and Rizzello. Other AI models, which had not made them, read them against the sources and worked every formula and
+example out again. They found no wrong formula or number, and about 50 smaller points: conditions to add (Henry's law only for a dilute solution; the
+Clausius-Clapeyron equation not near the critical point; the phase rule for substances that do not react), places, notes on the second sources, and two values with
+the same label. All were corrected.
+
+**Second sources.** 125 entries go live. Their second sources, each read in its own files: Peverati's *Live Textbook of Physical Chemistry 1* (43 entries), Rizzello's
+*Cours de chimie générale* in French (26), Koizumi and Koizumi (19), Wexler (10), Schneider's course CHE 30324 at Notre Dame (8), Tatum (9), and MIT, DOE,
+OpenStax, Pagano and Keren (10). Looser cases, each with a note on its page: the second source gives only words and a worked number (per cent by mass,
+per cent ionization, weak acid, charge and mass in electrolysis); the proportion but not the ratio (Graham's law); another form of the same constant (Henry's
+law, the two constants for boiling and freezing); the two parts but not the whole (greatest electrical work, share of two levels); the density of atoms, not of a
+crystal cell. The osmotic pressure in this form stands only in the newer edition of Peverati, which was revised with an AI helper; its earlier edition has the
+form with the molality, and Koizumi derives it up to the last step.
+
+**Held back, 4:** parts per million and the Born-Haber cycle (no second source), the heat capacity of a two-level system (only in notes that seem to be made by an
+AI model, which were not accepted), and the change in entropy from the number of microstates (only a middle step in that newer edition).
+
+**Standard values.** Sources often write ln K or rate = k[A]^m with bare numbers. Here each concentration is divided by 1 mol/L and each pressure by 1 bar,
+so that the units agree. The entries say so.
+
+**Slips found in the sources,** none copied. OpenStax: the enthalpy of liquid water printed as −286.83 instead of −285.83 kJ/mol (16.4), "~1.2 mol/L" where the
+calculation has 1.2 × 10⁻³ (11.3), 50³ as 1.2 × 10⁵ (13.2), and the activation energy of hydrogen iodide given as 180 where its numbers give about 186 kJ/mol (12.5).
+Tatum: a slope without its factor 10³ (heat, chapter 14), and the compression factor upside down (6.2). Peverati's earlier edition: K at 500 K in a problem of chapter 10. Koizumi: the
+boiling point constant upside down in its last line, and a missing square for hydrogen iodide. These were found by AI models and not reported to the authors.
+
+**Empirical laws.** Two more: the Arrhenius equation and Graham's law, so 26.
+
+**Drawings, 49** (16 on reactions, 20 on solutions and phases, 13 on energy levels; 16 of them moving), on 89 of the 125 equations. Made by AI models and checked by others
+that had not made them, who worked every one out again from its code. Two were wrong: the counted molecules of nitrogen dioxide gave K = 64 beside a label of
+47, and a caption called tubes "much too wide" that are to scale. About 20 more points on captions and labels. All were corrected. Tests compare the main numbers with
+the formulas. No person has checked these entries or drawings.
+
+**Terms.** Read before use. OpenStax, Peverati, Rizzello: CC BY-NC-SA 4.0. Koizumi: CC BY-NC 4.0. Wexler: MIT licence. Schneider: GPL 3.0. Pagano: Apache 2.0. Keren: CC BY-SA 4.0. No
+text, code or picture is copied.

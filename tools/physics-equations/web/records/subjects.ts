@@ -87,6 +87,19 @@ export const SUBJECTS: Subject[] = [
     ],
   },
   {
+    id: "chemistry", name: "Physical chemistry", short: "Chemistry",
+    topics: [
+      { id: "mixtures", name: "Gases, solutions and concentrations" },
+      { id: "phases", name: "Phase changes" },
+      { id: "thermochemistry", name: "Heat and free energy of reactions" },
+      { id: "chemical-equilibrium", name: "Chemical equilibrium" },
+      { id: "acids-bases", name: "Acids and bases" },
+      { id: "electrochemistry", name: "Electrochemistry" },
+      { id: "kinetics", name: "Reaction rates" },
+      { id: "statistical-thermodynamics", name: "Energy levels and heat" },
+    ],
+  },
+  {
     id: "engineering", name: "Engineering", short: "Engineering",
     topics: [
       { id: "materials", name: "Stress and strain in materials" },

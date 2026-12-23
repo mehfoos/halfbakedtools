@@ -1,0 +1,383 @@
+// Physical chemistry: reaction rates. Typed from the source in the formula language of ../expr.ts.
+import { REREAD_3 } from "./readings.ts";
+import type { Entry } from "./types.ts";
+
+const CH = "https://openstax.org/books/chemistry-2e/pages/";
+const S121 = { ref: "openstax-chem", section: "12.1 Chemical Reaction Rates", eq: "not numbered", url: CH + "12-1-chemical-reaction-rates" };
+const S123 = { ref: "openstax-chem", section: "12.3 Rate Laws", eq: "not numbered", url: CH + "12-3-rate-laws" };
+const S124 = { ref: "openstax-chem", section: "12.4 Integrated Rate Laws", eq: "not numbered", url: CH + "12-4-integrated-rate-laws" };
+const S125 = { ref: "openstax-chem", section: "12.5 Collision Theory", eq: "not numbered", url: CH + "12-5-collision-theory" };
+const S126 = { ref: "openstax-chem", section: "12.6 Reaction Mechanisms", eq: "not numbered", url: CH + "12-6-reaction-mechanisms" };
+const PEV = "https://github.com/peverati/pchem1";
+const P141 = { ref: "peverati-pchem1", section: "14.1 Differential and Integrated Rate Laws", url: PEV };
+const P142 = { ref: "peverati-pchem1", section: "14.2 Complex Rate Laws", url: PEV };
+
+const A_NOW = "concentration of the reactant A at the time t. The source writes it as [A] with the subscript t";
+const A_START = "concentration of A at the start, when t = 0. The source writes it as [A] with the subscript 0";
+const FIXED_T = "The temperature stays the same, because the rate constant changes with temperature.";
+const RATE_OF_A = "The rate is the rate at which A itself is used up, −Δ[A]/Δt, with no factor for the number in front of A in the reaction.";
+const HALF = "half-life: the time in which the concentration of A falls to half. The source writes it as t with the subscript 1/2";
+const K_ANY_ORDER = "The unit of k and of A depends on the order of the reaction. The calculator uses 1/s, for a reaction of first order. For another order, read the same number in that order's own unit.";
+const TWO_KS = "Two different values can fit the same numbers, so algebra cannot isolate it.";
+
+export const KINETICS: Entry[] = [
+  {
+    id: "reaction-rate-definition", name: "Rate of a reaction", aka: ["rate expression", "average reaction rate"], kind: "definition", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 1,
+    formula: "r = -(1/a)*(Delta_A/Delta_t)",
+    statement: "The rate of a reaction says how fast a concentration changes. Dividing by the number in front of the substance in the balanced equation gives one rate for the whole reaction, whichever substance is measured.",
+    symbols: {
+      r: { q: "reaction-rate", meaning: "rate of the reaction, averaged over the time Δt", unit: "mol/L/s", min: 0 },
+      a: { q: "chemical-amount-ratio", meaning: "number in front of the reactant A in the balanced equation", min: 0, exclusiveMin: true },
+      Delta_A: { q: "concentration", meaning: "change in the concentration of the reactant A: the later value minus the earlier one. It is negative, because A is used up", unit: "mol/L", max: 0 },
+      Delta_t: { q: "time", meaning: "time in which the change happens", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: [
+      "The reaction is aA → bB. For a product, such as B, the minus sign is left out and the change is divided by its own number: (1/b)(ΔB/Δt) is the same rate.",
+      "The substances are mixed evenly and share the same volume, so that concentrations can stand for amounts.",
+      "Rates are counted as positive. The minus sign is there because the concentration of a reactant goes down.",
+    ],
+    from: [],
+    derivation: "Over a long time interval this is an average rate. The rate at one moment is the slope of the curve of concentration against time at that moment. The source often gives the rate for one substance alone, without the factor 1/a.",
+    example: {
+      title: "Hydrogen peroxide falling apart into water and oxygen", where: "Section 12.1, worked example \"Reaction Rate Expressions for Decomposition of H2O2\"",
+      given: { a: [2, ""], Delta_A: [-3.2e-2, "mol/L"], Delta_t: [1, "h"] }, find: "r", answer: [1.6e-2, "mol/L/h"], sig: 3,
+      note: "The source gives the rate of change of the hydrogen peroxide, 3.20 × 10⁻² mol/L in each hour. It is put in here as a change over one hour. Oxygen has the number 1 in the reaction, so the answer is also the rate at which oxygen forms.",
+    },
+    source: { ...S121 },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "rate-law", name: "Rate law", aka: ["rate equation", "differential rate law"], kind: "law", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 1,
+    formula: "r = k*(C_A/C_std)^m*(C_B/C_std)^n",
+    statement: "The rate of a reaction depends on how much there is of each reactant. How strongly it depends on each one is set by a power, the order, which has to be found by experiment.",
+    symbols: {
+      r: { q: "reaction-rate", meaning: "rate of the reaction", unit: "mol/L/s", min: 0 },
+      k: { q: "rate-constant-zero-order", meaning: "rate constant, here with the unit of a rate: it is the rate when both concentrations are 1 mol/L", unit: "mol/L/s", min: 0 },
+      C_A: { q: "concentration", meaning: "concentration of the reactant A. The source writes it as [A]", unit: "mol/L", min: 0, exclusiveMin: true },
+      C_B: { q: "concentration", meaning: "concentration of the reactant B, [B] in the source", unit: "mol/L", min: 0, exclusiveMin: true },
+      m: { q: "reaction-order", meaning: "order of the reaction in A" },
+      n: { q: "reaction-order", meaning: "order of the reaction in B" },
+      C_std: { q: "concentration", meaning: "standard concentration: always 1 mol/L", unit: "mol/L", min: 0, exclusiveMin: true, noSolve: "The standard concentration is a fixed number, 1 mol/L, so it is not something to find." },
+    },
+    constants: [],
+    assumptions: [
+      "The source leaves the division by 1 mol/L out and writes rate = k[A]^m[B]^n, with a unit of k that depends on the orders. The number of k is the same in both forms, as long as the concentrations are in mol/L.",
+      "The orders m and n are measured. They need not be the numbers in front of A and B in the balanced equation. They are usually whole positive numbers, but they can be fractions, negative or zero.",
+      FIXED_T,
+      "For more reactants, one more factor of the same kind is added for each of them. For a single reactant, put in n = 0.",
+    ],
+    from: [],
+    derivation: "The source finds the orders by comparing the rates measured at the start for different concentrations. The order of the whole reaction is the sum of the orders, m + n.",
+    example: {
+      title: "Rate constant for nitric oxide reacting with ozone", where: "Section 12.3, worked example \"Determining a Rate Law from Initial Rates\"",
+      given: { r: [6.6e-5, "mol/L/s"], C_A: [1e-6, "mol/L"], C_B: [3e-6, "mol/L"], m: [1, ""], n: [1, ""], C_std: [1, "mol/L"] }, find: "k", answer: [2.2e7, "mol/L/s"], sig: 3,
+      note: "The source prints 2.20 × 10⁷ L/(mol s). Its unit is different because it does not divide the concentrations by 1 mol/L.",
+    },
+    source: { ...S123 },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "bimolecular-rate-law", name: "Rate law of a reaction between two molecules", aka: ["bimolecular elementary reaction", "second-order rate law"], kind: "derived", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 1,
+    formula: "r = k*C_A*C_B",
+    statement: "When a reaction happens in one step, in which one molecule of A meets one of B, its rate is in step with both concentrations. Doubling either one doubles the rate.",
+    symbols: {
+      r: { q: "reaction-rate", meaning: "rate of the reaction", unit: "mol/L/s", min: 0 },
+      k: { q: "rate-constant-second-order", meaning: "rate constant", unit: "L/mol/s", min: 0 },
+      C_A: { q: "concentration", meaning: "concentration of A. The source writes it as [A]", unit: "mol/L", min: 0 },
+      C_B: { q: "concentration", meaning: "concentration of B, [B] in the source", unit: "mol/L", min: 0 },
+    },
+    constants: [],
+    assumptions: [
+      "The reaction A + B → products is elementary: it happens in one single step, exactly as its equation is written.",
+      FIXED_T,
+      "If two molecules of the same kind react with each other, the rate is k[A]².",
+    ],
+    from: [{ id: "rate-law", how: "For a reaction in one step the orders are the numbers in front of the molecules. Here both are 1, and k takes the unit L/(mol s) in place of the division by 1 mol/L." }],
+    derivation: "A reaction in several steps can have the same rate law, so finding this law in an experiment does not prove that there is only one step.",
+    example: {
+      title: "Rate constant for nitric oxide reacting with ozone", where: "Section 12.3, worked example \"Determining a Rate Law from Initial Rates\"",
+      given: { r: [6.6e-5, "mol/L/s"], C_A: [1e-6, "mol/L"], C_B: [3e-6, "mol/L"] }, find: "k", answer: [2.2e7, "L/mol/s"], sig: 3,
+      note: "In this example the source finds from measurements that the rate goes with [NO] and with [O₃]. It does not say there that the reaction happens in one step.",
+    },
+    source: { ...S126 },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "zero-order-integrated-rate-law", name: "Concentration in a zero-order reaction", aka: ["integrated rate law, zero order"], kind: "derived", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 1,
+    formula: "A_t = -k*t + A_0",
+    statement: "In a zero-order reaction the reactant is used up at a steady pace, however much of it is left. Its concentration falls along a straight line.",
+    symbols: {
+      A_t: { q: "concentration", meaning: A_NOW, unit: "mol/L", min: 0 },
+      k: { q: "rate-constant-zero-order", meaning: "rate constant, which for order zero is the rate itself", unit: "mol/L/s", min: 0 },
+      t: { q: "time", meaning: "time since the start", min: 0 },
+      A_0: { q: "concentration", meaning: A_START, unit: "mol/L", min: 0 },
+    },
+    constants: [],
+    assumptions: [
+      "The rate does not depend on the concentration: rate = k. The source says that this is seen only under certain conditions, for example on the surface of hot tungsten.",
+      RATE_OF_A, FIXED_T,
+      "The formula holds only until A is used up. After that it would give a negative concentration.",
+    ],
+    from: [
+      { id: "rate-law", how: "With order 0 the rate law is simply rate = k." },
+      { id: "reaction-rate-definition", how: "The rate is how fast [A] falls. Adding up the steady fall over the time t gives kt." },
+    ],
+    example: {
+      title: "Rate constant for ammonia falling apart on hot tungsten", where: "Section 12.4, worked example \"Graphical Determination of Zero-Order Rate Constant\"",
+      given: { A_t: [0.0015, "mol/L"], A_0: [0.0028, "mol/L"], t: [1000, "s"] }, find: "k", answer: [1.3e-6, "mol/L/s"], sig: 2,
+    },
+    source: { ...S124 },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "first-order-integrated-rate-law", name: "Concentration in a first-order reaction", aka: ["integrated rate law, first order"], kind: "derived", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 2,
+    formula: "A_t = A_0*exp(-k*t)",
+    statement: "In a first-order reaction the same share of the reactant is used up in each second. The concentration drops quickly at first and then ever more slowly, just as in radioactive decay.",
+    symbols: {
+      A_t: { q: "concentration", meaning: A_NOW, unit: "mol/L", min: 0 },
+      A_0: { q: "concentration", meaning: A_START, unit: "mol/L", min: 0 },
+      k: { q: "rate-constant-first-order", meaning: "rate constant", min: 0 },
+      t: { q: "time", meaning: "time since the start", min: 0 },
+    },
+    constants: [],
+    assumptions: ["The rate is in step with the concentration of one reactant: rate = k[A].", RATE_OF_A, FIXED_T],
+    from: [
+      { id: "rate-law", how: "With one reactant and order 1 the rate law is rate = k[A]." },
+      { id: "reaction-rate-definition", how: "The rate is how fast [A] falls. Integrating over time gives ln([A]₀/[A]) = kt." },
+    ],
+    derivation: "Only the ratio [A]/[A]₀ matters for the time, so both may be given as shares. A graph of ln [A] against time is a straight line with the slope −k. The law has the same form as the one for radioactive decay.",
+    example: {
+      title: "Time for 90% of the iodine-131 in a solution to decay", where: "Section 12.4, worked example \"The Integrated Rate Law for a First-Order Reaction\", Check Your Learning",
+      given: { A_0: [0.5, "mol/L"], A_t: [0.05, "mol/L"], k: [0.138, "1/d"] }, find: "t", answer: [16.7, "d"], sig: 3,
+      note: "The source gives the starting concentration, 0.500 mol/L, and says that 90% decays. That leaves 0.0500 mol/L.",
+    },
+    source: { ...S124 },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "second-order-integrated-rate-law", name: "Concentration in a second-order reaction", aka: ["integrated rate law, second order"], kind: "derived", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 2,
+    formula: "1/A_t = k*t + 1/A_0",
+    statement: "When the rate goes with the square of a concentration, one divided by the concentration grows along a straight line. The reaction slows down much more, as the reactant runs out, than a first-order one.",
+    symbols: {
+      A_t: { q: "concentration", meaning: A_NOW, unit: "mol/L", min: 0, exclusiveMin: true },
+      k: { q: "rate-constant-second-order", meaning: "rate constant", unit: "L/mol/s", min: 0 },
+      t: { q: "time", meaning: "time since the start", min: 0 },
+      A_0: { q: "concentration", meaning: A_START, unit: "mol/L", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: ["The rate depends on one reactant only, and goes with the square of its concentration: rate = k[A]².", RATE_OF_A, FIXED_T],
+    from: [
+      { id: "rate-law", how: "With one reactant and order 2 the rate law is rate = k[A]²." },
+      { id: "reaction-rate-definition", how: "The rate is how fast [A] falls. Integrating over time gives this formula." },
+    ],
+    derivation: "A graph of 1/[A] against time is a straight line with the slope k. If measured values do not give a straight line, the reaction is not of second order.",
+    example: {
+      title: "Butadiene left after 10.0 minutes", where: "Section 12.4, worked example \"The Integrated Rate Law for a Second-Order Reaction\"",
+      given: { k: [5.76e-2, "L/mol/min"], t: [10, "min"], A_0: [0.2, "mol/L"] }, find: "A_t", answer: [0.179, "mol/L"], sig: 3,
+    },
+    source: { ...S124 },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "second-order-two-reactants", name: "Second-order reaction of two different reactants", aka: ["integrated rate law for A + B"], kind: "derived", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 3,
+    formula: "A_t/B_t = (A_0/B_0)*exp((A_0 - B_0)*k*t)",
+    statement: "When A and B react one to one and there is more of A at the start, B runs out first. The ratio of A to B then grows ever faster.",
+    symbols: {
+      A_t: { q: "concentration", meaning: "concentration of A at the time t", unit: "mol/L", min: 0 },
+      B_t: { q: "concentration", meaning: "concentration of B at the time t", unit: "mol/L", min: 0, exclusiveMin: true },
+      A_0: { q: "concentration", meaning: "concentration of A at the start", unit: "mol/L", min: 0 },
+      B_0: { q: "concentration", meaning: "concentration of B at the start", unit: "mol/L", min: 0, exclusiveMin: true },
+      k: { q: "rate-constant-second-order", meaning: "rate constant. The source writes it as k′₂", unit: "L/mol/s", min: 0 },
+      t: { q: "time", meaning: "time since the start", min: 0 },
+    },
+    constants: [],
+    assumptions: [
+      "The reaction is A + B → products, and its rate is k[A][B].",
+      "The two starting concentrations are different. If they are equal, the ratio stays 1 and the law for one reactant holds instead: 1/[A] = kt + 1/[A]₀.",
+      "One of A is used up for each one of B, so A₀ − A and B₀ − B are the same. The calculator does not check this.",
+      FIXED_T,
+    ],
+    from: [
+      { id: "bimolecular-rate-law", how: "The rate at which A is used up is k[A][B]." },
+      { id: "second-order-integrated-rate-law", how: "The source shows that equal starting concentrations lead back to this simpler law." },
+    ],
+    source: { ...P141, eq: "14.11" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "zero-order-half-life", name: "Half-life of a zero-order reaction", aka: [], kind: "derived", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 1,
+    formula: "t_half = A_0/(2*k)",
+    statement: "In a zero-order reaction, starting with more of the reactant makes the half-life longer. Twice as much takes twice as long to halve.",
+    symbols: {
+      t_half: { q: "reaction-half-life", meaning: HALF, min: 0 },
+      A_0: { q: "concentration", meaning: A_START, unit: "mol/L", min: 0 },
+      k: { q: "rate-constant-zero-order", meaning: "rate constant", unit: "mol/L/s", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: ["The rate does not depend on the concentration: rate = k.", RATE_OF_A, FIXED_T],
+    from: [{ id: "zero-order-integrated-rate-law", how: "Put in half of [A]₀ for the concentration and solve for the time." }],
+    example: {
+      title: "Ammonia falling apart on hot tungsten", where: "Section 12.4, worked example \"Half-Life for Zero-Order and Second-Order Reactions\", Check Your Learning",
+      given: { A_0: [0.0028, "mol/L"], k: [1.3e-6, "mol/L/s"] }, find: "t_half", answer: [18, "min"], sig: 2,
+      note: "The two numbers put in are from the worked example \"Graphical Determination of Zero-Order Rate Constant\" in the same section, to which the question points.",
+    },
+    source: { ...S124 },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "first-order-half-life", name: "Half-life of a first-order reaction", aka: [], kind: "derived", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 1,
+    formula: "t_half = 0.693/k",
+    calc: { formula: "t_half = ln(2)/k", note: "The number 0.693 is the natural logarithm of 2, rounded. The calculator uses ln 2 itself." },
+    statement: "The half-life of a first-order reaction does not depend on how much reactant there is. Each half-life leaves half of what was there before it.",
+    symbols: {
+      t_half: { q: "reaction-half-life", meaning: HALF, min: 0, exclusiveMin: true },
+      k: { q: "rate-constant-first-order", meaning: "rate constant", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: ["The rate is in step with the concentration of one reactant: rate = k[A].", RATE_OF_A, FIXED_T],
+    from: [{ id: "first-order-integrated-rate-law", how: "At the half-life [A] is half of [A]₀, so kt = ln 2, which is 0.693." }],
+    derivation: "Radioactive decay is of first order, so the half-life of a nucleus follows the same formula.",
+    example: {
+      title: "Rate constant for hydrogen peroxide in water at 40 °C", where: "Section 12.4, worked example \"Calculation of a First-order Rate Constant using Half-Life\"",
+      given: { t_half: [2.16e4, "s"] }, find: "k", answer: [3.21e-5, "1/s"], sig: 3,
+    },
+    source: { ...S124 },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "second-order-half-life", name: "Half-life of a second-order reaction", aka: [], kind: "derived", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 1,
+    formula: "t_half = 1/(k*A_0)",
+    statement: "In a second-order reaction, starting with more of the reactant makes the half-life shorter. As the reactant runs out, each new half-life is longer than the one before.",
+    symbols: {
+      t_half: { q: "reaction-half-life", meaning: HALF, min: 0, exclusiveMin: true },
+      k: { q: "rate-constant-second-order", meaning: "rate constant", unit: "L/mol/s", min: 0, exclusiveMin: true },
+      A_0: { q: "concentration", meaning: A_START, unit: "mol/L", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: ["The rate depends on one reactant only, and goes with the square of its concentration: rate = k[A]².", RATE_OF_A, FIXED_T],
+    from: [{ id: "second-order-integrated-rate-law", how: "Put in half of [A]₀ for the concentration. Then 2/[A]₀ − 1/[A]₀ = kt, and the left side is 1/[A]₀." }],
+    example: {
+      title: "Two butadiene molecules joining together", where: "Section 12.4, worked example \"Half-Life for Zero-Order and Second-Order Reactions\"",
+      given: { k: [0.0576, "L/mol/min"], A_0: [0.2, "mol/L"] }, find: "t_half", answer: [86.8, "min"], sig: 3,
+    },
+    source: { ...S124 },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "arrhenius-equation", name: "Arrhenius equation", aka: ["temperature dependence of the rate constant"], kind: "law", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 1,
+    formula: "k = A*exp(-E_a/(R*T))",
+    statement: "Molecules have to hit each other hard enough to react. The hotter it is, the more of them do, so the rate constant grows quickly with temperature. Arrhenius proposed this formula from experiments.",
+    symbols: {
+      k: { q: "rate-constant-first-order", meaning: "rate constant at the temperature T", min: 0, exclusiveMin: true },
+      A: { q: "rate-constant-first-order", meaning: "frequency factor: a constant of the reaction. It stands for how often the molecules collide, and how often they are turned the right way when they do", min: 0, exclusiveMin: true },
+      E_a: { q: "molar-energy", meaning: "activation energy: the least energy that a collision needs in order to form a product, per mole", unit: "kJ/mol", min: 0 },
+      T: { q: "temperature", meaning: "temperature, on the absolute scale (kelvin). The calculator also takes °C", min: 0, exclusiveMin: true },
+    },
+    constants: ["R"],
+    assumptions: [K_ANY_ORDER, "The frequency factor and the activation energy do not change with temperature.", "The source says that the equation holds for many reactions, not for all."],
+    from: [],
+    derivation: "The logarithm of both sides gives ln k = −(E_a/R)(1/T) + ln A. A graph of ln k against 1/T is therefore a straight line with the slope −E_a/R, and this is how the activation energy is measured.",
+    source: { ...S125 },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "arrhenius-two-temperatures", name: "Rate constants at two temperatures", aka: ["two-point form of the Arrhenius equation"], kind: "derived", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 1,
+    formula: "ln(k_1/k_2) = (E_a/R)*(1/T_2 - 1/T_1)",
+    statement: "If the rate constant is known at two temperatures, the activation energy follows. If the activation energy is known, one rate constant gives the other.",
+    symbols: {
+      k_1: { q: "rate-constant-second-order", meaning: "rate constant at the temperature T₁", unit: "L/mol/s", min: 0, exclusiveMin: true },
+      k_2: { q: "rate-constant-second-order", meaning: "rate constant at the temperature T₂", unit: "L/mol/s", min: 0, exclusiveMin: true },
+      E_a: { q: "molar-energy", meaning: "activation energy per mole", unit: "kJ/mol", min: 0 },
+      T_1: { q: "temperature", meaning: "first temperature, on the absolute scale (kelvin). The calculator also takes °C", min: 0, exclusiveMin: true },
+      T_2: { q: "temperature", meaning: "second temperature, on the absolute scale (kelvin). The calculator also takes °C", min: 0, exclusiveMin: true },
+    },
+    constants: ["R"],
+    assumptions: [
+      "Only the ratio of the two rate constants counts, so any unit will do, as long as it is the same for both. The calculator offers the units of a second-order reaction.",
+      "The frequency factor and the activation energy are the same at both temperatures.",
+      "The two temperatures are different.",
+    ],
+    from: [{ id: "arrhenius-equation", how: "Write it for both temperatures and divide one by the other. The frequency factor cancels, and the logarithm brings the exponents down." }],
+    derivation: "The source notes that a graph of many measurements usually gives a more reliable activation energy than two points.",
+    example: {
+      title: "Activation energy for dinitrogen pentoxide falling apart", where: "Section 12.5, worked example \"Determination of Ea\", Check Your Learning",
+      given: { k_1: [1.66, "L/mol/s"], T_1: [650, "K"], k_2: [7.39, "L/mol/s"], T_2: [700, "K"] }, find: "E_a", answer: [110, "kJ/mol"], sig: 2,
+    },
+    source: { ...S125 },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "consecutive-reactions-intermediate", name: "Substance in the middle of two reactions in a row", aka: ["intermediate of consecutive reactions", "A → B → C"], kind: "derived", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 3,
+    formula: "B_t = (k_1/(k_2 - k_1))*A_0*(exp(-k_1*t) - exp(-k_2*t))",
+    statement: "When A turns into B, and B then turns into C, the amount of B first rises and then falls again. How high it gets depends on which of the two steps is faster.",
+    symbols: {
+      B_t: { q: "concentration", meaning: "concentration of the substance in the middle, B, at the time t", unit: "mol/L", min: 0 },
+      k_1: { q: "rate-constant-first-order", meaning: "rate constant of the first step, A → B", min: 0, noSolve: TWO_KS },
+      k_2: { q: "rate-constant-first-order", meaning: "rate constant of the second step, B → C", min: 0, noSolve: "It stands both inside and outside an exponential, so algebra cannot isolate it." },
+      A_0: { q: "concentration", meaning: "concentration of A at the start", unit: "mol/L", min: 0 },
+      t: { q: "time", meaning: "time since the start", min: 0, noSolve: "B rises and then falls, so it has most values twice: two times fit the same numbers." },
+    },
+    constants: [],
+    assumptions: [
+      "Both steps are of first order, and neither runs backwards.",
+      "Only A is present at the start.",
+      "The two rate constants are different. If they are equal, the formula divides zero by zero.",
+      FIXED_T,
+    ],
+    from: [{ id: "first-order-integrated-rate-law", how: "A falls as [A]₀e^(−k₁t). B gains k₁[A] and loses k₂[B] in each second, and integrating this gives the formula." }],
+    derivation: "The amounts of A, B and C always add up to [A]₀. The source uses this to find the end product: [C] = [A]₀ {1 + (−k₂e^(−k₁t) + k₁e^(−k₂t))/(k₂ − k₁)}, its equation 14.18.",
+    source: { ...P142, eq: "14.17" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "competitive-reactions-ratio", name: "Products of two competing reactions", aka: ["parallel reactions", "kinetic control"], kind: "derived", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 1,
+    formula: "B_t/C_t = k_1/k_2",
+    statement: "When A can turn into either B or C, the faster reaction makes more of its product. The ratio of the two products is the ratio of the two rate constants, and it is the same at any time.",
+    symbols: {
+      B_t: { q: "concentration", meaning: "concentration of the product B", unit: "mol/L", min: 0 },
+      C_t: { q: "concentration", meaning: "concentration of the product C", unit: "mol/L", min: 0, exclusiveMin: true },
+      k_1: { q: "rate-constant-first-order", meaning: "rate constant of the reaction A → B", min: 0 },
+      k_2: { q: "rate-constant-first-order", meaning: "rate constant of the reaction A → C", min: 0, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: ["Both reactions are of first order, and neither runs backwards.", "Only A is present at the start.", FIXED_T],
+    from: [{ id: "first-order-integrated-rate-law", how: "A falls with the rate constant k₁ + k₂. Integrating k₁[A] and k₂[A] over the same time gives B and C, and everything but k₁ and k₂ cancels in their ratio." }],
+    derivation: "The amounts themselves are [B] = k₁/(k₁ + k₂) [A]₀ (1 − e^(−(k₁ + k₂)t)), and the same with k₂ in place of the first k₁ for C. These are the source's equation 14.22.",
+    source: { ...P142, eq: "14.23" },
+    checks: { reread: REREAD_3 },
+  },
+  {
+    id: "opposed-reactions", name: "Reaction that also runs backwards", aka: ["opposed reactions", "reversible first-order reaction"], kind: "derived", form: "calculable",
+    subject: "chemistry", topic: "kinetics", level: 3,
+    formula: "A_t = A_0*(k_r + k_1*exp(-(k_1 + k_r)*t))/(k_1 + k_r)",
+    statement: "When A turns into B and B turns back into A, the reactant is never quite used up. Its concentration settles at a steady value, where both reactions are equally fast.",
+    symbols: {
+      A_t: { q: "concentration", meaning: "concentration of A at the time t", unit: "mol/L", min: 0 },
+      A_0: { q: "concentration", meaning: "concentration of A at the start", unit: "mol/L", min: 0 },
+      k_1: { q: "rate-constant-first-order", meaning: "rate constant of the forward reaction, A → B", min: 0, exclusiveMin: true },
+      k_r: { q: "rate-constant-first-order", meaning: "rate constant of the reverse reaction, B → A. The source writes it as k with the subscript −1", min: 0 },
+      t: { q: "time", meaning: "time since the start", min: 0 },
+    },
+    constants: [],
+    assumptions: ["Both reactions are of first order.", "Only A is present at the start, so the concentration of B is [A]₀ − [A].", FIXED_T],
+    from: [{ id: "rate-law", how: "With order 1 the forward rate is k₁[A] and the backward rate is k₋₁[B]. The difference is how fast [A] falls, and integrating it over time gives the formula." }],
+    derivation: "After a long time the exponential is gone and [A] = [A]₀ k₋₁/(k₁ + k₋₁), the source's equation 14.26. The ratio [B]/[A] is then k₁/k₋₁, which is the equilibrium constant.",
+    source: { ...P142, eq: "14.25" },
+    checks: { reread: REREAD_3 },
+  },
+];

@@ -9,12 +9,16 @@ import { MAGNETISM } from "./magnetism.ts";
 import { MECHANICS } from "./mechanics.ts";
 import { MODERN } from "./modern.ts";
 import { OPTICS } from "./optics.ts";
+import { REACTIONS } from "./reactions.ts";
+import { SOLUTIONS } from "./solutions.ts";
+import { STATISTICAL } from "./statistical.ts";
 import { STRUCTURES } from "./structures.ts";
 import { WAVES } from "./waves.ts";
 
 export const SETS: Record<string, Picture[]> = {
   mechanics: MECHANICS, waves: WAVES, heat: HEAT, electricity: ELECTRICITY, magnetism: MAGNETISM, optics: OPTICS, modern: MODERN,
   structures: STRUCTURES, "flow-heat": FLOW_HEAT, frames: FRAMES, analytical: ANALYTICAL,
+  reactions: REACTIONS, solutions: SOLUTIONS, statistical: STATISTICAL,
 };
 export const PICTURES: Picture[] = Object.values(SETS).flat();
 /** The drawings of an entry, each with its place: "set:number". */
