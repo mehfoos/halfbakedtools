@@ -446,3 +446,42 @@ No text, code or picture is copied.
 
 **Pages.** All 70 new pages and the quantity pages, among 200 looked at by a script at 390 and 1280 px in headless Chromium: no error, nothing wider than the screen, 47 of 47 examples load and match. The build
 found three faults that the tests had missed, now mended, with tests for them: a star beside a power, as in a⋆², and two entries without a list of other names.
+
+## Electromagnetism, optics, quantum physics and solids, second part (23 Dec 2026)
+
+**Typing and second reading.** 165 entries were typed by three AI models from Ellingson's *Electromagnetics* 1 and 2 (Virginia Tech), Jonsson's lectures, Lippitz's notes on optics, molecules and solids (Bayreuth, in
+German), TU Delft's *BSc Optics*, MIT 8.06, 5.61 and 8.04, and notes by Seago, Tatum, Pagano, Zheltonozhskii and Tissino. Three other AI models, which had not made them, read all of them against the sources and worked the formulas and
+examples out again. No wrong formula or example value was found. One common value was wrong, copied from a misprint: the coherence time of white light is 3 × 10⁻¹⁵ s, not 3 × 10⁻¹⁴ s as TU Delft's Table 5.1 prints it (its own coherence
+length in the same row, 900 nm, shows it). About 45 points of wording, conditions, kinds and places in sources were corrected.
+
+**Changed because of the second source.** Curie's law is now χ = C/T, which both sources state. The value of C from the atoms' moments stands in the text as what one source gives.
+
+**Units.** Seago's, Zheltonozhskii's and MIT's formulas for atoms are in Gaussian units, as is the Larmor formula. They were changed to SI by hand, and the pages say so. The rounded 60 Ω and 120 Ω of cable formulas are written with μ₀ and ε₀.
+
+**Signs.** The page on p-polarised light counts the reflected field as Seago does; the page on light straight on counts it as TU Delft does. The signs are opposite at that angle, and both pages say so.
+
+**Second sources.** 160 entries, 37 sources, each read in its own files. The largest shares: Seago's six sets of notes (68 together), GeoSci (7), Wilson's course on cables (7), the program tmm (7), Lippitz (7), pypolar (6). Seago's notes were taken
+by a student in lectures; they have slips, so each formula was worked out again before it was counted. Looser cases, each with a note on its page: the shorted stub (from the general formula), the half-wave dipole (straight ahead only), the
+cut-off of two plates (from that of a pipe), the loss tangent (only the ratio, without the name), the visibility of two beams and the coefficient of finesse (after some algebra), the evanescent wave, the resistance steps of the
+quantum Hall effect (the first step only).
+
+**Held back, 5:** power given to a load, radiation resistance of a short dipole and directivity (no second source with open terms was found), and the phase and group velocity in a waveguide (the programs named give only a step towards them).
+
+**Slips found in the sources,** none copied. Ellingson 1: a sign in the wave on a lossy line; "open" for "short". Ellingson 2: two names swapped in radiation efficiency; ">" for "<" in the condition for a wave to pass, and a wrong
+statement on how its speed changes; k_z for k_x; 98.5 for 98.6 µW. GeoSci: exponent of the skin depth, a missing 2π. Jonsson: a stray λω. Seago: 1/r³ for 1/r; a missing square on Zα; the power 3/2 for 3/4 of the masses; 2π in the magnetic moment. TU
+Delft: equations 1.146, 5.76, 5.93, 7.22. Lippitz: the sign of a mirror's radius, S₁² + S₂² + S₃² = 1, a factor ½ in the voltage of a junction, a mass ratio upside down, R_K = e²/h. MIT 5.61: ℓ + ½ printed beside the
+fraction for the average of 1/r². Beddard and the program optcom: a condition and a square.
+
+**Empirical laws.** One more, 31 in all: the Sellmeier equation.
+
+**Drawings, 80** (32 moving), on 138 of the 160 equations, and on two older ones. Made by three AI models and checked by two others that had not made them. One false sentence (how the new waist behind a lens moves), four missing conditions (the
+direction one looks in for a polarisation ellipse, the shape of the band, the Lamb shift, the range of the Curie-Weiss law), eight points on labels and wording; all were corrected. Tests compare the main numbers with the
+formulas. The directivity of a half-wave wire, about 1.64, is not printed in the source; it agrees with the area of 0.131 λ² that Ellingson gives. The size of the Lamb shift is not given, only that it is small.
+
+**Not checked.** No engineer, optician, solid-state physicist or other person has checked these entries or drawings. The history of the programs was not read, only the files at the versions named.
+
+**Terms.** Read before use. Ellingson, Lippitz, Zheltonozhskii: CC BY-SA 4.0. GeoSci, Sharma, Raja and Barron: CC BY 4.0. Wilson: CC BY 1.0. Flint: CC BY 3.0. TU Delft: CC BY 4.0. MIT, PySDR, Beddard: CC BY-NC-SA 4.0. Raymond: CC BY-NC-SA 3.0. Particle Data Group: CC BY 4.0, as its 2024 edition says. Tatum: CC BY-NC 4.0. Jonsson, Seago, Kirian, pycraf:
+GPL-3.0. Qucs: GPL-2.0 or later. Tissino, Kolatan, optcom: Apache 2.0. scikit-rf, QuTiP, SciPy: BSD-3-Clause. tmm, ofiber, pypolar, laserbeamsize, prysm: MIT. No text, code or picture is copied.
+
+**Pages.** All 160 new pages and the quantity pages, among 278 looked at by a script at 390 and 1280 px in headless Chromium: no error, nothing wider than the screen, 59 of 59 examples load and match. The names of people in the
+names of quantities now keep their capital letter ("Curie constant").

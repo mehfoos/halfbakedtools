@@ -36,6 +36,7 @@ export const SUBJECTS: Subject[] = [
       { id: "heat", name: "Temperature and heat" },
       { id: "gases", name: "Gases and moving molecules" },
       { id: "laws-of-thermodynamics", name: "Laws of thermodynamics" },
+      { id: "statistical-physics", name: "Statistical physics" },
     ],
   },
   {
@@ -49,6 +50,8 @@ export const SUBJECTS: Subject[] = [
       { id: "induction", name: "Induction" },
       { id: "alternating-current", name: "Oscillating and alternating currents" },
       { id: "electromagnetic-waves", name: "Maxwell's equations and electromagnetic waves" },
+      { id: "guided-waves", name: "Transmission lines and waveguides" },
+      { id: "antennas", name: "Antennas and radiation" },
       { id: "plasmas", name: "Plasmas" },
     ],
   },
@@ -58,6 +61,7 @@ export const SUBJECTS: Subject[] = [
       { id: "reflection-refraction", name: "Reflection, refraction and polarisation" },
       { id: "lenses", name: "Mirrors, lenses and instruments" },
       { id: "interference", name: "Interference and diffraction" },
+      { id: "beams-coherence", name: "Beams, resonators and coherence" },
     ],
   },
   {

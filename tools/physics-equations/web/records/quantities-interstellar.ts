@@ -28,7 +28,10 @@ export const QUANTITIES_INTERSTELLAR: Quantity[] = [
     plain: "How easily an electric current flows through a material. It is one divided by the resistivity.",
     aka: ["conductivity"],
     otherSymbols: [],
-    refValues: [],
+    refValues: [
+      { label: "Aluminium, at radio frequencies", value: 37000000.0, unit: "S/m", ref: "ellingson-em2", where: "Skin Depth, example on aluminium" },
+      { label: "Spacer of an RG-59 coaxial cable: the value the source uses for the loss of the cable, far above that of pure polyethylene", value: 5.9e-05, unit: "S/m", ref: "ellingson-em1", where: "Coaxial Line, example on RG-59" },
+    ],
   },
   {
     id: "magnetic-diffusivity", name: "Magnetic diffusivity", symbol: "eta", si: "m^2/s", units: ["m^2/s", "cm^2/s"],

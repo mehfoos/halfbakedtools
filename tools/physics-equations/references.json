@@ -3415,6 +3415,618 @@
           "pending": true
         }
       ]
+    },
+    {
+      "id": "ellingson-em1",
+      "pre": "S. W. Ellingson,",
+      "title": "Electromagnetics, Volume 1",
+      "style": "italic",
+      "post": "Blacksburg, VA, USA: Virginia Tech Publishing, 2018.",
+      "url": "https://doi.org/10.21061/electromagnetics-vol-1",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "Formulas for transmission lines and electromagnetic waves",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "ellingson_electromagnetics-vol-1.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ellingson-em2",
+      "pre": "S. W. Ellingson,",
+      "title": "Electromagnetics, Volume 2",
+      "style": "italic",
+      "post": "Blacksburg, VA, USA: Virginia Tech Publishing, 2020.",
+      "url": "https://doi.org/10.21061/electromagnetics-vol-2",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "Formulas for waveguides, reflection, lossy materials and antennas",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "ellingson_electromagnetics-vol-2.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "jonsson-em2",
+      "pre": "F. Jonsson,",
+      "title": "Lecture Notes in Electromagnetics II for Engineering Physics",
+      "style": "italic",
+      "post": "Uppsala University, source files at version 3fbcd39, 2026.",
+      "url": "https://github.com/hp35/elmagii",
+      "licence": "GPL-3.0",
+      "usedFor": "Formulas for electromagnetic waves",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "jonsson-em2_3fbcd39.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "lippitz-optics",
+      "pre": "M. Lippitz,",
+      "title": "Optics",
+      "style": "italic",
+      "post": "Universität Bayreuth, lecture notes, source files at version e4eb2d1, 2024.",
+      "url": "https://github.com/Lippitz-Lab/Optics",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "Formulas for light beams, polarisation, interference and coherence",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "lippitz-optics_e4eb2d1.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "lippitz-molecules-solids",
+      "pre": "M. Lippitz,",
+      "title": "Moleküle und Festkörper",
+      "style": "italic",
+      "post": "Universität Bayreuth, lecture notes in German, source files at version cff0226, 2024.",
+      "url": "https://github.com/Lippitz-Lab/Molekuele-und-Festkoerper",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "Formulas for molecules and crystals",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "lippitz-molecules-solids_cff0226.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "lippitz-solids",
+      "pre": "M. Lippitz,",
+      "title": "Festkörperphysik II",
+      "style": "italic",
+      "post": "Universität Bayreuth, lecture notes in German, source files at version 3209845, 2025.",
+      "url": "https://github.com/Lippitz-Lab/Festkoerper-II",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "Formulas for electrons in solids",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "lippitz-solids_3209845.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-em",
+      "pre": "W. Seago,",
+      "title": "Electromagnetism",
+      "style": "italic",
+      "post": "notes of a course at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-3/Electromagnetism",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-pqm",
+      "pre": "W. Seago,",
+      "title": "Principles of Quantum Mechanics",
+      "style": "italic",
+      "post": "notes of a course at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-3/Principles-of-Quantum-Mechanics",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-cm",
+      "pre": "W. Seago,",
+      "title": "Introduction to Condensed Matter Physics",
+      "style": "italic",
+      "post": "notes of a course at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-4/Introduction-to-Condensed-Matter-Physics",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-thermal",
+      "pre": "W. Seago,",
+      "title": "Thermal Physics",
+      "style": "italic",
+      "post": "notes of a course at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-3/Thermal-Physics",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-stat",
+      "pre": "W. Seago,",
+      "title": "Statistical Physics",
+      "style": "italic",
+      "post": "notes of a course at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-4/Statistical-Physics",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "wilson-physelec",
+      "pre": "B. Wilson,",
+      "title": "Introduction to Physical Electronics",
+      "style": "italic",
+      "post": "course text, collection col10114 of cnx.org, source files at version 2467dcf, 2022.",
+      "url": "https://github.com/cnx-user-books/cnxbook-introduction-to-physical-electronics",
+      "licence": "CC BY 1.0",
+      "usedFor": "Second source: transmission lines",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "wilson-physelec_2467dcf.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "flint-commsb",
+      "pre": "J. Flint,",
+      "title": "Communications B: Filters and Transmission Lines",
+      "style": "italic",
+      "post": "course text, collection col11169 of cnx.org, source files at version 2f293c6, 2022.",
+      "url": "https://github.com/cnx-user-books/cnxbook-communications-b-filters-and-transmission-lines",
+      "licence": "CC BY 3.0",
+      "usedFor": "Second source: transmission lines",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "flint-commsb_2f293c6.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "geosci-em",
+      "pre": "D. Oldenburg, L. Heagy et al.,",
+      "title": "Electromagnetic Geophysics",
+      "style": "italic",
+      "post": "online textbook, source files at version 80f3c71, 2024.",
+      "url": "https://github.com/geoscixyz/em",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: waves in materials that conduct",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "geosci-em_80f3c71.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "scikit-rf",
+      "pre": "A. Arsenovic et al.,",
+      "title": "scikit-rf",
+      "style": "italic",
+      "post": "computer program for radio frequency and microwave engineering, version 2.3.0, source files at version 4b5de8b.",
+      "url": "https://github.com/scikit-rf/scikit-rf",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: transmission lines and waveguides",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "scikit-rf_4b5de8b.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pycraf",
+      "pre": "B. Winkel et al.,",
+      "title": "pycraf",
+      "style": "italic",
+      "post": "computer program for studies of radio interference, version 2.1.0, source files at version da95291.",
+      "url": "https://github.com/bwinkel/pycraf",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: antennas",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "pycraf_da95291.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "qucs",
+      "pre": "G. Narayanan, C. Girardi and S. Jahn,",
+      "title": "Qucs-transcalc",
+      "style": "italic",
+      "post": "part of the Quite Universal Circuit Simulator, 2001 to 2006, source files at version 157710a.",
+      "url": "https://github.com/Qucs/qucs",
+      "licence": "GPL-2.0-or-later",
+      "usedFor": "Second source: waveguides and microstrip lines",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "qucs_157710a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "kirian-dipole",
+      "pre": "R. A. Kirian,",
+      "title": "Classical far-field elastic x-ray scattering under the first Born approximation",
+      "style": "italic",
+      "post": "notes for the program reborn, source files at version 5466b39, 2024.",
+      "url": "https://github.com/adamkurth/reborn_dev",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: potentials and radiation",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "kirian-dipole_5466b39.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "kolatan-ced",
+      "pre": "H. Kolatan,",
+      "title": "Klasik Elektrodinamik Ders Notları",
+      "style": "italic",
+      "post": "lecture notes in Turkish, source files at version 34bdbaf, 2023.",
+      "url": "https://github.com/hkolatan/Classical_Electrodynamic_Lecture_Notes",
+      "licence": "Apache-2.0",
+      "usedFor": "Second source: charges and fields",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "kolatan-ced_34bdbaf.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pysdr",
+      "pre": "M. Lichtman,",
+      "title": "PySDR: A Guide to SDR and DSP using Python",
+      "style": "italic",
+      "post": "online textbook, source files at version 23157e5.",
+      "url": "https://github.com/777arc/PySDR",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Second source: decibels",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "pysdr_23157e5.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tmm",
+      "pre": "S. J. Byrnes,",
+      "title": "tmm",
+      "style": "italic",
+      "post": "computer program for light in thin layers, version 0.2.0, source files at version 9c265c2.",
+      "url": "https://github.com/sbyrnes321/tmm",
+      "licence": "MIT",
+      "usedFor": "Second source: reflection of light",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tmm_9c265c2.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ofiber",
+      "pre": "S. Prahl,",
+      "title": "ofiber",
+      "style": "italic",
+      "post": "computer program for light in optical fibres, version 1.1.0, source files at version 525e61f.",
+      "url": "https://github.com/scottprahl/ofiber",
+      "licence": "MIT",
+      "usedFor": "Optical fibres",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "ofiber_525e61f.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pypolar",
+      "pre": "S. Prahl,",
+      "title": "pypolar",
+      "style": "italic",
+      "post": "computer program for polarised light, version 1.3.0, source files at version 9ce0b27.",
+      "url": "https://github.com/scottprahl/pypolar",
+      "licence": "MIT",
+      "usedFor": "Second source: polarised light",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "pypolar_9ce0b27.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "laserbeamsize",
+      "pre": "S. Prahl,",
+      "title": "laserbeamsize",
+      "style": "italic",
+      "post": "computer program for laser beams, source files at version cacfa0b.",
+      "url": "https://github.com/scottprahl/laserbeamsize",
+      "licence": "MIT",
+      "usedFor": "Second source: laser beams",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "laserbeamsize_cacfa0b.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "prysm",
+      "pre": "B. Dube,",
+      "title": "prysm",
+      "style": "italic",
+      "post": "computer program for optics, version 0.22, source files at version 5008f47.",
+      "url": "https://github.com/brandondube/prysm",
+      "licence": "MIT",
+      "usedFor": "Second source: lenses, thin layers and interference",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "prysm_5008f47.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "optcom",
+      "pre": "S. Medaer,",
+      "title": "Optcom",
+      "style": "italic",
+      "post": "computer program for light in optical fibres, version 0.3.6, source files at version 85a6674, 2020.",
+      "url": "https://github.com/optcom-org/optcom",
+      "licence": "Apache-2.0",
+      "usedFor": "Second source: refractive index and wavelength",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "optcom_85a6674.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "qutip",
+      "pre": "QuTiP developers,",
+      "title": "QuTiP, Quantum Toolbox in Python",
+      "style": "italic",
+      "post": "computer program, source files at version 2568236.",
+      "url": "https://github.com/qutip/qutip",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: counting photons",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "qutip_2568236.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mit-8-03",
+      "pre": "H. Georgi,",
+      "title": "The Physics of Waves",
+      "style": "italic",
+      "post": "chapter 13, as used in the MIT course 8.03SC, 2016.",
+      "url": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Second source: light through many slits",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "mit-8-03.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tatum-optics",
+      "pre": "J. Tatum,",
+      "title": "Geometric Optics",
+      "style": "italic",
+      "post": "LibreTexts, page of 18 January 2026.",
+      "url": "https://phys.libretexts.org/Bookshelves/Optics/Geometric_Optics_(Tatum)",
+      "licence": "CC BY-NC 4.0",
+      "usedFor": "Two lenses together",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tatum-optics.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tissino-radiative",
+      "pre": "J. Tissino,",
+      "title": "Radiative Processes in Astrophysics",
+      "style": "italic",
+      "post": "notes taken in lectures at the University of Padua, 2020, source files at version 9ded82a.",
+      "url": "https://github.com/jacopok/notes",
+      "licence": "Apache-2.0",
+      "usedFor": "The mean number of photons",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tissino-notes_9ded82a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "zheltonozhskii-qm1",
+      "pre": "E. Zheltonozhskii,",
+      "title": "115203 Quantum Physics 1",
+      "style": "italic",
+      "post": "notes on lectures by A. Yarom at the Technion, source files at version e1be3c5, 2018.",
+      "url": "https://github.com/Randl/115203---Quantum-Physics-1",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "A well of finite depth",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "zheltonozhskii-qm1_e1be3c5.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-soqm",
+      "pre": "W. Seago,",
+      "title": "Symmetries of Quantum Mechanics",
+      "style": "italic",
+      "post": "notes of a course at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-4/Symmetries-of-Quantum-Mechanics",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: atoms in a magnetic field",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tissino-cosmology",
+      "pre": "J. Tissino,",
+      "title": "Theoretical Cosmology",
+      "style": "italic",
+      "post": "notes taken in lectures at the University of Padua, 2020, source files at version 9ded82a.",
+      "url": "https://github.com/jacopok/notes",
+      "licence": "Apache-2.0",
+      "usedFor": "Second source: photons and other bosons",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tissino-notes_9ded82a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "sharma-solid-state",
+      "pre": "B. K. Sharma,",
+      "title": "Solid State Physics and Devices",
+      "style": "italic",
+      "post": "course text of cnx.org, source files at version dbbe523, 2022.",
+      "url": "https://github.com/cnx-user-books/cnxbook-solid-state-physics-and-devices-the-harbinger-of-third-wave-of-civilization",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: electrons in metals",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "sharma-solid-state_dbbe523.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "raja-barron-methods",
+      "pre": "P. M. V. Raja and A. R. Barron,",
+      "title": "Physical Methods in Chemistry and Nano Science",
+      "style": "italic",
+      "post": "course text of cnx.org, source files at version 4521b22, 2022.",
+      "url": "https://github.com/cnx-user-books/cnxbook-physical-methods-in-chemistry-and-nano-science",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: magnetism of materials",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "raja-barron-methods_4521b22.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "scipy",
+      "pre": "SciPy developers,",
+      "title": "SciPy, constants",
+      "style": "italic",
+      "post": "computer program, source files at version c2927d3.",
+      "url": "https://github.com/scipy/scipy",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: exact constants",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "scipy_c2927d3.zip",
+          "pending": true
+        }
+      ]
     }
   ]
 }

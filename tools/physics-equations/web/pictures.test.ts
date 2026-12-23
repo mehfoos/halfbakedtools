@@ -15,6 +15,9 @@ import * as sa from "./pictures/stars.ts";
 import * as pl from "./pictures/plasmas.ts";
 import * as im from "./pictures/imaging.ts";
 import * as gr from "./pictures/gravity.ts";
+import * as gw from "./pictures/guided.ts";
+import * as bm from "./pictures/beams.ts";
+import * as sl from "./pictures/solids.ts";
 import * as flow from "./pictures/flow-heat.ts";
 import * as fr from "./pictures/frames.ts";
 import * as heat from "./pictures/heat.ts";
@@ -313,4 +316,101 @@ test("the drawings of gravitational waves follow their formulas", () => {
   near(slope, ((64 / 5) * gr.morePower(e) * a) / (((304 / 15) * e * (1 + (121 / 304) * e * e)) / (1 - e * e) ** 2.5), 1e-6);
   near(gr.periodRate() * 1e12, -2.40, 0.005);
   near(gr.early(30), 38.6, 0.1);
+});
+test("the drawings of cables, waveguides and antennas follow their formulas", () => {
+  for (const { z } of gw.ENDS) if (z !== Infinity) near(gw.gamma(z), (z - 1) / (z + 1));
+  near((1 + gw.SWR.gamma) / (1 - gw.SWR.gamma), gw.SWR.ratio);
+  for (const u of [0, 0.1, 0.25, 0.4]) { // Z_in = Z₀(Z_L + jZ₀ tan)/(Z₀ + jZ_L tan) for Z_L = ½Z₀, as a size
+    const { v, i } = gw.onLine(u), T = Math.tan(2 * Math.PI * u);
+    near(v / i, Math.hypot(0.5, T) / Math.hypot(1, 0.5 * T), 1e-9);
+  }
+  near(gw.coaxZ(gw.COAX[0]!.a, gw.COAX[0]!.b), 73.9, 0.05);
+  near(gw.coaxZ(gw.COAX[2]!.a, gw.COAX[2]!.b), 50, 0.05);
+  near(gw.twinZ(gw.TWIN[0]!), 298, 0.05);
+  near(gw.STRIP.free / gw.STRIP.on, Math.sqrt(gw.STRIP.eff));
+  for (const tan of gw.TANS) { const { a, b } = gw.lossy(tan); near(b * b - a * a, 1); near(2 * a * b, tan); } // γ² = −ω²µε(1 − j tan δ)
+  near(gw.SKINS[0]!.d / gw.SKINS[1]!.d, Math.sqrt(gw.SKINS[1]!.f / gw.SKINS[0]!.f));
+  near(gw.wireR(0), 0.16, 0.005); // the source's RG-59 example, in ohms per metre
+  near(gw.wireR(13e6), 0.82, 0.005);
+  near(gw.SHEET.H1 - gw.SHEET.H2, gw.SHEET.Js);
+  near(gw.SLAB.bound / (gw.SLAB.free - gw.SLAB.bound), gw.SLAB.chi);
+  near(gw.cut(1, 0), 6.557, 0.001); // GHz, WR-90
+  near(gw.cut(0, 1), 14.754, 0.001);
+  near(gw.along(1), 0);
+  near(gw.halfWave(Math.PI / 2), 1);
+  near(gw.aperture(gw.NET.D, 1), 0.131, 0.001); // the source: about 0.131λ²
+  near(gw.aperture(1, 2) / gw.aperture(1, 1), 4);
+  const { h, x } = gw.DRAWN[0]!;
+  near(gw.drawnCharge(h, x + 1) / gw.drawnCharge(h, x), ((x * x + h * h) / ((x + 1) ** 2 + h * h)) ** 1.5);
+  for (const t of [0.5, 0.9, 3.5]) near((gw.hop(t + 1e-5).s - gw.hop(t - 1e-5).s) / 2e-5, gw.hop(t).v, 1e-3);
+});
+test("the drawings of reflection, interference and polarisation follow their formulas", () => {
+  for (const a of [0, 0.4, 0.9, 1.3]) {
+    const f = bm.fresnel(a, 1, 1.5), b = Math.asin(Math.sin(a) / 1.5), share = (1.5 * Math.cos(b)) / Math.cos(a);
+    near(1 + f.rs, f.ts); // the field along the boundary is the same on both sides
+    near((1 - f.rp) * Math.cos(a), f.tp * Math.cos(b));
+    near(f.rs ** 2 + share * f.ts ** 2, 1);
+    near(f.rp ** 2 + share * f.tp ** 2, 1);
+  }
+  near(bm.fresnel(Math.atan(1.5), 1, 1.5).rp, 0);
+  near(bm.fresnel(0, 1, 1.5).rp, 0.2);
+  for (const { n1, n2, r, t } of bm.HEAD_ON) { near(r, (n1 - n2) / (n1 + n2)); near(t, 1 + r); }
+  near(bm.LEAK.kx ** 2 - bm.LEAK.decay ** 2, 1);
+  for (const { I1, I2, V } of bm.BEAMS_OF) near((2 * Math.sqrt(I1 * I2)) / (I1 + I2), V);
+  near(bm.COAT.n2 ** 2, bm.COAT.n1 * bm.COAT.n3);
+  const h = 0.9, F = bm.finesse(h), half = 2 * Math.asin(Math.PI / (2 * F));
+  near(bm.passes(half, F), 0.5);
+  near(bm.passes(1, F), (1 - h) ** 2 / (1 + h * h - 2 * h * Math.cos(1))); // the endless sum of round trips
+  let re = 0, im = 0;
+  for (let j = 0; j < 5; j++) { re += Math.cos(2 * Math.PI * 0.13 * j); im += Math.sin(2 * Math.PI * 0.13 * j); }
+  near(bm.slits(5, 0.13), re * re + im * im);
+  near(bm.TRAINS[0]!.band * bm.TRAINS[0]!.tau, bm.TRAINS[1]!.band * bm.TRAINS[1]!.tau);
+  const { ax, ay, delta, psi } = bm.TILT; // the furthest point of the ellipse lies at the angle ψ
+  let far = [0, 0];
+  for (let t = 0; t < Math.PI; t += 1e-4) { const p = [ax * Math.cos(t), ay * Math.cos(t + delta)]; if (Math.hypot(p[0]!, p[1]!) > Math.hypot(far[0]!, far[1]!)) far = p; }
+  near(Math.atan(far[1]! / far[0]!), psi, 1e-3);
+  for (const { S } of bm.STATES) near(S.reduce((s: number, q: number) => s + q * q, 0), 1);
+});
+test("the drawings of laser beams, lenses and resonators follow their formulas", () => {
+  near(bm.WAISTS[0]!.z0 / bm.WAISTS[1]!.z0, (bm.WAISTS[0]!.W0 / bm.WAISTS[1]!.W0) ** 2);
+  near(bm.width(100, 20, 100), 20 * Math.SQRT2);
+  const { f, z0 } = bm.REFOCUS;
+  for (const z of [75, 100, 175]) { // 1/q₂ = 1/q₁ − 1/f with q₁ = z + iz₀
+    const m = z * z + z0 * z0, re = z / m - 1 / f, im = -z0 / m, s = re * re + im * im, after = -re / s, z2 = -im / s, r = bm.refocused(z);
+    near(r.after, after, 1e-6); near(r.M ** 2, z2 / z0, 1e-6);
+  }
+  for (const { R, g } of bm.MIRRORS) near((1 + 1 / R) ** 2, g);
+  near(1 / bm.PAIR.f, 1 / bm.PAIR.f1 + 1 / bm.PAIR.f2 - bm.PAIR.D / (bm.PAIR.f1 * bm.PAIR.f2));
+  const { R, n } = bm.BALL, power = (n - 1) * (2 / R - ((n - 1) * 2 * R) / (n * R * R));
+  near(1 / bm.BALL.ball, power); near(1 / bm.BALL.thin, ((n - 1) * 2) / R);
+  near((bm.PLATE.ne - bm.PLATE.no) * bm.PLATE.d, bm.PLATE.lambda / 2);
+  const { A, g } = bm.LORENTZ; // 1 + A/(1 − x² − igx)
+  for (const x of [0.5, 1, 1.4]) { const d = (1 - x * x) ** 2 + (g * x) ** 2, e = bm.permittivity(x); near(e.real, 1 + (A * (1 - x * x)) / d); near(e.imag, (A * g * x) / d); }
+});
+test("the drawings of electrons and vibrations in solids follow their formulas", () => {
+  near(sl.fermi(0), 0.5); near(1 / sl.bose(2) + 2, 1 / sl.fermi(2));
+  near(sl.count(sl.seaLevel, sl.SEA.T), 2 / 3, 1e-4);
+  for (const { n: many, v, E } of sl.STRIPS) { near(many * v, 48); near(E / v, 44 / 48); }
+  near(sl.chainRate(Math.PI) / sl.chainRate(sl.CHAIN.slow), 2);
+  const { M1, M2, q } = sl.DUO;
+  for (const sign of [1, -1]) { // both atoms' equations of motion, with springs of strength 1
+    const w = sl.duoSquare(q, sign), r = sl.duoShare(q, sign);
+    near(r * (2 - M1 * w), 2 * Math.cos(q / 2), 1e-9); near(2 - M2 * w, 2 * r * Math.cos(q / 2), 1e-9);
+  }
+  near(sl.debye(5), 1, 0.003);
+  near(sl.debye(0.02) / sl.cube(0.02), 1, 1e-3);
+  near(sl.split(1, 1) - sl.split(1, -1), 2 * sl.GAP.V);
+  near(sl.donorRadius, 61.9, 0.05); near(sl.DONOR.E1 * 1000, -9.94, 0.01);
+  const j = sl.JUNCTION; near(j.nA * j.dp, j.nD * j.dn); near(sl.across(-j.dp), 0); near(sl.across(0), j.share); near(sl.across(j.dn), 1);
+  for (const f of [0, 0.3, 0.5]) near(sl.squidTop(f), Math.abs(Math.cos(Math.PI * f)));
+  for (const b of [0.31, 0.5, 0.9]) near(sl.levels(b).reduce((s, x) => s + x, 0), 1); // every electron has a place
+  near(sl.hallStep(0.5), 0.5); near(sl.hallStep(1), 1);
+  const m = sl.magnetised(0.7); near(Math.tanh(m / 0.7), m, 1e-6);
+  for (const { J, S, L, g } of sl.LEVELS) { const [a, b = 1] = g.split("/").map(Number); near(sl.lande(J, S, L), a! / b); }
+  for (const z of sl.FITS) near(z * Math.tan(z), Math.sqrt(sl.WELL.z0 ** 2 - z * z), 1e-5);
+  let sum = 0;
+  for (let i = 0; i < 4000; i++) { const u = 0.4 + (0.2 * (i + 0.5)) / 4000; sum += (2 * Math.sin(Math.PI * u) ** 2 * 0.2) / 4000; }
+  near(sl.shift(0.4), sum, 1e-6);
+  const { rel, so, darwin, all } = sl.FINE;
+  near(rel(2, 0) + darwin(2), all(2, 0.5)); near(rel(2, 1) + so(2, 1, 0.5), all(2, 0.5)); near(rel(2, 1) + so(2, 1, 1.5), all(2, 1.5));
 });

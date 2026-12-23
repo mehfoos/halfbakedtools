@@ -26,6 +26,7 @@ export const QUANTITIES_IMAGING: Quantity[] = [
     refValues: [
       { label: "Ultrasound going from fat into muscle", value: 0.014, unit: "", ref: "openstax-cp", where: "Section 17.7, equation 17.42" },
       { label: "Ultrasound going from water into bone", value: 0.42, unit: "", ref: "messina-biophysics", where: "Topic 10, \"Ultrasound Imaging\"" },
+      { label: "Air to glass, light straight on", value: 0.04, unit: "", ref: "tudelft-optics", where: "Section 1.9.4, below equation 1.148 (printed as 4%)" },
     ],
   },
   {
@@ -43,6 +44,7 @@ export const QUANTITIES_IMAGING: Quantity[] = [
     refValues: [
       { label: "Low-power microscope objective (lowest of the range)", value: 0.07, unit: "", ref: "tudelft-optics", where: "Section 3.7, text after equation 3.14" },
       { label: "High-power microscope objective (highest of the range)", value: 1.4, unit: "", ref: "tudelft-optics", where: "Section 3.7, text after equation 3.14" },
+      { label: "Optical fibre with typical core and cladding", value: 0.3, unit: "", ref: "ellingson-em2", where: "Chapter \"Optical Fiber\", section \"Acceptance Angle\", worked example" },
     ],
   },
   {

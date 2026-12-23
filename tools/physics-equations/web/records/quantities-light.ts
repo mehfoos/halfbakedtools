@@ -14,6 +14,8 @@ export const QUANTITIES_LIGHT: Quantity[] = [
       { label: "Crown glass", value: 1.52, unit: "", ref: "openstax-up3", where: "Section 1.1, table \"Index of Refraction in Various Media\"" },
       { label: "Flint glass", value: 1.66, unit: "", ref: "openstax-up3", where: "Section 1.1, table \"Index of Refraction in Various Media\"" },
       { label: "Diamond", value: 2.419, unit: "", ref: "openstax-up3", where: "Section 1.1, table \"Index of Refraction in Various Media\"" },
+      { label: "Core of an optical fibre, typical", value: 1.52, unit: "", ref: "ellingson-em2", where: "Chapter \"Optical Fiber\", section \"Acceptance Angle\", worked example" },
+      { label: "Cladding of an optical fibre, typical", value: 1.49, unit: "", ref: "ellingson-em2", where: "Chapter \"Optical Fiber\", section \"Acceptance Angle\", worked example" },
     ],
   },
   {

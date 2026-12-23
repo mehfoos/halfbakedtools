@@ -71,6 +71,9 @@ export const QUANTITIES_THERMO: Quantity[] = [
       { label: "Rotation of hydrogen, H₂", value: 87.55, unit: "K", ref: "wexler-pchem", where: ROT },
       { label: "Rotation of nitrogen, N₂", value: 2.875, unit: "K", ref: "wexler-pchem", where: ROT },
       { label: "Rotation of iodine, I₂", value: 0.05377, unit: "K", ref: "wexler-pchem", where: ROT },
+      { label: "Debye temperature of copper", value: 343, unit: "K", ref: "lippitz-molecules-solids", where: "Chapter 12, section \"Debye-Modell der Wärmekapazität\"" },
+      { label: "Debye temperature of silicon", value: 645, unit: "K", ref: "lippitz-molecules-solids", where: "Chapter 12, section \"Beispiel Silizium\"" },
+      { label: "Debye temperature of sodium fluoride, NaF", value: 491, unit: "K", ref: "lippitz-solids", where: "Chapter 1, caption of the figure on the thermal conductivity of NaF" },
     ],
   },
   {

@@ -48,6 +48,9 @@ export const QUANTITIES_WAVES: Quantity[] = [
       { label: "Red laser light, in air", value: 633.00, unit: "nm", ref: "openstax-up1", where: "Chapter 16, Additional Problems (light entering glass)" },
       { label: "Centre of the blue filter B used in astronomy", value: 445, unit: "nm", ref: "brown-planets", where: "Chapter \"Light and Telescopes\", table of filters" },
       { label: "Centre of the visual filter V used in astronomy", value: 551, unit: "nm", ref: "brown-planets", where: "Chapter \"Light and Telescopes\", table of filters" },
+      { label: "Mean wavelength of the light of a mercury arc lamp", value: 546.1, unit: "nm", ref: "tudelft-optics", where: "Section 5.3.1, Table 5.1" },
+      { label: "Light of a krypton-86 discharge lamp", value: 605.6, unit: "nm", ref: "tudelft-optics", where: "Section 5.3.1, Table 5.1" },
+      { label: "Stabilised helium-neon laser", value: 632.8, unit: "nm", ref: "tudelft-optics", where: "Section 5.3.1, Table 5.1" },
     ],
   },
   {
@@ -119,6 +122,10 @@ export const QUANTITIES_WAVES: Quantity[] = [
       { label: "Background radiation that fills the universe today (±0.0006)", value: 2.7255, unit: "K", ref: "pdg-2026", where: "chapter 22, section 22.4.1" },
       { label: "Hawking temperature of a black hole with the mass of the Sun", value: 6.17e-08, unit: "K", ref: "gourgoulhon-bh", where: "file evo.tex, chapter \"Evolution and thermodynamics of black holes\", \"The phenomenon of Hawking radiation\"" },
       { label: "Hawking temperature of the black hole in the centre of the Galaxy (4.1 million Suns), as the source prints it; its formula gives 1.5 × 10⁻¹⁴", value: 1.6e-14, unit: "K", ref: "gourgoulhon-bh", where: "file evo.tex, chapter \"Evolution and thermodynamics of black holes\", \"The phenomenon of Hawking radiation\"" },
+      { label: "Curie temperature of iron", value: 1043, unit: "K", ref: "lippitz-solids", where: "Chapter 7, section \"Ferromagnetismus\", table \"Ferromagnete\"" },
+      { label: "Curie temperature of cobalt", value: 1394, unit: "K", ref: "lippitz-solids", where: "Chapter 7, section \"Ferromagnetismus\", table \"Ferromagnete\"" },
+      { label: "Curie temperature of nickel", value: 631, unit: "K", ref: "lippitz-solids", where: "Chapter 7, section \"Ferromagnetismus\", table \"Ferromagnete\"" },
+      { label: "Curie temperature of gadolinium", value: 289, unit: "K", ref: "lippitz-solids", where: "Chapter 7, section \"Ferromagnetismus\", table \"Ferromagnete\"" },
     ],
   },
   {

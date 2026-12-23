@@ -44,6 +44,7 @@ export const QUANTITIES: Quantity[] = [
       { label: "Lifetime of the Sun, about", value: 10000000000.0, unit: "y", ref: "openstax-astro", where: "Section 22.5, exercises" },
       { label: "Age of the universe (±20 million years)", value: 13800000000.0, unit: "y", ref: "pdg-2026", where: "chapter 22, section 22.2.3" },
       { label: "One turn of the Sun around the centre of the Galaxy (about)", value: 225000000.0, unit: "y", ref: "openstax-astro", where: "Section 25.3, The Mass of the Galaxy, Key Concepts and Summary" },
+      { label: "Between two collisions of an electron in a metal (about)", value: 1e-14, unit: "s", ref: "lippitz-solids", where: "Chapter 2, section \"Drude-Modell\"" },
     ],
   },
   {
@@ -135,6 +136,11 @@ export const QUANTITIES: Quantity[] = [
       { label: "Needed to take the first electron from a helium atom", value: 24.6, unit: "eV", ref: "brown-stellar", where: "Chapter \"The Equation of State\", table \"Selected ionization potentials and half-ionization temperatures\"" },
       { label: "Gamow energy of two protons", value: 0.489, unit: "MeV", ref: "brown-stars", where: "Chapter \"Burn\", table \"Parameters for non-resonant reactions\"" },
       { label: "Gamow energy of a proton and a carbon nucleus", value: 32.5, unit: "MeV", ref: "brown-stars", where: "Chapter \"Burn\", table \"Parameters for non-resonant reactions\"" },
+      { label: "Band gap of diamond", value: 5.47, unit: "eV", ref: "lippitz-solids", where: "Chapter 5, section \"Intrinsische kristalline Halbleiter\"" },
+      { label: "Band gap of silicon", value: 1.12, unit: "eV", ref: "lippitz-solids", where: "Chapter 5, section \"Intrinsische kristalline Halbleiter\"" },
+      { label: "Band gap of germanium", value: 0.66, unit: "eV", ref: "lippitz-solids", where: "Chapter 5, section \"Intrinsische kristalline Halbleiter\"" },
+      { label: "Band gap of gallium arsenide, GaAs", value: 1.43, unit: "eV", ref: "lippitz-solids", where: "Chapter 5, section \"Intrinsische kristalline Halbleiter\"" },
+      { label: "Band gap of indium antimonide, InSb", value: 0.18, unit: "eV", ref: "lippitz-solids", where: "Chapter 5, section \"Intrinsische kristalline Halbleiter\"" },
     ],
   },
   {

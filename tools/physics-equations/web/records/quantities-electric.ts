@@ -102,6 +102,7 @@ export const QUANTITIES_ELECTRIC: Quantity[] = [
       { label: "Paper", value: 3.7, unit: "", ref: "openstax-up2", where: "Section 8.5, table \"Representative Values of Dielectric Constants and Dielectric Strengths of Various Materials at Room Temperature\"" },
       { label: "Mica", value: 6.0, unit: "", ref: "openstax-up2", where: "Section 8.5, table \"Representative Values of Dielectric Constants and Dielectric Strengths of Various Materials at Room Temperature\"" },
       { label: "Water", value: 80, unit: "", ref: "openstax-up2", where: "Section 8.5, table \"Representative Values of Dielectric Constants and Dielectric Strengths of Various Materials at Room Temperature\"" },
+      { label: "Polyethylene in RG-59 coaxial cable", value: 2.25, unit: "", ref: "ellingson-em1", where: "Coaxial Line, example on RG-59" },
     ],
   },
   {
@@ -157,6 +158,8 @@ export const QUANTITIES_ELECTRIC: Quantity[] = [
       { label: "Human heart, about", value: 1e3, unit: "ohm", ref: "openstax-up2", where: "Section 9.3, under \"Material and shape dependence of resistance\"" },
       { label: "Dry person, from hand to foot", value: 1e5, unit: "ohm", ref: "openstax-up2", where: "Section 9.3, under \"Material and shape dependence of resistance\" (\"may have\")" },
       { label: "Ceramic insulator of a power line, at least", value: 1e12, unit: "ohm", ref: "openstax-up2", where: "Section 9.3, under \"Material and shape dependence of resistance\"" },
+      { label: "Radiation resistance of a dipole antenna 1 m long at 30 MHz", value: 1.97, unit: "ohm", ref: "ellingson-em2", where: "Impedance of the Electrically-Short Dipole, example" },
+      { label: "Von Klitzing constant (quantum Hall effect, one filled level)", value: 25812.8, unit: "ohm", ref: "lippitz-solids", where: "Chapter 4, section \"Quanten-Hall-Effekt\"" },
     ],
   },
   {
@@ -217,6 +220,9 @@ export const QUANTITIES_ELECTRIC: Quantity[] = [
     plain: "How strongly a whole circuit holds back an alternating current: the largest voltage divided by the largest current. It combines resistance and reactance.",
     aka: [],
     otherSymbols: [],
-    refValues: [],
+    refValues: [
+      { label: "RG-59 coaxial cable (characteristic impedance)", value: 74, unit: "ohm", ref: "ellingson-em1", where: "Coaxial Line, example on RG-59" },
+      { label: "Wave impedance of free space", value: 376.7, unit: "ohm", ref: "ellingson-em2", where: "Impedance of the Electrically-Short Dipole" },
+    ],
   },
 ];

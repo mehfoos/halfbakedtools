@@ -4,6 +4,9 @@ import type { Picture } from "./pictures/draw.ts";
 const LOAD: Record<string, () => Promise<Picture[]>> = {
   mechanics: () => import("./pictures/mechanics.ts").then((m) => m.MECHANICS),
   waves: () => import("./pictures/waves.ts").then((m) => m.WAVES),
+  guided: () => import("./pictures/guided.ts").then((m) => m.GUIDED),
+  beams: () => import("./pictures/beams.ts").then((m) => m.BEAMS),
+  solids: () => import("./pictures/solids.ts").then((m) => m.SOLIDS),
   heat: () => import("./pictures/heat.ts").then((m) => m.HEAT),
   electricity: () => import("./pictures/electricity.ts").then((m) => m.ELECTRICITY),
   magnetism: () => import("./pictures/magnetism.ts").then((m) => m.MAGNETISM),
