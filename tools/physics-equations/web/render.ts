@@ -50,11 +50,15 @@ export const entriesUsing = (qid: string): Entry[] => ENTRIES.filter((e) => Obje
 
 const where = (x: { ref: string; where: string }): string => `${cite(x.ref)} <span class="muted">(${esc(x.where)})</span>`;
 
+/** "section 5.1 Forces", but "Appendix B ..." and "Volume 3, ..." as they are. */
+const placeOf = (section: string): string => (/^\d/.test(section) ? `section ${section}` : section);
+/** The same without the title: "section 5.1", "Appendix B", "Part 3, section 2.2", "Volume 3". */
+const shortPlace = (section: string): string => placeOf(/^(?:[\w.]*\d[\w.]*|(?:Appendix|Part|Volume) \w+(?:, section [\w.]+)?)/.exec(section)?.[0] ?? section);
 /** Where in the source: "[1], section 3.4 …, equation 3.12". */
 export function sourceLine(e: Entry, short = false): string {
   const numbered = /^\d/.test(e.source.eq);
-  if (short) return `${cite(e.source.ref)}, ${numbered ? `equation ${esc(e.source.eq)}` : `section ${esc(e.source.section.split(" ")[0])}`}`;
-  const section = `<a href="${esc(e.source.url)}" target="_blank" rel="noopener">section ${esc(e.source.section)}</a>`;
+  if (short) return `${cite(e.source.ref)}, ${numbered ? `equation ${esc(e.source.eq)}` : esc(shortPlace(e.source.section))}`;
+  const section = `<a href="${esc(e.source.url)}" target="_blank" rel="noopener">${esc(placeOf(e.source.section))}</a>`;
   return `${cite(e.source.ref)}, ${section}, ${numbered ? `equation ${esc(e.source.eq)}` : `where the equation is ${esc(e.source.eq)}`}`;
 }
 
@@ -144,7 +148,7 @@ export function connections(e: Entry): string {
     <div><h3>Follows from</h3>${fromItems.join("")}${inSource}</div>
     <div><h3>Leads to</h3>${toItems.join("") || `<p class="muted">Nothing in this set yet.</p>`}</div>
   </div>
-  ${e.derivation ? `<p class="pe-derivation"><b>How the source gets there:</b> ${esc(e.derivation)} ${e.kind === "derived" ? "The steps themselves are in" : "Read more in"} ${cite(e.source.ref)}, <a href="${esc(e.source.url)}" target="_blank" rel="noopener">section ${esc(e.source.section)}</a>.</p>` : ""}`;
+  ${e.derivation ? `<p class="pe-derivation"><b>How the source gets there:</b> ${esc(e.derivation)} The source's own text is in ${cite(e.source.ref)}, <a href="${esc(e.source.url)}" target="_blank" rel="noopener">${esc(placeOf(e.source.section))}</a>.</p>` : ""}`;
 }
 
 export const STEP_NAMES = ["Starting points", "One step on", "Two steps on", "Three steps on", "Four steps on", "Five steps on"];
