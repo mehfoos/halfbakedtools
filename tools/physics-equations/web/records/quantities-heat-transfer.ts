@@ -118,6 +118,9 @@ export const QUANTITIES_HEAT_TRANSFER: Quantity[] = [
     plain: "How well an engine uses its fuel to make thrust: the thrust divided by the weight of fuel used each second. It is measured in seconds.",
     aka: [],
     otherSymbols: ["Some books leave out g and give it as a speed, in m/s"],
-    refValues: [],
+    refValues: [
+      { label: "Chemical rocket, typical", value: 250, unit: "s", ref: "weber-orbital", where: "Single Impulse Orbital Change, last paragraph" },
+      { label: "Centaur rocket stage", value: 450.5, unit: "s", ref: "weber-orbital", where: "Example: Hohmann Transfer" },
+    ],
   },
 ];

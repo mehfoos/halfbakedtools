@@ -11,6 +11,7 @@ export const QUANTITIES_FRAMES: Quantity[] = [
       { label: "Typical in nuclear physics (called 1 barn)", value: 1e-28, unit: "m^2", ref: "cline-variational", where: "Section 11.12, text after equation 11.138 (\"typical\")" },
       { label: "Typical in atomic physics", value: 1e-20, unit: "m^2", ref: "cline-variational", where: "Section 11.12, text after equation 11.138 (\"typical\")" },
       { label: "Typical in astrophysics", value: 1e14, unit: "m^2", ref: "cline-variational", where: "Section 11.12, text after equation 11.138 (\"typical\")" },
+      { label: "One free electron, for scattering light (Thomson)", value: 6.65e-29, unit: "m^2", ref: "brown-stars", where: "Chapter \"Edge of Darkness\", in the text" },
     ],
   },
   {

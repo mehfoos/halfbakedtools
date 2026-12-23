@@ -11,6 +11,8 @@ export const QUANTITIES_FORCES: Quantity[] = [
       { label: "International Space Station, one orbit", value: 5.55e3, unit: "s", ref: "openstax-up1", where: "Section 13.4, worked example \"The International Space Station\"" },
       { label: "Satellite that stays above one place on Earth (geosynchronous)", value: 1, unit: "d", ref: "openstax-up1", where: "Section 13.4, worked example \"The International Space Station\", under \"Significance\"" },
       { label: "Moon, one orbit of Earth", value: 27.3, unit: "d", ref: "openstax-up1", where: "Section 13.4, worked example \"Determining the Mass of Earth\"" },
+      { label: "Venus, one orbit of the Sun", value: 224.7, unit: "d", ref: "weber-orbital", where: "Interplanetary Transfer Phasing, section \"Example: Neptune–Venus Hohmann Transfer\" (in its program)" },
+      { label: "Neptune, one orbit of the Sun", value: 60910.25, unit: "d", ref: "weber-orbital", where: "Interplanetary Transfer Phasing, section \"Example: Neptune–Venus Hohmann Transfer\" (in its program)" },
     ],
   },
   {
@@ -25,7 +27,9 @@ export const QUANTITIES_FORCES: Quantity[] = [
     plain: "How fast something turns: the angle it turns through each second. The formulas use radians.",
     aka: ["angular speed (its size)", "angular frequency, in the source's section 4.4"],
     otherSymbols: [],
-    refValues: [],
+    refValues: [
+      { label: "Earth turning, compared with the stars", value: 7.292115e-05, unit: "rad/s", ref: "weber-orbital", where: "Chapter 4.7, section \"Earth's Oblateness and WGS84\", table" },
+    ],
   },
   {
     id: "friction-coefficient", name: "Coefficient of friction", symbol: "mu", si: "", units: [""],
@@ -84,6 +88,10 @@ export const QUANTITIES_FORCES: Quantity[] = [
       { label: "Sea water at 0 °C", value: 1.030e3, unit: "kg/m^3", ref: "openstax-up1", where: "Section 14.1, table \"Densities of Water\"" },
       { label: "Iron at 0 °C", value: 7.86e3, unit: "kg/m^3", ref: "openstax-up1", where: "Section 14.1, table \"Densities of Some Common Substances\"" },
       { label: "Mercury at 0 °C", value: 1.36e4, unit: "kg/m^3", ref: "openstax-up1", where: "Section 14.1, table \"Densities of Some Common Substances\"" },
+      { label: "Earth, average", value: 5.5, unit: "g/cm^3", ref: "openstax-astro", where: "Section 10.1, table that compares Earth, Venus and Mars" },
+      { label: "Mars, average", value: 3.9, unit: "g/cm^3", ref: "openstax-astro", where: "Section 10.1, table that compares Earth, Venus and Mars" },
+      { label: "Average of the Sun", value: 1.4, unit: "g/cm^3", ref: "openstax-astro", where: "Section 22.1, table \"Comparing a Supergiant with the Sun\"" },
+      { label: "Average of the supergiant star Betelgeuse", value: 1.3e-07, unit: "g/cm^3", ref: "openstax-astro", where: "Section 22.1, table \"Comparing a Supergiant with the Sun\"" },
     ],
   },
   {

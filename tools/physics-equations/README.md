@@ -38,13 +38,20 @@ Pure mathematics is left out.
   sources: OpenStax *College Physics 2e* and *Anatomy and Physiology 2e*, Messina's *BiophysicsBioImaging*, Barlow's *Part One*, Larson's MRI
   course. **19 more are written but held back**, as no second source that states them was found: the Fick principle, oxygen delivery, dead
   space, shunt, the elbow and back joints, standing sway, the middle ear, Doppler ultrasound and others (`VERIFICATION.md` lists them).
+- **Stars, space and plasmas, 23 Dec 2026:** 175 entries, so 1,157 in all: spaceflight (45), planets (14), starlight (22), the inside of stars (28), white
+  dwarfs (6), gas clouds (19), the growth of the universe (16), plasmas (25), with 97 drawings. New subject "Astronomy and space"; four older entries on cosmology
+  moved there from nuclear physics. Main sources: Weber's *Orbital Mechanics & Astrodynamics*, Brown's notes on planets and stars, Krumholz's *Notes on Star
+  Formation*, OpenStax *Astronomy 2e*, the Particle Data Group, PlasmaPy. **5 more are written but held back** for want of a second source: stability of the triangular
+  Lagrange points, Bohm diffusion, the rate at which a cloud core feeds a star, excited molecules in a thin gas, the Toomre mass. Thirteen subjects now share the
+  map's twelve colours, so Engineering has the colour of Mechanics; the names are always shown, so nothing rests on colour alone.
 - **Going live (owner, 22 Dec 2026):** each batch of equations goes live by itself once its checks pass, without a preview to
   approve, until the set is comprehensive. A change to the pages' or the map's design still needs a preview.
 - **Two sources for every equation (owner, 22 Dec 2026; also for every future batch).** Crowell's *Simple Nature* confirms 255
   entries (`second-source.ts`), 42 other sources another 291 (`further-sources.ts`), and 21 sources the engineering ones
   (`further-sources-engineering.ts`), 7 those of advanced mechanics (`further-sources-mechanics.ts`), 14 those of
-  physical chemistry (`further-sources-chemistry.ts`), and 51 those of living things (`further-sources-biology.ts`; about a third of these are
-  program code or notebooks of open scientific software and courses, not a book): MIT OpenCourseWare notes, Garrett's
+  physical chemistry (`further-sources-chemistry.ts`), 51 those of living things (`further-sources-biology.ts`; about a third of these are
+  program code or notebooks of open scientific software and courses, not a book), and 57 those of stars, space and plasmas
+  (`further-sources-astronomy.ts`; more than half of these are program code or its documentation): MIT OpenCourseWare notes, Garrett's
   *Understanding Acoustics*, TU Delft's *BSc Optics*, US Department of Energy handbooks, the Particle Data Group's review, NIST,
   and books on LibreTexts. A page names both sources and says where they put it differently.
 - **Licences (owner, 22 Dec 2026):** using OpenStax is fine, and non-commercial teaching notes such as MIT's may be used as second
@@ -53,10 +60,10 @@ Pure mathematics is left out.
   by link only: no copied text or pictures, no saved NCERT copy, and NASA cited as a source that was checked, never as the author of
   our words. None is used yet. Lecture notes that state no licence were set aside.
 - **"Empirical law" tag (owner, 22 Dec 2026):** on the laws that a source calls empirical or says were found from measurements
-  (`empirical.ts`, 28 so far).
+  (`empirical.ts`, 30 so far).
 - **Dimensions and drawings (owner, 22 Dec 2026, on a rendered preview):** each equation page has a Dimensions section, quantity pages
   list the quantities with the same dimensions, and the contents can be grouped by dimensions; all say that equal dimensions do not make
-  two quantities the same. 448 original drawings on the pages of 773 equations, 192 of them moving
+  two quantities the same. 545 original drawings on the pages of 924 equations, 227 of them moving
   (`pictures/`; the briefs and what the checks found are in `VERIFICATION.md`). Later batches of drawings in this style go live by
   themselves once their checks pass: 0 to 3 for each equation, usually 1, inspired by the sources but never copied.
 - **Checks:** each entry read against its source twice, the second time by an AI model that had not made the records, and compared
@@ -68,15 +75,15 @@ Pure mathematics is left out.
   files that large, so each whole book still has to be saved through the owner's Chrome.
   The new engineering sources are `pending` too: 14 chapters of *Strength of Materials*, Maurer's PDF, three MIT PDFs, and one zip file
   for each source kept on GitHub (Code, Download ZIP, at the version named in `references.json`), now also Cline, Hjorth-Jensen, Seri
-  and the chemistry and biology sources. The OpenStax books are PDFs from openstax.org.
+  and the chemistry, biology and astronomy sources. The OpenStax books are PDFs from openstax.org.
 - **Next steps:**
   0. Engineering, second part: through the owner's Chrome, read the pages that were seen only through a summary (MIT 3.11 modules on
      beams, pressure vessels, torsion and stress; MIT 1.72 lecture 8; MIT 12.090 chapter 5; others) and find second sources for the rest.
-  1. Drawings where one still helps: the 209 equations without one are mostly plain definitions, variants, or have a graph that
+  1. Drawings where one still helps: the 233 equations without one are mostly plain definitions, variants, or have a graph that
      says it. Check a new one twice before it goes live: by its maker, and by a reader who did not make it.
-  2. Other areas, which need new sources; engineering, advanced mechanics, physical chemistry and the physics of living things
-     are begun; next more statistical mechanics and plasma physics (their best sources, at MIT and LibreTexts, need the owner's Chrome).
-  3. The map keeps all four views for now (owner, 22 Dec 2026). With twelve subjects it opens grouped by subject.
+  2. Other areas, which need new sources; engineering, advanced mechanics, physical chemistry, the physics of living things and
+     astronomy are begun; next general relativity, and more statistical mechanics (its best sources, at MIT and LibreTexts, need the owner's Chrome).
+  3. The map keeps all four views for now (owner, 22 Dec 2026). With thirteen subjects it opens grouped by subject.
   4. Later: material and engineering data tables (D12), numerical solving of simple time-dependent cases (D4).
 
 ## Files
@@ -89,7 +96,7 @@ Pure mathematics is left out.
   `thermodynamics.ts`, `electric-field.ts`, `electric-potential.ts`, `capacitors.ts`, `circuits.ts`, `alternating-current.ts`,
   `magnetism.ts`, `induction.ts`, `em-waves.ts`, `reflection-refraction.ts`, `lenses.ts`, `interference.ts`, `relativity.ts`,
   `photons.ts`, `quantum-mechanics.ts`, `atoms.ts`, `molecules-solids.ts`, `nuclei.ts`, `particles.ts`, those of engineering and advanced mechanics, and for chemistry `kinetics.ts`,
-  `equilibrium.ts`, `electrochemistry.ts`, `solutions.ts`, `thermochemistry.ts`, `statistical-thermo.ts`, and for living things `body.ts`, `nerves.ts`, `cells.ts`, `muscles.ts`, `senses.ts`, `imaging.ts`), `quantities*.ts`,
+  `equilibrium.ts`, `electrochemistry.ts`, `solutions.ts`, `thermochemistry.ts`, `statistical-thermo.ts`, and for living things `body.ts`, `nerves.ts`, `cells.ts`, `muscles.ts`, `senses.ts`, `imaging.ts`, and for astronomy and plasmas `spaceflight.ts`, `planets.ts`, `starlight.ts`, `stellar.ts`, `interstellar.ts`, `galaxies.ts`, `plasma.ts`), `quantities*.ts`,
   `second-source.ts` and `further-sources.ts` (the second source of each entry), `empirical.ts` (which laws are empirical), `constants.ts`, `families.ts` (simple and fuller versions compared), `subjects.ts`,
   `readings.ts` (who read a batch a second time). `web/records.ts` gathers them.
 - Engine, all pure: `expr.ts` (formula language), `units.ts`, `dim.ts` and `dimensions.ts` (dimensions), `solve.ts` (rearranging and numeric

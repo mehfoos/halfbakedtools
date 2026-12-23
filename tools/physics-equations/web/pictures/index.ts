@@ -16,12 +16,15 @@ import { STRUCTURES } from "./structures.ts";
 import { BODY } from "./body.ts";
 import { NERVES } from "./nerves.ts";
 import { IMAGING } from "./imaging.ts";
+import { PLASMAS } from "./plasmas.ts";
+import { STARS } from "./stars.ts";
+import { SPACE } from "./space.ts";
 import { WAVES } from "./waves.ts";
 
 export const SETS: Record<string, Picture[]> = {
   mechanics: MECHANICS, waves: WAVES, heat: HEAT, electricity: ELECTRICITY, magnetism: MAGNETISM, optics: OPTICS, modern: MODERN,
   structures: STRUCTURES, "flow-heat": FLOW_HEAT, frames: FRAMES, analytical: ANALYTICAL,
-  body: BODY, nerves: NERVES, imaging: IMAGING,
+  body: BODY, nerves: NERVES, imaging: IMAGING, plasmas: PLASMAS, stars: STARS, space: SPACE,
   reactions: REACTIONS, solutions: SOLUTIONS, statistical: STATISTICAL,
 };
 export const PICTURES: Picture[] = Object.values(SETS).flat();

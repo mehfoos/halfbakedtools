@@ -31,4 +31,6 @@ export const EMPIRICAL_LAWS: Record<string, Empirical> = {
   "effusion-graham": { ref: "openstax-chem", where: "sections 9.4 and 9.5", text: "The source says that Graham formulated it in 1832 after studying how fast different gases escape. The kinetic theory of gases explained it later." },
   "muscle-force-length": { ref: "duarte-bmc", where: "Muscle modeling, introduction", text: "The source says that such models use freely chosen functions that reproduce experimental results. It calls them phenomenological, as opposed to models built on the mechanism inside the muscle." },
   "hill-force-velocity": { ref: "duarte-bmc", where: "Muscle modeling, introduction", text: "The source says that such models use freely chosen functions that reproduce experimental results. It calls them phenomenological, as opposed to models built on the mechanism inside the muscle." },
+  "mass-luminosity-relation": { ref: "openstax-astro", where: "section 18.2", text: "The source reads it off a graph of the measured masses and luminosities of stars, and calls it an observed relation." },
+  "stellar-mass-function-power-law": { ref: "brown-stellar", where: "chapter The Initial Mass Function", text: "The source gives an exponent that was fitted to measurements of the stars around the Sun." },
 };

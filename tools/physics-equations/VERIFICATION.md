@@ -367,3 +367,47 @@ reason given for the quick step of a real leg was not true. About 20 more points
 
 **Terms.** Read before use. OpenStax, Part One, Bois: CC BY-NC-SA 4.0. Messina: CC0. O'Reilly, Neuromatch, Duarte: CC BY 4.0. Larson, qMRLab and most software: MIT, BSD or Apache 2.0; some GPL, AGPL or CeCILL. No
 text, code or picture is copied.
+
+## Stars, space and plasmas (23 Dec 2026)
+
+**Typing and second reading.** 180 entries were typed by AI models from Weber's *Orbital Mechanics & Astrodynamics* (its state of July 2024, 8d7bb83; later versions were edited with
+AI agents and were not used), OpenStax *Astronomy 2e* (files of the book on GitHub), three sets of notes by E. Brown, Krumholz's *Notes on Star Formation*, the Particle Data Group's
+review and the documentation of PlasmaPy. Other AI models, which had not made them, read all of them against the sources and worked the formulas and examples out again.
+
+**One wrong formula, a mistake in the source.** PlasmaPy's `ion_sound_speed` (version 2024.10.0) divides the pressure of the electrons and of the ions by 1 + k²λ_D². Worked out by hand
+from the motion of the ions and Poisson's equation, only the part of the electrons is divided by it. Both agree for long waves, which is the form that a second source gives, so the
+entry now holds for long waves only and says why. Found by an AI model, checked by hand here, and not reported to PlasmaPy.
+
+**Other corrections, about 40.** The main ones: a pure tilt of an orbit needs a burn where the spacecraft moves neither towards nor away from the planet; the tide-raising lift is tiny, and the
+sideways part of the tidal force moves the water; the temperature behind a shock takes the mass per particle as unchanged; the virial theorem needs slow particles; the colour index uses
+fluxes compared with Vega; the Toomre mass is about twenty million solar masses near the Sun, not ten (this entry is held back).
+
+**Gaussian units.** Brown's graduate notes and Krumholz use them for electric and magnetic formulas. The entries are in SI, from a source that prints SI, and the note of the second source says so.
+
+**Second sources.** 175 entries, 57 sources, each read in its own files: Quarles's *Modern Astrophysics* (25), Krumholz (23), hapsira (21), MIT 8.01 (9), Brown's graduate notes (9), the *Magnetic Fusion Energy
+Formulary* (8), Astropy (8), and others. More than half of the sources are program code or its documentation. The 72 that were found last were checked once more by another AI model:
+every equation holds; 11 notes or places and 7 author names, titles or licences were corrected. Looser cases, each with a note on its page: the Jeans mass (a cube of a full Jeans length), the
+collision frequency, the critical density of a line (with an extra chance of escape), the escape time of light, the speed of a star from its planet, the relativistic Fermi energy (the last step
+is not printed), the surface temperature of a planet, the temperature behind a strong shock (single atoms only), the Toomre parameter.
+
+**Programs with recent AI help.** The current versions of galpy, EXOFASTv2 and some others carry commits by AI agents. The cited lines look long-standing, but their dates could not be checked in the copies used. For
+ExoJAX and pyRFU, versions from 2021 and 2023, before such commits, are cited.
+
+**Held back, 5** (no second source with open terms that states the relation was found): stability of the triangular Lagrange points, Bohm diffusion, accretion rate c_s³/G, level populations in a thin gas, the Toomre mass.
+
+**Units.** Solar mass (from GM☉ and the CODATA value of G), solar radius and solar luminosity (nominal values, IAU 2015 Resolution B3), arcsecond, arcminute and gauss were added; all 39 worked examples match.
+
+**Slips found in the sources,** none copied. Weber: the height of a geostationary orbit as 35,768 km where his numbers give 35,786; μ/h³ for μ²/h³ in the time on an ellipse; the equation for the
+points on the line called cubic. Brown: 3/(32π) for 3π/32 in the free-fall time; Ω = GM/a³ for Ω². Krumholz: a missing √2 in the Toomre parameter in chapter 10. PlasmaPy: the text of `plasma_frequency` lacks the
+square on the charge. Particle Data Group: λ_p = c/ω_p with a number, 33 µm, that belongs to 2πc/ω_p. Quarles: a stray ρ in the radius of a white dwarf.
+
+**Empirical laws.** Two more: the mass-luminosity relation and the power law for the masses of new stars, so 30.
+
+**Drawings, 97** (32 on spaceflight and planets, 27 on starlight and stars, 38 on gas clouds, galaxies and plasmas; 35 of them moving), on 150 of the 175 equations. Made by AI models and checked by others that had not
+made them. Two errors: the angle of flight on an orbit was marked for a quarter of the time only; "more than 46 per cent" should have been "almost". About 20 more points on conditions, labels and values. All were
+corrected. The curve of white dwarf sizes is our own numerical solution of Chandrasekhar's equation; two independent solutions agree to 0.1 per cent. Tests compare the main numbers with the formulas.
+
+**Not checked.** No astronomer, plasma physicist or other person has checked these entries or drawings.
+
+**Terms.** Read before use. OpenStax, Brown, Zingale: CC BY-NC-SA 4.0. Weber: CC BY-SA 4.0. Krumholz: CC0. Quarles, Rose: CC BY 4.0. Software: MIT, BSD, Apache 2.0, GPL or LGPL. Merino's notes name CC BY-SA in words and
+CC BY-NC-SA in the link; the stricter one is taken. Particle Data Group: CC BY 4.0, as its 2024 edition says; the articles of the 2026 edition print no statement of their own. No text, code or picture is copied.

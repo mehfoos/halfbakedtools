@@ -142,6 +142,7 @@ export const QUANTITIES_ELECTRIC: Quantity[] = [
     otherSymbols: [],
     refValues: [
       { label: "Free electrons in copper", value: 8.34e28, unit: "1/m^3", ref: "openstax-up2", where: "Section 9.2, worked example \"Calculating Drift Velocity in a Common Wire\"" },
+      { label: "Thin outer gas of a giant molecular cloud (about)", value: 100, unit: "1/cm^3", ref: "krumholz-star-formation", where: "chapter Magnetic Fields and Magnetized Turbulence, section Observing Magnetic Fields" },
     ],
   },
   {

@@ -243,6 +243,9 @@ export const QUANTITIES_QUANTUM: Quantity[] = [
     otherSymbols: [],
     refValues: [
       { label: "Today's value", value: 70, unit: "km/s/Mpc", ref: "openstax-up3", where: "Section 11.6, after equation 11.12" },
+      { label: "Hubble constant, from the background radiation (±0.5)", value: 67.4, unit: "km/s/Mpc", ref: "pdg-2026", where: "chapter 22, section 22.2.2" },
+      { label: "Hubble constant, from pulsating stars and supernovae (±1.0)", value: 73.0, unit: "km/s/Mpc", ref: "pdg-2026", where: "chapter 22, section 22.2.2" },
+      { label: "Hubble constant, from the background radiation (±0.96)", value: 67.31, unit: "km/s/Mpc", ref: "openstax-astro", where: "Section 29.4, The Cosmic Microwave Background, list of properties of the universe" },
     ],
   },
   {

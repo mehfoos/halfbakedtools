@@ -41,6 +41,9 @@ const UNITS: Record<string, Def> = {
   // Conventional millimetre of mercury and centimetre of water, and the thermochemical calorie (exact by definition).
   mmHg: mk(dimDiv(NEWTON, dimPow(LEN, 2)), 13.5951 * 9.80665, "mmHg", false), cmH2O: mk(dimDiv(NEWTON, dimPow(LEN, 2)), 98.0665, "cmH₂O", false), cal: mk(JOULE, 4.184, "cal", true),
   atm: mk(dimDiv(NEWTON, dimPow(LEN, 2)), 101325, "atm", false), au: mk(LEN, 149597870700, "au", false),
+  // Sun: the nominal radius and luminosity of IAU 2015 Resolution B3 (exact); its mass is the nominal GM of that resolution divided by the CODATA 2022 value of G.
+  Rsun: mk(LEN, 6.957e8, "R☉", false), Lsun: mk(WATT, 3.828e26, "L☉", false), Msun: mk(MASS, 1.3271244e20 / 6.6743e-11, "M☉", false),
+  arcsec: mk(DIMLESS, Math.PI / 648000, "″", true), arcmin: mk(DIMLESS, Math.PI / 10800, "′", false), gauss: mk(dimDiv(WEBER, dimPow(LEN, 2)), 1e-4, "G", false),
 };
 
 const PREFIXES: Record<string, [number, string]> = {

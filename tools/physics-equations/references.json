@@ -692,12 +692,12 @@
     {
       "id": "pdg-2026",
       "pre": "Particle Data Group,",
-      "title": "Review of Particle Physics, 2026 edition: reviews on kinematics, particle detectors and Big-Bang cosmology",
+      "title": "Review of Particle Physics, 2026 edition: reviews on kinematics, particle detectors, accelerators and Big-Bang cosmology",
       "style": "italic",
       "post": "Berkeley, CA, USA: Lawrence Berkeley National Laboratory, 2026.",
       "url": "https://pdg.lbl.gov/2026/reviews/contents_sports.html",
-      "licence": "CC BY 4.0 for its data (https://pdgapi.lbl.gov/doc/about.html). No licence is stated on the review articles",
-      "usedFor": "Second source: accelerators and cosmology",
+      "licence": "CC BY 4.0, as stated in the 2024 edition of the Review (Phys. Rev. D 110, 030001) for all content unless marked otherwise. The articles of the 2026 edition print no statement of their own",
+      "usedFor": "Formulas for the growth of the universe and the plasma frequency. Also second source: accelerators and cosmology",
       "accessed": "2026-12-22",
       "ownerCopy": [
         {
@@ -2341,6 +2341,822 @@
       "ownerCopy": [
         {
           "file": "crowell_light-and-matter.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "openstax-astro",
+      "pre": "A. Fraknoi, D. Morrison and S. Wolff,",
+      "title": "Astronomy 2e",
+      "style": "italic",
+      "post": "Houston, TX, USA: OpenStax, Mar. 9, 2022, read in its source files at version dff6acf.",
+      "url": "https://openstax.org/books/astronomy-2e/pages/1-introduction",
+      "licence": "CC BY-NC-SA 4.0 (as stated by OpenStax). Access for free at https://openstax.org/books/astronomy-2e/pages/1-introduction",
+      "usedFor": "Formulas for the sky, the planets, the stars and the universe, worked examples and common values",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "openstax_astronomy-2e.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "brown-stars",
+      "pre": "E. Brown,",
+      "title": "Stars",
+      "style": "italic",
+      "post": "Open Astrophysics Bookshelf, Michigan State University, undergraduate notes, source files at version e6e42a5, 2025.",
+      "url": "https://github.com/Open-Astrophysics-Bookshelf/intro-stellar-physics",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Formulas for starlight and the inside of stars",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "brown_intro-stellar-physics_e6e42a5.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "brown-stellar",
+      "pre": "E. Brown,",
+      "title": "Stellar Astrophysics",
+      "style": "italic",
+      "post": "Open Astrophysics Bookshelf, Michigan State University, graduate notes, source files at version afecac2, 2025.",
+      "url": "https://github.com/Open-Astrophysics-Bookshelf/stellar-physics-notes",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Formulas for stars, nuclear reactions and plasmas",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "brown_stellar-physics-notes_afecac2.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "brown-planets",
+      "pre": "E. Brown,",
+      "title": "Introductory Topics in Astronomy: Planets and Telescopes",
+      "style": "italic",
+      "post": "Open Astrophysics Bookshelf, Michigan State University, source files at version 04ab000, 2023.",
+      "url": "https://github.com/Open-Astrophysics-Bookshelf/introductory-topics",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Formulas for telescopes, planets and planets of other stars",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "brown_introductory-topics_04ab000.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "krumholz-star-formation",
+      "pre": "M. R. Krumholz,",
+      "title": "Notes on Star Formation",
+      "style": "italic",
+      "post": "Open Astrophysics Bookshelf, source files at version 2bc4d08, 2024.",
+      "url": "https://github.com/Open-Astrophysics-Bookshelf/star_formation_notes",
+      "licence": "CC0 1.0 (no rights reserved)",
+      "usedFor": "Formulas for gas clouds, star formation and magnetised gas",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "krumholz_star-formation-notes_2bc4d08.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "weber-orbital",
+      "pre": "B. Weber,",
+      "title": "Orbital Mechanics & Astrodynamics",
+      "style": "italic",
+      "post": "online textbook, source files at version 8d7bb83, July 2024.",
+      "url": "https://github.com/bryanwweber/orbital-mechanics-notes",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "Formulas for orbits and spaceflight, and worked examples",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "weber_orbital-mechanics-notes_8d7bb83.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "plasmapy",
+      "pre": "PlasmaPy Community,",
+      "title": "PlasmaPy",
+      "style": "italic",
+      "post": "Python package, version 2024.10.0, source files and documentation.",
+      "url": "https://github.com/PlasmaPy/PlasmaPy",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Formulas for plasmas",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "plasmapy_2024-10-0.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "rebound",
+      "pre": "H. Rein and S.-F. Liu,",
+      "title": "REBOUND",
+      "style": "italic",
+      "post": "computer program, source files at version 3a0b4e9.",
+      "url": "https://github.com/hannorein/rebound",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: the mass that sets an orbit",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "rebound_3a0b4e9.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "hapsira",
+      "pre": "S. M. Ernst, J. L. Cano Rodríguez and contributors,",
+      "title": "hapsira, astrodynamics in Python (successor of poliastro)",
+      "style": "italic",
+      "post": "computer program and its documentation, 2024, source files at version 5d25e62.",
+      "url": "https://github.com/pleiszenburg/hapsira",
+      "licence": "MIT",
+      "usedFor": "Second source: orbits and spaceflight",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "hapsira_5d25e62.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "skyfield",
+      "pre": "B. Rhodes,",
+      "title": "Skyfield",
+      "style": "italic",
+      "post": "computer program, source files at version 31a6ed7.",
+      "url": "https://github.com/skyfielders/python-skyfield",
+      "licence": "MIT",
+      "usedFor": "Second source: orbits and the shape of Earth",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "skyfield_31a6ed7.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "sixte",
+      "pre": "C. Schmid, J. Wilms et al.,",
+      "title": "SIXTE, simulation of X-ray telescopes",
+      "style": "italic",
+      "post": "computer program, source files at version 575fe09.",
+      "url": "https://github.com/thdauser/sixte",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: the velocity on an orbit",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "sixte_575fe09.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "batman",
+      "pre": "L. Kreidberg,",
+      "title": "batman, transit light curves of planets of other stars",
+      "style": "italic",
+      "post": "computer program, source files at version 3c69c43.",
+      "url": "https://github.com/lkreidberg/batman",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: transits of planets",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "batman_3c69c43.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tudat",
+      "pre": "Delft University of Technology,",
+      "title": "Tudat, TU Delft Astrodynamics Toolbox",
+      "style": "italic",
+      "post": "computer program, source files at version 02dbcb3.",
+      "url": "https://github.com/Tudat/tudat",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: leaving a planet",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tudat_02dbcb3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "merino-space",
+      "pre": "M. Merino,",
+      "title": "The Conquest of Space: Space Exploration and Rocket Science, class notes",
+      "style": "italic",
+      "post": "Universidad Carlos III de Madrid, 2018, source files at version 849c8e5.",
+      "url": "https://github.com/uc3m-aerospace/conquest-of-space-notes",
+      "licence": "CC BY-SA 4.0 by its text, CC BY-NC-SA 4.0 by its link: we keep to the stricter one",
+      "usedFor": "Second source: rockets",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "merino-space_849c8e5.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "openmdao",
+      "pre": "OpenMDAO team, NASA Glenn Research Center,",
+      "title": "OpenMDAO",
+      "style": "italic",
+      "post": "documentation of a computer program, source files at version b5aa436.",
+      "url": "https://github.com/OpenMDAO/OpenMDAO",
+      "licence": "Apache-2.0",
+      "usedFor": "Second source: a change of orbital plane",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "openmdao_b5aa436.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "orbiter",
+      "pre": "M. Schweiger,",
+      "title": "Orbiter User Manual",
+      "style": "italic",
+      "post": "manual of a spaceflight simulator, source files at version 1f4bde6.",
+      "url": "https://github.com/orbitersim/orbiter",
+      "licence": "MIT",
+      "usedFor": "Second source: the direction of launch",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "orbiter_1f4bde6.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pyastronomy",
+      "pre": "S. Czesla et al.,",
+      "title": "PyAstronomy",
+      "style": "italic",
+      "post": "computer program, source files at version c0bbc3b.",
+      "url": "https://github.com/sczesla/PyAstronomy",
+      "licence": "MIT",
+      "usedFor": "Second source: planets of other stars",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "pyastronomy_c0bbc3b.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "rose-climate",
+      "pre": "B. E. J. Rose,",
+      "title": "The Climate Laboratory",
+      "style": "italic",
+      "post": "University at Albany, online textbook, source files at version d15613b.",
+      "url": "https://github.com/brian-rose/ClimateLaboratoryBook",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: the surface temperature of a planet",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "rose-climate_d15613b.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "longmantide",
+      "pre": "J. R. Leeman,",
+      "title": "LongmanTide",
+      "style": "italic",
+      "post": "computer program, source files at version d56221d.",
+      "url": "https://github.com/jrleeman/LongmanTide",
+      "licence": "MIT",
+      "usedFor": "Second source: tides",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "longmantide_d56221d.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "murray-dermott-action",
+      "pre": "D. A. Acosta,",
+      "title": "murray-dermott-action, Chapter 3: The Restricted Three Body Problem",
+      "style": "italic",
+      "post": "notebook of the SEAP group, Universidad de Antioquia, 2023, source files at version a45b217.",
+      "url": "https://github.com/seap-udea/murray-dermott-action",
+      "licence": "MIT",
+      "usedFor": "Second source: the Hill radius",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "murray-dermott-action_a45b217.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "exoplanet-code",
+      "pre": "D. Foreman-Mackey et al.,",
+      "title": "exoplanet",
+      "style": "italic",
+      "post": "computer program, source files at version 6161d2b.",
+      "url": "https://github.com/exoplanet-dev/exoplanet",
+      "licence": "MIT",
+      "usedFor": "Second source: the motion of a star with a planet",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "exoplanet-code_6161d2b.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "exofast",
+      "pre": "J. Eastman,",
+      "title": "EXOFASTv2",
+      "style": "italic",
+      "post": "computer program, source files at version 9c74786.",
+      "url": "https://github.com/jdeast/EXOFASTv2",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: the mass of a planet from the motion of its star",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "exofast_9c74786.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "galpy",
+      "pre": "J. Bovy,",
+      "title": "galpy, a package for galactic dynamics",
+      "style": "italic",
+      "post": "computer program, source files at version 23bc76d.",
+      "url": "https://github.com/jobovy/galpy",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: the shape of an orbit",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "galpy_23bc76d.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "quarles-stars",
+      "pre": "B. Quarles,",
+      "title": "ASTR4410: Modern Astrophysics",
+      "style": "italic",
+      "post": "lecture notes, 14 May 2024, source files at version 72a8925.",
+      "url": "https://github.com/saturnaxis/ModernAstro",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: starlight, the inside of stars and gas clouds",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "quarles-stars_72a8925.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "astropy",
+      "pre": "Astropy Collaboration,",
+      "title": "Astropy",
+      "style": "italic",
+      "post": "computer program, source files at version 859c5de.",
+      "url": "https://github.com/astropy/astropy",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: starlight and the growth of the universe",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "astropy_859c5de.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ccd-guide",
+      "pre": "M. Craig and L. Chambers,",
+      "title": "A guide to CCD data reduction and stellar photometry using astropy and affiliated packages",
+      "style": "italic",
+      "post": "guide of the Astropy project, source files at version 8036850.",
+      "url": "https://github.com/mwcraig/ccd-reduction-and-photometry-guide",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: the noise of counting photons",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "ccd-guide_8036850.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "blanton-exex",
+      "pre": "M. R. Blanton,",
+      "title": "Extragalactic Astrophysics, course notes and exercises",
+      "style": "italic",
+      "post": "New York University, source files at version bec68f2.",
+      "url": "https://github.com/blanton144/exex",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: mass and luminosity of stars",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "blanton-exex_bec68f2.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "agol-fabrycky",
+      "pre": "E. Agol and D. C. Fabrycky,",
+      "title": "Transit Timing and Duration Variations for the Discovery and Characterization of Exoplanets",
+      "style": "italic",
+      "post": "chapter for the Handbook of Exoplanets, source files at version 9206627.",
+      "url": "https://github.com/ericagol/TTV_review",
+      "licence": "MIT",
+      "usedFor": "Second source: the dynamical time of a star",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "agol-fabrycky_9206627.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mesa",
+      "pre": "B. Paxton et al.,",
+      "title": "MESA, Modules for Experiments in Stellar Astrophysics",
+      "style": "italic",
+      "post": "computer program, source files at version 00854a6.",
+      "url": "https://github.com/MESAHub/mesa",
+      "licence": "LGPL-3.0",
+      "usedFor": "Second source: the lifetime of a star",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "mesa_00854a6.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "blanton-radiative",
+      "pre": "M. R. Blanton,",
+      "title": "Radiative Processes, exercises and answers",
+      "style": "italic",
+      "post": "New York University, source files at version 85c27b4.",
+      "url": "https://github.com/blanton144/radiative",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: the push of light on a gas",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "blanton-radiative_85c27b4.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "baldini-astropart",
+      "pre": "L. Baldini,",
+      "title": "Astroparticle Physics: Lecture Notes",
+      "style": "italic",
+      "post": "lecture notes, source files at version 1920c29.",
+      "url": "https://github.com/lucabaldini/astropart",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: fusion in stars",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "baldini-astropart_1920c29.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "rubilar-rg",
+      "pre": "G. Rubilar,",
+      "title": "Relatividad General",
+      "style": "italic",
+      "post": "Universidad de Concepción, course notes in Spanish, source files at version 97c3fc9.",
+      "url": "https://github.com/gfrubi/RG",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: white dwarfs",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "rubilar-rg_97c3fc9.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "vpic",
+      "pre": "A. G. Seaton and S. V. Luedtke,",
+      "title": "Units in VPIC",
+      "style": "italic",
+      "post": "documentation of a computer program, Los Alamos National Laboratory, 2020, source files at version 5d1aa3c.",
+      "url": "https://github.com/lanl/vpic",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: plasmas",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "vpic_5d1aa3c.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mfe-formulary",
+      "pre": "Z. S. Hartwig and Y. A. Podpaly,",
+      "title": "The Magnetic Fusion Energy Formulary",
+      "style": "italic",
+      "post": "revision of June 2016, source files at version 948d0f5.",
+      "url": "https://github.com/MFEFormulary/MFEFormulary",
+      "licence": "CC BY-SA 4.0 for the book, GPL-3.0 for its source files",
+      "usedFor": "Second source: plasmas",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "mfe-formulary_948d0f5.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "jaxrts",
+      "pre": "J. Lütgert, S. Schumacher et al.,",
+      "title": "jaxrts, X-ray Thomson scattering spectra from dense plasmas",
+      "style": "italic",
+      "post": "computer program, source files at version 867eb22.",
+      "url": "https://github.com/JaXRTS/jaxrts",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: dense plasmas",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "jaxrts_867eb22.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pyrfu",
+      "pre": "L. Richard,",
+      "title": "pyRFU",
+      "style": "italic",
+      "post": "computer program, version of 7 June 2023, source files at version 9f3aa0a.",
+      "url": "https://github.com/louis-richard/irfu-python",
+      "licence": "MIT",
+      "usedFor": "Second source: the speed of a plasma",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "pyrfu_9f3aa0a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nemo",
+      "pre": "S. Foster and P. Teuben,",
+      "title": "NEMO Stellar Dynamics Toolbox, manual page snapvratio",
+      "style": "italic",
+      "post": "manual page of 31 July 1997, source files at version ff3d3ef.",
+      "url": "https://github.com/teuben/nemo",
+      "licence": "GPL-2.0",
+      "usedFor": "Second source: the virial ratio",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "nemo_ff3d3ef.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cogsworth",
+      "pre": "T. Wagg et al.,",
+      "title": "cogsworth, stars and binaries in galaxies",
+      "style": "italic",
+      "post": "computer program, source files at version 59ebfac.",
+      "url": "https://github.com/TomWagg/cogsworth",
+      "licence": "MIT",
+      "usedFor": "Second source: the virial parameter of a cloud",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "cogsworth_59ebfac.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cloudy",
+      "pre": "G. J. Ferland et al.,",
+      "title": "Hazy, the documentation of Cloudy, part 2",
+      "style": "italic",
+      "post": "release C23, 2023, read in a copy on GitHub; the home of the program is https://www.nublado.org, source files at version 22d7a8a.",
+      "url": "https://github.com/hanyk/cloudy",
+      "licence": "BSD-style licence of the documentation",
+      "usedFor": "Second source: the critical density of a spectral line",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "cloudy_22d7a8a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "dustpy",
+      "pre": "S. M. Stammler and T. Birnstiel,",
+      "title": "DustPy, dust in discs around young stars",
+      "style": "italic",
+      "post": "computer program, source files at version 23dfa5e.",
+      "url": "https://github.com/stammler/dustpy",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: friction in a gas disc",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "dustpy_23dfa5e.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "swift",
+      "pre": "F. Huško, M. Schaller et al.,",
+      "title": "SWIFT, documentation: AGN spin and jet model",
+      "style": "italic",
+      "post": "page of 1 April 2022, source files at version 9da96ad.",
+      "url": "https://github.com/SWIFTSIM/SWIFT",
+      "licence": "LGPL-3.0",
+      "usedFor": "Second source: the flow of gas through a disc",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "swift_9da96ad.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "zingale-hydro",
+      "pre": "M. Zingale,",
+      "title": "Introduction to Computational Astrophysical Hydrodynamics",
+      "style": "italic",
+      "post": "Open Astrophysics Bookshelf, source files at version 2d00145.",
+      "url": "https://github.com/Open-Astrophysics-Bookshelf/numerical_exercises",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Second source: shock waves",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "zingale-hydro_2d00145.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "snrmodels",
+      "pre": "D. Leahy, B. Lawton and J. Williams,",
+      "title": "SNRmodels, supernova remnant models",
+      "style": "italic",
+      "post": "computer program, source files at version 8b62ef7.",
+      "url": "https://github.com/denisleahy/SNRmodels",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: the temperature behind a shock wave",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "snrmodels_8b62ef7.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "exojax",
+      "pre": "H. Kawahara et al.,",
+      "title": "ExoJAX",
+      "style": "italic",
+      "post": "computer program, version of 25 February 2021, source files at version f038125.",
+      "url": "https://github.com/HajimeKawahara/exojax",
+      "licence": "MIT",
+      "usedFor": "Second source: the width of a spectral line",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "exojax_f038125.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ccl",
+      "pre": "LSST Dark Energy Science Collaboration,",
+      "title": "CCL, Core Cosmology Library",
+      "style": "italic",
+      "post": "computer program, source files at version ceed9b9.",
+      "url": "https://github.com/LSSTDESC/CCL",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: distances and expansion of the universe",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "ccl_ceed9b9.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "einsteinpy",
+      "pre": "EinsteinPy Project,",
+      "title": "EinsteinPy",
+      "style": "italic",
+      "post": "computer program, source files at version 104bbde.",
+      "url": "https://github.com/einsteinpy/einsteinpy",
+      "licence": "MIT",
+      "usedFor": "Second source: the growth of the early universe",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "einsteinpy_104bbde.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "gudmundsson-cosmology",
+      "pre": "J. E. Gudmundsson,",
+      "title": "Lecture notes for FK5024, astrophysics and cosmology",
+      "style": "italic",
+      "post": "Stockholm University, 2020, source files at version 84bc612.",
+      "url": "https://github.com/jegudmunds/FK5024",
+      "licence": "MIT",
+      "usedFor": "Second source: the deceleration parameter",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "gudmundsson-cosmology_84bc612.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "diskpy",
+      "pre": "I. Backus and D. Fleming,",
+      "title": "diskpy, routines for discs around young stars",
+      "style": "italic",
+      "post": "computer program, source files at version 3b0f4fd.",
+      "url": "https://github.com/ibackus/diskpy",
+      "licence": "MIT",
+      "usedFor": "Second source: the stability of a gas disc",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "diskpy_3b0f4fd.zip",
           "pending": true
         }
       ]

@@ -46,6 +46,8 @@ export const QUANTITIES_WAVES: Quantity[] = [
       { label: "Lowest sound that people can hear (20 Hz), in air at 30.0 °C", value: 17, unit: "m", ref: "openstax-up1", where: "Section 17.2, worked example \"Calculating Wavelengths\"" },
       { label: "Highest sound that people can hear (20 000 Hz), in air at 30.0 °C", value: 1.7, unit: "cm", ref: "openstax-up1", where: "Section 17.2, worked example \"Calculating Wavelengths\"" },
       { label: "Red laser light, in air", value: 633.00, unit: "nm", ref: "openstax-up1", where: "Chapter 16, Additional Problems (light entering glass)" },
+      { label: "Centre of the blue filter B used in astronomy", value: 445, unit: "nm", ref: "brown-planets", where: "Chapter \"Light and Telescopes\", table of filters" },
+      { label: "Centre of the visual filter V used in astronomy", value: 551, unit: "nm", ref: "brown-planets", where: "Chapter \"Light and Telescopes\", table of filters" },
     ],
   },
   {
@@ -111,6 +113,10 @@ export const QUANTITIES_WAVES: Quantity[] = [
       { label: "Air for the usual speed of sound, 343 m/s", value: 20.0, unit: "degC", ref: "openstax-up1", where: "Section 17.2, text after equation 17.7" },
       { label: "Human body", value: 37.0, unit: "degC", ref: "openstax-up1", where: "Section 17.4, problem on ear canals" },
       { label: "Hottest air in the Sahara Desert", value: 56.0, unit: "degC", ref: "openstax-up1", where: "Section 17.2, problem on the Sahara Desert" },
+      { label: "Surface of the Sun", value: 5800, unit: "K", ref: "openstax-astro", where: "Section 22.1, table \"Comparing a Supergiant with the Sun\"" },
+      { label: "Surface of the supergiant star Betelgeuse", value: 3600, unit: "K", ref: "openstax-astro", where: "Section 22.1, table \"Comparing a Supergiant with the Sun\"" },
+      { label: "Centre of the Sun", value: 15000000.0, unit: "K", ref: "openstax-astro", where: "Section 22.1, table \"Comparing a Supergiant with the Sun\"" },
+      { label: "Background radiation that fills the universe today (±0.0006)", value: 2.7255, unit: "K", ref: "pdg-2026", where: "chapter 22, section 22.4.1" },
     ],
   },
   {

@@ -2,7 +2,7 @@
 import type { Quantity, UnitChoice } from "./types.ts";
 
 const C_LIGHT = 299792458; // m/s, exact (constants.ts)
-const LENGTH_UNITS: UnitChoice[] = ["m", "km", "cm", "mm", "um", "nm", "angstrom", "pm", "fm", "ly", "pc", "Mpc"];
+const LENGTH_UNITS: UnitChoice[] = ["m", "km", "cm", "mm", "um", "nm", "angstrom", "pm", "fm", "Rsun", "au", "ly", "pc", "Mpc"];
 const SPEED_UNITS: UnitChoice[] = ["m/s", "km/s", "km/h", "km/min", { label: "c", factor: C_LIGHT, note: "as a fraction of the speed of light" }];
 const ENERGY_UNITS: UnitChoice[] = ["J", "kJ", "MJ", "mJ", "uJ", "nJ", "eV", "keV", "MeV", "GeV"];
 
@@ -22,6 +22,10 @@ export const QUANTITIES: Quantity[] = [
     refValues: [
       { label: "Average radius of Earth", value: 6.37e6, unit: "m", ref: "openstax-up1", where: "Section 13.2 (\"about 6370 km\"); written as 6.37 × 10⁶ m in its examples" },
       { label: "Earth to Sun", value: 1.5e11, unit: "m", ref: "openstax-up1", where: "Section 13.3, worked example \"Escape from Earth\"" },
+      { label: "Average radius of Jupiter", value: 69900, unit: "km", ref: "brown-planets", where: "Constants and Units, table \"Planets of the solar system\"" },
+      { label: "Jupiter to Sun (semi-major axis)", value: 5.203, unit: "au", ref: "brown-planets", where: "Constants and Units, table \"Planets of the solar system\"" },
+      { label: "Radius of the Sun", value: 696000000.0, unit: "m", ref: "brown-stars", where: "Chapter \"Introduction: Our Sun\"" },
+      { label: "Radius of the supergiant star Betelgeuse", value: 500000000.0, unit: "km", ref: "openstax-astro", where: "Section 22.1, table \"Comparing a Supergiant with the Sun\"" },
     ],
   },
   {
@@ -32,6 +36,10 @@ export const QUANTITIES: Quantity[] = [
     refValues: [
       { label: "Time in which a nerve cell cannot fire again (absolute refractory period), about", value: 1, unit: "ms", ref: "barlow-part-one", where: "Cellular, Excitable Cells, \"Phases of the Action Potential\"" },
       { label: "Glucose spreading 1.0 cm through water", value: 75000.0, unit: "s", ref: "openstax-cp", where: "Section 12.7, worked example \"Calculating Diffusion: How Long Does Glucose Diffusion Take?\"" },
+      { label: "How long the Sun could shine by shrinking alone, about", value: 30000000.0, unit: "y", ref: "brown-stars", where: "Chapter \"Under Pressure\", \"The Kelvin-Helmholtz timescale\"" },
+      { label: "Lifetime of the Sun, about", value: 10000000000.0, unit: "y", ref: "openstax-astro", where: "Section 22.5, exercises" },
+      { label: "Age of the universe (±20 million years)", value: 13800000000.0, unit: "y", ref: "pdg-2026", where: "chapter 22, section 22.2.3" },
+      { label: "One turn of the Sun around the centre of the Galaxy (about)", value: 225000000.0, unit: "y", ref: "openstax-astro", where: "Section 25.3, The Mass of the Galaxy, Key Concepts and Summary" },
     ],
   },
   {
@@ -70,7 +78,7 @@ export const QUANTITIES: Quantity[] = [
     ],
   },
   {
-    id: "mass", name: "Mass", symbol: "m", si: "kg", units: ["kg", "g", "t", "u", { label: "MeV/c²", factor: 1.602176634e-13 / C_LIGHT ** 2, note: "the mass whose rest energy is 1 MeV" }],
+    id: "mass", name: "Mass", symbol: "m", si: "kg", units: ["kg", "g", "t", "Msun", "u", { label: "MeV/c²", factor: 1.602176634e-13 / C_LIGHT ** 2, note: "the mass whose rest energy is 1 MeV" }],
     plain: "How much matter an object has. It measures how hard the object is to speed up or slow down, and it is the same wherever the object is.",
     aka: ["inertia (what mass measures)"],
     otherSymbols: ["M for the mass of a large body such as a planet", "M_E for the mass of Earth"],
@@ -79,6 +87,9 @@ export const QUANTITIES: Quantity[] = [
       { label: "Moon", value: 7.36e22, unit: "kg", ref: "openstax-up1", where: "Appendix D, Astronomical Data" },
       { label: "Sun", value: 1.99e30, unit: "kg", ref: "openstax-up1", where: "Appendix D, Astronomical Data" },
       { label: "Electron", value: 9.1093837139e-31, unit: "kg", ref: "codata-2022", where: "Line \"electron mass\"" },
+      { label: "Jupiter", value: 1.9e+27, unit: "kg", ref: "brown-planets", where: "Constants and Units, table \"Planets of the solar system\"" },
+      { label: "Heavy, hot star of type B2", value: 9.8, unit: "Msun", ref: "brown-stars", where: "Chapter \"Under Pressure\", table \"Masses, radii, and luminosities for selected stellar types\"" },
+      { label: "Light, cool star of type M7", value: 0.12, unit: "Msun", ref: "brown-stars", where: "Chapter \"Under Pressure\", table \"Masses, radii, and luminosities for selected stellar types\"" },
     ],
   },
   {
@@ -114,10 +125,15 @@ export const QUANTITIES: Quantity[] = [
     plain: "Kinetic energy is the energy an object has because it is moving. Potential energy is energy stored in the position of objects that pull or push on each other.",
     aka: ["kinetic energy", "potential energy"],
     otherSymbols: ["K for kinetic energy", "U for potential energy"],
-    refValues: [],
+    refValues: [
+      { label: "Needed to take the electron from a hydrogen atom", value: 13.6, unit: "eV", ref: "brown-stellar", where: "Chapter \"The Equation of State\", table \"Selected ionization potentials and half-ionization temperatures\"" },
+      { label: "Needed to take the first electron from a helium atom", value: 24.6, unit: "eV", ref: "brown-stellar", where: "Chapter \"The Equation of State\", table \"Selected ionization potentials and half-ionization temperatures\"" },
+      { label: "Gamow energy of two protons", value: 0.489, unit: "MeV", ref: "brown-stars", where: "Chapter \"Burn\", table \"Parameters for non-resonant reactions\"" },
+      { label: "Gamow energy of a proton and a carbon nucleus", value: 32.5, unit: "MeV", ref: "brown-stars", where: "Chapter \"Burn\", table \"Parameters for non-resonant reactions\"" },
+    ],
   },
   {
-    id: "angle", name: "Angle", symbol: "theta", si: "rad", units: ["rad", "deg", "rev"],
+    id: "angle", name: "Angle", symbol: "theta", si: "rad", units: ["rad", "deg", "rev", "arcsec"],
     plain: "The opening between two directions. Formulas use radians; the calculator also takes degrees.",
     aka: [],
     otherSymbols: [],

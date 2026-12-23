@@ -49,6 +49,7 @@ export const SUBJECTS: Subject[] = [
       { id: "induction", name: "Induction" },
       { id: "alternating-current", name: "Oscillating and alternating currents" },
       { id: "electromagnetic-waves", name: "Maxwell's equations and electromagnetic waves" },
+      { id: "plasmas", name: "Plasmas" },
     ],
   },
   {
@@ -83,7 +84,6 @@ export const SUBJECTS: Subject[] = [
     topics: [
       { id: "nuclei", name: "Nuclei and radioactivity" },
       { id: "particles", name: "Particles and accelerators" },
-      { id: "cosmology", name: "Cosmology" },
     ],
   },
   {
@@ -111,6 +111,18 @@ export const SUBJECTS: Subject[] = [
       { id: "senses", name: "Eyes and ears" },
       { id: "medical-imaging", name: "Medical imaging" },
       { id: "radiation-body", name: "Radiation and the body" },
+    ],
+  },
+  {
+    id: "astronomy", name: "Astronomy and space", short: "Astronomy",
+    topics: [
+      { id: "spaceflight", name: "Orbits and spaceflight" },
+      { id: "planets", name: "Planets and their air" },
+      { id: "starlight", name: "Starlight and telescopes" },
+      { id: "stellar-interiors", name: "Inside stars" },
+      { id: "stellar-remnants", name: "Dead stars" },
+      { id: "star-formation", name: "Gas clouds and the birth of stars" },
+      { id: "cosmology", name: "The expanding universe" },
     ],
   },
   {

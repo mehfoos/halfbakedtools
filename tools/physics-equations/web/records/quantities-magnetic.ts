@@ -14,6 +14,7 @@ export const QUANTITIES_MAGNETIC: Quantity[] = [
       { label: "1 cm from a long wire that carries 2 A", value: 4e-5, unit: "T", ref: "openstax-up2", where: "Section 12.2, worked example \"Calculating Magnetic Field Due to Three Wires\"" },
       { label: "Electromagnetic wave with an electric field of 1000 V/m", value: 3.33e-6, unit: "T", ref: "openstax-up2", where: "Section 16.2, worked example \"Calculating B-Field Strength in an Electromagnetic Wave\"" },
       { label: "Weakest fields that a SQUID detector can sense", value: 1e-14, unit: "T", ref: "openstax-up2", where: "Section 9.6 (\"as low as\")" },
+      { label: "Molecular clouds, on large scales (typical)", value: 2e-09, unit: "T", ref: "krumholz-star-formation", where: "chapter Magnetic Fields and Magnetized Turbulence, section Observing Magnetic Fields (printed as 20 μG)" },
     ],
   },
   {

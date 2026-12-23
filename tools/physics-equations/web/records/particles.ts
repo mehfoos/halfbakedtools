@@ -86,7 +86,7 @@ export const PARTICLES: Entry[] = [
   },
   {
     id: "hubble-law", name: "Hubble's law", aka: [], kind: "law", form: "calculable",
-    subject: "nuclear", topic: "cosmology", level: 1,
+    subject: "astronomy", topic: "cosmology", level: 1,
     formula: "v = H_0*d",
     statement: "Galaxies move away from us, and a galaxy twice as far away moves away twice as fast. This is a sign that space itself is expanding.",
     symbols: {
@@ -110,7 +110,7 @@ export const PARTICLES: Entry[] = [
   },
   {
     id: "cosmological-metric", name: "Space-time metric of the universe", aka: ["cosmological space-time metric"], kind: "law", form: "statement",
-    subject: "nuclear", topic: "cosmology", level: 3,
+    subject: "astronomy", topic: "cosmology", level: 3,
     formula: "diff(s)^2 = c^2*diff(t)^2 - a^2*diff(Sigma)^2",
     statement: "A rule for measuring how far apart two nearby events are in space and time together. The scale factor in it says how much space has stretched: when it grows, the universe expands.",
     symbols: {
@@ -128,7 +128,7 @@ export const PARTICLES: Entry[] = [
   },
   {
     id: "friedmann-acceleration-equation", name: "Slowing or speeding up of the expansion", aka: ["Friedmann acceleration equation", "acceleration of the scale factor"], kind: "law", form: "statement",
-    subject: "nuclear", topic: "cosmology", level: 3,
+    subject: "astronomy", topic: "cosmology", level: 3,
     formula: "deriv2(a, t) = -(4*pi*G/3)*(rho + 3*p)*a",
     statement: "Matter and ordinary pressure slow down the expansion of the universe. Only a strongly negative pressure could make it speed up.",
     symbols: {
@@ -146,7 +146,7 @@ export const PARTICLES: Entry[] = [
   },
   {
     id: "early-universe-temperature", name: "Temperature and particle energy in the early universe", aka: ["average thermal energy of a particle"], kind: "derived", form: "calculable",
-    subject: "nuclear", topic: "cosmology", level: 1,
+    subject: "astronomy", topic: "cosmology", level: 1,
     formula: "E = k_B*T",
     statement: "The hotter the universe was, the more energy each particle had. This turns a temperature in the early universe into the energy of its particles, and shows how hot it was when particles of a given kind could form.",
     symbols: {

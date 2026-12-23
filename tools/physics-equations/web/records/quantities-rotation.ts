@@ -154,6 +154,10 @@ export const QUANTITIES_ROTATION: Quantity[] = [
     refValues: [
       { label: "Circle", value: 0, unit: "", ref: "openstax-up1", where: "Section 13.5, text after equation 13.10" },
       { label: "Parabola", value: 1, unit: "", ref: "openstax-up1", where: "Section 13.5, text after equation 13.10" },
+      { label: "Orbit of Venus", value: 0.01, unit: "", ref: "openstax-astro", where: "Section 3.4, table \"Orbital Data for the Planets\"" },
+      { label: "Orbit of Earth", value: 0.02, unit: "", ref: "openstax-astro", where: "Section 3.4, table \"Orbital Data for the Planets\"" },
+      { label: "Orbit of Mars", value: 0.09, unit: "", ref: "openstax-astro", where: "Section 3.4, table \"Orbital Data for the Planets\"" },
+      { label: "Orbit of Mercury", value: 0.21, unit: "", ref: "openstax-astro", where: "Section 3.4, table \"Orbital Data for the Planets\"" },
     ],
   },
 ];

@@ -10,6 +10,9 @@ import * as so from "./pictures/solutions.ts";
 import * as st from "./pictures/statistical.ts";
 import * as bo from "./pictures/body.ts";
 import * as ne from "./pictures/nerves.ts";
+import * as sp from "./pictures/space.ts";
+import * as sa from "./pictures/stars.ts";
+import * as pl from "./pictures/plasmas.ts";
 import * as im from "./pictures/imaging.ts";
 import * as flow from "./pictures/flow-heat.ts";
 import * as fr from "./pictures/frames.ts";
@@ -190,4 +193,50 @@ test("the drawings of the senses and of medical imaging follow their formulas", 
   // With the field along z, dM/dt = γM × B turns the magnetisation clockwise as seen with the field pointing at you.
   assert.ok(im.turning(0.1, 4, 1)[1] < 0);
   near(im.surplus(1.5), 9.9, 0.05);
+});
+test("the drawings of spaceflight and planets follow their formulas", () => {
+  const D = Math.PI / 180;
+  near(sp.ENDS.rp * sp.ENDS.vp, sp.ENDS.ra * sp.ENDS.va); // the same angular momentum at both ends
+  near(sp.eccentric(1, 0.6) - 0.6 * Math.sin(sp.eccentric(1, 0.6)), 1, 1e-6); // Kepler's equation
+  near(1.6 * Math.sinh(sp.hyperbolic(1, 1.6)) - sp.hyperbolic(1, 1.6), 1, 1e-6);
+  near(sp.GEO.ratio, 6.611, 1e-3);
+  for (const { v, e } of sp.FAST) near(e, 1 + 0.2 * v * v);
+  near(sp.SPARE, 0.458, 1e-3);
+  near(sp.coast(1e9, sp.SPARE), sp.SPARE, 1e-6);
+  near(sp.BURNS[1]!.burnt, 0.5);
+  near(Math.cos(sp.LAUNCH.tilt[1]! * D), Math.cos(sp.LAUNCH.lat * D) * Math.sin(45 * D));
+  near(1 / sp.LAPS.syn, 1 / sp.LAPS.Ti - 1 / sp.LAPS.Tf);
+  near(sp.APSE[1]!.rate, 0);
+  near(sp.lift(Math.PI / 2), 2);
+  near(sp.lift(0), -1);
+});
+test("the drawings of starlight and stars follow their formulas", () => {
+  near(sa.fainter(5), 0.01);
+  for (const { d, mod } of sa.FAR) near(10 ** ((mod + 5) / 5), d);
+  for (const { M, L, life } of sa.BURNERS) near(life, (10 * M) / L);
+  near(sa.depth(sa.placeOf(1)), 1);
+  near(sa.passed(0, 1), 1 - Math.exp(-1));
+  near(sa.peak ** 3, (sa.PROTONS.EG * sa.PROTONS.kT ** 2) / 4);
+  for (const off of [-0.5, 0.5]) assert.ok(sa.common(sa.peak) * sa.tunnel(sa.peak) > sa.common(sa.peak + off) * sa.tunnel(sa.peak + off));
+  near(sa.laneEmden(3).edge, 6.897, 0.01);
+  near(sa.laneEmden(1).edge, Math.PI, 0.01);
+  near(sa.dwarf(2).M, 0.817, 0.002); // solar masses, for two mass units per electron
+  near(sa.dwarf(2).R, 7068, 15); // km
+  // Saha: the share x of ionised hydrogen obeys x/(1 − x) = (1/n_e)(2πm_e kT/h²)^(3/2) e^(−E/kT).
+  const T = 9000, k = 1.380649e-23, x = sa.ionised(T, 1e19);
+  near(Math.log(x / (1 - x)) / Math.log(((2 * Math.PI * 9.1093837e-31 * k * T) / 6.62607015e-34 ** 2) ** 1.5 * Math.exp((-13.6 * 1.602176634e-19) / (k * T)) / 1e19), 1, 0.01);
+});
+test("the drawings of gas clouds, galaxies and plasmas follow their formulas", () => {
+  near(pl.SWING[1]!.w / pl.SWING[0]!.w, Math.sqrt(pl.SWING[1]!.n / pl.SWING[0]!.n));
+  near((4 / 3) * Math.PI * pl.SPACING ** 3, 1);
+  for (const { gas, field } of pl.SIDES) near(gas + field, 1);
+  for (const { count, turn2 } of pl.RINGS) near(count * turn2, 3);
+  for (const { l, w2 } of pl.RIPPLES) near(w2, 1 / l ** 2 - 1);
+  near(pl.SQUEEZED, 4);
+  near((pl.BUBBLES[0]!.r / pl.BUBBLES[1]!.r) ** 3 * pl.BUBBLES[0]!.d ** 2, pl.BUBBLES[1]!.d ** 2);
+  near(pl.bandWidth(1000, 1) / pl.TRIP.start, 1.33, 0.01);
+  near(pl.discRipple(1, 1), 0);
+  near(pl.comoving(0.01), 0.01, 1e-4);
+  // E up the page and B out of it: E × B points to the right, for both signs of the charge.
+  for (const side of [1, -1]) assert.ok(pl.cycloid(100, 3, side)[0] > 0);
 });
