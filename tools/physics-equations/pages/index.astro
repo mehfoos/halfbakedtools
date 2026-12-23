@@ -1,5 +1,6 @@
 ---
-// Contents: every equation as a card, grouped from fundamentals outward, by subject, by level or by quantity.
+// Contents: every equation as a card, grouped from fundamentals outward, by subject, by level or by quantity; and the search by
+// what the visitor wants and has.
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
 import "katex/dist/katex.min.css";
@@ -7,6 +8,7 @@ import "../web/style.css";
 import { ENTRIES, QUANTITIES, SUBJECTS, LEVELS } from "../web/records.ts";
 import { depthOf, labelOfUnit, parentsOf } from "../web/model.ts";
 import { esc } from "../web/format.ts";
+import { findData } from "../web/finddata.ts";
 import { analyse, dimKey, isPlain, sameDimension } from "../web/dimensions.ts";
 import { C, E, NOT_THE_SAME, Q, card, dimHtml, entriesUsing, json, quantityUrl, stepName, symHtml, toolUrl } from "../web/render.ts";
 
@@ -59,8 +61,24 @@ const subjectList = subjects.length > 1 ? `${subjects.slice(0, -1).join(", ")} a
   <Caveat kind="alpha">Still growing. {readTwice === ENTRIES.length ? "Every entry has" : `${readTwice} of the ${ENTRIES.length} entries have`} been read against its source twice, the second time by an AI model. {compared === ENTRIES.length ? "Every one is" : `${compared} are`} also confirmed by a second, independent source. Each page lists its own checks.</Caveat>
   <p><a class="button pe-maplink" href={`${toolUrl}map/`}>Explore the map of how they connect</a></p>
   <div id="pe-tools" hidden>
+    <div class="pe-find" id="pe-find" role="search" aria-label="Find an equation by its quantities">
+      {[["want", "I want to find", "for example time"], ["have", "I have (optional)", "for example starting temperature"]].map(([field, label, hint]) => (
+        <div class="pe-findbox" data-field={field}>
+          <label for={`pe-${field}`}>{label}</label>
+          <div class="pe-chips"></div>
+          <div class="pe-entry">
+            <input type="text" id={`pe-${field}`} role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls={`pe-${field}-list`} autocomplete="off" autocapitalize="none" spellcheck="false" placeholder={hint}>
+            <ul role="listbox" id={`pe-${field}-list`} aria-label={label} hidden></ul>
+          </div>
+        </div>
+      ))}
+      <div class="pe-find-foot" hidden>
+        <label class="pe-check"><input type="checkbox" data-near checked> Count near matches, such as length for distance</label>
+        <button type="button" class="link" data-clear>Clear</button>
+      </div>
+    </div>
     <label class="pe-search">Search by name or quantity <input type="search" id="pe-search" autocomplete="off" placeholder="for example escape, momentum or mass"></label>
-    <div class="pe-orderbar" role="group" aria-label="Order of the contents">
+    <div class="pe-orderbar" id="pe-order" role="group" aria-label="Order of the contents">
       <span class="muted">Order:</span>
       {orders.map(([id, label]) => <button type="button" class:list={["pe-seg", { on: id === "fundamentals" }]} data-order={id} aria-pressed={id === "fundamentals" ? "true" : "false"}>{label}</button>)}
     </div>
@@ -76,10 +94,12 @@ const subjectList = subjects.length > 1 ? `${subjects.slice(0, -1).join(", ")} a
     ))}
   </div>
   <script is:inline type="application/json" id="pe-groups" set:html={json(orderData)} />
+  <script is:inline type="application/json" id="pe-find-data" set:html={json(findData())} />
 </ToolLayout>
 
 <script>
-  // Regroups the cards already in the page, filters them by the search box and keeps the order in the address.
+  // Regroups the cards already in the page, filters them by the search boxes and keeps the choices in the address.
+  import { startFind } from "../web/find-page.ts";
   type Group = { key: string; title: string; text?: string };
   const data = JSON.parse(document.getElementById("pe-groups")!.textContent!) as Record<string, { intro: string; groups: Group[] }>;
   const list = document.getElementById("pe-list")!;
@@ -97,8 +117,45 @@ const subjectList = subjects.length > 1 ? `${subjects.slice(0, -1).join(", ")} a
     return x;
   };
 
+  const find = startFind(document.getElementById("pe-find")!, JSON.parse(document.getElementById("pe-find-data")!.textContent!), draw);
+  const orderBar = document.getElementById("pe-order")!;
+  const plainAddress = cards.map((c) => c.getAttribute("href")!);
+
+  /** Puts a card back as it was before a search by quantities. */
+  function reset(c: HTMLElement) {
+    if (!c.dataset.fit) return;
+    delete c.dataset.fit;
+    c.querySelector(".pe-fit")?.remove();
+    c.setAttribute("href", plainAddress[Number(c.dataset.n)]);
+  }
+
+  /** The list for "I want to find" and "I have": grouped by how well each equation fits. */
+  function drawFind(shown: HTMLElement[]) {
+    const keep = new Set(shown.map((c) => Number(c.dataset.n))), { sections, total } = find.sections((n) => keep.has(n));
+    list.replaceChildren(...sections.map((s) => {
+      const section = el(s.folded ? "details" : "section"), box = el("div", "pe-cards");
+      section.append(el(s.folded ? "summary" : "h2", "", s.title));
+      if (s.text) section.append(el("p", "muted", s.text));
+      box.append(...s.hits.map((h) => {
+        const c = cards[h.n];
+        reset(c);
+        c.dataset.fit = h.group;
+        c.append(el("span", "pe-fit", find.lines(h)));
+        c.setAttribute("href", plainAddress[h.n] + find.ask(h));
+        return c;
+      }));
+      section.append(box);
+      return section;
+    }));
+    list.dataset.order = "find";
+    count.textContent = total ? `${total} of ${cards.length} equations fit, the closest first.` : "No equation here links these. Try removing one of them.";
+  }
+
   function draw() {
     const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+    orderBar.hidden = find.active();
+    if (find.active()) return drawFind(cards.filter((c) => words.every((w) => c.dataset.search!.includes(w))));
+    cards.forEach(reset);
     const shown = cards.filter((c) => words.every((w) => c.dataset.search!.includes(w)));
     const { intro, groups } = data[order];
     const out: HTMLElement[] = [];
@@ -136,5 +193,5 @@ const subjectList = subjects.length > 1 ? `${subjects.slice(0, -1).join(", ")} a
   }
   search.addEventListener("input", draw);
   document.getElementById("pe-tools")!.hidden = false;
-  if (order !== "fundamentals" || search.value) draw();
+  if (order !== "fundamentals" || search.value || find.active()) draw();
 </script>

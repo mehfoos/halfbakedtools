@@ -61,6 +61,9 @@ Pure mathematics is left out.
   and 2 of this batch: stiffness across the fibres of a composite, Friis' formula for noise).
 - **How complete it is, 23 Dec 2026:** every main area of physics now has its basic equations and many of its advanced ones, so this is a reasonable place to stop adding in batches. It is this tool's own judgement, made by comparing with the contents
   of the sources, not by a specialist. Thin spots are listed under "Next steps".
+- **Search by quantities (owner's request, 23 Dec 2026):** "I want to find" and "I have" on the contents page (`find.ts`). It counts quantities,
+  not sides of the equation, and looks at one equation at a time. Live on the owner's OK of a preview; next, answers that combine two equations. A new quantity that is
+  close to an older one (as length is to distance) belongs in `NEAR` there.
 - **Going live (owner, 22 Dec 2026):** each batch of equations goes live by itself once its checks pass, without a preview to
   approve, until the set is comprehensive. A change to the pages' or the map's design still needs a preview.
 - **Two sources for every equation (owner, 22 Dec 2026; also for every future batch).** Crowell's *Simple Nature* confirms 255
@@ -121,6 +124,8 @@ Pure mathematics is left out.
   `checks.ts` (the six checks), `format.ts`.
 - Drawings: `pictures/` (one file a set; each drawing is a function of time, for the page and for Play; `draw.ts` holds the parts), `pictures-play.ts` (Play and Pause).
 - Pages: `render.ts` (HTML made at build time), `calculator.ts` (calculator and graph in the browser), `style.css`.
+- Search by quantities: `find.ts` (matching and suggestions, pure), `finddata.ts` (what it needs, made at build time), `find-page.ts` (the two boxes and
+  the lines on the cards).
 - Map: `mapdata.ts` (what the map needs, made at build time), `maplinks.ts`, `map-page.ts` (view switch, details,
   address), `map-atlas.ts`, `map-steps.ts`, `map-one.ts` (also draws the path on an equation's page), `map-key.ts`,
   `map-layout.ts`, `map-shared.ts`, `map.css`.
