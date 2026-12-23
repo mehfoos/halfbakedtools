@@ -201,3 +201,8 @@ test("signs for fields, circuits and averages", () => {
   assert.equal(ex("cosh(beta*L)"), "\\cosh\\left(\\beta L\\right)");
   assert.equal(eq("Delta_S >= 0"), "\\Delta S \\ge 0");
 });
+
+test("a star is a subscript, so that a power fits beside it", () => {
+  assert.equal(symbolTeX("a_star"), "a_{\\star}");
+  assert.equal(symbolTeX("T_2_star"), "T_{2}^{*}");
+});

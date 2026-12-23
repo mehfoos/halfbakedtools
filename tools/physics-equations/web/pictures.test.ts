@@ -14,6 +14,7 @@ import * as sp from "./pictures/space.ts";
 import * as sa from "./pictures/stars.ts";
 import * as pl from "./pictures/plasmas.ts";
 import * as im from "./pictures/imaging.ts";
+import * as gr from "./pictures/gravity.ts";
 import * as flow from "./pictures/flow-heat.ts";
 import * as fr from "./pictures/frames.ts";
 import * as heat from "./pictures/heat.ts";
@@ -239,4 +240,77 @@ test("the drawings of gas clouds, galaxies and plasmas follow their formulas", (
   near(pl.comoving(0.01), 0.01, 1e-4);
   // E up the page and B out of it: E × B points to the right, for both signs of the charge.
   for (const side of [1, -1]) assert.ok(pl.cycloid(100, 3, side)[0] > 0);
+});
+test("the drawings of black holes and strong gravity follow their formulas", () => {
+  let steps = 0; // the ruler distance is the sum of the small steps dr/√(1 − 2/r)
+  for (let i = 0; i < 4000; i++) steps += 2 / 4000 / gr.rate(3 + (2 * (i + 0.5)) / 4000);
+  near(gr.ruler(5) - gr.ruler(3), steps, 1e-6);
+  const arc = [...Array(4000).keys()].reduce((sum, i) => sum + Math.hypot(1 / 2000, gr.bowl(3 + (i + 1) / 2000) - gr.bowl(3 + i / 2000)), 0);
+  near(arc, steps, 1e-6); // and the length along the drawn surface is the same
+  for (const { r, turns } of gr.CLOCKS) near(gr.rate(r), turns / 4);
+  near(gr.orbitRate(gr.ORBITER.r), gr.ORBITER.turns / 4);
+  near(gr.TOWER.shift, 2.47e-15, 1e-17);
+  near(gr.SHIFTS[2]!.z, 1 / Math.sqrt(1 - (2 * 6.6743e-11 * 1.4 * 1.98841e30) / (12000 * 299792458 ** 2)) - 1, 1e-4);
+  near((gr.climb(3, 5 + 1e-5) - gr.climb(3, 5)) / 1e-5, 1 / (1 - 2 / 5), 1e-4);
+  const slope = (f: (r: number) => number, r: number): number => 2e-5 / (f(r + 1e-5) - f(r - 1e-5));
+  near(slope(gr.FALL.own, 2), -1, 1e-6); // the speed of light at the horizon, by the falling clock
+  near(slope(gr.FALL.far, 5), -(1 - 2 / 5) * Math.sqrt(2 / 5), 1e-6);
+  near(gr.FALL.own(0), (2 / (3 * Math.SQRT2)) * 8 ** 1.5);
+  near(gr.dustRadius(0), 8);
+  near(gr.dustRadius(gr.DUST.end), 0, 1e-6);
+  near((gr.dustRadius(10.001) - gr.dustRadius(9.999)) / 0.002, -Math.sqrt(2 / gr.dustRadius(10) - 2 / 8), 1e-5);
+});
+test("the drawings of orbits and light near a mass follow their formulas", () => {
+  const { p, e, l, E2 } = gr.VALLEY;
+  for (const r of [p / (1 + e), p / (1 - e)]) near(gr.potential(r, l), E2); // the path turns where V meets the energy
+  near(gr.apsis(p, e), 3 * Math.PI, 1e-6);
+  near(gr.apsis(gr.ROSETTE.p, gr.ROSETTE.e), 2 * Math.PI + gr.ROSETTE.step, 1e-6);
+  near((gr.apsis(1e5, 0.6) - 2 * Math.PI) / ((6 * Math.PI) / 1e5), 1, 1e-3); // weak gravity: 6πGM/(a(1 − e²)c²)
+  for (const { l: spin, r } of gr.CIRCLES) for (const q of r) near((gr.potential(q + 1e-4, spin) - gr.potential(q - 1e-4, spin)) / 2e-4, 0, 1e-6);
+  near(gr.CIRCLES[1]!.r[0]!, 6, 1e-3);
+  near(gr.DISCS[1]!.share, 1 - Math.sqrt(8 / 9));
+  assert.ok(gr.ray(gr.CRITICAL * 0.999, 30).in && !gr.ray(gr.CRITICAL * 1.001, 30).in);
+  near(gr.graze(2000).delta / (4 / 2000), 1, 2e-3);
+  near(gr.graze(gr.GRAZE.D).delta * (180 / Math.PI), 10.4, 0.05);
+  for (const beta of [0.3, 2]) for (const theta of gr.images(beta)) near(theta - 1 / theta, beta);
+  near(gr.echo(1), 252, 0.5);
+  near(gr.GYRO.geo, 6.6, 0.05); // seconds of arc in a year
+});
+test("the drawings of black holes that turn, glow or are charged follow their formulas", () => {
+  assert.deepEqual(gr.SPINS.map((a) => Number(gr.horizon(a).toFixed(9))), [2, 1.8, 1.6, 1]);
+  near(gr.ERGO.edge(0), gr.horizon(gr.ERGO.a));
+  near(gr.ERGO.edge(Math.PI / 2), 2);
+  const [a, b] = [gr.DRAG.rows.at(-51)!, gr.DRAG.rows.at(-1)!];
+  near((b[1]! - a[1]!) / (b[0]! - a[0]!), gr.DRAG.omega, 1e-4); // at the end the bodies go round with the horizon
+  near(b[2]!, gr.horizon(gr.DRAG.a), 1e-3);
+  for (const [spin, ph, mb, isco] of [[-1, 4, 3 + 2 * Math.SQRT2, 9], [0, 3, 4, 6], [1, 1, 1, 1]] as const) { near(gr.lightCircle(spin), ph); near(gr.boundCircle(spin), mb); near(gr.stableCircle(spin), isco); }
+  for (const spin of [-gr.SPIN3, gr.SPIN3]) { const r = gr.stableCircle(spin); near((Math.sqrt(r) * (4 - Math.sqrt(3 * r - 2))) / 3, spin); }
+  for (const spin of gr.SPINS) near(gr.masses(spin) ** 2, gr.areaShare(spin));
+  near(gr.hawking(1.9885e30) * 1e8, 6.17, 0.01);
+  near(gr.remains(7 / 8), 0.5);
+});
+test("the drawings of stars with strong gravity follow their formulas", () => {
+  const { pts, R } = gr.tov(gr.CORE.P0), q = (8 / 3) * Math.PI * R * R;
+  near(gr.evenPressure(0, q), gr.CORE.P0, 1e-5);
+  for (const i of [100, 300, 450]) near(gr.evenPressure(pts[i]![0] / R, q), pts[i]![1], 1e-5); // step by step, and the exact solution
+  near(gr.CORE.P0 - (2 / 3) * Math.PI * gr.CORE.newton ** 2, 0);
+  near(gr.SQUEEZE[2]!.P, (1 - Math.sqrt(0.2)) / (3 * Math.sqrt(0.2) - 1));
+  assert.ok(gr.SQUEEZE[3]!.P > 1e9);
+});
+test("the drawings of gravitational waves follow their formulas", () => {
+  const moment = (phi: number): number => 2 * Math.cos(phi) ** 2, h = 1e-3;
+  for (const phi of [0.4, 1.7]) near((moment(phi + h) - 2 * moment(phi) + moment(phi - h)) / h ** 2 / 4, gr.strainX(phi), 1e-5);
+  const { f0, f1, Mc } = gr.CHIRP, T = gr.left(f0, Mc);
+  near(gr.left(f1, Mc) / T, (f1 / f0) ** (-8 / 3));
+  near((gr.waves(T * 0.5 - 1e-6) - gr.waves(T * 0.5 + 1e-6)) / 2e-6, f0 * 0.5 ** -0.375, 1e-4); // waves in each second: the frequency
+  near(gr.strength(T * 0.5), (0.5 ** -0.375) ** (2 / 3));
+  for (const { m1, m2 } of gr.PAIRS) near(gr.chirpMass(m1, m2), 10);
+  near(gr.morePower(0.5), 4.884, 1e-3);
+  near(gr.closing(15 / 16), 0.5);
+  for (const { a, e } of gr.ROUNDER) near(gr.peters(e) / gr.peters(0.7), a);
+  // Peters: da/de from the two rates, −(64/5)f/a³ and −(304/15)e(1 + 121e²/304)/((1 − e²)^(5/2)a⁴)
+  const e = 0.4, a = gr.peters(e), slope = (gr.peters(e + 1e-5) - gr.peters(e - 1e-5)) / 2e-5;
+  near(slope, ((64 / 5) * gr.morePower(e) * a) / (((304 / 15) * e * (1 + (121 / 304) * e * e)) / (1 - e * e) ** 2.5), 1e-6);
+  near(gr.periodRate() * 1e12, -2.40, 0.005);
+  near(gr.early(30), 38.6, 0.1);
 });

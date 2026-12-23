@@ -49,12 +49,13 @@ export const QUANTITIES_SPACEFLIGHT: Quantity[] = [
     ],
   },
   {
-    id: "orbit-precession-rate", name: "Rate at which an orbit turns", symbol: "Omega_dot", si: "rad/s", units: ["rad/s", "deg/d"],
-    plain: "How fast the plane of an orbit, or its closest point, slowly turns. A negative value means that it turns backwards.",
+    id: "orbit-precession-rate", name: "Rate at which an orbit turns", symbol: "Omega_dot", si: "rad/s", units: ["rad/s", "deg/d", "arcsec/y"],
+    plain: "How fast the plane of an orbit, its closest point, or the axis of a gyroscope carried along the orbit slowly turns. A negative value means that it turns backwards.",
     aka: ["nodal precession rate", "precession of the periapsis"],
     otherSymbols: ["ω̇ for the turning of the closest point within the plane of the orbit"],
     refValues: [
       { label: "Sun-synchronous orbit around Earth", value: 0.9856, unit: "deg/d", ref: "weber-orbital", where: "Chapter 4.7, section \"Sun-Synchronous Orbits\"" },
+      { label: "Gyroscope in the satellite Gravity Probe B, geodetic precession", value: 6.6, unit: "arcsec/y", ref: "rubilar-rg", where: "chapter \"Campo Gravitomagnético\", at the end of the section on the gyroscope" },
     ],
   },
   {

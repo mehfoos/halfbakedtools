@@ -145,6 +145,7 @@ export const QUANTITIES_INTERSTELLAR: Quantity[] = [
     otherSymbols: [],
     refValues: [
       { label: "Afterglow of the Big Bang (last scattering, about)", value: 1100, unit: "", ref: "pdg-2026", where: "chapter 22, section 22.2.4, text after equation 22.33" },
+      { label: "Light from the white dwarf Sirius B, by gravity", value: 0.00026, unit: "", ref: "quarles-cosmology", where: "chapter 17, exercise on Sirius B, part (b)" },
     ],
   },
   {

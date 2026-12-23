@@ -26,6 +26,10 @@ export const QUANTITIES: Quantity[] = [
       { label: "Jupiter to Sun (semi-major axis)", value: 5.203, unit: "au", ref: "brown-planets", where: "Constants and Units, table \"Planets of the solar system\"" },
       { label: "Radius of the Sun", value: 696000000.0, unit: "m", ref: "brown-stars", where: "Chapter \"Introduction: Our Sun\"" },
       { label: "Radius of the supergiant star Betelgeuse", value: 500000000.0, unit: "km", ref: "openstax-astro", where: "Section 22.1, table \"Comparing a Supergiant with the Sun\"" },
+      { label: "Event horizon of a black hole of 15 Suns (Cygnus X-1), radius", value: 44.3, unit: "km", ref: "gourgoulhon-bh", where: "file ges.tex, chapter on Schwarzschild geodesics, table with the LaTeX label t:ges:time_free_fall" },
+      { label: "Event horizon of the black hole in the centre of the Galaxy (4.3 million Suns), radius", value: 0.085, unit: "au", ref: "gourgoulhon-bh", where: "file ges.tex, chapter on Schwarzschild geodesics, table with the LaTeX label t:ges:time_free_fall" },
+      { label: "Event horizon of the black hole M87* (6 billion Suns), radius", value: 118, unit: "au", ref: "gourgoulhon-bh", where: "file ges.tex, chapter on Schwarzschild geodesics, table with the LaTeX label t:ges:time_free_fall" },
+      { label: "Innermost stable orbit of a black hole of 15 Suns, radius", value: 133, unit: "km", ref: "gourgoulhon-bh", where: "file ges.tex, chapter on Schwarzschild geodesics, table with the LaTeX label t:ges:freq_ISCO" },
     ],
   },
   {
@@ -90,6 +94,7 @@ export const QUANTITIES: Quantity[] = [
       { label: "Jupiter", value: 1.9e+27, unit: "kg", ref: "brown-planets", where: "Constants and Units, table \"Planets of the solar system\"" },
       { label: "Heavy, hot star of type B2", value: 9.8, unit: "Msun", ref: "brown-stars", where: "Chapter \"Under Pressure\", table \"Masses, radii, and luminosities for selected stellar types\"" },
       { label: "Light, cool star of type M7", value: 0.12, unit: "Msun", ref: "brown-stars", where: "Chapter \"Under Pressure\", table \"Masses, radii, and luminosities for selected stellar types\"" },
+      { label: "Hulse-Taylor pulsar", value: 1.4414, unit: "Msun", ref: "tissino-gp", where: "notes of 3 April, \"Pulsar signal measurement\"" },
     ],
   },
   {
@@ -137,7 +142,9 @@ export const QUANTITIES: Quantity[] = [
     plain: "The opening between two directions. Formulas use radians; the calculator also takes degrees.",
     aka: [],
     otherSymbols: [],
-    refValues: [],
+    refValues: [
+      { label: "Bending of light at the edge of the Sun", value: 1.75, unit: "arcsec", ref: "rubilar-rg", where: "chapter \"La teoría de Einstein de la gravitación\", \"Desvío de la luz\"" },
+    ],
   },
   {
     id: "lorentz-factor", name: "Relativistic factor", symbol: "gamma", si: "", units: [""],

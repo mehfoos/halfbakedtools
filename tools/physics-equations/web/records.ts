@@ -51,6 +51,7 @@ import { EMPIRICAL_LAWS } from "./records/empirical.ts";
 import { FURTHER, FURTHER_DATE, FURTHER_NAMES, type Further } from "./records/further-sources.ts";
 import { FURTHER_ENGINEERING, FURTHER_ENGINEERING_DATE } from "./records/further-sources-engineering.ts";
 import { FURTHER_BIOLOGY, FURTHER_BIOLOGY_DATE } from "./records/further-sources-biology.ts";
+import { FURTHER_RELATIVITY, FURTHER_RELATIVITY_DATE } from "./records/further-sources-relativity.ts";
 import { FURTHER_ASTRONOMY, FURTHER_ASTRONOMY_DATE } from "./records/further-sources-astronomy.ts";
 import { FURTHER_CHEMISTRY, FURTHER_CHEMISTRY_DATE } from "./records/further-sources-chemistry.ts";
 import { FURTHER_MECHANICS, FURTHER_MECHANICS_DATE } from "./records/further-sources-mechanics.ts";
@@ -95,6 +96,8 @@ import { STELLAR } from "./records/stellar.ts";
 import { INTERSTELLAR } from "./records/interstellar.ts";
 import { GALAXIES } from "./records/galaxies.ts";
 import { PLASMA } from "./records/plasma.ts";
+import { CURVED_SPACETIME } from "./records/curved-spacetime.ts";
+import { QUANTITIES_GRAVITY } from "./records/quantities-gravity.ts";
 import { QUANTITIES_SPACEFLIGHT } from "./records/quantities-spaceflight.ts";
 import { QUANTITIES_STELLAR } from "./records/quantities-stellar.ts";
 import { QUANTITIES_INTERSTELLAR } from "./records/quantities-interstellar.ts";
@@ -110,10 +113,11 @@ export type { Subject, Topic } from "./records/subjects.ts";
 const FURTHER_LISTS: [Record<string, Further>, string][] = [
   [FURTHER, FURTHER_DATE], [FURTHER_ENGINEERING, FURTHER_ENGINEERING_DATE], [FURTHER_MECHANICS, FURTHER_MECHANICS_DATE],
   [FURTHER_CHEMISTRY, FURTHER_CHEMISTRY_DATE], [FURTHER_BIOLOGY, FURTHER_BIOLOGY_DATE], [FURTHER_ASTRONOMY, FURTHER_ASTRONOMY_DATE],
+  [FURTHER_RELATIVITY, FURTHER_RELATIVITY_DATE],
 ];
 
 /** This entry's second source: Simple Nature (records/second-source.ts) or, where that has it only in part or not at all, another
- *  one (records/further-sources.ts, records/further-sources-engineering.ts, -mechanics.ts, -chemistry.ts, -biology.ts, -astronomy.ts). */
+ *  one (records/further-sources.ts, records/further-sources-engineering.ts, -mechanics.ts, -chemistry.ts, -biology.ts, -astronomy.ts, -relativity.ts). */
 function secondSource(id: string): Checks {
   const simpleNature = { ref: SECOND_REF, name: "Simple Nature" };
   if (SECOND_AGREES[id]) return { second: { ...simpleNature, where: SECOND_AGREES[id], date: SECOND_DATE } };
@@ -131,9 +135,9 @@ export const ENTRIES: Entry[] = [
   ...PHOTONS, ...QUANTUM_MECHANICS, ...ATOMS, ...MOLECULES_SOLIDS, ...NUCLEI, ...PARTICLES,
   ...KINETICS, ...EQUILIBRIUM, ...ELECTROCHEMISTRY, ...SOLUTIONS, ...THERMOCHEMISTRY, ...STATISTICAL_THERMO,
   ...BODY, ...NERVES, ...CELLS, ...MUSCLES, ...SENSES, ...IMAGING,
-  ...SPACEFLIGHT, ...PLANETS, ...STARLIGHT, ...STELLAR, ...INTERSTELLAR, ...GALAXIES, ...PLASMA,
+  ...SPACEFLIGHT, ...PLANETS, ...STARLIGHT, ...STELLAR, ...INTERSTELLAR, ...GALAXIES, ...PLASMA, ...CURVED_SPACETIME,
   ...MATERIALS, ...SHAFTS, ...BEAMS, ...VESSELS_COLUMNS, ...PIPES, ...CHANNELS, ...HEAT_TRANSFER, ...ENGINES,
 ].map((e) => ({ ...e, ...(EMPIRICAL_LAWS[e.id] ? { empirical: EMPIRICAL_LAWS[e.id] } : {}), checks: { ...e.checks, ...secondSource(e.id) } }));
-export const QUANTITIES: Quantity[] = [...QUANTITIES_BASIC, ...QUANTITIES_FORCES, ...QUANTITIES_ENERGY, ...QUANTITIES_ROTATION, ...QUANTITIES_WAVES, ...QUANTITIES_HEAT, ...QUANTITIES_ELECTRIC, ...QUANTITIES_MAGNETIC, ...QUANTITIES_LIGHT, ...QUANTITIES_QUANTUM, ...QUANTITIES_STRUCTURES, ...QUANTITIES_BEAMS, ...QUANTITIES_HYDRAULICS, ...QUANTITIES_HEAT_TRANSFER, ...QUANTITIES_ANALYTICAL, ...QUANTITIES_FRAMES, ...QUANTITIES_CHEMISTRY, ...QUANTITIES_THERMO, ...QUANTITIES_REACTIONS, ...QUANTITIES_SOLUTIONS, ...QUANTITIES_BODY, ...QUANTITIES_NERVES, ...QUANTITIES_IMAGING, ...QUANTITIES_SPACEFLIGHT, ...QUANTITIES_STELLAR, ...QUANTITIES_INTERSTELLAR];
+export const QUANTITIES: Quantity[] = [...QUANTITIES_BASIC, ...QUANTITIES_FORCES, ...QUANTITIES_ENERGY, ...QUANTITIES_ROTATION, ...QUANTITIES_WAVES, ...QUANTITIES_HEAT, ...QUANTITIES_ELECTRIC, ...QUANTITIES_MAGNETIC, ...QUANTITIES_LIGHT, ...QUANTITIES_QUANTUM, ...QUANTITIES_STRUCTURES, ...QUANTITIES_BEAMS, ...QUANTITIES_HYDRAULICS, ...QUANTITIES_HEAT_TRANSFER, ...QUANTITIES_ANALYTICAL, ...QUANTITIES_FRAMES, ...QUANTITIES_CHEMISTRY, ...QUANTITIES_THERMO, ...QUANTITIES_REACTIONS, ...QUANTITIES_SOLUTIONS, ...QUANTITIES_BODY, ...QUANTITIES_NERVES, ...QUANTITIES_IMAGING, ...QUANTITIES_SPACEFLIGHT, ...QUANTITIES_STELLAR, ...QUANTITIES_INTERSTELLAR, ...QUANTITIES_GRAVITY];
 
 export const byId = <T extends { id: string }>(list: T[]): Record<string, T> => Object.fromEntries(list.map((x) => [x.id, x]));

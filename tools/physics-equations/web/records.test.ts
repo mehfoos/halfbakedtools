@@ -9,6 +9,7 @@ import { FURTHER } from "./records/further-sources.ts";
 import { FURTHER_ENGINEERING } from "./records/further-sources-engineering.ts";
 import { FURTHER_BIOLOGY } from "./records/further-sources-biology.ts";
 import { FURTHER_ASTRONOMY } from "./records/further-sources-astronomy.ts";
+import { FURTHER_RELATIVITY } from "./records/further-sources-relativity.ts";
 import { FURTHER_CHEMISTRY } from "./records/further-sources-chemistry.ts";
 import { FURTHER_MECHANICS } from "./records/further-sources-mechanics.ts";
 import { SECOND_AGREES, SECOND_PARTLY } from "./records/second-source.ts";
@@ -28,6 +29,7 @@ test("ids are unique and every link resolves", () => {
     assert.match(e.id, /^[a-z0-9-]+$/);
     assert.ok(!PAGES.includes(e.id) && !e.id.startsWith("quantity-"), `${e.id}: the address is taken by another page`);
     assert.ok(R[e.source.ref], `${e.id}: source`);
+    assert.ok(Array.isArray(e.aka), `${e.id}: other names`);
     assert.ok(SUBJECTS.find((s) => s.id === e.subject)?.topics.some((t) => t.id === e.topic), `${e.id}: subject and topic`);
     if (e.approxOf) assert.ok(E[e.approxOf.id] && R[e.approxOf.ref], `${e.id}: general form and its source`);
     const second = e.checks?.second;
@@ -49,13 +51,14 @@ test("ids are unique and every link resolves", () => {
 });
 
 test("the lists of second sources name existing entries, each once", () => {
-  for (const id of [...Object.keys(SECOND_AGREES), ...Object.keys(SECOND_PARTLY), ...Object.keys(FURTHER), ...Object.keys(FURTHER_ENGINEERING), ...Object.keys(FURTHER_MECHANICS), ...Object.keys(FURTHER_CHEMISTRY), ...Object.keys(FURTHER_BIOLOGY), ...Object.keys(FURTHER_ASTRONOMY)]) assert.ok(E[id], id);
+  for (const id of [...Object.keys(SECOND_AGREES), ...Object.keys(SECOND_PARTLY), ...Object.keys(FURTHER), ...Object.keys(FURTHER_ENGINEERING), ...Object.keys(FURTHER_MECHANICS), ...Object.keys(FURTHER_CHEMISTRY), ...Object.keys(FURTHER_BIOLOGY), ...Object.keys(FURTHER_ASTRONOMY), ...Object.keys(FURTHER_RELATIVITY)]) assert.ok(E[id], id);
   for (const id of Object.keys(FURTHER)) assert.ok(!SECOND_AGREES[id], `${id}: already has its second source`);
   for (const id of Object.keys(FURTHER_ENGINEERING)) assert.ok(!SECOND_AGREES[id] && !FURTHER[id], `${id}: already has its second source`);
   for (const id of Object.keys(FURTHER_MECHANICS)) assert.ok(!SECOND_AGREES[id] && !FURTHER[id] && !FURTHER_ENGINEERING[id], `${id}: already has its second source`);
   for (const id of Object.keys(FURTHER_CHEMISTRY)) assert.ok(!SECOND_AGREES[id] && !FURTHER[id] && !FURTHER_ENGINEERING[id] && !FURTHER_MECHANICS[id], `${id}: already has its second source`);
   for (const id of Object.keys(FURTHER_BIOLOGY)) assert.ok(!SECOND_AGREES[id] && ![FURTHER, FURTHER_ENGINEERING, FURTHER_MECHANICS, FURTHER_CHEMISTRY].some((list) => list[id]), `${id}: already has its second source`);
   for (const id of Object.keys(FURTHER_ASTRONOMY)) assert.ok(!SECOND_AGREES[id] && ![FURTHER, FURTHER_ENGINEERING, FURTHER_MECHANICS, FURTHER_CHEMISTRY, FURTHER_BIOLOGY].some((list) => list[id]), `${id}: already has its second source`);
+  for (const id of Object.keys(FURTHER_RELATIVITY)) assert.ok(!SECOND_AGREES[id] && ![FURTHER, FURTHER_ENGINEERING, FURTHER_MECHANICS, FURTHER_CHEMISTRY, FURTHER_BIOLOGY, FURTHER_ASTRONOMY].some((list) => list[id]), `${id}: already has its second source`);
 });
 
 test("every second source in the reference list is used", () => {

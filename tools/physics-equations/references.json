@@ -2795,7 +2795,7 @@
       "post": "New York University, source files at version bec68f2.",
       "url": "https://github.com/blanton144/exex",
       "licence": "BSD-3-Clause",
-      "usedFor": "Second source: mass and luminosity of stars",
+      "usedFor": "Formulas for gravitational lenses. Also second source: mass and luminosity of stars",
       "accessed": "2026-12-23",
       "ownerCopy": [
         {
@@ -2880,7 +2880,7 @@
       "post": "Universidad de Concepción, course notes in Spanish, source files at version 97c3fc9.",
       "url": "https://github.com/gfrubi/RG",
       "licence": "GPL-3.0",
-      "usedFor": "Second source: white dwarfs",
+      "usedFor": "Formulas for weak gravity, gravitational waves and relativistic stars. Also second source: white dwarfs",
       "accessed": "2026-12-23",
       "ownerCopy": [
         {
@@ -3033,7 +3033,7 @@
       "post": "page of 1 April 2022, source files at version 9da96ad.",
       "url": "https://github.com/SWIFTSIM/SWIFT",
       "licence": "LGPL-3.0",
-      "usedFor": "Second source: the flow of gas through a disc",
+      "usedFor": "Second source: the flow of gas through a disc, and black holes that turn",
       "accessed": "2026-12-23",
       "ownerCopy": [
         {
@@ -3118,7 +3118,7 @@
       "post": "computer program, source files at version 104bbde.",
       "url": "https://github.com/einsteinpy/einsteinpy",
       "licence": "MIT",
-      "usedFor": "Second source: the growth of the early universe",
+      "usedFor": "Second source: the growth of the early universe, and black holes with charge",
       "accessed": "2026-12-23",
       "ownerCopy": [
         {
@@ -3157,6 +3157,261 @@
       "ownerCopy": [
         {
           "file": "diskpy_3b0f4fd.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "gourgoulhon-bh",
+      "pre": "É. Gourgoulhon,",
+      "title": "Lectures on Black Hole Theory",
+      "style": "italic",
+      "post": "Paris, France: Observatoire de Paris, source files at version 8ca2212, 2026.",
+      "url": "https://github.com/egourgoulhon/BHLectures",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Formulas for curved space-time and black holes",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "gourgoulhon_black-hole-theory_8ca2212.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tissino-gr",
+      "pre": "J. Tissino,",
+      "title": "General Relativity",
+      "style": "italic",
+      "post": "notes taken in lectures at the University of Padua, source files at version 9ded82a.",
+      "url": "https://github.com/jacopok/notes",
+      "licence": "Apache-2.0",
+      "usedFor": "Second source: curved space-time, motion near a star and black holes",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tissino-notes_9ded82a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tissino-gp",
+      "pre": "J. Tissino,",
+      "title": "Gravitational Physics",
+      "style": "italic",
+      "post": "notes taken in lectures at the University of Padua, 2020, source files at version 9ded82a.",
+      "url": "https://github.com/jacopok/notes",
+      "licence": "Apache-2.0",
+      "usedFor": "Formulas for gravitational waves",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tissino-notes_9ded82a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tissino-astro",
+      "pre": "J. Tissino, G. Mentasti and E. Vanzan,",
+      "title": "Astrophysics and Cosmology",
+      "style": "italic",
+      "post": "notes taken in lectures at the University of Padua, source files at version 9ded82a.",
+      "url": "https://github.com/jacopok/notes",
+      "licence": "Apache-2.0",
+      "usedFor": "Second source: stars with strong gravity",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tissino-notes_9ded82a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tissino-bh",
+      "pre": "J. Tissino,",
+      "title": "Black Holes, exercises with answers",
+      "style": "italic",
+      "post": "Gran Sasso Science Institute, source files at version 9ded82a.",
+      "url": "https://github.com/jacopok/notes",
+      "licence": "Apache-2.0",
+      "usedFor": "Second source: black holes",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tissino-notes_9ded82a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tissino-egc",
+      "pre": "J. Tissino,",
+      "title": "Experimental Gravitation and Cosmology",
+      "style": "italic",
+      "post": "notes taken in lectures, source files at version 9ded82a.",
+      "url": "https://github.com/jacopok/notes",
+      "licence": "Apache-2.0",
+      "usedFor": "Second source: the mass that a gravitational wave shows",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tissino-notes_9ded82a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "legwork-paper",
+      "pre": "T. Wagg, K. Breivik and S. E. de Mink,",
+      "title": "LEGWORK: A python package for computing the evolution and detectability of stellar-origin gravitational-wave sources with space-based detectors",
+      "style": "italic",
+      "post": "source files of the paper of 2022, source files at version 9f906db.",
+      "url": "https://github.com/TeamLEGWORK/LEGWORK-paper",
+      "licence": "MIT",
+      "usedFor": "Formulas for gravitational waves of double stars",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "legwork-paper_9f906db.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "quarles-cosmology",
+      "pre": "B. Quarles,",
+      "title": "ASTR3220: Cosmology",
+      "style": "italic",
+      "post": "lecture notes, 2023, source files at version 8df6787.",
+      "url": "https://github.com/saturnaxis/Cosmology",
+      "licence": "CC BY 4.0",
+      "usedFor": "Formulas for clocks and light near a black hole",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "quarles-cosmology_8df6787.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "rottler-gr",
+      "pre": "M. Ruf and B. Rottler,",
+      "title": "General Relativity",
+      "style": "italic",
+      "post": "transcript of lectures by J. J. van der Bij and C. Steinwachs, University of Freiburg, 2016, source files at version c3ca730.",
+      "url": "https://github.com/QuantumDancer/GeneralRelativity",
+      "licence": "MIT",
+      "usedFor": "Second source: orbits around a star",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "rottler-gr_c3ca730.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "brodskiy-gr",
+      "pre": "M. Brodskiy,",
+      "title": "General Relativity",
+      "style": "italic",
+      "post": "notes taken in lectures of the course PHYS5118, Northeastern University, 2024, source files at version 2cbe43a.",
+      "url": "https://github.com/MDBrodskiy/General_Relativity",
+      "licence": "MIT",
+      "usedFor": "Second source: clocks, light and lenses",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "brodskiy-gr_2cbe43a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "kerrgeodesics",
+      "pre": "Black Hole Perturbation Toolkit,",
+      "title": "KerrGeodesics",
+      "style": "italic",
+      "post": "computer program, source files at version 3aae572.",
+      "url": "https://github.com/BlackHolePerturbationToolkit/KerrGeodesics",
+      "licence": "MIT",
+      "usedFor": "Second source: orbits around a black hole that turns",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "kerrgeodesics_3aae572.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pycbc",
+      "pre": "PyCBC team,",
+      "title": "PyCBC",
+      "style": "italic",
+      "post": "computer program, version 2.3.0 of 12 October 2023, source files at version 9418384.",
+      "url": "https://github.com/gwastro/pycbc",
+      "licence": "GPL-3.0",
+      "usedFor": "Formulas for gravitational waves",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "pycbc_9418384.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "petar",
+      "pre": "L. Wang et al.,",
+      "title": "PeTar",
+      "style": "italic",
+      "post": "computer program, source files at version e16eb5d.",
+      "url": "https://github.com/lwang-astro/PeTar",
+      "licence": "MIT",
+      "usedFor": "Second source: the shape of an orbit that shrinks",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "petar_e16eb5d.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cosmic",
+      "pre": "J. Hurley, K. Breivik et al.,",
+      "title": "COSMIC",
+      "style": "italic",
+      "post": "computer program, source files at version 56f37f7.",
+      "url": "https://github.com/COSMIC-PopSynth/COSMIC",
+      "licence": "MIT",
+      "usedFor": "Second source: what gravitational waves take from an orbit",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "cosmic_56f37f7.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ulysses",
+      "pre": "A. Granelli et al.,",
+      "title": "ULYSSES",
+      "style": "italic",
+      "post": "computer program, source files at version 555a8f7.",
+      "url": "https://github.com/earlyuniverse/ulysses",
+      "licence": "MIT",
+      "usedFor": "Second source: the radiation of black holes",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "ulysses_555a8f7.zip",
           "pending": true
         }
       ]

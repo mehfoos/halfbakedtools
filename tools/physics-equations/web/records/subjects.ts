@@ -62,7 +62,7 @@ export const SUBJECTS: Subject[] = [
   },
   {
     id: "relativity", name: "Relativity", short: "Relativity",
-    topics: [{ id: "special-relativity", name: "Special relativity" }],
+    topics: [{ id: "special-relativity", name: "Special relativity" }, { id: "general-relativity", name: "General relativity and black holes" }, { id: "gravitational-waves", name: "Gravitational waves" }],
   },
   {
     id: "quantum", name: "Quantum and atomic physics", short: "Quantum",

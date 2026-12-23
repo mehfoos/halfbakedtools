@@ -13,6 +13,7 @@ export const QUANTITIES_FORCES: Quantity[] = [
       { label: "Moon, one orbit of Earth", value: 27.3, unit: "d", ref: "openstax-up1", where: "Section 13.4, worked example \"Determining the Mass of Earth\"" },
       { label: "Venus, one orbit of the Sun", value: 224.7, unit: "d", ref: "weber-orbital", where: "Interplanetary Transfer Phasing, section \"Example: Neptune–Venus Hohmann Transfer\" (in its program)" },
       { label: "Neptune, one orbit of the Sun", value: 60910.25, unit: "d", ref: "weber-orbital", where: "Interplanetary Transfer Phasing, section \"Example: Neptune–Venus Hohmann Transfer\" (in its program)" },
+      { label: "Innermost stable orbit of a black hole of 15 Suns", value: 6.8, unit: "ms", ref: "gourgoulhon-bh", where: "file ges.tex, chapter on Schwarzschild geodesics, table with the LaTeX label t:ges:freq_ISCO" },
     ],
   },
   {
@@ -29,6 +30,7 @@ export const QUANTITIES_FORCES: Quantity[] = [
     otherSymbols: [],
     refValues: [
       { label: "Earth turning, compared with the stars", value: 7.292115e-05, unit: "rad/s", ref: "weber-orbital", where: "Chapter 4.7, section \"Earth's Oblateness and WGS84\", table" },
+      { label: "Innermost stable orbit of a black hole of 15 Suns", value: 147, unit: "rev/s", ref: "gourgoulhon-bh", where: "file ges.tex, chapter on Schwarzschild geodesics, table with the LaTeX label t:ges:freq_ISCO" },
     ],
   },
   {

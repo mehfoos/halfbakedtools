@@ -98,6 +98,7 @@ function atomPiece(s: string, base: boolean): Piece {
   if (GREEK.has(s)) return { tex: `\\${s}`, mml: `<mi>${GLYPH[s]}</mi>` };
   if (isLetter(s)) return { tex: s, mml: `<mi>${s}</mi>` };
   if (!base && s === "half") return { tex: "1/2", mml: "<mn>1/2</mn>" }; // a half-life, T_half
+  if (!base && s === "star") return { tex: "\\star", mml: "<mo>⋆</mo>" }; // of a star, or the spin of a black hole
   if (!base && s === "inf") return { tex: "\\infty", mml: "<mi>∞</mi>" };
   if (!base && /^\d+$/.test(s)) return { tex: s, mml: `<mn>${s}</mn>` };
   return base
@@ -117,7 +118,7 @@ function buildSymbol(name: string, wrap?: Wrap): Piece & { delta: boolean } {
   const [base, ...subs] = rest.split("_").filter((s, i) => i === 0 || s !== "");
   const prime = subs.at(-1) === "prime"; // u_prime is u′, the same quantity in another frame of reference
   if (prime) subs.pop();
-  const star = subs.at(-1) === "star"; // T_2_star is T₂*, a relaxation time that includes the uneven field
+  const star = subs.length > 1 && subs.at(-1) === "star"; // T_2_star is T₂*, a relaxation time that includes the uneven field; R_star is R with a star below
   if (star) subs.pop();
   const mark = prime ? { tex: "'", mml: "<mo>′</mo>" } : star ? { tex: "^{*}", mml: "<mo>*</mo>" } : undefined;
   const dot = subs.at(-1) === "dot"; // m_f_dot is ṁ with the subscript f, a rate

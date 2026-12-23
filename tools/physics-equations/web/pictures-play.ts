@@ -16,6 +16,7 @@ const LOAD: Record<string, () => Promise<Picture[]>> = {
   plasmas: () => import("./pictures/plasmas.ts").then((m) => m.PLASMAS),
   stars: () => import("./pictures/stars.ts").then((m) => m.STARS),
   space: () => import("./pictures/space.ts").then((m) => m.SPACE),
+  gravity: () => import("./pictures/gravity.ts").then((m) => m.GRAVITY),
   "flow-heat": () => import("./pictures/flow-heat.ts").then((m) => m.FLOW_HEAT),
   frames: () => import("./pictures/frames.ts").then((m) => m.FRAMES),
   analytical: () => import("./pictures/analytical.ts").then((m) => m.ANALYTICAL),

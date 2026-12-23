@@ -411,3 +411,38 @@ corrected. The curve of white dwarf sizes is our own numerical solution of Chand
 
 **Terms.** Read before use. OpenStax, Brown, Zingale: CC BY-NC-SA 4.0. Weber: CC BY-SA 4.0. Krumholz: CC0. Quarles, Rose: CC BY 4.0. Software: MIT, BSD, Apache 2.0, GPL or LGPL. Merino's notes name CC BY-SA in words and
 CC BY-NC-SA in the link; the stricter one is taken. Particle Data Group: CC BY 4.0, as its 2024 edition says; the articles of the 2026 edition print no statement of their own. No text, code or picture is copied.
+
+## General relativity (23 Dec 2026)
+
+**Typing and second reading.** 72 entries were typed by an AI model from Rubilar's *Relatividad General* (Universidad de Concepción, in Spanish), Gourgoulhon's *Lectures on Black Hole Theory* (Observatoire de
+Paris), Quarles's *Cosmology*, Tissino's notes, a paper on the program LEGWORK, Blanton's notes on lenses and one function of PyCBC. Two other AI models, which had not made them, read the 70 that are live
+against the sources and worked the formulas and examples out again. No wrong formula or example value was found; about 30 points of wording, missing conditions and places in sources were corrected.
+
+**Units.** Many of the sources set c = G = 1. Both were put back here by hand, and each such page says so. Checked by dimensions and by numbers in SI.
+
+**Second sources.** 70 entries, 17 sources, each read in its own files. The largest shares: Tissino's five sets of notes (26 together), Rubilar (9), the LEGWORK paper (6), Quarles (5), Brodskiy (4), PyCBC (4). Tissino's and Brodskiy's
+are notes that a student took in lectures. They have slips, so each formula was worked out again before it was counted. Looser cases, each with a note on its page: the distance between two radii (only the metric
+is printed), the radar delay (without a term of about 8 per cent), the drag on a gyroscope (without the average over a round), the time to fall from rest (Newton's theory of a collapsing cloud, where the formula is
+the same), the area of a horizon (without the number in front), the lifetime of a black hole (a square is missing in print), the strain from the chirp mass (averaged over directions).
+
+**Held back, 2** (no second source with open terms was found): the entropy of a black hole and the acceleration felt at rest near a mass. A set of notes that has the entropy states no licence and was not used.
+
+**Slips found in the sources,** none copied. Rubilar: a missing e² in the power at each multiple of the orbital frequency; δL/L ≃ h in a box after deriving h/2. Quarles: z ≃ 2GM/(rc²) for GM/(rc²); a missing square in the lifetime of a
+black hole. Tissino: 1 − cos²θ for 1 + cos²θ in the strain; a cube root of the time where its square belongs; J printed twice in the drag on a gyroscope. Rubilar's value for the drag on Gravity Probe B, 0.049 seconds of arc a year, differs
+from the published 0.039; he says that he cannot explain it. Our page gives a likely reason (the Earth is not an even ball) and says that it is ours.
+
+**Empirical laws.** None more: these all follow from the theory.
+
+**Drawings, 38** (17 moving), on 68 of the 70 equations. Made by an AI model and checked by another that had not made them. One wrong number: the fusion of hydrogen gives 0.7 per cent of the rest energy, not 0.8. Ten more points on
+conditions, labels and scales; all were corrected. Orbits, light paths, falls and the pressure in a star are computed from the entries' own equations. Tests compare the main numbers with the formulas. A few everyday values in captions
+are standard ones that were not looked up in a source: the radius of a white dwarf (5600 km) and of a neutron star (12 km), the distance of Venus, and the usual strength of a wave (10⁻²¹).
+
+**Programs with recent AI help.** PyCBC now carries instructions for AI agents. Version 2.3.0 of October 2023 is cited instead; its formulas are the same.
+
+**Not checked.** No specialist in relativity or other person has checked these entries or drawings. The history of the other programs was not read, only their current files.
+
+**Terms.** Read before use. Gourgoulhon: CC BY-NC-SA 4.0. Rubilar, PyCBC: GPL-3.0. Quarles: CC BY 4.0. Tissino: Apache 2.0. Blanton: BSD-3-Clause. LEGWORK, KerrGeodesics, COSMIC, PeTar, ULYSSES, EinsteinPy, Brodskiy, Ruf and Rottler: MIT. SWIFT: LGPL-3.0.
+No text, code or picture is copied.
+
+**Pages.** All 70 new pages and the quantity pages, among 200 looked at by a script at 390 and 1280 px in headless Chromium: no error, nothing wider than the screen, 47 of 47 examples load and match. The build
+found three faults that the tests had missed, now mended, with tests for them: a star beside a power, as in a⋆², and two entries without a list of other names.

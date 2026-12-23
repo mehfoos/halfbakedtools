@@ -40,7 +40,9 @@ export const QUANTITIES_ROTATION: Quantity[] = [
     plain: "The counterpart of momentum for turning. It stays the same as long as there is no net torque from outside.",
     aka: [],
     otherSymbols: ["l for the angular momentum of a single particle"],
-    refValues: [],
+    refValues: [
+      { label: "Sun, turning", value: 1.63e+41, unit: "kg*m^2/s", ref: "quarles-cosmology", where: "chapter 17, exercise in \"Black Holes Have No Hair!\"" },
+    ],
   },
   {
     id: "length", name: "Length", symbol: "L", si: "m", units: ["m", "km", "cm", "mm"],
@@ -158,6 +160,7 @@ export const QUANTITIES_ROTATION: Quantity[] = [
       { label: "Orbit of Earth", value: 0.02, unit: "", ref: "openstax-astro", where: "Section 3.4, table \"Orbital Data for the Planets\"" },
       { label: "Orbit of Mars", value: 0.09, unit: "", ref: "openstax-astro", where: "Section 3.4, table \"Orbital Data for the Planets\"" },
       { label: "Orbit of Mercury", value: 0.21, unit: "", ref: "openstax-astro", where: "Section 3.4, table \"Orbital Data for the Planets\"" },
+      { label: "Orbit of the Hulse-Taylor pulsar", value: 0.6171338, unit: "", ref: "tissino-gp", where: "notes of 3 April, \"Pulsar signal measurement\"" },
     ],
   },
 ];

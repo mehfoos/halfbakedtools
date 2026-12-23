@@ -164,6 +164,21 @@ export const FURTHER_NAMES: Record<string, string> = {
   "pillai-heat": "Heat Transfer: An Interactive Introduction with Python",
   "azarnoush-heat": "Intermediate Heat Transfer",
   "weber-propulsion": "Notes for Propulsion",
+  "tissino-gr": "Tissino, General Relativity",
+  "tissino-gp": "Tissino, Gravitational Physics",
+  "tissino-astro": "Tissino et al., Astrophysics and Cosmology",
+  "tissino-bh": "Tissino, Black Holes, exercises",
+  "tissino-egc": "Tissino, Experimental Gravitation",
+  "legwork-paper": "Wagg et al., LEGWORK",
+  "quarles-cosmology": "Quarles, Cosmology",
+  "rottler-gr": "University of Freiburg, General Relativity",
+  "brodskiy-gr": "Brodskiy, General Relativity",
+  "kerrgeodesics": "KerrGeodesics",
+  "pycbc": "PyCBC",
+  "petar": "PeTar",
+  "cosmic": "COSMIC",
+  "ulysses": "ULYSSES",
+  "gourgoulhon-bh": "Gourgoulhon, Black Hole Theory",
 };
 
 export const FURTHER: Record<string, Further> = {
