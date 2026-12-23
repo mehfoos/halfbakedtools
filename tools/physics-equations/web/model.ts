@@ -77,5 +77,5 @@ export type Tag = { id: "approximation" | "general" | "definition" | "law" | "de
 export function tagOf(e: Entry, list: Entry[]): Tag {
   if (e.approxOf) return { id: "approximation", label: "Approximation" };
   if (approximationsOf(e.id, list).length) return { id: "general", label: "General form" };
-  return { id: e.kind, label: { definition: "Definition", law: "Law", derived: "Derived" }[e.kind] };
+  return { id: e.kind, label: { definition: "Definition", law: e.empirical ? "Empirical law" : "Law", derived: "Derived" }[e.kind] };
 }

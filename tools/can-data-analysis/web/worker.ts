@@ -30,7 +30,7 @@ import { decodeDm } from "./dm.ts";
 import { TP_BAM, TP_RTS, TP_CTS, TP_EOMA, TP_ABORT } from "./tp.ts";
 import type { DmResult, J1939Name, TpSession } from "./j1939types.ts";
 import type { StoredSession } from "./store.ts";
-import { catalogue, decodeSeries, sessionFields } from "./signals.ts";
+import { catalogue, decodeSeries, sessionFields, refKey } from "./signals.ts";
 import type { Catalogue, SigRef, SeriesOut, SignalFile } from "./signals.ts";
 import { buildPyramid, PYRAMID_FROM } from "./plot-decimate.ts";
 import type { Pyramid } from "./plot-decimate.ts";
@@ -51,6 +51,8 @@ import { TOOL_VERSION } from "./version.ts";
 import { compileSearch, searchRange, EVENT_WORD } from "./search.ts";
 import type { CompiledSearch, SearchSpec } from "./search.ts";
 import { lastAtOrBefore } from "./goto.ts";
+import { Resolver, compileList, evaluateCalcs, decodedNeeds, calcNeeds, calcMessage, isCalcRef, targetText } from "./calc.ts";
+import type { CalcDef, CalcError, CalcOut, Compiled, Decoded } from "./calc.ts";
 
 // ---------------------------------------------------------------- messages
 
@@ -91,6 +93,10 @@ export type ToWorker =
   /** Plots, Convert and Diagnostics place every open file on one time line; `offsets`: seconds typed per file id. */
   | { type: "catalogue"; qid: number; offsets: Record<number, number> }
   | { type: "series"; qid: number; refs: SigRef[]; offsets: Record<number, number> }
+  /** The calculated signals (calc.ts), whenever the page's list changes. */
+  | { type: "calcDefs"; defs: CalcDef[] }
+  /** Works out one definition (new or edited; the others as sent with calcDefs) for the page's preview. */
+  | { type: "calcTest"; qid: number; def: CalcDef; replaces: string | null; offsets: Record<number, number> }
   | { type: "convert"; job: number; fileIds: number[]; spec: ConvertSpec; offsets: Record<number, number> }
   | { type: "exportPlan"; job: number; refs: SigRef[]; spec: SigExportSpec; offsets: Record<number, number> }
   | { type: "export"; job: number; refs: SigRef[]; spec: SigExportSpec; offsets: Record<number, number>; exportedAt: string }
@@ -119,6 +125,27 @@ export interface DiagRequest {
   userOverCycle: boolean;
   /** Bit rate in bit/s, or null. */
   bitRate: number | null;
+}
+
+/** How each calculated signal compiled against the open files and databases. */
+export interface CalcStatus { name: string; error: CalcError | null; trigger: string; inputs: string[] }
+
+/** The preview of one calculated signal: its first values, how many samples, how many NA and why. */
+export interface CalcTestOut {
+  name: string;
+  error: CalcError | null;
+  note?: string;
+  trigger: string;
+  inputs: string[];
+  n: number;
+  na: [number, number][];
+  /** The first samples as [t ns, value (NaN = NA), NA reason]; then the first ones with a value, if those were all NA. */
+  first: [number, number, number][];
+  firstKnown: [number, number][];
+  min: number | null;
+  max: number | null;
+  ms: number;
+  timeline: Timeline;
 }
 
 /** The shared time line of Plots, Convert and Diagnostics: what its 0 ns is as a calendar time. */
@@ -373,7 +400,8 @@ export type FromWorker =
   | { type: "hash"; fileId: number; sha256: string }
   | { type: "decoded"; qid: number; r: number; out: DecodeOut }
   | { type: "layout"; qid: number; r: number; out: LayoutOut }
-  | { type: "catalogue"; qid: number; cat: Catalogue; timeline: Timeline }
+  | { type: "catalogue"; qid: number; cat: Catalogue; timeline: Timeline; calc: CalcStatus[] }
+  | { type: "calcTest"; qid: number; out: CalcTestOut }
   | { type: "series"; qid: number; out: (SeriesOut & { pyr: Pyramid | null })[]; timeline: Timeline }
   | { type: "progress"; job: number; done: number; total: number }
   | { type: "converted"; job: number; blob: Blob | null; name: string; result: (ConvertResult & { format: string }) | null; error?: string }
@@ -986,15 +1014,89 @@ function signalFiles(list: OpenFile[], shifts: number[]): SignalFile[] {
   }));
 }
 
-/** Decodes the refs, file by file. */
-function seriesFor(refs: SigRef[], offsets: Record<number, number>): { out: SeriesOut[]; tl: Timeline } {
+// ---------------------------------------------------------------- calculated signals
+
+let calcDefs: CalcDef[] = [];
+
+/** The definitions compiled against what the open files' frames match now. */
+function compileCalcs(sf: SignalFile[], defs = calcDefs, cat = catalogue(sf)): { byName: Map<string, Compiled>; list: Compiled[] } {
+  return compileList(defs, new Resolver(cat.messages, defs.map((d) => d.name.trim()), sf.map((f) => ({ fileId: f.fileId, name: f.name }))));
+}
+
+/** One status per definition, in the list's order (the page matches them by place and name). */
+function calcStatus(list: Compiled[]): CalcStatus[] {
+  return list.map((c) => ({
+    name: c.name, error: c.error, trigger: c.trigger ? targetText(c.trigger) : "", inputs: c.inputs.map(targetText),
+  }));
+}
+
+/** Works out calculated signals: decodes every decoded signal they need (one pass per file), then each in order. */
+function runCalcs(names: string[], compiled: Map<string, Compiled>, sf: SignalFile[]): Map<string, CalcOut> {
+  const need = decodedNeeds(names, compiled);
+  const decoded = new Map<string, Decoded>();
+  const got = new Map<SigRef, SeriesOut>();
+  for (const f of sf) for (const o of decodeSeries(f, need)) got.set(o.ref, o);
+  for (const r of need) {
+    const o = got.get(r);
+    decoded.set(refKey(r), o ? { series: o.series, note: o.note, frames: o.frames } : { series: null, note: "the file is no longer open" });
+  }
+  return evaluateCalcs(names, compiled, decoded);
+}
+
+/** Decodes the refs, file by file, and works out the calculated ones. */
+function seriesFor(refs: SigRef[], offsets: Record<number, number>): { out: SeriesOut[]; tl: Timeline; compiled: Map<string, Compiled> | null; calcs: Map<string, CalcOut> | null } {
   const { list, shifts, tl } = timeline(offsets);
   const sf = signalFiles(list, shifts);
   const out: SeriesOut[] = [];
   const byKey = new Map<SigRef, SeriesOut>();
-  for (const f of sf) for (const o of decodeSeries(f, refs)) byKey.set(o.ref, o);
+  const plain = refs.filter((r) => !isCalcRef(r));
+  for (const f of sf) for (const o of decodeSeries(f, plain)) byKey.set(o.ref, o);
+  const calcRefs = refs.filter(isCalcRef);
+  let compiled: Map<string, Compiled> | null = null, calcs: Map<string, CalcOut> | null = null;
+  if (calcRefs.length) {
+    compiled = compileCalcs(sf).byName;
+    calcs = runCalcs(calcRefs.map((r) => r.signal), compiled, sf);
+    for (const r of calcRefs) {
+      const c = calcs.get(r.signal);
+      const o: SeriesOut = { ref: r, series: c?.series ?? null, reordered: 0 };
+      // Each output gets its own copy of the values: the same signal may be asked for twice, and buffers are transferred.
+      if (o.series && refs.filter((x) => x === r || (isCalcRef(x) && x.signal === r.signal)).length > 1) o.series = { ...o.series, t: o.series.t.slice(), v: o.series.v.slice() };
+      const note = c?.note ?? (c ? undefined : `no calculated signal is called "${r.signal}"`);
+      if (note) o.note = note;
+      byKey.set(r, o);
+    }
+  }
   for (const r of refs) out.push(byKey.get(r) ?? { ref: r, series: null, reordered: 0, note: "the file is no longer open" });
-  return { out, tl };
+  return { out, tl, compiled, calcs };
+}
+
+function runCalcTest(m: Extract<ToWorker, { type: "calcTest" }>): CalcTestOut {
+  const { list, shifts, tl } = timeline(m.offsets);
+  const sf = signalFiles(list, shifts);
+  const defs = calcDefs.filter((d) => d.name.trim() !== (m.replaces ?? "").trim() && d.name.trim() !== m.def.name.trim());
+  defs.push(m.def);
+  const compiled = compileCalcs(sf, defs).byName;
+  const name = m.def.name.trim();
+  const c = compiled.get(name);
+  const base: CalcTestOut = { name, error: c?.error ?? null, trigger: c?.trigger ? targetText(c.trigger) : "", inputs: c?.inputs.map(targetText) ?? [], n: 0, na: [], first: [], firstKnown: [], min: null, max: null, ms: 0, timeline: tl };
+  if (!c || c.error) return base;
+  const t0 = Date.now();
+  const out = runCalcs([name], compiled, sf).get(name)!;
+  base.ms = Date.now() - t0;
+  if (out.note) base.note = out.note;
+  const s = out.series;
+  if (!s) return base;
+  base.n = s.t.length;
+  base.na = out.na;
+  const r = out.reasons!;
+  for (let i = 0; i < Math.min(12, s.t.length); i++) base.first.push([s.t[i], s.v[i], r[i]]);
+  if (base.first.some((x) => x[2])) {
+    for (let i = 0; i < s.t.length && base.firstKnown.length < 5; i++) if (!r[i]) base.firstKnown.push([s.t[i], s.v[i]]);
+  }
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < s.v.length; i++) { const x = s.v[i]; if (x < lo) lo = x; if (x > hi) hi = x; }
+  if (lo <= hi) { base.min = lo; base.max = hi; }
+  return base;
 }
 
 /** Running jobs (conversion, export) that the page may cancel. */
@@ -1058,8 +1160,8 @@ async function runConvert(m: Extract<ToWorker, { type: "convert" }>): Promise<vo
 }
 
 /** The export's tables, time column and the signals left out (no samples, or no longer decodable). */
-function exportTables(refs: SigRef[], spec: SigExportSpec, offsets: Record<number, number>): { tables: ExportTable[]; time: TimeSpec; series: Series[]; skipped: string[]; tl: Timeline; notes: string[] } {
-  const { out, tl } = seriesFor(refs, offsets);
+function exportTables(refs: SigRef[], spec: SigExportSpec, offsets: Record<number, number>): { tables: ExportTable[]; time: TimeSpec; series: Series[]; skipped: string[]; tl: Timeline; notes: string[]; calc: ExportMeta["calculated"]; calcFiles: number[] } {
+  const { out, tl, compiled, calcs } = seriesFor(refs, offsets);
   const skipped: string[] = [];
   const notes: string[] = [];
   const series: Series[] = [];
@@ -1095,11 +1197,30 @@ function exportTables(refs: SigRef[], spec: SigExportSpec, offsets: Record<numbe
     tables = [commonTable("signals", series, base, { method: spec.fill, maxAgeNs })];
   }
   if (spec.textColumns) tables = addTextColumns(tables);
-  return { tables, time, series, skipped, tl, notes };
+  // Every calculated signal written, and every one they use, with its formula, trigger and inputs.
+  const calc: NonNullable<ExportMeta["calculated"]> = [];
+  const calcFiles = new Set<number>();
+  if (compiled && calcs) {
+    const names = calcNeeds(refs.filter(isCalcRef).map((r) => r.signal).filter((n) => calcs.get(n)?.series), compiled);
+    for (const n of names) {
+      const c = compiled.get(n);
+      if (!c || c.error || !c.trigger) continue;
+      for (const t of [...c.inputs, c.trigger]) if (t.kind === "sig") calcFiles.add(t.ref.file);
+      const o = calcs.get(n);
+      const na = o ? o.na.reduce((a, [, k]) => a + k, 0) : 0;
+      calc.push({
+        name: c.def.name, unit: c.def.unit, formula: c.def.formula, trigger: targetText(c.trigger),
+        inputs: c.inputs.map((t, k) => `[${c.inputTexts[k]}] = ${targetText(t)}`),
+        samples: o?.series ? `${o.series.t.length} samples, ${na} NA` : "",
+        written: refs.some((r) => isCalcRef(r) && r.signal === n),
+      });
+    }
+  }
+  return { tables, time, series, skipped, tl, notes, calc, calcFiles: [...calcFiles] };
 }
 
-function exportMeta(refs: SigRef[], exportedAt: string, notes: string[]): ExportMeta {
-  const used = new Set(refs.map((r) => r.file));
+function exportMeta(refs: SigRef[], exportedAt: string, notes: string[], calc: ExportMeta["calculated"] = [], calcFiles: number[] = []): ExportMeta {
+  const used = new Set([...refs.filter((r) => !isCalcRef(r)).map((r) => r.file), ...calcFiles]);
   return {
     toolVersion: TOOL_VERSION, exportedAt,
     sources: [...files.values()].filter((f) => used.has(f.fileId)).map((f) => ({ name: f.file.name, sha256: f.sha256 || null, ...(f.sha256 ? {} : { note: "checksum not computed yet" }) })),
@@ -1109,6 +1230,7 @@ function exportMeta(refs: SigRef[], exportedAt: string, notes: string[]): Export
       "On channels matched by PGN (J1939), each source address is its own signal; nothing from two senders is mixed.",
       ...notes,
     ],
+    ...(calc && calc.length ? { calculated: calc } : {}),
   };
 }
 
@@ -1122,7 +1244,7 @@ async function runExport(m: Extract<ToWorker, { type: "export" | "exportPlan" }>
     plan = planExport(x.tables, m.spec.format, x.time, { tooManyRows: m.spec.tooManyRows });
     if (m.type === "exportPlan") { post({ type: "exportPlan", job: m.job, plan, signals: x.series.length, skipped }); return; }
     if (plan.problems.length) throw new Error(plan.problems.join(" "));
-    const about = aboutRows(exportMeta(m.refs, m.exportedAt, x.notes), x.tables, m.spec.layout, x.time, plan);
+    const about = aboutRows(exportMeta(m.refs, m.exportedAt, x.notes, x.calc, x.calcFiles), x.tables, m.spec.layout, x.time, plan);
     const type = m.spec.format === "csv" ? "application/zip" : "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
     const sink = new BlobSink(type);
     post({ type: "progress", job: m.job, done: 0, total: plan.totalRows });
@@ -1295,7 +1417,26 @@ self.onmessage = (ev: MessageEvent<ToWorker>) => {
     }
     case "catalogue": {
       const { list, shifts, tl } = timeline(m.offsets);
-      post({ type: "catalogue", qid: m.qid, cat: catalogue(signalFiles(list, shifts)), timeline: tl });
+      const sf = signalFiles(list, shifts);
+      const cat = catalogue(sf);
+      // One definition that cannot be checked must never keep the signal lists from updating.
+      let calc: CalcStatus[];
+      try { calc = calcStatus(compileCalcs(sf, calcDefs, cat).list); } catch (e) {
+        calc = calcDefs.map((d) => ({ name: d.name.trim(), error: { message: `The calculated signals could not be checked: ${(e as Error)?.message ?? String(e)}`, where: "formula" }, trigger: "", inputs: [] }));
+      }
+      if (calcDefs.length) cat.messages.push(calcMessage(calcDefs));
+      post({ type: "catalogue", qid: m.qid, cat, timeline: tl, calc });
+      break;
+    }
+    case "calcDefs":
+      calcDefs = m.defs;
+      break;
+    case "calcTest": {
+      let out: CalcTestOut;
+      try { out = runCalcTest(m); } catch (e) {
+        out = { name: m.def.name, error: { message: `The working out stopped: ${(e as Error).message}`, where: "formula" }, trigger: "", inputs: [], n: 0, na: [], first: [], firstKnown: [], min: null, max: null, ms: 0, timeline: timeline(m.offsets).tl };
+      }
+      post({ type: "calcTest", qid: m.qid, out });
       break;
     }
     case "series": {

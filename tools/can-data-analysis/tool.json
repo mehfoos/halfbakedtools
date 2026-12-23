@@ -1,7 +1,7 @@
 {
   "slug": "can-data-analysis",
   "name": "CAN data analysis",
-  "summary": "Open CAN bus log files (Vector ASC and BLF, PEAK TRC, candump) in your browser and look through every frame, in time order or one row per identifier. Your files are never uploaded. Under development: decoding with databases, J1939, plots and conversion come in later phases.",
+  "summary": "Open CAN bus log files (Vector ASC and BLF, PEAK TRC, candump) in your browser: look through every frame, decode signals with DBC files or your own J1939 Digital Annex, plot them, work out calculated signals, list J1939 fault codes and check the bus, convert logs and export signals to CSV or Excel. Your files are never uploaded.",
   "tagline": "Under development: read CAN log files without uploading them.",
   "order": 2,
   "topic": "Science and engineering",
@@ -9,6 +9,7 @@
   "added": "2026-12-20",
   "pages": [
     { "page": "index", "label": "Tool" },
+    { "page": "offline", "label": "Offline copy (download)", "nav": false },
     { "page": "methods", "label": "Methods and limits" }
   ]
 }

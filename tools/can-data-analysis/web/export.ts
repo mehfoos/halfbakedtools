@@ -293,6 +293,11 @@ export interface ExportMeta {
   sources: { name: string; sha256: string | null; note?: string }[];
   databases: { name: string; sha256: string | null; note?: string }[];
   notes?: string[];
+  /**
+   * Calculated signals written (and those they use): name, unit, formula as typed, the trigger and each input as the
+   * export names them, and the sample and NA counts.
+   */
+  calculated?: { name: string; unit: string; formula: string; trigger: string; inputs: string[]; samples: string; written: boolean }[];
 }
 
 function timeText(time: TimeSpec): string {
@@ -327,6 +332,12 @@ export function aboutRows(meta: ExportMeta, tables: ExportTable[], layout: Layou
   for (const d of meta.databases) rows.push(["Database", d.name, "SHA-256", d.sha256 ?? "not computed", ...(d.note ? [d.note] : [])]);
   if (!meta.databases.length) rows.push(["Database", "none"]);
   for (const n of meta.notes ?? []) rows.push(["Note", n]);
+  if (meta.calculated?.length) {
+    rows.push(["Calculated signals", "worked out by this tool at each sample of the trigger signal; every other input at its latest sample at or before that time (never a later one); empty (NA) before an input's first sample and where the formula has no value (division by zero, NA inputs and others: see the methods page)"]);
+    for (const c of meta.calculated) {
+      rows.push(["Calculated signal", c.name, "Unit", c.unit, "Formula", c.formula, "Trigger", c.trigger, "Inputs", c.inputs.join("; ") || "none", "Samples", c.samples, ...(c.written ? [] : ["Not written: used by another calculated signal"])]);
+    }
+  }
   if (plan) for (const w of plan.warnings) rows.push(["Warning", w]);
   rows.push([]);
   rows.push(["Table", "Rows", "How the rows were chosen"]);
@@ -346,7 +357,8 @@ export function aboutRows(meta: ExportMeta, tables: ExportTable[], layout: Layou
         f ? FILL_LABEL[f.method] : "none: own time stamps",
         f && f.maxAgeNs !== null ? nsText(f.maxAgeNs) : f ? "none" : "",
         f ? (f.from === "signal" ? "rule for this signal" : f.from === "unit" ? `rule for unit "${c.series.unit}"` : "default") : "",
-        c.text ? "value-table text for the value in the column before; empty where that value has no text" + (f?.note ? "; " + f.note : "") : f ? f.note : "",
+        (c.series.formula !== undefined ? `calculated: ${c.series.formula}` + (c.text || f?.note ? "; " : "") : "") +
+          (c.text ? "value-table text for the value in the column before; empty where that value has no text" + (f?.note ? "; " + f.note : "") : f ? f.note : ""),
       ]);
     }
   }

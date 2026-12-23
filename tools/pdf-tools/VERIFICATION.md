@@ -16,6 +16,7 @@ What the tool relies on, what it was checked against, and when.
 
 | Item | Test |
 |---|---|
+| Bookmarks and title: kept from one PDF at the pages' new places, resized places, named destinations, loops, two PDFs, redaction, password-protected sources; optional password; ten more scripts, regular and bold; line breaks in scripts without spaces | `core.test.ts` "bookmarks: …", "password…", "noto: Gujarati…", "wrapping: …" |
 | Make PDF look scanned: options kept in range; same seed, same pixels; tilt within the limit; pages alike unless "different on each page"; strength 0 changes nothing; greyscale has no colour, black and white only black and white; darker print is darker; one picture per page at the page's size | `core.test.ts` "look scanned: …" |
 | Page-range text: pages, ranges, open and reverse ranges, rejection of bad input | `core.test.ts` "ranges: …" |
 | Add/remove source; move, duplicate, remove, rotate, resize pages | `core.test.ts` "session: …" |
@@ -37,6 +38,22 @@ What the tool relies on, what it was checked against, and when.
 | No network APIs in the tool's code; no off-site loads in pages; security policy present and strict | `privacy.test.ts` |
 
 ## Behaviour: end-to-end run in a browser
+
+**22 December 2026, bookmarks, passwords, scripts** (headless Chromium, production build, small generated files):
+
+- Bookmarks: Organise, Extract, Remove pages, Split, Rotate, Resize, Crop, Page numbers, Watermark, Sign, Edit, OCR, Compress
+  (to a size, and pages as pictures), Unlock and Merge with a picture were saved from a five-page PDF with bookmarks and read
+  with pikepdf (qpdf): every bookmark went to the right page and height, titles kept, no syntax problems. Merge of two PDFs and
+  Redact: none, as stated.
+- Passwords: all 19 tasks offering one, and Protect PDF, saved with a password containing a non-English letter; qpdf refused each file without it and opened it
+  with it (AES-256, revision 6). A 200 kB limit with a password gave a 191 kB file. Mismatched passwords refused; "Start
+  again" cleared them; the box is hidden when saving as pictures.
+- Sources locked by qpdf with RC4-128, AES-128 and AES-256, with and without a compressed index: title and bookmarks kept.
+- Scripts: a line in each new script saved from Text to PDF, drawn by poppler, was compared by eye with Chromium's own
+  drawing in the same font: same shapes and joins. `pdftotext` gave back every line exactly. Repeated in the offline copy
+  from disk. Added text in Edit PDF: two-line boxes drawn by poppler, lines no longer touch in Burmese, Tibetan and Khmer.
+  Not checked by readers of these languages.
+- Phone size (412 px): no sideways scroll. Not tried: Firefox, Safari, real phones, large real-world PDFs with bookmarks.
 
 Word, Excel, PowerPoint to PDF, 2026-12-13: headless Chrome 158 (Playwright 1.63) limited to 2 processor cores
 (`taskset`), a local static server sending no special headers (as GitHub Pages), a fresh browser profile per run

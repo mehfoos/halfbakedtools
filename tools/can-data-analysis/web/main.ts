@@ -1,5 +1,6 @@
-// The tool page: Files, Databases, Channels and Project panels, and the views: the trace here, and the Plots,
-// Diagnostics and Convert tabs in ui-plots.ts, ui-diag.ts and ui-convert.ts (shown as tabs by this file). All reading, filtering, database
+// The tool page, as tabs in the order of the work (shown by this file; pure rules in tabs.ts): Set-up (the Files,
+// Databases, Channels and Project panels), then the views: the trace here, and the Plots, Diagnostics, Convert and
+// Calculated tabs in ui-plots.ts, ui-diag.ts, ui-convert.ts and ui-calc.ts. All reading, filtering, database
 // lookup and decoding happens in the worker (worker.ts); this file only asks it for what is on screen and draws it.
 // The Databases and Channels panels and the clash dialog are in ui-db.ts, the Project panel in ui-project.ts, the
 // J1939 parts of the trace (fields, sessions, DM1/DM2, address claims) in ui-j1939.ts.
@@ -16,15 +17,28 @@ import { initProjectPanel } from "./ui-project.ts";
 import { initPlots } from "./ui-plots.ts";
 import { initConvert } from "./ui-convert.ts";
 import { initDiag } from "./ui-diag.ts";
-import { setCatalogue } from "./ui-signals.ts";
+import { setCatalogue, timelineOf } from "./ui-signals.ts";
+import { initCalc } from "./ui-calc.ts";
+import type { CalcUi } from "./ui-calc.ts";
 import { jCellsFrame, jCellsSession, jLines, sessLines, sessSummary, sessDetail, renderClaims, fileJ1939Facts, fileOrphansHtml, SESSION_TYPE } from "./ui-j1939.ts";
-import { initCollapse } from "./ui-collapse.ts";
+import { initCollapse, setExpanded } from "./ui-collapse.ts";
+import { initTips } from "./tip.ts";
+import { icon } from "./icons.ts";
 import { compileSearch, scopesText, SCOPES, EVENT_WORD } from "./search.ts";
 import type { Scope, SearchSpec } from "./search.ts";
 import { parseRowNumber, parseSeconds, parseClock } from "./goto.ts";
 import type { GotoKind } from "./goto.ts";
+import { stepTab, shownTabs, splitShare, clampShare, setupStatus } from "./tabs.ts";
+import { filterChips, withoutChip } from "./chips.ts";
+import type { ChipKey } from "./chips.ts";
+import { TAB_NAMES } from "./config.ts";
+import type { RefMap, Settings, SetupState, TraceState } from "./config.ts";
 
 const worker: Worker = new CanWorker();
+/** The tabs' order: Set-up, Trace, Plots, Diagnostics, Convert, Calculated (see "tabs" below). */
+const TRACE = 1, PLOTS = 2;
+/** The Databases panel's counts for the Set-up status line; set once the panel is made. */
+let dbFacts = () => ({ databases: 0, dbsReading: 0, dbsFailed: 0, dbsUnread: 0, clashes: 0 });
 const send = (m: ToWorker) => worker.postMessage(m);
 
 // ---------------------------------------------------------------- files
@@ -61,15 +75,17 @@ function addFiles(list: FileList | File[]): void {
   addLogs(all.filter((f) => !isDb(f) && !isProject(f)));
 }
 
-function addLogs(list: File[]): void {
+function addLogs(list: File[]): number[] {
+  const ids: number[] = [];
   for (const file of list) {
     if (fileUis.size >= MAX_VIEW_FILES) { alertFiles(`At most ${MAX_VIEW_FILES} files can be open at once.`); break; }
     const id = nextFileId++;
+    ids.push(id);
     const el = document.createElement("li");
     el.className = "file";
     el.innerHTML = `
-      <div class="fhead"><button type="button" class="ftoggle" aria-expanded="true" aria-controls="fbody-${id}" title="Show or hide this file's details"><span class="tri" aria-hidden="true"></span><span class="fname"></span></button><span class="muted small fsize"></span><span class="small fbrief"></span><span class="grow"></span>
-        <button type="button" class="small fremove">Remove</button></div>
+      <div class="fhead"><button type="button" class="ftoggle" aria-expanded="true" aria-controls="fbody-${id}" data-tip="Show or hide this file's details"><span class="tri" aria-hidden="true">${icon("chevron")}</span><span class="fname"></span></button><span class="muted small fsize"></span><span class="small fbrief"></span><span class="grow"></span>
+        <button type="button" class="ibtn fremove" data-tip="Remove this file">${icon("close")}</button></div>
       <div class="fbody" id="fbody-${id}">
       <div class="frow"><label>Format <select class="ffmt"></select></label><span class="small muted fdet"></span></div>
       <div class="frow fprog"><progress max="1" value="0"></progress><span class="small fpct"></span>
@@ -87,17 +103,7 @@ function addLogs(list: File[]): void {
     const ui: FileUi = { id, file, s: null, el, q, skipKey: "", notesKey: "", offset: 0, sha256: "" };
     fileUis.set(id, ui);
     (q(".fremove") as HTMLButtonElement).setAttribute("aria-label", `Remove ${file.name}`);
-    q(".fremove").addEventListener("click", () => {
-      send({ type: "remove", fileId: id });
-      fileUis.delete(id);
-      el.remove();
-      updateFilesNote();
-      for (const k of Object.keys(app.assign)) if (k.startsWith(`${id}:`)) delete app.assign[k];
-      filesChanged(true);
-      viewsChanged();
-      dbPanel.channelsChanged();
-      projectPanel.update();
-    });
+    q(".fremove").addEventListener("click", () => removeLog(id));
     q(".foff").addEventListener("change", (e) => {
       const v = Number((e.target as HTMLInputElement).value);
       ui.offset = Number.isFinite(v) ? v : 0;
@@ -115,6 +121,21 @@ function addLogs(list: File[]): void {
     send({ type: "open", fileId: id, file });
   }
   updateFilesNote();
+  return ids;
+}
+
+function removeLog(id: number): void {
+  const ui = fileUis.get(id);
+  if (!ui) return;
+  send({ type: "remove", fileId: id });
+  fileUis.delete(id);
+  ui.el.remove();
+  updateFilesNote();
+  for (const k of Object.keys(app.assign)) if (k.startsWith(`${id}:`)) delete app.assign[k];
+  filesChanged(true);
+  viewsChanged();
+  dbPanel.channelsChanged();
+  projectPanel.update();
 }
 
 /** The Files heading's summary (shown also when the section is collapsed) and the "every file" buttons. */
@@ -122,11 +143,20 @@ function updateFilesNote(): void {
   const list = [...fileUis.values()];
   const frames = list.reduce((n, u) => n + (u.s?.frames ?? 0), 0);
   const reading = list.filter((u) => u.s?.status === "reading" || !u.s).length;
-  const bad = list.filter((u) => u.s && (u.s.status === "error" || u.s.status === "budget" || u.s.status === "unknown")).length;
-  $("filesNote").textContent = list.length
-    ? `${nf(list.length)} file${list.length > 1 ? "s" : ""}, ${nf(frames)} frames${reading ? `, ${nf(reading)} being read` : ""}${bad ? `, ${nf(bad)} needing attention` : ""}`
+  const bad = list.filter((u) => u.s && stoppedEarly(u.s)).length;
+  // A file that stopped early (or whose format is not known) shows a warning mark in the heading, so the section can be
+  // collapsed without hiding it.
+  const warn = bad ? `${nf(bad)} not read to the end or needing a format` : "";
+  $("filesNote").innerHTML = list.length
+    ? `${nf(list.length)} file${list.length > 1 ? "s" : ""}, ${nf(frames)} frames${reading ? `, ${nf(reading)} being read` : ""}${warn ? `, <span class="warnmark">${icon("warn")}${esc(warn)}</span>` : ""}`
     : "";
   $("fileListBar").hidden = list.length < 2;
+  updateSetupStatus();
+}
+
+/** The file was not read to its end, or its format is not known: its entry and the Files heading say so. */
+function stoppedEarly(s: FileSummary): boolean {
+  return s.status === "error" || s.status === "budget" || s.status === "cancelled" || s.status === "unknown";
 }
 
 /** One line for a file's collapsed entry: format, frames, and anything that needs attention. */
@@ -218,12 +248,12 @@ function fileUpdate(s: FileSummary): void {
     (d.querySelector(".summary-note") as HTMLElement).textContent = `${notes.length}`;
     (d.querySelector(".facts") as HTMLElement).innerHTML = notes.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
   }
-  q(".fbrief").textContent = fileBrief(s);
+  q(".fbrief").innerHTML = stoppedEarly(s) ? `<span class="warnmark">${icon("warn")}<span class="sr-only">Needs attention: </span></span>${esc(fileBrief(s))}` : esc(fileBrief(s));
   updateFilesNote();
   if (!before || before.channels.join() !== s.channels.join() || before.format !== s.format) { dbPanel.channelsChanged(); projectPanel.update(); }
   const framesChanged = !before || before.frames !== s.frames || before.events.length !== s.events.length || before.status !== s.status || before.j1939.sessions !== s.j1939.sessions;
   if (framesChanged) filesChanged(s.status !== "reading");
-  if (s.status !== "reading" && (!before || before.status !== s.status || before.frames !== s.frames)) viewsChanged();
+  if (s.status !== "reading" && (!before || before.status !== s.status || before.frames !== s.frames)) { viewsChanged(); if (before?.status !== s.status) projectPanel.update(); }
   updateClaims();
 }
 
@@ -296,7 +326,7 @@ function filesChanged(now: boolean): void {
   updateMemLine();
   clearTimeout(refreshTimer);
   const wait = now ? 30 : Math.max(30, 1500 - (Date.now() - lastRefresh));
-  refreshTimer = window.setTimeout(refreshView, wait);
+  refreshTimer = window.setTimeout(() => { refreshTimer = 0; refreshView(); }, wait);
 }
 
 function updateChannelFilter(): void {
@@ -386,26 +416,27 @@ function monoCh(): number {
 function setGridClasses(): void {
   grid.className = `grid ${mode}${slots.length > 1 ? " merged" : ""}${timeMode === "abs" ? " abs" : ""}${jCols ? " j1939" : ""}`;
   const merged = slots.length > 1;
-  const tHead = timeMode === "abs" ? "Date and time" : timeMode === "delta" ? "Since previous (s)" : "Time (s)";
+  const tHead = timeMode === "abs" ? "Date and time" : timeMode === "delta" ? "Δt (s)" : "Time (s)";
+  const tTip = timeMode === "abs" ? "Date and time of the row, on the log's clock" : timeMode === "delta" ? "Since previous row: the time from the row before in this view" : "Time from the start of the recording";
   const abs = timeMode === "abs";
   const X: Col = ["c-x", `<span class="sr-only">Signals</span>`, undefined, "3ch", "3ch"];
-  const F: Col[] = merged ? [["c-f", "File", undefined, "12ch", "10ch"]] : [];
+  const F: Col[] = merged ? [["c-f", "File", "The file the row comes from; point at a name to read it in full", "12ch", "10ch"]] : [];
   const J: Col[] = jCols ? [
     ["c-pri num", "Pri", "J1939 priority (bits 28 to 26)", "3ch", null],
     ["c-pgn", "PGN", "J1939 parameter group number in hexadecimal; point at a value for its decimal form. * after it: the reserved bit (bit 25) is set, and how to read such a frame is not confirmed", "6ch", "6ch"],
-    ["c-da", "DA", "J1939 destination address (PDU1); \"global\" for 0xFF; – for PDU2, which has none", "6ch", "6ch"],
+    ["c-da", "DA", "J1939 destination address (PDU1) in hexadecimal; FF is the global address (all); – for PDU2, which has none", "3ch", "3ch"],
     ["c-sa", "SA", "J1939 source address", "3ch", "3ch"],
   ] : [];
   const M: Col = ["c-msg", "Message", "Message name from the databases; blank when no database defines it" + (jCols ? ". On J1939 channels, the J1939 meaning follows (DM1/DM2, requests, address claims, transport)" : ""), jCols ? "30ch" : "18ch", "14ch"];
   const cols: Col[] = mode === "chrono"
-    ? [X, ["c-t", tHead, undefined, abs ? "30ch" : "13ch", abs ? "28ch" : "11ch"], ...F, ["c-ch", "Ch", undefined, "4ch", "3ch"], ["c-id", "Identifier", undefined, "9ch", "9ch"], ...J, M,
+    ? [X, ["c-t", tHead, tTip, abs ? "30ch" : "13ch", abs ? "28ch" : "11ch"], ...F, ["c-ch", "Ch", "Channel", "4ch", "3ch"], ["c-id", "Identifier", "CAN identifier in hexadecimal: 3 digits for 11-bit, 8 for 29-bit", "9ch", "9ch"], ...J, M,
       ["c-dir", "Dir", "Rx or Tx; NA when the file does not say", "3ch", null], ["c-type", "Type", undefined, jCols ? "8ch" : "7ch", "6ch"],
       ["c-dlc", "DLC", "Length code as in the file", "3ch", null], ["c-len", "Len", "Number of data bytes", jCols ? "4ch" : "3ch", null], ["c-data", "Data (hex)", undefined, "minmax(24ch, 1fr)", "minmax(24ch, 1fr)"]]
     : [X, fixedTimeCol(), ...F, ["c-ch", "Ch", undefined, "4ch", "3ch"], ["c-id", "Identifier", undefined, "9ch", "9ch"], ...J, M, ["c-type", "Type", undefined, "7ch", "6ch"], ["c-dir", "Dir", undefined, "3ch", null],
       ["c-n num", "Count", undefined, "9ch", "7ch"],
       // With "Since previous row" chosen, the first column already is the time since the identifier's previous frame.
-      ...(timeMode === "delta" ? [] : [["c-since num", "Since previous (s)", "Time from this identifier's previous frame to its latest", "11ch", "10ch"] as Col]),
-      ["c-mean num", "Mean cycle (s)", undefined, "11ch", "10ch"], ["c-dlc", "DLC", undefined, "3ch", null], ["c-data", "Data (hex)", undefined, "minmax(24ch, 1fr)", "minmax(24ch, 1fr)"]];
+      ...(timeMode === "delta" ? [] : [["c-since num", "Δt (s)", "Since previous: the time from this identifier's previous frame to its latest", "11ch", "10ch"] as Col]),
+      ["c-mean num", "Mean cycle (s)", "The mean time between this identifier's frames up to the position", "11ch", "10ch"], ["c-dlc", "DLC", undefined, "3ch", null], ["c-data", "Data (hex)", undefined, "minmax(24ch, 1fr)", "minmax(24ch, 1fr)"]];
   const small = phone.matches;
   const shown = cols.filter((c) => (small ? c[4] : c[3]) !== null);
   // Widths are written in characters of the rows' monospace font and set in pixels, so that the heading (in the
@@ -415,9 +446,10 @@ function setGridClasses(): void {
   const chSum = shown.reduce((n, c) => n + Number(/^(?:minmax\()?(\d+)ch/.exec((small ? c[4] : c[3])!)?.[1] ?? 0), 0);
   grid.style.setProperty("--cols", widths.join(" "));
   grid.style.setProperty("--minw", `${Math.ceil((chSum + 4) * chPx + (shown.length - 1) * 10 + 16)}px`);
-  $("ghead").innerHTML = cols.map(([c, t, title]) => `<span role="columnheader" class="${c}"${title ? ` title="${esc(title)}"` : ""}>${t}</span>`).join("");
+  $("ghead").innerHTML = cols.map(([c, t, title]) => `<span role="columnheader" class="${c}"${title ? ` data-tip="${esc(title)}"` : ""}>${t}</span>`).join("");
   $("legend").hidden = mode !== "fixed";
   $("posSlider").hidden = mode !== "fixed";
+  $("posBar").hidden = mode !== "fixed";
   updateJ1939Bar();
 }
 
@@ -427,7 +459,7 @@ function setGridClasses(): void {
  */
 function fixedTimeCol(): Col {
   if (timeMode === "abs") return ["c-t", "Latest (date and time)", "Date and time of this identifier's last frame at or before the position", "30ch", "28ch"];
-  if (timeMode === "delta") return ["c-t num", "Since previous (s)", "Time from this identifier's previous frame to its last frame at or before the position", "13ch", "11ch"];
+  if (timeMode === "delta") return ["c-t num", "Δt (s)", "Since previous: the time from this identifier's previous frame to its last frame at or before the position", "13ch", "11ch"];
   return ["c-t", "Latest (s)", "Time of this identifier's last frame at or before the position", "13ch", "11ch"];
 }
 
@@ -495,7 +527,32 @@ function setCount(): void {
 
 // ---------------------------------------------------------------- virtual list
 
-const ROWH = 24;
+// Rows are taller on touch screens, so that the show-signals button in each is an easy target; "Compact" (large
+// screens with a mouse only) makes them 20 px.
+const coarse = window.matchMedia("(pointer: coarse)").matches;
+const compactRoom = window.matchMedia("(min-width: 761px)");
+let compact = false;
+let ROWH = coarse ? 28 : 24;
+grid.style.setProperty("--rowh", `${ROWH}px`);
+
+/** Turns "Compact" on or off (smaller rows, fonts and toolbars), keeping the trace's top row in view. */
+function setCompact(on: boolean): void {
+  compact = on;
+  const active = on && compactRoom.matches && !coarse;
+  document.body.classList.toggle("can-compact", active);
+  const b = $("compactBtn");
+  b.setAttribute("aria-pressed", String(on));
+  const h = coarse ? 28 : active ? 20 : 24;
+  if (h === ROWH) return;
+  const top = topExact();
+  ROWH = h;
+  grid.style.setProperty("--rowh", `${ROWH}px`);
+  chPxCache = 0;
+  setGridClasses();
+  layout();
+  const g = geom();
+  if (g.maxTop > 0) gbody.scrollTop = (Math.min(top, g.maxTop) / g.maxTop) * g.range;
+}
 const MAXH = 8_000_000; // keep the scroll height well under browsers' element-size limits; scrolling is scaled above it
 
 function geom() {
@@ -547,6 +604,8 @@ function timeText(t: number, ft: number, dt: number | null, slot: number, delta:
   return fmtSeconds(t);
 }
 const fileName = (slot: number) => esc(fileUis.get(slots[slot]?.fileId)?.file.name ?? "");
+/** The File column's cell: the name, cut to fit, with the full name on pointing. */
+const fileCell = (slot: number) => cell("c-f", fileName(slot), fileName(slot));
 const dirWord = (d: Dir | null) => (d === "rx" ? "Rx" : d === "tx" ? "Tx" : "NA");
 const typeWord = (t: FrameType | null) => (t ? TYPE_WORD[t] : "");
 const cell = (c: string, html: string, title?: string) => `<span role="gridcell" class="${c}"${title ? ` title="${title}"` : ""}>${html}</span>`;
@@ -567,7 +626,7 @@ function chronoRowHtml(r: number, row: RowOut | undefined): string {
   const merged = slots.length > 1;
   const x = row.ev ? cell("c-x", "") : discHtml(r, expanded.has(r), `row ${nf(r + 1)}`);
   const t = cell("c-t", timeText(row.t, row.ft, row.dt, row.slot, true));
-  const f = merged ? cell("c-f", fileName(row.slot)) : "";
+  const f = merged ? fileCell(row.slot) : "";
   const ch = cell("c-ch num", row.ch === null ? "NA" : String(row.ch));
   if (row.ev) return x + t + f + ch + cell("c-ev", `<span class="kw">Event: ${esc(EVENT_WORD[row.kind] ?? row.kind)}</span>${esc(row.text)}`, esc(row.text));
   if (row.ss && row.sess) {
@@ -592,7 +651,7 @@ function fixedRowHtml(x: FixedRow, i: number): string {
   const merged = slots.length > 1;
   const now = x.row === pos;
   const t = timeMode === "delta" ? cell("c-t num", x.since === null ? "first frame" : fmtSeconds(x.since)) : cell("c-t", timeText(x.t, x.ft, null, x.slot, false));
-  return (x.err ? cell("c-x", "") : discHtml(i, fixedExp.has(x.key), `identifier ${fmtId(x.id, x.ext)}`)) + t + (merged ? cell("c-f", fileName(x.slot)) : "") + cell("c-ch num", String(x.ch)) +
+  return (x.err ? cell("c-x", "") : discHtml(i, fixedExp.has(x.key), `identifier ${fmtId(x.id, x.ext)}`)) + t + (merged ? fileCell(x.slot) : "") + cell("c-ch num", String(x.ch)) +
     cell("c-id", (now ? "• " : "") + (x.err ? "error" : fmtId(x.id, x.ext)), now ? "The frame at the current position" : undefined) + (jCols ? jCellsFrame(x.id, x.ext && !x.err, isJRow(x.slot, x.ch)) : "") + msgHtml(x.msg, x.clash) +
     cell("c-type", TYPE_WORD[x.type]) + cell("c-dir", dirWord(x.dir)) + cell("c-n num", nf(x.count)) +
     (timeMode === "delta" ? "" : cell("c-since num", fmtSeconds(x.since))) + cell("c-mean num", fmtSeconds(x.mean)) +
@@ -712,7 +771,8 @@ function showDetail(): void {
   const d = $("detail");
   if (mode === "chrono") {
     const row = sel >= 0 ? cache.get(sel) : undefined;
-    if (!row) { if (sel < 0) d.innerHTML = `<p class="muted">Select a row to see all of it here. Arrow keys move the selection; Page Up and Page Down move by a screen; Enter shows or hides a frame's signals.</p>`; return; }
+    if (!row) { if (sel < 0) { d.innerHTML = `<p class="muted">Select a row to see all of it here. Keys are listed under the help button (?).</p>`; traceMark(null); } return; }
+    traceMark(slots[row.slot] ? { fileId: slots[row.slot].fileId, ft: row.ft } : null);
     const s = slots[row.slot];
     const abs = s && s.startMs !== null ? fmtDateTime(s.startMs, row.ft + s.offsetNs, s.utc) : "NA (the file gives no start time)";
     const head = `<p><strong>Row ${nf(sel + 1)} of ${nf(viewN)}</strong>${slots.length > 1 ? `, ${fileName(row.slot)}` : ""}: ${fmtSeconds(row.t)} s from start; ${esc(abs)}; ${row.dt === null ? "first row" : `${fmtSeconds(row.dt)} s after the row before`}.</p>`;
@@ -726,7 +786,8 @@ function showDetail(): void {
   } else {
     const x = fixedRows[fixedSel];
     const at = fixedAt ? `Position: row ${nf(pos + 1)} of ${nf(viewN)}, ${fmtSeconds(fixedAt.t)} s from start.` : "";
-    if (!x) { d.innerHTML = `<p>${at}</p><p class="muted">Select an identifier; Next and Previous of this identifier then jump between its frames. Left and right arrow keys step one frame; Enter shows or hides its signals.</p>`; return; }
+    traceMark(fixedAt && slots[fixedAt.slot] ? { fileId: slots[fixedAt.slot].fileId, ft: fixedAt.ft } : null);
+    if (!x) { d.innerHTML = `<p>${at}</p><p class="muted">Select an identifier; the Same ID buttons then jump between its frames. Keys are listed under the help button (?).</p>`; return; }
     d.innerHTML = `<p>${at}</p><p><strong>${x.err ? "Error frames" : `Identifier ${fmtId(x.id, x.ext)}`}</strong>${x.clash ? " (databases define it differently: nothing decoded until you choose)" : x.msg ? ` (${esc(x.msg)})` : ""}, channel ${x.ch}${slots.length > 1 ? `, ${fileName(x.slot)}` : ""}: ${nf(x.count)} frames so far; latest ${fmtSeconds(x.t)} s, ${x.data.length} data bytes${x.data.length ? `: <code>${dataHtml(x.data, x.changed)}</code>` : ""}${x.changed === null ? " (first frame, nothing to compare)" : ""}.</p>${x.err ? "" : detailButtons(x.row)}`;
     followLayout(x.err ? -1 : x.row);
   }
@@ -919,20 +980,26 @@ function applyFilter(): void {
   refreshView();
 }
 
+/** The Filters heading's note and the chips beside it: one per active part of the filter, each with a remove button. */
 function filterNote(): void {
-  const f = filter;
-  const parts: string[] = [];
-  if (f.ids) parts.push(`${f.idMode === "include" ? "only" : "not"} ${f.ids}`);
-  if (f.name) parts.push(`message name contains "${f.name}"`);
-  if (f.pgns) parts.push(`PGN ${f.pgnMode === "include" ? "only" : "not"} ${f.pgns}`);
-  if (f.sas) parts.push(`source ${f.saMode === "include" ? "only" : "not"} ${f.sas}`);
-  if (f.das) parts.push(`destination ${f.daMode === "include" ? "only" : "not"} ${f.das}`);
-  if (f.channels) parts.push(`channels ${f.channels.join(", ") || "none"}`);
-  if (!Object.values(f.types).every(Boolean)) parts.push("some types hidden");
-  if (!Object.values(f.dirs).every(Boolean)) parts.push("some directions hidden");
-  if (f.from !== null || f.to !== null) parts.push(`time ${f.from ?? "start"} to ${f.to ?? "end"} s`);
-  $("filterNote").textContent = parts.length ? parts.join("; ") : "none";
+  const chips = filterChips(filter);
+  $("filterNote").textContent = chips.length ? `${nf(chips.length)} active` : "none";
+  const box = $("filterChips");
+  box.hidden = !chips.length;
+  box.innerHTML = chips.map((c) => `<li class="chip"><span class="clab">${esc(c.label)}</span><button type="button" class="chipx" data-chip="${c.key}" aria-label="Remove filter: ${esc(c.full)}" data-tip="Remove: ${esc(c.full)}">${icon("close")}</button></li>`).join("")
+    + (chips.length > 1 ? `<li><button type="button" class="tb chipclear" data-chip="all">Clear all</button></li>` : "");
 }
+$("filterChips").addEventListener("click", (e) => {
+  const b = (e.target as HTMLElement).closest("button[data-chip]") as HTMLElement | null;
+  if (!b) return;
+  const key = b.dataset.chip as ChipKey | "all";
+  if (key === "all") { clearFilter(); $("filters").querySelector("summary")?.focus(); return; }
+  // Focus goes to the next chip (or the Filters heading when none is left), so a keyboard user is not dropped.
+  const idx = [...$("filterChips").querySelectorAll("button.chipx")].indexOf(b);
+  setFilter(withoutChip(filter, key));
+  const rest = $("filterChips").querySelectorAll<HTMLElement>("button.chipx");
+  (rest[Math.min(idx, rest.length - 1)] ?? $("filters").querySelector("summary"))?.focus();
+});
 
 /** Puts a saved filter (from a project file) into the form and applies it. */
 function setFilter(f: FilterSpec): void {
@@ -966,6 +1033,30 @@ function clearFilter(): void {
 }
 
 // ---------------------------------------------------------------- find and go to
+
+/** The plots mark the trace's selected row (or the position); set once the Plots tab is set up. */
+let traceMarkTo: (m: { fileId: number; ft: number } | null) => void = () => {};
+function traceMark(m: { fileId: number; ft: number } | null): void { traceMarkTo(m); }
+
+/**
+ * From the plots: goes to the last row at or before time t of the plots' time line (all open files merged, as the
+ * trace's "All files, merged by time"). With one file shown alone, the trace uses that file's own times, so t is
+ * moved back by the shift that placed the file on the plots' line.
+ */
+function showInTrace(t: number): void {
+  selectTab(TRACE);
+  toPanelTop();
+  if (!viewN) { gotoMsg("There are no rows in this view.", true); return; }
+  let tv = t;
+  if (slots.length === 1) {
+    const f = timelineOf().files.find((x) => x.fileId === slots[0].fileId);
+    if (!f) { gotoMsg("The file shown is not on the plots' time line.", true); return; }
+    tv = t - f.shift;
+  }
+  gotoCtx = { kind: "time", text: `${fmtSeconds(tv)} s (the time chosen on the plot)` };
+  send({ type: "goto", qid, t: tv });
+  gbody.focus({ preventScroll: true });
+}
 
 /** Moves to a row: selects it (in time order) or makes it the position (one row per identifier). */
 function goRow(row: number, key = -1): void {
@@ -1112,6 +1203,117 @@ function onGotoRow(m: Extract<FromWorker, { type: "gotoRow" }>): void {
   gotoMsg(`Row ${nf(m.row + 1)} of ${nf(viewN)}, at ${when(m.t)}: the last row at or before ${gotoCtx.text}${after}.`);
 }
 
+// ---------------------------------------------------------------- configuration file: Set-up and Trace settings
+
+/** Trace settings from a configuration, put back once the next view of the trace has arrived. */
+let wantTrace: { t: TraceState; report: (text: string) => void } | null = null;
+
+const toggleOf = (panel: string) => $(panel).querySelector<HTMLElement>("button.ptoggle")!;
+const isOpen = (panel: string) => toggleOf(panel).getAttribute("aria-expanded") === "true";
+const detailsEl = (id: string) => $(id) as HTMLDetailsElement;
+
+function getSetup(map: RefMap, dbIds: number[]): SetupState {
+  const logs = [...fileUis.values()];
+  return {
+    budget: ($("budget") as HTMLInputElement).value,
+    open: { files: isOpen("filesPanel"), databases: isOpen("dbPanel"), channels: detailsEl("channels").open, memory: detailsEl("memory").open },
+    foldedFiles: logs.filter((u) => u.el.classList.contains("collapsed")).map((u) => map.fileOut(u.id)).filter((k): k is number => k !== null),
+    foldedDbs: dbIds.flatMap((id, k) => (dbViews.get(id)?.el.classList.contains("collapsed") ? [k] : [])),
+    dbcUtf8: dbIds.flatMap((id, k) => (app.dbcUtf8(id) ? [k] : [])),
+  };
+}
+
+/** Set-up settings that name no file: the memory budget (for files opened after it), open sections. */
+function setSetupEarly(s: SetupState): void {
+  const b = $("budget") as HTMLInputElement;
+  if (b.value !== s.budget) { b.value = s.budget; b.dispatchEvent(new Event("change")); }
+  setExpanded(toggleOf("filesPanel"), s.open.files);
+  setExpanded(toggleOf("dbPanel"), s.open.databases);
+  detailsEl("channels").open = s.open.channels;
+  detailsEl("memory").open = s.open.memory;
+}
+
+function getTrace(): TraceState {
+  const f = readSearch();
+  return {
+    tab: TAB_NAMES[activeTab || lastView], beside, split: splitShareNow,
+    open: { filters: detailsEl("filters").open, claims: detailsEl("claims").open },
+    find: { query: f.query, scopes: { ...f.scopes }, matchCase: f.matchCase, wholeWord: f.wholeWord },
+    goto: { kind: ($("gotoKind") as HTMLSelectElement).value as GotoKind, text: ($("gotoVal") as HTMLInputElement).value },
+    sel, expanded: [...expKeys], pos, followEnd, fixedSel: fixedSelKey, fixedExpanded: [...fixedExp],
+    details: layoutOpen ? layoutWant : -1,
+  };
+}
+
+function setGotoKind(t: TraceState, report?: (text: string) => void): void {
+  const k = $("gotoKind") as HTMLSelectElement;
+  k.value = t.goto.kind;
+  updateGoto();
+  if (report && k.value !== t.goto.kind) report(`Trace, go to: "date and time" is not available with the files open now; "time" is chosen instead.`);
+}
+
+/** Trace settings that name no row: find, go to, open sections, "Trace beside plot" and its share. */
+function setTraceEarly(t: TraceState): void {
+  ($("findText") as HTMLInputElement).value = t.find.query;
+  for (const b of document.querySelectorAll<HTMLInputElement>("#findOpts input[data-scope]")) b.checked = t.find.scopes[b.dataset.scope as Scope] === true;
+  ($("findCase") as HTMLInputElement).checked = t.find.matchCase;
+  ($("findWord") as HTMLInputElement).checked = t.find.wholeWord;
+  findNote();
+  findStatus("");
+  setGotoKind(t);
+  ($("gotoVal") as HTMLInputElement).value = t.goto.text;
+  detailsEl("filters").open = t.open.filters;
+  detailsEl("claims").open = t.open.claims;
+  beside = t.beside;
+  splitShareNow = clampShare(t.split);
+  renderTabs();
+}
+
+/** The open tab now, and the selected row, position and expanded rows once the trace's view has arrived. */
+function setTraceFiles(t: TraceState, report: (text: string) => void): void {
+  setTraceEarly(t);
+  setGotoKind(t, report);
+  // The page does not change tab by itself: the configuration panel offers to open the saved tab.
+  const k = TAB_NAMES.indexOf(t.tab);
+  if (k > 0 && enabledTabs()[k]) lastView = k;
+  else if (k > 0) report(`The ${t.tab} tab cannot be opened: no log file with frames is open.`);
+  wantTrace = { t, report };
+  refreshView();
+}
+
+/** Called with each new view of the trace (current qid) while trace settings wait. */
+function applyWantTrace(): void {
+  if (!wantTrace) return;
+  const { t, report } = wantTrace;
+  wantTrace = null;
+  if (mode === "chrono") {
+    expanded.clear();
+    const lost = t.expanded.filter((r) => r >= viewN);
+    for (const r of t.expanded) if (r < viewN) { expanded.set(r, [subAll(`<span class="muted">Decoding…</span>`)]); send({ type: "decode", qid, r }); }
+    expKeys = [...expanded.keys()].sort((a, b) => a - b);
+    if (lost.length) report(`Trace: ${nf(lost.length)} expanded ${lost.length === 1 ? "row is" : "rows are"} past the last of the ${nf(viewN)} rows now in the view and ${lost.length === 1 ? "was" : "were"} not expanded.`);
+    if (t.sel >= viewN) report(`Trace: the selected row ${nf(t.sel + 1)} is past the last of the ${nf(viewN)} rows now in the view; no row is selected.`);
+    sel = t.sel < viewN ? t.sel : -1;
+    if (sel >= 0) scrollToRow(sel);
+    if (t.details >= 0 && t.details < viewN) openLayout(t.details);
+    else { layoutOpen = false; layoutWant = -1; $("layoutBox").hidden = true; }
+  } else {
+    fixedSelKey = t.fixedSel;
+    fixedExp.clear();
+    for (const key of t.fixedExpanded) fixedExp.add(key);
+    fixedScroll = t.fixedSel >= 0;
+    if (!t.followEnd && t.pos >= viewN) report(`Trace: the position, row ${nf(t.pos + 1)}, is past the last of the ${nf(viewN)} rows now in the view; the last row is used.`);
+    pos = t.followEnd || t.pos < 0 ? viewN - 1 : Math.min(t.pos, viewN - 1);
+    followEnd = pos === viewN - 1;
+    fixedWantSel = t.fixedSel >= 0 ? report : null;
+  }
+}
+/** One row per identifier: report it if the saved selected identifier is not among the rows. */
+let fixedWantSel: ((text: string) => void) | null = null;
+
+/** Callers waiting for the next list of signals (catalogue). */
+const catWaiters: (() => void)[] = [];
+
 // ---------------------------------------------------------------- worker messages
 
 worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
@@ -1150,6 +1352,8 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
         expKeys = [...expanded.keys()].sort((a, b) => a - b);
         if (layoutOpen && layoutWant >= 0) { const r = layoutWant; layoutWant = -1; followLayout(r); }
       }
+      // Trace settings wait for the last refresh already planned (files just read), which would clear expanded rows.
+      if (wantTrace && !refreshTimer) applyWantTrace();
       if (mode === "chrono") { if (sel >= viewN) sel = viewN - 1; setCount(); }
       else {
         ($("pos") as HTMLInputElement).max = String(Math.max(0, viewN - 1));
@@ -1172,6 +1376,7 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       fixedRows = m.rows;
       fixedAt = m.at;
       fixedSel = fixedSelKey >= 0 ? fixedRows.findIndex((x) => x.key === fixedSelKey) : -1;
+      if (fixedWantSel && m.pos === pos) { if (fixedSel < 0) fixedWantSel("Trace: the selected identifier is not among the identifiers up to the position; none is selected."); fixedWantSel = null; }
       buildFixedItems();
       $("posText").textContent = fixedAt ? `Row ${nf(pos + 1)} of ${nf(viewN)}, ${fmtSeconds(fixedAt.t)} s` : "";
       setCount();
@@ -1238,11 +1443,14 @@ worker.addEventListener("message", (ev: MessageEvent<FromWorker>) => {
       if (m.qid !== catQid) break;
       setCatalogue(m.cat, m.timeline);
       plots.onMessage(m);
+      calc.onMessage(m);
+      for (const fn of catWaiters.splice(0)) fn();
       break;
     default:
       plots.onMessage(m);
       convert.onMessage(m);
       diag.onMessage(m);
+      calc.onMessage(m);
   }
 });
 worker.addEventListener("error", (e) => {
@@ -1326,14 +1534,26 @@ $("findStatus").addEventListener("click", (e) => {
 // F3 and Shift+F3 repeat the search while the trace has the focus (or nothing has). Ctrl+G is left to the browser,
 // whose own "find next" it is.
 document.addEventListener("keydown", (e) => {
-  if (e.key !== "F3" || activeTab !== 0 || $("tracePanel").hidden) return;
+  if (e.key !== "F3" || $("tracePanel").hidden) return;
   const a = document.activeElement;
   if (a && a !== document.body && !$("tracePanel").contains(a)) return;
   e.preventDefault();
   if (!($("findText") as HTMLInputElement).value.trim()) { $("findText").focus(); findStatus("Type what to find, then press Enter."); return; }
   runFind(e.shiftKey ? -1 : 1);
 });
-initCollapse([$("filesPanel"), $("dbPanel")]);
+initCollapse([$("filesPanel"), $("dbPanel"), $("projPanel")]);
+initTips();
+// "/" goes to the Find box while the trace has the focus (or nothing has), as in many viewers; Ctrl+F stays the
+// browser's own find.
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey || $("tracePanel").hidden) return;
+  const a = document.activeElement as HTMLElement | null;
+  if (a && a !== document.body && (!$("tracePanel").contains(a) || a.matches("input, select, textarea, [contenteditable]"))) return;
+  e.preventDefault();
+  const f = $("findText") as HTMLInputElement;
+  f.focus();
+  f.select();
+});
 $("pos").addEventListener("input", (e) => setPos(Number((e.target as HTMLInputElement).value)));
 $("fApply").addEventListener("click", applyFilter);
 $("fClear").addEventListener("click", clearFilter);
@@ -1381,7 +1601,7 @@ gbody.addEventListener("keydown", (e) => {
 const dbViews = new Map<number, { s: DbSummary; bytes: Uint8Array; el: HTMLLIElement }>();
 const app: App = {
   send,
-  logs: () => [...fileUis.values()].map((u) => ({ id: u.id, name: u.file.name, size: u.file.size, sha256: u.sha256, format: u.s?.format ?? null, offset: u.offset, channels: u.s?.channels ?? [] })),
+  logs: () => [...fileUis.values()].map((u) => ({ id: u.id, name: u.file.name, size: u.file.size, sha256: u.sha256, format: u.s?.format ?? null, offset: u.offset, channels: u.s?.channels ?? [], reading: !u.s || u.s.status === "reading" })),
   dbs: () => [...dbViews.values()].map((d) => ({ s: d.s, bytes: d.bytes })),
   assign: {},
   choices: emptyChoices(),
@@ -1390,6 +1610,7 @@ const app: App = {
   chanModes,
   configChanged: () => { send({ type: "dbConfig", assign: app.assign, choices: app.choices, modes: app.modes, dbModes: app.dbModes }); dbPanel.channelsChanged(); },
   addLogs: (files) => addLogs(files),
+  removeLog: (fileId) => removeLog(fileId),
   addDbBytes: (name, bytes, encoding) => dbPanel.addBytes(name, bytes, encoding),
   rereadAs: (fileId, format) => send({ type: "reread", fileId, format: format as FormatId }),
   setOffset: (fileId, seconds) => {
@@ -1403,21 +1624,48 @@ const app: App = {
   setFilter,
   getView: () => {
     const v = ($("viewFiles") as HTMLSelectElement).value;
-    return { mode, timeMode, show: !v || v === "all" ? "all" : Number(v), j1939: j1939All, hideTp };
+    return { mode, timeMode, show: !v || v === "all" ? "all" : Number(v), j1939: j1939All, hideTp, compact };
   },
   setView: (v) => {
     if (v.j1939 !== undefined && v.j1939 !== j1939All) { const b = $("j1939All") as HTMLInputElement; b.checked = v.j1939; b.dispatchEvent(new Event("change")); }
     if (v.hideTp !== undefined && v.hideTp !== hideTp) { const b = $("hideTp") as HTMLInputElement; b.checked = v.hideTp; b.dispatchEvent(new Event("change")); }
     if (v.timeMode && v.timeMode !== timeMode) { const t = $("timeMode") as HTMLSelectElement; t.value = v.timeMode; t.dispatchEvent(new Event("change")); }
     if (v.mode && v.mode !== mode) { const r = document.querySelector(`input[name="mode"][value="${v.mode}"]`) as HTMLInputElement; r.checked = true; r.dispatchEvent(new Event("change")); }
+    if (v.compact !== undefined) setCompact(v.compact);
     if (v.show !== undefined) { wantShow = v.show; filesChanged(true); }
   },
   openClashes: () => dbPanel.openDialog(),
+  setupChanged: () => updateSetupStatus(),
+  getCalc: () => calcUi?.get() ?? [],
+  setCalc: (defs) => calcUi?.set(defs),
+  folded: (kind, id) => !!(kind === "log" ? fileUis.get(id)?.el : dbViews.get(id)?.el)?.classList.contains("collapsed"),
+  setFolded: (kind, id, folded) => {
+    const btn = (kind === "log" ? fileUis.get(id)?.el : dbViews.get(id)?.el)?.querySelector<HTMLElement>(":scope > .fhead > button.ftoggle");
+    if (btn) setExpanded(btn, !folded);
+  },
+  dbcUtf8: (dbId) => (dbViews.get(dbId)?.el.querySelector<HTMLSelectElement>(".dsaveenc")?.value ?? "") === "utf-8",
+  setDbcUtf8: (dbId, on) => { const sel = dbViews.get(dbId)?.el.querySelector<HTMLSelectElement>(".dsaveenc"); if (sel) sel.value = on ? "utf-8" : "windows-1252"; },
+  getSettings: (map, dbIds): Settings => ({ setup: getSetup(map, dbIds), trace: getTrace(), plots: plots.getState(map), diag: diag.getState(), convert: convert.getState(map) }),
+  setSettings: (s, map, phase, report) => {
+    if (phase === "early") {
+      if (s.setup) setSetupEarly(s.setup);
+      if (s.trace) setTraceEarly(s.trace);
+      if (s.diag) diag.setState(s.diag);
+      return;
+    }
+    if (s.plots) plots.setState(s.plots, map, report);
+    if (s.convert) convert.setState(s.convert, map, report);
+    if (s.trace) setTraceFiles(s.trace, report);
+  },
+  whenCatalogue: (fn) => { catWaiters.push(fn); requestCatalogue(); },
+  openTab: (name) => { const k = TAB_NAMES.indexOf(name); if (k >= 0 && enabledTabs()[k]) { selectTab(k, true); toPanelTop(); } },
 };
+let calcUi: CalcUi | null = null;
 const dbPanel = initDbPanel(app, dbViews);
+dbFacts = () => dbPanel.facts();
 const projectPanel = initProjectPanel(app);
 
-// ---------------------------------------------------------------- tabs: Trace, Plots, Diagnostics, Convert
+// ---------------------------------------------------------------- tabs: Set-up, Trace, Plots, Diagnostics, Convert, Calculated
 
 let catQid = 0;
 function requestCatalogue(): void {
@@ -1425,60 +1673,174 @@ function requestCatalogue(): void {
   for (const u of fileUis.values()) offsets[u.id] = u.offset;
   send({ type: "catalogue", qid: ++catQid, offsets });
 }
-const plots = initPlots(app, requestCatalogue);
+const plots = initPlots(app, requestCatalogue, showInTrace);
+traceMarkTo = (m) => plots.setTraceMark(m);
 const convert = initConvert(app, () => plots.plotted(), requestCatalogue);
 const diag = initDiag(app, () => {
   const ids = [...fileUis.values()].map((u) => u.id);
   return { all: j1939All, chans: jChans(ids) };
 }, (v) => app.setView({ j1939: v }));
+const calc = initCalc(app, requestCatalogue, () => viewsChanged());
+calcUi = calc;
 
+// Set-up (Files, Databases, Project) comes first; the views open once a log file has been read, and the page never
+// switches tab by itself: "Next: Trace" at the foot of Set-up, or the tabs, move on.
 const TABS = [
+  { tab: "tab-setup", panel: "setupPanel", ui: null },
   { tab: "tab-trace", panel: "tracePanel", ui: null },
   { tab: "tab-plots", panel: "plotsPanel", ui: plots },
   { tab: "tab-diag", panel: "diagPanel", ui: diag },
   { tab: "tab-conv", panel: "convPanel", ui: convert },
+  { tab: "tab-calc", panel: "calcPanel", ui: calc },
 ] as const;
 let activeTab = 0;
+/** The last tab opened after Set-up (saved in the configuration: Save is on Set-up, so the open tab is always that one). */
+let lastView = 0;
 let anyReady = false;
+/** "Trace beside plot": chosen by the visitor; shown only on a window at least 1400 px wide. */
+let beside = false;
+const besideRoom = window.matchMedia("(min-width: 1400px)");
+let shownNow = new Set<number>([0]);
+let splitShareNow = 0.5;
+let wasBoth = false;
+
+const enabledTabs = () => TABS.map((_, k) => k === 0 || anyReady);
+
+/** Shows the panels of the chosen tab (both Trace and Plots when side by side) and marks which tabs can be used. */
+function renderTabs(): void {
+  const split = beside && anyReady && besideRoom.matches;
+  const want = new Set(shownTabs(activeTab, split, [TRACE, PLOTS]));
+  const both = want.has(TRACE) && want.has(PLOTS);
+  TABS.forEach((t, k) => {
+    const b = $(t.tab);
+    const on = enabledTabs()[k];
+    b.setAttribute("aria-selected", String(k === activeTab));
+    b.tabIndex = k === activeTab ? 0 : -1;
+    if (k) {
+      if (on) { b.removeAttribute("aria-disabled"); delete b.dataset.tip; }
+      else { b.setAttribute("aria-disabled", "true"); b.dataset.tip = "Open a log file first"; }
+    }
+    b.classList.toggle("alsoshown", both && k !== activeTab && want.has(k));
+    $(t.panel).hidden = !want.has(k);
+  });
+  $("splitBox").classList.toggle("split", both);
+  document.body.classList.toggle("can-split", both);
+  $("splitter").hidden = !both;
+  if (both) applyShare();
+  const bb = $("besideBtn");
+  bb.hidden = !anyReady || !besideRoom.matches;
+  bb.setAttribute("aria-pressed", String(beside));
+  $("nextTrace").hidden = !anyReady;
+  $("nextNone").hidden = anyReady;
+  // The views' own scripts hear when their panel is shown (asked on every change, as before) or hidden.
+  TABS.forEach((t, k) => {
+    if (!t.ui) return;
+    if (want.has(k)) t.ui.shown();
+    else if (shownNow.has(k)) t.ui.hidden();
+  });
+  const traceNew = want.has(TRACE) && !shownNow.has(TRACE);
+  shownNow = want;
+  if (traceNew || both !== wasBoth) layout();
+  wasBoth = both;
+}
 
 function setReady(ready: boolean): void {
+  if (ready === anyReady) { if (ready) renderTabs(); return; }
   anyReady = ready;
-  $("tabs").hidden = !ready;
-  TABS.forEach((t, k) => { $(t.panel).hidden = !ready || k !== activeTab; });
-  const ui = TABS[activeTab].ui;
-  if (ui) { if (ready) ui.shown(); else ui.hidden(); }
+  if (!ready) activeTab = 0;
+  renderTabs();
 }
 function selectTab(k: number, focus = false): void {
-  if (k === activeTab) return;
-  TABS[activeTab].ui?.hidden();
-  activeTab = k;
-  TABS.forEach((t, j) => {
-    const b = $(t.tab);
-    b.setAttribute("aria-selected", String(j === k));
-    b.tabIndex = j === k ? 0 : -1;
-  });
-  if (focus) $(TABS[k].tab).focus();
-  setReady(anyReady);
-  if (k === 0) layout();
+  if (!enabledTabs()[k]) return;
+  if (k) lastView = k;
+  if (k !== activeTab) { activeTab = k; renderTabs(); toPanelTop(); }
+  if (focus) $(TABS[k].tab).focus({ preventScroll: true });
+}
+/**
+ * When the tab bar is stuck at the top of the window (the page scrolled past it), scrolls so the chosen panel starts
+ * just under it, so a new tab opens at its top rather than somewhere in its middle.
+ */
+function toPanelTop(): void {
+  const bar = $("tabs").getBoundingClientRect();
+  const panel = $(TABS[activeTab].panel).getBoundingClientRect();
+  if (panel.top < bar.bottom - 1) window.scrollTo({ top: Math.max(0, scrollY + panel.top - bar.height) });
 }
 TABS.forEach((t, k) => {
   const b = $(t.tab);
   b.addEventListener("click", () => selectTab(k));
   b.addEventListener("keydown", (ev) => {
-    const n = TABS.length;
-    const to = ev.key === "ArrowRight" ? (k + 1) % n : ev.key === "ArrowLeft" ? (k + n - 1) % n : ev.key === "Home" ? 0 : ev.key === "End" ? n - 1 : -1;
+    const to = stepTab(k, ev.key, enabledTabs());
     if (to >= 0) { ev.preventDefault(); selectTab(to, true); }
   });
 });
+$("nextTrace").addEventListener("click", () => {
+  selectTab(TRACE, true);
+  toPanelTop();
+});
+
+// "Trace beside plot" and the split between them: drag the bar, or use the arrow keys on it.
+function applyShare(): void {
+  $("splitBox").style.gridTemplateColumns = `minmax(0, ${splitShareNow}fr) 12px minmax(0, ${1 - splitShareNow}fr)`;
+  $("splitter").setAttribute("aria-valuenow", String(Math.round(splitShareNow * 100)));
+  $("splitter").setAttribute("aria-valuetext", `Trace ${Math.round(splitShareNow * 100)} %, plots ${Math.round((1 - splitShareNow) * 100)} %`);
+}
+$("besideBtn").addEventListener("click", () => {
+  beside = !beside;
+  if (beside && activeTab !== TRACE && activeTab !== PLOTS) activeTab = TRACE;
+  renderTabs();
+});
+besideRoom.addEventListener("change", () => renderTabs());
+{
+  const sp = $("splitter");
+  let dragging = false;
+  sp.addEventListener("pointerdown", (e) => { dragging = true; sp.setPointerCapture(e.pointerId); e.preventDefault(); });
+  sp.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const r = $("splitBox").getBoundingClientRect();
+    splitShareNow = splitShare(e.clientX, r.left, r.width);
+    applyShare();
+  });
+  const end = () => { if (dragging) { dragging = false; layout(); } };
+  sp.addEventListener("pointerup", end);
+  sp.addEventListener("pointercancel", end);
+  sp.addEventListener("keydown", (e) => {
+    const d = e.key === "ArrowLeft" ? -0.05 : e.key === "ArrowRight" ? 0.05 : 0;
+    const v = e.key === "Home" ? 0.3 : e.key === "End" ? 0.7 : d ? clampShare(splitShareNow + d) : null;
+    if (v === null) return;
+    e.preventDefault();
+    splitShareNow = v;
+    applyShare();
+    layout();
+  });
+}
+$("compactBtn").addEventListener("click", () => setCompact(!compact));
+compactRoom.addEventListener("change", () => setCompact(compact));
+
+// The status line of Set-up, in the tab bar, and the warning mark on its tab.
+function updateSetupStatus(): void {
+  const list = [...fileUis.values()];
+  const st = setupStatus({
+    files: list.length,
+    frames: list.reduce((n, u) => n + (u.s?.frames ?? 0), 0),
+    filesReading: list.filter((u) => u.s?.status === "reading" || !u.s).length,
+    filesStopped: list.filter((u) => u.s && stoppedEarly(u.s)).length,
+    ...dbFacts(),
+  });
+  $("setupStatus").textContent = st.text;
+  $("setupWarn").hidden = !st.warn;
+  $("tab-setup").dataset.tip = st.warn ? `Needs attention: ${st.warn}` : "Files, databases, channels and the configuration file";
+}
 
 /** Files, databases, offsets or J1939 reading changed: the open tab asks the worker again (others when shown). */
 let viewsTimer = 0;
 function viewsChanged(): void {
   clearTimeout(viewsTimer);
-  viewsTimer = window.setTimeout(() => { plots.dataChanged(); convert.dataChanged(); diag.dataChanged(); }, 250);
+  viewsTimer = window.setTimeout(() => { plots.dataChanged(); convert.dataChanged(); diag.dataChanged(); calc.dataChanged(); }, 250);
 }
 
 setGridClasses();
+renderTabs();
+updateSetupStatus();
 updateMemLine();
 findNote();
 updateGoto();

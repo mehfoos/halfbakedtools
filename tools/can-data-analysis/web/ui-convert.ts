@@ -1,6 +1,7 @@
-// The Convert tab: log files to another log format, and decoded signals to CSV or Excel. The worker does the work
-// (convert.ts, export.ts) and hands back a Blob; this file offers it as a download link with the report beside it.
-// Browser only.
+// The Convert tab, in two parts (sub-tabs, each with a short summary on its tab): log files to another log format,
+// and decoded signals to CSV or Excel. "Export…" on the Plots toolbar opens the second with the plotted signals
+// chosen (the "can-export-plotted" event). The worker does the work (convert.ts, export.ts) and hands back a Blob;
+// this file offers it as a download link with the report beside it. Browser only.
 import type { FromWorker, SigExportSpec } from "./worker.ts";
 import type { SigRef } from "./signals.ts";
 import type { FormatId } from "./frames.ts";
@@ -10,12 +11,17 @@ import { parseIdRules } from "./trace.ts";
 import { renderPicker, onCatalogue, entryOf } from "./ui-signals.ts";
 import type { SigEntry } from "./ui-signals.ts";
 import { refKey } from "./signals.ts";
+import type { RefMap, ConvertState, ConvertChannel } from "./config.ts";
 
 export interface ConvertUi {
   onMessage(m: FromWorker): void;
   shown(): void;
   hidden(): void;
   dataChanged(): void;
+  /** Everything set in the tab, for the configuration file (config.ts). */
+  getState(map: RefMap): ConvertState;
+  /** Puts saved settings back; files and signals not open now are passed to `report`. */
+  setState(s: ConvertState, map: RefMap, report: (text: string) => void): void;
 }
 
 const EVENT_WORDS: Record<string, string> = { error: "error details", status: "controller states", stats: "statistics", marker: "markers", comment: "comments", j1939tp: "J1939 transport notes", other: "other records" };
@@ -35,9 +41,37 @@ function downloadLink(box: HTMLElement, blob: Blob, name: string): HTMLAnchorEle
 export function initConvert(app: App, plotted: () => SigRef[], requestCatalogue: () => void): ConvertUi {
   let job = 0, cvJob = -1, exJob = -1;
   let visible = false, stale = true;
+  /** The signals chosen for the export, in order. */
+  const chosen: SigEntry[] = [];
 
   const offsets = () => { const o: Record<number, number> = {}; for (const f of app.logs()) o[f.id] = f.offset; return o; };
   const ready = () => app.logs().filter((f) => f.channels.length > 0);
+
+  // ---------------------------------------------------------------- the two parts
+
+  const parts = [{ tab: $("cvTabLog"), panel: $("cvLog") }, { tab: $("cvTabSig"), panel: $("cvSig") }];
+  function showPart(k: number, focus = false): void {
+    parts.forEach((p, j) => {
+      p.tab.setAttribute("aria-selected", String(j === k));
+      p.tab.tabIndex = j === k ? 0 : -1;
+      p.panel.hidden = j !== k;
+    });
+    if (focus) parts[k].tab.focus();
+  }
+  parts.forEach((p, k) => {
+    p.tab.addEventListener("click", () => showPart(k));
+    p.tab.addEventListener("keydown", (ev) => {
+      const to = ev.key === "ArrowRight" || ev.key === "ArrowLeft" ? 1 - k : ev.key === "Home" ? 0 : ev.key === "End" ? 1 : -1;
+      if (to >= 0) { ev.preventDefault(); showPart(to, true); }
+    });
+  });
+  /** The short summary on each part's tab: what would be written now. */
+  function summaries(): void {
+    const files = ready().length, on = chosenFiles().length;
+    const f = OUT_FORMATS.find(([k]) => k === fmt.value);
+    $("cvLogSum").textContent = files ? `${nf(on)} of ${nf(files)} ${files === 1 ? "file" : "files"}, ${f ? f[1] : fmt.value}` : "no file with frames";
+    $("cvSigSum").textContent = `${nf(chosen.length)} ${chosen.length === 1 ? "signal" : "signals"} chosen`;
+  }
 
   // ---------------------------------------------------------------- log conversion
 
@@ -45,7 +79,7 @@ export function initConvert(app: App, plotted: () => SigRef[], requestCatalogue:
   // The same names and extensions as writers.ts WRITERS (not imported here, so the writers stay in the worker only).
 const OUT_FORMATS: [FormatId, string, string][] = [["asc", "Vector ASC", ".asc"], ["trc", "PEAK TRC 2.1", ".trc"], ["blf", "Vector BLF", ".blf"], ["candump", "candump log", ".log"]];
 fmt.innerHTML = OUT_FORMATS.map(([k, label, ext]) => `<option value="${k}">${esc(label)} (${ext})</option>`).join("");
-  const syncFmt = () => { $("cvCompressWrap").hidden = fmt.value !== "blf"; $("cvNsWrap").hidden = fmt.value !== "candump"; };
+  const syncFmt = () => { $("cvCompressWrap").hidden = fmt.value !== "blf"; $("cvNsWrap").hidden = fmt.value !== "candump"; summaries(); };
   fmt.addEventListener("change", syncFmt);
   syncFmt();
 
@@ -63,15 +97,17 @@ fmt.innerHTML = OUT_FORMATS.map(([k, label, ext]) => `<option value="${k}">${esc
   function chosenFiles(): number[] {
     return [...$("cvFiles").querySelectorAll<HTMLInputElement>("input[data-file]")].filter((i) => i.checked).map((i) => Number(i.dataset.file));
   }
+  /** One row per channel of the chosen files: write it or not, and the channel number it is written as. */
   function renderChans(): void {
     const box = $("cvChans");
     const ids = new Set(chosenFiles());
     const old = new Map([...box.querySelectorAll<HTMLElement>("[data-ck]")].map((el) => [el.dataset.ck!, { on: (el.querySelector("input[type=checkbox]") as HTMLInputElement).checked, to: (el.querySelector("input[type=number]") as HTMLInputElement).value }]));
-    const several = ids.size > 1;
-    box.innerHTML = ready().filter((f) => ids.has(f.id)).flatMap((f) => f.channels.map((c) => {
-      const ck = `${f.id}:${c}`, o = old.get(ck);
-      return `<span class="chmap" data-ck="${ck}"><label><input type="checkbox"${!o || o.on ? " checked" : ""} /> ${several ? esc(f.name) + " " : ""}channel ${c}</label> <label>written as <input type="number" min="0" step="1" value="${esc(o?.to ?? String(c))}" aria-label="Output channel for ${several ? esc(f.name) + " " : ""}channel ${c}" /></label></span>`;
-    })).join("") || `<span class="muted">None</span>`;
+    const rows = ready().filter((f) => ids.has(f.id)).flatMap((f) => f.channels.map((c) => {
+      const ck = `${f.id}:${c}`, o = old.get(ck), what = `${esc(f.name)} channel ${c}`;
+      return `<tr data-ck="${ck}"><td><input type="checkbox"${!o || o.on ? " checked" : ""} aria-label="Write ${what}" /></td><td class="fname">${esc(f.name)}</td><td class="num">${c}</td><td><input type="number" min="0" step="1" value="${esc(o?.to ?? String(c))}" aria-label="Output channel for ${what}" /></td></tr>`;
+    }));
+    box.innerHTML = `<thead><tr><th scope="col">Write</th><th scope="col">File</th><th scope="col">Channel</th><th scope="col">Written as</th></tr></thead><tbody>${rows.join("") || `<tr><td colspan="4" class="muted">None: choose a file with frames.</td></tr>`}</tbody>`;
+    summaries();
   }
 
   function convertSpec(): { fileIds: number[]; spec: import("./convert.ts").ConvertSpec } | string {
@@ -149,7 +185,6 @@ fmt.innerHTML = OUT_FORMATS.map(([k, label, ext]) => `<option value="${k}">${esc
 
   // ---------------------------------------------------------------- signal export
 
-  const chosen: SigEntry[] = [];
   const exSearch = $("exSearch") as HTMLInputElement;
   function renderExList(): void {
     const on = new Set(chosen.map((e) => e.rk));
@@ -164,15 +199,38 @@ fmt.innerHTML = OUT_FORMATS.map(([k, label, ext]) => `<option value="${k}">${esc
     renderFiles();
   });
   function renderChosen(): void {
+    summaries();
     const ul = $("exChosen");
     ul.innerHTML = chosen.length ? chosen.map((e, k) => `<li>${esc(e.label)}${e.sig.unit ? ` (${esc(e.sig.unit)})` : ""} <button type="button" data-k="${k}" aria-label="Remove ${esc(e.label)}">Remove</button></li>`).join("") : `<li class="muted">None yet: pick signals from the list.</li>`;
     ul.querySelectorAll<HTMLButtonElement>("button").forEach((b) => b.addEventListener("click", () => { chosen.splice(Number(b.dataset.k), 1); renderChosen(); renderExList(); }));
   }
-  $("exFromPlots").addEventListener("click", () => {
-    for (const r of plotted()) { const e = entryOf(refKey(r)); if (e && !chosen.some((c) => c.rk === e.rk)) chosen.push(e); }
+  /** Adds the plotted signals the catalogue has (not twice); gives how many were added and how many it lacks. */
+  function addPlotted(): { added: number; missing: number } {
+    let added = 0, missing = 0;
+    for (const r of plotted()) {
+      const e = entryOf(refKey(r));
+      if (!e) { missing++; continue; }
+      if (!chosen.some((c) => c.rk === e.rk)) { chosen.push(e); added++; }
+    }
     renderChosen(); renderExList();
+    return { added, missing };
+  }
+  $("exFromPlots").addEventListener("click", () => {
+    const r = addPlotted();
+    $("exStatus").textContent = `${nf(r.added)} added${r.missing ? `; ${nf(r.missing)} not decodable from the open files now` : ""}.`;
   });
-  $("exClear").addEventListener("click", () => { chosen.length = 0; renderChosen(); renderExList(); });
+  // "Export…" on the Plots toolbar: open Convert on the signal export, with exactly the plotted signals chosen.
+  document.addEventListener("can-export-plotted", () => {
+    ($("tab-conv") as HTMLButtonElement).click();
+    showPart(1);
+    chosen.length = 0;
+    const r = addPlotted();
+    $("exStatus").textContent = `The ${nf(r.added)} plotted ${r.added === 1 ? "signal is" : "signals are"} chosen${r.missing ? `; ${nf(r.missing)} not decodable from the open files now` : ""}.`;
+    const go = $("exRun");
+    $("convPanel").querySelector(".cvtabs")?.scrollIntoView({ block: "start" });
+    go.focus({ preventScroll: true });
+  });
+  $("exClear").addEventListener("click", () => { chosen.length = 0; $("exStatus").textContent = ""; renderChosen(); renderExList(); });
   const radio = (name: string) => (document.querySelector(`input[name="${name}"]:checked`) as HTMLInputElement).value;
   document.querySelectorAll<HTMLInputElement>('input[name="exLayout"]').forEach((r) => r.addEventListener("change", () => {
     document.querySelectorAll<HTMLElement>(".exCommon").forEach((el) => { el.hidden = radio("exLayout") !== "common"; });
@@ -229,8 +287,87 @@ fmt.innerHTML = OUT_FORMATS.map(([k, label, ext]) => `<option value="${k}">${esc
     requestCatalogue();
   }
 
+  // ---------------------------------------------------------------- configuration file
+
+  const setRadio = (name: string, value: string) => { const r = document.querySelector<HTMLInputElement>(`input[name="${name}"][value="${value}"]`); if (r) r.checked = true; };
+  const val = (id: string) => ($(id) as HTMLInputElement).value;
+  const setVal = (id: string, v: string) => { ($(id) as HTMLInputElement).value = v; };
+  const ticked = (id: string) => ($(id) as HTMLInputElement).checked;
+  const tick = (id: string, on: boolean) => { ($(id) as HTMLInputElement).checked = on; };
+
+  function getState(map: RefMap): ConvertState {
+    const channels: ConvertChannel[] = [];
+    for (const el of $("cvChans").querySelectorAll<HTMLElement>("[data-ck]")) {
+      const [fid, ch] = el.dataset.ck!.split(":").map(Number);
+      const file = map.fileOut(fid);
+      if (file === null) continue;
+      channels.push({ file, ch, write: (el.querySelector("input[type=checkbox]") as HTMLInputElement).checked, as: (el.querySelector("input[type=number]") as HTMLInputElement).value });
+    }
+    return {
+      part: parts[1].panel.hidden ? "log" : "signals",
+      log: {
+        skipFiles: [...$("cvFiles").querySelectorAll<HTMLInputElement>("input[data-file]")].filter((i) => !i.checked).map((i) => map.fileOut(Number(i.dataset.file))).filter((k): k is number => k !== null),
+        format: fmt.value as ConvertState["log"]["format"], compress: ticked("cvCompress"), ns: ticked("cvNs"),
+        from: val("cvFrom"), to: val("cvTo"), ids: val("cvIds"), idMode: radio("cvIdMode") === "exclude" ? "exclude" : "include", channels,
+      },
+      signals: {
+        chosen: chosen.map((e) => map.refOut(e.ref)).filter((r): r is NonNullable<typeof r> => r !== null),
+        search: exSearch.value, format: radio("exFmt") as "csv" | "xlsx", layout: radio("exLayout") as "own" | "common", base: radio("exBase") as "updates" | "step",
+        step: val("exStep"), fill: ($("exFill") as HTMLSelectElement).value as ConvertState["signals"]["fill"], age: val("exAge"),
+        time: radio("exTime") as "seconds" | "datetime", many: radio("exMany") as "split" | "stop", text: ticked("exText"),
+      },
+    };
+  }
+
+  function setState(s: ConvertState, map: RefMap, report: (text: string) => void): void {
+    showPart(s.part === "signals" ? 1 : 0);
+    const l = s.log;
+    fmt.value = l.format;
+    tick("cvCompress", l.compress);
+    tick("cvNs", l.ns);
+    setVal("cvFrom", l.from); setVal("cvTo", l.to); setVal("cvIds", l.ids);
+    setRadio("cvIdMode", l.idMode);
+    delete $("cvFiles").dataset.key;
+    renderFiles();
+    const skip = new Set(l.skipFiles.map((k) => map.fileIn(k)));
+    for (const i of $("cvFiles").querySelectorAll<HTMLInputElement>("input[data-file]")) i.checked = !skip.has(Number(i.dataset.file));
+    renderChans();
+    const want = new Map<string, ConvertChannel>();
+    for (const c of l.channels) {
+      const fid = map.fileIn(c.file);
+      if (fid === null) { report(`Convert: channel ${c.ch} of ${map.name(c.file)} is not open; its settings were left out.`); continue; }
+      want.set(`${fid}:${c.ch}`, c);
+    }
+    for (const el of $("cvChans").querySelectorAll<HTMLElement>("[data-ck]")) {
+      const c = want.get(el.dataset.ck!);
+      if (!c) continue;
+      (el.querySelector("input[type=checkbox]") as HTMLInputElement).checked = c.write;
+      (el.querySelector("input[type=number]") as HTMLInputElement).value = c.as;
+      want.delete(el.dataset.ck!);
+    }
+    for (const c of want.values()) report(`Convert: channel ${c.ch} of ${map.name(c.file)} is not among the channels of the chosen files; its settings were left out.`);
+    syncFmt();
+    const g = s.signals;
+    chosen.length = 0;
+    for (const r of g.chosen) {
+      const ref = map.refIn(r);
+      const e = ref ? entryOf(refKey(ref)) : undefined;
+      if (e) { if (!chosen.some((c) => c.rk === e.rk)) chosen.push(e); }
+      else report(`Convert, signal export: ${map.words(r)} is not among the signals of the open files and databases, and was left out.`);
+    }
+    exSearch.value = g.search;
+    setRadio("exFmt", g.format); setRadio("exLayout", g.layout); setRadio("exBase", g.base);
+    setVal("exStep", g.step); ($("exFill") as HTMLSelectElement).value = g.fill; setVal("exAge", g.age);
+    setRadio("exTime", g.time); setRadio("exMany", g.many); tick("exText", g.text);
+    document.querySelectorAll<HTMLElement>(".exCommon").forEach((el) => { el.hidden = g.layout !== "common"; });
+    renderChosen();
+    renderExList();
+  }
+
   renderChosen();
   return {
+    getState,
+    setState,
     onMessage(m) {
       if (m.type === "progress") {
         if (m.job === cvJob) { const pr = $("cvProg") as HTMLProgressElement; pr.max = Math.max(1, m.total); pr.value = m.done; }

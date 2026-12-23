@@ -14,7 +14,7 @@
       "ownerCopy": [
         {
           "file": "canlog_python-can_file-io-rst_81c2712.txt",
-          "pending": true
+          "sha256": "7e0dd5f0f8fda90e80e7131cbcc4dd900109933a09aef7b84166aaf74c520260"
         }
       ]
     },
@@ -65,7 +65,7 @@
       "ownerCopy": [
         {
           "file": "canlog_vector-blf_src-tree_3512fc2.zip",
-          "pending": true
+          "sha256": "f73d6ff3d74b3230f5ae5ebfc86910aa1718d20658cbf4708824642bac55b44a"
         }
       ]
     },
@@ -82,7 +82,7 @@
       "ownerCopy": [
         {
           "file": "canlog_peak-can-trc-file-format_2025-08-04.pdf",
-          "pending": true
+          "sha256": "74cdfcab7d30c11487b6af9d1fee2fc94c1259aad556f32b8f3471f6c0508811"
         }
       ]
     },
@@ -252,7 +252,7 @@
       "ownerCopy": [
         {
           "file": "canlog_rfc1950.txt",
-          "pending": true
+          "sha256": "8f0475a5c984657bf26277f73df9456c9b97f175084f0c1748f1eb1f0b9b10b9"
         }
       ]
     },
@@ -286,7 +286,7 @@
       "ownerCopy": [
         {
           "file": "canlog_css_j1939-explained.html",
-          "pending": true
+          "sha256": "b98e43e9efda3084d4566436700f2379de3aaefa4e8d7332d002da8052b5b496"
         }
       ]
     },
@@ -302,8 +302,8 @@
       "accessed": "2026-12-20",
       "ownerCopy": [
         {
-          "file": "canlog_pretty-j1939_8dcd955.txt",
-          "pending": true
+          "file": "canlog_pretty-j1939_8dcd955.zip",
+          "sha256": "3765c4160bbee4375d99f6b4bf108c43921a90095cf5716b1be73fb2abf170ab"
         }
       ]
     },
@@ -371,7 +371,7 @@
       "ownerCopy": [
         {
           "file": "canlog_jfly_color-universal-design.html",
-          "pending": true
+          "sha256": "d8605db6cce06abba56aafd17686fbe57ca81d272fc5fb005b8ebeac33cf7245"
         }
       ]
     },
@@ -439,7 +439,7 @@
       "ownerCopy": [
         {
           "file": "canlog_microsoft_excel-specifications-and-limits.html",
-          "pending": true
+          "sha256": "786e8417aaa969b479f63f62ee40e34bbe37ce0242d0c1ef4eaa96ca86b09680"
         }
       ]
     },
@@ -490,7 +490,7 @@
       "ownerCopy": [
         {
           "file": "canlog_diesellaptops_j1939-fmi.html",
-          "pending": true
+          "sha256": "5d1863736a06142ca6122f02bc3e3265911f44eb6f6a6c3c7ab0548ad401b405"
         }
       ]
     },

@@ -348,7 +348,7 @@ test("marks: base view and turned view convert both ways", () => {
 const FONT = { widthOfTextAtSize: (t: string, s: number) => t.length * s * 0.5, heightAtSize: (s: number) => s * 0.7 };
 const T: TextMark = { type: "text", x: 20, y: 30, rotate: 0, text: "ab\nabcd", size: 10, color: "#ff0000", font: "sans", bold: false };
 test("marks: text is laid out line by line from its top-left corner", () => {
-  assert.deepEqual(textBox(T, FONT), { w: 20, h: 24, ascent: 7, lines: ["ab", "abcd"], over: false });
+  assert.deepEqual(textBox(T, FONT), { w: 20, h: 24, ascent: 7, step: 12, lines: ["ab", "abcd"], over: false });
   const p = placeText(T, FONT, BOX, 0);
   assert.equal(p.angle, 0);
   assert.deepEqual(p.lines, [{ text: "ab", x: 20, y: 300 - 37 }, { text: "abcd", x: 20, y: 300 - 49 }]);
@@ -1086,7 +1086,7 @@ test("own font: a WOFF file is unpacked to the plain font; WOFF 2 is refused wit
 import { NOTO_FILES, notoId } from "./notofiles.ts";
 import { notoFilesFor, notoMissing, notoFace, notoLibrary, loadCjkIndex, hanStyleFor, notoOrder, arabicStyleFor } from "./noto.ts";
 import { CJK_FILES } from "./cjkfiles.ts";
-const fsNoto = async (id: string, weight: 400 | 700 = 400) => { const fam = id.match(/^(noto-nastaliq-urdu|noto-sans(?:-(?:sc|tc|jp|kr|malayalam|arabic|hebrew|devanagari|bengali|gurmukhi|tamil|telugu|kannada|thai))?)-/)![1]; return new Uint8Array(readFileSync(new URL(`../../../node_modules/@fontsource/${fam}/files/${id}-${weight}-normal.woff`, import.meta.url))); };
+const fsNoto = async (id: string, weight: 400 | 700 = 400) => { const fam = id.match(/^(noto-nastaliq-urdu|noto-serif-tibetan|noto-sans(?:-(?:sc|tc|jp|kr|malayalam|arabic|hebrew|devanagari|bengali|gurmukhi|tamil|telugu|kannada|thai|gujarati|oriya|sinhala|lao|khmer|myanmar|georgian|armenian|ethiopic))?)-/)![1]; return new Uint8Array(readFileSync(new URL(`../../../node_modules/@fontsource/${fam}/files/${id}-${weight}-normal.woff`, import.meta.url))); };
 test("noto: the list of shipped files matches the installed packages' coverage", () => {
   for (const f of NOTO_FILES) {
     const u = JSON.parse(readFileSync(new URL(`../../../node_modules/@fontsource/${f.family}/unicode.json`, import.meta.url), "utf8")) as Record<string, string>;
@@ -1738,4 +1738,142 @@ test("look scanned: the scanner edge is a thin border, dark or light as chosen, 
   }
   const none = white(); scanPixels(none, w, h, pageLook(scanOptions({ strength: 0, tilt: 0, edge: "none" }), 0), "grey", 150);
   assert.ok(none.every((v) => v === 255));
+});
+
+// ---- bookmarks and title kept when the pages come from one PDF ----
+import { keepOutline } from "./outline.ts";
+import { openSource } from "./open.ts";
+import { breakable } from "./textpdf.ts";
+import { PDFDict as OD, PDFString as OS, PDFRef as OR, PDFHexString as OH } from "@cantoo/pdf-lib";
+
+type Mk = { t: string; dest?: (d: PDFDocument, refs: OR[]) => unknown; a?: (d: PDFDocument, refs: OR[]) => unknown; open?: boolean; kids?: Mk[] };
+async function withBookmarks(items: Mk[], pages = 5): Promise<PDFDocument> {
+  const d = await PDFDocument.create(); for (let i = 0; i < pages; i++) d.addPage([200, 300]);
+  const refs = d.getPages().map((p) => p.ref), c = d.context, root = c.obj({ Type: "Outlines" }) as OD, rootRef = c.register(root);
+  const add = (parent: OD, parentRef: OR, list: Mk[]) => {
+    const r = list.map(() => c.nextRef());
+    list.forEach((m, i) => {
+      const o = c.obj({ Parent: parentRef }) as OD; o.set(PDFName.of("Title"), OH.fromText(m.t));
+      if (i) o.set(PDFName.of("Prev"), r[i - 1]); if (i < r.length - 1) o.set(PDFName.of("Next"), r[i + 1]);
+      if (m.dest) o.set(PDFName.of("Dest"), c.obj(m.dest(d, refs) as never)); if (m.a) o.set(PDFName.of("A"), c.obj(m.a(d, refs) as never));
+      c.assign(r[i], o); if (m.kids) { add(o, r[i], m.kids); o.set(PDFName.of("Count"), PDFNumber.of(m.open ? m.kids.length : -m.kids.length)); }
+    });
+    parent.set(PDFName.of("First"), r[0]); parent.set(PDFName.of("Last"), r[r.length - 1]);
+  };
+  add(root, rootRef, items); d.catalog.set(PDFName.of("Outlines"), rootRef); d.setTitle("Annual report – 年"); return d;
+}
+/** The bookmarks as "title>page/dest" lines, indented by level, reading only what is in the file. */
+function bookmarks(d: PDFDocument): string[] {
+  const root = d.catalog.lookup(PDFName.of("Outlines")); if (!(root instanceof OD)) return [];
+  const refs = d.getPages().map((p) => p.ref.toString()), out: string[] = [];
+  const walk = (o: OD, deep: number) => {
+    let last: unknown;
+    for (let k = o.get(PDFName.of("First")); k; ) {
+      const x = d.context.lookup(k) as OD, dest = x.lookup(PDFName.of("Dest")), a = x.lookup(PDFName.of("A")), n = x.lookup(PDFName.of("Count"));
+      out.push(" ".repeat(deep) + (x.lookup(PDFName.of("Title")) as OH).decodeText() + (dest instanceof PArr ? `>${refs.indexOf(dest.get(0).toString())} ${dest.asArray().slice(1).join(" ")}` : a instanceof OD ? `>${a.lookup(PDFName.of("URI"))}` : "") + (n ? ` (${n})` : ""));
+      walk(x, deep + 1); last = k; k = x.get(PDFName.of("Next"));
+    }
+    if (last) assert.equal(o.get(PDFName.of("Last")), last);
+  };
+  walk(root, 0); return out;
+}
+const to = (i: number, ...r: unknown[]) => (_: PDFDocument, refs: OR[]) => [refs[i], ...(r.length ? r : ["Fit"])];
+const SAMPLE: Mk[] = [
+  { t: "Cover", dest: to(0, "XYZ", 10, 280, 0) },
+  { t: "Part 1", dest: to(1, "FitH", 200), open: true, kids: [{ t: "1.1", dest: to(2, "XYZ", null, 100, 2) }, { t: "1.2 ünï", a: (_, r) => ({ S: "GoTo", D: [r[3], "Fit"] }) }] },
+  { t: "Part 2", kids: [{ t: "2.1", dest: to(4) }, { t: "Website", a: () => ({ S: "URI", URI: OS.of("https://example.org/") }) }] },
+  { t: "Script", a: () => ({ S: "JavaScript", JS: OS.of("app.alert(1)") }) },
+];
+
+test("bookmarks: kept with the title when all pages come from one PDF, pointing at the pages' new places", async () => {
+  const src = await withBookmarks(SAMPLE); src.catalog.set(PDFName.of("PageMode"), PDFName.of("UseOutlines"));
+  const data = new Map<string, SourceData>([["a", { kind: "pdf", bytes: await src.save() }]]);
+  const build = makeBuilder(data, { imageDpi: 96, outline: true });
+  const whole = await PDFDocument.load(await build([0, 1, 2, 3, 4].map((i) => P("a", i))));
+  assert.deepEqual(bookmarks(whole), ["Cover>0 /XYZ 10 280 0", "Part 1>1 /FitH 200 (2)", " 1.1>2 /XYZ null 100 2", " 1.2 ünï>3 /Fit", "Part 2 (-2)", " 2.1>4 /Fit", " Website>(https://example.org/)"], "a script is not kept");
+  assert.equal(whole.getTitle(), "Annual report – 年"); assert.equal(whole.catalog.get(PDFName.of("PageMode")), PDFName.of("UseOutlines"));
+  assert.equal(String((whole.catalog.lookup(PDFName.of("Outlines")) as OD).get(PDFName.of("Count"))), "5", "3 at the top and 2 under the open one");
+  // reversed, with a page doubled: bookmarks keep their order and go to the first copy
+  assert.deepEqual(bookmarks(await PDFDocument.load(await build([P("a", 3), P("a", 0), P("a", 3)]))), ["Cover>1 /XYZ 10 280 0", "Part 1 (1)", " 1.2 ünï>0 /Fit"], "a heading whose own page is gone stays for what is under it");
+  // resized: places on the page are resized, the zoom is not
+  assert.deepEqual(bookmarks(await PDFDocument.load(await build([{ ...P("a", 2), scale: 0.5 }]))), ["Part 1 (1)", " 1.1>0 /XYZ null 50 2"]);
+});
+
+test("bookmarks: named destinations are followed; loops and broken entries are survived", async () => {
+  const d = await withBookmarks([{ t: "new", dest: () => OS.of("n1") }, { t: "old", dest: () => "o1" }, { t: "gone", dest: () => OS.of("nowhere") }, { t: "dict", a: () => ({ S: "GoTo", D: OS.of("n2") }) }]);
+  const refs = d.getPages().map((p) => p.ref);
+  d.catalog.set(PDFName.of("Names"), d.context.obj({ Dests: { Kids: [{ Names: [OS.of("n1"), [refs[1], "Fit"], OS.of("n2"), { D: [refs[2], "FitB"] }] }] } } as never));
+  d.catalog.set(PDFName.of("Dests"), d.context.obj({ o1: [refs[3], "Fit"] } as never));
+  const all = [0, 1, 2, 3, 4].map((page) => ({ page, scale: 1 })), into = async () => { const o = await PDFDocument.create(); for (let i = 0; i < 5; i++) o.addPage(); return o; };
+  const o = await into(); keepOutline(d, o, all);
+  assert.deepEqual(bookmarks(o), ["new>1 /Fit", "old>3 /Fit", "dict>2 /FitB"]);
+  const plain = await into(); keepOutline(d, plain, all, { positions: false }); assert.deepEqual(bookmarks(plain), ["new>1 /Fit", "old>3 /Fit", "dict>2 /Fit"]);
+  const root = d.catalog.lookup(PDFName.of("Outlines")) as OD, first = d.context.lookup(root.get(PDFName.of("First"))) as OD, second = d.context.lookup(first.get(PDFName.of("Next"))) as OD;
+  second.set(PDFName.of("Next"), root.get(PDFName.of("First"))!); first.set(PDFName.of("First"), root.get(PDFName.of("First"))!);
+  const l = await into(); keepOutline(d, l, all); assert.deepEqual(bookmarks(l), ["new>1 /Fit", "old>3 /Fit"], "a loop ends where it began");
+});
+
+test("bookmarks: left out when pages come from two PDFs, and never carried into a redacted file", async () => {
+  const bytes = await (await withBookmarks(SAMPLE)).save(), data = new Map<string, SourceData>([["a", { kind: "pdf", bytes }], ["b", { kind: "pdf", bytes }]]);
+  const two = await PDFDocument.load(await makeBuilder(data, { imageDpi: 96, outline: true })([P("a", 0), P("b", 1)]));
+  assert.deepEqual(bookmarks(two), []); assert.equal(two.getTitle(), undefined);
+  const off = await PDFDocument.load(await makeBuilder(data, { imageDpi: 96 })([P("a", 0)])); assert.deepEqual(bookmarks(off), []); assert.equal(off.getTitle(), undefined);
+  const ui = readFileSync(new URL("./ui.ts", import.meta.url), "utf8"), redact = ui.slice(ui.indexOf("async function saveRedact"), ui.indexOf("async function saveForms"));
+  assert.ok(redact.includes("makeBuilder(") && !redact.includes("outline"), "Redact PDF must not keep bookmarks: they can repeat the removed words");
+});
+
+test("bookmarks: read from a password-protected PDF, and still there after a password is added", async () => {
+  const locked = await protect(await (await withBookmarks(SAMPLE)).save(), "pässword 1"), data = new Map<string, SourceData>([["a", { kind: "pdf", bytes: locked, password: "pässword 1" }]]);
+  const out = await protect(await makeBuilder(data, { imageDpi: 96, outline: true })([P("a", 0), P("a", 2)]), "two");
+  await assert.rejects(PDFDocument.load(out));
+  const back = await openSource(out, "two");
+  assert.deepEqual(bookmarks(back), ["Cover>0 /XYZ 10 280 0", "Part 1 (1)", " 1.1>1 /XYZ null 100 2"]); assert.equal(back.getTitle(), "Annual report – 年");
+});
+
+test("password-protected PDFs: a copy saved in place opens again without a password, with its title", async () => {
+  const locked = await protect(await (await withBookmarks(SAMPLE)).save(), "p"), copy = await addMarksInPlace(locked, "p", new Map(), new Map(), {});
+  const back = await PDFDocument.load(copy); assert.equal(back.getTitle(), "Annual report – 年"); assert.equal(bookmarks(back).length, 8);
+});
+
+// ---- password on what is saved ----
+test("password: offered on every task that saves a PDF of its own, not where it can't be or has its own", () => {
+  const lock = ALL_TASKS.filter((t) => t.parts.includes("lock")).map((t) => t.slug);
+  assert.deepEqual(ALL_TASKS.filter((t) => t.formats.includes("pdf") && !lock.includes(t.slug)).map((t) => t.slug).sort(), ["compare", "extract-images", "office-to-pdf", "pdf-to-pdfa", "protect", "repair", "text-to-pdf", "unlock"]);
+  assert.ok(ALL_TASKS.filter((t) => t.parts.includes("lock")).every((t) => t.formats.includes("pdf")));
+});
+
+// ---- more scripts ----
+const NEW_SCRIPTS: [string, string, string][] = [
+  ["Gujarati", "નમસ્તે દુનિયા ક્ષત્રિય", "noto-sans-gujarati"], ["Odia", "ନମସ୍କାର ଓଡ଼ିଆ କ୍ଷେତ୍ର", "noto-sans-oriya"], ["Sinhala", "ආයුබෝවන් ශ්‍රී ලංකා", "noto-sans-sinhala"], ["Lao", "ສະບາຍດີຊາວໂລກ", "noto-sans-lao"], ["Khmer", "សួស្តីពិភពលោក", "noto-sans-khmer"],
+  ["Burmese", "မင်္ဂလာပါကမ္ဘာလောက", "noto-sans-myanmar"], ["Tibetan", "བཀྲ་ཤིས་བདེ་ལེགས།", "noto-serif-tibetan"], ["Georgian", "გამარჯობა მსოფლიო", "noto-sans-georgian"], ["Armenian", "Բարեւ աշխարհ։", "noto-sans-armenian"], ["Amharic", "ሰላም ለዓለም።", "noto-sans-ethiopic"],
+];
+test("noto: Gujarati, Odia, Sinhala, Lao, Khmer, Burmese, Tibetan, Georgian, Armenian and Ethiopic each use their own font, regular and bold", async () => {
+  const lib = notoLibrary(fsNoto);
+  for (const [name, text, family] of NEW_SCRIPTS) for (const bold of [false, true]) {
+    assert.deepEqual(notoMissing(text), [], name);
+    assert.deepEqual(notoFilesFor(text).map((f) => f.family).filter((f) => f !== "noto-sans"), [family], name);
+    const doc = await PDFDocument.create(), face = notoFace(doc, lib, "auto", bold); await face.prepare!(text);
+    assert.deepEqual(face.missing(text), [], name);
+    face.draw(doc.addPage([400, 100]), text, { x: 10, y: 40, size: 20, color: { r: 0, g: 0, b: 0 }, rotate: 0, opacity: 1 });
+    const back = await PDFDocument.load(await doc.save()), used = back.context.enumerateIndirectObjects().map(([, o]) => (o as { get?: (n: PDFName) => unknown }).get?.(PDFName.of("BaseFont"))?.toString() ?? "").filter((n) => /Noto/.test(n));
+    assert.ok(used.length > 0 && used.every((n) => (bold ? /Bold/ : /Regular/).test(n)), `${name}: ${used.join(" ")}`);
+  }
+});
+
+test("wrapping: scripts written without spaces break between words, and never inside a letter with its marks", () => {
+  const graphemes = (s: string) => [...new Intl.Segmenter("th", { granularity: "grapheme" }).segment(s)].map((g) => g.index), m = (s: string) => s.length;
+  for (const t of ["ສະບາຍດີຊາວໂລກ", "សួស្តីពិភពលោក", "မင်္ဂလာပါကမ္ဘာလောက", "བཀྲ་ཤིས་བདེ་ལེགས།", "สวัสดีชาวโลก"]) {
+    const parts = breakable(t); assert.equal(parts.join(""), t); assert.ok(parts.length > 1, t);
+    for (const width of [9, 5, 2]) { const lines = wrapText(t, m, width); assert.equal(lines.join(""), t); let at = 0; for (const l of lines) { assert.ok(graphemes(t).includes(at), `${t} cut inside a letter at ${at}`); at += l.length; } }
+  }
+  assert.deepEqual(breakable("สวัสดี (ชาวโลก)!").join("|").includes("|)"), false, "punctuation stays with the word before");
+  assert.deepEqual(wrapText("aaa bbb-ccc", m, 7), ["aaa", "bbb-ccc"], "other scripts still break at spaces only");
+});
+
+test("noto: lines of tall scripts are spaced by the fonts the text uses, whatever else is loaded", async () => {
+  const face = notoFace(await PDFDocument.create(), notoLibrary(fsNoto)), mark = (text: string) => ({ type: "text" as const, x: 0, y: 0, rotate: 0, text, size: 10, color: "#000000", font: "noto" as const, bold: false });
+  await face.prepare!("Hello"); const before = textBox(mark("Hello\nthere"), face);
+  await face.prepare!("བོད་སྐད་"); const tall = textBox(mark("བོད་སྐད་\nབོད་སྐད་"), face);
+  assert.ok(tall.step > 25, String(tall.step)); assert.equal(tall.h, 2 * tall.step);
+  assert.deepEqual(textBox(mark("Hello\nthere"), face), before, "text in another alphabet keeps its own spacing and place");
 });

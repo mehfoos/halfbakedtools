@@ -1,4 +1,4 @@
-// The school-age page (about 5 to 12 years): each body's own age for 9 skills and 2 body changes, in its own row, with
+// The school-age page (about 5 to 12 years): each body's own age for skills, body changes and one kind of understanding, in its own row, with
 // what that age means. Same rules as web/milestones.ts: every row was read from the owner's copy (references.json),
 // rows are never merged, "what" is this site's paraphrase and a body's own short label is in double quotes. Ages are in
 // months, as on the other pages; the scale runs from 4 to 16 years and is labelled in years. seekAt = the ages in the
@@ -16,16 +16,18 @@ export const KINDS_SA: Record<Kind, { label: string; meaning: string }> = {
   normal: { label: "Normal range", meaning: "The ages between which the body says it is normal, or between which it says children differ (some at the first age, others not until the second). Where it also gives a usual age, that age is drawn as a dot." },
   should: { label: "Should be able", meaning: "An age from which the body says children should be able to do it." },
   share: { label: "Share still wetting", meaning: "The share of children the body says still wet the bed at each age drawn. These are not ages by which children are dry." },
+  until: { label: "Not before", meaning: "An age before which the body says most children are not ready, or should not do it on their own. It is not an age by which children can do it." },
   seekonly: { label: "Seek-advice age only", meaning: "The body gives no age for the thing itself from 5 years on (none at all, or only an age before 5, which the row names); the diamonds mark the ages in its line on when to get help." },
 };
 
-export type Group = "body" | "skills";
+export type Group = "body" | "skills" | "thinking";
 export const GROUPS: Record<Group, { title: string; blurb: string }> = {
-  body: { title: "Body changes", blurb: "Losing the first baby tooth and staying dry at night." },
-  skills: { title: "Skills", blurb: "Writing their name, riding a bike, tying shoelaces, doing up buttons, getting dressed, brushing teeth without help, hopping, skipping and catching." },
+  body: { title: "Body changes", blurb: "Losing the first baby tooth, having all the adult teeth, and staying dry at night." },
+  skills: { title: "Skills", blurb: "Writing their name, riding a bike, tying shoelaces, doing up buttons, getting dressed, brushing teeth without help, hopping, skipping, catching, saying all the speech sounds, and coping with traffic alone." },
+  thinking: { title: "Thinking", blurb: "Understanding that death is permanent." },
 };
 
-/** A school-age topic: the same shape as a milestone, grouped as a body change or a skill. */
+/** A school-age topic: the same shape as a milestone, grouped as a body change, a skill or thinking. */
 export interface SchoolSection { id: string; group: Group; short: string; title: string; intro: string; rows: Row[]; none: string; noneRefs?: string[] }
 
 const AAP = "American Academy of Pediatrics";
@@ -39,6 +41,11 @@ const KH = "KidsHealth (New Zealand)";
 const CDC = "CDC (USA)";
 const NHS = "NHS (England)";
 const WAL = "Welsh Government";
+const NINF = "NHS inform (Scotland)";
+const PHA = "Public Health Agency (Northern Ireland)";
+const AHS = "Alberta Health Services (Canada)";
+const NZ = "Health New Zealand";
+const NJI = "Netherlands Youth Institute (NJi)";
 
 export const SECTIONS_SA: SchoolSection[] = [
   {
@@ -56,6 +63,18 @@ export const SECTIONS_SA: SchoolSection[] = [
     ],
     none: "No age: the Welsh Government's tips for 5 to 7 years say the child will start to lose their baby teeth; the sentence is outside its lists of what a child may do between two ages.",
     noneRefs: ["wales-child-5-7y"],
+  },
+  {
+    id: "adult-teeth", group: "body", short: "Adult teeth", title: "Having all the adult teeth except the wisdom teeth",
+    intro: "When all the baby teeth have been replaced and the adult teeth are through, not counting the wisdom teeth, which come years later or not at all.",
+    rows: [
+      { body: RCN, age: "By 12 years", kind: "most", what: "By 12 years most children have all their adult teeth except the wisdom teeth, which it says appear at around 18 to 20 years; those ages are not drawn.", refs: ["rcn-dental-care-9-11", "rcn-teen-dental-care"], points: [144] },
+      { body: KH, age: "By 14 years", kind: "most", what: "Most children will have all their adult teeth, except the wisdom teeth, by 14 years. It says baby teeth go on falling out until about 12 years and wisdom teeth usually come through between 17 and 25; those ages are not drawn.", refs: ["kidshealth-teeth-5-to-18"], points: [168] },
+      { body: NINF, age: "12 to 14 years", kind: "typ", what: "A child should have lost all their baby teeth and have a full set of 28 adult teeth between these ages. It says wisdom teeth can be expected between 17 and 21 years, and that not everyone has them; those ages are not drawn.", refs: ["nhsinform-teeth"], range: [144, 168] },
+      { body: NHS, age: "11 to 14 years", kind: "typ", what: "After the first permanent back teeth, at about 6 or 7 years, the rest come through between 11 and 14 years. It says this in its advice on sealing the back teeth, and does not mention wisdom teeth.", refs: ["nhs-childrens-teeth"], range: [132, 168] },
+    ],
+    none: "Not comparable: the Health Promotion Board says all baby teeth should have fallen out by 12 years; the American Academy of Pediatrics says the back baby teeth are replaced by about 13 years; the Better Health Channel gives an age for each kind of tooth, and the last before the wisdom teeth, the second molars, come through between 11 and 13 years.",
+    noneRefs: ["hpb-baby-teeth-fall-out", "aap-losing-baby-teeth", "bhc-teeth-development"],
   },
   {
     id: "dry-night", group: "body", short: "Dry at night", title: "Staying dry at night",
@@ -170,6 +189,42 @@ export const SECTIONS_SA: SchoolSection[] = [
       { body: WAL, age: "5 to 6 years", kind: "typ", what: "Between 5 and 6 years the child may catch a ball with their hands rather than their arms.", refs: ["wales-child-5-7y"], range: [60, 72] },
     ],
     none: "",
+  },
+  {
+    id: "speech-sounds", group: "skills", short: "Speech sounds", title: "Saying all the speech sounds",
+    intro: "Being able to say every sound of English, including the ones that come last, such as \"th\". Other languages have other sounds. How well strangers can understand a younger child is on the 2 to 5 years page.",
+    rows: [
+      { body: RCN, age: "Around 7 to 8 years", kind: "most", what: "Most children learn the last sounds on its list (th, z and some groups of sounds such as thr and spr) at around 7 to 8 years. It says that at 6 to 7 years a stranger should understand almost everything the child says, with perhaps some errors in \"th\"; that is not drawn.", refs: ["rcn-speech-disorders"], range: [84, 96], seek: "Consider getting help if the child doesn't say words the way you'd expect for their age, makes so many mistakes that you can't understand them, or gets upset at not being understood." },
+      { body: AHS, age: "6 to 7 years", kind: "most", what: "Between 6 and 7 years most children learn the last sound to develop, the quiet \"th\" in \"thumb\". It says that while children are learning new sounds they may not always use them correctly.", refs: ["ahs-speech-sounds"], range: [72, 84], seek: "Talk to the child's healthcare provider or a speech therapist if the child isn't making the sounds expected for their age." },
+      { body: PHA, age: "Around 7 years", kind: "typ", what: "Many children cannot say all the speech sounds until around 7 years; \"r\" and \"th\" are the last to develop.", refs: ["pha-speak-clearly"], points: [84] },
+      { body: KH, age: "3 to 8 years; most before 8", kind: "typ", what: "Its group of later sounds (such as r, l, s, sh and th) runs from 3 to 8 years, and it says most children use them earlier than 8.", refs: ["kidshealth-speech-sounds"], seek: "If you are concerned about the child's speech, talk to someone who knows the child well, such as their teacher or doctor.", undrawn: "range starts at 3 years; most before 8" },
+      { body: HSE, age: "By 5 years, except \"r\"", kind: "most", what: "By 5 years most children will have developed all sounds apart from \"r\", its book says. Its web page on milestones says that by 5 years a child will use almost all speech sounds most of the time, and that \"r\" and \"th\" can still be tricky.", refs: ["hse-my-child-2-5", "hse-milestones-3-5y"], points: [60] },
+    ],
+    none: "Before 5 years: HSE's book says that by 4 years most children have all sounds apart from \"ch\", \"j\" and \"r\"; its web page says that by 4 years they still have difficulty with s, z, l, sh, ch, j, th and r. Not comparable: 1177 says some hard Swedish sounds, such as r and s, are often not quite right until 6 to 7 years.",
+    noneRefs: ["hse-my-child-2-5", "hse-milestones-3-5y", "se-1177-utveckling-4-5y"],
+  },
+  {
+    id: "traffic", group: "skills", short: "Traffic alone", title: "Coping with traffic alone",
+    intro: "Walking, crossing roads or cycling near traffic without an adult. Most of these ages are advice on when not to let a child do it alone, not ages by which children can. Bodies also say it depends on the child, on practice and on the roads. The Parenting Advice Finder has their advice on teaching road safety.",
+    rows: [
+      { body: NZ, age: "8 years; 10 years for cycling", kind: "until", what: "A child under 8 years is not mature enough to cross the road alone. Children under 10 years should have an adult with them when cycling on the road or travelling on a school bus.", refs: ["healthnz-he7012"], points: [96, 120] },
+      { body: AAP, age: "At least 10 years", kind: "until", what: "Most children are not ready to cross the street alone until they are at least 10 years old, or later, depending on whether you think they are ready.", refs: ["aap-pedestrian-safety"], points: [120] },
+      { body: RCN, age: "10 years; 11 to 12 years", kind: "until", what: "Children under 10 years generally haven't yet developed the skills to manage roads and car parks safely on their own, and children need active adult supervision near roads until 11 to 12 years. It says being ready depends on development and on practice around real roads.", refs: ["rcn-going-out-independently", "rcn-pedestrian-safety"], range: [132, 144], points: [120] },
+      { body: HSE, age: "12 years", kind: "until", what: "Children under 12 years should not cross the road alone, or cycle on their own in or near traffic.", refs: ["hse-playgrounds-roads"], points: [144] },
+      { body: SE, age: "Around 12 years", kind: "typ", what: "At around 12 years children can usually be out walking or cycling in traffic, for example between home, school and activities if the traffic is fairly calm. Its page for 8 to 9 years says children do not yet fully manage traffic on their own; that is not drawn.", refs: ["se-1177-utveckling-10-12y", "se-1177-utveckling-8-9y"], points: [144] },
+    ],
+    none: "",
+  },
+  {
+    id: "death", group: "thinking", short: "Death is permanent", title: "Understanding that death is permanent",
+    intro: "Knowing that someone who has died will not come back. Bodies give this in their pages for bereaved families. Understanding what death is does not mean a child finds it easier to accept.",
+    rows: [
+      { body: AAP, age: "5 to 7 years", kind: "avg", what: "Children generally learn the concepts of death between 5 and 7 years on average, but still struggle to accept it after a loss. It says preschoolers typically see death as temporary.", refs: ["aap-understand-death"], range: [60, 84] },
+      { body: NJI, age: "6 to 9 years", kind: "typ", what: "In its section for 6 to 9 years, children know that someone who is dead does not come back, but do not yet fully understand how and why people die. It says children of 2 to 6 years do not yet understand that the person will not come back; that is not drawn.", refs: ["nji-verlies-rouw"], range: [72, 108] },
+      { body: HSE, age: "By 9 years", kind: "most", what: "By 9 years most children understand that death is forever and happens to all living things. It says children of 5 to 9 years have a limited understanding of death, and children of 2 to 4 years struggle with the idea of \"forever\"; those ages are not drawn. From a leaflet written with the Irish Hospice Foundation.", refs: ["hse-childrens-grief"], points: [108] },
+    ],
+    none: "Before 5 years: 1177 (Sweden) says a four-year-old can often take in that death is forever and that everyone dies, which is earlier than the ages above. No age in years: KidsHealth (New Zealand) says most preschoolers won't understand that death is permanent and that school-aged children gradually begin to, though some may still think it is temporary.",
+    noneRefs: ["se-1177-utveckling-4-5y", "kidshealth-bereavement"],
   },
 ];
 

@@ -11,6 +11,9 @@ import { parseEquation, parseExpr, sym } from "./expr.ts";
 import { toTeX } from "./print.ts";
 import { esc, numText, plainNum, plainSym, withUnit } from "./format.ts";
 import { checksOf, versionValues } from "./checks.ts";
+import { analyse, dimTeX, isPlain, sameDimension } from "./dimensions.ts";
+import { PICTURES } from "./pictures.ts";
+import type { Dim } from "./types.ts";
 import { ancestors, linkUp } from "./maplinks.ts";
 import { mapFile } from "./mapdata.ts";
 import { SIGS, defaultState, otherVersion, solvableOf, unitsFor, variablesOf, type CalcData } from "./calculator.ts";
@@ -34,7 +37,8 @@ export const formula = (e: Entry, block = false): string => maths(parseEquation(
 /** The kind tag (and "Statement") shown on cards and page heads. */
 export function tags(e: Entry): string {
   const t = tagOf(e, ENTRIES);
-  return `<span class="tag pe-tag-${t.id}">${t.label}</span>` + (e.form === "statement" ? ` <span class="tag pe-tag-plain">Statement</span>` : "");
+  const law = e.empirical && t.id !== "law" ? ` <span class="tag pe-tag-law">Empirical law</span>` : "";
+  return `<span class="tag pe-tag-${t.id}">${t.label}</span>${law}` + (e.form === "statement" ? ` <span class="tag pe-tag-plain">Statement</span>` : "");
 }
 
 export function card(e: Entry, extra = "", attrs = ""): string {
@@ -54,11 +58,23 @@ export function sourceLine(e: Entry, short = false): string {
   return `${cite(e.source.ref)}, ${section}, ${numbered ? `equation ${esc(e.source.eq)}` : `where the equation is ${esc(e.source.eq)}`}`;
 }
 
+/** The second source, for the same place: "[5], chapter 5, section 5.1, equation 5.8". */
+export function secondLine(e: Entry): string {
+  const s = e.checks?.second;
+  return s ? `${cite(s.ref)}, ${esc(s.where)}` : "";
+}
+/** How the second source puts the equation differently, and what a book that has only part of it says. */
+export function secondNotes(e: Entry): string {
+  const s = e.checks?.second;
+  return (s?.note ? `<p>${esc(s.note)}</p>` : "") + (s?.also ? `<p class="muted">${esc(s.also.name)} ${cite(s.also.ref)} was compared too. ${esc(s.also.text)}</p>` : "");
+}
+
 const link = (e: Entry): string => `<a href="${entryUrl(e.id)}">${esc(e.name)}</a>`;
 
-/** The lines under the formula that say which way a general form and its approximation relate. */
+/** The lines under the formula that say where an empirical law comes from, and which way a general form and its approximation relate. */
 export function approxNotes(e: Entry): string {
   const out: string[] = [];
+  if (e.empirical) out.push(`<p class="pe-approx"><b>An empirical law.</b> It was found as a pattern in measurements. ${esc(e.empirical.text)} ${where(e.empirical)}</p>`);
   if (e.approxOf) out.push(`<p class="pe-approx"><b>An approximation.</b> This is what the general form, ${link(E[e.approxOf.id])}, becomes when ${esc(e.approxOf.when)}. ${where(e.approxOf)}</p>`);
   for (const a of approximationsOf(e.id, ENTRIES)) out.push(`<p class="pe-approx"><b>The general form.</b> Its approximation, ${link(a)}, is what this becomes when ${esc(a.approxOf!.when)}. ${where(a.approxOf!)}</p>`);
   return out.join("");
@@ -82,6 +98,33 @@ export function symbolTable(e: Entry): string {
   }
   return `<div class="table-scroll"><table class="pe-symbols"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">SI unit</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 }
+
+export const dimHtml = (d: Dim): string => katex.renderToString(dimTeX(d), { output: "htmlAndMathml" });
+const quantityLink = (q: Quantity): string => `<a href="${quantityUrl(q.id)}">${esc(q.name.toLowerCase())}</a>`;
+/** Said wherever quantities share a dimension. */
+export const NOT_THE_SAME = "Equal dimensions do not make two quantities the same thing. Torque and energy both have mass times length squared over time squared, but torque is a turning effect and energy is not.";
+
+/** "Dimensions": both sides, each symbol, and each term where terms are added. */
+export function dimensionsHtml(e: Entry): string {
+  const a = analyse(e, Q, C), own = new Set(Object.values(e.symbols).map((u) => u.q));
+  const others = isPlain(a.both) ? [] : sameDimension(a.both, QUANTITIES), shown = others.some((q) => own.has(q.id)) && others.length > 1;
+  const rows = a.symbols.map(({ name, dim }) => `<tr><th scope="row" class="pe-symcell">${symHtml(name, e.symbols[name]?.show)}</th><td>${esc(e.symbols[name] ? Q[e.symbols[name].q].name : C[name].name)}</td><td class="pe-unitcell">${dimHtml(dim)}</td></tr>`).join("");
+  const added = a.terms.length > 2 ? `<p>Only quantities of the same kind of dimension can be added, so each of these parts has the dimensions of the whole: ${a.terms.map((t) => `<span class="pe-term">${maths(t.node)}</span>`).join(", ")}.</p>` : "";
+  return `<p class="pe-dimline">${isPlain(a.both) ? "Both sides are pure numbers: they have no dimensions." : `Both sides have the dimensions ${dimHtml(a.both)}.`}</p>
+    <details><summary>Dimensions of each symbol</summary><div class="details-body">
+      <div class="table-scroll"><table><thead><tr><th scope="col">Symbol</th><th scope="col">Quantity</th><th scope="col">Dimensions</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${added}
+      <p class="muted">M is mass, L length, T time, I electric current, Θ temperature, N amount of substance and J luminous intensity ${cite("openstax-up1")} (section 1.4). A 1 stands for a pure number. If the two sides differed, the formula would be wrong. That they agree does not prove it right: a wrong number in front, such as 2 for ½, would not show.</p>
+    </div></details>
+    ${shown ? `<p>These quantities have the same dimensions as the two sides: ${others.map(quantityLink).join(", ")}. ${NOT_THE_SAME}</p>` : ""}
+    <p><a href="${toolUrl}?order=dimensions">Equations grouped by dimensions</a></p>`;
+}
+
+/** The drawings of an entry, if it has any. */
+export const picturesHtml = (e: Entry): string => PICTURES.map((p, i) => !p.entries.includes(e.id) ? "" : `<figure class="pe-picture" data-picture="${i}">
+    <svg viewBox="0 0 ${p.w} ${p.h}" role="img" aria-label="${esc(p.alt)}"><g class="pp-stage">${p.draw(p.still)}</g></svg>
+    <figcaption>${p.loop ? `<button type="button" hidden aria-label="Play or pause the drawing">Play</button> ` : ""}<b>${esc(p.title)}.</b> ${esc(p.caption)} <span class="muted">Drawn for this site from the formula, not to scale (<a href="${toolUrl}methods/#drawings">about the drawings</a>).</span></figcaption>
+  </figure>`).join("");
 
 /** "Where it sits": what an entry follows from and what it leads to. */
 export function connections(e: Entry): string {
@@ -245,7 +288,7 @@ export function familyBox(e: Entry): string {
 
 const CHECK = {
   pass: ["✓ Pass", "pe-pill-good"], fail: ["✗ Fails", "pe-pill-bad"],
-  todo: ["Not yet checked", "pe-pill-warn"], gap: ["Not confirmed", "pe-pill-warn"], na: ["Does not apply", "pe-pill-quiet"],
+  todo: ["Not yet checked", "pe-pill-warn"], na: ["Does not apply", "pe-pill-quiet"],
 } as const;
 
 export function checksTable(e: Entry): string {

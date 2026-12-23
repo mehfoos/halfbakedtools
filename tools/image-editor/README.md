@@ -5,6 +5,10 @@ PDF tools: the pages can't send data and set a policy blocking other sites (`web
 
 ## Status and next (13 Dec 2026)
 
+- **22 Dec 2026, live (owner approved): no more freezing.** Heavy work (sliders, looks, retouching,
+  perspective, blur boxes, and everything ImageMagick does) now runs in background workers, so the page keeps
+  responding while a large picture is drawn, opened or saved, and you can go on editing during a save. Saved files are
+  unchanged, byte for byte (VERIFICATION.md).
 - **Step 1 live** (13 Dec 2026, 08:00 UTC, owner approved): home grid (Edit a photo, Compress, Convert, Resize,
   Remove photo details), the editor (crop with shapes, rotate, flip, straighten; 12 sliders; text; undo, redo, hold
   to compare; save in any format with quality and width) and the four many-file pages.
@@ -27,14 +31,19 @@ PDF tools: the pages can't send data and set a policy blocking other sites (`web
   wanted):** healing, brush and selective adjustments, lens and motion blur, double exposure, RAW sliders, animated
   GIF/WebP.
 - **Known gaps:** checked in headless Chrome only; not tried on real phones, Safari or Firefox; camera RAW not tried
-  with real files; the page doesn't respond while the engine works (no worker); colour profiles other than sRGB are
+  with real files; saving a 16-megapixel picture that was straightened can still hold the page up for about half a
+  second (the turning itself is done on the page); colour profiles other than sRGB are
   not kept.
 
 ## How it works
 
 - `web/formats.ts`: every format, how it is opened and saved, recognising a file from its first bytes.
 - `web/codec.ts`: open a file into a canvas (browser first, then the engine), save a canvas in a format.
-- `web/engine.ts`, `web/magick.ts`: ImageMagick loading, and reading/writing RGBA pixels with it.
+- `web/engine.ts`, `web/magick.worker.ts`, `web/magick.ts`: ImageMagick loading, its background worker, and
+  reading/writing RGBA pixels with it.
+- `web/pixels.ts`, `web/pixels.worker.ts`: the heavy pixel work as jobs, and the worker that runs them; one worker for
+  the screen, one for saving. `web/offpage.ts` starts workers (from memory, never a web address) and falls back to the
+  page itself where one can't start; `web/serve.ts` is the worker's side.
 - `web/geometry.ts`, `web/adjust.ts`, `web/render.ts`: the edits, kept as settings and drawn from the original.
 - `web/look.ts` (curves, colour bands, black and white, .cube tables, details), `web/filters.ts`, `web/warp.ts`
   (perspective), `web/marks.ts` (drawing), `web/frame.ts`, `web/local.ts` (retouch).

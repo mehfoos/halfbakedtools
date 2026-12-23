@@ -8,6 +8,11 @@ test("muscle maps draw every muscle group in at least one view", () => {
   for (const m of MUSCLES) assert.ok(drawn.has(m.id), `${m.id} is not drawn`);
 });
 
+test("forearms (wrist and finger flexors) are drawn only in the front view", () => {
+  assert.ok(DRAWN.front.includes("forearms"));
+  assert.ok(!DRAWN.back.includes("forearms"));
+});
+
 test("muscle maps shade each group as the exercise counts it", () => {
   for (const e of EXERCISES) {
     const lv = levelsFor(e);

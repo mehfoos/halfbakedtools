@@ -10,8 +10,8 @@ const references = JSON.parse(readFileSync(new URL("../references.json", import.
 const ids = references.sources.map((s) => s.id);
 const rows = SECTIONS_2_5.flatMap((s) => s.rows.map((r) => ({ s: s.id, r })));
 
-test("18 milestones, each in a known area, with rows, an introduction, and ids not used on the birth to 2 pages", () => {
-  assert.equal(SECTIONS_2_5.length, 18);
+test("19 milestones, each in a known area, with rows, an introduction, and ids not used on the birth to 2 pages", () => {
+  assert.equal(SECTIONS_2_5.length, 19);
   const first = new Set(SECTIONS.map((s) => s.id));
   for (const s of SECTIONS_2_5) {
     assert.ok(s.area in AREAS_2_5, `${s.id}: unknown area`);

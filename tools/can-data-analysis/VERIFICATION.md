@@ -1151,6 +1151,77 @@ the database before and after. The sample files are not part of this repository;
   writer makes for Annex texts have no range, which cantools accepts and CANdb++ has not been tried with; a real
   Digital Annex.
 
+## Calculated signals (web/calc-parse.ts, web/calc-eval.ts, web/calc.ts) (2026-12-22)
+
+No outside values: the rules are the tool's own (methods page, "Calculated signals"; DECISIONS.md 2026-12-22). What is
+checked is that the interpreter follows them.
+
+- **Unit tests (`calc.test.ts`, 21 tests):** parser precedence, `^` right to left and before a leading minus, 26 error
+  cases each with its column; every operator and function with its NA rule and NA reason; bit operations above 32 bits
+  and at the 2^53 − 1 limit; the trigger and previous-value rule (equal time stamps, NA samples, a trigger the formula
+  does not use); deriv, integral, movavg and delay against examples worked out by hand in the test's comments; circles
+  (two and three signals, through a trigger) and their users; references (J1939 senders, channel and file qualifiers,
+  ambiguity, the shortest unique form); the part file and the project file round trip.
+- **Brute-force reference (in the same tests):** 300 random formulas (depth 4, every function) on random series with
+  NA values and repeated times, evaluated by the tool in random block sizes and by a sample-by-sample reference written
+  from the stated rules: every value (relative 1e-9) and every NA reason equal.
+- **Independent implementation with pandas 3.1.2 and numpy 2.5.5 (22 Dec 2026):** 22 formulas (arithmetic, division by
+  zero, sqrt and ln domains, min and max, deriv, integral with and without NA, movavg over 0.5, 1 and 2 s, delay 0.25,
+  0.3 and 1.5 s, bit operations, three-valued logic, power, round and %, atan2, isna) on 3 random sets (inputs of
+  100,000, 60,000 and 30,000 samples, about 3 % NA, about 5 % repeated times), written again by hand with `merge_asof`
+  (backward, exact matches allowed) for previous values, `rolling` with a time window, `diff` and `cumsum`. NA positions
+  compared exactly, values to 1e-9 relative: 21 of 22 formulas equal in each set (largest difference 2.2e-13 relative).
+  The one difference is intended: in `[a] ^ [b]` numpy follows IEEE 754 (NaN^0 = 1, 1^NaN = 1) where the tool gives NA
+  for an NA input (217, 233 and 224 rows; 0 once numpy's result is set to NA where an input is NA). Run files' SHA-256:
+  seed 1 `51d8f8a2…`, seed 2 `c1331338…`, seed 3 `95030c80…` (scripts and files kept outside the repository).
+- **Speed:** 10 million trigger samples, a second input, 9 steps: about 1.4 s in Node 22 (the decoding of the inputs is
+  not included; it is that of Plots and Convert).
+- **Browser (Chromium via Playwright, 22 Dec 2026):** on the hand-made ASC log and DBC used for phases 5 to 7: a formula
+  typed, one built with "[" autocomplete and the picker, a typing error (column and mark shown), a circle of two
+  (reported on both); part file saved, entries removed and loaded back; calculated signals plotted (cursor values worked
+  out by hand: 87 km/h × 2 = 174), edited (the plot followed), exported to CSV and XLSX (the about block lists formula,
+  trigger and inputs), saved in a project and loaded in a fresh page with the files opened again; no console errors,
+  no requests to other sites. Phone width (390 px): usable in one column.
+- **Independent check (22 Dec 2026, snapshot e5927cc, `check-calc.md`):** a separate session wrote its own tokenizer,
+  parser and vectorised reference from the methods page (numpy `searchsorted`, `math.fsum`) and ran 1,500 random
+  formulas (block sizes 4096 and 7) and 39 hand-worked edge cases. No wrong value from ordinary data; 14 findings, all
+  fixed. Each fix has a test in `calc-check.test.ts` named after the finding ("check C1: ..." to "check C14: ..."),
+  and every one of them was run on the checked code (`git archive HEAD`) and failed there.
+
+  | # | Finding | Fix |
+  |---|---|---|
+  | C1 | two frames of one message with one time stamp were mixed (`[M.b] − 10·[M.a]` gave −10) | inputs from the trigger's own message read from the trigger's frame (DECISIONS) |
+  | C2 | 1,000 brackets or a 6,000-term sum overflowed the stack; the worker's signal list stopped | nesting limit 100, tree depth 1,000, FormulaError with a position; compileList never throws; the catalogue catches |
+  | C3 | `constructor(1)`, `toString(1)` parsed | `funcOf` with `Object.hasOwn` |
+  | C4 | `movavg(x, 0)` saved, error without a column | `checkFormula`: compile's checks are FormulaErrors at the argument |
+  | C5 | file `trace[1]@x.asc`, long names with "[", same-named files could not be written; the picker wrote text that did not parse | escapes `\[ \] \@`, split at the first unescaped "@", `file#n` (DECISIONS) |
+  | C6 | duplicate, " X " or "A.a" names from files: wrong status, a hidden decoded signal | names trimmed and checked on load, status per place, unusable names out of the Resolver and the catalogue |
+  | C7 | movavg NA for ever after an overflow of its running sum | sum worked out again from the window; mean as Σ x/n when the sum overflows |
+  | C8 | `atan2(-[y], [x])` gave −π for y = 0 | y + 0 |
+  | C9 | `!0+1` was 0 | `!` at unary precedence (DECISIONS) |
+  | C10 | the integral was NA at the first NA sample, where it is known | known there, NA from the next sample |
+  | C11 | 0/1 and whole-number results allowed linear fill | kind from the formula: one-bit or integer-coded |
+  | C12 | "samples put in time order" note of an input lost | passed on to the calculated signal's note |
+  | C13 | U+2212 in the tab's own help rejected; NBSP rejected invisibly; lone surrogates in messages | accepted; whole code point and U+ number named; columns by code point |
+  | C14 | `movavg([a], 1e6)` on 10 M samples used +320 MB to give NA | nothing kept when the window is longer than the data; delay keeps only samples it can use |
+
+  Re-runs on the fixed code (the checker's scripts in a copy with their imports pointed at the working tree):
+  `deep.ts` every deep or long case a FormulaError (was RangeError from 1,000 brackets, 5,000 signs, 10,000 terms);
+  `deep2.ts` compileAll returns for 3,000 to 10,000 terms (10,000 threw); `probe1.ts` `!0+1` = 2, `1 + !0` = 2,
+  `atan2(-0,-1)` = π, the five built-in object names "Unknown function", the five windows FormulaErrors with columns
+  9 to 11, `1−2` = −1, NBSP accepted, "😀 (U+1F600)"; `resolver.ts` (picker text in brackets) every signal's text
+  parses and resolves to it, including `trace[1]@x.asc` and both `drive.asc` files (`#1`, `#2`), and the suggestions
+  parse; `deps.ts` "A.a" no longer hides the decoded A.a; `space.ts` catalogue name "X"; `mavg.ts` 1.7e308 case
+  NaN NaN 8.5e307 1 1 1 (was NaN throughout); `perf.ts` `movavg([a], 1e6)` +3 MB, 138 ms (was +319 MB, 476 ms),
+  others unchanged in time; the same-frame case through `evaluateCalcs` with frame numbers: `[M.b] − 10·[M.a]` =
+  0, 0, 0, 0 (was 0, −10, 0, 0), `[M.a] − [M 0x001.a]` 0 throughout (`movavg([M.a], 1)` still 1 then 1.5 at one
+  instant: two samples, as documented). The 1,500 random formulas and 39 edge cases against the checker's reference:
+  the differences are only the two rules changed on purpose (`!`, the integral at an NA sample); with its reference
+  changed for those two rules, 0 differences apart from the kinds it had accepted (a number straight against a word
+  such as `2and`, an error; `[c] % cos(...)` with c up to 2^40, a 1-ulp cosine difference magnified by fmod).
+- **Not yet checked:** in browsers other than Chromium; against another program's calculated channels (for example a
+  Vector or PEAK tool) on a real log; on files larger than the memory budget (phase 9).
+
 ## Fixes
 
 - 2026-12-20, independent check of phases 5 to 7 (findings W1 to W6, E1 to E7, D1 to D11): see the table in "Log writers,
@@ -1229,3 +1300,41 @@ the database before and after. The sample files are not part of this repository;
   - Not changed: a corrupt container size that swallows the following containers (F12, E15) is still counted as
     "BLF object type 10" inside it; restarting at the top level is left for the owner.
 - 2026-12-20, independent check of the J1939 parts (findings F1 to F16): see the table in "J1939 and the Digital Annex reader".
+
+## Configuration file, version 3 (web/config.ts, web/ui-project.ts, web/ui-remember.ts), 22 Dec 2026
+
+- Unit tests (`config.test.ts`): a configuration with every setting away from its default, and one with every default,
+  read back equal and saved again to the same text; a damaged file: 13 kinds of unusable field each listed and replaced
+  by its default, references to files not in the file left out, and what was read reads back with no further loss;
+  version 2 files load with no settings and nothing reported; a version 4 file is refused; file numbers mapped both
+  ways, calculated signals kept as -1. `project.test.ts` (versions 1 and 2) unchanged and passing.
+- Headless Chromium (Playwright 1.63, 1600x1000, device scale 1; script and pictures outside the repository): two
+  hand-made ASC logs and one DBC opened; set a time offset, a folded file, a DBC save encoding, open Channels and
+  Memory, budget 512 MB, a calculated signal, an identifier filter, "Since previous row", find text with a scope and
+  match case, go to a time, one expanded and one selected row, two plots with four signals (one calculated), zoom and
+  pan, cursors A and B, fixed and right-side axis limits, a hidden signal, straight line with markers, grid off, box
+  drag, clock time, XY settings, Diagnostics settings and a fault text row, Convert settings in both parts, "Trace
+  beside plot". Saved; page reloaded; configuration loaded; files opened with the folder picker (files in a folder and a
+  subfolder, plus one not named): saved again, the JSON equal to the first apart from the time saved. Again with
+  "Choose these files" in another order, with "Put the settings back again" pressed once more: the same. Screenshots of
+  Set-up, Diagnostics, Plots (with the trace beside), Convert and Calculated compared pixel by pixel: Set-up and
+  Diagnostics identical; the others differ only by status lines that are not settings ("4 added.", "Added Double
+  speed…", the go-to result, the plot's status line). A folder holding a log with the right name and size but other
+  content: opened, its SHA-256 found different, closed again and reported; "Put the settings back now" with no file
+  open listed each item not put back (the three files, each plot signal, the XY signal, the clock time, Convert's channels and export signals). A version 2 file loaded and said it holds no tab settings. No console errors; no
+  request to any other site.
+- Remembering files, headless Chromium: the option is shown; ticking it stores nothing (`indexedDB.databases()` empty);
+  a handle made by the page (origin private file system) stored in the same database was found after a reload,
+  offered for the configuration, and refused because its size had changed; "Forget" deleted the database. Not tried:
+  the browser's own file picker and permission prompt (they cannot be driven headless), and other browsers. Browser
+  support from MDN's browser-compat-data 8.1.14 (17 Dec 2026): `showOpenFilePicker`, `requestPermission` and
+  `getAsFileSystemHandle` Chrome 86 and Edge 86, not Firefox or Safari; `webkitdirectory` Chrome 7, Edge 13, Firefox 50,
+  Safari 11.1.
+
+## Offline copy (pages/offline.astro), 22 Dec 2026
+
+| What | Result | How | Date |
+|---|---|---|---|
+| Offline copy opened from disk: every tab, Annex to DBC, BLF and CSV out, calculated signals, configuration save and load, plot export (PNG, report, interactive page, both opened from disk); no request other than the file itself and blob: worker; no console errors | Checked | Chromium 158 headless, file:// (/tmp/check/offline/check.cjs) | 2026-12-22 |
+
+Not tested: Firefox, Safari, Edge, real phones; "remember files" in the offline copy.

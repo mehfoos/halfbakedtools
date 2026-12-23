@@ -87,6 +87,7 @@ export type Entry = {
   simplifications?: Simplification[];
   example?: Example;
   source: { ref: string; section: string; eq: string; url: string };
+  empirical?: { ref: string; where: string; text: string }; // a law that a source says was found from measurements (empirical.ts)
   checks?: Checks; // checks made by a person or an independent reader; the calculated ones run by themselves
 };
 
@@ -96,8 +97,9 @@ export type ApproxOf = { id: string; when: string; ref: string; where: string };
 /** Each absent part is shown as "Not yet checked". */
 export type Checks = {
   reread?: { by: string; date: string };
-  second?: { ref: string; where: string; date: string }; // a second, independent source states the same equation
-  unconfirmed?: { ref: string; text: string; date: string }; // a second source was read, and has only part of it or nothing
+  // A second, independent source states the same equation. `name` is what the pages call it, `note` says how it puts the equation
+  // differently, and `also` what another book, which has only part of it, says.
+  second?: { ref: string; name: string; where: string; date: string; note?: string; also?: { ref: string; name: string; text: string } };
 };
 
 export type Family = {

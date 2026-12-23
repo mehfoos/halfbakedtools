@@ -2,10 +2,61 @@
 
 Open CAN bus log files in the browser and look through every frame, without uploading them, and decode signals with
 DBC databases and J1939, plot signals, convert logs to other formats and signals to CSV and Excel, and look for fault
-codes and bus problems. Later phases add calculated signals, large files and more formats.
+codes and bus problems, and work out calculated signals with formulas. Later phases add large files and more formats.
 
-## Status and next (20 Dec 2026)
+## Status and next (22 Dec 2026)
 
+- **Offline copy (22 Dec 2026), built, waiting for the owner's preview:** `pages/offline.astro` builds one HTML file of about 2.3 MB at /tools/can-data-analysis/offline/ (classic worker, own policy with no connections), linked from the tool page and methods; the page markup now lives in `components/CanApp.astro`, shared by both pages. Checked from disk in Chromium only.
+- **Configuration file (22 Dec 2026), built, waiting for the owner's preview (desktop and phone):** the project file is
+  now called the configuration file and, as version 3 (`config.ts`; versions 1 and 2 still load), saves every tab's
+  settings: plots (signals, styles, axes, zoom, cursors, XY), find and go-to, selected and expanded rows, Diagnostics
+  and Convert settings, fault texts, folded sections, the last tab used. Loading lists the files with "Choose these
+  files" (several at once), "Choose the folder they are in" and drop; anything not put back is listed. Optional
+  "Remember files on this computer" (file handles in IndexedDB, off by default, Chrome and Edge only, `ui-remember.ts`).
+  Checked in headless Chromium: save, reload, reopen by folder and by multi-select in another order, saved again: the
+  same JSON both ways; screenshots of every tab equal apart from status lines. Not tried: the browser's own permission
+  prompt and file picker for remembered files; Firefox and Safari.
+- **Export plots (22 Dec 2026), built, waiting for the owner's preview (desktop and phone):** one Export menu in the
+  plot toolbar ("Signals to CSV or Excel…" first, then the plot exports): a picture (PNG at ×1 or ×2 and a chosen
+  width, or SVG through `plot-svg.ts`), a set of pictures (one PNG per plot, zip), a report (one HTML file, no
+  script, prints to PDF) and an interactive page (one HTML file with the exact samples, packed by `plot-pack.ts`, and
+  a viewer, `viewer-main.ts`, built at site build time by `viewer-build.ts` and carried in the tool page as data).
+  Pure parts in `plot-export.ts`, page in `ui-plot-export.ts`. Checked in Chromium (1400 px): every kind saved; the
+  report and the interactive page opened from file:// with no console message and no request; zoom, cursors and
+  signal toggles in the interactive page. Not done: XY plots in the interactive page; Safari and Firefox not tried;
+  a phone check of the dialog.
+- **Layout (22 Dec 2026), built, waiting for the owner's preview (desktop and phone):** a first tab, Set-up (Files,
+  Databases, Project), with the other tabs usable once a log file has been read; no automatic tab change, "Next: Trace"
+  at its foot, a status line and warning mark for Set-up in the sticky tab bar (`tabs.ts`); "Trace beside plot" on
+  windows at least 1400 px wide, with a bar to share the width (review No. 11); active filters as removable chips
+  (`chips.ts`, No. 18); "Compact" rows and toolbars, saved in the project file (No. 25). Checked in Chromium at
+  1440x900, 1920x1080 and iPhone 13. Not done: the open tab and the split are not saved; per-column filters.
+- **Interface review applied (22 Dec 2026), built, waiting for the owner's preview (desktop and phone):** from
+  `ux-review.md` (proposals 1a, 1c, 2 to 10, 13, 14, 16; 1b replaced by warning marks, D-rows in `DECISIONS.md`).
+  Drawn icons (`icons.ts`), tooltips, "?" help pop-ups and menus (`tip.ts`); compact trace and plot toolbars (one row
+  each on a 1440 px screen); Project folded by default with Save and Load in its heading; sticky tab bar; warning
+  marks in folded Files and Databases headings; signal lists grouped by message, name first, searching identifiers and
+  SPNs (`ui-signals.ts`, shared by Plots, Convert and Calculated); values at the cursors in the legend and the table
+  under the plot; Fit the value axes; per-signal rows with hide, remove and a menu; trace row marked T on the plots,
+  "Show in trace" and double-click; plot keys; Diagnostics settings folded, per-identifier tables closed with "Only
+  rows with gaps"; DA FF, File column tooltip, "Δt"; 24 px targets; the phone page no longer overflows. Measured
+  (2 logs + 1 DBC, nothing folded by hand): trace grid at 2,536 px on desktop (was 2,993) and 3,364 px on the phone
+  (was 4,098); 943 and 1,320 px with Files and Databases folded. Not done: proposals 12, 15, 17 (later; 11, 18 and 25 done in the layout entry above);
+  screen readers, Safari and Firefox not tried.
+- **Phase 8, calculated signals (22 Dec 2026), built, waiting for the owner's preview:** a "Calculated" tab with a
+  list of signals (name, unit, formula, trigger), an editor with a live preview worked out in the worker (first values,
+  counts of NA by reason) and a signal picker with "[" autocomplete; the tool's own parser and interpreter
+  (`calc-parse.ts`, `calc-eval.ts`; no eval, as the security policy requires) and definitions, references, circles and
+  the part file (`calc.ts`). Arithmetic, comparisons, three-valued logic, if, min, max, maths, bit operations on whole
+  numbers to 2^53 − 1, deriv, integral (previous-value rectangles), movavg and delay. Usable in Plots, in Convert's
+  export (the about block lists formula, trigger and inputs) and in other formulas; saved in the project file (optional
+  field, version 2 kept) and as `calculated-signals.json`. Checked: unit tests with a brute-force reference, a separate
+  pandas implementation (22 formulas, 3 random sets: equal apart from the intended NaN^0 difference), and Chromium
+  (`VERIFICATION.md`). 10 million samples in about 1.4 s. Not yet checked: other browsers; a vendor tool's calculated
+  channels on a real log. Not done: units are not checked; no maximum age for held inputs; not shown in the trace.
+  Independent check (22 Dec 2026, C1 to C14, `check-calc.md`): all fixed, each with a test in `calc-check.test.ts`;
+  inputs from the trigger's own message now read from the same frame, `!` binds like a leading minus, the integral is
+  known at the first NA sample (rule changes in `DECISIONS.md`); the fixes have not had a second independent read.
 - **Save as DBC (20 Dec 2026), built, waiting for the owner's preview:** every database entry, DBC or Digital
   Annex, can be saved as a DBC file (`dbc-write.ts`, following cantools' writer), with a report of what DBC cannot
   hold (also the file's first comment); an Annex entry says the file holds content from the visitor's Annex and is
@@ -19,7 +70,7 @@ codes and bus problems. Later phases add calculated signals, large files and mor
   Shift+F3), offer to go round at the end, Count matches, progress and Cancel, run in the worker (`search.ts`);
   "Go to" a row, a time or a date and time, the last row at or before it, replacing "Go to time" (`goto.ts`); time as
   the first column in "One row per identifier". Checked in Chromium on a hand-made log and on 1.5 million frames.
-- **Phases 1-7 live** (20 Dec 2026; tool version 0.7.0, 2026-12-20): **5 plots** (`plot.ts`, `plot-decimate.ts`, `plot-axes.ts`, `signals.ts`,
+- **Phases 1-7 live** (20 Dec 2026; tool version 0.7.0, 2026-12-20; 0.8.0 with phase 8): **5 plots** (`plot.ts`, `plot-decimate.ts`, `plot-axes.ts`, `signals.ts`,
   `ui-plots.ts`: step lines, NA breaks lines, cursors, XY plots, all open files on one time line); **6 convert**
   (`writers.ts` with `write-asc.ts`, `write-trc.ts`, `write-blf.ts`, `write-candump.ts`; `convert.ts`; signals to CSV
   and XLSX with `resample.ts`, `export.ts`, `export-csv.ts`, `xlsx-write.ts`; `ui-convert.ts`; `version.ts`);
@@ -40,7 +91,7 @@ codes and bus problems. Later phases add calculated signals, large files and mor
     without padding).
   - Re-read the FMI pages and the CSS Electronics DM1 page by hand (they were read through a page reader that
     paraphrases), and the hex values of the Okabe-Ito colours against the original page.
-  - Later phases (plan): **8** calculated signals; **9** several and large files (alignment, read-on-demand under the
+  - Later phases (plan): **9** several and large files (alignment, read-on-demand under the
     memory budget, opt-in on-device cache); **10** more formats (CSV import, MF4, Kvaser KME, ETP, J1939 on CAN FD)
     and an offline copy; **11** live adapters.
 - **Not done yet in phases 5-7:** plot layouts are not saved in the project file; no colour, line or limit-line

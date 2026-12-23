@@ -21,6 +21,7 @@ has read the entries line by line.
 | Constants added with the fourth batch: k_B, N_A, σ, e, ε₀, μ₀, h, ħ, the masses of electron, proton and neutron, a₀, μ_B, R∞ | Typed from the file, then compared with it again, value by value | CODATA 2022 `allascii.txt` | 2026-12-22 |
 | Web addresses of the sections cited | All of volume 1 from chapter 3, volume 2 and volume 3 agree with the chapter outlines on openstax.org, read through a page reader; one was wrong (volume 2, 12.5) and is corrected | openstax.org | 2026-12-22 |
 | Every entry against a second, independent source (`second-source.ts`) | 255 agree, 136 only in part, 155 not found; no slip in a formula here. Where the two books define or describe something differently, the entry counts as "in part" and its page says how | B. Crowell, *Simple Nature*, LaTeX source of 5 May 2025 | 2026-12-22 |
+| The 291 entries that *Simple Nature* has only in part or not at all, against other sources (`further-sources.ts`) | All 291 are stated in one of 42 further sources. 68 pages have a note on how the source puts it. See "Second sources" | The sources in `references.json` marked "Second source" | 2026-12-22 |
 | Graph line colours (Okabe-Ito) | All six values agree | R's `colorstuff.R`, commit 03fb944 | 2026-12-21 |
 | Subject colours (ColorBrewer Set3, 12 classes) | All twelve values agree | axismaps/colorbrewer `export/colorbrewer.js` | 2026-12-21 |
 
@@ -161,3 +162,46 @@ search listed thousands of values. It now says that every value fits. A test cov
 
 **Slips noticed in the sources**, none of them copied: volume 1, 14.7 misprints Q = (p₂ − p₁)/R in its summary; 10.2 has (5.0 rad/s)² for 5.0 s; volume 3,
 the summary of 6.5 gives the speed of a matter wave as that of the particle, against its own equation 6.57.
+
+## Second sources (22 Dec 2026)
+
+**What counts.** The source is written independently of OpenStax and states the same relation: the same formula once symbols are renamed
+and units are the same. Also counted, with a note on the page: the relation in words or inside a worked example; a more general
+formula of which this is a case; and two steps that combine into it by plain algebra. A source that only mentions the subject does not count.
+
+**How it was done.** AI models searched the sources and gave the place of each match. For
+the matches in PDF files a script looked for the quoted equation number on the quoted page. 17 were not found that way and were
+looked at one by one: the numbers are on the page as pictures, or belong to another page of the same section. Rendered pages of
+Garrett, MIT 5.61, 8.06 and 8.02 were looked at too. The books on LibreTexts were read as the TeX in their pages. No person has checked
+the matches.
+
+**What it changed.** No formula was wrong. Three conditions were added or made clearer: the speed of sound in a solid is that of a
+thin bar (Garrett, equation 5.8); the angle in the formula for an orbit is measured from the closest point; the optical power 1/f is
+for a lens in air (TU Delft, section 3.4.4). Differences between sources that a reader should know:
+
+- Mean free time: OpenStax divides by the rms speed. Dividing by the mean speed gives a time about 9% longer.
+- Range and lifetime of an exchange particle: OpenStax's formula has h. Many books have ħ, about six times smaller.
+- Single-slit diffraction: OpenStax's phase is half of the one in MIT 8.02.
+- Planck's quanta: MIT STS.042J says that historians disagree on whether Planck himself meant them for each oscillator.
+
+**Terms.** Read on 22 December 2026 and recorded with each source in `references.json`. 216 of the second sources' entries come from works with a
+non-commercial licence (MIT OpenCourseWare 185, books on LibreTexts and Stull 31). The owner approved this on 22 December 2026. Only
+facts, formulas and places are used; no text or picture is copied. The Particle Data Group states CC BY 4.0 for its data; no licence was found on its
+review articles.
+
+## Empirical laws (22 Dec 2026)
+
+The word "empirical" and phrases such as "experiments show" were searched for in the OpenStax sections that state the laws and in part of the second sources. A law has the tag
+when a source says it about that law: 17 so far, in `empirical.ts` with the source's place. Not tagged, because nothing found in that search says it:
+drag, Stokes' law, resistivity and temperature, radioactive decay. Moseley's law is called empirical in MIT 3.091SC, but here it is derived from
+Bohr's model, as in OpenStax, so it keeps its own tag. Kirchhoff's rules are not tagged either: OpenStax bases them on the conservation of
+charge and energy.
+
+## Dimensions and drawings (22 Dec 2026)
+
+A test works out the dimensions of both sides and of every added part of all 546 equations: they agree in each. That the base dimensions and
+the two rules are as described was read in *University Physics* volume 1, section 1.4.
+
+The six first drawings were looked at as stills at phone width, and Play and Pause were tried in headless Chrome. Tests compare the range in
+the projectile drawing with v₀² sin 2θ / g and the angles in the refraction drawing with Snell's law. Nobody but the owner and an AI model has
+looked at them; no physics teacher has reviewed them.

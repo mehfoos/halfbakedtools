@@ -36,3 +36,11 @@ textbook: it does not repeat derivations, and it leaves out pure mathematics.
 | 2026-12-22 | The map opens grouped by topic while there are fewer than four subjects | Claude |
 | 2026-12-22 | Quality of an oscillator: the width is measured at half the largest energy, where the two sources differ; the page says so (`VERIFICATION.md`) | Claude |
 | 2026-12-22 | Batches of equations go live once their checks pass, without a preview to approve, until the set is comprehensive. The records stay separate from the pages and the map, so that those can change later | Owner |
+| 2026-12-22 | Every equation has at least two sources, mixed and matched; also in every future batch | Owner |
+| 2026-12-22 | Non-commercial teaching notes, such as MIT's, may be second sources, cited with their licence. Any other restriction is raised with the owner first | Owner |
+| 2026-12-22 | NCERT's textbooks and NASA's pages may be extra sources by link only, with no copied text or pictures and no saved NCERT copy; NASA is cited as a source that was checked, not as the author of our words | Owner |
+| 2026-12-22 | An "Empirical law" tag. A law has it when a source calls it empirical or says it was found from measurements | Owner; the rule: Claude |
+| 2026-12-22 | All four map views stay for now | Owner |
+| 2026-12-22 | A Dimensions section on every equation page, and an order of the contents by dimensions, always with the note that equal dimensions do not make two quantities the same | Owner, on a rendered preview |
+| 2026-12-22 | Original drawings on equation pages, drawn from the formula, still until the reader presses Play. Later batches in this style go live once their checks pass | Owner, on a rendered preview |
+| 2026-12-22 | The label "First-pass illustration" is on the methods page, linked from every caption, and not repeated on each page | Claude |

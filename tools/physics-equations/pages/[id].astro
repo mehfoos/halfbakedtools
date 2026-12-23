@@ -6,13 +6,13 @@ import "katex/dist/katex.min.css";
 import "../web/map.css";
 import "../web/style.css";
 import { ENTRIES, SUBJECTS, LEVELS } from "../web/records.ts";
-import { F, approxNotes, calcData, calculatorHtml, checksTable, connections, entryUrl, familyBox, formula, json, path, solvedCases, sourceLine, symbolTable, tags, toolUrl } from "../web/render.ts";
+import { F, approxNotes, calcData, calculatorHtml, checksTable, cite, connections, dimensionsHtml, entryUrl, familyBox, formula, json, path, picturesHtml, solvedCases, secondLine, secondNotes, sourceLine, symbolTable, tags, toolUrl } from "../web/render.ts";
 
 export const getStaticPaths = () => ENTRIES.map((e) => ({ params: { id: e.id } }));
 const e = ENTRIES.find((x) => x.id === Astro.params.id)!;
 const family = e.family ? F[e.family] : undefined;
 const subject = SUBJECTS.find((s) => s.id === e.subject)!;
-const reread = !!e.checks?.reread, second = !!e.checks?.second, gap = !!e.checks?.unconfirmed;
+const reread = !!e.checks?.reread, second = !!e.checks?.second;
 const calculable = e.form === "calculable";
 const data = calcData(calculable ? [e.id] : (e.solved ?? []).map((s) => s.entry));
 const whole = path(e);
@@ -27,7 +27,7 @@ const whole = path(e);
       ? "Compared with a second source; not yet read against the source a second time."
       : "This entry has not yet been read against its source a second time, or compared with a second source."}</Caveat>
   )}
-  {reread && !second && <p><span class="pe-pill pe-pill-warn">Read twice against the source; not {gap ? "confirmed by" : "yet compared with"} a second source</span></p>}
+  {reread && !second && <p><span class="pe-pill pe-pill-warn">Read twice against the source; not yet compared with a second source</span></p>}
   {family && (
     <div class="pe-orderbar" role="group" aria-label="Version of this equation">
       <span class="muted">Version:</span>
@@ -36,11 +36,14 @@ const whole = path(e);
   )}
   <div class="pe-formula" set:html={formula(e, true)} />
   <p class="lede">{e.statement}</p>
-  <p class="pe-srcline">Source: <Fragment set:html={sourceLine(e, true)} /></p>
+  <p class="pe-srcline">Source: <Fragment set:html={sourceLine(e, true)} />{second && <Fragment>. Second source: <Fragment set:html={cite(e.checks!.second!.ref)} /></Fragment>}</p>
   <Fragment set:html={approxNotes(e)} />
+
+  <Fragment set:html={picturesHtml(e)} />
 
   <section><h2>Symbols</h2><Fragment set:html={symbolTable(e)} /></section>
   <section><h2>When it holds</h2><ul class="pe-assume">{e.assumptions.map((a) => <li>{a}</li>)}</ul></section>
+  <section><h2>Dimensions</h2><Fragment set:html={dimensionsHtml(e)} /></section>
   <section>
     <h2>Where it sits</h2>
     <Fragment set:html={connections(e)} />
@@ -67,6 +70,8 @@ const whole = path(e);
   <section>
     <h2>Source and checks</h2>
     <p>Source: <Fragment set:html={sourceLine(e)} />.</p>
+    {second && <p>Second source, which gives the same relation: <Fragment set:html={secondLine(e)} />.</p>}
+    <Fragment set:html={secondNotes(e)} />
     <p class="muted">The formula, its conditions and the worked example are the source's. The explanations on this page are in this tool's own words.</p>
     <Fragment set:html={checksTable(e)} />
   </section>
@@ -75,6 +80,7 @@ const whole = path(e);
 
 <script>
   import "../web/calculator.ts";
+  import "../web/pictures-play.ts";
   // The picture of the path is drawn the first time its section is opened; the list below it is what shows without it.
   const box = document.getElementById("path"), section = box?.closest("details");
   section?.addEventListener("toggle", async () => {

@@ -1,0 +1,105 @@
+---
+// The single-file copy of the tool: one HTML file with the page's markup (components/CanApp.astro, the same as the
+// tool page), its code, styles and fonts packed inside, for visitors who want to run the tool from their own disk.
+// Built when the site is built; the tool page links to it as a download. Its policy blocks every connection: it
+// needs nothing outside itself.
+// A page opened from disk has no origin, and Chrome then refuses to start a module worker from a blob (the site's
+// build makes the file-reading worker a module); so here the page code is built again with the worker as a classic
+// script, started from a blob as on the site. The interactive plot viewer that "Export plots" writes into its pages
+// is carried as data, as on the tool page (web/viewer-build.ts, through CanApp), with its own licence texts.
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { createHash } from "node:crypto";
+import Caveat from "@site/components/Caveat.astro";
+import CanApp from "../components/CanApp.astro";
+import css from "../web/style.css?raw";
+
+const ROOT = process.cwd(), TOOL = join(ROOT, "tools/can-data-analysis"), NM = join(ROOT, "node_modules");
+const SITE = "https://halfbakedtools.com", HOME = `${SITE}/tools/can-data-analysis/`, METHODS = `${HOME}methods/`;
+const sha = (s: string) => `'sha256-${createHash("sha256").update(s, "utf8").digest("base64")}'`;
+
+// The page code (web/main.ts and everything it uses, the worker included) as one classic script.
+const { build } = await import("vite");
+const out: any = await build({
+  configFile: false, logLevel: "silent", root: TOOL, publicDir: false,
+  worker: { format: "iife" },
+  define: { "import.meta.env.BASE_URL": JSON.stringify("/"), "import.meta.env.PROD": "true", "import.meta.env.DEV": "false" },
+  build: { write: false, minify: true, emptyOutDir: false, assetsInlineLimit: Infinity, lib: { entry: join(TOOL, "web/main.ts"), formats: ["iife"], name: "CANTool", fileName: () => "can.js" } },
+});
+const chunks = (Array.isArray(out) ? out[0] : out).output.filter((o: any) => o.type === "chunk");
+if (chunks.length !== 1) throw new Error(`offline copy: the page code was built into ${chunks.length} files, not one`);
+// The code is put between <script> and </script> in this page: text in it that would end the script early or change
+// how it is read ("<script", "</script", "<!--", all inside strings of the code) is written with "<" as \x3C, which
+// means the same in a string, a template or a pattern. Checked: they are only in the code's untagged templates.
+const rawApp = (chunks[0].code as string).trim();
+for (const m of rawApp.matchAll(/String\.raw`[^`]*`/g)) if (/<(?:\/?script|!--)/i.test(m[0])) throw new Error("offline copy: such text is in a String.raw template, where \\x3C would not mean <");
+const appScript = rawApp.replace(/<(?=\/?script|!--)/gi, "\\x3C");
+if (/<\/script|<!--|<script/i.test(appScript)) throw new Error("offline copy: the page code holds text that would break the page");
+// The worker must be packed in the page and started from a blob as a classic script (no { type: "module" }).
+if (!/createObjectURL/.test(appScript) || /type:\s*["']module["']/.test(appScript)) throw new Error("offline copy: the worker is not a classic script packed in the page");
+
+// The site's styles, with its fonts packed in.
+const fonts = join(ROOT, "site/src/assets/fonts");
+const globalCss = readFileSync(join(ROOT, "site/src/styles/global.css"), "utf8")
+  .replace(/url\("\.\.\/assets\/fonts\/([\w-]+\.woff2)"\)/g, (_, f) => `url("data:font/woff2;base64,${readFileSync(join(fonts, f)).toString("base64")}")`);
+if (/url\(\s*(?!["']?data:)/.test(globalCss + css)) throw new Error("offline copy: a style still refers to a file");
+
+// Licences: this tool's own (the site's MIT licence), each package whose code is in the page script (read from the
+// bundle; the worker's packages are the main script's too), the code followed closely, and the fonts.
+const pkgOf = (id: string) => /node_modules\/((?:@[^/]+\/)?[^/]+)\//.exec(id)?.[1];
+const bundled = [...new Set(Object.keys(chunks[0].modules).map(pkgOf).filter((p): p is string => !!p))].sort();
+if (!bundled.includes("fflate")) throw new Error("offline copy: fflate expected in the page code");
+const licences: [string, string][] = [["halfbakedtools.com (this tool): MIT", readFileSync(join(ROOT, "LICENSE"), "utf8")]];
+for (const p of bundled) {
+  const f = readdirSync(join(NM, p)).find((x) => /^(licen[cs]e|copying)/i.test(x));
+  if (!f) throw new Error(`offline copy: no licence file for bundled package ${p}`);
+  licences.push([`${p} ${JSON.parse(readFileSync(join(NM, p, "package.json"), "utf8")).version}`, readFileSync(join(NM, p, f), "utf8")]);
+}
+licences.push(
+  ["cantools (the DBC parser, the DBC writer and the decoder follow it closely): MIT", readFileSync(join(TOOL, "public/licenses/cantools-LICENSE.txt"), "utf8")],
+  ["pretty_j1939 (parts of the J1939 code follow it closely): Apache-2.0", readFileSync(join(TOOL, "public/licenses/pretty_j1939-LICENSE.txt"), "utf8")],
+  ["Alegreya fonts: SIL Open Font License 1.1", readFileSync(join(fonts, "OFL-Alegreya.txt"), "utf8")],
+  ["Alegreya Sans fonts: SIL Open Font License 1.1", readFileSync(join(fonts, "OFL-AlegreyaSans.txt"), "utf8")],
+);
+// Only this page's own script runs (allowed by its hash); the worker comes from a blob the script makes. Nothing
+// may be fetched or sent: connect-src 'none', as on the tool page.
+const OFFLINE_CSP = [
+  "default-src 'none'",
+  `script-src ${sha(appScript)}`,
+  "style-src 'unsafe-inline'",
+  "img-src blob: data:",
+  "font-src data:",
+  "worker-src blob:",
+  "connect-src 'none'",
+  "form-action 'none'",
+  "object-src 'none'",
+  "frame-src 'none'",
+  "base-uri 'none'",
+].join("; ");
+const built = new Date().toISOString().slice(0, 10);
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content={OFFLINE_CSP} />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>CAN data analysis (offline copy) · Half-Baked Tools</title>
+    <style is:inline set:html={globalCss + "\n" + css}></style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>CAN data analysis (offline copy)</h1>
+      <p class="lede">Open CAN bus log files and look through every frame, decode signals with DBC files or your own J1939 Digital Annex, plot them, work out calculated signals, list fault codes, check the bus, convert logs and export signals. This file runs on its own, from your disk: its security policy blocks every connection, so nothing can be sent anywhere. Copy of <a href={HOME}>halfbakedtools.com</a>, built {built}; it does not update itself, so download it again for a newer version.</p>
+      <Caveat kind="alpha">Under development. Keep your original files and check results against another tool before relying on them. See <a href={METHODS}>Methods and limits</a> (on the website).</Caveat>
+      <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
+      <CanApp methods={METHODS} />
+      <details class="small"><summary>Licences of the software and fonts packed in this file</summary>
+        {licences.map(([t, text]) => <><h3>{t}</h3><pre style="white-space:pre-wrap;font-size:12px">{text}</pre></>)}
+      </details>
+    </main>
+    <script is:inline set:html={appScript}></script>
+  </body>
+</html>

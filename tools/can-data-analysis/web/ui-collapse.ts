@@ -1,4 +1,4 @@
-// Show and hide: the Files and Databases sections, and each file and database in them. A button with aria-expanded
+// Show and hide: the Files, Databases and Project sections, and each file and database in them. A button with aria-expanded
 // names what it shows or hides (aria-controls); collapsing only hides, so nothing is read again and nothing is lost.
 // Browser only.
 

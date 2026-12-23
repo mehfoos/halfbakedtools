@@ -70,6 +70,8 @@ export interface CatSignal {
   /** Present only under multiplexing. */
   mux: boolean;
   comment?: string;
+  /** J1939 suspect parameter number, from the signal's SPN attribute (DBC) or the Digital Annex; for the pickers' search. */
+  spn?: number;
 }
 
 /** One message as a source of signals: a definition, matched on one channel of one file, from one sender. */
@@ -82,6 +84,8 @@ export interface CatMessage {
   pid: string;
   dbName: string;
   msgName: string;
+  /** The message's name when `msgName` is its long name (formula references accept both). */
+  msgShort?: string;
   sa: number | null;
   id: number | null;
   ext: boolean;
@@ -109,6 +113,10 @@ function catSignal(s: DbSignal): CatSignal {
   const c: CatSignal = { name: s.name, unit: s.unit, bits: s.length, states: !!s.values && s.values.length > 0, mux: s.mux.when !== null || !!s.muxRanges };
   if (s.longName) c.longName = s.longName;
   if (s.comment) c.comment = s.comment;
+  const spn = Number(s.attrs?.SPN);
+  // Only an SPN the file gives for this signal (not an attribute's default value, which every signal would share).
+  const given = !s.attrsInFile || s.attrsInFile.includes("SPN");
+  if (given && s.attrs?.SPN !== undefined && s.attrs.SPN !== "" && Number.isInteger(spn) && spn >= 0) c.spn = spn;
   return c;
 }
 
@@ -121,6 +129,7 @@ export function catalogue(files: SignalFile[]): Catalogue {
     let m = out.get(k);
     if (!m) {
       m = { key: k, file: f.fileId, fileName: f.name, ch, pid: p.pid, dbName: p.dbName, msgName: p.msg.longName ?? p.msg.name, sa, id, ext, frames: 0, sessions: 0, signals: p.msg.signals.map(catSignal) };
+      if (p.msg.longName && p.msg.longName !== p.msg.name) m.msgShort = p.msg.name;
       out.set(k, m);
     }
     m.frames += frames;

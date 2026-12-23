@@ -7,16 +7,19 @@ import "../web/style.css";
 import { ENTRIES, QUANTITIES, SUBJECTS, LEVELS } from "../web/records.ts";
 import { depthOf, labelOfUnit, parentsOf } from "../web/model.ts";
 import { esc } from "../web/format.ts";
-import { E, Q, card, entriesUsing, json, quantityUrl, stepName, symHtml, toolUrl } from "../web/render.ts";
+import { analyse, dimKey, isPlain, sameDimension } from "../web/dimensions.ts";
+import { C, E, NOT_THE_SAME, Q, card, dimHtml, entriesUsing, json, quantityUrl, stepName, symHtml, toolUrl } from "../web/render.ts";
 
-const orders = [["fundamentals", "Fundamentals first"], ["subject", "By subject"], ["level", "By level"], ["quantity", "By quantity"]];
+const orders = [["fundamentals", "Fundamentals first"], ["subject", "By subject"], ["level", "By level"], ["quantity", "By quantity"], ["dimensions", "By dimensions"]];
 // Each card is in the page once; its data attributes say which groups it belongs to in each order.
+const dims = new Map<string, ReturnType<typeof analyse>["both"]>();
 const made = ENTRIES.map((e, n) => {
   const quantities = [...new Set(Object.values(e.symbols).map((s) => s.q))];
-  const search = [e.name, ...e.aka, ...quantities.map((q) => Q[q].name)].join(" · ").toLowerCase();
+  const search = [e.name, ...e.aka, ...(e.empirical ? ["empirical law"] : []), ...quantities.map((q) => Q[q].name)].join(" · ").toLowerCase();
   const from = parentsOf(e).length ? `<span class="pe-card-extra pe-from">From: ${parentsOf(e).map((p) => esc(E[p].name)).join("; ")}</span>` : "";
-  const depth = depthOf(e.id, E);
-  return { depth, html: card(e, from, ` data-n="${n}" data-fundamentals="${depth}" data-subject="${e.subject}--${e.topic}" data-level="${e.level}" data-quantity="${quantities.join(" ")}" data-search="${esc(search)}"`) };
+  const depth = depthOf(e.id, E), both = analyse(e, Q, C).both, dim = dimKey(both);
+  dims.set(dim, both);
+  return { depth, html: card(e, from, ` data-n="${n}" data-fundamentals="${depth}" data-subject="${e.subject}--${e.topic}" data-level="${e.level}" data-quantity="${quantities.join(" ")}" data-dimensions="${dim}" data-search="${esc(search)}"`) };
 });
 const steps = [...new Set(made.map((m) => m.depth))].sort((a, b) => a - b);
 type Group = { key: string; title: string; text?: string };
@@ -36,6 +39,16 @@ const orderData: Record<string, { intro: string; groups: Group[] }> = {
     })),
   },
 };
+// The dimensions shared by most equations first. Pure numbers come last.
+const sharing = new Map<string, number>();
+for (const e of ENTRIES) { const k = dimKey(analyse(e, Q, C).both); sharing.set(k, (sharing.get(k) ?? 0) + 1); }
+orderData.dimensions = {
+  intro: `The two sides of an equation must have the same dimensions. Here the equations are grouped by them: M is mass, L length, T time, I electric current, Θ temperature and N amount of substance. ${NOT_THE_SAME}`,
+  groups: [...dims].sort((a, b) => Number(isPlain(a[1])) - Number(isPlain(b[1])) || sharing.get(b[0])! - sharing.get(a[0])!).map(([key, d]) => ({
+    key, title: isPlain(d) ? "Pure numbers" : dimHtml(d),
+    text: isPlain(d) ? "Both sides have no dimensions." : esc(sameDimension(d, QUANTITIES).map((q) => q.name).join(", ")),
+  })),
+};
 const readTwice = ENTRIES.filter((e) => e.checks?.reread).length, compared = ENTRIES.filter((e) => e.checks?.second).length;
 const subjects = SUBJECTS.filter((s) => ENTRIES.some((e) => e.subject === s.id)).map((s) => s.name.toLowerCase());
 const subjectList = subjects.length > 1 ? `${subjects.slice(0, -1).join(", ")} and ${subjects.at(-1)}` : subjects[0];
@@ -43,7 +56,7 @@ const subjectList = subjects.length > 1 ? `${subjects.slice(0, -1).join(", ")} a
 <ToolLayout slug="physics-equations" page="index">
   <h1>Physics equations</h1>
   <p class="lede">Each equation comes with the meaning of every symbol, the conditions it holds under, what it follows from, its source, a calculator and a graph. There are {ENTRIES.length} equations so far, from {subjectList}.</p>
-  <Caveat kind="alpha">Still growing. {readTwice === ENTRIES.length ? "Every entry has" : `${readTwice} of the ${ENTRIES.length} entries have`} been read against its source twice, the second time by an AI model. {compared} of them are also confirmed by a second, independent textbook. Each page lists its own checks.</Caveat>
+  <Caveat kind="alpha">Still growing. {readTwice === ENTRIES.length ? "Every entry has" : `${readTwice} of the ${ENTRIES.length} entries have`} been read against its source twice, the second time by an AI model. {compared === ENTRIES.length ? "Every one is" : `${compared} are`} also confirmed by a second, independent source. Each page lists its own checks.</Caveat>
   <p><a class="button pe-maplink" href={`${toolUrl}map/`}>Explore the map of how they connect</a></p>
   <div id="pe-tools" hidden>
     <label class="pe-search">Search by name or quantity <input type="search" id="pe-search" autocomplete="off" placeholder="for example escape, momentum or mass"></label>

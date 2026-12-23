@@ -5,8 +5,15 @@ side: one row per body, each with what that body means by its age, how it descri
 when to speak to a professional. It collates what bodies have published and adds no advice of its own. Ages are never
 averaged or merged, and the tool asks nothing about a child.
 
-## Status and next (13 Dec 2026)
+## Status and next (22 Dec 2026)
 
+- **Seven missed milestones, live since PR 50 merged on 22 Dec 2026 (owner's merge)** (first pass and independent check
+  the same day, no wrong age, findings applied; rows changed after the check not independently checked again). The owner asked for a search for new and important milestones the tool lacks, not for
+  more bodies on topics it has. Added: rolling over, first tooth (birth to 2, new area "Body changes"); staying dry in
+  the day (2 to 5); all adult teeth except wisdom teeth, all speech sounds, coping with traffic alone, understanding
+  that death is permanent (school-age page). 15 new owner's copies saved 22 Dec, 12 Parenting copies reused. New label
+  "Not before" (kind `until`). Left out, only one body with ages: voice breaking, growth spurt, when growth stops.
+  Search notes: `milestones/missed-milestones-candidates.md` in the owner's project files.
 - **School age, 3 more skills, live since PR 40 merged on 13 Dec 2026 (owner's merge; owner chose "Merge now, add
   the 3 after"):** doing up buttons, getting dressed without help, hopping on one foot (from the independent check's
   F10; copies already saved). Ages before 5 years are not drawn on this page (a test checks it); they are named under
@@ -62,8 +69,8 @@ averaged or merged, and the tool asks nothing about a child.
      handbooks of Brazil, Taiwan and Japan, other NHS pages. The AAP 2 year page, saved 7 Dec for the 2 to 5 pages,
      also gives ages for first words, two-word phrases and walking (birth to 2), not yet added there.
   3. Later childhood (owner said to cover it, 7 Dec 2026): puberty live 10 Dec 2026; school age first pass 13 Dec
-     2026 (above). Not yet covered past 8 years: few bodies give skill ages there (1177 8-9 and 10-12 år mostly
-     describe interests). Tasmania's Great Start 5-8 page blocked the browser; try again from its own menu.
+     2026 (above). Past 8 years only teeth, traffic and death are covered (22 Dec 2026, above): few
+     bodies give skill ages there (1177 8-9 and 10-12 år mostly describe interests). Tasmania's Great Start 5-8 page blocked the browser; try again from its own menu.
   4. Skills given by fewer than 3 bodies, birth to 5, are not covered.
 - **Root `README.md` row** for this tool: owner agreed 7 Dec 2026, added in the same PR as the second reading.
 - Re-check every row against the sources by 6 Dec 2027, or sooner if an error is reported.

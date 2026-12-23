@@ -77,7 +77,9 @@ export function start(root: HTMLElement, job: Job) {
     opts.append(el("p", { class: "small muted", textContent: "JPEG, PNG and WebP: the details are cut out and the picture itself is not touched. Other formats are saved again in the same format, which can change the picture slightly." }));
   }
 
+  let running = false;   // the page stays usable while files are worked on, so changes to the list or settings wait
   const add = (fs: FileList | File[]) => {
+    if (running) { status.textContent = "Wait for these pictures to finish before adding more."; return; }
     for (const f of fs) files.push(f);
     list.replaceChildren(...files.map((f) => el("li", {}, el("span", { class: "fname", textContent: f.name }), el("span", { class: "muted", textContent: ` ${size(f.size)}` }), el("span", { class: "res" }))));
     if (job === "compress" && !target.value) {
@@ -100,7 +102,7 @@ export function start(root: HTMLElement, job: Job) {
   warnIfUnsaved(() => !fetched && results.some((r) => !!r));
   go.addEventListener("click", async () => {
     if (!files.length) { status.textContent = "Choose at least one picture first."; return; }
-    go.disabled = true; results.length = 0; zipB.hidden = true; fetched = false;
+    running = go.disabled = choose.disabled = opts.inert = true; results.length = 0; zipB.hidden = true; fetched = false;
     const rows = [...list.querySelectorAll<HTMLElement>(".res")];
     for (let i = 0; i < files.length; i++) {
       const f = files[i], row = rows[i];
@@ -126,7 +128,7 @@ export function start(root: HTMLElement, job: Job) {
     status.textContent = `Done: ${ok.length} of ${files.length} ready.`;
     zipB.hidden = ok.length < 2;
     if (ok.length === 1) get(ok[0].blob, ok[0].name);
-    go.disabled = false;
+    running = go.disabled = choose.disabled = opts.inert = false;
   });
   zipB.addEventListener("click", async () => {
     const entries: Record<string, [Uint8Array, { level: 0 }]> = {};

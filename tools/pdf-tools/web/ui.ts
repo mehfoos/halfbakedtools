@@ -36,6 +36,8 @@ import { pagesToText } from "./text.ts";
 import { jpegOrientation, orientationToRotation } from "./exif.ts";
 import { NO_IMAGE_LAYOUT, imageLayout, PAGE_MIN, PAGE_MAX, MARGIN_MAX as IMAGE_MARGIN_MAX, type ImageLayout } from "./layout.ts";
 import { NO_CROP, CROP_UNITS, MARGIN_LIMIT, toPoints, fromPoints, isCropped, appliesTo, clampMargins, type CropUnit, type Margins } from "./crop.ts";
+import { openSource } from "./open.ts";
+import { keepOutline } from "./outline.ts";
 import { taskBySlug, showsPages, type Part } from "./tasks.ts";
 import { offlinePack } from "./offline.ts";
 import { warnIfUnsaved } from "../../../site/src/lib/unsaved.ts";
@@ -174,7 +176,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
             }
             if (task.slug === "unlock" && !r.restricted && !r.usedPassword) notes.push(`"${f.name}" has no password or lock, so there is nothing to unlock.`);
             if (r.restricted) notes.push(`"${f.name}" is locked by its author against some changes, though it opens without a password. Files saved from it will not carry that lock.`);
-            if (r.usedPassword) notes.push(`"${f.name}" was opened with its password. Files saved from it will not be password-protected.`);
+            if (r.usedPassword) notes.push(`"${f.name}" was opened with its password. Files saved from it will not be password-protected${can("lock") ? " unless you add a password when saving" : ""}.`);
           } else {
             item = await loadImage(bytes, f.type);
             if (isTiff(bytes)) notes.push(`"${f.name}": only the first image in a TIFF file is used.`);
@@ -523,7 +525,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
     if (busy || !ask.hidden) return;
     const pdfs = session.sources.filter((s) => loaded.get(s.sha256)?.data.kind === "pdf"); if (!pdfs.length) return say("Add a PDF first.", "bad");
     const dpi = Number($<HTMLSelectElement>("ocrDpi").value) || 300, skip = $<HTMLInputElement>("ocrSkip").checked, langs = chosenLangs($<HTMLSelectElement>("ocrLang").value, $<HTMLSelectElement>("ocrLang2").value);
-    const names = pdfs.map(perFileName);
+    const names = pdfs.map(perFileName), password = typedPassword(); if (password === null) return;
     if (!(await consent(names.length === 1 ? names : [`${safeName(session.output.name)}.zip`]))) return say("Nothing was saved. Change the file name and try again.");
     await work("Loading the text-recognition engine…", async (progress) => {
       const { startRecogniser } = await import("./tess.ts");
@@ -534,7 +536,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
       try {
         for (const [k, s] of pdfs.entries()) {
           const L = loaded.get(s.sha256)!, d = L.data; if (d.kind !== "pdf" || L.handle.kind !== "pdf") continue;
-          const doc = await PDFDocument.load(d.bytes, d.password === undefined ? {} : { password: d.password }); let font: ReturnType<typeof addGlyphlessFont> | null = null;
+          const doc = await openSource(d.bytes, d.password); let font: ReturnType<typeof addGlyphlessFont> | null = null;
           let read = 0, skipped = 0, blank = 0, words = 0, dropped = 0; const doubtful: number[] = [];
           for (let i = 0; i < s.pages; i++) {
             step = `${s.name}: page ${i + 1} of ${s.pages}…`; progress(step);
@@ -552,8 +554,8 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
       if (!files.length) throw new Error(!pagesRead
         ? `Every page already has text, so nothing was added and no file was saved. To read them anyway, untick "Skip pages that already have text".`
         : `No words were recognised, so no file was saved. ${lines.join(" ")} Check that the language is right and the pages are upright; a clearer scan or a higher detail setting can help.`);
-      await deliver(files, safeName(session.output.name));
-      say(`Saved ${files.length === 1 ? files[0].name : `${files.length} PDFs in ${safeName(session.output.name)}.zip`}. ${lines.join(" ")} Recognised text can contain mistakes: check anything that matters.`);
+      await deliver(await lockAll(files, password), safeName(session.output.name));
+      say(`Saved ${files.length === 1 ? files[0].name : `${files.length} PDFs in ${safeName(session.output.name)}.zip`}. ${lines.join(" ")} Recognised text can contain mistakes: check anything that matters.${lockNote(password)}`);
     });
   }
   // ---------- PDF to PDF/A ----------
@@ -660,6 +662,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
     if (busy || !ask.hidden) return;
     const o = session.output, pages = session.pages, total = pages.filter((p) => areasOf(p).length).length;
     if (!total) return say("Mark at least one area first: find words, or open a page and drag over what to remove.", "bad");
+    const password = typedPassword(); if (password === null) return;
     const missing = [...new Set(pages.filter((p) => !has(p)).map((p) => src(p.src).name))];
     if (missing.length) return say(`Add ${missing.join(", ")} first: some of these pages come from ${missing.length === 1 ? "it" : "them"}.`, "bad");
     if (!(await consent(outputNames(pages)))) return say("Nothing was saved. Change the file name and try again.");
@@ -712,11 +715,12 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
     if (!ok) return;
     const after = issues.slice(preSave);
     if (after.length && !(await stillSave(after))) return say("Nothing was saved. Add areas where the words remain, then save again.", "warn");
-    await deliver(files, safeName(o.name));
+    const ready = password ? await work("Adding the password…", () => lockAll(files, password)) : files; if (!ready) return;
+    await deliver(ready, safeName(o.name));
     const what = `${total} ${total === 1 ? "page" : "pages"} rebuilt without the marked areas${read ? ", with their text read back" : ""}`;
     const checked = !terms.length ? "" : issues.length ? ` Saved although some searched words remain: ${issues.join(" ")}` : terms.length === 1 ? " Checked: the searched word is no longer in the saved file." : ` Checked: none of the ${terms.length} searched words is left in the saved file.`;
     const near = hints.length ? ` Close variants of the searched words are still there: ${hints.slice(0, 6).join(", ")}${hints.length > 6 ? " and more" : ""}. If they should go too, search for them as written and save again.` : "";
-    say(`Saved ${files.length === 1 ? files[0].name : `${files.length} PDFs in ${safeName(o.name)}.zip`}: ${what}.${checked}${near} Look through the pages before you share it.`, issues.length || hints.length ? "warn" : "info");
+    say(`Saved ${files.length === 1 ? files[0].name : `${files.length} PDFs in ${safeName(o.name)}.zip`}: ${what}.${checked}${near} Look through the pages before you share it.${lockNote(password)}`, issues.length || hints.length ? "warn" : "info");
   }
 
   async function saveForms() {
@@ -724,12 +728,13 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
     const s = session.sources.find((x) => loaded.get(x.sha256)?.data.kind === "pdf"); if (!s) return say("Add a PDF form first.", "bad");
     await renderFields(); if (!formState.info.length) return say("This PDF has no fillable fields to save.", "bad");
     const d = loaded.get(s.sha256)!.data; if (d.kind !== "pdf") return;
+    const password = typedPassword(); if (password === null) return;
     await work("Filling the form…", async () => {
       const r = await fillForm(d.bytes, d.password, formState.values, $<HTMLInputElement>("formFlatten").checked, formFonts(true)), name = perFileName(s);
       if (!r.changed && !$<HTMLInputElement>("formFlatten").checked) throw new Error(`You haven't changed any field yet.${r.problems.length ? ` ${r.problems.join("; ")}.` : ""}`);
       if (!(await consent([name]))) return say("Nothing was saved. Change the file name and try again.");
-      download(name, new Blob([r.bytes as BlobPart], { type: "application/pdf" }));
-      say(`Saved ${name}: ${r.changed} ${r.changed === 1 ? "field" : "fields"} changed${$<HTMLInputElement>("formFlatten").checked ? ", then made permanent" : ""}.${r.problems.length ? ` Not set: ${r.problems.join("; ")}.` : ""}${session.sources.length > 1 ? " Only the first PDF was used." : ""}`, r.problems.length ? "warn" : "info");
+      await deliver(await lockAll([{ name, bytes: r.bytes }], password), name);
+      say(`Saved ${name}: ${r.changed} ${r.changed === 1 ? "field" : "fields"} changed${$<HTMLInputElement>("formFlatten").checked ? ", then made permanent" : ""}.${r.problems.length ? ` Not set: ${r.problems.join("; ")}.` : ""}${session.sources.length > 1 ? " Only the first PDF was used." : ""}${lockNote(password)}`, r.problems.length ? "warn" : "info");
     });
   }
 
@@ -1067,7 +1072,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
     hide("imCustom", session.output.images.size !== "custom");
     const cw = root.querySelector<HTMLSelectElement>("#crWhich"); if (cw) hide("crPagesRow", cw.value !== "some");
     hide("optNumbers", f !== "pdf"); hide("nFields", !session.output.numbers.on); hide("nOnRow", task.slug === "page-numbers");
-    hide("optCompress", f !== "pdf"); hide("cCustom", level !== "custom"); hide("cTargetRow", level !== "target");
+    hide("optLock", f !== "pdf"); hide("optCompress", f !== "pdf"); hide("cCustom", level !== "custom"); hide("cTargetRow", level !== "target");
     if (level === "target" && !targetTyped && session.sources.length) {   // follow the files until a size is typed
       const t = defaultTarget(Math.max(...session.sources.map((x) => x.size)));
       if (t !== c.target) { c.target = t; showTarget(t); }
@@ -1135,7 +1140,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
   async function saveScan() {
     if (busy || !ask.hidden) return;
     const pdfs = session.sources.filter((s) => loaded.get(s.sha256)?.handle.kind === "pdf"); if (!pdfs.length) return say("Add a PDF first.", "bad");
-    const names = pdfs.map(perFileName), zipName = safeName(session.output.name);
+    const names = pdfs.map(perFileName), zipName = safeName(session.output.name), password = typedPassword(); if (password === null) return;
     if (!(await consent(names.length === 1 ? names : [`${zipName}.zip`]))) return say("Nothing was saved. Change the file name and try again.");
     const o = await scanOpts();
     await work("Working…", async (progress) => {
@@ -1151,8 +1156,8 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
         } finally { if (doc) closePdf(doc); }
         files.push({ name: names[k], bytes: await scannedPdf(pages) });
       }
-      await deliver(files, zipName);
-      say(`Saved ${files.length === 1 ? `${files[0].name} (${fmtSize(files[0].bytes.length)})` : `${files.length} PDFs in ${zipName}.zip`}. The pages are pictures now: keep the original if you need its text.`);
+      const ready = await lockAll(files, password); await deliver(ready, zipName);
+      say(`Saved ${files.length === 1 ? `${files[0].name} (${fmtSize(ready[0].bytes.length)})` : `${files.length} PDFs in ${zipName}.zip`}. The pages are pictures now: keep the original if you need its text.${lockNote(password)}`);
     });
   }
   async function drawPreview() {
@@ -1239,6 +1244,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
   if (task.slug === "compress") root.querySelector("#cLevel option[value=none]")?.remove();
   if (task.perFile) $("outName").closest("p")!.hidden = true;
   root.querySelector<HTMLInputElement>("#pwShow")?.addEventListener("change", (e) => { for (const id of ["pw1", "pw2"]) $<HTMLInputElement>(id).type = (e.target as HTMLInputElement).checked ? "text" : "password"; });
+  root.querySelector("#optLock")?.addEventListener("input", () => { $("lockOn").hidden = !$<HTMLInputElement>("pw1").value; });
   const fmt = $<HTMLSelectElement>("format");
   [...fmt.options].forEach((o) => { if (!task.formats.includes(o.value as OutputFormat)) o.remove(); });
   $("formatField").hidden = task.formats.length < 2;
@@ -1253,6 +1259,21 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
     document.body.append(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 60_000);
   }
+  /** The password to put on the saved PDFs: "" for none; null (with a message) if it isn't typed the same twice. */
+  function typedPassword(): string | null {
+    const a = root.querySelector<HTMLInputElement>("#pw1")?.value ?? "", b = root.querySelector<HTMLInputElement>("#pw2")?.value ?? "";
+    if (can("protect") && !a) { say("Type a password first.", "bad"); return null; }
+    if (session.output.format !== "pdf" || a === b) return session.output.format === "pdf" ? a : "";
+    const box = root.querySelector<HTMLDetailsElement>("#optLock"); if (box) box.open = true;
+    say("The two passwords don't match. Type them again.", "bad"); return null;
+  }
+  /** The files locked with `password`, or as they are without one. Always the last step before saving. */
+  const lockAll = async (files: { name: string; bytes: Uint8Array }[], password: string) => {
+    if (!password) return files;
+    const out = []; for (const f of files) out.push({ name: f.name, bytes: await protect(f.bytes, password) }); return out;
+  };
+  const lockNote = (password: string) => (password ? " Check that it opens with your password before you delete the original." : "");
+
   async function deliver(files: { name: string; bytes: Uint8Array }[], zipName: string) {
     if (files.length === 1) return download(files[0].name, new Blob([files[0].bytes as BlobPart]));
     // level 0 = store without compressing again: PDFs and images are already compressed
@@ -1386,12 +1407,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
     const o = session.output;
     const pages = which === "all" ? session.pages : chosen().map((i) => session.pages[i]);
     if (can("crop") && !isCropped(o.crop)) return say("Set at least one margin first: drag the box on the page, or type how much to cut off.", "bad");
-    let password = "";
-    if (can("protect")) {
-      password = $<HTMLInputElement>("pw1").value;
-      if (!password) return say("Type a password first.", "bad");
-      if (password !== $<HTMLInputElement>("pw2").value) return say("The two passwords don't match. Type them again.", "bad");
-    }
+    const password = typedPassword(); if (password === null) return;
     if (!(await consent(outputNames(pages)))) return say("Nothing was saved. Change the file name and try again.");
     await work("Working…", async (progress) => {
       if (!pages.length) throw new Error("There are no pages to save.");
@@ -1403,16 +1419,15 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
       if (o.format === "pdf") {
         const data = new Map(session.sources.filter((s) => loaded.has(s.sha256)).map((s) => [s.id, loaded.get(s.sha256)!.data]));
         if (o.watermark.on && !o.watermark.text.trim()) throw new Error("Type the words for the watermark first.");
-        const build = makeBuilder(data, { imageDpi: o.imageDpi, images: o.images, crop: o.crop, numbers: o.numbers, watermark: o.watermark, ...(ownFont ? { ownFont } : {}), ...(ownBold ? { ownBold } : {}), noto: loadNoto, han: han(), arabic: arabic() });
-        const c = o.compress;
+        const build = makeBuilder(data, { imageDpi: o.imageDpi, images: o.images, crop: o.crop, numbers: o.numbers, watermark: o.watermark, ...(ownFont ? { ownFont } : {}), ...(ownBold ? { ownBold } : {}), noto: loadNoto, han: han(), arabic: arabic(), outline: true });
+        const c = o.compress, seal = (b: Uint8Array) => (password ? protect(b, password) : Promise.resolve(b));   // the password is always the last step
         // pictures the browser can't decode (print colours, palettes, JPEG 2000...) are drawn by PDF.js
         const reader = async (pdf: Uint8Array) => { const d = await openPdf(pdf, vendor); try { return await drawPage({ kind: "pdf", doc: d }, 0, 0, { pxPerPoint: 1, pxPerImagePx: 1 }); } finally { closePdf(d); } };
-        const make = async (pp: PageItem[], label: string): Promise<{ bytes: Uint8Array; stats?: CompressStats; fit?: Fit }> => {
-          if (c.mode === "flatten") return { bytes: await flatten(pp, c, (i) => progress(`${label}: drawing page ${i + 1} of ${pp.length}…`)) };
+        const make = async (pp: PageItem[], label: string): Promise<{ bytes: Uint8Array; plain: Uint8Array; stats?: CompressStats; fit?: Fit }> => {   // plain: before the password
+          if (c.mode === "flatten") { const plain = await flatten(pp, c, (i) => progress(`${label}: drawing page ${i + 1} of ${pp.length}…`)); return { bytes: await seal(plain), plain }; }
           const same = inPlace(pp);
-          let built = same ? await addMarksInPlace(same.bytes, same.password, same.marks, data, { ...(ownFont ? { ownFont } : {}), ...(ownBold ? { ownBold } : {}), noto: loadNoto, han: han(), arabic: arabic() }) : await build(pp);
-          if (password) built = await protect(built, password);   // last step: nothing rewrites the file afterwards
-          if (c.mode === "none") return { bytes: built };
+          const built = same ? await addMarksInPlace(same.bytes, same.password, same.marks, data, { ...(ownFont ? { ownFont } : {}), ...(ownBold ? { ownBold } : {}), noto: loadNoto, han: han(), arabic: arabic() }) : await build(pp);
+          if (c.mode === "none") return { bytes: await seal(built), plain: built };
           if (c.mode === "target") {
             const target = c.target || defaultTarget(built.length);
             let n = 0;
@@ -1422,8 +1437,9 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
               const opts: CompressOptions = t === "lossless" ? { ...c, mode: "tidy" } : { ...c, mode: "images", ...ladder(t) };
               const what = t === "lossless" ? "tidying without loss" : `pictures at ${opts.dpi} dots per inch, ${Math.round(opts.quality * 100)}% quality`;
               const x = await recompressImages(built, opts, (i, k) => progress(`${label}: try ${n} (${what}): ${i} of ${k} pictures done…`), reader, cache);
-              progress(`${label}: try ${n} came to ${fmtSize(x.bytes.length)}; the limit is ${fmtSize(target)}.`);
-              return { ...x, size: x.bytes.length, opts, t };
+              const bytes = await seal(x.bytes);   // the size that counts is the saved file's, password included
+              progress(`${label}: try ${n} came to ${fmtSize(bytes.length)}; the limit is ${fmtSize(target)}.`);
+              return { ...x, bytes, plain: x.bytes, size: bytes.length, opts, t };
             };
             try {
               // many pictures: search on a sample of eight (spread from smallest to largest), then make the answer in full
@@ -1440,14 +1456,15 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
                   return m.old ? losslessSize - total + total * (m.now / m.old) : losslessSize;
                 });
                 const pick = r.best ?? r.smallest;
-                return { bytes: pick.bytes, stats: pick.stats, fit: { target, met: !!r.best, lossless: pick.t === "lossless", dpi: pick.opts.dpi, quality: pick.opts.quality, tries: r.tries, estimates: r.estimates } };
+                return { bytes: pick.bytes, plain: pick.plain, stats: pick.stats, fit: { target, met: !!r.best, lossless: pick.t === "lossless", dpi: pick.opts.dpi, quality: pick.opts.quality, tries: r.tries, estimates: r.estimates } };
               }
               const r = await fitToSize(target, make1);
               const pick = r.best ?? r.smallest;
-              return { bytes: pick.bytes, stats: pick.stats, fit: { target, met: !!r.best, lossless: pick.t === "lossless", dpi: pick.opts.dpi, quality: pick.opts.quality, tries: r.tries } };
+              return { bytes: pick.bytes, plain: pick.plain, stats: pick.stats, fit: { target, met: !!r.best, lossless: pick.t === "lossless", dpi: pick.opts.dpi, quality: pick.opts.quality, tries: r.tries } };
             } finally { releaseCache(cache); }
           }
-          return recompressImages(built, c, (i, n) => progress(`${label}: ${i} of ${n} pictures done…`), reader);
+          const small = await recompressImages(built, c, (i, n) => progress(`${label}: ${i} of ${n} pictures done…`), reader);
+          return { bytes: await seal(small.bytes), plain: small.bytes, stats: small.stats };
         };
         if (task.perFile) {
           const done: Compressed[] = [];
@@ -1455,19 +1472,18 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
             const pp = pages.filter((x) => x.src === s.id);
             if (!pp.length) continue;
             const r = await make(pp, s.name);
-            done.push({ source: s, name: perFileName(s), bytes: r.bytes, stats: r.stats, fit: r.fit, first: pp[0] });
+            done.push({ source: s, name: perFileName(s), bytes: r.bytes, plain: r.plain, stats: r.stats, fit: r.fit, first: pp[0] });
           }
           if (task.slug === "compress") { progress("Preparing the preview…"); await showResult(done); note = ""; }
           else {
             await deliver(done.map((d) => ({ name: d.name, bytes: d.bytes })), task.suffix);
-            note = `Saved ${done.length === 1 ? done[0].name : `${done.length} PDFs in ${task.suffix}.zip`}.` +
-              (password ? " Check that it opens with your password before you delete the original." : "");
+            note = `Saved ${done.length === 1 ? done[0].name : `${done.length} PDFs in ${task.suffix}.zip`}.` + lockNote(password);
           }
         } else {
           const plan = planFiles(pages, o), files = [];
           for (const [i, f] of plan.entries()) { progress(`Writing file ${i + 1} of ${plan.length}…`); files.push({ name: f.name, bytes: (await make(f.pages, f.name)).bytes }); }
           await deliver(files, o.name);
-          note = `Saved ${plan.length === 1 ? `${plan[0].name} (${fmtSize(files[0].bytes.length)})` : `${plan.length} PDFs in ${o.name}.zip`}.`;
+          note = `Saved ${plan.length === 1 ? `${plan[0].name} (${fmtSize(files[0].bytes.length)})` : `${plan.length} PDFs in ${o.name}.zip`}.${lockNote(password)}`;
         }
       } else if (o.format === "md" || o.format === "html") {
         const lines: Line[][] = [];
@@ -1551,13 +1567,15 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
       const w = (canvas.width / pxPerPoint) * p.scale, ht = (canvas.height / pxPerPoint) * p.scale;
       out.addPage([w, ht]).drawImage(img, { x: 0, y: 0, width: w, height: ht });
     }
+    const pdfs = [...new Set(pp.map((p) => p.src))].filter((id) => src(id).kind === "pdf"), d = pdfs.length === 1 ? loaded.get(src(pdfs[0]).sha256)!.data : null;
+    if (d?.kind === "pdf") keepOutline(await openSource(d.bytes, d.password), out, pp.map((p) => (p.src === pdfs[0] ? { page: p.page, scale: p.scale } : null)), { positions: false });
     return out.save({ useObjectStreams: true });
   }
 
   // ---------- Compress PDF: show the real result before anything is downloaded ----------
   /** How a size target went: met or not, and with which setting (`lossless`: pictures untouched). */
   type Fit = { target: number; met: boolean; lossless: boolean; dpi: number; quality: number; tries: number; estimates?: number };
-  type Compressed = { source: SourceRef; name: string; bytes: Uint8Array; stats?: CompressStats; fit?: Fit; first: PageItem };
+  type Compressed = { source: SourceRef; name: string; bytes: Uint8Array; plain: Uint8Array; stats?: CompressStats; fit?: Fit; first: PageItem };
   const result = $("result");
   function clearResult() { result.hidden = true; result.replaceChildren(); }
   async function showResult(done: Compressed[]) {
@@ -1605,7 +1623,7 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
       try {
         const d = better[0], zoom = { pxPerPoint: 1.5, pxPerImagePx: 1.5 };
         const was = await drawPage(loaded.get(d.source.sha256)!.handle, d.first.page, d.first.rotate, zoom);
-        const now = await drawPage({ kind: "pdf", doc: await openPdf(d.bytes, vendor) }, 0, 0, zoom);
+        const now = await drawPage({ kind: "pdf", doc: await openPdf(d.plain, vendor) }, 0, 0, zoom);
         const pair = el("div", { className: "pair" }, el("figure", {}, was, el("figcaption", {}, "Before")), el("figure", {}, now, el("figcaption", {}, "After")));
         pair.title = "Click to enlarge";
         pair.addEventListener("click", () => pair.classList.toggle("zoom"));
@@ -1659,6 +1677,8 @@ export function start(root: HTMLElement, vendor: string, taskSlug: string) {
     editor?.close();
     for (const u of thumbs.values()) URL.revokeObjectURL(u);
     thumbs.clear(); loaded.clear(); undo.length = 0; sel = new Set(); session = fresh(); level = levelOf(session.output.compress); clearResult(); render(); say("");
+    for (const id of ["pw1", "pw2"]) { const e = root.querySelector<HTMLInputElement>(`#${id}`); if (e) e.value = ""; }   // so an old password can't lock the next files
+    const on = root.querySelector<HTMLElement>("#lockOn"); if (on) on.hidden = true;
   });
 
   // ---------- warn before leaving with unsaved work ----------

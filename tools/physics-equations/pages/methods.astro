@@ -8,10 +8,12 @@ import { join } from "node:path";
 import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
 import { CONSTANTS, ENTRIES, FAMILIES, LEVELS, QUANTITIES, SUBJECTS, byId } from "../web/records.ts";
+import { FURTHER_NAMES } from "../web/records/further-sources.ts";
 import { depthOf, labelOfUnit, parentsOf, tagOf } from "../web/model.ts";
 import { checksOf } from "../web/checks.ts";
 import { numText } from "../web/format.ts";
-import { formula, symHtml, toolUrl, entryUrl } from "../web/render.ts";
+import { NOT_THE_SAME, formula, symHtml, toolUrl, entryUrl } from "../web/render.ts";
+import { PICTURES } from "../web/pictures.ts";
 const { cite } = referencesFor(references);
 // Principle 3 (AGENTS.md): record the method in enough detail for someone to reproduce every result by hand.
 // Counts, constants and check results are read from the records at build time, so this page can't drift from them.
@@ -23,15 +25,17 @@ const names = checksOf(ENTRIES[0], r).map((c) => c.name);
 const tally = names.map((name) => {
   const got = ENTRIES.map((e) => checksOf(e, r).find((c) => c.name === name)!.state);
   const n = (s: string) => got.filter((x) => x === s).length;
-  return { name, pass: n("pass"), fail: n("fail"), todo: n("todo"), gap: n("gap"), na: n("na") };
+  return { name, pass: n("pass"), fail: n("fail"), todo: n("todo"), na: n("na") };
 });
-const second = tally.find((t) => t.name === "Second source")!;
+// The second sources, in the order of the reference list, with the number of entries each confirms.
+const seconds = references.sources.map((s) => ({ id: s.id, title: FURTHER_NAMES[s.id] ?? s.title, n: ENTRIES.filter((e) => e.checks?.second?.ref === s.id).length })).filter((s) => s.n);
+const secondCount = ENTRIES.filter((e) => e.checks?.second).length;
 const what: Record<string, string> = {
   "Dimensions": "Both sides of the formula, and every pair of terms added together, have the same dimensions when each symbol is given the SI unit of its quantity.",
   "Source's worked example": "The calculator, given the source's numbers and the source's own rounded constants, gives the source's answer to the number of figures the source prints.",
   "Round trip": "Starting from the example's answer, solving for each other symbol in turn gives back the number it started with, to one part in a million.",
   "Limit": "Where a fuller and a simple version exist, their difference shrinks steadily as the conditions approach those of the simple version.",
-  "Second source": "The same relation is stated by a second textbook, written independently of the first. \"Not confirmed\" means that book has only a part or a special case of it, or does not have it at all.",
+  "Second source": "The same relation is stated by a second source, written independently of the first. Where it is put differently there, for example in words or as a more general formula, the page says how.",
   "Second reading": "Someone other than the first reader has read the whole entry against the source again. So far both readers have been AI models.",
 };
 const katex = JSON.parse(readFileSync(join(process.cwd(), "node_modules/katex/package.json"), "utf8")) as { version: string; license: string };
@@ -54,7 +58,7 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
     <li>Special relativity, light, quantum physics, atoms, solids, nuclei, particles and cosmology: <i>University Physics Volume 3</i> <Fragment set:html={cite("openstax-up3")} />.</li>
     <li>Constants, and the standard acceleration of gravity: CODATA 2022 <Fragment set:html={cite("codata-2022")} />.</li>
   </ul>
-  <p>The formulas, conditions and example numbers are the source's. The explanations are in this tool's own words. The order of topics and the levels ({Object.values(LEVELS).map((l) => l.name.toLowerCase()).join(", ")}) are this tool's own.</p>
+  <p>The formulas, conditions and example numbers are the source's. Each formula is also compared with a second source, as described under "What has been checked". The explanations are in this tool's own words. The order of topics and the levels ({Object.values(LEVELS).map((l) => l.name.toLowerCase()).join(", ")}) are this tool's own.</p>
   <details>
     <summary>Constants in use</summary>
     <div class="details-body table-scroll"><table>
@@ -66,7 +70,13 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
   <h2>How it works</h2>
   <h3>What counts as a starting point</h3>
   <p>An entry that rests on no other entry in the set is a starting point. There are {starts.length}: {defs.length} definitions, which name a quantity, and {laws.length} laws, which say something about nature and rest on experiment. This is a convention. Another book could start elsewhere, and a starting point here may gain a deeper origin when more equations are added.</p>
+  <p>Some laws carry the tag Empirical law. A law has it when a source calls it empirical, or says that it was found as a pattern in measurements. Its page says which source, and what it says. So far there are {ENTRIES.filter((e) => e.empirical).length}. All laws of physics rest on experiment in the end, so a law without the tag is not a surer one. It means only that no source used here says this about it. Some empirical laws were explained later by a deeper one, as <a href={entryUrl("wien-displacement-law")}>Wien's displacement law</a> was by Planck's formula.</p>
   <p>There is no single equation at the top. The map shows several starting points because that is what the records hold.</p>
+  <h3 id="dimensions">Dimensions</h3>
+  <p>The dimensions of a quantity say how it is made of mass, length, time, electric current, temperature, amount of substance and luminous intensity <Fragment set:html={cite("openstax-up1")} /> (section 1.4). The site works them out from the units of the symbols each time it is built. The two sides of every equation, and all parts that are added, must agree. This finds many mistakes, such as a missing square. It does not find a wrong number in front, such as 2 for ½. {NOT_THE_SAME}</p>
+  <h3 id="drawings">Drawings</h3>
+  <p>Some pages have a drawing of the idea behind the equation, and some of these move when you press Play. So far there are {PICTURES.length}. All are made for this site and drawn from the formula itself. None is copied from a source. They are not to scale.</p>
+  <Caveat kind="illustration">The drawings show the general idea, usually for one simple case. Use the formula, its conditions and the calculator for results.</Caveat>
   <h3>How entries are linked</h3>
   <p>An entry "follows from" the equations its source uses to derive it, each with a line saying how. The steps of the algebra are not repeated here; the page points to the section of the source that has them. A law can also follow from a more general statement of the same law: the source states Newton's second law for constant mass as the law itself and then shows that the momentum form reduces to it.</p>
   <p>Where a source has a simple and a fuller version of one equation, the fuller one is marked General form and the simple one Approximation, with the condition under which the first becomes the second. The link runs from the general form to the approximation because the general form holds more widely, not because the simple one was discovered or derived that way. For example, <a href={entryUrl(ke.id)}>{ke.name.toLowerCase()}</a> (<Fragment set:html={formula(ke)} />) is a definition in its source, and it is also what <a href={entryUrl(keRel.id)}>{keRel.name.toLowerCase()}</a> becomes at low speed <Fragment set:html={cite("openstax-up3")} />.</p>
@@ -100,12 +110,20 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
   <h2>What has been checked</h2>
   <p>Every page shows the result of six checks. The first four are worked out by the site each time it is built, and the build stops if one fails.</p>
   <div class="table-scroll"><table>
-    <thead><tr><th scope="col">Check</th><th scope="col">What it means</th><th scope="col" class="num">Pass</th><th scope="col" class="num">Not yet checked</th><th scope="col" class="num">Not confirmed</th><th scope="col" class="num">Does not apply</th></tr></thead>
-    <tbody>{tally.map((t) => <tr><th scope="row">{t.name}</th><td>{what[t.name]}</td><td class="num">{t.pass}</td><td class="num">{t.todo}</td><td class="num">{t.gap}</td><td class="num">{t.na}</td></tr>)}</tbody>
+    <thead><tr><th scope="col">Check</th><th scope="col">What it means</th><th scope="col" class="num">Pass</th><th scope="col" class="num">Not yet checked</th><th scope="col" class="num">Does not apply</th></tr></thead>
+    <tbody>{tally.map((t) => <tr><th scope="row">{t.name}</th><td>{what[t.name]}</td><td class="num">{t.pass}</td><td class="num">{t.todo}</td><td class="num">{t.na}</td></tr>)}</tbody>
   </table></div>
-  <p>The second source is B. Crowell's <em>Simple Nature</em> <Fragment set:html={cite("crowell-sn")} />. The comparison, on 22 December 2026, found no slip in a formula here. In a few places the two books say different things, and those pages say how: where to measure the width behind the <a href={entryUrl("quality-factor")}>quality of an oscillator</a>, what the <a href={entryUrl("optical-power")}>optical power</a> of a lens is, how large the <a href={entryUrl("spin-angular-momentum")}>spin of an electron</a> is, where the <a href={entryUrl("energy-quanta-oscillator")}>energies of an oscillator</a> start, whether the <a href={entryUrl("early-universe-temperature")}>average energy of a particle</a> carries a factor 3/2, how fast a <a href={entryUrl("matter-wave-speed")}>matter wave</a> travels, and which sign the <a href={entryUrl("spacetime-interval")}>space-time interval</a> has. {second.pass} of the {ENTRIES.length} equations are stated there too. {second.gap} are there only in part or not at all, and each of their pages says which.</p>
+  <p>{secondCount === ENTRIES.length ? "Every equation has" : `${secondCount} of the ${ENTRIES.length} equations have`} a second source. No single free book has them all, so there are {seconds.length}, each used for the equations it states. "The same relation" means the same formula once symbols are renamed and units are the same. It also covers a source that gives it in words, in a worked example, as a more general formula, or as two steps that combine into it. The page of such an equation says so. The comparison, on 22 December 2026, found no wrong formula here.</p>
+  <details>
+    <summary>The second sources</summary>
+    <div class="details-body table-scroll"><table>
+      <thead><tr><th scope="col">Source</th><th scope="col" class="num">Equations</th></tr></thead>
+      <tbody>{seconds.map((s) => <tr><td>{s.title} <Fragment set:html={cite(s.id)} /></td><td class="num">{s.n}</td></tr>)}</tbody>
+    </table></div>
+  </details>
+  <p>Every equation was compared with <em>Simple Nature</em> <Fragment set:html={cite("crowell-sn")} /> first. In a few places that book and the source say different things, and those pages say how: where to measure the width behind the <a href={entryUrl("quality-factor")}>quality of an oscillator</a>, what the <a href={entryUrl("optical-power")}>optical power</a> of a lens is, how large the <a href={entryUrl("spin-angular-momentum")}>spin of an electron</a> is, where the <a href={entryUrl("energy-quanta-oscillator")}>energies of an oscillator</a> start, whether the <a href={entryUrl("early-universe-temperature")}>average energy of a particle</a> carries a factor 3/2, how fast a <a href={entryUrl("matter-wave-speed")}>matter wave</a> travels, and which sign the <a href={entryUrl("spacetime-interval")}>space-time interval</a> has.</p>
   <p>The second readings, on 21 and 22 December 2026, found no wrong formula or example value. They did find two conditions to correct (the formula for gravity from Earth's mass does not hold inside Earth; centripetal acceleration is not limited to constant speed) and several links, notes and wordings. All were corrected. The list is in the tool's <a href="https://github.com/mehfoos/halfbakedtools/blob/main/tools/physics-equations/VERIFICATION.md">verification log</a>.</p>
-  <Caveat kind="unverified">Both readings and the comparison with the second source were made by AI models. No person has read the entries against the sources line by line.</Caveat>
+  <Caveat kind="unverified">Both readings and the comparison with the second sources were made by AI models. No person has read the entries against the sources line by line.</Caveat>
 
   <h2>Limitations</h2>
   <ul class="prose">
@@ -115,5 +133,5 @@ const ke = E["kinetic-energy"], keRel = E["kinetic-energy-relativistic"];
   </ul>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>22 December 2026:</strong> light and optics; quantum, atomic, solid state, nuclear and particle physics; heat and thermodynamics, electricity, circuits and magnetism; oscillations, waves and sound; the rest of mechanics, more of special relativity, and a comparison with a second source.</li><li><strong>21 December 2026:</strong> first version.</li></ul>
+  <ul class="prose small"><li><strong>23 December 2026:</strong> dimensions on every equation and quantity page, equations grouped by dimensions, and the first drawings.</li><li><strong>22 December 2026:</strong> light and optics; quantum, atomic, solid state, nuclear and particle physics; heat and thermodynamics, electricity, circuits and magnetism; oscillations, waves and sound; the rest of mechanics, more of special relativity, and a second source for every equation.</li><li><strong>21 December 2026:</strong> first version.</li></ul>
 </ToolLayout>

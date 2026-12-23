@@ -45,6 +45,12 @@ test("image-editor: every page that opens pictures sets a policy blocking connec
   assert.doesNotMatch(csp, /script-src[^"]*unsafe-inline/, "scripts must come from files, not text in the page");
 });
 
-test("image-editor: no background workers (a worker started from a web address can ignore the page's policy)", () => {
-  for (const f of read("web")) assert.doesNotMatch(f.text, /new\s+(?:Shared)?Worker\s*\(|\?worker\b/, f.name);
+test("image-editor: background workers are started from memory, so the security policy binds them", () => {
+  // Measured in Chrome on 2026-11-16 for the PDF tools, and for this tool on 2026-12-22 (VERIFICATION.md): a worker
+  // started from a web address ignores the page's policy; one started from a blob is held to it. Vite's
+  // "?worker&inline" builds the worker into the page and starts it from a blob.
+  for (const f of read("web")) {
+    for (const m of f.text.matchAll(/\?worker[^"'\s]*/g)) assert.equal(m[0], "?worker&inline", `${f.name}: workers must be inlined (${m[0]})`);
+    assert.doesNotMatch(f.text, /new\s+(?:Shared)?Worker\s*\(/, `${f.name} must not start a worker from a web address`);
+  }
 });
