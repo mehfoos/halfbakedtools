@@ -14,8 +14,7 @@ codes and bus problems, and work out calculated signals with formulas. Large log
   "Read it again with a budget of … MB"; "Line up files" (`align.ts`, `ui-align.ts`). Measured in Chromium on a made-up
   candump log of 37.75 million frames (1.9 GB): read in 12 to 13 s using 530 MB (before: 73 s, stopped at 36.96 million);
   also opens with a 300 MB budget. Independent check (9 findings) fixed, each with a test or a repeat of its script.
-  **Not done:** the opt-in on-device cache (D11): it would save about 10 s on a 2 GB log and would put a copy of the log
-  on the device, so I recommend leaving it out (owner to decide); joining the parts of one recording into one log on
+  **Not done:** the on-device cache (D11), left out by the owner's decision (23 Dec 2026, `DECISIONS.md`); joining the parts of one recording into one log on
   opening (today: convert to one file); BLF is unpacked at about 25 MB/s. Not tried: other browsers, phones with large
   files, BLF over 1 GB, real recordings of this size.
 - **Owner's copies (23 Dec 2026): all 30 sources filed.** The last two were replaced on the owner's yes: CODESYS help page for the Schneider FMI page (404), and a Simma Software copy of the Bosch CAN 2.0 specification for the Sabanci one (see `DECISIONS.md`). No tool wording changed.
@@ -101,7 +100,7 @@ codes and bus problems, and work out calculated signals with formulas. Large log
     without padding).
   - Re-read the FMI pages and the CSS Electronics DM1 page by hand (they were read through a page reader that
     paraphrases), and the hex values of the Okabe-Ito colours against the original page.
-  - Phase 9: decide on the on-device cache (D11); try a real log of 1 GB or more.
+  - Phase 9: try a real log of 1 GB or more.
   - Later phases (plan): **10** more formats (CSV import, MF4, Kvaser KME, ETP, J1939 on CAN FD)
     **11** live adapters (on hold, owner 23 Dec 2026).
 - **Not done yet in phases 5-7:** plot layouts are not saved in the project file; no colour, line or limit-line
