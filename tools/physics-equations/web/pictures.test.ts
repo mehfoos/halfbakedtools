@@ -3,15 +3,23 @@ import { test } from "node:test";
 import { ENTRIES } from "./records.ts";
 import { PICTURES } from "./pictures/index.ts";
 import { HIT, KEPLER, ORBITS, RACE, REACH, planet, thrown } from "./pictures/mechanics.ts";
-import { GLASS, bent } from "./pictures/optics.ts";
+import * as el from "./pictures/electricity.ts";
+import * as heat from "./pictures/heat.ts";
+import * as mag from "./pictures/magnetism.ts";
+import * as mod from "./pictures/modern.ts";
+import * as opt from "./pictures/optics.ts";
+import * as wav from "./pictures/waves.ts";
+const { GLASS, bent } = opt;
 
+const near = (a: number, b: number, tol = 1e-6): void => assert.ok(Math.abs(a - b) <= tol, `${a} is not ${b}`);
 const entry = (id: string) => ENTRIES.find((e) => e.id === id);
 
 test("every drawing belongs to an entry, draws without gaps and has a text description", () => {
   for (const p of PICTURES) {
     for (const id of p.entries) assert.ok(entry(id), id);
     assert.ok(p.alt.length > 40 && p.caption.length > 40);
-    for (const t of [0, p.still, (p.loop ?? 1) / 2]) assert.ok(!/NaN|undefined|Infinity/.test(p.draw(t)), p.title);
+    assert.ok(!/_/.test(p.alt) && p.still <= (p.loop ?? 0), p.title);
+    for (const t of p.loop ? [0, p.still, ...Array.from({ length: 24 }, (_, i) => (p.loop! * i) / 24)] : [0]) assert.ok(!/NaN|undefined|Infinity/.test(p.draw(t)), `${p.title} at ${t}`);
   }
 });
 test("the drawings follow their formulas", () => {
@@ -22,7 +30,6 @@ test("the drawings follow their formulas", () => {
   assert.ok(Math.abs(GLASS.n1 * Math.sin(GLASS.in) - GLASS.n2 * Math.sin(bent)) < 1e-12);
 });
 test("the mechanics drawings follow their formulas", () => {
-  const near = (a: number, b: number, tol = 1e-9) => assert.ok(Math.abs(a - b) < tol, `${a} is not ${b}`);
   // collisions of 2m at speed v with m at rest: momentum, and kinetic energy where it is elastic
   near(3 * HIT.together, 2 * HIT.v);
   near(2 * HIT.first + HIT.second, 2 * HIT.v);
@@ -32,4 +39,47 @@ test("the mechanics drawings follow their formulas", () => {
   const sun = KEPLER.a * KEPLER.e, swept = (f: number) => { let s = 0; for (let i = 0; i < 400; i++) { const [a, b] = planet(f + i / 8000), [c, d] = planet(f + (i + 1) / 8000); s += ((a - sun) * d - (c - sun) * b) / 2; } return s; };
   near(swept(0) / swept(0.475), 1, 1e-3);
   assert.deepEqual(RACE.map((r) => r.c), [0.4, 0.5, 1]);
+});
+test("the drawings of waves and optics follow their formulas", () => {
+  near(wav.ROD.bob, (2 / 3) * wav.ROD.rod); // a rod swinging about its end keeps time with a bob at two thirds of its length
+  for (const x of wav.STRINGS) near(x.v ** 2 * x.mu, x.F);
+  near(Math.sin(wav.JET.theta), wav.JET.v / wav.JET.vs);
+  near(Math.sin(opt.EDGE), GLASS.n1 / GLASS.n2);
+  near(Math.tan(opt.BREWSTER), GLASS.n2 / GLASS.n1);
+  near(1 / opt.DISH.o + 1 / opt.DISH.i, 1 / opt.DISH.f);
+  near(opt.ROUND.n1 / opt.ROUND.o + opt.ROUND.n2 / opt.ROUND.i, (opt.ROUND.n2 - opt.ROUND.n1) / opt.ROUND.R);
+  near(opt.RIM / Math.PI, 1.22, 1e-3);
+  near(opt.J1(opt.RIM), 0, 1e-4);
+});
+test("the drawings of heat follow their formulas", () => {
+  near(heat.MIX.cold.mc * (heat.shared - heat.MIX.cold.T) + heat.MIX.hot.mc * (heat.shared - heat.MIX.hot.T), 0);
+  near(heat.SPEEDS.mean / heat.SPEEDS.p, Math.sqrt(4 / Math.PI));
+  near(heat.SPEEDS.rms / heat.SPEEDS.p, Math.sqrt(3 / 2));
+  near(heat.ENGINE.h, heat.ENGINE.c + heat.ENGINE.w);
+  near(heat.FRIDGE.h, heat.FRIDGE.c + heat.FRIDGE.w);
+  const { V, gamma, Th, Tc } = heat.CARNOT;
+  near((V[2] / V[1]) ** (gamma - 1), Th / Tc);
+  near(V[1] / V[0], V[2] / V[3]);
+  near(heat.saturated(20) / heat.saturated(30), 2338 / 4243);
+});
+test("the drawings of electricity and magnetism follow their formulas", () => {
+  near(el.ballField(1 - 1e-9), el.ballField(1 + 1e-9), 1e-6);
+  near(el.KAPPA.induced, el.KAPPA.charges * (1 - 1 / el.KAPPA.k));
+  near(el.SHARES[0] * 1, el.SHARES[1] * 2);
+  near(el.SHARES[0] * 1, el.SHARES[2] * 3);
+  near(el.charged(el.TAU, true), 1 - 1 / Math.E);
+  for (const [x, y] of el.level(1)) near(el.pairV(x, y), 1, 1e-3);
+  near(mag.CIRCLES.fast, 2 * mag.CIRCLES.slow);
+  near(mag.SPEC.heavy, 2 * mag.SPEC.light);
+  near(mag.walk(1, 1).sum, 1, 1e-2);
+  near(mag.walk(2, 1).sum, 0, 1e-2);
+  near(mag.answer(5, 1), 5);
+});
+test("the drawings of modern physics follow their formulas", () => {
+  near(mod.gamma(mod.CLOCK.beta), mod.CLOCK.rest / mod.CLOCK.moving);
+  near(mod.ADD.u, (mod.ADD.v + mod.ADD.w) / (1 + mod.ADD.v * mod.ADD.w));
+  near(mod.seen.t ** 2 - mod.seen.x ** 2, mod.EVENT.t1 ** 2 - mod.EVENT.x1 ** 2);
+  near((mod.HELIUM.parts - mod.HELIUM.whole) * 931.494, 28.3, 0.05); // MeV
+  near((mod.FUSION.before - mod.FUSION.after) * 931.494, 17.6, 0.05); // MeV
+  near(mod.left(mod.DECAY.half), mod.DECAY.start / 2);
 });

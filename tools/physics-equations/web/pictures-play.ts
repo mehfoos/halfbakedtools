@@ -4,7 +4,11 @@ import type { Picture } from "./pictures/draw.ts";
 const LOAD: Record<string, () => Promise<Picture[]>> = {
   mechanics: () => import("./pictures/mechanics.ts").then((m) => m.MECHANICS),
   waves: () => import("./pictures/waves.ts").then((m) => m.WAVES),
+  heat: () => import("./pictures/heat.ts").then((m) => m.HEAT),
+  electricity: () => import("./pictures/electricity.ts").then((m) => m.ELECTRICITY),
+  magnetism: () => import("./pictures/magnetism.ts").then((m) => m.MAGNETISM),
   optics: () => import("./pictures/optics.ts").then((m) => m.OPTICS),
+  modern: () => import("./pictures/modern.ts").then((m) => m.MODERN),
 };
 for (const box of document.querySelectorAll<HTMLElement>(".pe-picture[data-picture]")) {
   const button = box.querySelector("button"), stage = box.querySelector("svg g.pp-stage")!;

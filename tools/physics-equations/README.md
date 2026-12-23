@@ -33,8 +33,8 @@ Pure mathematics is left out.
   (`empirical.ts`, 17 so far).
 - **Dimensions and drawings (owner, 22 Dec 2026, on a rendered preview):** each equation page has a Dimensions section, quantity pages
   list the quantities with the same dimensions, and the contents can be grouped by dimensions; all say that equal dimensions do not make
-  two quantities the same. 42 original drawings so far, on the pages of 71 equations: 38 for mechanics, 3 for waves
-  and 1 for optics (`pictures/`). Later batches of drawings in this style go live by
+  two quantities the same. 217 original drawings on the pages of 399 equations, 103 of them moving
+  (`pictures/`; the briefs and what the checks found are in `VERIFICATION.md`). Later batches of drawings in this style go live by
   themselves once their checks pass: 0 to 3 for each equation, usually 1, inspired by the sources but never copied.
 - **Checks:** each entry read against its source twice, the second time by an AI model that had not made the records, and compared
   with a second source (`VERIFICATION.md`). Browser checks were in headless Chrome only; no real phone, Safari, Firefox or screen
@@ -42,8 +42,8 @@ Pure mathematics is left out.
 - **Sources:** the owner's copies of the first five sources in `references.json` are filed. Those of the second sources are being
   saved and filed; `pending` marks the ones not saved yet.
 - **Next steps:**
-  1. More drawings: waves and sound, heat, electricity and magnetism, optics, then modern physics. Look at every one, still and
-     moving, before it goes live.
+  1. Drawings where one still helps: the 147 equations without one are mostly plain definitions, variants, or have a graph that
+     says it. Check a new one twice before it goes live: by its maker, and by a reader who did not make it.
   2. Other areas, which need new sources; the owner is asked which first: engineering, plasma physics, analytical and statistical
      mechanics, the physics side of chemistry and biology.
   3. The map keeps all four views for now (owner, 22 Dec 2026). With nine subjects it opens grouped by subject.

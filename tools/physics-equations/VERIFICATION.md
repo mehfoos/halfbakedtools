@@ -203,11 +203,21 @@ A test works out the dimensions of both sides and of every added part of all 546
 the two rules are as described was read in *University Physics* volume 1, section 1.4.
 
 The six first drawings were looked at as stills at phone width, and Play and Pause were tried in headless Chrome. Tests compare the range in
-the projectile drawing with v₀² sin 2θ / g and the angles in the refraction drawing with Snell's law. Nobody but the owner and an AI model has
-looked at them; no physics teacher has reviewed them.
+the projectile drawing with v₀² sin 2θ / g and the angles in the refraction drawing with Snell's law. No physics teacher has reviewed them.
 
 **Second batch (23 Dec 2026), 36 drawings for mechanics.** All were looked at as stills and at four moments of their movement. Tests compare
 the collisions, the orbits and the race with their formulas. An AI model that had not made them checked every drawing, alt text and caption
 against the records. It found no error in the computed movements, and 19 points in 21 drawings: two wrong statements (the pistons of the
 hydraulic press were drawn with 16 times the area instead of 4; "easiest to turn about the centre of mass" holds only among parallel axes),
 missing conditions, and labels that did not match the records. All were corrected.
+
+**Third batch (23 Dec 2026), 175 drawings: waves 24, optics 27, heat 28, electricity 28, magnetism 35, modern physics 33.** Made by AI models, and
+checked by others that had not made them: directions from the cross products, lengths and motion by computing from the code, every
+caption and alt text against the records, and measured values against the text of *University Physics*. They raised about 80 points,
+and all were corrected. Most were missing conditions and labels. The drawings that were wrong: the light in the interferometer
+swapped its two paths; a ring of a sonic boom slid along instead of growing; the near point of a magnifying glass was measured
+from the lens; the potential in the loop circuit fell along bare wire; field lines between two coils spread far too little; the
+electron cloud of hydrogen was thinnest at the nucleus, where it is densest; the energy of motion fell in a fusion that sets
+energy free; and arrows in the salt crystal suggested that the pushes and pulls do not cancel. Values used: specific and latent heats of water (volume 2, sections 1.4 and 1.5), expansion
+(1.3), vapour pressure (2.2), and the masses of light nuclei (volume 3, 10.2 and 10.6). Tests compare the
+main numbers of each set with their formulas. No person has checked these drawings.
