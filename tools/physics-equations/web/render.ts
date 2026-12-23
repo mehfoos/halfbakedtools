@@ -132,7 +132,7 @@ export function dimensionsHtml(e: Entry): string {
 /** The drawings of an entry, if it has any. */
 export const picturesHtml = (e: Entry): string => picturesOf(e.id).map(({ place, p }) => `<figure class="pe-picture" data-picture="${place}">
     <svg viewBox="0 0 ${p.w} ${p.h}" role="img" aria-label="${esc(p.alt)}"><g class="pp-stage">${p.draw(p.still)}</g></svg>
-    <figcaption>${p.loop ? `<button type="button" hidden aria-label="Play or pause the drawing">Play</button> ` : ""}<b>${esc(p.title)}.</b> ${lowered(p.caption)} <span class="muted">Drawn for this site from the formula, not to scale unless the caption says so (<a href="${toolUrl}methods/#drawings">about the drawings</a>).</span></figcaption>
+    <figcaption>${p.loop ? `<button type="button" hidden aria-label="Play or pause the drawing">Play</button> ` : ""}<b>${esc(p.title)}${p.title.endsWith("?") ? "" : "."}</b> ${lowered(p.caption)} <span class="muted">Drawn for this site from the formula, not to scale unless the caption says so (<a href="${toolUrl}methods/#drawings">about the drawings</a>).</span></figcaption>
   </figure>`).join("");
 
 /** "Where it sits": what an entry follows from and what it leads to. */
