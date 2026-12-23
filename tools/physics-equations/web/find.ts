@@ -8,26 +8,38 @@ export type FindSymbol = [html: string, quantity: number, meaning: string, use: 
  *  equation that may be combined with one from another subject. The last three are places in the list of entries. */
 export type FindEntry = { statement?: 1; level: number; symbols: FindSymbol[]; topic: string; from: number[]; versions: number[]; common?: 1 };
 export type FindQuantity = { id: string; name: string; symbol: string; aka: string[] };
-export type FindData = { quantities: FindQuantity[]; entries: FindEntry[]; near: Record<string, string[]> };
+export type FindData = { quantities: FindQuantity[]; entries: FindEntry[] };
 
-/** What the visitor names: a quantity, or words to look for in what a symbol means ("starting temperature"). */
-export type Term = { q: string } | { words: string };
-export const termKey = (t: Term): string => ("q" in t ? t.q : `~${t.words}`);
-export const termOf = (key: string, d: FindData): Term | undefined =>
-  key.startsWith("~") ? (key.trim().length > 1 ? { words: key.slice(1).trim() } : undefined) : d.quantities.some((q) => q.id === key) ? { q: key } : undefined;
+/** What the visitor names: a quantity, a whole family of related ones, or words to look for in what a symbol means ("starting temperature"). */
+export type Term = { q: string } | { any: string } | { words: string };
+export const termKey = (t: Term): string => ("q" in t ? t.q : "any" in t ? `any-${t.any}` : `~${t.words}`);
+export const termOf = (key: string, d: FindData): Term | undefined => {
+  if (key.startsWith("~")) return key.trim().length > 1 ? { words: key.slice(1).trim() } : undefined;
+  if (key.startsWith("any-") && Object.hasOwn(QUANTITY_FAMILIES, key.slice(4))) return { any: key.slice(4) };
+  return d.quantities.some((q) => q.id === key) ? { q: key } : undefined;
+};
 
-/** Quantities that also answer to a wider or neighbouring name. A choice of this tool, listed on the methods page. The left side accepts the right. */
 const LENGTHS = ["distance", "length", "height", "position"];
 const ENERGIES = ["energy", "work", "heat"];
 const VOLTAGES = ["electric-potential", "emf", "membrane-potential", "electrode-potential"];
-const each = (group: string[]): Record<string, string[]> => Object.fromEntries(group.map((a) => [a, group.filter((b) => b !== a)]));
-export const NEAR: Record<string, string[]> = {
-  ...each(LENGTHS), ...each(ENERGIES), ...each(VOLTAGES),
-  ...each(["temperature", "temperature-difference"]),
-  ...each(["acceleration", "free-fall-acceleration"]),
-  ...each(["resistance", "impedance", "reactance"]),
-  time: ["period", "time-constant", "half-life", "reaction-half-life", "lifetime"],
+/** Families of related quantities, for a loose search: what a visitor could call by one name. The first is what the name usually means, and counts
+ *  as the closer match. All of a family have the same unit, so that a value at hand can be entered as it is; that is why frequency and angular
+ *  velocity, a factor 2π apart, are not one family. A choice of this tool, listed on the methods page. */
+export const QUANTITY_FAMILIES: Record<string, { name: string; of: string[] }> = {
+  time: { name: "time", of: ["time", "period", "time-constant", "half-life", "reaction-half-life", "lifetime", "longitudinal-relaxation-time", "transverse-relaxation-time", "coherence-time"] },
+  temperature: { name: "temperature", of: ["temperature", "temperature-difference", "characteristic-temperature"] },
+  length: { name: "length or distance", of: [...LENGTHS, "image-distance", "object-height", "slit-separation", "radius-of-curvature", "focal-length", "unit-cell-edge", "beam-radius", "coherence-length"] },
+  energy: { name: "energy", of: [...ENERGIES, "work-function", "enthalpy", "gibbs-energy", "helmholtz-energy", "grand-potential", "hamiltonian"] },
+  acceleration: { name: "acceleration", of: ["acceleration", "free-fall-acceleration", "buoyancy-acceleration"] },
+  pressure: { name: "pressure or stress", of: ["pressure", "stress"] },
+  "power-per-area": { name: "intensity or heat flux", of: ["intensity", "heat-flux"] },
+  voltage: { name: "voltage", of: VOLTAGES },
+  resistance: { name: "resistance or impedance", of: ["resistance", "impedance", "reactance"] },
+  angle: { name: "angle", of: ["angle", "phase"] },
+  diffusivity: { name: "diffusivity", of: ["diffusion-coefficient", "thermal-diffusivity", "magnetic-diffusivity"] },
+  "decay-rate": { name: "decay constant or first-order rate constant", of: ["decay-constant", "rate-constant-first-order", "transition-rate", "einstein-a-coefficient"] },
 };
+const familyOf = (id: string): string | undefined => Object.keys(QUANTITY_FAMILIES).find((k) => QUANTITY_FAMILIES[k].of.includes(id));
 
 /** Everyday equations, which may link two subjects when two equations are combined. A choice of this tool. */
 export const COMMON = [
@@ -40,7 +52,8 @@ export const COMMON = [
 ];
 /** Near quantities that one equation may take from the other: the same thing under two names. The left side accepts the right. Free fall is an
  *  acceleration, but not every acceleration is that of free fall; and a temperature is not a temperature difference. */
-const TAKES: Record<string, string[]> = { ...each(ENERGIES), ...each(VOLTAGES), acceleration: ["free-fall-acceleration"] };
+const each = (group: string[]): Record<string, string[]> => Object.fromEntries(group.map((a) => [a, group.filter((b) => b !== a)]));
+export const TAKES: Record<string, string[]> = { ...each(ENERGIES), ...each(VOLTAGES), acceleration: ["free-fall-acceleration"] };
 /** Quantities that are rarely the same one in two unrelated equations: there are many lengths, angles and times about. */
 const LOOSE = [...LENGTHS, "angle", "phase", "time", "quantum-number", "unit-vector"];
 /** Kinds of energy, speed and so on. Where both meanings name a kind, it must be the same. */
@@ -71,37 +84,36 @@ export type Hit = {
   n: number; // place of the entry in the data
   group: "ready" | "more" | "some" | "none" | "novalue";
   finds: number[]; // symbols that can be the one wanted, the one used first
-  exact: boolean; // whether the wanted quantity itself is there, not a near one
-  used: { have: number; symbol: number; near: boolean }[];
+  exact: boolean; // whether it finds the quantity named, or the first of the family named, not a related one
+  used: { have: number; symbol: number; near: boolean }[]; // near: another of the family named than its first
   needs: number[]; // symbols still without a value
   why?: string; // for "novalue"
   from?: number; // the symbol that the first of two equations gives, on the second
   gives?: true; // on the first of two equations
 };
-/** `also`: the other name that fits what was typed. For words, the label is the words. */
-export type Suggestion = { term: Term; label: string; count: number; also?: string };
+/** `also`: the other name that fits what was typed, or the members of a family. `under`: shown as part of the family above it. */
+export type Suggestion = { term: Term; label: string; count: number; also?: string; under?: true };
 /** Two equations worked one after the other: `first` gives a quantity that `then` needs to find the one wanted. `needs` counts what both still need. */
 export type Pair = { first: Hit; then: Hit; needs: number };
-export type Query = { want?: Term; have: Term[]; near: boolean };
+export type Query = { want?: Term; have: Term[] };
 
 export function finder(d: FindData) {
   const nameWords = d.quantities.map((q) => tokens(q.name)), otherNames = d.quantities.map((q) => q.aka.map((a) => tokens(plainName(a))));
-  /** For each quantity, those that accept it as a near match. */
-  const answersTo = d.quantities.map((q) => d.quantities.flatMap((x, i) => (d.near[x.id]?.includes(q.id) ? [i] : [])));
+  const place = new Map(d.quantities.map((q, i) => [q.id, i]));
   let symbolWords: Words[][] | undefined;
   const wordsOfSymbols = (): Words[][] => symbolWords ??= d.entries.map((e) => e.symbols.map(([, q, meaning]) => ({
     all: [...nameWords[q], ...tokens(meaning)], head: [...nameWords[q], ...tokens(headOf(meaning))],
   })));
 
   const cache = new Map<string, Uint8Array[]>();
-  /** For every symbol of every entry: 2 = what the term names, 1 = a near quantity, 0 = something else. */
+  /** For every symbol of every entry: 2 = what the term names, 1 = another of the family it names, 0 = something else. */
   function scores(t: Term): Uint8Array[] {
     const key = termKey(t), old = cache.get(key);
     if (old) return old;
     if (cache.size > 200) cache.clear();
     let made: Uint8Array[];
-    if ("q" in t) {
-      const kind = d.quantities.map((q) => (q.id === t.q ? 2 : d.near[t.q]?.includes(q.id) ? 1 : 0));
+    if (!("words" in t)) {
+      const ids = "q" in t ? [t.q] : QUANTITY_FAMILIES[t.any].of, kind = d.quantities.map((q) => (q.id === ids[0] ? 2 : ids.includes(q.id) ? 1 : 0));
       made = d.entries.map((e) => Uint8Array.from(e.symbols, (s) => kind[s[1]]));
     } else {
       const typed = tokens(t.words);
@@ -145,10 +157,8 @@ export function finder(d: FindData) {
       // Symbols that stand only in the printed form are not asked for, unless the printed form is all there is.
       const needs = all.filter((i) => i !== w && !mine.has(i) && use(i) !== "fixed" && (use(i) !== "printed" || !value));
       const enough = needs.length === 0 || (w < 0 && needs.length === 1 && givable(needs[0]));
-      // One that leaves something unused and rests on near matches only (energy for heat) is not put first.
-      const solid = used.length === have.length || used.some((u) => !u.near);
       const group: Hit["group"] = have.length && !used.length ? "none" : !value || (w < 0 && e.statement) ? "novalue"
-        : enough && solid ? "ready" : used.length === have.length ? "more" : "some";
+        : enough ? "ready" : used.length === have.length ? "more" : "some";
       const exact = w < 0 || want![w] === 2;
       const rank = (value ? 1e6 : 0) + used.length * 1e4 + (exact ? 1e3 : 0) + used.filter((u) => !u.near).length * 100 - needs.length;
       if (rank <= bestValue) continue;
@@ -163,8 +173,7 @@ export function finder(d: FindData) {
 
   /** Every entry that has the wanted quantity (all entries, if none is named), best first. */
   function find(query: Query): Hit[] {
-    const cut = (list: Uint8Array[]): Uint8Array[] => (query.near ? list : list.map((l) => l.map((x) => (x === 2 ? 2 : 0))));
-    const want = query.want && cut(scores(query.want)), have = query.have.map((t) => cut(scores(t)));
+    const want = query.want && scores(query.want), have = query.have.map(scores);
     const out: Hit[] = [];
     for (let n = 0; n < d.entries.length; n++) {
       const h = hit(n, query, want?.[n], have.map((s) => s[n]));
@@ -172,7 +181,7 @@ export function finder(d: FindData) {
     }
     const nearUsed = (h: Hit): number => h.used.filter((u) => u.near).length;
     return out.sort((a, b) => b.used.length - a.used.length || Number(b.exact) - Number(a.exact) || nearUsed(a) - nearUsed(b)
-      // Where only a near quantity is used, the simpler equation is the likelier one.
+      // Where only a related quantity is used, the simpler equation is the likelier one.
       || (nearUsed(a) ? d.entries[a.n].level - d.entries[b.n].level : 0) || a.needs.length - b.needs.length || d.entries[a.n].level - d.entries[b.n].level || a.n - b.n);
   }
 
@@ -189,15 +198,13 @@ export function finder(d: FindData) {
   /** Pairs of equations that use more of what is at hand than any single one, or as much and need less. `hits` are the single ones.
    *  Any two equations that share a quantity could be combined, mostly without sense, so a pair must also be related: see the methods page. */
   function pairs(query: Query, hits: Hit[], most = 6): Pair[] {
-    const wanted = query.want && "q" in query.want ? query.want.q : "", idOf = (h: Hit): string => d.quantities[d.entries[h.n].symbols[h.finds[0]][1]].id;
     const gives = (h: Hit): boolean => !d.entries[h.n].statement && d.entries[h.n].symbols[h.finds[0]]?.[3] === "";
-    const singles = hits.filter((h) => gives(h) && (h.exact || TAKES[wanted]?.includes(idOf(h))));
+    const singles = hits.filter(gives);
     if (!query.want || !query.have.length || !singles.length) return [];
     const used = Math.max(...singles.map((h) => h.used.length)), needed = Math.min(...singles.filter((h) => h.used.length === used).map((h) => h.needs.length));
     if (used === query.have.length && !needed) return [];
     const want = scores(query.want), helpers = new Map(find({ ...query, want: undefined }).filter((h) => h.used.length && !d.entries[h.n].statement).map((h) => [h.n, h]));
-    const ids = d.quantities.map((q) => q.id), place = new Map(ids.map((id, i) => [id, i]));
-    const handed = (q: number): number[] => [q, ...(query.near ? (TAKES[ids[q]] ?? []).map((id) => place.get(id)!) : [])];
+    const ids = d.quantities.map((q) => q.id), handed = (q: number): number[] => [q, ...(TAKES[ids[q]] ?? []).map((id) => place.get(id)!)];
     const found: (Pair & { cost: number })[] = [];
     for (const a of singles) for (const x of a.needs) {
       const A = d.entries[a.n];
@@ -219,7 +226,7 @@ export function finder(d: FindData) {
         // The same symbol for the same quantity in both is taken as one value.
         const needs = new Set([...aNeeds.map((k) => A.symbols[k]), ...bNeeds.map((k) => B.symbols[k])].map((s) => `${s[1]} ${s[4]}`)).size;
         if (needs > 2 || count < used || (count === used && needs >= needed)) continue;
-        const nearUsed = [...a.used, ...b.used].filter((u) => u.near).length + (q === A.symbols[x][1] ? 0 : 1) + (a.exact ? 0 : 1);
+        const nearUsed = [...a.used, ...b.used].filter((u) => u.near).length + (q === A.symbols[x][1] ? 0 : 1);
         const cost = 2 * (query.have.length - count) + 2 * needs + nearUsed + A.level + B.level - related - 1.5 * common - Math.min(2, [...words[0]].filter((w) => words[1].has(w)).length);
         found.push({ first: { ...b, finds: [i], needs: bNeeds, group: "more", gives: true }, then: { ...a, needs: aNeeds, from: x }, needs, cost });
       }
@@ -241,18 +248,22 @@ export function finder(d: FindData) {
       .filter((h) => h.group !== "none" && h.used.length === query.have.length)
       .map((h) => ({ n: h.n, symbols: field === "want" && h.finds.length ? h.finds : h.needs }));
 
-  /** What to offer for the text typed so far: quantities, and the words themselves where symbols are described so. */
+  /** What to offer for the text typed so far: families, quantities, and the words themselves where symbols are described so. */
   function suggest(field: "want" | "have", text: string, query: Query, most = 40): Suggestion[] {
-    const results = open(field, query), counts = d.quantities.map(() => 0), wide = d.quantities.map(() => 0);
+    const results = open(field, query), counts = d.quantities.map(() => 0), families = new Map<string, number>();
     for (const r of results) {
       const here = new Set(r.symbols.map((i) => d.entries[r.n].symbols[i][1]));
       for (const q of here) counts[q]++;
-      for (const q of new Set([...here].flatMap((x) => (query.near ? [x, ...answersTo[x]] : [x])))) wide[q]++;
+      for (const k of new Set([...here].flatMap((q) => familyOf(d.quantities[q].id) ?? []))) families.set(k, (families.get(k) ?? 0) + 1);
     }
     const typed = tokens(text), raw = text.trim();
-    const item = (i: number, also?: string): Suggestion => ({ term: { q: d.quantities[i].id }, label: d.quantities[i].name, count: wide[i], ...(also ? { also } : {}) });
-    const order = d.quantities.map((_, i) => i).sort((a, b) => wide[b] - wide[a] || counts[b] - counts[a] || a - b);
-    if (!typed.length) return order.filter((i) => counts[i]).slice(0, most).map((i) => item(i));
+    const item = (i: number, also?: string, under?: true): Suggestion => ({ term: { q: d.quantities[i].id }, label: d.quantities[i].name, count: counts[i], ...(also ? { also } : {}), ...(under ? { under } : {}) });
+    const family = (k: string): Suggestion => ({ term: { any: k }, label: `Any ${QUANTITY_FAMILIES[k].name}`, count: families.get(k)!, also: QUANTITY_FAMILIES[k].of.map((id) => d.quantities[place.get(id)!].name).join(", ") });
+    const order = d.quantities.map((_, i) => i).sort((a, b) => counts[b] - counts[a] || a - b);
+    // With nothing typed, each family stands for its members.
+    if (!typed.length)
+      return [...[...families.keys()].map(family), ...order.filter((i) => counts[i] && !familyOf(d.quantities[i].id)).map((i) => item(i))].sort((a, b) => b.count - a.count).slice(0, most);
+
     const same = (list: string[]): boolean => list.join(" ") === typed.join(" ");
     const begins = (list: string[]): boolean => typed.every((t) => list.some((x) => x.startsWith(t)));
     const rank = (i: number): number =>
@@ -261,14 +272,37 @@ export function finder(d: FindData) {
     const ranks = d.quantities.map((_, i) => rank(i));
     const good = order.filter((i) => ranks[i] < 9).sort((a, b) => ranks[a] - ranks[b]).slice(0, 8);
     // Where another name is what fits, it is shown beside the quantity's own.
-    const list = good.map((i) => {
+    const named = (i: number, under?: true): Suggestion => {
       const a = ranks[i] === 1 ? otherNames[i].findIndex(same) : ranks[i] === 4 ? otherNames[i].findIndex(begins) : -1;
-      return item(i, a < 0 ? undefined : plainName(d.quantities[i].aka[a]));
-    });
+      return item(i, a < 0 ? undefined : plainName(d.quantities[i].aka[a]), under);
+    };
+    if (!good.length && typed.length > 1) good.push(...order.filter((i) => counts[i] && fits(typed.at(-1)!, nameWords[i])).slice(0, 5));
+
+    const list: Suggestion[] = [], done = new Set<number>(), shown = new Set<string>();
+    const whole = (k: string): void => {
+      shown.add(k);
+      list.push(family(k));
+      for (const i of order) if (counts[i] && familyOf(d.quantities[i].id) === k && !done.has(i)) { done.add(i); list.push(named(i, true)); }
+    };
+    // Typing the family's own name offers it first with its members below; typing a member's name offers that one first, then the family.
+    // The name counts from its first word, or the first after "or": "rate" is not a name for decay constants.
+    const leads = (k: string): boolean => QUANTITY_FAMILIES[k].name.split(" or ").some((part) => tokens(part)[0].startsWith(typed[0])) && begins(tokens(QUANTITY_FAMILIES[k].name));
+    const called = [...families.keys()].filter(leads).sort((a, b) => families.get(b)! - families.get(a)!);
+    const symbol = good.find((i) => ranks[i] === 0 && !called.includes(familyOf(d.quantities[i].id) ?? ""));
+    if (symbol === undefined) called.forEach(whole);
+    for (const i of good) {
+      if (done.has(i)) continue;
+      done.add(i);
+      list.push(named(i));
+      const k = familyOf(d.quantities[i].id);
+      if (k && families.has(k) && !shown.has(k) && ranks[i] < 9) { shown.add(k); list.push(family(k)); }
+    }
+    if (symbol !== undefined) called.filter((k) => !shown.has(k)).forEach(whole);
+
     const fit = typed.join("").length > 2 ? scores({ words: raw }) : [];
     const described = fit.length ? results.filter((r) => r.symbols.some((i) => fit[r.n][i])).length : 0;
-    if (described && !ranks.includes(0)) list.splice(ranks.includes(1) ? good.filter((i) => ranks[i] === 1).length : list.length, 0, { term: { words: raw }, label: raw, count: described });
-    if (!good.length && typed.length > 1) list.push(...order.filter((i) => wide[i] && fits(typed.at(-1)!, nameWords[i])).slice(0, 5).map((i) => item(i)));
+    const known = called.length || ranks.includes(0);
+    if (described && !known) list.splice(ranks.includes(1) ? list.findIndex((x) => !("q" in x.term) || ranks[place.get(x.term.q)!] !== 1) : ranks.some((r) => r < 9) ? list.length : 0, 0, { term: { words: raw }, label: raw, count: described });
     return list;
   }
   return { find, pairs, suggest };

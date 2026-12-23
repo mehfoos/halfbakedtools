@@ -1,5 +1,5 @@
 // The search by quantities on the contents page: two boxes with suggestions, the address, and the lines added to each card.
-import { finder, termKey, termOf } from "./find.ts";
+import { QUANTITY_FAMILIES, finder, termKey, termOf } from "./find.ts";
 import type { FindData, Hit, Pair, Query, Suggestion, Term } from "./find.ts";
 import { esc } from "./format.ts";
 
@@ -8,14 +8,14 @@ export type Section = { title: string; text?: string; hits: Hit[]; pairs?: Pair[
 
 export function startFind(root: HTMLElement, d: FindData, changed: () => void) {
   const f = finder(d);
-  const query: Query = { have: [], near: true };
+  const query: Query = { have: [] };
   const typed: Record<Field, string> = { want: "", have: "" };
   const box = (field: Field) => root.querySelector<HTMLElement>(`[data-field="${field}"]`)!;
-  const near = root.querySelector<HTMLInputElement>("[data-near]")!, clear = root.querySelector<HTMLButtonElement>("[data-clear]")!;
+  const clear = root.querySelector<HTMLButtonElement>("[data-clear]")!;
 
   const lower = (name: string): string => (/^(?:\p{Lu}(?:\p{Lu}| |-)|pH)/u.test(name) || /^(?:Avogadro|Alfvén|Biot|Boltzmann|Coulomb|Curie|Debye|Fresnel|Froude|Gibbs|Hamiltonian|Helmholtz|Hill|Knudsen|Lagrangian|Landé|Lorentz|Mach|Madelung|Manning|Poisson|Prandtl|Rayleigh|Reynolds|Sellmeier|Stanton|Toomre|Van|Young)/.test(name) ? name : name[0].toLowerCase() + name.slice(1));
   const quantityName = (q: number): string => esc(lower(d.quantities[q].name));
-  const termName = (t: Term): string => ("q" in t ? lower(d.quantities.find((q) => q.id === t.q)!.name) : t.words);
+  const termName = (t: Term): string => ("q" in t ? lower(d.quantities.find((q) => q.id === t.q)!.name) : "any" in t ? `any ${QUANTITY_FAMILIES[t.any].name}` : t.words);
 
   // ---------- the address ----------
 
@@ -23,14 +23,12 @@ export function startFind(root: HTMLElement, d: FindData, changed: () => void) {
     const p = new URLSearchParams(location.search);
     query.want = termOf(p.get("want") ?? "", d);
     query.have = p.getAll("have").slice(0, 8).flatMap((k) => termOf(k, d) ?? []);
-    query.near = p.get("near") !== "0";
   }
   function writeAddress(): void {
     const p = new URLSearchParams(location.search);
-    for (const k of ["want", "have", "near"]) p.delete(k);
+    for (const k of ["want", "have", "near"]) p.delete(k); // "near" was a tick box until families replaced it
     if (query.want) p.set("want", termKey(query.want));
     for (const t of query.have) p.append("have", termKey(t));
-    if (!query.near) p.set("near", "0");
     const q = p.toString();
     history.replaceState(history.state, "", location.pathname + (q ? `?${q}` : "") + location.hash);
   }
@@ -48,7 +46,7 @@ export function startFind(root: HTMLElement, d: FindData, changed: () => void) {
   const others = (field: Field): Query => ({ ...query, want: field === "want" ? undefined : query.want });
   const present = (): Query => {
     const w = query.want ?? pending("want"), h = pending("have");
-    return { want: w, have: h ? [...query.have, h] : query.have, near: query.near };
+    return { want: w, have: h ? [...query.have, h] : query.have };
   };
   const active = (): boolean => { const q = present(); return !!q.want || q.have.length > 0; };
 
@@ -72,7 +70,6 @@ export function startFind(root: HTMLElement, d: FindData, changed: () => void) {
       // One quantity is wanted at a time: its box closes until the choice is removed.
       b.querySelector<HTMLElement>(".pe-entry")!.hidden = field === "want" && !!query.want;
     }
-    near.checked = query.near;
     root.querySelector<HTMLElement>(".pe-find-foot")!.hidden = !active();
   }
   function update(): void { writeAddress(); drawChips(); changed(); }
@@ -93,9 +90,10 @@ export function startFind(root: HTMLElement, d: FindData, changed: () => void) {
     marked[field] = -1;
     input.removeAttribute("aria-activedescendant");
     list.innerHTML = lists[field].map((s, i) => {
-      const q = "q" in s.term ? d.quantities.find((x) => x.id === (s.term as { q: string }).q) : undefined;
-      const name = q ? `${esc(q.name)}${s.also ? ` <span class="muted">(${esc(s.also)})</span>` : ""}` : `“${esc(s.label)}” <span class="muted">as described on the pages</span>`;
-      return `<li role="option" id="pe-${field}-${i}" aria-selected="false" data-i="${i}"><span>${name}</span><span class="muted">${s.count}<span class="pe-hush"> equations</span></span></li>`;
+      const also = s.also ? esc(s.also) : "";
+      const name = "words" in s.term ? `“${esc(s.label)}” <span class="muted">as described on the pages</span>`
+        : "any" in s.term ? `<b>${esc(s.label)}</b><small class="muted">${also}</small>` : `${esc(s.label)}${also ? ` <span class="muted">(${also})</span>` : ""}`;
+      return `<li role="option" id="pe-${field}-${i}" aria-selected="false" data-i="${i}"${s.under ? ' class="pe-under"' : ""}><span>${name}</span><span class="muted">${s.count}<span class="pe-hush"> equations</span></span></li>`;
     }).join("") || `<li class="muted" role="presentation">Nothing here is called that. Try another word, such as speed, energy or pressure.</li>`;
     list.hidden = false;
     list.scrollTop = 0;
@@ -154,9 +152,8 @@ export function startFind(root: HTMLElement, d: FindData, changed: () => void) {
       if (o) choose(field, lists[field][Number(o.dataset.i)]);
     });
   }
-  near.addEventListener("change", () => { query.near = near.checked; update(); });
   clear.addEventListener("click", () => {
-    Object.assign(query, { want: undefined, have: [], near: true });
+    Object.assign(query, { want: undefined, have: [] });
     for (const field of ["want", "have"] as const) { typed[field] = ""; parts(field).input.value = ""; }
     update();
   });
@@ -166,7 +163,7 @@ export function startFind(root: HTMLElement, d: FindData, changed: () => void) {
   let shown: Query = query; // the search whose results are on the page
   /** The hits in the order and under the headings they are shown with. */
   function sections(keep: (n: number) => boolean): { sections: Section[]; total: number } {
-    const q = (shown = present()), all = f.find(q), hits = all.filter((h) => keep(h.n)), name = q.want ? termName(q.want) : "";
+    const q = (shown = present()), all = f.find(q), hits = all.filter((h) => keep(h.n));
     const of = (g: Hit["group"]): Hit[] => hits.filter((h) => h.group === g);
     const out: Section[] = [];
     if (q.have.length) {
@@ -182,7 +179,7 @@ export function startFind(root: HTMLElement, d: FindData, changed: () => void) {
     }
     out.push({ title: "Related, but the calculator cannot give it", text: "These link the same quantities. Each says why it gives no value.", hits: of("novalue") });
     const none = of("none");
-    if (none.length && q.want) out.push({ title: `Use nothing you have (${none.length})`, text: `These have ${esc(name)} in them, but none of what you have.`, hits: none, folded: true });
+    if (none.length && q.want) out.push({ title: `Use nothing you have (${none.length})`, text: `These have what you want in them, but none of what you have.`, hits: none, folded: true });
     return { sections: out.filter((s) => s.hits.length || s.pairs?.length), total: hits.length - none.length };
   }
 
@@ -192,13 +189,12 @@ export function startFind(root: HTMLElement, d: FindData, changed: () => void) {
     const named = (i: number): string => `${quantityName(s[i][1])} ${sym(i)}`;
     const out: string[] = [];
     if (h.finds.length && h.group !== "novalue") {
-      const nearly = !h.exact && q.want ? ` (near to ${esc(termName(q.want))})` : "";
-      out.push(`<b>Finds</b> ${quantityName(s[h.finds[0]][1])} ${h.finds.map(sym).join(" or ")}${nearly}${h.gives ? `: ${esc(s[h.finds[0]][2])}` : ""}`);
+      out.push(`<b>Finds</b> ${quantityName(s[h.finds[0]][1])} ${h.finds.map(sym).join(" or ")}${h.gives ? `: ${esc(s[h.finds[0]][2])}` : ""}`);
     }
     if (h.from !== undefined) out.push(`<b>Uses the first answer</b> as ${named(h.from)}: ${esc(s[h.from][2])}`);
-    if (h.used.length) out.push(`<b>${h.from === undefined ? "Uses" : "Also uses"}</b> ${h.used.map((u) => `${named(u.symbol)}${u.near ? ` for ${esc(termName(q.have[u.have]))}` : ""}`).join(", ")}`);
+    if (h.used.length) out.push(`<b>${h.from === undefined ? "Uses" : "Also uses"}</b> ${h.used.map((u) => `${named(u.symbol)}`).join(", ")}`);
     // Which of two temperatures the visitor has is not known, so the rest are counted, not named.
-    const loose = new Set([...h.used.filter((u) => "q" in q.have[u.have]).map((u) => s[u.symbol][1]), ...(q.want && "q" in q.want && h.finds.length > 1 ? [s[h.finds[0]][1]] : [])]);
+    const loose = new Set([...h.used.filter((u) => !("words" in q.have[u.have])).map((u) => s[u.symbol][1]), ...(q.want && !("words" in q.want) && h.finds.length > 1 ? [s[h.finds[0]][1]] : [])]);
     const byQuantity = new Map<number, number[]>();
     if (q.want || h.group !== "ready") for (const i of h.needs) byQuantity.set(s[i][1], [...(byQuantity.get(s[i][1]) ?? []), i]);
     const needs = [...byQuantity].map(([k, list]) => (loose.has(k) ? `${list.length} more ${list.length > 1 ? "values" : "value"} of ${quantityName(k)}` : `${quantityName(k)} ${list.map(sym).join(", ")}`));

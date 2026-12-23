@@ -3,7 +3,7 @@ import { ENTRIES, QUANTITIES, byId } from "./records.ts";
 import { calcEquation, parentsOf } from "./model.ts";
 import { symbolsOf } from "./expr.ts";
 import { esc, plainSym } from "./format.ts";
-import { COMMON, NEAR } from "./find.ts";
+import { COMMON } from "./find.ts";
 import type { FindData, FindSymbol } from "./find.ts";
 
 /** Symbols that stand for one known value: the record says so in its reason for not solving for them. */
@@ -26,6 +26,5 @@ export function findData(): FindData {
         ]),
       };
     }),
-    near: NEAR,
   };
 }

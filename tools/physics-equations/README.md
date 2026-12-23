@@ -63,8 +63,9 @@ Pure mathematics is left out.
   of the sources, not by a specialist. Thin spots are listed under "Next steps".
 - **Search by quantities (owner's request, 23 Dec 2026):** "I want to find" and "I have" on the contents page (`find.ts`). It counts quantities,
   not sides of the equation. Where two equations use more of what is at hand than any single one, up to six pairs are shown (`pairs`), each related by
-  descent, by topic or through an everyday equation (`COMMON`); three or more are not combined. A new quantity that is close to an older one (as length
-  is to distance) belongs in `NEAR` there, and a new everyday equation in `COMMON`.
+  descent, by topic or through an everyday equation (`COMMON`); three or more are not combined. A quantity finds only itself; a loose search goes through
+  families of related quantities with one unit ("Any temperature", `QUANTITY_FAMILIES`, owner's request of 23 Dec 2026), which replaced the "Count near matches" tick box.
+  A new quantity that is close to an older one (as length is to distance) belongs in its family there, and a new everyday equation in `COMMON`.
 - **Going live (owner, 22 Dec 2026):** each batch of equations goes live by itself once its checks pass, without a preview to
   approve, until the set is comprehensive. A change to the pages' or the map's design still needs a preview.
 - **Two sources for every equation (owner, 22 Dec 2026; also for every future batch).** Crowell's *Simple Nature* confirms 255

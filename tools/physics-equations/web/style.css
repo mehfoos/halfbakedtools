@@ -36,6 +36,8 @@ button.pe-chip:hover { background: var(--navy-deep); color: #fff; }
 .pe-entry li { display: flex; justify-content: space-between; gap: 12px; padding: 7px 12px; margin: 0; }
 .pe-entry li[role="option"] { cursor: pointer; }
 .pe-entry li[role="option"]:hover, .pe-entry li[aria-selected="true"] { background: var(--beige-deep); }
+.pe-entry li.pe-under { padding-left: 28px; }
+.pe-entry li small { display: block; font-size: 0.85rem; line-height: 1.3; }
 .pe-hush { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
 .pe-find-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
 .pe-fit { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding-top: 4px; border-top: 1px solid var(--line-soft); font-family: var(--sans); font-size: 0.9rem; }
