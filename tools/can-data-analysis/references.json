@@ -31,7 +31,7 @@
       "ownerCopy": [
         {
           "file": "canlog_python-can_asc-py_81c2712.txt",
-          "pending": true
+          "sha256": "e3d928d9f4b5063044abaa7595e58e8f043daded4b64fe548e9f8041621f117d"
         }
       ]
     },
@@ -48,7 +48,7 @@
       "ownerCopy": [
         {
           "file": "canlog_python-can_blf-py_81c2712.txt",
-          "pending": true
+          "sha256": "a4ce21e3e1bd28e96b29f3b2708d83b12a6a6d196bbb71315adb066988d75254"
         }
       ]
     },
@@ -99,7 +99,7 @@
       "ownerCopy": [
         {
           "file": "canlog_python-can_trc-py_81c2712.txt",
-          "pending": true
+          "sha256": "8a0ac097fcd42e1a8a79632ab215fc9dbcf07f5f7f635cd575f347b45aebade4"
         }
       ]
     },
@@ -116,7 +116,7 @@
       "ownerCopy": [
         {
           "file": "canlog_can-utils_candump-c_23e29e5.txt",
-          "pending": true
+          "sha256": "5745ec349cf27125b4617b73f2f372a9cb9295a830762a60b243e108f943503f"
         }
       ]
     },
@@ -133,7 +133,7 @@
       "ownerCopy": [
         {
           "file": "canlog_can-utils_lib-c_23e29e5.txt",
-          "pending": true
+          "sha256": "0266f959642593f7f396b47ba56382a6daa1a18a24c550af1edcc458b7f5d76f"
         }
       ]
     },
@@ -150,7 +150,7 @@
       "ownerCopy": [
         {
           "file": "canlog_can-utils_can-h_23e29e5.txt",
-          "pending": true
+          "sha256": "fdcb990f7c1a30427fc24e36114ac1cfbf8bcba8a5a491e2ba1b22123d348028"
         }
       ]
     },
@@ -167,7 +167,7 @@
       "ownerCopy": [
         {
           "file": "canlog_cantools_dbc-loader-py_0d07870.txt",
-          "pending": true
+          "sha256": "ab146830886dd7aae01f63ef72c790cd6badec1465ae9f101a2ae97979c9e4ee"
         }
       ]
     },
@@ -184,7 +184,7 @@
       "ownerCopy": [
         {
           "file": "canlog_cantools_database-init-py_0d07870.txt",
-          "pending": true
+          "sha256": "3c400c921e4bab2bd6cf876546d719beabca90c45ea014f63a18f546da78b1f2"
         }
       ]
     },
@@ -201,7 +201,7 @@
       "ownerCopy": [
         {
           "file": "canlog_cantools_database-utils-py_0d07870.txt",
-          "pending": true
+          "sha256": "4e56b4cebcd3aea5645b9b4f06b1de105f3a32a16d3974f5ad8d5e636e2c1a3e"
         }
       ]
     },
@@ -218,7 +218,7 @@
       "ownerCopy": [
         {
           "file": "canlog_cantools_database-conversion-py_0d07870.txt",
-          "pending": true
+          "sha256": "74a0b58080a2c147ee55a93229dfcc18cb213035860e89b3a6a553886ebe8963"
         }
       ]
     },
@@ -235,7 +235,7 @@
       "ownerCopy": [
         {
           "file": "canlog_cantools_message-py_0d07870.txt",
-          "pending": true
+          "sha256": "54bc83982edd94be10939dd4c7a1368dee23874016cb0b2002e3bf159ccfe2f4"
         }
       ]
     },
@@ -269,7 +269,7 @@
       "ownerCopy": [
         {
           "file": "canlog_kernel_j1939-rst_1e61db4.txt",
-          "pending": true
+          "sha256": "2e48c57da60816a3722f1051694ba18faffcfa07e83bdf81cf2e4380cca91b38"
         }
       ]
     },
@@ -320,7 +320,7 @@
       "ownerCopy": [
         {
           "file": "canlog_kernel_transport-c_1e61db4.txt",
-          "pending": true
+          "sha256": "08fa56bc2d84ef4575f6c0cd2468443e2211b4d6c8f3e9d0ab21942f8eeb8714"
         }
       ]
     },
@@ -337,7 +337,7 @@
       "ownerCopy": [
         {
           "file": "canlog_kernel_j1939-priv-h_master-2026-12-20.txt",
-          "pending": true
+          "sha256": "26a6f08a295de01dbe95ff24bcddd31f23b0dbbdce040fbf9e1bb18c233dfa11"
         }
       ]
     },
@@ -388,7 +388,7 @@
       "ownerCopy": [
         {
           "file": "canlog_r-source_colorstuff-r_03fb944.txt",
-          "pending": true
+          "sha256": "1ed5996914afbe70250cf3cf587b2d723969be2d6e29e9beea08f78851f2e945"
         }
       ]
     },
@@ -405,7 +405,7 @@
       "ownerCopy": [
         {
           "file": "canlog_can-utils_log2asc-c_23e29e5.txt",
-          "pending": true
+          "sha256": "617c27162c44d3e2cb936bb3bb1a4663efad7169bba96accab740c88ea233c28"
         }
       ]
     },
@@ -456,7 +456,7 @@
       "ownerCopy": [
         {
           "file": "canlog_cantools_dbc-writer-py_0d07870.txt",
-          "pending": true
+          "sha256": "c2620e68c77c0a3f728cec2c65e06d4e79e757f3d2da25007bbda5919c772456"
         }
       ]
     },
