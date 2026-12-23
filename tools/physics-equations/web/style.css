@@ -40,7 +40,10 @@ button.pe-chip:hover { background: var(--navy-deep); color: #fff; }
 .pe-find-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
 .pe-fit { display: flex; flex-direction: column; gap: 2px; margin-top: auto; padding-top: 4px; border-top: 1px solid var(--line-soft); font-family: var(--sans); font-size: 0.9rem; }
 .pe-fit i { font-family: var(--serif); }
-#pe-list > details > summary { font-weight: 700; }
+.pe-pair { border-left: 5px solid var(--navy); background: var(--beige); border-radius: 4px; padding: 10px 14px 14px; margin: 0 0 14px; }
+.pe-pair h3 { margin: 0 0 8px; font-size: 1.05rem; }
+.pe-pairbox { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); gap: 12px; }
+#pe-list details > summary { font-weight: 700; }
 .pe-orderbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 14px 0; font-family: var(--sans); }
 button.pe-seg, a.pe-seg { font: inherit; font-family: var(--sans); font-weight: 400; padding: 5px 14px; border: 1px solid var(--navy); background: #fff; color: var(--navy); border-radius: 99px; text-decoration: none; }
 button.pe-seg:hover, a.pe-seg:hover { background: var(--beige); }

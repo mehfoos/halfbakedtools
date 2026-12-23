@@ -4,7 +4,9 @@
 /** How a symbol can be used: "" can be worked out; "fixed" always has the same value; "printed" stands in the printed
  *  formula but not in the calculator's form; any other text says why the calculator cannot give it. */
 export type FindSymbol = [html: string, quantity: number, meaning: string, use: string, name: string];
-export type FindEntry = { statement?: 1; level: number; symbols: FindSymbol[] };
+/** `topic` is "subject/topic", `from` the entries it follows from, `versions` other versions of the same equation, `common` an everyday
+ *  equation that may be combined with one from another subject. The last three are places in the list of entries. */
+export type FindEntry = { statement?: 1; level: number; symbols: FindSymbol[]; topic: string; from: number[]; versions: number[]; common?: 1 };
 export type FindQuantity = { id: string; name: string; symbol: string; aka: string[] };
 export type FindData = { quantities: FindQuantity[]; entries: FindEntry[]; near: Record<string, string[]> };
 
@@ -26,6 +28,24 @@ export const NEAR: Record<string, string[]> = {
   ...each(["resistance", "impedance", "reactance"]),
   time: ["period", "time-constant", "half-life", "reaction-half-life", "lifetime"],
 };
+
+/** Everyday equations, which may link two subjects when two equations are combined. A choice of this tool. */
+export const COMMON = [
+  "average-speed", "velocity-constant-acceleration", "position-constant-acceleration", "velocity-position-constant-acceleration", "circular-motion-speed",
+  "newton-second-law-constant-mass", "weight", "centripetal-force", "centripetal-acceleration", "momentum",
+  "work-constant-force", "kinetic-energy", "potential-energy-near-earth", "average-power", "density", "pressure", "volume-flow-rate",
+  "average-current", "resistance", "ohms-law", "electric-power", "resistor-power", "resistor-power-voltage", "resistance-wire", "electric-potential", "capacitance",
+  "heat-temperature-change", "heat-of-fusion", "heat-of-vaporization", "heat-conduction", "stefan-boltzmann-law", "ideal-gas-law", "amount-of-substance", "molar-mass-definition", "molarity",
+  "period-frequency", "angular-frequency", "wave-speed", "intensity", "refractive-index", "photon-energy", "photon-energy-wavelength", "de-broglie-wavelength",
+];
+/** Near quantities that one equation may take from the other: the same thing under two names. The left side accepts the right. Free fall is an
+ *  acceleration, but not every acceleration is that of free fall; and a temperature is not a temperature difference. */
+const TAKES: Record<string, string[]> = { ...each(ENERGIES), ...each(VOLTAGES), acceleration: ["free-fall-acceleration"] };
+/** Quantities that are rarely the same one in two unrelated equations: there are many lengths, angles and times about. */
+const LOOSE = [...LENGTHS, "angle", "phase", "time", "quantum-number", "unit-vector"];
+/** Kinds of energy, speed and so on. Where both meanings name a kind, it must be the same. */
+const KINDS = ["kinetic", "photon", "photons", "potential", "binding", "rest", "thermal", "internal", "ionisation", "sound", "light", "wave", "fermi"];
+const EMPTY_WORDS = ["that", "from", "with", "this", "which", "when", "each", "energy", "speed", "total", "object", "quantity"];
 
 // ---------- words ----------
 
@@ -55,9 +75,13 @@ export type Hit = {
   used: { have: number; symbol: number; near: boolean }[];
   needs: number[]; // symbols still without a value
   why?: string; // for "novalue"
+  from?: number; // the symbol that the first of two equations gives, on the second
+  gives?: true; // on the first of two equations
 };
 /** `also`: the other name that fits what was typed. For words, the label is the words. */
 export type Suggestion = { term: Term; label: string; count: number; also?: string };
+/** Two equations worked one after the other: `first` gives a quantity that `then` needs to find the one wanted. `needs` counts what both still need. */
+export type Pair = { first: Hit; then: Hit; needs: number };
 export type Query = { want?: Term; have: Term[]; near: boolean };
 
 export function finder(d: FindData) {
@@ -152,6 +176,65 @@ export function finder(d: FindData) {
       || (nearUsed(a) ? d.entries[a.n].level - d.entries[b.n].level : 0) || a.needs.length - b.needs.length || d.entries[a.n].level - d.entries[b.n].level || a.n - b.n);
   }
 
+  let makers: Map<number, [entry: number, symbol: number][]> | undefined;
+  /** For each quantity, the symbols the calculator can give it as. */
+  const makersOf = (): NonNullable<typeof makers> => {
+    if (makers) return makers;
+    makers = new Map();
+    d.entries.forEach((e, n) => { if (!e.statement) e.symbols.forEach((s, i) => { if (s[3] === "") makers!.set(s[1], [...(makers!.get(s[1]) ?? []), [n, i]]); }); });
+    return makers;
+  };
+  const meaningWords = (n: number, i: number): Set<string> => new Set(tokens(d.entries[n].symbols[i][2]).filter((x) => x.length > 3 && !EMPTY_WORDS.includes(x)));
+
+  /** Pairs of equations that use more of what is at hand than any single one, or as much and need less. `hits` are the single ones.
+   *  Any two equations that share a quantity could be combined, mostly without sense, so a pair must also be related: see the methods page. */
+  function pairs(query: Query, hits: Hit[], most = 6): Pair[] {
+    const wanted = query.want && "q" in query.want ? query.want.q : "", idOf = (h: Hit): string => d.quantities[d.entries[h.n].symbols[h.finds[0]][1]].id;
+    const gives = (h: Hit): boolean => !d.entries[h.n].statement && d.entries[h.n].symbols[h.finds[0]]?.[3] === "";
+    const singles = hits.filter((h) => gives(h) && (h.exact || TAKES[wanted]?.includes(idOf(h))));
+    if (!query.want || !query.have.length || !singles.length) return [];
+    const used = Math.max(...singles.map((h) => h.used.length)), needed = Math.min(...singles.filter((h) => h.used.length === used).map((h) => h.needs.length));
+    if (used === query.have.length && !needed) return [];
+    const want = scores(query.want), helpers = new Map(find({ ...query, want: undefined }).filter((h) => h.used.length && !d.entries[h.n].statement).map((h) => [h.n, h]));
+    const ids = d.quantities.map((q) => q.id), place = new Map(ids.map((id, i) => [id, i]));
+    const handed = (q: number): number[] => [q, ...(query.near ? (TAKES[ids[q]] ?? []).map((id) => place.get(id)!) : [])];
+    const found: (Pair & { cost: number })[] = [];
+    for (const a of singles) for (const x of a.needs) {
+      const A = d.entries[a.n];
+      if (A.symbols[x][3] === "printed") continue;
+      for (const q of handed(A.symbols[x][1])) for (const [n, i] of makersOf().get(q) ?? []) {
+        const b = helpers.get(n), B = d.entries[n];
+        if (!b || n === a.n || A.versions.includes(n) || b.used.some((u) => u.symbol === i)) continue;
+        // The wanted quantity must not be needed for the first step, unless the visitor has a value of it.
+        if (B.symbols.some((_, k) => k !== i && want[n][k] === 2 && !b.used.some((u) => u.symbol === k))) continue;
+        // One length for two different lengths would be a guess.
+        if (b.used.some((u) => LENGTHS.includes(ids[B.symbols[u.symbol][1]]) && a.used.some((v) => v.have === u.have))) continue;
+        const related = A.from.includes(n) || B.from.includes(a.n) ? 3 : A.topic === B.topic ? 2 : A.topic.split("/")[0] === B.topic.split("/")[0] ? 1 : 0;
+        const common = (A.common ?? 0) + (B.common ?? 0);
+        if (related + common < 2 || (related < 2 && LOOSE.includes(ids[q]))) continue;
+        const words = [meaningWords(a.n, x), meaningWords(n, i)], kinds = words.map((w) => KINDS.filter((k) => w.has(k)));
+        if (kinds[0].length && kinds[1].length && !kinds[0].some((k) => kinds[1].includes(k))) continue;
+        const count = new Set([...a.used, ...b.used].map((u) => u.have)).size;
+        const aNeeds = a.needs.filter((k) => k !== x), bNeeds = b.needs.filter((k) => k !== i);
+        // The same symbol for the same quantity in both is taken as one value.
+        const needs = new Set([...aNeeds.map((k) => A.symbols[k]), ...bNeeds.map((k) => B.symbols[k])].map((s) => `${s[1]} ${s[4]}`)).size;
+        if (needs > 2 || count < used || (count === used && needs >= needed)) continue;
+        const nearUsed = [...a.used, ...b.used].filter((u) => u.near).length + (q === A.symbols[x][1] ? 0 : 1) + (a.exact ? 0 : 1);
+        const cost = 2 * (query.have.length - count) + 2 * needs + nearUsed + A.level + B.level - related - 1.5 * common - Math.min(2, [...words[0]].filter((w) => words[1].has(w)).length);
+        found.push({ first: { ...b, finds: [i], needs: bNeeds, group: "more", gives: true }, then: { ...a, needs: aNeeds, from: x }, needs, cost });
+      }
+    }
+    found.sort((p, q) => p.cost - q.cost || p.then.n - q.then.n || p.first.n - q.first.n);
+    const out: Pair[] = [], times = (n: number, part: "first" | "then"): number => out.filter((p) => p[part].n === n).length;
+    // V = IR and R = V/I say the same, so only the first of them is kept.
+    const links = (n: number): string => d.entries[n].symbols.map((s) => s[1]).sort((x, y) => x - y).join(" ");
+    for (const { first, then, needs, cost } of found) {
+      if (out.length === most || cost > found[0].cost + 3) break;
+      if (times(first.n, "first") < 2 && times(then.n, "then") < 2 && !out.some((o) => o.then.n === then.n && links(o.first.n) === links(first.n))) out.push({ first, then, needs });
+    }
+    return out;
+  }
+
   /** The present results, each with the symbols that naming one more thing in this field could answer to. */
   const open = (field: "want" | "have", query: Query): { n: number; symbols: number[] }[] =>
     find(field === "want" ? { ...query, want: undefined } : query)
@@ -188,6 +271,6 @@ export function finder(d: FindData) {
     if (!good.length && typed.length > 1) list.push(...order.filter((i) => wide[i] && fits(typed.at(-1)!, nameWords[i])).slice(0, 5).map((i) => item(i)));
     return list;
   }
-  return { find, suggest };
+  return { find, pairs, suggest };
 }
 export type Finder = ReturnType<typeof finder>;

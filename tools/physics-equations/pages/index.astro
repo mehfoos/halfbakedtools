@@ -100,6 +100,7 @@ const subjectList = subjects.length > 1 ? `${subjects.slice(0, -1).join(", ")} a
 <script>
   // Regroups the cards already in the page, filters them by the search boxes and keeps the choices in the address.
   import { startFind } from "../web/find-page.ts";
+  import type { Hit } from "../web/find.ts";
   type Group = { key: string; title: string; text?: string };
   const data = JSON.parse(document.getElementById("pe-groups")!.textContent!) as Record<string, { intro: string; groups: Group[] }>;
   const list = document.getElementById("pe-list")!;
@@ -129,6 +130,15 @@ const subjectList = subjects.length > 1 ? `${subjects.slice(0, -1).join(", ")} a
     c.setAttribute("href", plainAddress[Number(c.dataset.n)]);
   }
 
+  /** A card with the lines that say how it fits the search. */
+  function fitted(c: HTMLElement, h: Hit): HTMLElement {
+    reset(c);
+    c.dataset.fit = h.group;
+    c.append(el("span", "pe-fit", find.lines(h)));
+    c.setAttribute("href", plainAddress[h.n] + find.ask(h));
+    return c;
+  }
+
   /** The list for "I want to find" and "I have": grouped by how well each equation fits. */
   function drawFind(shown: HTMLElement[]) {
     const keep = new Set(shown.map((c) => Number(c.dataset.n))), { sections, total } = find.sections((n) => keep.has(n));
@@ -136,15 +146,17 @@ const subjectList = subjects.length > 1 ? `${subjects.slice(0, -1).join(", ")} a
       const section = el(s.folded ? "details" : "section"), box = el("div", "pe-cards");
       section.append(el(s.folded ? "summary" : "h2", "", s.title));
       if (s.text) section.append(el("p", "muted", s.text));
-      box.append(...s.hits.map((h) => {
-        const c = cards[h.n];
-        reset(c);
-        c.dataset.fit = h.group;
-        c.append(el("span", "pe-fit", find.lines(h)));
-        c.setAttribute("href", plainAddress[h.n] + find.ask(h));
-        return c;
-      }));
-      section.append(box);
+      box.append(...s.hits.map((h) => fitted(cards[h.n], h)));
+      if (s.hits.length) section.append(box);
+      // An equation can be in several pairs, and in the list below them, so each pair gets its own copies. The first three are open.
+      const rest = el("details", "", `<summary>${(s.pairs?.length ?? 0) - 3} more</summary>`);
+      for (const [i, p] of (s.pairs ?? []).entries()) {
+        const pair = el("div", "pe-pair", `<h3>${find.steps(p)}</h3>`), two = el("div", "pe-pairbox");
+        two.append(...[p.first, p.then].map((h) => fitted(cards[h.n].cloneNode(true) as HTMLElement, h)));
+        pair.append(two);
+        (i < 3 ? section : rest).append(pair);
+      }
+      if (rest.children.length > 1) section.append(rest);
       return section;
     }));
     list.dataset.order = "find";

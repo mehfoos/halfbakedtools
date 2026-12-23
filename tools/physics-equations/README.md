@@ -62,8 +62,9 @@ Pure mathematics is left out.
 - **How complete it is, 23 Dec 2026:** every main area of physics now has its basic equations and many of its advanced ones, so this is a reasonable place to stop adding in batches. It is this tool's own judgement, made by comparing with the contents
   of the sources, not by a specialist. Thin spots are listed under "Next steps".
 - **Search by quantities (owner's request, 23 Dec 2026):** "I want to find" and "I have" on the contents page (`find.ts`). It counts quantities,
-  not sides of the equation, and looks at one equation at a time. Live on the owner's OK of a preview; next, answers that combine two equations. A new quantity that is
-  close to an older one (as length is to distance) belongs in `NEAR` there.
+  not sides of the equation. Where two equations use more of what is at hand than any single one, up to six pairs are shown (`pairs`), each related by
+  descent, by topic or through an everyday equation (`COMMON`); three or more are not combined. A new quantity that is close to an older one (as length
+  is to distance) belongs in `NEAR` there, and a new everyday equation in `COMMON`.
 - **Going live (owner, 22 Dec 2026):** each batch of equations goes live by itself once its checks pass, without a preview to
   approve, until the set is comprehensive. A change to the pages' or the map's design still needs a preview.
 - **Two sources for every equation (owner, 22 Dec 2026; also for every future batch).** Crowell's *Simple Nature* confirms 255

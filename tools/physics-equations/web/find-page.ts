@@ -1,10 +1,10 @@
 // The search by quantities on the contents page: two boxes with suggestions, the address, and the lines added to each card.
 import { finder, termKey, termOf } from "./find.ts";
-import type { FindData, Hit, Query, Suggestion, Term } from "./find.ts";
+import type { FindData, Hit, Pair, Query, Suggestion, Term } from "./find.ts";
 import { esc } from "./format.ts";
 
 type Field = "want" | "have";
-export type Section = { title: string; text?: string; hits: Hit[]; folded?: boolean };
+export type Section = { title: string; text?: string; hits: Hit[]; pairs?: Pair[]; folded?: boolean };
 
 export function startFind(root: HTMLElement, d: FindData, changed: () => void) {
   const f = finder(d);
@@ -166,11 +166,13 @@ export function startFind(root: HTMLElement, d: FindData, changed: () => void) {
   let shown: Query = query; // the search whose results are on the page
   /** The hits in the order and under the headings they are shown with. */
   function sections(keep: (n: number) => boolean): { sections: Section[]; total: number } {
-    const q = (shown = present()), hits = f.find(q).filter((h) => keep(h.n)), name = q.want ? termName(q.want) : "";
+    const q = (shown = present()), all = f.find(q), hits = all.filter((h) => keep(h.n)), name = q.want ? termName(q.want) : "";
     const of = (g: Hit["group"]): Hit[] => hits.filter((h) => h.group === g);
     const out: Section[] = [];
     if (q.have.length) {
       out.push({ title: "You have everything these need", ...(q.want ? {} : { text: "Each gives the one quantity that is missing." }), hits: of("ready") });
+      const pairs = f.pairs(q, all).filter((p) => keep(p.first.n) || keep(p.then.n));
+      out.push({ title: "Two equations together", text: "The first gives a quantity the second needs. Check that it is the same thing in both, and that both hold in your case.", hits: [], pairs });
       out.push({ title: q.have.length > 1 ? "Use everything you have, and need more" : "Use what you have, and need more", hits: of("more") });
       out.push({ title: "Use some of what you have", hits: of("some") });
     } else {
@@ -181,7 +183,7 @@ export function startFind(root: HTMLElement, d: FindData, changed: () => void) {
     out.push({ title: "Related, but the calculator cannot give it", text: "These link the same quantities. Each says why it gives no value.", hits: of("novalue") });
     const none = of("none");
     if (none.length && q.want) out.push({ title: `Use nothing you have (${none.length})`, text: `These have ${esc(name)} in them, but none of what you have.`, hits: none, folded: true });
-    return { sections: out.filter((s) => s.hits.length), total: hits.length - none.length };
+    return { sections: out.filter((s) => s.hits.length || s.pairs?.length), total: hits.length - none.length };
   }
 
   /** The lines under a card's formula: what it finds, what it uses and what it still needs. */
@@ -191,22 +193,28 @@ export function startFind(root: HTMLElement, d: FindData, changed: () => void) {
     const out: string[] = [];
     if (h.finds.length && h.group !== "novalue") {
       const nearly = !h.exact && q.want ? ` (near to ${esc(termName(q.want))})` : "";
-      out.push(`<b>Finds</b> ${quantityName(s[h.finds[0]][1])} ${h.finds.map(sym).join(" or ")}${nearly}`);
+      out.push(`<b>Finds</b> ${quantityName(s[h.finds[0]][1])} ${h.finds.map(sym).join(" or ")}${nearly}${h.gives ? `: ${esc(s[h.finds[0]][2])}` : ""}`);
     }
-    if (h.used.length) out.push(`<b>Uses</b> ${h.used.map((u) => `${named(u.symbol)}${u.near ? ` for ${esc(termName(q.have[u.have]))}` : ""}`).join(", ")}`);
+    if (h.from !== undefined) out.push(`<b>Uses the first answer</b> as ${named(h.from)}: ${esc(s[h.from][2])}`);
+    if (h.used.length) out.push(`<b>${h.from === undefined ? "Uses" : "Also uses"}</b> ${h.used.map((u) => `${named(u.symbol)}${u.near ? ` for ${esc(termName(q.have[u.have]))}` : ""}`).join(", ")}`);
     // Which of two temperatures the visitor has is not known, so the rest are counted, not named.
     const loose = new Set([...h.used.filter((u) => "q" in q.have[u.have]).map((u) => s[u.symbol][1]), ...(q.want && "q" in q.want && h.finds.length > 1 ? [s[h.finds[0]][1]] : [])]);
     const byQuantity = new Map<number, number[]>();
     if (q.want || h.group !== "ready") for (const i of h.needs) byQuantity.set(s[i][1], [...(byQuantity.get(s[i][1]) ?? []), i]);
     const needs = [...byQuantity].map(([k, list]) => (loose.has(k) ? `${list.length} more ${list.length > 1 ? "values" : "value"} of ${quantityName(k)}` : `${quantityName(k)} ${list.map(sym).join(", ")}`));
-    if (needs.length) out.push(`<b>${h.used.length ? "Also needs" : "Needs"}</b> ${needs.join(", ")}`);
+    if (needs.length) out.push(`<b>${h.used.length || h.from !== undefined ? "Also needs" : "Needs"}</b> ${needs.join(", ")}`);
     if (h.why) out.push(esc(h.why));
     return out.map((x) => `<span>${x}</span>`).join("");
   }
+  /** The steps of a pair, in words. */
+  const steps = (p: Pair): string => {
+    const of = (h: Hit): string => quantityName(d.entries[h.n].symbols[h.finds[0]][1]);
+    return `First ${of(p.first)}, then ${of(p.then)}`;
+  };
   /** The address that opens the page with the wanted symbol already chosen in the calculator. */
   const ask = (h: Hit): string => (h.group !== "novalue" && h.finds.length ? `?find=${encodeURIComponent(d.entries[h.n].symbols[h.finds[0]][4])}` : "");
 
   readAddress();
   drawChips();
-  return { active, sections, lines, ask };
+  return { active, sections, lines, steps, ask };
 }

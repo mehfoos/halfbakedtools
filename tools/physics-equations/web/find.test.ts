@@ -4,8 +4,8 @@ import assert from "node:assert/strict";
 import { CONSTANTS, ENTRIES, FAMILIES, QUANTITIES, byId } from "./records.ts";
 import { readState, solvableOf, variablesOf, type CalcData } from "./calculator.ts";
 import { findData } from "./finddata.ts";
-import { NEAR, finder, termKey, termOf } from "./find.ts";
-import type { Hit } from "./find.ts";
+import { COMMON, NEAR, finder, termKey, termOf } from "./find.ts";
+import type { Hit, Pair } from "./find.ts";
 
 const d = findData(), f = finder(d);
 const data: CalcData = { ids: [], entries: byId(ENTRIES), quantities: byId(QUANTITIES), constants: byId(CONSTANTS), families: byId(FAMILIES), cites: {} };
@@ -86,4 +86,67 @@ test("suggestions: names, other names, and words from the meanings", () => {
   assert.equal(termKey(first("have", "starting temperature", "time").term), "~starting temperature");
   assert.deepEqual(f.suggest("want", "xyzzy", { have: [], near: true }), []);
   assert.equal(termOf("nonsense", d), undefined);
+});
+
+const pairsFor = (want: string, have: string[], near = true): Pair[] => {
+  const query = { want: termOf(want, d), have: have.map((h) => termOf(h, d)!), near };
+  return f.pairs(query, f.find(query));
+};
+const ids = (p: Pair): string => `${ENTRIES[p.first.n].id} > ${ENTRIES[p.then.n].id}`;
+
+test("the everyday equations are in the records, once each", () => {
+  assert.equal(new Set(COMMON).size, COMMON.length);
+  for (const id of COMMON) assert.ok(place(id) >= 0, id);
+});
+
+test("two equations: the useful pair comes first", () => {
+  for (const [want, have, pair, needs] of [
+    ["time", ["temperature", "mass", "specific-heat", "power"], "heat-temperature-change > average-power", 0],
+    ["velocity", ["force", "mass", "time"], "newton-second-law-constant-mass > velocity-constant-acceleration", 1],
+    ["acceleration", ["pressure", "area", "mass"], "pressure > newton-second-law-constant-mass", 0],
+    ["current", ["power", "length", "area", "resistivity"], "resistance-wire > resistor-power", 0],
+    ["power", ["resistance", "charge", "time"], "average-current > resistor-power", 0],
+    ["velocity", ["power", "time", "mass"], "average-power > kinetic-energy", 0],
+    ["heat", ["current", "resistance", "time"], "resistor-power > average-power", 0],
+  ] as const) {
+    const [first] = pairsFor(want, [...have]);
+    assert.equal(first && ids(first), pair, want);
+    assert.equal(first.needs, needs, pair);
+  }
+});
+
+test("two equations are not offered where one does it all, or with nothing at hand", () => {
+  assert.deepEqual(pairsFor("velocity", ["energy", "mass"]), []);
+  assert.deepEqual(pairsFor("force", ["mass", "acceleration"]), []);
+  assert.deepEqual(pairsFor("time", []), []);
+  const query = { have: [termOf("mass", d)!], near: true };
+  assert.deepEqual(f.pairs(query, f.find(query)), []);
+});
+
+test("every pair holds together: the calculator gives both answers, and it beats the single equations", () => {
+  let seen = 0;
+  const common = ["time", "velocity", "force", "energy", "power", "pressure", "temperature", "mass", "current"];
+  for (const want of common) for (const a of common) for (const b of ["heat", "distance", "density", "electric-potential", "area"]) for (const near of [true, false]) {
+    if (a === want) continue;
+    const query = { want: termOf(want, d), have: [termOf(a, d)!, termOf(b, d)!], near }, hits = f.find(query), list = f.pairs(query, hits);
+    const singles = hits.filter((h) => h.group !== "novalue" && h.exact), used = Math.max(0, ...singles.map((h) => h.used.length));
+    assert.ok(list.length <= 6);
+    for (const p of list) {
+      seen++;
+      const label = `${want} from ${a}, ${b}: ${ids(p)}`;
+      const A = d.entries[p.then.n].symbols, B = d.entries[p.first.n].symbols;
+      for (const h of [p.first, p.then]) {
+        const e = ENTRIES[h.n], name = d.entries[h.n].symbols[h.finds[0]][4];
+        assert.equal(e.form, "calculable", label);
+        assert.ok(solvableOf(data, e).includes(name), `${label}: ${name}`);
+      }
+      // What is handed on is the same quantity, or one that counts as near.
+      const [made, taken] = [B[p.first.finds[0]][1], A[p.then.from!][1]].map((i) => d.quantities[i].id);
+      assert.ok(made === taken || (near && NEAR[taken]?.includes(made)), `${label}: ${made} for ${taken}`);
+      assert.ok(!p.then.needs.includes(p.then.from!) && !p.then.used.some((u) => u.symbol === p.then.from), label);
+      assert.ok(p.needs <= 2 && p.needs <= p.first.needs.length + p.then.needs.length, label);
+      assert.ok(new Set([...p.first.used, ...p.then.used].map((u) => u.have)).size >= used, label);
+    }
+  }
+  assert.ok(seen > 100, `${seen} pairs looked at`);
 });
