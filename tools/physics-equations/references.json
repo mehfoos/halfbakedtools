@@ -4605,6 +4605,1298 @@
           "pending": true
         }
       ]
+    },
+    {
+      "id": "elter-rfp",
+      "pre": "Z. Elter, E. Branger and M. Preston,",
+      "title": "Reaktorfysik med python",
+      "style": "italic",
+      "post": "Uppsala University, in Swedish, source files at version 6b84333, 2021.",
+      "url": "https://github.com/ezsolti/RFP",
+      "licence": "MIT",
+      "usedFor": "Flux, cross-sections and reaction rates",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "elter-rfp_6b84333.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "slaybaugh-ne250",
+      "pre": "R. Slaybaugh,",
+      "title": "NE 250: Nuclear Reactor Theory",
+      "style": "italic",
+      "post": "lesson files, University of California, Berkeley, source files at version 3f936a9, 2017.",
+      "url": "https://github.com/rachelslaybaugh/NE250",
+      "licence": "CC BY (version 3.0)",
+      "usedFor": "Reactor periods and multiplication",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "slaybaugh-ne250_3f936a9.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "slaybaugh-ne155",
+      "pre": "R. Slaybaugh,",
+      "title": "NE 155: Introduction to Numerical Simulations in Radiation Transport",
+      "style": "italic",
+      "post": "lesson files, University of California, Berkeley, source files at version 5a08229, 2021.",
+      "url": "https://github.com/rachelslaybaugh/NE155",
+      "licence": "CC BY (version 3.0)",
+      "usedFor": "Second source: reactivity",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "slaybaugh-ne155_5a08229.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "li-nuclear",
+      "pre": "L. Li,",
+      "title": "Nuclear physics notes",
+      "style": "italic",
+      "post": "notes on MIT's courses 22.101, 22.106 and 22.211, source files at version ca7fff1, 2016.",
+      "url": "https://github.com/lilulu/nuclear-physics-notes",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "Second source: neutrons, reactions and the mass of nuclei",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "li-nuclear_ca7fff1.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "englebert-reactors",
+      "pre": "N. Englebert,",
+      "title": "Physique des réacteurs nucléaires",
+      "style": "italic",
+      "post": "Ecole polytechnique de Bruxelles, in French, source files at version b082a29, 2023.",
+      "url": "https://github.com/nenglebert/Syntheses/tree/master/IRCI4-PHYS/Physique%20des%20r%C3%A9acteurs%20nucl%C3%A9aires",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Neutrons and nuclear reactors",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "englebert-syntheses_b082a29.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "englebert-metrology",
+      "pre": "N. Englebert,",
+      "title": "Métrologie nucléaire",
+      "style": "italic",
+      "post": "Ecole polytechnique de Bruxelles, in French, source files at version b082a29, 2023.",
+      "url": "https://github.com/nenglebert/Syntheses/tree/master/IRCI4-PHYS/M%C3%A9trologie%20nucl%C3%A9aire",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Radiation passing through matter",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "englebert-syntheses_b082a29.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "englebert-nuclear",
+      "pre": "N. Englebert,",
+      "title": "Physique nucléaire",
+      "style": "italic",
+      "post": "Ecole polytechnique de Bruxelles, in French, source files at version b082a29, 2023.",
+      "url": "https://github.com/nenglebert/Syntheses/tree/master/IRCI4-PHYS/Physique%20nucl%C3%A9aire",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Second source: decay of nuclei",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "englebert-syntheses_b082a29.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-nuclear",
+      "pre": "W. Seago,",
+      "title": "Nuclear Physics",
+      "style": "italic",
+      "post": "notes of lectures at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-4/Relativity-Nuclear-and-Particle-Physics/Nuclear-Physics",
+      "licence": "GPL-3.0",
+      "usedFor": "Nuclear forces and reactions",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-particle",
+      "pre": "W. Seago,",
+      "title": "Particle Physics",
+      "style": "italic",
+      "post": "notes of lectures at the University of Edinburgh (fourth year), source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-4/Relativity-Nuclear-and-Particle-Physics/Particle-Physics",
+      "licence": "GPL-3.0",
+      "usedFor": "Energy and lifetime of particles, neutrinos",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-qt",
+      "pre": "W. Seago,",
+      "title": "Quantum Theory",
+      "style": "italic",
+      "post": "notes of lectures at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-4/Quantum-Theory",
+      "licence": "GPL-3.0",
+      "usedFor": "The rate of quantum jumps, relativistic waves",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-pp5",
+      "pre": "W. Seago,",
+      "title": "Particle Physics",
+      "style": "italic",
+      "post": "notes of lectures at the University of Edinburgh (fifth year), source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-5/Particle-Physics",
+      "licence": "GPL-3.0",
+      "usedFor": "Collisions of particles",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-qft",
+      "pre": "W. Seago,",
+      "title": "Quantum Field Theory",
+      "style": "italic",
+      "post": "notes of lectures at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-5/Quantum-Field-Theory",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: collisions of particles",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tissino-heea",
+      "pre": "J. Tissino,",
+      "title": "High Energy Experimental Astroparticle Physics",
+      "style": "italic",
+      "post": "notes of lectures, source files at version 9ded82a, 2022.",
+      "url": "https://github.com/jacopok/notes/tree/master/phd_courses/experimental_high_energy_astroparticle",
+      "licence": "Apache-2.0",
+      "usedFor": "Second source: radiation from slowed electrons",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tissino-heea_9ded82a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tissino-tp",
+      "pre": "J. Tissino,",
+      "title": "Theoretical Physics",
+      "style": "italic",
+      "post": "notes of lectures at the University of Padua, source files at version 9ded82a, 2022.",
+      "url": "https://github.com/jacopok/notes/tree/master/ap_second_semester/theoretical_physics",
+      "licence": "Apache-2.0",
+      "usedFor": "Second source: relativistic waves",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tissino-tp_9ded82a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "schaefer-qcd",
+      "pre": "T. Schäfer,",
+      "title": "Quantum Chromodynamics",
+      "style": "italic",
+      "post": "chapter 2 of a volume of Lecture Notes in Physics, source files at version 4048374, 2020.",
+      "url": "https://github.com/ManyBodyPhysics/LectureNotesPhysics",
+      "licence": "CC0 1.0",
+      "usedFor": "Second source: the strong force",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "schaefer-qcd_4048374.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "georges",
+      "pre": "C. Hernalsteens, R. Tesse, E. Gnacadja, E. Ramoisiaux and M. Vanwelde,",
+      "title": "Georges, a program for beam transport",
+      "style": "italic",
+      "post": "version 2024.1, source files at version ef856b6, 2024.",
+      "url": "https://github.com/ULB-Metronu/georges",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: radiation length",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "georges_ef856b6.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "sympy-1-5-1",
+      "pre": "SymPy Development Team,",
+      "title": "SymPy, module physics.hydrogen",
+      "style": "italic",
+      "post": "version 1.5.1, source files at version 70381f2, 2019.",
+      "url": "https://github.com/sympy/sympy/tree/sympy-1.5.1",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: energy levels of hydrogen with relativity",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "sympy-1-5-1_70381f2.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "openmc-0-13",
+      "pre": "OpenMC contributors (Massachusetts Institute of Technology and UChicago Argonne LLC),",
+      "title": "OpenMC, Theory and Methodology",
+      "style": "italic",
+      "post": "version 0.13.0, source files at version cff247e, 2022.",
+      "url": "https://github.com/openmc-dev/openmc/tree/v0.13.0",
+      "licence": "MIT",
+      "usedFor": "Second source: scattered photons and fuel burn-up",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "openmc-0-13_cff247e.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "radioactivedecay",
+      "pre": "A. Malins and T. Lemoine,",
+      "title": "radioactivedecay, a program for radioactive decay",
+      "style": "italic",
+      "post": "the paper that describes it, source files at version 95f428c, 2025.",
+      "url": "https://github.com/radioactivedecay/radioactivedecay",
+      "licence": "MIT",
+      "usedFor": "Second source: chains of decays",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "radioactivedecay_95f428c.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "loiseau-nonlinear",
+      "pre": "J.-C. Loiseau,",
+      "title": "Nonlinear Physics",
+      "style": "italic",
+      "post": "Arts et Métiers, Paris, source files at version f761041, 2022.",
+      "url": "https://github.com/loiseaujc/Teaching",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Non-linear motion and chaos",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "loiseau-nonlinear_f761041.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "bienstman-math",
+      "pre": "P. Bienstman,",
+      "title": "Mathematics for Photonics",
+      "style": "italic",
+      "post": "Ghent University, source files at version b64c3ed, 2026.",
+      "url": "https://github.com/pbienst/active-math",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Lorenz's equations and maps",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "bienstman-math_b64c3ed.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "vidale-mtmw14",
+      "pre": "P. L. Vidale,",
+      "title": "MTMW14, Numerical Modelling of the Atmosphere and Ocean",
+      "style": "italic",
+      "post": "University of Reading, source files at version 35c6e8e, 2026.",
+      "url": "https://github.com/pierluigividale/MTMW14",
+      "licence": "GPL-3.0",
+      "usedFor": "Lorenz's equations and waves in the ocean",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "vidale-mtmw14_35c6e8e.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "stewart-ocean",
+      "pre": "R. H. Stewart,",
+      "title": "Introduction to Physical Oceanography",
+      "style": "italic",
+      "post": "open-source edition, source files at version 41e3895, 2023.",
+      "url": "https://github.com/introocean/introocean-en",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Waves and currents in the ocean",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "stewart-ocean_41e3895.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "zanotti-climate",
+      "pre": "N. Zanotti,",
+      "title": "Climate Modelling",
+      "style": "italic",
+      "post": "lecture notes, source files at version 8286bc4, 2024.",
+      "url": "https://github.com/niccolozanotti/climate-modeling",
+      "licence": "MIT",
+      "usedFor": "Winds and currents",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "zanotti-climate_8286bc4.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mortensen-shenfun",
+      "pre": "M. Mortensen et al.,",
+      "title": "shenfun, a program for solving differential equations",
+      "style": "italic",
+      "post": "documentation, source files at version de14a76, 2026.",
+      "url": "https://github.com/spectralDNS/shenfun",
+      "licence": "BSD-2-Clause",
+      "usedFor": "Second source: solitons and heated fluids",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "mortensen-shenfun_de14a76.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "datseris-dynamical-systems",
+      "pre": "G. Datseris et al.,",
+      "title": "PredefinedDynamicalSystems.jl",
+      "style": "italic",
+      "post": "program and its documentation, source files at version a97a755, 2026.",
+      "url": "https://github.com/JuliaDynamics/PredefinedDynamicalSystems.jl",
+      "licence": "MIT",
+      "usedFor": "Second source: non-linear oscillators",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "datseris-dynamical-systems_a97a755.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "datseris-chaostools",
+      "pre": "G. Datseris et al.,",
+      "title": "ChaosTools.jl",
+      "style": "italic",
+      "post": "program and its documentation, source files at version f8c0eef, 2026.",
+      "url": "https://github.com/JuliaDynamics/ChaosTools.jl",
+      "licence": "MIT",
+      "usedFor": "Second source: Lorenz's equations",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "datseris-chaostools_f8c0eef.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "datseris-fractal-dimensions",
+      "pre": "G. Datseris et al.,",
+      "title": "FractalDimensions.jl",
+      "style": "italic",
+      "post": "program and its documentation, source files at version 08d931a, 2026.",
+      "url": "https://github.com/JuliaDynamics/FractalDimensions.jl",
+      "licence": "MIT",
+      "usedFor": "Second source: fractal dimension",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "datseris-fractal-dimensions_08d931a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "constantinou-geophysicalflows",
+      "pre": "N. C. Constantinou et al.,",
+      "title": "GeophysicalFlows.jl",
+      "style": "italic",
+      "post": "program and its documentation, source files at version 860674a, 2026.",
+      "url": "https://github.com/FourierFlows/GeophysicalFlows.jl",
+      "licence": "MIT",
+      "usedFor": "Second source: Rossby waves",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "constantinou-geophysicalflows_860674a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "openfoam",
+      "pre": "The OpenFOAM Foundation,",
+      "title": "OpenFOAM",
+      "style": "italic",
+      "post": "development version, source files at version 419f43d, 2026.",
+      "url": "https://github.com/OpenFOAM/OpenFOAM-dev",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: added mass",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "openfoam_419f43d.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-fluids",
+      "pre": "W. Seago,",
+      "title": "Fluid Mechanics",
+      "style": "italic",
+      "post": "notes of lectures at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: Strouhal number",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "leoni-kinetics",
+      "pre": "L. Leoni,",
+      "title": "Microscopic Kinetics and Thermodynamics",
+      "style": "italic",
+      "post": "notes of the course, source files at version 3373eae, 2022.",
+      "url": "https://github.com/Luca-Leoni/Microscopic-Kinetics",
+      "licence": "CC0",
+      "usedFor": "Thermoelectric effects",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "leoni-kinetics_3373eae.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "menke-thesis",
+      "pre": "T. Menke,",
+      "title": "Molecular Doping of Organic Semiconductors: A Conductivity and Seebeck Study",
+      "style": "italic",
+      "post": "thesis, TU Dresden, source files at version 1fcf72f, 2013.",
+      "url": "https://github.com/entorb/dissertation",
+      "licence": "GPL-3.0",
+      "usedFor": "Thermoelectric effects",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "menke-thesis_1fcf72f.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "knoop-thesis",
+      "pre": "F. Knoop,",
+      "title": "Heat transport in strongly anharmonic solids from first principles",
+      "style": "italic",
+      "post": "thesis, source files at version 79b8ee7, 2023.",
+      "url": "https://github.com/flokno/thesis_phd",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: thermoelectric figure of merit",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "knoop-thesis_79b8ee7.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "openfem",
+      "pre": "INRIA and SDTools (E. Balmès et al.),",
+      "title": "OpenFEM, documentation",
+      "style": "italic",
+      "post": "source files at version c8d0e4a, 2026.",
+      "url": "https://github.com/SDTools-support/openfem",
+      "licence": "LGPL-2.1",
+      "usedFor": "Piezoelectric materials",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "openfem_c8d0e4a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tibercad",
+      "pre": "M. Auf der Maur et al.,",
+      "title": "tiberCAD, manual",
+      "style": "italic",
+      "post": "source files at version 6a142be, 2026.",
+      "url": "https://github.com/tiberlab/tibercad",
+      "licence": "LGPL-3.0, modules GPL-3.0",
+      "usedFor": "Second source: piezoelectric materials",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tibercad_6a142be.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "lamacraft-quantum-matter",
+      "pre": "A. Lamacraft,",
+      "title": "Theories of Quantum Matter",
+      "style": "italic",
+      "post": "University of Cambridge, source files at version 21a46b0, 2019.",
+      "url": "https://github.com/AustenLamacraft/Theories-of-Quantum-Matter",
+      "licence": "MIT",
+      "usedFor": "Superfluids",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "lamacraft-quantum-matter_21a46b0.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "berceanu-thesis",
+      "pre": "A. C. Berceanu,",
+      "title": "Scattering and topological properties of driven-dissipative quantum fluids",
+      "style": "italic",
+      "post": "thesis, source files at version af6fd5c, 2023.",
+      "url": "https://github.com/berceanu/thesis",
+      "licence": "MIT",
+      "usedFor": "Superfluids",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "berceanu-thesis_af6fd5c.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "schloss-thesis",
+      "pre": "J. Schloss,",
+      "title": "Massively parallel split-step Fourier techniques for simulating quantum systems on graphics processing units",
+      "style": "italic",
+      "post": "thesis, Okinawa Institute of Science and Technology, source files at version 0fdbfdc, 2020.",
+      "url": "https://github.com/leios/thesis",
+      "licence": "MIT",
+      "usedFor": "Superfluids",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "schloss-thesis_0fdbfdc.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "girardi-xeus-octave",
+      "pre": "G. Girardi,",
+      "title": "Microwave waveguide",
+      "style": "italic",
+      "post": "notebook of the program xeus-octave, source files at version 9301d86, 2023.",
+      "url": "https://github.com/jupyter-xeus/xeus-octave",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: speed of waves in a waveguide",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "girardi-xeus-octave_9301d86.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "eijkhout-hpc",
+      "pre": "V. Eijkhout,",
+      "title": "The Science of Computing",
+      "style": "italic",
+      "post": "volume 1 of The Art of HPC, source files at version 80ca87f, 2026.",
+      "url": "https://github.com/VictorEijkhout/TheArtOfHPC_vol1_scientificcomputing",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: steady points of maps",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "eijkhout-hpc_80ca87f.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cheung-ode",
+      "pre": "H. S. Cheung,",
+      "title": "MAT 292, Ordinary Differential Equations",
+      "style": "italic",
+      "post": "notes of lectures at the University of Toronto, source files at version 891cb5c, 2026.",
+      "url": "https://github.com/HaysonC/skulenotes",
+      "licence": "MIT",
+      "usedFor": "Second source: stability in two dimensions",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "cheung-ode_891cb5c.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "wilshaw-cambridge",
+      "pre": "S. Wilshaw,",
+      "title": "Differential Equations",
+      "style": "italic",
+      "post": "notes of lectures at the University of Cambridge, source files at version 4310817, 2026.",
+      "url": "https://github.com/zeramorphic/cambridge-maths-notes",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: the logistic map",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "wilshaw-cambridge_4310817.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "frajka-williams-ocean",
+      "pre": "E. Frajka-Williams,",
+      "title": "Regional Oceanography",
+      "style": "italic",
+      "post": "lecture notes, University of Hamburg, source files at version 0e025b7, 2024.",
+      "url": "https://github.com/ocean-uhh/regoz",
+      "licence": "MIT",
+      "usedFor": "Second source: wind and upwelling water",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "frajka-williams-ocean_0e025b7.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "hilditch-sawyer-eliassen",
+      "pre": "J. Hilditch,",
+      "title": "SawyerEliassenSolver.jl",
+      "style": "italic",
+      "post": "program and its documentation, source files at version db9cee2, 2025.",
+      "url": "https://github.com/Jamie-Hilditch/SawyerEliassenSolver.jl",
+      "licence": "MIT",
+      "usedFor": "Second source: thermal wind",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "hilditch-sawyer-eliassen_db9cee2.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "downey-vibration",
+      "pre": "Austin Downey and Laura Micheli,",
+      "title": "Vibration Mechanics: A Practical Introduction for Mechanical, Civil, and Aerospace Engineers",
+      "style": "italic",
+      "post": "source files at version b1b1439, 2026.",
+      "url": "https://github.com/austindowney/Vibration-Mechanics",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "Vibration of machines",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "downey-vibration_b1b1439.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ankarali-control",
+      "pre": "M. Mert Ankarali,",
+      "title": "EE302 Feedback Systems",
+      "style": "italic",
+      "post": "lecture notes, Middle East Technical University, source files at version 64b12ff, 2019.",
+      "url": "https://github.com/mertankarali/Lecture-Notes",
+      "licence": "MIT",
+      "usedFor": "Control",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "ankarali-control_64b12ff.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "veness-frc-controls",
+      "pre": "Tyler Veness,",
+      "title": "Controls Engineering in the FIRST Robotics Competition",
+      "style": "italic",
+      "post": "source files at version 5fff1db, 2026.",
+      "url": "https://github.com/calcmogul/controls-engineering-in-frc",
+      "licence": "CC BY-SA 4.0 (text), BSD-3-Clause (code)",
+      "usedFor": "Control",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "veness-frc-controls_5fff1db.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "neml",
+      "pre": "M. Messner and others, Argonne National Laboratory,",
+      "title": "NEML, documentation",
+      "style": "italic",
+      "post": "Argonne National Laboratory, source files at version 65ab2a6, 2025.",
+      "url": "https://github.com/Argonne-National-Laboratory/neml",
+      "licence": "MIT",
+      "usedFor": "Creep and other behaviour of hot metals",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "neml_65ab2a6.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "openhertz",
+      "pre": "Foad Sojoodi Farimani,",
+      "title": "OpenHertz, a program for Hertz's contact formulas",
+      "style": "italic",
+      "post": "source files at version ae84ba8, 2024.",
+      "url": "https://github.com/Foadsf/OpenHertz",
+      "licence": "GPL-3.0",
+      "usedFor": "Contact of round bodies",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "openhertz_ae84ba8.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tucker-fiber-tools",
+      "pre": "Charles L. Tucker III,",
+      "title": "Fiber Orientation Tools",
+      "style": "italic",
+      "post": "source files at version 266a6ee, 2022.",
+      "url": "https://github.com/charlestucker3/Fiber-Orientation-Tools",
+      "licence": "MIT",
+      "usedFor": "Materials with fibres",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "tucker-fiber-tools_266a6ee.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cheung-skulenotes",
+      "pre": "Hei Shing Cheung,",
+      "title": "MSE160 and CIV102",
+      "style": "italic",
+      "post": "notes of lectures at the University of Toronto, source files at version 891cb5c, 2025.",
+      "url": "https://github.com/HaysonC/skulenotes",
+      "licence": "MIT",
+      "usedFor": "Stress and strain",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "cheung-skulenotes_891cb5c.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pylife",
+      "pre": "J. Mueller, A. Maier and others, Bosch Research,",
+      "title": "pyLife, a program for the life of machine parts",
+      "style": "italic",
+      "post": "version 2.0.4, source files at version 8cc8a82, 2023.",
+      "url": "https://github.com/boschresearch/pylife",
+      "licence": "Apache-2.0",
+      "usedFor": "Fatigue, stress and strain",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "pylife_8cc8a82.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pyrato",
+      "pre": "Marco Berzborn and the pyfar developers,",
+      "title": "pyrato, a program for room acoustics",
+      "style": "italic",
+      "post": "version 1.1.0, source files at version 034c860, 2026.",
+      "url": "https://github.com/pyfar/pyrato",
+      "licence": "MIT",
+      "usedFor": "Sound in rooms",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "pyrato_034c860.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "python-acoustics",
+      "pre": "Python Acoustics (F. Rietdijk and contributors),",
+      "title": "python-acoustics, a program for acoustics",
+      "style": "italic",
+      "post": "source files at version 99d7920, 2023.",
+      "url": "https://github.com/python-acoustics/python-acoustics",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Sound in rooms and through walls",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "python-acoustics_99d7920.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "johnson-ee1",
+      "pre": "Don H. Johnson,",
+      "title": "Fundamentals of Electrical Engineering I",
+      "style": "italic",
+      "post": "source files at version 4af1d28, 2022.",
+      "url": "https://github.com/cnx-user-books/cnxbook-fundamentals-of-electrical-engineering-i",
+      "licence": "CC BY 1.0",
+      "usedFor": "Amplifiers, filters and signals",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "johnson-ee1_4af1d28.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "sharma-analog-electronics",
+      "pre": "Bijay Kumar Sharma,",
+      "title": "Lectures on Analog Electronics",
+      "style": "italic",
+      "post": "source files at version 03e0f71, 2022.",
+      "url": "https://github.com/cnx-user-books/cnxbook-lectures-on-analog-electronics",
+      "licence": "CC BY 4.0",
+      "usedFor": "Second source: amplifiers",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "sharma-analog-electronics_03e0f71.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "yang-a2physics",
+      "pre": "Yuhao Yang,",
+      "title": "A-level physics lecture notes",
+      "style": "italic",
+      "post": "source files at version 233c826, 2023.",
+      "url": "https://github.com/yuhao-yang-cy/a2physics",
+      "licence": "CC BY-NC 4.0",
+      "usedFor": "Amplifiers",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "yang-a2physics_233c826.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "vibration-toolbox",
+      "pre": "Joseph C. Slater and Raphael Timbó,",
+      "title": "The Vibration Toolbox",
+      "style": "italic",
+      "post": "source files at version 1bec7f1, 2021.",
+      "url": "https://github.com/vibrationtoolbox/vibration_toolbox",
+      "licence": "MIT",
+      "usedFor": "Second source: vibration of machines and bars",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "vibration-toolbox_1bec7f1.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "resonance-python",
+      "pre": "Jason K. Moore and Kenneth Lyons,",
+      "title": "Resonance: Learning Mechanical Vibration Engineering Through Computation",
+      "style": "italic",
+      "post": "source files at version f7f8550, 2020.",
+      "url": "https://github.com/moorepants/resonance",
+      "licence": "MIT",
+      "usedFor": "Second source: dying vibration",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "resonance-python_f7f8550.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "vaughan-vibrations",
+      "pre": "Joshua Vaughan,",
+      "title": "MCHE485: Mechanical Vibrations",
+      "style": "italic",
+      "post": "notebooks, University of Louisiana at Lafayette, source files at version 6c8e4f5, 2020.",
+      "url": "https://github.com/DocVaughan/MCHE485---Mechanical-Vibrations",
+      "licence": "CC BY-NC 4.0 (text), BSD-3-Clause (code)",
+      "usedFor": "Second source: vibration absorbers",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "vaughan-vibrations_6c8e4f5.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pyroomacoustics",
+      "pre": "R. Scheibler, E. Bezzam, I. Dokmanić and others,",
+      "title": "pyroomacoustics, a program for room acoustics",
+      "style": "italic",
+      "post": "version 0.7.3, source files at version 7f015ce, 2022.",
+      "url": "https://github.com/LCAV/pyroomacoustics",
+      "licence": "MIT",
+      "usedFor": "Second source: sound in rooms",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "pyroomacoustics_7f015ce.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "scheibler-auxiva-ipa",
+      "pre": "Robin Scheibler,",
+      "title": "Programs for the AuxIVA-IPA paper",
+      "style": "italic",
+      "post": "source files at version ec9d17c, 2021.",
+      "url": "https://github.com/fakufaku/auxiva-ipa",
+      "licence": "MIT",
+      "usedFor": "Second source: sound in rooms",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "scheibler-auxiva-ipa_ec9d17c.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pyva",
+      "pre": "Alexander Peiffer,",
+      "title": "pyva, a program for vibration and acoustics",
+      "style": "italic",
+      "post": "source files at version b66a321, 2026.",
+      "url": "https://github.com/minipief/pyva",
+      "licence": "MIT",
+      "usedFor": "Second source: sound through walls",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "pyva_b66a321.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "jobling-modern-control",
+      "pre": "Chris P. Jobling,",
+      "title": "EGLM03 Modern Control Systems",
+      "style": "italic",
+      "post": "course notebooks, source files at version 90734f4, 2023.",
+      "url": "https://github.com/cpjobling/eglm03-textbook",
+      "licence": "CC BY-SA 4.0",
+      "usedFor": "Second source: control",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "jobling-modern-control_90734f4.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "li-signals-control",
+      "pre": "Binghuan Li,",
+      "title": "Signals and Control",
+      "style": "italic",
+      "post": "notes and formula sheets, source files at version 941b1b6, 2026.",
+      "url": "https://github.com/binghuan-li/Notes-and-Formula-Sheets",
+      "licence": "CC BY-NC 4.0",
+      "usedFor": "Second source: control",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "li-signals-control_941b1b6.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "python-control",
+      "pre": "R. M. Murray and the python-control developers,",
+      "title": "Python Control Systems Library",
+      "style": "italic",
+      "post": "source files at version bfe9380, 2026.",
+      "url": "https://github.com/python-control/python-control",
+      "licence": "BSD-3-Clause",
+      "usedFor": "Second source: control",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "python-control_bfe9380.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "py-fatigue",
+      "pre": "P. D'Antuono and others, OWI-Lab,",
+      "title": "py-fatigue, a program for fatigue",
+      "style": "italic",
+      "post": "version 1.2.1, source files at version e14983f, 2025.",
+      "url": "https://github.com/OWI-Lab/py_fatigue",
+      "licence": "GPL-3.0",
+      "usedFor": "Second source: fatigue and cracks",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "py-fatigue_e14983f.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "distasio-thin-ply",
+      "pre": "Luca Di Stasio,",
+      "title": "Thin ply mechanics",
+      "style": "italic",
+      "post": "reports, source files at version 813bdee, 2021.",
+      "url": "https://github.com/LucaDiStasio/thinPlyMechanics",
+      "licence": "Apache-2.0",
+      "usedFor": "Second source: energy of a growing crack",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "distasio-thin-ply_813bdee.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "moose",
+      "pre": "Idaho National Laboratory,",
+      "title": "MOOSE, documentation",
+      "style": "italic",
+      "post": "version of 10 June 2022, source files at version 187bc10, 2022.",
+      "url": "https://github.com/idaholab/moose",
+      "licence": "LGPL-2.1",
+      "usedFor": "Second source: fracture, creep, wear and strength",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "moose_187bc10.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fatpack",
+      "pre": "Gunnstein T. Frøseth,",
+      "title": "fatpack, a program for fatigue",
+      "style": "italic",
+      "post": "source files at version 9acb351, 2026.",
+      "url": "https://github.com/Gunnstein/fatpack",
+      "licence": "ISC",
+      "usedFor": "Second source: fatigue",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "fatpack_9acb351.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "reliability-python",
+      "pre": "Matthew Reid,",
+      "title": "reliability, a program for reliability engineering",
+      "style": "italic",
+      "post": "source files at version 86c9330, 2025.",
+      "url": "https://github.com/MatthewReid854/reliability",
+      "licence": "LGPL-3.0",
+      "usedFor": "Second source: creep life and stress concentration",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "reliability-python_86c9330.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "lamprop",
+      "pre": "R. F. Smith,",
+      "title": "lamprop, a program for fibre reinforced materials",
+      "style": "italic",
+      "post": "source files at version ebf258e, 2026.",
+      "url": "https://github.com/rsmith-nl/lamprop",
+      "licence": "BSD-2-Clause",
+      "usedFor": "Second source: materials with fibres",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "lamprop_ebf258e.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ploss-tribology",
+      "pre": "Moritz Ploss,",
+      "title": "tribology, a program for contact and lubrication",
+      "style": "italic",
+      "post": "source files at version 09bf75d, 2019.",
+      "url": "https://github.com/moritzploss/tribology",
+      "licence": "MIT",
+      "usedFor": "Second source: contact of round bodies",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "ploss-tribology_09bf75d.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "python-mechanics",
+      "pre": "Tom Christiaens,",
+      "title": "python-mechanics, a program for strength of materials",
+      "style": "italic",
+      "post": "source files at version dfb7157, 2025.",
+      "url": "https://github.com/TomLXXVI/python-mechanics",
+      "licence": "MIT",
+      "usedFor": "Second source: pressure vessels, beams and safety",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "python-mechanics_dfb7157.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "englebert-acoustics",
+      "pre": "N. Englebert,",
+      "title": "Vibration & Acoustics",
+      "style": "italic",
+      "post": "Ecole polytechnique de Bruxelles, source files at version b082a29, 2023.",
+      "url": "https://github.com/nenglebert/Syntheses/tree/master/IRCI4-EM/Vibration%20%26%20Acoustics",
+      "licence": "CC BY-NC-SA 4.0",
+      "usedFor": "Second source: adding sound levels",
+      "accessed": "2026-12-23",
+      "ownerCopy": [
+        {
+          "file": "englebert-syntheses_b082a29.zip",
+          "pending": true
+        }
+      ]
     }
   ]
 }

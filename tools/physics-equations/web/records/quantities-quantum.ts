@@ -276,6 +276,7 @@ export const QUANTITIES_QUANTUM: Quantity[] = [
       { label: "Caesium-137", value: 30.2, unit: "y", ref: "openstax-up3", where: "Section 10.7, worked example \"What Mass of ¹³⁷Cs Escaped Chernobyl?\"" },
       { label: "Carbon-14", value: 5730, unit: "y", ref: "openstax-up3", where: "Section 10.1, table \"Common Isotopes\"" },
       { label: "Thorium-232", value: 1.39e10, unit: "y", ref: "openstax-up3", where: "Section 10.4, under \"Radioactive Decay Series\"" },
+      { label: "Xenon-135", value: 9.17, unit: "h", ref: "elter-rfp", where: "Chapter \"Time dependence in reactor physics\", \"Reactor poisoning: Xenon\"" },
     ],
   },
   {
@@ -287,6 +288,8 @@ export const QUANTITIES_QUANTUM: Quantity[] = [
       { label: "Neutron on its own", value: 920, unit: "s", ref: "openstax-up3", where: "Section 11.1, table \"Particles and their Properties\"" },
       { label: "Muon", value: 2.20e-6, unit: "s", ref: "openstax-up3", where: "Section 11.1, table \"Particles and their Properties\"" },
       { label: "Charged pion", value: 2.60e-8, unit: "s", ref: "openstax-up3", where: "Section 11.1, table \"Particles and their Properties\"" },
+      { label: "Particles that decay by the strong force, typical", value: 1e-23, unit: "s", ref: "seago-particle", where: "Chapter \"Tools of Particle Physics\", \"Particle Decays\"" },
+      { label: "A neutron in a reactor with slow neutrons, about", value: 0.0001, unit: "s", ref: "elter-rfp", where: "Chapter \"Time dependence in reactor physics\", \"Reactor with only prompt neutrons\"" },
     ],
   },
   {

@@ -519,3 +519,35 @@ the drawing of the Fick principle (20 and 15 mL in 100 mL of blood, 250 mL a min
 NIST's Fire Dynamics Simulator: free to use if its notice is kept. The rest: MIT, BSD, GPL or LGPL. No text, code or picture is copied.
 
 **Pages.** All 139 new pages and the new quantity pages, among 312 looked at by a script at 390 and 1280 px in headless Chromium: no error, nothing wider than the screen, 62 of 62 examples load and match.
+
+## The last gaps: reactors, chaos, vibration and control (23 Dec 2026)
+
+**Typing and second reading.** 137 new entries were typed by three AI models from Elter, Branger and Preston's course on reactor physics (Uppsala, in Swedish), MIT 22.101, the DOE handbook on nuclear physics, Loiseau's *Nonlinear Physics*, Stewart's *Introduction to
+Physical Oceanography*, Downey and Micheli's *Vibration Mechanics*, Morărescu's Cambridge notes, Ankarali's *Feedback Systems* and others. Three other AI models, which had not made them, read all of them and 8 restored entries against both sources and worked the
+formulas and examples out again. No wrong formula was found. Seven conditions or notes would have misled, and about 45 smaller points were made; all were corrected.
+
+**Entries that had been held.** 8 more now have a second source: safety factor, stress concentration, required section modulus, axial stress in a cylinder, power given to a load, directivity, and the phase and group velocity in a waveguide. A test in AeroSandbox for the
+cantilever with an even load was set aside, because it looks written by an AI model. **Still held, 34:** engineering 3 (cantilever with an even load, system curve, Brayton net work), mechanics 1, chemistry 2, living things 18, astronomy 5, relativity 2, electromagnetism 1
+(radiation resistance of a short dipole), and 2 of this batch (stiffness across the fibres of a composite, Friis' formula for noise).
+
+**Second sources that match only in part**, each with a note on its page: secular equilibrium and inertial period (in words), Yukawa potential (without its strength), threshold energy of a reaction, pair production, Mandelstam variables (equal masses), fuel burn-up, tuned
+absorber (a special case, with a misprint), Weibull, Archard's law, stress concentration, added mass of a sphere (the coefficient), the Korteweg-de Vries pair (program code), power given to a load, thermal wind (the other direction), Duffing.
+
+**Slips found in the sources,** none copied. Elter: a sign in (k∞ − 1)/L² and in one exp(−t/T), "84.4 cm" for cm⁻¹. Slaybaugh: ω₂ without its minus, ρ₀Λ for ρ₀λ. Li: ρ₀Λ for ρ₀λ, γ for λ in the xenon equation. Englebert: the Klein-Nishina formula lacks a square. Baldini:
+1/π for π in the oscillation length. Seago: ħ for ħ², 109.9 for 109.8, "6m² + 2m² = 4m²". Tissino: the radiation length in g/m², an equation of the running coupling. MIT 22.101, lecture 19: "α → 1" should be 0. DOE: ξ of water as 0.948 and 0.927. Loiseau: decay said to
+need f′ > 0, a sign in |z|²z, the van der Pol frequency. Beddard: 4.669301 for the Feigenbaum number. Cline: c for v. Hetland: the Ekman depth upside down. Klymak: indices in the Sverdrup balance, a sign in the thermal wind. Downey: 0.0879 for 0.0878. Morărescu: ζ = 0
+called critically damped. Vaughan: k₁/m₂ for k₁/m₁. Jobling: a wrong form of the steady error. Cheung: the Hall-Petch law without its root. Sharma: a step of 3.9 × 10⁻⁷. vibration_toolbox: r for r². OpenHertz: R/2 for crossed cylinders. pyroomacoustics 0.7.3: the sign
+of the air term. NEML: the stress called a time. Leoni: 87 for 86 in k_B/e.
+
+**Empirical laws.** Four more, 37 in all: the semi-empirical mass formula, the short formula for the radiation length, Hollomon's equation, the Larson-Miller parameter.
+
+**Drawings, 67** (31 moving). Made by three AI models and checked by three others that had not made them. No picture showed wrong physics; the dashed line beside the Lorenz curves, three labels and the wording of about 45 captions and descriptions were corrected. These values in
+drawings are not in a source on file: Δm² = 0.0025 eV² for the neutrino, the densities of lead (11.35 g/cm³) and iron (7.87 g/cm³), 2.65 million barns for xenon-135 (the source says 2 to 3 million), the exponent 0.906 of the Lorenz equations, and the drift of eddies at
+0.86 of the stream. The numbers of the six factors are an example. The proton's range is drawn with a round value for the mean energy of excitation and comes out about 4 % short. Tests compare the main numbers with the formulas.
+
+**Not checked.** No reactor physicist, control engineer, oceanographer or other person has checked these entries or drawings. The entries on reactors are for learning and must not be used to design or run anything.
+
+**Terms.** Read before use; each is in `references.json`. All are open: CC0, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA, MIT, BSD, ISC, Apache, GPL, LGPL, or US government releases. Sources without a licence, with other restrictions, or with signs of AI-written text or code were set
+aside. No text, code or picture is copied.
+
+**Pages.** All 145 new pages and the new quantity pages, among 369 looked at by a script at 390 and 1280 px in headless Chromium: no error, nothing wider than the screen, 66 of 66 examples load and match.

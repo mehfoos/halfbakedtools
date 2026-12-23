@@ -412,4 +412,28 @@ export const VESSELS_COLUMNS: Entry[] = [
     checks: { reread: REREAD_3 },
     source: { ...S152, eq: "15.3" },
   },
+  {
+    id: "axial-stress-cylinder", name: "Axial stress in a cylindrical vessel", aka: ["longitudinal stress in a pressure vessel"], kind: "derived", form: "calculable",
+    subject: "engineering", topic: "vessels-columns", level: 1,
+    formula: "sigma_A = P*r_i/(2*t)",
+    statement: "The pressure on the ends of a closed cylinder stretches its wall along its length. This stress is half as large as the hoop stress around the cylinder.",
+    symbols: {
+      sigma_A: { q: "stress", meaning: "axial stress: the stress in the wall along the length of the cylinder", min: 0, unit: "MPa" },
+      P: { q: "pressure", meaning: PRESSURE, min: 0, unit: "MPa" },
+      r_i: { q: "length", meaning: RI, min: 0, exclusiveMin: true },
+      t: { q: "length", meaning: WALL, min: 0, exclusiveMin: true, unit: "mm" },
+    },
+    constants: [],
+    assumptions: [THIN, EVEN_WALL, GAUGE, "The cylinder has closed ends, so the pressure pushes on them along its length."],
+    from: [
+      { id: "pressure", how: "On a cut straight across the cylinder, the fluid pushes on a circle of area πrᵢ² with a force equal to pressure times area." },
+      { id: "tensile-stress", how: "The cut wall, a ring with the area 2πrᵢt, holds this force with the stress σ_A. Setting the two forces equal gives the formula." },
+    ],
+    example: {
+      title: "Welded vessel with a pressure of 5 MPa", where: "Section 13.1, Example 13.2",
+      given: { P: [5, "MPa"], r_i: [0.71, "m"], t: [0.04, "m"] }, find: "sigma_A", answer: [44.4, "MPa"], sig: 3,
+    },
+    checks: { reread: REREAD_3 },
+    source: { ...S131, eq: "13.1" },
+  },
 ];

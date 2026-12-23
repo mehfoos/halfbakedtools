@@ -14,6 +14,8 @@ export const QUANTITIES_FORCES: Quantity[] = [
       { label: "Venus, one orbit of the Sun", value: 224.7, unit: "d", ref: "weber-orbital", where: "Interplanetary Transfer Phasing, section \"Example: Neptune–Venus Hohmann Transfer\" (in its program)" },
       { label: "Neptune, one orbit of the Sun", value: 60910.25, unit: "d", ref: "weber-orbital", where: "Interplanetary Transfer Phasing, section \"Example: Neptune–Venus Hohmann Transfer\" (in its program)" },
       { label: "Innermost stable orbit of a black hole of 15 Suns", value: 6.8, unit: "ms", ref: "gourgoulhon-bh", where: "file ges.tex, chapter on Schwarzschild geodesics, table with the LaTeX label t:ges:freq_ISCO" },
+      { label: "Inertial current at a latitude of 35°, one round", value: 20.87, unit: "h", ref: "stewart-ocean", where: "Section 9.1, Table 9.1, \"Inertial Oscillations\"" },
+      { label: "Inertial current at a latitude of 10°, one round", value: 68.93, unit: "h", ref: "stewart-ocean", where: "Section 9.1, Table 9.1, \"Inertial Oscillations\"" },
     ],
   },
   {

@@ -415,7 +415,7 @@ const bobbing: Picture = {
 export const INNER = { f: 0.1, omega: [0.9, 0.45] };
 export const innerAngle = (w: number): number => Math.acos(Math.sqrt((w * w - INNER.f ** 2) / (1 - INNER.f ** 2)));
 const inner: Picture = {
-  entries: ["internal-wave-dispersion"], title: "The direction of a wave inside the sea sets its rhythm", w: 360, h: 214, still: 0.5, loop: 6,
+  entries: ["internal-wave-dispersion", "internal-inertia-gravity-waves"], title: "The direction of a wave inside the sea sets its rhythm", w: 360, h: 214, still: 0.5, loop: 6,
   alt: "Two windows deep inside the sea, with nearly level lines of equal density that ripple. Slanted crests move across. On the left they are steep and pass quickly. On the right they lie flatter and pass half as often.",
   caption: "The thin lines join water of equal density, which would be level at rest. The dashed crests move at the angle θ to the horizontal, and the water swings along them. The steeper the crests, the faster it swings, up to the frequency N. The distance between the crests makes no difference. The waves are small, drawn larger here, and f is a tenth of N.",
   draw(t) {

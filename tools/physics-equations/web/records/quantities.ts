@@ -59,6 +59,7 @@ export const QUANTITIES: Quantity[] = [
       { label: "Signals along nerve fibres in the limbs", value: 100, unit: "m/s", ref: "messina-biophysics", where: "Topic 11, Neural Conduction, \"Neurobiology Review\"" },
       { label: "Fastest type A nerve fibres, up to", value: 120, unit: "m/s", ref: "barlow-part-one", where: "Cellular, Excitable Cells, \"Classification of Nerve Fibres\"" },
       { label: "Type B nerve fibres, at least", value: 4, unit: "m/s", ref: "barlow-part-one", where: "Cellular, Excitable Cells, \"Classification of Nerve Fibres\"" },
+      { label: "Wave on the border between warm and cold water at the equator", value: 2.1, unit: "m/s", ref: "stewart-ocean", where: "Section 14.2, after equation 14.2" },
     ],
   },
   {

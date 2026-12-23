@@ -12,6 +12,8 @@ export const QUANTITIES_FRAMES: Quantity[] = [
       { label: "Typical in atomic physics", value: 1e-20, unit: "m^2", ref: "cline-variational", where: "Section 11.12, text after equation 11.138 (\"typical\")" },
       { label: "Typical in astrophysics", value: 1e14, unit: "m^2", ref: "cline-variational", where: "Section 11.12, text after equation 11.138 (\"typical\")" },
       { label: "One free electron, for scattering light (Thomson)", value: 6.65e-29, unit: "m^2", ref: "brown-stars", where: "Chapter \"Edge of Darkness\", in the text" },
+      { label: "Iron, absorbing slow neutrons", value: 2.56e-24, unit: "cm^2", ref: "doe-1019", where: "Module 2, worked example 1 on macroscopic cross-sections (page 11)" },
+      { label: "Xenon-135, absorbing slow neutrons", value: 2.7e-18, unit: "cm^2", ref: "englebert-reactors", where: "Chapter 6, \"Empoisonnement au xénon\"" },
     ],
   },
   {
@@ -40,7 +42,9 @@ export const QUANTITIES_FRAMES: Quantity[] = [
     plain: "How many particles of a beam cross each square metre in each second.",
     aka: ["beam intensity in particles"],
     otherSymbols: [],
-    refValues: [],
+    refValues: [
+      { label: "Neutrons in a normal power reactor, about", value: 10000000000000.0, unit: "1/cm^2/s", ref: "elter-rfp", where: "Chapter \"Time dependence in reactor physics\", \"Reactor poisoning: Xenon\"" },
+    ],
   },
   {
     id: "areal-number-density", name: "Number per unit area", symbol: "eta", si: "1/m^2", units: ["1/m^2", "1/cm^2"],

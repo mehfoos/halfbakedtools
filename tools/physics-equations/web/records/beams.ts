@@ -528,4 +528,31 @@ export const BEAMS: Entry[] = [
     source: { ...APP_B1, eq: "not numbered" },
     checks: { reread: REREAD_3 },
   },
+  {
+    id: "section-modulus-required", name: "Section modulus a beam needs", aka: ["minimum required section modulus"], kind: "derived", form: "calculable",
+    subject: "engineering", topic: "beams", level: 1,
+    formula: "S_min = abs(M_max)/sigma_allow",
+    statement: "This is the smallest section modulus that keeps the bending stress within the allowed stress. It is used to choose the size of a beam.",
+    symbols: {
+      S_min: { q: "section-modulus", meaning: "smallest section modulus that is enough for the bending moment", min: 0 },
+      M_max: { q: "torque", meaning: "bending moment at the place along the beam where its size is greatest", unit: "kN*m" },
+      sigma_allow: { q: "stress", meaning: "greatest stress that is allowed in the material", min: 0, exclusiveMin: true, unit: "MPa" },
+    },
+    constants: [],
+    assumptions: [
+      "The allowed stress is the same for stretching and for squeezing.",
+      "Only the bending stress is considered here. The shear stress and the deflection need checks of their own.",
+      "The bending stress follows the flexure formula, with its conditions.",
+    ],
+    from: [
+      { id: "maximum-bending-stress", how: "The greatest bending stress is set equal to the allowed stress, at the place where the bending moment is greatest." },
+      { id: "section-modulus", how: "The second moment of area and the distance c appear only as the ratio I/c, which is the section modulus." },
+    ],
+    example: {
+      title: "Section modulus needed for a timber beam", where: "Section 9.2, Example 9.5",
+      given: { M_max: [187.5, "kN*m"], sigma_allow: [12, "MPa"] }, find: "S_min", answer: [0.015625, "m^3"], sig: 5,
+    },
+    checks: { reread: REREAD_3 },
+    source: { ...S92, eq: "9.4" },
+  },
 ];

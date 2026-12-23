@@ -5,7 +5,9 @@ export const QUANTITIES_FLUID_DYNAMICS: Quantity[] = [
   {
     id: "circulation", name: "Circulation", symbol: "Gamma", si: "m^2/s", units: ["m^2/s"],
     plain: "How much a fluid flows round a closed curve: the part of the velocity that points along the curve, added up once round it.",
-    aka: [], otherSymbols: [], refValues: [],
+    aka: [], otherSymbols: [], refValues: [
+      { label: "One quantum of circulation in a superfluid, h/m", value: 9.97e-08, unit: "m^2/s", ref: "berceanu-thesis", where: "Ultracold atomic gases, after equation \"feynman\" (printed as 0.997 × 10⁻³ cm²/s)" },
+    ],
   },
   {
     id: "vorticity", name: "Vorticity", symbol: "omega", si: "1/s", units: ["1/s"],

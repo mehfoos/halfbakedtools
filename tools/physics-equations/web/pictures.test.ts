@@ -18,6 +18,9 @@ import * as gr from "./pictures/gravity.ts";
 import * as fl from "./pictures/flow.ts";
 import * as rn from "./pictures/random.ts";
 import * as gw from "./pictures/guided.ts";
+import * as rx from "./pictures/reactors.ts";
+import * as ch from "./pictures/chaos.ts";
+import * as mc from "./pictures/machines.ts";
 import * as bm from "./pictures/beams.ts";
 import * as sl from "./pictures/solids.ts";
 import * as flow from "./pictures/flow-heat.ts";
@@ -452,4 +455,69 @@ test("the drawings of flow, waves, machines and vessels follow their formulas", 
   near(fl.GEARS.teethB / fl.GEARS.teethA, fl.GEARS.rB / fl.GEARS.rA); near(fl.VESSEL.hoop / fl.VESSEL.sphere, 2);
   let f = 0, moment = 0; for (let i = 0; i < 3000; i++) { const y = 50 + (i + 0.5) / 20; f += y; moment += y * y; } near(fl.gatePress, moment / f, 1e-5);
   near(1 - fl.braytonHeat.out / fl.braytonHeat.in, 1 - fl.BRAYTON.PR ** (-0.4 / 1.4)); near(fl.bloodFlow, 5);
+});
+test("the drawings of nuclei and reactors follow their formulas", () => {
+  for (const A of [40, 120, 240]) { const Z = rx.bestZ(A), at = (z: number): number => (rx.DROP.C * z * z) / A ** (4 / 3) + (rx.DROP.A * (A - 2 * z) ** 2) / (A * A); assert.ok(at(Z) < at(Z + 0.1) && at(Z) < at(Z - 0.1)); }
+  let top = 20; for (let A = 20; A < 250; A++) if (rx.costs(A).left > rx.costs(top).left) top = A; assert.ok(Math.abs(top - 60) < 6);
+  { const { P, D } = rx.CHAINS[0]!, t = rx.peakTime(P, D); near(P * Math.exp(-P * t), D * rx.daughters(P, D, t)); } // as many made as lost
+  { const { P, D, end } = rx.CHAINS[1]!; near((D * rx.daughters(P, D, end)) / (P * Math.exp(-P * end)), 1, 0.01); }
+  near(rx.peak(0.5, 1), 0.5); near(rx.kleinNishina(0.3, 0), 1); near(rx.kleinNishina(1e-9, Math.PI / 2), 0.5); near(rx.compton(1, Math.PI / 2), 0.5);
+  near(rx.pairThreshold(1), 4); near(rx.betaOf(938.272), Math.sqrt(3) / 2);
+  { const way = rx.track(); near(way.at(-1)!.T, rx.PROTON.stop, 1e-9); assert.ok(way.every((q, i) => !i || (q.x > way[i - 1]!.x && q.t > way[i - 1]!.t))); }
+  near(rx.radiationLength(rx.METALS[0]!), 0.56, 0.02); near(rx.radiationLength(rx.METALS[1]!), 1.76, 0.05); // cm
+  for (const deg of rx.CROSSINGS) { const { p, E } = rx.madeOf(deg); near(p * p + E * E, 4); }
+  near(rx.turned(45, 0.5), 1); near(rx.turned(15, 0.5), 0.25); near(rx.FLIGHTS.reduce((a, x) => a + x, 0) / rx.FLIGHTS.length, 1);
+  for (const { A } of rx.TARGETS) { const { neutron, nucleus } = rx.rebound(A); near(neutron + A * nucleus, 1); near(neutron ** 2 + A * nucleus ** 2, 1); near(neutron ** 2, rx.kept(A)); }
+  near(rx.hits(1), 18.2, 0.05); near(rx.decrement(12), 0.158, 1e-3); near(rx.CYCLE.epsilon * rx.CYCLE.P_FNL * rx.CYCLE.p * rx.CYCLE.P_TNL * rx.CYCLE.f * rx.CYCLE.eta, 1, 0.01);
+  for (const a of rx.SLABS) { let s = 0; for (let i = 0; i < 2000; i++) s += rx.slabFlux(((i + 0.5) / 2000) * a, a) / 2000; near(1 - s, rx.leaking(a), 1e-5); } // what is not absorbed leaves
+  near(rx.multiplies(rx.HALF[1]!), 1); near(rx.bessel0(2.405), 0, 1e-3);
+  { const [, best] = rx.HEIGHTS, V = (H: number): number => rx.radiusFor(H) ** 2 * H; assert.ok(V(best!) < V(best! * 1.02) && V(best!) < V(best! * 0.98)); }
+  for (const x of rx.XENON.x) near(rx.xenon(x) * (1 + 1 / x), 1);
+});
+test("the drawings of chaos and of large flows follow their formulas", () => {
+  for (const m of [0.3, 1]) { near(ch.saddleNode(m, Math.sqrt(m)), 0); near(ch.pitchfork(m, Math.sqrt(m)), 0); }
+  { const [saddle, spiral, out, centre] = [ch.PLANES[3]!, ch.PLANES[1]!, ch.PLANES[2]!, ch.PLANES[0]!]; assert.ok(ch.det(saddle.A) < 0 && ch.trace(spiral.A) < 0 && ch.trace(out.A) > 0 && ch.trace(centre.A) ** 2 > 4 * ch.det(centre.A)); }
+  near(ch.swing(ch.HOPF.mu, 0.1, 200), Math.sqrt(ch.HOPF.mu)); near(ch.swing(ch.HOPF.mu, 0.1, 0), 0.1);
+  for (const x0 of ch.POL.starts) near(Math.max(...ch.pol(x0).slice(-400).map(([x]) => Math.abs(x!))), 2, 0.05);
+  for (const A of [0.5, 1.2]) for (const w of ch.swingAt(A)) if (w) near(((1 + 0.75 * ch.DUFF.eps * A * A - w * w) ** 2 + (ch.DUFF.delta * w) ** 2) * A * A, ch.DUFF.gamma ** 2, 1e-9);
+  { const [low, high] = ch.duffRuns().map((r) => Math.max(...r.map(Math.abs))); assert.ok(high! > 2 * low!); }
+  near(ch.stretched(ch.WIDE), 8 / 7, 1e-9); near((ch.WIDE * 180) / Math.PI, 81, 0.6); near(ch.stretched(Math.PI / 2), 1.18034, 1e-5);
+  near(ch.apart(0), ch.LORENZ.off, 1e-12); assert.ok(ch.apart(1800) > 1);
+  { const { x, y, z } = ch.steadyRoll(ch.LORENZ.rho); for (const v of ch.lorenz([x, y, z])) near(v, 0); }
+  for (const r of ch.MAPS) near(ch.logistic(r, ch.steady(r)), ch.steady(r));
+  for (const [i, r] of [2.9, 3.2, 3.5].entries()) assert.equal(new Set(ch.visited(r).map((x) => x.toFixed(6))).size, 2 ** i);
+  for (const [s, { D }] of ch.SHAPES.entries()) near(ch.boxes(s, 16).length / ch.boxes(s, 8).length, 2 ** D);
+  for (const { v } of ch.HUMPS) { const h = 0.01, u = (s: number): number => ch.soliton(v, s), s = 0.4; near(-v * u(s) + 3 * u(s) ** 2 + (u(s + h) - 2 * u(s) + u(s - h)) / h ** 2, 0, 1e-3); }
+  near(ch.shedding(12) / ch.shedding(24), 2); near(ch.slower, 0.2);
+  for (const s of [0.5, 2]) near((ch.settled(s + 1e-5) - ch.settled(s - 1e-5)) / 2e-5, -ch.jet(s), 1e-4);
+  near(ch.rossby(1), -0.5); assert.ok(Math.abs(ch.rossby(1.1)) < 0.5 && Math.abs(ch.rossby(0.9)) < 0.5);
+  near((ch.windPush(0.3 + 1e-6) - ch.windPush(0.3 - 1e-6)) / 2e-6, ch.windSlope(0.3), 1e-5);
+  for (const { lat, hours } of ch.SPIN) near(hours * Math.sin((lat * Math.PI) / 180), 11.967, 1e-6);
+  for (const x of [Math.sqrt(3) / 2, 0.8]) { const at = ch.ions(x).map((i) => i.at); for (let i = 0; i < 6; i++) near(Math.hypot(at[i]![0] - at[(i + 1) % 6]![0], at[i]![1] - at[(i + 1) % 6]![1]), 1); } // the rods keep their length
+  near(ch.middle(Math.sqrt(3) / 2, 1), 0); near(ch.pipeRoot, 0.6);
+  { let s = 0; for (let i = 0; i < 2000; i++) { const a = ((i + 0.5) / 2000) * Math.PI; s += (ch.directivity(a) * Math.sin(a) * Math.PI) / 2000 / 2; } near(s, 1, 1e-5); }
+});
+test("the drawings of vibration, control and fracture follow their formulas", () => {
+  for (const z of [0.1, 1, 2]) for (const s of [0.5, 3]) { const h = 1e-3, x = (q: number): number => mc.release(z, q); near((x(s + h) - 2 * x(s) + x(s - h)) / h ** 2 + (2 * z * (x(s + h) - x(s - h))) / (2 * h) + x(s), 0, 1e-5); }
+  near(mc.PEAKS.x[1]! / mc.PEAKS.x[0]!, 2 / 3); near((2 * Math.PI * mc.PEAKS_ZETA) / Math.sqrt(1 - mc.PEAKS_ZETA ** 2), Math.log(1.5));
+  near(mc.shaken(Math.SQRT2, 0.2).size, 1); near(mc.shaken(Math.SQRT2, 0.7).size, 1);
+  { const { m2, k2, small } = mc.ABSORBER; near(k2 / m2, 0.6); near(k2 * small, 1); } // the small spring takes the whole force
+  near(Math.cosh(mc.BEAM) * Math.cos(mc.BEAM), -1, 1e-2); near(mc.plucked(0), 0); near(mc.plucked(1), 1);
+  near(mc.hits(0.2).sabine / mc.hits(0.2).eyring, 1.116, 1e-3); near(mc.hits(0.5).sabine / mc.hits(0.5).eyring, 1.386, 1e-3);
+  near(mc.HALL.sum(50, 50), 53.0103, 1e-4); near(mc.HALL.direct(2), -6.0206, 1e-4);
+  for (const w of mc.WALLS) near(-20 * Math.log10(w.left), w.TL); near(mc.LAGS[1]!.lag, Math.PI / 4);
+  near(mc.STEP[0]!.over, 0.372, 1e-3); near(mc.STEP[1]!.over, 0.095, 1e-3); near(mc.STEP[0]!.settled / mc.STEP[1]!.settled, 2);
+  for (const { G, e, Y } of mc.LOOPS) { near(G * e, Y); near(1 - Y, e); }
+  { const { e, sum, slope } = mc.ERROR, h = 1e-5; for (const t of [0.3, 1.7]) { near((sum(t + h) - sum(t - h)) / (2 * h), e(t)); near((e(t + h) - e(t - h)) / (2 * h), slope(t)); } near(sum(0), 0); }
+  near(mc.OPEN.gain(mc.OPEN.unit), 0); near(mc.OPEN.phase(mc.OPEN.turned), -Math.PI);
+  for (const c of mc.CRACKS) near(c.G, c.K ** 2); near(mc.CRACKS[1]!.K / mc.CRACKS[0]!.K, Math.sqrt(mc.CRACKS[1]!.a / mc.CRACKS[0]!.a));
+  for (const g of mc.GOODMAN) near(g.swing / 0.8 + g.m, 1);
+  near(mc.LIFE.reduce((s, x) => s + x.N / x.Nf, 0), 1); for (const l of mc.LIFE) near(l.Nf * l.range ** 10, 1);
+  { const { at } = mc.CRACK, h = 1e-5, v = (u: number): number => (at(u + h) - at(u - h)) / (2 * h); near(at(0), 13); near(at(1), 65); near(v(0.8) / v(0.2), (at(0.8) / at(0.2)) ** 1.5, 1e-5); }
+  assert.deepEqual(mc.PIECES.map((p) => p.whole), [37, 7, 71]);
+  for (const d of mc.DRAWN) { near(d.l * d.area, 1); near(Math.log(1 + d.nominal), d.strain); }
+  for (const u of [0, 0.8, 2]) { const [a, b] = mc.onYield(u); near(a * a - a * b + b * b, 1); } near(mc.onYield((3 * Math.PI) / 4)[1], 1 / Math.sqrt(3));
+  near(mc.halpin(8), 2.4, 0.05); near(mc.halpin(1e9), 0.2 * 20 + 0.8, 1e-3);
+  near(mc.PRESSED[1]!.F / mc.PRESSED[0]!.F, (mc.PRESSED[1]!.a / mc.PRESSED[0]!.a) ** 3); near(mc.besideHole(1), 3); near(mc.CYLINDER.hoop / mc.CYLINDER.axial, 2);
+  near(-mc.LEVER.RfLeft / mc.LEVER.Rin, -2); near(1 + mc.LEVER.RfRight / mc.LEVER.R0, 3); near(mc.SAMPLES.few - mc.SAMPLES.cycles, mc.SAMPLES.alias);
 });

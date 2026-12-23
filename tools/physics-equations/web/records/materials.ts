@@ -355,4 +355,53 @@ export const MATERIALS: Entry[] = [
     checks: { reread: REREAD_3 },
     source: { ...S53, eq: "5.2" },
   },
+  {
+    id: "safety-factor", name: "Factor of safety", aka: ["safety factor", "allowable stress"], kind: "definition", form: "calculable",
+    subject: "engineering", topic: "materials", level: 1,
+    formula: "sigma_allow = sigma_fail/FS",
+    statement: "Engineers do not let a part reach the stress at which it fails. They divide that stress by a factor of safety, which leaves room for unexpected loads, wear and mistakes. The result is the largest stress they allow.",
+    symbols: {
+      sigma_allow: { q: "stress", meaning: "allowable stress: the largest stress permitted in the part", min: 0, unit: "MPa" },
+      sigma_fail: { q: "stress", meaning: "failure stress of the material: its yield stress or its ultimate stress, depending on the use", min: 0, unit: "MPa" },
+      FS: { q: "safety-factor", meaning: "factor of safety", min: 1, exclusiveMin: true },
+    },
+    constants: [],
+    assumptions: [
+      "The factor of safety is more than 1. Its value is chosen, and depends on the use, on what a failure would cause, and on the standards of the industry.",
+    ],
+    from: [],
+    example: {
+      title: "Steel wire 2 mm thick that holds a mass of 40 kg", where: "Section 4.8, Example 4.6",
+      given: { sigma_allow: [124.8, "MPa"], sigma_fail: [200, "MPa"] }, find: "FS", answer: [1.60, ""], sig: 3,
+      note: "The source puts the actual stress in the wire in the place of the allowable stress, and the yield strength in the place of the failure stress.",
+    },
+    checks: { reread: REREAD_3 },
+    source: { ...S48, eq: "4.9" },
+  },
+  {
+    id: "stress-concentration", name: "Stress concentration", aka: ["maximum stress at a hole or fillet"], kind: "definition", form: "calculable",
+    subject: "engineering", topic: "materials", level: 1,
+    formula: "sigma_max = K*sigma_avg",
+    statement: "Close to a hole or a sudden change in width, the stress in a bar is higher than the average. The stress concentration factor says how many times higher the highest stress is. This is where a part can start to fail.",
+    symbols: {
+      sigma_max: { q: "stress", meaning: "highest normal stress, close to the hole or the change in width", unit: "MPa" },
+      K: { q: "stress-concentration-factor", meaning: "stress concentration factor for this shape", min: 1 },
+      sigma_avg: { q: "stress", meaning: "average normal stress on the plane where it is largest: through the centre of the hole, or through the narrower part of the bar", unit: "MPa" },
+    },
+    constants: [],
+    assumptions: [
+      "The bar is loaded along its length.",
+      "The factor depends on the shape. It is read from a curve for that shape in a design handbook.",
+      "The average stress is worked out with the area that is left at the hole, or with the area of the narrower part.",
+    ],
+    from: [{ id: "tensile-stress", how: "The average stress is the load divided by the area of the cross-section, σ = N/A." }],
+    derivation: "The source says that a full model of these stresses is very complicated, and gives curves of K for holes and for fillets, which are rounded inner corners. For a hole, K depends on the diameter of the hole divided by the width of the bar. For a fillet, it depends on the radius of the corner and on the two widths.",
+    example: {
+      title: "Steel plate 100 mm wide with a 20 mm hole", where: "Section 5.2, Example 5.1",
+      given: { K: [2.525, ""], sigma_avg: [41.7, "MPa"] }, find: "sigma_max", answer: [105, "MPa"], sig: 3,
+      note: "The source reads K from its curve for a hole, at 20 mm/100 mm = 0.2.",
+    },
+    checks: { reread: REREAD_3 },
+    source: { ...S52, eq: "5.1" },
+  },
 ];

@@ -36,4 +36,8 @@ export const EMPIRICAL_LAWS: Record<string, Empirical> = {
   "sellmeier-equation": { ref: "optcom", where: "refractive_index/sellmeier.py, description of the class Sellmeier", text: "The second source calls it an empirical relationship. Its numbers are fitted to measurements of each material." },
   "virial-expansion": { ref: "pagano-statmech", where: "chapter 9", text: "A source says that it was first introduced as a formula to fit measurements." },
   "ficks-law": { ref: "hjorth-jensen-cqmech", where: "chapter 12, Diffusion Equation", text: "The source says that experiments strongly indicate it." },
+  "semi-empirical-mass-formula": { ref: "brown-stellar", where: "chapter Nuclear Physics, section The Nuclear Landscape", text: "Its five terms come from a simple picture of a drop, but the source takes their numbers from a fit to measured binding energies." },
+  "radiation-length-formula": { ref: "baldini-astropart", where: "chapter Passage of particles through matter, The radiation length", text: "The source calls it a popular parametrization: a short formula made to follow the exact values." },
+  "hollomon-equation": { ref: "cheung-skulenotes", where: "MSE160, Strain Hardening Equation", text: "The source says that the equation describes the measured curve empirically." },
+  "larson-miller-parameter": { ref: "neml", where: "documentation, Larson Miller correlations", text: "The source says that the constant C is fitted to data, and that such relations come from many creep tests." },
 };

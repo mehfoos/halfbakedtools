@@ -21,6 +21,7 @@ export const SUBJECTS: Subject[] = [
       { id: "central-forces", name: "Central forces and scattering" },
       { id: "moving-frames", name: "Rotating frames, rigid bodies and coupled oscillators" },
       { id: "analytical-mechanics", name: "Lagrangian and Hamiltonian mechanics" },
+      { id: "chaos", name: "Non-linear motion and chaos" },
     ],
   },
   {
@@ -75,6 +76,7 @@ export const SUBJECTS: Subject[] = [
       { id: "photons", name: "Photons and matter waves" },
       { id: "quantum-mechanics", name: "Quantum mechanics" },
       { id: "atoms", name: "Atoms" },
+      { id: "relativistic-quantum", name: "Relativistic quantum mechanics" },
     ],
   },
   {
@@ -89,6 +91,8 @@ export const SUBJECTS: Subject[] = [
     topics: [
       { id: "nuclei", name: "Nuclei and radioactivity" },
       { id: "particles", name: "Particles and accelerators" },
+      { id: "radiation-matter", name: "Radiation passing through matter" },
+      { id: "reactors", name: "Neutrons and nuclear reactors" },
     ],
   },
   {
@@ -141,6 +145,7 @@ export const SUBJECTS: Subject[] = [
       { id: "channels", name: "Open channels and groundwater" },
       { id: "heat-transfer", name: "Heat transfer" },
       { id: "engines", name: "Engines and turbines" },
+      { id: "vibration-control", name: "Vibration, sound in rooms and control" },
     ],
   },
 ];
