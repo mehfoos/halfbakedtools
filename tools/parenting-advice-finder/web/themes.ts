@@ -33,7 +33,7 @@ export const THEMES: { id: ThemeId; title: string; blurb: string }[] = [
   { id: "play", title: "Play and toys", blurb: "Simple play, safe toys and getting outdoors" },
   { id: "moving", title: "Tummy time and moving", blurb: "Tummy time, floor play and time in seats" },
   { id: "screens", title: "Screens", blurb: "Screens for babies, and your own phone" },
-  { id: "safety", title: "Keeping your baby safe", blurb: "Never shaking, getting help if you might lose control, safe toys and handling" },
+  { id: "safety", title: "Keeping your baby safe", blurb: "Never shaking, getting help if you might lose control, safe toys and handling, sun safety and first aid" },
   { id: "yourself", title: "Looking after yourself", blurb: "Rest, help from others, and how you are feeling" },
 ];
 /** The themes shown first on every age page, under "Overview"; the rest are under "Everyday advice". */

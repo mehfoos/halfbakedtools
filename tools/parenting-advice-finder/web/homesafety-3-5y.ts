@@ -30,7 +30,7 @@ export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
 export const BODIES: Body[] = [
-  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-baby-toddler-safety"] },
+  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-baby-toddler-safety", "nhs-safety-in-the-sun"] },
   { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-child-proof-home", "hse-poison-risks", "hse-preventing-falls", "hse-chemicals", "hse-water-home", "hse-water-outside", "hse-car-seats", "hse-my-child-2-5"] },
   { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-home-safety", "aap-forward-facing-seats", "aap-water-toddlers"] },
   { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-water-safety", "cps-preschooler-safety"] },
@@ -55,9 +55,6 @@ export const POINTS: Point[] = [
   {"id": "H3", "section": "home", "text": "Check again as your child grows: new skills, like climbing and opening things, bring new dangers.", "says": {"HSE": ["hse-child-proof-home", "hse-my-child-2-5"], "CPS": ["cps-preschooler-safety"], "RCN": ["rcn-home-safety"], "HPB": ["hpb-child-safe-home"]}, "safety": true, "range": {"HPB": "no age given"}, "detail": {"HSE": "Put safety measures in place before your child reaches the next stage."}},
   {"id": "H4", "section": "home", "text": "Teach your child about safety.", "says": {"HSE": ["hse-child-proof-home", "hse-my-child-2-5"], "CPS": ["cps-preschooler-safety"], "RCN": ["rcn-home-safety"], "HPB": ["hpb-child-safe-home"]}, "safety": true, "range": {"HPB": "no age given"}, "detail": {"HSE": "Clear, simple rules, and lead by example. Rules don't replace supervision: never expect your child to be responsible for their own safety.", "CPS": "Simple rules that you follow yourself. Preschoolers can't always remember rules when they're excited or caught up in play."}},
   {"id": "H5", "section": "home", "text": "Make sure other homes where your child spends time are safe too.", "says": {"HSE": ["hse-child-proof-home", "hse-poison-risks", "hse-my-child-2-5"], "1177": ["se-1177-sakerhet"]}, "safety": true, "detail": {"HSE": "Share safety information with everyone who looks after your child.", "1177": "Other people may keep chemicals and medicines where children can reach them."}},
-  {"id": "H6", "section": "home", "text": "Learn first aid and CPR.", "says": {"HSE": ["hse-my-child-2-5"], "CPS": ["cps-water-safety"], "RCN": ["rcn-home-safety", "rcn-water-safety"], "HPB": ["hpb-child-safe-home"]}, "safety": true, "range": {"CPS": "no age given", "HPB": "no age given"}, "detail": {"CPS": "For parents and pool owners: keep first aid and CPR certificates up to date.", "RCN": "Learning CPR as a family could save your child's life."}},
-  {"id": "H7", "section": "home", "text": "Keep a first aid kit at home.", "says": {"HSE": ["hse-my-child-2-5"], "RCN": ["rcn-home-safety"], "HPB": ["hpb-child-safe-home"]}, "safety": true, "range": {"HPB": "no age given"}, "detail": {"HSE": "Store it out of your child's sight and reach."}},
-  {"id": "H8", "section": "home", "text": "Keep emergency numbers, including your poisons centre's, by the phone or saved in your phone.", "says": {"HSE": ["hse-my-child-2-5"], "RCN": ["rcn-indoor-safety", "rcn-home-safety"], "HNZ": ["healthnz-he7012"]}, "safety": true, "range": {"HNZ": "no age given"}, "detail": {"RCN": "In Australia, the Poisons Information Centre is 131 126.", "HNZ": "In New Zealand, the National Poisons Centre is 0800 764 766."}},
   {"id": "F1", "section": "falls", "text": "Fit safety gates at the top and bottom of stairs.", "says": {"HSE": ["hse-preventing-falls", "hse-my-child-2-5"], "RCN": ["rcn-indoor-safety"], "1177": ["se-1177-sakerhet"], "HNZ": ["healthnz-he7012"]}, "safety": true, "range": {"HNZ": "no age given"}, "detail": {"HSE": "Take them away once your child can climb over them."}},
   {"id": "F2", "section": "falls", "text": "Show your child how to go up and down stairs slowly and safely.", "says": {"NHS": ["nhs-baby-toddler-safety"], "HSE": ["hse-preventing-falls", "hse-my-child-2-5"], "CPS": ["cps-preschooler-safety"]}, "safety": true, "detail": {"NHS": "Don't let them go up and down on their own yet: even 4-year-olds may need help.", "CPS": "Holding the handrail, with the light on."}},
   {"id": "F3", "section": "falls", "text": "Keep stairs and floors clear of toys and other things to trip on.", "says": {"HSE": ["hse-preventing-falls", "hse-my-child-2-5"], "CPS": ["cps-preschooler-safety"]}, "safety": true},
@@ -163,13 +160,13 @@ export const POINTS: Point[] = [
   {"id": "K13", "section": "car", "text": "Replace a car seat that has been in a crash.", "says": {"HSE": ["hse-car-seats"], "1177": ["se-1177-sakerhet"]}, "safety": true, "range": {"HSE": "no age given"}, "detail": {"HSE": "Don't use one that has been in a crash: it may be damaged even if the damage can't be seen.", "1177": "Replace both the seat belt and the child seat."}},
   {"id": "K19", "section": "car", "text": "If your child has to ride in the front, move the seat as far back as possible.", "says": {"HSE": ["hse-my-child-2-5"], "AAP": ["aap-forward-facing-seats"]}, "safety": true, "detail": {"AAP": "Only if absolutely necessary, in a forward-facing seat with a harness, away from the airbag."}},
   {"id": "K14", "section": "car", "text": "Never hold your child on your lap in a car.", "says": {"HSE": ["hse-car-seats"]}, "safety": true, "range": {"HSE": "no age given"}},
-  {"id": "K15", "section": "car", "text": "Never leave your child alone in a parked car, even for a short time.", "says": {"HSE": ["hse-my-child-2-5"]}, "safety": true},
+  {"id": "K15", "section": "car", "text": "Never leave your child alone in a parked car, even for a short time.", "says": {"NHS": ["nhs-safety-in-the-sun"], "HSE": ["hse-my-child-2-5"]}, "safety": true, "detail": {"NHS": "A parked car can get hot very quickly."}},
   {"id": "K18", "section": "car", "text": "Keep the car locked and car keys out of your child's reach.", "says": {"HSE": ["hse-child-proof-home", "hse-my-child-2-5"]}, "safety": true},
   {"id": "K17", "section": "car", "text": "Know where your child is when a car is moving on your driveway.", "says": {"HSE": ["hse-my-child-2-5"], "HNZ": ["healthnz-he7012"]}, "safety": true, "range": {"HNZ": "no age given"}, "detail": {"HSE": "Inside, in an adult's arms, or holding an adult's hand.", "HNZ": "Check the driveway is clear before you drive out."}},
 ];
 
 export const SECTIONS: { id: Section; theme: ThemeId; title: string; intro?: string }[] = [
-  { id: "home", theme: "safety", title: "Around the home", intro: "Most bodies' home safety pages give no age range, or cover babies to school-age children. Playgrounds, trampolines, bikes, scooters and roads are under Safety at play. What to do after an injury (first aid) is not covered here." },
+  { id: "home", theme: "safety", title: "Around the home", intro: "Most bodies' home safety pages give no age range, or cover babies to school-age children. Playgrounds, trampolines, bikes, scooters and roads are under Safety at play. Learning first aid, a first aid kit and emergency numbers are under First aid." },
   { id: "falls", theme: "safety", title: "Falls, bumps and cuts" },
   { id: "burns", theme: "safety", title: "Burns, scalds and fire" },
   { id: "poisons", theme: "safety", title: "Medicines, chemicals and batteries" },
@@ -201,9 +198,6 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "H3": {"HSE": [[24, 60], null], "CPS": [[36, 60]], "RCN": [[0, 96]], "HPB": [null]},
   "H4": {"HSE": [[24, 60], null], "CPS": [[36, 60]], "RCN": [[0, 96]], "HPB": [null]},
   "H5": {"HSE": [[24, 60], null], "1177": [[0, 72]]},
-  "H6": {"HSE": [[24, 60]], "CPS": [null], "RCN": [[0, 96]], "HPB": [null]},
-  "H7": {"HSE": [[24, 60]], "RCN": [[0, 96]], "HPB": [null]},
-  "H8": {"HSE": [[24, 60]], "RCN": [[0, 96]], "HNZ": [null]},
   "F1": {"HSE": [[12, 60], [24, 60]], "RCN": [[0, 96]], "1177": [[0, 72]], "HNZ": [null]},
   "F2": {"NHS": [[0, 60]], "HSE": [[12, 60], [24, 60]], "CPS": [[36, 60]]},
   "F3": {"HSE": [[12, 60], [24, 60]], "CPS": [[36, 60]]},
@@ -309,7 +303,7 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "K13": {"HSE": [null], "1177": [[0, 72]]},
   "K19": {"HSE": [[24, 60]], "AAP": [[12, 60]]},
   "K14": {"HSE": [null]},
-  "K15": {"HSE": [[24, 60]]},
+  "K15": {"NHS": [[0, 60]], "HSE": [[24, 60]]},
   "K18": {"HSE": [[24, 60], null]},
   "K17": {"HSE": [[24, 60]], "HNZ": [null]},
 };

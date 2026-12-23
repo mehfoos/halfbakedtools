@@ -32,7 +32,7 @@ export type Body = BodyOf<BodyCode>;
 
 // One entry per independent body.
 export const BODIES: Body[] = [
-  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-fussy-eaters"] },
+  { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-fussy-eaters", "nhs-what-to-feed-young-children"] },
   { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-fussy-eating", "hse-mealtime-tips-1-4"] },
   { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-picky-eaters", "aap-toddler-food", "aap-food-hassles", "aap-fussy-eaters"] },
   { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-picky-eater"] },
@@ -88,7 +88,7 @@ export const POINTS: Point[] = [
   {"id": "E6", "section": "new", "text": "Keep offering foods your child has refused: it can take many tries before a child accepts a new food.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-fussy-eating", "hse-mealtime-tips-1-4"], "AAP": ["aap-picky-eaters", "aap-food-hassles"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "AEP": ["aep-mi-nino-no-come"], "NZFH": ["nzfh-essalltag"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-picky-eater"]}, "range": {"HNZ": "1 to 2 years"}, "detail": {"HSE": "Up to 10 to 15 tries.", "AAP": "As many as 10 or more tastes.", "RCN": "10 to 15 tries, or even more.", "UNICEF": "More than 10 tries."}},
   {"id": "N2", "section": "new", "text": "Offer a new or refused food alongside foods your child already likes.", "says": {"HSE": ["hse-fussy-eating"], "AAP": ["aap-picky-eaters", "aap-fussy-eaters"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating"], "HNZ": ["healthnz-he7012"]}, "range": {"HSE": "no age given", "HNZ": "1 to 2 years"}},
   {"id": "N3", "section": "new", "text": "Involve your child in shopping for and preparing food: children are more likely to eat what they helped make.", "says": {"HSE": ["hse-fussy-eating"], "AAP": ["aap-picky-eaters", "aap-toddler-food"], "CPS": ["cps-picky-eater"], "RCN": ["rcn-fussy-eating", "rcn-family-meals-tips"], "AEP": ["aep-comer-en-familia"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"], "HPB": ["hpb-dinner-table"], "UNICEF": ["unicef-picky-eater"]}, "range": {"HSE": "no age given", "HNZ": "1 to 2 years", "HPB": "no age given"}},
-  {"id": "N4", "section": "new", "text": "Try serving a food in a different way, for example raw instead of cooked, or in fun shapes.", "says": {"NHS": ["nhs-fussy-eaters"], "AAP": ["aap-picky-eaters"], "RCN": ["rcn-fussy-eating"], "NZFH": ["nzfh-essalltag"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-picky-eater"]}, "range": {"HNZ": "1 to 2 years"}},
+  {"id": "N4", "section": "new", "text": "Try serving a food in a different way, for example raw instead of cooked, or in fun shapes.", "says": {"NHS": ["nhs-fussy-eaters", "nhs-what-to-feed-young-children"], "AAP": ["aap-picky-eaters"], "RCN": ["rcn-fussy-eating"], "NZFH": ["nzfh-essalltag"], "HNZ": ["healthnz-he7012"], "UNICEF": ["unicef-picky-eater"]}, "range": {"HNZ": "1 to 2 years"}},
   {"id": "N5", "section": "new", "text": "Eating with other children can encourage your child to try foods.", "says": {"NHS": ["nhs-fussy-eaters"], "HSE": ["hse-fussy-eating"], "RCN": ["rcn-fussy-eating"], "1177": ["se-1177-matlust"]}, "range": {"HSE": "no age given"}},
   {"id": "N6", "section": "new", "text": "If your child refuses one food, offer another from the same food group.", "says": {"AAP": ["aap-fussy-eaters"], "RCN": ["rcn-fussy-eating"], "1177": ["se-1177-matlust"], "HNZ": ["healthnz-he7012"]}, "range": {"HNZ": "1 to 2 years"}},
   {"id": "H1", "section": "help", "text": "Talk to your doctor, nurse or a dietitian if you are worried about your child's eating or growth.", "says": {"HSE": ["hse-fussy-eating"], "AAP": ["aap-picky-eaters", "aap-food-hassles"], "RCN": ["rcn-toddler-not-eating"], "1177": ["se-1177-matlust"], "UNICEF": ["unicef-picky-eater"]}, "range": {"HSE": "no age given"}},
@@ -150,7 +150,7 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "E6": {"NHS": [[12, 36]], "HSE": [[12, 48], null], "AAP": [[12, 36], [12, 72]], "CPS": [[12, 72]], "RCN": [[12, 72]], "AEP": [[12, 72]], "NZFH": [[0, 36]], "1177": [[12, 120]], "HNZ": [[12, 24]], "UNICEF": [[12, 36]]},
   "N2": {"HSE": [null], "AAP": [[12, 36], [12, 72]], "CPS": [[12, 72]], "RCN": [[12, 72]], "HNZ": [[12, 24]]},
   "N3": {"HSE": [null], "AAP": [[12, 36]], "CPS": [[12, 72]], "RCN": [[12, 72], [24, 216]], "AEP": [[0, 216]], "1177": [[12, 120]], "HNZ": [[12, 24]], "HPB": [null], "UNICEF": [[12, 36]]},
-  "N4": {"NHS": [[12, 36]], "AAP": [[12, 36]], "RCN": [[12, 72]], "NZFH": [[0, 36]], "HNZ": [[12, 24]], "UNICEF": [[12, 36]]},
+  "N4": {"NHS": [[12, 36], [12, 60]], "AAP": [[12, 36]], "RCN": [[12, 72]], "NZFH": [[0, 36]], "HNZ": [[12, 24]], "UNICEF": [[12, 36]]},
   "N5": {"NHS": [[12, 36]], "HSE": [null], "RCN": [[12, 72]], "1177": [[12, 120]]},
   "N6": {"AAP": [[12, 72]], "RCN": [[12, 72]], "1177": [[12, 120]], "HNZ": [[12, 24]]},
   "H1": {"HSE": [null], "AAP": [[12, 36], [12, 72]], "RCN": [[12, 48]], "1177": [[12, 120]], "UNICEF": [[12, 36]]},

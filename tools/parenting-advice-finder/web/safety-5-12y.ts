@@ -131,8 +131,6 @@ export const POINTS: Point[] = [
   {"id": "PO3", "section": "poisons", "text": "Don't tell your child that medicine is sweets to get them to take it.", "says": {"HSE": ["hse-poison-risks"], "HPB": ["hpb-home-safety-hazards"]}, "safety": true, "range": {"HSE": "no age given", "HPB": "no age given"}, "detail": {"HPB": "They may later eat medicine they find, thinking it is sweets."}},
   {"id": "PO4", "section": "poisons", "text": "When you give your child medicine, follow the label and check the dose: it depends on your child's age and weight.", "says": {"HSE": ["hse-poison-risks"], "HPB": ["hpb-home-safety-hazards"]}, "safety": true, "range": {"HSE": "no age given", "HPB": "no age given"}},
   {"id": "S1", "section": "sport", "text": "Your child should wear the protective gear made for their sport or activity, such as a helmet or pads.", "says": {"NHS": ["nhs-physical-activity-5-18"], "AAP": ["aap-safety-8-years", "aap-safety-10-years"], "CPS": ["cps-physical-activity-children-youth"], "HPB": ["hpb-fitness-fun-for-kids"]}, "safety": true, "range": {"AAP": "age 8; age 10", "CPS": "no age given", "HPB": "no age given"}, "detail": {"NHS": "For example for cycling and skateboarding.", "AAP": "For example shin pads, mouth guards, wrist guards, eye protection or helmets. Your child's coach can help you choose.", "CPS": "For cycling, skating, skateboarding, soccer and other activities.", "HPB": "For example a helmet and knee and elbow guards for cycling or roller-blading."}},
-  {"id": "E1", "section": "help", "text": "Learn first aid and CPR.", "says": {"AAP": ["aap-safety-10-years", "aap-water-teens"], "CPS": ["cps-water-safety"]}, "safety": true, "range": {"AAP": "age 10; teens (12-18)", "CPS": "no age given"}, "detail": {"CPS": "Parents and pool owners should also learn to swim and how to rescue someone who is drowning."}},
-  {"id": "E2", "section": "help", "text": "Teach your child when to call the emergency number.", "says": {"AAP": ["aap-home-alone"], "RCN": ["rcn-home-alone"]}, "safety": true, "range": {"AAP": "no age given", "RCN": "9-18 years"}, "detail": {"AAP": "In the US, 911.", "RCN": "In Australia, 000. Agree when to call 000 and when to call a neighbour."}},
   {"id": "E3", "section": "help", "text": "Make sure your child knows important details, such as their address and the phone numbers to call for help.", "says": {"AAP": ["aap-home-alone"], "RCN": ["rcn-going-out-independently", "rcn-home-alone"]}, "safety": true, "range": {"AAP": "no age given"}},
   {"id": "E4", "section": "help", "text": "If you think your child has swallowed medicine or a household chemical, get medical help straight away.", "says": {"HSE": ["hse-poison-risks"], "HPB": ["hpb-home-safety-hazards"]}, "safety": true, "range": {"HSE": "no age given", "HPB": "no age given"}, "detail": {"HSE": "In Ireland, contact the National Poisons Information Centre straight away: it can tell you when to get urgent medical care.", "HPB": "Don't feed your child anything. Note the time and what they swallowed, to tell the doctor."}},
 ];
@@ -225,8 +223,6 @@ export const SPANS: Record<string, Partial<Record<BodyCode, ([number, number] | 
   "PO3": {"HSE": [null], "HPB": [null]},
   "PO4": {"HSE": [null], "HPB": [null]},
   "S1": {"NHS": [[60, 216]], "AAP": [[96, 108], [120, 132]], "CPS": [null], "HPB": [null]},
-  "E1": {"AAP": [[120, 132], [144, 216]], "CPS": [null]},
-  "E2": {"AAP": [null], "RCN": [[108, 216]]},
   "E3": {"AAP": [null], "RCN": [[60, 144], [108, 216]]},
   "E4": {"HSE": [null], "HPB": [null]},
 };

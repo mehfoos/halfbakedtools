@@ -8,11 +8,13 @@ import { FRESHNESS_FLAGS as CRYING_FLAGS } from "../web/crying-3-6m.ts";
 import { FRESHNESS_FLAGS as SLEEP_FLAGS } from "../web/sleep-3-6m.ts";
 import { FRESHNESS_FLAGS as PLAY_FLAGS } from "../web/play-3-6m.ts";
 import { FRESHNESS_FLAGS as FEEDING_FLAGS } from "../web/feeding-3-6m.ts";
+import { FRESHNESS_FLAGS as SUN_FLAGS } from "../web/sun-3-6m.ts";
+import { FRESHNESS_FLAGS as FIRSTAID_FLAGS } from "../web/firstaid-3-6m.ts";
 const band = bandById("3-6m");
-// In the order of TOPICS: crying, feeding, sleep, play.
-const flags = [CRYING_FLAGS, FEEDING_FLAGS, SLEEP_FLAGS, PLAY_FLAGS].flatMap((fs, i) => fs.map((f) => ({ ...f, topic: TOPICS[i] })));
+// In the order of TOPICS: crying, feeding, sleep, play, sun safety, first aid.
+const flags = [CRYING_FLAGS, FEEDING_FLAGS, SLEEP_FLAGS, PLAY_FLAGS, SUN_FLAGS, FIRSTAID_FLAGS].flatMap((fs, i) => fs.map((f) => ({ ...f, topic: TOPICS[i] })));
 ---
 <ToolLayout slug="parenting-advice-finder" page={band.page} title={`${band.title} · Parenting Advice Finder`}>
-  <AgePage band={band} topics={TOPICS} page={PAGE} flags={flags} lastChecked="5 December 2026 for crying, sleep and play, and 6 December 2026 for feeding"
+  <AgePage band={band} topics={TOPICS} page={PAGE} flags={flags} lastChecked="5 December 2026 for crying, sleep and play, 6 December 2026 for feeding, and 22 December 2026 for sun safety and first aid"
     helpException="the point in this theme on a baby who can't be comforted or whose cry sounds unusual" />
 </ToolLayout>

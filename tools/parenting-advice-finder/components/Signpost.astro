@@ -29,6 +29,10 @@ const linkName = (t: TopicModule, says: Says, c: string) => {
 };
 const signpostLinks = (t: TopicModule, says: Says) => t.bodiesOf(says)
   .map((c) => `<a href="${urlOf[t.refsOf(says, c)[0]]}">${linkName(t, says, c)}</a> ${cite(...t.refsOf(says, c))}`).join(", ");
+// The first aid box says which pages aren't in English: in an emergency, that matters.
+const NOT_ENGLISH: Record<string, string> = { "1177": "in Swedish", AEP: "in Spanish" };
+const firstAidLinks = (t: TopicModule, says: Says) => t.bodiesOf(says)
+  .map((c) => signpostLinks(t, { [c]: says[c] }) + (NOT_ENGLISH[c] ? ` (${NOT_ENGLISH[c]})` : "")).join(", ");
 ---
 {sp.kind === "remedies" && (
   <p class="signpost sans">Medicines, remedies and colic products are for a doctor, nurse or pharmacist to advise on. These bodies' own pages cover them: <Fragment set:html={signpostLinks(tp, sp.says)} />.</p>
@@ -99,7 +103,19 @@ const signpostLinks = (t: TopicModule, says: Says) => t.bodiesOf(says)
   </div>
 )}
 
+{sp.kind === "firstaid" && (
+  <div class="signpost sans">
+    <p><strong>In an emergency, call your country's emergency number.</strong> The person who answers can talk you through what to do.</p>
+    <p>First aid steps depend on your child's age and differ between bodies, so this site doesn't restate them. Read these bodies' own pages before you need them:</p>
+    <ul>
+      {(sp.groups ?? []).map((g) => <li><strong>{g.title}:</strong> <Fragment set:html={firstAidLinks(tp, g.says)} />.</li>)}
+    </ul>
+  </div>
+)}
+
 <style>
   .signpost { border-left: 4px solid var(--navy); padding: 4px 0 4px 12px; margin: 12px 0; font-size: 0.95rem; }
   .signpost p { margin: 4px 0; }
+  .signpost ul { margin: 4px 0; padding-left: 20px; }
+  .signpost li { margin: 4px 0; }
 </style>
