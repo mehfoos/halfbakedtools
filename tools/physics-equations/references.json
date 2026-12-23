@@ -374,7 +374,7 @@
         },
         {
           "file": "mit-ocw_16-050_07_part2a.pdf",
-          "pending": true
+          "sha256": "f2240264fd0e211bb21bed2fbb5d80e4e8b8e830081d6f43a823b21a9dcbb9cc"
         }
       ]
     },
@@ -462,7 +462,7 @@
         },
         {
           "file": "mit-ocw_8-044_l15.pdf",
-          "pending": true
+          "sha256": "f4e24bf44b369f997efffe0c573b42c9d318058abad588620defbe6585605f66"
         }
       ]
     },
@@ -550,11 +550,11 @@
         },
         {
           "file": "mit-ocw_3-11_elas_1.pdf",
-          "pending": true
+          "sha256": "4d8a786498ce269426555cc53a002b65feb7ee67a32fcf0c0c89c2dfd2e9c37a"
         },
         {
           "file": "mit-ocw_3-11_const.pdf",
-          "pending": true
+          "sha256": "f140130e46c57b9bc5a6a6c224609d6a29ed50d9998542ee52b97e8738881d68"
         }
       ]
     },
@@ -3395,7 +3395,7 @@
       "ownerCopy": [
         {
           "file": "cosmic_56f37f7.zip",
-          "pending": true
+          "sha256": "fcc0b0fd9e4a29846412df3219b1669e09dce01c6eec62e2b1e330a3876b5d80"
         }
       ]
     },
@@ -3412,7 +3412,7 @@
       "ownerCopy": [
         {
           "file": "ulysses_555a8f7.zip",
-          "pending": true
+          "sha256": "9d961f3bba0d06e3bb69980278263b270f65f7ca21d5827bde9201c4eee85a88"
         }
       ]
     },
@@ -3497,7 +3497,7 @@
       "ownerCopy": [
         {
           "file": "lippitz-molecules-solids_cff0226.zip",
-          "pending": true
+          "sha256": "f0f2afc213744846886805483c22d7fc0551668d2d2bf2dfac8c01c421e2edd0"
         }
       ]
     },
@@ -3514,7 +3514,7 @@
       "ownerCopy": [
         {
           "file": "lippitz-solids_3209845.zip",
-          "pending": true
+          "sha256": "f2a24e122db498b8ecff02aaec4029e2cd159e535432f5bdfbdc50cecfa14354"
         }
       ]
     },
@@ -3616,7 +3616,7 @@
       "ownerCopy": [
         {
           "file": "wilson-physelec_2467dcf.zip",
-          "pending": true
+          "sha256": "3ec5cfcde3e9399b8a5565c60748811f41f2c8c0d32796a52fc5f4ef64b4c41f"
         }
       ]
     },
@@ -3701,7 +3701,7 @@
       "ownerCopy": [
         {
           "file": "qucs_157710a.zip",
-          "pending": true
+          "sha256": "86a6fe1f9c73ae8dcf80c08408a4f3ad4f8d52739db39402488d295d21d6accd"
         }
       ]
     },
@@ -3718,7 +3718,7 @@
       "ownerCopy": [
         {
           "file": "kirian-dipole_5466b39.zip",
-          "pending": true
+          "sha256": "3d8cb847369803e6aa8370d022a3cdb38668fe992e5b4ba49e123d59ff5d5dd5"
         }
       ]
     },
@@ -3735,7 +3735,7 @@
       "ownerCopy": [
         {
           "file": "kolatan-ced_34bdbaf.zip",
-          "pending": true
+          "sha256": "771869b8fcfe7bbba5ea7e4ced0bc75f1ebbcc9baa7fd1de4e7aa0d926c516fb"
         }
       ]
     },
@@ -3769,7 +3769,7 @@
       "ownerCopy": [
         {
           "file": "tmm_9c265c2.zip",
-          "pending": true
+          "sha256": "7b5fffcbb57f958f9e8a980437ca4bd889e2ee2f8c03b2f1d04dd7fd797113d4"
         }
       ]
     },
@@ -3786,7 +3786,7 @@
       "ownerCopy": [
         {
           "file": "ofiber_525e61f.zip",
-          "pending": true
+          "sha256": "dc109e8b0cd6b60481939b0d7ee0c2a56e40cc3f3ff01ca001a5b6b777555047"
         }
       ]
     },
@@ -3837,7 +3837,7 @@
       "ownerCopy": [
         {
           "file": "prysm_5008f47.zip",
-          "pending": true
+          "sha256": "47d04b5765dbfbfa35e1fe94f0372b0ff267ba4bd521bf56e83561c493570645"
         }
       ]
     },
@@ -3871,7 +3871,7 @@
       "ownerCopy": [
         {
           "file": "qutip_2568236.zip",
-          "pending": true
+          "sha256": "eda890f6092200ccaa2f232849e8437c5e160c7954d87fc2b24ffa76a3c38518"
         }
       ]
     },
@@ -3939,7 +3939,7 @@
       "ownerCopy": [
         {
           "file": "zheltonozhskii-qm1_e1be3c5.zip",
-          "pending": true
+          "sha256": "40ae0f3a28c5a1a62feeb91d801fbc8b04bbe88c084732f56e221b505fa91d9e"
         }
       ]
     },
