@@ -196,7 +196,7 @@
       "ownerCopy": [
         {
           "file": "mit-ocw_8-02_course-textbook.pdf",
-          "sha256": "30fbb236816eae15106854eba9a75b48d9a45a968697aad7a970e451f00d9f2b"
+          "pending": true
         }
       ]
     },
@@ -213,7 +213,7 @@
       "ownerCopy": [
         {
           "file": "tudelft_bsc-optics-2nd-ed.pdf",
-          "sha256": "28d9e8dcab4da68dee894323c6f02d552e9aa5c6b1dd475c5da3407eb0412efa"
+          "pending": true
         }
       ]
     },
@@ -711,19 +711,19 @@
       "ownerCopy": [
         {
           "file": "raymond_radically-modern-vol-1_section-1-6.pdf",
-          "pending": true
+          "sha256": "f5f263d207a6864d3147a10433768a5ebe6c3b0da1a39be5c35d6292d82ba889"
         },
         {
           "file": "raymond_radically-modern-vol-1_section-1-7.pdf",
-          "pending": true
+          "sha256": "84e88088862dc4d522dd20a7cd2fc80f7b79b97b20b73227d02aac77b5366205"
         },
         {
           "file": "raymond_radically-modern-vol-1_section-5-4.pdf",
-          "pending": true
+          "sha256": "116b2ac27f4128d833a91a97ee740b7a4a8f493d5c164ec22c518dc79712bb4f"
         },
         {
           "file": "raymond_radically-modern-vol-1_section-6-5.pdf",
-          "pending": true
+          "sha256": "08816b5faf6d576afab5b746cb847e07ef2ca6908e3750c32f224cda447e8ef7"
         }
       ]
     },
@@ -740,23 +740,23 @@
       "ownerCopy": [
         {
           "file": "schnick_calculus-based-physics_chapter-19a.pdf",
-          "pending": true
+          "sha256": "8b72e2ef6f626c41f2af579f2a09935afc4d5c5ca774a0515c85dd8f16cb334d"
         },
         {
           "file": "schnick_calculus-based-physics_chapter-27a.pdf",
-          "pending": true
+          "sha256": "d77f1b748dd41c57c5559ea5024d31d4cea154628a9d1f9c135acf90a7bf7c2f"
         },
         {
           "file": "schnick_calculus-based-physics_chapter-32a.pdf",
-          "pending": true
+          "sha256": "46cff23dace411ee2167f3a229be442305f2810683bd6dc1a23b02928e0afd52"
         },
         {
           "file": "schnick_calculus-based-physics_chapter-34a.pdf",
-          "pending": true
+          "sha256": "90c38d77255c437fc5500a8165c7fedb23160831c859c8c615a9ee8b2630603b"
         },
         {
           "file": "schnick_calculus-based-physics_chapter-36a.pdf",
-          "pending": true
+          "sha256": "585c031b3c87204d76e908fda8a38c5075c6610193eeb35ea06adfa394d25ab3"
         }
       ]
     },
@@ -773,15 +773,15 @@
       "ownerCopy": [
         {
           "file": "tatum_classical-mechanics_section-11-2.pdf",
-          "pending": true
+          "sha256": "99f6552cbd56bf28cc9b56fd10803c50b39998b939b48459efc7adcb1e278811"
         },
         {
           "file": "tatum_classical-mechanics_section-21-6.pdf",
-          "pending": true
+          "sha256": "baff1405eaf1d16f0458424240aa774f908e67c91b665cc83b0ae5d3e21b0a22"
         },
         {
           "file": "tatum_classical-mechanics_section-7-1.pdf",
-          "pending": true
+          "sha256": "ae2d849cd3db3d1f1c6b645698b07702c2e84d8dea57ec1ae0c0b37ad40ea2db"
         }
       ]
     },
@@ -798,11 +798,11 @@
       "ownerCopy": [
         {
           "file": "tatum_electricity-and-magnetism_section-1-6b.pdf",
-          "pending": true
+          "sha256": "7e06b559e031802742650e8441a37e3e66c80577cb84266b64538a1bfc6edd28"
         },
         {
           "file": "tatum_electricity-and-magnetism_section-5-16.pdf",
-          "pending": true
+          "sha256": "4cd6c02019b5c5bccb2cf2789f6d5f881c1d2de89af5dbd536837b99729b741c"
         }
       ]
     },
@@ -819,19 +819,19 @@
       "ownerCopy": [
         {
           "file": "tatum_heat-and-thermodynamics_section-11-8.pdf",
-          "pending": true
+          "sha256": "be5ccc0eebc7a5be6b002b21100f83785ee80161a9d12652d7360c20388af067"
         },
         {
           "file": "tatum_heat-and-thermodynamics_section-13-1.pdf",
-          "pending": true
+          "sha256": "f762e79476727af93ca5fc1ce5416d62477d77551e2d339b426a46f20fdc5106"
         },
         {
           "file": "tatum_heat-and-thermodynamics_section-6-6.pdf",
-          "pending": true
+          "sha256": "62d825b769f7652acc5b029609a74ae59a91753f7bcde4c36fc2f5612c07534d"
         },
         {
           "file": "tatum_heat-and-thermodynamics_section-8-1.pdf",
-          "pending": true
+          "sha256": "6a781bbb0ed9b1df23fe30b8738c2e8297d4a5e4c8c76e9a7d2d47f2ccaa3293"
         }
       ]
     },
@@ -848,23 +848,23 @@
       "ownerCopy": [
         {
           "file": "tatum_stellar-atmospheres_section-2-5.pdf",
-          "pending": true
+          "sha256": "6cb61de8403b4550b951cb10f355e8667a600b2fd548c89d77b646642e34528a"
         },
         {
           "file": "tatum_stellar-atmospheres_section-2-6.pdf",
-          "pending": true
+          "sha256": "f3732ff5319d5bc041cb6983a32e2b1768036792469dc865534a813f7579bc83"
         },
         {
           "file": "tatum_stellar-atmospheres_section-7-21.pdf",
-          "pending": true
+          "sha256": "ab6962b4c6565744e5407b68cc77a35dd47afdd59bdac831e412ae5fd8ec5582"
         },
         {
           "file": "tatum_stellar-atmospheres_section-7-4.pdf",
-          "pending": true
+          "sha256": "dafe9e8188a7f6688d70612c223eaf1434a410d2f04ac9c095c2436c4e6e634e"
         },
         {
           "file": "tatum_stellar-atmospheres_section-7-9.pdf",
-          "pending": true
+          "sha256": "a9bf9676df351444a2ce73c02a9d283b0789f4b19f6912da94d85fae8c15ce04"
         }
       ]
     },
@@ -881,15 +881,15 @@
       "ownerCopy": [
         {
           "file": "martin_building-models_section-14-5.pdf",
-          "pending": true
+          "sha256": "420865d01e7e0c4169094a19749702457d52899d5d89dc7d15ba6465263742cf"
         },
         {
           "file": "martin_building-models_section-21-5.pdf",
-          "pending": true
+          "sha256": "075049907b521d5a871686cff01c91b1c2b62e49605e564b054debd4ccd0318b"
         },
         {
           "file": "martin_building-models_section-8-1.pdf",
-          "pending": true
+          "sha256": "7df5ca9c80c01c74d82d60d21edbd2d1e79ef733d0b39cfe48a33a6a72c745ac"
         }
       ]
     },
@@ -906,19 +906,19 @@
       "ownerCopy": [
         {
           "file": "gea-banacloche_classical-mechanics_section-1-2.pdf",
-          "pending": true
+          "sha256": "4f2f6bfa6b3a52a23ee8d95cf5b00545a1c6a4f4ecd6c96bbb9027401255baf4"
         },
         {
           "file": "gea-banacloche_classical-mechanics_section-8-2.pdf",
-          "pending": true
+          "sha256": "f04da9f3c589e9a313d551e66bc21b80e42a604b347e5f9f4b836fd8601b4685"
         },
         {
           "file": "gea-banacloche_classical-mechanics_section-8-7.pdf",
-          "pending": true
+          "sha256": "571624f29d37ed7c264245f58ba897963f04c48fd8ed1e7214a88acbf8f65e85"
         },
         {
           "file": "gea-banacloche_classical-mechanics_section-9-6.pdf",
-          "pending": true
+          "sha256": "f4b3bd3c2144c3582f68fbbd4899fa166035e0388ff2b68bff1fd5fdeb601441"
         }
       ]
     },
@@ -935,7 +935,7 @@
       "ownerCopy": [
         {
           "file": "ellingson_electromagnetics-i_section-7-14.pdf",
-          "pending": true
+          "sha256": "93434fa6b0365b74248b38d09c8008bfa308da3c8926788420ade4a33c596e03"
         }
       ]
     },
@@ -952,15 +952,15 @@
       "ownerCopy": [
         {
           "file": "coble_big-ideas-in-cosmology_section-11-3.pdf",
-          "pending": true
+          "sha256": "f9bcd893b96043f0f5d3aac51108be470b185ab9912d7301509868d85a1861e4"
         },
         {
           "file": "coble_big-ideas-in-cosmology_section-11-4.pdf",
-          "pending": true
+          "sha256": "f75edd50f4aecd3fa93ae616531f5b4d58f9b6a24a1785944af30962e0aae88d"
         },
         {
           "file": "coble_big-ideas-in-cosmology_section-3-1.pdf",
-          "pending": true
+          "sha256": "a6085061f0a5908367a4042629f6b12f25771739f49a338a6c3e64c11dcea923"
         }
       ]
     },
@@ -977,7 +977,7 @@
       "ownerCopy": [
         {
           "file": "crowell_general-relativity_section-4-2.pdf",
-          "pending": true
+          "sha256": "c31be29ae9b89dd56b59ceeea749321917b84f6b1cf8e83c1ed4fd5eca188fa2"
         }
       ]
     },
@@ -994,7 +994,7 @@
       "ownerCopy": [
         {
           "file": "walet_nuclear-and-particle-physics_section-2-1.pdf",
-          "pending": true
+          "sha256": "49d7e1f9eff42a708ba5ca9a8f37687cf748eb5fad59fe89947d24394c8a6c0c"
         }
       ]
     },
@@ -1011,7 +1011,7 @@
       "ownerCopy": [
         {
           "file": "idema_mechanics-and-relativity_section-9-7.pdf",
-          "pending": true
+          "sha256": "fce71faafea9f43c0c1ece1bc350ab6fc7a2e2ac5c352dd5118a4f4ac1218e78"
         }
       ]
     },
@@ -1028,7 +1028,7 @@
       "ownerCopy": [
         {
           "file": "knox_cosmology-workbook_section-1-12.pdf",
-          "pending": true
+          "sha256": "89900d5d061bdc54909d5c8caa886414c3ec64a23bf145b2511ecfb7bdbd30b6"
         }
       ]
     },
@@ -1045,7 +1045,7 @@
       "ownerCopy": [
         {
           "file": "mit-ocw_sts-042_blackbody.pdf",
-          "pending": true
+          "sha256": "41b2414968178b85ba7f6ba13ee52652266d01aeab5989c26d6da9ff89eef283"
         }
       ]
     },
@@ -1062,7 +1062,7 @@
       "ownerCopy": [
         {
           "file": "kuphaldt_electric-circuits-dc_section-11-2.pdf",
-          "pending": true
+          "sha256": "a3827a4099b34dae0eb0c629c9828649e26f412d4ad17b3da34f85d15f84f2c2"
         }
       ]
     },
@@ -1096,7 +1096,7 @@
       "ownerCopy": [
         {
           "file": "nist_hall-effect.html",
-          "pending": true
+          "sha256": "6185d1f8ce2c1e084c5a9a885cdabc24057c99db0df699132025bc744cb8d607"
         }
       ]
     },

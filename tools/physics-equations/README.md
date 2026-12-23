@@ -39,8 +39,10 @@ Pure mathematics is left out.
 - **Checks:** each entry read against its source twice, the second time by an AI model that had not made the records, and compared
   with a second source (`VERIFICATION.md`). Browser checks were in headless Chrome only; no real phone, Safari, Firefox or screen
   reader (low priority, owner, 22 Dec 2026).
-- **Sources:** the owner's copies of the first five sources in `references.json` are filed. Those of the second sources are being
-  saved and filed; `pending` marks the ones not saved yet.
+- **Sources:** 122 of the 124 owner's copies named in `references.json` are filed, with their checksums. The two marked `pending`
+  (the MIT 8.02 course textbook, 17 MB, and TU Delft's *BSc Optics*, 42 MB) reached `_inbox` only in parts, `*_reading-part-N.bin`;
+  joined in order the parts are the complete books (SHA-256 `30fbb236…0d9f2b` and `28d9e8dc…0412efa`). The connector can't upload
+  files that large, so each whole book still has to be saved through the owner's Chrome.
 - **Next steps:**
   1. Drawings where one still helps: the 147 equations without one are mostly plain definitions, variants, or have a graph that
      says it. Check a new one twice before it goes live: by its maker, and by a reader who did not make it.
