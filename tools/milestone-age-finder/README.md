@@ -7,10 +7,11 @@ averaged or merged, and the tool asks nothing about a child.
 
 ## Status and next (24 Dec 2026)
 
-- **Two topics from the French child health record, on branch `milestones-head-instructions`, waiting for the owner's
-  OK on the preview (24 Dec 2026):** holding the head up (7 rows) and following simple instructions (8 rows), birth to
+- **Two topics from the French child health record, 24 Dec 2026 (owner saw the preview and chose
+  "Check first, then merge"):** holding the head up (8 rows) and following simple instructions (8 rows), birth to
   2 years. The owner asked for anything new and important in the record. Past age 8 it has nothing the tool lacks.
-  First pass only: **not yet independently checked.** Also new in the record, given by three or more bodies and **not
+  First pass and independent check the same day (no wrong age; H1 to H11 applied, not re-checked;
+  `milestones/french-two-topics-independent-check.md` in the owner's project files). Also new in the record, given by three or more bodies and **not
   added: running, kicking a ball, eating with a spoon** (owner can still ask for them). "Check age" now also covers
   the French doctor's questions; the pointing row for Santé publique France was corrected from the record.
   Findings: `milestones/french-record-check.md` in the owner's project files.

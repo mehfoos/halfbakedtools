@@ -65,12 +65,29 @@
       "post": "Caring for Kids (Canada). Last updated Oct. 2019.",
       "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/your_childs_development",
       "licence": "Not yet checked",
-      "usedFor": "What most children can do at each age from 8 months to 4 years, and corrected age for premature babies; added 22 Dec 2026: rolling over; added 24 Dec 2026: holding the head up, simple instructions",
+      "usedFor": "What most children can do at each age from 3 months to 4 years, and corrected age for premature babies; added 22 Dec 2026: rolling over; added 24 Dec 2026: holding the head up, simple instructions",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
           "file": "cps_your-childs-development.html",
           "sha256": "51e03b1d6e9ee76c5d2c96f6a8ddea2e07084c554f265e1c1c519a9604f128e6"
+        }
+      ]
+    },
+    {
+      "id": "bioeg-infografik-motorik",
+      "pre": "Bundesinstitut für Öffentliche Gesundheit (BIÖG),",
+      "title": "Infografik: Motorische Entwicklung des Kindes",
+      "style": "quoted",
+      "post": "kindergesundheit-info.de (Germany). Infographic dated Jan. 2026. In German.",
+      "url": "https://www.kindergesundheit-info.de/infomaterial-service/infografiken/motorische-entwicklung-des-kindes/",
+      "licence": "CC BY-NC-ND, as marked on the infographic",
+      "usedFor": "The infographic's age ranges; added 22 Dec 2026: rolling over; added 24 Dec 2026: holding the head up",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "bioeg_infografik-motorische-entwicklung.html",
+          "sha256": "622a37d13b23392ff60545fca5b74cee3929b6b007ed97a008c60e8a0faa7bf0"
         }
       ]
     },
@@ -113,7 +130,7 @@
       "pre": "Direction générale de la santé, Ministère chargé de la santé,",
       "title": "Carnet de santé",
       "style": "italic",
-      "post": "(child health record, specimen). Paris, France, in force from 1 Jan. 2025. Printed pp. 38, 39, 41, 45, 48, 60, 61, 63 and 72. In French. The file's own properties give 27 June 2025.",
+      "post": "(child health record, specimen). Paris, France. Text updated 4 Oct. 2024. Printed pp. 38, 39, 41, 45, 48, 56, 60, 61, 63, 64 and 72. In French. The file's own properties give 27 June 2025.",
       "url": "https://sante.gouv.fr/le-carnet-de-sante-de-lenfant",
       "licence": "Site footer: Etalab 2.0 open licence unless third parties hold rights",
       "usedFor": "Holding the head up, following simple instructions, and a note on pointing; added 24 Dec 2026",
@@ -133,7 +150,7 @@
       "post": "HealthyChildren.org (US). Last updated 8 Mar. 2021.",
       "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Movement-4-to-7-Months.aspx",
       "licence": "© American Academy of Pediatrics",
-      "usedFor": "Sitting without leaning on the arms; added 22 Dec 2026: rolling over",
+      "usedFor": "Sitting without leaning on the arms; added 22 Dec 2026: rolling over; added 24 Dec 2026: holding the head up",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -147,10 +164,10 @@
       "pre": "Uruguay Crece Contigo (MIDES) and Ministerio de Salud Pública, with UNICEF,",
       "title": "¡Hola, bebé!",
       "style": "italic",
-      "post": "Booklet from the welcome kit given to every family with a newborn in Uruguay. No date shown (the PDF was made in October 2019). Pp. 49–55. In Spanish.",
+      "post": "Booklet from the welcome kit given to every family with a newborn in Uruguay. No date shown (the PDF was made in October 2019). Pp. 47 and 49–55. In Spanish.",
       "url": "https://www.unicef.org/uruguay/media/1916/file/Hola,%20beb%C3%A9.pdf",
       "licence": "Not yet checked",
-      "usedFor": "Movement, babbling, smiling back, strangers and hand to hand by age band; added 22 Dec 2026: rolling over, the first tooth",
+      "usedFor": "Movement, babbling, smiling back, strangers and hand to hand by age band; added 22 Dec 2026: rolling over, the first tooth; added 24 Dec 2026: holding the head up",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -167,7 +184,7 @@
       "post": "HE7012, version 5.0. Jun. 2025. Searched for ages for the four movement milestones: none found. Speech items in its assessment pages, printed pp. 83, 89, 95 and 101; pincer grasp, printed p. 95; smiling back, printed pp. 77 and 209; signs of being ready for solids, PDF p. 151; speech and language table, printed pp. 209 and 210.",
       "url": "https://healthed.govt.nz/products/well-child-tamariki-ora-my-health-book",
       "licence": "Not yet checked",
-      "usedFor": "Speech items and the pincer grasp in its age checks; smiling back, first words, pointing and two-word sentences in its speech and language table; gives no age for the four movement milestones; added 22 Dec 2026: rolling over, the first tooth, dry in the day, traffic alone; added 24 Dec 2026: simple instructions",
+      "usedFor": "Speech items and the pincer grasp in its age checks; smiling back, first words, pointing and two-word sentences in its speech and language table; gives no age for the four movement milestones; added 22 Dec 2026: rolling over, the first tooth, dry in the day, traffic alone; added 24 Dec 2026: simple instructions, holding the head up",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -224,23 +241,6 @@
         {
           "file": "hse_milestones-7-12-months.html",
           "sha256": "fb15a4a51d02f368b1fe3e1e760e751fa5612d5acbc2933697b356fe540a3306"
-        }
-      ]
-    },
-    {
-      "id": "bioeg-infografik-motorik",
-      "pre": "Bundesinstitut für Öffentliche Gesundheit (BIÖG),",
-      "title": "Infografik: Motorische Entwicklung des Kindes",
-      "style": "quoted",
-      "post": "kindergesundheit-info.de (Germany). Infographic dated Jan. 2026. In German.",
-      "url": "https://www.kindergesundheit-info.de/infomaterial-service/infografiken/motorische-entwicklung-des-kindes/",
-      "licence": "CC BY-NC-ND, as marked on the infographic",
-      "usedFor": "The infographic's age ranges; added 22 Dec 2026: rolling over",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "bioeg_infografik-motorische-entwicklung.html",
-          "sha256": "622a37d13b23392ff60545fca5b74cee3929b6b007ed97a008c60e8a0faa7bf0"
         }
       ]
     },
