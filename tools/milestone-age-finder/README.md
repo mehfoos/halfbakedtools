@@ -3,10 +3,19 @@
 Shows the ages that public health and professional bodies publish for children's developmental milestones, side by
 side: one row per body, each with what that body means by its age, how it describes the skill, and its own line on
 when to speak to a professional. It collates what bodies have published and adds no advice of its own. Ages are never
-averaged or merged, and the tool asks nothing about a child.
+averaged or merged, and the milestone pages ask nothing about a child. The Height and weight page does: it places a
+child's height and weight in published growth references.
 
 ## Status and next (24 Dec 2026)
 
+- **Height and weight page, 24 Dec 2026, on a branch, waiting for the owner's preview.** `pages/growth.astro`,
+  `web/growth.ts` (row choice, LMS), `web/growth-charts.ts` (drawing), `web/growth-ui.ts` (page),
+  `data/growth.json` built by `pipeline/build_growth.py FOLDER_OF_COPIES` (needs `pdftotext`). References: WHO, China,
+  India, US, Brazil, Mexico (height), Japan (averages), South Korea; Netherlands Turkish and Moroccan origin as the one
+  example of groups within a country. Not independently checked yet. Next, owner's call: an independent check; England's
+  figures by ethnic group; Indonesia, Pakistan, Thailand; body mass index and head size.
+  Terms to know: WHO's data may not be used to promote a business, South Korea's not commercially; the Chinese and
+  Indian tables print no reuse terms. Saudi Arabia (CC BY-NC-ND), RCPCH/UK90 (permission) and Germany are left out.
 - **Two topics from the French child health record, 24 Dec 2026 (owner saw the preview and chose
   "Check first, then merge"):** holding the head up (8 rows) and following simple instructions (8 rows), birth to
   2 years. The owner asked for anything new and important in the record. Past age 8 it has nothing the tool lacks.

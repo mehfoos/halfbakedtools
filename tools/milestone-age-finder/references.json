@@ -1620,6 +1620,331 @@
           "sha256": "da9a26fce3640bca0b50da4c7d4db307138e467066f002811e67a34babb12e5f"
         }
       ]
+    },
+    {
+      "id": "who-growth-0-5",
+      "pre": "World Health Organization,",
+      "title": "WHO Child Growth Standards: length/height-for-age and weight-for-age, expanded z-score tables by day",
+      "style": "italic",
+      "post": "2006. Four spreadsheets: boys and girls, days 0 to 1856, with L, M, S and standard deviation lines.",
+      "url": "https://www.who.int/tools/child-growth-standards/standards",
+      "licence": "WHO terms for its datasets, read 24 Dec. 2026: may be used in other products for public health purposes with credit, without alteration beyond minor changes, and not to promote a commercial enterprise",
+      "usedFor": "WHO height and weight from birth to 5 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "who2006_lhfa-boys-zscore-expanded.xlsx",
+          "sha256": "c4b1c9029ab9751a5f0888e32f35c7c0287a16d361885cf911ecf23b3f7f6b4f"
+        },
+        {
+          "file": "who2006_lhfa-girls-zscore-expanded.xlsx",
+          "sha256": "6aa2876319449a6b1f4d825848128902114ff53c67b92b86a0c5140846013059"
+        },
+        {
+          "file": "who2006_wfa-boys-zscore-expanded.xlsx",
+          "sha256": "b5b4748c6bfa5230e2eddafa1767629c349178b08d457f400b59422b8bfef86c"
+        },
+        {
+          "file": "who2006_wfa-girls-zscore-expanded.xlsx",
+          "sha256": "ee3ae12cb96c6c5541cdf43665c03ce6c984f877859a183a5f6104eb06a49a6e"
+        }
+      ]
+    },
+    {
+      "id": "who-growth-5-19",
+      "pre": "World Health Organization,",
+      "title": "Growth reference data for 5–19 years: height-for-age and weight-for-age, expanded z-score tables by month",
+      "style": "italic",
+      "post": "2007. Four spreadsheets: boys and girls, height from 61 to 228 months and weight from 61 to 120 months.",
+      "url": "https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators",
+      "licence": "WHO terms for its datasets, read 24 Dec. 2026: may be used in other products for public health purposes with credit, without alteration beyond minor changes, and not to promote a commercial enterprise",
+      "usedFor": "WHO height from 5 to 19 years and weight from 5 to 10 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "who2007_hfa-boys-z.xlsx",
+          "sha256": "d78fa8cafcab77dcb5f03d71506d92bdcb28f89c642816b6bb0eef466b007466"
+        },
+        {
+          "file": "who2007_hfa-girls-z.xlsx",
+          "sha256": "df07ee16d3d2916569f1d869b7c874d7b880a41321d871215ed0254cb16679b3"
+        },
+        {
+          "file": "who2007_wfa-boys-z.xlsx",
+          "sha256": "a6ed0d9f3cfa209747afe49f7503b7cc24a1be6b6a8e7222e85a36b7850cb99f"
+        },
+        {
+          "file": "who2007_wfa-girls-z.xlsx",
+          "sha256": "d747e068fcef4238cbaf1c201dd7788f266d9903685f4495360614eed0153562"
+        }
+      ]
+    },
+    {
+      "id": "nhc-growth-under-7",
+      "pre": "National Health Commission of the People's Republic of China,",
+      "title": "WS/T 423—2022, Growth standard for children under 7 years of age",
+      "style": "italic",
+      "post": "Health industry standard, in Chinese, issued 19 Sep. 2022. Tables A.1 to A.4 (percentiles) and B.1 to B.4 (standard deviation lines).",
+      "url": "https://www.nhc.gov.cn/wjw/c100311/202211/923e7646561d4b88b72da9097d4da4d5/files/1743494775650_75549.pdf",
+      "licence": "No copyright or reuse notice in the document",
+      "usedFor": "China's height and weight from birth to under 7 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "nhc2022_wst-423-2022-under-7.pdf",
+          "sha256": "1fa2f1f0b299028063fc82b58920a2ea058a04aa2bd7e5bf3e17e64e77c067e5"
+        }
+      ]
+    },
+    {
+      "id": "nhc-height-7-18",
+      "pre": "National Health Commission of the People's Republic of China,",
+      "title": "WS/T 612—2018, Standard for height level classification among children and adolescents aged 7–18 years",
+      "style": "italic",
+      "post": "Health industry standard, in Chinese, issued 15 Jun. 2018. Tables A.1 and A.2.",
+      "url": "https://www.nhc.gov.cn/ewebeditor/uploadfile/2018/07/20180704145256369.pdf",
+      "licence": "No copyright or reuse notice in the document",
+      "usedFor": "China's height from 7 to 18 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "nhc2018_wst-612-2018-height-7-18.pdf",
+          "sha256": "7664c361515ca125a08a07de16489dea00b41008cc1bc6e2168eaed3673b8b9c"
+        }
+      ]
+    },
+    {
+      "id": "iap-growth-5-18",
+      "pre": "Indian Academy of Pediatrics Growth Charts Committee, V. Khadilkar et al.,",
+      "title": "Revised IAP growth charts for height, weight and body mass index for 5- to 18-year-old Indian children",
+      "style": "quoted",
+      "post": "<i>Indian Pediatr.</i>, vol. 52, no. 1, pp. 47–55, Jan. 2015. Tables II to V.",
+      "url": "https://indianpediatrics.net/jan2015/47.pdf",
+      "licence": "No reuse licence stated",
+      "usedFor": "India's height and weight from 5 to 18 years, and the Academy's advice to use WHO's standards under 5",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "iap2015_growth-charts-5-18.pdf",
+          "sha256": "4968e92e31158a3ce223342ce2c9084baa868b14d86ea09a80d162a2b2143f32"
+        }
+      ]
+    },
+    {
+      "id": "cdc-growth-2000",
+      "pre": "Centers for Disease Control and Prevention (CDC), National Center for Health Statistics,",
+      "title": "Growth charts: percentile data files with LMS values",
+      "style": "quoted",
+      "post": "United States, 2000 CDC growth charts. Four files: length and weight from birth to 36 months, stature and weight from 2 to 20 years.",
+      "url": "https://www.cdc.gov/growthcharts/cdc-data-files.htm",
+      "licence": "US government work, public domain",
+      "usedFor": "United States height and weight from birth to 20 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "cdc2000_lenageinf.csv",
+          "sha256": "a334b86bc0ecde80d12cdc172dde17b4390ca53ac372b26dd0d72d8502ac2687"
+        },
+        {
+          "file": "cdc2000_wtageinf.csv",
+          "sha256": "73221dd4de82eb9a70c1e6dd45c9b9e285fa1a3d7fff4971c3b85c1be6e5feed"
+        },
+        {
+          "file": "cdc2000_statage.csv",
+          "sha256": "45130d2a9d7c50c54a47e7ba626b66c61d4554bc2d901198cedd9419a53f7251"
+        },
+        {
+          "file": "cdc2000_wtage.csv",
+          "sha256": "3406c9d125bcb69c062a9e84eb8c0209bfe9346542bdc1d308643750dcc241b7"
+        }
+      ]
+    },
+    {
+      "id": "proesp-growth-tables",
+      "pre": "Projeto Esporte Brasil,",
+      "title": "Brazilian growth reference study: z-score tables for height, weight and body mass index, 6 to 17 years",
+      "style": "italic",
+      "post": "Supplementary tables, SciELO Data, 2024. Tables 1, 2, 4 and 5.",
+      "url": "https://doi.org/10.48331/scielodata.XA4CFF",
+      "licence": "CC BY 4.0",
+      "usedFor": "Brazil's height and weight from 6 to 17 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "proesp2024_z-score-tables.pdf",
+          "sha256": "056f2b2373d6a2e76733c021c9a4a63eae83de791f3aba8850977e22b06be5b7"
+        }
+      ]
+    },
+    {
+      "id": "proesp-article",
+      "pre": "J. B. Mello, G. C. Nobre, A. R. Gaya, M. Duncan, A. Nevill, and A. Gaya,",
+      "title": "Growth charts of Brazilian youngs: 20-years data of 95,000 children and adolescents from “Projeto Esporte Brasil”",
+      "style": "quoted",
+      "post": "<i>Ciênc. saúde coletiva</i>, vol. 29, no. 5, May 2024.",
+      "url": "https://doi.org/10.1590/1413-81232024295.06412023",
+      "licence": "CC BY",
+      "usedFor": "Who was measured for Brazil's reference",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "brazil2024_growth-reference-article.html",
+          "sha256": "71c47082610517ef3b9333c04bf5308e641254c0a000218fc084c2b44589fb3d"
+        }
+      ]
+    },
+    {
+      "id": "mexico-height-2024",
+      "pre": "L. A. Flores, S. Datta Banik, N. Cameron, and I. J. Fragoso,",
+      "title": "Growth in height and its association with overweight and obesity in Mexican children: an evaluation based on a nationally representative sample (ENSANUT 2018)",
+      "style": "quoted",
+      "post": "<i>Front. Public Health</i>, vol. 12, 8 Mar. 2024, art. 1339195. Table 4, rows of the present study.",
+      "url": "https://doi.org/10.3389/fpubh.2024.1339195",
+      "licence": "CC BY",
+      "usedFor": "Mexico's height from 2 to 18 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "mexico2024_height-lms.html",
+          "sha256": "1c1f4a63b9bcbea7eddb19f3236f6bf0346b59257775183474cf21c3599c4642"
+        }
+      ]
+    },
+    {
+      "id": "mext-school-health-2024",
+      "pre": "Ministry of Education, Culture, Sports, Science and Technology (MEXT), Japan,",
+      "title": "School health statistics survey, fiscal year 2024: final results",
+      "style": "quoted",
+      "post": "In Japanese, 13 Feb. 2025. Table of mean height and weight by age and sex.",
+      "url": "https://www.mext.go.jp/content/20250213-mxt_chousa01-000040132_1.pdf",
+      "licence": "MEXT website terms: free to use, also commercially, with the source named; they say numerical data is not subject to copyright",
+      "usedFor": "Japan's mean height and weight from 5 to 17 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "mext2025_school-health-survey-r6.pdf",
+          "sha256": "00fb16dbb90981bfefcaa5e93d09fa89dc8160f0921bf5169895b83ae7b4c51c"
+        }
+      ]
+    },
+    {
+      "id": "kdca-growth-2017",
+      "pre": "Korea Disease Control and Prevention Agency,",
+      "title": "2017 growth charts for children and adolescents: data table",
+      "style": "quoted",
+      "post": "In Korean. Spreadsheet, sheets for height for age and weight for age.",
+      "url": "https://knhanes.kdca.go.kr/knhanes/grtcht/dwnld/dtDtl.do?pg=1&st=&sb=1&menuId=20011002&dataNo=7",
+      "licence": "KOGL type 2: use with the source named, not for commercial purposes",
+      "usedFor": "South Korea's height and weight from 3 to 18 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "kdca2017_growth-data-table.xlsx",
+          "sha256": "229a221a2488b0cbc370299627fa2c3f022a792be6d4369f1bec07a6476d94ee"
+        }
+      ]
+    },
+    {
+      "id": "kdca-growth-intro",
+      "pre": "Korea Disease Control and Prevention Agency,",
+      "title": "About the growth charts for children and adolescents",
+      "style": "quoted",
+      "post": "In Korean. History of the charts and the surveys behind them. No date shown.",
+      "url": "https://knhanes.kdca.go.kr/knhanes/grtcht/intr/srvyOtln.do",
+      "licence": "All rights reserved; facts taken only",
+      "usedFor": "Which surveys South Korea's charts rest on",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "kdca_growth-charts-introduction.html",
+          "sha256": "ad6aa480263c1d92856236206878d40aa9fb40fbe607481fdbe80b5bf7e70268"
+        }
+      ]
+    },
+    {
+      "id": "cdc-charts-what-to-know",
+      "pre": "Centers for Disease Control and Prevention (CDC), National Center for Health Statistics,",
+      "title": "Growth charts: what to know",
+      "style": "quoted",
+      "post": "Last reviewed 2 Sep. 2024. Answers on percentiles, z-scores, breastfed babies and the age of the 2000 data.",
+      "url": "https://www.cdc.gov/growthcharts/information-for-healthcare-professionals.htm",
+      "licence": "US government work, public domain",
+      "usedFor": "What a percentile is; who was measured for the 2000 charts; what to do if concerned",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "cdc_growth-charts-what-to-know.html",
+          "sha256": "fe830df3c7193c8cbf5f3b82b31835475813957f5f9dd0f45da2f3f18a4d2d9a"
+        }
+      ]
+    },
+    {
+      "id": "cdc-who-under-2",
+      "pre": "Centers for Disease Control and Prevention (CDC), National Center for Health Statistics,",
+      "title": "WHO growth standards for use in US infants and children birth to 2 years",
+      "style": "quoted",
+      "post": "Last reviewed 2 Sep. 2024.",
+      "url": "https://www.cdc.gov/growthcharts/who-growth-charts.htm",
+      "licence": "US government work, public domain",
+      "usedFor": "The United States' use of WHO's standards under 2 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "cdc_who-growth-charts-under-2.html",
+          "sha256": "9e83893c325bf3dd8c54fa34050dc797cf2526720a4e34d4a439541eb7cc7202"
+        }
+      ]
+    },
+    {
+      "id": "mgrs-parental-height",
+      "pre": "C. Garza, E. Borghi, A. W. Onyango, M. de Onis, and WHO Multicentre Growth Reference Study Group,",
+      "title": "Parental height and child growth from birth to 2 years in the WHO Multicentre Growth Reference Study",
+      "style": "quoted",
+      "post": "<i>Matern. Child Nutr.</i>, vol. 9, suppl. 2, 2013.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6860547/",
+      "licence": "Not yet checked",
+      "usedFor": "How much of the difference in length goes with the study site and with the parents' height",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "mgrs2019_parental-height.html",
+          "sha256": "6b6e629a661b2df53e159f6fbb3cf0d9997835b0363c955059ec46ee584ae711"
+        }
+      ]
+    },
+    {
+      "id": "nl-turkish-moroccan",
+      "pre": "Y. Schönbeck, P. van Dommelen, R. A. HiraSing, and S. van Buuren,",
+      "title": "Trend in height of Turkish and Moroccan children living in the Netherlands",
+      "style": "quoted",
+      "post": "<i>PLoS One</i>, vol. 10, no. 5, May 2015. Table 2.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4418672/",
+      "licence": "CC BY",
+      "usedFor": "Height of children of Turkish and Moroccan origin in the Netherlands, birth to 18 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "nl2015_turkish-moroccan-growth.html",
+          "sha256": "2525ea78a6bef2b2d780b56b646ee90b673974773aba1f622576e189a35c2f76"
+        }
+      ]
+    },
+    {
+      "id": "who-weight-to-10",
+      "pre": "World Health Organization,",
+      "title": "Weight-for-age (5–10 years)",
+      "style": "quoted",
+      "post": "Growth reference data for 5–19 years. No date shown.",
+      "url": "https://www.who.int/tools/growth-reference-data-for-5to19-years/indicators/weight-for-age-5to10-years",
+      "licence": "CC BY-NC-SA 3.0 IGO (WHO publications)",
+      "usedFor": "Why WHO gives no weight for age past 10 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "who2007_weight-for-age-5-10-page.html",
+          "sha256": "27bc6f8b7b580e8a3d60b46372da1685be974d6df7a47750921b68a80d2baf57"
+        }
+      ]
     }
   ]
 }
