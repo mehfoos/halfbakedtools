@@ -16,9 +16,9 @@ child's height, weight, body mass index and head size in published growth refere
   are applied. Japan's young children were read a second time (J1 to J8) and the row choice corrected; the new monthly
   tables are checked by script only. **Added 24 Dec (PR 56, on the owner's word): body mass index, head size,
   Thailand (its digits are read from their outlines, needs `pdftocairo`), and England's shares by ethnic group
-  (`data/growth-england.json`); independently checked, no wrong figure, B1 to B12 answered.** Not done, as they need
-  Chrome to save copies: CDC's head size chart from 2 to 3 years (`hcageinf`) and a line on its 2022 charts for very high
-  body mass index. Next: replace South Korea's charts when the 2027 ones
+  (`data/growth-england.json`); independently checked, no wrong figure, B1 to B12 answered.** CDC's head size
+  chart from 2 to under 3 and a line on its 2022 charts for very high body mass index were added after (B4, B8; script
+  checks only). Next: replace South Korea's charts when the 2027 ones
   come out (due end of December 2027). Not found: Indonesia's tables (the
   sites don't open), any Pakistani ministry statement on growth figures; Hong Kong has curves only.
   Terms to know: WHO's data may not be used to promote a business, South Korea's not commercially; the Chinese and

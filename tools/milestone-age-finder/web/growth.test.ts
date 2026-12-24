@@ -271,3 +271,11 @@ test("China's birth row is for the day of birth only", () => {
     assert.deepEqual([on(0), on(1), on(26), on(27), on(31)], ["at birth", undefined, undefined, "1 month", "1 month"], k);
   }
 });
+
+test("United States head size: WHO's under 2, CDC's own from 2 to under 3", () => {
+  const all = withWho(data), on = (y: number, m: number) => pickRow(all.refs.us.boys.head, at(y, m));
+  assert.equal(on(1, 11)!.seg.whos, true);
+  assert.equal(on(2, 0)!.seg.ages[on(2, 0)!.i], 24.5);
+  near(rowLines(on(2, 11)!)[3].value, 49.65422952, 0.001); // hcageinf, boys, 35.5 months, P50
+  assert.equal(on(3, 0), null);
+});
