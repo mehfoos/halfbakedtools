@@ -1,0 +1,109 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import { FORMATS } from "../web/clean.ts";
+import { PNG_KEEP } from "../web/images.ts";
+import { KINDS } from "../web/types.ts";
+const { cite } = referencesFor(references);
+const vendor = `${import.meta.env.BASE_URL}tools/file-privacy-cleaner/vendor/licenses/`;
+---
+<ToolLayout slug="file-privacy-cleaner" page="methods">
+  <h1>Methods and limits</h1>
+
+  <h2>Inputs and defaults</h2>
+  <p>You choose any number of files. Each is read by your own browser, in the background, and nothing leaves your
+  device: the page has no way to send data, and a browser security policy blocks connections to other sites (tested on
+  every build). Files are recognised by their first bytes, not their name.</p>
+  <ul class="prose">
+    <li><strong>What to remove:</strong> every detail found has a tick box, and everything starts ticked, which means removed. Untick a detail, or a whole group, to keep it in the copy. With several files you can choose for all of them at once; a choice made later for one file wins for that file.</li>
+    <li><strong>Names on comments and tracked changes</strong>, when ticked, become "Author 1", "Author 2" and so on, the same person keeping the same number, so a conversation can still be followed.</li>
+    <li><strong>Plain names</strong> (off): copies are called file-1.jpg, file-2.pdf. When off, "photo.jpg" becomes "photo-cleaned.jpg".</li>
+  </ul>
+  <div class="table-wrap"><table class="small">
+    <thead><tr><th>Kind of file</th><th>File endings</th></tr></thead>
+    <tbody>{FORMATS.map((f) => <tr><td>{f.label}</td><td>{f.exts.map((e) => `.${e}`).join(" ")}</td></tr>)}</tbody>
+  </table></div>
+  <p>Any other file is refused with a reason and is never offered as clean.</p>
+
+  <h2>How it works</h2>
+  <p>The tool lists what it finds in six groups ({Object.values(KINDS).join("; ")}), builds a copy without it, then
+  reads the copy again in the same way. "Checked again after cleaning" means that second reading found none of the
+  ticked details, and found every detail you chose to keep. If either fails, the page says which.
+  Your original file is never changed. Where a file is made of labelled blocks, the tool keeps only the blocks on a
+  list of those needed to show or play it, so an unknown kind of hidden block is left out too.</p>
+  <p>The sections below say what happens when everything is ticked. A detail you keep is left as it was; the blocks
+  around it are emptied or written again without the rest. Some things can't be kept and are marked "always removed":
+  digital signatures (any change to the file breaks them), earlier saved versions, leftover data in empty space, the
+  list of extra pictures in a JPEG, and blocks that can't be read or rebuilt. A video or second picture stored after a
+  photo can be kept only whole, with any details of its own, and the page says so.</p>
+
+  <h3>Pictures</h3>
+  <ul class="prose">
+    <li><strong>JPEG:</strong> removes the Exif block (camera, owner, serial number, dates, GPS <Fragment set:html={cite("exif")} />), XMP, IPTC and Photoshop data, comments, other programs' blocks, small previews, and anything after the end of the picture (motion photo videos, extra pictures, HDR layers). Keeps the picture data unchanged, the colour profile, and Adobe's colour block. If the photo has a rotation note, a new Exif block with only that note is written.</li>
+    <li><strong>TIFF:</strong> takes hidden tags, such as artist, computer, software and date <Fragment set:html={cite("tiff6")} />, out of each page's list and writes zeros over what they pointed to. Nothing else moves. If hidden and picture data overlap, the file is refused.</li>
+    <li><strong>PNG:</strong> keeps only the blocks that affect how the picture looks <Fragment set:html={cite("png3")} />: {PNG_KEEP.join(", ")}, plus a rotation note. Data after the end is dropped.</li>
+    <li><strong>WebP:</strong> removes the Exif, XMP and unknown blocks and corrects the header's flags <Fragment set:html={cite("webp")} />.</li>
+    <li><strong>GIF:</strong> removes comments and programs' own blocks, which aren't part of the picture <Fragment set:html={cite("gif89a")} />, but keeps the looping setting and colour profile.</li>
+    <li><strong>HEIC, HEIF, AVIF:</strong> writes an empty Exif block and an empty XMP block over the originals, in place. A motion photo's video is blanked.</li>
+    <li><strong>SVG:</strong> removes comments, the metadata block, and the entries of drawing programs (Inkscape, Illustrator, Figma and others), which can hold file paths. Pictures inside are cleaned too.</li>
+  </ul>
+
+  <h3>Video and sound</h3>
+  <ul class="prose">
+    <li><strong>MP4, MOV, M4V, M4A, 3GP:</strong> these are nested boxes whose positions refer to each other, so nothing is moved. Creation and change dates (seconds counted from 1904) are set to zero; boxes of user data, tags and unknown content are renamed "free", which players skip <Fragment set:html={cite("qtff")} />, and filled with zeros; track names and the encoder's name are blanked. A track of sensor readings, such as GoPro's, which can hold GPS positions through the video, has its readings overwritten with zeros.</li>
+    <li><strong>FLAC:</strong> keeps the stream information, the only block that is required <Fragment set:html={cite("flac")} />, and the seek table.</li>
+    <li><strong>MP3:</strong> removes ID3 tags <Fragment set:html={cite("id3")} /> at both ends, APE tags and lyrics blocks. <strong>WAV:</strong> keeps the format, sound, cue and loop blocks.</li>
+    <li>In all of these the picture and sound data are copied unchanged. Song titles, artists and cover art are removed too.</li>
+  </ul>
+
+  <h3>Word, Excel, PowerPoint and OpenDocument</h3>
+  <p>These are zip files of XML and pictures. Compared with the kinds of data Microsoft's own Document Inspector looks
+  for <Fragment set:html={cite("ms-inspector")} />, this tool removes details about people and leaves content alone.</p>
+  <ul class="prose">
+    <li><strong>Removed:</strong> all document properties (author, last saved by, organisation, dates, editing time, custom properties), the preview picture, printer settings, document server details, sensitivity labels, the template's folder, mail merge links, the folder an Excel file was saved in, PowerPoint's change record, account details of commenters, who refreshed a pivot table, digital signatures, LibreOffice's stored earlier versions, original names of picture files, and Word's editing session numbers <Fragment set:html={cite("rsids")} />, which can link copies of the same document.</li>
+    <li><strong>Pictures, sound and documents inside</strong> are cleaned in the same way.</li>
+    <li><strong>Kept, with a note on the page:</strong> comments, tracked changes and deleted text, hidden text, hidden sheets, rows and slides, speaker notes, cropped-off parts of pictures, macros, data connections, pivot table data, links to local files, and other programs' custom data.</li>
+    <li>If a removed name also appears in the document's text, the page says so.</li>
+    <li>The zip is written again with every date set to 1 January 1980.</li>
+  </ul>
+
+  <h3>PDF</h3>
+  <p>The PDF is read into its objects and written again <Fragment set:html={cite("pdf17")} />. Removed: the document
+  properties and XMP blocks, the number linking copies, programs' private data, page previews, names and dates on
+  comments, digital signatures, and camera details inside JPEG photos. Only objects the document still uses are
+  written, so earlier versions kept inside the file by past edits are left behind. Pages, form fields, links, bookmarks,
+  comments' text, layers and attached files are kept.</p>
+
+  <h2>Missing data, assumptions and exclusions</h2>
+  <ul class="prose">
+    <li>Values are shown as the file gives them; long ones are cut at 200 characters. Entries the tool has no name for are counted, not listed, but are still removed.</li>
+    <li>A GPS position is shown as degrees north and east (negative for south and west), from the file's degrees, minutes and seconds: 51° 30′ 0″ N is 51 + 30/60 + 0/3600 = 51.50000.</li>
+    <li>Not supported: old Office files (.doc, .xls, .ppt), RTF, e-books, zip files, camera RAW, password-protected files, OGG, AVI, MKV and WebM.</li>
+  </ul>
+
+  <h2>What has been checked</h2>
+  <p>On 24 December 2026: 87 sample files, most of them ExifTool's own test files, were cleaned and read again with
+  ExifTool 13.70, a separate program. No author, place, date or device entry was left. For files made for the test, the
+  pictures (pixel by pixel), video frames, sound, PDF pages and documents as drawn by LibreOffice were identical before
+  and after. Details are in VERIFICATION.md in the repository. Not checked yet: copies opened in Microsoft Office,
+  Safari and Firefox, phones, and videos from real GoPro, drone or phone cameras.</p>
+
+  <h2>Limitations</h2>
+  <ul class="prose">
+    <li><strong>What can be seen, heard or read is not changed:</strong> faces, street signs, voices, names in the text, invisible watermarks, and printed or on-screen marks. A black box drawn over text in a PDF may still have the text under it.</li>
+    <li>A camera sensor leaves a faint pattern in its pictures that specialists can sometimes match to the camera. This tool doesn't remove it.</li>
+    <li>Some video encoders write their name and settings inside the picture data itself, which isn't touched.</li>
+    <li>A picture stored as JPEG 2000 inside a PDF keeps any details of its own.</li>
+    <li>Colour profiles are kept, because removing them changes the colours. A profile made by calibrating a screen can name the screen.</li>
+    <li>A PDF loses its PDF/A (archiving) and PDF/UA (accessibility) labels, and any signature.</li>
+    <li>Where you send or post a file, that service still learns what it can from your account and connection.</li>
+  </ul>
+
+  <h2>Licences</h2>
+  <p>PDFs are read and written with @cantoo/pdf-lib (<a href={`${vendor}pdf-lib-LICENSE.md`}>MIT</a>), zip files with
+  fflate (<a href={`${vendor}fflate-LICENSE.txt`}>MIT</a>). Everything else is this site's own code.</p>
+
+  <h2>Changes</h2>
+  <ul class="prose small"><li><strong>24 December 2026:</strong> first version.</li></ul>
+</ToolLayout>

@@ -1,0 +1,24 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { CSP } from "../web/csp.ts";
+import { FORMATS } from "../web/clean.ts";
+import "../web/style.css";
+const methods = `${import.meta.env.BASE_URL}tools/file-privacy-cleaner/methods/`;
+const policy = import.meta.env.PROD ? CSP : "";
+const groups = [...new Set(FORMATS.map((f) => f.group))];
+---
+<ToolLayout slug="file-privacy-cleaner" page="index">
+  {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
+  <h1>File privacy cleaner</h1>
+  <p class="lede">See what your files say about you (names, places, dates, devices) and download copies without it. You choose what goes and what stays. Everything is done by your own browser: nothing is uploaded.</p>
+  <div id="fpc"><noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript></div>
+  <Caveat kind="alpha">Keep your original files, and open each copy before you share it. This removes hidden details, not what can be seen or read in the file itself, such as a face, a street sign or a name in the text. See <a href={methods}>Methods and limits</a>.</Caveat>
+  <details class="sans small"><summary>Kinds of file it cleans</summary>
+    <ul>{groups.map((g) => <li><strong>{g}:</strong> {FORMATS.filter((f) => f.group === g).map((f) => f.label).join("; ")}.</li>)}</ul>
+  </details>
+  <script>
+    import { start } from "../web/main.ts";
+    start(document.getElementById("fpc")!);
+  </script>
+</ToolLayout>

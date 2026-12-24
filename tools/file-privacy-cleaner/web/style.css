@@ -1,0 +1,35 @@
+/* Styles of the file privacy cleaner. Light colours only, like the rest of the site. */
+#fpc { font-family: var(--sans); }
+#fpc .drop { border: 2px dashed var(--line-soft); border-radius: 8px; padding: 28px 16px; text-align: center; background: #fff; }
+#fpc .drop.over { border-color: var(--navy); background: var(--beige); }
+#fpc .drop .big { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin: 0 0 10px; }
+#fpc .drop .small { max-width: 34em; margin: 10px auto 0; }
+#fpc button { font: inherit; font-size: 0.95rem; padding: 7px 12px; border: 1px solid var(--navy); border-radius: 6px; background: #fff; color: var(--navy); cursor: pointer; }
+#fpc button.primary { background: var(--navy); color: #fff; font-weight: 700; }
+#fpc button:disabled { opacity: 0.45; cursor: default; }
+#fpc .row { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 10px 0; }
+#fpc .settings { margin: 12px 0; }
+#fpc .status { min-height: 1.4em; overflow-wrap: anywhere; }
+#fpc .card { border: 1px solid var(--line-soft); border-radius: 8px; background: #fff; padding: 12px 14px; margin: 12px 0; overflow-wrap: anywhere; }
+#fpc .card p { margin: 6px 0; }
+#fpc .fname { font-weight: 700; }
+#fpc .verdict.ok { color: var(--good); }
+#fpc .verdict.bad, #fpc .left { color: var(--bad); }
+#fpc details { margin: 8px 0; }
+/* Quieter than the site's usual open section, as a page can show many of these. */
+#fpc details, #fpc details > summary { background: none; }
+#fpc details[open] > summary { color: var(--navy); }
+#fpc details > summary { padding-left: 22px; }
+#fpc details > summary::before { left: 2px; }
+/* A tick box and its text; the text wraps beside the box, not under it. */
+#fpc .settings, #fpc .choices label { display: flex; gap: 8px; align-items: baseline; }
+#fpc .settings input, #fpc .choices input { flex: none; }
+#fpc .choices label { padding: 3px 0; }
+#fpc .choices label > span { min-width: 0; }
+#fpc .choices .group { margin-top: 8px; }
+#fpc .choices .whole { font-weight: 700; }
+#fpc .choices .group label:not(.whole) { margin-left: 24px; }
+#fpc .choices .label { color: var(--muted); }
+#fpc .every > summary { font-weight: 700; }
+#fpc details.keep { background: var(--beige); border-radius: 6px; padding: 8px 12px; }
+#fpc .keep ul { margin: 6px 0 0; padding-left: 1.2em; }

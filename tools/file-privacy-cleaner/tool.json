@@ -1,0 +1,19 @@
+{
+  "slug": "file-privacy-cleaner",
+  "name": "File privacy cleaner",
+  "summary": "See the hidden details in photos, PDFs, Word, Excel, PowerPoint and LibreOffice files, videos and sound (author, GPS position, dates, camera, editing history), and download copies without them, many files at once. Everything is done inside your browser: your files are never uploaded.",
+  "tagline": "See and remove the names, places and dates hidden in your files.",
+  "order": 3,
+  "topic": "Documents",
+  "status": "alpha",
+  "health": false,
+  "added": "2026-12-24",
+  "pages": [
+    { "page": "index", "label": "Clean files" },
+    { "page": "methods", "label": "Methods and limits" }
+  ],
+  "vendor": {
+    "licenses/pdf-lib-LICENSE.md": "@cantoo/pdf-lib/LICENSE.md",
+    "licenses/fflate-LICENSE.txt": "fflate/LICENSE"
+  }
+}

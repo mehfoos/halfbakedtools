@@ -1,0 +1,192 @@
+{
+  "_comment": "This tool's references, in citation order. Rules: AGENTS.md, \"Sources\".",
+  "sources": [
+    {
+      "id": "exif",
+      "pre": "Camera &amp; Imaging Products Association,",
+      "title": "Exchangeable image file format for digital still cameras: Exif Version 2.31",
+      "style": "italic",
+      "post": "CIPA DC-008-2016 (English translation), copy hosted by the University of Massachusetts Amherst.",
+      "url": "https://people.cs.umass.edu/~liberato/courses/2017-spring-compsci365/files/DC-008-Translation-2016-E.pdf",
+      "licence": "Copyright CIPA; cited only",
+      "usedFor": "Numbers of the tags for owner, serial number, author, copyright and the GPS pointer",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "fileprivacy_cipa-dc-008-2016-e.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "tiff6",
+      "pre": "Aldus Corporation,",
+      "title": "TIFF Revision 6.0",
+      "style": "italic",
+      "post": "June 1992, copy hosted by the ITU.",
+      "url": "https://www.itu.int/itudoc/itu-t/com16/tiff-fx/docs/tiff6.pdf",
+      "licence": "Copyright Adobe; cited only",
+      "usedFor": "Tags for artist, computer, software, date, description, maker and model",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "fileprivacy_tiff6.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "png3",
+      "pre": "W3C,",
+      "title": "Portable Network Graphics (PNG) Specification (Third Edition)",
+      "style": "italic",
+      "post": "Chunk types and their order.",
+      "url": "https://www.w3.org/TR/png-3/",
+      "licence": "W3C permissive document license",
+      "usedFor": "Which PNG chunks draw the picture and which only describe it",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "fileprivacy_w3c-png-3.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "webp",
+      "pre": "J. Zern, P. Massimino, and J. Alakuijala,",
+      "title": "WebP Image Format",
+      "style": "quoted",
+      "post": "RFC 9649, IETF, 2024.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9649.txt",
+      "licence": "IETF Trust legal provisions",
+      "usedFor": "WebP chunks and the header's Exif and XMP flags",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "fileprivacy_rfc9649.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "gif89a",
+      "pre": "CompuServe Incorporated,",
+      "title": "Graphics Interchange Format, Version 89a",
+      "style": "italic",
+      "post": "1990, copy hosted by W3C.",
+      "url": "https://www.w3.org/graphics/gif/spec-gif89a.txt",
+      "licence": "Free to use with credit, as the document states; cited only",
+      "usedFor": "Comment and application extensions, and that they aren't part of the picture",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "fileprivacy_gif89a.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "qtff",
+      "pre": "Apple Computer, Inc.,",
+      "title": "QuickTime File Format",
+      "style": "italic",
+      "post": "Mar. 1, 2001.",
+      "url": "https://developer.apple.com/standards/qtff-2001.pdf",
+      "licence": "Copyright Apple; cited only",
+      "usedFor": "Free space boxes, unknown boxes, creation times (seconds from 1904), user data, handler names",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "fileprivacy_apple-qtff-2001.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "rsids",
+      "pre": "Microsoft,",
+      "title": "Rsids Class (DocumentFormat.OpenXml.Wordprocessing)",
+      "style": "quoted",
+      "post": "Microsoft Learn (quoting the Office Open XML standard).",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.rsids?view=openxml-3.0.1",
+      "licence": "Copyright Microsoft; cited only",
+      "usedFor": "What Word's editing session numbers are",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "fileprivacy_microsoft-rsids.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ms-inspector",
+      "pre": "Microsoft Support,",
+      "title": "Remove hidden data and personal information by inspecting documents, presentations, or workbooks",
+      "style": "quoted",
+      "post": "Microsoft.",
+      "url": "https://support.microsoft.com/en-us/office/collab-files/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks",
+      "licence": "Copyright Microsoft; cited only",
+      "usedFor": "The kinds of hidden data Microsoft's own Document Inspector looks for",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "fileprivacy_microsoft-document-inspector.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pdf17",
+      "pre": "Adobe Systems Incorporated,",
+      "title": "Document management, Portable document format, Part 1: PDF 1.7",
+      "style": "italic",
+      "post": "PDF 32000-1:2008, clauses 7.5.6 (incremental updates), 12.5 (annotations), 14.3 (metadata) and 14.5 (page-piece dictionaries).",
+      "url": "https://opensource.adobe.com/dc-acrobat-sdk-docs/pdfstandards/PDF32000_2008.pdf",
+      "licence": "Copyright Adobe; free to read",
+      "usedFor": "Where a PDF keeps its details, comments and earlier versions",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "fileprivacy_adobe-pdf32000-2008.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "flac",
+      "pre": "M. van Beurden and A. Weaver,",
+      "title": "Free Lossless Audio Codec (FLAC)",
+      "style": "quoted",
+      "post": "RFC 9639, IETF, 2024.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9639.txt",
+      "licence": "IETF Trust legal provisions",
+      "usedFor": "FLAC metadata blocks: only the stream information block is required",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "fileprivacy_rfc9639.txt",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "id3",
+      "pre": "M. Nilsson,",
+      "title": "ID3 tag version 2.4.0 - Native Frames",
+      "style": "quoted",
+      "post": "id3.org, 2000.",
+      "url": "https://id3.org/id3v2.4.0-frames",
+      "licence": "Free to read",
+      "usedFor": "What each MP3 tag entry holds",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "fileprivacy_id3v2.4.0-frames.html",
+          "pending": true
+        }
+      ]
+    }
+  ]
+}
