@@ -14,8 +14,6 @@ import { checksOf, versionValues } from "./checks.ts";
 import { analyse, dimTeX, isPlain, sameDimension } from "./dimensions.ts";
 import { picturesOf } from "./pictures/index.ts";
 import type { Dim } from "./types.ts";
-import { ancestors, descendants, linkUp } from "./maplinks.ts";
-import { mapFile } from "./mapdata.ts";
 import { SHAPES } from "./tables/shapes.ts";
 import type { Table } from "./tables/tables.ts";
 import { USES, bodyOf } from "./tables/uses.ts";

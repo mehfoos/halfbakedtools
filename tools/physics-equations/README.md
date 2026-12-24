@@ -9,7 +9,6 @@ Pure mathematics is left out.
 - **Tables of measured values, 24 Dec 2026:** a "Tables" section (20 pages, 1,569 rows), 18 shapes as small calculators, and "Look up in a table…" in the calculators' list of common values.
   How they were made and checked: the methods page, `DECISIONS.md` and `VERIFICATION.md`. **Next:** open sources for emissivity (NBS and NASA measurement reports), permeability of soils, wood, and aircraft alloys; the owner's
   answer on the terms of the USDA *Wood Handbook* and MIL-HDBK-5J; "Tables used here" on topic pages when those exist.
-
 - **Redesign, agreed by the owner on 24 Dec 2026** (`DECISIONS.md`), in five steps, each shown as a rendered preview before it goes live:
   1. Equation page: conditions, then the calculator with one row per symbol, graph, drawing, connections (five first, the rest grouped by topic), then dimensions, sources and
      checks folded. Built.
@@ -17,10 +16,11 @@ Pure mathematics is left out.
   3. Twelve foundation equations in five theories (`web/records/theories.ts`) and 32 links of a second kind, from a deeper law to what it becomes under a stated condition
      (`web/records/special-cases.ts`), each with a source. Three new entries: the Dirac equation, the geodesic equation and conservation of charge, so 1,674 in all. Built, read a second time and
      corrected; two links were dropped for want of a source (`VERIFICATION.md`).
-  4. The contents page and the map open on the foundations, then the key laws, then everything; a page for each theory; the way from the foundations on each equation's page. Built; waits for the
-     owner's OK of the preview.
+  4. The contents page and the map open on the foundations, then the key laws, then everything; a page for each theory; the way from the foundations on each equation's page. Built.
   5. "The same mathematical form": 417 equations share their form with at least one other. It is found from the formulas (`web/forms.ts`), and each of their pages has a table of which quantity plays
-     which part. Built; waits for the owner's OK of a preview on a sample.
+     which part. Built.
+
+  All five live since 24 Dec 2026, on the owner's OK of the previews.
 - **Map on short windows, 23 Dec 2026:** on a laptop the foot of the map lay below the window, and so did the bar with the "Details" button. The bar now stays inside the window, and scrolling
   over a map that is partly hidden first brings it into view and only then zooms (`DECISIONS.md`, `VERIFICATION.md`). Each equation's page links to all four map views.
 - **Source copies, 24 Dec 2026:** nearly all sources are saved in the owner's private store; each is recorded here with its SHA-256 where it could be checked. A file over 10 MB is saved but still marked `pending` here unless it was hashed in the browser, because the tools available could not hash it (the owner chose not to download large GitHub zips a second time). Not yet saved: one record that shares another's zip (`cheung-skulenotes`). Tatum's Geometric Optics was saved by the owner from the LibreTexts full-book export of 9 June 2026, so it may differ from the page version the record cites.
