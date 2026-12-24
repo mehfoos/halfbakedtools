@@ -16,9 +16,6 @@ const home = `${base}tools/milestone-age-finder/`;
 const data = JSON.parse(readFileSync("tools/milestone-age-finder/data/growth.json", "utf8")) as GrowthData;
 const whoMedian = (sex: Sex, months: number) =>
   rowLines(pickRow(data.refs.who[sex].height, ageFromYearsMonths(Math.floor(months / 12), months % 12)!)!).find((l) => l.name === "P50")!.value;
-const NL_AGES = [12, 24, 60, 120, 180, 216];
-const nl = data.netherlands.filter((r) => NL_AGES.includes(r.months));
-const sexes: Sex[] = ["girls", "boys"];
 ---
 <ToolLayout slug="milestone-age-finder" page="growth" description="Enter a child's age, height and weight and see where they fall in the growth figures of the World Health Organization, China, India, the United States, Brazil, Mexico, Japan and South Korea.">
   <div class="gr-page">
@@ -105,6 +102,7 @@ const sexes: Sex[] = ["girls", "boys"];
       <h3>{k === "height" ? "Height by age" : "Weight by age"}</h3>
       <div id={`g-chart-${k}`} class="g-chart"></div>
       <p id={`g-read-${k}`} class="small sans g-read"></p>
+      <p id={`g-step-${k}`} class="small sans"></p>
       <details class="g-tab"><summary>Figures behind this chart</summary><div id={`g-data-${k}`}></div></details>
     </Fragment>
   ))}
@@ -114,19 +112,10 @@ const sexes: Sex[] = ["girls", "boys"];
     <li><strong>Sex.</strong> Every source has separate tables for girls and boys. In WHO's tables the median girl and boy are {whoMedian("girls", 60).toFixed(1)} and {whoMedian("boys", 60).toFixed(1)} cm at 5 years, {whoMedian("girls", 144).toFixed(1)} and {whoMedian("boys", 144).toFixed(1)} cm at 12, and {whoMedian("girls", 228).toFixed(1)} and {whoMedian("boys", 228).toFixed(1)} cm at 19 <Fragment set:html={cite("who-growth-0-5", "who-growth-5-19")} />.</li>
     <li><strong>Country, in the first two years.</strong> WHO followed children in six countries, all growing in conditions meant to support healthy growth. Of the variation in their length from birth to 2 years, 3% went with the country they lived in and 70% with differences between children in the same place <Fragment set:html={cite("mgrs-parental-height", "cdc-who-under-2")} />.</li>
     <li><strong>Parents' height.</strong> In the same study, the parents' average height accounted for about 16% of the differences between children, from 11% in Ghana to 21% in India <Fragment set:html={cite("mgrs-parental-height")} />.</li>
-    <li><strong>Who was measured, and when.</strong> India's figures come from better-off families in cities. Most of the United States' come from surveys of 1963 to 1980, so its weights are from before obesity became more common. Mexico's and Japan's are recent. The table below has the details.</li>
+    <li><strong>Family origin.</strong> None of the references here has separate figures by ethnic group. Differences within a country exist: in one Dutch study, 18 year olds with a parent born in Turkey or Morocco were 5.5 to 7 cm shorter than those of Dutch origin <Fragment set:html={cite("nl-turkish-moroccan")} />.</li>
+    <li><strong>Who was measured, and when.</strong> India's own figures, from 5 years, come from better-off families in cities. Most of the United States' come from surveys of 1963 to 1980, so its weights are from before obesity became more common. Mexico's and Japan's are recent. The table below has the details.</li>
     <li><strong>Puberty.</strong> Growth speeds up in puberty, which starts at different ages: see <a href={`${home}puberty/`}>Puberty</a>. That is why WHO gives no weight for age past 10 <Fragment set:html={cite("who-weight-to-10")} />.</li>
   </ul>
-
-  <h3>Family origin within one country: the Netherlands</h3>
-  <p>A 2009 study measured children in the Netherlands with a parent born in Turkey or Morocco. At 18 they were 5.5 cm (boys) to 7 cm (girls) shorter than children of Dutch origin, and 2 to 3 cm taller than the same groups in 1997. Their height did not differ significantly by their parents' level of education <Fragment set:html={cite("nl-turkish-moroccan")} />. No source with reusable figures by ethnic group was found for other countries, so this is one example, not a rule.</p>
-  <div class="table-scroll" tabindex="0" role="region" aria-label="Table: average height by family origin in the Netherlands">
-    <table>
-      <thead><tr><th>Age</th>{sexes.map((s) => <Fragment><th class="num">{s === "girls" ? "Girls" : "Boys"}: Turkish origin</th><th class="num">Moroccan origin</th><th class="num">WHO median</th></Fragment>)}</tr></thead>
-      <tbody>{nl.map((r) => <tr><td>{r.months / 12} {r.months === 12 ? "year" : "years"}</td>{sexes.map((s) => <Fragment><td class="num">{r.turkish[s][0].toFixed(1)}</td><td class="num">{r.moroccan[s][0].toFixed(1)}</td><td class="num">{whoMedian(s, r.months).toFixed(1)}</td></Fragment>)}</tr>)}</tbody>
-    </table>
-  </div>
-  <p class="small sans">Average height in cm; WHO's column is its median.</p>
 
   <h2 class="area-h">The references</h2>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Table: the references">

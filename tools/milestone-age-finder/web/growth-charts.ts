@@ -36,7 +36,7 @@ export function stripSvg(d: GrowthData, o: Opts): string {
   rows.forEach(({ r, p, l }, i) => {
     const y = top + i * RH, by = y + 26, at = (n: string) => l.find((q) => q.name === n)?.value;
     const words = value === null ? rangeWords(l, units, measure) : p!.seg.kind === "mean" ? meanWords(value - l[0].value, units, measure) : place(p!, value).text;
-    g += `<text x="${L}" y="${y + 17}" font-weight="700" fill="${INK}">${r.short}</text><text x="${R}" y="${y + 17}" text-anchor="end" fill="${INK}">${words}</text>`;
+    g += `<text x="${L}" y="${y + 17}" font-weight="700" fill="${INK}">${r.short}${p!.seg.whos ? " (uses WHO's)" : ""}</text><text x="${R}" y="${y + 17}" text-anchor="end" fill="${INK}">${words}</text>`;
     const lo = l[0].value, hi = l[l.length - 1].value, q1 = at("P25") ?? at("SD-1"), q3 = at("P75") ?? at("SD1"), mid = at("P50") ?? at("SD0") ?? at("mean")!;
     if (l.length > 1) g += `<rect x="${f(x(lo * k))}" y="${by}" width="${f(x(hi * k) - x(lo * k))}" height="14" rx="4" fill="${BAND}" stroke="${BLUE}" stroke-width="0.75"/><rect x="${f(x(q1! * k))}" y="${by}" width="${f(x(q3! * k) - x(q1! * k))}" height="14" fill="${BAND_IN}"/>`;
     g += p!.seg.kind === "mean" ? `<circle cx="${f(x(mid * k))}" cy="${by + 7}" r="5" fill="#fff" stroke="${BLUE}" stroke-width="2.5"/>` : `<line x1="${f(x(mid * k))}" x2="${f(x(mid * k))}" y1="${by - 1}" y2="${by + 15}" stroke="#0b3f7d" stroke-width="2.5"/>`;
@@ -131,9 +131,17 @@ export function growthSvg(d: GrowthData, id: RefId, win: WindowId, o: Opts & { s
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" data-from="${w.from}" data-to="${w.to}" data-l="${L}" data-r="${R}" role="img" aria-label="${measure === "height" ? "Height" : "Weight"} by age, ${sex}, ${name}, ${w.label} years. The table under the chart gives the figures." font-family="var(--sans)" font-size="13">${g}</svg>`;
 }
 
+/** Why the lines have a small step inside a chart, or "" where they have none. */
+export function stepNote(d: GrowthData, id: RefId, win: WindowId, sex: Sex, measure: Measure): string {
+  if (chartPoints(d, id, sex, measure, win).length < 2) return "";
+  const r = REFS.find((x) => x.id === id)!;
+  return r.whoUnder ? `Under ${r.whoUnder / 12} the lines are WHO's standards, which ${r.name} uses; from ${r.whoUnder / 12} they are its own, so there can be a step.`
+    : "The small step at 5 years is in WHO's own figures: it changes there from its standards for young children to a separate reference for older ones.";
+}
+
 /** The figures behind the growth chart: every published row in the window (WHO's daily table at whole months). */
 export function chartTable(d: GrowthData, id: RefId, win: WindowId, sex: Sex, measure: Measure, units: Units): string {
-  const age = (m: number, seg?: string) => (seg === "SD-2" ? `${Math.floor(m / 12)} years` : Number.isInteger(m) ? monthsLabel(m) : m < 1 && m > 0 ? `${Math.round(m * 30.4375)} days` : m < 3 && m % 1 !== 0.5 ? `${Math.round(m * 30.4375)} days` : `${m} months`);
+  const age = (m: number, seg?: string) => (m > 3 && m % 1 !== 0 && m % 1 !== 0.5 ? `${Math.round(m * 30.4375)} days` : seg === "SD-2" ? `${Math.floor(m / 12)} years` : Number.isInteger(m) ? monthsLabel(m) : m < 1 && m > 0 ? `${Math.round(m * 30.4375)} days` : m < 3 && m % 1 !== 0.5 ? `${Math.round(m * 30.4375)} days` : `${m} months`);
   return chartPoints(d, id, sex, measure, win).map((c) => {
     const rows = c.length > 90 ? c.filter((p) => Math.floor(p.month) % 6 === 0) : c;
     return `${rows.length < c.length ? "<p class='small'>One row in six is listed; the chart uses them all.</p>" : ""}<div class="table-scroll" tabindex="0" role="region" aria-label="Table: figures behind the chart"><table><thead><tr><th>Age</th>${c[0].lines.map((l) => `<th class="num">${lineLabel(l.name)}</th>`).join("")}</tr></thead><tbody>${rows.map((p) => `<tr><td>${age(p.month, c[0].lines[0].name)}</td>${p.lines.map((l) => `<td class="num">${show(l.value, units, measure)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;

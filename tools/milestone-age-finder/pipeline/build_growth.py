@@ -259,14 +259,6 @@ def japan():
     return {"boys": {"height": seg(rows[:13], 1), "weight": seg(rows[:13], 2)}, "girls": {"height": seg(rows[13:], 1), "weight": seg(rows[13:], 2)}}
 
 
-def netherlands():
-    t = next(t for t in html_tables("nl2015_turkish-moroccan-growth.html") if t and t[-1][0] == "18.00")
-    rows = [[float(x.lstrip("*")) for x in r] for r in t if len(r) == 9 and re.match(r"^\*?\d", r[0])]
-    assert len(rows) == 25
-    # The first row (0.0767 years, 4 weeks) isn't a whole month and is left out.
-    return [{"months": num(r[0] * 12), "turkish": {"boys": r[1:3], "girls": r[3:5]}, "moroccan": {"boys": r[5:7], "girls": r[7:9]}} for r in rows[1:]]
-
-
 def main():
     data = {"_comment": "Built by pipeline/build_growth.py from the copies in references.json. Do not edit by hand."}
     refs = data["refs"] = {}
@@ -281,7 +273,6 @@ def main():
     refs["mexico"] = {s: {k: [v] for k, v in d.items()} for s, d in mexico().items()}
     refs["japan"] = {s: {k: [v] for k, v in d.items()} for s, d in japan().items()}
     refs["korea"] = {sex: {"height": [korea(1, c)], "weight": [korea(2, c)]} for sex, c in (("boys", "1"), ("girls", "2"))}
-    data["netherlands"] = netherlands()
     out = TOOL / "data" / "growth.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", "utf8")

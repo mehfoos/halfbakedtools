@@ -1,8 +1,8 @@
 // The Height and weight page: reads the form, draws the results. Everything stays in this page's memory: nothing is
 // sent, stored or put in the address, because it is about a child.
-import { CHECK_Z, CM_PER_IN, DAYS_PER_MONTH, KG_PER_LB, REFS, ageFromDates, ageFromYearsMonths, lineLabel, monthsLabel, pickRow, place, readNumber } from "./growth.ts";
+import { CHECK_Z, CM_PER_IN, DAYS_PER_MONTH, KG_PER_LB, REFS, ageFromDates, ageFromYearsMonths, lineLabel, monthsLabel, pickRow, place, readNumber, withWho } from "./growth.ts";
 import type { Age, GrowthData, Measure, RefId, Sex } from "./growth.ts";
-import { chartPoints, chartTable, compareTable, growthSvg, placeWords, show, stripSvg, unitName, windowFor } from "./growth-charts.ts";
+import { chartPoints, chartTable, compareTable, growthSvg, placeWords, show, stepNote, stripSvg, unitName, windowFor } from "./growth-charts.ts";
 import type { Units, WindowId } from "./growth-charts.ts";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -16,7 +16,7 @@ export async function start(dataUrl: string) {
   try {
     const r = await fetch(dataUrl);
     if (!r.ok) throw new Error(String(r.status));
-    data = await r.json();
+    data = withWho(await r.json());
   } catch {
     $("g-status").textContent = "The growth tables could not be loaded. Reload the page to try again.";
     return;
@@ -84,7 +84,7 @@ export async function start(dataUrl: string) {
         } else more = p.seg.kind === "mean" ? "This source gives averages only, so no percentile." : "This source prints these lines only, so no exact percentile is given.";
       }
       const odd = Math.abs(z) > CHECK_Z ? `<p class="g-odd">This is very far from the usual range. Check the figure, the unit and the age.</p>` : "";
-      return `<div class="g-card"><p class="g-what">${title}</p><p class="g-result">${line}</p><p class="g-more">${info.name}. ${more}</p>${odd}</div>`;
+      return `<div class="g-card"><p class="g-what">${title}</p><p class="g-result">${line}</p><p class="g-more">${info.name}. ${p?.seg.whos ? "It uses WHO's standards at this age. " : ""}${more}</p>${odd}</div>`;
     }).join("");
 
     win = (radio("g-window") as WindowId | "auto") === "auto" ? windowFor(age.months) : (radio("g-window") as WindowId);
@@ -94,6 +94,7 @@ export async function start(dataUrl: string) {
       $(`g-table-${k}`).innerHTML = compareTable(data, o);
       const svg = growthSvg(data, ref, win, { ...o, showOther: input("g-other").checked }), chart = $(`g-chart-${k}`);
       chart.innerHTML = svg || `<p class="none">${info.name} has no ${k} figures for these ages. Choose another reference or other ages.</p>`;
+      $(`g-step-${k}`).textContent = stepNote(data, ref, win, sex, k);
       $(`g-data-${k}`).innerHTML = chartTable(data, ref, win, sex, k, units);
       ($(`g-data-${k}`).closest("details") as HTMLElement).hidden = !svg;
       hover(chart, k, ref, sex);
@@ -117,7 +118,7 @@ export async function start(dataUrl: string) {
       cross.setAttribute("visibility", "visible");
       cross.firstElementChild!.setAttribute("x1", String(cx));
       cross.firstElementChild!.setAttribute("x2", String(cx));
-      const when = Number.isInteger(p.month) ? monthsLabel(p.month) : p.month < 3 ? `${Math.round(p.month * DAYS_PER_MONTH)} days` : monthsLabel(Math.floor(p.month));
+      const when = Number.isInteger(p.month) ? monthsLabel(p.month) : p.month < 3 || p.month % 1 !== 0.5 ? `${Math.round(p.month * DAYS_PER_MONTH)} days` : monthsLabel(Math.floor(p.month));
       out.textContent = `${when === "birth" ? "Birth" : when}: ${p.lines.map((l) => `${lineLabel(l.name)} ${show(l.value, units, k)}`).join(", ")} ${unitName(units, k)}`;
     };
   };

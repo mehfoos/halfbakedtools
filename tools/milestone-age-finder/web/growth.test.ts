@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { REFS, ageFromYearsMonths, ageFromDates, pickRow, place, rowLines, lmsZ, lmsValue, normalCdf, curves, lineLabel, monthsLabel, readNumber } from "./growth.ts";
+import { REFS, ageFromYearsMonths, ageFromDates, pickRow, place, rowLines, lmsZ, lmsValue, normalCdf, curves, lineLabel, monthsLabel, readNumber, withWho } from "./growth.ts";
 import type { GrowthData, RefId, Sex, Measure, Segment } from "./growth.ts";
 
 const data = JSON.parse(readFileSync(new URL("../data/growth.json", import.meta.url), "utf8")) as GrowthData;
@@ -126,7 +126,27 @@ test("curves hold only published rows, in order", () => {
   assert.equal(curves(data.refs.india.boys.height, 0, 24).length, 0);
 });
 
-test("Netherlands: 24 ages, 3 months to 18 years, as printed", () => {
-  assert.equal(data.netherlands.length, 24);
-  assert.deepEqual(data.netherlands.at(-1), { months: 216, turkish: { boys: [176.8, 6.8], girls: [162.6, 6] }, moroccan: { boys: [177.2, 7.7], girls: [162.8, 6.5] } });
+test("India under 5 and South Korea under 3 use WHO's table, and their own after", () => {
+  const all = withWho(data), pick = (id: RefId, y: number, m: number) => pickRow(all.refs[id].boys.height, at(y, m))!;
+  for (const [id, y, m] of [["india", 2, 0], ["india", 4, 11], ["korea", 2, 11]] as [RefId, number, number][]) {
+    assert.equal(pick(id, y, m).age, `${row("who", "boys", "height", y, m)!.age} (WHO's standards)`);
+    assert.deepEqual(rowLines(pick(id, y, m)), rowLines(row("who", "boys", "height", y, m)!));
+  }
+  assert.equal(rowLines(pick("india", 5, 0))[0].value, 99);
+  assert.ok(!pick("korea", 3, 0).seg.whos);
+  assert.ok(!data.refs.india.boys.height![0].whos); // the published data are not changed
+  // Every day of the changeover has a row, whatever the birthday.
+  for (let d = 1000; d < 1900; d++) {
+    const born = new Date(Date.UTC(2026, 1, 28) - d * 86400000).toISOString().slice(0, 10), age = ageFromDates(born, "2026-02-28")!;
+    for (const [id, own] of [["india", 60], ["korea", 36]] as [RefId, number][]) assert.equal(Boolean(pickRow(all.refs[id].girls.weight, age)!.seg.whos), age.months < own, `${id} day ${d}`);
+  }
+});
+
+test("the chart has no blank stretch where one table ends and the next starts", () => {
+  const all = withWho(data);
+  for (const id of ["who", "india", "korea"] as RefId[]) for (const k of ["height", "weight"] as Measure[]) {
+    const c = curves(all.refs[id].girls[k], 24, 84);
+    assert.equal(c.length, 2);
+    assert.ok(c[1][0].month - c[0].at(-1)!.month < 0.05, `${id} ${k}`);
+  }
 });

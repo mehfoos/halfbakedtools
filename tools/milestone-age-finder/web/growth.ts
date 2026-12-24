@@ -5,23 +5,23 @@
 export type Sex = "boys" | "girls";
 export type Measure = "height" | "weight";
 export type AgeRule = "day" | "month" | "midmonth" | "year" | "round-year" | "nearest";
-type Common = { age: AgeRule; ages: number[]; to?: number };
+/** `before`: used only under this many completed months; `whos`: WHO's table, used by a country at these ages. */
+type Common = { age: AgeRule; ages: number[]; to?: number; before?: number; whos?: true };
 export type LmsSegment = Common & { kind: "lms"; L: number[]; M: number[]; S: number[] };
 export type LinesSegment = Common & { kind: "lines"; names: string[]; values: number[][] };
 export type MeanSegment = Common & { kind: "mean"; values: number[] };
 export type Segment = LmsSegment | LinesSegment | MeanSegment;
 export type RefId = "who" | "china" | "india" | "us" | "brazil" | "mexico" | "japan" | "korea";
-export type NlRow = { months: number } & Record<"turkish" | "moroccan", Record<Sex, [mean: number, sd: number]>>;
-export type GrowthData = { refs: Record<RefId, Record<Sex, Partial<Record<Measure, Segment[]>>>>; netherlands: NlRow[] };
+export type GrowthData = { refs: Record<RefId, Record<Sex, Partial<Record<Measure, Segment[]>>>> };
 
 /** The references, WHO first, then by the size of the country's population. */
-export const REFS: { id: RefId; name: string; short: string; source: string; ages: string; who: string; cite: string[] }[] = [
+export const REFS: { id: RefId; name: string; short: string; source: string; ages: string; who: string; cite: string[]; whoUnder?: number }[] = [
   { id: "who", name: "WHO, international", short: "WHO", source: "World Health Organization", ages: "Height: birth to 19 years. Weight: birth to 10 years",
     who: "Under 5: children in six countries, growing in conditions meant to support healthy growth. From 5: a separate WHO reference for school age.", cite: ["who-growth-0-5", "who-growth-5-19", "cdc-charts-what-to-know"] },
   { id: "china", name: "China", short: "China", source: "National Health Commission", ages: "Height: birth to 18 years. Weight: birth to under 7 years",
     who: "The two standards do not say which children were measured.", cite: ["nhc-growth-under-7", "nhc-height-7-18"] },
-  { id: "india", name: "India", short: "India", source: "Indian Academy of Pediatrics", ages: "Height and weight: 5 to 18 years",
-    who: "33,148 children from upper and middle socioeconomic classes in 14 cities. The Academy uses WHO's standards under 5.", cite: ["iap-growth-5-18"] },
+  { id: "india", name: "India", short: "India", source: "Indian Academy of Pediatrics", ages: "Height and weight: WHO's standards under 5, its own charts from 5 to 18 years", whoUnder: 60,
+    who: "From 5: 33,148 children from upper and middle socioeconomic classes in 14 cities. Under 5 the Academy recommends WHO's standards.", cite: ["iap-growth-5-18", "who-growth-0-5"] },
   { id: "us", name: "United States", short: "US", source: "Centers for Disease Control and Prevention (CDC)", ages: "Height and weight: birth to 20 years",
     who: "For most children, national surveys from 1963 to 1980. CDC recommends WHO's standards under 2.", cite: ["cdc-growth-2000", "cdc-charts-what-to-know", "cdc-who-under-2"] },
   { id: "brazil", name: "Brazil", short: "Brazil", source: "Projeto Esporte Brasil, a published study", ages: "Height and weight: 6 to 17 years",
@@ -30,9 +30,21 @@ export const REFS: { id: RefId; name: string; short: string; source: string; age
     who: "13,264 children in a national random sample, 2018.", cite: ["mexico-height-2024"] },
   { id: "japan", name: "Japan", short: "Japan", source: "Ministry of Education (MEXT)", ages: "Height and weight: 5 to 17 years, averages only",
     who: "Children in kindergartens and schools, 2024 school year.", cite: ["mext-school-health-2024"] },
-  { id: "korea", name: "South Korea", short: "South Korea", source: "Korea Disease Control and Prevention Agency", ages: "Height and weight: 3 to 18 years",
-    who: "National body measurement surveys of 1997 and 2005. Under 3, Korea uses WHO's standards.", cite: ["kdca-growth-2017", "kdca-growth-intro"] },
+  { id: "korea", name: "South Korea", short: "South Korea", source: "Korea Disease Control and Prevention Agency", ages: "Height and weight: WHO's standards under 3, its own charts from 3 to 18 years", whoUnder: 36,
+    who: "National body measurement surveys of 1997 and 2005. Under 3, Korea uses WHO's standards.", cite: ["kdca-growth-2017", "kdca-growth-intro", "who-growth-0-5"] },
 ];
+
+/** Gives each country that uses WHO's standards for its youngest children WHO's own table at those ages. */
+export function withWho(data: GrowthData): GrowthData {
+  const refs = { ...data.refs };
+  for (const { id, whoUnder } of REFS) {
+    if (!whoUnder) continue;
+    const add = (sex: Sex) => Object.fromEntries((["height", "weight"] as Measure[]).map((k) =>
+      [k, [{ ...refs.who[sex][k]![0], before: whoUnder, whos: true as const }, ...data.refs[id][sex][k]!]]));
+    refs[id] = { boys: add("boys"), girls: add("girls") };
+  }
+  return { ...data, refs };
+}
 
 export const DAYS_PER_MONTH = 30.4375;
 /** An age: days since birth, completed months and completed years. */
@@ -72,6 +84,7 @@ export type Pick = { seg: Segment; i: number; age: string };
 /** The row of a reference that applies at an age, with the age that row stands for; null where it has none. */
 export function pickRow(segments: Segment[] | undefined, age: Age): Pick | null {
   for (const seg of segments ?? []) {
+    if (seg.before !== undefined && age.months >= seg.before) continue;
     const last = seg.ages[seg.ages.length - 1];
     let want: number, label: string;
     if (seg.age === "day") {
@@ -97,7 +110,7 @@ export function pickRow(segments: Segment[] | undefined, age: Age): Pick | null 
       label = want === 0 ? "at birth" : monthsLabel(want);
     }
     const i = seg.ages.indexOf(want);
-    if (i >= 0) return { seg, i, age: label };
+    if (i >= 0) return { seg, i, age: seg.whos ? `${label} (WHO's standards)` : label };
   }
   return null;
 }
@@ -173,8 +186,11 @@ export function curves(segments: Segment[] | undefined, from: number, to: number
     const out: CurvePoint[] = [];
     const add = (i: number, month: number) => { if (i >= 0 && month >= from && month <= to) out.push({ month, lines: rowLines({ seg, i, age: "" }) }); };
     // The daily table is drawn at the day nearest each whole month (each week in the first 3 months).
-    if (seg.age === "day") for (let m = 0; m <= 60; m = m < 3 ? m + 0.25 : Math.floor(m) + 1) add(seg.ages.indexOf(Math.round(m * DAYS_PER_MONTH)), m);
-    else seg.ages.forEach((a, i) => add(i, seg.age === "year" ? a * 12 + 6 : seg.age === "round-year" ? a * 12 : a));
+    // It ends on its last day, just before the monthly table starts, so no stretch of ages is left blank.
+    if (seg.age === "day") {
+      for (let m = 0; m <= (seg.before ?? 60); m = m < 3 ? m + 0.25 : Math.floor(m) + 1) add(seg.ages.indexOf(Math.round(m * DAYS_PER_MONTH)), m);
+      if (!seg.before) add(seg.ages.length - 1, seg.ages[seg.ages.length - 1] / DAYS_PER_MONTH);
+    } else seg.ages.forEach((a, i) => add(i, seg.age === "year" ? a * 12 + 6 : seg.age === "round-year" ? a * 12 : a));
     return out;
   }).filter((c) => c.length > 0);
 }
