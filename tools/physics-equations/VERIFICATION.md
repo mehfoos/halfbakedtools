@@ -559,3 +559,25 @@ and the bar with "Details" from 885 to 951 px, below the window; the wheel over 
 
 **Check after the fix.** A script chose an entry in the four views in headless Chromium at 1440 x 700, 1280 x 600, 1512 x 800, 1024 x 560, 390 x 664 and 844 x 390 px, with the page part-scrolled and with the window filled; and turned the wheel
 from the top of the page. Not checked: Safari, Firefox, a real trackpad.
+
+## Tables of measured values and shapes (24 Dec 2026)
+
+**How the values were read.** By `pipeline/build_tables.py` from the source files of OpenStax *University Physics* (three volumes), *College Physics 2e*, *Chemistry 2e* and *Astronomy 2e*, *Strength of Materials* (Virginia Tech), the EPANET 2.2
+manual and the program hapsira, each at a fixed commit. No number was typed.
+
+**Second reading.** Two AI readers (Claude Sonnet), who were told not to open the program, wrote their own and compared all sheets, about 3,000 values and the empty cells: no number, unit, row or column differed. They corrected the condition of
+steam's specific heat, the reasons given for cadmium, bone and plutonium-239, the symbol of thallium, six charges in the names of half-reactions, the citation of hapsira, and asked for notes on what was left out. They also re-derived the shapes: no fault.
+
+**Compared with a second book.** *University Physics* and *College Physics 2e* share 16 of the tables used here (the five taken from the second book itself are not counted). Nearly all values agree. In *University Physics*, Young's modulus of silk, spider thread and polystyrene is ten times too high; marble's thermal expansion
+is almost three times smaller than in the other book (noted, not decided). Dielectric strength and constant differ for polystyrene, neoprene, Teflon and strontium titanate, and the temperature coefficients of iron and constantan.
+
+**Fit of the thermochemistry.** For 285 neutral substances and ions the Gibbs energy was worked out from enthalpy and entropy. Beside the ions, which follow another convention, five rows are out by more than 40 kJ/mol (Al₂S₃, Al₂(SO₄)₃, calcite,
+CaSO₃·H₂O, IF) and HgSO₄ has an entropy of zero: marked. Smaller misfits, not marked: H₃PO₄(l) 18, KF 9, CH₂Cl₂(l) 7, CCl₄ 5, FeO 4 kJ/mol.
+
+**Atomic weights** were compared with the program periodictable 2.1.0: all within 0.03 % but boron (10.821 printed, 10.81 there).
+
+**Not marked, but doubtful:** Young's modulus of human hair (10 GPa, the same in both books). *Strength of Materials* names no origin for its material table, and its table in US units differs in five places.
+
+**Shapes.** Tests compare every formula with a sum over many small parts, and six with entries of this tool typed separately from other sources. The drawings were checked by eye only.
+
+**Not checked.** No person has compared the tables with the sources, and no engineer has reviewed them.

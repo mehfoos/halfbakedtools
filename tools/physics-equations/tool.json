@@ -10,8 +10,11 @@
   "pages": [
     { "page": "index", "label": "Equations" },
     { "page": "map", "label": "Map" },
+    { "page": "tables", "label": "Tables" },
     { "page": "methods", "label": "Methods and sources" },
     { "page": "[id]", "label": "Equation", "nav": false },
-    { "page": "quantity-[id]", "label": "Quantity", "nav": false }
+    { "page": "quantity-[id]", "label": "Quantity", "nav": false },
+    { "page": "table-[id]", "label": "Table", "nav": false },
+    { "page": "shapes", "label": "Shapes", "nav": false }
   ]
 }

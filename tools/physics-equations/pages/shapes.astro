@@ -1,0 +1,34 @@
+---
+// Shapes as small calculators: moments of inertia of bodies, and properties of cross-sections.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import "katex/dist/katex.min.css";
+import "../web/style.css";
+import "../web/tables/tables.css";
+import { cite, toolUrl } from "../web/render.ts";
+import { tex } from "../web/tables/build.ts";
+import { SHAPES } from "../web/tables/shapes.ts";
+import { shapeHtml } from "../web/tables/shapes-ui.ts";
+---
+<ToolLayout slug="physics-equations" page="shapes" title="Shapes" description="Moments of inertia of simple bodies and properties of cross-sections, worked out from the sizes.">
+  <p class="pe-crumbs"><a href={`${toolUrl}tables/`}>Tables</a> › Shapes</p>
+  <h1 class="pe-title">Shapes</h1>
+  <p class="lede">Give the sizes of a shape to get its moment of inertia, or the area and stiffness of a cross-section.</p>
+  <p>The calculators can use these directly: choose "Work it out from a shape…" beside a moment of inertia or a second moment of area.</p>
+  <noscript><p class="notice info">The fields need JavaScript. The formulas are shown without it.</p></noscript>
+  {SHAPES.map((g) => (
+    <section>
+      <h2 id={g.id}>{g.title}</h2>
+      <p>{g.plain}</p>
+      {g.shapes.map((s) => (
+        <details class="sh-more">
+          <summary><svg class="sh-art" viewBox="0 0 160 120" aria-hidden="true" set:html={s.art} /><span>{s.name}{s.axis && <span class="summary-note"> {s.axis}</span>}</span></summary>
+          <div class="details-body"><Fragment set:html={shapeHtml(s, tex)} /><p class="muted">Source: <Fragment set:html={cite(s.ref)} />, {s.where[0]!.toLowerCase() + s.where.slice(1)}.</p></div>
+        </details>
+      ))}
+    </section>
+  ))}
+  <script>
+    import { wireShape } from "../web/tables/shapes-ui.ts";
+    for (const s of document.querySelectorAll<HTMLElement>(".sh")) wireShape(s);
+  </script>
+</ToolLayout>

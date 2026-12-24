@@ -19,6 +19,7 @@ export type CalcData = {
   constants: Record<string, Constant>;
   families: Record<string, Family>;
   cites: Record<string, string>; // reference id -> its citation as HTML
+  uses?: Record<string, Record<string, string>[]>; // entry id -> which of its symbols the tables can fill in (tables/uses.ts)
 };
 export type GraphState = { x: string; min: string; max: string; ymin: string; ymax: string; logX: boolean; logY: boolean; second: string; secondVals: string; compare: boolean };
 export type CalcState = { unknown: string; values: Record<string, string>; units: Record<string, string>; consts: Record<string, string>; sig: number; graph: GraphState };
@@ -348,6 +349,25 @@ function calculator(d: CalcData, root: HTMLElement, st: CalcState, changed: () =
   const symHtml = (name: string): string => $(`[data-sym="${name}"]`).innerHTML;
   const details = $<HTMLDetailsElement>("[data-working]");
   let last: Computed | undefined;
+  // Values filled in from a table: the line that says where they come from stays only while the fields still hold them.
+  type Filled = { symbol: string; value: string; unit: string };
+  let filled: { list: Filled[]; before: Pick<CalcState, "values" | "units"> } | undefined;
+
+  async function lookUpFor(symbol: string): Promise<void> {
+    const { lookUp } = await import("./tables/lookup.ts");
+    const body = d.uses![e.id].find((b) => symbol in b)!;
+    await lookUp({
+      entry: e, body, symbol, symHtml, cites: d.cites, inputs: inputsOf(d, e, st),
+      quantities: Object.fromEntries(Object.keys(body).map((s) => [s, d.quantities[e.symbols[s].q]])),
+      apply(list, note) {
+        filled = { list, before: { values: { ...st.values }, units: { ...st.units } } };
+        for (const x of list) { st.values[x.symbol] = x.value; st.units[x.symbol] = x.unit; }
+        $("[data-filled]").innerHTML = `${note} <button type="button" class="link" data-undo>Undo</button>`;
+        refresh();
+        changed();
+      },
+    });
+  }
 
   const setIfIdle = (sel: string, v: string): void => { const i = $<HTMLInputElement>(sel); if (document.activeElement !== i && i.value !== v) i.value = v; };
   const setOptions = (sel: string, html: string, value: string): void => {
@@ -397,6 +417,8 @@ function calculator(d: CalcData, root: HTMLElement, st: CalcState, changed: () =
 
   function refresh(): void {
     fitGraph(d, e, st);
+    if (filled && !filled.list.every((x) => x.symbol !== st.unknown && st.values[x.symbol] === x.value && st.units[x.symbol] === x.unit)) filled = undefined;
+    $("[data-filled]").hidden = !filled;
     for (const v of vars) {
       const isU = v === st.unknown;
       $(`[data-field="${v}"]`).classList.toggle("pe-unknown", isU);
@@ -460,6 +482,7 @@ function calculator(d: CalcData, root: HTMLElement, st: CalcState, changed: () =
     } else if (k.sig !== undefined) st.sig = Number(t.value);
     else if (k.pick !== undefined) {
       if (t.value === "") return;
+      if (t.value === "table") { t.value = ""; void lookUpFor(k.pick); return; }
       const v = d.quantities[e.symbols[k.pick].q].refValues[Number(t.value)];
       st.values[k.pick] = plainNum(v.value);
       st.units[k.pick] = v.unit;
@@ -486,6 +509,7 @@ function calculator(d: CalcData, root: HTMLElement, st: CalcState, changed: () =
     if (k.example !== undefined) loadExample(e, st);
     else if (k.clear !== undefined) { st.values = {}; st.consts = {}; st.graph.min = ""; st.graph.max = ""; st.graph.secondVals = ""; }
     else if (k.reset !== undefined) delete st.consts[k.reset];
+    else if (k.undo !== undefined) { if (filled) Object.assign(st, filled.before); }
     else if (k.simp !== undefined) {
       const s = e.simplifications![Number(k.simp)];
       for (const [name, [v, u]] of Object.entries(s.set)) {

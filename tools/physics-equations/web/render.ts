@@ -16,6 +16,9 @@ import { picturesOf } from "./pictures/index.ts";
 import type { Dim } from "./types.ts";
 import { ancestors, linkUp } from "./maplinks.ts";
 import { mapFile } from "./mapdata.ts";
+import { SHAPES } from "./tables/shapes.ts";
+import type { Table } from "./tables/tables.ts";
+import { USES, bodyOf } from "./tables/uses.ts";
 import { SIGS, defaultState, otherVersion, solvableOf, unitsFor, variablesOf, type CalcData } from "./calculator.ts";
 
 export const E = byId(ENTRIES), Q = byId(QUANTITIES), C = byId(CONSTANTS), F = byId(FAMILIES);
@@ -172,9 +175,13 @@ export function path(e: Entry): { data: ReturnType<typeof mapFile>; list: string
 
 // ---------- calculator ----------
 
+/** Where the values of the tables and the shapes come from. */
+const TABLE_REFS = [...new Set([...Object.values(import.meta.glob<{ default: Table }>("../data/tables/*.json", { eager: true })).flatMap((t) => (t.default.sheets ?? []).map((s) => s.ref)), ...SHAPES.flatMap((g) => g.shapes.map((s) => s.ref))])];
 /** Only the records the named calculators use: the entries, what they expand, and the other version to compare with. */
 export function calcData(ids: string[]): CalcData {
-  const d: CalcData = { ids, entries: {}, quantities: {}, constants: {}, families: {}, cites: {} };
+  const d: CalcData & { uses: NonNullable<CalcData["uses"]> } = { ids, entries: {}, quantities: {}, constants: {}, families: {}, cites: {}, uses: {} };
+  for (const id of ids) if (USES[id]) d.uses[id] = USES[id];
+  if (Object.keys(d.uses).length) for (const r of TABLE_REFS) d.cites[r] = cite(r);
   const add = (id: string): void => {
     if (d.entries[id]) return;
     const e = (d.entries[id] = E[id]);
@@ -203,8 +210,9 @@ export function calculatorHtml(d: CalcData, id: string): string {
     const unitSel = units.length > 1 || units[0] !== ""
       ? `<select data-unit="${v}" aria-label="Unit of ${esc(plainSym(v))}">${units.map((u) => option(u, labelOfUnit(u) || "no unit", st.units[v] === u)).join("")}</select>`
       : "";
-    const pick = q.refValues.length
-      ? `<select class="pe-pick" data-pick="${v}" aria-label="Common values of ${esc(lowerName(q))}">${option("", "Common values…")}${q.refValues.map((r, i) => option(String(i), `${r.label}: ${withUnit(r.value, r.unit, 10)}`)).join("")}</select>`
+    const use = bodyOf(id, v)?.[v];
+    const pick = q.refValues.length || use
+      ? `<select class="pe-pick" data-pick="${v}" aria-label="Common values of ${esc(lowerName(q))}">${option("", q.refValues.length ? "Common values…" : "Find a value…")}${q.refValues.map((r, i) => option(String(i), `${r.label}: ${withUnit(r.value, r.unit, 10)}`)).join("")}${use ? option("table", use.startsWith("shape:") ? "Work it out from a shape…" : "Look up in a table…") : ""}</select>`
       : "";
     return `<div class="pe-field" data-field="${v}">
       <label for="v-${id}-${v}"><span class="pe-fsym" data-sym="${v}">${symHtml(v)}</span> <span>${lowered(e.symbols[v].meaning)}</span></label>
@@ -239,6 +247,7 @@ export function calculatorHtml(d: CalcData, id: string): string {
     ${vars.filter((v) => e.symbols[v].noSolve).map((v) => `<p class="muted">${lowered(e.symbols[v].noSolve!)}</p>`).join("")}
     ${simp ? `<div class="pe-simp"><p><b>Suggested values</b></p><ul>${simp}</ul></div>` : ""}
     <div class="pe-fields">${fields}${consts}</div>
+    <p class="pe-filled" data-filled aria-live="polite" hidden></p>
     <div class="pe-result" data-result aria-live="polite"></div>
     <details class="pe-working" data-working hidden><summary>Show the working</summary><div class="details-body"></div></details>
     <p class="pe-figs"><label>Figures shown <select data-sig>${SIGS.map((n) => option(String(n), String(n), st.sig === n)).join("")}</select></label></p>

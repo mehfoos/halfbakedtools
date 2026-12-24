@@ -1,0 +1,41 @@
+---
+// One page of tables: each with its source, where in it, its conditions and its notes.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import "katex/dist/katex.min.css";
+import "../web/style.css";
+import "../web/tables/tables.css";
+import { cite, toolUrl } from "../web/render.ts";
+import { INDEX, sheetHtml, tableOf, usedBy } from "../web/tables/build.ts";
+
+export const getStaticPaths = () => INDEX.map((t) => ({ params: { id: t.id } }));
+const info = INDEX.find((t) => t.id === Astro.params.id)!, table = tableOf(info.id), used = usedBy(info.id);
+---
+<ToolLayout slug="physics-equations" page="table" title={table.title} description={table.plain}>
+  <p class="pe-crumbs"><a href={`${toolUrl}tables/`}>Tables</a> › {table.title}</p>
+  <h1 class="pe-title">{table.title}</h1>
+  <p class="lede">{table.plain}</p>
+  {table.sheets.length > 1 && <p class="tb-jump">{table.sheets.map((s) => <a class="pe-seg" href={`#${s.id}`}>{s.title}</a>)}</p>}
+  <div class="tb-find" hidden>
+    <label for="tb-narrow">Show only the rows that name</label>
+    <input id="tb-narrow" type="search" data-narrow autocomplete="off"> <span class="muted" data-count aria-live="polite"></span>
+  </div>
+  {table.sheets.map((s) => (
+    <section data-sheet>
+      <h2 id={s.id}>{s.title}</h2>
+      <p class="tb-src">{s.cond && <><b>{s.cond}.</b> </>}Source: <Fragment set:html={cite(s.ref)} />, {s.where[0]!.toLowerCase() + s.where.slice(1)}.</p>
+      {(s.notes ?? []).map((n) => <p class="tb-note">{n}</p>)}
+      <Fragment set:html={sheetHtml(s)} />
+    </section>
+  ))}
+  <p class="muted">Numbers keep the figures the source prints. NA: the source gives no value. Press a column's name to sort by it.</p>
+  {used.length > 0 && (
+    <details>
+      <summary>Calculators that can look up values here <span class="summary-note">{used.length}</span></summary>
+      <div class="details-body"><ul class="tb-used">{used.map((e) => <li><a href={e.url}>{e.name}</a></li>)}</ul></div>
+    </details>
+  )}
+  <script>
+    import { tablePage } from "../web/tables/pages.ts";
+    tablePage();
+  </script>
+</ToolLayout>

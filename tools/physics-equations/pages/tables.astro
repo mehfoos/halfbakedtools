@@ -1,0 +1,49 @@
+---
+// The tables' contents page: one box that finds a material in all of them, then every table by group.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import "katex/dist/katex.min.css";
+import "../web/style.css";
+import "../web/tables/tables.css";
+import { cite, json, toolUrl } from "../web/render.ts";
+import { GROUPS, INDEX, shapesUrl, tableOf, tableUrl } from "../web/tables/build.ts";
+import { SHAPES } from "../web/tables/shapes.ts";
+
+const rows = INDEX.reduce((n, t) => n + t.rows, 0);
+const cites = Object.fromEntries([...new Set(INDEX.flatMap((t) => tableOf(t.id).sheets.map((s) => s.ref)))].map((r) => [r, cite(r)]));
+const shapes = SHAPES.reduce((n, g) => n + g.shapes.length, 0);
+---
+<ToolLayout slug="physics-equations" page="tables" title="Tables of measured values" description="Measured properties of materials, elements and planets, each with its source, for use in the calculators.">
+  <h1>Tables of measured values</h1>
+  <p class="lede">{rows.toLocaleString("en-GB")} rows of measured values, each copied from an open textbook or official document, and {shapes} shapes to work out.</p>
+  <p>The calculators can use them directly: choose "Look up in a table…" in the list beside a field.</p>
+  <Caveat kind="beta">The values were read from the sources twice, both times by AI. They are typical values for teaching. A real sample can differ, so do not design anything with them.</Caveat>
+  <div class="tb-find" hidden>
+    <label for="tb-material">Find a material or a property</label>
+    <input id="tb-material" type="search" data-material autocomplete="off" placeholder="copper, water, emissivity, Mars…">
+  </div>
+  <div data-found aria-live="polite"></div>
+  <div data-contents>
+    {GROUPS.map((g) => (
+      <section>
+        <h2>{g.name}</h2>
+        <div class="tb-cards">
+          {g.of.map((id) => INDEX.find((t) => t.id === id)!).map((t) => <a class="tb-link" href={tableUrl(t.id)}><b>{t.title}</b><span>{t.plain}</span><small>{t.rows} rows</small></a>)}
+        </div>
+      </section>
+    ))}
+    <section>
+      <h2>Shapes</h2>
+      <div class="tb-cards">
+        {SHAPES.map((g) => <a class="tb-link" href={`${shapesUrl}#${g.id}`}><b>{g.title}</b><span>{g.plain}</span><small>{g.shapes.length} shapes, each a small calculator</small></a>)}
+      </div>
+    </section>
+    <p>How the values were chosen and checked, and what was left out: <a href={`${toolUrl}methods/#tables`}>Methods and sources</a>.</p>
+  </div>
+  <script is:inline type="application/json" id="table-cites" set:html={json({ url: toolUrl, cites })} />
+  <script>
+    import { findPage } from "../web/tables/pages.ts";
+    const d = JSON.parse(document.getElementById("table-cites")!.textContent!);
+    findPage(d.url, d.cites);
+  </script>
+</ToolLayout>

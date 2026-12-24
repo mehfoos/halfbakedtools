@@ -4,7 +4,11 @@ Physics equations with the meaning of every symbol, the conditions each holds un
 a calculator that finds any symbol, and a graph; and a map of how they connect. Built from the fundamentals outward.
 Pure mathematics is left out.
 
-## Status and next (23 Dec 2026)
+## Status and next (24 Dec 2026)
+
+- **Tables of measured values, 24 Dec 2026:** a "Tables" section (20 pages, 1,569 rows), 18 shapes as small calculators, and "Look up in a table…" in the calculators' list of common values.
+  How they were made and checked: the methods page, `DECISIONS.md` and `VERIFICATION.md`. **Next:** open sources for emissivity (NBS and NASA measurement reports), permeability of soils, wood, and aircraft alloys; the owner's
+  answer on the terms of the USDA *Wood Handbook* and MIL-HDBK-5J; "Tables used here" on topic pages when those exist.
 
 - **Map on short windows, 23 Dec 2026:** on a laptop the foot of the map lay below the window, and so did the bar with the "Details" button. The bar now stays inside the window, and scrolling
   over a map that is partly hidden first brings it into view and only then zooms (`DECISIONS.md`, `VERIFICATION.md`). Each equation's page links to all four map views.
@@ -133,6 +137,9 @@ Pure mathematics is left out.
 - Map: `mapdata.ts` (what the map needs, made at build time), `maplinks.ts`, `map-page.ts` (view switch, details,
   address), `map-atlas.ts`, `map-steps.ts`, `map-one.ts` (also draws the path on an equation's page), `map-key.ts`,
   `map-layout.ts`, `map-shared.ts`, `map.css`.
+- Tables: `data/tables/` (built by `pipeline/build_tables.py` from the sources' own files, never edited by hand), `web/tables/`: `tables.ts` (values, matching, what one choice fills in), `properties.ts`,
+  `uses.ts` (which symbol of which equation can use which property), `lookup.ts` (the window), `build.ts` (HTML made at build time), `pages.ts` (search and sorting), `groups.ts`, `shapes.ts` (formulas and drawings),
+  `shapes-ui.ts`, `tables.css`. Pages: `tables.astro`, `table-[id].astro`, `shapes.astro`.
 - `public/licenses/`: KaTeX's licence. KaTeX itself comes from the site's `package.json`.
 
 ## Adding an equation
@@ -144,5 +151,11 @@ Pure mathematics is left out.
 3. Find a second, independent source that states the same relation, read its terms, and add it to `further-sources.ts` with the place
    and a note on any difference.
 4. Run `npm test`: it checks links, that there is a second source, symbols, dimensions, the worked example, the round trip and loops.
-5. Leave out `checks` until a second reader has read the entry against the source; then record it in `readings.ts` and
+5. If a table holds the property that one of its symbols stands for, add it to `web/tables/uses.ts`.
+6. Leave out `checks` until a second reader has read the entry against the source; then record it in `readings.ts` and
    `VERIFICATION.md`.
+
+## Rebuilding the tables
+
+Clone the source repositories at the versions named in `SOURCES` at the top of `pipeline/build_tables.py` into one folder, then run `python3 -I pipeline/build_tables.py <folder>`. It stops if a version differs, a
+number cannot be read or a marked misprint is no longer there. Then run `npm test`.

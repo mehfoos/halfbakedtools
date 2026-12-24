@@ -3,10 +3,12 @@
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import "katex/dist/katex.min.css";
 import "../web/style.css";
+import "../web/tables/tables.css";
 import { QUANTITIES } from "../web/records.ts";
 import { labelOfUnit, unitDim } from "../web/model.ts";
 import { isPlain, sameDimension } from "../web/dimensions.ts";
 import { withUnit } from "../web/format.ts";
+import { quantityTables } from "../web/tables/build.ts";
 import { NOT_THE_SAME, cards, cite, dimHtml, entriesUsing, lowered, quantityUrl, symHtml, toolUrl, unitNames } from "../web/render.ts";
 
 export const getStaticPaths = () => QUANTITIES.map((q) => ({ params: { id: q.id } }));
@@ -39,6 +41,7 @@ const dim = unitDim(q.si), alike = isPlain(dim) ? [] : sameDimension(dim, QUANTI
       </div>
     </section>
   )}
+  <Fragment set:html={quantityTables(q.id)} />
   <section>
     <h2>Equations that use it</h2>
     {used.length ? <Fragment set:html={cards(used)} /> : <p>No equation in this set uses it yet.</p>}
