@@ -9,9 +9,9 @@ L, M and S and stops if any differs by more than rounding allows, so a misread c
 
 Format of a segment (one table of one source): kind "lms" (L, M, S), "lines" (values at each named line) or "mean";
 "age" says how its rows are chosen: "day" (one row per day), "month" (completed months), "midmonth" (CDC's rows at
-0.5, 1.5, ... months, each for the month around it), "year" (completed years) or "nearest" (the nearest printed age; "to" is the last completed month it is used for). "band" (from its age to the
-next one; 0 is the day of birth). "stand": rows from this age are standing height, so not used before it. "ages" are in
-that unit ("band", "midmonth" and "nearest" in months).
+0.5, 1.5, ... months, each for the month around it), "year" (completed years) or "nearest" (the nearest printed age; "to" is the last completed month it is used for). "less": taken off every value (Japan from 2 years: standing height).
+"birthOnly": the birth row is for the day of birth only. "stand": rows from this age are standing height, so not used before it. "ages" are in
+that unit ("midmonth" and "nearest" in months).
 """
 import hashlib
 import json
@@ -200,20 +200,51 @@ def japan():
     return {"boys": {"height": seg(rows[:13], 1), "weight": seg(rows[:13], 2)}, "girls": {"height": seg(rows[13:], 1), "weight": seg(rows[13:], 2)}}
 
 
-# Japan under 6 and a half: percentiles by band of ages (Tables 1 and 2). The rows for days 1 to 4 and day 30 are left out.
+# Japan under 6 and a half: L, M and S by month from the technical report on the 2023 survey (Tables 8-1 to 8-4). From
+# 24 months its M is lying length and its printed heights are 0.8 cm lower, for standing, so that is kept as "less".
+# Weight on days 0 to 4 is printed as measured percentiles only. Rows 0.25 and 0.50 months have no height.
 def japan_young():
-    text = pdf("cfa2024_infant-growth-survey-r5.pdf")
-    starts = [0, *range(1, 12), *range(12, 78, 6)]
+    text = pdf("mhlw2025_infant-growth-curves-report.pdf")
     out = {"boys": {}, "girls": {}}
+    for k, sex, table, unit in (("weight", "boys", 1, 1000), ("weight", "girls", 2, 1000), ("height", "boys", 3, 1), ("height", "girls", 4, 1)):
+        part = text[text.index(f"表8-{table} "):text.index(f"表8-{table + 1} ")]
+        days, young, old = [], [], []
+        for line in part.split("\n"):
+            if m := re.match(r"^\s*\((\d)日･実測値\)\s+((?:\d+\.\d+\s*){7})$", line):
+                days.append([int(m.group(1))] + [float(x) for x in m.group(2).split()])
+            elif m := re.match(r"^\s*(\d+(?:\.\d\d)?)((?:\s+-?\d+\.\d+){10})$", line):
+                a, v = float(m.group(1)), [float(x) for x in m.group(2).split()]
+                l, mid, s = v[0], round(v[1] / unit, 4), v[2]
+                stand = k == "height" and (a > 24 or (a == 24 and any(r[0] == 24 for r in young)))
+                less = 0.8 if stand else 0
+                check(f"Japan {k} {sex} {a}", l, mid, s, {P_Z[n]: x + less for n, x in zip(SEVEN, v[3:])}, lambda m: 0.0055 if k == "weight" else 0.0515)
+                (old if stand else young).append((a, l, mid, s))
+        first = [0, *[i / 4 for i in range(3, 48)]] if k == "height" else [i / 4 for i in range(1, 48)]
+        assert [r[0] for r in young] == first + list(range(12, 25 if k == "height" else 76)), (table, [r[0] for r in young])
+        if k == "height":
+            assert [r[0] for r in old] == list(range(24, 76))
+            out[sex][k] = [lms("nearest", young) | {"before": 24, "birthOnly": True}, lms("nearest", old) | {"less": 0.8, "to": 77}]
+        else:
+            assert [r[0] for r in days] == list(range(5))
+            out[sex][k] = [lines("day", SEVEN, days), lms("nearest", young) | {"to": 77}]
+    japan_published(out)
+    return out
+
+
+# The agency's published tables print the same curves at the middle of each band of ages (Tables 1 and 2): compared.
+def japan_published(out):
+    global checked
+    text = pdf("cfa2024_infant-growth-survey-r5.pdf")
+    middles = [*[i + 0.5 for i in range(1, 12)], *range(15, 76, 6)]
     for k, table in (("weight", "表１"), ("height", "表２")):
         part = re.search(rf"^\s*{table} 一般調査及び病院調査による身体発育値.*?(?=^\s*表)|^\s*{table} 一般調査.*", text, re.S | re.M).group()
-        rows = []
-        for m in re.finditer(r"^\s*(出生時|\S*?\s?月未満)\s+((?:\d+\.\d+\s*){14})$", part, re.M):
-            rows.append([float(x) for x in m.group(2).split()])
-        assert len(rows) == len(starts), (k, len(rows))
+        rows = [[float(x) for x in m.group(1).split()] for m in re.finditer(r"^\s*\S*?\s?月未満\s+((?:\d+\.\d+\s*){14})$", part, re.M)]
+        assert len(rows) == len(middles), (k, len(rows))
         for sex, a in (("boys", 0), ("girls", 7)):
-            out[sex][k] = lines("band", SEVEN, [[s] + r[a:a + 7] for s, r in zip(starts, rows)]) | {"to": 77}
-    return out
+            for mid, r in zip(middles, rows):
+                seg = next(s for s in out[sex][k] if s["kind"] == "lms" and mid in s["ages"] and mid < s.get("before", 99))
+                i = seg["ages"].index(mid)
+                check(f"Japan published {k} {sex} {mid}", seg["L"][i], seg["M"][i], seg["S"][i], {P_Z[n]: x + seg.get("less", 0) for n, x in zip(SEVEN, r[a:a + 7])}, lambda m: 0.0055 if k == "weight" else 0.0515)
 
 
 def main():
@@ -227,7 +258,7 @@ def main():
     refs["india"] = {s: {k: [v] for k, v in d.items()} for s, d in india().items()}
     refs["us"] = {sex: {"height": [cdc(c, "cdc2000_statage.csv")], "weight": [cdc(c, "cdc2000_wtage.csv")]} for sex, c in (("boys", "1"), ("girls", "2"))}
     young = japan_young()
-    refs["japan"] = {s: {k: [young[s][k], v] for k, v in d.items()} for s, d in japan().items()}
+    refs["japan"] = {s: {k: [*young[s][k], v] for k, v in d.items()} for s, d in japan().items()}
     refs["korea"] = {sex: {"height": [korea(1, c)], "weight": [korea(2, c)]} for sex, c in (("boys", "1"), ("girls", "2"))}
     out = TOOL / "data" / "growth.json"
     out.parent.mkdir(exist_ok=True)
