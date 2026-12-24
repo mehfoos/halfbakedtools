@@ -4,7 +4,7 @@ Shows the ages that public health and professional bodies publish for children's
 side: one row per body, each with what that body means by its age, how it describes the skill, and its own line on
 when to speak to a professional. It collates what bodies have published and adds no advice of its own. Ages are never
 averaged or merged, and the milestone pages ask nothing about a child. The Height and weight page does: it places a
-child's height and weight in published growth references.
+child's height, weight, body mass index and head size in published growth references.
 
 ## Status and next (24 Dec 2026)
 
@@ -14,9 +14,11 @@ child's height and weight in published growth references.
   India, US, Japan (survey team's L, M, S by month to 6 years 5 months, then averages), South Korea. India under 5, South
   Korea under 3 and the US under 2 use WHO's standards, so `withWho()` gives them WHO's table there. Independently checked 24 Dec (no wrong figure); its points G1 to G20
   are applied. Japan's young children were read a second time (J1 to J8) and the row choice corrected; the new monthly
-  tables are checked by script only. Next: replace South Korea's charts when the 2027 ones
-  come out (due end of December 2027). Owner's call: England's
-  figures by ethnic group; Indonesia, Pakistan, Thailand; body mass index and head size.
+  tables are checked by script only. **Being added (branch `milestones-bmi-head`, not live): body mass index, head size,
+  Thailand (its digits are read from their outlines, needs `pdftocairo`), and England's shares by ethnic group
+  (`data/growth-england.json`); checked by script only.** Next: replace South Korea's charts when the 2027 ones
+  come out (due end of December 2027). Not found: Indonesia's tables (the
+  sites don't open), any Pakistani ministry statement on growth figures; Hong Kong has curves only.
   Terms to know: WHO's data may not be used to promote a business, South Korea's not commercially; the Chinese and
   Indian tables print no reuse terms. Saudi Arabia (CC BY-NC-ND), Brazil and Mexico (single studies), RCPCH/UK90 (permission) and Germany are left out.
 - **Two topics from the French child health record, 24 Dec 2026 (owner saw the preview and chose

@@ -1,10 +1,19 @@
 // The Height and weight page: reads the form, draws the results. Everything stays in this page's memory: nothing is
 // sent, stored or put in the address, because it is about a child.
-import { CM_PER_IN, KG_PER_LB, REFS, ageFromDates, ageFromYearsMonths, farOff, lineLabel, monthsLabel, pickRow, place, pointLabel, readNumber, withWho } from "./growth.ts";
+import { CM_PER_IN, KG_PER_LB, MEASURES, REFS, TITLES, ageFromDates, bmiOf, ageFromYearsMonths, farOff, lineLabel, monthsLabel, pickRow, place, pointLabel, readNumber, withWho } from "./growth.ts";
 import type { Age, GrowthData, Measure, RefId, Sex } from "./growth.ts";
 import { chartPoints, chartTable, compareTable, growthSvg, placeWords, show, stepNote, stripSvg, unitName, windowFor } from "./growth-charts.ts";
 import type { Units, WindowId } from "./growth-charts.ts";
 
+/** The measures a visitor types in. */
+const TYPED: Measure[] = ["height", "weight", "head"];
+/** How a card words a place: at or under it, under it, over it. */
+const WORDS: Record<Measure, { atLeast: string; low: [string, string]; high: string }> = {
+  height: { atLeast: "as tall as or taller than", low: ["short", "shorter"], high: "taller" },
+  weight: { atLeast: "as heavy as or heavier than", low: ["light", "lighter"], high: "heavier" },
+  bmi: { atLeast: "at or above the body mass index of", low: ["low", "lower"], high: "higher" },
+  head: { atLeast: "at or above the head size of", low: ["small", "smaller"], high: "larger" },
+};
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const radio = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value;
 const zText = (z: number) => { const t = Math.abs(z).toFixed(2); return t === "0.00" ? t : `${z < 0 ? "−" : "+"}${t}`; };
@@ -25,7 +34,7 @@ export async function start(dataUrl: string) {
   const measured = input("g-measured");
   measured.value = today();
   measured.max = input("g-born").max = today();
-  let win: WindowId | null = null, units: Units = "metric", metricOf: Record<Measure, number | null> = { height: null, weight: null };
+  let win: WindowId | null = null, units: Units = "metric", metricOf: Record<Measure, number | null> = { height: null, weight: null, bmi: null, head: null };
 
   const readAge = (): { age: Age | null; error: string; empty: boolean } => {
     if (radio("g-agemode") === "dob") {
@@ -50,45 +59,48 @@ export async function start(dataUrl: string) {
     const errors: string[] = [], sexIn = radio("g-sex") as Sex | undefined, a = readAge();
     if (a.error) errors.push(a.error);
     const value = {} as Record<Measure, number | null>;
-    for (const k of ["height", "weight"] as Measure[]) {
+    for (const k of TYPED) {
       const raw = input(`g-${k}`).value, n = readNumber(raw);
-      if (raw.trim() && n === null) errors.push(`${k === "height" ? "Height" : "Weight"}: a number above 0.`);
-      value[k] = n === null ? null : units === "metric" ? n : n * (k === "height" ? CM_PER_IN : KG_PER_LB);
+      if (raw.trim() && n === null) errors.push(`${TITLES[k]}: a number above 0.`);
+      value[k] = n === null ? null : units === "metric" ? n : n * (k === "weight" ? KG_PER_LB : CM_PER_IN);
       metricOf[k] = value[k];
     }
+    value.bmi = value.height !== null && value.weight !== null ? bmiOf(value.height, value.weight) : null;
     const old = a.age && a.age.months >= 240;
     if (old) errors.push("The references stop at 20 years at the latest.");
     const ready = Boolean(sexIn && a.age && !old);
     const missing = [!sexIn && "girl or boy", a.empty && "age"].filter(Boolean).join(" and ");
     // Before a sex and an age are given, the charts show an example so the page isn't empty.
     const sex: Sex = sexIn ?? "girls", age: Age = ready || (a.age && !old) ? a.age! : ageFromYearsMonths(5, 0)!;
-    if (!ready) for (const k of ["height", "weight"] as Measure[]) value[k] = null;
-    const some = value.height !== null || value.weight !== null;
+    if (!ready) for (const k of MEASURES) value[k] = null;
+    const some = TYPED.some((k) => value[k] !== null);
     $("g-status").innerHTML = errors.length ? `<span class="g-error">${errors.join(" ")}</span>`
       : !ready ? `Fill in ${missing} to see the results. Until then the charts show ${sex} at ${monthsLabel(age.months)}, with no child on them.`
-      : !some ? `Showing ${sex} at ${monthsLabel(age.months)}. Add a height or a weight to place your child.` : "";
+      : !some ? `Showing ${sex} at ${monthsLabel(age.months)}. Add a height, a weight or a head size to place your child.` : "";
     $("g-early").hidden = !(ready && age.months < 24);
     const ref = input("g-ref").value as RefId, info = REFS.find((r) => r.id === ref)!;
 
-    $("g-cards").innerHTML = (["height", "weight"] as Measure[]).filter((k) => value[k] !== null).map((k) => {
+    $("g-cards").innerHTML = MEASURES.filter((k) => value[k] !== null).map((k) => {
       const v = value[k]!, p = pickRow(data.refs[ref][sex][k], age), who = pickRow(data.refs.who[sex][k], age) ?? pickRow(data.refs.us[sex][k], age);
       const odd = [p, who].some((q) => q && farOff(q, v, k)) ? `<p class="g-odd">This is very far from the usual range. Check the figure, the unit and the age.</p>` : "";
-      const title = `${k === "height" ? "Height" : "Weight"} ${show(v, units, k)} ${unitName(units, k)}`;
+      const title = `${TITLES[k]} ${show(v, units, k)} ${unitName(units, k)}`;
       let line: string, more = "";
       if (!p) {
         const has = REFS.filter((r) => pickRow(data.refs[r.id][sex][k], age)).map((r) => r.short);
         line = `NA (${info.short})`;
-        more = ref === "who" && k === "weight" ? "WHO gives no weight for age past 10 years: at the ages of the growth spurt, weight for age can't tell a tall child from a heavy one." : `${info.short} has no ${k} figures for this age.`;
+        more = ref === "who" && k === "weight" ? "WHO gives no weight for age past 10 years: at the ages of the growth spurt, weight for age can't tell a tall child from a heavy one." : `${info.short} has no ${TITLES[k].toLowerCase()} figures for this age.`;
         more += has.length ? ` These have: ${has.join(", ")}.` : "";
       } else {
-        const q = place(p, v), thing = k === "height" ? "as tall as or taller than" : "as heavy as or heavier than";
+        const q = place(p, v), w = WORDS[k];
         line = placeWords(data, ref, { sex, measure: k, age, value: v, units, width: 0 });
         if (q.pct !== undefined) {
           const n = Math.round(q.pct);
-          more = `${q.pct < 1 ? `Fewer than 1 in 100 ${sex} of this age in this reference are this ${k === "height" ? "short" : "light"} or ${k === "height" ? "shorter" : "lighter"}` : q.pct > 99 ? `Fewer than 1 in 100 ${sex} of this age in this reference are ${k === "height" ? "taller" : "heavier"}` : `Your child is ${thing} about ${n} in 100 ${sex} of this age in this reference`}. z-score ${Math.abs(q.z!) > 3 ? (q.z! > 0 ? "above +3" : "below −3") : zText(q.z!)}.`;
+          more = q.z === undefined ? "The source's own table stops at the 97th percentile, so nothing more exact is given."
+            : `${q.pct < 1 ? `Fewer than 1 in 100 ${sex} of this age in this reference are this ${w.low[0]} or ${w.low[1]}` : q.pct > 99 ? `Fewer than 1 in 100 ${sex} of this age in this reference are ${w.high}` : `Your child is ${w.atLeast} about ${n} in 100 ${sex} of this age in this reference`}. z-score ${Math.abs(q.z) > 3 ? (q.z > 0 ? "above +3" : "below −3") : zText(q.z)}.`;
         } else more = p.seg.kind === "mean" ? "This source gives averages only, so no percentile." : "This source prints these lines only, so no exact percentile is given.";
+        if (/line/.test(line)) more += " The overweight and obesity lines are the Indian Academy of Pediatrics'; a figure past one is not a diagnosis.";
         if (p.seg.age === "nearest" || p.seg.age === "year") more += ` Row used: ${p.age}.`;
-        const [low, high] = k === "height" ? ["shorter", "taller"] : ["lighter", "heavier"];
+        const low = w.low[1], high = w.high;
         // Japan's average for 6 year olds is only used from 6 years 6 months, so no child is at the start of its year.
         if (p.seg.age === "year") more += ref === "japan" && age.years === 6 ? ` One row covers the whole year, so a child near the 7th birthday looks ${high} here.` : ` One row covers the whole year, so a child at the start of it looks ${low} here, and one at the end ${high}.`;
       }
@@ -96,12 +108,14 @@ export async function start(dataUrl: string) {
     }).join("");
 
     win = (radio("g-window") as WindowId | "auto") === "auto" ? windowFor(age.months) : (radio("g-window") as WindowId);
-    for (const k of ["height", "weight"] as Measure[]) {
+    for (const k of MEASURES) {
       const box = $(`g-strip-${k}`), width = Math.max(280, Math.floor(box.clientWidth)), o = { sex, measure: k, age, value: value[k], units, width };
-      box.innerHTML = stripSvg(data, o) || `<p class="none">No reference has ${k} at this age.</p>`;
+      const strip = stripSvg(data, o);
+      box.innerHTML = strip || `<p class="none">No reference has ${TITLES[k].toLowerCase()} at this age.</p>`;
+      ($(`g-table-${k}`).closest("details") as HTMLElement).hidden = !strip;
       $(`g-table-${k}`).innerHTML = compareTable(data, o);
       const svg = growthSvg(data, ref, win, { ...o, showOther: input("g-other").checked }), chart = $(`g-chart-${k}`);
-      chart.innerHTML = svg || `<p class="none">${info.name} has no ${k} figures for these ages. Choose another reference or other ages.</p>`;
+      chart.innerHTML = svg || `<p class="none">${info.name} has no ${TITLES[k].toLowerCase()} figures for these ages. Choose another reference or other ages.</p>`;
       $(`g-step-${k}`).textContent = stepNote(data, ref, win, sex, k);
       $(`g-data-${k}`).innerHTML = chartTable(data, ref, win, sex, k, units);
       ($(`g-data-${k}`).closest("details") as HTMLElement).hidden = !svg;
@@ -136,7 +150,7 @@ export async function start(dataUrl: string) {
     if (t.name === "g-units") {
       // Convert what is typed (to one decimal place), so a changed unit doesn't change the child's size.
       units = t.value as Units;
-      for (const k of ["height", "weight"] as Measure[]) if (metricOf[k] !== null) input(`g-${k}`).value = String(Number(show(metricOf[k]!, units, k)));
+      for (const k of TYPED) if (metricOf[k] !== null) input(`g-${k}`).value = String(Number(show(metricOf[k]!, units, k)));
     }
     draw();
   });
