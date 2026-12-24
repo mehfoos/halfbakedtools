@@ -4,7 +4,7 @@
 
 The folder holds one clone per source, each at the version named in SOURCES (the script checks). No value is typed in
 here: every number is read from the source file, or, for three printed reports that exist only as scans, from the copies
-in pipeline/scans/, which were made by hand and checked (VERIFICATION.md). What is written here is which table to read, what each column means and,
+in pipeline/scans/, which were made by hand and checked (VERIFICATION.md). pipeline/copy_handbooks.py makes those of two handbooks that are PDFs. What is written here is which table to read, what each column means and,
 under FLAGS, which printed values are not offered to the calculators and why.
 
 A value is stored as text that keeps the digits the source prints: "2.70e3", a range "0.5..0.7", "<1e-13", ">100",
@@ -542,6 +542,125 @@ def ground():
                   "Coarse gravel comes out below fine gravel here. The report says that most gravel holds much fine material, which fills the spaces."])
 
 
+def slug(name):
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def printed(s, scale, decimals):
+    """A number that the handbook rounded to a fixed place: "8,100" MPa, rounded to hundreds, is 8.1 GPa and "5,000" kPa is 5.0 MPa."""
+    if s in ("—", "-"):
+        return None
+    d = Decimal(s.replace(",", "")).scaleb(scale)
+    kept = d.quantize(Decimal(1).scaleb(-decimals))
+    return format(kept if kept == d else d.normalize(), "f")  # a few are printed with a figure more
+
+
+WOOD, FPL = "fpl-wood-5", "fpl-wood-4"
+CLEAR = "Averages for small pieces of clear, straight-grained wood. Knots, sloping grain and long loading make real timber weaker, so these values are not for choosing the size of a beam or post."
+GREEN = "Green is the state of freshly cut wood. Moisture is counted against the dry weight."
+GRAVITY = "Specific gravity is the oven-dry weight for the volume at the moisture given, against water. It is not the density: wood at 12 % moisture weighs 1.12 times as much, so a specific gravity of 0.50 is 560 kg/m³."
+WOOD_E = "The modulus was measured by bending a beam, which gives a little less than the true value. The handbook says to add 10 % to correct for that."
+
+
+def us_woods():
+    out = []
+    for _, group, (name, moisture, gravity, rupture, elastic, _, _, along, across, shear, tension, _) in scan("wood-us"):
+        out.append((name, group, moisture.replace("12 %", "12 % moisture"), [printed(elastic, -3, 1), printed(rupture, -3, 0), printed(along, -3, 1), printed(across, -3, 1), printed(shear, -3, 1), printed(tension, -3, 1), value(gravity)], "wood-" + slug(name)))
+    return sheet(WOOD, "Table 5–3a, “Strength properties of some commercially important woods grown in the United States (metric)”", "Woods grown in the United States", "Wood",
+                 [("youngs-modulus", "GPa", "along the grain"), ("modulus-of-rupture", "MPa"), ("ultimate-compression", "MPa", "along the grain"), ("proportional-limit-compression", "MPa", "across the grain"),
+                  ("ultimate-shear", "MPa", "along the grain"), ("ultimate-tension", "MPa", "across the grain"), ("specific-gravity", "")], out,
+                 notes=[CLEAR, WOOD_E, GREEN, GRAVITY,
+                        "Coast Douglas-fir grows in Oregon and Washington west of the top of the Cascade Mountains. The handbook also defines the three interior regions.",
+                        "The handbook prints this table a second time in US units. The two differ by 1 to 4 % for five of the values here: the compression strength along the grain of dry butternut and dry western hemlock, the shear strength of dry western hemlock, the modulus of dry white spruce and the specific gravity of green western white pine. For dry western white pine the other table has a specific gravity of 0.38. That seems more likely than 0.35, because wood shrinks as it dries.",
+                        "The handbook also gives impact bending, work to maximum load and side hardness, and a table of woods grown in Canada."])
+
+
+def imported_woods():
+    origins = {"AF": "Africa", "AM": "America", "AS": "Asia"}
+    out = []
+    for _, _, (name, moisture, gravity, rupture, elastic, _, along, shear, _, origin) in scan("wood-imported"):
+        cells = [printed(elastic, -3, 1), printed(rupture, -3, 1), printed(along, -3, 1), printed(shear, -3, 1), value(gravity)]
+        if any(cells):
+            out.append((name, origins[origin], moisture if moisture == "green" else moisture + " moisture", cells, "wood-" + slug(name)))
+    return sheet(WOOD, "Table 5–5a, “Mechanical properties of some woods imported into the United States other than Canadian imports (metric)”", "Imported woods", "Wood",
+                 [("youngs-modulus", "GPa", "along the grain"), ("modulus-of-rupture", "MPa"), ("ultimate-compression", "MPa", "along the grain"), ("ultimate-shear", "MPa", "along the grain"), ("specific-gravity", "")], out,
+                 notes=[CLEAR, "The handbook took these values from the world's literature and did not measure them itself. Some were adjusted to 12 % moisture.", GREEN, GRAVITY, "The groups are the continents that the handbook names as the origin.",
+                        "The handbook also gives work to maximum load and side hardness."])
+
+
+def wood_ratios():
+    p = "stiffness-ratio"
+    return sheet(WOOD, "Table 5–1, “Elastic ratios for various species at approximately 12% moisture content”", "Stiffness of wood across the grain, against its stiffness along the grain", "Wood",
+                 [(p, "", "E_T/E_L"), (p, "", "E_R/E_L"), (p, "", "G_LR/E_L"), (p, "", "G_LT/E_L"), (p, "", "G_RT/E_L")],
+                 [(n, g, "", [value(c) for c in cells], "wood-ratio-" + slug(n)) for _, g, (n, *cells) in scan("wood-stiffness-ratios")], "about 12 % moisture",
+                 ["Wood has three directions: L along the grain, R from the middle of the trunk outwards, and T along the growth rings. E is Young's modulus and G the shear modulus. E_T/E_L = 0.05 means that the wood is twenty times stiffer along the grain than along the rings.",
+                  "To use a ratio, multiply it by the Young's modulus along the grain, with 10 % added to the values of the two tables above, as the handbook says.",
+                  "The handbook warns that these ratios vary within and between species, and with moisture and specific gravity."])
+
+
+def wood_poisson():
+    p = "poissons-ratio-wood"
+    return sheet(WOOD, "Table 5–2, “Poisson’s ratios for various species at approximately 12% moisture content”", "Poisson's ratios of wood", "Wood", [(p, "", d) for d in ("LR", "LT", "RT", "TR", "RL", "TL")],
+                 [(n, g, "", [value(c) for c in cells], "wood-ratio-" + slug(n)) for _, g, (n, *cells) in scan("wood-poisson")], "about 12 % moisture",
+                 ["The first letter is the direction of the load and the second the direction of the sideways change: L along the grain, R outwards from the middle of the trunk, T along the growth rings. RL and TL are very small and, the handbook says, less precisely known.",
+                  "The calculators do not offer these values, because their equations are for materials that are alike in all directions."])
+
+
+def wood_conductivity():
+    k = "thermal-conductivity"
+    return sheet(FPL, "Table 4–7, “Thermal conductivity of selected hardwoods and softwoods”", "Thermal conductivity of wood", "Wood", [(k, "W/m/K", "oven-dry"), (k, "W/m/K", "12 % moisture"), ("specific-gravity", "")],
+                 [(n, g, "", [value(dry), value(moist), value(gravity)], "wood-heat-" + slug(n)) for _, g, (n, gravity, dry, moist) in scan("wood-conductivity")], "across the grain",
+                 ["The handbook worked these out from each wood's specific gravity with one formula, and says that the real value can differ by as much as 20 %. The specific gravities here are not averages for each kind of wood.",
+                  "Along the grain the conductivity is 1.5 to 2.8 times as large, on average about 1.8 times."])
+
+
+def wood_heat_capacity():
+    c = "specific-heat-cp"
+    return sheet(FPL, "Table 4–8, “Heat capacity of solid wood at selected temperatures and moisture contents”", "Specific heat of wood", "Temperature", [(c, "J/kg/K", n) for n in ("oven-dry", "5 % moisture", "12 % moisture", "20 % moisture")],
+                 [(f"Wood, {t} °C", "", f"{t} °C", [printed(x, 3, 0) for x in cells], "wood-any") for _, _, (t, *cells) in scan("wood-heat-capacity")],
+                 notes=["The handbook says that the kind of wood and its density make practically no difference. It prints these values in kJ/(kg·K) with one decimal."])
+
+
+KSI, LB_IN3 = Decimal("6.894757"), Decimal("27679.905")  # in MPa and in kg/m^3
+GRAIN = {"L": "", "-": "", "LT": "across the grain", "T": "across the grain"}
+
+
+def millimetres(s):
+    """"≤ 0.188" inches: "up to 4.78 mm"."""
+    mm = lambda x: show(Decimal(f"{Decimal(x) * Decimal('25.4'):.2e}"))
+    if s == "class 1":
+        return "strength class 1"
+    if s in ("any", "footnote"):
+        return ""
+    if ", " in s:
+        return ", ".join(map(millimetres, s.split(", ")))
+    m = re.fullmatch(r"section ([≤<]) ([\d.]+) in2", s)
+    if m:
+        return f"section {'up to' if m[1] == '≤' else 'under'} {show(Decimal(f'{Decimal(m[2]) * Decimal("6.4516"):.2e}'))} cm²"
+    m = re.fullmatch(r"([≤<>]) ([\d.]+)", s)
+    if m:
+        return {"≤": "up to ", "<": "under ", ">": "over "}[m[1]] + mm(m[2]) + " mm"
+    lo, hi = s.split("-")
+    return f"{mm(lo)} mm to {mm(hi)} mm"
+
+
+def alloys():
+    out = []
+    for _, group, (name, form, condition, size, basis, grain, _, _, ftu, fty, fcy, fsu, e, g, nu, density) in scan("mil-hdbk-5j"):
+        condition = re.sub(r"(\d+) ksi", lambda m: f"{Decimal(m[1]) * KSI:.0f} MPa", condition)
+        cond = ", ".join(x for x in (form, condition, millimetres(size), GRAIN[grain], f"{basis}-basis") if x)
+        stress = [value(x, 0, KSI) for x in (ftu, fty, fcy, fsu)]
+        out.append((name, group, cond, [value(density, 0, LB_IN3), value(e, 0, KSI), value(g, 0, KSI), value(nu), stress[1], stress[2], stress[0], stress[3]], "mil-" + slug(name)))
+    return sheet("mil-hdbk-5j", "Chapters 2 to 7, tables “Design Mechanical and Physical Properties”", "Aircraft alloys", "Alloy",
+                 [("density", "kg/m^3"), ("youngs-modulus", "GPa"), ("shear-modulus", "GPa"), ("poissons-ratio", ""), ("yield-tension", "MPa"), ("yield-compression", "MPa"), ("ultimate-tension", "MPa"), ("ultimate-shear", "MPa")], out, "room temperature",
+                 ["Not for designing aircraft or any other structure. The handbook was cancelled in 2006 and replaced by the Metallic Materials Properties Development and Standardization handbook (MMPDS), which is sold. Values may have changed since 2003.",
+                  "The strengths are low values for design, not averages: most of the metal made is stronger. The one exception, cast 356.0-T6, says so in its row. A-basis: at least 99 % of all values are expected to be above it, with 95 % confidence. S-basis: the least that the specification allows. In a few rows marked A, some of the strengths are S-basis: in 7050-T7451, Ti-5Al-2.5Sn, Ti-6Al-2Sn-4Zr-2Mo, cast Ti-6Al-4V and René 41. The moduli, Poisson's ratio and density are typical values.",
+                  "A choice from the handbook, which has about 200 such tables with many columns each. For each alloy, form and heat treatment it takes one size, mostly the thinnest sheet or bar with a full set of values. Thicker pieces are often weaker.",
+                  "The strengths are along the grain, the direction in which the metal was rolled or drawn, unless the row says across. For castings and for the steels 4130, 8630, 4340, 300M and D6AC the handbook gives one value and no direction.",
+                  "The handbook prints strengths and moduli in thousands of pounds per square inch, densities in pounds per cubic inch and sizes in inches. They are converted here and rounded to three figures.",
+                  "The handbook also gives bearing strength, elongation, fatigue, how the strength falls with heat, and specific heat, conductivity and expansion. These were not copied."])
+
+
 def water_transitions():
     rows, _ = cnxml(CH, "m68863#fs-idm404907328")
     rows = [r for r in rows if r[0] in ("melting", "boiling")]
@@ -681,6 +800,7 @@ FLAGS = {
         **{(k, p): f"The three numbers of this row do not fit together: the first and last, with the entropies of the elements, give a Gibbs energy of {v} kJ/mol. At least one is misprinted."
            for k, v in (("al_2s_3", "−713"), ("al_2-_3", "−3104"), ("caco_3", "−1147"), ("caso_3-h_2o", "−1624")) for p in ("enthalpy-formation", "gibbs-formation", "molar-entropy")}},
     (CH, "Half-Lives for Several Radioactive Isotopes"): {("Pu-239 2", "half-life"): "The book lists plutonium-239 twice. Its other row, and College Physics 2e, give about 24 100 years."},
+    ("mil-hdbk-5j", "Design Mechanical and Physical Properties"): {("mil-mp159", "poissons-ratio"): "The handbook gives this for the metal before it is cold drawn. It does not fit the two moduli in the same row, which give 0.56."},
     (UP2, "Resistivities and Conductivities of Various Materials at 20 °C"): {("carbon-impure", "electrical-conductivity"): "Does not fit the resistivity in the same row, of which it should be the reciprocal."},
 }
 
@@ -705,6 +825,9 @@ def pages():
              row=lambda r: [re.sub(r"^Bone – (\w+)$", r"Bone (\1)", r[0]), *r[1:]],
              notes=["The book calls these values approximate averages."]),
     ]
+    yield "alloys", "Aircraft alloys", "Density, stiffness and design strength of steels and of aluminium, magnesium, titanium and nickel alloys used in aircraft.", [alloys()]
+    yield "wood", "Wood", "Stiffness, strength, thermal conductivity and specific heat of nearly 200 kinds of wood, along and across the grain.", [
+        us_woods(), imported_woods(), wood_ratios(), wood_poisson(), wood_conductivity(), wood_heat_capacity()]
     yield "density", "Density", "The mass of one cubic metre of solids, liquids and gases.", [
         book(UP1, "m58353#fs-id1170958649431", "Substance", None, skip=2,
              blocks=[(0, [(1, "density", "kg/m^3", 0)], "Solids"), (2, [(3, "density", "kg/m^3", 0)], "Liquids"), (4, [(5, "density", "kg/m^3", 0)], "Gases")],
@@ -867,7 +990,7 @@ NOTES = {
     "thermochemistry-1": ["The book prints two rows for Hg²⁺. The second fits Hg₂²⁺: the potential of that ion in the same book, 0.7973 V, gives 153.9 kJ/mol."],
 }
 OWN_KEY = {("density-1", "polystyrene"): "polystyrene-solid-or-foam"}  # so that no other table's row is taken for the same material
-STATE = {"strength-1": "s", "strength-2": "s", "strength-3": "s", "density-2": "", "heat-3": "", "water-1": "l"}
+STATE = {"strength-1": "s", "strength-2": "s", "strength-3": "s", "density-2": "", "heat-3": "", "water-1": "l", "alloys-1": "s", **{f"wood-{i}": "s" for i in range(1, 7)}}
 
 
 def state(s, row):

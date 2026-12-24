@@ -1,0 +1,76 @@
+# Forest Products Laboratory, Wood Handbook, General Technical Report FPL-GTR-282 (2021), table 4–7. Copied by pipeline/copy_handbooks.py.
+# SHA-256 of the PDF copied from: 8459aad8c6643e635f1d0c443f9e796e82ef8d650920d89838932bef8cd24880
+# name | specific gravity | thermal conductivity, ovendry (W/m/K) | at 12 % moisture (W/m/K)
+# Left out: values in Btu, and the resistivity.
+
+## 4-15 and 4-16: Hardwoods
+Ash, black | 0.53 | 0.12 | 0.15
+Ash, white | 0.63 | 0.14 | 0.17
+Aspen, big tooth | 0.41 | 0.10 | 0.12
+Aspen, quaking | 0.40 | 0.10 | 0.12
+Basswood, American | 0.38 | 0.092 | 0.11
+Beech, American | 0.68 | 0.15 | 0.18
+Birch, sweet | 0.71 | 0.16 | 0.19
+Birch, yellow | 0.66 | 0.15 | 0.18
+Cherry, black | 0.53 | 0.12 | 0.15
+Chestnut, American | 0.45 | 0.11 | 0.13
+Cottonwood, black | 0.35 | 0.087 | 0.10
+Cottonwood, eastern | 0.43 | 0.10 | 0.12
+Elm, American | 0.54 | 0.12 | 0.15
+Elm, rock | 0.67 | 0.15 | 0.18
+Elm, slippery | 0.56 | 0.13 | 0.15
+Hackberry | 0.57 | 0.13 | 0.16
+Hickory, pecan | 0.69 | 0.15 | 0.19
+Hickory, mockernut (true hickory) | 0.78 | 0.17 | 0.21
+Hickory, shagbark (true hickory) | 0.77 | 0.17 | 0.21
+Magnolia, southern | 0.52 | 0.12 | 0.14
+Maple, black | 0.60 | 0.14 | 0.16
+Maple, red | 0.56 | 0.13 | 0.15
+Maple, silver | 0.50 | 0.12 | 0.14
+Maple, sugar | 0.66 | 0.15 | 0.18
+Oak, black (red oak) | 0.66 | 0.15 | 0.18
+Oak, northern red (red oak) | 0.65 | 0.14 | 0.18
+Oak, southern red (red oak) | 0.62 | 0.14 | 0.17
+Oak, bur (white oak) | 0.66 | 0.15 | 0.18
+Oak, white (white oak) | 0.72 | 0.16 | 0.19
+Sweetgum | 0.55 | 0.13 | 0.15
+Sycamore, American | 0.54 | 0.12 | 0.15
+Tupelo, black | 0.54 | 0.12 | 0.15
+Tupelo, water | 0.53 | 0.12 | 0.15
+Yellow poplar | 0.46 | 0.11 | 0.13
+
+## 4-15 and 4-16: Softwoods
+Baldcypress | 0.47 | 0.11 | 0.13
+Cedar, Atlantic white | 0.34 | 0.085 | 0.10
+Cedar, eastern red | 0.48 | 0.11 | 0.14
+Cedar, northern white | 0.31 | 0.079 | 0.094
+Cedar, Port-Orford | 0.43 | 0.10 | 0.12
+Cedar, western red | 0.33 | 0.083 | 0.10
+Cedar, yellow | 0.46 | 0.11 | 0.13
+Douglas-fir, coast | 0.51 | 0.12 | 0.14
+Douglas-fir, interior north | 0.50 | 0.12 | 0.14
+Douglas-fir, interior west | 0.52 | 0.12 | 0.14
+Fir, balsam | 0.37 | 0.090 | 0.11
+Fir, white | 0.41 | 0.10 | 0.12
+Hemlock, eastern | 0.42 | 0.10 | 0.12
+Hemlock, western | 0.48 | 0.11 | 0.14
+Larch, western | 0.56 | 0.13 | 0.15
+Pine, eastern white | 0.37 | 0.090 | 0.11
+Pine, jack | 0.45 | 0.11 | 0.13
+Pine, loblolly | 0.54 | 0.12 | 0.15
+Pine, lodgepole | 0.43 | 0.10 | 0.12
+Pine, longleaf | 0.62 | 0.14 | 0.17
+Pine, pitch | 0.53 | 0.12 | 0.15
+Pine, ponderosa | 0.42 | 0.10 | 0.12
+Pine, red | 0.46 | 0.11 | 0.13
+Pine, shortleaf | 0.54 | 0.12 | 0.15
+Pine, slash | 0.61 | 0.14 | 0.17
+Pine, sugar | 0.37 | 0.090 | 0.11
+Pine, western white | 0.40 | 0.10 | 0.12
+Redwood, old growth | 0.41 | 0.10 | 0.12
+Redwood, young growth | 0.37 | 0.090 | 0.11
+Spruce, black | 0.43 | 0.10 | 0.12
+Spruce, Engelmann | 0.37 | 0.090 | 0.11
+Spruce, red | 0.42 | 0.10 | 0.12
+Spruce, Sitka | 0.42 | 0.10 | 0.12
+Spruce, white | 0.37 | 0.090 | 0.11

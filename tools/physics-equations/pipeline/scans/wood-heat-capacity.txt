@@ -1,0 +1,12 @@
+# Forest Products Laboratory, Wood Handbook, General Technical Report FPL-GTR-282 (2021), table 4–8. Copied by pipeline/copy_handbooks.py.
+# SHA-256 of the PDF copied from: 8459aad8c6643e635f1d0c443f9e796e82ef8d650920d89838932bef8cd24880
+# temperature (°C) | heat capacity, ovendry | at 5 % | at 12 % | at 20 % moisture (kJ/kg/K)
+# Left out: values in Btu.
+
+## 4-17: Wood
+7 | 1.2 | 1.3 | 1.5 | 1.7
+17 | 1.2 | 1.4 | 1.6 | 1.8
+27 | 1.3 | 1.4 | 1.7 | 1.9
+47 | 1.3 | 1.5 | 1.8 | 2.0
+67 | 1.4 | 1.6 | 1.9 | 2.2
+87 | 1.5 | 1.7 | 2.0 | 2.3

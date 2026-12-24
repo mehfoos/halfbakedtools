@@ -5948,6 +5948,57 @@
           "sha256": "1e6597fbfcde0cd600c4d14a30628ad4ee25d31735ed684ac4ca3acb7216ce36"
         }
       ]
+    },
+    {
+      "id": "fpl-wood-4",
+      "pre": "S. V. Glass and S. L. Zelinka,",
+      "title": "Moisture relations and physical properties of wood",
+      "style": "quoted",
+      "post": "in Wood Handbook: Wood as an Engineering Material, ch. 4, General Technical Report FPL-GTR-282, Madison, WI, USA: US Department of Agriculture, Forest Service, Forest Products Laboratory, 2021.",
+      "url": "https://research.fs.usda.gov/treesearch/62243",
+      "licence": "Work of the US government; no copyright notice on it",
+      "usedFor": "Tables of thermal conductivity and specific heat of wood",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "usda_wood-handbook_chapter-04.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fpl-wood-5",
+      "pre": "C. A. Senalik and B. Farber,",
+      "title": "Mechanical properties of wood",
+      "style": "quoted",
+      "post": "in Wood Handbook: Wood as an Engineering Material, ch. 5, General Technical Report FPL-GTR-282, Madison, WI, USA: US Department of Agriculture, Forest Service, Forest Products Laboratory, 2021.",
+      "url": "https://research.fs.usda.gov/treesearch/62244",
+      "licence": "Published by the US Forest Service, with no copyright notice on it; one of the two authors is from Mississippi State University",
+      "usedFor": "Tables of stiffness and strength of wood",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "usda_wood-handbook_chapter-05.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mil-hdbk-5j",
+      "pre": "US Department of Defense,",
+      "title": "Metallic Materials and Elements for Aerospace Vehicle Structures",
+      "style": "italic",
+      "post": "Handbook MIL-HDBK-5J, 31 January 2003 (cancelled 2006).",
+      "url": "https://everyspec.com/MIL-HDBK/MIL-HDBK-0001-0099/MIL_HDBK_5J_139/",
+      "licence": "Work of the US government: \"Approved for public release; distribution is unlimited.\"",
+      "usedFor": "Table of density, stiffness and design strength of aircraft alloys",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "mil-hdbk-5j.pdf",
+          "pending": true
+        }
+      ]
     }
   ]
 }

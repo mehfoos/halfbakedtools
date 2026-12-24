@@ -24,6 +24,7 @@
 .tb tbody .tb-group th { max-width: none; background: #fbfbef; font-weight: 700; color: var(--navy); }
 .tb-group th span { position: sticky; left: 8px; }
 .tb-sorted .tb-group { display: none; }
+.tb .tb-long { min-width: 11rem; }
 .tb-na { color: #767676; }
 .tb-aside { color: var(--warn); background: var(--warn-soft); }
 .tb-asides { font-family: var(--sans); font-size: 0.92rem; background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 8px 12px; margin: 0 0 10px; }
@@ -95,3 +96,4 @@ button.tl-row:hover { background: var(--beige-deep); color: inherit; }
   .tl-head { padding: 10px 12px 8px; }
   .tl-list { padding: 0 12px 12px; }
 }
+@media (min-width: 60rem) { .tb .tb-long { min-width: 17rem; } }

@@ -159,3 +159,20 @@ test("values: an undisturbed soil or rock weighs about as much as its solid part
     assert.ok(r.l === "Peat" ? solid > 1.4 && solid < 1.8 : solid > 2.4 && solid < 3.2, `${r.l}: ${solid}`);
   }
 });
+
+test("values: an alloy yields before it breaks, and its moduli and Poisson's ratio fit together", () => {
+  for (const r of sheet("alloys-1").rows) {
+    const [, E, G, nu, yields, , breaks] = r.v.map((v) => (v === null ? 0 : Number(v)));
+    assert.ok(yields < breaks, r.l);
+    if (E && G && nu && !r.f) assert.ok(Math.abs(E / (2 * (1 + nu)) / G - 1) < 0.06, `${r.l}: ${E}, ${G}, ${nu}`);
+  }
+});
+
+test("values: a wood gets stiffer and stronger along the grain as it dries", () => {
+  const rows = sheet("wood-1").rows;
+  for (let i = 0; i < rows.length; i += 2) {
+    const [green, dry] = [rows[i], rows[i + 1]];
+    assert.ok(green.l === dry.l && green.c === "green" && dry.c === "12 % moisture", green.l);
+    for (const j of [0, 1, 2, 3, 4]) if (green.v[j] && dry.v[j]) assert.ok(Number(dry.v[j]) > Number(green.v[j]), `${green.l}: ${green.v[j]}, ${dry.v[j]}`);
+  }
+});

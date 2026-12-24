@@ -14,6 +14,12 @@ export const PROPERTIES: Record<string, Property> = {
   "yield-compression": { name: "Yield strength, compression", q: "stress" },
   "ultimate-tension": { name: "Ultimate strength, tension", q: "stress" },
   "ultimate-compression": { name: "Ultimate strength, compression", q: "stress" },
+  "ultimate-shear": { name: "Ultimate strength, shear", q: "stress" },
+  "modulus-of-rupture": { name: "Bending strength (modulus of rupture)", q: "stress" },
+  "proportional-limit-compression": { name: "Stress up to which compression springs back", q: "stress" },
+  "specific-gravity": { name: "Specific gravity" },
+  "stiffness-ratio": { name: "Ratio of stiffness" },
+  "poissons-ratio-wood": { name: "Poisson's ratio of wood" }, // six for each wood, so none fits an equation with one
   "specific-heat": { name: "Specific heat", q: "specific-heat" },
   "specific-heat-cv": { name: "Specific heat at constant volume", q: "specific-heat" },
   "specific-heat-cp": { name: "Specific heat at constant pressure", q: "specific-heat" },

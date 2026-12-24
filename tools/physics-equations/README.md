@@ -6,9 +6,9 @@ Pure mathematics is left out.
 
 ## Status and next (24 Dec 2026)
 
-- **Tables of measured values, 24 Dec 2026:** a "Tables" section (21 pages, 1,791 rows), 18 shapes as small calculators, and "Look up in a table…" in the calculators' list of common values.
-  How they were made and checked: the methods page, `DECISIONS.md` and `VERIFICATION.md`. **Next:** open sources for wood, aircraft alloys and the emissivity of building materials; the owner's
-  answer on the terms of the USDA *Wood Handbook* and MIL-HDBK-5J.
+- **Tables of measured values, 24 Dec 2026:** a "Tables" section (23 pages, 2,420 rows), 18 shapes as small calculators, and "Look up in a table…" in the calculators' list of common values.
+  How they were made and checked: the methods page, `DECISIONS.md` and `VERIFICATION.md`. **Next:** an open source for the
+  emissivity of building materials.
 - **Redesign, agreed by the owner on 24 Dec 2026** (`DECISIONS.md`), in five steps, each shown as a rendered preview before it goes live:
   1. Equation page: conditions, then the calculator with one row per symbol, graph, drawing, connections (five first, the rest grouped by topic), then dimensions, sources and
      checks folded. Built.
@@ -23,7 +23,7 @@ Pure mathematics is left out.
   All five live since 24 Dec 2026, on the owner's OK of the previews.
 - **Map on short windows, 23 Dec 2026:** on a laptop the foot of the map lay below the window, and so did the bar with the "Details" button. The bar now stays inside the window, and scrolling
   over a map that is partly hidden first brings it into view and only then zooms (`DECISIONS.md`, `VERIFICATION.md`). Each equation's page links to all four map views.
-- **Source copies, 24 Dec 2026:** nearly all sources are saved in the owner's private store; each is recorded here with its SHA-256 where it could be checked. A file over 10 MB is saved but still marked `pending` here unless it was hashed in the browser, because the tools available could not hash it (the owner chose not to download large GitHub zips a second time). Not yet saved: one record that shares another's zip (`cheung-skulenotes`). Tatum's Geometric Optics was saved by the owner from the LibreTexts full-book export of 9 June 2026, so it may differ from the page version the record cites.
+- **Source copies, 24 Dec 2026:** nearly all sources are saved in the owner's private store; each is recorded here with its SHA-256 where it could be checked. A file over 10 MB is saved but still marked `pending` here unless it was hashed in the browser, because the tools available could not hash it (the owner chose not to download large GitHub zips a second time). Not yet saved: the two chapters of the Wood Handbook, MIL-HDBK-5J, and one record that shares another's zip (`cheung-skulenotes`). Tatum's Geometric Optics was saved by the owner from the LibreTexts full-book export of 9 June 2026, so it may differ from the page version the record cites.
 - **First version live since 21 Dec 2026, on the owner's OK of a rendered preview** (20 entries). **Second batch, 22 Dec 2026:**
   85 more, so 105 in all: the rest of mechanics (average and circular motion, projectiles, Newton's third law, friction,
   springs, drag, energy, momentum and collisions, rotation, solids, fluids, orbits) and more of special relativity.
@@ -174,4 +174,5 @@ Pure mathematics is left out.
 ## Rebuilding the tables
 
 Clone the source repositories at the versions named in `SOURCES` at the top of `pipeline/build_tables.py` into one folder, then run `python3 -I pipeline/build_tables.py <folder>`. It stops if a version differs, a
-number cannot be read or a marked misprint is no longer there. Three reports that exist only as scans are read from hand-made copies in `pipeline/scans/`. Then run `npm test`.
+number cannot be read or a marked misprint is no longer there. Three reports that exist only as scans are read from hand-made copies in `pipeline/scans/`.
+The copies of the *Wood Handbook* and MIL-HDBK-5J there are made by `pipeline/copy_handbooks.py` from the PDFs. Then run `npm test`.

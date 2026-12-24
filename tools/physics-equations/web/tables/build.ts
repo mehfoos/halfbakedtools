@@ -25,13 +25,16 @@ export { GROUPS } from "./groups.ts";
 
 const LETTER = (i: number): string => (i < 26 ? "" : String.fromCharCode(96 + Math.floor(i / 26))) + String.fromCharCode(97 + (i % 26));
 
+/** The name of a property inside a sentence. */
+const inText = (s: string): string => /^(Young|Poisson|Manning|Hazen)/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
+
 /** One table. `only` cuts it to that column and the first few rows, for another page. */
 export function sheetHtml(s: Sheet, only?: { col: number; rows: number }): string {
   const cols = s.cols.map((c, i) => ({ c, i })).filter(({ i }) => !only || i === only.col);
   const rows = only ? s.rows.filter((r) => r.v[only.col] !== null && !r.f?.[only.col]).slice(0, only.rows) : s.rows;
-  const conds = rows.some((r) => r.c), sort = (i: number, label: string): string => (only ? label : `<button type="button" data-sort="${i}">${label}</button>`);
+  const conds = rows.some((r) => r.c), long = rows.some((r) => (r.c ?? "").length > 50), sort = (i: number, label: string): string => (only ? label : `<button type="button" data-sort="${i}">${label}</button>`);
   const aside: string[] = [];
-  const head = `<tr><th scope="col">${sort(0, esc(s.first))}</th>${conds ? `<th scope="col">Condition</th>` : ""}${cols.map(({ c }, i) => `<th scope="col" class="num">${sort(i + (conds ? 2 : 1), `${esc(columnName(c))}${unitText(c.u) ? ` <span class="tb-unit">${esc(unitText(c.u))}</span>` : ""}`)}</th>`).join("")}</tr>`;
+  const head = `<tr><th scope="col">${sort(0, esc(s.first))}</th>${conds ? `<th scope="col"${long ? ` class="tb-long"` : ""}>Condition</th>` : ""}${cols.map(({ c }, i) => `<th scope="col" class="num">${sort(i + (conds ? 2 : 1), `${esc(columnName(c))}${unitText(c.u) ? ` <span class="tb-unit">${esc(unitText(c.u))}</span>` : ""}`)}</th>`).join("")}</tr>`;
   const bodies: { g?: string; html: string }[] = [];
   for (const r of rows) {
     const g = only ? undefined : r.g;
@@ -41,7 +44,7 @@ export function sheetHtml(s: Sheet, only?: { col: number; rows: number }): strin
       if (v === null) return `<td class="num tb-na" title="The source gives no value">NA</td>`;
       const u = unitOf(s, r, i), own = u !== s.cols[i].u ? ` ${esc(unitText(u))}` : "", why = r.f?.[i];
       const all = why && Object.values(r.f!).length === s.cols.length; // the whole row is in doubt: one line for it
-      const line = why ? `<b>${nameHtml(r.l)}</b>${all ? "" : `, ${esc(columnName(s.cols[i]).toLowerCase())}`}: ${esc(why)}` : "";
+      const line = why ? `<b>${nameHtml(r.l)}</b>${all ? "" : `, ${esc(inText(columnName(s.cols[i])))}`}: ${esc(why)}` : "";
       if (why && aside.at(-1) !== line) aside.push(line);
       return `<td class="num${why ? " tb-aside" : ""}" data-v="${Number(toSIValue(Number(readValue(v).lo), u).toPrecision(8))}">${esc(valueText(v))}${own}${why ? `<sup>${LETTER(aside.length - 1)}</sup>` : ""}</td>`;
     }).join("")}</tr>`;
@@ -65,7 +68,7 @@ export function quantityTables(q: string): string {
   const shapes = q === "moment-of-inertia" || q === "second-moment-of-area" || q === "polar-second-moment-of-area" ? `<p><a href="${shapesUrl}">Work it out from a shape</a>: rods, discs, balls, tubes and the cross-sections of beams.</p>` : "";
   if (!hits.length) return shapes && `<section><h2>Shapes</h2>${shapes}</section>`;
   const first = hits[0], more = new Map<string, string[]>();
-  for (const h of hits) { const k = `${tableUrl(h.t.id)}#${h.s.id}`; more.set(k, [...(more.get(k) ?? [`${h.s.title}: `]), `${columnName(h.c).toLowerCase()}, ${h.n} ${h.n === 1 ? "row" : "rows"}`]); }
+  for (const h of hits) { const k = `${tableUrl(h.t.id)}#${h.s.id}`; more.set(k, [...(more.get(k) ?? [`${h.s.title}: `]), `${inText(columnName(h.c))}, ${h.n} ${h.n === 1 ? "row" : "rows"}`]); }
   return `<section><h2>In the tables</h2>${sheetHtml(first.s, { col: first.col, rows: 5 })}<p class="muted">The first rows of ${esc(first.s.title.toLowerCase())}. ${cite(first.s.ref)}</p><ul>${[...more].map(([url, [title, ...rest]]) => `<li><a href="${url}">${esc(title.slice(0, -2))}</a> <span class="muted">(${esc(rest.join("; "))})</span></li>`).join("")}</ul>${shapes}</section>`;
 }
 

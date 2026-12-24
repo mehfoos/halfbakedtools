@@ -526,6 +526,8 @@ function calculator(d: CalcData, root: HTMLElement, st: CalcState, changed: () =
   const g0 = st.graph;
   if (g0.second || g0.ymin || g0.ymax || g0.logX || g0.logY) $<HTMLDetailsElement>("[data-gmore]").open = true;
   refresh();
+  // A value chosen while the page was still loading had nothing listening to it. Act on it now.
+  for (const pick of root.querySelectorAll<HTMLSelectElement>("select[data-pick]")) if (pick.value !== "" && !pick.hidden) pick.dispatchEvent(new Event("input", { bubbles: true }));
   return refresh;
 }
 
