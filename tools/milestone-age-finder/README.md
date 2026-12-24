@@ -23,7 +23,7 @@ child's height, weight, body mass index and head size in published growth refere
   sites don't open), any Pakistani ministry statement on growth figures; Hong Kong has curves only.
   Terms to know: WHO's data may not be used to promote a business, South Korea's not commercially; the Chinese and
   Indian tables print no reuse terms. Saudi Arabia (CC BY-NC-ND), Brazil and Mexico (single studies) and Germany are left out. The UK data's notes allow free use with the source named, but not profit from supplying it or promoting other products.
-  **United Kingdom added (24 Dec, evening):** WHO's from 2 weeks to 4 years, British 1990 from 4 to 20; "needs permission" was wrong. The notes at the 5 year step now say why it is there (WHO's paper, the Indian Academy's own chart). Next for India: the Indian Council of Medical Research's standards (birth to 2, then 2 to 18).
+  **United Kingdom added (24 Dec, evening):** WHO's from 2 weeks to 4 years, British 1990 from 4 to 20; "needs permission" was wrong. The notes at the 5 year step now say why it is there (WHO's paper, the Indian Academy's own chart). Read a second time: no wrong figure; U1 to U3 and U5 applied (a UK child aged 3 or 4 is told on the card that the figures change at 4). Next for India: the Indian Council of Medical Research's standards (birth to 2, then 2 to 18).
 - **Two topics from the French child health record, 24 Dec 2026 (owner saw the preview and chose
   "Check first, then merge"):** holding the head up (8 rows) and following simple instructions (8 rows), birth to
   2 years. The owner asked for anything new and important in the record. Past age 8 it has nothing the tool lacks.

@@ -22,7 +22,7 @@ export type RefId = "who" | "china" | "india" | "us" | "japan" | "korea" | "thai
 export type GrowthData = { refs: Record<RefId, Record<Sex, Partial<Record<Measure, Segment[]>>>> };
 
 /** The references, WHO first, then by the size of the country's population. */
-export const REFS: { id: RefId; name: string; short: string; source: string; ages: string; who: string; cite: string[]; /** WHO's standards are used under this many months. */ whoUnder?: number; /** ...and from this many days. */ whoFromDay?: number; whoFor?: Measure[]; /** Added to the note on the chart where the two meet. */ step?: string }[] = [
+export const REFS: { id: RefId; name: string; short: string; source: string; ages: string; who: string; cite: string[]; /** WHO's standards are used under this many months. */ whoUnder?: number; /** ...and from this many days. */ whoFromDay?: number; whoFor?: Measure[]; /** Added to the note on the chart where the two meet. */ step?: string; /** The same by measure, also shown on the card of a child within a year of that age. */ stepFor?: Partial<Record<Measure, string>> }[] = [
   { id: "who", name: "WHO, international", short: "WHO", source: "World Health Organization", ages: "Height and body mass index: birth to 19 years. Weight: birth to 10 years. Head size: birth to 5 years",
     who: "Under 5: children in six countries, growing in conditions meant to support healthy growth. From 5: mostly children measured in the United States for a 1977 reference, joined to the under-5 figures.", cite: ["who-growth-0-5", "who-growth-5-19", "cdc-charts-what-to-know", "who-2007-paper"] },
   { id: "china", name: "China", short: "China", source: "National Health Commission", ages: "Height: birth to 18 years. Weight and body mass index: birth to under 7 years. Head size: birth to 3 years",
@@ -37,7 +37,13 @@ export const REFS: { id: RefId; name: string; short: string; source: string; age
   { id: "thailand", name: "Thailand", short: "Thailand", source: "Department of Health, Ministry of Public Health", ages: "Height and weight: WHO's standards under 5, its own tables from 6 to 19 years. No body mass index", whoUnder: 60, whoFor: ["height", "weight"],
     who: "From 6: a survey of 46,587 healthy children and teenagers aged 4 and a half to 19, in the main towns of 16 provinces, November 2015 to July 2019, joined to WHO's standards at 5 years. Children whose parents did manual work or had no job, and children with clear obesity, were left out. Thailand has used WHO's standards under 5 since 2015. The manual prints no table for 5 year olds.", cite: ["thmoph-growth-6-19", "who-growth-0-5"] },
   { id: "uk", name: "United Kingdom", short: "UK", source: "Royal College of Paediatrics and Child Health (RCPCH)", ages: "Height, weight and body mass index: WHO's standards from 2 weeks to 4 years, then the British 1990 reference to 20 years. Head size: the same, to 18 years for boys and 17 for girls", whoUnder: 48, whoFromDay: 14, whoFor: ["height", "weight", "bmi", "head"],
-    who: "From 4: the British 1990 reference, built from 17 sets of British measurements. Under 4 the UK uses WHO's standards. UK charts print other lines: the 0.4th, 2nd, 9th, 25th, 50th, 75th, 91st, 98th and 99.6th centiles.", cite: ["rcpch-uk-who-data", "rcpch-growth-references", "sacn-who-2007", "who-growth-0-5"] },
+    who: "From 4: the British 1990 reference, built from 17 sets of British measurements. Under 4 the UK uses WHO's standards. UK charts print other lines: the 0.4th, 2nd, 9th, 25th, 50th, 75th, 91st, 98th and 99.6th centiles.", cite: ["rcpch-uk-who-data", "rcpch-growth-references", "rcpch-health-staff", "sacn-who-2007", "who-growth-0-5"],
+    stepFor: {
+      height: "At 4 the UK changes from WHO's figures to its own, whose median height is 0.8 cm lower for boys and 1.2 cm lower for girls. A child's percentile goes up there without any change in the child.",
+      weight: "At 4 the UK changes from WHO's figures to its own, whose median weight is 0.2 kg higher for boys and 0.1 kg higher for girls. A child's percentile can go down a little there without any change in the child.",
+      bmi: "At 4 the UK changes from WHO's figures to its own, whose median body mass index is 0.4 higher. A child's percentile goes down there without any change in the child.",
+      head: "At 4 the UK changes from WHO's figures to its own, whose median head size is 2.0 cm larger for boys and 1.8 cm larger for girls. A child at the 50th percentile just before 4 is at about the 9th (boys) or 7th (girls) just after, without any change in the child.",
+    } },
   { id: "korea", name: "South Korea", short: "South Korea", source: "Korea Disease Control and Prevention Agency", ages: "Height, weight and body mass index: WHO's standards under 3 (body mass index from 2), its own charts from 3 to 18 years. Head size: WHO's under 3, its own to 6 years", whoUnder: 36, whoFor: ["height", "weight", "head"],
     who: "National body measurement surveys of 1997 and 2005. Under 3, Korea uses WHO's standards. New charts are due at the end of December 2027.", cite: ["kdca-growth-2017", "kdca-growth-intro", "who-growth-0-5", "kdca-charts-2027"] },
 ];
@@ -45,6 +51,12 @@ export const REFS: { id: RefId; name: string; short: string; source: string; age
 /** WHO's daily table without its first days. */
 const from = (seg: Segment, day: number): Segment =>
   !day || seg.kind !== "lms" ? seg : { ...seg, ages: seg.ages.slice(day), L: seg.L.slice(day), M: seg.M.slice(day), S: seg.S.slice(day) };
+
+/** What to say on the card of a child within a year of the age where a country changes from WHO's figures to its own, or "". */
+export function nearStep(id: RefId, measure: Measure, months: number): string {
+  const r = REFS.find((x) => x.id === id)!;
+  return r.whoUnder && Math.abs(months + 0.5 - r.whoUnder) < 12 ? (r.stepFor?.[measure] ?? "") : "";
+}
 
 /** Gives each country that uses WHO's standards for its youngest children WHO's own table at those ages. */
 export function withWho(data: GrowthData): GrowthData {

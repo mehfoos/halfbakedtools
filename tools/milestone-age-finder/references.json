@@ -1865,6 +1865,23 @@
       ]
     },
     {
+      "id": "rcpch-health-staff",
+      "pre": "Royal College of Paediatrics and Child Health,",
+      "title": "Chart information for health staff",
+      "style": "quoted",
+      "post": "Documentation of its Digital Growth Charts.",
+      "url": "https://github.com/rcpch/digital-growth-charts-documentation/blob/live/docs/clinician/chart-information-health-staff.md",
+      "licence": "Copyright of the Royal College; facts taken only",
+      "usedFor": "Why the UK's lines have a step at 4 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "rcpch_chart-information-health-staff.md",
+          "sha256": "8b2077b3e9c5fb1d07592064789f8c6e3855bbb1b04b2c5fee200215559dab4d"
+        }
+      ]
+    },
+    {
       "id": "sacn-who-2007",
       "pre": "Scientific Advisory Committee on Nutrition and Royal College of Paediatrics and Child Health,",
       "title": "Application of WHO growth standards in the UK",
