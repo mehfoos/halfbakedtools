@@ -1162,60 +1162,60 @@
       "accessed": "2026-12-23",
       "ownerCopy": [
         {
-          "file": "vt_strength-of-materials_chapter-02.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         },
         {
-          "file": "vt_strength-of-materials_chapter-03.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         },
         {
-          "file": "vt_strength-of-materials_chapter-04.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         },
         {
-          "file": "vt_strength-of-materials_chapter-05.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         },
         {
-          "file": "vt_strength-of-materials_chapter-06.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         },
         {
-          "file": "vt_strength-of-materials_chapter-07.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         },
         {
-          "file": "vt_strength-of-materials_chapter-08.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         },
         {
-          "file": "vt_strength-of-materials_chapter-09.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         },
         {
-          "file": "vt_strength-of-materials_chapter-10.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         },
         {
-          "file": "vt_strength-of-materials_chapter-11.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         },
         {
-          "file": "vt_strength-of-materials_chapter-12.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         },
         {
-          "file": "vt_strength-of-materials_chapter-13.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         },
         {
-          "file": "vt_strength-of-materials_chapter-14.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         },
         {
-          "file": "vt_strength-of-materials_chapter-15.html",
-          "pending": true
+          "file": "vt_strength-of-materials_whole-book.pdf",
+          "sha256": "976b9c8758e691df77c3060099493423dc7d458aff4c6b37b1f6c8ebd4cc06a0"
         }
       ]
     },
@@ -1231,8 +1231,8 @@
       "accessed": "2026-12-23",
       "ownerCopy": [
         {
-          "file": "maurer_hydraulics-and-water-resources.pdf",
-          "pending": true
+          "file": "maurer_hydraulics-and-water-resources_v1-0-0.zip",
+          "sha256": "754dc1a934120ab6c4827eb7c42832efa6b82e3c350313a9def6117c8e9de19f"
         }
       ]
     },
@@ -1610,7 +1610,7 @@
       "ownerCopy": [
         {
           "file": "rizzello_chimie-generale_f6989d9.zip",
-          "pending": true
+          "sha256": "030c162c327621786fab53edd9e59682091745cc7af598c11f097bebf6049a36"
         }
       ]
     },
