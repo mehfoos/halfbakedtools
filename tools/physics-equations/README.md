@@ -10,6 +10,13 @@ Pure mathematics is left out.
   How they were made and checked: the methods page, `DECISIONS.md` and `VERIFICATION.md`. **Next:** open sources for emissivity (NBS and NASA measurement reports), permeability of soils, wood, and aircraft alloys; the owner's
   answer on the terms of the USDA *Wood Handbook* and MIL-HDBK-5J; "Tables used here" on topic pages when those exist.
 
+- **Redesign, agreed by the owner on 24 Dec 2026** (`DECISIONS.md`), in five steps, each shown as a rendered preview before it goes live:
+  1. Equation page: conditions, then the calculator with one row per symbol, graph, drawing, connections (five first, the rest grouped by topic), then dimensions, sources and
+     checks folded. Built.
+  2. Light contents page with one search box, a page for every subject and topic, and the search by quantities on a page of its own. Built.
+  3. Next: mark about twelve foundation equations in five theories, and add a second kind of link, "a special case of", each with its condition and a source.
+  4. The contents and the map open on the foundations, then key laws, then everything; pages for the theories.
+  5. "Same mathematical form" links, found from the formulas.
 - **Map on short windows, 23 Dec 2026:** on a laptop the foot of the map lay below the window, and so did the bar with the "Details" button. The bar now stays inside the window, and scrolling
   over a map that is partly hidden first brings it into view and only then zooms (`DECISIONS.md`, `VERIFICATION.md`). Each equation's page links to all four map views.
 - **Source copies, 24 Dec 2026:** nearly all sources are saved in the owner's private store; each is recorded here with its SHA-256 where it could be checked. A file over 10 MB is saved but still marked `pending` here unless it was hashed in the browser, because the tools available could not hash it (the owner chose not to download large GitHub zips a second time). Not yet saved: one record that shares another's zip (`cheung-skulenotes`). Tatum's Geometric Optics was saved by the owner from the LibreTexts full-book export of 9 June 2026, so it may differ from the page version the record cites.
@@ -67,7 +74,7 @@ Pure mathematics is left out.
   and 2 of this batch: stiffness across the fibres of a composite, Friis' formula for noise).
 - **How complete it is, 23 Dec 2026:** every main area of physics now has its basic equations and many of its advanced ones, so this is a reasonable place to stop adding in batches. It is this tool's own judgement, made by comparing with the contents
   of the sources, not by a specialist. Thin spots are listed under "Next steps".
-- **Search by quantities (owner's request, 23 Dec 2026):** "I want to find" and "I have" on the contents page (`find.ts`). It counts quantities,
+- **Search by quantities (owner's request, 23 Dec 2026):** "I want to find" and "I have", on a page of its own since 24 Dec 2026 (`find.ts`). It counts quantities,
   not sides of the equation. Where two equations use more of what is at hand than any single one, up to six pairs are shown (`pairs`), each related by
   descent, by topic or through an everyday equation (`COMMON`); three or more are not combined. A quantity finds only itself; a loose search goes through
   families of related quantities with one unit ("Any temperature", `QUANTITY_FAMILIES`, owner's request of 23 Dec 2026), which replaced the "Count near matches" tick box.
@@ -117,7 +124,7 @@ Pure mathematics is left out.
 ## Files
 
 - `tool.json`: name, summary, order, topic, status label and pages. `pages/[id].astro` makes a page for every entry,
-  `pages/quantity-[id].astro` one for every quantity.
+  `pages/quantity-[id].astro` one for every quantity, `pages/subject-[id].astro` and `pages/topic-[id].astro` one for every subject and topic.
 - `references.json`: the sources, in citation order. Records cite them by id.
 - `web/records/`: the records. `types.ts` (their shape), the entries (`mechanics.ts`, `motion.ts`, `forces.ts`, `orbits.ts`,
   `energy.ts`, `collisions.ts`, `rotation.ts`, `elasticity.ts`, `fluids.ts`, `oscillations.ts`, `waves.ts`, `sound.ts`, `heat.ts`, `gases.ts`,
@@ -132,6 +139,8 @@ Pure mathematics is left out.
   `checks.ts` (the six checks), `format.ts`.
 - Drawings: `pictures/` (one file a set; each drawing is a function of time, for the page and for Play; `draw.ts` holds the parts), `pictures-play.ts` (Play and Pause).
 - Pages: `render.ts` (HTML made at build time), `calculator.ts` (calculator and graph in the browser), `style.css`.
+- Contents: `contents-data.ts` (the compact copy of the records it carries), `contents-page.ts` (search box and orders in the browser), `search.ts` (matching, pure),
+  `cards.ts` (a card and a grid of them, whose formulas are drawn as they come into view). Subject and topic pages: `topics.ts` (order, most used, neighbours), `topic-texts.ts` (their one-line texts).
 - Search by quantities: `find.ts` (matching and suggestions, pure), `finddata.ts` (what it needs, made at build time), `find-page.ts` (the two boxes and
   the lines on the cards).
 - Map: `mapdata.ts` (what the map needs, made at build time), `maplinks.ts`, `map-page.ts` (view switch, details,

@@ -1,0 +1,33 @@
+---
+// One subject: what it covers, the equations most others rest on, its topics, and the subjects it is linked with.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import "katex/dist/katex.min.css";
+import "../web/style.css";
+import { ENTRIES, SUBJECTS } from "../web/records.ts";
+import { TOPIC_TEXTS } from "../web/topic-texts.ts";
+import { TOPICS, mostUsed, subjectNeighbours } from "../web/topics.ts";
+import { cards, nearHtml, subjectUrl, toolUrl, topicUrl } from "../web/render.ts";
+
+export const getStaticPaths = () => SUBJECTS.filter((s) => ENTRIES.some((e) => e.subject === s.id)).map((s) => ({ params: { id: s.id } }));
+const s = SUBJECTS.find((x) => x.id === Astro.params.id)!;
+const entries = ENTRIES.filter((e) => e.subject === s.id), topics = TOPICS.filter((t) => t.subject === s.id), top = mostUsed(entries, 6);
+---
+<ToolLayout slug="physics-equations" page="subject" title={`${s.name}: equations`} description={TOPIC_TEXTS[s.id]}>
+  <p class="pe-crumbs"><a href={toolUrl}>Contents</a></p>
+  <h1 class="pe-title">{s.name}</h1>
+  <p class="lede">{TOPIC_TEXTS[s.id]}</p>
+  <section>
+    <h2>Topics</h2>
+    <div class="pe-topics">
+      {topics.map((t) => <a class="pe-topic" href={topicUrl(t.id)}><b>{t.name} <small class="pe-n">{t.entries.length}</small></b><span>{TOPIC_TEXTS[t.id]}</span></a>)}
+    </div>
+  </section>
+  {top.length > 0 && (
+    <section>
+      <h2>Start with these</h2>
+      <p class="muted">Of the {entries.length} equations here, the most others in the whole set rest on these. <a href={`${toolUrl}map/?view=atlas&at=${top[0].id}`}>See the first one on the map</a>.</p>
+      <Fragment set:html={cards(top)} />
+    </section>
+  )}
+  <Fragment set:html={nearHtml(subjectNeighbours(s.id), subjectUrl, "subject")} />
+</ToolLayout>

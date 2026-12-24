@@ -78,6 +78,19 @@ export function mountPath(root: HTMLElement, data: MapData, id: string, hrefOf: 
   return () => { watch.disconnect(); document.fonts.removeEventListener("loadingdone", fonts); root.innerHTML = ""; root.classList.remove("mp"); };
 }
 
+/** The picture of one part of the map, such as a topic, in the rows its entries' depths give. Entries that are linked to nothing in the
+ *  part are left out and counted. Otherwise as mountPath(). */
+export function mountPart(root: HTMLElement, data: MapData, hrefOf: (id: string) => string): void {
+  const joined = data.entries.filter((e) => e.from.length || data.children[e.id].length).map((e) => e.id), alone = data.entries.length - joined.length;
+  root.classList.add("mp");
+  root.innerHTML = `<div class="fo-map"></div>${alone ? `<p class="muted">${alone === 1 ? "One more equation of this topic is" : `${alone} more equations of this topic are`} not linked to another one in it.</p>` : ""}`;
+  const lay = drawMap(root.querySelector<HTMLElement>(".fo-map")!, data, "", joined.map((x) => ({ id: x, layer: data.byId[x].depth, html: cardHtml(data.byId[x], data, { tag: "a", href: hrefOf(x) }) })), linksAmong(data, joined), () => "");
+  let width = root.clientWidth;
+  new ResizeObserver(() => { if (root.clientWidth !== width) { width = root.clientWidth; lay(); } }).observe(root);
+  lay();
+  document.fonts.addEventListener("loadingdone", () => lay());
+}
+
 // ---------- the view ----------
 export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknown): Mounted {
   // ---------- state ----------

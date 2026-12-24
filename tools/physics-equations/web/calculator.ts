@@ -523,7 +523,8 @@ function calculator(d: CalcData, root: HTMLElement, st: CalcState, changed: () =
   });
 
   details.addEventListener("toggle", showWorking);
-  root.hidden = false;
+  const g0 = st.graph;
+  if (g0.second || g0.ymin || g0.ymax || g0.logX || g0.logY) $<HTMLDetailsElement>("[data-gmore]").open = true;
   refresh();
   return refresh;
 }
@@ -544,6 +545,13 @@ function start(d: CalcData): void {
     }, 250);
   };
   const refreshers = roots.map((r, i) => calculator(d, r, states[i], changed));
+  // A folded solved case opens if the address has values for it, and its graph is drawn once it has a width.
+  roots.forEach((r, i) => {
+    const fold = r.closest<HTMLDetailsElement>("details");
+    if (!fold) return;
+    fold.addEventListener("toggle", (ev) => { if (ev.target === fold && fold.open) refreshers[i](); });
+    if (paramKeys(d, d.entries[r.dataset.calc!], prefixOf(r.dataset.calc!)).some((k) => params.has(k))) fold.open = true;
+  });
   // Graphs are drawn to the width they have, so draw them again when it changes.
   let resizing = 0, width = window.innerWidth;
   window.addEventListener("resize", () => {

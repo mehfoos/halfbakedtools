@@ -33,7 +33,7 @@ const addUnit = (text: string, unit: string): string => {
 export const printedWithUnit = (x: number, unit: string, sig: number): string => addUnit(printedNum(x, sig), unit);
 export const withUnit = (x: number, unit: string, sig = 4): string => addUnit(numText(x, sig), unit);
 
-const GREEK: Record<string, string> = {
+export const GREEK: Record<string, string> = {
   alpha: "α", beta: "β", gamma: "γ", delta: "δ", epsilon: "ε", zeta: "ζ", eta: "η", theta: "θ", kappa: "κ", lambda: "λ", mu: "μ", nu: "ν",
   xi: "ξ", pi: "π", rho: "ρ", sigma: "σ", tau: "τ", phi: "φ", chi: "χ", psi: "ψ", omega: "ω",
   Gamma: "Γ", Delta: "Δ", Theta: "Θ", Lambda: "Λ", Xi: "Ξ", Pi: "Π", Sigma: "Σ", Phi: "Φ", Psi: "Ψ", Omega: "Ω",

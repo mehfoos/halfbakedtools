@@ -3,10 +3,10 @@
 import katex from "katex";
 import { referencesFor, type ReferenceFile } from "@site/lib/references.ts";
 import references from "../references.json";
-import { CONSTANTS, ENTRIES, FAMILIES, QUANTITIES, byId } from "./records.ts";
+import { CONSTANTS, ENTRIES, FAMILIES, QUANTITIES, SUBJECTS, byId } from "./records.ts";
 import type { Entry, Quantity } from "./records.ts";
 import type { Equation, Node } from "./types.ts";
-import { approximationsOf, calcEquation, childrenOf, depthOf, fromSIValue, labelOfUnit, parentsOf, tagOf, toSIValue, unitKey } from "./model.ts";
+import { approximationsOf, calcEquation, childrenOf, depthOf, fromSIValue, labelOfUnit, parentsOf, stepName, tagOf, tagsHtml, toSIValue, unitKey } from "./model.ts";
 import { parseEquation, parseExpr, sym } from "./expr.ts";
 import { toTeX } from "./print.ts";
 import { esc, numText, plainNum, plainSym, withUnit } from "./format.ts";
@@ -14,11 +14,12 @@ import { checksOf, versionValues } from "./checks.ts";
 import { analyse, dimTeX, isPlain, sameDimension } from "./dimensions.ts";
 import { picturesOf } from "./pictures/index.ts";
 import type { Dim } from "./types.ts";
-import { ancestors, linkUp } from "./maplinks.ts";
+import { ancestors, descendants, linkUp } from "./maplinks.ts";
 import { mapFile } from "./mapdata.ts";
 import { SHAPES } from "./tables/shapes.ts";
 import type { Table } from "./tables/tables.ts";
 import { USES, bodyOf } from "./tables/uses.ts";
+import type { Near } from "./topics.ts";
 import { SIGS, defaultState, otherVersion, solvableOf, unitsFor, variablesOf, type CalcData } from "./calculator.ts";
 
 export const E = byId(ENTRIES), Q = byId(QUANTITIES), C = byId(CONSTANTS), F = byId(FAMILIES);
@@ -26,6 +27,9 @@ export const E = byId(ENTRIES), Q = byId(QUANTITIES), C = byId(CONSTANTS), F = b
 export const toolUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}tools/physics-equations/`;
 export const entryUrl = (id: string): string => `${toolUrl}${id}/`;
 export const quantityUrl = (id: string): string => `${toolUrl}quantity-${id}/`;
+export const subjectUrl = (subject: string): string => `${toolUrl}subject-${subject}/`;
+/** `id` is "<subject>--<topic>". */
+export const topicUrl = (id: string): string => `${toolUrl}topic-${id}/`;
 
 export const { cite } = referencesFor(references as ReferenceFile);
 
@@ -38,11 +42,7 @@ export const symHtml = (name: string, show?: string): string => maths(show ? par
 export const formula = (e: Entry, block = false): string => maths(parseEquation(e.formula), block);
 
 /** The kind tag (and "Statement") shown on cards and page heads. */
-export function tags(e: Entry): string {
-  const t = tagOf(e, ENTRIES);
-  const law = e.empirical && t.id !== "law" ? ` <span class="tag pe-tag-law">Empirical law</span>` : "";
-  return `<span class="tag pe-tag-${t.id}">${t.label}</span>${law}` + (e.form === "statement" ? ` <span class="tag pe-tag-plain">Statement</span>` : "");
-}
+export const tags = (e: Entry): string => tagsHtml(tagOf(e, ENTRIES), !!e.empirical, e.form === "statement");
 
 export function card(e: Entry, extra = "", attrs = ""): string {
   return `<a class="pe-card" href="${entryUrl(e.id)}"${attrs}><span>${tags(e)}</span><span class="pe-card-name">${esc(e.name)}</span><span class="pe-card-formula">${formula(e, true)}</span>${extra}</a>`;
@@ -92,22 +92,29 @@ export function approxNotes(e: Entry): string {
   return out.join("");
 }
 
-export function symbolTable(e: Entry): string {
-  const rows = Object.entries(e.symbols).map(([name, u]) => {
-    const q = Q[u.q];
-    const more = `<details class="pe-more"><summary>More about ${esc(lowerName(q))}</summary><div class="details-body">
+/** "More about mass": the quantity in plain words, its other names and symbols, and its common values. */
+function moreAbout(q: Quantity): string {
+  return `<details class="pe-more"><summary>More about ${esc(lowerName(q))}</summary><div class="details-body">
       <p>${lowered(q.plain)}</p>
       ${q.aka.length ? `<p><b>Other names:</b> ${q.aka.map(esc).join("; ")}.</p>` : ""}
       ${q.otherSymbols.length ? `<p><b>Other symbols:</b> ${q.otherSymbols.map(lowered).join("; ")}.</p>` : ""}
       ${q.refValues.length ? `<p><b>Common values:</b></p><ul>${q.refValues.map((v) => `<li>${esc(v.label)}: ${esc(withUnit(v.value, v.unit, 10))} ${where(v)}</li>`).join("")}</ul>` : ""}
       <p><a href="${quantityUrl(q.id)}">Everything about ${esc(lowerName(q))}</a></p>
     </div></details>`;
-    return `<tr><th scope="row" class="pe-symcell">${symHtml(name, u.show)}</th><td>${lowered(u.meaning)}${more}</td><td class="pe-unitcell">${q.si ? esc(labelOfUnit(q.si)) : "pure number"}</td></tr>`;
+}
+/** A constant's value, how exact it is and where it comes from. */
+function constantText(c: string): string {
+  const k = C[c];
+  return `${esc(k.printed ?? numText(k.value, 10))} ${esc(labelOfUnit(k.unit))}${k.exact ? " (exact)" : ` (uncertainty ${esc(k.uncertainty ?? "")})`}. ${where(k)}`;
+}
+
+/** The symbols of an entry that has no calculator of its own. */
+export function symbolTable(e: Entry): string {
+  const rows = Object.entries(e.symbols).map(([name, u]) => {
+    const q = Q[u.q];
+    return `<tr><th scope="row" class="pe-symcell">${symHtml(name, u.show)}</th><td>${lowered(u.meaning)}${moreAbout(q)}</td><td class="pe-unitcell">${q.si ? esc(labelOfUnit(q.si)) : "pure number"}</td></tr>`;
   });
-  for (const c of e.constants) {
-    const k = C[c];
-    rows.push(`<tr><th scope="row" class="pe-symcell">${symHtml(c)}</th><td>${esc(k.name)}, a physical constant: ${esc(k.printed ?? numText(k.value, 10))} ${esc(labelOfUnit(k.unit))}${k.exact ? " (exact)" : ` (uncertainty ${esc(k.uncertainty ?? "")})`}. ${where(k)}</td><td class="pe-unitcell">${esc(labelOfUnit(k.unit))}</td></tr>`);
-  }
+  for (const c of e.constants) rows.push(`<tr><th scope="row" class="pe-symcell">${symHtml(c)}</th><td>${esc(C[c].name)}, a physical constant: ${constantText(c)}</td><td class="pe-unitcell">${esc(labelOfUnit(C[c].unit))}</td></tr>`);
   return `<div class="table-scroll"><table class="pe-symbols"><thead><tr><th scope="col">Symbol</th><th scope="col">Meaning</th><th scope="col">SI unit</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
 }
 
@@ -116,6 +123,12 @@ const quantityLink = (q: Quantity): string => `<a href="${quantityUrl(q.id)}">${
 /** Said wherever quantities share a dimension. */
 export const NOT_THE_SAME = "Equal dimensions do not make two quantities the same thing. Torque and energy both have mass times length squared over time squared, but torque is a turning effect and energy is not.";
 
+/** The dimensions of both sides, for the title of the folded section. */
+export function dimensionsNote(e: Entry): string {
+  const { both } = analyse(e, Q, C);
+  return isPlain(both) ? "both sides are pure numbers" : `both sides: ${dimHtml(both)}`;
+}
+
 /** "Dimensions": both sides, each symbol, and each term where terms are added. */
 export function dimensionsHtml(e: Entry): string {
   const a = analyse(e, Q, C), own = new Set(Object.values(e.symbols).map((u) => u.q));
@@ -123,11 +136,9 @@ export function dimensionsHtml(e: Entry): string {
   const rows = a.symbols.map(({ name, dim }) => `<tr><th scope="row" class="pe-symcell">${symHtml(name, e.symbols[name]?.show)}</th><td>${esc(e.symbols[name] ? Q[e.symbols[name].q].name : C[name].name)}</td><td class="pe-unitcell">${dimHtml(dim)}</td></tr>`).join("");
   const added = a.terms.length > 2 ? `<p>Only quantities of the same kind of dimension can be added, so each of these parts has the dimensions of the whole: ${a.terms.map((t) => `<span class="pe-term">${maths(t.node)}</span>`).join(", ")}.</p>` : "";
   return `<p class="pe-dimline">${isPlain(a.both) ? "Both sides are pure numbers: they have no dimensions." : `Both sides have the dimensions ${dimHtml(a.both)}.`}</p>
-    <details><summary>Dimensions of each symbol</summary><div class="details-body">
-      <div class="table-scroll"><table><thead><tr><th scope="col">Symbol</th><th scope="col">Quantity</th><th scope="col">Dimensions</th></tr></thead><tbody>${rows}</tbody></table></div>
+    <div class="table-scroll"><table><thead><tr><th scope="col">Symbol</th><th scope="col">Quantity</th><th scope="col">Dimensions</th></tr></thead><tbody>${rows}</tbody></table></div>
       ${added}
       <p class="muted">M is mass, L length, T time, I electric current, Θ temperature, N amount of substance and J luminous intensity ${cite("openstax-up1")} (section 1.4). A 1 stands for a pure number. If the two sides differed, the formula would be wrong. That they agree does not prove it right: a wrong number in front, such as 2 for ½, would not show.</p>
-    </div></details>
     ${shown ? `<p>These quantities have the same dimensions as the two sides: ${others.map(quantityLink).join(", ")}. ${NOT_THE_SAME}</p>` : ""}
     <p><a href="${toolUrl}?order=dimensions">Equations grouped by dimensions</a></p>`;
 }
@@ -140,28 +151,51 @@ export const picturesHtml = (e: Entry): string => picturesOf(e.id).map(({ place,
     <figcaption>${p.loop ? `<button type="button" hidden aria-label="Play or pause the drawing">Play</button> ` : ""}<b>${esc(p.title)}${p.title.endsWith("?") ? "" : "."}</b> ${lowered(p.caption)} <span class="muted">Drawn for this site from the formula, not to scale unless the caption says so (<a href="${toolUrl}methods/#drawings">about the drawings</a>).</span></figcaption>
   </figure>`).join("");
 
-/** What an entry follows from and what it leads to. */
+const whole = linkUp(mapFile());
+/** How many of an entry's consequences are shown as cards; the rest are in a list. */
+const LEADS_SHOWN = 5;
+
+/** What an entry follows from and what it leads to: first its approximations, then those that most other equations rest on. */
 export function connections(e: Entry): string {
   const item = (k: Entry, text: string): string => `<div class="pe-link-item">${card(k)}<p>${text}</p></div>`;
   const general = e.approxOf;
   const fromItems = e.from.filter((f) => f.id !== general?.id).map((f) => item(E[f.id], lowered(f.how)));
   if (general) fromItems.unshift(item(E[general.id], `This equation is what its general form becomes when ${lowered(general.when)}. ${where(general)}`));
   const inSource = e.from.length ? "" : `<p class="muted">${general ? "In the source" : "Nothing in this set. In the source"} it is stated as ${e.kind === "law" ? "a law, which rests on experiment" : "a definition"}, without being derived from another equation here. ${cite(e.source.ref)}</p>`;
-  const kids = childrenOf(e.id, ENTRIES).sort((a, b) => Number(b.approxOf?.id === e.id) - Number(a.approxOf?.id === e.id));
-  const toItems = kids.map((k) => k.approxOf?.id === e.id
-    ? item(k, `When ${lowered(k.approxOf.when)}, this equation becomes its approximation. ${where(k.approxOf)}`)
-    : item(k, lowered(k.from.find((f) => f.id === e.id)!.how)));
+  const resting = new Map(childrenOf(e.id, ENTRIES).map((k) => [k, descendants(whole, k.id).size]));
+  const isApprox = (k: Entry): number => Number(k.approxOf?.id === e.id);
+  const kids = [...resting.keys()].sort((a, b) => isApprox(b) - isApprox(a) || resting.get(b)! - resting.get(a)! || a.level - b.level);
+  const why = (k: Entry): string => isApprox(k)
+    ? `When ${lowered(k.approxOf!.when)}, this equation becomes its approximation. ${where(k.approxOf!)}`
+    : lowered(k.from.find((f) => f.id === e.id)!.how);
+  // One more card takes no more room than the button that would hide it.
+  const cut = kids.length > LEADS_SHOWN + 1, first = cut ? kids.slice(0, LEADS_SHOWN) : kids;
+  let all = "";
+  if (cut) {
+    const groups = SUBJECTS.flatMap((s) => s.topics.map((t) => ({ name: `${s.name}: ${t.name}`, id: `${s.id}--${t.id}`, list: kids.filter((k) => k.subject === s.id && k.topic === t.id) }))).filter((g) => g.list.length);
+    all = `<details class="pe-all"><summary>Show all ${kids.length} equations it leads to</summary><div class="details-body">${groups.map((g) => `<h4><a href="${topicUrl(g.id)}">${esc(g.name)}</a></h4><ul>${g.list.map((k) => `<li>${link(k)}. <span>${why(k)}</span></li>`).join("")}</ul>`).join("")}</div></details>`;
+  }
   return `<div class="pe-links">
     <div><h3>Follows from</h3>${fromItems.join("")}${inSource}</div>
-    <div><h3>Leads to</h3>${toItems.join("") || `<p class="muted">Nothing in this set yet.</p>`}</div>
+    <div><h3>Leads to</h3>${cut ? `<p class="muted">${kids.length} equations. First, ${kids.some(isApprox) ? "its simpler version, then those" : `the ${LEADS_SHOWN}`} on which the most others rest.</p>` : ""}${first.map((k) => item(k, why(k))).join("") || `<p class="muted">Nothing in this set yet.</p>`}</div>
   </div>
+  ${all}
   ${e.derivation ? `<p class="pe-derivation"><b>How the source gets there:</b> ${lowered(e.derivation)} The source's own text is in ${cite(e.source.ref)}, <a href="${esc(e.source.url)}" target="_blank" rel="noopener">${esc(placeOf(e.source.section))}</a>.</p>` : ""}`;
 }
 
-export const STEP_NAMES = ["Starting points", "One step on", "Two steps on", "Three steps on", "Four steps on", "Five steps on"];
-export const stepName = (i: number): string => STEP_NAMES[i] ?? `${i} steps on`;
+/** The topics or subjects on either side of one, and the equations that join them. */
+export function nearHtml(n: { from: Near[]; to: Near[] }, urlOf: (id: string) => string, what: string): string {
+  const shown = 6;
+  const list = (l: Near[], none: string): string => l.length
+    ? `<ul>${l.slice(0, shown).map((x) => `<li><a href="${urlOf(x.id)}">${esc(x.name)}</a> <span class="muted">through ${x.via.map((id) => link(E[id])).join(" and ")}${x.n > x.via.length ? " most of all" : ""}</span></li>`).join("")}</ul>${l.length > shown ? `<p class="muted">and ${l.length - shown} more</p>` : ""}`
+    : `<p class="muted">${none}</p>`;
+  if (!n.from.length && !n.to.length) return "";
+  return `<section><h2>Around this ${what}</h2><div class="pe-near">
+    <div><h3>It builds on</h3>${list(n.from, "Nothing outside it in this set.")}</div>
+    <div><h3>It leads to</h3>${list(n.to, "Nothing outside it in this set yet.")}</div>
+  </div></section>`;
+}
 
-const whole = linkUp(mapFile());
 /** An entry and everything it rests on: the data for the drawing, and the same as a list by step. */
 export function path(e: Entry): { data: ReturnType<typeof mapFile>; list: string } {
   const ids = new Set([e.id, ...ancestors(whole, e.id)]);
@@ -198,85 +232,110 @@ export function calcData(ids: string[]): CalcData {
   return d;
 }
 
-/** The calculator and graph as they stand before any script runs; hidden until the script takes them over. */
+/** Hides what needs JavaScript when there is none. The rows of a calculator then remain as a table of the symbols. */
+export const noScript = `<noscript><style>.pe-js { display: none !important; } .pe-nojs { display: inline !important; }</style><p class="notice info">The calculator and graph need JavaScript. Everything else on this page works without it.</p></noscript>`;
+
+/** The calculator and graph as they stand before any script runs. Each symbol has one row: its meaning, a value, a unit and common values. */
 export function calculatorHtml(d: CalcData, id: string): string {
   const e = d.entries[id];
   const st = defaultState(d, e);
   const vars = variablesOf(d, e);
   const option = (value: string, label: string, on = false): string => `<option value="${esc(value)}"${on ? " selected" : ""}>${esc(label)}</option>`;
-  const fields = vars.map((v) => {
-    const q = Q[e.symbols[v].q];
+  const si = (unit: string): string => `<span class="pe-nojs muted">${unit ? `SI unit: ${esc(labelOfUnit(unit))}` : "pure number"}</span>`;
+  const told = new Set<string>();
+  const fields = [...new Set([...Object.keys(e.symbols), ...vars])].map((v) => {
+    const u = e.symbols[v], q = Q[u.q];
+    // A quantity that two symbols share, such as the pressure at two points, is explained once.
+    const more = told.has(q.id) ? "" : moreAbout(q);
+    told.add(q.id);
+    // In a vector equation the symbol is shown as the formula prints it; the calculator works with its size or component.
+    const drawn = u.show ? `<span class="pe-fsym">${symHtml(v, u.show)}</span><span data-sym="${v}" hidden>${symHtml(v)}</span>` : `<span class="pe-fsym" data-sym="${v}">${symHtml(v)}</span>`;
+    if (!vars.includes(v)) {
+      return `<div class="pe-field">
+      <div class="pe-what">${drawn}<span>${lowered(u.meaning)}</span></div>
+      <div class="pe-field-row"><span class="muted">Not needed by the calculator</span></div>
+      ${more}
+    </div>`;
+    }
     const units = unitsFor(d, e, v);
     const unitSel = units.length > 1 || units[0] !== ""
-      ? `<select data-unit="${v}" aria-label="Unit of ${esc(plainSym(v))}">${units.map((u) => option(u, labelOfUnit(u) || "no unit", st.units[v] === u)).join("")}</select>`
+      ? `<select data-unit="${v}" aria-label="Unit of ${esc(plainSym(v))}">${units.map((x) => option(x, labelOfUnit(x) || "no unit", st.units[v] === x)).join("")}</select>`
       : "";
     const use = bodyOf(id, v)?.[v];
     const pick = q.refValues.length || use
       ? `<select class="pe-pick" data-pick="${v}" aria-label="Common values of ${esc(lowerName(q))}">${option("", q.refValues.length ? "Common values…" : "Find a value…")}${q.refValues.map((r, i) => option(String(i), `${r.label}: ${withUnit(r.value, r.unit, 10)}`)).join("")}${use ? option("table", use.startsWith("shape:") ? "Work it out from a shape…" : "Look up in a table…") : ""}</select>`
       : "";
-    return `<div class="pe-field" data-field="${v}">
-      <label for="v-${id}-${v}"><span class="pe-fsym" data-sym="${v}">${symHtml(v)}</span> <span>${lowered(e.symbols[v].meaning)}</span></label>
-      <div class="pe-field-row">
-        <input class="pe-num" type="text" inputmode="decimal" autocomplete="off" id="v-${id}-${v}" data-value="${v}" placeholder="number">
-        ${unitSel}${pick}
+    return `<div class="pe-field${v === st.unknown ? " pe-unknown" : ""}" data-field="${v}">
+      <label class="pe-what" for="v-${id}-${v}">${drawn}<span>${lowered(u.meaning)}</span></label>
+      <div class="pe-field-row">${si(q.si)}<span class="pe-js pe-entrybox">
+        <input class="pe-num" type="text" inputmode="decimal" autocomplete="off" id="v-${id}-${v}" data-value="${v}" placeholder="number"${v === st.unknown ? " hidden" : ""}>
         <span class="pe-out" data-out="${v}"></span>
-      </div>
+        ${unitSel}${pick}
+      </span></div>
+      ${more}
     </div>`;
   }).join("");
   const consts = e.constants.map((c) => `<div class="pe-field">
-      <label for="c-${id}-${c}"><span class="pe-fsym" data-sym="${c}">${symHtml(c)}</span> <span>${esc(C[c].name)} (filled in from CODATA 2022)</span></label>
-      <div class="pe-field-row">
+      <label class="pe-what" for="c-${id}-${c}"><span class="pe-fsym" data-sym="${c}">${symHtml(c)}</span><span>${esc(C[c].name)}, a constant</span></label>
+      <div class="pe-field-row">${si(C[c].unit)}<span class="pe-js pe-entrybox">
         <input class="pe-num" type="text" inputmode="decimal" autocomplete="off" id="c-${id}-${c}" data-const="${c}" value="${esc(plainNum(C[c].value))}">
-        <span class="muted">${esc(labelOfUnit(C[c].unit))}</span>
+        <span class="muted pe-constunit">${esc(labelOfUnit(C[c].unit))}</span>
         <button type="button" class="link" data-reset="${c}" hidden>Reset</button>
-      </div>
+      </span></div>
+      <details class="pe-more"><summary>Its value and source</summary><div class="details-body"><p>${constantText(c)}</p></div></details>
     </div>`).join("");
   const simp = (e.simplifications ?? []).map((s, i) => `<li><button type="button" class="small" data-simp="${i}">${esc(s.title)}</button> <span>${lowered(s.text)}${s.result ? ` The formula becomes ${maths(parseEquation(s.result))}.` : ""} ${where(s)}</span></li>`).join("");
   const other = otherVersion(d, e);
   const num = (data: string, label: string, extra = ""): string => `<label>${label} <input class="pe-short" type="text" inputmode="decimal" autocomplete="off" ${data}${extra}></label>`;
-  return `<noscript><p class="notice info">The calculator and graph need JavaScript. Everything else on this page works without it.</p></noscript>
-  <div class="pe-calc" data-calc="${id}" hidden>
+  return `<div class="pe-calc" data-calc="${id}">
     ${e.calc ? `<p class="muted">${lowered(e.calc.note)} It uses ${maths(calcEquation(e, d.entries))}.</p>` : ""}
     ${e.expand ? `<p class="muted">The calculator writes ${Object.keys(e.expand).map((k) => symHtml(k)).join(", ")} out in full:</p><div class="pe-mathblock">${maths(calcEquation(e, d.entries), true)}</div>` : ""}
-    <div class="pe-calc-top">
+    <div class="pe-calc-top pe-js">
       <label for="k-${id}">Find</label>
       <select id="k-${id}" data-unknown>${solvableOf(d, e).map((v) => option(v, `${plainSym(v)}: ${e.symbols[v].meaning}`, st.unknown === v)).join("")}</select>
       ${e.example ? `<button type="button" class="primary" data-example>Load the source's example</button>` : ""}
       <button type="button" data-clear>Clear</button>
     </div>
-    ${vars.filter((v) => e.symbols[v].noSolve).map((v) => `<p class="muted">${lowered(e.symbols[v].noSolve!)}</p>`).join("")}
-    ${simp ? `<div class="pe-simp"><p><b>Suggested values</b></p><ul>${simp}</ul></div>` : ""}
+    ${vars.filter((v) => e.symbols[v].noSolve).map((v) => `<p class="muted pe-js">${lowered(e.symbols[v].noSolve!)}</p>`).join("")}
     <div class="pe-fields">${fields}${consts}</div>
-    <p class="pe-filled" data-filled aria-live="polite" hidden></p>
-    <div class="pe-result" data-result aria-live="polite"></div>
-    <details class="pe-working" data-working hidden><summary>Show the working</summary><div class="details-body"></div></details>
-    <p class="pe-figs"><label>Figures shown <select data-sig>${SIGS.map((n) => option(String(n), String(n), st.sig === n)).join("")}</select></label></p>
-    <h3>Graph</h3>
-    <div class="pe-controls">
-      <label>Across: <select data-gx aria-label="Quantity along the bottom of the graph"></select></label>
-      ${num("data-gmin", "from")}
-      ${num("data-gmax", "to")}
-      <span class="muted" data-gxunit></span>
-      <label class="pe-check"><input type="checkbox" data-glogx> Log scale across</label>
-      <label class="pe-check"><input type="checkbox" data-glogy> Log scale up</label>
+    ${simp ? `<div class="pe-simp pe-js"><p><b>Suggested values</b></p><ul>${simp}</ul></div>` : ""}
+    <p class="pe-filled pe-js" data-filled aria-live="polite" hidden></p>
+    <div class="pe-result pe-js" data-result aria-live="polite"></div>
+    <details class="pe-working pe-js" data-working hidden><summary>Show the working</summary><div class="details-body"></div></details>
+    <p class="pe-figs pe-js"><label>Figures shown <select data-sig>${SIGS.map((n) => option(String(n), String(n), st.sig === n)).join("")}</select></label></p>
+    <div class="pe-js pe-graphbox">
+      <h3>Graph</h3>
+      <div class="pe-controls">
+        <label>Across: <select data-gx aria-label="Quantity along the bottom of the graph"></select></label>
+        ${num("data-gmin", "from")}
+        ${num("data-gmax", "to")}
+        <span class="muted" data-gxunit></span>
+        ${other ? `<label class="pe-check"><input type="checkbox" data-gcompare> Compare with the other version: ${esc(other.label)}</label>` : ""}
+      </div>
+      <div class="pe-graph" data-graph></div>
+      <details class="pe-graphmore" data-gmore><summary>More graph settings <span class="summary-note">several curves, limits, log scales</span></summary><div class="details-body">
+        <div class="pe-controls">
+          <label>Also vary: <select data-g2 aria-label="A second quantity, drawn as several curves"></select></label>
+          <label>values <input class="pe-num" type="text" autocomplete="off" data-g2v placeholder="for example 1, 2, 5"></label>
+          <span class="muted" data-g2unit></span>
+        </div>
+        <div class="pe-controls">
+          ${num("data-gymin", "Up from", ` placeholder="auto"`)}
+          ${num("data-gymax", "to", ` placeholder="auto"`)}
+          <label class="pe-check"><input type="checkbox" data-glogx> Log scale across</label>
+          <label class="pe-check"><input type="checkbox" data-glogy> Log scale up</label>
+        </div>
+      </div></details>
     </div>
-    <div class="pe-controls">
-      <label>Also vary: <select data-g2 aria-label="A second quantity, drawn as several curves"></select></label>
-      <label>values <input class="pe-num" type="text" autocomplete="off" data-g2v placeholder="for example 1, 2, 5"></label>
-      <span class="muted" data-g2unit></span>
-      ${num("data-gymin", "Up from", ` placeholder="auto"`)}
-      ${num("data-gymax", "to", ` placeholder="auto"`)}
-      ${other ? `<label class="pe-check"><input type="checkbox" data-gcompare> Compare with the other version: ${esc(other.label)}</label>` : ""}
-    </div>
-    <div class="pe-graph" data-graph></div>
   </div>`;
 }
 
-/** The solved cases of a statement, each with its own conditions and calculator. */
+/** The solved cases of a statement, each with its own conditions and calculator. Where there are several, each opens on a click. */
 export function solvedCases(e: Entry, d: CalcData): string {
-  return (e.solved ?? []).map((s) => {
+  const list = e.solved ?? [];
+  return list.map((s) => {
     const t = E[s.entry];
-    return `<section class="pe-solved"><h3>${lowered(s.when)}</h3><p>${formula(t)} <a href="${entryUrl(t.id)}">Open this equation's own page</a></p><ul class="pe-assume">${t.assumptions.map((a) => `<li>${lowered(a)}</li>`).join("")}</ul>${calculatorHtml(d, t.id)}</section>`;
+    return `<details class="pe-solved"${list.length === 1 ? " open" : ""}><summary><span>${lowered(s.when)}</span> <span class="pe-solvedf">${formula(t)}</span></summary><div class="details-body"><p><a href="${entryUrl(t.id)}">Open this equation's own page</a></p><ul class="pe-assume">${t.assumptions.map((a) => `<li>${lowered(a)}</li>`).join("")}</ul>${calculatorHtml(d, t.id)}</div></details>`;
   }).join("");
 }
 
@@ -310,6 +369,13 @@ const CHECK = {
   pass: ["✓ Pass", "pe-pill-good"], fail: ["✗ Fails", "pe-pill-bad"],
   todo: ["Not yet checked", "pe-pill-warn"], na: ["Does not apply", "pe-pill-quiet"],
 } as const;
+
+/** The checks in one line, for the title of the folded section: anything short of a pass is named first. */
+export function checksNote(e: Entry): string {
+  const got = checksOf(e, { E, Q, C, families: FAMILIES }), of = (state: string) => got.filter((c) => c.state === state);
+  const bad = [...of("fail").map((c) => `fails: ${c.name}`), ...of("todo").map((c) => `not yet checked: ${c.name}`)];
+  return esc([...bad, `${of("pass").length} checks passed`, ...(of("na").length ? [`${of("na").length} ${of("na").length > 1 ? "do" : "does"} not apply`] : [])].join(", "));
+}
 
 export function checksTable(e: Entry): string {
   const rows = checksOf(e, { E, Q, C, families: FAMILIES })

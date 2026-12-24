@@ -1,4 +1,4 @@
-// What the search by quantities needs from the records, made when the site is built and carried in the contents page.
+// What the search by quantities needs from the records, made when the site is built and carried in its page.
 import { ENTRIES, QUANTITIES, byId } from "./records.ts";
 import { calcEquation, parentsOf } from "./model.ts";
 import { symbolsOf } from "./expr.ts";

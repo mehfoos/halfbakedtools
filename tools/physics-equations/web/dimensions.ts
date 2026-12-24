@@ -12,6 +12,11 @@ const power = (p: number): string => {
   return `^{${Math.abs(p - Math.round(p)) < 1e-9 ? Math.round(p) : `${Math.round(p * 2)}/2`}}`;
 };
 export const dimTeX = (d: Dim): string => ORDER.filter((i) => Math.abs(d[i]) > 1e-9).map((i) => `\\mathrm{${LETTER[i]}}${power(d[i])}`).join("\\,") || "1";
+/** The same as HTML without KaTeX: M L<sup>2</sup> T<sup>−2</sup>. */
+export const dimText = (d: Dim): string => ORDER.filter((i) => Math.abs(d[i]) > 1e-9).map((i) => {
+  const p = power(d[i]).slice(2, -1).replace("-", "−");
+  return `${LETTER[i].replace("\\Theta", "Θ")}${p ? `<sup>${p}</sup>` : ""}`;
+}).join(" ") || "1";
 /** An address-safe key, the same for equal dimensions. */
 export const dimKey = (d: Dim): string => ORDER.map((i) => Number(d[i].toFixed(3))).join("_").replace(/-/g, "m").replace(/\./g, "p");
 export const isPlain = (d: Dim): boolean => d.every((x) => Math.abs(x) < 1e-9);

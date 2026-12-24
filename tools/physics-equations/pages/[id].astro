@@ -1,5 +1,6 @@
 ---
-// One equation's page: formula, symbols, conditions, links, calculator or solved cases, versions, source and checks.
+// One equation's page: formula, conditions, calculator with the symbols (or the symbols and solved cases), drawings, links, versions; and,
+// folded, dimensions, sources and checks.
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
 import "katex/dist/katex.min.css";
@@ -8,7 +9,7 @@ import "../web/style.css";
 import "../web/tables/tables.css";
 import { ENTRIES, SUBJECTS, LEVELS } from "../web/records.ts";
 import { VIEW_NAMES } from "../web/map-shared.ts";
-import { F, approxNotes, calcData, calculatorHtml, checksTable, cite, connections, dimensionsHtml, entryUrl, familyBox, formula, json, lowered, path, picturesHtml, solvedCases, secondLine, secondNotes, sourceLine, symbolTable, tags, toolUrl } from "../web/render.ts";
+import { F, approxNotes, calcData, calculatorHtml, checksNote, checksTable, cite, connections, dimensionsHtml, dimensionsNote, entryUrl, familyBox, formula, json, lowered, noScript, path, picturesHtml, solvedCases, secondLine, secondNotes, sourceLine, subjectUrl, symbolTable, tags, toolUrl, topicUrl } from "../web/render.ts";
 
 export const getStaticPaths = () => ENTRIES.map((e) => ({ params: { id: e.id } }));
 const e = ENTRIES.find((x) => x.id === Astro.params.id)!;
@@ -18,9 +19,10 @@ const reread = !!e.checks?.reread, second = !!e.checks?.second;
 const calculable = e.form === "calculable";
 const data = calcData(calculable ? [e.id] : (e.solved ?? []).map((s) => s.entry));
 const whole = path(e);
+const pictures = picturesHtml(e);
 ---
 <ToolLayout slug="physics-equations" page="equation" title={e.name} description={e.statement}>
-  <p class="pe-crumbs"><a href={toolUrl}>Contents</a> › <a href={`${toolUrl}?order=subject`}>{subject.name}</a></p>
+  <p class="pe-crumbs"><a href={toolUrl}>Contents</a> › <a href={subjectUrl(subject.id)}>{subject.name}</a> › <a href={topicUrl(`${subject.id}--${e.topic}`)}>{subject.topics.find((t) => t.id === e.topic)!.name}</a></p>
   <p class="pe-tags"><Fragment set:html={tags(e)} /> <span class="tag pe-tag-plain">{LEVELS[e.level].name}</span></p>
   <h1 class="pe-title">{e.name}</h1>
   {e.aka.length > 0 && <p class="muted">Also called: {e.aka.join("; ")}</p>}
@@ -41,11 +43,23 @@ const whole = path(e);
   <p class="pe-srcline">Source: <Fragment set:html={sourceLine(e, true)} />{second && <Fragment>. Second source: <Fragment set:html={cite(e.checks!.second!.ref)} /></Fragment>}</p>
   <Fragment set:html={approxNotes(e)} />
 
-  <Fragment set:html={picturesHtml(e)} />
-
-  <section><h2>Symbols</h2><Fragment set:html={symbolTable(e)} /></section>
   <section><h2>When it holds</h2><ul class="pe-assume">{e.assumptions.map((a) => <li set:html={lowered(a)} />)}</ul></section>
-  <section><h2>Dimensions</h2><Fragment set:html={dimensionsHtml(e)} /></section>
+
+  <Fragment set:html={noScript} />
+  {calculable ? (
+    <section><h2 id="calculator">Symbols and calculator</h2><Fragment set:html={calculatorHtml(data, e.id)} /></section>
+  ) : (
+    <Fragment>
+      <section><h2>Symbols</h2><Fragment set:html={symbolTable(e)} /></section>
+      <section>
+        <h2 id="calculator">Solved cases</h2>
+        <p>This equation is a statement about {e.formula.includes("integral(") ? "adding up very many small parts (an integral)" : "rates of change"}, so it cannot be worked with plain numbers as it stands. {e.solved?.length ? "Its standard solved cases can. Each has its own conditions." : "No solved case of it is in this set yet."}</p>
+        <Fragment set:html={solvedCases(e, data)} />
+      </section>
+    </Fragment>
+  )}
+  {pictures && <section><h2>In a drawing</h2><Fragment set:html={pictures} /></section>}
+
   <section>
     <h2 id="connections">How it connects to other equations</h2>
     <div class="pe-orderbar" role="group" aria-label="Show this equation on the map">
@@ -62,23 +76,23 @@ const whole = path(e);
       </div>
     </details>
   </section>
-  {calculable ? (
-    <section><h2>Calculator</h2><Fragment set:html={calculatorHtml(data, e.id)} /></section>
-  ) : (
-    <section>
-      <h2>Solved cases</h2>
-      <p>This equation is a statement about {e.formula.includes("integral(") ? "adding up very many small parts (an integral)" : "rates of change"}, so it cannot be worked with plain numbers as it stands. {e.solved?.length ? "Its standard solved cases can. Each has its own conditions." : "No solved case of it is in this set yet."}</p>
-      <Fragment set:html={solvedCases(e, data)} />
-    </section>
-  )}
   <Fragment set:html={familyBox(e)} />
   <section>
-    <h2>Source and checks</h2>
-    <p>Source: <Fragment set:html={sourceLine(e)} />.</p>
-    {second && <p>Second source, which gives the same relation: <Fragment set:html={secondLine(e)} />.</p>}
-    <Fragment set:html={secondNotes(e)} />
-    <p class="muted">The formula, its conditions and the worked example are the source's. The explanations on this page are in this tool's own words.</p>
-    <Fragment set:html={checksTable(e)} />
+    <h2>Dimensions, sources and checks</h2>
+    <details>
+      <summary>Dimensions <span class="summary-note" set:html={dimensionsNote(e)} /></summary>
+      <div class="details-body" set:html={dimensionsHtml(e)} />
+    </details>
+    <details>
+      <summary>Sources and checks <span class="summary-note" set:html={checksNote(e)} /></summary>
+      <div class="details-body">
+        <p>Source: <Fragment set:html={sourceLine(e)} />.</p>
+        {second && <p>Second source, which gives the same relation: <Fragment set:html={secondLine(e)} />.</p>}
+        <Fragment set:html={secondNotes(e)} />
+        <p class="muted">The formula, its conditions and the worked example are the source's. The explanations on this page are in this tool's own words.</p>
+        <Fragment set:html={checksTable(e)} />
+      </div>
+    </details>
   </section>
   <script is:inline type="application/json" id="calc-data" set:html={json(data)} />
 </ToolLayout>

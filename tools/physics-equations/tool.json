@@ -9,9 +9,12 @@
   "added": "2026-12-21",
   "pages": [
     { "page": "index", "label": "Equations" },
+    { "page": "find", "label": "Find by quantities" },
     { "page": "map", "label": "Map" },
     { "page": "tables", "label": "Tables" },
     { "page": "methods", "label": "Methods and sources" },
+    { "page": "subject-[id]", "label": "Subject", "nav": false },
+    { "page": "topic-[id]", "label": "Topic", "nav": false },
     { "page": "[id]", "label": "Equation", "nav": false },
     { "page": "quantity-[id]", "label": "Quantity", "nav": false },
     { "page": "table-[id]", "label": "Table", "nav": false },

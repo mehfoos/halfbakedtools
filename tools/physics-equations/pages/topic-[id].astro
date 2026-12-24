@@ -1,0 +1,52 @@
+---
+// One topic: what it covers, its equations in the order they build on each other, a picture of how they connect, and the topics around it.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import "katex/dist/katex.min.css";
+import "../web/map.css";
+import "../web/style.css";
+import { E, card, json, nearHtml, subjectUrl, toolUrl, topicUrl } from "../web/render.ts";
+import { mapFile } from "../web/mapdata.ts";
+import { parentsOf } from "../web/model.ts";
+import { esc } from "../web/format.ts";
+import { TOPIC_TEXTS } from "../web/topic-texts.ts";
+import { TOPICS, restingOn, stepsWithin, topicNeighbours } from "../web/topics.ts";
+
+export const getStaticPaths = () => TOPICS.map((t) => ({ params: { id: t.id } }));
+const t = TOPICS.find((x) => x.id === Astro.params.id)!;
+const steps = stepsWithin(t.entries), linked = [...steps.values()].some((n) => n > 0);
+const list = [...t.entries].sort((a, b) => steps.get(a.id)! - steps.get(b.id)! || restingOn(b.id) - restingOn(a.id));
+const from = (id: string) => { const ps = parentsOf(E[id]); return ps.length ? `<span class="pe-card-extra">From: ${ps.map((p) => esc(E[p].name)).join("; ")}</span>` : ""; };
+const data = mapFile(new Set(t.entries.map((e) => e.id)));
+for (const e of data.entries) e.depth = steps.get(e.id)!;
+---
+<ToolLayout slug="physics-equations" page="topic" title={`${t.name}: equations`} description={TOPIC_TEXTS[t.id]}>
+  <p class="pe-crumbs"><a href={toolUrl}>Contents</a> › <a href={subjectUrl(t.subject)}>{t.subjectName}</a></p>
+  <h1 class="pe-title">{t.name}</h1>
+  <p class="lede">{TOPIC_TEXTS[t.id]}</p>
+  {linked && (
+    <details id="picture">
+      <summary>How these equations connect <span class="summary-note">a picture</span></summary>
+      <div class="details-body">
+        <noscript><p>The picture is drawn in your browser and needs JavaScript.</p></noscript>
+        <div id="part" data-tool={toolUrl}></div>
+        <script is:inline type="application/json" id="part-data" set:html={json(data)} />
+      </div>
+    </details>
+  )}
+  <section>
+    <h2>{t.entries.length} equations</h2>
+    {linked && <p class="muted">In the order they build on each other: those that need no other equation of this topic come first.</p>}
+    <div class="pe-cards" set:html={list.map((e) => card(e, from(e.id))).join("")} />
+  </section>
+  <Fragment set:html={nearHtml(topicNeighbours(t), topicUrl, "topic")} />
+</ToolLayout>
+
+<script>
+  // Drawn the first time the section is opened.
+  const box = document.getElementById("part"), section = box?.closest("details");
+  section?.addEventListener("toggle", async () => {
+    if (!box || !section.open || box.childElementCount) return;
+    const [{ mountPart }, { linkUp }] = await Promise.all([import("../web/map-one.ts"), import("../web/maplinks.ts")]);
+    mountPart(box, linkUp(JSON.parse(document.getElementById("part-data")!.textContent!)), (id) => `${box.dataset.tool}${id}/`);
+  });
+</script>

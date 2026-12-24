@@ -581,3 +581,16 @@ CaSO₃·H₂O, IF) and HgSO₄ has an entropy of zero: marked. Smaller misfits,
 **Shapes.** Tests compare every formula with a sum over many small parts, and six with entries of this tool typed separately from other sources. The drawings were checked by eye only.
 
 **Not checked.** No person has compared the tables with the sources, and no engineer has reviewed them.
+
+## New equation pages and contents page (24 Dec 2026)
+
+**Data unchanged.** No record was changed. All 1,814 tests pass, 7 of them new (`contents.test.ts`): every equation is found first by its own name, by its other names and by its symbols; every subject and topic has a text; the count of
+what rests on an equation agrees with a separate count; a topic's page never lists an equation before one it rests on.
+
+**Pages.** 361 built pages (every subject and topic, every seventh equation, every 25th quantity, contents, search, map, methods) were opened by a script in headless Chromium at 1280 x 700 and 390 x 844 px: no error, nothing wider than the screen.
+The source's example loads and matches on all 77 of the equation pages looked at that have one in sight.
+
+**Sizes, before and after.** Contents page: 9.7 MB to 1.1 MB (188 KB compressed); about 189,000 elements to about 2,800 when it opens; about 258,000 px tall to 3,700 px at 390 px width. Where the calculator starts at 390 px width: 6,860 to 1,183 px on
+"Kinetic energy", 9,369 to 977 px on "Newton's second law for constant mass"; half of the equation pages looked at have it above 960 px, and the lowest is at 1,838 px.
+
+**Not checked.** A real phone, Safari, Firefox, a screen reader. The one-line texts on subjects and topics were written by an AI model and read by no one else yet.

@@ -1,0 +1,83 @@
+---
+// Find an equation by the quantity wanted and those at hand.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import "katex/dist/katex.min.css";
+import "../web/style.css";
+import { contentsFile } from "../web/contents-data.ts";
+import { findData } from "../web/finddata.ts";
+import { json, toolUrl } from "../web/render.ts";
+
+const boxes = [["want", "I want to find", "for example time"], ["have", "I have (optional)", "for example starting temperature"]];
+---
+<ToolLayout slug="physics-equations" page="find" description="Find a physics equation by the quantity you want and the quantities you have.">
+  <h1>Find by quantities</h1>
+  <p class="lede">Name what you want to find, and what you already have. The equations that link them come up as you type, the closest first.</p>
+  <noscript><p class="notice info">This search needs JavaScript. The <a href={toolUrl}>contents</a> list every equation by subject without it.</p></noscript>
+  <div id="pe-tools" data-tool={toolUrl} hidden>
+    <div class="pe-find" id="pe-find" role="search" aria-label="Find an equation by its quantities">
+      {boxes.map(([field, label, hint]) => (
+        <div class="pe-findbox" data-field={field}>
+          <label for={`pe-${field}`}>{label}</label>
+          <div class="pe-chips"></div>
+          <div class="pe-entry">
+            <input type="text" id={`pe-${field}`} role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls={`pe-${field}-list`} autocomplete="off" autocapitalize="none" spellcheck="false" placeholder={hint}>
+            <ul role="listbox" id={`pe-${field}-list`} aria-label={label} hidden></ul>
+          </div>
+        </div>
+      ))}
+      <div class="pe-find-foot" hidden>
+        <button type="button" class="link" data-clear>Clear</button>
+      </div>
+    </div>
+    <p class="muted" id="pe-count" role="status"></p>
+    <div id="pe-list"></div>
+  </div>
+  <script is:inline type="application/json" id="pe-data" set:html={json(contentsFile())} />
+  <script is:inline type="application/json" id="pe-find-data" set:html={json(findData())} />
+</ToolLayout>
+
+<script>
+  import { startFind } from "../web/find-page.ts";
+  import { cardGrid, cardOf } from "../web/cards.ts";
+  import type { ContentsFile } from "../web/contents-data.ts";
+  import type { Hit } from "../web/find.ts";
+  const read = (id: string) => JSON.parse(document.getElementById(id)!.textContent!);
+  const { entries } = read("pe-data") as ContentsFile, tools = document.getElementById("pe-tools")!, tool = tools.dataset.tool!;
+  const list = document.getElementById("pe-list")!, count = document.getElementById("pe-count")!;
+  const find = startFind(document.getElementById("pe-find")!, read("pe-find-data"), draw);
+
+  const el = (tag: string, className = "", html = "") => {
+    const x = document.createElement(tag);
+    x.className = className;
+    x.innerHTML = html;
+    return x;
+  };
+  /** A card with the lines that say how it fits the search. It opens the page with the wanted symbol already chosen. */
+  const fitted = (h: Hit) => cardOf(entries[h.n], tool, { query: find.ask(h), extra: `<span class="pe-fit">${find.lines(h)}</span>` });
+
+  /** Grouped by how well each equation fits. */
+  function draw() {
+    if (!find.active()) { list.replaceChildren(); count.textContent = ""; return; }
+    const { sections, total } = find.sections(() => true);
+    list.replaceChildren(...sections.map((s) => {
+      const section = el(s.folded ? "details" : "section"), body = s.folded ? el("div", "details-body") : section;
+      section.append(el(s.folded ? "summary" : "h2", "", s.title));
+      if (s.folded) section.append(body);
+      if (s.text) body.append(el("p", "muted", s.text));
+      if (s.hits.length) body.append(cardGrid(s.hits, fitted, 12));
+      // The first three pairs are open.
+      const rest = el("details", "", `<summary>${(s.pairs?.length ?? 0) - 3} more</summary>`);
+      for (const [i, p] of (s.pairs ?? []).entries()) {
+        const pair = el("div", "pe-pair", `<h3>${find.steps(p)}</h3>`), two = el("div", "pe-pairbox");
+        two.append(fitted(p.first), fitted(p.then));
+        pair.append(two);
+        (i < 3 ? section : rest).append(pair);
+      }
+      if (rest.children.length > 1) section.append(rest);
+      return section;
+    }));
+    count.textContent = total ? `${total} of ${entries.length} equations fit, the closest first.` : "No equation here links these. Try removing one of them.";
+  }
+  tools.hidden = false;
+  if (find.active()) draw();
+</script>

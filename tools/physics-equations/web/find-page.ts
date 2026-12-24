@@ -1,4 +1,4 @@
-// The search by quantities on the contents page: two boxes with suggestions, the address, and the lines added to each card.
+// The search by quantities, on its own page: two boxes with suggestions, the address, and the lines added to each card.
 import { QUANTITY_FAMILIES, finder, termKey, termOf } from "./find.ts";
 import type { FindData, Hit, Pair, Query, Suggestion, Term } from "./find.ts";
 import { esc } from "./format.ts";
