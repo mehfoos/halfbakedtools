@@ -1,0 +1,63 @@
+---
+// One theory: its foundation equations, the key laws that follow from them with the reason for each step, and where the rest leads.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import "katex/dist/katex.min.css";
+import "../web/map.css";
+import "../web/style.css";
+import { THEORIES } from "../web/records.ts";
+import { TOPICS } from "../web/topics.ts";
+import { E, card, cite, inTheory, json, lawTree, theoryPart, theoryUrl, toolUrl, topicUrl } from "../web/render.ts";
+
+export const getStaticPaths = () => THEORIES.map((t) => ({ params: { id: t.id } }));
+const t = THEORIES.find((x) => x.id === Astro.params.id)!;
+const all = inTheory(t), part = theoryPart(t), laws = part.entries.length - t.equations.length;
+// The topics that hold most of what follows from the theory.
+const topics = TOPICS.map((x) => ({ ...x, n: all.filter((e) => e.subject === x.subject && x.id === `${e.subject}--${e.topic}`).length })).filter((x) => x.n).sort((a, b) => b.n - a.n);
+const shown = topics.slice(0, 12), others = THEORIES.filter((x) => x.id !== t.id);
+---
+<ToolLayout slug="physics-equations" page="theory" title={`${t.name}: the equations it starts from`} description={t.summary}>
+  <p class="pe-crumbs"><a href={toolUrl}>Contents</a> › Foundations</p>
+  <h1 class="pe-title">{t.name}</h1>
+  <p class="lede">{t.summary}</p>
+  <section>
+    <h2>{t.equations.length === 1 ? "The equation it starts from" : `The ${t.equations.length} equations it starts from`}</h2>
+    <div class="pe-cards" set:html={t.equations.map((id) => card(E[id])).join("")} />
+    <p class="muted">{t.basis.says} <Fragment set:html={cite(t.basis.ref)} /> ({t.basis.where}). <a href={`${toolUrl}methods/#foundations`}>How the foundations were chosen</a>.</p>
+  </section>
+  {laws > 0 && (
+    <section>
+      <h2>The key laws that follow</h2>
+      <p>Each law stands under the one it follows from by the shortest way, with the condition or the reason for the step.</p>
+      <Fragment set:html={lawTree(t.equations)} />
+      <details id="picture">
+        <summary>The same as a picture</summary>
+        <div class="details-body">
+          <noscript><p>The picture is drawn in your browser and needs JavaScript.</p></noscript>
+          <div id="part" data-tool={toolUrl}></div>
+          <script is:inline type="application/json" id="part-data" set:html={json(part)} />
+        </div>
+      </details>
+    </section>
+  )}
+  <section>
+    <h2>Everything that follows</h2>
+    <p>{all.length} equations in this set go back to {t.name.toLowerCase()} by their shortest way. Most of them are in these topics. <a href={`${toolUrl}map/?at=${t.equations[0]}&show=all`}>See them on the map</a>.</p>
+    <ul class="pe-qlist">
+      {shown.map((x) => <li><a href={topicUrl(x.id)}>{x.name}</a> <span class="pe-n">{x.subjectName}, {x.n} of {x.entries.length}</span></li>)}
+    </ul>
+  </section>
+  <section>
+    <h2>The other theories</h2>
+    <p>{others.map((x, i) => <Fragment>{i ? " · " : ""}<a href={theoryUrl(x.id)}>{x.name}</a></Fragment>)}</p>
+  </section>
+</ToolLayout>
+
+<script>
+  // Drawn the first time the section is opened.
+  const box = document.getElementById("part"), section = box?.closest("details");
+  section?.addEventListener("toggle", async () => {
+    if (!box || !section.open || box.childElementCount) return;
+    const [{ mountPart }, { linkUp }] = await Promise.all([import("../web/map-one.ts"), import("../web/maplinks.ts")]);
+    mountPart(box, linkUp(JSON.parse(document.getElementById("part-data")!.textContent!)), (id) => `${box.dataset.tool}${id}/`);
+  });
+</script>

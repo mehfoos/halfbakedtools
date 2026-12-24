@@ -2,22 +2,24 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mapFile } from "./mapdata.ts";
-import { linkUp } from "./maplinks.ts";
+import { SHOWN, linkUp, onlyRank } from "./maplinks.ts";
 import { GROUPINGS, groupsFor, pageFirst } from "./map-shared.ts";
 import { buildWorld } from "./map-atlas.ts";
 import { layered } from "./map-layout.ts";
 import { addressOf, readAddress } from "./map-page.ts";
 
-const data = linkUp(mapFile());
+const file = mapFile(undefined, "foundations"), data = linkUp(file);
 
-test("the address names the view and entry, and anything unknown in it is ignored", () => {
-  for (const view of ["atlas", "steps", "one", "key"] as const) for (const at of [null, "escape-speed"]) assert.deepEqual(readAddress(addressOf(view, at), data), { view, at });
-  assert.equal(addressOf("atlas", null), "");
-  assert.deepEqual(readAddress("?view=constructor&at=toString", data), { view: "atlas", at: null });
+test("the address names the view, the entry and how much is shown, and anything unknown in it is ignored", () => {
+  for (const view of ["atlas", "steps", "one", "key"] as const) for (const at of [null, "coulombs-law"]) for (const shown of ["laws", "all"] as const) assert.deepEqual(readAddress(addressOf(view, at, shown), data), { view, at, shown });
+  assert.equal(addressOf("key", null, "laws"), "", "the page as it first opens");
+  assert.deepEqual(readAddress("?view=constructor&at=toString&show=nothing", data), { view: "key", at: null, shown: "laws" });
+  assert.deepEqual(readAddress("?view=atlas&at=escape-speed", data), { view: "atlas", at: "escape-speed", shown: "all" }, "an older link still finds its entry");
+  assert.equal(readAddress("?at=escape-speed&show=foundations", data).shown, "all", "an entry that would be left out brings everything");
 });
 
 test("each grouping holds every entry once, in one sub-group of its group", () => {
-  for (const { id } of GROUPINGS) {
+  for (const data of SHOWN.map((s) => linkUp(onlyRank(file, s.id)))) for (const { id } of GROUPINGS) {
     const groups = groupsFor(data, id), ids = (g: { entries: { id: string }[] }[]): string[] => g.flatMap((x) => x.entries.map((e) => e.id)).sort();
     const all = data.entries.map((e) => e.id).sort();
     assert.deepEqual(ids(groups), all, id);

@@ -1,15 +1,19 @@
 // Shared pieces of the map page's four views: cards, colours, groupings, and the contract each view follows.
 import katex from "katex";
 import type { MapData, MapEntry } from "./mapdata.ts";
+import { homesOf } from "./maplinks.ts";
+import type { Home } from "./maplinks.ts";
 
 export const esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const has = (data: MapData, id: unknown): id is string => typeof id === "string" && Object.hasOwn(data.byId, id);
 
 export type ViewId = "atlas" | "steps" | "one" | "key";
-/** The four views in the order they are offered: on the map page, in its details sheet and on each equation's page. */
-export const VIEW_NAMES: [ViewId, string][] = [["atlas", "Atlas"], ["steps", "Step by step"], ["one", "From one equation"], ["key", "From the key equations"]];
+/** The four views in the order they are offered: on the map page, in its details sheet and on each equation's page. The first one opens. */
+export const VIEW_NAMES: [ViewId, string][] = [["key", "From the foundations"], ["atlas", "The whole picture"], ["steps", "Step by step"], ["one", "Around one equation"]];
 /** What every view gets from the page. */
 export type Api = {
+  /** The tool's own address, ending in a slash. */
+  tool: string;
   /** Opens the details sheet for one entry. */
   openEntry(id: string): void;
   /** Tells the page the view's state changed, so it can keep it and update the address. */
@@ -32,6 +36,17 @@ export type Mount = (root: HTMLElement, data: MapData, api: Api, saved?: unknown
 // Colour never carries meaning alone: every card and group also shows the subject's name.
 const SET3 = ["#8dd3c7", "#ffffb3", "#bebada", "#fb8072", "#80b1d3", "#fdb462", "#b3de69", "#fccde5", "#d9d9d9", "#bc80bd", "#ccebc5", "#ffed6f"];
 export const subjectColour = (data: MapData, subjectId: string): string => SET3[data.subjects.findIndex((s) => s.id === subjectId) % SET3.length];
+// Theory colours: ColorBrewer "Set2", in its own order; the last two are for what no foundation leads to.
+const SET2 = ["#66c2a5", "#fc8d62", "#8da0cb", "#e78ac3", "#a6d854", "#e5c494", "#b3b3b3"];
+const SHORT: Record<string, string> = { "general-relativity": "General rel.", electromagnetism: "Electromagn.", "quantum-mechanics": "Quantum", "statistical-mechanics": "Statistical", "special-relativity": "Special rel." };
+export type Part = { id: string; name: string; short: string; colour: string };
+/** The five theories, then the laws that start on their own and the definitions. Every entry is in one part: that of its Home. */
+export const partsOf = (data: MapData): Part[] => [
+...data.theories.map((t) => ({ id: t.id, name: t.name, short: SHORT[t.id] ?? t.name })),
+  { id: "law", name: "Other laws", short: "Other laws" }, { id: "given", name: "Definitions and mathematics", short: "Definitions" },
+].map((p, i) => ({ ...p, colour: SET2[i] }));
+export const partOf = (data: MapData, h: Home): string => (h.sort === "foundation" ? data.theories.find((t) => t.equations.includes(h.root))!.id : h.sort);
+
 export const shortSubject = (data: MapData, e: MapEntry): string => data.subjects.find((s) => s.id === e.subject)!.short;
 export const kindTag = (e: MapEntry): string => `<span class="tag tag-${e.tag.id}">${esc(e.tag.label)}</span>`;
 
@@ -61,17 +76,16 @@ export function cardHtml(e: MapEntry, data: MapData, opts: { tag?: "div" | "butt
     + (opts.extra ?? "") + `</${tag}>`;
 }
 
-export type GroupingId = "subject" | "topic" | "level" | "quantity" | "steps";
+export type GroupingId = "theory" | "subject" | "topic" | "level" | "quantity" | "steps";
 export type Group = { id: string; name: string; colour?: string; entries: MapEntry[]; sub: { id: string; name: string; entries: MapEntry[] }[] };
 export const GROUPINGS: { id: GroupingId; name: string }[] = [
-  { id: "subject", name: "By subject" }, { id: "topic", name: "By topic" }, { id: "level", name: "By level" }, { id: "quantity", name: "By quantity" }, { id: "steps", name: "By steps from the fundamentals" },
+  { id: "theory", name: "By theory" }, { id: "subject", name: "By subject" }, { id: "topic", name: "By topic" }, { id: "level", name: "By level" }, { id: "quantity", name: "By quantity" }, { id: "steps", name: "By steps from the start" },
 ];
-/** The grouping a view opens with. Two or three subjects say little as a map, so topics come first until there are more. */
-export const firstGrouping = (data: MapData): GroupingId => (data.subjects.length < 4 ? "topic" : "subject");
 const STEP_NAMES = ["Starting points", "One step on", "Two steps on", "Three steps on", "Four steps on", "Five steps on", "Six steps on", "Seven steps on", "Eight steps on"];
 export const stepName = (d: number): string => STEP_NAMES[d] ?? `${d} steps on`;
 /** The entries split into groups, each with sub-groups (topics inside a subject; subjects inside any other group).
- *  Every entry is in exactly one group; by quantity, that is the first one it lists. */
+ *  Every entry is in exactly one group; by quantity, that is the first one it lists,
+ *  and by theory, the one with the shortest way to it. */
 export function groupsFor(data: MapData, by: GroupingId): Group[] {
   const pick = (es: MapEntry[], key: (e: MapEntry) => string): ((id: string) => MapEntry[]) => {
     const m = new Map<string, MapEntry[]>();
@@ -87,6 +101,9 @@ export function groupsFor(data: MapData, by: GroupingId): Group[] {
   if (by === "subject") {
     const topic = pick(inOrder, (e) => e.topic);
     groups = split((e) => e.subject, data.subjects).map((g, i) => ({ id: g.id, name: g.name, entries: g.entries, colour: subjectColour(data, g.id), sub: data.subjects[i].topics.map((t) => ({ id: t.id, name: t.name, entries: topic(t.id) })) }));
+  } else if (by === "theory") {
+    const homes = homesOf(data), parts = partsOf(data);
+    groups = split((e) => partOf(data, homes[e.id]), parts).map((g, i) => ({ ...g, colour: parts[i].colour }));
   } else if (by === "topic") {
     groups = split((e) => e.topic, data.subjects.flatMap((s) => s.topics)).map((g) => ({ ...g, colour: subjectColour(data, data.topics[g.id].subject) }));
   } else if (by === "level") groups = split((e) => String(e.level), data.levels.map((l) => ({ id: String(l.id), name: l.name })));

@@ -2,7 +2,7 @@
 // Built when the site is built and carried in the page as JSON.
 import { CONSTANTS, ENTRIES, LEVELS, QUANTITIES, byId } from "./records.ts";
 import { labelOfUnit } from "./model.ts";
-import { mapFile } from "./mapdata.ts";
+import { REST, mapFile } from "./mapdata.ts";
 import type { MapEntry, MapFile } from "./mapdata.ts";
 import { descendants, linkUp } from "./maplinks.ts";
 import { analyse, dimKey, dimText, isPlain, sameDimension } from "./dimensions.ts";
@@ -12,7 +12,8 @@ export type ContentsEntry = MapEntry & {
   aka?: string[];
   symbols: string[];       // the letters it uses, without indices: "v", "lambda"
   dim: number;             // place in `dims`
-  rest: number;            // how many entries rest on it, directly or not
+  rest: number;            // how many entries rest on it, directly or not, by the links of the books
+  up?: string[];           // what it rests on when read from the foundations outwards, where that differs from `from`
   statement?: 1;
   empirical?: 1;
 };
@@ -30,13 +31,13 @@ export function contentsFile(): ContentsFile {
   const map = mapFile(), whole = linkUp(map), all = byId(ENTRIES), Q = byId(QUANTITIES), C = byId(CONSTANTS);
   const keys: string[] = [], dims: ContentsFile["dims"] = [];
   const entries = map.entries.map((m): ContentsEntry => {
-    const e = all[m.id], { both } = analyse(e, Q, C), key = dimKey(both);
+    const e = all[m.id], up = REST.parents(m.id), { both } = analyse(e, Q, C), key = dimKey(both);
     if (!keys.includes(key)) {
       keys.push(key);
       dims.push(isPlain(both) ? { text: "Pure numbers", of: "" } : { text: dimText(both), of: sameDimension(both, QUANTITIES).map((q) => q.name).join(", ") });
     }
     return {
-      ...m, ...(e.aka.length ? { aka: e.aka } : {}), symbols: [...new Set([...Object.keys(e.symbols), ...e.constants].map(letter))], dim: keys.indexOf(key),
+      ...m, ...(e.aka.length ? { aka: e.aka } : {}), symbols: [...new Set([...Object.keys(e.symbols), ...e.constants].map(letter))], dim: keys.indexOf(key), ...(up.join() === m.from.join() ? {} : { up }),
       rest: descendants(whole, m.id).size, ...(e.form === "statement" ? { statement: 1 as const } : {}), ...(e.empirical ? { empirical: 1 as const } : {}),
     };
   });

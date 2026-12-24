@@ -3,7 +3,7 @@
 // transform. Only the cards in or near the view are on the page; one drawing of plain boxes stands in for the rest.
 import type { MapData, MapEntry } from "./mapdata.ts";
 import { ancestors, descendants } from "./maplinks.ts";
-import { GROUPINGS, cardHtml, esc, firstGrouping, fitFormulas, formulaHtml, groupsFor, has, seenBottom, sheetOpen, wheelGuard } from "./map-shared.ts";
+import { GROUPINGS, cardHtml, esc, fitFormulas, formulaHtml, groupsFor, has, seenBottom, sheetOpen, wheelGuard } from "./map-shared.ts";
 import type { Api, Group, GroupingId, Mounted } from "./map-shared.ts";
 
 type Rect = { x: number; y: number; w: number; h: number };
@@ -235,7 +235,7 @@ const plural = (n: number, one: string, many: string): string => `${n} ${n === 1
 
 export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknown): Mounted {
   const s = (saved && typeof saved === "object" ? saved : {}) as { by?: unknown; k?: unknown; x?: unknown; y?: unknown; selected?: unknown };
-  let by: GroupingId = GROUPINGS.find((g) => g.id === s.by)?.id ?? firstGrouping(data);
+  let by: GroupingId = GROUPINGS.find((g) => g.id === s.by)?.id ?? "theory";
   let selected: string | null = has(data, s.selected) ? s.selected : null;
   let line: { up: Set<string>; down: Set<string> } = { up: new Set(), down: new Set() };
 

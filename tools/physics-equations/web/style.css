@@ -91,6 +91,38 @@ button.pe-seg.on, a.pe-seg.on { background: var(--navy); color: #fff; font-weigh
 .pe-formula { background: var(--beige); border: 1px solid var(--line-soft); border-left: 5px solid var(--navy); border-radius: 4px; padding: 18px 16px; margin: 12px 0; font-size: 1.4rem; overflow-x: auto; overflow-y: hidden; }
 .pe-formula .katex-display, .pe-mathblock .katex-display { margin: 0; }
 .pe-srcline { font-family: var(--sans); font-size: 0.92rem; color: var(--muted); }
+.pe-way { font-family: var(--sans); margin: 8px 0 0; }
+/* the way from a foundation to an equation: rows joined by a line that carries the reason for each step */
+.pe-chain { list-style: none; margin: 0 0 1em; padding: 0; }
+.pe-chainbox { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2px 20px; border: 1px solid var(--line); border-radius: 6px; padding: 7px 14px; background: #fff; }
+.pe-here > .pe-chainbox { border: 2px solid var(--navy); background: var(--beige); }
+.pe-chainf { min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 3px 0; }
+.pe-step { position: relative; margin: 0 0 0 18px; padding: 7px 0 9px 20px; border-left: 2px solid var(--navy); line-height: 1.4; }
+.pe-step::after { content: ""; position: absolute; left: -6px; bottom: 0; border: 5px solid transparent; border-top: 8px solid var(--navy); border-bottom: 0; }
+/* laws under the law before them, as an indented list */
+.pe-tree, .pe-tree ul { list-style: none; margin: 0; padding: 0; }
+.pe-tree ul { margin-left: 14px; padding-left: 14px; border-left: 2px solid var(--line); }
+.pe-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0 18px; padding: 7px 0; border-bottom: 1px solid var(--line-soft); }
+.pe-row p { grid-column: 1 / -1; margin: 1px 0 0; line-height: 1.4; }
+.pe-row-name { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.pe-row-formula { min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: 3px 0; }
+.pe-amounts { display: flex; margin: 0 0 10px; font-family: var(--sans); }
+.pe-amounts .pe-seg { border-radius: 0; margin-left: -1px; }
+.pe-amounts .pe-seg:first-child { border-radius: 99px 0 0 99px; margin-left: 0; }
+.pe-amounts .pe-seg:last-child { border-radius: 0 99px 99px 0; }
+.pe-seg-n { font-size: 0.85em; font-weight: 400; opacity: 0.75; }
+.pe-theory { border: 1px solid var(--line); border-left: 7px solid var(--theory); border-radius: 6px; background: #fff; padding: 10px 16px 6px; margin: 0 0 14px; }
+.pe-theory > h3 { margin: 0; font-size: 1.25rem; }
+.pe-theory > p { margin: 2px 0 6px; }
+.pe-theory .pe-row { border-bottom: 0; border-top: 1px solid var(--line-soft); }
+.pe-theory .pe-row p { padding-left: 46px; font-size: 0.95em; color: var(--muted); }
+button.pe-unfold { flex: none; width: 38px; height: 28px; padding: 0; border: 1px solid var(--navy); border-radius: 99px; background: #fff; color: var(--navy); font: 700 0.85rem var(--sans); }
+button.pe-unfold::before { content: "+"; margin-right: 1px; }
+button.pe-unfold[aria-expanded="true"]::before { content: "−"; }
+button.pe-unfold[aria-expanded="true"] { background: var(--navy); color: #fff; }
+.pe-unfold-none { flex: none; width: 38px; }
+button.pe-more-rows { margin: 8px 0 8px 46px; font-size: 0.95rem; }
+.pe-approx.pe-case { background: var(--beige); border-left-color: var(--navy); }
 .pe-approx { margin: 10px 0 0; padding: 8px 12px; background: var(--warn-soft); border-left: 4px solid var(--warn); }
 .pe-assume li { margin: 4px 0; max-width: 46em; }
 .pe-symcell { font-weight: 400; font-size: 1.1rem; color: var(--text); white-space: nowrap; width: 4.5em; }
@@ -173,6 +205,13 @@ td > details.pe-more { margin: 0 0 0 -10px; background: none; }
   .pe-entry input, button.pe-chip, .pe-find button.link { min-height: 40px; }
   .pe-entry li { padding: 10px 12px; }
   .pe-links, .pe-near { grid-template-columns: 1fr; }
+  .pe-amounts .pe-seg { flex: 1 1 auto; padding: 5px 6px; justify-content: center; }
+  .pe-theory { padding: 8px 10px 4px; }
+  .pe-row { grid-template-columns: minmax(0, 1fr); }
+  .pe-theory .pe-row p, .pe-theory .pe-row-formula { padding-left: 48px; }
+  .pe-tree ul { margin-left: 5px; padding-left: 7px; }
+  button.pe-unfold { width: 40px; height: 40px; }
+  .pe-unfold-none { width: 40px; }
   .pe-qlist li { padding: 5px 0; }
   .pe-also a { padding: 6px 0; }
   .pe-formula { font-size: 1.15rem; padding: 14px 10px; }

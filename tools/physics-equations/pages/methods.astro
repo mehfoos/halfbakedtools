@@ -7,13 +7,15 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
-import { CONSTANTS, ENTRIES, FAMILIES, LEVELS, QUANTITIES, SUBJECTS, byId } from "../web/records.ts";
+import { CONSTANTS, ENTRIES, FAMILIES, LEVELS, QUANTITIES, SPECIAL_CASES, SUBJECTS, THEORIES, byId } from "../web/records.ts";
 import { FURTHER_NAMES } from "../web/records/further-sources.ts";
 import { depthOf, labelOfUnit, parentsOf, tagOf } from "../web/model.ts";
+import { KEY_LAW_REACH } from "../web/foundations.ts";
+import { REST } from "../web/mapdata.ts";
 import { COMMON, QUANTITY_FAMILIES } from "../web/find.ts";
 import { checksOf } from "../web/checks.ts";
 import { numText } from "../web/format.ts";
-import { NOT_THE_SAME, formula, symHtml, toolUrl, entryUrl } from "../web/render.ts";
+import { NOT_THE_SAME, formula, symHtml, theoryUrl, toolUrl, entryUrl } from "../web/render.ts";
 import { PICTURES } from "../web/pictures/index.ts";
 import { INDEX, shapesUrl, tableOf, tableUrl } from "../web/tables/build.ts";
 import { SHAPES } from "../web/tables/shapes.ts";
@@ -24,6 +26,8 @@ const E = byId(ENTRIES), r = { E, Q: byId(QUANTITIES), C: byId(CONSTANTS), famil
 const starts = ENTRIES.filter((e) => parentsOf(e).length === 0);
 const laws = starts.filter((e) => e.kind === "law"), defs = starts.filter((e) => e.kind === "definition");
 const deepest = Math.max(...ENTRIES.map((e) => depthOf(e.id, E)));
+const founds = THEORIES.flatMap((t) => t.equations), ranked = (n: number) => ENTRIES.filter((e) => REST.level(e.id) === n).length;
+const reached = ENTRIES.filter((e) => REST.path(e.id).length).length;
 const names = checksOf(ENTRIES[0], r).map((c) => c.name);
 const tally = names.map((name) => {
   const got = ENTRIES.map((e) => checksOf(e, r).find((c) => c.name === name)!.state);
@@ -85,10 +89,21 @@ const familyList = Object.values(QUANTITY_FAMILIES).map((f) => ({ name: `Any ${f
   </details>
 
   <h2>How it works</h2>
+  <h3 id="foundations">The foundations</h3>
+  <p>The contents page and the map start from {founds.length} equations in five theories. A single theory that covers every force is a goal of physics: OpenStax calls a "theory of everything" its ultimate goal <Fragment set:html={cite("openstax-up3")} /> (section 11.5). These theories are a step out from there. Which theories and which equations count as foundations is this tool's own choice, and another choice would be as fair. An equation was chosen if a source treats it as where its theory starts:</p>
+  <ul class="prose">
+    {THEORIES.map((t) => <li><a href={theoryUrl(t.id)}>{t.name}</a>: {t.equations.map((id, i) => <Fragment>{i ? "; " : ""}<a href={entryUrl(id)}>{E[id].name}</a></Fragment>)}. {t.basis.says} <Fragment set:html={cite(t.basis.ref)} /> ({t.basis.where})</li>)}
+  </ul>
+  <p>The deepest theories of particles, quantum field theory and the Standard Model, have no entry in this set, so Maxwell's and Schrödinger's equations stand as foundations here although deeper theories contain them.</p>
+  <h3 id="special-cases">Special cases</h3>
+  <p>Books often build a general law up from a simpler one that was found first: this set's main source builds Gauss's law from Coulomb's law. Read from the foundations, the order is the other way round: Coulomb's law is what Maxwell's first equation gives for point charges at rest. A second kind of link, "a special case of", records this. There are {SPECIAL_CASES.length}, each with its condition and a source that makes the step. They are kept apart from the links that follow the books, because the two kinds together would run in circles.</p>
+  <p>On the map, on the theories' pages, under "Start from the foundations" and in "The way here" on an equation's page, a foundation rests on nothing, an equation with such a link rests on its deeper law only, and every other equation rests on what its book derives it from. {reached.toLocaleString("en-GB")} of the {ENTRIES.length.toLocaleString("en-GB")} equations go back to a foundation in this way. The rest go back only to definitions or to other laws, many of them found by measurement, such as Hooke's law. No link was made up to join them. A path shows how an equation connects back here. It is not a complete derivation, since most steps also use other equations.</p>
+  <h3>Key laws</h3>
+  <p>A key law is an entry that is a law, and that either is a special case of a foundation or has at least {KEY_LAW_REACH} equations resting on it, directly or through others, in this order. There are {ranked(1)}. The rule counts this set, so the list changes as equations are added, and it does not measure how important a law is.</p>
+  <p>Where only the key laws are shown, a law stands under the nearest shown law before it. An equation that rests on several others is placed by its shortest way back: to a foundation if there is one, else to another law, else to a definition.</p>
   <h3>What counts as a starting point</h3>
   <p>An entry that rests on no other entry in the set is a starting point. There are {starts.length}: {defs.length} definitions, which name a quantity, and {laws.length} laws, which say something about nature and rest on experiment. This is a convention. Another book could start elsewhere, and a starting point here may gain a deeper origin when more equations are added.</p>
   <p>Some laws carry the tag Empirical law. A law has it when a source calls it empirical, or says that it was found as a pattern in measurements. Its page says which source, and what it says. So far there are {ENTRIES.filter((e) => e.empirical).length}. All laws of physics rest on experiment in the end, so a law without the tag is not a surer one. It means only that no source used here says this about it. Some empirical laws were explained later by a deeper one, as <a href={entryUrl("wien-displacement-law")}>Wien's displacement law</a> was by Planck's formula.</p>
-  <p>There is no single equation at the top. The map shows several starting points because that is what the records hold.</p>
   <h3 id="dimensions">Dimensions</h3>
   <p>The dimensions of a quantity say how it is made of mass, length, time, electric current, temperature, amount of substance and luminous intensity <Fragment set:html={cite("openstax-up1")} /> (section 1.4). The site works them out from the units of the symbols each time it is built. The two sides of every equation, and all parts that are added, must agree. This finds many mistakes, such as a missing square. It does not find a wrong number in front, such as 2 for ½. {NOT_THE_SAME}</p>
   <h3 id="drawings">Drawings</h3>
@@ -130,7 +145,7 @@ const familyList = Object.values(QUANTITY_FAMILIES).map((f) => ({ name: `Any ${f
   <h3>Graphs</h3>
   <p>A graph draws the unknown against one other quantity, with the rest held at the values you entered. The curve is worked out point by point from the same formula, not joined up between data. You set the limits. When the limits upwards are left on automatic, they fit the curve; any part cut off, and any stretch where the equation has no real answer, is stated under the graph. Scales are linear unless you choose a log scale. Lines use the Okabe-Ito colours <Fragment set:html={cite("r-colorstuff")} /> and each also has its own dash pattern.</p>
   <h3>Map</h3>
-  <p>The <a href={`${toolUrl}map/`}>map</a> has four views of the same links. In "From the key equations", an entry that rests on several others is drawn under one of them: the first one listed that is a single step nearer the middle. "Other links" shows the rest. The count of what follows from the laws you tick treats definitions as given, since a definition names a quantity and claims nothing about nature. The links are only those recorded in this set, so how far a law reaches there will grow as equations are added. Subject colours are ColorBrewer's scheme Set3 <Fragment set:html={cite("colorbrewer")} />, and a subject's name is always printed too.</p>
+  <p>The <a href={`${toolUrl}map/`}>map</a> has four views of the same links, read <a href="#foundations">from the foundations outwards</a>, and each can show the foundations, the key laws or everything. In "From the foundations", an entry that rests on several others is drawn under one of them, the next on its shortest way back. "Other links" shows the rest. The count of what follows from the equations you tick treats definitions as given, since a definition names a quantity and claims nothing about nature. The links are only those recorded in this set, so how far a law reaches there will grow as equations are added. Subject colours are ColorBrewer's scheme Set3 and theory colours its scheme Set2 <Fragment set:html={cite("colorbrewer")} />, and the name is always printed too.</p>
   <h3 id="tables">Tables of measured values</h3>
   <p>The <a href={`${toolUrl}tables/`}>tables</a> hold {INDEX.reduce((n, t) => n + t.rows, 0).toLocaleString("en-GB")} rows on {INDEX.length} pages. A program read them from the source files of these books and documents, at a fixed version, so no number was typed by hand: {tableSources.map((x, i) => <>{i > 0 && "; "}<Fragment set:html={cite(x.r.id)} /> ({x.rows} rows)</>)}.</p>
   <ul class="prose">
@@ -181,6 +196,6 @@ const familyList = Object.values(QUANTITY_FAMILIES).map((f) => ({ name: `Any ${f
   </ul>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>24 December 2026:</strong> tables of measured values, with a look-up from the calculators, and shapes; the calculator is now near the top of each equation's page, with the meaning of each symbol beside its field; dimensions, sources and checks are folded; long lists of what an equation leads to show five first. The contents page is much lighter, with one search box, and each subject and topic has a page of its own. The search by quantities has its own page.</li>
+  <ul class="prose small"><li><strong>24 December 2026:</strong> tables of measured values, with a look-up from the calculators, and shapes; the calculator is now near the top of each equation's page, with the meaning of each symbol beside its field; dimensions, sources and checks are folded; long lists of what an equation leads to show five first. The contents page is much lighter, with one search box, and each subject and topic has a page of its own. The search by quantities has its own page. The contents page and the map now start from {founds.length} foundation equations in five theories, each with a page of its own, and lead outwards to the key laws and then to everything; each equation's page shows the way back to them. New equations: the Dirac equation, the geodesic equation and conservation of charge.</li>
   <li><strong>23 December 2026:</strong> the contents can be searched by the quantity you want and those you have, with answers that combine two equations, and families of related quantities such as "Any temperature" in place of the "Count near matches" tick box; nuclei, radiation and reactors, chaos, planetary waves, relativistic wave equations, vibration, control, sound in rooms, fatigue and fracture, 137 more equations, and 8 that had waited for a second source, with 67 drawings; statistical physics and the flow of fluids and gases, 110 more equations, and 29 that had waited for a second source, with 54 drawings: random walks, diffusion, Brownian motion, magnets, phase changes; vortices, water waves, shock waves, winds and ocean currents; pressure vessels, gears, hydraulic jumps, gas turbines; electromagnetism, optics, quantum physics and solids, 160 more equations with 80 drawings: cables, waveguides and antennas, polarisation, laser beams and fibres, electrons and vibrations in crystals, fine structure of hydrogen; general relativity, 70 equations with 38 drawings: clocks and light near a mass, orbits, black holes, stars with strong gravity, gravitational waves; stars, space and plasmas, 175 equations with 97 drawings: orbits and spaceflight, planets, starlight, the inside of stars, gas clouds, the growth of the universe, plasmas; physics of living things, 125 equations with 83 drawings: blood and breathing, nerves, muscles, cells, eyes and ears, medical imaging; physical chemistry, 125 equations with 49 drawings: solutions, phase changes, reaction heat and Gibbs energy, equilibrium, acids, electrochemistry, reaction rates and energy levels; advanced mechanics, 75 equations with 37 drawings: central forces, rotating frames, Lagrange and Hamilton; engineering, a first set of 111 equations with 62 drawings; dimensions on every equation and quantity page, equations grouped by dimensions, and 217 drawings for the earlier ones.</li><li><strong>22 December 2026:</strong> light and optics; quantum, atomic, solid state, nuclear and particle physics; heat and thermodynamics, electricity, circuits and magnetism; oscillations, waves and sound; the rest of mechanics, more of special relativity, and a second source for every equation.</li><li><strong>21 December 2026:</strong> first version.</li></ul>
 </ToolLayout>

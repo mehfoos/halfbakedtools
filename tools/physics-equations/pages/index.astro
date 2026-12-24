@@ -1,18 +1,23 @@
 ---
-// Contents: one search box, the subjects, and all equations in five orders. The cards are drawn in the browser from
-// one small copy of the records; without JavaScript the subject and topic pages list every equation.
+// Contents: one search box; the foundations of five theories, which unfold into the key laws and then everything, in six orders; and the
+// subjects. Cards and rows are drawn in the browser from one small copy of the records; without JavaScript the theory, subject and
+// topic pages list every equation.
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
 import "katex/dist/katex.min.css";
 import "../web/style.css";
-import { ENTRIES, SUBJECTS } from "../web/records.ts";
+import { ENTRIES, SUBJECTS, THEORIES } from "../web/records.ts";
 import { contentsFile } from "../web/contents-data.ts";
 import { TOPIC_TEXTS } from "../web/topic-texts.ts";
-import { NOT_THE_SAME, json, subjectUrl, toolUrl } from "../web/render.ts";
+import { REST } from "../web/mapdata.ts";
+import { SHOWN, linkUp } from "../web/maplinks.ts";
+import { partsOf } from "../web/map-shared.ts";
+import { E, NOT_THE_SAME, cite, entryUrl, formula, json, subjectUrl, theoryUrl, toolUrl } from "../web/render.ts";
 
-const orders = [["book", "In the order the books build it"], ["subject", "By topic"], ["level", "By level"], ["quantity", "By quantity"], ["dimensions", "By dimensions"]];
+const orders = [["book", "In the order the books build it"], ["theory", "By theory"], ["subject", "By topic"], ["level", "By level"], ["quantity", "By quantity"], ["dimensions", "By dimensions"]];
 const intros = {
   book: "Starting points are definitions and laws that the sources state without deriving them from another equation here. Each later step follows from equations in the steps before it. In each group, the equations that most others rest on come first.",
+  theory: "Each equation stands under the foundation that leads to it by the shortest way.",
   level: "The levels are this tool's own grouping, not the source's.",
   quantity: "Each quantity has a page with its meaning, units, common values and every equation that uses it.",
   dimensions: `The two sides of an equation must have the same dimensions. M is mass, L length, T time, I electric current, Θ temperature and N amount of substance. ${NOT_THE_SAME}`,
@@ -20,6 +25,9 @@ const intros = {
 const count = (subject: string) => ENTRIES.filter((e) => e.subject === subject).length;
 const subjects = SUBJECTS.filter((s) => count(s.id));
 const total = ENTRIES.length.toLocaleString("en-GB");
+const file = contentsFile(), colours = Object.fromEntries(partsOf(linkUp(file)).map((p) => [p.id, p.colour]));
+const amounts = SHOWN.map((s, i) => ({ ...s, n: ENTRIES.filter((e) => REST.level(e.id) <= i).length.toLocaleString("en-GB") }));
+const founds = THEORIES.flatMap((t) => t.equations);
 const readTwice = ENTRIES.filter((e) => e.checks?.reread).length, compared = ENTRIES.filter((e) => e.checks?.second).length;
 ---
 <ToolLayout slug="physics-equations" page="index">
@@ -33,21 +41,42 @@ const readTwice = ENTRIES.filter((e) => e.checks?.reread).length, compared = ENT
     <p class="muted" id="pe-count" role="status"></p>
     <div id="pe-results" hidden></div>
     <div id="pe-browse">
-      <Caveat kind="alpha">Still growing. {readTwice === ENTRIES.length ? "Every entry has" : `${readTwice} of the ${ENTRIES.length} entries have`} been read against its source twice, the second time by an AI model. {compared === ENTRIES.length ? "Every one is" : `${compared} are`} also confirmed by a second, independent source. Each page lists its own checks.</Caveat>
+      <section id="foundations">
+        <h2>Start from the foundations</h2>
+        <p>One "theory of everything" is still a goal of physics <Fragment set:html={cite("openstax-up3")} />. This set starts a step out from it, with five theories and the {founds.length} equations they begin with. {(ENTRIES.filter((e) => REST.path(e.id).length).length - founds.length).toLocaleString("en-GB")} of the others can be reached from these, one step at a time. <a href={`${toolUrl}methods/#foundations`}>How they were chosen</a>.</p>
+        <div class="pe-amounts" role="group" aria-label="How much to show" data-js hidden>
+          {amounts.map((s) => <button type="button" class="pe-seg" data-amount={s.id}>{s.name} <span class="pe-seg-n">{s.n}</span></button>)}
+        </div>
+        <div id="pe-tree">
+          <p class="muted" id="pe-treehint" data-js hidden></p>
+          {THEORIES.map((t) => (
+            <div class="pe-theory" data-theory={t.id} style={`--theory: ${colours[t.id]}`}>
+              <h3><a href={theoryUrl(t.id)}>{t.name}</a></h3>
+              <p>{t.summary}</p>
+              <ul class="pe-tree">{t.equations.map((id) => <li><div class="pe-row"><span class="pe-row-name"><a href={entryUrl(id)}>{E[id].name}</a></span><span class="pe-row-formula" set:html={formula(E[id])} /></div></li>)}</ul>
+            </div>
+          ))}
+          <div class="pe-theory" data-own hidden style={`--theory: ${colours.law}`}>
+            <h3>Other key laws</h3>
+            <p>No source that was read derives these from a foundation. Many were found by measurement.</p>
+            <ul class="pe-tree"></ul>
+          </div>
+        </div>
+        <div id="all" data-js hidden>
+          <div class="pe-orderbar" role="group" aria-label="Order of the equations">
+            {orders.map(([id, label]) => <button type="button" class="pe-seg" data-order={id}>{label}</button>)}
+          </div>
+          <div id="pe-orders" data-intros={JSON.stringify(intros)}></div>
+        </div>
+      </section>
       <h2>Browse by subject</h2>
       <div class="pe-topics">
         {subjects.map((s) => <a class="pe-topic" href={subjectUrl(s.id)}><b>{s.name} <small class="pe-n">{count(s.id)}</small></b><span>{TOPIC_TEXTS[s.id]}</span></a>)}
       </div>
-      <section data-js hidden>
-        <h2 id="all">All {total} equations</h2>
-        <div class="pe-orderbar" role="group" aria-label="Order of the equations">
-          {orders.map(([id, label]) => <button type="button" class="pe-seg" data-order={id}>{label}</button>)}
-        </div>
-        <div id="pe-orders" data-intros={JSON.stringify(intros)}></div>
-      </section>
+      <Caveat kind="alpha">Still growing. {readTwice === ENTRIES.length ? "Every entry has" : `${readTwice} of the ${ENTRIES.length} entries have`} been read against its source twice, the second time by an AI model. {compared === ENTRIES.length ? "Every one is" : `${compared} are`} also confirmed by a second, independent source. Each page lists its own checks.</Caveat>
     </div>
   </div>
-  <script is:inline type="application/json" id="pe-data" set:html={json(contentsFile())} />
+  <script is:inline type="application/json" id="pe-data" set:html={json(file)} />
 </ToolLayout>
 
 <script>

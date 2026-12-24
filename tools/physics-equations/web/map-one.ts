@@ -1,7 +1,7 @@
-// The map's "From one equation" view: a local map that grows from one chosen entry, and mountPath(), the picture of one
+// The map's "Around one equation" view: a local map that grows from one chosen entry, and mountPath(), the picture of one
 // entry's whole path for its own page. Classes start "fo-".
 import type { MapData, MapEntry } from "./mapdata.ts";
-import { ancestors, descendants } from "./maplinks.ts";
+import { ancestors, descendants, isCase } from "./maplinks.ts";
 import { esc, cardHtml, fitFormulas, has, seenBottom, shortSubject, stepName } from "./map-shared.ts";
 import type { Api, Mounted } from "./map-shared.ts";
 import { layered } from "./map-layout.ts";
@@ -36,7 +36,7 @@ function drawMap(holder: HTMLElement, data: MapData, centre: string, boxes: Box[
       // Rows are laid out at the height of their tallest box, so a shorter box first drops straight to the row's foot.
       const a = own.get(p.from)!, short = rowH.get(a.layer)! - a.h;
       const d = p.d.replace(/^M(\S+) (\S+)/, (_, x: string, y: string) => `M${x} ${(Number(y) - short).toFixed(1)} L${x} ${y}`);
-      return `<path class="fo-link${data.byId[p.to].approxOf === p.from ? " fo-dashed" : ""}" d="${d}"/><path class="fo-head" d="${p.head}"/>`;
+      return `<path class="fo-link${isCase(data.byId[p.to], p.from) ? " fo-dashed" : ""}" d="${d}"/><path class="fo-head" d="${p.head}"/>`;
     }).join("");
     svg.setAttribute("width", String(res.width)); svg.setAttribute("height", String(res.height));
     canvas.style.width = res.width + "px"; canvas.style.height = res.height + "px";
@@ -52,7 +52,7 @@ const linksAmong = (data: MapData, ids: string[]): Link[] => {
   return ids.flatMap((to) => data.byId[to].from.filter((f) => inSet.has(f)).map((from) => ({ from, to })));
 };
 
-/** Only the picture of one entry's whole path to the fundamentals, for a section of its own page: the cards are links, and
+/** Only the picture of one entry's whole path to the starting points, for a section of its own page: the cards are links, and
  *  there is no search or toolbar. It scrolls sideways if it is wide. Needs map.css and KaTeX's stylesheet. Returns a
  *  function that clears it away. */
 export function mountPath(root: HTMLElement, data: MapData, id: string, hrefOf: (id: string) => string): () => void {
@@ -83,7 +83,7 @@ export function mountPath(root: HTMLElement, data: MapData, id: string, hrefOf: 
 export function mountPart(root: HTMLElement, data: MapData, hrefOf: (id: string) => string): void {
   const joined = data.entries.filter((e) => e.from.length || data.children[e.id].length).map((e) => e.id), alone = data.entries.length - joined.length;
   root.classList.add("mp");
-  root.innerHTML = `<div class="fo-map"></div>${alone ? `<p class="muted">${alone === 1 ? "One more equation of this topic is" : `${alone} more equations of this topic are`} not linked to another one in it.</p>` : ""}`;
+  root.innerHTML = `<div class="fo-map"></div>${alone ? `<p class="muted">${alone === 1 ? "One more equation here is" : `${alone} more equations here are`} not linked to another one.</p>` : ""}`;
   const lay = drawMap(root.querySelector<HTMLElement>(".fo-map")!, data, "", joined.map((x) => ({ id: x, layer: data.byId[x].depth, html: cardHtml(data.byId[x], data, { tag: "a", href: hrefOf(x) }) })), linksAmong(data, joined), () => "");
   let width = root.clientWidth;
   new ResizeObserver(() => { if (root.clientWidth !== width) { width = root.clientWidth; lay(); } }).observe(root);
@@ -96,7 +96,8 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   // ---------- state ----------
   const ids = (x: unknown): string[] => Array.isArray(x) ? x.filter((i): i is string => has(data, i)) : [];
   const s = (saved && typeof saved === "object" ? saved : {}) as Partial<Record<keyof Saved, unknown>>;
-  let centre = ids([s.centre])[0] ?? data.entries.reduce((a, b) => (b.depth >= a.depth ? b : a)).id;
+  const linksOf = (e: MapEntry): number => e.from.length + data.children[e.id].length;
+  let centre = ids([s.centre])[0] ?? data.entries.reduce((a, b) => (linksOf(b) > linksOf(a) ? b : a)).id;
   let mode: Mode = s.mode === "path" ? "path" : "near";
   const up = new Set(ids(s.expandedUp)), down = new Set(ids(s.expandedDown)), showAll = new Set(ids(s.showAll));
   let alsoDown = s.alsoDown === true;
@@ -127,7 +128,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
       <div class="fo-switches">
         <div class="fo-switch" role="group" aria-label="What to show">
           <button type="button" class="seg" data-mode="near">Neighbours</button>
-          <button type="button" class="seg" data-mode="path">Whole path to the fundamentals</button>
+          <button type="button" class="seg" data-mode="path">Whole path to the starting points</button>
         </div>
         <div class="fo-switch" role="group" aria-label="Presentation">
           <button type="button" class="seg" data-list="0">Map</button>
@@ -254,7 +255,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
     let sentence = !anc.length ? `${c.name} is a starting point: it rests on nothing here.`
       : `${c.name} rests on ${plural(anc.length, "equation")} in ${plural(subjects, "subject")}. `
         + (anc.length === 1 ? "It is a starting point." : `${starts} of them ${starts === 1 ? "is a starting point" : "are starting points"}.`);
-    if (alsoDown && desc.length > CAP) sentence += ` It leads to ${desc.length} equations in all; only the ${CAP} nearest by steps from the fundamentals are shown.`;
+    if (alsoDown && desc.length > CAP) sentence += ` It leads to ${desc.length} equations in all; only the ${CAP} nearest to the starting points are shown.`;
     const head = `<p class="fo-sentence">${esc(sentence)}</p>
       <label class="fo-check"><input type="checkbox" data-act="also"${alsoDown ? " checked" : ""}${desc.length ? "" : " disabled"}> Also show what it leads to (${desc.length})</label>`;
     const links = linksAmong(data, set);
@@ -268,7 +269,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
       + set.filter((i) => data.byId[i].depth === d).sort((a, b) => byName(data.byId[a], data.byId[b])).map((id) => {
         const from = data.byId[id].from;
         return `<li data-node="${id}">${id === centre ? centreCard(true) : card(id)}`
-          + (from.length ? `<p class="fo-from small">From: ${from.map((f) => esc(name(f)) + (data.byId[id].approxOf === f ? " (as an approximation)" : "")).join("; ")}</p>` : "") + `</li>`;
+          + (from.length ? `<p class="fo-from small">From: ${from.map((f) => esc(name(f)) + (data.byId[id].approxOf === f ? " (as an approximation)" : isCase(data.byId[id], f) ? " (as a special case)" : "")).join("; ")}</p>` : "") + `</li>`;
       }).join("") + `</ul>`).join("") + `</div>`;
     fitFormulas(view.querySelectorAll(".pcard-formula"));
   }

@@ -1,9 +1,14 @@
-// The contents page in the browser: the search box, and "All equations" in five orders, whose groups are filled when opened.
+// The contents page in the browser: the search box, the foundations and key laws (contents-tree.ts), and everything in six orders, whose
+// groups are filled when opened.
 import type { ContentsEntry, ContentsFile } from "./contents-data.ts";
 import { cardGrid, cardOf } from "./cards.ts";
 import { esc } from "./format.ts";
 import { plain, searcher } from "./search.ts";
+import { homesOf, SHOWN } from "./maplinks.ts";
+import type { ShownId } from "./maplinks.ts";
+import { partOf, partsOf } from "./map-shared.ts";
 import { stepName } from "./model.ts";
+import { outward, startTree } from "./contents-tree.ts";
 
 type Group = { title: string; note?: string; text?: string; entries: ContentsEntry[] };
 
@@ -49,6 +54,10 @@ export function startContents(root: HTMLElement, d: ContentsFile): void {
       for (const e of d.entries) { const k = key(e); (m.get(k) ?? m.set(k, []).get(k)!).push(e); }
       return list.map(({ id, ...g }) => ({ ...g, entries: byRest(m.get(id) ?? []) })).filter((g) => g.entries.length);
     };
+    if (order === "theory") {
+      const data = outward(d), homes = homesOf(data);
+      return split((e) => partOf(data, homes[e.id]), partsOf(data).map((p) => ({ id: p.id, title: esc(p.name), text: data.theories.some((t) => t.id === p.id) ? `<a href="${tool}theory-${p.id}/">Open the theory's own page</a>` : "" })));
+    }
     if (order === "level") return split((e) => e.level, d.levels.map((l) => ({ id: l.id, title: esc(l.name), text: l.text })));
     if (order === "subject") return split((e) => e.topic, d.subjects.flatMap((s) => s.topics.map((t) => ({ id: t.id, title: esc(`${s.name}: ${t.name}`), text: `<a href="${tool}topic-${t.id}/">Open the topic's own page</a>` }))));
     if (order === "dimensions") return split((e) => e.dim, d.dims.map((x, id) => ({ id, title: x.text, note: x.of.split(", ").slice(0, 2).join(", ").toLowerCase(), text: esc(x.of) || "Both sides have no dimensions." }))).sort((a, b) => Number(a.title === "Pure numbers") - Number(b.title === "Pure numbers") || b.entries.length - a.entries.length);
@@ -79,10 +88,25 @@ export function startContents(root: HTMLElement, d: ContentsFile): void {
   }
 
   const first = buttons[0].dataset.order!, asked = params.get("order") ?? "", known = buttons.some((b) => b.dataset.order === asked);
-  for (const b of buttons) b.addEventListener("click", () => { drawOrder(b.dataset.order!); keep("order", b.dataset.order === first ? "" : b.dataset.order!); });
+  for (const b of buttons) b.addEventListener("click", () => { drawOrder(b.dataset.order!); keep("order", b.dataset.order === first ? "" : b.dataset.order!); keep("show", "all"); });
   for (const x of root.querySelectorAll<HTMLElement>("[data-js]")) x.hidden = false;
   drawOrder(known ? asked : first);
+
+  // ---------- how much to show ----------
+  const tree = startTree($("#pe-tree"), d, tool), everything = $("#all"), hint = $("#pe-treehint");
+  const amounts = [...root.querySelectorAll<HTMLButtonElement>("[data-amount]")];
+  function drawAmount(amount: ShownId): void {
+    for (const b of amounts) { const on = b.dataset.amount === amount; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }
+    everything.hidden = amount !== "all";
+    $("#pe-tree").hidden = amount === "all";
+    if (amount === "all") return;
+    hint.textContent = amount === "laws" ? "Each key law stands under the one it follows from. A number folds or unfolds what hangs from an equation." : "Press the number beside an equation to see what follows from it, one step at a time.";
+    tree.draw(amount === "laws");
+  }
+  const wanted = SHOWN.find((s) => s.id === params.get("show"))?.id ?? (known ? "all" : "foundations");
+  for (const b of amounts) b.addEventListener("click", () => { const a = b.dataset.amount as ShownId; drawAmount(a); keep("show", a === "foundations" ? "" : a); if (a !== "all") keep("order", ""); });
+  drawAmount(wanted);
   input.addEventListener("input", drawSearch);
   if (params.get("q")) input.value = params.get("q")!;
-  if (input.value) drawSearch(); else if (known) $("#all").scrollIntoView();
+  if (input.value) drawSearch(); else if (known) everything.scrollIntoView();
 }

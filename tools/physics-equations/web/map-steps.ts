@@ -1,7 +1,8 @@
 // The map's "Step by step" view: a drill-down in discrete taps. Overview of groups, then one group, then its sections.
 import type { MapData, MapEntry } from "./mapdata.ts";
-import { esc, cardHtml, firstGrouping, fitFormulas, groupsFor, has, shortSubject, stepName, GROUPINGS } from "./map-shared.ts";
+import { esc, cardHtml, fitFormulas, groupsFor, has, shortSubject, stepName, GROUPINGS } from "./map-shared.ts";
 import type { Api, Group, GroupingId, Mounted } from "./map-shared.ts";
+import { isCase } from "./maplinks.ts";
 import { layered } from "./map-layout.ts";
 import type { LEdge } from "./map-layout.ts";
 
@@ -101,7 +102,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   // What is open and which presentation is chosen, remembered for every group visited.
   const memory = new Map<string, { open: Set<string>; list: Record<string, boolean> }>();
   const fewest = data.entries.length < 100 ? 1 : 2;
-  let by: GroupingId = firstGrouping(data);
+  let by: GroupingId = "theory";
   let group: string | null = null;
   let overviewScroll = 0;
   let narrow = root.clientWidth < NARROW;
@@ -165,7 +166,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   }
 
   // ---------- level 0 ----------
-  const overviewTitle = (): string => ({ subject: "Subjects", topic: "Topics", level: "Levels", quantity: "Main quantities", steps: "Steps from the fundamentals" })[by];
+  const overviewTitle = (): string => ({ theory: "Theories", subject: "Subjects", topic: "Topics", level: "Levels", quantity: "Main quantities", steps: "Steps from the start" })[by];
 
   function renderOverview(): void {
     const m = model();
@@ -319,7 +320,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
       const drawn = linkedOnly(s.entries);
       const shown = new Set(drawn.map((e) => e.id));
       const alone = s.entries.filter((e) => !shown.has(e.id));
-      content = (drawn.length ? `<p class="st-help">Each row is one step further from the starting points. A dashed line leads to an approximation.<span class="st-wide" hidden> Scroll sideways to see the whole map.</span></p>
+      content = (drawn.length ? `<p class="st-help">Each row is one step further from the starting points. A dashed line leads to a special case or an approximation.<span class="st-wide" hidden> Scroll sideways to see the whole map.</span></p>
         <div class="st-scroll st-mapscroll"><div class="st-map"><svg class="st-lines" aria-hidden="true"></svg>${drawn.map(card).join("")}</div></div>` : "")
         + (alone.length ? `<h3 class="st-step">Not linked to others in this section</h3><ul class="st-list">${alone.map((e) => `<li>${card(e)}</li>`).join("")}</ul>` : "");
     }
@@ -350,7 +351,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
     const pos: Record<string, { x: number; y: number }> = {};
     let drawing = "", width = 0, height = 0, layerTop: number[] = [];
     for (const family of [...families.values()].sort((a, b) => b.length - a.length)) {
-      const edges: LEdge[] = family.flatMap((e) => e.from.map((f) => ({ from: f, to: e.id, kind: e.approxOf === f ? "approx" : undefined })));
+      const edges: LEdge[] = family.flatMap((e) => e.from.map((f) => ({ from: f, to: e.id, kind: isCase(e, f) ? "approx" : undefined })));
       const res = layered([
         ...family.map((e) => ({ id: e.id, layer: e.depth, w: CARD_W, h: rowH.get(e.depth)! })),
         ...depths.map((d) => ({ id: `row ${d}`, layer: d, w: 0, h: rowH.get(d)! })),

@@ -17,7 +17,12 @@ p { margin: 0.5em 0; }
 /* The page around the views. */
 .mp-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 14px; margin-bottom: 8px; }
 .mp-switch { display: flex; flex-wrap: wrap; gap: 5px; }
-.mp-switch .seg, .mp-top > .btn { min-height: 36px; }
+.mp-switch .seg, .mp-shown .seg, .mp-top > .btn { min-height: 36px; }
+.mp-shown { display: flex; margin-left: auto; }
+.mp-shown .seg { border-radius: 0; margin-left: -1px; }
+.mp-shown .seg:first-child { border-radius: 99px 0 0 99px; }
+.mp-shown .seg:last-child { border-radius: 0 99px 99px 0; }
+.mp-n { font-size: 0.85em; font-weight: 400; opacity: 0.75; }
 .mp-stage { position: relative; height: 75svh; min-height: 300px; border: 1px solid var(--line); border-radius: 6px; background: #fff; overflow: auto; scrollbar-gutter: stable; }
 .mp-stage-atlas, .mp-stage-key { overflow: hidden; overflow: clip; scrollbar-gutter: auto; }
 /* Holds the bar for the selected entry. "clip" above makes no scroll box, so the bar sticks to the foot of the window while the
@@ -74,6 +79,8 @@ div.pcard { cursor: auto; }
   &.mp-frame { width: auto; margin: 0 -16px; }
   .mp-top { padding: 0 10px; }
   .mp-switch { display: grid; grid-template-columns: 1fr 1fr; flex: 1 1 100%; }
+  .mp-shown { flex: 1 1 100%; margin: 0; }
+  .mp-shown .seg { flex: 1 1 auto; min-height: 40px; padding: 2px 6px; line-height: 1.15; }
   .mp-switch .seg { min-height: 40px; padding: 2px 8px; line-height: 1.15; }
   .mp-top > .btn { min-height: 40px; }
   .mp-stage { border-width: 1px 0; border-radius: 0; }
@@ -391,7 +398,7 @@ button.fo-chip:hover { background: var(--beige); }
 .rt-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; display: block; }
 .rt-svg path, .rt-svg circle, .rt-svg rect, .rt-legend svg * { vector-effect: non-scaling-stroke; }
 
-/* Ground: a faint tint for each subject's wedge, the rings, and the subject's colour outside the last ring. */
+/* Ground: a faint tint for each theory's wedge, the rings, and the theory's colour outside the last ring. */
 .rt-sectors { opacity: 0.16; }
 .rt-rings circle { fill: none; stroke: #cfcbb2; stroke-width: 1; }
 .rt-arcs path { fill: none; }
@@ -451,9 +458,11 @@ button.fo-chip:hover { background: var(--beige); }
 .rt-subject { font-family: var(--serif); font-weight: 800; font-size: 15px; line-height: 1.05; text-align: center; color: #222; width: max-content; max-width: 8.2em; text-wrap: balance; text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
 .rt-short, .rt-shorts .rt-full { display: none; }
 .rt-shorts .rt-short { display: inline; }
-.rt-shorts .rt-subject { font-size: 12.5px; white-space: nowrap; }
+.rt-shorts .rt-subject { font-size: 12.5px; max-width: 6.6em; }
 .rt-shorts .rt-name { font-size: 12px; }
-.rt-name { max-width: 17em; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.1; padding: 1px 4px; white-space: nowrap; border-radius: 4px; background: #ffffffe0; color: #111; pointer-events: auto; cursor: pointer; }
+.rt-name { max-width: 19em; overflow: hidden; text-overflow: ellipsis; font-size: 13px; line-height: 1.1; padding: 1px 4px; white-space: nowrap; border-radius: 4px; background: #ffffffe0; color: #111; pointer-events: auto; cursor: pointer; }
+.rt-name-formula { display: block; font-weight: 400; color: #111; padding: 3px 0 2px; }
+.rt-others[hidden] { display: none; }
 .rt-name-law { font-weight: 700; color: var(--navy); }
 .rt-name-sel { font-weight: 700; background: var(--navy); color: #fff; }
 .rt-leads path { stroke: #55556a; stroke-width: 1; fill: none; }
@@ -485,7 +494,7 @@ button.fo-chip:hover { background: var(--beige); }
 .rt-bar-line .rt-key-down { border-top: 1.5px solid #b5651d; }
 .rt-bar-go { display: flex; gap: 6px; flex: none; }
 
-/* The key equations panel: a column on the left, or a drawer at the bottom of a phone. */
+/* The foundations panel: a column on the left, or a drawer at the bottom of a phone. */
 .rt-panel { display: none; position: absolute; z-index: 12; left: 0; top: 0; bottom: 0; width: var(--panel); background: #fff; border-right: 1px solid var(--line); padding: 6px 12px 8px; flex-direction: column; overflow: auto; font-size: 0.95rem; line-height: 1.35; }
 .rt-panel-open .rt-panel { display: flex; }
 .rt-panel > * { flex: none; }
@@ -509,6 +518,9 @@ button.fo-chip:hover { background: var(--beige); }
 .rt-pick-sub { font-size: 0.82em; color: var(--muted); }
 .rt-pick-n { grid-column: 1 / -1; font-size: 0.84em; color: #333; }
 .rt-pick i { grid-column: 1 / -1; height: 4px; min-width: 1px; border-radius: 2px; background: #8b86a8; }
+.rt-theory { font-family: var(--sans); font-size: 0.95rem; margin: 0; padding: 0; border-left: 6px solid var(--subj); background: var(--beige); letter-spacing: 0; text-transform: none; }
+.rt-theory label { display: flex; align-items: center; gap: 8px; padding: 5px 7px; cursor: pointer; }
+.rt-defs p { font-size: 0.9em; padding: 0 4px; }
 .rt-defs summary { padding: 7px 4px 7px 22px; }
 .rt-about { padding-top: 6px; font-size: 0.9rem; line-height: 1.3; }
 .rt-about p { margin: 4px 0 0; }

@@ -1,7 +1,9 @@
-// The map page: the switch between the four views, the details sheet, "Fill the window", and the address (?view=&at=).
+// The map page: the switch between the four views, how much of the set they show, the details sheet, "Fill the window", and the
+// address (?view=&at=&show=).
 import type { MapData, MapFile } from "./mapdata.ts";
-import { ancestors, descendants, linkUp } from "./maplinks.ts";
-import { VIEW_NAMES, cardHtml, esc, has, sheetOpen, shortSubject, stepName } from "./map-shared.ts";
+import { SHOWN, ancestors, condition, descendants, homesOf, isCase, linkUp, onlyRank } from "./maplinks.ts";
+import type { ShownId } from "./maplinks.ts";
+import { VIEW_NAMES, cardHtml, esc, has, sheetOpen, shortSubject } from "./map-shared.ts";
 import type { Api, Mount, Mounted, ViewId } from "./map-shared.ts";
 import { mount as mountAtlas } from "./map-atlas.ts";
 import { mount as mountSteps } from "./map-steps.ts";
@@ -10,47 +12,73 @@ import { mount as mountKey } from "./map-key.ts";
 
 const VIEWS: Record<ViewId, Mount> = { atlas: mountAtlas, steps: mountSteps, one: mountOne, key: mountKey };
 
-/** The view and entry an address asks for. Anything unknown is ignored. */
-export function readAddress(search: string, data: MapData): { view: ViewId; at: string | null } {
-  const q = new URLSearchParams(search), view = q.get("view") ?? "", at = q.get("at");
-  return { view: Object.hasOwn(VIEWS, view) ? (view as ViewId) : "atlas", at: has(data, at) ? at : null };
+const FIRST: ViewId = VIEW_NAMES[0][0];
+/** What is shown if the address does not say: the key laws, or everything round one entry that was asked for. */
+const usual = (at: string | null): ShownId => (at ? "all" : "laws");
+/** Whether an entry is among those shown. */
+const among = (data: MapData, id: string, shown: ShownId): boolean => data.byId[id].rank <= SHOWN.findIndex((s) => s.id === shown);
+
+/** The view, the entry and the amount an address asks for. Anything unknown is ignored; an entry that would be left out brings everything. */
+export function readAddress(search: string, data: MapData): { view: ViewId; at: string | null; shown: ShownId } {
+  const q = new URLSearchParams(search), view = q.get("view") ?? "", asked = q.get("at"), at = has(data, asked) ? asked : null;
+  const shown = SHOWN.find((s) => s.id === q.get("show"))?.id ?? usual(at);
+  return { view: Object.hasOwn(VIEWS, view) ? (view as ViewId) : FIRST, at, shown: at && !among(data, at, shown) ? "all" : shown };
 }
-/** The address's query for a view and entry; empty for the page as it first opens. */
-export const addressOf = (view: ViewId, at: string | null): string => (view === "atlas" && !at ? "" : `?view=${view}${at ? `&at=${encodeURIComponent(at)}` : ""}`);
+/** The address's query for a view, an entry and an amount; empty for the page as it first opens. */
+export function addressOf(view: ViewId, at: string | null, shown: ShownId): string {
+  const q = [...(view === FIRST && !at ? [] : [`view=${view}`]), ...(at ? [`at=${encodeURIComponent(at)}`] : []), ...(shown === usual(at) ? [] : [`show=${shown}`])];
+  return q.length ? `?${q.join("&")}` : "";
+}
 
 /** Starts the page. `frame` holds the switch, the stage and the sheet, and names the tool's own address in data-tool. */
 export function start(frame: HTMLElement, file: MapFile): void {
-  const data = linkUp(file), tool = frame.dataset.tool!;
+  // The sheet always tells of the whole set; a view draws the part that is shown.
+  const data = linkUp(file), homes = homesOf(data), tool = frame.dataset.tool!, parts = new Map<ShownId, MapData>([["all", data]]);
+  const part = (s: ShownId): MapData => parts.get(s) ?? parts.set(s, linkUp(onlyRank(file, s))).get(s)!;
   const stage = frame.querySelector<HTMLElement>(".mp-stage")!, sheet = frame.querySelector<HTMLDialogElement>(".mp-sheet")!, fill = frame.querySelector<HTMLButtonElement>("[data-fill]")!;
-  const kept: Partial<Record<ViewId, unknown>> = {};
-  let view: ViewId = "atlas", mounted: Mounted | null = null, opener: Element | null = null;
+  let kept: Partial<Record<ViewId, unknown>> = {};
+  let view: ViewId = FIRST, shown: ShownId = "laws", mounted: Mounted | null = null, opener: Element | null = null;
 
   const api: Api = {
+    tool,
     openEntry: openSheet,
     changed() {
       if (!mounted) return;
       kept[view] = mounted.snapshot();
-      const to = addressOf(view, mounted.current());
+      const to = addressOf(view, mounted.current(), shown);
       if (to !== location.search) history.replaceState(history.state, "", location.pathname + to + location.hash);
     },
   };
-  function show(to: ViewId, at?: string | null): void {
+  function show(to: ViewId, at?: string | null, amount: ShownId = shown): void {
     if (mounted) { kept[view] = mounted.snapshot(); mounted.destroy(); mounted = null; }
-    view = to;
+    if (at && !among(data, at, amount)) amount = "all";
+    // A view's place in one part of the set says nothing about another part.
+    if (amount !== shown) kept = {};
+    view = to; shown = amount;
     stage.innerHTML = "";
     stage.className = `mp-stage mp-stage-${to}`;
     stage.scrollTop = 0;
     for (const b of frame.querySelectorAll<HTMLElement>("[data-view]")) { const on = b.dataset.view === to; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }
-    mounted = VIEWS[to](stage, data, api, kept[to]);
+    for (const b of frame.querySelectorAll<HTMLElement>("[data-shown]")) { const on = b.dataset.shown === shown; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }
+    mounted = VIEWS[to](stage, part(shown), api, kept[to]);
     if (at) mounted.focus(at);
     api.changed();
   }
 
   // ---------- details sheet ----------
   function openSheet(id: string): void {
-    const e = data.byId[id], kids = data.children[id];
+    const e = data.byId[id], h = homes[id], kids = [...data.children[id]].sort((a, b) => Number(isCase(data.byId[b], id)) - Number(isCase(data.byId[a], id)));
+    const lower = (t: string): string => t.replace(/^(When|It)\b/, (w) => w.toLowerCase());
+    /** How a linked entry stands to this one, where one is the deeper law of the other. */
+    const note = (x: string): string => {
+      const k = data.byId[x], down = k.cases?.find((c) => c.of === id), up = e.cases?.find((c) => c.of === x);
+      return down ? `, a special case: ${esc(lower(condition(down.when)))}` : up ? `, the deeper law: ${esc(lower(condition(up.when)))}` : k.approxOf === id ? ", as an approximation" : e.approxOf === x ? ", its general form" : "";
+    };
+    const theories = data.theories.filter((t) => t.equations.some((q) => q === id || ancestors(data, id).has(q)));
+    const way: string[] = [];
+    for (let x: string | null = id; x; x = homes[x].up) way.unshift(data.byId[x].name);
     const list = (ids: string[], none: string): string => ids.length
-      ? `<ul class="mp-list">${ids.map((x) => `<li><button type="button" class="linklike" data-open="${x}">${esc(data.byId[x].name)}</button> <span class="muted">${esc(shortSubject(data, data.byId[x]))}${data.byId[x].approxOf === id ? ", as an approximation" : e.approxOf === x ? ", its general form" : ""}</span></li>`).join("")}</ul>`
+      ? `<ul class="mp-list">${ids.map((x) => `<li><button type="button" class="linklike" data-open="${x}">${esc(data.byId[x].name)}</button> <span class="muted">${esc(shortSubject(data, data.byId[x]))}${note(x)}</span></li>`).join("")}</ul>`
       : `<p class="muted">${none}</p>`;
     sheet.innerHTML = `
       <div class="mp-sheet-head"><h2>Details</h2><button type="button" class="mp-close" data-close aria-label="Close">×</button></div>
@@ -59,7 +87,9 @@ export function start(frame: HTMLElement, file: MapFile): void {
       <div class="mp-go"><span class="muted">Show it in:</span>${VIEW_NAMES.filter(([v]) => v !== view).map(([v, name]) => `<button type="button" class="btn btn-quiet" data-show="${v}" data-id="${id}">${esc(name)}</button>`).join("")}</div>
       <dl class="facts"><dt>Subject</dt><dd>${esc(data.subjects.find((s) => s.id === e.subject)!.name)} › ${esc(data.topics[e.topic].name)}</dd>
       <dt>Level</dt><dd>${esc(data.levels.find((l) => l.id === e.level)!.name)}</dd>
-      <dt>Position</dt><dd>${esc(stepName(e.depth))} · rests on ${ancestors(data, id).size} · ${descendants(data, id).size} rest on it</dd>
+      <dt>Theory</dt><dd>${theories.length ? theories.map((t) => `<a href="${esc(tool)}theory-${t.id}/">${esc(t.name)}</a>`).join(", ") : "None of the foundations leads here"}</dd>
+      <dt>Shortest way</dt><dd>${way.length > 1 ? way.map(esc).join(" › ") : h.sort === "foundation" ? "It is a foundation" : "It is a starting point"}</dd>
+      <dt>Links</dt><dd>rests on ${ancestors(data, id).size} · ${descendants(data, id).size} rest on it</dd>
       <dt>Quantities</dt><dd>${e.quantities.map((q) => esc(data.quantities.find((x) => x.id === q)!.name)).join(", ")}</dd></dl>
       <h3>Follows from</h3>${list(e.from, "Nothing here: it is a starting point.")}
       <h3>Leads to</h3>${list(kids.slice(0, 12), "Nothing here yet.")}${kids.length > 12 ? `<p class="muted">and ${kids.length - 12} more</p>` : ""}`;
@@ -91,8 +121,14 @@ export function start(frame: HTMLElement, file: MapFile): void {
   document.addEventListener("keydown", (ev) => { if (ev.key === "Escape" && !ev.defaultPrevented && !sheetOpen() && frame.classList.contains("mp-filled")) { setFill(false); fill.focus({ preventScroll: true }); } });
   frame.querySelector(".mp-switch")!.addEventListener("click", (ev) => { const b = (ev.target as Element).closest<HTMLElement>("[data-view]"); if (b && b.dataset.view !== view) show(b.dataset.view as ViewId); });
 
+  frame.querySelector(".mp-shown")!.addEventListener("click", (ev) => {
+    const b = (ev.target as Element).closest<HTMLElement>("[data-shown]"), to = b?.dataset.shown as ShownId | undefined;
+    // The entry the view is about stays, if the new part still holds it.
+    if (to && to !== shown) { const at = mounted?.current() ?? null; show(view, at && among(data, at, to) ? at : null, to); }
+  });
+
   const asked = readAddress(location.search, data);
   // A link to one entry shows it: the page scrolls down to the map, whose foot would otherwise be below a laptop's window.
   if (asked.at) frame.scrollIntoView({ block: "nearest" });
-  show(asked.view, asked.at);
+  show(asked.view, asked.at, asked.shown);
 }

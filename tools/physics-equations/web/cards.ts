@@ -18,6 +18,11 @@ export function cardOf(e: ContentsEntry, tool: string, opts: { query?: string; e
   return a;
 }
 
+/** A formula in a line of text, filled in as soon as KaTeX is there. */
+export function formulaIn(box: HTMLElement, tex: string): void {
+  loadKatex().then((k) => { box.innerHTML = k.renderToString(tex, { throwOnError: false, output: "htmlAndMathml" }); }).catch(() => {});
+}
+
 /** A grid of cards that starts with `first` of them and a button for the next ones. */
 export function cardGrid<T>(items: T[], make: (x: T) => HTMLElement, first = 24): HTMLElement {
   const root = document.createElement("div"), grid = document.createElement("div");

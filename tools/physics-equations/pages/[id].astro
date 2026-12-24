@@ -9,7 +9,7 @@ import "../web/style.css";
 import "../web/tables/tables.css";
 import { ENTRIES, SUBJECTS, LEVELS } from "../web/records.ts";
 import { VIEW_NAMES } from "../web/map-shared.ts";
-import { F, approxNotes, calcData, calculatorHtml, checksNote, checksTable, cite, connections, dimensionsHtml, dimensionsNote, entryUrl, familyBox, formula, json, lowered, noScript, path, picturesHtml, solvedCases, secondLine, secondNotes, sourceLine, subjectUrl, symbolTable, tags, toolUrl, topicUrl } from "../web/render.ts";
+import { F, approxNotes, calcData, chainHtml, calculatorHtml, checksNote, checksTable, cite, connections, dimensionsHtml, dimensionsNote, entryUrl, familyBox, formula, json, lowered, noScript, path, pathLine, picturesHtml, solvedCases, secondLine, secondNotes, sourceLine, subjectUrl, symbolTable, tags, toolUrl, topicUrl } from "../web/render.ts";
 
 export const getStaticPaths = () => ENTRIES.map((e) => ({ params: { id: e.id } }));
 const e = ENTRIES.find((x) => x.id === Astro.params.id)!;
@@ -18,7 +18,7 @@ const subject = SUBJECTS.find((s) => s.id === e.subject)!;
 const reread = !!e.checks?.reread, second = !!e.checks?.second;
 const calculable = e.form === "calculable";
 const data = calcData(calculable ? [e.id] : (e.solved ?? []).map((s) => s.entry));
-const whole = path(e);
+const whole = path(e), chain = chainHtml(e);
 const pictures = picturesHtml(e);
 ---
 <ToolLayout slug="physics-equations" page="equation" title={e.name} description={e.statement}>
@@ -40,6 +40,7 @@ const pictures = picturesHtml(e);
   )}
   <div class="pe-formula" set:html={formula(e, true)} />
   <p class="lede" set:html={lowered(e.statement)} />
+  <Fragment set:html={pathLine(e)} />
   <p class="pe-srcline">Source: <Fragment set:html={sourceLine(e, true)} />{second && <Fragment>. Second source: <Fragment set:html={cite(e.checks!.second!.ref)} /></Fragment>}</p>
   <Fragment set:html={approxNotes(e)} />
 
@@ -66,15 +67,16 @@ const pictures = picturesHtml(e);
       <span class="muted">Show it on the map:</span>
       {VIEW_NAMES.map(([view, name]) => <a class="pe-seg" href={`${toolUrl}map/?view=${view}&at=${e.id}`}>{name}</a>)}
     </div>
+    <Fragment set:html={chain} />
     <Fragment set:html={connections(e)} />
-    <details>
-      <summary>The whole path back to the starting points</summary>
+    {whole.n > 0 && <details>
+      <summary>Everything it rests on <span class="summary-note">{whole.n === 1 ? "1 equation" : `${whole.n} equations`}, as a picture</span></summary>
       <div class="details-body">
         <div id="path" data-id={e.id} data-tool={toolUrl}></div>
         <script is:inline type="application/json" id="path-data" set:html={json(whole.data)} />
         <div class="pe-path" set:html={whole.list} />
       </div>
-    </details>
+    </details>}
   </section>
   <Fragment set:html={familyBox(e)} />
   <section>

@@ -14,11 +14,12 @@ Pure mathematics is left out.
   1. Equation page: conditions, then the calculator with one row per symbol, graph, drawing, connections (five first, the rest grouped by topic), then dimensions, sources and
      checks folded. Built.
   2. Light contents page with one search box, a page for every subject and topic, and the search by quantities on a page of its own. Built.
-  3. Twelve foundation equations in five theories (`web/records/theories.ts`) and 34 links of a second kind, from a deeper law to what it becomes under a stated condition
-     (`web/records/special-cases.ts`), each with a source. Three new entries: the Dirac equation, the geodesic equation and conservation of charge, so 1,674 in all. Written; no page
-     shows the links yet. Next: the second reading of the links and the three entries.
-  4. The contents and the map open on the foundations, then key laws, then everything; pages for the theories.
-  5. "Same mathematical form" links, found from the formulas.
+  3. Twelve foundation equations in five theories (`web/records/theories.ts`) and 32 links of a second kind, from a deeper law to what it becomes under a stated condition
+     (`web/records/special-cases.ts`), each with a source. Three new entries: the Dirac equation, the geodesic equation and conservation of charge, so 1,674 in all. Built, read a second time and
+     corrected; two links were dropped for want of a source (`VERIFICATION.md`).
+  4. The contents page and the map open on the foundations, then the key laws, then everything; a page for each theory; the way from the foundations on each equation's page. Built; waits for the
+     owner's OK of the preview.
+  5. "Same mathematical form" links, found from the formulas. Next.
 - **Map on short windows, 23 Dec 2026:** on a laptop the foot of the map lay below the window, and so did the bar with the "Details" button. The bar now stays inside the window, and scrolling
   over a map that is partly hidden first brings it into view and only then zooms (`DECISIONS.md`, `VERIFICATION.md`). Each equation's page links to all four map views.
 - **Source copies, 24 Dec 2026:** nearly all sources are saved in the owner's private store; each is recorded here with its SHA-256 where it could be checked. A file over 10 MB is saved but still marked `pending` here unless it was hashed in the browser, because the tools available could not hash it (the owner chose not to download large GitHub zips a second time). Not yet saved: one record that shares another's zip (`cheung-skulenotes`). Tatum's Geometric Optics was saved by the owner from the LibreTexts full-book export of 9 June 2026, so it may differ from the page version the record cites.
@@ -120,13 +121,14 @@ Pure mathematics is left out.
      says it. Check a new one twice before it goes live: by its maker, and by a reader who did not make it.
   2. Gaps seen, none of them large: decay heat, spherical reactors and delayed neutrons one group at a time; the Dirac equation as an operator; instabilities, films and lubrication in fluids; shafts that whirl and unbalance;
      room modes; plates; viscoelastic materials; the plastic zone at a crack.
-  3. The map keeps all four views for now (owner, 22 Dec 2026). With thirteen subjects it opens grouped by subject.
-  4. Later: material and engineering data tables (D12), numerical solving of simple time-dependent cases (D4).
+  3. The map keeps all four views for now (owner, 22 Dec 2026). It opens on the key laws, grouped by theory.
+  4. A source that derives the Biot-Savart law from Maxwell's equations, and one that derives the metric of the universe from Einstein's equation. Until then both stand among the other laws.
+  5. Later: material and engineering data tables (D12), numerical solving of simple time-dependent cases (D4).
 
 ## Files
 
 - `tool.json`: name, summary, order, topic, status label and pages. `pages/[id].astro` makes a page for every entry,
-  `pages/quantity-[id].astro` one for every quantity, `pages/subject-[id].astro` and `pages/topic-[id].astro` one for every subject and topic.
+  `pages/quantity-[id].astro` one for every quantity, `pages/subject-[id].astro` and `pages/topic-[id].astro` one for every subject and topic, and `pages/theory-[id].astro` one for every theory.
 - `references.json`: the sources, in citation order. Records cite them by id.
 - `web/records/`: the records. `types.ts` (their shape), the entries (`mechanics.ts`, `motion.ts`, `forces.ts`, `orbits.ts`,
   `energy.ts`, `collisions.ts`, `rotation.ts`, `elasticity.ts`, `fluids.ts`, `oscillations.ts`, `waves.ts`, `sound.ts`, `heat.ts`, `gases.ts`,
@@ -141,11 +143,12 @@ Pure mathematics is left out.
   `checks.ts` (the six checks), `format.ts`.
 - Drawings: `pictures/` (one file a set; each drawing is a function of time, for the page and for Play; `draw.ts` holds the parts), `pictures-play.ts` (Play and Pause).
 - Pages: `render.ts` (HTML made at build time), `calculator.ts` (calculator and graph in the browser), `style.css`.
-- Contents: `contents-data.ts` (the compact copy of the records it carries), `contents-page.ts` (search box and orders in the browser), `search.ts` (matching, pure),
+- Contents: `contents-data.ts` (the compact copy of the records it carries), `contents-page.ts` (search box and orders in the browser), `contents-tree.ts` (the foundations, unfolding step by step), `search.ts` (matching, pure),
   `cards.ts` (a card and a grid of them, whose formulas are drawn as they come into view). Subject and topic pages: `topics.ts` (order, most used, neighbours), `topic-texts.ts` (their one-line texts).
 - Search by quantities: `find.ts` (matching and suggestions, pure), `finddata.ts` (what it needs, made at build time), `find-page.ts` (the two boxes and
   the lines on the cards).
-- Map: `mapdata.ts` (what the map needs, made at build time), `maplinks.ts`, `map-page.ts` (view switch, details,
+- Foundations: `foundations.ts` (which links the order from the foundations uses, the shortest ways, the key-law rule; pure).
+- Map: `mapdata.ts` (what the map needs, made at build time), `maplinks.ts` (each entry's one place, and the three amounts shown), `map-page.ts` (view switch, details,
   address), `map-atlas.ts`, `map-steps.ts`, `map-one.ts` (also draws the path on an equation's page), `map-key.ts`,
   `map-layout.ts`, `map-shared.ts`, `map.css`.
 - Tables: `data/tables/` (built by `pipeline/build_tables.py` from the sources' own files, never edited by hand), `web/tables/`: `tables.ts` (values, matching, what one choice fills in), `properties.ts`,
