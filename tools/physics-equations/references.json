@@ -5928,7 +5928,7 @@
       "ownerCopy": [
         {
           "file": "nasa_memo-1-20-59l.pdf",
-          "pending": true
+          "sha256": "fb3acfe6f0354ae255753d686025b6ea11a82c329344490ce7e928ad98c738f5"
         }
       ]
     },
@@ -5945,7 +5945,7 @@
       "ownerCopy": [
         {
           "file": "usgs_wsp-1839-d.pdf",
-          "pending": true
+          "sha256": "1e6597fbfcde0cd600c4d14a30628ad4ee25d31735ed684ac4ca3acb7216ce36"
         }
       ]
     }
