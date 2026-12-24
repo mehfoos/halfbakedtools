@@ -5962,7 +5962,7 @@
       "ownerCopy": [
         {
           "file": "usda_wood-handbook_chapter-04.pdf",
-          "pending": true
+          "sha256": "8459aad8c6643e635f1d0c443f9e796e82ef8d650920d89838932bef8cd24880"
         }
       ]
     },
@@ -5979,7 +5979,7 @@
       "ownerCopy": [
         {
           "file": "usda_wood-handbook_chapter-05.pdf",
-          "pending": true
+          "sha256": "724c99666ad364c4bd13022b5b1db09bb391166eace37bd920fee1f8d2d23204"
         }
       ]
     },
