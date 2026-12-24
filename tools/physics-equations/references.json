@@ -1141,7 +1141,7 @@
       "post": "Source code of colorbrewer2.org (axismaps/colorbrewer).",
       "url": "https://raw.githubusercontent.com/axismaps/colorbrewer/master/export/colorbrewer.js",
       "licence": "Apache License 2.0 (the project's LICENCE.txt)",
-      "usedFor": "The 12 colours of the scheme Set3, used for the subjects on the map",
+      "usedFor": "The 12 colours of the scheme Set3, used for the subjects on the map, and seven of the scheme Set2, used for the theories",
       "accessed": "2026-12-21",
       "ownerCopy": [
         {
@@ -5894,23 +5894,6 @@
       "ownerCopy": [
         {
           "file": "englebert-syntheses_b082a29.zip",
-          "pending": true
-        }
-      ]
-    },
-    {
-      "id": "seago-ced",
-      "pre": "W. Seago,",
-      "title": "Classical Electrodynamics",
-      "style": "italic",
-      "post": "notes of a course at the University of Edinburgh, source files at version 2a602a3, 2024.",
-      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-4/Classical-Electrodynamics",
-      "licence": "GPL-3.0",
-      "usedFor": "Conservation of charge from Maxwell's equations",
-      "accessed": "2026-12-24",
-      "ownerCopy": [
-        {
-          "file": "seago-notes_2a602a3.zip",
           "pending": true
         }
       ]

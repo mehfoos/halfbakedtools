@@ -1,6 +1,6 @@
 // Currents and circuits. Typed from the source in the formula language of ../expr.ts.
 import type { Entry } from "./types.ts";
-import { REREAD_2 } from "./readings.ts";
+import { REREAD_2, REREAD_4 } from "./readings.ts";
 
 const UP2 = "https://openstax.org/books/university-physics-volume-2/pages/";
 const S91 = { ref: "openstax-up2", section: "9.1 Electrical Current", url: UP2 + "9-1-electrical-current" };
@@ -361,11 +361,12 @@ export const CIRCUITS: Entry[] = [
       A: { q: "area", meaning: "area of the closed surface. dA is a very small patch of it, as a vector that points outwards", show: "vec(A)" },
     },
     constants: [],
-    assumptions: ["The surface is closed and stays where it is.", "It is the net charge that is conserved: positive and negative charges can appear or vanish together."],
+    assumptions: ["The surface is closed and stays where it is."],
     from: [],
-    derivation: "The source takes it as a fact and uses it to find the term that Ampère's law lacks. It then writes it for every point, as a link between the charge density and the current density, and notes that mass in a flow and probability in quantum mechanics obey equations of the same form.",
+    derivation: "The source takes it as a fact and uses it to find the term that Ampère's law lacks. With that term added, Maxwell's equations give the law back. It also writes it for every point, as a link between the charge density and the current density, and notes that mass in a flow and probability in quantum mechanics obey equations of the same form.",
     solved: [{ entry: "kirchhoff-junction-rule", when: "Wires meet at a point where no charge piles up." }],
     source: { ref: "seago-em", section: "Part \"Electromagnetism\", \"The Continuity Equation\"", eq: "not numbered", url: "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-3/Electromagnetism" },
+    checks: { reread: REREAD_4 },
   },
   {
     id: "kirchhoff-junction-rule", name: "Kirchhoff's junction rule", aka: ["Kirchhoff's first rule"], kind: "law", form: "calculable",

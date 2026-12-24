@@ -597,12 +597,19 @@ The source's example loads and matches on all 77 of the equation pages looked at
 
 ## Foundations and special cases (24 Dec 2026)
 
-- Every one of the 34 links was read in its source's own files (or, for OpenStax, in the book's text) by the model that wrote it. **A second reading by a model that did not write them is still
-  to come**, for the links and for the three new entries.
+- The first list had 34 links. Each was read in its source's own files (or, for OpenStax, in the book's text) by the model that wrote it, and then a second time by another AI model that had not
+  written them. The second reading found no wrong formula: 16 held as written, 7 held with a note on wording, 9 needed a correction (a condition the passage does not state, a wrong place, or a
+  step the named source does not make) and 2 were not supported. The corrections and notes were applied and the 2 were dropped, so 32 remain. **The corrected wording has not been read a third time.**
+- Dropped: the Biot-Savart law from Maxwell's fourth equation (the source calls it empirical and derives Maxwell's equations from it), and the metric of the universe from Einstein's equation (the
+  source gets the metric from symmetry before it uses the equation).
+- The three new entries were read a second time too: formulas and second sources hold. One assumption of the geodesic equation and one of conservation of charge were in neither source and were removed.
+- The second reader did not open PDF files and did not check the numbers of OpenStax equations.
 - Three candidates got no link, because no source that was read makes the step: the de Broglie wavelength and Hamilton's principle from Schrödinger's equation, and the Larmor frequency from the
   torque on a magnet.
-- One step is ours in part: for the Biot-Savart law the source gives the solution for the vector potential and, in another section, the form of the law that is the curl of that solution. It does not
-  print the last line in this direction, because it takes the law as found by experiment.
 - For reflection and refraction the source names Maxwell's equations as a set. The link goes to Faraday's law, which fixes the electric field along the boundary.
 - `web/foundations.test.ts` checks that every link and theory names existing entries and a source, that the links have no loop, that each path is made of real links and is the shortest, and that key laws
-  follow the stated rule. Read from the foundations down, 1,029 of 1,674 entries rest on a foundation; the other 645 rest on definitions, mathematics or measured laws.
+  follow the stated rule. Read from the foundations down, 1,008 of 1,674 entries rest on a foundation; the other 666 rest on definitions, mathematics or measured laws.
+- Pages and map, in headless Chrome on the built site: 117 pages at 1280 by 700 and 390 by 844, with their folds open (contents page, theories, methods, every equation with a new link, every 45th
+  other page, all four map views at all three amounts): none wider than the window, no error in the console. The switch, the details, the address, the tick boxes of the foundations view, the unfolding
+  list and the search were operated. Without JavaScript the contents page shows the foundations. Not checked: a real phone, Safari, Firefox, a screen reader.
+- Worth knowing when reading the map: Newton's second law stands under quantum mechanics, because Schrödinger's equation gives it for averages (Ehrenfest's theorem), and with it most of mechanics.

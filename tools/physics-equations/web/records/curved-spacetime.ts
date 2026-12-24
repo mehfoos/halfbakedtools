@@ -1,6 +1,6 @@
 // General relativity: curved space-time, black holes, relativistic stars and gravitational waves.
 import type { Entry } from "./types.ts";
-import { REREAD_3 } from "./readings.ts";
+import { REREAD_3, REREAD_4 } from "./readings.ts";
 
 // Rubilar's course notes, in Spanish.
 const RUBILAR = { ref: "rubilar-rg", url: "https://github.com/gfrubi/RG" };
@@ -145,13 +145,14 @@ export const CURVED_SPACETIME: Entry[] = [
     assumptions: [
       "No force other than gravity acts on the body.",
       "The small letters b and c each run over the four coordinates, and the products are added up.",
-      "All four coordinates are measured as lengths, with ct for the time.",
+      "It is written here with all four coordinates as lengths, ct for the time. It keeps this form in any coordinates, such as a radius and two angles; the Christoffel symbols then have other units.",
       "For light, which has no clock of its own, another steady measure along the path takes the place of τ.",
     ],
     from: [],
     derivation: "The source writes the indices as Greek letters and calls the parameter along the path λ. It proves that a path is a geodesic exactly when this equation holds for a suitable parameter. That falling bodies follow geodesics is a principle of the theory, which Rubilar's notes state.",
     solved: [{ entry: "gravitation", when: "Gravity is weak and steady, and the body moves slowly." }],
     source: { ...BLACK_HOLES, section: "Appendix \"Geodesics\", \"The geodesic equation\"", eq: label("e:geo:eq_geod") },
+    checks: { reread: REREAD_4 },
   },
   {
     id: "schwarzschild-metric", name: "Schwarzschild metric", aka: ["Schwarzschild solution"], kind: "derived", form: "statement",

@@ -1,6 +1,6 @@
 // Entries on nuclei, particles, reactors and relativistic quantum mechanics.
 import type { Entry } from "./types.ts";
-import { REREAD_3 } from "./readings.ts";
+import { REREAD_3, REREAD_4 } from "./readings.ts";
 
 const BROWN = { ref: "brown-stellar", url: "https://github.com/Open-Astrophysics-Bookshelf/stellar-physics-notes" };
 const MIT11 = { ref: "mit-22-101", section: "Lecture 11, Nuclear Binding Energy and Stability", url: "https://ocw.mit.edu/courses/22-101-applied-nuclear-physics-fall-2006/" };
@@ -529,6 +529,7 @@ export const NUCLEAR_REACTORS: Entry[] = [
     derivation: "Unlike the Klein-Gordon equation it contains only the first rate of change with time, as the Schrödinger equation does, so |ψ|² can be read as a probability.",
     solved: [{ entry: "dirac-hydrogen-levels", when: "The electron is held by the electric pull of a proton." }],
     source: { ...SEAGO_QT, section: "Chapter \"Dirac Equation\", \"The Form of the Equation\"", eq: "not numbered" },
+    checks: { reread: REREAD_4 },
   },
   {
     id: "dirac-hydrogen-levels", name: "Energy levels of hydrogen from the Dirac equation", aka: ["Dirac energy levels", "relativistic energy levels of hydrogen"], kind: "derived", form: "calculable",

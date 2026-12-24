@@ -34,7 +34,7 @@ export const THEORIES: Theory[] = [
     summary: "Small things such as electrons are described by a wave function. One equation says how it changes with time, and another turns it into the chance of finding the particle at a place.",
     equations: ["schrodinger-equation-time-dependent", "probability-from-wave-function"],
     basis: {
-      ref: "seago-pqm", where: "chapter \"Recap\", the postulates, and chapter \"Dynamics\", \"The Schrödinger Equation\"",
+      ref: "seago-pqm", where: "part \"Recap\", the postulates, and part \"Dynamics\", \"The Schrödinger Equation\"",
       says: "Both are postulates: the theory starts from them and does not derive them.",
     },
   },
@@ -53,7 +53,7 @@ export const THEORIES: Theory[] = [
     equations: ["lorentz-transformation-position", "lorentz-transformation-time"],
     basis: {
       ref: "openstax-up3", where: "Section 5.5, first paragraph and \"The Lorentz Transformation Equations\"",
-      says: "The transformation follows from the two postulates of relativity, and slow clocks and shortened lengths follow from the transformation.",
+      says: "The source starts from the two postulates of relativity and derives the transformation from them, using the length contraction found earlier. It then shows that the transformation gives slow clocks and shortened lengths back. Taking the transformation as the start is this tool's choice.",
     },
   },
 ];
