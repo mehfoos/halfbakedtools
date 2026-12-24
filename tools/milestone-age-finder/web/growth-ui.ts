@@ -1,6 +1,6 @@
 // The Height and weight page: reads the form, draws the results. Everything stays in this page's memory: nothing is
 // sent, stored or put in the address, because it is about a child.
-import { CM_PER_IN, KG_PER_LB, MEASURES, REFS, TITLES, ageFromDates, bmiOf, ageFromYearsMonths, farOff, lineLabel, monthsLabel, pickRow, place, pointLabel, readNumber, withWho } from "./growth.ts";
+import { CM_PER_IN, KG_PER_LB, MEASURES, REFS, TITLES, ageFromDates, bmiOf, ageFromYearsMonths, farOff, lineLabel, monthsLabel, pickRow, place, pointLabel, readNumber, rowLines, withWho } from "./growth.ts";
 import type { Age, GrowthData, Measure, RefId, Sex } from "./growth.ts";
 import { chartPoints, chartTable, compareTable, growthSvg, placeWords, show, stepNote, stripSvg, unitName, windowFor } from "./growth-charts.ts";
 import type { Units, WindowId } from "./growth-charts.ts";
@@ -88,18 +88,20 @@ export async function start(dataUrl: string) {
       if (!p) {
         const has = REFS.filter((r) => pickRow(data.refs[r.id][sex][k], age)).map((r) => r.short);
         line = `NA (${info.short})`;
-        more = ref === "who" && k === "weight" ? "WHO gives no weight for age past 10 years: at the ages of the growth spurt, weight for age can't tell a tall child from a heavy one." : `${info.short} has no ${TITLES[k].toLowerCase()} figures for this age.`;
+        more = ref === "who" && k === "weight" ? "WHO gives no weight for age past 10 years: at the ages of the growth spurt, weight for age can't tell a tall child from a heavy one." : `This page has no ${TITLES[k].toLowerCase()} figures from ${info.short} for this age.`;
         more += has.length ? ` These have: ${has.join(", ")}.` : "";
       } else {
         const q = place(p, v), w = WORDS[k];
         line = placeWords(data, ref, { sex, measure: k, age, value: v, units, width: 0 });
         if (q.pct !== undefined) {
           const n = Math.round(q.pct);
-          more = q.z === undefined ? "The source's own table stops at the 97th percentile, so nothing more exact is given."
+          more = q.z === undefined ? "The table used here stops at the 97th percentile, so nothing more exact is given."
             : `${q.pct < 1 ? `Fewer than 1 in 100 ${sex} of this age in this reference are this ${w.low[0]} or ${w.low[1]}` : q.pct > 99 ? `Fewer than 1 in 100 ${sex} of this age in this reference are ${w.high}` : `Your child is ${w.atLeast} about ${n} in 100 ${sex} of this age in this reference`}. z-score ${Math.abs(q.z) > 3 ? (q.z > 0 ? "above +3" : "below −3") : zText(q.z)}.`;
         } else more = p.seg.kind === "mean" ? "This source gives averages only, so no percentile." : "This source prints these lines only, so no exact percentile is given.";
         if (/line/.test(line)) more += " The overweight and obesity lines are the Indian Academy of Pediatrics'; a figure past one is not a diagnosis.";
-        if (p.seg.age === "nearest" || p.seg.age === "year") more += ` Row used: ${p.age}.`;
+        if (p.seg.age === "nearest" || p.seg.age === "round" || p.seg.age === "year") more += ` Row used: ${p.age}.`;
+        if (p.seg.kind === "lines" ? /^(below|above) /.test(line) : q.pct !== undefined && (q.pct < 3 || q.pct > 97)) more += " If you are concerned about your child's growth, CDC's advice is to talk with their health care provider.";
+        if (ref === "thailand" && k === "weight" && !p.seg.whos && v > rowLines(p)[2].value) more += " Thailand's manual says a high weight for age can't show whether a child is overweight.";
         const low = w.low[1], high = w.high;
         // Japan's average for 6 year olds is only used from 6 years 6 months, so no child is at the start of its year.
         if (p.seg.age === "year") more += ref === "japan" && age.years === 6 ? ` One row covers the whole year, so a child near the 7th birthday looks ${high} here.` : ` One row covers the whole year, so a child at the start of it looks ${low} here, and one at the end ${high}.`;
@@ -121,6 +123,9 @@ export async function start(dataUrl: string) {
       ($(`g-data-${k}`).closest("details") as HTMLElement).hidden = !svg;
       hover(chart, k, ref, sex);
     }
+    // India's own lines, from 5 years, are the only ones named for overweight and obesity: said beside them.
+    const own = pickRow(data.refs.india[sex].bmi, age);
+    $("g-note-bmi").hidden = !own || Boolean(own.seg.whos);
     for (const e of document.querySelectorAll(".g-at")) e.textContent = `${sex}, ${monthsLabel(age.months)}`;
     for (const e of document.querySelectorAll(".g-refname")) e.textContent = `${sex}, ${info.name}`;
     $("g-otherkey").hidden = !input("g-other").checked;

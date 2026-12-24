@@ -14,9 +14,11 @@ child's height, weight, body mass index and head size in published growth refere
   India, US, Japan (survey team's L, M, S by month to 6 years 5 months, then averages), South Korea. India under 5, South
   Korea under 3 and the US under 2 use WHO's standards, so `withWho()` gives them WHO's table there. Independently checked 24 Dec (no wrong figure); its points G1 to G20
   are applied. Japan's young children were read a second time (J1 to J8) and the row choice corrected; the new monthly
-  tables are checked by script only. **Being added (branch `milestones-bmi-head`, not live): body mass index, head size,
+  tables are checked by script only. **Added 24 Dec (PR 56, on the owner's word): body mass index, head size,
   Thailand (its digits are read from their outlines, needs `pdftocairo`), and England's shares by ethnic group
-  (`data/growth-england.json`); checked by script only.** Next: replace South Korea's charts when the 2027 ones
+  (`data/growth-england.json`); independently checked, no wrong figure, B1 to B12 answered.** Not done, as they need
+  Chrome to save copies: CDC's head size chart from 2 to 3 years (`hcageinf`) and a line on its 2022 charts for very high
+  body mass index. Next: replace South Korea's charts when the 2027 ones
   come out (due end of December 2027). Not found: Indonesia's tables (the
   sites don't open), any Pakistani ministry statement on growth figures; Hong Kong has curves only.
   Terms to know: WHO's data may not be used to promote a business, South Korea's not commercially; the Chinese and

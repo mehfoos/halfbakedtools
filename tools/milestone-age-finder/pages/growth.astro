@@ -56,8 +56,9 @@ const whoMedian = (sex: Sex, months: number) =>
       <span class="g-inline"><input type="text" id="g-weight" inputmode="decimal" size="6" /> <span data-unit="weight">kg</span></span>
     </div>
     <div class="g-field">
-      <label for="g-head">Head size (to 6 years)</label>
+      <label for="g-head">Head size (circumference)</label>
       <span class="g-inline"><input type="text" id="g-head" inputmode="decimal" size="6" /> <span data-unit="head">cm</span></span>
+      <span class="small">To 5 years; South Korea to 6.</span>
     </div>
     <div class="g-field g-wide">
       <label for="g-ref">Main reference</label>
@@ -68,7 +69,7 @@ const whoMedian = (sex: Sex, months: number) =>
       <span class="g-mode"><label><input type="radio" name="g-units" value="metric" checked /> cm, kg</label> <label><input type="radio" name="g-units" value="imperial" /> inches, pounds</label></span>
     </fieldset>
     <div class="g-field g-end"><button type="button" id="g-clear" class="small">Clear</button></div>
-    <p class="small g-private">What you enter stays in this page. It isn't sent, saved or put in the address, and it goes when you close or reload the page. Under 2 years, measure length lying down; from 2 years, height standing up. Body mass index is worked out from height and weight.</p>
+    <p class="small g-private">What you enter stays in this page. It isn't sent, saved or put in the address, and it goes when you close or reload the page. Under 2 years, measure length lying down; from 2 years, height standing up. For head size, measure round the head just above the eyebrows and over the part that sticks out most at the back <Fragment set:html={cite("nhc-growth-under-7")} />. Body mass index is worked out from height and weight.</p>
   </form>
   <noscript><p class="notice">This page needs JavaScript to draw the charts.</p></noscript>
 
@@ -93,6 +94,7 @@ const whoMedian = (sex: Sex, months: number) =>
       <h3>{TITLES[k]}</h3>
       {k === "bmi" && <p class="sans">Weight in kilograms divided by the square of height in metres. The usual range changes with age, so a child's figure can't be read against an adult's.</p>}
       <div id={`g-strip-${k}`}></div>
+      {k === "bmi" && <p id="g-note-bmi" class="small sans" hidden>India's overweight and obesity lines are the Indian Academy of Pediatrics' own; the number after each is the percentile it is in India's table. Other bodies have cut-offs of their own, not shown here. Being past a line is not a diagnosis.</p>}
       <details class="g-tab"><summary>{TITLES[k]} as a table</summary><div id={`g-table-${k}`}></div></details>
     </Fragment>
   ))}
@@ -130,7 +132,7 @@ const whoMedian = (sex: Sex, months: number) =>
 
   <details class="g-tab">
     <summary>England: underweight and obesity by ethnic group, 2025 to 2026</summary>
-    <p>Share of children measured in state schools, by body mass index <Fragment set:html={cite("ohid-ncmp-2025-26")} />. Underweight is under the 2nd centile and obesity the 95th centile or above of one UK reference from 1990, the same for every group. These cut-offs are for counting a population, not for judging one child. The table doesn't say why the groups differ.</p>
+    <p>Share of children measured in state schools, by body mass index <Fragment set:html={cite("ohid-ncmp-2025-26")} />. Underweight is under the 2nd centile and obesity the 95th centile or above of one UK reference from 1990, the same for every group. These cut-offs are for counting a population, not for judging one child: for that, the programme uses the 91st centile for overweight and the 98th for obesity. Some shares rest on few children: 28 Chinese and 4 White Irish children aged 4 to 5 were underweight. The table doesn't say why the groups differ.</p>
     <div class="table-scroll" tabindex="0" role="region" aria-label="Table: England by ethnic group">
       <table>
         <thead><tr><th>Ethnic group</th><th class="num">Underweight, 4 to 5 years</th><th class="num">Underweight, 10 to 11</th><th class="num">Obesity, 4 to 5 years</th><th class="num">Obesity, 10 to 11</th><th class="num">Children measured</th></tr></thead>

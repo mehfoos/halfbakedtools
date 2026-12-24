@@ -104,8 +104,8 @@ test("z-scores and the normal distribution", () => {
 });
 
 test("ages", () => {
-  assert.deepEqual(ageFromDates("2024-01-31", "2024-02-29"), { days: 29, months: 1, years: 0 });
-  assert.deepEqual(ageFromDates("2020-06-15", "2026-06-14"), { days: 2190, months: 71, years: 5 });
+  assert.deepEqual(ageFromDates("2024-01-31", "2024-02-29"), { days: 29, months: 1, years: 0, rest: 0 });
+  assert.deepEqual(ageFromDates("2020-06-15", "2026-06-14"), { days: 2190, months: 71, years: 5, rest: 29 });
   assert.equal(ageFromDates("2026-02-30", "2026-06-14"), null);
   assert.equal(ageFromDates("2026-06-15", "2026-06-14"), null);
   assert.equal(ageFromYearsMonths(3, 12), null);
@@ -220,9 +220,9 @@ test("India's body mass index lines keep the Academy's names", () => {
   const p = row("india", "boys", "bmi", 10)!;
   assert.deepEqual(rowLines(p).map((l) => l.value), [12.9, 13.2, 13.8, 14.9, 16.4, 18, 20.5]);
   assert.equal(middleLine(rowLines(p))!.value, 16.4);
-  assert.equal(place(p, 17).text, "50th percentile to overweight line");
-  assert.equal(place(p, 19).text, "overweight line to obesity line");
-  assert.equal(place(p, 25).text, "above the obesity line");
+  assert.equal(place(p, 17).text, "50th percentile to overweight line (71st)");
+  assert.equal(place(p, 19).text, "overweight line (71st) to obesity line (90th)");
+  assert.equal(place(p, 25).text, "above the obesity line (90th)");
   assert.equal(place(p, 15).text, "25th to 50th percentile");
 });
 
@@ -252,4 +252,22 @@ test("Thailand: the edges of the printed classes, no median, nothing at 5 years"
 test("England by ethnic group: figures read from the table", () => {
   const e = JSON.parse(readFileSync(new URL("../data/growth-england.json", import.meta.url), "utf8"));
   assert.deepEqual([e.Chinese["10 to 11"].obese, e["Black Caribbean"]["10 to 11"].obese, e.Indian["4 to 5"].under, e["White British"]["4 to 5"].under], [14.6, 31.1, 5.6, 0.4]);
+});
+
+test("Thailand counts more than 15 days left over as another month", () => {
+  // The manual's example, printed page 18: born 29/9/2552, measured 20/5/2563, is 10 years 7 months 21 days, read as 10 years 8 months.
+  const age = ageFromDates("2009-09-29", "2020-05-20")!, on = (b: string, m: string) => pickRow(data.refs.thailand.girls.height, ageFromDates(b, m)!)?.age;
+  assert.deepEqual([age.years, age.months % 12, age.rest], [10, 7, 21]);
+  assert.equal(pickRow(data.refs.thailand.boys.height, age)!.age, "10 years 8 months");
+  assert.equal(on("2016-01-01", "2026-01-16"), "10 years");
+  assert.equal(on("2016-01-01", "2026-01-17"), "10 years 1 month");
+  assert.equal(on("2020-01-01", "2025-12-17"), "6 years"); // 5 years 11 months 16 days
+  assert.equal(on("2020-01-01", "2025-12-16"), undefined);
+});
+
+test("China's birth row is for the day of birth only", () => {
+  for (const k of ["height", "weight", "bmi", "head"] as Measure[]) {
+    const on = (days: number) => pickRow(data.refs.china.boys[k], { days, months: days > 30 ? 1 : 0, years: 0 })?.age;
+    assert.deepEqual([on(0), on(1), on(26), on(27), on(31)], ["at birth", undefined, undefined, "1 month", "1 month"], k);
+  }
 });

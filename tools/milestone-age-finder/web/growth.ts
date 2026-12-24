@@ -9,7 +9,7 @@ export const MEASURES: Measure[] = ["height", "weight", "bmi", "head"];
 export const TITLES: Record<Measure, string> = { height: "Height", weight: "Weight", bmi: "Body mass index", head: "Head size" };
 /** Weight in kilograms divided by the square of height in metres. */
 export const bmiOf = (cm: number, kg: number): number => kg / (cm / 100) ** 2;
-export type AgeRule = "day" | "month" | "midmonth" | "year" | "nearest";
+export type AgeRule = "day" | "month" | "round" | "midmonth" | "year" | "nearest";
 /** `before`: used only under this many completed months; `whos`: WHO's table, used by a country at these ages.
  *  `birthOnly`: the birth row is for the day of birth only.
  *  `stand`: rows from this age are standing height, so they are not used for a younger child, measured lying down. */
@@ -29,14 +29,14 @@ export const REFS: { id: RefId; name: string; short: string; source: string; age
     who: "The two standards do not say which children were measured. For heights under 3, the Commission's 2025 guide to assessing how young children are fed prints figures that match WHO's, not these.", cite: ["nhc-growth-under-7", "nhc-height-7-18", "nhc-feeding-guide-2025"] },
   { id: "india", name: "India", short: "India", source: "Indian Academy of Pediatrics", ages: "Height, weight and body mass index: WHO's standards under 5, its own charts from 5 to 18 years. Head size: WHO's to 5 years", whoUnder: 60, whoFor: ["height", "weight", "bmi", "head"],
     who: "From 5: 33,148 children from upper and middle socioeconomic classes in 14 cities, after leaving out those heavy for their height. Under 5 the Academy recommends WHO's standards.", cite: ["iap-growth-5-18", "who-growth-0-5"] },
-  { id: "us", name: "United States", short: "US", source: "Centers for Disease Control and Prevention (CDC)", ages: "Height and weight: WHO's standards under 2, its own charts from 2 to 20 years. Body mass index: 2 to 20 years. Head size: WHO's under 2", whoUnder: 24, whoFor: ["height", "weight", "head"],
+  { id: "us", name: "United States", short: "US", source: "Centers for Disease Control and Prevention (CDC)", ages: "Height and weight: WHO's standards under 2, its own charts from 2 to 20 years. Body mass index: 2 to 20 years. Head size: WHO's under 2; CDC's own chart from 2 to 3 years is not shown", whoUnder: 24, whoFor: ["height", "weight", "head"],
     who: "From 2: for most children, national surveys from 1963 to 1980. Under 2 CDC recommends WHO's standards.", cite: ["cdc-growth-2000", "cdc-charts-what-to-know", "cdc-who-under-2", "who-growth-0-5"] },
   { id: "japan", name: "Japan", short: "Japan", source: "Children and Families Agency's survey; from 6 years 6 months, Ministry of Education (MEXT)", ages: "Height and weight: birth to 6 years 5 months, then averages only to 17 years. Head size: birth to 3 years",
     who: "To 6 years 5 months: a national survey in 2023 of 6,892 young children, and 4,302 more in a hospital survey used for the first weeks. After that: children in schools, 2024 school year.", cite: ["cfa-infant-growth-2023", "mhlw-infant-curves-2025", "mext-school-health-2024"] },
+  { id: "thailand", name: "Thailand", short: "Thailand", source: "Department of Health, Ministry of Public Health", ages: "Height and weight: WHO's standards under 5, its own tables from 6 to 19 years. No body mass index", whoUnder: 60, whoFor: ["height", "weight"],
+    who: "From 6: a survey of 46,587 healthy children and teenagers aged 4 and a half to 19, in the main towns of 16 provinces, November 2015 to July 2019, joined to WHO's standards at 5 years. Children whose parents did manual work or had no job, and children with clear obesity, were left out. Thailand has used WHO's standards under 5 since 2015. The manual prints no table for 5 year olds.", cite: ["thmoph-growth-6-19", "who-growth-0-5"] },
   { id: "korea", name: "South Korea", short: "South Korea", source: "Korea Disease Control and Prevention Agency", ages: "Height, weight and body mass index: WHO's standards under 3 (body mass index from 2), its own charts from 3 to 18 years. Head size: WHO's under 3, its own to 6 years", whoUnder: 36, whoFor: ["height", "weight", "head"],
     who: "National body measurement surveys of 1997 and 2005. Under 3, Korea uses WHO's standards. New charts are due at the end of December 2027.", cite: ["kdca-growth-2017", "kdca-growth-intro", "who-growth-0-5", "kdca-charts-2027"] },
-  { id: "thailand", name: "Thailand", short: "Thailand", source: "Department of Health, Ministry of Public Health", ages: "Height and weight: WHO's standards under 5, its own tables from 6 to 19 years. No body mass index", whoUnder: 60, whoFor: ["height", "weight"],
-    who: "From 6: 46,587 children measured in 16 provinces from November 2015 to July 2019, adjusted to join WHO's standards at 5 years. Thailand has used WHO's standards under 5 since 2015. The manual prints no table for 5 year olds.", cite: ["thmoph-growth-6-19", "who-growth-0-5"] },
 ];
 
 /** Gives each country that uses WHO's standards for its youngest children WHO's own table at those ages. */
@@ -52,8 +52,8 @@ export function withWho(data: GrowthData): GrowthData {
 }
 
 export const DAYS_PER_MONTH = 30.4375;
-/** An age: days since birth, completed months and completed years. */
-export type Age = { days: number; months: number; years: number };
+/** An age: days since birth, completed months and completed years, and the days left over after the completed months. */
+export type Age = { days: number; months: number; years: number; rest?: number };
 
 export function ageFromYearsMonths(years: number, months: number): Age | null {
   if (!Number.isInteger(years) || !Number.isInteger(months) || years < 0 || months < 0 || months > 11) return null;
@@ -73,7 +73,9 @@ export function ageFromDates(born: string, measured: string): Age | null {
   if (!a || !b || b.t < a.t) return null;
   const lastDay = new Date(Date.UTC(b.y, b.mo, 0)).getUTCDate();
   const months = (b.y - a.y) * 12 + b.mo - a.mo - (b.d < Math.min(a.d, lastDay) ? 1 : 0);
-  return { days: Math.round((b.t - a.t) / 86400000), months, years: Math.floor(months / 12) };
+  // A day number below the birth day borrows 30 days, as Thailand's manual counts; a month ended early (31 Jan to 29 Feb) has none over.
+  const rest = b.d >= a.d ? b.d - a.d : b.d === lastDay ? 0 : b.d + 30 - a.d;
+  return { days: Math.round((b.t - a.t) / 86400000), months, years: Math.floor(months / 12), rest };
 }
 
 const plural = (n: number, unit: string) => `${n} ${unit}${n === 1 ? "" : "s"}`;
@@ -103,6 +105,9 @@ export function pickRow(segments: Segment[] | undefined, age: Age): Pick | null 
     } else if (seg.age === "month") {
       // WHO's monthly table starts at 61 months, the day after its daily table ends.
       want = age.months === seg.ages[0] - 1 && age.days > 1856 && seg.ages[0] === 61 ? 61 : age.months;
+      label = monthsLabel(want);
+    } else if (seg.age === "round") {
+      want = age.months + ((age.rest ?? 0) > 15 ? 1 : 0);
       label = monthsLabel(want);
     } else if (seg.age === "midmonth") {
       want = age.days === 0 ? 0 : age.months + 0.5;
@@ -148,9 +153,9 @@ const ordinal = (n: number) => {
   return `${n}${t > 10 && t < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th"}`;
 };
 export const lineLabel = (name: string): string =>
-  name[0] === "P" ? ordinal(Number(name.slice(1))) : name === "Eq23" ? "overweight line" : name === "Eq27" ? "obesity line" : name === "mean" ? "average" : name === "SD0" ? "median" : `${name.slice(2).replace("-", "−").replace(/^(\d)/, "+$1")} SD`;
+  name[0] === "P" ? ordinal(Number(name.slice(1))) : /^O/.test(name) ? `${name.startsWith("Over") ? "overweight" : "obesity"} line (${ordinal(Number(name.slice(-2)))})` : name === "mean" ? "average" : name === "SD0" ? "median" : `${name.slice(2).replace("-", "−").replace(/^(\d)/, "+$1")} SD`;
 /** Whether a line is spoken of with "the": "the 3rd percentile", "the obesity line", but "+2 SD". */
-const THE = /^(P|Eq|SD0$)/;
+const THE = /^(P|O|SD0$)/;
 const lineWords = (name: string) => `${THE.test(name) ? "the " : ""}${lineLabel(name)}${name[0] === "P" ? " percentile" : ""}`;
 /** The middle line of a row: its median, or the average where that is all a source gives. Thailand prints neither. */
 export const middleLine = <T extends { name: string }>(l: T[]): T | undefined => l.find((q) => q.name === "P50" || q.name === "SD0" || q.name === "mean");

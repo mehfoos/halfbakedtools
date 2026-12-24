@@ -8,7 +8,7 @@ lines and means are copied as printed. Before writing, the script recalculates t
 L, M and S and stops if any differs by more than rounding allows, so a misread column can't pass.
 
 Format of a segment (one table of one source): kind "lms" (L, M, S), "lines" (values at each named line) or "mean";
-"age" says how its rows are chosen: "day" (one row per day), "month" (completed months), "midmonth" (CDC's rows at
+"age" says how its rows are chosen: "day" (one row per day), "month" (completed months), "round" (completed months, plus one when more than 15 days are left over: Thailand's own rule), "midmonth" (CDC's rows at
 0.5, 1.5, ... months, each for the month around it), "year" (completed years) or "nearest" (the nearest printed age; "to" is the last completed month it is used for). "less": taken off every value (Japan from 2 years: standing height).
 "top": the last percentile the source prints, where nothing past it is given (CDC's body mass index). "whos": WHO's rows, repeated in
 a country's own file. "birthOnly": the birth row is for the day of birth only. "stand": rows from this age are standing height, so not used before it. "ages" are in
@@ -164,7 +164,7 @@ def china_under7(code, ages=(*range(0, 25), *range(27, 84, 3)), to=83):
     rows = table(f"A.{code}")
     for a, b in zip(rows, table(f"B.{code}")):
         assert a[4] == b[4], f"China {code}: the 50th percentile and the median differ at {a[0]} months"
-    return lines("nearest", SEVEN, rows) | {"to": to}  # the standard is for children under 7 years (84 months)
+    return lines("nearest", SEVEN, rows) | {"to": to, "birthOnly": True}  # the standard is for children under 7 years (84 months)
 
 
 def china_height_7_18(code):
@@ -193,7 +193,10 @@ def india():
     bmi = [[float(x) for x in re.findall(r"\d+\.\d+", line)] for line in text[text.index("23     27     SD"):].split("\n") if re.fullmatch(r"[\d.\s]+", line)]
     bmi = [v for v in bmi if len(v) == 18 and v[0] == v[9]]
     assert [r[0] for r in bmi] == ages
-    fat = lambda k: lines("nearest", ["P3", "P5", "P10", "P25", "P50", "Eq23", "Eq27"], [[r[0] * 12] + r[k + 1:k + 8] for r in bmi]) | {"to": 216}
+    # The heads of the two columns also give the percentile each line is for boys and for girls.
+    heads = re.findall(r"Eq\((\d\d)\)", text)
+    assert heads == ["71", "90", "75", "95"], heads
+    fat = lambda k: lines("nearest", ["P3", "P5", "P10", "P25", "P50", *(f"{n}{p}" for n, p in zip(("Over", "Obese"), heads[k // 9 * 2:]))], [[r[0] * 12] + r[k + 1:k + 8] for r in bmi]) | {"to": 216}
     return {"boys": {"height": seg(rows[:27], 0), "weight": seg(rows[:27], 9), "bmi": fat(0)}, "girls": {"height": seg(rows[27:], 0), "weight": seg(rows[27:], 9), "bmi": fat(9)}}
 
 
@@ -319,7 +322,7 @@ def thailand():
         for k, rows in out[sex].items():
             assert [r[0] for r in rows] == list(range(72, 229)), (sex, k)
             assert all(0 <= round((b - a) * 10) <= 12 for x, y in zip(rows, rows[1:]) for a, b in zip(x[1:], y[1:])), (sex, k)
-            out[sex][k] = [lines("month", ["SD-2", "SD-1.5", "SD1.5", "SD2"], rows)]
+            out[sex][k] = [lines("round", ["SD-2", "SD-1.5", "SD1.5", "SD2"], rows)]
     return out
 
 

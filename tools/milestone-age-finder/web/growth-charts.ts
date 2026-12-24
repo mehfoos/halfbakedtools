@@ -104,7 +104,7 @@ export function growthSvg(d: GrowthData, id: RefId, win: WindowId, o: Opts & { s
   const middle = (c: (typeof parts)[number]) => c.map((p) => ({ month: p.month, value: middleLine(p.lines)!.value }));
   const vals = [...parts, ...alt].flat().flatMap((p) => p.lines.map((l) => l.value * k)).concat(onChart ? [value! * k] : []);
   const min = Math.min(...vals), max = Math.max(...vals), pad = (max - min) * 0.04;
-  const H = W < 480 ? 380 : 460, L = 40, R = W - (parts[parts.length - 1][0].lines.some((l) => l.name === "Eq27") ? 104 : 58), T = 14, B = H - 40;
+  const H = W < 480 ? 380 : 460, L = 40, R = W - (parts[parts.length - 1][0].lines.some((l) => l.name.startsWith("Obese")) ? 112 : 58), T = 14, B = H - 40;
   const x = (m: number) => L + ((m - w.from) / (w.to - w.from)) * (R - L), y = (v: number) => B - ((v - (min - pad)) / (max - min + 2 * pad)) * (B - T);
   let g = "";
   for (const t of ticks(min - pad, max + pad, 8)) g += `<line x1="${L}" x2="${R}" y1="${f(y(t))}" y2="${f(y(t))}" stroke="${GRID}"/><text x="${L - 6}" y="${f(y(t) + 4)}" text-anchor="end" fill="${MUTED}">${t}</text>`;
@@ -120,7 +120,7 @@ export function growthSvg(d: GrowthData, id: RefId, win: WindowId, o: Opts & { s
       const mid = j === m, edge = j === 0 || j === n - 1;
       g += `<path d="${path(col(j))}" fill="none" stroke="${mid ? "#0b3f7d" : BLUE}" stroke-width="${mid ? 2.5 : edge ? 1.6 : 0.9}"/>`;
       const end = c[c.length - 1];
-      if (part === parts.length - 1) g += `<text x="${f(x(end.month) + 5)}" y="${f(y(end.lines[j].value * k) + 4)}" fill="${INK}" font-size="12"${mid ? ' font-weight="700"' : ""}${W < 480 && n === 7 && (name === "P25" || name === "P75" || name === "P5") ? ' visibility="hidden"' : ""}>${lineLabel(name)}</text>`;
+      if (part === parts.length - 1) g += `<text x="${f(x(end.month) + 5)}" y="${f(y(end.lines[j].value * k) + 4)}" fill="${INK}" font-size="12"${mid ? ' font-weight="700"' : ""}${W < 480 && n === 7 && (name === "P25" || name === "P75" || name === "P5") ? ' visibility="hidden"' : ""}>${lineLabel(name).replace(" line (", " (")}</text>`;
     });
     // Printed ages far apart are marked, so the straight joins between them are not taken for data.
     if (m >= 0 && (c.length === 1 || c[1].month - c[0].month >= 6)) g += c.map((p) => `<circle cx="${f(x(p.month))}" cy="${f(y(p.lines[m].value * k))}" r="2.5" fill="#0b3f7d"/>`).join("");
