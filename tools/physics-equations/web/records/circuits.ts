@@ -350,6 +350,24 @@ export const CIRCUITS: Entry[] = [
     checks: { reread: REREAD_2 },
   },
   {
+    id: "conservation-of-charge", name: "Conservation of charge", aka: ["continuity equation for charge", "law of conservation of charge"], kind: "law", form: "statement",
+    subject: "electromagnetism", topic: "circuits", level: 2,
+    formula: "deriv(Q, t) = -oint(vec(J), vec(A))",
+    statement: "Charge is never made or lost. If the charge inside a closed surface goes down, exactly that much has flowed out through the surface.",
+    symbols: {
+      Q: { q: "charge", meaning: "net charge inside the closed surface" },
+      t: { q: "time", meaning: "time" },
+      J: { q: "current-density", meaning: "current density at each place on the surface", show: "vec(J)" },
+      A: { q: "area", meaning: "area of the closed surface. dA is a very small patch of it, as a vector that points outwards", show: "vec(A)" },
+    },
+    constants: [],
+    assumptions: ["The surface is closed and stays where it is.", "It is the net charge that is conserved: positive and negative charges can appear or vanish together."],
+    from: [],
+    derivation: "The source takes it as a fact and uses it to find the term that Ampère's law lacks. It then writes it for every point, as a link between the charge density and the current density, and notes that mass in a flow and probability in quantum mechanics obey equations of the same form.",
+    solved: [{ entry: "kirchhoff-junction-rule", when: "Wires meet at a point where no charge piles up." }],
+    source: { ref: "seago-em", section: "Part \"Electromagnetism\", \"The Continuity Equation\"", eq: "not numbered", url: "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-3/Electromagnetism" },
+  },
+  {
     id: "kirchhoff-junction-rule", name: "Kirchhoff's junction rule", aka: ["Kirchhoff's first rule"], kind: "law", form: "calculable",
     subject: "electromagnetism", topic: "circuits", level: 1,
     formula: "I_1 = I_2 + I_3",
@@ -364,8 +382,10 @@ export const CIRCUITS: Entry[] = [
       "Written here for a junction of three wires, with one current in and two out. In general, the sum of all the currents in equals the sum of all the currents out.",
       "The directions may be chosen freely at the start. A current that comes out negative flows the other way.",
     ],
-    from: [{ id: "current", how: "Current is a flow of charge. Whatever charge flows into the junction must flow out of it." }],
-    derivation: "The reason the source gives is that charge is conserved, which does not have an entry of its own in this set.",
+    from: [
+      { id: "current", how: "Current is a flow of charge." },
+      { id: "conservation-of-charge", how: "Charge is neither made nor lost, so whatever charge flows into the junction must flow out of it." },
+    ],
     example: {
       title: "The third current at a junction in a circuit with two loops", where: "Section 10.3, under \"Applying Kirchhoff's Rules\" (the circuit with junctions b and e)",
       given: { I_1: [3.00, "A"], I_3: [-2.00, "A"] }, find: "I_2", answer: [5.00, "A"], sig: 3,

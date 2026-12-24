@@ -58,6 +58,7 @@ import { FURTHER_MODERN, FURTHER_MODERN_DATE } from "./records/further-sources-m
 import { FURTHER_ASTRONOMY, FURTHER_ASTRONOMY_DATE } from "./records/further-sources-astronomy.ts";
 import { FURTHER_CHEMISTRY, FURTHER_CHEMISTRY_DATE } from "./records/further-sources-chemistry.ts";
 import { FURTHER_MECHANICS, FURTHER_MECHANICS_DATE } from "./records/further-sources-mechanics.ts";
+import { FURTHER_FOUNDATIONS, FURTHER_FOUNDATIONS_DATE } from "./records/further-sources-foundations.ts";
 import { QUANTITIES_WAVES } from "./records/quantities-waves.ts";
 import { QUANTITIES_HEAT } from "./records/quantities-heat.ts";
 import { QUANTITIES_ELECTRIC } from "./records/quantities-electric.ts";
@@ -126,6 +127,10 @@ export type * from "./records/types.ts";
 export { CONSTANTS } from "./records/constants.ts";
 export { FAMILIES } from "./records/families.ts";
 export { SUBJECTS, LEVELS } from "./records/subjects.ts";
+export { THEORIES } from "./records/theories.ts";
+export type { Theory } from "./records/theories.ts";
+export { SPECIAL_CASES } from "./records/special-cases.ts";
+export type { SpecialCase } from "./records/special-cases.ts";
 export type { Subject, Topic } from "./records/subjects.ts";
 
 /** The lists of further second sources, one for each batch, with the day they were read. */
@@ -133,10 +138,11 @@ const FURTHER_LISTS: [Record<string, Further>, string][] = [
   [FURTHER, FURTHER_DATE], [FURTHER_ENGINEERING, FURTHER_ENGINEERING_DATE], [FURTHER_MECHANICS, FURTHER_MECHANICS_DATE],
   [FURTHER_CHEMISTRY, FURTHER_CHEMISTRY_DATE], [FURTHER_BIOLOGY, FURTHER_BIOLOGY_DATE], [FURTHER_ASTRONOMY, FURTHER_ASTRONOMY_DATE],
   [FURTHER_RELATIVITY, FURTHER_RELATIVITY_DATE], [FURTHER_MODERN, FURTHER_MODERN_DATE], [FURTHER_FLOW, FURTHER_FLOW_DATE], [FURTHER_GAPS, FURTHER_GAPS_DATE],
+  [FURTHER_FOUNDATIONS, FURTHER_FOUNDATIONS_DATE],
 ];
 
 /** This entry's second source: Simple Nature (records/second-source.ts) or, where that has it only in part or not at all, another
- *  one (records/further-sources.ts, records/further-sources-engineering.ts, -mechanics.ts, -chemistry.ts, -biology.ts, -astronomy.ts, -relativity.ts, -modern.ts, -flow.ts, -gaps.ts). */
+ *  one (records/further-sources.ts, records/further-sources-engineering.ts, -mechanics.ts, -chemistry.ts, -biology.ts, -astronomy.ts, -relativity.ts, -modern.ts, -flow.ts, -gaps.ts, -foundations.ts). */
 function secondSource(id: string): Checks {
   const simpleNature = { ref: SECOND_REF, name: "Simple Nature" };
   if (SECOND_AGREES[id]) return { second: { ...simpleNature, where: SECOND_AGREES[id], date: SECOND_DATE } };

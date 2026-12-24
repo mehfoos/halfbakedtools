@@ -86,6 +86,11 @@ export const QUANTITIES_QUANTUM: Quantity[] = [
     refValues: [],
   },
   {
+    id: "dirac-matrix", name: "Dirac matrix", symbol: "alpha", si: "", units: [""],
+    plain: "A table of four rows of four fixed numbers in the Dirac equation. It says how the four parts of the electron's wave function feed into each other. The entries are the same for every particle, so there is nothing to measure.",
+    aka: ["alpha and beta matrices"], otherSymbols: ["γ (gamma matrices), a combination of α and β"], refValues: [],
+  },
+  {
     id: "imaginary-unit", name: "Imaginary unit", symbol: "i", si: "", units: [""],
     plain: "The number whose square is −1. No ordinary (real) number has this property. Wave functions are usually built with it, but everything that can be measured comes out as a real number.",
     aka: [],

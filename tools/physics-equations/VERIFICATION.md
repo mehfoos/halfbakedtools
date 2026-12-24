@@ -594,3 +594,15 @@ The source's example loads and matches on all 77 of the equation pages looked at
 "Kinetic energy", 9,369 to 977 px on "Newton's second law for constant mass"; half of the equation pages looked at have it above 960 px, and the lowest is at 1,838 px.
 
 **Not checked.** A real phone, Safari, Firefox, a screen reader. The one-line texts on subjects and topics were written by an AI model and read by no one else yet.
+
+## Foundations and special cases (24 Dec 2026)
+
+- Every one of the 34 links was read in its source's own files (or, for OpenStax, in the book's text) by the model that wrote it. **A second reading by a model that did not write them is still
+  to come**, for the links and for the three new entries.
+- Three candidates got no link, because no source that was read makes the step: the de Broglie wavelength and Hamilton's principle from Schrödinger's equation, and the Larmor frequency from the
+  torque on a magnet.
+- One step is ours in part: for the Biot-Savart law the source gives the solution for the vector potential and, in another section, the form of the law that is the curl of that solution. It does not
+  print the last line in this direction, because it takes the law as found by experiment.
+- For reflection and refraction the source names Maxwell's equations as a set. The link goes to Faraday's law, which fixes the electric field along the boundary.
+- `web/foundations.test.ts` checks that every link and theory names existing entries and a source, that the links have no loop, that each path is made of real links and is the shortest, and that key laws
+  follow the stated rule. Read from the foundations down, 1,029 of 1,674 entries rest on a foundation; the other 645 rest on definitions, mathematics or measured laws.

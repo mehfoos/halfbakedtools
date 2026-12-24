@@ -8,6 +8,11 @@ export const QUANTITIES_GRAVITY: Quantity[] = [
     aka: ["Ricci curvature"], otherSymbols: [], refValues: [],
   },
   {
+    id: "connection-coefficient", name: "Christoffel symbol", symbol: "Gamma_abc", si: "1/m", units: ["1/m"],
+    plain: "How the metric changes from one place to the next, as one entry of a table of numbers. In the equation of free fall it plays the part that the pull of gravity plays in Newton's theory.",
+    aka: ["connection coefficient"], otherSymbols: ["Γ with one raised and two lowered Greek letters"], refValues: [],
+  },
+  {
     id: "metric-component", name: "Component of the metric", symbol: "g_ab", si: "", units: [""],
     plain: "One entry of the table of numbers that turns small steps in the coordinates into true lengths and times.",
     aka: ["metric tensor", "metric coefficient"], otherSymbols: [], refValues: [],

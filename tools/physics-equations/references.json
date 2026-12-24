@@ -5897,6 +5897,23 @@
           "pending": true
         }
       ]
+    },
+    {
+      "id": "seago-ced",
+      "pre": "W. Seago,",
+      "title": "Classical Electrodynamics",
+      "style": "italic",
+      "post": "notes of a course at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-4/Classical-Electrodynamics",
+      "licence": "GPL-3.0",
+      "usedFor": "Conservation of charge from Maxwell's equations",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
     }
   ]
 }

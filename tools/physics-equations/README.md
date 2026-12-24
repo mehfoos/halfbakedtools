@@ -14,7 +14,9 @@ Pure mathematics is left out.
   1. Equation page: conditions, then the calculator with one row per symbol, graph, drawing, connections (five first, the rest grouped by topic), then dimensions, sources and
      checks folded. Built.
   2. Light contents page with one search box, a page for every subject and topic, and the search by quantities on a page of its own. Built.
-  3. Next: mark about twelve foundation equations in five theories, and add a second kind of link, "a special case of", each with its condition and a source.
+  3. Twelve foundation equations in five theories (`web/records/theories.ts`) and 34 links of a second kind, from a deeper law to what it becomes under a stated condition
+     (`web/records/special-cases.ts`), each with a source. Three new entries: the Dirac equation, the geodesic equation and conservation of charge, so 1,674 in all. Written; no page
+     shows the links yet. Next: the second reading of the links and the three entries.
   4. The contents and the map open on the foundations, then key laws, then everything; pages for the theories.
   5. "Same mathematical form" links, found from the formulas.
 - **Map on short windows, 23 Dec 2026:** on a laptop the foot of the map lay below the window, and so did the bar with the "Details" button. The bar now stays inside the window, and scrolling
