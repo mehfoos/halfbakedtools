@@ -7,8 +7,8 @@ can't send data and sets a policy blocking other sites (`web/privacy.test.ts`).
 ## Status and next (24 Dec 2026)
 
 - **Live since 24 December 2026** (early version), after the owner's OK of a preview.
-- **Owner's copies:** 10 of 11 filed 24 December 2026. **Pending:** the ID3 page (id3.org answered "500 Internal Server
-  Error" that day; save through Chrome, AGENTS.md "Sources").
+- **Owner's copies:** all 11 filed 24 December 2026. id3.org answered "500 Internal Server Error" that day, so the ID3
+  copy is the Internet Archive's capture of 17 December 2026 (full text; its logo and styling are missing).
 - **Next, if wanted:** remove comments and accept tracked changes (an option), RTF, old Office files, OGG, AVI and MKV,
   EPUB, attachments inside PDFs.
 - **Known gaps:** not opened in Microsoft Office; headless Chrome only; no real GoPro, drone or iPhone videos tried.
