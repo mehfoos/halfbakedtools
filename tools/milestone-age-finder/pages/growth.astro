@@ -1,6 +1,6 @@
 ---
 // Height and weight: the visitor enters a child's sex, age, height and weight, and the page shows where they fall in
-// WHO's and seven countries' published tables. Chosen by the owner on 24 Dec 2026 (DECISIONS.md); the only page of
+// WHO's and five countries' published tables. Chosen by the owner on 24 Dec 2026 (DECISIONS.md); the only page of
 // this tool that asks about a child. Calculations: web/growth.ts. Drawing: web/growth-charts.ts. Nothing is stored.
 import { readFileSync } from "node:fs";
 import ToolLayout from "@site/layouts/ToolLayout.astro";
@@ -17,10 +17,10 @@ const data = JSON.parse(readFileSync("tools/milestone-age-finder/data/growth.jso
 const whoMedian = (sex: Sex, months: number) =>
   rowLines(pickRow(data.refs.who[sex].height, ageFromYearsMonths(Math.floor(months / 12), months % 12)!)!).find((l) => l.name === "P50")!.value;
 ---
-<ToolLayout slug="milestone-age-finder" page="growth" description="Enter a child's age, height and weight and see where they fall in the growth figures of the World Health Organization, China, India, the United States, Brazil, Mexico, Japan and South Korea.">
+<ToolLayout slug="milestone-age-finder" page="growth" description="Enter a child's age, height and weight and see where they fall in the growth figures of the World Health Organization, China, India, the United States, Japan and South Korea.">
   <div class="gr-page">
   <h1>Height and weight</h1>
-  <p class="lede">Enter your child's details to see where their height and weight fall in the World Health Organization's figures and in those of seven countries.</p>
+  <p class="lede">Enter your child's details to see where their height and weight fall in the World Health Organization's figures and in those of five countries.</p>
 
   <form id="g-form" class="g-form sans" autocomplete="off">
     <fieldset class="g-field">
@@ -113,7 +113,7 @@ const whoMedian = (sex: Sex, months: number) =>
     <li><strong>Country, in the first two years.</strong> WHO followed children in six countries, all growing in conditions meant to support healthy growth. Of the variation in their length from birth to 2 years, 3% went with the country they lived in and 70% with differences between children in the same place <Fragment set:html={cite("mgrs-parental-height", "cdc-who-under-2")} />.</li>
     <li><strong>Parents' height.</strong> In the same study, the parents' average height accounted for about 16% of the differences between children, from 11% in Ghana to 21% in India <Fragment set:html={cite("mgrs-parental-height")} />.</li>
     <li><strong>Family origin.</strong> None of the references here has separate figures by ethnic group. Differences within a country exist: in one Dutch study, 18 year olds with a parent born in Turkey or Morocco were 5.5 to 7 cm shorter than those of Dutch origin <Fragment set:html={cite("nl-turkish-moroccan")} />.</li>
-    <li><strong>Who was measured, and when.</strong> India's own figures, from 5 years, come from better-off families in cities. Most of the United States' come from surveys of 1963 to 1980, so its weights are from before obesity became more common. Mexico's and Japan's are recent. The table below has the details.</li>
+    <li><strong>Who was measured, and when.</strong> India's own figures, from 5 years, come from better-off families in cities. Most of the United States' come from surveys of 1963 to 1980, so its weights are from before obesity became more common. Japan's are recent. The table below has the details.</li>
     <li><strong>Puberty.</strong> Growth speeds up in puberty, which starts at different ages: see <a href={`${home}puberty/`}>Puberty</a>. That is why WHO gives no weight for age past 10 <Fragment set:html={cite("who-weight-to-10")} />.</li>
   </ul>
 

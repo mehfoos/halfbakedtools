@@ -4,14 +4,14 @@
 
 export type Sex = "boys" | "girls";
 export type Measure = "height" | "weight";
-export type AgeRule = "day" | "month" | "midmonth" | "year" | "round-year" | "nearest";
+export type AgeRule = "day" | "month" | "midmonth" | "year" | "nearest";
 /** `before`: used only under this many completed months; `whos`: WHO's table, used by a country at these ages. */
 type Common = { age: AgeRule; ages: number[]; to?: number; before?: number; whos?: true };
 export type LmsSegment = Common & { kind: "lms"; L: number[]; M: number[]; S: number[] };
 export type LinesSegment = Common & { kind: "lines"; names: string[]; values: number[][] };
 export type MeanSegment = Common & { kind: "mean"; values: number[] };
 export type Segment = LmsSegment | LinesSegment | MeanSegment;
-export type RefId = "who" | "china" | "india" | "us" | "brazil" | "mexico" | "japan" | "korea";
+export type RefId = "who" | "china" | "india" | "us" | "japan" | "korea";
 export type GrowthData = { refs: Record<RefId, Record<Sex, Partial<Record<Measure, Segment[]>>>> };
 
 /** The references, WHO first, then by the size of the country's population. */
@@ -24,10 +24,6 @@ export const REFS: { id: RefId; name: string; short: string; source: string; age
     who: "From 5: 33,148 children from upper and middle socioeconomic classes in 14 cities. Under 5 the Academy recommends WHO's standards.", cite: ["iap-growth-5-18", "who-growth-0-5"] },
   { id: "us", name: "United States", short: "US", source: "Centers for Disease Control and Prevention (CDC)", ages: "Height and weight: birth to 20 years",
     who: "For most children, national surveys from 1963 to 1980. CDC recommends WHO's standards under 2.", cite: ["cdc-growth-2000", "cdc-charts-what-to-know", "cdc-who-under-2"] },
-  { id: "brazil", name: "Brazil", short: "Brazil", source: "Projeto Esporte Brasil, a published study", ages: "Height and weight: 6 to 17 years",
-    who: "95,470 children in all five regions, 1999 to 2019, at schools, sports clubs and social projects that took part; not a random sample.", cite: ["proesp-growth-tables", "proesp-article"] },
-  { id: "mexico", name: "Mexico", short: "Mexico", source: "A published study of the 2018 national health survey", ages: "Height only: boys 2 to 18 years, girls 2 to 16",
-    who: "13,264 children in a national random sample, 2018.", cite: ["mexico-height-2024"] },
   { id: "japan", name: "Japan", short: "Japan", source: "Ministry of Education (MEXT)", ages: "Height and weight: 5 to 17 years, averages only",
     who: "Children in kindergartens and schools, 2024 school year.", cite: ["mext-school-health-2024"] },
   { id: "korea", name: "South Korea", short: "South Korea", source: "Korea Disease Control and Prevention Agency", ages: "Height and weight: WHO's standards under 3, its own charts from 3 to 18 years", whoUnder: 36,
@@ -100,9 +96,6 @@ export function pickRow(segments: Segment[] | undefined, age: Age): Pick | null 
     } else if (seg.age === "year") {
       want = age.years;
       label = `${want} years, up to the next birthday`;
-    } else if (seg.age === "round-year") {
-      want = Math.floor(age.days / 365.25 + 0.5);
-      label = `${want} years, 6 months either side`;
     } else {
       if (age.months < seg.ages[0] || age.months > (seg.to ?? last)) continue;
       const m = age.days / DAYS_PER_MONTH;
@@ -190,7 +183,7 @@ export function curves(segments: Segment[] | undefined, from: number, to: number
     if (seg.age === "day") {
       for (let m = 0; m <= (seg.before ?? 60); m = m < 3 ? m + 0.25 : Math.floor(m) + 1) add(seg.ages.indexOf(Math.round(m * DAYS_PER_MONTH)), m);
       if (!seg.before) add(seg.ages.length - 1, seg.ages[seg.ages.length - 1] / DAYS_PER_MONTH);
-    } else seg.ages.forEach((a, i) => add(i, seg.age === "year" ? a * 12 + 6 : seg.age === "round-year" ? a * 12 : a));
+    } else seg.ages.forEach((a, i) => add(i, seg.age === "year" ? a * 12 + 6 : a));
     return out;
   }).filter((c) => c.length > 0);
 }

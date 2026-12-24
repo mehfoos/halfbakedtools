@@ -1760,57 +1760,6 @@
       ]
     },
     {
-      "id": "proesp-growth-tables",
-      "pre": "Projeto Esporte Brasil,",
-      "title": "Brazilian growth reference study: z-score tables for height, weight and body mass index, 6 to 17 years",
-      "style": "italic",
-      "post": "Supplementary tables, SciELO Data, 2024. Tables 1, 2, 4 and 5.",
-      "url": "https://doi.org/10.48331/scielodata.XA4CFF",
-      "licence": "CC BY 4.0",
-      "usedFor": "Brazil's height and weight from 6 to 17 years",
-      "accessed": "2026-12-24",
-      "ownerCopy": [
-        {
-          "file": "proesp2024_z-score-tables.pdf",
-          "sha256": "056f2b2373d6a2e76733c021c9a4a63eae83de791f3aba8850977e22b06be5b7"
-        }
-      ]
-    },
-    {
-      "id": "proesp-article",
-      "pre": "J. B. Mello, G. C. Nobre, A. R. Gaya, M. Duncan, A. Nevill, and A. Gaya,",
-      "title": "Growth charts of Brazilian youngs: 20-years data of 95,000 children and adolescents from “Projeto Esporte Brasil”",
-      "style": "quoted",
-      "post": "<i>Ciênc. saúde coletiva</i>, vol. 29, no. 5, May 2024.",
-      "url": "https://doi.org/10.1590/1413-81232024295.06412023",
-      "licence": "CC BY",
-      "usedFor": "Who was measured for Brazil's reference",
-      "accessed": "2026-12-24",
-      "ownerCopy": [
-        {
-          "file": "brazil2024_growth-reference-article.html",
-          "sha256": "71c47082610517ef3b9333c04bf5308e641254c0a000218fc084c2b44589fb3d"
-        }
-      ]
-    },
-    {
-      "id": "mexico-height-2024",
-      "pre": "L. A. Flores, S. Datta Banik, N. Cameron, and I. J. Fragoso,",
-      "title": "Growth in height and its association with overweight and obesity in Mexican children: an evaluation based on a nationally representative sample (ENSANUT 2018)",
-      "style": "quoted",
-      "post": "<i>Front. Public Health</i>, vol. 12, 8 Mar. 2024, art. 1339195. Table 4, rows of the present study.",
-      "url": "https://doi.org/10.3389/fpubh.2024.1339195",
-      "licence": "CC BY",
-      "usedFor": "Mexico's height from 2 to 18 years",
-      "accessed": "2026-12-24",
-      "ownerCopy": [
-        {
-          "file": "mexico2024_height-lms.html",
-          "sha256": "1c1f4a63b9bcbea7eddb19f3236f6bf0346b59257775183474cf21c3599c4642"
-        }
-      ]
-    },
-    {
       "id": "mext-school-health-2024",
       "pre": "Ministry of Education, Culture, Sports, Science and Technology (MEXT), Japan,",
       "title": "School health statistics survey, fiscal year 2024: final results",

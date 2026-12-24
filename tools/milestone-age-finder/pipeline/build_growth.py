@@ -2,15 +2,14 @@
 
     python3 -I pipeline/build_growth.py FOLDER_WITH_THE_COPIES
 
-Python standard library, plus the pdftotext program (Poppler) for the three PDF tables. Every file is checked against
+Python standard library, plus the pdftotext program (Poppler) for the PDF tables. Every file is checked against
 its SHA-256 in references.json first. No value is estimated or filled in: L, M and S, percentiles, standard deviation
 lines and means are copied as printed. Before writing, the script recalculates the sources' own printed columns from
 L, M and S and stops if any differs by more than rounding allows, so a misread column can't pass.
 
 Format of a segment (one table of one source): kind "lms" (L, M, S), "lines" (values at each named line) or "mean";
 "age" says how its rows are chosen: "day" (one row per day), "month" (completed months), "midmonth" (CDC's rows at
-0.5, 1.5, ... months, each for the month around it), "year" (completed years), "round-year" (the nearest year) or
-"nearest" (the nearest printed age; "to" is the last completed month it is used for). "ages" are in that unit
+0.5, 1.5, ... months, each for the month around it), "year" (completed years) or "nearest" (the nearest printed age; "to" is the last completed month it is used for). "ages" are in that unit
 ("midmonth" and "nearest" in months).
 """
 import hashlib
@@ -20,7 +19,6 @@ import re
 import subprocess
 import sys
 import zipfile
-from html.parser import HTMLParser
 from pathlib import Path
 from xml.etree import ElementTree
 
@@ -76,35 +74,6 @@ def xlsx(name, sheet=1):
 
 def pdf(name):
     return subprocess.run(["pdftotext", "-layout", str(path(name)), "-"], check=True, capture_output=True).stdout.decode("utf8")
-
-
-class Tables(HTMLParser):
-    def __init__(self):
-        super().__init__()
-        self.tables, self.cell = [], None
-
-    def handle_starttag(self, tag, attrs):
-        if tag == "table":
-            self.tables.append([])
-        elif tag == "tr" and self.tables:
-            self.tables[-1].append([])
-        elif tag in ("td", "th") and self.tables and self.tables[-1]:
-            self.cell = ""
-
-    def handle_endtag(self, tag):
-        if tag in ("td", "th") and self.cell is not None:
-            self.tables[-1][-1].append(" ".join(self.cell.split()))
-            self.cell = None
-
-    def handle_data(self, d):
-        if self.cell is not None:
-            self.cell += d
-
-
-def html_tables(name):
-    p = Tables()
-    p.feed(path(name).read_text("utf8"))
-    return p.tables
 
 
 def num(x):
@@ -178,21 +147,6 @@ def korea(sheet, sex):
     return lms("month", out)
 
 
-def brazil(table):
-    text = pdf("proesp2024_z-score-tables.pdf")
-    part = re.split(r"Supplementary table \d\.", text)[table]
-    out = []
-    for m in re.finditer(r"^\s*(\d+):\s*(\d+)\s+(\d+)\s+(.+)$", part, re.M):
-        y, mo, month = map(int, m.groups()[:3])
-        v = [float(x) for x in m.group(4).split()]
-        assert month == y * 12 + mo and len(v) == 10, m.group()
-        mu, sigma, nu = v[:3]
-        check(f"Brazil {table} {month}", nu, mu, sigma, dict(zip((-3, -2, -1, 0, 1, 2, 3), v[3:])), lambda m: 0.051 + m * 0.0006)
-        out.append((month, num(nu), num(mu), num(sigma)))
-    assert [r[0] for r in out] == list(range(72, 216)), len(out)
-    return lms("month", out)
-
-
 # China: under 7 years at printed ages (every month to 2 years, then every 3 months); 7 to 18 years height only.
 def china_under7(code):
     text = pdf("nhc2022_wst-423-2022-under-7.pdf")
@@ -236,18 +190,6 @@ def india():
     return {"boys": {"height": seg(rows[:27], 0), "weight": seg(rows[:27], 9)}, "girls": {"height": seg(rows[27:], 0), "weight": seg(rows[27:], 9)}}
 
 
-def mexico():
-    t = next(t for t in html_tables("mexico2024_height-lms.html") if t and "Study" in t[0])
-    rows = [r for r in t if len(r) > 2 and r[1] == "PS"]
-    out = {"girls": [], "boys": []}
-    for r in rows:
-        for sex, k in (("girls", 2), ("boys", 12)):
-            if r[k]:
-                out[sex].append([int(r[0])] + [float(x) for x in r[k + 3:k + 10]])
-    assert [r[0] for r in out["girls"]] == list(range(2, 17)) and [r[0] for r in out["boys"]] == list(range(2, 19))
-    return {s: {"height": lines("round-year", SEVEN, v)} for s, v in out.items()}
-
-
 def japan():
     text = pdf("mext2025_school-health-survey-r6.pdf")
     part = text[text.index("令和６年度    身長・体重の平均値"):]
@@ -269,8 +211,6 @@ def main():
     refs["china"] = {sex: {"height": [china_under7(h), china_height_7_18(o)], "weight": [china_under7(w)]} for sex, w, h, o in (("boys", 1, 3, 1), ("girls", 2, 4, 2))}
     refs["india"] = {s: {k: [v] for k, v in d.items()} for s, d in india().items()}
     refs["us"] = {sex: {"height": [cdc(c, "cdc2000_lenageinf.csv", "cdc2000_statage.csv")], "weight": [cdc(c, "cdc2000_wtageinf.csv", "cdc2000_wtage.csv")]} for sex, c in (("boys", "1"), ("girls", "2"))}
-    refs["brazil"] = {"boys": {"height": [brazil(1)], "weight": [brazil(2)]}, "girls": {"height": [brazil(4)], "weight": [brazil(5)]}}
-    refs["mexico"] = {s: {k: [v] for k, v in d.items()} for s, d in mexico().items()}
     refs["japan"] = {s: {k: [v] for k, v in d.items()} for s, d in japan().items()}
     refs["korea"] = {sex: {"height": [korea(1, c)], "weight": [korea(2, c)]} for sex, c in (("boys", "1"), ("girls", "2"))}
     out = TOOL / "data" / "growth.json"

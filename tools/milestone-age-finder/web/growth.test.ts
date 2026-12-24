@@ -76,16 +76,12 @@ test("China: printed lines, nearest printed age under 7 and completed years afte
   assert.equal(row("china", "girls", "weight", 7, 0), null);
 });
 
-test("India, Mexico, Japan, Brazil and South Korea: printed values", () => {
+test("India, Japan and South Korea: printed values", () => {
   assert.equal(line("india", "boys", "height", 5, 0, "P3"), 99);
   assert.equal(line("india", "girls", "weight", 18, 0, "P97"), 73.5);
   assert.equal(row("india", "girls", "weight", 4, 11), null);
-  assert.equal(line("mexico", "girls", "height", 5, 6, "P50"), 111.8); // 5.5 to 6.49 years is Mexico's "6 years"
-  assert.equal(line("mexico", "girls", "height", 5, 5, "P50"), 105.5);
-  assert.equal(row("mexico", "girls", "height", 17, 0), null);
   assert.equal(line("japan", "boys", "height", 17, 0, "mean"), 170.8);
   assert.equal(line("japan", "girls", "weight", 5, 11, "mean"), 18.7);
-  near(line("brazil", "boys", "height", 17, 11, "P50"), 175.3565, 0.0001);
   near(line("korea", "girls", "weight", 18, 11, "P97"), 69.9, 0.051);
   assert.equal(row("korea", "girls", "weight", 2, 11), null);
 });
