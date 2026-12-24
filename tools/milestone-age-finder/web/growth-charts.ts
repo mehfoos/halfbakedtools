@@ -122,6 +122,13 @@ export function growthSvg(d: GrowthData, id: RefId, win: WindowId, o: Opts & { s
     if (c.length > 1 && c[1].month - c[0].month >= 6) g += c.map((p) => `<circle cx="${f(x(p.month))}" cy="${f(y(p.lines[(n - 1) / 2].value * k))}" r="2.5" fill="#0b3f7d"/>`).join("");
   });
   for (const c of alt) g += `<path d="${path(middle(c))}" fill="none" stroke="#444" stroke-width="1.8" stroke-dasharray="6 5"/>`;
+  // Where one table ends and the next starts, the lines jump: mark the place and name both tables.
+  if (parts.length > 1) {
+    const r = REFS.find((q) => q.id === id)!, at = r.whoUnder ?? 60, cx = f(x(parts[1][0].month));
+    const names = [r.whoUnder ? "WHO's figures" : `WHO under ${at / 12}`, r.whoUnder ? "Its own figures" : `WHO from ${at / 12}`];
+    g += `<line x1="${cx}" x2="${cx}" y1="${T}" y2="${B}" stroke="${INK}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
+    names.forEach((n, i) => { g += `<text x="${f(x(parts[1][0].month) + (i ? 6 : -6))}" y="${B - 8}" text-anchor="${i ? "start" : "end"}" fill="${INK}" stroke="#fff" stroke-width="4" paint-order="stroke">${i ? n + " →" : "← " + n}</text>`; });
+  }
   g += `<g class="cross" visibility="hidden"><line y1="${T}" y2="${B}" stroke="${MUTED}" stroke-dasharray="2 3"/></g>`;
   if (onChart) {
     const cx = x(here), cy = y(value! * k), right = cx < W * 0.6;
@@ -135,8 +142,8 @@ export function growthSvg(d: GrowthData, id: RefId, win: WindowId, o: Opts & { s
 export function stepNote(d: GrowthData, id: RefId, win: WindowId, sex: Sex, measure: Measure): string {
   if (chartPoints(d, id, sex, measure, win).length < 2) return "";
   const r = REFS.find((x) => x.id === id)!;
-  return r.whoUnder ? `Under ${r.whoUnder / 12} the lines are WHO's standards, which ${r.name} uses; from ${r.whoUnder / 12} they are its own, so there can be a step.`
-    : "The small step at 5 years is in WHO's own figures: it changes there from its standards for young children to a separate reference for older ones.";
+  return r.whoUnder ? `The lines jump at ${r.whoUnder / 12} years because two sets of figures meet there: WHO's standards, which ${r.name} uses under ${r.whoUnder / 12}, and its own, from other children. A child's percentile can change there without any change in the child.`
+    : "The lines jump slightly at 5 years because WHO changes there from its standards for young children to a separate reference for older ones, from other children.";
 }
 
 /** The figures behind the growth chart: every published row in the window (WHO's daily table at whole months). */
