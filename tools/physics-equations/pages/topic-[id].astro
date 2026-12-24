@@ -9,6 +9,7 @@ import { mapFile } from "../web/mapdata.ts";
 import { parentsOf } from "../web/model.ts";
 import { esc } from "../web/format.ts";
 import { TOPIC_TEXTS } from "../web/topic-texts.ts";
+import { tablesFor } from "../web/tables/build.ts";
 import { TOPICS, restingOn, stepsWithin, topicNeighbours } from "../web/topics.ts";
 
 export const getStaticPaths = () => TOPICS.map((t) => ({ params: { id: t.id } }));
@@ -38,6 +39,7 @@ for (const e of data.entries) e.depth = steps.get(e.id)!;
     {linked && <p class="muted">In the order they build on each other: those that need no other equation of this topic come first.</p>}
     <div class="pe-cards" set:html={list.map((e) => card(e, from(e.id))).join("")} />
   </section>
+  <Fragment set:html={tablesFor(t.entries.map((e) => e.id))} />
   <Fragment set:html={nearHtml(topicNeighbours(t), topicUrl, "topic")} />
 </ToolLayout>
 

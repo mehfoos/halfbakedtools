@@ -3,7 +3,8 @@
     python3 -I pipeline/build_tables.py <folder that holds the sources>
 
 The folder holds one clone per source, each at the version named in SOURCES (the script checks). No value is typed in
-here: every number is read from the source file. What is written here is which table to read, what each column means and,
+here: every number is read from the source file, or, for three printed reports that exist only as scans, from the copies
+in pipeline/scans/, which were made by hand and checked (VERIFICATION.md). What is written here is which table to read, what each column means and,
 under FLAGS, which printed values are not offered to the calculators and why.
 
 A value is stored as text that keeps the digits the source prints: "2.70e3", a range "0.5..0.7", "<1e-13", ">100",
@@ -204,7 +205,8 @@ def value(s, scale=0, factor=None):
 # ---------------------------------------------------------------- names
 
 SPELLING = {"Aluminum": "Aluminium", "aluminum": "aluminium", "Cesium": "Caesium", "cesium": "caesium", "Vapor": "Vapour", "vapor": "vapour",
-            "Hemoglobin": "Haemoglobin", "Glycerine": "Glycerin", "Gasoline": "Petrol (gasoline)", "gasoline": "petrol (gasoline)", "Aluminun": "Aluminium"}
+            "Hemoglobin": "Haemoglobin", "Glycerine": "Glycerin", "Gasoline": "Petrol (gasoline)", "gasoline": "petrol (gasoline)", "Aluminun": "Aluminium", "Anodized": "Anodised", "Aluminized": "Aluminised",
+            "Fiberglass": "Fibreglass"}
 
 # Labels that mean the same material, so that one choice can fill several inputs. Left: the label cut down by key().
 SAME = {
@@ -473,7 +475,71 @@ def emissivities():
         assert m, label
         out.append((label, "", cond, [value(m[1].replace("about ", "~").rstrip("."))]))
     return sheet(UP2, "Section 1.6, in the text under “Radiation”", "Emissivity", "Surface", [("emissivity", "")], out,
-                 notes=["This is not a table in the book: the values are given one by one in its text. A fuller table still needs a source that says where its values were measured."])
+                 notes=["This is not a table in the book: the values are given one by one in its text."])
+
+
+def scan(name):
+    """A hand-made copy of the tables of a scanned report: (page, group, cells)."""
+    page, group = "", ""
+    for line in (Path(__file__).resolve().parent / "scans" / f"{name}.txt").read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            page, group = line[3:].split(": ")
+        elif line and not line.startswith("#"):
+            yield page, group, [c.strip() for c in line.split("|")]
+
+
+def surface_key(name):
+    """No table gives other properties of these very surfaces, so none is paired with a plain material."""
+    return "surface-" + re.sub(r"[^a-z0-9]+", "-", british(name).lower()).strip("-")
+
+
+def coatings():
+    out = []
+    for page, group, (name, cond, absorptance, emittance) in scan("nasa-rp-1121"):
+        name += ", vapour-deposited" if page == "12" else ""
+        out.append((name, group, cond, [value(emittance), value(absorptance)], surface_key(name)))
+    return sheet("nasa-rp-1121", "Tables on pages 7 to 12, 15 and 16", "Emissivity of paints, coatings, metals and films", "Surface",
+                 [("emissivity", "", "normal"), ("solar-absorptance", "")], out, "300 K",
+                 ["Measured at NASA's Goddard Space Flight Center on samples of materials for spacecraft. The report says that thickness, preparation and make can change both values greatly, so take them as examples of a kind of surface. It gives them as averages with a tolerance of about ±0.02. Vapour-deposited coatings are on glass unless their name says otherwise.",
+                  "The emissivity is the normal one: for heat that leaves at right angles to the surface. The equations for radiated power need the average over all directions, the hemispherical one. The report converts one into the other with factors that it does not print.",
+                  "The maker's figure for the accuracy of the instrument is ±0.02 for surfaces that are grey (alike at all wavelengths) and ±0.04 for most others.",
+                  "Solar absorptance is the share of sunlight that the surface takes in. ESH means equivalent Sun hours of ultraviolet light. One mil is a thousandth of an inch, 0.0254 mm.",
+                  "Not copied: the report's tables of solar cells and of composite coatings."])
+
+
+def hot_surfaces():
+    celsius = {"600 F to 2000 F": "316 °C to 1093 °C, hemispherical", "800 F to 2000 F": "427 °C to 1093 °C, normal"}
+    for f, c in celsius.items():
+        for a, b in zip(re.findall(r"(\d+) F", f), re.findall(r"(\d+) °C", c)):
+            assert round((int(a) - 32) / 1.8) == int(b)
+    out = []
+    for _, _, (name, cond, emissivity, kind) in scan("nasa-memo-1-20-59l"):
+        assert celsius[cond].endswith(kind)
+        out.append((name, "", celsius[cond], [value(emissivity.replace(" to ", "-"))], surface_key(name)))
+    return sheet("nasa-memo-1-20-59l", "Summary on page 1 and conclusions on page 9", "Emissivity of hot oxidised metals and ceramics", "Surface", [("emissivity", "")], out,
+                 notes=["The report prints temperatures in °F: 600, 800 and 2000. For alumina and zirconia the higher emissivity belongs to the lower temperature. For the metals the report gives the ends of the range; how the value changes with temperature is in its figures only.",
+                        "The metals were oxidised in air at 2000 °F until the value no longer changed. Clean metal has a much lower emissivity."])
+
+
+GPD_FT2 = Decimal("0.003785411784") / Decimal("0.09290304")  # US gallons per day through a square foot, in metres per day; exact
+
+
+def ground():
+    def speed(s):
+        v = value(s)
+        return show(Decimal(f"{Decimal(v) * GPD_FT2:.1e}")) if v else None
+
+    out = []
+    for _, group, (name, vertical, horizontal, repacked, weight, porosity, porosity_repacked) in scan("usgs-wsp-1839d"):
+        out.append((name, group, "", [speed(vertical), speed(horizontal), speed(repacked), value(weight, 3), value(porosity, -2), value(porosity_repacked, -2)], "ground-" + key(name)))
+    k = "hydraulic-conductivity"
+    return sheet("usgs-wsp-1839d", "Table 12, “Summary of the arithmetic mean of properties for all rock types”", "Soils and rocks", "Material",
+                 [(k, "m/d", "vertical"), (k, "m/d", "horizontal"), (k, "m/d", "repacked"),
+                  ("dry-density", "kg/m^3"), ("porosity", "", "undisturbed"), ("porosity", "", "repacked")], out, "water at 60 °F (16 °C)",
+                 ["Averages of laboratory samples, and single samples differ greatly. For repacked medium sand, about 76 % of the samples lay between 100 and 1000 gallons per day per square foot (4 to 41 m/d) around a mean of 300 (12 m/d). The samples show the material between the cracks. The report warns that they need not stand for a whole formation, whose joints and fractures can carry much more water.",
+                  "The report prints permeability in US gallons per day per square foot. It is converted here (1 is 0.0407 m/d) and rounded to two figures. Porosity is printed in per cent.",
+                  "Undisturbed: a core that keeps its natural structure; the vertical and horizontal values are for such cores. Repacked: loose material packed again in the laboratory. Repacked and undisturbed values come from different samples, so they cannot be compared directly.",
+                  "Coarse gravel comes out below fine gravel here. The report says that most gravel holds much fine material, which fills the spaces."])
 
 
 def water_transitions():
@@ -654,6 +720,8 @@ def pages():
         book(UP2, "m58386#fs-id1170902626134", "Material", [(1, "linear-expansion", "1/K", 0), (2, "volume-expansion", "1/K", 0)],
              notes=["For marble, College Physics 2e prints 7 × 10⁻⁶ and 2.1 × 10⁻⁵, almost three times as much. Its other values are the same as here."]),
         emissivities(),
+        coatings(),
+        hot_surfaces(),
     ]
     yield "phase-changes", "Melting, boiling and critical points", "The temperatures at which substances melt and boil, the heat that takes, and the critical and triple points.", [
         book(UP2, "m58388#fs-id1170903879019", "Substance", [(1, "melting-point", "degC", 0), (2, "latent-heat-fusion", "kJ/kg", 0), (4, "boiling-point", "degC", 0), (5, "latent-heat-vaporisation", "kJ/kg", 0)], skip=2,
@@ -712,6 +780,7 @@ def pages():
         book(UP1, "m58306#fs-id1165035723394", "Object", [(1, "drag-coefficient", "", 0)]),
     ]
     yield "pipes", "Pipes and fittings", "Roughness of pipe walls and the losses in valves and bends.", [epanet_roughness(), epanet_losses()]
+    yield "ground", "Soils and rocks", "How fast water seeps through soils and rocks, their density when dry, and the share of their volume that is pores.", [ground()]
     yield "planets", "Planets and moons", "Sizes, masses, densities and orbits in the solar system.", [
         hapsira_bodies(),
         book(AS, "m59998#fs-id1172466962670", "Planet", planets()),

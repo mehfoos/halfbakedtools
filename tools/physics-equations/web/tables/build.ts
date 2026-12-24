@@ -10,7 +10,7 @@ import { esc } from "../format.ts";
 import index from "../../data/tables/index.json";
 import { PROPERTIES } from "./properties.ts";
 import { USES } from "./uses.ts";
-import { columnName, isShape, nameHtml, readValue, unitOf, unitText, valueText, wanted } from "./tables.ts";
+import { columnName, find, isShape, nameHtml, readValue, unitOf, unitText, valueText, wanted } from "./tables.ts";
 import type { Sheet, Table, TableInfo } from "./tables.ts";
 
 export const INDEX = index as TableInfo[];
@@ -67,4 +67,12 @@ export function quantityTables(q: string): string {
   const first = hits[0], more = new Map<string, string[]>();
   for (const h of hits) { const k = `${tableUrl(h.t.id)}#${h.s.id}`; more.set(k, [...(more.get(k) ?? [`${h.s.title}: `]), `${columnName(h.c).toLowerCase()}, ${h.n} ${h.n === 1 ? "row" : "rows"}`]); }
   return `<section><h2>In the tables</h2>${sheetHtml(first.s, { col: first.col, rows: 5 })}<p class="muted">The first rows of ${esc(first.s.title.toLowerCase())}. ${cite(first.s.ref)}</p><ul>${[...more].map(([url, [title, ...rest]]) => `<li><a href="${url}">${esc(title.slice(0, -2))}</a> <span class="muted">(${esc(rest.join("; "))})</span></li>`).join("")}</ul>${shapes}</section>`;
+}
+
+/** The tables that the calculators of these equations look values up in. */
+export function tablesFor(ids: string[]): string {
+  const uses = [...new Set(ids.flatMap((id) => (USES[id] ?? []).flatMap((b) => Object.values(b))))];
+  const hits = INDEX.filter((t) => uses.some((u) => !isShape(u) && find(tableOf(t.id).sheets, u).length > 0));
+  const links = [...hits.map((t) => `<a href="${tableUrl(t.id)}">${esc(t.title)}</a>`), ...(uses.some(isShape) ? [`<a href="${shapesUrl}">Shapes</a>`] : [])];
+  return links.length ? `<section><h2>Tables used here</h2><p>The calculators of this topic can look values up in: ${links.join(", ")}.</p></section>` : "";
 }

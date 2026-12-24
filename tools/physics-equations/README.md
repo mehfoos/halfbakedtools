@@ -6,9 +6,9 @@ Pure mathematics is left out.
 
 ## Status and next (24 Dec 2026)
 
-- **Tables of measured values, 24 Dec 2026:** a "Tables" section (20 pages, 1,569 rows), 18 shapes as small calculators, and "Look up in a table…" in the calculators' list of common values.
-  How they were made and checked: the methods page, `DECISIONS.md` and `VERIFICATION.md`. **Next:** open sources for emissivity (NBS and NASA measurement reports), permeability of soils, wood, and aircraft alloys; the owner's
-  answer on the terms of the USDA *Wood Handbook* and MIL-HDBK-5J; "Tables used here" on topic pages when those exist.
+- **Tables of measured values, 24 Dec 2026:** a "Tables" section (21 pages, 1,791 rows), 18 shapes as small calculators, and "Look up in a table…" in the calculators' list of common values.
+  How they were made and checked: the methods page, `DECISIONS.md` and `VERIFICATION.md`. **Next:** the owner's copies of the three scanned reports are still to be saved; open sources for wood, aircraft alloys and the emissivity of building materials; the owner's
+  answer on the terms of the USDA *Wood Handbook* and MIL-HDBK-5J.
 - **Redesign, agreed by the owner on 24 Dec 2026** (`DECISIONS.md`), in five steps, each shown as a rendered preview before it goes live:
   1. Equation page: conditions, then the calculator with one row per symbol, graph, drawing, connections (five first, the rest grouped by topic), then dimensions, sources and
      checks folded. Built.
@@ -174,4 +174,4 @@ Pure mathematics is left out.
 ## Rebuilding the tables
 
 Clone the source repositories at the versions named in `SOURCES` at the top of `pipeline/build_tables.py` into one folder, then run `python3 -I pipeline/build_tables.py <folder>`. It stops if a version differs, a
-number cannot be read or a marked misprint is no longer there. Then run `npm test`.
+number cannot be read or a marked misprint is no longer there. Three reports that exist only as scans are read from hand-made copies in `pipeline/scans/`. Then run `npm test`.

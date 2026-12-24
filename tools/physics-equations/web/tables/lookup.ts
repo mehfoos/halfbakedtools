@@ -28,7 +28,7 @@ export type Ask = {
 
 /** "at 20 °C" but "bulk", "blue light" as they are. */
 const phrase = (c: string): string => (/^(about )?[−-]?\d/.test(c) ? `at ${c}` : c);
-const place = (sheet: Sheet, f: Found, cites: Record<string, string>): string => { const c = conditionOf(sheet, f.row); return `${esc(sheet.title)}${c ? `, ${nameHtml(phrase(c))}` : ""} ${cites[sheet.ref] ?? ""}`; };
+const place = (sheet: Sheet, f: Found, cites: Record<string, string>): string => { const c = conditionOf(sheet, f.row), col = sheet.cols[f.col].n; return `${esc(sheet.title)}${col ? `, column “${nameHtml(col)}”` : ""}${c ? `, ${nameHtml(phrase(c))}` : ""} ${cites[sheet.ref] ?? ""}`; };
 
 /** The line under the calculator: what was filled in, the row it came from and the source. */
 function noteOf(ask: Ask, list: Fill[]): string {

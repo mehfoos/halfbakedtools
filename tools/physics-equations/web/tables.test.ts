@@ -143,3 +143,19 @@ test("values: volume expansion is three times linear expansion for the solids, t
 test("tables: every table is in one group of the contents page", () => {
   assert.deepEqual(GROUPS.flatMap((g) => g.of).sort(), index.map((t) => t.id).sort());
 });
+
+test("values: an emissivity or absorptance is between 0 and 1, and so is a porosity", () => {
+  for (const s of sheets) s.cols.forEach((c, i) => {
+    if (!["emissivity", "solar-absorptance", "porosity"].includes(c.p)) return;
+    for (const r of s.rows) if (r.v[i]) for (const x of [readValue(r.v[i]!).lo, readValue(r.v[i]!).hi ?? "0"]) assert.ok(Number(x) >= 0 && Number(x) <= 1, `${s.id}: ${r.l}: ${r.v[i]}`);
+  });
+});
+
+test("values: an undisturbed soil or rock weighs about as much as its solid part, 2.5 to 3.1 g/cm³ (peat 1.5)", () => {
+  for (const r of sheet("ground-1").rows) {
+    const [, , , density, porosity] = r.v;
+    if (!density || !porosity) continue;
+    const solid = Number(density) / (1 - Number(porosity)) / 1000;
+    assert.ok(r.l === "Peat" ? solid > 1.4 && solid < 1.8 : solid > 2.4 && solid < 3.2, `${r.l}: ${solid}`);
+  }
+});

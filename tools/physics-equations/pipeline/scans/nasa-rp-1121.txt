@@ -1,0 +1,205 @@
+# J. H. Henninger, NASA Reference Publication 1121 (1984). Copied by hand from the page images: the file's own text layer has errors.
+# SHA-256 of the PDF copied from: 03282ed76b9b25fad264631ef9d4a80807840490f39de37a843c6d9dcfd2bcf1
+# name | condition | solar absorptance | normal emittance. "## page: group". Names keep the report's words; a dash is a value that it leaves blank.
+# Left out: the tables of solar cells (page 13) and composite coatings (page 14).
+
+## 7: Black coatings
+Anodize Black | | 0.88 | 0.88
+Carbon Black Paint NS-7 | | 0.96 | 0.88
+Catalac Black Paint | | 0.96 | 0.88
+Chemglaze Black Paint Z306 | | 0.96 | 0.91
+Delrin Black Plastic | | 0.96 | 0.87
+Ebanol C Black | | 0.97 | 0.73
+Ebanol C Black | after 384 ESH of UV | 0.97 | 0.75
+GSFC Black Silicate MS-94 | | 0.96 | 0.89
+GSFC Black Paint 313-1 | | 0.96 | 0.86
+Hughson Black Paint H322 | | 0.96 | 0.86
+Hughson Black Paint L-300 | | 0.95 | 0.84
+Martin Black Paint N-150-1 | | 0.94 | 0.94
+Martin Black Velvet Paint | | 0.91 | 0.94
+3M Black Velvet Paint | | 0.97 | 0.91
+Paladin Black Lacquer | | 0.95 | 0.75
+Parsons Black Paint | | 0.98 | 0.91
+Polyethylene Black Plastic | | 0.93 | 0.92
+Pyramil Black on Beryllium Copper | | 0.92 | 0.72
+Tedlar Black Plastic | | 0.94 | 0.90
+Velestat Black Plastic | | 0.96 | 0.85
+
+## 8: White coatings
+Barium Sulphate with Polyvinyl Alcohol | | 0.06 | 0.88
+Biphenyl-White Solid | | 0.23 | 0.86
+Catalac White Paint | | 0.24 | 0.90
+Dupont Lucite Acrylic Lacquer | | 0.35 | 0.90
+Dow Corning White Paint DC-007 | | 0.19 | 0.88
+GSFC White Paint NS43-C | | 0.20 | 0.92
+GSFC White Paint NS44-B | | 0.34 | 0.91
+GSFC White Paint MS-74 | | 0.17 | 0.92
+GSFC White Paint NS-37 | | 0.36 | 0.91
+Hughson White Paint A-276 | | 0.26 | 0.88
+Hughson White Paint A-276 | after 1036 ESH of UV | 0.44 | 0.88
+Hughson White Paint V-200 | | 0.26 | 0.89
+Hughson White Paint Z-202 | | 0.25 | 0.87
+Hughson White Paint Z-202 | after 1000 ESH of UV | 0.40 | 0.87
+Hughson White Paint Z-255 | | 0.25 | 0.89
+Mautz White House Paint | | 0.30 | 0.90
+3M-401 White Paint | | 0.25 | 0.91
+Magnesium Oxide White Paint | | 0.09 | 0.90
+Magnesium Oxide Aluminium Oxide Paint | | 0.09 | 0.92
+Opal Glass | | 0.28 | 0.87
+OSO-H White Paint 63W | | 0.27 | 0.83
+P764-1A White Paint | | 0.23 | 0.92
+Potassium Fluorotitanate White Paint | | 0.15 | 0.88
+Sherwin Williams White Paint (A8W11) | | 0.28 | 0.87
+Sherwin Williams White Paint (F8W2030) | | 0.39 | 0.82
+Sherwin Williams F8W2030 with Polasol V6V241 | | 0.36 | 0.87
+Sperex White Paint | | 0.34 | 0.85
+Tedlar White Plastic | | 0.39 | 0.87
+Titanium Oxide White Paint with Methyl Silicone | | 0.20 | 0.90
+Titanium Oxide White Paint with Potassium Silicate | | 0.17 | 0.92
+Zerlauts S-13G White Paint | | 0.20 | 0.90
+Zerlauts Z-93 White Paint | | 0.17 | 0.92
+Zinc Orthotitanate with Potassium Silicate | | 0.13 | 0.92
+Zinc Oxide with Sodium Silicate | | 0.15 | 0.92
+Zirconium Oxide with 650 Glass Resin | | 0.23 | 0.88
+
+## 9: Conductive paints
+Brilliant Aluminum Paint | | 0.30 | 0.31
+Epoxy Aluminum Paint | | 0.77 | 0.81
+Finch Aluminum Paint 643-1-1 | | 0.22 | 0.23
+Leafing Aluminum in Epon 828 | | 0.37 | 0.36
+Leafing Aluminum (80-U) | | 0.29 | 0.32
+NRL Leafing Aluminum Paint | first sample | 0.24 | 0.24
+NRL Leafing Aluminum Paint | second sample | 0.28 | 0.29
+Silicone Aluminum Paint | | 0.29 | 0.30
+Dupont Silver Paint 4817 | | 0.43 | 0.49
+Chromeric Silver Paint 586 | | 0.30 | 0.30
+GSFC Yellow NS-43-G | | 0.38 | 0.90
+GSFC Green NS-53-B | | 0.52 | 0.87
+GSFC Green NS-43-E | | 0.57 | 0.89
+GSFC White NS-43-C | | 0.20 | 0.92
+GSFC Green NS-55-F | | 0.57 | 0.91
+GSFC Green NS-79 | | 0.57 | 0.91
+
+## 10: Anodized aluminum samples
+Anodized Aluminum, Black | first sample | 0.65 | 0.82
+Anodized Aluminum, Black | second sample | 0.86 | 0.86
+Anodized Aluminum, Blue | first sample | 0.67 | 0.87
+Anodized Aluminum, Blue | second sample | 0.53 | 0.82
+Anodized Aluminum, Brown | | 0.73 | 0.86
+Anodized Aluminum, Chromic | | 0.44 | 0.56
+Anodized Aluminum, Clear | first sample | 0.27 | 0.76
+Anodized Aluminum, Clear | second sample | 0.35 | 0.84
+Anodized Aluminum, Green | | 0.66 | 0.88
+Anodized Aluminum, Gold | | 0.48 | 0.82
+Anodized Aluminum, Plain | | 0.26 | 0.04
+Anodized Aluminum, Red | | 0.57 | 0.88
+Anodized Aluminum, Sulphuric | | 0.42 | 0.87
+Anodized Aluminum, Yellow | | 0.47 | 0.87
+Blue Anodized Titanium Foil | | 0.70 | 0.13
+
+## 11: Metals and conversion coatings
+Alzac A-2 | | 0.16 | 0.73
+Alzac A-5 | | 0.18 | -
+Black Chrome | | 0.96 | 0.62
+Black Copper | | 0.98 | 0.63
+Black Irridite | | 0.62 | 0.17
+Black Nickel | | 0.91 | 0.66
+Buffed Aluminum | | 0.16 | 0.03
+Buffed Copper | | 0.30 | 0.03
+Constantan-Metal Strip | | 0.37 | 0.09
+Copper Foil Tape, Plain | | 0.32 | 0.02
+Copper Foil Tape, Sanded | | 0.26 | 0.04
+Copper Foil Tape, Tarnished | | 0.55 | 0.04
+Dow 7 on Polished Magnesium | | - | 0.49
+Dow 7 on Sanded Magnesium | | - | 0.65
+Dow 9 on Magnesium | | - | 0.87
+Dow 23 on Magnesium | | 0.62 | 0.67
+Ebanol C Black | as listed among the conversion coatings | 0.97 | 0.77
+Electroplated Gold | | 0.23 | 0.03
+Electroless Nickel | | 0.39 | 0.07
+Irridite Aluminum | | - | 0.11
+Inconel X Foil (1 mil) | | 0.52 | 0.10
+Kannigen-Nickel Alloy | | 0.45 | 0.08
+Plain Beryllium Copper | | 0.31 | 0.03
+Platinum Foil | | 0.33 | 0.04
+Stainless Steel, Polished | | 0.42 | 0.11
+Stainless Steel, Machined | | 0.47 | 0.14
+Stainless Steel, Sandblasted | | 0.58 | 0.38
+Stainless Steel, Machine Rolled | | 0.39 | 0.11
+Stainless Steel, Boom-Polished | | 0.44 | 0.10
+Stainless Steel, 1-mil 304 Foil | | 0.40 | 0.05
+Tantalum Foil | | 0.40 | 0.05
+Tungsten Polished | | 0.44 | 0.03
+
+## 12: Vapor-deposited coatings
+Aluminum | | 0.08 | 0.02
+Aluminum on Fiberglass | | 0.15 | 0.07
+Aluminum on Stainless Steel | | 0.08 | 0.02
+Chromium | | 0.56 | 0.17
+Chromium on 5-mil Kapton | | 0.57 | 0.24
+Germanium | | 0.52 | 0.09
+Gold | | 0.19 | 0.02
+Iron Oxide | | 0.85 | 0.56
+Molybdenum | | 0.56 | 0.21
+Nickel | | 0.38 | 0.04
+Rhodium | | 0.18 | 0.03
+Silver | | 0.04 | 0.02
+Titanium | | 0.52 | 0.12
+Tungsten | | 0.60 | 0.27
+
+## 15: Films and tapes
+Aclar Film (Aluminum Backing) | 1 mil | 0.12 | 0.45
+Aclar Film (Aluminum Backing) | 2 mil | 0.11 | 0.62
+Aclar Film (Aluminum Backing) | 5 mil | 0.11 | 0.73
+Kapton Film (Aluminum Backing) | 0.08 mil | 0.23 | 0.24
+Kapton Film (Aluminum Backing) | 0.15 mil | 0.25 | 0.34
+Kapton Film (Aluminum Backing) | 0.25 mil | 0.31 | 0.45
+Kapton Film (Aluminum Backing) | 0.50 mil | 0.34 | 0.55
+Kapton Film (Aluminum Backing) | 1.0 mil | 0.38 | 0.67
+Kapton Film (Aluminum Backing) | 1.5 mil | 0.40 | 0.71
+Kapton Film (Aluminum Backing) | 2.0 mil | 0.41 | 0.75
+Kapton Film (Aluminum Backing) | 3.0 mil | 0.45 | 0.82
+Kapton Film (Aluminum Backing) | 5.0 mil | 0.46 | 0.86
+Kapton Film (Chromium-Silicon Oxide-Aluminum Backing (Green)) | 1.0 mil | 0.79 | 0.78
+Kapton Film (Aluminum-Aluminum Oxide Overcoating) | 1 mil | 0.12 | 0.20
+Kapton Film (Aluminum-Aluminum Oxide Overcoating) | 1 mil, after 1800 ESH of UV | 0.12 | 0.20
+Kapton Film (Aluminum-Silicon Oxide Overcoating) | 1 mil | 0.11 | 0.33
+Kapton Film (Aluminum-Silicon Oxide Overcoating) | 1 mil, after 2400 ESH of UV | 0.22 | 0.33
+Kapton Film (Silver-Aluminum Oxide Overcoating) | 1 mil | 0.08 | 0.19
+Kapton Film (Silver-Aluminum Oxide Overcoating) | 1 mil, after 2400 ESH of UV | 0.08 | 0.21
+Kapton Film (Aluminum-Silicon Oxide Overcoating) | 0.5 mil | 0.12 | 0.18
+Kapton Film (Aluminum-Silicon Oxide Overcoating) | 0.5 mil, after 4000 ESH of UV | 0.28 | 0.24
+Kimfoil-Polycarbonate Film (Aluminum Backing) | 0.08 mil | 0.19 | 0.23
+Kimfoil-Polycarbonate Film (Aluminum Backing) | 0.20 mil | 0.20 | 0.30
+Kimfoil-Polycarbonate Film (Aluminum Backing) | 0.24 mil | 0.17 | 0.28
+
+## 16: Films and tapes
+Mylar Film (Aluminum Backing) | 0.15 mil | 0.14 | 0.28
+Mylar Film (Aluminum Backing) | 0.25 mil | 0.15 | 0.34
+Mylar Film (Aluminum Backing) | 3.0 mil | 0.17 | 0.76
+Mylar Film (Aluminum Backing) | 5.0 mil | 0.19 | 0.77
+Mylar Film, Skylab Sail | | 0.15 | 0.35
+Mylar Film, Skylab Sail | after 1900 ESH of UV | 0.19 | 0.36
+Skylab Parasol Fabric (Orange) | | 0.51 | 0.86
+Skylab Parasol Fabric (Orange) | after 2400 ESH of UV | 0.65 | 0.86
+Tedlar (Gold Backing) | 0.5 mil | 0.30 | 0.49
+Tedlar (Gold Backing) | 1.0 mil | 0.26 | 0.58
+Teflon (Aluminum Backing) | 2 mil | 0.08 | 0.66
+Teflon (Aluminum Backing) | 5 mil | 0.13 | 0.81
+Teflon (Aluminum Backing) | 10 mil | 0.13 | 0.87
+Teflon (Gold Backing) | 0.5 mil | 0.24 | 0.43
+Teflon (Gold Backing) | 1.0 mil | 0.22 | 0.52
+Teflon (Gold Backing) | 5 mil | 0.22 | 0.81
+Teflon (Gold Backing) | 10 mil | 0.23 | 0.82
+Teflon (Silver Backing) | 2 mil | 0.08 | 0.68
+Teflon (Silver Backing) | 5 mil | 0.08 | 0.81
+Teflon (Silver Backing) | 10 mil | 0.09 | 0.88
+Tefzel (Gold Backing) | 0.05 mil | 0.29 | 0.47
+Tefzel (Gold Backing) | 1.0 mil | 0.26 | 0.61
+Tape 235-3M Black | | 0.95 | 0.90
+Tape 425-3M Aluminum Foil | | 0.20 | 0.03
+Tape 850-3M Mylar-Aluminum Backing | | 0.15 | 0.59
+Tape 7361-Mystic Aluminized Kapton | | 0.09 | 0.03
+Tape 7452-Mystic Aluminum Foil | | 0.14 | 0.03
+Tape 7800-Mystic Aluminum Foil | | 0.21 | 0.03
+Tape Y9360-3M Aluminized Mylar | | 0.19 | 0.03

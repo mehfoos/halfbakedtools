@@ -563,7 +563,7 @@ from the top of the page. Not checked: Safari, Firefox, a real trackpad.
 ## Tables of measured values and shapes (24 Dec 2026)
 
 **How the values were read.** By `pipeline/build_tables.py` from the source files of OpenStax *University Physics* (three volumes), *College Physics 2e*, *Chemistry 2e* and *Astronomy 2e*, *Strength of Materials* (Virginia Tech), the EPANET 2.2
-manual and the program hapsira, each at a fixed commit. No number was typed.
+manual and the program hapsira, each at a fixed commit. No number was typed, except from the three scanned reports below.
 
 **Second reading.** Two AI readers (Claude Sonnet), who were told not to open the program, wrote their own and compared all sheets, about 3,000 values and the empty cells: no number, unit, row or column differed. They corrected the condition of
 steam's specific heat, the reasons given for cadmium, bone and plutonium-239, the symbol of thallium, six charges in the names of half-reactions, the citation of hapsira, and asked for notes on what was left out. They also re-derived the shapes: no fault.
@@ -579,6 +579,10 @@ CaSO₃·H₂O, IF) and HgSO₄ has an entropy of zero: marked. Smaller misfits,
 **Not marked, but doubtful:** Young's modulus of human hair (10 GPa, the same in both books). *Strength of Materials* names no origin for its material table, and its table in US units differs in five places.
 
 **Shapes.** Tests compare every formula with a sum over many small parts, and six with entries of this tool typed separately from other sources. The drawings were checked by eye only.
+
+**Three scanned reports** (NASA RP-1121, NASA Memorandum 1-20-59L, USGS Water-Supply Paper 1839-D, table 12) were copied from the page images into `pipeline/scans/`. The 185 rows of RP-1121 were compared by a script with the text layer of its PDF: they agree wherever
+that text can be read (two values and one leading digit are garbled in it). A second AI reader (Claude Sonnet) wrote its own copy from the images before opening these: 370, 24 and 186 cells, no difference. It corrected five statements in the notes. The report's list of metals (its page 11) heads the emittance column with a worn letter that
+looks like r; it is taken as n, normal, as in the other tables. Ebanol C Black is in two of its tables, with 0.73 and 0.77; both are kept. Not checked: the values against any other source.
 
 **Not checked.** No person has compared the tables with the sources, and no engineer has reviewed them.
 

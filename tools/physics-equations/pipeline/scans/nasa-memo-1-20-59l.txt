@@ -1,0 +1,11 @@
+# W. R. Wade, NASA Memorandum 1-20-59L (1959). Copied by hand from the page images: pages 1, 8 and 9.
+# SHA-256 of the PDF copied from: fb3acfe6f0354ae255753d686025b6ea11a82c329344490ce7e928ad98c738f5
+# name | temperature | emissivity | kind
+
+## 1: Oxidised metals and ceramic coatings
+Type 347 Stainless Steel, stably oxidised | 600 F to 2000 F | 0.87 to 0.91 | hemispherical
+Haynes Alloy C, stably oxidised | 600 F to 2000 F | 0.90 to 0.96 | hemispherical
+Haynes Alloy X, stably oxidised | 600 F to 2000 F | 0.85 to 0.88 | hemispherical
+Haynes Alloy 25, stably oxidised | 600 F to 2000 F | 0.85 to 0.89 | hemispherical
+Alumina, flame-sprayed | 800 F to 2000 F | 0.69 to 0.44 | normal
+Zirconia, flame-sprayed | 800 F to 2000 F | 0.62 to 0.44 | normal

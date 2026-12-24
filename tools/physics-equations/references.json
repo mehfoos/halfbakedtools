@@ -5897,6 +5897,57 @@
           "pending": true
         }
       ]
+    },
+    {
+      "id": "nasa-rp-1121",
+      "pre": "J. H. Henninger,",
+      "title": "Solar absorptance and thermal emittance of some common spacecraft thermal-control coatings",
+      "style": "quoted",
+      "post": "NASA Reference Publication 1121, Goddard Space Flight Center, 1984.",
+      "url": "https://ntrs.nasa.gov/citations/19840015630",
+      "licence": "Work of the US government; marked for public use by the NASA Technical Reports Server",
+      "usedFor": "Table of emissivity and solar absorptance of paints, coatings, metals and films",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "nasa_rp-1121.pdf",
+          "sha256": "03282ed76b9b25fad264631ef9d4a80807840490f39de37a843c6d9dcfd2bcf1"
+        }
+      ]
+    },
+    {
+      "id": "nasa-memo-1-20-59l",
+      "pre": "W. R. Wade,",
+      "title": "Measurements of total hemispherical emissivity of several stably oxidized metals and some refractory oxide coatings",
+      "style": "quoted",
+      "post": "NASA Memorandum 1-20-59L, Langley Research Center, 1959.",
+      "url": "https://ntrs.nasa.gov/citations/19980228304",
+      "licence": "Work of the US government; marked for public use by the NASA Technical Reports Server",
+      "usedFor": "Table of emissivity of hot oxidised metals and ceramics",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "nasa_memo-1-20-59l.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "usgs-wsp-1839d",
+      "pre": "D. A. Morris and A. I. Johnson,",
+      "title": "Summary of hydrologic and physical properties of rock and soil materials, as analyzed by the Hydrologic Laboratory of the U.S. Geological Survey, 1948-60",
+      "style": "quoted",
+      "post": "US Geological Survey Water-Supply Paper 1839-D, 1967.",
+      "url": "https://pubs.usgs.gov/publication/wsp1839D",
+      "licence": "Work of the US government, in the public domain",
+      "usedFor": "Table of hydraulic conductivity, dry density and porosity of soils and rocks",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "usgs_wsp-1839-d.pdf",
+          "pending": true
+        }
+      ]
     }
   ]
 }

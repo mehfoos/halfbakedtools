@@ -1,0 +1,47 @@
+# D. A. Morris and A. I. Johnson, US Geological Survey Water-Supply Paper 1839-D (1967), table 12. Copied by hand from the page images.
+# SHA-256 of the PDF copied from: 1e6597fbfcde0cd600c4d14a30628ad4ee25d31735ed684ac4ca3acb7216ce36
+# name | permeability, vertical | horizontal | repacked (gallons per day per square foot) | dry unit weight (g per cc) | porosity, undisturbed | repacked (percent)
+# Left out: specific gravity of solids, centrifuge-moisture equivalent, specific retention and specific yield.
+
+## D36: Water-laid deposits
+Sandstone, fine | 5 | 7 | - | 1.76 | 33 | -
+Sandstone, medium | 77 | - | - | 1.68 | 37 | -
+Siltstone | 0.004 | - | - | 1.61 | 35 | 43
+Claystone | 0.002 | - | - | 1.51 | 43 | -
+Shale | - | - | - | 2.53 | 6 | -
+Clay | 0.002 | 0.005 | - | 1.49 | 42 | 48
+Silt | 0.6 | 2 | - | 1.38 | 46 | 46
+Sand, fine | 94 | - | 61 | 1.55 | 43 | 32
+Sand, medium | 340 | - | 300 | 1.69 | 39 | 35
+Sand, coarse | 680 | - | 1,100 | 1.73 | 39 | 34
+Gravel, fine | - | - | 11,000 | 1.76 | - | 34
+Gravel, medium | - | - | 6,700 | 1.85 | - | 31.9
+Gravel, coarse | - | - | 3,700 | 1.93 | - | 28.3
+
+## D36: Wind-laid deposits
+Loess | 2 | - | - | 1.45 | 49 | 46
+Eolian sand | 500 | - | - | 1.58 | 45 | 38
+Tuff | 4 | 5 | - | 1.48 | 41 | -
+
+## D37: Ice-laid deposits
+Till, clay | 0.002 | - | - | - | - | -
+Till, silt | 0.06 | - | - | 1.78 | 34 | -
+Till, sand | 24 | - | 12 | 1.88 | 31 | -
+Till, gravel | - | - | 730 | 1.91 | - | 26
+Washed drift, silt | 5 | - | - | 1.38 | 49 | -
+Washed drift, sand | 340 | - | 940 | 1.55 | 44 | 36
+Washed drift, gravel | - | - | 5,000 | 1.60 | 39 | 41
+
+## D37: Chemical and organic deposits
+Limestone | 23 | 44 | - | 1.94 | 30 | -
+Dolomite | 0.03 | - | - | 2.02 | 26 | -
+Peat | 140 | - | - | 0.13 | 92 | -
+
+## D37: Igneous rocks
+Weathered granite | 35 | - | - | 1.50 | 45 | -
+Weathered gabbro | 4 | - | - | 1.73 | 43 | -
+Basalt | 0.2 | - | - | 2.53 | 17 | -
+
+## D37: Metamorphic rocks
+Schist | 4 | - | - | 1.76 | 38 | -
+Slate | 0.0002 | - | - | - | - | -

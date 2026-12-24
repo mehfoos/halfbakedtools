@@ -134,6 +134,9 @@ export const USES: Record<string, Body[]> = {
   "stefan-boltzmann-law": [{ e: "emissivity" }],
   "net-radiated-power": [{ e: "emissivity" }],
   "radiation-between-plates": [{ epsilon_1: "emissivity" }, { epsilon_2: "emissivity" }],
+  // water in the ground
+  "darcys-law": [{ K: "hydraulic-conductivity" }],
+  "well-flow-unconfined": [{ K: "hydraulic-conductivity" }],
   // gases
   "heat-constant-volume": [{ C_V: "molar-cv" }],
   "internal-energy-change-ideal-gas": [{ C_V: "molar-cv" }],
