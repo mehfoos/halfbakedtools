@@ -1,5 +1,6 @@
 // Tests of the pure parts: formats, sliders, geometry, size search and removing photo details.
 import { test } from "node:test";
+import { crc32 } from "node:zlib";
 import assert from "node:assert/strict";
 import { FORMATS, detect, outName, WRITABLE, formatById } from "./formats.ts";
 import { tone, applyAdjust, NO_ADJUST, LUMA, type Adjust } from "./adjust.ts";
@@ -229,4 +230,26 @@ test("remove details: PNG and WebP leave out unknown blocks and data after the e
   const w = stripWebp(Uint8Array.from([...webp([...vp8, ...ck("prVt", name)]), ...ck("VP8 ", name)]));
   assert.deepEqual([...w.out], webp(vp8)); assert.match(w.note, /after the picture/);
   assert.throws(() => stripWebp(Uint8Array.from(webp(ck("EXIF", [1])))), /damaged/);
+});
+
+test("remove details: a sideways PNG or WebP keeps its rotation, and nothing else from its Exif block", () => {
+  const u32 = (n: number) => [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255], name = codes("Jane Secret");
+  const only = (v: number) => [...orientationApp1(v).subarray(10)];
+  // Little-endian Exif: rotation, then an author stored after the entries.
+  const exif = (v: number) => [0x49, 0x49, 42, 0, 8, 0, 0, 0, 2, 0, 0x12, 1, 3, 0, 1, 0, 0, 0, v, 0, 0, 0, 0x3b, 1, 2, 0, 11, 0, 0, 0, 38, 0, 0, 0, 0, 0, 0, 0, ...name];
+  const png = (t: string, d: number[], crc: number) => [...u32(d.length), ...codes(t), ...d, ...u32(crc)];
+  const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], start = [...sig, ...png("IHDR", [1], 0)], end = [...png("IDAT", [5], 0), ...png("IEND", [], 0)];
+  const ck = (t: string, d: number[]) => [...codes(t), d.length, 0, 0, 0, ...d, ...(d.length & 1 ? [0] : [])];
+  const webp = (body: number[]) => [...codes("RIFF"), body.length + 4, 0, 0, 0, ...codes("WEBP"), ...body], vp8x = (f: number) => ck("VP8X", [f, 0, 0, 0, 1, 0, 0, 1, 0, 0]), vp8 = ck("VP8 ", [1, 2]);
+  for (let v = 1; v <= 8; v++) {
+    const p = stripPng(Uint8Array.from([...start, ...png("eXIf", exif(v), 0), ...end])).out;
+    const body = [...codes("eXIf"), ...only(v)];
+    assert.deepEqual([...p], v === 1 ? [...start, ...end] : [...start, ...u32(26), ...body, ...u32(crc32(Uint8Array.from(body))), ...end]);
+    assert.deepEqual([...stripPng(p).out], [...p], "a second pass changes nothing");
+    for (const before of [[], codes("Exif\0\0")]) {
+      const w = stripWebp(Uint8Array.from(webp([...vp8x(0x08), ...vp8, ...ck("EXIF", [...before, ...exif(v)])]))).out;
+      assert.deepEqual([...w], webp(v === 1 ? [...vp8x(0), ...vp8] : [...vp8x(0x08), ...vp8, ...ck("EXIF", only(v))]));
+      assert.deepEqual([...stripWebp(w).out], [...w], "a second pass changes nothing");
+    }
+  }
 });

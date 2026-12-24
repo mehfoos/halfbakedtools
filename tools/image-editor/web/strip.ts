@@ -51,8 +51,11 @@ const latin1 = (b: Uint8Array) => new TextDecoder("latin1").decode(b);
 
 /** The orientation value (1-8) in an APP1 Exif payload ("Exif\0\0" + TIFF), or null. */
 export function exifOrientation(p: Uint8Array): number | null {
-  if (String.fromCharCode(...p.subarray(0, 4)) !== "Exif") return null;
-  const t = p.subarray(6), le = t[0] === 0x49;
+  return ascii(p, 0, 4) === "Exif" ? tiffOrientation(p.subarray(6)) : null;
+}
+/** The same from the TIFF block itself, as PNG and WebP store it. */
+function tiffOrientation(t: Uint8Array): number | null {
+  const le = t[0] === 0x49;
   const u16 = (o: number) => (le ? t[o] | (t[o + 1] << 8) : (t[o] << 8) | t[o + 1]);
   const u32 = (o: number) => (le ? (t[o] | (t[o + 1] << 8) | (t[o + 2] << 16)) + t[o + 3] * 2 ** 24 : t[o] * 2 ** 24 + ((t[o + 1] << 16) | (t[o + 2] << 8) | t[o + 3]));
   const ifd = u32(4);
@@ -66,17 +69,19 @@ export function exifOrientation(p: Uint8Array): number | null {
   return null;
 }
 
-/** An APP1 segment holding only the orientation tag (TIFF 6.0 layout, big-endian, one entry). */
+/** An Exif block holding only the orientation tag (TIFF 6.0 layout, big-endian, one entry). */
+const orientationTiff = (v: number) => [0x4d, 0x4d, 0, 42, 0, 0, 0, 8, 0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, v, 0, 0, 0, 0, 0, 0];
+/** The same as a JPEG APP1 segment. */
 export function orientationApp1(v: number): Uint8Array {
-  const tiff = [0x4d, 0x4d, 0, 42, 0, 0, 0, 8, 0, 1, 0x01, 0x12, 0, 3, 0, 0, 0, 1, 0, v, 0, 0, 0, 0, 0, 0];
-  const payload = [0x45, 0x78, 0x69, 0x66, 0, 0, ...tiff];
+  const payload = [0x45, 0x78, 0x69, 0x66, 0, 0, ...orientationTiff(v)];
   const len = payload.length + 2;
   return Uint8Array.from([0xff, 0xe1, len >> 8, len & 0xff, ...payload]);
 }
 
 // PNG chunks that draw the picture or change how it looks (PNG specification, third edition).
 const PNG_KEEP = ["IHDR", "PLTE", "IDAT", "IEND", "tRNS", "cHRM", "gAMA", "iCCP", "sBIT", "sRGB", "cICP", "mDCV", "cLLI", "bKGD", "hIST", "pHYs", "sPLT", "acTL", "fcTL", "fdAT"];
-/** PNG: keeps only those chunks, unchanged. Text, Exif, time and unknown chunks, and data after the end, are left out. */
+/** PNG: keeps only those chunks, unchanged. Text, Exif, time and unknown chunks, and data after the end, are left out,
+ *  except that a rotation note other than "upright" is written back alone, in the same place. */
 export function stripPng(b: Uint8Array): Stripped {
   const parts: Uint8Array[] = [b.subarray(0, 8)];
   let i = 8;
@@ -84,27 +89,43 @@ export function stripPng(b: Uint8Array): Stripped {
     const len = ((b[i] << 24) >>> 0) + ((b[i + 1] << 16) | (b[i + 2] << 8) | b[i + 3]);
     const type = ascii(b, i + 4, i + 8), end = i + 12 + len;
     if (PNG_KEEP.includes(type)) parts.push(b.subarray(i, end));
+    else if (type === "eXIf") { const o = tiffOrientation(b.subarray(i + 8, i + 8 + len)); if (o && o !== 1) parts.push(pngChunk("eXIf", orientationTiff(o))); }
     i = end;
     if (type === "IEND") break;
   }
   return { out: concat(parts), note: i < b.length ? "extra data after the picture removed" : "" };
 }
 
+/** A PNG chunk: length, type, data and the checksum (CRC-32) of the type and data. */
+function pngChunk(type: string, data: number[]): Uint8Array {
+  const body = [...type].map((c) => c.charCodeAt(0)).concat(data);
+  let c = 0xffffffff;
+  for (const x of body) { c ^= x; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; }
+  const u32 = (n: number) => [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
+  return Uint8Array.from([...u32(data.length), ...body, ...u32((c ^ 0xffffffff) >>> 0)]);
+}
+
 // WebP chunks that draw the picture (RFC 9649).
 const WEBP_KEEP = ["VP8 ", "VP8L", "ALPH", "ANIM", "ANMF", "ICCP"];
 /** WebP: keeps only those chunks, unchanged, and clears the Exif and XMP flags in the VP8X header. Unknown chunks and
- *  data after the end the file's header gives are left out. */
+ *  data after the end the file's header gives are left out. A rotation note other than "upright" is written back alone. */
 export function stripWebp(b: Uint8Array): Stripped {
   const parts: Uint8Array[] = [], u32 = (o: number) => (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0;
   const total = Math.min(b.length, 8 + u32(4));
-  let i = 12, picture = false;
+  let i = 12, picture = false, head: Uint8Array | null = null, orientation = 1;
   while (i + 8 <= total) {
     const type = ascii(b, i, i + 4), len = u32(i + 4), end = i + 8 + len + (len & 1);
-    if (type === "VP8X") { const c = b.slice(i, end); c[8] &= ~(0x08 | 0x04); parts.push(c); }   // Exif and XMP flags
+    if (type === "VP8X") { const c = b.slice(i, end); c[8] &= ~(0x08 | 0x04); parts.push(c); head = c; }   // Exif and XMP flags
     else if (WEBP_KEEP.includes(type)) { parts.push(b.subarray(i, end)); picture ||= type !== "ICCP" && type !== "ANIM"; }
+    else if (type === "EXIF") { const d = b.subarray(i + 8, i + 8 + len); orientation = exifOrientation(d) ?? tiffOrientation(d) ?? orientation; }
     i = end;
   }
   if (!picture) throw new Error("This WebP file is damaged.");
+  if (head && orientation !== 1) {
+    const t = orientationTiff(orientation);
+    head[8] |= 0x08;                                                        // the header says there is an Exif chunk
+    parts.push(Uint8Array.from([0x45, 0x58, 0x49, 0x46, t.length, 0, 0, 0, ...t]));
+  }
   const body = concat(parts), out = new Uint8Array(12 + body.length);
   out.set(b.subarray(0, 12)); out.set(body, 12);
   const riff = out.length - 8;

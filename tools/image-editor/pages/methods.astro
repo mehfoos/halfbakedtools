@@ -219,10 +219,10 @@ const SOURCES = [
   block (camera, place, date), Photoshop/IPTC data, comments, all other application blocks, and everything after the end
   of the picture: a motion photo's video, or a second picture (such as a depth or HDR layer), which can hold a place and
   names of its own. Without its HDR layer a photo looks as it does on an ordinary screen; the page says when this
-  happens. If the photo was taken sideways, a minimal Exif block holding only the rotation is written back, so it still
-  shows the right way up. PNG: removes text, Exif, time and unknown chunks <Fragment set:html={cite("png3")} />, and
+  happens. PNG: removes text, Exif, time and unknown chunks <Fragment set:html={cite("png3")} />, and
   data after the end. WebP: removes the EXIF, XMP and unknown chunks and their flags <Fragment set:html={cite("webp")} />,
-  and data after the end. In
+  and data after the end. If the photo was taken sideways, a minimal Exif block
+  holding only the rotation is written back in all three, so it still shows the right way up. In
   all three the picture data is copied unchanged. Other formats are saved again in the same format, which can change
   the picture slightly. Saving from Edit, Compress, Convert or Resize also leaves these details out.</p>
 
@@ -258,5 +258,5 @@ const SOURCES = [
   <p class="small">HEIC pictures use the HEVC video format, which is covered by patents; opening them uses libde265.</p>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>24 December 2026:</strong> Remove photo details now also removes data stored after the end of the picture (a motion photo's video, a second picture with its own place and names) and unknown blocks. Before this, a cleaned JPEG could still hold them: clean such photos again.</li><li><strong>22 December 2026:</strong> heavy work runs in the background, so the page no longer freezes while large pictures are edited, opened or saved. Results are unchanged.</li><li><strong>18 December 2026:</strong> animated GIF and WebP kept when editing; motion blur; double exposure. Retouch (heal, brush, point, background blur); more text options; text can be moved again; .cube tables read as their specification says.</li><li><strong>13 December 2026:</strong> first version; later the same day: filters, colour looks, curves, colour bands, black and white, details, perspective, drawing, frame and white balance pick.</li></ul>
+  <ul class="prose small"><li><strong>24 December 2026:</strong> Remove photo details keeps the rotation note of PNG and WebP pictures. Before this, a cleaned PNG could show sideways, and a WebP could in programs that read the note (Chrome doesn't, for WebP). It now also removes data stored after the end of the picture (a motion photo's video, a second picture with its own place and names) and unknown blocks. Before this, a cleaned JPEG could still hold them: clean such photos again.</li><li><strong>22 December 2026:</strong> heavy work runs in the background, so the page no longer freezes while large pictures are edited, opened or saved. Results are unchanged.</li><li><strong>18 December 2026:</strong> animated GIF and WebP kept when editing; motion blur; double exposure. Retouch (heal, brush, point, background blur); more text options; text can be moved again; .cube tables read as their specification says.</li><li><strong>13 December 2026:</strong> first version; later the same day: filters, colour looks, curves, colour bands, black and white, details, perspective, drawing, frame and white balance pick.</li></ul>
 </ToolLayout>
