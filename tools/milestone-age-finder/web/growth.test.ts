@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { REFS, ageFromYearsMonths, ageFromDates, pickRow, place, rowLines, lmsZ, lmsValue, normalCdf, curves, farOff, lineLabel, monthsLabel, readNumber, withWho, bmiOf, middleLine } from "./growth.ts";
+import { REFS, ageFromYearsMonths, ageFromDates, pickRow, place, rowLines, lmsZ, lmsValue, normalCdf, curves, farOff, lineLabel, monthsLabel, readNumber, withWho, bmiOf, middleLine, nearStep } from "./growth.ts";
 import type { GrowthData, RefId, Sex, Measure, Segment } from "./growth.ts";
 
 const data = JSON.parse(readFileSync(new URL("../data/growth.json", import.meta.url), "utf8")) as GrowthData;
@@ -307,4 +307,17 @@ test("the steps the page describes in words are the ones in the tables", () => {
   near(who("girls", "height", 4) - m("uk", "girls", "height", 48), 1.2, 0.05);
   near(m("uk", "boys", "head", 48) - who("boys", "head", 4), 2.0, 0.05);
   near(m("uk", "girls", "head", 48) - who("girls", "head", 4), 1.8, 0.05);
+});
+
+test("United Kingdom at 4: the changes the card describes are the ones in the tables", () => {
+  const all = withWho(data), at4 = (id: RefId, s: Sex, k: Measure) => pickRow(all.refs[id][s][k], at(4))!;
+  const mid = (id: RefId, s: Sex, k: Measure) => middleLine(rowLines(at4(id, s, k)))!.value;
+  near(mid("uk", "boys", "weight") - mid("who", "boys", "weight"), 0.2, 0.05);
+  near(mid("uk", "girls", "weight") - mid("who", "girls", "weight"), 0.1, 0.05);
+  for (const s of ["boys", "girls"] as Sex[]) near(mid("uk", s, "bmi") - mid("who", s, "bmi"), 0.4, 0.05);
+  assert.equal(Math.round(place(at4("uk", "boys", "head"), mid("who", "boys", "head")).pct!), 9);
+  assert.equal(Math.round(place(at4("uk", "girls", "head"), mid("who", "girls", "head")).pct!), 7);
+  for (const m of [36, 47, 48, 59]) assert.match(nearStep("uk", "head", m), /2\.0 cm larger/);
+  for (const m of [35, 60]) assert.equal(nearStep("uk", "head", m), "");
+  assert.equal(nearStep("who", "head", 48), "");
 });
