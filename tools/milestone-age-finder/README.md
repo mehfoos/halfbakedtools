@@ -11,7 +11,7 @@ child's height, weight, body mass index and head size in published growth refere
 - **Height and weight page, live since 24 Dec 2026 (PR 53, on the owner's word).** `pages/growth.astro`,
   `web/growth.ts` (row choice, LMS), `web/growth-charts.ts` (drawing), `web/growth-ui.ts` (page),
   `data/growth.json` built by `pipeline/build_growth.py FOLDER_OF_COPIES` (needs `pdftotext`). References: WHO, China,
-  India, US, Japan (survey team's L, M, S by month to 6 years 5 months, then averages), South Korea. India under 5, South
+  India, US, Japan (survey team's L, M, S by month to 6 years 5 months, then averages), South Korea, UK. India under 5, the UK under 4, South
   Korea under 3 and the US under 2 use WHO's standards, so `withWho()` gives them WHO's table there. Independently checked 24 Dec (no wrong figure); its points G1 to G20
   are applied. Japan's young children were read a second time (J1 to J8) and the row choice corrected; the new monthly
   tables are checked by script only. **Added 24 Dec (PR 56, on the owner's word): body mass index, head size,
@@ -22,7 +22,8 @@ child's height, weight, body mass index and head size in published growth refere
   come out (due end of December 2027). Not found: Indonesia's tables (the
   sites don't open), any Pakistani ministry statement on growth figures; Hong Kong has curves only.
   Terms to know: WHO's data may not be used to promote a business, South Korea's not commercially; the Chinese and
-  Indian tables print no reuse terms. Saudi Arabia (CC BY-NC-ND), Brazil and Mexico (single studies), RCPCH/UK90 (permission) and Germany are left out.
+  Indian tables print no reuse terms. Saudi Arabia (CC BY-NC-ND), Brazil and Mexico (single studies) and Germany are left out. The UK data's notes allow free use with the source named, but not profit from supplying it or promoting other products.
+  **United Kingdom added (24 Dec, evening):** WHO's from 2 weeks to 4 years, British 1990 from 4 to 20; "needs permission" was wrong. The notes at the 5 year step now say why it is there (WHO's paper, the Indian Academy's own chart). Next for India: the Indian Council of Medical Research's standards (birth to 2, then 2 to 18).
 - **Two topics from the French child health record, 24 Dec 2026 (owner saw the preview and chose
   "Check first, then merge"):** holding the head up (8 rows) and following simple instructions (8 rows), birth to
   2 years. The owner asked for anything new and important in the record. Past age 8 it has nothing the tool lacks.

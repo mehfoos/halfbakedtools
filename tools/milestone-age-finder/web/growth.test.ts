@@ -279,3 +279,32 @@ test("United States head size: WHO's under 2, CDC's own from 2 to under 3", () =
   near(rowLines(on(2, 11)!)[3].value, 49.65422952, 0.001); // hcageinf, boys, 35.5 months, P50
   assert.equal(on(3, 0), null);
 });
+
+test("United Kingdom: WHO's from 2 weeks to 4 years, then the British 1990 reference", () => {
+  const all = withWho(data), days = (n: number) => ({ days: n, months: 0, years: 0 });
+  assert.equal(pickRow(all.refs.uk.boys.weight, days(13)), null); // no centiles between birth and 2 weeks, say its notes
+  assert.equal(pickRow(all.refs.uk.boys.weight, days(14))!.seg.whos, true);
+  // WHO's own row for the day: the first days are taken off without moving the others.
+  assert.deepEqual(rowLines(pickRow(all.refs.uk.girls.height, at(3, 11))!), rowLines(pickRow(all.refs.who.girls.height, at(3, 11))!));
+  // UK_WHO_0_20_preterm.csv, British1990: 4 years, boys' height M 102.49; 20 years, girls' weight M 58.104.
+  const four = pickRow(all.refs.uk.boys.height, at(4))!;
+  assert.equal(four.seg.whos, undefined);
+  near(middleLine(rowLines(four))!.value, 102.49, 0.0001);
+  near(line("uk", "girls", "weight", 20, 0, "P50"), 58.104, 0.0001);
+  assert.equal(row("uk", "girls", "weight", 20, 1), null);
+  assert.ok(row("uk", "boys", "head", 18));
+  assert.equal(row("uk", "girls", "head", 17, 1), null);
+});
+
+test("the steps the page describes in words are the ones in the tables", () => {
+  const all = withWho(data), m = (id: RefId, s: Sex, k: Measure, mo: number) => middleLine(rowLines(pickRow(all.refs[id][s][k], at(Math.floor(mo / 12), mo % 12))!))!.value;
+  const who = (s: Sex, k: Measure, y: number) => m("who", s, k, y * 12);
+  near(who("boys", "height", 5) - m("india", "boys", "height", 60), 1.1, 0.05);
+  near(who("boys", "weight", 5) - m("india", "boys", "weight", 60), 1.2, 0.05);
+  near(who("girls", "height", 5) - m("india", "girls", "height", 60), 1.9, 0.05);
+  near(who("girls", "weight", 5) - m("india", "girls", "weight", 60), 1.8, 0.05);
+  near(who("boys", "height", 4) - m("uk", "boys", "height", 48), 0.8, 0.05);
+  near(who("girls", "height", 4) - m("uk", "girls", "height", 48), 1.2, 0.05);
+  near(m("uk", "boys", "head", 48) - who("boys", "head", 4), 2.0, 0.05);
+  near(m("uk", "girls", "head", 48) - who("girls", "head", 4), 1.8, 0.05);
+});

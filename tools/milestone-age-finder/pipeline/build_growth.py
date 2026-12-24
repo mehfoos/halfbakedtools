@@ -14,6 +14,7 @@ Format of a segment (one table of one source): kind "lms" (L, M, S), "lines" (va
 a country's own file. "birthOnly": the birth row is for the day of birth only. "stand": rows from this age are standing height, so not used before it. "ages" are in
 that unit ("midmonth" and "nearest" in months).
 """
+import csv
 import hashlib
 import json
 import math
@@ -129,6 +130,19 @@ def cdc(sex, name, extra=(), last=240):
             out.append((a, l, m, s))
     assert [r[0] for r in out] == [i + 0.5 for i in range(24, last)]
     return lms("midmonth", out)
+
+
+# United Kingdom: the British 1990 reference from 4 years, by month. Before that the file repeats WHO's standard, so those rows are left out.
+def uk(sex):
+    rows = list(csv.reader(path("rcpch_uk-who-0-20-preterm.csv").read_text("utf-8-sig").splitlines()))
+    own = [d for d in (dict(zip(rows[0], r)) for r in rows[1:]) if d["Chart"] == "British1990" and float(d["Years"]) >= 4]
+    assert len(own) == 193 and all(abs(float(d["Years"]) * 12 - 48 - i) < 0.01 for i, d in enumerate(own))
+    out = {}
+    for key, col, to in (("height", "Height", 240), ("weight", "Weight", 240), ("bmi", "BMI", 240), ("head", "OFC", 216 if sex == "Male" else 204)):
+        seg = [(48 + i, *(float(d[f"{col}{sex}{x}"]) for x in "LMS")) for i, d in enumerate(own) if d[f"{col}{sex}M"]]
+        assert [r[0] for r in seg] == list(range(48, to + 1)), (key, seg[-1])
+        out[key] = [lms("nearest", seg) | {"to": to}]
+    return out
 
 
 # Korea: its own reference from 36 months; before that the file repeats WHO's standard, so those rows are left out.
@@ -367,6 +381,7 @@ def main():
     refs["japan"] = {s: {k: [*young[s][k], *([d[k]] if k in d else [])] for k in young[s]} for s, d in japan().items()}
     refs["korea"] = {sex: {"height": korea(1, c), "weight": korea(2, c), "bmi": korea(3, c, 24), "head": korea(7, c, 0, 72)} for sex, c in (("boys", "1"), ("girls", "2"))}
     refs["thailand"] = thailand()
+    refs["uk"] = {"boys": uk("Male"), "girls": uk("Female")}
     (TOOL / "data" / "growth-england.json").write_text(json.dumps(england(), ensure_ascii=False, indent=1) + "\n", "utf8")
     out = TOOL / "data" / "growth.json"
     out.parent.mkdir(exist_ok=True)

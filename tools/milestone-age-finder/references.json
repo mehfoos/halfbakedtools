@@ -1772,6 +1772,116 @@
       ]
     },
     {
+      "id": "iap-charts-0-18",
+      "pre": "B. J. Parekh and V. Khadilkar,",
+      "title": "Pediatrician-friendly IAP growth charts for children aged 0–18 years",
+      "style": "quoted",
+      "post": "<i>Indian Pediatr.</i>, vol. 57, no. 11, pp. 997–998, Nov. 2020.",
+      "url": "https://indianpediatrics.net/nov2020/nov-997-998.htm",
+      "licence": "No reuse licence stated",
+      "usedFor": "The small step left at 5 years on the Academy's chart that joins WHO's figures and its own",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "iap2020_charts-0-18-years.html",
+          "sha256": "1d61e0da1ff2f902fe63029671c2a5e09f5bf087d1896b171980d7a0181d1ca7"
+        }
+      ]
+    },
+    {
+      "id": "icmr-unnati-2026",
+      "pre": "Indian Council of Medical Research,",
+      "title": "Invitation for expressions of interest: UNNATI phase 2",
+      "style": "quoted",
+      "post": "1 July 2026.",
+      "url": "https://www.icmr.gov.in/icmrobject/uploads/Call/1782819333_eoiunnatiphase2.pdf",
+      "licence": "No reuse licence stated",
+      "usedFor": "Indian growth standards being prepared, birth to 2 and 2 to 18 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "icmr2026_unnati-phase-2-call.pdf",
+          "sha256": "c36edce651738684db3b8c1773a17bb0607336ec8f0cc162233e08671590ca3a"
+        }
+      ]
+    },
+    {
+      "id": "india-nfhs-cnns-2024",
+      "pre": "R. Majumder, A. V. Kurpad, H. S. Sachdev, T. Thomas, and S. Ghosh,",
+      "title": "Anthropometric growth reference for Indian children and adolescents",
+      "style": "quoted",
+      "post": "<i>Indian Pediatr.</i>, vol. 61, pp. 425 ff., May 2024.",
+      "url": "https://www.indianpediatrics.net/may2024/425.pdf",
+      "licence": "No reuse licence stated",
+      "usedFor": "Named as a single study not used",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "india2024_growth-reference-nfhs-cnns.pdf",
+          "sha256": "8835d3e6d7cfc8c63697b53d17fb976750718b23da1f66d27eb2ecc8d81dc937"
+        }
+      ]
+    },
+    {
+      "id": "rcpch-uk-who-data",
+      "pre": "C. M. Wright and T. J. Cole, for the Royal College of Paediatrics and Child Health,",
+      "title": "UK-WHO chart source data",
+      "style": "quoted",
+      "post": "7 Feb. 2011, with its data files. The British 1990 reference is copyright of the Royal College.",
+      "url": "https://github.com/rcpch/growth-references/tree/main/uk-who",
+      "licence": "Free use with the source acknowledged; no rights claimed over it, no profit from supplying it, no restricting others, no advertising or promoting other products",
+      "usedFor": "United Kingdom from 4 to 20 years, and which figures the UK uses at which ages",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "rcpch2011_uk-who-data-notes.pdf",
+          "sha256": "25eca3c6ad5806f3870a99a6b5a35f3840d008cea03eb75a03e6bbb0739d5fdb"
+        },
+        {
+          "file": "rcpch_uk-who-0-20-preterm.csv",
+          "sha256": "8ee491db4bf46cc19847e57736ac2f2a41c4ef06dadf67b0199fe392d1679dd2"
+        },
+        {
+          "file": "rcpch_uk-who-term.xls",
+          "sha256": "814d99ed80bf971f69dc2025857fe32e24ce130536242f6ba932101c2d39fa41"
+        }
+      ]
+    },
+    {
+      "id": "rcpch-growth-references",
+      "pre": "Royal College of Paediatrics and Child Health,",
+      "title": "Growth references",
+      "style": "quoted",
+      "post": "Documentation of its Digital Growth Charts.",
+      "url": "https://github.com/rcpch/digital-growth-charts-documentation/blob/live/docs/clinician/growth-references.md",
+      "licence": "Copyright of the Royal College; facts taken only",
+      "usedFor": "Which figures the UK uses at which ages",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "rcpch_growth-references.md",
+          "sha256": "2de8547d5561e2ba9cfce397510550f6e84285d283b79b8ece8399b0df85f454"
+        }
+      ]
+    },
+    {
+      "id": "sacn-who-2007",
+      "pre": "Scientific Advisory Committee on Nutrition and Royal College of Paediatrics and Child Health,",
+      "title": "Application of WHO growth standards in the UK",
+      "style": "quoted",
+      "post": "Aug. 2007.",
+      "url": "https://assets.publishing.service.gov.uk/media/5a75ac06e5274a545822d524/SACN_RCPCH_Application_of_WHO_Growth_Standards.pdf",
+      "licence": "Crown copyright 2008; facts taken only",
+      "usedFor": "What the British 1990 reference was built from",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "sacn2007_who-growth-standards-uk.pdf",
+          "sha256": "c4f18b34f193e24cb8e918226becc8db5d024e3a230eca7e767827b5aff47932"
+        }
+      ]
+    },
+    {
       "id": "cdc-growth-2000",
       "pre": "Centers for Disease Control and Prevention (CDC), National Center for Health Statistics,",
       "title": "Growth charts: percentile data files with LMS values",

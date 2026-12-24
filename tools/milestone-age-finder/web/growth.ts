@@ -18,34 +18,41 @@ export type LmsSegment = Common & { kind: "lms"; L: number[]; M: number[]; S: nu
 export type LinesSegment = Common & { kind: "lines"; names: string[]; values: number[][] };
 export type MeanSegment = Common & { kind: "mean"; values: number[] };
 export type Segment = LmsSegment | LinesSegment | MeanSegment;
-export type RefId = "who" | "china" | "india" | "us" | "japan" | "korea" | "thailand";
+export type RefId = "who" | "china" | "india" | "us" | "japan" | "korea" | "thailand" | "uk";
 export type GrowthData = { refs: Record<RefId, Record<Sex, Partial<Record<Measure, Segment[]>>>> };
 
 /** The references, WHO first, then by the size of the country's population. */
-export const REFS: { id: RefId; name: string; short: string; source: string; ages: string; who: string; cite: string[]; whoUnder?: number; whoFor?: Measure[] }[] = [
+export const REFS: { id: RefId; name: string; short: string; source: string; ages: string; who: string; cite: string[]; /** WHO's standards are used under this many months. */ whoUnder?: number; /** ...and from this many days. */ whoFromDay?: number; whoFor?: Measure[]; /** Added to the note on the chart where the two meet. */ step?: string }[] = [
   { id: "who", name: "WHO, international", short: "WHO", source: "World Health Organization", ages: "Height and body mass index: birth to 19 years. Weight: birth to 10 years. Head size: birth to 5 years",
     who: "Under 5: children in six countries, growing in conditions meant to support healthy growth. From 5: mostly children measured in the United States for a 1977 reference, joined to the under-5 figures.", cite: ["who-growth-0-5", "who-growth-5-19", "cdc-charts-what-to-know", "who-2007-paper"] },
   { id: "china", name: "China", short: "China", source: "National Health Commission", ages: "Height: birth to 18 years. Weight and body mass index: birth to under 7 years. Head size: birth to 3 years",
     who: "The two standards do not say which children were measured. For heights under 3, the Commission's 2025 guide to assessing how young children are fed prints figures that match WHO's, not these.", cite: ["nhc-growth-under-7", "nhc-height-7-18", "nhc-feeding-guide-2025"] },
   { id: "india", name: "India", short: "India", source: "Indian Academy of Pediatrics", ages: "Height, weight and body mass index: WHO's standards under 5, its own charts from 5 to 18 years. Head size: WHO's to 5 years", whoUnder: 60, whoFor: ["height", "weight", "bmi", "head"],
-    who: "From 5: 33,148 children from upper and middle socioeconomic classes in 14 cities, after leaving out those heavy for their height. Under 5 the Academy recommends WHO's standards.", cite: ["iap-growth-5-18", "who-growth-0-5"] },
+    who: "From 5: 33,148 children from upper and middle socioeconomic classes in 14 cities, after leaving out those heavy for their height. Under 5 the Academy recommends WHO's standards. Indian growth standards from birth to 18 are being prepared by the Indian Council of Medical Research; none is published yet.", cite: ["iap-growth-5-18", "who-growth-0-5", "icmr-unnati-2026"],
+    step: "At 5 the Academy's median is 1.1 cm and 1.2 kg lower than WHO's for boys, and 1.9 cm and 1.8 kg lower for girls. The Academy's own chart from birth to 18, which joins the two, also shows a small step there." },
   { id: "us", name: "United States", short: "US", source: "Centers for Disease Control and Prevention (CDC)", ages: "Height and weight: WHO's standards under 2, its own charts from 2 to 20 years. Body mass index: 2 to 20 years. Head size: WHO's under 2, its own chart from 2 to under 3", whoUnder: 24, whoFor: ["height", "weight", "head"],
     who: "From 2: for most children, national surveys from 1963 to 1980. Under 2 CDC recommends WHO's standards.", cite: ["cdc-growth-2000", "cdc-charts-what-to-know", "cdc-who-under-2", "who-growth-0-5"] },
   { id: "japan", name: "Japan", short: "Japan", source: "Children and Families Agency's survey; from 6 years 6 months, Ministry of Education (MEXT)", ages: "Height and weight: birth to 6 years 5 months, then averages only to 17 years. Head size: birth to 3 years",
     who: "To 6 years 5 months: a national survey in 2023 of 6,892 young children, and 4,302 more in a hospital survey used for the first weeks. After that: children in schools, 2024 school year.", cite: ["cfa-infant-growth-2023", "mhlw-infant-curves-2025", "mext-school-health-2024"] },
   { id: "thailand", name: "Thailand", short: "Thailand", source: "Department of Health, Ministry of Public Health", ages: "Height and weight: WHO's standards under 5, its own tables from 6 to 19 years. No body mass index", whoUnder: 60, whoFor: ["height", "weight"],
     who: "From 6: a survey of 46,587 healthy children and teenagers aged 4 and a half to 19, in the main towns of 16 provinces, November 2015 to July 2019, joined to WHO's standards at 5 years. Children whose parents did manual work or had no job, and children with clear obesity, were left out. Thailand has used WHO's standards under 5 since 2015. The manual prints no table for 5 year olds.", cite: ["thmoph-growth-6-19", "who-growth-0-5"] },
+  { id: "uk", name: "United Kingdom", short: "UK", source: "Royal College of Paediatrics and Child Health (RCPCH)", ages: "Height, weight and body mass index: WHO's standards from 2 weeks to 4 years, then the British 1990 reference to 20 years. Head size: the same, to 18 years for boys and 17 for girls", whoUnder: 48, whoFromDay: 14, whoFor: ["height", "weight", "bmi", "head"],
+    who: "From 4: the British 1990 reference, built from 17 sets of British measurements. Under 4 the UK uses WHO's standards. UK charts print other lines: the 0.4th, 2nd, 9th, 25th, 50th, 75th, 91st, 98th and 99.6th centiles.", cite: ["rcpch-uk-who-data", "rcpch-growth-references", "sacn-who-2007", "who-growth-0-5"] },
   { id: "korea", name: "South Korea", short: "South Korea", source: "Korea Disease Control and Prevention Agency", ages: "Height, weight and body mass index: WHO's standards under 3 (body mass index from 2), its own charts from 3 to 18 years. Head size: WHO's under 3, its own to 6 years", whoUnder: 36, whoFor: ["height", "weight", "head"],
     who: "National body measurement surveys of 1997 and 2005. Under 3, Korea uses WHO's standards. New charts are due at the end of December 2027.", cite: ["kdca-growth-2017", "kdca-growth-intro", "who-growth-0-5", "kdca-charts-2027"] },
 ];
 
+/** WHO's daily table without its first days. */
+const from = (seg: Segment, day: number): Segment =>
+  !day || seg.kind !== "lms" ? seg : { ...seg, ages: seg.ages.slice(day), L: seg.L.slice(day), M: seg.M.slice(day), S: seg.S.slice(day) };
+
 /** Gives each country that uses WHO's standards for its youngest children WHO's own table at those ages. */
 export function withWho(data: GrowthData): GrowthData {
   const refs = { ...data.refs };
-  for (const { id, whoUnder, whoFor } of REFS) {
+  for (const { id, whoUnder, whoFor, whoFromDay = 0 } of REFS) {
     if (!whoUnder || !whoFor) continue;
     const add = (sex: Sex) => ({ ...data.refs[id][sex], ...Object.fromEntries(whoFor.map((k) =>
-      [k, [{ ...refs.who[sex][k]![0], before: whoUnder, whos: true as const }, ...(data.refs[id][sex][k] ?? [])]])) });
+      [k, [{ ...from(refs.who[sex][k]![0], whoFromDay), before: whoUnder, whos: true as const }, ...(data.refs[id][sex][k] ?? [])]])) });
     refs[id] = { boys: add("boys"), girls: add("girls") };
   }
   return { ...data, refs };
