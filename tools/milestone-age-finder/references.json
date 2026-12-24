@@ -6,10 +6,10 @@
       "pre": "Health Promotion Board,",
       "title": "Health Booklet",
       "style": "italic",
-      "post": "Singapore's child health booklet, linked from HealthHub's Child Health Booklet page. Developmental checklists, printed pp. 11, 12, 16, 17, 21, 22, 26, 27, 31–33 and 37–39 (parents' concerns boxes on pp. 16, 21 and 26); what the ages mean, PDF p. 2. No date in the text; the file's properties say Dec. 2025.",
+      "post": "Singapore's child health booklet, linked from HealthHub's Child Health Booklet page. Questions for parents at the 3 or 4 month visit, printed p. 5. Developmental checklists, printed pp. 11, 12, 16, 17, 21, 22, 26, 27, 31–33 and 37–39 (parents' concerns boxes on pp. 16, 21 and 26); what the ages mean, PDF p. 2. No date in the text; the file's properties say Dec. 2025.",
       "url": "https://www.healthhub.sg/programmes/parent-hub/child-health-booklet",
       "licence": "Not yet checked",
-      "usedFor": "Singapore's 90% ages and its general line on milestones not achieved; its speech items and its parents' concerns lines; added 22 Dec 2026: rolling over",
+      "usedFor": "Singapore's 90% ages and its general line on milestones not achieved; its speech items and its parents' concerns lines; added 22 Dec 2026: rolling over; added 24 Dec 2026: holding the head up",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -31,12 +31,182 @@
       "post": "Learn the Signs. Act Early. 24 pp. No date in the text; the file's properties say 2025. Checklists for 2 months to 2 years: PDF pp. 1–15; 30 months to 5 years: PDF pp. 17, 19, 21 and 23.",
       "url": "https://www.cdc.gov/act-early/media/pdfs/2025/10/cdc-milestone-checklists-ltsae-english-508.pdf",
       "licence": "Not yet checked",
-      "usedFor": "CDC's checklist ages and its general line on missed milestones; added 22 Dec 2026: rolling over, dry in the day",
+      "usedFor": "CDC's checklist ages and its general line on missed milestones; added 22 Dec 2026: rolling over, dry in the day; added 24 Dec 2026: holding the head up, simple instructions",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
           "file": "cdc_milestone-checklists-ltsae-english-508.pdf",
           "sha256": "40b10b8a0fc05ca2ccf6d3a830bc7ed3b8c5f005c6fbf59d67af864016f7ed9a"
+        }
+      ]
+    },
+    {
+      "id": "hse-milestones-0-6m",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Your child's developmental milestones from 0 to 6 months",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 8 May 2025; next review due 8 May 2028.",
+      "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/0-6-months/",
+      "licence": "Not yet checked",
+      "usedFor": "Smiling back, babbling and passing things between hands; sitting with support (read; not shown in a row); added 22 Dec 2026: rolling over; added 24 Dec 2026: holding the head up",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "hse_milestones-0-6-months.html",
+          "sha256": "bf30ff7b791842aa4fa78ef945166dc3f250f63867dc39eda633282c0a5bf772"
+        }
+      ]
+    },
+    {
+      "id": "cps-childs-development",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Your child's development: What to expect",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated Oct. 2019.",
+      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/your_childs_development",
+      "licence": "Not yet checked",
+      "usedFor": "What most children can do at each age from 3 months to 4 years, and corrected age for premature babies; added 22 Dec 2026: rolling over; added 24 Dec 2026: holding the head up, simple instructions",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "cps_your-childs-development.html",
+          "sha256": "51e03b1d6e9ee76c5d2c96f6a8ddea2e07084c554f265e1c1c519a9604f128e6"
+        }
+      ]
+    },
+    {
+      "id": "bioeg-infografik-motorik",
+      "pre": "Bundesinstitut für Öffentliche Gesundheit (BIÖG),",
+      "title": "Infografik: Motorische Entwicklung des Kindes",
+      "style": "quoted",
+      "post": "kindergesundheit-info.de (Germany). Infographic dated Jan. 2026. In German.",
+      "url": "https://www.kindergesundheit-info.de/infomaterial-service/infografiken/motorische-entwicklung-des-kindes/",
+      "licence": "CC BY-NC-ND, as marked on the infographic",
+      "usedFor": "The infographic's age ranges; added 22 Dec 2026: rolling over; added 24 Dec 2026: holding the head up",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "bioeg_infografik-motorische-entwicklung.html",
+          "sha256": "622a37d13b23392ff60545fca5b74cee3929b6b007ed97a008c60e8a0faa7bf0"
+        }
+      ]
+    },
+    {
+      "id": "se-1177-utveckling-0-6m",
+      "pre": "1177 (Inera, for Sweden's regions),",
+      "title": "Barnets utveckling 0-6 månader",
+      "style": "quoted",
+      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
+      "url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-0-6-manader/",
+      "licence": "Not yet checked",
+      "usedFor": "Smiling back, babbling, responding to their name and finding a partly hidden object; sitting with support and standing when held (read; not shown in a row); added 22 Dec 2026: rolling over; added 24 Dec 2026: holding the head up",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "1177_barnets-utveckling-0-6-manader.html",
+          "sha256": "7110e22ce3544db8704e68970261f9c8aad6314aebebaacf4022a98a11fa9934"
+        }
+      ]
+    },
+    {
+      "id": "sst-sunde-boern-2019",
+      "pre": "Sundhedsstyrelsen and Komiteen for Sundhedsoplysning,",
+      "title": "Sunde børn: til forældre med børn i alderen 0-2 år",
+      "style": "italic",
+      "post": "22nd ed. Copenhagen, Denmark: Sundhedsstyrelsen, Feb. 2019. ISBN 978-87-7014-090-4. Printed pp. 53, 54, 56, 60, 62, 63, 89 and 107. In Danish.",
+      "url": "https://www.sst.dk/-/media/Udgivelser/2019/SundeBoern_2019.ashx",
+      "licence": "© Sundhedsstyrelsen og Komiteen for Sundhedsoplysning, 2019",
+      "usedFor": "Movement, speech, smiling back, strangers, hand to hand and the pincer grasp; corrected age for premature babies; added 22 Dec 2026: rolling over, the first tooth; added 24 Dec 2026: holding the head up, simple instructions",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "sst_sunde-boern-2019.pdf",
+          "sha256": "145d294c3220f3a7e7326a582307a2db4e218f81d36d34bd2f14728a2dbe22cb"
+        }
+      ]
+    },
+    {
+      "id": "fr-carnet-de-sante-2025",
+      "pre": "Direction générale de la santé, Ministère chargé de la santé,",
+      "title": "Carnet de santé",
+      "style": "italic",
+      "post": "(child health record, specimen). Paris, France. Text updated 4 Oct. 2024. Printed pp. 38, 39, 41, 45, 48, 56, 60, 61, 63, 64 and 72. In French. The file's own properties give 27 June 2025.",
+      "url": "https://sante.gouv.fr/le-carnet-de-sante-de-lenfant",
+      "licence": "Site footer: Etalab 2.0 open licence unless third parties hold rights",
+      "usedFor": "Holding the head up, following simple instructions, and a note on pointing; added 24 Dec 2026",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "frsante_carnet-de-sante-2025.pdf",
+          "sha256": "ac5ee9ff98390a012223c929ad2c4c37a20431edb42373e2febdeb6c08b29ed7"
+        }
+      ]
+    },
+    {
+      "id": "aap-movement-4-7m",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Movement Milestones: Babies 4 to 7 Months",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 8 Mar. 2021.",
+      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Movement-4-to-7-Months.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "Sitting without leaning on the arms; added 22 Dec 2026: rolling over; added 24 Dec 2026: holding the head up",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "aap_movement-4-7m.html",
+          "sha256": "9f0b93716bf61253970d7c5efc184b7aadb79ed14502a5a128203b22abb7798a"
+        }
+      ]
+    },
+    {
+      "id": "ucc-hola-bebe",
+      "pre": "Uruguay Crece Contigo (MIDES) and Ministerio de Salud Pública, with UNICEF,",
+      "title": "¡Hola, bebé!",
+      "style": "italic",
+      "post": "Booklet from the welcome kit given to every family with a newborn in Uruguay. No date shown (the PDF was made in October 2019). Pp. 47 and 49–55. In Spanish.",
+      "url": "https://www.unicef.org/uruguay/media/1916/file/Hola,%20beb%C3%A9.pdf",
+      "licence": "Not yet checked",
+      "usedFor": "Movement, babbling, smiling back, strangers and hand to hand by age band; added 22 Dec 2026: rolling over, the first tooth; added 24 Dec 2026: holding the head up",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "ucc_hola-bebe.pdf",
+          "sha256": "327805f223b512ec368cbdc675ba9820c7fd633b896a30045b7522620a05ec1a"
+        }
+      ]
+    },
+    {
+      "id": "healthnz-he7012",
+      "pre": "Health New Zealand (Te Whatu Ora),",
+      "title": "Well Child Tamariki Ora My Health Book",
+      "style": "italic",
+      "post": "HE7012, version 5.0. Jun. 2025. Searched for ages for the four movement milestones: none found. Speech items in its assessment pages, printed pp. 83, 89, 95 and 101; pincer grasp, printed p. 95; smiling back, printed pp. 77 and 209; signs of being ready for solids, PDF p. 151; speech and language table, printed pp. 209 and 210.",
+      "url": "https://healthed.govt.nz/products/well-child-tamariki-ora-my-health-book",
+      "licence": "Not yet checked",
+      "usedFor": "Speech items and the pincer grasp in its age checks; smiling back, first words, pointing and two-word sentences in its speech and language table; gives no age for the four movement milestones; added 22 Dec 2026: rolling over, the first tooth, dry in the day, traffic alone; added 24 Dec 2026: simple instructions, holding the head up",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf",
+          "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"
+        }
+      ]
+    },
+    {
+      "id": "spf-etapes",
+      "pre": "Santé publique France,",
+      "title": "Les étapes du développement de bébé",
+      "style": "quoted",
+      "post": "1000 premiers jours (France). Updated 14 Oct. 2026. In French.",
+      "url": "https://www.1000-premiers-jours.fr/fr/les-etapes-du-developpement-de-bebe",
+      "licence": "Not yet checked",
+      "usedFor": "Ages it quotes from the French child health record; added 22 Dec 2026: rolling over",
+      "accessed": "2026-12-06",
+      "ownerCopy": [
+        {
+          "file": "spf_etapes-du-developpement.html",
+          "sha256": "09b004ffdf28aad634a70e54ef23c8e93bc2a5d600b06ab4a91d0b5c7f0ec4d2"
         }
       ]
     },
@@ -58,23 +228,6 @@
       ]
     },
     {
-      "id": "hse-milestones-0-6m",
-      "pre": "Health Service Executive (HSE),",
-      "title": "Your child's developmental milestones from 0 to 6 months",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 8 May 2025; next review due 8 May 2028.",
-      "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/0-6-months/",
-      "licence": "Not yet checked",
-      "usedFor": "Smiling back, babbling and passing things between hands; sitting with support (read; not shown in a row); added 22 Dec 2026: rolling over",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "hse_milestones-0-6-months.html",
-          "sha256": "bf30ff7b791842aa4fa78ef945166dc3f250f63867dc39eda633282c0a5bf772"
-        }
-      ]
-    },
-    {
       "id": "hse-milestones-7-12m",
       "pre": "Health Service Executive (HSE),",
       "title": "Your child's developmental milestones 7 to 12 months",
@@ -82,63 +235,12 @@
       "post": "HSE.ie (Ireland). Page last reviewed 8 May 2025; next review due 8 May 2028.",
       "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/7-12-months/",
       "licence": "Not yet checked",
-      "usedFor": "HSE's ages and its contact-your-GP lines, 7 to 12 months; added 22 Dec 2026: rolling over",
+      "usedFor": "HSE's ages and its contact-your-GP lines, 7 to 12 months; added 22 Dec 2026: rolling over; added 24 Dec 2026: simple instructions",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
           "file": "hse_milestones-7-12-months.html",
           "sha256": "fb15a4a51d02f368b1fe3e1e760e751fa5612d5acbc2933697b356fe540a3306"
-        }
-      ]
-    },
-    {
-      "id": "aap-movement-4-7m",
-      "pre": "American Academy of Pediatrics,",
-      "title": "Movement Milestones: Babies 4 to 7 Months",
-      "style": "quoted",
-      "post": "HealthyChildren.org (US). Last updated 8 Mar. 2021.",
-      "url": "https://www.healthychildren.org/English/ages-stages/baby/Pages/Movement-4-to-7-Months.aspx",
-      "licence": "© American Academy of Pediatrics",
-      "usedFor": "Sitting without leaning on the arms; added 22 Dec 2026: rolling over",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "aap_movement-4-7m.html",
-          "sha256": "9f0b93716bf61253970d7c5efc184b7aadb79ed14502a5a128203b22abb7798a"
-        }
-      ]
-    },
-    {
-      "id": "cps-childs-development",
-      "pre": "Canadian Paediatric Society,",
-      "title": "Your child's development: What to expect",
-      "style": "quoted",
-      "post": "Caring for Kids (Canada). Last updated Oct. 2019.",
-      "url": "https://caringforkids.cps.ca/handouts/behavior-and-development/your_childs_development",
-      "licence": "Not yet checked",
-      "usedFor": "What most children can do at each age from 8 months to 4 years, and corrected age for premature babies; added 22 Dec 2026: rolling over",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "cps_your-childs-development.html",
-          "sha256": "51e03b1d6e9ee76c5d2c96f6a8ddea2e07084c554f265e1c1c519a9604f128e6"
-        }
-      ]
-    },
-    {
-      "id": "bioeg-infografik-motorik",
-      "pre": "Bundesinstitut für Öffentliche Gesundheit (BIÖG),",
-      "title": "Infografik: Motorische Entwicklung des Kindes",
-      "style": "quoted",
-      "post": "kindergesundheit-info.de (Germany). Infographic dated Jan. 2026. In German.",
-      "url": "https://www.kindergesundheit-info.de/infomaterial-service/infografiken/motorische-entwicklung-des-kindes/",
-      "licence": "CC BY-NC-ND, as marked on the infographic",
-      "usedFor": "The infographic's age ranges; added 22 Dec 2026: rolling over",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "bioeg_infografik-motorische-entwicklung.html",
-          "sha256": "622a37d13b23392ff60545fca5b74cee3929b6b007ed97a008c60e8a0faa7bf0"
         }
       ]
     },
@@ -160,40 +262,6 @@
       ]
     },
     {
-      "id": "se-1177-utveckling-0-6m",
-      "pre": "1177 (Inera, for Sweden's regions),",
-      "title": "Barnets utveckling 0-6 månader",
-      "style": "quoted",
-      "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
-      "url": "https://www.1177.se/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-0-6-manader/",
-      "licence": "Not yet checked",
-      "usedFor": "Smiling back, babbling, responding to their name and finding a partly hidden object; sitting with support and standing when held (read; not shown in a row); added 22 Dec 2026: rolling over",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "1177_barnets-utveckling-0-6-manader.html",
-          "sha256": "7110e22ce3544db8704e68970261f9c8aad6314aebebaacf4022a98a11fa9934"
-        }
-      ]
-    },
-    {
-      "id": "sst-sunde-boern-2019",
-      "pre": "Sundhedsstyrelsen and Komiteen for Sundhedsoplysning,",
-      "title": "Sunde børn: til forældre med børn i alderen 0-2 år",
-      "style": "italic",
-      "post": "22nd ed. Copenhagen, Denmark: Sundhedsstyrelsen, Feb. 2019. ISBN 978-87-7014-090-4. Printed pp. 54, 60, 62, 63, 89 and 107. In Danish.",
-      "url": "https://www.sst.dk/-/media/Udgivelser/2019/SundeBoern_2019.ashx",
-      "licence": "© Sundhedsstyrelsen og Komiteen for Sundhedsoplysning, 2019",
-      "usedFor": "Movement, speech, smiling back, strangers, hand to hand and the pincer grasp; corrected age for premature babies; added 22 Dec 2026: rolling over, the first tooth",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "sst_sunde-boern-2019.pdf",
-          "sha256": "145d294c3220f3a7e7326a582307a2db4e218f81d36d34bd2f14728a2dbe22cb"
-        }
-      ]
-    },
-    {
       "id": "unicef-milestones-6m",
       "pre": "UNICEF,",
       "title": "Your baby's developmental milestones at 6 months",
@@ -207,40 +275,6 @@
         {
           "file": "unicef_milestones-6-months.html",
           "sha256": "2b779f8b1981df842e3cc77fca71395fac70785022c3a560c1e79fad15d6d793"
-        }
-      ]
-    },
-    {
-      "id": "healthnz-he7012",
-      "pre": "Health New Zealand (Te Whatu Ora),",
-      "title": "Well Child Tamariki Ora My Health Book",
-      "style": "italic",
-      "post": "HE7012, version 5.0. Jun. 2025. Searched for ages for the four movement milestones: none found. Speech items in its assessment pages, printed pp. 83, 89, 95 and 101; pincer grasp, printed p. 95; smiling back, printed pp. 77 and 209; speech and language table, printed pp. 209 and 210.",
-      "url": "https://healthed.govt.nz/products/well-child-tamariki-ora-my-health-book",
-      "licence": "Not yet checked",
-      "usedFor": "Speech items and the pincer grasp in its age checks; smiling back, first words, pointing and two-word sentences in its speech and language table; gives no age for the four movement milestones; added 22 Dec 2026: rolling over, the first tooth, dry in the day, traffic alone",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "healthnz_he7012-well-child-my-health-book-jun-2025.pdf",
-          "sha256": "9e74b88c72c3a0420d8b65eee2f3778bffcae37b94863ba4a558e201c54cd667"
-        }
-      ]
-    },
-    {
-      "id": "ucc-hola-bebe",
-      "pre": "Uruguay Crece Contigo (MIDES) and Ministerio de Salud Pública, with UNICEF,",
-      "title": "¡Hola, bebé!",
-      "style": "italic",
-      "post": "Booklet from the welcome kit given to every family with a newborn in Uruguay. No date shown (the PDF was made in October 2019). Pp. 49–55. In Spanish.",
-      "url": "https://www.unicef.org/uruguay/media/1916/file/Hola,%20beb%C3%A9.pdf",
-      "licence": "Not yet checked",
-      "usedFor": "Movement, babbling, smiling back, strangers and hand to hand by age band; added 22 Dec 2026: rolling over, the first tooth",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "ucc_hola-bebe.pdf",
-          "sha256": "327805f223b512ec368cbdc675ba9820c7fd633b896a30045b7522620a05ec1a"
         }
       ]
     },
@@ -275,23 +309,6 @@
         {
           "file": "nhs_baby-moves.html",
           "sha256": "16d9638d028a8717666dcdcf84dbcf915bd8cafb166198a00ed133fb0670396e"
-        }
-      ]
-    },
-    {
-      "id": "spf-etapes",
-      "pre": "Santé publique France,",
-      "title": "Les étapes du développement de bébé",
-      "style": "quoted",
-      "post": "1000 premiers jours (France). Updated 14 Oct. 2026. In French.",
-      "url": "https://www.1000-premiers-jours.fr/fr/les-etapes-du-developpement-de-bebe",
-      "licence": "Not yet checked",
-      "usedFor": "Ages it quotes from the French child health record; added 22 Dec 2026: rolling over",
-      "accessed": "2026-12-06",
-      "ownerCopy": [
-        {
-          "file": "spf_etapes-du-developpement.html",
-          "sha256": "09b004ffdf28aad634a70e54ef23c8e93bc2a5d600b06ab4a91d0b5c7f0ec4d2"
         }
       ]
     },
@@ -354,7 +371,7 @@
       "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
       "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-6-12-manader/",
       "licence": "Not yet checked",
-      "usedFor": "Movement and speech, 6 to 12 months",
+      "usedFor": "Movement and speech, 6 to 12 months; added 24 Dec 2026: simple instructions",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -388,7 +405,7 @@
       "post": "HSE.ie (Ireland). Page last reviewed 27 Jun. 2025; next review due 27 Jun. 2028.",
       "url": "https://www2.hse.ie/babies-children/checks-milestones/developmental-milestones/1-2-years/",
       "licence": "Not yet checked",
-      "usedFor": "HSE's ages and its contact-your-GP lines, 1 to 2 years",
+      "usedFor": "HSE's ages and its contact-your-GP lines, 1 to 2 years; added 24 Dec 2026: simple instructions",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -405,7 +422,7 @@
       "post": "UNICEF Parenting. No date shown.",
       "url": "https://www.unicef.org/parenting/child-development/your-toddlers-developmental-milestones-1-year",
       "licence": "Not yet checked",
-      "usedFor": "Standing, walking, waving, first words, strangers and hidden toys at 1 year",
+      "usedFor": "Standing, walking, waving, first words, strangers and hidden toys at 1 year; added 24 Dec 2026: simple instructions",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -422,7 +439,7 @@
       "post": "UNICEF Parenting. No date shown.",
       "url": "https://www.unicef.org/parenting/child-development/your-toddlers-developmental-milestones-18-months",
       "licence": "Not yet checked",
-      "usedFor": "Walking, pointing, words and wariness of strangers at 18 months",
+      "usedFor": "Walking, pointing, words and wariness of strangers at 18 months; added 24 Dec 2026: simple instructions",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
@@ -439,12 +456,46 @@
       "post": "1177.se (Sweden). Updated 2 Sep. 2024. In Swedish.",
       "url": "https://www.1177.se/Blekinge/barn--gravid/sa-vaxer-och-utvecklas-barn/barnets-utveckling/barnets-utveckling-1-2-ar/",
       "licence": "Not yet checked",
-      "usedFor": "Walking, first words, joining two words and the pincer grasp, 1 to 2 years",
+      "usedFor": "Walking, first words, joining two words and the pincer grasp, 1 to 2 years; added 24 Dec 2026: simple instructions",
       "accessed": "2026-12-06",
       "ownerCopy": [
         {
           "file": "1177_barnets-utveckling-1-2-ar.html",
           "sha256": "818b4b0c001ca25d14cc81b76b23d7d308194094c802faf4e2ac0294087550f2"
+        }
+      ]
+    },
+    {
+      "id": "aap-milestones-2y",
+      "pre": "American Academy of Pediatrics,",
+      "title": "Developmental Milestones: 2 Year Olds",
+      "style": "quoted",
+      "post": "HealthyChildren.org (US). Last updated 1 Jun. 2009; its source is the 2009 edition of the AAP's book.",
+      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Developmental-Milestones-2-Year-Olds.aspx",
+      "licence": "© American Academy of Pediatrics",
+      "usedFor": "2 to 5 years: milestones by 2 years; added 24 Dec 2026: simple instructions",
+      "accessed": "2026-12-07",
+      "ownerCopy": [
+        {
+          "file": "aap_milestones-2-year-olds.html",
+          "sha256": "f736de82454fba484151e0a1150edb64c7b5a2c4ca3753efa8db2176284ce5d3"
+        }
+      ]
+    },
+    {
+      "id": "unicef-milestones-2y",
+      "pre": "UNICEF,",
+      "title": "Your toddler's developmental milestones at 2 years",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/child-development/your-toddlers-developmental-milestones-2-years",
+      "licence": "Not yet checked",
+      "usedFor": "2 to 5 years: milestones at 2 years; added 24 Dec 2026: simple instructions",
+      "accessed": "2026-12-07",
+      "ownerCopy": [
+        {
+          "file": "unicef_milestones-2-years.html",
+          "sha256": "438ab53180c768f64ebbb8675029e81a1edbda018a6edeac18e1c53d25602898"
         }
       ]
     },
@@ -683,40 +734,6 @@
         {
           "file": "1177_barnets-utveckling-4-5-ar.html",
           "sha256": "5acfd3047a4c2982beb8894e187eb6ad3c4ebb63825ac0fce63a0ce704cac8dc"
-        }
-      ]
-    },
-    {
-      "id": "unicef-milestones-2y",
-      "pre": "UNICEF,",
-      "title": "Your toddler's developmental milestones at 2 years",
-      "style": "quoted",
-      "post": "UNICEF Parenting. No date shown.",
-      "url": "https://www.unicef.org/parenting/child-development/your-toddlers-developmental-milestones-2-years",
-      "licence": "Not yet checked",
-      "usedFor": "2 to 5 years: milestones at 2 years",
-      "accessed": "2026-12-07",
-      "ownerCopy": [
-        {
-          "file": "unicef_milestones-2-years.html",
-          "sha256": "438ab53180c768f64ebbb8675029e81a1edbda018a6edeac18e1c53d25602898"
-        }
-      ]
-    },
-    {
-      "id": "aap-milestones-2y",
-      "pre": "American Academy of Pediatrics,",
-      "title": "Developmental Milestones: 2 Year Olds",
-      "style": "quoted",
-      "post": "HealthyChildren.org (US). Last updated 1 Jun. 2009; its source is the 2009 edition of the AAP's book.",
-      "url": "https://www.healthychildren.org/English/ages-stages/toddler/Pages/Developmental-Milestones-2-Year-Olds.aspx",
-      "licence": "© American Academy of Pediatrics",
-      "usedFor": "2 to 5 years: milestones by 2 years",
-      "accessed": "2026-12-07",
-      "ownerCopy": [
-        {
-          "file": "aap_milestones-2-year-olds.html",
-          "sha256": "f736de82454fba484151e0a1150edb64c7b5a2c4ca3753efa8db2176284ce5d3"
         }
       ]
     },

@@ -5,8 +5,19 @@ side: one row per body, each with what that body means by its age, how it descri
 when to speak to a professional. It collates what bodies have published and adds no advice of its own. Ages are never
 averaged or merged, and the tool asks nothing about a child.
 
-## Status and next (22 Dec 2026)
+## Status and next (24 Dec 2026)
 
+- **Two topics from the French child health record, 24 Dec 2026 (owner saw the preview and chose
+  "Check first, then merge"):** holding the head up (8 rows) and following simple instructions (8 rows), birth to
+  2 years. The owner asked for anything new and important in the record. Past age 8 it has nothing the tool lacks.
+  First pass and independent check the same day (no wrong age; H1 to H11 applied, not re-checked;
+  `milestones/french-two-topics-independent-check.md` in the owner's project files). Also new in the record, given by three or more bodies and **not
+  added: running, kicking a ball, eating with a spoon** (owner can still ask for them). "Check age" now also covers
+  the French doctor's questions; the pointing row for Santé publique France was corrected from the record.
+  Findings: `milestones/french-record-check.md` in the owner's project files.
+- **Known gap:** Singapore's booklet (printed p. 5) also asks at the 6 month visit whether the child can roll over, with
+  "tell your doctor" if not; the rolling row does not show it, and its later visits' questions have not been compared
+  with the rows. Kept out of this round (owner's rule: add little more from Singapore).
 - **Seven missed milestones, live since PR 50 merged on 22 Dec 2026 (owner's merge)** (first pass and independent check
   the same day, no wrong age, findings applied; rows changed after the check not independently checked again). The owner asked for a search for new and important milestones the tool lacks, not for
   more bodies on topics it has. Added: rolling over, first tooth (birth to 2, new area "Body changes"); staying dry in
@@ -61,7 +72,7 @@ averaged or merged, and the tool asks nothing about a child.
   shared axis above the rows is hidden there. The labelled grid lines are drawn darker than the in-between ones on
   every width, so they match the axis labels on desktop too. Owner reported the phone scale was hard to read.
 - **Next, in the plan's order** (each step waits for the owner's word):
-  1. Save and read the sources still missing (through the owner's Chrome): the French child health record, 1177's
+  1. Save and read the sources still missing (through the owner's Chrome): 1177's
      table page on when children learn different movements, WHO's own page or the 2006 paper, HSE's page on babies
      born early. To settle whether UNICEF's lists are independent of CDC's: an archived CDC 1 year checklist from
      before February 2022.

@@ -14,7 +14,7 @@ export const KINDS: Record<Kind, { label: string; meaning: string }> = {
   most: { label: "Most can at this age", meaning: "What the body says most children can do at the stated age. No share is given." },
   typ: { label: "Typical", meaning: "An age or range given in prose, or what the body says many children do." },
   all: { label: "All by", meaning: "An age by which the body says all normally developing children do it." },
-  check: { label: "Check age", meaning: "An age window (for example 9 to 12 months) at which the body's book asks parents whether the child does this. The book does not say what share of children do it." },
+  check: { label: "Check age", meaning: "An age, or an age window such as 9 to 12 months, at which the body's book asks whether the child does this: Health New Zealand's book asks the parents, and the French child health record has the doctor answer at a check-up. Neither says what share of children do it." },
   normal: { label: "Normal range", meaning: "The ages between which the body says it is normal for something to happen. Used only on the puberty page." },
   should: { label: "Should be able", meaning: "Used only on the school-age page." },
   share: { label: "Share still wetting", meaning: "Used only on the school-age page." },
@@ -36,8 +36,8 @@ export interface Row {
 }
 export type Area = "movement" | "speech" | "social" | "hands" | "thinking" | "body";
 export const AREAS: Record<Area, { title: string; blurb: string }> = {
-  movement: { title: "Movement", blurb: "Rolling over, sitting, crawling, standing and walking." },
-  speech: { title: "Speech and language", blurb: "Babbling, responding to their name, waving, pointing, first words and joining two words." },
+  movement: { title: "Movement", blurb: "Holding the head up, rolling over, sitting, crawling, standing and walking." },
+  speech: { title: "Speech and language", blurb: "Babbling, responding to their name, waving, pointing, first words, following simple instructions and joining two words." },
   social: { title: "Social", blurb: "Smiling back, and wariness of strangers." },
   hands: { title: "Hand skills", blurb: "Passing things from hand to hand, the pincer grasp and scribbling." },
   thinking: { title: "Thinking", blurb: "Looking for a hidden toy." },
@@ -69,6 +69,21 @@ const HPB_12 = "Tell the doctor if the child does not babble, point or use gestu
 const HPB_12_18 = "Tell the doctor if the child does not babble, point or use gestures by 12 months, or does not speak a single word by 18 months.";
 
 export const SECTIONS: Section[] = [
+  {
+    id: "head", area: "movement", short: "Holding the head up", title: "Holding the head up",
+    intro: "Holding the head steady when the baby is held upright or sitting. Lifting the head while lying on the tummy is a separate step; some rows mention it, and its ages are not drawn.",
+    rows: [
+      { body: "Health Promotion Board (Singapore)", age: "5 months", kind: "p90", what: "In a sitting position, holds the head upright steadily without bobbing (\"Sits, head steady\"). On the tummy, lifts the head to about 45 degrees by 3 months. Its question at the 3 or 4 month visit comes before this item's 90% age.", refs: ["hpb-health-booklet"], points: [5], seek: "Tell the doctor if, at the visit at 3 or 4 months, the child cannot keep their head upright when held in a sitting position.", general: "hpb", seekAt: [3, 4] },
+      { body: "CDC (USA)", age: "4 months", kind: "list", what: "Holds head steady without support when you are holding them. At the 2 month check-up it lists holding the head up when on the tummy.", refs: ["cdc-milestone-checklists"], points: [4], general: "cdc" },
+      { body: "HSE (Ireland)", age: "2, 3, 4 and 5 months", kind: "avg", what: "2 months: keeps their head upright if they are being held. 3 months: has good control of their head when seated. 4 months: can hold their head steady in line with their body. 5 months: lifts their head when sitting.", refs: ["hse-milestones-0-6m"], points: [2, 3, 4, 5], seek: "Contact the GP or public health nurse if the baby cannot lift their head for short periods at 2 months, cannot hold their head up at 3 months, cannot hold their head steady at 4 months, or does not hold their head or shoulders up with control at 6 months, on their tummy or sitting with support.", seekAt: [2, 3, 4, 6] },
+      { body: "Canadian Paediatric Society", age: "End of 3 months", kind: "most", what: "Control head and neck movement when sitting. It also lists raising the head and chest when lying on the stomach.", refs: ["cps-childs-development"], points: [3], general: "cps" },
+      { body: "BIÖG (Germany)", age: "3 months", kind: "typ", what: "Can now hold the head upright by itself, when lying on the tummy or held on a lap. It says its ages are only rough guides.", refs: ["bioeg-infografik-motorik"], points: [3] },
+      { body: "1177 (Sweden)", age: "2 to 4 months", kind: "typ", what: "Commonly holds the head a little more steadily. Before this it takes about a month until a baby can balance the head for a short while, so the head needs an adult's hand.", refs: ["se-1177-utveckling-0-6m"], range: [2, 4] },
+      { body: "Danish Health Authority", age: "4 to 5 months", kind: "typ", what: "Can hold the head securely, and it follows without trouble when you pull the baby up to sit. At 2 to 3 months the baby gradually gets better at holding it.", refs: ["sst-sunde-boern-2019"], range: [4, 5] },
+      { body: "French child health record (Ministry of Health)", age: "3, 4 and 5 months", kind: "check", what: "The doctor's check-ups at 3 and 4 months ask whether the baby, held sitting, keeps the head upright; the one at 5 months asks whether the head is steady without wobbling (asked again at 8 months, not drawn). If some of the 5 month answers are no, the doctor is told to see the baby again at 6 months. The record tells parents that at 3 months a baby begins to hold up the head.", refs: ["fr-carnet-de-sante-2025"], points: [3, 4, 5] },
+    ],
+    none: "No age for holding the head steady when upright: the American Academy of Pediatrics' page on movement at 4 to 7 months, which describes lifting the head without an age of its own. Not comparable: Uruguay's booklet and Health New Zealand's book mention holding the head up as a sign that a baby is ready for solid food, around 6 months; Uruguay's also says that from birth to 3 months a baby needs the head supported when lifted. Santé publique France quotes the French child health record, which has its own row. No mention found: NHS Best Start in Life's page on how babies move, UNICEF's 6 month page. Not looked at for this: the Netherlands Youth Institute; UNICEF's pages for younger babies, which are not saved.", noneRefs: ["aap-movement-4-7m", "ucc-hola-bebe", "healthnz-he7012", "spf-etapes"],
+  },
   {
     id: "rolling", area: "movement", short: "Rolling over", title: "Rolling over",
     intro: "Rolling from the tummy to the back, or from the back to the tummy. Bodies differ on which comes first, and some give an age for only one of them; each row says which.",
@@ -205,7 +220,7 @@ export const SECTIONS: Section[] = [
       { body: "CDC (USA)", age: "15 months; 18 months", kind: "list", what: "15 months: points to ask for something or to get help. 18 months: points to show you something interesting (listed under social and emotional milestones).", refs: ["cdc-milestone-checklists"], points: [15, 18], general: "cdc" },
       { body: "HSE (Ireland)", age: "11, 12 and 14 months", kind: "avg", what: "11 months: may ask for something by pointing. 12 months: may point at objects they want to show you. 14 months: will babble loudly and point to items at the same time.", refs: ["hse-milestones-7-12m", "hse-milestones-1-2y"], points: [11, 12, 14], seek: "Contact the GP or public health nurse if the toddler does not point to objects at 14 months.", seekAt: [14] },
       { body: "1177 (Sweden)", age: "8 to 16 months", kind: "typ", what: "Some children point as early as 8 months, others not until 16 months. At 10 to 12 months many can begin to point at simple objects.", refs: ["se-1177-utveckling-6-12m"], range: [8, 16] },
-      { body: "Santé publique France", age: "23 to 24 months", kind: "avg", what: "Uses the index finger to point at someone or something. An example it quotes from the French child health record. Much later than the other bodies' ages for pointing; the page does not say why.", refs: ["spf-etapes"], range: [23, 24] },
+      { body: "Santé publique France", age: "23 to 24 months", kind: "avg", what: "Uses the index finger to point at someone or something. An example it quotes from the French child health record. Later than the other bodies' ages for pointing, but the record's own check-up at 16 to 18 months already asks whether the child points at what interests them to get an adult's attention; that age is not drawn.", refs: ["spf-etapes", "fr-carnet-de-sante-2025"], range: [23, 24] },
       { body: "Health New Zealand", age: "18 months", kind: "most", what: "Its speech and language table marks \"points at an object to share interest with another person\" at 18 months as a skill most children achieve by that age. Its 15 to 18 months check also asks whether the child points to interesting things, such as birds (under vision).", refs: ["healthnz-he7012"], points: [18], general: "nz-table" },
       { body: "UNICEF", age: "9 months; 18 months", kind: "undef", what: "9 months: pointing at things with their fingers. 18 months: points to show what they want, and to get attention.", refs: ["unicef-milestones-9m", "unicef-milestones-18m"], points: [9, 18] },
     ],
@@ -228,6 +243,21 @@ export const SECTIONS: Section[] = [
     none: "No age found: Uruguay's booklet, whose pages on development end with 8 to 12 months.",
   },
   {
+    id: "instructions", area: "speech", short: "Simple instructions", title: "Following simple instructions",
+    intro: "Doing something simple when asked, such as giving you a toy or coming to you. Some bodies count it when you also use a gesture, such as holding out your hand; others want words alone. Each row says so where the body does.",
+    rows: [
+      { body: "CDC (USA)", age: "15 months; 18 months", kind: "list", what: "15 months: follows directions given with both a gesture and words, such as giving you a toy when you hold out your hand and ask for it. 18 months: follows one-step directions without any gestures.", refs: ["cdc-milestone-checklists"], points: [15, 18], general: "cdc" },
+      { body: "HSE (Ireland)", age: "12 months; 24 months", kind: "avg", what: "12 months: may respond to some simple instructions such as \"come here\", but not every time. 24 months: will understand more words and short, simple instructions.", refs: ["hse-milestones-7-12m", "hse-milestones-1-2y"], points: [12, 24], seek: "Contact the GP or public health nurse if the toddler does not follow simple instructions at 24 months.", seekAt: [24] },
+      { body: "American Academy of Pediatrics", age: "By 2 years", kind: "typ", what: "\"Follows simple instructions\". This page is dated 2009.", refs: ["aap-milestones-2y"], points: [24], seek: "Tell the paediatrician if the child does not follow simple instructions by age 2 (24 months).", seekAt: [24] },
+      { body: "Canadian Paediatric Society", age: "18 months", kind: "most", what: "Follow a simple instruction.", refs: ["cps-childs-development"], points: [18], general: "cps" },
+      { body: "1177 (Sweden)", age: "10 to 12 months", kind: "typ", what: "Many children commonly follow simple requests, such as to fetch, pat or hug something, or to wave. Its section on 1 to 2 years lists fetching a thing when you ask; that is not drawn.", refs: ["se-1177-utveckling-6-12m", "se-1177-utveckling-1-2y"], range: [10, 12] },
+      { body: "Health New Zealand", age: "15 to 18 months", kind: "check", what: "Its 15 to 18 months check asks whether the child understands things like \"come here\" (under hearing). Its speech and language table lists following simple, single-step instructions at 12 months and simple instructions at 18 months, without marking either as a skill most children achieve by then; those ages are not drawn.", refs: ["healthnz-he7012"], range: [15, 18], general: "nz-check" },
+      { body: "French child health record (Ministry of Health)", age: "16 to 18 months", kind: "check", what: "The doctor's check-up at this age asks whether the child understands simple instructions, such as \"open your eyes\" or \"lift your leg\". If some answers are no, the doctor is told to see the child again once they have turned 18 months. The 3 year check-up asks about a simple spoken instruction without a gesture.", refs: ["fr-carnet-de-sante-2025"], range: [16, 18] },
+      { body: "UNICEF", age: "1 year; 18 months; 2 years", kind: "undef", what: "1 year: responds to simple requests and can follow simple directions. 18 months: can follow one-step commands without gestures. 2 years: follows simple instructions, and can follow two-step ones.", refs: ["unicef-milestones-1y", "unicef-milestones-18m", "unicef-milestones-2y"], points: [12, 18, 24] },
+    ],
+    none: "No single age: the Danish Health Authority, in its section on 1 to 2 years, says the child can do simple things when asked. Not comparable: Santé publique France says that at 11 months a baby understands some simple sentences. No item on instructions in general: Singapore's checklists up to 22 months, which ask about clapping when asked (11 months) and pointing to parts of the body when asked (19 months). No age found: Uruguay's booklet.", noneRefs: ["sst-sunde-boern-2019", "spf-etapes", "hpb-health-booklet", "ucc-hola-bebe"],
+  },
+  {
     id: "two-words", area: "speech", short: "Two words", title: "Putting two words together",
     intro: "Short phrases of two words, such as \"more milk\".",
     rows: [
@@ -238,7 +268,7 @@ export const SECTIONS: Section[] = [
       { body: "Danish Health Authority", age: "Around 2 years", kind: "typ", what: "Can say short sentences of 2 to 3 words.", refs: ["sst-sunde-boern-2019"], points: [24] },
       { body: "Health New Zealand", age: "2 years", kind: "most", what: "Its speech and language table marks \"uses 2-word sentences\", such as \"More juice\", at 2 years as a skill most children achieve by that age. Its 2½ year check asks whether the child says simple sentences with 2 or more words.", refs: ["healthnz-he7012"], points: [24], general: "nz-table" },
     ],
-    none: "Not covered by the copies read: Singapore's checklists up to 22 months; UNICEF's 2 year page was saved on 7 December 2026 and has not been read yet. Not comparable: Santé publique France says that at 16 to 18 months a child \"makes mini expressions\", which does not say how many words.",
+    none: "Not covered by the copies read: Singapore's checklists up to 22 months. Shown on the 2 to 5 years page: UNICEF, two to four words at 2 years. Not drawn: the French child health record's check-up at 23 to 24 months asks whether the child joins two words. Santé publique France, quoting the record, says that at 16 to 18 months a child \"makes mini expressions\", which does not say how many words.", noneRefs: ["unicef-milestones-2y", "fr-carnet-de-sante-2025", "spf-etapes"],
   },
 
   {
