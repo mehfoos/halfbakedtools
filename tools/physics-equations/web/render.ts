@@ -20,6 +20,9 @@ import { SHAPES } from "./tables/shapes.ts";
 import type { Table } from "./tables/tables.ts";
 import { USES, bodyOf } from "./tables/uses.ts";
 import { ancestors, condition, descendants, homesOf, linkUp, onlyRank } from "./maplinks.ts";
+import { LETTERS } from "./forms.ts";
+import type { Form } from "./forms.ts";
+import { sameForms } from "./same-form.ts";
 import { REST, mapFile } from "./mapdata.ts";
 import type { Near } from "./topics.ts";
 import { SIGS, defaultState, otherVersion, solvableOf, unitsFor, variablesOf, type CalcData } from "./calculator.ts";
@@ -213,6 +216,41 @@ export function path(e: Entry): { data: ReturnType<typeof mapFile>; list: string
     ? `<p>This is a starting point: it rests on nothing else in this set.</p>`
     : rows.map((row, i) => `<h3>${stepName(i)}</h3><ul>${row.map((x) => `<li>${x.id === e.id ? `<b>${esc(x.name)}</b> (this page)` : link(x)}${REST.parents(x.id).length ? `<span class="muted">, from: ${REST.parents(x.id).map((p) => esc(E[p].name)).join("; ")}</span>` : ""}</li>`).join("")}</ul>`).join("");
   return { data, list, n: ids.size - 1 };
+}
+
+// ---------- equations of the same form ----------
+
+export const forms = sameForms(ENTRIES, REST.reach);
+const FORMS_SHOWN = 5, LETTERS_SHOWN = 5;
+
+/** The equations with the same mathematical form as this one, side by side with it: which quantity stands where. */
+export function sameFormHtml(e: Entry): string {
+  const s = forms.get(e.id);
+  if (!s) return "";
+  const { form, others } = s, all = [{ e, form }, ...others];
+  const letters = form.names.map((_, i) => maths(sym(LETTERS[i])));
+  const cell = (x: { e: Entry; form: Form }, i: number): string => {
+    const n = x.form.names[i], group = x.form.groups[n] ?? [[n, 1]], symbol = (m: string): string => symHtml(m, x.e.symbols[m].show);
+    const name = (m: string): string => esc(Q[x.e.symbols[m].q].name);
+    const up = group.filter(([, p]) => p > 0), down = group.filter(([, p]) => p < 0);
+    const side = (l: typeof group, f: (m: string) => string, by: string): string => l.map(([m]) => f(m)).join(by);
+    if (group.length === 1 && up.length) return `${symbol(n)} <span class="pe-formq">${name(n)}</span>`;
+    const over = (f: (m: string) => string, by: string, slash: string): string =>
+      `${up.length ? side(up, f, by) : "1"}${down.length ? `${slash}${down.length > 1 ? `(${side(down, f, by)})` : side(down, f, by)}` : ""}`;
+    return `${over(symbol, " ", " / ")} <span class="pe-formq">${over(name, " × ", " ÷ ")}</span>`;
+  };
+  const wide = form.names.length <= LETTERS_SHOWN;
+  const cut = others.length > FORMS_SHOWN + 1, first = cut ? all.slice(0, FORMS_SHOWN + 1) : all, more = cut ? others.slice(FORMS_SHOWN) : [];
+  const subject = (x: Entry): string => esc(SUBJECTS.find((y) => y.id === x.subject)!.name);
+  const row = (x: { e: Entry; form: Form }): string => `<tr${x.e === e ? ` class="pe-here"` : ""}>
+    <th scope="row">${x.e === e ? `<b>${esc(e.name)}</b> <span class="muted">this page</span>` : `${link(x.e)} <span class="muted">${subject(x.e)}</span>`}<div class="pe-formf">${formula(x.e)}</div></th>
+    ${wide ? form.names.map((_, i) => `<td><i aria-hidden="true">${letters[i]}</i>${cell(x, i)}</td>`).join("") : ""}</tr>`;
+  const list = more.length ? `<details class="pe-all"><summary>Show the other ${more.length}</summary><div class="details-body">${SUBJECTS.map((y) => ({ y, l: more.filter((x) => x.e.subject === y.id) })).filter((g) => g.l.length)
+    .map((g) => `<h4>${esc(g.y.name)}</h4><ul>${g.l.map((x) => `<li>${link(x.e)} <span class="pe-formf">${formula(x.e)}</span></li>`).join("")}</ul>`).join("")}</div></details>` : "";
+  return `<h3 id="same-form">The same mathematical form</h3>
+    <p>Without its number factors and constants of nature, this equation reads ${maths(form.pattern)}. So ${others.length === 1 ? "does one other here" : `do ${others.length} others here`}. Side by side, each quantity has a partner that plays the same part.</p>
+    <p class="muted">Found by calculation from the formulas. It does not mean that the physics is related. <a href="${toolUrl}methods/#same-form">How it is found</a>.</p>
+    <table class="pe-forms"><thead><tr><th scope="col">Equation</th>${wide ? letters.map((l) => `<th scope="col">${l}</th>`).join("") : ""}</tr></thead><tbody>${first.map(row).join("")}</tbody></table>${list}`;
 }
 
 // ---------- from the foundations ----------

@@ -19,7 +19,8 @@ Pure mathematics is left out.
      corrected; two links were dropped for want of a source (`VERIFICATION.md`).
   4. The contents page and the map open on the foundations, then the key laws, then everything; a page for each theory; the way from the foundations on each equation's page. Built; waits for the
      owner's OK of the preview.
-  5. "Same mathematical form" links, found from the formulas. Next.
+  5. "The same mathematical form": 417 equations share their form with at least one other. It is found from the formulas (`web/forms.ts`), and each of their pages has a table of which quantity plays
+     which part. Built; waits for the owner's OK of a preview on a sample.
 - **Map on short windows, 23 Dec 2026:** on a laptop the foot of the map lay below the window, and so did the bar with the "Details" button. The bar now stays inside the window, and scrolling
   over a map that is partly hidden first brings it into view and only then zooms (`DECISIONS.md`, `VERIFICATION.md`). Each equation's page links to all four map views.
 - **Source copies, 24 Dec 2026:** nearly all sources are saved in the owner's private store; each is recorded here with its SHA-256 where it could be checked. A file over 10 MB is saved but still marked `pending` here unless it was hashed in the browser, because the tools available could not hash it (the owner chose not to download large GitHub zips a second time). Not yet saved: one record that shares another's zip (`cheung-skulenotes`). Tatum's Geometric Optics was saved by the owner from the LibreTexts full-book export of 9 June 2026, so it may differ from the page version the record cites.
@@ -148,6 +149,7 @@ Pure mathematics is left out.
 - Search by quantities: `find.ts` (matching and suggestions, pure), `finddata.ts` (what it needs, made at build time), `find-page.ts` (the two boxes and
   the lines on the cards).
 - Foundations: `foundations.ts` (which links the order from the foundations uses, the shortest ways, the key-law rule; pure).
+- Same mathematical form: `forms.ts` (the form of a formula, pure; its rules are at the top), `same-form.ts` (which equations share one, and their order).
 - Map: `mapdata.ts` (what the map needs, made at build time), `maplinks.ts` (each entry's one place, and the three amounts shown), `map-page.ts` (view switch, details,
   address), `map-atlas.ts`, `map-steps.ts`, `map-one.ts` (also draws the path on an equation's page), `map-key.ts`,
   `map-layout.ts`, `map-shared.ts`, `map.css`.

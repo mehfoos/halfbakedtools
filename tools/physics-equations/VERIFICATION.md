@@ -613,3 +613,11 @@ The source's example loads and matches on all 77 of the equation pages looked at
   other page, all four map views at all three amounts): none wider than the window, no error in the console. The switch, the details, the address, the tick boxes of the foundations view, the unfolding
   list and the search were operated. Without JavaScript the contents page shows the foundations. Not checked: a real phone, Safari, Firefox, a screen reader.
 - Worth knowing when reading the map: Newton's second law stands under quantum mechanics, because Schrödinger's equation gives it for averages (Ehrenfest's theorem), and with it most of mechanics.
+
+## Equations of the same form (24 Dec 2026)
+
+- 417 of 1,674 equations share a form with at least one other: 110 forms, 77 of them across subjects. The forms are calculated, so they have no source, and the pages say so.
+- `web/forms.test.ts` checks the rules on made-up formulas that must match and that must not, and then every pair in the records: they list each other and print the same pattern. Pairs whose formulas only
+  multiply, divide and take powers (more than 200) are also checked by numbers: with equal values for matched quantities, the two formulas stay in one fixed ratio. That test does not cover forms with sums,
+  exponentials or sines.
+- The numbers found two faults while this was built, both mended: a − b·c had been taken for b·c − a, and two equations of one form could list their quantities in a different order.

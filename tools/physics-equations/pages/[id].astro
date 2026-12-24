@@ -9,7 +9,7 @@ import "../web/style.css";
 import "../web/tables/tables.css";
 import { ENTRIES, SUBJECTS, LEVELS } from "../web/records.ts";
 import { VIEW_NAMES } from "../web/map-shared.ts";
-import { F, approxNotes, calcData, chainHtml, calculatorHtml, checksNote, checksTable, cite, connections, dimensionsHtml, dimensionsNote, entryUrl, familyBox, formula, json, lowered, noScript, path, pathLine, picturesHtml, solvedCases, secondLine, secondNotes, sourceLine, subjectUrl, symbolTable, tags, toolUrl, topicUrl } from "../web/render.ts";
+import { F, approxNotes, calcData, chainHtml, calculatorHtml, checksNote, checksTable, cite, connections, dimensionsHtml, dimensionsNote, entryUrl, familyBox, formula, json, lowered, noScript, path, pathLine, picturesHtml, sameFormHtml, solvedCases, secondLine, secondNotes, sourceLine, subjectUrl, symbolTable, tags, toolUrl, topicUrl } from "../web/render.ts";
 
 export const getStaticPaths = () => ENTRIES.map((e) => ({ params: { id: e.id } }));
 const e = ENTRIES.find((x) => x.id === Astro.params.id)!;
@@ -69,6 +69,7 @@ const pictures = picturesHtml(e);
     </div>
     <Fragment set:html={chain} />
     <Fragment set:html={connections(e)} />
+    <Fragment set:html={sameFormHtml(e)} />
     {whole.n > 0 && <details>
       <summary>Everything it rests on <span class="summary-note">{whole.n === 1 ? "1 equation" : `${whole.n} equations`}, as a picture</span></summary>
       <div class="details-body">

@@ -283,3 +283,24 @@ td > details.pe-more { margin: 0 0 0 -10px; background: none; }
 .pe-picture .pp-frame { fill: none; stroke: var(--text); stroke-width: 1.3; }
 .pe-picture .pp-dashed { fill: none; stroke: #6b6b6b; stroke-width: 1.3; stroke-dasharray: 5 4; }
 .pe-picture .pp-line.pp-full { fill: var(--text); }
+
+/* Equations of the same form, side by side: a table, and on a narrow screen a block for each equation. */
+.pe-forms { width: 100%; border-collapse: collapse; margin: 0.75rem 0; }
+.pe-forms th, .pe-forms td { text-align: left; vertical-align: top; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+.pe-forms tbody th { width: 34%; }
+.pe-forms tbody th > .muted { font-size: 0.85em; }
+.pe-forms td i { display: none; }
+.pe-forms .katex { font-size: 1.1em; }
+.pe-formq { display: block; font-size: 0.85em; }
+.pe-forms .pe-here { background: var(--beige); }
+.pe-forms .pe-here > :first-child { padding-left: 0.6rem; }
+@media (max-width: 700px) {
+  .pe-forms, .pe-forms tbody, .pe-forms tr, .pe-forms tbody th, .pe-forms td { display: block; width: auto; }
+  .pe-forms thead { display: none; }
+  .pe-forms tr { border-bottom: 1px solid var(--line); padding: 0.6rem 0; }
+  .pe-forms .pe-here { padding-left: 0.6rem; }
+  .pe-forms .pe-here > :first-child { padding-left: 0; }
+  .pe-forms tbody th, .pe-forms td { border: 0; padding: 0.15rem 0; }
+  .pe-forms td i { display: inline-block; min-width: 1.6rem; }
+  .pe-formq { display: inline; margin-left: 0.3rem; }
+}
