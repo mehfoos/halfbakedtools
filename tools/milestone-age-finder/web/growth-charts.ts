@@ -148,8 +148,8 @@ export function stepNote(d: GrowthData, id: RefId, win: WindowId, sex: Sex, meas
   const r = REFS.find((x) => x.id === id)!;
   if (id === "japan") return "To 6 years 5 months the lines are percentiles from a national survey of young children, by month. After that the school survey gives only an average.";
   if (id === "thailand") return "Under 5 years Thailand uses WHO's standards. Its own tables start at 6 years, so there is nothing to draw between.";
-  return r.whoUnder ? `The lines jump at ${r.whoUnder / 12} years because two sets of figures meet there: WHO's standards, which ${r.name} uses under ${r.whoUnder / 12}, and its own, from other children. A child's percentile can change there without any change in the child.`
-    : "The lines jump slightly at 5 years because WHO changes there from its standards for young children to a separate reference for older ones, from other children.";
+  return r.whoUnder ? `The lines jump at ${r.whoUnder / 12} years because two sets of figures meet there: WHO's standards, which ${/^United/.test(r.name) ? "the " : ""}${r.name} uses under ${r.whoUnder / 12}, and its own, from other children. A child's percentile can change there without any change in the child.${r.step ? ` ${r.step}` : ""}`
+    : "The lines jump slightly at 5 years because WHO changes there from its standards for young children to a separate reference for older ones, mostly from other children. WHO mixed in some of the young children's data to make the two meet smoothly, which left a step of up to 0.4 cm and 0.4 kg. The step is in WHO's tables, not in how children grow.";
 }
 
 /** The figures behind the growth chart: every published row in the window (WHO's daily table at whole months). */

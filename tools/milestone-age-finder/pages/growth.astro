@@ -1,6 +1,6 @@
 ---
 // Height, weight, body mass index and head size: the visitor enters a child's details, and the page shows where they
-// fall in WHO's and six countries' published tables. Chosen by the owner on 24 Dec 2026 (DECISIONS.md); the only page of
+// fall in WHO's and seven countries' published tables. Chosen by the owner on 24 Dec 2026 (DECISIONS.md); the only page of
 // this tool that asks about a child. Calculations: web/growth.ts. Drawing: web/growth-charts.ts. Nothing is stored.
 import { readFileSync } from "node:fs";
 import ToolLayout from "@site/layouts/ToolLayout.astro";
@@ -20,10 +20,10 @@ const eng = (group: string) => england.find(([g]) => g === group)![1];
 const whoMedian = (sex: Sex, months: number) =>
   rowLines(pickRow(data.refs.who[sex].height, ageFromYearsMonths(Math.floor(months / 12), months % 12)!)!).find((l) => l.name === "P50")!.value;
 ---
-<ToolLayout slug="milestone-age-finder" page="growth" description="Enter a child's age, height, weight and head size and see where they fall in the growth figures of the World Health Organization, China, India, the United States, Japan, South Korea and Thailand.">
+<ToolLayout slug="milestone-age-finder" page="growth" description="Enter a child's age, height, weight and head size and see where they fall in the growth figures of the World Health Organization, China, India, the United States, Japan, Thailand, the United Kingdom and South Korea.">
   <div class="gr-page">
   <h1>Height and weight</h1>
-  <p class="lede">Enter your child's details to see where their height, weight, body mass index and head size fall in the World Health Organization's figures and in those of six countries. Fill in only what you have.</p>
+  <p class="lede">Enter your child's details to see where their height, weight, body mass index and head size fall in the World Health Organization's figures and in those of seven countries. Fill in only what you have.</p>
 
   <form id="g-form" class="g-form sans" autocomplete="off">
     <fieldset class="g-field">
@@ -58,7 +58,7 @@ const whoMedian = (sex: Sex, months: number) =>
     <div class="g-field">
       <label for="g-head">Head size (circumference)</label>
       <span class="g-inline"><input type="text" id="g-head" inputmode="decimal" size="6" /> <span data-unit="head">cm</span></span>
-      <span class="small">To 5 years; South Korea to 6.</span>
+      <span class="small">To 5 years; South Korea to 6, the UK to 17 or 18.</span>
     </div>
     <div class="g-field g-wide">
       <label for="g-ref">Main reference</label>
