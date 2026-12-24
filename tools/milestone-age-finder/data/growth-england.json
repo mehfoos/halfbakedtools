@@ -1,0 +1,206 @@
+{
+ "Bangladeshi": {
+  "4 to 5": {
+   "under": 3.3,
+   "measured": 8693,
+   "obese": 10.4
+  },
+  "10 to 11": {
+   "under": 2.9,
+   "measured": 9657,
+   "obese": 29.4
+  }
+ },
+ "Chinese": {
+  "4 to 5": {
+   "under": 1.4,
+   "measured": 2071,
+   "obese": 4.6
+  },
+  "10 to 11": {
+   "under": 3.2,
+   "measured": 4579,
+   "obese": 14.6
+  }
+ },
+ "Indian": {
+  "4 to 5": {
+   "under": 5.6,
+   "measured": 21611,
+   "obese": 6.4
+  },
+  "10 to 11": {
+   "under": 5.0,
+   "measured": 22671,
+   "obese": 20.6
+  }
+ },
+ "Pakistani": {
+  "4 to 5": {
+   "under": 3.2,
+   "measured": 22505,
+   "obese": 10.9
+  },
+  "10 to 11": {
+   "under": 3.8,
+   "measured": 25575,
+   "obese": 26.9
+  }
+ },
+ "Any other Asian background": {
+  "4 to 5": {
+   "under": 3.0,
+   "measured": 12498,
+   "obese": 9.3
+  },
+  "10 to 11": {
+   "under": 3.3,
+   "measured": 13780,
+   "obese": 23.7
+  }
+ },
+ "Black African": {
+  "4 to 5": {
+   "under": 1.0,
+   "measured": 21239,
+   "obese": 15.6
+  },
+  "10 to 11": {
+   "under": 1.1,
+   "measured": 25552,
+   "obese": 30.3
+  }
+ },
+ "Black Caribbean": {
+  "4 to 5": {
+   "under": 0.8,
+   "measured": 3680,
+   "obese": 14.2
+  },
+  "10 to 11": {
+   "under": 1.0,
+   "measured": 4820,
+   "obese": 31.1
+  }
+ },
+ "Any other Black background": {
+  "4 to 5": {
+   "under": 1.2,
+   "measured": 4711,
+   "obese": 13.8
+  },
+  "10 to 11": {
+   "under": 1.1,
+   "measured": 5766,
+   "obese": 30.7
+  }
+ },
+ "White and Asian": {
+  "4 to 5": {
+   "under": 1.7,
+   "measured": 8407,
+   "obese": 7.4
+  },
+  "10 to 11": {
+   "under": 2.6,
+   "measured": 8379,
+   "obese": 19.2
+  }
+ },
+ "White and Black African": {
+  "4 to 5": {
+   "under": 0.8,
+   "measured": 4874,
+   "obese": 13.6
+  },
+  "10 to 11": {
+   "under": 0.7,
+   "measured": 5443,
+   "obese": 28.2
+  }
+ },
+ "White and Black Caribbean": {
+  "4 to 5": {
+   "under": 0.5,
+   "measured": 7720,
+   "obese": 13.4
+  },
+  "10 to 11": {
+   "under": 0.9,
+   "measured": 7687,
+   "obese": 28.4
+  }
+ },
+ "Any other mixed background": {
+  "4 to 5": {
+   "under": 1.1,
+   "measured": 16556,
+   "obese": 10.4
+  },
+  "10 to 11": {
+   "under": 1.6,
+   "measured": 16513,
+   "obese": 22.2
+  }
+ },
+ "White British": {
+  "4 to 5": {
+   "under": 0.4,
+   "measured": 293720,
+   "obese": 10.9
+  },
+  "10 to 11": {
+   "under": 1.1,
+   "measured": 331239,
+   "obese": 21.4
+  }
+ },
+ "White Irish": {
+  "4 to 5": {
+   "under": 0.3,
+   "measured": 1354,
+   "obese": 12.3
+  },
+  "10 to 11": {
+   "under": 1.0,
+   "measured": 1392,
+   "obese": 21.0
+  }
+ },
+ "Any other White background": {
+  "4 to 5": {
+   "under": 0.8,
+   "measured": 42314,
+   "obese": 9.6
+  },
+  "10 to 11": {
+   "under": 1.4,
+   "measured": 45243,
+   "obese": 22.9
+  }
+ },
+ "Any other ethnic group": {
+  "4 to 5": {
+   "under": 1.3,
+   "measured": 15940,
+   "obese": 11.2
+  },
+  "10 to 11": {
+   "under": 1.4,
+   "measured": 16978,
+   "obese": 26.7
+  }
+ },
+ "Not stated or invalid": {
+  "4 to 5": {
+   "under": 1.4,
+   "measured": 46138,
+   "obese": 10.6
+  },
+  "10 to 11": {
+   "under": 1.6,
+   "measured": 53145,
+   "obese": 23.0
+  }
+ }
+}

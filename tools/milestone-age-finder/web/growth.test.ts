@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { REFS, ageFromYearsMonths, ageFromDates, pickRow, place, rowLines, lmsZ, lmsValue, normalCdf, curves, farOff, lineLabel, monthsLabel, readNumber, withWho } from "./growth.ts";
+import { REFS, ageFromYearsMonths, ageFromDates, pickRow, place, rowLines, lmsZ, lmsValue, normalCdf, curves, farOff, lineLabel, monthsLabel, readNumber, withWho, bmiOf, middleLine } from "./growth.ts";
 import type { GrowthData, RefId, Sex, Measure, Segment } from "./growth.ts";
 
 const data = JSON.parse(readFileSync(new URL("../data/growth.json", import.meta.url), "utf8")) as GrowthData;
@@ -104,8 +104,8 @@ test("z-scores and the normal distribution", () => {
 });
 
 test("ages", () => {
-  assert.deepEqual(ageFromDates("2024-01-31", "2024-02-29"), { days: 29, months: 1, years: 0 });
-  assert.deepEqual(ageFromDates("2020-06-15", "2026-06-14"), { days: 2190, months: 71, years: 5 });
+  assert.deepEqual(ageFromDates("2024-01-31", "2024-02-29"), { days: 29, months: 1, years: 0, rest: 0 });
+  assert.deepEqual(ageFromDates("2020-06-15", "2026-06-14"), { days: 2190, months: 71, years: 5, rest: 29 });
   assert.equal(ageFromDates("2026-02-30", "2026-06-14"), null);
   assert.equal(ageFromDates("2026-06-15", "2026-06-14"), null);
   assert.equal(ageFromYearsMonths(3, 12), null);
@@ -199,4 +199,75 @@ test("a slip in a weight is caught where the z-score can't show it", () => {
   assert.ok(!farOff(us, median * 1.9, "weight"));
   assert.ok(farOff(row("who", "boys", "height", 5)!, 60, "height"));
   assert.ok(!farOff(row("china", "boys", "height", 7)!, 160, "height"));
+});
+
+test("body mass index and head size: values the sources print", () => {
+  near(bmiOf(110, 20), 16.529, 0.001);
+  // bfa-boys-zscore-expanded: day 0 SD0 13.407, SD2 16.326; bfa-boys-z-2007: month 228 SD0 22.188. hcfa-boys: day 1856 SD2 53.769.
+  near(place(row("who", "boys", "bmi", 0)!, 16.326).z!, 2, 0.002);
+  near(line("who", "boys", "bmi", 19, 0, "P50"), 22.188, 0.001);
+  const hc = data.refs.who.boys.head![0];
+  if (hc.kind === "lms") near(lmsValue(hc.L[1856], hc.M[1856], hc.S[1856], 2), 53.769, 0.001);
+  assert.equal(line("china", "boys", "bmi", 2, 0, "P97"), 18.8);
+  assert.equal(line("china", "girls", "head", 3, 0, "P50"), 48.5);
+  near(line("japan", "boys", "head", 3, 0, "P97"), 52.6, 0.051);
+  near(line("korea", "boys", "head", 6, 0, "P3"), 49, 0.051);
+  assert.equal(row("korea", "boys", "bmi", 2, 0)!.age, "2 years (WHO's standards)");
+  for (const id of ["japan", "thailand"] as RefId[]) assert.equal(row(id, "girls", "bmi", 10), null);
+});
+
+test("India's body mass index lines keep the Academy's names", () => {
+  const p = row("india", "boys", "bmi", 10)!;
+  assert.deepEqual(rowLines(p).map((l) => l.value), [12.9, 13.2, 13.8, 14.9, 16.4, 18, 20.5]);
+  assert.equal(middleLine(rowLines(p))!.value, 16.4);
+  assert.equal(place(p, 17).text, "50th percentile to overweight line (71st)");
+  assert.equal(place(p, 19).text, "overweight line (71st) to obesity line (90th)");
+  assert.equal(place(p, 25).text, "above the obesity line (90th)");
+  assert.equal(place(p, 15).text, "25th to 50th percentile");
+});
+
+test("CDC's body mass index says nothing past its last printed percentile", () => {
+  const p = row("us", "girls", "bmi", 10)!;
+  assert.deepEqual([place(p, 40).text, place(p, 40).z], ["above the 97th percentile", undefined]);
+  assert.ok(place(p, 17).z !== undefined);
+});
+
+test("Thailand: the edges of the printed classes, no median, nothing at 5 years", () => {
+  // Read by eye from the page images of Tables 6 and 7.
+  const v = (sex: Sex, k: Measure, y: number, m: number) => rowLines(row("thailand", sex, k, y, m)!).map((l) => l.value);
+  assert.deepEqual(v("girls", "weight", 6, 0), [15.1, 16, 25.4, 27.9]);
+  assert.deepEqual(v("boys", "weight", 6, 11), [16.9, 18, 27.8, 30.2]);
+  assert.deepEqual(v("girls", "height", 7, 0), [110.2, 112.9, 127.4, 130]);
+  assert.deepEqual(v("boys", "height", 13, 10), [148.5, 152.3, 173.7, 177.1]);
+  assert.deepEqual(v("boys", "weight", 19, 0), [45.3, 48.9, 76.2, 81.9]);
+  const p = row("thailand", "boys", "height", 7)!;
+  assert.equal(middleLine(rowLines(p)), undefined);
+  assert.equal(place(p, 120).text, "−1.5 SD to +1.5 SD");
+  assert.ok(!farOff(p, 300, "height"));
+  const all = withWho(data);
+  assert.equal(pickRow(all.refs.thailand.boys.height, at(4, 11))!.seg.whos, true);
+  assert.equal(pickRow(all.refs.thailand.boys.height, at(5, 6)), null);
+});
+
+test("England by ethnic group: figures read from the table", () => {
+  const e = JSON.parse(readFileSync(new URL("../data/growth-england.json", import.meta.url), "utf8"));
+  assert.deepEqual([e.Chinese["10 to 11"].obese, e["Black Caribbean"]["10 to 11"].obese, e.Indian["4 to 5"].under, e["White British"]["4 to 5"].under], [14.6, 31.1, 5.6, 0.4]);
+});
+
+test("Thailand counts more than 15 days left over as another month", () => {
+  // The manual's example, printed page 18: born 29/9/2552, measured 20/5/2563, is 10 years 7 months 21 days, read as 10 years 8 months.
+  const age = ageFromDates("2009-09-29", "2020-05-20")!, on = (b: string, m: string) => pickRow(data.refs.thailand.girls.height, ageFromDates(b, m)!)?.age;
+  assert.deepEqual([age.years, age.months % 12, age.rest], [10, 7, 21]);
+  assert.equal(pickRow(data.refs.thailand.boys.height, age)!.age, "10 years 8 months");
+  assert.equal(on("2016-01-01", "2026-01-16"), "10 years");
+  assert.equal(on("2016-01-01", "2026-01-17"), "10 years 1 month");
+  assert.equal(on("2020-01-01", "2025-12-17"), "6 years"); // 5 years 11 months 16 days
+  assert.equal(on("2020-01-01", "2025-12-16"), undefined);
+});
+
+test("China's birth row is for the day of birth only", () => {
+  for (const k of ["height", "weight", "bmi", "head"] as Measure[]) {
+    const on = (days: number) => pickRow(data.refs.china.boys[k], { days, months: days > 30 ? 1 : 0, years: 0 })?.age;
+    assert.deepEqual([on(0), on(1), on(26), on(27), on(31)], ["at birth", undefined, undefined, "1 month", "1 month"], k);
+  }
 });

@@ -1,26 +1,29 @@
 ---
-// Height and weight: the visitor enters a child's sex, age, height and weight, and the page shows where they fall in
-// WHO's and five countries' published tables. Chosen by the owner on 24 Dec 2026 (DECISIONS.md); the only page of
+// Height, weight, body mass index and head size: the visitor enters a child's details, and the page shows where they
+// fall in WHO's and six countries' published tables. Chosen by the owner on 24 Dec 2026 (DECISIONS.md); the only page of
 // this tool that asks about a child. Calculations: web/growth.ts. Drawing: web/growth-charts.ts. Nothing is stored.
 import { readFileSync } from "node:fs";
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
 import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
-import { REFS, ageFromYearsMonths, pickRow, rowLines } from "../web/growth.ts";
+import { MEASURES, REFS, TITLES, ageFromYearsMonths, pickRow, rowLines } from "../web/growth.ts";
 import type { GrowthData, Sex } from "../web/growth.ts";
 import { WINDOWS } from "../web/growth-charts.ts";
 const { cite } = referencesFor(references);
 const base = import.meta.env.BASE_URL;
 const home = `${base}tools/milestone-age-finder/`;
 const data = JSON.parse(readFileSync("tools/milestone-age-finder/data/growth.json", "utf8")) as GrowthData;
+type Share = { under: number; obese: number; measured: number };
+const england = Object.entries(JSON.parse(readFileSync("tools/milestone-age-finder/data/growth-england.json", "utf8")) as Record<string, Record<"4 to 5" | "10 to 11", Share>>);
+const eng = (group: string) => england.find(([g]) => g === group)![1];
 const whoMedian = (sex: Sex, months: number) =>
   rowLines(pickRow(data.refs.who[sex].height, ageFromYearsMonths(Math.floor(months / 12), months % 12)!)!).find((l) => l.name === "P50")!.value;
 ---
-<ToolLayout slug="milestone-age-finder" page="growth" description="Enter a child's age, height and weight and see where they fall in the growth figures of the World Health Organization, China, India, the United States, Japan and South Korea.">
+<ToolLayout slug="milestone-age-finder" page="growth" description="Enter a child's age, height, weight and head size and see where they fall in the growth figures of the World Health Organization, China, India, the United States, Japan, South Korea and Thailand.">
   <div class="gr-page">
   <h1>Height and weight</h1>
-  <p class="lede">Enter your child's details to see where their height and weight fall in the World Health Organization's figures and in those of five countries.</p>
+  <p class="lede">Enter your child's details to see where their height, weight, body mass index and head size fall in the World Health Organization's figures and in those of six countries. Fill in only what you have.</p>
 
   <form id="g-form" class="g-form sans" autocomplete="off">
     <fieldset class="g-field">
@@ -52,6 +55,11 @@ const whoMedian = (sex: Sex, months: number) =>
       <label for="g-weight">Weight</label>
       <span class="g-inline"><input type="text" id="g-weight" inputmode="decimal" size="6" /> <span data-unit="weight">kg</span></span>
     </div>
+    <div class="g-field">
+      <label for="g-head">Head size (circumference)</label>
+      <span class="g-inline"><input type="text" id="g-head" inputmode="decimal" size="6" /> <span data-unit="head">cm</span></span>
+      <span class="small">To 5 years; South Korea to 6.</span>
+    </div>
     <div class="g-field g-wide">
       <label for="g-ref">Main reference</label>
       <select id="g-ref">{REFS.map((r) => <option value={r.id}>{r.name}</option>)}</select>
@@ -61,7 +69,7 @@ const whoMedian = (sex: Sex, months: number) =>
       <span class="g-mode"><label><input type="radio" name="g-units" value="metric" checked /> cm, kg</label> <label><input type="radio" name="g-units" value="imperial" /> inches, pounds</label></span>
     </fieldset>
     <div class="g-field g-end"><button type="button" id="g-clear" class="small">Clear</button></div>
-    <p class="small g-private">What you enter stays in this page. It isn't sent, saved or put in the address, and it goes when you close or reload the page. Under 2 years, measure length lying down; from 2 years, height standing up.</p>
+    <p class="small g-private">What you enter stays in this page. It isn't sent, saved or put in the address, and it goes when you close or reload the page. Under 2 years, measure length lying down; from 2 years, height standing up. For head size, measure round the head just above the eyebrows and over the part that sticks out most at the back <Fragment set:html={cite("nhc-growth-under-7")} />. Body mass index is worked out from height and weight.</p>
   </form>
   <noscript><p class="notice">This page needs JavaScript to draw the charts.</p></noscript>
 
@@ -79,13 +87,17 @@ const whoMedian = (sex: Sex, months: number) =>
 
   <h2 class="area-h">Side by side in every reference</h2>
   <p class="sans">The same age and sex (<span class="g-at"></span>) in each reference that covers it. A child can sit at a different percentile in each, because each one measured different children at a different time.</p>
-  <p class="g-key small sans"><span class="k-band"></span> 3rd to 97th percentile <span class="k-in"></span> middle half <span class="k-mid"></span> median <span class="k-mean"></span> average (Japan from 6 years 6 months; an average weight is usually above the median, so most children are below it). China from 7 years: −2 to +2 SD and −1 to +1 SD instead, about the 2nd to 98th and 16th to 84th percentiles if heights are normally distributed.</p>
-  <h3>Height</h3>
-  <div id="g-strip-height"></div>
-  <details class="g-tab"><summary>Height as a table</summary><div id="g-table-height"></div></details>
-  <h3>Weight</h3>
-  <div id="g-strip-weight"></div>
-  <details class="g-tab"><summary>Weight as a table</summary><div id="g-table-weight"></div></details>
+  <p class="g-key small sans"><span class="k-band"></span> 3rd to 97th percentile <span class="k-in"></span> middle half <span class="k-mid"></span> median <span class="k-mean"></span> average (Japan from 6 years 6 months; an average weight is usually above the median, so most children are below it).</p>
+  <p class="small sans">Some sources print other lines. China from 7 years: −2 to +2 SD and −1 to +1 SD instead, about the 2nd to 98th and 16th to 84th percentiles if heights are normally distributed. Thailand from 6 years: −2 to +2 SD and −1.5 to +1.5 SD, with no median. India's body mass index from 5 years: the 3rd percentile to the Academy's obesity line, with no middle half.</p>
+  {MEASURES.map((k) => (
+    <Fragment>
+      <h3>{TITLES[k]}</h3>
+      {k === "bmi" && <p class="sans">Weight in kilograms divided by the square of height in metres. The usual range changes with age, so a child's figure can't be read against an adult's.</p>}
+      <div id={`g-strip-${k}`}></div>
+      {k === "bmi" && <p id="g-note-bmi" class="small sans" hidden>India's overweight and obesity lines are the Indian Academy of Pediatrics' own; the number after each is the percentile it is in India's table. Other bodies have cut-offs of their own, not shown here. Being past a line is not a diagnosis.</p>}
+      <details class="g-tab"><summary>{TITLES[k]} as a table</summary><div id={`g-table-${k}`}></div></details>
+    </Fragment>
+  ))}
 
   <h2 class="area-h">On the growth chart</h2>
   <p class="sans">The chart shows <span class="g-refname"></span>. Change it with "Main reference" above.</p>
@@ -98,9 +110,9 @@ const whoMedian = (sex: Sex, months: number) =>
     <label><input type="checkbox" id="g-other" /> Add the other sex's median</label>
   </div>
   <p class="small sans" id="g-otherkey" hidden></p>
-  {(["height", "weight"] as const).map((k) => (
+  {MEASURES.map((k) => (
     <Fragment>
-      <h3>{k === "height" ? "Height by age" : "Weight by age"}</h3>
+      <h3>{TITLES[k]} by age</h3>
       <div id={`g-chart-${k}`} class="g-chart"></div>
       <p id={`g-read-${k}`} class="small sans g-read"></p>
       <p id={`g-step-${k}`} class="small sans"></p>
@@ -113,10 +125,21 @@ const whoMedian = (sex: Sex, months: number) =>
     <li><strong>Sex.</strong> Every source has separate tables for girls and boys. In WHO's tables the median girl and boy are {whoMedian("girls", 60).toFixed(1)} and {whoMedian("boys", 60).toFixed(1)} cm at 5 years, {whoMedian("girls", 144).toFixed(1)} and {whoMedian("boys", 144).toFixed(1)} cm at 12, and {whoMedian("girls", 228).toFixed(1)} and {whoMedian("boys", 228).toFixed(1)} cm at 19 <Fragment set:html={cite("who-growth-0-5", "who-growth-5-19")} />.</li>
     <li><strong>Country, in the first two years.</strong> WHO followed children in six countries, all growing in conditions meant to support healthy growth. Of the variation in their length from birth to 2 years, 3% went with the country they lived in and 70% with differences between children in the same place <Fragment set:html={cite("mgrs-parental-height", "cdc-who-under-2")} />.</li>
     <li><strong>Parents' height.</strong> At 6 to 24 months, in the same study, the parents' average height accounted for about 16% of the differences between children, from 11% in Ghana to 21% in India. It didn't look at older children <Fragment set:html={cite("mgrs-parental-height")} />.</li>
-    <li><strong>Family origin.</strong> None of the references here has separate figures by ethnic group. Differences within a country exist: in one Dutch study of 2009, 18 year olds with a parent born in Turkey or Morocco were 5.5 to 7 cm shorter than those of Dutch origin <Fragment set:html={cite("nl-turkish-moroccan")} />.</li>
+    <li><strong>Ethnic group.</strong> None of the references here has separate figures by ethnic group. Differences within a country exist. England weighs and measures children at school: in 2025 to 2026, {eng("Chinese")["10 to 11"].obese}% of Chinese and {eng("Black Caribbean")["10 to 11"].obese}% of Black Caribbean children aged 10 to 11 were counted as living with obesity, and {eng("Indian")["4 to 5"].under}% of Indian and {eng("White British")["4 to 5"].under}% of White British children aged 4 to 5 as underweight <Fragment set:html={cite("ohid-ncmp-2025-26")} />. All groups are in the table below. The Indian Academy of Pediatrics draws its lines for overweight and obesity to meet an adult body mass index of 23 and 27, because it says Asians have more body fat and more heart and metabolic risk at a lower body mass index <Fragment set:html={cite("iap-growth-5-18")} />. For height, in one Dutch study of 2009, 18 year olds with a parent born in Turkey or Morocco were 5.5 to 7 cm shorter than those of Dutch origin <Fragment set:html={cite("nl-turkish-moroccan")} />.</li>
     <li><strong>Who was measured, and when.</strong> WHO's figures from 5 years rest mostly on children measured in the United States for a 1977 reference <Fragment set:html={cite("who-2007-paper")} />, so WHO and the United States are not independent of each other there. India's own figures, from 5 years, come from better-off families in cities. Most of the United States' come from surveys of 1963 to 1980, so its weights are from before obesity became more common. Japan's are recent. The table below has the details.</li>
     <li><strong>Puberty.</strong> Growth speeds up in puberty, which starts at different ages: see <a href={`${home}puberty/`}>Puberty</a>. That is why WHO gives no weight for age past 10 <Fragment set:html={cite("who-weight-to-10")} />.</li>
   </ul>
+
+  <details class="g-tab">
+    <summary>England: underweight and obesity by ethnic group, 2025 to 2026</summary>
+    <p>Share of children measured in state schools, by body mass index <Fragment set:html={cite("ohid-ncmp-2025-26")} />. Underweight is under the 2nd centile and obesity the 95th centile or above of one UK reference from 1990, the same for every group. These cut-offs are for counting a population, not for judging one child: for that, the programme uses the 91st centile for overweight and the 98th for obesity. Some shares rest on few children: 28 Chinese and 4 White Irish children aged 4 to 5 were underweight. The table doesn't say why the groups differ.</p>
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Table: England by ethnic group">
+      <table>
+        <thead><tr><th>Ethnic group</th><th class="num">Underweight, 4 to 5 years</th><th class="num">Underweight, 10 to 11</th><th class="num">Obesity, 4 to 5 years</th><th class="num">Obesity, 10 to 11</th><th class="num">Children measured</th></tr></thead>
+        <tbody>{england.map(([g, a]) => <tr><th scope="row">{g}</th><td class="num">{a["4 to 5"].under.toFixed(1)}%</td><td class="num">{a["10 to 11"].under.toFixed(1)}%</td><td class="num">{a["4 to 5"].obese.toFixed(1)}%</td><td class="num">{a["10 to 11"].obese.toFixed(1)}%</td><td class="num">{(a["4 to 5"].measured + a["10 to 11"].measured).toLocaleString("en-GB")}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </details>
 
   <h2 class="area-h">The references</h2>
   <div class="table-scroll" tabindex="0" role="region" aria-label="Table: the references">
@@ -127,7 +150,7 @@ const whoMedian = (sex: Sex, months: number) =>
   </div>
   <p>Many other countries use WHO's figures as their own: by April 2011, 125 countries had adopted its under-5 standards <Fragment set:html={cite("who-standards-worldwide")} />. For a country not listed here, WHO's is the place to start.</p>
   <Caveat kind="assumption">China's standard for 7 to 18 years lists whole years without saying what they cover. They are read here as completed years: "7 years" is used from the 7th to the 8th birthday, and drawn in the middle of that year on the chart. The source doesn't settle it. If it meant the exact birthday, the lines would apply about half a year earlier, which moves the comparison by up to 4 cm.</Caveat>
-  <Caveat kind="translated">The Chinese, Japanese and Korean sources were read and put into English by this site.</Caveat>
+  <Caveat kind="translated">The Chinese, Japanese, Korean and Thai sources were read and put into English by this site.</Caveat>
   <p class="small sans about-line">How each result is worked out, and what was left out: <a href={`${home}methods/#growth`}>Methods and sources</a>.</p>
   </div>
   <script>
