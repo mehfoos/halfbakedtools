@@ -1714,6 +1714,23 @@
       ]
     },
     {
+      "id": "nhc-feeding-guide-2025",
+      "pre": "National Health Commission of the People's Republic of China,",
+      "title": "Service guide for assessing the nutrition and feeding of infants and young children (trial), annex 3: length and height for age under 3 years",
+      "style": "italic",
+      "post": "In Chinese, document 452 of 2024, online Feb. 2025.",
+      "url": "https://www.gov.cn/zhengce/zhengceku/202502/P020250208671404399671.pdf",
+      "licence": "No copyright or reuse notice in the document",
+      "usedFor": "China's use of figures equal to WHO's for height under 3 years; its figures are not copied",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "nhc2025_infant-feeding-assessment-guide.pdf",
+          "sha256": "a6416ac98108d7bc4c4cc5bd1f420839f5d6d8c86ca450e1afde36d691d1c3b1"
+        }
+      ]
+    },
+    {
       "id": "iap-growth-5-18",
       "pre": "Indian Academy of Pediatrics Growth Charts Committee, V. Khadilkar et al.,",
       "title": "Revised IAP growth charts for height, weight and body mass index for 5- to 18-year-old Indian children",
@@ -1934,7 +1951,7 @@
       "ownerCopy": [
         {
           "file": "pbb_premature-growth-development.html",
-          "pending": true
+          "sha256": "cdb530eb1046d432558ef548b14b47430c9fb14a992042ad49966934420ac7db"
         }
       ]
     },
@@ -1951,7 +1968,7 @@
       "ownerCopy": [
         {
           "file": "who2012_growth-standards-worldwide-use.html",
-          "pending": true
+          "sha256": "5b1653c73fffa2867e80aeafc1bddff2778442cbd807d6b17c59f131c99a219e"
         }
       ]
     },

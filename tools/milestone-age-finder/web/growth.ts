@@ -20,7 +20,7 @@ export const REFS: { id: RefId; name: string; short: string; source: string; age
   { id: "who", name: "WHO, international", short: "WHO", source: "World Health Organization", ages: "Height: birth to 19 years. Weight: birth to 10 years",
     who: "Under 5: children in six countries, growing in conditions meant to support healthy growth. From 5: mostly children measured in the United States for a 1977 reference, joined to the under-5 figures.", cite: ["who-growth-0-5", "who-growth-5-19", "cdc-charts-what-to-know", "who-2007-paper"] },
   { id: "china", name: "China", short: "China", source: "National Health Commission", ages: "Height: birth to 18 years. Weight: birth to under 7 years",
-    who: "The two standards do not say which children were measured.", cite: ["nhc-growth-under-7", "nhc-height-7-18"] },
+    who: "The two standards do not say which children were measured. For heights under 3, the Commission's 2025 guide to assessing how young children are fed prints figures that match WHO's, not these.", cite: ["nhc-growth-under-7", "nhc-height-7-18", "nhc-feeding-guide-2025"] },
   { id: "india", name: "India", short: "India", source: "Indian Academy of Pediatrics", ages: "Height and weight: WHO's standards under 5, its own charts from 5 to 18 years", whoUnder: 60,
     who: "From 5: 33,148 children from upper and middle socioeconomic classes in 14 cities, after leaving out those heavy for their height. Under 5 the Academy recommends WHO's standards.", cite: ["iap-growth-5-18", "who-growth-0-5"] },
   { id: "us", name: "United States", short: "US", source: "Centers for Disease Control and Prevention (CDC)", ages: "Height and weight: WHO's standards under 2, its own charts from 2 to 20 years", whoUnder: 24,
