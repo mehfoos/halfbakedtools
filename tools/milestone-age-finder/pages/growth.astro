@@ -1,0 +1,180 @@
+---
+// Height and weight: the visitor enters a child's sex, age, height and weight, and the page shows where they fall in
+// WHO's and five countries' published tables. Chosen by the owner on 24 Dec 2026 (DECISIONS.md); the only page of
+// this tool that asks about a child. Calculations: web/growth.ts. Drawing: web/growth-charts.ts. Nothing is stored.
+import { readFileSync } from "node:fs";
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import { REFS, ageFromYearsMonths, pickRow, rowLines } from "../web/growth.ts";
+import type { GrowthData, Sex } from "../web/growth.ts";
+import { WINDOWS } from "../web/growth-charts.ts";
+const { cite } = referencesFor(references);
+const base = import.meta.env.BASE_URL;
+const home = `${base}tools/milestone-age-finder/`;
+const data = JSON.parse(readFileSync("tools/milestone-age-finder/data/growth.json", "utf8")) as GrowthData;
+const whoMedian = (sex: Sex, months: number) =>
+  rowLines(pickRow(data.refs.who[sex].height, ageFromYearsMonths(Math.floor(months / 12), months % 12)!)!).find((l) => l.name === "P50")!.value;
+---
+<ToolLayout slug="milestone-age-finder" page="growth" description="Enter a child's age, height and weight and see where they fall in the growth figures of the World Health Organization, China, India, the United States, Japan and South Korea.">
+  <div class="gr-page">
+  <h1>Height and weight</h1>
+  <p class="lede">Enter your child's details to see where their height and weight fall in the World Health Organization's figures and in those of five countries.</p>
+
+  <form id="g-form" class="g-form sans" autocomplete="off">
+    <fieldset class="g-field">
+      <legend>Child</legend>
+      <span class="segmented">
+        <label><input type="radio" name="g-sex" value="girls" /><span>Girl</span></label><label><input type="radio" name="g-sex" value="boys" /><span>Boy</span></label>
+      </span>
+    </fieldset>
+    <fieldset class="g-field">
+      <legend>Age</legend>
+      <div id="g-age-ym" class="g-inline">
+        <label><input type="number" id="g-years" min="0" max="19" step="1" inputmode="numeric" /> years</label>
+        <label><input type="number" id="g-months" min="0" max="11" step="1" inputmode="numeric" /> months</label>
+      </div>
+      <div id="g-age-dob" class="g-inline" hidden>
+        <label>Born <input type="date" id="g-born" /></label>
+        <label>Measured <input type="date" id="g-measured" /></label>
+      </div>
+      <div class="g-mode small">
+        <label><input type="radio" name="g-agemode" value="ym" checked /> Years and months</label>
+        <label><input type="radio" name="g-agemode" value="dob" /> Date of birth</label>
+      </div>
+    </fieldset>
+    <div class="g-field">
+      <label for="g-height">Height</label>
+      <span class="g-inline"><input type="text" id="g-height" inputmode="decimal" size="6" /> <span data-unit="height">cm</span></span>
+    </div>
+    <div class="g-field">
+      <label for="g-weight">Weight</label>
+      <span class="g-inline"><input type="text" id="g-weight" inputmode="decimal" size="6" /> <span data-unit="weight">kg</span></span>
+    </div>
+    <div class="g-field g-wide">
+      <label for="g-ref">Main reference</label>
+      <select id="g-ref">{REFS.map((r) => <option value={r.id}>{r.name}</option>)}</select>
+    </div>
+    <fieldset class="g-field">
+      <legend>Units</legend>
+      <span class="g-mode"><label><input type="radio" name="g-units" value="metric" checked /> cm, kg</label> <label><input type="radio" name="g-units" value="imperial" /> inches, pounds</label></span>
+    </fieldset>
+    <div class="g-field g-end"><button type="button" id="g-clear" class="small">Clear</button></div>
+    <p class="small g-private">What you enter stays in this page. It isn't sent, saved or put in the address, and it goes when you close or reload the page. Under 2 years, measure length lying down; from 2 years, height standing up.</p>
+  </form>
+  <noscript><p class="notice">This page needs JavaScript to draw the charts.</p></noscript>
+
+  <p id="g-status" class="sans g-status" aria-live="polite">Loading the growth tables.</p>
+  <p id="g-early" class="sans" hidden><strong>Born early?</strong> This page doesn't allow for it, so the percentile will look too low. Australia's Pregnancy, Birth and Baby service says such babies are measured by their corrected age, counted from the due date, until 2 years or until they have caught up <Fragment set:html={cite("pbb-premature-growth")} />. To do the same here, enter the corrected age, or the due date as the date of birth.</p>
+  <div id="g-cards" class="g-cards" aria-live="polite"></div>
+
+  <details class="read-first sans">
+    <summary>Read first: a percentile is a position, not a mark</summary>
+    <div class="details-body">
+    <p class="notice">The 25th percentile means as tall as or taller than 25 in 100 children of the same age and sex in that reference <Fragment set:html={cite("cdc-charts-what-to-know")} />. It isn't a score, and one measurement can't show how a child is growing over time. This page is information, not medical advice. CDC's advice to a parent who is concerned about their child's growth is to talk with the child's health care provider <Fragment set:html={cite("cdc-charts-what-to-know")} />.</p>
+    <Caveat kind="alpha">Early version. The tables were copied by script from saved copies of the sources and checked against the sources' own printed columns; no second reader has checked the page yet.</Caveat>
+    </div>
+  </details>
+
+  <h2 class="area-h">Side by side in every reference</h2>
+  <p class="sans">The same age and sex (<span class="g-at"></span>) in each reference that covers it. A child can sit at a different percentile in each, because each one measured different children at a different time.</p>
+  <p class="g-key small sans"><span class="k-band"></span> 3rd to 97th percentile <span class="k-in"></span> middle half <span class="k-mid"></span> median <span class="k-mean"></span> average (Japan from 6 years 6 months; an average weight is usually above the median, so most children are below it). China from 7 years: −2 to +2 SD and −1 to +1 SD instead, about the 2nd to 98th and 16th to 84th percentiles if heights are normally distributed.</p>
+  <h3>Height</h3>
+  <div id="g-strip-height"></div>
+  <details class="g-tab"><summary>Height as a table</summary><div id="g-table-height"></div></details>
+  <h3>Weight</h3>
+  <div id="g-strip-weight"></div>
+  <details class="g-tab"><summary>Weight as a table</summary><div id="g-table-weight"></div></details>
+
+  <h2 class="area-h">On the growth chart</h2>
+  <p class="sans">The chart shows <span class="g-refname"></span>. Change it with "Main reference" above.</p>
+  <div class="g-controls sans" data-redraw>
+    <strong>Ages</strong>
+    <span class="g-mode">
+      <label><input type="radio" name="g-window" value="auto" checked /> Around the child's age</label>
+      {WINDOWS.map((w) => <label><input type="radio" name="g-window" value={w.id} /> {w.label}</label>)}
+    </span>
+    <label><input type="checkbox" id="g-other" /> Add the other sex's median</label>
+  </div>
+  <p class="small sans" id="g-otherkey" hidden></p>
+  {(["height", "weight"] as const).map((k) => (
+    <Fragment>
+      <h3>{k === "height" ? "Height by age" : "Weight by age"}</h3>
+      <div id={`g-chart-${k}`} class="g-chart"></div>
+      <p id={`g-read-${k}`} class="small sans g-read"></p>
+      <p id={`g-step-${k}`} class="small sans"></p>
+      <details class="g-tab"><summary>Figures behind this chart</summary><div id={`g-data-${k}`}></div></details>
+    </Fragment>
+  ))}
+
+  <h2 class="area-h">What makes the figures differ</h2>
+  <ul class="prose">
+    <li><strong>Sex.</strong> Every source has separate tables for girls and boys. In WHO's tables the median girl and boy are {whoMedian("girls", 60).toFixed(1)} and {whoMedian("boys", 60).toFixed(1)} cm at 5 years, {whoMedian("girls", 144).toFixed(1)} and {whoMedian("boys", 144).toFixed(1)} cm at 12, and {whoMedian("girls", 228).toFixed(1)} and {whoMedian("boys", 228).toFixed(1)} cm at 19 <Fragment set:html={cite("who-growth-0-5", "who-growth-5-19")} />.</li>
+    <li><strong>Country, in the first two years.</strong> WHO followed children in six countries, all growing in conditions meant to support healthy growth. Of the variation in their length from birth to 2 years, 3% went with the country they lived in and 70% with differences between children in the same place <Fragment set:html={cite("mgrs-parental-height", "cdc-who-under-2")} />.</li>
+    <li><strong>Parents' height.</strong> At 6 to 24 months, in the same study, the parents' average height accounted for about 16% of the differences between children, from 11% in Ghana to 21% in India. It didn't look at older children <Fragment set:html={cite("mgrs-parental-height")} />.</li>
+    <li><strong>Family origin.</strong> None of the references here has separate figures by ethnic group. Differences within a country exist: in one Dutch study of 2009, 18 year olds with a parent born in Turkey or Morocco were 5.5 to 7 cm shorter than those of Dutch origin <Fragment set:html={cite("nl-turkish-moroccan")} />.</li>
+    <li><strong>Who was measured, and when.</strong> WHO's figures from 5 years rest mostly on children measured in the United States for a 1977 reference <Fragment set:html={cite("who-2007-paper")} />, so WHO and the United States are not independent of each other there. India's own figures, from 5 years, come from better-off families in cities. Most of the United States' come from surveys of 1963 to 1980, so its weights are from before obesity became more common. Japan's are recent. The table below has the details.</li>
+    <li><strong>Puberty.</strong> Growth speeds up in puberty, which starts at different ages: see <a href={`${home}puberty/`}>Puberty</a>. That is why WHO gives no weight for age past 10 <Fragment set:html={cite("who-weight-to-10")} />.</li>
+  </ul>
+
+  <h2 class="area-h">The references</h2>
+  <div class="table-scroll" tabindex="0" role="region" aria-label="Table: the references">
+    <table class="g-refs">
+      <thead><tr><th>Reference</th><th>Ages</th><th>Who was measured</th></tr></thead>
+      <tbody>{REFS.map((r) => <tr><td><strong>{r.name}</strong><br />{r.source} <span set:html={cite(...r.cite)} /></td><td>{r.ages}</td><td>{r.who}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p>Many other countries use WHO's figures as their own: by April 2011, 125 countries had adopted its under-5 standards <Fragment set:html={cite("who-standards-worldwide")} />. For a country not listed here, WHO's is the place to start.</p>
+  <Caveat kind="assumption">China's standard for 7 to 18 years lists whole years without saying what they cover. They are read here as completed years: "7 years" is used from the 7th to the 8th birthday, and drawn in the middle of that year on the chart. The source doesn't settle it. If it meant the exact birthday, the lines would apply about half a year earlier, which moves the comparison by up to 4 cm.</Caveat>
+  <Caveat kind="translated">The Chinese, Japanese and Korean sources were read and put into English by this site.</Caveat>
+  <p class="small sans about-line">How each result is worked out, and what was left out: <a href={`${home}methods/#growth`}>Methods and sources</a>.</p>
+  </div>
+  <script>
+    import { start } from "../web/growth-ui.ts";
+    start(`${import.meta.env.BASE_URL}tools/milestone-age-finder/data/growth.json`);
+  </script>
+</ToolLayout>
+
+<style is:global>
+  .gr-page [hidden] { display: none !important; }
+  .gr-page .area-h { background: var(--navy-deep); color: #fff; padding: 10px 14px; border-radius: 8px; font-size: 1.45rem; margin: 32px 0 8px; }
+  .gr-page .g-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px 22px; background: var(--beige); border: 1px solid var(--line); border-radius: 8px; padding: 16px; margin: 14px 0; }
+  .gr-page .g-field { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .gr-page .g-field > legend, .gr-page .g-field > label { display: block; font-weight: 700; padding: 0; margin-bottom: 4px; }
+  .gr-page .g-inline { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+  .gr-page .g-form input[type="number"] { width: 4.2em; }
+  .gr-page .g-form input[type="text"] { width: 6em; }
+  .gr-page .g-form input:not([type="radio"]):not([type="checkbox"]), .gr-page .g-form select { min-height: 40px; font-size: 1rem; }
+  .gr-page .g-mode { display: inline-flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; }
+  .gr-page .g-mode label { min-height: 28px; display: inline-flex; align-items: center; gap: 5px; }
+  .gr-page .g-end { align-self: end; }
+  .gr-page .g-private { grid-column: 1 / -1; margin: 0; color: var(--muted); }
+  .gr-page .g-status { min-height: 1.5em; margin: 8px 0; }
+  .gr-page .g-error { color: var(--bad); font-weight: 700; }
+  .gr-page .g-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  .gr-page .g-card { border: 1px solid var(--line); border-left: 5px solid #b8410a; border-radius: 8px; padding: 12px 14px; font-family: var(--sans); }
+  .gr-page .g-card p { margin: 0; }
+  .gr-page .g-what { font-weight: 700; color: var(--muted); }
+  .gr-page .g-card .g-result { font-size: 1.6rem; line-height: 1.25; font-weight: 700; color: var(--navy-deep); margin: 2px 0 4px; }
+  .gr-page .g-more { font-size: 0.93rem; }
+  .gr-page .g-card .g-odd { margin-top: 8px; color: var(--bad); font-weight: 700; }
+  .gr-page details.read-first { margin: 14px 0; border-left: 4px solid var(--warn); }
+  .gr-page details.read-first > summary { background: var(--warn-soft); color: var(--text); }
+  .gr-page details.read-first[open] > summary { background: var(--warn); color: #fff; }
+  .gr-page svg { display: block; max-width: 100%; height: auto; }
+  .gr-page .g-chart svg { touch-action: pan-y; }
+  .gr-page .g-read { min-height: 2.8em; color: var(--muted); }
+  .gr-page .g-controls { display: flex; flex-wrap: wrap; gap: 6px 20px; align-items: center; }
+  .gr-page .none { color: var(--muted); font-style: italic; }
+  .gr-page .g-key span { display: inline-block; vertical-align: -2px; margin: 0 3px 0 10px; }
+  .gr-page .g-key span:first-child { margin-left: 0; }
+  .gr-page .k-band, .gr-page .k-in { width: 24px; height: 12px; background: #d3e5fa; border: 1px solid #257de0; border-radius: 3px; }
+  .gr-page .k-in { background: #a6cbf4; border-color: #a6cbf4; border-radius: 0; }
+  .gr-page .k-mid { width: 3px; height: 14px; background: #0b3f7d; }
+  .gr-page .k-mean { width: 9px; height: 9px; border: 2px solid #257de0; border-radius: 50%; }
+  .gr-page tbody th { color: var(--text); font-size: inherit; }
+  .gr-page .g-refs td { vertical-align: top; min-width: 130px; }
+  .gr-page .g-refs td:last-child { min-width: 230px; }
+  .gr-page .about-line { margin-top: 20px; color: var(--muted); }
+</style>

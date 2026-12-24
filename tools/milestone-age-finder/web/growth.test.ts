@@ -1,0 +1,186 @@
+// The expected values are the ones the sources print (named in each test), so these tests check the row choice and the
+// calculation against the originals, not against this code. pipeline/build_growth.py checks every row the same way.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { REFS, ageFromYearsMonths, ageFromDates, pickRow, place, rowLines, lmsZ, lmsValue, normalCdf, curves, farOff, lineLabel, monthsLabel, readNumber, withWho } from "./growth.ts";
+import type { GrowthData, RefId, Sex, Measure, Segment } from "./growth.ts";
+
+const data = JSON.parse(readFileSync(new URL("../data/growth.json", import.meta.url), "utf8")) as GrowthData;
+const references = JSON.parse(readFileSync(new URL("../references.json", import.meta.url), "utf8")) as { sources: { id: string; ownerCopy: { sha256?: string }[] }[] };
+const at = (y: number, m = 0) => ageFromYearsMonths(y, m)!;
+const row = (id: RefId, sex: Sex, k: Measure, y: number, m = 0) => pickRow(data.refs[id][sex][k], at(y, m));
+const near = (a: number, b: number, tol: number, msg?: string) => assert.ok(Math.abs(a - b) <= tol, `${msg ?? ""} ${a} is not ${b}`);
+const line = (id: RefId, sex: Sex, k: Measure, y: number, m: number, name: string) => rowLines(row(id, sex, k, y, m)!).find((l) => l.name === name)!.value;
+
+test("every reference is described, cited and has a saved copy", () => {
+  assert.deepEqual(REFS.map((r) => r.id).sort(), Object.keys(data.refs).sort());
+  for (const r of REFS) for (const c of r.cite) {
+    const s = references.sources.find((x) => x.id === c);
+    assert.ok(s, `${r.id}: ${c} not in references.json`);
+    assert.ok(s!.ownerCopy.every((o) => /^[0-9a-f]{64}$/.test(o.sha256 ?? "")), `${c}: no checksum`);
+  }
+});
+
+test("every table is complete: same number of ages and values, ages rising, values rising from line to line", () => {
+  for (const [id, sexes] of Object.entries(data.refs)) for (const [sex, ks] of Object.entries(sexes)) for (const [k, segs] of Object.entries(ks)) for (const seg of segs as Segment[]) {
+    const where = `${id} ${sex} ${k}`;
+    for (let i = 1; i < seg.ages.length; i++) assert.ok(seg.ages[i] > seg.ages[i - 1], where);
+    if (seg.kind === "lms") for (const c of [seg.L, seg.M, seg.S]) assert.equal(c.length, seg.ages.length, where);
+    else assert.equal(seg.values.length, seg.ages.length, where);
+    seg.ages.forEach((_, i) => { const v = rowLines({ seg, i, age: "" }); for (let j = 1; j < v.length; j++) assert.ok(v[j].value > v[j - 1].value, `${where} ${i}`); });
+  }
+});
+
+test("WHO: the row and the values its own tables print", () => {
+  // hfa-boys-z-who-2007-exp: month 61, SD2neg 101.082, SD0 110.265; month 228 (19 years) SD0 176.543.
+  const r = row("who", "boys", "height", 5, 1)!;
+  assert.equal(r.age, "5 years 1 month");
+  assert.equal(r.seg.kind, "lms");
+  if (r.seg.kind === "lms") near(lmsValue(r.seg.L[r.i], r.seg.M[r.i], r.seg.S[r.i], -2), 101.082, 0.001);
+  near(place(r, 110.265).z!, 0, 0.001);
+  near(line("who", "boys", "height", 19, 0, "P50"), 176.543, 0.001);
+  // wfa-boys-zscore-expanded: day 0 SD0 3.346, SD2 4.419.
+  near(place(row("who", "boys", "weight", 0, 0)!, 4.419).z!, 2, 0.002);
+});
+
+test("WHO has no weight past 10 years, and nothing past 19", () => {
+  assert.ok(row("who", "girls", "weight", 10, 0));
+  assert.equal(row("who", "girls", "weight", 10, 1), null);
+  assert.equal(row("who", "girls", "height", 19, 1), null);
+});
+
+test("no gap between WHO's daily and monthly tables, whatever the birthday", () => {
+  for (let d = 1840; d < 1900; d++) {
+    const measured = new Date(Date.UTC(2026, 6, 1)), born = new Date(measured.getTime() - d * 86400000);
+    const age = ageFromDates(born.toISOString().slice(0, 10), measured.toISOString().slice(0, 10))!;
+    assert.equal(age.days, d);
+    assert.ok(pickRow(data.refs.who.girls.height, age), `day ${d}`);
+  }
+});
+
+test("United States: the rows CDC prints for 24.5 and 239.5 months", () => {
+  near(line("us", "boys", "height", 2, 0, "P3"), 80.26037074, 0.001);
+  near(line("us", "boys", "height", 2, 0, "P97"), 93.45923029, 0.001);
+  near(line("us", "girls", "height", 19, 11, "P50"), 163.3354491, 0.001);
+  assert.equal(row("us", "girls", "height", 20, 0), null);
+});
+
+test("China: printed lines, nearest printed age under 7 and completed years after", () => {
+  assert.equal(line("china", "boys", "height", 2, 0, "P50"), 88.2);
+  assert.equal(line("china", "boys", "height", 6, 11, "P97"), 132.5);
+  assert.equal(row("china", "boys", "height", 2, 1)!.age, "2 years");
+  assert.equal(row("china", "boys", "height", 2, 2)!.age, "2 years 3 months");
+  assert.equal(line("china", "boys", "height", 7, 11, "SD0"), 125.48);
+  assert.equal(line("china", "girls", "height", 18, 0, "SD-2"), 148.54);
+  assert.equal(row("china", "girls", "weight", 7, 0), null);
+});
+
+test("India, Japan and South Korea: printed values", () => {
+  assert.equal(line("india", "boys", "height", 5, 0, "P3"), 99);
+  assert.equal(line("india", "girls", "weight", 18, 0, "P97"), 73.5);
+  assert.equal(row("india", "girls", "weight", 4, 11), null);
+  assert.equal(line("japan", "boys", "height", 17, 0, "mean"), 170.8);
+  assert.equal(line("japan", "girls", "weight", 6, 6, "mean"), 21);
+  near(line("korea", "girls", "weight", 18, 11, "P97"), 69.9, 0.051);
+  assert.equal(row("korea", "girls", "weight", 2, 11), null);
+});
+
+test("words for where a measurement falls", () => {
+  assert.equal(place(row("china", "boys", "height", 7)!, 130).text, "median to +1 SD");
+  assert.equal(place(row("china", "boys", "height", 7)!, 150).text, "above +2 SD");
+  assert.equal(place(row("china", "boys", "height", 2)!, 88.2).text, "on the 50th percentile");
+  assert.equal(place(row("china", "boys", "height", 2)!, 80).text, "below the 3rd percentile");
+  assert.equal(place(row("india", "boys", "height", 5)!, 110).text, "50th to 75th percentile");
+  assert.equal(place(row("japan", "boys", "height", 17)!, 174).text, "3.2 cm above the average");
+  assert.equal(place(row("who", "boys", "height", 5, 1)!, 60).text, "below the 1st percentile");
+  assert.deepEqual(["P3", "P50", "SD-2", "SD0", "SD1"].map(lineLabel), ["3rd", "50th", "−2 SD", "median", "+1 SD"]);
+});
+
+test("z-scores and the normal distribution", () => {
+  for (const l of [-1.7, 0, 0.5, 1]) for (const z of [-2.5, 0, 1.3]) near(lmsZ(l, 100, 0.05, lmsValue(l, 100, 0.05, z)), z, 1e-9);
+  // Standard normal table: 1.96 is 0.97500, −1 is 0.15866.
+  near(normalCdf(0), 0.5, 1e-7); near(normalCdf(1.96), 0.9750021, 1e-6); near(normalCdf(-1), 0.1586553, 1e-6);
+});
+
+test("ages", () => {
+  assert.deepEqual(ageFromDates("2024-01-31", "2024-02-29"), { days: 29, months: 1, years: 0 });
+  assert.deepEqual(ageFromDates("2020-06-15", "2026-06-14"), { days: 2190, months: 71, years: 5 });
+  assert.equal(ageFromDates("2026-02-30", "2026-06-14"), null);
+  assert.equal(ageFromDates("2026-06-15", "2026-06-14"), null);
+  assert.equal(ageFromYearsMonths(3, 12), null);
+  assert.equal(monthsLabel(30), "2 years 6 months");
+  assert.equal(readNumber(" 12,5 "), 12.5);
+  for (const s of ["", "0", "-3", "1e3", "abc"]) assert.equal(readNumber(s), null);
+});
+
+test("curves hold only published rows, in order", () => {
+  const who = curves(data.refs.who.girls.height, 0, 228);
+  assert.equal(who.length, 2);
+  for (const c of who) for (let i = 1; i < c.length; i++) assert.ok(c[i].month > c[i - 1].month);
+  assert.equal(curves(data.refs.china.boys.height, 84, 228)[0][0].month, 90); // "7 years" is drawn in the middle of that year
+  assert.equal(curves(data.refs.india.boys.height, 0, 24).length, 0);
+});
+
+test("India under 5 and South Korea under 3 use WHO's table, and their own after", () => {
+  const all = withWho(data), pick = (id: RefId, y: number, m: number) => pickRow(all.refs[id].boys.height, at(y, m))!;
+  for (const [id, y, m] of [["india", 2, 0], ["india", 4, 11], ["korea", 2, 11]] as [RefId, number, number][]) {
+    assert.equal(pick(id, y, m).age, `${row("who", "boys", "height", y, m)!.age} (WHO's standards)`);
+    assert.deepEqual(rowLines(pick(id, y, m)), rowLines(row("who", "boys", "height", y, m)!));
+  }
+  assert.equal(rowLines(pick("india", 5, 0))[0].value, 99);
+  assert.ok(!pick("korea", 3, 0).seg.whos);
+  assert.ok(!data.refs.india.boys.height![0].whos); // the published data are not changed
+  // Every day of the changeover has a row, whatever the birthday.
+  for (let d = 1000; d < 1900; d++) {
+    const born = new Date(Date.UTC(2026, 1, 28) - d * 86400000).toISOString().slice(0, 10), age = ageFromDates(born, "2026-02-28")!;
+    for (const [id, own] of [["india", 60], ["korea", 36]] as [RefId, number][]) assert.equal(Boolean(pickRow(all.refs[id].girls.weight, age)!.seg.whos), age.months < own, `${id} day ${d}`);
+  }
+});
+
+test("the chart has no blank stretch where one table ends and the next starts", () => {
+  const all = withWho(data);
+  for (const id of ["who", "india", "korea"] as RefId[]) for (const k of ["height", "weight"] as Measure[]) {
+    const c = curves(all.refs[id].girls[k], 24, 84);
+    assert.equal(c.length, 2);
+    assert.ok(c[1][0].month - c[0].at(-1)!.month < 0.05, `${id} ${k}`);
+  }
+});
+
+test("Japan under 6 and a half: the band the age is in, as printed", () => {
+  // Children and Families Agency, 2023 survey, Table 2 (height) and Table 1 (weight).
+  assert.deepEqual(rowLines(row("japan", "boys", "height", 3, 5)!).map((l) => l.value), [87.8, 89.9, 92, 94.3, 96.6, 98.7, 100.8]);
+  assert.equal(row("japan", "boys", "height", 3, 5)!.age, "3 years to 3 years 5 months");
+  assert.equal(curves(data.refs.japan.boys.height, 24, 84)[0][0].ages, "2 years to 2 years 5 months");
+  assert.equal(line("japan", "girls", "weight", 0, 11, "P50"), 8.53);
+  assert.equal(line("japan", "girls", "weight", 1, 0, "P50"), 9.12);
+  assert.equal(line("japan", "boys", "height", 6, 5, "P97"), 123.2);
+  assert.equal(row("japan", "boys", "height", 6, 6)!.seg.kind, "mean");
+  assert.equal(line("japan", "boys", "weight", 0, 0, "P50"), 3.06);
+  assert.equal(pickRow(data.refs.japan.boys.height, ageFromDates("2026-12-01", "2026-12-20")!), null); // 19 days: no row
+});
+
+test("the United States uses WHO's table under 2 and its own from then", () => {
+  const all = withWho(data);
+  assert.equal(pickRow(all.refs.us.girls.height, at(1, 11))!.seg.whos, true);
+  assert.equal(pickRow(all.refs.us.girls.height, at(2, 0))!.seg.whos, undefined);
+  assert.equal(curves(all.refs.us.girls.height, 24, 84).filter((c) => c.length).length, 1);
+});
+
+test("lying and standing: neither WHO nor China mixes them at 2 years", () => {
+  const two = ageFromDates("2025-02-28", "2027-02-28")!; // 730 days, no leap day
+  assert.deepEqual([two.days, two.months], [730, 24]);
+  const p = pickRow(data.refs.who.boys.height, two)!;
+  assert.equal(p.seg.ages[p.i], 731);
+  assert.equal(pickRow(data.refs.china.boys.height, ageFromDates("2025-01-01", "2026-12-28")!)!.age, "23 months");
+  assert.equal(pickRow(data.refs.china.boys.weight, ageFromDates("2025-01-01", "2026-12-28")!)!.age, "2 years");
+});
+
+test("a slip in a weight is caught where the z-score can't show it", () => {
+  const us = row("us", "girls", "weight", 15)!, median = line("us", "girls", "weight", 15, 0, "P50");
+  assert.ok(farOff(us, 300, "weight"));
+  assert.ok(farOff(us, median * 2.01, "weight"));
+  assert.ok(!farOff(us, median * 1.9, "weight"));
+  assert.ok(farOff(row("who", "boys", "height", 5)!, 60, "height"));
+  assert.ok(!farOff(row("china", "boys", "height", 7)!, 160, "height"));
+});

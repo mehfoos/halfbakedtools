@@ -1,7 +1,7 @@
 {
   "slug": "milestone-age-finder",
   "name": "Milestone Age Finder",
-  "summary": "The ages that public health and professional bodies in several countries publish for children's developmental milestones, side by side, each with what that body means by its age. Movement, speech and language, social development, hand skills, thinking and body changes such as the first tooth, from birth to 5 years, by milestone or by age; school-age skills, teeth, coping with traffic and understanding death from about 5 years; and when puberty starts.",
+  "summary": "The ages that public health and professional bodies in several countries publish for children's developmental milestones, side by side, each with what that body means by its age. Movement, speech and language, social development, hand skills, thinking and body changes such as the first tooth, from birth to 5 years, by milestone or by age; school-age skills, teeth, coping with traffic and understanding death from about 5 years; and when puberty starts. Also height and weight: where a child falls on WHO's and five countries' published figures.",
   "tagline": "When bodies say children sit, walk, smile, point and talk, with sources.",
   "order": 2,
   "topic": "Parenting",
@@ -32,6 +32,10 @@
     {
       "page": "puberty",
       "label": "Puberty"
+    },
+    {
+      "page": "growth",
+      "label": "Height and weight"
     },
     {
       "page": "methods",

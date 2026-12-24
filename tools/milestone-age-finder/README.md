@@ -3,10 +3,22 @@
 Shows the ages that public health and professional bodies publish for children's developmental milestones, side by
 side: one row per body, each with what that body means by its age, how it describes the skill, and its own line on
 when to speak to a professional. It collates what bodies have published and adds no advice of its own. Ages are never
-averaged or merged, and the tool asks nothing about a child.
+averaged or merged, and the milestone pages ask nothing about a child. The Height and weight page does: it places a
+child's height and weight in published growth references.
 
 ## Status and next (24 Dec 2026)
 
+- **Height and weight page, live since 24 Dec 2026 (PR 53, on the owner's word).** `pages/growth.astro`,
+  `web/growth.ts` (row choice, LMS), `web/growth-charts.ts` (drawing), `web/growth-ui.ts` (page),
+  `data/growth.json` built by `pipeline/build_growth.py FOLDER_OF_COPIES` (needs `pdftotext`). References: WHO, China,
+  India, US, Japan (averages from 6 years 6 months), South Korea. India under 5, South
+  Korea under 3 and the US under 2 use WHO's standards, so `withWho()` gives them WHO's table there. Independently checked 24 Dec (no wrong figure); its points G1 to G20
+  are applied except G7, and those changes are not re-checked. Next: G7, read the National Health Commission's 2025
+  infant feeding guide, whose under-3 table is reported to equal WHO's; replace South Korea's charts when the 2027 ones
+  come out (due end of December 2027). Owner's call: England's
+  figures by ethnic group; Indonesia, Pakistan, Thailand; body mass index and head size.
+  Terms to know: WHO's data may not be used to promote a business, South Korea's not commercially; the Chinese and
+  Indian tables print no reuse terms. Saudi Arabia (CC BY-NC-ND), Brazil and Mexico (single studies), RCPCH/UK90 (permission) and Germany are left out.
 - **Two topics from the French child health record, 24 Dec 2026 (owner saw the preview and chose
   "Check first, then merge"):** holding the head up (8 rows) and following simple instructions (8 rows), birth to
   2 years. The owner asked for anything new and important in the record. Past age 8 it has nothing the tool lacks.
