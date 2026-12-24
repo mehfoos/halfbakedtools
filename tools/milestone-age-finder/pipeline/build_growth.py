@@ -9,8 +9,9 @@ L, M and S and stops if any differs by more than rounding allows, so a misread c
 
 Format of a segment (one table of one source): kind "lms" (L, M, S), "lines" (values at each named line) or "mean";
 "age" says how its rows are chosen: "day" (one row per day), "month" (completed months), "midmonth" (CDC's rows at
-0.5, 1.5, ... months, each for the month around it), "year" (completed years) or "nearest" (the nearest printed age; "to" is the last completed month it is used for). "ages" are in that unit
-("midmonth" and "nearest" in months).
+0.5, 1.5, ... months, each for the month around it), "year" (completed years) or "nearest" (the nearest printed age; "to" is the last completed month it is used for). "band" (from its age to the
+next one; 0 is the day of birth). "stand": rows from this age are standing height, so not used before it. "ages" are in
+that unit ("band", "midmonth" and "nearest" in months).
 """
 import hashlib
 import json
@@ -113,21 +114,19 @@ def who(kind, sex, name, age, first, last):
 
 
 # CDC: length and weight from birth to 36 months (used up to 24), then stature and weight from 24 to 240 months.
-def cdc(sex, infant, child):
+# United States: CDC's own charts from 2 years; under 2 CDC recommends WHO's, so its older infant tables aren't used.
+def cdc(sex, name):
+    rows = [x.split(",") for x in path(name).read_text("utf-8-sig").split()]
     out = []
-    for name, keep in ((infant, lambda a: a == 0 or a < 24), (child, lambda a: 24 < a < 240)):
-        rows = [x.split(",") for x in path(name).read_text("utf-8-sig").split()]
-        head = rows[0]
-        for r in rows[1:]:
-            d = dict(zip(head, r))
-            if d["Sex"] != sex:  # also skips the heading line repeated between the sexes
-                continue
-            a = float(d["Agemos"])
-            l, m, s = float(d["L"]), float(d["M"]), float(d["S"])
-            check(f"{name} {a}", l, m, s, {P_Z[p]: float(d[p]) for p in SEVEN + ["P5", "P95"]}, lambda m: 0.002)
-            if keep(a):
-                out.append((a, l, m, s))
-    assert [r[0] for r in out] == [0] + [i + 0.5 for i in range(240)]
+    for r in rows[1:]:
+        d = dict(zip(rows[0], r))
+        if d["Sex"] != sex:  # also skips the heading line repeated between the sexes
+            continue
+        a, l, m, s = (float(d[k]) for k in ("Agemos", "L", "M", "S"))
+        check(f"{name} {a}", l, m, s, {P_Z[p]: float(d[p]) for p in SEVEN + ["P5", "P95"]}, lambda m: 0.002)
+        if 24 < a < 240:
+            out.append((a, l, m, s))
+    assert [r[0] for r in out] == [i + 0.5 for i in range(24, 240)]
     return lms("midmonth", out)
 
 
@@ -201,6 +200,22 @@ def japan():
     return {"boys": {"height": seg(rows[:13], 1), "weight": seg(rows[:13], 2)}, "girls": {"height": seg(rows[13:], 1), "weight": seg(rows[13:], 2)}}
 
 
+# Japan under 6 and a half: percentiles by band of ages (Tables 1 and 2). The rows for days 1 to 4 and day 30 are left out.
+def japan_young():
+    text = pdf("cfa2024_infant-growth-survey-r5.pdf")
+    starts = [0, *range(1, 12), *range(12, 78, 6)]
+    out = {"boys": {}, "girls": {}}
+    for k, table in (("weight", "表１"), ("height", "表２")):
+        part = re.search(rf"^\s*{table} 一般調査及び病院調査による身体発育値.*?(?=^\s*表)|^\s*{table} 一般調査.*", text, re.S | re.M).group()
+        rows = []
+        for m in re.finditer(r"^\s*(出生時|\S*?\s?月未満)\s+((?:\d+\.\d+\s*){14})$", part, re.M):
+            rows.append([float(x) for x in m.group(2).split()])
+        assert len(rows) == len(starts), (k, len(rows))
+        for sex, a in (("boys", 0), ("girls", 7)):
+            out[sex][k] = lines("band", SEVEN, [[s] + r[a:a + 7] for s, r in zip(starts, rows)]) | {"to": 77}
+    return out
+
+
 def main():
     data = {"_comment": "Built by pipeline/build_growth.py from the copies in references.json. Do not edit by hand."}
     refs = data["refs"] = {}
@@ -208,10 +223,11 @@ def main():
         "height": [who("height", sex, f"who2006_lhfa-{sex}-zscore-expanded.xlsx", "day", 0, 1856), who("height", sex, f"who2007_hfa-{sex}-z.xlsx", "month", 61, 228)],
         "weight": [who("weight", sex, f"who2006_wfa-{sex}-zscore-expanded.xlsx", "day", 0, 1856), who("weight", sex, f"who2007_wfa-{sex}-z.xlsx", "month", 61, 120)],
     } for sex in ("boys", "girls")}
-    refs["china"] = {sex: {"height": [china_under7(h), china_height_7_18(o)], "weight": [china_under7(w)]} for sex, w, h, o in (("boys", 1, 3, 1), ("girls", 2, 4, 2))}
+    refs["china"] = {sex: {"height": [china_under7(h) | {"stand": 24}, china_height_7_18(o)], "weight": [china_under7(w)]} for sex, w, h, o in (("boys", 1, 3, 1), ("girls", 2, 4, 2))}
     refs["india"] = {s: {k: [v] for k, v in d.items()} for s, d in india().items()}
-    refs["us"] = {sex: {"height": [cdc(c, "cdc2000_lenageinf.csv", "cdc2000_statage.csv")], "weight": [cdc(c, "cdc2000_wtageinf.csv", "cdc2000_wtage.csv")]} for sex, c in (("boys", "1"), ("girls", "2"))}
-    refs["japan"] = {s: {k: [v] for k, v in d.items()} for s, d in japan().items()}
+    refs["us"] = {sex: {"height": [cdc(c, "cdc2000_statage.csv")], "weight": [cdc(c, "cdc2000_wtage.csv")]} for sex, c in (("boys", "1"), ("girls", "2"))}
+    young = japan_young()
+    refs["japan"] = {s: {k: [young[s][k], v] for k, v in d.items()} for s, d in japan().items()}
     refs["korea"] = {sex: {"height": [korea(1, c)], "weight": [korea(2, c)]} for sex, c in (("boys", "1"), ("girls", "2"))}
     out = TOOL / "data" / "growth.json"
     out.parent.mkdir(exist_ok=True)

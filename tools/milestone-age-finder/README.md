@@ -11,8 +11,11 @@ child's height and weight in published growth references.
 - **Height and weight page, 24 Dec 2026, on a branch, waiting for the owner's preview.** `pages/growth.astro`,
   `web/growth.ts` (row choice, LMS), `web/growth-charts.ts` (drawing), `web/growth-ui.ts` (page),
   `data/growth.json` built by `pipeline/build_growth.py FOLDER_OF_COPIES` (needs `pdftotext`). References: WHO, China,
-  India, US, Japan (averages), South Korea. India under 5 and South
-  Korea under 3 use WHO's standards, so `withWho()` gives them WHO's table there. Not independently checked yet. Next, owner's call: an independent check; England's
+  India, US, Japan (averages from 6 years 6 months), South Korea. India under 5, South
+  Korea under 3 and the US under 2 use WHO's standards, so `withWho()` gives them WHO's table there. Independently checked 24 Dec (no wrong figure); its points G1 to G20
+  are applied except G7, and those changes are not re-checked. Next: G7, read the National Health Commission's 2025
+  infant feeding guide, whose under-3 table is reported to equal WHO's; replace South Korea's charts when the 2027 ones
+  come out (due end of December 2027). Owner's call: England's
   figures by ethnic group; Indonesia, Pakistan, Thailand; body mass index and head size.
   Terms to know: WHO's data may not be used to promote a business, South Korea's not commercially; the Chinese and
   Indian tables print no reuse terms. Saudi Arabia (CC BY-NC-ND), Brazil and Mexico (single studies), RCPCH/UK90 (permission) and Germany are left out.

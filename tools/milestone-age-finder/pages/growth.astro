@@ -54,7 +54,7 @@ const whoMedian = (sex: Sex, months: number) =>
     </div>
     <div class="g-field g-wide">
       <label for="g-ref">Main reference</label>
-      <select id="g-ref">{REFS.filter((r) => r.id !== "japan").map((r) => <option value={r.id}>{r.name}</option>)}</select>
+      <select id="g-ref">{REFS.map((r) => <option value={r.id}>{r.name}</option>)}</select>
     </div>
     <fieldset class="g-field">
       <legend>Units</legend>
@@ -66,19 +66,20 @@ const whoMedian = (sex: Sex, months: number) =>
   <noscript><p class="notice">This page needs JavaScript to draw the charts.</p></noscript>
 
   <p id="g-status" class="sans g-status" aria-live="polite">Loading the growth tables.</p>
+  <p id="g-early" class="sans" hidden><strong>Born early?</strong> This page doesn't allow for it, so the percentile will look too low. Australia's Pregnancy, Birth and Baby service says such babies are measured by their corrected age, counted from the due date, until 2 years or until they have caught up <Fragment set:html={cite("pbb-premature-growth")} />. To do the same here, enter the corrected age, or the due date as the date of birth.</p>
   <div id="g-cards" class="g-cards" aria-live="polite"></div>
 
   <details class="read-first sans">
     <summary>Read first: a percentile is a position, not a mark</summary>
     <div class="details-body">
     <p class="notice">The 25th percentile means as tall as or taller than 25 in 100 children of the same age and sex in that reference <Fragment set:html={cite("cdc-charts-what-to-know")} />. It isn't a score, and one measurement can't show how a child is growing over time. This page is information, not medical advice. CDC's advice to a parent who is concerned about their child's growth is to talk with the child's health care provider <Fragment set:html={cite("cdc-charts-what-to-know")} />.</p>
-    <Caveat kind="alpha">Early version. The tables were copied by script from saved copies of the sources and checked against the sources' own printed columns; no second reader has checked the page yet. It makes no allowance for babies born early.</Caveat>
+    <Caveat kind="alpha">Early version. The tables were copied by script from saved copies of the sources and checked against the sources' own printed columns; no second reader has checked the page yet.</Caveat>
     </div>
   </details>
 
   <h2 class="area-h">Side by side in every reference</h2>
   <p class="sans">The same age and sex (<span class="g-at"></span>) in each reference that covers it. A child can sit at a different percentile in each, because each one measured different children at a different time.</p>
-  <p class="g-key small sans"><span class="k-band"></span> 3rd to 97th percentile <span class="k-in"></span> middle half <span class="k-mid"></span> median <span class="k-mean"></span> average (Japan). China from 7 years: −2 to +2 SD and −1 to +1 SD instead, about the 2nd to 98th and 16th to 84th percentiles if heights are normally distributed.</p>
+  <p class="g-key small sans"><span class="k-band"></span> 3rd to 97th percentile <span class="k-in"></span> middle half <span class="k-mid"></span> median <span class="k-mean"></span> average (Japan from 6 years 6 months; an average weight is usually above the median, so most children are below it). China from 7 years: −2 to +2 SD and −1 to +1 SD instead, about the 2nd to 98th and 16th to 84th percentiles if heights are normally distributed.</p>
   <h3>Height</h3>
   <div id="g-strip-height"></div>
   <details class="g-tab"><summary>Height as a table</summary><div id="g-table-height"></div></details>
@@ -111,9 +112,9 @@ const whoMedian = (sex: Sex, months: number) =>
   <ul class="prose">
     <li><strong>Sex.</strong> Every source has separate tables for girls and boys. In WHO's tables the median girl and boy are {whoMedian("girls", 60).toFixed(1)} and {whoMedian("boys", 60).toFixed(1)} cm at 5 years, {whoMedian("girls", 144).toFixed(1)} and {whoMedian("boys", 144).toFixed(1)} cm at 12, and {whoMedian("girls", 228).toFixed(1)} and {whoMedian("boys", 228).toFixed(1)} cm at 19 <Fragment set:html={cite("who-growth-0-5", "who-growth-5-19")} />.</li>
     <li><strong>Country, in the first two years.</strong> WHO followed children in six countries, all growing in conditions meant to support healthy growth. Of the variation in their length from birth to 2 years, 3% went with the country they lived in and 70% with differences between children in the same place <Fragment set:html={cite("mgrs-parental-height", "cdc-who-under-2")} />.</li>
-    <li><strong>Parents' height.</strong> In the same study, the parents' average height accounted for about 16% of the differences between children, from 11% in Ghana to 21% in India <Fragment set:html={cite("mgrs-parental-height")} />.</li>
-    <li><strong>Family origin.</strong> None of the references here has separate figures by ethnic group. Differences within a country exist: in one Dutch study, 18 year olds with a parent born in Turkey or Morocco were 5.5 to 7 cm shorter than those of Dutch origin <Fragment set:html={cite("nl-turkish-moroccan")} />.</li>
-    <li><strong>Who was measured, and when.</strong> India's own figures, from 5 years, come from better-off families in cities. Most of the United States' come from surveys of 1963 to 1980, so its weights are from before obesity became more common. Japan's are recent. The table below has the details.</li>
+    <li><strong>Parents' height.</strong> At 6 to 24 months, in the same study, the parents' average height accounted for about 16% of the differences between children, from 11% in Ghana to 21% in India. It didn't look at older children <Fragment set:html={cite("mgrs-parental-height")} />.</li>
+    <li><strong>Family origin.</strong> None of the references here has separate figures by ethnic group. Differences within a country exist: in one Dutch study of 2009, 18 year olds with a parent born in Turkey or Morocco were 5.5 to 7 cm shorter than those of Dutch origin <Fragment set:html={cite("nl-turkish-moroccan")} />.</li>
+    <li><strong>Who was measured, and when.</strong> WHO's figures from 5 years rest mostly on children measured in the United States for a 1977 reference <Fragment set:html={cite("who-2007-paper")} />, so WHO and the United States are not independent of each other there. India's own figures, from 5 years, come from better-off families in cities. Most of the United States' come from surveys of 1963 to 1980, so its weights are from before obesity became more common. Japan's are recent. The table below has the details.</li>
     <li><strong>Puberty.</strong> Growth speeds up in puberty, which starts at different ages: see <a href={`${home}puberty/`}>Puberty</a>. That is why WHO gives no weight for age past 10 <Fragment set:html={cite("who-weight-to-10")} />.</li>
   </ul>
 
@@ -124,7 +125,8 @@ const whoMedian = (sex: Sex, months: number) =>
       <tbody>{REFS.map((r) => <tr><td><strong>{r.name}</strong><br />{r.source} <span set:html={cite(...r.cite)} /></td><td>{r.ages}</td><td>{r.who}</td></tr>)}</tbody>
     </table>
   </div>
-  <Caveat kind="assumption">China's standard for 7 to 18 years lists whole years without saying what they cover. They are read here as completed years: "7 years" is used from the 7th to the 8th birthday, and drawn in the middle of that year on the chart.</Caveat>
+  <p>Many other countries use WHO's figures as their own: by April 2011, 125 countries had adopted its under-5 standards <Fragment set:html={cite("who-standards-worldwide")} />. For a country not listed here, WHO's is the place to start.</p>
+  <Caveat kind="assumption">China's standard for 7 to 18 years lists whole years without saying what they cover. They are read here as completed years: "7 years" is used from the 7th to the 8th birthday, and drawn in the middle of that year on the chart. The source doesn't settle it. If it meant the exact birthday, the lines would apply about half a year earlier, which moves the comparison by up to 4 cm.</Caveat>
   <Caveat kind="translated">The Chinese, Japanese and Korean sources were read and put into English by this site.</Caveat>
   <p class="small sans about-line">How each result is worked out, and what was left out: <a href={`${home}methods/#growth`}>Methods and sources</a>.</p>
   </div>

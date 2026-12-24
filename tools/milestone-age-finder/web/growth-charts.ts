@@ -111,7 +111,7 @@ export function growthSvg(d: GrowthData, id: RefId, win: WindowId, o: Opts & { s
     const names = c[0].lines.map((l) => l.name), n = names.length, col = (j: number) => c.map((p) => ({ month: p.month, value: p.lines[j].value }));
     const area = (a: number, b: number, fill: string) => `<path d="${path(col(a))}${path([...col(b)].reverse()).replace("M", "L")}Z" fill="${fill}"/>`;
     const q1 = n === 7 ? 2 : 1;
-    g += area(0, n - 1, "#e9f2fd") + area(q1, n - 1 - q1, BAND);
+    if (n > 1) g += area(0, n - 1, "#e9f2fd") + area(q1, n - 1 - q1, BAND);
     names.forEach((name, j) => {
       const mid = j === (n - 1) / 2, edge = j === 0 || j === n - 1;
       g += `<path d="${path(col(j))}" fill="none" stroke="${mid ? "#0b3f7d" : BLUE}" stroke-width="${mid ? 2.5 : edge ? 1.6 : 0.9}"/>`;
@@ -119,13 +119,13 @@ export function growthSvg(d: GrowthData, id: RefId, win: WindowId, o: Opts & { s
       if (part === parts.length - 1) g += `<text x="${f(x(end.month) + 5)}" y="${f(y(end.lines[j].value * k) + 4)}" fill="${INK}" font-size="12"${mid ? ' font-weight="700"' : ""}${W < 480 && n === 7 && (j === 2 || j === 4) ? ' visibility="hidden"' : ""}>${lineLabel(name)}</text>`;
     });
     // Printed ages far apart are marked, so the straight joins between them are not taken for data.
-    if (c.length > 1 && c[1].month - c[0].month >= 6) g += c.map((p) => `<circle cx="${f(x(p.month))}" cy="${f(y(p.lines[(n - 1) / 2].value * k))}" r="2.5" fill="#0b3f7d"/>`).join("");
+    if (c.length === 1 || c[1].month - c[0].month >= 6) g += c.map((p) => `<circle cx="${f(x(p.month))}" cy="${f(y(p.lines[(n - 1) / 2].value * k))}" r="2.5" fill="#0b3f7d"/>`).join("");
   });
   for (const c of alt) g += `<path d="${path(middle(c))}" fill="none" stroke="#444" stroke-width="1.8" stroke-dasharray="6 5"/>`;
   // Where one table ends and the next starts, the lines jump: mark the place and name both tables.
   if (parts.length > 1) {
-    const r = REFS.find((q) => q.id === id)!, at = r.whoUnder ?? 60, cx = f(x(parts[1][0].month));
-    const names = [r.whoUnder ? "WHO's figures" : `WHO under ${at / 12}`, r.whoUnder ? "Its own figures" : `WHO from ${at / 12}`];
+    const r = REFS.find((q) => q.id === id)!, cx = f(x(parts[1][0].month));
+    const names = r.whoUnder ? ["WHO's figures", "Its own figures"] : id === "japan" ? ["Percentiles", "Average"] : ["WHO under 5", "WHO from 5"];
     g += `<line x1="${cx}" x2="${cx}" y1="${T}" y2="${B}" stroke="${INK}" stroke-width="1.2" stroke-dasharray="4 3"/>`;
     names.forEach((n, i) => { g += `<text x="${f(x(parts[1][0].month) + (i ? 6 : -6))}" y="${B - 8}" text-anchor="${i ? "start" : "end"}" fill="${INK}" stroke="#fff" stroke-width="4" paint-order="stroke">${i ? n + " →" : "← " + n}</text>`; });
   }
@@ -142,15 +142,16 @@ export function growthSvg(d: GrowthData, id: RefId, win: WindowId, o: Opts & { s
 export function stepNote(d: GrowthData, id: RefId, win: WindowId, sex: Sex, measure: Measure): string {
   if (chartPoints(d, id, sex, measure, win).length < 2) return "";
   const r = REFS.find((x) => x.id === id)!;
+  if (id === "japan") return "To 6 years 5 months the lines are percentiles from a survey of young children. After that the school survey gives only an average.";
   return r.whoUnder ? `The lines jump at ${r.whoUnder / 12} years because two sets of figures meet there: WHO's standards, which ${r.name} uses under ${r.whoUnder / 12}, and its own, from other children. A child's percentile can change there without any change in the child.`
     : "The lines jump slightly at 5 years because WHO changes there from its standards for young children to a separate reference for older ones, from other children.";
 }
 
 /** The figures behind the growth chart: every published row in the window (WHO's daily table at whole months). */
 export function chartTable(d: GrowthData, id: RefId, win: WindowId, sex: Sex, measure: Measure, units: Units): string {
-  const age = (m: number, seg?: string) => (m > 3 && m % 1 !== 0 && m % 1 !== 0.5 ? `${Math.round(m * 30.4375)} days` : seg === "SD-2" ? `${Math.floor(m / 12)} years` : Number.isInteger(m) ? monthsLabel(m) : m < 1 && m > 0 ? `${Math.round(m * 30.4375)} days` : m < 3 && m % 1 !== 0.5 ? `${Math.round(m * 30.4375)} days` : `${m} months`);
+  const age = (m: number, seg?: string) => (m > 3 && m % 1 !== 0 && m % 1 !== 0.5 ? `${Math.round(m * 30.4375)} days` : seg === "SD-2" || seg === "mean" ? `${Math.floor(m / 12)} years` : Number.isInteger(m) ? monthsLabel(m) : m < 1 && m > 0 ? `${Math.round(m * 30.4375)} days` : m < 3 && m % 1 !== 0.5 ? `${Math.round(m * 30.4375)} days` : `${m} months`);
   return chartPoints(d, id, sex, measure, win).map((c) => {
     const rows = c.length > 90 ? c.filter((p) => Math.floor(p.month) % 6 === 0) : c;
-    return `${rows.length < c.length ? "<p class='small'>One row in six is listed; the chart uses them all.</p>" : ""}<div class="table-scroll" tabindex="0" role="region" aria-label="Table: figures behind the chart"><table><thead><tr><th>Age</th>${c[0].lines.map((l) => `<th class="num">${lineLabel(l.name)}</th>`).join("")}</tr></thead><tbody>${rows.map((p) => `<tr><td>${age(p.month, c[0].lines[0].name)}</td>${p.lines.map((l) => `<td class="num">${show(l.value, units, measure)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return `${rows.length < c.length ? "<p class='small'>One row in six is listed; the chart uses them all.</p>" : ""}<div class="table-scroll" tabindex="0" role="region" aria-label="Table: figures behind the chart"><table><thead><tr><th>Age</th>${c[0].lines.map((l) => `<th class="num">${lineLabel(l.name)}</th>`).join("")}</tr></thead><tbody>${rows.map((p) => `<tr><td>${p.ages ?? age(p.month, c[0].lines[0].name)}</td>${p.lines.map((l) => `<td class="num">${show(l.value, units, measure)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }).join("");
 }

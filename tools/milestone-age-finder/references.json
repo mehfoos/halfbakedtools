@@ -1735,20 +1735,12 @@
       "pre": "Centers for Disease Control and Prevention (CDC), National Center for Health Statistics,",
       "title": "Growth charts: percentile data files with LMS values",
       "style": "quoted",
-      "post": "United States, 2000 CDC growth charts. Four files: length and weight from birth to 36 months, stature and weight from 2 to 20 years.",
+      "post": "United States, 2000 CDC growth charts. Two files: stature and weight from 2 to 20 years.",
       "url": "https://www.cdc.gov/growthcharts/cdc-data-files.htm",
       "licence": "US government work, public domain",
-      "usedFor": "United States height and weight from birth to 20 years",
+      "usedFor": "United States height and weight from 2 to 20 years",
       "accessed": "2026-12-24",
       "ownerCopy": [
-        {
-          "file": "cdc2000_lenageinf.csv",
-          "sha256": "a334b86bc0ecde80d12cdc172dde17b4390ca53ac372b26dd0d72d8502ac2687"
-        },
-        {
-          "file": "cdc2000_wtageinf.csv",
-          "sha256": "73221dd4de82eb9a70c1e6dd45c9b9e285fa1a3d7fff4971c3b85c1be6e5feed"
-        },
         {
           "file": "cdc2000_statage.csv",
           "sha256": "45130d2a9d7c50c54a47e7ba626b66c61d4554bc2d901198cedd9419a53f7251"
@@ -1764,7 +1756,7 @@
       "pre": "Ministry of Education, Culture, Sports, Science and Technology (MEXT), Japan,",
       "title": "School health statistics survey, fiscal year 2024: final results",
       "style": "quoted",
-      "post": "In Japanese, 13 Feb. 2025. Table of mean height and weight by age and sex.",
+      "post": "In Japanese, 12 Feb. 2025. Table of mean height and weight by age and sex.",
       "url": "https://www.mext.go.jp/content/20250213-mxt_chousa01-000040132_1.pdf",
       "licence": "MEXT website terms: free to use, also commercially, with the source named; they say numerical data is not subject to copyright",
       "usedFor": "Japan's mean height and weight from 5 to 17 years",
@@ -1892,6 +1884,91 @@
         {
           "file": "who2007_weight-for-age-5-10-page.html",
           "sha256": "27bc6f8b7b580e8a3d60b46372da1685be974d6df7a47750921b68a80d2baf57"
+        }
+      ]
+    },
+    {
+      "id": "cfa-infant-growth-2023",
+      "pre": "Children and Families Agency, Japan,",
+      "title": "2023 survey of the physical growth of infants and young children: outline of results",
+      "style": "quoted",
+      "post": "In Japanese, 25 Dec. 2024. Tables 1 and 2.",
+      "url": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/b32105e4-fa26-42eb-97d0-2e5cbaef703a/25a6391e/20241225_policies_boshihoken_r5-nyuuyoujityousa_10.pdf",
+      "licence": "Public Data License 1.0 (Japan): free to use with the source named, saying what was processed",
+      "usedFor": "Japan's height and weight from birth to 6 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "cfa2024_infant-growth-survey-r5.pdf",
+          "sha256": "c70729831e31c8612eab27615b65796ff4cb305670b4da970d88ea735435c490"
+        }
+      ]
+    },
+    {
+      "id": "who-2007-paper",
+      "pre": "M. de Onis, A. W. Onyango, E. Borghi, A. Siyam, C. Nishida, and J. Siekmann,",
+      "title": "Development of a WHO growth reference for school-aged children and adolescents",
+      "style": "quoted",
+      "post": "<i>Bull. World Health Organ.</i>, vol. 85, no. 9, pp. 660–667, Sep. 2007.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2636412/",
+      "licence": "All rights reserved (WHO); facts taken only",
+      "usedFor": "Which children WHO's figures from 5 years rest on, and the step at 5 years",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "who2007_growth-reference-paper.html",
+          "sha256": "71c7c01ad055bd8cfa1c4300325aab002f1afca8d698fabc96b612f09b6a1078"
+        }
+      ]
+    },
+    {
+      "id": "pbb-premature-growth",
+      "pre": "Pregnancy, Birth and Baby (Healthdirect Australia),",
+      "title": "Growth and development for premature babies",
+      "style": "quoted",
+      "post": "Last reviewed May 2025.",
+      "url": "https://www.pregnancybirthbaby.org.au/babies/premature-baby/growth-and-development-for-premature-babies",
+      "licence": "All rights reserved; facts taken only",
+      "usedFor": "Corrected age for babies born early",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "pbb_premature-growth-development.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "who-standards-worldwide",
+      "pre": "M. de Onis, A. Onyango, E. Borghi, A. Siyam, M. Blössner, and C. Lutter,",
+      "title": "Worldwide implementation of the WHO Child Growth Standards",
+      "style": "quoted",
+      "post": "<i>Public Health Nutr.</i>, vol. 15, no. 9, pp. 1603–1610, 2012.",
+      "url": "https://www.cambridge.org/core/journals/public-health-nutrition/article/worldwide-implementation-of-the-who-child-growth-standards/F413605BFAB559159B434E029598BE58",
+      "licence": "All rights reserved; facts taken only",
+      "usedFor": "How many countries had adopted WHO's under-5 standards",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "who2012_growth-standards-worldwide-use.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "kdca-charts-2027",
+      "pre": "Korea Disease Control and Prevention Agency,",
+      "title": "Public hearing on the 2027 growth charts for children and adolescents",
+      "style": "quoted",
+      "post": "In Korean, Oct. 2026.",
+      "url": "https://www.kdca.go.kr/bbs/kdca/42/313000/artclView.do",
+      "licence": "All rights reserved; facts taken only",
+      "usedFor": "When South Korea's next charts are due",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "kdca2026_growth-charts-2027-notice.html",
+          "sha256": "5effd0e981d800799f641559c0dd4fe0003e552e7e7a4e65052a730f982f069e"
         }
       ]
     }

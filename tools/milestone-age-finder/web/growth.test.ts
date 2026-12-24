@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { REFS, ageFromYearsMonths, ageFromDates, pickRow, place, rowLines, lmsZ, lmsValue, normalCdf, curves, lineLabel, monthsLabel, readNumber, withWho } from "./growth.ts";
+import { REFS, ageFromYearsMonths, ageFromDates, pickRow, place, rowLines, lmsZ, lmsValue, normalCdf, curves, farOff, lineLabel, monthsLabel, readNumber, withWho } from "./growth.ts";
 import type { GrowthData, RefId, Sex, Measure, Segment } from "./growth.ts";
 
 const data = JSON.parse(readFileSync(new URL("../data/growth.json", import.meta.url), "utf8")) as GrowthData;
@@ -81,7 +81,7 @@ test("India, Japan and South Korea: printed values", () => {
   assert.equal(line("india", "girls", "weight", 18, 0, "P97"), 73.5);
   assert.equal(row("india", "girls", "weight", 4, 11), null);
   assert.equal(line("japan", "boys", "height", 17, 0, "mean"), 170.8);
-  assert.equal(line("japan", "girls", "weight", 5, 11, "mean"), 18.7);
+  assert.equal(line("japan", "girls", "weight", 6, 6, "mean"), 21);
   near(line("korea", "girls", "weight", 18, 11, "P97"), 69.9, 0.051);
   assert.equal(row("korea", "girls", "weight", 2, 11), null);
 });
@@ -145,4 +145,42 @@ test("the chart has no blank stretch where one table ends and the next starts", 
     assert.equal(c.length, 2);
     assert.ok(c[1][0].month - c[0].at(-1)!.month < 0.05, `${id} ${k}`);
   }
+});
+
+test("Japan under 6 and a half: the band the age is in, as printed", () => {
+  // Children and Families Agency, 2023 survey, Table 2 (height) and Table 1 (weight).
+  assert.deepEqual(rowLines(row("japan", "boys", "height", 3, 5)!).map((l) => l.value), [87.8, 89.9, 92, 94.3, 96.6, 98.7, 100.8]);
+  assert.equal(row("japan", "boys", "height", 3, 5)!.age, "3 years to 3 years 5 months");
+  assert.equal(curves(data.refs.japan.boys.height, 24, 84)[0][0].ages, "2 years to 2 years 5 months");
+  assert.equal(line("japan", "girls", "weight", 0, 11, "P50"), 8.53);
+  assert.equal(line("japan", "girls", "weight", 1, 0, "P50"), 9.12);
+  assert.equal(line("japan", "boys", "height", 6, 5, "P97"), 123.2);
+  assert.equal(row("japan", "boys", "height", 6, 6)!.seg.kind, "mean");
+  assert.equal(line("japan", "boys", "weight", 0, 0, "P50"), 3.06);
+  assert.equal(pickRow(data.refs.japan.boys.height, ageFromDates("2026-12-01", "2026-12-20")!), null); // 19 days: no row
+});
+
+test("the United States uses WHO's table under 2 and its own from then", () => {
+  const all = withWho(data);
+  assert.equal(pickRow(all.refs.us.girls.height, at(1, 11))!.seg.whos, true);
+  assert.equal(pickRow(all.refs.us.girls.height, at(2, 0))!.seg.whos, undefined);
+  assert.equal(curves(all.refs.us.girls.height, 24, 84).filter((c) => c.length).length, 1);
+});
+
+test("lying and standing: neither WHO nor China mixes them at 2 years", () => {
+  const two = ageFromDates("2025-02-28", "2027-02-28")!; // 730 days, no leap day
+  assert.deepEqual([two.days, two.months], [730, 24]);
+  const p = pickRow(data.refs.who.boys.height, two)!;
+  assert.equal(p.seg.ages[p.i], 731);
+  assert.equal(pickRow(data.refs.china.boys.height, ageFromDates("2025-01-01", "2026-12-28")!)!.age, "23 months");
+  assert.equal(pickRow(data.refs.china.boys.weight, ageFromDates("2025-01-01", "2026-12-28")!)!.age, "2 years");
+});
+
+test("a slip in a weight is caught where the z-score can't show it", () => {
+  const us = row("us", "girls", "weight", 15)!, median = line("us", "girls", "weight", 15, 0, "P50");
+  assert.ok(farOff(us, 300, "weight"));
+  assert.ok(farOff(us, median * 2.01, "weight"));
+  assert.ok(!farOff(us, median * 1.9, "weight"));
+  assert.ok(farOff(row("who", "boys", "height", 5)!, 60, "height"));
+  assert.ok(!farOff(row("china", "boys", "height", 7)!, 160, "height"));
 });

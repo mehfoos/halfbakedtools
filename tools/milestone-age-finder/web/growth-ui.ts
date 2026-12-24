@@ -1,12 +1,13 @@
 // The Height and weight page: reads the form, draws the results. Everything stays in this page's memory: nothing is
 // sent, stored or put in the address, because it is about a child.
-import { CHECK_Z, CM_PER_IN, DAYS_PER_MONTH, KG_PER_LB, REFS, ageFromDates, ageFromYearsMonths, lineLabel, monthsLabel, pickRow, place, readNumber, withWho } from "./growth.ts";
+import { CM_PER_IN, DAYS_PER_MONTH, KG_PER_LB, REFS, ageFromDates, ageFromYearsMonths, farOff, lineLabel, monthsLabel, pickRow, place, readNumber, withWho } from "./growth.ts";
 import type { Age, GrowthData, Measure, RefId, Sex } from "./growth.ts";
 import { chartPoints, chartTable, compareTable, growthSvg, placeWords, show, stepNote, stripSvg, unitName, windowFor } from "./growth-charts.ts";
 import type { Units, WindowId } from "./growth-charts.ts";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const radio = (name: string) => document.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.value;
+const zText = (z: number) => { const t = Math.abs(z).toFixed(2); return t === "0.00" ? t : `${z < 0 ? "−" : "+"}${t}`; };
 const today = () => { const t = new Date(); return new Date(t.getTime() - t.getTimezoneOffset() * 60000).toISOString().slice(0, 10); };
 
 export async function start(dataUrl: string) {
@@ -30,6 +31,8 @@ export async function start(dataUrl: string) {
     if (radio("g-agemode") === "dob") {
       const b = input("g-born").value, m = measured.value;
       if (!b) return { age: null, error: "", empty: true };
+      if (!m) return { age: null, error: "Enter the date of measurement.", empty: false };
+      if (m > today()) return { age: null, error: "The date of measurement can't be in the future.", empty: false };
       const age = ageFromDates(b, m);
       return { age, error: age ? "" : "Check the dates: the measurement can't be before the birth.", empty: false };
     }
@@ -64,11 +67,13 @@ export async function start(dataUrl: string) {
     $("g-status").innerHTML = errors.length ? `<span class="g-error">${errors.join(" ")}</span>`
       : !ready ? `Fill in ${missing} to see the results. Until then the charts show ${sex} at ${monthsLabel(age.months)}, with no child on them.`
       : !some ? `Showing ${sex} at ${monthsLabel(age.months)}. Add a height or a weight to place your child.` : "";
+    $("g-early").hidden = !(ready && age.months < 24);
     const ref = input("g-ref").value as RefId, info = REFS.find((r) => r.id === ref)!;
 
     $("g-cards").innerHTML = (["height", "weight"] as Measure[]).filter((k) => value[k] !== null).map((k) => {
       const v = value[k]!, p = pickRow(data.refs[ref][sex][k], age), who = pickRow(data.refs.who[sex][k], age) ?? pickRow(data.refs.us[sex][k], age);
-      const z = who ? place(who, v).z ?? 0 : 0, title = `${k === "height" ? "Height" : "Weight"} ${show(v, units, k)} ${unitName(units, k)}`;
+      const odd = [p, who].some((q) => q && farOff(q, v, k)) ? `<p class="g-odd">This is very far from the usual range. Check the figure, the unit and the age.</p>` : "";
+      const title = `${k === "height" ? "Height" : "Weight"} ${show(v, units, k)} ${unitName(units, k)}`;
       let line: string, more = "";
       if (!p) {
         const has = REFS.filter((r) => pickRow(data.refs[r.id][sex][k], age)).map((r) => r.short);
@@ -80,10 +85,12 @@ export async function start(dataUrl: string) {
         line = placeWords(data, ref, { sex, measure: k, age, value: v, units, width: 0 });
         if (q.pct !== undefined) {
           const n = Math.round(q.pct);
-          more = `${n < 1 ? `Fewer than 1 in 100 ${sex} of this age in this reference are this ${k === "height" ? "short" : "light"} or ${k === "height" ? "shorter" : "lighter"}` : n > 99 ? `Fewer than 1 in 100 ${sex} of this age in this reference are ${k === "height" ? "taller" : "heavier"}` : `Your child is ${thing} about ${n} in 100 ${sex} of this age in this reference`}. z-score ${Math.abs(q.z!) > 3 ? (q.z! > 0 ? "above +3" : "below −3") : `${q.z! < 0 ? "−" : "+"}${Math.abs(q.z!).toFixed(2)}`}.`;
+          more = `${q.pct < 1 ? `Fewer than 1 in 100 ${sex} of this age in this reference are this ${k === "height" ? "short" : "light"} or ${k === "height" ? "shorter" : "lighter"}` : q.pct > 99 ? `Fewer than 1 in 100 ${sex} of this age in this reference are ${k === "height" ? "taller" : "heavier"}` : `Your child is ${thing} about ${n} in 100 ${sex} of this age in this reference`}. z-score ${Math.abs(q.z!) > 3 ? (q.z! > 0 ? "above +3" : "below −3") : zText(q.z!)}.`;
         } else more = p.seg.kind === "mean" ? "This source gives averages only, so no percentile." : "This source prints these lines only, so no exact percentile is given.";
+        if (p.seg.age === "nearest" || p.seg.age === "year" || p.seg.age === "band") more += ` Row used: ${p.age}.`;
+        const months = p.seg.age === "year" ? 12 : p.seg.age === "band" && age.months >= 12 ? 6 : 0;
+        if (months) more += ` One row covers ${months === 12 ? "the whole year" : "6 months"}, so a child at the start of it looks ${k === "height" ? "shorter" : "lighter"} here, and one at the end ${k === "height" ? "taller" : "heavier"}.`;
       }
-      const odd = Math.abs(z) > CHECK_Z ? `<p class="g-odd">This is very far from the usual range. Check the figure, the unit and the age.</p>` : "";
       return `<div class="g-card"><p class="g-what">${title}</p><p class="g-result">${line}</p><p class="g-more">${info.name}. ${p?.seg.whos ? "It uses WHO's standards at this age. " : ""}${more}</p>${odd}</div>`;
     }).join("");
 
@@ -118,7 +125,7 @@ export async function start(dataUrl: string) {
       cross.setAttribute("visibility", "visible");
       cross.firstElementChild!.setAttribute("x1", String(cx));
       cross.firstElementChild!.setAttribute("x2", String(cx));
-      const when = Number.isInteger(p.month) ? monthsLabel(p.month) : p.month < 3 || p.month % 1 !== 0.5 ? `${Math.round(p.month * DAYS_PER_MONTH)} days` : monthsLabel(Math.floor(p.month));
+      const when = p.ages ? (p.ages === "at birth" ? "birth" : p.ages) : Number.isInteger(p.month) ? monthsLabel(p.month) : p.month < 3 || p.month % 1 !== 0.5 ? `${Math.round(p.month * DAYS_PER_MONTH)} days` : monthsLabel(Math.floor(p.month));
       out.textContent = `${when === "birth" ? "Birth" : when}: ${p.lines.map((l) => `${lineLabel(l.name)} ${show(l.value, units, k)}`).join(", ")} ${unitName(units, k)}`;
     };
   };
