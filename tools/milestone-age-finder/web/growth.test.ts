@@ -147,17 +147,33 @@ test("the chart has no blank stretch where one table ends and the next starts", 
   }
 });
 
-test("Japan under 6 and a half: the band the age is in, as printed", () => {
-  // Children and Families Agency, 2023 survey, Table 2 (height) and Table 1 (weight).
-  assert.deepEqual(rowLines(row("japan", "boys", "height", 3, 5)!).map((l) => l.value), [87.8, 89.9, 92, 94.3, 96.6, 98.7, 100.8]);
-  assert.equal(row("japan", "boys", "height", 3, 5)!.age, "3 years to 3 years 5 months");
-  assert.equal(curves(data.refs.japan.boys.height, 24, 84)[0][0].ages, "2 years to 2 years 5 months");
-  assert.equal(line("japan", "girls", "weight", 0, 11, "P50"), 8.53);
-  assert.equal(line("japan", "girls", "weight", 1, 0, "P50"), 9.12);
-  assert.equal(line("japan", "boys", "height", 6, 5, "P97"), 123.2);
+test("Japan under 6 and a half: the survey's own row for the month", () => {
+  // Technical report on the 2023 survey, Tables 8-1 to 8-4: rows read from the copy.
+  const lines = (sex: Sex, k: Measure, y: number, m: number, d: number) => rowLines(row("japan", sex, k, y, m)!).map((l) => Number(l.value.toFixed(d)));
+  assert.deepEqual(lines("boys", "height", 1, 0, 1), [68.9, 70.4, 71.9, 73.6, 75.2, 76.6, 77.9]);
+  assert.deepEqual(lines("boys", "height", 2, 0, 1), [78.3, 80.1, 81.9, 83.9, 85.8, 87.6, 89.3]); // standing
+  assert.deepEqual(lines("boys", "height", 3, 3, 1), [87.8, 89.9, 92, 94.3, 96.6, 98.7, 100.8]);
+  assert.deepEqual(lines("boys", "weight", 0, 0, 2), [2.32, 2.58, 2.8, 3.06, 3.32, 3.56, 3.82]);
+  assert.deepEqual(lines("boys", "weight", 0, 3, 2), [4.93, 5.34, 5.75, 6.2, 6.65, 7.05, 7.44]);
+  // The cases of the second reading: a 12 month boy of 73.6 cm and a 1 month boy of 53.5 cm are on the median.
+  near(place(row("japan", "boys", "height", 1)!, 73.6).pct!, 50, 1);
+  near(place(row("japan", "boys", "height", 0, 1)!, 53.5).pct!, 50, 1);
+  near(place(row("japan", "boys", "height", 3)!, 92.4).pct!, 50, 1);
+  assert.equal(row("japan", "boys", "height", 6, 5)!.age, "6 years 3 months");
   assert.equal(row("japan", "boys", "height", 6, 6)!.seg.kind, "mean");
-  assert.equal(line("japan", "boys", "weight", 0, 0, "P50"), 3.06);
-  assert.equal(pickRow(data.refs.japan.boys.height, ageFromDates("2026-12-01", "2026-12-20")!), null); // 19 days: no row
+  // Weight: every day from birth. Height: birth, then from day 20 (the report prints none between).
+  const on = (d: number, k: Measure) => pickRow(data.refs.japan.boys[k], { days: d, months: d > 30 ? 1 : 0, years: 0 });
+  for (let d = 0; d < 60; d++) {
+    assert.ok(on(d, "weight"), `day ${d}`);
+    assert.equal(on(d, "height") !== null, d === 0 || d >= 20, `day ${d}`);
+  }
+  assert.equal(on(3, "weight")!.age, "3 days");
+  assert.equal(on(23, "height")!.age, "23 days");
+  // One curve under 2 years for each measure, and the join with the school averages after 6 and a half.
+  for (const k of ["height", "weight"] as Measure[]) {
+    assert.equal(curves(data.refs.japan.girls[k], 0, 24).length, 1);
+    assert.deepEqual(curves(data.refs.japan.girls[k], 24, 84).map((c) => c[0].month), [24, 78]);
+  }
 });
 
 test("the United States uses WHO's table under 2 and its own from then", () => {

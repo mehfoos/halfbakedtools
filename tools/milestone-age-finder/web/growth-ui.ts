@@ -1,6 +1,6 @@
 // The Height and weight page: reads the form, draws the results. Everything stays in this page's memory: nothing is
 // sent, stored or put in the address, because it is about a child.
-import { CM_PER_IN, DAYS_PER_MONTH, KG_PER_LB, REFS, ageFromDates, ageFromYearsMonths, farOff, lineLabel, monthsLabel, pickRow, place, readNumber, withWho } from "./growth.ts";
+import { CM_PER_IN, KG_PER_LB, REFS, ageFromDates, ageFromYearsMonths, farOff, lineLabel, monthsLabel, pickRow, place, pointLabel, readNumber, withWho } from "./growth.ts";
 import type { Age, GrowthData, Measure, RefId, Sex } from "./growth.ts";
 import { chartPoints, chartTable, compareTable, growthSvg, placeWords, show, stepNote, stripSvg, unitName, windowFor } from "./growth-charts.ts";
 import type { Units, WindowId } from "./growth-charts.ts";
@@ -87,9 +87,10 @@ export async function start(dataUrl: string) {
           const n = Math.round(q.pct);
           more = `${q.pct < 1 ? `Fewer than 1 in 100 ${sex} of this age in this reference are this ${k === "height" ? "short" : "light"} or ${k === "height" ? "shorter" : "lighter"}` : q.pct > 99 ? `Fewer than 1 in 100 ${sex} of this age in this reference are ${k === "height" ? "taller" : "heavier"}` : `Your child is ${thing} about ${n} in 100 ${sex} of this age in this reference`}. z-score ${Math.abs(q.z!) > 3 ? (q.z! > 0 ? "above +3" : "below −3") : zText(q.z!)}.`;
         } else more = p.seg.kind === "mean" ? "This source gives averages only, so no percentile." : "This source prints these lines only, so no exact percentile is given.";
-        if (p.seg.age === "nearest" || p.seg.age === "year" || p.seg.age === "band") more += ` Row used: ${p.age}.`;
-        const months = p.seg.age === "year" ? 12 : p.seg.age === "band" && age.months >= 12 ? 6 : 0;
-        if (months) more += ` One row covers ${months === 12 ? "the whole year" : "6 months"}, so a child at the start of it looks ${k === "height" ? "shorter" : "lighter"} here, and one at the end ${k === "height" ? "taller" : "heavier"}.`;
+        if (p.seg.age === "nearest" || p.seg.age === "year") more += ` Row used: ${p.age}.`;
+        const [low, high] = k === "height" ? ["shorter", "taller"] : ["lighter", "heavier"];
+        // Japan's average for 6 year olds is only used from 6 years 6 months, so no child is at the start of its year.
+        if (p.seg.age === "year") more += ref === "japan" && age.years === 6 ? ` One row covers the whole year, so a child near the 7th birthday looks ${high} here.` : ` One row covers the whole year, so a child at the start of it looks ${low} here, and one at the end ${high}.`;
       }
       return `<div class="g-card"><p class="g-what">${title}</p><p class="g-result">${line}</p><p class="g-more">${info.name}. ${p?.seg.whos ? "It uses WHO's standards at this age. " : ""}${more}</p>${odd}</div>`;
     }).join("");
@@ -125,7 +126,7 @@ export async function start(dataUrl: string) {
       cross.setAttribute("visibility", "visible");
       cross.firstElementChild!.setAttribute("x1", String(cx));
       cross.firstElementChild!.setAttribute("x2", String(cx));
-      const when = p.ages ? (p.ages === "at birth" ? "birth" : p.ages) : Number.isInteger(p.month) ? monthsLabel(p.month) : p.month < 3 || p.month % 1 !== 0.5 ? `${Math.round(p.month * DAYS_PER_MONTH)} days` : monthsLabel(Math.floor(p.month));
+      const when = p.month > 24 ? (p.month % 0.5 ? pointLabel(p.month) : monthsLabel(Math.floor(p.month))) : pointLabel(p.month);
       out.textContent = `${when === "birth" ? "Birth" : when}: ${p.lines.map((l) => `${lineLabel(l.name)} ${show(l.value, units, k)}`).join(", ")} ${unitName(units, k)}`;
     };
   };

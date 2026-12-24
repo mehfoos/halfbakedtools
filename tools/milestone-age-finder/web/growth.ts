@@ -4,11 +4,12 @@
 
 export type Sex = "boys" | "girls";
 export type Measure = "height" | "weight";
-export type AgeRule = "day" | "month" | "midmonth" | "year" | "nearest" | "band";
+export type AgeRule = "day" | "month" | "midmonth" | "year" | "nearest";
 /** `before`: used only under this many completed months; `whos`: WHO's table, used by a country at these ages.
+ *  `birthOnly`: the birth row is for the day of birth only.
  *  `stand`: rows from this age are standing height, so they are not used for a younger child, measured lying down. */
-type Common = { age: AgeRule; ages: number[]; to?: number; before?: number; whos?: true; stand?: number };
-export type LmsSegment = Common & { kind: "lms"; L: number[]; M: number[]; S: number[] };
+type Common = { age: AgeRule; ages: number[]; to?: number; before?: number; whos?: true; stand?: number; birthOnly?: true };
+export type LmsSegment = Common & { kind: "lms"; L: number[]; M: number[]; S: number[]; /** Taken off every value: Japan's tables from 2 years keep M as lying length, 0.8 cm more than standing. */ less?: number };
 export type LinesSegment = Common & { kind: "lines"; names: string[]; values: number[][] };
 export type MeanSegment = Common & { kind: "mean"; values: number[] };
 export type Segment = LmsSegment | LinesSegment | MeanSegment;
@@ -25,8 +26,8 @@ export const REFS: { id: RefId; name: string; short: string; source: string; age
     who: "From 5: 33,148 children from upper and middle socioeconomic classes in 14 cities, after leaving out those heavy for their height. Under 5 the Academy recommends WHO's standards.", cite: ["iap-growth-5-18", "who-growth-0-5"] },
   { id: "us", name: "United States", short: "US", source: "Centers for Disease Control and Prevention (CDC)", ages: "Height and weight: WHO's standards under 2, its own charts from 2 to 20 years", whoUnder: 24,
     who: "From 2: for most children, national surveys from 1963 to 1980. Under 2 CDC recommends WHO's standards.", cite: ["cdc-growth-2000", "cdc-charts-what-to-know", "cdc-who-under-2", "who-growth-0-5"] },
-  { id: "japan", name: "Japan", short: "Japan", source: "Children and Families Agency; from 6 years 6 months, Ministry of Education (MEXT)", ages: "Height and weight: birth to 6 years 5 months, then averages only to 17 years",
-    who: "To 6 years 5 months: a national survey of 11,194 young children, 2023. After that: children in schools, 2024 school year.", cite: ["cfa-infant-growth-2023", "mext-school-health-2024"] },
+  { id: "japan", name: "Japan", short: "Japan", source: "Children and Families Agency's survey; from 6 years 6 months, Ministry of Education (MEXT)", ages: "Height and weight: birth to 6 years 5 months, then averages only to 17 years",
+    who: "To 6 years 5 months: a national survey in 2023 of 6,892 young children, and 4,302 more in a hospital survey used for the first weeks. After that: children in schools, 2024 school year.", cite: ["cfa-infant-growth-2023", "mhlw-infant-curves-2025", "mext-school-health-2024"] },
   { id: "korea", name: "South Korea", short: "South Korea", source: "Korea Disease Control and Prevention Agency", ages: "Height and weight: WHO's standards under 3, its own charts from 3 to 18 years", whoUnder: 36,
     who: "National body measurement surveys of 1997 and 2005. Under 3, Korea uses WHO's standards. New charts are due at the end of December 2027.", cite: ["kdca-growth-2017", "kdca-growth-intro", "who-growth-0-5", "kdca-charts-2027"] },
 ];
@@ -76,10 +77,9 @@ export function monthsLabel(months: number): string {
   return plural(y, "year") + (m ? ` ${plural(m, "month")}` : "");
 }
 
-const bandLabel = (seg: Segment, k: number) => {
-  const from = seg.ages[k], end = seg.ages[k + 1] ?? seg.to! + 1;
-  return from === 0 ? "at birth" : from < 12 ? monthsLabel(from) : `${monthsLabel(from)} to ${monthsLabel(end - 1)}`;
-};
+/** A published age in months that may not be whole: Japan's tables go up by a quarter of a month in the first year. */
+export const pointLabel = (m: number): string =>
+  Number.isInteger(m) ? monthsLabel(m) : m > 3 && m % 0.25 === 0 ? `${m} months` : `${Math.round(m * DAYS_PER_MONTH)} days`;
 
 export type Pick = { seg: Segment; i: number; age: string };
 
@@ -103,17 +103,13 @@ export function pickRow(segments: Segment[] | undefined, age: Age): Pick | null 
     } else if (seg.age === "year") {
       want = age.years;
       label = `${want} years, up to the next birthday`;
-    } else if (seg.age === "band") {
-      // Each row runs to the next one; the first is the day of birth only.
-      if (age.months > seg.to! || (age.months < seg.ages[1] && age.days > 0)) continue;
-      const k = seg.ages.findLastIndex((a) => a <= age.months);
-      want = seg.ages[k];
-      label = bandLabel(seg, k);
     } else {
-      if (age.months < seg.ages[0] || age.months > (seg.to ?? last)) continue;
+      if (age.months < Math.floor(seg.ages[0]) || age.months > (seg.to ?? last)) continue;
       const m = age.days / DAYS_PER_MONTH;
-      want = seg.ages.filter((a) => !seg.stand || a < seg.stand || age.months >= seg.stand).reduce((best, a) => (Math.abs(a - m) < Math.abs(best - m) - 1e-9 ? a : best));
-      label = want === 0 ? "at birth" : monthsLabel(want);
+      const later = seg.birthOnly && age.days > 0;
+      if (later && m < seg.ages[1] - 0.125) continue;
+      want = seg.ages.filter((a) => (!seg.stand || a < seg.stand || age.months >= seg.stand) && (!later || a > 0)).reduce((best, a) => (Math.abs(a - m) < Math.abs(best - m) - 1e-9 ? a : best));
+      label = want === 0 ? "at birth" : pointLabel(want);
     }
     const i = seg.ages.indexOf(want);
     if (i >= 0) return { seg, i, age: seg.whos ? `${label} (WHO's standards)` : label };
@@ -151,7 +147,7 @@ const lineWords = (name: string) => (name[0] === "P" ? `${lineLabel(name)} perce
 /** The named lines of a row, low to high. For L, M and S they are calculated; otherwise they are the printed ones. */
 export function rowLines(p: Pick): { name: string; value: number }[] {
   const { seg, i } = p;
-  if (seg.kind === "lms") return Object.entries(PCT_Z).map(([name, z]) => ({ name, value: lmsValue(seg.L[i], seg.M[i], seg.S[i], z) }));
+  if (seg.kind === "lms") return Object.entries(PCT_Z).map(([name, z]) => ({ name, value: lmsValue(seg.L[i], seg.M[i], seg.S[i], z) - (seg.less ?? 0) }));
   if (seg.kind === "lines") return seg.names.map((name, k) => ({ name, value: seg.values[i][k] }));
   return [{ name: "mean", value: seg.values[i] }];
 }
@@ -167,7 +163,7 @@ export type Place = {
 export function place(p: Pick, x: number, unit = "cm"): Place {
   const { seg, i } = p;
   if (seg.kind === "lms") {
-    const z = lmsZ(seg.L[i], seg.M[i], seg.S[i], x), pct = normalCdf(z) * 100;
+    const z = lmsZ(seg.L[i], seg.M[i], seg.S[i], x + (seg.less ?? 0)), pct = normalCdf(z) * 100;
     const text = pct < 1 ? "below the 1st percentile" : pct > 99 ? "above the 99th percentile" : `${ordinal(Math.round(pct))} percentile`;
     return { pct, z, text };
   }
@@ -186,23 +182,26 @@ export function place(p: Pick, x: number, unit = "cm"): Place {
 }
 
 /** One curve point per published row between two ages, for drawing: months on the axis and the row's lines. */
-/** `ages`: the ages a row stands for, where it is a band drawn at its middle. */
-export type CurvePoint = { month: number; ages?: string; lines: { name: string; value: number }[] };
+export type CurvePoint = { month: number; lines: { name: string; value: number }[] };
 export function curves(segments: Segment[] | undefined, from: number, to: number): CurvePoint[][] {
   let covered = -1; // rows inside a stretch that an earlier table already covers aren't used, so they aren't drawn
-  return (segments ?? []).map((seg) => {
+  const parts = (segments ?? []).map((seg) => {
     const out: CurvePoint[] = [], start = covered;
-    if (seg.before !== undefined && from >= seg.before) return out;
+    if ((seg.before !== undefined && from >= seg.before) || start === to) return out;
     covered = seg.before ?? (seg.to === undefined ? covered : seg.to + 1);
-    const add = (i: number, month: number) => { if (i >= 0 && month >= start && month >= from && month <= to) out.push({ month, lines: rowLines({ seg, i, age: "" }), ...(seg.age === "band" && { ages: bandLabel(seg, i) }) }); };
+    const add = (i: number, month: number) => { if (i >= 0 && month >= start && month >= from && month <= to) out.push({ month, lines: rowLines({ seg, i, age: "" }) }); };
     // The daily table is drawn at the day nearest each whole month (each week in the first 3 months).
     // It ends on its last day, just before the monthly table starts, so no stretch of ages is left blank.
-    if (seg.age === "day") {
+    if (seg.age === "day" && seg.kind === "lines") seg.ages.forEach((a, i) => add(i, a / DAYS_PER_MONTH));
+    else if (seg.age === "day") {
       for (let m = 0; m <= (seg.before ?? 60); m = m < 3 ? m + 0.25 : Math.floor(m) + 1) add(seg.ages.indexOf(Math.round(m * DAYS_PER_MONTH)), m);
       if (!seg.before) add(seg.ages.length - 1, seg.ages[seg.ages.length - 1] / DAYS_PER_MONTH);
-    } else seg.ages.forEach((a, i) => add(i, seg.age === "year" ? a * 12 + 6 : seg.age === "band" && a > 0 ? (a + (seg.ages[i + 1] ?? seg.to! + 1)) / 2 : a));
+    } else seg.ages.forEach((a, i) => add(i, seg.age === "year" ? a * 12 + 6 : a));
     return out;
-  }).filter((c) => c.length > 0);
+  });
+  // Japan prints weight for the first five days as measured lines, then L, M and S from the same survey: one curve.
+  if (segments?.[0].kind === "lines" && segments[0].age === "day" && parts[1]?.length) parts.splice(0, 2, [...parts[0], ...parts[1]]);
+  return parts.filter((c) => c.length > 0);
 }
 
 /** Whether a measurement is so far out that it is probably a slip in the figure, the unit or the age: more than CHECK_Z

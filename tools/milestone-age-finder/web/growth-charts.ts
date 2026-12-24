@@ -1,6 +1,6 @@
 // Drawing for the Height and weight page: returns SVG and table markup, no page access. Linear scales, nothing clipped
 // (an axis grows to hold the child's measurement), and every mark is also named in words, never by colour alone.
-import { REFS, curves, lineLabel, monthsLabel, pickRow, place, rowLines } from "./growth.ts";
+import { REFS, curves, lineLabel, monthsLabel, pointLabel, pickRow, place, rowLines } from "./growth.ts";
 import type { Age, GrowthData, Measure, RefId, Sex } from "./growth.ts";
 
 const BLUE = "#257de0", BAND = "#d3e5fa", BAND_IN = "#a6cbf4", CHILD = "#b8410a", INK = "#111", MUTED = "#555", GRID = "#e4e1cc";
@@ -142,16 +142,16 @@ export function growthSvg(d: GrowthData, id: RefId, win: WindowId, o: Opts & { s
 export function stepNote(d: GrowthData, id: RefId, win: WindowId, sex: Sex, measure: Measure): string {
   if (chartPoints(d, id, sex, measure, win).length < 2) return "";
   const r = REFS.find((x) => x.id === id)!;
-  if (id === "japan") return "To 6 years 5 months the lines are percentiles from a survey of young children. After that the school survey gives only an average.";
+  if (id === "japan") return "To 6 years 5 months the lines are percentiles from a national survey of young children, by month. After that the school survey gives only an average.";
   return r.whoUnder ? `The lines jump at ${r.whoUnder / 12} years because two sets of figures meet there: WHO's standards, which ${r.name} uses under ${r.whoUnder / 12}, and its own, from other children. A child's percentile can change there without any change in the child.`
     : "The lines jump slightly at 5 years because WHO changes there from its standards for young children to a separate reference for older ones, from other children.";
 }
 
 /** The figures behind the growth chart: every published row in the window (WHO's daily table at whole months). */
 export function chartTable(d: GrowthData, id: RefId, win: WindowId, sex: Sex, measure: Measure, units: Units): string {
-  const age = (m: number, seg?: string) => (m > 3 && m % 1 !== 0 && m % 1 !== 0.5 ? `${Math.round(m * 30.4375)} days` : seg === "SD-2" || seg === "mean" ? `${Math.floor(m / 12)} years` : Number.isInteger(m) ? monthsLabel(m) : m < 1 && m > 0 ? `${Math.round(m * 30.4375)} days` : m < 3 && m % 1 !== 0.5 ? `${Math.round(m * 30.4375)} days` : `${m} months`);
+  const age = (m: number, seg?: string) => (seg === "SD-2" || seg === "mean" ? `${Math.floor(m / 12)} years` : pointLabel(m));
   return chartPoints(d, id, sex, measure, win).map((c) => {
     const rows = c.length > 90 ? c.filter((p) => Math.floor(p.month) % 6 === 0) : c;
-    return `${rows.length < c.length ? "<p class='small'>One row in six is listed; the chart uses them all.</p>" : ""}<div class="table-scroll" tabindex="0" role="region" aria-label="Table: figures behind the chart"><table><thead><tr><th>Age</th>${c[0].lines.map((l) => `<th class="num">${lineLabel(l.name)}</th>`).join("")}</tr></thead><tbody>${rows.map((p) => `<tr><td>${p.ages ?? age(p.month, c[0].lines[0].name)}</td>${p.lines.map((l) => `<td class="num">${show(l.value, units, measure)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+    return `${rows.length < c.length ? "<p class='small'>One row in six is listed; the chart uses them all.</p>" : ""}<div class="table-scroll" tabindex="0" role="region" aria-label="Table: figures behind the chart"><table><thead><tr><th>Age</th>${c[0].lines.map((l) => `<th class="num">${lineLabel(l.name)}</th>`).join("")}</tr></thead><tbody>${rows.map((p) => `<tr><td>${age(p.month, c[0].lines[0].name)}</td>${p.lines.map((l) => `<td class="num">${show(l.value, units, measure)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   }).join("");
 }

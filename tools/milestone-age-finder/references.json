@@ -1922,6 +1922,23 @@
       ]
     },
     {
+      "id": "mhlw-infant-curves-2025",
+      "pre": "N. Kato, T. Isojima et al.,",
+      "title": "Technical report on the smoothing method for the infant and young child growth curves",
+      "style": "quoted",
+      "post": "Research report for Japan's Children and Families Agency, 2024 financial year, in Japanese. Tables 8-1 to 8-4.",
+      "url": "https://mhlw-grants.niph.go.jp/system/files/report_pdf/202427029A-buntan1_0.pdf",
+      "licence": "Public Data License 1.0 on the database, source to be named; the authors keep the copyright",
+      "usedFor": "Japan's height and weight from birth to 6 years 5 months, by month",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "mhlw2025_infant-growth-curves-report.pdf",
+          "sha256": "0f65454096b73cf6c586eb25e1702c5d6a072cc3f649aed52c4dbbee39c50e96"
+        }
+      ]
+    },
+    {
       "id": "who-2007-paper",
       "pre": "M. de Onis, A. W. Onyango, E. Borghi, A. Siyam, C. Nishida, and J. Siekmann,",
       "title": "Development of a WHO growth reference for school-aged children and adolescents",
