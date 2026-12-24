@@ -16,8 +16,12 @@ FILES = {
 }
 ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else sys.exit(__doc__)
 OUT = Path(__file__).resolve().parent / "scans"
+
+# everyspec.com writes a new file ID into every download of MIL-HDBK-5J. Nothing else in the file differs, so the ID of the copy that was read is put back before the check.
+FILE_ID = re.compile(rb"(/ID \[<4e9cbab943e072d2c10dae8c97ce8648><)[0-9a-f]{32}(>\])")
+READ_ID = rb"\g<1>860209875ece158e2b709e7369d7b7bf\2"
 for _name, _sum in FILES.items():
-    if hashlib.sha256((ROOT / _name).read_bytes()).hexdigest() != _sum:
+    if hashlib.sha256(FILE_ID.sub(READ_ID, (ROOT / _name).read_bytes())).hexdigest() != _sum:
         sys.exit(f"{_name} is not the file that was read")
 
 
