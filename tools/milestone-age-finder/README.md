@@ -8,7 +8,7 @@ child's height and weight in published growth references.
 
 ## Status and next (24 Dec 2026)
 
-- **Height and weight page, 24 Dec 2026, on a branch, waiting for the owner's preview.** `pages/growth.astro`,
+- **Height and weight page, live since 24 Dec 2026 (PR 53, on the owner's word).** `pages/growth.astro`,
   `web/growth.ts` (row choice, LMS), `web/growth-charts.ts` (drawing), `web/growth-ui.ts` (page),
   `data/growth.json` built by `pipeline/build_growth.py FOLDER_OF_COPIES` (needs `pdftotext`). References: WHO, China,
   India, US, Japan (averages from 6 years 6 months), South Korea. India under 5, South
