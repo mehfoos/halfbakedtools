@@ -599,7 +599,7 @@ The source's example loads and matches on all 77 of the equation pages looked at
 
 - The first list had 34 links. Each was read in its source's own files (or, for OpenStax, in the book's text) by the model that wrote it, and then a second time by another AI model that had not
   written them. The second reading found no wrong formula: 16 held as written, 7 held with a note on wording, 9 needed a correction (a condition the passage does not state, a wrong place, or a
-  step the named source does not make) and 2 were not supported. The corrections and notes were applied and the 2 were dropped, so 32 remain. **The corrected wording has not been read a third time.**
+  step the named source does not make) and 2 were not supported. The corrections and notes were applied and the 2 were dropped, so 32 remain. The second reader then read the corrected wording once more, two of the links against the source again, and found nothing wrong.
 - Dropped: the Biot-Savart law from Maxwell's fourth equation (the source calls it empirical and derives Maxwell's equations from it), and the metric of the universe from Einstein's equation (the
   source gets the metric from symmetry before it uses the equation).
 - The three new entries were read a second time too: formulas and second sources hold. One assumption of the geodesic equation and one of conservation of charge were in neither source and were removed.

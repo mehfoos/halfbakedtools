@@ -1,13 +1,13 @@
 // The five theories that the contents page and the map start from, and their foundation equations. Which equations count as
-// foundations is this tool's own choice, explained on the methods page; the source of each theory says that its equations are
-// where the theory starts. Data only: pages and maps read it through web/foundations.ts.
+// foundations is this tool's own choice, explained on the methods page; each theory has a source that shows its equations at or
+// near the start of the theory, and `says` tells how. Data only: pages and maps read it through web/foundations.ts.
 
 export type Theory = {
   id: string;
   name: string;
   summary: string; // two sentences
   equations: string[]; // entry ids, in reading order
-  basis: { ref: string; where: string; says: string }; // a source that treats these equations as the start of the theory
+  basis: { ref: string; where: string; says: string }; // how a source treats these equations
 };
 
 export const THEORIES: Theory[] = [

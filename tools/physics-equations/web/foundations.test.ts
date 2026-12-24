@@ -8,7 +8,7 @@ import { KEY_LAW_REACH, foundationsOf } from "./foundations.ts";
 const REFERENCES = JSON.parse(readFileSync(new URL("../references.json", import.meta.url), "utf8")).sources as { id: string }[];
 const E = byId(ENTRIES), R = byId(REFERENCES), F = foundationsOf(ENTRIES, THEORIES, SPECIAL_CASES);
 
-test("every theory names existing entries that are not definitions, each once, and a source that starts from them", () => {
+test("every theory names existing entries that are not definitions, each once, and a source", () => {
   const ids = THEORIES.flatMap((t) => t.equations);
   assert.equal(new Set(ids).size, ids.length);
   assert.equal(new Set(THEORIES.map((t) => t.id)).size, THEORIES.length);
