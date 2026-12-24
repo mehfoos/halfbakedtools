@@ -14,7 +14,7 @@
       "ownerCopy": [
         {
           "file": "fileprivacy_cipa-dc-008-2016-e.pdf",
-          "pending": true
+          "sha256": "4a21301e702d7026d79b57b8b69fd168b408bf1c647e9504c02e3bc7dc4b0e7e"
         }
       ]
     },
@@ -31,7 +31,7 @@
       "ownerCopy": [
         {
           "file": "fileprivacy_tiff6.pdf",
-          "pending": true
+          "sha256": "dbcdf729182937ecff415dfd06806894bf03bfd741291aa3ad7ba45335673def"
         }
       ]
     },
@@ -48,7 +48,7 @@
       "ownerCopy": [
         {
           "file": "fileprivacy_w3c-png-3.html",
-          "pending": true
+          "sha256": "931ce95960071655f1e8109c6323761ed8ae8fe18fd400a115bc97e85f01926d"
         }
       ]
     },
@@ -65,7 +65,7 @@
       "ownerCopy": [
         {
           "file": "fileprivacy_rfc9649.txt",
-          "pending": true
+          "sha256": "f4d7cd92b015c0b340f10a932bb03e564a758a17df50cbb992c16d8459d60e58"
         }
       ]
     },
@@ -82,7 +82,7 @@
       "ownerCopy": [
         {
           "file": "fileprivacy_gif89a.txt",
-          "pending": true
+          "sha256": "c0e48c12e3e91b1e78090caffb1d1ffe8e7d0face4350da675044a9a4be02aa3"
         }
       ]
     },
@@ -99,7 +99,7 @@
       "ownerCopy": [
         {
           "file": "fileprivacy_apple-qtff-2001.pdf",
-          "pending": true
+          "sha256": "fbd57904da54174e86df1aca03b3099af45166690f5eb9a59543d8de7c1649a3"
         }
       ]
     },
@@ -116,7 +116,7 @@
       "ownerCopy": [
         {
           "file": "fileprivacy_microsoft-rsids.html",
-          "pending": true
+          "sha256": "2112633db8ea48ce75e885d3d7b533e996a1b3c00f8846438255a0fdaae87872"
         }
       ]
     },
@@ -133,7 +133,7 @@
       "ownerCopy": [
         {
           "file": "fileprivacy_microsoft-document-inspector.html",
-          "pending": true
+          "sha256": "4eb0eaae59ab8a4ffd7802dc71632d1860aef35757a1f04cacb85779b0e66995"
         }
       ]
     },
@@ -150,7 +150,7 @@
       "ownerCopy": [
         {
           "file": "fileprivacy_adobe-pdf32000-2008.pdf",
-          "pending": true
+          "sha256": "9de0ca9e8570d6209e8bd48a355be8eb6ec376acfc3fc3ae97cd8730351417ff"
         }
       ]
     },
@@ -167,7 +167,7 @@
       "ownerCopy": [
         {
           "file": "fileprivacy_rfc9639.txt",
-          "pending": true
+          "sha256": "8906404937771aba300e1f7810534efbb8ef722a5a9970e11beaee858c966a13"
         }
       ]
     },
