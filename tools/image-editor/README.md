@@ -3,8 +3,11 @@
 Edit, compress, resize and convert pictures in the visitor's browser. **No picture ever leaves the device**, as with
 PDF tools: the pages can't send data and set a policy blocking other sites (`web/privacy.test.ts`).
 
-## Status and next (13 Dec 2026)
+## Status and next (24 Dec 2026)
 
+- **24 Dec 2026, live (owner approved):** "Remove photo details" also removes data after the
+  end of the picture (motion photo video, second pictures) and unknown blocks; the page says when it did. Known gap:
+  the rotation note of a sideways PNG or WebP is removed, so it can show sideways (JPEG keeps it).
 - **22 Dec 2026, live (owner approved): no more freezing.** Heavy work (sliders, looks, retouching,
   perspective, blur boxes, and everything ImageMagick does) now runs in background workers, so the page keeps
   responding while a large picture is drawn, opened or saved, and you can go on editing during a save. Saved files are

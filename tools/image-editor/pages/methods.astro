@@ -213,10 +213,16 @@ const SOURCES = [
   saved sizes, not estimates. A file that doesn't get smaller is not offered.</p>
 
   <h3>Remove photo details</h3>
-  <p>JPEG: removes the Exif and XMP block (camera, place, date), Photoshop/IPTC data, other application blocks and
-  comments. It keeps the JFIF header, the colour profile and Adobe's colour block, which change how the picture looks,
-  and, if the photo was taken sideways, writes back a minimal Exif block holding only the rotation, so it still shows
-  the right way up. PNG: removes text, Exif and time chunks. WebP: removes the EXIF and XMP chunks and their flags. In
+  <p>For JPEG, PNG and WebP the tool copies only the parts needed to draw the picture and leaves out the rest, so kinds
+  of hidden data not listed here go too. JPEG: it keeps the picture data, the JFIF header (without its small preview
+  picture), the colour profile and Adobe's colour block, which change how the picture looks. It removes the Exif and XMP
+  block (camera, place, date), Photoshop/IPTC data, comments, all other application blocks, and everything after the end
+  of the picture: a motion photo's video, or a second picture (such as a depth or HDR layer), which can hold a place and
+  names of its own. Without its HDR layer a photo looks as it does on an ordinary screen; the page says when this
+  happens. If the photo was taken sideways, a minimal Exif block holding only the rotation is written back, so it still
+  shows the right way up. PNG: removes text, Exif, time and unknown chunks <Fragment set:html={cite("png3")} />, and
+  data after the end. WebP: removes the EXIF, XMP and unknown chunks and their flags <Fragment set:html={cite("webp")} />,
+  and data after the end. In
   all three the picture data is copied unchanged. Other formats are saved again in the same format, which can change
   the picture slightly. Saving from Edit, Compress, Convert or Resize also leaves these details out.</p>
 
@@ -252,5 +258,5 @@ const SOURCES = [
   <p class="small">HEIC pictures use the HEVC video format, which is covered by patents; opening them uses libde265.</p>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>22 December 2026:</strong> heavy work runs in the background, so the page no longer freezes while large pictures are edited, opened or saved. Results are unchanged.</li><li><strong>18 December 2026:</strong> animated GIF and WebP kept when editing; motion blur; double exposure. Retouch (heal, brush, point, background blur); more text options; text can be moved again; .cube tables read as their specification says.</li><li><strong>13 December 2026:</strong> first version; later the same day: filters, colour looks, curves, colour bands, black and white, details, perspective, drawing, frame and white balance pick.</li></ul>
+  <ul class="prose small"><li><strong>24 December 2026:</strong> Remove photo details now also removes data stored after the end of the picture (a motion photo's video, a second picture with its own place and names) and unknown blocks. Before this, a cleaned JPEG could still hold them: clean such photos again.</li><li><strong>22 December 2026:</strong> heavy work runs in the background, so the page no longer freezes while large pictures are edited, opened or saved. Results are unchanged.</li><li><strong>18 December 2026:</strong> animated GIF and WebP kept when editing; motion blur; double exposure. Retouch (heal, brush, point, background blur); more text options; text can be moved again; .cube tables read as their specification says.</li><li><strong>13 December 2026:</strong> first version; later the same day: filters, colour looks, curves, colour bands, black and white, details, perspective, drawing, frame and white balance pick.</li></ul>
 </ToolLayout>

@@ -51,6 +51,40 @@
           "sha256": "7be29255d839ce3754a6eaccfbba3b3d4765255d5a0e246ea034d589f79b4405"
         }
       ]
+    },
+    {
+      "id": "png3",
+      "pre": "W3C,",
+      "title": "Portable Network Graphics (PNG) Specification (Third Edition)",
+      "style": "italic",
+      "post": "Chunk types and their order.",
+      "url": "https://www.w3.org/TR/png-3/",
+      "licence": "W3C permissive document license",
+      "usedFor": "Which PNG chunks draw the picture and which only describe it",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "fileprivacy_w3c-png-3.html",
+          "sha256": "931ce95960071655f1e8109c6323761ed8ae8fe18fd400a115bc97e85f01926d"
+        }
+      ]
+    },
+    {
+      "id": "webp",
+      "pre": "J. Zern, P. Massimino, and J. Alakuijala,",
+      "title": "WebP Image Format",
+      "style": "quoted",
+      "post": "RFC 9649, IETF, 2024.",
+      "url": "https://www.rfc-editor.org/rfc/rfc9649.txt",
+      "licence": "IETF Trust legal provisions",
+      "usedFor": "WebP chunks and the header's Exif and XMP flags",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "fileprivacy_rfc9649.txt",
+          "sha256": "f4d7cd92b015c0b340f10a932bb03e564a758a17df50cbb992c16d8459d60e58"
+        }
+      ]
     }
   ]
 }

@@ -168,16 +168,18 @@ test("sizes are written in kB and MB", () => {
 // colour profile APP2, then the start of picture data. Only the segment structure matters here.
 const seg = (m: number, body: number[]) => [0xff, m, (body.length + 2) >> 8, (body.length + 2) & 0xff, ...body];
 const jfif = seg(0xe0, [0x4a, 0x46, 0x49, 0x46, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0]);
-const icc = seg(0xe2, [0x49, 0x43, 0x43, 0, 1, 2, 3]);
+const codes = (t: string) => [...t].map((c) => c.charCodeAt(0));
+const icc = seg(0xe2, [...codes("ICC_PROFILE\0"), 1, 1, 7]);
 const data = [0xff, 0xda, 0, 2, 9, 9, 9, 0xff, 0xd9];
 
 test("remove details: JPEG keeps the picture, colour profile and rotation; drops the rest", () => {
   const exif = [...orientationApp1(6)];
   const file = Uint8Array.from([0xff, 0xd8, ...jfif, ...exif, ...seg(0xfe, [65, 66]), ...seg(0xed, [1, 2, 3]), ...icc, ...data]);
-  const out = stripJpeg(file);
+  const { out, note } = stripJpeg(file);
+  assert.equal(note, "");
   assert.deepEqual([...out], [0xff, 0xd8, ...jfif, ...exif, ...icc, ...data]);
   assert.equal(exifOrientation(orientationApp1(6).subarray(4)), 6);
-  const upright = stripJpeg(Uint8Array.from([0xff, 0xd8, ...jfif, ...orientationApp1(1), ...data]));
+  const { out: upright } = stripJpeg(Uint8Array.from([0xff, 0xd8, ...jfif, ...orientationApp1(1), ...data]));
   assert.deepEqual([...upright], [0xff, 0xd8, ...jfif, ...data]);
 });
 
@@ -186,7 +188,7 @@ test("remove details: PNG drops text, Exif and time chunks", () => {
   const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
   const keep = [...chunk("IHDR", [1, 2]), ...chunk("IDAT", [5]), ...chunk("IEND", [])];
   const file = Uint8Array.from([...sig, ...chunk("IHDR", [1, 2]), ...chunk("tEXt", [7, 7]), ...chunk("eXIf", [8]), ...chunk("IDAT", [5]), ...chunk("tIME", [1]), ...chunk("IEND", [])]);
-  assert.deepEqual([...stripPng(file)], [...sig, ...keep]);
+  assert.deepEqual([...stripPng(file).out], [...sig, ...keep]);
 });
 
 test("remove details: WebP drops EXIF and XMP chunks and their flags", () => {
@@ -194,7 +196,37 @@ test("remove details: WebP drops EXIF and XMP chunks and their flags", () => {
   const vp8x = ck("VP8X", [0x0c | 0x10, 0, 0, 0, 1, 0, 0, 1, 0, 0]);
   const body = [...vp8x, ...ck("VP8 ", [1, 2, 3, 4]), ...ck("EXIF", [9, 9, 9]), ...ck("XMP ", [8])];
   const head = (n: number) => [0x52, 0x49, 0x46, 0x46, (n + 4) & 0xff, 0, 0, 0, 0x57, 0x45, 0x42, 0x50];
-  const out = stripWebp(Uint8Array.from([...head(body.length), ...body]));
+  const { out } = stripWebp(Uint8Array.from([...head(body.length), ...body]));
   const wantBody = [...ck("VP8X", [0x10, 0, 0, 0, 1, 0, 0, 1, 0, 0]), ...ck("VP8 ", [1, 2, 3, 4])];
   assert.deepEqual([...out], [...head(wantBody.length), ...wantBody]);
+});
+
+test("remove details: JPEG leaves out everything after the end of the picture, and blocks that aren't needed to draw it", () => {
+  const name = codes("Jane Secret"), scan = [...seg(0xda, [1, 1, 0, 0, 63, 0]), 1, 0xff, 0, 2, 0xff, 0xd3, 3], table = seg(0xdb, Array(65).fill(1));
+  const pic = [...table, ...scan, ...seg(0xc4, [0, 1]), ...scan];           // two scans, as in a progressive photo
+  const second = [0xff, 0xd8, ...seg(0xe1, name), ...data];
+  const preview = seg(0xe0, [...jfif.slice(4, 16), 1, 1, 5, 5, 5]);
+  const file = [0xff, 0xd8, ...preview, ...seg(0xe2, [...codes("MPF\0"), ...name]), ...icc, ...pic, ...seg(0xfe, name), 0xff, 0xd9];
+  const want = [0xff, 0xd8, ...jfif, ...icc, ...pic, 0xff, 0xd9];
+  for (const tail of [second, [0, 0, 0, 24, ...codes("ftypmp42"), ...name], name]) {
+    const r = stripJpeg(Uint8Array.from([...file, ...tail]));
+    assert.deepEqual([...r.out], want);
+    assert.match(r.note, /after the picture/); assert.doesNotMatch(r.note, /HDR/);
+  }
+  assert.equal(stripJpeg(Uint8Array.from(file)).note, "");
+  assert.match(stripJpeg(Uint8Array.from([...file, ...second, ...codes("hdrgm:Version")])).note, /HDR/);
+  const early = [0xff, 0xd8, ...jfif, ...table, ...scan];                   // stops before the end marker: nothing lost
+  assert.deepEqual([...stripJpeg(Uint8Array.from(early)).out], early);
+});
+
+test("remove details: PNG and WebP leave out unknown blocks and data after the end", () => {
+  const name = codes("Jane Secret"), png = (t: string, d: number[]) => [0, 0, 0, d.length, ...codes(t), ...d, 1, 2, 3, 4];
+  const sig = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], pic = [...sig, ...png("IHDR", [1]), ...png("IDAT", [5])];
+  const p = stripPng(Uint8Array.from([...pic, ...png("prVt", name), ...png("IEND", []), ...name]));
+  assert.deepEqual([...p.out], [...pic, ...png("IEND", [])]); assert.match(p.note, /after the picture/);
+  const ck = (t: string, d: number[]) => [...codes(t), d.length, 0, 0, 0, ...d, ...(d.length & 1 ? [0] : [])];
+  const webp = (body: number[]) => [...codes("RIFF"), body.length + 4, 0, 0, 0, ...codes("WEBP"), ...body], vp8 = ck("VP8 ", [1, 2]);
+  const w = stripWebp(Uint8Array.from([...webp([...vp8, ...ck("prVt", name)]), ...ck("VP8 ", name)]));
+  assert.deepEqual([...w.out], webp(vp8)); assert.match(w.note, /after the picture/);
+  assert.throws(() => stripWebp(Uint8Array.from(webp(ck("EXIF", [1])))), /damaged/);
 });

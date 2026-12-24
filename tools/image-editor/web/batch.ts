@@ -74,7 +74,7 @@ export function start(root: HTMLElement, job: Job) {
       el("p", { class: "small muted", textContent: "Give a width, a height, or both (the picture fits inside, keeping its shape), or a percentage." }),
       el("div", { class: "row" }, el("label", {}, "Format ", resizeFmt)), el("label", { class: "slider" }, el("span", { textContent: "Quality" }), quality, qOut));
   } else {
-    opts.append(el("p", { class: "small muted", textContent: "JPEG, PNG and WebP: the details are cut out and the picture itself is not touched. Other formats are saved again in the same format, which can change the picture slightly." }));
+    opts.append(el("p", { class: "small muted", textContent: "JPEG, PNG and WebP: the details are cut out and the picture itself is not touched. A motion photo's video and other extra data stored after the picture are removed too. Other formats are saved again in the same format, which can change the picture slightly." }));
   }
 
   let running = false;   // the page stays usable while files are worked on, so changes to the list or settings wait
@@ -147,9 +147,9 @@ export function start(root: HTMLElement, job: Job) {
     const id = detect(new Uint8Array(await f.slice(0, 64).arrayBuffer()), f.name);
     if (job === "metadata" && (id === "jpeg" || id === "png" || id === "webp")) {
       const b = new Uint8Array(await f.arrayBuffer());
-      const out = id === "jpeg" ? stripJpeg(b) : id === "png" ? stripPng(b) : stripWebp(b);
+      const { out, note } = id === "jpeg" ? stripJpeg(b) : id === "png" ? stripPng(b) : stripWebp(b);
       const blob = new Blob([out as BlobPart], { type: formatById(id).mime });
-      return { out: { name: outName(f.name, id, "cleaned"), blob }, say: `${size(f.size)} → ${size(blob.size)}, picture unchanged` };
+      return { out: { name: outName(f.name, id, "cleaned"), blob }, say: `${size(f.size)} → ${size(blob.size)}, picture unchanged${note && `; ${note}`}` };
     }
     const o = await open(f, engineMsg);
     const note = o.reduced ? ` (reduced from ${o.reduced.from[0]} × ${o.reduced.from[1]}, the largest this tool handles)` : "";
