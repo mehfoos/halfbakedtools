@@ -1776,10 +1776,10 @@
       "pre": "Centers for Disease Control and Prevention (CDC), National Center for Health Statistics,",
       "title": "Growth charts: percentile data files with LMS values",
       "style": "quoted",
-      "post": "United States, 2000 CDC growth charts. Three files: stature, weight and body mass index from 2 to 20 years.",
+      "post": "United States, 2000 CDC growth charts. Four files: stature, weight and body mass index from 2 to 20 years, and head circumference from birth to 36 months.",
       "url": "https://www.cdc.gov/growthcharts/cdc-data-files.htm",
       "licence": "US government work, public domain",
-      "usedFor": "United States height, weight and body mass index from 2 to 20 years",
+      "usedFor": "United States height, weight and body mass index from 2 to 20 years, and head size from 2 to under 3",
       "accessed": "2026-12-24",
       "ownerCopy": [
         {
@@ -1793,6 +1793,27 @@
         {
           "file": "cdc2000_bmiagerev.csv",
           "sha256": "cbeea0e8d500ee15c652f3fdc45bcd02cb9c15d4d1e86f4d8048bbfea8d166e5"
+        },
+        {
+          "file": "cdc2000_hcageinf.csv",
+          "sha256": "bf7e2d7af8fdb336f0b159e480414842136da960ea6a730b7e73d1060b4549e9"
+        }
+      ]
+    },
+    {
+      "id": "cdc-bmi-2000-2022",
+      "pre": "Centers for Disease Control and Prevention (CDC),",
+      "title": "Comparing the 2000 and 2022 BMI-for-age growth charts",
+      "style": "quoted",
+      "post": "17 June 2024.",
+      "url": "https://www.cdc.gov/growth-chart-training/hcp/overview/bmi-for-age-growth-charts.html",
+      "licence": "US government work, public domain",
+      "usedFor": "CDC's separate charts for body mass index above the 97th percentile",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "cdc_bmi-for-age-2000-2022.html",
+          "sha256": "4e21eaf43e662fe1225f78c152418b40a64d21620659800f8570a7eb94d67ba5"
         }
       ]
     },

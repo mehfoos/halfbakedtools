@@ -95,7 +95,7 @@ export async function start(dataUrl: string) {
         line = placeWords(data, ref, { sex, measure: k, age, value: v, units, width: 0 });
         if (q.pct !== undefined) {
           const n = Math.round(q.pct);
-          more = q.z === undefined ? "The table used here stops at the 97th percentile, so nothing more exact is given."
+          more = q.z === undefined ? "CDC has separate charts for body mass index above the 97th percentile. They are not used here, so nothing more exact is given."
             : `${q.pct < 1 ? `Fewer than 1 in 100 ${sex} of this age in this reference are this ${w.low[0]} or ${w.low[1]}` : q.pct > 99 ? `Fewer than 1 in 100 ${sex} of this age in this reference are ${w.high}` : `Your child is ${w.atLeast} about ${n} in 100 ${sex} of this age in this reference`}. z-score ${Math.abs(q.z) > 3 ? (q.z > 0 ? "above +3" : "below −3") : zText(q.z)}.`;
         } else more = p.seg.kind === "mean" ? "This source gives averages only, so no percentile." : "This source prints these lines only, so no exact percentile is given.";
         if (/line/.test(line)) more += " The overweight and obesity lines are the Indian Academy of Pediatrics'; a figure past one is not a diagnosis.";

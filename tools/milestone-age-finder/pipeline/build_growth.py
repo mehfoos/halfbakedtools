@@ -116,7 +116,7 @@ def who(kind, sex, name, age, first, last):
 
 # CDC: length and weight from birth to 36 months (used up to 24), then stature and weight from 24 to 240 months.
 # United States: CDC's own charts from 2 years; under 2 CDC recommends WHO's, so its older infant tables aren't used.
-def cdc(sex, name, extra=()):
+def cdc(sex, name, extra=(), last=240):
     rows = [x.split(",") for x in path(name).read_text("utf-8-sig").split()]
     out = []
     for r in rows[1:]:
@@ -125,9 +125,9 @@ def cdc(sex, name, extra=()):
             continue
         a, l, m, s = (float(d[k]) for k in ("Agemos", "L", "M", "S"))
         check(f"{name} {a}", l, m, s, {P_Z[p]: float(d[p]) for p in SEVEN + ["P5", "P95", *extra]}, lambda m: 0.002)
-        if 24 < a < 240:
+        if 24 < a < last and a % 1:  # the head size file also has a last row at exactly 36 months
             out.append((a, l, m, s))
-    assert [r[0] for r in out] == [i + 0.5 for i in range(24, 240)]
+    assert [r[0] for r in out] == [i + 0.5 for i in range(24, last)]
     return lms("midmonth", out)
 
 
@@ -361,7 +361,8 @@ def main():
     refs["china"] = {sex: {"height": [china_under7(h) | {"stand": 24}, china_height_7_18(o)], "weight": [china_under7(w)],
         "bmi": [china_under7(b) | {"stand": 24}], "head": [china_under7(c, (*range(0, 25), 27, 30, 33, 36), 36)]} for sex, w, h, o, b, c in (("boys", 1, 3, 1, 9, 11), ("girls", 2, 4, 2, 10, 12))}
     refs["india"] = {s: {k: [v] for k, v in d.items()} for s, d in india().items()}
-    refs["us"] = {sex: {"height": [cdc(c, "cdc2000_statage.csv")], "weight": [cdc(c, "cdc2000_wtage.csv")], "bmi": [cdc(c, "cdc2000_bmiagerev.csv", ["P85"]) | {"top": 97}]} for sex, c in (("boys", "1"), ("girls", "2"))}
+    refs["us"] = {sex: {"height": [cdc(c, "cdc2000_statage.csv")], "weight": [cdc(c, "cdc2000_wtage.csv")], "bmi": [cdc(c, "cdc2000_bmiagerev.csv", ["P85"]) | {"top": 97}],
+        "head": [cdc(c, "cdc2000_hcageinf.csv", last=36)]} for sex, c in (("boys", "1"), ("girls", "2"))}
     young = japan_young()
     refs["japan"] = {s: {k: [*young[s][k], *([d[k]] if k in d else [])] for k in young[s]} for s, d in japan().items()}
     refs["korea"] = {sex: {"height": korea(1, c), "weight": korea(2, c), "bmi": korea(3, c, 24), "head": korea(7, c, 0, 72)} for sex, c in (("boys", "1"), ("girls", "2"))}
