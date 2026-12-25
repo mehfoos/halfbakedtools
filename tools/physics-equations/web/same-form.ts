@@ -5,8 +5,9 @@ import type { Form } from "./forms.ts";
 import { calcEquation, parentsOf } from "./model.ts";
 import type { Entry } from "./records/types.ts";
 
-/** Entries whose formula stands for a whole set of equations at once, so that its letters are not single quantities. */
-const SETS_OF_EQUATIONS = new Set(["einstein-field-equation"]);
+/** Left out: a formula that stands for a whole set of equations at once, so that its letters are not single quantities, and one whose power
+ *  of −1 only decides a sign. */
+const LEFT_OUT = new Set(["einstein-field-equation", "identical-particles"]);
 
 export type SameForm = { form: Form; others: { e: Entry; form: Form }[] };
 
@@ -16,7 +17,7 @@ export type SameForm = { form: Form; others: { e: Entry; form: Form }[] };
 export function sameForms(entries: Entry[], reach: (id: string) => number): Map<string, SameForm> {
   const all = Object.fromEntries(entries.map((e) => [e.id, e])), groups = new Map<string, { e: Entry; form: Form }[]>();
   for (const e of entries) {
-    if (e.form !== "calculable" || SETS_OF_EQUATIONS.has(e.id)) continue;
+    if (e.form !== "calculable" || LEFT_OUT.has(e.id)) continue;
     const form = formOf(calcEquation(e, all), (name) => !(name in e.symbols));
     if (form.common) continue;
     const g = groups.get(form.key); if (g) g.push({ e, form }); else groups.set(form.key, [{ e, form }]);

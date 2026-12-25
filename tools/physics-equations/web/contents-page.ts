@@ -7,6 +7,7 @@ import { plain, searcher } from "./search.ts";
 import { homesOf, SHOWN } from "./maplinks.ts";
 import type { ShownId } from "./maplinks.ts";
 import { partOf, partsOf } from "./map-shared.ts";
+import { OUTSIDE } from "./standing.ts";
 import { stepName } from "./model.ts";
 import { outward, startTree } from "./contents-tree.ts";
 
@@ -56,7 +57,7 @@ export function startContents(root: HTMLElement, d: ContentsFile): void {
     };
     if (order === "theory") {
       const data = outward(d), homes = homesOf(data);
-      return split((e) => partOf(data, homes[e.id]), partsOf(data).map((p) => ({ id: p.id, title: esc(p.name), text: data.theories.some((t) => t.id === p.id) ? `<a href="${tool}theory-${p.id}/">Open the theory's own page</a>` : "" })));
+      return split((e) => partOf(data, homes[e.id]), partsOf(data).map((p) => ({ id: p.id, title: esc(p.name), text: data.theories.some((t) => t.id === p.id) ? `<a href="${tool}theory-${p.id}/">Open the theory's own page</a>` : p.id === data.principles.id ? `Conservation of energy, conservation of mass, the rule for identical particles and the spin of a particle, and what rests on them. <a href="${tool}principles/">Why they stand apart</a>` : esc(OUTSIDE.find((o) => o.id === p.id)!.text) })));
     }
     if (order === "level") return split((e) => e.level, d.levels.map((l) => ({ id: l.id, title: esc(l.name), text: l.text })));
     if (order === "subject") return split((e) => e.topic, d.subjects.flatMap((s) => s.topics.map((t) => ({ id: t.id, title: esc(`${s.name}: ${t.name}`), text: `<a href="${tool}topic-${t.id}/">Open the topic's own page</a>` }))));

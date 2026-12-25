@@ -1,0 +1,8 @@
+/* How an entry stands in the set: a mark and a word (web/standing.ts), the same on pages, lists and maps. */
+.sd { display: inline-flex; align-items: center; gap: 4px; font-family: var(--sans); font-size: 0.8rem; line-height: 1.2; color: #444; vertical-align: middle; }
+.sd-mark { flex: none; vertical-align: -2px; }
+.sd-word { white-space: nowrap; }
+.sd-only .sd-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sd-key { list-style: none; margin: 6px 0 1em; padding: 0; }
+.sd-key li { margin: 0 0 5px; padding-left: 26px; text-indent: -26px; line-height: 1.35; }
+.sd-key .sd-mark { width: 19px; height: 19px; margin-right: 7px; vertical-align: -4px; }

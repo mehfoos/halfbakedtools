@@ -470,7 +470,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
       return `<div class="at-title${wraps ? " at-wraps" : ""}" style="${box({ x: r.x + RPAD, y: r.y, w, h: RHEAD })};--cap:${n1(both ? 74 : cap)}px"><b>${esc(name)}</b>${both ? `<span>${count}</span>` : ""}</div>`;
     };
     worldEl.style.width = world.w + "px"; worldEl.style.height = world.h + "px";
-    worldEl.innerHTML = `<div class="at-grounds">${world.regions.map((r) => `<div class="at-ground" style="${box(r)};--tint:${tint(r.group)}"></div>${head(r)}${r.subs.map((b) => {
+    worldEl.innerHTML = `<div class="at-grounds">${world.regions.map((r) => `<div class="at-ground${r.group.apart === "outside" ? " at-apart" : ""}" style="${box(r)};--tint:${tint(r.group)}"></div>${head(r)}${r.subs.map((b) => {
         const name = shortOf(b.name, b.cols);
         return `<div class="at-sub" style="${box(b)}"><span style="--cap:${n1(Math.min(44, (b.w - 2 * SPAD) / (name.length * 0.53)))}px">${esc(name)}</span></div>`;
       }).join("")}`).join("")}</div>

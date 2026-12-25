@@ -2,6 +2,7 @@
 // address (?view=&at=&show=).
 import type { MapData, MapFile } from "./mapdata.ts";
 import { SHOWN, ancestors, condition, descendants, homesOf, isCase, linkUp, onlyRank } from "./maplinks.ts";
+import { STANDINGS, bandOf, standingHtml, startText } from "./standing.ts";
 import type { ShownId } from "./maplinks.ts";
 import { VIEW_NAMES, cardHtml, esc, has, sheetOpen, shortSubject } from "./map-shared.ts";
 import type { Api, Mount, Mounted, ViewId } from "./map-shared.ts";
@@ -72,9 +73,10 @@ export function start(frame: HTMLElement, file: MapFile): void {
     /** How a linked entry stands to this one, where one is the deeper law of the other. */
     const note = (x: string): string => {
       const k = data.byId[x], down = k.cases?.find((c) => c.of === id), up = e.cases?.find((c) => c.of === x);
-      return down ? `, a special case: ${esc(lower(condition(down.when)))}` : up ? `, the deeper law: ${esc(lower(condition(up.when)))}` : k.approxOf === id ? ", as an approximation" : e.approxOf === x ? ", its general form" : "";
+      const by = (to: string, from: string): string | undefined => { const l = data.byId[to].links; return l?.of.includes(from) ? l.when : undefined; }, led = by(x, id), leads = by(id, x);
+      return down ? `, a special case: ${esc(lower(condition(down.when)))}` : up ? `, the deeper law: ${esc(lower(condition(up.when)))}` : k.approxOf === id ? ", as an approximation" : e.approxOf === x ? ", its general form" : led ?? leads ? `, ${esc(lower(condition((led ?? leads)!)))}` : "";
     };
-    const theories = data.theories.filter((t) => t.equations.some((q) => q === id || ancestors(data, id).has(q)));
+    const theories = data.theories.filter((t) => [...t.equations, ...(t.also ?? [])].some((q) => q === id || ancestors(data, id).has(q)));
     const way: string[] = [];
     for (let x: string | null = id; x; x = homes[x].up) way.unshift(data.byId[x].name);
     const list = (ids: string[], none: string): string => ids.length
@@ -87,11 +89,12 @@ export function start(frame: HTMLElement, file: MapFile): void {
       <div class="mp-go"><span class="muted">Show it in:</span>${VIEW_NAMES.filter(([v]) => v !== view).map(([v, name]) => `<button type="button" class="btn btn-quiet" data-show="${v}" data-id="${id}">${esc(name)}</button>`).join("")}</div>
       <dl class="facts"><dt>Subject</dt><dd>${esc(data.subjects.find((s) => s.id === e.subject)!.name)} › ${esc(data.topics[e.topic].name)}</dd>
       <dt>Level</dt><dd>${esc(data.levels.find((l) => l.id === e.level)!.name)}</dd>
-      <dt>Theory</dt><dd>${theories.length ? theories.map((t) => `<a href="${esc(tool)}theory-${t.id}/">${esc(t.name)}</a>`).join(", ") : "None of the foundations leads here"}</dd>
-      <dt>Shortest way</dt><dd>${way.length > 1 ? way.map(esc).join(" › ") : h.sort === "foundation" ? "It is a foundation" : "It is a starting point"}</dd>
+      <dt>Standing</dt><dd>${standingHtml(e.standing)}<br>${esc(STANDINGS[e.standing].says)}</dd>
+      <dt>Rests on</dt><dd>${theories.length ? theories.map((t) => `<a href="${esc(tool)}theory-${t.id}/">${esc(t.name)}</a>`).join(", ") + (["foundation", "principle"].includes(bandOf(e.standing)) ? "" : ", in part") : "None of the theories"}</dd>
+      <dt>Shortest way</dt><dd>${way.length > 1 ? way.map(esc).join(" › ") : `None: ${startText(e.standing)}`}</dd>
       <dt>Links</dt><dd>rests on ${ancestors(data, id).size} · ${descendants(data, id).size} rest on it</dd>
       <dt>Quantities</dt><dd>${e.quantities.map((q) => esc(data.quantities.find((x) => x.id === q)!.name)).join(", ")}</dd></dl>
-      <h3>Follows from</h3>${list(e.from, "Nothing here: it is a starting point.")}
+      <h3>Follows from</h3>${list(e.from, `Nothing here: ${startText(e.standing)}.`)}
       <h3>Leads to</h3>${list(kids.slice(0, 12), "Nothing here yet.")}${kids.length > 12 ? `<p class="muted">and ${kids.length - 12} more</p>` : ""}`;
     if (!sheet.open) { opener = document.activeElement; sheet.showModal(); }
     sheet.scrollTop = 0;

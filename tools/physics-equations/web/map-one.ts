@@ -2,6 +2,7 @@
 // entry's whole path for its own page. Classes start "fo-".
 import type { MapData, MapEntry } from "./mapdata.ts";
 import { ancestors, descendants, isCase } from "./maplinks.ts";
+import { startText } from "./standing.ts";
 import { esc, cardHtml, fitFormulas, has, seenBottom, shortSubject, stepName } from "./map-shared.ts";
 import type { Api, Mounted } from "./map-shared.ts";
 import { layered } from "./map-layout.ts";
@@ -222,7 +223,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   function renderNear(): void {
     const { nodes, links } = near();
     const c = data.byId[centre];
-    const none = (c.from.length ? "" : `<p class="fo-note">${esc(c.name)} follows from nothing here: it is a starting point.</p>`);
+    const none = (c.from.length ? "" : `<p class="fo-note">${esc(c.name)} follows from nothing here: ${startText(c.standing)}.</p>`);
     const end = (data.children[centre].length ? "" : `<p class="fo-note">Nothing here follows from ${esc(c.name)} yet.</p>`);
     if (!isList()) {
       view.innerHTML = none + mapShell + end;
@@ -252,9 +253,9 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
     const set = [...anc, centre, ...shownDown];
     const subjects = new Set(anc.map((i) => data.byId[i].subject)).size;
     const starts = anc.filter((i) => !data.byId[i].from.length).length;
-    let sentence = !anc.length ? `${c.name} is a starting point: it rests on nothing here.`
+    let sentence = !anc.length ? `${c.name} rests on nothing here: ${startText(c.standing)}.`
       : `${c.name} rests on ${plural(anc.length, "equation")} in ${plural(subjects, "subject")}. `
-        + (anc.length === 1 ? "It is a starting point." : `${starts} of them ${starts === 1 ? "is a starting point" : "are starting points"}.`);
+        + (anc.length === 1 ? "" : `${starts} of them ${starts === 1 ? "is a starting point" : "are starting points"}.`);
     if (alsoDown && desc.length > CAP) sentence += ` It leads to ${desc.length} equations in all; only the ${CAP} nearest to the starting points are shown.`;
     const head = `<p class="fo-sentence">${esc(sentence)}</p>
       <label class="fo-check"><input type="checkbox" data-act="also"${alsoDown ? " checked" : ""}${desc.length ? "" : " disabled"}> Also show what it leads to (${desc.length})</label>`;

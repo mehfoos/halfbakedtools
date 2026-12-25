@@ -30,7 +30,7 @@ test("the map from the foundations outwards gives each entry one place, by the s
     assert.equal(way.length, h.steps + 1);
     assert.equal(way[0], h.root);
     const path = REST.path(e.id);
-    assert.equal(h.sort === "foundation", path.length > 0, e.id);
+    assert.equal(h.sort === "foundation" || h.sort === "principle", path.length > 0, e.id);
     if (path.length) assert.deepEqual(way, path);
   }
   for (const c of SPECIAL_CASES) if (REST.parents(c.id).includes(c.of)) assert.ok(d.byId[c.id].from.includes(c.of) && isCase(d.byId[c.id], c.of), c.id);

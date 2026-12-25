@@ -492,7 +492,6 @@ export const NONLINEAR: Entry[] = [
     constants: [],
     assumptions: ["The density falls evenly with height, so N is the same everywhere.", UNIFORM_F, "Friction is left out, and the floor and the surface are far away."],
     from: [
-      { id: "navier-stokes-equation", how: "The source uses the equations of motion of the fluid without friction, for small motions, and puts a plane wave into them." },
       { id: "buoyancy-frequency", how: "A parcel that is moved up or down is pushed back to its level." },
       { id: "coriolis-parameter", how: "A parcel that moves sideways is turned by the Coriolis force." },
     ],

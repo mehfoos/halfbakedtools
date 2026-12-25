@@ -14,6 +14,7 @@
     { "page": "tables", "label": "Tables" },
     { "page": "methods", "label": "Methods and sources" },
     { "page": "theory-[id]", "label": "Theory", "nav": false },
+    { "page": "principles", "label": "Starting principles", "nav": false },
     { "page": "subject-[id]", "label": "Subject", "nav": false },
     { "page": "topic-[id]", "label": "Topic", "nav": false },
     { "page": "[id]", "label": "Equation", "nav": false },

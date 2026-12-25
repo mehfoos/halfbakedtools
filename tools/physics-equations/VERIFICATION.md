@@ -630,3 +630,30 @@ The source's example loads and matches on all 77 of the equation pages looked at
   multiply, divide and take powers (more than 200) are also checked by numbers: with equal values for matched quantities, the two formulas stay in one fixed ratio. That test does not cover forms with sums,
   exponentials or sines.
 - The numbers found two faults while this was built, both mended: a − b·c had been taken for b·c − a, and two equations of one form could list their quantities in a different order.
+
+## Links from other sources, and how each entry stands (24 Dec 2026)
+
+- **How it was done.** All 666 entries without a way to a foundation were looked at. One AI model (Claude Fable) wrote down what each might follow from, helpers (Claude Opus) looked for the passage in open sources, and the first model read
+  each passage again in the source. 67 links came out of it, and all hold. The last 12, on web pages, were read in full in the owner's browser; five of them were reworded or got a better reference after it. The Friis equation was read in the LibreTexts copy of the same book.
+  Not read in full: the sources of the notes on 3 models (`partRead` in `web/records/standings.ts`), whose pages say "Not yet checked". The reading corrected many conditions; the corrected ones are in the records.
+- **Added while building:** a source that says the parts of a body at rest are in balance, for five formulas of stress (OpenStax, section 12.1), because their own book says "by equilibrium" and names no law; a second source for some others.
+- The counts of that day (1,112 entries back to a foundation) took one chain of links as enough. The next section replaces them.
+- **Doubt.** The one derivation of flux freezing that was found carries its author's own doubt, so it got no source. Where a page says an equation "should" follow from something, that is this tool's expectation, not a source's.
+
+## The foundations, every link and its role (24 and 25 Dec 2026)
+
+- **Who.** Claude Fable judged what follows from what. Claude Opus built it, looked for sources and compared quotes. **No physicist has read any of it.**
+- **The foundations.** Three separate readings looked at the 12 foundations, the links near them and the hierarchy. All 12 stay and none was added. They found 48 corrections, 15 of them equations linked to the wrong thing, and that one chain of links is too loose a test.
+- **Every link.** The other links, on about 1,470 entries, were then read in five parts by separate readings, and the doubtful ones settled in one more. Each link has a role: 1,758 premises, 823 quantities, 123 context.
+- **Added premises.** 221 links were added where a derivation uses something that the book does not name. For 204 a passage was found in an open source, and a script compared each quote with the source's file. For 17 no source has been read.
+- **Counts** by the weakest-link rule: 731 of 1,676 from the foundations (12 + 719), 121 with a starting principle (4 + 117), 242 with a measured law (43 + 199), 71 with a model (40 + 31), 473 definitions and mathematics, 38 not connected yet
+  (27 looked into, 11 that rest on one). A script compared the site's standings with those of the reading's own program: they differ only for the three entries that the next point changed.
+- **Second reading** of the two new entries and of the texts for visitors, with 24 built pages, by a fresh reading that had not seen the reasons: 36 points, applied. It moved the line element to the definitions, and with it the metric of the universe, and took the estimate
+  E = k<sub>B</sub>T out of them. It also found a sentence that was broken on 12 pages before this change ("When The Reynolds number …").
+- **Spin as a starting principle** (the owner's choice, 25 Dec): the same reader wrote its text from three opened sources and foretold which entries would change. The build changed the same ones: spin itself and seven that rest on it moved out of the measured laws.
+  The five that need the magnet of the spin did not move.
+- **Newton's second law and quantum mechanics** (25 Dec): the first source showed the step for one particle only. Two papers show it for the centre of mass of many particles, for forces from distant things. Konishi was read in full, as version 5 on arXiv, which was not compared with the journal's text. Of Oriols and Benseny, section 2 was read, in the journal's text as well.
+  Neither works it through for bodies that touch, for friction or for fluids. The 333 equations that rest on the law, directly or through others, were not read again one by one for this.
+- **Limits.** Roles are judgements: another reader may call a premise a quantity. Where a model or a measured law has no source on its page, that is this tool's own judgement.
+- **Tests:** `web/standing.test.ts` and `web/foundations.test.ts`: the rule on small sets worked out by hand; the links have no loop and name entries, reasons and sources; every role belongs to a link; no entry is in two lists; none stands better than what it rests on;
+  only foundations and principles are on the inmost ring of the map.

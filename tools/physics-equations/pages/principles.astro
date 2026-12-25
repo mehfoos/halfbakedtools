@@ -1,0 +1,34 @@
+---
+// The starting principles, why they are kept apart from the foundations, and what rests on them.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import "katex/dist/katex.min.css";
+import "../web/style.css";
+import { PRINCIPLES, THEORIES } from "../web/records.ts";
+import { REST } from "../web/mapdata.ts";
+import { TOPICS } from "../web/topics.ts";
+import { E, card, cite, fromPrinciple, inTheory, lawTree, theoryUrl, toolUrl, topicUrl } from "../web/render.ts";
+
+const parts = PRINCIPLES.equations.map((p) => {
+  const all = fromPrinciple(p.id), topics = TOPICS.map((x) => ({ ...x, n: all.filter((e) => x.id === `${e.subject}--${e.topic}`).length })).filter((x) => x.n).sort((a, b) => b.n - a.n);
+  return { ...p, all, topics, laws: inTheory([p.id]).filter((e) => REST.level(e.id) === 1).length };
+});
+---
+<ToolLayout slug="physics-equations" page="principles" title={PRINCIPLES.name} description={PRINCIPLES.summary}>
+  <p class="pe-crumbs"><a href={toolUrl}>Contents</a> › {PRINCIPLES.name}</p>
+  <h1 class="pe-title">{PRINCIPLES.name}</h1>
+  <p class="lede">{PRINCIPLES.summary}</p>
+  {parts.map((p) => (
+    <section>
+      <h2>{p.short[0].toUpperCase() + p.short.slice(1)}</h2>
+      <div class="pe-cards pe-two" set:html={card(E[p.id])} />
+      <p>{p.text} {p.sources.map((s) => <><Fragment set:html={cite(s.ref)} /> <span class="muted">({s.where})</span> </>)}</p>
+      <h3>What starts from it</h3>
+      <p>{p.all.length} equations rest on it, some on foundations as well, and on nothing weaker. {p.topics.length > 0 && <>They are in {p.topics.map((x, i) => <Fragment>{i ? ", " : ""}<a href={topicUrl(x.id)}>{x.name}</a> ({x.n})</Fragment>)}. </>}<a href={`${toolUrl}map/?at=${p.id}&show=all`}>See them on the map</a>.</p>
+      {p.laws > 0 && <Fragment><p>The key laws among them:</p><Fragment set:html={lawTree([p.id])} /></Fragment>}
+    </section>
+  ))}
+  <section>
+    <h2>The foundations</h2>
+    <p>{THEORIES.map((x, i) => <Fragment>{i ? " · " : ""}<a href={theoryUrl(x.id)}>{x.name}</a></Fragment>)}. <a href={`${toolUrl}methods/#standing`}>How the equations are told apart</a>.</p>
+  </section>
+</ToolLayout>

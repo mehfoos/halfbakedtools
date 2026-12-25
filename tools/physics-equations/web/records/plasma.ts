@@ -249,7 +249,7 @@ export const PLASMA: Entry[] = [
     },
     constants: ["mu_0"],
     assumptions: ["The field is in empty space, or in a gas that is not itself magnetic."],
-    from: [{ id: "energy-density-magnetic", how: "The magnetic pressure is the same quantity as the energy that the field holds in each cubic metre." }],
+    from: [{ id: "energy-density-magnetic", how: "Squeeze a region of field sideways while the flux through it stays the same. The field grows stronger, and the work this takes for each unit of volume lost equals the energy that the field holds in each cubic metre. That work is the pressure." }],
     example: {
       title: "Magnetic pressure of a field of 0.1 T", where: "documentation of plasmapy.formulary.misc, magnetic_pressure, Examples",
       given: { B: [0.1, "T"] }, find: "p_B", answer: [3978.87, "Pa"], sig: 6,

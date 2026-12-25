@@ -129,7 +129,6 @@ export const SOUND: Entry[] = [
     constants: ["R"],
     assumptions: ["The gas behaves as an ideal gas.", "No heat flows into or out of the gas while the sound squeezes and thins it (an adiabatic process)."],
     from: [
-      { id: "continuity-equation", how: "As much gas flows into a small volume as flows out. The source uses the form with the density, ρAv, because the density changes a little." },
       { id: "newton-second-law-constant-mass", how: "The difference in pressure between the two sides of the volume gives the net force on the gas in it, which equals its mass times its acceleration." },
       { id: "pressure", how: "The force on each side of the volume is pressure times area." },
       { id: "density", how: "The mass of the gas in the volume is its density times the volume." },

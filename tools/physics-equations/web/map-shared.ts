@@ -3,6 +3,7 @@ import katex from "katex";
 import type { MapData, MapEntry } from "./mapdata.ts";
 import { homesOf } from "./maplinks.ts";
 import type { Home } from "./maplinks.ts";
+import { BAND_COLOURS, OUTSIDE, standingHtml } from "./standing.ts";
 
 export const esc = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 export const has = (data: MapData, id: unknown): id is string => typeof id === "string" && Object.hasOwn(data.byId, id);
@@ -36,16 +37,19 @@ export type Mount = (root: HTMLElement, data: MapData, api: Api, saved?: unknown
 // Colour never carries meaning alone: every card and group also shows the subject's name.
 const SET3 = ["#8dd3c7", "#ffffb3", "#bebada", "#fb8072", "#80b1d3", "#fdb462", "#b3de69", "#fccde5", "#d9d9d9", "#bc80bd", "#ccebc5", "#ffed6f"];
 export const subjectColour = (data: MapData, subjectId: string): string => SET3[data.subjects.findIndex((s) => s.id === subjectId) % SET3.length];
-// Theory colours: ColorBrewer "Set2", in its own order; the last two are for what no foundation leads to.
-const SET2 = ["#66c2a5", "#fc8d62", "#8da0cb", "#e78ac3", "#a6d854", "#e5c494", "#b3b3b3"];
+// Theory colours: ColorBrewer "Set2", in its own order. The other bands have the paler colours of standing.ts.
+const SET2 = ["#66c2a5", "#fc8d62", "#8da0cb", "#e78ac3", "#a6d854"];
 const SHORT: Record<string, string> = { "general-relativity": "General rel.", electromagnetism: "Electromagn.", "quantum-mechanics": "Quantum", "statistical-mechanics": "Statistical", "special-relativity": "Special rel." };
-export type Part = { id: string; name: string; short: string; colour: string };
-/** The five theories, then the laws that start on their own and the definitions. Every entry is in one part: that of its Home. */
+/** A group beside the theories: the principles, or what rests on something other than these and the foundations. */
+export type Apart = "principle" | "outside";
+export type Part = { id: string; name: string; short: string; colour: string; apart?: Apart };
+/** The five theories, the starting principles, then what rests on anything weaker. Every entry is in one part: that of its Home. */
 export const partsOf = (data: MapData): Part[] => [
-...data.theories.map((t) => ({ id: t.id, name: t.name, short: SHORT[t.id] ?? t.name })),
-  { id: "law", name: "Other laws", short: "Other laws" }, { id: "given", name: "Definitions and mathematics", short: "Definitions" },
-].map((p, i) => ({ ...p, colour: SET2[i] }));
-export const partOf = (data: MapData, h: Home): string => (h.sort === "foundation" ? data.theories.find((t) => t.equations.includes(h.root))!.id : h.sort);
+  ...data.theories.map((t, i) => ({ id: t.id, name: t.name, short: SHORT[t.id] ?? t.name, colour: SET2[i] })),
+  { id: data.principles.id, name: data.principles.name, short: "Principles", colour: BAND_COLOURS.principle, apart: "principle" },
+  ...OUTSIDE.map((b) => ({ id: b.id, name: b.name, short: b.short, colour: BAND_COLOURS[b.id], apart: "outside" as const })),
+];
+export const partOf = (data: MapData, h: Home): string => (h.sort === "foundation" ? data.theories.find((t) => t.equations.includes(h.root))!.id : h.sort === "principle" ? data.principles.id : h.sort);
 
 export const shortSubject = (data: MapData, e: MapEntry): string => data.subjects.find((s) => s.id === e.subject)!.short;
 export const kindTag = (e: MapEntry): string => `<span class="tag tag-${e.tag.id}">${esc(e.tag.label)}</span>`;
@@ -70,14 +74,14 @@ export function cardHtml(e: MapEntry, data: MapData, opts: { tag?: "div" | "butt
   const tag = opts.tag ?? "button";
   const attrs = tag === "a" ? ` href="${esc(opts.href ?? "#")}"` : tag === "button" ? ` type="button"` : "";
   return `<${tag} class="pcard${opts.cls ? " " + opts.cls : ""}" data-id="${e.id}"${attrs} style="--subj:${subjectColour(data, e.subject)}">`
-    + `<span class="pcard-top">${kindTag(e)}<span class="pcard-subj">${esc(shortSubject(data, e))}</span></span>`
+    + `<span class="pcard-top"><span class="pcard-kind">${kindTag(e)}${standingHtml(e.standing, "", true)}</span><span class="pcard-subj">${esc(shortSubject(data, e))}</span></span>`
     + `<span class="pcard-name">${esc(e.name)}</span>`
     + `<span class="pcard-formula">${opts.formula === false ? "" : formulaHtml(e)}</span>`
     + (opts.extra ?? "") + `</${tag}>`;
 }
 
 export type GroupingId = "theory" | "subject" | "topic" | "level" | "quantity" | "steps";
-export type Group = { id: string; name: string; colour?: string; entries: MapEntry[]; sub: { id: string; name: string; entries: MapEntry[] }[] };
+export type Group = { id: string; name: string; colour?: string; apart?: Apart; entries: MapEntry[]; sub: { id: string; name: string; entries: MapEntry[] }[] };
 export const GROUPINGS: { id: GroupingId; name: string }[] = [
   { id: "theory", name: "By theory" }, { id: "subject", name: "By subject" }, { id: "topic", name: "By topic" }, { id: "level", name: "By level" }, { id: "quantity", name: "By quantity" }, { id: "steps", name: "By steps from the start" },
 ];
@@ -103,7 +107,7 @@ export function groupsFor(data: MapData, by: GroupingId): Group[] {
     groups = split((e) => e.subject, data.subjects).map((g, i) => ({ id: g.id, name: g.name, entries: g.entries, colour: subjectColour(data, g.id), sub: data.subjects[i].topics.map((t) => ({ id: t.id, name: t.name, entries: topic(t.id) })) }));
   } else if (by === "theory") {
     const homes = homesOf(data), parts = partsOf(data);
-    groups = split((e) => partOf(data, homes[e.id]), parts).map((g, i) => ({ ...g, colour: parts[i].colour }));
+    groups = split((e) => partOf(data, homes[e.id]), parts).map((g, i) => ({ ...g, colour: parts[i].colour, apart: parts[i].apart }));
   } else if (by === "topic") {
     groups = split((e) => e.topic, data.subjects.flatMap((s) => s.topics)).map((g) => ({ ...g, colour: subjectColour(data, data.topics[g.id].subject) }));
   } else if (by === "level") groups = split((e) => String(e.level), data.levels.map((l) => ({ id: String(l.id), name: l.name })));

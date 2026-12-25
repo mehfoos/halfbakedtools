@@ -4,8 +4,9 @@ import "katex/dist/katex.min.css";
 import "../web/map.css";
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import { ENTRIES, byId } from "../web/records.ts";
-import { mapFile } from "../web/mapdata.ts";
+import { STANDING, mapFile } from "../web/mapdata.ts";
 import { VIEW_NAMES } from "../web/map-shared.ts";
+import { OUTSIDE, bandOf, standingKey } from "../web/standing.ts";
 import { SHOWN, linkUp, onlyRank } from "../web/maplinks.ts";
 import { parseEquation, symbolsOf } from "../web/expr.ts";
 
@@ -13,16 +14,18 @@ const tool = `${import.meta.env.BASE_URL}tools/physics-equations/`;
 // Grouping by quantity puts an entry under the first quantity it lists: the one on the left of its formula, if there is
 // only one there.
 const all = byId(ENTRIES), file = mapFile(undefined, "foundations"), whole = linkUp(file);
+const first = file.theories.flatMap((t) => t.equations).length;
 const counts = Object.fromEntries(SHOWN.map((s) => [s.id, onlyRank(whole, s.id).entries.length]));
 for (const e of file.entries) {
   const left = [...new Set(symbolsOf(parseEquation(all[e.id].formula).lhs).map((s) => all[e.id].symbols[s]?.q).filter(Boolean))];
   if (left.length === 1) e.quantities = [left[0], ...e.quantities.filter((q) => q !== left[0])];
 }
+const outside = [...STANDING.values()].filter((s) => OUTSIDE.some((o) => o.id === bandOf(s))).length;
 const json = JSON.stringify(file).replace(/</g, "\\u003c");
 ---
 <ToolLayout slug="physics-equations" page="map" description="Maps of physics: from the foundation equations of five theories to the key laws and everything that follows.">
   <h1>Map of the equations</h1>
-  <p>The map starts from the {counts.foundations} equations that the great theories of physics start from, and shows what follows from them. Add the key laws, then everything. There are four views of the same links; choose an equation in any of them to see its details and open its page.</p>
+  <p>The map starts from the {first} equations that the great theories of physics start from, and shows what follows from them. Beside them stand {file.principles.equations.length} <a href={`${tool}principles/`}>starting principles</a>. Add the key laws, then everything. There are four views of the same links; choose an equation in any of them to see its details and open its page.</p>
   <noscript>
     <p class="notice">The map is drawn in your browser and needs JavaScript. The <a href={tool}>contents page</a> lists every equation without it.</p>
     <style>.mp-frame { display: none; }</style>
@@ -33,13 +36,18 @@ const json = JSON.stringify(file).replace(/</g, "\\u003c");
         {VIEW_NAMES.map(([id, name]) => <button type="button" class="seg" data-view={id}>{name}</button>)}
       </div>
       <div class="mp-shown" role="group" aria-label="How much to show">
-        {SHOWN.map((s) => <button type="button" class="seg" data-shown={s.id}>{s.name} <span class="mp-n">{counts[s.id].toLocaleString("en-GB")}</span></button>)}
+        {SHOWN.map((s) => <button type="button" class="seg" data-shown={s.id}>{s.name} <span class="mp-n">{s.id === "foundations" ? `${first} + ${counts[s.id] - first}` : counts[s.id].toLocaleString("en-GB")}</span></button>)}
       </div>
       <button type="button" class="btn btn-quiet" data-fill>Fill the window</button>
     </div>
     <div class="mp-stage" role="region" aria-label="Map"></div>
     <dialog class="mp-sheet" tabindex="-1" aria-label="Details of the equation"></dialog>
   </div>
+  <section>
+    <h2>What the marks mean</h2>
+    <p>Every equation carries a mark for the weakest thing it rests on. {outside.toLocaleString("en-GB")} of the {file.entries.length.toLocaleString("en-GB")} are definitions, or rest on a measured law, a model or something that is not connected yet. They have marks and groups of their own, and in "From the foundations" they stand apart, past a wide gap. <a href={`${tool}methods/#standing`}>How they are told apart</a>.</p>
+    <Fragment set:html={standingKey()} />
+  </section>
   <script type="application/json" id="map-data" set:html={json} />
   <script>
     import { start } from "../web/map-page.ts";

@@ -155,7 +155,7 @@ export const PARTICLES: Entry[] = [
     },
     constants: ["k_B"],
     assumptions: ["The particles act on each other and all share one temperature (thermal equilibrium)."],
-    from: [{ id: "average-molecular-kinetic-energy", how: "The source recalls the link between temperature and the average energy of a particle. Here it leaves out the factor 3/2 that this entry has for the motion of gas molecules." }],
+    from: [{ id: "average-molecular-kinetic-energy", how: "It is a rough estimate from the average energy of a particle, with the factor 3/2 left out." }],
     derivation: "It is used for rough estimates. Just after the Big Bang the source takes a temperature of about 10³² K, and so about 10¹⁹ GeV for each particle.",
     example: {
       title: "Temperature at which protons and neutrons form, at about 1000 MeV", where: "Section 11.7, under \"The Early Universe\" (after the check of understanding on helium)",

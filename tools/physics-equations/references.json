@@ -4828,6 +4828,23 @@
       ]
     },
     {
+      "id": "tissino-compact",
+      "pre": "J. Tissino,",
+      "title": "Compact Object Astrophysics",
+      "style": "italic",
+      "post": "notes taken in lectures at the University of Padua, source files at version 9ded82a.",
+      "url": "https://github.com/jacopok/notes/tree/master/ap_third_semester/compact_objects",
+      "licence": "Apache-2.0",
+      "usedFor": "The temperature behind a shock",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "tissino-notes_9ded82a.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "tissino-tp",
       "pre": "J. Tissino,",
       "title": "Theoretical Physics",
@@ -5476,12 +5493,12 @@
     {
       "id": "cheung-skulenotes",
       "pre": "Hei Shing Cheung,",
-      "title": "MSE160 and CIV102",
+      "title": "MSE160, CIV102 and PHY293",
       "style": "italic",
       "post": "notes of lectures at the University of Toronto, source files at version 891cb5c, 2025.",
       "url": "https://github.com/HaysonC/skulenotes",
       "licence": "MIT",
-      "usedFor": "Stress and strain",
+      "usedFor": "Stress and strain, and waves on a string",
       "accessed": "2026-12-23",
       "ownerCopy": [
         {
@@ -5997,6 +6014,303 @@
         {
           "file": "mil-hdbk-5j.pdf",
           "sha256": "e20417fe458e628e1e69c3cbe105094cebe4e0e32c4191dc86c1b9071f0febd5"
+        }
+      ]
+    },
+    {
+      "id": "cochran-heinrich-em",
+      "pre": "J. F. Cochran and B. Heinrich,",
+      "title": "Applications of Maxwell's Equations",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Book:_Applications_of_Maxwells_Equations_(Cochran_and_Heinrich)/04:_The_Magnetostatic_Field_I/4.01:_Introduction",
+      "licence": "CC BY 4.0 (as stated on its pages)",
+      "usedFor": "Link: the Biot-Savart law from Maxwell's equations",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "cochran-heinrich_section-4-1.html",
+          "sha256": "1fb9a05ca445f3ad6c940d46966c4845acd20cd845bb61c508e659888c26cf08"
+        },
+        {
+          "file": "cochran-heinrich_section-4-2.html",
+          "sha256": "6d1f809772b96ffd78128053e7ebd1b0c3137cff87aff9be7bc15f048104f070"
+        }
+      ]
+    },
+    {
+      "id": "staelin-em",
+      "pre": "D. H. Staelin,",
+      "title": "Electromagnetics and Applications",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://phys.libretexts.org/Bookshelves/Electricity_and_Magnetism/Electromagnetics_and_Applications_(Staelin)/10:_Antennas_and_Radiation/10.03:_Antenna_gain_effective_area_and_circuit_properties",
+      "licence": "CC BY-NC-SA 4.0 (as stated on its pages)",
+      "usedFor": "Links: thermal noise and the effective aperture of an antenna",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "staelin_section-10-3.html",
+          "sha256": "3d1409f0e06316253b5032b0c9c0260ff40aebca90e4d1c3aa1db238809f722a"
+        },
+        {
+          "file": "staelin_section-11-3.html",
+          "sha256": "52d5aa0b17c2350903633719e5ad293195b2c438a02ca88451cdae8c1035cf1a"
+        }
+      ]
+    },
+    {
+      "id": "devoe-thermo",
+      "pre": "H. DeVoe,",
+      "title": "Thermodynamics and Chemistry",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/DeVoes_Thermodynamics_and_Chemistry/12:_Equilibrium_Conditions_in_Multicomponent_Systems/12.07:_Membrane_Equilibria",
+      "licence": "CC BY 4.0 (as stated on its pages)",
+      "usedFor": "Link: the Donnan equilibrium",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "devoe_section-12-7.html",
+          "sha256": "ddc576541b88002e143fdf7ee73479622990a9758d17f26f55d258517b53f0a5"
+        }
+      ]
+    },
+    {
+      "id": "mit-22-02",
+      "pre": "P. Cappellaro,",
+      "title": "Introduction to Applied Nuclear Physics, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 22.02, Spring 2012.",
+      "url": "https://ocw.mit.edu/courses/22-02-introduction-to-applied-nuclear-physics-spring-2012/0dedac3694d87c637b6214fd85c9eec9_MIT22_02S12_lec_ch7.pdf",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Link: the rate of radioactive decay",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_22-02_lec_ch7.pdf",
+          "sha256": "f07f472898f2fd7ed7d8e5158ce799cadc68c471e661de08c7637350197eb5e6"
+        }
+      ]
+    },
+    {
+      "id": "mit-8-05",
+      "pre": "B. Zwiebach,",
+      "title": "Quantum Physics II, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 8.05, Fall 2013.",
+      "url": "https://ocw.mit.edu/courses/8-05-quantum-physics-ii-fall-2013/005979fa741c3ea2e0430456b70caf93_MIT8_05F13_Chap_05.pdf",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Link: the uncertainty principle for energy and time",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_8-05_chap-05.pdf",
+          "sha256": "a23d810eaa01e7ed5fda352d9d3df5596f3e434bdc05bfe4e65e562ecd2b1d00"
+        }
+      ]
+    },
+    {
+      "id": "tokmakoff-tdqm",
+      "pre": "A. Tokmakoff,",
+      "title": "Time Dependent Quantum Mechanics and Spectroscopy",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online), 2014 edition.",
+      "url": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Time_Dependent_Quantum_Mechanics_and_Spectroscopy_(Tokmakoff)/15:_Energy_and_Charge_Transfer/15.02:_Forster_Resonance_Energy_Transfer_(FRET)",
+      "licence": "CC BY-NC-SA 4.0 (as stated on its pages)",
+      "usedFor": "Link: Förster energy transfer",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "tokmakoff_section-15-2.html",
+          "sha256": "8c689010510bc504a8d8e4821a2e680bc8a645d31bd7a420ceca384fba41d84d"
+        }
+      ]
+    },
+    {
+      "id": "mit-22-105",
+      "pre": "Massachusetts Institute of Technology,",
+      "title": "Electromagnetic Interactions, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 22.105, Fall 2005.",
+      "url": "https://ocw.mit.edu/courses/22-105-electromagnetic-interactions-fall-2005/7251d52536f4384717aee81d1aa22b01_chap7.pdf",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Link: the Cherenkov angle",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_22-105_chap7.pdf",
+          "sha256": "bb53a7055b456cb0f38d758cd9769a48c752f503130df445f86b1500d319dd03"
+        }
+      ]
+    },
+    {
+      "id": "leishman-aero",
+      "pre": "J. G. Leishman,",
+      "title": "Introduction to Aerospace Flight Vehicles",
+      "style": "italic",
+      "post": "Daytona Beach, FL, USA: Embry-Riddle Aeronautical University (online).",
+      "url": "https://eaglepubs.erau.edu/introductiontoaerospaceflightvehicles/chapter/lifting-line-theory/",
+      "licence": "CC BY-NC-ND 4.0 (as stated on its pages). Only cited here, in this tool's own words",
+      "usedFor": "Link: induced drag",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "leishman_lifting-line-theory.html",
+          "sha256": "932c8741565001e1efbc10363fedaa86bca57e1098e376759676cc8e792e141e"
+        }
+      ]
+    },
+    {
+      "id": "southard-fluid",
+      "pre": "J. Southard,",
+      "title": "Introduction to Fluid Motions and Sediment Transport",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://geo.libretexts.org/Bookshelves/Sedimentology/Introduction_to_Fluid_Motions_and_Sediment_Transport_(Southard)/05:_Open-Channel_Flow/5.04:_Energy_in_Open-Channel_Flow",
+      "licence": "CC BY-NC-SA 4.0 (as stated on its pages)",
+      "usedFor": "Link: the critical depth of a channel",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "southard_section-5-4.html",
+          "sha256": "1930e4c2433a1b85a6a04d105b7ae0e1eacdbb6f0b467b9fbe541ceed30cb5be"
+        }
+      ]
+    },
+    {
+      "id": "doitpoms-creep",
+      "pre": "DoITPoMS, University of Cambridge,",
+      "title": "Creep Deformation of Metals",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online), TLP Library I.",
+      "url": "https://eng.libretexts.org/Bookshelves/Materials_Science/TLP_Library_I/12%3A_Creep_Deformation_of_Metals/12.03%3A_Section_3-",
+      "licence": "CC BY-NC-SA 2.0 (as stated on its pages)",
+      "usedFor": "That laws of creep are empirical",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "doitpoms_creep_section-12-3.html",
+          "sha256": "8a7edb0c4e5dfa0da77dcb97d5027e62af1e12d2586d3b07742b03e2322b905a"
+        }
+      ]
+    },
+    {
+      "id": "mit-hst-584j",
+      "pre": "F. Van Nice and M. H. Khachaturian, Eds.,",
+      "title": "Magnetic Resonance Analytic, Biochemical, and Imaging Techniques, course notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course HST.584J, Spring 2006.",
+      "url": "https://ocw.mit.edu/courses/hst-584j-magnetic-resonance-analytic-biochemical-and-imaging-techniques-spring-2006/924c7ccc55e459eccbe0f43d3ebc1a8f_coursenotes.pdf",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Where the Bloch equation comes from",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_hst-584j_coursenotes.pdf",
+          "sha256": "6319c4cd450fe2307e1e797224dcabd35b8e900c2b9bdeedfd241c3a815922c3"
+        }
+      ]
+    },
+    {
+      "id": "mitofsky-energy",
+      "pre": "A. M. Mitofsky,",
+      "title": "Direct Energy",
+      "style": "italic",
+      "post": "Davis, CA, USA: LibreTexts (online).",
+      "url": "https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electro-Optics/Direct_Energy_(Mitofsky)/02:_Capacitors_and_Piezoelectric_Devices/2.03:_Piezoelectric_Devices",
+      "licence": "CC BY-NC 4.0 (as stated on its pages)",
+      "usedFor": "How well the piezoelectric law holds",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "mitofsky_section-2-3.html",
+          "sha256": "34180761c6fc20e7d19da2a9bf2658759a510cb670f9d6c928bc7370854b0453"
+        }
+      ]
+    },
+    {
+      "id": "mit-emd",
+      "pre": "H. H. Woodson and J. R. Melcher,",
+      "title": "Electromechanical Dynamics, chapter 11",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, RES.6-003, Spring 2009.",
+      "url": "https://ocw.mit.edu/courses/res-6-003-electromechanical-dynamics-spring-2009/chap11_emd.pdf",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "How the converse piezoelectric law is written",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_res-6-003_chap11.pdf",
+          "sha256": "f8f1bfbc7348ec3b311c015970f50fc2617fd3c520ac05705c205b4862dfc295"
+        }
+      ]
+    },
+    {
+      "id": "seago-lagrangian",
+      "pre": "W. Seago,",
+      "title": "Lagrangian Dynamics",
+      "style": "italic",
+      "post": "notes of a course at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-4/Lagrangian-Dynamics",
+      "licence": "GPL-3.0",
+      "usedFor": "Why energy is conserved: Noether's theorem",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "seago-physics-1b",
+      "pre": "W. Seago,",
+      "title": "Physics 1B",
+      "style": "italic",
+      "post": "notes of a course at the University of Edinburgh, source files at version 2a602a3, 2024.",
+      "url": "https://github.com/WilloughbySeago/Uni-Notes/tree/main/year-1/Physics-1B",
+      "licence": "GPL-3.0",
+      "usedFor": "What two thin lenses in contact do together",
+      "accessed": "2026-12-24",
+      "ownerCopy": [
+        {
+          "file": "seago-notes_2a602a3.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "konishi-newton",
+      "pre": "K. Konishi,",
+      "title": "Newton's equations from quantum mechanics for a macroscopic body in the vacuum",
+      "style": "italic",
+      "post": "arXiv:2209.07318, version 5, 2023. Also in International Journal of Modern Physics A 38 (14), 2350080.",
+      "url": "https://arxiv.org/abs/2209.07318v5",
+      "licence": "CC BY 4.0",
+      "usedFor": "How Newton's second law follows from quantum mechanics for a body of many particles",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "konishi_newton-from-qm_arxiv-2209-07318v5.pdf",
+          "sha256": "b284d4909bc530e2957927c45b908bce0acb481eeb38a1edaa8235492df62d7c"
+        }
+      ]
+    },
+    {
+      "id": "oriols-centre-of-mass",
+      "pre": "X. Oriols and A. Benseny,",
+      "title": "Conditions for the classicality of the center of mass of many-particle quantum states",
+      "style": "italic",
+      "post": "New Journal of Physics 19, 063031, 2017.",
+      "url": "https://doi.org/10.1088/1367-2630/aa719a",
+      "licence": "CC BY 3.0",
+      "usedFor": "How the centre of mass of many particles comes to follow Newton's second law",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "oriols-benseny_njp-19-063031.pdf",
+          "sha256": "0587eeacaf8edc184b39ff5378dba977146261fe567748252ffea8123e9b6297"
         }
       ]
     }

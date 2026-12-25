@@ -173,7 +173,7 @@ export const GASES: Entry[] = [
     from: [
       { id: "pressure-molecular-speed", how: "The kinetic theory gives pV = ⅓Nm × the average of v²." },
       { id: "ideal-gas-law-molecules", how: "The ideal gas law gives pV = N k_B T, so the two right-hand sides are equal." },
-      { id: "kinetic-energy", how: "Divide by N and multiply by 3/2. The left-hand side is then ½m × the average of v², the average kinetic energy." },
+      { id: "kinetic-energy", how: "Put the two together, divide by N and multiply by 3/2. The left-hand side is then ½m × the average of v², the average kinetic energy." },
     ],
     example: {
       title: "Average kinetic energy of a gas molecule at 20.0 °C (293 K)", where: "Section 2.2, worked example \"Calculating Kinetic Energy and Speed of a Gas Molecule\", part (a)",

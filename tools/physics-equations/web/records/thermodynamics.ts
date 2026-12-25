@@ -344,7 +344,7 @@ export const THERMODYNAMICS: Entry[] = [
     assumptions: [CARNOT + " A real engine between the same two reservoirs is less efficient.", ANY_SUBSTANCE],
     from: [
       { id: "internal-energy-change-ideal-gas", how: "The gas takes in and gives off heat at constant temperature. The internal energy of an ideal gas then does not change." },
-      { id: "first-law-of-thermodynamics", how: "In those two steps the heat therefore equals the work." },
+      { id: "first-law-of-thermodynamics", how: "In the two steps at constant temperature the internal energy of the gas does not change, so the heat equals the work." },
       { id: "work-isothermal", how: "That work is nRT times the logarithm of the ratio of the volumes, at T_h for Q_h and at T_c for Q_c." },
       { id: "adiabatic-temperature-volume", how: "In the two steps between them no heat flows. They make the two ratios of volumes equal, so Q_c/Q_h = T_c/T_h." },
       { id: "engine-efficiency", how: "Put that into e = 1 − Q_c/Q_h." },

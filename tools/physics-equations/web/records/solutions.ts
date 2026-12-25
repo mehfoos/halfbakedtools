@@ -612,7 +612,7 @@ export const SOLUTIONS: Entry[] = [
       { id: "clapeyron-equation", how: "Use it for a liquid and its vapour, and leave out the small volume of the liquid." },
       { id: "ideal-gas-law", how: "It gives the volume of one mole of the vapour, RT/P." },
     ],
-    approxOf: { id: "clapeyron-equation", when: "The vapour is an ideal gas and the volume of the liquid can be left out", ref: "wexler-pchem", where: "Section 6.2, under \"The Clausius–Clapeyron Equation (Liquid–Vapor with Ideal Vapor)\"" },
+    approxOf: { id: "clapeyron-equation", when: "the vapour is an ideal gas and the volume of the liquid can be left out", ref: "wexler-pchem", where: "Section 6.2, under \"The Clausius–Clapeyron Equation (Liquid–Vapor with Ideal Vapor)\"" },
     derivation: "The source divides both sides by P and prints the result as the slope of ln P: Δh/(RT²).",
     example: {
       title: "Ammonia at its triple point, liquid and vapour", where: "Chapter 6 review, Problem 2 \"Latent heats of ammonia from its phase diagram\", part (c)",
@@ -789,7 +789,7 @@ export const SOLUTIONS: Entry[] = [
     },
     constants: [],
     assumptions: ["The tube is round and narrow, stands upright and has one end in the liquid.", "The liquid has stopped rising: the forces at the wall carry the weight of the raised liquid.", "The small amount of liquid in the curved surface at the top is left out."],
-    from: [{ id: "weight", how: "It is the weight of the raised column of liquid." }],
+    from: [{ id: "weight", how: "The liquid rises until its weight, ρg times its volume, equals the upward pull of the surface round the edge of the tube, 2πrT cos θ." }],
     derivation: "The source states the formula and explains in words that the liquid climbs until its weight and the forces between liquid and wall are in balance. Tatum's Classical Mechanics works it out: the pull along the edge, 2πrT cos θ, carries the weight of the column, πr²hρg.",
     example: {
       title: "Water at 25 °C in a glass tube with an inner diameter of 0.25 mm", where: "Section 10.2, worked example \"Capillary Rise\"",

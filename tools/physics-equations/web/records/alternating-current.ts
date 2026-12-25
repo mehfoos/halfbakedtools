@@ -60,7 +60,7 @@ export const ALTERNATING_CURRENT: Entry[] = [
     constants: [],
     assumptions: [NO_RESISTANCE],
     from: [
-      { id: "lc-energy", how: "The energy ½Li² + ½q²/C has the same form as that of a mass on a spring, ½mv² + ½kx²." },
+      { id: "lc-energy", how: "The energy ½Li² + ½q²/C stays the same. Its rate of change, with i = dq/dt, gives L d²q/dt² = −q/C, so the angular frequency is √(1/(LC))." },
       { id: "spring-angular-frequency", how: SPRING_SWAP + ". Then √(k/m) becomes √(1/(LC))." },
     ],
     example: {

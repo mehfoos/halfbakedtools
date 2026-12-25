@@ -88,7 +88,7 @@ export const RANDOM_MOTION: Entry[] = [
     },
     constants: [],
     assumptions: ["The events happen independently of each other, with a steady average rate."],
-    approxOf: { id: "binomial-distribution", when: "The number of trials N is very large and the chance p of a success in one trial is very small. The average is then λ = Np.", ref: "hjorth-jensen-cqmech", where: "chapter \"Outline of the Monte Carlo Strategy\", text on the Poisson model" },
+    approxOf: { id: "binomial-distribution", when: "the number of trials N is very large and the chance p of a success in one trial is very small, with λ = Np as the average", ref: "hjorth-jensen-cqmech", where: "chapter \"Outline of the Monte Carlo Strategy\", text on the Poisson model" },
     from: [{ id: "binomial-distribution", how: "Let the number of trials grow without limit while the average λ = Np stays the same. The source states the result and refers to books for the proof." }],
     derivation: "The average of x and the variance of x are both λ, so the typical scatter of a count is √λ. The formula language here has no factorial, so x! is a number that you type in: for x = 3 it is 6. The source writes p(x) for P.",
     checks: { reread: REREAD_3 },
@@ -243,7 +243,7 @@ export const RANDOM_MOTION: Entry[] = [
     },
     constants: [],
     assumptions: ["The particle can move freely in all three directions, and diffuses equally fast in each of them.", "The time is long compared with the time between collisions, so that the pushes are independent of each other."],
-    approxOf: { id: "brownian-mean-square-displacement", when: "The time is much longer than 1/ξ, the time in which friction stops the particle.", ref: "hjorth-jensen-cqmech", where: "chapter \"Random walks and the Metropolis algorithm\", section \"Langevin Equation\"" },
+    approxOf: { id: "brownian-mean-square-displacement", when: "the time is much longer than 1/ξ, the time in which friction stops the particle", ref: "hjorth-jensen-cqmech", where: "chapter \"Random walks and the Metropolis algorithm\", section \"Langevin Equation\"" },
     from: [
       { id: "diffusion-spreading", how: "The source averages x² with this distribution and finds 2Dt for one direction." },
       { id: "diffusion-rms-distance", how: "This is the result for one direction. By Pythagoras r² = x² + y² + z², and each of the three averages is 2Dt." },

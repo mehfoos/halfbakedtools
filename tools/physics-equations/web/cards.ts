@@ -12,7 +12,7 @@ export function cardOf(e: ContentsEntry, tool: string, opts: { query?: string; e
   const a = document.createElement("a");
   a.className = "pe-card";
   a.href = `${tool}${e.id}/${opts.query ?? ""}`;
-  a.innerHTML = `<span>${tagsHtml(e.tag, !!e.empirical, !!e.statement)}</span><span class="pe-card-name">${esc(e.name)}</span><span class="pe-card-formula"></span>${opts.extra ?? ""}`;
+  a.innerHTML = `<span>${tagsHtml(e.tag, !!e.empirical, !!e.statement, e.standing)}</span><span class="pe-card-name">${esc(e.name)}</span><span class="pe-card-formula"></span>${opts.extra ?? ""}`;
   const box = a.querySelector<HTMLElement>(".pe-card-formula")!;
   loadKatex().then((k) => { box.innerHTML = k.renderToString(e.tex, { displayMode: true, throwOnError: false, output: "htmlAndMathml" }); }).catch(() => { box.textContent = "Open the page to see the formula."; });
   return a;

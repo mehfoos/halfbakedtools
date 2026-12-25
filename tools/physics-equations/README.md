@@ -9,6 +9,11 @@ Pure mathematics is left out.
 - **Tables of measured values, 24 Dec 2026:** a "Tables" section (23 pages, 2,420 rows), 18 shapes as small calculators, and "Look up in a table…" in the calculators' list of common values.
   How they were made and checked: the methods page, `DECISIONS.md` and `VERIFICATION.md`. **Next:** an open source for the
   emissivity of building materials.
+- **Links, roles and labels, live since 25 Dec 2026, on the owner's OK of the fourth preview.** Newton's second law stays under quantum mechanics: two papers show the step for a body of many particles, within limits that its page gives. Owner's questions: are the equations that no foundation leads to really independent, and are the 12 foundations, the
+  links and the hierarchy right? Every link was read (Claude Fable) and has a role; an equation counts as "from the foundations" only if everything it rests on is. 731 of 1,676 are (12 + 719); 121 are or rest on a starting principle, 242 on a measured
+  law, 71 on a model, 473 are definitions or mathematics, 38 are not connected yet. The rule: `web/foundations.ts`. The numbers of 24 Dec (1,008, then 1,112) counted one chain of links as enough.
+  **Next:** a source for 17 links (`records/further-links.ts`, those without `ref`); the sources of the 3 models marked `partRead`.
+  The saved copy of Mitofsky lacks its five figures, which the site did not let the browser copy. Seen on the way: `internal-wave-dispersion` says the same as `internal-inertia-gravity-waves`, and `vis-viva-equation` is really the orbital energy.
 - **Redesign, agreed by the owner on 24 Dec 2026** (`DECISIONS.md`), in five steps, each shown as a rendered preview before it goes live:
   1. Equation page: conditions, then the calculator with one row per symbol, graph, drawing, connections (five first, the rest grouped by topic), then dimensions, sources and
      checks folded. Built.
@@ -129,7 +134,7 @@ Pure mathematics is left out.
 ## Files
 
 - `tool.json`: name, summary, order, topic, status label and pages. `pages/[id].astro` makes a page for every entry,
-  `pages/quantity-[id].astro` one for every quantity, `pages/subject-[id].astro` and `pages/topic-[id].astro` one for every subject and topic, and `pages/theory-[id].astro` one for every theory.
+  `pages/quantity-[id].astro` one for every quantity, `pages/subject-[id].astro` and `pages/topic-[id].astro` one for every subject and topic, and `pages/theory-[id].astro` one for every theory; `pages/principles.astro` is that of the starting principles.
 - `references.json`: the sources, in citation order. Records cite them by id.
 - `web/records/`: the records. `types.ts` (their shape), the entries (`mechanics.ts`, `motion.ts`, `forces.ts`, `orbits.ts`,
   `energy.ts`, `collisions.ts`, `rotation.ts`, `elasticity.ts`, `fluids.ts`, `oscillations.ts`, `waves.ts`, `sound.ts`, `heat.ts`, `gases.ts`,
@@ -148,7 +153,8 @@ Pure mathematics is left out.
   `cards.ts` (a card and a grid of them, whose formulas are drawn as they come into view). Subject and topic pages: `topics.ts` (order, most used, neighbours), `topic-texts.ts` (their one-line texts).
 - Search by quantities: `find.ts` (matching and suggestions, pure), `finddata.ts` (what it needs, made at build time), `find-page.ts` (the two boxes and
   the lines on the cards).
-- Foundations: `foundations.ts` (which links the order from the foundations uses, the shortest ways, the key-law rule; pure).
+- Links to deeper equations: `records/special-cases.ts` (what a deeper law becomes under a condition) `records/deeper-links.ts` (what another source derives an entry from; both take the place of the book's links) and `records/further-links.ts` (what is added to them). What each link does: `records/link-roles.ts`, with second ways to an entry in `ROUTES`.
+- Foundations: `foundations.ts` (the rule: which links count, how each entry stands, the shortest ways, key laws; pure). What is said of single entries: `records/standings.ts`. Names and marks: `standing.ts`, `standing.css`.
 - Same mathematical form: `forms.ts` (the form of a formula, pure; its rules are at the top), `same-form.ts` (which equations share one, and their order).
 - Map: `mapdata.ts` (what the map needs, made at build time), `maplinks.ts` (each entry's one place, and the three amounts shown), `map-page.ts` (view switch, details,
   address), `map-atlas.ts`, `map-steps.ts`, `map-one.ts` (also draws the path on an equation's page), `map-key.ts`,

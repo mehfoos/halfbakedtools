@@ -62,7 +62,7 @@ export const STATISTICAL_THERMO: Entry[] = [
       "The probabilities of all the states add up to 1.",
       "A state with the probability 0 adds nothing.",
     ],
-    from: [{ id: "boltzmann-entropy", how: "The source introduces this formula as a more general form. With Ω equally probable states, each p is 1/Ω and it becomes k_B ln Ω again." }],
+    from: [{ id: "boltzmann-entropy", how: "Take a very large number N of copies of the system, of which Np_i are in state i. They can be arranged in W = N!/((Np_1)!(Np_2)!…) ways. Boltzmann's formula with Stirling's approximation gives −Nk_B Σ p_i ln p_i, which is this entropy for each copy. With equally likely states it becomes k_B ln Ω again." }],
     example: {
       title: "Two states 0.010 eV apart at 300 K", where: "Section 4.3, worked example \"Entropy of the Two-State System from Section 2.2\"",
       given: { p_1: [0.596, ""], p_2: [0.404, ""] }, constants: { k_B: 1.381e-23 }, find: "S", answer: [9.32e-24, "J/K"], sig: 3,

@@ -127,9 +127,15 @@ export type * from "./records/types.ts";
 export { CONSTANTS } from "./records/constants.ts";
 export { FAMILIES } from "./records/families.ts";
 export { SUBJECTS, LEVELS } from "./records/subjects.ts";
-export { THEORIES } from "./records/theories.ts";
-export type { Theory } from "./records/theories.ts";
+export { PRINCIPLES, THEORIES } from "./records/theories.ts";
+export type { Principle, Theory } from "./records/theories.ts";
 export { SPECIAL_CASES } from "./records/special-cases.ts";
+export { DEEPER_LINKS } from "./records/deeper-links.ts";
+export type { DeeperLink } from "./records/deeper-links.ts";
+export { FURTHER_LINKS } from "./records/further-links.ts";
+export type { FurtherLink } from "./records/further-links.ts";
+export { LINK_ROLES, ROUTES } from "./records/link-roles.ts";
+export { FROM_DEFINITIONS, MEASURED, MODELS, NOT_CONNECTED } from "./records/standings.ts";
 export type { SpecialCase } from "./records/special-cases.ts";
 export type { Subject, Topic } from "./records/subjects.ts";
 

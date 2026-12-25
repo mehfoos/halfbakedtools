@@ -286,7 +286,7 @@ export const CIRCUITS: Entry[] = [
     assumptions: [OHMIC],
     from: [
       { id: "electric-power", how: "Start from P = IV." },
-      { id: "ohms-law", how: "Replace the voltage by V = IR." },
+      { id: "ohms-law", how: "The resistance is the voltage divided by the current, so the voltage can be written as IR. Nothing here needs the resistance to stay the same at other currents." },
     ],
     derivation: "The source prints this and P = V²/R together, as one numbered equation. This form is handy when the current is known. The name Joule heating is the source's, in section 14.4.",
     example: {
@@ -310,7 +310,7 @@ export const CIRCUITS: Entry[] = [
     assumptions: [OHMIC],
     from: [
       { id: "electric-power", how: "Start from P = IV." },
-      { id: "ohms-law", how: "Replace the current by I = V/R." },
+      { id: "ohms-law", how: "The resistance is the voltage divided by the current, so the current can be written as V/R. Nothing here needs the resistance to stay the same at other voltages." },
     ],
     derivation: "The source prints this and P = I²R together, as one numbered equation. It warns that a real bulb falls a little short of four times the power at twice the voltage, because its resistance rises as it gets hotter.",
     example: {
@@ -658,7 +658,7 @@ export const CIRCUITS: Entry[] = [
     constants: [],
     assumptions: [RL_SERIES],
     from: [
-      { id: "kirchhoff-loop-rule", how: "The voltages round the loop add up to zero." },
+      { id: "kirchhoff-loop-rule", how: "The loop is taken outside the coil, where no magnetic flux changes. Round it the emf of the battery, the voltage across the coil and the drop across the resistor add up to zero." },
       { id: "self-inductance-emf", how: "The changing current induces the voltage −L dI/dt across the inductor, which works against the change." },
       { id: "ohms-law", how: "Across the resistor the potential falls by IR." },
     ],

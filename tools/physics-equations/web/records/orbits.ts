@@ -101,7 +101,7 @@ export const ORBITS: Entry[] = [
     },
     constants: ["G"],
     assumptions: ["The orbit is closed: an ellipse or a circle.", "The orbiting body's mass is much smaller than that of the body it orbits."],
-    from: [{ id: "orbital-period", how: "Replace the radius of the circular orbit by the semi-major axis of the ellipse, and square both sides." }],
+    from: [{ id: "orbital-period", how: "For a circular orbit the semi-major axis is the radius, and the law turns into the period of a circular orbit." }],
     derivation: "Kepler found his laws from Tycho Brahe's measurements of the planets. The source derives this one for circular orbits only and gives the form for ellipses without proof.",
     example: {
       title: "Semi-major axis of the orbit of Halley's comet, which returns every 75.3 years", where: "Section 13.5, worked example \"Orbit of Halley's Comet\"",

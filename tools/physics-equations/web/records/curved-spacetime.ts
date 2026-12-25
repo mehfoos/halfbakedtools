@@ -1,6 +1,6 @@
 // General relativity: curved space-time, black holes, relativistic stars and gravitational waves.
 import type { Entry } from "./types.ts";
-import { REREAD_3, REREAD_4 } from "./readings.ts";
+import { REREAD_3, REREAD_4, REREAD_5 } from "./readings.ts";
 
 // Rubilar's course notes, in Spanish.
 const RUBILAR = { ref: "rubilar-rg", url: "https://github.com/gfrubi/RG" };
@@ -115,7 +115,7 @@ export const CURVED_SPACETIME: Entry[] = [
     },
     constants: ["G", "c"],
     assumptions: [
-      "There is no cosmological constant.",
+      "Written without a cosmological constant. Cosmology adds one, and it can be counted on the right side as the energy of empty space.",
       "All four coordinates are measured as lengths, with ct for the time. Then the entries of the energy-momentum tensor all have the unit of an energy density.",
       "The calculator takes one choice of a and b at a time. The curvature scalar already contains all entries of the Ricci curvature.",
     ],
@@ -155,6 +155,34 @@ export const CURVED_SPACETIME: Entry[] = [
     checks: { reread: REREAD_4 },
   },
   {
+    id: "line-element", name: "Line element", aka: ["metric", "interval in curved space-time"], kind: "definition", form: "statement",
+    subject: "relativity", topic: "general-relativity", level: 3,
+    formula: "diff(s)^2 = g_ab*diff(x_a)*diff(x_b)",
+    statement: "Says how far apart two events are that lie very close together, in space-time that may be bent. The metric turns the small steps in the coordinates into this distance. Along the path of a clock it is the speed of light times the time that the clock shows.",
+    symbols: {
+      s: { q: "distance", meaning: "space-time interval. ds is the interval between two events that are very close together. Its square can also be zero, as for light, or negative" },
+      g_ab: { q: "metric-component", meaning: "metric: the table of numbers that turns small steps in the coordinates into lengths and times" },
+      x_a: { q: "position", meaning: "one of the four coordinates that label an event. In the simplest case they are ct for the time and three lengths for the directions of space" },
+      x_b: { q: "position", meaning: "another of the four coordinates" },
+    },
+    constants: [],
+    assumptions: [
+      "The metric is of the kind that special relativity has: at every event, coordinates can be found in which it is the flat one. The source assumes this.",
+      "The small letters a and b each run over the four coordinates, and the products are added up.",
+      "It is written here with all four coordinates as lengths, ct for the time. With other coordinates, such as angles, the entries of the metric have other units.",
+      "The time part counts as positive and the space part as negative. Many books choose the opposite signs.",
+    ],
+    from: [{ id: "spacetime-interval", how: "Close to any one event, bent space-time is that of special relativity, so there it is the same interval. The signs are turned round: here the time part counts as positive, there the space part does." }],
+    derivation: "The source writes the indices as the Greek letters μ and ν. For a clock ds = c dτ, where dτ is the time that it shows. For light ds is zero.",
+    solved: [
+      { entry: "schwarzschild-metric", when: "Space-time round a ball that does not turn." },
+      { entry: "kerr-metric", when: "Space-time round a black hole that turns." },
+      { entry: "cosmological-metric", when: "A universe that looks the same everywhere and in every direction." },
+    ],
+    source: { ref: "rubilar-rg", url: R_FIELD.url, section: "Chapter \"La teoría de Einstein de la gravitación\", \"Métrica, trayectorias, tiempo propio y coordenadas\"", eq: label("dsymet") },
+    checks: { reread: REREAD_5 },
+  },
+  {
     id: "schwarzschild-metric", name: "Schwarzschild metric", aka: ["Schwarzschild solution"], kind: "derived", form: "statement",
     subject: "relativity", topic: "general-relativity", level: 3,
     formula: "diff(s)^2 = (1 - 2*G*M/(r*c^2))*(c*diff(t))^2 - diff(r)^2/(1 - 2*G*M/(r*c^2)) - r^2*(diff(theta)^2 + sin(theta)^2*diff(phi)^2)",
@@ -177,7 +205,7 @@ export const CURVED_SPACETIME: Entry[] = [
       { id: "einstein-field-equation", how: "In empty space its right side is zero. Look for a solution that is the same in all directions from the centre, and only this one is left." },
       { id: "gravitational-potential-energy", how: "Far away the metric must give Newton's gravity with the potential −GM/r. This fixes the constant in the solution." },
     ],
-    derivation: SMALL_M + " A solution that is the same in all directions never changes with time. The source calls this Birkhoff's theorem.",
+    derivation: SMALL_M + " In empty space, a solution that is the same in all directions never changes with time. The source calls this Birkhoff's theorem.",
     solved: [
       { entry: "gravitational-time-dilation", when: "A clock stays at one place, so r and both angles do not change." },
       { entry: "radial-distance-curved-space", when: "Two places lie one above the other, and the length between them is measured at one moment." },
@@ -237,7 +265,7 @@ export const CURVED_SPACETIME: Entry[] = [
     assumptions: ["The height is so small that g is the same all the way.", "Sender and receiver are at rest relative to each other."],
     from: [
       { id: "velocity-constant-acceleration", how: "Think of a freely falling room. While the light climbs the height h in the time h/c, the room gains the speed gh/c." },
-      { id: "doppler-shift-light", how: "This speed alone would raise the frequency by the share v/c. In the falling room no change is seen, so gravity must lower it by just as much." },
+      { id: "doppler-shift-light", how: "In a room that falls freely, light keeps its frequency. This is the equivalence principle, on which general relativity is built. Seen from the ground the room gains the speed gh/c while the light crosses it, and this formula turns that speed into a shift." },
     ],
     derivation: "The source starts from the principle of equivalence: in a small room that falls freely, nothing shows that there is gravity.",
     example: {
@@ -264,7 +292,7 @@ export const CURVED_SPACETIME: Entry[] = [
       { id: "gravitational-redshift-height", how: "Split the way out into many small steps. In each step dr the frequency falls by the share g dr/c². Add the steps up from the star to infinity." },
       { id: "gravitational-acceleration", how: "At the distance r it gives g = GM/r²." },
     ],
-    approxOf: { id: "gravitational-redshift-star", when: "Gravity at the surface is weak: GM/(Rc²) is much smaller than 1.", ref: "quarles-cosmology", where: "chapter 17, \"Gravitational Redshift and Time Dilation\", which gives the first-order result and then the exact one" },
+    approxOf: { id: "gravitational-redshift-star", when: "gravity at the surface is weak: GM/(Rc²) is much smaller than 1", ref: "quarles-cosmology", where: "chapter 17, \"Gravitational Redshift and Time Dilation\", which gives the first-order result and then the exact one" },
     example: {
       title: "The white dwarf Sirius B", where: "chapter 17, exercise on Sirius B, part (b)",
       given: { M: [2.026e30, "kg"], R: [5.8e6, "m"] }, find: "z", answer: [2.6e-4, ""], sig: 2,
@@ -531,7 +559,7 @@ export const CURVED_SPACETIME: Entry[] = [
     assumptions: ["The black hole does not turn and has no charge.", FREE, TEST_BODY],
     from: [
       { id: "innermost-stable-circular-orbit", how: "It gives the radius, 6GM/c²." },
-      { id: "orbital-period", how: "Seen from far away, the time for one round is the same as in Newton's theory, if r is the radius of these entries. The source shows that Ω² = GM/r³ holds exactly." },
+      { id: "orbital-period", how: "Seen from far away the time for one round comes out the same as in Newton's theory. This is a comparison, not the ground of the result." },
     ],
     derivation: PUT_BACK + " It writes m for the mass as a length. The body itself measures an angular velocity that is larger by the factor √2, because its clock runs slow.",
     example: {
@@ -994,7 +1022,7 @@ export const CURVED_SPACETIME: Entry[] = [
     constants: ["hbar", "c", "G", "k_B"],
     assumptions: ["The black hole does not turn and has no charge.", "Gravity itself is treated as in Einstein's theory, without quantum effects. Only the matter follows quantum physics."],
     from: [{ id: "hawking-temperature-rotating", how: "Set the spin to zero. The last factor is then 1." }],
-    approxOf: { id: "hawking-temperature-rotating", when: "The black hole does not turn: a⋆ is zero.", ref: "gourgoulhon-bh", where: "chapter \"Evolution and thermodynamics of black holes\", \"The phenomenon of Hawking radiation\"" },
+    approxOf: { id: "hawking-temperature-rotating", when: "the black hole does not turn: a⋆ is zero", ref: "gourgoulhon-bh", where: "chapter \"Evolution and thermodynamics of black holes\", \"The phenomenon of Hawking radiation\"" },
     example: {
       title: "A black hole with the mass of the Sun", where: "chapter \"Evolution and thermodynamics of black holes\", \"The phenomenon of Hawking radiation\"",
       given: { M: [1, "Msun"] }, find: "T_H", answer: [6.17e-8, "K"], sig: 3,

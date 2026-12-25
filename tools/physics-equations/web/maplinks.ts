@@ -1,5 +1,7 @@
 // Look-ups and lineage over the map's data. No records here, so pages that show a map stay small.
 import type { MapData, MapEntry, MapFile } from "./mapdata.ts";
+import { bandOf, isStart } from "./standing.ts";
+import type { Band } from "./standing.ts";
 
 export function linkUp(f: MapFile): MapData {
   const byId = Object.fromEntries(f.entries.map((e) => [e.id, e]));
@@ -25,22 +27,21 @@ export const isCase = (e: MapEntry, parent: string): boolean => e.approxOf === p
 export const condition = (when: string): string => (when.startsWith("always: ") ? when[8].toUpperCase() + when.slice(9) : `When ${when}`);
 
 export type Home = {
-  sort: "foundation" | "law" | "given"; // what it hangs from: a foundation, another law that starts here, or a definition or result of mathematics
-  root: string;                         // that starting point
-  steps: number;                        // the fewest steps from it
-  up: string | null;                    // the entry one step nearer
+  sort: Band;         // what it goes back to
+  root: string;       // the starting point of its place
+  steps: number;      // the fewest steps from it
+  up: string | null;  // the entry one step nearer
 };
-const SORTS: Home["sort"][] = ["foundation", "law", "given"];
-/** One place for every entry: under a foundation if any leads to it, by the shortest way; otherwise under another starting law; otherwise
- *  under a definition. This turns the web of links into a tree. */
+/** One place for every entry, among those of its own band: under a foundation by the shortest way if any leads to it, otherwise under a
+ *  starting principle, a measured law, a model, a definition or a gap. This turns the web of links into a tree. A measured law or a model
+ *  starts its own branch even if it has links: they do not give it its standing. */
 export function homesOf(d: MapData): Record<string, Home> {
-  const foundations = new Set(d.theories.flatMap((t) => t.equations)), homes: Record<string, Home> = {};
+  const homes: Record<string, Home> = {};
   const home = (id: string): Home => {
     if (homes[id]) return homes[id];
-    const e = d.byId[id];
-    if (!e.from.length) return (homes[id] = { sort: foundations.has(id) ? "foundation" : e.kind === "law" ? "law" : "given", root: id, steps: 0, up: null });
-    const rank = (h: Home): number => SORTS.indexOf(h.sort) * 1e6 + h.steps;
-    const up = e.under && e.from.includes(e.under) ? e.under : e.from.reduce((a, b) => (rank(home(b)) < rank(home(a)) ? b : a)), h = home(up);
+    const e = d.byId[id], sort = bandOf(e.standing), own = isStart(e.standing) && sort !== "definition" && sort !== "gap", near = own ? [] : e.from.filter((p) => bandOf(d.byId[p].standing) === sort);
+    if (!near.length) return (homes[id] = { sort, root: id, steps: 0, up: null });
+    const up = e.under && near.includes(e.under) ? e.under : near.reduce((a, b) => (home(b).steps < home(a).steps ? b : a)), h = home(up);
     return (homes[id] = { ...h, steps: h.steps + 1, up });
   };
   for (const e of d.entries) home(e.id);
@@ -77,8 +78,8 @@ export function onlyRank(f: MapFile, shown: ShownId): MapFile {
   };
   const steps = (id: string): number => { let n = depth.get(id); if (n === undefined) depth.set(id, (n = Math.max(-1, ...nearest(id).map(steps)) + 1)); return n; };
   const entries = f.entries.filter((e) => kept(e.id)).map((e): MapEntry => {
-    const from = nearest(e.id), cases = e.cases?.filter((c) => e.from.includes(c.of) && from.includes(c.of));
-    return { ...e, from, under: under(e.id), approxOf: e.approxOf && from.includes(e.approxOf) ? e.approxOf : undefined, cases: cases?.length ? cases : undefined, depth: steps(e.id) };
+    const from = nearest(e.id), cases = e.cases?.filter((c) => e.from.includes(c.of) && from.includes(c.of)), links = e.links?.of.every((p) => from.includes(p)) ? e.links : undefined;
+    return { ...e, from, under: under(e.id), approxOf: e.approxOf && from.includes(e.approxOf) ? e.approxOf : undefined, cases: cases?.length ? cases : undefined, links, depth: steps(e.id) };
   });
   const uses = (test: (e: MapEntry) => boolean): boolean => entries.some(test);
   return {

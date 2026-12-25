@@ -1,10 +1,10 @@
 // The contents page: its one search box, the texts of the subject and topic pages, and the counts they are sorted by.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { ENTRIES, QUANTITIES, SPECIAL_CASES, SUBJECTS, byId } from "./records.ts";
+import { ENTRIES, QUANTITIES, DEEPER_LINKS, SPECIAL_CASES, SUBJECTS, byId } from "./records.ts";
 import { contentsFile } from "./contents-data.ts";
 import { outward, reason, stepsFrom } from "./contents-tree.ts";
-import { REST } from "./mapdata.ts";
+import { REST, STANDING } from "./mapdata.ts";
 import { plain, searcher } from "./search.ts";
 import { TOPIC_TEXTS } from "./topic-texts.ts";
 import { TOPICS, mostUsed, restingOn, stepsWithin, topicNeighbours } from "./topics.ts";
@@ -72,14 +72,15 @@ test("dimensions and quantities of the contents file fit the records", () => {
   assert.deepEqual(d.quantities.map((q) => q.id).sort(), QUANTITIES.map((q) => q.id).filter((id) => used.has(id)).sort());
 });
 
-test("the foundations unfold into every equation that goes back to one, each step with its reason", () => {
+test("the foundations and principles unfold into every equation that rests on nothing weaker, each step with its reason", () => {
   const data = outward(d), seen = new Set<string>();
   const open = (id: string): void => { if (!seen.has(id)) { seen.add(id); for (const x of stepsFrom(data, id)) open(x); } };
-  for (const t of data.theories) t.equations.forEach(open);
+  for (const t of [...data.theories, data.principles]) t.equations.forEach(open);
   assert.deepEqual([...seen].sort(), ENTRIES.filter((e) => REST.path(e.id).length).map((e) => e.id).sort());
-  assert.equal(stepsFrom(data, "maxwell-gauss-electric").length, data.children["maxwell-gauss-electric"].length);
-  assert.ok(["coulombs-law", "gauss-law"].includes(stepsFrom(data, "maxwell-gauss-electric")[0]), "special cases come first");
-  assert.equal(reason(data, "coulombs-law", "maxwell-gauss-electric"), "When the charges are points and stay at rest.");
+  assert.ok(stepsFrom(data, "maxwell-gauss-electric").every((id) => STANDING.get(id) === "from-foundation"));
+  assert.ok(["coulombs-law", "gauss-law"].includes(stepsFrom(data, "maxwell-gauss-electric")[0]), "key laws come first");
+  assert.equal(reason(data, "coulombs-law", "maxwell-gauss-electric"), "When the charges are points and stay at rest; together with Lorentz force.");
   assert.equal(reason(data, "gauss-law", "maxwell-gauss-electric"), "It is the same law.");
+  for (const l of DEEPER_LINKS) for (const p of l.of) if (data.byId[l.id].from.includes(p)) assert.match(reason(data, l.id, p), /^[A-Z].*\.$/, l.id);
   for (const c of SPECIAL_CASES) assert.match(reason(data, c.id, c.of), /^(When|It|Maxwell's) .*\.$/);
 });

@@ -3,8 +3,9 @@
 import katex from "katex";
 import { referencesFor, type ReferenceFile } from "@site/lib/references.ts";
 import references from "../references.json";
-import { CONSTANTS, ENTRIES, FAMILIES, QUANTITIES, SPECIAL_CASES, SUBJECTS, THEORIES, byId } from "./records.ts";
-import type { Entry, Quantity, SpecialCase, Theory } from "./records.ts";
+import { CONSTANTS, DEEPER_LINKS, ENTRIES, FAMILIES, FURTHER_LINKS, MEASURED, MODELS, NOT_CONNECTED, PRINCIPLES, QUANTITIES, SPECIAL_CASES, SUBJECTS, THEORIES, byId } from "./records.ts";
+import type { DeeperLink, Entry, FurtherLink, Quantity, SpecialCase, Theory } from "./records.ts";
+import type { Role } from "./foundations.ts";
 import type { Equation, Node } from "./types.ts";
 import { approximationsOf, calcEquation, childrenOf, fromSIValue, labelOfUnit, stepName, tagOf, tagsHtml, toSIValue, unitKey } from "./model.ts";
 import { parseEquation, parseExpr, sym } from "./expr.ts";
@@ -21,7 +22,8 @@ import { ancestors, condition, descendants, homesOf, linkUp, onlyRank } from "./
 import { LETTERS } from "./forms.ts";
 import type { Form } from "./forms.ts";
 import { sameForms } from "./same-form.ts";
-import { REST, mapFile } from "./mapdata.ts";
+import { REST, STANDING, mapFile } from "./mapdata.ts";
+import { STANDINGS, bandOf, markSvg, startText } from "./standing.ts";
 import type { Near } from "./topics.ts";
 import { SIGS, defaultState, otherVersion, solvableOf, unitsFor, variablesOf, type CalcData } from "./calculator.ts";
 
@@ -31,6 +33,7 @@ export const toolUrl = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}tools/ph
 export const entryUrl = (id: string): string => `${toolUrl}${id}/`;
 export const quantityUrl = (id: string): string => `${toolUrl}quantity-${id}/`;
 export const subjectUrl = (subject: string): string => `${toolUrl}subject-${subject}/`;
+export const principlesUrl = `${toolUrl}principles/`;
 export const theoryUrl = (id: string): string => `${toolUrl}theory-${id}/`;
 /** `id` is "<subject>--<topic>". */
 export const topicUrl = (id: string): string => `${toolUrl}topic-${id}/`;
@@ -46,7 +49,7 @@ export const symHtml = (name: string, show?: string): string => maths(show ? par
 export const formula = (e: Entry, block = false): string => maths(parseEquation(e.formula), block);
 
 /** The kind tag (and "Statement") shown on cards and page heads. */
-export const tags = (e: Entry): string => tagsHtml(tagOf(e, ENTRIES), !!e.empirical, e.form === "statement");
+export const tags = (e: Entry): string => tagsHtml(tagOf(e, ENTRIES), !!e.empirical, e.form === "statement", STANDING.get(e.id)!);
 
 export function card(e: Entry, extra = "", attrs = ""): string {
   return `<a class="pe-card" href="${entryUrl(e.id)}"${attrs}><span>${tags(e)}</span><span class="pe-card-name">${esc(e.name)}</span><span class="pe-card-formula">${formula(e, true)}</span>${extra}</a>`;
@@ -87,14 +90,28 @@ const PROPER = /^(Alfvén|Biot|Coulomb|Curie|Debye|Einstein|Fresnel|Froude|Gibbs
 const lowerName = (q: Quantity): string => (PROPER.test(q.name) ? q.name : q.name[0]!.toLowerCase() + q.name.slice(1));
 const link = (e: Entry): string => `<a href="${entryUrl(e.id)}">${esc(e.name)}</a>`;
 
+const linkOf = (id: string): DeeperLink | undefined => DEEPER_LINKS.find((l) => l.id === id);
+/** Whether a deeper link names an equation the entry's own book does not, so that it changes the entry's place. */
+const isNew = (l: DeeperLink): boolean => l.of.some((p) => p !== E[l.id].approxOf?.id && !E[l.id].from.some((f) => f.id === p));
+const linkSource = (l: DeeperLink): string => `${where(l)}${l.second ? ` ${lowered(l.second.says)} ${where(l.second)}` : ""}`;
+/** Said where a source has been read only in part. */
+const PART_READ = `<span class="pe-pill pe-pill-warn">Not yet checked: this page was read only in part</span>`;
+const listed = (l: string[]): string => (l.length > 1 ? `${l.slice(0, -1).join(", ")} and ${l.at(-1)}` : l[0]);
+const caseSource = (c: SpecialCase): string => `${where(c)}${c.second ? ` ${where(c.second)}` : ""}`;
 const casesOf = (id: string): SpecialCase[] => SPECIAL_CASES.filter((c) => c.id === id);
+/** What a link does for an entry; a foundation's own book links are all context, because it is where this set starts. */
+const roleOf = (id: string, p: string): Role => (REST.level(id) === 0 ? "context" : REST.links(id).find((l) => l.id === p)?.role ?? "context");
+const furtherOf = (id: string): FurtherLink[] => FURTHER_LINKS.filter((l) => l.id === id);
+const furtherSource = (l: FurtherLink): string => (l.ref ? where({ ref: l.ref, where: l.where! }) : `<span class="pe-pill pe-pill-warn">No source read yet</span>`);
 /** The lines under the formula that say where an empirical law comes from, and which way a general form and its approximation relate. */
 export function approxNotes(e: Entry): string {
   const out: string[] = [];
   if (e.empirical) out.push(`<p class="pe-approx"><b>An empirical law.</b> It was found as a pattern in measurements. ${lowered(e.empirical.text)} ${where(e.empirical)}</p>`);
-  for (const c of casesOf(e.id)) out.push(`<p class="pe-approx pe-case"><b>A special case.</b> ${c.when.startsWith("always: ") ? `It follows from ${link(E[c.of])}. ${esc(condition(c.when))}.` : `This is what ${link(E[c.of])} becomes when ${lowered(c.when)}.`} ${where(c)}</p>`);
-  if (e.approxOf) out.push(`<p class="pe-approx"><b>An approximation.</b> This is what the general form, ${link(E[e.approxOf.id])}, becomes when ${lowered(e.approxOf.when)}. ${where(e.approxOf)}</p>`);
-  for (const a of approximationsOf(e.id, ENTRIES)) out.push(`<p class="pe-approx"><b>The general form.</b> Its approximation, ${link(a)}, is what this becomes when ${lowered(a.approxOf!.when)}. ${where(a.approxOf!)}</p>`);
+  for (const c of casesOf(e.id)) out.push(`<p class="pe-approx pe-case"><b>A special case.</b> ${c.when.startsWith("always: ") ? `It follows from ${link(E[c.of])}. ${esc(condition(c.when))}.` : `This is what ${link(E[c.of])} becomes when ${lowered(c.when)}.`} ${caseSource(c)}</p>`);
+  const deeper = linkOf(e.id);
+  if (deeper) out.push(`<p class="pe-approx pe-case"><b>${STANDING.get(e.id) === "measured" ? "What explains it." : deeper.of.some((p) => roleOf(e.id, p) === "premise") ? "What it follows from." : "How it is related."}</b> ${listed(deeper.of.map((p) => link(E[p])))}, when ${lowered(deeper.when)}. ${lowered(deeper.how)} ${linkSource(deeper)}</p>`);
+  if (e.approxOf) out.push(`<p class="pe-approx"><b>An approximation.</b> It can be used in place of the general form, ${link(E[e.approxOf.id])}, when ${lowered(e.approxOf.when)}. ${where(e.approxOf)}</p>`);
+  for (const a of approximationsOf(e.id, ENTRIES)) out.push(`<p class="pe-approx"><b>The general form.</b> A simpler version, ${link(a)}, can be used in its place when ${lowered(a.approxOf!.when)}. ${where(a.approxOf!)}</p>`);
   return out.join("");
 }
 
@@ -161,34 +178,52 @@ const whole = linkUp(mapFile()), outward = linkUp(mapFile(undefined, "foundation
 /** How many of an entry's consequences are shown as cards; the rest are in a list. */
 const LEADS_SHOWN = 5;
 
-/** What an entry follows from and what it leads to: first its approximations, then those that most other equations rest on. */
+/** What an entry follows from and what it leads to. Only premises have cards; what an entry merely names or is compared with is a folded list. */
 export function connections(e: Entry): string {
   const item = (k: Entry, text: string): string => `<div class="pe-link-item">${card(k)}<p>${text}</p></div>`;
-  const general = e.approxOf;
-  const fromItems = e.from.filter((f) => f.id !== general?.id).map((f) => item(E[f.id], lowered(f.how)));
-  if (general) fromItems.unshift(item(E[general.id], `This equation is what its general form becomes when ${lowered(general.when)}. ${where(general)}`));
-  const inSource = e.from.length ? "" : `<p class="muted">${general ? "In the source" : "Nothing in this set. In the source"} it is stated as ${e.kind === "law" ? "a law, which rests on experiment" : "a definition"}, without being derived from another equation here. ${cite(e.source.ref)}</p>`;
+  type Row = { id: string; text: string };
+  const general = e.approxOf, special = casesOf(e.id), l = linkOf(e.id), replaced = special.length > 0 || (!!l && isNew(l));
+  const book: Row[] = e.from.filter((f) => f.id !== general?.id).map((f) => ({ id: f.id, text: lowered(f.how) }));
+  if (general) book.unshift({ id: general.id, text: `This equation can stand in for its general form when ${lowered(general.when)}. ${where(general)}` });
+  const deep: Row[] = [...special.map((c) => ({ id: c.of, text: `${lowered(condition(c.when))}.` })), ...(l && isNew(l) ? l.of.map((id) => ({ id, text: roleOf(e.id, id) === "context" ? lowered(l.how) : `${lowered(condition(l.when))}.` })) : [])];
+  const added: Row[] = furtherOf(e.id).map((x) => ({ id: x.of, text: `${lowered(x.how)} ${furtherSource(x)}` }));
+  const linked = [...(replaced ? deep : book), ...added], of = (role: Role): Row[] => linked.filter((x) => roleOf(e.id, x.id) === role);
+  const cardsOf = (rows: Row[]): string => rows.map((x) => item(E[x.id], x.text)).join("");
+  /** A line that names some equations, and unfolds into what each has to do with this one. */
+  const folded = (title: string, rows: Row[]): string => (rows.length ? `<details class="pe-also"><summary>${title}: ${rows.map((x) => esc(E[x.id].name)).join(", ")}</summary><ul>${rows.map((x) => `<li>${link(E[x.id])}. ${x.text}</li>`).join("")}</ul></details>` : "");
+  const premises = of("premise"), names = of("quantity"), context = of("context"), start = REST.level(e.id) === 0;
+  const inSource = `<p class="muted">${e.from.length || linked.length ? "In its own book" : "Nothing in this set. In the source"} it is stated ${e.kind === "definition" ? "as a definition" : e.kind === "law" ? "as a law" : "as a result"}, without being derived from another equation here. ${cite(e.source.ref)}</p>`;
+  const left = premises.length ? `<h3>${special.length && !added.length ? "A special case of" : "Follows from"}</h3>${cardsOf(premises)}${folded("Quantities it uses", names)}${folded("Related", context)}`
+    : start ? `<h3>Follows from</h3><p class="muted">Nothing here: ${startText(STANDING.get(e.id)!)}.</p>`
+    : names.length ? `<h3>Uses</h3>${cardsOf(names)}${folded("Related", context)}` : `<h3>Follows from</h3>${e.from.length || linked.length ? `<p class="muted">Nothing here: ${startText(STANDING.get(e.id)!)}.</p>` : inSource}${folded("Related", context)}`;
+  const own = replaced || start ? `${folded("In its own book", book)}${book.length ? "" : inSource}` : "";
+
   const simpler = SPECIAL_CASES.filter((c) => c.of === e.id).sort((a, b) => REST.level(a.id) - REST.level(b.id) || REST.reach(b.id) - REST.reach(a.id));
-  const caseItems = simpler.map((c) => item(E[c.id], `${lowered(condition(c.when))}. ${where(c)}`)).join("");
+  const caseItems = simpler.map((c) => item(E[c.id], `${lowered(condition(c.when))}. ${caseSource(c)}`)).join("");
   const resting = new Map(childrenOf(e.id, ENTRIES).map((k) => [k, descendants(whole, k.id).size]));
   const isApprox = (k: Entry): number => Number(k.approxOf?.id === e.id);
-  const kids = [...resting.keys()].sort((a, b) => isApprox(b) - isApprox(a) || resting.get(b)! - resting.get(a)! || a.level - b.level);
+  /** A book's link counts here unless the entry only names this equation. Where another source's link took its place, it is still the book's step. */
+  const steps = (k: Entry): boolean => !REST.links(k.id).some((x) => x.id === e.id && x.role !== "premise");
+  const sorted = [...resting.keys()].sort((a, b) => isApprox(b) - isApprox(a) || resting.get(b)! - resting.get(a)! || a.level - b.level), kids = sorted.filter(steps), uses = sorted.filter((k) => !steps(k));
   const why = (k: Entry): string => isApprox(k)
-    ? `When ${lowered(k.approxOf!.when)}, this equation becomes its approximation. ${where(k.approxOf!)}`
+    ? `When ${lowered(k.approxOf!.when)}, this simpler version can be used in its place. ${where(k.approxOf!)}`
     : lowered(k.from.find((f) => f.id === e.id)!.how);
   // One more card takes no more room than the button that would hide it.
   const cut = kids.length > LEADS_SHOWN + 1, first = cut ? kids.slice(0, LEADS_SHOWN) : kids;
-  let all = "";
-  if (cut) {
-    const groups = SUBJECTS.flatMap((s) => s.topics.map((t) => ({ name: `${s.name}: ${t.name}`, id: `${s.id}--${t.id}`, list: kids.filter((k) => k.subject === s.id && k.topic === t.id) }))).filter((g) => g.list.length);
-    all = `<details class="pe-all"><summary>Show all ${kids.length} equations it leads to</summary><div class="details-body">${groups.map((g) => `<h4><a href="${topicUrl(g.id)}">${esc(g.name)}</a></h4><ul>${g.list.map((k) => `<li>${link(k)}. <span>${why(k)}</span></li>`).join("")}</ul>`).join("")}</div></details>`;
-  }
-  const deep = casesOf(e.id).map((c) => item(E[c.of], `${lowered(condition(c.when))}.`)).join("");
+  const byTopic = (list: Entry[]): string => SUBJECTS.flatMap((s) => s.topics.map((t) => ({ name: `${s.name}: ${t.name}`, id: `${s.id}--${t.id}`, list: list.filter((k) => k.subject === s.id && k.topic === t.id) }))).filter((g) => g.list.length)
+    .map((g) => `<h4><a href="${topicUrl(g.id)}">${esc(g.name)}</a></h4><ul>${g.list.map((k) => `<li>${link(k)}. <span>${why(k)}</span></li>`).join("")}</ul>`).join("");
+  const all = (list: Entry[], title: string): string => `<details class="pe-all"><summary>${title}</summary><div class="details-body">${byTopic(list)}</div></details>`;
+  const led = DEEPER_LINKS.filter((x) => x.of.includes(e.id) && isNew(x) && roleOf(x.id, e.id) === "premise").sort((a, b) => REST.level(a.id) - REST.level(b.id) || REST.reach(b.id) - REST.reach(a.id));
+  const others = (x: DeeperLink): string => (x.of.length > 1 ? `Together with ${listed(x.of.filter((p) => p !== e.id).map((p) => link(E[p])))}, when` : "When");
+  const ledItems = led.map((x) => item(E[x.id], x.when.startsWith("always: ") ? `${lowered(condition(x.when))}. ${where(x)}` : `${others(x)} ${lowered(x.when)}. ${where(x)}`));
+  const further = FURTHER_LINKS.filter((x) => x.of === e.id && !x.role && !resting.has(E[x.id])).sort((a, b) => REST.level(a.id) - REST.level(b.id) || REST.reach(b.id) - REST.reach(a.id));
+  const outside = [...ledItems, ...further.map((x) => item(E[x.id], `${lowered(x.how)} ${furtherSource(x)}`))], more = outside.length > LEADS_SHOWN + 1 ? outside.slice(LEADS_SHOWN) : [];
+  const outsideHtml = outside.length ? `<h3>${caseItems ? "Also leads" : "Leads"} to, in other sources</h3>${outside.slice(0, outside.length - more.length).join("")}${more.length ? `<details class="pe-also"><summary>${more.length} more</summary>${more.join("")}</details>` : ""}` : "";
   return `<div class="pe-links">
-    <div>${deep ? `<h3>A special case of</h3>${deep}<h3>In the book it follows from</h3>` : "<h3>Follows from</h3>"}${fromItems.join("")}${inSource}</div>
-    <div>${caseItems ? `<h3>Contains, as special cases</h3>${caseItems}<h3>In the books it leads to</h3>` : "<h3>Leads to</h3>"}${cut ? `<p class="muted">${kids.length} equations. First, ${kids.some(isApprox) ? "its simpler version, then those" : `the ${LEADS_SHOWN}`} on which the most others rest.</p>` : ""}${first.map((k) => item(k, why(k))).join("") || `<p class="muted">Nothing in this set yet.</p>`}</div>
+    <div>${left}${own}</div>
+    <div>${caseItems ? `<h3>Contains, as special cases</h3>${caseItems}` : ""}${outsideHtml}${kids.length || !(caseItems || outside.length) ? `<h3>${caseItems || outside.length ? "In the books it leads to" : "Leads to"}</h3>${cut ? `<p class="muted">${kids.length} equations. First, ${kids.some(isApprox) ? "its simpler version, then those" : `the ${LEADS_SHOWN}`} on which the most others rest.</p>` : ""}${first.map((k) => item(k, why(k))).join("") || `<p class="muted">${uses.length ? "No equation here follows from it. Those below only use it." : "Nothing in this set yet."}</p>`}` : ""}</div>
   </div>
-  ${all}
+  ${cut ? all(kids, `Show all ${kids.length} equations it leads to`) : ""}${uses.length ? all(uses, `${uses.length === 1 ? "1 equation only uses" : `${uses.length} equations only use`} it, or ${uses.length === 1 ? "is" : "are"} compared with it`) : ""}
   ${e.derivation ? `<p class="pe-derivation"><b>How the source gets there:</b> ${lowered(e.derivation)} The source's own text is in ${cite(e.source.ref)}, <a href="${esc(e.source.url)}" target="_blank" rel="noopener">${esc(placeOf(e.source.section))}</a>.</p>` : ""}`;
 }
 
@@ -254,24 +289,51 @@ export function sameFormHtml(e: Entry): string {
 // ---------- from the foundations ----------
 
 export const theoryOf = (id: string): Theory | undefined => THEORIES.find((t) => t.equations.includes(id));
-/** The shortest way to an entry, itself included: from a foundation if one leads to it, else from another starting point. */
+/** The shortest way to an entry, itself included, through entries that stand as it does. */
 const wayTo = (id: string): string[] => { const way: string[] = []; for (let x: string | null = id; x; x = homes[x].up) way.unshift(x); return way; };
 /** Why an entry follows from the one before it: the condition of a special case, or the words of the source's own step. */
 function stepText(id: string, from: string): string {
   const e = E[id], c = casesOf(id).find((x) => x.of === from);
-  if (c) return `${lowered(condition(c.when))}: ${lowered(/^(Gauss|Ampère|Maxwell|Newton|Schrödinger|Boltzmann|Planck|Gibbs|Poisson)/.test(c.how) ? c.how : lowerFirst(c.how))} ${where(c)}`;
+  if (c) return `${lowered(condition(c.when))}: ${lowered(/^(Gauss|Ampère|Maxwell|Newton|Schrödinger|Boltzmann|Planck|Gibbs|Poisson)/.test(c.how) ? c.how : lowerFirst(c.how))} ${caseSource(c)}`;
+  const l = linkOf(id);
+  if (l && isNew(l) && l.of.includes(from)) {
+    const also = REST.parents(id).filter((p) => p !== from);
+    return `${lowered(condition(l.when))}. ${lowered(l.how)} ${linkSource(l)}${also.length ? ` <span class="muted">It also uses ${listed(also.map((o) => link(E[o])))}.</span>` : ""}`;
+  }
+  const x = furtherOf(id).find((y) => y.of === from), rest = REST.parents(id).filter((p) => p !== from), alsoUses = rest.length ? ` <span class="muted">It also uses ${listed(rest.map((o) => link(E[o])))}.</span>` : "";
+  if (x) return `${lowered(x.how)} ${furtherSource(x)}${alsoUses}`;
   if (e.approxOf?.id === from) return `When ${lowered(e.approxOf.when)}. ${where(e.approxOf)}`;
-  const f = e.from.find((x) => x.id === from), others = REST.parents(id).filter((p) => p !== from);
-  return `${f ? lowered(f.how) : ""}${others.length ? ` <span class="muted">It also uses ${others.map((o) => link(E[o])).join(", ")}.</span>` : ""}`;
+  const f = e.from.find((y) => y.id === from);
+  return `${f ? lowered(f.how) : ""}${alsoUses}`;
 }
 
-/** The line under an equation's name: which theory it goes back to, and by which equations. */
+/** Whether one entry is among all that another rests on. */
+const restsOn = (id: string, on: string): boolean => ancestors(outward, id).has(on);
+/** What rests on a starting principle and on nothing weaker, whichever way is the shortest. */
+export const fromPrinciple = (id: string): Entry[] => ENTRIES.filter((e) => STANDING.get(e.id) === "from-principle" && restsOn(e.id, id));
+
+/** The line under an equation's name: how it stands in the set, and by which equations it goes back to its starting point. */
 export function pathLine(e: Entry): string {
   const theory = theoryOf(e.id), way = wayTo(e.id), crumbs = way.map((x) => (x === e.id ? `<b>${esc(E[x].name)}</b>` : link(E[x]))).join(" › ");
-  if (theory) return `<p class="pe-way"><span>A foundation of <a href="${theoryUrl(theory.id)}">${lowerFirst(theory.name)}</a>.</span> ${esc(theory.basis.says)} ${where(theory.basis)}</p>`;
-  if (homes[e.id].sort === "foundation") return `<p class="pe-way"><a href="${theoryUrl(theoryOf(way[0])!.id)}">${esc(theoryOf(way[0])!.name)}</a>: ${crumbs}</p>`;
-  if (way.length > 1) return `<p class="pe-way">Starts from ${homes[e.id].sort === "law" ? "a law of its own" : "a definition"}: ${crumbs}</p>`;
-  return "";
+  const s = STANDING.get(e.id)!, model = MODELS[e.id], measured = MEASURED[e.id], gap = NOT_CONNECTED[e.id], principle = PRINCIPLES.equations.find((p) => p.id === way[0]);
+  const line = (text: string, name = `${STANDINGS[s].name}.`): string => `<p class="pe-way">${markSvg(s)} <b>${name}</b> ${text}</p>`;
+  const chain = way.length > 1 ? ` <span class="pe-crumbline">${crumbs}</span>` : "", source = (x: { ref?: string; where?: string }): string => (x.ref ? ` ${where({ ref: x.ref, where: x.where! })}` : "");
+  const theories = (ids: string[]): string => listed(ids.map((id) => { const t = THEORIES.find((x) => x.id === id)!; return `<a href="${theoryUrl(id)}">${lowerFirst(t.name)}</a>`; }));
+  if (theory) return line(`${esc(theory.basis.says)} ${where(theory.basis)}`, `A foundation of <a href="${theoryUrl(theory.id)}">${lowerFirst(theory.name)}</a>.`);
+  if (s === "from-foundation") {
+    const first = theoryOf(way[0])!, more = REST.theories(e.id).filter((id) => id !== first.id);
+    return line(`<a href="${theoryUrl(first.id)}">${esc(first.name)}</a>: ${crumbs}${more.length ? `<br><span class="muted">Other things it rests on go back to ${theories(more)}.</span>` : ""}`);
+  }
+  if (s === "principle") return line(`${esc(principle!.text)} ${principle!.sources.map(where).join(" ")} <a href="${principlesUrl}">What this means</a>.`, `A starting principle: ${principle!.short}.`);
+  const partly = REST.theories(e.id), rests = partly.length ? `<br><span class="muted">Other things it rests on go back to ${theories(partly)}.</span>` : "";
+  // Definitions rest on no theory; a few belong to one because of what it is written in.
+  if (bandOf(s) === "definition" && partly.length) return line(`${esc(STANDINGS[s].says)}${chain} It belongs to ${theories(partly)}.`);
+  const second = PRINCIPLES.equations.filter((p) => p.id !== way[0] && restsOn(e.id, p.id)), also = second.length ? `<br><span class="muted">It also rests on another starting principle: ${listed(second.map((p) => `<a href="${entryUrl(p.id)}">${p.short}</a>`))}.</span>` : "";
+  if (s === "from-principle") return line(crumbs + also + rests, `From a <a href="${principlesUrl}">starting principle</a>, ${principle!.short}.`);
+  if (model) return line(`${lowered(model.text)}${source(model)}${model.partRead ? ` ${PART_READ}` : ""}`);
+  if (measured) return line(`${lowered(measured.text)}${source(measured)}`);
+  if (s === "gap") return line(gap ? `${lowered(gap)} This is a gap in this set, not a foundation.` : `It rests on an equation that is not connected yet.${chain}`);
+  return line(`${esc(STANDINGS[s].says)}${chain}${rests}`);
 }
 const lowerFirst = (s: string): string => s[0].toLowerCase() + s.slice(1);
 
@@ -280,7 +342,7 @@ export function chainHtml(e: Entry): string {
   const way = wayTo(e.id);
   if (way.length < 2) return "";
   const from = homes[e.id].sort;
-  return `<h3>The way here ${from === "foundation" ? "from the foundations" : from === "law" ? "from the law it starts at" : "from its starting point"}</h3>
+  return `<h3>The way here ${{ foundation: "from the foundations", principle: "from a starting principle", measured: "from a measured law", model: "from a model", definition: "from a definition", gap: "from an equation that is not connected yet" }[from]}</h3>
     <ol class="pe-chain">${way.map((x, i) => `<li${x === e.id ? ` class="pe-here"` : ""}>${i ? `<p class="pe-step">${stepText(x, way[i - 1])}</p>` : ""}<div class="pe-chainbox"><span>${x === e.id ? `<b>${esc(E[x].name)}</b>` : link(E[x])}</span><span class="pe-chainf">${formula(E[x])}</span></div></li>`).join("")}</ol>`;
 }
 
@@ -295,11 +357,11 @@ export function lawTree(roots: string[]): string {
   const row = (id: string, from?: string): string => `<li><div class="pe-row"><span class="pe-row-name">${link(E[id])}</span><span class="pe-row-formula">${formula(E[id])}</span>${from ? `<p>${why(id, from)}</p>` : ""}</div>${under(id).length ? `<ul>${under(id).map((k) => row(k, id)).join("")}</ul>` : ""}</li>`;
   return `<ul class="pe-tree">${roots.map((r) => row(r)).join("")}</ul>`;
 }
-/** Everything whose shortest way starts in a theory. */
-export const inTheory = (t: Theory): Entry[] => ENTRIES.filter((e) => homes[e.id].sort === "foundation" && t.equations.includes(homes[e.id].root));
-/** The key laws of a theory with its foundations, for a picture. */
-export const theoryPart = (t: Theory): ReturnType<typeof mapFile> => {
-  const ids = new Set(keyLaws.entries.filter((k) => keyHomes[k.id].sort === "foundation" && t.equations.includes(keyHomes[k.id].root)).map((k) => k.id));
+/** Everything whose place goes back to one of some starting points: those of a theory, or the starting principles. */
+export const inTheory = (roots: string[]): Entry[] => ENTRIES.filter((e) => roots.includes(homes[e.id].root));
+/** The key laws that go back to some starting points, with these, for a picture. */
+export const theoryPart = (roots: string[]): ReturnType<typeof mapFile> => {
+  const ids = new Set(keyLaws.entries.filter((k) => roots.includes(keyHomes[k.id].root)).map((k) => k.id));
   return { ...keyLaws, entries: keyLaws.entries.filter((k) => ids.has(k.id)).map((k) => ({ ...k, from: k.from.filter((p) => ids.has(p)) })) };
 };
 

@@ -296,7 +296,7 @@ export const BODY: Entry[] = [
     constants: [],
     assumptions: ["The fluid pressure and the osmotic pressure of the tissue around the capillary are left out. The source says that they are negligible in healthy tissue. Other books give values that are not so small: −6 and 5 mmHg in the second source."],
     from: [],
-    approxOf: { id: "net-filtration-pressure", when: "The two pressures of the fluid in the tissue are left out, because they are small.", ref: "openstax-ap", where: "Section 20.3, \"Interaction of Hydrostatic and Osmotic Pressures\"" },
+    approxOf: { id: "net-filtration-pressure", when: "the two pressures of the fluid in the tissue are left out, because they are small", ref: "openstax-ap", where: "Section 20.3, \"Interaction of Hydrostatic and Osmotic Pressures\"" },
     derivation: "The source gives the difference in words, not as a formula.",
     example: {
       title: "Close to the arterial end of a capillary", where: "Section 20.3, \"Interaction of Hydrostatic and Osmotic Pressures\"",

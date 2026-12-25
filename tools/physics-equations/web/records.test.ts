@@ -72,8 +72,8 @@ test("every second source in the reference list is used", () => {
   for (const r of REFERENCES) if (r.usedFor.startsWith("Second source")) assert.ok(used.has(r.id), r.id);
 });
 
-test("every empirical law is a law and names the source that says so", () => {
-  for (const [id, x] of Object.entries(EMPIRICAL_LAWS)) assert.ok(E[id]?.kind === "law" && R[x.ref] && x.where && x.text, id);
+test("every empirical law is no definition and names the source that says so", () => {
+  for (const [id, x] of Object.entries(EMPIRICAL_LAWS)) assert.ok(E[id] && E[id].kind !== "definition" && R[x.ref] && x.where && x.text, id);
 });
 
 test("every symbol in every formula is explained, and nothing unused is listed", () => {

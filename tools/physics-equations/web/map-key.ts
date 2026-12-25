@@ -1,83 +1,92 @@
-// The map's "From the foundations" view: a radial tree. The foundations sit on the inmost ring, grouped by theory, with the other
-// starting points beside them; each ring further out is one step on. Which entry hangs under which is homesOf() in maplinks.ts.
+// The map's "From the foundations" view: a radial tree. The foundations sit on the inmost ring, grouped by theory, with the starting
+// principles beside them; each ring further out is one step on. What does not rest on these alone (definitions, measured laws, models and what is not
+// connected yet) stands apart: after a wide gap, further out, with marks of its own. Which entry hangs under which is homesOf() in maplinks.ts.
 // The tree is laid out once. Pan and zoom change one transform on the drawing; the names that keep a constant size are
 // a small HTML layer on top, moved with it.
 import type { MapData, MapEntry } from "./mapdata.ts";
 import { ancestors, descendants, homesOf, isCase } from "./maplinks.ts";
 import { esc, formulaHtml, has, kindTag, partOf, partsOf, seenBottom, sheetOpen, shortSubject, stepName, wheelGuard } from "./map-shared.ts";
 import type { Api, Mounted } from "./map-shared.ts";
+import { BAND_COLOURS, OUTSIDE, SHAPES_OF, standingHtml } from "./standing.ts";
+import type { Band } from "./standing.ts";
 
 type Pt = { x: number; y: number };
 type Box = { l: number; t: number; r: number; b: number };
-type Sort = "law" | "def" | "other";
 type Node = Pt & {
-  e: MapEntry; sort: Sort; part: string; step: number; n: number;      // n = how many entries rest on it
+  e: MapEntry; band: Band; out: boolean; part: string; step: number; n: number; // out = it rests on something other than foundations and principles; n = how many entries rest on it
   base: number; high: number;            // radius of the mark at full size; height it asks for on its ring
   ring: number; angle: number;           // ring radius; angle clockwise from 12 o'clock
   need: number; main: Node | null; kids: Node[];
-  laws: Set<string>;                     // the foundations and starting laws it rests on (one of these holds itself)
+  laws: Set<string>;                     // the starting points it rests on, without the definitions (one of these holds itself)
   label: string; len: number;            // the cut name and its estimated length in world px
 };
-type Wedge = { id: string; name: string; short: string; colour: string; from: number; to: number };
-type Tree = { nodes: Node[]; at: Record<string, Node>; rings: number[]; outer: number; wedges: Wedge[] };
+type Wedge = { id: string; name: string; short: string; colour: string; out: boolean; from: number; to: number };
+type Tree = { nodes: Node[]; at: Record<string, Node>; rings: number[]; outRings: number[]; outer: number; wedges: Wedge[] };
 
 // ---------- layout (pure) ----------
 const ARC = 16, SPACING = 145, TYPE = 11;                // arc for one node, ring spacing, label size, in world px
 const FEW = 60;                                          // a map this small can name every entry at once
-const GAP = 0.37, SPLIT = 0.014;                         // angle kept free at the top, and between two theories
+const GAP = 0.37, SPLIT = 0.014;                         // angle kept free at the top, and between two groups
+const ASIDE = 0.05, BREAK = 0.2, LEAST = 0.13;           // angle before the starting principles, before what stands apart, and the least of any group
 const WHOLE = 2 * Math.PI;
 
 const polar = (angle: number, r: number): Pt => ({ x: Math.sin(angle) * r, y: -Math.cos(angle) * r });
 
-function buildTree(data: MapData): Tree {
+export function buildTree(data: MapData): Tree {
   const topicOrder = data.subjects.flatMap((s) => s.topics.map((t) => t.id)), subjOrder = data.subjects.map((s) => s.id);
   const at: Record<string, Node> = {}, homes = homesOf(data), parts = partsOf(data);
   const nodes = [...data.entries].sort((a, b) => a.depth - b.depth).map((e): Node => {
     const n = descendants(data, e.id).size, home = homes[e.id];
-    const sort: Sort = home.up ? "other" : home.sort === "given" ? "def" : "law"; // a start that is a result of mathematics is taken as given, like a definition
+    const band = home.sort, out = band !== "foundation" && band !== "principle";
     const base = Math.min(21, 4 + 1.6 * Math.sqrt(n)), main = home.up ? at[home.up] : null;
     const most = Math.min(24, Math.floor((SPACING - base - 15) / (TYPE * 0.46)));
     const label = e.name.length > most ? e.name.slice(0, most - 1).trimEnd() + "…" : e.name;
-    const laws = new Set<string>(sort === "law" ? [e.id] : []);
-    for (const f of e.from) for (const l of at[f].laws) laws.add(l);
-    const node: Node = { e, sort, part: partOf(data, home), step: home.steps, n, base, high: Math.max(ARC, 2 * base + 5), ring: 0, angle: 0, need: 0, main, kids: [], laws, label, len: label.length * TYPE * 0.46, x: 0, y: 0 };
+    const laws = new Set<string>(home.up || band === "definition" ? [] : [e.id]);
+    if (home.up || band !== "definition") for (const f of e.from) for (const l of at[f].laws) laws.add(l);
+    const node: Node = { e, band, out, part: partOf(data, home), step: home.steps, n, base, high: Math.max(ARC, 2 * base + 5), ring: 0, angle: 0, need: 0, main, kids: [], laws, label, len: label.length * TYPE * 0.46, x: 0, y: 0 };
     at[e.id] = node;
     main?.kids.push(node);
     return node;
   });
   const place = (a: Node, b: Node): number => subjOrder.indexOf(a.e.subject) - subjOrder.indexOf(b.e.subject) || topicOrder.indexOf(a.e.topic) - topicOrder.indexOf(b.e.topic) || b.n - a.n;
   for (const n of nodes) n.kids.sort(place);
-  const starts = nodes.filter((n) => !n.main).sort(place), deepest = Math.max(...nodes.map((n) => n.step));
-  const shown = parts.filter((p) => starts.some((n) => n.part === p.id));
-  const room = WHOLE - GAP - SPLIT * (shown.length - 1);
+  const few = nodes.length <= FEW, off = few ? 1.5 : 2.5;     // off = how many rings further out the groups that stand apart start
+  const starts = nodes.filter((n) => !n.main).sort(place), deepest = (out: boolean): number => Math.max(-1, ...nodes.filter((n) => n.out === out).map((n) => n.step));
+  // Clockwise from the top: the theories, the principles and, after the break, the other groups, small ones first, so that their names have room at the side.
+  const filled = parts.map((p) => ({ ...p, starts: starts.filter((n) => n.part === p.id) })).filter((p) => p.starts.length), apart = filled.filter((p) => p.starts[0].out);
+  const shown = [...filled.filter((p) => !p.starts[0].out), ...apart.reverse()];
+  const before = (i: number): number => { const [a, b] = [shown[i - 1]?.starts[0], shown[i].starts[0]]; return !a ? 0 : b.out && !a.out ? BREAK : a.band !== b.band && b.band === "principle" ? ASIDE : SPLIT; };
+  const room = WHOLE - GAP - shown.reduce((s, _, i) => s + before(i), 0);
+  const ringOf = (n: Node, r0: number): number => r0 + (n.step + (n.out ? off : 0)) * SPACING;
+  const asked = (l: Node[]): number => Math.max(LEAST, l.reduce((s, n) => s + n.need, 0));
   // The smallest inmost ring at which every node gets its arc.
   const ask = (r0: number): number => {
-    for (let i = nodes.length - 1; i >= 0; i--) { const n = nodes[i]; n.need = Math.max(n.high / (r0 + n.step * SPACING), n.kids.reduce((s, c) => s + c.need, 0)) * (few && !n.main && n.part === "law" ? 0.55 : 1); }
-    return starts.reduce((s, n) => s + n.need, 0);
+    for (let i = nodes.length - 1; i >= 0; i--) { const n = nodes[i]; n.need = Math.max(n.high / ringOf(n, r0), n.kids.reduce((s, c) => s + c.need, 0)) * (few && !n.main && n.out ? 0.55 : 1); }
+    return shown.reduce((s, p) => s + asked(p.starts), 0);
   };
   // It never gets so small that the count in the middle has no room when the whole map is in view. In a map that names every entry,
   // the names of the starting points go in the middle and the others outside, so the middle is wide.
-  const few = nodes.length <= FEW;
-  let lo = (few && deepest ? 4.4 : 1.6) * SPACING, hi = 12000;
+  let lo = (few && deepest(false) ? 4.4 : 1.6) * SPACING, hi = 12000;
   for (let i = 0; i < 40; i++) { const mid = (lo + hi) / 2; if (ask(mid) > room) lo = mid; else hi = mid; }
   const r0 = Math.ceil(hi / 10) * 10, slack = room / ask(r0);
   const set = (n: Node, from: number, width: number): void => {
-    n.ring = r0 + n.step * SPACING; n.angle = from + width / 2;
+    n.ring = ringOf(n, r0); n.angle = from + width / 2;
     Object.assign(n, polar(n.angle, n.ring));
     const sum = n.kids.reduce((s, c) => s + c.need, 0);
     let a = from;
     for (const c of n.kids) { const w = (c.need / sum) * width; set(c, a, w); a += w; }
   };
   let a = GAP / 2;
-  const wedges = shown.map((s): Wedge => {
+  const wedges = shown.map((s, i): Wedge => {
+    const out = s.starts[0].out, sum = s.starts.reduce((t, n) => t + n.need, 0), width = asked(s.starts) * slack;
+    a += before(i);
     const from = a;
-    for (const n of starts) if (n.part === s.id) { const w = n.need * slack; set(n, a, w); a += w; }
-    const to = a;
-    a += SPLIT;
-    return { id: s.id, name: s.name, short: s.short, colour: s.colour, from, to };
+    for (const n of s.starts) { const w = (n.need / sum) * width; set(n, a, w); a += w; }
+    return { id: s.id, name: s.name, short: s.short, colour: s.colour, out, from, to: a };
   });
-  const rings = Array.from({ length: deepest + 1 }, (_, d) => r0 + d * SPACING);
-  return { nodes, at, rings, outer: rings[deepest] + 60, wedges };
+  const ringsTo = (last: number, first: number): number[] => Array.from({ length: last + 1 }, (_, d) => first + d * SPACING);
+  const rings = ringsTo(deepest(false), r0), outRings = ringsTo(deepest(true), r0 + off * SPACING);
+  return { nodes, at, rings, outRings, outer: Math.max(...rings, ...outRings) + 60, wedges };
 }
 
 const n1 = (v: number): string => v.toFixed(1);
@@ -98,7 +107,7 @@ const sector = (w: Wedge, r1: number, r2: number): string => {
   const big = w.to - w.from > Math.PI ? 1 : 0;
   return `M${xy(polar(w.from, r1))}L${xy(polar(w.from, r2))}A${r2} ${r2} 0 ${big} 1 ${xy(polar(w.to, r2))}L${xy(polar(w.to, r1))}A${r1} ${r1} 0 ${big} 0 ${xy(polar(w.from, r1))}Z`;
 };
-const arc = (w: Wedge, r: number): string => `M${xy(polar(w.from, r))}A${r} ${r} 0 ${w.to - w.from > Math.PI ? 1 : 0} 1 ${xy(polar(w.to, r))}`;
+const arc = (w: { from: number; to: number }, r: number): string => `M${xy(polar(w.from, r))}A${r} ${r} 0 ${w.to - w.from > Math.PI ? 1 : 0} 1 ${xy(polar(w.to, r))}`;
 const clash = (a: Box, b: Box, pad = 0): boolean => a.l < b.r + pad && a.r > b.l - pad && a.t < b.b + pad && a.b > b.t - pad;
 
 // ---------- the view ----------
@@ -113,55 +122,68 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   const tree = buildTree(data), { nodes, at } = tree;
   const few = nodes.length <= FEW, tiny = nodes.length <= 14;   // tiny: every name fits a phone, and has room for its formula on a wider screen
   const starts = nodes.filter((n) => !n.main), used = [...starts].sort((a, b) => b.n - a.n);
-  const laws = used.filter((n) => n.sort === "law"), defs = used.filter((n) => n.sort === "def"), rest = nodes.filter((n) => n.main);
-  const founds = data.theories.flatMap((t) => t.equations.map((id) => at[id])), own = laws.filter((n) => n.part === "law");
+  const laws = used.filter((n) => n.band !== "definition"), rest = nodes.filter((n) => n.main);
+  const founds = data.theories.flatMap((t) => t.equations.map((id) => at[id])), principles = data.principles.equations.map((id) => at[id]), firsts = [...founds, ...principles];
+  const linked = tree.wedges.filter((w) => !w.out), apart = tree.wedges.filter((w) => w.out), round = { from: 0, to: linked.at(-1)!.to };
   const onDefs = rest.filter((n) => !n.laws.size).length;
-  const others = rest.flatMap((n) => n.e.from.filter((f) => f !== n.main!.e.id).map((f) => ({ a: at[f], b: n })));
+  const others = nodes.flatMap((n) => n.e.from.filter((f) => f !== n.main?.e.id).map((f) => ({ a: at[f], b: n })));
+
+  const asideAt = apart.length ? (apart[0].from + apart.at(-1)!.to) / 2 : 0, asideR = tree.outRings[0] ?? 0;
 
   const narrow = matchMedia("(max-width: 700px)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
-  const isLaw = (id: unknown): id is string => typeof id === "string" && at[id]?.sort === "law";
+  const isLaw = (id: unknown): id is string => typeof id === "string" && has(data, id) && !at[id].main && at[id].band !== "definition";
   let ticked = new Set<string>(Array.isArray(s.ticked) ? s.ticked.filter(isLaw) : []);
   let selected: string | null = has(data, s.selected) ? s.selected : null;
   let showOthers = s.others === true, panelOpen = typeof s.panel === "boolean" ? s.panel : !narrow.matches;
   let up = new Set<string>(), down = new Set<string>();
 
   const colour = new Map(partsOf(data).map((p) => [p.id, p.colour]));
-  const mark = (n: Node): string => `<g class="rt-node rt-${n.sort}">`
-    + (n.sort === "def" ? `<rect class="rt-shape" x="-0.9" y="-0.9" width="1.8" height="1.8"/>` : `<circle class="rt-shape" r="1" fill="${colour.get(n.part)}"/>`)
-    + `</g>`;
+  const markOf = (band: Band, start: boolean, fill: string, more = ""): string => `<g class="rt-node${start && (band === "foundation" || band === "principle") ? " rt-first" : ""}${band === "gap" ? " rt-gap" : ""}"${more}><path class="rt-shape" d="${SHAPES_OF[band]}" fill="${fill}"/></g>`;
+  const mark = (n: Node): string => markOf(n.band, !n.main, colour.get(n.part)!);
   const label = (n: Node): string => {
     const deg = (n.angle * 180) / Math.PI - 90, left = Math.sin(n.angle) < 0, off = n.base + 5;
     return `<text class="rt-label" transform="translate(${xy(n)}) rotate(${n1(left ? deg + 180 : deg)})" x="${n1(left ? -off : off)}" dy="0.32em"${left ? ` text-anchor="end"` : ""}>${esc(n.label)}</text>`;
   };
+  /** The equations of a theory that are parts of one statement share one count. */
+  const amount = (n: Node): { n: number; words: string } => {
+    const t = data.theories.find((x) => x.joint && x.equations.includes(n.e.id));
+    if (!t) return { n: n.n, words: restOn(n.n) };
+    const under = new Set(t.equations.flatMap((id) => [...descendants(data, id)]).filter((id) => !t.equations.includes(id))).size;
+    return { n: under, words: `${under} rest on the ${t.equations.length === 2 ? "two" : t.equations.length}` };
+  };
   const row = (n: Node, tick: boolean): string => `<li class="rt-row">${tick ? `<label class="rt-tick"><input type="checkbox" data-tick="${n.e.id}" aria-label="Tick ${esc(n.e.name)}"></label>` : ""}`
-    + `<button type="button" class="rt-pick" data-pick="${n.e.id}"><span class="rt-pick-name">${esc(n.e.name)}</span><span class="rt-pick-sub">${esc(shortSubject(data, n.e))}</span>${rest.length ? `<span class="rt-pick-n">${restOn(n.n)}</span>` : ""}${rest.length ? `<i style="width:${n1((n.n / Math.max(1, used[0].n)) * 100)}%"></i>` : ""}</button></li>`;
+    + `<button type="button" class="rt-pick" data-pick="${n.e.id}"><span class="rt-pick-name">${esc(n.e.name)}</span><span class="rt-pick-sub">${esc(shortSubject(data, n.e))}</span>${rest.length ? `<span class="rt-pick-n">${amount(n).words}</span>` : ""}${rest.length ? `<i style="width:${n1((amount(n).n / Math.max(1, used[0].n)) * 100)}%"></i>` : ""}</button></li>`;
   const key = (cls: string, words: string, always = true): string => `<li${always ? "" : ` class="rt-untick"`}><svg viewBox="-14 -9 28 18" width="28" height="18" aria-hidden="true">${cls}</svg><span>${words}</span></li>`;
   const line = (cls: string): string => `<path class="rt-link ${cls}" d="M-13 0H13"/>`;
   const dot = (cls: string, r: number, extra = ""): string => `<g class="rt-node ${cls}" transform="scale(${r})"><circle class="rt-shape" r="1" fill="#d9d9d9"/>${extra}</g>`;
+  const markKey = (band: Band, start: boolean, words: string): string => key(markOf(band, start, band === "foundation" ? "#d9d9d9" : BAND_COLOURS[band], ` transform="scale(${start ? 6 : 4.5})"`), words);
+  const holds = (band: Band): boolean => nodes.some((n) => n.band === band);
+  const groupRows = (w: Wedge, of: Node[], extra = ""): string => `<h3 class="rt-theory" style="--subj:${w.colour}"><label><input type="checkbox" data-theory="${w.id}">${esc(w.name)}</label></h3>${extra}<ul>${of.map((n) => row(n, true)).join("")}</ul>`;
 
   root.innerHTML = `<div class="rt-root">
     <section class="rt-panel" id="rt-panel" aria-label="Foundations">
       <div class="rt-head"><h2>Foundations</h2><button type="button" class="rt-close" data-panel="close" aria-label="Close the foundations panel">×</button></div>
-      <p class="rt-intro">${plural(founds.length, "equation", "equations")} of ${data.theories.length} theories. Tick some to see how far they reach${defs.length ? "; definitions are counted as given" : ""}.</p>
+      <p class="rt-intro">${plural(founds.length, "equation", "equations")} of ${data.theories.length} theories. Tick some to see how far they reach${holds("definition") ? "; definitions are counted as given" : ""}.</p>
       <div class="rt-quick" role="group" aria-label="Tick several at once"><button type="button" class="seg" data-ticks="all" aria-pressed="false">All ${founds.length}</button><button type="button" class="seg" data-ticks="none">None</button></div>
       <p class="rt-reach" role="status"></p>
-      <div class="rt-lists${starts.length > 8 ? " rt-long" : ""}">${tree.wedges.filter((w) => data.theories.some((t) => t.id === w.id)).map((w) => `<h3 class="rt-theory" style="--subj:${w.colour}"><label><input type="checkbox" data-theory="${w.id}">${esc(w.name)}</label></h3><ul>${founds.filter((n) => n.part === w.id).map((n) => row(n, true)).join("")}</ul>`).join("")}
-        ${own.length ? `<details class="rt-defs"><summary>Other laws that start here (${own.length})</summary><p>No source that was read derives these from a foundation, or none was found. Many were found by measurement.</p><ul>${own.map((n) => row(n, true)).join("")}</ul></details>` : ""}
-        ${defs.length ? `<details class="rt-defs"><summary>Definitions and mathematics (${defs.length})</summary><ul>${defs.map((n) => row(n, false)).join("")}</ul></details>` : ""}</div>
+      <div class="rt-lists${starts.length > 8 ? " rt-long" : ""}">${linked.map((w) => groupRows(w, firsts.filter((n) => n.part === w.id), w.id === data.principles.id ? `<p class="rt-note">Not foundations: laws that the sources take as given. <a href="${esc(api.tool)}principles/">Why they stand apart</a></p>` : "")).join("")}
+        ${apart.length ? `<p class="rt-note rt-apart">Not from the foundations alone:</p>` : ""}
+        ${[...apart].reverse().map((w) => { const of = used.filter((n) => n.part === w.id); return `<details class="rt-defs"><summary>${esc(w.name)} (${of.length})</summary><p>${esc(OUTSIDE.find((o) => o.id === w.id)!.text)}</p><ul>${of.map((n) => row(n, w.id !== "definition")).join("")}</ul></details>`; }).join("")}</div>
       <details class="rt-about"><summary>About this view</summary>
         <p>The foundations are in the middle, and each ring is one step further from them, by the shortest way. The colour shows the theory.</p>
+        ${apart.length ? `<p>What rests on anything else as well stands apart, past the wide gap and further out: its place says nothing about how deep it is.</p>` : ""}
         <p>An entry that rests on several others is drawn under one of them, and "Other links" shows the rest. So this is a web drawn as a tree, not a true tree.</p>
         <p>Which equations count as foundations is this tool's own choice. <a href="${esc(api.tool)}methods/#foundations">How they were chosen</a>.</p></details>
     </section>
     <div class="rt-map">
       <div class="rt-view" tabindex="0" role="group" aria-label="Map of all the entries, growing outwards from the starting points. Arrow keys move, plus and minus zoom, 0 shows the whole map, Escape clears the selection. The foundations panel lists the starting points.">
         <svg class="rt-svg" aria-hidden="true"><g class="rt-world">
-          <g class="rt-sectors">${tree.wedges.map((w) => `<path d="${sector(w, tree.rings[0], tree.outer)}" fill="${w.colour}"/>`).join("")}</g>
-          <g class="rt-rings">${tree.rings.map((r) => `<circle r="${r}"/>`).join("")}</g>
-          <g class="rt-arcs">${tree.wedges.map((w) => `<path class="rt-arc-edge" d="${arc(w, tree.outer)}"/><path class="rt-arc" stroke="${w.colour}" d="${arc(w, tree.outer)}"/>`).join("")}</g>
+          <g class="rt-sectors">${tree.wedges.map((w) => `<path d="${sector(w, (w.out ? tree.outRings : tree.rings)[0] - (w.out ? 30 : 0), tree.outer)}" fill="${w.colour}"/>`).join("")}</g>
+          <g class="rt-rings">${tree.rings.map((r) => `<path d="${arc(round, r)}"/>`).join("")}${apart.length ? tree.outRings.map((r) => `<path class="rt-ring-out" d="${arc({ from: apart[0].from, to: apart.at(-1)!.to }, r)}"/>`).join("") : ""}</g>
+          <g class="rt-arcs">${tree.wedges.map((w) => `<path class="rt-arc-edge${w.out ? " rt-arc-out" : ""}" d="${arc(w, tree.outer)}"/><path class="rt-arc${w.out ? " rt-arc-out" : ""}" stroke="${w.colour}" d="${arc(w, tree.outer)}"/>`).join("")}</g>
           <g class="rt-links"></g><g class="rt-nodes">${nodes.map(mark).join("")}</g><g class="rt-halos"></g><g class="rt-labels">${nodes.map(label).join("")}</g>
         </g><g class="rt-leads"></g></svg>
-        <div class="rt-over" aria-hidden="true"><div class="rt-centre"><b>${founds.length}</b><span>foundations</span></div>
+        <div class="rt-over" aria-hidden="true"><div class="rt-centre"><b>${founds.length}</b><span>foundations</span><i>and ${principles.length} starting principles</i></div>${apart.length ? `<div class="rt-aside">Not from<br>these alone</div>` : ""}
           ${tree.rings.map((_, d) => `<div class="rt-ringname" data-ring="${d}"></div>`).join("")}
           ${tree.wedges.map((w) => `<div class="rt-subject"><span class="rt-full">${esc(w.name)}</span><span class="rt-short">${esc(w.short)}</span></div>`).join("")}
           <div class="rt-names"></div><div class="rt-tip" hidden></div></div>
@@ -170,17 +192,17 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
         <div class="rt-zoom"><button type="button" class="seg" data-zoom="out" aria-label="Zoom out">−</button><button type="button" class="seg" data-zoom="in" aria-label="Zoom in">+</button><button type="button" class="seg" data-zoom="fit">Whole map</button></div>
         <label class="rt-others"${others.length ? "" : " hidden"}><input type="checkbox"${showOthers ? " checked" : ""}> Other links (${others.length})</label></div>
       <div class="rt-foot"><div class="rt-where" hidden></div><details class="rt-legend"${root.clientWidth < 1500 ? "" : " open"}><summary>What the marks mean</summary><ul>
-        ${key(dot("rt-law", 6), "Foundation, or another law that starts here", false)}
-        ${key(`<g class="rt-node rt-def" transform="scale(5.5)"><rect class="rt-shape" x="-0.9" y="-0.9" width="1.8" height="1.8"/></g>`, "Starting definition")}
-        ${key(dot("", 5), "Follows from others", false)}
+        ${markKey("foundation", true, "Foundation")}${holds("principle") ? markKey("principle", true, "Starting principle") : ""}
+        ${rest.length ? key(dot("", 4.5), "Rests on foundations alone", false) : ""}
+        ${OUTSIDE.filter((o) => holds(o.id)).map((o) => markKey(o.id, false, o.name)).join("")}${rest.length ? key("", "Larger: more rests on it") : ""}
         ${key(line(""), "Solid: link in the tree")}${key(line("rt-approx"), "Dashed: special case or approximation")}${key(line("rt-other"), "Dotted: other link")}</ul>
-        <ul class="rt-tickkey">${key(dot("rt-law", 5, `<circle class="rt-ring2" r="1.6"/>`), "Ticked")}${key(dot("", 5), "Full strength: reached")}${key(dot("rt-s-part", 5), "Broken: needs more laws")}${key(dot("rt-s-off", 5), "Faint: not reached")}</ul></details></div>
+        <ul class="rt-tickkey">${key(dot("rt-first", 5, `<circle class="rt-ring2" r="1.6"/>`), "Ticked")}${key(dot("", 5), "Full strength: reached")}${key(dot("rt-s-part", 5), "Hollow: needs more laws")}${key(dot("rt-s-off", 5), "Faint: not reached")}</ul></details></div>
       <div class="mp-low"><div class="rt-bar" role="status" hidden></div></div>
     </div></div>`;
   const q = <T extends Element>(sel: string): T => root.querySelector<T>(sel)!;
   const el = q<HTMLElement>(".rt-root"), view = q<HTMLElement>(".rt-view"), worldEl = q<SVGGElement>(".rt-world"), panel = q<HTMLElement>(".rt-panel"), tools = q<HTMLElement>(".rt-tools"),
     bar = q<HTMLElement>(".rt-bar"), where = q<HTMLElement>(".rt-where"), linksEl = q<SVGGElement>(".rt-links"), halosEl = q<SVGGElement>(".rt-halos"), leadsEl = q<SVGGElement>(".rt-leads"),
-    namesEl = q<HTMLElement>(".rt-names"), tip = q<HTMLElement>(".rt-tip"), centreEl = q<HTMLElement>(".rt-centre"), reachEl = q<HTMLElement>(".rt-reach"), foot = q<HTMLElement>(".rt-foot");
+    namesEl = q<HTMLElement>(".rt-names"), tip = q<HTMLElement>(".rt-tip"), centreEl = q<HTMLElement>(".rt-centre"), asideEl = root.querySelector<HTMLElement>(".rt-aside"), reachEl = q<HTMLElement>(".rt-reach"), foot = q<HTMLElement>(".rt-foot");
   const nodeEls = [...root.querySelectorAll<SVGGElement>(".rt-nodes > g")], labelEls = [...root.querySelectorAll<SVGTextElement>(".rt-labels > text")];
   const ringEls = [...root.querySelectorAll<HTMLElement>(".rt-ringname")], subjectEls = [...root.querySelectorAll<HTMLElement>(".rt-subject")];
   const tickEls = [...root.querySelectorAll<HTMLInputElement>("[data-tick]")], theoryEls = [...root.querySelectorAll<HTMLInputElement>("[data-theory]")];
@@ -190,7 +212,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   let vw = 1, vh = 1, rect = view.getBoundingClientRect();
   let k = 0.2, tx = 0, ty = 0, fitK = 0.2, fitAt: Pt = { x: 0, y: 0 }, sizeK = 0;
   let raf = 0, anim = 0, settleT = 0;
-  let subjectWidths: number[] = [], short = false;
+  let subjectWidths: number[] = [], subjectHeights: number[] = [], short = false;
   let names: { n: Node; el: HTMLElement; dx: number; dy: number; w: number; h: number; lead: boolean }[] = [];
 
   const measure = (): void => { rect = view.getBoundingClientRect(); vw = Math.max(1, rect.width); vh = Math.max(1, rect.height); };
@@ -214,11 +236,11 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   const screen = (p: Pt): Pt => ({ x: p.x * k + tx, y: p.y * k + ty });
 
   // ---------- drawing the current pan and zoom ----------
-  /** Radius of a mark on the screen at scale z. Small marks have a floor, and starting points a higher one. */
+  /** Radius of a mark on the screen at scale z. Small marks have a floor, a higher one for starting points and the highest for foundations and principles. */
   const radius = (n: Node, z: number): number => {
     const f = narrow.matches && z < 0.2 ? 0.8 : 1;
-    if (n.sort === "law") return Math.max(n.base * 1.15 * z, f * (3 + 0.3 * Math.sqrt(n.n)));
-    if (n.sort === "def") return Math.max(n.base * z, f * (1.9 + 0.2 * Math.sqrt(n.n)));
+    if (!n.main && !n.out) return Math.max(n.base * 1.15 * z, f * (3 + 0.3 * Math.sqrt(n.n)));
+    if (!n.main) return Math.max(n.base * z, f * (1.9 + 0.2 * Math.sqrt(n.n)));
     return Math.max(n.base * z, f * (1.8 + 0.06 * Math.sqrt(n.n)));
   };
   const shown = (n: Node): number => radius(n, sizeK) / sizeK;       // its present radius in world px
@@ -238,22 +260,32 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
     resize();
     el.classList.toggle("rt-near", along());
     const nowShort = narrow.matches && k < fitK * 1.6;
-    if (nowShort !== short || !subjectWidths.length) { short = nowShort; el.classList.toggle("rt-shorts", short); subjectWidths = subjectEls.map((e) => e.offsetWidth); }
+    if (nowShort !== short || !subjectWidths.length) { short = nowShort; el.classList.toggle("rt-shorts", short); subjectWidths = subjectEls.map((e) => e.offsetWidth); subjectHeights = subjectEls.map((e) => e.offsetHeight); }
     el.classList.toggle("rt-tiny", tree.rings[0] * k < 58);
     const big = Math.min(1.8, Math.max(1, k / fitK));
     centreEl.style.fontSize = `${n1((narrow.matches ? 11.5 : 15) * big)}px`;
     move(centreEl, tx, ty, -50, -50);
-    const fits = (d: number): boolean => tree.rings[d] * GAP * k > stepName(d).length * 4.8 + 5, inWords = [1, 2, 3].every((d) => !tree.rings[d] || fits(d));
+    if (asideEl) {     // inside the groups that stand apart, facing them
+      asideEl.hidden = asideR * k < 135 || k > fitK * 3;
+      const p = polar(asideAt, asideR * k - 12);
+      move(asideEl, tx + p.x, ty + p.y, 50 * -Math.sin(asideAt) - 50, 50 * Math.cos(asideAt) - 50);
+    }
+    const fits = (d: number): boolean => tree.rings[d] * GAP * k > stepName(d).length * 4.8 + 5, inWords = [1, 2, 3].every((d) => !tree.rings[d] || fits(d)), each = tree.rings.length > 1 && (tree.rings[1] - tree.rings[0]) * k < 11 ? 2 : 1;
     tree.rings.forEach((r, d) => {
-      const text = inWords ? (d || fits(d) ? stepName(d) : "") : r * GAP * k > 11 && SPACING * k > 9.5 ? String(d) : "";
+      // Where the rings are too close for a line of words each, every second one is named.
+      const text = inWords ? (d % each === 0 && (d || fits(d)) ? stepName(d) : "") : r * GAP * k > 11 && SPACING * k > 9.5 ? String(d) : "";
       if (ringEls[d].textContent !== text) ringEls[d].textContent = text;
       move(ringEls[d], tx, ty - r * k, -50, -50);
     });
+    let last: Box | undefined;
     tree.wedges.forEach((w, i) => {
       const a = (w.from + w.to) / 2, p = polar(a, tree.outer * k + 8 + (narrow.matches ? 3 : 13) * Math.abs(Math.sin(2 * a)));
       // On a phone a name beside the drawing may run into the edge: it is held inside.
       const wide = subjectWidths[i], x = tx + p.x + wide * (0.5 * Math.sin(a) - 0.5), held = k < fitK * 1.6 ? Math.max(2, Math.min(vw - wide - 2, x)) : x;
-      move(subjectEls[i], held, ty + p.y, 0, -50 - 50 * Math.cos(a));
+      // Two narrow groups side by side at the bottom: the second name goes below the first.
+      const high = subjectHeights[i], top = ty + p.y - high * (0.5 + 0.5 * Math.cos(a)), hit = last && Math.cos(a) < 0 && clash({ l: held, t: top, r: held + wide, b: top + high }, last, 2) ? last.b + 2 - top : 0;
+      last = { l: held, t: top + hit, r: held + wide, b: top + hit + high };
+      move(subjectEls[i], held, ty + p.y + hit, 0, -50 - 50 * Math.cos(a));
     });
     placeNames();
     tip.hidden = true;
@@ -286,17 +318,17 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   const chooseNames = (): void => {
     names = [];
     if (along()) { namesEl.innerHTML = ""; leadsEl.innerHTML = ""; return; }
-    let want = [...founds, ...own.flatMap((n, i) => (defs[i] ? [n, defs[i]] : [n]))];
+    let want = firsts;
     if (few) want = [...used, ...[...rest].sort((a, b) => b.n - a.n)];
     if (selected) want = [at[selected], ...(few ? nodes.filter((n) => up.has(n.e.id) || down.has(n.e.id)) : used.filter((n) => up.has(n.e.id)))];
     else if (ticked.size) want = [...laws.filter((n) => ticked.has(n.e.id)), ...(few ? rest.filter((n) => reachOf(n) === "reach") : [])];
     // With the drawer open on a phone the names are in the list just below.
-    const most = narrow.matches ? (panelOpen ? 0 : tiny ? 14 : few ? 9 : 6) : few ? FEW : 14;
+    const most = narrow.matches ? (panelOpen ? 0 : tiny ? 14 : few ? 9 : 6) : few ? FEW : 16;
     const seen = want.filter((n) => { const p = screen(n); return p.x > 4 && p.y > 4 && p.x < vw - 4 && p.y < vh - 4; }).slice(0, most);
-    namesEl.innerHTML = seen.map((n) => `<div class="rt-name rt-name-${n.sort}${n.e.id === selected ? " rt-name-sel" : ""}" data-name="${n.e.id}">${esc(few ? shorter(n.e.name) : n.e.name)}${tiny && !narrow.matches ? `<span class="rt-name-formula">${formulaHtml(n.e)}</span>` : ""}</div>`).join("");
+    namesEl.innerHTML = seen.map((n) => `<div class="rt-name ${n.main || n.out ? "" : "rt-name-first"}${n.e.id === selected ? " rt-name-sel" : ""}" data-name="${n.e.id}">${esc(few ? shorter(n.e.name) : n.e.name)}${tiny && !narrow.matches ? `<span class="rt-name-formula">${formulaHtml(n.e)}</span>` : ""}</div>`).join("");
     const base = view.getBoundingClientRect();
     const boxOf = (e: Element): Box => { const b = e.getBoundingClientRect(); return { l: b.left - base.left, t: b.top - base.top, r: b.right - base.left, b: b.bottom - base.top }; };
-    const taken: Box[] = [boxOf(centreEl), ...ringEls.filter((e) => e.textContent).map(boxOf), ...subjectEls.map(boxOf), boxOf(tools), boxOf(foot), ...(bar.hidden ? [] : [boxOf(bar)])];
+    const taken: Box[] = [boxOf(centreEl), ...ringEls.filter((e) => e.textContent).map(boxOf), ...subjectEls.map(boxOf), boxOf(tools), boxOf(foot), ...(bar.hidden ? [] : [boxOf(bar)]), ...(asideEl && !asideEl.hidden ? [boxOf(asideEl)] : [])];
     const near = starts.map((n) => ({ n, p: screen(n), r: radius(n, k) })).filter(({ p }) => p.x > -20 && p.y > -20 && p.x < vw + 20 && p.y < vh + 20);
     const apart = (b: Box, p: Pt, r: number): number => Math.hypot(Math.max(b.l - p.x, p.x - b.r, 0), Math.max(b.t - p.y, p.y - b.b, 0)) - r;
     const sizes = [...namesEl.children].map((e) => ({ el: e as HTMLElement, w: (e as HTMLElement).offsetWidth, h: (e as HTMLElement).offsetHeight }));
@@ -313,7 +345,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
         const own = apart(b, p, r - 4);
         if (own < 0.5 || (!far && near.some((o) => o.n !== n && apart(b, o.p, o.r) < own + 2.5))) continue;
         const reach = Math.max(...[[b.l, b.t], [b.r, b.t], [b.l, b.b], [b.r, b.b]].map(([x, y]) => Math.hypot(x - tx, y - ty)));
-        const mid = Math.hypot((b.l + b.r) / 2 - tx, (b.t + b.b) / 2 - ty), astray = few && n.main ? Math.max(0, n.ring * k + 10 - mid) : Math.max(0, Math.min(70, reach - inner));
+        const mid = Math.hypot((b.l + b.r) / 2 - tx, (b.t + b.b) / 2 - ty), astray = few && (n.main || n.out) ? Math.max(0, n.ring * k + 10 - mid) : Math.max(0, Math.min(70, reach - inner));
         const cost = far * (narrow.matches ? 2 : 1) + astray * 0.4 + marks.reduce((m, x) => m + (x.x > b.l - 2 && x.x < b.r + 2 && x.y > b.t - 2 && x.y < b.b + 2 ? dear : 0), 0);
         if (!best || cost < best.cost) best = { l, t, cost, far };
       }
@@ -391,7 +423,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
     up = selected ? ancestors(data, selected) : new Set(); down = selected ? descendants(data, selected) : new Set();
     let x = 0, y = 0, z = 0;
     nodes.forEach((n, i) => {
-      const id = n.e.id, r = n.sort === "def" ? "reach" : reachOf(n);
+      const id = n.e.id, r = reachOf(n);
       if (n.main) { if (r === "reach") x++; else if (r === "part") y++; else z++; }
       const state = selected ? (id === selected ? "sel" : up.has(id) ? "up" : down.has(id) ? "down" : "off") : ticked.size ? r : "";
       const cls = ["sel", "up", "down", "off", "reach", "part"];
@@ -400,19 +432,19 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
     drawLinks(); drawHalos();
     el.classList.toggle("rt-ticking", ticked.size > 0 && !selected);
     reachEl.innerHTML = ticked.size
-      ? `<b>${x} of the ${rest.length}</b> entries that are not starting points follow from the ${ticked.size === 1 ? "one ticked equation" : `${ticked.size} ticked equations`}${defs.length ? " and the definitions" : ""}${onDefs ? `: ${onDefs} from definitions alone and <b>${x - onDefs}</b> that need a ticked one` : ""}. A further <b>${y}</b> also ${y === 1 ? "needs" : "need"} a law that is not ticked. <b>${z}</b> ${z === 1 ? "does" : "do"} not rest on what is ticked.`
-      : !rest.length ? "Choose Key laws above the map to see what follows from them." : `<b>${rest.filter((n) => data.theories.some((t) => t.id === n.part)).length} of the ${rest.length}</b> entries that are not starting points rest on a foundation.${onDefs ? ` ${onDefs} follow from definitions alone.` : ""}`;
+      ? `<b>${x} of the ${rest.length}</b> entries that are not starting points follow from the ${ticked.size === 1 ? "one ticked equation" : `${ticked.size} ticked equations`}${holds("definition") ? " and the definitions" : ""}${onDefs ? `: ${onDefs} from definitions alone and <b>${x - onDefs}</b> that need a ticked one` : ""}. A further <b>${y}</b> also ${y === 1 ? "needs" : "need"} a law that is not ticked. <b>${z}</b> ${z === 1 ? "does" : "do"} not rest on what is ticked.`
+      : !rest.length ? "Choose Key laws above the map to see what follows from them." : `<b>${rest.filter((n) => n.band === "foundation").length} of the ${rest.length}</b> entries that are not starting points rest on foundations alone, and ${rest.filter((n) => n.band === "principle").length} on a starting principle.${onDefs ? ` ${onDefs} follow from definitions alone.` : ""}`;
     for (const t of tickEls) t.checked = ticked.has(t.dataset.tick!);
-    for (const t of theoryEls) { const of = founds.filter((n) => n.part === t.dataset.theory), n = of.filter((x) => ticked.has(x.e.id)).length; t.checked = n === of.length; t.indeterminate = n > 0 && n < of.length; }
+    for (const t of theoryEls) { const of = firsts.filter((n) => n.part === t.dataset.theory), n = of.filter((x) => ticked.has(x.e.id)).length; t.checked = n === of.length; t.indeterminate = n > 0 && n < of.length; }
     const all = ticked.size === founds.length && founds.every((n) => ticked.has(n.e.id)), allButton = q<HTMLElement>('[data-ticks="all"]');
     allButton.classList.toggle("on", all); allButton.setAttribute("aria-pressed", String(all));
     for (const b of panel.querySelectorAll<HTMLElement>("[data-pick]")) b.classList.toggle("on", b.dataset.pick === selected);
     bar.hidden = !selected;
     el.classList.toggle("rt-has-sel", !!selected);
     if (selected) {
-      const e = data.byId[selected], firsts = [...up].filter((id) => !at[id].main).length;
-      bar.innerHTML = `<div class="rt-bar-text"><span class="rt-bar-top"><b>${esc(e.name)}</b>${kindTag(e)}<span class="rt-bar-formula">${formulaHtml(e)}</span></span>
-        <span class="rt-bar-line"><span>${up.size ? `<i class="rt-key-up"></i>Rests on ${plural(up.size, "entry", "entries")}, ${firsts} of them ${firsts === 1 ? "a starting point" : "starting points"}.` : "A starting point: it rests on nothing else here."}</span> <span>${down.size ? `<i class="rt-key-down"></i>${down.size === 1 ? "1 entry rests" : `${down.size} entries rest`} on it.` : "Nothing rests on it."}</span></span></div>
+      const e = data.byId[selected], ends = [...up].filter((id) => !at[id].main).length;
+      bar.innerHTML = `<div class="rt-bar-text"><span class="rt-bar-top"><b>${esc(e.name)}</b>${kindTag(e)}${standingHtml(e.standing, e.tag.label)}<span class="rt-bar-formula">${formulaHtml(e)}</span></span>
+        <span class="rt-bar-line"><span>${up.size ? `<i class="rt-key-up"></i>Rests on ${plural(up.size, "entry", "entries")}, ${ends} of them ${ends === 1 ? "a starting point" : "starting points"}.` : e.standing === "gap" ? "What it rests on is not in this set, or has not been found yet." : "A starting point: it rests on nothing else here."}</span> <span>${down.size ? `<i class="rt-key-down"></i>${down.size === 1 ? "1 entry rests" : `${down.size} entries rest`} on it.` : "Nothing rests on it."}</span></span></div>
         <div class="rt-bar-go"><button type="button" class="btn" data-details>Details</button><button type="button" class="btn btn-quiet" data-clear>Clear</button></div>`;
     }
     chooseNames();
@@ -559,7 +591,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   panel.addEventListener("change", (ev) => {
     const t = ev.target as HTMLInputElement;
     if (t.dataset.tick) tick(t.checked ? [...ticked, t.dataset.tick] : [...ticked].filter((id) => id !== t.dataset.tick));
-    else if (t.dataset.theory) { const of = founds.filter((n) => n.part === t.dataset.theory).map((n) => n.e.id); tick([...[...ticked].filter((id) => !of.includes(id)), ...(t.checked ? of : [])]); }
+    else if (t.dataset.theory) { const of = firsts.filter((n) => n.part === t.dataset.theory).map((n) => n.e.id); tick([...[...ticked].filter((id) => !of.includes(id)), ...(t.checked ? of : [])]); }
   });
   bar.addEventListener("click", (ev) => {
     const t = ev.target as Element;

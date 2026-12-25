@@ -343,7 +343,6 @@ export const RELATIVITY: Entry[] = [
     ],
     from: [
       { id: "lorentz-factor", how: "The effects of relativity add the factor 1/√(1 − v²/c²)." },
-      { id: "length-contraction", how: "This is the relation that the source names for that factor." },
     ],
     derivation: "While the source sends out one wave, it also moves away, which stretches the wave by the factor 1 + v/c. The source multiplies this by 1/√(1 − v²/c²) and simplifies the result. Its text explains that last factor by length contraction and speaks of a shorter wavelength, but the factor in its equation makes the wavelength longer.",
     example: {

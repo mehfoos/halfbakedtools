@@ -25,8 +25,12 @@ type Model = {
 type Saved = { by: GroupingId; group: string | null; open: string[]; list: Record<string, boolean>; scroll: number };
 
 const num = (n: number, one: string, many = one + "s"): string => `${n} ${n === 1 ? one : many}`;
-const starts = (es: MapEntry[]): number => es.filter((e) => !e.from.length).length;
-const counts = (es: MapEntry[]): string => `${num(es.length, "equation")} · ${num(starts(es), "starting point")}`;
+/** How many rest on nothing here: the starting points, and those that only seem so because no link has been found. */
+const starts = (es: MapEntry[]): string => {
+  const ends = es.filter((e) => !e.from.length), gaps = ends.filter((e) => e.standing === "gap").length;
+  return (ends.length > gaps || !gaps ? num(ends.length - gaps, "starting point") : "") + (gaps ? `${ends.length > gaps ? " · " : ""}${gaps} not connected yet` : "");
+};
+const counts = (es: MapEntry[]): string => `${num(es.length, "equation")} · ${starts(es)}`;
 
 function buildModel(data: MapData, by: GroupingId): Model {
   const groups = groupsFor(data, by);
@@ -49,7 +53,7 @@ function buildModel(data: MapData, by: GroupingId): Model {
 
 /** The group-level graph for the overview: one direction for each pair, no loops, and a layer for each group. */
 function groupGraph(m: Model, least: number): { edges: { from: string; to: string; n: number }[]; layer: Map<string, number> } {
-  const ids = m.groups.map((g) => g.id);   // `least` = the fewest links that get an arrow
+  const ids = m.groups.filter((g) => !g.apart).map((g) => g.id);   // `least` = the fewest links that get an arrow
   const count = (a: string, b: string): number => m.links.get(a)!.get(b) ?? 0;
   let edges: { from: string; to: string; n: number }[] = [];
   ids.forEach((a, i) => ids.slice(i + 1).forEach((b) => {
@@ -168,25 +172,31 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
   // ---------- level 0 ----------
   const overviewTitle = (): string => ({ theory: "Theories", subject: "Subjects", topic: "Topics", level: "Levels", quantity: "Main quantities", steps: "Steps from the start" })[by];
 
+  /** One group as an entry of a list, with the groups it is linked to. */
+  const groupItem = (g: Group): string => `<li class="st-gcard${g.colour ? " st-coloured" : ""}${g.apart === "outside" ? " st-apart" : ""}"${g.colour ? ` style="--subj:${g.colour}"` : ""}>
+          <button type="button" class="st-gmain" data-st-group="${esc(g.id)}"><span class="st-gname">${esc(g.name)}</span><span class="st-gcount">${counts(g.entries)}</span></button>
+          ${chipLine("Draws on", model().into.get(g.id)!, 4, false)}${chipLine("Leads on to", model().out.get(g.id)!, 4, false)}
+        </li>`;
+  const apartHead = `<h3 class="st-aparthead">Beside the theories</h3><p class="st-help">These equations rest on something other than a foundation, at least in part. Many are used in the theories above, but that does not make the theories follow from them, so no arrows are drawn.</p>`;
+
   function renderOverview(): void {
     const m = model();
+    const near = m.groups.filter((g) => !g.apart), apart = m.groups.filter((g) => g.apart);
+    const aside = apart.length ? `${apartHead}<ul class="st-cards">${apart.map(groupItem).join("")}</ul>` : "";
     const boxes = m.groups.length <= MAX_BOXES && root.clientWidth >= NARROW;
     const head = `<h2 class="st-title" tabindex="-1">${esc(overviewTitle())}</h2>`;
     if (!boxes) {
       body.innerHTML = `${head}<p class="st-help">Choose a group to open it. The numbers in brackets count the links between two groups.</p>
-        <ul class="st-cards">${m.groups.map((g) => `<li class="st-gcard${g.colour ? " st-coloured" : ""}"${g.colour ? ` style="--subj:${g.colour}"` : ""}>
-          <button type="button" class="st-gmain" data-st-group="${esc(g.id)}"><span class="st-gname">${esc(g.name)}</span><span class="st-gcount">${counts(g.entries)}</span></button>
-          ${chipLine("Draws on", m.into.get(g.id)!, 4, false)}${chipLine("Leads on to", m.out.get(g.id)!, 4, false)}
-        </li>`).join("")}</ul>`;
+        <ul class="st-cards">${near.map(groupItem).join("")}</ul>${aside}`;
       return;
     }
-    body.innerHTML = `${head}<p class="st-help">Choose a group to open it. An arrow runs down from a group to one that follows from it, and a number on an arrow counts the links. Two groups get one arrow at most, for the direction with more links${fewest > 1 ? ", and only where there are at least 2" : ""}. An arrow that would close a loop is left out. Faint arrows skip over a row. Point at a group to pick out its arrows.</p>
+    body.innerHTML = `${head}<p class="st-help">Choose a group to open it. An arrow runs down from a group to one that draws on it, and a number on an arrow counts the links. Two groups get one arrow at most, for the direction with more links${fewest > 1 ? ", and only where there are at least 2" : ""}. An arrow that would close a loop is left out. Faint arrows skip over a row. Point at a group to pick out its arrows.</p>
       <div class="st-scroll"><div class="st-overfit"><div class="st-over"><svg class="st-lines" aria-hidden="true"></svg>
-      ${m.groups.map((g) => {
+      ${near.map((g) => {
         const names = (xs: Flow[]): string => xs.map((f) => `${m.byId.get(f.id)!.name} (${f.n})`).join(", ") || "nothing";
         return `<button type="button" class="st-box${g.colour ? " st-coloured" : ""}" data-st-group="${esc(g.id)}"${g.colour ? ` style="--subj:${g.colour}"` : ""} title="${esc(`Draws on: ${names(m.into.get(g.id)!)}. Leads on to: ${names(m.out.get(g.id)!)}.`)}">
-          <span class="st-gname">${esc(g.name)}</span><span class="st-gcount">${num(g.entries.length, "equation")}</span><span class="st-gcount">${num(starts(g.entries), "starting point")}</span></button>`;
-      }).join("")}</div></div></div>`;
+          <span class="st-gname">${esc(g.name)}</span><span class="st-gcount">${num(g.entries.length, "equation")}</span><span class="st-gcount">${starts(g.entries)}</span></button>`;
+      }).join("")}</div></div></div>${aside}`;
     layoutOverview();
   }
 
@@ -200,7 +210,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
     for (const el of els.values()) el.style.height = "";
     const rowH = new Map<number, number>();
     for (const [id, el] of els) rowH.set(g.layer.get(id)!, Math.max(rowH.get(g.layer.get(id)!) ?? 0, el.offsetHeight));
-    const res = layered(m.groups.map((x) => ({ id: x.id, layer: g.layer.get(x.id)!, w: BOX_W, h: rowH.get(g.layer.get(x.id)!)! })), g.edges, { gap: 26, rowGap: 76 });
+    const res = layered(m.groups.filter((x) => !x.apart).map((x) => ({ id: x.id, layer: g.layer.get(x.id)!, w: BOX_W, h: rowH.get(g.layer.get(x.id)!)! })), g.edges, { gap: 26, rowGap: 76 });
     for (const [id, el] of els) { el.style.left = `${res.pos[id].x}px`; el.style.top = `${res.pos[id].y}px`; el.style.height = `${rowH.get(g.layer.get(id)!)}px`; }
     // Keyboard order follows the picture.
     [...els].sort(([a], [b]) => res.pos[a].y - res.pos[b].y || res.pos[a].x - res.pos[b].x).forEach(([, el]) => over.appendChild(el));
@@ -223,7 +233,7 @@ export function mount(root: HTMLElement, data: MapData, api: Api, saved?: unknow
     const paths = [...svg.querySelectorAll<SVGPathElement>(".st-line")];
     const samples = paths.map((el) => { const len = el.getTotalLength(); const pts: DOMPoint[] = []; for (let s = 0; s <= len; s += 4) pts.push(el.getPointAtLength(s)); return pts; });
     type R = { x: number; y: number; w: number; h: number };
-    const taken: R[] = m.groups.map((x) => ({ x: res.pos[x.id].x, y: res.pos[x.id].y - 8, w: BOX_W, h: rowH.get(g.layer.get(x.id)!)! + 12 }));
+    const taken: R[] = m.groups.filter((x) => !x.apart).map((x) => ({ x: res.pos[x.id].x, y: res.pos[x.id].y - 8, w: BOX_W, h: rowH.get(g.layer.get(x.id)!)! + 12 }));
     const hits = (a: R, b: R): boolean => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h;
     for (let i = drawn.length - 1; i >= 0; i--) {
       const el = paths[i], len = el.getTotalLength(), text = String(drawn[i].n);

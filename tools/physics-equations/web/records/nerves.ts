@@ -92,7 +92,7 @@ export const NERVES: Entry[] = [
       "An ion that cannot pass the membrane has a permeability of zero and drops out.",
       INSIDE,
     ],
-    from: [{ id: "nernst-potential", how: "The source goes from this equation for a single ion to one for several ions that pass the membrane with different ease." }],
+    from: [{ id: "nernst-potential", how: "With only one kind of ion the equation turns into the Nernst potential." }],
     derivation: "The source states the equation and does not derive it. The second source gets it by setting the sum of the three ion currents to zero. If only potassium could pass, the other two permeabilities would be zero, P_K would cancel, and the Nernst potential of potassium would be left.",
     source: { ...BARLOW, eq: "not numbered (under \"Goldman-Hodgkin-Katz Equation\")" },
     checks: { reread: REREAD_3 },

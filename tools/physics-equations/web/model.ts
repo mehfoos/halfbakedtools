@@ -6,6 +6,8 @@ import { parseEquation, parseExpr, substitute } from "./expr.ts";
 import { parseUnit, toSI, fromSI, unitLabel } from "./units.ts";
 import { formatNumber } from "./print.ts";
 import { DIMLESS } from "./dim.ts";
+import { STANDINGS, standingHtml } from "./standing.ts";
+import type { StandingId } from "./standing.ts";
 
 const C_LIGHT = 299792458;
 const VELOCITY: Dim = [1, 0, -1, 0, 0, 0, 0];
@@ -80,9 +82,9 @@ export function tagOf(e: Entry, list: Entry[]): Tag {
   return { id: e.kind, label: { definition: "Definition", law: e.empirical ? "Empirical law" : "Law", derived: "Derived" }[e.kind] };
 }
 
-/** The tags on cards and page heads: the kind, "Empirical law" where the kind does not say so already, and "Statement". */
-export const tagsHtml = (t: Tag, empirical: boolean, statement: boolean): string =>
-  `<span class="tag pe-tag-${t.id}">${t.label}</span>` + (empirical && t.id !== "law" ? ` <span class="tag pe-tag-law">Empirical law</span>` : "") + (statement ? ` <span class="tag pe-tag-plain">Statement</span>` : "");
+/** The tags on cards and page heads: the kind, "Empirical law" where the kind does not say so already, "Statement", and how it stands in the set. */
+export const tagsHtml = (t: Tag, empirical: boolean, statement: boolean, standing: StandingId): string =>
+  `<span class="tag pe-tag-${t.id}">${t.label}</span>` + (empirical && t.id !== "law" ? ` <span class="tag pe-tag-law">Empirical law</span>` : "") + (statement ? ` <span class="tag pe-tag-plain">Statement</span>` : "") + ` ${standingHtml(standing, empirical && standing === "measured" ? STANDINGS.measured.name : t.label)}`;
 
 const STEP_NAMES = ["Starting points", "One step on", "Two steps on", "Three steps on", "Four steps on", "Five steps on"];
 export const stepName = (i: number): string => STEP_NAMES[i] ?? `${i} steps on`;

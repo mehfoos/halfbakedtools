@@ -86,6 +86,13 @@ export const QUANTITIES_QUANTUM: Quantity[] = [
     refValues: [],
   },
   {
+    id: "wave-function-pair", name: "Wave function of two particles (along a line)", symbol: "Psi", si: "1/m", units: ["1/m"],
+    plain: "The mathematical function that describes the state of two very small particles together. The square of its size gives the probability, for each metre of the one and each metre of the other, of finding both at their places.",
+    aka: ["two-particle wave function"],
+    otherSymbols: ["|ξ₁, ξ₂⟩ for the state itself, in Seago's notes"],
+    refValues: [],
+  },
+  {
     id: "dirac-matrix", name: "Dirac matrix", symbol: "alpha", si: "", units: [""],
     plain: "A table of four rows of four fixed numbers in the Dirac equation. It says how the four parts of the electron's wave function feed into each other. The entries are the same for every particle, so there is nothing to measure.",
     aka: ["alpha and beta matrices"], otherSymbols: ["γ (gamma matrices), a combination of α and β"], refValues: [],

@@ -1,6 +1,6 @@
 // Quantum mechanics. Typed from the source in the formula language of ../expr.ts.
 import type { Entry } from "./types.ts";
-import { REREAD_2 } from "./readings.ts";
+import { REREAD_2, REREAD_5 } from "./readings.ts";
 
 const UP3 = "https://openstax.org/books/university-physics-volume-3/pages/";
 const S71 = { ref: "openstax-up3", section: "7.1 Wave Functions", url: UP3 + "7-1-wave-functions" };
@@ -395,5 +395,22 @@ export const QUANTUM_MECHANICS: Entry[] = [
     derivation: "The source leaves out the long algebra between the four equations and the result. The functions cosh and sinh stand for cosh y = (e^y + e^(−y))/2 and sinh y = (e^y − e^(−y))/2. For a wide and high barrier that lets little through, the source replaces this formula by a simpler one, 16(E/U₀)(1 − E/U₀)e^(−2βL).",
     source: { ...S76, eq: "7.80" },
     checks: { reread: REREAD_2 },
+  },
+  {
+    id: "identical-particles", name: "Exchange of identical particles", aka: ["exchange symmetry", "Pauli's exclusion principle", "spin statistics"], kind: "law", form: "calculable",
+    subject: "quantum", topic: "quantum-mechanics", level: 3,
+    formula: "Psi_21 = (-1)^(2*s)*Psi_12",
+    statement: "Two particles of the same kind cannot be told apart. If they swap places, the wave function of the pair can only stay as it is or change its sign. It stays for particles with whole-number spin, such as photons. It changes for particles with half-integer spin, such as electrons, and so no two electrons can be in the same state.",
+    symbols: {
+      Psi_12: { q: "wave-function-pair", meaning: "wave function of the pair, with the first particle in one state and the second in another" },
+      Psi_21: { q: "wave-function-pair", meaning: "wave function of the pair after the two have swapped" },
+      s: { q: "quantum-number", meaning: "spin quantum number of the particles: ½ for an electron, a whole number for a photon", min: 0, noSolve: "Many spins give the same sign." },
+    },
+    constants: [],
+    assumptions: ["The two particles are of the same kind.", "s is a whole number or half an odd number: 0, ½, 1, 1½ and so on."],
+    from: [],
+    derivation: "The source writes one line for each sign: plus for whole-number spin and minus for half-integer spin. Here (−1)²ˢ puts the two in one. That swapping changes no more than the sign follows because swapping twice brings the first state back. Which sign belongs to which spin is a theorem that the source names and does not prove. If two electrons were in the same state, the wave function would equal minus itself, so it would be zero. That is Pauli's exclusion principle.",
+    source: { ref: "seago-pqm", url: "https://github.com/WilloughbySeago/Uni-Notes/blob/main/year-3/Principles-of-Quantum-Mechanics/parts/angular_momentum.tex", section: "Part \"Angular Momentum and Spin\", \"Identical Particles\"", eq: "not numbered" },
+    checks: { reread: REREAD_5 },
   },
 ];

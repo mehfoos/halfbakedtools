@@ -276,7 +276,7 @@ export const PHOTONS: Entry[] = [
     constants: ["h"],
     assumptions: [ANY_PARTICLE, "p is the relativistic momentum. For a particle much slower than light, mass times velocity is close enough."],
     from: [{ id: "photon-momentum", how: "For photons this relation was already known. De Broglie proposed in 1924 that it holds for all particles, those with mass as well." }],
-    derivation: "This is a hypothesis and is not derived. Davisson and Germer confirmed it in 1927, when electrons scattered from a nickel crystal made a diffraction pattern. The source also writes it as a vector relation, p = ħk, with the wave vector k of size 2π/λ.",
+    derivation: "In the source this is a hypothesis and is not derived. Davisson and Germer confirmed it in 1927, when electrons scattered from a nickel crystal made a diffraction pattern. The source also writes it as a vector relation, p = ħk, with the wave vector k of size 2π/λ.",
     example: {
       title: "Wavelength of a basketball thrown at 10 m/s", where: "Section 6.5, worked example \"How Long Are de Broglie Matter Waves?\", part (a)",
       given: { p: [6.5, "kg*m/s"] }, find: "lambda", answer: [1.02e-34, "m"], sig: 3,
@@ -314,7 +314,7 @@ export const PHOTONS: Entry[] = [
     constants: ["h", "c"],
     assumptions: ["It holds at any speed, both far below the speed of light and close to it."],
     from: [
-      { id: "de-broglie-wavelength", how: "Start from λ = h/p." },
+      { id: "de-broglie-wavelength", how: "This tool derives λ = h/p only for a slow particle. This entry uses it at any speed, which is de Broglie's hypothesis." },
       { id: "energy-momentum-relation", how: "Solve it for the momentum: p = √(E² − E₀²)/c, where E₀ is the rest energy." },
       { id: "kinetic-energy-relativistic", how: "The kinetic energy is the total energy minus the rest energy, so E = K + E₀. This turns the momentum into √(K(K + 2E₀))/c." },
     ],
