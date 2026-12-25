@@ -1,0 +1,91 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import "katex/dist/katex.min.css";
+import "../web/odds.css";
+import { referencesFor, type ReferenceFile } from "@site/lib/references.ts";
+import references from "../references.json";
+import { CALCULATORS, examplesOf } from "../web/content.ts";
+import { FIELDS } from "../web/fields.ts";
+import { calcHref } from "../web/links.ts";
+import { formulaHtml, inputRows, symbolsHtml } from "../web/methods.ts";
+import { REGISTRY } from "../web/registry.ts";
+import { withPatch } from "../web/state.ts";
+import type { Answer } from "../web/calcs/types.ts";
+const { cite, sources } = referencesFor(references as ReferenceFile);
+// Principle 3 (AGENTS.md): record the method in enough detail for someone to reproduce every result by hand.
+// Formulas, symbols, assumptions, inputs and worked examples all come from the code the calculators run on, so this
+// page can't drift from them. A worked example's numbers are worked out by calc.ts when the site is built.
+const known = new Set(sources.map((s) => s.id));
+const parts = CALCULATORS.map((c) => {
+  const calc = REGISTRY[c.id], example = examplesOf(c.id)[0];
+  let worked: Answer | undefined;
+  if (calc) { const s = withPatch(calc.fields, example.state); calc.fix?.(s); worked = calc.results(s); }
+  return { c, example, worked, inputs: inputRows((calc?.fields ?? FIELDS[c.id])), cited: c.method.cite.filter((x) => known.has(x.id)), missing: c.method.cite.filter((x) => !known.has(x.id)) };
+});
+---
+<ToolLayout slug="what-are-the-odds" page="methods">
+  <div class="odds">
+  <h1>Methods and sources</h1>
+
+  <h2>Inputs and defaults</h2>
+  <p>The starting numbers are made up. Change them to yours. What you enter is kept in the page's address, so a link or a bookmark brings it back. It is not sent anywhere or stored.</p>
+  {parts.map(({ c, inputs }) => (
+    <details><summary>{c.name}</summary><div class="details-body table-scroll"><table>
+      <thead><tr><th scope="col">Input</th><th scope="col">Starts at</th><th scope="col">Range</th></tr></thead>
+      <tbody>{inputs.map((r) => <tr><td>{r.label}</td><td>{r.start}</td><td>{r.range}</td></tr>)}</tbody>
+    </table></div></details>
+  ))}
+
+  <h2>Data</h2>
+  <p>This tool holds no data. Every result is worked out from the numbers you enter.</p>
+
+  <h2>How it works</h2>
+  {parts.map(({ c, example, worked, cited, missing }) => (
+    <section class="method" id={c.id}>
+      <h3><a href={calcHref(c.id)}>{c.name}</a></h3>
+      <p class="muted sans">Also called {c.also}</p>
+      <p class="formula" set:html={formulaHtml(c.method.formula)} />
+      {c.method.more.map((t) => <p class="formula" set:html={formulaHtml(t)} />)}
+      <p><b>Symbols:</b> <Fragment set:html={symbolsHtml(c.method.symbols)} /></p>
+      <h4>What this assumes</h4>
+      <ul class="prose">{c.assumes.map((t) => <li>{t}</li>)}</ul>
+      {worked && (
+        <Fragment>
+          <h4>Worked example: {example.title}</h4>
+          {worked.big && <p>{worked.say && `${worked.say}: `}<b>{worked.big}</b></p>}
+          {worked.working.some((s) => typeof s === "string") && <ol class="prose">{worked.working.filter((s) => typeof s === "string").map((s) => <li>{s}</li>)}</ol>}
+          {worked.working.map((b) => typeof b !== "string" && b.kind === "table" && (
+            <div class="table-scroll"><table><thead><tr>{b.head.map((h, i) => <th scope="col" class={b.numeric?.includes(i) ? "num" : undefined}>{h}</th>)}</tr></thead>
+              <tbody>{b.rows.map((r) => <tr>{r.map((x, i) => <td class={b.numeric?.includes(i) ? "num" : undefined}>{typeof x === "string" ? x : x.text}</td>)}</tr>)}</tbody></table></div>
+          ))}
+        </Fragment>
+      )}
+      {cited.length > 0 && <p>Sources: {cited.map((x, i) => <Fragment>{i > 0 && "; "}{x.note && `${x.note} `}<Fragment set:html={cite(x.id)} /></Fragment>)}</p>}
+      {missing.map((x) => <Caveat kind="unverified">{x.note && `${x.note[0].toUpperCase()}${x.note.slice(1)}. `}Source to be recorded.</Caveat>)}
+      {(c.method.unchecked ?? []).map((t) => <Caveat kind="unverified">{t}</Caveat>)}
+    </section>
+  ))}
+
+  <h2>Missing data, assumptions and exclusions</h2>
+  <p>Nothing is filled in for a number you leave out: the answer waits until every number it needs is valid. What each calculator assumes is listed with it above.</p>
+
+  <h2>What has been checked</h2>
+  <ul class="prose">
+    <li><strong>The formulas</strong> were read in the sources listed under each calculator above, on 25 Dec 2026. Where a formula, or part of one, was not read in a source, a “Not yet checked” note says so under that calculator.</li>
+    <li><strong>The arithmetic</strong> was done three times, by three programs written separately: the calculators on these pages; a second program that works in exact fractions and 60-digit decimals; and a standard statistics library (SciPy). The calculators give the second program's answer in all 661 test cases. The library was run on 496 of those cases (the rest are plain arithmetic, such as Bayes' rule) and agrees in every one.</li>
+    <li><strong>Streaks</strong> were also checked against a count of every possible series of up to 14 tries (952 cases, exact agreement) and against 200,000 simulated series.</li>
+    <li><strong>Sources' own worked examples</strong> were recomputed where a source gives one: the NIST handbook's table of limits for 7 events, and the Cochrane Handbook's two examples of turning a risk ratio and an odds ratio into a change in risk and a number needed to treat.</li>
+    <li><strong>The pages</strong> were opened in Chrome at phone and laptop widths in 681 states (every worked example, every setting, and edge cases such as none and all).</li>
+    <li><strong>A separate reviewer</strong>, who did not write the tool, recomputed 772 figures with its own program (771 matched; the one difference was in the reviewer's program), opened the 68 worked examples there were then and about 150 awkward cases in Chrome, and read the wording. It found no error in the arithmetic. It found two places where a correct sum was shown in a misleading way (a count of none read as never, and a starting assumption that was not stated beside the figures it moves), two well-known puzzles whose stories left out conditions their answers need, and one wrong figure in the words that describe a chart. Its 14 findings were acted on the same day. The reviewer then re-read the changes, re-ran its figures, worked out the five examples added afterwards and reopened the pages. It found one sentence quoting the wrong figure, since corrected.</li>
+  </ul>
+  <Caveat kind="unverified">Not tested with a screen reader, on a real phone, or in browsers other than Chrome. The reviewer did not re-read the sources or read the code line by line.</Caveat>
+
+  <h2>Limitations</h2>
+  <p>The calculators here cover yes-or-no chances and counts. They don't cover averages of measurements, predictions from trends, or anything that needs data you don't have.</p>
+  {parts.map(({ c }) => <details><summary>{c.name.endsWith("?") ? `${c.name} When` : `${c.name}: when`} it would mislead you</summary><div class="details-body"><ul class="prose">{c.misleads.map((t) => <li>{t}</li>)}</ul></div></details>)}
+
+  <h2>Changes</h2>
+  <ul class="prose small"><li><strong>25 Dec 2026:</strong> first version.</li></ul>
+  </div>
+</ToolLayout>

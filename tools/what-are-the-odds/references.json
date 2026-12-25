@@ -1,0 +1,156 @@
+{
+  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". Every entry was read on the date in 'accessed'; what was read in each, section by section, is in VERIFICATION.md. Owner's copies are pending: the pages were read from a cloud session, and the copies are saved through the owner's Chrome.",
+  "sources": [
+    {
+      "id": "openintro",
+      "pre": "D. Diez, M. Çetinkaya-Rundel and C. D. Barr,",
+      "title": "OpenIntro Statistics",
+      "style": "italic",
+      "post": "4th ed. OpenIntro, 2019. Read in the authors' source files, commit fee2509 (Feb. 24, 2026).",
+      "url": "https://github.com/OpenIntroStat/openintro-statistics",
+      "licence": "CC BY-SA 3.0 Unported (as stated in the repository's LICENSE.md)",
+      "usedFor": "Bayes' theorem (two answers and several), the complement and multiplication rules, expected value, the binomial, geometric and Poisson distributions, and the meaning of a p-value",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "openintro_statistics-4e-source_fee2509.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "openstax-stats",
+      "pre": "B. Illowsky and S. Dean (senior contributing authors),",
+      "title": "Introductory Statistics 2e",
+      "style": "italic",
+      "post": "Houston, TX, USA: OpenStax. Read in OpenStax's source files, commit 24e9884 (Sep. 30, 2026).",
+      "url": "https://github.com/openstax/osbooks-introductory-statistics-bundle",
+      "licence": "CC BY-NC-SA 4.0 (as stated in the book's preface and the repository's LICENSE)",
+      "usedFor": "Second source: independent events, the multiplication and addition rules, tree diagrams, expected value, and the conditions for the binomial, geometric, hypergeometric and Poisson distributions",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "openstax_introductory-statistics-2e-source_24e9884.zip",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "grinstead-snell",
+      "pre": "C. M. Grinstead and J. L. Snell,",
+      "title": "Introductory Probability",
+      "style": "italic",
+      "post": "LibreTexts edition, sections 3.1 “Permutations” and 4.1 “Discrete Conditional Probability” (pages last modified Sep. 11, 2025).",
+      "url": "https://stats.libretexts.org/Bookshelves/Probability_Theory/Introductory_Probability_(Grinstead_and_Snell)",
+      "licence": "GNU Free Documentation License 1.3 (as stated on each page)",
+      "usedFor": "Bayes' formula with several hypotheses, the Monty Hall problem and the birthday problem",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "libretexts_grinstead-snell-3-1-permutations.html",
+          "pending": true
+        },
+        {
+          "file": "libretexts_grinstead-snell-4-1-discrete-conditional-probability.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "siegrist",
+      "pre": "K. Siegrist,",
+      "title": "Probability, Mathematical Statistics, and Stochastic Processes",
+      "style": "italic",
+      "post": "LibreTexts edition, sections 2.3, 7.4, 8.5, 11.7, 12.2 and 12.6 (pages last modified Apr. 24, 2022).",
+      "url": "https://stats.libretexts.org/Bookshelves/Probability_Theory/Probability_Mathematical_Statistics_and_Stochastic_Processes_(Siegrist)",
+      "licence": "CC BY 2.0 (as stated on each page)",
+      "usedFor": "Boole's and Bonferroni's inequalities, the beta and gamma updates of a rate, ranges from the updated distribution, the beta-binomial distribution, the hypergeometric distribution and the birthday problem",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "libretexts_siegrist-2-3-probability-measures.html",
+          "pending": true
+        },
+        {
+          "file": "libretexts_siegrist-7-4-bayesian-estimation.html",
+          "pending": true
+        },
+        {
+          "file": "libretexts_siegrist-8-5-bayesian-set-estimation.html",
+          "pending": true
+        },
+        {
+          "file": "libretexts_siegrist-11-7-beta-bernoulli-process.html",
+          "pending": true
+        },
+        {
+          "file": "libretexts_siegrist-12-2-hypergeometric-distribution.html",
+          "pending": true
+        },
+        {
+          "file": "libretexts_siegrist-12-6-birthday-problem.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mit-1805",
+      "pre": "J. Orloff and J. Bloom,",
+      "title": "Conjugate priors: Beta and normal",
+      "style": "quoted",
+      "post": "class 15 reading, <i>18.05 Introduction to Probability and Statistics</i>, Spring 2022. Cambridge, MA, USA: MIT OpenCourseWare.",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class15-prep.pdf",
+      "licence": "CC BY-NC-SA 4.0 (linked from the course page; terms at https://ocw.mit.edu/terms)",
+      "usedFor": "The beta distribution for a rate: a flat start, then one more on the left for each time it happened and one more on the right for each time it didn't",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_18-05-s22_class15-prep.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nist-handbook",
+      "pre": "National Institute of Standards and Technology and SEMATECH,",
+      "title": "NIST/SEMATECH e-Handbook of Statistical Methods",
+      "style": "italic",
+      "post": "sections 7.2.4.1 “Confidence intervals” and 8.4.5.1 “Constant repair rate (HPP/exponential) model”, handbook's last significant update Apr. 2012, doi: 10.18434/M32189.",
+      "url": "https://www.itl.nist.gov/div898/handbook/",
+      "licence": "Not stated on the pages read. The handbook asks to be cited in this form",
+      "usedFor": "Wilson's interval for a proportion, the exact binomial limits, and the classical limits for a rate of events over time, including the limit when none were seen",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nist_handbook-7-2-4-1-confidence-intervals.html",
+          "pending": true
+        },
+        {
+          "file": "nist_handbook-8-4-5-1-constant-repair-rate.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cochrane-handbook",
+      "pre": "J. P. T. Higgins, J. Thomas, J. Chandler, M. Cumpston, T. Li, M. J. Page <i>et al.</i>, Eds.,",
+      "title": "Cochrane Handbook for Systematic Reviews of Interventions",
+      "style": "italic",
+      "post": "Cochrane. Chapter 6, “Choosing effect measures and computing estimates of effect” (version 6.5, last updated Aug. 2023), section 6.4.1; chapter 15, “Interpreting results and drawing conclusions” (version 6.5.1, last updated Nov. 2026), section 15.4.",
+      "url": "https://www.cochrane.org/authors/handbooks-and-manuals/handbook",
+      "licence": "Copyright The Cochrane Collaboration; free to read. No text or image is reproduced",
+      "usedFor": "Risk and odds and how to turn one into the other, the risk ratio, the risk difference, the number needed to treat, and the new risk from an odds ratio",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "cochrane_handbook-chapter-06.html",
+          "pending": true
+        },
+        {
+          "file": "cochrane_handbook-chapter-15.html",
+          "pending": true
+        }
+      ]
+    }
+  ]
+}

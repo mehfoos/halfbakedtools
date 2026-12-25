@@ -1,0 +1,38 @@
+---
+// The finder, then examples, traps and the full list. Everything but the finder is plain links made at build time.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import "../web/odds.css";
+import { CALCULATORS, EXAMPLES, GROUPS, TRAPS, exampleById } from "../web/content.ts";
+import { calcHref } from "../web/links.ts";
+const hrefOf = (id: string) => { const e = exampleById(id); return calcHref(e.calculator, e.state); };
+const groups = GROUPS.map((g) => ({ title: g.title, examples: g.calculators.flatMap((id) => EXAMPLES.filter((e) => e.calculator === id)) }));
+---
+<ToolLayout slug="what-are-the-odds" page="index">
+  <div class="odds">
+    <h1>What are the odds?</h1>
+    <p class="lede measure">Answer two or three questions about your problem. You'll get the calculation that fits it, a calculator for it, and what it takes for granted.</p>
+    <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
+    <div id="finder" class="finder"></div>
+
+    <h2>Or start from an example</h2>
+    {groups.map((g) => (
+      <section><h3>{g.title}</h3><ul class="examples">{g.examples.map((e) => <li><a class="button" href={hrefOf(e.id)}>{e.title}</a></li>)}</ul></section>
+    ))}
+
+    <h2>Common traps</h2>
+    <ul class="traps">
+      {TRAPS.map((t) => <li><h3>{t.title}</h3><p>{t.text}</p><p><a href={hrefOf(t.example)} aria-label={`See it with numbers: ${t.title}`}>See it with numbers</a></p></li>)}
+    </ul>
+
+    <details>
+      <summary>Every calculator, side by side</summary>
+      <div class="details-body"><ul class="all">
+        {CALCULATORS.map((c) => <li><a href={calcHref(c.id)}><b>{c.name}</b></a> <span class="muted sans">Also called {c.also}</span><br />{c.what}</li>)}
+      </ul></div>
+    </details>
+  </div>
+  <script>
+    import { startFinder } from "../web/main.ts";
+    startFinder(document.getElementById("finder")!);
+  </script>
+</ToolLayout>

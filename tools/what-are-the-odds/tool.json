@@ -1,0 +1,15 @@
+{
+  "slug": "what-are-the-odds",
+  "name": "What are the odds?",
+  "summary": "Answer two or three plain questions about a chance you want to work out, and get the calculation that fits, a calculator for it, what it assumes and when it would mislead you. Fifteen calculators, from a test result that can be wrong to streaks, coincidences and risk headlines. Under development.",
+  "tagline": "Under development: find the right probability calculation, then do it.",
+  "order": 4,
+  "topic": "Science and engineering",
+  "status": "alpha",
+  "added": "2026-12-25",
+  "pages": [
+    { "page": "index", "label": "Find a method" },
+    { "page": "[id]", "label": "Calculator", "nav": false },
+    { "page": "methods", "label": "Methods and sources" }
+  ]
+}

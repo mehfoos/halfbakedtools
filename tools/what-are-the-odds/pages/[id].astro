@@ -1,0 +1,24 @@
+---
+// One calculator's page. The title and opening line are made at build time; main.ts builds the rest in the browser.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import "../web/odds.css";
+import { CALCULATORS, calculatorText } from "../web/content.ts";
+import { indexHref } from "../web/links.ts";
+import { REGISTRY } from "../web/registry.ts";
+export const getStaticPaths = () => CALCULATORS.map((c) => ({ params: { id: c.id } }));
+const c = calculatorText(Astro.params.id!);
+const built = !!REGISTRY[c.id];
+---
+<ToolLayout slug="what-are-the-odds" page="calculator" title={c.name} description={c.what}>
+  <div class="odds">
+    <p class="sans back"><a href={indexHref}>‹ Find a method</a></p>
+    <h1>{c.name}</h1>
+    <p class="lede measure">{c.lede}</p>
+    <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
+    <div id="calculator" data-calculator={c.id}>{!built && <p class="notice info">This calculator is being built.</p>}</div>
+  </div>
+  <script>
+    import { startCalculator } from "../web/main.ts";
+    startCalculator(document.getElementById("calculator")!);
+  </script>
+</ToolLayout>
