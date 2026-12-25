@@ -417,7 +417,7 @@ export const PLASMA: Entry[] = [
     symbols: {
       ln_Lambda: { q: "coulomb-logarithm", meaning: "Coulomb logarithm, ln Λ" },
       b_max: { q: "length", meaning: "largest distance at which two particles still feel each other. The source takes the Debye length", min: 0, exclusiveMin: true },
-      b_min: { q: "length", meaning: "smallest distance that counts. The source takes the closest approach for a turn of 90°, or the de Broglie wavelength if that is larger", min: 0, exclusiveMin: true },
+      b_min: { q: "length", meaning: "smallest distance that counts. The source takes the impact parameter for a turn of 90°, or the de Broglie wavelength if that is larger", min: 0, exclusiveMin: true },
     },
     constants: [],
     assumptions: ["The particles fly along almost straight lines.", "The result is not smaller than about 2. Below that the method is too rough, the source says."],
@@ -436,13 +436,13 @@ export const PLASMA: Entry[] = [
     statement: "The area that a charged particle must hit around another one to be turned aside by a large angle.",
     symbols: {
       sigma: { q: "cross-section", meaning: "cross section for a large turn", min: 0 },
-      rho_perp: { q: "length", meaning: "distance of closest approach for a collision that turns the particle by 90°", min: 0 },
+      rho_perp: { q: "length", meaning: "impact parameter for a turn of 90°: how far off centre the particle was heading, before the collision, to be turned by 90°", min: 0 },
     },
     constants: [],
     assumptions: ["The turn is large. The source warns that the formula may be wrong for small angles."],
     from: [],
     example: {
-      title: "Cross section for a closest approach of 7 × 10⁻¹⁰ m", where: "documentation of plasmapy.formulary.collisions.coulomb, Coulomb_cross_section, Examples",
+      title: "Cross section for an impact parameter of 7 × 10⁻¹⁰ m", where: "documentation of plasmapy.formulary.collisions.coulomb, Coulomb_cross_section, Examples",
       given: { rho_perp: [7e-10, "m"] }, find: "sigma", answer: [6.157e-18, "m^2"], sig: 3,
     },
     checks: { reread: REREAD_3 },

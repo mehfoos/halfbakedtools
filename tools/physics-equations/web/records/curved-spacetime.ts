@@ -48,6 +48,10 @@ const G_MARGINAL = { ...BLACK_HOLES, section: `${G_KERR_ORBITS}, "Marginally bou
 const G_THERMO = "Chapter \"Evolution and thermodynamics of black holes\"";
 const G_IRREDUCIBLE = { ...BLACK_HOLES, section: `${G_THERMO}, "Irreversibily in the evolution of an accreting black hole"` };
 const G_HAWKING = { ...BLACK_HOLES, section: `${G_THERMO}, "The phenomenon of Hawking radiation"` };
+const UNSEEN = {
+  text: "This is a prediction. Nobody has observed this radiation from a black hole directly. A black hole as heavy as a star would be far colder than the cosmic microwave background.",
+  refs: [{ ref: "eslamzadeh-tunnelling", where: "abstract, December 2025" }, { ref: "carlip-thermodynamics", where: "section 1 and section 2.4" }],
+};
 const G_EVAPORATION = { ...BLACK_HOLES, section: `${G_THERMO}, "Black hole evaporation"` };
 
 // Quarles's lecture notes on cosmology, chapter 17.
@@ -1018,6 +1022,7 @@ export const CURVED_SPACETIME: Entry[] = [
     subject: "relativity", topic: "general-relativity", level: 2,
     formula: "T_H = hbar*c^3/(8*pi*G*M*k_B)",
     statement: "Quantum physics says that a black hole glows very faintly, like a body with this temperature. For the mass of the Sun it is far colder than empty space today. The smaller the hole, the hotter it is.",
+    observed: UNSEEN,
     symbols: { T_H: { q: "temperature", meaning: "temperature of the radiation, as measured very far away", min: 0 }, M: M_HOLE },
     constants: ["hbar", "c", "G", "k_B"],
     assumptions: ["The black hole does not turn and has no charge.", "Gravity itself is treated as in Einstein's theory, without quantum effects. Only the matter follows quantum physics."],
@@ -1035,6 +1040,7 @@ export const CURVED_SPACETIME: Entry[] = [
     subject: "relativity", topic: "general-relativity", level: 3,
     formula: "T_H = (hbar*c^3/(8*pi*G*M*k_B))*(2/(1 + (1 - a_star^2)^(-1/2)))",
     statement: "Spin makes a black hole colder. At the limit of spin its temperature is zero, and it no longer glows at all.",
+    observed: UNSEEN,
     symbols: {
       T_H: { q: "temperature", meaning: "temperature of the radiation, as measured very far away", min: 0 },
       M: M_HOLE, a_star: { ...SPIN, exclusiveMax: true },
@@ -1051,6 +1057,7 @@ export const CURVED_SPACETIME: Entry[] = [
     subject: "relativity", topic: "general-relativity", level: 3,
     formula: "L = C*hbar*c^6/(G^2*M^2)",
     statement: "The power that a black hole radiates away. It grows as the hole gets lighter, so a small black hole shrinks faster and faster.",
+    observed: UNSEEN,
     symbols: {
       L: { q: "power", meaning: "power of the Hawking radiation, as received very far away", min: 0 },
       C: { q: "evaporation-number", meaning: "pure number, 2.83 × 10⁻⁴ for masses far above 2 × 10¹³ kg. Lighter holes send out more kinds of particles, and then C is larger", min: 0, exclusiveMin: true },
@@ -1072,6 +1079,7 @@ export const CURVED_SPACETIME: Entry[] = [
     subject: "relativity", topic: "general-relativity", level: 2,
     formula: "t_evap = G^2*M_0^3/(3*C*hbar*c^4)",
     statement: "How long a black hole would need to radiate itself away. For the mass of the Sun it is more than 10⁶⁶ years. Only a hole lighter than about 5 × 10¹¹ kg, the mass of a small asteroid, could have gone since the universe began.",
+    observed: UNSEEN,
     symbols: {
       t_evap: { q: "lifetime", meaning: "time until the black hole is gone, for an observer very far away", unit: "y", min: 0 },
       M_0: { ...M_HOLE, meaning: "mass of the black hole at the start" },

@@ -77,6 +77,10 @@ export function secondLine(e: Entry): string {
   const s = e.checks?.second;
   return s ? `${cite(s.ref)}, ${esc(s.where)}` : "";
 }
+/** Whether what the equation says has been observed, where the entry has a word on it. */
+export function observedNote(e: Entry): string {
+  return e.observed ? `<p><b>Not observed so far.</b> ${lowered(e.observed.text)} ${e.observed.refs.map(where).join(" ")}</p>` : "";
+}
 /** How the second source puts the equation differently, and what a book that has only part of it says. */
 export function secondNotes(e: Entry): string {
   const s = e.checks?.second;

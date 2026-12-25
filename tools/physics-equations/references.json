@@ -6359,7 +6359,7 @@
       "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 22.611J, Fall 2003.",
       "url": "https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/",
       "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
-      "usedFor": "Link: collisions in a plasma, magnetic flux frozen into a fluid, and ion sound waves",
+      "usedFor": "Link: collisions in a plasma, magnetic flux frozen into a fluid, and ion sound waves. Also the name of a distance in Coulomb collisions",
       "accessed": "2026-12-25",
       "ownerCopy": [
         {
@@ -6457,6 +6457,61 @@
         {
           "file": "mit-ocw_6-661_ch2new.pdf",
           "sha256": "b53680bfcfef6e84b5a2be6cd6a6f7241ad8558b1463ef09612e8921ad5bce6c"
+        }
+      ]
+    },
+    {
+      "id": "mit-8-334",
+      "pre": "M. Kardar,",
+      "title": "Statistical Mechanics II: Statistical Physics of Fields, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 8.334, Spring 2014.",
+      "url": "https://ocw.mit.edu/courses/8-334-statistical-mechanics-ii-statistical-physics-of-fields-spring-2014/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Link: the critical temperature of a square lattice of spins",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_8-334_lec18.pdf",
+          "sha256": "58ba1f1230b50dc528d841ed0a42e30a4495d760de9cafff09ef8784865c46ce"
+        },
+        {
+          "file": "mit-ocw_8-334_lec19.pdf",
+          "sha256": "17e2fc469485c932fdc165fd9bac698aacb07237ff4b92205f5dd95c971887f3"
+        }
+      ]
+    },
+    {
+      "id": "eslamzadeh-tunnelling",
+      "pre": "S. Eslamzadeh and S. Soroushfar,",
+      "title": "A Brief Review of Quantum Tunneling: Computational Approaches and Experimental Evidence",
+      "style": "italic",
+      "post": "arXiv:2512.06361, version 1, Dec. 6, 2025.",
+      "url": "https://arxiv.org/abs/2512.06361v1",
+      "licence": "arXiv non-exclusive licence to distribute (cited only)",
+      "usedFor": "That Hawking radiation has not been detected directly",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "eslamzadeh_tunnelling_arxiv-2512-06361v1.pdf",
+          "sha256": "404bc8be8f783940022d78a73b8e546b83e08c9236ca6bef6a49af5bad478454"
+        }
+      ]
+    },
+    {
+      "id": "carlip-thermodynamics",
+      "pre": "S. Carlip,",
+      "title": "Black Hole Thermodynamics and Statistical Mechanics",
+      "style": "italic",
+      "post": "arXiv:0807.4520, version 1, Jul. 28, 2008.",
+      "url": "https://arxiv.org/abs/0807.4520v1",
+      "licence": "arXiv non-exclusive licence to distribute (cited only)",
+      "usedFor": "That Hawking radiation has not been observed directly, and how cold a black hole is beside the cosmic microwave background",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "carlip_black-hole-thermodynamics_arxiv-0807-4520v1.pdf",
+          "sha256": "03177696ffbf93fedceb31f0f5fe5acde0332388af51a016d4423be06383f799"
         }
       ]
     }

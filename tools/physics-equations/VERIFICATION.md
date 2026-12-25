@@ -673,3 +673,14 @@ The source's example loads and matches on all 77 of the equation pages looked at
 - **Shot noise stands under definitions and mathematics.** That charge comes in separate lumps and that they cross independently are facts about nature. They stand on the page as conditions, because the formula is a result about any current that meets them (Claude Fable). An entry that says "charge comes in lumps of e" would put it under the measured laws; there is none.
 - **Owner's copies:** all 17 files are filed. The SHA-256 of the 15 from MIT, taken in the owner's browser, begins as that of a separate download of the same address.
 - **Fick's principle** also needs the oxygen in the lungs and the blood to stay the same while it is measured. The source does not say so; it is this tool's reading of its balance.
+
+## Three corrections found on the way (25 Dec 2026)
+
+Found while looking for the sources above. Read and changed by Claude Opus; no physicist has read them. No formula, example or standing changed.
+
+- **Impact parameter, not closest approach** (`coulomb-cross-section`, `coulomb-logarithm`). PlasmaPy calls ρ⊥ "the distance of the closest approach for a 90° Coulomb collision", and its formula is q₁q₂/(4πε₀mv²). MIT 22.611J, chapter 3, equations 3.15 and 3.16, has the same formula and calls it the 90° impact parameter.
+  The closest approach is another distance. Worked out here from the conservation of energy and angular momentum: r = b₉₀ + √(b₉₀² + b²), which for b = b₉₀ is (1 + √2) b₉₀, about 2.41 b₉₀.
+- **Critical temperature of the square lattice.** The link cited Pagano, who quotes the partition function. MIT 8.334 (Kardar), lectures 18 and 19, works it out and finds K = ½ ln(√2 + 1) for K = J/(k_B T), which is this entry's formula. What the link rests on is unchanged.
+- **Hawking radiation has not been observed.** The four pages on it now say so. Eslamzadeh and Soroushfar (December 2025), abstract: no direct detection so far. Carlip (2008), section 1: not yet directly observed; section 2.4: some eight orders of magnitude colder than the cosmic microwave background for a black hole as heavy as a star.
+  Both were read in the files from arXiv.
+- **Owner's copies** of the four sources used here are filed. The SHA-256 taken in the owner's browser matches a separate download of each.

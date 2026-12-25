@@ -76,6 +76,7 @@ export type Entry = {
   expand?: Record<string, { entry: string; rename: Record<string, string> }>; // symbols defined by another entry
   stable?: string; // an algebraically equal form that keeps precision; used only for the arithmetic
   statement: string;
+  observed?: { text: string; refs: { ref: string; where: string }[] }; // whether what it says has been seen in nature, when a reader could think it has
   symbols: Record<string, SymbolUse>;
   constants: string[];
   assumptions: string[];

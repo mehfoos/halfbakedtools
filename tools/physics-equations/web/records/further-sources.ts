@@ -1,6 +1,6 @@
 // The second source of each entry that Simple Nature (second-source.ts) does not confirm: which reference states the same equation
 // (references.json), where, and a note where that source puts it differently. VERIFICATION.md says how "states the same" was judged.
-export type Further = { ref: string; where: string; note?: string };
+export type Further = { ref: string; where: string; note?: string; also?: { ref: string; name: string; text: string } }; // also: a further source that was compared
 export const FURTHER_DATE = "2026-12-22";
 
 /** What the pages call each of these references. */

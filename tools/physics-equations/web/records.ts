@@ -155,7 +155,7 @@ function secondSource(id: string): Checks {
   const list = FURTHER_LISTS.find(([l]) => l[id]);
   if (!list) return {};
   const f = list[0][id], date = list[1];
-  const also = SECOND_PARTLY[id] ? { also: { ...simpleNature, text: SECOND_PARTLY[id] } } : {};
+  const also = f.also ? { also: f.also } : SECOND_PARTLY[id] ? { also: { ...simpleNature, text: SECOND_PARTLY[id] } } : {};
   return { second: { ref: f.ref, name: FURTHER_NAMES[f.ref], where: f.where, date, ...(f.note ? { note: f.note } : {}), ...also } };
 }
 
