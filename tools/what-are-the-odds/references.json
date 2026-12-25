@@ -1,5 +1,5 @@
 {
-  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". Every entry was read on the date in 'accessed'; what was read in each, section by section, is in VERIFICATION.md. Owner's copies are pending: the pages were read from a cloud session, and the copies are saved through the owner's Chrome.",
+  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". Every entry was read on the date in 'accessed'; what was read in each, section by section, is in VERIFICATION.md. The pages were read from a cloud session; the owner's copies were saved through the owner's Chrome the same day. The two textbook zips are filed but stay 'pending' because no checksum was taken of the saved files (VERIFICATION.md).",
   "sources": [
     {
       "id": "openintro",
@@ -48,11 +48,11 @@
       "ownerCopy": [
         {
           "file": "libretexts_grinstead-snell-3-1-permutations.html",
-          "pending": true
+          "sha256": "cecdf56555b72c80337812a7f77879b071849e3122dd18c9c7e796929f04c56f"
         },
         {
           "file": "libretexts_grinstead-snell-4-1-discrete-conditional-probability.html",
-          "pending": true
+          "sha256": "ceb59865b56896081e749ce492cb06c7f58b1435aaa6ed27aaedf3b376412852"
         }
       ]
     },
@@ -69,27 +69,27 @@
       "ownerCopy": [
         {
           "file": "libretexts_siegrist-2-3-probability-measures.html",
-          "pending": true
+          "sha256": "c5c7711a11151cbcd7ffafc6817506206fb6a1e8999a1de77cab12f1956ff1d7"
         },
         {
           "file": "libretexts_siegrist-7-4-bayesian-estimation.html",
-          "pending": true
+          "sha256": "76c0bcaab10a62bb78d1b23c1d3ecd9e72974aaebb21238b4111625de6d27f52"
         },
         {
           "file": "libretexts_siegrist-8-5-bayesian-set-estimation.html",
-          "pending": true
+          "sha256": "59588bd4458cc0d0cd728d6185ece96240a68df97248166172e481ac995185ec"
         },
         {
           "file": "libretexts_siegrist-11-7-beta-bernoulli-process.html",
-          "pending": true
+          "sha256": "61f336781cd33f7dc02616d5caaa17a243975aca418345d095e9a7608b029803"
         },
         {
           "file": "libretexts_siegrist-12-2-hypergeometric-distribution.html",
-          "pending": true
+          "sha256": "fc44ea48e7e1fb80ffcdf62eefb5e42acba4c85db7f3642f7a2234e768de072a"
         },
         {
           "file": "libretexts_siegrist-12-6-birthday-problem.html",
-          "pending": true
+          "sha256": "7c7cbb86e041d96edf087541513b87444b2ce09bfef30e9d94efcfab905213a7"
         }
       ]
     },
@@ -106,7 +106,7 @@
       "ownerCopy": [
         {
           "file": "mit-ocw_18-05-s22_class15-prep.pdf",
-          "pending": true
+          "sha256": "5fff8a868f8ca3371def1da494b454fd56b563bc65088a197e2653f8f28e1293"
         }
       ]
     },
@@ -123,11 +123,11 @@
       "ownerCopy": [
         {
           "file": "nist_handbook-7-2-4-1-confidence-intervals.html",
-          "pending": true
+          "sha256": "81c4ad41b03da0f2cf27d71cf5638b7e8baffc8fbc646fbaed790d9999536a68"
         },
         {
           "file": "nist_handbook-8-4-5-1-constant-repair-rate.html",
-          "pending": true
+          "sha256": "4f3ee4387873f76b54d3cdff3b1e06c21e12587b2776086bc013d0e7d5328218"
         }
       ]
     },
@@ -144,11 +144,11 @@
       "ownerCopy": [
         {
           "file": "cochrane_handbook-chapter-06.html",
-          "pending": true
+          "sha256": "1fcd28630ec53ff48ea4c4dfd229622368a2ce5620cf5c5117dd852ded4b50b8"
         },
         {
           "file": "cochrane_handbook-chapter-15.html",
-          "pending": true
+          "sha256": "4affa006394bc192260db7df602854fc55f9cd6e49901bd147dd68bbeda64fe5"
         }
       ]
     }

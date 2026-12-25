@@ -2,8 +2,8 @@
 
 The tool holds no data: every result is worked out from what the visitor types. What needs checking is (1) that each
 formula is the one its source gives, (2) that the code works each formula out correctly, and (3) that the pages show
-what the code works out. Sources are in `references.json`; all were read on 25 Dec 2026 from a cloud session, so the
-owner's copies are still `pending`.
+what the code works out. Sources are in `references.json`; all were read on 25 Dec 2026 from a cloud session, and the
+owner's copies were saved the same day (last row of the table below).
 
 ## 1. Formulas against sources
 
@@ -35,7 +35,7 @@ owner's copies are still `pending`.
 | Odds and chance, each from the other (`convert`) | Done, same session | Cochrane Handbook 6.4.1.1 (risk = odds/(1 + odds); odds = risk/(1 − risk); odds of 1:10 is a risk of 0.091) | 2026-12-25 |
 | Decimal, fractional and moneyline betting odds; the bookmaker's margin (`convert`) | Not yet checked | No source read. Labelled on the methods page | – |
 | Licences of the sources | As stated in each source (`references.json`) | No text or image from any source is reproduced; formulas are standard and are written out by this site. NIST: no licence statement on the pages read | 2026-12-25 |
-| Owner's copies of the seven sources | Pending | To be saved through the owner's Chrome. The two textbooks were read as source files from their public repositories at the commits named in `references.json`, the rest as web pages or a PDF | – |
+| Owner's copies of the seven sources | Filed (15 files); two without a checksum | Saved through the owner's Chrome. Each filed copy has the size of the file as saved. The 13 pages and PDF have their SHA-256 in `references.json`. The two textbook zips (GitHub, at the commits named there; 33,232,450 and 69,324,573 bytes) stay `pending` in that file because no checksum was taken of the saved files; their sizes equal a separate download of the same commits. Not in the copies: 18 figures in Grinstead and Snell 3.1 and 4.1 and Siegrist 2.3 and 12.6, which stay as links to the live site because its picture server refuses to let a page copy them. The text and formulas are in the copies. The NIST copies keep their formulas but not the formula font | 2026-12-25 |
 
 ## 2. The arithmetic
 

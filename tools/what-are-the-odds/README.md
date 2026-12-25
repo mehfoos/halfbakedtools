@@ -10,12 +10,13 @@ Finds the probability calculation that fits a question, does it, and says what i
 - Checked: every formula read in a source or labelled "Not yet checked" on the methods page; the arithmetic done by three
   separately written programs with no mismatch; 681 page states opened at phone and laptop widths; an independent review by a separate session, which
   found no wrong answer and made 14 findings on wording, examples and display, all acted on (`VERIFICATION.md`).
+- Owner's copies of the seven sources: all 15 files filed on 25 Dec 2026 (`VERIFICATION.md`). The two textbook zips stay `pending` in
+  `references.json` only because they have no checksum.
 - **Next:**
-  1. Owner's copies of the seven sources (all `pending` in `references.json`): save through the owner's Chrome.
-  2. Not yet tested: a screen reader, a real phone, browsers other than Chrome.
-  3. Later rounds, not started: a rough estimate builder (adding up guessed parts), combining measurements. The finder
+  1. Not yet tested: a screen reader, a real phone, browsers other than Chrome.
+  2. Later rounds, not started: a rough estimate builder (adding up guessed parts), combining measurements. The finder
      already says these are not built.
-  4. Gaps the independent review named, for the owner to choose from (none built):
+  3. Gaps the independent review named, for the owner to choose from (none built):
      - Situations: collecting a full set; how unusual one measurement is; the total of several dice; two events that
        overlap, from a table of counts; comparing two counts over time.
      - Flexibility: a chance of "between a and b" times; running more calculators backwards (how long for a 90% chance,
