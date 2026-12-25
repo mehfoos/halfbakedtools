@@ -404,6 +404,10 @@
         {
           "file": "mit-ocw_8-04_lecnotes3.pdf",
           "sha256": "090b5fe2e6808db83defa197410d3b25d6ad2e1fcb9fce7f755933917e50d660"
+        },
+        {
+          "file": "mit-ocw_8-04_lecnotes4.pdf",
+          "sha256": "eb68e4d59ea7d565cb19b61dcbccf1b26fc6b996e356ad42b3e672da1cb68c47"
         }
       ]
     },
@@ -610,6 +614,14 @@
         {
           "file": "mit-ocw_6-763_lecture16.pdf",
           "sha256": "843d904beba3fab1e4fb68e0df046e52c0e5862d3ef68650fe0b8595b1d69a4d"
+        },
+        {
+          "file": "mit-ocw_6-763_lecture11.pdf",
+          "sha256": "8097fe34a2e5ba852363a70107bcfe7f51e48b34cf05952f2048a9de08dd25ad"
+        },
+        {
+          "file": "mit-ocw_6-763_lecture12.pdf",
+          "sha256": "de47428c37e3983d9ba1edb807dfdd8eb7a61e7fe38c94cadfc52c1ebf673bd3"
         }
       ]
     },
@@ -798,6 +810,14 @@
         {
           "file": "tatum_classical-mechanics_section-7-1.pdf",
           "sha256": "ae2d849cd3db3d1f1c6b645698b07702c2e84d8dea57ec1ae0c0b37ad40ea2db"
+        },
+        {
+          "file": "tatum_classical-mechanics_section-11-3.pdf",
+          "sha256": "2e6990f01de08fc3616cd1231477b638b7f206da86ee7b93f92bcc50fca9c8b3"
+        },
+        {
+          "file": "tatum_classical-mechanics_section-20-3.pdf",
+          "sha256": "fdcfe7a213a72c28e022d2ca4552ac48f4e3c0575e381533cd56e9954e19ebff"
         }
       ]
     },
@@ -6311,6 +6331,132 @@
         {
           "file": "oriols-benseny_njp-19-063031.pdf",
           "sha256": "0587eeacaf8edc184b39ff5378dba977146261fe567748252ffea8123e9b6297"
+        }
+      ]
+    },
+    {
+      "id": "mit-16-346",
+      "pre": "R. Battin,",
+      "title": "Astrodynamics, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 16.346, Fall 2008.",
+      "url": "https://ocw.mit.edu/courses/16-346-astrodynamics-fall-2008/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Link: how the bulge of a planet turns the plane and the closest point of an orbit",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_16-346_lec_30.pdf",
+          "sha256": "f669ea73158f522c055cb1159f56d3f412be1620f1d4e5991141495ef2103818"
+        }
+      ]
+    },
+    {
+      "id": "mit-22-611j",
+      "pre": "Massachusetts Institute of Technology,",
+      "title": "Introduction to Plasma Physics I, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 22.611J, Fall 2003.",
+      "url": "https://ocw.mit.edu/courses/22-611j-introduction-to-plasma-physics-i-fall-2003/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Link: collisions in a plasma, magnetic flux frozen into a fluid, and ion sound waves",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_22-611j_chap3.pdf",
+          "sha256": "f5cb97c7c2fd68e8d8bb01fd91706350a744afdfb5ea1f87f08185401b481cd9"
+        },
+        {
+          "file": "mit-ocw_22-611j_chap4.pdf",
+          "sha256": "713c1cdf3c36580f6b3476e7a4b2341ff59b39780775969c94b2050be3ce070c"
+        },
+        {
+          "file": "mit-ocw_22-611j_chap5.pdf",
+          "sha256": "f87c212305063a3ee712f4c62cdc5ae81392c6484fd97e600a75f6dff0ade089"
+        }
+      ]
+    },
+    {
+      "id": "mit-2-24",
+      "pre": "P. D. Sclavounos,",
+      "title": "Ocean Wave Interaction with Ships and Offshore Energy Systems, lecture notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 2.24 (13.022), Spring 2002.",
+      "url": "https://ocw.mit.edu/courses/2-24-ocean-wave-interaction-with-ships-and-offshore-energy-systems-13-022-spring-2002/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Link: the energy of a water wave from the motion of the water under it",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_2-24_lecture4.pdf",
+          "sha256": "e9f7fa639a9eebdae5fa8ff2501e84866a145a04b29cb2f6c753f49f00c51219"
+        }
+      ]
+    },
+    {
+      "id": "mit-2-016",
+      "pre": "A. H. Techet,",
+      "title": "Hydrodynamics, course handouts",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 2.016 (13.012), Fall 2005.",
+      "url": "https://ocw.mit.edu/courses/2-016-hydrodynamics-13-012-fall-2005/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Link: the added mass of a sphere, and the pressure in a flow that changes with time",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_2-016_add_mass_sphere.pdf",
+          "sha256": "d911d4a69804a539bfaa032479e741aaa293ff22042b7bcc9cd301ce5a68d607"
+        },
+        {
+          "file": "mit-ocw_2-016_unsteady_bernoul.pdf",
+          "sha256": "073d65ebbe52169c3befd5bea7705794182bb591f78f7c585c9885b0550be866"
+        },
+        {
+          "file": "mit-ocw_2-016_2005reading7.pdf",
+          "sha256": "d0f6bc6a79caf5b4754fa8ede635e15dbd88f92c649b754508878972e8ec63fa"
+        }
+      ]
+    },
+    {
+      "id": "mit-hst-542j",
+      "pre": "R. G. Mark and J. Venegas,",
+      "title": "Quantitative Physiology: Organ Transport Systems, course notes and problem set solutions",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course HST.542J, Spring 2004.",
+      "url": "https://ocw.mit.edu/courses/hst-542j-quantitative-physiology-organ-transport-systems-spring-2004/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Link: laplace's law for a hollow sphere, the stress in the wall of the heart, and the Fick principle",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_hst-542j_cardio_mech.pdf",
+          "sha256": "864693b1b5fbd28055dfc8fbc8cd6616789be350ee4fc5b6be07e911df6d26b6"
+        },
+        {
+          "file": "mit-ocw_hst-542j_ps2_solutions.pdf",
+          "sha256": "61d706969852f9029b4f14abdf50e60987d2948d288018f800c48b835b1d0534"
+        },
+        {
+          "file": "mit-ocw_hst-542j_ps1_solutions.pdf",
+          "sha256": "6719307891cf17ccc121d278dc420ab8cd787de77513703c2dd5e2599bd2029e"
+        }
+      ]
+    },
+    {
+      "id": "mit-6-661",
+      "pre": "D. H. Staelin,",
+      "title": "Receivers, Antennas, and Signals, course notes",
+      "style": "italic",
+      "post": "Cambridge, MA, USA: MIT OpenCourseWare, course 6.661, Spring 2003.",
+      "url": "https://ocw.mit.edu/courses/6-661-receivers-antennas-and-signals-spring-2003/",
+      "licence": "CC BY-NC-SA 4.0 (MIT OpenCourseWare terms, https://ocw.mit.edu/pages/privacy-and-terms-of-use/)",
+      "usedFor": "Link: shot noise from electrons that arrive independently",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_6-661_ch2new.pdf",
+          "sha256": "b53680bfcfef6e84b5a2be6cd6a6f7241ad8558b1463ef09612e8921ad5bce6c"
         }
       ]
     }

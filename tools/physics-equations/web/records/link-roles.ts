@@ -584,7 +584,7 @@ export const LINK_ROLES: Record<string, { quantity?: string[]; context?: string[
   "breit-wigner-capture": { quantity: ["decay-width"] },
   "yukawa-potential": { context: ["exchange-particle-range"] },
   "mandelstam-sum": { quantity: ["invariant-mass-two-particles"] },
-  "klein-gordon-equation": { context: ["energy-momentum-relation", "schrodinger-equation-time-dependent"] },
+  "klein-gordon-equation": { context: ["schrodinger-equation-time-dependent"] },
   "dirac-equation": { context: ["energy-momentum-relation"] },
   "dirac-hydrogen-levels": { quantity: ["fine-structure-constant"], context: ["rest-energy"] },
   "atom-density": { quantity: ["density"] },

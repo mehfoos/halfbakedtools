@@ -259,7 +259,7 @@ export const BODY: Entry[] = [
       r: { q: "distance", meaning: "radius of the sphere", unit: "cm", min: 0 },
     },
     constants: [],
-    assumptions: ["The wall is thin and the shape is a sphere."],
+    assumptions: ["The wall is thin and the shape is a sphere.", "The sphere is at rest."],
     from: [],
     derivation: "The source states the law without deriving it. It uses the same formula for the tension in the wall of a ventricle of the heart.",
     source: barlow("Laws and Equations, Respiratory Laws"),

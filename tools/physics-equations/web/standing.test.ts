@@ -45,7 +45,7 @@ test("no entry stands better than anything it rests on", () => {
   }
   const n = (s: string): number => [...STANDING.values()].filter((x) => x === s).length;
   assert.equal(n("foundation"), 12);
-  assert.equal(n("principle"), 4);
+  assert.equal(n("principle"), 6);
 });
 
 test("on the map each entry stands under one of its own kind, and each kind has a mark of its own", () => {

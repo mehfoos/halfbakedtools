@@ -935,7 +935,7 @@ export const RANDOM_MOTION: Entry[] = [
       Delta_f: { q: "frequency", meaning: "width of the range of frequencies in which the noise is measured", min: 0 },
     },
     constants: [],
-    assumptions: ["The charges cross a barrier, as in a junction between two semiconductors. An ordinary resistor has no shot noise.", "The noise has the same strength at all frequencies in the range."],
+    assumptions: ["The charges cross a barrier, as in a junction between two semiconductors. An ordinary resistor has no shot noise.", "The charges cross independently of each other. In a vacuum tube with a high current they do not: the electrons pile up on the way and smooth the flow.", "The noise has the same strength at all frequencies in the range."],
     from: [],
     derivation: "The source gives the squared noise current for a small range of frequencies, d⟨i²⟩ = 2qI df. Because the noise is the same at all frequencies, the total for the range Δf is 2qIΔf, and the formula here is its square root.",
     checks: { reread: REREAD_3 },

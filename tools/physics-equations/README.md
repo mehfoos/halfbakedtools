@@ -4,7 +4,7 @@ Physics equations with the meaning of every symbol, the conditions each holds un
 a calculator that finds any symbol, and a graph; and a map of how they connect. Built from the fundamentals outward.
 Pure mathematics is left out.
 
-## Status and next (24 Dec 2026)
+## Status and next (25 Dec 2026)
 
 - **Tables of measured values, 24 Dec 2026:** a "Tables" section (23 pages, 2,420 rows), 18 shapes as small calculators, and "Look up in a table…" in the calculators' list of common values.
   How they were made and checked: the methods page, `DECISIONS.md` and `VERIFICATION.md`. **Next:** an open source for the
@@ -12,7 +12,11 @@ Pure mathematics is left out.
 - **Links, roles and labels, live since 25 Dec 2026, on the owner's OK of the fourth preview.** Newton's second law stays under quantum mechanics: two papers show the step for a body of many particles, within limits that its page gives. Owner's questions: are the equations that no foundation leads to really independent, and are the 12 foundations, the
   links and the hierarchy right? Every link was read (Claude Fable) and has a role; an equation counts as "from the foundations" only if everything it rests on is. 731 of 1,676 are (12 + 719); 121 are or rest on a starting principle, 242 on a measured
   law, 71 on a model, 473 are definitions or mathematics, 38 are not connected yet. The rule: `web/foundations.ts`. The numbers of 24 Dec (1,008, then 1,112) counted one chain of links as enough.
-  **Next:** a source for 17 links (`records/further-links.ts`, those without `ref`); the sources of the 3 models marked `partRead`.
+  Those are the numbers of that day; the next point has today's.
+- **Sources for the links that had none, and two more starting principles, 25 Dec 2026** (owner's choice; live since that day, on the owner's OK of the preview). 14 links got the source they lacked, 14 were added, and two of flux freezing were replaced. De Broglie's relations (under `de-broglie-frequency`) and the Dirac equation
+  are starting principles, so there are six. 23 equations are connected that were not: 739 from the foundations (12 + 727), 132 on a starting principle (6 + 126), 245 on a measured law, 71 on a model, 474 definitions and mathematics, 15 not connected.
+  **Next:** the 15 (what each lacks is in `NOT_CONNECTED`, `records/standings.ts`): three have a source with one named hole (Breit-Wigner, Bethe, Thomson's relation), six need a source read word for word (Hertz contact, whose link is the one still without `ref`, the Korteweg-de Vries equation and its soliton,
+  Eyring, the mass law, the flux through a membrane), one has none (the magnetisation of the square lattice), five are outside the set (Hawking radiation, the strong coupling). Also: the sources of the 3 models marked `partRead`.
   The saved copy of Mitofsky lacks its five figures, which the site did not let the browser copy. Seen on the way: `internal-wave-dispersion` says the same as `internal-inertia-gravity-waves`, and `vis-viva-equation` is really the orbital energy.
 - **Redesign, agreed by the owner on 24 Dec 2026** (`DECISIONS.md`), in five steps, each shown as a rendered preview before it goes live:
   1. Equation page: conditions, then the calculator with one row per symbol, graph, drawing, connections (five first, the rest grouped by topic), then dimensions, sources and

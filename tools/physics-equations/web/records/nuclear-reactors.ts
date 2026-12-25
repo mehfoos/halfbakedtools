@@ -526,7 +526,7 @@ export const NUCLEAR_REACTORS: Entry[] = [
     constants: ["hbar", "c"],
     assumptions: ["The particle is free: no force acts on it.", "The particle has spin ½, as an electron does.", "Written for motion along one line. In space there are three tables α, one for each direction, and the slopes in all three directions are added up."],
     from: [{ id: "energy-momentum-relation", how: "The equation is built so that applying it twice gives the relativistic relation between energy and momentum. Plain numbers cannot do this, but tables of numbers can." }],
-    derivation: "Unlike the Klein-Gordon equation it contains only the first rate of change with time, as the Schrödinger equation does, so |ψ|² can be read as a probability.",
+    derivation: "Unlike the Klein-Gordon equation it contains only the first rate of change with time, as the Schrödinger equation does, so |ψ|² can be read as a probability. This reading of the equation as the wave of one particle does not hold up in the end. Its solutions of negative energy call for a theory of many particles, quantum field theory.",
     solved: [{ entry: "dirac-hydrogen-levels", when: "The electron is held by the electric pull of a proton." }],
     source: { ...SEAGO_QT, section: "Chapter \"Dirac Equation\", \"The Form of the Equation\"", eq: "not numbered" },
     checks: { reread: REREAD_4 },

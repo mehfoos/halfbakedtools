@@ -37,7 +37,7 @@ test("every further link names two entries and a reason, once, says where it was
     assert.ok(E[l.id] && E[l.of] && l.id !== l.of, name);
     assert.match(l.how, /^\S.*\.$/, `${name}: the reason is a sentence`);
     assert.equal(!!l.ref, !!l.where, `${name}: a source and a place, or neither`);
-    if (l.ref) assert.ok(R[l.ref], `${name}: source`);
+    if (l.ref) assert.ok(R[l.ref] && (!l.second || (R[l.second.ref] && l.second.where && /\.$/.test(l.second.says))), `${name}: source`);
     assert.equal(F.links(l.id).filter((x) => x.id === l.of).length, 1, `${name}: named twice`);
   }
 });

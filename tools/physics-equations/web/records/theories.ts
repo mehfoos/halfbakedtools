@@ -2,7 +2,7 @@
 // foundations is this tool's own choice, explained on the methods page; each theory has a source that shows its equations at or
 // near the start of the theory, and `says` tells how. Data only: pages and maps read it through web/foundations.ts.
 //
-// PRINCIPLES holds four laws that whole fields take as given although deeper physics limits or explains them. They are starting points
+// PRINCIPLES holds six laws that whole fields take as given although deeper physics limits or explains them. They are starting points
 // too, but not foundations: they are named, drawn and counted apart.
 
 export type Theory = {
@@ -74,7 +74,7 @@ export const THEORIES: Theory[] = [
 export type Principle = { id: string; short: string; text: string; sources: { ref: string; where: string }[] };
 export const PRINCIPLES: { id: string; name: string; summary: string; equations: Principle[] } = {
   id: "starting-principles", name: "Starting principles",
-  summary: "Conservation of energy, conservation of mass, the rule for identical particles and the spin of a particle. The sources take them as given, and much of the physics of heat, of flow and of atoms starts from them. They are not foundations here, because deeper physics explains them, and shows that the second is not exact.",
+  summary: "Conservation of energy, conservation of mass, the rule for identical particles, the spin of a particle, de Broglie's relations for matter waves and the Dirac equation. The sources take them as given, and much of the physics of heat, of flow, of atoms and of fast particles starts from them. They are not foundations here, because deeper physics explains or limits them, and shows that conservation of mass is not exact.",
   equations: [
     {
       id: "first-law-of-thermodynamics", short: "conservation of energy",
@@ -93,8 +93,18 @@ export const PRINCIPLES: { id: string; name: string; summary: string; equations:
     },
     {
       id: "spin-angular-momentum", short: "spin",
-      text: "A particle has an angular momentum of its own, with a size fixed by its kind: half a unit for an electron. It was found in the fine lines of spectra, and the sources take it as given: one states the rule as something that has been found, another takes spin as a property that obeys the rules of angular momentum. Schrödinger's equation as used here has no spin in it. Dirac's equation, which joins quantum mechanics to special relativity, has the spin of the electron built in and explains it. That equation is not connected to the foundations of this set.",
+      text: "A particle has an angular momentum of its own, with a size fixed by its kind: half a unit for an electron. It was found in the fine lines of spectra, and the sources take it as given: one states the rule as something that has been found, another takes spin as a property that obeys the rules of angular momentum. Schrödinger's equation as used here has no spin in it. Dirac's equation, which joins quantum mechanics to special relativity, has the spin of the electron built in and explains it. That equation is a starting principle of this set too.",
       sources: [{ ref: "openstax-up3", where: "section 8.3, first two paragraphs" }, { ref: "seago-pqm", where: "part \"Angular Momentum and Spin\", \"Spin\"" }, { ref: "seago-qt", where: "chapter \"Dirac Equation\", \"Rest Frame Solutions\", \"Spin\"" }],
+    },
+    {
+      id: "de-broglie-frequency", short: "de Broglie's relations",
+      text: "De Broglie proposed that every particle has a wave, with a frequency set by its energy, E = hf, and a wavelength set by its momentum, λ = h/p. Here E is the full energy of relativity, and the relations are meant for a particle at any speed. The sources call this a hypothesis or a postulate. One shows that special relativity suggests it: energy and momentum change together from one observer to another in the same way as frequency and wave number do, so if the relations hold for one observer they hold for all. That makes them consistent, not proven. They are not a foundation here. For a slow particle Schrödinger's equation already gives λ = h/p, and that entry stays under the foundations. The relations for any speed belong to relativistic quantum theory, which is not in this set.",
+      sources: [{ ref: "openstax-up3", where: "section 6.5, \"De Broglie's Matter Waves\"" }, { ref: "mit-8-04", where: "lecture notes 4, equations 1.14 to 1.21" }],
+    },
+    {
+      id: "dirac-equation", short: "the Dirac equation",
+      text: "Dirac looked for an equation for the electron that is of first order in time, like Schrödinger's, and whose solutions all obey the relation between energy and momentum of special relativity. The sources say that he posited the equation to meet these demands. None derives it from the foundations of this set. For a slow particle it gives Schrödinger's equation back, and it has the spin of the electron built in. It is not a foundation here, because read as the equation of one particle it does not hold up: it has solutions of negative energy, and one source concludes from them that quantum field theory is needed. That theory is not in this set.",
+      sources: [{ ref: "seago-qt", where: "chapter \"Dirac Equation\", sections \"The Form of the Equation\" and \"Interpretation of Negative Energy Solutions\"" }, { ref: "mit-8-06", where: "chapter 2, section 2.3" }, { ref: "tissino-tp", where: "file mar23, \"Historical derivation of the Dirac equation\"" }],
     },
   ],
 };

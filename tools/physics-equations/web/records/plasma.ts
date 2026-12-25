@@ -232,7 +232,7 @@ export const PLASMA: Entry[] = [
       m_i: { q: "mass", meaning: "mass of an ion", min: 0, exclusiveMin: true, unit: "u" },
     },
     constants: ["k_B"],
-    assumptions: ["The wave is much longer than the Debye length. Shorter waves are slower.", "The speed comes out much smaller than the speed of light."],
+    assumptions: ["The wave is much longer than the Debye length. Shorter waves are slower.", "The speed comes out much smaller than the speed of light.", "The ions are much cooler than the electrons. If they are not, the wave dies out quickly."],
     from: [{ id: "sound-speed-gas", how: "It has the same form: the root of a pressure over the density. Here two gases push, and the ions carry almost all of the mass." }],
     derivation: "The source states the formula without deriving it. It also has a factor for short waves, 1 + k²λ_D². We leave it out: worked out by hand, it belongs under the pressure of the electrons only, and the source puts it under both.",
     checks: { reread: REREAD_3 },
@@ -319,7 +319,7 @@ export const PLASMA: Entry[] = [
       t: { q: "time", meaning: "time" },
     },
     constants: [],
-    assumptions: ["The magnetic Reynolds number is very large, so that the magnetic diffusivity can be taken as zero."],
+    assumptions: ["The magnetic Reynolds number is very large, so that the magnetic diffusivity can be taken as zero. This is a fluid that conducts perfectly, without resistance.", "The patch moves with the fluid."],
     from: [
       { id: "magnetic-reynolds-number", how: "When it is large, the term that lets the field slip through the fluid can be dropped." },
       { id: "magnetic-flux", how: "The flux through the patch is the integral of the field over its area. Its rate of change counts both the changing field and the moving edge, and the two cancel." },
@@ -461,7 +461,7 @@ export const PLASMA: Entry[] = [
       ln_Lambda: { q: "coulomb-logarithm", meaning: "Coulomb logarithm, ln Λ", min: 0 },
     },
     constants: [],
-    assumptions: ["One speed is typical of all the particles."],
+    assumptions: ["One speed is typical of all the particles.", "The charges that are hit are much heavier than the moving particle, as for electrons on ions. For like particles the rate at which momentum is lost is half of this."],
     from: [
       { id: "coulomb-cross-section", how: "It gives the area that a particle must hit to be turned by a large angle." },
       { id: "coulomb-logarithm", how: "It corrects for the many collisions that turn the particle by a small angle only." },

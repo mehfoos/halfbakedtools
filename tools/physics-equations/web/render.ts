@@ -102,7 +102,7 @@ const casesOf = (id: string): SpecialCase[] => SPECIAL_CASES.filter((c) => c.id 
 /** What a link does for an entry; a foundation's own book links are all context, because it is where this set starts. */
 const roleOf = (id: string, p: string): Role => (REST.level(id) === 0 ? "context" : REST.links(id).find((l) => l.id === p)?.role ?? "context");
 const furtherOf = (id: string): FurtherLink[] => FURTHER_LINKS.filter((l) => l.id === id);
-const furtherSource = (l: FurtherLink): string => (l.ref ? where({ ref: l.ref, where: l.where! }) : `<span class="pe-pill pe-pill-warn">No source read yet</span>`);
+const furtherSource = (l: FurtherLink): string => (l.ref ? where({ ref: l.ref, where: l.where! }) + (l.second ? ` ${lowered(l.second.says)} ${where(l.second)}` : "") : `<span class="pe-pill pe-pill-warn">No source read yet</span>`);
 /** The lines under the formula that say where an empirical law comes from, and which way a general form and its approximation relate. */
 export function approxNotes(e: Entry): string {
   const out: string[] = [];

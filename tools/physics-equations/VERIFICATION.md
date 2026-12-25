@@ -657,3 +657,19 @@ The source's example loads and matches on all 77 of the equation pages looked at
 - **Limits.** Roles are judgements: another reader may call a premise a quantity. Where a model or a measured law has no source on its page, that is this tool's own judgement.
 - **Tests:** `web/standing.test.ts` and `web/foundations.test.ts`: the rule on small sets worked out by hand; the links have no loop and name entries, reasons and sources; every role belongs to a link; no entry is in two lists; none stands better than what it rests on;
   only foundations and principles are on the inmost ring of the map.
+
+## Sources for the links that had none, and two more starting principles (25 Dec 2026)
+
+- **Who.** Four helpers (Claude Opus) looked for passages. Claude Fable read the main ones again in the source, judged what follows from what and wrote the wording. Claude Opus built it and compared a sample with the source files: the rate of collisions (3.75), ideal Ohm's law and the frozen flux (4.151 to 4.157),
+  the speed of ion sound (5.125 to 5.127), the turning of an orbit, the wall of the heart and shot noise (2.1.36). **No physicist has read any of it.**
+- **Counts.** The build gives the same standings as the reading's own program: 739 from the foundations (12 + 727), 132 with a starting principle (6 + 126), 245 with a measured law, 71 with a model, 474 definitions and mathematics, 15 not connected yet. 23 entries moved and no other.
+- **How read.** All in the downloaded files, except Tatum's two sections, which were read in the owner's browser. Lecture 4 of MIT 2.24 is handwritten and was read from the images of its pages by a helper only.
+- **Algebra done here, not in the source.** The turning of an orbit by a planet's bulge: MIT 16.346 sets the last differentiation as a problem. Done by hand twice, it gives this set's two formulas, sign included. Ion sound: the source's last line is for ions with one charge; the factor Z follows from the line before.
+  The clamped bar: the source's roots 1.875, 4.694, 7.855 and 10.996 were turned into this set's 1.1937, 2.9884, 5.0005 and 7. The source has a rectangular bar only.
+- **Slips in sources.** Tatum's equation 20.3.3 prints η³ for ηr³; its result is right. Englebert's chapter 4 has wrong signs in the middle lines on the reflected wave; the printed result is right. The solutions of MIT HST.542J print "O2" where the oxygen uptake is meant; the numbers confirm the reading.
+- **Weak spots.** Two of the links (the hollow sphere, Fick's principle) rest on answer keys of a course, not on a textbook. MIT 6.661 works out one shape of pulse and says, without showing it, that any shape gives the same. The author of the source on detailed balance says that equal rates are "often the case but not always". For detailed balance, the collision frequency and the reflection of sound
+  no second source was read.
+- **Two texts changed with the links:** the collision frequency in a plasma holds as written only for hitting much heavier particles, and the note on the Dirac equation now says that reading |ψ|² as the chance for one particle does not hold up in the end.
+- **Shot noise stands under definitions and mathematics.** That charge comes in separate lumps and that they cross independently are facts about nature. They stand on the page as conditions, because the formula is a result about any current that meets them (Claude Fable). An entry that says "charge comes in lumps of e" would put it under the measured laws; there is none.
+- **Owner's copies:** all 17 files are filed. The SHA-256 of the 15 from MIT, taken in the owner's browser, begins as that of a separate download of the same address.
+- **Fick's principle** also needs the oxygen in the lungs and the blood to stay the same while it is measured. The source does not say so; it is this tool's reading of its balance.
