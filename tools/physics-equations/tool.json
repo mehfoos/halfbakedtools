@@ -3,7 +3,7 @@
   "name": "Physics equations",
   "summary": "Physics equations with the meaning of every symbol, the conditions each one holds under, what it follows from, its source, and a calculator and graph. Under development: a university course's worth so far, from mechanics to nuclear physics.",
   "tagline": "Under development: physics equations explained, linked, calculated and graphed.",
-  "order": 3,
+  "order": 0,
   "topic": "Science and engineering",
   "status": "alpha",
   "added": "2026-12-21",
