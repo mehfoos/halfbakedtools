@@ -6,7 +6,10 @@ kept apart or not, which forms are better, food, amounts and warnings, and lists
 ## Status and next steps
 
 - **Status:** first version live (26 December 2026), after an independent review and the owner's OK on the preview.
-- **Next:** save the owner's copies (all `pending` in `references.json`).
+- **Owner's copies:** 101 of 107 saved. Six full papers are still `pending`, tried 26 December 2026: `iron-alternate` and
+  `omega3-forms-same` (the publisher's site answered 503, so try again later), `d-magnesium-status`, `d2-d3` and
+  `zinc-forms` (a human check), `d-calcium-older` (the publisher shows only the abstract). PubMed Central has all six,
+  but shows a browser check that the owner would have to pass in Chrome.
 - **Later round:** full papers for the studies read only as abstracts (list in `VERIFICATION.md`), the pairs not yet
   searched, more supplements (iodine, biotin, potassium, probiotics), doses.
 

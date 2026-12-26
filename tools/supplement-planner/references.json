@@ -1,5 +1,5 @@
 {
-  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". 'usedFor' says whether the full paper or only its abstract was read. On the NIH pages most of the text is hidden until you press 'Expand All'. The owner's copies are not saved yet (pending).",
+  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". 'usedFor' says whether the full paper or only its abstract was read. On the NIH pages most of the text is hidden until you press 'Expand All'.",
   "sources": [
     {
       "id": "ods-iron",
@@ -14,7 +14,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_iron.html",
-          "pending": true
+          "sha256": "a3ca21dfde816a8e30c1ab4aedb5c54109d9cfb3b0e89dac65d11267c950e9e0"
         }
       ]
     },
@@ -31,7 +31,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_calcium.html",
-          "pending": true
+          "sha256": "6ab13b5ba02dbd143536641cd628774fcdcf82ee1ce987c167dcba2a3194c33d"
         }
       ]
     },
@@ -48,7 +48,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_zinc.html",
-          "pending": true
+          "sha256": "a74edb6e20ab8cc51164f9b1be082894c2a905d42e91f4448090139a1d04c84a"
         }
       ]
     },
@@ -65,7 +65,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_magnesium.html",
-          "pending": true
+          "sha256": "3cf1c62d8f6fe2637557bc4f4044dbb377a6ce5d43349887592e18e989eac422"
         }
       ]
     },
@@ -82,7 +82,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_copper.html",
-          "pending": true
+          "sha256": "bf054a993b3fc08ab28413c23059fa07678ee1e1d22e3b59f5130ad7f74785ed"
         }
       ]
     },
@@ -99,7 +99,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_selenium.html",
-          "pending": true
+          "sha256": "69881ed11930f51ee8037040d57a4b2bca89782006b79eee7b244f995ac756c0"
         }
       ]
     },
@@ -116,7 +116,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_a.html",
-          "pending": true
+          "sha256": "aed626c45eb72be083992ac9a9e85a36182b9370ef6b70129e035e3dd954c367"
         }
       ]
     },
@@ -133,7 +133,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_b6.html",
-          "pending": true
+          "sha256": "c88675cd6dc8b3fb1e7140abccd3dca3815c6bc1841f21808e90511d907ad08f"
         }
       ]
     },
@@ -150,7 +150,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_b12.html",
-          "pending": true
+          "sha256": "69ffdf4eb1b02cf95c2f32958cb228dbbceefb11a3589158b66d67734e8e536d"
         }
       ]
     },
@@ -167,7 +167,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_folate.html",
-          "pending": true
+          "sha256": "ff551e6066491f85be284c3c24db72f1983c74f64ecf78fc4eb7bd3082a6be5d"
         }
       ]
     },
@@ -184,7 +184,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_c.html",
-          "pending": true
+          "sha256": "b4fc46023b41fd6992ec47a5e5b7c9c675c7894f43b869de25e7899dc7943527"
         }
       ]
     },
@@ -201,7 +201,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_d.html",
-          "pending": true
+          "sha256": "5a8d6406687ce7bbe261e36b54204d5fde5b231362f59c8ac998951e773ad2f2"
         }
       ]
     },
@@ -218,7 +218,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_e.html",
-          "pending": true
+          "sha256": "f26bb776367cd8d1f3f8d7f78f21fc70f577066a7c774229b3635a41881399ee"
         }
       ]
     },
@@ -235,7 +235,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_k.html",
-          "pending": true
+          "sha256": "e467c007b799a4fa8b57dfbac5e70ae512095c2d17d4eb50db392849ec1806da"
         }
       ]
     },
@@ -252,7 +252,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_omega3.html",
-          "pending": true
+          "sha256": "7feba0715a0562cea699f12721ece4ab90a01b9869afb6ebc9c4bd629bddeec7"
         }
       ]
     },
@@ -269,7 +269,7 @@
       "ownerCopy": [
         {
           "file": "nih-ods_multi.html",
-          "pending": true
+          "sha256": "fa4bea72b20d4bc5bf7094f6033590bfe6b660172d3f3e6bff617bc21bc7dec3"
         }
       ]
     },
@@ -286,7 +286,7 @@
       "ownerCopy": [
         {
           "file": "nhs_vitamin-a.html",
-          "pending": true
+          "sha256": "0a0dcf8048c3968db7894cb722118908ae99648840e200689903fc826592b9b7"
         }
       ]
     },
@@ -303,7 +303,7 @@
       "ownerCopy": [
         {
           "file": "nhs_vitamin-b.html",
-          "pending": true
+          "sha256": "8039b8a7367d0800b32a75dc2da1bb9426dc8ed6ea2f99043645c4698efb9630"
         }
       ]
     },
@@ -320,7 +320,7 @@
       "ownerCopy": [
         {
           "file": "nhs_vitamin-c.html",
-          "pending": true
+          "sha256": "a61e0788476e8cfbae31e6107aabdd8c09a2bab25717046321c226f711e9aaff"
         }
       ]
     },
@@ -337,7 +337,7 @@
       "ownerCopy": [
         {
           "file": "nhs_vitamin-d.html",
-          "pending": true
+          "sha256": "9b0db92abdb9f1620d4f351706af3c355ac68ccd6eade6cac97947314153789a"
         }
       ]
     },
@@ -354,7 +354,7 @@
       "ownerCopy": [
         {
           "file": "nhs_vitamin-e.html",
-          "pending": true
+          "sha256": "98bf65821a4af1e54df5ce0cc1292954112a41026b2cdbaa2ebb274bc1138b30"
         }
       ]
     },
@@ -371,7 +371,7 @@
       "ownerCopy": [
         {
           "file": "nhs_vitamin-k.html",
-          "pending": true
+          "sha256": "4e1041e1d5e097bf89bc837907e5ebde624d5f61cdd05493a0e27f115745985b"
         }
       ]
     },
@@ -388,7 +388,7 @@
       "ownerCopy": [
         {
           "file": "nhs_calcium.html",
-          "pending": true
+          "sha256": "da8b753fe20c462b17ba9d894f17b35089b494b794a70854f3f83de2e4b2ea66"
         }
       ]
     },
@@ -405,7 +405,7 @@
       "ownerCopy": [
         {
           "file": "nhs_iron.html",
-          "pending": true
+          "sha256": "ef49b501b416d3bfbcb4461556534cf478643e47c82fbd6bfc2c0dac59a6f7e5"
         }
       ]
     },
@@ -422,7 +422,7 @@
       "ownerCopy": [
         {
           "file": "nhs_others.html",
-          "pending": true
+          "sha256": "e339ec7482073cbb22feb490e69c6c8a50a75e5b93ae145048932d1bdb1f02a6"
         }
       ]
     },
@@ -439,7 +439,7 @@
       "ownerCopy": [
         {
           "file": "nhs_pregnancy-vitamins-and-supplements.html",
-          "pending": true
+          "sha256": "70a946b880e3e630e5b3d92c8aec5d2ca0812dc89534f5dda2dc965c55491970"
         }
       ]
     },
@@ -456,7 +456,7 @@
       "ownerCopy": [
         {
           "file": "nhs_haemochromatosis.html",
-          "pending": true
+          "sha256": "63ed8d205d4479fe74a499177a5fc332fd70820b4c91474acb8bbab5c5964981"
         }
       ]
     },
@@ -473,7 +473,7 @@
       "ownerCopy": [
         {
           "file": "nhs_ferrous-sulfate.html",
-          "pending": true
+          "sha256": "1fd258bd671ec0e645e3f02a1f0e3e9bac7b4d3e79c2eafea979f1af73b8b1b5"
         }
       ]
     },
@@ -490,7 +490,7 @@
       "ownerCopy": [
         {
           "file": "nhs_ferrous-fumarate.html",
-          "pending": true
+          "sha256": "05376ccd94d0cbe7d780bc78782a28cf9c3eedd1ab03ca81bfd9d4fed56badc2"
         }
       ]
     },
@@ -507,7 +507,7 @@
       "ownerCopy": [
         {
           "file": "nhs_colecalciferol.html",
-          "pending": true
+          "sha256": "ff6971807242196a345256964ff11d1056142ae8724589cec30e9823acc5ea06"
         }
       ]
     },
@@ -524,7 +524,7 @@
       "ownerCopy": [
         {
           "file": "nhs_folic-acid.html",
-          "pending": true
+          "sha256": "0cdc0c6847782c044611d07af610d2f098fa16f6a20e7a34d057c242c770281f"
         }
       ]
     },
@@ -541,7 +541,7 @@
       "ownerCopy": [
         {
           "file": "nhs_levothyroxine.html",
-          "pending": true
+          "sha256": "685f348dd88cf5143c046e0034e3253e6a18d3904703238dfefbe42fcc374b7a"
         }
       ]
     },
@@ -558,7 +558,7 @@
       "ownerCopy": [
         {
           "file": "nhs_warfarin.html",
-          "pending": true
+          "sha256": "705c31f2b5abda8b2382adb852d1c470b39bc439bcd34bd9c643dcbc9f69160a"
         }
       ]
     },
@@ -575,7 +575,7 @@
       "ownerCopy": [
         {
           "file": "nhs_doxycycline.html",
-          "pending": true
+          "sha256": "ffaad9c2ac81817602b2e41e4bbacd61d9a88f7c6c0d61359fd1c52d386fefba"
         }
       ]
     },
@@ -592,7 +592,7 @@
       "ownerCopy": [
         {
           "file": "nhs_taking-lymecycline-with-other-medicines-and-herbal-supplements.html",
-          "pending": true
+          "sha256": "0acd2690fce5ac55c0a645ac05166bd144f50ecf1d83a77609de4a0678c5d756"
         }
       ]
     },
@@ -609,7 +609,7 @@
       "ownerCopy": [
         {
           "file": "nhs_ciprofloxacin.html",
-          "pending": true
+          "sha256": "11f63d52dc97c4241871b53b26095fa3d0c88e6b58e66c27cae79f32457c814e"
         }
       ]
     },
@@ -626,7 +626,7 @@
       "ownerCopy": [
         {
           "file": "nhs_taking-alendronic-acid-with-other-medicines-and-herbal-supplements.html",
-          "pending": true
+          "sha256": "6afe654f14621c47b6f98b6ca1f685d457a4eb5edbea24c32e18ab774e0aa9f0"
         }
       ]
     },
@@ -643,7 +643,7 @@
       "ownerCopy": [
         {
           "file": "nhs_how-and-when-to-take-alendronic-acid.html",
-          "pending": true
+          "sha256": "7ccb476d2e2d6cf380aec8b3f95a9010257db1dcf389df38446b2c4c2f59418b"
         }
       ]
     },
@@ -660,7 +660,7 @@
       "ownerCopy": [
         {
           "file": "nhs_antacids.html",
-          "pending": true
+          "sha256": "a4ef1d2fd13d41cf430d75ac04d9fbd33f62dc3e804824b1a444c0b4c8b58086"
         }
       ]
     },
@@ -677,7 +677,7 @@
       "ownerCopy": [
         {
           "file": "nhs_taking-gaviscon-with-other-medicines-and-herbal-supplements.html",
-          "pending": true
+          "sha256": "4821aeb2c076f031708a3fb92872fefc942caff455a2dff0f76733a3ebb12c54"
         }
       ]
     },
@@ -694,7 +694,7 @@
       "ownerCopy": [
         {
           "file": "nhs_indapamide.html",
-          "pending": true
+          "sha256": "2912f3bf9e871ec54326ba7075853fdc7f0c16b86ff99cecdbe47983e368ba62"
         }
       ]
     },
@@ -711,7 +711,7 @@
       "ownerCopy": [
         {
           "file": "nhs_calcipotriol.html",
-          "pending": true
+          "sha256": "c4f968bb9c51a9f73a487f3e3caa14e7a5f9af5faa31682785258746813d8f5f"
         }
       ]
     },
@@ -728,7 +728,7 @@
       "ownerCopy": [
         {
           "file": "nhs_taking-bendroflumethiazide-with-other-medicines-and-herbal-remedies.html",
-          "pending": true
+          "sha256": "6b0152cdcdfbd751a68d89a61e59e6b6da637af2506054ba6e007c37387ccd70"
         }
       ]
     },
@@ -745,7 +745,7 @@
       "ownerCopy": [
         {
           "file": "nhs_taking-co-beneldopa-with-other-medicines-and-herbal-supplements.html",
-          "pending": true
+          "sha256": "887c46b0768e0d86ed7c5b4723d8020f43fd4ee54a47bb4906c202cddb2a969f"
         }
       ]
     },
@@ -762,7 +762,7 @@
       "ownerCopy": [
         {
           "file": "nhs_isotretinoin-roaccutane.html",
-          "pending": true
+          "sha256": "56e2fd2e0e8149277e03eb3fbc30040a69893e66d5218fc1f0bb6833c313bf1e"
         }
       ]
     },
@@ -779,7 +779,7 @@
       "ownerCopy": [
         {
           "file": "nhs_methotrexate.html",
-          "pending": true
+          "sha256": "d327d301b078c624d93beca990da1d964d66f01cf26900f85ebe9957114f89e9"
         }
       ]
     },
@@ -796,7 +796,7 @@
       "ownerCopy": [
         {
           "file": "nhs_metformin.html",
-          "pending": true
+          "sha256": "9c68cb505c62489380fec71314a8435e3d7830f820b8cf46104e44618d78368f"
         }
       ]
     },
@@ -813,7 +813,7 @@
       "ownerCopy": [
         {
           "file": "nhs_omeprazole.html",
-          "pending": true
+          "sha256": "6e03d606311b70adb0586fb26e1151ccc5cb0ae5a7b6a398f269fb93c9292456"
         }
       ]
     },
@@ -830,7 +830,7 @@
       "ownerCopy": [
         {
           "file": "nhs_side-effects-of-lansoprazole.html",
-          "pending": true
+          "sha256": "f16d777dd627003891b6564cdec86080d95be898dda16b70921248dcf4196dc8"
         }
       ]
     },
@@ -847,7 +847,7 @@
       "ownerCopy": [
         {
           "file": "abioye2021_iron-calcium-review-abstract.html",
-          "pending": true
+          "sha256": "cd3f7dd8eb249d5aa01c7b8cab40a3bf89a5b73d21d36241d17ef9da30917f38"
         }
       ]
     },
@@ -864,7 +864,7 @@
       "ownerCopy": [
         {
           "file": "cook1991_iron-calcium-forms-abstract.html",
-          "pending": true
+          "sha256": "5f4f623cfaa4ecc99786a0dfe5f24210e6e7e54d1fc9377bbb75497eb642c18a"
         }
       ]
     },
@@ -881,7 +881,7 @@
       "ownerCopy": [
         {
           "file": "miranda2014_iron-calcium-trial-abstract.html",
-          "pending": true
+          "sha256": "d36a586cf56c7f6f1c297cb29614616ca550686aa23cb532b71904125ec55b4d"
         }
       ]
     },
@@ -898,7 +898,7 @@
       "ownerCopy": [
         {
           "file": "olivares2007_iron-zinc-water-abstract.html",
-          "pending": true
+          "sha256": "f63db901d1364b4112bf6a8e463654aae9ff8fffb7513218d3d4e316115f9afb"
         }
       ]
     },
@@ -915,7 +915,7 @@
       "ownerCopy": [
         {
           "file": "troost2003_iron-zinc-copper-abstract.html",
-          "pending": true
+          "sha256": "8bae54588430dfeb3ec901614e668dbd9c5eb992ef29893cef675a5312a75786"
         }
       ]
     },
@@ -932,7 +932,7 @@
       "ownerCopy": [
         {
           "file": "mujicacoopman2015_iron-zinc-trial-abstract.html",
-          "pending": true
+          "sha256": "a8691fd5e916a9739005c2ef7760350393eb81c050f79222857bb6e1ceb5d152"
         }
       ]
     },
@@ -949,7 +949,7 @@
       "ownerCopy": [
         {
           "file": "fischer2005_iron-zinc-review-abstract.html",
-          "pending": true
+          "sha256": "baf6bf9496006a29b21bd2603eca648bb7b7305df3bff3fb90f993f6fec0a7f1"
         }
       ]
     },
@@ -966,7 +966,7 @@
       "ownerCopy": [
         {
           "file": "seligman1983_prenatal-tablets-abstract.html",
-          "pending": true
+          "sha256": "31b657a0a06a685325ecb23517279216b6787f139fe25e30e02ccef7d30ab2bf"
         }
       ]
     },
@@ -983,7 +983,7 @@
       "ownerCopy": [
         {
           "file": "wallace1998_iron-magnesium-abstract.html",
-          "pending": true
+          "sha256": "a5321cb8ee646297dd188f96b09e4ba569cf902404945804e6397d57c6a2d529"
         }
       ]
     },
@@ -1000,7 +1000,7 @@
       "ownerCopy": [
         {
           "file": "disch1996_iron-magnesium-aspartate-abstract.html",
-          "pending": true
+          "sha256": "3aacb3e5dde1d6c0e7a7a97c689547cc741346632858a83c6047cbe0b27ee8c2"
         }
       ]
     },
@@ -1017,7 +1017,7 @@
       "ownerCopy": [
         {
           "file": "von2023_iron-coffee-c-abstract.html",
-          "pending": true
+          "sha256": "94c2ede10c1e12c3bfc503c5a24cca4c3d095771fed30e337db5a9ce44fa94ad"
         }
       ]
     },
@@ -1033,8 +1033,8 @@
       "accessed": "2026-12-25",
       "ownerCopy": [
         {
-          "file": "li2020_iron-c-trial.pdf",
-          "pending": true
+          "file": "li2020_iron-c-trial.html",
+          "sha256": "bdca944f7a993dda37bc67dc0c36e4e8c9bfa75a27f76688276d7ad9a5fc7aa6"
         }
       ]
     },
@@ -1051,7 +1051,7 @@
       "ownerCopy": [
         {
           "file": "morck1983_coffee-meal-abstract.html",
-          "pending": true
+          "sha256": "6fe1566677204a156a688adbf9183aa2dc9d2acf32922f1e6f012cc3b3164a0e"
         }
       ]
     },
@@ -1085,7 +1085,7 @@
       "ownerCopy": [
         {
           "file": "wood1997_zinc-calcium-meal-abstract.html",
-          "pending": true
+          "sha256": "1adaa4b4ce53430618a484419915b90df3efa7c82ec1b5fbf8e2311999ea0630"
         }
       ]
     },
@@ -1102,7 +1102,7 @@
       "ownerCopy": [
         {
           "file": "argiratos1994_zinc-calcium-forms-abstract.html",
-          "pending": true
+          "sha256": "c95eb7266f985179b292171bfb56b2b5d1172bf518008dc18728a9d31b4b5974"
         }
       ]
     },
@@ -1119,7 +1119,7 @@
       "ownerCopy": [
         {
           "file": "mckenna1997_zinc-calcium-longer-abstract.html",
-          "pending": true
+          "sha256": "9125119717c659a3195bdb6be52c9a1ea5e1f851a9f80b6a5497486b60635e67"
         }
       ]
     },
@@ -1136,7 +1136,7 @@
       "ownerCopy": [
         {
           "file": "fischer1984_zinc-copper-six-weeks-abstract.html",
-          "pending": true
+          "sha256": "6035d29a8d5aba542e7d91f10ad85bbbf703dd4dc2b716e3fd86eb9c71fbdce0"
         }
       ]
     },
@@ -1153,7 +1153,7 @@
       "ownerCopy": [
         {
           "file": "dutta2026_zinc-copper-cases-abstract.html",
-          "pending": true
+          "sha256": "aef9d9f332024112f990184c5bc053c850aa2228bd33fc78a0218ebfc6ed34ef"
         }
       ]
     },
@@ -1170,7 +1170,7 @@
       "ownerCopy": [
         {
           "file": "spencer1994_zinc-magnesium-abstract.html",
-          "pending": true
+          "sha256": "b91584d88b6cc29a7b98e199dfb734358503e08e4cc181dcb1af6cff9ae3f3a1"
         }
       ]
     },
@@ -1187,7 +1187,7 @@
       "ownerCopy": [
         {
           "file": "spencer1994_calcium-magnesium-none-abstract.html",
-          "pending": true
+          "sha256": "7fd7f24a139eb6f6ae92cd09698bcc1266374bda58b2760aad07276ed5d2f4fa"
         }
       ]
     },
@@ -1204,7 +1204,7 @@
       "ownerCopy": [
         {
           "file": "basso2000_calcium-magnesium-lower-abstract.html",
-          "pending": true
+          "sha256": "1c03a95342624fcc20c7c114e13580b379cf8fa8f44c8193661fdb1d34bd81ae"
         }
       ]
     },
@@ -1221,7 +1221,7 @@
       "ownerCopy": [
         {
           "file": "marcus1980_b12-c-lab-abstract.html",
-          "pending": true
+          "sha256": "46df584e04dd87bb4f6c8b73eb75c9a5f9d97b1694ccf6f690d9f70783bb8117"
         }
       ]
     },
@@ -1238,7 +1238,7 @@
       "ownerCopy": [
         {
           "file": "ekvall1981_b12-c-children-abstract.html",
-          "pending": true
+          "sha256": "32e7d3766b409fb26eac7429dbce401c142d09389a15c38797f7d4f5a54ff72d"
         }
       ]
     },
@@ -1255,7 +1255,7 @@
       "ownerCopy": [
         {
           "file": "jacob1987_copper-c-absorption-abstract.html",
-          "pending": true
+          "sha256": "f5b766d775594c038fd4749b5021520f48d67547533a23fd6b07dc43efa74983"
         }
       ]
     },
@@ -1272,7 +1272,7 @@
       "ownerCopy": [
         {
           "file": "finley1983_copper-c-activity-abstract.html",
-          "pending": true
+          "sha256": "aecce4e4704e96499574f3a539ce4175c2d69c45835df7865391f454389b010f"
         }
       ]
     },
@@ -1289,7 +1289,7 @@
       "ownerCopy": [
         {
           "file": "robinson1985_selenium-c-abstract.html",
-          "pending": true
+          "sha256": "16f49c8ba81d8ca67f03a8af42f1cd791d14115ba291a1d98bf072b18a948ac3"
         }
       ]
     },
@@ -1306,7 +1306,7 @@
       "ownerCopy": [
         {
           "file": "mutanen1985_selenate-c-abstract.html",
-          "pending": true
+          "sha256": "0e832376d4076a398115127f60b982a164818b578a9c48ad53a28079bd94ab18"
         }
       ]
     },
@@ -1323,7 +1323,7 @@
       "ownerCopy": [
         {
           "file": "rnn2021_k2-bone-abstract.html",
-          "pending": true
+          "sha256": "511042d7eeacd803408f89154b796e3557132121ae077621ceaec990aed68d7d"
         }
       ]
     },
@@ -1340,7 +1340,7 @@
       "ownerCopy": [
         {
           "file": "hasific2026_k2-d3-artery-abstract.html",
-          "pending": true
+          "sha256": "4d0fe4fd4cbdc3931d087efb8681b00b2a94bd9b836218f42b967ed5d77572f2"
         }
       ]
     },
@@ -1357,7 +1357,7 @@
       "ownerCopy": [
         {
           "file": "diederichsen2022_k2-d3-valve.pdf",
-          "pending": true
+          "sha256": "b3313f0ec458ecb74291adcf98486ee619b2a7ee5039f826edc9e58e2884f49e"
         }
       ]
     },
@@ -1391,7 +1391,7 @@
       "ownerCopy": [
         {
           "file": "cheung2022_d-magnesium-trial-abstract.html",
-          "pending": true
+          "sha256": "2817b7f340afb14002ace94f6f762aed6ac9b381d65073a3fbafd2505eb180f3"
         }
       ]
     },
@@ -1425,7 +1425,7 @@
       "ownerCopy": [
         {
           "file": "gallagher2014_d-calcium-young-abstract.html",
-          "pending": true
+          "sha256": "8b26dba199e51d9563f51637474c0e53a683416d6adf39967ffe03cee9940016"
         }
       ]
     },
@@ -1442,7 +1442,7 @@
       "ownerCopy": [
         {
           "file": "goncalves2015_fat-soluble-cells-abstract.html",
-          "pending": true
+          "sha256": "819629106a8146ca84026c862b34f68dc82a8c0fc0b7720edb0817daaf224e84"
         }
       ]
     },
@@ -1459,7 +1459,7 @@
       "ownerCopy": [
         {
           "file": "booth2004_e-k-trial-abstract.html",
-          "pending": true
+          "sha256": "c7c51239d55d88e4d32d06643432fe55a4cc8bbafd544e172aa4dae750f81a97"
         }
       ]
     },
@@ -1476,7 +1476,7 @@
       "ownerCopy": [
         {
           "file": "dawsonhughes2015_d-fat-meal-abstract.html",
-          "pending": true
+          "sha256": "047c9ccdb25557227a99bc20e9e640136d31ec9b28cb64b7bf11871770eff912"
         }
       ]
     },
@@ -1493,7 +1493,7 @@
       "ownerCopy": [
         {
           "file": "lawson1988_omega3-fat-meal-abstract.html",
-          "pending": true
+          "sha256": "3b26993ac015b19a07a58bf016f886c7bbee7fc05613b94b3d0b28f277d55e65"
         }
       ]
     },
@@ -1510,7 +1510,7 @@
       "ownerCopy": [
         {
           "file": "davidson2012_omega3-low-fat-abstract.html",
-          "pending": true
+          "sha256": "90ebc241964193637c0dba0fc18b9ec6f19755b2e9cd4866ae99e07f6fbdd316"
         }
       ]
     },
@@ -1527,7 +1527,7 @@
       "ownerCopy": [
         {
           "file": "olivares2010_iron-copper-abstract.html",
-          "pending": true
+          "sha256": "8d57be1049f79ef56946a4fbc476aa4994a27af3fd7fa9c08411e7e618ff54bb"
         }
       ]
     },
@@ -1544,7 +1544,7 @@
       "ownerCopy": [
         {
           "file": "keating1987_folate-zinc-dose-abstract.html",
-          "pending": true
+          "sha256": "76929e09035f2257d5123811bc3fbf0a516d9fc730fb99589bb0d8e72d9170f7"
         }
       ]
     },
@@ -1561,7 +1561,7 @@
       "ownerCopy": [
         {
           "file": "arnaud1992_folate-zinc-crossover-abstract.html",
-          "pending": true
+          "sha256": "38681febcffa2899fc3a33c900962eedc41f7edb424c2dbaf4b1a611bb66256a"
         }
       ]
     },
@@ -1578,7 +1578,7 @@
       "ownerCopy": [
         {
           "file": "butterworth1988_folate-zinc-months-abstract.html",
-          "pending": true
+          "sha256": "6b589bfdc4cba3c76ad93310b13f1cb9d24780caec3a819c3bd7391177295825"
         }
       ]
     },
@@ -1594,8 +1594,8 @@
       "accessed": "2026-12-25",
       "ownerCopy": [
         {
-          "file": "miller2024_folate-b12.pdf",
-          "pending": true
+          "file": "miller2024_folate-b12.html",
+          "sha256": "b142c0b212fd26a9773cb0b72393cec4fceb8b90bc220025cefe8435783de289"
         }
       ]
     },
@@ -1612,7 +1612,7 @@
       "ownerCopy": [
         {
           "file": "garcacasal1998_iron-a-cereal-abstract.html",
-          "pending": true
+          "sha256": "128d9d01dd6d51deb16cc572ed4a22964173344d27ae2b30d202cc94b4723e06"
         }
       ]
     },
@@ -1629,7 +1629,7 @@
       "ownerCopy": [
         {
           "file": "walczyk2003_iron-a-none-abstract.html",
-          "pending": true
+          "sha256": "36645da7d4af5e3b830a6445ead7475750814a4ecb3c828f9566d6866a828f5d"
         }
       ]
     },
@@ -1646,7 +1646,7 @@
       "ownerCopy": [
         {
           "file": "pardo2021_magnesium-forms-abstract.html",
-          "pending": true
+          "sha256": "3c4b7304e7794bb49cee88e330c242b14258eaf506c390599990038261a181ea"
         }
       ]
     },
@@ -1663,7 +1663,7 @@
       "ownerCopy": [
         {
           "file": "firoz2001_magnesium-oxide-abstract.html",
-          "pending": true
+          "sha256": "260ee8353b7f02a48b81a3e5a58e94ef824186b5f4a95a04d67dae92329fe1fd"
         }
       ]
     },
@@ -1680,7 +1680,7 @@
       "ownerCopy": [
         {
           "file": "schutten2022_magnesium-24-weeks.pdf",
-          "pending": true
+          "sha256": "43f4193e889f7a7ffdc1e472dc9f13f47a8c9ec247ae6c87aabbe474d0c7512d"
         }
       ]
     },
@@ -1696,8 +1696,8 @@
       "accessed": "2026-12-25",
       "ownerCopy": [
         {
-          "file": "fischer2023_iron-bisglycinate.pdf",
-          "pending": true
+          "file": "fischer2023_iron-bisglycinate.html",
+          "sha256": "656e4b244f5553222584aa655c79e515fd22302fa53c0d54490f13a289c76cac"
         }
       ]
     },
@@ -1714,7 +1714,7 @@
       "ownerCopy": [
         {
           "file": "tolkien2015_iron-side-effects.pdf",
-          "pending": true
+          "sha256": "42908d3463dbb9f43a338d5568fb277b1cdf48eb6a09ae30cfc6a52f0c4b3689"
         }
       ]
     },
@@ -1731,7 +1731,7 @@
       "ownerCopy": [
         {
           "file": "dyerberg2010_omega3-forms-differ-abstract.html",
-          "pending": true
+          "sha256": "7af212c22bec6e78ba82c6eeba84d7a0a20456f31658ecb6c77b5953a53fddef"
         }
       ]
     },
@@ -1799,7 +1799,7 @@
       "ownerCopy": [
         {
           "file": "sakhaee1999_calcium-forms-citrate-abstract.html",
-          "pending": true
+          "sha256": "1a9ff6db4cd47d9c9b000e16dbb19bc1531678737b964f804af26f5223c7b5f8"
         }
       ]
     },
@@ -1816,7 +1816,7 @@
       "ownerCopy": [
         {
           "file": "heaney1999_calcium-forms-same-abstract.html",
-          "pending": true
+          "sha256": "2ec1242e5fe1e59d26cfd2a29247630eeac811813b043862be4020ed3157723b"
         }
       ]
     }
