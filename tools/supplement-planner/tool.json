@@ -1,0 +1,15 @@
+{
+  "slug": "supplement-planner",
+  "name": "Supplement planner",
+  "summary": "Tick the vitamins, minerals and omega-3 you take to see which to space out, which go together, and which forms are better, with the evidence for each. Lists medicines to check with a pharmacist. Under development.",
+  "tagline": "Under development: what to take together, and what to space out.",
+  "order": 3,
+  "topic": "Health",
+  "status": "alpha",
+  "health": true,
+  "added": "2026-12-26",
+  "pages": [
+    { "page": "index", "label": "Planner" },
+    { "page": "methods", "label": "Methods and sources" }
+  ]
+}

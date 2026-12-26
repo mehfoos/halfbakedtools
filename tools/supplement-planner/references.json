@@ -1,0 +1,1824 @@
+{
+  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". 'usedFor' says whether the full paper or only its abstract was read. On the NIH pages most of the text is hidden until you press 'Expand All'. The owner's copies are not saved yet (pending).",
+  "sources": [
+    {
+      "id": "ods-iron",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Iron: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Sep. 4, 2025.",
+      "url": "https://ods.od.nih.gov/factsheets/Iron-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Calcium and iron at different times, iron with zinc, food, forms, haemochromatosis, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_iron.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-calcium",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Calcium: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Jun. 22, 2026.",
+      "url": "https://ods.od.nih.gov/factsheets/Calcium-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Calcium with food, dose size, forms, side effects, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_calcium.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-zinc",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Zinc: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Jan. 6, 2026.",
+      "url": "https://ods.od.nih.gov/factsheets/Zinc-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Zinc with iron, copper and magnesium, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_zinc.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-magnesium",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Magnesium: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Jan. 6, 2026.",
+      "url": "https://ods.od.nih.gov/factsheets/Magnesium-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Forms, side effects, medicines and their gaps",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_magnesium.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-copper",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Copper: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Oct. 18, 2022.",
+      "url": "https://ods.od.nih.gov/factsheets/Copper-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Forms, zinc and copper, Wilson's disease",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_copper.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-selenium",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Selenium: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Sep. 4, 2025.",
+      "url": "https://ods.od.nih.gov/factsheets/Selenium-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Forms, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_selenium.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-a",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Vitamin A and Carotenoids: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Mar. 10, 2025.",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminA-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Forms, pregnancy, smoking, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_a.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-b6",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Vitamin B6: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Jun. 16, 2023.",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB6-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Forms, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_b6.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-b12",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Vitamin B12: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Jul. 2, 2025.",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Forms, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_b12.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-folate",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Folate: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Nov. 30, 2022.",
+      "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Forms, food, vitamin B12, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_folate.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-c",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Vitamin C: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Jul. 31, 2025.",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminC-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Forms, dose size, haemochromatosis, kidney stones, vitamin B12 and copper, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_c.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-d",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Vitamin D: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Jun. 27, 2025.",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminD-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "D2 and D3, fat, kidney stones with calcium, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_d.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-e",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Vitamin E: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Oct. 19, 2026.",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminE-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Natural and synthetic forms, fat, harms at high doses, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_e.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-k",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Vitamin K: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Oct. 22, 2026.",
+      "url": "https://ods.od.nih.gov/factsheets/VitaminK-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "K1 and K2 forms, trials on bone, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_k.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-omega3",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Omega-3 Fatty Acids: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Aug. 22, 2025.",
+      "url": "https://ods.od.nih.gov/factsheets/Omega3FattyAcids-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Forms, safe amounts, cod liver oil, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_omega3.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ods-multi",
+      "pre": "National Institutes of Health, Office of Dietary Supplements,",
+      "title": "Multivitamin/mineral Supplements: Fact Sheet for Health Professionals",
+      "style": "quoted",
+      "post": "Updated Jul. 17, 2024.",
+      "url": "https://ods.od.nih.gov/factsheets/MVMS-HealthProfessional/",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Multivitamins and warfarin",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nih-ods_multi.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-a",
+      "pre": "NHS,",
+      "title": "Vitamin A",
+      "style": "quoted",
+      "post": "Page last reviewed Aug. 3, 2020.",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-a/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Amounts, liver, older people",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_vitamin-a.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-b",
+      "pre": "NHS,",
+      "title": "B vitamins and folic acid",
+      "style": "quoted",
+      "post": "Page last reviewed Aug. 3, 2020.",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-b/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Amounts of B6, B12 and folic acid, pregnancy",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_vitamin-b.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-c",
+      "pre": "NHS,",
+      "title": "Vitamin C",
+      "style": "quoted",
+      "post": "Page last reviewed Aug. 3, 2020.",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-c/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Amounts and side effects",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_vitamin-c.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-d",
+      "pre": "NHS,",
+      "title": "Vitamin D",
+      "style": "quoted",
+      "post": "Page last reviewed Aug. 3, 2020.",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-d/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Amounts",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_vitamin-d.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-e",
+      "pre": "NHS,",
+      "title": "Vitamin E",
+      "style": "quoted",
+      "post": "Page last reviewed Aug. 3, 2020.",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-e/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Amounts",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_vitamin-e.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-k",
+      "pre": "NHS,",
+      "title": "Vitamin K",
+      "style": "quoted",
+      "post": "Page last reviewed Aug. 3, 2020.",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/vitamin-k/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Amounts",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_vitamin-k.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-calcium",
+      "pre": "NHS,",
+      "title": "Calcium",
+      "style": "quoted",
+      "post": "Page last reviewed Aug. 3, 2020.",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/calcium/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Amounts",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_calcium.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-iron",
+      "pre": "NHS,",
+      "title": "Iron",
+      "style": "quoted",
+      "post": "Page last reviewed Aug. 3, 2020.",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/iron/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Amounts",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_iron.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-others",
+      "pre": "NHS,",
+      "title": "Others: vitamins and minerals",
+      "style": "quoted",
+      "post": "Page last reviewed Aug. 3, 2020.",
+      "url": "https://www.nhs.uk/conditions/vitamins-and-minerals/others/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Amounts of beta-carotene, copper, magnesium, selenium and zinc",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_others.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-pregnancy",
+      "pre": "NHS,",
+      "title": "Pregnancy vitamins and supplements",
+      "style": "quoted",
+      "post": "Page last reviewed Jun. 3, 2026.",
+      "url": "https://www.nhs.uk/pregnancy/keeping-well/pregnancy-vitamins-and-supplements/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Vitamin A, cod liver oil and folic acid in pregnancy",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "nhs_pregnancy-vitamins-and-supplements.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-haemochromatosis",
+      "pre": "NHS,",
+      "title": "Haemochromatosis",
+      "style": "quoted",
+      "post": "Page last reviewed Mar. 29, 2023.",
+      "url": "https://www.nhs.uk/conditions/haemochromatosis/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Haemochromatosis with iron and vitamin C supplements",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "nhs_haemochromatosis.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-ferrous-sulfate",
+      "pre": "NHS,",
+      "title": "Ferrous sulfate",
+      "style": "quoted",
+      "post": "Page last reviewed Dec. 11, 2026.",
+      "url": "https://www.nhs.uk/medicines/ferrous-sulfate/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "How to take iron, food and drink, who should ask first, zinc and calcium, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_ferrous-sulfate.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-ferrous-fumarate",
+      "pre": "NHS,",
+      "title": "Ferrous fumarate",
+      "style": "quoted",
+      "post": "Page last reviewed Mar. 13, 2026.",
+      "url": "https://www.nhs.uk/medicines/ferrous-fumarate/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Iron with magnesium, calcium and zinc, food and drink, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_ferrous-fumarate.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-colecalciferol",
+      "pre": "NHS,",
+      "title": "Colecalciferol",
+      "style": "quoted",
+      "post": "Page last reviewed Dec. 15, 2026.",
+      "url": "https://www.nhs.uk/medicines/colecalciferol/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Who should ask before taking vitamin D, calcium with vitamin D, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_colecalciferol.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-folic-acid",
+      "pre": "NHS,",
+      "title": "Folic acid",
+      "style": "quoted",
+      "post": "Page last reviewed May 5, 2026.",
+      "url": "https://www.nhs.uk/medicines/folic-acid/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Who should ask before taking folic acid, medicines",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_folic-acid.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-levothyroxine",
+      "pre": "NHS,",
+      "title": "Levothyroxine",
+      "style": "quoted",
+      "post": "Page last reviewed Jul. 6, 2026.",
+      "url": "https://www.nhs.uk/medicines/levothyroxine/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Levothyroxine with calcium, iron and biotin, and when it is taken",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_levothyroxine.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-warfarin",
+      "pre": "NHS,",
+      "title": "Warfarin",
+      "style": "quoted",
+      "post": "Page last reviewed Feb. 24, 2026.",
+      "url": "https://www.nhs.uk/medicines/warfarin/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Warfarin with vitamin K",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_warfarin.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-doxycycline",
+      "pre": "NHS,",
+      "title": "Doxycycline",
+      "style": "quoted",
+      "post": "Page last reviewed Sep. 5, 2025.",
+      "url": "https://www.nhs.uk/medicines/doxycycline/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Doxycycline with iron and zinc",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_doxycycline.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-lymecycline",
+      "pre": "NHS,",
+      "title": "Taking lymecycline with other medicines and herbal supplements",
+      "style": "quoted",
+      "post": "Page last reviewed Apr. 13, 2026.",
+      "url": "https://www.nhs.uk/medicines/lymecycline/taking-lymecycline-with-other-medicines-and-herbal-supplements/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Lymecycline with minerals",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_taking-lymecycline-with-other-medicines-and-herbal-supplements.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-ciprofloxacin",
+      "pre": "NHS,",
+      "title": "Ciprofloxacin",
+      "style": "quoted",
+      "post": "Page last reviewed Oct. 9, 2026.",
+      "url": "https://www.nhs.uk/medicines/ciprofloxacin/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Ciprofloxacin with calcium in drinks",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_ciprofloxacin.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-alendronic",
+      "pre": "NHS,",
+      "title": "Taking alendronic acid with other medicines and herbal supplements",
+      "style": "quoted",
+      "post": "Page last reviewed May 7, 2025.",
+      "url": "https://www.nhs.uk/medicines/alendronic-acid/taking-alendronic-acid-with-other-medicines-and-herbal-supplements/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Alendronic acid with minerals",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_taking-alendronic-acid-with-other-medicines-and-herbal-supplements.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-alendronic-how",
+      "pre": "NHS,",
+      "title": "How and when to take alendronic acid",
+      "style": "quoted",
+      "post": "Page last reviewed May 7, 2025.",
+      "url": "https://www.nhs.uk/medicines/alendronic-acid/how-and-when-to-take-alendronic-acid/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "When alendronic acid is taken",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "nhs_how-and-when-to-take-alendronic-acid.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-antacids",
+      "pre": "NHS,",
+      "title": "Antacids",
+      "style": "quoted",
+      "post": "Page last reviewed Mar. 24, 2023.",
+      "url": "https://www.nhs.uk/medicines/antacids/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Gap between an antacid and other medicines, what antacids contain",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "nhs_antacids.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-gaviscon",
+      "pre": "NHS,",
+      "title": "Taking Gaviscon with other medicines and herbal supplements",
+      "style": "quoted",
+      "post": "Page last reviewed Apr. 23, 2025.",
+      "url": "https://www.nhs.uk/medicines/gaviscon/taking-gaviscon-with-other-medicines-and-herbal-supplements/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Gap between Gaviscon and iron",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "nhs_taking-gaviscon-with-other-medicines-and-herbal-supplements.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-indapamide",
+      "pre": "NHS,",
+      "title": "Indapamide",
+      "style": "quoted",
+      "post": "Page last reviewed Jul. 3, 2026.",
+      "url": "https://www.nhs.uk/medicines/indapamide/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Indapamide with calcium",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "nhs_indapamide.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-calcipotriol",
+      "pre": "NHS,",
+      "title": "Calcipotriol",
+      "style": "quoted",
+      "post": "Page last reviewed Aug. 7, 2026.",
+      "url": "https://www.nhs.uk/medicines/calcipotriol/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Calcipotriol with vitamin D and calcium",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "nhs_calcipotriol.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-bendro",
+      "pre": "NHS,",
+      "title": "Taking bendroflumethiazide with other medicines and herbal remedies",
+      "style": "quoted",
+      "post": "Page last reviewed Apr. 23, 2025.",
+      "url": "https://www.nhs.uk/medicines/bendroflumethiazide/taking-bendroflumethiazide-with-other-medicines-and-herbal-remedies/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Bendroflumethiazide with calcium and vitamin D",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_taking-bendroflumethiazide-with-other-medicines-and-herbal-remedies.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-cobeneldopa",
+      "pre": "NHS,",
+      "title": "Taking co-beneldopa with other medicines and herbal supplements",
+      "style": "quoted",
+      "post": "Page last reviewed Mar. 13, 2025.",
+      "url": "https://www.nhs.uk/medicines/co-beneldopa/taking-co-beneldopa-with-other-medicines-and-herbal-supplements/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Co-beneldopa with iron",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_taking-co-beneldopa-with-other-medicines-and-herbal-supplements.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-isotretinoin",
+      "pre": "NHS,",
+      "title": "Isotretinoin capsules (Roaccutane)",
+      "style": "quoted",
+      "post": "Page last reviewed Jun. 26, 2026.",
+      "url": "https://www.nhs.uk/medicines/isotretinoin-roaccutane/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Isotretinoin with vitamin A",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_isotretinoin-roaccutane.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-methotrexate",
+      "pre": "NHS,",
+      "title": "Methotrexate",
+      "style": "quoted",
+      "post": "Page last reviewed Nov. 19, 2026.",
+      "url": "https://www.nhs.uk/medicines/methotrexate/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Methotrexate with folic acid",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_methotrexate.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-metformin",
+      "pre": "NHS,",
+      "title": "Metformin",
+      "style": "quoted",
+      "post": "Page last reviewed Aug. 5, 2026.",
+      "url": "https://www.nhs.uk/medicines/metformin/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Metformin and vitamin B12",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_metformin.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-omeprazole",
+      "pre": "NHS,",
+      "title": "Omeprazole",
+      "style": "quoted",
+      "post": "Page last reviewed Sep. 17, 2025.",
+      "url": "https://www.nhs.uk/medicines/omeprazole/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Omeprazole and vitamin B12",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_omeprazole.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nhs-lansoprazole",
+      "pre": "NHS,",
+      "title": "Side effects of lansoprazole",
+      "style": "quoted",
+      "post": "Page last reviewed Dec. 8, 2025.",
+      "url": "https://www.nhs.uk/medicines/lansoprazole/side-effects-of-lansoprazole/",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Lansoprazole with magnesium and vitamin B12",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "nhs_side-effects-of-lansoprazole.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-calcium-review",
+      "pre": "A. I. Abioye et al.,",
+      "title": "Calcium Intake and Iron Status in Human Studies: A Systematic Review and Dose-Response Meta-Analysis of Randomized Trials and Crossover Studies",
+      "style": "quoted",
+      "post": "<i>J Nutr</i>, vol. 151, no. 5, pp. 1084–1101, 2021, doi: 10.1093/jn/nxaa437. PubMed 33758936.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33758936/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Effect of calcium on iron absorption and iron status, pooled studies (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "abioye2021_iron-calcium-review-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-calcium-forms",
+      "pre": "J. D. Cook, S. A. Dassenko and P. Whittaker,",
+      "title": "Calcium supplementation: effect on iron absorption",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 53, no. 1, pp. 106–11, 1991, doi: 10.1093/ajcn/53.1.106. PubMed 1984334.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1984334/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron absorption with calcium carbonate, citrate and phosphate (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "cook1991_iron-calcium-forms-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-calcium-trial",
+      "pre": "M. Miranda et al.,",
+      "title": "Reducing iron deficiency anemia in Bolivian school children: calcium and iron combined versus iron supplementation alone",
+      "style": "quoted",
+      "post": "<i>Nutrition</i>, vol. 30, no. 7-8, pp. 771–5, 2014, doi: 10.1016/j.nut.2013.12.008. PubMed 24984991.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24984991/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron with or without calcium, blood results after three months (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "miranda2014_iron-calcium-trial-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-zinc-water",
+      "pre": "M. Olivares, F. Pizarro and M. Ruz,",
+      "title": "New insights about iron bioavailability inhibition by zinc",
+      "style": "quoted",
+      "post": "<i>Nutrition</i>, vol. 23, no. 4, pp. 292–5, 2007, doi: 10.1016/j.nut.2007.01.006. PubMed 17350802.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17350802/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron absorption with zinc, taken fasting in water (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "olivares2007_iron-zinc-water-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-zinc-copper",
+      "pre": "F. J. Troost et al.,",
+      "title": "Iron supplements inhibit zinc but not copper absorption in vivo in ileostomy subjects",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 78, no. 5, pp. 1018–23, 2003, doi: 10.1093/ajcn/78.5.1018. PubMed 14594790.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14594790/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Zinc and copper absorption with high-dose iron (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "troost2003_iron-zinc-copper-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-zinc-trial",
+      "pre": "M. F. Mujica-Coopman et al.,",
+      "title": "Effect of daily supplementation with iron and zinc on iron status of childbearing age women",
+      "style": "quoted",
+      "post": "<i>Biol Trace Elem Res</i>, vol. 165, no. 1, pp. 10–7, 2015, doi: 10.1007/s12011-014-0226-y. PubMed 25582309.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25582309/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron and zinc taken together daily for three months (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mujicacoopman2015_iron-zinc-trial-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-zinc-review",
+      "pre": "C. Fischer Walker et al.,",
+      "title": "Interactive effects of iron and zinc on biochemical and functional outcomes in supplementation trials",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 82, no. 1, pp. 5–12, 2005, doi: 10.1093/ajcn.82.1.5. PubMed 16002793.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16002793/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Review of trials giving iron and zinc together (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "fischer2005_iron-zinc-review-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "prenatal-tablets",
+      "pre": "P. A. Seligman et al.,",
+      "title": "Measurements of iron absorption from prenatal multivitamin–mineral supplements",
+      "style": "quoted",
+      "post": "<i>Obstet Gynecol</i>, vol. 61, no. 3, pp. 356–62, 1983. PubMed 6823378.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6823378/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron absorbed from prenatal tablets holding calcium and magnesium (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "seligman1983_prenatal-tablets-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-magnesium",
+      "pre": "K. L. Wallace et al.,",
+      "title": "Effect of magnesium hydroxide on iron absorption following simulated mild iron overdose in human subjects",
+      "style": "quoted",
+      "post": "<i>Acad Emerg Med</i>, vol. 5, no. 10, pp. 961–5, 1998, doi: 10.1111/j.1553-2712.1998.tb02771.x. PubMed 9862585.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9862585/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron absorption after a large dose of magnesium hydroxide (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "wallace1998_iron-magnesium-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-magnesium-aspartate",
+      "pre": "G. Disch et al.,",
+      "title": "Therapeutic availability of iron administered orally as the ferrous gluconate together with magnesium-L-aspartate hydrochloride",
+      "style": "quoted",
+      "post": "<i>Arzneimittelforschung</i>, vol. 46, no. 3, pp. 302–6, 1996. PubMed 8901154.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8901154/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron taken with magnesium aspartate, iron in the blood over three hours (only the abstract was read)",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "disch1996_iron-magnesium-aspartate-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-coffee-c",
+      "pre": "H. K. von Siebenthal et al.,",
+      "title": "Effect of dietary factors and time of day on iron absorption from oral iron supplements in iron deficient women",
+      "style": "quoted",
+      "post": "<i>Am J Hematol</i>, vol. 98, no. 9, pp. 1356–1363, 2023, doi: 10.1002/ajh.26987. PubMed 37357807.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37357807/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron tablets with vitamin C, coffee or breakfast, and time of day (figures checked in the full paper)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "von2023_iron-coffee-c-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-c-trial",
+      "pre": "N. Li et al.,",
+      "title": "The Efficacy and Safety of Vitamin C for Iron Supplementation in Adult Patients With Iron Deficiency Anemia: A Randomized Clinical Trial",
+      "style": "quoted",
+      "post": "<i>JAMA Netw Open</i>, vol. 3, no. 11, e2023644, 2020, doi: 10.1001/jamanetworkopen.2020.23644. PubMed 33136134.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7607440/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron tablets with or without vitamin C, blood results (figures checked in the full paper)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "li2020_iron-c-trial.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "coffee-meal",
+      "pre": "T. A. Morck, S. R. Lynch and J. D. Cook,",
+      "title": "Inhibition of food iron absorption by coffee",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 37, no. 3, pp. 416–20, 1983, doi: 10.1093/ajcn/37.3.416. PubMed 6402915.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6402915/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Timing of coffee around a meal and iron absorption (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "morck1983_coffee-meal-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-alternate",
+      "pre": "A. D. Dhanvijay et al.,",
+      "title": "Efficacy of daily versus alternate day oral iron supplementation for management of anaemia among general population: a systematic review and meta-analysis",
+      "style": "quoted",
+      "post": "<i>BMC Pharmacol Toxicol</i>, vol. 26, no. 1, 152, 2025, doi: 10.1186/s40360-025-00984-2. PubMed 40841680.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12372323/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Daily compared with alternate-day iron (figures checked in the full paper)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "dhanvijay2025_iron-alternate.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "zinc-calcium-meal",
+      "pre": "R. J. Wood and J. J. Zheng,",
+      "title": "High dietary calcium intakes reduce zinc absorption and balance in humans",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 65, no. 6, pp. 1803–9, 1997, doi: 10.1093/ajcn/65.6.1803. PubMed 9174476.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9174476/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Zinc absorption with a calcium supplement and a meal (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "wood1997_zinc-calcium-meal-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "zinc-calcium-forms",
+      "pre": "V. Argiratos and S. Samman,",
+      "title": "The effect of calcium carbonate and calcium citrate on the absorption of zinc in healthy female subjects",
+      "style": "quoted",
+      "post": "<i>Eur J Clin Nutr</i>, vol. 48, no. 3, pp. 198–204, 1994. PubMed 8194505.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8194505/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Zinc in the blood after zinc with calcium carbonate or citrate (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "argiratos1994_zinc-calcium-forms-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "zinc-calcium-longer",
+      "pre": "A. A. McKenna et al.,",
+      "title": "Zinc balance in adolescent females consuming a low- or high-calcium diet",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 65, no. 5, pp. 1460–4, 1997, doi: 10.1093/ajcn/65.5.1460. PubMed 9129477.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9129477/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Zinc balance on a high calcium intake (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mckenna1997_zinc-calcium-longer-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "zinc-copper-six-weeks",
+      "pre": "P. W. Fischer, A. Giroux and M. R. L'Abbé,",
+      "title": "Effect of zinc supplementation on copper status in adult man",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 40, no. 4, pp. 743–6, 1984, doi: 10.1093/ajcn/40.4.743. PubMed 6486080.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6486080/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Copper markers after six weeks of 50 mg zinc a day (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "fischer1984_zinc-copper-six-weeks-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "zinc-copper-cases",
+      "pre": "A. Dutta et al.,",
+      "title": "Zinc-Induced Hematologic Toxicities: A Systematic Review of Descriptive Studies",
+      "style": "quoted",
+      "post": "<i>Biol Trace Elem Res</i>, vol. 204, no. 9, pp. 6628–6642, 2026, doi: 10.1007/s12011-026-05136-z. PubMed 42087025.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42087025/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Case reports of copper deficiency from too much zinc (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "dutta2026_zinc-copper-cases-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "zinc-magnesium",
+      "pre": "H. Spencer, C. Norris and D. Williams,",
+      "title": "Inhibitory effects of zinc on magnesium balance and magnesium absorption in man",
+      "style": "quoted",
+      "post": "<i>J Am Coll Nutr</i>, vol. 13, no. 5, pp. 479–84, 1994, doi: 10.1080/07315724.1994.10718438. PubMed 7836627.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7836627/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Magnesium balance on very high zinc (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "spencer1994_zinc-magnesium-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "calcium-magnesium-none",
+      "pre": "H. Spencer et al.,",
+      "title": "Effect of magnesium on the intestinal absorption of calcium in man",
+      "style": "quoted",
+      "post": "<i>J Am Coll Nutr</i>, vol. 13, no. 5, pp. 485–92, 1994, doi: 10.1080/07315724.1994.10718439. PubMed 7836628.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7836628/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Calcium absorption on high magnesium, no change found (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "spencer1994_calcium-magnesium-none-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "calcium-magnesium-lower",
+      "pre": "L. E. Basso et al.,",
+      "title": "Effect of magnesium supplementation on the fractional intestinal absorption of 45CaCl2 in women with a low erythrocyte magnesium concentration",
+      "style": "quoted",
+      "post": "<i>Metabolism</i>, vol. 49, no. 8, pp. 1092–6, 2000, doi: 10.1053/meta.2000.7711. PubMed 10954032.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10954032/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Calcium absorption after four weeks of magnesium, lower (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "basso2000_calcium-magnesium-lower-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "b12-c-lab",
+      "pre": "M. Marcus, M. Prabhudesai and S. Wassef,",
+      "title": "Stability of vitamin B12 in the presence of ascorbic acid in food and serum: restoration by cyanide of apparent loss",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 33, no. 1, pp. 137–43, 1980, doi: 10.1093/ajcn/33.1.137. PubMed 7355775.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7355775/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Whether vitamin C destroys B12, laboratory test (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "marcus1980_b12-c-lab-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "b12-c-children",
+      "pre": "S. Ekvall, I. W. Chen and R. Bozian,",
+      "title": "The effect of supplemental ascorbic acid on serum vitamin B12 levels in myelomeningocele patients",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 34, no. 7, pp. 1356–61, 1981, doi: 10.1093/ajcn/34.7.1356. PubMed 7258126.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7258126/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "B12 levels in children on high vitamin C for years (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "ekvall1981_b12-c-children-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "copper-c-absorption",
+      "pre": "R. A. Jacob et al.,",
+      "title": "Effect of varying ascorbic acid intakes on copper absorption and ceruloplasmin levels of young men",
+      "style": "quoted",
+      "post": "<i>J Nutr</i>, vol. 117, no. 12, pp. 2109–15, 1987, doi: 10.1093/jn/117.12.2109. PubMed 3694287.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3694287/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Copper absorption at three intakes of vitamin C (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "jacob1987_copper-c-absorption-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "copper-c-activity",
+      "pre": "E. B. Finley and F. L. Cerklewski,",
+      "title": "Influence of ascorbic acid supplementation on copper status in young adult men",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 37, no. 4, pp. 553–6, 1983, doi: 10.1093/ajcn/37.4.553. PubMed 6837490.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6837490/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "A copper enzyme on 1.5 g vitamin C a day (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "finley1983_copper-c-activity-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "selenium-c",
+      "pre": "M. F. Robinson, C. D. Thomson and P. K. Huemmer,",
+      "title": "Effect of a megadose of ascorbic acid, a meal and orange juice on the absorption of selenium as sodium selenite",
+      "style": "quoted",
+      "post": "<i>N Z Med J</i>, vol. 98, no. 784, pp. 627–9, 1985. PubMed 3861972.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3861972/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Selenite taken with 1 g vitamin C on an empty stomach (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "robinson1985_selenium-c-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "selenate-c",
+      "pre": "M. Mutanen and H. M. Mykkänen,",
+      "title": "Effect of ascorbic acid supplementation on selenium bioavailability in humans",
+      "style": "quoted",
+      "post": "<i>Hum Nutr Clin Nutr</i>, vol. 39, no. 3, pp. 221–6, 1985. PubMed 4019267.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/4019267/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Selenate taken with vitamin C (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mutanen1985_selenate-c-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "k2-bone",
+      "pre": "S. H. Rønn et al.,",
+      "title": "The effect of vitamin MK-7 on bone mineral density and microarchitecture in postmenopausal women with osteopenia, a 3-year randomized, placebo-controlled clinical trial",
+      "style": "quoted",
+      "post": "<i>Osteoporos Int</i>, vol. 32, no. 1, pp. 185–191, 2021, doi: 10.1007/s00198-020-05638-z. PubMed 33030563.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33030563/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin K2 added to vitamin D and calcium, bone density (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "rnn2021_k2-bone-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "k2-d3-artery",
+      "pre": "S. Hasific et al.,",
+      "title": "Vitamin K(2) and D(3) Supplementation in Patients With Severe Coronary Artery Calcification: The DANCODE Trial",
+      "style": "quoted",
+      "post": "<i>Circulation</i>, vol. 154, no. 17, pp. 1656–1665, 2026, doi: 10.1161/CIRCULATIONAHA.126.082363. PubMed 42661461.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42661461/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamins K2 and D3 compared with placebo, artery calcium (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "hasific2026_k2-d3-artery-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "k2-d3-valve",
+      "pre": "A. C. P. Diederichsen et al.,",
+      "title": "Vitamin K2 and D in Patients With Aortic Valve Calcification: A Randomized Double-Blinded Clinical Trial",
+      "style": "quoted",
+      "post": "<i>Circulation</i>, vol. 145, no. 18, pp. 1387–1397, 2022, doi: 10.1161/CIRCULATIONAHA.121.057008. PubMed 35465686.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9047644/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamins K2 and D3 compared with placebo, heart valve calcium (figures checked in the full paper)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "diederichsen2022_k2-d3-valve.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "d-magnesium-status",
+      "pre": "Q. Dai et al.,",
+      "title": "Magnesium status and supplementation influence vitamin D status and metabolism: results from a randomized trial",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 108, no. 6, pp. 1249–1258, 2018, doi: 10.1093/ajcn/nqy274. PubMed 30541089.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6693398/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Magnesium supplements and vitamin D levels (figures checked in the full paper)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "dai2018_d-magnesium-status.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "d-magnesium-trial",
+      "pre": "M. M. Cheung et al.,",
+      "title": "The effect of combined magnesium and vitamin D supplementation on vitamin D status, systemic inflammation, and blood pressure: A randomized double-blinded controlled trial",
+      "style": "quoted",
+      "post": "<i>Nutrition</i>, vol. 99-100, 111674, 2022, doi: 10.1016/j.nut.2022.111674. PubMed 35576873.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35576873/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin D with or without magnesium, vitamin D levels (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "cheung2022_d-magnesium-trial-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "d-calcium-older",
+      "pre": "J. C. Gallagher, V. Yalamanchili and L. M. Smith,",
+      "title": "The effect of vitamin D on calcium absorption in older women",
+      "style": "quoted",
+      "post": "<i>J Clin Endocrinol Metab</i>, vol. 97, no. 10, pp. 3550–6, 2012, doi: 10.1210/jc.2012-2020. PubMed 22855333.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3462946/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Calcium absorption on vitamin D, older women (figures checked in the full paper)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "gallagher2012_d-calcium-older.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "d-calcium-young",
+      "pre": "J. C. Gallagher, P. S. Jindal and L. M. Smith,",
+      "title": "Vitamin D does not increase calcium absorption in young women: a randomized clinical trial",
+      "style": "quoted",
+      "post": "<i>J Bone Miner Res</i>, vol. 29, no. 5, pp. 1081–7, 2014, doi: 10.1002/jbmr.2121. PubMed 24166866.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24166866/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Calcium absorption on vitamin D, young women (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "gallagher2014_d-calcium-young-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fat-soluble-cells",
+      "pre": "A. Goncalves et al.,",
+      "title": "Fat-soluble vitamin intestinal absorption: absorption sites in the intestine and interactions for absorption",
+      "style": "quoted",
+      "post": "<i>Food Chem</i>, vol. 172, pp. 155–60, 2015, doi: 10.1016/j.foodchem.2014.09.021. PubMed 25442537.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25442537/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamins A, D, E and K competing in cells and mouse gut (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "goncalves2015_fat-soluble-cells-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "e-k-trial",
+      "pre": "S. L. Booth et al.,",
+      "title": "Effect of vitamin E supplementation on vitamin K status in adults with normal coagulation status",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 80, no. 1, pp. 143–8, 2004, doi: 10.1093/ajcn/80.1.143. PubMed 15213041.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15213041/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin K markers on 1,000 IU vitamin E a day (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "booth2004_e-k-trial-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "d-fat-meal",
+      "pre": "B. Dawson-Hughes et al.,",
+      "title": "Dietary fat increases vitamin D-3 absorption",
+      "style": "quoted",
+      "post": "<i>J Acad Nutr Diet</i>, vol. 115, no. 2, pp. 225–230, 2015, doi: 10.1016/j.jand.2014.09.014. PubMed 25441954.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25441954/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin D with a meal with and without fat (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "dawsonhughes2015_d-fat-meal-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "omega3-fat-meal",
+      "pre": "L. D. Lawson and B. G. Hughes,",
+      "title": "Absorption of eicosapentaenoic acid and docosahexaenoic acid from fish oil triacylglycerols or fish oil ethyl esters co-ingested with a high-fat meal",
+      "style": "quoted",
+      "post": "<i>Biochem Biophys Res Commun</i>, vol. 156, no. 2, pp. 960–3, 1988, doi: 10.1016/s0006-291x(88)80937-9. PubMed 2847723.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2847723/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Fish oil forms with a high-fat meal (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "lawson1988_omega3-fat-meal-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "omega3-low-fat",
+      "pre": "M. H. Davidson et al.,",
+      "title": "A novel omega-3 free fatty acid formulation has dramatically improved bioavailability during a low-fat diet compared with omega-3-acid ethyl esters: the ECLIPSE (Epanova(®) compared to Lovaza(®) in a pharmacokinetic single-dose evaluation) study",
+      "style": "quoted",
+      "post": "<i>J Clin Lipidol</i>, vol. 6, no. 6, pp. 573–84, 2012, doi: 10.1016/j.jacl.2012.01.002. PubMed 23312053.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23312053/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Omega-3 forms on low-fat and high-fat diets (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "davidson2012_omega3-low-fat-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-copper",
+      "pre": "M. Olivares et al.,",
+      "title": "Acute copper supplementation does not inhibit non-heme iron bioavailability in humans",
+      "style": "quoted",
+      "post": "<i>Biol Trace Elem Res</i>, vol. 136, no. 2, pp. 180–6, 2010, doi: 10.1007/s12011-009-8536-1. PubMed 19820904.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19820904/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron absorption with copper (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "olivares2010_iron-copper-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "folate-zinc-dose",
+      "pre": "J. N. Keating et al.,",
+      "title": "Folic acid: effect on zinc absorption in humans and in the rat",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 46, no. 5, pp. 835–9, 1987, doi: 10.1093/ajcn/46.5.835. PubMed 3673931.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3673931/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Zinc in the blood after zinc with folic acid (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "keating1987_folate-zinc-dose-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "folate-zinc-crossover",
+      "pre": "J. Arnaud et al.,",
+      "title": "Effect of folic acid and folinic acid on zinc absorption",
+      "style": "quoted",
+      "post": "<i>Ann Nutr Metab</i>, vol. 36, no. 3, pp. 157–61, 1992, doi: 10.1159/000177711. PubMed 1530284.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1530284/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Zinc absorption with folic or folinic acid (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "arnaud1992_folate-zinc-crossover-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "folate-zinc-months",
+      "pre": "C. E. Butterworth Jr. et al.,",
+      "title": "Zinc concentration in plasma and erythrocytes of subjects receiving folic acid supplementation",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 47, no. 3, pp. 484–6, 1988, doi: 10.1093/ajcn/47.3.484. PubMed 3279748.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3279748/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Zinc levels after months of folic acid (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "butterworth1988_folate-zinc-months-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "folate-b12",
+      "pre": "J. W. Miller et al.,",
+      "title": "Excess Folic Acid and Vitamin B12 Deficiency: Clinical Implications?",
+      "style": "quoted",
+      "post": "<i>Food Nutr Bull</i>, vol. 45, no. 1_suppl, pp. S67–S72, 2024, doi: 10.1177/03795721241229503. PubMed 38987872.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11288374/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Whether high folic acid harms people short of B12 (figures checked in the full paper)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "miller2024_folate-b12.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-a-cereal",
+      "pre": "M. N. García-Casal et al.,",
+      "title": "Vitamin A and beta-carotene can improve nonheme iron absorption from rice, wheat and corn by humans",
+      "style": "quoted",
+      "post": "<i>J Nutr</i>, vol. 128, no. 3, pp. 646–50, 1998, doi: 10.1093/jn/128.3.646. PubMed 9482776.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9482776/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron absorption from cereal meals with vitamin A, higher (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "garcacasal1998_iron-a-cereal-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-a-none",
+      "pre": "T. Walczyk et al.,",
+      "title": "No enhancing effect of vitamin A on iron absorption in humans",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 77, no. 1, pp. 144–9, 2003, doi: 10.1093/ajcn/77.1.144. PubMed 12499334.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12499334/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron absorption with vitamin A, no effect found (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "walczyk2003_iron-a-none-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "magnesium-forms",
+      "pre": "M. R. Pardo et al.,",
+      "title": "Bioavailability of magnesium food supplements: A systematic review",
+      "style": "quoted",
+      "post": "<i>Nutrition</i>, vol. 89, 111294, 2021, doi: 10.1016/j.nut.2021.111294. PubMed 34111673.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34111673/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Review of how well magnesium forms are absorbed (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "pardo2021_magnesium-forms-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "magnesium-oxide",
+      "pre": "M. Firoz and M. Graber,",
+      "title": "Bioavailability of US commercial magnesium preparations",
+      "style": "quoted",
+      "post": "<i>Magnes Res</i>, vol. 14, no. 4, pp. 257–62, 2001. PubMed 11794633.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11794633/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Absorption of magnesium oxide and three other forms (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "firoz2001_magnesium-oxide-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "magnesium-24-weeks",
+      "pre": "J. C. Schutten et al.,",
+      "title": "Effects of Magnesium Citrate, Magnesium Oxide, and Magnesium Sulfate Supplementation on Arterial Stiffness: A Randomized, Double-Blind, Placebo-Controlled Intervention Trial",
+      "style": "quoted",
+      "post": "<i>J Am Heart Assoc</i>, vol. 11, no. 6, e021783, 2022, doi: 10.1161/JAHA.121.021783. PubMed 35253448.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9075273/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Magnesium citrate, oxide and sulphate over 24 weeks (figures checked in the full paper)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "schutten2022_magnesium-24-weeks.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-bisglycinate",
+      "pre": "J. A. J. Fischer et al.,",
+      "title": "The effects of oral ferrous bisglycinate supplementation on hemoglobin and ferritin concentrations in adults and children: a systematic review and meta-analysis of randomized controlled trials",
+      "style": "quoted",
+      "post": "<i>Nutr Rev</i>, vol. 81, no. 8, pp. 904–920, 2023, doi: 10.1093/nutrit/nuac106. PubMed 36728680.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10331582/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron bisglycinate compared with other iron (figures checked in the full paper)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "fischer2023_iron-bisglycinate.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-side-effects",
+      "pre": "Z. Tolkien et al.,",
+      "title": "Ferrous sulfate supplementation causes significant gastrointestinal side-effects in adults: a systematic review and meta-analysis",
+      "style": "quoted",
+      "post": "<i>PLoS One</i>, vol. 10, no. 2, e0117383, 2015, doi: 10.1371/journal.pone.0117383. PubMed 25700159.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4336293/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Gut side effects of ferrous sulphate (figures checked in the full paper)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "tolkien2015_iron-side-effects.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "omega3-forms-differ",
+      "pre": "J. Dyerberg et al.,",
+      "title": "Bioavailability of marine n-3 fatty acid formulations",
+      "style": "quoted",
+      "post": "<i>Prostaglandins Leukot Essent Fatty Acids</i>, vol. 83, no. 3, pp. 137–41, 2010, doi: 10.1016/j.plefa.2010.06.007. PubMed 20638827.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20638827/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Omega-3 forms over two weeks, differences found (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "dyerberg2010_omega3-forms-differ-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "omega3-forms-same",
+      "pre": "K. Yurko-Mauro et al.,",
+      "title": "Similar eicosapentaenoic acid and docosahexaenoic acid plasma levels achieved with fish oil or krill oil in a randomized double-blind four-week bioavailability study",
+      "style": "quoted",
+      "post": "<i>Lipids Health Dis</i>, vol. 14, 99, 2015, doi: 10.1186/s12944-015-0109-z. PubMed 26328782.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4557744/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Omega-3 forms over four weeks, no significant difference (figures checked in the full paper)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "yurkomauro2015_omega3-forms-same.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "d2-d3",
+      "pre": "E. G. van den Heuvel et al.,",
+      "title": "Comparison of the Effect of Daily Vitamin D2 and Vitamin D3 Supplementation on Serum 25-Hydroxyvitamin D Concentration (Total 25(OH)D, 25(OH)D2, and 25(OH)D3) and Importance of Body Mass Index: A Systematic Review and Meta-Analysis",
+      "style": "quoted",
+      "post": "<i>Adv Nutr</i>, vol. 15, no. 1, 100133, 2024, doi: 10.1016/j.advnut.2023.09.016. PubMed 37865222.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10831883/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin D2 compared with D3 (figures checked in the full paper)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "van2024_d2-d3.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "zinc-forms",
+      "pre": "R. Wegmüller et al.,",
+      "title": "Zinc absorption by young adults from supplemental zinc citrate is comparable with that from zinc gluconate and higher than from zinc oxide",
+      "style": "quoted",
+      "post": "<i>J Nutr</i>, vol. 144, no. 2, pp. 132–6, 2014, doi: 10.3945/jn.113.181487. PubMed 24259556.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3901420/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Zinc citrate, gluconate and oxide absorption (figures checked in the full paper)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "wegmller2014_zinc-forms.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "calcium-forms-citrate",
+      "pre": "K. Sakhaee et al.,",
+      "title": "Meta-analysis of calcium bioavailability: a comparison of calcium citrate with calcium carbonate",
+      "style": "quoted",
+      "post": "<i>Am J Ther</i>, vol. 6, no. 6, pp. 313–21, 1999, doi: 10.1097/00045391-199911000-00005. PubMed 11329115.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11329115/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Calcium citrate compared with carbonate, citrate better (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "sakhaee1999_calcium-forms-citrate-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "calcium-forms-same",
+      "pre": "R. P. Heaney, M. S. Dowell and M. J. Barger-Lux,",
+      "title": "Absorption of calcium as the carbonate and citrate salts, with some observations on method",
+      "style": "quoted",
+      "post": "<i>Osteoporos Int</i>, vol. 9, no. 1, pp. 19–23, 1999, doi: 10.1007/s001980050111. PubMed 10367025.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10367025/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Calcium citrate compared with carbonate with food, no advantage (only the abstract was read)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "heaney1999_calcium-forms-same-abstract.html",
+          "pending": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+---
+// Lists and wording come from the tool's own data at build time, so this page can't drift from what the planner says.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import "../web/supplements.css";
+import { EVIDENCE_LABEL, EVIDENCE_MEANING, PAIRS, PRESETS, SUPPLEMENTS, SUPPLEMENT_IDS, nameOf, shortName, type Evidence, type Verdict } from "../web/data.ts";
+import { MEDICINES } from "../web/medicines.ts";
+const { cite } = referencesFor(references);
+const RULE: Record<Verdict, string> = {
+  apart: "Always separated", study: "Separated under “Best absorption”", dose: "Not separated: the amount matters",
+  ok: "Not separated", helps: "Not separated: may help", unclear: "Not separated: unclear",
+};
+const FOOD = { empty: "Empty stomach", meal: "With a meal", any: "Either" };
+const cap = (s: string) => s[0].toUpperCase() + s.slice(1);
+const allPairs = (SUPPLEMENT_IDS.length * (SUPPLEMENT_IDS.length - 1)) / 2;
+const papers = references.sources.filter((s) => s.post.includes("PubMed"));
+const abstractOnly = papers.filter((s) => s.usedFor.includes("only the abstract")).length;
+---
+<ToolLayout slug="supplement-planner" page="methods">
+  <div class="supp">
+  <h1>Methods and sources</h1>
+  <p class="lede measure">How the planner decides what goes together, where each statement comes from, and what it can't tell you.</p>
+
+  <h2>Inputs and defaults</h2>
+  <ul class="prose">
+    <li><strong>Supplements:</strong> {SUPPLEMENTS.length}, all starting unticked. They are {SUPPLEMENTS.map((s) => shortName(s.id)).join(", ")}.</li>
+    <li><strong>Tablets that hold several:</strong> up to five. Each starts from a guess at what such a tablet holds, which you change to match the label. {PRESETS.filter((p) => p.parts.length).map((p) => `${p.name}: ${p.id === "multi" ? "everything except omega-3" : p.parts.map(shortName).join(", ")}`).join(". ")}.</li>
+    <li><strong>Iron upsets my stomach:</strong> starts off. When on, iron moves to a meal.</li>
+    <li><strong>Which calcium:</strong> starts as “Not sure”, which is treated as carbonate, because carbonate needs a meal and citrate works with one too.</li>
+    <li><strong>Which selenium:</strong> asked only if you also take vitamin C. “Not sure” is treated as sodium selenite, the form with a possible clash.</li>
+    <li><strong>How strict:</strong> starts on “Fewest sittings”.</li>
+    <li><strong>Medicines:</strong> {MEDICINES.length}, all starting unticked. They never change the plan. They add warnings, and if one has to be taken alone in the morning the plan stops suggesting that time for iron.</li>
+  </ul>
+  <p>Your supplements and settings are kept in the page's address, so you can bookmark a plan. Medicines are left out of the address.</p>
+
+  <h2>Data</h2>
+  <p>Official guidance comes from fact sheets for health professionals by the US National Institutes of Health (NIH), which are public domain, and from NHS pages, which are under the Open Government Licence. Studies were found by searching PubMed for 25 questions, most of them about one pair or one form. Each statement in the planner carries its own reference numbers.</p>
+  <h3>Evidence labels</h3>
+  <table><thead><tr><th>Label</th><th>Meaning</th></tr></thead><tbody>
+    {(Object.keys(EVIDENCE_LABEL) as Evidence[]).map((e) => <tr><td><strong>{EVIDENCE_LABEL[e]}</strong></td><td>{EVIDENCE_MEANING[e]}</td></tr>)}
+  </tbody></table>
+  <p>The label describes the evidence for that line, not how large the effect is. We chose the labels ourselves.</p>
+
+  <h2>How it works</h2>
+  <ol class="prose">
+    <li>Each supplement is marked as best on an empty stomach, best with a meal, or either (table below). A combined tablet goes with a meal if any part of it needs one. Otherwise, if it holds iron, it goes on an empty stomach.</li>
+    <li>Two products can't share a sitting if anything in one has to be kept apart from anything in the other (table below).</li>
+    <li>Two products can't share a sitting if one needs a meal and the other an empty stomach.</li>
+    <li>The planner tries every arrangement and keeps one with the fewest sittings. If several are equal, it prefers one with vitamin C beside iron. Otherwise it keeps the first it finds, which depends on the order of the list, so another plan may be just as good.</li>
+    <li>Anything with no clash and no food rule is added last. Vitamin C joins iron, where it may help absorption a little {<Fragment set:html={cite("iron-coffee-c")} />}. Everything else joins the sitting with the most in it, other than iron's. If iron's is the only one, it goes there.</li>
+  </ol>
+  <p><strong>Worked example.</strong> Iron, calcium and vitamin D. Iron is best on an empty stomach <Fragment set:html={cite("nhs-ferrous-sulfate")} />. Calcium carbonate <Fragment set:html={cite("ods-calcium")} /> and vitamin D <Fragment set:html={cite("ods-d")} /> go with a meal. Iron and calcium are kept apart <Fragment set:html={cite("ods-iron")} />. So there are two sittings: iron, then calcium with vitamin D. If iron upsets your stomach there are still two, but now they are different meals.</p>
+
+  <details><summary>Food rule for each supplement</summary><div class="details-body"><div class="table-scroll"><table><thead><tr><th>Supplement</th><th>Rule</th><th>Why</th></tr></thead><tbody>
+    {SUPPLEMENTS.map((s) => <tr><td>{s.name}</td><td>{FOOD[s.food]}{s.foodWhy.assumed ? " (assumed)" : ""}</td><td>{s.foodWhy.text} <Fragment set:html={cite(...s.foodWhy.refs)} /></td></tr>)}
+  </tbody></table></div></div></details>
+  <details><summary>Rule for each pair we looked into <span class="summary-note">{PAIRS.length} of {allPairs} possible pairs</span></summary><div class="details-body"><div class="table-scroll"><table><thead><tr><th>Pair</th><th>What the planner does</th><th>Evidence</th><th>Sources</th></tr></thead><tbody>
+    {PAIRS.map((p) => <tr><td>{cap(shortName(p.a))} and {shortName(p.b)}</td><td>{RULE[p.verdict]}</td><td>{EVIDENCE_LABEL[p.evidence]}</td><td><Fragment set:html={cite(...new Set(p.facts.flatMap((f) => f.refs)))} /></td></tr>)}
+  </tbody></table></div></div></details>
+  <details><summary>Every medicine and what it is listed with</summary><div class="details-body"><div class="table-scroll"><table><thead><tr><th>Medicine</th><th>Listed with</th><th>Sources</th></tr></thead><tbody>
+    {MEDICINES.map((m) => <tr><td>{m.name}{m.examples && <span class="muted"> ({m.examples})</span>}</td><td>{[...new Set(m.notes.flatMap((n) => n.with))].map(shortName).join(", ")}</td><td><Fragment set:html={cite(...new Set(m.notes.flatMap((n) => n.refs)))} /></td></tr>)}
+  </tbody></table></div></div></details>
+
+  <h2>Missing data, assumptions and exclusions</h2>
+  <Caveat kind="assumption">Vitamins A and K are put with a meal because they dissolve in fat. We found no trial of supplements that tested it.</Caveat>
+  <Caveat kind="assumption">“Different times” is turned into different meals. None of our sources gives a number of hours between two supplements.</Caveat>
+  <Caveat kind="assumption">Vitamin C and sodium selenite are separated under “Best absorption” at any dose, even at meals. The study that found a clash tested 1 g of vitamin C on an empty stomach <Fragment set:html={cite("selenium-c")} />. This is caution, not a finding.</Caveat>
+  <ul class="prose">
+    <li><strong>Pairs we didn't look into:</strong> {allPairs - PAIRS.length} of {allPairs}. The planner lists yours, says we didn't search for them, and doesn't separate them.</li>
+    <li><strong>Doses aren't asked for.</strong> The NIH describes the effect of iron on zinc from 25 mg of iron upwards <Fragment set:html={cite("ods-zinc")} />. The planner separates them at any dose, so it may be stricter than it needs to be.</li>
+    <li><strong>Left out:</strong> children, herbal products, probiotics, protein powders, and other vitamins and minerals such as iodine, biotin and potassium.</li>
+    <li><strong>Whether you need a supplement</strong> is a separate question that this tool doesn't answer.</li>
+    <li><strong>Amounts</strong> are the daily amounts the NHS calls unlikely to cause harm. For omega-3, the figure is a European one quoted by the NIH.</li>
+  </ul>
+
+  <h2>What has been checked</h2>
+  <p>The NIH and NHS pages were read on 25 and 26 December 2026. On the NIH pages, most of the text shows only after you press “Expand All”. Of the {papers.length} studies, {abstractOnly} were read only as abstracts, because the full paper wasn't free to read or we didn't get to it. The reference list says which. A paper's details can change how its result should be read, so treat those lines with more care. A second reader, working separately, then compared every statement with its source and ran 147,454 plans. We corrected what they found. Both readers were AI (Claude).</p>
+  <Caveat kind="unverified">No pharmacist or doctor has reviewed this tool.</Caveat>
+
+  <h2>Limitations</h2>
+  <ul class="prose">
+    <li>Most studies measured how much was absorbed from one dose. That doesn't show whether anyone's health changed.</li>
+    <li>Many are small, and several are from the 1980s and 1990s.</li>
+    <li>Only PubMed was searched, so some studies will have been missed.</li>
+    <li>The medicines list holds only what our sources name. A medicine that isn't listed may still matter.</li>
+    <li>NHS vitamin pages were last reviewed in August 2020 and are past their own review date.</li>
+  </ul>
+
+  <h2>Changes</h2>
+  <ul class="prose small"><li><strong>26 December 2026:</strong> first version.</li></ul>
+  </div>
+</ToolLayout>

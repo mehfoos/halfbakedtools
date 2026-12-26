@@ -1,0 +1,16 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import "../web/supplements.css";
+---
+<ToolLayout slug="supplement-planner" page="index">
+  <div class="supp">
+    <h1>Supplement planner</h1>
+    <p class="lede measure">Tick the vitamins and minerals you take. See what to take together, what to space out, and which forms are better.</p>
+    <p class="notice measure">For adults. This is information, not medical advice. If you're pregnant, have a health condition or take any medicine, check with a pharmacist or doctor first, and follow what they tell you over this page.</p>
+    <div id="tool"><noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript></div>
+  </div>
+  <script>
+    import { start } from "../web/main.ts";
+    start(document.getElementById("tool")!);
+  </script>
+</ToolLayout>
