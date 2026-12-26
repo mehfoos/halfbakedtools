@@ -314,3 +314,41 @@ td > details.pe-more { margin: 0 0 0 -10px; background: none; }
 }
 /* A long path such as "Buildings.Fluid.Movers" may break anywhere, so that it does not widen a phone page. */
 .details-body p { overflow-wrap: anywhere; }
+
+/* adjustable drawings (live/) */
+.pe-live { border: 1px solid var(--line); border-radius: 6px; padding: 12px 16px 14px; margin: 14px 0 22px; font-family: var(--sans); }
+.pe-live h3 { margin: 0 0 8px; }
+.pe-live .pe-picture { display: block; max-width: 520px; margin: 0; }
+.pe-liveanswer { font-size: 1.35rem; font-weight: 700; color: var(--navy); margin: 8px 0 0; font-variant-numeric: tabular-nums; }
+.pe-liveanswer small { font-size: 0.95rem; font-weight: 400; color: var(--muted); margin-left: 8px; }
+.pe-says { margin: 4px 0 0; max-width: 520px; min-height: 4.4em; }
+.pe-slide { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; margin: 0 0 6px; }
+.pe-slide label { font-weight: 400; margin: 0; }
+.pe-slide output { font-weight: 700; font-variant-numeric: tabular-nums; }
+.pe-slide input[type="range"] { grid-column: 1 / -1; width: 100%; height: 36px; margin: 0; padding: 0; border: 0; background: none; accent-color: var(--navy); }
+.pe-marks { grid-column: 1 / -1; font-size: 0.9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0 14px; align-items: center; }
+.pe-livebuttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
+.pe-guesses { margin: 14px 0 0; }
+.pe-guesses > p { margin: 0 0 6px; }
+.pe-guesses button { text-align: left; white-space: normal; width: 100%; max-width: 46em; }
+.pe-guesses div { margin: 0 0 8px; }
+.pe-tell { margin: 8px 0 0; padding: 6px 12px; max-width: 520px; background: var(--beige); border-left: 4px solid var(--navy); }
+.pe-tell:empty { display: none; }
+.pe-livepanel { margin-top: 10px; }
+.pe-livenote { font-size: 0.92rem; color: var(--muted); margin: 14px 0 0; max-width: 60em; }
+@media (min-width: 800px) {
+  .pe-livebox { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); gap: 0 26px; }
+  .pe-says { min-height: 3em; }
+}
+@media (pointer: coarse) { .pe-slide input[type="range"] { height: 44px; } .pe-marks button { min-height: 40px; } }
+.pe-picture .pp-kept { stroke: #6b6b6b; stroke-width: 1.8; stroke-dasharray: 3 4; }
+.pe-picture .pp-kept.pp-head { stroke-dasharray: none; }
+.pe-picture .pp-faint { opacity: 0.4; }
+.pe-picture .pp-a.pp-faint { stroke-width: 1.5; }
+.pe-picture .pp-dense { fill: #2f6fb0; stroke: none; }
+.pe-picture .pp-light { fill: currentColor; stroke: none; shape-rendering: crispEdges; }
+.pe-picture .pp-dark { fill: #111; stroke: none; }
+.pe-picture .pp-thin.pp-full { fill: #8a8a8a; }
+.pp-grip { cursor: grab; touch-action: none; }
+.pe-picture .pp-grip circle { fill: #fff; fill-opacity: 0.85; stroke: var(--accent); stroke-width: 2.5; }
+.pe-picture .pp-grip .pp-reach { fill: #fff; fill-opacity: 0; stroke: none; }

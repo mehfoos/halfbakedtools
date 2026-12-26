@@ -10,6 +10,7 @@ import "../web/tables/tables.css";
 import { ENTRIES, SUBJECTS, LEVELS } from "../web/records.ts";
 import { VIEW_NAMES } from "../web/map-shared.ts";
 import { F, approxNotes, calcData, chainHtml, calculatorHtml, checksNote, checksTable, cite, connections, dimensionsHtml, dimensionsNote, entryUrl, familyBox, formula, json, lowered, noScript, observedNote, path, pathLine, picturesHtml, sameFormHtml, solvedCases, secondLine, secondNotes, sourceLine, subjectUrl, symbolTable, tags, toolUrl, topicUrl } from "../web/render.ts";
+import { liveHtml } from "../web/live/html.ts";
 
 export const getStaticPaths = () => ENTRIES.map((e) => ({ params: { id: e.id } }));
 const e = ENTRIES.find((x) => x.id === Astro.params.id)!;
@@ -19,7 +20,7 @@ const reread = !!e.checks?.reread, second = !!e.checks?.second;
 const calculable = e.form === "calculable";
 const data = calcData(calculable ? [e.id] : (e.solved ?? []).map((s) => s.entry));
 const whole = path(e), chain = chainHtml(e);
-const pictures = picturesHtml(e);
+const pictures = picturesHtml(e), live = liveHtml(e);
 ---
 <ToolLayout slug="physics-equations" page="equation" title={e.name} description={e.statement}>
   <p class="pe-crumbs"><a href={toolUrl}>Contents</a> › <a href={subjectUrl(subject.id)}>{subject.name}</a> › <a href={topicUrl(`${subject.id}--${e.topic}`)}>{subject.topics.find((t) => t.id === e.topic)!.name}</a></p>
@@ -41,6 +42,7 @@ const pictures = picturesHtml(e);
   <div class="pe-formula" set:html={formula(e, true)} />
   <p class="lede" set:html={lowered(e.statement)} />
   <Fragment set:html={observedNote(e)} />
+  {live && <section><h2 id="drawing">Try it in a drawing</h2><Fragment set:html={live} /></section>}
   <Fragment set:html={pathLine(e)} />
   <p class="pe-srcline">Source: <Fragment set:html={sourceLine(e, true)} />{second && <Fragment>. Second source: <Fragment set:html={cite(e.checks!.second!.ref)} /></Fragment>}</p>
   <Fragment set:html={approxNotes(e)} />
@@ -104,6 +106,7 @@ const pictures = picturesHtml(e);
 <script>
   import "../web/calculator.ts";
   import "../web/pictures-play.ts";
+  if (document.querySelector("[data-live]")) import("../web/live-page.ts");
   // The picture of the path is drawn the first time its section is opened; the list below it is what shows without it.
   const box = document.getElementById("path"), section = box?.closest("details");
   section?.addEventListener("toggle", async () => {

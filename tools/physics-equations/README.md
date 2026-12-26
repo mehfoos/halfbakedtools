@@ -4,8 +4,12 @@ Physics equations with the meaning of every symbol, the conditions each holds un
 a calculator that finds any symbol, and a graph; and a map of how they connect. Built from the fundamentals outward.
 Pure mathematics is left out.
 
-## Status and next (25 Dec 2026)
+## Status and next (26 Dec 2026)
 
+- **Adjustable drawings, 26 Dec 2026** (owner, 25 Dec: a trial of ten, then on every equation they suit, right under the formula and above the calculator). 524 drawings with sliders on 586 equations, in 19 sets (`web/live/`); 237 of them move, and each has questions to guess first.
+  They share their values with the page's calculator. Of the other 1,090 equations, 788 have a still or moving drawing (`web/pictures/`) and 302 have none.
+  **Next:** the owner's look at them on the live pages. A still or moving drawing where one of the 302 needs it (another piece of work). Two gaps seen on the way: `oxygen-content` does not say at which temperature and pressure the volume of gas is counted;
+  no check on a real phone, in Safari or Firefox, or with a screen reader.
 - **Tables of measured values, 24 Dec 2026:** a "Tables" section (23 pages, 2,420 rows), 18 shapes as small calculators, and "Look up in a table…" in the calculators' list of common values.
   How they were made and checked: the methods page, `DECISIONS.md` and `VERIFICATION.md`. **Next:** an open source for the
   emissivity of building materials.
@@ -152,6 +156,8 @@ Pure mathematics is left out.
 - Engine, all pure: `expr.ts` (formula language), `units.ts`, `dim.ts` and `dimensions.ts` (dimensions), `solve.ts` (rearranging and numeric
   search), `print.ts` (TeX, MathML, numbers), `plot.ts` (graph as SVG), `model.ts` (links, tags, calculator form),
   `checks.ts` (the six checks), `format.ts`.
+- Adjustable drawings: `live/` (one file a set; each has its controls, a `draw(values, t, kept)`, a line under it, questions and `finds`, its own calculation, which the tests compare with the calculator). `live/core.ts` is the type and the
+  small helpers, `live/parts.ts` shared pieces, `live/html.ts` what is made at build time, `live/index.ts` the list, `live-page.ts` what runs in the browser: it loads only the set that the page needs. `live/testing.ts` holds the checks each set must pass.
 - Drawings: `pictures/` (one file a set; each drawing is a function of time, for the page and for Play; `draw.ts` holds the parts), `pictures-play.ts` (Play and Pause).
 - Pages: `render.ts` (HTML made at build time), `calculator.ts` (calculator and graph in the browser), `style.css`.
 - Contents: `contents-data.ts` (the compact copy of the records it carries), `contents-page.ts` (search box and orders in the browser), `contents-tree.ts` (the foundations, unfolding step by step), `search.ts` (matching, pure),

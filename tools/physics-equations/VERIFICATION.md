@@ -685,6 +685,18 @@ Found while looking for the sources above. Read and changed by Claude Opus; no p
   Both were read in the files from arXiv.
 - **Owner's copies** of the four sources used here are filed. The SHA-256 taken in the owner's browser matches a separate download of each.
 
+## Drawings with sliders (26 Dec 2026)
+
+524 drawings on the pages of 586 equations. **No person, and no physicist, has checked them.**
+
+- **Who.** Claude Opus made them, in 19 sets. Readers that had not made them checked every drawing at its start, after each question and at the ends of its sliders, with every sentence, against the code and the record of the equation. For the first ten drawings and for forces, turning, waves, heat, electricity, optics, magnetism, flow, spacetime, quantum physics, structures and space the reader was Claude Fable.
+  For chemistry, the body, imaging and heat transfer (`transfer`) and the left-over ones (`further`) it was Claude Opus in a fresh reading, because the limit for Fable was used up. That is a weaker check: the same model made them.
+- **What was found.** About 280 points in the sets that Fable read and 190 in the other four, all dealt with. Most were missing conditions, labels that touched and sentences that failed at the end of a slider. Some were errors in the physics or the numbers, among them the current of a coil that was drawn the wrong way as it died away, a question on flux whose answer said half where the picture showed a third, and the reflected wave in a coated lens that was drawn ahead where it lags.
+  Everything changed because of these was read again by fresh Opus readers: 40 smaller points, corrected. The last corrections, one line each, were not read a third time.
+- **Tests.** Each drawing carries its own calculation. The tests set the sliders of every drawing all over their range and compare it with the page's calculator; they also check that every value can be drawn, that no name leaves the frame, that each question starts and ends on the sliders, and the main claims of the sentences. They do not show that a picture is a fair one: that rests on the readers.
+- **In the browser** (headless Chrome, 390 and 1280 px wide): every one of the 586 pages was opened, a slider moved, each question pressed and Play tried. No error in a page, no sideways scrolling, and the calculator followed the sliders. No real phone, Safari, Firefox or screen reader.
+- **The body.** The 35 drawings on it show what a formula says about round numbers. The readers looked for sentences that read as advice; one was changed.
+
 ## Faults in the tool found while making the drawings (26 Dec 2026)
 
 Found by the makers and the readers of the drawings, corrected by Claude Opus.

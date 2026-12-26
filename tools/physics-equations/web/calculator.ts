@@ -341,6 +341,10 @@ function working(d: CalcData, e: Entry, st: CalcState, comp: Computed, katex: Ka
   return h + `<p class="muted">Every value is converted to SI units before the calculation, and the answer is converted to the unit you chose.</p>`;
 }
 
+/** A calculator as an adjustable drawing sees it (live-page.ts): what it holds, a way to fill it in, and word of every change. */
+export type Shared = { d: CalcData; e: Entry; st: CalcState; last: () => Computed | undefined; fill: (find: string, si: Record<string, number>) => void; heard: ((filledByDrawing: boolean) => void)[] };
+export const CALCULATORS = new Map<string, Shared>();
+
 /** Wires up one calculator already in the page. `changed` is called after anything the visitor does. */
 function calculator(d: CalcData, root: HTMLElement, st: CalcState, changed: () => void): () => void {
   const e = d.entries[root.dataset.calc!];
@@ -466,7 +470,22 @@ function calculator(d: CalcData, root: HTMLElement, st: CalcState, changed: () =
     details.hidden = !res?.roots.length;
     showWorking();
     graph(comp);
+    for (const f of shared.heard) f(filling);
   }
+  let filling = false;
+  const shared: Shared = {
+    d, e, st, last: () => last, heard: [],
+    fill(find, si) {
+      st.unknown = find;
+      st.consts = {};
+      for (const [s, x] of Object.entries(si)) st.values[s] = plainNum(Number(fromSIValue(x, st.units[s]).toPrecision(6)));
+      filling = true;
+      refresh();
+      filling = false;
+      changed();
+    },
+  };
+  CALCULATORS.set(e.id, shared);
 
   root.addEventListener("input", (ev) => {
     const t = ev.target as HTMLInputElement;
