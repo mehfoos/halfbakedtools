@@ -105,3 +105,4 @@ textbook: it does not repeat derivations, and it leaves out pure mathematics.
 | 2026-12-25 | Frozen-in flux rests on Maxwell's third equation and the Lorentz force, not on Ohm's law V = IR, with perfect conduction as a condition | Claude Fable. The "ideal Ohm's law" of the source is E + v × B = 0, a different statement |
 | 2026-12-25 | A further link may name a second source, as a deeper link may | Claude. The notes on the hollow sphere say "equilibrium" and do not name Newton |
 | 2026-12-25 | The four pages on Hawking radiation say under the formula that it has not been observed, with a source (`observed` in the record) | Owner, by card: first for a preview, then to put it live. A reader could take the result for something seen |
+| 2026-12-26 | The calculator accepts an answer when what is left over is no more than the rounding of the largest terms | Claude. Measured against the two sides alone, a true answer failed whenever one side was 0 |

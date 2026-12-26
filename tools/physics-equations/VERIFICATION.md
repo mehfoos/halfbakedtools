@@ -684,3 +684,13 @@ Found while looking for the sources above. Read and changed by Claude Opus; no p
 - **Hawking radiation has not been observed.** The four pages on it now say so. Eslamzadeh and Soroushfar (December 2025), abstract: no direct detection so far. Carlip (2008), section 1: not yet directly observed; section 2.4: some eight orders of magnitude colder than the cosmic microwave background for a black hole as heavy as a star.
   Both were read in the files from arXiv.
 - **Owner's copies** of the four sources used here are filed. The SHA-256 taken in the owner's browser matches a separate download of each.
+
+## Faults in the tool found while making the drawings (26 Dec 2026)
+
+Found by the makers and the readers of the drawings, corrected by Claude Opus.
+
+- **The calculator missed answers of equations with 0 on one side** (`stability-two-dimensions`): for a trace of −0.8 and a determinant of −2 it rejected a true growth rate, because it measured the rounding error against 0. It now measures it against the largest term that is added up. Tests: `solve.test.ts`.
+- **The page could hang on a graph that is flat but for rounding** (`stress-transformation-normal` at an angle of 90°): the steps of the axis were smaller than a number that size can hold, so counting them never ended. A range that narrow now counts as one value. Test: `plot.test.ts`.
+- **A velocity added to the speed of light** (`velocity-addition-relativistic`) gave no answer when rounding put the result a hair above c. An answer that lies past the edge of its range by rounding alone is now that edge.
+- **Two-atom chain** (`two-atom-chain-acoustic`): for a wave number of 0 the calculator gave 262,144 rad/s where the answer is 0, the leftover of two equal large terms. It now solves the same equation without that difference.
+- **The Moon's tidal pull** (`tidal-acceleration-radial`): the page gave the lift as 6 parts in 100 million of Earth's gravity. Its own formula and example give 11 for the lift; about 6 is the press halfway between. Two readers worked it out separately.

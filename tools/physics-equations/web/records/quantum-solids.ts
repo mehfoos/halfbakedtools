@@ -338,6 +338,7 @@ export const QUANTUM_SOLIDS: Entry[] = [
     id: "two-atom-chain-acoustic", name: "Acoustic vibrations of a chain with two kinds of atoms", aka: ["acoustic branch", "acoustic phonons"], kind: "derived", form: "calculable",
     subject: "matter", topic: "solids", level: 3,
     formula: "omega_ac^2 = c_1/mu - c_1*sqrt(1/mu^2 - (4/(M_1*M_2))*sin((1/2)*k*a)^2)",
+    calc: { formula: "omega_ac^2*(1/mu + sqrt(1/mu^2 - (4/(M_1*M_2))*sin((1/2)*k*a)^2)) = c_1*(4/(M_1*M_2))*sin((1/2)*k*a)^2", note: "The calculator uses the same equation multiplied by the sum of its two terms, so that it stays exact for very long waves, where those two terms are almost equal." },
     statement: "This is the slower of the two ways in which a row of two kinds of atoms can vibrate. For long waves neighbours move together, and the wave is ordinary sound.",
     symbols: {
       omega_ac: { q: "angular-velocity", meaning: "angular frequency of the acoustic vibration. The source writes ω", min: 0 },

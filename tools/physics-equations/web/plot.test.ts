@@ -188,3 +188,10 @@ test("escaping, determinism and sizes", () => {
     assert.ok(!p.svg.includes("NaN"));
   }
 });
+
+test("a line that is flat but for rounding is drawn as flat, and does not hang", () => {
+  const dust = (x: number): number => 20 + 3.7e-33 * x - 60 * 6.1e-17 * (x > 0 ? 1 : 0);
+  assert.deepEqual(niceTicks(20, 20 + 7e-15), [20]);
+  const p = plot({ width: 600, height: 400, x: { min: -100, max: 100, label: "x" }, y: { label: "y" }, series: [{ label: "y", f: dust }], ariaLabel: "flat" });
+  assert.ok(p.scale.yMin < 19.9 && p.scale.yMax > 20.1, JSON.stringify(p.scale));
+});

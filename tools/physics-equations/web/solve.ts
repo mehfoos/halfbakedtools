@@ -427,6 +427,13 @@ const DEFAULT_RANGES: [number, number][] = [[-1e12, -1e-12], [1e-12, 1e12]];
 // Atoms and galaxies lie outside those. Searched only when the first ranges hold no answer.
 const WIDE_RANGES: [number, number][] = [[-1e45, -1e12], [-1e-12, -1e-45], [1e-45, 1e-12], [1e12, 1e45]];
 
+/** The size of the largest terms that a side adds up: what its rounding errors are measured against. */
+function termSize(e: Node, scope: Record<string, number>): number {
+  if (e.t === "neg") return termSize(e.x, scope);
+  if (e.t === "bin" && (e.op === "+" || e.op === "-")) return Math.max(termSize(e.l, scope), termSize(e.r, scope));
+  return Math.abs(evaluate(e, scope));
+}
+
 export function solveFor(eq: Equation, unknown: string, env: Record<string, number>, opts: SolveOpts = {}): SolveResult {
   for (const s of symbolsOf(eq)) {
     if (s !== unknown && !Object.prototype.hasOwnProperty.call(env, s)) throw new FormulaError(`No value given for "${s}"`);
@@ -443,14 +450,20 @@ export function solveFor(eq: Equation, unknown: string, env: Record<string, numb
   };
   const f = (x: number): number => { const [l, r] = sides(x); return l - r; };
   // A closed form can lose digits to cancellation; accept it if a true root lies right beside it.
+  // Where a side is 0, or a small difference of large terms, the leftover can only be as small as the rounding of those terms.
+  const holds = (x: number): boolean => {
+    if (balances(x)) return true;
+    const [l, r] = sides(x);
+    return Math.abs(l - r) <= 1e-14 * Math.max(termSize(eq.lhs, scope), termSize(eq.rhs, scope));
+  };
   const polish = (x: number): number | null => {
-    if (balances(x)) return x;
+    if (holds(x)) return x;
     for (const w of [1e-12, 1e-10, 1e-8]) {
       const h = w * Math.max(Math.abs(x), 1e-300);
       const fa = f(x - h), fb = f(x + h);
       if (Number.isFinite(fa) && Number.isFinite(fb) && fa * fb <= 0) {
         const r = fa === 0 ? x - h : fb === 0 ? x + h : bisect(f, x - h, x + h, fa);
-        if (r !== null && balances(r)) return r;
+        if (r !== null && holds(r)) return r;
       }
     }
     return null;
@@ -494,8 +507,10 @@ export function solveFor(eq: Equation, unknown: string, env: Record<string, numb
   const inRange = (x: number): boolean =>
     !(opts.min !== undefined && (opts.exclusiveMin ? x <= opts.min : x < opts.min)) &&
     !(opts.max !== undefined && (opts.exclusiveMax ? x >= opts.max : x > opts.max));
+  // A rounding error past the edge is the edge: a speed of exactly c.
+  const edge = (x: number): number => { for (const m of [opts.exclusiveMin ? undefined : opts.min, opts.exclusiveMax ? undefined : opts.max]) if (m && Math.abs(x - m) <= 4e-16 * Math.abs(m)) return m; return x; };
   const kept: Root[] = [];
-  for (const r of found.sort((p, q) => p.value - q.value)) {
+  for (const r of found.map((q) => ({ ...q, value: edge(q.value) })).sort((p, q) => p.value - q.value)) {
     if (!inRange(r.value)) { rejected.push({ value: r.value, reason: "Outside the allowed range for this quantity." }); continue; }
     const last = kept[kept.length - 1];
     if (last && Math.abs(r.value - last.value) <= 1e-9 * Math.max(Math.abs(r.value), Math.abs(last.value))) continue;

@@ -141,7 +141,7 @@ export const PLANETS: Entry[] = [
     id: "tidal-acceleration-radial", name: "Tidal acceleration at a planet's surface", aka: ["tidal acceleration", "vertical part of the tide-raising force"], kind: "derived", form: "calculable",
     subject: "astronomy", topic: "planets", level: 3,
     formula: "a_r = G*M_M*R_E/a^3*(3*sin(theta)^2-1)",
-    statement: "This is how much the Moon lifts or presses on the ground at each place. It lifts on the side that faces the Moon and on the opposite side, and presses in between. The lift itself is tiny, about 6 parts in 100 million of Earth's gravity. The sideways part of the tidal force is what moves the water.",
+    statement: "This is how much the Moon lifts or presses on the ground at each place. It lifts on the side that faces the Moon and on the opposite side, and presses in between. The lift is tiny: right below the Moon and on the opposite side it is about 11 parts in 100 million of Earth's gravity. The press halfway between is half as strong. The sideways part of the tidal force is what moves the water.",
     symbols: {
       a_r: { q: "acceleration", meaning: "tidal acceleration away from the centre of Earth, negative when it presses down" }, M_M: pos("mass", "mass of the Moon"), R_E: pos("distance", "radius of Earth", "km"),
       a: pos("distance", "distance between the centres of Earth and Moon", "km"), theta: { q: "angle", meaning: "angle at the centre of Earth, counted so that the Moon stands at 90°", unit: "deg" },

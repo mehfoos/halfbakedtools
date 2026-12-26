@@ -109,6 +109,7 @@ function clean(v: number, step: number, scale: number): number {
 export function niceTicks(min: number, max: number, target = 6): number[] {
   if (!Number.isFinite(min) || !Number.isFinite(max)) return [];
   if (!(max > min)) return min === max ? [min] : [];
+  if (max - min <= 1e-12 * Math.max(Math.abs(min), Math.abs(max))) return [min]; // steps too small to count: adding 1 would change nothing, for ever
   const step = niceStep(max - min, target);
   const scale = Math.max(Math.abs(min), Math.abs(max));
   const out: number[] = [];
@@ -267,7 +268,8 @@ function autoRange(vals: number[], log: boolean, target: number): [number, numbe
   }
   let a: number;
   let b: number;
-  if (hi === lo) {
+  if (hi - lo <= 1e-12 * Math.max(Math.abs(hi), Math.abs(lo))) { // one value, but for rounding
+    lo = hi;
     const d = lo === 0 ? 1 : Math.abs(lo) * 0.1;
     a = lo - d;
     b = hi + d;

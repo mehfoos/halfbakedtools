@@ -239,3 +239,19 @@ test("an unknown that drops out is reported, not answered with thousands of valu
   assert.match(none.message ?? "", /drops out/);
   assert.equal(solveFor(eq, "tau", { q: 1, Q: 2, t: 3 }, { min: 0, exclusiveMin: true }).roots.length, 1);
 });
+
+test("both roots are kept when one side of the equation is 0", () => {
+  for (const tr of [-3, -0.8, 0.4, 1, 2.7]) for (const det of [-2, -1.7, -0.3, 0.02]) {
+    if (tr * tr < 4 * det) continue;
+    const r = values("lambda^2 - tr*lambda + det = 0", "lambda", { tr, det }), root = Math.sqrt(tr * tr - 4 * det);
+    assert.equal(r.length, 2, `${tr} ${det}: ${r}`);
+    assert.ok(close(r[0], (tr - root) / 2, 1e-7) && close(r[1], (tr + root) / 2, 1e-7), `${tr} ${det}: ${r}`);
+  }
+  // a false root of a squared equation is still set aside
+  assert.deepEqual(values("sqrt(x + 6) - x = 0", "x", {}, { numericRange: [-10, 10] }).map((x) => Math.round(x * 1e6) / 1e6), [3]);
+});
+
+test("an answer at the very edge of its range is kept, in spite of rounding", () => {
+  const c = 299792458;
+  for (const v of [0.1, 0.37, 0.6, 0.83, 0.95]) assert.deepEqual(values("u*(1 + v*w/c^2) = v + w", "u", { v: v * c, w: c, c }, { min: -c, max: c }).map(Math.round), [c]);
+});
