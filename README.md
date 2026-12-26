@@ -17,7 +17,7 @@ its name, summary and status label, and its `README.md` starts with what is bein
 ```
 AGENTS.md            the rules (CLAUDE.md points to it)
 tools/<slug>/        one self-contained folder per tool; tools/_template/ is the starting point
-  tool.json          name, summary, tagline, order, topic, status label (the only place it is set), health, pages
+  tool.json          name, summary, tagline, order, topic, status label (the only place it is set), health, pages, offline copy
   pages/             the tool's pages, served at /tools/<slug>/…; one is methods.astro
   web/               browser code and its tests (*.test.ts)
   references.json    the tool's references, in citation order

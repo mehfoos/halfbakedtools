@@ -32,4 +32,7 @@ const pageLabel = tool.pages.find((p) => p.page === page)?.label;
   </nav>
   <slot />
   {refs && <References file={refs} />}
+  {tool.offline && (
+    <p slot="footer" data-offline><a href={pageHref(base, tool, "offline")} download={`${slug}-offline.html`}>Download this tool to use offline</a> (one HTML file<span data-offline-size></span>)</p>
+  )}
 </Base>

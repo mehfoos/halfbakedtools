@@ -1,8 +1,9 @@
 import { defineConfig } from "astro/config";
-import { readdirSync, existsSync, readFileSync } from "node:fs";
+import { readdirSync, existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { join } from "node:path";
+import { offlineCopyFromBuild } from "./site/src/lib/offline-copy.mjs";
 
 const ROOT = fileURLToPath(new URL(".", import.meta.url));
 const TOOLS = join(ROOT, "tools");
@@ -59,6 +60,37 @@ export function inlineScriptProblems(html) {
   return problems;
 }
 
+/**
+ * For each tool with "offline": true in its tool.json, puts its built pages into one HTML file at
+ * /tools/<slug>/offline/ (site/src/lib/offline-copy.mjs) and writes the file's size beside the footer's link to it.
+ */
+function offlineCopies() {
+  let config;
+  return {
+    name: "halfbakedtools:offline-copies",
+    hooks: {
+      "astro:config:done": ({ config: c }) => { config = c; },
+      "astro:build:done": ({ dir }) => {
+        const out = fileURLToPath(dir), base = config.base.endsWith("/") ? config.base : `${config.base}/`;
+        const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+        for (const slug of toolFolders()) {
+          const tool = JSON.parse(readFileSync(join(TOOLS, slug, "tool.json"), "utf8"));
+          if (!tool.offline) continue;
+          const html = offlineCopyFromBuild({ out, tool, site: config.site, base, fontsDir: join(ROOT, "site/src/assets/fonts"), date });
+          mkdirSync(join(out, "tools", slug, "offline"), { recursive: true });
+          writeFileSync(join(out, "tools", slug, "offline", "index.html"), html);
+          const size = `${(Buffer.byteLength(html) / 1e6).toFixed(1)} MB`;
+          for (const { page } of tool.pages) {
+            const file = join(out, "tools", slug, page === "index" ? "" : page, "index.html");
+            writeFileSync(file, readFileSync(file, "utf8").replace("<span data-offline-size></span>", `, ${size}`));
+          }
+          console.log(`Offline copy of ${slug}: ${size}`);
+        }
+      },
+    },
+  };
+}
+
 function checkInlineScripts() {
   return {
     name: "halfbakedtools:check-inline-scripts",
@@ -90,7 +122,7 @@ export default defineConfig({
   outDir: "./dist",
   trailingSlash: "always",
   build: { format: "directory" },
-  integrations: [toolRoutes(), checkInlineScripts()],
+  integrations: [toolRoutes(), offlineCopies(), checkInlineScripts()],
   vite: {
     // Scripts are always served as files, never copied into the page, so tool pages need no 'unsafe-inline' for
     // scripts (see checkInlineScripts). Other assets keep the default (inlined below 4 KB).

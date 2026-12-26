@@ -8,6 +8,7 @@
   "status": "alpha",
   "health": true,
   "added": "2026-12-06",
+  "offline": true,
   "pages": [
     {
       "page": "index",

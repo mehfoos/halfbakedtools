@@ -7,6 +7,8 @@ export type Tool = {
   /** Position within its topic on the home page (lower first); ties go A to Z. */
   order?: number;
   status: "alpha" | "beta" | "stable"; added: string; pages: ToolPage[];
+  /** Offer all the tool's pages as one HTML file, linked in the footer (offline-copy.mjs). For tools made of ordinary pages. */
+  offline?: boolean;
 };
 
 const found = import.meta.glob<Tool>("../../../tools/*/tool.json", { eager: true, import: "default" });

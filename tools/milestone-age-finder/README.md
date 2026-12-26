@@ -6,8 +6,11 @@ when to speak to a professional. It collates what bodies have published and adds
 averaged or merged, and the milestone pages ask nothing about a child. The Height and weight page does: it places a
 child's height, weight, body mass index and head size in published growth references.
 
-## Status and next (24 Dec 2026)
+## Status and next (26 Dec 2026)
 
+- **Offline copy (26 Dec 2026, owner's ask):** the whole tool as one HTML file, linked in the footer. `"offline": true` in
+  `tool.json`; made from the built pages by `site/src/lib/offline-copy.mjs`, so new pages are included by themselves.
+  Checked in headless Chrome from disk only; not in Safari, Firefox or on real phones.
 - **Height and weight page, live since 24 Dec 2026 (PR 53, on the owner's word).** `pages/growth.astro`,
   `web/growth.ts` (row choice, LMS), `web/growth-charts.ts` (drawing), `web/growth-ui.ts` (page),
   `data/growth.json` built by `pipeline/build_growth.py FOLDER_OF_COPIES` (needs `pdftotext`). References: WHO, China,

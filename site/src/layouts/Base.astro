@@ -52,6 +52,7 @@ const nav = [
         <li><a href={`${base}about/`}>About</a></li>
         <li><a href={`${base}privacy/`}>Privacy</a></li>
       </ul>
+      <slot name="footer" />
       <p>{site.tagline} No cookies, no tracking. Information only; not medical, financial or legal advice.</p>
     </footer>
     <script>
