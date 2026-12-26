@@ -198,9 +198,9 @@ export const HILL = { sea: 101.3, denver: 83.4 };
 export const steam = (T: number): number => HILL.sea * Math.exp((BRINE.vap / R) * (1 / BRINE.Tb - 1 / T));
 export const boilsAt = (P: number): number => 1 / (1 / BRINE.Tb - (R / BRINE.vap) * Math.log(P / HILL.sea));
 const hill: Picture = {
-  entries: ["clausius-clapeyron", "clausius-clapeyron-exponential"], title: "Why water boils sooner on a mountain", w: 360, h: 232, still: 0,
+  entries: ["clausius-clapeyron", "clausius-clapeyron-exponential", "clausius-clapeyron-slope"], title: "Why water boils sooner on a mountain", w: 360, h: 232, still: 0,
   alt: "The vapour pressure of water climbs ever more steeply with temperature. A level line for the air pressure at sea level meets it at 100 degrees. A lower line, for the air pressure in Denver, meets it at about 94 and a half degrees.",
-  caption: "The curve is the vapour pressure of water. Water boils where it reaches the pressure of the air around it. Denver lies high above the sea, so the air there presses less, and water boils at about 94.5 °C. Food takes longer to cook in it. The curve takes the heat of evaporation as the same at all these temperatures.",
+  caption: "The curve is the vapour pressure of water. Water boils where it reaches the pressure of the air around it. Denver lies high above the sea, so the air there presses less, and water boils at about 94.5 °C. Food takes longer to cook in it. The curve gets steeper as it climbs: near 100 °C the pressure rises by about 3.6 kPa for each degree. The curve takes the heat of evaporation as the same at all these temperatures.",
   draw() {
     const gx = 44, gy = 192, X = (T: number): number => gx + (T - 343.15) * 7, Y = (P: number): number => gy - P * 1.25, T2 = boilsAt(HILL.denver), meet = (T: number, P: number, cls: string): string => line(gx, Y(P), 350, Y(P), cls) + line(X(T), Y(P), X(T), gy, cls) + dot(X(T), Y(P), 5, "pp-b pp-full");
     return axes(gx, gy, 308, 180, "", sym("P")) + meet(BRINE.Tb, HILL.sea, "pp-line pp-dash") + meet(T2, HILL.denver, "pp-line pp-dots") + path(range(343.15, 383.15, 60).map((T) => [X(T), Y(steam(T))]), "pp-a") + dot(X(BRINE.Tb), Y(HILL.sea), 5, "pp-b pp-full") + dot(X(T2), Y(HILL.denver), 5, "pp-b pp-full")
@@ -271,9 +271,9 @@ const bonds: Picture = {
 export const WATER = { H: 44.01, S: 0.1188 }; // kJ and kJ/K for evaporating one mole, from the record
 export const turning = WATER.H / WATER.S;
 const drive: Picture = {
-  entries: ["gibbs-energy-change", "equilibrium-temperature"], title: "When the entropy wins", w: 360, h: 232, still: 0,
+  entries: ["gibbs-energy-change", "equilibrium-temperature", "entropy-of-phase-change"], title: "When the entropy wins", w: 360, h: 232, still: 0,
   alt: "Two lines against temperature for water that evaporates. The enthalpy change is a level line, and temperature times the entropy change rises. They cross at about 370 kelvin. The gap between them is the change in Gibbs energy, positive on the left and negative on the right.",
-  caption: "Evaporating water takes in heat, ΔH, and gains entropy. The entropy counts for more as T rises. The gap between the lines is ΔG. Left of the crossing ΔG is positive, and vapour at a pressure of 1 bar turns to water. Right of it ΔG is negative, and the water boils away. The lines are for one mole, taking ΔH and ΔS as the same throughout. The upright scale does not begin at zero.",
+  caption: "Evaporating water takes in heat, ΔH, and gains entropy. The entropy counts for more as T rises. The gap between the lines is ΔG. Left of the crossing ΔG is positive, and vapour at a pressure of 1 bar turns to water. Right of it ΔG is negative, and the water boils away. At the crossing neither wins: ΔH = TΔS, and water and vapour stay side by side. That is the boiling point, which these lines put at about 370 K. The lines are for one mole, taking ΔH and ΔS as the same throughout. The upright scale does not begin at zero.",
   draw() {
     const gx = 40, gy = 192, X = (T: number): number => gx + (T - 280) * 1.62, Y = (E: number): number => gy - (E - 30) * 6.6, S = (T: number): number => Y(WATER.S * T), L = Y(WATER.H), c = X(turning), g = 300, k = 440;
     return area([[X(280), L], [c, L], [X(280), S(280)]], "pp-area-b") + area([[c, L], [X(456), L], [X(456), S(456)]]) + axes(gx, gy, 308, 180, "", "") + text(gx + 9, 22, "kJ", "start", "pp-small") + text(342, gy + 17, sym("T")) + line(gx, L, X(456), L, "pp-b") + line(X(280), S(280), X(456), S(456), "pp-a") + line(c, L, c, gy, "pp-line pp-dash") + dot(c, L, 5, "pp-line pp-full")

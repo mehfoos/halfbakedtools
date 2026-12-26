@@ -15,7 +15,7 @@ const sway = (a: number, b: number, t: number, loop: number): number => a + ((b 
 /** The 16 ways to put four particles into two halves, sorted by the number of them on the right. Bit i of a way says where particle i is. */
 export const WAYS: number[][] = [0, 1, 2, 3, 4].map((k) => range(0, 15, 15).filter((m) => [0, 1, 2, 3].filter((i) => m & (1 << i)).length === k));
 const arrangements: Picture = {
-  entries: ["boltzmann-entropy"], title: "Why four particles are rarely all on one side", w: 360, h: 226, still: 0,
+  entries: ["boltzmann-entropy", "entropy-change-microstates"], title: "Why four particles are rarely all on one side", w: 360, h: 226, still: 0,
   alt: "All sixteen ways to put four particles into the two halves of a box, in five columns. One way has all four on the left, four ways have three on the left, six have two on each side, then four and one again.",
   caption: "Each small box is one arrangement of four particles, and each particle keeps its own corner so that you can tell them apart. All on the left can be done in only W = 1 way, but two on each side in 6 ways. If all arrangements are equally probable, the even spread turns up most often, and it has the highest entropy. From one way to six, the entropy grows by k_B ln 6.",
   draw() {
@@ -59,9 +59,9 @@ const addUp: Picture = {
 export const upper = (T: number): number => 1 / (1 + Math.exp(1 / T));
 export const TWO = [0.25, 1, 4];
 const twoLevels: Picture = {
-  entries: ["two-level-population", "two-level-energy"], title: "A hundred systems with two levels each", w: 360, h: 236, still: 0,
+  entries: ["two-level-population", "two-level-energy", "two-level-heat-capacity"], title: "A hundred systems with two levels each", w: 360, h: 236, still: 0,
   alt: "Three pictures of a hundred dots on two levels. When it is cold, 2 dots are on the upper level. When the thermal energy equals the step, 27 are there, and when it is four times the step, 44.",
-  caption: "Each dot is one system, drawn on the level it is in, and the numbers are the averages. The hotter it is, the more are on the upper level, but never more than half. p₁ is the share on the lower level, and the step ε is the ΔE of that equation. The average energy U is ε times the share on the upper level, so it stays below ½ε.",
+  caption: "Each dot is one system, drawn on the level it is in, and the numbers are the averages. The hotter it is, the more are on the upper level, but never more than half. p₁ is the share on the lower level. The step between the levels is ε, which the equation for p₁ writes as ΔE. The average energy U is ε times the share on the upper level, so it stays below ½ε. From the second box to the third the temperature is four times as high, yet U rises by only 0.17ε: once the two levels are almost equally full, warming takes hardly any heat.",
   draw() {
     const hi = 60, lo = 164, crowd = (x: number, y: number, k: number, cls: string): string => range(0, k - 1, Math.max(1, k - 1)).map((i) => dot(x + 5 + (i % 10) * 9.6, y - 5.5 - Math.floor(i / 10) * 8.6, 3, cls)).join("");
     return arrow(26, lo, 26, hi, "pp-line") + text(18, (lo + hi) / 2 + 5, sym("ε"), "end") + TWO.map((T, i) => {

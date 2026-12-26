@@ -43,12 +43,12 @@ export const LEAN = 0.26; // greatest shear strain drawn
 const leaning: Picture = {
   entries: ["shear-strain", "hookes-law-shear"], title: "A square pushed out of shape", w: 360, h: 206, still: 2, loop: 4,
   alt: "Four arrows along the sides of a square push it into a leaning shape and let it go again. Its top moves by delta x over a height L. Beside it, a point runs up and down a straight line of shear stress against shear strain.",
-  caption: "The shear strain γ is the sideways shift Δx divided by the height L. For a small lean it is also the angle of the lean in radians. The lean grows in step with the shear stress τ, as long as the stress is low. It is drawn far larger than in most solids.",
+  caption: "The shear strain γ is the sideways shift Δx divided by the height L, and for a small lean it is also the angle of the lean in radians. As long as the stress is low, the lean grows in step with the shear stress τ, and the steepness of the line in the graph is the shear modulus G. The lean is drawn far larger than in most solids.",
   draw(t) {
     const s = sway(t, 4), g = LEAN * s, x = 54, y = 160, L = 104, d = g * L, q = 62 * s, gx = 232, gy = 160;
     return rect(x, y - L, L, L, "pp-dashed") + area([[x, y], [x + L, y], [x + L + d, y - L], [x + d, y - L]], "pp-block")
       + [[1, 0, 1], [0, 1, 1], [-1, 0, -1], [0, -1, -1]].map(([a, b, k]) => { const [e, f] = b ? [0, (k * q) / 2] : [(k * q) / 2, 0], u = b * 41, v = a * 41, at = (p: number, o: number): Pt => [x + L / 2 + d / 2 + p + (o * d) / L, y - L / 2 - o], [x1, y1] = at(u - e, v - f), [x2, y2] = at(u + e, v + f); return vector(x1, y1, x2 - x1, y2 - y1, "pp-b"); }).join("") + (s > 0.3 ? text(x + L / 2 + d / 2, y - L / 2 + 5, sym("τ")) : "")
-      + (d > 8 ? arc(x, y, 34, Math.PI / 2 - Math.atan(g), Math.PI / 2, "pp-line") + text(x - 11, y - 42, sym("γ")) + span(x, y - L - 22, x + d, y - L - 22, "") + text(x + d / 2, y - L - 31, `${D}${sym("x")}`) : "") + span(28, y, 28, y - L, sym("L"), -1)
+      + (d > 8 ? arc(x, y, 62, Math.PI / 2 - Math.atan(g), Math.PI / 2, "pp-line") + text(x - 11, y - 62, sym("γ")) + span(x, y - L - 22, x + d, y - L - 22, "") + text(x + d / 2, y - L - 31, `${D}${sym("x")}`) : "") + span(28, y, 28, y - L, sym("L"), -1)
       + axes(gx, gy, 114, 112, sym("γ"), sym("τ")) + line(gx, gy, gx + 96, gy - 96, "pp-a") + dot(gx + 88 * s, gy - 88 * s, 5.5, "pp-b pp-full");
   },
 };
@@ -138,7 +138,7 @@ const slices: Picture = {
     const one = (x: number, R: number, g: string, r: string): string => {
       const cy = 82, x2 = x + SLICE.dx, a = SLICE.dphi / 2, [px, py] = onShaft(x, cy, R, a), tilt = Math.atan((R * SLICE.dphi) / SLICE.dx);
       return shaft(x, x2, cy, R) + along(x, x2, cy, R, a, 0, "pp-line pp-dash") + along(x, x2, cy, R, a, 2 * a, "pp-a") + line(x2, cy, ...onShaft(x2, cy, R, a), "pp-line pp-dash") + line(x2, cy, ...onShaft(x2, cy, R, -a), "pp-a") + dot(x2, cy, 2.5, "pp-line pp-full")
-        + arc(px, py, 52, -tilt, 0, "pp-line") + text(px + 52, py - 7, g) + text(x2 + 4, cy + 5, `${D}${sym("φ")}`, "start", "pp-on") + line(x2, cy - R, x2 + 42, cy - R, "pp-thin") + line(x2 + 30, cy, x2 + 42, cy, "pp-thin") + span(x2 + 38, cy, x2 + 38, cy - R, r, 1) + span(x, 166, x2, 166, `${D}${sym("x")}`);
+        + arc(px, py, 52, -tilt, 0, "pp-line") + text(px + 52, py - 7, g) + text(x2 + (R < 40 ? 18 : 4), cy + (R < 40 ? 24 : 5), `${D}${sym("φ")}`, "start", "pp-on") + line(x2, cy - R, x2 + 42, cy - R, "pp-thin") + line(x2 + 30, cy, x2 + 42, cy, "pp-thin") + span(x2 + 38, cy, x2 + 38, cy - R, r, 1) + span(x, 166, x2, 166, `${D}${sym("x")}`);
     };
     return one(30, SLICE.R, sym("γ"), sym("ρ")) + one(200, SLICE.R / 2, `½${sym("γ")}`, `½${sym("ρ")}`) + text(72, 203, "whole piece", "middle", "pp-small") + text(242, 203, "its core", "middle", "pp-small");
   },
@@ -263,9 +263,9 @@ const shapes: Picture = {
   },
 };
 const sliding: Picture = {
-  entries: ["beam-shear-stress", "first-moment-of-area"], title: "Shear stress from top to bottom", w: 360, h: 226, still: 0.95, loop: 5,
+  entries: ["beam-shear-stress", "first-moment-of-area"], title: "Shear stress from top to bottom", w: 360, h: 226, still: 0.72, loop: 5,
   alt: "A level line moves up and down a rectangular cross-section, and the area above it is shaded. Beside it, the shear stress at the height of the line follows a parabola, zero at the top and bottom and greatest in the middle.",
-  caption: "For the shear stress at a height, take the area on one side of that line, here above it. Its first moment Q is the area A₁ times the distance y₁ from the neutral axis to its centre. Q is greatest when the line lies on the neutral axis. The width t is the same everywhere here, so τ is greatest there too.",
+  caption: "To find the shear stress at the height of the dashed line, take the area on one side of it, here the shaded area above. Its first moment Q is the area A₁ times the distance y₁ from the neutral axis, the dotted line, to the centre of that area. Q is greatest when the dashed line lies on the neutral axis. The width t is the same everywhere here, so τ is greatest there too.",
   draw(t) {
     const x = 46, w = 92, top = 20, H = 160, y0 = top + H / 2, u = 0.985 * Math.cos((2 * Math.PI * t) / 5), y = y0 - (u * H) / 2, c = (y + top) / 2, gx = 230, q = (z: number): number => 96 * (1 - z * z);
     return rect(x, top, w, H, "pp-block") + rect(x, top, w, y - top, "pp-area") + line(x - 14, y, gx + q(u), y, "pp-b pp-dash") + line(12, y0, gx + 112, y0, "pp-line pp-dots") + dot(x + w / 2, c, 3, "pp-a pp-full") + (y - top > 30 ? text(x + w / 2 - 20, c + 5, sym("A", "1")) : "")
@@ -432,7 +432,7 @@ export const COLUMNS = [{ L: 84, P: 64 }, { L: 168, P: 16 }];
 const buckling: Picture = {
   entries: ["euler-buckling-load", "euler-buckling-stress"], title: "Twice as long, a quarter of the load", w: 360, h: 244, still: 0,
   alt: "Two columns held by pins at both ends have bowed sideways in a single smooth curve. The longer one is twice as long and has buckled under a quarter of the load.",
-  caption: "Both columns have the same material and cross-section, and pins that let their ends turn but not move sideways. Both are slender enough to buckle before the material yields. The one twice as long buckles at a quarter of the critical load, so at a quarter of the stress too. Each bows in half a sine wave. The bow is enlarged.",
+  caption: "Both columns have the same material and cross-section, and pins that let their ends turn but not move sideways. Both are slender enough to buckle before the material yields. The one twice as long buckles at a quarter of the load that buckles the shorter one, so at a quarter of the stress too. Each bows in half a sine wave. The bow is enlarged.",
   draw() {
     const y0 = 226, one = (x: number, { L, P }: { L: number; P: number }, load: string, len: string): string => line(x, y0 - L, x, y0, "pp-thin pp-dash") + path(range(0, 1, 40).map((u) => [x + 0.13 * L * Math.sin(Math.PI * u), y0 - L * u]), "pp-a pp-thick") + dot(x, y0, 4, "pp-wheel") + dot(x, y0 - L, 4, "pp-wheel") + arrow(x, y0 - L - 6 - P, x, y0 - L - 6, "pp-b", Math.min(9, P * 0.6)) + text(x + 11, y0 - L - 4 - P / 2, load, "start") + line(x - 30, y0 - L, x - 6, y0 - L, "pp-thin") + span(x - 24, y0, x - 24, y0 - L, len, -1);
     return line(20, 231, 340, 231, "pp-ground") + one(104, COLUMNS[0], sym("P", "cr"), sym("L")) + one(248, COLUMNS[1], `¼${sym("P", "cr")}`, `2${sym("L")}`);

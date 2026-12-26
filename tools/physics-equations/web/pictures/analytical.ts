@@ -145,9 +145,9 @@ const jacobi: Picture = {
 /** A charge on a circle of radius r, whose centre is a distance d below the line where A is zero. Lengths stand for momenta, with qB = 1. */
 export const CHARGE = { d: 92, r: 48, state: (w: number): { depth: number; mv: number; qA: number } => ({ depth: CHARGE.d - CHARGE.r * Math.sin(w), mv: CHARGE.r * Math.sin(w), qA: CHARGE.d - CHARGE.r * Math.sin(w) }) };
 const charge: Picture = {
-  entries: ["momentum-charged-particle", "cyclic-coordinate-conservation"], title: "Two parts that change, a sum that does not", w: 360, h: 214, still: 0.55, loop: 5,
+  entries: ["momentum-charged-particle", "cyclic-coordinate-conservation", "lagrangian-charged-particle", "hamiltonian-charged-particle"], title: "Two parts that change, a sum that does not", w: 360, h: 214, still: 0.55, loop: 5,
   alt: "Left: a charge goes clockwise round a circle, among sideways arrows that show A, longer lower down. Right: an arrow qA and an arrow for m times the sideways velocity lie end to end. Both change as the charge moves, but they always end at the same dashed line, at the end of the arrow p.",
-  caption: "A positive charge circles in a steady, uniform magnetic field that points out of the page. Here A is chosen to point along x and to grow with the distance below the dashed line. Both parts of pₓ change as the charge moves, but pₓ itself does not, because x does not appear in the Lagrangian. Another choice of A would give another pₓ.",
+  caption: "A positive charge circles in a steady, uniform magnetic field that points out of the page. Here A is chosen to point along x and to grow with the distance below the dashed line. Both parts of pₓ change as the charge moves, but pₓ itself does not, because x appears neither in the Lagrangian nor in the Hamiltonian. Another choice of A would give another pₓ.",
   draw(t) {
     const w = Math.PI / 2 - (TAU * t) / 5, { d, r, state } = CHARGE, { mv, qA } = state(w), y0 = 26, cx = 126, x = cx + r * Math.cos(w), y = y0 + d - r * Math.sin(w), bx = 212, k = 0.92, end = bx + k * d;
     let s = line(10, y0, 188, y0, "pp-thin pp-dash") + text(100, 18, `${sym("A")} = 0`, "middle", "pp-small");

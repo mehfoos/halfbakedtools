@@ -146,9 +146,9 @@ const cone: Picture = {
 export const CROSSINGS = [180, 90, 30]; // angles between two momenta of the same size
 export const madeOf = (deg: number): { p: number; E: number } => ({ p: 2 * Math.cos((deg * DEG) / 2), E: 2 * Math.sin((deg * DEG) / 2) }); // |p₁ + p₂|c and E_cm over the energy of one particle, when pc = E
 const collide: Picture = {
-  entries: ["invariant-mass-two-particles"], title: "Head-on is best for making something new", w: 360, h: 238, still: 0,
+  entries: ["invariant-mass-two-particles", "center-of-mass-energy"], title: "Head-on is best for making something new", w: 360, h: 238, still: 0,
   alt: "Three pairs of particles with equal energies meet at 180, 90 and 30 degrees. Below each, a right-angled triangle with the same long side, the total energy 2E. One short side is the momentum of the pair, and the other is the energy for new particles, which is longest for the head-on meeting.",
-  caption: "Each particle brings the energy E, so large that its rest energy hardly counts. The slanted side is the total energy 2E, and the level side is the total momentum times c, which must stay. Only the upright side, E_cm, is there for making new particles. Head-on the momenta cancel, and everything can be used.",
+  caption: "Each particle brings the energy E, so large that its rest energy hardly counts. The slanted side is the total energy 2E, and the level side is the total momentum times c, which must stay. Only the upright side, the centre-of-mass energy E_cm (also written W), is there for making new particles. Head-on the momenta cancel, and everything can be used.",
   draw() {
     return CROSSINGS.map((d, i) => {
       const x = 8 + i * 120, m = x + 52, cy = 56, h = (d * DEG) / 2, L = 27, { p, E } = madeOf(d), k = 41, by = 206, bx = d === 180 ? x + 26 : m - (p * k) / 2, o = m - (d === 180 ? 0 : 14);

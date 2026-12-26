@@ -8,8 +8,10 @@ Pure mathematics is left out.
 
 - **Adjustable drawings, 26 Dec 2026** (owner, 25 Dec: a trial of ten, then on every equation they suit, right under the formula and above the calculator). 524 drawings with sliders on 586 equations, in 19 sets (`web/live/`); 237 of them move, and each has questions to guess first.
   They share their values with the page's calculator. Of the other 1,090 equations, 788 have a still or moving drawing (`web/pictures/`) and 302 have none.
-  **Next:** the owner's look at them on the live pages. A still or moving drawing where one of the 302 needs it (another piece of work). Two gaps seen on the way: `oxygen-content` does not say at which temperature and pressure the volume of gas is counted;
+  **Next:** the owner's look at them on the live pages. (Still and moving drawings: next point.) Two gaps seen on the way: `oxygen-content` does not say at which temperature and pressure the volume of gas is counted;
   no check on a real phone, in Safari or Firefox, or with a screen reader.
+- **Review of the still and moving drawings, from 25 Dec 2026** (owner, 25 Dec: does each one help a reader, and where is one missing?). 10 of the 29 sets are read (301 drawings): 66 got a small correction, none had to be redrawn. 23 more pages show a drawing that already existed; four pages lost
+  one that did not suit them, three of which have none until their new one is checked. **Next:** the other 19 sets; 163 new drawings are made but not here yet, because a model that did not make them has to check them first.
 - **Tables of measured values, 24 Dec 2026:** a "Tables" section (23 pages, 2,420 rows), 18 shapes as small calculators, and "Look up in a table…" in the calculators' list of common values.
   How they were made and checked: the methods page, `DECISIONS.md` and `VERIFICATION.md`. **Next:** an open source for the
   emissivity of building materials.
@@ -117,7 +119,7 @@ Pure mathematics is left out.
   (`empirical.ts`, 37 so far).
 - **Dimensions and drawings (owner, 22 Dec 2026, on a rendered preview):** each equation page has a Dimensions section, quantity pages
   list the quantities with the same dimensions, and the contents can be grouped by dimensions; all say that equal dimensions do not make
-  two quantities the same. 784 original drawings on the pages of 1,331 equations, 339 of them moving
+  two quantities the same. 784 original drawings on the pages of 1,351 equations, 339 of them moving
   (`pictures/`; the briefs and what the checks found are in `VERIFICATION.md`). Later batches of drawings in this style go live by
   themselves once their checks pass: 0 to 3 for each equation, usually 1, inspired by the sources but never copied.
 - **Checks:** each entry read against its source twice, the second time by an AI model that had not made the records, and compared

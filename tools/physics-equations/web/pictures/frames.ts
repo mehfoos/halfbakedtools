@@ -29,7 +29,7 @@ export const WELL = { e: 0.5, a: 1 / (1 - 0.5 ** 2), E: -(1 - 0.5 ** 2) / 2, U: 
 const valley: Picture = {
   entries: ["effective-potential", "radial-equation-of-motion"], title: "An orbit as a ball in a valley", w: 360, h: 240, still: 1.15, loop: 6,
   alt: "Left: a falling dashed curve U and a dotted curve for the turning add up to a solid curve with a valley. A ball in the valley moves between two distances. Right: at the same moments a body goes round an ellipse, nearer and further from the centre.",
-  caption: "The pull alone (dashed) has no bottom. The turning adds a steep wall near the centre (dotted). Their sum, U_eff, has a valley, so the distance r swings between two limits. The gap up to the level line E_cm is the energy of the motion in and out. This is an inverse-square pull, such as gravity.",
+  caption: "The pull alone (dashed) has no bottom. The turning adds a steep wall near the centre (dotted). Their sum, U_eff, has a valley, so the distance r swings between two limits. The level line is the total energy E_cm, and the gap up to it is the energy of the motion in and out. This is an inverse-square pull, such as gravity.",
   draw(t) {
     const gx = 34, gy = 112, px = 52, py = 92, k = 38, { a, e, E, U, turn } = WELL, eff = (r: number): number => U(r) + turn(r), P = kepler(t / 6, e), r = a * P.r, cx = 322, cy = 118;
     const plot = (f: (r: number) => number, from: number, cls: string): string => path(range(from, 3.7, 90).map((u) => [gx + u * px, gy - f(u) * py]), cls);
@@ -59,7 +59,7 @@ const FAMILY = [{ e: 0, cls: "pp-line" }, { e: 0.5, cls: "pp-a" }, { e: 1, cls: 
 const family: Picture = {
   entries: ["orbit-eccentricity-energy", "orbit-nearest-distance", "orbit-conic-section"], title: "Four paths with the same angular momentum", w: 360, h: 238, still: 0,
   alt: "A circle, an ellipse, a parabola and a hyperbola about the same centre. The circle keeps the same distance all the way round. The others pass nearer the centre on the right and reach further out on the left. The nearest distance of the ellipse is marked.",
-  caption: "The angular momentum and the inverse-square pull are the same for all four. The circle has the least energy possible. With more energy, still below zero, the path is an ellipse. Zero gives a parabola and more than zero a hyperbola, and these two never come back. The higher ε is, the smaller the nearest distance r_min.",
+  caption: "All four paths have the same angular momentum and the same inverse-square pull, and differ only in energy. The circle has the least energy possible, and with more energy, still below zero, the path is an ellipse. Zero, the energy of two bodies at rest infinitely far apart, gives a parabola and more than zero a hyperbola, and these two never come back. The higher the eccentricity ε (written e in some formulas), the smaller the nearest distance r_min, marked here for the ellipse.",
   draw() {
     const x = 252, y = 119, p = 46;
     let s = "";
@@ -107,7 +107,7 @@ const stars: Picture = {
   draw(t) {
     const a = 112, y = 102, w = (TURN * t) / 5 + 0.5, c = Math.cos(w), s = Math.sin(w);
     return PAIRS.map(([m1, m2], i) => {
-      const cx = i ? 258 : 70, r1 = a * m2, r2 = a * m1, R = (m: number): number => 15 * Math.cbrt(m * 2);
+      const cx = i ? 258 : 73, r1 = a * m2, r2 = a * m1, R = (m: number): number => 15 * Math.cbrt(m * 2);
       return dot(cx, y, r1, "pp-thin") + dot(cx, y, r2, "pp-thin") + line(cx - r1 * c, y + r1 * s, cx + r2 * c, y - r2 * s, "pp-line") + dot(cx - r1 * c, y + r1 * s, R(m1), "pp-block") + dot(cx + r2 * c, y - r2 * s, R(m2), "pp-nut") + line(cx - 5, y, cx + 5, y, "pp-b") + line(cx, y - 5, cx, y + 5, "pp-b")
         + text(cx + r2 * c * 0.5 + 12 * s, y - r2 * s * 0.5 + 12 * c + 5, sym("a"), "middle", "pp-on") + text(cx, 216, i ? "1.6 and 0.4" : "1 and 1", "middle", "pp-small");
     }).join("");
@@ -197,7 +197,7 @@ export const DECK = { v: 21, omega: 0.5 }; // walking speed and rate of turning,
 const walk: Picture = {
   entries: ["velocity-rotating-frame", "rotating-frame-derivative"], title: "Walking outwards on a turning disc", w: 360, h: 232, still: 2.9, loop: 3.7,
   alt: "Seen from above, a disc turns and someone walks outwards along a line painted on it. Three arrows show the velocity along the line, the velocity of the disc at that place at right angles to it, and their sum. The path seen from the ground is a spiral.",
-  caption: "On board, the walker goes straight along the painted line with the velocity v_rot. The turning adds ω × r′, which grows with the distance from the centre. Together they give v_fix, the velocity seen from the ground, which follows the dashed spiral. The centre of the disc stays in place here, so V_fix is zero.",
+  caption: "On board, the walker goes straight along the painted line with the velocity v_rot. The turning adds ω × r′, which grows with the distance from the centre. Their sum is v_fix, the velocity seen from the ground, along the dashed spiral (the centre of the disc stays in place, so V_fix is zero). The same rule gives the rate of change of any arrow G when it takes the place of the position r′.",
   draw(t) {
     const cx = 180, cy = 118, R = 92, { v, omega } = DECK, a0 = -85 * DEG, a = a0 + omega * t, r = v * t, at = (q: number, u: number): Pt => [cx + q * Math.cos(u), cy - q * Math.sin(u)], [x, y] = at(r, a), k = 1.35, c = Math.cos(a), s = Math.sin(a);
     const go: Pt = [k * v * c, -k * v * s], turn: Pt = [-k * omega * r * s, -k * omega * r * c];
@@ -261,11 +261,11 @@ export const SKEW = 35 * DEG; // angle between the light rod and the x axis
 const skew: Picture = {
   entries: ["angular-momentum-inertia-tensor", "inertia-tensor-product", "inertia-tensor-moment", "rotational-energy-angular-momentum"], title: "A slanted rod on an axle", w: 360, h: 232, still: 0, loop: 4,
   alt: "Two equal masses on a light rod that slants across a level axle, the x axis. As the axle turns, the arrow of the angular velocity stays along it. The arrow L, at right angles to the rod, sweeps round the axle.",
-  caption: "The arrow ω lies along the axle, but L is at right angles to the rod and goes round with it. Its part along the axle comes from the moment of inertia I_xx, and the part across from the product of inertia I_xy. Turning L round needs a torque, so the bearings feel it. The rod has no mass, and each mass counts as a point.",
+  caption: "The angular velocity ω lies along the axle, but the angular momentum L is at right angles to the rod and goes round with it. Its part along the axle comes from the moment of inertia I_xx, and only this part counts for the energy of the turning. The part across comes from the product of inertia I_xy, and turning it round needs a torque, which the bearings feel. The rod has no mass, and each mass counts as a point.",
   draw(t) {
     const cx = 172, cy = 112, a = 100, w = (TURN * t) / 4, c = Math.cos(w), s = Math.sin(w), X = a * Math.cos(SKEW), Y = a * Math.sin(SKEW), at = (x: number, y: number): Pt => [cx + x + 0.26 * y * s, cy - y * c], hoop = (x: number): string => oval(cx + x, cy, 0.26 * Y, Y, "pp-thin pp-dash");
     const k = 118 * Math.sin(SKEW), Lx = k * Math.sin(SKEW), Ly = -k * Math.cos(SKEW), p = at(X, Y), q = at(-X, -Y), tip = at(Lx, Ly), foot: Pt = [cx + Lx, cy];
-    return line(16, cy, 330, cy, "pp-line") + text(340, cy + 5, sym("x")) + hoop(X) + hoop(-X) + [30, 306].map((x) => box(x - 7, cy - 16, 14, 11) + box(x - 7, cy + 5, 14, 11)).join("") + line(...p, p[0] - 0.26 * Y * s, cy, "pp-thin") + line(...q, q[0] + 0.26 * Y * s, cy, "pp-thin") + line(...q, ...p, "pp-ground") + dot(...p, 10, "pp-block") + dot(...q, 10, "pp-block") + text(p[0] + 16, p[1] - 9, sym("m", "1"), "start", "pp-on") + text(q[0] - 14, q[1] + 16, sym("m", "2"), "end", "pp-on")
+    return line(16, cy, 330, cy, "pp-line") + text(340, cy + 5, sym("x")) + hoop(X) + hoop(-X) + [30, 306].map((x) => box(x - 7, cy - 16, 14, 11) + box(x - 7, cy + 5, 14, 11)).join("") + line(...p, p[0] - 0.26 * Y * s, cy, "pp-thin") + line(...q, q[0] + 0.26 * Y * s, cy, "pp-thin") + line(...q, ...p, "pp-ground") + dot(...p, 10, "pp-block") + dot(...q, 10, "pp-block") + text(p[0] + 16, p[1] + (c > 0 ? -9 : 20), sym("m", "1"), "start", "pp-on") + text(q[0] - 14, q[1] + 16, sym("m", "2"), "end", "pp-on")
       + line(...tip, ...foot, "pp-thin pp-dash") + arrow(cx, cy, cx + 62, cy, "pp-c") + text(cx + 72, cy + (c > 0 ? 20 : -9), sym("ω"), "middle", "pp-on") + arrow(cx, cy, ...tip, "pp-b") + text(tip[0] + 10, tip[1] + (c > 0 ? 14 : -5), sym("L"), "middle", "pp-on") + dot(cx, cy, 3.5, "pp-a pp-full");
   },
 };
@@ -303,9 +303,9 @@ const flip: Picture = {
 /** A thin plate (I₃ = 2I₁) whose axis leans so that it wobbles 9 times while it turns 4 times on its own axis, backwards. */
 export const PLATE = { ratio: 2, theta: Math.acos(8 / 9), wobbles: 9, turns: 4 };
 const wobble: Picture = {
-  entries: ["torque-free-precession-space", "torque-free-precession-body"], title: "A thrown plate that wobbles", w: 360, h: 232, still: 0.3, loop: 8,
+  entries: ["torque-free-precession-space", "torque-free-precession-body"], title: "A thrown plate that wobbles", w: 360, h: 232, still: 0.44, loop: 8,
   alt: "Left: a tilted plate seen from outside. Its axis and the arrow omega circle the fixed upright arrow L, on opposite sides of it. Right: the same plate drawn level. Here its axis stays still, and L and omega circle it.",
-  caption: "No torque acts on the plate, so L keeps its direction in space. The axis of the plate circles L, and so does ω, the axis about which the plate turns at that moment. Seen from the plate, ω circles the plate's own axis instead. For a thin flat plate I₃ is 2I₁, and the wobble is faster than the turning.",
+  caption: "No torque acts on the plate, so its angular momentum L keeps its direction in space. The axis of the plate circles L, and so does ω, the axis about which the plate turns at that moment. Seen from the plate, ω circles the plate's own axis instead. For a thin flat plate I₃ is 2I₁, and the wobble is faster than the turning.",
   draw(t) {
     const { theta, wobbles, turns } = PLATE, f = (TURN * wobbles * t) / 8, psi = (-TURN * turns * t) / 8, w3 = 42, wL = w3 * (2 / Math.cos(theta)), R = 62, cy = 146;
     const draw = (cx: number, N: V3, u: V3, L: V3, spin: number, home: boolean): string => {

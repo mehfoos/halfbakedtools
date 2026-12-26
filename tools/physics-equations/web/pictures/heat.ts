@@ -118,7 +118,7 @@ const plateau: Picture = {
 const slabs: Picture = {
   entries: ["heat-conduction", "r-factor"], title: "A wall, and one twice as thick", w: 360, h: 200, still: 0,
   alt: "Two walls of the same material between a warm side and a cold side. Four arrows of heat pass through the thin one and two through the one that is twice as thick.",
-  caption: "Each arrow stands for the same heat per second. Both walls have the same area, the same material and the same temperatures on their two sides. Doubling the thickness d doubles the R factor, and half as much heat gets through.",
+  caption: "Each arrow stands for the same heat per second, and P is the heat per second through the whole wall. Both walls have the same area, the same material and the same temperatures, T_h on the warm side and T_c on the cold side. Doubling the thickness d doubles the R factor, and half as much heat gets through.",
   draw() {
     const wall = (x: number, d: number, k: number, name: string, thick: string): string => box(x, 36, d, 112) + range(1, k, k - 1).map((i) => arrow(x - 24, 36 + (112 * (i - 0.5)) / k, x + d + 30, 36 + (112 * (i - 0.5)) / k, "pp-b")).join("") + text(x - 14, 24, sym("T", "h")) + text(x + d + 14, 24, sym("T", "c")) + text(x + d / 2, 24, name) + span(x, 162, x + d, 162, thick);
     return wall(48, 44, 4, sym("P"), sym("d")) + wall(208, 88, 2, `${half}${sym("P")}`, `2${sym("d")}`);
@@ -128,13 +128,13 @@ const slabs: Picture = {
 export const COOL = { from: 1.5, rate: 0.16 };
 export function cooled(s: number): number { let u = COOL.from; const k = 200; for (let i = 0; i < k; i++) { const m = u - (COOL.rate * (u ** 4 - 1) * s) / k / 2; u -= (COOL.rate * (m ** 4 - 1) * s) / k; } return u; }
 const glow: Picture = {
-  entries: ["stefan-boltzmann-law", "net-radiated-power"], title: "Radiation out, radiation in", w: 360, h: 196, still: 0.35, loop: 6,
+  entries: ["stefan-boltzmann-law", "net-radiated-power"], title: "Radiation out, radiation in", w: 360, h: 196, still: 0, loop: 6,
   alt: "A hot ball sends out radiation, shown by a long arrow, and takes in radiation from its cooler surroundings, shown by a short arrow. As it cools the long arrow shrinks until both are the same. A curve shows its temperature falling towards that of the surroundings.",
   caption: "The object radiates in proportion to the fourth power of its absolute temperature T₁. At the start T₁ is one and a half times T₂, so it gives off about five times as much as it takes in from the surroundings at T₂. It loses heat only by radiation, and is as good at taking radiation in as at giving it off. It cools until the two rates are equal. It still radiates then, but no longer loses heat.",
   draw(t) {
     const u = cooled(t), gx = 226, gy = 156, k = 17, at = (s: number): Pt => [gx + s * 19.5, gy - cooled(s) * 76], [x, y] = at(t), y2 = gy - 76;
     return dot(56, 92, 30, "pp-block") + text(56, 97, sym("T", "1")) + arrow(82, 72, 82 + k * u ** 4, 72, "pp-b", 9) + arrow(88 + k, 112, 88, 112, "pp-a", 9) + text(84, 58, "out", "start") + text(94, 135, "in", "start") + text(12, 182, `surroundings at ${sym("T", "2")}`, "start", "pp-small")
-      + axes(gx, gy, 130, 136, sym("t"), "") + text(gx + 9, 28, sym("T"), "start") + line(gx, y2, gx + 124, y2, "pp-a pp-dash") + path(range(0, 6, 40).map(at), "pp-b") + dot(x, y, 5.5, "pp-b pp-full") + text(gx - 6, y2 + 5, sym("T", "2"), "end") + text(gx - 6, gy - COOL.from * 76 + 7, sym("T", "1"), "end");
+      + axes(gx, gy, 130, 136, sym("t"), "") + text(gx + 9, 28, sym("T"), "start") + line(gx, y2, gx + 124, y2, "pp-a pp-dash") + path(range(0, 6, 40).map(at), "pp-b") + dot(x, y, 5.5, "pp-b pp-full") + text(gx - 14, y2 + 5, sym("T", "2"), "end") + text(gx - 14, gy - COOL.from * 76 + 7, sym("T", "1"), "end");
   },
 };
 
@@ -351,7 +351,7 @@ const STEPS = ["1. Heat in from the hot side", "2. No heat flow, it cools", "3. 
 const cycle: Picture = {
   entries: ["carnot-efficiency"], title: "The four steps of a Carnot cycle", w: 360, h: 236, still: 0.9, loop: 8,
   alt: "A closed loop of pressure against volume with two gently falling sides, at the hot and the cold temperature, joined by two steeper ones. A dot goes round it clockwise while a piston above moves out and back in.",
-  caption: "The gas expands while it takes in heat at T_h, and is squeezed back while it gives off heat at T_c. The shaded area is the work gained in each round. Here T_h is one and a half times T_c, so the efficiency is 1 − 1/1.5, a third. Every step is slow enough to be reversible, and no engine between these two temperatures does better.",
+  caption: "The gas expands while it takes in heat at T_h, and is squeezed back while it gives off heat at T_c. The shaded area is the work gained in each round. Here T_h is one and a half times T_c, both as absolute temperatures, so the gas gives off two thirds of the heat it takes in and turns a third into work: the efficiency is 1 − 1/1.5. Every step is slow enough to be reversible, and no engine between these two temperatures does better.",
   draw(t) {
     const gx = 40, gy = 206, at = ([V, p]: Pt): Pt => [gx + V * 53, gy - p * 88], leg = (i: number): Pt[] => range(i, i + 0.9999, 30).map((s) => at(carnot(s))), [V] = carnot(t / 2), here = at(carnot(t / 2)), m = at(carnot(0.45)), q = at(carnot(2.5));
     return lying(gx, V * 53, 268, 8) + axes(gx, gy, 306, 146, sym("V"), sym("p")) + area([0, 1, 2, 3].flatMap(leg), "pp-area-b") + path(leg(0), "pp-b pp-thick") + path(leg(1), "pp-line pp-dash") + path(leg(2), "pp-a pp-thick") + path(leg(3), "pp-line pp-dash") + text(m[0] + 10, m[1] - 8, sym("T", "h"), "start") + text(q[0] - 4, q[1] + 23, sym("T", "c"), "end", "pp-on") + dot(...here, 6, "pp-c pp-full") + text(348, 76, STEPS[Math.floor(t / 2) % 4]!, "end");

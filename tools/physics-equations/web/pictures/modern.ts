@@ -24,7 +24,7 @@ const lightClock: Picture = {
 const tickTriangle: Picture = {
   entries: ["time-dilation", "lorentz-factor"], title: "One tick of a light clock, seen by two observers", w: 360, h: 216, still: 0,
   alt: "Left, light goes straight up and down between two mirrors, over a height c times delta tau over 2. Right, the same clock moves sideways, and the light goes up and down along two slanted lines, each c times delta t over 2 long. The clock moves on by v times delta t.",
-  caption: "Left is what someone who travels with the clock sees. Right is what someone sees whom the clock passes at a steady v, here 0.6c. Both find the same speed of light c, so the longer path takes more time: Δt is longer than Δτ. Each half of the right side is a right-angled triangle, and Pythagoras' theorem gives the equation.",
+  caption: "Left is what someone who travels with the clock sees. Right is what someone sees whom the clock passes at a steady v, here 0.6c. Both find the same speed of light c, so the longer path takes more time: Δt is longer than Δτ. Each half of the right side is a right-angled triangle, and Pythagoras' theorem gives the ratio Δt/Δτ = 1/√(1 − v²/c²), the relativistic factor γ, here 1.25.",
   draw() {
     const H = 124, y = 166, half = H * CLOCK.beta * gamma(CLOCK.beta), a = 142, m = a + half, b = m + half, mirror = (x: number, q: number): string => line(x - 17, q, x + 17, q, "pp-ground");
     return mirror(34, y + 3) + mirror(34, y - H - 3) + arrow(30, y, 30, y - H, "pp-b") + arrow(38, y - H, 38, y, "pp-b") + text(47, y - H / 2 + 5, `${sym("c")}${D("τ")}/2`, "start")
@@ -52,23 +52,24 @@ const addition: Picture = {
     return line(x0, 10, x0, 190, "pp-line") + (s > 0.05 ? line(x0 + k * s, 10, x0 + k * s, 190, "pp-thin pp-dash") : "") + row(0, ADD.v, "pp-c", `ship: ${sym("v")} = 0.6${sym("c")}`) + row(1, ADD.u, "pp-a", `probe: ${sym("u")} = 0.88${sym("c")}`) + row(2, 1, "pp-b", `light: ${sym("c")}`) + row(3, ADD.v + ADD.w, "pp-line pp-dash", `plain sum: ${sym("v")} + ${sym("u′")} = 1.2${sym("c")} (wrong)`);
   },
 };
-export const EVENT = { beta: 0.5, x1: 2, t1: 1.5 }; // x′ and ct′, in the same unit of length
+export const EVENT = { beta: 0.6, x1: 2, t1: 1 }; // x′ and ct′, in the same unit of length
 export const seen = { x: gamma(EVENT.beta) * (EVENT.x1 + EVENT.beta * EVENT.t1), t: gamma(EVENT.beta) * (EVENT.t1 + EVENT.beta * EVENT.x1) };
 const spaceTime: Picture = {
   entries: ["lorentz-transformation-position", "lorentz-transformation-time", "spacetime-interval"], title: "One event, two observers", w: 360, h: 240, still: 0,
-  alt: "A graph with distance x across and time, as ct, upwards. A second pair of axes, x prime and ct prime, leans towards the slanted line of light between them. One event is read off on both pairs of axes, with different results.",
-  caption: "We read the place and time of the event on the upright axes, along the dashed lines. An observer who moves past at v = 0.5c uses the slanted axes, along the dotted lines, and finds another place and time. Both find the same speed of light, and the same x² − (ct)², the square of the space-time interval from the origin. Both set their clocks to zero when they met, at the origin. The scale on the slanted axes is 1.3 times as wide, so do not compare the two with a ruler.",
+  alt: "A graph with distance x across and time, as ct, upwards. A second pair of axes, x prime and ct prime, leans towards the slanted line of light between them. One event is read off on both pairs of axes: x is 3.25 and ct is 2.75 on the upright pair, x prime is 2 and ct prime is 1 on the slanted pair.",
+  caption: "We read the event on the upright axes, along the dashed lines: x = 3.25 and ct = 2.75. An observer who moves along x at v = 0.6c, and passes us at the origin, where both clocks read zero, uses the slanted axes, along the dotted lines, and finds x′ = 2 and ct′ = 1. The ct′ axis is that observer's own path, and the x′ axis joins the events that happen at time zero for them. Both find the same speed of light and the same x² − (ct)², here 3, the square of the space-time interval from the origin. The slanted scale is drawn about 1.5 times as wide, so read the numbers and do not compare the two with a ruler.",
   draw() {
-    const ox = 46, oy = 212, k = 56, g = gamma(EVENT.beta), at = (x: number, ct: number): [number, number] => [ox + k * x, oy - k * ct], P = at(seen.x, seen.t), X = at(g * EVENT.x1, g * EVENT.beta * EVENT.x1), T = at(g * EVENT.beta * EVENT.t1, g * EVENT.t1), end = at(4.7, 2.35), up = at(1.75, 3.5), l = at(3.45, 3.45);
+    const ox = 46, oy = 212, k = 56, g = gamma(EVENT.beta), at = (x: number, ct: number): [number, number] => [ox + k * x, oy - k * ct], P = at(seen.x, seen.t), X = at(g * EVENT.x1, g * EVENT.beta * EVENT.x1), T = at(g * EVENT.beta * EVENT.t1, g * EVENT.t1), end = at(4.4, 2.64), up = at(2.1, 3.5), l = at(3.45, 3.45);
     return axes(ox, oy, 304, 204, sym("x"), `${sym("c")}${sym("t")}`) + line(ox, oy, ...l, "pp-b pp-thick") + arrow(ox, oy, ...end, "pp-a") + arrow(ox, oy, ...up, "pp-a") + line(...P, P[0], oy, "pp-line pp-dash") + line(...P, ox, P[1], "pp-line pp-dash") + line(...P, ...X, "pp-a pp-dots") + line(...P, ...T, "pp-a pp-dots")
-      + dot(P[0], oy, 3, "pp-line pp-full") + dot(ox, P[1], 3, "pp-line pp-full") + dot(...X, 3.5, "pp-a pp-full") + dot(...T, 3.5, "pp-a pp-full") + dot(...P, 6, "pp-b pp-full") + text(P[0] + 12, P[1] + 5, "event", "start") + text(end[0] + 8, end[1] - 6, sym("x′")) + text(up[0] - 8, up[1] + 6, `${sym("c")}${sym("t′")}`, "end") + text(l[0] + 7, l[1] + 8, "light", "start");
+      + dot(P[0], oy, 3, "pp-line pp-full") + dot(ox, P[1], 3, "pp-line pp-full") + dot(...X, 3.5, "pp-a pp-full") + dot(...T, 3.5, "pp-a pp-full") + dot(...P, 6, "pp-b pp-full") + text(P[0] + 12, P[1] + 5, "event", "start") + text(end[0] + 8, end[1] - 6, sym("x′")) + text(up[0] - 8, up[1] + 6, `${sym("c")}${sym("t′")}`, "end") + text(l[0] + 7, l[1] + 8, "light", "start")
+      + text(P[0], oy + 17, "3.25", "middle", "pp-small") + text(ox + 8, P[1] - 7, "2.75", "start", "pp-small") + text(X[0] + 9, X[1] + 15, "2", "start", "pp-small") + text(T[0] - 9, T[1] + 3, "1", "end", "pp-small");
   },
 };
 export const SHIFT = { beta: 0.5, behind: Math.sqrt(1.5 / 0.5), ahead: Math.sqrt(0.5 / 1.5) };
 const redBlue: Picture = {
-  entries: ["relativistic-doppler", "relativistic-doppler-frequency"], title: "Light from a source that moves", w: 360, h: 222, still: 5.2, loop: 7,
+  entries: ["relativistic-doppler", "relativistic-doppler-frequency", "redshift-recession-speed"], title: "Light from a source that moves", w: 360, h: 222, still: 5.2, loop: 7,
   alt: "Circles of light spread from a source that moves to the right. Ahead of it the circles are crowded together, and behind it they are far apart.",
-  caption: "Each circle is a crest of the light, and all move at the same speed c. Behind the source the crests are further apart: a longer wavelength, or red shift. Ahead they are closer together: a blue shift. Drawn for half the speed of light, with the slower ticking of the moving source included.",
+  caption: "Each circle is a crest of the light, and all move at the same speed c. Behind the source the crests are further apart: a longer wavelength, or red shift. Ahead they are closer together: a blue shift. Drawn for half the speed of light, with the slower ticking of the moving source included. Behind the source the wavelength is 1.73 times as long, which is a redshift z of 0.73.",
   draw(t) {
     const c = 44, v = c * SHIFT.beta, own = 0.55, T = own * gamma(SHIFT.beta), y = 96, at = (u: number): number => 80 + v * u;
     let s = "";
@@ -117,9 +118,9 @@ const photons: Picture = {
   draw: () => duo(32, 64, sym("E", "f"), `2${sym("E", "f")}`, sym("p", "f")),
 };
 const matterWave: Picture = {
-  entries: ["de-broglie-wavelength", "free-particle-energy"], title: "Twice the momentum, half the wavelength", w: 360, h: 196, still: 0,
+  entries: ["de-broglie-wavelength", "free-particle-energy", "de-broglie-wavelength-kinetic-energy"], title: "Twice the momentum, half the wavelength", w: 360, h: 196, still: 0,
   alt: "The matter waves of a slow and a fast particle. The fast one has twice the momentum and half the wavelength, and its energy bar is four times as high.",
-  caption: "The curve is the real part of the wave function of a free particle, such as an electron, and not its path. With twice the momentum p (the arrow), the wavelength λ is half as long. Far below the speed of light, the energy (the bar) is then four times as large.",
+  caption: "The curve is the real part of the wave function of a free particle, such as an electron, and not its path. With twice the momentum p (the arrow), the wavelength λ is half as long. Far below the speed of light, the kinetic energy (the bar) is then four times as large.",
   draw: () => duo(16, 64, sym("E", "k"), `4${sym("E", "k")}`, sym("p")),
 };
 const photoelectric: Picture = {
@@ -221,7 +222,7 @@ export const tunnel = ((): ((u: number) => [number, number]) => {
 const tunnelling: Picture = {
   entries: ["tunnelling-probability", "tunnelling-probability-exact", "transmission-coefficient", "barrier-decay-constant"], title: "A wave that leaks through a barrier", w: 360, h: 220, still: 0.3, loop: 3,
   alt: "A wave comes from the left to a barrier that is higher than the energy of the particle. Inside the barrier the wave fades. Behind it a small wave with the same wavelength goes on.",
-  caption: "The curve is the real part of the wave function, drawn on the line of the particle's energy E. Its height above that line is not energy. In front of the barrier, the incoming and the reflected wave overlap. The barrier U₀ is higher than E, so a ball would always bounce back, but the wave only fades inside. Behind it the wavelength is the same as before, because the particle loses no energy. The wave is about a third as high as the incoming one, so here about 1 particle in 8 gets through.",
+  caption: "The curve is the real part of the wave function, drawn on the dashed line of the particle's energy E; its height above that line is not energy. The barrier U_0 is higher than E, so a ball would always bounce back, but the wave only fades inside. In front of the barrier the incoming and the reflected wave overlap, so the wave there is up to nearly twice as high as the incoming one alone. Behind it the wavelength is the same as before, because the particle loses no energy, and the wave is about a third as high as the incoming one. So here about 1 particle in 8 gets through.",
   draw(t) {
     const lam = 80, k = (2 * Math.PI) / lam, x0 = 186, L = BARRIER.bL / Math.sqrt(1 / BARRIER.share - 1) / k, base = 196, U = 150, y = base - BARRIER.share * U, w = (2 * Math.PI * t) / 3;
     return box(x0, base - U, L, U, "pp-water") + path([[4, base], [x0, base], [x0, base - U], [x0 + L, base - U], [x0 + L, base], [356, base]], "pp-ground") + line(4, y, 356, y, "pp-thin pp-dash") + path(range(4, 356, 352).map((x) => { const [a, b] = tunnel((x - x0) * k); return [x, y - 26 * (a * Math.cos(w) + b * Math.sin(w))]; }), "pp-a")
@@ -271,7 +272,7 @@ const directions: Picture = {
   caption: "These arrows are the angular momentum L of an electron with l = 2, and all are √6 ħ long. Measured along a chosen direction z, only the five values mħ are possible, so only five angles θ are. The rest of the direction is not fixed: L can lie anywhere on its cone, whose rim is drawn dashed.",
   draw() {
     const x = 170, y = 122, k = 40, L = k * Math.sqrt(6), top = TILT(1, 2);
-    return [-2, -1, 0, 1, 2].map((m) => { const a = TILT(m, 2), r = L * Math.sin(a); return (m ? cone(x, y, r, m * k) : line(x - r, y, x + r, y, "pp-thin pp-dash")) + arrow(x, y, x + r, y - m * k, "pp-a") + text(x + 110, y - m * k + 5, `${sym("m")} = ${String(m).replace("-", "−")}`, "start"); }).join("") + arrow(x, 230, x, 8, "pp-line", 8) + text(x + 12, 17, sym("z"), "start") + arc(x, y, 34, 90 * DEG - top, 90 * DEG, "pp-b") + text(x + 23, y - 40, sym("θ"), "middle", "pp-on")
+    return [-2, -1, 0, 1, 2].map((m) => { const a = TILT(m, 2), r = L * Math.sin(a); return cone(x, y, r, m * k) + arrow(x, y, x + r, y - m * k, "pp-a") + text(x + 110, y - m * k + 5, `${sym("m")} = ${String(m).replace("-", "−")}`, "start"); }).join("") + arrow(x, 230, x, 8, "pp-line", 8) + text(x + 12, 17, sym("z"), "start") + arc(x, y, 34, 90 * DEG - top, 90 * DEG, "pp-b") + text(x + 23, y - 40, sym("θ"), "middle", "pp-on")
       + [-2, -1, 0, 1, 2].map((m) => dot(x, y - m * k, 3, "pp-line pp-full") + text(48, y - m * k + 5, `${m === 0 ? "0" : `${m < 0 ? "−" : ""}${Math.abs(m) > 1 ? 2 : ""}${sym("ħ")}`}`, "end")).join("") + text(48, 20, sym("L", "z"), "end");
   },
 };
@@ -296,9 +297,9 @@ const shells: Picture = {
 
 // ---------- molecules and solids ----------
 const rotation: Picture = {
-  entries: ["rotational-energy-molecule", "rotational-transition-energy", "selection-rule-rotational"], title: "Steps that grow", w: 360, h: 222, still: 0,
+  entries: ["rotational-energy-molecule", "rotational-transition-energy", "selection-rule-rotational", "characteristic-rotational-energy"], title: "Steps that grow", w: 360, h: 222, still: 0,
   alt: "Four energy levels of a turning molecule at 0, 2, 6 and 12 times its characteristic energy. Arrows between neighbours are 2, 4 and 6 times that energy long.",
-  caption: "The energy of rotation of a molecule can only be on lines like these, and there are more above. When it takes in light, it climbs just one line at a time, and each step is larger than the last by the same amount. The molecule has two atoms and is slightly positive at one end and negative at the other, like HCl.",
+  caption: "The energy of rotation of a molecule can only be on lines like these, and there are more above. Every line is a whole number of times one small energy, E_0r, which is typical of the molecule. When it takes in light, it climbs just one line at a time, and each step is larger than the last by the same amount. The molecule has two atoms and is slightly positive at one end and negative at the other, like HCl.",
   draw() {
     const y = (l: number): number => 200 - 14.5 * l * (l + 1), E = sym("E", "0r");
     return [0, 1, 2, 3].map((l) => line(64, y(l), 270, y(l), "pp-ground") + text(56, y(l) + 5, `${sym("l")} = ${l}`, "end") + text(280, y(l) + 5, l ? `${l * (l + 1)} ${E}` : "0", "start")).join("") + [0, 1, 2].map((l) => { const x = 100 + l * 54; return arrow(x, y(l), x, y(l + 1), "pp-b") + text(x + 8, (y(l) + y(l + 1)) / 2 + 6, `${2 * (l + 1)} ${E}`, "start", "pp-on"); }).join("");
@@ -307,7 +308,7 @@ const rotation: Picture = {
 const lattice: Picture = {
   entries: ["madelung-energy"], title: "One ion among its neighbours", w: 360, h: 170, still: 0,
   alt: "One layer of a salt crystal, with positive and negative ions in turn. From one positive ion, solid lines go to the nearest ions, which are negative, at a distance r. Dashed lines go to the next ones, which are positive and 1.41 times as far.",
-  caption: "One layer of a crystal of table salt. The ion in the middle is pulled by its nearest neighbours (solid lines), which have the opposite charge, and pushed by the next ones (dashed lines), which are √2 times as far. More of both lie in the layers above and below. The forces cancel, because the neighbours lie evenly all round. The energies do not: the Madelung constant α adds them all up. The total is negative, and that holds the crystal together. The sizes are not to scale.",
+  caption: "One layer of a crystal of table salt; the sizes are not to scale. The ion in the middle is pulled by its nearest neighbours (solid lines), which have the opposite charge and lie at the distance r, centre to centre. It is pushed by the next ones (dashed lines), which have the same charge and are √2 times as far. The forces cancel, because the neighbours lie evenly all round, but the energies do not. The Madelung constant α adds the energies up over the whole crystal, the layers above and below included, and the total is negative: that holds the crystal together.",
   draw() {
     const cx = 180, cy = 85, k = 52, R = (plus: boolean): number => (plus ? 10 : 20); // chloride is about twice as wide, OpenStax UP3 9.3; not to scale
     let s = "";
@@ -321,7 +322,7 @@ export const DIODE = (mV: number): number => Math.exp(mV / 25.852) - 1; // curre
 const diode: Picture = {
   entries: ["diode-current"], title: "A one-way street for current", w: 360, h: 212, still: 0,
   alt: "The same diode twice, with p-type material on the left and n-type on the right. With plus on the p side, a long arrow shows a large current. With plus on the n side, a tiny arrow shows a small current the other way.",
-  caption: "With the plus side on the p-type material, 60 mV already drives a current of about 9 times I₀. Turned round, the same 60 mV lets through less than I₀. The arrows show the current, to scale, at 300 K (27 °C).",
+  caption: "With the plus side on the p-type material, 60 mV already drives a current of about 9 times I_0, and each further 60 mV makes it about 10 times larger. Turned round, the same 60 mV lets through less than I_0, and a larger reverse voltage never lets through more than I_0, short of breakdown. The arrows show the current, to scale, at 300 K (27 °C).",
   draw() {
     const one = (y: number, mV: number, name: string, says: string): string => { const plus = mV > 0, I = DIODE(mV) * 10, x = plus ? 134 : 226; return line(56, y, 304, y, "pp-line") + box(130, y - 18, 50, 36, "pp-block") + box(180, y - 18, 50, 36, "pp-glass") + box(130, y - 18, 100, 36, "pp-frame") + line(180, y - 18, 180, y + 18, "pp-line") + text(155, y + 5, "p") + text(205, y + 5, "n") + dot(45, y, 11, "pp-wheel") + dot(315, y, 11, "pp-wheel") + text(45, y + 5, plus ? "+" : "−") + text(315, y + 5, plus ? "−" : "+") + vector(x, y - 32, I, 0, "pp-b") + text(plus ? 236 : 210, y - 27, says, plus ? "start" : "end") + text(180, y + 36, name, "middle", "pp-small"); };
     return one(52, 60, "forward, 60 mV", `9.2 ${sym("I", "0")}`) + line(4, 102, 356, 102, "pp-thin") + one(158, -60, "reverse, −60 mV", `0.9 ${sym("I", "0")}`);
@@ -331,7 +332,7 @@ const diode: Picture = {
 // ---------- nuclei, particles and the universe ----------
 export const radius = (A: number): number => 1.2 * Math.cbrt(A); // fm
 const nuclei: Picture = {
-  entries: ["nuclear-radius", "mass-number"], title: "Three nuclei to scale", w: 360, h: 232, still: 0,
+  entries: ["nuclear-radius"], title: "Three nuclei to scale", w: 360, h: 232, still: 0,
   alt: "Three discs for the nuclei of helium-4, iron-56 and uranium-238. Uranium is about four times as wide as helium.",
   caption: "The number after the name is A, the count of protons and neutrons. Uranium-238 has about 60 times as many as helium-4, but it is only about 4 times as wide. They are packed about equally tightly in all nuclei, so it is the volume that grows in step with A. The radii come from the equation, with r₀ = 1.2 fm. Real nuclei have no sharp edge.",
   draw() {
@@ -371,9 +372,9 @@ export const DECAY = { start: 64, half: 1.2 };
 export const left = (t: number): number => DECAY.start * 2 ** (-t / DECAY.half);
 const ORDER = range(0, 63, 63).map((i): [number, number] => [hash(i), i]).sort((a, b) => a[0] - b[0]).map(([, i]) => i);
 const decay: Picture = {
-  entries: ["radioactive-decay-law", "half-life", "decay-rate"], title: "Half of what is left, again and again", w: 360, h: 202, still: 1.8, loop: 6,
+  entries: ["radioactive-decay-law", "half-life", "decay-rate", "activity-decay"], title: "Half of what is left, again and again", w: 360, h: 202, still: 1.8, loop: 6,
   alt: "A square of 64 nuclei. Full dots turn into empty ones in no clear order. The graph beside it shows the number left: 64, then 32 after one half-life, 16 after two, 8 after three and 4 after four.",
-  caption: "In each half-life, half of the nuclei that are left decay, not half of the first number. Nobody can tell which one goes next. Real decays come at random, so with only 64 nuclei the count would stray a little from the curve. With very many it follows it closely.",
+  caption: "In each half-life, half of the nuclei that are left decay, not half of the first number. So the dots go out more and more slowly: the number of decays in each second, the activity, falls in step with the number that is left, and halves in every half-life too. Nobody can tell which one goes next. Real decays come at random, so with only 64 nuclei the count would stray a little from the curve. With very many it follows it closely.",
   draw(t) {
     const u = Math.min(t, 4 * DECAY.half), N = left(u), gx = 200, gy = 164, px = 34, py = 2;
     return ORDER.map((i, k) => dot(22 + (i % 8) * 18, 26 + Math.floor(i / 8) * 18, 6, k + 0.5 < N ? "pp-a pp-full" : "pp-thin")).join("") + text(85, 184, `${ORDER.filter((_, k) => k + 0.5 < N).length} left`) + axes(gx, gy, 152, 146, sym("t"), sym("N"))
@@ -383,7 +384,7 @@ const decay: Picture = {
 const track: Picture = {
   entries: ["accelerator-momentum"], title: "Reading momentum from a curved track", w: 360, h: 216, still: 0,
   alt: "Two particles enter a magnetic field at the same point. Their tracks are half circles. The one with twice the momentum has twice the radius.",
-  caption: "Two protons enter a uniform magnetic field, which points into the page (the crosses). It bends each path into part of a circle. Twice the momentum p gives twice the radius r, so the track tells the momentum. The protons lose no energy here.",
+  caption: "Two protons enter a uniform magnetic field at the black arrow. The field points into the page (the crosses) and bends each path into half a circle about its centre (the dots). Twice the momentum p gives twice the radius r, so the track tells the momentum. The protons lose no energy here.",
   draw() {
     const x = 300, y = 178, r = 64;
     let s = "";

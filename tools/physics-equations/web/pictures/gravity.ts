@@ -103,9 +103,9 @@ const orbiter: Picture = {
 /** Time that light needs to climb from r0 to r, on a clock very far away. */
 export const climb = (r0: number, r: number): number => r - r0 + 2 * Math.log((r - 2) / (r0 - 2));
 const climbing: Picture = {
-  entries: ["light-travel-time-radial"], title: "Light climbing away from a black hole", w: 360, h: 238, still: 0,
+  entries: ["light-travel-time-radial", "schwarzschild-radius"], title: "Light climbing away from a black hole", w: 360, h: 238, still: 0,
   alt: "Time upwards against radius across. Two curves of light start at the radii 2.05 and 4. The one from 2.05, next to the edge of the black hole, rises almost straight up at first. Dashed straight lines show light without any mass.",
-  caption: "Each full curve is a flash of light on its way out, timed on a clock very far away. The dashed lines show the same way in empty space. Light that starts just outside the event horizon hardly gets on at first. The closer it starts, the longer it needs, without any limit. The radius r is not a distance by ruler.",
+  caption: "Each full curve is a flash of light on its way out, timed on a clock very far away. The dashed lines show the same way in empty space. The edge of a black hole that does not turn and has no charge, its event horizon, lies at r = 2GM/c², the Schwarzschild radius R_S. Light that starts just outside it hardly gets on at first. The closer it starts, the longer it needs, without any limit. The radius r is not a distance by ruler.",
   draw() {
     const gx = 34, gy = 200, X = (r: number): number => gx + 27 * r, Y = (q: number): number => gy - 9.4 * q;
     let s = area([[gx, gy], [X(2), gy], [X(2), 24], [gx, 24]], "pp-line pp-full") + axes(gx, gy, 312, 172, "", "");

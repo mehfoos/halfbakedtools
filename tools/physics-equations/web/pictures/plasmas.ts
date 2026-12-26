@@ -366,9 +366,9 @@ export function fallen(u: number): number {
   return Math.cos(a) ** 2;
 }
 const collapse: Picture = {
-  entries: ["free-fall-time", "infall-speed"], title: "All shells arrive together", w: 360, h: 224, still: 2.9, loop: 4,
+  entries: ["free-fall-time", "infall-speed", "dynamical-time-star"], title: "All shells arrive together", w: 360, h: 224, still: 2.9, loop: 4,
   alt: "Left: a ball of gas with three shells that shrink towards the centre. Right: three curves of distance against time that start at different heights, bend down more and more steeply, and meet at zero at the free-fall time.",
-  caption: "An even ball of gas starts from rest and nothing holds it up. Every shell falls slowly at first and then faster and faster. A shell further out has more mass inside it, by just enough that all shells reach the centre at the same moment, the free-fall time. The pressure of the gas, which would slow the end of the fall, is left out.",
+  caption: "An even ball of gas starts from rest and nothing holds it up. Every shell falls slowly at first and then faster and faster. A shell further out has more mass inside it, by just enough that all shells reach the centre at the same moment, the free-fall time. It depends only on the density ρ at the start: it is about half of 1/√(Gρ), the dynamical time. The pressure of the gas, which would slow the end of the fall, is left out.",
   draw(t) {
     const u = Math.min(1, t / 3.6), f = fallen(u), cx = 94, cy = 104, x0 = 212, gy = 190, W = 118, shells = [[90, "pp-a"], [60, "pp-b pp-dash"], [30, "pp-c pp-dots"]] as const;
     let s = (u < 1 ? dot(cx, cy, 90 * f, "pp-area") : "") + axes(x0, gy, 142, 172, sym("t"), sym("r")) + line(x0 + W, gy, x0 + W, 24, "pp-thin pp-dash") + text(x0 + W - 10, 18, sym("t", "ff"), "start");

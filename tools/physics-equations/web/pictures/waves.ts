@@ -78,9 +78,9 @@ const pull: Picture = {
   },
 };
 const circle: Picture = {
-  entries: ["angular-frequency", "shm-maximum-speed"], title: "A swing as the shadow of a steady turn", w: 360, h: 236, still: 0.7, loop: 4,
+  entries: ["angular-frequency", "shm-maximum-speed"], title: "A swing as the shadow of a steady turn", w: 360, h: 236, still: 0.5, loop: 4,
   alt: "A point goes round a circle of radius A at a steady rate. Straight below it a second point swings to and fro along a line, always at the same sideways position.",
-  caption: "The upper point goes round at a steady rate, through ω radians each second. The lower point has the same sideways position, and that is simple harmonic motion. The arrows are velocities. In the middle the lower point is as fast as the upper one, so its largest speed is Aω.",
+  caption: "The upper point goes round at a steady rate, through ω radians each second, so one full turn of 2π radians takes one period T. The lower point has the same sideways position, and that is simple harmonic motion. The arrows are velocities. In the middle the lower point is as fast as the upper one, so its largest speed is Aω.",
   draw(t) {
     const cx = 180, cy = 96, R = 62, a = (TAU * t) / 4, x = cx + R * Math.cos(a), y = cy - R * Math.sin(a), V = 46, b = 206;
     return dot(cx, cy, R, "pp-line") + line(cx - R - 24, cy, cx + R + 24, cy, "pp-thin") + line(x, y, x, b, "pp-thin pp-dash") + line(cx - R, b, cx + R, b, "pp-ground") + line(cx - R, b - 5, cx - R, b + 5, "pp-line") + line(cx + R, b - 5, cx + R, b + 5, "pp-line") + line(cx, cy, x, y, "pp-a")
@@ -137,14 +137,14 @@ const rod: Picture = {
 };
 const ring = (x: number, y: number, r: number, cls: string, from = 0, to = TAU): string => path(range(from, to, 40).map((u) => [x + r * Math.cos(u), y - 0.34 * r * Math.sin(u)]), cls);
 const twist: Picture = {
-  entries: ["torsional-pendulum-period"], title: "Two discs twisting on wires", w: 360, h: 206, still: 0.15, loop: 4,
+  entries: ["torsional-pendulum-period"], title: "Two discs twisting on wires", w: 360, h: 206, still: 0.75, loop: 4,
   alt: "Two flat discs of equal mass hang from equal wires and twist to and fro. The second disc is twice as wide and thinner. It takes twice as long for each twist.",
   caption: "The wires are the same and the discs have the same mass. The right one is twice as wide, so its moment of inertia is four times as large, and each full twist takes twice as long. The marks show how far each disc has turned from its rest line.",
   draw(t) {
     let s = line(40, 14, 340, 14, "pp-ground");
     for (const [x, r, thick, T, l] of [[92, 34, 16, 2, sym("I")], [244, 68, 4, 4, `4${sym("I")}`]] as const) {
-      const y = 134, a = -90 * DEG + 65 * DEG * Math.cos((TAU * t) / T), at = (u: number): [number, number] => [x + r * Math.cos(u), y - 0.34 * r * Math.sin(u)];
-      s += area([...range(0, Math.PI, 24).map(at), ...range(Math.PI, TAU, 24).map((u): [number, number] => [at(u)[0], at(u)[1] + thick])], "pp-block") + ring(x, y, r, "pp-line", Math.PI, TAU) + line(x, y, ...at(-90 * DEG), "pp-thin pp-dash") + line(x, y, ...at(a), "pp-b") + dot(...at(a), 4.5, "pp-b pp-full") + line(x, 14, x, y, "pp-line") + text(x + 10, 66, sym("κ"), "start") + text(x, 194, l);
+      const y = 134, a = 65 * DEG * Math.cos((TAU * t) / T), at = (u: number): [number, number] => [x + r * Math.cos(u), y - 0.34 * r * Math.sin(u)];
+      s += area([...range(0, Math.PI, 24).map(at), ...range(Math.PI, TAU, 24).map((u): [number, number] => [at(u)[0], at(u)[1] + thick])], "pp-block") + ring(x, y, r, "pp-line", Math.PI, TAU) + line(x, y, ...at(0), "pp-thin pp-dash") + line(x, y, ...at(a), "pp-b") + dot(...at(a), 4.5, "pp-b pp-full") + line(x, 14, x, y, "pp-line") + text(x + 10, 66, sym("κ"), "start") + text(x, 194, l);
     }
     return s;
   },
@@ -171,7 +171,7 @@ export const response = (r: number, z: number): number => 1 / Math.hypot(r * r -
 const driven: Picture = {
   entries: ["driven-amplitude", "driven-equation-of-motion"], title: "Shaken slowly, in rhythm, and fast", w: 360, h: 226, still: 1, loop: 4,
   alt: "Three equal weights hang on equal springs whose upper ends move up and down by the same small distance. The first is driven slowly and moves a little. The second is driven at its natural rhythm and swings widely. The third is driven fast and hardly moves.",
-  caption: "The upper ends all move by the same small distance, but at different rhythms: half, equal to and twice the natural angular frequency ω₀. The dashed lines mark how far each weight swings. At its own rhythm it swings widely, because the damping is weak. That is resonance. The first irregular moments are over here.",
+  caption: "The upper ends all move up and down by the same small distance, and through the springs this drives each weight with a force of the same largest size F_0. The rhythms differ: half, equal to and twice the natural angular frequency ω_0. The dashed lines mark how far each weight swings: widely at its own rhythm, because the damping is weak, which is resonance. The first irregular moments are already over.",
   draw(t) {
     let s = "";
     [0.5, 1, 2].forEach((r, i) => {
@@ -223,11 +223,12 @@ export const STRINGS = [{ F: 1, mu: 1 }, { F: 4, mu: 1 }, { F: 1, mu: 4 }].map((
 const strings: Picture = {
   entries: ["wave-speed-string", "linear-density"], title: "A race of pulses on three strings", w: 360, h: 236, still: 2.5, loop: 3,
   alt: "Three strings are pulled tight by hanging weights, and a pulse runs along each. The pulse on the string with four times the tension has gone twice as far as the first. The one on the string with four times the mass per metre has gone half as far.",
-  caption: "Weights pull the strings tight. With four times the tension F_T, the pulse runs twice as fast. On a string with four times the mass per metre μ, it runs half as fast. The heights of the pulses are enlarged.",
+  caption: "Weights pull the strings tight, and each pulse starts at its dashed mark. With four times the tension F_T, the pulse runs twice as fast. On a string with four times the mass per metre μ, it runs half as fast. The heights of the pulses are enlarged.",
   draw(t) {
     let s = "";
     STRINGS.forEach(({ F, mu, v }, i) => {
       const y = 40 + i * 74, x = 44 + 41 * v * t, cls = mu > 1 ? "pp-a pp-thick" : "pp-ring";
+      s += line(44, y - 30, 44, y + 5, "pp-thin pp-dash");
       s += line(24, y - 12, 24, y + 14, "pp-ground") + wave(24, 316, y, (u) => 24 * Math.exp(-(((u - x) / 9) ** 2)), cls, 146) + line(325, y + 9, 325, y + 23, cls) + dot(316, y + 9, 9, "pp-wheel") + range(0, F - 1, Math.max(1, F - 1)).slice(0, F).map((q) => box(314, y + 23 + 11 * q, 22, 11)).join("");
       s += text(34, y + 22, `${F > 1 ? F : ""}${lab("F", "T")}, ${mu > 1 ? mu : ""}${sym("μ")}`, "start");
     });
@@ -296,7 +297,7 @@ const modes: Picture = {
 const air: Picture = {
   entries: ["sound-displacement-wave", "sound-pressure-wave"], title: "Air squeezed and thinned by a sound", w: 360, h: 214, still: 0.6, loop: 3,
   alt: "Upright lines stand for thin layers of air. They crowd together in some places and spread out in others, and this pattern moves to the right. A curve below shows the pressure, high where the lines are crowded.",
-  caption: "Each upright line is a thin layer of air. The layers only swing to and fro, like the thick brown one, but the pattern of squeezed and thinned air travels on to the right. The curve shows the pressure change ΔP, highest where the air is squeezed. The swings are much enlarged.",
+  caption: "Each upright line is a thin layer of air. The layers only swing to and fro, like the thick brown one, which moves by at most s_max to each side (the bracket under it), but the pattern of squeezed and thinned air travels on to the right. The curve shows the pressure change ΔP, highest where the air is squeezed. The swings are much enlarged.",
   draw(t) {
     const L = 128, k = TAU / L, sm = 9, p = (x: number): number => k * (x - 20) - (TAU * t) / 3, g = 166;
     let s = line(12, 14, 350, 14, "pp-ground") + line(12, 98, 350, 98, "pp-ground");

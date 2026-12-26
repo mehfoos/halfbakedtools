@@ -88,7 +88,7 @@ export function secondNotes(e: Entry): string {
 }
 
 /** Prose with its lowered letters: E_cm becomes E with a small cm below. */
-export const lowered = (s: string): string => esc(s).replace(/([A-Za-zα-ωΑ-Ω])_([A-Za-z0-9]+(?:,[a-z]+)?)/g, "$1<sub>$2</sub>");
+export const lowered = (s: string): string => esc(s).replace(/([A-Za-zα-ωΑ-Ω])_([A-Za-z0-9∞]+(?:,[a-z]+)?)/g, "$1<sub>$2</sub>");
 // A name that starts with a person's name or a symbol keeps its capital.
 const PROPER = /^(Alfvén|Biot|Coulomb|Curie|Debye|Einstein|Fresnel|Froude|Gibbs|Hall|Hamiltonian|Helmholtz|Henry|Hill|Hubble|Joule|Knudsen|Lagrangian|Landé|Mach|Madelung|Manning|Poisson|Prandtl|R factor|Rayleigh|Reynolds|Sellmeier|Stanton|Stokes|Toomre|V number|V parameter|Van)\b/;
 const lowerName = (q: Quantity): string => (PROPER.test(q.name) ? q.name : q.name[0]!.toLowerCase() + q.name.slice(1));

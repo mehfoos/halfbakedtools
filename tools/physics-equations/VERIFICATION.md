@@ -706,3 +706,13 @@ Found by the makers and the readers of the drawings, corrected by Claude Opus.
 - **A velocity added to the speed of light** (`velocity-addition-relativistic`) gave no answer when rounding put the result a hair above c. An answer that lies past the edge of its range by rounding alone is now that edge.
 - **Two-atom chain** (`two-atom-chain-acoustic`): for a wave number of 0 the calculator gave 262,144 rad/s where the answer is 0, the leftover of two equal large terms. It now solves the same equation without that difference.
 - **The Moon's tidal pull** (`tidal-acceleration-radial`): the page gave the lift as 6 parts in 100 million of Earth's gravity. Its own formula and example give 11 for the lift; about 6 is the press halfway between. Two readers worked it out separately.
+
+## Review of the still and moving drawings, first ten sets (25 and 26 Dec 2026)
+
+- **What was asked:** of each drawing, does it help someone who does not know the equation yet, and is it right? Read by Claude Fable: mechanics, waves, heat, electricity, pipes and heat transfer, magnetism, optics, modern physics, structures, frames; 301 drawings. 235 were kept as they were, 66 had something to correct or to look up.
+- **Corrected** (Claude Opus): mostly captions that did not say what a mark means or left out a condition; labels on lines; three still frames that showed a poor moment. Wrong before: two electric field lines without an arrowhead, a flat surface that still had one line through it when it lay along the field, and a hot body whose arrows in
+  the still frame did not have the ratio in the caption.
+- **Four pages lost a drawing that did not suit them:** `cyclotron-radius`, `newton-third-law`, `instantaneous-speed`, `mass-number`; `orbit-conic-section` lost one of two. **23 pages gained one** that already existed, some with a sentence added to its caption.
+- **Second reading** of every changed drawing by two Claude Opus agents that had not made the changes: 17 more points, all corrected (two pages missing from a list, conditions such as a rectangular channel or a black hole that does not turn, three labels on a line).
+- **A subscript ∞ in a caption** (`v_∞`) was shown with the underscore; now lowered.
+- **Not yet:** the other 19 sets, and 17 measured values in drawings that are in no record (to be looked up in the source books).

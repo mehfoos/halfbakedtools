@@ -26,7 +26,7 @@ const refraction: Picture = {
   alt: "A beam of light comes down from the left through air and enters glass. In the glass its wave fronts are closer together and the beam is turned towards the dashed perpendicular, so the second angle is smaller than the first.",
   caption: "The short lines are wave fronts, one wavelength apart. Light is slower in glass, so they are closer together there. The side of a front that enters first slows down first, and that turns the beam. Drawn for refractive indices 1 and 1.5. The weaker reflected light is not drawn.",
   draw(t) {
-    const cx = 170, cy = 134, half = 24, L1 = 27, len = 168;
+    const cx = 170, cy = 134, half = 24, L1 = 27, len = 230;
     const beam = (a: number, up: boolean, w: number, gap: number, id: string): string => {
       const dx = Math.sin(a), dy = Math.cos(a), sgn = up ? -1 : 1; // the beam travels along (dx, dy), down the page
       let s = "";
@@ -255,14 +255,14 @@ const microscope: Picture = {
   caption: "The first lens, the objective, makes a real, larger image of the tiny object. The eyepiece works as a magnifying glass on that image, and the eye sees the result at its near point. It is upside down compared with the object. In a real microscope both focal lengths are much smaller compared with d_near.",
   draw() {
     const { obj, i, eye: e, near } = MICRO, x = 54, y = 58, o = 1 / (1 / obj - 1 / i), h = 5, H = (h * i) / o, q = 1 / (1 / e + 1 / near), X = x + i + q, Z = (H * near) / q, I = x + i, N = X - near, at = (u: number): number => y - h + ((y + H - (y - h)) * (u - (x - o))) / (I - x + o), v = at(X), k = (v - (y + Z)) / near;
-    return line(6, y, 354, y, "pp-thin") + lens(x, y, 22, 26) + lens(X, y, 55, 150) + upright(x - o, y, h, "pp-a pp-thick") + line(x - o, y - h, x, y - h, "pp-c") + line(x, y - h, I, y + H, "pp-c") + ray(x - o, y - h, X, v, "pp-b", 0.4) + ray(I, y + H, X, y + H + ((H + h) * q) / i, "pp-c", 0.6) + line(X, v, X + 42, v + k * 42, "pp-b")
+    return line(6, y, 354, y, "pp-thin") + lens(x, y, 22, 26) + lens(X, y, 55, 150) + upright(x - o, y, h, "pp-a pp-thick") + ray(x - o, y - h, X, v, "pp-b", 0.4) + line(X, v, X + 42, v + k * 42, "pp-b")
       + line(N, y + Z, X, v, "pp-b pp-dash") + upright(I, y, -H, "pp-a") + `<g stroke-dasharray="6 4">${upright(N, y, -Z, "pp-a")}</g>` + eye(X + 34, v + k * 34, Math.PI - Math.atan(k)) + text(I - 6, y - 10, "first image", "middle", "pp-small") + text(N + 10, y + 74, "what you see", "start", "pp-small pp-on") + text(5, y - 14, "object", "start", "pp-small") + span(x, 184, I, 184, lab("d", "i")) + span(N, 214, X, 214, lab("d", "near"));
   },
 };
 
 // ---------- interference ----------
 const steps: Picture = {
-  entries: ["constructive-interference", "destructive-interference"], title: "One wave travels a little further", w: 360, h: 236, still: 0.3, loop: 2,
+  entries: ["constructive-interference", "destructive-interference"], title: "One wave travels a little further", w: 360, h: 236, still: 0, loop: 2,
   alt: "Two pairs of waves start in step and run to the right to a dashed line. In the upper pair one path is a whole wavelength longer, and at the line both waves are at the same height. In the lower pair it is half a wavelength longer, and there one is up when the other is down.",
   caption: "Both waves of a pair leave their starting dots in step. Where they arrive, at the dashed line, only the extra length Δl counts. If it is a whole wavelength, crest meets crest and the waves strengthen each other. If it is half a wavelength, crest meets trough and equal waves cancel.",
   draw(t) {
@@ -280,7 +280,7 @@ export const SLITS = { d: 42, lambda: 14 };
 const ripples: Picture = {
   entries: ["double-slit-maxima", "double-slit-minima"], title: "Waves from two slits", w: 360, h: 226, still: 0, loop: 1.6,
   alt: "Half circles spread from two narrow slits and cross each other. Along solid lines marked m = 0, 1 and minus 1 the crests of both meet. Along dashed lines between them, crests of one meet troughs of the other.",
-  caption: "The curves are crests of the waves from the two slits. Along the solid lines the crests meet, and the light is bright. Along the dashed lines the crests of one fall between those of the other, and it is dark. Here d is three wavelengths. The directions hold far from the slits, not close to them. The labels m count the bright lines.",
+  caption: "The curves are crests of the waves from the two slits. Along the solid lines, numbered by m, the crests meet and the light is bright. Along the dashed lines the crests of one fall between those of the other, and it is dark. Here d is three wavelengths, the directions hold far from the slits, and steeper lines such as m = 2 are left out.",
   draw(t) {
     const x = 44, y = 113, { d, lambda } = SLITS, end = 312, go = (m: number, cls: string): string => { const k = Math.tan(Math.asin((m * lambda) / d)); return line(x, y, end, y - (end - x) * k, cls); };
     let s = "";
@@ -335,7 +335,7 @@ const narrow: Picture = {
 const chain: Picture = {
   entries: ["single-slit-amplitude", "single-slit-half-phase"], title: "Adding the wavelets of one slit", w: 360, h: 206, still: 2.6, loop: 8,
   alt: "A chain of twelve short arrows of equal length. At first it is straight. As the angle grows it bends into an arc, and the arrow E from its start to its end gets shorter, until the chain closes to a ring and E is zero.",
-  caption: "Each small arrow is the light from one strip of the slit, a little out of step with the last one. Their sum E runs from the start of the chain to its end. Straight ahead they are all in step and E is longest. At β = 180°, or π radians, the chain closes and E is zero: the first dark place.",
+  caption: "Each small arrow is the light from one strip of the slit. It is a little out of step with the one before, and that is drawn as a small turn. Their sum E runs from the start of the chain to its end: straight ahead all are in step, the chain is straight and E is longest. At β = 180°, or π radians, the chain closes and E is zero: the first dark place.",
   draw(t) {
     const N = 12, b = (Math.PI / 2) * (1 - Math.cos((TAU * t) / 8)), L = 252 / N, y0 = 164, pts: P[] = [[0, 0]];
     for (let i = 0; i < N; i++) { const a = b * (1 - (2 * i + 1) / N), [x, y] = pts[i]; pts.push([x + L * Math.cos(a), y - L * Math.sin(a)]); }
@@ -363,7 +363,7 @@ const film: Picture = {
   },
 };
 const interferometer: Picture = {
-  entries: ["michelson-interferometer"], title: "Counting lines to measure a tiny move", w: 360, h: 226, still: 1.4, loop: 8,
+  entries: ["michelson-interferometer"], title: "Counting lines to measure a tiny move", w: 360, h: 226, still: 3, loop: 8,
   alt: "A beam is split in two at a slanted glass plate. One half goes to a fixed mirror above, the other to a mirror on the right that moves. The halves come back together and make a row of bright and dark lines, which slides sideways as the mirror moves.",
   caption: "The beam splits at the slanted plate, and both halves come back to it. When the right mirror moves by Δd, its light goes twice that far extra. So for every half wavelength that it moves, the pattern slides by one line past the mark. The move is enormously enlarged here.",
   draw(t) {

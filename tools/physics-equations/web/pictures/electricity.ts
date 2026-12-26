@@ -109,7 +109,7 @@ const dipoleLines: Picture = {
     const cx = 180, cy = 104;
     let s = "";
     for (const deg of [180 - 20, 180 - 60, 180 - 100, 180 - 140, 0]) for (const side of deg ? [1, -1] : [1]) {
-      const pts = fieldLine(deg * DEG).map(([x, y]): Pt => [x, y * side]), closed = pts[pts.length - 1][0] <= 0, i = Math.min(pts.length - 2, closed ? pts.length - 2 : 24), [x, y] = pts[i], [p, q] = pts[i + 1];
+      const pts = fieldLine(deg * DEG).map(([x, y]): Pt => [x, y * side]), closed = pts[pts.length - 1][0] <= 0 && Math.abs(pts[pts.length - 1][1]) < 100, i = Math.min(pts.length - 2, closed ? pts.length - 2 : 24), [x, y] = pts[i], [p, q] = pts[i + 1];
       s += path(pts.map(([a, b]) => [cx + a, cy - b]), "pp-b") + path(pts.map(([a, b]) => [cx - a, cy - b]), "pp-b") + (closed ? head(cx - 5, cy - q, -1, 0, "pp-b") : head(cx + p, cy - q, p - x, y - q, "pp-b") + head(cx - x, cy - y, p - x, q - y, "pp-b"));
     }
     s = clip("pp-dip", 1, 1, 358, 206, s);
@@ -147,11 +147,11 @@ export const TILT = (t: number): number => 45 * DEG * (1 - Math.cos((2 * Math.PI
 const flux: Picture = {
   entries: ["electric-flux"], title: "A flat surface turning in a field", w: 360, h: 220, still: 1.65, loop: 6,
   alt: "Horizontal field lines meet a flat surface seen edge-on. As the surface tilts, fewer lines pass through it. When it lies along the lines, none do. An arrow A at right angles to the surface makes an angle theta with the field.",
-  caption: "The surface is seen edge-on. The shaded band is the part of the field that passes through it, and its height shrinks as cos θ. Face on, the surface catches the most. Lying along the field, it catches nothing.",
+  caption: "The surface is seen edge-on, and the arrow A stands at right angles to it. The shaded band is the part of the field that passes through the surface, and its height shrinks as cos θ, where θ is the angle between A and the field. Face on, the surface catches the most. Lying along the field, it catches nothing.",
   draw(t) {
     const cx = 150, cy = 110, half = 72, th = TILT(t), hy = half * Math.cos(th), hx = half * Math.sin(th);
     let s = hy > 0.5 ? area([[cx - hx, cy - hy], [cx + hx, cy + hy], [348, cy + hy], [348, cy - hy]]) : "";
-    for (let i = -6; i <= 6; i++) { const y = cy + 15 * i; s += arrow(8, y, 330, y, Math.abs(15 * i) < hy ? "pp-b" : "pp-thin", 7); }
+    for (let i = -6; i <= 6; i++) { const y = cy + 15 * i; s += arrow(8, y, 330, y, hy > 0.5 && Math.abs(15 * i) < hy ? "pp-b" : "pp-thin", 7); }
     s += line(cx - hx, cy - hy, cx + hx, cy + hy, "pp-ground") + arrow(cx, cy, cx + 78 * Math.cos(th), cy - 78 * Math.sin(th), "pp-a pp-thick", 11) + (th > 0.02 ? arc(cx, cy, 40, 0, th, "pp-line") : "");
     if (th > 24 * DEG) s += text(cx + 54 * Math.cos(th / 2), cy - 54 * Math.sin(th / 2) + 5, sym("θ"), "middle", "pp-on");
     return s + text(cx + 92 * Math.cos(th), cy - 92 * Math.sin(th) + 5, sym("A"), "middle", "pp-on") + text(343, cy + 5, sym("E"), "middle", "pp-on");
@@ -362,7 +362,7 @@ const dielectric: Picture = {
 export const WIRE = { thick: 44, thin: 22, r: (x: number): number => { const u = Math.min(1, Math.max(0, (x - 150) / 60)); return WIRE.thick - (WIRE.thick - WIRE.thin) * u * u * (3 - 2 * u); } };
 const HELD = range(0, 360, 360).map(((sum) => (x: number) => (sum += (WIRE.r(x) / WIRE.thick) ** 2))(0)); // volume of the wire up to x
 const drift: Picture = {
-  entries: ["drift-speed", "current-density", "average-current"], title: "Electrons drifting along a wire", w: 360, h: 176, still: 0.9, loop: 2,
+  entries: ["drift-speed", "current-density", "average-current", "current"], title: "Electrons drifting along a wire", w: 360, h: 176, still: 0.9, loop: 2,
   alt: "Electrons, marked with minus signs, drift to the left through a wire that is thick on the left and thin on the right. In the thin part they are further apart along the wire and move faster. An arrow for the current I points to the right.",
   caption: "The current I is counted in the direction in which positive charge would move, so the electrons drift the other way. The same charge passes both dashed cuts each second. The wire is round. The thin part is half as wide, so it has a quarter of the area, four times the current density J and four times the drift speed. Each cubic millimetre holds equally many electrons in both parts. The thin part looks emptier only because it is also thinner from front to back. The electrons' much faster zigzag motion is left out.",
   draw(t) {

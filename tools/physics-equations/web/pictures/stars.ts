@@ -33,9 +33,9 @@ const spreading: Picture = {
 };
 export const STARS_LRT = [{ R: 1, T: 1 }, { R: 2, T: 1 }, { R: 1, T: 2 }].map((s) => ({ ...s, L: s.R ** 2 * s.T ** 4 }));
 const output: Picture = {
-  entries: ["stellar-luminosity"], title: "Twice as large or twice as hot?", w: 360, h: 226, still: 0,
+  entries: ["stellar-luminosity", "effective-temperature"], title: "Twice as large or twice as hot?", w: 360, h: 226, still: 0,
   alt: "Three stars with bars for their luminosity. The second star has twice the radius of the first and 4 times its luminosity. The third has twice the temperature of the first and 16 times its luminosity.",
-  caption: "Twice the radius gives 4 times the surface, so 4 times the luminosity at the same temperature. Twice the temperature gives 16 times the luminosity from the same surface. T here is the effective temperature of the surface.",
+  caption: "Twice the radius gives 4 times the surface, so 4 times the luminosity at the same temperature. Twice the temperature gives 16 times the power from each square metre, the flux F, and so 16 times the luminosity from the same surface. T here is the effective temperature of the surface: that of a black body that sends out the same F.",
   draw() {
     return STARS_LRT.map(({ R, T, L }, i) => {
       const y = [34, 108, 192][i]!;
@@ -156,9 +156,9 @@ export function targets(seed: number, k = SLICE.k): [number, number][] {
   return out;
 }
 const slices: Picture = {
-  entries: ["opacity-cross-section", "photon-mean-free-path"], title: "How much of the way is blocked?", w: 360, h: 210, still: 0,
+  entries: ["opacity-cross-section", "photon-mean-free-path", "thomson-cross-section"], title: "How much of the way is blocked?", w: 360, h: 210, still: 0,
   alt: "Left: a thin slice of gas seen along the light. Ten discs of area sigma cover a fifth of it. Right: five such slices from the side, together one mean free path l thick.",
-  caption: "Each particle blocks light as if it were a disc of area σ. In this thin slice the discs cover a fifth of the view, so a fifth of the light is stopped. The mean free path l is then as long as five slices. The opacity κ is the total area of the discs in one kilogram of gas.",
+  caption: "Each particle blocks light as if it were a disc of area σ. For a free electron, which scatters the light aside, that area is the Thomson cross-section σ_Th. In this thin slice the discs cover a fifth of the view, so a fifth of the light is stopped. The mean free path l is then as long as five slices. The opacity κ is the total area of the discs in one kilogram of gas.",
   draw() {
     const x0 = 14, y0 = 30, w = 28, X = 200;
     let s = box(x0, y0, 130, 130, "pp-water") + box(x0, y0, 130, 130, "pp-frame") + targets(4).map(([x, y]) => dot(x0 + x, y0 + y, targetRadius, "pp-block")).join("");
@@ -404,9 +404,9 @@ export function laneEmden(n: number, h = 0.01): { pts: [number, number][]; edge:
   }
 }
 const profiles: Picture = {
-  entries: ["lane-emden-equation", "polytrope-length-scale"], title: "Where a model star ends", w: 360, h: 226, still: 0,
+  entries: ["lane-emden-equation", "polytrope-length-scale", "polytrope-mass"], title: "Where a model star ends", w: 360, h: 226, still: 0,
   alt: "Three curves of theta against xi. All start level at 1. The curve for n = 0 reaches zero at 2.45, the one for n = 1 at 3.14 and the one for n = 3 at 6.90.",
-  caption: "Each curve is one model star, from its centre on the left to its surface, where θ reaches zero. All start at θ = 1 with no slope. A larger index n gives a longer tail: the star has a dense centre and a thin, wide outside. To get the radius, multiply the end point ξ₁ by the length scale of the star.",
+  caption: "Each curve is one model star, from its centre on the left to its surface, where θ reaches zero. All start at θ = 1 with no slope. A larger index n gives a longer tail: the star has a dense centre and a thin, wide outside. To get the radius, multiply the end point ξ₁ by the length scale of the star. The mass needs the same length scale and the density at the centre, and two numbers from the end of the curve: ξ₁ and how steeply the curve comes down there.",
   draw() {
     const gx = 34, gy = 182, X = (x: number): number => gx + 40 * x, Y = (q: number): number => gy - 146 * q;
     let s = axes(gx, gy, 318, 168, sym("ξ"), sym("θ")) + text(gx - 7, Y(1) + 6, "1", "end");

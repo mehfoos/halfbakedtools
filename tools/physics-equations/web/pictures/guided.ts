@@ -29,9 +29,9 @@ const ladder: Picture = {
 export const ENDS = [{ z: Infinity, y: 46 }, { z: 3, y: 98 }, { z: 1, y: 142 }, { z: 0, y: 188 }];
 export const gamma = (z: number): number => (z === Infinity ? 1 : (z - 1) / (z + 1));
 const ends: Picture = {
-  entries: ["voltage-reflection-coefficient"], title: "One pulse, four different ends", w: 360, h: 218, still: 3.75, loop: 5,
+  entries: ["voltage-reflection-coefficient", "power-delivered-to-load"], title: "One pulse, four different ends", w: 360, h: 218, still: 3.75, loop: 5,
   alt: "The same voltage pulse travels to the right along four cables and meets their ends. At an open end it comes back whole. At a load of three times Z nought it comes back half as high. At a load equal to Z nought nothing comes back. At a short circuit it comes back upside down.",
-  caption: "The same voltage pulse runs to the end of four cables. An open end sends all of it back, and a short circuit sends it back upside down. A load of 3Z₀ sends back half the height. A load equal to Z₀ takes in everything. The cables have no loss, and the loads are plain resistances.",
+  caption: "The same voltage pulse runs to the end of four cables. An open end sends all of it back, and a short circuit sends it back upside down. A load of 3Z₀ sends back half the height. That is only a quarter of the power, because power goes with the square of the voltage, so this load still takes in three quarters. A load equal to Z₀ takes in everything. The cables have no loss, and the loads are plain resistances.",
   draw(t) {
     const x0 = 14, xe = 250, A = 18, c = x0 - 30 + 106 * t, back = 2 * xe - c, f = (x: number, m: number): number => A * Math.exp(-(((x - m) / 13) ** 2));
     let s = "";

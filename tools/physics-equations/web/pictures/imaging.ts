@@ -131,9 +131,9 @@ const pupils: Picture = {
 // ---------- the ear ----------
 export const LOUD = [1, 2, 10, 100].map((ratio) => ({ ratio, dB: 10 * Math.log10(ratio), side: 8 * Math.sqrt(ratio) }));
 const louder: Picture = {
-  entries: ["sound-level-difference"], title: "Ten times as intense is always 10 dB more", w: 360, h: 176, still: 0,
+  entries: ["sound-level-difference", "sound-intensity-level"], title: "Ten times as intense is always 10 dB more", w: 360, h: 176, still: 0,
   alt: "Four squares stand on an even scale of decibels. Their areas are 1, 2, 10 and 100 times the first, and they stand at 0, 3, 10 and 20 decibels more.",
-  caption: "The area of each square stands for the intensity of a sound, compared with the first one. The scale below shows how many decibels more that is. Each step of 10 dB multiplies the intensity by ten, and twice the intensity is about 3 dB more.",
+  caption: "The area of each square stands for the intensity of a sound, compared with the first one. The scale below shows how many decibels more that is. Each step of 10 dB multiplies the intensity by ten, and twice the intensity is about 3 dB more. If the first sound has the reference intensity I₀ = 10⁻¹² W/m², about the faintest that people can hear, its level is 0 dB, and the scale then shows the level β of each of the other sounds.",
   draw() {
     const y = 120, x = (dB: number): number => 30 + 13 * dB;
     let s = arrow(12, y, 352, y, "pp-line", 8);

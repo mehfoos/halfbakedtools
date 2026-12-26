@@ -88,9 +88,9 @@ const selector: Picture = {
 };
 export const SPEC = { light: 58, heavy: 116, speed: 116 }; // path radii for the masses m and 2m, and the shared speed
 const spectrometer: Picture = {
-  entries: ["mass-spectrometer", "cyclotron-radius"], title: "Sorting ions by mass", w: 360, h: 236, still: 2, loop: 4,
+  entries: ["mass-spectrometer"], title: "Sorting ions by mass", w: 360, h: 236, still: 2, loop: 4,
   alt: "Ions come up through a slit into a field that points out of the page and bend round to the right in half circles. Ions of twice the mass land twice as far from the slit.",
-  caption: "All these positive ions have the same charge and leave the velocity selector at the same speed, E/B. In the second field, B₀, the ions with twice the mass 2m follow a circle with twice the radius. Where an ion lands tells its mass.",
+  caption: "All these positive ions have the same charge and leave the velocity selector at the same speed, E/B. In the second field, B₀, the ions of mass 2m follow a half circle with twice the radius of those of mass m, and land twice as far from the slit. Where an ion lands tells its mass.",
   draw(t) {
     const x0 = 52, y0 = 176, go = SPEC.speed * t - 34;
     let s = field(22, 20, 346, 164, 36, false) + line(8, y0, x0 - 6, y0, "pp-ground") + line(x0 + 6, y0, 352, y0, "pp-ground") + box(x0 - 26, 190, 14, 38) + box(x0 + 12, 190, 14, 38) + text(x0 + 34, 215, "velocity selector", "start", "pp-small");
@@ -197,7 +197,7 @@ const ampere: Picture = {
 const element: Picture = {
   entries: ["biot-savart-law"], title: "The field of one short piece of wire", w: 360, h: 236, still: 0,
   alt: "A short piece of wire with its current to the right, and marks for the field at points round it. Above the wire the field comes out of the page, below it goes in. The marks are largest beside the piece and vanish in line with it.",
-  caption: "The radius of each mark shows how strong the field of this one piece is. It is strongest straight beside the piece and zero in line with it. At twice the distance it is four times weaker. Every other piece of the wire adds its own field.",
+  caption: "The radius of each mark shows how strong the field of this one piece is. It is strongest straight beside the piece, where the angle θ between the piece and the line r is 90°, and zero in line with it. At twice the distance in the same direction, at the small mark, it is four times weaker. Every other piece of the wire adds its own field.",
   draw() { // x × y = z: out of the page above the wire
     const cx = 132, cy = 118, r = 58, M = 13, q = 60 * DEG;
     let s = line(10, cy, 254, cy, "pp-line") + dot(cx, cy, r, "pp-thin pp-dots") + arrow(cx, cy, cx + (r - 13) * Math.cos(q), cy - (r - 13) * Math.sin(q), "pp-c") + arc(cx, cy, 26, 0, q, "pp-line") + text(cx + 38 * Math.cos(q / 2), cy - 38 * Math.sin(q / 2) + 5, sym("θ"), "middle", "pp-on") + text(cx + 4, cy - 28, sym("r"), "middle", "pp-on");
@@ -205,7 +205,7 @@ const element: Picture = {
     for (const d of [30, 60, 90, 120, 150]) { const a = d * DEG, m = M * Math.sin(a); s += outOf(cx + r * Math.cos(a), cy - r * Math.sin(a), m) + into(cx + r * Math.cos(a), cy + r * Math.sin(a), m); }
     for (const k of [1, -1]) s += dot(cx + k * r, cy, 3, "pp-line pp-full") + text(cx + k * (r + 14), cy - 7, "0", "middle", "pp-on");
     const a = 120 * DEG;
-    s += outOf(cx + 2 * r * Math.cos(a), cy - 2 * r * Math.sin(a), (M * Math.sin(a)) / 4) + into(cx + 2 * r * Math.cos(a), cy + 2 * r * Math.sin(a), (M * Math.sin(a)) / 4);
+    s += line(cx + (r + 13) * Math.cos(a), cy - (r + 13) * Math.sin(a), cx + (2 * r - 6) * Math.cos(a), cy - (2 * r - 6) * Math.sin(a), "pp-thin pp-dots") + outOf(cx + 2 * r * Math.cos(a), cy - 2 * r * Math.sin(a), (M * Math.sin(a)) / 4);
     s += text(cx - 70, cy - 96, `at 2${sym("r")}`, "end");
     return s + outOf(240, 40, 8) + text(254, 45, `d${sym("B")} out of`, "start") + text(254, 62, "the page", "start") + into(240, 182, 8) + text(254, 187, `d${sym("B")} into`, "start") + text(254, 204, "the page", "start");
   },
@@ -266,7 +266,7 @@ const endField: Picture = {
 const denser: Picture = {
   entries: ["magnetic-field-solenoid", "inductance-solenoid", "self-inductance"], title: "Twice the turns on the same length", w: 360, h: 204, still: 0,
   alt: "Two coils of the same length and width, cut open, with the same current. The second has twice as many turns, and twice as many field lines run through it.",
-  caption: "Both coils carry the same current. Twice the turns on the same length make the field B twice as strong, drawn as twice as many lines. That doubles the flux through each turn, and there are twice as many turns, so the inductance L is four times as large. This holds for coils much longer than they are wide. The ones here are drawn short.",
+  caption: "Both coils are cut open: the same current comes out of the page in the upper wires and goes into it in the lower ones. Twice the turns on the same length make the field B twice as strong, drawn as twice as many lines. That doubles the flux through each turn, and there are twice as many turns, so the inductance L is four times as large. This holds for coils much longer than they are wide, and the ones here are drawn short.",
   draw() {
     let s = "";
     for (const [x, N, lines, a, b, c] of [[16, 7, 2, `${sym("N")} turns`, sym("B"), sym("L")], [200, 14, 4, `2${sym("N")} turns`, `2${sym("B")}`, `4${sym("L")}`]] as const) {
@@ -320,10 +320,10 @@ const noPoles: Picture = {
     let s = box(cx - 46, cy - 17, 92, 34) + `<clipPath id="pp-bar"><rect width="360" height="220"/></clipPath><g clip-path="url(#pp-bar)">`;
     let marks = "";
     for (const L of BAR_LINES) for (const k of [1, -1]) s += path(L.map(([x, y]) => [cx + k * x, cy - y]), "pp-a");
-    for (const L of BAR_LINES) for (let i = 1; i < L.length; i++) {
-      const a = Math.hypot(L[i - 1][0] - sx, L[i - 1][1]) - r, b = Math.hypot(L[i][0] - sx, L[i][1]) - r;
-      if (a * b <= 0 && a !== b) { const [x, y] = L[i], [u, v] = [L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]], q = Math.hypot(u, v); marks += b > a ? arrow(cx + x, cy - y, cx + x + (12 * u) / q, cy - y - (12 * v) / q, "pp-b", 10) : arrow(cx + x - (6 * u) / q, cy - y + (6 * v) / q, cx + x + (6 * u) / q, cy - y - (6 * v) / q, "pp-c", 6); }
-    }
+    BAR_LINES.forEach((L, j) => { for (let i = 1; i < L.length; i++) {
+      const o = j % 2 ? 4 : -4, a = Math.hypot(L[i - 1][0] - sx, L[i - 1][1]) - r, b = Math.hypot(L[i][0] - sx, L[i][1]) - r;
+      if (a * b <= 0 && a !== b) { const [x, y] = L[i], [u, v] = [L[i][0] - L[i - 1][0], L[i][1] - L[i - 1][1]], q = Math.hypot(u, v); marks += b > a ? arrow(cx + x, cy - y, cx + x + (12 * u) / q, cy - y - (12 * v) / q, "pp-b", 10) : arrow(cx + x + ((o - 6) * u) / q, cy - y - ((o - 6) * v) / q, cx + x + ((o + 6) * u) / q, cy - y - ((o + 6) * v) / q, "pp-c", 6); }
+    } });
     return s + "</g>" + dot(cx + sx, cy, r, "pp-dashed") + marks + text(cx - 34, cy + 5, "S", "middle", "pp-on") + text(cx + 36, cy + 5, "N", "middle", "pp-on") + arrow(264, 100, 281, 100, "pp-c", 8) + text(287, 105, "8 lines in", "start", "pp-on") + arrow(264, 122, 281, 122, "pp-b", 10) + text(287, 127, "8 lines out", "start", "pp-on");
   },
 };
@@ -359,7 +359,7 @@ const generator: Picture = {
     s += arrow(gx, cy, 354, cy, "pp-thin", 7) + arrow(gx, cy + H + 12, gx, cy - H - 18, "pp-thin", 7) + text(350, cy + 18, sym("t")) + line(gx, cy - H, gx + w, cy - H, "pp-thin pp-dash") + text(gx - 4, cy - H + 1, `${EMF}<tspan dy="3" font-size="0.75em">0</tspan>`, "end", "pp-on");
     s += path(range(0, TAU, 80).map((u) => [gx + (u / TAU) * w, cy - H * Math.sin(u)]), "pp-a") + path(range(0, TAU, 80).map((u) => [gx + (u / TAU) * w, cy - 0.7 * H * Math.cos(u)]), "pp-b pp-dash");
     s += dot(gx + (a / TAU) * w, cy - H * e, 5.5, "pp-a pp-full") + dot(gx + (a / TAU) * w, cy - 0.7 * H * Math.cos(a), 5, "pp-b pp-full");
-    return s + text(134, 34, sym("B"), "middle", "pp-on") + line(gx, 188, gx + 26, 188, "pp-a") + text(gx + 32, 193, `emf ${EMF}`, "start") + line(gx + 88, 188, gx + 114, 188, "pp-b pp-dash") + text(gx + 120, 193, `flux ${phi("m")}`, "start") + text(cx, 193, "field to the right", "middle", "pp-small");
+    return s + text(12, 34, sym("B"), "start", "pp-on") + line(gx, 188, gx + 26, 188, "pp-a") + text(gx + 32, 193, `emf ${EMF}`, "start") + line(gx + 88, 188, gx + 114, 188, "pp-b pp-dash") + text(gx + 120, 193, `flux ${phi("m")}`, "start") + text(cx, 193, "field to the right", "middle", "pp-small");
   },
 };
 const POLE = 32, WIDE = 36; // half the length of the magnet, and the radius of the coil
@@ -464,7 +464,7 @@ const fading: Picture = {
 };
 export const LAG = 50 * DEG;
 const phasors: Picture = {
-  entries: ["phase-angle-rlc", "ac-voltage"], title: "Turning arrows for voltage and current", w: 360, h: 188, still: 0.85, loop: 6,
+  entries: ["phase-angle-rlc", "ac-voltage"], title: "Turning arrows for voltage and current", w: 360, h: 188, still: 1.1, loop: 6,
   alt: "Two arrows turn together about one point, the shorter one an angle phi behind the longer. The heights of their tips trace two sine curves, with the current's curve later than the voltage's.",
   caption: "Both arrows turn anticlockwise at the angular frequency ω. The height of each tip is the voltage v or the current i at that moment. In this series circuit the coil outweighs the capacitor, so the current is behind by the angle φ and peaks later. With only a resistor in the circuit, the two arrows would lie along the same line.",
   draw(t) {

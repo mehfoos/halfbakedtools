@@ -46,26 +46,26 @@ const spanner: Picture = {
 // ---------- motion along a line ----------
 const speeding: Picture = {
   entries: ["velocity-constant-acceleration", "position-constant-acceleration", "average-velocity-constant-acceleration"], title: "Speeding up steadily", w: 360, h: 236, still: 3, loop: 4,
-  alt: "A trolley moves along a road past marks that lie further and further apart. Below, its velocity against time is a straight line that starts at v nought, with the area under it shaded.",
-  caption: "The velocity grows by the same amount each second, so its line is straight. The marks show the place after each second. The shaded area under the line is the distance covered so far. The average velocity is halfway between the first and the last.",
+  alt: "A trolley moves along a road past marks that lie further and further apart. Below, its velocity against time is a straight line that starts at v nought, with the area under it shaded and a dashed level line at the average velocity.",
+  caption: "The velocity grows by the same amount each second, so its line is straight. The marks show the place after each second, and the shaded area under the line is the distance covered so far. The dashed level line is the average velocity so far, v_avg: it lies halfway between the first velocity and the last.",
   draw(t) {
     const v0 = 22, a = 24, x = (u: number): number => 62 + v0 * u + (a * u * u) / 2, gx = 52, gy = 208, px = 64, py = 0.95;
     let s = line(8, 60, 352, 60, "pp-ground") + trolley(x(t) - 46, 60, 46);
     for (let i = 0; i <= t; i++) s += line(x(i), 62, x(i), 74, "pp-a") + text(x(i), 88, String(i), "middle", "pp-small");
     s += area([[gx, gy], [gx, gy - v0 * py], [gx + t * px, gy - (v0 + a * t) * py], [gx + t * px, gy]]) + axes(gx, gy, 292, 106, sym("t"), sym("v"));
     s += line(gx, gy - v0 * py, gx + 4.2 * px, gy - (v0 + a * 4.2) * py, "pp-a") + dot(gx + t * px, gy - (v0 + a * t) * py, 5.5, "pp-a pp-full");
-    return s + text(gx - 7, gy - v0 * py + 5, sym("v", "0"), "end") + (t > 1.6 ? text(gx + 60, gy - 10, "distance", "middle", "pp-small") : "");
+    const ya = gy - (v0 + (a * t) / 2) * py; return s + line(gx, ya, gx + t * px, ya, "pp-thin pp-dash") + text(gx - 7, gy - v0 * py + 5, sym("v", "0"), "end") + (t > 1.6 ? text(gx - 7, ya + 5, sym("v", "avg"), "end") + text(gx + 60, gy - 10, "distance", "middle", "pp-small") : "");
   },
 };
 const CURVE = { x: (t: number): number => 112 * (3 * (t / 6) ** 2 - 2 * (t / 6) ** 3), v: (t: number): number => (112 * ((6 * t) / 36 - (6 * t * t) / 216)) };
 const curve = (gx: number, gy: number, px: number): string => path(range(0, 6, 60).map((u) => [gx + u * px, gy - CURVE.x(u)]), "pp-a");
 const tangent: Picture = {
-  entries: ["velocity", "instantaneous-speed"], title: "Velocity as a slope", w: 360, h: 186, still: 1.3, loop: 6,
+  entries: ["velocity"], title: "Velocity as a slope", w: 360, h: 186, still: 1.3, loop: 6,
   alt: "A curve of position against time, flat at both ends and steep in the middle. A straight line touches it at one moving point, and its slope is the velocity there.",
   caption: "The slope of the tangent, the line that follows the curve at that point, is the velocity at that moment. It is steepest halfway, where the object is fastest, and level at the two ends, where it stands still.",
   draw(t) {
     const gx = 40, gy = 150, px = 50, x = gx + t * px, y = gy - CURVE.x(t), m = CURVE.v(t) / px, L = Math.min(84, 40 + 44 * Math.min(1, (6 - t) / 1.5)) / Math.hypot(1, m);
-    return axes(gx, gy, 312, 136, sym("t"), sym("x")) + curve(gx, gy, px) + line(x - L, y + L * m, x + L, y - L * m, "pp-b") + dot(x, y, 5.5, "pp-b pp-full");
+    return axes(gx, gy, 312, 136, sym("t"), sym("x")) + curve(gx, gy, px) + line(x - Math.min(L, x - 6), y + Math.min(L, x - 6) * m, x + Math.min(L, 354 - x), y - Math.min(L, 354 - x) * m, "pp-b") + dot(x, y, 5.5, "pp-b pp-full");
   },
 };
 const chord: Picture = {
@@ -85,7 +85,7 @@ const ferry: Picture = {
   draw(t) {
     const vx = 42, vy = 56, x0 = 40, y0 = 200, x = x0 + vx * t, y = y0 - vy * t, k = 1.35, ox = 236, oy = 168;
     let s = box(0, 24, 360, 182, "pp-water") + line(0, 24, 360, 24, "pp-line") + line(0, 206, 360, 206, "pp-line") + line(x0, y0, x0 + vx * 3, y0 - vy * 3, "pp-thin pp-dash");
-    for (let i = 0; i < 4; i++) { const u = ((i * 100 + vx * t) % 400) - 30; s += path(range(0, 26, 12).map((q) => [u + q, 50 + ((i * 47) % 140) + 2.5 * Math.sin(q / 4)]), "pp-thin"); }
+    for (let i = 0; i < 4; i++) { const u = ((i * 100 + vx * t) % 400) - 30; s += path(range(0, 26, 12).map((q) => [u + q, [50, 97, 188, 51][i] + 2.5 * Math.sin(q / 4)]), "pp-thin"); }
     s += area([[x, y - 14], [x + 8, y - 3], [x + 8, y + 12], [x - 8, y + 12], [x - 8, y - 3]], "pp-block");
     s += arrow(ox, oy, ox, oy - vy * k, "pp-a") + arrow(ox, oy - vy * k, ox + vx * k, oy - vy * k, "pp-c") + arrow(ox, oy, ox + vx * k, oy - vy * k, "pp-b");
     return s + text(ox - 9, oy - 30, sym("v", "PT"), "end") + text(ox + 28, oy - vy * k - 9, sym("v", "TE")) + text(ox + 42, oy - 26, sym("v", "PE"), "start");
@@ -106,7 +106,7 @@ const flight: Picture = {
 const turning: Picture = {
   entries: ["centripetal-acceleration", "centripetal-acceleration-angular", "centripetal-force", "circular-motion-speed"], title: "Going round at a steady speed", w: 360, h: 236, still: 0.45, loop: 4,
   alt: "A ball goes round a circle. One arrow points along the circle, in the direction of motion. Another points from the ball to the centre.",
-  caption: "The speed stays the same, but the direction of the velocity v keeps turning. That change is an acceleration, and it always points to the centre. The net force on the ball points the same way.",
+  caption: "The speed stays the same, but the direction of the velocity v keeps turning. That change is an acceleration, and it always points to the centre, as does the net force on the ball. One trip round the circle, a distance of 2πr where r is the dashed radius, takes one period T.",
   draw(t) {
     const cx = 180, cy = 118, R = 76, a = (2 * Math.PI * t) / 4, x = cx + R * Math.cos(a), y = cy - R * Math.sin(a);
     return dot(cx, cy, R, "pp-line") + line(cx, cy, x, y, "pp-thin pp-dash") + dot(cx, cy, 3, "pp-line pp-full") + vector(x, y, -62 * Math.sin(a), -62 * Math.cos(a), "pp-a", sym("v")) + vector(x, y, -42 * Math.cos(a), 42 * Math.sin(a), "pp-b") + dot(x, y, 7, "pp-a pp-full")
@@ -132,7 +132,7 @@ function slope(th: number, along: number): { s: string; x: number; y: number; u:
 const banked: Picture = {
   entries: ["banked-curve-angle"], title: "A car on a banked curve, seen from behind", w: 360, h: 232, still: 0,
   alt: "A block on a slope. The push N of the road is at right angles to the slope. Dashed lines split it into an upright part, equal to the weight, and a sideways part towards the centre of the curve.",
-  caption: "Here the centre of the curve is to the left. The road pushes at right angles to its surface. The upright part of that push carries the weight, and the sideways part turns the car, so no friction is needed at this speed.",
+  caption: "Here the centre of the curve is to the left. The road pushes at right angles to its surface. The upright part of that push carries the weight mg, and the sideways part, which has to be m v²/r, turns the car. The two parts are in the ratio tan θ, so no friction is needed at the one speed where v²/(r g) = tan θ.",
   draw() {
     const th = 27 * DEG, { s, x, y, out } = slope(th, 200), w = 66, N = w / Math.cos(th);
     return s + line(x, y, x, y - w, "pp-c pp-dash") + line(x, y - w, x + out[0] * N, y - w, "pp-c pp-dash") + vector(x, y, 0, w, "pp-b", `${sym("m")}${sym("g")}`) + vector(x, y, out[0] * N, out[1] * N, "pp-a", sym("N")) + dot(x, y, 3.5, "pp-a pp-full");
@@ -141,17 +141,17 @@ const banked: Picture = {
 
 // ---------- forces and momentum ----------
 const sameForce: Picture = {
-  entries: ["newton-second-law-constant-mass"], title: "The same force on two masses", w: 360, h: 176, still: 2.1, loop: 3,
+  entries: ["newton-second-law-constant-mass", "newton-second-law"], title: "The same force on two masses", w: 360, h: 176, still: 2.1, loop: 3,
   alt: "Two trolleys start together and are pulled by equal forces. The one with half the mass gets twice as far.",
-  caption: "Both trolleys start from rest and are pulled by the same force F. Half the mass gains speed twice as fast, so it gets twice as far in the same time. There is no friction here.",
+  caption: "Both trolleys start from rest and are pulled by the same force. There is no friction, so nothing else pushes along the track and that pull is the net force F_net. Half the mass gains speed twice as fast, so it gets twice as far in the same time. Their momentum grows at the same rate, because the force is the same: at every moment mass times velocity is equal for the two.",
   draw(t) {
     let s = line(16, 14, 16, 160, "pp-thin pp-dash");
-    for (const [y, a, label] of [[72, 50, sym("m")], [150, 25, `2${sym("m")}`]] as const) { const x = 16 + (a * t * t) / 2; s += line(8, y, 352, y, "pp-ground") + trolley(x, y, 44, label) + arrow(x + 44, y - 21, x + 88, y - 21, "pp-b") + text(x + 70, y - 29, sym("F"), "middle", "pp-on"); }
+    for (const [y, a, label] of [[72, 50, sym("m")], [150, 25, `2${sym("m")}`]] as const) { const x = 16 + (a * t * t) / 2; s += line(8, y, 352, y, "pp-ground") + trolley(x, y, 44, label) + arrow(x + 44, y - 21, x + 88, y - 21, "pp-b") + text(x + 70, y - 32, sym("F", "net"), "middle", "pp-on"); }
     return s;
   },
 };
 const apart: Picture = {
-  entries: ["newton-third-law", "momentum-conservation"], title: "Two trolleys pushed apart", w: 360, h: 116, still: 1.7, loop: 3,
+  entries: ["momentum-conservation"], title: "Two trolleys pushed apart", w: 360, h: 116, still: 1.7, loop: 3,
   alt: "Two trolleys with a spring between them move apart. The one with twice the mass goes at half the speed. Two arrows of equal length show their momenta, in opposite directions.",
   caption: "The trolleys are held until the spring is let go. Then the light spring pushes them with equal and opposite forces for the same time, without friction. The heavier one leaves at half the speed, so their momenta are equal and opposite. The total was zero before, and it still is.",
   draw(t) {
@@ -178,7 +178,7 @@ const friction: Picture = {
   caption: "At first friction matches the pull and nothing moves. It can grow only up to its largest static value, f_s,max. Then the block slips, and friction drops to the smaller kinetic value, f_k.",
   draw(t) {
     const pull = 25 * t, f = pull <= FRICTION.s ? pull : FRICTION.k, slip = Math.max(0, t - FRICTION.s / 25), x = 120 + 24 * slip * slip, gx = 52, gy = 214, px = 2.75, py = 1.35;
-    const s = line(8, 72, 352, 72, "pp-ground") + box(x, 38, 54, 33) + vector(x + 54, 50, pull * 0.85, 0, "pp-b", "pull", 20) + vector(x, 64, -f * 0.85, 0, "pp-c", sym("f"));
+    const s = line(8, 72, 352, 72, "pp-ground") + box(x, 38, 54, 33) + vector(x + 54, 50, pull * 0.85, 0, "pp-b", "pull", 20) + vector(x, 64, -f * 0.85, 0, "pp-c") + (f * 0.85 >= 3 ? text(x - f * 0.85 - 11, 59, sym("f"), "middle", "pp-on") : "");
     return s + axes(gx, gy, 296, 118, "pull", sym("f")) + line(gx, gy - FRICTION.s * py, gx + FRICTION.s * px, gy - FRICTION.s * py, "pp-thin pp-dash") + line(gx, gy - FRICTION.k * py, gx + FRICTION.s * px, gy - FRICTION.k * py, "pp-thin pp-dash")
       + path([[gx, gy], [gx + FRICTION.s * px, gy - FRICTION.s * py], [gx + FRICTION.s * px, gy - FRICTION.k * py], [gx + 102 * px, gy - FRICTION.k * py]], "pp-a") + dot(gx + pull * px, gy - f * py, 5.5, "pp-a pp-full") + text(gx - 5, gy - FRICTION.s * py + 4, sym("f", "s,max"), "end") + text(gx - 5, gy - FRICTION.k * py + 7, sym("f", "k"), "end");
   },
@@ -196,7 +196,7 @@ const hooke: Picture = {
 const falling: Picture = {
   entries: ["drag-force", "terminal-speed"], title: "Falling until drag balances the weight", w: 360, h: 210, still: 1.3, loop: 5,
   alt: "A falling ball with its weight pointing down and the drag pointing up. On the graph the speed grows, then levels off at the terminal speed, when the two arrows are equal.",
-  caption: "Drag grows with the square of the speed. When it is as large as the weight, the forces balance and the speed stops growing. That is the terminal speed.",
+  caption: "For something like a ball falling through air, drag grows with the square of the speed. When it is as large as the weight, the forces balance and the speed stops growing. That is the terminal speed.",
   draw(t) {
     const v = Math.tanh(t / 1.3), gx = 150, gy = 176, px = 38, top = 122, y = 100;
     return vector(64, y, 0, 62, "pp-b", `${sym("m")}${sym("g")}`) + vector(64, y, 0, -62 * v * v, "pp-c", sym("F", "D")) + dot(64, y, 13, "pp-block") + axes(gx, gy, 200, 150, sym("t"), sym("v")) + line(gx, gy - top, gx + 192, gy - top, "pp-thin pp-dash")
@@ -248,18 +248,18 @@ const pushes: Picture = {
 export const HIT = { v: 46, together: (2 * 46) / 3, first: 46 / 3, second: (4 * 46) / 3 };
 const hit = (first: number, second: number) => (t: number): string => {
   const y = 92, meet = 150, before = Math.min(t, 1.5) - 1.5, after = Math.max(0, t - 1.5), l = meet - 58 + HIT.v * before + first * after, r = meet + second * after, on = t < 1.5;
-  return line(4, y, 356, y, "pp-ground") + trolley(l, y, 58, `2${sym("m")}`) + trolley(r, y, 42, sym("m")) + vector(l + 14, y - 46, (on ? HIT.v : first) * 0.85, 0, "pp-a") + (on ? text(r + 21, y - 42, "at rest", "middle", "pp-small") : vector(r + 4, y - 46, second * 0.85, 0, "pp-b"));
+  return line(4, y, 356, y, "pp-ground") + trolley(l, y, 58, `2${sym("m")}`) + trolley(r, y, 42, sym("m")) + vector(l + 14, y - 46, (on ? HIT.v : first) * 0.85, 0, "pp-a") + (on ? text(r + 21, y - 42, "at rest", "middle", "pp-small") : vector(r + 4, y - 46, second * 0.85, 0, "pp-b") + arrow(l + 14, y - 62, l + 14 + HIT.v * 0.85, y - 62, "pp-thin pp-dash", 7) + text(l + 12, y - 70, "before", "start", "pp-small"));
 };
 const stick: Picture = {
   entries: ["perfectly-inelastic-collision"], title: "Two trolleys that stick together", w: 360, h: 112, still: 2.4, loop: 4,
-  alt: "A trolley of mass 2m runs into one of mass m that is at rest. They go on together, more slowly than the first one came.",
-  caption: "The first trolley has twice the mass of the second, which is at rest. Together they are half as heavy again, so they move on at two thirds of the first speed. The total momentum is the same as before. The arrows show velocity.",
+  alt: "A trolley of mass 2m runs into one of mass m that is at rest. They go on together, more slowly than the first one came. A dashed arrow shows the first trolley's larger velocity before the collision.",
+  caption: "The first trolley has twice the mass of the second, which is at rest. Once joined they have one and a half times the mass of the first, so they move on at two thirds of its speed. The total momentum is the same as before. The arrows show velocity, and the dashed one is the first trolley's velocity before they met.",
   draw: hit(HIT.together, HIT.together),
 };
 const bounce: Picture = {
   entries: ["elastic-collision-first-object", "elastic-collision-second-object"], title: "Two trolleys that bounce apart", w: 360, h: 112, still: 2.4, loop: 3.9,
-  alt: "A trolley of mass 2m runs into one of mass m that is at rest. Afterwards the lighter one goes ahead faster than the first one came, and the heavier one follows slowly.",
-  caption: "The first trolley has twice the mass of the second, which is at rest. After an elastic collision it keeps a third of its speed, and the lighter one leaves at four thirds of it. The total momentum and the total kinetic energy both stay the same. The arrows show velocity.",
+  alt: "A trolley of mass 2m runs into one of mass m that is at rest. Afterwards the lighter one goes ahead faster than the first one came, and the heavier one follows slowly. A dashed arrow shows the first trolley's velocity before the collision.",
+  caption: "The first trolley has twice the mass of the second, which is at rest. After an elastic collision it keeps a third of its speed, and the lighter one leaves at four thirds of that first speed. The total momentum and the total kinetic energy both stay the same. The arrows show velocity, and the dashed one is the first trolley's velocity before they met.",
   draw: hit(HIT.first, HIT.second),
 };
 
@@ -277,7 +277,7 @@ const rotor = (cx: number, cy: number, r: number, a: number): string => line(cx 
 const spinning: Picture = {
   entries: ["moment-of-inertia", "newton-second-law-rotation", "moment-of-inertia-sum"], title: "The same masses, near the axis and far from it", w: 360, h: 206, still: 1.2, loop: 5,
   alt: "Two light rods, each with two equal masses, start to turn under the same torque. On the left the masses are close to the axis and it turns quickly. On the right they are twice as far out and it turns slowly.",
-  caption: "Both rods carry the same masses and feel the same torque. On the right the masses are twice as far out, so the moment of inertia is four times as large and it gains angular speed at a quarter of the rate. The rods have no mass here, and each mass counts as a point.",
+  caption: "Both rods carry the same two masses and feel the same torque. Each mass adds m r² to its rod's moment of inertia, where r is its distance from the axis, so twice as far out gives four times the total. The right rod therefore gains angular speed at a quarter of the rate. The rods have no mass here, and each mass counts as a point.",
   draw(t) {
     const y = 100, turn = (cx: number): string => arc(cx, y, 20, 200 * DEG, 325 * DEG, "pp-b") + arrow(cx + 20 * Math.cos(35 * DEG) - 3, y + 20 * Math.sin(35 * DEG) + 3, cx + 20 * Math.cos(15 * DEG), y + 20 * Math.sin(15 * DEG), "pp-b", 9);
     return dot(84, y, 38, "pp-thin pp-dash") + dot(256, y, 76, "pp-thin pp-dash") + turn(84) + turn(256) + rotor(84, y, 38, t * t) + rotor(256, y, 76, (t * t) / 4) + text(84, y + 100, sym("I"), "middle") + text(256, y + 100, `4${sym("I")}`, "middle");
@@ -299,8 +299,8 @@ const rolling: Picture = {
   alt: "A wheel rolls along the ground. A mark on its rim traces an arch for each turn. In one full turn the wheel moves on by the length of its rim.",
   caption: "The wheel lays its rim along the ground as it turns, so the centre moves on by R for each radian. The mark on the rim touches the ground once a turn, and is at rest for that instant.",
   draw(t) {
-    const R = 36, g = 126, w = (2 * Math.PI) / 4, x0 = 44, at = (u: number): [number, number] => [x0 + R * (w * u - Math.sin(w * u)), g - R * (1 - Math.cos(w * u))], cx = x0 + R * w * t, [px, py] = at(t);
-    return line(4, g, 356, g, "pp-ground") + path(range(0, t, 80).map(at), "pp-b pp-dash") + dot(cx, g - R, R, "pp-line") + line(cx, g - R, px, py, "pp-line") + vector(cx, g - R, 30, 0, "pp-a") + text(cx + 12, g - 2 * R - 8, sym("v", "CM")) + text((cx + px) / 2 + 10 * Math.cos(w * t), (g - R + py) / 2 + 10 * Math.sin(w * t) + 5, sym("R")) + dot(px, py, 5, "pp-b pp-full");
+    const R = 36, g = 126, w = (2 * Math.PI) / 4, x0 = 44, at = (u: number): [number, number] => [x0 + R * (w * u - Math.sin(w * u)), g - R * (1 - Math.cos(w * u))], cx = x0 + R * w * t, [px, py] = at(t), lx = (px - cx) / 2 + 10 * Math.cos(w * t), ly = (py - (g - R)) / 2 + 10 * Math.sin(w * t) + 5;
+    return line(4, g, 356, g, "pp-ground") + path(range(0, t, 80).map(at), "pp-b pp-dash") + dot(cx, g - R, R, "pp-line") + line(cx, g - R, px, py, "pp-line") + vector(cx, g - R, 30, 0, "pp-a") + text(cx + 12, g - 2 * R - 8, sym("v", "CM")) + (lx > -6 && lx < 36 && ly > -5 && ly < 17 ? "" : text(cx + lx, g - R + ly, sym("R"))) + dot(px, py, 5, "pp-b pp-full");
   },
 };
 /** How far each shape has rolled, as a share of the solid sphere's distance: a = g sin θ / (1 + c), with c = I/mr². */
@@ -331,13 +331,13 @@ const stretch: Picture = {
   caption: "Stress is the force at right angles to the end, shared over its area, F⊥/A. Strain is the extra length as a share of the first length, ΔL/L₀. The stretch is drawn far larger than in a real metal rod.",
   draw() {
     const rod = (x: number, y: number, w: number): string => `<path d="M${x} ${y - 15}H${x + w}V${y + 15}H${x}z" class="pp-block"/><ellipse cx="${x + w}" cy="${y}" rx="7" ry="15" class="pp-nut"/><ellipse cx="${x}" cy="${y}" rx="7" ry="15" class="pp-block"/>`;
-    return rod(70, 34, 180) + text(250, 39, sym("A"), "middle", "pp-small") + span(70, 60, 250, 60, sym("L", "0")) + rod(70, 122, 216) + arrow(286, 122, 336, 122, "pp-b") + arrow(62, 122, 20, 122, "pp-b") + text(318, 112, sym("F", "⊥")) + text(38, 112, sym("F", "⊥")) + line(250, 66, 250, 156, "pp-thin pp-dash") + span(250, 148, 286, 148, `Δ${sym("L")}`);
+    return rod(70, 34, 180) + text(262, 39, sym("A"), "start") + span(70, 60, 250, 60, sym("L", "0")) + rod(70, 122, 216) + arrow(286, 122, 336, 122, "pp-b") + arrow(62, 122, 20, 122, "pp-b") + text(318, 112, sym("F", "⊥")) + text(38, 112, sym("F", "⊥")) + line(250, 66, 250, 156, "pp-thin pp-dash") + span(250, 148, 286, 148, `Δ${sym("L")}`);
   },
 };
 const shear: Picture = {
   entries: ["shear-modulus"], title: "A block pushed sideways", w: 360, h: 190, still: 0,
   alt: "A block whose top is pushed to the right and whose base is held. It leans over by delta x at the top. Its height is L nought.",
-  caption: "The force runs along the top face, and an equal one along the base points the other way. The block leans by Δx over its height L₀. The lean is drawn far larger than in a real solid.",
+  caption: "The force runs along the top face, and an equal one along the base points the other way. A in the formula is the area of that top face, not of the side seen here. The block leans by Δx over its height L_0. The lean is drawn far larger than in a real solid.",
   draw() {
     const x = 90, y = 150, w = 170, h = 100, d = 32;
     return box(x, y - h, w, h, "pp-dashed") + area([[x, y], [x + w, y], [x + w + d, y - h], [x + d, y - h]], "pp-block") + arrow(x + d + 40, y - h - 14, x + d + 130, y - h - 14, "pp-b") + arrow(x + 130, y + 14, x + 40, y + 14, "pp-b") + text(x + d + 146, y - h - 9, sym("F", "∥")) + text(x + 24, y + 20, sym("F", "∥")) + span(x, y - h - 12, x + d, y - h - 12, `Δ${sym("x")}`, -1) + span(x - 14, y, x - 14, y - h, sym("L", "0"), -1);
@@ -364,25 +364,26 @@ const press: Picture = {
 };
 const floating: Picture = {
   entries: ["buoyant-force"], title: "A floating block", w: 360, h: 206, still: 0,
-  alt: "A block floats half under water. The buoyant force up is as long as the weight down. Beside it, a dashed shape shows the water that the block has pushed aside.",
-  caption: "The buoyant force is the weight of the water that would fill the space the block takes up below the surface, drawn dashed. It is as large as w, the weight of the block. This block is half as dense as water, so it floats half under.",
+  alt: "A block floats half under water. The buoyant force up is as long as the weight down. Beside it, a dashed shape shows the water that the block has pushed aside; its weight is marked w fl.",
+  caption: "The buoyant force F_B equals w_fl, the weight of the water that would fill the dashed space: the part of the block below the surface. This block floats at rest, so F_B is also as large as w, the block's own weight. It is half as dense as water, so it floats half under.",
   draw() {
-    return box(20, 92, 320, 100, "pp-water") + path([[20, 50], [20, 192], [340, 192], [340, 50]], "pp-ground") + line(20, 92, 340, 92, "pp-line") + box(70, 62, 90, 60) + box(226, 92, 90, 30, "pp-dashed") + text(271, 112, "water", "middle", "pp-small") + arrow(115, 92, 115, 36, "pp-a") + text(128, 44, sym("F", "B"), "start") + arrow(115, 92, 115, 148, "pp-b") + text(128, 152, sym("w"), "start") + dot(115, 92, 3.5, "pp-a pp-full");
+    return box(20, 92, 320, 100, "pp-water") + path([[20, 50], [20, 192], [340, 192], [340, 50]], "pp-ground") + line(20, 92, 340, 92, "pp-line") + box(70, 62, 90, 60) + box(226, 92, 90, 30, "pp-dashed") + text(271, 112, "water", "middle", "pp-small") + text(271, 140, sym("w", "fl"), "middle") + arrow(115, 92, 115, 36, "pp-a") + text(128, 44, sym("F", "B"), "start") + arrow(115, 92, 115, 148, "pp-b") + text(128, 152, sym("w"), "start") + dot(115, 92, 3.5, "pp-a pp-full");
   },
 };
 const PIPE = { wide: 46, thin: 26, r: (x: number): number => { const u = Math.min(1, Math.max(0, (x - 130) / 80)); return PIPE.wide - (PIPE.wide - PIPE.thin) * u * u * (3 - 2 * u); } };
 const FILLED = range(0, 360, 360).map(((sum) => (x: number) => (sum += PIPE.r(x) ** 2 / PIPE.wide ** 2))(0)); // volume up to x
 const STEP = 30;
 const narrowing: Picture = {
-  entries: ["continuity-equation", "bernoulli-equation", "volume-flow-rate"], title: "Water in a pipe that narrows", w: 360, h: 146, still: 0, loop: 1,
-  alt: "Specks move with the water from a wide pipe into a narrow one. In the narrow part they are further apart and move faster.",
-  caption: "The same volume must pass every point each second, so the water is faster where the pipe is narrow. In a level pipe with little friction, its pressure is lower there, as Bernoulli's equation says.",
+  entries: ["continuity-equation", "bernoulli-equation", "volume-flow-rate"], title: "Water in a pipe that narrows", w: 360, h: 190, still: 0, loop: 1,
+  alt: "Specks move with the water from a wide pipe into a narrow one. In the narrow part they are further apart and move faster. Water stands high in an open upright tube on the wide part and lower in one on the narrow part.",
+  caption: "The same volume must pass every point each second, so the water is faster where the pipe is narrow. This round pipe narrows to about a third of its area, so the water goes about three times as fast. The water stands lower in the open tube over the narrow part, because in a level pipe with little friction the pressure is lower where the water is faster, as Bernoulli's equation says.",
   draw(t) {
-    const y = 68, wall = (k: number): [number, number][] => range(0, 360, 90).map((x) => [x, y + k * PIPE.r(x)]), total = FILLED[360];
+    const y = 112, wall = (k: number): [number, number][] => range(0, 360, 90).map((x) => [x, y + k * PIPE.r(x)]), total = FILLED[360];
+    const tube = (x: number, level: number, label: string): string => box(x, level, 12, y - PIPE.r(x) - level + 2, "pp-water") + line(x, y - PIPE.r(x), x, 8, "pp-line") + line(x + 12, y - PIPE.r(x), x + 12, 8, "pp-line") + line(x, level, x + 12, level, "pp-line") + text(x + 18, level + 16, label, "start");
     let s = area([...wall(-1), ...wall(1).reverse()], "pp-water") + path(wall(-1), "pp-line") + path(wall(1), "pp-line");
     for (const [j, k] of [-0.75, -0.4, 0, 0.4, 0.75].entries()) for (let v = ((t + (j * 0.4)) % 1) * STEP; v < total; v += STEP) { const x = FILLED.findIndex((f) => f >= v); s += dot(x, y + k * PIPE.r(x), 2.4, "pp-a pp-full"); }
     const k = PIPE.wide ** 2 / PIPE.thin ** 2;
-    return s + arrow(40, y + 9, 40 + 24, y + 9, "pp-b") + arrow(250, y + 5, 250 + 24 * k, y + 5, "pp-b") + text(30, y + 14, sym("v", "1"), "middle", "pp-on") + text(238, y + 10, sym("v", "2"), "middle", "pp-on") + text(60, 136, `${sym("A", "1")}, wide`) + text(290, 120, `${sym("A", "2")}, narrow`);
+    return s + arrow(40, y + 9, 40 + 24, y + 9, "pp-b") + arrow(250, y + 5, 250 + 24 * k, y + 5, "pp-b") + text(30, y + 14, sym("v", "1"), "middle", "pp-on") + text(238, y + 10, sym("v", "2"), "middle", "pp-on") + text(60, 180, `${sym("A", "1")}, wide`) + text(290, 164, `${sym("A", "2")}, narrow`) + tube(92, 18, `${sym("p", "1")}, higher`) + tube(262, 62, `${sym("p", "2")}, lower`);
   },
 };
 const layers: Picture = {
@@ -414,7 +415,7 @@ export function planet(f: number): [number, number] {
   return [KEPLER.a * Math.cos(E), KEPLER.a * Math.sqrt(1 - KEPLER.e ** 2) * Math.sin(E)];
 }
 const orbit: Picture = {
-  entries: ["orbit-conic-section", "energy-conservation-gravity"], title: "Fast when near, slow when far", w: 360, h: 236, still: 1, loop: 8,
+  entries: ["energy-conservation-gravity"], title: "Fast when near, slow when far", w: 360, h: 236, still: 1, loop: 8,
   alt: "A planet moves round an ellipse with a star at one focus. It is fastest when nearest the star. Two shaded slices, one near and wide, one far and long, have equal areas.",
   caption: "The star is at one focus of the ellipse, not at its centre. The planet gains speed as it falls inwards and loses it on the way out. It takes the same time to cross each shaded slice, and the two have equal areas.",
   draw(t) {
