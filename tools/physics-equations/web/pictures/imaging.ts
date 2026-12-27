@@ -117,7 +117,7 @@ export const PUPIL = { d: 150, wide: 24, narrow: 12, D: (a: number): number => (
 const pupils: Picture = {
   entries: ["retinal-spot-size"], title: "A wider cone of light, a smaller spot", w: 360, h: 236, still: 0,
   alt: "Two cones of light run from a pupil to the retina. The cone from the wide pupil makes a narrow peak of brightness. The cone from a pupil half as wide makes a peak twice as wide.",
-  caption: "Light spreads a little when it passes the pupil, so even a perfect eye makes a spot and not a point. The curves on the right show how the brightness falls off across the spot, and D is the width up to the first dark ring. A pupil half as wide gives half the angle θ and a spot twice as wide. The spots are drawn several hundred times too large.",
+  caption: "The cornea and lens, which are not drawn, bring the light together in a cone behind the pupil. Light also spreads a little when it passes the pupil, so even a perfect eye makes a spot and not a point. The curves on the right show how the brightness falls off across the spot, and D is the width up to the first dark ring. A pupil half as wide gives half the angle θ and a spot twice as wide; the spots are drawn several hundred times too large.",
   draw() {
     const x = 74, X = x + PUPIL.d;
     return [PUPIL.wide, PUPIL.narrow].map((a, i) => {
@@ -144,7 +144,7 @@ const louder: Picture = {
 const canal: Picture = {
   entries: ["ear-canal-resonance"], title: "A quarter of a wave fits in the ear canal", w: 360, h: 226, still: 0.3, loop: 3,
   alt: "The ear canal as a short tube, open on the left and closed by the eardrum on the right. The air moves to and fro, most at the opening and not at all at the eardrum. A whole wave below is four times as long as the canal.",
-  caption: "At the eardrum the layers of air (upright lines) can hardly move, and at the opening they move most. So at the lowest resonance a quarter of a wave fits in the canal, and the whole wave is 4L long. For 2.5 cm that is about 3500 vibrations a second, shown about ten thousand times slower. The movement is drawn much too large, and the canal as an even tube.",
+  caption: "The upright lines are layers of air. At the eardrum they can hardly move and at the opening they move most, and the brown curves show how far they move at each place. So at the lowest resonance a quarter of a wave fits in the canal, and the whole wavelength λ is 4L. For 2.5 cm that is about 3500 vibrations a second, shown about ten thousand times slower, with the movement drawn much too large and the canal as an even tube.",
   draw(t) {
     const L = 74, X = 330, x = X - L, y = 68, c = Math.cos((TAU * t) / 3), at = (u: number): number => 14 * Math.sin((Math.PI * u) / (2 * L)), Y = 168;
     let s = `<g>${area([[x, y - 46], [350, y - 46], [350, y + 46], [x, y + 46], [x - 10, y + 40], [x - 12, y + 28], [x, y + 20], [X, y + 20], [X, y - 20], [x, y - 20], [x - 14, y - 26], [x - 26, y - 46], [x - 20, y - 58], [x - 6, y - 58]], "pp-block")}</g>` + line(X, y - 20, X, y + 20, "pp-a pp-thick");
@@ -160,7 +160,7 @@ export const WALLS = [1, 5, 429 / 1.5e6].map((Z) => ({ Z, a: ((Z - 1) / (Z + 1))
 const boundary: Picture = {
   entries: ["ultrasound-reflection", "ultrasound-transmission", "acoustic-impedance"], title: "How much sound gets through?", w: 360, h: 226, still: 0,
   alt: "Three boundaries between two materials, with bands for the sound. With equal acoustic impedances all of it passes. With five times the impedance behind the boundary, 44 percent comes back and 56 percent passes. With air behind it, 99.9 percent comes back.",
-  caption: "The thickness of each band is the share of the intensity, for sound that meets the boundary straight on. The part a comes back, and the part T = 1 − a goes on. With equal acoustic impedances Z all of it passes, and the bigger the ratio between the two, the more comes back. Air has only about 1/3500 of the impedance of water, so an air gap sends back nearly everything. T is the same in both directions.",
+  caption: "Sound comes from the left, where the acoustic impedance is Z_1, and meets a boundary straight on; Z_2 is the impedance behind it. The thickness of each band is its share of the intensity: the part a comes back, and the part T = 1 − a goes on. With equal impedances all of it passes, and the bigger the ratio between the two, the more comes back. Air has only about 1/3500 of the impedance of water, so an air gap sends back nearly everything, and T is the same in both directions.",
   draw() {
     const m = 186, k = 26, band = (x1: number, x2: number, y: number, w: number, cls: string): string => { const q = Math.sign(x2 - x1) * 12, p = Math.max(4, w / 2 + 4); return area([[x1, y - w / 2], [x2 - q, y - w / 2], [x2 - q, y - p], [x2, y], [x2 - q, y + p], [x2 - q, y + w / 2], [x1, y + w / 2]], cls); };
     return WALLS.map(({ a, T }, i) => {
@@ -216,14 +216,14 @@ export const APART = { x: 10, d: 74, D: [36, 72], ratio: [0.6, 1.2] }; // ratio:
 const apart: Picture = {
   entries: ["microscope-resolving-power", "microscope-resolution-numerical-aperture"], title: "The same two points through two lenses", w: 360, h: 240, still: 0,
   alt: "Two points close together lie below a small lens and below a lens twice as wide at the same distance. Above the small lens the picture has a single broad peak. Above the wide lens it has two separate peaks.",
-  caption: "Light spreads when it passes a lens, so each point becomes a small blurred spot, drawn dashed and dotted. The solid line is the brightness of the whole picture. Through the small lens the two points melt into one. The lens twice as wide, with the larger numerical aperture, makes spots half as wide, and the two points come apart. The colour of the light and the distance d are the same.",
+  caption: "Light spreads when it passes a lens, so each point becomes a blurred spot, drawn dashed and dotted, and the solid line is the brightness of the whole picture. The two points are equally far apart on both sides. For the small lens that is less than its smallest distance x, and the points melt into one. The lens twice as wide, with the larger numerical aperture, makes spots half as wide at the same distance d and with the same colour of light, so its x is half as large and the points come apart.",
   draw() {
     const y = 210, l = y - APART.d, g = 104, u = 27; // u: the drawn spacing of the two spots
     return APART.D.map((D, i) => {
       const x = 96 + i * 168, w = u / APART.ratio[i]!, at = (c: number) => (q: number): number => 40 * spot(((q - x - (c * u) / 2) * RIM) / w), a = at(-1), b = at(1), half = D / 2;
       let s = [-1, 1].map((q) => line(x + (q * APART.x) / 2, y, x - half, l, q < 0 ? "pp-b pp-dash" : "pp-c pp-dots") + line(x + (q * APART.x) / 2, y, x + half, l, q < 0 ? "pp-b pp-dash" : "pp-c pp-dots") + dot(x + (q * APART.x) / 2, y, 3.5, `${q < 0 ? "pp-b" : "pp-c"} pp-full`)).join("");
       s += `<g transform="rotate(90 ${x} ${l})">${lens(x, l, half, i ? 90 : 50)}</g>` + line(x - 74, g, x + 74, g, "pp-line") + wave(x - 74, x + 74, g, a, "pp-b pp-dash", 74) + wave(x - 74, x + 74, g, b, "pp-c pp-dots", 74) + wave(x - 74, x + 74, g, (q) => a(q) + b(q), "pp-a", 100);
-      return s + text(x, y + 22, `${sym("x")}`) + text(x, 18, i ? "two points" : "one blur", "middle") + (i ? "" : span(x + 58, y, x + 58, l, "").replace(/<text.*$/, "") + text(x + 68, (y + l) / 2 + 5, sym("d"), "start")) + text(x - half - 10, l + 5, `${i ? "2" : ""}${sym("D")}`, "end");
+      return s + text(x, y + 22, i ? `further apart than ${sym("x")}` : `closer than ${sym("x")}`) + text(x, 18, i ? "two points" : "one blur", "middle") + (i ? "" : span(x + 58, y, x + 58, l, "").replace(/<text.*$/, "") + text(x + 68, (y + l) / 2 + 5, sym("d"), "start")) + text(x - half - 10, l + 5, `${i ? "2" : ""}${sym("D")}`, "end");
     }).join("") + text(6, 92, "picture", "start", "pp-small");
   },
 };
@@ -258,7 +258,7 @@ const PAIR = { at: [142, 96] as P, from: [108, 140] as P, ring: [118, 118] as P,
 /** Distance from the place of annihilation to the ring, in the direction of one photon or of the other. */
 export const reach = (sign: number): number => { const [x, y] = PAIR.at, [a, b] = PAIR.ring, ux = sign * Math.cos(PAIR.dir), uy = -sign * Math.sin(PAIR.dir), p = (x - a) * ux + (y - b) * uy; return -p + Math.sqrt(p * p + PAIR.R ** 2 - (x - a) ** 2 - (y - b) ** 2); };
 const pet: Picture = {
-  entries: ["annihilation-photon-energy"], title: "Two gamma rays, back to back", w: 360, h: 236, still: 2.1, loop: 5,
+  entries: ["annihilation-photon-energy"], title: "Two gamma rays, back to back", w: 360, h: 236, still: 1.7, loop: 5,
   alt: "Inside a ring of detectors a positron wanders a short way and meets an electron. Both disappear, and two gamma rays fly off in opposite directions until each one hits the ring.",
   caption: "A positron from the tracer (black dot) meets an electron, and both disappear. Two gamma rays leave in opposite directions, each with the rest energy of one electron. The two detectors that are hit show the line on which it happened, and many such lines make a PET picture. The path of the positron is drawn much too long, and the two particles are almost at rest when they meet.",
   draw(t) {
@@ -297,7 +297,7 @@ export const surplus = (B: number): number => (2e6 * 6.62607015e-34 * 42.58e6 * 
 const spins: Picture = {
   entries: ["spin-population-ratio", "spin-polarisation-weak", "spin-polarisation", "equilibrium-magnetisation"], title: "The few nuclei that make the signal", w: 360, h: 230, still: 0,
   alt: "Two rows for two million nuclei each. In both rows nearly all nuclei are in pairs, one arrow up and one down. At 1.5 tesla 10 arrows up are left over, and at 3 tesla 20 are left over. The magnetisation arrow is twice as long in the second row.",
-  caption: "Take two million hydrogen nuclei at body temperature. Nearly all of them cancel in pairs, one along the field and one against it. At 1.5 T only about 10 are left over, and at 3 T about 20. This surplus, N_up − N_down, makes the magnetisation M₀ of the body, so twice the field gives twice the magnetisation.",
+  caption: "Take two million hydrogen nuclei at body temperature. Nearly all of them cancel in pairs, one along the field and one against it; at 1.5 T only about 10 are left over, and at 3 T about 20. This surplus, N_up − N_down, counted as a share of all the nuclei is the polarisation P, about 5 in a million at 1.5 T. It makes the magnetisation M_0 of the body, so twice the field gives twice the magnetisation.",
   draw() {
     return [1.5, 3].map((B, i) => {
       const y = 78 + i * 112, k = Math.round(surplus(B)), pairs = ((2e6 - k) / 2).toLocaleString("en-GB");
@@ -397,7 +397,7 @@ export const INVERT = { fast: 1, slow: 3, Mz: (TI: number, T1: number): number =
 const inversion: Picture = {
   entries: ["inversion-recovery-long-repetition", "inversion-recovery-signal"], title: "Measuring when one tissue shows nothing", w: 360, h: 236, still: 0,
   alt: "Two curves that rise from minus C towards plus C. The tissue with the short T1 crosses zero early. At that moment the other tissue is still well below zero.",
-  caption: "A pulse of 180° turns the magnetisation upside down, so it starts at −C and grows back through zero to C. Tissue with a short T₁, such as fat, crosses zero first, after 0.69 T₁. A measurement at that moment gives nothing from it, but still a signal from the other tissue, whose T₁ is three times as long here. The wait before each new pulse is long, so that everything has recovered.",
+  caption: "A pulse of 180° turns the magnetisation upside down, so it starts at −C and grows back through zero to C. Tissue with a short T₁, such as fat, crosses zero first, after 0.69 T₁. A measurement at that moment gives nothing from it, but still a signal from the other tissue, whose T₁ is three times as long here. The wait TR before each new pulse is long, so that everything has recovered: C then stands for the full magnetisation M_0, and the signal S follows M_z.",
   draw() {
     const gx = 40, g = 116, H = 86, k = 62, X = (u: number): number => gx + k * u, z = INVERT.nil(INVERT.fast), low = INVERT.Mz(z, INVERT.slow);
     return arrow(gx, g, 354, g, "pp-thin", 7) + arrow(gx, 214, gx, 14, "pp-thin", 7) + text(346, g + 18, "TI") + text(gx + 9, 22, sym("M", "z"), "start") + text(gx - 6, g - H + 6, sym("C"), "end") + text(gx - 6, g + 5, "0", "end") + text(gx - 6, g + H + 5, `−${sym("C")}`, "end") + line(gx, g - H, 348, g - H, "pp-thin pp-dash") + line(X(z), 40, X(z), 216, "pp-line pp-dash")

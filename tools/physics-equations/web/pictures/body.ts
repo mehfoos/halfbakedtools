@@ -257,7 +257,7 @@ const spiro: Picture = {
   draw(t) {
     const g = 212, x0 = 14, s = 21, Y = (v: number): number => g - v * 0.0315, { RV, ERV, VT, IRV } = LUNG, FRC = RV + ERV, TLC = FRC + VT + IRV, at = (u: number): Pt => [x0 + u * s, Y(lungs(u))];
     return rect(x0, Y(RV), 8 * s, g - Y(RV), "pp-area") + axes(x0, g, 178, 206, "", "") + small(x0 + 172, g + 16, "time", "end") + small(x0 + 7, 16, "air in the lungs", "start") + [RV, FRC, FRC + VT, TLC].map((v) => line(x0, Y(v), 318, Y(v), "pp-thin pp-dash")).join("") + path(range(0, 8, 160).map(at), "pp-line") + path(range(0, Math.max(t, 0.02), 160).map(at), "pp-a pp-thick") + dot(...at(t), 5, "pp-a pp-full")
-      + mark(194, g, Y(RV), sym("RV"), "pp-on") + mark(194, Y(RV), Y(FRC), sym("ERV"), "pp-on") + mark(194, Y(FRC), Y(FRC + VT), sym("V", "T"), "pp-on") + mark(194, Y(FRC + VT), Y(TLC), sym("IRV"), "pp-on") + mark(238, g, Y(FRC), sym("FRC"), "pp-on") + mark(238, Y(FRC), Y(TLC), sym("IC"), "pp-on") + mark(282, Y(RV), Y(TLC), sym("VC"), "pp-on") + mark(318, g, Y(TLC), sym("TLC"), "pp-on");
+      + mark(194, g, Y(RV), sym("RV"), "pp-on") + mark(194, Y(RV), Y(FRC), sym("ERV"), "pp-on") + mark(194, Y(FRC), Y(FRC + VT), sym("V", "T"), "pp-on") + mark(194, Y(FRC + VT), Y(TLC), sym("IRV"), "pp-on") + mark(238, g, Y(FRC), "") + text(245, (g + Y(RV)) / 2 + 5, sym("FRC"), "start", "pp-on") + mark(238, Y(FRC), Y(TLC), sym("IC"), "pp-on") + mark(282, Y(RV), Y(TLC), sym("VC"), "pp-on") + mark(318, g, Y(TLC), sym("TLC"), "pp-on");
   },
 };
 export const BREATHS = [{ RR: 2, VT: 4, VD: 1 }, { RR: 4, VT: 2, VD: 1 }].map((b) => ({ ...b, VA: b.RR * (b.VT - b.VD) }));
@@ -285,7 +285,7 @@ const moist: Picture = {
     return AIR.map(({ PB, moist: o }, i) => {
       const x = 74 + i * 150, w = 56, top = g - PB * k;
       return framed(x, top, w, WET * k, "pp-water") + framed(x, top + WET * k, w, (PB - WET) * k - o * k, "pp-nut") + framed(x, g - o * k, w, o * k, "pp-area") + mark(x - 9, g, top, "") + text(x - 16, (g + top) / 2 + 5, sym("P", "B"), "end")
-        + text(x + w + 6, top + 10, i ? "47" : `${sym("P", "H₂O")} 47`, "start") + text(x + w + 6, g - (o * k) / 2 + 5, `${i ? "" : `${sym("P", "iO₂")} `}${Math.round(o)}`, "start") + small(x + w / 2, (top + WET * k + g - o * k) / 2 + 5, "the rest") + text(x + w / 2, g + 21, `${PB} mmHg`);
+        + text(x + w + 6, top + 10, i ? "47" : `${sym("P", "H₂O")} 47`, "start") + text(x + w + 6, g - (o * k) / 2 + 5, `${i ? "" : `${sym("P", "iO₂")} `}${Math.round(o)}`, "start") + small(x + w / 2, (top + WET * k + g - o * k) / 2 - 3, "other") + small(x + w / 2, (top + WET * k + g - o * k) / 2 + 12, "gases") + text(x + w / 2, g + 21, `${PB} mmHg`);
     }).join("") + line(16, g, 344, g, "pp-ground");
   },
 };
@@ -293,7 +293,7 @@ export const SAC = { in: 12, R: 0.8, CO2: 4, O2: 7 };
 const sac: Picture = {
   entries: ["alveolar-gas-equation", "respiratory-quotient"], title: "Five oxygen out, four carbon dioxide in", w: 360, h: 232, still: 0,
   alt: "Two balls of air above a tube of blood. The first, the air breathed in, holds 12 full dots for oxygen. The second, the air in an air sac, holds 7 full dots and 4 open ones for carbon dioxide. Arrows show 5 oxygen going into the blood and 4 carbon dioxide coming out of it.",
-  caption: "Each dot is an equal share of pressure. On the left is the moist air that comes in. On the right the blood has taken 5 parts of oxygen and given back 4 of carbon dioxide, so R (the respiratory quotient, RQ) = 4/5 = 0.8, and 12 − 4/0.8 = 7 parts are left. This is an ideal lung: a small correction and the nitrogen are left out, and the 12 and the 4 are only examples.",
+  caption: "Each dot is an equal share of pressure. On the left is the moist air that comes in. On the right the blood has taken 5 parts of oxygen and given back 4 of carbon dioxide, so R (the respiratory quotient, RQ) = 4/5 = 0.8, and 12 − 4/0.8 = 7 parts are left. This is an ideal lung in a body in a steady state: a small correction and the nitrogen are left out, and the 12 and the 4 are only examples.",
   draw() {
     const cy = 82, R = 56, by = 176, at = (cx: number, k: number, from = 0): Pt[] => range(from, from + k - 1, k - 1).map((i) => { const q = R * 0.84 * Math.sqrt((i + 0.6) / 12), a = i * 2.39996; return [cx + q * Math.cos(a), cy + q * Math.sin(a)]; });
     return [84, 252].map((cx) => dot(cx, cy, R, "pp-line")).join("") + at(84, 12).map(([x, y]) => dot(x, y, 5, "pp-a pp-full")).join("") + at(252, 7, 4).map(([x, y]) => dot(x, y, 5, "pp-a pp-full")).join("") + at(252, 4).map(([x, y]) => dot(x, y, 5, "pp-b")).join("")
@@ -317,7 +317,7 @@ export const SERIES = { V: 100, L: 80, W: 120 }; // the pressures that the lungs
 const series: Picture = {
   entries: ["compliance-lung-chest-wall"], title: "Two things to stretch at once", w: 360, h: 232, still: 0,
   alt: "Three straight lines of extra volume against extra pressure. At one volume, marked by a level line, the lungs need a shorter push and the chest wall a longer one. The line for both together needs the two pushes added, and is the least steep.",
-  caption: "The slope of each line is a compliance. For the same extra volume ΔV, the lungs need one push and the chest wall another. Both have to stretch, so the two pushes add up, and the line for both together is the least steep. The slopes are examples, and they belong to one volume of the lungs, because compliance changes as they fill.",
+  caption: "The slope of each line is a compliance: C_L for the lungs, C_W for the chest wall and C_T for both together. For the same extra volume ΔV, the lungs need one push and the chest wall another, each equal to ΔV divided by its compliance. Both have to stretch, so the two pushes add up: that is why the formula adds 1/C_L and 1/C_W, and why the line for both is the least steep. The slopes are examples, and they belong to one volume of the lungs, because compliance changes as they fill.",
   draw() {
     const x0 = 44, g = 196, { V, L, W } = SERIES, y = g - V, end = 168, ray = (p: number, cls: string): string => { const f = Math.min(end / V, 300 / p); return line(x0, g, x0 + p * f, g - V * f, cls); };
     return axes(x0, g, 306, 188, `${D}${P}`, `${D}${sym("V")}`) + line(x0, y, x0 + L + W, y, "pp-thin pp-dash") + ray(L, "pp-a") + ray(W, "pp-c pp-dash") + ray(L + W, "pp-b") + text(x0 + 132, 24, "lungs", "end", "pp-on") + text(x0 + 206, 24, "chest wall", "start", "pp-on") + text(x0 + 294, 74, "both", "middle", "pp-on")
@@ -359,7 +359,7 @@ export const MEAL = { kJ: 1000, perLitre: 20, rates: [{ P: 400, t: 2500 }, { P: 
 const meal: Picture = {
   entries: ["metabolic-rate-food", "metabolic-rate-oxygen"], title: "The same food, used fast or slowly", w: 360, h: 220, still: 0,
   alt: "A graph of power against time with two rectangles of equal area. One is 400 watts high and 2500 seconds long. The other is half as high and twice as long. Each is made of ten squares.",
-  caption: "The area of each block is the energy, 1000 kJ of food in both. At a steady 400 watts it lasts 2500 seconds, and at half that rate twice as long. Each square is 100 kJ, and to release that the body uses about 5 litres of oxygen, whatever the food. So the oxygen used tells the metabolic rate P.",
+  caption: "The area of each block is the energy, 1000 kJ of food in both. At a steady 400 watts it lasts 2500 seconds, and at half that rate twice as long. Each square is 100 kJ, and to release that the body uses about 5 litres of oxygen, whatever the food. The upper block is two squares high, so it uses oxygen twice as fast as the lower one: the oxygen used each second tells the metabolic rate P.",
   draw() {
     const x0 = 50, u = 28, one = (g: number, rows: number, cols: number, P: string, t: string): string => axes(x0, g, 300, rows * u + 18, "", "") + range(0, rows - 1, Math.max(1, rows - 1)).filter((r, i) => i < rows).map((r) => range(0, cols - 1, cols - 1).map((c) => framed(x0 + c * u, g - (r + 1) * u, u, u, rows > 1 ? "pp-area" : "pp-area-b")).join("")).join("") + text(x0 - 6, g - rows * u + 6, P, "end") + text(x0 + cols * u, g + 18, t);
     return one(90, 2, 5, "400 W", "2500 s") + one(182, 1, 10, "200 W", "5000 s") + text(x0 + 8, 24, sym("P"), "start") + text(346, 72, sym("t")) + text(x0 + 5 * u + 16, 40, `${sym("E")} = 1000 kJ`, "start") + text(x0 + 5 * u + 16, 62, "both times", "start", "pp-small") + rect(66, 200, 14, 14, "pp-area") + box(66, 200, 14, 14, "pp-frame") + small(88, 212, "100 kJ, about 5 litres of oxygen", "start");

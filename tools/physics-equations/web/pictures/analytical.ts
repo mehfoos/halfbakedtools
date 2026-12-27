@@ -57,7 +57,7 @@ export const ROD = { q: 50 * DEG, l: 165, F1: 52, F2: 84 };
 const pushes: Picture = {
   entries: ["generalised-force", "lagrange-equation-generalised-force"], title: "Two forces, one coordinate", w: 360, h: 176, still: 0,
   alt: "A rod with two masses hangs from a pivot at an angle q. Thin arrows at right angles to the rod show how each mass moves when q grows, twice as long at the end. Force F1 points along the rod and F2 points sideways at the end.",
-  caption: "When the angle q grows a little, each mass moves along its thin arrow, and only the part of a force along that arrow counts. F₁ points along the rod, so it adds nothing to Q. For F₂ only the dashed part counts. As q is an angle, Q is a torque; the weights are not drawn, but they would count too.",
+  caption: "When the angle q grows a little, each mass moves along its thin arrow, and only the part of a force along that arrow counts. F_1 points along the rod, so it adds nothing to Q. For F_2 only the thick dashed part, which lies along its thin arrow, counts. As q is an angle, Q is a torque; the weights are not drawn, but they would count too.",
   draw() {
     const { q, l, F1, F2 } = ROD, px = 66, py = 26, u: Pt = [Math.sin(q), Math.cos(q)], v: Pt = [Math.cos(q), -Math.sin(q)], P = (r: number): Pt => [px + u[0] * r, py + u[1] * r], [x1, y1] = P(l / 2), [x2, y2] = P(l), k = 0.5, c = F2 * Math.cos(q), d = (n: string): string => `∂${sub("r", n)}/∂${sym("q")}`;
     return line(px - 26, py, px + 26, py, "pp-ground") + line(px, py, px, py + 92, "pp-thin pp-dash") + arc(px, py, 40, -Math.PI / 2, q - Math.PI / 2, "pp-line") + text(px + 52 * Math.sin(q / 2), py + 52 * Math.cos(q / 2) + 5, sym("q"), "middle", "pp-on") + line(px, py, x2, y2, "pp-line") + dot(px, py, 4, "pp-line pp-full")
@@ -152,7 +152,7 @@ const charge: Picture = {
     const w = Math.PI / 2 - (TAU * t) / 5, { d, r, state } = CHARGE, { mv, qA } = state(w), y0 = 26, cx = 126, x = cx + r * Math.cos(w), y = y0 + d - r * Math.sin(w), bx = 212, k = 0.92, end = bx + k * d;
     let s = line(10, y0, 188, y0, "pp-thin pp-dash") + text(100, 18, `${sym("A")} = 0`, "middle", "pp-small");
     for (const h of [30, 60, 90, 120, 150]) s += arrow(12, y0 + h, 12 + 0.34 * h, y0 + h, "pp-c", 7);
-    s += text(36, 200, sym("A")) + dot(cx, y0 + d, r, "pp-line pp-dash") + arrow(x, y, x + 34 * Math.sin(w), y + 34 * Math.cos(w), "pp-a") + text(x + 46 * Math.sin(w) + 4, y + 46 * Math.cos(w) + 4, sym("v")) + dot(x, y, 9, "pp-nut") + text(x, y + 5, "+") + text(cx, 200, "the charge", "middle", "pp-small");
+    s += text(36, 208, sym("A")) + dot(cx, y0 + d, r, "pp-line pp-dash") + arrow(x, y, x + 34 * Math.sin(w), y + 34 * Math.cos(w), "pp-a") + text(x + 46 * Math.sin(w) + 4, y + 46 * Math.cos(w) + 4, sym("v")) + dot(x, y, 9, "pp-nut") + text(x, y + 5, "+") + text(cx, 208, "the charge", "middle", "pp-small");
     s += line(bx, 34, bx, 178, "pp-line") + line(end, 34, end, 178, "pp-thin pp-dash") + arrow(bx, 64, bx + k * qA, 64, "pp-c") + text(bx + 8, 50, `${sym("q")}${sub("A", "x")}`, "start") + line(bx + k * qA, 64, bx + k * qA, 106, "pp-thin pp-dash") + vector(bx + k * qA, 106, k * mv, 0, "pp-a") + text(bx + 8, 111, `${sym("m")}${sym("ẋ")}`, "start", "pp-on") + arrow(bx, 160, end, 160, "pp-b") + text(bx + 8, 146, sub("p", "x"), "start");
     return s;
   },
@@ -224,7 +224,7 @@ const quickest: Picture = {
     let s = line(x0, y0, x0, ey, "pp-thin") + line(x0, ey, ex + 18, ey, "pp-thin") + span(x0 - 16, ey, x0 - 16, y0, `2${sym("a")}`, -1);
     for (const c of SLIDES) s += path(c.line.map(P), c.cls);
     for (const c of SLIDES) s += dot(...P(c.at(u)), 6, `${c.cls.split(" ")[0]} pp-full`);
-    return s + dot(x0, y0, 3, "pp-line pp-full") + text(x0 + 140, y0 + 66, "straight", "start", "pp-small") + text(x0 + 20, y0 + 128, "cycloid", "start", "pp-small") + text(ex + 4, ey + 22, "end", "middle", "pp-small") + text(x0 + 10, y0 - 10, "start", "middle", "pp-small");
+    return s + dot(x0, y0, 3, "pp-line pp-full") + text(x0 + 140, y0 + 66, "straight", "start", "pp-small") + text(x0 + 80, y0 + 100, "cycloid", "start", "pp-small") + text(ex + 4, ey + 22, "end", "middle", "pp-small") + text(x0 + 10, y0 - 10, "start", "middle", "pp-small");
   },
 };
 /** A pendulum of length 1 with g = m = 1 that swings between two angles from the vertical while it goes round. With these it goes round three times in five swings out and in. */
@@ -233,7 +233,7 @@ export const ORBIT = march((_, [th, w]) => [w, -Math.sin(th) + (ROUND.p ** 2 * M
 const spherical: Picture = {
   entries: ["spherical-pendulum-angular-momentum", "spherical-pendulum-equation", "cyclic-coordinate-conservation"], title: "A pendulum that swings all round", w: 360, h: 226, still: 1.1, loop: 8,
   alt: "Left: a pendulum swings round the vertical, and its angle theta grows and shrinks. Right: its path seen from above is a rosette between two dashed circles. A shaded slice follows it, long and thin far out, short and wide near the middle.",
-  caption: "On the right the path is seen from above. The shaded slice, which the line from the middle has swept in the last moment, always has the same area, because the angular momentum about the vertical stays constant. So the pendulum turns faster round the vertical when it hangs closer to it. The angle θ goes to and fro between two limits.",
+  caption: "On the right the path is seen from above. The shaded slice, which the line from the middle has swept in the last moment, always has the same area, because the angular momentum about the vertical stays constant. It stays constant because the angle round the vertical does not appear in the Lagrangian, and so the pendulum turns faster round the vertical when it hangs closer to it. The angle θ goes to and fro between two limits.",
   draw(t) {
     const now = (t / 8) * ROUND.end, st = (u: number): number[] => at(ORBIT, ROUND.h, ((u % ROUND.end) + ROUND.end) % ROUND.end), b = 108, px = 104, py = 30, c = Math.cos(22 * DEG), q = Math.sin(22 * DEG), cx = 276, cy = 112, k = 88;
     const side = (th: number, f: number): Pt => [px + b * Math.sin(th) * Math.cos(f), py + b * (Math.cos(th) * c + Math.sin(th) * Math.sin(f) * q)], top = ([th, , f]: number[]): Pt => [cx + k * Math.sin(th) * Math.cos(f), cy + k * Math.sin(th) * Math.sin(f)], ring = (th: number): string => path(range(0, TAU, 60).map((f) => side(th, f)), "pp-thin pp-dash"), z = st(now), [x, y] = side(z[0], z[2]), [u, v] = top(z), a = Math.atan2(y - py, x - px);

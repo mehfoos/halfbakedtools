@@ -218,7 +218,7 @@ const balls: Picture = {
   },
 };
 /** Radii of three spheres of the same material, and how far they have sunk, in pixels. */
-export const SINK = { radii: [1, 2, 3], unit: 6, v: 4.6, start: 32, floor: 206, y: (R: number, t: number): number => Math.min(SINK.start + SINK.v * R * R * t, SINK.floor - R * SINK.unit) };
+export const SINK = { radii: [1, 2, 3], unit: 6, v: 3.8, start: 58, floor: 206, y: (R: number, t: number): number => Math.min(SINK.start + SINK.v * R * R * t, SINK.floor - R * SINK.unit) };
 const sink: Picture = {
   entries: ["sedimentation-speed"], title: "Three times as wide, nine times as fast", w: 360, h: 236, still: 3, loop: 4.6,
   alt: "Three balls with radii R, 2R and 3R sink through a liquid from the same level. In the time in which the smallest sinks one step, the middle one sinks four steps and the largest nine.",
@@ -385,7 +385,7 @@ export const HILL = { a: 0.25, V: (F: number): number => (1 + HILL.a) / (F + HIL
 const lifting: Picture = {
   entries: ["hill-force-velocity"], title: "Heavy slowly, light quickly", w: 360, h: 236, still: 2.6, loop: 3.2,
   alt: "Three equal muscles pull up a heavy, a medium and a light load. The light load rises fastest and the heavy one slowest. On a graph of speed against force, three dots on a falling curve show the same three loads.",
-  caption: "Three equal muscles, fully switched on, each lift a load at a steady speed. The loads are 0.8, 0.4 and 0.1 times F₀, the largest force of the muscle, and the area of each block shows its weight. The lighter the load, the faster the muscle shortens, and at F₀ it cannot shorten at all. The constant a is a quarter of F₀ here. In a real muscle the force also changes with the length.",
+  caption: "Three equal muscles, fully switched on, each lift a load at a steady speed. The loads are 0.8, 0.4 and 0.1 times F₀, the largest load that the muscle can hold still, and the area of each block shows its weight. The lighter the load, the faster the muscle shortens, and at F₀ it cannot shorten at all. The constant a is a quarter of F₀ here. In a real muscle the force also changes with the length.",
   draw(t) {
     const gx = 208, gy = 194, X = (F: number): number => gx + 120 * F, Y = (V: number): number => gy - 38 * V, names = ["pp-b", "pp-c", "pp-a"], y0 = 160;
     let s = line(8, 12, 172, 12, "pp-ground") + line(8, y0, 172, y0, "pp-thin pp-dash") + axes(gx, gy, 144, 176, "", "") + text(gx - 6, 24, sym("V"), "end") + text(352, gy + 18, sym("F")) + text(X(1), gy + 18, sym("F", "0")) + line(X(1), gy - 4, X(1), gy + 4, "pp-line") + path(range(0, 1, 60).map((F) => [X(F), Y(HILL.V(F))]), "pp-line");
