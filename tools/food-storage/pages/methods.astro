@@ -23,8 +23,8 @@ const mince = food("mince")!.fridge;
   <h2>Data</h2>
   <p>The sources are {BODIES.length} public bodies that publish storage times for people at home:</p>
   <ul class="prose">{BODIES.map((b) => <li>{b.country}: {b.name} <Fragment set:html={cite(b.ref)} /></li>)}</ul>
-  <p>UK advice on rice and use-by dates comes from a second Food Standards Agency page <Fragment set:html={cite("fsa-facts")} />. Dutch, German, Norwegian, Finnish and Italian advice was translated by this site. The Finnish leaflet was read in Swedish. It carries the name Evira, the authority that came before today's Finnish Food Authority, which still offers it.</p>
-  <Caveat kind="unverified">Every time below was read twice by an automated reader. None has been checked line by line by eye.</Caveat>
+  <p>Three bodies have a second page: the UK's on rice and use-by dates <Fragment set:html={cite("fsa-facts")} />, CSIRO's on leftovers <Fragment set:html={cite("csiro-handling")} /> and Hong Kong's on frozen meat <Fragment set:html={cite("hk-store")} />. Dutch, German, Norwegian, Finnish, Italian and Spanish advice was translated by this site. The Finnish leaflet was read in Swedish. It carries the name Evira, the authority that came before today's Finnish Food Authority, which still offers it.</p>
+  <Caveat kind="unverified">We checked every time below against its source page. Nobody independent has checked them yet.</Caveat>
   {PLACES.map((p) => <>
     <h3>{p === "fridge" ? "Fridge" : "Freezer"}</h3>
     <ul class="prose small">{FOODS.filter((f) => f[p].length).map((f) => <li><strong>{f.name}:</strong> {f[p].map((t) => `${body(t.body).country} ${t.text}${t.note ? ` (${t.note.replace(/^./, (c) => c.toLowerCase())})` : ""}`).join("; ")}.</li>)}</ul>
@@ -43,8 +43,7 @@ const mince = food("mince")!.fridge;
     <li>A body that gives no time for a food isn't shown for it. NA means that no source gives one.</li>
     <li>Where a source speaks of a wider group, such as “fish” or “meat”, its time is shown for the foods in that group with a note.</li>
     <li>Freezer times that aren't tied to a food are left out: Ireland's limit of 6 months for food in general and Norway's 3 to 12 months depending on the product.</li>
-    <li>Three bodies are left out because their terms ask for permission first: CSIRO in Australia, the Centre for Food Safety in Hong Kong, and Santé.fr in France.</li>
-    <li>Spain's food safety agency publishes freezer times, but we couldn't tell which time belongs to which food, so it is left out.</li>
+    <li>France is left out: the terms of the government site Santé.fr don't allow its information to be used, even free of charge.</li>
   </ul>
 
   <h2>What has been checked</h2>
@@ -52,7 +51,8 @@ const mince = food("mince")!.fridge;
 
   <h2>Limitations</h2>
   <ul class="prose">
-    <li>The bodies don't all assume the same fridge. The US and Canada mean 4 °C or below, most others 5 °C or below, and Finland 2 to 6 °C.</li>
+    <li>The bodies don't all assume the same fridge. The US and Canada mean 4 °C or below, most others 5 °C or below, and Finland 2 to 6 °C. Most of CSIRO's times assume 0 to 3 °C, colder than many home fridges, so its food may not keep as long in yours.</li>
+    <li>Freezer times are mostly about quality. The US and Spanish pages say so directly, and Norway says frozen food can keep safely for years.</li>
     <li>The times are for people in general. Some bodies give stricter advice in pregnancy, for older people or for people with a weak immune system, and that isn't covered here.</li>
     <li>The tool can't tell whether a particular food is safe. That also depends on how fresh it was and how quickly it was chilled.</li>
     <li>Similar times don't always mean independent evidence. Many of Canada's are the same as those of the US.</li>

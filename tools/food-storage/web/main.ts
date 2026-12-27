@@ -17,7 +17,7 @@ export function start(root: HTMLElement) {
     <div class="pick"><label>Food<select id="food">${GROUPS.map((g) => `<optgroup label="${esc(g)}">${FOODS.filter((f) => f.group === g).map((f) => `<option value="${f.id}">${esc(f.name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
       <label>Your country<select id="country"><option value="">Not chosen</option>${BODIES.map((b) => `<option value="${b.id}">${esc(b.country)}</option>`).join("")}</select></label></div>
     <div class="out" aria-live="polite"></div>
-    ${caveat("unverified", "Each time was read from its source by an automated reader, not yet line by line. Check the linked source before you rely on it.")}`;
+    ${caveat("unverified", "We checked each time against its source page, but nobody independent has yet. Check the linked source before you rely on it.")}`;
   const foods = root.querySelector<HTMLSelectElement>("#food")!, countries = root.querySelector<HTMLSelectElement>("#country")!;
   const draw = () => {
     try { history.replaceState(null, "", location.pathname + write(s) + location.hash); } catch { /* keep the old address */ }

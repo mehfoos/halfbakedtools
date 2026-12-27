@@ -14,7 +14,7 @@
       "ownerCopy": [
         {
           "file": "us-foodsafety_cold-food-storage-chart.html",
-          "pending": true
+          "sha256": "931e70ae4212e94ade7c1a217dac34fd647e2d87fb17baac092321b5e360ef87"
         }
       ]
     },
@@ -31,7 +31,7 @@
       "ownerCopy": [
         {
           "file": "health-canada_safe-food-storage.html",
-          "pending": true
+          "sha256": "1853260b13f4d6cfca3359463e237fabc3701a5cb929d3079d6c6567502cbe8b"
         }
       ]
     },
@@ -48,7 +48,7 @@
       "ownerCopy": [
         {
           "file": "fsa_chill-freeze-defrost.html",
-          "pending": true
+          "sha256": "bc3804edf894e7dc9b8940e908c726f154a83bc0782f4db49b74f922835e28cc"
         }
       ]
     },
@@ -58,14 +58,14 @@
       "title": "Food storage",
       "style": "quoted",
       "post": "Web page.",
-      "url": "https://www.foodstandards.gov.scot/consumers/food-safety/at-home/rice",
+      "url": "https://www.foodstandards.gov.scot/consumer-advice/food-safety/food-safety-in-the-kitchen/food-storage",
       "licence": "Open Government Licence",
       "usedFor": "Rice and boiled eggs",
       "accessed": "2026-12-27",
       "ownerCopy": [
         {
           "file": "fss_food-storage.html",
-          "pending": true
+          "sha256": "fc17ddd275bbae7228b97d657bd4115eb241aa7ca63339a371627fdff84b5ee5"
         }
       ]
     },
@@ -82,7 +82,7 @@
       "ownerCopy": [
         {
           "file": "fsai_storage.html",
-          "pending": true
+          "sha256": "26e942fe4182d1d1b05f19472fc64a44e4e59335a5651fc25bbffe3e579b8a90"
         }
       ]
     },
@@ -91,7 +91,7 @@
       "pre": "Voedingscentrum (Netherlands Nutrition Centre),",
       "title": "5x kliekjes",
       "style": "quoted",
-      "post": "Leaflet, in Dutch, not dated.",
+      "post": "Leaflet, in Dutch, Feb. 2014.",
       "url": "https://mobiel.voedingscentrum.nl/Assets/Uploads/voedingscentrum/Documents/Consumenten/Mijn%20boodshappen/Veilig%20eten/5x_kliekjes.pdf",
       "licence": "Copyright; facts restated in our own words. Terms not found",
       "usedFor": "Leftovers",
@@ -99,7 +99,7 @@
       "ownerCopy": [
         {
           "file": "voedingscentrum_5x-kliekjes.pdf",
-          "pending": true
+          "sha256": "125324ba753a686ec287030ae7532b12672ce571adbbb80eec1b32b84ae86f14"
         }
       ]
     },
@@ -116,7 +116,7 @@
       "ownerCopy": [
         {
           "file": "bfr_vorkochen.html",
-          "pending": true
+          "sha256": "4987eaeb0d75505213137ae71747868e096210f314f45b5761b103b5f09b79d2"
         }
       ]
     },
@@ -133,7 +133,7 @@
       "ownerCopy": [
         {
           "file": "mattilsynet_oppbevaring.html",
-          "pending": true
+          "sha256": "12a3e628a15ff1331e26cb2ff8f5b79eeffbdd7974b807be77e16727c3970874"
         }
       ]
     },
@@ -150,7 +150,7 @@
       "ownerCopy": [
         {
           "file": "evira_tips-och-rad.pdf",
-          "pending": true
+          "sha256": "47c36873dc8555dea6424c04a2c0a64e7b972a8b93913785a47e1d12bad004a1"
         }
       ]
     },
@@ -167,7 +167,7 @@
       "ownerCopy": [
         {
           "file": "ministero-salute_frigorifero.pdf",
-          "pending": true
+          "sha256": "e275d0e5a10d4295727299702929969cecd9f941da9264d2d0cbf28ba0d02482"
         }
       ]
     },
@@ -184,7 +184,41 @@
       "ownerCopy": [
         {
           "file": "gesundheit-gv-at_gefrierschrank.html",
-          "pending": true
+          "sha256": "684d7af7f398f4ac086650cd1259499f202c57c07e4d5cd5a8c80451fa8427a2"
+        }
+      ]
+    },
+    {
+      "id": "es-freezer",
+      "pre": "Spanish Agency for Food Safety and Nutrition (AESAN),",
+      "title": "¿Congelas y descongelas los alimentos de forma segura en casa?",
+      "style": "quoted",
+      "post": "Leaflet, in Spanish, 2021, from the La Rioja health service's site.",
+      "url": "https://riojasalud.es/files/content/ciudadanos/escuela-salud/cuida-tu-salud/alimentacion/2021_AESAN_GUIA_Congelas-descongelas.pdf",
+      "licence": "Reuse allowed with source and date",
+      "usedFor": "Freezer times",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "aesan_congelas-descongelas.pdf",
+          "sha256": "ec87c07d830b233ffb46fa6f105c23e48b5ca164141df145f88889c1918e2b8b"
+        }
+      ]
+    },
+    {
+      "id": "csiro-fridge",
+      "pre": "CSIRO, Australia,",
+      "title": "Refrigerated storage of perishable foods",
+      "style": "quoted",
+      "post": "Updated Sep. 25, 2024.",
+      "url": "https://www.csiro.au/en/research/production/food/Refrigerating-foods",
+      "licence": "Copyright; facts restated in our own words. Its notice asks for consent for uses beyond personal research",
+      "usedFor": "Fridge times for raw food, bacon, sliced meats and eggs",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "csiro_refrigerating-foods.html",
+          "sha256": "ab3468d0c3cda0678206e139efe60b5fd4aa9e481cb53497dba9d1ddeb8cfec6"
         }
       ]
     },
@@ -194,14 +228,14 @@
       "title": "Leftovers",
       "style": "quoted",
       "post": "Web page.",
-      "url": "https://www.foodauthority.nsw.gov.au/node/23948",
+      "url": "https://www.foodauthority.nsw.gov.au/consumer/food-extra-care/leftovers",
       "licence": "Free reuse with its copyright notice: © State of New South Wales through the NSW Food Authority",
       "usedFor": "Leftovers, rice and pasta",
       "accessed": "2026-12-27",
       "ownerCopy": [
         {
           "file": "nsw-food-authority_leftovers.html",
-          "pending": true
+          "sha256": "cb39db7e58ede645d7720b720939d5a2f5a4065e8bb9b14db144b54b3cf78f26"
         }
       ]
     },
@@ -218,7 +252,24 @@
       "ownerCopy": [
         {
           "file": "mpi-nz_leftovers.html",
-          "pending": true
+          "sha256": "d7b418e973f4473350bd36133deb15945aca204de22ae6bb2ffe8f8f634543eb"
+        }
+      ]
+    },
+    {
+      "id": "hk-leftovers",
+      "pre": "Centre for Food Safety, Hong Kong,",
+      "title": "Handling leftovers",
+      "style": "quoted",
+      "post": "Revised Jan. 27, 2023.",
+      "url": "https://www.cfs.gov.hk/english/consumer_zone/safefood_all/five_keys_apply_leftovers.html",
+      "licence": "Copyright; facts restated in our own words. Its notice forbids reproducing or adapting its content without written permission",
+      "usedFor": "Leftovers",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "cfs-hk_leftovers.html",
+          "sha256": "e75e9dd1394a99a415e822e29e56aac20c9c455bc2b047f614a1b79316b31dcf"
         }
       ]
     },
@@ -235,7 +286,41 @@
       "ownerCopy": [
         {
           "file": "fsa_home-food-fact-checker.html",
-          "pending": true
+          "sha256": "8f4d2c8e243cc7c6c5fc72894fbb890c05f03f4aa22381c645ae5f0a0631eacb"
+        }
+      ]
+    },
+    {
+      "id": "csiro-handling",
+      "pre": "CSIRO, Australia,",
+      "title": "Handling food in the home",
+      "style": "quoted",
+      "post": "Updated May 20, 2021.",
+      "url": "https://www.csiro.au/en/research/health-medical/nutrition/food-handling",
+      "licence": "Copyright; facts restated in our own words. Its notice asks for consent for uses beyond personal research",
+      "usedFor": "Leftovers",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "csiro_food-handling.html",
+          "sha256": "d60deb2fd51076fc19deff02ef6b368e864df26ab287cba5d93c1a67fb29dbcb"
+        }
+      ]
+    },
+    {
+      "id": "hk-store",
+      "pre": "Centre for Food Safety, Hong Kong,",
+      "title": "Store",
+      "style": "quoted",
+      "post": "Revised Jun. 13, 2024.",
+      "url": "https://www.cfs.gov.hk/english/consumer_zone/safefood_all/five_keys_apply_store.html",
+      "licence": "Copyright; facts restated in our own words. Its notice forbids reproducing or adapting its content without written permission",
+      "usedFor": "Freezer time for meat",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "cfs-hk_store.html",
+          "sha256": "7d09b5c3f013a2ddb3debcecb729f5649cb34e8ffa2ebc4a61bfde82098879e1"
         }
       ]
     }

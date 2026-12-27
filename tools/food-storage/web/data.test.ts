@@ -6,8 +6,8 @@ import { read, start, write } from "./state.ts";
 
 const ids = (JSON.parse(readFileSync(new URL("../references.json", import.meta.url), "utf8")).sources as { id: string }[]).map((r) => r.id);
 
-test("references: the bodies in order, then the second UK page, and nothing unused", () => {
-  assert.deepEqual(ids, [...BODIES.map((b) => b.ref), "fsa-facts"]);
+test("references: the bodies in order, then the second pages of three of them, and nothing unused", () => {
+  assert.deepEqual(ids, [...BODIES.map((b) => b.ref), "fsa-facts", "csiro-handling", "hk-store"]);
 });
 test("every time is a sensible range from a known source, with one time per body", () => {
   for (const f of FOODS) for (const p of PLACES) {
@@ -28,10 +28,10 @@ test("the wording matches the numbers", () => {
   }
 });
 test("headings and order", () => {
-  assert.equal(span(food("leftovers")!.fridge, "fridge"), "2 to 4 days");
-  assert.equal(span(food("eggs")!.fridge, "fridge"), "3 to 5 weeks");
+  assert.equal(span(food("leftovers")!.fridge, "fridge"), "2 to 5 days");
+  assert.equal(span(food("eggs")!.fridge, "fridge"), "3 to 6 weeks");
   assert.equal(span(food("bacon")!.freezer, "freezer"), "1 month");
-  assert.deepEqual(inOrder(food("mince")!.fridge).map((t) => t.body), ["fi", "it", "us", "ca"]);
+  assert.deepEqual(inOrder(food("mince")!.fridge).map((t) => t.body), ["fi", "it", "us", "ca", "au"]);
 });
 test("the address keeps every choice and ignores nonsense", () => {
   const s = { tab: "all", food: "mince", place: "freezer", country: "uk" } as const;

@@ -5,9 +5,8 @@ Shows how long food safety bodies in different countries say a food keeps in the
 ## Status and next steps
 
 - **Status:** first version, built 27 December 2026, waiting for the owner's OK on a preview.
-- **Before it goes further:** read every time line by line in its source (`VERIFICATION.md`), save the owner's copies (all `pending`), and have it independently checked.
-- **Left out until the owner has permission:** CSIRO (Australia), Centre for Food Safety (Hong Kong), Santé.fr (France).
-- **To add once read properly:** the freezer table in the Spanish agency AESAN's guide, and US and Canadian times for white fish.
+- **Before it goes further:** an independent check of the times.
+- **Left out:** Santé.fr (France), whose terms bar any use of its information, paid or free. CSIRO and Hong Kong's notices ask for permission to copy, so only their times are restated, in our own words and with a link.
 
 ## Files
 
