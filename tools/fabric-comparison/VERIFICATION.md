@@ -36,16 +36,16 @@ as its original text; "automated reader only" means a tool summarised the page a
 | Linen in soil | Checked (page image, p. 130, Figs 16 and 18) | Arshad 2014, after 3 months: linen 37 and 46%, cotton 39 and 41% (two kinds of bag). The fabrics were pulled into loose fibres first | 2026-12-27 |
 | Odour: viscose | Checked in the article's abstract | McQueen 2024 | 2026-12-27 |
 | Independent checks, 66 | 53 of the first 65 passed before the rework; all 66 now | `web/checks.test.ts`. The sources were read by automated reader. Ratings and checks were both written by Claude, so this isn't an outside review. One known disagreement is left out: Colorado State calls polyester warm and cotton cool, while Momotaz 2025 measured the opposite | 2026-12-27 |
-| Acrylonitrile and cancer | Automated reader only | IARC press release 352: Group 1; lung cancer in workers who make or use it. The public meets it mainly in cigarette smoke | 2026-12-27 |
-| Acrylic ranked last; ranked among the best | Abstract only; automated reader only | Muthu 2012 (record at AGRIS). Van der Velden 2014, section 3.1 and Table 7: acryl is "acetonitrile, at plant/RER" | 2026-12-27 |
+| Acrylonitrile and cancer | Checked (whole press release) | IARC press release 352: Group 1; lung cancer in workers who make or use it. The public meets it mainly in cigarette smoke | 2026-12-27 |
+| Acrylic ranked last; ranked among the best | Abstract only; checked (page images) | Muthu 2012 (record at AGRIS). Van der Velden 2014, abstract (acryl and PET have the least impact) and section 3.1 (acryl is "acetonitrile, at plant/RER") | 2026-12-27 |
 | Shedding | Abstract (Napper 2016); checked in the articles' text (Vassilenko 2021, Hazlehurst 2023) | Acrylic over 700,000 fibres per 6 kg wash. Polyester 161 ± 173, woven nylon 27 ± 14, cotton and wool 165 ± 44 mg/kg per wash | 2026-12-27 |
 | Nitrous oxide from nylon | Checked in the articles' text | Wu 2026 (adipic acid and caprolactam, mainly for nylon); Liang 2024 (80–98% removable; two Chinese plants, unclear since 2012) | 2026-12-27 |
-| Viscose and lyocell: trees, solvent | Automated reader only; checked in the article's text | Canopy's campaign page, a campaign group's own figure; Fields 2026 (over 99% of NMMO can be recovered) | 2026-12-27 |
-| Wool and methane | Abstract only | Wiedemann 2015: 10–12 or 24–38 kg CO₂e per kg, by how the sheep's upkeep is shared out | 2026-12-27 |
-| Silk: killing, insect pain | Automated reader only; abstract only | FAO manual, section 4; Gibbons 2022, which covers last-stage caterpillars, not pupae | 2026-12-27 |
+| Viscose and lyocell: trees, solvent | Checked on the page; checked in the article's text | Canopy's campaign page, a campaign group's own figure; Fields 2026 (over 99% of NMMO can be recovered) | 2026-12-27 |
+| Wool and methane | Checked in the article's text | Wiedemann 2015: 10–12 or 24–38 kg CO₂e per kg, by how the sheep's upkeep is shared out. Support from Australian Wool Innovation and the International Wool Textile Organisation is in its acknowledgements, so the page now says so | 2026-12-27 |
+| Silk: killing, insect pain | Checked on the page; abstract only | FAO manual, section 4; Gibbons 2022, which covers last-stage caterpillars, not pupae | 2026-12-27 |
 | Linen: retting | Checked in the article's text | Akin 2013 | 2026-12-27 |
-| Cotton: irrigation | Automated reader only | Transformers Foundation 2021, p. 63, from ICAC data | 2026-12-27 |
-| Overall comparisons | Automated reader only | Fonseca 2023 (silk 18.66, wool 13.68 kg CO₂e per kg; flax and jute lowest; it has no figure for acrylic or nylon that we found); Wiedemann 2020 (paid for by Australian Wool Innovation) | 2026-12-27 |
+| Cotton: irrigation | Checked (p. 63) | Transformers Foundation 2021, p. 63, from ICAC data | 2026-12-27 |
+| Overall comparisons | Fonseca 2023 checked in the article's text; Wiedemann 2020 automated reader only (site down) | Fonseca 2023 (making the fibre: silk 18.66, wool 13.68 kg CO₂e per kg; flax and jute lowest; only plant and animal fibres have a figure at that stage, so the page now says so. Over a whole life, polyester is highest of the three it compares, at 40.28 per kg, against cotton 31 and wool 30.94); Wiedemann 2020 (paid for by Australian Wool Innovation) | 2026-12-27 |
 | Ranking rule, address, gaps | Tested | `web/*.test.ts` | 2026-12-27 |
 
 Not used because the sources conflict or fall short: a Scottish school table of warmth and breathability (its page is gone), a De Gruyter table (melting point in the wrong unit) and vendor pages.

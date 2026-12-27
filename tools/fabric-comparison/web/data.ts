@@ -392,7 +392,7 @@ export const WATERPROOF: Remark[] = [
 export const UNCLEAR: Record<FibreId, Remark[]> = {
   cotton: [{ text: "Cotton is known for needing a lot of water, but it depends on where it grows. A denim industry report gives 17 litres of irrigation water per kilogram in Brazil and 13,696 in Turkmenistan.", refs: ["transformers-2021"] }],
   linen: [{ text: "Flax is left to rot a little to free its fibres. Doing this in water caused pollution and a stench. Most is now done in the field instead, though a 2013 review said China may still use tanks.", refs: ["akin-2013"] }],
-  wool: [{ text: "Sheep give off methane, a strong greenhouse gas. How much to blame on wool, and not on meat, is a choice: one study of four farms got 10 to 12 kg of CO₂ equivalent per kg of wool one way, and 24 to 38 another.", refs: ["wiedemann-2015"] }],
+  wool: [{ text: "Sheep give off methane, a strong greenhouse gas. How much to blame on wool, and not on meat, is a choice: one study of four farms got 10 to 12 kg of CO₂ equivalent per kg of wool one way, and 24 to 38 another. The wool industry helped pay for it.", refs: ["wiedemann-2015"] }],
   silk: [{ text: "It isn't settled whether insects feel pain. A 2022 review found substantial evidence for it in moth and butterfly caterpillars at their last stage. Silkworms are killed at the next stage, as pupae.", refs: ["gibbons-2022"] }],
   viscose: [{ text: "Canopy, a campaign group, says more than 300 million trees a year are cut for fabrics such as viscose and lyocell, many from vital forests. We haven't found an independent count.", refs: ["canopy-2026"] }],
   lyocell: [
@@ -410,7 +410,7 @@ export const UNCLEAR: Record<FibreId, Remark[]> = {
 /** Shown with the environmental wishes and on the Compare tab, because the ranking could be read as an overall verdict. */
 export const OVERALL: Remark[] = [
   { text: "This tool doesn't score that. “Not a plastic” and “Breaks down in soil or compost” are only two parts of it.", refs: [] },
-  { text: "Studies that add everything up disagree, because they count different things in different ways. A 2023 review found that making silk and wool caused the most greenhouse gas per kilogram, and flax (linen) and jute the least, but said the figures are uncertain to compare.", refs: ["fonseca-2023"] },
+  { text: "Studies that add everything up disagree, because they count different things in different ways. A 2023 review had fibre-making figures only for plant and animal fibres. Among those, silk and wool caused the most greenhouse gas per kilogram, and flax (linen) and jute the least, but it said the figures are uncertain to compare.", refs: ["fonseca-2023"] },
   { text: "Wearing a garment for longer can matter more than the fibre it's made of. For a wool jumper, the number of wears made the biggest difference. That study was paid for by Australia's wool industry.", refs: ["wiedemann-2020"] },
 ];
 
