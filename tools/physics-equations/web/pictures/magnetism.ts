@@ -609,7 +609,113 @@ const lightPush: Picture = {
   },
 };
 
+// Added 26 December 2026.
+export const CORE = { chi: 2, lines: 2 }; // the current alone makes 2 lines, the material χ times as many
+const core: Picture = {
+  entries: ["magnetic-permeability", "magnetic-field-solenoid-with-core"], title: "The same coil, empty and filled", w: 360, h: 206, still: 0,
+  alt: "Two coils cut open, with the same turns and current. The empty one has two field lines. The one filled with a material has many small arrows inside, all pointing along the field, and six field lines: the same two, and four dashed ones.",
+  caption: "Both long coils, drawn short, carry the same current I and have n turns on each metre, which alone gives the field B₀. A made-up material fills the right coil: its atomic magnets, the small arrows, line up and add χ times as much again, the dashed lines. The total is B = μnI, with the permeability μ = (1 + χ)μ₀. For most materials χ is far too small to draw; for iron it can be thousands, and is not one fixed number.",
+  draw() {
+    const w = 144, N = 7, d = w / N, y1 = 40, y2 = 132, m = (y1 + y2) / 2, B0 = sym("B", "0"), chi = sym("χ");
+    let s = "";
+    for (const [x, full] of [[14, false], [200, true]] as const) {
+      const all = CORE.lines * (full ? 1 + CORE.chi : 1);
+      if (full) s += box(x, y1 + 7, w, y2 - y1 - 14, "pp-area-b");
+      for (let i = 0; i < all; i++) { const y = m + (i - (all - 1) / 2) * (full ? 13 : 39), own = !full || i === 1 || i === 4; s += arrow(x - 6, y, x + w + 8, y, own ? "pp-a" : "pp-c pp-dash", 8); }
+      if (full) for (const k of [-2, 0, 2]) for (let j = 0; j < 4; j++) s += arrow(x + 12 + 35 * j + (k ? 0 : 9), m + 13 * k, x + 25 + 35 * j + (k ? 0 : 9), m + 13 * k, "pp-line", 6);
+      for (let i = 0; i < N; i++) s += outOf(x + d * (i + 0.5), y1, 5) + into(x + d * (i + 0.5), y2, 5);
+      s += text(x + w / 2, 22, full ? `filled, ${chi} = ${CORE.chi}` : "empty") + text(x + w / 2, 164, full ? `${sym("B")} = (1 + ${chi})${B0} = 3${B0}` : `${B0} = ${mu0}${sym("n")}${sym("I")}`);
+      if (full) s += text(x + w / 2, 190, `${sym("μ")} = 3${mu0}`);
+    }
+    return s;
+  },
+};
+const own: Picture = {
+  entries: ["self-inductance-emf"], title: "A coil resists a change in its own current", w: 360, h: 230, still: 1.2, loop: 6,
+  alt: "A coil in a wire, with an arrow for its current and one for its emf. Below, two graphs against time. While the current rises, the emf is negative and its arrow points against the current. While the current is steady there is no emf. While the current falls twice as fast, the emf is positive and twice as large.",
+  caption: "While the current I rises steadily, the coil makes a steady emf ℰ that pushes against it, so it counts as negative. While I is steady there is no emf, however large I is. When I falls twice as fast, ℰ is twice as large and turned round: now it tries to keep the current going. That is Lenz's law, the minus sign in the formula, for a coil whose self-inductance L does not change.",
+  draw(t) {
+    const cy = 44, I = ramp(t), e = -rampRate(t), gx = 40, px = 50, f0 = 138, z = 180, a = 118, b = 262, N = 7;
+    let s = line(20, cy, a, cy, "pp-line") + line(b, cy, 340, cy, "pp-line") + path(range(0, TAU * N, 24 * N).map((u): P => [a + ((b - a) * u) / (TAU * N) - 12 * Math.sin(u), cy - 13 * (1 - Math.cos(u))]), "pp-line");
+    s += (I > 0.08 ? arrow(28, cy - 13, 28 + 60 * I, cy - 13, "pp-a", Math.min(9, 40 * I)) : "") + text(20, cy - 9, sym("I"), "end") + (e ? arrow(190 - 36 * e, cy + 20, 190 + 36 * e, cy + 20, "pp-b", 10) + text(190 + 36 * Math.abs(e) + 14, cy + 25, EMF) : text(190, cy + 25, `${EMF} = 0`));
+    s += arrow(gx, f0, 352, f0, "pp-thin", 7) + arrow(gx, z, 352, z, "pp-thin", 7) + line(gx, 98, gx, 222, "pp-thin") + text(gx - 6, f0 - 14, sym("I"), "end") + text(gx - 6, z + 5, EMF, "end") + text(348, z + 18, sym("t"));
+    s += path([[gx, f0], [gx + 2 * px, f0 - 34], [gx + 4 * px, f0 - 34], [gx + 5 * px, f0], [gx + 6 * px, f0]], "pp-a") + path([[gx, z + 16], [gx + 2 * px, z + 16], [gx + 2 * px, z], [gx + 4 * px, z], [gx + 4 * px, z - 32], [gx + 5 * px, z - 32], [gx + 5 * px, z], [gx + 6 * px, z]], "pp-b");
+    return s + line(gx + t * px, 98, gx + t * px, 220, "pp-thin pp-dots") + dot(gx + t * px, f0 - 34 * I, 5, "pp-a pp-full") + dot(gx + t * px, z - 32 * e, 5, "pp-b pp-full");
+  },
+};
+export const HOOP = { R1: 40, R2: 120, h: 70, at: [45, 56.25, 70.3125, 87.890625, 109.86328125] }; // the marks stand 1.25 times as far out each time: as dense as 1/r
+const hoop: Picture = {
+  entries: ["inductance-toroid"], title: "Inside a ring-shaped coil", w: 360, h: 212, still: 0,
+  alt: "A ring with a rectangular cross-section, cut in half through its axis. Two rectangles are the cut faces, from R1 to R2 from the axis and of height h. The field goes into the page in the right one and out of it in the left one, with the marks closest together near the inner edge.",
+  caption: "A ring-shaped coil is cut in half through its axis, and the arrows round each cut face show the current in one turn. The field B runs round inside the ring and gets weaker further out, as 1/r, where r is the distance from the axis. So the flux through a turn is added up in narrow strips, one of them coloured, and that gives the logarithm of R₂/R₁. For a tightly wound coil with nothing magnetic inside, twice the height h doubles the inductance, and twice the number of turns makes it four times as large.",
+  draw() {
+    const { R1, R2, h, at } = HOOP, cx = 172, y1 = 58, y2 = y1 + h, half = (R: number, y: number): P[] => range(0, Math.PI, 40).map((a) => [cx + R * Math.cos(a), y - 0.2 * R * Math.sin(a)]);
+    let s = area([...half(R2, y1), ...half(R1, y1).reverse()], "pp-glass") + area([...half(R1, y1), ...half(R1, y2).reverse()], "pp-area") + path(half(R2, y1), "pp-thin") + path(half(R1, y1), "pp-thin") + path(half(R1, y2), "pp-thin");
+    s += line(cx, 14, cx, 194, "pp-dashed") + box(cx + 76, y1, 6, h, "pp-b pp-full");
+    for (const k of [1, -1]) {
+      const X = (r: number): number => cx + k * r;
+      s += box(Math.min(X(R1), X(R2)), y1, R2 - R1, h, "pp-frame");
+      for (const r of at) for (let j = 0; j < 4; j++) { const x = X(r), y = y1 + h * (j + 0.5) / 4; s += k > 0 ? line(x - 3.2, y - 3.2, x + 3.2, y + 3.2, "pp-a pp-faint") + line(x - 3.2, y + 3.2, x + 3.2, y - 3.2, "pp-a pp-faint") : dot(x, y, 2.2, "pp-a pp-full"); }
+      s += arrow(X(R1), y2 - 20, X(R1), y1 + 26, "pp-c", 9) + arrow(X(R1 + 24), y1, X(R2 - 26), y1, "pp-c", 9) + arrow(X(R2), y1 + 22, X(R2), y2 - 24, "pp-c", 9) + arrow(X(R2 - 24), y2, X(R1 + 26), y2, "pp-c", 9);
+    }
+    for (const [R, y] of [[R1, 154], [R2, 182]] as const) s += line(cx + R, y2 + 4, cx + R, y, "pp-thin pp-dots") + span(cx, y, cx + R, y, "") + text(cx + R + 8, y + 5, sym("R", R === R1 ? "1" : "2"), "start");
+    return s + span(cx + R2 + 18, y1, cx + R2 + 18, y2, "") + text(cx + R2 + 26, (y1 + y2) / 2 + 5, sym("h"), "start") + text(cx - 80, y2 + 24, `${sym("B")} out`) + text(cx + 94, y2 + 24, `${sym("B")} in`);
+  },
+};
+export const BUILD = { low: 30, high: 120 }; // power at the end, for I and for 2I
+const buildUp: Picture = {
+  entries: ["inductor-energy"], title: "Twice the current, four times the energy", w: 360, h: 212, still: 0,
+  alt: "Power going into a coil against time: two triangles that end at the same moment. The one for twice the current is four times as high as the other. A small graph shows the two currents rising in straight lines, one twice as steep as the other.",
+  caption: "The current rises steadily, so the emf of the coil is steady, and the power needed to work against it grows in step with the current. The narrow strip is the energy put in during one short moment, and the whole triangle is the energy stored. For twice the current in the same time, both the emf and the final current are twice as large, so four times the energy is stored. As long as the self-inductance L stays the same, the result does not depend on how the current rose.",
+  draw() {
+    const x = 50, y = 178, w = 222, { low, high } = BUILD, u = 0.66, gx = 78, gy = 84;
+    let s = area([[x, y], [x + w, y], [x + w, y - high]]) + area([[x, y], [x + w, y], [x + w, y - low]], "pp-area-b") + area([[x + u * w, y], [x + (u + 0.03) * w, y], [x + (u + 0.03) * w, y - (u + 0.03) * low], [x + u * w, y - u * low]], "pp-c pp-full");
+    s += axes(x, y, 300, 160, "", "") + text(350, y + 18, "time", "end") + text(x - 6, 26, "power", "end") + line(x + w, y + 5, x + w, y - high, "pp-line pp-dash") + line(x, y, x + w, y - high, "pp-a") + line(x, y, x + w, y - low, "pp-b");
+    s += text(x + w + 8, y - high + 10, `up to 2${sym("I")}:`, "start") + text(x + w + 8, y - high + 30, `energy 4${sym("U")}`, "start") + text(x + w + 8, y - 30, `up to ${sym("I")}:`, "start") + text(x + w + 8, y - 10, `energy ${sym("U")}`, "start");
+    return s + axes(gx, gy, 88, 62, "", "") + text(gx + 6, 30, "current", "start", "pp-small") + line(gx, gy, gx + 70, gy - 40, "pp-a") + line(gx, gy, gx + 70, gy - 20, "pp-b") + text(gx + 75, gy - 35, `2${sym("I")}`, "start") + text(gx + 75, gy - 14, sym("I"), "start");
+  },
+};
+export const CABLES = [{ x: 60, R1: 24, R2: 48 }, { x: 180, R1: 12, R2: 48 }, { x: 300, R1: 48 / 1.1, R2: 48 }];
+/** Inductance of a cable in microhenries per metre: μ₀/(2π) is 0.2 of them. */
+export const perMetre = (ratio: number): number => 0.2 * Math.log(ratio);
+const cables: Picture = {
+  entries: ["inductance-coaxial-cable"], title: "Three cables, cut across", w: 360, h: 206, still: 0,
+  alt: "Cross-sections of three cables, each with a thin inner tube and an outer one. The current comes out of the page in the inner tube and goes back in the outer one. Field arrows run round between them, longer near the inner tube. The ratios of the radii are 2, 4 and 1.1, with 0.14, 0.28 and 0.02 microhenries per metre.",
+  caption: "Both conductors are thin tubes. The inner one carries the current towards you and the outer one carries it back, so there is a magnetic field B only between them, weaker further out. The energy of that field is ½LI² for a current I, which gives the inductance L. Only the ratio of the radii counts: with 4 in place of 2 each metre has twice the inductance, and as the two radii come together it shrinks towards zero.",
+  draw() {
+    const cy = 70, K = 18 * 28;
+    let s = "";
+    CABLES.forEach(({ x, R1, R2 }, i) => {
+      s += dot(x, cy, R2, "pp-line") + dot(x, cy, R1, "pp-line");
+      for (const [j, r] of [[29, 35.5, 42], [18, 30, 42], []][i].entries()) for (let k = 0; k < 4; k++) { const a = (45 + 90 * k + [0, 22, -22][j]) * DEG, L = K / r / 2, u = Math.cos(a), v = Math.sin(a); s += arrow(x + r * u + L * v, cy - r * v + L * u, x + r * u - L * v, cy - r * v - L * u, "pp-b", 6); }
+      for (let k = 0; k < 10; k++) { const a = (36 * k + 18) * DEG, b = (36 * k + (i === 2 ? 0 : 18)) * DEG, X = x + R2 * Math.cos(b), Y = cy - R2 * Math.sin(b); s += dot(x + R1 * Math.cos(a), cy - R1 * Math.sin(a), 2.4, "pp-a pp-full") + line(X - 3, Y - 3, X + 3, Y + 3, "pp-a") + line(X - 3, Y + 3, X + 3, Y - 3, "pp-a"); }
+      s += text(x, 144, `${sym("R", "2")}/${sym("R", "1")} = ${Math.round((R2 / R1) * 10) / 10}`) + text(x, 165, `${perMetre(R2 / R1).toFixed(2)} μH per m`);
+    });
+    const { x, R1, R2 } = CABLES[0];
+    s += line(x, cy, x + R1, cy, "pp-line") + text(x + 1, cy + 15, sym("R", "1")) + line(x, cy, x, cy - R2, "pp-line") + text(x, 13, sym("R", "2")) + dot(x, cy, 2.2, "pp-line pp-full") + text(130, 36, sym("B")) + line(137, 38, 155, 47, "pp-thin");
+    return s + dot(62, 189, 2.4, "pp-a pp-full") + text(72, 194, "out of the page", "start", "pp-small") + line(203, 186, 209, 192, "pp-a") + line(203, 192, 209, 186, "pp-a") + text(217, 194, "into the page", "start", "pp-small");
+  },
+};
+export const HUMP = { wavelength: 140, H: 70 };
+/** Energy density along the wave as a share of its peak: the square of the field. */
+export const humps = (x: number, t = 0): number => Math.sin((TAU * x) / HUMP.wavelength - (TAU * t) / 4) ** 2;
+const carriedAlong: Picture = {
+  entries: ["energy-density-electromagnetic-wave"], title: "Where a wave keeps its energy", w: 360, h: 236, still: 0, loop: 4,
+  alt: "Above, the electric field of a wave along a line. Below, its energy density: two humps in each wavelength, one where the field is largest upwards and one where it is largest downwards. Each hump is split into an electric half and a magnetic half of equal thickness.",
+  caption: "The energy sits where the fields are strong, whichever way they point, so the energy density u has two humps in each wavelength. At every place the electric and the magnetic field hold equal shares. The humps travel with the wave at the speed c. Averaged over a whole wavelength, u is half its peak value, for a plane sine wave in free space.",
+  draw(t) {
+    const gx = 62, w = 2 * HUMP.wavelength, y1 = 50, A = 32, y2 = 194, { H, wavelength } = HUMP, xs = range(0, w, 140), f = (x: number): number => Math.sin((TAU * x) / wavelength - (TAU * t) / 4), up = (k: number): P[] => xs.map((x) => [gx + x, y2 - k * H * humps(x, t)]);
+    let s = arrow(gx - 10, y1, 354, y1, "pp-thin", 7);
+    for (let i = -7; i < 14; i++) { const x = (i + 0.5) * 20 + (wavelength * t) / 4; if (x > 1 && x < w) s += vector(gx + x, y1, 0, -A * f(x), "pp-a"); }
+    s += path(xs.map((x) => [gx + x, y1 - A * f(x)]), "pp-a") + text(gx - 18, y1 + 5, sym("E")) + arrow(300, 100, 340, 100, "pp-c") + text(290, 105, sym("c"));
+    s += area([[gx, y2], ...up(0.5), [gx + w, y2]]) + area([...up(1), ...up(0.5).reverse()], "pp-area-b") + path(up(0.5), "pp-a pp-dots") + path(up(1), "pp-b") + arrow(gx, y2, 354, y2, "pp-thin", 7) + arrow(gx, y2, gx, y2 - H - 16, "pp-thin", 7);
+    s += line(gx, y2 - H / 2, gx + w, y2 - H / 2, "pp-c pp-dash") + text(gx - 6, y2 - H - 4, sym("u"), "end") + text(gx - 6, y2 - H / 2 + 5, "average", "end", "pp-small");
+    return s + box(66, 210, 18, 12, "pp-area") + box(66, 210, 18, 12, "pp-frame") + text(90, 221, "electric half", "start", "pp-small") + box(206, 210, 18, 12, "pp-area-b") + box(206, 210, 18, 12, "pp-frame") + text(230, 221, "magnetic half", "start", "pp-small");
+  },
+};
+
 export const MAGNETISM: Picture[] = [
   deflect, sameTurn, wirePush, selector, spectrometer, hall, cyclotron, loopTurn, wireField, ampere, element, pair, loopField, endField, denser, toroid, noPoles,
   fluxes, generator, pushIn, curlE, rails, mutual, lc, fading, phasors, triangle, rms, powers, resonance, transformer, gap, wave, flow, lightPush,
+  core, own, hoop, buildUp, cables, carriedAlong,
 ];

@@ -316,7 +316,168 @@ const brown: Picture = {
   },
 };
 
+// Added 26 December 2026.
+/** A dot whose outline counts in its size, so that areas can be compared. */
+const ball = (x: number, y: number, r: number, cls: "pp-a" | "pp-b" | "pp-line"): string => dot(x, y, r - { "pp-a": 1.25, "pp-b": 1.1, "pp-line": 0.75 }[cls], `${cls} pp-full`);
+/** One mole each: carbon 12.0, water 18.0 and copper 63.55 g/mol, from the records and PLATED. Dots of equal number; their areas go with the mass of a particle. */
+export const PANS = [["carbon", 12, 1], ["water", 18, 1], ["copper", 63.55, 1], ["water", 18, 2]].map(([name, M, n]) => ({ name: String(name), M: Number(M), n: Number(n), m: Number(M) * Number(n), r: 6.3 * Math.sqrt(Number(M) / 63.55) }));
+const pans: Picture = {
+  entries: ["molar-mass-definition"], title: "Weigh it, and you know how many", w: 360, h: 206, still: 0,
+  alt: "Four kitchen scales with dots on them. Carbon, water and copper have twelve dots each and weigh 12.0, 18.0 and 63.5 grams. The fourth holds twice as many dots of water and weighs 36.0 grams.",
+  caption: "Twelve dots stand for one mole. The first three samples hold the same number of particles, but weigh differently because their particles do: twice the area of a dot means twice the mass. The mass of one mole is the molar mass M, so for one pure substance the mass m gives the amount, n = m/M.",
+  draw() {
+    const g = (x: number): string => (Math.floor(x * 10) / 10).toFixed(1);
+    return ([["n", 20], ["m", 122], ["M", 194]] as const).map(([s, y]) => text(8, y, sym(s), "start")).join("") + PANS.map(({ name, M, n: k, m, r }, i) => {
+      const x = [66, 150, 236, 318][i]!, cols = k > 1 ? 6 : 4, step = k > 1 ? 11 : 14;
+      return text(x, 20, `${k} mol`) + range(0, 12 * k - 1, 12 * k - 1).map((j) => ball(x + step * ((j % cols) - (cols - 1) / 2), 83.5 - r - step * Math.floor(j / cols), r, i === 2 ? "pp-b" : i ? "pp-a" : "pp-line")).join("")
+        + line(x - 36, 86, x + 36, 86, "pp-ground") + area([[x - 12, 88], [x + 12, 88], [x + 34, 132], [x - 34, 132]], "pp-block") + box(x - 28, 107, 56, 20, "pp-nut") + text(x, 122, `${g(m)} g`) + text(x, 158, name) + text(x, 194, `${g(M)} g/mol`, "middle", "pp-small");
+    }).join("");
+  },
+};
+/** Sucrose, C₁₂H₂₂O₁₁, is 12 C and 11 H₂O, so one molecule has the mass 12 × 12 + 11 × 18 = 342 u. */
+export const SYRUP = { sugar: 12 * 12 + 11 * 18, water: 18, waters: 19 };
+export const syrupShares = { count: 1 / (1 + SYRUP.waters), mass: SYRUP.sugar / (SYRUP.sugar + SYRUP.waters * SYRUP.water) };
+const syrup: Picture = {
+  entries: ["mass-percentage", "mole-fraction"], title: "One in twenty, and half the mass", w: 360, h: 226, still: 0,
+  alt: "Left, a box with one large dot for sugar among nineteen small dots for water. Right, a balance stands level with the one large dot on one side and the nineteen small ones on the other.",
+  caption: "This is one sugar syrup, described in two ways. By count, one molecule in twenty is sugar, so its mole fraction X_A is 0.05. By mass, sugar is half of the solution, w = 0.50, because one molecule of sucrose is as heavy as 19 molecules of water: one mole of sucrose, 342 g, balances 19 moles of water. In both shares the water counts as part of the whole.",
+  draw() {
+    const R = 3.2 * Math.sqrt(SYRUP.sugar / SYRUP.water), x = 12, y = 34, w = 132, h = 110, c: Pt = [92, 80], cx = 262, by = 78, L = 54, at = range(0, 27, 27).filter((i) => i % 7 !== 3 || i === 24).map((i): Pt => [x + 12 + ((i % 7) + 0.25 * (Math.floor(i / 7) % 2)) * 17.5 + ((i * 7) % 5) - 2, y + 16 + 26 * Math.floor(i / 7) + ((i * 11) % 7) - 3]).filter(([p, q]) => Math.hypot(p - c[0], q - c[1]) > R + 6);
+    const pan = (p: number): string => line(p, by, p - 34, by + 58, "pp-thin") + line(p, by, p + 34, by + 58, "pp-thin") + line(p - 38, by + 58, p + 38, by + 58, "pp-ground");
+    return text(x + w / 2, 20, "by count") + text(cx, 20, "by mass") + box(x, y, w, h, "pp-water") + box(x, y, w, h, "pp-frame") + at.filter((_, i) => i % 5 !== 2).slice(0, SYRUP.waters).map((p) => ball(...p, 3.2, "pp-a")).join("") + ball(...c, R, "pp-b") + text(x + w / 2, 172, "1 of 20 molecules") + text(x + w / 2, 202, `${sym("X", "A")} = 1/20 = 0.05`)
+      + line(cx, by - 14, cx, 150, "pp-line") + line(cx - 24, 150, cx + 24, 150, "pp-ground") + line(cx - L, by, cx + L, by, "pp-ground") + area([[cx - 6, by - 14], [cx + 6, by - 14], [cx, by - 2]], "pp-nut") + pan(cx - L) + pan(cx + L) + ball(cx - L, by + 56.7 - R, R, "pp-b") + range(0, 18, 18).map((i) => { const row = i < 7 ? 0 : i < 13 ? 1 : 2, k = i - [0, 7, 13][row]!; return ball(cx + L + 7.4 * (k - [3, 2.5, 2.5][row]!), by + 53.5 - 7.4 * row, 3.2, "pp-a"); }).join("")
+      + text(cx - L, 56, "sugar") + text(cx + L, 56, "water") + text(cx - L, 172, "342 g") + text(cx + L, 172, "342 g") + text(cx, 202, `${sym("w")} = 342/684 = 0.50`);
+  },
+};
+/** Heats for one mole of water at 0 °C in kJ. Melting: 6.01 (quantity pages). Evaporating: 44.01 at 25 °C (the same pages), taken down to 0 °C with the specific heats of water and water vapour at 25 °C of the table of specific heats (second source), 4.184 and 1.864 J/(g K). */
+export const SUBLIME = { fus: 6.01, vap: 44.01 + (25 * 18 * (4.184 - 1.864)) / 1000 };
+const straightUp: Picture = {
+  entries: ["enthalpy-of-sublimation"], title: "Two steps up, or one", w: 360, h: 226, still: 0,
+  alt: "Three levels of enthalpy for water: ice at the bottom, liquid water a little higher and vapour far above. Two arrows on the left go up by way of the liquid. One long arrow on the right goes straight from ice to vapour and is as long as the other two together.",
+  caption: "Enthalpy depends only on the state, so turning ice straight into vapour takes as much heat as melting it first and then evaporating the water. The heights are to scale for one mole of water at 0 °C; the heat of evaporation there is worked out from the table value at 25 °C. All three heats must be for one temperature and pressure. Tables often give melting and evaporation at different temperatures, and then the sum is only roughly right.",
+  draw() {
+    const { fus, vap } = SUBLIME, k = 2.95, y = 194, l = y - k * fus, v = l - k * vap, H = (s: string): string => D + sym("H", s);
+    return line(34, y, 344, y, "pp-ground") + line(34, l, 78, l, "pp-ground") + line(34, v, 344, v, "pp-ground") + text(190, y + 20, "ice") + text(84, l - 9, "liquid water", "start") + text(190, v - 9, "vapour") + arrow(56, y, 56, l + 1, "pp-b", 8) + arrow(56, l, 56, v + 2, "pp-c") + arrow(236, y, 236, v + 2, "pp-a")
+      + text(84, y - 7, `${H("fus")} = ${kJ(fus, 1)}`, "start") + text(66, (l + v) / 2 + 5, `${H("vap")} = ${kJ(vap, 1)}`, "start") + text(246, (y + v) / 2 - 4, `${H("sub")} =`, "start") + text(246, (y + v) / 2 + 16, kJ(fus + vap, 1), "start") + arrow(14, 200, 14, 16, "pp-thin", 7) + text(22, 18, "enthalpy", "start", "pp-small");
+  },
+};
+/** Two simple calorimeters, c = 4.184 J/(g K). The second is the ice pack of the record; the first has made-up numbers. */
+export const CUPS = [{ m: 100, dT: 6.9 }, { m: 53.2, dT: -4.6 }].map((c) => ({ ...c, q: (-4.184 * c.m * c.dT) / 1000 }));
+const cups: Picture = {
+  entries: ["calorimeter-heat"], title: "The thermometer reads the solution", w: 360, h: 234, still: 0,
+  alt: "Two foam cups with a lid, a thermometer and a solution. In the first, arrows lead out of the reaction into the solution and the thermometer has risen. In the second, arrows lead from the solution into the reaction and the thermometer has fallen.",
+  caption: "The dot is the reaction, the arrows are heat, and the thermometer shows the solution around it. Left, the reaction gives off heat and the solution warms up, so q_reaction is negative; these numbers are made up. Right, the reaction of an instant ice pack takes heat in and the solution cools, so q_reaction is positive. Here m is the mass of the whole solution and c its specific heat, taken as that of water, 4.184 J/(g K). No heat may pass through the cup or stay in it.",
+  draw() {
+    return CUPS.map(({ m, dT, q }, i) => {
+      const x = 12 + i * 184, cx = x + 36, cy = 118, tx = x + 80, old = 40, now = old - dT * 2.6;
+      return area([[x + 3, 86], [x + 99, 86], [x + 92, 152], [x + 10, 152]], "pp-water") + path([[x, 66], [x + 10, 152], [x + 92, 152], [x + 102, 66]], "pp-ground") + box(x - 4, 60, 110, 8) + dot(cx + 6, cy, 9, "pp-b pp-full") + [0, 1, 2, 3].map((k) => { const a = (Math.PI / 2) * k, p = Math.cos(a), s = Math.sin(a), [u, v] = i ? [29, 12] : [12, 29]; return arrow(cx + 6 + u * p, cy + u * s, cx + 6 + v * p, cy + v * s, "pp-b", 8); }).join("")
+        + box(tx - 4, 10, 8, 122, "pp-nut") + line(tx, 130, tx, now, "pp-a pp-thick") + dot(tx, 134, 7, "pp-a pp-full") + line(tx - 8, old, tx + 14, old, "pp-line") + text(tx + 18, old + 5, "before", "start", "pp-small") + text(x + 34, 45, i ? "cooler" : "warmer", "middle", "pp-small")
+        + text(x + 80, 176, `${D}${sym("T")} = ${dT > 0 ? "+" : "−"}${Math.abs(dT)} K`) + text(x + 80, 198, `${sym("m")} = ${m} g`) + text(x + 80, 222, `${sym("q", "reaction")} = ${q > 0 ? "+" : ""}${kJ(q, 1)}`);
+    }).join("");
+  },
+};
+/** The record's example, 3.12 g of glucose: the heat taken up by the water and by the bomb, in kJ. */
+export const BOMB = { water: (4.184 * 775 * 11.8) / 1000, steel: (893 * 11.8) / 1000 };
+const bomb: Picture = {
+  entries: ["bomb-calorimeter-heat"], title: "The steel gets warm as well", w: 360, h: 216, still: 0,
+  alt: "Left, a closed steel vessel with a small sample inside stands in a tank of water with a thermometer. Arrows lead from the sample through the steel into the water. Right, a bar for the heat is split into a long part for the water and a short part for the steel.",
+  caption: "The sample burns in oxygen in a closed steel vessel, the bomb, that stands in water. Water and bomb warm up by the same ΔT, so the two parts are added, and the reaction has lost their sum: that is the minus sign. In this example, 3.12 g of glucose, about a fifth of the heat goes into the bomb. No heat may leave the tank.",
+  draw() {
+    const k = 172 / (BOMB.water + BOMB.steel), x = 178, a = x + k * BOMB.water, b = x + 172, y = 84, dT = `${D}${sym("T")}`;
+    return box(12, 58, 140, 122, "pp-water") + path([[12, 40], [12, 180], [152, 180], [152, 40]], "pp-ground") + box(34, 84, 72, 82, "pp-block") + box(42, 92, 56, 66, "pp-wheel") + line(64, 40, 64, 134, "pp-line") + line(76, 40, 76, 134, "pp-line") + path([[58, 134], [61, 144], [79, 144], [82, 134]], "pp-line") + dot(70, 137, 5, "pp-b pp-full")
+      + arrow(58, 126, 22, 126, "pp-b") + arrow(82, 126, 118, 126, "pp-b") + arrow(70, 148, 70, 176, "pp-b") + box(127, 24, 8, 116, "pp-nut") + line(131, 138, 131, 34, "pp-a pp-thick") + dot(131, 142, 7, "pp-a pp-full") + line(121, 48, 141, 48, "pp-line pp-dash") + text(118, 40, dT, "end") + text(22, 78, "bomb", "start") + text(82, 202, "water around it")
+      + text(b, 22, "heat given off", "end") + text(b, 42, kJ(BOMB.water + BOMB.steel, 1), "end") + box(x, y, a - x, 30, "pp-area") + box(a, y, b - a, 30, "pp-area-b") + box(x, y, b - x, 30, "pp-frame") + line(a, y - 4, a, y + 34, "pp-ground") + text((x + a) / 2, y - 9, "water") + text(b, y - 9, "bomb", "end") + text((x + a) / 2, y + 20, kJ(BOMB.water, 1)) + text(b, y + 50, kJ(BOMB.steel, 1), "end")
+      + text(x, y + 50, `${sym("c", "w")}${sym("m", "w")}${dT}`, "start") + text(b, y + 71, `${sym("C", "bomb")}${dT}`, "end") + text(b, y + 108, `${sym("q", "rxn")} = ${kJ(-BOMB.water - BOMB.steel, 1)}`, "end");
+  },
+};
+/** One mole of water boiled at 100 °C: ΔH from the records, and PΔV = RT for the steam as an ideal gas, all in kJ. */
+export const STEAM = { H: BRINE.vap / 1000, PV: (R * BRINE.Tb) / 1000 };
+const lifting: Picture = {
+  entries: ["enthalpy-change-constant-pressure"], title: "Most of the heat stays, a little lifts the piston", w: 360, h: 236, still: 0,
+  alt: "Left, heat enters a cylinder from below, and the piston has risen from just above the liquid to high up. Right, a column for the heat taken in is split into a tall part that stays in the steam and a thin slice for lifting the piston.",
+  caption: "One mole of water has boiled at a constant pressure P, here 1 atm at 100 °C, and the piston has risen from the dashed place. Most of the heat stays in the steam as internal energy, ΔU, and a small part, PΔV, was spent on pushing the piston up. In an open pot it pushes the air back. The column is to scale, with steam as an ideal gas; the cylinder is not.",
+  draw() {
+    const x = 26, w = 84, foot = 190, up = 74, low = 172, k = 146 / STEAM.H, X = 196, top = foot - 146, cut = top + k * STEAM.PV;
+    return rect(x, up, w, foot - up, "pp-area") + dots(spread(14, x + 8, up + 10, w - 16, foot - up - 22), 3, "pp-a pp-full") + path([[x, 26], [x, foot], [x + w, foot], [x + w, 26]], "pp-ground") + box(x + 1, up - 10, w - 2, 10) + box(x + 24, up - 32, 36, 22) + text(x + w / 2, 32, `constant ${sym("P")}`) + box(x + 1, low - 10, w - 2, 10, "pp-dashed")
+      + span(x + w + 14, low - 5, x + w + 14, up - 5, "") + text(x + w + 23, (low + up) / 2, `${D}${sym("V")}`, "start") + arrow(x + w / 2, 226, x + w / 2, foot + 4, "pp-b pp-thick", 11) + text(x + w / 2 + 12, 220, "heat in", "start")
+      + rect(X, cut, 34, foot - cut, "pp-area") + rect(X, top, 34, cut - top, "pp-b pp-full") + box(X, top, 34, foot - top, "pp-frame") + text(X + 42, top + 11, `${sym("P")}${D}${sym("V")} = ${kJ(STEAM.PV, 1)}`, "start") + text(X + 42, (cut + foot) / 2 + 5, `${D}${sym("U")} = ${kJ(STEAM.H - STEAM.PV, 1)}`, "start") + text(X, 220, `${D}${sym("H")} = ${kJ(STEAM.H, 1)}`, "start") + text(X, top - 14, "where the heat goes", "start");
+  },
+};
+/** Enthalpies of the two sides of a reaction against T: heat capacities as slopes, in the drawing's own units. */
+export const SLOPES = { T1: 60, T2: 230, start: { at: 78, C: 0.42 }, products: { at: 30, C: 0.16 } };
+export const gapAt = (T: number): number => SLOPES.products.at - SLOPES.start.at + (SLOPES.products.C - SLOPES.start.C) * (T - SLOPES.T1);
+const fanOut: Picture = {
+  entries: ["enthalpy-of-reaction-temperature"], title: "The gap changes with the temperature", w: 360, h: 226, still: 0,
+  alt: "Two rising straight lines of enthalpy against temperature. The upper one, for the starting substances, is steeper than the lower one, for the products. An arrow down from one to the other is longer at the higher temperature.",
+  caption: "The enthalpy of reaction is the step from the upper line down to the lower one. Each line climbs by the heat capacity of its substances for every degree. Here the products need less heat for each degree, so ΔC_P is negative and the step grows; with a positive ΔC_P it would shrink. The slopes are much exaggerated, and nothing may melt, boil or change its form between T₁ and T₂.",
+  draw() {
+    const gx = 34, gy = 186, { T1, T2, start, products } = SLOPES, X = (T: number): number => gx + T, Y = (s: typeof start, T: number): number => gy - s.at - s.C * (T - T1), side = (s: typeof start, cls: string): string => path([20, 270].map((T): Pt => [X(T), Y(s, T)]), cls), H = (k: string): string => D + sym("H", k);
+    return axes(gx, gy, 312, 168, sym("T"), "") + text(gx + 10, 21, "enthalpy", "start") + side(start, "pp-a") + side(products, "pp-c") + ([[T1, "1"], [T2, "2"]] as const).map(([T, k]) => line(X(T), Y(products, T), X(T), gy + 5, "pp-thin pp-dash") + arrow(X(T), Y(start, T), X(T), Y(products, T) - 1, "pp-b") + text(X(T) + 10, (Y(start, T) + Y(products, T)) / 2 + 5, H(k), "start", "pp-on") + text(X(T), gy + 23, sym("T", k))).join("")
+      + text(X(136), Y(start, 136) - 14, "starting substances", "end") + text(X(146), Y(products, 146) + 21, "products");
+  },
+};
+/** One mole of ice in surroundings at −10 °C and at +10 °C (the record's example): entropies in J/K. */
+export const MELTING = [263.15, 283.15].map((T) => ({ T, ice: 22.1, around: -6000 / T, total: 22.1 - 6000 / T }));
+const melting: Picture = {
+  entries: ["entropy-of-universe"], title: "Why ice melts at +10 °C and not at −10 °C", w: 360, h: 238, still: 0,
+  alt: "Two panels for ice in surroundings at minus 10 and plus 10 degrees. In each, a bar up shows the entropy the ice gains and a bar down shows what the surroundings lose. At minus 10 the loss is larger and the sum is below zero. At plus 10 the sum is above zero.",
+  caption: "The bars are the changes in entropy, in J/K, if one mole of ice melts. The ice always gains the same, ΔS_sys, but giving up 6.00 kJ costs the surroundings more entropy the colder they are. Only when the sum ΔS_univ, drawn ten times enlarged, is above zero does the ice melt by itself. The surroundings are so large that their temperature T stays the same.",
+  draw() {
+    const z = 142, k = 1.55, val = (v: number): string => `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(1)}`;
+    return line(180, 8, 180, 230, "pp-thin") + MELTING.map(({ T, ice, around, total }, i) => {
+      const x = i * 182, col = (c: number, v: number, big: number, cls: string, name: string, more = ""): string => { const h = v * k * big, s = Math.sign(v); return framed(x + c - 15, Math.min(z, z - h), 30, Math.abs(h), cls) + text(x + c, s > 0 ? z - h - 6 : z - h + 16, val(v)) + text(x + c, s > 0 ? z + 17 : z - 8, name) + (more ? text(x + c, s > 0 ? z + 35 : z - 28, more, "middle", "pp-small") : ""); };
+      return box(x + 10, 10, 158, 56, "pp-frame") + text(x + 18, 27, `${sym("T")} = ${T < 273 ? "−" : "+"}10 °C`, "start") + box(x + 118, 24, 40, 30, "pp-glass") + box(x + 118, 24, 40, 30, "pp-frame") + text(x + 138, 44, "ice") + arrow(x + 72, 50, x + 114, 50, "pp-b") + text(x + 66, 55, "6.00 kJ", "end", "pp-small")
+        + line(x + 10, z, x + 170, z, "pp-line") + col(34, ice, 1, "pp-area", `${D}${sym("S", "sys")}`) + col(88, around, 1, "pp-area-b", `${sym("q", "surr")}/${sym("T")}`) + col(143, total, 10, "pp-block", `${D}${sym("S", "univ")}`, "× 10") + text(x + 90, 226, i ? "melts by itself" : "does not melt by itself");
+    }).join("");
+  },
+};
+/** One mole of an ideal gas at 300 K and 1 bar. V in litres; the two sides of the relation, in J/(K L) and kPa/K; and what a step of 1 L and of 1 K gives. */
+export const MAXWELL = { V: (R * 300) / 100, slope: R / ((R * 300) / 100), dS: R * Math.log(1 + 100 / (R * 300)), dP: (R * 301) / ((R * 300) / 100) - 100 };
+const twoTests: Picture = {
+  entries: ["maxwell-relation"], title: "Measure the easy one", w: 360, h: 236, still: 0,
+  alt: "Left, a gas in a cylinder in a warm bath pushes a piston out a little while heat flows in, and its entropy grows by 0.33. Right, the same gas in a closed vessel is warmed by a flame, and the needle of a gauge climbs by 0.33. An equals sign stands between them.",
+  caption: "Left, one mole of an ideal gas, 24.9 L at 300 K and 1 bar, expands by 1 L at a steady temperature, and finding the gain in entropy takes a careful measurement of heat. Right, the same gas is warmed by 1 K in a rigid vessel, and a pressure gauge is enough. The numbers are equal, since 1 J/L is 1 kPa. This holds for any substance of fixed amount whose only work is expansion or compression; the steps are drawn too large.",
+  draw() {
+    const v = 0.33.toFixed(2), G: Pt = [266, 58], gas = (x: number, y: number, w: number, h: number): string => rect(x, y, w, h, "pp-area") + range(0, 11, 11).map((i) => dot(x + (w * ((i % 4) + 0.35 + 0.3 * (Math.floor(i / 4) % 2))) / 4, y + 9 + 13 * Math.floor(i / 4) + ((i * 5) % 4) - 1, 3, "pp-a pp-full")).join("");
+    return text(82, 18, "hard to measure") + text(278, 18, "easy to measure") + box(8, 50, 150, 96, "pp-water") + path([[8, 40], [8, 146], [158, 146], [158, 40]], "pp-line") + gas(24, 66, 84, 44) + path([[142, 66], [24, 66], [24, 110], [142, 110]], "pp-ground") + box(108, 67, 9, 42) + line(117, 88, 150, 88, "pp-ground") + box(88, 67, 9, 42, "pp-dashed") + arrow(56, 138, 56, 106, "pp-b") + text(66, 135, "heat", "start") + text(104, 62, "+1 L", "middle", "pp-small")
+      + text(182, 100, "=", "middle").replace("<text ", '<text style="font-size:30px" ') + gas(226, 84, 104, 44) + box(226, 84, 104, 44, "pp-frame") + path([[226, 84], [226, 128], [330, 128], [330, 84], [226, 84]], "pp-ground") + line(G[0], 74, G[0], 84, "pp-ground") + dot(...G, 17, "pp-wheel") + line(...G, G[0] - 9, G[1] - 9, "pp-dashed") + arrow(...G, G[0] + 8, G[1] - 10, "pp-b", 6) + `<path d="M278 154C266 146 274 140 278 131C282 140 290 146 278 154z" class="pp-b pp-full"/>` + text(292, 62, "+1 K", "start", "pp-small")
+      + text(83, 170, `steady ${sym("T")}`, "middle", "pp-small") + text(278, 174, `fixed ${sym("V")}`, "middle", "pp-small") + text(83, 196, `${sym("S")} grows by ${v} J/K`) + text(278, 196, `${sym("P")} grows by ${v} kPa`) + text(83, 224, `∂${sym("S")}/∂${sym("V")} = ${v} J/(K L)`) + text(278, 224, `∂${sym("P")}/∂${sym("T")} = ${v} kPa/K`) + text(182, 224, "=");
+  },
+};
+/** Two equal bulbs of one ideal gas at 298.15 K, 32 dots at 4 bar and 8 dots at 1 bar. mu: μ_i − μ_std in kJ/mol at the pressure P in bar. */
+export const BULBS = { go: 0.6, tau: 1.6, loop: 8, left: (t: number): number => 2.5 + 1.5 * Math.exp(-Math.max(0, t - 0.6) / 1.6), mu: (P: number): number => (R * 298.15 * Math.log(P)) / 1000 };
+const bulbs: Picture = {
+  entries: ["chemical-potential", "chemical-potential-ideal-gas"], title: "Gas flows until the potentials are equal", w: 360, h: 236, still: 1.25, loop: BULBS.loop,
+  alt: "Two glass bulbs joined by a tube, the left one with more gas. Molecules pass to the right. Beside each bulb a marker on a scale shows the chemical potential: the left one sinks and the right one rises until both are level.",
+  caption: "The chemical potential μ_i is the Gibbs energy that each further mole of the gas adds, and it is higher where the pressure is higher. So gas flows from the left bulb to the right one until both markers stand level. On the scale, counted from μ_std at 1 bar, twice the pressure always adds the same step. This is an ideal gas at a steady 298 K.",
+  draw(t) {
+    const { go, tau, left, mu } = BULBS, y0 = 190, k = 36, Y = (P: number): number => y0 - k * mu(P), cy = 116, cL = 120, cR = 240, r = 40, seed = (j: number, all: number, c: number): Pt => { const q = (r - 7) * Math.sqrt((j + 0.5) / all), a = 2.4 * j; return [c + q * Math.cos(a) + 1.6 * Math.sin((2 * Math.PI * t * (1 + (j % 3))) / 4 + j), cy + q * Math.sin(a) + 1.6 * Math.cos((2 * Math.PI * t * (1 + (j % 2))) / 4 + 2 * j)]; };
+    const leave = [30, 29, 31, 28, 27, 26, 6, 25, 9, 0, 8, 10], come = [15, 1, 3, 5, 7, 4, 14, 17, 0, 16, 19, 18], stay = range(0, 19, 19).filter((j) => !come.includes(j)), P = [left(t), 5 - left(t)];
+    const walk = (a: Pt, b: Pt, u: number): Pt => { const via: Pt[] = [a, [cL + r - 2, cy], [cR - r + 2, cy], b], q = Math.min(2.999, u * 3), i = Math.floor(q), f = q - i; return [via[i]![0] + (via[i + 1]![0] - via[i]![0]) * f, via[i]![1] + (via[i + 1]![1] - via[i]![1]) * f]; };
+    const molecule = (p: Pt): string => dot(...p, 3, "pp-a pp-full"), scale = (x: number, d: number): string => line(x, y0 + 8, x, Y(4) - 14, "pp-thin") + [1, 2, 4].map((q) => line(x - 4, Y(q), x + 4, Y(q), "pp-line") + text(x + 9 * d, Y(q) + 5, d < 0 ? (q > 1 ? `+${mu(q).toFixed(2)}` : "0") : `${q} bar`, d < 0 ? "end" : "start", "pp-small")).join(""), mark = (x: number, d: number, q: number): string => area([[x, Y(q)], [x - 12 * d, Y(q) - 6], [x - 12 * d, Y(q) + 6]], "pp-b pp-full");
+    return dot(cL, cy, r, "pp-ring") + dot(cR, cy, r, "pp-ring") + `<rect x="${cL + r - 4}" y="${cy - 5}" width="${cR - cL - 2 * r + 8}" height="10" style="fill:#fff"/>` + line(cL + r - 1, cy - 6, cR - r + 1, cy - 6, "pp-ring") + line(cL + r - 1, cy + 6, cR - r + 1, cy + 6, "pp-ring")
+      + range(0, 31, 31).filter((j) => !leave.includes(j)).map((j) => molecule(seed(j, 32, cL))).join("") + stay.map((j) => molecule(seed(j, 20, cR))).join("") + leave.map((j, i) => { const at = go + tau * Math.log(12 / (12 - i - 0.5)), u = Math.min(1, Math.max(0, (t - at) / 0.7 + 0.5)); return molecule(walk(seed(j, 32, cL), seed(come[i]!, 20, cR), u)); }).join("")
+      + scale(54, -1) + scale(306, 1) + mark(54, -1, P[0]!) + mark(306, 1, P[1]!) + text(cL, 178, `${P[0]!.toFixed(1)} bar`) + text(cR, 178, `${P[1]!.toFixed(1)} bar`) + text(12, 22, `${sym("μ", "i")} − ${sym("μ", "std")}, in kJ/mol`, "start") + text(348, 22, `${sym("P", "i")}`, "end") + text(180, 222, t < go ? "not level: gas will flow" : P[0]! - P[1]! > 0.1 ? "from high to low" : "level: no more flow");
+  },
+};
+/** Steady flow through a plug, in the drawing's own units: four times as thin on the right, so four times as fast. */
+export const PLUG = { thin: 4, gap: 14, speed: 14, loop: 3 };
+const plug: Picture = {
+  entries: ["joule-thomson-coefficient"], title: "Colder or warmer behind the plug", w: 360, h: 236, still: 0.6, loop: PLUG.loop,
+  alt: "Two insulated tubes, each with a porous plug in the middle. Gas is dense on the left and thin on the right. In the tube with nitrogen the thermometer behind the plug stands lower than the one before it, and in the tube with helium it stands higher.",
+  caption: "Gas is pushed steadily through a porous plug, no heat gets in or out, and its enthalpy stays the same. In nitrogen at room temperature the pull between the molecules counts for more, so moving apart costs energy and the gas cools; in helium their pushing counts for more, and it warms up. The coefficient μ_JT is the change in temperature for each unit of pressure. The changes are drawn far too large, and an ideal gas would show none.",
+  draw(t) {
+    const { thin, gap, speed } = PLUG, x0 = 12, x1 = 348, a = 164, b = 196;
+    return ["nitrogen", "helium"].map((name, i) => {
+      const y = 62 + i * 114, h = 34, therm = (x: number, top: number): string => box(x - 4, y - 50, 8, 62, "pp-nut") + line(x, y + 12, x, top, "pp-b pp-thick") + dot(x, y + 14, 6, "pp-b pp-full"), rows = [7, 17, 27];
+      return rect(x0, y, a - x0, h, "pp-water") + rect(b, y, x1 - b, h, i ? "pp-area-b" : "pp-area") + rows.map((d, j) => range(0, 13, 13).map((k) => { const x = x0 + 3 + (((k * gap + j * 5 + speed * t) % 196) + 196) % 196; return x < a - 2 ? dot(x, y + d, 2.6, "pp-a pp-full") : ""; }).join("") + range(0, 3, 3).map((k) => { const x = b - 20 + (((k * gap * thin + j * 19 + speed * thin * t) % 224) + 224) % 224; return x > b + 2 && x < x1 - 2 ? dot(x, y + d, 2.6, "pp-a pp-full") : ""; }).join("")).join("")
+        + box(a, y, b - a, h) + range(0, 4, 4).map((k) => line(a + 2 + 6 * k, y + h - 2, a + 8 + 5 * k, y + 2, "pp-thin")).join("") + line(x0, y, x1, y, "pp-ground") + line(x0, y + h, x1, y + h, "pp-ground") + therm(108, y - 26) + therm(252, y - 26 + (i ? -14 : 14)) + line(114, y - 26, 246, y - 26, "pp-thin pp-dash") + text(14, y - 20, name, "start") + text(264, y - 20, i ? "warmer" : "colder", "start") + text(x0 + 2, y + h + 18, `high ${sym("P")}`, "start") + arrow(68, y + h + 13, 118, y + h + 13, "pp-line", 8) + text(180, y + h + 18, "plug", "middle", "pp-small") + text(x1 - 2, y + h + 18, `low ${sym("P")}`, "end");
+    }).join("");
+  },
+};
+
 export const SOLUTIONS: Picture[] = [
   dilute, fizz, leak, realGas, mixing, critical, jars, twoLiquids, pieces, brine, osmosis, phases, hill, tubes, cells,
   route, bonds, drive, valley, brown,
+  pans, syrup, straightUp, cups, bomb, lifting, fanOut, melting, twoTests, bulbs, plug,
 ];

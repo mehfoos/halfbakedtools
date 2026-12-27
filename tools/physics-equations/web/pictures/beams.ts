@@ -274,7 +274,7 @@ function along(pts: P[], s: number): { done: P[]; at: P } {
   return { done, at: pts[pts.length - 1] };
 }
 const resonator: Picture = {
-  entries: ["resonator-stability"], title: "Mirrors that keep the light, and mirrors that lose it", w: 360, h: 236, still: 7.9, loop: 8,
+  entries: ["resonator-stability"], title: "Mirrors that keep the light, and mirrors that lose it", w: 360, h: 236, still: 8, loop: 8,
   alt: "Two pairs of round mirrors with a ray that bounces between them. Between the hollow mirrors it goes to and fro many times and stays near the axis. Between the mirrors that bulge towards each other it moves further out with each bounce and leaves past the edge.",
   caption: "Top: both mirrors are hollow towards the light, with a radius of 1.5 times their distance d. Then g is between 0 and 1, and a ray near the axis stays near it. Bottom: both bulge towards the light, with a radius of 3d. Now g is above 1, and each bounce turns the ray further away until it is lost. Larger mirrors would only delay that.",
   draw(t) {
@@ -433,4 +433,67 @@ const pulse: Picture = {
   },
 };
 
-export const BEAMS: Picture[] = [ratios, shares, straight, leak, contrast, coat, combs, modes, manySlits, colours, twoPaths, waists, fronts, bells, relay, resonator, cone, spaced, ball, plate, halfWave, ellipse, stokes, resonance, fading, pulse];
+// Added 26 December 2026.
+export const OPENING = { a: 60, d: 120, lambda: 30 }; // px
+export const fresnelNumber = ({ a, d, lambda }: { a: number; d: number; lambda: number }): number => (a * a) / (lambda * d);
+export const ringEdge = (k: number, NF: number): number => Math.sqrt(k / NF); // edge of ring k over the radius of the opening
+const zones: Picture = {
+  entries: ["fresnel-number"], title: "How much further from the edge", w: 360, h: 236, still: 0,
+  alt: "Left: a wall with an opening of radius a and a screen at the distance d. The path from the edge of the opening to the middle of the screen is a little longer than the level path from its centre, and the extra piece is marked. Right: three discs, one with four rings in two tints, one in a single tint, and one inside a much larger dashed circle.",
+  caption: "Light from the edge of the opening has further to go to the middle of the screen than light from its centre. N_F counts the extra length (thick) in half wavelengths. Right: the opening as seen from there, tinted in rings. Light from neighbouring rings arrives out of step and partly cancels. N_F is the number of rings that fit into the opening. Far below 1 the opening is only the middle of the first ring (dashed), its light arrives nearly in step, and the pattern is the simple one of a far-away screen. The light has a single wavelength, and this screen is drawn far too close, so that the extra length can be seen.",
+  draw() {
+    const { a, d, lambda } = OPENING, x = 28, y = 100, X = x + d, R = Math.hypot(a, d), ux = -d / R, uy = -a / R, cx = 306, r = 22;
+    const disc = (cy: number, NF: number): string => { const k = Math.floor(NF); return dot(cx, cy, r, "pp-nut") + (k > 1 ? range(k, 1, k - 1).map((i) => dot(cx, cy, r * ringEdge(i, NF), i % 2 ? "pp-block" : "pp-water") + dot(cx, cy, r * ringEdge(i, NF), "pp-line")).join("") : dot(cx, cy, r, "pp-block") + (NF < 1 ? dot(cx, cy, r * ringEdge(1, NF), "pp-dashed") : "")) + text(cx - 51, cy + 5, `${sym("N", "F")} = ${NF}`, "end"); };
+    return line(x, 12, x, y - a, "pp-ground") + line(x, y + a, x, 188, "pp-ground") + line(X, 20, X, 180, "pp-line") + text(x + 8, 20, "wall", "start", "pp-small") + text(X - 7, 176, "screen", "end", "pp-small") + line(x, y, X, y, "pp-a") + line(x, y - a, X, y, "pp-a") + line(x, y - a, X + ux * d, y + uy * d, "pp-b pp-thick") + dot(X, y, 4, "pp-a pp-full")
+      + upright(x - 9, y - a, y) + text(x - 17, y - a / 2 + 5, sym("a")) + line(48, y + 18, 48 + lambda, y + 18, "pp-line") + line(48, y + 13, 48, y + 23, "pp-line") + line(48 + lambda, y + 13, 48 + lambda, y + 23, "pp-line") + text(48 + lambda + 9, y + 23, sym("λ"), "start") + text(x + 24, y - a + 2, "extra length", "start", "pp-small") + span(x, 204, X, 204, "") + text(x + d / 2, 224, sym("d")) + line(172, 12, 172, 228, "pp-thin")
+      + disc(36, 4) + disc(100, 1) + disc(180, 0.25);
+  },
+};
+function upright(x: number, y1: number, y2: number): string { return line(x, y1, x, y2, "pp-line") + line(x - 4, y1, x + 4, y1, "pp-line") + line(x - 4, y2, x + 4, y2, "pp-line"); }
+/** Bessel functions of a whole order, from their integrals. */
+export const besselJ = (l: number, x: number): number => range(0, Math.PI, 48).reduce((s, q, i) => s + ((i % 48 ? 1 : 0.5) * Math.cos(l * q - x * Math.sin(q))) / 48, 0);
+export const besselK = (l: number, x: number): number => range(0, 7, 140).reduce((s, q, i) => s + (i % 140 ? 1 : 0.5) * 0.05 * Math.exp(-x * Math.cosh(q)) * Math.cosh(l * q), 0);
+export const CORES = [{ a: 4.1, modes: [{ l: 0, u: 1.528 }] }, { a: 9.25, modes: [{ l: 0, u: 1.955 }, { l: 1, u: 3.082 }, { l: 2, u: 4.063 }, { l: 0, u: 4.267 }] }]; // radii in μm, and the solutions u for each pattern
+export const LIGHT = { lambda: 1.55, NA: 0.12 };
+export const vNumber = (a: number): number => ((TAU / LIGHT.lambda) * a * LIGHT.NA);
+/** Field of a pattern at r core radii: J inside the core, and K outside, joined at the edge. */
+export const fieldAt = (l: number, u: number, V: number, r: number): number => { const w = Math.sqrt(V * V - u * u); return r <= 1 ? besselJ(l, u * r) : (besselJ(l, u) * besselK(l, w * r)) / besselK(l, w); };
+/** How far u is from fitting the condition at the edge of the core. */
+export const misfit = (l: number, u: number, V: number): number => { const w = Math.sqrt(V * V - u * u); return (u * besselJ(l - 1, u)) / besselJ(l, u) + (w * besselK(Math.abs(l - 1), w)) / besselK(l, w); };
+let spots: string[][] | undefined;
+/** Six tints of one pattern, each over the places brighter than a level, about (0, 0) with a core of radius 20 px. */
+const drawSpots = (): string[][] => (spots ??= CORES.map(({ a, modes }) => modes.map(({ l, u }) => {
+  const V = vNumber(a), rs = range(0, 1.75, 70), I = rs.map((r) => fieldAt(l, u, V, r) ** 2), max = Math.max(...I);
+  return [0.08, 0.2, 0.35, 0.5, 0.65, 0.8, 0.92].map((c) => {
+    const runs: number[][] = []; I.forEach((q, i) => { if (q / max >= c) { if (i && I[i - 1]! / max >= c) runs[runs.length - 1]!.push(i); else runs.push([i]); } });
+    return runs.map((run) => range(0, Math.max(0, 2 * l - 1), Math.max(1, 2 * l - 1)).slice(0, Math.max(1, 2 * l)).map((k) => { const mid = (k * Math.PI) / Math.max(1, l), at = (i: number, s: number): P => { const f = l ? Math.acos(Math.sqrt(Math.min(1, (c * max) / I[i]!))) / l : Math.PI; return [20 * rs[i]! * Math.cos(mid + s * f), 20 * rs[i]! * Math.sin(mid + s * f)]; };
+      const lo = run[0]!, hi = run[run.length - 1]!, ringOf = (i: number): P[] => range(0, TAU, 32).map((q): P => [20 * rs[i]! * Math.cos(q), 20 * rs[i]! * Math.sin(q)]);
+      return l ? area([...run.map((i) => at(i, 1)), ...run.slice().reverse().map((i) => at(i, -1))]) : area(lo ? [...ringOf(hi), ...ringOf(lo).reverse()] : ringOf(hi)); }).join("")).join("");
+  }).join("");
+})));
+const patterns: Picture = {
+  entries: ["fibre-v-number"], title: "A wider core carries more patterns of light", w: 360, h: 232, still: 0,
+  alt: "Two fibres cut across. The narrow core has V equal to 2.0, and below it is one pattern of light, a single spot. The core that is 2.25 times as wide has V equal to 4.5, and below it are four patterns: one spot, two spots, four spots, and a spot with a ring round it. Beside the wider fibre a small ruler marks five wavelengths.",
+  caption: "Two fibres cut across, for the same light and with the same numerical aperture NA, drawn to one scale. The small ruler shows five wavelengths λ_0 of the light in a vacuum at that scale. V is the distance round the edge of the core, counted in these wavelengths, times NA. Below each fibre are the patterns of light that can travel along it. In them the circle is the edge of the core, drawn at one size for both fibres, and the brightest places are darkest. With V = 2.0 there is only one. The core that is 2.25 times as wide carries four. Patterns that differ only by a turn or by the direction of the electric field count as one. The core is round and has one refractive index, a little higher than that of the pale cladding round it, of which only the inner part is drawn.",
+  draw() {
+    const cxs = [54, 232], cy = 52, k = 4, at = [[54], [144, 202, 260, 318]], y = 178;
+    return cxs.map((cx, i) => { const r = CORES[i]!.a * k, L = LIGHT.lambda * k; return dot(cx, cy, 44, "pp-glass") + dot(cx, cy, 44, "pp-thin") + dot(cx, cy, r, "pp-block") + line(cx, cy, cx + r, cy, "pp-line") + (i ? text(cx + r / 2, cy - 6, sym("a")) : text(cx + r + 9, cy + 5, sym("a"))) + (i ? line(cx + 60, cy, cx + 60 + 5 * L, cy, "pp-line") + range(0, 5, 5).map((j) => line(cx + 60 + j * L, cy - 6, cx + 60 + j * L, cy, "pp-line")).join("") + text(cx + 60 + 2.5 * L, cy + 18, `5${sym("λ", "0")}`) : "") + text(cx, 118, `${sym("V")} = ${vNumber(CORES[i]!.a).toFixed(1)}`); }).join("")
+      + at.map((xs, i) => xs.map((x, j) => `<g transform="translate(${x} ${y})">${drawSpots()[i]![j]!}</g>` + dot(x, y, 20, "pp-line")).join("")).join("") + line(108, 12, 108, 222, "pp-thin") + text(54, 224, "one pattern", "middle", "pp-small") + text(232, 224, "four patterns", "middle", "pp-small");
+  },
+};
+export const PARTS = { S1: 0.2, S2: 0.6, S3: 0.3, az: 20 * DEG, el: 20 * DEG }; // parts of S₀, and the direction from which the sphere is seen
+export const polarised = Math.hypot(PARTS.S1, PARTS.S2, PARTS.S3);
+const inside: Picture = {
+  entries: ["polarisation-degree"], title: "One arrow inside a sphere", w: 360, h: 236, still: 0,
+  alt: "A sphere with three axes for the Stokes parameters S1, S2 and S3 through its centre. A thick arrow from the centre ends inside the sphere. Dotted lines lead from its tip to the plane of the first two axes and on to those axes.",
+  caption: "Take the Stokes parameters S₁, S₂ and S₃ as the three parts of one arrow. Its length is the intensity of the polarised part of the light. The sphere has the radius S₀, the whole intensity. The degree of polarisation p says how far the arrow reaches towards the sphere: all the way for fully polarised light, not at all for unpolarised light. Here the parts are 0.2, 0.6 and 0.3 of S₀, so p is 0.7. The arrow looks shorter because it is seen at a slant. The unpolarised part of the light adds to S₀ only.",
+  draw() {
+    const cx = 160, cy = 122, R = 92, { S1, S2, S3, az, el } = PARTS, at = (a: number, b: number, c: number): P => [cx + R * (b * Math.cos(az) - a * Math.sin(az)), cy + R * ((a * Math.cos(az) + b * Math.sin(az)) * Math.sin(el) - c * Math.cos(el))];
+    const o = at(0, 0, 0), t = at(S1, S2, S3), f = at(S1, S2, 0), dots = (p: P, q: P): string => path([p, q], "pp-b pp-dots"), rim: P = [cx - R * Math.cos(35 * DEG), cy - R * Math.sin(35 * DEG)];
+    return dot(cx, cy, R, "pp-glass") + dot(cx, cy, R, "pp-line") + path(range(0, TAU, 72).map((q) => at(Math.cos(q), Math.sin(q), 0)), "pp-dashed") + [at(1, 0, 0), at(0, 1, 0), at(0, 0, 1)].map((e) => arrow(...o, ...e, "pp-line", 8)).join("") + dots(t, f) + dots(f, at(S1, 0, 0)) + dots(f, at(0, S2, 0)) + dots(t, at(0, 0, S3)) + arrow(...o, ...t, "pp-a pp-thick", 12) + dot(...o, 4, "pp-line pp-full")
+      + text(at(1, 0, 0)[0] - 13, at(1, 0, 0)[1] + 4, sym("S", "1"), "middle", "pp-on") + text(at(0, 1, 0)[0] + 18, at(0, 1, 0)[1] + 9, sym("S", "2"), "middle", "pp-on") + text(at(0, 0, 1)[0] + 14, at(0, 0, 1)[1] + 20, sym("S", "3"), "middle", "pp-on") + text(t[0] + 6, t[1] - 9, `${sym("p")}${sym("S", "0")}`, "middle", "pp-on") + line(...o, ...rim, "pp-thin") + text(cx - 34, cy - 36, sym("S", "0"), "middle", "pp-on")
+      + text(264, 32, `on the sphere: ${sym("p")} = 1`, "middle", "pp-small") + text(292, 206, "at the centre:", "middle", "pp-small") + text(292, 223, `${sym("p")} = 0`, "middle", "pp-small");
+  },
+};
+
+export const BEAMS: Picture[] = [ratios, shares, straight, leak, contrast, coat, combs, modes, manySlits, colours, twoPaths, waists, fronts, bells, relay, resonator, cone, spaced, ball, plate, halfWave, ellipse, stokes, resonance, fading, pulse, zones, patterns, inside];

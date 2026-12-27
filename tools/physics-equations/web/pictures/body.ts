@@ -382,4 +382,54 @@ const sweat: Picture = {
   },
 };
 
-export const BODY: Picture[] = [beat, output, pulses, difference, standing, narrower, branching, profile, balls, walls, capillary, starling, kidney, bands, clearance, spiro, breaths, moist, sac, bags, series, fick, bubbles, meal, sweat];
+// Added 26 December 2026.
+export const SKULL = [{ MAP: 90, ICP: 10 }, { MAP: 90, ICP: 30 }].map((s) => ({ ...s, CPP: s.MAP - s.ICP }));
+const skull: Picture = {
+  entries: ["cerebral-perfusion-pressure"], title: "What is left to push blood through the brain", w: 360, h: 226, still: 0,
+  alt: "Left: a closed box, the skull. A blood vessel enters from below, splits into thin branches and leaves again, with arrows pressing on it. Right: two columns 90 high. In the first the lower 10 are ICP and 80 are left as CPP. In the second ICP is 30 and 60 are left.",
+  caption: "The arteries push blood into the head with their average pressure, MAP. The skull is a closed box, and the pressure inside it, ICP, presses on the vessels and works against the inflow. What is left to drive the blood is the difference, CPP. In this example the pressure in the skull rises from 10 to 30 mmHg while MAP stays at 90, so CPP falls from 80 to 60 mmHg.",
+  draw() {
+    const way = (y: number): Pt[] => [[46, 138], [46, y + 12], [58, y], [118, y], [130, y + 12], [130, 138]];
+    let s = `<rect x="12" y="26" width="152" height="124" rx="34" class="pp-block"/><rect x="19" y="33" width="138" height="110" rx="28" class="pp-nut"/>` + text(88, 18, "skull");
+    for (const y of [66, 88, 110]) s += path(way(y), "pp-b");
+    s += arrow(46, 196, 46, 138, "pp-b pp-thick", 11) + arrow(130, 138, 130, 196, "pp-b", 9) + text(38, 190, "MAP", "end") + text(88, 214, "blood in and out", "middle", "pp-small");
+    for (const x of [72, 104]) s += arrow(x, 43, x, 62, "pp-a", 7) + arrow(x, 135, x, 114, "pp-a", 7);
+    for (const y of [94, 116]) s += arrow(24, y, 42, y, "pp-a", 7) + arrow(152, y, 134, y, "pp-a", 7);
+    s += text(88, 54, "ICP", "middle", "pp-on");
+    const g = 186, k = 1.6;
+    SKULL.forEach(({ MAP, ICP, CPP }, i) => { const x = 216 + 74 * i; s += framed(x, g - k * MAP, 62, k * CPP, "pp-area-b") + framed(x, g - k * ICP, 62, k * ICP, "pp-area") + text(x + 31, g - k * (ICP + CPP / 2) - 4, "CPP") + text(x + 31, g - k * (ICP + CPP / 2) + 14, String(CPP)) + text(x + 31, g - (k * ICP) / 2 + 5, `ICP ${ICP}`, "middle", "pp-small"); });
+    return s + line(206, g - k * 90, 356, g - k * 90, "pp-line pp-dash") + text(282, g - k * 90 - 9, "MAP 90") + small(282, 214, "pressures in mmHg");
+  },
+};
+const pipe = (x1: number, y1: number, x2: number, y2: number, w: number, cls: string): string => { const L = Math.hypot(x2 - x1, y2 - y1), a = ((y1 - y2) / L) * (w / 2), b = ((x2 - x1) / L) * (w / 2); return area([[x1 + a, y1 + b], [x2 + a, y2 + b], [x2 - a, y2 - b], [x1 - a, y1 - b]], cls) + dot(x2, y2, w / 2, cls); };
+const deadAir: Picture = {
+  entries: ["total-dead-space"], title: "Air that never meets the blood", w: 360, h: 236, still: 0,
+  alt: "A windpipe branches twice into four tubes, each ending in a round air sac. All tubes are tinted. Blood flows past three of the sacs. The vessel of the fourth is closed and empty, and that sac has a second tint.",
+  caption: "The air that fills the tubes never reaches an air sac, so it exchanges no gas: this is the anatomical dead space V_anat. A sac that no blood flows past exchanges none either: this is the alveolar dead space V_alv. In healthy lungs nearly every sac works, so V_alv is close to zero. Tubes of breathing equipment do not count, and the sketch is not to scale: a real lung has far more branches and sacs.",
+  draw() {
+    const xs = [36, 94, 152, 210], tubes: [number, number, number, number, number][] = [[123, 8, 123, 54, 18], [123, 54, 65, 88, 14], [123, 54, 181, 88, 14], ...xs.map((x, i): [number, number, number, number, number] => [i < 2 ? 65 : 181, 88, x, 128, 10])];
+    let s = tubes.map(([a, b, c, d, w]) => pipe(a, b, c, d, w + 3, "pp-dark")).join("");
+    xs.forEach((x, i) => {
+      s += dot(x, 146, 22, "pp-nut") + (i === 3 ? dot(x, 146, 22, "pp-area-b") : "") + rect(x - 26, 173, 52, 14, i === 3 ? "pp-nut" : "pp-area") + line(x - 26, 173, x + 26, 173, "pp-line") + line(x - 26, 187, x + 26, 187, "pp-line");
+      s += i === 3 ? line(x - 26, 168, x - 26, 192, "pp-ground") : [-18, -6, 6, 18].map((d) => dot(x + d, 180, 3.5, "pp-b pp-full")).join("");
+    });
+    s += tubes.map(([a, b, c, d, w]) => pipe(a, b, c, d, w, "pp-water")).join("");
+    return s + text(146, 28, `${sym("V", "anat")}: air in the tubes`, "start") + text(242, 138, `${sym("V", "alv")}: air in a`, "start") + text(242, 156, "sac without", "start") + text(242, 174, "blood flow", "start") + small(94, 207, "blood flows past these sacs") + text(180, 229, `${sym("V", "D")} = ${sym("V", "anat")} + ${sym("V", "alv")}`);
+  },
+};
+export const EFFORT = [5, 10].map((P) => ({ P, V: 500, W: P * 98.0665 * 500e-6 })); // cmH₂O, mL and joules
+const effort: Picture = {
+  entries: ["work-of-breathing"], title: "Pressure times volume is work", w: 360, h: 226, still: 0,
+  alt: "Left: a piston of area A pushed by a force F moves a distance d and drives air through a tube into a balloon. Right: a graph of pressure against volume with two rectangles of the same width, one 5 high marked 0.25 joules and one 10 high marked 0.5 joules.",
+  caption: "Here a piston stands in for the breathing muscles. Its force F is the pressure times its area A, and A times the distance d is the volume moved, so force times distance is P times V: the area of the rectangle. If stiff lungs or narrow airways need twice the pressure for the same breath, the work is the whole dashed rectangle, twice as large. This is for one breath, with the pressure taken as constant, and the numbers are only an example.",
+  draw() {
+    const y = 70, gx = 226, g = 172, k = 11, W = 112;
+    let s = rect(36, y - 24, 46, 48, "pp-area") + rect(82, y - 24, 22, 48, "pp-water") + path([[28, y - 24], [104, y - 24], [104, y - 5], [118, y - 5]], "pp-ground") + path([[28, y + 24], [104, y + 24], [104, y + 5], [118, y + 5]], "pp-ground") + dot(140, y, 23, "pp-water") + dot(140, y, 23, "pp-line") + rect(101, y - 4, 20, 8, "pp-water");
+    s += line(36, y - 24, 36, y + 24, "pp-thin pp-dash") + rect(80, y - 23, 7, 46, "pp-nut") + arrow(44, y, 79, y, "pp-b") + text(56, y - 8, sym("F")) + span(36, y + 34, 82, y + 34, sym("d")) + text(142, y + 5, "lung") + text(84, y - 34, `piston of area ${sym("A")}`);
+    s += text(12, 152, `${sym("F")} = ${P}${sym("A")}`, "start") + text(12, 174, `${sym("V")} = ${sym("A")}${sym("d")}`, "start") + text(12, 196, `${sym("W")} = ${sym("F")}${sym("d")} = ${P}${sym("V")}`, "start");
+    s += rect(gx, g - 10 * k, W, 5 * k, "pp-area-b") + rect(gx, g - 5 * k, W, 5 * k, "pp-area") + path([[gx, g - 10 * k], [gx + W, g - 10 * k], [gx + W, g]], "pp-b pp-dash") + path([[gx, g - 5 * k], [gx + W, g - 5 * k]], "pp-a") + axes(gx, g, 130, 134, "", P) + text(gx + 8, g - 10 * k - 12, "cmH₂O", "start", "pp-small");
+    return s + text(gx - 6, g - 5 * k + 5, "5", "end") + text(gx - 6, g - 10 * k + 5, "10", "end") + text(gx + W - 6, g + 18, "500 mL") + text(gx + 20, g + 18, sym("V")) + text(gx + W / 2, g - 22, `${sym("W")} ≈ 0.25 J`) + text(gx + W / 2, g - 88, "stiff or narrow:", "middle", "pp-small") + text(gx + W / 2, g - 68, `${sym("W")} ≈ 0.5 J`);
+  },
+};
+
+export const BODY: Picture[] = [beat, output, pulses, difference, standing, narrower, branching, profile, balls, walls, capillary, starling, kidney, bands, clearance, spiro, breaths, moist, sac, bags, series, fick, bubbles, meal, sweat, skull, deadAir, effort];

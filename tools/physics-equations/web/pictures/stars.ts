@@ -288,7 +288,7 @@ export function shrinking(t: number): { R: number; Omega: number; K: number } {
   return { R, Omega, K: -Omega / 2 };
 }
 const contracting: Picture = {
-  entries: ["virial-theorem-star", "gravitational-energy-uniform-sphere", "kelvin-helmholtz-time"], title: "A star that shrinks gets hotter", w: 360, h: 236, still: 5, loop: 6,
+  entries: ["virial-theorem-star", "gravitational-energy-uniform-sphere", "kelvin-helmholtz-time"], title: "A star that shrinks gets hotter", w: 360, h: 236, still: 6, loop: 6,
   alt: "A star shrinks slowly. Its gravitational energy, a bar below zero, grows downwards. Its kinetic energy, a bar above zero, is always half as long and grows too. The total energy sinks.",
   caption: "As the star slowly shrinks, its gravitational energy Ω sinks further below zero. Half of the energy set free becomes kinetic energy K, so the gas gets hotter. The other half leaves as light. That could keep the Sun shining for only about 30 million years. At each moment the star is almost in balance, and its particles are far slower than light.",
   draw(t) {
@@ -454,7 +454,112 @@ const dwarfs: Picture = {
   },
 };
 
+// Added 26 December 2026.
+/** A model star of even density whose reactions fill the inner quarter of the radius evenly: L as a share of the whole, at r/R. */
+export const CORE_SHARE = 0.25;
+export const powerInside = (x: number): number => Math.min(1, (x / CORE_SHARE) ** 3);
+const growing: Picture = {
+  entries: ["luminosity-equation-star"], title: "Power is gathered in the core and passed on", w: 360, h: 240, still: 0,
+  alt: "Above, a slice of a star from the centre to the surface. A band for the outward power widens inside the shaded core and keeps its width from there on. A thin shell in the core is marked r and d r. Below, the graph of L against r rises steeply through the core and is then level.",
+  caption: "The band shows L, the power that flows outwards through the sphere of radius r. Each thin shell with reactions adds 4πr²ρε for each metre of its thickness dr, so L grows through the core and then stays the same up to the surface, where it leaves as light. In this simple model the density ρ and the heat release ε are even and the reactions stop at a quarter of the radius R; in a real star both fall off smoothly. No layer is heating up or cooling down.",
+  draw() {
+    const x0 = 38, y0 = 66, R = 280, a = 11 * DEG, core = CORE_SHARE * R, gy = 210, H = 62, half = (r: number): number => 6.5 * powerInside(r / R), wedge = (r: number): [number, number][] => [[x0, y0], ...range(-a, a, 16).map((u): [number, number] => [x0 + r * Math.cos(u), y0 - r * Math.sin(u)])], shell = (r: number): string => arc(x0, y0, r, -a, a, "pp-line");
+    let s = area(wedge(R), "pp-water") + area(wedge(core), "pp-area-b") + arc(x0, y0, R, -a, a, "pp-ground") + line(x0, y0, x0 + R * Math.cos(a), y0 - R * Math.sin(a), "pp-thin") + line(x0, y0, x0 + R * Math.cos(a), y0 + R * Math.sin(a), "pp-thin");
+    s += `<polygon points="${[...range(0, R + 6, 100).map((r): [number, number] => [x0 + r, y0 - half(r)]), [x0 + R + 6, y0 - 13], [x0 + R + 26, y0], [x0 + R + 6, y0 + 13], ...range(R + 6, 0, 100).map((r): [number, number] => [x0 + r, y0 + half(r)])].map(([x, y]) => `${x!.toFixed(1)},${y!.toFixed(1)}`).join(" ")}" class="pp-a pp-head"/>` + shell(48) + shell(57);
+    s += span(x0, 94, x0 + 48, 94, "") + text(x0 + 24, 110, sym("r")) + line(x0 + 48, 76, x0 + 48, 94, "pp-thin pp-dots") + line(x0 + 57, 78, x0 + 57, 99, "pp-thin pp-dots") + text(x0 + 58, 114, `d${sym("r")}`) + small(20, 28, "reactions here", "start") + line(x0 + 30, 34, x0 + 38, y0 - 5, "pp-thin") + small(x0 + R - 14, 128, "surface", "end") + text(x0 + 176, y0 - 15, sym("L"));
+    s += axes(x0, gy, 304, 84, sym("r"), sym("L")) + path([...range(0, core, 40), R].map((r): [number, number] => [x0 + r, gy - H * powerInside(r / R)]), "pp-a") + line(x0 + core, y0 + 16, x0 + core, gy, "pp-thin pp-dash") + line(x0 + R, gy, x0 + R, gy - H, "pp-thin pp-dash");
+    return s + small(x0 + core, gy + 17, `¼${sym("R")}`) + small(x0 + R - 10, gy + 17, sym("R")) + small(x0 + 178, gy - H + 19, "the luminosity of the star");
+  },
+};
+/** Thermal light: the pressure as a share of the energy density, and the factor for both at twice the temperature. */
+export const HOTBOX = { U: 96, share: 1 / 3, twice: 2 ** 4 };
+const boxed: Picture = {
+  entries: ["radiation-energy-density", "radiation-pressure-thermal"], title: "A hot box full of light", w: 360, h: 216, still: 0,
+  alt: "A closed box at the temperature T. Inside, wavy arrows run left and right, others up and down, and rings with dots and crosses stand for light towards and away from the reader. Arrows press on the right wall. Two bars show that the pressure is a third of the energy density.",
+  caption: "Light in thermal equilibrium at the temperature T fills a hot closed space. Its energy in each cubic metre, U, depends only on T: twice as hot means sixteen times as much. Light carries momentum, so it presses on the walls with the pressure P_rad. Picture it as three equal parts that fly along the three directions of space: only one part presses on any one pair of walls, so P_rad is a third of U.",
+  draw() {
+    const x = 12, y = 30, w = 168, h = 148, wave = (cx: number, cy: number, up: boolean, cls: string): string => { const q = (u: number, v: number): [number, number] => (up ? [cx + v, cy + u] : [cx + u, cy + v]); return path(range(-13, 13, 40).map((u) => q(u, 3.5 * Math.sin((u * Math.PI) / 6.5))), cls) + arrow(...q(12, 0), ...q(21, 0), cls, 8) + arrow(...q(-12, 0), ...q(-21, 0), cls, 8); };
+    let s = box(x - 6, y - 6, w + 12, h + 12) + box(x, y, w, h, "pp-nut") + text(x + w / 2, 17, `hot walls, ${sym("T")}`);
+    for (const [p, q] of [[36, 24], [84, 62], [36, 100], [98, 134]] as const) s += wave(x + p, y + q, false, "pp-b");
+    for (const [p, q] of [[88, 28], [22, 62], [82, 98], [128, 74]] as const) s += wave(x + p, y + q, true, "pp-a");
+    [[120, 22], [50, 48], [56, 124], [112, 112]].forEach(([p, q], i) => { const X = x + p!, Y = y + q!; s += dot(X, Y, 7, "pp-c") + (i % 2 ? line(X - 4, Y - 4, X + 4, Y + 4, "pp-c") + line(X - 4, Y + 4, X + 4, Y - 4, "pp-c") : dot(X, Y, 2, "pp-c pp-full")); });
+    for (const q of [22, 50, 98, 126]) s += arrow(x + w - 22, y + q, x + w, y + q, "pp-b", 8);
+    s += text(194, y + h / 2 + 5, sym("P", "rad"), "start");
+    const bx = 246, U = HOTBOX.U;
+    s += text(bx, 46, sym("U"), "start") + box(bx, 54, U, 16, "pp-area") + box(bx, 54, U, 16, "pp-frame") + line(bx + U / 3, 54, bx + U / 3, 70, "pp-line") + line(bx + (2 * U) / 3, 54, bx + (2 * U) / 3, 70, "pp-line");
+    s += text(bx, 126, `${sym("P", "rad")} = ⅓${sym("U")}`, "start") + box(bx, 134, U * HOTBOX.share, 16, "pp-area-b") + box(bx, 134, U * HOTBOX.share, 16, "pp-frame");
+    return s + text(180, 207, `at twice ${sym("T")}: both ${HOTBOX.twice} times as large`);
+  },
+};
+/** Two layers of gas that pass the same power: how strongly each blocks light, and how far T falls across it. */
+export const BLOCKING = [{ block: 1, fall: 24, step: 26, dots: 10 }, { block: 2, fall: 48, step: 13, dots: 20 }];
+const steeper: Picture = {
+  entries: ["radiative-temperature-gradient"], title: "More blocking needs a steeper fall", w: 360, h: 236, still: 0,
+  alt: "Two kinds of gas, drawn one above the other, with the same power L passing to the right. The lower one has twice as many dots, and light zigzags through it in steps half as long. Beside them, the temperature falls twice as steeply in the lower gas.",
+  caption: "The drawing compares two kinds of gas at the same place in a star: the same power L passes through both, at the same distance r from the centre and the same temperature T, from the deeper side on the left to the outer side on the right. The lower gas blocks light twice as strongly, through its density ρ or its opacity κ_R, so light goes only half as far between two collisions, and T must fall twice as steeply. The steps of the light are drawn enormously too long. Light alone carries the energy here: if the fall gets too steep, the gas begins to churn, and the formula no longer holds.",
+  draw() {
+    let s = "";
+    BLOCKING.forEach(({ block, fall, step, dots }, i) => {
+      const x = 12, y = 26 + i * 112, w = 160, h = 72, rnd = chance(5 + i), gx = 240, gy = y + h;
+      s += box(x, y, w, h, "pp-water") + small(x, y - 8, i ? "blocks twice as strongly" : "clear gas", "start");
+      for (let k = 0; k < dots; k++) { const c = i ? 7 : 5, r = Math.floor(k / c); s += dot(x + (w * ((k % c) + 0.2 + 0.6 * rnd())) / c, y + (h * (r + 0.2 + 0.6 * rnd())) / (i ? 3 : 2), 2.6, "pp-thin pp-full"); }
+      const pts: [number, number][] = [[x, y + h / 2]];
+      for (let k = 0; k < 400 && pts.at(-1)![0] < x + w; k++) { const [p, q] = pts.at(-1)!, a = 2 * Math.PI * rnd(), b: [number, number] = [p + step * Math.cos(a), q + step * Math.sin(a)]; if (b[0] > Math.max(x, p - (i ? 5 : 8)) && Math.abs(b[1] - y - h / 2) < h / 2 && b[1] > y + 6 && b[1] < y + h - 6) pts.push(b); }
+      const [e, g] = pts.slice(-2) as [[number, number], [number, number]]; pts[pts.length - 1] = [x + w, e[1] + ((g[1] - e[1]) * (x + w - e[0])) / (g[0] - e[0])];
+      s += path(pts, "pp-b") + arrow(x + w + 4, y + h / 2, x + w + 38, y + h / 2, "pp-a pp-thick", 12) + text(x + w + 18, y + h / 2 - 11, sym("L"));
+      s += axes(gx, gy, 112, 82, sym("r"), sym("T")) + line(gx, gy - 64, gx + 96, gy - 64 + fall, "pp-a") + line(gx, gy - 64, gx + 96, gy - 64, "pp-thin pp-dash") + span(gx + 96, gy - 64, gx + 96, gy - 64 + fall, "") + small(gx + 6, gy - 6, block > 1 ? "2 × the fall" : "the fall", "start");
+    });
+    return s + small(12, 226, "deeper", "start") + small(172, 226, "further out", "end");
+  },
+};
+/** The tube that one nucleus sweeps in a second, and the targets whose centres lie in it, for the densities n₂ and 2n₂. */
+export const TUBE = { len: 116, r: 17, w: 160, h: 112, hits: [3, 6] };
+export function struck(k: number): { x: number; y: number; hit: boolean }[] {
+  const rnd = chance(k * 7 + 2), { len, r, w, h, hits } = TUBE, inside = hits[k]!, all = Math.round((inside * w * h) / (2 * r * len)), out: { x: number; y: number; hit: boolean }[] = [];
+  for (let i = 0, tries = 0; i < all && tries < 9000; tries++) {
+    const hit = i < inside, x = hit ? 48 + (len - 44) * ((i + 0.3 + 0.4 * rnd()) / inside) : 7 + (w - 14) * rnd(), y = hit ? h / 2 + (r - 7) * (i % 2 ? 1 : -1) * (0.4 + 0.6 * rnd()) : 7 + (h - 14) * rnd();
+    if (!hit && Math.abs(y - h / 2) < r + 7 && x < len + 40) continue;
+    if (out.every((o) => Math.hypot(o.x - x, o.y - y) > 13)) { out.push({ x, y, hit }); i++; }
+  }
+  return out;
+}
+const tube: Picture = {
+  entries: ["nuclear-reaction-rate-density"], title: "Count the targets in the tube", w: 360, h: 222, still: 0,
+  alt: "Two panels. In each, a nucleus with an arrow v enters a tube with the end face sigma. Open dots, the targets, are scattered around. In the left panel three lie inside the tube and are ringed. In the right one, with twice as many targets, six are ringed.",
+  caption: "In one second, a nucleus of the first kind that moves at the speed v relative to the nuclei of the second kind hits every one of them whose centre lies in a tube of cross-section σ and length v × 1 s. Their number is n_2 times σv, so twice the density n_2 gives twice the hits. With n_1 such nuclei in each cubic metre, the rate r_12 is n_1 times n_2 times the average of σv over all pairs, the k with a bar. The two kinds are different, and the tube is drawn enormously too wide.",
+  draw() {
+    const { len, r, w, h } = TUBE, y = 30;
+    return [0, 1].map((k) => {
+      const x = 10 + k * 180, cy = y + h / 2, a = x + 16, b = a + len, face = (cx: number, cls: string): string => area(range(0, 2 * Math.PI, 30).map((u): [number, number] => [cx + 6 * Math.cos(u), cy + r * Math.sin(u)]), cls);
+      let s = box(x, y, w, h, "pp-frame") + area([[a, cy - r], [b, cy - r], [b, cy + r], [a, cy + r]]) + line(a, cy - r, b, cy - r, "pp-a") + line(a, cy + r, b, cy + r, "pp-a") + face(b, "pp-area-b") + path(range(0, 2 * Math.PI, 30).map((u): [number, number] => [b + 6 * Math.cos(u), cy + r * Math.sin(u)]), "pp-b");
+      for (const o of struck(k)) s += dot(x + o.x, y + o.y, 3.4, "pp-wheel") + (o.hit ? dot(x + o.x, y + o.y, 6.6, "pp-b") : "");
+      s += dot(a, cy, 5.5, "pp-a pp-full") + arrow(a + 6, cy, a + 27, cy, "pp-a", 8) + text(b + 17, cy + 5, sym("σ"), "middle", "pp-on") + text(x + w / 2, 19, k ? `density 2${sym("n", "2")}` : `density ${sym("n", "2")}`) + span(a, y + h + 12, b, y + h + 12, "") + text((a + b) / 2, y + h + 31, `${sym("v")} × 1 s`);
+      return s + text(x + w / 2, 208, k ? "6 hits in one second" : "3 hits in one second");
+    }).join("");
+  },
+};
+/** Power of the temperature in a fusion rate, and the rate itself up to a factor, for a Gamow energy and a temperature in keV. */
+export const power = (EG: number, kT: number): number => Math.cbrt(EG / (4 * kT)) - 2 / 3;
+export const fusionRate = (EG: number, kT: number): number => kT ** (-2 / 3) * Math.exp(-3 * Math.cbrt(EG / (4 * kT)));
+/** Gamow energies in keV by the source's rule Z₁²Z₂²A × 979 keV (record gamow-energy): two protons, and a proton with nitrogen-14. */
+export const HEATED = { kT: (BOLTZMANN * 1.5e7) / 1.602176634e-16, up: 1.1, pairs: [979 / 2, (49 * 14 * 979) / 15] };
+const touchy: Picture = {
+  entries: ["fusion-temperature-exponent"], title: "Ten per cent hotter", w: 360, h: 236, still: 0,
+  alt: "Two pairs of bars. For two protons, the rate at a temperature ten per cent higher is 1.4 times as high. For a proton and a nitrogen nucleus it is 6.4 times as high.",
+  caption: "Each first bar is the rate of one reaction at 15 million kelvin, set to 1. The second bar is its rate in gas that is 10% hotter. Nitrogen-14 has seven times the charge of a proton and is much heavier, so the Gamow energy E_G is about 90 times as large, the power n is about 20 instead of 4, and the rate grows far more. The gas is in thermal equilibrium, neither reaction has a resonance, and n itself falls slowly as the gas gets hotter.",
+  draw() {
+    const gy = 196, u = 20, { kT, up, pairs } = HEATED;
+    let s = line(14, gy, 346, gy, "pp-line");
+    pairs.forEach((EG, i) => {
+      const x = 32 + i * 176, k = fusionRate(EG, kT * up) / fusionRate(EG, kT), bar = (p: number, v: number, cls: string): string => box(p, gy - u * v, 44, u * v, cls) + box(p, gy - u * v, 44, u * v, "pp-frame");
+      s += bar(x, 1, "pp-area") + bar(x + 74, k, "pp-area-b") + text(x + 22, gy - u - 8, "1") + text(x + 96, gy - u * k - 8, `× ${k.toFixed(1)}`) + small(x + 22, gy + 18, "15 million K") + small(x + 96, gy + 34, "10% hotter") + text(x - 18, 18, i ? "proton and nitrogen" : "two protons", "start") + text(x - 18, 40, `${sym("n")} ≈ ${power(EG, kT) > 10 ? Math.round(power(EG, kT)) : power(EG, kT).toFixed(1)}`, "start");
+    });
+    return s;
+  },
+};
+
 export const STARS: Picture[] = [
   spreading, output, steps, modulus, colours, parallax, orbiting, noise, twoWays, slices, haze, transfer, ionisation, tanks,
   layer, onion, mix, contracting, drunk, diffusion, pushed, rising, hill, window, profiles, seats, dwarfs,
+  growing, boxed, steeper, tube, touchy,
 ];

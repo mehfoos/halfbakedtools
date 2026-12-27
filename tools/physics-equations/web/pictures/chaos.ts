@@ -195,7 +195,7 @@ export const logistic = (r: number, x: number): number => r * x * (1 - x);
 export const steady = (r: number): number => (r - 1) / r;
 const webs = once(() => MAPS.map((r, k) => { let x = MAP_START[k]!; const p: Pt[] = [[x, 0]]; for (let i = 0; i < 10; i++) { const y = logistic(r, x); p.push([x, y], [y, y]); x = y; } return p; }));
 const cobweb: Picture = {
-  entries: ["logistic-map", "logistic-map-steady-value", "map-error-step"], title: "Each result goes back in", w: 360, h: 228, still: 7.9, loop: 8,
+  entries: ["logistic-map", "logistic-map-steady-value", "map-error-step"], title: "Each result goes back in", w: 360, h: 228, still: 8, loop: 8,
   alt: "Two graphs of the next value against the value now. A zigzag line runs between the hump-shaped curve and the slanted line on which both values are equal. On the left it closes in on the point where they cross. On the right it ends in a square round that point.",
   caption: "From a value x go up to the curve to find the next value, then across to the slanted line, where it becomes the new x. The growth number r (μ on the page of the steady value) is 2.8 on the left and 3.2 on the right. At the crossing x* nothing changes any more. On the left the slope of the curve there is −0.8, so each step makes the error smaller. On the right it is −1.2: the error grows until the value jumps to and fro between two numbers.",
   draw(t) {
@@ -442,4 +442,199 @@ const lobes: Picture = {
   },
 };
 
-export const CHAOS: Picture[] = [forks, portraits, hopf, vanDerPol, duffing, pendulums, lorenzTwins, rolls, cobweb, doubling, counting, kuramoto, solitons, street, adjust, hidden, rossbyWaves, pumping, inertial, crystal, whirls, packet, lobes];
+// Added 26 December 2026.
+export const rollLimit = (sigma: number, beta: number): number => (sigma * (sigma + beta + 3)) / (sigma - beta - 1);
+export const NUDGED = { rho: [20, 28], off: 2, T: 30, dt: 0.0005 };
+/** x of the Lorenz equations after a small push away from the steady roll. */
+export const nudged = once(() => NUDGED.rho.map((rho) => { const { x, y, z } = steadyRoll(rho), o = NUDGED.off; return follow(([a, b, c]) => [LORENZ.sigma * (b! - a!), a! * (rho - c!) - b!, a! * b! - LORENZ.beta * c!], [x + o, y + o, z], NUDGED.dt, NUDGED.T / NUDGED.dt).map((v) => v[0]!); }));
+const steadyOrNot: Picture = {
+  entries: ["lorenz-steady-rolls-limit"], title: "A steady roll that recovers, and one that does not", w: 360, h: 240, still: 0,
+  alt: "Two graphs of the rolling x against time. In the upper one, below the limit, small swings about a steady level die away. In the lower one, above the limit, the swings grow until x jumps to negative values, and then it flips between two levels at irregular times.",
+  caption: "x is the strength of the rolling, and its sign tells which way the rolls turn. Both runs start with the same small push away from a steady roll (dashed). When the heating ρ is below the limit ρ_H, the swings after a small enough push die away; above it they grow, the rolls turn over again and again, and no steady rolling is stable. The limit is 24.74 for σ = 10 and β = 8/3; there is such a limit only if σ is larger than β + 1.",
+  draw() {
+    const x0 = 44, u = 9.9, v = 3.2;
+    return NUDGED.rho.map((rho, i) => {
+      const y = i ? 158 : 58, s = steadyRoll(rho).x, H = sym("ρ", "H");
+      return line(x0, i ? y - 56 : y - 34, x0, i ? y + 56 : y + 6, "pp-thin") + arrow(x0, y, x0 + 308, y, "pp-thin", 7) + (i ? [s, -s] : [s]).map((q) => line(x0, y - v * q, x0 + u * 30, y - v * q, "pp-b pp-dash") + small(x0 - 5, y - v * q + 5, minus(q.toFixed(1)), "end")).join("") + small(x0 - 5, y + 5, "0", "end")
+        + path(nudged()[i]!.filter((_, j) => j % 60 === 0).map((q, j): Pt => [x0 + u * j * 60 * NUDGED.dt, y - v * q]), "pp-a pp-front") + text(x0, i ? y - 62 : y - 42, `${sym("ρ")} = ${rho}: ${i ? "above" : "below"} ${H} = ${rollLimit(LORENZ.sigma, LORENZ.beta).toFixed(2)}`, "start") + text(14, i ? y - 40 : y - 36, sym("x")) + text(346, y + 17, sym("t"), "middle", "pp-on");
+    }).join("");
+  },
+};
+
+/** Velocity of the fluid round a moving ball, over the speed of the ball, at r radii from its centre: along the motion and across it. */
+export const aside = (r: number, th: number): Pt => { const k = r ** -3, out = k * Math.cos(th), round = (k * Math.sin(th)) / 2; return [out * Math.cos(th) - round * Math.sin(th), out * Math.sin(th) + round * Math.cos(th)]; };
+export const LIGHT_BALL = { ball: 1, fluid: 10 }; // made-up masses in g: the ball, and the fluid whose place it takes
+export const answersAs = LIGHT_BALL.ball + LIGHT_BALL.fluid / 2;
+const pushedBall: Picture = {
+  entries: ["added-mass-sphere"], title: "The fluid that has to move too", w: 360, h: 214, still: 0,
+  alt: "Left, a ball moves to the right through a fluid. Small arrows show the fluid pushed forwards in front, flowing backwards at the sides and closing in behind. Right, the ball plus half a ball of fluid, with an example: a ball of 1 gram that takes the place of 10 grams of fluid answers a push like 6 grams.",
+  caption: "The arrows show velocities at one moment. To speed the ball up, you must also speed up the fluid that makes way in front, runs back at the sides and closes in behind. This acts like extra mass m_eff: half the mass of the fluid whose place the ball takes. It matters most for a light ball in a dense fluid (the masses here are made up). It holds for a rigid ball that moves to and fro by much less than its own size and is small beside the wavelength of the sound it makes, far from walls and without friction in the fluid.",
+  draw() {
+    const cx = 104, cy = 104, a = 37, U = 60, ring = (r: number, k: number, off: number): string => range(0, k - 1, k - 1).map((j) => { const th = (TAU * (j + off)) / k, [p, q] = aside(r, th), x = cx + a * r * Math.cos(th), y = cy - a * r * Math.sin(th), f = U / 2; return arrow(x - p * f, y + q * f, x + p * f, y - q * f, "pp-a", Math.min(7, 0.55 * U * Math.hypot(p, q))); }).join("");
+    const half = area(range(Math.PI, TAU, 30).map((b): Pt => [316 + 24 * Math.cos(b), 48 - 24 * Math.sin(b)]), "pp-dense");
+    return rect(8, 10, 192, 188, "pp-water") + dot(cx, cy, a, "pp-block") + arrow(cx - U / 2, cy, cx + U / 2, cy, "pp-b pp-thick", 12) + ring(1.42, 8, 0) + ring(1.85, 12, 0.5) + small(cx, 192, "fluid, at rest far away")
+      + dot(240, 48, 24, "pp-block") + text(278, 54, "+") + half + dot(316, 48, 24, "pp-dashed") + line(316, 48, 340, 48, "pp-line") + text(328, 43, sym("a")) + text(240, 91, "ball") + text(316, 91, sym("m", "eff")) + text(280, 118, `${sym("m", "eff")} = ½ ${sym("ρ", "m")} · (4/3)π${sym("a")}³`)
+      + text(212, 148, "ball: 1 g", "start", "pp-small") + text(212, 167, "fluid in its place: 10 g", "start", "pp-small") + text(212, 186, `answers like 1 + 5 = ${answersAs} g`, "start", "pp-small");
+  },
+};
+
+export const WINGS = { CL: 0.6, phi: 1, A: [5, 20], S: 2000 };
+export const inducedDrag = (A: number): number => WINGS.CL ** 2 / (Math.PI * A * WINGS.phi);
+export const planform = (A: number): { span: number; chord: number } => ({ span: Math.sqrt(A * WINGS.S), chord: Math.sqrt(WINGS.S / A) });
+const wingTips: Picture = {
+  entries: ["induced-drag-coefficient"], title: "Why lift costs drag, and long wings pay less", w: 360, h: 240, still: 0,
+  alt: "Top left, a wing from behind, with air curling up round both tips and sinking between them. Top right, a slice of the wing in air that comes down at a slant, so the force on it leans back and has a small backward part. Below, two wings of equal area from above: the one with four times the aspect ratio has a quarter of the induced drag.",
+  caption: "The pressure is higher below a wing (+) than above it (−), so air slips round the tips, and the air behind the wing sinks. The wing meets sinking air, its force leans back, and the backward part is the induced drag; the tilt is drawn far too large. Below, both wings have the same area and lift coefficient (C_L = 0.6, φ = 1): four times the aspect ratio A gives a quarter of this drag. It is only one part of the drag, for flight slower than sound and well below the stall.",
+  draw() {
+    const e = 15 * DEG, fx = 262, fy = 100, F = 74, tip = (x: number, s: number): string => { const p = (b: number): Pt => [x + s * 15 * Math.cos(b), 62 - 15 * Math.sin(b)]; return path(range(-2.1, 1.75, 30).map(p), "pp-b") + arrow(...p(1.75), ...p(2.25), "pp-b", 8); };
+    const [lx, ly] = [fx + F * Math.sin(e), fy - F * Math.cos(e)], wing = (cx: number, A: number): string => { const { span: b, chord: c } = planform(A); return box(cx - b / 2, 186 - c / 2, b, c) + text(cx, 215, `${sym("A")} = ${A}`) + text(cx, 233, `${sym("C", "Di")} = ${A === 5 ? inducedDrag(A).toFixed(3) : inducedDrag(A).toFixed(4)}`); };
+    const slice = (p: number, q: number): Pt => [fx - 26 + p, fy + q];
+    return small(92, 16, "from behind") + box(34, 59, 116, 7) + tip(150, 1) + tip(34, -1) + text(92, 50, "−") + text(92, 84, "+") + [56, 74, 110, 128].map((x) => arrow(x, 76, x, 104, "pp-a", 8)).join("") + small(92, 124, "air sinks")
+      + small(236, 16, "from the side") + area([slice(0, 0), slice(6, -7), slice(20, -9), slice(38, -5), slice(60, 5), slice(30, 4), slice(6, 4)], "pp-block") + [0, 1].map((j) => arrow(192, fy - 24 + j * 17, 192 + 38, fy - 24 + j * 17 + 38 * Math.tan(e), "pp-a", 8)).join("") + small(206, 112, "air")
+      + line(lx, ly, lx, fy, "pp-thin pp-dash") + line(fx, ly, lx, ly, "pp-thin pp-dash") + arrow(fx, fy, fx, ly, "pp-c") + arrow(fx, fy, lx, ly, "pp-b") + arrow(fx, fy, lx, fy, "pp-b pp-thick", 9) + text(fx - 6, ly + 14, "lift", "end", "pp-on") + text(lx + 6, ly + 14, "force", "start") + small(fx + 22, 124, "induced drag") + line(8, 136, 352, 136, "pp-thin") + small(8, 154, "from above, the same area", "start") + wing(66, 5) + wing(244, 20);
+  },
+};
+
+export const CHURN = { Az: 0.05, f: 1e-4, d: [1000, 30] };
+export const ekman = (d: number): number => CHURN.Az / (CHURN.f * d * d);
+export const frictionReach = Math.sqrt((2 * CHURN.Az) / CHURN.f); // m
+/** Speed over its value without friction, at s below the surface, for a steady current over a bottom that holds the water still, with no wind. */
+export const dragged = (s: number, d: number): number => {
+  const p = s / frictionReach, q = d / frictionReach, c = (a: number): Pt => [Math.cosh(a) * Math.cos(a), Math.sinh(a) * Math.sin(a)], [a, b] = c(p), [g, h] = c(q), m = g * g + h * h;
+  return Math.hypot(1 - (a * g + b * h) / m, (b * g - a * h) / m);
+};
+const skins: Picture = {
+  entries: ["ekman-number"], title: "Thin skins in deep water, all of it in shallow water", w: 360, h: 236, still: 0,
+  alt: "Two side views of the sea. In water 1000 metres deep friction reaches only a thin band at the surface and another at the bottom, and the current between them has the same speed throughout. In water 30 metres deep the bands fill the whole depth, and the speed changes all the way down.",
+  caption: "The number E_z compares the friction between layers of water with the Coriolis force. Shaded: where friction matters, up to about 32 m from the surface and from the bottom, in this made-up example with equal churning A_z in both. In deep water these are two thin skins, in shallow water they fill the whole depth (the views have different scales). The arrows show only the speed of a steady current on a day without wind: then the bottom alone holds the water back, and the skin at the surface comes into play only when a wind drags on the water.",
+  draw() {
+    const top = 34, H = 156;
+    return CHURN.d.map((d, i) => {
+      const x = 46 + i * 178, W = 126, b = H * Math.min(1, frictionReach / d), Y = (s: number): number => top + (H * s) / d;
+      return rect(x, top, W, H, "pp-water") + rect(x, top, W, b, "pp-area-b") + rect(x, top + H - b, W, b, "pp-area-b") + line(x, top, x + W, top, "pp-a") + line(x, top + H, x + W, top + H, "pp-ground") + range(0.08, 0.98, 8).map((q) => arrow(x + 10, Y(q * d), x + 10 + 104 * dragged(q * d, d), Y(q * d), "pp-a", Math.min(7, 60 * dragged(q * d, d)))).join("")
+        + line(x - 10, top, x - 10, top + H, "pp-line") + line(x - 15, top, x - 5, top, "pp-line") + line(x - 15, top + H, x - 5, top + H, "pp-line") + text(x - 24, top + H / 2 + 5, sym("d")) + text(x + W / 2, 20, `${sym("d")} = ${d} m`) + text(x + W / 2, top + H + 24, `${sym("E", "z")} = ${i ? ekman(d).toFixed(2) : ekman(d).toFixed(4)}`);
+    }).join("");
+  },
+};
+
+export const SLANT = { by: -0.0018, f0: 1, h: [0, 33, 66, 99, 132], at: [49.5, 82.5, 115.5] }; // the fall of the buoyancy to the north, and heights, in the drawing's own units
+/** Height of a surface of equal pressure at y north of the middle: the layer of air below it is thicker where it is warmer. */
+export const lifted = (h: number, y: number): number => h * (1 + SLANT.by * y);
+export const westWind = (z: number): number => (-SLANT.by / SLANT.f0) * z;
+const tilted: Picture = {
+  entries: ["thermal-wind"], title: "Warm beside cold: the west wind grows with height", w: 360, h: 228, still: 0,
+  alt: "A cut through the air, warm in the south on the left and cold in the north on the right. Lines of equal pressure slope down towards the cold side, more steeply the higher they are. Three circles with dots show a wind out of the page, small near the ground and largest at the top. Arrows beside them grow with height.",
+  caption: "Warm air takes more room than cold air, so surfaces of equal pressure (lines) stand higher over the warm side, and tilt more the higher they are. In balance with the Coriolis force, the wind u_g blows along the border of warm and cold: here towards you, which is towards the east. The arrows on the right show its speed, which grows with height. This is for wide, slow flow in the northern half of the world; the slopes are far too steep.",
+  draw() {
+    const cx = 158, W = 126, g = 184, Y = (h: number, y: number): number => g - lifted(h, y), k = 170;
+    return [40, 84, 126].map((w) => rect(cx - W, 14, w - 14, g - 14, "pp-area-b") + rect(cx + W - w + 14, 14, w - 14, g - 14, "pp-area")).join("") + SLANT.h.map((h) => line(cx - W, Y(h, -W), cx + W, Y(h, W), h ? "pp-line" : "pp-ground")).join("")
+      + arrow(cx - W, g, cx - W, 8, "pp-thin", 7) + text(cx - W - 11, 18, sym("z")) + arrow(cx + W - 24, g + 11, cx + W, g + 11, "pp-thin", 7) + text(cx + W + 10, g + 15, sym("y"))
+      + SLANT.at.map((z) => { const r = westWind(z) * 52; return dot(cx, g - z, r, "pp-nut") + endOn(cx, g - z, r, true, "pp-a") + arrow(304, g - z, 304 + westWind(z) * k, g - z, "pp-a", 8); }).join("") + line(304, 40, 304, g, "pp-thin") + text(cx + 18, g - 115.5 + 6, sym("u", "g"), "start", "pp-on") + text(328, 50, sym("u", "g")) + text(cx - W, 218, "warm, south", "start") + text(cx + W, 218, "cold, north", "end");
+  },
+};
+
+export const GYRE = { Ah: 400, beta: 1e-11, M: 96 }; // the record's example, and the width M in the drawing
+export const munkWidth = (Ah: number, beta: number): number => (TAU / Math.sqrt(3)) * Math.cbrt(Ah / beta); // m
+/** Speed towards the north at x widths M from the coast, over its greatest value. */
+export const coastal = (x: number): number => { const f = (q: number): number => Math.exp((-Math.PI * q) / Math.sqrt(3)) * Math.sin(Math.PI * q); return f(x) / f(1 / 3); };
+const westernEdge: Picture = {
+  entries: ["munk-layer-width"], title: "A narrow, fast current at the western coast", w: 360, h: 238, still: 0,
+  alt: "Above, an ocean basin seen from above: thin arrows show a slow drift to the south, and thick arrows along the western coast a strong current to the north. Below, a graph of the speed against the distance from the coast: zero at the coast, greatest a third of the way to M, zero at M, and slightly negative beyond.",
+  caption: "In this simple ocean the water drifts slowly south almost everywhere and returns north in a narrow current at the western coast. Friction between waters side by side sets its width: the water at the coast stands still, and M is where the northward speed v first falls back to zero. Eight times the eddy viscosity A_h doubles the width. The current is steady, the depth is even, and the band is drawn far too wide for an ocean.",
+  draw() {
+    const x0 = 46, { M } = GYRE, g = 190, v = 62, X = (q: number): number => x0 + M * q, up = (q: number, cls: string): string => { const L = 62 * coastal(q); return arrow(X(q), 57 + L / 2, X(q), 57 - L / 2, cls, Math.abs(L) < 16 ? 6 : 10); };
+    return rect(x0, 10, 300, 94, "pp-water") + box(8, 10, x0 - 8, 94, "pp-block") + small(27, 62, "land") + line(x0, 10, x0, 104, "pp-ground") + box(x0, 10, 300, 94, "pp-frame") + [0.11, 0.33, 0.62].map((q) => up(q, "pp-b pp-thick")).join("") + up(1.3, "pp-b") + [1.75, 2.1, 2.45, 2.8].map((q) => arrow(X(q), 40, X(q), 56, "pp-a", 6) + arrow(X(q), 72, X(q), 88, "pp-a", 6)).join("") + line(X(1), 10, X(1), g + 26, "pp-thin pp-dash")
+      + axes(x0, g, 302, 74, sym("x"), sym("v")) + area([[x0, g], ...range(0, 1, 40).map((q): Pt => [X(q), g - v * coastal(q)])], "pp-area-b") + path(range(0, 2.9, 120).map((q): Pt => [X(q), g - v * coastal(q)]), "pp-b") + span(x0, g + 24, X(1), g + 24, "") + text(X(0.5), g + 42, `${sym("M")} = ${Math.round(munkWidth(GYRE.Ah, GYRE.beta) / 1000)} km`)
+      + text(X(1.15), g - 45, `${sym("A", "h")} = 400 m²/s`, "start", "pp-small") + text(X(1.15), g - 25, `${sym("β")} = 10⁻¹¹ per metre and second`, "start", "pp-small");
+  },
+};
+
+export const THERMO = { S: [-200, 200], dT: 50, loop: 6, tau: 0.95, lean: 0.55, count: 26 }; // μV/K, K, s
+export const seebeck = (S: number): number => (S * THERMO.dT) / 1000; // mV
+/** How far the pile at the cold end has built up, from 0 to 1. */
+const piled = (t: number): number => (t >= 5 ? 1 : (1 - Math.exp(-t / THERMO.tau)) / (1 - Math.exp(-5 / THERMO.tau)));
+/** Place of a carrier, from 0 (hot) to 1 (cold), when the share u lies to the left of it and the density leans by a. */
+export const leaning = (u: number, a: number): number => (a < 1e-6 ? u : (a - 1 + Math.sqrt((1 - a) ** 2 + 4 * a * u)) / (2 * a));
+const hotEnd: Picture = {
+  entries: ["seebeck-voltage"], title: "Carriers crowd to the cold end", w: 360, h: 240, still: 5.5, loop: THERMO.loop,
+  alt: "Two bars, each hot on the left and cold on the right. In the upper one electrons drift to the cold end, which becomes negative. In the lower one positive holes drift to the cold end, which becomes positive. An arrow for the electric field grows until the drift stops, and the voltages are minus and plus 10 millivolts.",
+  caption: "Carriers from the hot end spread towards the cold end until the voltage they build up holds the others back; then no current flows. V_s is the voltage of the cold end, at T_1, measured against the hot end, at T_2. As a rule it is negative where electrons carry the charge, and positive where holes do: here S = −200 or +200 μV/K (made-up round values), taken as the same all along, and T_2 − T_1 = 50 K. The crowding is drawn far too strong.",
+  draw(t) {
+    const x0 = 52, W = 256, p = piled(t), done = p > 0.97;
+    return THERMO.S.map((S, i) => {
+      const y = 30 + i * 120, e = i === 0, signs = (x: number, s: string): string => [0, 1, 2].filter((j) => p > 0.3 * (j + 1)).map((j) => text(x, y + 13 + j * 14, s)).join("");
+      const dots = range(0, THERMO.count - 1, THERMO.count - 1).map((j) => { const q = leaning((j + 0.5) / THERMO.count, THERMO.lean * p), hot = 1 - q, x = x0 + 9 + (W - 18) * q + (1.5 + 3 * hot) * Math.sin(TAU * (j % 2 ? 1 : 1 + Math.round(hot)) * t / 1.5 + j * 2.4), yy = y + 21 + 13 * Math.sin(j * 2.4) + (1 + 2 * hot) * Math.cos(TAU * t / 1.5 + j); return e ? dot(x, yy, 3.4, "pp-a pp-full") : dot(x, yy, 3.4, "pp-b pp-nut"); }).join("");
+      return text(x0, y - 9, e ? "electrons (−) carry the charge" : "holes (+) carry the charge", "start") + [60, 120, 180].map((w) => rect(x0, y, w, 42, "pp-area-b")).join("") + box(x0, y, W, 42, "pp-frame") + dots + text(22, y + 27, sym("T", "2")) + text(338, y + 27, sym("T", "1")) + text(22, y + 58, "hot", "middle", "pp-small") + text(338, y + 58, "cold", "middle", "pp-small") + signs(x0 - 9, e ? "+" : "−") + signs(x0 + W + 9, e ? "−" : "+")
+        + (e ? arrow(x0, y + 54, x0 + 4 + 80 * p, y + 54, "pp-c", 8) : arrow(x0 + 84, y + 54, x0 + 80 - 80 * p, y + 54, "pp-c", 8)) + text(x0 + 92, y + 59, "field", "start") + text(x0 + W, y + 60, done ? `${sym("V", "s")} = ${S < 0 ? "−" : "+"}${Math.abs(seebeck(S))} mV` : "still drifting", "end");
+    }).join("");
+  },
+};
+
+export const JOINT = { left: 1, right: 3 }; // Peltier coefficients in units of Π
+export const atJoint = JOINT.right - JOINT.left;
+/** A broad arrow along a line at y, from x1 to x2, w wide. */
+const broad = (x1: number, x2: number, y: number, w: number): string => { const s = Math.sign(x2 - x1), h = w / 2, b = x2 - s * (h + 7); return area([[x1, y - h], [b, y - h], [b, y - h - 4], [x2, y], [b, y + h + 4], [b, y + h], [x1, y + h]], "pp-b pp-full"); };
+const joints: Picture = {
+  entries: ["peltier-effect"], title: "Heat taken in or given off at a joint", w: 360, h: 240, still: 0,
+  alt: "Two bars made of two materials joined in the middle. The same electric current runs through both materials, but it carries three times as much heat in the right one. With the current to the right, heat has to flow into the joint, which gets cold. With the current to the left, heat comes out of the joint, which gets warm.",
+  caption: "The electric current J_q is the same all along, but it carries heat J_Q = ΠJ_q (brown), three times as much in the material on the right. Where it passes from one material into the other, the difference has to come from somewhere or go somewhere: one direction of the current cools the joint, the other warms it. Small fridges without moving parts use this. The temperature is the same all through; otherwise ordinary conduction of heat is added.",
+  draw() {
+    const P = "Π", J = sym("J", "q");
+    return [1, -1].map((s, i) => {
+      const y = 52 + i * 120, run = (a: number, b: number): Pt => (s > 0 ? [a, b] : [b, a]), at = (x1: number, x2: number): string => { const [p, q] = run(x1, x2); return arrow(p, y + 14, q, y + 14, "pp-a", 9); };
+      return rect(24, y, 156, 28, "pp-water") + rect(180, y, 156, 28, "pp-block") + box(24, y, 312, 28, "pp-frame") + line(180, y, 180, y + 28, "pp-ground") + at(60, 140) + at(220, 300) + text(42, y + 19, J) + text(318, y + 19, J) + broad(...run(50, 154), y - 15, 4) + broad(...run(206, 310), y - 15, 12) + text(102, y - 29, `${P}${J}`) + text(258, y - 29, `3${P}${J}`)
+        + (s > 0 ? arrow(180, y + 60, 180, y + 30, "pp-b pp-thick", 11) : arrow(180, y + 30, 180, y + 60, "pp-b pp-thick", 11)) + text(168, y + 50, s > 0 ? `takes in ${atJoint}${P}${J}` : `gives off ${atJoint}${P}${J}`, "end") + text(192, y + 50, s > 0 ? "the joint gets cold" : "the joint gets warm", "start");
+    }).join("");
+  },
+};
+
+export const TRAP = { R: 4, view: 5 }; // half the width of the pushing cloud, and of the view, in units of a = √(ħ/mω)
+/** Number of atoms per length, for one atom in all: without a push, and in the limit of a strong push. */
+export const still0 = (x: number): number => Math.exp(-x * x) / Math.sqrt(Math.PI);
+export const pushedOut = (x: number): number => Math.max(0, (3 / (4 * TRAP.R)) * (1 - (x / TRAP.R) ** 2));
+const trapped: Picture = {
+  entries: ["gross-pitaevskii-equation"], title: "What the extra term does to a cloud in a trap", w: 360, h: 232, still: 0,
+  alt: "The same bowl-shaped trap twice. On the left, for atoms that do not feel each other, the cloud is a tall, narrow bell. On the right, for atoms that push each other away, it is a low, wide, upside-down bowl. The shaded areas are equal.",
+  caption: "The last term of the equation is the push of the other atoms, larger where the cloud is denser. Without it (g = 0) all atoms sit in the narrow lowest state of the trap. With it the cloud spreads until trap and push balance, and its shape is the trap turned upside down. Both clouds hold the same number of atoms, in a thin, very cold gas. The right-hand shape is the limit of a strong push; its true edge is slightly rounded. V_0 and |Φ|² have scales of their own.",
+  draw() {
+    const g = 196, u = 15, d = 200, v = 136 / TRAP.view ** 2;
+    return [still0, pushedOut].map((f, i) => {
+      const cx = 92 + i * 176, X = (x: number): number => cx + u * x, c = range(-TRAP.view, TRAP.view, 200).map((x): Pt => [X(x), g - d * f(x)]);
+      return area([[X(-5), g], ...c, [X(5), g]]) + path(c, "pp-a") + path(range(-TRAP.view, TRAP.view, 60).map((x): Pt => [X(x), g - v * x * x]), "pp-b") + line(cx - 82, g, cx + 82, g, "pp-line") + text(X(5) - 2, g + 18, sym("x"), "end") + text(cx, 18, `${sym("g")} ${i ? "&gt;" : "="} 0`) + text(cx, 36, i ? "atoms push each other" : "atoms ignore each other", "middle", "pp-small")
+        + text(X(-3.6), g - v * 4.4 ** 2 - 6, sym("V", "0"), "middle", "pp-on") + (i ? line(X(-4), g - v * 16, X(4), g - v * 16, "pp-dashed") + [-4, 4].map((x) => line(X(x), g - v * 16, X(x), g, "pp-thin pp-dots")).join("") + text(cx, g - 46, `|${sym("Φ")}|²`) : text(X(1) + 6, g - 80, `|${sym("Φ")}|²`, "start", "pp-on"));
+    }).join("") + text(180, 226, "equal shaded areas", "middle", "pp-small");
+  },
+};
+
+/** Density at x healing lengths from a hard wall, over the density far away. */
+export const healed = (x: number): number => Math.tanh(x / Math.SQRT2) ** 2;
+export const healingAt = (dense: number): number => 1 / Math.sqrt(dense); // over ξ, for a density of n times `dense`
+const healing: Picture = {
+  entries: ["healing-length"], title: "How soon a cloud recovers from a wall", w: 360, h: 240, still: 0,
+  alt: "Two graphs of the density of a condensate beside a wall, one above the other. Both start from nothing at the wall and rise to a dashed level. In the lower one the density is four times as high, and it recovers in half the distance.",
+  caption: "The condensate vanishes at a wall and cannot return at once to its full density (dashed), because a sharp bend in its wave function costs energy. It recovers over a few healing lengths ξ; at the distance ξ, marked by the dot, it has 37 % of its full density. At four times the density, the lower curve, the healing length is half as long. This is for a thin, very cold gas whose atoms push each other away.",
+  draw() {
+    const x0 = 46, u = 64;
+    return [1, 4].map((k, i) => {
+      const y = i ? 208 : 54, H = 32 * k, xi = u * healingAt(k), c = range(0, 290, 145).map((x): Pt => [x0 + x, y - H * healed(x / xi)]);
+      return area([[x0, y], ...c, [x0 + 290, y]]) + line(x0, y - H, x0 + 290, y - H, "pp-b pp-dash") + path(c, "pp-a") + arrow(x0, y, x0 + 306, y, "pp-thin", 7) + rect(x0 - 10, y - H - 8, 10, H + 8, "pp-block") + text(x0 - 15, y - H + 6, `${i ? 4 : ""}${sym("n")}`, "end") + line(x0 + xi, y - H * healed(1), x0 + xi, y + 14, "pp-thin pp-dash") + dot(x0 + xi, y - H * healed(1), 4.5, "pp-a pp-full") + span(x0, y + 14, x0 + xi, y + 14, "") + text(x0 + xi + 10, y + 19, i ? `${sym("ξ")}/2` : sym("ξ"), "start") + text(346, y + 19, sym("x"));
+    }).join("") + small(29, 226, "wall");
+  },
+};
+
+/** Energy of a ripple in units of gρ₀, with its wave number q in units of 1/ξ. */
+export const ripple = (q: number): number => Math.sqrt(q * q * (q * q + 2));
+export const soundLine = (q: number): number => Math.SQRT2 * q;
+export const SLOWER = 0.6; // speed of the obstacle over c_s
+const ripples: Picture = {
+  entries: ["bogoliubov-spectrum", "condensate-sound-speed"], title: "Sound for long ripples, single atoms for short ones", w: 360, h: 240, still: 0,
+  alt: "A graph of the energy of a ripple against its wave number. The curve starts along a dashed straight line for sound, bends upwards near one over the healing length, and comes close to a dotted curve for a free atom. A thinner straight line, for an obstacle slower than sound, stays below the curve everywhere.",
+  caption: "The thick curve is the energy E of a ripple with the wave number k. Long ripples (small k) lie on the dashed line: they are sound, and all travel at the speed c_s, with m c_s² = gρ_0. Ripples much shorter than the healing length ξ = ħ/√(2mgρ_0) behave like single atoms knocked out of the cloud. The thin line is the most energy, ħvk, that an obstacle moving at the speed v = 0.6 c_s can give a ripple. The curve never dips below the line of sound, so a small obstacle slower than c_s cannot raise a ripple and feels no friction. This is for small ripples in an even, thin, very cold cloud whose atoms push each other away.",
+  draw() {
+    const x0 = 46, y0 = 212, u = 112, v = 26, at = (f: (q: number) => number, a = 0, b = 2.5): Pt[] => range(a, b, 80).map((q) => [x0 + u * q, y0 - v * f(q)]), h = sym("ħ"), c = sym("c", "s");
+    return axes(x0, y0, 304, 200, "", sym("E")) + text(344, y0 + 18, sym("k")) + path(at((q) => q * q + 1), "pp-c pp-dots") + path(at(soundLine), "pp-b pp-dash") + path(at((q) => SLOWER * soundLine(q)), "pp-thin") + path(at(ripple), "pp-a pp-thick") + line(x0 + u, y0 - 5, x0 + u, y0 + 5, "pp-line") + text(x0 + u, y0 + 22, `1/${sym("ξ")}`) + line(x0 - 5, y0 - v, x0 + 5, y0 - v, "pp-line") + text(x0 - 8, y0 - v + 5, `${sym("g")}${sym("ρ", "0")}`, "end")
+      + text(236, 88, `a free atom, plus ${sym("g")}${sym("ρ", "0")}`, "end", "pp-on") + text(342, y0 - 62, `sound: ${h}${c}${sym("k")}`, "end") + small(342, y0 - 10, `obstacle slower than ${c}`, "end") + text(276, 66, sym("E"), "end", "pp-on");
+  },
+};
+
+export const CHAOS: Picture[] = [forks, portraits, hopf, vanDerPol, duffing, pendulums, lorenzTwins, rolls, cobweb, doubling, counting, kuramoto, solitons, street, adjust, hidden, rossbyWaves, pumping, inertial, crystal, whirls, packet, lobes, steadyOrNot, pushedBall, wingTips, skins, tilted, westernEdge, hotEnd, joints, trapped, healing, ripples];

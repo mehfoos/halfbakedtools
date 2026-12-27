@@ -659,7 +659,30 @@ const redshifted: Picture = {
   },
 };
 
+// Added 26 December 2026.
+/** Latitude, in radians, of the great circle from 45° N, 60° W to 45° N, 60° E at a longitude; and a place on a globe of radius 1 seen from above the equator. */
+export const straightest = (lon: number): number => Math.atan(2 * Math.cos(lon));
+export const onGlobe = (lat: number, lon: number): [number, number] => [Math.cos(lat) * Math.sin(lon), Math.sin(lat)];
+const globe: Picture = {
+  entries: ["geodesic-equation", "line-element"], title: "Degrees are not lengths, and straight can look bent", w: 360, h: 216, still: 0,
+  alt: "Left: a globe with two thick steps, each 30 degrees to the east. The one at 60 degrees south is half as long as the one on the equator. A path between two dots arches over the north. Right: on a flat map the same path is a high curve, and a dashed level line joins the same two dots.",
+  caption: "The two short thick steps on the globe are the same step dx in degrees, but the one at 60° south is half as long. The metric g turns steps in the coordinates into true lengths ds. The straightest path between the two dots looks bent on a map with evenly spaced degrees, and the Christoffel symbols Γ, made from the changes of the metric, account for that bend. In the same way a falling body follows the straightest path in space-time, where ds² can also be zero or negative.",
+  draw() {
+    const cx = 82, cy = 88, R = 74, at = (lat: number, lon: number): [number, number] => { const [a, b] = onGlobe(lat * DEG, lon * DEG); return [cx + R * a, cy - R * b]; }, mx = 266, my = 138, M = (lat: number, lon: number): [number, number] => [mx + lon * 0.96, my - lat * 0.96], route = range(-60, 60, 40).map((l): [number, number] => [straightest(l * DEG) / DEG, l]);
+    let s = dot(cx, cy, R, "pp-line");
+    for (const lat of [-60, -30, 0, 30, 60]) s += line(...at(lat, -90), ...at(lat, 90), "pp-thin");
+    for (const lon of [-60, -30, 0, 30, 60]) s += path(range(-90, 90, 36).map((l) => at(l, lon)), "pp-thin");
+    for (const lon of range(-90, 90, 6)) s += line(...M(0, lon), ...M(90, lon), "pp-thin");
+    for (const lat of [0, 30, 60, 90]) s += line(...M(lat, -90), ...M(lat, 90), "pp-thin");
+    for (const lat of [0, -60]) s += line(...at(lat, 0), ...at(lat, 30), "pp-b pp-thick");
+    s += line(...M(45, -60), ...M(45, 60), "pp-c pp-dash") + path(route.map(([a, b]) => at(a, b)), "pp-a pp-thick") + path(route.map(([a, b]) => M(a, b)), "pp-a pp-thick");
+    for (const f of [at, M]) for (const l of [-60, 60]) s += dot(...f(45, l), 5, "pp-a pp-full");
+    return s + text(cx + 19, cy + 17, `d${sym("s")}`, "middle", "pp-on") + line(at(-60, 15)[0], at(-60, 15)[1] + 4, 96, 178, "pp-thin") + small(82, 190, `d${sym("s")} half as long,`) + small(82, 207, `same d${sym("x")} of 30°`) + small(mx, 36, "the straightest path") + small(mx, my - 26, "looks straight, is longer", "middle", "pp-on") + small(mx, my + 18, "a flat map of the north");
+  },
+};
+
 export const GRAVITY: Picture[] = [
   funnel, clocks, tower, lines, orbiter, climbing, twoViews, collapse, valley, dips, rims, discs, rays, grazing, lined, lensed, radar, rosette, gyros,
   shrunk, ergo, dragged, circles, kept, faint, vanishing, heavier, squeezed, ringed, passing, pair, chirp, sameChirp, stretched, closer, rounder, pulsar, redshifted,
+  globe,
 ];

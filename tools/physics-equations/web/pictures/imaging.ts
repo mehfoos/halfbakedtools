@@ -476,7 +476,40 @@ const tracers: Picture = {
   },
 };
 
+// Added 26 December 2026.
+export const AGENT = [0, 0.25, 0.5].map((C) => ({ C, rate: 1 + 4 * C, T: 1000 / (1 + 4 * C) })); // mmol/L, per second and ms, with T₁ = 1000 ms and r₁ = 4 L/(mmol·s)
+const agent: Picture = {
+  entries: ["contrast-agent-relaxivity"], title: "More agent, quicker recovery", w: 360, h: 236, still: 0,
+  alt: "Three rising curves of the magnetisation along the field against time. Without agent it takes 1000 milliseconds to reach 63 percent, with 0.25 millimoles per litre 500, and with twice that 333. The rates are 1, 2 and 3 per second.",
+  caption: "After a pulse of 90° the magnetisation along the field, M_Z, grows back towards its full value M₀. The dots mark the relaxation times, where 63% is back. Each 0.25 mmol/L of agent adds the same step to the rate, 1 per second, so the times go from 1000 to 500 to 333 ms. All numbers are examples, with the relaxivity r₁ = 4 L/(mmol·s).",
+  draw() {
+    const gx = 48, g = 196, k = 0.178, H = 148, e = H * (1 - 1 / Math.E), X = (u: number): number => gx + k * u, cls = ["pp-a", "pp-b pp-dash", "pp-c pp-dots"];
+    let s = axes(gx, g, 302, 172, "", sym("M", "Z")) + line(gx, g - H, 344, g - H, "pp-thin pp-dash") + text(gx - 6, g - H + 6, sym("M", "0"), "end") + line(gx, g - e, X(1000), g - e, "pp-thin pp-dash") + text(gx - 6, g - e + 5, "63%", "end", "pp-small") + text(346, g + 19, "ms", "end");
+    AGENT.forEach(({ C, rate, T }, i) => {
+      const y = g - 58 + 22 * i;
+      s += line(X(T), g - e, X(T), g + 4, "pp-thin pp-dash") + wave(gx, X(1620), g, (x) => H * (1 - Math.exp(-(x - gx) / k / T)), cls[i]!) + dot(X(T), g - e, 4.5, "pp-line pp-full") + text(X(T), g + 19, String(Math.round(T)), "middle", "pp-small");
+      s += line(233, y - 5, 253, y - 5, cls[i]!) + text(290, y, C ? String(C) : "0", "middle", "pp-small") + text(337, y, String(rate), "middle", "pp-small");
+    });
+    return s + text(290, g - 78, "mmol/L", "middle", "pp-small") + text(337, g - 78, "per s", "middle", "pp-small");
+  },
+};
+export const SCAN = { lines: 8, passes: 2, step: 0.4, done: (t: number): number => Math.min(16, Math.floor(t / 0.4 + 1e-9) + 1) };
+const scanning: Picture = {
+  entries: ["mri-scan-time"], title: "One line after each pulse", w: 360, h: 240, still: 4.6, loop: 8,
+  alt: "A square of eight rows is filled one row at a time, once lightly and then a second time darkly. Below, a time line with sixteen strokes, one pulse for each row. The gap between two strokes is TR, and the whole line is 8 times 2 times TR.",
+  caption: "After each pulse the scanner measures one line of the raw data of the picture. The pulses follow each other a time TR apart, so 8 lines take 8 repetitions, and measuring every line twice to average out noise doubles that. A real picture has far more lines: for example, 256 lines, 2 averages and TR = 500 ms take 256 s, a little over 4 minutes. This is for one slice, one line for each repetition and no faster method.",
+  draw(t) {
+    const x = 40, y = 26, r = 14, done = SCAN.done(t), now = (done - 1) % 8, second = done > 8, g = 186, X = (i: number): number => 20 + 20 * i;
+    let s = text(x + 56, 17, "raw data");
+    for (let i = 0; i < 8; i++) s += rect(x, y + i * r, 112, r, done > 8 + i ? "pp-dense" : done > i ? "pp-water" : "pp-nut") + box(x, y + i * r, 112, r, "pp-frame");
+    s += arrow(x - 24, y + (now + 0.5) * r, x - 4, y + (now + 0.5) * r, "pp-b") + text(170, 44, `${sym("N", "PE")} = 8 lines`, "start") + text(170, 68, `${sym("N", "avg")} = 2 passes`, "start") + text(170, 104, second ? "second pass" : "first pass", "start") + text(170, 124, `repetition ${done} of 16`, "start");
+    s += line(X(0), g, X(16), g, "pp-line") + range(0, 15, 15).map((i) => line(X(i), g, X(i), g - 18, i < done ? "pp-b" : "pp-thin")).join("") + span(X(0), g - 26, X(1), g - 26, "") + text(X(1) + 9, g - 21, "TR", "start") + span(X(0), g + 14, X(16), g + 14, "");
+    return s + text(180, g + 40, `${sym("T", "scan")} = 8 × 2 × TR`);
+  },
+};
+
 export const IMAGING: Picture[] = [
   focusing, imaged, cornea, nearsighted, farsighted, acuity, pupils, louder, canal, boundary, echo, detail, cones, apart, tube, beam, pet,
   larmor, spins, bloch, flip, star, refocus, saturation, ernst, inversion, shift, gradient, slice, kspace, tracers,
+  agent, scanning,
 ];

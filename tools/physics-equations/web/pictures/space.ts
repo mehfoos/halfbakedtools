@@ -456,7 +456,25 @@ const share: Picture = {
   },
 };
 
+// Added 26 December 2026.
+const small = (x: number, y: number, s: string, anchor = "middle", cls = ""): string => text(x, y, s, anchor, `pp-small${cls && ` ${cls}`}`);
+/** Time since the closest point on a parabola, in units of h³/μ², and the tangent of half the angle ν at such a time. */
+export const barker = (nu: number): number => { const D = Math.tan(nu / 2); return D / 2 + D ** 3 / 6; };
+export const halfTan = (tau: number): number => { const q = Math.sqrt(9 * tau * tau + 1); return Math.cbrt(3 * tau + q) + Math.cbrt(3 * tau - q); };
+export const ESCAPE = { p: 31, end: 3.75, step: 0.5 };
+const parabola: Picture = {
+  entries: ["barkers-equation"], title: "In and out again on a parabola", w: 360, h: 240, still: 4.6, loop: 7,
+  alt: "A small body flies round a larger one on a parabola that opens to the left. Marks on the path show equal steps of time. Below, a pointer runs evenly along a time scale, on which the angles 90 and 120 degrees are marked. An arrow shows that 150 degrees lies far beyond its end.",
+  caption: "A body with exactly the escape speed moves on a parabola, and ν is its angle from the closest point, seen from the body that it goes round. The marks are equal steps of time. The first 90° take 0.67 units of h³/μ², the next 30° take 1.07 and the 30° after that 8.8, so ν creeps towards 180° and never gets there. Gravity between the two bodies is the only force.",
+  draw(t) {
+    const { p, end, step } = ESCAPE, x = 214, y = 86, at = (D: number): Pt => [x + (p * (1 - D * D)) / 2, y - p * D], tau = end * ((2 * t) / 7 - 1), D = halfTan(tau), nu = 2 * Math.atan(D), [bx, by] = at(D), k = 36, tx = 160, ty = 196, X = (u: number): number => tx + k * u, last = halfTan(end), marks = range(-7, 7, 14).map((i) => i * step);
+    return path(range(-last, last, 90).map(at), "pp-line") + marks.map((u) => dot(...at(halfTan(u)), 2.8, "pp-a pp-full")).join("") + line(x, y, x + p / 2, y, "pp-thin pp-dash") + line(x, y, bx, by, "pp-b") + arc(x, y, 24, 0, nu, "pp-line") + (Math.abs(nu) < 0.5 ? "" : text(x + 38 * Math.cos(nu / 2), y - 38 * Math.sin(nu / 2) + 5, sym("ν"), "middle", "pp-on")) + dot(x, y, 8, "pp-block") + dot(bx, by, 6.5, "pp-b pp-full") + line(x + p / 2 + 5, y, x + 46, y, "pp-thin") + small(x + 50, y + 5, "closest point", "start")
+      + arrow(X(-end), ty, 352, ty, "pp-line", 8) + marks.map((u) => line(X(u), ty - 5, X(u), ty + 5, "pp-a")).join("") + dot(X(tau), ty, 6.5, "pp-b pp-full") + small(X(0), ty + 20, "0") + ([90, 120] as const).map((d) => line(X(barker(d * DEG)), ty - 12, X(barker(d * DEG)), ty, "pp-c") + small(X(barker(d * DEG)), ty - 17, `${d}°`)).join("") + small(352, ty - 17, "150° far on", "end") + small(352, ty + 38, `time ${sym("t")}, a mark every ½ ${sym("h")}³/${sym("μ")}²`, "end");
+  },
+};
+
 export const SPACE: Picture[] = [
   split, deposit, lengths, widths, equalLength, ends, hover, hands, rulers, around, three, spare, tanks, transfer, tilt, launch, reaches, overtake, watch, apse, lagrange,
   stretch, twice, layer, thinning, blanket, squashed, wobble, swing, tilted, transit, share,
+  parabola,
 ];

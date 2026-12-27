@@ -508,7 +508,158 @@ const coilGrowth: Picture = {
   },
 };
 
+// Added 26 December 2026.
+export const FOLDS = { L: 40, angles: [60, 30, 0, -30, -60] }; // length of each patch, and the angle between its arrow and the field
+export const bandOf = (deg: number): number => FOLDS.L * Math.cos(deg * DEG);
+const folded: Picture = {
+  entries: ["electric-flux-surface"], title: "A bent surface, patch by patch", w: 360, h: 218, still: 0,
+  alt: "A bent surface seen edge-on, made of five flat patches. Level field lines pass through it from left to right. Each patch has an arrow at right angles to it and a shaded band behind it. The band is tallest behind the patch that faces the field. A bracket marks all five bands as the flux.",
+  caption: "A bent surface, seen edge-on, is cut into five equal flat patches. Each has its own arrow dA at right angles to it, all on the same side of the surface, and catches the band of field behind it: the more it is tilted, the narrower the band. The flux Φ through the whole surface is the sum of the bands. The field E is the same everywhere here; where it varies, the patches are made ever smaller, and each counts with the field at its own place.",
+  draw() {
+    const cy = 110, top = cy - FOLDS.angles.reduce((a, d) => a + bandOf(d), 0) / 2, e = 318;
+    let x = 112, y = top, s = "", over = "";
+    const pts: Pt[] = [[x, y]];
+    FOLDS.angles.forEach((d, i) => {
+      const p = x + FOLDS.L * Math.sin(d * DEG), q = y + bandOf(d), mx = (x + p) / 2, my = (y + q) / 2, [u, v] = [Math.cos(d * DEG), -Math.sin(d * DEG)];
+      s += area([[x, y], [e, y], [e, q], [p, q]], i % 2 ? "pp-area-b" : "pp-area");
+      over += arrow(mx, my, mx + 32 * u, my + 32 * v, "pp-a", 9) + (i ? "" : text(mx + 32 * u + 7, my + 32 * v + 9, `d${sym("A")}`, "start"));
+      x = p; y = q; pts.push([x, y]);
+    });
+    for (let i = 0; i < 9; i++) s += arrow(8, cy - 64 + 16 * i, 306, cy - 64 + 16 * i, "pp-b pp-faint", 7);
+    for (const [a, b] of pts) over += dot(a, b, 3, "pp-line pp-full");
+    return s + path(pts, "pp-ground") + over + text(16, cy - 72, sym("E")) + span(330, top, 330, y, "") + text(340, cy + 6, `<tspan class="pp-g">Φ</tspan>`, "start");
+  },
+};
+export const PAIRS = [0, 1, 3]; // pairs among one, two and three charges
+const gathered: Picture = {
+  entries: ["electric-potential-energy-several-charges"], title: "Counting the pairs", w: 360, h: 184, still: 0,
+  alt: "Three panels. In the first there is one charge and no pair. In the second a second charge has been brought in, and one line joins the two. In the third a third charge has been brought in, and three lines join the three charges, one for each pair.",
+  caption: "Point charges are brought in one at a time from very far away, where their energy counts as zero. The first costs no work, the second feels one charge, and the third feels two. Each pair counts once and adds its two charges multiplied together, divided by 4πε₀ and by their distance: positive if they repel, negative if they attract. The total is the same in whatever order they come.",
+  draw() {
+    const at: Pt[] = [[22, 118], [98, 118], [62, 56]], q = (i: number, x: number): string => dot(x + at[i][0], at[i][1], 14, "pp-block") + text(x + at[i][0], at[i][1] + 4, sym("q", String(i + 1)));
+    return [0, 1, 2].map((k) => {
+      const x = 120 * k, join = (i: number, j: number, cls: string): string => line(x + at[i][0], at[i][1], x + at[j][0], at[j][1], cls);
+      let s = k ? line(x, 10, x, 174, "pp-thin") : "";
+      if (k) s += join(0, 1, k > 1 ? "pp-line" : "pp-b") + text(x + 60, 141, sym("r", "12")) + arrow(x + at[k][0], 6, x + at[k][0], at[k][1] - 16, "pp-c", 8);
+      if (k > 1) s += join(0, 2, "pp-b") + join(1, 2, "pp-b") + text(x + 34, 84, sym("r", "13"), "end") + text(x + 87, 84, sym("r", "23"), "start");
+      for (let i = 0; i <= k; i++) s += q(i, x);
+      return s + text(x + 60, 170, ["no pair", "1 pair", "3 pairs"][k]);
+    }).join("");
+  },
+};
+export const CARRIED = { V: 12, q: [1, 2, -1] };
+const carried: Picture = {
+  entries: ["electric-potential", "potential-energy-difference-electric"], title: "Different charges, the same 12 volts", w: 360, h: 240, still: 0,
+  alt: "Two levels, A at 0 volts and B at 12 volts. Three charges of 1, 2 and minus 1 coulomb have been brought from A to B. Bars show their energy at B: 12, 24 and minus 12 joules. Each energy divided by its charge gives 12 volts.",
+  caption: "A and B are two places, drawn at the height of their potential, with A chosen as zero. Brought from A to B, each charge q changes its energy U by a different amount, shown by the bars. Divided by the charge, all three give the same 12 V, so the potential belongs to the place and not to the charge. A 12 V battery likewise gives 12 joules to every coulomb it moves.",
+  draw() {
+    const B = 36, A = 92, z = 164, k = 1.7, x0 = 72;
+    let s = line(x0, B, 354, B, "pp-ground") + line(x0, A, 354, A, "pp-ground") + text(64, B + 5, `${sym("B")}: 12 V`, "end") + text(64, A + 5, `${sym("A")}: 0 V`, "end") + line(x0, z, 354, z, "pp-thin pp-dash") + text(64, z + 5, `${sym("U")} = 0`, "end") + span(82, A - 2, 82, B + 2, "") + text(76, 69, `Δ${sym("V")}`, "end");
+    CARRIED.q.forEach((q, i) => {
+      const x = 122 + 88 * i, U = q * CARRIED.V, h = Math.abs(U) * k, sign = q < 0 ? "−" : "", J = `${sign}${Math.abs(U)} J`, C = `${sign}${Math.abs(q)} C`;
+      s += arrow(x, A, x, B + 13, "pp-line pp-dots", 8) + charge(x, B, q, q > 1 ? 11 : 8) + text(x, B - 15, q > 0 ? `+${C}` : C);
+      s += box(x - 8, U > 0 ? z - h : z, 16, h, U > 0 ? "pp-area" : "pp-area-b") + box(x - 8, U > 0 ? z - h : z, 16, h, "pp-frame") + text(x + 14, z + (U > 0 ? -h / 2 : h / 2) + 6, J, "start");
+      s += text(x, 212, `${J} / ${C}`, "middle", "pp-small") + text(x, 230, "= 12 V", "middle", "pp-small");
+    });
+    return s;
+  },
+};
+const rod = (u: number): Pt => [70 * (1 - u) ** 2 + 2 * 12 * u * (1 - u) + 80 * u * u, 16 * (1 - u) ** 2 + 2 * 74 * u * (1 - u) + 152 * u * u];
+const spread: Picture = {
+  entries: ["potential-continuous-charge"], title: "Adding up the potential, piece by piece", w: 360, h: 184, still: 0,
+  alt: "On the left a bent charged rod cut into ten pieces, with lines of different lengths from three of them to a point P. On the right a charged ring seen at a slant, with equal lines from four of its parts to a point P on its axis.",
+  caption: "Cut the charge into very small parts dq. Each acts as a point charge and adds dq/(4πε₀r) to the potential V_P at P, and these are plain numbers without directions, so they are simply added. On the axis of a ring, seen here at a slant, every part is equally far from P (the cross marks), so the sum is the whole charge divided by 4πε₀r. The potential counts as zero very far away, and the charge does not reach out to infinity.",
+  draw() {
+    const P: Pt = [146, 34], side = (u: number, d: number): Pt => { const [a, b] = rod(u - 0.001), [c, e] = rod(u + 0.001), [x, y] = rod(u), L = Math.hypot(c - a, e - b); return [x - ((e - b) / L) * d, y + ((c - a) / L) * d]; };
+    let s = "", on = "";
+    for (let i = 0; i < 10; i++) {
+      const pick = [1, 5, 8].includes(i), u = (i + 0.5) / 10, [x, y] = rod(u), edge = [...range(i / 10, (i + 1) / 10, 4).map((v) => side(v, 8)), ...range((i + 1) / 10, i / 10, 4).map((v) => side(v, -8))];
+      s += area(edge, pick ? "pp-area-b" : "pp-block") + path([...edge, edge[0]], pick ? "pp-b" : "pp-line");
+      on += mark(x, y, 1, 3.2);
+      if (pick) s = line(x, y, ...P, "pp-c") + s;
+    }
+    s += on + text(rod(0.55)[0] - 14, rod(0.55)[1] + 6, `d${sym("q")}`, "end") + text(118, 92, sym("r")) + dot(...P, 4, "pp-a pp-full") + text(P[0] + 8, P[1] - 7, sym("V", "P")) + text(P[0] + 10, P[1] + 15, sym("P"));
+    const cx = 276, cy = 140, Q: Pt = [cx, 44], at = (d: number, k = 1): Pt => [cx + 54 * k * Math.cos(d * DEG), cy - 16 * k * Math.sin(d * DEG)];
+    s += line(192, 10, 192, 174, "pp-thin") + line(cx, 14, cx, 176, "pp-thin pp-dash") + path(range(0, 360, 72).map((d) => at(d)), "pp-line pp-thick");
+    for (const d of [35, 145, 215, 325]) { const [x, y] = at(d), mx = (x + Q[0]) / 2, my = (y + Q[1]) / 2, L = Math.hypot(Q[0] - x, Q[1] - y), a = ((Q[1] - y) / L) * 5, b = ((Q[0] - x) / L) * 5; s += line(x, y, ...Q, "pp-c") + line(mx - a, my + b, mx + a, my - b, "pp-line") + dot(x, y, 5, "pp-b pp-full"); }
+    for (const d of [0, 65, 90, 115, 180, 245, 270, 295]) { const [x, y] = at(d); s += dot(x, y, 6, "pp-nut") + mark(x, y, 1, 3.2); }
+    return s + dot(...Q, 4, "pp-a pp-full") + text(cx + 10, 38, `${sym("V", "P")}`, "start") + text(cx - 10, 42, sym("P"), "end") + text(cx + 40, 88, sym("r"), "start") + text(cx + 22, 172, "ring", "start", "pp-small");
+  },
+};
+export const BARS = [{ thick: 30, rho: 1 }, { thick: 60, rho: 1 }, { thick: 30, rho: 2 }];
+const resist: Picture = {
+  entries: ["resistivity"], title: "The same field in two materials", w: 360, h: 204, still: 0,
+  alt: "Three bars of equal length with the same electric field. A thin and a thick bar of one material have equally long arrows for the current density. A third bar, hatched, is of a material with twice the resistivity, and its arrows are half as long.",
+  caption: "The same electric field E pushes the charges along in all three bars. The first two are of one material, so the current density J, the current through each square metre of the cross-section, is the same in both. The hatched material has twice the resistivity ρ, so the same field drives only half the current density in it. This holds where J is proportional to E, as in metals at a steady temperature.",
+  draw() {
+    const x = 12, L = 196;
+    let y = 42, s = text(x + L / 2, 16, `the same field ${sym("E")} in all three`) + arrow(x, 28, x + L, 28, "pp-a");
+    BARS.forEach(({ thick, rho }, i) => {
+      s += box(x, y, L, thick, rho > 1 ? "pp-nut" : "pp-block");
+      if (rho > 1) for (let q = 0; q < L - thick + 1; q += 14) s += line(x + q, y + thick, x + q + thick, y, "pp-thin");
+      for (let q = 5; q < thick; q += 10) s += arrow(x + L / 2 - 30, y + q, x + L / 2 - 30 + 60 / rho, y + q, "pp-b", 8);
+      s += text(x + L + 12, y + thick / 2 - 4, `resistivity ${rho > 1 ? rho : ""}${sym("ρ")}`, "start") + text(x + L + 12, y + thick / 2 + 15, `current density ${sym("J")}${rho > 1 ? "/2" : ""}`, "start", "pp-small");
+      y += thick + 16;
+    });
+    return s;
+  },
+};
+/** Three devices: current in dots each second, and voltage in units of V. */
+export const DEVICES = [{ I: 1, V: 1 }, { I: 2, V: 1 }, { I: 1, V: 2 }];
+const fall: Picture = {
+  entries: ["electric-power"], title: "Twice the current, or twice the voltage", w: 360, h: 218, still: 0.3, loop: 2,
+  alt: "Three devices, with dots that come in on a higher level, drop through the device and leave on a lower one. The second device takes twice as many dots each second. In the third the drop is twice as high. Both have twice the power of the first.",
+  caption: "Each dot is the same amount of charge passing through a device, drawn moving the way positive charge would flow. The height it drops is the voltage V, the energy that each coulomb hands over, and the current I is the charge that passes each second. Twice the current at the same voltage gives twice the power P, and so does the same current at twice the voltage. Current and voltage are taken at the same moment.",
+  draw(t) {
+    return DEVICES.map(({ I, V }, i) => {
+      const x = 120 * i, b = 150, a = b - 54 * V, m = x + 46, pts: Pt[] = [[x + 5, a], [m, a], [m, b], [x + 114, b]], two = (k: number, s: string): string => (k > 1 ? `2${sym(s)}` : sym(s));
+      return (i ? line(x, 10, x, 208, "pp-thin") : "") + box(m - 14, a - 10, 28, b - a + 20, "pp-nut") + path([[x + 5, a], [m, a]], "pp-line") + path([[m, b], [x + 114, b]], "pp-line") + line(m + 14, a, x + 90, a, "pp-thin pp-dash") + flow(pts, 36 * t, 36 / I, "pp-b") + span(x + 82, a, x + 82, b, "") + text(x + 90, (a + b) / 2 + 5, two(V, "V"), "start") + text(x + 60, 184, `current ${two(I, "I")}`) + text(x + 60, 206, `power ${two(I * V, "P")}`);
+    }).join("");
+  },
+};
+export const LEAK = { inside: 12, every: 0.5 }; // dots inside at the start, and seconds between two that leave
+/** Dots left inside at time t when none comes in: the first leaves after a quarter of a second. */
+export const leftIn = (t: number): number => LEAK.inside - Math.min(LEAK.inside, Math.max(0, Math.floor((t - 0.25) / LEAK.every) + 1));
+const leaking: Picture = {
+  entries: ["conservation-of-charge"], title: "Charge that leaves is missing inside", w: 360, h: 176, still: 2.5, loop: 6,
+  alt: "Two closed dashed outlines with dots inside, and a bar beside each for the charge inside. On the left dots only leave, and the bar falls by one step for each. On the right a dot comes in for each one that leaves, and the bar stays at 12.",
+  caption: "The dashed line is a closed surface that stays where it is, and the dots are equal positive charges. Left: every charge that crosses it on the way out lowers the charge Q inside by exactly that much. Right: as much flows in as out, and Q stays the same. The arrows dA point outwards, so a current density J out of the surface counts as positive, and the minus sign in the formula says that Q then falls.",
+  draw(t) {
+    const S = 84, cy = 82, gap = S / 4, v = gap / (3 * LEAK.every);
+    return [0, 1].map((k) => {
+      const x = 182 * k, l = x + 60, r = l + S, Q = k ? LEAK.inside : leftIn(t), J = (p: number): string => arrow(p, cy + 34, p + 24, cy + 34, "pp-a", 8);
+      let s = `<rect x="${l}" y="${cy - S / 2}" width="${S}" height="${S}" rx="20" class="pp-dashed"/>`;
+      [-20, 0, 20].forEach((dy, j) => { for (let i = -7; i < 4; i++) { const p = l + gap * (i + (2 * j + 1) / 6) + v * t; if ((i >= 0 || k) && p > x + 36 && p < x + 171) s += dot(p, cy + dy, 4.5, "pp-b pp-full"); } });
+      s += arrow(r, cy - 34, r + 24, cy - 34, "pp-c", 8) + text(r + 13, cy - 42, `d${sym("A")}`, "middle", "pp-on") + J(r + 4) + text(r + 16, cy + 53, sym("J"));
+      if (k) s += arrow(l, cy - 34, l - 24, cy - 34, "pp-c", 8) + text(l - 10, cy - 42, `d${sym("A")}`, "middle", "pp-on") + J(l - 28) + text(l - 16, cy + 53, sym("J")) + line(182, 8, 182, 168, "pp-thin");
+      s += line(x + 6, cy + 42, x + 30, cy + 42, "pp-line") + box(x + 10, cy + 42 - 6 * Q, 16, 6 * Q, "pp-area-b") + box(x + 10, cy + 42 - 6 * Q, 16, 6 * Q, "pp-frame") + text(x + 18, cy + 35 - 6 * Q, String(Q)) + text(x + 18, cy + 60, sym("Q"));
+      return s + text(x + 100, 164, k ? "as much in as out" : "only out", "middle", "pp-small");
+    }).join("");
+  },
+};
+export const CUT = { wire: 50, tilt: 60, uneven: [12, 24, 36, 24, 12] };
+const slanted: Picture = {
+  entries: ["current-from-current-density"], title: "The same current through any cut", w: 360, h: 180, still: 0,
+  alt: "On the left a wire with an even flow and two cuts. The slanted cut is twice as long as the straight one, and the arrow at right angles to it makes 60 degrees with the flow. On the right a wire with an uneven flow, with longer arrows in the middle of the cut than near the edges.",
+  caption: "Left: the slanted cut has twice the area A of the straight one, but only the part of the current density J that goes straight through it counts, and that is half. So the same current I passes through both. Right: where the flow is uneven, each small patch dA counts with the current density at its own place, and the patches are added up. J points the way positive charge flows, and an arrow dA stands at right angles to its patch.",
+  draw() {
+    const cy = 88, h = CUT.wire / 2, q = CUT.tilt * DEG, x1 = 34, x2 = 122, dx = h * Math.tan(q), B: Pt = [x2 + 36 * Math.cos(q), cy - 36 * Math.sin(q)];
+    const tube = (a: number, b: number): string => box(a, cy - h, b - a, 2 * h, "pp-glass") + line(a, cy - h, b, cy - h, "pp-line") + line(a, cy + h, b, cy + h, "pp-line");
+    let s = tube(6, 192);
+    for (const y of [-19, -8, 8, 19]) s += arrow(10, cy + y, 190, cy + y, "pp-b pp-faint", 8);
+    s += arrow(10, 48, 62, 48, "pp-a") + text(72, 53, sym("I")) + text(201, cy + 5, sym("J"), "middle", "pp-on");
+    s += line(x1, cy - h, x1, cy + h, "pp-line pp-thick pp-dash") + arrow(x1, cy, x1 + 34, cy, "pp-c") + text(x1 + 46, cy + 5, `d${sym("A")}`, "middle", "pp-on") + line(x2 - dx, cy - h, x2 + dx, cy + h, "pp-line pp-thick pp-dash") + line(x2, cy, x2 + 40, cy, "pp-thin pp-dash") + arc(x2, cy, 20, 0, q, "pp-line") + arrow(x2, cy, ...B, "pp-c") + text(B[0] + 8, B[1] - 5, `d${sym("A")}`) + text(x2 + 38, cy - 9, "60°", "middle", "pp-on");
+    s += text(x1 + 4, 136, `area ${sym("A")}`) + text(x1 + 4, 156, `all of ${sym("J")}`) + text(x2 + 14, 136, `area 2${sym("A")}`) + text(x2 + 14, 156, `half of ${sym("J")}`);
+    const c = 252;
+    s += line(214, 14, 214, 168, "pp-thin") + tube(222, 354) + line(c, cy - h, c, cy + h, "pp-line pp-thick");
+    CUT.uneven.forEach((J, i) => { const y = cy + (i - 2) * 10; s += arrow(c, y, c + 2 * J, y, "pp-b", 8); });
+    for (let i = 0; i <= 5; i++) s += line(c - 5, cy - h + 10 * i, c + 1, cy - h + 10 * i, "pp-line");
+    return s + line(c, cy - 5, c, cy + 5, "pp-c pp-thick") + text(c - 8, cy + 5, `d${sym("A")}`, "end") + text(c + 82, cy + 5, sym("J"), "middle", "pp-on") + text(288, 136, "uneven flow") ;
+  },
+};
+
 export const ELECTRICITY: Picture[] = [
   coulomb, superposition, inField, shapes, dipoleLines, dipoleTurn, flux, gauss, ball, conductor, letGo, hill, potentialMap, plates, capacitor, joined, stored, dielectric,
   drift, wires, twice, branches, junction, loopRule, inside, filling, emptying, coilGrowth,
+  folded, gathered, carried, spread, resist, fall, leaking, slanted,
 ];

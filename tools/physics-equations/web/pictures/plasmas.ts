@@ -488,7 +488,7 @@ export const growth = (u: number): number => 1 + u;
 export const REACHED = { packet: 45, from: 45, to: 152 };
 export const front = (u: number): number => REACHED.from + ((REACHED.to - REACHED.from) * Math.log(growth(u))) / Math.LN2;
 const stretched: Picture = {
-  entries: ["redshift-scale-factor", "redshift"], title: "Light that grows with space", w: 360, h: 210, still: 4, loop: 5,
+  entries: ["redshift-scale-factor", "redshift"], title: "Light that grows with space", w: 360, h: 210, still: 5, loop: 5,
   alt: "A row of galaxies moves apart while a short train of waves travels along it. When all the distances have doubled, the waves are twice as long as at the start.",
   caption: "The galaxies move apart because space grows. A short train of light travels from the galaxy on the left to the one on the right. On the way, its waves are stretched by the same factor as all the distances between the galaxies. When these have doubled, the wavelength has doubled too, and the redshift z is 1. The galaxies themselves do not grow.",
   draw(t) {
@@ -620,8 +620,126 @@ const toomre: Picture = {
   },
 };
 
+// Added 26 December 2026.
+const small = (x: number, y: number, s: string, anchor = "middle", cls = ""): string => text(x, y, s, anchor, `pp-small${cls && ` ${cls}`}`);
+/** Path of a charge past a fixed one that repels it, aimed to pass at the distance b: 1/r at the angle f from the side it came from, with ρ⊥ = 16. */
+export const AIMS = { rho: 16, b: [8, 16, 32, 64] };
+export const inverseR = (b: number, f: number): number => Math.sin(f) / b - (AIMS.rho * (1 - Math.cos(f))) / b ** 2;
+export const turned = (b: number): number => 2 * Math.atan(AIMS.rho / b);
+const aimed: Picture = {
+  entries: ["coulomb-cross-section"], title: "How close is a close hit?", w: 360, h: 200, still: 0,
+  alt: "Left: four paths of a charge come in level at different heights above a fixed charge. The lowest is turned back, the second leaves straight up, and the two higher ones are bent less. Right, seen from the front: a shaded disc round the fixed charge, with four dots for the four aims.",
+  caption: "A charge flies towards another one that is held in place and repels it. Without the push it would pass along the dashed line, at the distance ρ⊥: this aim turns it by 90°. A closer aim turns it more and a wider one less, by 53° at 2ρ⊥. Seen from the front, the target for a large turn is a disc of radius 2ρ⊥, and its area is the cross section σ.",
+  draw() {
+    const x = 118, y = 154, { rho, b } = AIMS, X = 292;
+    let s = line(x - 26, y - rho, 200, y - rho, "pp-dashed") + line(x + 12, y, 200, y, "pp-thin pp-dots");
+    for (const q of b) {
+      const end = Math.PI - turned(q), pts = range(0.002, 0.998, 700).map((u): P2 => { const f = end * u, r = 1 / inverseR(q, f); return [x - r * Math.cos(f), y - r * Math.sin(f)]; }).filter(([p, v]) => p > 8 && p < 216 && v > 34), last = pts.at(-1)!, prev = pts.at(-2)!, k = 12 / Math.hypot(last[0] - prev[0], last[1] - prev[1]), cls = q === rho ? "pp-b pp-thick" : "pp-a";
+      s += path(pts, cls) + arrow(last[0] - k * (last[0] - prev[0]), last[1] - k * (last[1] - prev[1]), ...last, cls, 10);
+      s += dot(X, y - q, 3.2, q === rho ? "pp-b pp-full" : "pp-a pp-full");
+    }
+    s = area(range(0, TAU, 60).map((a): P2 => [X + 2 * rho * Math.cos(a), y + 2 * rho * Math.sin(a)]), "pp-area-b") + dot(X, y, 2 * rho, "pp-line") + s;
+    for (const [p, r] of [[x, 7], [X, 4.5]] as const) s += dot(p, y, r, "pp-nut") + line(p - r + 2.5, y, p + r - 2.5, y, "pp-line") + line(p, y - r + 2.5, p, y + r - 2.5, "pp-line");
+    return s + span(188, y - rho, 188, y, "") + text(198, y - 3, sym("ρ", "⊥"), "start") + line(X + 4.5, y, X + 2 * rho, y, "pp-line") + text(X + 2 * rho + 5, y + 5, `2${sym("ρ", "⊥")}`, "start") + text(X, y + 24, sym("σ")) + text(12, 18, "from the side", "start") + text(X, 18, "from the front");
+  },
+};
+/** Two moments of an expanding universe: the same grid numbers, twice the scale factor. */
+export const GRID = [1, 2].map((a) => ({ a, step: 48 * a }));
+const numbered: Picture = {
+  entries: ["cosmological-metric"], title: "A grid that stretches with space", w: 360, h: 224, still: 0,
+  alt: "Two rows with the same four galaxies, numbered 0 to 3 in both. In the lower row, for a later time, they are twice as far apart. The distance between two neighbours is marked a d Sigma in both rows. In the lower row a short wavy ray of light is marked c d t.",
+  caption: "Each galaxy keeps its number Σ on a grid that stretches with space, so the step dΣ between two neighbours never changes. The real distance between them is a dΣ, and here the scale factor a doubles. In the interval, a step in Σ times a is the space part and c dt is the time part. For light ds is zero, so in a short time dt light covers the real distance c dt, which is a times the small step in Σ that it makes in that time. This holds on the largest scales, where the universe is the same in all places and in all directions, and the galaxies themselves do not grow.",
+  draw() {
+    const x0 = 44;
+    let s = "";
+    GRID.forEach(({ a, step }, i) => {
+      const y = i ? 172 : 64, X = (k: number): number => x0 + k * step;
+      s += line(12, y, i ? 348 : 208, y, "pp-thin") + text(12, i ? 118 : 20, i ? `later: ${sym("a")} = ${a}` : `earlier: ${sym("a")} = ${a}`, "start");
+      for (let k = 0; k < 4; k++) s += `<ellipse cx="${n(X(k))}" cy="${y}" rx="9" ry="4.5" transform="rotate(-25 ${n(X(k))} ${y})" class="pp-a pp-full"/>` + line(X(k), y + 9, X(k), y + 15, "pp-line") + text(X(k), y + 30, String(k)) + (k ? "" : text(X(0) - 12, y + 30, "Σ =", "end"));
+      s += span(X(1), y - 16, X(2), y - 16, `${sym("a")} dΣ`, -1);
+    });
+    const a = x0 + 2.2 * GRID[1]!.step;
+    s += path(range(0, 40, 60).map((q) => [a + q, 154 - 4 * Math.sin((TAU * q) / 10)]), "pp-b") + arrow(a + 40, 154, a + 52, 154, "pp-b", 9) + text(a + 26, 140, `light: ${sym("c")} d${sym("t")}`);
+    return s;
+  },
+};
+/** Scale factor against time from a common start, in units of 1/H there: flat universes with one kind of content, of pressure p = wρ. */
+export const BENDING = [{ w: -1, a: (x: number): number => Math.exp(x) }, { w: -1 / 3, a: (x: number): number => 1 + x }, { w: 0, a: (x: number): number => (1 + 1.5 * x) ** (2 / 3) }, { w: 1 / 3, a: (x: number): number => Math.sqrt(1 + 2 * x) }];
+const bending: Picture = {
+  entries: ["friedmann-acceleration-equation"], title: "What slows the expansion, and what speeds it up", w: 360, h: 226, still: 0,
+  alt: "Four curves of the scale factor a against time leave one point with the same slope. The one for dark energy bends up, a dashed one stays straight, the one for matter bends down and the one for light bends down more.",
+  caption: "All four universes expand equally fast at the start, and what follows depends on ρ + 3p. Matter, with almost no pressure, slows the expansion, and light, with p = ρ/3, slows it twice as strongly at the start. Only a pressure below −ρ/3 speeds it up, as dark energy with p = −ρ does. Space is flat, each curve is for one kind of content alone, and p is the pressure divided by c².",
+  draw() {
+    const gx = 36, gy = 200, kx = 100, ky = 54, end = [1.2, 2, 2, 2], cls = ["pp-a", "pp-line pp-dash", "pp-c", "pp-b pp-dots"], at = (i: number, x: number): P2 => [gx + kx * x, gy - ky * BENDING[i]!.a(x)], name = (i: number, s: string): string => text(at(i, 2)[0] + 6, at(i, 2)[1] + 5, s, "start");
+    return axes(gx, gy, 316, 186, sym("t"), sym("a")) + BENDING.map((_, i) => path(range(0, end[i]!, 60).map((x) => at(i, x)), cls[i]!)).join("") + dot(...at(0, 0), 5, "pp-line pp-full") + text(gx - 7, gy - ky + 5, "1", "end") + small(gx + 4, gy + 17, "start") + text(at(0, 1.2)[0] + 8, 26, `dark energy: ${sym("p")} = −${sym("ρ")}`, "start") + name(1, `steady: ${sym("p")} = −⅓${sym("ρ")}`) + name(2, `matter: ${sym("p")} = 0`) + name(3, `light: ${sym("p")} = ⅓${sym("ρ")}`);
+  },
+};
+/** Two balls of gas: mass in units of M_BE and radius in the drawing. The sizes are schematic. */
+export const EBERT = [{ m: 0.8, R: 42 }, { m: 1.2, R: 48 }];
+/** The limit in units of its value at the sound speed 1 and the outside pressure 1. */
+export const limitBE = (cs: number, Ps: number): number => cs ** 4 / Math.sqrt(Ps);
+const squeezedBall: Picture = {
+  entries: ["bonnor-ebert-mass"], title: "One ball holds, a heavier one falls in", w: 360, h: 232, still: 2.4, loop: 5,
+  alt: "Two round balls of gas, darker towards the middle, with arrows pressing on them from outside. The left one, with 0.8 times the limiting mass, keeps its size. The right one, with 1.2 times the limiting mass, shrinks faster and faster inside its dashed first outline.",
+  caption: "A ball of gas is squeezed by its own gravity and by the pressure P_s of the gas around it, and only its own pressure holds against both. Below the Bonnor-Ebert mass M_BE they can balance, but a heavier ball has no balance and falls in on itself. Four times the outside pressure halves this limit, and warmer gas raises it. The gas has the same temperature everywhere, starts at rest and has no magnetic field, and the sizes and the fall are only a sketch.",
+  draw(t) {
+    let s = "";
+    EBERT.forEach(({ m, R }, i) => {
+      const cx = i ? 266 : 92, cy = 90, r = i ? R * Math.max(0.1, fallen(Math.min(1, t / 4))) : R, f = r / R;
+      for (const q of [1, 0.75, 0.5, 0.27]) s += area(range(0, TAU, 40).map((a): P2 => [cx + r * q * Math.cos(a), cy + r * q * Math.sin(a)]));
+      s += dot(cx, cy, R, i ? "pp-dashed" : "pp-line") + (i ? dot(cx, cy, r, "pp-line") : "");
+      for (let k = 0; k < 8; k++) {
+        const c = Math.cos((k * TAU) / 8), d = Math.sin((k * TAU) / 8), c2 = Math.cos(((k + 0.5) * TAU) / 8), d2 = Math.sin(((k + 0.5) * TAU) / 8);
+        s += arrow(cx + c * (r + 22), cy + d * (r + 22), cx + c * (r + 2), cy + d * (r + 2), "pp-line", 8) + (f > 0.45 ? (k % 2 ? arrow(cx + c2 * r * 0.35, cy + d2 * r * 0.35, cx + c2 * r * 0.92, cy + d2 * r * 0.92, "pp-c pp-dash", 8) : arrow(cx + c2 * r * 0.92, cy + d2 * r * 0.92, cx + c2 * r * 0.35, cy + d2 * r * 0.35, "pp-b", 8)) : "");
+      }
+      s += text(cx, 180, `${sym("M")} = ${m} ${sym("M", "BE")}`) + small(cx, 198, i ? "falls in" : "holds");
+    });
+    return s + arrow(14, 219, 38, 219, "pp-line", 8) + text(43, 224, sym("P", "s"), "start") + arrow(98, 219, 122, 219, "pp-b", 8) + small(127, 224, "gravity", "start") + arrow(202, 219, 230, 219, "pp-c pp-dash", 8) + small(235, 224, "own pressure", "start");
+  },
+};
+/** Clouds of one mass and size: the virial ratio, and the random speeds compared with the middle cloud. */
+export const CLOUDS = [2, 1, 0.5].map((a) => ({ alpha: a, speed: Math.sqrt(a) }));
+const threeClouds: Picture = {
+  entries: ["virial-ratio", "virial-parameter-observed"], title: "Motion against gravity in three clouds", w: 360, h: 240, still: 0,
+  alt: "Three clouds of the same mass and size with long, middling and short arrows inside. Under each, two bars compare 2T with the size of W. In the first 2T is twice as high, in the second they are equal, and in the third 2T is half as high. The first cloud spreads and the third falls in.",
+  caption: "T is the energy of the motion and heat of the gas, shown by the arrows inside, and |W| is the size of the energy of its gravity. In balance, twice T equals |W|; with more motion gravity cannot hold the cloud at this size, and with less the cloud falls in. The ratio can be measured as 5σ_1D²R/(GM), from the spread σ_1D of the speeds along the line of sight, the radius R and the mass M, which is exact for a ball of even density. Magnetic forces and forces on the surface are left out.",
+  draw() {
+    const R = 35, cy = 68, gy = 190, u = 40, words = ["spreads", "in balance", "falls in"];
+    return CLOUDS.map(({ alpha, speed }, i) => {
+      const cx = 62 + i * 118;
+      let s = area(range(0, TAU, 50).map((a): P2 => [cx + R * Math.cos(a), cy + R * Math.sin(a)]), "pp-water") + dot(cx, cy, R, "pp-ring") + text(cx, 18, `${sym("α", "vir")} = ${alpha === 0.5 ? "½" : alpha}`);
+      for (let k = 0; k < 8; k++) { const a = (k * TAU) / 8 + 0.3, q = k % 2 ? 14 : 23, d = k * 2.4 + 0.7, L = 11 * speed, x = cx + q * Math.cos(a), y = cy + q * Math.sin(a); s += arrow(x - (L / 2) * Math.cos(d), y - (L / 2) * Math.sin(d), x + (L / 2) * Math.cos(d), y + (L / 2) * Math.sin(d), "pp-a", 6); }
+      if (i !== 1) for (const a of [0, 1, 2, 3].map((k) => (k + 0.5) * (TAU / 4))) { const p = i ? 17 : 4, q = i ? 4 : 17; s += arrow(cx + (R + p) * Math.cos(a), cy + (R + p) * Math.sin(a), cx + (R + q) * Math.cos(a), cy + (R + q) * Math.sin(a), "pp-b", 8); }
+      return s + line(cx - 40, gy, cx + 40, gy, "pp-line") + box(cx - 32, gy - u * alpha, 26, u * alpha, "pp-area") + box(cx - 32, gy - u * alpha, 26, u * alpha, "pp-frame") + box(cx + 6, gy - u, 26, u, "pp-area-b") + box(cx + 6, gy - u, 26, u, "pp-frame") + text(cx - 19, gy + 17, `2${sym("T")}`) + text(cx + 19, gy + 17, `|${sym("W")}|`) + text(cx, 232, words[i]!);
+    }).join("");
+  },
+};
+/** Share of excited molecules that give off light, for a density in units of n_crit; the three boxes, with 8 of them in each. */
+export const shining = (x: number): number => 1 / (1 + x);
+export const DENSITIES = [1 / 3, 1, 3].map((x) => ({ x, gas: Math.round(18 * x), light: Math.round(8 * shining(x)) }));
+const race: Picture = {
+  entries: ["line-critical-density"], title: "Shine first, or be knocked down first", w: 360, h: 226, still: 0,
+  alt: "Three boxes with 8 ringed molecules each and with 6, 18 and 54 small dots of hydrogen. In the thinnest gas 6 of the 8 send out a wavy arrow of light. At the critical density 4 do, and in the densest gas 2. The others are struck by a small dot.",
+  caption: "An excited molecule loses its energy by giving off light, with the chance A_10 in each second, or in a collision with a hydrogen molecule, nk_10 times a second at the density n. At the critical density n_crit both are equally likely. In thin gas most excited molecules shine, but few get excited, because that takes collisions too, so the line comes mainly from gas of about this density and above. The molecule has two levels only, and its light leaves the cloud.",
+  draw() {
+    const d = 106, y = 28, hits = [2, 6, 0, 4, 7, 1, 3, 5], name = ["⅓", "", "3"];
+    return DENSITIES.map(({ gas, light }, i) => {
+      const x = 10 + i * 117, spots = range(0, 8, 8).filter((k) => k !== 4).map((k): P2 => [x + 14 + (k % 3) * 31, y + 20 + Math.floor(k / 3) * 34]), knocked = new Set(hits.slice(0, 8 - light));
+      let s = box(x, y, d, d, "pp-frame");
+      spots.forEach(([p, q], k) => {
+        s += dot(p, q, 6, "pp-b") + dot(p, q, 3.4, "pp-b pp-full");
+        s += knocked.has(k) ? dot(p + 8, q - 7, 2.3, "pp-a pp-full") + line(p + 9, q + 1, p + 14, q + 3, "pp-line") + line(p + 13, q - 4, p + 18, q - 5, "pp-line") + line(p - 1, q - 9, p - 2, q - 14, "pp-line") : path(range(0, 9, 30).map((u) => [p + 7 + u, q - 2.6 * Math.sin((TAU * u) / 4.5)]), "pp-c") + arrow(p + 15, q, p + 23, q, "pp-c", 7);
+      });
+      const free: P2[] = [];
+      for (let k = 0; free.length < gas - knocked.size && k < 3000; k++) { const [u, v] = spread(k), p = x + 4 + u * (d - 8), q = y + 4 + v * (d - 8); if (spots.every(([a, b], j) => (knocked.has(j) ? Math.hypot(p - a - 5, q - b + 3) > 15 : Math.abs(q - b) > 11 || p < a - 11 || p > a + 28)) && free.every(([a, b]) => Math.hypot(p - a, q - b) > 5.5)) free.push([p, q]); }
+      return s + free.map(([p, q]) => dot(p, q, 2.3, "pp-a pp-full")).join("") + text(x + d / 2, 19, `${name[i]}${name[i] ? " " : ""}${sym("n", "crit")}`) + text(x + d / 2, 154, `${light} of 8 shine`);
+    }).join("") + dot(18, 184, 6, "pp-b") + dot(18, 184, 3.4, "pp-b pp-full") + small(32, 189, "excited molecule", "start") + dot(196, 184, 2.3, "pp-a pp-full") + small(206, 189, "hydrogen molecule", "start") + path(range(0, 11, 30).map((u) => [12 + u, 209 - 2.6 * Math.sin((TAU * u) / 5.5)]), "pp-c") + arrow(22, 209, 31, 209, "pp-c", 7) + small(38, 214, "light", "start") + line(192, 203, 194, 208, "pp-line") + line(198, 209, 204, 208, "pp-line") + line(195, 212, 199, 216, "pp-line") + small(210, 214, "knocked down, no light", "start");
+  },
+};
+
 export const PLASMAS: Picture[] = [
   swinging, mirror, screening, ball, ownBall, coupling, helix, fast, crossed, pushed, diamagnetic, hybrid, alfven, carried, pressures, slipping, frozen, rings, knudsen,
   jeans, jeansCube, collapse, bubbles, disc, landing, shock, births, widths,
   spectra, stretched, thinning, past, histories, eras, shapes, distances, looked, toomre,
+  aimed, numbered, bending, squeezedBall, threeClouds, race,
 ];

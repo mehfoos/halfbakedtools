@@ -372,6 +372,23 @@ const beats: Picture = {
   },
 };
 
+// Added 26 December 2026.
+/** An orbit under an inverse-square pull: u = 1/r against the angle, in units of the level about which it swings. */
+export const BINET = { e: 0.5, p: 54, turns: 1.5 };
+export const swingU = (psi: number): number => 1 + BINET.e * Math.cos(psi);
+const binet: Picture = {
+  entries: ["orbit-differential-equation"], title: "An orbit is a simple swing in 1/r", w: 360, h: 190, still: 1, loop: 6,
+  alt: "Left: a body goes round an ellipse with the centre of force at one focus, joined to it by a line r at the angle psi. Right: u, which is one divided by r, against psi is a cosine wave about a dashed level. A dot runs along the wave in step with the body.",
+  caption: "The equation uses u = 1/r in place of the distance r, and the angle ψ in place of the time. For a pull that falls with the square of the distance, its right side is a constant, the dashed level. So u swings about that level like a weight on a spring, once in each turn, and this wave is the ellipse on the left. The force must act along the line r and depend only on the distance, and the angular momentum must not be zero.",
+  draw(t) {
+    // The angle grows evenly here, not the time: the equation holds no time.
+    const { p, turns } = BINET, psi = (TURN * t) / 6, cx = 122, cy = 96, at = (a: number): Pt => [cx + (p / swingU(a)) * Math.cos(a), cy - (p / swingU(a)) * Math.sin(a)], [x, y] = at(psi), gx = 208, gy = 160, k = 72, X = (a: number): number => gx + (134 * a) / (TURN * turns), Y = (a: number): number => gy - k * swingU(a), m = psi / 2, near = p / 1.5;
+    return path(range(0, TURN, 120).map(at), "pp-line") + line(cx, cy, cx + near, cy, "pp-thin pp-dash") + arc(cx, cy, 17, 0, psi, "pp-line") + (psi < 0.6 ? "" : text(cx + 29 * Math.cos(m), cy - 29 * Math.sin(m) + 5, sym("ψ"), "middle", "pp-on")) + line(cx, cy, x, y, "pp-b") + dot(cx, cy, 5, "pp-block") + dot(x, y, 6, "pp-a pp-full") + text(cx + (p / swingU(psi)) * 0.72 * Math.cos(psi) - 12 * Math.sin(psi), cy - (p / swingU(psi)) * 0.72 * Math.sin(psi) - 12 * Math.cos(psi) + 5, sym("r"), "middle", "pp-on")
+      + axes(gx, gy, 146, 136, "", sym("u")) + text(gx + 142, gy + 19, sym("ψ")) + line(gx, gy - k, gx + 138, gy - k, "pp-thin pp-dash") + path(range(0, TURN * turns, 90).map((a): Pt => [X(a), Y(a)]), "pp-a") + line(X(psi), gy, X(psi), Y(psi), "pp-b") + dot(X(psi), Y(psi), 6, "pp-a pp-full") + line(X(TURN), gy, X(TURN), gy + 5, "pp-line") + text(X(TURN), gy + 19, "one turn", "middle", "pp-small") + text(gx, gy + 19, "0", "middle", "pp-small");
+  },
+};
+
 export const FRAMES: Picture[] = [
   valley, nudged, family, lenz, equalAreas, stars, miss, volley, rings, target, puck, walk, slide, carousel, tower, foucault, skew, flip, wobble, top, modes, beats,
+  binet,
 ];

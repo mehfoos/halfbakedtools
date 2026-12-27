@@ -1,5 +1,5 @@
 // Heat, gases and thermodynamics.
-import { arrow, area, axes, box, dot, line, n, path, range, span, sym, text, vector, type Picture } from "./draw.ts";
+import { DEG, arrow, area, axes, box, dot, line, n, path, range, span, sym, text, vector, type Picture } from "./draw.ts";
 
 type Pt = [number, number];
 const rect = (x: number, y: number, w: number, h: number, cls: string): string => area([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], cls);
@@ -198,7 +198,7 @@ export function crowd(count: number, seed: number): { others: Pt[]; path: Pt[] }
 }
 export const PATHS = [crowd(15, 304779), crowd(30, 270436)];
 const freePath: Picture = {
-  entries: ["mean-free-path", "mean-free-time"], title: "How far until the next hit?", w: 360, h: 200, still: 5, loop: 5.6,
+  entries: ["mean-free-path", "mean-free-time"], title: "How far until the next hit?", w: 360, h: 200, still: 5.6, loop: 5.6,
   alt: "Two crowds of molecules, the second twice as dense. A molecule zigzags through each, turning at every hit. In the denser crowd it is hit twice as often, so its straight stretches are half as long on average.",
   caption: "The dark molecule turns each time it hits another. The straight stretches between the hits have different lengths, and λ is their average. At twice the pressure and the same temperature there are twice as many molecules in the same space, so λ is half as long. The speeds are the same, so the average time τ between hits is halved too. The other molecules are held still here to make the path easy to see.",
   draw(t) {
@@ -400,7 +400,104 @@ const release: Picture = {
   },
 };
 
+// Added 26 December 2026.
+/** Heat in units of m c T_A: 1/T in units of 1/T_A after the heat q, and the area under it, which is ΔS in units of m c. */
+export const WARMING = { ends: [0, 1, 3], inverse: (q: number): number => 1 / (1 + q), gained: (a: number, b: number): number => Math.log((1 + b) / (1 + a)) };
+const slices: Picture = {
+  entries: ["entropy-change", "entropy-change-heating"], title: "Heat divided by temperature, slice by slice", w: 360, h: 228, still: 0,
+  alt: "A falling curve of one over the temperature against the heat taken in. The area under it is cut into thin upright slices. Two shaded parts, one tall and narrow and one low and wide, are equally large.",
+  caption: "Each thin slice is a little heat dQ divided by the temperature T at that moment, and all the slices together are the change in entropy, ΔS. Going from T_A to 2T_A takes half as much heat as going from 2T_A to 4T_A, yet the two areas are equal, because only the ratio of the absolute temperatures counts. The object, of mass m, is warmed slowly at a steady pressure; a quick warming to the same temperature changes its entropy by as much. Its specific heat c stays the same, and nothing melts or boils.",
+  draw() {
+    const gx = 48, gy = 172, px = 92, H = 134, { inverse, ends } = WARMING, X = (q: number): number => gx + px * q, Y = (q: number): number => gy - H * inverse(q), under = (a: number, b: number): Pt[] => [[X(a), gy], ...range(a, b, 40).map((q): Pt => [X(q), Y(q)]), [X(b), gy]], mc = `${sym("m")}${sym("c")}`, TA = sym("T", "A");
+    return area(under(0, 1), "pp-area-b") + area(under(1, 3)) + range(0.1, 2.9, 28).map((q) => line(X(q), gy, X(q), Y(q), "pp-thin pp-faint")).join("") + area(under(0.3, 0.4), "pp-b pp-full") + line(X(1), gy + 5, X(1), Y(1), "pp-line") + line(X(3), gy + 5, X(3), Y(3), "pp-line") + axes(gx, gy, 304, 158, "", "") + path(range(0, 3, 80).map((q) => [X(q), Y(q)]), "pp-a")
+      + line(X(0.35), Y(0.35) - 3, X(0.6), 46, "pp-thin") + text(X(0.63), 43, `one slice: d${sym("Q")} wide, 1/${sym("T")} high`, "start") + text(X(0.68), gy - 24, `${mc} ln 2`, "middle", "pp-on") + text(X(1.9), gy - 14, `${mc} ln 2`, "middle", "pp-on") + text(X(1.55), 84, `${D}${sym("S")} = both areas`, "start")
+      + text(gx - 6, 22, `1/${sym("T")}`, "end") + text(gx - 6, Y(0) + 5, `1/${TA}`, "end") + ["", "2", "4"].map((k, i) => text(X(ends[i]!), gy + 21, k + TA)).join("") + ["0", `${mc}${TA}`, `3${mc}${TA}`].map((s, i) => text(X(ends[i]!), gy + 45, s)).join("") + text(8, gy + 21, sym("T"), "start") + text(8, gy + 45, sym("Q"), "start");
+  },
+};
+/** The Carnot cycle above as temperature against entropy: T in units of T_c, S in any unit. */
+export const TS = { Tc: 1, Th: 1.5, S: [1, 3] };
+/** Entropy and temperature after s of the four steps. */
+export function around(s: number): Pt {
+  const i = Math.floor(s) % 4, f = s % 1, [a, b] = TS.S as Pt;
+  return [[a + (b - a) * f, TS.Th], [b, TS.Th + (TS.Tc - TS.Th) * f], [b + (a - b) * f, TS.Tc], [a, TS.Tc + (TS.Th - TS.Tc) * f]][i] as Pt;
+}
+const roundTrip: Picture = {
+  entries: ["entropy-reversible-cycle"], title: "Entropy borrowed and given back", w: 360, h: 232, still: 1, loop: 8,
+  alt: "A rectangle on a graph of temperature against entropy. A dot runs round it clockwise: right along the top at the hot temperature, down, left along the bottom at the cold temperature, and up again to where it began.",
+  caption: "This is a Carnot cycle, the simplest reversible one. The gas takes in the heat Q_h at the hot temperature T_h, both shaded areas together, and its entropy S grows by Q_h/T_h. It gives off less heat, Q_c, the lower area, but at the lower temperature T_c, so its entropy falls by just as much. After any complete reversible cycle the entropy is back where it started.",
+  draw(t) {
+    const gx = 44, gy = 206, X = (S: number): number => gx + 78 * S - 10, Y = (T: number): number => gy - 92 * T, [a, b] = TS.S.map(X) as Pt, h = Y(TS.Th), c = Y(TS.Tc), [S, T] = around(t / 2), Qc = sym("Q", "c"), Qh = sym("Q", "h");
+    return rect(a, c, b - a, gy - c, "pp-area") + rect(a, h, b - a, c - h, "pp-area-b") + line(gx, h, a, h, "pp-thin pp-dash") + line(gx, c, a, c, "pp-thin pp-dash") + axes(gx, gy, 306, 178, sym("S"), sym("T")) + line(b, h, b, c, "pp-line pp-dash") + line(a, c, a, h, "pp-line pp-dash") + arrow(a, h, b, h, "pp-b pp-thick", 11) + arrow(b, c, a, c, "pp-a pp-thick", 11)
+      + text(gx - 7, h + 5, sym("T", "h"), "end") + text(gx - 7, c + 5, sym("T", "c"), "end") + text((a + b) / 2, h - 11, `gains ${Qh}/${sym("T", "h")}`) + text((a + b) / 2, c + 23, `loses ${Qc}/${sym("T", "c")}`) + text((a + b) / 2, h + 28, `${Qh} − ${Qc}`) + text((a + b) / 2, gy - 22, Qc) + dot(X(S), Y(T), 6, "pp-c pp-full") + text(200, 18, STEPS[Math.floor(t / 2) % 4]!);
+  },
+};
+/** Entropy of a system in two states that are set from outside, against T/T₀, and the temperatures after each round of cooling. */
+export const STAIRS = { weak: (T: number): number => T, strong: (T: number): number => T / 2, T: [1, 0.5, 0.25, 0.125] };
+const stairs: Picture = {
+  entries: ["third-law-of-thermodynamics"], title: "Smaller and smaller steps down to zero", w: 360, h: 226, still: 0,
+  alt: "Two lines of entropy against temperature fan out from the corner at absolute zero. A staircase between them runs to the left, down and across. Each step is half as large as the one before, and it crowds towards the corner.",
+  caption: "Each upright step changes the state at a steady temperature T, for example by making a magnetic field stronger, and each level step then cools the system without any exchange of heat. The two lines are the entropy S of one system in a weak and in a strong field. They meet at absolute zero, so the change in entropy ΔS_T shrinks as T falls. Here T halves each round, starting from T_0, and no finite number of rounds reaches zero. The straight lines are only a sketch.",
+  draw() {
+    const gx = 36, gy = 186, k = 264, X = (T: number): number => gx + k * T, Y = (S: number): number => gy - 148 * S, { weak, strong, T } = STAIRS, T0 = sym("T", "0");
+    return axes(gx, gy, 312, 172, sym("T"), sym("S")) + line(gx, gy, X(1.06), Y(weak(1.06)), "pp-line") + line(gx, gy, X(1.06), Y(strong(1.06)), "pp-line pp-dash") + T.slice(0, 3).map((q, i) => line(X(q), Y(strong(q)), X(q), gy + 5, "pp-thin pp-dash") + text(X(q), gy + 22, T0 + ["", "/2", "/4"][i])).join("")
+      + T.map((q) => arrow(X(q), Y(weak(q)), X(q), Y(strong(q)), "pp-b", 4 + 6 * q) + arrow(X(q), Y(strong(q)), X(q / 2), Y(strong(q)), "pp-a", 4 + 6 * q)).join("") + text(X(1) + 9, Y(0.76), `${D}${sym("S", "T")}`, "start") + text(X(0.73), Y(0.5) - 8, "cools", "middle", "pp-small") + text(X(0.62), Y(0.8), "weak field", "end") + text(X(0.74), Y(0.17), "strong field", "middle", "pp-on") + text(gx - 6, gy + 18, "0", "end");
+  },
+};
+/** Molecules in a box whose right wall has a marked patch and a hole of the same height. The numbers were picked so that both are reached equally often. */
+export const WALL = { N: 26, W: 178, H: 112, patch: [12, 42] as Pt, hole: [68, 98] as Pt, loop: 7, r: 3, seed: [28.31, 1.55] as Pt };
+export const wallRun = (seed: Pt): { x: number; y: number; vx: number; vy: number; out: number; hits: number[] }[] => Array.from({ length: WALL.N }, (_, i) => {
+  const { W, H, patch, hole, loop } = WALL, v = 40 + ((i * seed[0]) % 60), a = i * 2.4 + seed[1], vx = v * Math.cos(a), vy = v * Math.sin(a), x = ((0.2 + i * 0.7549) % 1) * W, y = ((0.3 + i * 0.5698) % 1) * H, s = Math.abs(vx), hits: number[] = [];
+  for (let t = (vx > 0 ? W - x : W + x) / s; t < loop; t += (2 * W) / s) { const q = fold(y + vy * t, H); if (q > hole[0] && q < hole[1]) return { x, y, vx, vy, out: t, hits }; if (q > patch[0] && q < patch[1]) hits.push(t); }
+  return { x, y, vx, vy, out: 99, hits };
+});
+export const WALLED = wallRun(WALL.seed);
+export const PARTS = [0, 60, 180].map((deg) => ({ deg, part: Math.max(0, Math.cos(deg * DEG)) })); // the share of the speed that points at the wall
+const patchAndHole: Picture = {
+  entries: ["wall-collision-rate"], title: "Counting hits, and why there is a quarter", w: 360, h: 236, still: 4.75, loop: WALL.loop,
+  alt: "Molecules fly about in a box. Counters show how many hit a marked patch of the right wall and how many leave through a hole of the same size below it. Three arrows underneath show a velocity straight at a wall, at 60 degrees and away from it.",
+  caption: "On average, the patch A is hit as often as a molecule leaves through the hole of the same size. Half of the molecules move towards the wall, and what counts is the part of their velocity (full arrow) that points at it (dashed arrow). Taken over all their directions in space, not only the flat ones drawn here, that part averages half the speed, so ½ × ½ gives the quarter. The molecules fly at random, and are drawn too large, too few and without collisions; a real hole must be so small that the gas inside hardly changes.",
+  draw(t) {
+    const x0 = 10, y0 = 10, { W, H, r, patch, hole } = WALL, wall = x0 + W + 2 * r + 2, top = y0 + r, vbar = '<tspan class="pp-i" text-decoration="overline">v</tspan>', count = (f: (m: (typeof WALLED)[number]) => number): number => WALLED.reduce((s, m) => s + f(m), 0);
+    let s = path([[wall, y0], [x0, y0], [x0, y0 + H + 2 * r], [wall, y0 + H + 2 * r]], "pp-line") + path([[wall, y0], [wall, top + hole[0] - r]], "pp-ground") + path([[wall, top + hole[1] + r], [wall, y0 + H + 2 * r]], "pp-ground") + line(wall, top + patch[0] - r, wall, top + patch[1] + r, "pp-b pp-thick") + line(wall + 3, top + patch[0] - r, wall + 3, top + patch[1] + r, "pp-b pp-thick");
+    for (const m of WALLED) {
+      const at = (u: number): Pt => (u < m.out ? [x0 + r + fold(m.x + m.vx * u, W), top + fold(m.y + m.vy * u, H)] : [x0 + r + W + (u - m.out) * Math.abs(m.vx), top + fold(m.y + m.vy * m.out, H) + (u - m.out) * m.vy * (Math.floor((m.y + m.vy * m.out) / H) % 2 ? -1 : 1)]), [x, y] = at(t), hit = m.hits.find((u) => t >= u && t < u + 0.35);
+      if (x < 350 && y > 6 && (x < wall || y < 114)) s += path(range(t - 0.18, t, 5).map(at), "pp-thin") + dot(x, y, r, "pp-a pp-full");
+      if (hit !== undefined) { const [p, q] = at(hit); s += dot(p, q, 8, "pp-b"); }
+    }
+    s += text(wall + 12, top + (patch[0] + patch[1]) / 2 + 5, `hits on ${sym("A")}: ${count((m) => m.hits.filter((u) => u <= t).length)}`, "start", "pp-on") + text(wall + 12, 130, `out through the hole: ${count((m) => (m.out <= t ? 1 : 0))}`, "start", "pp-on") + text(350, 21, `${sym("J")} = ${half} × ${half} × ${sym("ρ")}${vbar}`, "end", "pp-on");
+    return s + PARTS.map(({ deg, part }, i) => {
+      const x = [40, 158, 300][i]!, y = 192, L = 42, dx = L * Math.cos(deg * DEG), dy = -L * Math.sin(deg * DEG), w = [92, 210, 326][i]!;
+      return line(w, 154, w, 206, "pp-ground") + arrow(x, y, x + dx, y + dy, "pp-a") + (part ? arrow(x, y + 8, x + L * part, y + 8, "pp-b pp-dash", 7) : "") + dot(x, y, 4, "pp-a pp-full") + text(w - 26, 228, ["all of the speed", "half of it", "none"][i]!, "middle", "pp-small");
+    }).join("");
+  },
+};
+/** Three gas layers with drift speeds 2, 1 and 0 (in units of `drift` a second), and two molecules that cross into the middle one and back. Lengths are in the drawing's units. */
+export const LAYERS = { y: [46, 106, 166], v: [2, 1, 0], drift: 28.5, x0: 90, W: 228, l: 60, loop: 8, go: 1, back: 5.6, flight: 1.5 };
+/** Place of the molecule that lives in layer k, 0 or 2, at the time t, and the layer in which it last collided. */
+export function crosser(k: number, t: number): { x: number; y: number; from: number; flying: boolean } {
+  const { y, v, drift, x0, W, loop, go, back, flight: f } = LAYERS, home = v[k]! * drift, mid = v[1]! * drift, part = (a: number, b: number): number => Math.max(0, Math.min(t, b) - a), side = (57 / f) * part(go, go + f);
+  const whole = home * (go + f) + 57 + mid * (back + f - go - f) + home * (loop - back - f), rest = W * Math.ceil(whole / W) - whole; // drifts sideways on the way back, so that the loop closes
+  const run = [265, 230][k / 2]! - x0 + home * part(0, go + f) + side + mid * part(go + f, back + f) + (rest / f) * part(back, back + f) + home * part(back + f, loop), a = part(go, go + f) / f, b = part(back, back + f) / f;
+  return { x: x0 + (((run % W) + W) % W), y: y[k]! + (y[1]! - y[k]!) * (a - b), from: t >= go + f && t < back + f ? 1 : k, flying: (a > 0 && a < 1) || (b > 0 && b < 1) };
+}
+const sliding: Picture = {
+  entries: ["gas-viscosity"], title: "Molecules that carry momentum across", w: 360, h: 220, still: 2.3, loop: LAYERS.loop,
+  alt: "Three layers of gas, one above the other. The top one drifts fast to the right, the middle one half as fast and the bottom one stands still. A molecule crosses from the top layer into the middle one with a long forward arrow, and another comes up from the bottom layer without an arrow.",
+  caption: "Each molecule brings along the drift velocity (arrow) of the layer where it last collided, about one mean free path l away. One from the fast layer speeds the middle one up, and one from the layer at rest holds it back: that is the viscosity. For the same number of molecules in each cubic metre, a longer l bridges a larger difference in speed, so the gas is more viscous. This is a sketch, with the drift drawn far too large beside the random motion.",
+  draw(t) {
+    const { y, v, drift, x0, W, l } = LAYERS, cls = ["pp-a pp-full", "pp-wheel", "pp-b pp-full"], unit = 21, tri = (u: number): number => Math.abs((((u % 1) + 1) % 1) * 4 - 2) - 1;
+    let s = [16, 76, 136, 196].map((q) => line(8, q, x0 + W + 4, q, "pp-thin pp-dash")).join("");
+    y.forEach((c, k) => {
+      s += (v[k] ? arrow(14, c + 8, 14 + unit * v[k]!, c + 8, "pp-c") : "") + text(14, c - 6, ["fast", "slower", "at rest"][k]!, "start");
+      for (let i = 0; i < 6; i++) { const at = (u: number): Pt => [x0 + ((((i * W) / 6 + 12 + k * 45 + v[k]! * drift * u + 13 * tri(u + i * 0.37 + k * 0.2)) % W) + W) % W, c + 20 * tri(((i % 2 ? 5 : 7) * u) / 8 + i * 0.29 + k * 0.13)], [p, q] = at(t), [p0, q0] = at(t - 0.12); s += (Math.abs(p - p0) < 40 ? line(p0, q0, p, q, "pp-thin") : "") + dot(p, q, 4, cls[k]!); }
+    });
+    for (const k of [0, 2]) { const m = crosser(k, t); s += dot(m.x, m.y, m.flying ? 6 : 4, cls[m.from]!) + (m.flying && v[m.from] ? arrow(m.x + 8, m.y, m.x + 8 + unit * v[m.from]!, m.y, "pp-c") : ""); }
+    return s + span(334, y[1]!, 334, y[1]! - l, "") + text(342, 81, sym("l"), "start") + text(14, 214, "→ drift velocity of the layer", "start", "pp-small");
+  },
+};
+
 export const HEAT: Picture[] = [
   bars, plate, flask, held, mixing, plateau, slabs, glow, squeeze, hotter, mixed, dalton, freePath, speeds, ways, damp,
   byGas, steady, doubling, books, twoWays, adiabat, engine, fridge, cycle, gap, downhill, release,
+  slices, roundTrip, stairs, patchAndHole, sliding,
 ];

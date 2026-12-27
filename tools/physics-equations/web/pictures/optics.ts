@@ -419,4 +419,36 @@ const stars: Picture = {
   },
 };
 
-export const OPTICS: Picture[] = [refraction, mirror, trapped, polariser, glare, flat, bowl, dish, pond, round, projector, strength, pair, loupe, relaxed, telescope, microscope, steps, ripples, extra, fringes, narrow, chain, film, interferometer, grating, crystal, stars];
+// Added 26 December 2026.
+export const TUBE = { obj: 20, L: 120, eye: 45, h: 5 };
+const distant: Picture = {
+  entries: ["microscope-magnification-at-infinity"], title: "A microscope for a relaxed eye", w: 360, h: 196, still: 0,
+  alt: "Three rays from the tip of a tiny object pass a small lens and meet at the tip of a larger upside-down image. The image stands at the focal point of a second lens, and the rays leave that lens parallel to each other and enter an eye.",
+  caption: "The objective makes a real image of the tiny object, upside down and L/f_obj times as large. This first image stands at the focal point of the eyepiece, so its light leaves as parallel rays, and the eye can look relaxed, as at something far away. The eyepiece adds the factor d_near/f_eye, where d_near is the closest distance at which the eye sees clearly. The formula takes L to be much longer than the focal length of the objective and all the angles to be small; here the focal lengths and the angles are drawn larger so that the rays can be seen.",
+  draw() {
+    const { obj, L, eye: e, h } = TUBE, x = 62, y = 78, i = obj + L, o = 1 / (1 / obj - 1 / i), H = (h * i) / o, I = x + i, X = I + e, k = H / e, at = 40, g = 146;
+    let s = line(6, y, 354, y, "pp-thin") + lens(x, y, 23, 50) + lens(X, y, 54, 170);
+    for (const F of [x, x + obj, I, X]) s += line(F, F === X ? y + 56 : F === x ? y + 26 : y + 4, F, g, "pp-thin pp-dots");
+    for (const v of [-18, 0, 18]) { const out = H + ((H - v) * e) / i, cls = v ? "pp-c" : "pp-b"; s += line(x - o, y - h, x, y + v, cls) + ray(x, y + v, I, y + H, cls, 0.45) + line(I, y + H, X, y + out, cls) + ray(X, y + out, X + at - 11, y + out - k * (at - 11), cls, 0.7); }
+    const mid = y + H + (H * e) / i;
+    s += upright(x - o, y, h, "pp-a pp-thick") + upright(I, y, -H, "pp-a") + eye(X + at, mid - k * at, Math.PI + Math.atan(k)) + dot(x + obj, y, 3, "pp-line pp-full") + dot(I, y, 3, "pp-line pp-full");
+    return s + span(x, g, x + obj, g, lab("f", "obj")) + span(x + obj, g, I, g, sym("L")) + span(I, g, X, g, lab("f", "eye")) + text(5, y + 21, "object", "start", "pp-small") + text(I - 12, y - 11, "first image", "middle", "pp-small") + text(x, y - 32, "objective", "middle", "pp-small") + text(X, 17, "eyepiece", "middle", "pp-small") + text(X + at + 6, y + 36, "eye", "middle", "pp-small");
+  },
+};
+export const HALF = { arrow: Math.SQRT1_2, share: 0.5 };
+const anyWay: Picture = {
+  entries: ["unpolarised-light-polariser"], title: "Half gets through, however the filter is turned", w: 360, h: 216, still: 1.9, loop: 8,
+  alt: "On the left a star of six double arrows shows light that swings in every direction. In the middle a round filter with parallel lines turns. On the right one double arrow of constant length turns with the filter. The bar below it stays half full.",
+  caption: "Unpolarised light swings in every direction across the beam, changing all the time: a star of arrows, seen along the beam. A perfect filter passes only the part of each along its axis, drawn as lines. Averaged over all directions that is half of the intensity, whichever way the filter is turned. The arrow on the right is √½ as long as each arrow on the left, because the intensity goes as the square of the strength of the swing: half the intensity means √½ of the strength.",
+  draw(t) {
+    const a = (Math.PI * t) / 8, y = 74, R = 56, E = 46, g = 164;
+    const swing = (x: number, b: number, L: number, cls: string, head = 9): string => arrow(x, y, x + L * Math.sin(b), y - L * Math.cos(b), cls, head) + arrow(x, y, x - L * Math.sin(b), y + L * Math.cos(b), cls, head);
+    let s = [0, 1, 2, 3, 4, 5].map((k) => swing(52, k * 30 * DEG, E, "pp-a", 8)).join("") + arrow(103, y, 121, y, "pp-thin", 7) + arrow(242, y, 266, y, "pp-thin", 7) + dot(180, y, R, "pp-block");
+    const ux = Math.sin(a), uy = -Math.cos(a);
+    for (const q of range(-48, 48, 8)) { const h = Math.sqrt(R * R - q * q) - 2; s += line(180 - uy * q + ux * h, y + ux * q + uy * h, 180 - uy * q - ux * h, y + ux * q - uy * h, q === 0 ? "pp-b" : "pp-thin"); }
+    s += swing(308, a, E * HALF.arrow, "pp-b") + box(12, g, 80, 14, "pp-area") + box(12, g, 80, 14, "pp-frame") + box(268, g, 80 * HALF.share, 14, "pp-area-b") + box(268, g, 80, 14, "pp-frame") + line(308, g - 5, 308, g + 19, "pp-line");
+    return s + text(52, g + 35, lab("I", "0")) + text(308, g + 35, `${sym("I")} = ½ ${lab("I", "0")}`) + text(180, y + R + 18, "filter", "middle", "pp-small") + text(180, g + 12, "intensity", "middle", "pp-small");
+  },
+};
+
+export const OPTICS: Picture[] = [refraction, mirror, trapped, polariser, glare, flat, bowl, dish, pond, round, projector, strength, pair, loupe, relaxed, telescope, microscope, steps, ripples, extra, fringes, narrow, chain, film, interferometer, grating, crystal, stars, distant, anyWay];

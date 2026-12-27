@@ -85,7 +85,7 @@ const stirling: Picture = {
 export const WALK = { steps: 100, walkers: 30, unit: 3.6 };
 export const walks: number[][] = range(1, WALK.walkers, WALK.walkers - 1).map((s) => { const r = seeded(s * 1009); let x = 0; return [0, ...range(1, WALK.steps, WALK.steps - 1).map(() => (x += r() < 0.5 ? -1 : 1))]; });
 const walker: Picture = {
-  entries: ["random-walk-mean-square", "random-walk-diffusion-coefficient"], title: "Thirty random walks", w: 360, h: 236, still: 7, loop: 8,
+  entries: ["random-walk-mean-square", "random-walk-diffusion-coefficient"], title: "Thirty random walks", w: 360, h: 236, still: 8, loop: 8,
   alt: "Thirty jagged lines start at one point and wander up and down as the number of steps grows. Two smooth curves, plus and minus l times the square root of n, open out like a trumpet and hold most of the lines. One walk is drawn darker.",
   caption: "Each line is a walk along a line: every step has the length l and goes up or down with equal chance, whatever the earlier steps were. The smooth curves are ±l√n, the typical distance from the start, so four times as many steps take you only twice as far. With one step each time Δt, this distance is √(2Dt), where D = l²/(2Δt).",
   draw(t) {
@@ -360,4 +360,81 @@ const jitter: Picture = {
   },
 };
 
-export const RANDOM: Picture[] = [shares, counts, bell, stirling, walker, cloud, fick, twoTimes, forget, noise, condensate, chain, square, valleys, isotherms, second, balance, johnson, tube, jitter];
+// Added 26 December 2026.
+export const ENTROPY = { a: 90, Ec: 100, Eh: 200, dE: 36 }; // S = a ln E, in the drawing's own units
+export const gain = (E: number): number => (ENTROPY.a / E) * ENTROPY.dE; // change of S for the small step dE, along the tangent
+const slopes: Picture = {
+  entries: ["temperature-from-entropy"], title: "Steep when cold, flat when hot", w: 360, h: 240, still: 0,
+  alt: "A curve of entropy against energy that rises and bends over. A tangent line at a cold point is twice as steep as one at a hot point with twice the energy. The same step of energy changes the entropy twice as much at the cold point.",
+  caption: "The slope of this curve is one divided by the temperature. Move the same small energy dE from a hot system to a cold one of the same kind: the cold one gains more entropy (dS) than the hot one loses, here twice as much. The total grows, which is why heat flows from hot to cold. The curve is that of an ideal gas of single atoms, in equilibrium, with a fixed volume and number of particles.",
+  draw() {
+    const x0 = 40, y0 = 204, { a, Ec, Eh, dE } = ENTROPY, Y = (E: number): number => y0 - 24 - a * Math.log(E / 45), at = (E: number, s: number, name: string): string => {
+      const x = x0 + E, y = Y(E), m = a / E, g = s * dE, L = 50 / Math.hypot(1, m), up = s * gain(E);
+      return line(x - L, y + m * L, x + L, y - m * L, "pp-b") + (s > 0 ? line(x, y, x + g, y, "pp-c") + line(x + g, y, x + g, y - up, "pp-c pp-thick") + text(x + g / 2, y + 16, `d${sym("E")}`, "middle", "pp-on") + text(x + g + 7, y - up / 2 + 8, `d${sym("S")}`, "start", "pp-on") : line(x + g, y - up, x, y - up, "pp-c") + line(x, y, x, y - up, "pp-c pp-thick") + text(x + g / 2, y - up + 16, `d${sym("E")}`, "middle", "pp-on") + text(x + 7, y - up / 2 + 9, `d${sym("S")}`, "start", "pp-on"))
+        + dot(x, y, 5, "pp-a pp-full") + line(x, s > 0 ? y + 6 : y - up + 4, x, y0, "pp-thin pp-dots") + text(x, y0 + 19, name);
+    };
+    return axes(x0, y0, 308, 194, "", sym("S")) + text(344, y0 + 19, sym("E")) + path(range(45, 296, 80).map((E): Pt => [x0 + E, Y(E)]), "pp-a") + at(Ec, 1, "cold") + at(Eh, -1, "hot") + text(x0 + Ec - 22, Y(Ec) - 12, `slope 1/${sym("T", "c")}`, "end") + text(x0 + Eh - 12, Y(Eh) - 34, `slope 1/${sym("T", "h")}`) + text(344, y0 - 60, `${sym("T", "h")} = 2${sym("T", "c")}`, "end") + arrow(x0 + Eh - 4, y0 - 14, x0 + Ec + 4, y0 - 14, "pp-c") + text(x0 + 150, y0 - 20, `d${sym("E")}`, "middle", "pp-on");
+  },
+};
+
+export const SPINS = { N: 100, J: Math.log(4) / 2 }; // J over k_B T, so that the chain answers four times as strongly
+/** Mean of M² in zero field for a long chain of spins with the coupling K = J/(k_B T). */
+export const meanSquare = (K: number): number => SPINS.N * Math.exp(2 * K);
+const answers: Picture = {
+  entries: ["spin-susceptibility-fluctuations"], title: "More jitter, a stronger answer", w: 360, h: 240, still: 0,
+  alt: "Two rows for 100 spins. On the left the magnetisation wanders about zero without a field, twice as widely in the lower row, where neighbouring spins tend to agree. On the right its average grows in a straight line with a weak field, four times as steeply in the lower row.",
+  caption: "Left: with no field, M is zero on average but jitters all the time; the dashed lines mark M_rms. Right: the average of M in a weak field H; its slope is χ. Where neighbouring spins tend to agree, they turn over in groups: here M jitters twice as widely and answers four times as strongly, at the same temperature and in thermal equilibrium. Each spin counts as +1 or −1, and H is the energy of one spin in the field. The traces are made up, with the right widths.",
+  draw() {
+    const x0 = 36, W = 172, gx = 236;
+    return [0, SPINS.J].map((K, i) => {
+      const y = i ? 172 : 60, s = Math.sqrt(meanSquare(K)), rise = 0.12 * s * s, base = i ? 210 : 82;
+      return text(x0 - 22, i ? 108 : 16, i ? "100 spins, neighbours agree" : "100 spins, each on its own", "start") + line(x0, y - (i ? 54 : 30), x0, y + (i ? 54 : 30), "pp-thin") + arrow(x0, y, x0 + W + 8, y, "pp-thin", 7) + path(range(0, 1, 260).map((u): Pt => [x0 + W * u, y - s * waver(u, i * 0.7)]), "pp-front") + [1, -1].map((k) => line(x0, y - k * s, x0 + W, y - k * s, "pp-b pp-dash")).join("") + text(x0 - 5, y - s + 5, String(Math.round(s)), "end", "pp-small") + text(x0 - 5, y + s + 5, `−${Math.round(s)}`, "end", "pp-small") + text(x0 - 6, y - (i ? 40 : 22), sym("M"), "end") + text(x0 + W + 4, y + 16, sym("t"), "middle", "pp-on")
+        + axes(gx, base, 112, i ? 72 : 42, sym("H"), "") + line(gx, base, gx + 90, base - rise, "pp-a") + text(gx + 8, base - (i ? 55 : 21), `${sym("χ")} = ${Math.round(s * s)}/(${kT})`, "start");
+    }).join("") + small(gx + 4, 34, `average of ${sym("M")}`, "start") + small(gx + 4, 130, `average of ${sym("M")}`, "start");
+  },
+};
+
+export const DRIVEN = { steps: 16, loop: 6, rate: 1.6, gamma: 1 }; // γ/m in 1/s; f holds for 0.375 s, so that it can be seen
+/** The random force: one value for each short stretch of time, zero on average over the loop. */
+export const hitsNow: number[] = (() => { const r = seeded(21), f = range(1, DRIVEN.steps, DRIVEN.steps - 1).map(() => { const u = 2 * r() - 1; return Math.sign(u) * (18 + 44 * Math.abs(u)); }), m = sum(f) / DRIVEN.steps; return f.map((x) => x - m); })();
+/** Velocity and place at the start of each stretch: the motion that returns to where it began. */
+const legs = (() => {
+  const dt = DRIVEN.loop / DRIVEN.steps, q = Math.exp(-DRIVEN.rate * dt), run = (v0: number): { v: number; x: number }[] => { const out = [{ v: v0, x: 0 }]; for (const f of hitsNow) { const { v, x } = out[out.length - 1]!, w = f / DRIVEN.gamma; out.push({ v: w + (v - w) * q, x: x + w * dt + ((v - w) * (1 - q)) / DRIVEN.rate }); } return out; };
+  return run(run(0)[DRIVEN.steps]!.v / (1 - q ** DRIVEN.steps));
+})();
+export function particle(t: number): { x: number; v: number; f: number } {
+  const dt = DRIVEN.loop / DRIVEN.steps, i = Math.min(DRIVEN.steps - 1, Math.floor(t / dt)), s = t - i * dt, f = hitsNow[i]!, w = f / DRIVEN.gamma, { v, x } = legs[i]!, q = Math.exp(-DRIVEN.rate * s);
+  return { f, v: w + (v - w) * q, x: x + w * s + ((v - w) * (1 - q)) / DRIVEN.rate };
+}
+const MIDDLE = (() => { const xs = range(0, DRIVEN.loop, 240).map((t) => particle(Math.min(t, DRIVEN.loop - 1e-9)).x); return (Math.max(...xs) + Math.min(...xs)) / 2; })();
+const kicked: Picture = {
+  entries: ["langevin-equation"], title: "Two parts of the hits: friction and a random force", w: 360, h: 240, still: 2.6, loop: DRIVEN.loop,
+  alt: "A large particle among many small molecules jitters along a line. An arrow above it shows its velocity. A friction arrow always points against the velocity, and an arrow for the random force jumps to new values to either side. A graph below shows its place against time as an irregular line.",
+  caption: "The countless hits of the molecules are split into two parts. Their average effect is friction, a force against the motion that grows in step with the speed. What is left is the random force f, which pushes now one way and now the other, and is zero on average. Mass times acceleration is the sum of the two, along this one direction; the first arrow is the velocity. Real molecules are far smaller and more numerous, and f changes far faster than it does here.",
+  draw(t) {
+    const { x, v, f } = particle(Math.min(t, DRIVEN.loop - 1e-9)), cx = 214 + 3 * (x - MIDDLE), cy = 62, d = `d${sym("x")}/d${sym("t")}`, go = (y: number, L: number, cls: string, label: string): string => text(76, y + 5, label, "end") + (Math.abs(L) < 3 ? "" : arrow(cx, y, cx + L, y, cls, Math.min(9, Math.abs(L) * 0.6)));
+    const r = seeded(5), dots = range(1, 60, 59).map(() => { const p = 96 + 252 * r(), q = 8 + 104 * r(), a = TAU * r(), k = 1 + Math.floor(3 * r()); return [p + 6 * Math.cos((TAU * k * t) / 6 + a), q + 5 * Math.sin((TAU * k * t) / 6 + 2 * a)]; }).filter(([p, q]) => Math.hypot(p! - cx, q! - cy) > 30).map(([p, q]) => dot(p!, q!, 2.6, "pp-thin pp-full")).join("");
+    const gx = 40, gy = 188, X = (s: number): number => gx + 48 * s, Yx = (s: number): number => gy - 2.6 * (particle(Math.min(s, DRIVEN.loop - 1e-9)).x - MIDDLE);
+    return box(86, 0, 274, 122, "pp-water") + dots + dot(cx, cy, 25, "pp-block") + go(cy - 38, v * 1.3, "pp-a", d) + go(cy - 9, -DRIVEN.gamma * v, "pp-b", `−${sym("γ")} ${d}`) + go(cy + 11, f, "pp-c", sym("f")) + arrow(86, 124, 346, 124, "pp-line", 8) + text(338, 142, sym("x")) + line(cx, cy + 25, cx, 128, "pp-thin pp-dash")
+      + line(gx, gy - 44, gx, gy + 44, "pp-thin") + arrow(gx, gy, gx + 306, gy, "pp-thin", 7) + text(gx - 8, gy - 30, sym("x"), "end") + text(gx + 302, gy + 18, sym("t")) + path(range(0, Math.max(t, 0.01), Math.max(2, Math.ceil(t * 24))).map((s): Pt => [X(s), Yx(s)]), "pp-a") + dot(X(t), Yx(t), 4.5, "pp-a pp-full");
+  },
+};
+
+export const CROSSED = [[4, 1, 6, 7, 3, 4, 1, 6, 4, 6, 2, 4], [16, 11, 20, 22, 14, 17, 10, 19, 15, 21, 12, 15]]; // made-up counts in equal windows
+export const mean = (xs: number[]): number => sum(xs) / xs.length;
+export const scatter = (xs: number[]): number => Math.sqrt(mean(xs.map((x) => (x - mean(xs)) ** 2)));
+const shots: Picture = {
+  entries: ["shot-noise-current"], title: "Counting charges one by one", w: 360, h: 240, still: 0,
+  alt: "Two rows of twelve equal time windows, with a stroke for each charge that crosses and a bar for the number in each window. In the upper row the numbers scatter by about 2 around 4. In the lower row, with four times the current, they scatter by about 4 around 16.",
+  caption: "Each stroke is one charge that crosses a barrier, such as the junction between two semiconductors. The charges come independently at random, so the number in equal windows of time scatters by about the square root of the average (dashed). Four times the current has twice the noise I_n, but compared with the current that is only half as much. An ordinary resistor has no shot noise. The counts are made up.",
+  draw() {
+    const x0 = 16, w = 22, k = 3.7, r = seeded(8);
+    return CROSSED.map((c, i) => {
+      const y = i ? 188 : 52, m = i ? 16 : 4, s = Math.sqrt(m), end = x0 + 12 * w;
+      return range(0, 12, 12).map((j) => line(x0 + j * w, y + 4, x0 + j * w, y + 22, "pp-thin")).join("") + line(x0, y + 22, end, y + 22, "pp-line") + c.map((q, j) => box(x0 + j * w + 3, y - k * q, w - 6, k * q, "pp-area") + line(x0 + j * w + 3, y - k * q, x0 + (j + 1) * w - 3, y - k * q, "pp-a") + range(1, q, q - 1 || 1).slice(0, q).map((h) => { const u = x0 + j * w + 1.5 + ((w - 3) * (h - 0.5 + 0.9 * (r() - 0.5))) / q; return line(u, y + 6, u, y + 20, "pp-front"); }).join("") + text(x0 + (j + 0.5) * w, y + 38, String(q), "middle", "pp-small")).join("") + line(x0, y, end, y, "pp-line")
+        + line(x0, y - k * m, end + 14, y - k * m, "pp-b pp-dash") + span(end + 10, y - k * (m + s), end + 10, y - k * (m - s), "") + text(end + 20, y - k * m - 5, `±${i ? 2 : ""}${sym("I", "n")}`, "start") + text(end + 20, y - k * m + 14, `${m} ± ${s}`, "start") + text(x0, i ? 106 : 16, `current ${i ? 4 : ""}${sym("I")}`, "start", "pp-on");
+    }).join("") + small(346, 74, "time", "end");
+  },
+};
+
+export const RANDOM: Picture[] = [shares, counts, bell, stirling, walker, cloud, fick, twoTimes, forget, noise, condensate, chain, square, valleys, isotherms, second, balance, johnson, tube, jitter, slopes, answers, kicked, shots];

@@ -176,7 +176,7 @@ const dilute: Picture = {
 /** Acetic acid and its partner base, 0.05 mol/L of each. A strong acid is added up to 0.025 mol/L. */
 export const BUFFER = { pKa: -Math.log10(1.77e-5), each: 0.05, most: 0.025, pH: (x: number): number => BUFFER.pKa + Math.log10((BUFFER.each - x) / (BUFFER.each + x)), water: (x: number): number => -Math.log10((x + Math.sqrt(x * x + 4e-14)) / 2) };
 const buffer: Picture = {
-  entries: ["henderson-hasselbalch", "pka-definition"], title: "Acid added to a buffer and to plain water", w: 360, h: 226, still: 4, loop: 6,
+  entries: ["henderson-hasselbalch", "pka-definition"], title: "Acid added to a buffer and to plain water", w: 360, h: 226, still: 6, loop: 6,
   alt: "A bar is split into the base A minus and the acid HA. As a strong acid is added, the part of A minus shrinks from half of the bar to a quarter of it. On a pH scale below, the buffer moves only from 4.75 to 4.27, while plain water goes from 7 to 1.6.",
   caption: "The same amount of a strong acid is added to a litre of buffer and to a litre of plain water, at 25 °C. In the buffer, the base A⁻ takes up the added hydrogen ions and becomes HA. Its pH starts at the pK of the acid, because there is as much A⁻ as HA. It falls by half a unit, and that of plain water by more than five. The added acid takes up almost no room.",
   draw(t) {
@@ -230,4 +230,63 @@ const plated: Picture = {
   },
 };
 
-export const REACTIONS: Picture[] = [crowd, halves, oneRate, pairs, order, hill, chain, balance, settle, salt, fourteen, dilute, buffer, cell, flat, plated];
+// Added 26 December 2026.
+/** A and B react one to one, from 2 and 1 in any one unit. Time u in units of 1/((A₀ − B₀)k). */
+export const SURPLUS = { A0: 2, B0: 1, B: (u: number): number => 1 / (2 * Math.exp(u) - 1), A: (u: number): number => 1 + 1 / (2 * Math.exp(u) - 1) };
+const surplus: Picture = {
+  entries: ["second-order-two-reactants"], title: "B runs out, and the surplus of A stays", w: 360, h: 236, still: 0,
+  alt: "Two falling curves of concentration against time. A starts at twice the height of B and levels off, while B falls to nothing. Upright arrows of equal length show that the gap between them stays the same. The ratio of A to B grows from 2 to 40.",
+  caption: "One A is used up for each B, so the gap between the curves never changes. B runs out, and A levels off at what is left over, A₀ − B₀. In each equal step of time the ratio A_t/B_t is multiplied by the same factor, about 2.7 for the steps marked here. The rate is k A_t B_t at a steady temperature, and the two starting amounts must differ.",
+  draw() {
+    const gx = 58, gy = 168, k = 78, H = 68, { A, B, A0, B0 } = SURPLUS, X = (u: number): number => gx + k * u, Y = (c: number): number => gy - H * c, gap = `${sym("A", "0")} − ${sym("B", "0")}`;
+    return axes(gx, gy, 296, 156, sym("t"), "") + text(gx + 12, 19, "concentration", "start") + line(X(0.7), Y(1), X(3.7), Y(1), "pp-thin pp-dash") + path(range(0, 3.6, 80).map((u) => [X(u), Y(A(u))]), "pp-a") + path(range(0, 3.6, 80).map((u) => [X(u), Y(B(u))]), "pp-c")
+      + range(0, 3, 3).map((u) => { const x = X(u), m = (Y(A(u)) + Y(B(u))) / 2; return arrow(x, m, x, Y(A(u)) + 1, "pp-b", 8) + arrow(x, m, x, Y(B(u)) - 1, "pp-b", 8) + line(x, gy, x, gy + 5, "pp-line") + text(x, gy + 52, String(Number((A(u) / B(u)).toPrecision(2)))); }).join("")
+      + text(gx - 7, Y(A0) + 5, sym("A", "0"), "end") + text(gx - 7, Y(B0) + 5, sym("B", "0"), "end") + text(X(0.45), Y(A(0.45)) - 10, At, "start") + text(X(0.42), Y(B(0.42)) + 20, sym("B", "t"), "end") + text(X(2) + 8, Y(0.5), gap, "start") + text(X(2.5), Y(1) - 16, "left over", "middle", "pp-small") + text(X(1.5), gy + 22, "equal steps of time", "middle", "pp-small") + text(8, gy + 52, `${At}/${sym("B", "t")}`, "start");
+  },
+};
+/** A turns into B and into C at once, with k₁ = 2 k₂. Levels as shares of a full tank; s = k₂t. */
+export const FORK = { k1: 2, k2: 1, end: 1.5, levels: (s: number): [number, number, number] => { const a = Math.exp(-3 * s); return [a, (2 / 3) * (1 - a), (1 / 3) * (1 - a)]; } };
+/** A flow drawn as a slanting arrow of width w. */
+const band = (x1: number, y1: number, x2: number, y2: number, w: number, cls: string): string => { const L = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / L, v = (y2 - y1) / L, at = (p: number, q: number): Pt => [x1 + u * p - v * q, y1 + v * p + u * q]; return area([at(0, -w / 2), at(L - 14, -w / 2), at(L - 14, -w / 2 - 5), at(L, 0), at(L - 14, w / 2 + 5), at(L - 14, w / 2), at(0, w / 2)], cls); };
+const fork: Picture = {
+  entries: ["competitive-reactions-ratio"], title: "Two outlets, always two to one", w: 360, h: 230, still: 1.08, loop: 7,
+  alt: "A tank A empties into two others at once. The arrow to tank B is twice as wide as the one to tank C. The level in B is at every moment twice as high as the level in C.",
+  caption: "The level in each tank is a concentration. A drains through two outlets at once, and here k₁ is twice k₂, so B gets twice as much as C at every moment, early or late: the dashed lines in tank B mark once and twice the level in C. In the end two thirds of A have become B and one third C. This needs two first-order reactions that do not run backwards, only A at the start and a steady temperature.",
+  draw(t) {
+    const H = 118, w = 60, [a, b, c] = FORK.levels((FORK.end * t) / 7), Bt = sym("B", "t"), Ct = sym("C", "t");
+    const tank = (x: number, y: number, full: number, v: number, name: string): string => box(x, y - H * v, w, H * v, "pp-water") + line(x, y - H * v, x + w, y - H * v, "pp-a") + path([[x, y - full], [x, y], [x + w, y], [x + w, y - full]], "pp-line") + text(x + w / 2, y + 18, name);
+    return tank(24, 176, H + 4, a, "A") + tank(226, 98, 86, b, "B") + tank(226, 206, 58, c, "C") + band(94, 104, 216, 66, 12, "pp-c pp-full") + band(94, 144, 216, 182, 6, "pp-c pp-full") + text(140, 72, sym("k", "1")) + text(140, 190, `${sym("k", "2")} = ½${sym("k", "1")}`)
+      + line(220, 98 - H * c, 292, 98 - H * c, "pp-b pp-dash") + line(220, 98 - 2 * H * c, 292, 98 - 2 * H * c, "pp-b pp-dash") + line(220, 206 - H * c, 292, 206 - H * c, "pp-b pp-dash") + text(298, 132, `${Bt} = 2${Ct}`, "start");
+  },
+};
+/** Pairs of an acid and its base at 25 °C. K_a of formic and of acetic acid and K_b of ammonia are those of the records; the partner follows from K_w. */
+export const PARTNERS = [["formic acid", "formate", 1.8e-4], ["acetic acid", "acetate", 1.8e-5], ["ammonium", "ammonia", 1e-14 / 1.8e-5]].map(([acid, base, Ka]) => ({ acid: String(acid), base: String(base), Ka: Number(Ka), Kb: 1e-14 / Number(Ka) }));
+const tenTo = (e: number): string => `10<tspan dy="-5" font-size="0.75em">−${e}</tspan>`, power = (x: number): string => { const e = Math.floor(Math.log10(x)); return `${(x / 10 ** e).toFixed(1)} × ${tenTo(-e)}`; };
+const partners: Picture = {
+  entries: ["conjugate-pair-constants"], title: "The stronger the acid, the weaker its base", w: 360, h: 226, still: 0,
+  alt: "Three bars of the same length, each split into a part for an acid and a part for its base. For formic acid the acid part is shortest and the base part longest. For ammonium it is the other way round.",
+  caption: "Each bar is an acid and the base that is left when it has given away one hydrogen ion. The length of a part counts the powers of ten by which its constant lies below 1, so a short part means a large constant. Multiplying K_a by K_b adds the two lengths, and at 25 °C that always makes 14, for K_w = 10⁻¹⁴. So the stronger acid of two has the weaker base.",
+  draw() {
+    const x0 = 26, u = 22, X = (p: number): number => x0 + u * p;
+    return PARTNERS.map(({ acid, base, Ka, Kb }, i) => {
+      const y = 28 + i * 54, m = X(-Math.log10(Ka));
+      return box(x0, y, m - x0, 24, "pp-area") + box(m, y, X(14) - m, 24, "pp-area-b") + box(x0, y, 14 * u, 24, "pp-frame") + line(m, y - 4, m, y + 28, "pp-ground") + text((x0 + m) / 2, y + 17, acid) + text((m + X(14)) / 2, y + 17, base) + text(x0, y - 8, `${sym("K", "a")} = ${power(Ka)}`, "start") + text(X(14), y - 8, `${sym("K", "b")} = ${power(Kb)}`, "end");
+    }).join("") + line(x0, 184, X(14), 184, "pp-line") + range(0, 14, 14).map((p) => line(X(p), 184, X(p), p % 7 ? 189 : 193, "pp-line")).join("") + [0, 7, 14].map((p) => text(X(p), 210, p ? tenTo(p) : "1")).join("");
+  },
+};
+/** Zinc and copper ions, Zn + Cu²⁺ → Zn²⁺ + Cu, with the electrode potentials of the quantity pages: the charge for one mole of zinc in coulombs, and the work in kJ. */
+export const DANIELL = { n: 2, E: 0.34 + 0.7618, charge: 2 * METALS.F, work: 0 };
+DANIELL.work = (DANIELL.charge * Number(DANIELL.E.toFixed(2))) / 1000;
+const chargeTimesVolts: Picture = {
+  entries: ["maximum-electrical-work", "cell-free-energy"], title: "Charge times voltage", w: 360, h: 206, still: 0,
+  alt: "On the left a rectangle: its width is the charge that passes, 193 000 coulombs, its height the voltage, 1.10 volts, and its area the work, 212 kilojoules. On the right the Gibbs energy of the cell falls by the same 212 kilojoules, and an arrow leads from there to the rectangle.",
+  caption: "For each mole of zinc that reacts, two moles of electrons go round the circuit, a charge nF of about 193 000 C. Charge times voltage is the most work they can do, here 212 kJ, and a real cell gives less. The Gibbs energy G of the cell falls by as much, so w_max and ΔG count as negative. This is at 25 °C with everything in its standard state, where E_cell is E_cell,std.",
+  draw() {
+    const x = 70, y = 50, w = 112, h = 88, q = 236, G = sym("G");
+    return text(126, 18, "in the circuit") + text(284, 18, "in the cell") + box(x, y, w, h, "pp-area-b") + box(x, y, w, h, "pp-frame") + span(x - 10, y + h, x - 10, y, "") + text(x - 18, y + h / 2 - 3, sym("E", "cell"), "end") + text(x - 18, y + h / 2 + 17, "1.10 V", "end") + span(x, y + h + 12, x + w, y + h + 12, "") + text(x + w / 2, y + h + 35, `${sym("n")}${sym("F")} = 193 000 C`) + text(x + w / 2, y + h / 2 - 4, "work") + text(x + w / 2, y + h / 2 + 15, `${Math.round(DANIELL.work)} kJ`)
+      + range(0, 3, 3).map((i) => dot(x + 8 + 17 * i, y - 12, 4.5, "pp-wheel") + line(x + 5.5 + 17 * i, y - 12, x + 10.5 + 17 * i, y - 12, "pp-b")).join("") + arrow(x + 70, y - 12, x + w, y - 12, "pp-line", 8)
+      + line(q, y, 336, y, "pp-ground") + line(q, y + h, 336, y + h, "pp-ground") + text(286, y - 9, "Zn + Cu²⁺") + text(286, y + h + 20, "Zn²⁺ + Cu") + arrow(322, y, 322, y + h - 1, "pp-a") + arrow(313, y + h / 2, x + w + 8, y + h / 2, "pp-b") + text(256, y + h / 2 - 10, "work") + text(286, y + h + 48, `${"Δ"}${sym("G", "std")} = −${Math.round(DANIELL.work)} kJ`) + arrow(348, y + h + 6, 348, 34, "pp-thin", 7) + text(348, 26, G);
+  },
+};
+
+export const REACTIONS: Picture[] = [crowd, halves, oneRate, pairs, order, hill, chain, balance, settle, salt, fourteen, dilute, buffer, cell, flat, plated, surplus, fork, partners, chargeTimesVolts];

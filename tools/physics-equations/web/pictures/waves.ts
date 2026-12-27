@@ -371,4 +371,37 @@ const cone: Picture = {
   },
 };
 
-export const WAVES: Picture[] = [swing, standing, siren, springs, pull, circle, well, pendulums, tilt, rod, twist, damped, driven, peaks, travel, bent, strings, lumps, tiles, phases, modes, air, closedTube, openTube, beats, listener, cone];
+// Added 26 December 2026.
+export const PERIODS = [{ T: 0.5, f: 2 }, { T: 0.1, f: 10 }]; // in seconds, and swings in each second
+const perSecond: Picture = {
+  entries: ["period-frequency"], title: "Swings in one second", w: 360, h: 216, still: 0,
+  alt: "Two wavy curves of position against time, over the same second. In the upper one a full swing takes 0.5 seconds and two fit. In the lower one a full swing takes 0.1 seconds and ten fit.",
+  caption: "Each curve shows the position of something that swings to and fro, over the same second. The period T is the time for one full swing, there and back, and the frequency f is the number of swings in each second, so f = 1/T. A fifth of the period gives five times the frequency. This works for any motion that repeats at regular intervals, and one swing per second is called one hertz.",
+  draw() {
+    const x0 = 24, w = 312, g = 188;
+    let s = [0, 0.5, 1].map((u) => line(x0 + w * u, 38, x0 + w * u, g + 6, "pp-thin pp-dots") + text(x0 + w * u, g + 23, u ? `${u} s` : "0")).join("");
+    PERIODS.forEach(({ T, f }, i) => { const y = 66 + 86 * i; s += line(x0, y, x0 + w, y, "pp-thin") + wave(x0, x0 + w, y, (x) => 21 * Math.sin((TAU * (x - x0)) / (w * T)), i ? "pp-b" : "pp-a", 240) + span(x0, y - 31, x0 + w * T, y - 31, "") + text(x0 - 5, y - 40, `${sym("T")} = ${T} s`, "start", "pp-on") + text(x0 + w, y - 28, `${sym("f")} = ${f} per second`, "end", "pp-on"); });
+    return s + arrow(x0, g, 354, g, "pp-line", 7) + text(x0 + w * 0.75, g + 23, "time", "middle", "pp-small");
+  },
+};
+export const PACKED = [{ lambda: 0.5, k: 4 * Math.PI }, { lambda: 0.25, k: 8 * Math.PI }]; // in metres, and radians per metre
+const packed: Picture = {
+  entries: ["wave-number"], title: "Radians in one metre", w: 360, h: 240, still: 0,
+  alt: "Two sine waves over the same metre of a ruler. Two full waves of the upper one fit, which is 4 pi radians. Four full waves of the lower one fit, which is 8 pi radians.",
+  caption: "Two waves at one moment, over the same metre. One full wave is one cycle, or 2π radians, and the numbers under each curve count the radians from the left. The wave number k is the number of radians in each metre, so half the wavelength λ gives twice the wave number. Both waves are sine curves that keep repeating.",
+  draw() {
+    const x0 = 20, w = 226, g = 212;
+    let s = "";
+    PACKED.forEach(({ lambda, k }, i) => {
+      const y = 52 + 98 * i;
+      s += line(x0, y, x0 + w, y, "pp-thin") + wave(x0, x0 + w, y, (x) => 18 * Math.sin((k * (x - x0)) / w), i ? "pp-b" : "pp-a", 160) + span(x0, y - 27, x0 + w * lambda, y - 27, "") + text(x0 + (w * lambda) / 2, y - 22, sym("λ"), "middle", "pp-on");
+      for (let j = 0; j * lambda <= 1; j++) s += line(x0 + w * lambda * j, y - 4, x0 + w * lambda * j, y + 25, "pp-line") + text(x0 + w * lambda * j, y + 40, j ? `${2 * j}π` : "0");
+      s += text(260, y - 2, `${sym("k")} = ${2 / lambda}π rad/m`, "start") + text(260, y + 17, `≈ ${k.toFixed(1)} rad/m`, "start");
+    });
+    s += line(x0, g, x0 + w, g, "pp-ground");
+    for (const u of range(0, 1, 10)) s += line(x0 + w * u, g, x0 + w * u, g + (Math.round(u * 10) % 5 ? 4 : 8), "pp-line");
+    return s + text(x0, g + 23, "0") + text(x0 + w / 2, g + 23, "0.5 m") + text(x0 + w, g + 23, "1 m");
+  },
+};
+
+export const WAVES: Picture[] = [swing, standing, siren, springs, pull, circle, well, pendulums, tilt, rod, twist, damped, driven, peaks, travel, bent, strings, lumps, tiles, phases, modes, air, closedTube, openTube, beats, listener, cone, perSecond, packed];

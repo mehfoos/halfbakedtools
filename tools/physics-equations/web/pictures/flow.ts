@@ -559,7 +559,194 @@ const fick: Picture = {
   },
 };
 
+// Added 26 December 2026.
+/** Dots in a box of length 1, each the same mass of fluid: n0 at the start, and so many that enter and leave in a second. */
+export const BOXES = [{ n0: 16, into: 4, out: 4 }, { n0: 16, into: 3, out: 5 }];
+/** Place of dot j after t seconds, in box lengths. The density is the same everywhere, and ρu grows evenly along x. */
+export const boxDot = ({ n0, into, out }: { n0: number; into: number; out: number }, j: number, t: number): number => (j + into * t) / (n0 + (into - out) * t);
+const thinning: Picture = {
+  entries: ["mass-conservation-flow"], title: "More out than in", w: 360, h: 236, still: 3, loop: 4,
+  alt: "Two bands of dots that flow to the right through a dashed box. Above, the arrows at the two ends of the box are equal and the dots stay equally close. Below, the arrow on the right is longer than the one on the left, the dots thin out, and a bar for the density gets shorter.",
+  caption: "Each dot is the same mass of fluid. The arrows show ρu, the mass that crosses each square metre in a second. Above, as much leaves the dashed box as enters it. Below, ρu grows along x, so more leaves on the right than enters on the left. No fluid is added or taken away inside, so the density ρ must fall. The equation adds up the same for the y and z directions.",
+  draw(t) {
+    const x0 = 86, L = 128, a = 8, b = 300;
+    return BOXES.map((k, i) => {
+      const y = 40 + i * 114, N = k.n0 + (k.into - k.out) * t, js = range(-60, 60, 120).map((j) => ({ j, x: x0 + L * boxDot(k, j, t) })).filter(({ x }) => x > a + 4 && x < b - 4);
+      const flux = (x: number, q: number): string => arrow(x - q * 4.5, y - 13, x + q * 4.5, y - 13, "pp-b") + text(x, y - 23, `${sym("ρ")}${sym("u")}`);
+      return rect(a, y, b - a, 52, "pp-water") + js.map(({ j, x }) => dot(x, y + 7 + 12.5 * ((((j * 3) % 4) + 4) % 4), 3.6, "pp-a pp-full")).join("") + box(x0, y - 3, L, 58, "pp-dashed") + flux(x0, k.into) + flux(x0 + L, k.out)
+        + line(314, y + 52, 350, y + 52, "pp-line") + rect(320, y + 52 - 3.1 * N, 24, 3.1 * N, "pp-area-b") + path([[320, y + 52], [320, y + 52 - 3.1 * N], [344, y + 52 - 3.1 * N], [344, y + 52]], "pp-b") + text(332, y - 4, sym("ρ")) + text(x0 + L / 2, y + 73, i ? "more out than in: the density falls" : "as much out as in: the density stays");
+    }).join("");
+  },
+};
+/** Pushes on a parcel in the lower half of a channel, in px. The friction on a level face grows with its distance from the middle. */
+export const PARCEL = { near: 14, far: 50, drag: 26 / 36, before: 58, behind: 32 };
+const parcel: Picture = {
+  entries: ["navier-stokes-equation"], title: "The pushes on one parcel of fluid", w: 360, h: 240, still: 0,
+  alt: "A channel with a flow that is fastest in the middle. On a square parcel below the middle, the pressure pushes harder from the left than from the right, and the friction along its lower side is stronger than along its upper side. Below, two pairs of arrows: equal and opposite in steady flow, and unequal once the pressure push is doubled.",
+  caption: "The equation is Newton's second law for each kilogram of fluid. Pressure pushes the parcel forwards. Friction pulls it back, because the slower layer below holds it back more than the faster layer above drags it along. This flow is steady and the same all along the channel, so the parcel keeps its speed and the two cancel. Double the difference in pressure and, at the first moment, there is an acceleration ∂u/∂t. The channel is level, so gravity does not pull along x. The density and the viscosity are the same everywhere, and y and z have equations of the same form.",
+  draw() {
+    const top = 12, H = 128, mid = top + H / 2, px = 196, w = 46, y1 = mid + PARCEL.near, y2 = mid + PARCEL.far, cy = (y1 + y2) / 2, f1 = PARCEL.near * PARCEL.drag, f2 = PARCEL.far * PARCEL.drag, X = 176;
+    const row = (y: number, k: number, name: string): string => text(8, y + 5, name, "start", "pp-small") + arrow(X, y, X + 52 * k, y, "pp-a") + arrow(X, y, X - 52, y, "pp-b") + line(X, y - 7, X, y + 7, "pp-line");
+    return rect(8, top, 344, H, "pp-water") + line(8, top, 352, top, "pp-ground") + line(8, top + H, 352, top + H, "pp-ground") + path(range(-1, 1, 30).map((q) => [18 + 66 * channelFlow(q), mid + (q * H) / 2]), "pp-thin") + [-0.75, -0.5, -0.25, 0, 0.25, 0.5, 0.75].map((q) => arrow(18, mid + (q * H) / 2, 18 + 66 * channelFlow(q), mid + (q * H) / 2, "pp-line", 7)).join("") + text(96, mid + 5, sym("u"))
+      + box(px, y1, w, y2 - y1, "pp-nut") + arrow(px - 2 - PARCEL.before, cy, px - 2, cy, "pp-a") + arrow(px + w + 2 + PARCEL.behind, cy, px + w + 2, cy, "pp-a") + arrow(px + w / 2 - f1 / 2, y1 - 6, px + w / 2 + f1 / 2, y1 - 6, "pp-b", 6) + arrow(px + w / 2 + f2 / 2, y2 + 7, px + w / 2 - f2 / 2, y2 + 7, "pp-b", 8)
+      + text(px - 32, cy - 9, "pressure", "middle", "pp-small") + text(px + w + 8, y1 - 2, "friction", "start", "pp-small") + text(px + w + 8, y2 + 7, "friction", "start", "pp-small") + text(px + w / 2, mid - 20, "faster layer", "middle", "pp-small") + arrow(262, 30, 300, 30, "pp-thin", 7) + text(308, 35, sym("x"), "start")
+      + text(X - 60, 164, `${sym("ν")} ∂²${sym("u")}/∂${sym("y")}²`) + text(X + 62, 164, `−(1/${sym("ρ")}) ∂${sym("p")}/∂${sym("x")}`) + row(184, 1, "steady") + text(X + 66, 189, "acceleration 0", "start") + row(218, 2, "push doubled") + arrow(X + 122, 218, X + 174, 218, "pp-c pp-dash") + text(X + 148, 206, `∂${sym("u")}/∂${sym("t")}`);
+  },
+};
+/** Speed in the layer on a flat plate as a share of U, at η = y √(U/(νx)): Blasius's equation f‴ = −½ f f″, stepped from the plate. */
+const LAYER = ((): number[] => { let f = 0, g = 0, h = 0.33206; const d = 0.005, out: number[] = []; for (let i = 0; i <= 1000; i++) { out.push(g); const H = h - (d / 4) * f * h, G = g + (d / 2) * h; h -= (d / 2) * (f + (d / 2) * g) * H; f += d * G; g += d * H; } return out; })();
+export const layerSpeed = (eta: number): number => LAYER[Math.round(Math.min(5, eta) * 200)]!;
+export const PLATE = { L: 272, edge: 68, drag: 11, at: [1 / 16, 1 / 4, 1], Re: [1e5, 4e5] };
+export const layerEdge = (s: number): number => PLATE.edge * Math.sqrt(s); // height at the share s of the length
+export const plateDrag = (s: number): number => PLATE.drag / Math.sqrt(s); // friction on the plate there
+export const plateCD = (Re: number): number => 1.328 / Math.sqrt(Re);
+const layer: Picture = {
+  entries: ["flat-plate-drag-coefficient"], title: "Why the front of the plate rubs most", w: 360, h: 240, still: 0,
+  alt: "A thin plate along a stream. A dashed curve above it marks a slowed layer that gets thicker towards the back. Arrows for the friction on the plate are long at the front and short at the back. Below, a plate four times as long has a bar for the drag that is only twice as long.",
+  caption: "The fluid sticks to the plate, and friction slows a layer that gets thicker along it (dashed, drawn far too thick). Near the back the speed changes more gently with height, so the friction on the plate, the brown arrows, is weaker. That is why four times the length gives only twice the drag, and a drag coefficient half as large. This is one side of a plate in smooth, steady flow, up to a Reynolds number of about 500 000. The two values of C_D are for Reynolds numbers of 100 000 and 400 000.",
+  draw() {
+    const x0 = 34, y = 104, U = 44, bar = (yy: number, name: string, k: number, Re: number): string => text(8, yy + 5, name, "start") + rect(126, yy - 7, 50 * k, 14, "pp-area-b") + box(126, yy - 7, 50 * k, 14, "pp-frame") + text(244, yy + 5, `${sym("C", "D")} = ${plateCD(Re).toFixed(4)}`, "start");
+    return PLATE.at.map((s) => { const x = x0 + s * PLATE.L, h = layerEdge(s), k = Math.max(2, Math.round(h / 12)); return path(range(0, 1, 30).map((q) => [x + U * layerSpeed(5 * q), y - q * h]), "pp-ring") + line(x, y, x, y - h, "pp-thin") + range(1 / k, 1, k - 1).map((q) => arrow(x, y - q * h, x + U * layerSpeed(5 * q), y - q * h, "pp-a", 7)).join("") + arrow(x, y + 9, x + plateDrag(s), y + 9, "pp-b", 8); }).join("")
+      + path(range(0, 1, 60).map((q) => [x0 + q * q * PLATE.L, y - layerEdge(q * q)]), "pp-line pp-dash") + line(x0, y, x0 + PLATE.L, y, "pp-ground") + arrow(8, 18, 52, 18, "pp-a") + text(62, 23, sym("U"), "start") + text(190, 24, "edge of the slowed layer", "middle", "pp-small") + text(212, y + 18, "friction on the plate", "middle", "pp-small")
+      + span(x0, y + 38, x0 + PLATE.L, y + 38, sym("L")) + text(126, 180, "drag", "start", "pp-small") + bar(196, `length ${sym("L")}`, 1, PLATE.Re[0]!) + bar(222, `length 4${sym("L")}`, 2, PLATE.Re[1]!);
+  },
+};
+/** A loop of dye round a drain: its radius and offset in px, the area lost by the end as a share of a², and C/(2Q). */
+export const DYE = { a: 74, off: 0.12, lost: 0.65, turn: 1 };
+/** The loop after the share u of the run. Each bit keeps r² = r₀² − Qt/π and turns by (C/2Q) ln(r₀²/r²). */
+export const dyeLoop = (u: number, k = 180): Pt[] => range(0, 2 * Math.PI, k).map((q) => { const x = DYE.a * (DYE.off + Math.cos(q)), y = DYE.a * Math.sin(q), r0 = x * x + y * y, r = r0 - DYE.lost * u * DYE.a ** 2, a = Math.atan2(y, x) + DYE.turn * Math.log(r0 / r); return [Math.sqrt(r) * Math.cos(a), Math.sqrt(r) * Math.sin(a)]; });
+export const loopLength = (p: Pt[]): number => p.slice(1).reduce((s, [x, y], i) => s + Math.hypot(x - p[i]![0], y - p[i]![1]), 0);
+const dye: Picture = {
+  entries: ["kelvin-circulation-theorem"], title: "A loop of dye round a drain", w: 360, h: 206, still: 4.7, loop: 6,
+  alt: "Seen from above, a closed loop of dye round a drain shrinks and is pulled out of shape as it turns. Of three bars beside it, the length of the loop gets shorter, the average speed along the loop gets longer, and their product, the circulation, does not change.",
+  caption: "Seen from above: water goes round a drain and creeps inwards. The loop started on the dashed circle and is always made of the same bits of water. As it shrinks, the water on it speeds up, as the arrows show. Take only the part of the water's motion that runs along the loop. Its average all the way round, times the length of the loop, is the circulation Γ, and that stays the same. This holds for a fluid without friction whose density does not change. It is one reason why water spins faster as it nears a drain.",
+  draw(t) {
+    const cx = 98, cy = 104, u = Math.min(1, t / 5.4), p = dyeLoop(u), at = ([x, y]: Pt): Pt => [cx + x, cy - y], len = loopLength(p), k = len / loopLength(dyeLoop(0));
+    const bar = (y: number, w: number, name: string, cls: string): string => text(212, y - 8, name, "start", "pp-small") + rect(212, y, w, 13, cls === "pp-a" ? "pp-area" : "pp-area-b") + path([[212, y], [212 + w, y], [212 + w, y + 13], [212, y + 13], [212, y]], cls);
+    return box(6, 8, 188, 190, "pp-water") + path(dyeLoop(0).map(at), "pp-thin pp-dash") + area(p.map(at), "pp-area") + path(p.map(at), "pp-a") + dot(cx, cy, 6, "pp-dark")
+      + [20, 65, 110, 155].map((i) => { const [x, y] = p[i]!, r = Math.hypot(x, y), v = 1300 / r, a = Math.atan2(y, x), b = a + Math.atan2(2 * DYE.turn, -1), q = at([x, y]); return vector(q[0], q[1], v * Math.cos(b), -v * Math.sin(b), "pp-b") + dot(q[0], q[1], 4, "pp-a pp-full"); }).join("")
+      + bar(40, 80 * k, "length of the loop", "pp-a") + bar(98, 66 / k, "average speed along it", "pp-b") + bar(156, 106, `their product, ${sym("Γ")}`, "pp-c");
+  },
+};
+/** Widths of the eddies in px for gentle stirring and for stirring 16 times as strong. */
+export const EDDIES = [{ eps: 1, w: [88, 44, 22, 11] }, { eps: 16, w: [88, 44, 22, 11, 5.5] }];
+const cascade: Picture = {
+  entries: ["kolmogorov-length"], title: "Big eddies feed smaller ones", w: 360, h: 236, still: 0,
+  alt: "Two rows of curled arrows, each half as wide as the one before. The upper row ends after four at the size eta. The lower row, stirred 16 times as strongly, has one more, half as wide. Under each row an arrow shows energy handed down and turned into heat.",
+  caption: "Big eddies break up into smaller ones and hand their energy down. At about the size η friction wipes them out, and the energy becomes heat. Stirring that feeds in 16 times as much energy per second only halves η. A more viscous fluid has larger smallest eddies. The turbulence is in balance, so energy is handed down as fast as it is lost. η is an estimate, and real eddies come in all sizes at once.",
+  draw() {
+    return EDDIES.map(({ eps, w }, i) => {
+      const cy = 50 + i * 118, ys = cy + 58; let x = 10, s = "";
+      w.forEach((d, j) => { const r = d / 2, c = x + r, k = Math.min(9, 2.5 + r * 0.25), e = j % 2 ? 1 : -1, cls = j === w.length - 1 ? "pp-b" : "pp-a"; if (r > 4) { const sp = range(0, 1, 80).map((q): Pt => { const a = e * (0.4 + q * 5.4 * (r > 15 ? 1.6 : 1)), R = (r - 1.2) * (r > 15 ? 0.3 + 0.7 * q : 1); return [c + R * Math.cos(a), cy - R * Math.sin(a)]; }), [p, q] = [sp[79]!, sp[80]!], a = Math.atan2(q[1] - p[1], q[0] - p[0]) + (e * 0.5 * k) / r; s += path(sp.filter(([u, v]) => Math.hypot(u - q[0], v - q[1]) > k * 0.8), cls) + arrow(q[0] - k * Math.cos(a), q[1] - k * Math.sin(a), q[0], q[1], cls, k); } else s += dot(c, cy, r - 1, cls); x += d + 14; });
+      const last = x - 14 - w[w.length - 1]! / 2, h = w[w.length - 1]! / 2;
+      s += line(last - h, cy + 10, last - h, cy + 20, "pp-line") + line(last + h, cy + 10, last + h, cy + 20, "pp-line") + text(last, cy + 36, i ? `½${sym("η")}` : sym("η"));
+      return s + text(236, cy - 24, i ? "stirring 16 times" : "gentle stirring", "start") + (i ? text(236, cy - 7, "as strong", "start") : "") + arrow(14, ys, 226, ys, "pp-line") + text(100, ys - 6, "energy handed down", "middle", "pp-on") + text(234, ys + 5, "turned into heat", "start");
+    }).join("");
+  },
+};
+/** A water drop in a stream of air: density of the air, surface tension and diameter in SI units, and two speeds. */
+export const DROP = { rho: 1.29, sigma: 0.0728, L: 0.002, U: [5, 30], r: 14 };
+export const weber = (U: number): number => (DROP.rho * U * U * DROP.L) / DROP.sigma;
+/** Half the thickness of the flattened drop, which keeps its volume when it is wide by 2h. */
+export const flattened = (h: number): number => DROP.r ** 3 / (h * h);
+const torn: Picture = {
+  entries: ["weber-number"], title: "A drop in the wind", w: 360, h: 192, still: 0,
+  alt: "Left: a round drop in a slow stream of air, with a short arrow. Right: a drop in a stream six times as fast. It is shown four times, first round, then flattened, then blown out like a bag, then torn into small droplets.",
+  caption: `The wind pushes on the drop with about ρU² and tries to deform it. Surface tension holds it together with a pressure of about σ/L, where L is the width of the drop. The Weber number is the first divided by the second. At 5 m/s it is below 1 and the drop stays round. Six times the speed makes it 36 times as large, and the drop is torn apart. The shapes are a sketch of a 2 mm water drop, and ρ here is the density of the air.`,
+  draw() {
+    const y = 84, r = DROP.r, h = 23, w = flattened(h), bits: Pt[] = [[322, 52], [334, 66], [328, 82], [342, 90], [320, 100], [334, 112], [345, 72], [312, 70], [313, 116], [346, 108]], bag = (k: number): Pt[] => range(-1, 1, 30).map((q) => [252 + k * Math.sqrt(Math.max(0, 1 - q * q)), y + 25 * q]);
+    return rect(6, 26, 108, 108, "pp-water") + rect(122, 26, 232, 108, "pp-water") + arrow(16, 44, 16 + 2 * DROP.U[0]!, 44, "pp-b", 7) + text(38, 49, sym("U"), "start") + arrow(132, 44, 132 + 2 * DROP.U[1]!, 44, "pp-b") + text(204, 49, `6${sym("U")}`, "start")
+      + dot(60, y, r, "pp-dense") + span(60 - r, y + 24, 60 + r, y + 24, sym("L")) + dot(146, y, r, "pp-dense") + `<ellipse cx="200" cy="${y}" rx="${n(w)}" ry="${h}" class="pp-dense"/>` + area([...bag(32), ...bag(29).reverse()], "pp-dense") + dot(252, y - 25, 5, "pp-dense") + dot(252, y + 25, 5, "pp-dense") + bits.map(([a, b], i) => dot(a, b, [3.4, 2.4, 3, 2][i % 4]!, "pp-dense")).join("")
+      + text(60, 18, "slow air") + text(238, 18, "fast air: one drop, step by step") + text(60, 154, `${sym("We")} = ${weber(DROP.U[0]!).toFixed(1)}`) + text(60, 174, "stays round") + text(238, 154, `${sym("We")} = ${weber(DROP.U[1]!).toFixed(0)}`) + text(238, 174, "torn apart");
+  },
+};
+/** Two waves: the amplitude in px. The water of a crest (half a sine) lies on average π/8 of the amplitude from the calm level. */
+export const SWELL = { lambda: 170, A: [17, 34] };
+export const crestArea = (A: number): number => (A * SWELL.lambda) / Math.PI, crestCentre = (A: number): number => (Math.PI * A) / 8;
+const heaped: Picture = {
+  entries: ["water-wave-energy"], title: "Twice the water, lifted twice as far", w: 360, h: 226, still: 0,
+  alt: "Two waves of the same length, the lower one twice as high. In each, the shaded water of a crest lies above the calm level, and an arrow leads to it from the empty hollow of the trough beside it. Beside them a short bar marked E and one four times as long marked 4E.",
+  caption: "The water in a crest is missing from the trough beside it. In waves twice as high, twice as much water has been lifted twice as far, as the arrows show, so the energy it takes is four times as large. The motion of the water adds as much again, which makes ½ρgA² for each square metre of sea, averaged over a whole wave. This holds for low sine waves, drawn far too steep here, with surface tension left out.",
+  draw() {
+    const { lambda: l } = SWELL, x0 = 12, x1 = 294, mid = [54, 160], f = (x: number): number => Math.sin((2 * Math.PI * (x - x0 - 28)) / l), up = x0 + 28 + l * 1.25, down = up - l / 2;
+    return SWELL.A.map((A, i) => {
+      const m = mid[i]!, c = crestCentre(A), bed = m + 50, bar = 11 * (i ? 4 : 1), half = (a: number, s: number): Pt[] => range(a, a + l / 2, 30).map((x) => [x, m - s * A * Math.abs(f(x))]);
+      return area([[x0, bed], ...range(x0, x1, 120).map((x): Pt => [x, m - A * f(x)]), [x1, bed]], "pp-water") + area(half(up - l / 4, 1), "pp-dense") + path(range(x0, x1, 120).map((x) => [x, m - A * f(x)]), "pp-a") + path(half(down - l / 4, -1), "pp-b pp-dash") + line(x0, m, x1, m, "pp-line pp-dots") + arrow(down, m + c, up - 4, m - c, "pp-b") + upright(x0 + 28 + l / 4, m, m - A, "") + text(x0 + 28 + l / 4, m - A - 7, i ? `2${sym("A")}` : sym("A"))
+        + rect(316, bed - bar, 24, bar, "pp-area-b") + box(316, bed - bar, 24, bar, "pp-frame") + text(328, bed - bar - 8, i ? `4${sym("E")}` : sym("E"));
+    }).join("") + text(82, 71, "calm level", "middle", "pp-small");
+  },
+};
+export const TANK = { pt: 500, crit: 500 * (2 / (G + 1)) ** (G / (G - 1)), low: 60 }; // kPa
+/** Mass flow through a nozzle that only narrows, as a share of the largest, when the pressure outside is p. */
+export const chokedFlow = (p: number): number => { const f = (x: number): number => x ** (1 / G) * Math.sqrt(1 - x ** ((G - 1) / G)); return p <= TANK.crit ? 1 : f(p / TANK.pt) / f(TANK.crit / TANK.pt); };
+export const exitMach = (p: number): number => Math.sqrt(((Math.max(p, TANK.crit) / TANK.pt) ** (-(G - 1) / G) - 1) * (2 / (G - 1)));
+const choked: Picture = {
+  entries: ["critical-pressure-ratio"], title: "Lower the pressure outside, until it no longer helps", w: 360, h: 240, still: 4.6, loop: 6,
+  alt: "A tank blows air through a narrowing nozzle while the pressure outside falls. In the graph below the flow of gas grows at first. From the critical pressure of 264 kilopascals on it stays level, however low the pressure outside.",
+  caption: "The point moves to the right as the pressure outside the tank falls. More and more air flows, until it leaves the nozzle at the speed of sound (Mach number M = 1). For air this happens at 0.528 of the tank pressure p_t. Lowering the pressure further lets no more through, because the news of it cannot travel upstream against air that moves as fast as sound. Air is taken as an ideal gas with constant specific heats, without friction, heat flow or shocks in the nozzle, which only narrows.",
+  draw(t) {
+    const p = TANK.pt + (TANK.low - TANK.pt) * Math.min(1, t / 5.4), q = chokedFlow(p), cy = 50, gx = 50, gy = 200, W = 280, H = 70, X = (v: number): number => gx + W * (1 - v / TANK.pt), Y = (v: number): number => gy - H * v, wall = (s: number): Pt[] => range(0, 1, 20).map((u) => [110 + 66 * u, cy + s * (34 - 20 * smooth(u))]);
+    return area([[8, cy - 34], ...wall(-1), ...wall(1).reverse(), [8, cy + 34]], "pp-water") + path([...wall(-1).reverse(), [8, cy - 34], [8, cy + 34], ...wall(1)], "pp-ground") + text(62, cy + 5, `${sym("p", "t")} = 500 kPa`) + (q > 0.05 ? arrow(182, cy, 182 + 70 * q, cy, "pp-b pp-thick", Math.min(11, 60 * q)) : "") + text(182, cy - 21, `${sym("M")} = ${exitMach(p).toFixed(2)}`, "start") + text(182, cy + 28, "flow of gas", "start", "pp-small") + text(308, cy - 21, "outside") + text(308, cy + 5, `${Math.round(p)} kPa`)
+      + arrow(gx, gy, 354, gy, "pp-thin", 7) + arrow(gx, gy, gx, 108, "pp-thin", 7) + text(gx - 7, 118, "flow", "end") + path(range(0, 1, 100).map((u) => [X(TANK.pt * (1 - u * u)), Y(chokedFlow(TANK.pt * (1 - u * u)))]), "pp-a") + line(X(TANK.crit), gy, X(TANK.crit), Y(1), "pp-thin pp-dash") + dot(X(p), Y(q), 5.5, "pp-b pp-full") + text(X(120), Y(1) - 11, "choked") + text(X(TANK.crit) + 6, gy - 22, `${sym("p", "crit")} = 264 kPa`, "start")
+      + [500, 250, 0].map((v) => line(X(v), gy, X(v), gy + 4, "pp-line") + text(X(v), gy + 17, String(v), "middle", "pp-small")).join("") + text(190, gy + 33, "pressure outside in kPa, falling to the right", "middle", "pp-small");
+  },
+};
+/** Two flows: speed, size L and Coriolis parameter in SI units, and the length L in the drawing. */
+export const TURNED = [{ U: 10, L: 1e6, px: 150 }, { U: 0.1, L: 1, px: 110 }], F_EARTH = 1e-4;
+export const turnRadius = ({ U, L, px }: { U: number; L: number; px: number }): number => ((U / F_EARTH) * px) / L; // px
+export const rossby = ({ U, L }: { U: number; L: number }): number => U / (F_EARTH * L);
+const steered: Picture = {
+  entries: ["rossby-number"], title: "Does the turning Earth matter?", w: 360, h: 236, still: 0,
+  alt: "Seen from above. Left: a storm 1000 kilometres across with arrows going round it, and a circle of 100 kilometres radius that is much smaller than the storm. Right: a bath 1 metre long. The path of the water across it is part of a circle of 1 kilometre radius and looks straight.",
+  caption: "Something that moves at the speed U over the turning Earth, with nothing else pushing it, is bent into a circle of radius U/f. The Rossby number is that radius divided by the size L of the flow. In the storm the circle has a radius of 100 km, much smaller than the flow, so the spin of the Earth steers the wind. The wind goes round the other way from the brown circle, because the low pressure in the middle of the storm pulls on the air as well. In the bath the circle has a radius of 1 km, a thousand times the length of the bath, so the path looks straight and the spin hardly matters. This is for the middle latitudes of the northern hemisphere, where f is about 0.0001 per second, and the sizes and speeds are examples.",
+  draw() {
+    const cy = 98, A = 90, B = 270, r = turnRadius(TURNED[0]!), ring = (R: number, k: number): string => range(0, k - 1, k - 1).map((i) => { const a = (i * 2 * Math.PI) / k + R, b = a + 30 / R; return arc(A, cy, R, a, b - 5 / R, "pp-a") + arrow(A + R * Math.cos(b - 7 / R), cy - R * Math.sin(b - 7 / R), A + R * Math.cos(b), cy - R * Math.sin(b), "pp-a", 8); }).join("");
+    return text(A, 15, "a storm") + text(B, 15, "a bath") + dot(A, cy, 75, "pp-water") + ring(66, 8) + ring(44, 5) + dot(A, cy, r, "pp-b") + arrow(A + 3, cy - r, A + 6, cy - r + 0.6, "pp-b", 8) + arrow(A, cy, A, cy + r, "pp-line", 5) + text(A, cy + r + 17, `${sym("U")}/${sym("f")}`, "middle", "pp-on") + span(A - 75, 186, A + 75, 186, "") + text(A, 204, `${sym("L")} = 1000 km`)
+      + ["pp-water", "pp-frame"].map((c) => `<rect x="${B - 55}" y="${cy - 28}" width="110" height="56" rx="20" class="${c}"/>`).join("") + line(B - 76, cy, B + 66, cy, "pp-b pp-dash") + arrow(B + 66, cy, B + 80, cy, "pp-b") + arrow(B - 20, cy, B + 10, cy, "pp-a") + text(B, cy - 9, sym("U")) + text(B, cy + 48, `${sym("U")}/${sym("f")} = 1 km`) + span(B - 55, 186, B + 55, 186, "") + text(B, 204, `${sym("L")} = 1 m`)
+      + text(A, 228, `${sym("Ro")} = ${rossby(TURNED[0]!).toFixed(1)}`) + text(B, 228, `${sym("Ro")} = ${rossby(TURNED[1]!).toFixed(0)}`);
+  },
+};
+/** Two layers that slide: the shear S in units of N. */
+export const SHEARED = [{ S: 1 }, { S: Math.sqrt(10) }];
+export const richardson = (S: number): number => 1 / (S * S);
+/** The border between the layers after the time T, carried by a row of whirls (Stuart's cat's eyes) with one wave in 2π. */
+export function curls(T: number, waves = 2, k = 160): Pt[] {
+  const e = 0.5, v = (x: number, y: number): Pt => { const D = Math.cosh(y) - e * Math.cos(x); return [Math.sinh(y) / D, (-e * Math.sin(x)) / D]; }, m = Math.max(1, Math.ceil(T / 0.15)), d = T / m;
+  return range(-Math.PI, Math.PI * (2 * waves - 1), k * waves).map((q) => { let x = q, y = 0; for (let i = 0; i < m; i++) { const [a, b] = v(x, y), [p, r] = v(x + (a * d) / 2, y + (b * d) / 2); x += p * d; y += r * d; } return [x, y]; });
+}
+const rolling: Picture = {
+  entries: ["richardson-number"], title: "Layers that stay, and layers that mix", w: 360, h: 210, still: 3.4, loop: 5,
+  alt: "Two tanks with a light layer on top of a dense one. On the left the arrows for the speed are short, and the border between the layers only ripples. On the right the arrows are three times as long, and the border rolls up into two curls.",
+  caption: "Both tanks have the same two layers, the lighter water on top. The arrows show the speed at each height. N² says how firmly the layers resist mixing, and S², where S is the change of speed for each metre of height, how hard the sliding tries to roll them up. On the left the layers win and the border only ripples. On the right S is about three times as large, the Richardson number falls below about 0.25, and the border rolls up. The curls are a sketch.",
+  draw(t) {
+    return SHEARED.map(({ S }, i) => {
+      const x = 60 + i * 180, w = 116, y = 100, h = 66, ax = x - 29, k = w / (4 * Math.PI), cx = x + w / 2, u = Math.min(1, t / 4.6);
+      const edge: Pt[] = i ? curls(4.2 * smooth(u) + 0.02).map(([a, b]) => [cx + (a - Math.PI) * k, y - b * k * 1.5]) : range(0, w, 60).map((q) => [x + q, y - 3 * Math.cos((q * 4 * Math.PI) / w) * Math.cos((4 * Math.PI * t) / 5)]);
+      return rect(x, y - h, w, 2 * h, "pp-water") + area([[x, y + h], ...edge.map(([a, b]): Pt => [Math.min(x + w, Math.max(x, a)), b]), [x + w, y + h]], "pp-dense pp-faint") + path(edge.map(([a, b]): Pt => [Math.min(x + w, Math.max(x, a)), b]), "pp-ring") + line(ax, y - 58, ax, y + 58, "pp-thin")
+        + [-54, -36, -18, 18, 36, 54].map((d) => arrow(ax, y - d, ax + 8 * S * Math.tanh(d / 20), y - d, "pp-b", 7)).join("") + box(x, y - h, w, 2 * h, "pp-frame") + text(cx, y - 46, "light", "middle", "pp-small") + text(cx, y + 58, "dense", "middle", "pp-small")
+        + text(cx, 22, i ? `same ${sym("N")}, large ${sym("S")}` : `${sym("N")}, small ${sym("S")}`) + text(cx, 186, `${sym("Ri")} = ${richardson(S).toFixed(1).replace("1.0", "1")}`) + text(cx, 204, i ? "roll up and mix" : "stay apart", "middle", "pp-small");
+    }).join("");
+  },
+};
+export const ALOFT = { p: 500, T: 250, ground: 288, pc: 1000, r: 26 }; // hPa and K
+/** Temperature of the parcel after a squeeze to the pressure p. For air R/c_p is (γ − 1)/γ. */
+export const squeezed = (p: number): number => ALOFT.T * (p / ALOFT.p) ** ((G - 1) / G);
+/** Radius of a blob with the same mass of air as the one aloft: its volume goes as T/p. */
+export const blob = (T: number, p: number): number => ALOFT.r * ((T / p) / (ALOFT.T / ALOFT.p)) ** (1 / 3);
+const lowered: Picture = {
+  entries: ["potential-temperature"], title: "Bring the cold air down, and it is the warmer one", w: 360, h: 240, still: 5, loop: 5,
+  alt: "A parcel of air high up has 250 kelvin at 500 hectopascals. It is brought down to the ground, shrinks, and its thermometer rises to 305 kelvin. A parcel that was at the ground all the time has 288 kelvin.",
+  caption: "The air high up is much colder, but it is also under only half the pressure. Brought down to the standard pressure p_c, it is squeezed and warms up to 305 K. That is its potential temperature θ, and it is higher than that of the air at the ground, 288 K. So at the same pressure it is the warmer and lighter of the two. This is for an ideal gas with a constant specific heat, with no heat going in or out and no water condensing. The temperatures are examples.",
+  draw(t) {
+    const g = 216, y0 = 58, y1 = g - 40, u = smooth(t / 4), p = ALOFT.p * (ALOFT.pc / ALOFT.p) ** u, T = squeezed(p), x = 256, y = y0 + (y1 - y0) * u, tube = (tx: number, ty: number, q: number): string => { const h = (q - 235) * 0.34; return box(tx - 4, ty - 17, 8, 30, "pp-nut") + rect(tx - 2, ty + 10 - h, 4, h + 3, "pp-b pp-full") + dot(tx, ty + 12, 5.5, "pp-b pp-full"); };
+    const cell = (cx: number, cy: number, r: number, q: number): string => dot(cx, cy, r, "pp-water") + dot(cx, cy, r, "pp-ring") + tube(cx, cy, q), label = u > 0.97 ? sym("θ") : sym("T");
+    return line(6, g, 354, g, "pp-ground") + arrow(20, g, 20, 14, "pp-line") + [[y0, `${sym("p")} = 500 hPa`], [y1, `${sym("p", "c")} = 1000 hPa`]].map(([yy, s]) => line(15, yy as number, 25, yy as number, "pp-line") + text(31, (yy as number) + 5, s as string, "start")).join("") + text(30, 20, "height", "start", "pp-small")
+      + line(x, y0 + 28, x, y1 - 34, "pp-thin pp-dash") + dot(x, y0, ALOFT.r, "pp-dashed") + (u > 0.35 ? text(x + 33, y0 + 5, `${sym("T")} = 250 K`, "start") : "") + cell(158, y1, blob(ALOFT.ground, ALOFT.pc), ALOFT.ground) + text(158, g + 17, `${sym("θ")} = ${sym("T")} = 288 K`) + cell(x, y, blob(T, p), T) + text(x + 33, y + 5, `${label} = ${Math.round(T)} K`, "start");
+  },
+};
+
 export const FLOW: Picture[] = [
   profiles, shaken, narrowing, paddles, roundLoop, tube, aroundPost, onPost, corner, sourceVortex, wing, wallLayer, orbits, shore, groups, rippleRace, nozzle, straightShock, slantedShock, fan,
   globe, hump, ekman, column, bobbing, inner, jump, gears, vessels, held, gate, bearing, brayton, fick,
+  thinning, parcel, layer, dye, cascade, torn, heaped, choked, steered, rolling, lowered,
 ];

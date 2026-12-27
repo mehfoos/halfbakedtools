@@ -437,4 +437,97 @@ const well: Picture = {
   },
 };
 
-export const SOLIDS: Picture[] = [step, three, ball, sea, drude, hall, flat, chain, duo, debyeCurve, awake, bloch, bends, gap, doping, wide, shallow, junction, flux, squid, steps, curie, ordering, zeeman, fine, bump, packet, well];
+// Added 26 December 2026.
+/** Free electrons in a field: energy from the bottom of the band to E_F, the width there, and the shift by μ_B B, all in the drawing's units. */
+export const PAULI = { E: 124, w: 64, up: 15 };
+export const statesAt = (E: number): number => PAULI.w * Math.sqrt(Math.max(0, E) / PAULI.E);
+const twoHalves: Picture = {
+  entries: ["pauli-paramagnetism"], title: "Only the top layer can turn round", w: 360, h: 240, still: 0,
+  alt: "Two panels with electrons filled up to the same dashed level E F. Without a field the left and right halves are alike. In a field B the left half is lowered and the right half raised. A thin strip missing at the top of the right half has moved to the top of the left half.",
+  caption: "The width of each half shows how many states there are at each energy: on the left for electrons whose magnetic moment points along the field, on the right for the others. The field B lowers the left half by μ_B B and raises the right half by as much. Both fill up to the same level E_F, so only the few electrons in the top strip change sides, and the metal is only weakly magnetic. The electrons are free and far below the Fermi temperature T_F, and the shift is drawn far too large.",
+  draw() {
+    const { E, up } = PAULI, y = 72, half = (cx: number, side: number, d: number, top = y): string => {
+      const base = y + E + d, edge = (a: number, b: number): Pt[] => range(0, 1, 60).map((q): Pt => { const v = a + (b - a) * (a > b ? q * q : 1 - (1 - q) ** 2); return [cx + side * statesAt(base - v), v]; });
+      return area([[cx, base], ...edge(base, top), [cx, top]]) + path(edge(base, 46), "pp-a");
+    };
+    const strip = (cx: number, side: number, d: number, a: number, b: number, cls: string): string => area([[cx, a], ...range(a, b, 12).map((v): Pt => [cx + side * statesAt(y + E + d - v), v]), [cx, b]], cls);
+    let s = "";
+    for (const cx of [98, 270]) s += line(cx, 40, cx, 222, "pp-thin");
+    s += half(98, -1, 0) + half(98, 1, 0) + half(270, -1, up) + half(270, 1, -up) + strip(270, -1, up, y + up, y, "pp-area-b") + strip(270, -1, up, y + up, y, "pp-area-b") + strip(270, -1, up, y + up, y, "pp-area-b") + strip(270, 1, -up, y - 1, y - up, "pp-dashed") + line(26, y, 348, y, "pp-line pp-dash");
+    s += arrow(302, y - 8, 238, y + 8, "pp-b") + arrow(16, 214, 16, 40, "pp-thin", 7) + small(8, 30, "energy", "start") + text(184, y + 5, sym("E", "F"), "middle", "pp-on") + text(98, 20, "no field") + text(270, 20, `field ${sym("B")}`) + arrow(306, 26, 306, 6, "pp-line", 8);
+    for (const cx of [98, 270]) s += arrow(cx - 18, 236, cx - 18, 218, "pp-line", 7) + arrow(cx + 18, 218, cx + 18, 236, "pp-line", 7);
+    return s + line(206, y + E, 270, y + E, "pp-thin pp-dots") + span(226, y + E, 226, y + E + up, "") + text(218, y + E + 14, `${sym("μ", "B")}${sym("B")}`, "end");
+  },
+};
+/** Metals: electrical conductivity in 10⁷ S/m at 20 °C and thermal conductivity in W/(m·K) near 0 °C (tables electrical and heat of this tool). */
+export const METALS = [{ name: "silver", s: 6.29, K: 420 }, { name: "copper", s: 5.95, K: 390 }, { name: "gold", s: 4.1, K: 318 }, { name: "aluminium", s: 3.77, K: 220 }];
+/** The law: K_el in W/(m·K) at 293 K for a conductivity in 10⁷ S/m. */
+export const lawK = (s: number): number => ((Math.PI ** 2) / 3) * (1.380649e-23 / 1.602176634e-19) ** 2 * 293 * s * 1e7;
+const metals: Picture = {
+  entries: ["wiedemann-franz-law"], title: "Good with charge, good with heat", w: 360, h: 240, still: 0,
+  alt: "Thermal conductivity against electrical conductivity. A straight line rises from the origin. The dots for aluminium, gold, copper and silver lie close to it, gold a little above and the others a little below.",
+  caption: "Each dot is a metal: its electrical conductivity at 20 °C against its thermal conductivity near 0 °C, both from the tables of this tool. The line is the law at 293 K, and its slope holds only constants of nature and the temperature T. All four dots lie within a fifth of the line, which is what the law expects if the free electrons that carry the charge carry the heat too. They do not lie exactly on it, and need not: the law treats the electrons as free and as held up by the same collisions for heat and charge, the dots show all the heat that a metal conducts and not only the electrons' part K_el, and the two conductivities were not measured at the same temperature.",
+  draw() {
+    const gx = 48, gy = 188, X = (s: number): number => gx + 42 * s, Y = (K: number): number => gy - 0.31 * K;
+    let s = axes(gx, gy, 304, 172, "", "");
+    for (const v of [2, 4, 6]) s += line(X(v), gy, X(v), gy + 5, "pp-line") + small(X(v), gy + 20, String(v));
+    for (const v of [100, 200, 300, 400]) s += line(gx - 5, Y(v), gx, Y(v), "pp-line") + small(gx - 9, Y(v) + 5, String(v), "end");
+    s += line(gx, gy, X(6.9), Y(lawK(6.9)), "pp-b") + METALS.map((m) => dot(X(m.s), Y(m.K), 5, "pp-a pp-full")).join("");
+    s += text(X(6.29) + 9, Y(420) + 5, "silver", "start") + text(X(5.95) + 9, Y(390) + 14, "copper", "start") + text(X(4.1) - 9, Y(318) - 2, "gold", "end") + text(X(3.77) + 10, Y(220) + 9, "aluminium", "start");
+    return s + small(gx + 8, 20, "thermal conductivity, W/(m·K)", "start") + small(352, gy + 41, `electrical conductivity ${sym("σ")}, 10⁷ S/m`, "end") + small(X(1.6) + 6, Y(lawK(1.6)) + 20, "the law at 293 K", "start");
+  },
+};
+/** Shift of the Fermi level from the middle of the gap, in eV, for a ratio of the masses of holes and electrons. */
+export const midShift = (T: number, ratio: number): number => 0.75 * 8.617333e-5 * T * Math.log(ratio);
+export const ZOOM = { k: 130, times: 8 };
+const drifting: Picture = {
+  entries: ["intrinsic-fermi-level"], title: "Almost in the middle of the gap", w: 360, h: 240, still: 0,
+  alt: "Left: two bands with a gap between them and the Fermi level as a nearly level line in the middle. Right: the middle of the gap enlarged. Against temperature, three lines leave the middle: one rises, one stays level and a dashed one falls.",
+  caption: "In a pure semiconductor the Fermi level E_F starts in the middle of the gap. As the crystal warms, it moves in a straight line towards the band with the lighter carriers. The move is small: with holes four times as heavy as the electrons it is 27 meV at 300 K, in a gap of 1.12 eV. The gap is that of silicon, the masses are made up, and E_F stays many k_B T away from both bands.",
+  draw() {
+    const { k, times } = ZOOM, mid = 108, yc = mid - (k * DOPING.gap) / 2, yv = mid + (k * DOPING.gap) / 2, x = 34, w = 100, x2 = 194, w2 = 146, big = k * times;
+    let s = box(x, yc - 22, w, 22, "pp-water") + line(x, yc, x + w, yc, "pp-ground") + box(x, yv, w, 22, "pp-water") + line(x, yv, x + w, yv, "pp-ground") + text(x - 6, yc + 5, sym("E", "c"), "end") + text(x - 6, yv + 5, sym("E", "v"), "end") + text(x + w / 2, yc - 6, "conduction band", "middle", "pp-small") + text(x + w / 2, yv + 16, "valence band", "middle", "pp-small") + line(x, mid, x + w, mid, "pp-thin pp-dash") + line(x, mid, x + w, mid - k * midShift(600, 4), "pp-a") + text(x - 6, mid + 5, sym("E", "F"), "end");
+    s += box(x, mid - 76 / times, w, 152 / times, "pp-dashed") + line(x + w, mid - 76 / times, x2, mid - 76, "pp-thin") + line(x + w, mid + 76 / times, x2, mid + 76, "pp-thin") + box(x2, mid - 76, w2, 152, "pp-frame");
+    s += line(x2, mid, x2 + w2, mid, "pp-c") + line(x2, mid, x2 + w2, mid - big * midShift(600, 4), "pp-a") + line(x2, mid, x2 + w2, mid - big * midShift(600, 0.25), "pp-b pp-dash") + line(x2 + w2 / 2, mid, x2 + w2 / 2, mid - big * midShift(300, 4), "pp-line") + small(x2 + w2 / 2 + 6, mid - 7, "27 meV", "start");
+    s += small(x2 + 8, mid - 58, "holes 4 times", "start") + small(x2 + 8, mid - 43, "as heavy", "start") + small(x2 + 8, mid + 47, "holes ¼", "start") + small(x2 + 8, mid + 62, "as heavy", "start") + small(x2 + w2 - 4, mid + 17, "equal masses", "end");
+    for (const [a, b] of [[x, w], [x2, w2]] as const) s += [0, 300, 600].map((T) => line(a + (b * T) / 600, 206, a + (b * T) / 600, 211, "pp-line") + small(a + (b * T) / 600, 224, T === 600 ? "600 K" : String(T))).join("") + line(a, 206, a + b, 206, "pp-line");
+    return s + small(x2 + w2 / 2, 22, `the middle, ${times} times as large`);
+  },
+};
+/** Conductance 2e²/h of one channel, in siemens. */
+export const QUANTUM = (2 * 1.602176634e-19 ** 2) / 6.62607015e-34;
+const channel: Picture = {
+  entries: ["quantised-conductance"], title: "Single file between two contacts", w: 360, h: 240, still: 0,
+  alt: "Above, two wide blocks are joined by a thin channel with electrons in single file. Below, the left contact is filled to a higher level than the right one, by e U. In the channel, low levels hold arrows both ways. The strip between the two levels holds only arrows to the right.",
+  caption: "Each contact sends electrons into the thin wire, up to its own filling level. Below the lower level, equal numbers run both ways and cancel. Only the electrons in the strip eU, the charge e times the voltage U, carry current, and this gives 77.5 μA for each volt, whatever the wire is made of. The wire must be so thin that only its lowest level across is filled, and so short and clean that no electron is thrown back, and there is no magnetic field.",
+  draw() {
+    const a = 112, b = 248, hi = 118, lo = 164, base = 230;
+    let s = box(10, 12, a - 10, 52) + box(b, 12, 102, 52) + box(a - 2, 34, b - a + 4, 9) + line(a - 1, 35, a - 1, 42, "pp-thin") + small(61, 43, "contact") + small(299, 43, "contact");
+    for (let i = 0; i < 6; i++) s += dot(a + 12 + i * 22.4, 38.5, 3, "pp-a pp-full");
+    s += span(a, 22, b, 22, sym("U"), 1).replace(/<text.*<\/text>/, "") + text(180, 17, sym("U"), "middle", "pp-on") + arrow(134, 58, 226, 58, "pp-a", 8) + small(180, 76, "electrons") + arrow(226, 92, 134, 92, "pp-c", 8) + text(124, 97, sym("I"));
+    s += box(10, hi, a - 10, base - hi, "pp-area") + line(10, hi, a, hi, "pp-ground") + box(b, lo, 102, base - lo, "pp-area") + line(b, lo, 350, lo, "pp-ground") + box(a, hi, b - a, lo - hi, "pp-area-b") + line(a, lo, b, lo, "pp-thin pp-dash") + line(b, hi, 350, hi, "pp-thin pp-dash") + line(a, hi, a, base, "pp-thin") + line(b, hi, b, base, "pp-thin");
+    for (const y of [126, 156]) s += arrow(a + 14, y, b - 14, y, "pp-a", 8);
+    for (const y of [178, 197, 216]) s += arrow(a + 8, y, 174, y, "pp-a", 8) + arrow(b - 8, y, 186, y, "pp-b", 8);
+    return s + small(180, 146, "carry the current") + span(300, hi, 300, lo, "") + text(308, 146, `${sym("e")}${sym("U")}`, "start") + arrow(24, 222, 24, 88, "pp-thin", 7) + small(30, 98, "energy", "start") + small(68, 178, "filled") + small(299, 202, "filled");
+  },
+};
+/** Final states within one unit of energy, and the rate, for the coupling 1. */
+export const CROWDS = [{ rho: 4, rate: 1 }, { rho: 8, rate: 2 }];
+const crowd: Picture = {
+  entries: ["fermis-golden-rule"], title: "Twice as many places to go, twice the rate", w: 360, h: 240, still: 0,
+  alt: "Two cases. In each, a level a on the left faces a column of levels b on the right, and an arrow leads across at the same height. The second column has eight levels for one unit of energy instead of four. The bar for its rate is twice as long.",
+  caption: "Height is energy. A weak, steady disturbance lets a system leave its first state a for other states b of the same energy. The rate R grows in step with ρ_E, the number of these states for each unit of energy, and with the square of the coupling V_ba between a and b. This holds when the disturbance has acted for a long time, and when V_ba and ρ_E hardly change over the small range of final states.",
+  draw() {
+    const mid = 98, u = 64;
+    let s = "";
+    CROWDS.forEach(({ rho, rate }, i) => {
+      const x = 4 + i * 188, d = u / rho, name = `${i ? "2" : ""}${sym("ρ", "E")}`;
+      for (let y = mid - 64; y <= mid + 65; y += d) s += line(x + 86, y, x + 124, y, y > mid - 36 && y < mid + 28 ? "pp-a" : "pp-ring");
+      s += line(x, mid, x + 34, mid, "pp-ground") + text(x + 17, mid - 9, sym("a")) + arrow(x + 39, mid, x + 83, mid, "pp-b") + text(x + 59, mid - 12, sym("V", "ba")) + text(x + 105, 24, sym("b")) + path([[x + 128, mid - 36], [x + 134, mid - 36], [x + 134, mid + 28], [x + 128, mid + 28]], "pp-line") + text(x + 140, i ? mid + 1 : mid - 20, name, "start");
+      s += box(x + 60, 180, 34 * rate, 16, "pp-area-b") + box(x + 60, 180, 34 * rate, 16, "pp-frame") + text(x + 52, 193, `${i ? "2" : ""}${sym("R")}`, "end") + small(x + 2, 193, "rate", "start");
+    });
+    return s + small(144, mid - 2, "in one", "start") + small(144, mid + 13, "unit of", "start") + small(144, mid + 28, "energy", "start") + text(180, 227, `twice the coupling ${sym("V", "ba")}: four times the rate`);
+  },
+};
+
+export const SOLIDS: Picture[] = [step, three, ball, sea, drude, hall, flat, chain, duo, debyeCurve, awake, bloch, bends, gap, doping, wide, shallow, junction, flux, squid, steps, curie, ordering, zeeman, fine, bump, packet, well, twoHalves, metals, drifting, channel, crowd];

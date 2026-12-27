@@ -181,7 +181,7 @@ const neutrino: Picture = {
 /** How far ten neutrons get, in mean free paths: the average is 1. */
 export const FLIGHTS = (() => { const q = range(0, 9, 9).map((i) => -Math.log(1 - (i + 0.5) / 10)), m = q.reduce((a, b) => a + b, 0) / 10; return shuffled(q.map((x) => x / m), 4); })();
 const flights: Picture = {
-  entries: ["neutron-mean-free-path", "macroscopic-cross-section"], title: "Twice as many nuclei, half as far", w: 360, h: 236, still: 4, loop: 5,
+  entries: ["neutron-mean-free-path", "macroscopic-cross-section"], title: "Twice as many nuclei, half as far", w: 360, h: 236, still: 5, loop: 5,
   alt: "Neutrons enter two blocks from the left and stop at different depths. The lower block holds twice as many nuclei, and the average path in it is half as long. A bracket marks the average in each block.",
   caption: "Each line is the path of a neutron until a nucleus takes it in, and the bracket shows the average, the mean free path λ. The lower block has twice as many of the same nuclei in each cubic centimetre, so Σ = Nσ is twice as large and λ half as long. The nuclei only absorb here, and are drawn far too large.",
   draw(t) {
@@ -216,7 +216,7 @@ export const decrement = (A: number): number => { const a = kept(A); return A ==
 export const SLOWING = { high: 2e6, low: 0.025, rows: [{ name: "hydrogen", A: 1 }, { name: "deuterium", A: 2 }, { name: "carbon", A: 12 }] };
 export const hits = (A: number): number => Math.log(SLOWING.high / SLOWING.low) / decrement(A);
 const slowing: Picture = {
-  entries: ["logarithmic-energy-decrement", "collisions-to-slow-neutron"], title: "Eighteen hits, or more than a hundred", w: 360, h: 226, still: 6.2, loop: 7,
+  entries: ["logarithmic-energy-decrement", "collisions-to-slow-neutron"], title: "Eighteen hits, or more than a hundred", w: 360, h: 226, still: 7, loop: 7,
   alt: "Three rows of marks on an energy scale from 2 million electronvolts down to 0.025. With hydrogen 18 even steps cross the whole scale, with deuterium 25 and with carbon 115. After 18 collisions the neutron in hydrogen has arrived, while the one in carbon has covered less than a sixth.",
   caption: "Each mark is a collision that slows a neutron down. The scale goes in powers of ten, and on it the average step ξ always has the same length, although real steps vary. All three neutrons collide equally often here. The nuclei start at rest, scatter evenly in all directions as seen from the centre of mass, and absorb no neutrons.",
   draw(t) {
@@ -312,4 +312,86 @@ const poison: Picture = {
   },
 };
 
-export const REACTORS: Picture[] = [drop, family, widths, polar, pair, bragg, braking, cone, collide, neutrino, flights, headOn, slowing, cycle, slabs, critical, cylinders, poison];
+// Added 26 December 2026.
+const parts = (x: number, y: number, kinds: string, r = 7): string => { const at: Record<number, Pt[]> = { 1: [[0, 0]], 2: [[-1, 0], [1, 0]], 3: [[-1, 0.6], [1, 0.6], [0, -1.1]], 4: [[-1, -1], [1, 1], [1, -1], [-1, 1]] }; return at[kinds.length]!.map(([a, b], i) => dot(x + a * r, y + b * r, r, kinds[i] === "p" ? "pp-b pp-full" : "pp-block")).join(""); };
+/** Binding energies in MeV of hydrogen-2, hydrogen-3 and helium-4, from the masses in modern.ts (OpenStax UP3 10.2 and 10.6). */
+export const BOUND = (() => { const p = 1.0072765, nn = 1.008665, e = 0.000549, u = 931.494; return { i: (p + nn - 2.014102 + e) * u, I: (p + 2 * nn - 3.016049 + e) * u, F: (2 * p + 2 * nn - 4.002603 + 2 * e) * u }; })();
+export const released = BOUND.F - BOUND.i - BOUND.I;
+const deeper: Picture = {
+  entries: ["q-value-binding-energies"], title: "The drop to a more tightly bound nucleus", w: 360, h: 238, still: 0,
+  alt: "An energy scale that runs down from zero, where all protons and neutrons are apart. Hydrogen-2 and hydrogen-3 together lie 10.7 MeV below. Helium-4 and a single neutron lie 28.3 MeV below. The drop between the two levels, 17.6 MeV, is set free.",
+  caption: "The binding energy of a nucleus is how far it lies below its separate protons (brown) and neutrons (pale). The same five particles lie lower as helium-4 and a neutron than as hydrogen-2 and hydrogen-3. The drop is the energy Q set free: the binding energy afterwards less the binding energy before. A single proton or neutron has none, so B_f = 0. Here two particles go in and two come out.",
+  draw() {
+    const y = 80, k = 4.9, a = y + k * BOUND.i, b = a + k * BOUND.I, c = y + k * BOUND.F, B = (s: string, v: number): string => `${sym("B", s)} = ${v.toFixed(1)} MeV`;
+    return text(84, 14, "before") + text(274, 14, "after") + parts(42, 38, "pn") + parts(122, 40, "pnn") + parts(240, 38, "ppnn") + parts(316, 38, "n") + small(42, 69, "hydrogen-2") + small(122, 69, "hydrogen-3") + small(240, 69, "helium-4") + small(316, 69, "neutron")
+      + line(8, y, 352, y, "pp-line pp-dash") + small(180, y + 17, "0: all apart") + arrow(122, y, 122, a, "pp-a", 7) + arrow(122, a, 122, b, "pp-a") + line(110, a, 134, a, "pp-line") + line(100, b, 206, b, "pp-line") + text(106, a + 8, B("i", BOUND.i), "end") + text(106, a + 31, B("I", BOUND.I), "end")
+      + arrow(240, y, 240, c, "pp-a") + line(174, c, 262, c, "pp-line") + text(250, (y + c) / 2 + 26, B("F", BOUND.F), "start") + text(316, y + 20, `${sym("B", "f")} = 0`) + arrow(190, b, 190, c, "pp-b pp-thick", 11) + text(180, (b + c) / 2 + 2, `${sym("Q")} = ${released.toFixed(1)} MeV`, "end") + text(180, (b + c) / 2 + 20, "set free", "end");
+  },
+};
+
+export const STARTS = [{ a: 1, X: 7, b: 1, Y: 7, names: ["proton", "lithium-7", "neutron", "beryllium-7"] }, { a: 4, X: 14, b: 1, Y: 17, names: ["alpha particle", "nitrogen-14", "proton", "oxygen-17"] }]; // masses rounded to whole units
+export const needed = (r: { a: number; b: number; Y: number }): number => (r.Y + r.b) / (r.Y + r.b - r.a); // E_thresh over −Q
+const threshold: Picture = {
+  entries: ["reaction-threshold-energy"], title: "Why the missing energy alone is not enough", w: 360, h: 236, still: 0,
+  alt: "Two reactions, one above the other. In each a small particle flies at a nucleus at rest, and afterwards the two products move on together, slowly. Bars show the energy needed: the missing energy, and a part that stays as motion, 14 per cent more for a proton on lithium-7 and 29 per cent more for an alpha particle on nitrogen-14.",
+  caption: "These reactions need the energy −Q (shaded). The incoming particle must bring more, because the products carry on its momentum and so keep some energy of motion (white). The heavier the incoming particle beside its target, the larger this extra part. The arrows show velocity, with the target at rest and speeds far below that of light. Each bar is drawn in units of its own −Q, with masses rounded to whole numbers.",
+  draw() {
+    const R = (A: number): number => 6.2 * Math.cbrt(A), q = 80, x = 252;
+    return small(66, 14, "before") + small(186, 14, "just enough") + small(302, 14, "energy to bring") + STARTS.map((r, i) => {
+      const y = 62 + i * 112, v = 58, w = (v * r.a) / (r.a + r.X), ra = R(r.a), k = needed(r), px = 178;
+      return dot(18, y, ra, "pp-b pp-nut") + arrow(18 + ra, y, 18 + ra + v, y, "pp-a", 9) + dot(112, y, R(r.X), "pp-block") + text(18, y - ra - 8, sym("m", "a")) + small(4, y + 34, r.names[0]!, "start") + small(4, y + 52, `on ${r.names[1]}`, "start")
+        + dot(px, y, R(r.Y), "pp-block") + dot(px, y - R(r.Y) - R(r.b), R(r.b), "pp-b pp-nut") + arrow(px + R(r.Y), y, px + R(r.Y) + w, y, "pp-a", Math.min(9, w * 0.7)) + text(px - R(r.Y) - 4, y + 5, sym("m", "Y"), "end") + text(px + 10, y - R(r.Y) - 4, sym("m", "b"), "start") + small(134, y + 34, r.names[3]!, "start") + small(134, y + 52, `and ${r.names[2]}`, "start")
+        + rect(x, y - 13, q, 26, "pp-area-b") + box(x, y - 13, q * k, 26, "pp-frame") + line(x + q, y - 13, x + q, y + 13, "pp-line") + text(x + q / 2, y + 5, `−${sym("Q")}`) + text(x, y + 34, `${sym("E", "thresh")} =`, "start") + text(x, y + 52, `${k.toFixed(2)} × (−${sym("Q")})`, "start") + (i ? "" : line(8, 124, 352, 124, "pp-thin"));
+    }).join("");
+  },
+};
+
+export const YUKAWA = { R: 1.4 }; // fm, for the pion: records/further-sources-gaps.ts
+export const kept0 = (r: number): number => Math.exp(-r / YUKAWA.R); // share of the energy that the exponential leaves
+const yukawa: Picture = {
+  entries: ["yukawa-potential"], title: "How the exponential ends the force", w: 360, h: 230, still: 0,
+  alt: "A graph of potential energy against distance, below a zero line. A dashed curve climbs slowly towards zero. A solid curve climbs much faster and is almost at zero by three times the range R. Dotted lines at R, 2R and 3R are marked 37, 14 and 5 per cent.",
+  caption: "Without the exponential (dashed) the energy would fade slowly with distance, as it does between electric charges. The exponential cuts it by a further factor of about 2.7 for every R; the percentages say how much of the dashed curve is left. So the force hardly reaches beyond a few R: with R = 1.4 fm when a single pion is exchanged. A heavier exchanged particle gives a shorter range. In the shaded part, below about 1 fm, the formula does not hold.",
+  draw() {
+    const x0 = 34, y0 = 34, u = 51, c = 142, X = (r: number): number => x0 + u * r, bare = (r: number): number => c / r, D = 168, a = (f: (r: number) => number, p: number, q: number, cls: string): string => path(range(p, q, 90).map((r) => [X(r), y0 + f(r)] as Pt), cls), solid = (r: number): number => bare(r) * kept0(r);
+    return rect(x0, y0, u, D, "pp-block") + a(bare, c / D, 6, "pp-b pp-dash") + a(solid, 0.63, 1, "pp-a pp-faint") + a(solid, 1, 6, "pp-a pp-thick") + arrow(x0, y0 + D, x0, 8, "pp-thin", 7) + arrow(x0, y0, 354, y0, "pp-thin", 7) + text(x0 - 10, 18, sym("V")) + text(x0 - 6, y0 + 5, "0", "end") + text(350, y0 - 10, sym("r"))
+      + [1, 2, 3].map((k) => line(X(k * YUKAWA.R), y0 - 5, X(k * YUKAWA.R), y0 + 134, "pp-kept") + text(X(k * YUKAWA.R), y0 - 12, `${k > 1 ? k : ""}${sym("R")}`) + text(X(k * YUKAWA.R), y0 + 151, `${Math.round(100 * kept0(k * YUKAWA.R))} %`)).join("") + text(X(4.35), y0 + 58, "without the", "start") + text(X(4.35), y0 + 75, "exponential", "start") + small(X(1) / 2 + x0 / 2, y0 + D + 18, "&lt; 1 fm") + text(X(2.8), y0 + D + 18, "of the dashed curve is left");
+  },
+};
+
+export const FLUX = { side: 5, free: 4, tracks: [6, 12], total: [24, 48], seed: [27993, 311509390] }; // lengths in units of a fifth of the side
+type Track = { a: Pt; b: Pt; L: number };
+/** Straight tracks across a square in directions that look random. The seeds were picked so that the lengths add up to the total wanted. */
+export const crossing = (count: number, seed: number): Track[] => {
+  const s = FLUX.side, edge = (q: number): Pt => { const k = Math.floor(q), f = s * (q - k); return k === 0 ? [f, 0] : k === 1 ? [s, f] : k === 2 ? [s - f, s] : [0, s - f]; };
+  return range(0, count - 1, count - 1).map((i) => { const p = 4 * noise(seed + 2 * i), q = (Math.floor(p) + 1 + 3 * noise(seed + 2 * i + 1)) % 4, a = edge(p), b = edge(q); return { a, b, L: Math.hypot(a[0] - b[0], a[1] - b[1]) }; });
+};
+/** Places of the reactions: one in each piece of path of the mean length, at an irregular spot in it. */
+export const reacted = (tracks: Track[]): Pt[] => { const sum = tracks.reduce((x, t) => x + t.L, 0), k = Math.round(sum / FLUX.free); return range(0, k - 1, k - 1).map((j) => { let d = ((j + 0.15 + 0.7 * noise(j + 5)) * sum) / k, i = 0; while (d > tracks[i]!.L) d -= tracks[i++]!.L; const { a, b, L } = tracks[i]!; return [a[0] + ((b[0] - a[0]) * d) / L, a[1] + ((b[1] - a[1]) * d) / L]; }); };
+const twiceFlux: Picture = {
+  entries: ["neutron-reaction-rate"], title: "More path, more reactions", w: 360, h: 226, still: 0,
+  alt: "Two squares crossed by straight tracks in all directions, with dots where a neutron reacted. The left one has 6 tracks and 6 dots. The right one has twice the length of track and 12 dots. A bar between them shows the average length of track for each dot.",
+  caption: "Each square stands for the same cubic centimetre during one second, drawn flat. The flux φ is the length of path that all neutrons together cover in it, whatever their direction. A dot is a reaction; on average there is one for each length 1/Σ of path. Twice the flux gives twice the path and, on average, twice as many reactions. The neutrons have one speed, or Σ is an average over their speeds. The tracks are made up, and each is drawn straight on past its dots, although a neutron that reacts is taken up or turned aside.",
+  draw() {
+    const u = 27, sets = FLUX.tracks.map((k, i) => crossing(k, FLUX.seed[i]!));
+    return sets.map((s, i) => { const x = 14 + i * 197, y = 32, two = i ? "2" : ""; return rect(x, y, 135, 135, "pp-glass") + s.map(({ a, b }) => arrow(x + u * a[0], y + u * a[1], x + u * b[0], y + u * b[1], "pp-front", 7)).join("") + box(x, y, 135, 135, "pp-frame") + reacted(s).map(([a, b]) => dot(x + u * a, y + u * b, 4.6, "pp-b pp-full")).join("") + text(x + 67, 20, `flux ${two}${sym("φ")}`) + text(x + 67, 189, `${reacted(s).length} reactions`) + text(x + 67, 210, `rate ${two}${sym("R")}`); }).join("")
+      + line(180, 46, 180, 46 + u * FLUX.free, "pp-line") + line(174, 46, 186, 46, "pp-line") + line(174, 46 + u * FLUX.free, 186, 46 + u * FLUX.free, "pp-line") + text(180, 106, `1/${sym("Σ")}`, "middle", "pp-on");
+  },
+};
+
+export const GROWTH = { k: 1.05, bars: 40 };
+export const generation = (g: number): number => GROWTH.k ** g; // n over n₀
+export const periodIn = 1 / (GROWTH.k - 1); // T over l
+const generations: Picture = {
+  entries: ["reactor-period", "reactor-neutron-growth"], title: "Generation after generation", w: 360, h: 238, still: 0,
+  alt: "A row of 40 bars, each 5 per cent taller than the one before, with a smooth rising curve along their tops. The curve reaches 2.7 times its starting height after 20 bars, a time marked T, and grows by the same factor again in the next 20.",
+  caption: "Each bar is one generation of neutrons: it lasts the time l and is k times as large as the one before. The number grows about 2.7 times in every period T = l/(k − 1); the smooth curve is this steady growth. Here k = 1.05, so that the steps can be seen. With k = 1.001 and l = 0.0001 s the period is 0.1 s: about 22 000 times as many neutrons after one second. Real reactors are much slower, because a few neutrons come out late; they are left out here. All neutrons have one speed, and the flux keeps its shape.",
+  draw() {
+    const x0 = 44, y0 = 184, b = 7.4, h = 21, X = (g: number): number => x0 + b * g, e = y0 - h * Math.E;
+    return range(0, GROWTH.bars - 1, GROWTH.bars - 1).map((g) => box(X(g), y0 - h * generation(g), b, h * generation(g), "pp-area") + box(X(g), y0 - h * generation(g), b, h * generation(g), "pp-front")).join("") + path(range(0, 40, 80).map((g): Pt => [X(g), y0 - h * Math.exp(g / periodIn)]), "pp-b") + axes(x0, y0, 310, 172, "", sym("n")) + text(350, y0 + 18, sym("t"))
+      + line(x0, e, X(20), e, "pp-dashed") + line(X(20), e, X(20), y0 + 22, "pp-dashed") + text(x0 - 5, e + 5, `2.7${sym("n", "0")}`, "end") + text(x0 - 5, y0 - h + 5, sym("n", "0"), "end") + span(X(0), y0 + 20, X(20), y0 + 20, "") + span(X(20), y0 + 20, X(40), y0 + 20, "") + text(X(10), y0 + 42, `${sym("T")} = 20 ${sym("l")}`) + text(X(30), y0 + 42, sym("T"))
+      + line(X(8), y0 - 38, X(8), y0 - 84, "pp-thin") + line(X(9), y0 - 38, X(9), y0 - 84, "pp-thin") + arrow(X(8) - 16, y0 - 78, X(8), y0 - 78, "pp-line", 6) + arrow(X(9) + 16, y0 - 78, X(9), y0 - 78, "pp-line", 6) + text(X(8.5), y0 - 90, sym("l")) + small(X(18), 40, `each bar ${sym("k")} times the last`);
+  },
+};
+
+export const REACTORS: Picture[] = [drop, family, widths, polar, pair, bragg, braking, cone, collide, neutrino, flights, headOn, slowing, cycle, slabs, critical, cylinders, poison, deeper, threshold, yukawa, twiceFlux, generations];

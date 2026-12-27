@@ -10,7 +10,7 @@ export const gamma = (beta: number): number => 1 / Math.sqrt(1 - beta * beta);
 export const CLOCK = { beta: 0.6, moving: 4, rest: 5 }; // whole ticks in the same time: 5/4 is gamma at 0.6c
 const zigzag = (u: number): number => 1 - Math.abs(1 - (u % 2)); // height of a pulse that bounces between 0 and 1
 const lightClock: Picture = {
-  entries: ["time-dilation"], title: "A clock at rest and a clock that moves", w: 360, h: 146, still: 7.6, loop: 8,
+  entries: ["time-dilation"], title: "A clock at rest and a clock that moves", w: 360, h: 146, still: 8, loop: 8,
   alt: "Two clocks made of a pulse of light between two mirrors. The one at rest sends its light straight up and down. The one that moves past sends its light along a longer zigzag. The clock at rest has made 5 ticks and the moving one 4.",
   caption: "Each clock ticks when its light is back at the lower mirror. We stand beside the left clock. Light has the same speed in both, but in the moving clock it has further to go. So we find that the moving clock ticks more slowly, 4 times to our 5.",
   draw(t) {
@@ -44,7 +44,7 @@ const shorter: Picture = {
 };
 export const ADD = { v: 0.6, w: 0.6, u: 1.2 / 1.36 }; // w is u′
 const addition: Picture = {
-  entries: ["velocity-addition-relativistic"], title: "Two velocities that do not simply add up", w: 360, h: 210, still: 3.4, loop: 4,
+  entries: ["velocity-addition-relativistic"], title: "Two velocities that do not simply add up", w: 360, h: 210, still: 4, loop: 4,
   alt: "Four arrows grow from one starting line. The ship reaches 0.6, the probe it sends ahead 0.88 and light 1. A dashed arrow for the plain sum, 1.2, goes past light.",
   caption: "A ship passes us at v = 0.6c and sends a probe ahead at u′ = 0.6c, as measured on the ship. The arrows show how far each has gone since then, as we measure it. Plain adding would put the probe ahead of light. The true u is 0.88c, so it stays behind.",
   draw(t) {
@@ -152,7 +152,7 @@ export const FOUND = { f: (x: number): number => 0.65 * bell(x - 118, 27) + 0.35
 const CUM = range(4, 344, 1360).map(((sum) => (x: number): [number, number] => [x, (sum += FOUND.f(x) / 4)])(0));
 const SPOTS = range(0, 89, 89).map((i) => ({ x: CUM.find(([, s]) => s >= frac((i + 1) * 0.618034) * 0.998)![0], y: 172 + 34 * hash(i + 300) }));
 const likely: Picture = {
-  entries: ["probability-from-wave-function", "wave-function-normalization", "expectation-value-position"], title: "Where a particle is likely to be found", w: 360, h: 226, still: 6.4, loop: 7,
+  entries: ["probability-from-wave-function", "wave-function-normalization", "expectation-value-position"], title: "Where a particle is likely to be found", w: 360, h: 226, still: 7, loop: 7,
   alt: "A curve with one large and one smaller hump shows the square of the wave function along a line. A slice of it is shaded. Dots below, one for each measurement, collect under the humps.",
   caption: "The shaded area is the probability P of finding the particle between x and x + Δx, and the whole area under the curve is 1. Each dot is the result for a new particle prepared in the same way. Nobody can foretell a single result, but many of them follow the curve. The dashed line is their average in the long run.",
   draw(t) {
@@ -408,8 +408,305 @@ const expanding: Picture = {
   },
 };
 
+// Added 26 December 2026.
+const small = (x: number, y: number, s: string, anchor = "middle"): string => text(x, y, s, anchor, "pp-small pp-on");
+/** A wavy arrow for light: whole half waves and then the head. */
+const ray = (x: number, y: number, a: number, halves: number, lam: number, amp: number, cls: string): string => { const L = (halves * lam) / 2, c = Math.cos(a), s = Math.sin(a); return wave(x, y, a, L, lam, amp, cls) + arrow(x + L * c, y - L * s, x + (L + 11) * c, y - (L + 11) * s, cls, 8); };
+export const quantum = (k: number, f: number): number => k * f; // E_n in units of h times the lower frequency
+const quanta: Picture = {
+  entries: ["energy-quanta-oscillator"], title: "Energy in whole steps", w: 360, h: 240, still: 0,
+  alt: "Two ladders of energy levels on one scale. The left one has six evenly spaced lines. The right one, for an oscillator with twice the frequency, has three lines with gaps twice as large. On each, a dot drops by one line and a small wave leaves.",
+  caption: "Height is energy. In Planck's model of the atoms in the wall of a hot cavity, an oscillator can only be on a line, never between two. One step is hf, so an oscillator that vibrates twice as fast has steps twice as high. It gives off or takes in energy one whole step at a time. The brown waves are the energy that leaves.",
+  draw() {
+    const y0 = 204, e = 27, one = (x: number, W: number, f: number, from: number, sp: number, name: string, step: string, law: string): string => {
+      const y = (k: number): number => y0 - e * quantum(k, f), top = 6 / f, m = (y(from) + y(from - 1)) / 2;
+      return text(x + W / 2, 24, name) + line(x - 8, y0, x + W + 8, y0, "pp-line") + text(x - 14, y0 + 5, "0", "end") + range(1, top, top - 1).map((k) => line(x, y(k), x + W, y(k), "pp-a") + text(x - 8, y(k) + 5, `${sym("n")} = ${k}`, "end")).join("")
+        + span(x + W + 12, y(sp), x + W + 12, y(sp - 1), "") + text(x + W + 21, (y(sp) + y(sp - 1)) / 2 + 5, step, "start") + arrow(x + 16, y(from), x + 16, y(from - 1) - 1, "pp-b", 8) + dot(x + 16, y(from), 5, "pp-b pp-full") + ray(x + 28, m, 0, 5 * f, 24 / f, 5, "pp-b") + text(x + W / 2, 228, law);
+    };
+    return one(56, 78, 1, 4, 2, `vibrates at ${sym("f")}`, `${sym("h")}${sym("f")}`, `${sym("E", "n")} = ${sym("n")}${sym("h")}${sym("f")}`) + one(232, 78, 2, 2, 3, `vibrates at 2${sym("f")}`, `2${sym("h")}${sym("f")}`, `${sym("E", "n")} = ${sym("n")} × 2${sym("h")}${sym("f")}`);
+  },
+};
+export const TUBE = { fast: 1.5, slow: 0.5, half: 0.75, stop: 1.5, pace: 1.7 }; // eV, eV, volts, volts, seconds shown for each unit of time
+/** Share of the gap covered, and velocity, after s units of time, for kinetic energy K in eV against V volts. An electron stays where it lands. */
+export function crossing(K: number, V: number, s: number): { x: number; v: number } {
+  const v0 = Math.sqrt(2 * K), end = K > V ? (v0 - Math.sqrt(2 * (K - V))) / V : (2 * v0) / V;
+  return s >= end - 1e-9 ? { x: K > V ? 1 : 0, v: 0 } : { x: v0 * s - (V * s * s) / 2, v: v0 - V * s };
+}
+const stopping: Picture = {
+  entries: ["stopping-potential"], title: "The voltage that stops the fastest electrons", w: 360, h: 232, still: 1.963, loop: 5,
+  alt: "Two tubes, each with a metal plate at the left, marked plus, and a collector at the right, marked minus. Light frees electrons from the metal. In the upper tube the faster electron reaches the collector and the slower one turns back. In the lower tube, with twice the voltage, even the faster one only just gets to the collector and turns back.",
+  caption: "Light frees electrons from the metal, and the reversed voltage pulls them back. Crossing costs each electron the energy e times the voltage. With 0.75 V the fastest electrons still arrive, and slower ones turn back on the way. At the stopping potential ΔV_s they come to rest just short of the collector, so K_max = e ΔV_s: here 1.5 eV and 1.5 V, as an example. The arrows show velocity. The tube is empty of air, and only the electric force acts between the plates.",
+  draw(t) {
+    const a = 56, W = 232, R = 5, x = (f: number): number => a + R + 2 + f * (W - 2 * R - 4), tube = (y: number, V: number, says: string): string => box(a - 14, y, W + 28, 74, "pp-frame") + line(a, y + 22, a, y + 68, "pp-ground") + line(a + W, y + 22, a + W, y + 68, "pp-ground") + ray(a + 84, y + 8, 191 * DEG, 5, 28, 4, "pp-c") + text(a - 24, y + 24, "+") + text(a + W + 24, y + 24, "−") + small(a - 18, y + 60, "metal", "end") + small(a + W + 19, y + 60, "collector", "start")
+      + [TUBE.fast, TUBE.slow].map((K, i) => { const q = y + 38 + i * 21, c = crossing(K, V, t / TUBE.pace), far = Math.min(1, K / V), cls = i ? "pp-a" : "pp-b"; return line(x(0), q, x(far), q, "pp-thin pp-dash") + vector(x(c.x), q, c.v * 19, 0, cls) + dot(x(c.x), q, R, `${cls} pp-full`); }).join("") + small(a + 166, y + 27, `${sym("K", "max")} = 1.5 eV`) + small(a + 166, y + 65, "0.5 eV", "start") + text(180, y + 92, says);
+    return tube(4, TUBE.half, "0.75 V: a current still flows") + tube(122, TUBE.stop, `Δ${sym("V", "s")} = 1.5 V: no current`);
+  },
+};
+export const MATTER = { beta: 0.6, c: 52, lam: 30, S: 40, x0: 100 }; // the wavelength, the width and the start are free choices
+export const matterCrest = (t: number): number => MATTER.x0 + MATTER.beta * MATTER.c * t + (1 / MATTER.beta - MATTER.beta) * MATTER.c * (t - 2); // place of the marked crest
+const crests: Picture = {
+  entries: ["matter-wave-speed"], title: "Crests that outrun their own particle", w: 360, h: 236, still: 2, loop: 4,
+  alt: "Above, a short pulse of light moves to the right. Below, a wider packet of waves, for a particle, moves more slowly. A marked crest inside it runs forward from its back to its front. Three arrows compare the speeds: 0.6 for the particle, 1 for light and 1.67 for the crests.",
+  caption: "The particle is found where its packet of waves is, and the packet moves at u, here 0.6c. The crests inside run at λf = c/β, 1.67c, faster than light. But each appears at the back of the packet and dies away at its front, so it carries nothing. The slower the particle, the faster its crests. Energy and momentum are the relativistic ones, and the spreading of the packet is left out.",
+  draw(t) {
+    const { beta, c, lam, S, x0 } = MATTER, burst = (y: number, m: number, crest: number, l: number, s: number): string => path(range(4, 356, 352).map((x) => [x, y - 25 * Math.exp(-(((x - m) / s) ** 2) / 2) * Math.cos((2 * Math.PI * (x - crest)) / l)]), "pp-a"), m = x0 + beta * c * t, crest = matterCrest(t), h = 25 * Math.exp(-(((crest - m) / S) ** 2) / 2), rim = (k: number): string => path(range(4, 356, 88).map((x) => [x, 114 - k * 25 * Math.exp(-(((x - m) / S) ** 2) / 2)]), "pp-thin pp-dash");
+    const bar = (y: number, f: number, label: string, v: string, cls: string): string => arrow(130, y, 130 + 76 * f, y, cls, 8) + text(122, y + 5, label, "end") + text(138 + 76 * f, y + 5, v, "start");
+    return burst(42, x0 + c * t, x0 + c * t, 18, 13) + text(8, 18, "light", "start") + line(4, 74, 356, 74, "pp-thin") + rim(1) + rim(-1) + burst(114, m, crest, lam, S) + (h > 2 ? line(crest, 114, crest, 114 - h, "pp-b") + dot(crest, 114 - h, 4.5, "pp-b pp-full") : "") + text(8, 92, "particle", "start", "pp-on") + line(4, 150, 356, 150, "pp-thin")
+      + bar(172, beta, `particle, ${sym("u")}`, `0.6${sym("c")}`, "pp-a") + bar(197, 1, "light", sym("c"), "pp-line") + bar(222, 1 / beta, `crests, ${sym("λ")}${sym("f")}`, `1.67${sym("c")}`, "pp-b");
+  },
+};
+export const LASTS = [1, 3]; // lifetimes of two states, in units of Δt
+export const sharp = (x: number, k: number): number => 1 / (1 + (x * k) ** 2); // the peak of a state that lasts k times Δt; x in units of ΔE
+const blurred: Picture = {
+  entries: ["uncertainty-energy-time"], title: "The shorter it lasts, the less exact its energy", w: 360, h: 228, still: 0,
+  alt: "Left, two curves show how many states are still there: one falls quickly and one three times as slowly. Right, two peaks at the same energy: the quickly falling state has a wide peak, and the other a peak one third as wide.",
+  caption: "The solid state lasts Δt and the dashed one three times as long, so the energy of the dashed one is three times as sharp. Here Δt is the lifetime, after which 37 % are left, and ΔE is measured from the middle of a peak to where it has half its height. Taken like this, ΔE times Δt is exactly ħ/2, the limit in the formula. A state that lasts 10⁻⁸ s has an energy uncertain by 3 × 10⁻⁸ eV. Each peak is drawn against its own highest value. ΔE and Δt belong to the same state.",
+  draw() {
+    const x = 20, y = 180, u = 33, H = 126, c = 262, G = 34, half = y - H / 2, cls = ["pp-a", "pp-b pp-dash"], low = y - H / Math.E;
+    return axes(x, y, 146, 158, "", "") + LASTS.map((T, i) => path(range(0, 4.2, 60).map((q) => [x + u * q, y - H * Math.exp(-q / T)]), cls[i]!) + line(x + u * T, y, x + u * T, low, "pp-thin pp-dash") + dot(x + u * T, low, 4, i ? "pp-b pp-full" : "pp-a pp-full") + text(x + u * T, y + 18, `${i ? 3 : ""}${D("t")}`)).join("") + small(x + 36, 32, "share still there", "start") + small(x + 142, y + 37, "time", "end") + line(x + u, low, x + 3 * u, low, "pp-thin pp-dots") + small(x + u * 1.62, low + 17, "37 %", "start")
+      + axes(184, y, 168, 158, "", "") + LASTS.map((T, i) => path(range(-74, 78, 152).map((d) => [c + d, y - H * sharp(d / G, T)]), cls[i]!)).join("") + line(c, y, c, y - H, "pp-thin pp-dash") + small(192, 32, "how likely", "start") + line(c, half, c + G, half, "pp-a") + dot(c + G, half, 3.5, "pp-a pp-full") + text(c + G + 8, half + 3, D("E"), "start", "pp-on")
+      + line(c - G / 3, half, c, half, "pp-b pp-thick") + text(c - 34, half - 12, `${D("E")}/3`, "end", "pp-on") + line(c - 33, half - 15, c - G / 3 - 2, half - 2, "pp-thin") + text(346, y + 18, sym("E")) + small(c, y + 18, "same energy");
+  },
+};
+export const FREE = { s0: 12, k0: 215 / (2 * 144 * Math.sqrt(3)), x0: 46, end: Math.sqrt(3) }; // width and wave number at the start; the end in units of T
+/** Free Gaussian packet after q units of T = 2ms₀²/ħ: real part, imaginary part and |Ψ|², with height 1 at the start. */
+export function freePacket(x: number, q: number): { re: number; im: number; p: number } {
+  const { s0, k0, x0 } = FREE, go = 2 * k0 * s0 * s0 * q, u = x - x0 - go, w = 1 + q * q, r = w ** -0.25 * Math.exp((-u * u) / (4 * s0 * s0 * w)), a = -Math.atan(q) / 2 + (u * u * q) / (4 * s0 * s0 * w) + k0 * (x - x0 - go / 2);
+  return { re: r * Math.cos(a), im: r * Math.sin(a), p: r * r };
+}
+const spreading: Picture = {
+  entries: ["schrodinger-equation-time-dependent"], title: "A wave function on the move", w: 360, h: 236, still: 3, loop: 6,
+  alt: "Above, a short group of waves moves to the right and grows wider and lower. Below, a shaded bell does the same: at the end it is twice as wide and half as high. A small ball under it keeps pace with its middle.",
+  caption: "The equation takes the wave function Ψ as it is now and tells what it is a moment later. The curve is the real part of Ψ and the shaded bell is |Ψ|², which shows where the particle is likely to be. No force acts here (U = 0), so the bell moves on steadily, as a ball would. It also spreads, because the packet is a mixture of many momenta. This is motion along one line, far below the speed of light.",
+  draw(t) {
+    const q = (FREE.end * t) / 6, xs = range(8, 344, 336), y1 = 58, y2 = 186, mid = FREE.x0 + 2 * FREE.k0 * FREE.s0 ** 2 * q;
+    return line(8, y1, 344, y1, "pp-thin") + path(xs.map((x) => [x, y1 - 44 * freePacket(x, q).re]), "pp-a") + area([[8, y2], ...xs.map((x): [number, number] => [x, y2 - 70 * freePacket(x, q).p]), [344, y2]]) + path(xs.map((x) => [x, y2 - 70 * freePacket(x, q).p]), "pp-a") + arrow(8, y2, 352, y2, "pp-thin", 7) + text(348, y2 + 20, sym("x")) + text(350, 20, `real part of ${sym("Ψ")}`, "end") + text(350, 122, `|${sym("Ψ")}|²`, "end") + dot(mid, y2 + 17, 6, "pp-b pp-full") + small(8, y2 + 42, "a ball with the same steady velocity", "start");
+  },
+};
+/** Wave function of a pair between two walls, one in the lowest state and one in the next; sign +1 for whole-number spin, −1 for spin ½. Places as shares of L. */
+export const pairWave = (a: number, b: number, sign: number): number => Math.sin(Math.PI * a) * Math.sin(2 * Math.PI * b) + sign * Math.sin(2 * Math.PI * a) * Math.sin(Math.PI * b);
+const exchange: Picture = {
+  entries: ["identical-particles"], title: "What happens when two particles swap", w: 360, h: 240, still: 0,
+  alt: "Two square maps of the wave function of a pair of particles. In the left one, for whole-number spin, the pattern is the same on both sides of the diagonal. In the right one, for spin one half, squares on one side face rings on the other, and the diagonal itself is empty.",
+  caption: "Two particles of one kind between two walls: each point of a map is a place x₁ for the first and x₂ for the second. Blue squares mean plus, brown rings minus, and a larger mark means that Ψ is further from zero. A swap mirrors the map in the dashed line. For whole-number spin nothing changes. For two particles of spin ½ whose spins point the same way, every sign changes, so Ψ must be zero on the line, where both are at the same place. If both were in the same state, the map would be empty: no two electrons can share a state.",
+  draw() {
+    const N = 14, k = 10, y0 = 186, one = (x0: number, sign: number, name: string, law: string): string => {
+      let s = box(x0, y0 - N * k, N * k, N * k, "pp-frame");
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { const p = pairWave((i + 0.5) / N, (j + 0.5) / N, sign), r = (4.9 * Math.abs(p)) / 1.76, x = x0 + (i + 0.5) * k, y = y0 - (j + 0.5) * k; if (r > 0.5) s += p > 0 ? box(x - r, y - r, 2 * r, 2 * r, "pp-dense") : dot(x, y, Math.max(0.6, r - 1.1), "pp-b"); }
+      const c = x0 + 70, m = y0 - 70;
+      return s + line(x0 - 6, y0 + 6, x0 + N * k + 6, y0 - N * k - 6, "pp-line pp-dash") + arrow(c, m, c + 21, m + 21, "pp-line", 8) + arrow(c, m, c - 21, m - 21, "pp-line", 8) + text(x0 + 70, 18, name, "middle", "pp-small") + text(x0 + 74, y0 + 18, sym("x", "1")) + text(x0 - 8, m + 5, sym("x", "2"), "end") + text(x0 + 70, y0 + 42, law);
+    };
+    return one(28, 1, "whole-number spin", `${sym("Ψ", "21")} = ${sym("Ψ", "12")}`) + one(212, -1, "spin ½, same direction", `${sym("Ψ", "21")} = −${sym("Ψ", "12")}`);
+  },
+};
+export const ION = (Z: number, k: number): number => (Z * Z * EV) / k ** 2; // depth of level k in eV
+const deeper: Picture = {
+  entries: ["hydrogen-ionization-energy"], title: "What it takes to free the electron", w: 360, h: 240, still: 0,
+  alt: "Two energy scales side by side. In hydrogen, level 1 lies 13.6 electronvolts below the line where the electron is free, and level 2 lies 3.4 below. In a helium ion with one electron, level 1 lies 54.4 below and level 2 lies at the height of level 1 of hydrogen.",
+  caption: "Height is energy, counted as zero for a free electron at rest. E₀, 13.6 eV, frees the electron of hydrogen from its lowest level, n = 1. From n = 2 only 3.4 eV is needed. A helium ion with one electron left has twice the charge on its nucleus (Z = 2), so each of its levels is four times as deep and 54.4 eV is needed from n = 1. The levels above n = 2 are left out.",
+  draw() {
+    const top = 34, y = (d: number): number => top + 3.45 * d, lev = (a: number, b: number, Z: number, k: number, cls = "pp-ground"): string => line(a, y(ION(Z, k)), b, y(ION(Z, k)), cls);
+    return line(66, top, 288, top, "pp-line pp-dash") + small(60, top + 1, "free, 0 eV", "end") + text(112, 16, "hydrogen") + text(240, 16, `helium ion, ${sym("Z")} = 2`) + lev(66, 158, 1, 1) + lev(66, 158, 1, 2) + lev(196, 288, 2, 1) + lev(196, 288, 2, 2) + line(158, y(EV), 196, y(EV), "pp-thin pp-dots")
+      + small(60, y(3.4) + 8, `${sym("n")} = 2`, "end") + small(60, y(EV) + 5, `${sym("n")} = 1`, "end") + small(294, y(EV) + 5, `${sym("n")} = 2`, "start") + small(294, y(4 * EV) + 5, `${sym("n")} = 1`, "start") + arrow(86, y(EV), 86, top, "pp-b") + arrow(140, y(3.4), 140, top, "pp-c", 7) + arrow(216, y(4 * EV), 216, top, "pp-b")
+      + text(66, y(EV) + 22, `${sym("E", "0")} = 13.6 eV`, "start") + small(146, y(3.4) + 17, "3.4 eV") + text(225, y(36), `${sym("Z")}²${sym("E", "0")}`, "start") + text(225, y(36) + 19, "= 54.4 eV", "start");
+  },
+};
+const littleMagnet: Picture = {
+  entries: ["orbital-magnetic-moment"], title: "A circling electron is a small magnet", w: 360, h: 236, still: 0.62, loop: 4,
+  alt: "Two orbits seen at a slant, each with an electron going round a nucleus. An arrow for the angular momentum L points up from the middle and one for the magnetic moment points down. In the right orbit the electron goes twice as fast and both arrows are twice as long.",
+  caption: "The electron goes round in a circle, seen here at a slant. The angular momentum L points up. The electron is negative, so the current (green) runs against its motion, and the magnetic moment μ points down, against L. On the right the electron goes twice as fast round a circle of the same size: L and μ are both twice as long, and their ratio stays e/(2m_e). The lengths of L and μ are on different scales. The spin of the electron is left out.",
+  draw(t) {
+    const cy = 116, R = 70, q = 0.36, one = (cx: number, k: number): string => {
+      const a = (2 * Math.PI * k * t) / 4 - 2.2, at = (u: number, s = 1): [number, number] => [cx + s * R * Math.cos(u), cy - s * R * q * Math.sin(u)], [x, y] = at(a), [vx, vy] = [-Math.sin(a), -q * Math.cos(a)];
+      const up = arrow(cx, cy, cx, cy - 42 * k, "pp-a") + text(cx - 9, cy - 42 * k + 12, `${k > 1 ? 2 : ""}${sym("L")}`, "end", "pp-on"), back = path(range(1.3, 0.72, 14).map((u) => at(u, 1.24)), "pp-c"), [ex, ey] = at(0.6, 1.24), [fx, fy] = at(0.72, 1.24);
+      return path(range(0, 2 * Math.PI, 72).map((u) => at(u)), "pp-line") + back + arrow(fx, fy, ex, ey, "pp-c", 9) + (k > 1 ? "" : small(cx + 30, cy - 38, "current", "start")) + up + arrow(cx, cy, cx, cy + 42 * k, "pp-b") + text(cx + 9, cy + 42 * k, `${k > 1 ? 2 : ""}${sym("μ")}`, "start", "pp-on") + dot(cx, cy, 4.5, "pp-line pp-full")
+        + vector(x, y, vx * 24 * k, vy * 24 * k, "pp-line") + dot(x, y, 8, "pp-nut") + text(x, y + 5, "−");
+    };
+    return one(92, 1) + one(268, 2) + small(92, 230, "at one speed") + small(268, 230, "twice as fast");
+  },
+};
+export const zeeman = (m: number, B: number): number => m * B; // extra energy in units of μ_B times the full field drawn
+const fan: Picture = {
+  entries: ["orbital-magnetic-moment-z", "zeeman-energy"], title: "A magnetic field splits a level", w: 360, h: 240, still: 0,
+  alt: "Energy against magnetic field. One level fans out into three straight lines, for m equal to plus 1, 0 and minus 1. Beside the lines, small arrows show the magnetic moment: against the field on the top line, none on the middle one and along the field on the lowest.",
+  caption: "A field B along z, from outside, grows from left to right. One level of hydrogen, here with l = 1, splits into three, each moved by U = m μ_B B. The brown arrows on the right show the part of the electron's magnetic moment along the field (grey): μ_z = −μ_B m. The energy is lowest where the two point the same way. A level has 2l + 1 values of m, so l = 2 would give five lines with the same spacing. At 1 T one step is only 58 μeV. The spin of the electron is left out.",
+  draw() {
+    const x0 = 62, W = 128, y0 = 104, e = 62, y = (m: number): number => y0 - e * zeeman(m, 1), X = 286, muB = sym("μ", "B");
+    return line(14, y0, x0, y0, "pp-a") + small(34, y0 - 10, `${sym("l")} = 1`) + [1, 0, -1].map((m) => line(x0, y0, x0 + W, y(m), "pp-a") + text(x0 + W + 7, y(m) + 5, `${sym("m")} = ${m > 0 ? "+1" : m ? "−1" : "0"}`, "start")).join("") + span(x0 + W - 22, y0, x0 + W - 22, y0 - e * (1 - 22 / W), "") + text(x0 + W - 31, y0 - 11, `${muB}&#8201;${sym("B")}`, "end")
+      + arrow(x0, 194, x0 + W + 8, 194, "pp-thin", 7) + text(x0 + W + 14, 199, sym("B"), "start") + small(x0, 212, "no field") + arrow(14, 160, 14, 18, "pp-thin", 7) + small(20, 20, "energy", "start") + line(256, 12, 256, 214, "pp-thin")
+      + [1, 0, -1].map((m) => arrow(X - 16, y(m) + 19, X - 16, y(m) - 19, "pp-thin", 8) + (m ? arrow(X, y(m) - 19 * m, X, y(m) + 19 * m, "pp-b") : dot(X, y(m), 3.5, "pp-b pp-full")) + small(X + 9, y(m) + 5, m ? `${m > 0 ? "−" : "+"}${muB}` : "0", "start")).join("") + small(X - 16, 212, sym("B")) + small(X + 2, 212, sym("μ", "z"), "start") + text(x0 + 60, 233, `${sym("U")} = ${sym("m")}&#8201;${muB}&#8201;${sym("B")}`);
+  },
+};
+export const kAlpha = (Z: number): number => ((Z - 1) ** 2 * EV * 0.75) / 1000; // keV
+const innermost: Picture = {
+  entries: ["k-alpha-energy", "moseley-law"], title: "X-rays that tell which metal was hit", w: 360, h: 236, still: 0,
+  alt: "Two atoms, copper and molybdenum, each a nucleus with two rings. The inner ring has one electron and one empty place. An electron drops from the outer ring into the gap, and an X-ray leaves. The wave from molybdenum is about half as long.",
+  caption: "An electron has been knocked out of the innermost shell, K. One from the next shell, L, drops into the gap, and an X-ray leaves with the difference in energy ΔE. The electron left in K hides one of the Z charges of the nucleus, so Z − 1 count: 28 for copper and 41 for molybdenum. ΔE and the frequency f go with (Z − 1)², so √f goes with Z − 1. This is an estimate that leaves out other forces between electrons. The other electrons are not drawn, and only the waves are to scale with each other.",
+  draw() {
+    const one = (cx: number, Z: number, name: string): string => {
+      const cy = 98, r1 = 34, r2 = 66, lam = 32 * (28 / (Z - 1)) ** 2, a = 40 * DEG, at = (r: number): [number, number] => [cx + r * Math.cos(a), cy - r * Math.sin(a)], n2 = Math.round(128 / lam);
+      return dot(cx, cy, r1, "pp-line") + dot(cx, cy, r2, "pp-line") + dot(cx, cy, 16, "pp-block") + small(cx, cy + 5, `+${Z}`).replace(" pp-on", "") + dot(cx - r1, cy, 5, "pp-a pp-full") + arrow(...at(r2), ...at(r1 + 6), "pp-b", 8) + dot(...at(r2), 5, "pp-a pp-full") + dot(...at(r1), 5.5, "pp-nut")
+        + small(cx, cy + r1 + 15, "K") + small(cx, cy + r2 + 16, "L") + text(cx, 18, name) + ray(cx - 37, 192, 0, n2, lam, 7, "pp-b") + text(cx, 228, `${D("E")} = ${n(kAlpha(Z))}${Number.isInteger(Number(n(kAlpha(Z)))) ? ".0" : ""} keV`);
+    };
+    return one(92, 29, `copper, ${sym("Z")} = 29`) + one(268, 42, `molybdenum, ${sym("Z")} = 42`);
+  },
+};
+export const JUMPS = [{ a: [2, 1], b: [1, 0] }, { a: [3, 1], b: [1, 0] }, { a: [3, 0], b: [2, 1] }, { a: [3, 2], b: [2, 1] }, { a: [3, 1], b: [2, 0] }, { a: [2, 0], b: [1, 0] }, { a: [3, 2], b: [1, 0] }]; // [n, l] before and after; the last two are forbidden
+const columns: Picture = {
+  entries: ["selection-rule-orbital"], title: "One column to the side at each jump", w: 360, h: 240, still: 0,
+  alt: "The levels of hydrogen sorted into three columns, for l equal to 0, 1 and 2. Five solid arrows for allowed jumps run between neighbouring columns. Two dashed arrows with a cross on them, from 2s to 1s and from 3d to 1s, stay in one column or skip one.",
+  caption: "Height is energy, not to scale. When an atom gives off a photon, its electron drops to a lower level, and l must change by exactly 1: each solid arrow goes to a neighbouring column. The crossed-out jumps keep l or change it by 2. They are called forbidden, though they do happen, very rarely. Taking in a photon follows the same rule, with the arrows turned round. This holds for hydrogen and other atoms where one electron makes the jump.",
+  draw() {
+    const Y = [0, 208, 104, 48], cx = [84, 194, 304], half = 32, name = (p: number[]): string => `${p[0]}${"spd"[p[1]!]}`, lv = (p: number[]): string => line(cx[p[1]!]! - half, Y[p[0]!]!, cx[p[1]!]! + half, Y[p[0]!]!, "pp-ground") + text(p[1] === 0 ? cx[0]! - half - 6 : cx[p[1]!]! + half + 5, Y[p[0]!]! + 5, name(p), p[1] === 0 ? "end" : "start");
+    // where each arrow starts and ends on its level line, counted from the middle of the line
+    const ends = [[-18, 22], [-14, 8], [10, -10], [-20, 22], [-28, 26], [-20, -20], [28, 31]];
+    const jump = ({ a, b }: { a: number[]; b: number[] }, i: number): string => {
+      const x1 = cx[a[1]!]! + ends[i]![0]!, y1 = Y[a[0]!]!, x2 = cx[b[1]!]! + ends[i]![1]!, y2 = Y[b[0]!]! - 1, no = i > 4, f = i > 5 ? 0.3 : 0.5, mx = x1 + (x2 - x1) * f, my = y1 + (y2 - y1) * f;
+      return arrow(x1, y1, x2, y2, no ? "pp-line pp-dash" : "pp-b", 8) + (no ? line(mx - 6, my - 6, mx + 6, my + 6, "pp-ground") + line(mx - 6, my + 6, mx + 6, my - 6, "pp-ground") : "");
+    };
+    return [0, 1, 2].map((l) => text(cx[l]!, 20, `${sym("l")} = ${l}`)).join("") + [[1, 0], [2, 0], [2, 1], [3, 0], [3, 1], [3, 2]].map(lv).join("") + JUMPS.map(jump).join("") + line(200, 196, 224, 196, "pp-b") + small(230, 201, "allowed", "start") + line(200, 217, 224, 217, "pp-line pp-dash") + small(230, 222, "forbidden", "start");
+  },
+};
+export const SALT = { E_transfer: 1.52, U_coul: -6.1, U_ex: 0.32 }; // eV, the worked example of the record
+const saltSteps: Picture = {
+  entries: ["ionic-bond-energy"], title: "Three steps to a bond", w: 360, h: 240, still: 0,
+  alt: "A staircase of energies. It starts at zero with two separate atoms, goes up by 1.52 electronvolts when an electron moves over, drops by 6.10 as the ions come together, and goes up by 0.32. It ends at minus 4.26.",
+  caption: "Height is energy, and the numbers are for one unit of table salt, NaCl. Moving an electron from sodium to chlorine costs 1.52 eV. The attraction gives back 6.10 eV as the ions come together. The push between their inner electrons costs 0.32 eV. The total U_form is below zero, so the bond forms by itself, and 4.26 eV is needed to get the two neutral atoms back. The ions are at their equilibrium distance, where the energy is lowest.",
+  draw() {
+    const y = (E: number): number => 90 - 22 * E, a = SALT.E_transfer, b = a + SALT.U_coul, c = b + SALT.U_ex, pair = (x: number, q: number, gap: number, l: string, r: string, big = 0): string => dot(x - gap, q, 11, "pp-block") + dot(x + gap, q, 11 + big, "pp-block") + small(x - gap, q + 5, l).replace(" pp-on", "") + small(x + gap, q + 5, r).replace(" pp-on", "");
+    return line(8, y(0), 352, y(0), "pp-thin pp-dash") + line(14, y(0), 92, y(0), "pp-ground") + pair(53, y(0) - 20, 20, "Na", "Cl") + small(53, y(0) + 18, "neutral atoms") + line(92, y(a), 242, y(a), "pp-ground") + pair(190, y(a) - 22, 20, "+", "−") + small(118, y(a) - 20, "ions, apart") + arrow(100, y(0), 100, y(a), "pp-b") + text(107, y(a / 2) + 5, `${sym("E", "transfer")} = 1.52 eV`, "start", "pp-on")
+      + arrow(232, y(a), 232, y(b), "pp-a") + text(224, y(-1.9), `${sym("U", "coul")} =`, "end") + text(224, y(-1.9) + 19, "−6.10 eV", "end") + line(224, y(b), 264, y(b), "pp-ground") + arrow(255, y(b), 255, y(c), "pp-c", 6) + text(218, y(b) + 1, `${sym("U", "ex")} = 0.32 eV`, "end") + line(246, y(c), 352, y(c), "pp-ground") + pair(296, y(c) - 18, 11, "+", "−") + small(292, y(c) - 38, "joined") + text(292, y(c) + 23, `${sym("U", "form")} = −4.26 eV`) + small(348, y(0) - 7, "0 eV", "end");
+  },
+};
+export const reduced = (a: number, b: number): number => (a * b) / (a + b);
+const standIn: Picture = {
+  entries: ["moment-of-inertia-diatomic"], title: "One mass that stands in for two", w: 360, h: 240, still: 0.6, loop: 6,
+  alt: "Two rows. On the left a molecule of two atoms turns about its centre of mass, marked by a cross. On the right a single mass turns in step at the end of a rod of the same length. With equal atoms the cross is in the middle; in hydrogen chloride it lies almost at the chlorine atom.",
+  caption: "Two atoms turn about their centre of mass (the cross). A single mass μ, turning about a fixed pin at the full distance r₀, has the same moment of inertia, I = μr₀². With equal atoms, μ is half of one of them. In hydrogen chloride, HCl, the light hydrogen atom, m₁, does nearly all the moving, and μ is only a little less than its mass. The atoms are treated as points a fixed distance apart, so the sizes of the discs mean nothing.",
+  draw(t) {
+    const r0 = 44, a = (2 * Math.PI * t) / 6, c = Math.cos(a), s = Math.sin(a), rod = (x: number, y: number, p: number, q: number, rp: number, rq: number): string => {
+      const at = (u: number): [number, number] => [x + u * c, y - u * s], m = (p - q) / 2;
+      return line(...at(-q), ...at(p), "pp-line") + (rq ? dot(...at(-q), rq, "pp-block") : "") + dot(...at(p), rp, "pp-block") + text(x + m * c + 14 * s, y - m * s + 14 * c + 5, sym("r", "0"), "middle", "pp-on");
+    };
+    return [[62, 1, 1, 9, 9], [178, 1, 35.4, 6, 13]].map(([y, m1, m2, d1, d2], i) => { const p = (r0 * m2!) / (m1! + m2!), Y = y!; return rod(62, Y, p, r0 - p, d1!, d2!) + line(58, Y - 4, 66, Y + 4, "pp-b") + line(58, Y + 4, 66, Y - 4, "pp-b") + rod(298, Y, r0, 0, i ? 6 : 7, 0) + dot(298, Y, 4, "pp-b pp-full")
+      + small(180, Y - 34, i ? "HCl" : "equal atoms") + text(180, Y - 13, i ? `${sym("m", "1")} = 1 u` : `${sym("m", "1")} = ${sym("m", "2")}`) + (i ? text(180, Y + 8, `${sym("m", "2")} = 35.4 u`) + text(180, Y + 36, `${sym("μ")} = ${reduced(1, 35.4).toFixed(2)} u`) : text(180, Y + 14, `${sym("μ")} = ½ ${sym("m", "1")}`)); }).join("") + line(4, 120, 356, 120, "pp-thin");
+  },
+};
+export const saltWell = (r: number, k = 8): number => -(1 / r - r ** -k / k); // U in units of αe²/(4πε₀r₀), with r in units of r₀
+const crystal: Picture = {
+  entries: ["ionic-crystal-dissociation-energy"], title: "Where the ions of a crystal settle", w: 360, h: 238, still: 0,
+  alt: "A graph of energy against the distance between neighbouring ions. The attraction is a dashed curve below zero, and the repulsion a dotted curve that shoots up at short distances. Their sum has its lowest point at the distance r nought. Its depth below zero is marked as the dissociation energy.",
+  caption: "Added up over the whole crystal, the electric forces pull the ions together at every distance (dashed). The ions also push each other away sharply when they come too close (dotted). The sum U is lowest at r₀, and there they settle. Further out the sum runs along the dashed curve. The depth at r₀, U_diss, is the energy to take the crystal apart into separate ions, for each pair. It is the attraction less the 1/n that the repulsion takes back. The curves are for n = 8, and the distance scale starts at 0.6 r₀, not at zero. For table salt the formula gives about 7.9 eV, a few per cent less than the measured value. The repulsion is a simple formula, A/rⁿ, with n and A fitted to measurements.",
+  draw() {
+    const y0 = 72, k = 122, X = (r: number): number => 72 + (r - 0.6) * 113, y = (u: number): number => y0 - k * u, c = X(1), low = y(saltWell(1)), curve = (a: number, f: (r: number) => number, cls: string): string => path(range(a, 2.95, 140).map((r) => [X(r), y(f(r))]), cls), key = (q: number, cls: string, s: string): string => line(236, q, 264, q, cls) + small(270, q + 5, s, "start");
+    return arrow(72, y0, 352, y0, "pp-thin", 7) + arrow(72, 214, 72, 10, "pp-thin", 7) + text(64, 20, sym("U"), "end") + text(346, y0 - 9, sym("r")) + line(c, y0, c, 214, "pp-thin pp-dash") + text(c, 231, sym("r", "0")) + curve(0.86, (r) => -1 / r, "pp-b pp-dash") + curve(0.832, (r) => r ** -8 / 8, "pp-c pp-dots") + curve(0.805, saltWell, "pp-a pp-thick")
+      + line(52, low, c, low, "pp-thin pp-dots") + span(52, y0, 52, low, "") + text(44, (y0 + low) / 2 + 5, sym("U", "diss"), "end") + dot(c, low, 5, "pp-a pp-full") + line(c, low, c, y(-1), "pp-line") + line(c - 4, y(-1), c + 4, y(-1), "pp-line") + line(c + 3, (low + y(-1)) / 2 + 2, c + 20, 203, "pp-thin") + small(c + 22, 213, `1/${sym("n")} of the attraction`, "start") + key(146, "pp-b pp-dash", "attraction") + key(164, "pp-c pp-dots", "repulsion") + key(182, "pp-a pp-thick", `sum, ${sym("U")}`);
+  },
+};
+export const CUBE = [[1, 1, 1], [2, 1, 1], [2, 2, 1], [3, 1, 1], [2, 2, 2], [3, 2, 1]].map((q) => ({ q, E: q.reduce((s, x) => s + x * x, 0), sets: [...new Set([[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]].map((o) => o.map((i) => q[i]).join(", ")))] }));
+const sharedLevels: Picture = {
+  entries: ["free-electron-energy-levels"], title: "Different states on one level", w: 360, h: 232, still: 0,
+  alt: "A ladder of six energy levels at 3, 6, 9, 11, 12 and 14 units. On them stand 1, 3, 3, 3, 1 and 6 boxes. Beside each level are the sets of three whole numbers that give its energy.",
+  caption: "Height is energy, in units of E₁ = π²ħ²/(2mₑL²). A free electron in a cube of edge L has one whole number for each of the three directions, and only the sum of their squares sets its energy. So different sets can share a level. Each box is one set, with room for two electrons of opposite spin. E₁ is 0.38 eV in a cube 1 nm wide, but 10¹⁴ times smaller in one 1 cm wide, where the levels all but merge. Here the electrons do not act on each other, and the walls are infinitely high.",
+  draw() {
+    const y = (E: number): number => 252 - 15 * E;
+    return small(8, 16, "energy", "start") + small(104, 16, "sets") + text(166, 16, `(${sym("n", "1")}, ${sym("n", "2")}, ${sym("n", "3")})`, "start", "pp-small") + CUBE.map(({ E, sets }) => text(52, y(E) + 4, `${E} ${sym("E", "1")}`, "end") + line(60, y(E), 154, y(E), "pp-a") + sets.map((_, i) => box(107 - sets.length * 7 + i * 14 + 2, y(E) - 11.5, 10, 10, "pp-area-b") + box(107 - sets.length * 7 + i * 14 + 2, y(E) - 11.5, 10, 10, "pp-frame")).join("") + small(166, y(E) + 3, sets.length > 5 ? "(3, 2, 1) in its six orders" : sets.map((s) => `(${s})`).join(" "), "start")).join("");
+  },
+};
+export const GAIN = { beta: 100, base: [10, 20] }; // the gain, and base currents in microamperes; made up
+const transistor: Picture = {
+  entries: ["transistor-current-gain"], title: "A small current that controls a large one", w: 360, h: 238, still: 0,
+  alt: "A transistor drawn twice as three layers: emitter, a thin base, and collector. A thin arrow goes into the base, a thick one into the collector and a thick one out of the emitter. In the lower drawing both the thin and the thick arrows are twice as wide.",
+  caption: "The arrows show the currents in a junction transistor of the npn type. A small current I_B into the thin base lets a current β times as large, I_c, flow in at the collector. Both leave through the emitter. Twice the small current gives twice the large one, as long as the circuit outside can supply it, and that is how a weak signal is made stronger. Here β is 100, an example: it differs from one transistor to the next. The widths show only the doubling, not the 100 to 1.",
+  draw() {
+    const fat = (x1: number, x2: number, y: number, w: number): string => area([[x1, y - w / 2], [x2 + 12, y - w / 2], [x2 + 12, y - w / 2 - 5], [x2, y], [x2 + 12, y + w / 2 + 5], [x2 + 12, y + w / 2], [x1, y + w / 2]], "pp-dense"), one = (y: number, k: number): string => {
+      const Ib = GAIN.base[k - 1]!, h = 21, b = 2 * k - 1.1; // half the width, less half the outline
+      return box(84, y - h, 78, 2 * h, "pp-glass") + box(178, y - h, 78, 2 * h, "pp-glass") + box(162, y - h, 16, 2 * h) + box(84, y - h, 172, 2 * h, "pp-frame") + text(123, y + 5, "n") + text(170, y + 5, "p") + text(217, y + 5, "n") + fat(340, 260, y, 6 * k) + fat(80, 12, y, 6 * k) + area([[170 - b, y + 52], [170 + b, y + 52], [170 + b, y + 32], [174 + b, y + 32], [170, y + 23], [166 - b, y + 32], [170 - b, y + 32]], "pp-b pp-full")
+        + text(308, y - 16, `${sym("I", "c")} = ${(Ib * GAIN.beta) / 1000} mA`) + text(182, y + 46, `${sym("I", "B")} = ${Ib} μA`, "start") + text(44, y - 16, `${sym("I", "c")} + ${sym("I", "B")}`);
+    };
+    return small(116, 16, "emitter") + small(170, 16, "base") + small(228, 16, "collector") + one(45, 1) + line(4, 110, 356, 110, "pp-thin") + one(155, 2) + text(180, 230, `${sym("I", "c")} = 100 ${sym("I", "B")}`);
+  },
+};
+const ROT = [0, 2, 6]; // l(l+1), in units of E_0r
+export const vibLine = (l1: number, l2: number): number => l2 * (l2 + 1) - l1 * (l1 + 1); // energy of the line less ħω, in units of E_0r
+const vibration: Picture = {
+  entries: ["selection-rule-vibrational"], title: "One step up, and one turn more or less", w: 360, h: 236, still: 0,
+  alt: "Two groups of three energy levels, for n equal to 0 and 1, and a dashed level for n equal to 2. Four solid arrows go from the lower to the upper group, each with a change of l by one. Two dashed arrows are crossed out. On the right, a spectrum with four lines and a gap in the middle.",
+  caption: "When a molecule takes in light, its vibration number n goes up by exactly 1, and its rotation number l changes by 1 in the same jump, up or down. Of the crossed-out jumps, the first leaves l as it is and the second climbs two steps of n. So the lines in the light that is taken in lie on both sides of ħω, one step of vibration, with a gap at ħω itself. Neighbouring lines are 2E_0r apart, where E_0r is the characteristic rotational energy of the molecule. This holds for molecules of two atoms with an electric dipole moment, such as HCl, but not H₂ or N₂. The levels of rotation are drawn far too wide apart.",
+  draw() {
+    const k = 7, base = (v: number): number => 212 - 90 * v, y = (v: number, l: number): number => base(v) - k * ROT[l]!, up = (x: number, a: number, b: number): string => arrow(x, y(0, a), x, y(1, b), "pp-b", 8), no = (x: number, l: number, y2: number): string => arrow(x, y(0, l), x, y2, "pp-line pp-dash", 8) + line(x - 6, 144, x + 6, 156, "pp-ground") + line(x - 6, 156, x + 6, 144, "pp-ground"), c = 306, e = 8.5;
+    return [0, 1].map((v) => [0, 1, 2].map((l) => line(48, y(v, l), 204, y(v, l), "pp-a") + small(210, y(v, l) + 5, `${sym("l")} = ${l}`, "start")).join("") + small(42, y(v, 1) - 3, `${sym("n")} = ${v}`, "end")).join("") + line(48, base(2), 204, base(2), "pp-a pp-dash") + small(42, base(2) + 5, `${sym("n")} = 2`, "end") + up(64, 0, 1) + up(86, 1, 2) + up(108, 1, 0) + up(130, 2, 1) + no(156, 0, y(1, 0)) + no(186, 1, base(2))
+      + line(252, 14, 252, 222, "pp-thin") + small(c, 40, "light that") + small(c, 57, "is taken in") + [[2, 1], [1, 0], [0, 1], [1, 2]].map(([a, b]) => line(c + e * vibLine(a!, b!), 108, c + e * vibLine(a!, b!), 164, "pp-b pp-thick")).join("") + line(c, 108, c, 172, "pp-line pp-dots") + arrow(260, 164, 354, 164, "pp-thin", 7) + text(c, 189, `${sym("ħ")}${sym("ω")}`) + small(354, 212, "energy", "end") + span(c + 2 * e, 98, c + 4 * e, 98, "") + text(c + 3 * e, 88, `2${sym("E", "0r")}`);
+  },
+};
+/** Binding energy per particle in MeV by the five-constant fit of the entry semi-empirical-mass-formula; Z left out: the best one, without the pairing term. */
+export function fitted(A: number, Z?: number): number {
+  const c = 0.71 * A ** (-1 / 3), z = Z ?? (4 * 23.09) / (2 * c + (8 * 23.09) / A), even = Z === undefined ? 0 : Z % 2 && (A - Z) % 2 ? -1 : Z % 2 || (A - Z) % 2 ? 0 : 1;
+  return 15.67 - 17.04 * A ** (-1 / 3) - (23.09 * (A - 2 * z) ** 2) / (A * A) - (c * z * z) / A + (14.55 * even) / A ** 1.5;
+}
+export const BOUND = [[2, 2.24 / 2], [4, 28.296 / 4], [7, 39.245 / 7], [10, 64.75 / 10]] as const; // A and MeV per particle: hydrogen-2, helium-4, lithium-7, boron-10
+const bindingCurve: Picture = {
+  entries: ["binding-energy-per-nucleon"], title: "Up to iron, and down again", w: 360, h: 240, still: 0,
+  alt: "A graph of binding energy per nucleon against mass number. Four dots for light nuclei jump about, with helium-4 high above its neighbours. From there a curve rises to a flat top near iron, at almost 9, and sinks slowly to about 7.7 at uranium. One arrow, joining, and one, splitting, both point towards the top.",
+  caption: "BEN is the binding energy of a nucleus shared out among its A protons and neutrons, so it is an average. The dots are measured values for four light nuclei: hydrogen-2, helium-4, lithium-7 and boron-10. The curve, drawn from A = 16 on, is a formula with constants fitted to measured binding energies, and real nuclei lie a little above or below it. It is highest near iron, at almost 9 MeV. Any step towards the top sets energy free: light nuclei do it by joining, heavy ones by splitting. Helium-4 is bound especially tightly for its size.",
+  draw() {
+    const x0 = 44, y0 = 198, X = (A: number): number => x0 + 1.22 * A, y = (b: number): number => y0 - 16.4 * b;
+    return axes(x0, y0, 308, 186, "", "") + small(x0 + 8, 18, "BEN in MeV", "start") + [0, 2, 4, 6, 8].map((b) => line(x0 - 4, y(b), x0, y(b), "pp-line") + small(x0 - 8, y(b) + 5, String(b), "end")).join("") + [50, 100, 150, 200].map((A) => line(X(A), y0, X(A), y0 + 4, "pp-line") + small(X(A), y0 + 18, String(A))).join("") + text(X(125), 235, `mass number ${sym("A")}`)
+      + path(range(16, 242, 113).map((A) => [X(A), y(fitted(A))]), "pp-a") + path(BOUND.map(([A, b]) => [X(A), y(b)]), "pp-thin") + BOUND.map(([A, b]) => dot(X(A), y(b), 3.5, "pp-b pp-full")).join("") + small(X(2) + 9, y(1.12) + 5, "hydrogen-2", "start") + line(X(4) + 4, y(7.07), X(21), y(7.07) + 2, "pp-thin") + small(X(23), y(7.07) + 9, "helium-4", "start")
+      + line(X(56), y(fitted(56)) - 5, X(56), y(fitted(56)) + 5, "pp-line") + small(X(56) - 3, y(8) + 7, "iron-56", "start") + line(X(238), y(fitted(238)) - 5, X(238), y(fitted(238)) + 5, "pp-line") + small(X(238) + 14, y(6.6) + 9, "uranium-238", "end") + arrow(X(8), 46, X(42), 46, "pp-c") + small(X(8), 38, "joining", "start") + arrow(X(136), 40, X(84), 40, "pp-c") + small(X(140), 45, "splitting", "start");
+  },
+};
+export const LIVED = range(1, 16, 15).map((i) => -Math.log((i - 0.5) / 16)); // lives of 16 nuclei, in units of the mean lifetime, longest first
+const lives: Picture = {
+  entries: ["mean-lifetime"], title: "Sixteen nuclei, sixteen lives", w: 360, h: 236, still: 0,
+  alt: "Sixteen bars of different length, sorted with the longest on top. A dashed upright line marks the half-life, which eight bars reach. A solid line further right marks the mean lifetime, which six bars reach.",
+  caption: "Each bar is the life of one nucleus, from the start until it decays. Half of the lives are over before the half-life (dashed). A few last much longer, and they pull the average up: the mean lifetime, 1/λ, is 1.44 half-lives. After that time about 37 % of the nuclei are left, here 6 of 16. Real lives are random, and the bars show how they are typically spread. The nuclei are all of one kind and follow the decay law.",
+  draw() {
+    const x0 = 20, k = 88, y0 = 36, T = `<tspan text-decoration="overline">${sym("T")}</tspan>`, h = x0 + k * Math.LN2, m = x0 + k;
+    return LIVED.map((t, i) => box(x0, y0 + i * 10, k * t, 6.5, "pp-area") + line(x0 + k * t, y0 + i * 10, x0 + k * t, y0 + i * 10 + 6.5, "pp-a")).join("") + line(h, 27, h, 200, "pp-b pp-dash") + line(m, 27, m, 200, "pp-b") + small(h + 4, 21, "half-life", "end") + text(m - 4, 21, `${T} = 1/${sym("λ")}`, "start") + arrow(x0, 200, 350, 200, "pp-thin", 7) + small(350, 218, "time", "end")
+      + [1, 2, 3].map((i) => line(x0 + k * i, 200, x0 + k * i, 205, "pp-line") + text(x0 + k * i, 227, `${i > 1 ? i : ""}${T}`)).join("") + small(200, 142, "8 of 16 outlive", "start") + small(200, 158, "the half-life,", "start") + small(200, 174, "6 the mean lifetime", "start");
+  },
+};
+export const SAMPLES = [{ N: 40, rate: 0.1 }, { N: 80, rate: 0.1 }, { N: 40, rate: 0.2 }];
+const clicks: Picture = {
+  entries: ["activity"], title: "How many decay in one second", w: 360, h: 216, still: 0,
+  alt: "Three samples of nuclei drawn as rings, with those that decay in the next second filled in. The first has 40 nuclei and 4 filled, the second 80 nuclei and 8 filled, the third 40 nuclei of another kind and 8 filled.",
+  caption: "The filled dots are the nuclei that decay in the next second. The decay constant λ tells what share of them that is, as long as the share is small: here about one in ten, or about one in five for the other kind on the right. The activity A = λN is how many decay per second, so twice as many nuclei, or twice the λ, gives twice the activity. Which nuclei go is chance, so the count varies around A from one second to the next. Each sample is of one kind, and these numbers are made up.",
+  draw() {
+    return SAMPLES.map(({ N, rate }, i) => {
+      const x = 14 + i * 120, gone = new Set(range(0, N - 1, N - 1).sort((a, b) => hash(a + 60 * i) - hash(b + 60 * i)).slice(0, Math.round(N * rate)));
+      return range(0, N - 1, N - 1).map((j) => dot(x + 6 + (j % 8) * 12.5, 136 - Math.floor(j / 8) * 12.5, gone.has(j) ? 5 : 4, gone.has(j) ? "pp-b pp-full" : i > 1 ? "pp-line" : "pp-ring")).join("") + text(x + 50, 164, `${sym("N")} = ${N}`) + text(x + 50, 184, `${sym("λ")} = ${rate} per s`) + text(x + 50, 205, `${sym("A")} = ${n(N * rate)} per s`) + (i ? line(x - 13, 14, x - 13, 206, "pp-thin") : "");
+    }).join("");
+  },
+};
+export const CARRIERS = [1, 3]; // masses of two exchange particles, in units of m
+const messenger: Picture = {
+  entries: ["exchange-particle-range", "exchange-particle-time"], title: "The heavier the messenger, the shorter its reach", w: 360, h: 222, still: 0.75, loop: 3,
+  alt: "Two rows. In each, a small particle runs from one large dot to another and vanishes. In the lower row the small particle is three times as heavy, and the two dots are three times closer together. It crosses in a third of the time.",
+  caption: "Two particles act on each other by exchanging a third one (brown). It needs at least its rest energy E = mc², and the uncertainty principle allows that only for about Δt = h/E. Even at close to the speed of light it gets no further than about d = cΔt = h/(mc). With three times the mass it lasts a third as long and reaches a third as far. For the heavy W boson, 80 GeV, that is about 5 × 10⁻²⁶ s and 1.5 × 10⁻¹⁷ m. These are only estimates.",
+  draw(t) {
+    return CARRIERS.map((k, i) => { const y = 58 + i * 108, a = 40, d = 270 / k, f = ((t / 3) * k) % 1; return text(a - 10, y - 30, `mass ${k > 1 ? 3 : ""}${sym("m")}, lasts ${k > 1 ? `${D("t")}/3` : D("t")}`, "start") + line(a, y, a + d, y, "pp-b pp-dash") + dot(a, y, 11, "pp-block") + dot(a + d, y, 11, "pp-block") + arrow(a + 11 + f * (d - 30), y, a + 23 + f * (d - 34), y, "pp-b", 10) + span(a, y + 24, a + d, y + 24, k > 1 ? `${sym("d")}/3` : sym("d"), -1); }).join("") + line(4, 112, 356, 112, "pp-thin");
+  },
+};
+export const COUNTED = [{ rows: [3, 4, 3, 2], Z: 6, N: 6 }, { rows: [3, 4, 4, 3], Z: 6, N: 8 }].map((c) => ({ ...c, A: c.Z + c.N }));
+const counted: Picture = {
+  entries: ["mass-number"], title: "Count the protons and the neutrons", w: 360, h: 226, still: 0,
+  alt: "Two nuclei drawn as clusters of balls. Each has six protons, marked with a plus sign. The first has six neutrons and the mass number 12, the second has eight neutrons and the mass number 14.",
+  caption: "The mass number A is a count: all the protons (Z of them) and all the neutrons (N of them) together. Both nuclei are carbon, because both have 6 protons. The one with 6 neutrons is called carbon-12, and the one with 8 is carbon-14. A real nucleus is not a flat cluster with sharp edges.",
+  draw() {
+    return COUNTED.map(({ rows, Z, N, A }, i) => {
+      const cx = 92 + 176 * i, r = 12.5; let k = 0, s = "";
+      const total = Z + N;
+      rows.forEach((m, j) => { const shift = i === 1 ? (j === 1 ? -r / 2 : j === 2 ? r / 2 : j === 0 ? -r / 2 : r / 2) : 0; for (let c = 0; c < m; c++, k++) { const x = cx + shift + (c - (m - 1) / 2) * 2 * r, y = 48 + j * r * Math.sqrt(3), p = Math.floor(((k + 1) * Z) / total) > Math.floor((k * Z) / total); s += dot(x, y, r - 0.6, p ? "pp-nut" : "pp-block") + (p ? dot(x, y, r - 0.6, "pp-area-b") + line(x - 5, y, x + 5, y, "pp-b") + line(x, y - 5, x, y + 5, "pp-b") : ""); } });
+      return s + text(cx, 22, `carbon-${A}`) + text(cx, 150, `${sym("Z")} = ${Z}, ${sym("N")} = ${N}`) + text(cx, 174, `${sym("A")} = ${Z} + ${N} = ${A}`);
+    }).join("") + dot(96, 206, 9, "pp-nut") + dot(96, 206, 9, "pp-area-b") + line(91, 206, 101, 206, "pp-b") + line(96, 201, 96, 211, "pp-b") + text(112, 211, "proton", "start") + dot(206, 206, 9, "pp-block") + text(222, 211, "neutron", "start");
+  },
+};
+
 export const MODERN: Picture[] = [
   lightClock, tickTriangle, shorter, addition, spaceTime, redBlue, energyTriangle,
   glow, photons, photoelectric, compton, matterWave, likely, uncertainty, boxStates, stationary, ladder, tunnelling,
   hydrogen, bohr, cloud, directions, spin, shells, rotation, lattice, diode, nuclei, defect, fusion, decay, track, expanding,
+  quanta, stopping, crests, blurred, spreading, exchange, deeper, littleMagnet, fan, innermost, columns, saltSteps, standIn, crystal, sharedLevels, transistor, vibration, bindingCurve, lives, clicks, messenger,
+  counted,
 ];

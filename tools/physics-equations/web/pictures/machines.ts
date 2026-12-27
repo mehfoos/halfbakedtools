@@ -397,6 +397,49 @@ const levers: Picture = {
   },
 };
 
+// Added 26 December 2026.
+export const CREEP = { LMP: 19800, C: 20, T: (hours: number): number => 19800 / (20 + Math.log10(hours)), at: [{ h: 1, T: 990 }, { h: 100, T: 900 }, { h: 1e4, T: 825 }] };
+const creep: Picture = {
+  entries: ["larson-miller-parameter"], title: "A short hot test for a long cooler life", w: 360, h: 236, still: 0,
+  alt: "A falling curve of temperature against the time until the part breaks, on a scale of equal ratios. Dots mark 990 kelvin at 1 hour, 900 kelvin at 100 hours and 825 kelvin at 10,000 hours. An arrow runs along the curve from the second to the third.",
+  caption: "Every point on the curve has the same Larson-Miller parameter. For one and the same stress, the part breaks after 100 hours at 900 K and after 10,000 hours at 825 K. So a test of four days tells how it lasts for more than a year when it is 75 K cooler. The numbers are an example, with C = 20 for a time in hours: the constant has to be fitted to creep tests of the material.",
+  draw() {
+    const gx = 62, g = 188, X = (h: number): number => gx + 14 + 62 * Math.log10(h), Y = (T: number): number => g - 0.76 * (T - 800);
+    let s = axes(gx, g, 292, 172, "", sym("T")) + curve(-0.15, 4.35, 80, (u) => X(10 ** u), (u) => Y(CREEP.T(10 ** u)), "pp-a") + curve(2, 3.85, 40, (u) => X(10 ** u), (u) => Y(CREEP.T(10 ** u)), "pp-b pp-thick") + arrow(X(10 ** 3.7), Y(CREEP.T(10 ** 3.7)), X(10 ** 3.93), Y(CREEP.T(10 ** 3.93)), "pp-b pp-thick", 13);
+    for (const { h, T } of CREEP.at) s += line(gx, Y(T), X(h), Y(T), "pp-thin pp-dash") + line(X(h), Y(T), X(h), g + 4, "pp-thin pp-dash") + dot(X(h), Y(T), 5.5, "pp-a pp-full") + text(gx - 5, Y(T) + 5, `${T} K`, "end", "pp-small") + text(X(h), g + 20, h === 1 ? "1 h" : h === 100 ? "100 h" : "10,000 h", "middle", "pp-small");
+    return s + text(X(1) + 40, Y(970), "LMP = 19,800 K", "start") + text(X(100) + 12, Y(905), "test: 4 days", "start") + text(352, 119, "in use:", "end") + text(352, 137, "over a year", "end") + text(210, g + 40, `time until it breaks, ${sym("t", "R")}`);
+  },
+};
+export const TOUCH = [{ load: 1, spots: [1, 4, 6] }, { load: 2, spots: [0, 1, 3, 4, 6, 7] }];
+const touching: Picture = {
+  entries: ["archard-wear"], title: "Metal faces touch only at a few bumps", w: 360, h: 236, still: 0,
+  alt: "Two pairs of rough metal bodies pressed together. With the load W they touch at three flattened bumps, and with 2W at six. Below each, the same face seen from above has three or six equal dots.",
+  caption: "Even smooth metal faces touch only at the tops of a few tiny bumps, drawn here hugely enlarged (each lower box is the whole face, seen from above). These are flattened for good until the area that touches can carry the load: W divided by the hardness H, however large the faces are. Metal is torn off only there (the loose grains), so twice the load means twice the wear for each metre of sliding. How much comes off, given by the coefficient K, has to be measured.",
+  draw() {
+    const places: Pt[] = [[30, 16], [78, 34], [122, 14], [52, 40], [104, 42], [140, 32]];
+    return TOUCH.map(({ load, spots }, i) => {
+      const x = 14 + 176 * i, w = 156, y = 84, s0 = w / 8;
+      const rim = (up: number): Pt[] => range(0, 7, 7).flatMap((k): Pt[] => { const c = x + s0 * (k + 0.5), d = spots.includes(k) ? 0 : 4, e = spots.includes(k) ? 4 : 1; return [[c - s0 / 2, y + up * 11], [c - e, y + up * d], [c + e, y + up * d], [c + s0 / 2, y + up * 11]]; });
+      return area([[x, y - 26], ...rim(-1), [x + w, y - 26]], "pp-block") + area([[x, y + 26], ...rim(1), [x + w, y + 26]], "pp-block") + spots.map((k) => line(x + s0 * (k + 0.5) - 4, y, x + s0 * (k + 0.5) + 4, y, "pp-b pp-thick")).join("") + spots.filter((k) => k < 7).map((k) => dot(x + s0 * (k + 1) - 1, y + 4, 1.5, "pp-line pp-full")).join("")
+        + arrow(x + w / 2, y - 30 - 22 * load, x + w / 2, y - 28, "pp-a") + text(x + w / 2 + 11, y - 40, load > 1 ? `load 2${sym("W")}` : `load ${sym("W")}`, "start")
+        + rect(x, 126, w, 56, "pp-nut") + places.slice(0, 3 * load).map(([a, b]) => dot(x + a, 126 + b, 4, "pp-b pp-full")).join("") + text(x + w / 2, 204, "area that touches:") + text(x + w / 2, 225, `${load > 1 ? 2 : ""}${sym("W")}/${sym("H")}`);
+    }).join("");
+  },
+};
+export const LINKS = [{ W: 3, SNR: 1000 }, { W: 6, SNR: 1000 }, { W: 3, SNR: 1e6 }].map((l) => ({ ...l, bits: Math.log2(1 + l.SNR), C: 1000 * l.W * Math.log2(1 + l.SNR) })); // kHz, and bits per second
+const capacity: Picture = {
+  entries: ["shannon-capacity"], title: "Two ways to double the capacity", w: 360, h: 226, still: 0,
+  alt: "Three rectangles from one corner on axes of bandwidth and bits per hertz. One is 3 kilohertz wide and 10 high, for 30 kilobits per second. Twice as wide gives 60. Twice as high also gives 60, but needs a signal to noise ratio of a million instead of a thousand.",
+  caption: "The capacity C is the area of a rectangle: the bandwidth W times the bits that each hertz can carry in a second, log₂(1 + SNR). A telephone line with 3 kHz and a signal 1000 times as strong as the noise can carry about 30,000 bits per second. Twice the bandwidth doubles that if the signal stays 1000 times as strong as the noise, but to double it with the signal alone, the signal must become about 1000 times stronger again. This is the limit for the best code possible, with white noise added to the signal.",
+  draw() {
+    const gx = 40, g = 184, k = 40, u = 7, [a, b, c] = LINKS.map((l) => ({ w: k * l.W, h: u * l.bits })) as [{ w: number; h: number }, { w: number; h: number }, { w: number; h: number }];
+    return rect(gx + a.w, g - b.h, b.w - a.w, b.h, "pp-area-b") + rect(gx, g - c.h, c.w, c.h - a.h, "pp-area") + rect(gx, g - a.h, a.w, a.h, "pp-block") + path([[gx + a.w, g - b.h], [gx + b.w, g - b.h], [gx + b.w, g]], "pp-b pp-dash") + path([[gx, g - c.h], [gx + c.w, g - c.h], [gx + c.w, g - a.h]], "pp-a pp-dash") + axes(gx, g, 312, 162, "", "")
+      + text(gx + 10, g - 152, `log₂(1 + SNR)`, "start") + text(gx - 6, g - 65, "10", "end") + text(gx - 6, g - 135, "20", "end") + text(gx + a.w, g + 18, "3 kHz") + text(gx + b.w, g + 18, "6 kHz") + text(gx + 180, g + 36, `bandwidth ${sym("W")}`)
+      + text(gx + 60, g - 40, "30 kbit/s") + text(gx + 60, g - 20, "SNR = 1000") + text(gx + 180, g - 40, "60 kbit/s in all") + text(gx + 180, g - 20, `twice ${sym("W")}`) + text(gx + c.w + 10, g - 118, "60 kbit/s in all", "start") + text(gx + c.w + 10, g - 98, "SNR = 1,000,000", "start");
+  },
+};
+
 export const MACHINES: Picture[] = [
   letGo, shrinking, isolation, absorber, rulers, room, nearFar, neighbours, follower, jump, feedback, three, margins, crackTip, steady, lives, growing, flaws, drawnOut, yieldCurve, fibres, balls, hole, boiler, aliasing, levers,
+  creep, touching, capacity,
 ];

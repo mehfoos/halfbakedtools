@@ -439,6 +439,49 @@ const buckling: Picture = {
   },
 };
 
+// Added 26 December 2026.
+export const LEANT = { gamma: 0.28, stretch: 0.14 }; // the angle of the lean is twice the stretch of the diagonal
+const sameShear: Picture = {
+  entries: ["shear-modulus-from-youngs-modulus"], title: "Shearing is a pull and a push", w: 360, h: 222, still: 0,
+  alt: "Left: a square leans under shear stresses along its sides, by an angle gamma. One diagonal has grown and the other has shrunk. Right: the same square on its corner, pulled along the long diagonal and pushed along the short one with the same stress.",
+  caption: "Shearing a square with the stress τ is the same as pulling it along one diagonal and pushing it equally hard along the other, shown on the right with the square turned by 45°. The pull stretches the long diagonal by the share τ/E, and the push across it adds ν times as much. The angle γ of the lean is twice that stretch, so G = τ/γ comes out as E/(2(1 + ν)). This is for a material that is the same in all directions, in its linear elastic region, and the lean is drawn far too large.",
+  draw() {
+    const L = 92, x = 34, y = 156, d = LEANT.gamma * L, cx = 270, cy = 108, r = 50, a = r * (1 + LEANT.stretch), b = r * (1 - LEANT.stretch), rim = (p: number, q: number): Pt[] => [[cx - p, cy], [cx, cy - q], [cx + p, cy], [cx, cy + q]], e = d / L;
+    let s = area([[x, y], [x + L, y], [x + L + d, y - L], [x + d, y - L]], "pp-block") + rect(x, y - L, L, L, "pp-dashed") + line(x, y, x + L + d, y - L, "pp-b") + line(x + L, y, x + d, y - L, "pp-a pp-dash");
+    s += arrow(x + d + 16, y - L - 10, x + d + 76, y - L - 10, "pp-c") + arrow(x + 76, y + 10, x + 16, y + 10, "pp-c") + arrow(x + L + 11 + 18 * e, y - 18, x + L + 11 + 76 * e, y - 76, "pp-c") + arrow(x - 30 + 76 * e, y - 76, x - 30 + 18 * e, y - 18, "pp-c") + text(x + d + 46, y - L - 18, sym("τ")) + arc(x, y, 62, Math.PI / 2 - Math.atan(e), Math.PI / 2, "pp-line") + text(x + 10, y - 72, sym("γ"), "middle", "pp-on");
+    s += area(rim(a, b), "pp-block") + area(rim(r, r), "pp-dashed") + line(cx - a, cy, cx + a, cy, "pp-b") + line(cx, cy - b, cx, cy + b, "pp-a pp-dash") + arrow(cx + a + 3, cy, cx + a + 29, cy, "pp-c") + arrow(cx - a - 3, cy, cx - a - 29, cy, "pp-c") + arrow(cx, cy - r - 28, cx, cy - r - 2, "pp-c") + arrow(cx, cy + r + 28, cx, cy + r + 2, "pp-c");
+    return s + text(cx + a + 17, cy - 10, sym("τ")) + text(cx - a - 17, cy - 10, sym("τ")) + text(cx + 12, cy - r - 14, sym("τ")) + text(cx + 12, cy + r + 24, sym("τ")) + text(180, 212, `long diagonal: stretched by (1 + ${sym("ν")})${sym("τ")}/${sym("E")}`);
+  },
+};
+export const STEPPED = [{ A: 2, L: 110 }, { A: 1, L: 110 }].map((p) => ({ ...p, d: (12 * 2) / p.A })); // equal pull, equal material; d: the stretch as drawn
+const stepped: Picture = {
+  entries: ["axial-deformation-bars-in-series"], title: "Two parts, two stretches, one sum", w: 360, h: 226, still: 0,
+  alt: "A bar fixed at the left has a thick part and a thin part of equal length. Under a pull F the thick part stretches by one unit and the thin part by two, so the free end moves by three units, marked delta L.",
+  caption: "Each part stretches by its own FL/(AE), shaded here, and moves everything to its right, so the end moves by the sum ΔL. Both parts are of the same material and equally long, but part 2 has half the cross-section (half as high, just as deep) and stretches twice as much. The forces F₁ and F₂ inside the parts, at the dashed cuts, are both F here, because nothing pulls at the joint. A pull counts as positive, the material stays in its linear elastic region, and the stretches are drawn far too large.",
+  draw() {
+    const x0 = 26, p = STEPPED[0]!, q = STEPPED[1]!, bar = (y: number, k: number): string => { const a = x0 + p.L + k * p.d, b = a + q.L + k * q.d; return rect(x0, y - 18, a - x0, 36, "pp-block") + rect(a, y - 9, b - a, 18, "pp-block") + (k ? rect(a - p.d, y - 18, p.d, 36, "pp-area-b") + rect(b - q.d, y - 9, q.d, 18, "pp-area-b") : ""); }, end = x0 + p.L + q.L, y1 = 40, y2 = 146;
+    let s = wall(x0, 10, 86) + wall(x0, 116, 178) + bar(y1, 0) + bar(y2, 1) + text(x0 + 55, y1 + 6, sym("A", "1")) + text(x0 + 165, y1 + 3, sym("A", "2")) + span(x0, y1 + 28, x0 + p.L, y1 + 28, sym("L", "1")) + span(x0 + p.L, y1 + 28, end, y1 + 28, sym("L", "2"));
+    s += line(end, y1 + 34, end, y2 + 34, "pp-thin pp-dash") + arrow(end + p.d + q.d, y2, 330, y2, "pp-b") + text(312, y2 - 11, sym("F")) + span(end, y2 + 26, end + p.d + q.d, y2 + 26, "") + text(end + 18, y2 + 47, `${D}${sym("L")}`);
+    for (const [x, h] of [[x0 + 50, 24], [x0 + 172, 15]] as const) s += line(x, y2 - h, x, y2 + h, "pp-a pp-dash");
+    return s + text(270, y1 + 6, "no load", "start") + text(x0 + 50, y2 + 42, `${sym("F", "1")} = ${sym("F")}`) + text(x0 + 172, y2 + 42, `${sym("F", "2")} = ${sym("F")}`) + text(x0 + 82, y2 + 68, "shaded: the stretch of each part");
+  },
+};
+export const THREE = [[100, 40, 0], [60, 0, -40]].map((s) => ({ s, tau: Math.abs((Math.max(...s) - Math.min(...s)) / 2) }));
+const threeCircles: Picture = {
+  entries: ["absolute-maximum-shear-stress"], title: "The largest of three circles", w: 360, h: 240, still: 0,
+  alt: "Two graphs, each with three circles standing on an axis of normal stress. With pulls of 100 and 40, the largest circle runs from 0 to 100. With 60 and minus 40, it runs from minus 40 to 60. Its radius is 50 in both.",
+  caption: "Stresses that act in one plane still leave three principal stresses: two in the plane and a zero at right angles to it. Each pair gives a circle, and τ_abs is the radius of the largest one (thick). With two pulls (left, in MPa, pulls positive) the smallest of the three is the zero, so τ_abs is 50, more than the 30 found within the plane (dashed). With a pull and a push (right) the zero lies in between, and the largest circle is the one of the plane itself.",
+  draw() {
+    const cy = 112, k = 1.2;
+    return THREE.map(({ s: [a, b, c], tau }, i) => {
+      const x0 = [32, 250][i]!, X = (v: number): number => x0 + k * v, hoop = (p: number, q: number, cls: string): string => dot(X((p + q) / 2), cy, (k * Math.abs(p - q)) / 2, cls), mid = (a! + c!) / 2, low = cy + 82;
+      return arrow(X(c!) - 16, cy, X(a!) + 24, cy, "pp-thin", 7) + text(X(a!) + 18, cy - 9, sym("σ")) + (i ? hoop(a!, b!, "pp-line") + hoop(b!, c!, "pp-line") : hoop(a!, b!, "pp-b pp-dash") + hoop(b!, c!, "pp-line")) + hoop(a!, c!, "pp-a pp-thick") + line(X(mid), cy, X(mid), cy - k * tau, "pp-c") + dot(X(mid), cy, 3, "pp-c pp-full") + text(X(mid), 38, `${sym("τ", "abs")} = ${tau}`)
+        + [a!, c!].map((v) => line(X(v), cy + 3, X(v), low - 16, "pp-thin pp-dash")).join("") + text(X(c!) - 4, low, sym("σ", "min")) + text(X(a!) + 2, low, sym("σ", "max")) + text(X(c!), low + 19, c ? "−40" : "0") + text(X(a!), low + 19, String(a)) + line(X(b!), cy, X(b!) - 5, cy + 30, "pp-thin") + text(X(b!) - 5, cy + 43, String(b)) + text(X(mid), 16, i ? "a pull and a push" : "two pulls") + text(X(mid), low + 40, i ? "in the plane: 50" : "in the plane: only 30");
+    }).join("");
+  },
+};
+
 export const STRUCTURES: Picture[] = [
   bolt, inclined, leaning, bars, thinner, twoPulls, warmed, twist, slices, torsion, rings, diagrams, centroid, strips, shifted, bending, shapes, sliding, boards, skewed, curved, equation, reach, spread, planes, principal, offCentre, gyration, buckling,
+  sameShear, stepped, threeCircles,
 ];

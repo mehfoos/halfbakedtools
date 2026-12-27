@@ -492,7 +492,93 @@ const machine: Picture = {
   },
 };
 
+// Added 26 December 2026.
+export const INLET = { suction: 60, saturation: [2.3, 47.3] }; // kPa: the inlet of the pump, and water at 20 °C and at 80 °C
+export const margin = INLET.saturation.map((p) => INLET.suction - p);
+const boilMargin: Picture = {
+  entries: ["net-positive-suction-head"], title: "How far from boiling", w: 360, h: 234, still: 0,
+  alt: "Two columns on a scale of absolute pressure, both up to 60 kilopascals. In the column for cold water the boiling pressure lies almost at the bottom, so the margin is large. In the column for hot water it lies near the top, and the margin is small.",
+  caption: "A liquid boils when the pressure on it falls to its saturation pressure, the dashed line. For water this is 2.3 kPa at 20 °C but 47 kPa at 80 °C. NPSH is the margin between the pressure at the inlet of the pump and that line. Inside the pump the pressure first dips a little further. If the dip uses up the margin, vapour bubbles form and collapse again, which can damage the pump. So the margin must stay above the value that the maker requires. Both pressures here are absolute.",
+  draw() {
+    const gy = 204, Y = (p: number): number => gy - p * 2.7, top = Y(INLET.suction);
+    return arrow(46, gy, 46, 14, "pp-thin", 7) + line(46, gy, 352, gy, "pp-line") + [0, 20, 40, 60].map((p) => line(42, Y(p), 46, Y(p), "pp-line") + text(38, Y(p) + 5, String(p), "end")).join("") + text(54, 19, "absolute pressure, kPa", "start", "pp-small")
+      + INLET.saturation.map((ps, i) => { const x = 62 + i * 150; return rect(x, top, 50, gy - top, "pp-water") + rect(x, Y(ps), 50, gy - Y(ps), "pp-area-b") + path([[x, gy], [x, top], [x + 50, top], [x + 50, gy]], "pp-line") + line(x - 6, Y(ps), x + 134, Y(ps), "pp-b pp-dash") + upright(x + 64, Y(ps), top, `NPSH ${margin[i]!.toFixed(1)}`) + text(x + 72, i ? Y(ps) + 18 : Y(ps) - 8, sym("P", "saturation"), "start") + text(x + 40, gy + 20, `water at ${i ? 80 : 20} °C`); }).join("") + line(46, top, 352, top, "pp-line pp-dots") + text(352, top - 8, sym("P", "suction"), "end");
+  },
+};
+export const turbulent = (y: number): number => y ** (1 / 7); // speed at y/δ over that of the free stream: a common sketch of the mean
+const swirls: Picture = {
+  entries: ["stanton-number", "skin-friction-coefficient", "reynolds-analogy"], title: "The same swirls carry drag and heat", w: 360, h: 236, still: 0,
+  alt: "A stream over a level wall. Its arrows are long far from the wall and get shorter in a layer near it. A dashed curve for the temperature has the same shape as the solid curve for the speed. Curled arrows in the layer reach down to the wall, where one arrow shows the drag along it and another the heat that passes into it.",
+  caption: "ρ_∞, c_∞ and T_∞ are the density, speed and temperature of the free stream. Near the wall, swirls bring fast fluid down, which drags the wall along with the shear stress τ_w. The stream here is warmer than the wall, so the swirls also bring heat: each square metre of the wall takes in h(T_∞ − T_w) every second, where h is the heat transfer coefficient. The dashed curve shows the rise in temperature from T_w. C_f compares the drag with ½ρ_∞c_∞², and St compares the heat that passes with the heat that the stream carries along. If both are carried in the same way, the two curves, drawn side by side, have one shape and St is half of C_f. That is an assumption, useful for a turbulent layer at constant pressure with a Prandtl number near 1, as in air. The shape of the curves is a sketch.",
+  draw() {
+    const g = 170, d = 92, x0 = 22, U = 104, ys = [0.12, 0.35, 0.65], swirl = (cx: number, cy: number, r: number): string => { const at = (a: number): Pt => [cx + r * Math.cos(a), cy + r * Math.sin(a) * 1.1]; return path(range(-2.6, 2.2, 30).map(at), "pp-line") + arrow(...at(2.2), ...at(2.4), "pp-line", 7); };
+    return rect(0, 8, 360, g - 8, "pp-water") + rect(0, g, 360, 12, "pp-block") + line(0, g, 360, g, "pp-ground") + line(8, g - d, 352, g - d, "pp-thin pp-dash") + [22, 50].map((y) => arrow(x0, y, x0 + U, y, "pp-a")).join("") + text(x0 + U + 12, 41, `${sym("c", INF)}, ${sym("T", INF)}, ${sym("ρ", INF)}`, "start") + text(352, g - d - 7, "free stream above this line", "end", "pp-small")
+      + ys.map((q) => arrow(x0, g - q * d, x0 + U * turbulent(q), g - q * d, "pp-a", 8)).join("") + path(range(0, 1, 60).map((q) => [x0 + U * turbulent(q ** 3), g - d * q ** 3]), "pp-a") + path(range(0, 1, 60).map((q) => [x0 + 7 + U * turbulent(q ** 3), g - d * q ** 3]), "pp-b pp-dash") + line(x0, 14, x0, g, "pp-thin")
+      + text(x0 + U + 14, g - 52, "speed (solid)", "start", "pp-small") + text(x0 + U + 14, g - 34, "temperature", "start", "pp-small") + text(x0 + U + 14, g - 18, "(dashed)", "start", "pp-small") + swirl(262, g - 44, 32) + swirl(326, g - 38, 24)
+      + arrow(26, g + 24, 96, g + 24, "pp-a pp-thick", 11) + text(104, g + 29, sym("τ", "w"), "start") + arrow(180, g - 8, 180, g + 38, "pp-b pp-thick", 11) + text(192, g + 32, `heat: ${sym("h")}(${sym("T", INF)} − ${sym("T", "w")})`, "start") + text(61, g + 48, "drag on the wall", "middle", "pp-small") + text(348, g + 54, `wall at ${sym("T", "w")}`, "end");
+  },
+};
+export const HOLLOW = { r1: 29, r2: 87, rings: [1.2, 1.5, 2] }; // the rings in units of r₁
+/** Share of the whole fall in temperature that lies inside the radius q r₁. */
+export const shellFall = (q: number): number => (1 - 1 / q) / (1 - HOLLOW.r1 / HOLLOW.r2);
+const hollow: Picture = {
+  entries: ["conduction-sphere"], title: "The first layers of a hollow ball count most", w: 360, h: 208, still: 0,
+  alt: "Left, a cut through a thick hollow ball. Rings of equal steps in temperature crowd near the inner surface. Right, the temperature against the radius falls steeply at first and then less and less, below a dashed straight line.",
+  caption: "Each circle on the left is one equal step cooler than the one inside it. The same heat passes through every shell, but the area of a shell grows with the square of its radius. So near the inner surface the heat is crowded and the temperature falls fastest: half of the fall lies in the first quarter of the wall. In a flat wall the fall would be even, like the dashed line. The ball is made of one material with the same conductivity everywhere, no heat is produced in it, and its temperatures no longer change. Here r₂ is three times r₁.",
+  draw() {
+    const { r1, r2, rings } = HOLLOW, cx = 98, cy = 104, gx = 232, gy = 176, X = (q: number): number => gx + 14 + (q - 1) * 46, Y = (q: number): number => gy - 14 - 122 * (1 - shellFall(q)), all = [1, ...rings, 3];
+    return dot(cx, cy, r2, "pp-block") + rings.map((q) => dot(cx, cy, q * r1, "pp-ring")).join("") + dot(cx, cy, r1, "pp-nut") + arrow(cx, cy, cx + r1 * Math.cos(2.2), cy - r1 * Math.sin(2.2), "pp-line", 7) + arrow(cx, cy, cx + r2 * Math.cos(-0.75), cy - r2 * Math.sin(-0.75), "pp-line", 7) + text(cx - 4, cy + 17, sym("r", "1")) + text(cx + 40, cy + 66, sym("r", "2"), "middle", "pp-on")
+      + [0.15, 1.57, 2.99].map((a) => arrow(cx + 34 * Math.cos(a), cy - 34 * Math.sin(a), cx + 72 * Math.cos(a), cy - 72 * Math.sin(a), "pp-b", 8)).join("") + axes(gx, gy, 122, 160, "", sym("T")) + line(X(1), Y(1), X(3), Y(3), "pp-line pp-dash") + all.map((q) => line(gx, Y(q), X(q), Y(q), "pp-thin pp-dots")).join("") + path(range(1, 3, 50).map((q) => [X(q), Y(q)]), "pp-b") + all.map((q) => dot(X(q), Y(q), 3.5, "pp-a pp-full")).join("")
+      + text(gx - 6, Y(1) + 9, sym("T", "1"), "end") + text(gx - 6, Y(3) + 5, sym("T", "2"), "end") + [1, 3].map((q) => line(X(q), gy, X(q), gy + 5, "pp-line")).join("") + text(X(1), gy + 21, sym("r", "1")) + text(X(3), gy + 21, sym("r", "2")) + text(X(2), gy + 21, sym("r"));
+  },
+};
+export const LUMP = { L: 58, U: 75, PV: 30 }; // length of the lump in px, and an example of its two energies
+const pushedIn: Picture = {
+  entries: ["enthalpy"], title: "Energy brought along, and energy to get in", w: 360, h: 206, still: 2, loop: 4,
+  alt: "A lump of fluid in a pipe is pushed across a dashed line into a machine by the fluid behind it. Beside it a column in two parts grows with the lump: a tall part U and a shorter part P V on top. At the end the column is H high.",
+  caption: "The shaded lump of fluid has the volume V and brings its internal energy U into the machine. It also has to be pushed in. The fluid behind presses with the force P times the area A of the pipe and moves the lump by its own length, which takes the work P times V. For fluids that flow, engineers count both together as the enthalpy H. At the outlet the fluid takes its own U and P times V away with it. The lump has one pressure throughout, and the sizes of the two parts are an example.",
+  draw(t) {
+    const { L, U, PV } = LUMP, y = 78, h = 48, X = 172, k = Math.min(1, t / 3.8), a = X - L + L * k, g = 176, u = U * k, w = PV * k, yU = g - Math.max(u, 20) / 2 + 5;
+    const ends = [a - 2 * L, a - L, a, a + L].filter((x) => x > 8 && x < X + 74);
+    return box(X, 48, 92, 108, "pp-block") + rect(8, y, X + 74 - 8, h, "pp-water") + rect(a, y, L, h, "pp-area") + ends.map((x) => line(x, y, x, y + h, "pp-ring")).join("") + line(8, y, X, y, "pp-ground") + line(8, y + h, X, y + h, "pp-ground") + line(X, 40, X, y + h + 6, "pp-line pp-dash") + text(X + 46, 66, "machine") + arrow(a - 50, y + h / 2, a, y + h / 2, "pp-b pp-thick", 11) + text(a - 28, y - 9, `${sym("P")}${sym("A")}`) + text(a + L / 2, y + h / 2 + 5, sym("V"), "middle", "pp-on") + span(a, y + h + 14, a + L, y + h + 14, "")
+      + line(292, g, 354, g, "pp-line") + rect(300, g - u, 28, u, "pp-area") + rect(300, g - u - w, 28, w, "pp-area-b") + box(300, g - U - PV, 28, U + PV, "pp-dashed") + (u > 1 ? box(300, g - u, 28, u, "pp-frame") + box(300, g - u - w, 28, w, "pp-frame") : "") + text(294, yU, sym("U"), "end") + text(294, Math.min(g - u - w / 2 + 5, yU - 17), `${sym("P")}${sym("V")}`, "end") + upright(336, g, g - U - PV, sym("H")) + text(314, 196, "energy", "middle", "pp-small");
+  },
+};
+/** Steps in specific enthalpy: the work of the real and of the perfect machine. */
+export const LADDER = { turbine: { real: 9, ideal: 10 }, compressor: { real: 10, ideal: 8 } };
+export const etaTurb = LADDER.turbine.real / LADDER.turbine.ideal, etaComp = LADDER.compressor.ideal / LADDER.compressor.real;
+const ladders: Picture = {
+  entries: ["turbine-adiabatic-efficiency", "compressor-adiabatic-efficiency"], title: "Real work and ideal work", w: 360, h: 240, still: 0,
+  alt: "Two ladders of enthalpy. For the turbine two arrows go down from the inlet: the one for the real machine is a little shorter than the one for the perfect machine. For the compressor two arrows go up from the inlet: the one for the real machine is longer. The differences are tinted.",
+  caption: "Height is the enthalpy h of each kilogram of gas. No heat passes through the walls and the kinetic energy is left out, so in steady flow the work for each kilogram is the change in h. A real turbine gives less work than a perfect one between the same pressures, because losses leave the gas hotter. A real compressor needs more work for the same reason. The efficiency is the smaller step divided by the larger. The numbers name places along an engine, and s marks a perfect machine, whose entropy does not change. The lengths are examples.",
+  draw() {
+    const k = 13.5, step = (x: number, from: number, dir: number, real: number, ideal: number, names: [string, string, string]): string => {
+      const Y = (q: number): number => from - dir * q * k, a = Y(real), b = Y(ideal);
+      return rect(x + 6, Math.min(a, b), 116, Math.abs(a - b), "pp-area-b") + line(x + 6, from, x + 122, from, "pp-line") + line(x + 6, a, x + 122, a, "pp-line") + line(x + 6, b, x + 122, b, "pp-line pp-dash") + arrow(x + 32, from, x + 32, a, "pp-a pp-thick", 11) + arrow(x + 92, from, x + 92, b, "pp-b pp-dash") + text(x + 32, (from + a) / 2 + 5, "real", "middle", "pp-on") + text(x + 92, (from + a) / 2 + 5, "perfect", "middle", "pp-on")
+        + text(x + 128, from + 5, sym("h", names[0]), "start") + text(x + 128, a + (a < b ? 0 : 10), sym("h", names[1]), "start") + text(x + 128, b + (b < a ? 0 : 10), sym("h", names[2]), "start");
+    };
+    return text(76, 20, "turbine") + text(258, 20, "compressor") + step(12, 42, -1, LADDER.turbine.real, LADDER.turbine.ideal, ["4", "5", "5s"]) + step(194, 177, 1, LADDER.compressor.real, LADDER.compressor.ideal, ["0", "3", "3s"]) + line(180, 10, 180, 232, "pp-thin") + arrow(10, 178, 10, 30, "pp-thin", 7) + text(7, 24, sym("h"), "start")
+      + text(84, 200, "tinted: the losses", "middle", "pp-small") + text(266, 200, "tinted: the losses", "middle", "pp-small") + text(84, 226, `${sym("η", "turb")} = 9/10 = ${etaTurb}`) + text(266, 226, `${sym("η", "comp")} = 8/10 = ${etaComp}`);
+  },
+};
+export const FLIGHT = { Wf: 0.6, lift: 44, LD: 4 }; // W_f/W_i, and the arrows of the drawing
+/** Weight over the weight at the start after the share u of the range, and the share flown when that weight is left. */
+export const weightAt = (u: number): number => FLIGHT.Wf ** u, flown = (w: number): number => Math.log(w) / Math.log(FLIGHT.Wf);
+const cruise: Picture = {
+  entries: ["breguet-range-equation"], title: "A lighter aircraft flies further on the same fuel", w: 360, h: 240, still: 0,
+  alt: "An aircraft in level flight with equal lift and weight, and a much shorter, equal thrust and drag. Below, its weight falls along the flight, faster at the start than at the end. When half of the fuel is used, it has flown 44 percent of the way.",
+  caption: "In level flight the lift L carries the weight W, and the thrust equals the drag D, so the thrust needed is W divided by L/D. As fuel burns, the aircraft gets lighter and needs less thrust. So the weight falls by the same share over each equal distance, and that gives the logarithm. Here 40% of the starting weight is fuel. The first half of it lasts for 44% of the way, the second half for 56%. L/D, the speed and the specific impulse stay the same all the way. The aircraft and L/D are a sketch.",
+  draw() {
+    const cx = 170, cy = 56, { lift, LD } = FLIGHT, d = lift / LD + 5, gx = 60, gy = 212, W = 262, H = 92, X = (u: number): number => gx + W * u, Y = (w: number): number => gy - H * w, h = flown(0.8);
+    return `<path d="M${cx - 50} ${cy - 5}L${cx - 60} ${cy - 20}L${cx - 50} ${cy - 20}L${cx - 36} ${cy - 7}H${cx + 40}Q${cx + 56} ${cy - 4} ${cx + 56} ${cy + 1}Q${cx + 50} ${cy + 7} ${cx + 36} ${cy + 7}H${cx - 34}Z" class="pp-block"/>` + area([[cx + 10, cy + 1], [cx - 6, cy + 1], [cx - 24, cy + 9], [cx - 16, cy + 9]], "pp-nut")
+      + arrow(cx, cy - 7, cx, cy - 7 - lift, "pp-a") + arrow(cx, cy + 9, cx, cy + 9 + lift, "pp-b") + text(cx + 10, cy - 36, sym("L"), "start") + text(cx + 10, cy + 44, sym("W"), "start") + arrow(cx + 58, cy + 1, cx + 58 + d, cy + 1, "pp-c", 8) + arrow(cx - 60, cy + 1, cx - 60 - d, cy + 1, "pp-c", 8) + text(cx + 64 + d, cy + 6, "thrust", "start") + text(cx - 66 - d, cy + 6, sym("D"), "end")
+      + axes(gx, gy, 290, 106, "", "") + text(gx - 8, Y(1) + 5, sym("W", "i"), "end") + text(gx - 8, Y(0.6) + 5, sym("W", "f"), "end") + text(gx - 8, Y(0.8) + 5, `0.8 ${sym("W", "i")}`, "end") + line(gx, Y(0.6), X(1), Y(0.6), "pp-thin pp-dash") + line(gx, Y(0.8), X(h), Y(0.8), "pp-thin pp-dash") + line(X(h), Y(0.8), X(h), gy, "pp-thin pp-dash") + line(X(1), Y(0.6), X(1), gy, "pp-thin pp-dash") + path(range(0, 1, 50).map((u) => [X(u), Y(weightAt(u))]), "pp-a") + dot(X(h), Y(0.8), 5, "pp-a pp-full")
+      + text(X(h) + 10, Y(0.8) - 4, "half the fuel used", "start") + text(X(h), gy + 18, `${Math.round(100 * h)}%`) + text(X(1), gy + 18, "Range", "middle") + text(gx, gy + 18, "0") + text(X(h / 2), gy - 20, "1st half of fuel", "middle", "pp-small") + text(X((1 + h) / 2), gy - 20, "2nd half of fuel", "middle", "pp-small");
+  },
+};
+
 export const FLOW_HEAT: Picture[] = [
   grade, pump, fitting, moody, affinity, vane, ripples, gate, energyCurve, wetted, channel, sand, confined, unconfined, cone,
   layers, films, lagging, heated, biot, fin, longer, lumps, mean, reach, bounce, views, spreading, otto, diesel, nose, jets, machine,
+  boilMargin, swirls, hollow, pushedIn, ladders, cruise,
 ];

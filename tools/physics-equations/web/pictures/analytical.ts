@@ -261,4 +261,47 @@ const dome: Picture = {
   },
 };
 
-export const ANALYTICAL: Picture[] = [paths, lagrangian, pushes, slopes, tangent, loopOf, portrait, jacobi, charge, loops, shorten, atwood, quickest, spherical, dome];
+// Added 26 December 2026.
+export const STRETCHES = [{ a: 1, b: 1 }, { a: 2, b: 0.5 }, { a: 2, b: 1 }].map((s) => ({ ...s, bracket: s.a * s.b })); // Q = a q, P = b p, so {Q, P} = a b
+const bracketArea: Picture = {
+  entries: ["poisson-bracket-canonical"], title: "An allowed change keeps the area", w: 360, h: 196, still: 0,
+  alt: "Three small graphs. The first has a square in the plane of q and p. In the second it has become twice as wide and half as high, with the bracket equal to 1. In the third it is twice as wide and just as high, with the bracket equal to 2.",
+  caption: "The square is a patch of values of q and p. Its shape is drawn again for two sets of new variables, Q and P. For one coordinate and its momentum, the bracket {Q, P} says by how much the change multiplies areas. An allowed change gives 1 and keeps every area, while stretching q alone gives 2 and fails the test.",
+  draw() {
+    const g = 128, u = 44, Q = sym("Q"), P = sym("P"), q = sym("q"), p = sym("p");
+    return STRETCHES.map(({ a, b, bracket }, i) => {
+      const x = [30, 122, 244][i]!, w = a * u, h = b * u;
+      return area([[x, g], [x + w, g], [x + w, g - h], [x, g - h]], i === 2 ? "pp-area-b" : "pp-area") + path([[x, g - h], [x + w, g - h], [x + w, g]], i === 2 ? "pp-b" : "pp-a") + axes(x, g, i ? 104 : 62, 70, i ? Q : q, i ? P : p)
+        + (i ? text(x + 48, 22, `${Q} = 2${q}`) + text(x + 48, 42, i === 1 ? `${P} = ${p}/2` : `${P} = ${p}`) + text(x + 46, g + 40, `{${Q}, ${P}} = ${bracket}`) + text(x + 46, g + 60, i === 1 ? "allowed" : "not allowed") : text(x + 24, 32, "before"));
+    }).join("");
+  },
+};
+export const BAR = { q0: 24, l: 290, T: 4, q: (x: number, t: number): number => BAR.q0 * Math.cos((Math.PI * x) / BAR.l) * Math.cos((TAU * t) / BAR.T),
+  kin: (x: number, t: number): number => (Math.cos((Math.PI * x) / BAR.l) * Math.sin((TAU * t) / BAR.T)) ** 2, el: (x: number, t: number): number => (Math.sin((Math.PI * x) / BAR.l) * Math.cos((TAU * t) / BAR.T)) ** 2 }; // both energies as shares of the same largest value
+const wavingRod: Picture = {
+  entries: ["lagrangian-density", "field-equation"], title: "Every point of a rod has its own displacement", w: 360, h: 236, still: 0.5, loop: 4,
+  alt: "A rod with thin cross-marks that move to and fro along it. For one mark an arrow q runs from its rest place to where it is now, and another shows its velocity. Below, one curve shows the energy of motion, high at the ends, and a dashed one the elastic energy, high in the middle.",
+  caption: "An even rod with free ends vibrates along its length. The letter x only says which point is meant, and q is how far that point has moved (q̇ is its velocity). Where q changes with time there is energy of motion, and where q differs from point to point the rod is squeezed or stretched and stores elastic energy. The Lagrangian density is the first minus the second for each cubic metre, here with elastic stretching drawn far too large.",
+  draw(t) {
+    const x0 = 35, y = 74, h = 17, at = (x: number): number => x0 + x + BAR.q(x, t), x = 0.15 * BAR.l, g = 200, H = 62, v = (-28 * Math.cos((Math.PI * x) / BAR.l)) * Math.sin((TAU * t) / BAR.T), curve = (f: (x: number, t: number) => number, cls: string): string => path(range(0, BAR.l, 60).map((s): Pt => [x0 + s, g - H * f(s, t)]), cls);
+    return box(at(0), y - h, at(BAR.l) - at(0), 2 * h) + range(0, BAR.l, 20).slice(1, -1).map((s, i) => line(at(s), y - h, at(s), y + h, i === 2 ? "pp-b pp-thick" : "pp-thin")).join("")
+      + line(x0 + x, y - h - 24, x0 + x, y + h + 24, "pp-line pp-dash") + text(x0 + x, y - h - 30, "rest place") + vector(x0 + x, y - h - 10, BAR.q(x, t), 0, "pp-b") + text(x0 + x + (BAR.q(x, t) < 0 ? 10 : -10), y - h - 7, sym("q"), "middle", "pp-on") + vector(at(x), y + h + 12, v, 0, "pp-c") + (Math.abs(v) > 3 ? text(x0 + x + 46, y + h + 18, qd, "middle", "pp-on") : "")
+      + arrow(x0, g, 350, g, "pp-thin", 7) + text(346, g + 18, sym("x")) + curve(BAR.kin, "pp-a") + curve(BAR.el, "pp-b pp-dash") + text(x0 - 10, g + 19, "solid: motion", "start") + text(x0 + BAR.l / 2 + 38, g + 19, "dashed: elastic");
+  },
+};
+export const PATCH = { a: 36, p1: 46, p2: 116, k: 0.13, tau: 6 / Math.log(2.5), end: 6, left: (t: number): number => Math.exp(-t / PATCH.tau),
+  free: (q: number, p: number, t: number): Pt => [q + PATCH.k * p * t, p], lossy: (q: number, p: number, t: number): Pt => [q + PATCH.k * p * PATCH.tau * (1 - PATCH.left(t)), p * PATCH.left(t)] };
+const patchFlow: Picture = {
+  entries: ["liouville-theorem"], title: "The patch changes shape but not its area", w: 360, h: 226, still: 4.5, loop: 6,
+  alt: "Two graphs of p against q, each with a patch of dots. On the left the upright rectangle leans over into a long slanted shape and its area stays at 100 percent. On the right, with friction, the patch also sinks and gets flatter, and its area shrinks.",
+  caption: "Each dot is a copy of the same body, with its own start. On the left nothing acts on it, so each copy keeps its momentum p and the upper dots get ahead: the patch leans over, but its area and the density of the dots stay the same. On the right friction that grows in step with the speed takes momentum away, and the patch shrinks. The theorem holds only where Hamilton's equations hold, without such losses.",
+  draw(t) {
+    const g = 180, one = (x: number, f: (q: number, p: number, t: number) => Pt, share: number, name: string, c: string): string => {
+      const at = (q: number, p: number): Pt => { const [a, b] = f(q, p, t); return [x + a, g - b]; }, rim = [at(0, PATCH.p1), at(PATCH.a, PATCH.p1), at(PATCH.a, PATCH.p2), at(0, PATCH.p2)];
+      return axes(x, g, 148, 140, sym("q"), sym("p")) + area(rim, c === "pp-a" ? "pp-area" : "pp-area-b") + path([...rim, rim[0]!], c) + range(0, 41, 41).map((i) => dot(...at(4 + (i % 6) * 5.6, PATCH.p1 + 5 + Math.floor(i / 6) * 10), 1.6, "pp-line pp-full")).join("") + text(x + 72, 20, name) + text(x + 60, g + 34, `area ${Math.round(100 * share)}%`);
+    };
+    return one(26, PATCH.free, 1, "no friction", "pp-a") + one(206, PATCH.lossy, PATCH.left(t), "with friction", "pp-b");
+  },
+};
+
+export const ANALYTICAL: Picture[] = [paths, lagrangian, pushes, slopes, tangent, loopOf, portrait, jacobi, charge, loops, shorten, atwood, quickest, spherical, dome, bracketArea, wavingRod, patchFlow];

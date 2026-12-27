@@ -95,7 +95,7 @@ const pulls: Picture = {
 /** The integrate-and-fire model: potential above rest in units of the threshold, time in units of the membrane time constant. */
 export const FIRE = { strong: 1.6, weak: 0.8, rest: 0.3, T: Math.log(1.6 / 0.6) };
 const firing: Picture = {
-  entries: ["leaky-integrate-and-fire", "firing-rate-refractory"], title: "Climb, fire, start again", w: 360, h: 236, still: 5.6, loop: 6,
+  entries: ["leaky-integrate-and-fire", "firing-rate-refractory"], title: "Climb, fire, start again", w: 360, h: 236, still: 6, loop: 6,
   alt: "Two courses of the membrane potential in time. With a strong current it climbs to the threshold, a stroke marks a spike, it drops back, waits a little and climbs again. This happens three times. With a weak current it levels off below the threshold and never fires.",
   caption: "A steady current is switched on at the start. If it is strong, the potential V climbs to the threshold, the model cell fires and is set back, here to its resting potential. After the short pause T_r the climb begins again and takes the time T. If the current is too weak, the leak catches up with it below the threshold and the cell never fires. The strokes only mark the spikes: the model does not describe their shape.",
   draw(t) {
@@ -141,7 +141,7 @@ const climbs: Picture = {
 /** Arrival times of spikes at a synapse, and its conductance after them in units of one jump. */
 export const ARRIVE = { at: [0.4, 2, 2.4, 4.1], tau: 0.75, g: (t: number, upTo = 9): number => ARRIVE.at.slice(0, upTo).reduce((s, a) => s + (t >= a ? Math.exp((a - t) / ARRIVE.tau) : 0), 0) };
 const synapse: Picture = {
-  entries: ["synaptic-conductance-decay"], title: "Each spike opens channels, and they close again", w: 360, h: 222, still: 6, loop: 6.5,
+  entries: ["synaptic-conductance-decay"], title: "Each spike opens channels, and they close again", w: 360, h: 222, still: 6.5, loop: 6.5,
   alt: "Four spikes arrive at a synapse. At each one the conductance jumps up by the same amount and then dies away. Two of the spikes come close together, so the second jump starts from what is left of the first, and the peak is higher.",
   caption: "Between spikes the conductance falls at a rate in step with what is left, so it drops to 37% in each time constant. Every spike adds the same jump. The second and third spikes come close together, so the third adds to what is still left. The dashed lines show how things would have gone on without the next spike.",
   draw(t) {
@@ -424,8 +424,55 @@ const stride: Picture = {
   },
 };
 
+// Added 26 December 2026.
+export const COATS = [{ d: 1, pairs: 8 }, { d: 4, pairs: 2 }]; // thickness, and charges on each face for the same voltage and area
+const coats: Picture = {
+  entries: ["membrane-capacitance-per-area"], title: "A thicker layer holds less charge", w: 360, h: 228, still: 0,
+  alt: "Two cuts through the wall of a nerve fibre. The bare membrane of thickness d has eight plus signs on one face and eight minus signs on the other. The layer with myelin is 4d thick and has only two of each.",
+  caption: "A thin insulating layer between two liquids that conduct stores charge like a capacitor, with opposite charges facing each other across it. For the same voltage and the same permittivity ε, a layer 4 times as thick holds a quarter of the charge on each piece of its area, so c is a quarter. That is what a myelin sheath does for a nerve fibre. A real sheath can be far thicker than drawn here.",
+  draw() {
+    const u = 23, mid = 114, w = 158;
+    return COATS.map(({ d, pairs }, i) => {
+      const x = 12 + 178 * i, t = (d * u) / 2;
+      return area([[x, 30], [x + w, 30], [x + w, 200], [x, 200]], "pp-water") + `<rect x="${x}" y="${mid - t}" width="${w}" height="${2 * t}" class="pp-block"/>` + range(0, pairs - 1, pairs - 1).map((k) => { const a = x + (w * (k + 0.5)) / pairs; return charge(a, mid - t - 8, true, 4) + charge(a, mid + t + 8, false, 4); }).join("")
+        + text(x + w / 2, 20, i ? "with myelin" : "bare membrane") + text(x + w / 2, 47, "outside") + text(x + w / 2, 194, "inside the cell") + text(x + 46, mid + 5, sym("ε")) + span(x + w - 36, mid - t, x + w - 36, mid + t, "") + text(x + w - 28, mid + 5, i ? `4${sym("d")}` : sym("d"), "start");
+    }).join("") + text(180, 219, "the same voltage across both");
+  },
+};
+export const ROUND = { R: 30, a: 7, E: [1, 2, 3].map((k) => k * k), r: (k: number, f: number): number => ROUND.R + ROUND.a * Math.cos(k * f) };
+const joining: Picture = {
+  entries: ["ring-energy-levels"], title: "Only whole waves fit round the ring", w: 360, h: 226, still: 0,
+  alt: "Three rings of radius R with one, two and three whole waves running round them. A fourth ring has two and a half waves, whose ends do not meet. Beside them three energy levels lie at the heights 1, 4 and 9.",
+  caption: "In this rough model an electron runs freely round a ring, with only energy of motion, and its wave (the wavy line, not its path) must join up with itself. So only a whole number of waves n fits round the circumference. More waves round the same ring are shorter waves, which means more momentum, and the energy grows with the square of n: 1, 4 and 9 times E_1, the energy with one wave. The forces between electrons are left out.",
+  draw() {
+    const ring = (x: number, y: number, k: number, cls: string): string => dot(x, y, ROUND.R, "pp-dashed") + path(range(0, 2 * Math.PI, 120).map((f): Pt => [x + ROUND.r(k, f) * Math.cos(f), y - ROUND.r(k, f) * Math.sin(f)]), cls), xs = [46, 134, 222], g = 208, k = 19;
+    let s = xs.map((x, i) => ring(x, 48, i + 1, "pp-a") + text(x, 108, `${sym("n")} = ${i + 1}`)).join("") + line(xs[0]!, 48, xs[0]! - ROUND.R * Math.cos(0.5), 48 - ROUND.R * Math.sin(0.5), "pp-line") + dot(xs[0]!, 48, 2.5, "pp-line pp-full") + text(xs[0]! - 7, 62, sym("R"));
+    s += ring(46, 172, 2.5, "pp-b") + dot(46 + ROUND.R, 172, 11, "pp-line") + text(98, 160, "2½ waves: the ends", "start") + text(98, 179, "do not meet, so this", "start") + text(98, 198, "does not fit", "start");
+    ROUND.E.forEach((e, i) => { s += line(290, g - k * e, 320, g - k * e, "pp-a") + text(326, g - k * e + 5, `${e > 1 ? e : ""}${sym("E", "1")}`, "start"); });
+    return s + arrow(278, g + 8, 278, 14, "pp-thin", 7) + line(278, g, 350, g, "pp-thin") + text(290, 16, "energy", "start");
+  },
+};
+export const LENGTH = { gamma: 0.45, f: (L: number): number => Math.exp(-((L - 1) ** 2) / LENGTH.gamma), at: [0.6, 1, 1.4] };
+const filaments: Picture = {
+  entries: ["muscle-force-length"], title: "Why a muscle has a best length", w: 360, h: 246, still: 0,
+  alt: "Three sketches of a thick filament with grips between thin filaments that reach in from two walls. Too short, the thin ones run past each other. At the best length every grip has a thin filament beside it. Too long, only the two outer grips on each side have one. Below, a bell curve with dots at 0.70, 1 and 0.70.",
+  caption: "A muscle fibre pulls with many small grips between two kinds of filaments, and at the best length the most of them can hold. When the fibre is shorter the thin filaments get in each other's way, and when it is longer fewer grips reach, so the force falls on both sides. The sketches are not to scale and do not explain the shape of the curve, which was chosen to fit measurements, here with γ = 0.45. It is the active force only, for a fully switched-on fibre held at a fixed length: the pull of a stretched muscle that is not switched on is left out.",
+  draw() {
+    const U = 82, thin = 41, thick = 24, y = 28, g = 212, H = 82, X = (L: number): number => 180 + 200 * (L - 1), xs = [60, 180, 298];
+    let s = axes(X(0.3), g, 296, 104, sym("L", "rel"), sym("f", "l")) + path(range(0.3, 1.7, 80).map((L): Pt => [X(L), g - H * LENGTH.f(L)]), "pp-a");
+    LENGTH.at.forEach((L, i) => {
+      const x = xs[i]!, w = (U * L) / 2;
+      s += line(x - w, y - 18, x - w, y + 18, "pp-ground") + line(x + w, y - 18, x + w, y + 18, "pp-ground") + line(x - thick, y, x + thick, y, "pp-a pp-thick");
+      for (const q of [-1, 1]) { s += line(x - w, y + 13 * q, x - w + thin, y + 13 * q, "pp-b") + line(x + w, y + 9.5 * q, x + w - thin, y + 9.5 * q, "pp-c"); for (const d of [7, 12, 17, 21.5]) s += line(x + q * d, y - 6, x + q * d, y + 6, "pp-line"); }
+      s += text(x, y + 36, ["too short", "best length", "too long"][i]!) + line(x, y + 42, X(L), g - H * LENGTH.f(L) - 7, "pp-thin pp-dash") + dot(X(L), g - H * LENGTH.f(L), 5, "pp-a pp-full") + line(X(L), g - 3, X(L), g + 3, "pp-line") + text(X(L), g + 19, String(L)) + text(X(L) + [-12, 0, 12][i]!, g - H * LENGTH.f(L) + (i === 1 ? 22 : 2), i === 1 ? "1" : "0.70", ["end", "middle", "start"][i]!);
+    });
+    return s;
+  },
+};
+
 export const NERVES: Picture[] = [
   twoPushes, decades, ghk, beam, pulls, firing, slowFast, climbs, synapse, unrolled, fading,
   wander, balls, sink, donnan, enzymes, hillSwitch, forster, pigment,
   forearm, leap, stepsOfPush, groundPush, landing, lifting, activation, stride,
+  coats, joining, filaments,
 ];

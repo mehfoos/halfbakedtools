@@ -470,4 +470,44 @@ const link: Picture = {
   },
 };
 
-export const GUIDED: Picture[] = [ladder, ends, swr, seen, decibels, race, coax, twin, strip, triangle, fading, skin, wire, edgeE, edgeB, slab, sideways, cutoff, pipe, mirror, pulled, news, jolt, pattern, net, link];
+// Added 26 December 2026.
+/** Reactance of a shorted piece as a share of Z₀, at the length u in wavelengths. */
+export const stubX = (u: number): number => Math.tan(TAU * u);
+const stub: Picture = {
+  entries: ["shorted-stub-reactance"], title: "A shorted piece of cable, longer and longer", w: 360, h: 218, still: 0,
+  alt: "Outlines of the voltage and the current along a cable that ends in a short circuit. The voltage is zero at the short, largest a quarter of a wavelength away and zero again at half a wavelength. The current is the other way round. Bands below say where the piece acts like a coil and where like a capacitor.",
+  caption: "The short circuit forces the voltage to zero at that end. The size of the reactance X at the distance l from it is the voltage there divided by the current there. A piece shorter than a quarter of a wavelength λ acts like a coil (X positive), and one between a quarter and a half like a capacitor (X negative); at exactly a quarter no current flows in, as into an open circuit. The cable has no loss, and the curves show the largest values in each cycle, scaled so that equal heights mean Z₀.",
+  draw() {
+    const xe = 336, W = 480, y = 84, k = 44, x0 = 20, X = (u: number): number => xe - W * u, b = 146;
+    let s = line(x0, y, xe, y, "pp-thin");
+    [["λ/8", Z0], ["λ/4", "open circuit"], ["3λ/8", `−${Z0}`], ["λ/2", "0"]].forEach(([l, r], i) => { const x = X((i + 1) / 8); s += line(x, y - k - 6, x, y + 6, "pp-line pp-dots") + text(x, y + 22, l.replace("λ", sym("λ"))) + text(x, y + 44, r); });
+    s += curve(x0, xe, y, (x) => k * Math.abs(Math.sin((TAU * (xe - x)) / W)), "pp-a", 158) + curve(x0, xe, y, (x) => k * Math.abs(Math.cos((TAU * (xe - x)) / W)), "pp-b pp-dash", 158) + line(xe, y - 11, xe, y + 11, "pp-ground") + small(357, y - 53, "short circuit", "end");
+    s += line(12, 14, 36, 14, "pp-a") + small(42, 19, "voltage", "start") + line(110, 14, 134, 14, "pp-b pp-dash") + small(140, 19, "current", "start") + text(48, y + 22, `${sym("l")} =`, "end") + text(48, y + 44, `${sym("X")} =`, "end");
+    for (const [p, q, cls] of [[xe, X(0.25), "pp-area"], [X(0.25), X(0.5), "pp-area-b"], [X(0.5), x0, "pp-area"]] as const) s += box(q, b, p - q, 24, cls) + box(q, b, p - q, 24, "pp-frame");
+    const c = (X(0.25) + X(0.5)) / 2, m = b + 48, turns = (x: number, N: number): string => path([[x - 7 * N - 9, m], ...range(0, N * 180, N * 12).map((d): [number, number] => [x - 7 * N + 14 * Math.floor(Math.min(d, N * 180 - 1) / 180) + 7 - 7 * Math.cos((Math.min(d, N * 180 - 1) % 180) * DEG), m - 8 * Math.sin((Math.min(d, N * 180 - 1) % 180) * DEG)]), [x + 7 * N + 9, m]], "pp-line");
+    s += small((xe + X(0.25)) / 2, b + 17, "like a coil") + small(c, b + 17, "like a capacitor") + small((X(0.5) + x0) / 2, b + 17, "like a coil");
+    return s + turns((xe + X(0.25)) / 2, 4) + turns((X(0.5) + x0) / 2, 3) + line(c - 34, m, c - 4, m, "pp-line") + line(c + 4, m, c + 34, m, "pp-line") + line(c - 4, m - 12, c - 4, m + 12, "pp-ground") + line(c + 4, m - 12, c + 4, m + 12, "pp-ground");
+  },
+};
+/** Patches of the skin: length along the current and width across it, in units of w. */
+export const PATCHES = [{ long: 1, wide: 1, u: 18 }, { long: 2, wide: 2, u: 84 }, { long: 3, wide: 1, u: 172 }];
+const squares: Picture = {
+  entries: ["surface-resistance"], title: "Every square of the skin has the same resistance", w: 360, h: 188, still: 0,
+  alt: "A block of metal with a thin tinted layer at its top. Three patches are outlined on it, with arrows for the current from left to right. A small square and a square twice as large both have the resistance R S. A strip three squares long has three times as much.",
+  caption: "A rapidly alternating current flows in a layer about one skin depth δₛ thick at the surface, drawn too thick here. The larger square is twice as long for the current, which doubles the resistance, and twice as wide, which halves it. So every square has the same R_S = 1/(σδₛ), and a strip of three squares has three times as much. This holds for a good conductor that is flat and many skin depths thick, and the real current fades smoothly with depth.",
+  draw() {
+    const w = 32, U = 284, D = 136, H = 56, d = 13, x0 = 10, y0 = 122, at = (u: number, v: number, z = 0): [number, number] => [x0 + u + 0.45 * v, y0 - 0.62 * v + z], RS = sym("R", "S");
+    let s = area([at(0, 0), at(U, 0), at(U, 0, H), at(0, 0, H)], "pp-glass") + area([at(U, 0), at(U, D), at(U, D, H), at(U, 0, H)], "pp-glass");
+    s += area([at(0, 0), at(0, D), at(U, D), at(U, D, d), at(U, 0, d), at(0, 0, d)], "pp-area-b") + path([at(0, 0, d), at(U, 0, d), at(U, D, d)], "pp-b pp-dash");
+    s += path([at(0, 0), at(0, D), at(U, D), at(U, D, H), at(U, 0, H), at(0, 0, H), at(0, 0), at(U, 0), at(U, D)], "pp-line") + path([at(U, 0), at(U, 0, H)], "pp-line");
+    for (const { long, wide, u } of PATCHES) {
+      const v = 38, a = u + long * w, b = v + wide * w, [sx, sy] = at(u, v - 14), name = (k: number): string => `${k > 1 ? k : ""}${sym("w")}`;
+      s += area([at(u, v), at(a, v), at(a, b), at(u, b)], "pp-nut") + path([at(u, v), at(a, v), at(a, b), at(u, b), at(u, v)], "pp-line");
+      for (let i = 0; i < 2 * wide; i++) s += arrow(...at(u + 4, v + (i + 0.5) * w * 0.5), ...at(a - 3, v + (i + 0.5) * w * 0.5), "pp-b", 7);
+      s += span(sx + 6.3, sy, sx + 6.3 + long * w, sy, "") + over(sx + 6.3 + (long * w) / 2, sy + 5, name(long)) + over(at(u, (v + b) / 2)[0] - (wide > 1 ? 13 : 9), at(u, (v + b) / 2)[1] + 3, name(wide)) + over(at((u + a) / 2, b)[0], at(u, b)[1] - 7, `${long === 3 ? 3 : ""}${RS}`);
+    }
+    return s + span(34, y0, 34, y0 + d, "") + text(44, y0 + d + 15, sym("δ", "s"), "start") + small(x0 + U / 2 + 30, y0 + H - 14, "metal");
+  },
+};
+
+export const GUIDED: Picture[] = [ladder, ends, swr, seen, decibels, race, coax, twin, strip, triangle, fading, skin, wire, edgeE, edgeB, slab, sideways, cutoff, pipe, mirror, pulled, news, jolt, pattern, net, link, stub, squares];
