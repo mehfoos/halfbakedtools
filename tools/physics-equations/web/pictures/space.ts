@@ -217,7 +217,7 @@ const transfer: Picture = {
       + text(234, 34, "speeds at burn 1", "start", "pp-small") + row(54, 1, vtp, sym("v", "i"), sym("v", "tp")) + text(234, 136, "speeds at burn 2", "start", "pp-small") + row(156, vta, vf, sym("v", "ta"), sym("v", "f"));
   },
 };
-export const TILT = { v1: 1.6, v2: 3.07, deg: 28.6 }; // km/s: about what a launch from Florida to a geostationary orbit needs
+export const TILT = { v1: 1.6, v2: 3.07, deg: 28.6 }; // km/s: example values; no record or source of the tool holds them
 const tilt: Picture = {
   entries: ["plane-change-delta-v", "pure-plane-change-delta-v"], title: "Turning a velocity costs a lot", w: 360, h: 172, still: 0,
   alt: "Two triangles of arrows. Left: a short arrow v1 and a longer arrow v2, 28.6 degrees apart, with the arrow delta v from the tip of the first to the tip of the second. Right: two equal arrows v, 60 degrees apart. The arrow between their tips is as long as they are.",
@@ -232,7 +232,7 @@ export const LAUNCH = { lat: 28.6, azimuth: [90, 45], tilt: [28.6, Math.acos(Mat
 const launch: Picture = {
   entries: ["launch-azimuth"], title: "Two launches from the same place", w: 360, h: 226, still: 0,
   alt: "A globe with its equator and a launch site north of it. Two rings go round the globe through that site. The one for a launch to the east is tilted by 28.6 degrees against the equator. The one for a launch to the north-east is tilted by 51.6 degrees.",
-  caption: "The launch site is at a latitude φ of 28.6°, like the one in Florida. Every orbit goes round the centre of Earth, so it must cross the equator. A launch to the east (A = 90°) gives the smallest tilt, 28.6°. A launch to the north-east (A = 45°) gives 51.6°. The direction is that of the flight when the spacecraft enters its orbit.",
+  caption: "The launch site is at a latitude φ of 28.6°, an example. Every orbit goes round the centre of Earth, so it must cross the equator. A launch to the east (A = 90°) gives the smallest tilt, 28.6°. A launch to the north-east (A = 45°) gives 51.6°. The direction is that of the flight when the spacecraft enters its orbit.",
   draw() {
     const cx = 128, cy = 113, R = 92, f = LAUNCH.lat * DEG, l = 25 * DEG, v = 12 * DEG, s: V3 = [Math.cos(f), 0, Math.sin(f)];
     const see = ([a, b, c]: V3, k = 1): { p: Pt; front: boolean } => ({ p: [cx + k * R * (-a * Math.sin(l) + b * Math.cos(l)), cy - k * R * (-a * Math.sin(v) * Math.cos(l) - b * Math.sin(v) * Math.sin(l) + c * Math.cos(v))], front: a * Math.cos(v) * Math.cos(l) + b * Math.cos(v) * Math.sin(l) + c * Math.sin(v) > 0 });

@@ -7,13 +7,14 @@ Pure mathematics is left out.
 ## Status and next (27 Dec 2026)
 
 - **Adjustable drawings, 26 Dec 2026** (owner, 25 Dec: a trial of ten, then on every equation they suit, right under the formula and above the calculator). 524 drawings with sliders on 586 equations, in 19 sets (`web/live/`); 237 of them move, and each has questions to guess first.
-  They share their values with the page's calculator. Of the other 1,090 equations, 990 have a still or moving drawing (`web/pictures/`) and 100 have none.
+  They share their values with the page's calculator. Of the other 1,090 equations, 991 have a still or moving drawing (`web/pictures/`) and 99 have none.
   Four sets (chemistry, the body, `transfer`, `further`: 115 drawings) had been read only by the model that made them; Claude Fable read them on 27 Dec 2026: 6 errors and about 90 smaller points, all corrected (`VERIFICATION.md`).
   **Next:** the owner's look at them on the live pages. (Still and moving drawings: next point.) Two gaps seen on the way: `oxygen-content` does not say at which temperature and pressure the volume of gas is counted;
   no check on a real phone, in Safari or Firefox, or with a screen reader.
 - **Review of the still and moving drawings, from 25 Dec 2026** (owner, 25 Dec: does each one help a reader, and where is one missing?). All 29 sets are read (the 784 drawings that existed on 25 Dec): 164 got a small correction, none had to be redrawn. 23 more pages show a drawing that already existed; six pages lost
   one that did not suit them. **New drawings, 27 Dec 2026:** each of the 345 equations without a drawing was looked at (Claude Fable): 23 took an existing one, 163 new drawings were made for 186 pages (Claude Opus), checked by a model that had not made them (Claude Fable: 106 passed, 57 were corrected, none held back) and are live. 20 that would have been marginal were left out, and for 84 equations no drawing helps.
-  **Next:** about 50 measured values in drawings that are in no record, to be looked up in the source books (`VERIFICATION.md`); a drawing of their own for `fixed-point-stability` and `halpin-tsai-efficiency`, which lost one that did not suit them; the owner's word on two points (`VERIFICATION.md`, "For the owner").
+  The 160 measured values in drawings that their own record does not hold were looked up in the tool and in five OpenStax books: 138 are there, 4 differ (one corrected, one now called an example, two explained), 18 were not found (`VERIFICATION.md`).
+  **Next:** the owner's word on two points (`VERIFICATION.md`, "For the owner"), and on the six values that are still in drawings without a source (a white dwarf's radius, Saturn's polar radius, the drift of eddies, and three more).
 - **Tables of measured values, 24 Dec 2026:** a "Tables" section (23 pages, 2,420 rows), 18 shapes as small calculators, and "Look up in a table…" in the calculators' list of common values.
   How they were made and checked: the methods page, `DECISIONS.md` and `VERIFICATION.md`. **Next:** an open source for the
   emissivity of building materials.
@@ -121,7 +122,7 @@ Pure mathematics is left out.
   (`empirical.ts`, 37 so far).
 - **Dimensions and drawings (owner, 22 Dec 2026, on a rendered preview):** each equation page has a Dimensions section, quantity pages
   list the quantities with the same dimensions, and the contents can be grouped by dimensions; all say that equal dimensions do not make
-  two quantities the same. 947 original drawings on the pages of 1,535 equations, 380 of them moving
+  two quantities the same. 948 original drawings on the pages of 1,536 equations, 381 of them moving
   (`pictures/`; the briefs and what the checks found are in `VERIFICATION.md`). Later batches of drawings in this style go live by
   themselves once their checks pass: 0 to 3 for each equation, usually 1, inspired by the sources but never copied.
 - **Checks:** each entry read against its source twice, the second time by an AI model that had not made the records, and compared
@@ -136,7 +137,7 @@ Pure mathematics is left out.
   and the chemistry, biology, astronomy, relativity, electromagnetism, optics, solids, statistical physics, fluids, nuclear, nonlinear, vibration and control sources. The OpenStax books are PDFs from openstax.org.
 - **Next steps:**
   0. Second sources for the 34 held entries; 18 of them are on living things. Most have been searched for twice.
-  1. Drawings: 141 equations have no still or moving drawing; they are plain definitions, variants, or have a graph or a drawing with sliders that
+  1. Drawings: 140 equations have no still or moving drawing; they are plain definitions, variants, or have a graph or a drawing with sliders that
      says it. Check a new one twice before it goes live: by its maker, and by a reader who did not make it.
   2. Gaps seen, none of them large: decay heat, spherical reactors and delayed neutrons one group at a time; the Dirac equation as an operator; instabilities, films and lubrication in fluids; shafts that whirl and unbalance;
      room modes; plates; viscoelastic materials; the plastic zone at a crack.

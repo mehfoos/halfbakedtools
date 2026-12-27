@@ -244,3 +244,14 @@ test("the drawings added for the body, machines, structures and analytical mecha
   near(mechanics.THERE.v(1.5), -mechanics.THERE.v(4.5)); near((mechanics.THERE.x(1.5 + 1e-4) - mechanics.THERE.x(1.5 - 1e-4)) / 2e-4, mechanics.THERE.v(1.5));
   for (const c of modern.COUNTED) near(c.rows.reduce((s, r) => s + r, 0), c.Z + c.N);
 });
+
+test("the drawing added on 27 December follows its equation of motion", () => {
+  // chaos, near a resting point: f(x) = x − x³, f′ = −2 at ±1 and 1 at 0; both dots obey ẋ = f(x) and end at 1
+  near(chaos.slopeAt(1), -2); near(chaos.slopeAt(-1), -2); near(chaos.slopeAt(0), 1);
+  for (const i of [0, 1]) {
+    const { x, at } = chaos.LET_GO[i]!; near(chaos.place(i, at), x); near(chaos.place(i, at + 30), 1, 1e-6);
+    for (const t of [at + 0.5, at + 1.5, at + 3]) near((chaos.place(i, t + 1e-5) - chaos.place(i, t - 1e-5)) / 2e-5, chaos.rate(chaos.place(i, t)), 1e-6);
+  }
+  // while the distance from 0 is small it grows as exp(f′t) with f′ = 1
+  near(chaos.place(0, chaos.LET_GO[0]!.at + 0.5) / chaos.LET_GO[0]!.x, Math.exp(0.5), 0.01);
+});

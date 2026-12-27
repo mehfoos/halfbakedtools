@@ -111,7 +111,7 @@ const bragg: Picture = {
 };
 
 /** Radiation length in cm from the formula, for three metals. */
-export const METALS = [{ name: "lead", Z: 82, A: 207.2, rho: 11.35 }, { name: "iron", Z: 26, A: 55.85, rho: 7.87 }, { name: "aluminium", Z: 13, A: 26.98, rho: 2.7 }];
+export const METALS = [{ name: "lead", Z: 82, A: 207.2, rho: 11.35 }, { name: "iron", Z: 26, A: 55.85, rho: 7.86 }, { name: "aluminium", Z: 13, A: 26.98, rho: 2.7 }];
 export const radiationLength = (m: { Z: number; A: number; rho: number }): number => (716 * m.A) / (m.Z * (m.Z + 1) * Math.log(287 / Math.sqrt(m.Z))) / m.rho;
 const braking: Picture = {
   entries: ["radiation-length-formula", "bremsstrahlung-energy-loss"], title: "The same loss in lead, iron and aluminium", w: 360, h: 226, still: 0,

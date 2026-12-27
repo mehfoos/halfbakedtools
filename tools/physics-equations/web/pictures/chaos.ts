@@ -637,4 +637,25 @@ const ripples: Picture = {
   },
 };
 
-export const CHAOS: Picture[] = [forks, portraits, hopf, vanDerPol, duffing, pendulums, lorenzTwins, rolls, cobweb, doubling, counting, kuramoto, solitons, street, adjust, hidden, rossbyWaves, pumping, inertial, crystal, whirls, packet, lobes, steadyOrNot, pushedBall, wingTips, skins, tilted, westernEdge, hotEnd, joints, trapped, healing, ripples];
+// Added 27 December 2026.
+export const rate = (x: number): number => x - x ** 3;
+export const slopeAt = (x: number): number => 1 - 3 * x * x; // f′
+/** Two places of release, and when: seconds in the drawing, which are also the units of t. */
+export const LET_GO = [{ x: 0.05, at: 0.4 }, { x: 1.3, at: 2.4 }];
+/** Exact: this is the growth of the swing ṙ = μr − r³ with μ = 1. */
+export const place = (i: number, t: number): number => swing(1, LET_GO[i]!.x, Math.max(0, t - LET_GO[i]!.at));
+const nearRest: Picture = {
+  entries: ["fixed-point-stability"], title: "Pushed a little: back again, or away", w: 360, h: 212, still: 2.75, loop: 7,
+  alt: "A curve of the rate of change against x crosses the axis at minus 1, 0 and 1. Arrows along the axis point towards the filled dots at minus 1 and 1, which are stable, and away from the open dot at 0, which is unstable. One moving dot runs from close to 0 to 1, and another returns to 1 from the right, with its distance eta marked.",
+  caption: "The curve is an example, f(x) = x − x³. Where it is above the axis x grows, and where it is below x shrinks; the arrows show this. Where the curve crosses the axis going down (f′ below 0), a small distance η from the resting point shrinks, so the point is stable. Where it crosses going up (f′ above 0), η grows and the system leaves. The brown dot is released at 0.05, the green one a little later at 1.3, and both end up at 1. The formula holds only while η is small.",
+  draw(t) {
+    const cy = 106, X = (x: number): number => 188 + 108 * x, at = (x: number): Pt => [X(x), cy - 66 * rate(x)], f = sym("f′"), [p, q] = [place(0, t), place(1, t)], L = X(q) - X(1), show = (o: number, s: string): string => `<g opacity="${Math.max(0, Math.min(1, o)).toFixed(2)}">${s}</g>`, seen = Math.min(t / 0.3, (7 - t) / 0.5);
+    const label = (x: number, r: number, y: number, anchor: string): string => text(X(x) + r, cy + y, `${slopeAt(x) < 0 ? "stable" : "unstable"}: ${f} = ${minus(slopeAt(x))}`, anchor);
+    // the axis and the curve leave a gap for the open dot
+    return arrow(20, 200, 20, 6, "pp-thin", 7) + text(13, 16, sym("ẋ"), "end") + line(20, cy, X(0) - 5, cy, "pp-thin") + arrow(X(0) + 5, cy, 354, cy, "pp-thin", 7) + text(350, cy + 18, sym("x")) + path(range(-1.4, -0.04, 60).map(at), "pp-a") + path(range(0.04, 1.4, 60).map(at), "pp-a") + text(X(0.62), cy - 42, `${sym("ẋ")} = ${sym("x")} − ${sym("x")}³`)
+      + [-1.28, -0.68, 0.68, 1.28].map((x) => { const d = 10 * Math.sign(rate(x)); return arrow(X(x) - d, cy, X(x) + d, cy, "pp-line", 9); }).join("") + dot(X(0), cy, 5, "pp-ring") + [-1, 1].map((x) => dot(X(x), cy, 5, "pp-a pp-full")).join("") + text(X(-1) - 8, cy + 20, "−1", "middle", "pp-small") + text(X(0) + 8, cy + 20, "0", "middle", "pp-small") + text(X(1) - 3, cy + 20, "1", "middle", "pp-small")
+      + label(-1, 0, 48, "middle") + label(0, 4, -14, "end") + label(1, 6, 48, "end") + show(Math.min(seen, (L - 6) / 4), L > 6 ? span(X(1), cy - 16, X(q), cy - 16, sym("η"), -1) : "") + show(seen, dot(X(q), cy, 5.5, "pp-c pp-full") + dot(X(p), cy, 5.5, "pp-b pp-full"));
+  },
+};
+
+export const CHAOS: Picture[] = [forks, portraits, hopf, vanDerPol, duffing, pendulums, lorenzTwins, rolls, cobweb, doubling, counting, kuramoto, solitons, street, adjust, hidden, rossbyWaves, pumping, inertial, crystal, whirls, packet, lobes, steadyOrNot, pushedBall, wingTips, skins, tilted, westernEdge, hotEnd, joints, trapped, healing, ripples, nearRest];

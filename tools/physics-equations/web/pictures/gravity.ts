@@ -75,7 +75,7 @@ export const SHIFTS = [{ name: "the Sun", M: 1, R: 695700 }, { name: "white dwar
 const lines: Picture = {
   entries: ["gravitational-redshift-star", "gravitational-redshift-weak"], title: "One dark line from three stars", w: 360, h: 226, still: 0,
   alt: "Four strips of a spectrum from 400 to 700 nanometres. A dark line sent out at 500 stays at 500 for the Sun and for a white dwarf. For a neutron star it arrives at 618. A dashed line shows where the short formula puts it, at 586.",
-  caption: "Atoms on each star make a dark line at 500 nm. From the Sun and the white dwarf it arrives so little shifted that you cannot see it here. The neutron star, 1.4 solar masses within a radius of 12 km, shifts it by 118 nm. The short formula GM/(Rc²) puts it at the dashed line, so it is good only for weak gravity. No star moves towards us or away.",
+  caption: "Atoms on each star make a dark line at 500 nm. From the Sun and the white dwarf it arrives so little shifted that you cannot see it here. The neutron star, here 1.4 solar masses within a radius of 12 km as an example, shifts it by 118 nm. The short formula GM/(Rc²) puts it at the dashed line, so it is good only for weak gravity. No star moves towards us or away.",
   draw() {
     const X = (nm: number): number => 100 + (nm - 400) * 0.64, row = (i: number): number => 16 + i * 46;
     let s = "";
