@@ -1,0 +1,78 @@
+/* Compare fabrics. Everything is inside .fabric. */
+.fabric h1 { margin-top: 0.3em; }
+.fabric h2:focus, .fabric .results:focus { outline: none; }
+.fabric .lede { max-width: 42rem; }
+.fabric [hidden] { display: none !important; }
+.fabric .refs { white-space: nowrap; font-size: 0.88em; }
+.fabric button, .fabric select { min-height: 44px; }
+
+.fabric .tabs { display: flex; gap: 6px; margin: 16px 0 18px; border-bottom: 2px solid var(--navy); }
+.fabric .tabs button { border-bottom: none; border-radius: 3px 3px 0 0; font-size: 1.05rem; }
+.fabric .tabs [aria-selected="true"] { background: var(--navy); color: #fff; }
+
+/* Find a fabric */
+.fabric .find { display: grid; gap: 18px 40px; }
+.fabric .find > * { min-width: 0; }
+@media (min-width: 860px) { .fabric .find { grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); align-items: start; } }
+.fabric .wishes h2, .fabric .answer h2 { margin-top: 0; }
+.fabric .buttons { display: flex; gap: 8px; margin: 0 0 6px; }
+.fabric legend { font-family: var(--serif); font-weight: 700; font-size: 1.12rem; color: var(--accent); padding: 0; margin: 14px 0 2px; }
+.fabric .wish { display: grid; grid-template-columns: minmax(0, 1fr) 9.6rem; gap: 10px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line-soft); font-family: var(--sans); line-height: 1.25; }
+.fabric .wish small { display: block; color: var(--muted); }
+.fabric .wish select { width: 100%; font-size: 1rem; }
+.fabric .tick { display: flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; font-family: var(--sans); line-height: 1.25; }
+.fabric .tick input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--navy); }
+
+.fabric .answer { background: var(--beige); padding: 18px 20px; }
+@media (max-width: 520px) { .fabric .answer { margin: 0 -16px; padding: 16px; } }
+.fabric .answer > p:last-child { margin-bottom: 0; }
+.fabric .fibres { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.fabric .fibre { background: #fff; border: 1px solid var(--line-soft); border-left: 5px solid var(--navy); border-radius: 3px; padding: 12px 14px; }
+.fabric section .fibre { border-left-color: var(--line); }
+.fabric .fibre h3 { margin: 0; font-size: 1.25rem; }
+.fabric .place { color: var(--accent); }
+.fabric .hint { margin: 2px 0 0; font-family: var(--sans); color: var(--muted); font-size: 0.92rem; }
+.fabric .reasons { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 5px 14px; font-family: var(--sans); line-height: 1.3; }
+.fabric .reasons li { display: flex; gap: 8px; align-items: baseline; }
+.fabric .badge { flex: none; width: 4.4rem; text-align: center; font-size: 0.8rem; font-weight: 700; line-height: 1.5; border: 1px solid var(--line); border-radius: 99px; background: #fff; color: var(--muted); }
+.fabric .badge.good { background: var(--navy); border-color: var(--navy); color: #fff; }
+.fabric .badge.poor { border-color: var(--bad); color: var(--bad); }
+.fabric .badge.mixed { background: var(--beige); color: var(--text); }
+.fabric .badge.none { border-style: dashed; }
+.fabric .fibre details { margin: 0; }
+.fabric .fibre summary { min-height: 44px; align-items: center; }
+.fabric .fibre summary::before { top: auto; }
+.fabric .fibre dl { margin: 0; }
+.fabric dt { font-weight: 700; }
+.fabric dd { margin: 0; }
+.fabric .fibre dd { margin-bottom: 0.6em; }
+.fabric .results section { margin-top: 26px; }
+.fabric .results section h2 { margin: 0 0 6px; }
+.fabric .remarks { margin: 0; padding-left: 1.2em; }
+.fabric .remarks li + li { margin-top: 0.4em; }
+
+/* Phone: jump from the wishes to the suggestions */
+.fabric .jump { display: none; }
+@media (max-width: 859px) {
+  .fabric .jump:not(.off, .none) { display: block; position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 16px; background: #fff; border-top: 1px solid var(--line); z-index: 5; }
+  .fabric .jump a { display: block; text-align: center; text-decoration: none; background: var(--navy); color: #fff; padding: 11px; }
+}
+
+/* Compare */
+.fabric .pick > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.6rem, 1fr)); gap: 0 12px; }
+.fabric .pick-note { min-height: 1.4em; margin: 0; color: var(--bad); font-weight: 700; }
+.fabric .tables > h2 { margin: 1em 0 0.2em; color: var(--accent); }
+.fabric .measure { border-top: 1px solid var(--line-soft); padding: 12px 0; display: grid; gap: 6px 32px; }
+.fabric .measure h3 { margin: 0; }
+.fabric .measure p { margin: 2px 0 0; color: var(--muted); }
+.fabric .measure dl { margin: 0; }
+.fabric .measure dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 10px; padding: 4px 0; }
+.fabric .bar { display: grid; grid-template-columns: minmax(0, 1fr) 6rem; gap: 8px; align-items: center; min-height: 1.5em; }
+.fabric .track { background: var(--beige-deep); height: 16px; }
+.fabric .track i { display: block; height: 100%; background: var(--navy); }
+.fabric .na { color: var(--muted); font-style: italic; }
+@media (min-width: 860px) {
+  .fabric .measure { grid-template-columns: 17rem minmax(0, 1fr); }
+  .fabric .measure dl.values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+  .fabric .measure dl.values > div { display: block; }
+}

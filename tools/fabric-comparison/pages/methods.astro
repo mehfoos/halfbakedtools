@@ -1,0 +1,107 @@
+---
+// Tables and wording come from the tool's own data at build time, so this page can't drift from what the tool says.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import "../web/fabric.css";
+import { FIBRES, MEASURES, TENACITY, WISHES, WORDS, measure, type Rating, nameOf, type FibreId } from "../web/data.ts";
+import { rank } from "../web/rank.ts";
+import { DEFAULT_COMPARE, MAX_COMPARE } from "../web/state.ts";
+const { cite } = referencesFor(references);
+const ratingOf = (id: string, f: FibreId) => { const r = WISHES.find((w) => w.id === id)!.rating(f); return r === null ? "NA" : WORDS[r as Rating]; };
+const range = ([a, b]: [number, number]) => `${a.toFixed(1)} to ${b.toFixed(1)}`;
+const example = rank({ skin: 1, odour: 2, washing: 3 });
+const breakdown = measure("breakdown").cells;
+---
+<ToolLayout slug="fabric-comparison" page="methods">
+  <div class="fabric">
+  <h1>Methods and sources</h1>
+  <p class="lede">Where each statement comes from, how the ranking works, and what it can't tell you.</p>
+
+  <h2>Inputs and defaults</h2>
+  <ul class="prose">
+    <li><strong>What matters to you:</strong> {WISHES.length} wishes, each starting at “Doesn't matter”. The other levels are “Nice to have”, “Important” and “Must have”.</li>
+    <li><strong>Compare:</strong> up to {MAX_COMPARE} fibres. It starts with {DEFAULT_COMPARE.map((f) => nameOf(f).toLowerCase()).join(", ")}, as one plant, one animal and one synthetic fibre.</li>
+  </ul>
+  <p>Your choices are kept in the page's address, so you can bookmark or share them.</p>
+
+  <h2>Data</h2>
+  <ul class="prose">
+    <li><strong>Care, wrinkling, rubbing and fire:</strong> a 1970 consumer guide by the US National Bureau of Standards, which rates each fibre in two bands, “good to excellent” and “fair to poor” <Fragment set:html={cite("nbs-1970")} />. We checked it against later university fact sheets <Fragment set:html={cite("uga-fibers", "osu-silk", "osu-rayon", "osu-lyocell")} />. The guide is from before lyocell, so lyocell rests on one fact sheet. For creasing and fire we also use figures from the first Australian paper <Fragment set:html={cite("naylor-csiro")} />, and for rubbing a 2012 textbook chapter <Fragment set:html={cite("ozdil-2012")} />.</li>
+    <li><strong>Moisture:</strong> the agreed allowances in Annex IX of Regulation 1007/2011, as kept in UK law <Fragment set:html={cite("eu-1007")} />.</li>
+    <li><strong>Strength when wet:</strong> worked out from a table by Cotton Incorporated, a cotton industry body <Fragment set:html={cite("cottoninc-2013")} />.</li>
+    <li><strong>Skin:</strong> a UK eczema charity and a dermatology site <Fragment set:html={cite("eczema-uk", "dermnet")} />, plus a review of studies on wool <Fragment set:html={cite("zallmann-2017")} />.</li>
+    <li><strong>Body odour:</strong> a 2023 review that reports a 2007 wear trial of cotton, wool and polyester <Fragment set:html={cite("chang-2023")} />, a 2018 trial of nylon and polyester <Fragment set:html={cite("abdulbari-2018")} />, and for viscose a 2024 lab test with artificial sweat <Fragment set:html={cite("mcqueen-2024")} />.</li>
+    <li><strong>Breaking down:</strong> two soil tests <Fragment set:html={cite("sular-2019", "skilbeck-2025")} /> <Fragment set:html={cite("arshad-2014")} /> and a compost test paid for by Australia's wool industry <Fragment set:html={cite("collie-2024")} />.</li>
+    <li><strong>Known concerns:</strong> the US Department of Labor's 2026 list <Fragment set:html={cite("dol-2026")} />, the Australian Veterinary Association <Fragment set:html={cite("ava-2026")} />, a US health agency <Fragment set:html={cite("atsdr-2025")} /> and the European Environment Agency <Fragment set:html={cite("eea-2021")} />. The US list names a country when there is “reason to believe” the problem exists there. It doesn't mean every farm or factory.</li>
+    <li><strong>Keeping water out:</strong> two papers by Australia's national science agency, one with how much moisture each fibre takes in and how well its surface sheds water <Fragment set:html={cite("naylor-csiro")} />, the other with how much it swells <Fragment set:html={cite("cookson-csiro")} />, and a 2026 test of wet knits <Fragment set:html={cite("abdolmaleki-2026")} />. The notes on waterproof fabrics come from a 1987 guide to finishes <Fragment set:html={cite("idaho-1987")} />, a review of membranes <Fragment set:html={cite("chang-2023b")} />, an outdoor shop <Fragment set:html={cite("rei-rainwear")} />, the maker of Gore-Tex <Fragment set:html={cite("gore-2026")} /> and the European Environment Agency <Fragment set:html={cite("eea-pfas-2024")} />.</li>
+    <li><strong>Warmth and breathability:</strong> two lab studies of knits <Fragment set:html={cite("cubric-2022", "momotaz-2025")} />, the guide <Fragment set:html={cite("nbs-1970")} />, a university fact sheet <Fragment set:html={cite("uga-fibers")} /> and the eczema charity <Fragment set:html={cite("eczema-uk")} />. That thickness matters most comes from a 1948 army report <Fragment set:html={cite("army-1948")} />.</li>
+    <li><strong>Weight:</strong> density, from a table in a 2020 paper that takes it from a textbook <Fragment set:html={cite("prata-2020")} />.</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <h3>From source to rating</h3>
+  <p>Each statement is rated Very good, Good, Mixed, Poor or Very poor for the wish it answers.</p>
+  <ul class="prose">
+    <li><strong>Keeping water out:</strong> no fibre is above Mixed, because no plain fibre keeps rain out. Mixed takes in little water (7% or less in damp air). Poor takes in a lot but has a surface that sheds light rain, which is only wool. Very poor takes in a lot and has no such surface.</li>
+    <li><strong>Warmth:</strong> Very good if it was the warmest for its thickness in both tests, Good if it beat cotton of about the same thickness. Poor if a source calls it cool, or if it kept in about half as much heat as cotton. Polyester did that too, but is Mixed because so much of it is sold as thick fleece and padding. Mixed otherwise.</li>
+    <li><strong>Breathability:</strong> Good if sweat vapour gets through (or a source calls it breathable) and the fibre takes sweat in. Mixed if the fibre takes in little. Poor if many people with eczema also find it causes overheating. Linen is Good on one source's word that it draws sweat away best.</li>
+    <li><strong>Weight:</strong> Good under 1.25 g/cm³, Poor at 1.5 or more, Mixed between.</li>
+    <li><strong>Moisture:</strong> Very good at 15% or more, Good at 8%, Poor at 3%, Very poor below that.</li>
+    <li><strong>Strength when wet:</strong> wet strength divided by dry strength, at each end of the printed ranges, using the worse end. Very good if nothing is lost, Good up to a quarter, Mixed up to 40%, Poor under half, Very poor at half or more. Cotton Incorporated's figures are in the table below.</li>
+    <li><strong>Breaking down:</strong> Very poor under 5%. Very good if most of it went, or as much as cotton in the same test. Good for the rest.</li>
+    <li><strong>Creasing:</strong> by how much it recovered in a crease test. Very good at 60% or more, Good from 40%, Very poor under 20%. Silk recovered 25% but is Mixed, because an older guide rates it good to excellent. Fibres not in that test follow the sources' words.</li>
+    <li><strong>Rubbing:</strong> the order in the textbook chapter, lowered for wool and acrylic because the 1970 guide rates them fair to poor.</li>
+    <li><strong>Two-band ratings</strong> in the 1970 guide are a starting point: “good to excellent” is Good or better and “fair to poor” is Poor or worse, unless a measured figure or a later source says otherwise.</li>
+    <li><strong>Mixed</strong> is also used when sources disagree, or when it depends on the type or finish.</li>
+    <li>The rest is our reading of the source's words, shown beside each rating so you can judge it yourself.</li>
+  </ul>
+  <details><summary>Every rating</summary><div class="details-body table-scroll"><table>
+    <thead><tr><th>Wish</th>{FIBRES.map((f) => <th>{f.name}</th>)}</tr></thead>
+    <tbody>{WISHES.map((w) => <tr><td><b>{w.label}</b></td>{FIBRES.map((f) => <td>{ratingOf(w.id, f.id)}</td>)}</tr>)}</tbody>
+  </table><p class="small">NA means no data, not zero.</p></div></details>
+  <details><summary>Strength dry and wet</summary><div class="details-body table-scroll"><table>
+    <thead><tr><th>Fibre</th><th>Dry (grams-force per denier)</th><th>Wet (grams-force per denier)</th><th>What we say</th></tr></thead>
+    <tbody>{FIBRES.filter((f) => TENACITY[f.id]).map((f) => <tr><td><b>{f.name}</b></td><td>{range(TENACITY[f.id]!.dry)}</td><td>{range(TENACITY[f.id]!.wet)}</td><td>{measure("wet").cells[f.id]!.text}</td></tr>)}</tbody>
+  </table></div></details>
+  <h3>From ratings to an order</h3>
+  <ol class="prose">
+    <li>Very good is +2, Good +1, Mixed 0, Poor −1 and Very poor −2. Each is multiplied by how much it matters: 1 for “Nice to have”, 2 for “Important”, 3 for “Must have”.</li>
+    <li>A fibre rated Poor or Very poor on a “Must have” is ruled out.</li>
+    <li>A fibre with no data on a “Must have”, or on more than half of the total weight, isn't placed. It goes in a list of its own.</li>
+    <li>The rest are ordered by points. If fibres have equal points and one source measured them all for something you chose, the figure decides, starting with what matters most to you. This covers water taken in (a gap of 3 percentage points or more), moisture (2 or more) and creasing (5 or more). What still ties shares a place, with the most data listed first, then by name.</li>
+    <li>Missing data adds no points and takes none away, so in the order it has the same effect as Mixed.</li>
+  </ol>
+  <p>This rule is our own. It's a simple way to sort, not a scientific score.</p>
+  <p><strong>Worked example:</strong> sensitive skin “Nice to have” (1), body odour “Important” (2) and machine washing “Must have” (3). Cotton is Very good, Good and Good: 2 + 2 + 3 = 7. Linen is Good on skin and Very good on washing, with no odour data: 1 + 6 = 7, known on 4 of 6, so it shares first place. Polyester gets −1 − 4 + 6 = 1. {example.ruledOut.map((r) => nameOf(r.fibre)).join(", ")} are ruled out because they are Poor or Very poor for machine washing. The full order is {example.ranked.map((r) => `${nameOf(r.fibre)} (${String(r.points).replace("-", "−")})`).join(", ")}.</p>
+
+  <h2>Missing data, assumptions and exclusions</h2>
+  <ul class="prose">
+    <li>Where we found no source, the tool says “No data found”. It never fills a gap from a similar fibre and never counts it as Poor.</li>
+    <li>Viscose on skin is about bamboo viscose, because that is what the charity describes.</li>
+    <li>The wool odour, skin and compost sources describe wool in general or merino, not every breed.</li>
+    <li><strong>Left out because they depend heavily on where and how it is made:</strong> carbon footprint, water use, how much fibre each sheds, and how many years a garment lasts.</li>
+    <li>In the warmth tests the knits differed in thickness, so small differences between fibres mean little. The viscose tested was modal and bamboo viscose, not the ordinary kind.</li>
+    <li><strong>Recycling</strong> isn't covered. What happens depends on where you live, and it changes.</li>
+    <li>Modal, hemp, bamboo linen and elastane aren't separate choices.</li>
+  </ul>
+
+  <h2>What has been checked</h2>
+  <p>On 26 and 27 December 2026 Claude, an AI, read the sources and compared each statement with them. The log is in the tool's <a href="https://github.com/mehfoos/halfbakedtools/blob/main/tools/fabric-comparison/VERIFICATION.md">verification file</a>.</p>
+  <p>We also test the ratings against sources we didn't use to set them: 58 statements such as “polyester takes in less water than wool”, and eight tests of the order, such as what comes first for a rain jacket. An earlier draft failed 12 of the first 65, which led to a rework on 27 December 2026. All 66 now pass. They cover 11 of the {WISHES.length} wishes. We found no spare source for sensitive skin, odour or breaking down, and whether a fibre is plastic or comes from an animal needs no such test.</p>
+  <Caveat kind="unverified">Eleven sources were read only through an automated page reader, not page by page: the soil and compost tests, the silk care sheet, the 1987 guide to finishes, the 1948 army report, the outdoor shop, Gore and PFAS pages, the 2012 chapter on rubbing, the second soil test and the 2026 knit test. For wool on skin and nylon odour, only the abstracts were read. No textile expert has reviewed this tool.</Caveat>
+
+  <h2>Limitations</h2>
+  <ul class="prose">
+    <li>This compares fibres. How a garment is spun, woven, finished and sewn can matter more.</li>
+    <li>Some sources are old, and several come from the cotton or wool industries.</li>
+    <li>The odour trials were small.</li>
+    <li>Follow the garment's own care label over this page.</li>
+    <li>This isn't medical advice. If clothing irritates your skin, ask a pharmacist or doctor.</li>
+  </ul>
+
+  <h2>Changes</h2>
+  <ul class="prose small"><li><strong>27 December 2026:</strong> first version.</li></ul>
+  </div>
+</ToolLayout>

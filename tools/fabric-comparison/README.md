@@ -1,0 +1,26 @@
+# Compare fabrics
+
+Someone says what matters to them and gets nine fibres in order of fit, with reasons, or puts up to three side by side.
+
+## Status and next steps
+
+- **Status:** live since 27 December 2026, as an early version.
+- **Owner's copies:** three saved; the rest are marked `pending` in `references.json` and to be saved through Chrome.
+- **To re-read page by page:** the eleven sources `VERIFICATION.md` marks "automated reader only".
+- **Gaps worth filling if a good source turns up:** odour for linen, silk, lyocell and acrylic; fire
+  for lyocell; breaking down for silk; warmth for silk; weight for lyocell; acrylic on sensitive skin.
+
+## Files
+
+- `tool.json`: name, summary, tagline, order, topic, status label and pages
+- `pages/index.astro`: the tool. `pages/methods.astro`: the method, with its tables built from the data
+- `web/data.ts`: every statement about a fibre, its references and rating, remarks on how the cloth is made, the waterproofing notes and the notes on blends
+- `web/rank.ts`: puts the fibres in order (pure). `web/state.ts`: the page address. `web/main.ts`: the page
+- `web/checks.test.ts`: ratings tested against sources not used to set them. `web/*.test.ts`: other tests. `web/fabric.css`: styles, all inside `.fabric`
+- `references.json`, `VERIFICATION.md`, `DECISIONS.md`
+
+## Changing it
+
+- A fibre a source doesn't cover gets no entry, and a test lists the gaps. Never fill one from a similar fibre.
+- `Mixed` (0) is for sources that disagree, or an answer that depends on the type or finish.
+- Known concerns are never rated and never affect the order.

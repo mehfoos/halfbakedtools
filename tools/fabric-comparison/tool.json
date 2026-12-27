@@ -1,0 +1,14 @@
+{
+  "slug": "fabric-comparison",
+  "name": "Compare fabrics",
+  "summary": "Say what matters to you and get nine fibres in order of how well they fit, or compare up to three side by side: skin, body odour, washing, drying, wear, fire, where they come from and what happens to them afterwards. Under development.",
+  "tagline": "Under development: find the fabric that suits what you care about.",
+  "order": 1,
+  "topic": "Everyday choices",
+  "status": "alpha",
+  "added": "2026-12-27",
+  "pages": [
+    { "page": "index", "label": "Tool" },
+    { "page": "methods", "label": "Methods and sources" }
+  ]
+}

@@ -1,0 +1,583 @@
+{
+  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\".",
+  "sources": [
+    {
+      "id": "naylor-csiro",
+      "pre": "G. Naylor, CSIRO Textile and Fibre Technology,",
+      "title": "The wool fibre and its applications",
+      "style": "italic",
+      "post": "Lecture notes, not dated. Tables 1, 2, 3 and 7.",
+      "url": "https://www.woolwise.com/wp-content/uploads/2017/05/02.2-The-Wool-Fibre-and-its-Applications-Notes.pdf",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Water taken in, water-shedding, creasing and fire, compared across fibres. From the wool industry's teaching site",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "naylor_wool-fibre-and-applications.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cookson-csiro",
+      "pre": "P. Cookson, CSIRO Textile and Fibre Technology,",
+      "title": "Natural fibre blends of cotton and wool",
+      "style": "quoted",
+      "post": "Conference paper, pp. 559–568, not dated. Table 1.",
+      "url": "https://www.insidecotton.com/sites/default/files/article-files/img-302114450.pdf",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "How much each fibre swells in water",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "cookson_cotton-wool-blends.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nbs-1970",
+      "pre": "J. Blandford, US National Bureau of Standards,",
+      "title": "Fibers and Fabrics",
+      "style": "italic",
+      "post": "NBS Consumer Information Series 1, 1970.",
+      "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/CIS/nbscis1.pdf",
+      "licence": "US government work, no copyright notice found",
+      "usedFor": "Washing, drying, ironing, wrinkling, rubbing, fire, water, warmth, blends",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "nbs_cis1-fibers-and-fabrics-1970.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "abdolmaleki-2026",
+      "pre": "S. Abdolmaleki, R. Laing, and C. A. Wilson,",
+      "title": "Moisture redistribution in multiple layers on ‘skin’: Identification of critical fabric properties",
+      "style": "quoted",
+      "post": "<i>Textiles</i>, vol. 6, no. 3, art. 113, 2026, doi: 10.3390/textiles6030113.",
+      "url": "https://www.mdpi.com/2673-7248/6/3/113",
+      "licence": "CC BY 4.0",
+      "usedFor": "Water held by wet wool and nylon knits",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "abdolmaleki2026_moisture-layers.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "eu-1007",
+      "pre": "European Parliament and Council,",
+      "title": "Regulation (EU) No 1007/2011 on textile fibre names, Annex IX: Agreed allowances",
+      "style": "italic",
+      "post": "As kept in UK law, legislation.gov.uk.",
+      "url": "https://www.legislation.gov.uk/eur/2011/1007/annex/IX",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Moisture held by each fibre",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "uk-legislation_1007-2011-annex-ix.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "idaho-1987",
+      "pre": "E. Porter,",
+      "title": "Fabric finishes",
+      "style": "italic",
+      "post": "University of Idaho Cooperative Extension Service, Bulletin no. 661, 1987.",
+      "url": "https://objects.lib.uidaho.edu/uiext/uiext22856.pdf",
+      "licence": "No copyright notice found; facts restated in our own words",
+      "usedFor": "Waterproof, water repellent and water resistant",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "uidaho_fabric-finishes-bul661.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "rei-rainwear",
+      "pre": "REI Co-op,",
+      "title": "How does waterproof rain gear work?",
+      "style": "quoted",
+      "post": "Expert advice.",
+      "url": "https://www.rei.com/learn/expert-advice/rainwear-how-it-works.html",
+      "licence": "Copyright REI; facts restated in our own words",
+      "usedFor": "How membranes and outer finishes work",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "rei_rainwear-how-it-works.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "chang-2023b",
+      "pre": "Y. Chang and F. Liu,",
+      "title": "Review of waterproof breathable membranes: Preparation, performance and applications in the textile field",
+      "style": "quoted",
+      "post": "<i>Materials</i>, vol. 16, no. 15, art. 5339, 2023, doi: 10.3390/ma16155339.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10419557/",
+      "licence": "CC BY 4.0",
+      "usedFor": "What Gore-Tex is and how membranes are joined to fabric",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "chang2023_waterproof-membranes.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "gore-2026",
+      "pre": "W. L. Gore &amp; Associates,",
+      "title": "Fabrics sustainability report, January 2025 to March 2026",
+      "style": "italic",
+      "post": "2026.",
+      "url": "https://www.gore.com/sites/default/files/2026-10/gore-fabrics-sustainability-report-2025.pdf",
+      "licence": "Copyright W. L. Gore; facts restated in our own words",
+      "usedFor": "Polyester in Gore-Tex fabrics, and what Gore says about PFAS",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "gore_fabrics-sustainability-report-2025.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "eea-pfas-2024",
+      "pre": "European Environment Agency,",
+      "title": "PFAS in textiles in Europe's circular economy",
+      "style": "italic",
+      "post": "Briefing no. 11/2024, Sep. 17, 2024.",
+      "url": "https://www.eea.europa.eu/en/analysis/publications/pfas-in-textiles-in-europes-circular-economy",
+      "licence": "EEA reuse policy: free to reuse with acknowledgement",
+      "usedFor": "PFAS in clothing, and alternatives",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "eea_pfas-in-textiles-2024.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "army-1948",
+      "pre": "G. Winston and S. Backer,",
+      "title": "Measurement of the thermal transmission of textile fabrics",
+      "style": "italic",
+      "post": "Textile Series Report no. 39, US Army Office of the Quartermaster General, Jun. 1948.",
+      "url": "https://apps.dtic.mil/sti/pdfs/ADA955736.pdf",
+      "licence": "US government work, approved for public release",
+      "usedFor": "Warmth and thickness",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "usarmy_textile-series-39.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cubric-2022",
+      "pre": "I. Salopek Čubrić, V. M. Potočić Matković, Ž. Pavlović, and A. Pavko Čuden,",
+      "title": "Material and structural functionalization of knitted fabrics for sportswear",
+      "style": "quoted",
+      "post": "<i>Materials</i>, vol. 15, no. 9, art. 3306, 2022, doi: 10.3390/ma15093306.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9104909/",
+      "licence": "CC BY 4.0",
+      "usedFor": "Warmth and sweat vapour through knits of cotton, wool, acrylic and nylon",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "cubric2022_knitted-sportswear.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "uga-fibers",
+      "pre": "University of Georgia Extension,",
+      "title": "Understand your fibers",
+      "style": "quoted",
+      "post": "Textiles.",
+      "url": "https://site.extension.uga.edu/textiles/textile-basics/understand-your-fibers/",
+      "licence": "Copyright University of Georgia; facts restated in our own words",
+      "usedFor": "Second source for care, wrinkling, rubbing and fire",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "uga_understand-your-fibers.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "momotaz-2025",
+      "pre": "F. Momotaz, R. Eike, R. Li, and G. Song,",
+      "title": "Comparative analysis of thermal comfort and antimicrobial properties of base fabrics for smart socks as personal protective equipment (PPE)",
+      "style": "quoted",
+      "post": "<i>Materials</i>, vol. 18, no. 3, art. 572, 2025, doi: 10.3390/ma18030572.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11818340/",
+      "licence": "CC BY 4.0",
+      "usedFor": "Warmth, sweat vapour and air through sock fabrics",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "momotaz2025_sock-fabrics.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "eczema-uk",
+      "pre": "Eczema UK (National Eczema Society),",
+      "title": "Clothing and eczema",
+      "style": "quoted",
+      "post": "Web page.",
+      "url": "https://www.eczema.org.uk/support/clothing-and-eczema",
+      "licence": "Copyright Eczema UK; facts restated in our own words",
+      "usedFor": "Which fabrics suit people with eczema",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "eczemauk_clothing-and-eczema.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "prata-2020",
+      "pre": "J. C. Prata <i>et al.</i>,",
+      "title": "An easy method for processing and identification of natural and synthetic microfibers and microplastics in indoor and outdoor air",
+      "style": "quoted",
+      "post": "<i>MethodsX</i>, vol. 7, 2020, doi: 10.1016/j.mex.2019.11.032. Table 1.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6931130/",
+      "licence": "CC BY 4.0",
+      "usedFor": "Density of each fibre, from Morton and Hearle's textbook",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "prata2020_fibre-density.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "dermnet",
+      "pre": "V. Ngan,",
+      "title": "Textile contact dermatitis",
+      "style": "quoted",
+      "post": "DermNet.",
+      "url": "https://dermnetnz.org/topics/textile-contact-dermatitis",
+      "licence": "Copyright DermNet; facts restated in our own words",
+      "usedFor": "How often fibres cause allergy, and cotton and linen as suggested fabrics",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "dermnet_textile-contact-dermatitis.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "zallmann-2017",
+      "pre": "M. Zallmann <i>et al.</i>,",
+      "title": "Debunking the myth of wool allergy: Reviewing the evidence for immune and non-immune cutaneous reactions",
+      "style": "quoted",
+      "post": "<i>Acta Dermato-Venereologica</i>, vol. 97, no. 8, pp. 906–915, 2017, doi: 10.2340/00015555-2655. Abstract.",
+      "url": "https://medicaljournalssweden.se/actadv/article/view/5152",
+      "licence": "CC BY-NC 4.0",
+      "usedFor": "Coarse and fine wool on skin (only the abstract was read)",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "zallmann2017_wool-allergy-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "chang-2023",
+      "pre": "Y. Chang and X. Wang,",
+      "title": "Sweat and odor in sportswear – A review",
+      "style": "quoted",
+      "post": "<i>iScience</i>, vol. 26, no. 7, art. 107067, 2023, doi: 10.1016/j.isci.2023.107067.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10391722/",
+      "licence": "CC BY 4.0",
+      "usedFor": "Body odour on cotton, wool and polyester, reporting a 2007 wear trial, and wool in polyester blends",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "chang2023_sweat-and-odor.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mcqueen-2024",
+      "pre": "R. H. McQueen, G. T. Eyres, and R. M. Laing,",
+      "title": "Textile sorption and release of odorous volatile organic compounds from a synthetic sweat solution",
+      "style": "quoted",
+      "post": "<i>Textile Research Journal</i>, vol. 94, no. 21–22, pp. 2392–2405, 2024, doi: 10.1177/00405175241249462.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11560477/",
+      "licence": "CC BY-NC 4.0",
+      "usedFor": "Smelly chemicals given off by viscose",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "mcqueen2024_odorous-compounds.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "abdulbari-2018",
+      "pre": "M. M. Abdul-Bari, R. H. McQueen, H. Nguyen, W. V. Wismer, A. P. de la Mata, and J. J. Harynuk,",
+      "title": "Synthetic clothing and the problem with odor: Comparison of nylon and polyester fabrics",
+      "style": "quoted",
+      "post": "<i>Clothing and Textiles Research Journal</i>, vol. 36, no. 4, pp. 251–266, 2018, doi: 10.1177/0887302X18772099. University of Alberta repository record.",
+      "url": "https://ualberta.scholaris.ca/items/0947ec4f-b4f2-4227-9579-c37c155feb0a",
+      "licence": "CC BY-NC 4.0",
+      "usedFor": "Body odour on nylon",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "abdulbari2018_nylon-polyester-odor.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "osu-silk",
+      "pre": "N. Pitts and J. K. Wessel,",
+      "title": "Silk fabric care",
+      "style": "quoted",
+      "post": "Ohio State University Extension fact sheet HYG-5500-86. Copy on Apparel Search.",
+      "url": "https://www.apparelsearch.com/education/ohio_state_clothing_education/silk_fabric_care.htm",
+      "licence": "Copyright Ohio State University; facts restated in our own words",
+      "usedFor": "Washing and drying silk",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "osu_silk-care-hyg-5500.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "osu-rayon",
+      "pre": "J. A. Smith,",
+      "title": "Rayon: The multi-faceted fiber",
+      "style": "quoted",
+      "post": "Ohio State University Extension fact sheet HYG-5538-02. Copy on Apparel Search.",
+      "url": "https://www.apparelsearch.com/education/ohio_state_clothing_education/rayon_multi-faceted_fiber.htm",
+      "licence": "Copyright Ohio State University; facts restated in our own words",
+      "usedFor": "Washing, drying and wear of viscose",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "osu_rayon-hyg-5538.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "osu-lyocell",
+      "pre": "J. A. Smith,",
+      "title": "Lyocell: One fiber, many faces",
+      "style": "quoted",
+      "post": "Ohio State University Extension fact sheet HYG-5572-99. Copy on Apparel Search.",
+      "url": "https://www.apparelsearch.com/education/ohio_state_clothing_education/lyocell_fiber_many_faces.htm",
+      "licence": "Copyright Ohio State University; facts restated in our own words",
+      "usedFor": "Washing, drying, ironing, wrinkling and strength of lyocell",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "osu_lyocell-hyg-5572.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ozdil-2012",
+      "pre": "N. Özdil, G. Özçelik Kayseri, and G. Süpüren Mengüç,",
+      "title": "Analysis of abrasion characteristics in textiles",
+      "style": "quoted",
+      "post": "in <i>Abrasion Resistance of Materials</i>, IntechOpen, 2012.",
+      "url": "https://cdn.intechopen.com/pdfs/31704/InTech-Analysis_of_abrasion_characteristics_in_textiles.pdf",
+      "licence": "CC BY 3.0",
+      "usedFor": "Which fibres stand up to rubbing best",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "ozdil2012_abrasion-textiles.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cottoninc-2013",
+      "pre": "Cotton Incorporated,",
+      "title": "Fibers booklet: Appendix, comparison of fiber properties",
+      "style": "italic",
+      "post": "p. 19, 2013.",
+      "url": "https://cottonworks.com/wp-content/uploads/2017/11/Fibers_Booklet_edited-1.pdf",
+      "licence": "© 2013 Cotton Incorporated, all rights reserved; only figures used",
+      "usedFor": "Strength of each fibre dry and wet",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "cottoninc_fibers-booklet-2013.pdf",
+          "sha256": "86950c7f7641eec882769049ae96cf5d70e1c89901c2e436615cc17c167eadd6"
+        }
+      ]
+    },
+    {
+      "id": "eea-2021",
+      "pre": "European Environment Agency,",
+      "title": "Plastic in textiles: towards a circular economy for synthetic textiles in Europe",
+      "style": "italic",
+      "post": "Briefing, Jan. 29, 2021.",
+      "url": "https://www.eea.europa.eu/en/analysis/publications/plastic-in-textiles-towards-a-circular-economy-for-synthetic-textiles-in-europe",
+      "licence": "EEA reuse policy: free to reuse with acknowledgement",
+      "usedFor": "Synthetic fibres as plastics from oil and gas, and microplastics",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "eea_plastic-in-textiles-2021.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "sular-2019",
+      "pre": "V. Sülar and G. Devrim,",
+      "title": "Biodegradation behaviour of different textile fibres: Visual, morphological, structural properties and soil analyses",
+      "style": "quoted",
+      "post": "<i>Fibres &amp; Textiles in Eastern Europe</i>, vol. 27, no. 1(133), pp. 100–111, 2019, doi: 10.5604/01.3001.0012.7751.",
+      "url": "https://yadda.icm.edu.pl/baztech/element/bwmeta1.element.baztech-e6cca53e-71ac-4685-836e-8ac6ebf4e588/c/14_biodegradation_behaviour_of_different_textile_fibres_visual__fibres_2019_1.pdf",
+      "licence": "Free to read; licence not stated",
+      "usedFor": "Weight lost in soil (cotton, viscose, lyocell, polyester, acrylic)",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "sular2019_biodegradation-textile-fibres.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "skilbeck-2025",
+      "pre": "O. J. Skilbeck, R. S. Blackburn, and P. Kay,",
+      "title": "A review on the biodegradation of textiles in the environment",
+      "style": "quoted",
+      "post": "<i>Environmental Toxicology and Chemistry</i>, art. vgaf229, 2025, doi: 10.1093/etojnl/vgaf229.",
+      "url": "https://academic.oup.com/etc/advance-article/doi/10.1093/etojnl/vgaf229/8254428",
+      "licence": "CC BY",
+      "usedFor": "Second source for the weight lost in soil",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "skilbeck2025_biodegradation-review.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "arshad-2014",
+      "pre": "K. Arshad, M. Skrifvars, V. Vivod, J. Volmajer Valh, and B. Vončina,",
+      "title": "Biodegradation of natural textile materials in soil",
+      "style": "quoted",
+      "post": "<i>Tekstilec</i>, vol. 57, no. 2, pp. 118–132, 2014.",
+      "url": "https://www.tekstilec.si/wp-content/uploads/2014/06/118-132_Biodegradation-of-Natural-Textile-Materials-in-Soil.pdf",
+      "licence": "Free to read; licence not stated",
+      "usedFor": "Weight linen lost in soil",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "arshad2014_biodegradation-soil.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "collie-2024",
+      "pre": "S. Collie, P. Brorens, M. Hassan, and I. Fowler,",
+      "title": "Biodegradation behavior of wool and other textile fibers in aerobic composting conditions",
+      "style": "quoted",
+      "post": "<i>International Journal of Environmental Science and Technology</i>, 2024, doi: 10.1007/s13762-024-05802-6. Paid for by Australian Wool Innovation.",
+      "url": "https://ualresearchonline.arts.ac.uk/id/eprint/21962/2/s13762-024-05802-6.cleaned.pdf",
+      "licence": "CC BY 4.0",
+      "usedFor": "Wool and nylon in compost",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "collie2024_wool-composting.pdf",
+          "sha256": "f03d3dfac227692a06975803ffc1471e03b29389c3db1589b992eb7559319c12"
+        }
+      ]
+    },
+    {
+      "id": "dol-2026",
+      "pre": "US Department of Labor,",
+      "title": "List of goods produced by child labor or forced labor",
+      "style": "italic",
+      "post": "2026 edition.",
+      "url": "https://www.dol.gov/agencies/ilab/reports/child-labor/list-of-goods-print",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Cotton and silk labour concerns",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "usdol_list-of-goods-2026.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "ava-2026",
+      "pre": "Australian Veterinary Association,",
+      "title": "Mulesing",
+      "style": "quoted",
+      "post": "Policy, ratified Jul. 16, 2026.",
+      "url": "https://www.ava.com.au/policy/mulesing",
+      "licence": "Copyright AVA; facts restated in our own words",
+      "usedFor": "What mulesing is and how common it is",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "ava_mulesing-policy-2026.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "atsdr-2025",
+      "pre": "Agency for Toxic Substances and Disease Registry,",
+      "title": "ToxGuide for carbon disulfide",
+      "style": "italic",
+      "post": "Jul. 2025.",
+      "url": "https://www.atsdr.cdc.gov/toxguides/toxguide-82.pdf",
+      "licence": "US government work, free to reuse",
+      "usedFor": "Harm to workers from carbon disulfide",
+      "accessed": "2026-12-26",
+      "ownerCopy": [
+        {
+          "file": "atsdr_toxguide-carbon-disulfide.pdf",
+          "sha256": "d48e3b9bae90df5b73bf69c59019e7f269ece31c1458c4d8cdb9296730fa4ff4"
+        }
+      ]
+    }
+  ]
+}
