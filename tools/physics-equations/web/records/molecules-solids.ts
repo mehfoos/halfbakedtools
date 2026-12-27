@@ -39,7 +39,7 @@ export const MOLECULES_SOLIDS: Entry[] = [
     constants: [],
     assumptions: ["The bond is ionic: an electron has moved from one atom to the other.", "The ions are at their equilibrium separation, where the total energy is lowest."],
     from: [{ id: "electric-potential-energy", how: "The energy of the attraction is that of two elementary charges of opposite sign at the equilibrium separation r₀: −ke²/r₀." }],
-    derivation: "The energy needed to separate the unit into its ions, the dissociation energy, is the same amount with the opposite sign: U_diss = −U_form (the source's equation 9.3). For table salt, NaCl, removing the electron from sodium takes 5.14 eV and chlorine gives back 3.62 eV, so the transfer costs 1.52 eV.",
+    derivation: "The energy needed to separate the unit into neutral atoms, the dissociation energy, is the same amount with the opposite sign: U_diss = −U_form (the source's equation 9.3). For table salt, NaCl, removing the electron from sodium takes 5.14 eV and chlorine gives back 3.62 eV, so the transfer costs 1.52 eV.",
     example: {
       title: "Energy of one unit of table salt, NaCl", where: "Section 9.1, worked example \"The Energy of Salt\"",
       given: { E_transfer: [1.52, "eV"], U_coul: [-6.10, "eV"], U_ex: [0.32, "eV"] }, find: "U_form", answer: [-4.26, "eV"], sig: 3,
