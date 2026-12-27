@@ -18,17 +18,16 @@ Finds the probability calculation that fits a question, does it, and says what i
   done by three separately written programs (1,233 reference answers) with no mismatch; 852 page states opened at phone
   and laptop widths; both rounds had an independent review by a separate session, which found no wrong number
   (`VERIFICATION.md`).
-- Owner's copies: the first seven sources are filed (15 files). The 14 sources added in round 2, and 12 more pages of
-  Siegrist and the NIST handbook, are `pending` in `references.json` until they are saved through the owner's Chrome.
+- Owner's copies: every source is filed (41 files), saved through the owner's Chrome on 25 and 27 Dec 2026. Only the two
+  textbook zips stay `pending` in `references.json`, because no checksum was taken of them (`VERIFICATION.md`).
 - **Next:**
-  1. Save the owner's copies of the round-2 sources (under way in a separate session).
-  2. The owner has not yet seen the stricter rule for two counts over time on a page; it was described to them.
-  3. Not yet tested: a screen reader, a real phone, browsers other than Chrome.
-  4. For the owner to decide: whether the both-directions figure in "Could it just be luck?" should follow another
+  1. The owner has not yet seen the stricter rule for two counts over time on a page; it was described to them.
+  2. Not yet tested: a screen reader, a real phone, browsers other than Chrome.
+  3. For the owner to decide: whether the both-directions figure in "Could it just be luck?" should follow another
      convention; whether a starting view should stay "earlier results added to the flat start" or become a curve that
      averages exactly the rate typed (both in `DECISIONS.md`); that one source (BDA3) is an electronic edition "for
      non-commercial purposes only", which is read and cited but not copied.
-  5. Left for later rounds: finder routes to the questions that work backwards in "Could it just be luck?", "How many
+  4. Left for later rounds: finder routes to the questions that work backwards in "Could it just be luck?", "How many
      in a period", "Drawing without putting back" and streaks (they are on each calculator's page); typing a chance as
      "3 in 1,000"; naming what a "try" is; a rough estimate builder (adding
      up guessed parts); combining measurements. The finder says the last two are not built.

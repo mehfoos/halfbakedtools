@@ -1,5 +1,5 @@
 {
-  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". Every entry was read on the date in 'accessed'; what was read in each, section by section, is in VERIFICATION.md. The pages were read from a cloud session; the owner's copies were saved through the owner's Chrome the same day. The two textbook zips are filed but stay 'pending' because no checksum was taken of the saved files (VERIFICATION.md). Round 2 (25 Dec 2026): entries from 'mit-1805-odds' on, and the added sections of Siegrist and the NIST handbook, were read the same day; their owner's copies are still to be saved ('pending').",
+  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". Every entry was read on the date in 'accessed'; what was read in each, section by section, is in VERIFICATION.md. The pages were read from a cloud session; the owner's copies were saved through the owner's Chrome the same day. The two textbook zips are filed but stay 'pending' because no checksum was taken of the saved files (VERIFICATION.md). Round 2 (25 Dec 2026): entries from 'mit-1805-odds' on, and the added sections of Siegrist and the NIST handbook, were read the same day; their owner's copies were saved through the owner's Chrome on 27 Dec 2026.",
   "sources": [
     {
       "id": "openintro",
@@ -93,35 +93,35 @@
         },
         {
           "file": "libretexts_siegrist-2-4-conditional-probability.html",
-          "pending": true
+          "sha256": "fecd08144cf3f4b714fadda49e8cb0cb4cc44f57d1a3318f5e2b229c3094da31"
         },
         {
           "file": "libretexts_siegrist-2-5-independence.html",
-          "pending": true
+          "sha256": "60052db99ab99edaefce83070f272dfa5428166779dc2099fcbb1569a2977659"
         },
         {
           "file": "libretexts_siegrist-3-7-transformations-of-random-variables.html",
-          "pending": true
+          "sha256": "dbef149c0bf5dd244ccb460736cf88a9f53b4c8201fc2ac8a63bdc1ee9c7c084"
         },
         {
           "file": "libretexts_siegrist-5-6-the-normal-distribution.html",
-          "pending": true
+          "sha256": "f7f76d03a320a77981f5800e934c046fb630caefd773fd27376a65cea5538c0c"
         },
         {
           "file": "libretexts_siegrist-5-17-the-beta-distribution.html",
-          "pending": true
+          "sha256": "cf6aa3a3372121b4562dd2434daf5cbca7d4dba36cada661a320868824f3c941"
         },
         {
           "file": "libretexts_siegrist-9-3-tests-in-the-bernoulli-model.html",
-          "pending": true
+          "sha256": "98b5e8d251614339ebcedcc4151ffc539ae6594ae1b5170799da19d6a95a8323"
         },
         {
           "file": "libretexts_siegrist-12-7-the-coupon-collector-problem.html",
-          "pending": true
+          "sha256": "adcb6a68b54b9c688b9bb14d1ca224eb042f2bca35be97118ad9cf35fa455bb8"
         },
         {
           "file": "libretexts_siegrist-13-1-introduction-to-games-of-chance.html",
-          "pending": true
+          "sha256": "ed779117e9cbf59806a880351ac5be8a7407401c5df7d105dcf3ee389a57fcd4"
         }
       ]
     },
@@ -163,19 +163,19 @@
         },
         {
           "file": "nist_handbook-1-3-6-6-1-normal-distribution.html",
-          "pending": true
+          "sha256": "ce8a635ac6c82b26a8411d7b4940485d9074b35956826b701771f2387233f805"
         },
         {
           "file": "nist_handbook-8-2-5-bayesian-assumptions.html",
-          "pending": true
+          "sha256": "801542ffc1829405ed0ea9c3dac6b6c90d3439966d11f618adc961db3a472975"
         },
         {
           "file": "nist_handbook-8-3-1-1-exponential-life-distribution-tests.html",
-          "pending": true
+          "sha256": "568b048d6a15e794843be012262ad4887bde98f76168c14effbc7293185f72bb"
         },
         {
           "file": "nist_handbook-8-4-6-bayesian-gamma-prior-model.html",
-          "pending": true
+          "sha256": "d4ebb50fbbfeaa62ab29a1da0b65e04f55146ec8579a7e0ad71f20de5cc1c164"
         }
       ]
     },
@@ -213,7 +213,7 @@
       "ownerCopy": [
         {
           "file": "mit-ocw_18-05-s22_class12-prep-b.pdf",
-          "pending": true
+          "sha256": "fdece387ebb2bf84a6286d9c0d62546b242ebeacd2fd885f841cd8b2001c9618"
         }
       ]
     },
@@ -230,7 +230,7 @@
       "ownerCopy": [
         {
           "file": "mit-ocw_18-05-s22_class12-prep-a.pdf",
-          "pending": true
+          "sha256": "c94b943711a2a510954dd1327fc544cfa75b4921db6132735bc0b82ad06d1fa9"
         }
       ]
     },
@@ -247,7 +247,7 @@
       "ownerCopy": [
         {
           "file": "mit-ocw_18-05-s22_class05-prep-c.pdf",
-          "pending": true
+          "sha256": "0dee7b8201b8392ad7f4e90ba1240996a28602feabb240478d44bbd36d169ab6"
         }
       ]
     },
@@ -264,7 +264,7 @@
       "ownerCopy": [
         {
           "file": "gelman_bda3-electronic-edition-2025-02-20.pdf",
-          "pending": true
+          "sha256": "246f7d34daad4971d40fa247f1045bf3fce4f912dcea9b4267b161ee7a70b306"
         }
       ]
     },
@@ -281,7 +281,7 @@
       "ownerCopy": [
         {
           "file": "arxiv_1303-1288v1_thulin-exact-confidence-intervals.pdf",
-          "pending": true
+          "sha256": "66279954472fe9daea51ab11e3a7a3fd0f2fbf71d81b45822e32e8dbdad05bb6"
         }
       ]
     },
@@ -298,7 +298,7 @@
       "ownerCopy": [
         {
           "file": "rjournal_2010-008_fay-two-sided-exact-tests.pdf",
-          "pending": true
+          "sha256": "976851b53fbff845309c25199f7663167d14fc850cc8d06c499aa09a2fd76011"
         }
       ]
     },
@@ -315,7 +315,7 @@
       "ownerCopy": [
         {
           "file": "johndcook_utmdabtr-005-05_beta-inequalities.pdf",
-          "pending": true
+          "sha256": "44ec21bbf18109d59c6e96e3f0a2031e378b5d61726f8cff3d6889523ca1b17a"
         }
       ]
     },
@@ -332,7 +332,7 @@
       "ownerCopy": [
         {
           "file": "arxiv_math-0511652v1_villarino-probability-of-a-run.pdf",
-          "pending": true
+          "sha256": "69da3f8d79c9758ce5cd8b09b7a8cde610cdeb05a89e9ec7c25592801dc1efe9"
         }
       ]
     },
@@ -349,7 +349,7 @@
       "ownerCopy": [
         {
           "file": "arxiv_2312-15886v2_mane-geometric-distribution-of-order-k.pdf",
-          "pending": true
+          "sha256": "e6466982436da03014f4b73671643fa56813f27296e521bcf840ff6047183f73"
         }
       ]
     },
@@ -366,7 +366,7 @@
       "ownerCopy": [
         {
           "file": "mit-ocw_6-042j-s15_textbook.pdf",
-          "pending": true
+          "sha256": "a07e73979a55f0be10633fcba12c0195f4475288a9b84331c8eb0de0e0a1571a"
         }
       ]
     },
@@ -383,7 +383,7 @@
       "ownerCopy": [
         {
           "file": "arxiv_1105-0698v3_fadnavis-birthday-problem.pdf",
-          "pending": true
+          "sha256": "53b986c1f276543af272c9c70d082afa092f061373830e35e4c9a87bf9dc46dd"
         }
       ]
     },
@@ -400,7 +400,7 @@
       "ownerCopy": [
         {
           "file": "arxiv_2001-09097v1_wheatcroft-forecasting-football.pdf",
-          "pending": true
+          "sha256": "e8ba76ce21fa1a0a9337d645a974e21c3e3efe77291b2cf8c431afc639204233"
         }
       ]
     },
@@ -417,7 +417,7 @@
       "ownerCopy": [
         {
           "file": "arxiv_2109-07581v1_qureshi-zaman-sports-betting.pdf",
-          "pending": true
+          "sha256": "addc2606ba768a32c1efdca4e786e2b69343c422c082179e3e3e1a0e8c1e8876"
         }
       ]
     },
@@ -434,7 +434,7 @@
       "ownerCopy": [
         {
           "file": "arxiv_2003-04720v1_pandey-coupons.pdf",
-          "pending": true
+          "sha256": "49b4dee4000f2d1e2538879765140370cd152df8c74141270882f4eda8d7b1aa"
         }
       ]
     }

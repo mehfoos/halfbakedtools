@@ -3,8 +3,8 @@
 The tool holds no data: every result is worked out from what the visitor types. What needs checking is (1) that each
 formula is the one its source gives, (2) that the code works each formula out correctly, and (3) that the pages show
 what the code works out. Sources are in `references.json`; all were read on 25 Dec 2026 from a cloud session. The
-owner's copies of the first seven sources were saved the same day. The copies of the sources added in round 2 (rows
-dated 26 Dec, written up the day after the reading) are still to be saved (last rows of the table below).
+owner's copies of the first seven sources were saved the same day, and the copies of the sources added in round 2 (rows
+dated 26 Dec, written up the day after the reading) on 27 Dec 2026 (last rows of the table below).
 
 ## 1. Formulas against sources
 
@@ -48,7 +48,7 @@ dated 26 Dec, written up the day after the reading) are still to be saved (last 
 | Two things that overlap (`overlap`) | Done, same session | Siegrist 2.3 (the chance of either is the sum less the chance of both), 2.4 (conditional probability and the multiplication rule), 2.5 (independence) | 2026-12-25 |
 | Licences of the sources | As stated in each source (`references.json`) | No text or image from any source is reproduced; formulas are standard and are written out by this site. NIST: no licence statement on the pages read. Round 2: the electronic edition of BDA3 says it is "for non-commercial purposes only"; it is read and cited, not copied. The 2015 MIT textbook is CC BY-NC-SA 3.0. Told to the owner on 26 Dec 2026 | 2026-12-26 |
 | Owner's copies of the seven sources | Filed (15 files); two without a checksum | Saved through the owner's Chrome. Each filed copy has the size of the file as saved. The 13 pages and PDF have their SHA-256 in `references.json`. The two textbook zips (GitHub, at the commits named there; 33,232,450 and 69,324,573 bytes) stay `pending` in that file because no checksum was taken of the saved files; their sizes equal a separate download of the same commits. Not in the copies: 18 figures in Grinstead and Snell 3.1 and 4.1 and Siegrist 2.3 and 12.6, which stay as links to the live site because its picture server refuses to let a page copy them. The text and formulas are in the copies. The NIST copies keep their formulas but not the formula font | 2026-12-25 |
-| Owner's copies of the round-2 sources | Pending | 14 new sources and 12 more pages of Siegrist and the NIST handbook, named in `references.json` with `"pending": true`. They were read in a cloud session; the owner's copies have to be saved through the owner's Chrome | – |
+| Owner's copies of the round-2 sources | Filed (26 files) | Saved through the owner's Chrome: 14 PDFs, 8 pages of Siegrist and 4 of the NIST handbook. Each filed copy has the size of the file as saved, and its SHA-256 is in `references.json`. The 14 PDFs have the same SHA-256 as a separate download made from a cloud session on the same day. One filed page (Siegrist 13.1) was read back and has the recorded SHA-256; the other pages were compared by size only. Not in the copies: 15 of the 20 figures in Siegrist 2.4, 2.5, 3.7, 5.17 and 13.1, which stay as links to the live site because its picture server refuses to let a page copy them. The text and formulas are in the copies. The NIST copies keep their formulas but not the formula font | 2026-12-27 |
 
 ## 2. The arithmetic
 
