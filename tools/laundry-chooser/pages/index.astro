@@ -1,0 +1,15 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import "../web/laundry.css";
+---
+<ToolLayout slug="laundry-chooser" page="index">
+  <div class="laundry">
+    <h1>What should I wash with?</h1>
+    <p class="lede">Tick what applies to you, and get a detergent, conditioner and temperature to match.</p>
+    <div id="tool"><noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript></div>
+  </div>
+  <script>
+    import { start } from "../web/main.ts";
+    start(document.getElementById("tool")!);
+  </script>
+</ToolLayout>

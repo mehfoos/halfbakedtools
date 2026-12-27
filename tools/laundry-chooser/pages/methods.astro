@@ -1,0 +1,107 @@
+---
+// Rules and wording come from the tool's own data at build time, so this page can't drift from what the tool says.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import "../web/laundry.css";
+import { AT_40, AT_60, CARDS, CLAIMS, COSTS, LIQUID_FOR, MACHINES, NO_CONDITIONER, POWDER_FOR, whenText, withRefs } from "../web/data.ts";
+import { ANSWERS, GROUPS, MACHINE_OPTIONS, MACHINE_START, START, type OptionId } from "../web/options.ts";
+import { advise } from "../web/advise.ts";
+const { cite } = referencesFor(references);
+const said = (t: string) => withRefs(t, (ids) => ` ${cite(...ids)}`);
+const names = (list: [OptionId, string][]) => list.map(([id, words]) => `“${ANSWERS[id]}” (${words})`).join("; ");
+const example = advise(new Set<OptionId>(["white", "colour", "sport"]));
+const abstracts = references.sources.filter((r) => r.post.includes("Read as the abstract")).length;
+const cost = (id: string) => MACHINES.find((m) => m.id === id)!.cost;
+---
+<ToolLayout slug="laundry-chooser" page="methods">
+  <div class="laundry">
+  <h1>Methods and sources</h1>
+  <p class="lede">Where each statement comes from, how your ticks become an answer, and what this can't tell you.</p>
+
+  <h2>Inputs and defaults</h2>
+  <ul class="prose">
+    {GROUPS.map((g) => <li><strong>{g.title}</strong> {g.options.length} boxes to tick.</li>)}
+    <li>It starts with {START.map((id) => `“${ANSWERS[id]}”`).join(", ")} ticked, as an example of an ordinary mixed load. “Clear all” gives general advice.</li>
+    <li><strong>Machines:</strong> {MACHINE_OPTIONS.length} boxes. It starts with {MACHINE_START.map((id) => `“${MACHINE_OPTIONS.find((o) => o.id === id)!.label}”`).join(" and ")}.</li>
+  </ul>
+  <p>Your choices are kept in the page's address, so you can bookmark or share them.</p>
+
+  <h2>Data</h2>
+  <p>Statements have their references beside them. The few without one are common sense or our own reasoning. The main sources are:</p>
+  <ul class="prose">
+    <li><strong>Consumer groups that test products:</strong> Which? in the UK, CHOICE in Australia, Consumer NZ, and Stiftung Warentest in Germany <Fragment set:html={cite("which-detergents", "choice-forms", "consumernz-detergents", "warentest")} />.</li>
+    <li><strong>Public bodies:</strong> the NHS, the Irish health service, the UK medicines regulator, Health Canada and Germany's environment agency <Fragment set:html={cite("nhs-norovirus", "hse", "mhra", "health-canada", "uba")} />.</li>
+    <li><strong>Charities:</strong> Allergy UK, the National Eczema Society and the Royal Society for the Prevention of Accidents <Fragment set:html={cite("allergy-uk", "nes", "rospa")} />.</li>
+    <li><strong>Makers:</strong> Miele, Bosch, Whirlpool, Gore-Tex and Woolmark, on their own machines and fabrics <Fragment set:html={cite("miele", "bosch", "whirlpool", "goretex", "woolmark")} />.</li>
+    <li><strong>Studies:</strong> medical and laboratory papers, each cited beside its result. Where a detergent or conditioner maker did or paid for the work, the tool or the reference list says so.</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <h3>Find yours</h3>
+  <p>Each card has a heading and a list of statements. A statement appears when its condition is met. There are no scores.</p>
+  {CARDS.map((c) => <details><summary>Every statement: {c.label.toLowerCase()}</summary><div class="details-body table-scroll"><table>
+    <thead><tr><th>Shown when ticked</th><th>Statement</th></tr></thead>
+    <tbody>{c.rules.map((r) => <tr><td>{whenText(r.when)}</td><td set:html={said(r.text)} /></tr>)}</tbody>
+  </table></div></details>)}
+  <h3>The headings</h3>
+  <ul class="prose">
+    <li><strong>Detergent:</strong> bio, unless wool or silk is the only thing you wash. Skin problems add “without fragrance”. Wool or silk adds a wool detergent.</li>
+    <li><strong>Powder is named for:</strong> {names(POWDER_FOR)}.</li>
+    <li><strong>Liquid is named for:</strong> {names(LIQUID_FOR)}. Colours join the liquid if you need it anyway. Otherwise they get liquid or a colour powder, or only a colour powder if you ticked “{ANSWERS.cost}”.</li>
+    <li><strong>If nothing decides it:</strong> powder or liquid, or powder if you ticked “{ANSWERS.cost}”.</li>
+    <li><strong>Capsules</strong> are left out if you ticked “{ANSWERS.child}” or “{ANSWERS.small}”.</li>
+    <li><strong>Conditioner:</strong> skip it by default, and always with “{ANSWERS.skin}”. It is ruled out for: {names(NO_CONDITIONER)}. If you want softer clothes, the other ways come first.</li>
+    <li><strong>60 °C:</strong> {names(AT_60)}. <strong>40 °C:</strong> {names(AT_40)}. Everything else is 30 °C, and wool follows its label.</li>
+  </ul>
+  <p>These rules are our own reading of the sources. The headings don't change when sources disagree, but the statements below them say so.</p>
+  <p><strong>Worked example:</strong> with “{ANSWERS.white}”, “{ANSWERS.colour}” and “{ANSWERS.sport}” ticked, the headings are: {example.map((c) => `${c.label}: “${c.heading}”`).join("; ")}.</p>
+
+  <h3>Do experts agree?</h3>
+  <p>We looked for what consumer groups, health bodies, makers and studies say about {CLAIMS.length} common claims.</p>
+  <ul class="prose">
+    <li><strong>Experts agree:</strong> at least two bodies say the same, and we found none against. One claim, on sanitiser, rests on one consumer body and two medical reports of rashes.</li>
+    <li><strong>Experts disagree:</strong> at least one on each side.</li>
+    <li><strong>Little evidence, or some evidence:</strong> people say it, but we found no test, or only one.</li>
+  </ul>
+
+  <h3>Machines</h3>
+  <ul class="prose">
+    <li>No room for two machines: a washer-dryer.</li>
+    <li>Room for two, and you dry most weeks or wash big loads: two machines, with a heat pump dryer.</li>
+    <li>Room for two, and neither: a washing machine and a line or airer.</li>
+  </ul>
+  <p>Which? gives yearly running costs for four 40 °C cotton washes and three dries a week, with electricity at 32.69p per kWh <Fragment set:html={cite("which-machines")} />. We added them up:</p>
+  <ul class="prose">
+    <li>Washing machine £{COSTS.washer} + heat pump dryer £{COSTS.heatPumpDryer} = £{cost("two")}.</li>
+    <li>Washer-dryer, washing £{COSTS.washerDryerWash} + drying £{COSTS.washerDryerDry} = £{cost("washer-dryer")}.</li>
+    <li>Washing machine £{COSTS.washer} + condenser dryer £{COSTS.condenserDryer} = £{cost("condenser")}.</li>
+  </ul>
+
+  <h2>Missing data, assumptions and exclusions</h2>
+  <ul class="prose">
+    <li><strong>Vinegar:</strong> we found no test of whether half a cup in the rinse harms a machine, or of how much it softens.</li>
+    <li><strong>Colour powders:</strong> the evidence is German. We haven't checked how easy they are to find in the UK.</li>
+    <li><strong>Hot washes for tea and wine:</strong> that bleach works better when warmer is our reasoning. The tool says so.</li>
+    <li>Some Which? results are only for members, so we couldn't use them. That includes its tests of laundry sheets and a laundry egg.</li>
+    <li>Not covered: brands, top loaders in detail, hand washing, stain treatments, optical brighteners, plastic fibres and tumble dryer sheets.</li>
+  </ul>
+
+  <h2>What has been checked</h2>
+  <p>On 27 December 2026 every source was opened and read automatically, not by a person, and compared with what the tool says. A second, separate automatic check had already gone through an earlier draft. Between them they changed several answers, such as vinegar, which went from “keep it out of the machine” to “disputed”. The log is in the tool's <a href="https://github.com/mehfoos/halfbakedtools/blob/main/tools/laundry-chooser/VERIFICATION.md">verification file</a>.</p>
+  <Caveat kind="unverified">For {abstracts} studies only the abstract was read, and their entries in the reference list say so. No laundry, skin or appliance expert has reviewed this tool.</Caveat>
+
+  <h2>Limitations</h2>
+  <ul class="prose">
+    <li>Products differ more than types do. A poor powder can be worse than a good liquid.</li>
+    <li>Much of the testing is from Australia, New Zealand and Germany, where products and machines differ from the UK's.</li>
+    <li>Conditioner's effect on fire was measured in one small study from 2003.</li>
+    <li>Running costs change with electricity prices and with how you wash.</li>
+    <li>This is information, not medical advice. If you have a skin condition, follow what your doctor or nurse says.</li>
+  </ul>
+
+  <h2>Changes</h2>
+  <ul class="prose small"><li><strong>27 December 2026:</strong> first version.</li></ul>
+  </div>
+</ToolLayout>

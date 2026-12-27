@@ -1,0 +1,14 @@
+{
+  "slug": "laundry-chooser",
+  "name": "What should I wash with?",
+  "summary": "Tick what you wash, who is at home and what matters to you, and get a detergent, conditioner and temperature to match, with reasons and sources. See where experts disagree on vinegar, dryer balls and conditioner, and whether a washer-dryer suits you. Under development.",
+  "tagline": "Under development: find the detergent, conditioner and temperature that suit your laundry.",
+  "order": 4,
+  "topic": "Everyday choices",
+  "status": "alpha",
+  "added": "2026-12-27",
+  "pages": [
+    { "page": "index", "label": "Tool" },
+    { "page": "methods", "label": "Methods and sources" }
+  ]
+}
