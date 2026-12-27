@@ -558,7 +558,7 @@
       "ownerCopy": [
         {
           "file": "transformers_cotton-misinformation-2021.pdf",
-          "pending": true
+          "sha256": "bfcf0b495fbe2f0598a67d8ccf77e597926dd5609fdfdabdee9696e19ee6dc6f"
         }
       ]
     },
@@ -574,8 +574,8 @@
       "accessed": "2026-12-27",
       "ownerCopy": [
         {
-          "file": "akin2013_retting-flax.pdf",
-          "pending": true
+          "file": "akin2013_retting-flax.html",
+          "sha256": "23ad05da7b3771a6e775fcf8f82934bfc675a707acb3c4e633ace6606083e5a1"
         }
       ]
     },
@@ -609,7 +609,7 @@
       "ownerCopy": [
         {
           "file": "wiedemann2015_wool-meat-lca.pdf",
-          "pending": true
+          "sha256": "695bb07365087d608f70fe52939aa619549fd2d289e43640bb77c8239e743024"
         }
       ]
     },
@@ -626,7 +626,7 @@
       "ownerCopy": [
         {
           "file": "fao_silk-reeling-manual-ch4.html",
-          "pending": true
+          "sha256": "f95c7cf5424aed0a52a7e7fa86d4532a3d6c2791325f7a8e4f14bf7d2a6fc8dd"
         }
       ]
     },
@@ -643,7 +643,7 @@
       "ownerCopy": [
         {
           "file": "gibbons2022_insect-pain-abstract.html",
-          "pending": true
+          "sha256": "928cca8decaef61c45ff12e76aa9c61e69823ea9d5a410f87e08b4073c5e497a"
         }
       ]
     },
@@ -670,14 +670,14 @@
       "title": "CanopyStyle",
       "style": "italic",
       "post": "Accessed Dec. 27, 2026.",
-      "url": "https://canopyplanet.org/campaigns/canopystyle/",
+      "url": "https://canopyplanet.org/change-together/canopystyle",
       "licence": "Copyright the publisher; facts restated in our own words",
       "usedFor": "Trees cut for viscose, lyocell and similar",
       "accessed": "2026-12-27",
       "ownerCopy": [
         {
           "file": "canopy_canopystyle.html",
-          "pending": true
+          "sha256": "5af11d8f1874a8fb7c902235c144a040772f9b1001e90e420cfbf17aad5c29ee"
         }
       ]
     },
@@ -693,8 +693,8 @@
       "accessed": "2026-12-27",
       "ownerCopy": [
         {
-          "file": "materials2026_regenerated-cellulose-review.pdf",
-          "pending": true
+          "file": "materials2026_regenerated-cellulose-review.html",
+          "sha256": "5468a368068cd86f99e8c80c91222924caf1447e56aa1a78d72f45d6b33df0fc"
         }
       ]
     },
@@ -710,8 +710,8 @@
       "accessed": "2026-12-27",
       "ownerCopy": [
         {
-          "file": "vassilenko2021_fiber-shedding.pdf",
-          "pending": true
+          "file": "vassilenko2021_fiber-shedding.html",
+          "sha256": "dc86e39178a93e42e54f20919305b76dca638d7de6269cb539921b7485bd1c6b"
         }
       ]
     },
@@ -727,8 +727,8 @@
       "accessed": "2026-12-27",
       "ownerCopy": [
         {
-          "file": "wu2026_nitrous-oxide-abatement.pdf",
-          "pending": true
+          "file": "wu2026_nitrous-oxide-abatement.html",
+          "sha256": "ca8e61c1aa919d2f28668a7bce623fb93ecd6a04467e01996d3f34fd619f35e1"
         }
       ]
     },
@@ -744,8 +744,8 @@
       "accessed": "2026-12-27",
       "ownerCopy": [
         {
-          "file": "liang2024_n2o-inventory-china.pdf",
-          "pending": true
+          "file": "liang2024_n2o-inventory-china.html",
+          "sha256": "d9eb453468c07c905d170cb8ff03408b2667e4bbadb4878a73c77ce218c7fa99"
         }
       ]
     },
@@ -762,7 +762,7 @@
       "ownerCopy": [
         {
           "file": "iarc_pr352-acrylonitrile.pdf",
-          "pending": true
+          "sha256": "a1c9663fdb00cc76de07001677950de0de1b292333b39004ad0e00998ef18cfc"
         }
       ]
     },
@@ -779,7 +779,7 @@
       "ownerCopy": [
         {
           "file": "muthu2012_fibre-sustainability-abstract.html",
-          "pending": true
+          "sha256": "ea92172e5de34236d183bd3ec577a7bff194b47cf1af508d784733b48da21426"
         }
       ]
     },
@@ -796,7 +796,7 @@
       "ownerCopy": [
         {
           "file": "vandervelden2014_lca-textiles.pdf",
-          "pending": true
+          "sha256": "a7b6c7c42df28b13585703131bf93784aaca822b91cb05df97dfd1823f4eed23"
         }
       ]
     },
@@ -813,7 +813,7 @@
       "ownerCopy": [
         {
           "file": "napper2016_washing-fibres-abstract.html",
-          "pending": true
+          "sha256": "0c2685b70cbf8c0a3e006cb057995512ad4b0caabb6f9890a4ac488c75d88594"
         }
       ]
     },
@@ -829,8 +829,8 @@
       "accessed": "2026-12-27",
       "ownerCopy": [
         {
-          "file": "hazlehurst2023_microfibre-release.pdf",
-          "pending": true
+          "file": "hazlehurst2023_microfibre-release.html",
+          "sha256": "44e74b7c02e96e35be2066198e807637812150d113d7dafd230b02d733840f4e"
         }
       ]
     },
@@ -847,7 +847,7 @@
       "ownerCopy": [
         {
           "file": "fonseca2023_lca-review.pdf",
-          "pending": true
+          "sha256": "4b45d3f4d7f70e00a5d49d5dcbce0ba3367d370852f751447a4201a7f7b1a347"
         }
       ]
     },
