@@ -31,6 +31,8 @@ export interface Answer {
   blocks: Block[];
   /** "See the working": sentences become numbered steps, blocks are drawn between them. */
   working: (string | Block)[];
+  /** Shown under the answer in place of the calculator's own assumption line, for a mode in which that line isn't true. */
+  assumption?: string;
   /** null: no guess is asked for. `lead` says what is being guessed when `say` doesn't; it is shown under `say`. */
   guess: { ask: string; trap: string; lead?: string } | null;
 }
@@ -62,7 +64,7 @@ export interface LineBlock {
   /** Shown under the chart while pointing at it. */
   tip?: (x: number) => string;
 }
-export interface DensityBlock { kind: "density"; points: [x: number, height: number][]; xMax: number; axis: Axis; xLabel: string; range: [number, number]; seen: { x: number; text: string }; text: string; tip?: (x: number) => string }
+export interface DensityBlock { kind: "density"; points: [x: number, height: number][]; /** Where the scale starts; 0 when left out. */ xMin?: number; xMax: number; axis: Axis; xLabel: string; range: [number, number]; seen: { x: number; text: string }; text: string; tip?: (x: number) => string }
 export type DotShape = "yes-seen" | "no-seen" | "yes-missed" | "no-missed";
 export interface DotsBlock { kind: "dots"; groups: { shape: DotShape; n: number; label: string }[] }
 export interface TableBlock { kind: "table"; head: string[]; rows: Cell[][]; /** Columns (from 0) that hold numbers. */ numeric?: number[]; /** The visitor's own row. */ own?: number }

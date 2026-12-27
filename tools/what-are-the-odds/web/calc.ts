@@ -65,7 +65,7 @@ export function logChoose(n: number, k: number): number {
 }
 
 /** ln of C(n, k) p^k q^(n-k), where q = 1 - p is passed separately so that it keeps its digits. */
-function logBinom(k: number, n: number, p: number, q: number): number {
+export function logBinom(k: number, n: number, p: number, q: number): number {
   if (k < 0 || k > n) return -Infinity;
   if (n === 0) return 0;
   if (k === 0) return n * (p < 0.5 ? Math.log1p(-p) : Math.log(q));
@@ -138,7 +138,7 @@ function betaTails(x: number, y: number, a: number, b: number): Tails {
 }
 
 /** Chance that a Beta(a, b) quantity is at most x (y = 1 - x). */
-function betaLower(x: number, y: number, a: number, b: number): number {
+export function betaLower(x: number, y: number, a: number, b: number): number {
   if (x <= 0) return 0;
   if (y <= 0) return 1;
   const t = betaTails(x, y, a, b);
@@ -247,7 +247,8 @@ export function gammaInv(p: number, shape: number, rate: number): number {
  * Adds up neighbouring chances of a single-peaked distribution: `first` is the chance at `from`, `ratio(i)` the
  * chance one step further on divided by the chance at i. Stops once everything left is too small to matter.
  */
-function sumTail(first: number, from: number, to: number, ratio: (i: number) => number): number {
+export function sumTail(first: number, from: number, to: number, ratio: (i: number) => number): number {
+  if (first === 0) return 0; // too small for the computer to hold, and everything further out is smaller still
   const step = to >= from ? 1 : -1;
   let sum = first;
   let term = first;
@@ -261,10 +262,10 @@ function sumTail(first: number, from: number, to: number, ratio: (i: number) => 
 }
 
 /** Whether a chance meets a target, forgiving only the last digits lost to rounding (so 19% from 10% twice counts). */
-const reaches = (chance: number, target: number, slack = 2e-15): boolean => chance >= target * (1 - slack);
+export const reaches = (chance: number, target: number, slack = 2e-15): boolean => chance >= target * (1 - slack);
 
 /** Smallest whole number from `from` up at which `ok` holds, for a condition that stays true once it is true. */
-function firstWhole(from: number, ok: (n: number) => boolean): number {
+export function firstWhole(from: number, ok: (n: number) => boolean): number {
   if (ok(from)) return from;
   let below = from;
   let above = Math.max(1, 2 * from);
@@ -878,3 +879,8 @@ export function span(
   if (answers.length === 0) return { lo: NaN, hi: NaN };
   return { lo: Math.min(...answers), hi: Math.max(...answers) };
 }
+
+export * from "./calc-flex.ts";
+export * from "./calc-start.ts";
+export * from "./calc-dice-set.ts";
+export * from "./calc-normal-overlap.ts";

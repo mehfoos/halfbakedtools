@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { power, streak as streakChance, streakWait } from "../calc.ts";
+import { power, streak as streakChance, streakWait, triesForStreak } from "../calc.ts";
 import { chance } from "../format.ts";
+import { problems } from "../state.ts";
 import { checkAnswer, checkExamples, stateOf, textOf } from "./_check.ts";
 import type { TableBlock } from "./types.ts";
 import streak from "./streak.ts";
@@ -11,6 +12,7 @@ test("streak: the defaults and every example agree with calc.ts", () => {
     "streak-heads": [100, 6, 0.5, "success"], "streak-either": [100, 6, 0.5, "either"], "streak-shooter": [82, 4, 0.6, "success"], "streak-losses": [200, 8, 0.52, "success"],
   };
   checkExamples(streak, (e, s, a) => {
+    if (e.id === "streak-howlong") { assert.equal(streak.compute(s).search!.tries, 89); assert.equal(a.big, "89 tries"); return; }
     const v = streak.compute(s), [n, r, p, kind] = want[e.id];
     assert.equal(v.value, streakChance(n, r, p, kind), e.id);
     assert.equal(v.run, power(p, r));
@@ -69,4 +71,32 @@ test("streak: a streak of one", () => {
   const first = (patch: Parameters<typeof stateOf>[1]) => checkAnswer(streak, stateOf(streak, { r: 1, ...patch }), "one").working[0];
   assert.equal(first({ p: "30%" }), "Any one try is a hit with a chance of 30%.");
   assert.equal(first({ kind: "either" }), "Any one try is a hit or a miss, so a streak of 1 is certain.");
+});
+
+test("streak: how many tries until a streak is likely", () => {
+  const run = (patch: Parameters<typeof stateOf>[1]) => { const s = stateOf(streak, { ask: "tries", ...patch }); return { v: streak.compute(s), a: checkAnswer(streak, s, JSON.stringify(patch)) }; };
+  const { v, a } = run({});
+  assert.equal(v.search!.tries, triesForStreak(0.5, 6, 0.5, "success"));
+  assert.ok(streakChance(89, 6, 0.5, "success") >= 0.5 && streakChance(88, 6, 0.5, "success") < 0.5);
+  assert.deepEqual(a.lines, ["For a 50% chance of 6 or more “Heads” in a row somewhere in the series.", "With 89 tries the chance is 50.3%. With 88 it is 49.9%.", "On average, the first run of 6 takes 126 tries to turn up."]);
+  assert.equal(a.working[0], "Any 6 tries in a row are all hits with a chance of 50%^6 = 1.56%."); assert.equal(a.guess, null);
+  assert.equal(a.working[1], "The calculator steps through the series one try at a time, keeping track of the chance that no streak has happened yet, and stops at the first length where the chance of a streak reaches 50%.");
+  const either = run({ kind: "either", target: "80%" }).a;
+  assert.match(either.lines[0], /^For an 80% chance of the same result 6 or more times in a row, hit or miss, somewhere in the series\.$/); assert.equal(either.lines.length, 2);
+  // Reached at the first length that can hold a streak: nothing to say about one try fewer.
+  assert.equal(run({ r: 3, target: "1%" }).a.lines[1], "With 3 tries the chance is 12.5%.");
+  assert.equal(run({ r: 1 }).a.big, "1 try"); assert.deepEqual(run({ r: 1, kind: "either" }).a.lines.slice(1), ["With 1 try the chance is 100%."]);
+  const none = "That would take more than 1,000,000 tries. Try a shorter streak or a lower target.";
+  for (const kind of ["success", "either"]) for (const r of [40, 1000]) assert.equal(run({ r, kind }).a.none, none);
+  // Either kind past the limit that holds for a given series: it still finds the answer, so the sentence above is only said when it is true.
+  assert.equal(run({ r: 100, p: "90%", kind: "either" }).a.big, "260,981 tries");
+  for (const target of ["0%", "100%"]) assert.equal(problems(streak.fields, stateOf(streak, { target })).target, "Enter a number above 0 and below 100.");
+});
+
+test("streak: with a chance of 0% a streak of hits can never happen, and the page says so", () => {
+  const never = streak.results(stateOf(streak, { ask: "tries", p: "0%" }));
+  assert.equal(never.none, "With a chance of 0% each time there is never a hit, so a streak of hits can never happen.");
+  // Either kind at 0% is a run of misses, which is certain once there are enough tries.
+  assert.equal(streak.results(stateOf(streak, { ask: "tries", p: "0%", kind: "either", r: 5 })).big, "5 tries");
+  assert.match(streak.results(stateOf(streak, { ask: "tries", p: "1%", r: 30 })).none!, /^That would take more than 1,000,000 tries\./);
 });

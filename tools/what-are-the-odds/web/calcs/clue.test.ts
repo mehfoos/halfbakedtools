@@ -2,6 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { bayes, breakEvenFalseAlarm, rateFromCount } from "../calc.ts";
 import { chance, pct } from "../format.ts";
+import { problems } from "../state.ts";
 import { checkAnswer, checkExamples, stateOf, textOf } from "./_check.ts";
 import clue from "./clue.ts";
 
@@ -13,7 +14,7 @@ test("clue: the defaults and every example agree with calc.ts", () => {
     "clue-negative": [0.3, [[0.2, 0.95]]], "clue-million": [1e-6, [[1, 1e-6]]], "clue-counts": [0.05, [[109 / 122, 21 / 402]]],
   };
   checkExamples(clue, (e, s, a) => {
-    if (e.id === "clue-spam") return;
+    if (e.id.startsWith("clue-spam")) return;
     const v = clue.compute(s), [prior, pairs] = want[e.id], b = bayes(prior, pairs);
     near(v.post, b.post, e.id);
     assert.equal(a.big, `${chance(b.post)} likely`);
@@ -123,4 +124,28 @@ test("clue: says the dots are rounded only when a group isn't a whole number of 
     if (["clue-screening", "clue-second"].includes(e.id)) assert.deepEqual(a.blocks[dots + 1], { kind: "p", small: true, text: note }, e.id);   // 89.1 of 990, 8.55 of 9
     if (e.id === "clue-light" || dots < 0) assert.ok(!textOf(a).includes(note), e.id);   // 18, 98, 2 and 882
   });
+});
+
+test("clue: another target than an even chance, when the false-alarm rate is unknown", () => {
+  const run = (common: string, target?: string) => { const s = stateOf(clue, { common, clues: [{ know: "unknown", hit: "95%", ...(target ? { target } : {}) }] }), a = checkAnswer(clue, s, `${common} ${target}`); return { a, u: clue.compute(s).unknown!, last: a.blocks.at(-1)!, line: a.blocks.find((b) => b.kind === "line")! }; };
+  const sure = run("40%", "90%");
+  near(sure.u.breakEven, breakEvenFalseAlarm(0.4, 0.95, 0.9)); near(bayes(0.4, [[0.95, sure.u.breakEven]]).post, 0.9);
+  assert.deepEqual(sure.last, { kind: "p", text: "You can be at least 90% sure it's true only if the clue shows up by mistake less than 7% of the time." });
+  assert.ok(sure.line.kind === "line" && sure.line.mark!.y === 0.9 && sure.line.mark!.text === "90% at 7%");
+  assert.deepEqual(run("60%", "1 in 4").last, { kind: "p", text: "With these numbers you can be at least 25% sure it's true, however often the clue shows up by mistake." });
+  // With 50%, however it is typed, every sentence is as it was.
+  const even = { kind: "p", text: "It's more likely true than not only if the clue shows up by mistake less than 63% of the time." };
+  for (const t of [undefined, "50%", "1 in 2"]) { const x = run("40%", t); assert.deepEqual(x.last, even); assert.ok(x.line.kind === "line" && x.line.mark!.text === "50% at 63%"); }
+  for (const target of ["0%", "100%"]) assert.equal(problems(clue.fields, stateOf(clue, { clues: [{ know: "unknown", target }] }))["clues.0.target"], "Enter a number above 0 and below 100.");
+});
+
+test("clue: the break-even false-alarm rate, put back into Bayes' rule, returns the target", () => {
+  // The methods page says so. The rate is the odds form solved for one term, which is this site's own rearrangement.
+  let n = 0;
+  for (const prior of [0.001, 0.02, 0.3, 0.5, 0.9]) for (const hit of [0.2, 0.5, 0.95, 1]) for (const target of [0.1, 0.5, 0.9, 0.99]) {
+    const b = breakEvenFalseAlarm(prior, hit, target);
+    if (!(b > 0 && b <= 1)) continue;
+    assert.ok(Math.abs(bayes(prior, [[hit, b]]).post - target) < 1e-12, `${prior} ${hit} ${target}`); n++;
+  }
+  assert.ok(n > 40);
 });

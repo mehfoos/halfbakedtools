@@ -15,6 +15,7 @@ test("several: the defaults and every example agree with calc.ts", () => {
   const want: Record<string, number> = {
     "several-plan": plan.all, "several-six": combine(Array(6).fill(0.95)).all, "several-backups": combine([0.01, 0.02, 0.03]).all,
     "several-risks": risks.any, "several-rain": 1 - 0.7 * 0.6 * 0.8, "several-trains": trains.dist[2] + trains.dist[3],
+    "several-between": plan.dist[2] + plan.dist[3],
   };
   checkExamples(several, (e, s, a) => {
     near(several.compute(s).value, want[e.id], e.id);
@@ -91,4 +92,27 @@ test("several: the count can't be more than the number of items, and each kind o
   assert.deepEqual(several.check!({ ...stateOf(several), k: 5 }), {});
   const traps = calculatorText("several").guess!.traps;
   for (const ask of ["all", "any", "none", "number"]) assert.equal(several.results(stateOf(several, { ask })).guess!.trap, traps[ask === "none" ? "any" : ask]);
+});
+
+test("several: between two counts", () => {
+  const run = (patch: Patch) => { const s = stateOf(several, { ask: "number", which: "between", ...patch }); return { v: several.compute(s), a: checkAnswer(several, s, JSON.stringify(patch)) }; };
+  const plan = combine([0.9, 0.8, 0.85, 0.95]), { v, a } = run({});
+  near(v.value, plan.dist[2] + plan.dist[3]);
+  assert.deepEqual(a.lines.slice(0, 3), ["Chance that between 2 and 3 of the 4 happen.", "Both 2 and 3 are included.", "This figure needs the items to be independent."]);
+  assert.equal(a.working[1], "Adding those up for counts from 2 to 3 gives 41.3%.");
+  const d = a.blocks[0]; assert.ok(d.kind === "dist"); assert.deepEqual(d.ask, [2, 3]);
+  const same = run({ lo: 2, hi: 2 }).a, exactly = run({ which: "exactly", k: 2 }).a; assert.deepEqual([same.big, same.lines, same.working], [exactly.big, exactly.lines, exactly.working]);
+  assert.equal(run({ lo: 0, hi: 4 }).a.big, "100%"); assert.equal(run({ items: items("100%", "0%", "30%"), lo: 1, hi: 2 }).a.big, "100%"); assert.equal(run({ items: items("0%", "0%", "30%"), lo: 2, hi: 3 }).a.big, "0%");
+  const wrong = (patch: object) => several.check!({ ...stateOf(several), ask: "number", which: "between", ...patch });
+  assert.deepEqual(wrong({ lo: 3, hi: 2 }), { hi: "This can't be less than the \"from\" figure, 3." }); assert.deepEqual(wrong({ lo: 3, hi: 5 }), { hi: "This can't be more than the number of items, 4." });
+});
+
+test("several: between, with unsure chances: the extremes are at the ends of the ranges, up to six of them", () => {
+  const range = (n: number) => several.results(stateOf(several, { items: items(...Array(n).fill("50% (20 to 90)")), ask: "number", which: "between", lo: 1, hi: 2 }));
+  // Every mixture of low, middle and high chances stays within the range given.
+  const u = range(3).unsure!, tried = [0.2, 0.5, 0.9].flatMap((a) => [0.2, 0.4, 0.9].flatMap((b) => [0.2, 0.7, 0.9].map((c) => { const { dist } = combine([a, b, c]); return dist[1] + dist[2]; })));
+  assert.deepEqual([u.lo, u.hi], [chance(Math.min(...tried)), chance(Math.max(...tried))]);
+  assert.equal(range(6).unsure!.bars.length, 6);
+  const seven = range(7); assert.equal(seven.unsure, undefined);
+  assert.equal(seven.lines.at(-1), "A range isn't worked out for “between” when you're not sure of more than 6 numbers. Choose “at least” or “at most” to see one.");
 });

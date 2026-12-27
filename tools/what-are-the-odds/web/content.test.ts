@@ -1,14 +1,14 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { atLeastOnce, convertChance, fromOddsAgainst, probAHigher, several, shared, streak } from "./calc.ts";
+import { atLeastOnce, convertChance, fromOddsAgainst, normalBetween, normalInv, normalUpper, probAHigher, several, shared, streak } from "./calc.ts";
 import { CALCULATORS, ENDINGS, EXAMPLES, GROUPS, TRAPS, TREE, type Question } from "./content.ts";
 import { FIELDS } from "./fields.ts";
 import { withPatch } from "./state.ts";
 
-const IDS = ["clue", "causes", "rate", "period", "compare", "luck", "repeat", "streak", "several", "count", "draw", "match", "choice", "risk", "convert"];
+const IDS = ["clue", "causes", "rate", "period", "compare", "luck", "repeat", "streak", "several", "count", "draw", "match", "dice", "set", "choice", "risk", "convert", "unusual", "overlap"];
 const unique = (xs: string[], what: string) => assert.equal(new Set(xs).size, xs.length, `duplicate ${what}`);
 
-test("the fifteen calculators, in order, with every text filled in", () => {
+test("every calculator, in order, with every text filled in", () => {
   assert.deepEqual(CALCULATORS.map((c) => c.id), IDS);
   for (const c of CALCULATORS) {
     for (const t of [c.name, c.also, c.what, c.lede, c.assumption, c.method.formula, c.method.symbols, ...c.assumes, ...c.misleads]) assert.ok(t.trim(), c.id);
@@ -41,7 +41,7 @@ test("every answer in the finder leads to a calculator, an ending or another que
 
 test("examples, groups and traps point at things that exist", () => {
   unique(EXAMPLES.map((e) => e.id), "example ids"); unique(EXAMPLES.map((e) => e.title), "example titles"); unique(TRAPS.map((t) => t.title), "trap titles");
-  assert.equal(EXAMPLES.length, 73); assert.equal(TRAPS.length, 14);
+  assert.equal(EXAMPLES.length, 111); assert.equal(TRAPS.length, 15);
   for (const e of EXAMPLES) assert.ok(IDS.includes(e.calculator) && e.id.startsWith(`${e.calculator}-`), e.id);
   for (const id of IDS) assert.ok(EXAMPLES.filter((e) => e.calculator === id).length >= 3, id);
   assert.deepEqual(GROUPS.flatMap((g) => g.calculators), IDS);
@@ -63,4 +63,8 @@ test("what the texts claim is true", () => {
   const c = convertChance(0.2);
   for (const [got, want] of [[c.oneIn, 5], [c.oddsAgainst, 4], [c.decimal, 5]]) assert.ok(Math.abs(got - want) < 1e-12, "convert's opening line");
   assert.equal(fromOddsAgainst(5, 1), 1 / 6, "trap 14");
+  assert.deepEqual([1, 2, 3].map((z) => Math.round(1 / normalUpper(z))), [6, 44, 741], "unusual: one value in so many above 1, 2 and 3 standard deviations");   // the text says "1 in 740", rounded as the calculator's own table rounds it
+  assert.ok(Math.abs(normalBetween(-1, 1) - 2 / 3) < 0.02 && Math.abs(normalBetween(-2, 2) - 19 / 20) < 0.005, "unusual: the help under the spread");
+  const million = -normalInv(1e-6), off = normalUpper(million / 1.05) / 1e-6;
+  assert.ok(off > 2.5 && off < 3.5, "unusual: a spread out by a twentieth");
 });

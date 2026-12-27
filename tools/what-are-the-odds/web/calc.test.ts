@@ -28,7 +28,7 @@ function check(got: unknown, want: unknown, rel: number, abs: number, where: str
 }
 
 const functions = calc as unknown as Record<string, (...args: unknown[]) => unknown>;
-test("there are 661 reference answers", () => assert.equal(vectors.length, 661));
+test("there are 1233 reference answers", () => assert.equal(vectors.length, 1233));
 for (const fn of new Set(vectors.map((v) => v.fn))) {
   const mine = vectors.filter((v) => v.fn === fn);
   test(`${fn} matches its ${mine.length} reference answers`, () => {

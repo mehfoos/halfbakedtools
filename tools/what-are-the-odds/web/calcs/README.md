@@ -3,7 +3,7 @@
 Write `web/calcs/<id>.ts` and `web/calcs/<id>.test.ts`. Nothing else needs an edit: `registry.ts` finds every file here
 except `types.ts`, tests and names starting `_`, and `calcs.test.ts` runs every test here from `npm test`. The page, title,
 opening line, assumptions, related links, examples and the methods page come from `content.ts` by id. The texts, inputs
-(`fields.ts`) and examples of all fifteen calculators are already in place. `repeat.ts` and `rate.ts` are the simplest patterns to
+(`fields.ts`) and examples of every calculator are already in place. `repeat.ts` and `rate.ts` are the simplest patterns to
 copy; `clue.ts` has lists, modes and many unsure inputs.
 
 ## The module (types in `types.ts`)

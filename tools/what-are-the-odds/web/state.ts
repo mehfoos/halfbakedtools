@@ -1,6 +1,6 @@
 // A calculator's state, and how it is written in the page address. A calculator declares its fields once (fields.ts);
 // this file turns that into defaults, checks single values, and writes or reads the query string. No page code here.
-import { given, parseNumber } from "./format.ts";
+import { given, parseNumber, pct1 } from "./format.ts";
 
 /** A chance as typed: 2 with unit "%" is 2%, 200 with unit "in" is 1 in 200. Unit "" is a plain amount, not a chance. */
 export interface Chance { v: number | null; unit: "%" | "in" | ""; unsure: boolean; lo: number | null; hi: number | null }
@@ -48,6 +48,9 @@ export function rangeOf(c: Chance): [number, number] {
 }
 /** The best guess as the visitor typed it: "2%", "1 in 200". */
 export const typed = (c: Chance): string => (c.v === null ? "" : c.unit === "in" ? `1 in ${given(c.v)}` : given(c.v) + c.unit);
+
+/** The best guess as a percentage, for sentences where "1 in 20" can't stand: "100% − 5%", "5% of the time". */
+export const asPercent = (c: Chance): string => (c.unit === "in" ? pct1(frac(c), false) : typed(c));
 
 /* ---------- Defaults and patches ---------- */
 

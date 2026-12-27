@@ -19,26 +19,33 @@ export interface DistOptions {
   pmf: (j: number) => number;
   /** The likeliest count, or the two that tie, from calc.ts. */
   likeliest: number[];
+  /** Smallest possible count, when it isn't 0. */
+  min?: number;
   /** Largest possible count, when there is one. */
   max?: number;
+  /** Show every count from `min` to `max`, for chances that can rise to more than one peak. */
+  all?: boolean;
   /** The counts asked for, both ends included; null when none in particular. Infinity is allowed. */
   ask: [number, number] | null;
-  /** A count that should be in view if it reasonably can be (the visitor's own). */
-  own?: number;
+  /** A count, or several, that should be in view if it reasonably can be (the visitor's own). */
+  own?: number | number[];
   xLabel: string;
+  /** What is counted along the bottom, when "count" isn't the word for it: "total". */
+  what?: string;
   /** Whether a chance of 0 or 100% at a count is really that, such as a count that can't happen. Without it, 0 reads "less than ...". */
   exact?: (j: number) => boolean;
 }
 
 /** A bar chart of how likely each count is. Shows every count up to 60 of them, otherwise the stretch that is visible. */
-export function distribution({ pmf, likeliest, max = Infinity, ask, own, xLabel, exact = () => false }: DistOptions): DistBlock {
-  let from = 0, to = max;
-  if (max > MAX_BARS) {
+export function distribution({ pmf, likeliest, min = 0, max = Infinity, all = false, ask, own, xLabel, what = "count", exact = () => false }: DistOptions): DistBlock {
+  let from = min, to = max;
+  if (!all && max - min > MAX_BARS) {
     const peak = likeliest[0], visible = (j: number) => pmf(j) >= SEEN * pmf(peak);
     to = lastOk(peak, Number.isFinite(max) ? max : Number.MAX_SAFE_INTEGER / 4, visible);
-    from = peak - lastOk(0, peak, (d) => visible(peak - d));
-    if (own !== undefined) {
-      const a = Math.min(from, own), b = Math.max(to, own);
+    from = peak - lastOk(0, peak - min, (d) => visible(peak - d));
+    // The nearest first, so that one far out can't keep the others from view.
+    for (const x of [own ?? []].flat().sort((p, q) => Math.abs(p - peak) - Math.abs(q - peak))) {
+      const a = Math.min(from, x), b = Math.max(to, x);
       if (b - a < Math.max(MAX_BARS, 2 * (to - from + 1))) { from = a; to = b; }
     }
   }
@@ -49,11 +56,11 @@ export function distribution({ pmf, likeliest, max = Infinity, ask, own, xLabel,
     for (const j of ask ?? []) for (const x of [j - 1, j, j + 1]) if (x >= from && x <= to) at.add(x);
   } else for (let j = from; j <= to; j++) at.add(j);
   const points = [...at].sort((a, b) => a - b).map((j): [number, number] => [j, pmf(j)]);
-  const top = pct(pmf(likeliest[0]), exact(likeliest[0])), cut = from > 0 || to < max;
+  const top = pct(pmf(likeliest[0]), exact(likeliest[0])), cut = from > min || to < max, Whats = `${what[0].toUpperCase()}${what.slice(1)}s`;
   return {
     kind: "dist", points, area, ask, xLabel, exact,
-    caption: cut ? `Counts from ${whole(from)} to ${whole(to)} shown; the rest are too unlikely to see.` : "",
-    text: `Chart of the chance of each count. ${points.length <= 12 ? points.map(([j, p]) => `${j}: ${pct(p, exact(j))}`).join("; ") : `${likeliest.length > 1 ? `The likeliest are ${likeliest.map(whole).join(" and ")}, at ${top} each` : `The likeliest is ${whole(likeliest[0])}, at ${top}`}. Counts from ${whole(from)} to ${whole(to)} are shown`}.`,
+    caption: cut ? `${Whats} from ${whole(from)} to ${whole(to)} shown; the rest are too unlikely to see.` : "",
+    text: `Chart of the chance of each ${what}. ${points.length <= 12 ? points.map(([j, p]) => `${j}: ${pct(p, exact(j))}`).join("; ") : `${likeliest.length > 4 ? `${likeliest.length} ${what}s tie as the likeliest, at ${top} each` : likeliest.length > 1 ? `The likeliest are ${likeliest.map(whole).join(" and ")}, at ${top} each` : `The likeliest is ${whole(likeliest[0])}, at ${top}`}. ${Whats} from ${whole(from)} to ${whole(to)} are shown`}.`,
   };
 }
 

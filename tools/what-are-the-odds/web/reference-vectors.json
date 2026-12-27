@@ -8824,6 +8824,8540 @@
 "rel": 1e-09,
 "abs": 1e-13,
 "note": "moneyline at exactly 0.5 is +100"
+},
+{
+"fn": "binomBetween",
+"args": [
+3,
+6,
+10,
+0.5
+],
+"want": 0.7734375,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b (both included) in n tries"
+},
+{
+"fn": "binomBetween",
+"args": [
+2,
+4,
+20,
+0.1
+],
+"want": 0.565078506590369,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b (both included) in n tries"
+},
+{
+"fn": "binomBetween",
+"args": [
+0,
+3,
+12,
+0.3
+],
+"want": 0.492515773435,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b (both included) in n tries"
+},
+{
+"fn": "binomBetween",
+"args": [
+5,
+12,
+12,
+0.7
+],
+"want": 0.99051062887,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b (both included) in n tries"
+},
+{
+"fn": "binomBetween",
+"args": [
+4,
+4,
+9,
+0.25
+],
+"want": 0.11679840087890625,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b (both included) in n tries"
+},
+{
+"fn": "binomBetween",
+"args": [
+45,
+55,
+100,
+0.5
+],
+"want": 0.7287469759261652,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b (both included) in n tries"
+},
+{
+"fn": "binomBetween",
+"args": [
+1,
+3,
+1000,
+0.002
+],
+"want": 0.7222397164580031,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b (both included) in n tries"
+},
+{
+"fn": "binomBetween",
+"args": [
+0,
+10,
+10,
+0.4
+],
+"want": 1,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b (both included) in n tries"
+},
+{
+"fn": "binomBetween",
+"args": [
+2,
+5,
+8,
+0
+],
+"want": 0,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b (both included) in n tries"
+},
+{
+"fn": "binomBetween",
+"args": [
+2,
+5,
+8,
+1
+],
+"want": 0,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b (both included) in n tries"
+},
+{
+"fn": "binomBetween",
+"args": [
+0,
+0,
+8,
+0
+],
+"want": 1,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b (both included) in n tries"
+},
+{
+"fn": "binomBetween",
+"args": [
+90,
+110,
+2000,
+0.05
+],
+"want": 0.7188617807900068,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b (both included) in n tries"
+},
+{
+"fn": "binomBetweenPeak",
+"args": [
+3,
+6,
+10
+],
+"want": 0.4472410092757623,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the chance each time at which from a to b of n is likeliest; 0 when a is 0, 1 when b is n"
+},
+{
+"fn": "binomBetweenPeak",
+"args": [
+2,
+4,
+20
+],
+"want": 0.1452060516057426,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the chance each time at which from a to b of n is likeliest; 0 when a is 0, 1 when b is n"
+},
+{
+"fn": "binomBetweenPeak",
+"args": [
+1,
+1,
+5
+],
+"want": 0.2,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the chance each time at which from a to b of n is likeliest; 0 when a is 0, 1 when b is n"
+},
+{
+"fn": "binomBetweenPeak",
+"args": [
+7,
+9,
+30
+],
+"want": 0.2657758759124731,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the chance each time at which from a to b of n is likeliest; 0 when a is 0, 1 when b is n"
+},
+{
+"fn": "binomBetweenPeak",
+"args": [
+1,
+19,
+20
+],
+"want": 0.5,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the chance each time at which from a to b of n is likeliest; 0 when a is 0, 1 when b is n"
+},
+{
+"fn": "binomBetweenPeak",
+"args": [
+0,
+4,
+10
+],
+"want": 0,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the chance each time at which from a to b of n is likeliest; 0 when a is 0, 1 when b is n"
+},
+{
+"fn": "binomBetweenPeak",
+"args": [
+5,
+10,
+10
+],
+"want": 1,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the chance each time at which from a to b of n is likeliest; 0 when a is 0, 1 when b is n"
+},
+{
+"fn": "binomBetweenPeak",
+"args": [
+45,
+55,
+100
+],
+"want": 0.5,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the chance each time at which from a to b of n is likeliest; 0 when a is 0, 1 when b is n"
+},
+{
+"fn": "binomBetweenPeak",
+"args": [
+1,
+3,
+1000
+],
+"want": 0.0018174535746965604,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the chance each time at which from a to b of n is likeliest; 0 when a is 0, 1 when b is n"
+},
+{
+"fn": "binomBetweenPeak",
+"args": [
+0,
+10,
+10
+],
+"want": null,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "every count is included, so there is no peak: NaN"
+},
+{
+"fn": "poisBetween",
+"args": [
+3,
+6,
+4.5
+],
+"want": 0.6574725078153754,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b events when the average is mu"
+},
+{
+"fn": "poisBetween",
+"args": [
+0,
+2,
+2
+],
+"want": 0.6766764161830635,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b events when the average is mu"
+},
+{
+"fn": "poisBetween",
+"args": [
+2,
+2,
+0.5
+],
+"want": 0.07581633246407918,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b events when the average is mu"
+},
+{
+"fn": "poisBetween",
+"args": [
+10,
+20,
+12.5
+],
+"want": 0.7812607774890049,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b events when the average is mu"
+},
+{
+"fn": "poisBetween",
+"args": [
+1,
+1000,
+3
+],
+"want": 0.950212931632136,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b events when the average is mu"
+},
+{
+"fn": "poisBetween",
+"args": [
+5,
+5,
+0
+],
+"want": 0.0,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b events when the average is mu"
+},
+{
+"fn": "poisBetween",
+"args": [
+0,
+0,
+0
+],
+"want": 1.0,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b events when the average is mu"
+},
+{
+"fn": "poisBetween",
+"args": [
+95,
+105,
+100
+],
+"want": 0.41762857551709825,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b events when the average is mu"
+},
+{
+"fn": "poisBetweenPeak",
+"args": [
+3,
+6
+],
+"want": 4.355877174692862,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the average at which from a to b events is likeliest; 0 when a is 0"
+},
+{
+"fn": "poisBetweenPeak",
+"args": [
+1,
+1
+],
+"want": 1.0,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the average at which from a to b events is likeliest; 0 when a is 0"
+},
+{
+"fn": "poisBetweenPeak",
+"args": [
+2,
+10
+],
+"want": 5.356271212458357,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the average at which from a to b events is likeliest; 0 when a is 0"
+},
+{
+"fn": "poisBetweenPeak",
+"args": [
+5,
+5
+],
+"want": 5.0,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the average at which from a to b events is likeliest; 0 when a is 0"
+},
+{
+"fn": "poisBetweenPeak",
+"args": [
+0,
+4
+],
+"want": 0,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the average at which from a to b events is likeliest; 0 when a is 0"
+},
+{
+"fn": "poisBetweenPeak",
+"args": [
+95,
+105
+],
+"want": 99.94996795793033,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the average at which from a to b events is likeliest; 0 when a is 0"
+},
+{
+"fn": "hyperBetween",
+"args": [
+1,
+2,
+52,
+4,
+5
+],
+"want": 0.33940345368916797,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b of the kind looked for among n drawn from N holding K"
+},
+{
+"fn": "hyperBetween",
+"args": [
+2,
+4,
+200,
+10,
+20
+],
+"want": 0.2617241238910861,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b of the kind looked for among n drawn from N holding K"
+},
+{
+"fn": "hyperBetween",
+"args": [
+0,
+1,
+50,
+5,
+10
+],
+"want": 0.7418999792331363,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b of the kind looked for among n drawn from N holding K"
+},
+{
+"fn": "hyperBetween",
+"args": [
+3,
+9,
+30,
+12,
+9
+],
+"want": 0.8130934532733634,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b of the kind looked for among n drawn from N holding K"
+},
+{
+"fn": "hyperBetween",
+"args": [
+2,
+2,
+10,
+2,
+5
+],
+"want": 0.2222222222222222,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b of the kind looked for among n drawn from N holding K"
+},
+{
+"fn": "hyperBetween",
+"args": [
+1,
+5,
+1000,
+3,
+400
+],
+"want": 0.7844325287211059,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b of the kind looked for among n drawn from N holding K"
+},
+{
+"fn": "hyperBetween",
+"args": [
+4,
+6,
+20,
+3,
+10
+],
+"want": 0,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of from a to b of the kind looked for among n drawn from N holding K"
+},
+{
+"fn": "chanceForAtLeast",
+"args": [
+1,
+10,
+0.5
+],
+"want": 0.06696700846319259,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the chance each time at which at least k in n tries has the target chance"
+},
+{
+"fn": "chanceForAtLeast",
+"args": [
+3,
+20,
+0.9
+],
+"want": 0.2447653171286116,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the chance each time at which at least k in n tries has the target chance"
+},
+{
+"fn": "chanceForAtLeast",
+"args": [
+10,
+10,
+0.01
+],
+"want": 0.6309573444801932,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the chance each time at which at least k in n tries has the target chance"
+},
+{
+"fn": "chanceForAtLeast",
+"args": [
+2,
+5,
+0.95
+],
+"want": 0.6574083180011387,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the chance each time at which at least k in n tries has the target chance"
+},
+{
+"fn": "chanceForAtLeast",
+"args": [
+20,
+20,
+0.95
+],
+"want": 0.9974386212234697,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the chance each time at which at least k in n tries has the target chance"
+},
+{
+"fn": "chanceForAtLeast",
+"args": [
+1,
+100,
+0.99
+],
+"want": 0.04500741397856405,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the chance each time at which at least k in n tries has the target chance"
+},
+{
+"fn": "chanceForAtLeast",
+"args": [
+50,
+100,
+0.5
+],
+"want": 0.4950166993845525,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the chance each time at which at least k in n tries has the target chance"
+},
+{
+"fn": "chanceForAtLeast",
+"args": [
+1,
+1,
+0.3
+],
+"want": 0.3,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the chance each time at which at least k in n tries has the target chance"
+},
+{
+"fn": "chanceForAtLeast",
+"args": [
+5,
+1000,
+0.9
+],
+"want": 0.00797763596295813,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the chance each time at which at least k in n tries has the target chance"
+},
+{
+"fn": "binomAllow",
+"args": [
+0.95,
+200,
+0.9
+],
+"want": 187,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m happen"
+},
+{
+"fn": "binomAllow",
+"args": [
+0.5,
+10,
+0.5
+],
+"want": 5,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m happen"
+},
+{
+"fn": "binomAllow",
+"args": [
+0.99,
+100,
+0.01
+],
+"want": 4,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m happen"
+},
+{
+"fn": "binomAllow",
+"args": [
+0.9,
+30,
+0.2
+],
+"want": 9,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m happen"
+},
+{
+"fn": "binomAllow",
+"args": [
+0.999,
+500,
+0.03
+],
+"want": 28,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m happen"
+},
+{
+"fn": "binomAllow",
+"args": [
+0.95,
+20,
+0
+],
+"want": 0,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m happen"
+},
+{
+"fn": "binomAllow",
+"args": [
+0.95,
+20,
+1
+],
+"want": 20,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m happen"
+},
+{
+"fn": "binomAllow",
+"args": [
+0.8,
+1,
+0.5
+],
+"want": 1,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m happen"
+},
+{
+"fn": "poisAllow",
+"args": [
+0.95,
+2
+],
+"want": 5,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m events happen"
+},
+{
+"fn": "poisAllow",
+"args": [
+0.5,
+4.5
+],
+"want": 4,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m events happen"
+},
+{
+"fn": "poisAllow",
+"args": [
+0.99,
+0.1
+],
+"want": 1,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m events happen"
+},
+{
+"fn": "poisAllow",
+"args": [
+0.9,
+30
+],
+"want": 37,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m events happen"
+},
+{
+"fn": "poisAllow",
+"args": [
+0.999,
+100
+],
+"want": 132,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m events happen"
+},
+{
+"fn": "poisAllow",
+"args": [
+0.95,
+0
+],
+"want": 0,
+"rel": 0,
+"abs": 0,
+"note": "smallest count m with a chance of at least target that no more than m events happen"
+},
+{
+"fn": "meanForAtLeast",
+"args": [
+1,
+0.9
+],
+"want": 2.302585092994046,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the average number at which at least k events has the target chance"
+},
+{
+"fn": "meanForAtLeast",
+"args": [
+3,
+0.5
+],
+"want": 2.6740603137235603,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the average number at which at least k events has the target chance"
+},
+{
+"fn": "meanForAtLeast",
+"args": [
+5,
+0.99
+],
+"want": 11.60462557947718,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the average number at which at least k events has the target chance"
+},
+{
+"fn": "meanForAtLeast",
+"args": [
+1,
+0.5
+],
+"want": 0.6931471805599453,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the average number at which at least k events has the target chance"
+},
+{
+"fn": "meanForAtLeast",
+"args": [
+10,
+0.95
+],
+"want": 15.705216422115463,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the average number at which at least k events has the target chance"
+},
+{
+"fn": "meanForAtLeast",
+"args": [
+2,
+0.01
+],
+"want": 0.14855474025326595,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the average number at which at least k events has the target chance"
+},
+{
+"fn": "drawsForAtLeast",
+"args": [
+1,
+0.5,
+52,
+4
+],
+"want": 9,
+"rel": 0,
+"abs": 0,
+"note": "fewest to draw for the chance of at least k of the kind looked for to reach the target"
+},
+{
+"fn": "drawsForAtLeast",
+"args": [
+1,
+0.95,
+200,
+10
+],
+"want": 51,
+"rel": 0,
+"abs": 0,
+"note": "fewest to draw for the chance of at least k of the kind looked for to reach the target"
+},
+{
+"fn": "drawsForAtLeast",
+"args": [
+2,
+0.9,
+200,
+10
+],
+"want": 67,
+"rel": 0,
+"abs": 0,
+"note": "fewest to draw for the chance of at least k of the kind looked for to reach the target"
+},
+{
+"fn": "drawsForAtLeast",
+"args": [
+3,
+0.5,
+30,
+12
+],
+"want": 7,
+"rel": 0,
+"abs": 0,
+"note": "fewest to draw for the chance of at least k of the kind looked for to reach the target"
+},
+{
+"fn": "drawsForAtLeast",
+"args": [
+1,
+0.99,
+1000,
+1
+],
+"want": 990,
+"rel": 0,
+"abs": 0,
+"note": "fewest to draw for the chance of at least k of the kind looked for to reach the target"
+},
+{
+"fn": "drawsForAtLeast",
+"args": [
+4,
+1,
+20,
+4
+],
+"want": 20,
+"rel": 0,
+"abs": 0,
+"note": "fewest to draw for the chance of at least k of the kind looked for to reach the target"
+},
+{
+"fn": "drawsForAtLeast",
+"args": [
+1,
+0.3,
+10,
+10
+],
+"want": 1,
+"rel": 0,
+"abs": 0,
+"note": "fewest to draw for the chance of at least k of the kind looked for to reach the target"
+},
+{
+"fn": "drawsForAtLeast",
+"args": [
+3,
+0.5,
+20,
+2
+],
+"want": null,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "the pool holds fewer than k: NaN"
+},
+{
+"fn": "triesForStreak",
+"args": [
+0.5,
+6,
+0.5,
+"success"
+],
+"want": 89,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries for the chance of a streak of r to reach the target"
+},
+{
+"fn": "triesForStreak",
+"args": [
+0.95,
+6,
+0.5,
+"success"
+],
+"want": 368,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries for the chance of a streak of r to reach the target"
+},
+{
+"fn": "triesForStreak",
+"args": [
+0.5,
+6,
+0.5,
+"either"
+],
+"want": 45,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries for the chance of a streak of r to reach the target"
+},
+{
+"fn": "triesForStreak",
+"args": [
+0.9,
+3,
+0.2,
+"success"
+],
+"want": 354,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries for the chance of a streak of r to reach the target"
+},
+{
+"fn": "triesForStreak",
+"args": [
+0.5,
+10,
+0.5,
+"success"
+],
+"want": 1421,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries for the chance of a streak of r to reach the target"
+},
+{
+"fn": "triesForStreak",
+"args": [
+0.99,
+2,
+0.5,
+"either"
+],
+"want": 8,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries for the chance of a streak of r to reach the target"
+},
+{
+"fn": "triesForStreak",
+"args": [
+0.5,
+1,
+0.1,
+"success"
+],
+"want": 7,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries for the chance of a streak of r to reach the target"
+},
+{
+"fn": "triesForStreak",
+"args": [
+0.75,
+4,
+0.9,
+"success"
+],
+"want": 6,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries for the chance of a streak of r to reach the target"
+},
+{
+"fn": "binomRareHigh",
+"args": [
+100,
+0.5,
+0.025
+],
+"want": 61,
+"rel": 0,
+"abs": 0,
+"note": "smallest count whose 'this many or more' chance is at most level; n + 1 when there is none"
+},
+{
+"fn": "binomRareLow",
+"args": [
+100,
+0.5,
+0.025
+],
+"want": 39,
+"rel": 0,
+"abs": 0,
+"note": "largest count whose 'this many or fewer' chance is at most level; -1 when there is none"
+},
+{
+"fn": "binomRareHigh",
+"args": [
+10,
+0.5,
+0.025
+],
+"want": 9,
+"rel": 0,
+"abs": 0,
+"note": "smallest count whose 'this many or more' chance is at most level; n + 1 when there is none"
+},
+{
+"fn": "binomRareLow",
+"args": [
+10,
+0.5,
+0.025
+],
+"want": 1,
+"rel": 0,
+"abs": 0,
+"note": "largest count whose 'this many or fewer' chance is at most level; -1 when there is none"
+},
+{
+"fn": "binomRareHigh",
+"args": [
+20,
+0.1,
+0.05
+],
+"want": 5,
+"rel": 0,
+"abs": 0,
+"note": "smallest count whose 'this many or more' chance is at most level; n + 1 when there is none"
+},
+{
+"fn": "binomRareLow",
+"args": [
+20,
+0.1,
+0.05
+],
+"want": -1,
+"rel": 0,
+"abs": 0,
+"note": "largest count whose 'this many or fewer' chance is at most level; -1 when there is none"
+},
+{
+"fn": "binomRareHigh",
+"args": [
+1000,
+0.01,
+0.005
+],
+"want": 20,
+"rel": 0,
+"abs": 0,
+"note": "smallest count whose 'this many or more' chance is at most level; n + 1 when there is none"
+},
+{
+"fn": "binomRareLow",
+"args": [
+1000,
+0.01,
+0.005
+],
+"want": 2,
+"rel": 0,
+"abs": 0,
+"note": "largest count whose 'this many or fewer' chance is at most level; -1 when there is none"
+},
+{
+"fn": "binomRareHigh",
+"args": [
+5,
+0.5,
+0.025
+],
+"want": 6,
+"rel": 0,
+"abs": 0,
+"note": "smallest count whose 'this many or more' chance is at most level; n + 1 when there is none"
+},
+{
+"fn": "binomRareLow",
+"args": [
+5,
+0.5,
+0.025
+],
+"want": -1,
+"rel": 0,
+"abs": 0,
+"note": "largest count whose 'this many or fewer' chance is at most level; -1 when there is none"
+},
+{
+"fn": "binomRareHigh",
+"args": [
+12,
+0.25,
+0.025
+],
+"want": 7,
+"rel": 0,
+"abs": 0,
+"note": "smallest count whose 'this many or more' chance is at most level; n + 1 when there is none"
+},
+{
+"fn": "binomRareLow",
+"args": [
+12,
+0.25,
+0.025
+],
+"want": -1,
+"rel": 0,
+"abs": 0,
+"note": "largest count whose 'this many or fewer' chance is at most level; -1 when there is none"
+},
+{
+"fn": "binomRareHigh",
+"args": [
+50,
+0.9,
+0.025
+],
+"want": 50,
+"rel": 0,
+"abs": 0,
+"note": "smallest count whose 'this many or more' chance is at most level; n + 1 when there is none"
+},
+{
+"fn": "binomRareLow",
+"args": [
+50,
+0.9,
+0.025
+],
+"want": 40,
+"rel": 0,
+"abs": 0,
+"note": "largest count whose 'this many or fewer' chance is at most level; -1 when there is none"
+},
+{
+"fn": "binomRareHigh",
+"args": [
+3,
+0.5,
+0.01
+],
+"want": 4,
+"rel": 0,
+"abs": 0,
+"note": "smallest count whose 'this many or more' chance is at most level; n + 1 when there is none"
+},
+{
+"fn": "binomRareLow",
+"args": [
+3,
+0.5,
+0.01
+],
+"want": -1,
+"rel": 0,
+"abs": 0,
+"note": "largest count whose 'this many or fewer' chance is at most level; -1 when there is none"
+},
+{
+"fn": "betaRange",
+"args": [
+1,
+1,
+90
+],
+"want": {
+"lo": 0.05,
+"hi": 0.95
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+1,
+1,
+95
+],
+"want": {
+"lo": 0.025,
+"hi": 0.975
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+1,
+1,
+99
+],
+"want": {
+"lo": 0.005,
+"hi": 0.995
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+1,
+1
+],
+"want": 0.95,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+1,
+1
+],
+"want": 0.9,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+1,
+1
+],
+"want": 0.5,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+1,
+1
+],
+"want": 0.1,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaRange",
+"args": [
+4,
+38,
+90
+],
+"want": {
+"lo": 0.03401599112925994,
+"hi": 0.1783953555392591
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+4,
+38,
+95
+],
+"want": {
+"lo": 0.027227466798360828,
+"hi": 0.19924597837666297
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+4,
+38,
+99
+],
+"want": {
+"lo": 0.01688151076259208,
+"hi": 0.2429054527469944
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+4,
+38
+],
+"want": 0.8525945013114198,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+4,
+38
+],
+"want": 0.40309840021764215,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+4,
+38
+],
+"want": 5.2395989769138396e-09,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+4,
+38
+],
+"want": 7.83793e-35,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaRange",
+"args": [
+1,
+21,
+90
+],
+"want": {
+"lo": 0.0,
+"hi": 0.10384949805339537
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+1,
+21,
+95
+],
+"want": {
+"lo": 0.0,
+"hi": 0.1329459110265234
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+1,
+21,
+99
+],
+"want": {
+"lo": 0.0,
+"hi": 0.19691427786084856
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+1,
+21
+],
+"want": 0.34056162628811515,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+1,
+21
+],
+"want": 0.10941898913151236,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+1,
+21
+],
+"want": 4.76837158203125e-07,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+1,
+21
+],
+"want": 1e-21,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaRange",
+"args": [
+41,
+1,
+90
+],
+"want": {
+"lo": 0.945387283130794,
+"hi": 1.0
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+41,
+1,
+95
+],
+"want": {
+"lo": 0.9295388827298359,
+"hi": 1.0
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+41,
+1,
+99
+],
+"want": {
+"lo": 0.8937571151054241,
+"hi": 1.0
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+41,
+1
+],
+"want": 1.0,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+41,
+1
+],
+"want": 1.0,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+41,
+1
+],
+"want": 0.9999999999995453,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+41,
+1
+],
+"want": 0.9866972053527089,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaRange",
+"args": [
+0.5,
+0.5,
+90
+],
+"want": {
+"lo": 0.0061558297024311365,
+"hi": 0.9938441702975689
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+0.5,
+0.5,
+95
+],
+"want": {
+"lo": 0.001541333133436012,
+"hi": 0.998458666866564
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+0.5,
+0.5,
+99
+],
+"want": {
+"lo": 6.168375916970068e-05,
+"hi": 0.9999383162408303
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+0.5,
+0.5
+],
+"want": 0.8564337068712937,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+0.5,
+0.5
+],
+"want": 0.7951672353008665,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+0.5,
+0.5
+],
+"want": 0.5,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+0.5,
+0.5
+],
+"want": 0.20483276469913345,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaRange",
+"args": [
+2.5,
+47.5,
+90
+],
+"want": {
+"lo": 0.011801329624482918,
+"hi": 0.10840921960970598
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+2.5,
+47.5,
+95
+],
+"want": {
+"lo": 0.008577499009341922,
+"hi": 0.1245477826444814
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+2.5,
+47.5,
+99
+],
+"want": {
+"lo": 0.004258088575312965,
+"hi": 0.15938907254659804
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+2.5,
+47.5
+],
+"want": 0.42213489093280904,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+2.5,
+47.5
+],
+"want": 0.07069419808111282,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+2.5,
+47.5
+],
+"want": 4.690295984156894e-13,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+2.5,
+47.5
+],
+"want": 6.93692098645386e-46,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaRange",
+"args": [
+0.2,
+19.8,
+90
+],
+"want": {
+"lo": 0.0,
+"hi": 0.03069460399923562
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+0.2,
+19.8,
+95
+],
+"want": {
+"lo": 0.0,
+"hi": 0.05172373444947911
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+0.2,
+19.8,
+99
+],
+"want": {
+"lo": 0.0,
+"hi": 0.10728392689644958
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+0.2,
+19.8
+],
+"want": 0.052760006656439595,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+0.2,
+19.8
+],
+"want": 0.012254789517938404,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+0.2,
+19.8
+],
+"want": 3.6617493077887715e-08,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+0.2,
+19.8
+],
+"want": 3.418021589122973e-22,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaRange",
+"args": [
+13,
+149,
+90
+],
+"want": {
+"lo": 0.04842102546337919,
+"hi": 0.11796481896448704
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+13,
+149,
+95
+],
+"want": {
+"lo": 0.043693890773989295,
+"hi": 0.12657634103495954
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+13,
+149,
+99
+],
+"want": {
+"lo": 0.035374607916783665,
+"hi": 0.14435322515285348
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+13,
+149
+],
+"want": 0.938727872982951,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+13,
+149
+],
+"want": 0.17276568790247832,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+13,
+149
+],
+"want": 1.54609968795997e-31,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+13,
+149
+],
+"want": 0.0,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaRange",
+"args": [
+3.3,
+0.7,
+90
+],
+"want": {
+"lo": 0.5738191304576541,
+"hi": 1.0
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+3.3,
+0.7,
+95
+],
+"want": {
+"lo": 0.4711418819548193,
+"hi": 1.0
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+3.3,
+0.7,
+99
+],
+"want": {
+"lo": 0.29461809029680364,
+"hi": 1.0
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+3.3,
+0.7
+],
+"want": 0.9999731243364762,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+3.3,
+0.7
+],
+"want": 0.9997320282368983,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+3.3,
+0.7
+],
+"want": 0.9384730440393805,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+3.3,
+0.7
+],
+"want": 0.4463750937466507,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaRange",
+"args": [
+1,
+0.5,
+90
+],
+"want": {
+"lo": 0.0975,
+"hi": 0.9975
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+1,
+0.5,
+95
+],
+"want": {
+"lo": 0.049375,
+"hi": 0.999375
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+1,
+0.5,
+99
+],
+"want": {
+"lo": 0.009975,
+"hi": 0.999975
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+1,
+0.5
+],
+"want": 0.9746794344808964,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+1,
+0.5
+],
+"want": 0.9486832980505138,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+1,
+0.5
+],
+"want": 0.7071067811865476,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+1,
+0.5
+],
+"want": 0.31622776601683794,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaRange",
+"args": [
+0.5,
+3,
+90
+],
+"want": {
+"lo": 0.0,
+"hi": 0.38624888180536915
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+0.5,
+3,
+95
+],
+"want": {
+"lo": 0.0,
+"hi": 0.4994735131761163
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+0.5,
+3,
+99
+],
+"want": {
+"lo": 0.0,
+"hi": 0.6961259482039219
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+0.5,
+3
+],
+"want": 0.5945030477052725,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+0.5,
+3
+],
+"want": 0.44541555534797045,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+0.5,
+3
+],
+"want": 0.049825262780576765,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+0.5,
+3
+],
+"want": 0.00032497467927108367,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaRange",
+"args": [
+1.5,
+1.5,
+90
+],
+"want": {
+"lo": 0.0973081817399401,
+"hi": 0.9026918182600598
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+1.5,
+1.5,
+95
+],
+"want": {
+"lo": 0.060830275920097356,
+"hi": 0.9391697240799026
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+1.5,
+1.5,
+99
+],
+"want": {
+"lo": 0.020632498206462454,
+"hi": 0.9793675017935376
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+1.5,
+1.5
+],
+"want": 0.9813069632657507,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+1.5,
+1.5
+],
+"want": 0.947955980669086,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+1.5,
+1.5
+],
+"want": 0.5,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+1.5,
+1.5
+],
+"want": 0.05204401933091393,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaRange",
+"args": [
+501,
+501,
+90
+],
+"want": {
+"lo": 0.4740296089988342,
+"hi": 0.5259703910011658
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+501,
+501,
+95
+],
+"want": {
+"lo": 0.46906313988156845,
+"hi": 0.5309368601184316
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+501,
+501,
+99
+],
+"want": {
+"lo": 0.45937039297600907,
+"hi": 0.5406296070239909
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+501,
+501
+],
+"want": 1.0,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+501,
+501
+],
+"want": 1.0,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+501,
+501
+],
+"want": 0.5,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+501,
+501
+],
+"want": 0.0,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaRange",
+"args": [
+0.05,
+0.95,
+90
+],
+"want": {
+"lo": 1.0354968931175089e-26,
+"hi": 0.38136977512413484
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+0.05,
+0.95,
+95
+],
+"want": {
+"lo": 9.87526791684636e-33,
+"hi": 0.6303243922966908
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaRange",
+"args": [
+0.05,
+0.95,
+99
+],
+"want": {
+"lo": 1.0354968931175088e-46,
+"hi": 0.9190759517808613
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Beta(a, b); from 0 when a <= 1 < b, up to 1 when b <= 1 < a, otherwise equal tails"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.05,
+0.05,
+0.95
+],
+"want": 0.14254077973789106,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.1,
+0.05,
+0.95
+],
+"want": 0.11219237462107674,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.5,
+0.05,
+0.95
+],
+"want": 0.036681177746210734,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaAbove",
+"args": [
+0.9,
+0.05,
+0.95
+],
+"want": 0.0061722363692931935,
+"rel": 1e-07,
+"abs": 1e-11,
+"note": "chance that a Beta(a, b) rate is above x"
+},
+{
+"fn": "betaBinomPmf",
+"args": [
+1,
+10,
+4,
+38
+],
+"want": 0.3448868909265834,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j in the next m tries when the rate is Beta(a, b)"
+},
+{
+"fn": "betaBinomAtLeast",
+"args": [
+1,
+10,
+4,
+38
+],
+"want": 0.5947579031612645,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "betaBinomPmf",
+"args": [
+2,
+10,
+0.5,
+3.5
+],
+"want": 0.11643791198730469,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j in the next m tries when the rate is Beta(a, b)"
+},
+{
+"fn": "betaBinomAtLeast",
+"args": [
+2,
+10,
+0.5,
+3.5
+],
+"want": 0.30568504333496094,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "betaBinomPmf",
+"args": [
+0,
+10,
+1,
+41
+],
+"want": 0.803921568627451,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j in the next m tries when the rate is Beta(a, b)"
+},
+{
+"fn": "betaBinomAtLeast",
+"args": [
+0,
+10,
+1,
+41
+],
+"want": 1,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "betaBinomPmf",
+"args": [
+7,
+20,
+4.2,
+9.9
+],
+"want": 0.10820852398419065,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j in the next m tries when the rate is Beta(a, b)"
+},
+{
+"fn": "betaBinomAtLeast",
+"args": [
+7,
+20,
+4.2,
+9.9
+],
+"want": 0.4021939957100739,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "betaBinomPmf",
+"args": [
+0,
+5,
+2.5,
+47.5
+],
+"want": 0.7814946348489807,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j in the next m tries when the rate is Beta(a, b)"
+},
+{
+"fn": "betaBinomAtLeast",
+"args": [
+0,
+5,
+2.5,
+47.5
+],
+"want": 1,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "betaBinomPmf",
+"args": [
+3,
+3,
+0.2,
+19.8
+],
+"want": 5.714285714285714e-05,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j in the next m tries when the rate is Beta(a, b)"
+},
+{
+"fn": "betaBinomAtLeast",
+"args": [
+3,
+3,
+0.2,
+19.8
+],
+"want": 5.714285714285714e-05,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "betaBinomPmf",
+"args": [
+1,
+365,
+2,
+2
+],
+"want": 8.86092666357222e-05,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j in the next m tries when the rate is Beta(a, b)"
+},
+{
+"fn": "betaBinomAtLeast",
+"args": [
+1,
+365,
+2,
+2
+],
+"want": 0.9999555739841252,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "betaBinomPmf",
+"args": [
+50,
+100,
+13,
+149
+],
+"want": 3.901428308533211e-15,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j in the next m tries when the rate is Beta(a, b)"
+},
+{
+"fn": "betaBinomAtLeast",
+"args": [
+50,
+100,
+13,
+149
+],
+"want": 5.649124053012799e-15,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "betaBinomPmf",
+"args": [
+2,
+50,
+1,
+101
+],
+"want": 0.0733217772641747,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j in the next m tries when the rate is Beta(a, b)"
+},
+{
+"fn": "betaBinomAtLeast",
+"args": [
+2,
+50,
+1,
+101
+],
+"want": 0.10816777041942605,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "likeliestBetaBinom",
+"args": [
+10,
+4,
+38
+],
+"want": [
+0
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "likeliestBetaBinom",
+"args": [
+10,
+1,
+1
+],
+"want": [
+0,
+1,
+2,
+3,
+4,
+5,
+6,
+7,
+8,
+9,
+10
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "likeliestBetaBinom",
+"args": [
+10,
+0.5,
+3.5
+],
+"want": [
+0
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "likeliestBetaBinom",
+"args": [
+20,
+4.2,
+9.9
+],
+"want": [
+5
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "likeliestBetaBinom",
+"args": [
+5,
+41,
+1
+],
+"want": [
+5
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "likeliestBetaBinom",
+"args": [
+4,
+2,
+2
+],
+"want": [
+2
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "likeliestBetaBinom",
+"args": [
+3,
+3,
+3
+],
+"want": [
+1,
+2
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "likeliestBetaBinom",
+"args": [
+100,
+13,
+149
+],
+"want": [
+7
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "likeliestBetaBinom",
+"args": [
+1,
+0.5,
+0.5
+],
+"want": [
+0,
+1
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "likeliestBetaBinom",
+"args": [
+9,
+1,
+21
+],
+"want": [
+0
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "checksNeeded",
+"args": [
+0.01,
+0,
+95,
+1,
+1
+],
+"want": 298,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n so that, after c in n, the rate is level% likely to be at or below the limit, starting from Beta(a0, b0)"
+},
+{
+"fn": "checksNeeded",
+"args": [
+0.01,
+0,
+90,
+1,
+1
+],
+"want": 229,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n so that, after c in n, the rate is level% likely to be at or below the limit, starting from Beta(a0, b0)"
+},
+{
+"fn": "checksNeeded",
+"args": [
+0.1,
+0,
+95,
+1,
+1
+],
+"want": 28,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n so that, after c in n, the rate is level% likely to be at or below the limit, starting from Beta(a0, b0)"
+},
+{
+"fn": "checksNeeded",
+"args": [
+0.05,
+1,
+95,
+1,
+1
+],
+"want": 92,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n so that, after c in n, the rate is level% likely to be at or below the limit, starting from Beta(a0, b0)"
+},
+{
+"fn": "checksNeeded",
+"args": [
+0.05,
+2,
+90,
+1,
+1
+],
+"want": 104,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n so that, after c in n, the rate is level% likely to be at or below the limit, starting from Beta(a0, b0)"
+},
+{
+"fn": "checksNeeded",
+"args": [
+0.001,
+0,
+99,
+1,
+1
+],
+"want": 4602,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n so that, after c in n, the rate is level% likely to be at or below the limit, starting from Beta(a0, b0)"
+},
+{
+"fn": "checksNeeded",
+"args": [
+0.02,
+0,
+95,
+0.4,
+19.6
+],
+"want": 63,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n so that, after c in n, the rate is level% likely to be at or below the limit, starting from Beta(a0, b0)"
+},
+{
+"fn": "checksNeeded",
+"args": [
+0.02,
+3,
+95,
+2,
+98
+],
+"want": 357,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n so that, after c in n, the rate is level% likely to be at or below the limit, starting from Beta(a0, b0)"
+},
+{
+"fn": "checksNeeded",
+"args": [
+0.5,
+0,
+95,
+1,
+1
+],
+"want": 4,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n so that, after c in n, the rate is level% likely to be at or below the limit, starting from Beta(a0, b0)"
+},
+{
+"fn": "checksNeeded",
+"args": [
+0.1,
+0,
+95,
+5,
+5
+],
+"want": 80,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n so that, after c in n, the rate is level% likely to be at or below the limit, starting from Beta(a0, b0)"
+},
+{
+"fn": "checksNeeded",
+"args": [
+0.2,
+4,
+99,
+1,
+1
+],
+"want": 54,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n so that, after c in n, the rate is level% likely to be at or below the limit, starting from Beta(a0, b0)"
+},
+{
+"fn": "checksNeededClassical",
+"args": [
+0.01,
+0,
+95
+],
+"want": 299,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n at which c or fewer would have a chance of at most 100% - level if the rate were the limit"
+},
+{
+"fn": "checksNeededClassical",
+"args": [
+0.01,
+0,
+90
+],
+"want": 230,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n at which c or fewer would have a chance of at most 100% - level if the rate were the limit"
+},
+{
+"fn": "checksNeededClassical",
+"args": [
+0.1,
+0,
+95
+],
+"want": 29,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n at which c or fewer would have a chance of at most 100% - level if the rate were the limit"
+},
+{
+"fn": "checksNeededClassical",
+"args": [
+0.05,
+1,
+95
+],
+"want": 93,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n at which c or fewer would have a chance of at most 100% - level if the rate were the limit"
+},
+{
+"fn": "checksNeededClassical",
+"args": [
+0.05,
+2,
+90
+],
+"want": 105,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n at which c or fewer would have a chance of at most 100% - level if the rate were the limit"
+},
+{
+"fn": "checksNeededClassical",
+"args": [
+0.001,
+0,
+99
+],
+"want": 4603,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n at which c or fewer would have a chance of at most 100% - level if the rate were the limit"
+},
+{
+"fn": "checksNeededClassical",
+"args": [
+0.5,
+0,
+95
+],
+"want": 5,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n at which c or fewer would have a chance of at most 100% - level if the rate were the limit"
+},
+{
+"fn": "checksNeededClassical",
+"args": [
+0.2,
+4,
+99
+],
+"want": 55,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n at which c or fewer would have a chance of at most 100% - level if the rate were the limit"
+},
+{
+"fn": "checksNeededClassical",
+"args": [
+0.02,
+3,
+95
+],
+"want": 386,
+"rel": 0,
+"abs": 0,
+"note": "fewest tries n at which c or fewer would have a chance of at most 100% - level if the rate were the limit"
+},
+{
+"fn": "gammaRange",
+"args": [
+1,
+2,
+90
+],
+"want": {
+"lo": 0.0,
+"hi": 1.151292546497023
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+1,
+2,
+95
+],
+"want": {
+"lo": 0.0,
+"hi": 1.4978661367769954
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+1,
+2,
+99
+],
+"want": {
+"lo": 0.0,
+"hi": 2.302585092994046
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+8,
+1,
+90
+],
+"want": {
+"lo": 3.9808227861892753,
+"hi": 13.14811380243212
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+8,
+1,
+95
+],
+"want": {
+"lo": 3.4538321767485014,
+"hi": 14.42267536170238
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+8,
+1,
+99
+],
+"want": {
+"lo": 2.5711027215218465,
+"hi": 17.133593268913348
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+0.5,
+0.5,
+90
+],
+"want": {
+"lo": 0.0,
+"hi": 2.7055434540954146
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+0.5,
+0.5,
+95
+],
+"want": {
+"lo": 0.0,
+"hi": 3.841458820694126
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+0.5,
+0.5,
+99
+],
+"want": {
+"lo": 0.0,
+"hi": 6.634896601021215
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+3.5,
+12.25,
+90
+],
+"want": {
+"lo": 0.08846326160400234,
+"hi": 0.5741689979322517
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+3.5,
+12.25,
+95
+],
+"want": {
+"lo": 0.06897425227254508,
+"hi": 0.6535822152909928
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+3.5,
+12.25,
+99
+],
+"want": {
+"lo": 0.04037778298501838,
+"hi": 0.8276628520392908
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+1,
+0.001,
+90
+],
+"want": {
+"lo": 0.0,
+"hi": 2302.5850929940457
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+1,
+0.001,
+95
+],
+"want": {
+"lo": 0.0,
+"hi": 2995.732273553991
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+1,
+0.001,
+99
+],
+"want": {
+"lo": 0.0,
+"hi": 4605.170185988091
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+21,
+4,
+90
+],
+"want": {
+"lo": 3.5180061870853288,
+"hi": 7.2655047101085035
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+21,
+4,
+95
+],
+"want": {
+"lo": 3.2498327460190466,
+"hi": 7.72209447566865
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+21,
+4,
+99
+],
+"want": {
+"lo": 2.767307912933822,
+"hi": 8.66699968211255
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+0.3,
+7,
+90
+],
+"want": {
+"lo": 0.0,
+"hi": 0.12640153905146342
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+0.3,
+7,
+95
+],
+"want": {
+"lo": 0.0,
+"hi": 0.19604999201441248
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+0.3,
+7,
+99
+],
+"want": {
+"lo": 0.0,
+"hi": 0.37705845101007623
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+150.5,
+30,
+90
+],
+"want": {
+"lo": 4.363516284206185,
+"hi": 5.707704361243465
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+150.5,
+30,
+95
+],
+"want": {
+"lo": 4.2472055084916285,
+"hi": 5.849241116414943
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaRange",
+"args": [
+150.5,
+30,
+99
+],
+"want": {
+"lo": 4.0259720173034745,
+"hi": 6.132492197599154
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of Gamma(shape, rate); from 0 when the shape is 1 or less, otherwise equal tails"
+},
+{
+"fn": "gammaPoisPmf",
+"args": [
+0,
+8,
+1,
+1
+],
+"want": 0.00390625,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j events in a coming stretch t when the rate is Gamma(shape, rate)"
+},
+{
+"fn": "gammaPoisAtLeast",
+"args": [
+0,
+8,
+1,
+1
+],
+"want": 1.0,
+"rel": 1e-09,
+"abs": 1e-12
+},
+{
+"fn": "gammaPoisPmf",
+"args": [
+12,
+8,
+1,
+1
+],
+"want": 0.048053741455078125,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j events in a coming stretch t when the rate is Gamma(shape, rate)"
+},
+{
+"fn": "gammaPoisAtLeast",
+"args": [
+12,
+8,
+1,
+1
+],
+"want": 0.1796417236328125,
+"rel": 1e-09,
+"abs": 1e-12
+},
+{
+"fn": "gammaPoisPmf",
+"args": [
+3,
+1,
+2,
+0.5
+],
+"want": 0.0064,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j events in a coming stretch t when the rate is Gamma(shape, rate)"
+},
+{
+"fn": "gammaPoisAtLeast",
+"args": [
+3,
+1,
+2,
+0.5
+],
+"want": 0.008,
+"rel": 1e-09,
+"abs": 1e-12
+},
+{
+"fn": "gammaPoisPmf",
+"args": [
+0,
+0.5,
+0.5,
+3
+],
+"want": 0.37796447300922725,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j events in a coming stretch t when the rate is Gamma(shape, rate)"
+},
+{
+"fn": "gammaPoisAtLeast",
+"args": [
+0,
+0.5,
+0.5,
+3
+],
+"want": 1.0,
+"rel": 1e-09,
+"abs": 1e-12
+},
+{
+"fn": "gammaPoisPmf",
+"args": [
+5,
+3.5,
+12.25,
+10
+],
+"want": 0.07991122750704406,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j events in a coming stretch t when the rate is Gamma(shape, rate)"
+},
+{
+"fn": "gammaPoisAtLeast",
+"args": [
+5,
+3.5,
+12.25,
+10
+],
+"want": 0.20357257477179355,
+"rel": 1e-09,
+"abs": 1e-12
+},
+{
+"fn": "gammaPoisPmf",
+"args": [
+2,
+0.3,
+7,
+30
+],
+"want": 0.07779336676993301,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j events in a coming stretch t when the rate is Gamma(shape, rate)"
+},
+{
+"fn": "gammaPoisAtLeast",
+"args": [
+2,
+0.3,
+7,
+30
+],
+"want": 0.2455594857981425,
+"rel": 1e-09,
+"abs": 1e-12
+},
+{
+"fn": "gammaPoisPmf",
+"args": [
+40,
+150.5,
+30,
+6
+],
+"want": 0.01672125346472834,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j events in a coming stretch t when the rate is Gamma(shape, rate)"
+},
+{
+"fn": "gammaPoisAtLeast",
+"args": [
+40,
+150.5,
+30,
+6
+],
+"want": 0.06460459897680125,
+"rel": 1e-09,
+"abs": 1e-12
+},
+{
+"fn": "gammaPoisPmf",
+"args": [
+1,
+21,
+4,
+0.25
+],
+"want": 0.3458299964269317,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of exactly j events in a coming stretch t when the rate is Gamma(shape, rate)"
+},
+{
+"fn": "gammaPoisAtLeast",
+"args": [
+1,
+21,
+4,
+0.25
+],
+"want": 0.7200423838448649,
+"rel": 1e-09,
+"abs": 1e-12
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+8,
+1,
+1,
+90
+],
+"want": [
+2,
+15
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+8,
+1,
+1,
+95
+],
+"want": [
+2,
+17
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "likeliestGammaPois",
+"args": [
+8,
+1,
+1
+],
+"want": [
+6,
+7
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+1,
+2,
+0.5,
+90
+],
+"want": [
+0,
+1
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+1,
+2,
+0.5,
+95
+],
+"want": [
+0,
+2
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "likeliestGammaPois",
+"args": [
+1,
+2,
+0.5
+],
+"want": [
+0
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+0.5,
+0.5,
+3,
+90
+],
+"want": [
+0,
+12
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+0.5,
+0.5,
+3,
+95
+],
+"want": [
+0,
+16
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "likeliestGammaPois",
+"args": [
+0.5,
+0.5,
+3
+],
+"want": [
+0
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+3.5,
+12.25,
+10,
+90
+],
+"want": [
+0,
+7
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+3.5,
+12.25,
+10,
+95
+],
+"want": [
+0,
+8
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "likeliestGammaPois",
+"args": [
+3.5,
+12.25,
+10
+],
+"want": [
+2
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+150.5,
+30,
+6,
+90
+],
+"want": [
+21,
+40
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+150.5,
+30,
+6,
+95
+],
+"want": [
+19,
+43
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "likeliestGammaPois",
+"args": [
+150.5,
+30,
+6
+],
+"want": [
+29
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+21,
+4,
+0.25,
+90
+],
+"want": [
+0,
+3
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+21,
+4,
+0.25,
+95
+],
+"want": [
+0,
+4
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "likeliestGammaPois",
+"args": [
+21,
+4,
+0.25
+],
+"want": [
+1
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+0.3,
+7,
+30,
+90
+],
+"want": [
+0,
+6
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "gammaPoisRange",
+"args": [
+0.3,
+7,
+30,
+95
+],
+"want": [
+0,
+9
+],
+"rel": 0,
+"abs": 0,
+"note": "[lo, hi]: the smallest counts at which the running total reaches (100 - level)/2 % and 100% minus that"
+},
+{
+"fn": "likeliestGammaPois",
+"args": [
+0.3,
+7,
+30
+],
+"want": [
+0
+],
+"rel": 0,
+"abs": 0,
+"note": "every count that is the likeliest, lowest first"
+},
+{
+"fn": "likeliestGammaPois",
+"args": [
+3,
+1,
+1
+],
+"want": [
+1,
+2
+],
+"rel": 0,
+"abs": 0,
+"note": "a tie: counts with equal chance are all listed"
+},
+{
+"fn": "watchNeeded",
+"args": [
+1,
+0,
+90,
+1,
+0
+],
+"want": 2.302585092994046,
+"rel": 1e-08,
+"abs": 1e-10,
+"note": "how long to watch so that, with c events, the rate is level% likely to be at or below the limit, starting from Gamma(shape0, rate0); never below 0"
+},
+{
+"fn": "watchNeeded",
+"args": [
+1,
+0,
+95,
+1,
+0
+],
+"want": 2.995732273553991,
+"rel": 1e-08,
+"abs": 1e-10,
+"note": "how long to watch so that, with c events, the rate is level% likely to be at or below the limit, starting from Gamma(shape0, rate0); never below 0"
+},
+{
+"fn": "watchNeeded",
+"args": [
+1,
+4,
+90,
+1,
+0
+],
+"want": 7.9935895860526305,
+"rel": 1e-08,
+"abs": 1e-10,
+"note": "how long to watch so that, with c events, the rate is level% likely to be at or below the limit, starting from Gamma(shape0, rate0); never below 0"
+},
+{
+"fn": "watchNeeded",
+"args": [
+0.002,
+0,
+95,
+1,
+0
+],
+"want": 1497.8661367769955,
+"rel": 1e-08,
+"abs": 1e-10,
+"note": "how long to watch so that, with c events, the rate is level% likely to be at or below the limit, starting from Gamma(shape0, rate0); never below 0"
+},
+{
+"fn": "watchNeeded",
+"args": [
+0.5,
+2,
+99,
+1,
+0
+],
+"want": 16.81189382977093,
+"rel": 1e-08,
+"abs": 1e-10,
+"note": "how long to watch so that, with c events, the rate is level% likely to be at or below the limit, starting from Gamma(shape0, rate0); never below 0"
+},
+{
+"fn": "watchNeeded",
+"args": [
+0.1,
+1,
+80,
+1,
+0
+],
+"want": 29.94308347002122,
+"rel": 1e-08,
+"abs": 1e-10,
+"note": "how long to watch so that, with c events, the rate is level% likely to be at or below the limit, starting from Gamma(shape0, rate0); never below 0"
+},
+{
+"fn": "watchNeeded",
+"args": [
+2,
+10,
+95,
+1,
+0
+],
+"want": 8.48110961786095,
+"rel": 1e-08,
+"abs": 1e-10,
+"note": "how long to watch so that, with c events, the rate is level% likely to be at or below the limit, starting from Gamma(shape0, rate0); never below 0"
+},
+{
+"fn": "watchNeeded",
+"args": [
+0.002,
+0,
+95,
+2,
+2000
+],
+"want": 371.9322591952892,
+"rel": 1e-08,
+"abs": 1e-10,
+"note": "how long to watch so that, with c events, the rate is level% likely to be at or below the limit, starting from Gamma(shape0, rate0); never below 0"
+},
+{
+"fn": "watchNeeded",
+"args": [
+0.5,
+1,
+90,
+0.5,
+4
+],
+"want": 2.251388631170323,
+"rel": 1e-08,
+"abs": 1e-10,
+"note": "how long to watch so that, with c events, the rate is level% likely to be at or below the limit, starting from Gamma(shape0, rate0); never below 0"
+},
+{
+"fn": "watchNeeded",
+"args": [
+1,
+0,
+50,
+3,
+10
+],
+"want": 0.0,
+"rel": 1e-08,
+"abs": 1e-10,
+"note": "how long to watch so that, with c events, the rate is level% likely to be at or below the limit, starting from Gamma(shape0, rate0); never below 0"
+},
+{
+"fn": "rateHigher",
+"args": [
+7,
+1,
+3,
+1
+],
+"want": 0.88671875,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's, each from a flat start"
+},
+{
+"fn": "rateHigher",
+"args": [
+7,
+2,
+3,
+1
+],
+"want": 0.5274433097935612,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's, each from a flat start"
+},
+{
+"fn": "rateHigher",
+"args": [
+0,
+1,
+0,
+1
+],
+"want": 0.5,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's, each from a flat start"
+},
+{
+"fn": "rateHigher",
+"args": [
+0,
+5,
+4,
+2
+],
+"want": 0.0019039685845183554,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's, each from a flat start"
+},
+{
+"fn": "rateHigher",
+"args": [
+12,
+3.5,
+12,
+3.5
+],
+"want": 0.5,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's, each from a flat start"
+},
+{
+"fn": "rateHigher",
+"args": [
+30,
+10,
+18,
+12
+],
+"want": 0.9908357463623789,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's, each from a flat start"
+},
+{
+"fn": "rateHigher",
+"args": [
+1,
+0.5,
+40,
+100
+],
+"want": 0.9813202855595629,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's, each from a flat start"
+},
+{
+"fn": "rateHigher",
+"args": [
+5,
+1,
+0,
+3
+],
+"want": 0.999755859375,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's, each from a flat start"
+},
+{
+"fn": "rateHigher",
+"args": [
+100,
+52,
+80,
+52
+],
+"want": 0.9315474693285972,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's, each from a flat start"
+},
+{
+"fn": "rateRatio",
+"args": [
+7,
+1,
+3,
+1,
+90
+],
+"want": {
+"lo": 0.7718740877063647,
+"hi": 6.40326854598479
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "rateRatio",
+"args": [
+7,
+1,
+3,
+1,
+95
+],
+"want": {
+"lo": 0.6400364125824589,
+"hi": 8.152191849779593
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "rateRatio",
+"args": [
+7,
+2,
+3,
+1,
+90
+],
+"want": {
+"lo": 0.38593704385318234,
+"hi": 3.201634272992395
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "rateRatio",
+"args": [
+7,
+2,
+3,
+1,
+95
+],
+"want": {
+"lo": 0.32001820629122946,
+"hi": 4.076095924889796
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "rateRatio",
+"args": [
+0,
+5,
+4,
+2,
+90
+],
+"want": {
+"lo": 0.0,
+"hi": 0.2339572769844454
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "rateRatio",
+"args": [
+0,
+5,
+4,
+2,
+95
+],
+"want": {
+"lo": 0.0,
+"hi": 0.3282256812104321
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "rateRatio",
+"args": [
+12,
+3.5,
+12,
+3.5,
+90
+],
+"want": {
+"lo": 0.5183461693910736,
+"hi": 1.9292126749479956
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "rateRatio",
+"args": [
+12,
+3.5,
+12,
+3.5,
+95
+],
+"want": {
+"lo": 0.45572495056680234,
+"hi": 2.194306014529734
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "rateRatio",
+"args": [
+30,
+10,
+18,
+12,
+90
+],
+"want": {
+"lo": 1.2260458345008443,
+"hi": 3.229972676373734
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "rateRatio",
+"args": [
+30,
+10,
+18,
+12,
+95
+],
+"want": {
+"lo": 1.1205341937647517,
+"hi": 3.5623869953387497
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "rateRatio",
+"args": [
+1,
+0.5,
+40,
+100,
+90
+],
+"want": {
+"lo": 1.7200791752754943,
+"hi": 24.22472243417558
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "rateRatio",
+"args": [
+1,
+0.5,
+40,
+100,
+95
+],
+"want": {
+"lo": 1.1707786940223552,
+"hi": 28.743589408043576
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "rateRatio",
+"args": [
+100,
+52,
+80,
+52,
+90
+],
+"want": {
+"lo": 0.976877722957732,
+"hi": 1.5977382414013237
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "rateRatio",
+"args": [
+100,
+52,
+80,
+52,
+95
+],
+"want": {
+"lo": 0.932200373758729,
+"hi": 1.6758766332385011
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the level% range of A's rate divided by B's; lo is 0 when A saw none; hi is Infinity when B saw none (not in this file)"
+},
+{
+"fn": "diceDist",
+"args": [
+[
+[
+2,
+6
+]
+]
+],
+"want": {
+"min": 2,
+"dist": [
+0.027777777777777776,
+0.05555555555555555,
+0.08333333333333333,
+0.1111111111111111,
+0.1388888888888889,
+0.16666666666666666,
+0.1388888888888889,
+0.1111111111111111,
+0.08333333333333333,
+0.05555555555555555,
+0.027777777777777776
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "groups are [how many, sides]; min is the smallest total and dist the chance of that total, the next, and so on"
+},
+{
+"fn": "diceHighDist",
+"args": [
+[
+[
+2,
+6
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.027777777777777776,
+0.08333333333333333,
+0.1388888888888889,
+0.19444444444444445,
+0.25,
+0.3055555555555556
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the highest single roll is 1, 2, ... up to the most sides"
+},
+{
+"fn": "diceLowDist",
+"args": [
+[
+[
+2,
+6
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.3055555555555556,
+0.25,
+0.19444444444444445,
+0.1388888888888889,
+0.08333333333333333,
+0.027777777777777776
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the lowest single roll is 1, 2, ... up to the fewest sides"
+},
+{
+"fn": "diceMean",
+"args": [
+[
+[
+2,
+6
+]
+]
+],
+"want": 7,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceSd",
+"args": [
+[
+[
+2,
+6
+]
+]
+],
+"want": 2.41522945769824,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceDist",
+"args": [
+[
+[
+1,
+6
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.16666666666666666,
+0.16666666666666666,
+0.16666666666666666,
+0.16666666666666666,
+0.16666666666666666,
+0.16666666666666666
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "groups are [how many, sides]; min is the smallest total and dist the chance of that total, the next, and so on"
+},
+{
+"fn": "diceHighDist",
+"args": [
+[
+[
+1,
+6
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.16666666666666666,
+0.16666666666666666,
+0.16666666666666666,
+0.16666666666666666,
+0.16666666666666666,
+0.16666666666666666
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the highest single roll is 1, 2, ... up to the most sides"
+},
+{
+"fn": "diceLowDist",
+"args": [
+[
+[
+1,
+6
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.16666666666666666,
+0.16666666666666666,
+0.16666666666666666,
+0.16666666666666666,
+0.16666666666666666,
+0.16666666666666666
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the lowest single roll is 1, 2, ... up to the fewest sides"
+},
+{
+"fn": "diceMean",
+"args": [
+[
+[
+1,
+6
+]
+]
+],
+"want": 3.5,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceSd",
+"args": [
+[
+[
+1,
+6
+]
+]
+],
+"want": 1.707825127659933,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceDist",
+"args": [
+[
+[
+3,
+6
+]
+]
+],
+"want": {
+"min": 3,
+"dist": [
+0.004629629629629629,
+0.013888888888888888,
+0.027777777777777776,
+0.046296296296296294,
+0.06944444444444445,
+0.09722222222222222,
+0.11574074074074074,
+0.125,
+0.125,
+0.11574074074074074,
+0.09722222222222222,
+0.06944444444444445,
+0.046296296296296294,
+0.027777777777777776,
+0.013888888888888888,
+0.004629629629629629
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "groups are [how many, sides]; min is the smallest total and dist the chance of that total, the next, and so on"
+},
+{
+"fn": "diceHighDist",
+"args": [
+[
+[
+3,
+6
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.004629629629629629,
+0.032407407407407406,
+0.08796296296296297,
+0.1712962962962963,
+0.2824074074074074,
+0.4212962962962963
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the highest single roll is 1, 2, ... up to the most sides"
+},
+{
+"fn": "diceLowDist",
+"args": [
+[
+[
+3,
+6
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.4212962962962963,
+0.2824074074074074,
+0.1712962962962963,
+0.08796296296296297,
+0.032407407407407406,
+0.004629629629629629
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the lowest single roll is 1, 2, ... up to the fewest sides"
+},
+{
+"fn": "diceMean",
+"args": [
+[
+[
+3,
+6
+]
+]
+],
+"want": 10.5,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceSd",
+"args": [
+[
+[
+3,
+6
+]
+]
+],
+"want": 2.958039891549808,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceDist",
+"args": [
+[
+[
+1,
+20
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "groups are [how many, sides]; min is the smallest total and dist the chance of that total, the next, and so on"
+},
+{
+"fn": "diceHighDist",
+"args": [
+[
+[
+1,
+20
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the highest single roll is 1, 2, ... up to the most sides"
+},
+{
+"fn": "diceLowDist",
+"args": [
+[
+[
+1,
+20
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05,
+0.05
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the lowest single roll is 1, 2, ... up to the fewest sides"
+},
+{
+"fn": "diceMean",
+"args": [
+[
+[
+1,
+20
+]
+]
+],
+"want": 10.5,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceSd",
+"args": [
+[
+[
+1,
+20
+]
+]
+],
+"want": 5.766281297335398,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceDist",
+"args": [
+[
+[
+2,
+6
+],
+[
+1,
+4
+]
+]
+],
+"want": {
+"min": 3,
+"dist": [
+0.006944444444444444,
+0.020833333333333332,
+0.041666666666666664,
+0.06944444444444445,
+0.09722222222222222,
+0.125,
+0.1388888888888889,
+0.1388888888888889,
+0.125,
+0.09722222222222222,
+0.06944444444444445,
+0.041666666666666664,
+0.020833333333333332,
+0.006944444444444444
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "groups are [how many, sides]; min is the smallest total and dist the chance of that total, the next, and so on"
+},
+{
+"fn": "diceHighDist",
+"args": [
+[
+[
+2,
+6
+],
+[
+1,
+4
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.006944444444444444,
+0.04861111111111111,
+0.13194444444444445,
+0.2569444444444444,
+0.25,
+0.3055555555555556
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the highest single roll is 1, 2, ... up to the most sides"
+},
+{
+"fn": "diceLowDist",
+"args": [
+[
+[
+2,
+6
+],
+[
+1,
+4
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.4791666666666667,
+0.2986111111111111,
+0.1597222222222222,
+0.0625
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the lowest single roll is 1, 2, ... up to the fewest sides"
+},
+{
+"fn": "diceMean",
+"args": [
+[
+[
+2,
+6
+],
+[
+1,
+4
+]
+]
+],
+"want": 9.5,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceSd",
+"args": [
+[
+[
+2,
+6
+],
+[
+1,
+4
+]
+]
+],
+"want": 2.6614532371118855,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceDist",
+"args": [
+[
+[
+4,
+6
+]
+]
+],
+"want": {
+"min": 4,
+"dist": [
+0.0007716049382716049,
+0.0030864197530864196,
+0.007716049382716049,
+0.015432098765432098,
+0.02700617283950617,
+0.043209876543209874,
+0.06172839506172839,
+0.08024691358024691,
+0.09645061728395062,
+0.10802469135802469,
+0.11265432098765432,
+0.10802469135802469,
+0.09645061728395062,
+0.08024691358024691,
+0.06172839506172839,
+0.043209876543209874,
+0.02700617283950617,
+0.015432098765432098,
+0.007716049382716049,
+0.0030864197530864196,
+0.0007716049382716049
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "groups are [how many, sides]; min is the smallest total and dist the chance of that total, the next, and so on"
+},
+{
+"fn": "diceHighDist",
+"args": [
+[
+[
+4,
+6
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.0007716049382716049,
+0.011574074074074073,
+0.05015432098765432,
+0.13503086419753085,
+0.2847222222222222,
+0.5177469135802469
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the highest single roll is 1, 2, ... up to the most sides"
+},
+{
+"fn": "diceLowDist",
+"args": [
+[
+[
+4,
+6
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.5177469135802469,
+0.2847222222222222,
+0.13503086419753085,
+0.05015432098765432,
+0.011574074074074073,
+0.0007716049382716049
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the lowest single roll is 1, 2, ... up to the fewest sides"
+},
+{
+"fn": "diceMean",
+"args": [
+[
+[
+4,
+6
+]
+]
+],
+"want": 14,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceSd",
+"args": [
+[
+[
+4,
+6
+]
+]
+],
+"want": 3.415650255319866,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceDist",
+"args": [
+[
+[
+1,
+4
+],
+[
+1,
+6
+],
+[
+1,
+8
+]
+]
+],
+"want": {
+"min": 3,
+"dist": [
+0.005208333333333333,
+0.015625,
+0.03125,
+0.052083333333333336,
+0.07291666666666667,
+0.09375,
+0.109375,
+0.11979166666666667,
+0.11979166666666667,
+0.109375,
+0.09375,
+0.07291666666666667,
+0.052083333333333336,
+0.03125,
+0.015625,
+0.005208333333333333
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "groups are [how many, sides]; min is the smallest total and dist the chance of that total, the next, and so on"
+},
+{
+"fn": "diceHighDist",
+"args": [
+[
+[
+1,
+4
+],
+[
+1,
+6
+],
+[
+1,
+8
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.005208333333333333,
+0.036458333333333336,
+0.09895833333333333,
+0.19270833333333334,
+0.1875,
+0.22916666666666666,
+0.125,
+0.125
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the highest single roll is 1, 2, ... up to the most sides"
+},
+{
+"fn": "diceLowDist",
+"args": [
+[
+[
+1,
+4
+],
+[
+1,
+6
+],
+[
+1,
+8
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.453125,
+0.296875,
+0.171875,
+0.078125
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the lowest single roll is 1, 2, ... up to the fewest sides"
+},
+{
+"fn": "diceMean",
+"args": [
+[
+[
+1,
+4
+],
+[
+1,
+6
+],
+[
+1,
+8
+]
+]
+],
+"want": 10.5,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceSd",
+"args": [
+[
+[
+1,
+4
+],
+[
+1,
+6
+],
+[
+1,
+8
+]
+]
+],
+"want": 3.0686587732536617,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceDist",
+"args": [
+[
+[
+10,
+6
+]
+]
+],
+"want": {
+"min": 10,
+"dist": [
+1.65381716879202e-08,
+1.65381716879202e-07,
+9.095994428356111e-07,
+3.6383977713424442e-06,
+1.1824792756862945e-05,
+3.310941971921624e-05,
+8.260816758116141e-05,
+0.00018754286694101508,
+0.000392946959304984,
+0.0007677019297532558,
+0.0014095152966180629,
+0.0024466571195109147,
+0.004034073528975935,
+0.00634189269716676,
+0.00953533095924571,
+0.013746594459686023,
+0.019041554736320684,
+0.025386755067825027,
+0.03262369361674203,
+0.04045732940015919,
+0.048464367913724195,
+0.05612410482184288,
+0.06287043850763772,
+0.06815810545055802,
+0.07153271938347813,
+0.07269280597469897,
+0.07153271938347813,
+0.06815810545055802,
+0.06287043850763772,
+0.05612410482184288,
+0.048464367913724195,
+0.04045732940015919,
+0.03262369361674203,
+0.025386755067825027,
+0.019041554736320684,
+0.013746594459686023,
+0.00953533095924571,
+0.00634189269716676,
+0.004034073528975935,
+0.0024466571195109147,
+0.0014095152966180629,
+0.0007677019297532558,
+0.000392946959304984,
+0.00018754286694101508,
+8.260816758116141e-05,
+3.310941971921624e-05,
+1.1824792756862945e-05,
+3.6383977713424442e-06,
+9.095994428356111e-07,
+1.65381716879202e-07,
+1.65381716879202e-08
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "groups are [how many, sides]; min is the smallest total and dist the chance of that total, the next, and so on"
+},
+{
+"fn": "diceHighDist",
+"args": [
+[
+[
+10,
+6
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+1.65381716879202e-08,
+1.6918549636742366e-05,
+0.0009596274121915697,
+0.016364967415832612,
+0.1441640529740131,
+0.8384944171101543
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the highest single roll is 1, 2, ... up to the most sides"
+},
+{
+"fn": "diceLowDist",
+"args": [
+[
+[
+10,
+6
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.8384944171101543,
+0.1441640529740131,
+0.016364967415832612,
+0.0009596274121915697,
+1.6918549636742366e-05,
+1.65381716879202e-08
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the lowest single roll is 1, 2, ... up to the fewest sides"
+},
+{
+"fn": "diceMean",
+"args": [
+[
+[
+10,
+6
+]
+]
+],
+"want": 35,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceSd",
+"args": [
+[
+[
+10,
+6
+]
+]
+],
+"want": 5.400617248673217,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceDist",
+"args": [
+[
+[
+2,
+2
+]
+]
+],
+"want": {
+"min": 2,
+"dist": [
+0.25,
+0.5,
+0.25
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "groups are [how many, sides]; min is the smallest total and dist the chance of that total, the next, and so on"
+},
+{
+"fn": "diceHighDist",
+"args": [
+[
+[
+2,
+2
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.25,
+0.75
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the highest single roll is 1, 2, ... up to the most sides"
+},
+{
+"fn": "diceLowDist",
+"args": [
+[
+[
+2,
+2
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.75,
+0.25
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the lowest single roll is 1, 2, ... up to the fewest sides"
+},
+{
+"fn": "diceMean",
+"args": [
+[
+[
+2,
+2
+]
+]
+],
+"want": 3,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceSd",
+"args": [
+[
+[
+2,
+2
+]
+]
+],
+"want": 0.7071067811865476,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceDist",
+"args": [
+[
+[
+1,
+100
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "groups are [how many, sides]; min is the smallest total and dist the chance of that total, the next, and so on"
+},
+{
+"fn": "diceHighDist",
+"args": [
+[
+[
+1,
+100
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the highest single roll is 1, 2, ... up to the most sides"
+},
+{
+"fn": "diceLowDist",
+"args": [
+[
+[
+1,
+100
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01,
+0.01
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the lowest single roll is 1, 2, ... up to the fewest sides"
+},
+{
+"fn": "diceMean",
+"args": [
+[
+[
+1,
+100
+]
+]
+],
+"want": 50.5,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceSd",
+"args": [
+[
+[
+1,
+100
+]
+]
+],
+"want": 28.86607004772212,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceDist",
+"args": [
+[
+[
+5,
+10
+],
+[
+2,
+3
+]
+]
+],
+"want": {
+"min": 7,
+"dist": [
+1.111111111111111e-06,
+7.777777777777777e-06,
+3.111111111111111e-05,
+9.11111111111111e-05,
+0.00021777777777777778,
+0.0004511111111111111,
+0.0008411111111111112,
+0.0014477777777777779,
+0.002341111111111111,
+0.003601111111111111,
+0.0053122222222222225,
+0.007552222222222222,
+0.010375555555555556,
+0.013802222222222223,
+0.017812222222222222,
+0.022345555555555556,
+0.02730222222222222,
+0.03254222222222222,
+0.037885555555555554,
+0.043112222222222225,
+0.04797333333333333,
+0.052213333333333334,
+0.05560333333333333,
+0.05796333333333333,
+0.059173333333333335,
+0.059173333333333335,
+0.05796333333333333,
+0.05560333333333333,
+0.052213333333333334,
+0.04797333333333333,
+0.043112222222222225,
+0.037885555555555554,
+0.03254222222222222,
+0.02730222222222222,
+0.022345555555555556,
+0.017812222222222222,
+0.013802222222222223,
+0.010375555555555556,
+0.007552222222222222,
+0.0053122222222222225,
+0.003601111111111111,
+0.002341111111111111,
+0.0014477777777777779,
+0.0008411111111111112,
+0.0004511111111111111,
+0.00021777777777777778,
+9.11111111111111e-05,
+3.111111111111111e-05,
+7.777777777777777e-06,
+1.111111111111111e-06
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "groups are [how many, sides]; min is the smallest total and dist the chance of that total, the next, and so on"
+},
+{
+"fn": "diceHighDist",
+"args": [
+[
+[
+5,
+10
+],
+[
+2,
+3
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+1.111111111111111e-06,
+0.00014111111111111111,
+0.002287777777777778,
+0.00781,
+0.02101,
+0.04651,
+0.09031,
+0.15961,
+0.26281,
+0.40951
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the highest single roll is 1, 2, ... up to the most sides"
+},
+{
+"fn": "diceLowDist",
+"args": [
+[
+[
+5,
+10
+],
+[
+2,
+3
+]
+]
+],
+"want": {
+"min": 1,
+"dist": [
+0.73756,
+0.2260311111111111,
+0.036408888888888886
+]
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance that the lowest single roll is 1, 2, ... up to the fewest sides"
+},
+{
+"fn": "diceMean",
+"args": [
+[
+[
+5,
+10
+],
+[
+2,
+3
+]
+]
+],
+"want": 31.5,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "diceSd",
+"args": [
+[
+[
+5,
+10
+],
+[
+2,
+3
+]
+]
+],
+"want": 6.5255906501506304,
+"rel": 1e-09,
+"abs": 1e-13
+},
+{
+"fn": "distinctDist",
+"args": [
+0,
+3
+],
+"want": [
+1,
+0,
+0,
+0
+],
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of having 0, 1, ..., m different kinds after n picks"
+},
+{
+"fn": "distinctDist",
+"args": [
+1,
+6
+],
+"want": [
+0,
+1,
+0,
+0,
+0,
+0,
+0
+],
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of having 0, 1, ..., m different kinds after n picks"
+},
+{
+"fn": "distinctDist",
+"args": [
+6,
+6
+],
+"want": [
+0,
+0.0001286008230452675,
+0.01993312757201646,
+0.23148148148148148,
+0.5015432098765432,
+0.23148148148148148,
+0.015432098765432098
+],
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of having 0, 1, ..., m different kinds after n picks"
+},
+{
+"fn": "distinctDist",
+"args": [
+10,
+6
+],
+"want": [
+0,
+9.92290301275212e-08,
+0.0002535301719758167,
+0.018516137021795456,
+0.20305236434994667,
+0.5063657407407407,
+0.2718121284865112
+],
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of having 0, 1, ..., m different kinds after n picks"
+},
+{
+"fn": "distinctDist",
+"args": [
+13,
+6
+],
+"want": [
+0,
+4.593936579977834e-10,
+9.406085147504615e-06,
+0.0024037773154734015,
+0.06980569324134758,
+0.41392292885640175,
+0.5138581940422361
+],
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of having 0, 1, ..., m different kinds after n picks"
+},
+{
+"fn": "distinctDist",
+"args": [
+20,
+10
+],
+"want": [
+0,
+1e-19,
+4.718583e-13,
+4.1803664112e-09,
+2.2796986414104e-06,
+0.0002265599217672,
+0.006510791289820608,
+0.0673962148681033,
+0.2752614022316478,
+0.4358654246117808,
+0.21473732319740063
+],
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of having 0, 1, ..., m different kinds after n picks"
+},
+{
+"fn": "distinctDist",
+"args": [
+15,
+10
+],
+"want": [
+0,
+1e-14,
+1.47447e-09,
+1.71007272e-06,
+0.000213473988,
+0.0063735916608,
+0.0636088228776,
+0.2472067581984,
+0.393049552896,
+0.243595864512,
+0.04595022432
+],
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of having 0, 1, ..., m different kinds after n picks"
+},
+{
+"fn": "distinctDist",
+"args": [
+5,
+1
+],
+"want": [
+0,
+1
+],
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of having 0, 1, ..., m different kinds after n picks"
+},
+{
+"fn": "distinctDist",
+"args": [
+50,
+40
+],
+"want": [
+0,
+3.155443620884047e-79,
+6.927791673660964e-63,
+5.595257939172535e-53,
+9.138979297545577e-46,
+4.6099989959398655e-40,
+2.445820056767412e-35,
+2.6367155913228534e-31,
+8.571548912534315e-28,
+1.084128008881762e-24,
+6.346516946103547e-22,
+1.9453656562193426e-19,
+3.418537077671918e-17,
+3.687829416835078e-15,
+2.574758344664974e-13,
+1.2127631539976564e-11,
+3.983642807203779e-10,
+9.372623338870643e-09,
+1.614223652020596e-07,
+2.0716142541194715e-06,
+2.0100908802824222e-05,
+0.0001492242012043667,
+0.0008557506966585546,
+0.003819880509829744,
+0.01335036254354797,
+0.036687975866066036,
+0.07949277692052764,
+0.13597056536674573,
+0.18355278353815063,
+0.1951961857677702,
+0.16293462010036863,
+0.10615869639701309,
+0.05355812592759067,
+0.0206939758205867,
+0.006032670223090467,
+0.0012999207928727306,
+0.0002011750360854604,
+2.1436777651192226e-05,
+1.4712064163266589e-06,
+5.761756357526803e-08,
+9.614617117853315e-10
+],
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of having 0, 1, ..., m different kinds after n picks"
+},
+{
+"fn": "distinctDist",
+"args": [
+100,
+30
+],
+"want": [
+0,
+5.820975652447899e-147,
+1.0699496755622256e-115,
+4.06e-97,
+8.544830795163903e-84,
+2.1812633947490646e-73,
+7.52699180618932e-65,
+1.277653313004315e-57,
+2.3133464039667914e-51,
+7.373074556299658e-46,
+5.828161627319045e-41,
+1.4595064660653506e-36,
+1.387118368497231e-32,
+5.736313695711977e-29,
+1.1471654001808377e-25,
+1.2052286989137906e-22,
+7.104099525826986e-20,
+2.476054050264579e-17,
+5.32235666576017e-15,
+7.296820213452242e-13,
+6.551542337719977e-11,
+3.931138549440271e-09,
+1.5993657252303357e-07,
+4.451094991461833e-06,
+8.497389876320653e-05,
+0.001107928407694224,
+0.009730668194964345,
+0.05597276167971443,
+0.19994499505513508,
+0.39829049779666664,
+0.33486355993810907
+],
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of having 0, 1, ..., m different kinds after n picks"
+},
+{
+"fn": "setChance",
+"args": [
+10,
+6,
+6
+],
+"want": 0.2718121284865112,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of at least k different kinds out of m after n picks"
+},
+{
+"fn": "setChance",
+"args": [
+9,
+6,
+6
+],
+"want": 0.18904320987654322,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of at least k different kinds out of m after n picks"
+},
+{
+"fn": "setChance",
+"args": [
+15,
+10,
+10
+],
+"want": 0.04595022432,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of at least k different kinds out of m after n picks"
+},
+{
+"fn": "setChance",
+"args": [
+30,
+10,
+10
+],
+"want": 0.6291371892527383,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of at least k different kinds out of m after n picks"
+},
+{
+"fn": "setChance",
+"args": [
+6,
+6,
+6
+],
+"want": 0.015432098765432098,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of at least k different kinds out of m after n picks"
+},
+{
+"fn": "setChance",
+"args": [
+5,
+6,
+6
+],
+"want": 0,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of at least k different kinds out of m after n picks"
+},
+{
+"fn": "setChance",
+"args": [
+20,
+10,
+8
+],
+"want": 0.9258641500408292,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of at least k different kinds out of m after n picks"
+},
+{
+"fn": "setChance",
+"args": [
+200,
+50,
+50
+],
+"want": 0.39828703196689436,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of at least k different kinds out of m after n picks"
+},
+{
+"fn": "setChance",
+"args": [
+300,
+50,
+50
+],
+"want": 0.8890895081549112,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of at least k different kinds out of m after n picks"
+},
+{
+"fn": "setChance",
+"args": [
+40,
+365,
+40
+],
+"want": 0.10876819018205101,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of at least k different kinds out of m after n picks"
+},
+{
+"fn": "setChance",
+"args": [
+100,
+50,
+45
+],
+"want": 0.2916445545108171,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of at least k different kinds out of m after n picks"
+},
+{
+"fn": "setChance",
+"args": [
+1,
+1,
+1
+],
+"want": 1,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of at least k different kinds out of m after n picks"
+},
+{
+"fn": "setPicksFor",
+"args": [
+0.5,
+6,
+6
+],
+"want": 13,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of at least k kinds of m to reach the target"
+},
+{
+"fn": "setPicksFor",
+"args": [
+0.95,
+6,
+6
+],
+"want": 27,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of at least k kinds of m to reach the target"
+},
+{
+"fn": "setPicksFor",
+"args": [
+0.5,
+10,
+10
+],
+"want": 27,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of at least k kinds of m to reach the target"
+},
+{
+"fn": "setPicksFor",
+"args": [
+0.9,
+10,
+10
+],
+"want": 44,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of at least k kinds of m to reach the target"
+},
+{
+"fn": "setPicksFor",
+"args": [
+0.99,
+20,
+20
+],
+"want": 149,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of at least k kinds of m to reach the target"
+},
+{
+"fn": "setPicksFor",
+"args": [
+0.5,
+50,
+50
+],
+"want": 214,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of at least k kinds of m to reach the target"
+},
+{
+"fn": "setPicksFor",
+"args": [
+0.95,
+50,
+45
+],
+"want": 141,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of at least k kinds of m to reach the target"
+},
+{
+"fn": "setPicksFor",
+"args": [
+0.5,
+1,
+1
+],
+"want": 1,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of at least k kinds of m to reach the target"
+},
+{
+"fn": "setPicksFor",
+"args": [
+0.9,
+2,
+2
+],
+"want": 5,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of at least k kinds of m to reach the target"
+},
+{
+"fn": "setPicksFor",
+"args": [
+0.5,
+100,
+50
+],
+"want": 68,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of at least k kinds of m to reach the target"
+},
+{
+"fn": "setMean",
+"args": [
+6,
+6
+],
+"want": 14.7,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks to hold k different kinds of m"
+},
+{
+"fn": "setSd",
+"args": [
+6,
+6
+],
+"want": 6.244197306299665,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "standard deviation of that number"
+},
+{
+"fn": "setMean",
+"args": [
+10,
+10
+],
+"want": 29.28968253968254,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks to hold k different kinds of m"
+},
+{
+"fn": "setSd",
+"args": [
+10,
+10
+],
+"want": 11.211025402565616,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "standard deviation of that number"
+},
+{
+"fn": "setMean",
+"args": [
+365,
+40
+],
+"want": 42.30486370355503,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks to hold k different kinds of m"
+},
+{
+"fn": "setSd",
+"args": [
+365,
+40
+],
+"want": 1.5772610854982954,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "standard deviation of that number"
+},
+{
+"fn": "setMean",
+"args": [
+50,
+50
+],
+"want": 224.96026691647126,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks to hold k different kinds of m"
+},
+{
+"fn": "setSd",
+"args": [
+50,
+50
+],
+"want": 61.95055744008565,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "standard deviation of that number"
+},
+{
+"fn": "setMean",
+"args": [
+50,
+45
+],
+"want": 110.79360024980458,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks to hold k different kinds of m"
+},
+{
+"fn": "setSd",
+"args": [
+50,
+45
+],
+"want": 17.117548189686538,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "standard deviation of that number"
+},
+{
+"fn": "setMean",
+"args": [
+1,
+1
+],
+"want": 1,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks to hold k different kinds of m"
+},
+{
+"fn": "setSd",
+"args": [
+1,
+1
+],
+"want": 0.0,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "standard deviation of that number"
+},
+{
+"fn": "setMean",
+"args": [
+2,
+2
+],
+"want": 3,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks to hold k different kinds of m"
+},
+{
+"fn": "setSd",
+"args": [
+2,
+2
+],
+"want": 1.4142135623730951,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "standard deviation of that number"
+},
+{
+"fn": "setMean",
+"args": [
+100,
+1
+],
+"want": 1,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks to hold k different kinds of m"
+},
+{
+"fn": "setSd",
+"args": [
+100,
+1
+],
+"want": 0.0,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "standard deviation of that number"
+},
+{
+"fn": "setMean",
+"args": [
+1000,
+1000
+],
+"want": 7485.470860550345,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks to hold k different kinds of m"
+},
+{
+"fn": "setSd",
+"args": [
+1000,
+1000
+],
+"want": 1279.2377010630235,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "standard deviation of that number"
+},
+{
+"fn": "setMean",
+"args": [
+20,
+19
+],
+"want": 51.95479314287364,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks to hold k different kinds of m"
+},
+{
+"fn": "setSd",
+"args": [
+20,
+19
+],
+"want": 13.656884872559177,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "standard deviation of that number"
+},
+{
+"fn": "setChanceRare",
+"args": [
+20,
+5,
+1,
+0.1
+],
+"want": 0.30248196647765047,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of the whole set (m1 common kinds, m2 rare) after n picks, when each rare kind turns up `ratio` times as often as each common kind"
+},
+{
+"fn": "setChanceRare",
+"args": [
+60,
+5,
+1,
+0.1
+],
+"want": 0.6952097937159712,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of the whole set (m1 common kinds, m2 rare) after n picks, when each rare kind turns up `ratio` times as often as each common kind"
+},
+{
+"fn": "setChanceRare",
+"args": [
+30,
+8,
+2,
+0.5
+],
+"want": 0.5102751161540592,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of the whole set (m1 common kinds, m2 rare) after n picks, when each rare kind turns up `ratio` times as often as each common kind"
+},
+{
+"fn": "setChanceRare",
+"args": [
+100,
+8,
+2,
+0.25
+],
+"want": 0.9012522167138408,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of the whole set (m1 common kinds, m2 rare) after n picks, when each rare kind turns up `ratio` times as often as each common kind"
+},
+{
+"fn": "setChanceRare",
+"args": [
+12,
+6,
+0,
+1
+],
+"want": 0.43781568062117904,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of the whole set (m1 common kinds, m2 rare) after n picks, when each rare kind turns up `ratio` times as often as each common kind"
+},
+{
+"fn": "setChanceRare",
+"args": [
+10,
+3,
+3,
+1
+],
+"want": 0.2718121284865112,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of the whole set (m1 common kinds, m2 rare) after n picks, when each rare kind turns up `ratio` times as often as each common kind"
+},
+{
+"fn": "setChanceRare",
+"args": [
+200,
+10,
+5,
+0.2
+],
+"want": 0.8785249965784957,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of the whole set (m1 common kinds, m2 rare) after n picks, when each rare kind turns up `ratio` times as often as each common kind"
+},
+{
+"fn": "setChanceRare",
+"args": [
+6,
+5,
+1,
+0.1
+],
+"want": 0.004091772129113973,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of the whole set (m1 common kinds, m2 rare) after n picks, when each rare kind turns up `ratio` times as often as each common kind"
+},
+{
+"fn": "setChanceRare",
+"args": [
+5,
+5,
+1,
+0.1
+],
+"want": 0,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of the whole set (m1 common kinds, m2 rare) after n picks, when each rare kind turns up `ratio` times as often as each common kind"
+},
+{
+"fn": "setChanceRare",
+"args": [
+40,
+0,
+4,
+0.5
+],
+"want": 0.9999597736648104,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of the whole set (m1 common kinds, m2 rare) after n picks, when each rare kind turns up `ratio` times as often as each common kind"
+},
+{
+"fn": "setChanceRare",
+"args": [
+150,
+20,
+3,
+0.05
+],
+"want": 0.029377021719269477,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "chance of the whole set (m1 common kinds, m2 rare) after n picks, when each rare kind turns up `ratio` times as often as each common kind"
+},
+{
+"fn": "setMeanRare",
+"args": [
+5,
+1,
+0.1
+],
+"want": 52.51679539579225,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks for the whole set"
+},
+{
+"fn": "setMeanRare",
+"args": [
+8,
+2,
+0.5
+],
+"want": 34.24409561027208,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks for the whole set"
+},
+{
+"fn": "setMeanRare",
+"args": [
+8,
+2,
+0.25
+],
+"want": 53.97076409222961,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks for the whole set"
+},
+{
+"fn": "setMeanRare",
+"args": [
+6,
+0,
+1
+],
+"want": 14.7,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks for the whole set"
+},
+{
+"fn": "setMeanRare",
+"args": [
+3,
+3,
+1
+],
+"want": 14.7,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks for the whole set"
+},
+{
+"fn": "setMeanRare",
+"args": [
+10,
+5,
+0.2
+],
+"want": 125.9578796868334,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks for the whole set"
+},
+{
+"fn": "setMeanRare",
+"args": [
+0,
+4,
+0.5
+],
+"want": 8.333333333333334,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks for the whole set"
+},
+{
+"fn": "setMeanRare",
+"args": [
+20,
+3,
+0.05
+],
+"want": 738.9871762932872,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks for the whole set"
+},
+{
+"fn": "setMeanRare",
+"args": [
+1,
+1,
+0.01
+],
+"want": 101.01,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks for the whole set"
+},
+{
+"fn": "setMeanRare",
+"args": [
+30,
+20,
+0.1
+],
+"want": 1151.2767221884146,
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "average number of picks for the whole set"
+},
+{
+"fn": "setPicksForRare",
+"args": [
+0.5,
+5,
+1,
+0.1
+],
+"want": 36,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of the whole set to reach the target"
+},
+{
+"fn": "setPicksForRare",
+"args": [
+0.95,
+5,
+1,
+0.1
+],
+"want": 152,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of the whole set to reach the target"
+},
+{
+"fn": "setPicksForRare",
+"args": [
+0.5,
+8,
+2,
+0.25
+],
+"want": 44,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of the whole set to reach the target"
+},
+{
+"fn": "setPicksForRare",
+"args": [
+0.9,
+6,
+0,
+1
+],
+"want": 23,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of the whole set to reach the target"
+},
+{
+"fn": "setPicksForRare",
+"args": [
+0.5,
+3,
+3,
+1
+],
+"want": 13,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of the whole set to reach the target"
+},
+{
+"fn": "setPicksForRare",
+"args": [
+0.9,
+10,
+5,
+0.2
+],
+"want": 212,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of the whole set to reach the target"
+},
+{
+"fn": "setPicksForRare",
+"args": [
+0.5,
+1,
+1,
+0.01
+],
+"want": 70,
+"rel": 0,
+"abs": 0,
+"note": "fewest picks for the chance of the whole set to reach the target"
+},
+{
+"fn": "normalUpper",
+"args": [
+0.0
+],
+"want": 0.5,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+0.0
+],
+"want": 0.5,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+0.5
+],
+"want": 0.3085375387259869,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+0.5
+],
+"want": 0.6914624612740131,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+1.0
+],
+"want": 0.15865525393145705,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+1.0
+],
+"want": 0.8413447460685429,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+1.5
+],
+"want": 0.06680720126885807,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+1.5
+],
+"want": 0.9331927987311419,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+1.96
+],
+"want": 0.024997895148220435,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+1.96
+],
+"want": 0.9750021048517795,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+2.0
+],
+"want": 0.02275013194817921,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+2.0
+],
+"want": 0.9772498680518208,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+2.5758
+],
+"want": 0.005000423737778683,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+2.5758
+],
+"want": 0.9949995762622214,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+3.0
+],
+"want": 0.0013498980316300946,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+3.0
+],
+"want": 0.9986501019683699,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+4.0
+],
+"want": 3.1671241833119924e-05,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+4.0
+],
+"want": 0.9999683287581669,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+5.0
+],
+"want": 2.866515718791939e-07,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+5.0
+],
+"want": 0.9999997133484281,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+6.0
+],
+"want": 9.86587645037698e-10,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+6.0
+],
+"want": 0.9999999990134123,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+8.0
+],
+"want": 6.220960574271784e-16,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+8.0
+],
+"want": 0.9999999999999993,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+10.0
+],
+"want": 7.619853024160525e-24,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+10.0
+],
+"want": 1.0,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+20.0
+],
+"want": 2.7536241186062337e-89,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+20.0
+],
+"want": 1.0,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+37.0
+],
+"want": 5.725571222524577e-300,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+37.0
+],
+"want": 1.0,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+-0.5
+],
+"want": 0.6914624612740131,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+-0.5
+],
+"want": 0.3085375387259869,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+-1.0
+],
+"want": 0.8413447460685429,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+-1.0
+],
+"want": 0.15865525393145705,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+-2.0
+],
+"want": 0.9772498680518208,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+-2.0
+],
+"want": 0.02275013194817921,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+-3.0
+],
+"want": 0.9986501019683699,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+-3.0
+],
+"want": 0.0013498980316300946,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+-6.0
+],
+"want": 0.9999999990134123,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+-6.0
+],
+"want": 9.86587645037698e-10,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+0.001
+],
+"want": 0.49960105778608893,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+0.001
+],
+"want": 0.500398942213911,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalUpper",
+"args": [
+1.2815515655446004
+],
+"want": 0.1,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that a standard normal quantity is above z; the relative error matters far into the tail"
+},
+{
+"fn": "normalCdf",
+"args": [
+1.2815515655446004
+],
+"want": 0.9,
+"rel": 1e-10,
+"abs": 0,
+"note": "chance that it is at or below z"
+},
+{
+"fn": "normalInv",
+"args": [
+0.5
+],
+"want": -2.8698592549372254e-41,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the z with chance p of being at or below it"
+},
+{
+"fn": "normalInv",
+"args": [
+0.975
+],
+"want": 1.9599639845400543,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the z with chance p of being at or below it"
+},
+{
+"fn": "normalInv",
+"args": [
+0.6
+],
+"want": 0.2533471031357998,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the z with chance p of being at or below it"
+},
+{
+"fn": "normalInv",
+"args": [
+0.9
+],
+"want": 1.2815515655446004,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the z with chance p of being at or below it"
+},
+{
+"fn": "normalInv",
+"args": [
+0.99
+],
+"want": 2.326347874040841,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the z with chance p of being at or below it"
+},
+{
+"fn": "normalInv",
+"args": [
+0.999
+],
+"want": 3.0902323061678136,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the z with chance p of being at or below it"
+},
+{
+"fn": "normalInv",
+"args": [
+0.001
+],
+"want": -3.0902323061678136,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the z with chance p of being at or below it"
+},
+{
+"fn": "normalInv",
+"args": [
+0.9999999
+],
+"want": 5.1993375821928165,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the z with chance p of being at or below it"
+},
+{
+"fn": "normalInv",
+"args": [
+0.025
+],
+"want": -1.9599639845400543,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the z with chance p of being at or below it"
+},
+{
+"fn": "normalInv",
+"args": [
+1e-06
+],
+"want": -4.753424308822899,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the z with chance p of being at or below it"
+},
+{
+"fn": "normalInv",
+"args": [
+0.25
+],
+"want": -0.6744897501960817,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the z with chance p of being at or below it"
+},
+{
+"fn": "normalInv",
+"args": [
+1e-12
+],
+"want": -7.034483825301132,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the z with chance p of being at or below it"
+},
+{
+"fn": "normalInv",
+"args": [
+1e-20
+],
+"want": -9.262340089798407,
+"rel": 1e-09,
+"abs": 1e-12,
+"note": "the z with chance p of being at or below it"
+},
+{
+"fn": "overlap",
+"args": [
+0.3,
+0.2,
+0.1
+],
+"want": {
+"either": 0.4,
+"neither": 0.6,
+"onlyA": 0.2,
+"onlyB": 0.1,
+"aGivenB": 0.5,
+"bGivenA": 0.3333333333333333,
+"aGivenNotB": 0.25,
+"bGivenNotA": 0.14285714285714285,
+"ifIndependent": 0.06,
+"lift": 1.6666666666666667
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "either, neither, onlyA, onlyB, aGivenB, bGivenA, aGivenNotB, bGivenNotA, ifIndependent (pA x pB) and lift (pBoth / (pA x pB)); NaN where the condition never happens"
+},
+{
+"fn": "overlap",
+"args": [
+0.5,
+0.5,
+0.25
+],
+"want": {
+"either": 0.75,
+"neither": 0.25,
+"onlyA": 0.25,
+"onlyB": 0.25,
+"aGivenB": 0.5,
+"bGivenA": 0.5,
+"aGivenNotB": 0.5,
+"bGivenNotA": 0.5,
+"ifIndependent": 0.25,
+"lift": 1
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "either, neither, onlyA, onlyB, aGivenB, bGivenA, aGivenNotB, bGivenNotA, ifIndependent (pA x pB) and lift (pBoth / (pA x pB)); NaN where the condition never happens"
+},
+{
+"fn": "overlap",
+"args": [
+0.4,
+0.25,
+0
+],
+"want": {
+"either": 0.65,
+"neither": 0.35,
+"onlyA": 0.4,
+"onlyB": 0.25,
+"aGivenB": 0,
+"bGivenA": 0,
+"aGivenNotB": 0.5333333333333333,
+"bGivenNotA": 0.4166666666666667,
+"ifIndependent": 0.1,
+"lift": 0
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "either, neither, onlyA, onlyB, aGivenB, bGivenA, aGivenNotB, bGivenNotA, ifIndependent (pA x pB) and lift (pBoth / (pA x pB)); NaN where the condition never happens"
+},
+{
+"fn": "overlap",
+"args": [
+0.6,
+0.3,
+0.3
+],
+"want": {
+"either": 0.6,
+"neither": 0.4,
+"onlyA": 0.3,
+"onlyB": 0,
+"aGivenB": 1,
+"bGivenA": 0.5,
+"aGivenNotB": 0.42857142857142855,
+"bGivenNotA": 0,
+"ifIndependent": 0.18,
+"lift": 1.6666666666666667
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "either, neither, onlyA, onlyB, aGivenB, bGivenA, aGivenNotB, bGivenNotA, ifIndependent (pA x pB) and lift (pBoth / (pA x pB)); NaN where the condition never happens"
+},
+{
+"fn": "overlap",
+"args": [
+0.9,
+0.8,
+0.7
+],
+"want": {
+"either": 1,
+"neither": 0,
+"onlyA": 0.2,
+"onlyB": 0.1,
+"aGivenB": 0.875,
+"bGivenA": 0.7777777777777778,
+"aGivenNotB": 1,
+"bGivenNotA": 1,
+"ifIndependent": 0.72,
+"lift": 0.9722222222222222
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "either, neither, onlyA, onlyB, aGivenB, bGivenA, aGivenNotB, bGivenNotA, ifIndependent (pA x pB) and lift (pBoth / (pA x pB)); NaN where the condition never happens"
+},
+{
+"fn": "overlap",
+"args": [
+0.01,
+0.05,
+0.004
+],
+"want": {
+"either": 0.056,
+"neither": 0.944,
+"onlyA": 0.006,
+"onlyB": 0.046,
+"aGivenB": 0.08,
+"bGivenA": 0.4,
+"aGivenNotB": 0.00631578947368421,
+"bGivenNotA": 0.046464646464646465,
+"ifIndependent": 0.0005,
+"lift": 8
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "either, neither, onlyA, onlyB, aGivenB, bGivenA, aGivenNotB, bGivenNotA, ifIndependent (pA x pB) and lift (pBoth / (pA x pB)); NaN where the condition never happens"
+},
+{
+"fn": "overlap",
+"args": [
+1,
+0.4,
+0.4
+],
+"want": {
+"either": 1,
+"neither": 0,
+"onlyA": 0.6,
+"onlyB": 0,
+"aGivenB": 1,
+"bGivenA": 0.4,
+"aGivenNotB": 1,
+"bGivenNotA": null,
+"ifIndependent": 0.4,
+"lift": 1
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "either, neither, onlyA, onlyB, aGivenB, bGivenA, aGivenNotB, bGivenNotA, ifIndependent (pA x pB) and lift (pBoth / (pA x pB)); NaN where the condition never happens"
+},
+{
+"fn": "overlap",
+"args": [
+0.2,
+0,
+0
+],
+"want": {
+"either": 0.2,
+"neither": 0.8,
+"onlyA": 0.2,
+"onlyB": 0,
+"aGivenB": null,
+"bGivenA": 0,
+"aGivenNotB": 0.2,
+"bGivenNotA": 0,
+"ifIndependent": 0,
+"lift": null
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "either, neither, onlyA, onlyB, aGivenB, bGivenA, aGivenNotB, bGivenNotA, ifIndependent (pA x pB) and lift (pBoth / (pA x pB)); NaN where the condition never happens"
+},
+{
+"fn": "overlap",
+"args": [
+0.35,
+0.65,
+0
+],
+"want": {
+"either": 1,
+"neither": 0,
+"onlyA": 0.35,
+"onlyB": 0.65,
+"aGivenB": 0,
+"bGivenA": 0,
+"aGivenNotB": 1,
+"bGivenNotA": 1,
+"ifIndependent": 0.2275,
+"lift": 0
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "either, neither, onlyA, onlyB, aGivenB, bGivenA, aGivenNotB, bGivenNotA, ifIndependent (pA x pB) and lift (pBoth / (pA x pB)); NaN where the condition never happens"
+},
+{
+"fn": "overlap",
+"args": [
+0.12,
+0.5,
+0.06
+],
+"want": {
+"either": 0.56,
+"neither": 0.44,
+"onlyA": 0.06,
+"onlyB": 0.44,
+"aGivenB": 0.12,
+"bGivenA": 0.5,
+"aGivenNotB": 0.12,
+"bGivenNotA": 0.5,
+"ifIndependent": 0.06,
+"lift": 1
+},
+"rel": 1e-09,
+"abs": 1e-13,
+"note": "either, neither, onlyA, onlyB, aGivenB, bGivenA, aGivenNotB, bGivenNotA, ifIndependent (pA x pB) and lift (pBoth / (pA x pB)); NaN where the condition never happens"
+},
+{
+"fn": "betaRange",
+"args": [
+2,
+80,
+95,
+"below"
+],
+"want": {
+"lo": 0.0,
+"hi": 0.057229999823291695
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (\"below\": from 0) or every one was (\"above\": up to 1), whatever the starting view"
+},
+{
+"fn": "betaRange",
+"args": [
+1.001,
+41.999,
+95,
+"below"
+],
+"want": {
+"lo": 0.0,
+"hi": 0.06888633890490904
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (\"below\": from 0) or every one was (\"above\": up to 1), whatever the starting view"
+},
+{
+"fn": "betaRange",
+"args": [
+6,
+86,
+90,
+"below"
+],
+"want": {
+"lo": 0.0,
+"hi": 0.09953499226776322
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (\"below\": from 0) or every one was (\"above\": up to 1), whatever the starting view"
+},
+{
+"fn": "betaRange",
+"args": [
+1,
+41,
+95,
+"below"
+],
+"want": {
+"lo": 0.0,
+"hi": 0.07046111727016408
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (\"below\": from 0) or every one was (\"above\": up to 1), whatever the starting view"
+},
+{
+"fn": "betaRange",
+"args": [
+0.5,
+9,
+99,
+"below"
+],
+"want": {
+"lo": 0.0,
+"hi": 0.3152097130400264
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (\"below\": from 0) or every one was (\"above\": up to 1), whatever the starting view"
+},
+{
+"fn": "betaRange",
+"args": [
+80,
+2,
+95,
+"above"
+],
+"want": {
+"lo": 0.9427700001767083,
+"hi": 1.0
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (\"below\": from 0) or every one was (\"above\": up to 1), whatever the starting view"
+},
+{
+"fn": "betaRange",
+"args": [
+43,
+3.5,
+90,
+"above"
+],
+"want": {
+"lo": 0.872963357954471,
+"hi": 1.0
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (\"below\": from 0) or every one was (\"above\": up to 1), whatever the starting view"
+},
+{
+"fn": "betaRange",
+"args": [
+41,
+1,
+95,
+"above"
+],
+"want": {
+"lo": 0.9295388827298359,
+"hi": 1.0
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (\"below\": from 0) or every one was (\"above\": up to 1), whatever the starting view"
+},
+{
+"fn": "betaRange",
+"args": [
+3,
+3,
+95,
+"below"
+],
+"want": {
+"lo": 0.0,
+"hi": 0.8107446225622292
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (\"below\": from 0) or every one was (\"above\": up to 1), whatever the starting view"
+},
+{
+"fn": "betaRange",
+"args": [
+3,
+3,
+95,
+"above"
+],
+"want": {
+"lo": 0.1892553774377708,
+"hi": 1.0
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (\"below\": from 0) or every one was (\"above\": up to 1), whatever the starting view"
+},
+{
+"fn": "gammaRange",
+"args": [
+11,
+7,
+95,
+"below"
+],
+"want": {
+"lo": 0.0,
+"hi": 2.4231741765317003
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (from 0), whatever the starting view"
+},
+{
+"fn": "gammaRange",
+"args": [
+1.005,
+5.001,
+95,
+"below"
+],
+"want": {
+"lo": 0.0,
+"hi": 0.6009616054561403
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (from 0), whatever the starting view"
+},
+{
+"fn": "gammaRange",
+"args": [
+1,
+5,
+95,
+"below"
+],
+"want": {
+"lo": 0.0,
+"hi": 0.5991464547107982
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (from 0), whatever the starting view"
+},
+{
+"fn": "gammaRange",
+"args": [
+3.5,
+0.25,
+90,
+"below"
+],
+"want": {
+"lo": 0.0,
+"hi": 24.034073247561057
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (from 0), whatever the starting view"
+},
+{
+"fn": "gammaRange",
+"args": [
+26,
+12,
+99,
+"below"
+],
+"want": {
+"lo": 0.0,
+"hi": 3.2756564881251036
+},
+"rel": 1e-07,
+"abs": 1e-10,
+"note": "the range when none were seen (from 0), whatever the starting view"
+},
+{
+"fn": "rateHigher",
+"args": [
+7,
+1,
+3,
+1,
+0
+],
+"want": 0.91015625,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's when nothing is added to either count (the second opinion on the flat start)"
+},
+{
+"fn": "rateHigher",
+"args": [
+0,
+1,
+3,
+10,
+0
+],
+"want": 0.0,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's when nothing is added to either count (the second opinion on the flat start)"
+},
+{
+"fn": "rateHigher",
+"args": [
+1,
+100,
+0,
+1,
+0
+],
+"want": 1.0,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's when nothing is added to either count (the second opinion on the flat start)"
+},
+{
+"fn": "rateHigher",
+"args": [
+2,
+1,
+20,
+12,
+0
+],
+"want": 0.5120689733375486,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's when nothing is added to either count (the second opinion on the flat start)"
+},
+{
+"fn": "rateHigher",
+"args": [
+12,
+3,
+5,
+6,
+0
+],
+"want": 0.9992075354589726,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's when nothing is added to either count (the second opinion on the flat start)"
+},
+{
+"fn": "rateHigher",
+"args": [
+5,
+1,
+0,
+1,
+0
+],
+"want": 1.0,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's when nothing is added to either count (the second opinion on the flat start)"
+},
+{
+"fn": "rateHigher",
+"args": [
+100,
+52,
+80,
+52,
+0
+],
+"want": 0.9326378253416719,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's when nothing is added to either count (the second opinion on the flat start)"
+},
+{
+"fn": "rateHigher",
+"args": [
+0,
+0.000114,
+3,
+1,
+0
+],
+"want": 0.0,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's when nothing is added to either count (the second opinion on the flat start)"
+},
+{
+"fn": "rateHigher",
+"args": [
+1,
+1,
+7,
+31.6,
+0
+],
+"want": 0.8040561495776497,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's when nothing is added to either count (the second opinion on the flat start)"
+},
+{
+"fn": "rateHigher",
+"args": [
+4,
+1,
+1,
+1,
+0
+],
+"want": 0.9375,
+"rel": 1e-08,
+"abs": 1e-11,
+"note": "chance that A's rate is above B's when nothing is added to either count (the second opinion on the flat start)"
 }
 ]
 }

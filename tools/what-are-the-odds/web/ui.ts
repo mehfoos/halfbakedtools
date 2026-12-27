@@ -95,7 +95,7 @@ export class FormKit {
     if (as === "select") return el("div", { class: "field" }, el("label", { for: id }, this.label(path, label)),
       el("select", { id, onchange: (e) => pick((e.target as HTMLSelectElement).value, id) }, list.map(([v, t]) => el("option", { value: v, selected: v === now }, t))), this.hint(path));
     return el("div", { class: "field", role: "radiogroup", "aria-labelledby": `${id}-q` }, el("span", { class: "q", id: `${id}-q` }, this.label(path, label)),
-      el("div", { class: list.map(([, t]) => t).join("").length > 40 ? "segmented stacked" : "segmented" }, list.map(([v, t]) => el("label", {}, el("input", { type: "radio", name: id, id: `${id}-${v}`, checked: v === now, onchange: () => pick(v, `${id}-${v}`) }), el("span", {}, t)))), this.hint(path));
+      el("div", { class: list.map(([, t]) => t).join("").length >= 40 ? "segmented stacked" : "segmented" }, list.map(([v, t]) => el("label", {}, el("input", { type: "radio", name: id, id: `${id}-${v}`, checked: v === now, onchange: () => pick(v, `${id}-${v}`) }), el("span", {}, t)))), this.hint(path));
   }
 
   /** Numbers inside a sentence: kit.sentence("Of {nT} cases, {cT}.", "clues.0"). Each box is named by its field's label. */
@@ -254,7 +254,7 @@ export function mountCalculator(root: HTMLElement, calc: Calculator) {
       ...a.blocks.map((b) => block(b, charts)),
       ...(u?.bars.length ? [el("h3", {}, "Which number is most worth finding out?"), block({ kind: "bars", rows: u.bars, max: u.max }, charts), el("p", { class: "bars-note" }, "The widest bar is the number most worth pinning down.")] : []),
       a.guess && el("p", { class: "guessed" }, guess?.key === key() && el("b", {}, `You guessed ${guess.x}%. `), a.guess.trap),
-      el("p", { class: "small muted sans assumption" }, text.assumption),
+      el("p", { class: "small muted sans assumption" }, a.assumption ?? text.assumption),
     ].filter((x): x is HTMLElement => !!x));
     working.replaceChildren(...workingNodes(a.working, workCharts));
     charts.forEach((c) => c.draw());

@@ -20,10 +20,10 @@ test("every example is valid and comes back the same from its page address", () 
   }
 });
 
-test("each calculator's first example is its starting state (repeat's only has its own name), and no two examples are the same", () => {
+test("each calculator's first example is its starting state (repeat's and set's only have their own name), and no two examples are the same", () => {
   for (const c of CALCULATORS) {
     const all = examplesOf(c.id), q = all.map((e) => queryText(encode(FIELDS[c.id], withPatch(FIELDS[c.id], e.state))));
-    assert.equal(q[0], c.id === "repeat" ? "?name=A+failure" : "", c.id);
+    assert.equal(q[0], ({ repeat: "?name=A+failure", set: "?thing=toys" })[c.id] ?? "", c.id);
     assert.equal(new Set(q).size, q.length, c.id);
   }
 });

@@ -4,11 +4,11 @@ import { calculatorText } from "../content.ts";
 import { sample } from "../dist.ts";
 import { FIELDS } from "../fields.ts";
 import { chance, count, fill, given, num, pct, pct1, pctBeside, pctEnds, whole } from "../format.ts";
-import { frac, typed, type Chance, type State } from "../state.ts";
+import { asPercent, frac, typed, type Chance, type State } from "../state.ts";
 import { unsureInput, unsureReport, type UnsureInput } from "../unsure.ts";
 import type { Answer, Block, Calculator, DotShape, UnsureReport } from "./types.ts";
 
-interface Clue { label: string; seen: "yes" | "no"; know: "rates" | "counts" | "ratio" | "unknown"; hit: Chance; wrong: Chance; nT: number; cT: number; nF: number; cF: number; ratio: number }
+interface Clue { label: string; seen: "yes" | "no"; know: "rates" | "counts" | "ratio" | "unknown"; hit: Chance; wrong: Chance; nT: number; cT: number; nF: number; cF: number; ratio: number; target: Chance }
 interface S { name: string; common: Chance; clues: Clue[] }
 /** How often what was seen turns up: when it's true, and when it isn't. */
 type Pair = [ifTrue: number, ifNot: number];
@@ -67,7 +67,7 @@ export interface ClueValues {
   /** Two or more clues: the answer from the one clue that moves it furthest from the start. */
   single?: number;
   unsure?: UnsureReport; picture?: Picture;
-  unknown?: { hit: number; rows: { wrong: number; post: number; lo?: number; hi?: number }[]; breakEven: number; line: [number, number][] };
+  unknown?: { hit: number; /** How sure the visitor wants to be, and the false-alarm rate that gives it. */ target: number; rows: { wrong: number; post: number; lo?: number; hi?: number }[]; breakEven: number; line: [number, number][] };
 }
 
 function compute(state: State): ClueValues {
@@ -76,11 +76,11 @@ function compute(state: State): ClueValues {
     const c = s.clues[0], hit = frac(c.hit), at = (wrong: number, p = prior, h = hit) => bayes(p, [[h, wrong]]).post;
     const inputs = [unsureInput("", s.common, { rises: true }), unsureInput("", c.hit, { rises: true })];
     const ends = (i: number) => [inputs[0]?.range[i] ?? prior, inputs[1]?.range[i] ?? hit] as const;
-    const breakEven = breakEvenFalseAlarm(prior, hit, 0.5), { t, f, post } = bayes(prior, [[hit, 1]]);
+    const target = frac(c.target), breakEven = breakEvenFalseAlarm(prior, hit, target), { t, f, post } = bayes(prior, [[hit, 1]]);
     return {
       prior, pairs: [[hit, 1]], t, f, post,
       unknown: {
-        hit, breakEven,
+        hit, target, breakEven,
         rows: FALSE_ALARMS.map((wrong) => ({ wrong, post: at(wrong), ...(inputs.some(Boolean) ? { lo: at(wrong, ...ends(0)), hi: at(wrong, ...ends(1)) } : {}) })),
         line: sample(1, 0, Math.min(1, breakEven)).map((x): [number, number] => [x, at(x)]).filter(([, y]) => !Number.isNaN(y)),
       },
@@ -128,7 +128,7 @@ function workingOf(s: S, v: ClueValues): string[] {
 }
 
 function unknownAnswer(s: S, say: string, v: ClueValues): Answer {
-  const u = v.unknown!, ranged = u.rows[0].lo !== undefined, always = u.breakEven >= 1;
+  const u = v.unknown!, ranged = u.rows[0].lo !== undefined, always = u.breakEven >= 1, even = u.target === 0.5, target = asPercent(s.clues[0].target);
   // The working for one row of the table, so that every figure in it can be reproduced.
   const [tenth, at] = [FALSE_ALARMS[3], u.rows[3].post], N = 1000;
   return {
@@ -138,17 +138,22 @@ function unknownAnswer(s: S, say: string, v: ClueValues): Answer {
       { kind: "table", numeric: ranged ? [0, 1, 2] : [0, 1], head: ["Shows up by mistake", "How likely it's true", ...(ranged ? ["Range"] : [])],
         rows: u.rows.map((r) => [pct(r.wrong), pct(r.post), ...(ranged ? [pctEnds(r.lo!, r.hi!).join(" to ")] : [])]) },
       { kind: "line", points: u.line, xMax: 1, axis: "pct", xLabel: "how often the clue shows up by mistake", yLabel: "how likely it's true",
-        mark: always ? undefined : { x: u.breakEven, y: 0.5, text: `50% at ${pct(u.breakEven)}` },
+        mark: always ? undefined : { x: u.breakEven, y: u.target, text: `${target} at ${pct(u.breakEven)}` },
         text: `Line chart of how likely it's true against how often the clue shows up by mistake. ${u.rows.map((r) => `${pct(r.wrong)}: ${pct(r.post)}`).join("; ")}.`,
         tip: (x) => `Shows up by mistake ${pct1(x)} of the time: ${pct(bayes(v.prior, [[u.hit, x]]).post)} likely` },
-      { kind: "p", text: always ? "With these numbers it stays more likely true than not, however often the clue shows up by mistake."
-        : `It's more likely true than not only if the clue shows up by mistake less than ${pct(u.breakEven)} of the time.` },
+      { kind: "p", text: always ? (even ? "With these numbers it stays more likely true than not, however often the clue shows up by mistake." : `With these numbers you can be at least ${target} sure it's true, however often the clue shows up by mistake.`)
+        : `${even ? "It's more likely true than not" : `You can be at least ${target} sure it's true`} only if the clue shows up by mistake less than ${pct(u.breakEven)} of the time.` },
     ],
     working: [
       `Take ${whole(N)} cases like this. It's true in ${typed(s.common)} of them: ${cases(N * v.prior)}. It isn't in the other ${cases(N * (1 - v.prior))}.`,
       `What you saw shows up in ${pct1(u.hit)} of the ${cases(N * v.prior)}: ${cases(N * v.prior * u.hit)}.`,
-      `It also shows up in ${pct1(tenth)} of the ${cases(N * (1 - v.prior))}: ${cases(N * (1 - v.prior) * tenth)}.`,
-      `So it's true in ${cases(N * v.prior * u.hit)} out of ${cases(N * v.prior * u.hit + N * (1 - v.prior) * tenth)} cases that look like yours: ${pct1(at)}.`,
+      `Take the ${pct1(tenth)} row of the table. Then it also shows up in ${pct1(tenth)} of the ${cases(N * (1 - v.prior))}: ${cases(N * (1 - v.prior) * tenth)}.`,
+      `So it's true in ${cases(N * v.prior * u.hit)} out of ${cases(N * v.prior * u.hit + N * (1 - v.prior) * tenth)} cases that look like yours: ${pct1(at)}. The other rows are worked out the same way.`,
+      // How the break-even rate is found: the same sum, solved for the number of false alarms.
+      ...(always ? [] : [
+        `To be exactly ${target} sure, the ${cases(N * v.prior * u.hit)} true cases must be ${target} of all the cases that look like yours: ${cases(N * v.prior * u.hit)} ÷ ${target} = ${cases(N * v.prior * u.hit / u.target)}. That leaves room for ${cases(N * v.prior * u.hit / u.target - N * v.prior * u.hit)} false alarms.`,
+        `${cases(N * v.prior * u.hit / u.target - N * v.prior * u.hit)} out of the ${cases(N * (1 - v.prior))} where it isn't true is ${pct1(u.breakEven)}. With more false alarms than that, it falls below ${target}.`,
+      ]),
     ],
   };
 }
@@ -226,7 +231,7 @@ const clue: Calculator<ClueValues> = {
                 kit.help("Rates worked out from counts are uncertain, more so when the counts are small. The answer's range allows for that."),
                 kit.help("From a count, the rate used is (count + 1) out of (total + 2), not the raw share. That keeps a count of none from reading as never. It assumes that, before the counts, any rate was as plausible as any other.")]
               : c.know === "ratio" ? [kit.sentence("What you saw is {ratio} times as likely when it's true as when it isn't.", p)]
-              : [kit.chance(`${p}.hit`)]),
+              : [kit.chance(`${p}.hit`), kit.chance(`${p}.target`)]),
           ];
         },
       }),

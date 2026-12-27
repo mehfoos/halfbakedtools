@@ -1,5 +1,5 @@
 {
-  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". Every entry was read on the date in 'accessed'; what was read in each, section by section, is in VERIFICATION.md. The pages were read from a cloud session; the owner's copies were saved through the owner's Chrome the same day. The two textbook zips are filed but stay 'pending' because no checksum was taken of the saved files (VERIFICATION.md).",
+  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\". Every entry was read on the date in 'accessed'; what was read in each, section by section, is in VERIFICATION.md. The pages were read from a cloud session; the owner's copies were saved through the owner's Chrome the same day. The two textbook zips are filed but stay 'pending' because no checksum was taken of the saved files (VERIFICATION.md). Round 2 (25 Dec 2026): entries from 'mit-1805-odds' on, and the added sections of Siegrist and the NIST handbook, were read the same day; their owner's copies are still to be saved ('pending').",
   "sources": [
     {
       "id": "openintro",
@@ -61,10 +61,10 @@
       "pre": "K. Siegrist,",
       "title": "Probability, Mathematical Statistics, and Stochastic Processes",
       "style": "italic",
-      "post": "LibreTexts edition, sections 2.3, 7.4, 8.5, 11.7, 12.2 and 12.6 (pages last modified Apr. 24, 2022).",
+      "post": "LibreTexts edition, sections 2.3, 2.4, 2.5, 3.7, 5.6, 5.17, 7.4, 8.5, 9.3, 11.7, 12.2, 12.6, 12.7 and 13.1 (pages last modified Apr. 24, 2022).",
       "url": "https://stats.libretexts.org/Bookshelves/Probability_Theory/Probability_Mathematical_Statistics_and_Stochastic_Processes_(Siegrist)",
       "licence": "CC BY 2.0 (as stated on each page)",
-      "usedFor": "Boole's and Bonferroni's inequalities, the beta and gamma updates of a rate, ranges from the updated distribution, the beta-binomial distribution, the hypergeometric distribution and the birthday problem",
+      "usedFor": "Boole's and Bonferroni's inequalities, the beta and gamma updates of a rate, ranges from the updated distribution, the beta-binomial distribution, the hypergeometric distribution and the birthday problem. Round 2: the addition rule for two events, conditional probability and independence; sums, the highest and the lowest of independent quantities (dice); the normal distribution and the standard score; the link between gamma and beta distributions used to compare two counts over time; the equal-tails two-sided test; the coupon collector problem; odds and what a bet pays",
       "accessed": "2026-12-25",
       "ownerCopy": [
         {
@@ -90,6 +90,38 @@
         {
           "file": "libretexts_siegrist-12-6-birthday-problem.html",
           "sha256": "7c7cbb86e041d96edf087541513b87444b2ce09bfef30e9d94efcfab905213a7"
+        },
+        {
+          "file": "libretexts_siegrist-2-4-conditional-probability.html",
+          "pending": true
+        },
+        {
+          "file": "libretexts_siegrist-2-5-independence.html",
+          "pending": true
+        },
+        {
+          "file": "libretexts_siegrist-3-7-transformations-of-random-variables.html",
+          "pending": true
+        },
+        {
+          "file": "libretexts_siegrist-5-6-the-normal-distribution.html",
+          "pending": true
+        },
+        {
+          "file": "libretexts_siegrist-5-17-the-beta-distribution.html",
+          "pending": true
+        },
+        {
+          "file": "libretexts_siegrist-9-3-tests-in-the-bernoulli-model.html",
+          "pending": true
+        },
+        {
+          "file": "libretexts_siegrist-12-7-the-coupon-collector-problem.html",
+          "pending": true
+        },
+        {
+          "file": "libretexts_siegrist-13-1-introduction-to-games-of-chance.html",
+          "pending": true
         }
       ]
     },
@@ -115,10 +147,10 @@
       "pre": "National Institute of Standards and Technology and SEMATECH,",
       "title": "NIST/SEMATECH e-Handbook of Statistical Methods",
       "style": "italic",
-      "post": "sections 7.2.4.1 “Confidence intervals” and 8.4.5.1 “Constant repair rate (HPP/exponential) model”, handbook's last significant update Apr. 2012, doi: 10.18434/M32189.",
+      "post": "sections 1.3.6.6.1 “Normal Distribution”, 7.2.4.1 “Confidence intervals”, 8.2.5 “What models and assumptions are typically made when Bayesian methods are used for reliability evaluation?”, 8.3.1.1 “Exponential life distribution (or HPP model) tests”, 8.4.5.1 “Constant repair rate (HPP/exponential) model” and 8.4.6 “How do you estimate reliability using the Bayesian gamma prior model?”, handbook's last significant update Apr. 2012, doi: 10.18434/M32189.",
       "url": "https://www.itl.nist.gov/div898/handbook/",
       "licence": "Not stated on the pages read. The handbook asks to be cited in this form",
-      "usedFor": "Wilson's interval for a proportion, the exact binomial limits, and the classical limits for a rate of events over time, including the limit when none were seen",
+      "usedFor": "Wilson's interval for a proportion, the exact binomial limits, and the classical limits for a rate of events over time, including the limit when none were seen. Round 2: the normal distribution; a gamma starting view built from earlier results; how long a test has to run",
       "accessed": "2026-12-25",
       "ownerCopy": [
         {
@@ -128,6 +160,22 @@
         {
           "file": "nist_handbook-8-4-5-1-constant-repair-rate.html",
           "sha256": "4f3ee4387873f76b54d3cdff3b1e06c21e12587b2776086bc013d0e7d5328218"
+        },
+        {
+          "file": "nist_handbook-1-3-6-6-1-normal-distribution.html",
+          "pending": true
+        },
+        {
+          "file": "nist_handbook-8-2-5-bayesian-assumptions.html",
+          "pending": true
+        },
+        {
+          "file": "nist_handbook-8-3-1-1-exponential-life-distribution-tests.html",
+          "pending": true
+        },
+        {
+          "file": "nist_handbook-8-4-6-bayesian-gamma-prior-model.html",
+          "pending": true
         }
       ]
     },
@@ -149,6 +197,244 @@
         {
           "file": "cochrane_handbook-chapter-15.html",
           "sha256": "4affa006394bc192260db7df602854fc55f9cd6e49901bd147dd68bbeda64fe5"
+        }
+      ]
+    },
+    {
+      "id": "mit-1805-odds",
+      "pre": "J. Orloff and J. Bloom,",
+      "title": "Bayesian updating: Odds",
+      "style": "quoted",
+      "post": "class 12 reading, <i>18.05 Introduction to Probability and Statistics</i>, Spring 2022. Cambridge, MA, USA: MIT OpenCourseWare.",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class12-prep-b.pdf",
+      "licence": "CC BY-NC-SA 4.0 (linked from the course page; terms at https://ocw.mit.edu/terms)",
+      "usedFor": "The odds form of Bayes' rule: the odds afterwards are the odds before multiplied by how many times as likely the clue is when it's true; turning odds into a chance and back",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_18-05-s22_class12-prep-b.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mit-1805-prediction",
+      "pre": "J. Orloff and J. Bloom,",
+      "title": "Bayesian updating: Probabilistic prediction",
+      "style": "quoted",
+      "post": "class 12 reading, <i>18.05 Introduction to Probability and Statistics</i>, Spring 2022. Cambridge, MA, USA: MIT OpenCourseWare.",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class12-prep-a.pdf",
+      "licence": "CC BY-NC-SA 4.0 (linked from the course page; terms at https://ocw.mit.edu/terms)",
+      "usedFor": "The chance of the next result as the average over what the rate could be",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_18-05-s22_class12-prep-a.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mit-1805-normal",
+      "pre": "J. Orloff and J. Bloom,",
+      "title": "Gallery of continuous random variables",
+      "style": "quoted",
+      "post": "class 5 reading, <i>18.05 Introduction to Probability and Statistics</i>, Spring 2022. Cambridge, MA, USA: MIT OpenCourseWare.",
+      "url": "https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/mit18_05_s22_class05-prep-c.pdf",
+      "licence": "CC BY-NC-SA 4.0 (linked from the course page; terms at https://ocw.mit.edu/terms)",
+      "usedFor": "The normal distribution and the rule of thumb for 1, 2 and 3 standard deviations",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_18-05-s22_class05-prep-c.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "bda3",
+      "pre": "A. Gelman, J. B. Carlin, H. S. Stern, D. B. Dunson, A. Vehtari and D. B. Rubin,",
+      "title": "Bayesian Data Analysis",
+      "style": "italic",
+      "post": "3rd ed., electronic edition with errors fixed as of 20 Feb. 2025. Sections 2.1, 2.4, 2.6, 2.7 and 2.8.",
+      "url": "https://sites.stat.columbia.edu/gelman/book/BDA3.pdf",
+      "licence": "Copyright the authors. The electronic edition states that it is for non-commercial purposes only. No text or image is reproduced",
+      "usedFor": "The chance of the next result from a flat start (Laplace's rule); a starting view as earlier results added to the flat start, for a share and for a count over time; the number of events in a coming stretch (negative binomial), with different lengths of time; when a start that isn't a proper distribution still gives a proper answer",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "gelman_bda3-electronic-edition-2025-02-20.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "thulin",
+      "pre": "M. Thulin,",
+      "title": "The cost of using exact confidence intervals for a binomial proportion",
+      "style": "quoted",
+      "post": "arXiv:1303.1288v1 [math.ST], Mar. 2013.",
+      "url": "https://arxiv.org/abs/1303.1288",
+      "licence": "arXiv.org perpetual non-exclusive licence (as shown on the paper's arXiv page). No text or image is reproduced",
+      "usedFor": "The exact (Clopper-Pearson) limits for a share, the one-sided limit, and the closed form when none were seen",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "arxiv_1303-1288v1_thulin-exact-confidence-intervals.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fay",
+      "pre": "M. P. Fay,",
+      "title": "Two-sided exact tests and matching confidence intervals for discrete data",
+      "style": "quoted",
+      "post": "<i>The R Journal</i>, vol. 2, no. 1, pp. 53–58, Jun. 2010.",
+      "url": "https://journal.r-project.org/archive/2010/RJ-2010-008/RJ-2010-008.pdf",
+      "licence": "Not stated in the article. No text or image is reproduced",
+      "usedFor": "The different conventions for a both-directions figure from an exact test, and when they agree",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "rjournal_2010-008_fay-two-sided-exact-tests.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "cook-beta",
+      "pre": "J. D. Cook,",
+      "title": "Exact calculation of beta inequalities",
+      "style": "quoted",
+      "post": "Dept. of Biostatistics, Univ. of Texas M. D. Anderson Cancer Center, Houston, TX, USA, Tech. Rep. UTMDABTR-005-05, Nov. 2005, revised Feb. 2006.",
+      "url": "https://www.johndcook.com/UTMDABTR-005-05.pdf",
+      "licence": "Not stated in the report. No text or image is reproduced",
+      "usedFor": "The chance that one rate is higher than another when each follows a beta distribution, as an integral with no general closed form",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "johndcook_utmdabtr-005-05_beta-inequalities.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "villarino",
+      "pre": "M. B. Villarino,",
+      "title": "The probability of a run",
+      "style": "quoted",
+      "post": "arXiv:math/0511652v1 [math.PR], Nov. 2005.",
+      "url": "https://arxiv.org/abs/math/0511652",
+      "licence": "arXiv's assumed licence for papers of that date (as shown on the paper's arXiv page). No text or image is reproduced",
+      "usedFor": "The step-by-step formula for the chance of a streak",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "arxiv_math-0511652v1_villarino-probability-of-a-run.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mane",
+      "pre": "S. R. Mane,",
+      "title": "Factorial moments of the geometric distribution of order <i>k</i>",
+      "style": "quoted",
+      "post": "arXiv:2312.15886v2 [math.PR], Dec. 2023.",
+      "url": "https://arxiv.org/abs/2312.15886",
+      "licence": "CC BY 4.0 (as shown on the paper's arXiv page)",
+      "usedFor": "The average wait for a streak",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "arxiv_2312-15886v2_mane-geometric-distribution-of-order-k.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "mcs",
+      "pre": "E. Lehman, F. T. Leighton and A. R. Meyer,",
+      "title": "Mathematics for Computer Science",
+      "style": "italic",
+      "post": "revised May 18, 2015. Textbook of <i>6.042J Mathematics for Computer Science</i>, Spring 2015. Cambridge, MA, USA: MIT OpenCourseWare. Section 19.4.2.",
+      "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/mit6_042js15_textbook.pdf",
+      "licence": "CC BY-NC-SA 3.0 (as stated in the book)",
+      "usedFor": "The average number of matching pairs in a group",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "mit-ocw_6-042j-s15_textbook.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fadnavis",
+      "pre": "S. Fadnavis,",
+      "title": "A generalization of the birthday problem and the chromatic polynomial",
+      "style": "quoted",
+      "post": "arXiv:1105.0698v3 [math.CO], Sep. 2015.",
+      "url": "https://arxiv.org/abs/1105.0698",
+      "licence": "arXiv.org perpetual non-exclusive licence (as shown on the paper's arXiv page). No text or image is reproduced",
+      "usedFor": "That a match is likelier when some values are more common than others",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "arxiv_1105-0698v3_fadnavis-birthday-problem.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "wheatcroft",
+      "pre": "E. Wheatcroft,",
+      "title": "Forecasting football matches by predicting match statistics",
+      "style": "quoted",
+      "post": "arXiv:2001.09097v1 [stat.AP], Jan. 2020. Section 2.1.",
+      "url": "https://arxiv.org/abs/2001.09097",
+      "licence": "arXiv.org perpetual non-exclusive licence (as shown on the paper's arXiv page). No text or image is reproduced",
+      "usedFor": "Decimal betting odds, the chance they imply, and the bookmaker's margin (overround)",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "arxiv_2001-09097v1_wheatcroft-forecasting-football.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "qureshi-zaman",
+      "pre": "K. Qureshi and T. Zaman,",
+      "title": "The impact of COVID-19 on sports betting markets",
+      "style": "quoted",
+      "post": "arXiv:2109.07581v1 [physics.soc-ph], Sep. 2021. Section 3.1.",
+      "url": "https://arxiv.org/abs/2109.07581",
+      "licence": "CC BY 4.0 (as shown on the paper's arXiv page)",
+      "usedFor": "Moneyline betting odds and the chance they imply",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "arxiv_2109-07581v1_qureshi-zaman-sports-betting.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pandey",
+      "pre": "R. Pandey,",
+      "title": "The mean and variance in coupons required to complete a collection",
+      "style": "quoted",
+      "post": "arXiv:2003.04720v1 [math.PR], Mar. 2020. Theorem 3.",
+      "url": "https://arxiv.org/abs/2003.04720",
+      "licence": "CC BY 4.0 (as shown on the paper's arXiv page)",
+      "usedFor": "The average number of picks to complete a set when some kinds are rarer than others",
+      "accessed": "2026-12-25",
+      "ownerCopy": [
+        {
+          "file": "arxiv_2003-04720v1_pandey-coupons.pdf",
+          "pending": true
         }
       ]
     }

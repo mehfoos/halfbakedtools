@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { article, chance, count, fill, given, money, num, oneIn, parseNumber, pct, pct1, pctApart, pctBeside, pctEnds, numEnds, plural, whole } from "./format.ts";
+import { article, atLeast, chance, count, fill, given, lengthOf, money, num, oneIn, ordinal, parseNumber, pct, pct1, pctApart, pctBeside, pctEnds, pctNear, numEnds, plural, roundedUp, whole } from "./format.ts";
 
 const all = (f: (x: number) => string, rows: [number, string][]) => { for (const [x, want] of rows) assert.equal(f(x), want, String(x)); };
 
@@ -82,4 +82,20 @@ test("parseNumber reads what people type and refuses to guess", () => {
 test("fill replaces every marker and refuses a missing one", () => {
   assert.equal(fill("a {x} b {first one}", { x: "1", "first one": "2" }), "a 1 b 2");
   assert.throws(() => fill("{y}", {}));
+});
+
+test("lengthOf, ordinal and pctNear", () => {
+  for (const [text, unit, want] of [["1.15", "year", "1.15 years"], ["1", "year", "1 year"], ["3", " day ", "3 days"], ["2", "month", "2 months"], ["2.5", "", "2.5 units"], ["2", "century", "2 centuries"], ["2", "night shift", "2 × night shift"], ["2", "years", "2 years"], ["2.5", "watch", "2.5 watches"], ["3", "day", "3 days"]]) assert.equal(lengthOf(text, unit), want);
+  for (const [n, want] of [[1, "1st"], [2, "2nd"], [3, "3rd"], [4, "4th"], [11, "11th"], [12, "12th"], [13, "13th"], [20, "20th"], [21, "21st"], [100, "100th"], [111, "111th"], [1002, "1,002nd"]] as const) assert.equal(ordinal(n), want);
+  assert.equal(pctNear(0.950001, 0.95), "95.0001%"); assert.equal(pctNear(1, 0.95), "more than 99.9999%"); assert.equal(pctNear(1, 0.95, true), "100%"); assert.equal(pctNear(0, 0.95, true), "0%");
+});
+
+test("a figure that is needed is rounded up, never down, at its last shown place", () => {
+  for (const [x, want] of [[4.7439, "4.75"], [2.9957, "3"], [1.1513, "1.16"], [2.3026, "2.31"], [3, "3"], [0.012301, "0.0124"], [1234.2, "1,235"], [999.5, "1,000"], [5.26, "5.26"], [0.1 + 0.2, "0.3"]] as const) assert.equal(num(roundedUp(x)), want, String(x));
+  for (const x of [1e-9, 0.37, 4.7439, 86.4001, 999.01, 12345.6, 1e9 + 0.5]) for (const sf of [3, 4]) { const up = roundedUp(x, sf); assert.ok(up >= x * (1 - 1e-12) && up < x * (1 + 2 * 10 ** (1 - sf)), `${x} to ${sf}`); assert.equal(Number(num(up, sf).replace(/,/g, "")), up, `${x} to ${sf} is shown whole`); }
+  assert.equal(roundedUp(0), 0); assert.equal(roundedUp(Infinity), Infinity);
+  const show = (p: number) => chance(p, false);
+  assert.equal(atLeast(0.95 ** 0.05, show), "99.75%"); assert.equal(atLeast(0.95, show), "95%"); assert.equal(atLeast(0.2929, show), "30%"); assert.equal(atLeast(0.29, show), "29%");
+  assert.equal(atLeast(0.042301, (p) => pct1(p, false)), "4.24%"); assert.equal(atLeast(0.0423, (p) => pct1(p, false)), "4.23%");
+  for (let i = 1; i < 400; i++) { const p = (i / 400) ** 2 * 0.9999, text = atLeast(p, show), shown = Number(/^([\d.]+)%/.exec(text)![1]) / 100; assert.ok(shown >= p - 1e-15, `${p}: ${text}`); }
 });

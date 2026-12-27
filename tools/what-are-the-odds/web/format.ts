@@ -42,6 +42,9 @@ export function pctApart(p: number, other: number): string {
   return pct1(p);
 }
 
+/** The same for a chance that may be 0 or 1 (`exact`), or too close to it for the computer to tell apart. */
+export const pctNear = (p: number, target: number, exact = false): string => (p <= 0 || p >= 1 ? pct1(p, exact) : pctApart(p, target));
+
 /**
  * One end of a range of chances: as `write` has it, but with enough figures to tell it from the other end when the two
  * would read the same or are under 2 points apart. `exact`: whether a chance of 0 or 1 is really that.
@@ -73,6 +76,21 @@ export const whole = (n: number): string => (Number.isFinite(n) ? group(Math.rou
 export const num = (x: number, sf = 3): string =>
   !Number.isFinite(x) ? "NA" : Math.abs(x) >= 10 ** sf ? group(Math.round(x)) : figures(x, sf);
 
+/** `x` rounded up at the last figure `num` shows: for a "needs at least" answer, so that the printed figure still reaches the target. */
+export function roundedUp(x: number, sf = 3): number {
+  if (!(x > 0) || !Number.isFinite(x)) return x;
+  const step = x >= 10 ** sf ? 1 : 10 ** (Math.floor(Math.log10(x)) - sf + 1);
+  return Number((Math.ceil(x / step - 1e-9) * step).toPrecision(15));
+}
+
+/** A chance that has to be at least `p`: stepped up one in its last shown place when rounding took it below `p`. */
+export function atLeast(p: number, show: (p: number) => string): string {
+  const text = show(p), m = /^(\d+(?:\.(\d+))?)%/.exec(text);
+  if (!m) return text;
+  const shown = Number(m[1]) / 100;
+  return shown >= p ? text : show(shown + 10 ** -((m[2]?.length ?? 0) + 2));
+}
+
 /** The two ends of a range of worked-out numbers, with more figures when they would read the same. */
 export function numEnds(lo: number, hi: number): [string, string] {
   for (let sf = 3; ; sf++) if (sf === 12 || num(lo, sf) !== num(hi, sf)) return [num(lo, sf), num(hi, sf)];
@@ -92,6 +110,20 @@ export const article = (text: string): string => (/^(8|(11|18)(\D|$))/.test(text
 
 /** A length of time before its unit, which is typed in the singular and never made plural: "a 5-year stretch". */
 export const stretch = (length: number, unit: string): string => `${article(given(length))} ${given(length)}-${unit.trim() || "unit"} stretch`;
+
+/** A worked-out length of time, already as text, with its unit: "1.15 years", "2.66 centuries". A unit typed with an "s" already is taken as plural; one that isn't a plain word is left as typed: "1.15 × night shift". */
+export function lengthOf(text: string, unit: string): string {
+  const u = unit.trim() || "unit";
+  if (text === "1") return `1 ${u}`;
+  if (!/^[a-z]{2,}$/i.test(u)) return `${text} × ${u}`;
+  return `${text} ${/s$/i.test(u) ? u : /[^aeiou]y$/i.test(u) ? `${u.slice(0, -1)}ies` : /([xz]|[cs]h)$/i.test(u) ? `${u}es` : `${u}s`}`;
+}
+
+/** "1st", "2nd", "20th". */
+export function ordinal(n: number): string {
+  const end = n % 100 > 10 && n % 100 < 14 ? "th" : ["th", "st", "nd", "rd"][n % 10] ?? "th";
+  return whole(n) + end;
+}
 
 const CURRENCY = /^[£$€¥₹]$/;
 /**

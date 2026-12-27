@@ -1,4 +1,4 @@
-// The pictures, as inline SVG from the plain data in calcs/types.ts. Linear scales from 0, nothing cut off without saying
+// The pictures, as inline SVG from the plain data in calcs/types.ts. Linear scales from 0 (a density can start elsewhere), nothing cut off without saying
 // so, a text alternative on each, and shapes, outlines or labels as well as colour.
 import { given, num, pct, whole } from "./format.ts";
 import { roundUp } from "./dist.ts";
@@ -28,7 +28,7 @@ function svg(tag: string, props: Record<string, string | number> = {}, text?: st
 export interface Chart { node: HTMLElement; /** Draws to fit; call once the node is on the page, and again when its width changes. */ draw: () => void }
 
 const POINT = "Touch or point at the chart to read it.";
-const tick = (x: number, axis: Axis) => (axis === "pct" ? `${num(100 * x, 6)}%` : given(Number(x.toPrecision(12))));
+const tick = (x: number, axis: Axis) => (axis === "pct" ? `${num(100 * x, 6)}%` : given(Number(x.toPrecision(12))).replace("-", "−"));
 /** Round steps along an axis from 0, or from `a`. */
 function ticks(a: number, b: number, about: number, wholeOnly = false): number[] {
   let step = roundUp((b - a) / about, [1, 2, 2.5, 5, 10]); if (wholeOnly) step = Math.max(1, step === 2.5 ? 5 : Math.round(step));
@@ -95,8 +95,8 @@ function dist(b: DistBlock): Chart {
 }
 
 /** Bottom axis shared by the line and density charts. */
-function xAxis(box: SVGElement, X: (x: number) => number, xMax: number, axis: Axis, B: number, W: number) {
-  for (const t of labels(0, xMax, W > 460 ? 6 : 4, axis === "num" && xMax >= 4, (v) => {
+function xAxis(box: SVGElement, X: (x: number) => number, xMax: number, axis: Axis, B: number, W: number, xMin = 0) {
+  for (const t of labels(xMin, xMax, W > 460 ? 6 : 4, axis === "num" && xMax - xMin >= 4, (v) => {
     const x = X(v), text = tick(v, axis), half = text.length * DIGIT / 2;
     return { x, text, anchor: x + half > W ? "end" : x - half < 0 ? "start" : "middle" };
   })) box.append(line(t.x, B, t.x, B + 4), svg("text", { x: t.x, y: B + 17, "text-anchor": t.anchor, class: "dim" }, t.text));
@@ -119,9 +119,11 @@ function lines(b: LineBlock): Chart {
     const cross = crosshair(box, T, B);
     if (b.mark) {
       // The label goes to the side that the curve leaves clear: above it when it falls to the right, for a label on the right, and so on.
-      const x = X(b.mark.x), y = Y(b.mark.y), end = x > (L + R) / 2, falls = b.points[0][1] > b.points.at(-1)![1];
+      const x = X(b.mark.x), y = Y(b.mark.y), falls = b.points[0][1] > b.points.at(-1)![1];
+      // High on a rising curve, the clear side is below and to the right, if the label fits there.
+      const end = x > (L + R) / 2 && !(!falls && b.mark.y > 0.85 && x + 10 + b.mark.text.length * DIGIT <= R);
       box.append(line(x, y, x, B, { stroke: "var(--navy)", "stroke-dasharray": "3 3" }), svg("circle", { cx: x, cy: y, r: 6, fill: "var(--navy)", stroke: "var(--beige)", "stroke-width": 2 }),
-        svg("text", { x: x + (end ? -10 : 10), y: b.mark.y > 0.85 ? y + 22 : b.mark.y < 0.15 ? y - 12 : y + (end !== falls ? -8 : 20), "text-anchor": end ? "end" : "start", class: "own" }, b.mark.text));
+        svg("text", { x: x + (end ? -10 : 10), y: falls && !end && b.mark.y > 0.85 ? Math.max(T + 2, y - 8) : b.mark.y > 0.85 ? y + 22 : b.mark.y < 0.15 ? y - 12 : y + (end !== falls ? -8 : 20), "text-anchor": end ? "end" : "start", class: "own" }, b.mark.text));
     }
     if (b.tip) onPoint(box, L, R, (s) => { cross(L + s * (R - L)); c.read!.textContent = b.tip!(s * b.xMax); });
   }, !!b.tip);
@@ -129,18 +131,18 @@ function lines(b: LineBlock): Chart {
 }
 
 function density(b: DensityBlock): Chart {
-  const H = 180, top = Math.max(...b.points.map((p) => p[1]));
+  const H = 180, top = Math.max(...b.points.map((p) => p[1])), xMin = b.xMin ?? 0, span = b.xMax - xMin;
   const c = plot(H, b.text, b.xLabel, (box, W) => {
-    const L = 8, R = W - 12, T = 28, B = H - 22, X = (x: number) => L + (R - L) * x / b.xMax, Y = (h: number) => B - (B - T) * h / top;
+    const L = 8, R = W - 12, T = 28, B = H - 22, X = (x: number) => L + (R - L) * (x - xMin) / span, Y = (h: number) => B - (B - T) * h / top;
     const pts = b.points.map(([x, h]): [number, number] => [X(x), Y(h)]), [lo, hi] = b.range;
     const inside = b.points.filter(([x]) => x >= lo && x <= hi).map(([x, h]): [number, number] => [X(x), Y(h)]);
     if (inside.length) box.append(svg("path", { d: `${path(inside)}V${B}H${inside[0][0].toFixed(1)}Z`, fill: "var(--navy)", "fill-opacity": 0.2 }));
     box.append(line(L, B, R, B), svg("path", { d: path(pts), fill: "none", stroke: "var(--navy)", "stroke-width": 2, "stroke-linejoin": "round" }));
-    xAxis(box, X, b.xMax, b.axis, B, W);
+    xAxis(box, X, b.xMax, b.axis, B, W, xMin);
     const x = X(b.seen.x), side = x < 90 ? "start" : x > W - 90 ? "end" : "middle";
     box.append(line(x, 18, x, B, { stroke: "var(--text)", "stroke-dasharray": "3 3" }), svg("text", { x: side === "start" ? Math.max(L, x - 6) : side === "end" ? Math.min(R, x + 6) : x, y: 12, "text-anchor": side }, b.seen.text));
     const cross = crosshair(box, T, B);
-    if (b.tip) onPoint(box, L, R, (s) => { cross(L + s * (R - L)); c.read!.textContent = b.tip!(s * b.xMax); });
+    if (b.tip) onPoint(box, L, R, (s) => { cross(L + s * (R - L)); c.read!.textContent = b.tip!(xMin + s * span); });
   }, !!b.tip);
   return c;
 }

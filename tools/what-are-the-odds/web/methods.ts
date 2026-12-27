@@ -25,7 +25,7 @@ function rowOf(f: Field, start: unknown): InputRow {
     case "chance": return { label, start: String(start).replace(/ \((\S+) to (\S+)\)/, ", not sure: $1 to $2").replace(/^1 in (\d+)$/, (_, n) => `1 in ${given(Number(n))}`) || "empty", range: `${f.open ? "above 0% and below 100%" : "0% to 100%"}, or 1 in so many${f.optional ? "; may be empty" : ""}` };
     case "number": case "amount": {
       const kind = f.type === "number" && f.whole ? "whole number" : "number";
-      const range = f.above !== undefined ? ` above ${given(f.above)}` : f.min !== undefined && f.max !== undefined ? ` from ${given(f.min)} to ${given(f.max)}` : f.min !== undefined ? ` of ${given(f.min)} or more` : "";
+      const range = f.above !== undefined ? ` above ${given(f.above)}${f.max !== undefined ? `, up to ${given(f.max)}` : ""}` : f.min !== undefined && f.max !== undefined ? ` from ${given(f.min)} to ${given(f.max)}` : f.min !== undefined ? ` of ${given(f.min)} or more` : "";
       return { label, start: start === null ? "empty" : typeof start === "number" ? given(start) : String(start), range: kind + range + (f.type === "number" && f.optional ? "; may be empty" : "") };
     }
     default: return { label, start: "", range: "" };
