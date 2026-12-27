@@ -23,4 +23,4 @@ OCI, Nigeria, Brazil, Kuwait (pages didn't load or refused), Indonesia (page rep
 4. Later: let the visitor correct the top-of-head and chin lines by hand; offline copy.
 
 Files: `web/presets.ts` (official values with quotes), `web/geometry.ts` (frame placement), `web/layout.ts`
-(print sheets), `web/tone.ts` (background and tone), `web/engine.ts` (MediaPipe), `web/main.ts` (page).
+(print sheets), `packages/` (our copy of the MediaPipe npm package, which `npm ci` installs), `web/tone.ts` (background and tone), `web/engine.ts` (MediaPipe), `web/main.ts` (page).

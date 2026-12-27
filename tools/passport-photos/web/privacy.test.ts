@@ -37,10 +37,19 @@ test("passport-photos: the face finder is a version without usage reporting", ()
   // @mediapipe/tasks-vision 1.0.0 and later report usage to a Google address every minute (checked 13 Dec 2026);
   // 0.10.35 has no such code. The policy above would block it anyway, but the site promises no analytics at all.
   const pkg = JSON.parse(readFileSync(join(DIR, "..", "..", "package.json"), "utf8"));
-  assert.equal(pkg.dependencies["@mediapipe/tasks-vision"], "0.10.35");
+  // Installed from the copy kept in packages/, not downloaded from npm.
+  assert.equal(pkg.dependencies["@mediapipe/tasks-vision"], "file:tools/passport-photos/packages/mediapipe-tasks-vision-0.10.35.tgz");
   const mp = join(DIR, "..", "..", "node_modules", "@mediapipe", "tasks-vision");
+  assert.equal(JSON.parse(readFileSync(join(mp, "package.json"), "utf8")).version, "0.10.35");
   for (const f of ["vision_bundle.mjs", "wasm/vision_wasm_internal.js", "wasm/vision_wasm_nosimd_internal.js"])
     assert.doesNotMatch(readFileSync(join(mp, f), "utf8"), /https?:\/\/[a-z0-9.-]*googleapis\.com|odml\.pa\./, f);
+});
+
+test("passport-photos: the kept copy of the face finder is the file npm published", async () => {
+  const { createHash } = await import("node:crypto");
+  const file = readFileSync(join(DIR, "packages", "mediapipe-tasks-vision-0.10.35.tgz"));
+  // npm's own checksum for 0.10.35 (registry "integrity"), read 27 Dec 2026.
+  assert.equal(createHash("sha512").update(file).digest("base64"), "HOvadwVRE6JC+45nyYhmnywnr5h/J8KZvOeUNVOG9q/0875pZgItznFB9bRTvLc264YSJqiZ1NsIpCStJw/egg==");
 });
 
 test("passport-photos: the model files are the ones recorded", async () => {

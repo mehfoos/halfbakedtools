@@ -4,9 +4,10 @@ import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
 import { PRESETS } from "../web/presets.ts";
 import { PAPERS } from "../web/layout.ts";
-import pkg from "../../../package.json";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 const { cite } = referencesFor(references);
-const mp = pkg.dependencies["@mediapipe/tasks-vision"];
+const mp = JSON.parse(readFileSync(join(process.cwd(), "node_modules/@mediapipe/tasks-vision/package.json"), "utf8")).version as string;
 const base = import.meta.env.BASE_URL;
 ---
 <ToolLayout slug="passport-photos" page="methods">
