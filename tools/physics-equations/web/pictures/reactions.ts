@@ -42,7 +42,7 @@ export const TWO = { t1: 0.2, t2: 0.9, A: (t: number): number => Math.exp(-t), B
 const oneRate: Picture = {
   entries: ["reaction-rate-definition"], title: "One reaction, two slopes, one rate", w: 360, h: 218, still: 0,
   alt: "A graph of concentration against time. The curve of the reactant A falls, and the curve of the product B rises. Over the same time, the step down of A is twice as high as the step up of B.",
-  caption: "Here two molecules of A turn into one of B. In the time Δt the concentration of A falls by twice as much as that of B rises. Divide each change by its number in the equation, 2 for A and 1 for B, and both give the same rate r. The dashed lines join the ends of the step, so this is the average rate over Δt.",
+  caption: "Here two molecules of A turn into one of B. In the time Δt the concentration of A falls by twice as much as that of B rises. Divide each change by Δt and by its number in the equation, 2 for A and 1 for B, and both give the same rate r. The dashed lines join the ends of the step, so this is the average rate over Δt.",
   draw() {
     const gx = 40, gy = 176, k = 132, H = 146, { t1, t2, A, B } = TWO, X = (t: number): number => gx + k * t, Y = (c: number): number => gy - H * c, xa = X(t1), xb = X(t2), D = `Δ${sym("A")}`;
     return axes(gx, gy, 312, 164, sym("t"), "") + path(range(0, 2.2, 60).map((t) => [X(t), Y(A(t))]), "pp-a") + path(range(0, 2.2, 60).map((t) => [X(t), Y(B(t))]), "pp-c") + line(xa, Y(A(t1)), xb, Y(A(t2)), "pp-a pp-dash") + line(xa, Y(B(t1)), xb, Y(B(t2)), "pp-c pp-dash")
@@ -150,7 +150,7 @@ export const MIXES = [-Math.log10(1.2e-3), 7, 14 + Math.log10(0.0125)].map((pH) 
 const fourteen: Picture = {
   entries: ["ph-poh-sum", "ph-definition", "poh-definition", "water-ion-product"], title: "A bar of fourteen units", w: 360, h: 228, still: 0,
   alt: "Three bars of the same length, each split into pH on the left and pOH on the right. The acid has a short pH part and a long pOH part. In pure water the two are equal. In the base the pH part is long. A scale below gives the concentration of hydronium ions.",
-  caption: "At 25 °C the pH and the pOH of any solution in water add up to 14, so the bar always has the same length. More hydronium ions, H₃O⁺, mean fewer hydroxide ions, OH⁻. One unit to the right on the scale means ten times fewer hydronium ions.",
+  caption: "At 25 °C the pH and the pOH of a dilute solution in water add up to 14, so the bar always has the same length. The black mark on a bar shows, on the scale below, the concentration of hydronium ions, H₃O⁺: one unit of pH to the right means ten times fewer of them. The pOH part, counted from the right-hand end, does the same for the hydroxide ions, OH⁻. So more of one kind means fewer of the other.",
   draw() {
     const x0 = 40, u = 20, X = (p: number): number => x0 + u * p;
     return MIXES.map(({ pH, pOH }, i) => {

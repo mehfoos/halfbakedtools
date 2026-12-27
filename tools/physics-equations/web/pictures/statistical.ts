@@ -145,7 +145,7 @@ export const share = (k: number, T: number): number => Math.exp(-k / T) * (1 - M
 const warming: Picture = {
   entries: ["oscillator-mean-energy", "vibrational-partition-function"], title: "A vibration that is warmed", w: 360, h: 236, still: 2.2, loop: 7,
   alt: "Evenly spaced levels, each with a bar for its probability. When cold, only the lowest has a bar. As it warms, the bars spread up the ladder. Two arrows beside them show the average energy, which never falls below half a step, and the thermal energy, which starts near zero. When hot they are nearly equal.",
-  caption: "Each bar is the probability of a level of an ideal spring, whose levels are evenly spaced. When it is cold, almost only the lowest level is in use, and the average energy U is close to ½ħω. When it is hot, U is almost equal to the thermal energy k_B T. The weights of all the levels, which go on above the picture, add up to q_vib.",
+  caption: "Each bar is the probability of a level of an ideal spring, whose levels are evenly spaced and go on above the picture. When it is cold, almost only the lowest level is in use, and the average energy U is close to ½ħω. When it is hot, U is almost equal to the thermal energy k_B T. A bar is the weight of its level divided by q_vib, the sum of the weights of all the levels.",
   draw(t) {
     const T = sway(0.12, 4, t, 7), y = 204, e = 26, x = 74, w = 150, U = average(T);
     return range(0, 6, 6).map((k) => line(x, y - e * (k + 0.5), x + w, y - e * (k + 0.5), "pp-thin") + block(x, y - e * (k + 0.5) - 6, w * share(k, T), 12)).join("") + line(x - 14, y, 344, y, "pp-line") + line(x, y, x, 18, "pp-thin")

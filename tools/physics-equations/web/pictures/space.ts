@@ -32,7 +32,7 @@ export const SPLIT = { e: 0.5, across: (nu: number): number => 1 + 0.5 * Math.co
 const split: Picture = {
   entries: ["orbit-perpendicular-velocity", "orbit-radial-velocity", "flight-path-angle", "ellipse-orbit-radius"], title: "The two parts of the velocity on an orbit", w: 360, h: 214, still: 1.1, loop: 8,
   alt: "Left: a satellite goes round an ellipse with its velocity split into two parts, one along the line r to the planet and one across it. Right: the same arrows, turned so that the planet is always straight below. The angle phi between the velocity and the level part is marked.",
-  caption: "On the right the planet is always straight below the satellite. The part v⊥ is level, and v_r is how fast the distance r grows. On the way out the satellite climbs, so φ is above zero. On the way back it sinks. At the closest and at the farthest point v_r and φ are zero.",
+  caption: "Left: the satellite at its distance r and at the angle ν from the closest point, with its velocity split in two. Right: the same arrows with the planet always straight below, so v⊥ is level and v_r is how fast r grows. On the way out the satellite climbs and φ is above zero, and on the way back it sinks. At the closest and at the farthest point v_r and φ are zero.",
   draw(t) {
     const a = 88, { e, across, along } = SPLIT, fx = 142, fy = 107, P = place(t / 8, e), nu = Math.atan2(P.y, P.x), x = fx + a * P.x, y = fy - a * P.y, c = Math.cos(nu), s = Math.sin(nu), vp = across(nu), vr = along(nu), k = 30, K = 62, ox = 338, oy = 112, full = nu < 0 ? nu + TURN : nu;
     const phi = Math.atan2(vr, vp), show = Math.abs(phi) > 7 * DEG, up = vr >= 0 ? 1 : -1;
@@ -40,7 +40,7 @@ const split: Picture = {
       + text(fx + a * P.r * 0.62 * c - 11 * s, fy - a * P.r * 0.62 * s - 11 * c + 5, sym("r"), "middle", "pp-on")
       + vector(x, y, -k * vp * s, -k * vp * c, "pp-c pp-dash") + vector(x, y, k * vr * c, -k * vr * s, "pp-b") + vector(x, y, k * (vr * c - vp * s), -k * (vr * s + vp * c), "pp-a") + dot(x, y, 5.5, "pp-a pp-full")
       + line(228, 24, 228, 190, "pp-thin") + text(292, 36, `${sym("φ")} = ${String(Math.round(phi / DEG) || 0).replace("-", "−")}°`) + vector(ox, oy, -K * vp, 0, "pp-c pp-dash") + vector(ox - K * vp, oy, 0, -K * vr, "pp-b") + vector(ox, oy, -K * vp, -K * vr, "pp-a") + dot(ox, oy, 5.5, "pp-a pp-full")
-      + text(ox - K * vp * 0.5, oy + (up > 0 ? 19 : -9), sym("v", "⊥")) + (show ? text(ox - K * vp * 0.5 + 8, oy - K * vr * 0.5 - up * 14 + 5, sym("v")) + text(ox - K * vp - 11, oy - K * vr * 0.5 + 5, sym("v", "r")) + arc(ox, oy, Math.min(26, 0.5 * K * vp), Math.PI - phi, Math.PI, "pp-line") + (K * vp > 50 ? text(ox - 37 * Math.cos(phi / 2), oy - 37 * Math.sin(phi / 2) + 5, sym("φ"), "middle", "pp-on") : "") : "")
+      + text(ox - K * vp * 0.5, oy + (up > 0 ? 19 : -9), sym("v", "⊥")) + (show ? text(ox - K * vp * 0.5 + 8, oy - K * vr * 0.5 - up * 14 + 5, sym("v")) + text(ox - K * vp - 11, oy - K * vr * 0.5 + 5, sym("v", "r")) + arc(ox, oy, Math.min(26, 0.5 * K * vp), Math.PI - phi, Math.PI, "pp-line") + (K * vp > 50 && Math.abs(phi) > 24 * DEG ? text(ox - 37 * Math.cos(phi / 2), oy - 37 * Math.sin(phi / 2) + 5, sym("φ"), "middle", "pp-on") : "") : "")
       + arrow(ox, oy + 34, ox, oy + 62, "pp-thin", 7) + text(ox - 8, oy + 56, "to the planet", "end", "pp-small");
   },
 };
@@ -177,7 +177,7 @@ function reach(s: number, far: number): number {
   return r;
 }
 const spare: Picture = {
-  entries: ["excess-and-escape-speed", "hyperbolic-excess-speed", "departure-periapsis-speed", "escape-speed"], title: "A little more at the start, a lot more far away", w: 360, h: 234, still: 3, loop: 5,
+  entries: ["excess-and-escape-speed", "hyperbolic-excess-speed", "departure-periapsis-speed", "escape-speed"], title: "A little more at the start, a lot more far away", w: 360, h: 234, still: 4.8, loop: 5,
   alt: "Two probes leave a planet together. Below, their speeds fall as they move away. The one that left at the escape speed keeps slowing towards zero. The one that left 10 per cent faster levels off towards a dashed line at 46 per cent of the escape speed.",
   caption: "One probe leaves at exactly the escape speed v_esc. Gravity keeps slowing it, closer and closer to zero. The other starts only 10 per cent faster, but it always keeps almost 46 per cent of v_esc. That rest is v_∞. The squares of the speeds add up: 1.1² = 1² + 0.46². Only the planet's gravity acts, and the engines are off.",
   draw(t) {
@@ -193,7 +193,7 @@ export const BURNS = [0, 1, 2, 3].map((k) => ({ dv: k * Math.LN2, burnt: 1 - Mat
 const tanks: Picture = {
   entries: ["propellant-fraction"], title: "Each further step costs half of what is left", w: 360, h: 236, still: 0,
   alt: "Four columns of equal height stand for the mass of a spacecraft before a burn. The part that is burnt grows from nothing to a half, three quarters and seven eighths, for speed changes of 0, 0.69, 1.39 and 2.08 times I sp g nought.",
-  caption: "Each column is the whole mass m before the burn. The empty part is the propellant that is used, Δm, and the filled part is what remains, the spacecraft itself included. I_sp g₀ is the speed of the exhaust, and each step of 0.69 times that speed halves the mass. So the propellant grows much faster than the change of speed. There is no gravity or air in this sum.",
+  caption: "Each column is the whole mass m before the burn. The empty part is the propellant that is used, Δm, and the filled part is what remains, the spacecraft itself included. I_sp g₀ is the speed of the exhaust, and each step of 0.69 times that speed halves the mass. So the propellant is 1, 3 and then 7 times as heavy as what remains: this ratio grows much faster than the change of speed. There is no gravity or air in this sum.",
   draw() {
     const y = 168, H = 140;
     return BURNS.map(({ dv, burnt }, i) => { const x = 66 + i * 74, h = H * (1 - burnt); return box(x, y - H, 46, H, "pp-dashed") + box(x, y - h, 46, h) + text(x + 23, i > 1 ? y - h - 9 : i ? y - H + 40 : y - H / 2 + 5, i ? `${sym("Δ")}${sym("m")}` : sym("m")) + text(x + 23, y - H - 8, ["0", "½", "¾", "⅞"][i]!) + text(x + 23, y + 19, dv ? dv.toFixed(2) : "0"); }).join("") + line(56, y, 344, y, "pp-ground") + text(52, y - H - 8, "burnt", "end", "pp-small") + text(202, y + 44, `${sym("Δ")}${sym("v")} in units of ${sym("I", "sp")} ${sym("g", "0")}`);

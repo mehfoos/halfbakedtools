@@ -101,7 +101,7 @@ export const track = (): { x: number; t: number; T: number }[] => (stops ??= (()
 const bragg: Picture = {
   entries: ["bethe-formula"], title: "A proton hits hardest just before it stops", w: 360, h: 238, still: 3.4, loop: 6,
   alt: "A proton moves into a block of aluminium and slows down. The graph below shows the energy it loses on each centimetre: low and nearly level at first, then rising to a sharp peak at the end of its path.",
-  caption: "The proton starts with 100 MeV and loses energy to the electrons it passes. The slower it is, the more it loses on each centimetre, so S shoots up near the end of the path. The motion is slowed down about ten billion times. The last twentieth of a millimetre is left out, because the formula fails when the proton is no longer much faster than the electrons in the atoms.",
+  caption: "The proton enters a block of aluminium with 100 MeV and loses energy to the electrons it passes. The slower it is, the more it loses on each centimetre, so S shoots up near the end of the path. The motion is slowed down about ten billion times. The last twentieth of a millimetre is left out, because the formula fails when the proton is no longer much faster than the electrons in the atoms.",
   draw(t) {
     const q = track(), end = q[q.length - 1]!, x = 44, u = 280 / end.x, y = 202, v = 0.4, now = q.find((p) => p.t >= (Math.min(t, 4.8) / 4.8) * end.t) ?? end, pts = q.map((p): Pt => [x + u * p.x, y - v * stopping(p.T)]), i = q.indexOf(now);
     return box(x, 12, 300, 36) + line(8, 30, x + u * now.x, 30, "pp-b") + dot(x + u * now.x, 30, 6, "pp-b pp-full") + small(22, 21, "proton") + text(x + 50, 96, `energy left: ${now.T.toFixed(0)} MeV`, "start") + text(x + 50, 116, `speed: ${betaOf(now.T).toFixed(2)} ${sym("c")}`, "start")
@@ -116,7 +116,7 @@ export const radiationLength = (m: { Z: number; A: number; rho: number }): numbe
 const braking: Picture = {
   entries: ["radiation-length-formula", "bremsstrahlung-energy-loss"], title: "The same loss in lead, iron and aluminium", w: 360, h: 226, still: 0,
   alt: "Three blocks of metal, each one radiation length long: lead 0.6 cm, iron 1.8 cm and aluminium 9 cm. A band that shows the energy of an electron narrows to 37 per cent on its way through each block.",
-  caption: "The height of the band is the energy E of a very fast electron. Each block is one radiation length X₀ long, and in each the electron keeps on average 37 % of its energy. Lead does this in a sixteenth of the length that aluminium needs, mainly because its nuclei carry a much larger charge. This holds while the energy is so high that radiation is the main loss.",
+  caption: "The height of the band is the energy E of a very fast electron. Each block is one radiation length X_0 long, given here as a distance: the value in g/cm² divided by the density. In each block the electron keeps on average 37 % of its energy. Lead does this in a sixteenth of the length that aluminium needs, mainly because its nuclei carry a much larger charge. This holds while the energy is so high that radiation is the main loss.",
   draw() {
     const x = 32, u = 33, H = 15;
     return METALS.map((m, i) => {
@@ -129,14 +129,14 @@ const braking: Picture = {
 
 export const CHERENKOV = { n: 1.33, beta: [0.95, 0.6], c: 60, age: 1.12 }; // c in px/s, and the age of the oldest wave drawn
 const cone: Picture = {
-  entries: ["cherenkov-angle"], title: "Faster than the light it sends out", w: 360, h: 240, still: 1.6, loop: 2.8,
+  entries: ["cherenkov-angle"], title: "Faster than the light it sends out", w: 360, h: 240, still: 1.66, loop: 2.8,
   alt: "Two charged particles move to the right in water and send out circular waves. The upper one outruns its waves, which touch along two slanted straight fronts behind it. The lower one is slower than its waves, and they never line up.",
   caption: "Light travels at c/n in water, about 0.75 c. The upper particle outruns its own waves: they add up along a slanted front, a cone in space, and the light leaves at right angles to it, at the angle θ_c to the path. The lower particle is slower than its waves, and no such light appears.",
   draw(t) {
     const { n: idx, c, age } = CHERENKOV;
     return CHERENKOV.beta.map((b, i) => {
       const cy = 60 + i * 120, x = 120 + b * c * t, v = b * c, w = c / idx, r = w * age, X = x - v * age, th = b * idx > 1 ? Math.acos(1 / (b * idx)) : 0;
-      return rect(0, cy - 58, 360, 116, "pp-water") + line(8, cy, 352, cy, "pp-thin pp-dash") + range(0, 5, 5).map((j) => { const q = (age * (j + 1)) / 6; return dot(x - v * q, cy, w * q, "pp-front"); }).join("") + (th ? [1, -1].map((s) => line(x, cy, X + r * Math.cos(th), cy - s * r * Math.sin(th), "pp-a pp-thick") + arrow(X, cy, X + r * Math.cos(th), cy - s * r * Math.sin(th), "pp-c")).join("") + arc(X, cy, 20, 0, th, "pp-line") + small(X + 35, cy - 6, sym("θ", "c")) : "")
+      return rect(0, cy - 58, 360, 116, "pp-water") + line(8, cy, 352, cy, "pp-thin pp-dash") + range(0, 5, 5).map((j) => { const T = age / 6, q = (t % T) + j * T; return dot(x - v * q, cy, w * q, "pp-front"); }).join("") + (th ? [1, -1].map((s) => line(x, cy, X + r * Math.cos(th), cy - s * r * Math.sin(th), "pp-a pp-thick") + arrow(X, cy, X + r * Math.cos(th), cy - s * r * Math.sin(th), "pp-c")).join("") + arc(X, cy, 20, 0, th, "pp-line") + small(X + 35, cy - 6, sym("θ", "c")) : "")
         + dot(x, cy, 5, "pp-b pp-full") + arrow(x + 7, cy, x + 7 + 0.55 * v, cy, "pp-b", 8) + small(352, cy + 50, `speed ${b} ${sym("c")}`, "end");
     }).join("");
   },
@@ -218,7 +218,7 @@ export const hits = (A: number): number => Math.log(SLOWING.high / SLOWING.low) 
 const slowing: Picture = {
   entries: ["logarithmic-energy-decrement", "collisions-to-slow-neutron"], title: "Eighteen hits, or more than a hundred", w: 360, h: 226, still: 7, loop: 7,
   alt: "Three rows of marks on an energy scale from 2 million electronvolts down to 0.025. With hydrogen 18 even steps cross the whole scale, with deuterium 25 and with carbon 115. After 18 collisions the neutron in hydrogen has arrived, while the one in carbon has covered less than a sixth.",
-  caption: "Each mark is a collision that slows a neutron down. The scale goes in powers of ten, and on it the average step ξ always has the same length, although real steps vary. All three neutrons collide equally often here. The nuclei start at rest, scatter evenly in all directions as seen from the centre of mass, and absorb no neutrons.",
+  caption: "The marks are the collisions that together slow a neutron down, here from 2 MeV at the left end of the scale to 0.025 eV at the right end. The scale goes in powers of ten, and on it the average step ξ always has the same length, although real steps vary. All three neutrons collide equally often here. The nuclei start at rest, scatter evenly in all directions as seen from the centre of mass, and absorb no neutrons.",
   draw(t) {
     const x = 20, W = 318, ln = Math.log(SLOWING.high / SLOWING.low), X = (E: number): number => x + (W * Math.log(SLOWING.high / E)) / ln, k = Math.floor(Math.min(6, t) * 3.04);
     return SLOWING.rows.map(({ name, A }, i) => {
@@ -284,7 +284,7 @@ export const radiusFor = (H: number): number => 2.405 / Math.sqrt(1 - (Math.PI /
 const cylinders: Picture = {
   entries: ["cylinder-reactor-buckling"], title: "Three shapes, all critical", w: 360, h: 204, still: 0,
   alt: "Three upright cylinders cut through the axis: a wide low one, one about as high as it is wide, and a tall narrow one. Inside each, nested curves show where the flux is three quarters, a half and a quarter of its greatest value. The middle one has the smallest volume.",
-  caption: "The cylinders are cut through the axis and drawn to one scale. They are of the same material and have the same B, so each is critical, and the one in the middle needs the least material. The curves join places with ¾, ½ and ¼ of the greatest flux, which falls to zero at the surface. The reactors are bare and the same everywhere inside.",
+  caption: "The cylinders are cut through the axis and drawn to one scale. They are of the same material and have the same B, the value that this material needs, so each is critical, and the one in the middle needs the least material. The curves join places with ¾, ½ and ¼ of the greatest flux, which falls to zero at the surface. The reactors are bare and the same everywhere inside.",
   draw() {
     const u = 12.4, cy = 70, cs = [90, 219, 318], v0 = radiusFor(HEIGHTS[1]!) ** 2 * HEIGHTS[1]!;
     return HEIGHTS.map((H, i) => {

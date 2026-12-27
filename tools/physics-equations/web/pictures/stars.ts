@@ -35,7 +35,7 @@ export const STARS_LRT = [{ R: 1, T: 1 }, { R: 2, T: 1 }, { R: 1, T: 2 }].map((s
 const output: Picture = {
   entries: ["stellar-luminosity", "effective-temperature"], title: "Twice as large or twice as hot?", w: 360, h: 226, still: 0,
   alt: "Three stars with bars for their luminosity. The second star has twice the radius of the first and 4 times its luminosity. The third has twice the temperature of the first and 16 times its luminosity.",
-  caption: "Twice the radius gives 4 times the surface, so 4 times the luminosity at the same temperature. Twice the temperature gives 16 times the power from each square metre, the flux F, and so 16 times the luminosity from the same surface. T here is the effective temperature of the surface: that of a black body that sends out the same F.",
+  caption: "Twice the radius gives 4 times the surface, so 4 times the luminosity at the same temperature. Twice the temperature gives 16 times the power from each square metre, the flux F, and so 16 times the luminosity from the same surface. T_eff is the effective temperature of the surface: that of a black body that sends out the same F.",
   draw() {
     return STARS_LRT.map(({ R, T, L }, i) => {
       const y = [34, 108, 192][i]!;
@@ -191,7 +191,7 @@ export const passed = (I0: number, tau: number): number => I0 * Math.exp(-tau) +
 const transfer: Picture = {
   entries: ["radiative-transfer-equation", "thermal-slab-intensity"], title: "Light forgets where it came from", w: 360, h: 220, still: 0,
   alt: "Intensity against optical depth for three rays that enter a gas with a source function S. One starts brighter than S, one fainter and one from nothing. All three run towards S.",
-  caption: "Light brighter than the source function S fades towards it, and fainter light grows towards it. After an optical depth of a few, the start hardly matters. The lowest curve is a glowing cloud with no light behind it. If its atoms are in thermal equilibrium, S is the Planck function B. S is the same everywhere here.",
+  caption: "Light brighter than the source function S_ν fades towards it, and fainter light grows towards it. After an optical depth of a few, the start hardly matters. The lowest curve is a glowing cloud with no light behind it. If its atoms are in thermal equilibrium, S_ν is the Planck function B_ν. S_ν is the same everywhere here.",
   draw() {
     const gx = 44, gy = 176, X = (t: number): number => gx + 58 * t, Y = (I: number): number => gy - 74 * I;
     let s = axes(gx, gy, 304, 164, sym("τ"), sym("I", "ν")) + line(gx, Y(1), X(5), Y(1), "pp-line pp-dash") + text(gx - 7, Y(1) + 5, sym("S", "ν"), "end");
@@ -252,9 +252,9 @@ const layer: Picture = {
 /** Masses of four shells of equal thickness in a star of even density, counted in balls of the innermost size. */
 export const SHELLS = [1, 2, 3, 4].map((k) => k ** 3 - (k - 1) ** 3);
 const onion: Picture = {
-  entries: ["mass-inside-radius-star"], title: "Most of the mass is far out", w: 360, h: 216, still: 0,
+  entries: ["mass-inside-radius-star"], title: "Equal thickness, very unequal mass", w: 360, h: 216, still: 0,
   alt: "Half a star cut open, with four shells of equal thickness. Bars show their masses for an even density: 1, 7, 19 and 37 parts.",
-  caption: "The four shells are equally thick, but each outer one has a far larger area, 4πr². With the same density everywhere, their masses are 1, 7, 19 and 37 parts, so the inner half of the radius holds only an eighth of the mass. A real star is denser in the middle, which shifts mass inwards.",
+  caption: "The four shells are equally thick, but each outer one has a far larger area, 4πr². With the same density everywhere, their masses are 1, 7, 19 and 37 parts, so the inner half of the radius holds only an eighth of the mass. A real star is much denser in the middle, so far more of its mass lies near the centre than these bars show.",
   draw() {
     const cx = 18, cy = 108, d = 24;
     let s = "";
@@ -329,7 +329,7 @@ const diffusion: Picture = {
     return s + arrow(xm - SLOPE.hot / 2, 154, xm + SLOPE.hot / 2, 154, "pp-b") + arrow(xm + SLOPE.cool / 2, 180, xm - SLOPE.cool / 2, 180, "pp-c") + arrow(xm - (SLOPE.hot - SLOPE.cool) / 2, 208, xm + (SLOPE.hot - SLOPE.cool) / 2, 208, "pp-a pp-thick") + small(xm - 56, 159, "from the hot side", "end") + small(xm + 56, 185, "from the cool side", "start") + text(xm + 28, 213, `${sym("F")}, the difference`, "start");
   },
 };
-export const PUSH = { g: 60, share: [0.5, 1] };
+export const PUSH = { g: 80, share: [0.5, 1] };
 const pushed: Picture = {
   entries: ["eddington-luminosity", "radiation-force-per-mass"], title: "Gravity against starlight", w: 360, h: 216, still: 0,
   alt: "Two stars of the same mass, each with gas at the distances r and 2r. At half the Eddington luminosity, gravity on the gas is twice the push of light at both distances. At the Eddington luminosity the two are equal at both distances.",
@@ -339,7 +339,7 @@ const pushed: Picture = {
     PUSH.share.forEach((share, i) => {
       const y = 62 + i * 92, x0 = 32;
       s += dot(x0, y, 20, "pp-block") + text(x0 + 30, y - 36, `${sym("L")} = ${share < 1 ? "½ " : ""}${sym("L", "Edd")}`);
-      for (const k of [1, 2]) { const x = x0 + 118 * k, g = PUSH.g / k ** 2; s += arrow(x, y, x - g, y, "pp-a", Math.min(9, g * 0.6)) + arrow(x, y, x + g * share, y, "pp-b", Math.min(9, g * share * 0.6)) + dot(x, y, 5, "pp-line pp-full"); }
+      for (const k of [1, 2]) { const x = x0 + 118 * k, g = PUSH.g / k ** 2; s += arrow(x, y, x - g, y, "pp-a", Math.min(9, g * 0.6)) + arrow(x, y, x + g * share, y, "pp-b", Math.min(9, g * share * 0.45)) + dot(x, y, 3, "pp-line pp-full"); }
       s += small(120, y - 11, "gravity") + small(168, y + 22, "light", "start");
     });
     return s + line(150, 180, 150, 188, "pp-thin") + line(268, 180, 268, 188, "pp-thin") + text(150, 206, sym("r")) + text(268, 206, `2${sym("r")}`) + small(32, 206, "star");
@@ -420,7 +420,7 @@ export const largest = FILLED.p * Math.cbrt(FILLED.crowd);
 const seats: Picture = {
   entries: ["degeneracy-pressure", "fermi-energy-relativistic", "degeneracy-pressure-relativistic"], title: "Crowded electrons must be fast", w: 360, h: 226, still: 0,
   alt: "Two round groups of dots stand for filled momentum states of cold electrons. The right one, for eight times as many electrons per cubic metre, has twice the radius.",
-  caption: "Each dot is a momentum that two electrons, with opposite spins, may have. The drawing is a flat slice through a ball of states. Cold electrons fill the ball from the middle, up to the largest momentum p. Eight times as many in each cubic metre need a ball twice as wide, so the fastest have twice the momentum. They press outwards even at zero temperature: 32 times as hard if they are slow, 16 times if they are near the speed of light.",
+  caption: "Each dot is a momentum that two electrons, with opposite spins, may have. The drawing is a flat slice through a ball of states. Cold electrons fill the ball from the middle, up to the largest momentum p. Eight times as many in each cubic metre need a ball twice as wide, so the fastest have twice the momentum. If they are near the speed of light, their energy E_F doubles too. They press outwards even at zero temperature: 32 times as hard if they are slow, 16 times if they are near the speed of light.",
   draw() {
     const cy = 100;
     let s = "";

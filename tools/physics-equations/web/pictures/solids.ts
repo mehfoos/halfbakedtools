@@ -34,11 +34,11 @@ const step: Picture = {
 const three: Picture = {
   entries: ["bose-einstein-distribution", "fermi-dirac-distribution", "mean-phonon-number"], title: "Three ways to share out particles", w: 360, h: 236, still: 0,
   alt: "Three curves of the average number of particles in a state against its energy above the chemical potential. The one for bosons shoots up as the energy comes down to mu. The one for fermions never goes above 1. A dashed curve between them is Boltzmann's. Far to the right all three run together.",
-  caption: "Bosons can crowd into one state, so their number grows without limit just above μ. Fermions cannot share a state, so theirs never passes 1. When the energy is several k_B T above μ, the states are almost empty, sharing hardly matters, and both come close to the simple Boltzmann curve between them. For the vibrations of a crystal, take the curve for bosons with ε − μ = ħω.",
+  caption: "Bosons can crowd into one state, so their number grows without limit just above μ. Fermions cannot share a state, so theirs never passes 1. When the energy is several k_B T above μ, the states are almost empty, sharing hardly matters, and both come close to the simple Boltzmann curve between them. Here ε is the energy of a state, written E in the formula for fermions. For the vibrations of a crystal, read the curve for bosons with ħω in place of ε − μ.",
   draw() {
     const x = 34, y = 196, u = 38, H = 62, o = x + 2.4 * u, at = (f: (v: number) => number) => (v: number): Pt => [o + u * v, y - H * f(v)], top = 2.75;
-    return arrow(x, y, 352, y, "pp-thin", 7) + arrow(o, y, o, 14, "pp-thin", 7) + small(o - 8, 22, "average number", "end") + line(x, y - H, 340, y - H, "pp-thin pp-dash") + text(x - 8, y - H + 5, "1") + text(o, y + 18, sym("μ")) + range(1, 5, 4).map((i) => line(o + u * i, y, o + u * i, y + 5, "pp-line") + small(o + u * i, y + 18, String(i))).join("") + small(346, y + 36, `(${sym("ε")} − ${sym("μ")})/(${kT})`, "end")
-      + path(range(Math.log(1 + 1 / top), 5.6, 80).map(at(bose)), "pp-b") + path(range(-Math.log(top), 5.6, 80).map(at((v) => Math.exp(-v))), "pp-line pp-dash") + path(range(-2.4, 5.6, 80).map(at(fermi)), "pp-a") + text(o + 27, 44, "bosons", "start") + text(o - 48, y - 34, "fermions", "middle", "pp-on") + text(o - 42, 58, "Boltzmann", "end", "pp-on");
+    return arrow(x, y, 352, y, "pp-thin", 7) + arrow(o, y, o, 14, "pp-thin", 7) + small(o - 8, 22, "average number", "end") + line(x, y - H, 340, y - H, "pp-thin pp-dash") + text(x - 8, y - H + 5, "1") + text(o, y + 18, sym("μ")) + range(1, 5, 4).map((i) => line(o + u * i, y, o + u * i, y + 5, "pp-line") + small(o + u * i, y + 18, String(i))).join("") + text(346, y + 36, `(${sym("ε")} − ${sym("μ")})/(${kT})`, "end", "pp-small")
+      + path(range(Math.log(1 + 1 / top), 5.6, 80).map(at(bose)), "pp-b") + path(range(-Math.log(top), 5.6, 80).map(at((v) => Math.exp(-v))), "pp-line pp-dash") + path(range(-2.4, 5.6, 80).map(at(fermi)), "pp-a") + text(o + 27, 44, "bosons", "start") + text(o - 48, y - 14, "fermions", "middle", "pp-on") + text(o - 42, 58, "Boltzmann", "end", "pp-on");
   },
 };
 
@@ -47,7 +47,7 @@ export const BALLS = [{ k: 3.5, n: 1 }, { k: 7, n: 8 }]; // radius in steps of t
 const ball: Picture = {
   entries: ["fermi-wave-number"], title: "Eight times the electrons, twice the radius", w: 360, h: 236, still: 0,
   alt: "Two square patterns of points, each point a possible wave of an electron. In both, the points inside a circle are filled and those outside are empty. The right circle, for a metal with eight times as many electrons per volume, has twice the radius.",
-  caption: "Each point stands for one wave that an electron can have in a block of metal, and holds two electrons. At absolute zero they fill all points up to the distance k_F from the centre. This is a slice through the middle of a ball. So eight times as many electrons in the same volume need only twice the radius. The electrons are treated as free, and a real block has vastly more points.",
+  caption: "Each point stands for one wave that an electron can have in a block of metal, and holds two electrons. At absolute zero they fill all points up to the distance k_F from the centre. The drawing is a flat slice through the middle of a ball of points. A ball of twice the radius holds eight times as many points, though this slice shows only four times as many. So eight times as many electrons in the same volume need only twice the radius. The electrons are treated as free, and a real block has vastly more points.",
   draw() {
     const d = 12, side = (cx: number, cy: number, k: number, r: number, label: string): string => {
       const all = lattice(cx, cy, d, k), inside = (p: Pt): boolean => Math.hypot(p[0] - cx, p[1] - cy) < r * d;
@@ -63,14 +63,14 @@ export const seaLevel = bisect((mu) => count(mu, SEA.T) - 2 / 3, 0.5, 1.5);
 const sea: Picture = {
   entries: ["fermi-gas-energy-density", "electron-gas-heat-capacity", "density-of-states-electrons", "fermi-energy"], title: "A sea of electrons, cold and warm", w: 360, h: 236, still: 0,
   alt: "Two graphs with energy upwards and the number of states across, which grows with the square root of the energy. Left, at absolute zero, all states up to the Fermi energy are filled, and a dashed line at three fifths marks the average. Right, in a warm metal, only a few electrons just below the top have moved to states just above it.",
-  caption: "The shaded area shows the electrons. Left, at absolute zero, they fill all states up to the Fermi energy E_F, and their average energy is three fifths of it. Right, in a warm metal, only electrons near the top find empty places to move to, so the electrons take up little heat. They are treated as free. Here k_B T is 5 % of E_F. In copper at room temperature it is about 0.4 %, so even fewer take part.",
+  caption: "The black outline shows how many states there are at each energy: their number grows with the square root of the energy. The shaded area shows the electrons. Left, at absolute zero, they fill all states up to the Fermi energy E_F, which is k_B T_F, and their average energy is three fifths of it. Right, in a warm metal, only electrons near the top find empty places to move to, so the electrons take up little heat. They are treated as free. Here k_B T is 5 % of E_F. In copper at room temperature it is about 0.4 %, so even fewer take part.",
   draw() {
     const y = 206, H = 160, w = 116, top = 1.17, edge = (x: number): string => path(range(0, top, 60).map((e): Pt => [x + w * Math.sqrt(e), y - H * e]), "pp-line"), base = (x: number): string => arrow(x, y, x + 140, y, "pp-thin", 7) + arrow(x, y, x, 10, "pp-thin", 7) + text(x + 138, y + 18, "states", "end") + text(x - 6, 20, sym("E"), "end");
-    const fill = (e: number): number => w * Math.sqrt(e) * fermi((e - seaLevel) / SEA.T), a = 44, b = 214, es = range(0.68, 1.3, 80), full = (e: number): number => (e < 1 ? w * Math.sqrt(e) : 0);
+    const fill = (e: number): number => w * Math.sqrt(e) * fermi((e - seaLevel) / SEA.T), a = 44, b = 214, es = range(0.68, 1.2, 80), full = (e: number): number => (e < 1 ? w * Math.sqrt(e) : 0);
     const gone = es.filter((e) => e < 1), come = es.filter((e) => e > 1);
     let s = base(a) + area([[a, y], ...range(0, 1, 50).map((e): Pt => [a + w * Math.sqrt(e), y - H * e]), [a, y - H]]) + edge(a) + line(a - 5, y - H, a + w, y - H, "pp-a") + text(a - 8, y - H + 5, sym("E", "F"), "end") + line(a, y - H * SEA.mean, a + w * Math.sqrt(SEA.mean), y - H * SEA.mean, "pp-b pp-dash") + small(a + 40, y - H * SEA.mean + 17, "average:") + text(a + 40, y - H * SEA.mean + 35, `0.6 ${sym("E", "F")}`, "middle", "pp-on");
-    s += base(b) + area([[b, y], ...range(0, 1.3, 140).map((e): Pt => [b + fill(e), y - H * e]), [b, y - H * 1.3]]) + edge(b) + line(b - 5, y - H, b + w, y - H, "pp-thin pp-dash") + text(b - 8, y - H + 5, sym("E", "F"), "end") + path(range(0, 1.2, 140).map((e): Pt => [b + fill(e), y - H * e]), "pp-a");
-    s += area([...gone.map((e): Pt => [b + full(e), y - H * e]), ...[...gone].reverse().map((e): Pt => [b + fill(e), y - H * e])], "pp-area-b") + area([[b, y - H], ...come.map((e): Pt => [b + fill(e), y - H * e]), [b, y - H * 1.3]], "pp-area-b");
+    s += base(b) + area([[b, y], ...range(0, 1.2, 140).map((e): Pt => [b + fill(e), y - H * e]), [b, y - H * 1.2]]) + edge(b) + line(b - 5, y - H, b + w, y - H, "pp-thin pp-dash") + text(b - 8, y - H + 5, sym("E", "F"), "end") + path(range(0, 1.2, 140).map((e): Pt => [b + fill(e), y - H * e]), "pp-a");
+    s += area([...gone.map((e): Pt => [b + full(e), y - H * e]), ...[...gone].reverse().map((e): Pt => [b + fill(e), y - H * e])], "pp-area-b") + area([[b, y - H], ...come.map((e): Pt => [b + fill(e), y - H * e]), [b, y - H * 1.2]], "pp-area-b");
     return s + small(b + 58, 26, "arrived", "start") + small(356, 94, "gone", "end") + text(a + 58, 232, `${sym("T")} = 0`) + text(b + 58, 232, "warm");
   },
 };
@@ -133,7 +133,7 @@ export const CHAIN = { slow: Math.PI / 3, fast: Math.PI }; // k a for the two ro
 export const chainRate = (q: number): number => Math.abs(Math.sin(q / 2));
 const link = (x1: number, x2: number, y: number): string => coil(x1, x2, y, 3, 4);
 const chain: Picture = {
-  entries: ["atom-chain-frequency", "atom-chain-sound-speed"], title: "The shorter the wave, the faster the swing, up to a limit", w: 360, h: 240, still: 0.5, loop: 4,
+  entries: ["atom-chain-frequency", "atom-chain-sound-speed"], title: "The shorter the wave, the faster the swing, up to a limit", w: 360, h: 240, still: 0.25, loop: 4,
   alt: "Two rows of equal atoms joined by springs. In the upper row a long wave runs along. In the lower row neighbours move against each other, twice as often. Below, the frequency against the wave number is a curve that starts along a straight dashed line and bends over to a level top. Points 1 and 2 on it belong to the two rows.",
   caption: "Row 1 carries a wave six atoms long. In row 2 neighbours move against each other: no wave can be shorter and none swings faster, here twice as fast as row 1. For very long waves the curve follows the dashed line ω = vk, and its slope is the speed of sound v. All atoms and springs are alike, and only neighbours are joined. The movements are enlarged.",
   draw(t) {
@@ -208,7 +208,7 @@ export const BENDS = [{ m: 1, label: "", push: 88 }, { m: 4, label: "4", push: 2
 const bends: Picture = {
   entries: ["effective-mass"], title: "The sharper the bend, the lighter the electron", w: 360, h: 238, still: 0,
   alt: "Three curves of energy against wave number, each with an arrow for the acceleration under the same push to the right. A sharply bent valley gives a long arrow, a valley with a quarter of the bend an arrow a quarter as long. An arched top gives a long arrow in the opposite direction.",
-  caption: "Each electron gets the same push to the right. How strongly the energy curve is bent decides how much it speeds up. In the wide valley the bend is a quarter as strong, so the effective mass is four times as large and the acceleration a quarter. At the top of a band the curve bends downwards, the effective mass is negative, and the electron speeds up against the push.",
+  caption: "Each electron gets the same push to the right. How strongly the energy curve is bent decides how much it speeds up. In the labels, m stands for the effective mass in the first, sharply bent valley. In the wide valley the bend is a quarter as strong, so the effective mass is four times as large and the acceleration a quarter. At the top of a band the curve bends downwards, the effective mass is negative, and the electron speeds up against the push.",
   draw() {
     return line(170, 8, 170, 226, "pp-thin") + small(82, 14, "energy curve") + small(268, 14, "acceleration, same push") + BENDS.map(({ m, label, push }, i) => {
       const y = m > 0 ? 76 + i * 66 : 176, cx = 82, w = 44, my = [52, 120, 190][i]!, h = 48 / m;
@@ -250,7 +250,7 @@ export const donorRadius = (DONOR.eps / DONOR.m) * DONOR.a0;
 const wide: Picture = {
   entries: ["donor-orbit-radius"], title: "One electron round thousands of cells", w: 360, h: 236, still: 0,
   alt: "A fine square grid, each square one unit cell of a silicon crystal. A circle around a donor atom in the middle is about 23 squares wide. Beside it, at the same scale, the orbit in a hydrogen atom is only a tiny dot.",
-  caption: "Each small square is one unit cell of silicon, 5.4 Å wide, drawn to scale. The crystal weakens the pull of the donor atom 11.7 times, and the electron moves as if it had a tenth of its mass. So its lowest orbit has a radius of 62 Å, 117 times that of hydrogen. As it covers so many cells, the crystal can be treated as an even material. The electron has no sharp path: the circle marks its most likely distance.",
+  caption: "Each small square is one unit cell of silicon, 5.4 Å wide, drawn to scale. The crystal weakens the pull of the donor atom 11.7 times, and the electron moves as if it had a tenth of its mass. So its lowest orbit has a radius of 62 Å, 117 times that of hydrogen. The ball of this radius holds about 6,000 cells, of which the drawing shows one flat slice. As the orbit covers so many cells, the crystal can be treated as an even material. The electron has no sharp path: the circle marks its most likely distance.",
   draw() {
     const k = 98 / donorRadius, c = DONOR.cell * k, cx = 120, cy = 118, N = 13, L = N * c;
     let grid = "";
@@ -293,7 +293,7 @@ export const FLUXES = [4, 4.5, 5];
 const flux: Picture = {
   entries: ["magnetic-flux-quantum"], title: "Only a whole number of waves closes the ring", w: 360, h: 196, still: 0,
   alt: "Three superconducting rings, each with a wave drawn round it. With 4 flux quanta exactly four waves fit, and with 5 exactly five, and the line closes. In the middle one, with four and a half, the ends of the wave do not meet. That place is circled.",
-  caption: "All pairs of electrons in the ring share one wave. Each flux quantum Φ₀ of magnetic flux through the ring puts one more wavelength around it. The wave must join up with itself, so only whole numbers of Φ₀ are possible. Four and a half, as in the middle, would leave a break. The ring must be thick enough for its inside to be free of field and current.",
+  caption: "All pairs of electrons in the ring share one wave. Each flux quantum Φ₀ of magnetic flux through the ring puts one more wavelength around it. The wave must join up with itself, so only whole numbers of Φ₀ are possible. Four and a half, as in the middle, would leave a break. The ring must be thick enough for the middle of its material, along the dashed circle, to be free of field and current.",
   draw() {
     return FLUXES.map((k, i) => {
       const cx = 62 + i * 118, cy = 74, R = 40, whole = Number.isInteger(k), pts = range(0, TAU, 160).map((a): Pt => { const r = R + 9 * Math.cos(k * a); return [cx + r * Math.sin(a), cy - r * Math.cos(a)]; });
@@ -306,7 +306,7 @@ export const squidTop = (f: number): number => Math.abs(Math.cos(Math.PI * f));
 const squid: Picture = {
   entries: ["squid-current", "magnetic-flux-quantum"], title: "Counting flux quanta with a ring", w: 360, h: 196, still: 0.5, loop: 6,
   alt: "Left, a ring with two weak points marked by crosses. A current comes in from the left, splits and leaves on the right. Right, a graph of the largest current against the flux through the ring: a row of arches that touch zero at a half, one and a half and so on. A point runs along it, and the arrows for the current grow and shrink with it.",
-  caption: "The current splits, passes the two weak points (crosses) and joins again. The magnetic flux Φ through the ring shifts the waves of the two halves against each other. The graph shows the largest current the ring can carry without resistance. It is back at its full value 2J_c each time the flux has grown by one flux quantum Φ₀, and zero halfway between. The two weak points are alike.",
+  caption: "The current splits, passes the two weak points (crosses) and joins again. The magnetic flux Φ through the ring shifts the waves of the two halves against each other. The graph shows the largest current the ring can carry without resistance. It is back at its full value 2J_c each time the flux has grown by one flux quantum Φ₀, and zero halfway between. Because of the weak points, the flux through this ring is not held to whole numbers of Φ₀ and can take any value. The two weak points are alike.",
   draw(t) {
     const f = t / 3, I = squidTop(f), cx = 76, cy = 98, R = 32, x = 196, y = 160, u = 64, H = 108, cross = (q: number): string => line(cx - 5, q - 5, cx + 5, q + 5, "pp-b") + line(cx - 5, q + 5, cx + 5, q - 5, "pp-b");
     return line(8, cy, cx - R, cy, "pp-ground") + line(cx + R, cy, 144, cy, "pp-ground") + dot(cx, cy, R, "pp-ground") + cross(cy - R) + cross(cy + R) + text(cx, cy + 5, sym("Φ")) + vector(8, cy - 14, 34 * I, 0, "pp-a") + vector(110, cy - 14, 34 * I, 0, "pp-a") + text(24, cy - 26, sym("I"))

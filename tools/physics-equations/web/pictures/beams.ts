@@ -24,7 +24,7 @@ export function fresnel(a: number, n1: number, n2: number): { rs: number; rp: nu
 const ratios: Picture = {
   entries: ["fresnel-reflection-s", "fresnel-reflection-p", "fresnel-transmission-s", "fresnel-transmission-p"], title: "How much of the field turns back at glass", w: 360, h: 240, still: 0,
   alt: "Four curves against the angle of incidence from 0 to 90 degrees. Two for the field that gets through start at 0.8 and fall to 0. The two for the reflected field start at minus 0.2 and plus 0.2 and both end at minus 1. The second one crosses zero at 56 degrees.",
-  caption: "The field that is reflected (r) or gets through (t), divided by the arriving field, for light going from air into glass with index 1.5. The index s is for a field along the surface, p for a field in the plane of the rays. At the dot, Brewster's angle, nothing of the p kind is reflected. At 0° the two kinds are the same. There r_s and r_p differ in sign only because the direction of the reflected field is counted differently.",
+  caption: "The field that is reflected (r) or gets through (t), divided by the arriving field, for light going from air into glass with index 1.5. The small letter s marks light whose electric field points along the surface, and p marks light whose field lies in the plane of the rays. At the dot, Brewster's angle, nothing of the p kind is reflected. At 0° the two kinds are the same. There r_s and r_p differ in sign only because the direction of the reflected field is counted differently.",
   draw() {
     const gx = 44, y0 = 116, px = 3.1, k = 92, at = (f: "rs" | "rp" | "ts" | "tp", cls: string): string => path(range(0, 90, 90).map((d): P => [gx + d * px, y0 - k * fresnel(d * DEG, 1, 1.5)[f]]), cls), b = Math.atan(1.5) / DEG;
     let s = arrow(gx, y0, gx + 306, y0, "pp-thin", 7) + arrow(gx, y0 + k + 4, gx, 12, "pp-thin", 7);
@@ -38,7 +38,7 @@ const ratios: Picture = {
 const shares: Picture = {
   entries: ["reflected-power-share", "transmitted-power-share", "reflected-and-transmitted-power"], title: "Where the power goes", w: 360, h: 206, still: 0,
   alt: "Two square graphs against the angle of incidence, one for each polarisation. Each square is split by a curve into a small part R at the top and a large part T below it. The two always fill the whole height. In the right one R vanishes near 56 degrees.",
-  caption: "The height of each part is a share of the power, for light going from air into glass with index 1.5. What is not reflected (R) gets through (T), so the two fill the whole. Straight on, a field ratio of 0.2 means that only 4% of the power is reflected. In the right graph, R is zero at Brewster's angle.",
+  caption: "The height of each part is a share of the power: what is not reflected (R) gets through (T), so the two fill the whole. In the left graph the electric field points along the surface; in the right one it lies in the plane of the rays, and there R is zero at one angle, Brewster's angle. Straight on, a field ratio of 0.2 means that only 4% of the power is reflected. Drawn for light going from air into glass with index 1.5.",
   draw() {
     return (["rs", "rp"] as const).map((f, i) => {
       const x = 40 + i * 168, y = 150, w = 135, h = 118, edge = range(0, 90, 60).map((d): P => [x + (d * w) / 90, y - h * (1 - fresnel(d * DEG, 1, 1.5)[f] ** 2)]);
@@ -205,7 +205,7 @@ const placeOf = (p: number, rho: number): number => { let a = -260, b = 260; for
 const fronts: Picture = {
   entries: ["gaussian-beam-curvature", "gouy-phase"], title: "The crests of a focused beam", w: 360, h: 240, still: 0, loop: 1.6,
   alt: "A beam narrows to a waist and widens again, with curved crests inside. The crests are flat at the waist and curve in opposite ways before and after it. Below, two rows of marks compare the crests on the axis with those of a plane wave. They agree at the waist and are shifted opposite ways on its two sides.",
-  caption: "The crests are flat at the waist, most curved one Rayleigh range z₀ away, and flatter again further off. Below, the crests on the axis are compared with those of a plane wave. After the waist they run ahead, before it they are behind, by up to a quarter of a wavelength. That shift is the Gouy phase ζ. The focus is far tighter here than the formulas allow, so that the shift can be seen.",
+  caption: "The crests are flat at the waist and most sharply bent one Rayleigh range z_0 away. Further off each crest is part of a larger circle, so it is bent less sharply, although it is longer and bows further. Below, the crests on the axis are compared with those of a plane wave. After the waist they run ahead, before it they are behind, by up to a quarter of a wavelength. That shift is the Gouy phase ζ. The focus is far tighter here than the formulas allow, so that the shift can be seen.",
   draw(t) {
     const cx = 180, cy = 80, { lambda, z0 } = FOCUS, W0 = Math.sqrt((lambda * z0) / Math.PI), zs = range(-160, 160, 60), w = (TAU * t) / 1.6;
     let s = area([...zs.map((z): P => [cx + z, cy - width(z, W0, z0)]), ...[...zs].reverse().map((z): P => [cx + z, cy + width(z, W0, z0)])]) + line(4, cy, 356, cy, "pp-thin");
@@ -217,14 +217,14 @@ const fronts: Picture = {
       const flat = (p * lambda) / TAU;
       if (Math.abs(flat) < 172) s += line(cx + flat, 197, cx + flat, 216, "pp-b");
     }
-    s += line(cx, 14, cx, 172, "pp-line pp-dash") + line(cx + z0, 30, cx + z0, 126, "pp-line pp-dash");
+    s += line(cx, 14, cx, cy - W0 - 6, "pp-line pp-dash") + line(cx, cy + W0 + 6, cx, 172, "pp-line pp-dash") + line(cx + z0, 30, cx + z0, 126, "pp-line pp-dash");
     return s + text(cx + z0, 24, sym("z", "0")) + text(cx - 8, 24, "waist", "end", "pp-small") + text(8, 171, "beam", "start", "pp-small") + text(8, 233, "plane wave", "start", "pp-small");
   },
 };
 const bells: Picture = {
   entries: ["gaussian-beam-intensity"], title: "The same power, spread over more area", w: 360, h: 216, still: 0,
   alt: "Three bell curves of brightness across a beam, at its waist, at one Rayleigh range and at two. They get lower and wider. Marks at the radius W on each show the same small share of the height of that curve.",
-  caption: "The brightness across one laser beam at three distances z from its waist. At z₀ the beam covers twice the area, so its middle is half as bright. At 2z₀ it covers five times the area. The radius W is marked on each curve. There the intensity is always 14% of its value in the middle.",
+  caption: "The brightness across one laser beam at three distances z from its waist. The distance z_0, called the Rayleigh range, is where the beam covers twice the area that it has at its waist, so its middle is half as bright there. At 2z_0 it covers five times the area. The radius W is marked on each curve. There the intensity is always 14% of its value in the middle.",
   draw() {
     const g = 162, H = 134, W0 = 20;
     return [{ z: 0, x: 46 }, { z: 1, x: 140 }, { z: 2, x: 278 }].map(({ z, x }) => {
@@ -356,17 +356,17 @@ const halfWave: Picture = {
   alt: "Looking along the beam, a level double arrow shows how the light swings before the plate. A dashed line is the fast axis of the plate, at the angle theta. A second double arrow, at twice that angle, shows how the light swings behind the plate.",
   caption: "The beam comes towards you. The light arrives swinging along the level arrow. Behind the plate it swings along the slanted one, its mirror image in the fast axis of the plate (dashed). So it is turned by α, twice the angle θ. The light must be linearly polarised and have the wavelength that the plate is made for.",
   draw(t) {
-    const cx = 172, cy = 164, th = (35 - 25 * Math.cos((TAU * t) / 8)) * DEG, R = 104, back = (a: number): number => Math.min(R, 64 / Math.max(1e-6, Math.abs(Math.sin(a))));
+    const cx = 172, cy = 164, th = (39 - 21 * Math.cos((TAU * t) / 8)) * DEG, R = 104, back = (a: number): number => Math.min(R, 64 / Math.max(1e-6, Math.abs(Math.sin(a))));
     let s = line(cx - back(th) * Math.cos(th), cy + back(th) * Math.sin(th), cx + 138 * Math.cos(th), cy - 138 * Math.sin(th), "pp-line pp-dash") + arrow(cx - 100, cy, cx + 112, cy, "pp-a") + head(cx - 106, cy, Math.PI, "pp-a");
     const a = 2 * th, r = back(a);
     s += arrow(cx - r * 0.9 * Math.cos(a), cy + r * 0.9 * Math.sin(a), cx + 112 * Math.cos(a), cy - 112 * Math.sin(a), "pp-b") + head(cx - r * Math.cos(a), cy + r * Math.sin(a), a + Math.PI, "pp-b");
-    s += arc(cx, cy, 74, 0, th, "pp-line") + arc(cx, cy, 44, 0, a, "pp-b") + text(cx + 88 * Math.cos(th / 2), cy - 88 * Math.sin(th / 2) + 5, sym("θ"), "middle", "pp-on") + text(cx + 30 * Math.cos(th * 1.45), cy - 30 * Math.sin(th * 1.45) + 5, sym("α"), "middle", "pp-on");
+    s += arc(cx, cy, 74, 0, th, "pp-line") + arc(cx, cy, 44, 0, a, "pp-b") + text(cx + 88 * Math.cos(th / 2), cy - 88 * Math.sin(th / 2) + 5, sym("θ"), "middle", "pp-on") + text(cx + 58 * Math.cos(th * 1.5), cy - 58 * Math.sin(th * 1.5) + 5, sym("α"), "middle", "pp-on");
     return s + text(cx + 118, cy + 5, "before", "start", "pp-small") + text(cx + 126 * Math.cos(a) , cy - 126 * Math.sin(a) + 3, "behind", "middle", "pp-small pp-on") + text(cx + 146 * Math.cos(th) + 4, cy - 146 * Math.sin(th) + 5, "axis", "start", "pp-small pp-on");
   },
 };
 export const TILT = { ax: 100, ay: 60, delta: 50 * DEG, psi: Math.atan(((2 * 0.6) / (1 - 0.6 ** 2)) * Math.cos(50 * DEG)) / 2 };
 const ellipse: Picture = {
-  entries: ["polarisation-ellipse-angle"], title: "The path of the electric field", w: 360, h: 206, still: 0.55, loop: 4,
+  entries: ["polarisation-ellipse-angle"], title: "The path of the electric field", w: 360, h: 206, still: 2.75, loop: 4,
   alt: "The tip of an arrow moves round a tilted ellipse that just fits into a box. Dashed lines lead from the tip to the two axes. The long axis of the ellipse makes the angle psi with the x direction.",
   caption: "The arrow is the electric field at one place, seen with the beam coming towards you. Its x part and its y part, the two dots on the axes, swing equally often but not in step. So the tip runs round an ellipse. R = a_y/a_x is 0.6 and the phase δ is 50° here, which gives a tilt ψ of 25°.",
   draw(t) {

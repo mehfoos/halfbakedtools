@@ -30,7 +30,7 @@ export const pitchfork = (mu: number, x: number): number => mu * x - x ** 3;
 const RELEASED = { saddle: [[-0.7, 1.1], [0.3, 1.1], [0.3, -0.48], [0.3, -0.62], [0.75, 1.1], [0.75, -0.79], [0.75, -0.94]], fork: [[-0.7, 1.1], [-0.7, -1.1], [0.35, 0.07], [0.35, -0.07], [0.8, 1.1], [0.8, -1.1], [0.8, 0.05], [0.8, -0.05]] };
 const released = once(() => ([[saddleNode, RELEASED.saddle], [pitchfork, RELEASED.fork]] as const).map(([f, starts]) => starts.map(([mu, x0]) => { const run = [x0!]; while (run.length < 600 && Math.abs(run[run.length - 1]!) < 1.15) run.push(follow(([x]) => [f(mu!, x!)], [run[run.length - 1]!], 0.02, 1)[1]![0]!); return { mu: mu!, run }; })));
 const forks: Picture = {
-  entries: ["saddle-node-bifurcation", "pitchfork-bifurcation", "fixed-point-stability"], title: "Where can it come to rest?", w: 360, h: 236, still: 2.6, loop: 6,
+  entries: ["saddle-node-bifurcation", "pitchfork-bifurcation"], title: "Where can it come to rest?", w: 360, h: 236, still: 2.6, loop: 6,
   alt: "Two graphs of the resting points x against the parameter mu. On the left there are none for negative mu, and a stable and an unstable branch for positive mu. On the right one stable line splits like a fork into two stable branches with an unstable line between them. Dots move up or down, away from the unstable lines and towards the stable ones.",
   caption: "Each dot is a system released at one value of the parameter μ. It moves up or down until it rests on a solid line, or leaves the picture. From a dashed line even a tiny push takes it away. On the left there is no resting place for negative μ; on the right one resting place splits in two, and the side of the first push decides.",
   draw(t) {
@@ -273,7 +273,7 @@ export const soliton = (v: number, s: number): number => v / 2 / Math.cosh((Math
 const solitons: Picture = {
   entries: ["korteweg-de-vries-soliton", "korteweg-de-vries-equation"], title: "The higher, the narrower and the faster", w: 360, h: 220, still: 4, loop: 6,
   alt: "Two channels of water, each with a single hump. The upper hump is four times as high and half as wide as the lower one. Both start at the left. The high one runs four times as fast. Neither changes its shape.",
-  caption: "Each hump travels without changing its shape, because the steepening of high parts and the spreading of the wave just balance. The upper one is 4 times as high, half as wide and 4 times as fast as the lower one; the arrows show the speeds. The water is shallow and without friction, seen by someone who moves along at the speed of long low waves.",
+  caption: "Each hump travels without changing its shape, because the steepening of high parts and the spreading of the wave just balance. The upper one is 4 times as high, half as wide and 4 times as fast as the lower one; the arrows show the speeds. The water is shallow and without friction, seen by someone who moves along at the speed of long low waves. Real humps are far lower and longer than drawn.",
   draw(t) {
     const u = 13.5, k = 38, s = (t / 6) * 4.6, x0 = 34;
     return HUMPS.map(({ v, y }) => {
@@ -320,7 +320,7 @@ export const slower = Math.sqrt(TWO_LAYERS.excess); // speed on the hidden borde
 const hidden: Picture = {
   entries: ["internal-wave-speed", "reduced-gravity"], title: "A slow wave on a hidden border", w: 360, h: 228, still: 1.8, loop: 8,
   alt: "Above, a hump runs fast along the surface of shallow water. Below, a hump runs along the border between a light upper layer and a dense lower layer, while the surface above it stays level. It moves only a fifth as fast.",
-  caption: "Above, a long wave on water of the depth H. Below, a long wave on the border between two layers, the upper one also of depth H, the lower one much deeper and 4 % denser. The pull back to the level is then only g′ = 0.04g, so the wave runs √0.04 = 1/5 as fast; in the ocean it is slower still. The humps are drawn too high and too short.",
+  caption: "Above, a long wave on water of the depth H. Below, a long wave on the border between two layers: the upper one also has the depth H, and the lower one is 4 % denser and much deeper than drawn. The pull back to the level is then only g′ = 0.04g, so the wave runs √0.04 = 1/5 as fast; in the ocean it is slower still. The humps are drawn too high and too short.",
   draw(t) {
     const { H } = TWO_LAYERS, hump = (x: number): number => 11 * Math.exp(6 * (Math.cos((TAU * x) / 360) - 1)), go = (360 * t) / 8, xs = range(0, 360, 90), top = 26, y1 = top + H, s2 = 112, b = s2 + H, c1 = (70 + go / slower) % 360, c2 = (70 + go) % 360;
     const mark = (c: number, y: number, L: number): string => (c + L < 350 ? arrow(c, y, c + L, y, "pp-b", 9) : "");
@@ -352,7 +352,7 @@ export const windSlope = (y: number): number => Math.PI * Math.sin(Math.PI * y);
 const pumping: Picture = {
   entries: ["ekman-pumping", "sverdrup-balance"], title: "How the wind sinks the sea", w: 360, h: 238, still: 0,
   alt: "Left: a map. The wind blows west in the south and east in the north, and arrows in the middle show water that drifts south. Right: a side view from south to north. The top layer moves together from both sides, and arrows point down below it, longest in the middle.",
-  caption: "Trade winds blow west in the south of this northern ocean, and west winds blow east in the north. The top layer moves to the right of each wind, so it gathers in the middle and presses water down (w is negative). In all, water then drifts south (M_y), most where the wind changes fastest from south to north. The narrow, strong currents at the western coast are left out.",
+  caption: "Trade winds blow west in the south of this northern ocean, and west winds blow east in the north (in the side view a cross is wind blowing away from you, a dot wind blowing towards you). The top layer moves to the right of each wind, so it gathers in the middle and presses water down (w is negative). In all, water then drifts south (M_y), most where the wind changes fastest from south to north. The narrow, strong currents at the western coast are left out.",
   draw() {
     const x0 = 12, W = 132, y0 = 196, H = 168, cx = x0 + 54, sx = 184, SW = 164, top = 48, L = 24, ys = [0.04, 0.2, 0.35, 0.5, 0.65, 0.8, 0.96], X = (q: number): number => sx + SW * q;
     return rect(x0, y0 - H, W, H, "pp-water") + ys.map((q) => { const d = windPush(q) * 40; return Math.abs(d) < 4 ? dot(cx, y0 - H * q, 2.5, "pp-b pp-full") : arrow(cx - d / 2, y0 - H * q, cx + d / 2, y0 - H * q, "pp-b", 8); }).join("") + line(cx, y0, cx, y0 - H, "pp-thin") + [0.25, 0.5, 0.75].map((q) => { const d = windSlope(q) * 12; return arrow(x0 + 108, y0 - H * q - d / 2, x0 + 108, y0 - H * q + d / 2, "pp-a", 9); }).join("")
@@ -366,13 +366,13 @@ const pumping: Picture = {
 export const SPIN = [1 / 3, 2 / 3].map((s) => ({ lat: Math.asin(s) / DEG, hours: 11.967 / s, r: 21 / s }));
 const inertial: Picture = {
   entries: ["inertial-period"], title: "Water that runs in circles after the storm", w: 360, h: 206, still: 0.7, loop: 8,
-  alt: "Two circular paths of water, seen from above. At 19 degrees north the circle is large and takes 36 hours. At 42 degrees north it is half as wide and takes 18 hours. Navy arrows show the same speed on both, and brown arrows a Coriolis force towards the middle, twice as large on the smaller circle.",
+  alt: "Two circular paths of water, seen from above. At 19.5 degrees north the circle is large and takes 36 hours. At 41.8 degrees north it is half as wide and takes 18 hours. Navy arrows show the same speed on both, and brown arrows a Coriolis force towards the middle, twice as large on the smaller circle.",
   caption: "The wind has stopped, but the water runs on. Without friction, and with a level surface, the only force left is the Coriolis force (brown arrow), in the northern hemisphere always to the right of the velocity (navy arrow), so the path is a circle. The speed is the same in both places, but further north the force is stronger, the circle smaller and the round shorter.",
   draw(t) {
     const cy = 78;
     return SPIN.map(({ lat, hours, r }, i) => {
       const cx = [92, 268][i]!, a = Math.PI / 2 - (TAU * (i + 1) * t) / 8, x = cx + r * Math.cos(a), y = cy - r * Math.sin(a), F = 17 * (i + 1), v = 34;
-      return rect(cx - 86, 4, 172, 164, "pp-water") + dot(cx, cy, r, "pp-ring") + arrow(x, y, x + v * Math.sin(a), y + v * Math.cos(a), "pp-a", 9) + arrow(x, y, x - F * Math.cos(a), y + F * Math.sin(a), "pp-b", 9) + dot(x, y, 5, "pp-line pp-full") + dot(cx, cy, 1.5, "pp-line pp-full") + text(cx, 198, `${Math.round(lat)}° north: ${Math.round(hours)} hours`) + (i ? "" : text(cx - 78, 162, "seen from above", "start", "pp-small"));
+      return rect(cx - 86, 4, 172, 164, "pp-water") + dot(cx, cy, r, "pp-ring") + arrow(x, y, x + v * Math.sin(a), y + v * Math.cos(a), "pp-a", 9) + arrow(x, y, x - F * Math.cos(a), y + F * Math.sin(a), "pp-b", 9) + dot(x, y, 5, "pp-line pp-full") + dot(cx, cy, 1.5, "pp-line pp-full") + text(cx, 198, `${lat.toFixed(1)}° north: ${Math.round(hours)} hours`) + (i ? "" : text(cx - 78, 162, "seen from above", "start", "pp-small"));
     }).join("");
   },
 };
@@ -420,7 +420,7 @@ const whirls: Picture = {
 export const PIPE = { ratio: 1.25, v: 52, lam: 44 };
 export const pipeRoot = Math.sqrt(1 - 1 / PIPE.ratio ** 2);
 const packet: Picture = {
-  entries: ["waveguide-phase-velocity", "waveguide-group-velocity"], title: "Crests that overtake their own signal", w: 360, h: 236, still: 1.6, loop: 4,
+  entries: ["waveguide-phase-velocity", "waveguide-group-velocity"], title: "Crests that overtake their own signal", w: 360, h: 236, still: 1.2, loop: 4,
   alt: "Above, a short burst of waves travels through open space. Below, the same burst travels through a metal pipe and falls behind. A marked crest inside it runs faster than the burst and moves from its back to its front. Three arrows compare the speeds: 0.6 for the signal, 1 in the open and 1.67 for the crests.",
   caption: "A short signal is sent at the same moment through the open and through a metal pipe, at 1.25 times the cutoff frequency of the pipe. In the pipe the signal moves at v_g, only 0.6 times as fast. The marked crest moves at v_p, 1.67 times as fast as in the open. It starts at the back of the signal and fades away at its front, so nothing arrives early. The spreading of so short a signal is left out.",
   draw(t) {

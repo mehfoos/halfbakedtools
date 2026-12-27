@@ -63,7 +63,7 @@ const bell: Picture = {
     const under = (k: number): string => area([[c - s * k, y], ...range(-k, k, 60).map(at), [c + s * k, y]]);
     return [3, 2, 1].map(under).join("") + path(range(-3.5, 3.5, 100).map(at), "pp-a") + line(12, y, 348, y, "pp-line") + line(c, y, c, y - H, "pp-thin pp-dash")
       + [-3, -2, -1, 0, 1, 2, 3].map((k) => line(c + s * k, y, c + s * k, y + 5, "pp-line") + text(c + s * k, y + 20, k ? `${k > 0 ? "+" : "−"}${Math.abs(k) > 1 ? Math.abs(k) : ""}${sym("σ")}` : sym("μ"), "middle", "pp-small")).join("")
-      + [1, 2, 3].map((k) => { const v = y + 18 + k * 24; return line(c - s * k, v, c - 30, v, "pp-line") + line(c + 30, v, c + s * k, v, "pp-line") + line(c - s * k, v - 5, c - s * k, v + 5, "pp-line") + line(c + s * k, v - 5, c + s * k, v + 5, "pp-line") + small(c, v + 5, `${(100 * within(k)).toFixed(1)} %`); }).join("") + text(c + 40, 32, sym("p"), "start");
+      + [1, 2, 3].map((k) => { const v = y + 16 + k * 22; return line(c - s * k, v, c - 30, v, "pp-line") + line(c + 30, v, c + s * k, v, "pp-line") + line(c - s * k, v - 5, c - s * k, v + 5, "pp-line") + line(c + s * k, v - 5, c + s * k, v + 5, "pp-line") + small(c, v + 5, `${(100 * within(k)).toFixed(1)} %`); }).join("") + text(c + 40, 32, sym("p"), "start");
   },
 };
 
@@ -103,7 +103,7 @@ export const spread = (x: number, tau: number): number => { const v = CLOUD.s1 *
 const cloud: Picture = {
   entries: ["diffusion-spreading"], title: "A cloud that spreads", w: 360, h: 220, still: 1.9, loop: 6,
   alt: "A narrow tall bell curve widens and flattens as time passes, while its first shape stays as a dashed line. A bracket under it marks the width, two times the square root of 2 D t.",
-  caption: "All the particles start at x = 0 and do not act on each other, moving along one line. The curve is w, the probability per length of finding one at x. The bracket reaches √(2Dt) to each side, so after nine times as long the cloud is three times as wide and a third as high. The area under the curve stays 1.",
+  caption: "All the particles start at x = 0 and do not act on each other, moving along one line. The curve is w, the probability per length of finding one at x, and the bracket reaches √(2Dt) to each side. After 4 times as long the cloud is twice as wide and half as high; after 9 times as long it is three times as wide and a third as high. The area under the curve stays 1.",
   draw(t) {
     const tau = 1 + (CLOUD.last - 1) * Math.min(1, t / 5), c = 180, y = 176, k = 150 / spread(0, 1), s = CLOUD.s1 * Math.sqrt(tau), curve = (q: number): Pt[] => range(-168, 168, 168).map((x) => [c + x, y - k * spread(x, q)]);
     return area([[c - 168, y], ...curve(tau), [c + 168, y]]) + path(curve(1), "pp-line pp-dash") + path(curve(tau), "pp-a") + line(8, y, 352, y, "pp-line") + line(c, y, c, y + 5, "pp-line") + text(c, y + 19, "0") + text(346, y + 19, sym("x"), "end")
@@ -133,13 +133,13 @@ export const msd = (x: number): number => (x < 0.02 ? (2 / 3) * x ** 3 - 0.5 * x
 const twoTimes: Picture = {
   entries: ["brownian-mean-square-displacement", "diffusion-mean-square-3d"], title: "Short times and long times", w: 360, h: 236, still: 0,
   alt: "A graph on scales that go in powers of ten. The mean square distance rises steeply at first, as the cube of the time, then bends and rises more gently, in step with the time. Two straight dashed lines show the two limits.",
-  caption: "Both scales go in powers of ten. A particle in a liquid that starts at rest is at first still picking up speed, and ⟨r²⟩ grows as t³. Long after the time 1/ξ, in which friction stops it, the pushes have become a random walk and ⟨r²⟩ = 6Dt, with D = k_B T/(mξ). The motion is in three dimensions.",
+  caption: "Both scales go in powers of ten. A particle in a liquid that starts at rest is at first still picking up speed, and the average of r² grows as t³. Long after the time 1/ξ, in which friction stops it, the motion has become a random walk and the average of r² is 6Dt, with D = k_B T/(mξ). The motion is in three dimensions.",
   draw() {
     const x = 62, y = 196, u = 90, v = 29, lo = -3.5, at = (q: number, m: number): Pt => [x + u * (Math.log10(q) + 1), y - v * (Math.log10(m) - lo)];
     const curve = (f: (q: number) => number, a: number, b: number, cls: string): string => path(range(Math.log10(a), Math.log10(b), 80).map((e) => at(10 ** e, f(10 ** e))), cls);
     return axes(x, y, 290, 188, "", "") + curve((q) => (2 / 3) * q ** 3, 0.1, 4, "pp-b pp-dash") + curve((q) => 2 * q, 0.3, 100, "pp-c pp-dots") + curve(msd, 0.1, 100, "pp-a")
       + [0.1, 1, 10, 100].map((q) => { const a = at(q, 1)[0]; return line(a, y, a, y + 5, "pp-line") + small(a, y + 19, String(q)); }).join("") + small(x + 135, y + 36, `time × friction rate, ${sym("ξ")}${sym("t")}`)
-      + line(at(1, 1)[0], y, at(1, 1)[0], 40, "pp-thin") + text(x + 8, 22, `⟨${sym("r")}²⟩`, "start") + text(at(1.9, 1)[0], at(1, 14)[1], `∝ ${sym("t")}³`, "end", "pp-on") + text(at(18, 1)[0], at(1, 90)[1] - 4, `6${sym("D")}${sym("t")} ∝ ${sym("t")}`, "end", "pp-on");
+      + line(at(1, 1)[0], y, at(1, 1)[0], 40, "pp-thin") + text(x + 8, 22, `${sym("r")}²`, "start") + line(x + 8, 8.5, x + 20, 8.5, "pp-line") + text(at(1.9, 1)[0], at(1, 14)[1], `∝ ${sym("t")}³`, "end") + text(at(18, 1)[0], at(1, 90)[1] - 4, `6${sym("D")}${sym("t")} ∝ ${sym("t")}`, "end");
   },
 };
 
@@ -154,8 +154,8 @@ const forget: Picture = {
   draw() {
     const x = 70, u = 62, curve = (y: number, k: number, f: (q: number) => number, cls: string): string => path(range(0, 4, 80).map((q) => [x + u * q, y - k * f(q)]), cls);
     const frame = (y: number, h: number, up: string): string => axes(x, y, 272, h, "", "") + text(x + 10, y - h + 8, up, "start") + [1, 2, 3, 4].map((q) => line(x + u * q, y, x + u * q, y + 4, "pp-line")).join("");
-    return frame(92, 82, `⟨${sym("v")}⟩`) + curve(92, 66, meanV, "pp-a") + text(x - 8, 31, sym("v", "0"), "end") + text(x - 8, 97, "0", "end")
-      + frame(208, 94, `⟨${sym("v")}²⟩`) + curve(208, 18, meanV2, "pp-b") + line(x, 190, x + 4 * u, 190, "pp-line pp-dash") + text(x - 8, 195, "3" + kT + `/${sym("m")}`, "end") + text(x - 8, 141, `${sym("v", "0")}²`, "end") + line(x - 4, 136, x, 136, "pp-line")
+    return frame(92, 82, sym("v")) + line(x + 10, 6, x + 18, 6, "pp-line") + curve(92, 66, meanV, "pp-a") + text(x - 8, 31, sym("v", "0"), "end") + text(x - 8, 97, "0", "end")
+      + frame(208, 94, `${sym("v")}²`) + line(x + 10, 108.5, x + 23, 108.5, "pp-line") + curve(208, 18, meanV2, "pp-b") + line(x, 190, x + 4 * u, 190, "pp-line pp-dash") + text(x - 8, 195, "3" + kT + `/${sym("m")}`, "end") + text(x - 8, 141, `${sym("v", "0")}²`, "end") + line(x - 4, 136, x, 136, "pp-line")
       + [0, 1, 2, 3, 4].map((q) => small(x + u * q, 224, String(q))).join("") + small(346, 237, `${sym("ξ")}${sym("t")}`, "end");
   },
 };
@@ -173,7 +173,7 @@ export const SCATTER: Pt[] = (() => {
 const noise: Picture = {
   entries: ["noise-strength-friction", "einstein-relation"], title: "More friction: harder hits, less spreading", w: 360, h: 236, still: 0,
   alt: "Two columns for a small friction and one four times as large. Above, the jagged trace of the random force is twice as tall with the larger friction. Below, a cloud of particles that started at the centre is only half as wide with the larger friction.",
-  caption: "Both sides are at the same temperature, but on the right the friction constant γ is 4 times as large. The random force is then typically twice as strong (Γ = 2γk_B T), as measured over the same short time. Yet after the same long time the particles, which started at the centre, are typically only half as far away, because D = k_B T/γ.",
+  caption: "Both sides are at the same temperature, but on the right the friction constant γ is 4 times as large. The random force is then typically twice as strong (Γ = 2γk_B T), as measured over the same short time. Yet after the same long time the particles, which started at the centre, are typically only half as far away, because D = k_B T/γ. The dashed circle marks that typical distance.",
   draw() {
     return FRICTION.map((g, i) => {
       const c = 92 + i * 176, y = 64, s = reach(g);
@@ -193,7 +193,7 @@ const condensate: Picture = {
   draw(t) {
     const q = sway(1.3, 0.1, t, 8), x = 44, y = 170, u = 118, H = 130, at = (a: number): Pt => [x + u * a, y - H * condensed(a)], low = Math.round(BOSONS * condensed(q)), r = seeded(5);
     const high = range(1, BOSONS, BOSONS - 1).map((i) => { const level = Math.floor(r() * 5), a = r(); return i > low ? dot(232 + a * 108, 140 - level * 26 - 4, 2.5, "pp-b pp-full") : ""; }).join("");
-    return axes(x, y, 160, 158, "", "") + path(range(0, 1.35, 90).map(at), "pp-a") + line(at(q)[0], y, ...at(q), "pp-b pp-dots") + dot(...at(q), 5, "pp-b pp-full") + line(x + u, y, x + u, y + 5, "pp-line") + text(x + u, y + 20, sym("T", "B")) + small(x + 8, y + 20, "0") + text(x + 60, y + 20, sym("T")) + text(x + 8, 24, `${sym("N", "0")}/${sym("N")}`, "start") + text(x - 7, y - H + 5, "1", "end")
+    return axes(x, y, 160, 158, "", "") + path(range(0, 1.35, 90).map(at), "pp-a") + line(at(q)[0], y, ...at(q), "pp-b pp-dots") + dot(...at(q), 5, "pp-b pp-full") + line(x + u, y, x + u, y + 5, "pp-line") + text(x + u, y + 20, sym("T", "B")) + small(x + 8, y + 20, "0") + text(x + 150, y + 20, sym("T")) + text(x + 8, 24, `${sym("N", "0")}/${sym("N")}`, "start") + text(x - 7, y - H + 5, "1", "end")
       + range(0, 5, 5).map((i) => line(228, 166 - i * 26 - (i ? 0 : 0), 344, 166 - i * 26, i ? "pp-thin" : "pp-ground")).join("") + range(0, low - 1, Math.max(1, low - 1)).slice(0, low).map((_, i) => dot(233 + (i % 20) * 5.6, 162 - Math.floor(i / 20) * 6, 2.5, "pp-a pp-full")).join("") + high + text(286, 188, `lowest: ${low} of ${BOSONS}`) + text(286, 222, `${sym("T")} = ${q.toFixed(2)} ${sym("T", "B")}`);
   },
 };

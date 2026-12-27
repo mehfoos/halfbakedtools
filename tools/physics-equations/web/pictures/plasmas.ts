@@ -109,7 +109,7 @@ const STANDING = [standing(1), standing(2)];
 const mirror: Picture = {
   entries: ["plasma-critical-density", "plasma-frequency"], title: "Where a plasma turns waves back", w: 360, h: 240, still: 0, loop: 4,
   alt: "Two waves enter a plasma whose density rises steadily to the right. The wave of lower frequency stops where the density is n c. The wave with twice the frequency goes on to a place where it is four times as large.",
-  caption: "Radio waves come from the left and run into a plasma that gets steadily denser. Each is turned back where the density reaches the critical density for its frequency, so waves that go in and waves that come out form a standing pattern. At twice the frequency the wave gets to four times the density. Shown for waves that go straight in, with no magnetic field.",
+  caption: "Radio waves come from the left and run into a plasma that gets steadily denser. A wave is turned back where the plasma's own frequency ω_p has risen to the frequency ω of the wave: the density there is the critical density n_c for that wave. At twice the frequency the wave gets to four times the density. Waves that go in and waves that come out form a standing pattern, shown for waves that go straight in, with no magnetic field.",
   draw(t) {
     const x0 = 98, gy = 218, slope = 56 / (4.8 * DEPTH), end = x0 + 4.8 * DEPTH;
     let s = area([[x0, gy], [end, gy], [end, gy - 56]], "pp-area-b") + line(x0, gy, end, gy - 56, "pp-b") + arrow(8, gy, 354, gy, "pp-thin", 7) + arrow(x0, gy, x0, gy - 68, "pp-thin", 7) + text(x0 - 8, gy - 48, "density", "end") + line(x0, 8, x0, 146, "pp-thin pp-dots");
@@ -198,7 +198,7 @@ const diamagnetic: Picture = {
 const hybrid: Picture = {
   entries: ["upper-hybrid-frequency"], title: "Two frequencies at right angles", w: 360, h: 186, still: 0,
   alt: "A triangle with a right angle. The two short sides are the gyrofrequency and the plasma frequency of the electrons, and the long side is the upper hybrid frequency.",
-  caption: "Two pulls bring a displaced electron back: the magnetic field bends its path, and the ions attract it. The two add up as squares, like the short sides of a triangle with a right angle. So the upper hybrid frequency is higher than either one, but lower than their plain sum. This is for electrons that swing across the magnetic field.",
+  caption: "Two pulls bring a displaced electron back: the magnetic field bends its path, and the ions attract it. The pulls add, and each goes as the square of its own frequency. So the frequencies add up as squares, like the short sides of a triangle with a right angle: the upper hybrid frequency is higher than either one, but lower than their plain sum. This is for electrons that swing across the magnetic field.",
   draw() {
     const x = 64, y = 148, a = 208, b = 112;
     return area([[x, y], [x + a, y], [x + a, y - b]]) + path([[x + a - 11, y], [x + a - 11, y - 11], [x + a, y - 11]], "pp-thin") + line(x, y, x + a, y, "pp-b") + line(x + a, y, x + a, y - b, "pp-c") + line(x, y, x + a, y - b, "pp-a pp-thick")
@@ -368,12 +368,12 @@ export function fallen(u: number): number {
 const collapse: Picture = {
   entries: ["free-fall-time", "infall-speed", "dynamical-time-star"], title: "All shells arrive together", w: 360, h: 224, still: 2.9, loop: 4,
   alt: "Left: a ball of gas with three shells that shrink towards the centre. Right: three curves of distance against time that start at different heights, bend down more and more steeply, and meet at zero at the free-fall time.",
-  caption: "An even ball of gas starts from rest and nothing holds it up. Every shell falls slowly at first and then faster and faster. A shell further out has more mass inside it, by just enough that all shells reach the centre at the same moment, the free-fall time. It depends only on the density ρ at the start: it is about half of 1/√(Gρ), the dynamical time. The pressure of the gas, which would slow the end of the fall, is left out.",
+  caption: "An even ball of gas starts from rest and nothing holds it up. Every shell falls slowly at first and then faster and faster: the arrows show the speed of the outer shell. A shell further out has more mass inside it, by just enough that all shells reach the centre at the same moment, the free-fall time. It depends only on the density ρ at the start: it is about half of 1/√(Gρ), the dynamical time. The pressure of the gas, which would slow the end of the fall, is left out.",
   draw(t) {
     const u = Math.min(1, t / 3.6), f = fallen(u), cx = 94, cy = 104, x0 = 212, gy = 190, W = 118, shells = [[90, "pp-a"], [60, "pp-b pp-dash"], [30, "pp-c pp-dots"]] as const;
     let s = (u < 1 ? dot(cx, cy, 90 * f, "pp-area") : "") + axes(x0, gy, 142, 172, sym("t"), sym("r")) + line(x0 + W, gy, x0 + W, 24, "pp-thin pp-dash") + text(x0 + W - 10, 18, sym("t", "ff"), "start");
     for (const [r, cls] of shells) s += (r * f > 1 ? dot(cx, cy, r * f, cls) : "") + path(range(0, 1, 60).map((q) => [x0 + q * W, gy - 1.6 * r * fallen(q)]), cls) + dot(x0 + u * W, gy - 1.6 * r * f, 4.5, `${cls.split(" ")[0]} pp-full`);
-    for (let i = 0; i < 4; i++) { const a = 45 * DEG + (i * Math.PI) / 2, v = f > 0.3 && u > 0.02 ? 15 * Math.sqrt(1 / f - 1) : 0; if (v > 6) s += vector(cx + 90 * f * Math.cos(a), cy - 90 * f * Math.sin(a), -Math.min(v, 60 * f) * Math.cos(a), Math.min(v, 60 * f) * Math.sin(a), "pp-line"); }
+    for (let i = 0; i < 4; i++) { const a = 45 * DEG + (i * Math.PI) / 2, v = f > 0.3 && u > 0.02 ? 15 * Math.sqrt(1 / f - 1) : 0; if (v > 6) s += vector(cx + 90 * f * Math.cos(a), cy - 90 * f * Math.sin(a), -v * Math.cos(a), v * Math.sin(a), "pp-line"); }
     return s + dot(cx, cy, 3, "pp-line pp-full");
   },
 };
@@ -382,7 +382,7 @@ export const BUBBLES = [1, 8].map((d) => ({ d, r: 88 * d ** (-2 / 3) }));
 const bubbles: Picture = {
   entries: ["stromgren-radius"], title: "The same star in thin and in dense gas", w: 360, h: 226, still: 0,
   alt: "Two equal stars, each in a bubble of ionised gas. In gas that is eight times as dense, the bubble has only a quarter of the radius.",
-  caption: "Both stars send out the same number of photons that can split hydrogen. Inside the bubble, electrons and protons keep finding each other again, and the star has to split them anew. In gas eight times as dense they meet far more often, so the light is used up after a quarter of the distance. The bubbles have settled and have not yet begun to expand.",
+  caption: "Both stars send out the same number of photons that can split hydrogen (arrows), and the bubbles have settled but have not yet begun to expand. The dots are whole hydrogen atoms; in the shaded bubble the gas is just as dense, but it is split into electrons and protons. These keep finding each other again, and the star has to split them anew. In gas eight times as dense they meet far more often, so the light is used up after a quarter of the distance.",
   draw() {
     let s = box(4, 6, 200, 188, "pp-frame") + box(212, 6, 144, 188, "pp-frame");
     BUBBLES.forEach(({ d, r }, i) => {
@@ -612,7 +612,7 @@ export const discRipple = (Q: number, q: number): number => 1 - (2 * q) / Q + q 
 const toomre: Picture = {
   entries: ["toomre-parameter"], title: "Which ripples in a disc can grow", w: 360, h: 236, still: 0,
   alt: "Three curves of the squared frequency of a ripple against its wave number, for Q of 2, 1 and 0.7. The first stays above zero, the second just touches it, and the third dips below it.",
-  caption: "Each curve gives the square of the frequency ω at which a ripple in a thin gas disc swings, with long ripples on the left. Turning steadies the long ones and pressure the short ones. Where the curve is below zero, which needs Q smaller than 1, the ripple grows instead of swinging. This is for ripples in the form of rings, in a disc with the same speed at all distances.",
+  caption: "Each curve gives the square of the frequency ω at which a ripple in a thin gas disc swings. Along the bottom is k, which is 2π divided by the length of the ripple, so long ripples are on the left. Turning steadies the long ones and pressure the short ones. Where the curve is below zero, which needs Q smaller than 1, the ripple grows instead of swinging. This is for ripples in the form of rings, in a disc with the same speed at all distances.",
   draw() {
     const x0 = 44, gy = 148, px = 116, k = 58, c = (Q: number, end: number, cls: string): string => path(range(0, end, 70).map((q) => [x0 + q * px, gy - k * discRipple(Q, q)]), cls), [a, b] = [1 / 0.7 - Math.sqrt(1 / 0.49 - 1), 1 / 0.7 + Math.sqrt(1 / 0.49 - 1)];
     return area([[x0 + a * px, gy], ...range(a, b, 40).map((q): P2 => [x0 + q * px, gy - k * discRipple(0.7, q)])], "pp-area-b") + arrow(x0, gy, 354, gy, "pp-thin", 7) + arrow(x0, 226, x0, 12, "pp-thin", 7) + text(x0 - 8, 24, `${sym("ω")}²`, "end") + text(350, gy + 18, sym("k"), "end") + text(x0 - 8, gy + 5, "0", "end")

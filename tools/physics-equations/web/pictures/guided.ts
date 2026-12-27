@@ -77,7 +77,7 @@ export const STEPS = [100, 10, 1]; // powers at three places on a cable, in mill
 const decibels: Picture = {
   entries: ["power-ratio-decibels", "line-loss-decibels"], title: "The same length, the same number of decibels", w: 360, h: 222, still: 0,
   alt: "Three squares stand along a cable, one length l apart. Their areas are 100, 10 and 1. Below them are the values 0, minus 10 and minus 20 decibels.",
-  caption: "The area of each square is the power at that place. Each length l of this cable lets one tenth of the power through. On the decibel scale that is always a step of 10, so the losses of the pieces simply add up. The signal goes one way, with nothing reflected.",
+  caption: "The area of each square is the power at that place. Each length l of this cable lets one tenth of the power through. Compared with the first square that is −10 dB and then −20 dB: a loss of 10 dB for each length, so the losses of the pieces simply add up. The signal goes one way, with nothing reflected.",
   draw() {
     let s = arrow(14, 124, 350, 124, "pp-line");
     STEPS.forEach((P, i) => {
@@ -148,7 +148,7 @@ const strip: Picture = {
     for (const x of [-24, -8, 8, 24]) s += arrow(c + x, y + 2, c + x, y + h, "pp-ring pp-a", 7);
     for (const q of [-1, 1]) for (const [a, r, top] of [[27, 58, 14], [15, 92, 32]]) {
       const P = [[a, 7], [a, 7 + top * 1.4], [r, 7 + top * 1.4], [r, -h]], B = (u: number, j: number): number => (1 - u) ** 3 * P[0][j] + 3 * u * (1 - u) ** 2 * P[1][j] + 3 * u * u * (1 - u) * P[2][j] + u ** 3 * P[3][j];
-      s += path(range(0, 0.93, 30).map((u) => [c + q * B(u, 0), y - B(u, 1)]), "pp-ring") + arrow(c + q * r, y + h - 9, c + q * r, y + h, "pp-ring pp-a", 7);
+      s += path(range(0, 0.97, 30).map((u) => [c + q * B(u, 0), y - B(u, 1)]), "pp-ring") + arrow(c + q * r, y + h - 9, c + q * r, y + h, "pp-ring pp-a", 7);
     }
     s += small(36, y - 12, "air", "start") + small(36, y + 23, "board", "start") + small(c, y - 14, "strip") + small(324, y + h + 23, "metal", "end");
     [[142, STRIP.free, sym("λ", "0"), "free space"], [200, STRIP.on, sym("λ"), "on the strip"]].forEach((q) => {
@@ -297,7 +297,7 @@ export const along = (f: number): number => Math.PI * Math.sqrt(Math.abs(f * f -
 const cutoff: Picture = {
   entries: ["cutoff-frequency-parallel-plate", "waveguide-phase-constant"], title: "Above and below the cutoff frequency", w: 360, h: 236, still: 0.35, loop: 4,
   alt: "Three waves. The first is in the open. The second has the same frequency, but runs between two metal walls, and its wavelength is longer. The third has too low a frequency for the walls. It swings only near the entrance and dies out.",
-  caption: "The curves show the strength of the electric field along the middle line. The field points along the walls, and one half wave fits across the gap a. Above the cutoff frequency f_c the wave travels between the walls, with a longer wavelength than in the open. Below it the field only swings at the entrance and fades within a short distance.",
+  caption: "The curves show the strength of the electric field along the middle line. The field points along the walls and at right angles to the page, and one half wave fits across the gap a. Above the cutoff frequency f_c the wave travels between the walls, with a longer wavelength than in the open. Below it the field only swings at the entrance and fades within a short distance.",
   draw(t) {
     const x0 = 100, x1 = 318, { a, above, below } = GUIDE, w = (TAU * t) / 2, A = 17, L = (2 * a) / above, G = (TAU * a) / along(above);
     let s = text(6, 28, `${above} ${sym("f", "c")}`, "start") + small(6, 46, "in the open", "start") + line(x0, 30, x1, 30, "pp-thin") + curve(x0, x1, 30, (x) => A * Math.cos(w - (TAU * (x - x0)) / L), "pp-a", 120) + span(x0, 56, x0 + L, 56, "") + small(x0 + L + 9, 61, "one wavelength", "start");
@@ -366,7 +366,7 @@ export const drawnCharge = (h: number, x: number): number => (25 * 60 * 60 * h) 
 const pulled: Picture = {
   entries: ["image-charge-surface-density"], title: "Charge gathers under a charge", w: 360, h: 226, still: 0,
   alt: "A positive charge above a metal surface, first at the height h and then at half that height. Curves below the surface show the negative charge drawn to it. At half the height the peak is four times as high and half as wide.",
-  caption: "The curves show how much negative charge σ sits on each unit of area of the metal, drawn downwards. It is densest right below the charge. With the charge at half the height the peak is four times as high and half as wide. Over the whole large, flat plate the total is −q both times.",
+  caption: "The curves show how much negative charge σ sits on each unit of area of the metal, drawn downwards. It is densest right below the charge. With the charge at half the height the peak is four times as high and half as wide in every direction along the surface, so it covers a quarter of the area. Over the whole large, flat plate the total is therefore −q both times.",
   draw() {
     const y = 86;
     let s = "";

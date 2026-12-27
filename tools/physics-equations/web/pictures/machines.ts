@@ -38,8 +38,8 @@ const shrinking: Picture = {
   draw() {
     const gx = 34, mid = 104, k = 2.7, per = 60, lx = 282, ly = (i: number): number => 40 + i * 34;
     let s = arrow(gx, mid, 248, mid, "pp-thin", 7) + arrow(gx, 178, gx, 12, "pp-thin", 7) + text(gx - 8, 20, sym("x"), "end") + text(242, mid + 18, sym("t")) + curve(0, 3.25, 60, (c) => gx + per * c, (c) => mid - k * 27 * 1.5 ** -c, "pp-b pp-dash") + curve(0, 3.25, 200, (c) => gx + per * c, (c) => mid - k * 27 * release(PEAKS_ZETA, (TAU * c) / Math.sqrt(1 - PEAKS_ZETA ** 2)), "pp-a");
-    PEAKS.x.forEach((x, i) => { s += line(gx + per * i, mid, gx + per * i, mid - k * x, "pp-line") + dot(gx + per * i, mid - k * x, 4, "pp-a pp-full") + text(gx + per * i + 7, mid - k * x - 6, i ? String(x) : "27 mm", "start", "pp-on"); });
-    s += text(gx - 7, mid - 27, sym("x", "1"), "end") + text(gx + 3 * per + 5, mid + 18, sym("x", "n"), "start") + line(gx, 178, gx, 192, "pp-thin") + line(gx + 3 * per, mid, gx + 3 * per, 192, "pp-thin pp-dash") + span(gx, 188, gx + 3 * per, 188, "") + text(gx + 1.5 * per, 181, `${sym("n")} = 3 cycles`);
+    PEAKS.x.forEach((x, i) => { s += line(gx + per * i, mid, gx + per * i, mid - k * x, "pp-line") + dot(gx + per * i, mid - k * x, 4, "pp-a pp-full") + text(gx + per * i + 7, mid - k * x - 6, i === 0 ? `${sym("x", "1")} = 27 mm` : i === 3 ? `${sym("x", "n")} = 8` : String(x), "start", "pp-on"); });
+    s += line(gx, 178, gx, 192, "pp-thin") + line(gx + 3 * per, mid, gx + 3 * per, 192, "pp-thin pp-dash") + span(gx, 188, gx + 3 * per, 188, "") + text(gx + 1.5 * per, 181, `${sym("n")} = 3 cycles`);
     s += arrow(lx - 16, 160, lx - 16, 12, "pp-thin", 7) + text(lx - 6, 20, `ln ${sym("x")}`, "start");
     for (const i of [0, 1, 2, 3]) s += (i < 3 ? line(lx + 20 * i, ly(i), lx + 20 * (i + 1), ly(i), "pp-thin") + line(lx + 20 * (i + 1), ly(i), lx + 20 * (i + 1), ly(i + 1), "pp-b") + text(lx + 20 * i + 28, (ly(i) + ly(i + 1)) / 2 + 5, sym("δ"), "start") : "");
     return s + [0, 1, 2, 3].map((i) => dot(lx + 20 * i, ly(i), 4, "pp-a pp-full")).join("");
@@ -69,7 +69,7 @@ export const ABSORBER = { w2: 0.6, m2: 0.25, k2: 0.6 * 0.25, alone: 1 / (1 - 0.6
 const absorber: Picture = {
   entries: ["tuned-vibration-absorber"], title: "The small mass moves instead", w: 360, h: 236, still: 0.5, loop: 2,
   alt: "Two equal machines on springs are pushed up and down by equal forces F. The left one shakes. The right one carries a small mass on its own spring. That mass swings widely, and the machine stands still, with two equal and opposite forces on it.",
-  caption: "Both machines are shaken by the same force F. On the right a small mass m₂ is added, with a spring k₂ that suits this one frequency. The mass swings so that its spring pushes and pulls the machine (green arrow) just against F, and the machine stays still. This holds without damping and after the start has died away.",
+  caption: "Both machines are shaken by the same force F. On the right a small mass m₂ is added, with a spring k₂ that suits this one frequency. The mass swings so that its spring pushes and pulls the machine (green arrow) just against F, and the machine stays still. This holds without damping, and only the steady swing at the frequency of the force is shown.",
   draw(t) {
     const s = Math.sin((TAU * t) / 2), u = 4, floor = 216, y0 = 146, F = 32 * s, xl = 80, xr = 244;
     const machine = (x: number, y: number): string => hung(x, y + 20, floor, 5, 12) + box(x - 38, y - 20, 76, 40) + text(x, y + 5, "machine") + vector(x - 50, y, 0, -F, "pp-b") + dot(x - 50, y, 2.5, "pp-b pp-full") + text(x - 62, y + 5, sym("F"));
@@ -228,14 +228,14 @@ const crackTip: Picture = {
 export const GOODMAN = [0, 0.5, 0.75].map((m) => ({ m, swing: 0.8 * (1 - m) })); // in units of the tensile strength
 const steady: Picture = {
   entries: ["goodman-rule"], title: "The steady pull leaves less room to swing", w: 360, h: 236, still: 0,
-  alt: "Three waves of stress over time. The first swings about zero and is the highest. The second swings about half the tensile strength with half the height, and the third about three quarters of it with a quarter of the height. All fit between two lines that meet at the tensile strength.",
+  alt: "Three waves of stress over time. The first swings about zero and is the highest. The second swings about half the tensile strength with half the height, and the third about three quarters of it with a quarter of the height. A black bar at the end of each wave reaches from one of two lines to the other, and the lines meet at the tensile strength.",
   caption: "All three swings of the stress give the same lifetime by Goodman's rule. About a mean stress of half the tensile strength σ_ts, only half the swing is allowed, and about three quarters of it a quarter. The two brown lines close in and meet where the mean stress alone equals the strength. Tension counts as upwards.",
   draw() {
     const x0 = 66, W = 268, k = 128, y0 = 156, X = (m: number): number => x0 + W * m, Y = (s: number): number => y0 - k * s;
     return arrow(26, y0, 352, y0, "pp-thin", 7) + arrow(26, 222, 26, 12, "pp-thin", 7) + text(20, 20, sym("σ"), "end") + text(20, y0 + 5, "0", "end") + line(26, Y(1), 346, Y(1), "pp-line") + text(34, Y(1) - 7, "tensile strength", "start", "pp-small") + text(316, Y(1) - 7, sym("σ", "ts"), "end")
       + line(X(0), Y(0.4), X(1), Y(1), "pp-b pp-dash") + line(X(0), Y(-0.4), X(1), Y(1), "pp-b pp-dash") + line(X(0), Y(0), X(1), Y(1), "pp-thin") + dot(X(1), Y(1), 4, "pp-b pp-full")
-      + GOODMAN.map(({ m, swing }, i) => curve(-24, 24, 60, (d) => X(m) + d, (d) => Y(m + (swing / 2) * Math.sin((TAU * d) / 16)), "pp-a") + (i < 2 ? span(X(m) + 34, Y(m - swing / 2), X(m) + 34, Y(m + swing / 2), "", -1) : "") + (m ? line(X(m), Y(m - swing / 2) + 4, X(m), y0 + 4, "pp-thin pp-dash") : "")).join("")
-      + text(X(0) + 34, Y(-0.4) + 18, `${D}${sym("σ", "0")}`) + text(X(0.5) + 42, Y(0.36), `½${D}${sym("σ", "0")}`, "start", "pp-on") + text(X(0.5), y0 + 20, `½${sym("σ", "ts")}`) + text(X(0.75), y0 + 20, `¾${sym("σ", "ts")}`) + text(X(1) + 6, y0 + 20, sym("σ", "m"), "end");
+      + GOODMAN.map(({ m, swing }, i) => curve(-24, 0, 80, (d) => X(m) + d, (d) => Y(m - (swing / 2) * Math.sin((TAU * d) / 12)), "pp-a") + (i < 2 ? span(X(m), Y(m - swing / 2), X(m), Y(m + swing / 2), "", -1) : line(X(m), Y(m - swing / 2), X(m), Y(m + swing / 2), "pp-line")) + (m ? line(X(m), Y(m - swing / 2) + 4, X(m), y0 + 4, "pp-thin pp-dash") : "")).join("")
+      + text(X(0) + 8, Y(-0.4) + 18, `${D}${sym("σ", "0")}`, "start") + text(X(0.5) + 8, Y(0.3) + 18, `½${D}${sym("σ", "0")}`, "start", "pp-on") + text(X(0.5), y0 + 20, `½${sym("σ", "ts")}`) + text(X(0.75), y0 + 20, `¾${sym("σ", "ts")}`) + text(X(1) + 6, y0 + 20, sym("σ", "m"), "end");
   },
 };
 const D = "Δ";
@@ -260,7 +260,7 @@ export const CRACK = { a0: 13, end: 65, at: (u: number): number => 13 / (1 - u *
 const growing: Picture = {
   entries: ["paris-law"], title: "A crack that gets faster and faster", w: 360, h: 226, still: 4, loop: 6,
   alt: "A plate with a crack at its left edge is pulled again and again. The marks along the crack, one after each equal number of loads, lie further and further apart. A graph of crack length against the number of cycles bends upwards.",
-  caption: "The load rises and falls by the same amount each time, and one pull drawn here stands for many thousands. The marks show the tip after equal numbers of cycles. A longer crack has a larger swing of K at its tip, so it grows more in each cycle, here with n = 3. The plate is much wider than the crack, and the opening is enlarged.",
+  caption: "The load rises and falls by the same amount each time, and one pull drawn here stands for many thousands. The marks show the tip after equal numbers of cycles. A longer crack has a larger swing of K at its tip, so it grows more in each cycle, here with n = 3. The real plate is much wider than drawn, and the opening is enlarged.",
   draw(t) {
     const u = Math.min(1, t / 6), a = CRACK.at(u), y = 112, x0 = 14, pull = 0.5 - 0.5 * Math.cos(TAU * t), gap = 1.2 + 3.2 * pull * Math.sqrt(a / CRACK.end), gx = 206, gy = 184, px = 130, k = 2.05;
     let s = path([[164, 44], [x0, 44], [x0, y - gap], [x0 + a, y], [x0, y + gap], [x0, 180], [164, 180]], "pp-block") + line(164, 44, 164, 180, "pp-nut") + [34, 80, 126].map((d) => { const L = 10 + 20 * pull; return arrow(x0 + d, 42, x0 + d, 42 - L, "pp-b", 8) + arrow(x0 + d, 182, x0 + d, 182 + L, "pp-b", 8); }).join("") + axes(gx, gy, 146, 160, sym("N"), sym("a"));
@@ -316,7 +316,7 @@ const yieldCurve: Picture = {
 export const halpin = (zeta: number, Vf = 0.2, k = 20): number => { const eta = (k - 1) / (k + zeta); return (1 + zeta * eta * Vf) / (1 - eta * Vf); };
 export const FIBRES = [{ l: 10, E: halpin(8) }, { l: 100, E: halpin(80) }, { l: 250, E: 0.2 * 20 + 0.8 }]; // all 2.5 thick
 const fibres: Picture = {
-  entries: ["halpin-tsai-equation", "halpin-tsai-efficiency", "composite-stiffness-along"], title: "The same fibres, cut shorter", w: 360, h: 232, still: 0,
+  entries: ["halpin-tsai-equation", "composite-stiffness-along"], title: "The same fibres, cut shorter", w: 360, h: 232, still: 0,
   alt: "Three pieces of plastic with the same share of stiff fibres along their length. In the first the fibres are short dashes, in the second they are ten times as long, and in the third they run all the way. Bars show the stiffness: 2.4, 4.2 and 4.8 times that of the plastic.",
   caption: "Each piece holds the same amount of the same fibres: a fifth of the volume, and 20 times as stiff as the plastic. Pulled along the fibres, the piece with fibres 4 times as long as thick is, by the Halpin-Tsai estimate, 2.4 times as stiff as the plastic alone. With 40 times it is 4.2 times as stiff, and with unbroken fibres 4.8 times, the most that is possible.",
   draw() {
@@ -361,10 +361,10 @@ export const CYLINDER = { axial: 26, hoop: 52 };
 const boiler: Picture = {
   entries: ["axial-stress-cylinder", "hoop-stress-cylinder"], title: "The ends pull on the wall", w: 360, h: 214, still: 0,
   alt: "A closed cylinder under pressure is cut straight across. Arrows marked P push on the round opening, and arrows around the thin ring of wall pull the other way. On a small patch of the wall the arrows around the cylinder are twice as long as those along it.",
-  caption: "The cylinder is cut straight across. The pressure P, above that outside, pushes on the whole circle, and only the thin ring of wall holds the closed end back, with the axial stress σ_A. The patch on the left shows both stresses in the wall: the hoop stress σ_H around the cylinder is twice as large. P is drawn on another scale, and the wall is thinner than drawn.",
+  caption: "The cylinder is cut straight across. The pressure P, above that outside, pushes on the whole circle of radius r_i, and only the thin ring of wall, of thickness t, holds the closed end back, with the axial stress σ_A. The patch on the left shows both stresses in the wall: the hoop stress σ_H around the cylinder is twice as large. P is drawn on another scale, and the wall is thinner than drawn.",
   draw() {
     const x = 226, cy = 104, R = 72, t = 9, e = 0.3, X0 = 62, { axial, hoop } = CYLINDER, oval = (r: number, cls: string): string => `<ellipse cx="${x}" cy="${cy}" rx="${n(r * e)}" ry="${n(r)}" class="${cls}"/>`, px = 106, q = 11;
-    return `<path d="M${x} ${cy - R}H${X0}a40 ${R} 0 0 0 0 ${2 * R}H${x}" class="pp-block"/>` + oval(R, "pp-block") + oval(R - t, "pp-frame pp-water") + [0, 72, 144, 216, 288].map((d) => { const u = ((d + 90) * Math.PI) / 180, X = x + (R - t / 2) * e * Math.cos(u), Y = cy - (R - t / 2) * Math.sin(u); return arrow(X, Y, X + axial, Y, "pp-b", 9); }).join("") + [-32, 0, 32].map((d) => arrow(x + 52, cy + d, x + 3, cy + d, "pp-a", 8)).join("") + text(x + 62, cy + 5, sym("P"), "start") + text(x + axial + 8, cy - R + 10, sym("σ", "A"), "start")
+    return `<path d="M${x} ${cy - R}H${X0}a40 ${R} 0 0 0 0 ${2 * R}H${x}" class="pp-block"/>` + oval(R, "pp-block") + oval(R - t, "pp-frame pp-water") + [0, -40, -140, 180].map((d) => { const u = ((d + 90) * Math.PI) / 180, X = x + (R - t / 2) * e * Math.cos(u), Y = cy - (R - t / 2) * Math.sin(u); return arrow(X, Y, X + axial, Y, "pp-b", 9); }).join("") + [-32, 0, 32].map((d) => arrow(x + 52, cy + d, x + 3, cy + d, "pp-a", 8)).join("") + text(x + 62, cy + 5, sym("P"), "start") + text(x + axial + 8, cy - R + 10, sym("σ", "A"), "start")
       + rect(px - q, cy - q, 2 * q, 2 * q, "pp-nut") + [1, -1].map((s) => arrow(px + s * q, cy, px + s * (q + axial), cy, "pp-b", 8) + arrow(px, cy + s * q, px, cy + s * (q + hoop), "pp-c", 8)).join("") + text(px + q + axial + 6, cy + 5, sym("σ", "A"), "start") + text(px + 9, cy - q - hoop + 14, sym("σ", "H"), "start") + text(120, 200, "closed end on the left", "middle", "pp-small");
   },
 };
@@ -387,7 +387,7 @@ export const LEVER = { Rin: 42, RfLeft: 84, R0: 42, RfRight: 84, v: 22 };
 const levers: Picture = {
   entries: ["inverting-amplifier", "non-inverting-amplifier"], title: "Two amplifiers as levers", w: 360, h: 236, still: 1, loop: 4,
   alt: "Two graphs of voltage as height along two resistors in a row. On the left the line turns about a fixed point at zero volts, so the output goes down when the input goes up. On the right it turns about its earthed end, and the output goes the same way as the input, three times as far.",
-  caption: "Heights are voltages, and lengths along the line are resistances. The same current flows through both resistors, so the voltage changes evenly along them, in one straight line. On the left the op-amp holds the middle point at 0 V and the line tips like a seesaw, and on the right one end is earthed. R_f is twice the other resistance, so the gains are −2 and 3.",
+  caption: "Heights are voltages, and lengths along the line are resistances. The same current flows through both resistors, so the voltage changes evenly along them, in one straight line. On the left the op-amp holds the middle point at 0 V and the line tips like a seesaw, and on the right it holds the middle point at V_in while one end is earthed. R_f is twice the other resistance, so the gains are −2 and 3.",
   draw(t) {
     const { Rin, RfLeft, R0, RfRight, v } = LEVER, s = v * Math.sin((TAU * t) / 4), y = 106, a = 38, b = 192;
     const row = (x: number, w1: number, w2: number, l1: string, l2: string): string => line(x, 192, x + w1 + w2, 192, "pp-line") + box(x + 7, 185, w1 - 14, 14, "pp-nut") + box(x + w1 + 22, 185, w2 - 44, 14, "pp-nut") + text(x + w1 / 2, 219, l1) + text(x + w1 + w2 / 2, 219, l2) + [0, w1, w1 + w2].map((d) => dot(x + d, 192, 3, "pp-line pp-full") + line(x + d, y, x + d, 189, "pp-thin pp-dash")).join("");

@@ -142,7 +142,7 @@ export function dustRadius(tau: number): number {
 const collapse: Picture = {
   entries: ["infall-time-from-rest"], title: "A ball of dust falls together", w: 360, h: 226, still: 3, loop: 7,
   alt: "A ball of dust starts at rest and shrinks, slowly at first and then fast. A graph shows its radius against time. When its surface has passed the radius 2 the ball is inside a black hole, drawn as a black disc.",
-  caption: "Nothing pushes back in this ball, so its own gravity pulls it together. By a clock on the surface it reaches the centre after the time τ given by the formula. A small body let go at the same radius outside a black hole of the same mass needs just as long. Once the surface has passed 2GM/c², nothing from it can reach us.",
+  caption: "Nothing pushes back in this ball, so its own gravity pulls it together. By a clock on the surface it reaches the centre after the time τ_f given by the formula. A small body let go at the same radius outside a black hole of the same mass needs just as long. Once the surface has passed 2GM/c², nothing from it can reach us.",
   draw(t) {
     const cx = 86, cy = 104, k = 9.6, tau = Math.min(1, t / 6) * DUST.end, r = dustRadius(tau), gx = 224, gy = 176, X = (q: number): number => gx + (112 * q) / DUST.end, Y = (q: number): number => gy - 17.5 * q;
     let s = dot(cx, cy, 8 * k, "pp-dashed");
@@ -209,20 +209,20 @@ const rims: Picture = {
 export const DISCS = [{ spin: -1, r: 9, edge: 1 }, { spin: 0, r: 6, edge: 2 }, { spin: 1, r: 1, edge: 1 }].map((d) => ({ ...d, share: 1 - Math.sqrt(1 - 2 / (3 * d.r)) }));
 const discs: Picture = {
   entries: ["accretion-efficiency", "kerr-isco"], title: "How far the gas gets, and what it gives", w: 360, h: 236, still: 0,
-  alt: "Three rows show gas on one side of a black hole, down to the innermost stable orbit at the radius 9, 6 or 1. Bars show the share of the rest energy that is radiated away: 3.8, 5.7 and 42 per cent. A bar for hydrogen fusion shows 0.7 per cent.",
+  alt: "Three rows show gas on one side of a black hole, down to the innermost stable orbit at the radius 9, 6 or 1. Bars show the share of the rest energy that is radiated away: 3.8, 5.7 and 42 per cent. A bar for hydrogen fusion shows 0.8 per cent.",
   caption: "The dotted band is gas that slowly moves inwards. It shines until it reaches the innermost stable orbit, and then falls in. The closer that orbit lies, the more energy the gas has given away. At the limit of spin that orbit has the same radius r as the event horizon, although a ruler would still find a gap.",
   draw() {
     const x0 = 12, k = 14, bx = 218;
-    let s = small(bx, 16, "share radiated away", "start") + small(x0, 16, "centre", "start") + small(190, 16, `${sym("r")} = 12`, "end");
+    let s = small(bx, 16, "share radiated away", "start") + small(x0, 16, "centre", "start") + small(180, 16, `${sym("r")} = 12`, "end");
     DISCS.forEach(({ spin, r, edge, share }, i) => {
       const y = 50 + i * 54;
-      s += area([[x0 + k * r, y - 9], [190, y - 9], [190, y + 9], [x0 + k * r, y + 9]], "pp-area-b");
-      for (let j = 0, q = x0 + k * r + 4; q < 188; j++, q += 4) s += dot(q, y + 13 * ((j * 0.618) % 1) - 6.5, 1.3, "pp-b pp-full");
+      s += area([[x0 + k * r, y - 9], [180, y - 9], [180, y + 9], [x0 + k * r, y + 9]], "pp-area-b");
+      for (let j = 0, q = x0 + k * r + 4; q < 178; j++, q += 4) s += dot(q, y + 13 * ((j * 0.618) % 1) - 6.5, 1.3, "pp-b pp-full");
       s += area(range(-90, 90, 24).map((d) => [x0 + k * edge * Math.cos(d * DEG), y + k * edge * Math.sin(d * DEG)]), "pp-line pp-full") + line(x0, y, x0 + k * r, y, "pp-thin") + line(x0 + k * r, y - 13, x0 + k * r, y + 13, "pp-line");
       s += small(r === 1 ? x0 + 34 : x0 + k * r - 4, y - 16, `${sym("r", "ISCO")} = ${r}`, r === 1 ? "start" : "end") + small(190, y + 24, spin < 0 ? "largest spin, gas against it" : spin ? "largest spin, gas with it" : "no spin", "end");
       s += area([[bx, y - 9], [bx + 215 * share, y - 9], [bx + 215 * share, y + 9], [bx, y + 9]], "pp-area") + box(bx, y - 9, 215 * share, 18, "pp-frame") + text(bx + 215 * share + 7, y + 5, `${(100 * share).toFixed(share < 0.1 ? 1 : 0)}%`, "start");
     });
-    return s + box(bx, 199, 215 * 0.007, 18, "pp-frame") + text(bx + 9, 213, "0.7%", "start") + small(190, 213, "fusion of hydrogen", "end") + small(x0, 231, `black half discs: black holes; ${sym("r")} in ${GMc}`, "start");
+    return s + box(bx, 199, 215 * 0.008, 18, "pp-frame") + text(bx + 9, 213, "0.8%", "start") + small(190, 213, "fusion of hydrogen", "end") + small(x0, 231, `black half discs: black holes; ${sym("r")} in ${GMc}`, "start");
   },
 };
 
@@ -244,7 +244,7 @@ export const CRITICAL = 3 * Math.sqrt(3);
 const rays: Picture = {
   entries: ["critical-impact-parameter", "photon-sphere-radius", "effective-potential-photon"], title: "Light aimed at a black hole", w: 360, h: 236, still: 0,
   alt: "Level rays come from the left towards a black disc, marked black hole. The ones near the middle end in it. The ones further out are bent and get away. One ray in between runs once round the disc, close to a dashed circle, before it leaves.",
-  caption: "The rays are worked out step by step from Einstein's theory. Those aimed closer to the centre than the critical distance b fall in (dashed), although some of them do not point at the black disc at all. A ray aimed just outside that distance first runs round near the dashed circle of radius 3GM/c², where the potential U has its peak.",
+  caption: "The rays are worked out step by step from Einstein's theory. Those aimed closer to the centre than the critical distance b_c fall in (dashed), although some of them do not point at the black disc at all. A ray aimed just outside that distance first runs round near the dashed circle of radius 3GM/c², where the potential U has its peak.",
   draw() {
     const cx = 214, cy = 118, k = 15.4, place = ([x, y]: [number, number]): [number, number] => [cx + k * x, cy - k * y], inside = ([x, y]: [number, number]): boolean => x > 2 && x < 358 && y > 2 && y < 234;
     let s = dot(cx, cy, 3 * k, "pp-dashed");
@@ -317,7 +317,7 @@ export const echo = (R: number): number => (4e6 * KM / 299792.458) * (1 + Math.l
 const radar: Picture = {
   entries: ["shapiro-delay"], title: "Radar past the Sun", w: 360, h: 240, still: 0,
   alt: "Above: a signal runs from Earth to Venus, which stands behind the Sun, and back, passing the Sun at the distance R. Below: the delay against R is about 110 microseconds at 40 solar radii and rises to a sharp peak of 250 at the edge of the Sun.",
-  caption: "While Venus passes behind the Sun, the radar signal runs closer and closer to it, and its echo comes back later and later. The peak is about 0.25 thousandths of a second, on a whole way of some 29 minutes. The upper part is not to scale. The gas near the Sun also slows the signal, which is not counted here.",
+  caption: "While Venus passes behind the Sun, the radar signal runs closer and closer to it, and its echo comes back later and later. The peak is about 0.25 thousandths of a second, on a whole way of some 29 minutes. The upper part is not to scale, and the bend in the path is drawn far too large: the delay comes from the slower clocks and the stretched space near the Sun, not from a detour. The gas near the Sun also slows the signal, which is not counted here.",
   draw() {
     const gx = 58, gy = 196, X = (R: number): number => 194 + 3.4 * R, Y = (q: number): number => gy - 0.42 * q;
     let s = dot(180, 46, 13, "pp-block") + line(30, 44, 167, 46, "pp-thin pp-dash") + line(193, 46, 330, 44, "pp-thin pp-dash") + path([[30, 42], [180, 12], [330, 42]], "pp-a") + arrow(270, 30, 255, 27, "pp-a") + arrow(120, 24, 105, 27, "pp-a") + dot(30, 44, 6, "pp-b pp-full") + dot(330, 44, 6, "pp-a pp-full");
@@ -398,7 +398,7 @@ export const DRAG = { a: 0.9, rows: [] as number[][], omega: 0.9 / (2 * horizon(
 const dragged: Picture = {
   entries: ["kerr-metric", "horizon-angular-velocity"], title: "Falling straight in, but dragged round", w: 360, h: 236, still: 3.2, loop: 8,
   alt: "Seen from above, three small bodies fall towards a black disc, marked black hole, which turns anticlockwise. Their paths are straight far out. Near the disc they bend round it, the way it turns, and end up circling with its edge.",
-  caption: "The three bodies were at rest very far away, and nobody pushed them sideways. Still they are dragged round, the way the black hole turns. Seen from far away they never cross the horizon, but end up going round with it at the same angular velocity Ω, as the white mark does. The spin parameter is 0.9. The dashed circle is the edge of the ergosphere.",
+  caption: "The three bodies were at rest very far away, and nobody pushed them sideways. Still they are dragged round, the way the black hole turns. Seen from far away they never cross the horizon, but end up going round with it at the same angular velocity Ω_H, as the white mark does. The spin parameter is 0.9. The dashed circle is the edge of the ergosphere.",
   draw(t) {
     const cx = 180, cy = 112, k = 16.8, rp = horizon(DRAG.a), [, phi, r] = read(DRAG.rows, (t / 8) * DRAG.rows.at(-1)![0]!) as [number, number, number], at = (f: number, q: number): [number, number] => [cx + k * q * Math.cos(f), cy - k * q * Math.sin(f)], turn = 2 * TAU * (t / 8);
     let s = dot(cx, cy, 2 * k, "pp-dashed");
@@ -612,7 +612,7 @@ const closer: Picture = {
   draw(t) {
     const q = Math.min(1, t / 7.4), a = closing(q), cx = 92, cy = 104, k = 88, phi = TAU * 6 * (1 - Math.max(0, 1 - q) ** 0.625), gx = 212, gy = 168, X = (u: number): number => gx + 126 * u, Y = (u: number): number => gy - 138 * u;
     let s = dot(cx, cy, 3, "pp-line pp-full");
-    if (a > 0.2) for (const [share, r, w, name] of [[1 / 3, 13, 0, "1"], [2 / 3, 9, Math.PI, "2"]] as const) { const R = k * a * share, x = cx + R * Math.cos(phi + w), y = cy - R * Math.sin(phi + w); s += dot(cx, cy, R, "pp-thin") + dot(x, y, r, "pp-block") + (a > 0.6 ? small(x + (r + 11) * Math.cos(phi + w), y - (r + 11) * Math.sin(phi + w) + 5, sym("m", name), "middle", "pp-on") : ""); } else s += dot(cx, cy, 15, "pp-block");
+    if (a > 0.2) for (const [share, r, w, name] of [[1 / 3, 13, 0, "1"], [2 / 3, 9, Math.PI, "2"]] as const) { const R = k * a * share, x = cx + R * Math.cos(phi + w), y = cy - R * Math.sin(phi + w); s += dot(cx, cy, R, "pp-thin") + dot(x, y, r, "pp-block") + (a > 0.6 ? (name === "1" ? small(x, y + 5, sym("m", name)) : small(x + (r + 11) * Math.cos(phi + w), y - (r + 11) * Math.sin(phi + w) + 5, sym("m", name), "middle", "pp-on")) : ""); } else s += dot(cx, cy, 15, "pp-block");
     s += axes(gx, gy, 142, 162, "", sym("a")) + path(range(0, 1, 80).map((u) => 1 - (1 - u) ** 4).map((u) => [X(u), Y(closing(u))]), "pp-a") + line(gx, Y(0.5), X(15 / 16), Y(0.5), "pp-thin pp-dash") + line(X(15 / 16), Y(0.5), X(15 / 16), gy, "pp-thin pp-dash") + dot(X(q), Y(a), 5.5, "pp-a pp-full");
     return s + small(gx - 6, Y(1) + 16, sym("a", "0"), "end") + small(gx - 6, Y(0.5) + 5, `½${sym("a", "0")}`, "end") + small(X(15 / 16) - 2, gy + 18, "15/16", "end") + text(X(1) - 10, gy + 37, sym("t", "merge")) + line(X(1), gy, X(1), gy + 22, "pp-thin") + small(gx + 40, gy + 37, "time") + small(92, 214, a > 0.2 ? "masses 2 : 1" : "merged");
   },
