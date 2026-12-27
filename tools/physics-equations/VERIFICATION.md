@@ -761,7 +761,7 @@ The owner agreed to all of this on 27 Dec 2026. Claude Opus opened each source b
 - **Ions of a nerve cell:** 140 mmol/L outside (sodium) and inside (potassium) were examples. The drawing now has one table's values, from Hoang-Trong's notes: sodium 145 outside and 15 inside, potassium 5 and 150. The mark for potassium moves from −89 to −91 mV, that for sodium from +60 to +61 mV.
 - **Xenon-135:** Pritychenko and Mughabghab, Table IV, the column of the Atlas of Neutron Resonances: (2.65 ± 0.11) million barns for thermal neutrons. Unchanged.
 - **Donor in silicon:** Smith et al. give 45.59 meV as the accepted value for phosphorus, a measurement with a theoretical correction. The record's 10 meV is what its formula gives with its source's rough mass, so it stays in the record; the drawing now shows both levels and no longer says that the thermal energy is larger. Its neighbour on the size of the orbit (62 Å) now adds the 18 Å that Smith et al. compute.
-- **Not checked:** the five new sources have no owner's copy yet (`pending`).
+- **Owner's copies** of the five new sources were filed on 27 Dec 2026, each with its SHA-256. The four arXiv files are byte for byte the ones that were read; the article on oxygen was read as text from PubMed Central and filed as its PDF.
 
 ## New still and moving drawings (27 Dec 2026)
 

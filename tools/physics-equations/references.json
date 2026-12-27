@@ -6528,7 +6528,7 @@
       "ownerCopy": [
         {
           "file": "smith_donors_arxiv-1612-00569v1.pdf",
-          "pending": true
+          "sha256": "8d982ef6f080fd18afcf6f116ca9d489af68e45b4d4974457029e6df77440467"
         }
       ]
     },
@@ -6545,7 +6545,7 @@
       "ownerCopy": [
         {
           "file": "pritychenko_thermal_arxiv-1208-2879v3.pdf",
-          "pending": true
+          "sha256": "010b1aa232d36ec264f3c3f7310a1c73c538ea107a486551bc4e136249d099b0"
         }
       ]
     },
@@ -6562,7 +6562,7 @@
       "ownerCopy": [
         {
           "file": "kim_vortex-streets_arxiv-1708-04333v1.pdf",
-          "pending": true
+          "sha256": "804fe537ffaeebed8f62f947b86d5e0b1efa5189bb21082cbffdf1f159404c58"
         }
       ]
     },
@@ -6579,7 +6579,7 @@
       "ownerCopy": [
         {
           "file": "kasten_shear-flows_arxiv-1401-2462v1.pdf",
-          "pending": true
+          "sha256": "feeaf80f1e737c2a3d6392216f2d82ffbf0851d4cd069b66f4789ec9762cbd6a"
         }
       ]
     },
@@ -6596,7 +6596,7 @@
       "ownerCopy": [
         {
           "file": "molnar_tissue-oxygenation_pmc5775968.pdf",
-          "pending": true
+          "sha256": "5874677ef4ade0753b419ae38a3f344f831febb2bc938349041dcf0132e1f0c1"
         }
       ]
     }
