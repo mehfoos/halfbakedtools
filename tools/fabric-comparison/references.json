@@ -14,7 +14,7 @@
       "ownerCopy": [
         {
           "file": "naylor_wool-fibre-and-applications.pdf",
-          "pending": true
+          "sha256": "521606da2482c58bd025710d599cd12ff7fbbadd9e6b99577adde365c4e01293"
         }
       ]
     },
@@ -31,7 +31,7 @@
       "ownerCopy": [
         {
           "file": "cookson_cotton-wool-blends.pdf",
-          "pending": true
+          "sha256": "1bff538ea9468f786f58c740b05dc447c416b272b6779bb825c6b304d6e789a1"
         }
       ]
     },
@@ -48,7 +48,7 @@
       "ownerCopy": [
         {
           "file": "nbs_cis1-fibers-and-fabrics-1970.pdf",
-          "pending": true
+          "sha256": "94c5728d0c2c129d730ca2dc28d7a2e052590304674e3d13ad56b362ea38a077"
         }
       ]
     },
@@ -65,7 +65,7 @@
       "ownerCopy": [
         {
           "file": "abdolmaleki2026_moisture-layers.html",
-          "pending": true
+          "sha256": "79331091ac198130a23a329b1ca86a4c5412a02dfe6816259989c38fd8ab4828"
         }
       ]
     },
@@ -82,7 +82,7 @@
       "ownerCopy": [
         {
           "file": "uk-legislation_1007-2011-annex-ix.html",
-          "pending": true
+          "sha256": "9886f889c2b7a637ab556aebfa961f447f8674262f0022804c849c4798921d6b"
         }
       ]
     },
@@ -99,7 +99,7 @@
       "ownerCopy": [
         {
           "file": "uidaho_fabric-finishes-bul661.pdf",
-          "pending": true
+          "sha256": "e31b75f6b1e8982da61ade682e699b9b0e8930d2188cf503f1b373e1e01e0673"
         }
       ]
     },
@@ -116,7 +116,7 @@
       "ownerCopy": [
         {
           "file": "rei_rainwear-how-it-works.html",
-          "pending": true
+          "sha256": "66cf042498c3b31290c05b12beae153f6334defb5c793b6f2151553e033041d1"
         }
       ]
     },
@@ -133,7 +133,7 @@
       "ownerCopy": [
         {
           "file": "chang2023_waterproof-membranes.html",
-          "pending": true
+          "sha256": "b737b5374278997841b94792309222c44ac83e7ad7136aaf10206878bc5e043d"
         }
       ]
     },
@@ -150,7 +150,7 @@
       "ownerCopy": [
         {
           "file": "gore_fabrics-sustainability-report-2025.pdf",
-          "pending": true
+          "sha256": "39c8997703a43df35b77c23824f1a8b6475e76741bd3b10ae8ded88f610d73fe"
         }
       ]
     },
@@ -167,7 +167,7 @@
       "ownerCopy": [
         {
           "file": "eea_pfas-in-textiles-2024.html",
-          "pending": true
+          "sha256": "056cdf3632e132c4ca75b26cb0b8a6c78f857abaae738acc5df66dde7ab86fb8"
         }
       ]
     },
@@ -201,7 +201,7 @@
       "ownerCopy": [
         {
           "file": "cubric2022_knitted-sportswear.html",
-          "pending": true
+          "sha256": "b71640a110518ebebc66f5d78db77078ebe49ebe94969d8484f33346cf22bace"
         }
       ]
     },
@@ -218,7 +218,7 @@
       "ownerCopy": [
         {
           "file": "uga_understand-your-fibers.html",
-          "pending": true
+          "sha256": "125afc4c535fe018521c5616af220938798e6e32486ece565f7a2425fcd3203d"
         }
       ]
     },
@@ -235,7 +235,7 @@
       "ownerCopy": [
         {
           "file": "momotaz2025_sock-fabrics.html",
-          "pending": true
+          "sha256": "841884c48ee1ea04c075264c40f84242acd5d914f86ae43c5ee071220d58047e"
         }
       ]
     },
@@ -252,7 +252,7 @@
       "ownerCopy": [
         {
           "file": "eczemauk_clothing-and-eczema.html",
-          "pending": true
+          "sha256": "4309ca967565fbacae9f45effceb780ecd4947b001357cd29fb4bb5f8d184b55"
         }
       ]
     },
@@ -269,7 +269,7 @@
       "ownerCopy": [
         {
           "file": "prata2020_fibre-density.html",
-          "pending": true
+          "sha256": "d7d7ab718cf1162495504d6af957d4fec8c6be4f72896fd3069843b981cb00fd"
         }
       ]
     },
@@ -286,7 +286,7 @@
       "ownerCopy": [
         {
           "file": "dermnet_textile-contact-dermatitis.html",
-          "pending": true
+          "sha256": "0eeb81891614bc193dec657592a0c504511e8ff34d991855a54d30ac37274002"
         }
       ]
     },
@@ -303,7 +303,7 @@
       "ownerCopy": [
         {
           "file": "zallmann2017_wool-allergy-abstract.html",
-          "pending": true
+          "sha256": "5d8efeebd3379484fe45e6e32eb584a833f5cc76264976582b7c79de8cb8dec8"
         }
       ]
     },
@@ -320,7 +320,7 @@
       "ownerCopy": [
         {
           "file": "chang2023_sweat-and-odor.html",
-          "pending": true
+          "sha256": "02ce286144011dfe5f5a871aed8d1f4cf8c37085a7f1909d5b2d671fd6dd5de9"
         }
       ]
     },
@@ -337,7 +337,7 @@
       "ownerCopy": [
         {
           "file": "mcqueen2024_odorous-compounds.html",
-          "pending": true
+          "sha256": "7e1991ab8d41e007cc1ae067dab973f06b5e3fa4420a9c4c1389114a11534dc4"
         }
       ]
     },
@@ -354,7 +354,7 @@
       "ownerCopy": [
         {
           "file": "abdulbari2018_nylon-polyester-odor.html",
-          "pending": true
+          "sha256": "d2076579be6272dca42044da9c0cb00c5aad2ebf706b0d1cd02ba0ce4238160d"
         }
       ]
     },
@@ -371,7 +371,7 @@
       "ownerCopy": [
         {
           "file": "osu_silk-care-hyg-5500.html",
-          "pending": true
+          "sha256": "e856d53c3367628c2f0a7aa81a4db379823bcb9086d218469f6f4beeeb033610"
         }
       ]
     },
@@ -388,7 +388,7 @@
       "ownerCopy": [
         {
           "file": "osu_rayon-hyg-5538.html",
-          "pending": true
+          "sha256": "102b007c6b0040d2dc2c183fa1d8a74d9fca11b34ee68bcc5cebcf3a45536466"
         }
       ]
     },
@@ -405,7 +405,7 @@
       "ownerCopy": [
         {
           "file": "osu_lyocell-hyg-5572.html",
-          "pending": true
+          "sha256": "a09393a4cbf2fee97f2ea1d576a5d894057e30d15bbb399cd3ad112123d521ae"
         }
       ]
     },
@@ -422,7 +422,7 @@
       "ownerCopy": [
         {
           "file": "ozdil2012_abrasion-textiles.pdf",
-          "pending": true
+          "sha256": "2c9af25e188adf8eb642e0a3515919a8275f9ee6a19e3f42eddd19a74df6db55"
         }
       ]
     },
@@ -456,7 +456,7 @@
       "ownerCopy": [
         {
           "file": "eea_plastic-in-textiles-2021.html",
-          "pending": true
+          "sha256": "5c0714cf5ef86a77077b6cb684c3345aab34b9b3d8ed6a891f5c3d23fd826a04"
         }
       ]
     },
@@ -490,7 +490,7 @@
       "ownerCopy": [
         {
           "file": "skilbeck2025_biodegradation-review.html",
-          "pending": true
+          "sha256": "fc3570d6b3d384d6828939cb2b88dc59bc18c7541612c67dc5a9740f843e90cb"
         }
       ]
     },
@@ -507,7 +507,7 @@
       "ownerCopy": [
         {
           "file": "arshad2014_biodegradation-soil.pdf",
-          "pending": true
+          "sha256": "f52644af1a745dec015b8b1b65a99ee01a4ece4da802ec890d811a42f9e4c4a6"
         }
       ]
     },
@@ -541,7 +541,7 @@
       "ownerCopy": [
         {
           "file": "usdol_list-of-goods-2026.html",
-          "pending": true
+          "sha256": "b3df3c0fd173f2d97b6f858ea2ad294c8811a407e5407b5af73676591cc0a524"
         }
       ]
     },
@@ -558,7 +558,7 @@
       "ownerCopy": [
         {
           "file": "ava_mulesing-policy-2026.html",
-          "pending": true
+          "sha256": "2dd754d2d6afe166bc2317907eb62465615d212781c90b6830e1ec2f3ad34215"
         }
       ]
     },
