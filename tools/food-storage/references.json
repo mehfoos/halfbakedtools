@@ -104,6 +104,23 @@
       ]
     },
     {
+      "id": "fr-guide",
+      "pre": "Santé publique France, Manger Bouger,",
+      "title": "Petit guide de la conservation des aliments et règles d’hygiène",
+      "style": "quoted",
+      "post": "In French. Droits réservés Santé publique France.",
+      "url": "https://www.mangerbouger.fr/manger-mieux/se-faire-plaisir-en-mangeant-equilibre/cuisiner-maison/petit-guide-de-la-conservation-des-aliments-et-regles-d-hygiene",
+      "licence": "Copyright; non-commercial use allowed with a link and the publisher's rights line. Fact restated in our own words",
+      "usedFor": "Leftovers",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "mangerbouger_conservation-aliments.html",
+          "sha256": "e3034b8b0b5e783db67aaecb8e7cc5546fd6743335ff088bde546aec3d4f3f7c"
+        }
+      ]
+    },
+    {
       "id": "bfr-mealprep",
       "pre": "German Federal Institute for Risk Assessment (BfR),",
       "title": "Vorkochen für mehrere Tage",

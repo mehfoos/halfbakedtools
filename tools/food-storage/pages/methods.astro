@@ -23,7 +23,7 @@ const mince = food("mince")!.fridge;
   <h2>Data</h2>
   <p>The sources are {BODIES.length} public bodies that publish storage times for people at home:</p>
   <ul class="prose">{BODIES.map((b) => <li>{b.country}: {b.name} <Fragment set:html={cite(b.ref)} /></li>)}</ul>
-  <p>Four bodies have a second page: the UK's on rice, eggs and use-by dates <Fragment set:html={cite("fsa-facts")} />, Scotland's on chilling <Fragment set:html={cite("fss-chill")} />, CSIRO's older one on fridge temperatures <Fragment set:html={cite("csiro-handling")} /> and Hong Kong's on frozen meat <Fragment set:html={cite("hk-store")} />. Dutch, German, Norwegian, Finnish, Italian and Spanish advice was translated by this site. The Finnish leaflet was read in Swedish. It carries the name Evira, the authority that came before today's Finnish Food Authority, which still offers it.</p>
+  <p>Four bodies have a second page: the UK's on rice, eggs and use-by dates <Fragment set:html={cite("fsa-facts")} />, Scotland's on chilling <Fragment set:html={cite("fss-chill")} />, CSIRO's older one on fridge temperatures <Fragment set:html={cite("csiro-handling")} /> and Hong Kong's on frozen meat <Fragment set:html={cite("hk-store")} />. Dutch, French, German, Norwegian, Finnish, Italian and Spanish advice was translated by this site. The Finnish leaflet was read in Swedish. It carries the name Evira, the authority that came before today's Finnish Food Authority, which still offers it.</p>
   <Caveat kind="unverified">Claude, an AI model, compared every time below with its source page twice, the second time in a separate check. No person or food safety expert has.</Caveat>
   {PLACES.map((p) => <>
     <h3>{p === "fridge" ? "Fridge" : "Freezer"}</h3>
@@ -45,11 +45,10 @@ const mince = food("mince")!.fridge;
     <li>Freezer times that aren't tied to a food are left out: Ireland's limit of 6 months for food in general and Norway's 3 to 12 months depending on the product.</li>
     <li>For mince in the freezer, Austria's 3 to 12 months and Hong Kong's 6 to 12 months are left out. They are for meat in general, and Austria says fattier meat should be frozen for less time.</li>
     <li>CSIRO's two pages differ on leftovers. The newer one's three or four days is used, not the older one's 3 to 5 days.</li>
-    <li>France is left out: the terms of the government site Santé.fr don't allow its information to be used, even free of charge.</li>
   </ul>
 
   <h2>What has been checked</h2>
-  <p>The sources were read on 27 December 2026. A separate check that day, by a Claude session that hadn't built the tool, found that every time matched its source. It also found missing conditions, such as how cold the fridge must be and how quickly to chill food, and those were added. The changes made after it were compared with the sources again, but not by a separate session.</p>
+  <p>The sources were read on 27 December 2026. A separate check that day, by a Claude session that hadn't built the tool, found that every time matched its source. It also found missing conditions, such as how cold the fridge must be and how quickly to chill food, and those were added. The same reviewer then re-read those changes. The last corrections, and the French time added after that, were compared with the sources but not by a separate session.</p>
 
   <h2>Limitations</h2>
   <ul class="prose">
