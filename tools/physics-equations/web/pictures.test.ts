@@ -181,7 +181,7 @@ test("the drawings of the heart, the blood and breathing follow their formulas",
 });
 test("the drawings of nerves, cells and muscles follow their formulas", () => {
   near(ne.outMinusIn(5 / 140), 88, 0.5);
-  near(ne.TWO_IONS.E(0), ne.THERMAL * Math.log(5 / 140));
+  near(ne.TWO_IONS.E(0), ne.THERMAL * Math.log(5 / 150));
   for (const r of ne.CLIMBS.runs.slice(1)) near(ne.CLIMBS.V(r, ne.CLIMBS.T(r)), ne.CLIMBS.threshold);
   near(ne.DONNAN.A.Na * ne.DONNAN.A.Cl, ne.DONNAN.B.Na * ne.DONNAN.B.Cl);
   near(ne.SWITCH.at(0.9, 1) / ne.SWITCH.at(0.1, 1), 81);

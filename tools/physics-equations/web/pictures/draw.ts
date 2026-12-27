@@ -1,6 +1,6 @@
 // What the drawings are made of. Each drawing comes from its equation, as SVG, by draw(t): the page holds the frame at `still`
 // seconds, and pictures-play.ts draws the others when the reader presses Play. No drawing is copied from a source.
-export type Picture = { entries: string[]; title: string; alt: string; caption: string; w: number; h: number; still: number; loop?: number; draw: (t: number) => string };
+export type Picture = { entries: string[]; title: string; alt: string; caption: string; sources?: { ref: string; where: string }[]; w: number; h: number; still: number; loop?: number; draw: (t: number) => string };
 
 export const n = (x: number): string => String(Math.round(x * 10) / 10);
 export const line = (x1: number, y1: number, x2: number, y2: number, cls: string): string => `<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" class="${cls}"/>`;

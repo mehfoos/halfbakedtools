@@ -391,6 +391,7 @@ const squashed: Picture = {
   entries: ["planet-flattening"], title: "Squashed by turning", w: 360, h: 212, still: 0,
   alt: "Outlines of Saturn and Earth, each with a dashed circle as wide as its equator. Saturn is clearly flatter than its circle at the poles. Earth fills its circle so well that no gap can be seen.",
   caption: "Both shapes are drawn from their real radii, but not on the same scale. The dashed circle has the radius a of the equator. Saturn's radius b at the poles is a tenth shorter (f = 0.098). Earth's is only one part in 298 shorter, which is less than the thickness of the line here.",
+  sources: [{ ref: "hapsira", where: "File src/hapsira/constants/general.py, the radii at the equator and the poles" }],
   draw() {
     return SHAPES.map(({ name, a, b }, i) => { const x = [98, 272][i]!, y = 96, A = 80, B = (A * b) / a; return oval(x, y, A, B, "pp-a") + dot(x, y, A, "pp-b pp-dash") + line(x, y, x + A, y, "pp-line") + line(x, y, x, y - B, "pp-line") + text(x + A / 2, y + 17, sym("a")) + text(x - 9, y - B / 2 + 5, sym("b"), "end") + text(x, y + A + 25, name); }).join("");
   },

@@ -71,11 +71,12 @@ const tower: Picture = {
 };
 const KM = 1.476625; // GM/c² of the Sun, in km
 /** Three stars, with masses in solar masses and radii in km, and their redshifts: exact, and by the short formula. */
-export const SHIFTS = [{ name: "the Sun", M: 1, R: 695700 }, { name: "white dwarf", M: 1, R: 5600 }, { name: "neutron star", M: 1.4, R: 12 }].map((s) => ({ ...s, z: 1 / Math.sqrt(1 - (2 * KM * s.M) / s.R) - 1, weak: (KM * s.M) / s.R }));
+export const SHIFTS = [{ name: "the Sun", M: 1, R: 695700 }, { name: "white dwarf", M: 1, R: 6400 }, { name: "neutron star", M: 1.4, R: 12 }].map((s) => ({ ...s, z: 1 / Math.sqrt(1 - (2 * KM * s.M) / s.R) - 1, weak: (KM * s.M) / s.R }));
 const lines: Picture = {
   entries: ["gravitational-redshift-star", "gravitational-redshift-weak"], title: "One dark line from three stars", w: 360, h: 226, still: 0,
   alt: "Four strips of a spectrum from 400 to 700 nanometres. A dark line sent out at 500 stays at 500 for the Sun and for a white dwarf. For a neutron star it arrives at 618. A dashed line shows where the short formula puts it, at 586.",
-  caption: "Atoms on each star make a dark line at 500 nm. From the Sun and the white dwarf it arrives so little shifted that you cannot see it here. The neutron star, here 1.4 solar masses within a radius of 12 km as an example, shifts it by 118 nm. The short formula GM/(Rc²) puts it at the dashed line, so it is good only for weak gravity. No star moves towards us or away.",
+  caption: "Atoms on each star make a dark line at 500 nm. From the Sun and the white dwarf it arrives so little shifted that you cannot see it here. The neutron star, here 1.4 solar masses within a radius of 12 km as an example, shifts it by 118 nm. The short formula GM/(Rc²) puts it at the dashed line, so it is good only for weak gravity. The white dwarf has the mass of the Sun and the radius of the Earth. No star moves towards us or away.",
+  sources: [{ ref: "openstax-astro", where: "section 23.2, worked example with such a white dwarf" }],
   draw() {
     const X = (nm: number): number => 100 + (nm - 400) * 0.64, row = (i: number): number => 16 + i * 46;
     let s = "";
@@ -207,10 +208,13 @@ const rims: Picture = {
   },
 };
 export const DISCS = [{ spin: -1, r: 9, edge: 1 }, { spin: 0, r: 6, edge: 2 }, { spin: 1, r: 1, edge: 1 }].map((d) => ({ ...d, share: 1 - Math.sqrt(1 - 2 / (3 * d.r)) }));
+/** Share of the mass lost when four hydrogen atoms become one of helium-4, from the masses in Appendix A of OpenStax College Physics. */
+export const FUSED = 1 - 4.002603 / (4 * 1.007825);
 const discs: Picture = {
   entries: ["accretion-efficiency", "kerr-isco"], title: "How far the gas gets, and what it gives", w: 360, h: 236, still: 0,
-  alt: "Three rows show gas on one side of a black hole, down to the innermost stable orbit at the radius 9, 6 or 1. Bars show the share of the rest energy that is radiated away: 3.8, 5.7 and 42 per cent. A bar for hydrogen fusion shows 0.8 per cent.",
-  caption: "The dotted band is gas that slowly moves inwards. It shines until it reaches the innermost stable orbit, and then falls in. The closer that orbit lies, the more energy the gas has given away. At the limit of spin that orbit has the same radius r as the event horizon, although a ruler would still find a gap.",
+  alt: "Three rows show gas on one side of a black hole, down to the innermost stable orbit at the radius 9, 6 or 1. Bars show the share of the rest energy that is radiated away: 3.8, 5.7 and 42 per cent. A bar for the fusion of hydrogen into helium shows 0.7 per cent.",
+  caption: "The dotted band is gas that slowly moves inwards. It shines until it reaches the innermost stable orbit, and then falls in. The closer that orbit lies, the more energy the gas has given away. At the limit of spin that orbit has the same radius r as the event horizon, although a ruler would still find a gap. For fusion, four hydrogen atoms weigh 4 × 1.007825 u and the helium-4 atom that they become 4.002603 u: 0.71% is gone.",
+  sources: [{ ref: "openstax-cp", where: "Appendix A, the masses of hydrogen-1 and helium-4" }, { ref: "openstax-astro", where: "section 16.2, which finds the same 0.71%" }],
   draw() {
     const x0 = 12, k = 14, bx = 218;
     let s = small(bx, 16, "share radiated away", "start") + small(x0, 16, "centre", "start") + small(180, 16, `${sym("r")} = 12`, "end");
@@ -222,7 +226,7 @@ const discs: Picture = {
       s += small(r === 1 ? x0 + 34 : x0 + k * r - 4, y - 16, `${sym("r", "ISCO")} = ${r}`, r === 1 ? "start" : "end") + small(190, y + 24, spin < 0 ? "largest spin, gas against it" : spin ? "largest spin, gas with it" : "no spin", "end");
       s += area([[bx, y - 9], [bx + 215 * share, y - 9], [bx + 215 * share, y + 9], [bx, y + 9]], "pp-area") + box(bx, y - 9, 215 * share, 18, "pp-frame") + text(bx + 215 * share + 7, y + 5, `${(100 * share).toFixed(share < 0.1 ? 1 : 0)}%`, "start");
     });
-    return s + box(bx, 199, 215 * 0.008, 18, "pp-frame") + text(bx + 9, 213, "0.8%", "start") + small(190, 213, "fusion of hydrogen", "end") + small(x0, 231, `black half discs: black holes; ${sym("r")} in ${GMc}`, "start");
+    return s + box(bx, 199, 215 * FUSED, 18, "pp-frame") + text(bx + 9, 213, `${(100 * FUSED).toFixed(1)}%`, "start") + small(190, 213, "hydrogen fusing into helium", "end") + small(x0, 231, `black half discs: black holes; ${sym("r")} in ${GMc}`, "start");
   },
 };
 

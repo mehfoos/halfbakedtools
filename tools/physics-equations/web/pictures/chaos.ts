@@ -283,13 +283,14 @@ const solitons: Picture = {
   },
 };
 
-/** Two round posts in the same stream. The eddies drift at 0.86 of its speed, a usual value. */
-export const STREET = { St: 0.2, V: 72, drift: 0.86, L: [24, 12], y: [52, 156] };
+/** Two round posts in the same stream. The eddies drift at 0.85 of its speed: the value far behind a round post in kasten-wakes; kim-streets measured 0.81 ± 0.04. */
+export const STREET = { St: 0.2, V: 72, drift: 0.85, L: [24, 12], y: [52, 156] };
 export const shedding = (L: number): number => (STREET.St * STREET.V) / L; // pairs of eddies in each second
 const street: Picture = {
   entries: ["strouhal-number"], title: "Half as thick, twice as often", w: 360, h: 212, still: 1, loop: 5,
   alt: "Two round posts, seen from above, in the same stream from the left. Eddies leave each post by turns from its two sides and drift away. Behind the post that is half as thick they follow each other twice as closely and twice as often.",
   caption: "Two round posts seen from above, in streams of the same speed V. Eddies break away by turns on one side and on the other, turning opposite ways, and drift off a little more slowly than the stream. With St = 0.2, one pair leaves in the time in which the stream moves 5 times the width L, so behind the thin post it happens twice as often. St stays close to 0.2 for round posts over a wide range of speeds.",
+  sources: [{ ref: "kasten-wakes", where: "section on the cylinder wake: eddies far behind a round post drift at about 0.85 of the speed of the stream, as drawn" }, { ref: "kim-streets", where: "Table I: 0.81 ± 0.04, measured behind round rods in a soap film" }],
   draw(t) {
     return STREET.L.map((L, i) => {
       const y = STREET.y[i]!, f = shedding(L), u = STREET.drift * STREET.V, gap = u / f, cx = 58, off = 0.14 * gap;

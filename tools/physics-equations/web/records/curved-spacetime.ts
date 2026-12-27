@@ -578,7 +578,7 @@ export const CURVED_SPACETIME: Entry[] = [
     id: "accretion-efficiency", name: "Efficiency of accretion on to a black hole", aka: ["radiative efficiency of a thin disc"], kind: "derived", form: "calculable",
     subject: "relativity", topic: "general-relativity", level: 2,
     formula: "eta = 1 - sqrt(1 - 2*G*M/(3*r_ISCO*c^2))",
-    statement: "Gas that spirals into a black hole heats up and shines. This is the share of its rest energy that it can give away until it reaches the innermost stable orbit: 6 % for a hole without spin, 42 % for one at the limit of spin. Nuclear fusion of hydrogen gives only 0.8 %.",
+    statement: "Gas that spirals into a black hole heats up and shines. This is the share of its rest energy that it can give away until it reaches the innermost stable orbit: 6 % for a hole without spin, 42 % for one at the limit of spin. Nuclear fusion of hydrogen into helium gives only 0.7 %.",
     symbols: {
       eta: { q: "accretion-efficiency", meaning: "share of the rest energy that is radiated away", min: 0, max: 1 },
       M: M_HOLE,
@@ -596,7 +596,7 @@ export const CURVED_SPACETIME: Entry[] = [
       { id: "kerr-isco", how: "It links the spin to the radius of the innermost stable orbit. With it the energy of a body on this orbit takes the simple form √(1 − 2GM/(3r c²)), in rest energies." },
       { id: "rest-energy", how: "It is the energy of the gas at the start. What is missing at the innermost orbit has been radiated away." },
     ],
-    derivation: PUT_BACK + " It prints the energy at the innermost stable orbit as this root, and the radiated share as 1 minus it.",
+    derivation: PUT_BACK + " It prints the energy at the innermost stable orbit as this root, and the radiated share as 1 minus it. For fusion it prints 0.8 %; the 0.7 % here comes from the masses of the atoms, as under the drawing.",
     checks: { reread: REREAD_3 },
     source: { ...G_RADIATED, eq: label("e:gek:veps_ell_ISCO") },
   },

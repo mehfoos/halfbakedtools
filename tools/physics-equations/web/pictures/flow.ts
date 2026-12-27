@@ -551,6 +551,7 @@ const fick: Picture = {
   entries: ["fick-principle"], title: "Counting oxygen to find the flow of blood", w: 360, h: 206, still: 2.3, loop: 4,
   alt: "Boxes of blood move along a vessel through the body. Each arrives with four dots of oxygen, gives up one, and leaves with three.",
   caption: "Each box is a decilitre of blood, and each dot 5 mL of oxygen. If the body uses 250 mL of oxygen a minute and each box gives up one dot, 50 boxes must pass: 5 litres a minute, an ordinary value at rest. All the oxygen must come from this blood, and the sample from the veins must be a mixture of them all.",
+  sources: [{ ref: "molnar-oxygenation", where: "the worked estimate for a healthy adult at rest: about 200 and 150 mL of oxygen in a litre of blood, 250 mL used a minute" }],
   draw(t) {
     const y = 122, w = 54, gap = 90, x0 = 180, spots: Pt[] = [[-13, -12], [13, -12], [-13, 12], [13, 12]];
     return rect(0, y - 32, 360, 64, "pp-area-b") + line(0, y - 32, 360, y - 32, "pp-line") + line(0, y + 32, 360, y + 32, "pp-line") + box(142, 14, 76, 56) + text(180, 36, "body")

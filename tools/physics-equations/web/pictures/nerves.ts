@@ -52,11 +52,12 @@ const decades: Picture = {
   },
 };
 /** Example concentrations in mmol/L, and the potential for a ratio of the permeabilities P_Na/P_K, without chloride. */
-export const TWO_IONS = { Ko: 5, Ki: 140, Nao: 140, Nai: 15, E: (r: number): number => THERMAL * Math.log((TWO_IONS.Ko + r * TWO_IONS.Nao) / (TWO_IONS.Ki + r * TWO_IONS.Nai)) };
+export const TWO_IONS = { Ko: 5, Ki: 150, Nao: 145, Nai: 15, E: (r: number): number => THERMAL * Math.log((TWO_IONS.Ko + r * TWO_IONS.Nao) / (TWO_IONS.Ki + r * TWO_IONS.Nai)) };
 const ghk: Picture = {
   entries: ["goldman-hodgkin-katz"], title: "Between potassium and sodium", w: 360, h: 230, still: 1.5, loop: 6,
   alt: "A membrane with a potassium channel of constant width and a sodium channel that opens and closes. On a scale of millivolts below, a marker slides towards the sodium value when the sodium channel is wide and back towards the potassium value when it is narrow.",
-  caption: "The two marks show where potassium alone and sodium alone would bring the membrane; with both, the potential E lies in between. The width of each gap stands for the permeability: the more easily sodium passes compared with potassium, the closer E comes to the sodium value. The concentrations are example values in mmol/L, at 37 °C, and chloride is left out here.",
+  caption: "The two marks show where potassium alone and sodium alone would bring the membrane; with both, the potential E lies in between. The width of each gap stands for the permeability: the more easily sodium passes compared with potassium, the closer E comes to the sodium value. The concentrations are those of a typical nerve cell in mmol/L, at 37 °C, and chloride is left out here. The drawing with sliders has other example values.",
+  sources: [{ ref: "hoang-trong-cell", where: "chapter on the electrophysiology of neurons, table of the ions in a typical nerve cell" }],
   draw(t) {
     const r = Math.exp((Math.log(4) + Math.log(0.05)) / 2 - ((Math.log(4) - Math.log(0.05)) / 2) * Math.cos((Math.PI * t) / 3)), wK = 24, wN = wK * r, y = 58, X = (v: number): number => 196 + 1.6 * v, k = X(THERMAL * Math.log(TWO_IONS.Ko / TWO_IONS.Ki)), na = X(THERMAL * Math.log(TWO_IONS.Nao / TWO_IONS.Nai)), a = 100, b = 256, e = X(TWO_IONS.E(r));
     return box(8, 6, 344, 112, "pp-water") + box(8, y, a - wK / 2 - 8, 13) + box(a + wK / 2, y, b - wN / 2 - a - wK / 2, 13) + box(b + wN / 2, y, 352 - b - wN / 2, 13)

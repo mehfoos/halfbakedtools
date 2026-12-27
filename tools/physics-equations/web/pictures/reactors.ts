@@ -302,6 +302,7 @@ const poison: Picture = {
   entries: ["equilibrium-xenon"], title: "Sixteen times the flux, only four times the xenon", w: 360, h: 236, still: 0,
   alt: "Three tanks show the amount of xenon at fluxes of 2, 8 and 32 million million neutrons per square centimetre and second. They are filled to 20, 50 and 80 per cent of a dashed line. Bars below show that at low flux most xenon decays, and at high flux most is destroyed by neutrons.",
   caption: "The level is the amount of xenon-135 after the flux φ has been steady for a few days. A higher flux makes more xenon but also destroys more, because xenon absorbs neutrons, so the amount creeps up to a limit, the dashed line. The bars show how the xenon is lost: at low flux mostly by decay, at high flux mostly by absorbing a neutron.",
+  sources: [{ ref: "pritychenko-thermal", where: "Table IV, xenon-135: a cross-section of 2.65 ± 0.11 million barns for thermal neutrons" }],
   draw() {
     const y = 128, H = 92, flux = XENON.lambda / XENON.sigma;
     return XENON.x.map((x, i) => {

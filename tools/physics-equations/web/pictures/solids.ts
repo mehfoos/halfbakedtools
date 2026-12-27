@@ -245,12 +245,13 @@ const doping: Picture = {
       + vector(x + 8, mid, 0, -u * d, "pp-a") + vector(x + 44, mid, 0, u * d, "pp-c") + dot(x + 8, mid, 3, "pp-a pp-full") + dot(x + 44, mid, 3, "pp-c pp-full") + text(x + 8, 222, sym("n")) + text(x + 44, 222, sym("p")) + small(95, 222, "bands and gap");
   },
 };
-export const DONOR = { eps: 11.7, m: 0.1, cell: 5.43, a0: 0.529, E1: (-13.606 * 0.1) / 11.7 ** 2 }; // silicon with the source's rough mass; ångström and eV
+export const DONOR = { eps: 11.7, m: 0.1, cell: 5.43, a0: 0.529, E1: (-13.606 * 0.1) / 11.7 ** 2, P: 45.59 }; // P in meV, phosphorus, accepted value; silicon with the source's rough mass; ångström and eV
 export const donorRadius = (DONOR.eps / DONOR.m) * DONOR.a0;
 const wide: Picture = {
   entries: ["donor-orbit-radius"], title: "One electron round thousands of cells", w: 360, h: 236, still: 0,
   alt: "A fine square grid, each square one unit cell of a silicon crystal. A circle around a donor atom in the middle is about 23 squares wide. Beside it, at the same scale, the orbit in a hydrogen atom is only a tiny dot.",
-  caption: "Each small square is one unit cell of silicon, 5.4 Å wide, drawn to scale. The crystal weakens the pull of the donor atom 11.7 times, and the electron moves as if it had a tenth of its mass. So its lowest orbit has a radius of 62 Å, 117 times that of hydrogen. The ball of this radius holds about 6,000 cells, of which the drawing shows one flat slice. As the orbit covers so many cells, the crystal can be treated as an even material. The electron has no sharp path: the circle marks its most likely distance.",
+  caption: "Each small square is one unit cell of silicon, 5.4 Å wide, drawn to scale. The crystal weakens the pull of the donor atom 11.7 times, and the electron moves as if it had a tenth of its mass. So its lowest orbit has a radius of 62 Å, 117 times that of hydrogen. The ball of this radius holds about 6,000 cells, of which the drawing shows one flat slice. As the orbit covers so many cells, the crystal can be treated as an even material. These are rough values: a full calculation for phosphorus in silicon finds 18 Å. The electron has no sharp path: the circle marks its most likely distance.",
+  sources: [{ ref: "smith-donors", where: "abstract, effective Bohr radius of 1.8 nm" }],
   draw() {
     const k = 98 / donorRadius, c = DONOR.cell * k, cx = 120, cy = 118, N = 13, L = N * c;
     let grid = "";
@@ -262,12 +263,13 @@ const wide: Picture = {
 };
 const shallow: Picture = {
   entries: ["donor-energy-levels"], title: "A level just below the band", w: 360, h: 232, still: 0,
-  alt: "Left, the band gap of silicon to scale, with the donor level, a dashed line, so close below the upper band that the two touch. Right, the same place enlarged: levels n = 1, 2 and 3, 10 millielectronvolts and less below the band, beside an arrow for the thermal energy at room temperature, which is two and a half times as long.",
-  caption: "Left, the gap of silicon is drawn to scale, and the donor level all but touches the upper band. Right, the same place is enlarged about 30 times. The levels follow 1/n², as in hydrogen, but the lowest is only 10 meV deep. At room temperature the thermal energy k_B T is larger than that, so a donor easily loses its electron. The numbers use rough values for silicon: an effective mass of 0.1 electron masses and ε_r = 11.7.",
+  alt: "Left, the band gap of silicon to scale, with the donor level, a dashed line, so close below the upper band that the two touch. Right, the same place enlarged: levels n = 1, 2 and 3, 10 millielectronvolts and less below the band, beside an arrow for the thermal energy at room temperature, which is two and a half times as long. Far below them, a line marks the measured level of phosphorus, 46 millielectronvolts below the band.",
+  caption: "Left, the gap of silicon is drawn to scale, and the donor level all but touches the upper band. Right, the same place is enlarged about 25 times. The levels follow 1/n², as in hydrogen, but the lowest is only 10 meV deep. That uses rough values for silicon: an effective mass of 0.1 electron masses and ε_r = 11.7. The accepted value for a phosphorus atom, which rests on measurement, is 46 meV, so the simple model shows only that the level is shallow. Both are small beside the gap, and not far from the thermal energy k_B T at room temperature.",
+  sources: [{ ref: "smith-donors", where: "introduction and Table II, 45.59 meV for phosphorus in silicon" }],
   draw() {
-    const yc = 44, k = 140, K = 4.4, y = (N: number): number => yc - (DONOR.E1 * 1000 * K) / (N * N), x = 190;
+    const yc = 44, k = 140, K = 3.4, y = (N: number): number => yc - (DONOR.E1 * 1000 * K) / (N * N), x = 190;
     return box(44, yc - 26, 90, 26, "pp-water") + line(44, yc, 134, yc, "pp-thin") + box(44, yc + k * DOPING.gap, 90, 24, "pp-water") + line(44, yc + k * DOPING.gap, 134, yc + k * DOPING.gap, "pp-ground") + line(44, yc - DONOR.E1 * k, 134, yc - DONOR.E1 * k, "pp-b pp-dash") + text(38, yc + 5, sym("E", "c"), "end") + text(38, yc + k * DOPING.gap + 5, sym("E", "v"), "end") + span(90, yc + k * DOPING.gap, 90, yc, "") + text(98, 130, "1.12 eV", "start")
-      + line(134, yc, x, yc, "pp-thin pp-dots") + line(134, yc - DONOR.E1 * k, x, y(1), "pp-thin pp-dots") + box(x, yc - 26, 160, 26, "pp-water") + line(x, yc, 350, yc, "pp-ground") + [1, 2, 3].map((N) => line(x, y(N), x + 66, y(N), "pp-b pp-dash")).join("") + text(x + 72, y(1) + 5, `${sym("n")} = 1`, "start") + text(x + 72, y(2) + 9, `${sym("n")} = 2, 3`, "start") + small(x, y(1) + 18, "−10 meV", "start") + arrow(334, yc, 334, yc + DOPING.kT * 1000 * K, "pp-c") + text(326, yc + 104, kT, "end") + small(326, yc + 122, "26 meV", "end") + small(x + 80, yc - 9, "conduction band");
+      + line(134, yc, x, yc, "pp-thin pp-dots") + line(134, yc - DONOR.E1 * k, x, y(1), "pp-thin pp-dots") + box(x, yc - 26, 160, 26, "pp-water") + line(x, yc, 350, yc, "pp-ground") + [1, 2, 3].map((N) => line(x, y(N), x + 66, y(N), "pp-b pp-dash")).join("") + text(x + 72, y(1) + 5, `${sym("n")} = 1`, "start") + text(x + 72, y(2) + 9, `${sym("n")} = 2, 3`, "start") + small(x, y(1) + 18, "−10 meV", "start") + line(x, yc + DONOR.P * K, 350, yc + DONOR.P * K, "pp-a pp-dash") + small(x, yc + DONOR.P * K + 18, "phosphorus: −46 meV", "start") + arrow(334, yc, 334, yc + DOPING.kT * 1000 * K, "pp-c") + text(326, yc + 66, kT, "end") + small(326, yc + 84, "26 meV", "end") + small(x + 80, yc - 9, "conduction band");
   },
 };
 export const JUNCTION = { nA: 3, nD: 1, dp: 34, dn: 102, share: 0.25 }; // three times as many acceptors; share of V_D on the p side
