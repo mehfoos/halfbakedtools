@@ -1,5 +1,5 @@
 // The finder: one question at a time, with the answers given so far above it. The path is kept in the address (q=0.1.2).
-import { CALCULATORS, ENDINGS, TREE, calculatorText, type Option, type Question } from "./content.ts";
+import { CALCULATORS, ENDINGS, TREE, calculatorText, direct, type Option, type Question } from "./content.ts";
 import { calcHref, carrySkip } from "./links.ts";
 import { el } from "./charts.ts";
 
@@ -26,7 +26,7 @@ export function mountFinder(root: HTMLElement) {
   };
 
   // The other answers to the questions already answered, and where they lead. The first question is left out.
-  const others = (steps: Step[]) => steps.slice(1).flatMap(({ question, option }) => question.options.filter((o) => o !== option && o.to));
+  const others = (steps: Step[]) => steps.slice(1).flatMap(({ question, option }) => question.options.filter((o) => o !== option).map(direct).filter((o) => o.to));
 
   function result(steps: Step[], end: Option): HTMLElement {
     const id = end.to!, rest = others(steps);

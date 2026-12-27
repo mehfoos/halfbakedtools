@@ -8,6 +8,9 @@ Finds the probability calculation that fits a question, does it, and says what i
 - **Round 2 live from 27 Dec 2026.** Built, checked and independently reviewed; the review's findings are applied. The
   owner approved the rendered preview on 27 Dec 2026, 02:16 UTC, to go live once the reviewer's re-read was clean.
   The re-read asked for one rule to be made stricter (when two counts over time get no figure), which was done first.
+- After round 2: the finder also reaches the questions that work backwards in "Could it just be luck?", "How many in a
+  period" (two of them), "Drawing without putting back" and streaks (the review's finding F16).
+  Put live on 27 Dec 2026 while the owner slept, on their word to decide and go ahead; they have not yet seen the preview.
 - Round 2 adds: four calculators (dice totals, collecting a full set, how unusual a measurement is, two things that
   overlap); new questions in the others (between two figures; working backwards; a starting view from earlier
   experience; planning how many to check or how long to watch; two counts over time; a target other than 50% when the
@@ -27,9 +30,7 @@ Finds the probability calculation that fits a question, does it, and says what i
      convention; whether a starting view should stay "earlier results added to the flat start" or become a curve that
      averages exactly the rate typed (both in `DECISIONS.md`); that one source (BDA3) is an electronic edition "for
      non-commercial purposes only", which is read and cited but not copied.
-  4. Left for later rounds: finder routes to the questions that work backwards in "Could it just be luck?", "How many
-     in a period", "Drawing without putting back" and streaks (they are on each calculator's page); typing a chance as
-     "3 in 1,000"; naming what a "try" is; a rough estimate builder (adding
+  4. Left for later rounds: typing a chance as "3 in 1,000"; naming what a "try" is; a rough estimate builder (adding
      up guessed parts); combining measurements. The finder says the last two are not built.
 - The name, the address `what-are-the-odds` and the choice of calculators are Claude's proposals; the owner chose the
   section ("Science and engineering", for now) and asked for round 2's direction (flexible calculators, then more

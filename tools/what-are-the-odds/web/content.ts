@@ -16,6 +16,11 @@ export interface Option {
   extra?: string;
 }
 export interface Question { ask: string; options: Option[] }
+/** An answer whose next question only chooses between uses of one calculator counts as leading to that calculator. */
+export function direct(o: Option): Option {
+  const first = o.next?.options[0];
+  return first?.to && o.next!.options.every((x) => x.to === first.to) ? { label: o.label, to: first.to, state: first.state } : o;
+}
 
 const NEXT_PART = "This calculator's 'What to expect next' part answers your question.";
 const NOT_WHETHER = "This doesn't give the chance that it's true. It shows how often luck alone would do it.";
@@ -58,11 +63,23 @@ export const TREE: Question = {
             { label: "How good each try has to be", hint: "How reliable must each part be for all 20 to work?", to: "repeat", state: { name: "A part works", ask: "needed", n: 20, need: 20, target: "95%" } },
             { label: "How many to allow for", hint: "200 are invited: how many seats?", to: "repeat", state: { ask: "allow" } },
             { label: "A run of them in a row", hint: "Six losses in a row", to: "streak" },
+            { label: "How many tries until a run in a row is likely", hint: "How many coin tosses until six heads in a row is likely?", to: "streak", state: { ask: "tries" } },
           ] } },
-        { label: "The average number per day, month or year", hint: "About 2 power cuts a year", to: "count" },
+        { label: "The average number per day, month or year", hint: "About 2 power cuts a year", next: {
+          ask: "What are you asking about?",
+          options: [
+            { label: "It happening at least once, not at all, or a certain number of times", hint: "A year with no power cuts", to: "count" },
+            { label: "How many to allow for", hint: "How many power cuts should I be ready for this year?", to: "count", state: { ask: "allow" } },
+            { label: "How long until it's likely", hint: "How long until a power cut is likely?", to: "count", state: { ask: "long" } },
+          ] } },
         { label: "Several different things, each with its own chance", hint: "Five steps that all have to go right", to: "several" },
         { label: "Either of two things that can happen together", hint: "Rain, a late train, or both", to: "overlap" },
-        { label: "Things picked from a fixed pool and not put back", hint: "Cards, raffle tickets, a batch of parts", to: "draw" },
+        { label: "Things picked from a fixed pool and not put back", hint: "Cards, raffle tickets, a batch of parts", next: {
+          ask: "What are you asking about?",
+          options: [
+            { label: "What will be among the ones I pick", hint: "Are any of the 20 parts I check faulty?", to: "draw" },
+            { label: "How many I need to pick", hint: "How many parts must I check to be likely to find a faulty one?", to: "draw", state: { ask: "draws" } },
+          ] } },
         { label: "Dice", hint: "A total of 10 or more with three dice", to: "dice" },
         { label: "I'm collecting a whole set", hint: "How many packs until I have every sticker?", to: "set" },
         { label: "A coincidence: two things matching", hint: "Two people here share a birthday", to: "match" },
@@ -84,6 +101,7 @@ export const TREE: Question = {
         { label: "A busy or quiet spell", hint: "12 complaints in a month when 4 is usual", to: "count", state: { ask: "number", which: "least" },
           extra: "This shows how often a spell like that comes along at the usual rate. It doesn't give the chance that something has changed." },
         { label: "A measurement far from the usual", hint: "A bag that weighs 5 g less than the average", to: "unusual" },
+        { label: "Nothing yet: I want to know what count would be unusual", hint: "How many heads out of 10 would be surprising?", to: "luck", state: { ask: "rare" } },
       ] } },
     { label: "What should I do?", hint: "Is the extended warranty worth paying for?", to: "choice" },
     { label: "What does this figure mean?", hint: "A headline says it doubles the risk", next: {

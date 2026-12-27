@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { atLeastOnce, convertChance, fromOddsAgainst, normalBetween, normalInv, normalUpper, probAHigher, several, shared, streak } from "./calc.ts";
-import { CALCULATORS, ENDINGS, EXAMPLES, GROUPS, TRAPS, TREE, type Question } from "./content.ts";
+import { CALCULATORS, ENDINGS, EXAMPLES, GROUPS, TRAPS, TREE, direct, type Question } from "./content.ts";
 import { FIELDS } from "./fields.ts";
 import { withPatch } from "./state.ts";
 
@@ -37,6 +37,18 @@ test("every answer in the finder leads to a calculator, an ending or another que
   walk(TREE, 0);
   assert.deepEqual([...reached].sort(), [...IDS, ...Object.keys(ENDINGS)].sort());
   for (const e of Object.values(ENDINGS)) { assert.ok(e.heading && e.text); if (e.button) withPatch(FIELDS[e.button.to], e.button.state); }
+});
+
+test("the finder reaches the questions that work backwards", () => {
+  const asks = new Set<string>();
+  const collect = (q: Question) => { for (const o of q.options) { if (o.next) collect(o.next); else if (o.state?.ask) asks.add(`${o.to} ${o.state.ask}`); } };
+  collect(TREE);
+  for (const x of ["luck rare", "count allow", "count long", "draw draws", "streak tries", "repeat tries", "repeat needed", "repeat allow", "rate plan", "period plan"]) assert.ok(asks.has(x), x);
+});
+
+test("an answer that only leads to one calculator is listed as leading there", () => {
+  const known = TREE.options[2].next!.options, to = (start: string) => direct(known.find((o) => o.label.startsWith(start))!).to;
+  assert.equal(to("The average number"), "count"); assert.equal(to("Things picked"), "draw"); assert.equal(to("The chance each time"), undefined);
 });
 
 test("examples, groups and traps point at things that exist", () => {
