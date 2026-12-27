@@ -11,6 +11,10 @@ focuses on facts that are unlikely to change. It doesn't rate garments or brands
 
 | Date | Decision | Reason |
 |---|---|---|
+| 2026-12-27 | Acrylic isn't rated below nylon and polyester for the environment | Owner asked whether it is the worst. Muthu 2012 ranks it last; van der Velden 2014 ranks it among the best but uses acetonitrile as a stand-in; no shedding study found covers all three under one method |
+| 2026-12-27 | Concerns that aren't clear cut go in a folded note, for every fibre | Owner: mention them in a collapsible note rather than leave them out |
+| 2026-12-27 | Fibres that tie share one box, listed by name | A plain list made acrylic look better than nylon and polyester when they were level |
+| 2026-12-27 | The tool says it doesn't score overall environmental impact | "Not a plastic" and "Breaks down" could be read as a verdict |
 | 2026-12-27 | Measured figures separate fibres with equal points | Owner spotted polyester (1%) level with nylon and acrylic (7%) for water. A smallest gap stops near-equal figures being ranked |
 | 2026-12-27 | Five ratings instead of three, and "Must have" weighs 3 | Owner spotted wool level with polyester at keeping water out. Three steps hid that wool takes in 35% and polyester 1% |
 | 2026-12-27 | Ratings are tested against sources not used to set them (`web/checks.test.ts`) | Owner: the method should pass such a test by itself, without being told the answer. The previous ratings failed 12 of 65 |

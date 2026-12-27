@@ -29,7 +29,11 @@
 .fabric .fibres { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .fabric .fibre { background: #fff; border: 1px solid var(--line-soft); border-left: 5px solid var(--navy); border-radius: 3px; padding: 12px 14px; }
 .fabric section .fibre { border-left-color: var(--line); }
-.fabric .fibre h3 { margin: 0; font-size: 1.25rem; }
+.fabric :is(.fibre, .tie) :is(h3, h4) { margin: 0; font-size: 1.25rem; }
+.fabric .tie { border: 1px solid var(--navy); border-left-width: 5px; border-radius: 3px; padding: 12px 10px 10px; }
+.fabric .tie > .hint { margin-bottom: 8px; }
+.fabric .fibres + p { margin-top: 12px; }
+.fabric .tie .fibre { border-left-width: 1px; border-left-color: var(--line-soft); }
 .fabric .place { color: var(--accent); }
 .fabric .hint { margin: 2px 0 0; font-family: var(--sans); color: var(--muted); font-size: 0.92rem; }
 .fabric .reasons { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 5px 14px; font-family: var(--sans); line-height: 1.3; }

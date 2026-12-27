@@ -2,7 +2,7 @@
 // side by side. All wording about fibres comes from data.ts.
 import references from "../references.json";
 import { referencesFor, type ReferenceFile } from "@site/lib/references.ts";
-import { BLENDS, FIBRES, GROUPS, WATERPROOF, WISH_GROUPS, WORDS, measure, nameOf, type Cell, type FibreId, type Measure, type Remark } from "./data.ts";
+import { BLENDS, FIBRES, GROUPS, OVERALL, UNCLEAR, WATERPROOF, WISH_GROUPS, WORDS, measure, nameOf, type Cell, type FibreId, type Measure, type Remark } from "./data.ts";
 import { LEVELS, rank, type Level, type Ranked, type Reason } from "./rank.ts";
 import { emptyState, MAX_COMPARE, read, write, type State, type Tab } from "./state.ts";
 
@@ -107,19 +107,31 @@ const kind = (r: Reason["rating"]) => (r === null ? "none" : r > 0 ? "good" : r 
 // Being a plastic or from an animal is a fact, not a matter of degree.
 const badge = (r: Reason["rating"], yesNo = false) => `<span class="badge ${kind(r)}">${r === null ? "No data" : yesNo ? (r > 0 ? "Yes" : "No") : WORDS[r]}</span>`;
 
-function cardHtml(r: Ranked, place = ""): string {
+function cardHtml(r: Ranked, place = "", heading: "h3" | "h4" = "h3"): string {
   const known = r.reasons.filter((x) => x.rating !== null).length, all = r.reasons.length;
   const concern = measure("concerns").cells[r.fibre];
-  return `<li class="fibre"><h3>${place ? `<span class="place">${place}</span> ` : ""}${esc(nameOf(r.fibre))}</h3>
+  return `<li class="fibre"><${heading}>${place ? `<span class="place">${place}</span> ` : ""}${esc(nameOf(r.fibre))}</${heading}>
     ${known < all ? `<p class="hint">Based on ${known} of your ${all} choices. We have no data on the rest.</p>` : ""}
     <ul class="reasons">${r.reasons.map((x) => `<li>${badge(x.rating, x.wish.id === "plastic" || x.wish.id === "animal")} <span>${esc(x.wish.label)}</span></li>`).join("")}</ul>
     <details data-key="${r.fibre}"><summary>Why</summary><div class="details-body"><dl>${r.reasons.map((x) => {
       const cell = x.wish.cell(r.fibre);
       return `<dt>${esc(x.wish.label)}</dt><dd>${cell ? cellText(cell) : "No data found"}</dd>`;
-    }).join("")}${concern ? `<dt>Known concern (not part of the ranking)</dt><dd>${cellText(concern)}</dd>` : ""}</dl></div></details></li>`;
+    }).join("")}${concern ? `<dt>Known concerns (not part of the ranking)</dt><dd>${cellText(concern)}</dd>` : ""}<dt>Less clear cut (not part of the ranking)</dt><dd>${unclear(r.fibre)}</dd></dl></div></details></li>`;
 }
 const remarks = (list: Remark[]) => `<ul class="remarks">${list.map((r) => `<li>${esc(r.text)}${refs(r.refs)}</li>`).join("")}</ul>`;
+const unclear = (f: FibreId) => UNCLEAR[f].map((r) => esc(r.text) + refs(r.refs)).join(" ");
 const cellText = (c: Cell) => esc(c.text) + refs(c.refs);
+
+const overall = () => `<details class="rain" data-key="overall"><summary>Which fibre is best for the environment overall?</summary><div class="details-body">${remarks(OVERALL)}</div></details>`;
+
+/** Fibres that tie go in one box under one place, so that none of them looks ahead of the others. */
+function placesHtml(ranked: Ranked[]): string {
+  return [...new Set(ranked.map((r) => r.place))].map((place) => {
+    const tied = ranked.filter((r) => r.place === place);
+    if (tied.length === 1) return cardHtml(tied[0], `${place}.`);
+    return `<li class="tie"><h3><span class="place">Joint ${place}.</span> ${tied.length} fibres with the same score</h3><p class="hint">In alphabetical order</p><ul class="fibres">${tied.map((r) => cardHtml(r, "", "h4")).join("")}</ul></li>`;
+  }).join("");
+}
 
 function resultsHtml(s: State): string {
   const { ranked, unplaced, ruledOut } = rank(s.levels);
@@ -127,12 +139,15 @@ function resultsHtml(s: State): string {
   const rain = `<details class="rain" data-key="rain"><summary>Waterproof fabrics and Gore-Tex</summary><div class="details-body">${remarks(WATERPROOF)}</div></details>`;
   if (!chosen) return `<div class="answer"><h2>Suggestions</h2><p>Set one or more things that matter to you, and the fibres will appear here with the best match first.</p></div>${rain}`;
   const top = ranked.slice(0, MAX_COMPARE).map((r) => r.fibre);
+  // Three of a longer tie aren't "the first three".
+  const cut = ranked.length > MAX_COMPARE && ranked[MAX_COMPARE].place === ranked[MAX_COMPARE - 1].place;
   const part = (title: string, note: string, items: Ranked[]) => (items.length ? `<section><h2>${title}</h2><p class="small sans">${note}</p><ul class="fibres">${items.map((r) => cardHtml(r)).join("")}</ul></section>` : "");
   return `<div class="answer" aria-live="polite"><h2>Best match first</h2>
     ${s.levels.waterproof ? `<p class="small sans">No plain fibre keeps rain out, so also check how the garment is made.</p>` : ""}
     ${rain}
-    ${ranked.length ? `<ol class="fibres">${ranked.map((r) => cardHtml(r, `${r.joint ? "Joint " : ""}${r.place}.`)).join("")}</ol>` : "<p>No fibre fits, or there isn't enough data. Try changing a “Must have”.</p>"}
-    ${top.length > 1 ? `<p><button type="button" data-act="compare" data-fibres="${top.join(",")}">Compare the first ${top.length === 3 ? "three" : "two"}</button></p>` : ""}</div>
+    ${s.levels.plastic || s.levels.breakdown ? overall() : ""}
+    ${ranked.length ? `<ol class="fibres">${placesHtml(ranked)}</ol>` : "<p>No fibre fits, or there isn't enough data. Try changing a “Must have”.</p>"}
+    ${top.length > 1 ? `<p><button type="button" data-act="compare" data-fibres="${top.join(",")}">Compare ${cut ? `${top.map((f, i) => (i ? nameOf(f).toLowerCase() : nameOf(f))).join(", ").replace(/, ([^,]*)$/, " and $1")}` : `the first ${top.length === 3 ? "three" : "two"}`}</button></p>` : ""}</div>
     ${part("Not enough data to place", "We have data on less than half of what you chose, or none on a “Must have”.", unplaced)}
     ${part("Ruled out", "Rated Poor or Very poor on one of your “Must haves”.", ruledOut)}`;
 }
@@ -152,6 +167,7 @@ const tablesHtml = (fibres: FibreId[]) => GROUPS.map((g) => `<h2>${esc(g.title)}
 function measureHtml(m: Measure, fibres: FibreId[]): string {
   const value = (f: FibreId) => {
     const c = m.cells[f];
+    if (m.id === "concerns") return `${c ? cellText(c) : `<span class="na">Nothing clear cut found</span>`}<details class="unclear"><summary>Less clear cut</summary><div class="details-body">${remarks(UNCLEAR[f])}</div></details>`;
     if (!c) return `<span class="na">No data found</span>`;
     if (!m.bar) return cellText(c);
     return `<span class="bar"><span class="track"><i style="width:${(c.value! / m.bar.max) * 100}%"></i></span><b>${esc(c.text)}</b></span>`;
@@ -160,5 +176,5 @@ function measureHtml(m: Measure, fibres: FibreId[]): string {
   const once = m.bar ? refs(Object.values(m.cells)[0]!.refs) : "";
   const note = [m.note ? esc(m.note) : "", m.bar ? `Bars run from ${esc(m.bar.axis)}.` : ""].filter(Boolean).join(" ");
   return `<section class="measure"><div class="about"><h3>${esc(m.title)}</h3>${note || once ? `<p class="small sans">${note}${once}</p>` : ""}${(m.cloth ?? []).map((r) => `<p class="small sans">${esc(r.text)}${refs(r.refs)}</p>`).join("")}</div>
-    <dl class="${m.bar ? "bars" : "values"}">${fibres.map((f) => `<div><dt>${esc(nameOf(f))}</dt><dd>${value(f)}</dd></div>`).join("")}</dl></section>${m.id === "waterproof" ? `<section class="measure rain"><h3>Waterproof fabrics and Gore-Tex</h3>${remarks(WATERPROOF)}</section>` : ""}`;
+    <dl class="${m.bar ? "bars" : "values"}">${fibres.map((f) => `<div><dt>${esc(nameOf(f))}</dt><dd>${value(f)}</dd></div>`).join("")}</dl></section>${m.id === "waterproof" ? `<section class="measure rain"><h3>Waterproof fabrics and Gore-Tex</h3>${remarks(WATERPROOF)}</section>` : ""}${m.id === "concerns" ? overall() : ""}`;
 }

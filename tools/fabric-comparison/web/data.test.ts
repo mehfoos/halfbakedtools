@@ -1,13 +1,13 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { BLENDS, FIBRES, FIBRE_IDS, MEASURES, TENACITY, WATERPROOF, WISHES, measure, moistureRating, wetRating, wetShare, weightRating } from "./data.ts";
+import { BLENDS, FIBRES, FIBRE_IDS, MEASURES, OVERALL, TENACITY, UNCLEAR, WATERPROOF, WISHES, measure, moistureRating, wetRating, wetShare, weightRating } from "./data.ts";
 
 const refs = JSON.parse(readFileSync(new URL("../references.json", import.meta.url), "utf8")).sources as { id: string }[];
 const ids = refs.map((r) => r.id);
 
 test("every statement cites a known reference, and every reference is used", () => {
-  const used = [...MEASURES.flatMap((m) => Object.values(m.cells).flatMap((c) => c!.refs)), ...MEASURES.flatMap((m) => (m.cloth ?? []).flatMap((r) => r.refs)), ...WATERPROOF.flatMap((r) => r.refs), ...BLENDS.flatMap((b) => b.refs)];
+  const used = [...MEASURES.flatMap((m) => Object.values(m.cells).flatMap((c) => c!.refs)), ...MEASURES.flatMap((m) => (m.cloth ?? []).flatMap((r) => r.refs)), ...WATERPROOF.flatMap((r) => r.refs), ...[...Object.values(UNCLEAR).flat(), ...OVERALL, ...BLENDS].flatMap((b) => b.refs)];
   for (const r of used) assert.ok(ids.includes(r), `unknown reference ${r}`);
   for (const id of ids) assert.ok((used as string[]).includes(id), `${id} is never cited`);
   for (const m of MEASURES) for (const [f, c] of Object.entries(m.cells)) assert.ok(c!.text && c!.refs.length, `${m.id}, ${f}`);
@@ -18,7 +18,11 @@ test("references are in the order they are first cited on the Compare tab", () =
   const add = (list: readonly string[] = []) => { for (const r of list) if (!seen.includes(r)) seen.push(r); };
   for (const m of MEASURES) {
     for (const r of m.cloth ?? []) add(r.refs);
-    for (const f of FIBRE_IDS) add(m.cells[f]?.refs);
+    for (const f of FIBRE_IDS) {
+      add(m.cells[f]?.refs);
+      if (m.id === "concerns") for (const r of UNCLEAR[f]) add(r.refs);
+    }
+    if (m.id === "concerns") for (const r of OVERALL) add(r.refs);
     if (m.id === "waterproof") for (const r of WATERPROOF) add(r.refs);
   }
   for (const b of BLENDS) add(b.refs);

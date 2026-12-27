@@ -53,11 +53,11 @@ export function rank(levels: Levels): Ranking {
   const figures = chosen.filter((w) => FIGURES[w.id]).sort((a, b) => levels[b.id] - levels[a.id]).map((w) => w.id);
   const points = [...new Set(out.ranked.map((r) => r.points))].sort((a, b) => b - a);
   const groups = points.flatMap((p) => split(out.ranked.filter((r) => r.points === p), figures));
-  // What still ties shares a place, listed with the most data first, then by name.
+  // What still ties shares a place, listed by name.
   out.ranked = [];
   for (const g of groups) {
     const place = out.ranked.length + 1;
-    g.sort((a, b) => b.known - a.known || a.fibre.localeCompare(b.fibre));
+    g.sort((a, b) => a.fibre.localeCompare(b.fibre));
     out.ranked.push(...g.map((r) => ({ ...r, place, joint: g.length > 1 })));
   }
   return out;

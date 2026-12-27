@@ -34,7 +34,8 @@ const breakdown = measure("breakdown").cells;
     <li><strong>Skin:</strong> a UK eczema charity and a dermatology site <Fragment set:html={cite("eczema-uk", "dermnet")} />, plus a review of studies on wool <Fragment set:html={cite("zallmann-2017")} />.</li>
     <li><strong>Body odour:</strong> a 2023 review that reports a 2007 wear trial of cotton, wool and polyester <Fragment set:html={cite("chang-2023")} />, a 2018 trial of nylon and polyester <Fragment set:html={cite("abdulbari-2018")} />, and for viscose a 2024 lab test with artificial sweat <Fragment set:html={cite("mcqueen-2024")} />.</li>
     <li><strong>Breaking down:</strong> two soil tests <Fragment set:html={cite("sular-2019", "skilbeck-2025")} /> <Fragment set:html={cite("arshad-2014")} /> and a compost test paid for by Australia's wool industry <Fragment set:html={cite("collie-2024")} />.</li>
-    <li><strong>Known concerns:</strong> the US Department of Labor's 2026 list <Fragment set:html={cite("dol-2026")} />, the Australian Veterinary Association <Fragment set:html={cite("ava-2026")} />, a US health agency <Fragment set:html={cite("atsdr-2025")} /> and the European Environment Agency <Fragment set:html={cite("eea-2021")} />. The US list names a country when there is “reason to believe” the problem exists there. It doesn't mean every farm or factory.</li>
+    <li><strong>Known concerns:</strong> the US Department of Labor's 2026 list <Fragment set:html={cite("dol-2026")} />, the Australian Veterinary Association <Fragment set:html={cite("ava-2026")} />, a US health agency <Fragment set:html={cite("atsdr-2025")} /> the European Environment Agency <Fragment set:html={cite("eea-2021")} />, a UN manual on silk <Fragment set:html={cite("fao-1999")} /> and the World Health Organization's cancer agency <Fragment set:html={cite("iarc-2024")} />. The US list names a country when there is “reason to believe” the problem exists there. It doesn't mean every farm or factory.</li>
+    <li><strong>Less clear cut:</strong> environmental and ethical concerns where the evidence is mixed, incomplete or depends on the maker. We looked for these for all nine fibres and picked out what seemed most important, so it isn't a full list. None of it is rated.</li>
     <li><strong>Keeping water out:</strong> two papers by Australia's national science agency, one with how much moisture each fibre takes in and how well its surface sheds water <Fragment set:html={cite("naylor-csiro")} />, the other with how much it swells <Fragment set:html={cite("cookson-csiro")} />, and a 2026 test of wet knits <Fragment set:html={cite("abdolmaleki-2026")} />. The notes on waterproof fabrics come from a 1987 guide to finishes <Fragment set:html={cite("idaho-1987")} />, a review of membranes <Fragment set:html={cite("chang-2023b")} />, an outdoor shop <Fragment set:html={cite("rei-rainwear")} />, the maker of Gore-Tex <Fragment set:html={cite("gore-2026")} /> and the European Environment Agency <Fragment set:html={cite("eea-pfas-2024")} />.</li>
     <li><strong>Warmth and breathability:</strong> two lab studies of knits <Fragment set:html={cite("cubric-2022", "momotaz-2025")} />, the guide <Fragment set:html={cite("nbs-1970")} />, a university fact sheet <Fragment set:html={cite("uga-fibers")} /> and the eczema charity <Fragment set:html={cite("eczema-uk")} />. That thickness matters most comes from a 1948 army report <Fragment set:html={cite("army-1948")} />.</li>
     <li><strong>Weight:</strong> density, from a table in a 2020 paper that takes it from a textbook <Fragment set:html={cite("prata-2020")} />.</li>
@@ -70,7 +71,7 @@ const breakdown = measure("breakdown").cells;
     <li>Very good is +2, Good +1, Mixed 0, Poor −1 and Very poor −2. Each is multiplied by how much it matters: 1 for “Nice to have”, 2 for “Important”, 3 for “Must have”.</li>
     <li>A fibre rated Poor or Very poor on a “Must have” is ruled out.</li>
     <li>A fibre with no data on a “Must have”, or on more than half of the total weight, isn't placed. It goes in a list of its own.</li>
-    <li>The rest are ordered by points. If fibres have equal points and one source measured them all for something you chose, the figure decides, starting with what matters most to you. This covers water taken in (a gap of 3 percentage points or more), moisture (2 or more) and creasing (5 or more). What still ties shares a place, with the most data listed first, then by name.</li>
+    <li>The rest are ordered by points. If fibres have equal points and one source measured them all for something you chose, the figure decides, starting with what matters most to you. This covers water taken in (a gap of 3 percentage points or more), moisture (2 or more) and creasing (5 or more). What still ties shares a place, and those fibres are shown together, listed by name.</li>
     <li>Missing data adds no points and takes none away, so in the order it has the same effect as Mixed.</li>
   </ol>
   <p>This rule is our own. It's a simple way to sort, not a scientific score.</p>
@@ -81,7 +82,7 @@ const breakdown = measure("breakdown").cells;
     <li>Where we found no source, the tool says “No data found”. It never fills a gap from a similar fibre and never counts it as Poor.</li>
     <li>Viscose on skin is about bamboo viscose, because that is what the charity describes.</li>
     <li>The wool odour, skin and compost sources describe wool in general or merino, not every breed.</li>
-    <li><strong>Left out because they depend heavily on where and how it is made:</strong> carbon footprint, water use, how much fibre each sheds, and how many years a garment lasts.</li>
+    <li><strong>Overall environmental impact isn't scored.</strong> “Not a plastic” and “Breaks down” are only two parts of it. Carbon footprint, water use, shedding and how many years a garment lasts are left out of the ranking, because they depend heavily on where and how it is made, and studies disagree. For example, one study put acrylic last of the fibres it scored <Fragment set:html={cite("muthu-2012")} />. Another put it among the best, using figures for acetonitrile, a different chemical, in place of acrylonitrile <Fragment set:html={cite("velden-2014")} />. We found no study good enough to put acrylic, nylon and polyester in order.</li>
     <li>In the warmth tests the knits differed in thickness, so small differences between fibres mean little. The viscose tested was modal and bamboo viscose, not the ordinary kind.</li>
     <li><strong>Recycling</strong> isn't covered. What happens depends on where you live, and it changes.</li>
     <li>Modal, hemp, bamboo linen and elastane aren't separate choices.</li>
@@ -90,7 +91,7 @@ const breakdown = measure("breakdown").cells;
   <h2>What has been checked</h2>
   <p>On 26 and 27 December 2026 Claude, an AI, read the sources and compared each statement with them. The log is in the tool's <a href="https://github.com/mehfoos/halfbakedtools/blob/main/tools/fabric-comparison/VERIFICATION.md">verification file</a>.</p>
   <p>We also test the ratings against sources we didn't use to set them: 58 statements such as “polyester takes in less water than wool”, and eight tests of the order, such as what comes first for a rain jacket. An earlier draft failed 12 of the first 65, which led to a rework on 27 December 2026. All 66 now pass. They cover 11 of the {WISHES.length} wishes. We found no spare source for sensitive skin, odour or breaking down, and whether a fibre is plastic or comes from an animal needs no such test.</p>
-  <Caveat kind="unverified">One source, the 1948 army report, was read only through an automated page reader, because its site was down. In some long sources, such as Gore's report, only the parts used here were read. For wool on skin and nylon odour, only the abstracts were read. No textile expert has reviewed this tool.</Caveat>
+  <Caveat kind="unverified">One source, the 1948 army report, was read only through an automated page reader, because its site was down. In some long sources, such as Gore's report, only the parts used here were read. For wool on skin, nylon odour, insect pain, the 2012 ranking of fibres and shedding by acrylic, only the abstracts were read. Most sources for the environmental and ethical concerns added on 27 December were read through an automated reader. No textile expert has reviewed this tool.</Caveat>
 
   <h2>Limitations</h2>
   <ul class="prose">
@@ -102,6 +103,6 @@ const breakdown = measure("breakdown").cells;
   </ul>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>27 December 2026:</strong> first version.</li></ul>
+  <ul class="prose small"><li><strong>27 December 2026:</strong> concerns checked again for every fibre, with notes where the evidence isn't clear cut. Fibres that tie are shown together. No rating changed.</li><li><strong>27 December 2026:</strong> first version.</li></ul>
   </div>
 </ToolLayout>

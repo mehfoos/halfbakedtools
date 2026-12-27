@@ -546,6 +546,40 @@
       ]
     },
     {
+      "id": "transformers-2021",
+      "pre": "M. Lanfranchi and E. L. Cline,",
+      "title": "Cotton: A Case Study in Misinformation",
+      "style": "italic",
+      "post": "Transformers Foundation, 2021, p. 63.",
+      "url": "https://TrustUsCotton.org/wp-content/uploads/2021/10/CottonPaper_071021_TransformersFoundation_-2-3.pdf",
+      "licence": "Copyright the publisher; facts restated in our own words",
+      "usedFor": "Irrigation water for cotton by country",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "transformers_cotton-misinformation-2021.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "akin-2013",
+      "pre": "D. E. Akin,",
+      "title": "Linen most useful: Perspectives on structure, chemistry, and enzymes for retting flax",
+      "style": "quoted",
+      "post": "<i>ISRN Biotechnology</i>, vol. 2013, Art. no. 186534, 2013, doi: 10.5402/2013/186534.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4403609/",
+      "licence": "CC BY 3.0",
+      "usedFor": "Pollution from retting flax in water",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "akin2013_retting-flax.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "ava-2026",
       "pre": "Australian Veterinary Association,",
       "title": "Mulesing",
@@ -563,6 +597,57 @@
       ]
     },
     {
+      "id": "wiedemann-2015",
+      "pre": "S. Wiedemann, S. Ledgard, B. Henry, M.-J. Yan, N. Mao, and S. J. Russell,",
+      "title": "Application of life cycle assessment to sheep production systems: Investigating co-production of wool and meat using case studies from major global producers",
+      "style": "quoted",
+      "post": "<i>Int. J. Life Cycle Assess.</i>, vol. 20, no. 4, pp. 463–476, 2015, doi: 10.1007/s11367-015-0849-z.",
+      "url": "https://eprints.whiterose.ac.uk/id/eprint/83457/",
+      "licence": "CC BY",
+      "usedFor": "Greenhouse gas from wool by two methods",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "wiedemann2015_wool-meat-lca.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fao-1999",
+      "pre": "Y.-W. Lee,",
+      "title": "Silk Reeling and Testing Manual",
+      "style": "italic",
+      "post": "FAO Agricultural Services Bulletin 136, 1999, sec. 4.",
+      "url": "https://www.fao.org/4/x2099e/x2099e05.htm",
+      "licence": "Copyright FAO; facts restated in our own words",
+      "usedFor": "How silk pupae are killed",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "fao_silk-reeling-manual-ch4.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "gibbons-2022",
+      "pre": "M. Gibbons, A. Crump, M. Barrett, S. Sarlak, J. Birch, and L. Chittka,",
+      "title": "Can insects feel pain? A review of the neural and behavioural evidence",
+      "style": "quoted",
+      "post": "in <i>Advances in Insect Physiology</i>, 2022, pp. 155–229, doi: 10.1016/bs.aiip.2022.10.001. Abstract.",
+      "url": "https://researchonline.lse.ac.uk/id/eprint/117533",
+      "licence": "Copyright the publisher; facts restated in our own words",
+      "usedFor": "Whether insects feel pain",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "gibbons2022_insect-pain-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "atsdr-2025",
       "pre": "Agency for Toxic Substances and Disease Registry,",
       "title": "ToxGuide for carbon disulfide",
@@ -576,6 +661,210 @@
         {
           "file": "atsdr_toxguide-carbon-disulfide.pdf",
           "sha256": "d48e3b9bae90df5b73bf69c59019e7f269ece31c1458c4d8cdb9296730fa4ff4"
+        }
+      ]
+    },
+    {
+      "id": "canopy-2026",
+      "pre": "Canopy,",
+      "title": "CanopyStyle",
+      "style": "italic",
+      "post": "Accessed Dec. 27, 2026.",
+      "url": "https://canopyplanet.org/campaigns/canopystyle/",
+      "licence": "Copyright the publisher; facts restated in our own words",
+      "usedFor": "Trees cut for viscose, lyocell and similar",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "canopy_canopystyle.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "rcf-2026",
+      "pre": "S. L. Fields, N. Mao, and M. E. Ries,",
+      "title": "Towards sustainable regenerated cellulose fibres: A review of conventional spinning technologies and advancing ionic liquid–DMSO solvent systems",
+      "style": "quoted",
+      "post": "<i>Materials</i>, vol. 19, no. 20, Art. no. 4425, 2026, doi: 10.3390/ma19204425.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13707120/",
+      "licence": "CC BY",
+      "usedFor": "Reuse of lyocell's solvent",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "materials2026_regenerated-cellulose-review.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "vassilenko-2021",
+      "pre": "E. Vassilenko <i>et al.</i>,",
+      "title": "Domestic laundry and microfiber pollution: Exploring fiber shedding from consumer apparel textiles",
+      "style": "quoted",
+      "post": "<i>PLoS ONE</i>, vol. 16, no. 7, Art. no. e0250346, 2021.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8270180/",
+      "licence": "CC BY 4.0",
+      "usedFor": "Shedding by polyester, nylon, cotton and wool",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "vassilenko2021_fiber-shedding.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "wu-2026",
+      "pre": "Y. Wu <i>et al.</i>,",
+      "title": "Cost-effective abatement of industrial sources of nitrous oxide with methane for urgent climate mitigation",
+      "style": "quoted",
+      "post": "<i>Nature Communications</i>, vol. 17, Art. no. 9036, 2026, doi: 10.1038/s41467-026-75982-x.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13507226/",
+      "licence": "CC BY-NC-ND 4.0",
+      "usedFor": "Nitrous oxide from nylon's ingredients",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "wu2026_nitrous-oxide-abatement.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "liang-2024",
+      "pre": "M. Liang <i>et al.</i>,",
+      "title": "Four decades of full-scale nitrous oxide emission inventory in China",
+      "style": "quoted",
+      "post": "<i>National Science Review</i>, vol. 11, no. 3, Art. no. nwad285, 2024, doi: 10.1093/nsr/nwad285.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10939392/",
+      "licence": "CC BY 4.0",
+      "usedFor": "How much nitrous oxide equipment removes, and doubts over its use",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "liang2024_n2o-inventory-china.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iarc-2024",
+      "pre": "International Agency for Research on Cancer,",
+      "title": "IARC Monographs evaluate the carcinogenicity of talc and acrylonitrile",
+      "style": "italic",
+      "post": "Press release 352, Jul. 2024.",
+      "url": "https://www.iarc.who.int/wp-content/uploads/2024/07/pr352_E.pdf",
+      "licence": "Copyright IARC/WHO; facts restated in our own words",
+      "usedFor": "Acrylonitrile and cancer",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "iarc_pr352-acrylonitrile.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "muthu-2012",
+      "pre": "S. S. Muthu, Y. Li, J. Y. Hu, and P. Y. Mok,",
+      "title": "Quantification of environmental impact and ecological sustainability for textile fibres",
+      "style": "quoted",
+      "post": "<i>Ecological Indicators</i>, vol. 13, no. 1, pp. 66–74, 2012, doi: 10.1016/j.ecolind.2011.05.008. Abstract.",
+      "url": "https://agris.fao.org/search/en/records/65dff1e64c5aef494fe70518",
+      "licence": "Copyright the publisher; facts restated in our own words",
+      "usedFor": "Acrylic ranked last",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "muthu2012_fibre-sustainability-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "velden-2014",
+      "pre": "N. M. van der Velden, M. K. Patel, and J. G. Vogtländer,",
+      "title": "LCA benchmarking study on textiles made of cotton, polyester, nylon, acryl, or elastane",
+      "style": "quoted",
+      "post": "<i>Int. J. Life Cycle Assess.</i>, vol. 19, no. 2, pp. 331–356, 2014, doi: 10.1007/s11367-013-0626-9.",
+      "url": "https://scispace.com/pdf/lca-benchmarking-study-on-textiles-made-of-cotton-polyester-yzhd1qry1o.pdf",
+      "licence": "Copyright the publisher; facts restated in our own words",
+      "usedFor": "Acrylic among the best, and the stand-in figures used",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "vandervelden2014_lca-textiles.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "napper-2016",
+      "pre": "I. E. Napper and R. C. Thompson,",
+      "title": "Release of synthetic microplastic plastic fibres from domestic washing machines: Effects of fabric type and washing conditions",
+      "style": "quoted",
+      "post": "<i>Marine Pollution Bulletin</i>, vol. 112, no. 1–2, pp. 39–45, 2016, doi: 10.1016/j.marpolbul.2016.09.025. Abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27686821/",
+      "licence": "Copyright the publisher; facts restated in our own words",
+      "usedFor": "Fibres shed by acrylic",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "napper2016_washing-fibres-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "hazlehurst-2023",
+      "pre": "A. Hazlehurst, L. Tiffin, M. Sumner, and M. Taylor,",
+      "title": "Quantification of microfibre release from textiles during domestic laundering",
+      "style": "quoted",
+      "post": "<i>Environ. Sci. Pollut. Res.</i>, vol. 30, no. 15, pp. 43932–43949, 2023.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10076413/",
+      "licence": "CC BY 4.0",
+      "usedFor": "Shedding studies are hard to compare",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "hazlehurst2023_microfibre-release.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fonseca-2023",
+      "pre": "A. Fonseca, E. Ramalho, A. Gouveia, R. Henriques, F. Figueiredo, and J. Nunes,",
+      "title": "Systematic insights into a textile industry: Reviewing life cycle assessment and eco-design",
+      "style": "quoted",
+      "post": "<i>Sustainability</i>, vol. 15, no. 21, Art. no. 15267, 2023, doi: 10.3390/su152115267.",
+      "url": "https://www.mdpi.com/2071-1050/15/21/15267",
+      "licence": "CC BY",
+      "usedFor": "Average greenhouse gas by fibre",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "fonseca2023_lca-review.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "wiedemann-2020",
+      "pre": "S. G. Wiedemann <i>et al.</i>,",
+      "title": "Environmental impacts associated with the production, use, and end-of-life of a woollen garment",
+      "style": "quoted",
+      "post": "<i>Int. J. Life Cycle Assess.</i>, vol. 25, pp. 1486–1499, 2020, doi: 10.1007/s11367-020-01766-0.",
+      "url": "https://link.springer.com/article/10.1007/s11367-020-01766-0",
+      "licence": "CC BY 4.0",
+      "usedFor": "Number of wears matters most",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "wiedemann2020_woollen-garment.pdf",
+          "pending": true
         }
       ]
     }

@@ -330,15 +330,15 @@ export const GROUPS: { title: string; measures: Measure[] }[] = [
       },
       {
         id: "concerns", title: "Known concerns",
-        note: "Not a score, and never part of the ranking. No entry means we haven't found one, not that there is none.",
+        note: "Environmental and ethical. Not a score, and never part of the ranking.",
         cells: {
           cotton: c("The US government has reason to believe child or forced labour is used to grow cotton in 15 countries", "dol-2026"),
           wool: c("Mulesing: cutting skin from lambs to prevent flystrike. In 2026 only about a quarter of the wool auctioned in Australia came from sheep that hadn't had it", "ava-2026"),
-          silk: c("The US government has reason to believe there is forced labour behind silk cocoons in Uzbekistan, and child labour behind silk thread and fabric in India", "dol-2026"),
+          silk: c("The US government has reason to believe there is forced labour behind silk cocoons in Uzbekistan, and child labour behind silk thread and fabric in India. Pupae are normally killed in their cocoons, by steam, sun or hot air", ["dol-2026", "fao-1999"]),
           viscose: c("Usually made with carbon disulfide, which has harmed workers' nerves and is linked to heart disease in them", "atsdr-2025"),
           polyester: c("Made from fossil fuels, and can release microplastics", "eea-2021"),
           nylon: c("Made from fossil fuels, and can release microplastics", "eea-2021"),
-          acrylic: c("Made from fossil fuels, and can release microplastics", "eea-2021"),
+          acrylic: c("Made from fossil fuels, and can release microplastics. Its main ingredient, acrylonitrile, causes cancer. The evidence is from workers who make or use it, not from wearing acrylic", ["eea-2021", "iarc-2024"]),
         },
       },
     ],
@@ -385,6 +385,33 @@ export const WATERPROOF: Remark[] = [
   { text: "Gore-Tex isn't a fibre. It's a very thin plastic sheet, called a membrane, bonded to a fabric such as polyester. Its pores are too small for raindrops but let sweat vapour out. Other brands make similar ones.", refs: ["rei-rainwear", "chang-2023b", "gore-2026"] },
   { text: "The outside is usually treated as well, so that water beads and rolls off. That finish wears off, and a soaked outer layer breathes less.", refs: ["rei-rainwear"] },
   { text: "Many of these have used PFAS, chemicals that stay in the environment for a very long time. Most clothing, outdoor clothing included, can be made without them, so look for “PFAS-free”. The best waterproof membranes are the exception: in 2024 the European Environment Agency found the evidence for replacements lacking or inconclusive. This is changing: Gore says it has removed those “of environmental concern” from most of what it sells to the public.", refs: ["eea-pfas-2024", "gore-2026"] },
+];
+
+/** Concerns where the evidence is mixed, incomplete or depends on the maker. Folded away under "Known concerns", never
+ *  rated. */
+export const UNCLEAR: Record<FibreId, Remark[]> = {
+  cotton: [{ text: "Cotton is known for needing a lot of water, but it depends on where it grows. A denim industry report gives 17 litres of irrigation water per kilogram in Brazil and 13,696 in Turkmenistan.", refs: ["transformers-2021"] }],
+  linen: [{ text: "Flax is left to rot a little to free its fibres. Doing this in water caused pollution and a stench. Most is now done in the field instead, though a 2013 review said China may still use tanks.", refs: ["akin-2013"] }],
+  wool: [{ text: "Sheep give off methane, a strong greenhouse gas. How much to blame on wool, and not on meat, is a choice: one study of four farms got 10 to 12 kg of CO₂ equivalent per kg of wool one way, and 24 to 38 another.", refs: ["wiedemann-2015"] }],
+  silk: [{ text: "It isn't settled whether insects feel pain. A 2022 review found substantial evidence for it in moth and butterfly caterpillars at their last stage. Silkworms are killed at the next stage, as pupae.", refs: ["gibbons-2022"] }],
+  viscose: [{ text: "Canopy, a campaign group, says more than 300 million trees a year are cut for fabrics such as viscose and lyocell, many from vital forests. We haven't found an independent count.", refs: ["canopy-2026"] }],
+  lyocell: [
+    { text: "Canopy, a campaign group, says more than 300 million trees a year are cut for fabrics such as viscose and lyocell, many from vital forests. We haven't found an independent count.", refs: ["canopy-2026"] },
+    { text: "Lyocell avoids viscose's carbon disulfide, and more than 99% of its solvent can be reused.", refs: ["rcf-2026"] },
+  ],
+  polyester: [{ text: "How much it sheds in the wash depends on the cloth. In one test, polyester, mostly fleece and jersey, shed six times as much as woven nylon. Cotton and wool shed about as much as the polyester, but those aren't plastic.", refs: ["vassilenko-2021"] }],
+  nylon: [{ text: "Making nylon's ingredients gives off nitrous oxide, a strong greenhouse gas. Equipment can remove 80 to 98% of it, but a 2024 study couldn't tell whether the two factories in China known to have fitted it still use it.", refs: ["wu-2026", "liang-2024"] }],
+  acrylic: [
+    { text: "Acrylic is often called the worst synthetic, but studies disagree. One from 2012 put it last of the fibres it scored. One from 2014 put it among the best, but used figures for a different chemical in place of acrylonitrile.", refs: ["muthu-2012", "velden-2014"] },
+    { text: "One test estimated over 700,000 fibres from a 6 kg wash of acrylic. It didn't test nylon, and results from different studies are hard to compare.", refs: ["napper-2016", "hazlehurst-2023"] },
+  ],
+};
+
+/** Shown with the environmental wishes and on the Compare tab, because the ranking could be read as an overall verdict. */
+export const OVERALL: Remark[] = [
+  { text: "This tool doesn't score that. “Not a plastic” and “Breaks down in soil or compost” are only two parts of it.", refs: [] },
+  { text: "Studies that add everything up disagree, because they count different things in different ways. A 2023 review found that making silk and wool caused the most greenhouse gas per kilogram, and flax (linen) and jute the least, but said the figures are uncertain to compare.", refs: ["fonseca-2023"] },
+  { text: "Wearing a garment for longer can matter more than the fibre it's made of. For a wool jumper, the number of wears made the biggest difference. That study was paid for by Australia's wool industry.", refs: ["wiedemann-2020"] },
 ];
 
 export const BLENDS: Remark[] = [

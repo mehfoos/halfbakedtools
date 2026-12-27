@@ -12,7 +12,7 @@ test("nothing chosen gives nothing", () => {
 
 test("the worked example on the methods page", () => {
   const r = rank({ skin: 1, odour: 2, washing: 3 });
-  assert.deepEqual(names(r.ranked), ["cotton", "linen", "acrylic", "nylon", "polyester", "lyocell"]);
+  assert.deepEqual(names(r.ranked), ["cotton", "linen", "acrylic", "lyocell", "nylon", "polyester"]);
   assert.deepEqual(r.ranked.map((x) => [x.points, x.place, x.joint]), [[7, 1, true], [7, 1, true], [3, 3, false], [1, 4, true], [1, 4, true], [1, 4, true]]);
   assert.deepEqual(names(r.ruledOut), ["wool", "silk", "viscose"]);
   assert.deepEqual(names(r.unplaced), []);
@@ -49,7 +49,7 @@ test("a measured figure separates equal points, if every fibre in the tie has on
 test("equal points share a place unless a figure separates them", () => {
   const r = rank({ skin: 1, plastic: 1, fire: 1 });
   for (const x of r.ranked) assert.equal(x.place, 1 + r.ranked.filter((y) => y.points > x.points).length);
-  assert.ok(r.ranked.every((x, i, a) => !i || a[i - 1].points > x.points || (a[i - 1].points === x.points && a[i - 1].known >= x.known)));
+  assert.ok(r.ranked.every((x, i, a) => !i || a[i - 1].points > x.points || (a[i - 1].points === x.points && a[i - 1].fibre < x.fibre)));
 });
 
 test("choices survive the address, and nonsense is ignored", () => {

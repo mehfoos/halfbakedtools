@@ -62,7 +62,7 @@ test("a compostable, plastic-free cloth: no synthetic is placed", () => {
 test("fibres that tie are listed by name, so the list doesn't hint at an order", () => {
   for (const w of WISHES) {
     const { ranked } = rank({ [w.id]: 2 });
-    for (let i = 1; i < ranked.length; i++) if (ranked[i].place === ranked[i - 1].place && ranked[i].known === ranked[i - 1].known) assert.ok(ranked[i - 1].fibre < ranked[i].fibre, `${w.id}: ${ranked[i - 1].fibre}, ${ranked[i].fibre}`);
+    for (let i = 1; i < ranked.length; i++) if (ranked[i].place === ranked[i - 1].place) assert.ok(ranked[i - 1].fibre < ranked[i].fibre, `${w.id}: ${ranked[i - 1].fibre}, ${ranked[i].fibre}`);
   }
   assert.equal(FIBRE_IDS.length, 9);
 });
