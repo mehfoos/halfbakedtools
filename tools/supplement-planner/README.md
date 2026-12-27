@@ -6,7 +6,7 @@ kept apart or not, which forms are better, food, amounts and warnings, and lists
 ## Status and next steps
 
 - **Status:** first version live 26 December 2026. All 105 pairs searched for, and the headline reworded, on 27 December 2026.
-- **Owner's copies:** 107 saved (26 December 2026); 46 abstracts added on 27 December are pending until `references.json` has their checksums. The six from PubMed Central are saved web pages; pictures that
+- **Owner's copies:** 107 saved on 26 December 2026 and 46 abstracts on 27 December, so none is pending. The six from PubMed Central are saved web pages; pictures that
   couldn't be embedded stay as links to the live site.
 - **Later round:** full papers for the studies read only as abstracts (list in `VERIFICATION.md`), more supplements (iodine, biotin, potassium, probiotics), doses.
 

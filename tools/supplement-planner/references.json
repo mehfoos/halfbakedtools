@@ -1833,7 +1833,7 @@
       "ownerCopy": [
         {
           "file": "sasaki2000_a-c-levels-abstract.html",
-          "pending": true
+          "sha256": "231277f667524dd92d00d8d915ef18e252e22463179deff592c725cab41c6b52"
         }
       ]
     },
@@ -1850,7 +1850,7 @@
       "ownerCopy": [
         {
           "file": "cortereal2017_a-calcium-abstract.html",
-          "pending": true
+          "sha256": "facb9387f188a4fe41cd4d977c20254219d76974cf4bced16c442754b375fa9e"
         }
       ]
     },
@@ -1867,7 +1867,7 @@
       "ownerCopy": [
         {
           "file": "rahman2002_a-zinc-children-abstract.html",
-          "pending": true
+          "sha256": "35dfbd6f126ea2e42c07346a64afd4924f154c4856509af29672008248b09be4"
         }
       ]
     },
@@ -1884,7 +1884,7 @@
       "ownerCopy": [
         {
           "file": "christian1998_a-zinc-review-abstract.html",
-          "pending": true
+          "sha256": "3fa4b189028af06c6b79ef8db6224e2e572ae05f6e4a9119cf6db4b91971a98f"
         }
       ]
     },
@@ -1901,7 +1901,7 @@
       "ownerCopy": [
         {
           "file": "lindschinger2020_b-complex-abstract.html",
-          "pending": true
+          "sha256": "cd2f2df802983c834a54b3922bc2810023f2cad9d4a68b8afcd2369e162ed202"
         }
       ]
     },
@@ -1918,7 +1918,7 @@
       "ownerCopy": [
         {
           "file": "jacob1987_b6-c-abstract.html",
-          "pending": true
+          "sha256": "3e3d65082eecc6b197103aadf82752309ab773b23c2aeed48fb23c25fba77eb7"
         }
       ]
     },
@@ -1935,7 +1935,7 @@
       "ownerCopy": [
         {
           "file": "pouteau2018_b6-magnesium-abstract.html",
-          "pending": true
+          "sha256": "d7df89f277316621eaf14053912e92bd6dca7194f72640eaf86163caec838503"
         }
       ]
     },
@@ -1952,7 +1952,7 @@
       "ownerCopy": [
         {
           "file": "galan2010_b-omega3-abstract.html",
-          "pending": true
+          "sha256": "c4c27ec62c026909aa8abecd999dcbe6aac1ac07abd984225db6a3a56451c069"
         }
       ]
     },
@@ -1969,7 +1969,7 @@
       "ownerCopy": [
         {
           "file": "kraussetschmann2007_folate-omega3-abstract.html",
-          "pending": true
+          "sha256": "ed3e5f2f66161d5d03c59c17e33c3f0bb6337012426bc7bd97c3903097a54f6a"
         }
       ]
     },
@@ -1986,7 +1986,7 @@
       "ownerCopy": [
         {
           "file": "muralidharan2024_b12-calcium-abstract.html",
-          "pending": true
+          "sha256": "00a54c0724a71116f84fa2da03db5dc083cc906c0ff4b55ccf0984ecbde8113c"
         }
       ]
     },
@@ -2003,7 +2003,7 @@
       "ownerCopy": [
         {
           "file": "vazquezlorente2022_b12-zinc-women-abstract.html",
-          "pending": true
+          "sha256": "8eb35a5d0b75d71bd7437cfa3b7e72bea5551c22a2d3ac225e08795cdf59680a"
         }
       ]
     },
@@ -2020,7 +2020,7 @@
       "ownerCopy": [
         {
           "file": "ozkarakaya2021_b12-zinc-children-abstract.html",
-          "pending": true
+          "sha256": "365b33d225a54347e74fdea43523e427c760e5ebff1a6c9df7d789285425733e"
         }
       ]
     },
@@ -2037,7 +2037,7 @@
       "ownerCopy": [
         {
           "file": "hamilton2000_c-e-levels-abstract.html",
-          "pending": true
+          "sha256": "58338dfd936ffb7d6ea7934c18f4b49e08a08feaf8ec00623a208732107e5afb"
         }
       ]
     },
@@ -2054,7 +2054,7 @@
       "ownerCopy": [
         {
           "file": "ashor2015_c-e-vessels-abstract.html",
-          "pending": true
+          "sha256": "c538acd4917a6fe15b7ccbcd3475072a3dd6c2e0c946af72c3f875c098d18d18"
         }
       ]
     },
@@ -2071,7 +2071,7 @@
       "ownerCopy": [
         {
           "file": "tsao1986_c-calcium-abstract.html",
-          "pending": true
+          "sha256": "e2afc7f542471e6da28614d6136c03b3761654228f49f3dc508d8935c8b4e0e1"
         }
       ]
     },
@@ -2088,7 +2088,7 @@
       "ownerCopy": [
         {
           "file": "solomons1979_c-zinc-abstract.html",
-          "pending": true
+          "sha256": "8a1defdf3e6a2fe5c3d43007e13edf94edcf97af7e7a3c5c576688b3591b7633"
         }
       ]
     },
@@ -2105,7 +2105,7 @@
       "ownerCopy": [
         {
           "file": "kullakublick2016_d-folate-abstract.html",
-          "pending": true
+          "sha256": "b0c48bd6ed57dcaa2f02f2e5be517920d16a6a5e54e60450eee3d63c0c727b98"
         }
       ]
     },
@@ -2122,7 +2122,7 @@
       "ownerCopy": [
         {
           "file": "lamikanra2025_d-iron-older-abstract.html",
-          "pending": true
+          "sha256": "321817c3f282ee5b9f266cb5d3ab903e8e877b9f43611b209e7acb0099026b5e"
         }
       ]
     },
@@ -2139,7 +2139,7 @@
       "ownerCopy": [
         {
           "file": "ridha2025_d-iron-children-abstract.html",
-          "pending": true
+          "sha256": "12462caace81d56b235061a4ee3a3e57268370b63714133751d5629cb300116e"
         }
       ]
     },
@@ -2156,7 +2156,7 @@
       "ownerCopy": [
         {
           "file": "vazquezlorente2021_d-zinc-abstract.html",
-          "pending": true
+          "sha256": "c568895d26c392fd77b073c6fd77c9f48f6531148f395b5c89ee66e3a8e6ed56"
         }
       ]
     },
@@ -2173,7 +2173,7 @@
       "ownerCopy": [
         {
           "file": "holvik2007_d-omega3-form-abstract.html",
-          "pending": true
+          "sha256": "5aeb672f91e5821e7489150776b0c133cd9147c46ec6386554e405fd072830a8"
         }
       ]
     },
@@ -2190,7 +2190,7 @@
       "ownerCopy": [
         {
           "file": "cosmi2022_d-omega3-children-abstract.html",
-          "pending": true
+          "sha256": "b789656c6a0314b85b471424e1eb7d26976bc2fe51bc9b0af3dd015458d8a6f3"
         }
       ]
     },
@@ -2207,7 +2207,7 @@
       "ownerCopy": [
         {
           "file": "tang2016_e-iron-abstract.html",
-          "pending": true
+          "sha256": "ac438d709847aa6095ce609e7ea8c472ccd0011161882cd09b3010afcb51d1ce"
         }
       ]
     },
@@ -2224,7 +2224,7 @@
       "ownerCopy": [
         {
           "file": "klein2011_e-selenium-abstract.html",
-          "pending": true
+          "sha256": "61569ac117d692dc5715a1a7b9bf30074f4288897f27e016641e3e795a2eb3e5"
         }
       ]
     },
@@ -2241,7 +2241,7 @@
       "ownerCopy": [
         {
           "file": "eslamian2020_e-omega3-men-abstract.html",
-          "pending": true
+          "sha256": "8f378b4d5cff4ba5d4e1f2718ced41d034d2aa5f1e35fd1ae3c6ed03087984f9"
         }
       ]
     },
@@ -2258,7 +2258,7 @@
       "ownerCopy": [
         {
           "file": "wander1996_e-omega3-women-abstract.html",
-          "pending": true
+          "sha256": "3342914a6d0bf3188394a224455d216164a1524fea5794b700920ad3047db5c5"
         }
       ]
     },
@@ -2275,7 +2275,7 @@
       "ownerCopy": [
         {
           "file": "schuster1993_folate-iron-abstract.html",
-          "pending": true
+          "sha256": "8eeec271d12178b0d59615f262399e95fa13b362503acec0c24c8106797f418a"
         }
       ]
     },
@@ -2292,7 +2292,7 @@
       "ownerCopy": [
         {
           "file": "milne1984_folate-minerals-abstract.html",
-          "pending": true
+          "sha256": "7c8c2756aac47703f8ac70caa5b684378423b367af91a010e885fd2541c98200"
         }
       ]
     },
@@ -2309,7 +2309,7 @@
       "ownerCopy": [
         {
           "file": "kies1989_copper-minerals-abstract.html",
-          "pending": true
+          "sha256": "3d49861d4dca2a7d654004dd28c4199d85ba64c07657de0df3b9393a9c00f7d1"
         }
       ]
     },
@@ -2326,7 +2326,7 @@
       "ownerCopy": [
         {
           "file": "holben2002_calcium-selenium-abstract.html",
-          "pending": true
+          "sha256": "2297b9aa5f4b716b0334313c7518eeb00ced7946cfe8951d79f741f154a20f22"
         }
       ]
     },
@@ -2343,7 +2343,7 @@
       "ownerCopy": [
         {
           "file": "kruger1998_calcium-omega3-abstract.html",
-          "pending": true
+          "sha256": "1f22e35f9147b75ec25f923c1b6bc712e16ac95aaf340ede61acf30026830cd4"
         }
       ]
     },
@@ -2360,7 +2360,7 @@
       "ownerCopy": [
         {
           "file": "dawson2000_iron-selenium-abstract.html",
-          "pending": true
+          "sha256": "a051decfb26834d974d02547671087a166f028e6b2907855dbc4567f2352669f"
         }
       ]
     },
@@ -2377,7 +2377,7 @@
       "ownerCopy": [
         {
           "file": "uyoga2026_iron-omega3-absorption-abstract.html",
-          "pending": true
+          "sha256": "4b15b97f6497aa6d1be6bd5b208ae29e06859aa6e68c0c0857b0751c61ff5273"
         }
       ]
     },
@@ -2394,7 +2394,7 @@
       "ownerCopy": [
         {
           "file": "garciamaldonado2024_iron-omega3-levels-abstract.html",
-          "pending": true
+          "sha256": "b4ab5e35747e01ac413720721bc0fb8836b9757ff115e759f26dae3769206a9c"
         }
       ]
     },
@@ -2411,7 +2411,7 @@
       "ownerCopy": [
         {
           "file": "sandstrom1987_selenium-zinc-abstract.html",
-          "pending": true
+          "sha256": "f12d81722ead4860dd1e6ec5f46ff2c4bfa439ed36378bf05206be0202496db2"
         }
       ]
     },
@@ -2428,7 +2428,7 @@
       "ownerCopy": [
         {
           "file": "yadav2026_d-iron-adults-abstract.html",
-          "pending": true
+          "sha256": "e2810137c2be236265d8e64726a16a3af1911aedccd838696af4dae274ebb09f"
         }
       ]
     },
@@ -2445,7 +2445,7 @@
       "ownerCopy": [
         {
           "file": "sultana2008_e-copper-zinc-abstract.html",
-          "pending": true
+          "sha256": "0c23830b2796c6f18b89f4e3a33cc13c89dafacae2b30c57509df876836d8a06"
         }
       ]
     },
@@ -2462,7 +2462,7 @@
       "ownerCopy": [
         {
           "file": "theka2012_e-calcium-abstract.html",
-          "pending": true
+          "sha256": "c5b378db779e58562b488aa2dd568f8bd493bd07315a42096d0aa34650fd2551"
         }
       ]
     },
@@ -2479,7 +2479,7 @@
       "ownerCopy": [
         {
           "file": "munoz2000_a-zinc-trial-abstract.html",
-          "pending": true
+          "sha256": "78a289a4444d44075d30211a46ff9a774232966a1de4e98b5a04727bdb378dc3"
         }
       ]
     },
@@ -2496,7 +2496,7 @@
       "ownerCopy": [
         {
           "file": "suliburska2021_iron-folate-minerals-abstract.html",
-          "pending": true
+          "sha256": "c44dc19366fb67dcf6b1ca7a5b59de68bf5aafa7da35e06e5606be675b52a922"
         }
       ]
     },
@@ -2513,7 +2513,7 @@
       "ownerCopy": [
         {
           "file": "carter2010_c-folate-abstract.html",
-          "pending": true
+          "sha256": "b315217e1abb439fbea91dd4e45d54b93821212619e4a7c1b1099831dfeaf602"
         }
       ]
     },
@@ -2530,7 +2530,7 @@
       "ownerCopy": [
         {
           "file": "thakker1987_b6-e-abstract.html",
-          "pending": true
+          "sha256": "75eda6653176c09cf247e6aebe5acf37c002dedcbec91155768d2ffa6259a378"
         }
       ]
     },
@@ -2547,7 +2547,7 @@
       "ownerCopy": [
         {
           "file": "gierach2026_b12-athletes-abstract.html",
-          "pending": true
+          "sha256": "1b06be0a3a488a0e99bff6a180c516c54906a55e14abf42f39ec5a6007160487"
         }
       ]
     },
@@ -2564,7 +2564,7 @@
       "ownerCopy": [
         {
           "file": "ahmed2001_a-folate-abstract.html",
-          "pending": true
+          "sha256": "57600d188ef895dc825b2d708906062fd297bc428b2815e316a0428eb56f9e86"
         }
       ]
     },
@@ -2581,7 +2581,7 @@
       "ownerCopy": [
         {
           "file": "johnson2014_a-copper-abstract.html",
-          "pending": true
+          "sha256": "cc55a630cc01132308144c2d5bc4e9b9d4048ec2fa8471ad10ad9ffc40b8257a"
         }
       ]
     },
@@ -2598,7 +2598,7 @@
       "ownerCopy": [
         {
           "file": "mackerras1999_a-c-cervix-abstract.html",
-          "pending": true
+          "sha256": "049f474924b6f00bc45d5126fc003e1b5c3ffb8bb35acb4777f6f36034b0dc0f"
         }
       ]
     }
