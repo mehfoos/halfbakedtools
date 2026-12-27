@@ -1,0 +1,15 @@
+{
+  "slug": "food-storage",
+  "name": "How long does food keep?",
+  "summary": "Pick a food and see how long food safety bodies in different countries say it keeps in the fridge or freezer, side by side. Under development.",
+  "tagline": "Under development: fridge and freezer times, country by country.",
+  "order": 2,
+  "topic": "Everyday choices",
+  "status": "alpha",
+  "health": true,
+  "added": "2026-12-27",
+  "pages": [
+    { "page": "index", "label": "Tool" },
+    { "page": "methods", "label": "Methods and sources" }
+  ]
+}

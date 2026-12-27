@@ -1,0 +1,243 @@
+{
+  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\".",
+  "sources": [
+    {
+      "id": "us-chart",
+      "pre": "US FoodSafety.gov,",
+      "title": "Cold food storage chart",
+      "style": "quoted",
+      "post": "Reviewed Sep. 19, 2023.",
+      "url": "https://www.foodsafety.gov/food-safety-charts/cold-food-storage-charts",
+      "licence": "US government site; terms not read",
+      "usedFor": "Fridge and freezer times",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "us-foodsafety_cold-food-storage-chart.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "canada-storage",
+      "pre": "Health Canada,",
+      "title": "Safe food storage",
+      "style": "quoted",
+      "post": "Modified Apr. 11, 2024.",
+      "url": "https://www.canada.ca/en/health-canada/services/general-food-safety-tips/safe-food-storage.html",
+      "licence": "Non-commercial reproduction allowed with credit",
+      "usedFor": "Fridge and freezer times",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "health-canada_safe-food-storage.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fsa-chill",
+      "pre": "UK Food Standards Agency,",
+      "title": "How to chill, freeze and defrost food safely",
+      "style": "quoted",
+      "post": "GOV.UK.",
+      "url": "https://www.gov.uk/government/publications/how-to-chill-freeze-and-defrost-food-safely/how-to-chill-freeze-and-defrost-food-safely",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Leftovers, and freezer times for meat",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "fsa_chill-freeze-defrost.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fss-storage",
+      "pre": "Food Standards Scotland,",
+      "title": "Food storage",
+      "style": "quoted",
+      "post": "Web page.",
+      "url": "https://www.foodstandards.gov.scot/consumers/food-safety/at-home/rice",
+      "licence": "Open Government Licence",
+      "usedFor": "Rice and boiled eggs",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "fss_food-storage.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fsai-storage",
+      "pre": "Food Safety Authority of Ireland,",
+      "title": "Storage",
+      "style": "quoted",
+      "post": "Web page.",
+      "url": "https://www.fsai.ie/consumer-advice/food-safety-and-hygiene/storage",
+      "licence": "Free re-use with credit",
+      "usedFor": "Leftovers",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "fsai_storage.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nl-leftovers",
+      "pre": "Voedingscentrum (Netherlands Nutrition Centre),",
+      "title": "5x kliekjes",
+      "style": "quoted",
+      "post": "Leaflet, in Dutch, not dated.",
+      "url": "https://mobiel.voedingscentrum.nl/Assets/Uploads/voedingscentrum/Documents/Consumenten/Mijn%20boodshappen/Veilig%20eten/5x_kliekjes.pdf",
+      "licence": "Copyright; facts restated in our own words. Terms not found",
+      "usedFor": "Leftovers",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "voedingscentrum_5x-kliekjes.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "bfr-mealprep",
+      "pre": "German Federal Institute for Risk Assessment (BfR),",
+      "title": "Vorkochen für mehrere Tage",
+      "style": "quoted",
+      "post": "In German, Jul. 8, 2025.",
+      "url": "https://www.bfr.bund.de/fragen-und-antworten/thema/vorkochen-fuer-mehrere-tage/",
+      "licence": "CC BY 4.0",
+      "usedFor": "Cooked meals, and freezer times for meat and fish",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "bfr_vorkochen.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "no-storage",
+      "pre": "Norwegian Food Safety Authority (Mattilsynet),",
+      "title": "Råd for oppbevaring av mat og drikke",
+      "style": "quoted",
+      "post": "In Norwegian.",
+      "url": "https://mattilsynet.no/mat-og-drikke/forbrukere/rad-for-oppbevaring-av-mat",
+      "licence": "Use allowed with credit",
+      "usedFor": "Leftovers",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "mattilsynet_oppbevaring.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fi-tips",
+      "pre": "Finnish Food Safety Authority Evira (now the Finnish Food Authority),",
+      "title": "Tips och råd om trygg matlagning",
+      "style": "quoted",
+      "post": "Leaflet, in Swedish, not dated.",
+      "url": "https://www.ruokavirasto.fi/globalassets/tietoa-meista/julkaisut/esitteet/elintarvikkeet/tips_och_rad_om_trygg_matlagning.pdf",
+      "licence": "Copyright; facts restated in our own words. Terms not found",
+      "usedFor": "Fridge and freezer times",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "evira_tips-och-rad.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "it-fridge",
+      "pre": "Italian Ministry of Health,",
+      "title": "Ten rules for a safe fridge",
+      "style": "quoted",
+      "post": "Leaflet, in Italian, not dated, from the Aosta Valley region's site.",
+      "url": "https://regione.vda.it/allegato.aspx?pk=39580",
+      "licence": "Copyright; facts restated in our own words. Terms not found",
+      "usedFor": "Fridge times for raw meat, fish and sliced meats",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "ministero-salute_frigorifero.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "at-freezer",
+      "pre": "Austrian public health portal,",
+      "title": "Gefrierschrank: Temperatur",
+      "style": "quoted",
+      "post": "In German, updated Oct. 10, 2022.",
+      "url": "https://www.gesundheit.gv.at/leben/ernaehrung/lebensmittel/gefrierschrank-temperatur",
+      "licence": "Copyright; facts restated in our own words. Terms not read",
+      "usedFor": "Freezer time for meat",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "gesundheit-gv-at_gefrierschrank.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nsw-leftovers",
+      "pre": "NSW Food Authority, Australia,",
+      "title": "Leftovers",
+      "style": "quoted",
+      "post": "Web page.",
+      "url": "https://www.foodauthority.nsw.gov.au/node/23948",
+      "licence": "Free reuse with its copyright notice: © State of New South Wales through the NSW Food Authority",
+      "usedFor": "Leftovers, rice and pasta",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "nsw-food-authority_leftovers.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "nz-leftovers",
+      "pre": "New Zealand Ministry for Primary Industries,",
+      "title": "Treat your leftovers right",
+      "style": "quoted",
+      "post": "Web page.",
+      "url": "https://www.mpi.govt.nz/food-safety-home/preparing-and-storing-food-safely-at-home/treat-your-leftovers-right",
+      "licence": "CC BY 4.0",
+      "usedFor": "Leftovers and rice",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "mpi-nz_leftovers.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fsa-facts",
+      "pre": "UK Food Standards Agency,",
+      "title": "Home food fact checker",
+      "style": "quoted",
+      "post": "GOV.UK, updated Aug. 21, 2026.",
+      "url": "https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker",
+      "licence": "Open Government Licence v3.0",
+      "usedFor": "Rice and use-by dates",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "fsa_home-food-fact-checker.html",
+          "pending": true
+        }
+      ]
+    }
+  ]
+}

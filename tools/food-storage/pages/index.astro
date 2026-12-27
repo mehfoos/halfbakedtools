@@ -1,0 +1,15 @@
+---
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import "../web/storage.css";
+---
+<ToolLayout slug="food-storage" page="index">
+  <div class="storage">
+    <h1>How long does food keep?</h1>
+    <p class="lede">Fridge and freezer times from food safety bodies in different countries, side by side.</p>
+    <div id="tool"><noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript></div>
+  </div>
+  <script>
+    import { start } from "../web/main.ts";
+    start(document.getElementById("tool")!);
+  </script>
+</ToolLayout>

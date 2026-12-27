@@ -1,0 +1,63 @@
+---
+// The tables come from the tool's own data at build time, so this page can't drift from what the tool says.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import "../web/storage.css";
+import { BODIES, FOODS, PLACES, body, food, span } from "../web/data.ts";
+const { cite } = referencesFor(references);
+const mince = food("mince")!.fridge;
+---
+<ToolLayout slug="food-storage" page="methods">
+  <div class="storage">
+  <h1>Methods and sources</h1>
+  <h2>Inputs and defaults</h2>
+  <ul class="prose">
+    <li><strong>Food:</strong> {FOODS.length} foods, starting at {FOODS[0].name.toLowerCase()}, the food most of the sources cover.</li>
+    <li><strong>Fridge or freezer:</strong> starts at the fridge.</li>
+    <li><strong>Your country:</strong> starts at none. Choosing one moves it to the top and changes no times.</li>
+  </ul>
+  <p>Your choices are kept in the page's address, so you can bookmark or share them.</p>
+
+  <h2>Data</h2>
+  <p>The sources are {BODIES.length} public bodies that publish storage times for people at home:</p>
+  <ul class="prose">{BODIES.map((b) => <li>{b.country}: {b.name} <Fragment set:html={cite(b.ref)} /></li>)}</ul>
+  <p>UK advice on rice and use-by dates comes from a second Food Standards Agency page <Fragment set:html={cite("fsa-facts")} />. Dutch, German, Norwegian, Finnish and Italian advice was translated by this site. The Finnish leaflet was read in Swedish. It carries the name Evira, the authority that came before today's Finnish Food Authority, which still offers it.</p>
+  <Caveat kind="unverified">Every time below was read twice by an automated reader. None has been checked line by line by eye.</Caveat>
+  {PLACES.map((p) => <>
+    <h3>{p === "fridge" ? "Fridge" : "Freezer"}</h3>
+    <ul class="prose small">{FOODS.filter((f) => f[p].length).map((f) => <li><strong>{f.name}:</strong> {f[p].map((t) => `${body(t.body).country} ${t.text}${t.note ? ` (${t.note.replace(/^./, (c) => c.toLowerCase())})` : ""}`).join("; ")}.</li>)}</ul>
+  </>)}
+
+  <h2>How it works</h2>
+  <ul class="prose">
+    <li><strong>Bars:</strong> each row of bars starts at zero and ends at the longest time for that food. A week counts as 7 days, a year as 12 months.</li>
+    <li><strong>Order:</strong> shortest first, by the longer end of the range and then the shorter end.</li>
+    <li><strong>Heading:</strong> the shortest time any body gives to the longest. For raw mince in the fridge, the times are {mince.map((t) => `${body(t.body).country} ${t.text}`).join(", ")}, so the heading says {span(mince, "fridge")}.</li>
+  </ul>
+  <p>The heading is a range of advice. It isn't a safe limit worked out by this site.</p>
+
+  <h2>Missing data, assumptions and exclusions</h2>
+  <ul class="prose">
+    <li>A body that gives no time for a food isn't shown for it. NA means that no source gives one.</li>
+    <li>Where a source speaks of a wider group, such as “fish” or “meat”, its time is shown for the foods in that group with a note.</li>
+    <li>Freezer times that aren't tied to a food are left out: Ireland's limit of 6 months for food in general and Norway's 3 to 12 months depending on the product.</li>
+    <li>Three bodies are left out because their terms ask for permission first: CSIRO in Australia, the Centre for Food Safety in Hong Kong, and Santé.fr in France.</li>
+    <li>Spain's food safety agency publishes freezer times, but we couldn't tell which time belongs to which food, so it is left out.</li>
+  </ul>
+
+  <h2>What has been checked</h2>
+  <p>See the caveat above. The sources were read on 27 December 2026.</p>
+
+  <h2>Limitations</h2>
+  <ul class="prose">
+    <li>The bodies don't all assume the same fridge. The US and Canada mean 4 °C or below, most others 5 °C or below, and Finland 2 to 6 °C.</li>
+    <li>The times are for people in general. Some bodies give stricter advice in pregnancy, for older people or for people with a weak immune system, and that isn't covered here.</li>
+    <li>The tool can't tell whether a particular food is safe. That also depends on how fresh it was and how quickly it was chilled.</li>
+    <li>Similar times don't always mean independent evidence. Many of Canada's are the same as those of the US.</li>
+  </ul>
+  <h2>Changes</h2>
+  <ul class="prose small"><li><strong>27 December 2026:</strong> first version.</li></ul>
+  </div>
+</ToolLayout>
