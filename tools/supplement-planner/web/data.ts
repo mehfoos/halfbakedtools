@@ -246,7 +246,7 @@ export const SUPPLEMENTS: Supplement[] = [
   },
   {
     id: "zinc", name: "Zinc", food: "any",
-    foodWhy: { text: "We found no advice that settles whether to take it with food.", refs: [] },
+    foodWhy: { text: "We found no advice that settles whether to take it with food. In 12 people, more zinc was absorbed from a supplement on an empty stomach (38%) than with a light meal (10%).", refs: ["selenium-zinc"] },
     formLine: "Citrate and gluconate are absorbed better than oxide.",
     forms: [
       { name: "Citrate or gluconate", rank: "better", text: "About 61% absorbed, in 15 adults.", refs: ["zinc-forms"] },
@@ -397,7 +397,7 @@ export const PAIRS: Pair[] = [
     head: "An old warning that didn't hold up",
     facts: [
       { text: "A claim that vitamin C destroys B12 was traced to a fault in the laboratory test, and the NIH says later studies didn't confirm it.", refs: ["b12-c-lab", "ods-c"] },
-      { text: "Twenty children with spina bifida who took 1.5 g or more of vitamin C a day for years had normal B12.", refs: ["b12-c-children"] },
+      { text: "Twenty children with spina bifida who took 1.5 g or more of vitamin C a day for years had normal B12. In a study of young men, about 600 mg a day had no harmful effect on markers of B12.", refs: ["b12-c-children", "b6-c"] },
     ],
   },
   {
@@ -460,9 +460,12 @@ export const PAIRS: Pair[] = [
   ] as [SuppId, SuppId, string][]).map(([a, b, found]): Pair =>
     ({ a, b, verdict: "unclear", evidence: "lab", head: "No clash shown in people", facts: [cells(found)] })),
   {
-    a: "folate", b: "zinc", verdict: "ok", evidence: "small",
-    head: "No clash found",
-    facts: [{ text: "Three small studies found that folic acid didn't lower zinc absorption or zinc levels, even at 10 mg a day for months.", refs: ["folate-zinc-dose", "folate-zinc-crossover", "folate-zinc-months"] }],
+    a: "folate", b: "zinc", verdict: "ok", evidence: "disagree",
+    head: "Probably no clash. One small study disagrees",
+    facts: [
+      { text: "Three small studies found that folic acid didn't lower zinc absorption or zinc levels, even at 10 mg a day for months.", refs: ["folate-zinc-dose", "folate-zinc-crossover", "folate-zinc-months"] },
+      { text: "A fourth compared four men taking folic acid with four who weren't. Those taking it lost more zinc in their stools while eating little zinc, and less in their urine. With 30 mg of zinc a day the difference in stools disappeared.", refs: ["folate-minerals"] },
+    ],
   },
   {
     a: "folate", b: "vitamin-b12", verdict: "dose", evidence: "official",
@@ -473,7 +476,238 @@ export const PAIRS: Pair[] = [
     ],
     add: { folate: { head: "Only if you may be short of B12", text: "More than 1 mg of folic acid a day can hide a B12 shortage. If you might be low, get tested rather than guess.", refs: ["nhs-b"] } },
   },
+  // ---- Added 27 December 2026, from a search for every pair not covered above. None of these changes the plan.
+  {
+    a: "vitamin-a", b: "vitamin-c", verdict: "unclear", evidence: "disagree",
+    head: "No clash in blood levels, but one trial raises a question",
+    facts: [{ text: "In 54 adults who took beta-carotene, vitamin C, both or neither for three months, neither changed the blood level of the other. In a study of young men, vitamin A markers didn't change with about 600 mg of vitamin C a day.", refs: ["a-c-levels", "b6-c"] },
+      { text: "In a two-year trial in 141 women with early changes in the cervix, the changes got worse in seven women given both beta-carotene (30 mg) and vitamin C (500 mg), and in six across the other three groups. That could have been chance.", refs: ["a-c-cervix"] }],
+  },
+  {
+    a: "calcium", b: "vitamin-a", verdict: "unclear", evidence: "small",
+    head: "Barely tested",
+    facts: [{ text: "In 25 men, 500 mg or 1,000 mg of calcium made no significant difference to the carotenoids absorbed from a spinach meal. But so little beta-carotene was absorbed, even without calcium, that this says little about it. We found no test with a vitamin A supplement.", refs: ["a-calcium"] }],
+  },
+  {
+    a: "vitamin-a", b: "zinc", verdict: "ok", evidence: "disagree",
+    head: "No clash found. Whether they help each other is disputed",
+    facts: [
+      { text: "In young children short of vitamin A, zinc for two weeks and then one very large dose of vitamin A corrected the shortage more often than a dummy treatment did.", refs: ["a-zinc-children"] },
+      { text: "A 1998 review of trials found no consistent effect of zinc on vitamin A levels. A later trial in 219 young children found that zinc raised them.", refs: ["a-zinc-review", "a-zinc-trial"] },
+    ],
+  },
+  ...([["vitamin-b6", "vitamin-b12"], ["vitamin-b6", "folate"]] as [SuppId, SuppId][]).map(([a, b]): Pair => ({
+    a, b, verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "In 30 adults who took a complex of eight B vitamins, B6 and folate rose within six weeks. B12 rose by 16% with a natural version; with a synthetic one, a rise was reported only in a second six weeks. The study didn't compare the complex with each vitamin alone.", refs: ["b-complex"] }],
+  })),
+  {
+    a: "vitamin-b6", b: "vitamin-c", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "In a study of young men, about 600 mg of vitamin C a day had no harmful effect on markers of vitamin B6.", refs: ["b6-c"] }],
+  },
+  {
+    a: "magnesium", b: "vitamin-b6", verdict: "ok", evidence: "trials",
+    head: "No clash found, but not proven to help",
+    facts: [{ text: "In 264 stressed adults with low magnesium, adding 30 mg of B6 to magnesium was no better overall than magnesium alone. It did better in the most stressed, a result that needs repeating. That dose is above the NHS limit of 10 mg of B6 a day.", refs: ["b6-magnesium", "nhs-b"] }],
+  },
+  ...(["vitamin-b6", "vitamin-b12"] as SuppId[]).map((a): Pair => ({
+    a, b: "omega-3", verdict: "ok", evidence: "trials",
+    head: "No clash found",
+    facts: [{ text: "A trial gave 2,501 people with heart disease or a past stroke omega-3, B vitamins (B6, B12 and folate), both or neither for nearly five years. Omega-3 levels rose by 37%, and homocysteine, which the B vitamins lower, fell by 19%. The summary doesn't give separate results for people who took both.", refs: ["b-omega3"] }],
+  })),
+  {
+    a: "folate", b: "omega-3", verdict: "ok", evidence: "trials",
+    head: "No clash found",
+    facts: [{ text: "In 311 pregnant women given fish oil, folate, both or neither, folate didn't change the rise in omega-3 from the fish oil.", refs: ["folate-omega3"] }],
+  },
+  {
+    a: "calcium", b: "vitamin-b12", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "In seven adults given the diabetes medicine metformin, which lowers B12 absorption, 500 mg of calcium taken with it brought absorption back to normal. We found no test of calcium and B12 without metformin.", refs: ["b12-calcium"] }],
+  },
+  {
+    a: "vitamin-b12", b: "zinc", verdict: "unclear", evidence: "disagree",
+    head: "Not settled",
+    facts: [
+      { text: "In 51 women past the menopause, 50 mg of zinc a day for eight weeks changed B12 no more than a dummy pill did.", refs: ["b12-zinc-women"] },
+      { text: "B12 fell in children treated for a zinc shortage for three months, but nobody was given a dummy pill, so zinc may not be the cause.", refs: ["b12-zinc-children"] },
+    ],
+  },
+  {
+    a: "vitamin-c", b: "vitamin-e", verdict: "unclear", evidence: "disagree",
+    head: "No clash in blood levels, but no clear gain from both",
+    facts: [
+      { text: "In 30 adults, taking either one raised the blood level of the other a little.", refs: ["c-e-levels"] },
+      { text: "Across pooled trials, blood vessels worked better with either one alone, but not clearly with both. Why isn't known, and no trial we found tested taking them at different times.", refs: ["c-e-vessels"] },
+    ],
+  },
+  {
+    a: "calcium", b: "vitamin-c", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "Most of 22 people who took 10 g of vitamin C a day, ten times the NHS amount, lost no more calcium in their urine than before. A single 2 g dose raised it slightly for a few hours in 46 people. We found no direct test of calcium absorption.", refs: ["c-calcium", "nhs-c"] }],
+  },
+  {
+    a: "vitamin-c", b: "zinc", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "Vitamin C at 0.5 g, 1 g and 2 g made no difference to how the body absorbed 25 mg of zinc.", refs: ["c-zinc"] }],
+  },
+  {
+    a: "folate", b: "vitamin-d", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "Ten people absorbed folic acid about as well after ten days of vitamin D as before. They took the active, prescription form of vitamin D, not the kind in supplements.", refs: ["d-folate"] }],
+  },
+  {
+    a: "iron", b: "vitamin-d", verdict: "ok", evidence: "trials",
+    head: "No clash found",
+    facts: [
+      { text: "In 305 people aged 65 and over, a year of vitamin D made no difference to iron levels.", refs: ["d-iron-older"] },
+      { text: "In 67 children with anaemia, the change in iron stores over four weeks was larger when vitamin D was added to iron, though neither group's own change was clear. Everyone knew who was getting what.", refs: ["d-iron-children"] },
+      { text: "Adults short of both recovered from anaemia better when vitamin D was added to iron, folate and B12. The dose was very large, 60,000 IU once a week for six weeks, which is more than twice the NHS daily limit on average. The summary doesn't say whether people were put into groups at random.", refs: ["d-iron-adults", "nhs-d"] },
+    ],
+  },
+  {
+    a: "vitamin-d", b: "zinc", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "Among 51 women past the menopause, vitamin D levels rose in those given 50 mg of zinc a day for eight weeks. That is twice the NHS limit for zinc. The summary doesn't give the comparison with the dummy pill.", refs: ["d-zinc", "nhs-others"] }],
+  },
+  {
+    a: "omega-3", b: "vitamin-d", verdict: "ok", evidence: "trials",
+    head: "No clash found",
+    facts: [
+      { text: "Over four weeks, vitamin D in fish oil capsules raised blood levels as much as the same amount in multivitamin tablets (55 adults).", refs: ["d-omega3-form"] },
+      { text: "In 73 children with obesity, adding DHA, an omega-3, made no difference to vitamin D levels.", refs: ["d-omega3-children"] },
+    ],
+  },
+  {
+    a: "iron", b: "vitamin-e", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "In 36 infants and toddlers short of iron, iron stores recovered equally well with and without 18 mg of vitamin E a day. We found no such test in adults.", refs: ["e-iron"] }],
+  },
+  ...([["copper", "fell"], ["zinc", "rose"]] as [SuppId, string][]).map(([a, moved]): Pair => ({
+    a, b: "vitamin-e", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: `In people with an inherited anaemia (G6PD deficiency), 34 of whom took a high dose of vitamin E for 60 days, blood ${a} ${moved} to about the level of healthy people. We found no such test in anyone else.`, refs: ["e-copper-zinc"] }],
+  })),
+  {
+    a: "calcium", b: "vitamin-e", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "Ten men took 400 IU of vitamin E a day for 60 days, and the calcium in their urine didn't change significantly. They were in two groups of five, and vitamin E in the blood rose clearly in only one group, so this is a weak test. It didn't measure absorption.", refs: ["e-calcium"] }],
+  },
+  {
+    a: "selenium", b: "vitamin-e", verdict: "dose", evidence: "trials",
+    head: "No clash found, but vitamin E carries its own risk",
+    facts: [
+      { text: "A trial in 35,533 men gave 400 IU of vitamin E, 200 micrograms of selenium, both or neither. Prostate cancer was 17% more common with vitamin E alone than with a dummy pill. With both, the difference could have been chance.", refs: ["e-selenium"] },
+      { text: "That doesn't show that selenium makes vitamin E safe. We found no study of whether either affects how the other is absorbed.", refs: ["e-selenium"] },
+    ],
+  },
+  {
+    a: "omega-3", b: "vitamin-e", verdict: "ok", evidence: "trials",
+    head: "No clash found",
+    facts: [
+      { text: "In 180 men given DHA (an omega-3), vitamin E, both or neither, omega-3 levels were higher in both groups that took DHA.", refs: ["e-omega3-men"] },
+      { text: "In 48 women taking fish oil, vitamin E supplements still raised vitamin E levels.", refs: ["e-omega3-women"] },
+    ],
+  },
+  {
+    a: "calcium", b: "vitamin-k", verdict: "ok", evidence: "trials",
+    head: "No clash found, but not proven to help",
+    facts: [{ text: "In 142 women, adding K2 to calcium and vitamin D for three years didn't slow bone loss. We found no test of whether either affects how the other is absorbed.", refs: ["k2-bone"] }],
+  },
+  {
+    a: "folate", b: "iron", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [
+      { text: "In 14 men given tablets with both, blood levels of folic acid were 97% of those after an injection. The iron was absorbed 64% as well as from a solution of iron with vitamin C. The study didn't test iron tablets without folic acid, so it can't say whether folic acid played a part.", refs: ["folate-iron"] },
+      { text: "In a study of eight men, four of whom took 400 micrograms of folic acid every other day, it made no apparent difference to the iron they lost.", refs: ["folate-minerals"] },
+    ],
+  },
+  {
+    a: "copper", b: "folate", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "In a study of eight men, four of whom took 400 micrograms of folic acid every other day, it made no apparent difference to the copper they lost.", refs: ["folate-minerals"] }],
+  },
+  {
+    a: "calcium", b: "copper", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "In one study, people kept more copper, not less, when given extra calcium. The authors didn't expect this, and suggest the high vitamin C in the diet may explain it. The summary doesn't give the amounts or how many took part.", refs: ["copper-minerals"] }],
+  },
+  {
+    a: "calcium", b: "selenium", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "In 16 girls, 1,000 mg of calcium a day made no difference to selenium levels or to how much selenium the body kept.", refs: ["calcium-selenium"] }],
+  },
+  {
+    a: "calcium", b: "omega-3", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "In 65 older women who all took 600 mg of calcium a day, bones held up better in those also given a mix of omega-3 (EPA) and an omega-6 fat. The mix means omega-3 alone can't be credited.", refs: ["calcium-omega3"] }],
+  },
+  ...(["magnesium", "selenium"] as SuppId[]).map((b): Pair => ({
+    a: "copper", b, verdict: "unclear", evidence: "small",
+    head: "One small hint of a clash",
+    facts: [{ text: `One study found that people lost more copper when given extra ${b}. The summary doesn't give the amounts, how many took part, or how large the effect was. We found nothing on whether spacing them helps, so we don't separate them.`, refs: ["copper-minerals"] }],
+  })),
+  {
+    a: "iron", b: "selenium", verdict: "unclear", evidence: "small",
+    head: "Not settled",
+    facts: [{ text: "In pregnant teenagers, blood selenium rose late in pregnancy, but not in those taking 18 mg of iron a day. The study didn't measure absorption, so the reason isn't known.", refs: ["iron-selenium"] }],
+  },
+  {
+    a: "iron", b: "omega-3", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "Three months of omega-3 didn't change how much iron 30 women absorbed. In a second trial, of 98 people, DHA (an omega-3) made no difference to iron levels.", refs: ["iron-omega3-absorption", "iron-omega3-levels"] }],
+  },
+  ...(["calcium", "magnesium"] as SuppId[]).map((a): Pair => ({
+    a, b: "folate", verdict: "unclear", evidence: "small",
+    head: "One small hint of a clash",
+    facts: [{ text: `In 23 women short of iron and folate, blood ${a} fell over three months on iron and folic acid together. The study can't show which of the two was responsible, and it may be the iron.`, refs: ["iron-folate-minerals"] }],
+  })),
+  {
+    a: "folate", b: "vitamin-c", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "Twelve men absorbed vitamin C and folic acid from a low-calorie drink with both added about as well as from orange juice. The study didn't compare this with taking each alone.", refs: ["c-folate"] }],
+  },
+  {
+    a: "vitamin-b6", b: "vitamin-e", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "In 12 people given multivitamins, how the capsule or tablet was made changed how much B6 and vitamin E they absorbed. The study didn't compare this with taking each alone.", refs: ["b6-e"] }],
+  },
+  ...(["vitamin-d", "iron", "magnesium"] as SuppId[]).map((b): Pair => ({
+    a: "vitamin-b12", b, verdict: "ok", evidence: "small",
+    head: "No clash found, but barely tested",
+    facts: [{ text: `Fifty male athletes took iron, vitamin D, B12, magnesium and calcium every day for five months, and blood levels of B12 and ${b === "vitamin-d" ? "vitamin D" : b} both rose. There was no comparison group.`, refs: ["b12-athletes"] }],
+  })),
+  {
+    a: "folate", b: "vitamin-a", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "In anaemic teenagers, a weekly dose of iron and folic acid worked at least as well with vitamin A added. The study measured anaemia, not folate.", refs: ["a-folate"] }],
+  },
+  {
+    a: "copper", b: "vitamin-a", verdict: "ok", evidence: "small",
+    head: "No clash found, but barely tested",
+    facts: [{ text: "One study gave 15 people beta-carotene, copper, zinc and vitamins C and E in one product, and measured how each was absorbed. It compared tablets with capsules, not taking each alone.", refs: ["a-copper"] }],
+  },
+  {
+    a: "selenium", b: "zinc", verdict: "ok", evidence: "small",
+    head: "No clash found",
+    facts: [{ text: "Twelve people took one supplement with 50 micrograms of selenium and 15 mg of zinc. On an empty stomach they absorbed about 89% of the selenium and 38% of the zinc. With a light meal, selenium was much the same but zinc fell to 10%. The study didn't compare this with taking each alone.", refs: ["selenium-zinc"] }],
+  },
 ];
+
+/** Pairs searched for with no study found that tested one with the other in people. Not proof that they are fine together. */
+export const NO_STUDY: [SuppId, SuppId][] = ([
+  ["vitamin-a", ["vitamin-b6", "vitamin-b12", "magnesium", "selenium", "omega-3"]],
+  ["vitamin-b6", ["vitamin-d", "vitamin-k", "calcium", "copper", "iron", "selenium", "zinc"]],
+  ["vitamin-b12", ["vitamin-e", "vitamin-k", "copper", "selenium"]],
+  ["vitamin-c", ["vitamin-d", "vitamin-k", "magnesium", "omega-3"]],
+  ["vitamin-d", ["copper", "selenium"]],
+  ["vitamin-e", ["folate", "magnesium"]],
+  ["vitamin-k", ["folate", "copper", "iron", "magnesium", "selenium", "zinc", "omega-3"]],
+  ["folate", ["selenium"]],
+  ["omega-3", ["copper", "magnesium", "selenium", "zinc"]],
+  ["magnesium", ["selenium"]],
+] as [SuppId, SuppId[]][]).flatMap(([a, others]) => others.map((b): [SuppId, SuppId] => [a, b]));
 
 const pairKey = (a: string, b: string) => (a < b ? `${a}|${b}` : `${b}|${a}`);
 const pairIndex = new Map(PAIRS.map((p) => [pairKey(p.a, p.b), p]));

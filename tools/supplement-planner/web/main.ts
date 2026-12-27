@@ -2,6 +2,7 @@
 // from data.ts and medicines.ts; the sorting is in plan.ts.
 import references from "../references.json";
 import { referencesFor, type ReferenceFile } from "@site/lib/references.ts";
+import { basis } from "./basis.ts";
 import { byId, CONDITIONS, EVIDENCE_LABEL, EVIDENCE_MEANING, nameOf, pairOf, PAIRS, PRESETS, RANK_LABEL, shortName, SUPPLEMENTS,
   type Condition, type Fact, type Pair, type SuppId } from "./data.ts";
 import { MEDICINES, type Medicine } from "./medicines.ts";
@@ -149,7 +150,10 @@ function medicineHtml(m: Medicine, taking: SuppId[]): string {
     `<li><b>With ${n.other ?? list(n.with.filter((w) => taking.includes(w)).map(shortName))}:</b> ${n.gap ? `<strong class="gap">${esc(n.gap)}</strong> ` : ""}${fact(n)}</li>`).join("")}</ul></li>`;
 }
 
-function sittingsHtml(plan: Plan, s: State): string {
+/** Kept together under this setting, but separated under "Best absorption". */
+const couldSplit = (p: Pair, o: State["options"]) => !mustSplit(p, o) && mustSplit(p, { ...o, mode: "best" });
+
+function sittingsHtml(plan: Plan, s: State, taken: Product[]): string {
   const n = plan.sittings.length, morning = list(MEDICINES.filter((m) => medicines.has(m.id) && m.morning).map((m) => m.morning!));
   const cards = plan.sittings.map((sit) => {
     const { title, hint } = sittingTitle(sit, plan.sittings, morning);
@@ -164,7 +168,8 @@ function sittingsHtml(plan: Plan, s: State): string {
   }).join("");
   const gap = plan.apart.length
     ? `<p class="small sans">How far apart? Our sources say “different times” but give no number of hours between supplements. Using different meals is our way of doing that.</p>` : "";
-  return `<h2 class="count" role="status">${n === 1 ? "One sitting is enough" : `${["", "", "Two", "Three", "Four", "Five", "Six"][n] ?? n} sittings`}</h2>
+  const basisText = basis(taken, s.options);
+  return `<h2 class="count" role="status">${["", "One", "Two", "Three", "Four", "Five", "Six"][n] ?? n} sitting${n === 1 ? "" : "s"}${basisText ? ", as far as we checked" : ""}</h2>${basisText ? `<p class="basis">${basisText}</p>` : ""}
     <ol class="sittings">${cards}</ol>${gap}`;
 }
 
@@ -193,7 +198,10 @@ function resultsHtml(s: State): string {
   const o = s.options, plan = makePlan(taken, o);
   const out: string[] = [];
 
-  out.push(`<div class="answer">${sittingsHtml(plan, s)}</div>`);
+  // Every pair of different supplements, whether they are in separate products or one.
+  const all = taking.flatMap((a, i) => taking.slice(i + 1).map((b) => ({ a, b, pair: pairOf(a, b) })));
+  const found = PAIRS.filter((p) => all.some((x) => x.pair === p));
+  out.push(`<div class="answer">${sittingsHtml(plan, s, taken)}</div>`);
 
   const ticked = MEDICINES.filter((m) => medicines.has(m.id));
   if (ticked.length) out.push(`<section class="notice bad med"><h3>Check with a pharmacist or doctor first</h3>
@@ -204,16 +212,15 @@ function resultsHtml(s: State): string {
   for (const { product, pairs } of plan.inside) out.push(`<p class="notice info"><b>${esc(product.name)}:</b> it holds ${list(pairs.map((p) => `${shortName(p.a)} with ${shortName(p.b)}`))}, which we'd keep apart if they were separate. You can't split a tablet, so you may absorb less of some of them.${pairs.some((p) => p.b === "iron" || p.a === "iron") ? refs(["prenatal-tablets"]) : ""}</p>`);
   for (const r of plan.repeated) out.push(`<p class="notice info"><b>${cap(shortName(r.id))} is in ${r.products.length} of your products.</b> Add the amounts on the labels together. ${fact(byId.get(r.id)!.amount)}</p>`);
 
-  // Every pair of different supplements, whether they are in separate products or one.
-  const all = taking.flatMap((a, i) => taking.slice(i + 1).map((b) => ({ a, b, pair: pairOf(a, b) })));
-  const split = PAIRS.filter((p) => all.some((x) => x.pair === p) && mustSplit(p, o));
-  const maybe = PAIRS.filter((p) => all.some((x) => x.pair === p) && !mustSplit(p, o) && p.verdict === "study");
-  const fine = PAIRS.filter((p) => all.some((x) => x.pair === p) && !mustSplit(p, o) && p.verdict !== "study");
-  const unread = all.filter((x) => !x.pair);
+  const split = found.filter((p) => mustSplit(p, o)), rest = found.filter((p) => !mustSplit(p, o));
+  const maybe = rest.filter((p) => couldSplit(p, o)), unclear = rest.filter((p) => p.verdict === "unclear");
+  const fine = rest.filter((p) => !maybe.includes(p) && p.verdict !== "unclear"), none = all.filter((x) => !x.pair);
   if (split.length) out.push(`<section><h2>Keep apart</h2>${split.map(pairDetails).join("")}</section>`);
-  if (maybe.length) out.push(`<section><h2>Apart if you want to be careful</h2><p class="small sans">Only studies suggest this. “Best absorption” separates them.</p>${maybe.map(pairDetails).join("")}</section>`);
-  if (fine.length || unread.length) out.push(`<section><h2>No need to separate</h2>${fine.map(pairDetails).join("")}
-    ${unread.length ? `<details data-key="unread"><summary>${unread.length} other pair${unread.length > 1 ? "s" : ""} <span class="say">We didn't look for studies</span></summary><div class="details-body"><p>We came across no clash between these in the pages we read. We didn't search for studies of each pair, so this isn't proof that there is none.</p><p class="small sans">${unread.map((x) => cap(`${shortName(x.a)} and ${shortName(x.b)}`)).join("; ")}.</p></div></details>` : ""}</section>`);
+  if (maybe.length) out.push(`<section><h2>Apart if you want to be careful</h2><p class="small sans">Only studies suggest this. “Best absorption” separates them, unless they're in the same tablet.</p>${maybe.map(pairDetails).join("")}</section>`);
+  if (none.length) out.push(`<section><h2>No study found</h2><details data-key="none"><summary><span class="pair">${none.length} pair${none.length > 1 ? "s" : ""}</span> <span class="say">We don't know whether ${none.length > 1 ? "these clash" : "this clashes"}</span></summary><div class="details-body">
+    <p>We searched PubMed and found no study in people that tested one with the other. The NIH and NHS pages we read name no clash either. That isn't proof that there is none.</p><p class="small sans">${none.map((x) => cap(`${shortName(x.a)} and ${shortName(x.b)}`)).join("; ")}.</p></div></details></section>`);
+  if (unclear.length) out.push(`<section><h2>Not settled</h2><p class="small sans">The evidence is thin or mixed, so the plan doesn't separate these.</p>${unclear.map(pairDetails).join("")}</section>`);
+  if (fine.length) out.push(`<section><h2>No reason found to separate</h2>${fine.map(pairDetails).join("")}</section>`);
 
   const adds = PAIRS.flatMap((p) => ([[p.a, p.b], [p.b, p.a]] as const).flatMap(([have, other]) => {
     const add = p.add?.[have];

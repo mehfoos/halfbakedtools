@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { byId, CONDITIONS, saysNothingFound, PAIRS, pairOf, PRESETS, SUPPLEMENT_IDS, SUPPLEMENTS, type Fact } from "./data.ts";
+import { byId, CONDITIONS, saysNothingFound, PAIRS, pairOf, NO_STUDY, PRESETS, SUPPLEMENT_IDS, SUPPLEMENTS, type Fact } from "./data.ts";
 import { MEDICINES } from "./medicines.ts";
 
 const refs = JSON.parse(readFileSync(new URL("../references.json", import.meta.url), "utf8")).sources as { id: string }[];
@@ -28,6 +28,13 @@ test("supplements and pairs are listed once each, and pairs are found in either 
   assert.deepEqual(SUPPLEMENTS.map((s) => s.id), [...SUPPLEMENT_IDS]);
   assert.equal(new Set(PAIRS.map((p) => [p.a, p.b].sort().join())).size, PAIRS.length);
   for (const p of PAIRS) { assert.notEqual(p.a, p.b); assert.equal(pairOf(p.b, p.a), p); assert.ok(byId.has(p.a) && byId.has(p.b)); }
+});
+
+test("every possible pair is accounted for once: either something was found, or it was searched for and nothing was", () => {
+  const key = (a: string, b: string) => [a, b].sort().join("+");
+  const listed = [...PAIRS.map((p) => key(p.a, p.b)), ...NO_STUDY.map(([a, b]) => key(a, b))];
+  const all = SUPPLEMENT_IDS.flatMap((a, i) => SUPPLEMENT_IDS.slice(i + 1).map((b) => key(a, b)));
+  assert.deepEqual(listed.sort(), all.sort());
 });
 
 test("pairs always kept apart rest on an official source", () => {

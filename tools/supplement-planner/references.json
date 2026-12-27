@@ -1819,6 +1819,788 @@
           "sha256": "2ec1242e5fe1e59d26cfd2a29247630eeac811813b043862be4020ed3157723b"
         }
       ]
+    },
+    {
+      "id": "a-c-levels",
+      "pre": "S. Sasaki et al.,",
+      "title": "Effects of three-month oral supplementation of beta-carotene and vitamin C on serum concentrations of carotenoids and vitamins in middle-aged subjects: a pilot study for a randomized controlled trial to prevent gastric cancer in high-risk Japanese population",
+      "style": "quoted",
+      "post": "<i>Jpn J Cancer Res</i>, vol. 91, no. 5, pp. 464–70, 2000, doi: 10.1111/j.1349-7006.2000.tb00968.x. PubMed 10835489.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10835489/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Beta-carotene with vitamin C: blood levels (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "sasaki2000_a-c-levels-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "a-calcium",
+      "pre": "J. Corte-Real et al.,",
+      "title": "No influence of supplemental dietary calcium intake on the bioavailability of spinach carotenoids in humans",
+      "style": "quoted",
+      "post": "<i>Br J Nutr</i>, vol. 117, no. 11, pp. 1560–1569, 2017, doi: 10.1017/S0007114517001532. PubMed 28651681.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28651681/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Calcium and beta-carotene absorption from a meal (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "cortereal2017_a-calcium-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "a-zinc-children",
+      "pre": "M. M. Rahman et al.,",
+      "title": "Synergistic effect of zinc and vitamin A on the biochemical indexes of vitamin A nutrition in children",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 75, no. 1, pp. 92–8, 2002, doi: 10.1093/ajcn/75.1.92. PubMed 11756065.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11756065/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Zinc with vitamin A in children (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "rahman2002_a-zinc-children-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "a-zinc-review",
+      "pre": "P. Christian and K. P. West,",
+      "title": "Interactions between zinc and vitamin A: an update",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 68, no. 2 Suppl, pp. 435S–441S, 1998, doi: 10.1093/ajcn/68.2.435S. PubMed 9701158.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9701158/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Review of zinc and vitamin A (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "christian1998_a-zinc-review-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "b-complex",
+      "pre": "M. Lindschinger et al.,",
+      "title": "Bioavailability of natural versus synthetic B vitamins and their effects on metabolic processes",
+      "style": "quoted",
+      "post": "<i>MMW Fortschr Med</i>, vol. 162, no. Suppl 4, pp. 17–27, 2020, doi: 10.1007/s15006-020-0230-4. PubMed 32189314.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32189314/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "B vitamins taken as a complex: blood levels (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "lindschinger2020_b-complex-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "b6-c",
+      "pre": "R. A. Jacob et al.,",
+      "title": "Experimental vitamin C depletion and supplementation in young men. Nutrient interactions and dental health effects",
+      "style": "quoted",
+      "post": "<i>Ann N Y Acad Sci</i>, vol. 498, pp. 333–46, 1987, doi: 10.1111/j.1749-6632.1987.tb23772.x. PubMed 3476001.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3476001/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin C and markers of vitamin B6 (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "jacob1987_b6-c-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "b6-magnesium",
+      "pre": "E. Pouteau et al.,",
+      "title": "Superiority of magnesium and vitamin B6 over magnesium alone on severe stress in healthy adults with low magnesemia: A randomized, single-blind clinical trial",
+      "style": "quoted",
+      "post": "<i>PLoS One</i>, vol. 13, no. 12, p. e0208454, 2018, doi: 10.1371/journal.pone.0208454. PubMed 30562392.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/30562392/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Magnesium with and without vitamin B6 (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "pouteau2018_b6-magnesium-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "b-omega3",
+      "pre": "P. Galan et al.,",
+      "title": "Effects of B vitamins and omega 3 fatty acids on cardiovascular diseases: a randomised placebo controlled trial",
+      "style": "quoted",
+      "post": "<i>BMJ</i>, vol. 341, p. c6273, 2010, doi: 10.1136/bmj.c6273. PubMed 21115589.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21115589/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "B vitamins with omega-3 (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "galan2010_b-omega3-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "folate-omega3",
+      "pre": "S. Krauss-Etschmann et al.,",
+      "title": "Effects of fish-oil and folate supplementation of pregnant women on maternal and fetal plasma concentrations of docosahexaenoic acid and eicosapentaenoic acid: a European randomized multicenter trial",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 85, no. 5, pp. 1392–400, 2007, doi: 10.1093/ajcn/85.5.1392. PubMed 17490978.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17490978/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Folate with fish oil in pregnancy (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "kraussetschmann2007_folate-omega3-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "b12-calcium",
+      "pre": "J. Muralidharan et al.,",
+      "title": "Effect of calcium supplementation on reversing metformin-based inhibition of vitamin B12 bioavailability in healthy adults using a [13C] cyanocobalamin tracer - A pilot study",
+      "style": "quoted",
+      "post": "<i>Clin Nutr ESPEN</i>, vol. 62, pp. 76–80, 2024, doi: 10.1016/j.clnesp.2024.04.024. PubMed 38901951.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38901951/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Calcium, metformin and B12 absorption (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "muralidharan2024_b12-calcium-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "b12-zinc-women",
+      "pre": "H. Vázquez-Lorente et al.,",
+      "title": "Effect of zinc supplementation on circulating concentrations of homocysteine, vitamin B12, and folate in a postmenopausal population",
+      "style": "quoted",
+      "post": "<i>J Trace Elem Med Biol</i>, vol. 71, p. 126942, 2022, doi: 10.1016/j.jtemb.2022.126942. PubMed 35149326.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35149326/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Zinc and vitamin B12 levels in women (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "vazquezlorente2022_b12-zinc-women-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "b12-zinc-children",
+      "pre": "I. Sonmez Ozkarakaya et al.,",
+      "title": "Effect of zinc supplementation on hemogram parameters and circulating concentrations of homocysteine, vitamin B12, and folate in zinc-deficient children and adolescents",
+      "style": "quoted",
+      "post": "<i>J Trace Elem Med Biol</i>, vol. 65, p. 126724, 2021, doi: 10.1016/j.jtemb.2021.126724. PubMed 33550037.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33550037/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Zinc and vitamin B12 levels in children (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "ozkarakaya2021_b12-zinc-children-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "c-e-levels",
+      "pre": "I. M. Hamilton et al.,",
+      "title": "Interactions between vitamins C and E in human subjects",
+      "style": "quoted",
+      "post": "<i>Br J Nutr</i>, vol. 84, no. 3, pp. 261–7, 2000, doi: 10.1017/s0007114500001537. PubMed 10967604.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10967604/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamins C and E: blood levels (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "hamilton2000_c-e-levels-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "c-e-vessels",
+      "pre": "A. W. Ashor et al.,",
+      "title": "Effect of vitamin C and vitamin E supplementation on endothelial function: a systematic review and meta-analysis of randomised controlled trials",
+      "style": "quoted",
+      "post": "<i>Br J Nutr</i>, vol. 113, no. 8, pp. 1182–94, 2015, doi: 10.1017/S0007114515000227. PubMed 25919436.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25919436/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamins C and E alone and together: blood vessels (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "ashor2015_c-e-vessels-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "c-calcium",
+      "pre": "C. S. Tsao et al.,",
+      "title": "Effect of ascorbic acid on calcium elimination in humans",
+      "style": "quoted",
+      "post": "<i>J Nutr Sci Vitaminol (Tokyo)</i>, vol. 32, no. 4, pp. 437–46, 1986, doi: 10.3177/jnsv.32.437. PubMed 3806257.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3806257/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin C and calcium in urine (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "tsao1986_c-calcium-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "c-zinc",
+      "pre": "N. W. Solomons et al.,",
+      "title": "Studies on the bioavailability of zinc in man. III. Effects of ascorbic acid on zinc absorption",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 32, no. 12, pp. 2495–9, 1979, doi: 10.1093/ajcn/32.12.2495. PubMed 506973.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/506973/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin C and zinc absorption (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "solomons1979_c-zinc-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "d-folate",
+      "pre": "G. A. Kullak-Ublick et al.,",
+      "title": "No major effects of vitamin D3 (1,25 dihydroxyvitamin D3) on absorption and pharmacokinetics of folic acid and fexofenadine in healthy volunteers",
+      "style": "quoted",
+      "post": "<i>Eur J Clin Pharmacol</i>, vol. 72, no. 7, pp. 797–805, 2016, doi: 10.1007/s00228-016-2050-0. PubMed 27023466.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27023466/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Active vitamin D and folic acid absorption (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "kullakublick2016_d-folate-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "d-iron-older",
+      "pre": "A. A. Lamikanra et al.,",
+      "title": "Effect of supplementation with vitamin D on biochemical markers of iron status and erythropoiesis in older people: BEST-D trial",
+      "style": "quoted",
+      "post": "<i>Br J Nutr</i>, vol. 134, no. 1, pp. 28–34, 2025, doi: 10.1017/S0007114525103516. PubMed 40452069.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40452069/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin D and iron levels in older people (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "lamikanra2025_d-iron-older-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "d-iron-children",
+      "pre": "N. Rasyid Ridha et al.,",
+      "title": "Effectiveness of Combined Vitamin D and Iron Supplementation on Iron Status in Children with Iron Deficiency Anemia: A Randomized Controlled Trial",
+      "style": "quoted",
+      "post": "<i>J Med Invest</i>, vol. 72, no. 3.4, pp. 337–342, 2025, doi: 10.2152/jmi.72.337. PubMed 41183935.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41183935/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron with and without vitamin D in children (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "ridha2025_d-iron-children-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "d-zinc",
+      "pre": "H. Vázquez-Lorente et al.,",
+      "title": "Effectiveness of eight-week zinc supplementation on vitamin D3 status and leptin levels in a population of postmenopausal women: a double-blind randomized trial",
+      "style": "quoted",
+      "post": "<i>J Trace Elem Med Biol</i>, vol. 65, p. 126730, 2021, doi: 10.1016/j.jtemb.2021.126730. PubMed 33607357.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33607357/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Zinc and vitamin D levels (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "vazquezlorente2021_d-zinc-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "d-omega3-form",
+      "pre": "K. Holvik et al.,",
+      "title": "A randomised comparison of increase in serum 25-hydroxyvitamin D concentration after 4 weeks of daily oral intake of 10 microg cholecalciferol from multivitamin tablets or fish oil capsules in healthy young adults",
+      "style": "quoted",
+      "post": "<i>Br J Nutr</i>, vol. 98, no. 3, pp. 620–5, 2007, doi: 10.1017/S000711450773074X. PubMed 17456248.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17456248/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin D in fish oil or in tablets (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "holvik2007_d-omega3-form-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "d-omega3-children",
+      "pre": "V. De Cosmi et al.,",
+      "title": "Effect of Vitamin D and Docosahexaenoic Acid Co-Supplementation on Vitamin D Status, Body Composition, and Metabolic Markers in Obese Children: A Randomized, Double Blind, Controlled Study",
+      "style": "quoted",
+      "post": "<i>Nutrients</i>, vol. 14, no. 7, 2022, doi: 10.3390/nu14071397. PubMed 35406010.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35406010/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin D with DHA in children (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "cosmi2022_d-omega3-children-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "e-iron",
+      "pre": "M. Tang et al.,",
+      "title": "Effect of Vitamin E With Therapeutic Iron Supplementation on Iron Repletion and Gut Microbiome in US Iron Deficient Infants and Toddlers",
+      "style": "quoted",
+      "post": "<i>J Pediatr Gastroenterol Nutr</i>, vol. 63, no. 3, pp. 379–85, 2016, doi: 10.1097/MPG.0000000000001154. PubMed 27548249.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27548249/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron with and without vitamin E in young children (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "tang2016_e-iron-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "e-selenium",
+      "pre": "E. A. Klein et al.,",
+      "title": "Vitamin E and the risk of prostate cancer: the Selenium and Vitamin E Cancer Prevention Trial (SELECT)",
+      "style": "quoted",
+      "post": "<i>JAMA</i>, vol. 306, no. 14, pp. 1549–56, 2011, doi: 10.1001/jama.2011.1437. PubMed 21990298.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21990298/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin E and selenium, alone and together (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "klein2011_e-selenium-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "e-omega3-men",
+      "pre": "G. Eslamian et al.,",
+      "title": "Effects of coadministration of DHA and vitamin E on spermatogram, seminal oxidative stress, and sperm phospholipids in asthenozoospermic men: a randomized controlled trial",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 112, no. 3, pp. 707–719, 2020, doi: 10.1093/ajcn/nqaa124. PubMed 32453396.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32453396/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "DHA with vitamin E: blood levels (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "eslamian2020_e-omega3-men-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "e-omega3-women",
+      "pre": "R. C. Wander et al.,",
+      "title": "Effects of interaction of RRR-alpha-tocopheryl acetate and fish oil on low-density-lipoprotein oxidation in postmenopausal women with and without hormone-replacement therapy",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 63, no. 2, pp. 184–93, 1996, doi: 10.1093/ajcn/63.2.184. PubMed 8561059.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8561059/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin E with fish oil: blood levels (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "wander1996_e-omega3-women-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "folate-iron",
+      "pre": "O. Schuster et al.,",
+      "title": "Pharmacokinetics and relative bioavailability of iron and folic acid in healthy volunteers",
+      "style": "quoted",
+      "post": "<i>Arzneimittelforschung</i>, vol. 43, no. 7, pp. 761–6, 1993. PubMed 8369010.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8369010/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Folic acid and iron in one tablet (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "schuster1993_folate-iron-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "folate-minerals",
+      "pre": "D. B. Milne et al.,",
+      "title": "Effect of oral folic acid supplements on zinc, copper, and iron absorption and excretion",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 39, no. 4, pp. 535–9, 1984, doi: 10.1093/ajcn/39.4.535. PubMed 6711464.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6711464/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Folic acid and zinc, copper and iron losses (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "milne1984_folate-minerals-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "copper-minerals",
+      "pre": "C. Kies and J. M. Harms,",
+      "title": "Copper absorption as affected by supplemental calcium, magnesium, manganese, selenium and potassium",
+      "style": "quoted",
+      "post": "<i>Adv Exp Med Biol</i>, vol. 258, pp. 45–58, 1989, doi: 10.1007/978-1-4613-0537-8_4. PubMed 2697140.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2697140/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Calcium, magnesium and selenium with copper (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "kies1989_copper-minerals-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "calcium-selenium",
+      "pre": "D. H. Holben et al.,",
+      "title": "Selenium intakes, absorption, retention, and status in adolescent girls",
+      "style": "quoted",
+      "post": "<i>J Am Diet Assoc</i>, vol. 102, no. 8, pp. 1082–7, 2002, doi: 10.1016/s0002-8223(02)90244-0. PubMed 12171452.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12171452/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Calcium and selenium absorption (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "holben2002_calcium-selenium-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "calcium-omega3",
+      "pre": "M. C. Kruger et al.,",
+      "title": "Calcium, gamma-linolenic acid and eicosapentaenoic acid supplementation in senile osteoporosis",
+      "style": "quoted",
+      "post": "<i>Aging (Milano)</i>, vol. 10, no. 5, pp. 385–94, 1998, doi: 10.1007/BF03339885. PubMed 9932142.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9932142/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Calcium with EPA and an omega-6 fat: bone density (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "kruger1998_calcium-omega3-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-selenium",
+      "pre": "E. B. Dawson et al.,",
+      "title": "The apparent effect of iron supplementation on serum selenium levels in teenage pregnancy",
+      "style": "quoted",
+      "post": "<i>Biol Trace Elem Res</i>, vol. 77, no. 3, pp. 209–17, 2000, doi: 10.1385/BTER:77:3:209. PubMed 11204463.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11204463/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron and blood selenium in pregnancy (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "dawson2000_iron-selenium-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-omega3-absorption",
+      "pre": "M. A. Uyoga et al.,",
+      "title": "Omega-3 Long-Chain Polyunsaturated Fatty Acid Supplementation Did Not Reduce Inflammation to Improve Iron Absorption in South African Women Living with Overweight or Obesity",
+      "style": "quoted",
+      "post": "<i>J Nutr</i>, vol. 156, no. 2, p. 101280, 2026, doi: 10.1016/j.tjnut.2025.101280. PubMed 41456679.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41456679/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Omega-3 and iron absorption (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "uyoga2026_iron-omega3-absorption-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-omega3-levels",
+      "pre": "E. García-Maldonado et al.,",
+      "title": "A microalgae docosahexaenoic acid supplement does not modify the influence of sex and diet on iron status in Spanish vegetarians or omnivores: A randomized placebo-controlled crossover study",
+      "style": "quoted",
+      "post": "<i>Nutrition</i>, vol. 118, p. 112282, 2024, doi: 10.1016/j.nut.2023.112282. PubMed 38042044.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/38042044/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "DHA and iron levels (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "garciamaldonado2024_iron-omega3-levels-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "selenium-zinc",
+      "pre": "B. Sandström et al.,",
+      "title": "Retention of selenium (75Se), Zinc (65Zn) and manganese (54Mn) in humans after intake of a labelled vitamin and mineral supplement",
+      "style": "quoted",
+      "post": "<i>J Trace Elem Electrolytes Health Dis</i>, vol. 1, no. 1, pp. 33–8, 1987. PubMed 2856562.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2856562/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Selenium and zinc absorbed from one supplement (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "sandstrom1987_selenium-zinc-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "d-iron-adults",
+      "pre": "H. N. Yadav et al.,",
+      "title": "Vitamin D Supplementation Enhances Hematologic Recovery in Vitamin D-Deficient Adults with Iron Deficiency Anemia",
+      "style": "quoted",
+      "post": "<i>J Nutr</i>, vol. 156, no. 12, p. 101832, 2026, doi: 10.1016/j.tjnut.2026.101832. PubMed 42744242.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42744242/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron with and without vitamin D in adults (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "yadav2026_d-iron-adults-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "e-copper-zinc",
+      "pre": "N. Sultana et al.,",
+      "title": "Role of vitamin E supplementation on serum levels of copper and zinc in hemolytic anemic patients with G6PD deficiency",
+      "style": "quoted",
+      "post": "<i>Mymensingh Med J</i>, vol. 17, no. 2 Suppl, pp. S84–90, 2008. PubMed 18946458.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18946458/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin E and blood copper and zinc (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "sultana2008_e-copper-zinc-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "e-calcium",
+      "pre": "T. Theka et al.,",
+      "title": "Effects of vitamin E ingestion on plasma and urinary risk factors for calcium oxalate urolithiasis in two population groups having different stone-risk profiles: evidence of different physiological handling mechanisms",
+      "style": "quoted",
+      "post": "<i>Urol Res</i>, vol. 40, no. 2, pp. 113–20, 2012, doi: 10.1007/s00240-011-0440-4. PubMed 22138758.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22138758/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin E and calcium in urine (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "theka2012_e-calcium-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "a-zinc-trial",
+      "pre": "E. C. Muñoz et al.,",
+      "title": "Iron and zinc supplementation improves indicators of vitamin A status of Mexican preschoolers",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 71, no. 3, pp. 789–94, 2000, doi: 10.1093/ajcn/71.3.789. PubMed 10702174.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10702174/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Zinc and vitamin A levels in children (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "munoz2000_a-zinc-trial-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "iron-folate-minerals",
+      "pre": "J. Suliburska et al.,",
+      "title": "Effect of Iron and Folic Acid Supplementation on the Level of Essential and Toxic Elements in Young Women",
+      "style": "quoted",
+      "post": "<i>Int J Environ Res Public Health</i>, vol. 18, no. 3, 2021, doi: 10.3390/ijerph18031360. PubMed 33540920.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33540920/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Iron with folic acid: blood calcium and magnesium (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "suliburska2021_iron-folate-minerals-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "c-folate",
+      "pre": "B. Carter et al.,",
+      "title": "Absorption of folic acid and ascorbic acid from nutrient comparable beverages",
+      "style": "quoted",
+      "post": "<i>J Food Sci</i>, vol. 75, no. 9, pp. H289–93, 2010, doi: 10.1111/j.1750-3841.2010.01844.x. PubMed 21535602.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21535602/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin C and folic acid absorbed from one drink (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "carter2010_c-folate-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "b6-e",
+      "pre": "K. M. Thakker et al.,",
+      "title": "Dosage form and formulation effects on the bioavailability of vitamin E, riboflavin, and vitamin B-6 from multivitamin preparations",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 45, no. 6, pp. 1472–9, 1987, doi: 10.1093/ajcn/45.6.1472. PubMed 3591727.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/3591727/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamins B6 and E absorbed from multivitamins (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "thakker1987_b6-e-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "b12-athletes",
+      "pre": "M. Gierach and P. V. Czaj,",
+      "title": "Longitudinal Changes in Iron-Related Biomarkers, 25-Hydroxyvitamin D, Vitamin B12, Calcium, and Magnesium in Supplemented Male Runners and Triathletes Across a Competitive Season: A Prospective Single-Arm Study",
+      "style": "quoted",
+      "post": "<i>Nutrients</i>, vol. 18, no. 23, 2026, doi: 10.3390/nu18233898. PubMed 43174865.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/43174865/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "B12 taken with vitamin D, iron and magnesium: blood levels (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "gierach2026_b12-athletes-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "a-folate",
+      "pre": "F. Ahmed et al.,",
+      "title": "Concomitant supplemental vitamin A enhances the response to weekly supplemental iron and folic acid in anemic teenagers in urban Bangladesh",
+      "style": "quoted",
+      "post": "<i>Am J Clin Nutr</i>, vol. 74, no. 1, pp. 108–15, 2001, doi: 10.1093/ajcn/74.1.108. PubMed 11451725.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11451725/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Vitamin A added to iron and folic acid (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "ahmed2001_a-folate-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "a-copper",
+      "pre": "E. J. Johnson et al.,",
+      "title": "Bioavailability of AREDS1 micronutrients from softgel capsules and tablets: a pilot study",
+      "style": "quoted",
+      "post": "<i>Mol Vis</i>, vol. 20, pp. 1228–42, 2014. PubMed 25352732.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25352732/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Beta-carotene and copper absorbed from one supplement (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "johnson2014_a-copper-abstract.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "a-c-cervix",
+      "pre": "D. Mackerras et al.,",
+      "title": "Randomized double-blind trial of beta-carotene and vitamin C in women with minor cervical abnormalities",
+      "style": "quoted",
+      "post": "<i>Br J Cancer</i>, vol. 79, no. 9-10, pp. 1448–53, 1999, doi: 10.1038/sj.bjc.6690231. PubMed 10188889.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10188889/",
+      "licence": "Copyright of the publisher or authors, cited only",
+      "usedFor": "Beta-carotene with vitamin C in women with early cervical changes (only the abstract was read)",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "mackerras1999_a-c-cervix-abstract.html",
+          "pending": true
+        }
+      ]
     }
   ]
 }

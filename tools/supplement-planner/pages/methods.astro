@@ -5,7 +5,7 @@ import Caveat from "@site/components/Caveat.astro";
 import { referencesFor } from "@site/lib/references.ts";
 import references from "../references.json";
 import "../web/supplements.css";
-import { EVIDENCE_LABEL, EVIDENCE_MEANING, PAIRS, PRESETS, SUPPLEMENTS, SUPPLEMENT_IDS, nameOf, shortName, type Evidence, type Verdict } from "../web/data.ts";
+import { EVIDENCE_LABEL, EVIDENCE_MEANING, NO_STUDY, PAIRS, PRESETS, SUPPLEMENTS, SUPPLEMENT_IDS, nameOf, shortName, type Evidence, type Verdict } from "../web/data.ts";
 import { MEDICINES } from "../web/medicines.ts";
 const { cite } = referencesFor(references);
 const RULE: Record<Verdict, string> = {
@@ -36,7 +36,15 @@ const abstractOnly = papers.filter((s) => s.usedFor.includes("only the abstract"
   <p>Your supplements and settings are kept in the page's address, so you can bookmark a plan. Medicines are left out of the address.</p>
 
   <h2>Data</h2>
-  <p>Official guidance comes from fact sheets for health professionals by the US National Institutes of Health (NIH), which are public domain, and from NHS pages, which are under the Open Government Licence. Studies were found by searching PubMed for 25 questions, most of them about one pair or one form. Each statement in the planner carries its own reference numbers.</p>
+  <p>Official guidance comes from fact sheets for health professionals by the US National Institutes of Health (NIH), which are public domain, and from NHS pages, which are under the Open Government Licence. Studies were found by searching PubMed: first for 25 questions, most of them about one pair or one form, then for each of the 82 pairs those hadn't covered. Each statement in the planner carries its own reference numbers.</p>
+  <details><summary>How the 82 pairs were searched</summary><div class="details-body">
+    <p>Two PubMed searches for each pair, on 27 December 2026:</p>
+    <ol>
+      <li>Both names in the title, with “absorption”, “bioavailability”, “interaction” or “co-administration”, and “supplement”, “dose”, “oral”, “tablet”, “capsule” or “ingest”, in the title or summary. Studies done only in animals were left out.</li>
+      <li>Both names anywhere in the title or summary, with “absorption”, “bioavailability”, “interaction”, “co-supplementation”, “inhibits” or “enhances” in the title, and “supplement”, “dose” or “oral” in the title or summary. Only papers PubMed has marked as human studies, so very recent ones may be missed.</li>
+    </ol>
+    <p>Other names were included, such as “retinol” for vitamin A and “DHA” for omega-3. The searches gave 660 papers. We read every title, and the summary wherever the title suggested the pair had been tested. A paper was used if people took one of the pair and the study measured the other, if it compared one with both, or if it measured how much of each reached the blood when both were taken. Papers that only compared people's diets or blood levels weren't used, and nor were trials that only compared a mixture with a dummy pill, which can't show whether its parts clash. Two more papers, both large trials, were found by following up trials named in the results. We found something on {82 - NO_STUDY.length} of the 82.</p>
+  </div></details>
   <h3>Evidence labels</h3>
   <table><thead><tr><th>Label</th><th>Meaning</th></tr></thead><tbody>
     {(Object.keys(EVIDENCE_LABEL) as Evidence[]).map((e) => <tr><td><strong>{EVIDENCE_LABEL[e]}</strong></td><td>{EVIDENCE_MEANING[e]}</td></tr>)}
@@ -56,7 +64,7 @@ const abstractOnly = papers.filter((s) => s.usedFor.includes("only the abstract"
   <details><summary>Food rule for each supplement</summary><div class="details-body"><div class="table-scroll"><table><thead><tr><th>Supplement</th><th>Rule</th><th>Why</th></tr></thead><tbody>
     {SUPPLEMENTS.map((s) => <tr><td>{s.name}</td><td>{FOOD[s.food]}{s.foodWhy.assumed ? " (assumed)" : ""}</td><td>{s.foodWhy.text} <Fragment set:html={cite(...s.foodWhy.refs)} /></td></tr>)}
   </tbody></table></div></div></details>
-  <details><summary>Rule for each pair we looked into <span class="summary-note">{PAIRS.length} of {allPairs} possible pairs</span></summary><div class="details-body"><div class="table-scroll"><table><thead><tr><th>Pair</th><th>What the planner does</th><th>Evidence</th><th>Sources</th></tr></thead><tbody>
+  <details><summary>Rule for each pair we found something on <span class="summary-note">{PAIRS.length} of {allPairs} possible pairs</span></summary><div class="details-body"><div class="table-scroll"><table><thead><tr><th>Pair</th><th>What the planner does</th><th>Evidence</th><th>Sources</th></tr></thead><tbody>
     {PAIRS.map((p) => <tr><td>{cap(shortName(p.a))} and {shortName(p.b)}</td><td>{RULE[p.verdict]}</td><td>{EVIDENCE_LABEL[p.evidence]}</td><td><Fragment set:html={cite(...new Set(p.facts.flatMap((f) => f.refs)))} /></td></tr>)}
   </tbody></table></div></div></details>
   <details><summary>Every medicine and what it is listed with</summary><div class="details-body"><div class="table-scroll"><table><thead><tr><th>Medicine</th><th>Listed with</th><th>Sources</th></tr></thead><tbody>
@@ -68,7 +76,8 @@ const abstractOnly = papers.filter((s) => s.usedFor.includes("only the abstract"
   <Caveat kind="assumption">“Different times” is turned into different meals. None of our sources gives a number of hours between two supplements.</Caveat>
   <Caveat kind="assumption">Vitamin C and sodium selenite are separated under “Best absorption” at any dose, even at meals. The study that found a clash tested 1 g of vitamin C on an empty stomach <Fragment set:html={cite("selenium-c")} />. This is caution, not a finding.</Caveat>
   <ul class="prose">
-    <li><strong>Pairs we didn't look into:</strong> {allPairs - PAIRS.length} of {allPairs}. The planner lists yours, says we didn't search for them, and doesn't separate them.</li>
+    <li><strong>Pairs with no study found:</strong> {NO_STUDY.length} of {allPairs}. The planner lists yours under “No study found” and doesn't separate them. That is missing evidence, not a finding that they're fine together. They are: {NO_STUDY.map(([a, b]) => `${shortName(a)} and ${shortName(b)}`).join("; ")}.</li>
+    <li><strong>Three or more together:</strong> the plan is built from pairs. We haven't checked whole combinations.</li>
     <li><strong>Doses aren't asked for.</strong> The NIH describes the effect of iron on zinc from 25 mg of iron upwards <Fragment set:html={cite("ods-zinc")} />. The planner separates them at any dose, so it may be stricter than it needs to be.</li>
     <li><strong>Left out:</strong> children, herbal products, probiotics, protein powders, and other vitamins and minerals such as iodine, biotin and potassium.</li>
     <li><strong>Whether you need a supplement</strong> is a separate question that this tool doesn't answer.</li>
@@ -76,7 +85,7 @@ const abstractOnly = papers.filter((s) => s.usedFor.includes("only the abstract"
   </ul>
 
   <h2>What has been checked</h2>
-  <p>The NIH and NHS pages were read on 25 and 26 December 2026. On the NIH pages, most of the text shows only after you press “Expand All”. Of the {papers.length} studies, {abstractOnly} were read only as abstracts, because the full paper wasn't free to read or we didn't get to it. The reference list says which. A paper's details can change how its result should be read, so treat those lines with more care. A second reader, working separately, then compared every statement with its source and ran 147,454 plans. We corrected what they found. Both readers were AI (Claude).</p>
+  <p>The NIH and NHS pages were read on 25 and 26 December 2026. On the NIH pages, most of the text shows only after you press “Expand All”. Of the {papers.length} studies, {abstractOnly} were read only as abstracts, because the full paper wasn't free to read or we didn't get to it. The reference list says which. A paper's details can change how its result should be read, so treat those lines with more care. A second reader, working separately, then compared every statement with its source and ran 147,454 plans. We corrected what they found. Both readers were AI (Claude). For the 82 pairs added on 27 December, a separate AI reader compared each statement with the paper's summary, and we corrected what it found.</p>
   <Caveat kind="unverified">No pharmacist or doctor has reviewed this tool.</Caveat>
 
   <h2>Limitations</h2>
@@ -89,6 +98,6 @@ const abstractOnly = papers.filter((s) => s.usedFor.includes("only the abstract"
   </ul>
 
   <h2>Changes</h2>
-  <ul class="prose small"><li><strong>26 December 2026:</strong> first version.</li></ul>
+  <ul class="prose small"><li><strong>27 December 2026:</strong> the other 82 pairs searched for. The headline now says “as far as we checked”, and pairs with no study have their own section. No pair moved into or out of “Keep apart”.</li><li><strong>26 December 2026:</strong> first version.</li></ul>
   </div>
 </ToolLayout>
