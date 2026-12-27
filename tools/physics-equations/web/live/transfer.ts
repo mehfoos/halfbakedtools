@@ -20,7 +20,7 @@ const pipe: Live = {
   caption: "Upper half of a hot pipe (brown) in its insulation, cut across. The thin rings are 1 cm apart. The bars stand under these rings and show how much the temperature drops in each of them. The outermost ring may be thinner than 1 cm. Right: the heat that one metre of pipe loses. The two surfaces of the insulation are held at steady temperatures.",
   controls: [
     { s: "r_o", name: "outside radius of the insulation", unit: "cm", min: 3, max: 12, step: 0.1, start: 6 },
-    { s: "r_i", name: "radius of the pipe inside", unit: "cm", min: 1, max: 2, step: 0.1, start: 2 },
+    { s: "r_i", name: "outside radius of the pipe, where the insulation begins", unit: "cm", min: 1, max: 2, step: 0.1, start: 2 },
     { s: "Delta_T", name: "temperature difference between inside and outside", unit: "K", min: 20, max: 80, step: 1, start: 60 },
     { s: "k", name: "thermal conductivity of the insulation", unit: "W/m/K", min: 0.03, max: 0.06, step: 0.001, start: 0.035, marks: [["Polystyrene foam", 0.035]] },
     fixed("L", "length of the pipe", "m", 1),
@@ -66,7 +66,7 @@ const films: Live = {
     { s: "h_1", name: "heat transfer on the warm side", unit: "W/m^2/K", min: 8, max: 80, step: 1, start: 8 },
     { s: "h_2", name: "heat transfer on the cold side", unit: "W/m^2/K", min: 8, max: 80, step: 1, start: 40 },
     { s: "Delta_r", name: "thickness of the wall", unit: "mm", min: 2, max: 20, step: 0.5, start: 4 },
-    { s: "k", name: "thermal conductivity of the wall", unit: "W/m/K", min: 0.2, max: 2, step: 0.02, start: 0.84, marks: [["Glass", 0.84]] },
+    { s: "k", name: "thermal conductivity of the wall", unit: "W/m/K", min: 0.2, max: 2, step: 0.02, start: 0.84, marks: [["Glass, average", 0.84]] },
   ],
   finds: { "overall-heat-transfer-coefficient": overall },
   draw(v, _t, kept) {
@@ -149,7 +149,7 @@ export const arrives = (v: Values): number => v.epsilon_2 / (1 - (1 - v.epsilon_
 const BOTTLE: Values = { T_1: 373, T_2: 293, epsilon_1: 0.9, epsilon_2: 0.9 };
 const plates: Live = {
   id: "silver-walls", entries: ["radiation-between-plates"], title: "Silver the walls of a thermos bottle", w: 360, h: 236, unit: "W/m^2", moves: false, keeps: true,
-  caption: "Two large plates with a vacuum between them. The band follows the radiation that plate 1 sends out. It always starts with the same width, although a shiny plate sends out less. At each plate a part is absorbed, the same part at every wavelength, and the rest bounces on, so the band gets narrower. Only the first seven crossings are drawn. The bar below is the net heat flow between the plates, inside the outline of what two black plates would exchange.",
+  caption: "Two large plates with a vacuum between them, plate 1 on the left. The band follows the radiation that plate 1 sends out. It always starts with the same width, although a shiny plate sends out less. At each plate a part is absorbed, the same part at every wavelength, and the rest bounces on, so the band gets narrower. Only the first seven crossings are drawn. The bar below is the net heat flow between the plates, inside the outline of what two black plates would exchange.",
   controls: [
     { s: "epsilon_1", name: "emissivity of plate 1 (small is shiny, 1 is black)", unit: "", min: 0.02, max: 1, step: 0.01, start: 0.5 },
     { s: "epsilon_2", name: "emissivity of plate 2", unit: "", min: 0.02, max: 1, step: 0.01, start: 0.5 },
@@ -178,7 +178,7 @@ const plates: Live = {
     return `${d > 0 ? "Plate 1 is warmer, so the net heat goes to plate 2." : "Plate 2 is warmer, so the net heat goes to plate 1 and counts as negative."} ${g >= 1 ? "Both are black: nothing bounces." : `It is ${pct(g)} of what two black plates would exchange.`}`;
   },
   guesses: [
-    { ask: "Silver only one of the two dark walls. Is the heat loss halved, or cut far more?", from: BOTTLE, to: { ...BOTTLE, epsilon_1: 0.02 }, tell: "Cut far more, to about a fortieth: from 556 to 14 W/m². The shiny wall sends out little, and it also throws back nearly all that comes from the other." },
+    { ask: "Both walls start at an emissivity of 0.9, an example. Silver only one of them. Is the heat loss halved, or cut far more?", from: BOTTLE, to: { ...BOTTLE, epsilon_1: 0.02 }, tell: "Cut far more, to about a fortieth: from 556 to 14 W/m². The shiny wall sends out little, and it also throws back nearly all that comes from the other." },
     { ask: "Now silver the second wall as well. Does that help as much again?", from: { ...BOTTLE, epsilon_1: 0.02 }, to: { ...BOTTLE, epsilon_1: 0.02, epsilon_2: 0.02 }, tell: "No, it only halves the rest, from 14 to 6.9 W/m². In the formula 1/ε stands for each wall, and now both are 50: twice as much in the bottom line." },
     { ask: "Two plates, one shinier than the other. Does it matter which of them is the warm one?", from: { T_1: 450, T_2: 300, epsilon_1: 0.1, epsilon_2: 0.5 }, to: { T_1: 450, T_2: 300, epsilon_1: 0.5, epsilon_2: 0.1 }, tell: "No, the net flow is the same. Plate 1 now sends out five times as much, but far more of it comes back." },
   ],
@@ -239,7 +239,7 @@ const gel: Live = {
   controls: [zed("Z_1", "impedance of the first material", 1340000), zed("Z_2", "impedance of the second material", 1700000)],
   finds: { "ultrasound-reflection": echoed },
   draw(v, _t, kept) {
-    const a = echoed(v), b = 180, H = 60, y = 80, yr = 156, half = (x: number, Z: number): string => `<rect x="${x}" y="0" width="180" height="210" class="pp-dense" fill-opacity="${((Z / 8e6) * 0.4).toFixed(3)}"/>`, name = (Z: number): string => (ZS.find((z) => z[1] === Z)?.[0] ?? "").replace(/ \(.*/, "").toLowerCase();
+    const a = echoed(v), b = 180, H = 60, y = 80, yr = 156, half = (x: number, Z: number): string => `<rect x="${x}" y="0" width="180" height="210" class="pp-dense" fill-opacity="${((Z / 8e6) * 0.4).toFixed(3)}"/>`, name = (Z: number): string => (ZS.find((z) => z[1] === Z)?.[0] ?? "").toLowerCase();
     const band = (x1: number, x2: number, y: number, h: number, cls: string): string => { const d = Math.sign(x2 - x1), k = Math.min(16, h * 0.4); return h < 0.05 ? "" : area([[x1, y - h / 2], [x2 - d * k, y - h / 2], [x2, y], [x2 - d * k, y + h / 2], [x1, y + h / 2]], `${cls} pp-full`); };
     let s = half(0, v.Z_1) + half(b, v.Z_2) + band(6, b, y, H, "pp-a") + band(b, 350, y, H * (1 - a), "pp-a") + band(b, 10, yr, H * a, "pp-b") + line(b, 0, b, 210, "pp-line pp-dash");
     if (kept) { const h = (H * echoed(kept)) / 2; s += line(10, yr - h, b, yr - h, "pp-kept") + line(10, yr + h, b, yr + h, "pp-kept"); }
@@ -253,7 +253,7 @@ const gel: Live = {
     return `One impedance is ${say(r, "", r > 1000 ? 2 : r < 1.1 ? 4 : 3)} times the other. ${a < 0.05 ? "Nearly all the sound goes on, so that deeper layers can still be seen." : a < 0.9 ? "There is a clear echo, and less sound is left for what lies behind." : "Hardly any sound gets through, so what lies behind stays hidden."}`;
   },
   guesses: [
-    { ask: "Sound goes from muscle into bone. Send it back the other way, from bone into muscle. Is less of it thrown back?", from: { Z_1: 1700000, Z_2: 5700000 }, to: { Z_1: 5700000, Z_2: 1700000 }, tell: "No, 29% both ways. Only the difference and the sum of the two impedances count, and the difference is squared." },
+    { ask: "Sound goes from muscle into bone. Send it back the other way, from bone into muscle. Is less of it thrown back?", from: { Z_1: 1700000, Z_2: 5700000 }, to: { Z_1: 5700000, Z_2: 1700000 }, tell: "No, 29% both ways, with the lowest value that the source gives for bone. Only the difference and the sum of the two impedances count, and the difference is squared." },
     { ask: "Let a layer of air come behind the boundary instead of muscle. How much comes back now?", from: { Z_1: 1500000, Z_2: 1700000 }, to: { Z_1: 1500000, Z_2: 429 }, tell: "99.9%. Air has a tiny impedance, so there is almost no way through. This is why a gel on the skin has to replace the air under an ultrasound probe." },
     { ask: "Fat and muscle have nearly equal impedances. Is there an echo at all?", from: { Z_1: 1340000, Z_2: 5700000 }, to: { Z_1: 1340000, Z_2: 1700000 }, tell: "A weak one: 1.4%. The other 98.6% goes on and can make further echoes deeper down." },
   ],
@@ -264,7 +264,7 @@ const gel: Live = {
 export const deep = ({ v, t }: Values): number => (v * t) / 2000;
 const echo: Live = {
   id: "echo-depth", entries: ["ultrasound-echo-depth"], title: "Wait for the echo", w: 360, h: 226, unit: "mm", moves: true, keeps: true,
-  caption: "A probe on the left sends a short pulse into the body, and a boundary throws a part of it back. Below is what the probe records: the pulse at the start, and later the echo. Depth is to scale. Press Play to follow the pulse, 25 000 times slower than real.",
+  caption: "A probe on the left sends a short pulse into the body, and a boundary throws a part of it back. Below is what the probe records: the pulse at the start, and later the echo. The small mark below the record is the present moment. Depth is to scale. Press Play to follow the pulse, 25 000 times slower than real.",
   controls: [
     { s: "t", name: "time until the echo is back", unit: "us", min: 2, max: 200, step: 1, start: 100 },
     { s: "v", name: "speed of sound in the tissue", unit: "m/s", min: 1400, max: 1600, step: 5, start: 1500 },
@@ -295,7 +295,7 @@ export const finest = ({ v, f }: Values): number => v / (2000 * f);
 export const GAP = 0.3; // millimetres between the two layers that are drawn
 const layers: Live = {
   id: "two-echoes", entries: ["ultrasound-depth-resolution"], title: "Tell two layers apart", w: 360, h: 236, unit: "mm", moves: false, keeps: true,
-  caption: "Top: two layers that lie 0.3 mm apart, much enlarged. The green line is the smallest difference in depth that can be told apart. Below: the echoes of the two layers against time. Each is drawn as short as it can be, one vibration. In reality they arrive as one sum; here they are drawn on two lines, and the time in which they overlap is shaded.",
+  caption: "Top: two layers that lie 0.3 mm apart, much enlarged. The green line is the smallest difference in depth that can be told apart. Below: the echoes of the two layers against time. Each is drawn as short as it can be, one vibration, so the limit is an estimate. In reality they arrive as one sum; here they are drawn on two lines, and the time in which they overlap is shaded.",
   controls: [
     { s: "f", name: "frequency of the ultrasound", unit: "MHz", min: 1.5, max: 10, step: 0.1, start: 2 },
     { s: "v", name: "speed of sound in the tissue", unit: "m/s", min: 1400, max: 1600, step: 5, start: 1500 },
@@ -325,7 +325,7 @@ const layers: Live = {
 export const passed = ({ I_0, mu, x }: Values): number => I_0 * Math.exp(-mu * x);
 const shield: Live = {
   id: "shield", entries: ["gamma-attenuation"], title: "Stop a beam of gamma rays", w: 360, h: 226, unit: "W/m^2", moves: false, keeps: true,
-  caption: "Each line is a bunch of gamma rays that comes from the left; six lines stand for 1 W/m². A dot marks where a bunch meets something and is lost from the beam. Scattered rays count as lost too, although some of them still come out in other directions. The places are made up, but about as many are lost in each part as the equation says. Each green mark below halves what was left at the mark before: ½, ¼, ⅛ and so on. All rays have the same energy.",
+  caption: "Each line is a bunch of gamma rays that comes from the left; six lines stand for 1 W/m². A dot marks where a bunch meets something and is lost from the beam. Scattered rays count as lost too, although some of them still come out in other directions. The places are made up, but about as many are lost in each part as the equation says. Each green mark below halves what was left at the mark before: ½, ¼, ⅛. All rays have the same energy.",
   controls: [
     { s: "x", name: "thickness of the shield", unit: "cm", min: 0.5, max: 16, step: 0.1, start: 3.5 },
     { s: "mu", name: "attenuation coefficient of the material", unit: "1/cm", min: 0.05, max: 1, step: 0.01, start: 0.2 },
@@ -373,13 +373,13 @@ const larmor: Live = {
     if (kept) s += line(cx, y0, ...tip(kept), "pp-kept");
     s += arrow(cx, y0, ...tip(v), "pp-a pp-thick", 12) + dot(cx, y0, 4, "pp-a pp-full") + small(cx, 196, "nucleus");
     const wave = (y: number, u: Values, cls: string): string => curve(X, X + wide, (x) => y - 22 * Math.sin((TAU * larmorF(u) * 0.04 * (x - X)) / wide), cls, 400);
-    s += small(X, 30, "radio wave that fits", "start") + wave(66, v, "pp-b") + small(X + wide, 108, `${say(larmorF(v), "MHz")}`, "end") + line(X, 176, X + wide, 176, "pp-line") + line(X, 172, X, 180, "pp-line") + line(X + wide, 172, X + wide, 180, "pp-line") + small(X + wide / 2, 194, "40 ns");
-    return kept ? s + wave(142, kept, "pp-kept") + small(X, 108, "before:", "start") : s;
+    s += small(X, 30, "radio wave that fits", "start") + wave(66, v, "pp-b") + small(X + wide, 104, say(larmorF(v), "MHz"), "end") + line(X, 176, X + wide, 176, "pp-line") + line(X, 172, X, 180, "pp-line") + line(X + wide, 172, X + wide, 180, "pp-line") + small(X + wide / 2, 194, "40 ns");
+    return kept ? s + wave(148, kept, "pp-kept") + small(X, 121, `before: ${say(larmorF(kept), "MHz")}`, "start") : s;
   },
   says: (v) => `In one millionth of a second it goes round ${say(larmorF(v), "", 3)} times. Each further tesla would add ${say(v.gamma, "", 4)} million turns a second.`,
   guesses: [
     { ask: "A scanner of 1.5 T is replaced by one of 3 T. Can it go on using the same radio frequency?", from: { B_0: 1.5, gamma: 42.58 }, to: { B_0: 3, gamma: 42.58 }, tell: "No. The nuclei now turn twice as fast, so the radio wave must have 128 MHz instead of 64 MHz. A wave of the old frequency would be out of step with them." },
-    { ask: "Keep the field, but look for a nucleus with a quarter of the gyromagnetic ratio of hydrogen. Does the radio wave for hydrogen reach it too?", from: { B_0: 3, gamma: 42.58 }, to: { B_0: 3, gamma: 10.64 }, tell: "No. This nucleus turns four times as slowly, at 32 MHz, and only a wave of that frequency disturbs it. So the frequency also picks the kind of nucleus." },
+    { ask: "Keep the field, but look for a nucleus with a quarter of the gyromagnetic ratio of hydrogen. Does the radio wave for hydrogen reach it too?", from: { B_0: 3, gamma: 42.58 }, to: { B_0: 3, gamma: 10.64 }, tell: "No. This nucleus turns at a quarter of the rate, 32 MHz, and only a wave of that frequency disturbs it. So the frequency also picks the kind of nucleus." },
   ],
 };
 /** Nuclei along the field minus nuclei against it, as a part of all. */
@@ -393,7 +393,7 @@ const few: Live = {
   ],
   finds: { "spin-polarisation-weak": surplus },
   draw(v, _t, kept) {
-    const N = surplus(v) * 1e6, about = Number(N.toPrecision(2)), base = 190, H = 130, bar = (x: number, share: number, cls: string, name: string, way: number): string => rect(x, base - H * share * 2, 56, H * share * 2, cls) + rect(x, base - H * share * 2, 56, H * share * 2, "pp-frame") + arrow(x + 28, base - 65 + 24 * way, x + 28, base - 65 - 24 * way, "pp-line", 9) + small(x + 28, base + 18, name) + small(x + 28, base - H - 28, "500\u202f000") + small(x + 28, base - H - 11, `${way > 0 ? "+" : "−"} ${say(about / 2)}`);
+    const N = surplus(v) * 1e6, about = Number(N.toPrecision(3)), base = 190, H = 130, bar = (x: number, share: number, cls: string, name: string, way: number): string => rect(x, base - H * share * 2, 56, H * share * 2, cls) + rect(x, base - H * share * 2, 56, H * share * 2, "pp-frame") + arrow(x + 28, base - 65 + 24 * way, x + 28, base - 65 - 24 * way, "pp-line", 9) + small(x + 28, base + 18, name) + small(x + 28, base - H - 28, "500\u202f000") + small(x + 28, base - H - 11, `${way > 0 ? "+" : "−"} ${say(Number((N / 2).toPrecision(3)))}`);
     let s = bar(14, (1 + surplus(v)) / 2, "pp-area", "along", 1) + bar(92, (1 - surplus(v)) / 2, "pp-area-b", "against", -1) + line(8, base, 154, base, "pp-line") + small(81, 226, "the field") + small(186, 20, "left over in each million:", "start");
     const at = (i: number): P => [194 + (i % 10) * 16, 44 + Math.floor(i / 10) * 20];
     for (let i = 0; i < Math.round(N); i++) s += dot(...at(i), 4.2, "pp-a pp-full");
@@ -437,7 +437,7 @@ const flip: Live = {
     return `After the pulse, the part across the field has ${pct(across)} of the length of the whole arrow, and this part gives the signal. ${a < 90 ? "A longer pulse would give more, up to 90°." : "The pulse goes past 90°, where the signal would have been greatest."}`;
   },
   guesses: [
-    { ask: "Make the pulse twice as strong, but only half as long. Does the arrow turn further?", from: { b_1: 4, T_rf: 1, gamma: 2.68e8 }, to: { b_1: 8, T_rf: 0.5, gamma: 2.68e8 }, tell: "No, it turns through the same 61°. Only strength times time counts. A scanner that is in a hurry uses a stronger pulse." },
+    { ask: "Make the pulse twice as strong, but only half as long. Does the arrow turn further?", from: { b_1: 4, T_rf: 1, gamma: 2.68e8 }, to: { b_1: 8, T_rf: 0.5, gamma: 2.68e8 }, tell: "No, it turns through the same 61°. Only strength times time counts, so a stronger pulse can be shorter." },
     { ask: "This pulse turns the arrow by 90° and gives the greatest signal. Does a pulse of twice the strength give twice the signal?", from: { b_1: 5, T_rf: 1.17, gamma: 2.68e8 }, to: { b_1: 10, T_rf: 1.17, gamma: 2.68e8 }, tell: "No, almost none. It turns the arrow by 180°, so that it points against the field, and nothing is left across." },
   ],
 };
@@ -447,12 +447,14 @@ const flip: Live = {
 export const risen = (v: Values, t = v.TI): number => v.C * (1 - 2 * Math.exp(-t / v.T_1));
 /** A patch of an MRI picture: black for no signal, white for 10 mA/m. */
 const patch = (x: number, y: number, w: number, S: number): string => rect(x, y, w, w, "pp-dark") + `<g color="#fff"><rect x="${x}" y="${y}" width="${w}" height="${w}" class="pp-light" fill-opacity="${(Math.abs(S) / 10).toFixed(3)}"/></g>` + rect(x, y, w, w, "pp-frame");
+/** Common values of T₁ from the records. */
+const TISSUES: [string, number][] = [["Lipids, 1.5 T", 260], ["Liver, 1.5 T", 490], ["White matter, 1.5 T", 790], ["Grey matter, 1.5 T", 920], ["Blood in arteries, 1.5 T", 1200]];
 const nulling: Live = {
   id: "dark-tissue", entries: ["inversion-recovery-long-repetition"], title: "Make a tissue disappear", w: 360, h: 236, unit: "mA/m", moves: false, keeps: true,
   caption: "A pulse of 180° has turned the magnetisation upside down. Left: the magnetisation when the scanner measures (navy arrow, up is along the field). Below it: how bright this tissue then looks in a picture that shows only the size of the signal. Right: the recovery against time. The green mark is the moment without any signal. The scanner waits more than five times T₁ before it starts again.",
   controls: [
     { s: "TI", name: "time from the pulse of 180° to the measurement", unit: "ms", min: 0, max: 3000, step: 5, start: 200 },
-    { s: "T_1", name: "relaxation time T₁ of the tissue", unit: "ms", min: 200, max: 1500, step: 10, start: 800 },
+    { s: "T_1", name: "relaxation time T₁ of the tissue", unit: "ms", min: 200, max: 1500, step: 10, start: 800, marks: TISSUES },
     { s: "C", name: "magnetisation when fully recovered", unit: "mA/m", min: 2, max: 10, step: 0.5, start: 10, more: true },
   ],
   finds: { "inversion-recovery-long-repetition": (v) => risen(v) },
@@ -484,16 +486,16 @@ const tempo = (o: { id: string; entry: string; title: string; best: boolean; cap
   controls: [
     ...(o.best ? [] : [{ s: "theta", name: "angle of each pulse", unit: "deg", min: 1, max: 90, step: 1, start: 60 }]),
     { s: "TR", name: "time from one pulse to the next", unit: "ms", min: 50, max: 800, step: 10, start: 100 },
-    { s: "T_1", name: "relaxation time T₁ of the tissue", unit: "ms", min: 200, max: 1500, step: 10, start: 800 },
+    { s: "T_1", name: "relaxation time T₁ of the tissue", unit: "ms", min: 200, max: 1500, step: 10, start: 800, marks: TISSUES },
     ...(o.best ? [] : [{ s: "M_0", name: "magnetisation when fully recovered", unit: "mA/m", min: 5, max: 10, step: 0.5, start: 10, more: true }]),
   ],
   finds: { [o.entry]: o.best ? ernst : (v) => signal(v) },
   draw(v0, _t, kept0) {
     const all = (u: Values): Values => (o.best ? { M_0: 10, theta: ernst(u), ...u } : u), v = all(v0), kept = kept0 && all(kept0), x0 = 28, y0 = 176, per = 13.6, a = v.theta * DEG, M = v.M_0 * ready(v) * per, S = signal(v);
-    let s = line(x0, y0, x0, 34, "pp-thin pp-dash") + line(x0, y0, 168, y0, "pp-line") + rect(x0 - 5, y0 - v.M_0 * per, 10, v.M_0 * per, "pp-area") + line(x0 - 9, y0 - v.M_0 * per, x0 + 9, y0 - v.M_0 * per, "pp-line") + small(x0 + 13, y0 - v.M_0 * per + 5, "full", "start");
+    let s = line(x0, y0, x0, 34, "pp-thin pp-dash") + line(x0, y0, 168, y0, "pp-line") + rect(x0 - 5, y0 - v.M_0 * per, 10, v.M_0 * per, "pp-area") + line(x0 - 9, y0 - v.M_0 * per, x0 + 9, y0 - v.M_0 * per, "pp-line") + small(x0 + 13, y0 - v.M_0 * per - 4, "full", "start");
     s += line(x0, y0, x0, y0 - M, "pp-a pp-thick pp-faint") + arc(x0, y0, M, Math.PI / 2 - a, Math.PI / 2, "pp-c") + arrow(x0, y0, x0 + M * Math.sin(a), y0 - M * Math.cos(a), "pp-a pp-thick", Math.min(11, M * 0.6)) + line(x0 + M * Math.sin(a), y0 - M * Math.cos(a), x0 + M * Math.sin(a), y0, "pp-thin pp-dots") + rect(x0, y0 + 2, S * per, 8, "pp-b pp-full") + small(x0, y0 + 26, `signal ${say(S, "mA/m")}`, "start");
     const X = 206, w = 140, px = (q: number): number => X + (q / 90) * w, py = (q: number): number => y0 - q * 14, best = ernst(v);
-    s += line(X, y0, X, 34, "pp-line") + line(X, y0, X + w, y0, "pp-line") + [0, 45, 90].map((q) => line(px(q), y0, px(q), y0 + 4, "pp-line") + small(px(q), y0 + 18, `${q}°`)).join("") + [5, 10].map((q) => line(X - 4, py(q), X, py(q), "pp-line") + small(X - 7, py(q) + 5, String(q), "end")).join("") + small(X - 4, 18, "signal in mA/m", "start") + small(X + w / 2, y0 + 36, "angle of the pulse");
+    s += line(X, y0, X, 34, "pp-line") + line(X, y0, X + w, y0, "pp-line") + [0, 45, 90].map((q) => line(px(q), y0, px(q), y0 + 4, "pp-line") + small(px(q), y0 + 18, `${q}°`)).join("") + [5, 10].map((q) => line(X - 4, py(q), X, py(q), "pp-line") + small(X - 7, py(q) + 5, String(q), "end")).join("") + small(X + 6, 18, "mA/m", "start") + small(X + w / 2, y0 + 36, "angle of the pulse");
     if (kept) s += curve(X, X + w, (x) => py(signal(kept, ((x - X) / w) * 90)), "pp-kept");
     s += line(px(best), y0, px(best), py(signal(v, best)) - 14, "pp-c pp-dash") + curve(X, X + w, (x) => py(signal(v, ((x - X) / w) * 90)), "pp-b");
     return s + small(Math.min(px(best), X + w - 34), py(signal(v, best)) - 20, `best: ${say(best, "deg")}`) + dot(px(v.theta), py(S), 5, "pp-b pp-full");
@@ -501,7 +503,7 @@ const tempo = (o: { id: string; entry: string; title: string; best: boolean; cap
   says(v0) {
     const best = ernst(v0), v = o.best ? { M_0: 10, theta: best, ...v0 } : v0, r = ready(v);
     if (o.best) return `Before each pulse the magnetisation is back to ${pct(r)} of its full size. The best pulse leaves ${pct(Math.cos(best * DEG))} of that standing along the field.`;
-    return `Before each pulse the magnetisation is back to ${pct(r)} of its full size. ${Math.abs(v.theta - best) < 1 ? "This is about the best angle for this tempo." : v.theta > best ? "Smaller pulses would use up less of it and give more signal." : "Larger pulses would bring more of it across the field and give more signal."}`;
+    return `Before each pulse the magnetisation is back to ${pct(r)} of its full size. ${Math.abs(v.theta - best) < 1 ? "This is about the best angle for this tempo." : v.theta > best ? "Smaller pulses, down to the best angle, would use up less of it and give more signal." : "Larger pulses, up to the best angle, would bring more of it across the field and give more signal."}`;
   },
 });
 const smallPulses = tempo({
@@ -516,8 +518,8 @@ const bestAngle = tempo({
   id: "best-angle", entry: "ernst-angle", title: "The best pulse for the tempo", best: true,
   caption: "Left: the magnetisation of a tissue that gets one pulse after another, always with the best angle. The faint line shows how much has grown back just before a pulse (the pale bar is the full size), the navy arrow where the pulse turns it. The brown bar is the signal. Right: the signal for every angle. The curve is highest at the Ernst angle. The full size is taken as 10 mA/m.",
   guesses: [
-    { ask: "Send the pulses four times as fast. Should each one be stronger to make up for it, or weaker?", from: { TR: 400, T_1: 800 }, to: { TR: 100, T_1: 800 }, tell: "Weaker: 28° instead of 53°. There is less time to grow back between two pulses, so each may use up less." },
-    { ask: "Another tissue recovers twice as slowly, and you leave it twice the time. Does the best angle change?", from: { TR: 200, T_1: 500 }, to: { TR: 400, T_1: 1000 }, tell: "No, it stays at 48°, and so does the signal. Only the ratio of the two times is in the formula." },
+    { ask: "Send the pulses four times as fast. Should each one turn the magnetisation further to make up for it, or less far?", from: { TR: 400, T_1: 800 }, to: { TR: 100, T_1: 800 }, tell: "Less far: 28° instead of 53°. There is less time to grow back between two pulses, so each may use up less." },
+    { ask: "Another tissue takes twice as long to recover, and you give it twice the time. Does the best angle change?", from: { TR: 200, T_1: 500 }, to: { TR: 400, T_1: 1000 }, tell: "No, it stays at 48°, and so does the signal. Only the ratio of the two times is in the formula." },
   ],
 });
 /** Frequency difference from the centre in kilohertz: gradient in mT/m, place in cm. */
@@ -574,7 +576,7 @@ const atwood: Live = {
     s += line(10, 40, 10, 40 + m, "pp-line") + line(6, 40, 14, 40, "pp-line") + line(6, 40 + m, 14, 40 + m, "pp-line") + small(2, 33, "1 m", "start");
     const X = 206, bar = (y: number, x: number, per: number, cls: string, name: string, val: string, past = 0): string => small(X, y - 8, name, "start") + rect(X, y, x * per, 14, cls) + small(X + Math.max(x * per, past) + 6, y + 12, val, "start"), force = Math.abs(v.m_1 - v.m_2) * v.g;
     s += bar(50, force, 1.7, "pp-b pp-full", "difference of weights", say(force, "N")) + bar(104, v.m_1 + v.m_2, 9, "pp-a pp-full", "mass to be moved", say(v.m_1 + v.m_2, "kg"));
-    return s + bar(158, Math.abs(a), 7, "pp-c pp-full", "acceleration", say(Math.abs(a), "m/s^2"), v.g * 7) + line(X + v.g * 7, 152, X + v.g * 7, 178, "pp-line pp-dash") + small(X, 194, "dashed: free fall", "start");
+    return s + bar(158, Math.abs(a), 7, "pp-c pp-full", "acceleration", say(Math.abs(a), "m/s^2"), v.g * 7) + line(X + v.g * 7, 156, X + v.g * 7, 178, "pp-line pp-dash") + small(X, 194, "dashed: free fall", "start");
   },
   says(v) {
     const a = tug(v), T = (2 * v.m_1 * v.m_2 * v.g) / (v.m_1 + v.m_2);
@@ -584,7 +586,7 @@ const atwood: Live = {
   guesses: [
     { ask: "Double both masses. The difference of the weights is now twice as large. Do they move faster?", from: { m_1: 2, m_2: 1, g: 9.8 }, to: { m_1: 4, m_2: 2, g: 9.8 }, tell: "No, exactly as before. There is twice the pull, but also twice the mass to move." },
     { ask: "Add 1 kg on each side. The difference stays the same. Does the motion?", from: { m_1: 2, m_2: 1, g: 9.8 }, to: { m_1: 3, m_2: 2, g: 9.8 }, tell: "No, it gets slower: 1.96 instead of 3.27 m/s². The same pull now has to move 5 kg instead of 3 kg." },
-    { ask: "Make the left mass only a little heavier than the right one. How does it fall?", from: { m_1: 2, m_2: 1, g: 9.8 }, to: { m_1: 2, m_2: 1.8, g: 9.8 }, tell: "Slowly, with about a twentieth of the acceleration of free fall. Such a slow fall is easy to time, so it can be used to find g." },
+    { ask: "Make the left mass only a little heavier than the right one. How does it fall?", from: { m_1: 2, m_2: 1, g: 9.8 }, to: { m_1: 2, m_2: 1.8, g: 9.8 }, tell: "Slowly, with about a twentieth of the acceleration of free fall. Such a slow fall is easier to time." },
   ],
 };
 
@@ -595,7 +597,7 @@ const brachistochrone: Live = {
   id: "quickest-slide", entries: ["brachistochrone-time"], title: "Race down three slides", w: 360, h: 236, moves: true, keeps: true,
   caption: "Three beads are let go from rest at the same point and slide without friction to the same lowest point: along the cycloid (navy), along a straight slope (brown, dashed), and straight down and then level, round a tiny smooth bend (green, dotted). Lengths are to scale. Press Play to see the race at half speed.",
   controls: [{ s: "a", name: "size of the cycloid (it is twice this deep)", unit: "m", min: 0.35, max: 1.5, step: 0.01, start: 1 }, EARTH],
-  still: 1.6,
+  still: 1.1,
   finds: { "brachistochrone-time": (v) => slides(v)[0] },
   draw(v, t, kept) {
     const x0 = 24, y0 = 24, m = 60, T = slides(v), now = (t % (2 * T[1] + 1.2)) / 2, u = Math.sqrt(v.a / v.g), at = (x: number, y: number): P => [x0 + x * m, y0 + y * m], W = Math.PI * v.a, H = 2 * v.a;
@@ -615,7 +617,7 @@ const brachistochrone: Live = {
   guesses: [
     { ask: "The straight slope is the shortest way. Make all three slides twice as large: does the straight one win now?", from: { a: 0.5, g: 9.8 }, to: { a: 1, g: 9.8 }, tell: "No. At any size, the straight slope takes 19% longer than the cycloid. It is the shortest way, but the bead picks up speed too slowly on it." },
     { ask: "Make the slide four times as large. How much longer does the ride take?", from: { a: 0.35, g: 9.8 }, to: { a: 1.4, g: 9.8 }, tell: "Only twice as long. The way is four times as long, but the deeper drop makes the bead faster: the time grows with the square root of the size." },
-    { ask: "Race on the Moon. Which of the three wins there?", from: { a: 1, g: 9.8 }, to: { a: 1, g: 1.62 }, tell: "The cycloid again. All three take 2.46 times as long, so the order stays the same." },
+    { ask: "Race on the Moon. Which of the three wins there?", from: { a: 1, g: 9.8 }, to: { a: 1, g: 1.62 }, tell: "The cycloid again. All three take 2.46 times as long, so the order stays the same. Press Play to see them draw apart." },
   ],
 };
 
@@ -637,7 +639,7 @@ const dome: Live = {
     const [lx, ly] = on(LEAVES, R + 5), fly = (d: number): number => ly + (d * Math.sqrt(5)) / 2 + (d * d * 9) / ((16 * (R + 5)) / 3);
     s += path(range(0, 90, 60).map((d): P => [lx + d, fly(d)]).filter((p) => p[1] <= cy), "pp-c pp-dash");
     if (kept) s += dot(...on(kept.theta, R + 5), 6, "pp-kept");
-    s += arrow(x, y, x, y + v.m * v.g * per, "pp-b pp-thick", 9) + (F * per > 3 ? arrow(x, y, ...on(v.theta, R + 5 + F * per), "pp-a pp-thick", Math.min(9, F * per * 0.6)) : "") + dot(x, y, 6, "pp-line pp-full");
+    s += arrow(x, y + 9, x, y + 9 + v.m * v.g * per, "pp-b pp-thick", Math.min(9, v.m * v.g * per * 0.6)) + (F * per > 1 ? arrow(...on(v.theta, R + 14), ...on(v.theta, R + 14 + F * per), "pp-a pp-thick", Math.min(9, F * per * 0.6)) : "") + dot(x, y, 6, "pp-line pp-full");
     if (v.theta > 6) s += arc(cx, cy, 34, (90 - v.theta) * DEG, Math.PI / 2, "pp-c") + small(cx + 52 * Math.sin((v.theta / 2) * DEG), cy - 52 * Math.cos((v.theta / 2) * DEG) + 5, say(v.theta, "deg"));
     s += small(172, 40, "weight", "start") + line(150, 36, 168, 36, "pp-b pp-thick") + small(172, 22, "push", "start") + line(150, 18, 168, 18, "pp-a pp-thick");
     const X = 276, w = 24, k = 7, lines = range(0, Math.floor((need * k) / 6), Math.max(1, Math.floor((need * k) / 6))).map((i) => line(X, cy - i * 6, X + w, cy - i * 6, "pp-b")).join("");
@@ -683,13 +685,13 @@ const overTop: Live = {
   still: 0.25,
   finds: { "hamiltonian-pendulum": pendulumH },
   draw(v, t, kept) {
-    const cx = 92, cy = 112, m = 66, [q, p] = swing(v, t % 10), x = cx + v.l * m * Math.sin(q), y = cy + v.l * m * Math.cos(q), sp = (p / (v.m * v.l)) * 5;
-    let s = dot(cx, cy, v.l * m, "pp-thin pp-dots") + line(cx, cy, x, y, "pp-ground") + dot(cx, cy, 4, "pp-line pp-full") + (Math.abs(sp) > 3 ? arrow(x, y, x + sp * Math.cos(q), y - sp * Math.sin(q), "pp-b", Math.min(9, Math.abs(sp) * 0.6)) : "") + dot(x, y, 7 + 2 * (v.m - 1), "pp-a pp-full");
+    const cx = 92, cy = 112, m = 66, [q, p] = swing(v, t % 10), x = cx + v.l * m * Math.sin(q), y = cy + v.l * m * Math.cos(q), sp = (p / (v.m * v.l)) * 5, rim = (7 + 2 * (v.m - 1)) * Math.sign(sp);
+    let s = dot(cx, cy, v.l * m, "pp-thin pp-dots") + line(cx, cy, x, y, "pp-ground") + dot(cx, cy, 4, "pp-line pp-full") + (Math.abs(sp) > 1 ? arrow(x + rim * Math.cos(q), y - rim * Math.sin(q), x + (sp + rim) * Math.cos(q), y - (sp + rim) * Math.sin(q), "pp-b", Math.min(9, Math.abs(sp) * 0.6)) : "") + dot(x, y, 7 + 2 * (v.m - 1), "pp-a pp-full");
     const X = 214, w = 134, px = (d: number): number => X + ((d + 180) / 360) * w, py = (E: number): number => 136 - E * 2.35, U = (d: number, u = v): number => -u.m * u.g * u.l * Math.cos(d * DEG), H = pendulumH(v), deg = q / DEG, wrap = ((((deg + 180) % 360) + 360) % 360) - 180;
     if (kept) s += curve(X, X + w, (a) => py(U(((a - X) / w) * 360 - 180, kept)), "pp-kept") + line(X, py(pendulumH(kept)), X + w, py(pendulumH(kept)), "pp-kept");
     s += line(X, 16, X, 200, "pp-line") + [-20, 0, 20, 40].map((E) => line(X - 4, py(E), X, py(E), "pp-line") + small(X - 7, py(E) + 5, E < 0 ? "−20" : E === 40 ? "40 J" : String(E), "end")).join("") + [-180, 0, 180].map((d) => line(px(d), 200, px(d), 204, "pp-line") + small(px(d) - (d === 180 ? 8 : 0), 218, d < 0 ? "−180°" : `${d}°`)).join("") + line(X, 200, X + w, 200, "pp-line");
     s += curve(X, X + w, (a) => py(U(((a - X) / w) * 360 - 180)), "pp-a") + line(X, py(H), X + w, py(H), "pp-c pp-thick") + small(X + w + 2, py(H) + 5, "H", "start") + dot(px(wrap), py(U(deg)), 5, "pp-a pp-full");
-    return s;
+    return s + line(8, 222, 8 + m, 222, "pp-line") + line(8, 218, 8, 226, "pp-line") + line(8 + m, 218, 8 + m, 226, "pp-line") + small(14 + m, 227, "1 m", "start");
   },
   says(v) {
     const H = pendulumH(v), top = v.m * v.g * v.l;
@@ -731,7 +733,7 @@ const shorten: Live = {
   },
   guesses: [
     { ask: "Slowly pull the string up to half its length. Does the pendulum go on swinging through the same angle?", from: { theta_1: 5, L_1: 2, L_2: 2 }, to: { theta_1: 5, L_1: 2, L_2: 1 }, tell: "No, the angle grows to 1.68 times as much, from 5° to 8.4°. The string pulls hardest in the middle of the swing, and pulling against it puts energy into the swing." },
-    { ask: "Now pull it up to a quarter of its first length. The angle grows a lot. Does the bob move over a wider stretch, too?", from: { theta_1: 5, L_1: 2, L_2: 2 }, to: { theta_1: 5, L_1: 2, L_2: 0.5 }, tell: "No, a narrower one: 24 cm instead of 35 cm. The angle is 2.83 times as large, but the string is four times as short." },
+    { ask: "Now pull it up to a quarter of its first length. The angle grows a lot. Does the bob move over a wider stretch, too?", from: { theta_1: 5, L_1: 2, L_2: 2 }, to: { theta_1: 5, L_1: 2, L_2: 0.5 }, tell: "No, a narrower one: 24 cm instead of 35 cm. The angle is 2.83 times as large, but the string is only a quarter as long." },
   ],
 };
 
@@ -763,7 +765,7 @@ const logistic: Live = {
     if (r <= 3) return `In the long run the population settles at ${say(1 - 1 / r, "", 3)}, where the curve crosses the slanted line. The start only decides how it gets there.`;
     if (r < 3.449) return "The steady value is no longer stable. In the long run the population jumps between two values, one step high and one step low, from almost any start.";
     if (r < 3.5699) return "The two values have split again: in the long run the population repeats after four steps or more, from almost any start.";
-    return "From almost any start the population now mostly jumps about without any order, although each step follows exactly from the one before. In a few narrow ranges of the growth it still repeats.";
+    return "For a growth above about 3.57 the population mostly jumps about without any order, from almost any start, although each step follows exactly from the one before. In some narrow ranges of the growth it repeats instead: at 3.83, for example, after every three steps.";
   },
   handle: { at: (v) => [30 + 150 * v.x, 188], drag: (x, _y, v) => ({ ...v, x: (x - 30) / 150 }) },
   guesses: [
@@ -834,8 +836,8 @@ const ways: Live = {
   draw(v, t) {
     const X = (a: number): number => 82 + a * 23, Y = (b: number): number => 126 - b * 34, cx = 270, cy = 108, m = 46;
     let s = line(X(-3.2), Y(0), X(3.2), Y(0), "pp-line") + line(X(0), Y(3.2), X(0), Y(-2.2), "pp-line") + curve(X(-3.2), X(3.2), (a) => Y(((a - 82) / 23) ** 2 / 4), "pp-c") + small(X(3.35), Y(0) + 5, "tr", "start") + small(X(0) + 6, Y(3) + 2, "det", "start");
-    s += small(X(-1.4), Y(-1), "saddle") + small(X(1.6), Y(-1), "saddle") + small(X(-0.1), Y(2.3), "circles in", "end") + small(X(0.1), Y(2.3), "circles out", "start") + small(X(-2.35), Y(0.22), "back") + small(X(2.15), Y(0.22), "off") + dot(X(v.tr), Y(v.det), 6, "pp-b pp-full");
-    s += [-3, 3].map((a) => line(X(a), Y(0), X(a), Y(0) + 4, "pp-line") + small(X(a), Y(0) + 18, a < 0 ? "−3" : "3")).join("");
+    s += small(X(-1.9), Y(-1.7), "saddle") + small(X(1.9), Y(-1.7), "saddle") + small(X(-0.1), Y(2.3), "circles in", "end") + small(X(0.1), Y(2.3), "circles out", "start") + small(X(-2.35), Y(0.22), "back") + small(X(2.15), Y(0.22), "off") + dot(X(v.tr), Y(v.det), 6, "pp-b pp-full");
+    s += [-3, 3].map((a) => line(X(a), Y(0), X(a), Y(0) + 4, "pp-line") + small(X(a), Y(0) + 18, a < 0 ? "−3" : "3")).join("") + [-2, 3].map((b) => line(X(0) - 4, Y(b), X(0), Y(b), "pp-line") + small(X(0) - 7, Y(b) + 5, b < 0 ? "−2" : "3", "end")).join("");
     let r = "";
     for (let i = 0; i < 12; i++) {
       const q = (i / 12) * TAU + 0.1, start: P = [Math.cos(q), Math.sin(q)], at = (u: number): P => { const [a, b] = carried(start, v, u); return [cx + a * m, cy - b * m]; };
@@ -858,7 +860,7 @@ const ways: Live = {
   guesses: [
     { ask: "It circles in and comes to rest. Change only the sign of the trace. What happens?", from: { tr: -0.6, det: 1 }, to: { tr: 0.6, det: 1 }, tell: "It circles outwards instead and never comes back. The growth rate of the circles is half the trace, so its sign decides." },
     { ask: "The trace is negative, so the two growth rates add up to less than zero. Is the resting point then safe, even with a negative determinant?", from: { tr: -1, det: 1 }, to: { tr: -1, det: -1 }, tell: "No. A negative product means that one rate is positive: here +0.62 and −1.62. One way out is enough to lose the state." },
-    { ask: "Make the trace much more negative. Does it still circle on its way in?", from: { tr: -0.6, det: 1 }, to: { tr: -2.6, det: 1 }, tell: "No, it creeps back without going round. Once the square of the trace is more than four times the determinant, both growth rates are ordinary negative numbers." },
+    { ask: "Make the trace much more negative. Does it still circle on its way in?", from: { tr: -0.6, det: 1 }, to: { tr: -2.6, det: 1 }, tell: "No, it creeps back without going round. Once the square of the trace is more than four times the determinant, both growth rates are ordinary numbers, and here both are negative." },
   ],
 };
 
@@ -867,7 +869,7 @@ export const smallT = ({ l, g }: Values): number => TAU * Math.sqrt(l / g);
 export const wideT = (v: Values): number => smallT(v) * (1 + (v.theta_i * DEG) ** 2 / 16);
 const wideSwing: Live = {
   id: "wide-swing", entries: ["pendulum-period-large-swing"], title: "Race a wide swing against a small one", w: 360, h: 236, moves: true, keeps: true,
-  caption: "Two pendulums of the same length are let go together: the navy one from the angle that you choose, the grey one from 4°. Lengths are to scale, at true speed, without air. Each mark below is the end of one full swing. It starts again after 10 seconds. How the bob moves between its ends is slightly simplified. The formula is a first correction: at 90° the true swing takes about 2% longer still.",
+  caption: "Two pendulums of the same length are let go together: the navy one from the angle that you choose, the grey one from 4°. Lengths are to scale, at true speed, without air. Each mark below is the end of one full swing. The brown line is the present moment. It starts again after 10 seconds. How the bob moves between its ends is slightly simplified. The formula is a first correction: at 90° the true swing takes about 2% longer still.",
   controls: [
     { s: "theta_i", name: "angle where it is let go", unit: "deg", min: 5, max: 90, step: 1, start: 60 },
     { s: "l", name: "length of the pendulum", unit: "m", min: 0.2, max: 1.4, step: 0.01, start: 1 }, EARTH,
@@ -897,7 +899,7 @@ const wideSwing: Live = {
 export const pulls = ({ K: k, theta_1, theta_2, theta_3 }: Values): [number, number] => [(k / 3) * Math.sin((theta_2 - theta_1) * DEG), (k / 3) * Math.sin((theta_3 - theta_1) * DEG)];
 const turn = (s: string, name: string, start: number, more?: boolean): Control => ({ s, name, unit: "deg", min: -180, max: 180, step: 1, start, more });
 const kuramoto: Live = {
-  id: "fall-in-step", entries: ["kuramoto-model"], title: "Pull a runner into step", w: 360, h: 236, moves: false, keeps: true,
+  id: "fall-in-step", entries: ["kuramoto-model"], title: "See what pulls on a runner", w: 360, h: 236, moves: false, keeps: true,
   caption: "Three runners on a round track stand for three oscillators; they run anticlockwise, and one round is one full cycle. The navy arrow at runner 1 is its speed at this moment. Right: what this speed is made of. A bar to the right speeds runner 1 up, one to the left holds it back; if the last bar points left, runner 1 moves backwards. A dotted line joins runner 1 to each runner that pulls it. All bars have the same scale.",
   controls: [
     turn("theta_2", "place of runner 2", 60), turn("theta_3", "place of runner 3", 120),
@@ -910,8 +912,8 @@ const kuramoto: Live = {
     const cx = 100, cy = 112, R = 66, on = (a: number, r = R): P => [cx + r * Math.cos(a * DEG), cy - r * Math.sin(a * DEG)], [a, b] = pulls(v), all = v.omega_1 + a + b, th = v.theta_1 * DEG;
     let s = dot(cx, cy, R, "pp-thin");
     for (const [i, q, f] of [[2, v.theta_2, a], [3, v.theta_3, b]] as [number, number, number][]) { const [x, y] = on(q), [tx, ty] = on(q, i === 3 ? R + 21 : R - 19); if (Math.abs(f) > 0.02) s += line(...on(v.theta_1), x, y, "pp-b pp-dots"); s += dot(x, y, 7, "pp-b pp-full") + text(tx, ty + 5, String(i), "middle", "pp-on"); }
-    const [x, y] = on(v.theta_1), L = all * 9;
-    if (Math.abs(L) > 3) s += arrow(x, y, x - L * Math.sin(th), y - L * Math.cos(th), "pp-a pp-thick", Math.min(10, Math.abs(L) * 0.6));
+    const [x, y] = on(v.theta_1), L = all * 8.4, rim = 8 * Math.sign(L);
+    if (Math.abs(L) > 1) s += arrow(x - rim * Math.sin(th), y - rim * Math.cos(th), x - (L + rim) * Math.sin(th), y - (L + rim) * Math.cos(th), "pp-a pp-thick", Math.min(10, Math.abs(L) * 0.6));
     s += dot(x, y, 8, "pp-a pp-full") + text(on(v.theta_1, R - 38)[0], on(v.theta_1, R - 38)[1] + 5, "1", "middle", "pp-on");
     const X = 254, per = 11.5, was = kept && pulls(kept), rows: [string, number, string, number][] = [["on its own", v.omega_1, "pp-a", kept?.omega_1 ?? 0], ["pull of runner 2", a, "pp-b", was?.[0] ?? 0], ["pull of runner 3", b, "pp-b", was?.[1] ?? 0], ["together", all, "pp-a", kept && was ? kept.omega_1 + was[0] + was[1] : 0]];
     for (const [i, [name, q, cls, old]] of rows.entries()) { const top = 28 + i * 46; s += small(X + 20, top - 6, name) + rect(Math.min(X, X + q * per), top, Math.abs(q) * per, 13, `${cls} pp-full`) + line(X, top - 3, X, top + 16, "pp-line") + (kept ? line(X + old * per, top - 4, X + old * per, top + 20, "pp-kept") : ""); }

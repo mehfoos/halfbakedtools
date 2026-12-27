@@ -33,7 +33,7 @@ test("the answers to the questions about hills, balances and salts are true", ()
 });
 test("the answers to the questions about acids and cells are true", () => {
   near(ratio(ch.inCube, g("ph-cube", 0)), 10); near(ratio(ch.inCube, g("ph-cube", 1)), 1e-3); near(ch.inCube({ pH: 7 }), 0.1, 0.05);
-  { const [a, b] = g("weak-acid", 0), ions = (v: Values): number => ch.splitShare(v) * v.C_0; near(ch.splitShare(a), 0.011, 0.02); near(ch.splitShare(b), 0.022, 0.02); near(ratio(ions, [a, b]), 0.5); near(ratio(ions, g("weak-acid", 1)), 2); assert.ok(ch.splitShare({ K_a: 2e-4, C_0: 0.1 }) < 0.05); }
+  { const [a, b] = g("weak-acid", 0), ions = (v: Values): number => ch.splitShare(v) * v.C_0; near(ch.splitShare(a), 0.011, 0.02); near(ch.splitShare(b), 0.022, 0.02); near(ratio(ions, [a, b]), 0.5); near(ratio(ions, g("weak-acid", 1)), 2); for (const v of [{ K_a: 1e-4, C_0: 0.1 }, { K_a: 1e-5, C_0: 1 }]) { near(ions({ ...v, C_0: 4 * v.C_0 }) / ions(v), 2); near(ions({ ...v, C_0: v.C_0 / 4 }) / ions(v), 0.5); } assert.ok(ch.splitShare({ K_a: 2e-4, C_0: 0.1 }) < 0.05); }
   { const move = (i: number): number => { const [a, b] = g("buffer", i); return ch.bufferPH(b) - ch.bufferPH(a); }; near(move(0), 1); near(move(1), 0); near(move(2), -0.3, 0.01); near(ch.bufferPH(g("buffer", 0)[0]), 4.75); }
   { const E = (v: Values): number => v.E_cathode_std - v.E_anode_std; near(E(g("two-electrodes", 0)[0]), 0.46, 0.002); near(E(g("two-electrodes", 0)[1]), 1.56, 0.002); near(E(g("two-electrodes", 1)[1]), -0.46, 0.002); for (const v of g("two-electrodes", 2)) near(E(v), 0.7); }
   near(ch.moved(g("nernst", 0)[1]), -0.059, 0.01); near(ch.moved(g("nernst", 1)[1]), -0.03, 0.02); near(ch.moved(g("nernst", 2)[1]), 0.059, 0.01); near(1.1 + ch.moved(g("nernst", 2)[1]), 1.16, 0.002);
@@ -52,7 +52,7 @@ test("the answers to the questions about energy and entropy are true", () => {
   const G = (i: number, k: number): number => ch.gibbsOf(g("tug", i)[k]);
   near(G(0, 0), 8.6, 0.002); near(G(0, 1), -3.5, 0.005); near(G(1, 0), -10); near(G(1, 1), 5);
   near(ch.settledAt(g("bonds", 0)[0]), -185); near(ch.settledAt(g("bonds", 0)[1]), 58); near(ch.settledAt(g("bonds", 1)[1]) - ch.settledAt(g("bonds", 1)[0]), -100);
-  { const [a, b] = g("pairs-apart", 0), [c, d] = g("pairs-apart", 1); near(ch.heldK(a), 6.7, 0.02); near(ch.heldK(b), 0.22, 0.02); assert.ok(ch.paired(b) < 0.5 * ch.paired(a) && ch.paired(d) > ch.paired(c)); near(ratio(ch.heldK, [c, d]), 11, 0.02); const k = ch.heldK(a), p = 1 - ch.paired(a), q = (2 * p) / (1 + p); near((1 - q) / q ** 2, k, 1e-9); }
+  { const [a, b] = g("pairs-apart", 0), [c, d] = g("pairs-apart", 1); near(ch.heldK(a), 6.8, 0.01); near(ch.heldK(b), 0.22, 0.02); assert.ok(ch.paired(b) < 0.5 * ch.paired(a) && ch.paired(d) > ch.paired(c)); near(ratio(ch.heldK, [c, d]), 11, 0.02); const k = ch.heldK(a), p = 1 - ch.paired(a), q = (2 * p) / (1 + p); near((1 - q) / q ** 2, k, 1e-9); }
   { const up = (v: Values): number => 1 - ch.below(v), [a, b] = g("two-levels", 0), c = g("two-levels", 1)[1], [d, e] = g("two-levels", 2); near(up(a), 0.18, 0.03); near(up(b), 0.32, 0.02); assert.ok(up(c) < 0.5 && up(c) > 0.48); near(up(d), up(e)); }
 });
 test("the sentences and dots hold between the steps of the sliders, and at their ends", () => {
@@ -72,5 +72,8 @@ test("the sentences and dots hold between the steps of the sliders, and at their
   assert.match(at("leaks", { M_A: 44, M_B: 44.3 })[0], /nearly the same/); assert.match(at("ten-degrees", { T_1: 300, T_2: 300.02 })[0], /almost equally fast/);
   assert.ok(200 * Math.exp(-110e3 / (ch.K.R * 600)) < 0.5); // the high hill: not one dot in 200
   { const n = (v: Values): number => count(at("osmosis", v)[1], "pp-b pp-full") / (ch.pushedUp({ T: 293, ...v }) * 1.88 + 22); near(n({ M: 0.3 }) / n({ M: 0.1 }), 3, 0.05); near(n({ M: 0.3, T: 320 }), n({ M: 0.3, T: 280 }), 0.05); }
+  assert.match(at("weak-acid", { C_0: 0.1, K_a: 1e-4 })[0], /quarter of the room, so each litre would hold twice as many/); assert.match(at("weak-acid", { C_0: 0.4, K_a: 1e-4 })[0], /four times the room, so each litre would hold half as many/);
+  for (const [r, theta] of [[0.125, 0], [0.125, 140]]) { const h = ch.climbs({ ...startOf(L("narrow-tube")), r, theta, T: 75 }); assert.ok(h < 124 && h > -100); } // on the scale
+  for (const [A_0, k] of [[0.4, 0.06], [1, 0.02]]) { const all = 2 * ch.halfLife(0, { A_0, k }); assert.ok(all > 6 && all < 50 + 1e-9); } // every band can be seen
   { const e = (id: string): Values => startOf(L(id)); near(ch.meets({ ...e("meet"), C_A: 1, C_B: 1 }), 4 * ch.meets({ ...e("meet"), C_A: 0.5, C_B: 0.5 })); }
 });

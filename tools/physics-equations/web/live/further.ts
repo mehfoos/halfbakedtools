@@ -16,7 +16,7 @@ export const behind = ({ n_1, n_2, R, d_o }: Values): number => { const slope = 
 const SF = { x: 146, y: 100, k: 3.4, up: 4 };
 const surface: Live = {
   id: "round-surface", entries: ["refraction-spherical-surface"], title: "Look into a rounded piece of glass", w: 360, h: 208, unit: "cm", keeps: true,
-  caption: "Light spreads from a point on the left and enters the rounded end of a long block (shaded). There is no second surface. The green dot is the image, where the rays meet, or where the dashed lines show that they seem to come from. Lengths along the axis are to scale. The formula holds for rays close to the axis, so heights are drawn 4 times too large.",
+  caption: "Light spreads from a point on the left and enters the rounded end of a long block (shaded). There is no second surface. The green dot is the image, where the rays meet, or where the dashed lines show that they seem to come from. Lengths along the axis are to scale. The formula holds for rays close to the axis, so heights are drawn much enlarged.",
   controls: [
     { s: "d_o", name: "distance of the object", unit: "cm", min: 5, max: 40, step: 0.5, start: 25 },
     { s: "R", name: "radius of the surface (negative: hollow)", unit: "cm", min: -10, max: 10, step: 0.5, start: 5, gap: 3 },
@@ -91,7 +91,7 @@ const manySlits: Live = {
   guesses: [
     { ask: "Take 8 slits instead of 2, with the same spacing. Do the bright lines move?", from: { M: 2, theta: 0.8, p: 5, lambda: 550 }, to: { M: 8, theta: 0.8, p: 5, lambda: 550 }, tell: "No, they stay where they are, but they become narrow. In this direction, 0.8° from the middle, 2 slits still gave 85% of their full light. With 8 slits next to nothing is left." },
     { ask: "Is the middle line of 8 slits 4 times as bright as that of 2 slits?", from: { M: 2, theta: 0.05, p: 5, lambda: 550 }, to: { M: 8, theta: 0.05, p: 5, lambda: 550 }, tell: "About 16 times as bright. The arrows add up to 4 times the length, and the brightness is the square. The light is also gathered in narrower lines." },
-    { ask: "Bring the slits closer together. Do the lines move closer too?", from: { M: 6, theta: 3, p: 10, lambda: 550 }, to: { M: 6, theta: 3, p: 5, lambda: 550 }, tell: "They move apart, to twice the angle. With closer slits you must look further to the side before each wave is one whole wavelength behind the next." },
+    { ask: "Bring the slits closer together. Do the lines move closer too?", from: { M: 6, theta: 1, p: 10, lambda: 550 }, to: { M: 6, theta: 1, p: 5, lambda: 550 }, tell: "They move apart, to twice the angle. With closer slits you must look further to the side before each wave is one whole wavelength behind the next." },
   ],
 };
 
@@ -115,7 +115,7 @@ const twoLenses: Live = {
     let s = line(0, cy, 360, cy, "pp-thin"), rays = "";
     const to2 = slope ? Math.min(400, x2 + ((slope < 0 ? h + 1.1 : 0.5) / Math.abs(slope)) * k) : 400; // until the outer rays are a little further out than at the start
     for (const q of [1, 0.5, -0.5, -1]) {
-      const y = q * H, y2 = y * h;
+      const y = (q * H) / Math.max(1, h), y2 = y * h; // a beam that widens starts narrower, so that it fits the second lens
       rays += line(0, cy - y, x1, cy - y, "pp-b") + line(x1, cy - y, x2, cy - y2, "pp-b") + line(x2, cy - y2, to2, cy - y2 - (y * slope * (to2 - x2)) / k, "pp-b");
       if (f < 0 && Number.isFinite(f)) { const to = Math.max(xF, -40); rays += line(x2, cy - y2, to, cy - y2 - (y * slope * (to - x2)) / k, "pp-thin pp-dash"); }
       if (q === 1 && f > 0 && Number.isFinite(f)) rays += plane > x1 ? line(x1, cy - y, plane, cy - y, "pp-c pp-dots") + line(plane, cy - y, x2, cy - y2, "pp-c pp-dots") : line(plane, cy - y, x2, cy - y2, "pp-c pp-dots");
@@ -124,7 +124,7 @@ const twoLenses: Live = {
     if (kept) { const w = pair(kept), q = x1 + kept.D * k - (w.h / w.slope) * k; if (Number.isFinite(q) && seen(q)) s += line(q, cy - 26, q, cy + 26, "pp-kept"); }
     if (Number.isFinite(f) && seen(xF)) s += dot(xF, cy, 5, "pp-a pp-full") + small(keep(xF, 10, 348), cy + 21, "F", "middle");
     if (Number.isFinite(f) && seen(plane)) s += line(plane, 20, plane, 188, "pp-c pp-dash");
-    if (Number.isFinite(f) && seen(plane) && seen(xF)) s += line(xF, cy + 24, xF, 188, "pp-thin pp-dots") + arrow(plane, 184, xF, 184, "pp-c", 8) + small(keep((plane + xF) / 2, 50, 310), 203, `focal length ${say(f, "cm")}`, "middle");
+    if (Number.isFinite(f) && seen(plane) && seen(xF)) s += line(xF, cy + 24, xF, 188, "pp-thin pp-dots") + arrow(plane, 184, xF, 184, "pp-c", 8) + small(keep((plane + xF) / 2, 50, 240), 203, `focal length ${say(f, "cm")}`, "middle");
     return s + ruler(312, 218, 4 * k, "4 cm") + small(x1 - 6, 14, "first", "end") + small(x2 + 6, 14, "second");
   },
   says(v) {
@@ -235,7 +235,7 @@ const hill: Live = {
   finds: { "hill-radius": hold },
   draw(v, _t, kept) {
     const { x, y, k } = HI, R = hold(v) * k, px = x + v.a * k, D = v.a * k;
-    let s = arc(x, y, D, -Math.min(1.2, 88 / D), Math.min(1.2, 88 / D), "pp-thin pp-dash") + line(x, y, px, y, "pp-thin");
+    let s = arc(x, y, D, -Math.min(1.2, 70 / D), Math.min(1.2, 88 / D), "pp-thin pp-dash") + line(x, y, px, y, "pp-thin");
     if (kept) s += dot(x + kept.a * k, y, hold(kept) * k, "pp-kept");
     s += dot(px, y, R, "pp-area") + dot(px, y, R, "pp-a") + dot(x, y, 11, "pp-b pp-full") + dot(px, y, 1.5, "pp-a pp-full") + small(6, y + 32, "star") + small(px, Math.max(18, y - R - 8), "planet", "middle");
     s += line(px, y, px, y + R, "pp-a") + small(352, 188, `Hill radius: ${say(hold(v), "au")}`, "end");
@@ -294,7 +294,7 @@ export const inFront = ({ R_s, R_p, a }: Values): number => (2 * (R_s + R_p)) / 
 const TD = { x: 128, y: 92, k: 1500 };
 const duration: Live = {
   id: "transit-time", entries: ["transit-duration-fraction"], title: "How long does it cover the star?", w: 360, h: 236, unit: "h", moves: true, keeps: true,
-  caption: "Left: a star and the circle of its planet, seen from above. All is to scale but the planet, which is drawn too large and always the same size. We are far away, beyond the lower edge, and see the orbit exactly from the side. Right: what we see, enlarged. The bar is the time for one round, with a mark after each day; its brown part is when the planet is in front. Play shows each round in 6 seconds. In nature this time follows from the distance and the star's mass; here you set it.",
+  caption: "Left: a star and the circle of its planet, seen from above and to scale; the planet is drawn too large. We look from far below the lower edge, exactly along the plane of the orbit. Right: what we see, enlarged. A small planet is drawn as a dot, larger than it is. The bar is one round, marked after each day; in its brown part the planet is in front. Play takes 6 seconds a round. In nature the star's mass and the distance set the time for a round; here you do.",
   controls: [
     { s: "a", name: "distance from the star", unit: "au", min: 0.03, max: 0.06, step: 0.001, start: 0.05 },
     { s: "T", name: "time for one round", unit: "d", min: 1, max: 6, step: 0.1, start: 4 },
@@ -310,7 +310,7 @@ const duration: Live = {
     s += area([[x - Rs, y], [x + Rs, y], [x + Rs, 200], [x - Rs, 200]], "pp-area-b") + dot(x, y, r, "pp-thin") + arc(x, y, r, -Math.PI / 2 - half, -Math.PI / 2 + half, "pp-b pp-thick") + dot(x, y, Rs, "pp-block") + dot(px, py, 3, "pp-a pp-full");
     s += small(x, 206, "to us", "middle") + arrow(x + 24, 192, x + 24, 208, "pp-line", 7);
     const now = (t / 6 + 0.5) % 1, near = Math.min(now, 1 - now) < f / 2;
-    const star = dot(290, 96, v.R_s * big, "pp-block"), disc = dot(290 + Math.cos(q) * v.a * AU * big, 96, v.R_p * big, "pp-a pp-full");
+    const star = dot(290, 96, v.R_s * big, "pp-block"), disc = dot(290 + Math.cos(q) * v.a * AU * big, 96, Math.max(1.5, v.R_p * big), "pp-a pp-full");
     s += small(226, 18, "radius of the star:") + small(226, 35, `${pct((v.R_s / AU) / v.a)} of the distance`) + small(226, 60, "as we see it:") + box(228, 68, 124, 56, "pp-frame") + clip("transit", 228, 68, 124, 56, Math.sin(q) < 0 ? star + disc : disc + star) + small(290, 141, near ? "in front" : "not in front", "middle");
     s += box(10, 216, W, 12, "pp-frame") + box(10 + W * 0.5 - (W * f) / 2, 216, W * f, 12, "pp-b pp-full") + line(10 + W * ((t / 6) % 1), 211, 10 + W * ((t / 6) % 1), 233, "pp-a pp-thick");
     for (let i = 1; i < v.T - 0.01; i++) s += line(10 + 56 * i, 224, 10 + 56 * i, 228, "pp-line");
@@ -364,18 +364,18 @@ export const groupSpeed = ({ c_p, k, h }: Values): number => { const q = 2 * k *
 const GR = { y: 66, k: 6, wide: 11 };
 const group: Live = {
   id: "wave-group", entries: ["water-wave-group-speed"], title: "Follow one crest through its group", w: 360, h: 214, unit: "m/s", moves: true, keeps: true,
-  caption: "A group of waves runs over water of the depth that you choose. The depth is drawn 3 times too large compared with the lengths, and the waves much too high: the formula is for low waves. The brown ring stays on one crest, the green mark on the middle of the group, where the waves are highest. Below: both speeds, on a scale of their own. Play runs at true speed, then starts again. In real water the wave number and the depth decide the speed of the crests; here you set it.",
+  caption: "A group of waves runs over water of the depth that you choose. Depth is drawn 3 times too large compared with length (more in very shallow water), and the waves much too high: the formula is for low waves. The brown ring stays on one crest, the green mark on the middle of the group. Below: both speeds, on a scale of their own. Play runs at true speed, then starts again. In real water the wave number and the depth decide the speed of the crests; here you set it.",
   controls: [
     { s: "h", name: "depth of the water", unit: "m", min: 0.3, max: 4, step: 0.1, start: 4 },
-    { s: "k", name: "wave number (higher: shorter waves)", unit: "rad/m", min: 0.4, max: 2, step: 0.05, start: 1 },
+    { s: "k", name: "wave number (higher: shorter waves)", unit: "rad/m", min: 0.6, max: 2, step: 0.05, start: 1 },
     { s: "c_p", name: "speed of the crests", unit: "m/s", min: 1, max: 6, step: 0.1, start: 3.1 },
   ],
   still: 3,
   finds: { "water-wave-group-speed": groupSpeed },
   draw(v, t, kept) {
-    const { y, k, wide } = GR, cg = groupSpeed(v), L = TAU / v.k, deep = v.h * 18, amp = Math.min(20, 0.6 * deep), run = 44 / cg, now = t % run, mid = 8 + cg * now, env = (x: number): number => Math.exp(-(((x - mid) / wide) ** 2)), top = (x: number): number => y - amp * env(x) * Math.cos(v.k * (x - 8 - v.c_p * now));
+    const { y, k, wide } = GR, cg = groupSpeed(v), L = TAU / v.k, deep = v.h * 18, amp = Math.min(20, Math.max(7, 0.6 * deep)), run = 44 / cg, now = t % run, mid = 8 + cg * now, env = (x: number): number => Math.exp(-(((x - mid) / wide) ** 2)), top = (x: number): number => y - amp * env(x) * Math.cos(v.k * (x - 8 - v.c_p * now));
     // the marked crest: a new one is taken at the back when the last has run out at the front
-    const back = -1.2 * wide, crest = ((((v.c_p - cg) * now) - back) % Math.max(L, Math.ceil((2.4 * wide) / L) * L)) + back, cx = mid + crest, bed = y + deep;
+    const back = -1.2 * wide, crest = ((((v.c_p - cg) * now) - back) % Math.max(L, Math.ceil((2.4 * wide) / L) * L)) + back, cx = mid + crest, bed = y + Math.max(deep, amp + 2);
     let s = area([...range(0, 360, 240).map((x): P => [x, top(x / k)]), [360, bed], [0, bed]], "pp-water") + path(range(0, 360, 240).map((x): P => [x, top(x / k)]), "pp-a") + line(0, bed, 360, bed, "pp-ground");
     s += path(range(0, 360, 90).map((x): P => [x, y - (amp + 3) * env(x / k)]), "pp-thin pp-dash") + line(mid * k, 24, mid * k, 40, "pp-c pp-thick") + small(keep(mid * k, 30, 320), 18, "group", "middle");
     if (cx > 1 && cx < 59) s += dot(cx * k, top(cx), 6, "pp-b");
@@ -387,9 +387,9 @@ const group: Live = {
     return `The waves are ${say(L, "m", 2)} long. ` + (r < 0.51 ? "They hardly feel the bottom, and the group goes at about half the speed of the crests." : r > 0.965 ? "In water this shallow for them, the group nearly keeps up with its crests." : `The group goes at ${pct(r)} of the speed of the crests, which run through it to the front${r < 0.85 ? "" : " only slowly"}.`);
   },
   guesses: [
-    { ask: "In deep water, does a crest stay with its group?", from: { h: 4, k: 1, c_p: 3.1 }, to: { h: 4, k: 2, c_p: 2.2 }, tell: "No, and it is the same for these shorter, slower waves. A crest runs forward through the group at twice the group's speed and dies out at the front. Press Play and follow the brown ring." },
+    { ask: "In deep water, does a crest stay with its group?", from: { h: 4, k: 1, c_p: 3.1 }, to: { h: 4, k: 2, c_p: 2.2 }, tell: "No, and it is the same for these shorter, slower waves. A crest moves twice as fast as the group, so it runs forward through the group and dies out at the front. Press Play and follow the brown ring." },
     { ask: "Make the water very shallow. What does the group do now?", from: { h: 4, k: 1, c_p: 3.1 }, to: { h: 0.3, k: 1, c_p: 1.7 }, tell: "It goes 97% as fast as the crests, so each crest nearly keeps its place in the group. In shallow water, long waves of all lengths go equally fast." },
-    { ask: "Send shorter waves over water 1 m deep. Does the group fall behind its crests more or less?", from: { h: 1, k: 0.4, c_p: 3 }, to: { h: 1, k: 2, c_p: 2.2 }, tell: "More: from 95% of the speed of the crests to 57%. For short waves, the same water is deep." },
+    { ask: "Send shorter waves over water 1 m deep. Does the group fall behind its crests more or less?", from: { h: 1, k: 0.6, c_p: 3 }, to: { h: 1, k: 2, c_p: 2.2 }, tell: "More: from 90% of the speed of the crests to 57%. For short waves, the same water is deep." },
   ],
 };
 
@@ -445,7 +445,7 @@ export const roundHump = ({ g, f, eta_C, eta_E, Delta_x }: Values): number => (g
 const HU = { x: 102, y: 118, k: 0.5 }, DAYS = 2;
 const hump: Live = {
   id: "sea-hump", entries: ["geostrophic-speed"], title: "Pile up the sea", w: 360, h: 226, unit: "m/s", moves: true, keeps: true,
-  caption: "Left: a round hump in the sea from above, to scale. The circles join places of equal height. Drifting buoys (navy) move with the current; Play shows 2 days in each second. Right: a cut through the hump, drawn about 600 000 times too high. The brown arrow is the push of the slope, the green one the Coriolis force, both on a bit of water. North of the equator the Coriolis parameter is positive, south of it negative. Friction is left out, and the current is steady.",
+  caption: "Left: a round hump in the sea from above, to scale, with lines of equal height. Drifting buoys (navy) move with the current, 2 days in each second of Play. The arrows on two of them show its direction and, by length, speed. Right: a cut through the hump, seen from the lower edge of the map and drawn about 600 000 times too high. Brown arrow: the push of the slope on a bit of water; green: the Coriolis force. Arrows too short to see are left out. The current is steady, without friction.",
   controls: [
     { s: "eta_C", name: "height of the middle (negative: a hollow)", unit: "cm", min: -20, max: 20, step: 1, start: 16 },
     { s: "Delta_x", name: "distance from the middle to the edge", unit: "km", min: 80, max: 190, step: 5, start: 150 },
@@ -487,11 +487,11 @@ export const bobs = (v: Values): number => Math.sqrt(-push(v, 1)); // rad/s
 const BO = { x: 14, w: 120, base: 196, k: 170 };
 const layered: Live = {
   id: "layered-water", entries: ["buoyancy-frequency"], title: "Push a bit of water below its level", w: 360, h: 224, unit: "rad/s", moves: true, keeps: true,
-  caption: "Left: a tank of water that is saltier, and so denser, towards the bottom. From line to line the density changes by 2 kg/m³. A bit of water (brown) is pushed 6 cm below its own level (dashed) and let go; it keeps its own density. The arrow is the force on it. Height is to scale. Right: its height against time. Play runs at true speed. The average density has its own slider under More to change; its effect is small. Friction and mixing are left out.",
+  caption: "Left: a tank of water that is saltier, and so denser, towards the bottom. From line to line the density changes by 2 kg/m³. A bit of water (brown) is pushed 6 cm below its own level (dashed) and let go; it keeps its own density. The arrow is the force on it; a very small force gets no arrow. Heights are to scale. Right: its height against time. Play runs at true speed. The average density (under More) has little effect. Friction and mixing are left out.",
   controls: [
     { s: "rho_1", name: "density at the bottom", unit: "kg/m^3", min: 1005, max: 1050, step: 1, start: 1020 },
     { s: "rho_2", name: "density at the top", unit: "kg/m^3", min: 995, max: 1002, step: 1, start: 1000 },
-    { s: "Delta_z", name: "height of the tank", unit: "m", min: 0.3, max: 1, step: 0.01, start: 0.8 },
+    { s: "Delta_z", name: "height of the tank", unit: "m", min: 0.4, max: 1, step: 0.01, start: 0.8 },
     { s: "rho_0", name: "average density", unit: "kg/m^3", min: 1000, max: 1030, step: 1, start: 1010, more: true, marks: [["Sea water at 0 °C", 1030]] },
     { s: "g", name: "free-fall acceleration", unit: "m/s^2", min: 9.8, max: 9.8, step: 0.1, start: 9.8 },
   ],
@@ -502,8 +502,8 @@ const layered: Live = {
     let s = box(x, base - H, w, H, "pp-water");
     for (let i = 1; i < lines; i++) s += line(x, base - (H * i) / lines, x + w, base - (H * i) / lines, "pp-front");
     s += path([[x, base - H - 8], [x, base], [x + w, base], [x + w, base - H - 8]], "pp-line") + line(x, level, 352, level, "pp-c pp-dash");
-    const f = push(v, off(t)) * 700;
-    s += dot(x + 60, py, 9, "pp-b pp-full") + (Math.abs(f) > 5 ? arrow(x + 86, py, x + 86, py - f, "pp-a pp-thick", Math.min(9, Math.abs(f) * 0.6)) : "");
+    const f = push(v, off(t)) * 500;
+    s += dot(x + 60, py, 9, "pp-b pp-full") + (Math.abs(f) > 3 ? arrow(x + 86, py, x + 86, py - f, "pp-a pp-thick", Math.min(9, Math.abs(f) * 0.6)) : "");
     s += small(x + w / 2, 216, `${say(v.rho_1, "kg/m^3", 4)}`, "middle") + small(x + 3, base - H - 9, `${say(v.rho_2, "kg/m^3", 4)}`);
     const page = 20 * Math.floor(t / 20), X = 164, W = 186, px = (q: number): number => X + (q / 20) * W;
     if (kept) s += curve(X, X + W, (q) => level - off(page + ((q - X) / W) * 20, bobs(kept)) * k, "pp-kept", 200);
@@ -515,7 +515,7 @@ const layered: Live = {
   guesses: [
     { ask: "Make the difference in density 4 times as large. How much faster does it bob?", from: { rho_1: 1010, rho_2: 1000, Delta_z: 0.8, rho_0: 1010, g: 9.8 }, to: { rho_1: 1040, rho_2: 1000, Delta_z: 0.8, rho_0: 1010, g: 9.8 }, tell: "Twice as fast. The force is 4 times as strong, but the rhythm grows only with its square root, just as for a weight on a spring." },
     { ask: "Keep both densities and halve the height of the tank. Does anything change?", from: { rho_1: 1020, rho_2: 1000, Delta_z: 0.8, rho_0: 1010, g: 9.8 }, to: { rho_1: 1020, rho_2: 1000, Delta_z: 0.4, rho_0: 1010, g: 9.8 }, tell: "Yes, it bobs 1.4 times as fast. What counts is how quickly the density changes with height, and that has doubled." },
-    { ask: "Take nearly the same density everywhere. What happens after the push?", from: { rho_1: 1040, rho_2: 1000, Delta_z: 0.8, rho_0: 1010, g: 9.8 }, to: { rho_1: 1005, rho_2: 1002, Delta_z: 0.8, rho_0: 1010, g: 9.8 }, tell: "It comes back very slowly: it needs 33 s for one round instead of 9 s. In water of one single density it would stay where it was pushed." },
+    { ask: "Take nearly the same density everywhere. What happens after the push?", from: { rho_1: 1040, rho_2: 1000, Delta_z: 0.8, rho_0: 1010, g: 9.8 }, to: { rho_1: 1005, rho_2: 1002, Delta_z: 0.8, rho_0: 1010, g: 9.8 }, tell: "It comes back very slowly: it needs 33 s for one swing instead of 9 s. In water of one single density it would stay where it was pushed." },
   ],
 };
 
@@ -526,8 +526,8 @@ export const trough = ({ A, R }: Values): { b: number; y: number; P: number } =>
 export const runs = (v: Values): number => { const { b, y } = trough(v); return (v.C / v.n) * Math.cbrt((b * y) / (b + 2 * y)) ** 2 * Math.sqrt(v.S); };
 const MA = { x: 180, y: 84, k: 25 };
 const channel: Live = {
-  id: "open-channel", entries: ["manning-equation"], title: "Shape a channel", w: 360, h: 230, unit: "m^3/s", moves: true, keeps: true,
-  caption: "Top: a channel with a flat bed and upright walls, cut across and to scale. Of the two such shapes with this area and radius, the wider one is drawn. The water rubs along the brown line; the hydraulic radius is the area divided by its length. Below: a cork, drawn at the average speed of the water. The arrow is its way in one second, and Play runs at true speed. The slope is too small to see, and the depth there is not to scale. Depth and speed stay the same along the channel.",
+  id: "open-channel", entries: ["manning-equation"], title: "Shape a channel", w: 360, h: 206, unit: "m^3/s", moves: true, keeps: true,
+  caption: "Top: a channel with a flat bed and upright walls, cut across and to scale. Of the two such shapes with this area and radius, you see the wider. The water rubs along the brown line; the hydraulic radius is the area divided by its length. Below: a cork at the average speed of the water, with lengths, not depth, on the same scale. The arrow is its way in one second; Play runs at true speed. The slope is too small to see. Depth and speed do not change along the way.",
   controls: [
     { s: "R", name: "hydraulic radius", unit: "m", min: 0.3, max: 0.5, step: 0.005, start: 0.45 },
     { s: "A", name: "area of the cross-section of the water", unit: "m^2", min: 2, max: 4, step: 0.1, start: 3 },
@@ -538,7 +538,7 @@ const channel: Live = {
   still: 0.6,
   finds: { "manning-equation": (v) => { const { b, y } = trough(v); return b * y * runs(v); } },
   draw(v, t, kept) {
-    const { x, y, k } = MA, sec = (w: Values): P[] => { const q = trough(w), hw = (q.b * k) / 2, d = q.y * k; return [[x - hw, y - d], [x - hw, y], [x + hw, y], [x + hw, y - d]]; }, q = trough(v), V = runs(v), m = 30;
+    const { x, y, k } = MA, sec = (w: Values): P[] => { const q = trough(w), hw = (q.b * k) / 2, d = q.y * k; return [[x - hw, y - d], [x - hw, y], [x + hw, y], [x + hw, y - d]]; }, q = trough(v), V = runs(v), m = k;
     const [a, b0, b1, e] = sec(v);
     let s = area([a, b0, b1, e], "pp-water") + line(...a, ...e, "pp-a");
     if (kept) s += path(sec(kept), "pp-kept");
@@ -548,7 +548,7 @@ const channel: Live = {
     const Y = 146, run = 344 / m, cx = 8 + ((t % (run / V)) * V) * m;
     s += box(8, Y, 344, 22, "pp-water") + line(8, Y, 352, Y, "pp-a") + line(8, Y + 22, 352, Y + 22, "pp-ground") + dot(cx, Y, 6, "pp-b pp-full");
     s += arrow(8, Y + 40, 8 + V * m, Y + 40, "pp-c pp-thick", 9) + small(352, Y + 45, `${say(V, "m")} in one second`, "end") + (kept ? line(8 + runs(kept) * m, Y + 30, 8 + runs(kept) * m, Y + 50, "pp-kept") : "");
-    return s + ruler(8, 222, m, "1 m") + small(58, 225, "for the cork") + ruler(326, 105, k, "1 m");
+    return s + ruler(326, 105, k, "1 m");
   },
   says(v) {
     const V = runs(v), q = trough(v), best = Math.sqrt(v.A / 8), part = Math.cbrt(v.R / best) ** 2;
@@ -689,7 +689,7 @@ export const reach = (v: Values): number => ((tip(v) / 300) ** 2 / TAU) * 1000;
 const CR = { x: 30, y: 172, k: 11, up: 0.32 };
 const crack: Live = {
   id: "crack-tip", entries: ["stress-intensity-factor"], title: "Let a crack grow", w: 360, h: 216, unit: "MPa*m^0.5", keeps: true,
-  caption: "A crack (black) runs in from the left edge of a wide plate that is pulled up and down. Lengths are to scale; the plate goes on far beyond the right edge. The brown curve is the stress close in front of the tip, drawn until it has fallen to the stress far away (dashed). The drawing stops at 400 MPa. At a real tip the material yields, so the stress does not grow without end. The shading marks more than 300 MPa, an example. For this crack Y is 1.12; other shapes have other factors.",
+  caption: "A crack (black) runs in from the left edge of a wide plate that is pulled up and down. Lengths are to scale; the plate goes on far to the right. The brown curve is the stress close in front of the tip, down to the stress far away (dashed). The drawing stops at 400 MPa; at a real tip the material yields. More than 300 MPa, an example, is shaded. For this crack at an edge Y is 1.12. Under More you can try other factors, but the crack is still drawn at the edge.",
   controls: [
     { s: "a", name: "length of the crack", unit: "mm", min: 1, max: 20, step: 0.1, start: 5 },
     { s: "sigma", name: "stress far away from the crack", unit: "MPa", min: 20, max: 120, step: 1, start: 100 },
@@ -705,7 +705,7 @@ const crack: Live = {
     s += area([[x, y - 4], [x, y + 4], [X, y]], "pp-line pp-full") + line(x, y, X, y, "pp-ground") + small(keep((x + X) / 2, 78, 240), y + 25, `crack ${say(v.a, "mm", 3)}`, "middle");
     for (const q of [100, 200, 300, 400]) s += line(x - 4, py(q), x, py(q), "pp-line") + small(x - 6, py(q) + 5, `${q}`, "end");
     for (const q of [90, 180, 270]) s += arrow(q, 36, q, 18, "pp-a", 7);
-    return s + small(350, 32, "pull", "end") + small(2, 14, "MPa") + ruler(290, 210, 5 * k, "5 mm") + (X + R < 260 ? small(X + R + 26, py(300) + 5, `above 300 MPa: ${say(reach(v), "mm", 2)}`) : "");
+    return s + small(350, 32, "pull", "end") + small(2, 14, "MPa") + ruler(290, 210, 5 * k, "5 mm") + (X + R < 180 ? small(X + R + 26, py(300) + 5, `above 300 MPa: ${say(reach(v), "mm", 2)}`) : small(X - 10, py(350) + 5, "above 300 MPa:", "end") + small(X - 10, py(350) + 22, say(reach(v), "mm", 2), "end"));
   },
   says: (v) => `By this formula the stress is above 300 MPa over ${say(reach(v), "mm", 2)} in front of the tip. That length grows with the square of the stress intensity factor.`,
   guesses: [
@@ -763,7 +763,7 @@ export const rise = (v: Values): number => spill(v) / BORE; // mm
 const TH = { x: 96, zero: 168, bulb: 200, k: 2.4 };
 const thermometer: Live = {
   id: "thermometer", entries: ["volume-thermal-expansion"], title: "Build a thermometer", w: 360, h: 238, unit: "mm^3", keeps: true,
-  caption: "A glass bulb full of liquid with a thin tube on top, all to scale. At the start the liquid ends at the dashed line. The extra liquid can only climb the tube, whose inside has a cross-section of 0.8 mm². On the right is that extra volume as a ball, to the same scale. The glass grows too, but much less, and that is left out.",
+  caption: "A glass bulb full of liquid with a thin tube on top, all to scale. At the start the liquid ends at the dashed line. The extra liquid can only climb the tube, whose inside has a cross-section of 0.8 mm². On the right is that extra volume as a ball, to the same scale. The glass grows too, and that is left out. With petrol this hardly matters; with mercury a real thermometer rises about 15% less.",
   controls: [
     { s: "Delta_T", name: "change in temperature", unit: "K", min: -10, max: 50, step: 1, start: 20 },
     { s: "V", name: "volume of the liquid", unit: "mL", min: 0.4, max: 1, step: 0.02, start: 1 },
@@ -832,7 +832,7 @@ export const coaxial = ({ epsilon_r, b, a }: Values): number => { const w = Math
 const COAX = { x: 108, y: 110, k: 19 };
 const coax: Live = {
   id: "coax", entries: ["characteristic-impedance-coaxial"], title: "Build a coaxial cable", w: 360, h: 222, unit: "ohm", keeps: true,
-  caption: "A coaxial cable cut across, to scale: the inner wire (brown), the insulation, and the outer conductor (thick ring). The thin arrows are the electric field of a signal. Right: the impedance, and the current that travels with a pulse of 10 volts on the cable. The losses are low, and nothing comes back from the far end.",
+  caption: "A coaxial cable cut across, to scale: the inner wire (brown), the insulation, and the outer conductor (thick ring). The insulation is shaded darker for a higher permittivity. The thin arrows are the electric field of a signal. Right: the impedance, and the current that travels with a pulse of 10 volts on the cable. The losses are low, and nothing comes back from the far end.",
   controls: [
     { s: "a", name: "radius of the inner wire", unit: "mm", min: 0.2, max: 0.8, step: 0.004, start: 0.292 },
     { s: "b", name: "inner radius of the outer conductor", unit: "mm", min: 1.5, max: 5, step: 0.005, start: 1.855 },

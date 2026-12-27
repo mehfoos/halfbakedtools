@@ -58,8 +58,8 @@ const first = useUp({
   k: { s: "k", name: "rate constant", unit: "1/s", min: 0.02, max: 0.5, step: 0.01, start: 0.1 },
   says: (v) => `In each second, ${say((1 - Math.exp(-v.k)) * 100, "", 3)}% of what is still there reacts. Half of it goes in every ${say(Math.LN2 / v.k, "s")}, however much there is.`,
   guesses: [
-    { ask: "Start with twice as much A. Is a larger share of it left after 7 s?", from: { t: 7, A_0: 0.4, k: 0.1 }, to: { t: 7, A_0: 0.8, k: 0.1 }, tell: "No, the share is 50% both times. Twice as much A reacts twice as fast, so it keeps up with itself." },
-    { ask: "After 7 s half of A is left. How much is left after 14 s?", from: { t: 7, A_0: 0.8, k: 0.1 }, to: { t: 14, A_0: 0.8, k: 0.1 }, tell: "A quarter, not nothing. The second 7 s take away half of what was left, which is less than the first half." },
+    { ask: "Start with twice as much A. Is a larger share of it left after 7 s?", from: { t: 7, A_0: 0.4, k: 0.1 }, to: { t: 7, A_0: 0.8, k: 0.1 }, tell: "No, the share is the same both times, about 50%. Twice as much A reacts twice as fast, so it keeps up with itself." },
+    { ask: "After 7 s about half of A is left. How much is left after 14 s?", from: { t: 7, A_0: 0.8, k: 0.1 }, to: { t: 14, A_0: 0.8, k: 0.1 }, tell: "About a quarter, not nothing. The second 7 s take away about half of what was left, which is less than the first half." },
     { ask: "Double the rate constant and stop the clock at half the time. Is more A left?", from: { t: 10, A_0: 0.8, k: 0.1 }, to: { t: 5, A_0: 0.8, k: 0.2 }, tell: "Exactly as much, 0.29 mol/L. Only the product of rate constant and time counts." },
   ],
 });
@@ -80,17 +80,17 @@ const second = useUp({
 // ---------- one half-life after the other ----------
 /** The first half-life in seconds. */
 export const halfLife = (o: 0 | 2, { A_0, k }: Values): number => (o === 0 ? A_0 / (2 * k) : 1 / (k * A_0));
-const halving = (o: { order: 0 | 2; id: string; entry: string; title: string; k: Control; rule: string; guesses: Live["guesses"] }): Live => ({
+const halving = (o: { order: 0 | 2; id: string; entry: string; title: string; k: Control; start?: Control; rule: string; guesses: Live["guesses"] }): Live => ({
   id: o.id, entries: [o.entry], title: o.title, w: 360, h: 232, unit: "s", moves: false, keeps: true, beyond: [o.entry],
   caption: "The curve is the concentration of the reactant A. In band 1 it falls to a half, in band 2 to a quarter, and in band 3 to an eighth of the start. The width of a band is its half-life. The formula gives the first one; for the next, what is left counts as the new start.",
-  controls: [START, o.k],
+  controls: [o.start ?? START, o.k],
   finds: { [o.entry]: (v) => halfLife(o.order, v) },
   draw(v, _t, kept) {
     const x0 = 42, y0 = 168, w = 306, h = 138, px = (t: number): number => x0 + (t / 50) * w, py = (a: number): number => y0 - a * h, T = halfLife(o.order, v), grow = o.order ? 2 : 0.5, C = (u: Values, t: number): number => Math.max(0, leftOf(o.order, u, t));
     let s = "", from = 0;
     for (const i of [0, 1, 2]) {
       const len = T * grow ** i, to = Math.min(50, from + len), cls = i % 2 ? "pp-area-b" : "pp-area";
-      if (from < 50) s += area([[px(from), y0], ...range(from, to, 40).map((t): P => [px(t), py(C(v, t))]), [px(to), y0]], cls) + (px(to) - px(from) > 13 ? small((px(from) + px(to)) / 2, py(C(v, (from + to) / 2)) - 7, String(i + 1), "middle") : "") + (from + len <= 50 ? line(px(to), y0 + 5, px(to), py(C(v, to)), "pp-b") : "");
+      if (from < 50) s += area([[px(from), y0], ...range(from, to, 40).map((t): P => [px(t), py(C(v, t))]), [px(to), y0]], cls) + (px(to) - px(from) > 13 ? small((px(from) + px(to)) / 2 + 2, py(C(v, (from + to) / 2)) - 7, String(i + 1)) : "") + (from + len <= 50 ? line(px(to), y0 + 5, px(to), py(C(v, to)), "pp-b") : "");
       s += small(8 + i * 118, 226, `${i + 1}: ${say(len, "s")}`);
       from += len;
     }
@@ -106,7 +106,7 @@ const halving = (o: { order: 0 | 2; id: string; entry: string; title: string; k:
 });
 const zeroHalf = halving({
   order: 0, id: "half-zero", entry: "zero-order-half-life", title: "Is the next half faster?", rule: "Each half-life is half as long as the one before, because the pace stays the same and there is half as much left.",
-  k: { s: "k", name: "amount used up each second", unit: "mol/L/s", min: 0.02, max: 0.1, step: 0.005, start: 0.03 },
+  start: { ...START, min: 0.4 }, k: { s: "k", name: "amount used up each second", unit: "mol/L/s", min: 0.02, max: 0.06, step: 0.005, start: 0.03 },
   guesses: [
     { ask: "Start with twice as much A. Does its first half take longer to go?", from: { A_0: 0.4, k: 0.02 }, to: { A_0: 0.8, k: 0.02 }, tell: "Yes, twice as long: 20 s instead of 10 s. The same amount goes each second, and half of the start is now twice as much." },
     { ask: "Double both the start and the pace. What happens to the half-life?", from: { A_0: 0.4, k: 0.02 }, to: { A_0: 0.8, k: 0.04 }, tell: "Nothing, it stays 10 s. Twice as much has to go, and it goes twice as fast." },
@@ -157,7 +157,7 @@ export const quicker = ({ E_a, T_1, T_2 }: Values): number => enough({ E_a, T: T
 const hump = (x: number, w: number, y: number, h: number, cls: string): string => path([[x - 14, y], ...range(0, 1, 40).map((q): P => [x + q * w, q < 0.5 ? y - h * Math.sin(Math.PI * q) ** 2 : y + 9 - (h + 9) * Math.sin(Math.PI * q) ** 2]), [x + w + 14, y + 9]], cls);
 const overHill: Live = {
   id: "over-hill", entries: ["arrhenius-equation"], title: "Lower the hill", w: 360, h: 220, unit: "1/s", moves: false, keeps: true,
-  caption: "Left: the hill of energy between the starting substances and the products. Right: 200 collisions, each dot at the height of its energy, in a simple model of how energy is shared out. Those above the dashed line can get over the hill (brown). Only collisions turned the right way count as tries, and there are so few that the numbers are easy to read. A real hill can be far higher, such as 110 kJ/mol for dinitrogen pentoxide falling apart. Then not one dot in 200 would get over.",
+  caption: "Left: the hill of energy between the starting substances and the products, whose level is only sketched. Right: 200 collisions, each dot at the height of its energy, in a simple model. Those above the dashed line can get over (brown). Tries are collisions turned the right way, here kept few. Their number and the height of the hill are taken not to change with the temperature. A real hill can be far higher, such as 110 kJ/mol for dinitrogen pentoxide falling apart: not one dot in 200 would get over.",
   controls: [
     { s: "T", name: "temperature", unit: "K", min: 250, max: 600, step: 5, start: 400 },
     { s: "E_a", name: "height of the hill (activation energy)", unit: "kJ/mol", min: 4, max: 20, step: 0.5, start: 10 },
@@ -182,7 +182,7 @@ const overHill: Live = {
 const T_NEAR = (s: string, name: string, start: number): Control => ({ s, name, unit: "K", min: 290, max: 310, step: 1, start });
 const tenDegrees: Live = {
   id: "ten-degrees", entries: ["arrhenius-two-temperatures"], title: "Ten degrees warmer", w: 360, h: 232, unit: "L/mol/s", moves: false, keeps: true, beyond: ["arrhenius-two-temperatures"],
-  caption: "Left: the hill of energy that a collision has to get over, and beside it the energy RT, which tells how much energy the heat gives to the collisions, both on one scale. Right: how many molecules react in the same short time at the two temperatures. The time is chosen so that 10 react at the first one, and the second number is rounded.",
+  caption: "Left: the hill of energy that a collision has to get over, and beside it the energy RT, which tells how much energy the heat gives to the collisions, both on one scale. The level of the products is only sketched. Right: how many molecules of the same mixture react in the same short time at the two temperatures: 10 at the first one, and a rounded number at the second. The hill and the number of tries are taken to be the same at both.",
   controls: [
     T_NEAR("T_2", "second temperature", 310), T_NEAR("T_1", "first temperature", 300),
     { s: "E_a", name: "height of the hill (activation energy)", unit: "kJ/mol", min: 30, max: 110, step: 1, start: 50 },
@@ -228,12 +228,12 @@ function twoWays(a: number, f: number, b: number, scale: number, at?: number): s
 const RATE = (s: string, name: string, start: number): Control => ({ s, name, unit: "1/s", min: 0.05, max: 0.5, step: 0.01, start });
 const busy: Live = {
   id: "busy-balance", entries: ["equilibrium-constant-rate-constants"], title: "A balance that never rests", w: 360, h: 204, moves: true, keeps: true, still: 1,
-  caption: "100 molecules that can be A (navy dots) or B (brown rings), at equilibrium. They share one space, but are drawn apart. The arrows show how many change each second in each direction. Press Play to see one in ten of them on its way. The bar shows the shares of A and B, and K is the number of B for each A. Each direction takes one single step.",
+  caption: "100 molecules that can be A (navy dots) or B (brown rings), at equilibrium. They share one space, but are drawn apart. The arrows show how many change each second in each direction. Press Play to see one in ten of them on its way. The bar shows the shares of A and B, and the equilibrium constant is the number of B for each A. Each direction takes one single step.",
   controls: [RATE("k_f", "rate constant forwards", 0.3), RATE("k_r", "rate constant backwards", 0.1)],
   finds: { "equilibrium-constant-rate-constants": (v) => { const a = stays(v.k_f, v.k_r); return (1 - a) / a; } },
   draw(v, t, kept) {
     const a = 100 * stays(v.k_f, v.k_r), x = (q: number): number => 8 + 3.44 * q;
-    return twoWays(a, v.k_f, v.k_r, 4, t) + rect(8, 174, 344 * (a / 100), 14, "pp-a pp-full") + rect(x(a), 174, 344 * (1 - a / 100), 14, "pp-area-b") + rect(8, 174, 344, 14, "pp-frame") + (kept ? line(x(100 * stays(kept.k_f, kept.k_r)), 168, x(100 * stays(kept.k_f, kept.k_r)), 198, "pp-line pp-kept") : "");
+    return twoWays(a, v.k_f, v.k_r, 4, t) + rect(8, 174, 344 * (a / 100), 14, "pp-a pp-full") + rect(x(a), 174, 344 * (1 - a / 100), 14, "pp-area-b") + rect(8, 174, 344, 14, "pp-frame") + small(12, 170, "A") + small(348, 170, "B", "end") + (kept ? line(x(100 * stays(kept.k_f, kept.k_r)), 168, x(100 * stays(kept.k_f, kept.k_r)), 198, "pp-line pp-kept") : "");
   },
   says(v) {
     const a = stays(v.k_f, v.k_r), flow = say(100 * a * v.k_f, "", 3);
@@ -263,7 +263,7 @@ const opposed: Live = {
     return `${v.t < 1e-6 ? "All is still A, so nothing can turn back yet." : done > 0.999 ? "The two flows are now as good as equal, so the amounts hardly change. Both reactions go on." : `The mixture has gone ${say(done * 100, "", 3)}% of the way to equilibrium.`} In the end ${say(end * 100, "", 3)}% is A.`;
   },
   guesses: [
-    { ask: "Wait until the amounts stop changing. Have the reactions stopped as well?", from: { t: 1, k_1: 0.3, k_r: 0.1, A_0: 1 }, to: { t: 20, k_1: 0.3, k_r: 0.1, A_0: 1 }, tell: "No. In each second 7.5 of the 100 molecules turn from A into B, and just as many turn back." },
+    { ask: "Wait until the amounts stop changing. Have the reactions stopped as well?", from: { t: 1, k_1: 0.3, k_r: 0.1, A_0: 1 }, to: { t: 20, k_1: 0.3, k_r: 0.1, A_0: 1 }, tell: "No. In each second about 7.5 of the 100 molecules turn from A into B, and almost exactly as many turn back." },
     { ask: "Make the way back faster. Is the balance reached later?", from: { t: 4, k_1: 0.3, k_r: 0.1, A_0: 1 }, to: { t: 4, k_1: 0.3, k_r: 0.3, A_0: 1 }, tell: "No, sooner. After 4 s it is 91% of the way there instead of 80%, because the two rate constants add up in the exponent. But the balance itself has moved: half is A in the end instead of a quarter." },
   ],
 };
@@ -287,7 +287,7 @@ const salt: Live = {
     s += rect(x0, py(M), v.C_X * per, M * per, "pp-area") + arrow(x0, y0, x0, 12, "pp-thin", 7) + line(x0, y0, 352, y0, "pp-line") + [0, 200, 400].map((c) => line(px(c), y0, px(c), y0 + 5, "pp-line") + small(px(c), y0 + 19, String(c), "middle") + (c ? line(x0 - 4, py(c), x0, py(c), "pp-line") + small(x0 - 7, py(c) + 5, String(c), "end") : "")).join("");
     if (kept) s += way(kept, "pp-line pp-kept") + dot(px(kept.C_X), py(canStay(kept)), 5, "pp-line pp-kept");
     s += way(v, "pp-a") + dot(px(s0), py(s0), 4, "pp-c pp-full") + dot(px(v.C_X), py(M), 5.5, "pp-b pp-full");
-    return s + small(x0 + 16, 20, "M in µmol/L") + small(276, 229, "X in µmol/L", "middle") + small(80, 218, `${a} of M, ${b} of X`, "middle");
+    return s + small(x0 + 26, 20, "M in µmol/L") + small(276, 229, "X in µmol/L", "middle") + small(80, 218, `${a} of M, ${b} of X`, "middle");
   },
   says(v) {
     const s0 = Math.sqrt(v.K_sp) * 1e6, M = canStay(v);
@@ -336,7 +336,7 @@ const weak: Live = {
   ],
   finds: { "weak-acid-hydronium": (v) => splitShare(v) * v.C_0 },
   draw(v, _t, kept) {
-    const side = (u: Values): number => 60 / Math.sqrt(u.C_0), a = side(v), x0 = 10, y0 = 206, d = a / 20, share = splitShare(v), split = new Set(mixed(400, 4).slice(0, Math.round(400 * share))), bx = 216, per = 8.6;
+    const side = (u: Values): number => 60 / Math.sqrt(u.C_0), a = side(v), x0 = 10, y0 = 206, d = a / 20, share = splitShare(v), split = new Set(mixed(400, 2260).slice(0, Math.round(400 * share))), bx = 216, per = 8.6;
     let s = rect(x0, y0 - a, a, a, "pp-water") + rect(x0, y0 - a, a, a, "pp-frame"), top = "";
     for (let i = 0; i < 400; i++) { const p: P = [x0 + d * ((i % 20) + 0.5), y0 - a + d * (Math.floor(i / 20) + 0.5)]; if (split.has(i)) top += dot(...p, 3.4, "pp-b pp-full"); else s += dot(...p, 1.1, "pp-dense"); }
     if (kept) s += path([[x0, y0 - side(kept)], [x0 + side(kept), y0 - side(kept)], [x0 + side(kept), y0]], "pp-line pp-kept");
@@ -345,7 +345,7 @@ const weak: Live = {
     if (kept) { const x = bx + splitShare(kept) * kept.C_0 * 1000 * per; s += line(x, 108, x, 130, "pp-line pp-kept"); }
     return s + top + small(bx, 204, `pH ${say(-Math.log10(mM / 1000), "", 3)}`);
   },
-  says: (v) => `Of every 1000 molecules, about ${say(splitShare(v) * 1000, "", 2)} have given away their hydrogen ion. ${splitShare(v) < 0.025 ? "In four times as much water, twice as many of them would, but the ions would have four times the room" : "In a quarter of the water, only half as many of them would, but the ions would be four times as crowded"}.`,
+  says: (v) => `Of every 1000 molecules, about ${say(splitShare(v) * 1000, "", 2)} have given away their hydrogen ion. ${splitShare(v) < 0.025 ? "In four times as much water, twice as many of them would, but the ions would have four times the room, so each litre would hold half as many" : "In a quarter of the water, only half as many of them would, but the ions would have only a quarter of the room, so each litre would hold twice as many"}.`,
   guesses: [
     { ask: "Add water until there is four times as much. Do more of the molecules split?", from: { C_0: 0.8, K_a: 1e-4, C_std: 1 }, to: { C_0: 0.2, K_a: 1e-4, C_std: 1 }, tell: "Yes, twice as many: 2.2% instead of 1.1%. Even so the water is less acid, with half as many hydronium ions in each litre." },
     { ask: "Take an acid with four times the constant. Are there four times as many hydronium ions?", from: { C_0: 0.4, K_a: 4e-5, C_std: 1 }, to: { C_0: 0.4, K_a: 1.6e-4, C_std: 1 }, tell: "No, twice as many. Each molecule that splits makes two ions that can find each other again, so the constant goes with the square of their number." },
@@ -474,7 +474,7 @@ const plating: Live = {
   guesses: [
     { ask: "Take a metal that needs three electrons for each atom and has the same molar mass. How much is laid down?", from: { I: 2, t: 20, n: 1, M: 60 }, to: { I: 2, t: 20, n: 3, M: 60 }, tell: "A third of the mass. The current brings as many electrons as before, but each atom takes three of them." },
     { ask: "Double the current and halve the time. Is there more metal?", from: { I: 1.5, t: 30, n: 1, M: 60 }, to: { I: 3, t: 15, n: 1, M: 60 }, tell: "No, exactly as much. Only the charge counts, the current multiplied by the time." },
-    { ask: "Go from silver (107.9 g/mol, one electron) to copper (63.55 g/mol, two electrons). How much less mass is that?", from: { I: 1.73, t: 20, n: 1, M: 107.9 }, to: { I: 1.73, t: 20, n: 2, M: 63.55 }, tell: "Less than a third is left: 0.68 g instead of 2.32 g. There are half as many atoms, and each is lighter as well." },
+    { ask: "Go from silver (107.9 g/mol, one electron) to a metal of 63.55 g/mol that needs two electrons. How much less mass is that?", from: { I: 1.73, t: 20, n: 1, M: 107.9 }, to: { I: 1.73, t: 20, n: 2, M: 63.55 }, tell: "Less than a third is left: 0.68 g instead of 2.32 g. There are half as many atoms, and each is lighter as well." },
   ],
 };
 
@@ -555,7 +555,7 @@ const freezing = shifted({
   says: (d) => `Between the two lines the pure solvent is already solid while the solution is still liquid. That is a range of ${say(d, "K")}.`,
   guesses: [
     { ask: "Swap sugar for as many moles of a salt whose units each split into two ions. Does it freeze at the same temperature?", from: { m: 0.8, K_f: 1.86 }, to: { m: 1.6, K_f: 1.86 }, tell: "No, twice as far down: 3 K instead of 1.5 K. There are twice as many particles, and only their number counts, not their kind." },
-    { ask: "Dissolve the same in benzene instead of water. Is the shift the same?", from: { m: 1, K_f: 1.86 }, to: { m: 1, K_f: 5.12 }, tell: "No, nearly three times as large. The kind of particle does not matter, but the solvent does." },
+    { ask: "Take benzene as the solvent, with as many dissolved particles. Is the shift the same?", from: { m: 1, K_f: 1.86 }, to: { m: 1, K_f: 5.12 }, tell: "No, nearly three times as large. The kind of particle does not matter, but the solvent does." },
   ],
 });
 const boiling = shifted({
@@ -565,7 +565,7 @@ const boiling = shifted({
   says: (d) => `The solution has to be ${say(d, "K")} hotter than the pure solvent before it boils, because the dissolved particles lower its vapour pressure.`,
   guesses: [
     { ask: "Dissolve a whole mole of sugar in a kilogram of water. How much hotter must it get before it boils: 0.5, 5 or 50 K?", from: { m: 0.05, K_b: 0.512 }, to: { m: 1, K_b: 0.512 }, tell: "Only 0.5 K. Water has a small constant, so even this much sugar changes next to nothing." },
-    { ask: "Use benzene instead of water. Is the shift larger?", from: { m: 1, K_b: 0.512 }, to: { m: 1, K_b: 2.53 }, tell: "Yes, about five times as large. The constant belongs to the solvent." },
+    { ask: "Take benzene as the solvent, with as many dissolved particles. Is the shift larger?", from: { m: 1, K_b: 0.512 }, to: { m: 1, K_b: 2.53 }, tell: "Yes, about five times as large. The constant belongs to the solvent." },
   ],
 });
 /** Height in metres of a column of water that presses with the osmotic pressure. */
@@ -598,7 +598,7 @@ export const heft = ({ M, P, T }: Values): number => (M * P) / (K.R * T);
 const AIR = 1.21; // the record of the density has this for the air through which skydivers fall
 const balloon: Live = {
   id: "balloon", entries: ["gas-density-molar-mass"], title: "Will the balloon rise?", w: 360, h: 192, unit: "kg/m^3", moves: false, keeps: true,
-  caption: "A bag that holds 1 m³ of the gas, in air with a density of 1.21 kg/m³. Each dot is a mole of molecules, drawn larger when they are heavier. The arrows are forces: the weight of the gas (brown) and the push of the air (blue), which is the weight of 1 m³ of air. The green arrow shows which way the gas alone would go: the weight of the bag is left out.",
+  caption: "A bag that holds 1 m³ of the gas. The air outside always has a density of 1.21 kg/m³, so if you set the gas to another pressure, think of a stiff shell. Each dot is a mole of molecules, drawn larger when they are heavier. The arrows are forces: the weight of the gas (brown) and the push of the air (blue), which is the weight of 1 m³ of air. The green arrow shows which way it goes, with the weight of the bag left out.",
   controls: [
     { s: "M", name: "molar mass of the gas", unit: "g/mol", min: 2, max: 60, step: 0.01, start: 4 },
     { s: "T", name: "temperature of the gas", unit: "K", min: 250, max: 450, step: 1, start: 293 },
@@ -640,8 +640,9 @@ const pot: Live = {
   draw(v, _t, kept) {
     const T = boilsAt(v), L = v.P_2 * 0.27, cx = 96, cy = 150, r = 19, x = 262, y = (q: number): number => 214 - (q - 20) * 1.7;
     let s = vessel(20, 212, 152, 128, 62);
-    for (const [a, b, q] of [[40, 190, 7], [150, 112, 11], [52, 116, 9], [146, 188, 6]] as const) s += dot(a, b, q, "pp-wheel");
-    s += dot(cx, cy, r, "pp-wheel") + range(0, 5, 5).map((i) => { const a = (i * Math.PI) / 3, c = Math.cos(a), d = Math.sin(a), l = v.P_2 * 0.08, q = Math.min(6, l * 0.6), p = (k: number): P => [cx + k * c, cy + k * d]; return arrow(...p(r + 1 + l), ...p(r + 1), "pp-a", q) + arrow(...p(r - 1 - l), ...p(r - 1), "pp-b", q); }).join("");
+    for (const [a, b, q] of [[38, 172, 7], [154, 120, 11], [40, 122, 9], [156, 170, 6]] as const) s += dot(a, b, q, "pp-wheel");
+    s += dot(cx, cy, r, "pp-wheel") + range(0, 5, 5).map((i) => { const a = (i * Math.PI) / 3, c = Math.cos(a), d = Math.sin(a), l = 5 + v.P_2 * 0.055, q = Math.min(6, l * 0.6), p = (k: number): P => [cx + k * c, cy + k * d]; return arrow(...p(r + 1 + l), ...p(r + 1), "pp-a", q) + arrow(...p(r - 1 - l), ...p(r - 1), "pp-b", q); }).join("");
+    s += small(cx, 104, "liquid pushes in", "middle") + small(cx, 205, "vapour pushes out", "middle");
     s += [40, 77, 115, 152].map((q) => arrow(q, 80 - L, q, 80, "pp-a", 8)).join("") + small(96, 18, `${say(v.P_2, "kPa", 4)}`, "middle");
     s += rect(x, y(T), 14, 214 - y(T), "pp-b pp-full") + rect(x, y(135), 14, 214 - y(135), "pp-frame") + [20, 40, 60, 80, 100, 120].map((q) => line(x + 14, y(q), x + 19, y(q), "pp-line") + small(x + 23, y(q) + 5, q === 120 ? "120 °C" : String(q))).join("") + line(x - 14, y(v.T_1), x + 14, y(v.T_1), "pp-c pp-thick");
     if (kept) s += line(x - 24, y(boilsAt(kept)), x + 14, y(boilsAt(kept)), "pp-line pp-kept");
@@ -678,8 +679,9 @@ const capillary: Live = {
     s += line(cx - w, 8, cx - w, 226, "pp-line") + line(cx + w, 8, cx + w, 226, "pp-line");
     const F = v.T * c * 0.42;
     if (Math.abs(F) > 2) s += arrow(cx + w + 14, y + F, cx + w + 14, y, "pp-b pp-thick", Math.min(9, Math.abs(F) * 0.6));
+    if (Math.abs(F) > 2) { const b = F > 0 ? y + Math.max(15, F / 2 + 5) : y + Math.min(-5, F / 2 + 5); s += small(cx + w + 22, b > g - 2 && b < g + 13 ? (F > 0 ? g + 14 : g - 5) : b, F > 0 ? "wall pulls" : "wall pushes"); }
     if (kept) s += line(cx - 44, g - climbs(kept) * per, cx + 44, g - climbs(kept) * per, "pp-line pp-kept");
-    return s + line(264, g - 120 * per, 264, g + 90 * per, "pp-line") + [120, 80, 40, 0, -40, -80].map((q) => line(264, g - q * per, 270, g - q * per, "pp-line") + small(274, g - q * per + 5, q === 120 ? "120 mm" : q < 0 ? `−${-q}` : String(q))).join("") + line(cx + w, y, 264, y, "pp-line pp-dots");
+    return s + line(264, g - 124 * per, 264, g + 100 * per, "pp-line") + [120, 80, 40, 0, -40, -80].map((q) => line(264, g - q * per, 270, g - q * per, "pp-line") + small(274, g - q * per + 5, q === 120 ? "120 mm" : q < 0 ? `−${-q}` : String(q))).join("") + line(cx + w, y, 264, y, "pp-line pp-dots");
   },
   says(v) {
     const h = climbs(v), half = say(Math.abs(2 * h), "mm");
@@ -688,7 +690,7 @@ const capillary: Live = {
   },
   guesses: [
     { ask: "Take a tube half as wide. Does the water climb higher?", from: { r: 0.4, theta: 0, T: 71.99, rho: 1000, g: 9.8 }, to: { r: 0.2, theta: 0, T: 71.99, rho: 1000, g: 9.8 }, tell: "Yes, twice as high. The edge that pulls is half as long, but a column of the same height would weigh only a quarter." },
-    { ask: "Grease the wall, so that the contact angle grows from 0° to 60°. What is left of the height?", from: { r: 0.2, theta: 0, T: 71.99, rho: 1000, g: 9.8 }, to: { r: 0.2, theta: 60, T: 71.99, rho: 1000, g: 9.8 }, tell: "Half. Only the upright part of the pull lifts the water, and the cosine of 60° is one half." },
+    { ask: "Change the wall, so that the contact angle grows from 0° to 60°. What is left of the height?", from: { r: 0.2, theta: 0, T: 71.99, rho: 1000, g: 9.8 }, to: { r: 0.2, theta: 60, T: 71.99, rho: 1000, g: 9.8 }, tell: "Half. Only the upright part of the pull lifts the water, and the cosine of 60° is one half." },
     { ask: "What if the angle is more than 90°?", from: { r: 0.2, theta: 60, T: 71.99, rho: 1000, g: 9.8 }, to: { r: 0.2, theta: 120, T: 71.99, rho: 1000, g: 9.8 }, tell: "The liquid in the tube stands lower than outside, by as much as it stood higher before: the cosine is now minus one half." },
   ],
 };
@@ -719,8 +721,8 @@ const gibbs: Live = {
     return `${Math.abs(v.T - T0) < 0.05 ? "The two are in balance: this is equilibrium." : G < 0 ? "This can run by itself." : "This does not run by itself, but the reverse can."} The balance is at ${say(T0, "K", 4)}, and ${S > 0 ? "above" : "below"} that temperature it can run by itself, as long as ΔH and ΔS stay the same.`;
   },
   guesses: [
-    { ask: "Turning a mole of water into vapour of standard pressure takes 44.01 kJ and adds 118.8 J/K. It does not run by itself at 298 K. And at 400 K?", from: { T: 298, Delta_H: 44.01, Delta_S: 118.8 }, to: { T: 400, Delta_H: 44.01, Delta_S: 118.8 }, tell: "Now it can: ΔG has gone from +8.6 to −3.5 kJ. The hotter it is, the more the gain in entropy counts." },
-    { ask: "A reaction gives off 40 kJ but loses 100 J/K of entropy. Does warming from 300 to 450 K help it?", from: { T: 300, Delta_H: -40, Delta_S: -100 }, to: { T: 450, Delta_H: -40, Delta_S: -100 }, tell: "No, it stops it: ΔG goes from −10 to +5 kJ. The loss of entropy weighs more when it is hot." },
+    { ask: "Turning a mole of water into vapour of standard pressure takes 44.01 kJ and adds 118.8 J/K. It does not run by itself at 298 K. And at 400 K?", from: { T: 298, Delta_H: 44.01, Delta_S: 118.8 }, to: { T: 400, Delta_H: 44.01, Delta_S: 118.8 }, tell: "Now it can: with ΔH and ΔS taken as unchanged, ΔG goes from +8.6 to about −3.5 kJ. The hotter it is, the more the gain in entropy counts." },
+    { ask: "A reaction gives off 40 kJ but loses 100 J/K of entropy. Does warming from 300 to 450 K help it?", from: { T: 300, Delta_H: -40, Delta_S: -100 }, to: { T: 450, Delta_H: -40, Delta_S: -100 }, tell: "No, it stops it: with ΔH and ΔS taken as unchanged, ΔG goes from −10 to +5 kJ. The loss of entropy weighs more when it is hot." },
   ],
 };
 const single = (s: string, name: string, start: number, marks?: Control["marks"]): Control => ({ s, name, unit: "kJ/mol", min: 150, max: 500, step: 1, start, marks });
@@ -759,7 +761,7 @@ export const heldK = ({ K_1, Delta_H_std, T_1, T_2 }: Values): number => K_1 * M
 export const paired = (v: Values): number => { const k = heldK(v), p = (Math.sqrt(1 + 4 * k) - 1) / (2 * k); return (2 * (1 - p)) / (2 - p); };
 const dimer: Live = {
   id: "pairs-apart", entries: ["vant-hoff-two-temperatures"], title: "Warm it, and see who stays together", w: 360, h: 226, moves: false, keeps: true,
-  caption: "Sixty molecules that can join in pairs, as NO₂ does. The box shows their balance at the second temperature, for an ideal gas at a total pressure of 1 bar, taken to stay a gas at all these temperatures. The volume is not to scale. Navy dots are single, brown twins are joined, and the numbers are rounded. At 298 K the constant is 6.74, the value of NO₂. The heat of reaction is taken as the same at all these temperatures.",
+  caption: "Sixty molecules that can join in pairs, as NO₂ does. The box shows their balance at the second temperature, for an ideal gas at a total pressure of 1 bar, taken to stay a gas at all these temperatures. The volume is not to scale. Navy dots are single, brown twins are joined, and the numbers are rounded. At 298.15 K (25 °C) the constant is 6.74, the value of NO₂. The heat of reaction is taken as the same at all these temperatures.",
   controls: [
     { s: "T_2", name: "temperature", unit: "K", min: 250, max: 350, step: 1, start: 298 },
     { s: "Delta_H_std", name: "enthalpy change when pairs form", unit: "kJ/mol", min: -80, max: 40, step: 0.01, start: -57.11 },
@@ -776,12 +778,12 @@ const dimer: Live = {
     const H = v.Delta_H_std, r = heldK(v) / v.K_1;
     if (Math.abs(H) < 1e-6) return "Joining gives off no heat and takes none in, so the temperature does not shift the balance.";
     const hot = v.T_2 > 298.65, cold = v.T_2 < 297.65;
-    return `Joining ${H < 0 ? "gives off" : "takes in"} heat, so warming ${H < 0 ? "breaks pairs up" : "makes more pairs"}. ${!(hot || cold) ? "" : Math.abs(r - 1) < 0.005 ? "The constant is nearly the same as at 298 K." : `The constant is ${say(r, "", 3)} times what it is at 298 K.`}`.trim();
+    return `Joining ${H < 0 ? "gives off" : "takes in"} heat, so warming ${H < 0 ? "breaks pairs up" : "makes more pairs"}. ${!(hot || cold) ? "" : Math.abs(r - 1) < 0.005 ? "The constant is nearly the same as at 298.15 K." : `The constant is ${say(r, "", 3)} times what it is at 298.15 K.`}`.trim();
   },
   guesses: (() => {
     const at = (T_2: number, Delta_H_std: number): Values => ({ T_2, Delta_H_std, K_1: 6.74, T_1: 298.15 });
     return [
-      { ask: "NO₂ gives off heat when it joins in pairs. Warm it to 350 K. Are there more pairs?", from: at(298, -57.11), to: at(350, -57.11), tell: "No, far fewer. The constant falls from 6.7 to 0.22. Warming favours the direction that takes in heat, and here that is falling apart." },
+      { ask: "NO₂ gives off heat when it joins in pairs. Warm it to 350 K. Are there more pairs?", from: at(298, -57.11), to: at(350, -57.11), tell: "No, far fewer. The constant falls from 6.8 to 0.22. Warming favours the direction that takes in heat, and here that is falling apart." },
       { ask: "Now take pairs that need heat to form. What does the same warming do?", from: at(298, 40), to: at(350, 40), tell: "The opposite: there are more pairs, and the constant is about 11 times as large. The sign of the enthalpy change decides." },
     ];
   })(),
@@ -803,7 +805,7 @@ const levels: Live = {
     let s = row(low, y0, 1, "pp-a pp-full") + row(200 - low, top, -1, "pp-b pp-full") + line(8, y0, 256, y0, "pp-ground") + line(8, top, 256, top, "pp-ground");
     if (kept) s += line(8, y0 - kept.Delta_E * per, 256, y0 - kept.Delta_E * per, "pp-line pp-kept");
     s += (kT > 4 ? arrow(338, y0, 338, y0 - kT, "pp-b pp-thick", Math.min(10, kT * 0.6)) : line(338, y0, 338, y0 - kT, "pp-b pp-thick")) + line(328, y0, 348, y0, "pp-line");
-    return s + small(262, Math.min(top + 5, y0 - 11), `${200 - low} up`) + small(262, y0 + 5, `${low} down`) + small(352, y0 + 19, "thermal", "end") + small(352, y0 + 34, "energy", "end");
+    return s + small(262, Math.min(top + 5, y0 - 11), `${200 - low} up`) + small(262, y0 + 5, `${low} down`) + small(352, y0 + 19, "thermal", "end") + small(352, y0 + 34, "energy", "end") + small(352, y0 + 49, say(kT / per, "meV"), "end") + (y0 - top > 34 ? small(262, (top + y0) / 2 + 5, say(v.Delta_E, "meV")) : "");
   },
   says(v) {
     const r = (v.Delta_E * 1e-3 * K.e) / (K.k_B * v.T);

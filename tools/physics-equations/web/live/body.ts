@@ -29,9 +29,9 @@ const HB = { rest: 50, eject: 0.35, x: 158, y: 146, sx: 30, sy: 36, span: 6 };
 export const pumpedBy = ({ HR, SV }: Values, t: number): number => { const b = (t * HR) / 60 + 1e-9; return SV * (Math.floor(b) + Math.min(1, (b % 1) / HB.eject)); };
 const beats: Live = {
   id: "heart-beats", entries: ["cardiac-output"], title: "Beat faster, or pump more with each beat", w: 360, h: 238, unit: "L/min", moves: true, keeps: true,
-  caption: "Left: one chamber of the heart as a ball, at true speed and with its volume to scale. The 50 mL that stay behind are an example. The dashed ring is the full chamber. Right: what it has pumped, beat by beat, in six seconds; then the count starts again. Below: what it pumps in one minute.",
+  caption: "Left: one chamber of the heart as a ball, with its volume to scale. It beats at the true rate; how the time of a beat is shared between squeezing and filling is only sketched. The 50 mL that stay behind are an example. The dashed ring is the full chamber. Right: what it has pumped, beat by beat, in six seconds; then the count starts again. Below: what it pumps in one minute.",
   controls: [
-    { s: "HR", name: "beats in a minute", unit: "1/min", min: 40, max: 200, step: 1, start: 75, marks: [["At rest", 75], ["In exercise", 150]] },
+    { s: "HR", name: "beats in a minute", unit: "1/min", min: 40, max: 200, step: 1, start: 75, marks: [["At rest", 75], ["Exercise, the source's example", 150]] },
     { s: "SV", name: "blood pumped by one beat", unit: "mL", min: 40, max: 150, step: 1, start: 70, marks: [["At rest", 70]] },
   ],
   still: 3.9,
@@ -50,7 +50,7 @@ const beats: Live = {
   says(v) { return `A beat comes every ${say(60 / v.HR, "s")}. At this pace, ${say(pumped(v) * 60, "L")} pass in an hour. The other side of the heart pumps as much again.`; },
   guesses: [
     { ask: "Halve the beats, but let each beat pump twice as much. Does more blood flow, or less?", from: { HR: 150, SV: 60 }, to: { HR: 75, SV: 120 }, tell: "Just as much: 9 litres a minute. The steps are twice as high and twice as wide, so the staircase climbs equally fast." },
-    { ask: "In exercise a young heart beats twice as fast as at rest. Does it pump twice as much?", from: { HR: 75, SV: 70 }, to: { HR: 150, SV: 130 }, tell: "More than that: 3.7 times as much in this example, 19.5 instead of 5.25 litres a minute. Each beat also pumps more, and the two increases multiply." },
+    { ask: "In the source's example of exercise, a healthy young heart beats 150 times a minute, twice the average at rest. Does it pump twice as much?", from: { HR: 75, SV: 70 }, to: { HR: 150, SV: 130 }, tell: "More than that: 3.7 times as much in this example, 19.5 instead of 5.25 litres a minute. Each beat also pumps more, and the two increases multiply." },
   ],
 };
 
@@ -59,7 +59,7 @@ const beats: Live = {
 export const narrowedTo = ({ Q_1, Q_2, r_1 }: Values): number => r_1 * (Q_2 / Q_1) ** 0.25;
 const narrowed: Live = {
   id: "narrowed-vessel", entries: ["stenosed-vessel-flow"], title: "Half the flow is gone. How narrow is it?", w: 360, h: 236, unit: "mm", moves: false, keeps: true,
-  caption: "Two tubes cut along the middle, with their widths to one scale, and the flow that each carries. You choose the flow that is left; the drawing works out the radius. The flow is smooth, and the pressure difference, the length and the fluid stay the same. Real vessels are elastic, not rigid. The values at the start are examples.",
+  caption: "Two tubes cut along the middle, with their widths to one scale, and the flow that each carries. You choose the flow that is left; the drawing works out the radius. The flow is smooth, and the pressure difference, the length and the fluid stay the same. Each tube has one radius along its whole length: a short narrow place in a longer vessel is not this case. Real vessels are elastic, not rigid. The values at the start are examples.",
   controls: [
     { s: "Q_2", name: "flow that is left", unit: "cm^3/s", min: 0.05, max: 4, step: 0.05, start: 1 },
     { s: "Q_1", name: "flow before", unit: "cm^3/s", min: 1, max: 4, step: 0.05, start: 2 },
@@ -91,7 +91,7 @@ const narrowed: Live = {
 export const branched = ({ n_1, A_1, v_1, n_2, A_2 }: Values): { v: number; wide: number } => { const wide = (n_2 * A_2) / (n_1 * A_1); return { v: v_1 / wide, wide }; };
 const branches: Live = {
   id: "branches", entries: ["branching-continuity"], title: "Split a vessel into branches", w: 360, h: 236, unit: "cm/s", moves: true,
-  caption: "Round tubes cut along the middle, with their widths to scale; the area goes with the width squared. The place where they split is only sketched. Dots move at the average speed of the fluid, on one scale but six times slower than real. They show only the speed, not the amount of blood. The arrows show the same speeds. Nothing is lost on the way. The values at the start are examples.",
+  caption: "Round tubes cut along the middle, with their widths to scale; the area goes with the width squared. The place where they split is only sketched. Dots move at the average speed of the fluid, six times slower than real; the arrows show the same speeds. The dots do not show the amount of blood. Nothing is lost on the way. The values at the start are examples.",
   controls: [
     { s: "n_2", name: "number of branches", unit: "", min: 2, max: 8, step: 1, start: 4, whole: true },
     { s: "A_2", name: "area of each branch", unit: "mm^2", min: 40, max: 100, step: 1, start: 80 },
@@ -109,7 +109,7 @@ const branches: Live = {
     for (const [j, w] of [-0.5, 0, 0.5].entries()) for (let i = 0; i < 3; i++) s += dot((i * 35 + j * 12 + v.v_1 * px * t) % 104, cy + w * r1, 2.4, "pp-a pp-full");
     for (let j = 0; j < m; j++) for (let i = 0; i < 6; i++) s += dot(b + ((i * 35 + j * 13 + v2 * px * t) % 210), Y(j), 2.4, "pp-a pp-full");
     const w = 1.2; // units for a cm/s
-    return s + arrow(8, 226, 8 + v.v_1 * w, 226, "pp-b") + small(14 + v.v_1 * w, 231, `${say(v.v_1, "cm/s")} before`, "start") + arrow(160, 226, 160 + v2 * w, 226, "pp-b", Math.min(9, 3 + v2 * w * 0.4)) + small(166 + v2 * w, 231, say(v2, "cm/s") + " after", "start");
+    return s + ruler(20, 200, 10 * k, "10 mm") + arrow(8, 226, 8 + v.v_1 * w, 226, "pp-b") + small(14 + v.v_1 * w, 231, `${say(v.v_1, "cm/s")} before`, "start") + arrow(160, 226, 160 + v2 * w, 226, "pp-b", Math.min(9, 3 + v2 * w * 0.4)) + (166 + v2 * w > 262 ? small(352, 214, say(v2, "cm/s") + " after", "end") : small(166 + v2 * w, 231, say(v2, "cm/s") + " after", "start"));
   },
   says(v) {
     const { wide } = branched(v);
@@ -129,7 +129,7 @@ export const below = ({ Delta_h, rho, g }: Values): number => (Delta_h * rho * g
 const SU = { top: 14, heart: 0.5, k: 105, x: 58, gx: 176, p: 1.45 };
 const stand: Live = {
   id: "stand-up", entries: ["blood-pressure-height"], title: "How much does the blood itself press?", w: 360, h: 240, unit: "mmHg", moves: false, keeps: true,
-  caption: "A standing person, as a column of blood 1.9 m tall. Drag the ring up or down. Heights are counted downwards from the heart. The slanted line shows what the weight of the blood adds to the pressure below the heart, and takes from it above. The flow through the vessels adds differences of its own, which are not drawn.",
+  caption: "A standing person, as a column of blood. Its 1.9 m, and the place of the heart in it, are examples. Drag the ring up or down. Heights are counted downwards from the heart. The slanted line shows what the weight of the blood adds to the pressure below the heart, and takes from it above. The flow through the vessels adds differences of its own, which are not drawn.",
   controls: [
     { s: "Delta_h", name: "how far below the heart", unit: "m", min: -0.5, max: 1.4, step: 0.05, start: 0.9 },
     { s: "g", name: "gravity", unit: "m/s^2", min: 1.6, max: 9.8, step: 0.01, start: 9.8, marks: GS },
@@ -188,7 +188,7 @@ const ball = (wall: boolean, l: Pick<Live, "id" | "title" | "caption" | "guesses
 });
 const hollow = ball(false, {
   id: "hollow-ball", title: "Blow up a ball. Is its wall pulled harder?",
-  caption: "Picture the ball cut in half. The pressure (navy arrows) pushes the upper half up, and the pull of the wall along the cut (brown arrows) holds it down. The two kinds of arrow have scales of their own, so compare the bars, not the arrows. The bars keep their scales; their frames end at 150 N, 32 cm and 5 N. The ball is at rest, and its wall is thin. The values are examples.",
+  caption: "Picture the ball cut in half. The pressure (navy arrows) pushes the upper half up, and the pull of the wall along the cut (brown arrows) holds it down. The two kinds of arrow have scales of their own, so compare the bars. Their frames end at 150 N, 32 cm and 5 N. The ball is at rest, and its wall is thin. The values are examples.",
   says: (v) => { const q = halved(v); return `The pressure pushes the two halves apart with ${say(q.push, "N")}. The edge of the cut is ${say(q.edge, "cm")} long and holds all of it.`; },
   guesses: [
     { ask: "Twice the radius, the same pressure. Does each centimetre of the wall pull as hard as before?", from: { r: 2, P: 100 }, to: { r: 4, P: 100 }, tell: "Twice as hard. The push on the half ball is 4 times as large, but the edge that holds it is only twice as long." },
@@ -197,7 +197,7 @@ const hollow = ball(false, {
 });
 const heartWall = ball(true, {
   id: "heart-wall", title: "Swell the chamber, thin the wall",
-  caption: "The chamber of the heart, as a simple hollow ball, cut in half. All sizes and pressures are examples, not those of a healthy or a sick heart. The pressure (navy arrows) pushes the upper half up. The wall holds it down, and the brown arrows show the stress in it. The two kinds of arrow have scales of their own; the bars keep theirs, and their frames end at 150 N, 40 cm² and 160 kPa. The formula is for a thin wall, so it is only rough here.",
+  caption: "A chamber of the heart, as a hollow ball cut in half. All values are examples, not those of a healthy or a sick heart. The pressure (navy arrows) pushes the upper half up; the stress in the wall (brown, on another scale) holds it down. The bars' frames end at 150 N, 40 cm² and 160 kPa. The formula is for a thin wall, so it is only rough here: the cut is counted as its inner edge times its thickness, and the true ring is larger.",
   says: (v) => { const q = halved(v); return `The push of ${say(q.push, "N")} is shared by ${say(q.cut, "cm^2")} of wall, so each square centimetre holds ${say(q.stress / 10, "N")}.`; },
   guesses: [
     { ask: "The chamber grows to twice its radius, and its wall becomes half as thick. The pressure stays. What happens to the stress?", from: { r: 2.5, P: 100, h: 0.8 }, to: { r: 5, P: 100, h: 0.4 }, tell: "It becomes 4 times as large. The push is 4 times as large, and the cut through the wall has the same area as before: the edge is twice as long but half as thick." },
@@ -218,10 +218,11 @@ const filter = (o: { out: Push[]; back: Push[]; vessel: string; outside: string;
     const { out, back, net } = pushes(o.out, o.back, v), speed = o.flow ? o.flow(v, net) * 1.3 : net * 2.6, k = 3.8, x0 = 74, tot = (q: [string, number][]): number => q.reduce((a, [, x]) => a + x, 0) * k;
     let s = rect(0, 76, 360, 30, "pp-water") + line(0, 106, 360, 106, "pp-ground") + range(0, 17, 17).map((i) => line(4 + i * 20, 76, 16 + i * 20, 76, "pp-ground")).join("") + small(8, 96, o.vessel, "start") + small(8, 18, o.outside, "start");
     if (Math.abs(net) > 1e-9) for (let i = 0; i < 16; i++) { const y = 88 - ((((i * 0.618) % 1) * 84 + speed * t) % 84 + 84) % 84; if (i > 5 || y > 24 && y < 74) s += line(20 + i * 20, y, 20 + i * 20, y + Math.max(-14, Math.min(14, speed * (o.flow ? 0.8 : 0.4))), "pp-a pp-faint") + dot(20 + i * 20, y, 3, "pp-a pp-full"); }
-    const row = (y: number, q: [string, number][], cls: string): string => { let x = x0; return q.map(([a, p], i) => { const w = p * k, aside = !!o.flow && q.length > 1 && i === q.length - 1, r = rect(x, y, w, 20, cls) + rect(x, y, w, 20, "pp-frame") + (aside ? small(x + w + 5, y + 15, `${a} ${say(p)}`, "start") : w > 7 ? small(x + w / 2, y - 5, a) : "") + (w > 25 && !aside ? small(x + w / 2, y + 15, say(p)) : ""); x += w; return r; }).join(""); };
-    s += small(66, 144, "out", "end") + row(129, out, "pp-area-b") + small(66, 185, "back in", "end") + row(170, back, "pp-area");
+    const row = (y: number, q: [string, number][], cls: string): string => { let x = x0; return q.map(([a, p], i) => { const w = p * k, aside = !!o.flow && q.length > 1 && i === q.length - 1, r = rect(x, y, w, 20, cls) + rect(x, y, w, 20, "pp-frame") + (aside ? small(x + w + 5, y + 15, `${a} ${say(p)}`, "start") : w > 7 ? small(x + w / 2, y - 5, a, "middle", "pp-on") : "") + (w > 25 && !aside ? small(x + w / 2, y + 15, say(p), "middle", "pp-on") : ""); x += w; return r; }).join(""); };
     const a = x0 + tot(back), b = x0 + tot(out);
-    s += line(a, 190, a, 214, "pp-thin pp-dots") + line(b, 149, b, 214, "pp-thin pp-dots") + small(66, 214, "left over", "end");
+    s += line(a, 190, a, 214, "pp-thin pp-dots") + line(b, 149, b, 214, "pp-thin pp-dots"); // under the words of the lower bar
+    s += small(66, 144, "out", "end") + row(129, out, "pp-area-b") + small(66, 185, "back in", "end") + row(170, back, "pp-area");
+    s += small(66, 214, "left over", "end");
     if (Math.abs(b - a) > 3) s += arrow(a, 210, b, 210, net > 0 ? "pp-b pp-thick" : "pp-a pp-thick", Math.min(9, Math.abs(b - a) * 0.6));
     const right = Math.max(a, b) + 8, words = Math.abs(net) < 1e-9 ? "nothing" : `${say(Math.abs(net), "mmHg")} ${net > 0 ? "out" : "in"}`;
     return s + (right < 264 ? small(right, 215, words, "start") : Math.min(a, b) > 170 ? small(Math.min(a, b) - 8, 215, words, "end") : small((a + b) / 2, 204, words, "middle", "pp-on"));
@@ -229,7 +230,7 @@ const filter = (o: { out: Push[]; back: Push[]; vessel: string; outside: string;
 });
 const mm = (s: string, name: string, min: number, max: number, start: number, more = false): Control => ({ s, name, unit: "mmHg", min, max, step: 0.5, start, ...(more ? { more } : {}) });
 const only = (s: string, name = sym(s)): Push => ({ s, name, now: (v) => v[s] });
-const drift = "Dots with tails show which way water passes on balance through the gaps in the upper wall. They move faster for more water, but not to scale, and the tails have a longest length. Below, on one scale: the pressures out, those back in, and what is left over.";
+const drift = "Dots show which way water passes on balance through the gaps in the upper wall. More water moves them faster, but not to scale; their tails have a longest length. Below, on one scale: the pressures out, back in, and left over.";
 const capParts = [[only("CHP")], [only("BCOP")]] as const, kidneyParts = [[only("GBHP")], [only("BCOP"), only("CHP")]] as const;
 const sig = (v: Values): number => v.sigma;
 const starParts: [Push[], Push[]] = [[only("P_c", sym("P", "c")), { s: "pi_i", name: `${sym("σπ", "i")}`, now: (v) => sig(v) * v.pi_i }], [{ s: "pi_c", name: `${sym("σπ", "c")}`, now: (v) => sig(v) * v.pi_c }, only("P_i", sym("P", "i"))]];
@@ -243,7 +244,7 @@ const capillary = filter({ out: [...capParts[0]], back: [...capParts[1]], vessel
   finds: { "capillary-filtration-pressure": capNet },
   says(v) { const q = capNet(v); return Math.abs(q) < 1e-9 ? "The two cancel, so as much water goes in as comes out." : q > 0 ? "The fluid pressure wins, so water leaves the blood here." : "The pull of the proteins wins, so water goes back into the blood here."; },
   guesses: [
-    { ask: "Further along the vessel, the fluid pressure has fallen from 35 to 20 mmHg. Does less water leave?", from: { CHP: 35, BCOP: 25 }, to: { CHP: 20, BCOP: 25 }, tell: "On balance none leaves: water goes back in. The pressure is still 20 mmHg, but the proteins now pull harder than that. The pressures outside are left out here." },
+    { ask: "Suppose that further along the vessel the fluid pressure is 20 instead of 35 mmHg. Does less water leave?", from: { CHP: 35, BCOP: 25 }, to: { CHP: 20, BCOP: 25 }, tell: "On balance none leaves: water goes back in. The pressure is still 20 mmHg, but the proteins now pull harder than that. The pressures outside are left out here." },
     { ask: "Fewer proteins: their pull drops from 25 to 15 mmHg. How much larger is the push that is left over?", from: { CHP: 35, BCOP: 25 }, to: { CHP: 35, BCOP: 15 }, tell: "Twice as large, 20 instead of 10 mmHg. What counts is the difference between two larger numbers." },
   ],
 });
@@ -260,7 +261,7 @@ const kidney = filter({ out: [...kidneyParts[0]], back: [...kidneyParts[1]], ves
 });
 const starling = filter({ out: starParts[0], back: starParts[1], vessel: "blood in a capillary", outside: "tissue", flow: (v, net) => v.K * net }, {
   id: "leaky-wall", entries: ["starling-filtration"], title: "Make the wall leaky for proteins", unit: "mL/min",
-  caption: `The smallest vessel, cut along the middle, at one place; along a real one the pressure falls. ${drift} The pull of the proteins counts times σ: 1 for a wall that holds them all back, 0 for one that lets them pass. The starting values are examples.`,
+  caption: `The smallest vessel, cut open, at one place; along it the pressure falls. ${drift} The proteins' pull counts times σ: 1 if the wall holds them all back, 0 if it lets them pass. The flow is for all the wall that K counts, not the piece drawn. Values are examples.`,
   controls: [
     { s: "sigma", name: "how well the wall holds proteins back", unit: "", min: 0, max: 1, step: 0.05, start: 1, marks: [["Kidney filter", 1], ["Lungs", 0.5], ["Liver", 0]] },
     mm("P_c", "fluid pressure in the vessel", 10, 45, 30),
@@ -309,7 +310,7 @@ const clean: Live = {
 export const fresh = ({ RR, V_T, V_D }: Values): { useful: number; all: number } => ({ useful: (RR * (V_T - V_D)) / 1000, all: (RR * V_T) / 1000 });
 const breaths: Live = {
   id: "deep-breaths", entries: ["alveolar-ventilation"], title: "Breathe deep, or breathe fast", w: 360, h: 236, unit: "L/min", moves: true, keeps: true,
-  caption: "Left, at true speed: air drawn in (blue) passes the airways, which are the dead space, and only then reaches the air sacs. Heights show the volumes, not areas; mixing on the way out is not drawn. Right: all the breaths of one minute. The brown part of each stays in the airways; the blue part reaches the air sacs. Below: the same air added up. All breaths are alike. The dead space stays the same however deep they are, and its 150 mL at the start is an example.",
+  caption: "Left, at the true rate but in a sketched rhythm: air drawn in (blue) passes the airways, drawn here as all of the dead space, and then reaches the air sacs. Heights show volumes, not areas; mixing is not drawn. Right: the breaths of one minute, all alike. The upper, brown part stays in the airways; the lower, blue part reaches the air sacs. Below: the same added up, blue first. The dead space does not grow with the breath, and its 150 mL at the start is an example.",
   controls: [
     { s: "RR", name: "breaths in a minute", unit: "1/min", min: 5, max: 40, step: 1, start: 15, marks: [["Adult, normal, low end", 12], ["Adult, normal, high end", 18]] },
     { s: "V_T", name: "air of one breath", unit: "mL", min: 300, max: 1000, step: 10, start: 500, marks: [["Quiet breath", 500]] },
@@ -356,7 +357,7 @@ const air: Live = {
     };
     let s = line(44, base, 44, base - 780 * k, "pp-line") + [0, 200, 400, 600].map((m) => line(39, base - m * k, 44, base - m * k, "pp-line") + small(35, base - m * k + 5, say(m), "end")).join("") + small(6, 11, "mmHg", "start");
     s += col(58, 0, q.dry, "outside") + col(198, v.P_H2O, q.oxygen, "in the windpipe") + line(44, base, 260, base, "pp-ground");
-    if (kept) s += line(190, base - moist(kept).oxygen * k, 262, base - moist(kept).oxygen * k, "pp-line pp-kept");
+    if (kept) s += line(196, base - moist(kept).oxygen * k, 258, base - moist(kept).oxygen * k, "pp-line pp-kept");
     return s;
   },
   says(v) { return `The water vapour takes ${pct(v.P_H2O / v.P_B)} of the whole pressure here. The lower the air pressure, the larger that share.`; },
@@ -447,7 +448,7 @@ const conc = (s: string, name: string, start: number, min = 1, max = 150, more =
 const crowd = (k: number, x: number, y: number, w: number, h: number, r: number, cls: string): string => { let s = ""; for (let i = 0; i < k; i++) s += dot(x + w * ((0.13 + i * 0.7549) % 1) + 2.5 * Math.sin(i * 2.4), y + h * ((0.31 + i * 0.5698) % 1) + 2.5 * Math.cos(i * 1.9), r, cls); return s; };
 const ion: Live = {
   id: "ion-balance", entries: ["nernst-potential"], title: "Hold the ions back with a voltage", w: 360, h: 236, unit: "mV", moves: false,
-  caption: "One kind of ion on both sides of a cell membrane, which lets only this ion through. Each dot stands for about 2.5 mmol/L, and at least one is drawn. Brown arrow: ions spread towards the side with the lower concentration. Navy arrow: the electric pull on them. In balance the two are equal. The + and − signs along the membrane, and the scale on the right, show the voltage that does it. The concentrations at the start are examples.",
+  caption: "One kind of ion on both sides of a cell membrane, which lets only this ion through. Each dot stands for about 2.5 mmol/L, and at least one is drawn. Upper, brown arrow: ions spread towards the side with the lower concentration. Lower, navy arrow: the electric pull on them. In balance the two are equal. The + and − signs along the membrane, and the scale on the right, show the voltage that does it. The concentrations at the start are examples.",
   controls: [
     conc("C_out", "concentration outside the cell", 5), conc("C_in", "concentration inside the cell", 140),
     { s: "z", name: "charge of the ion", unit: "", min: -2, max: 2, step: 1, start: 1, gap: 1, whole: true, marks: [["Chloride", -1], ["Magnesium", 2]] },
@@ -487,7 +488,7 @@ const perm = (s: string, name: string, min: number, start: number): Control => (
 const held = (s: string, name: string, x: number): Control => ({ s, name, unit: "mmol/L", min: x, max: x, step: 1, start: x, more: true });
 const gates: Live = {
   id: "three-gates", entries: ["goldman-hodgkin-katz"], title: "Open the gates of a nerve cell", w: 360, h: 236, unit: "mV", moves: false, keeps: true,
-  caption: "Above: three kinds of gates in the membrane of a cell. The width of each opening shows how easily that ion gets through; only the ratios matter. Below: the voltage of the inside. The three marks are the voltages at which each ion alone would be in balance, for the concentrations given with the sliders, which are examples. The arrow is the voltage of the cell.",
+  caption: "Above: three kinds of gates in the membrane of a cell. The width of each opening shows how easily that ion gets through; only the ratios matter. Below: the voltage of the inside. The three marks are the voltages at which each ion alone would be in balance, for the concentrations given with the sliders. These, and the openings at the start, are examples. The arrow is the voltage of the cell.",
   controls: [
     perm("P_K", "how easily potassium gets through", 50, 1000), perm("P_Na", "how easily sodium gets through", 0, 40), perm("P_Cl", "how easily chloride gets through", 0, 0),
     conc("K_o", "potassium outside", 5, 2, 50),
@@ -502,7 +503,7 @@ const gates: Live = {
     kinds.forEach(([name, p, , cls, o, i], j) => { const w = p * 0.064; s += rect(x, 56, at[j] - w / 2 - x, 10, "pp-block"); x = at[j] + w / 2; if (w > 0) s += line(at[j] - w / 2, 53, at[j] - w / 2, 69, `${cls} pp-thick`) + line(at[j] + w / 2, 53, at[j] + w / 2, 69, `${cls} pp-thick`); s += small(at[j], 30, name) + small(at[j], 46, say(o)) + small(at[j], 86, say(i)); });
     s += rect(x, 56, 360 - x, 10, "pp-block") + line(X(-120), y, X(80), y, "pp-line") + [-100, -50, 0, 50].map((q) => line(X(q), y, X(q), y + 5, "pp-line") + small(X(q), y + 18, `${q > 0 ? "+" : ""}${say(q)}`)).join("") + small(X(80), y + 18, "mV", "end");
     // A name stands beside the arrow of the cell, never under it.
-    const clear = (c: number): number => (Math.abs(X(E) - c) >= 38 ? Math.max(34, c) : X(E) >= 72 && X(E) >= c ? X(E) - 38 : X(E) + 38);
+    const clear = (c: number): number => (Math.abs(X(E) - c) >= 38 ? Math.max(34, c) : X(E) >= 72 && X(E) >= c ? X(E) - 38 : X(E) + 38 > 334 ? X(E) - 38 : X(E) + 38);
     kinds.forEach(([name, , e, cls], j) => { const low = j === 2; s += line(X(e), y - (low ? 0 : 14), X(e), y + (low ? 28 : 0), cls + " pp-thick") + small(low ? X(e) + 5 : clear(X(e)), low ? y + 37 : y - 19, name, low ? "start" : "middle", "pp-on"); });
     if (kept) s += line(X(ghk(kept)), y - 38, X(ghk(kept)), y, "pp-line pp-kept");
     return s + arrow(X(E), y - 46, X(E), y - 1, "pp-line pp-thick", 10) + small(Math.min(X(E) + 8, 300), y - 38, say(E, "mV"), "start", "pp-on");
@@ -513,7 +514,7 @@ const gates: Live = {
     return `Each ion that gets through pulls the cell towards its own mark. Of these, the nearest mark here is that of ${alone.sort((a, b) => Math.abs(a[1] - E) - Math.abs(b[1] - E))[0][0]}.`;
   },
   guesses: [
-    { ask: "Open the sodium gates as wide as the potassium gates. Which way does the voltage move?", from: { P_K: 1000, P_Na: 40, P_Cl: 0, K_o: 5, K_i: 140, Na_o: 145, Na_i: 12, Cl_o: 110, Cl_i: 10, T: 37 }, to: { P_K: 1000, P_Na: 1000, P_Cl: 0, K_o: 5, K_i: 140, Na_o: 145, Na_i: 12, Cl_o: 110, Cl_i: 10, T: 37 }, tell: "Up, from −69 mV to almost zero. The two ions pull towards opposite ends, and now neither has the upper hand." },
+    { ask: "Open the sodium gates as wide as the potassium gates. Which way does the voltage move?", from: { P_K: 1000, P_Na: 40, P_Cl: 0, K_o: 5, K_i: 140, Na_o: 145, Na_i: 12, Cl_o: 110, Cl_i: 10, T: 37 }, to: { P_K: 1000, P_Na: 1000, P_Cl: 0, K_o: 5, K_i: 140, Na_o: 145, Na_i: 12, Cl_o: 110, Cl_i: 10, T: 37 }, tell: "It rises, from −69 mV to almost zero. The two ions pull towards opposite ends, and now neither has the upper hand." },
     { ask: "Raise the potassium outside to 10 times as much. The gates stay as they are. Does the voltage change much?", from: { P_K: 1000, P_Na: 40, P_Cl: 0, K_o: 5, K_i: 140, Na_o: 145, Na_i: 12, Cl_o: 110, Cl_i: 10, T: 37 }, to: { P_K: 1000, P_Na: 40, P_Cl: 0, K_o: 50, K_i: 140, Na_o: 145, Na_i: 12, Cl_o: 110, Cl_i: 10, T: 37 }, tell: "Yes, it rises to −25 mV. Most of the openings are for potassium, so the voltage follows the balance of potassium, which has moved up." },
   ],
 };
@@ -525,7 +526,7 @@ const G = (s: string, name: string, min: number, max: number, start: number): Co
 const EV = (s: string, name: string, min: number, max: number, start: number, marks?: [string, number][]): Control => ({ s, name, unit: "mV", min, max, step: 1, start, more: true, ...(marks ? { marks } : {}) });
 const pulls: Live = {
   id: "pulls-on-cell", entries: ["equilibrium-membrane-potential"], title: "Where does the cell settle?", w: 360, h: 236, unit: "mV", moves: false, keeps: true,
-  caption: "The scale is a beam. Each kind of channel is a weight on it. It sits at its own driving potential, and its area shows how easily current passes through the open channels (their conductance). The triangle stands where the beam balances: that is the voltage at which the cell settles. The leak hangs below the beam so that all three can be seen. The inputs are steady, and the cell sends out no spike.",
+  caption: "The scale is a beam. Each kind of channel is a weight on it. It sits at its own driving potential, and its area shows how easily current passes through the open channels (their conductance). The triangle stands where the beam balances: that is the voltage at which the cell settles. The leak hangs below the beam so that all three can be seen. The inputs are steady, and the cell sends out no spike. The conductances at the start are examples.",
   controls: [
     G("g_e", "conductance of the open excitatory channels", 0, 100, 2), G("g_i", "conductance of the open inhibitory channels", 0, 100, 10), G("g_l", "conductance of the leak, always open", 1, 40, 10),
     EV("E_e", "driving potential of excitation", 0, 55, 55, [["Sodium", 55]]), EV("E_i", "driving potential of inhibition", -90, -70, -75, [["Inhibition", -75]]), EV("E_l", "driving potential of the leak", -90, -60, -70, [["At rest", -70]]),
@@ -539,7 +540,7 @@ const pulls: Live = {
     s += rect(X(v.E_e) - a / 2, y - a, a, a, "pp-area-b") + (a ? rect(X(v.E_e) - a / 2, y - a, a, a, "pp-frame") : "") + small(X(v.E_e), y - a - 8, "excitation", "middle", "pp-on") + rect(X(v.E_i) - b / 2, y - b, b, b, "pp-area") + (b ? rect(X(v.E_i) - b / 2, y - b, b, b, "pp-frame") : "") + small(X(v.E_i), y - b - 8, "inhibition", "middle", "pp-on") + rect(X(v.E_l) - c / 2, y + 44, c, c, "pp-block") + small(X(v.E_l) - c / 2 - 5, y + 49 + c / 2, "leak", "end", "pp-on");
     if (kept) s += line(X(settles(kept)), y + 8, X(settles(kept)), base, "pp-line pp-kept");
     s += area([[X(V), y + 5], [X(V) - 9, y + 26], [X(V) + 9, y + 26]], "pp-a pp-full") + line(X(V), y + 26, X(V), base, "pp-a");
-    return s + line(X(-100), base, X(65), base, "pp-line") + [-100, -50, 0, 50].map((q) => line(X(q), base, X(q), base + 5, "pp-line") + small(X(q), base + 18, `${q > 0 ? "+" : ""}${say(q)}${q === 50 ? " mV" : ""}`)).join("") + small(X(V) + 7, base - 8, say(V, "mV"), "start", "pp-on");
+    return s + line(X(-100), base, X(65), base, "pp-line") + [-100, -50, 0, 50].map((q) => line(X(q), base, X(q), base + 5, "pp-line") + small(X(q), base + 18, `${q > 0 ? "+" : ""}${say(q)}${q === 50 ? " mV" : ""}`)).join("") + (X(V) > 296 ? small(X(V) - 7, base - 8, say(V, "mV"), "end", "pp-on") : small(X(V) + 7, base - 8, say(V, "mV"), "start", "pp-on"));
   },
   says(v) {
     const V = settles(v), all = v.g_e + v.g_i + v.g_l;
@@ -548,7 +549,7 @@ const pulls: Live = {
   guesses: [
     { ask: "Excitation is at work, without inhibition. Now open inhibitory channels with the same conductance. What do they do?", from: { g_e: 30, g_i: 0, g_l: 10, E_e: 55, E_i: -75, E_l: -70 }, to: { g_e: 30, g_i: 30, g_l: 10, E_e: 55, E_i: -75, E_l: -70 }, tell: "They pull the voltage down by 42 mV, from +24 to −19 mV. This is what the formula gives for a cell that is kept from sending out spikes." },
     { ask: "Take the excitation away. Now open the same inhibitory channels. How far do they pull this time?", from: { g_e: 0, g_i: 0, g_l: 10, E_e: 55, E_i: -75, E_l: -70 }, to: { g_e: 0, g_i: 30, g_l: 10, E_e: 55, E_i: -75, E_l: -70 }, tell: "Less than 4 mV. The cell was already close to where inhibition pulls it. Inhibition mostly shows when something else pulls the other way." },
-    { ask: "Double all three conductances. Where does the cell settle now?", from: { g_e: 20, g_i: 30, g_l: 10, E_e: 55, E_i: -75, E_l: -70 }, to: { g_e: 40, g_i: 60, g_l: 20, E_e: 55, E_i: -75, E_l: -70 }, tell: "At the same voltage. Only the shares of the three count, as long as there is no spike. It would get there faster, though." },
+    { ask: "Double all three conductances. Where does the cell settle now?", from: { g_e: 2, g_i: 10, g_l: 10, E_e: 55, E_i: -75, E_l: -70 }, to: { g_e: 4, g_i: 20, g_l: 20, E_e: 55, E_i: -75, E_l: -70 }, tell: "At the same voltage. Only the shares of the three count, as long as there is no spike. It would get there faster, though." },
   ],
 };
 
@@ -557,7 +558,7 @@ const pulls: Live = {
 export const climb = ({ A, V_r, V_eq, Theta }: Values): number => (V_eq > Theta ? (Math.log((V_r - V_eq) / (Theta - V_eq)) / A) * 1000 : NaN);
 const fires: Live = {
   id: "nerve-fires", entries: ["time-to-threshold"], title: "How hard must you push before it fires?", w: 360, h: 232, unit: "ms", moves: true, keeps: true,
-  caption: "The voltage of a model nerve cell with steady inputs, over 200 ms. It climbs towards the level to which the inputs pull it (dashed, navy). When it meets the threshold (dashed, green), it fires and is set back at once. The tall lines only mark the spikes. The dot moves 20 times slower than real.",
+  caption: "The voltage of a model nerve cell with steady inputs, over 200 ms. It climbs towards the level to which the inputs pull it (dotted, navy). When it meets the threshold (dashed, green), it fires and is set back at once. The tall lines only mark the spikes. The dot moves 20 times slower than real. The level and the speed at the start are examples.",
   controls: [
     { s: "V_eq", name: "level to which the inputs pull", unit: "mV", min: -80, max: -40, step: 0.5, start: -50 },
     { s: "A", name: "how fast it settles", unit: "1/s", min: 20, max: 100, step: 1, start: 40 },
@@ -570,7 +571,7 @@ const fires: Live = {
     const X = (ms: number): number => 46 + ms * 1.5, Y = (mV: number): number => 34 + (20 - mV) * 1.42, at = (w: Values, ms: number): number => (w.V_r - w.V_eq) * Math.exp((-w.A * ms) / 1000) + w.V_eq;
     const trace = (w: Values, cls: string): string => { const T = climb(w), pts: P[] = []; if (Number.isNaN(T)) for (const ms of range(0, 200, 100)) pts.push([X(ms), Y(at(w, ms))]); else for (let a = 0; a < 200; a += T) { const end = Math.min(T, 200 - a); for (const ms of range(0, end, T > 12 ? 24 : 6)) pts.push([X(a + ms), Y(at(w, ms))]); if (a + T <= 200) pts.push([X(a + T), Y(20)], [X(a + T), Y(w.V_r)]); } return path(pts, cls); };
     let s = line(46, 14, 46, 198, "pp-line") + line(46, 198, 350, 198, "pp-line") + [0, -50, -90].map((q) => line(41, Y(q), 46, Y(q), "pp-line") + small(38, Y(q) + 5, say(q), "end")).join("") + small(6, 16, "mV", "start") + [0, 100, 200].map((q) => line(X(q), 198, X(q), 203, "pp-line") + small(q === 200 ? 354 : X(q), 217, `${q}${q === 200 ? " ms" : ""}`, q === 200 ? "end" : "middle")).join("");
-    s += line(46, Y(v.V_eq), 346, Y(v.V_eq), "pp-a pp-dash pp-faint") + line(46, Y(v.Theta), 346, Y(v.Theta), "pp-c pp-dash");
+    s += line(46, Y(v.V_eq), 346, Y(v.V_eq), "pp-a pp-dots") + line(46, Y(v.Theta), 346, Y(v.Theta), "pp-c pp-dash");
     if (kept) s += trace(kept, "pp-kept");
     const T = climb(v), now = (t * 50) % 200;
     return s + trace(v, "pp-a") + dot(X(now), Y(at(v, Number.isNaN(T) ? now : now % T)), 5, "pp-b pp-full");
@@ -585,7 +586,7 @@ const fires: Live = {
 export const spikes = ({ T, T_r }: Values): number => 1000 / (T + T_r);
 const paused: Live = {
   id: "nerve-rate", entries: ["firing-rate-refractory"], title: "A limit to how fast a nerve can fire", w: 360, h: 214, unit: "Hz", moves: false, keeps: true,
-  caption: "Above: 50 ms in the life of a nerve cell. The input is steady, and the spike itself takes no time. The cell climbs to the threshold (navy), fires (tall line), and then has to pause (brown). The shape of the climb is only sketched; the times are to scale. Below: the spikes in one second. The dashed green line is the limit that the pause sets.",
+  caption: "Above: 50 ms in the life of a nerve cell. The input is steady, and the spike itself takes no time. The cell climbs to the threshold (navy), fires (tall line), and then has to pause (brown). The shape of the climb is only sketched; the times are to scale. Below: the spikes in one second. The dashed green line is the limit that the pause sets. The times at the start are examples.",
   controls: [
     { s: "T", name: "time of the climb", unit: "ms", min: 0, max: 20, step: 0.5, start: 8 },
     { s: "T_r", name: "pause after each spike", unit: "ms", min: 1, max: 5, step: 0.5, start: 2, marks: [["Typical, about 1 ms", 1]] },
@@ -616,7 +617,7 @@ const paused: Live = {
 export const faded = ({ v_0, x, lambda }: Values): number => v_0 * Math.exp(-x / lambda);
 const fading: Live = {
   id: "fading-signal", entries: ["axon-signal-attenuation"], title: "How far does it get without help?", w: 360, h: 224, unit: "mV", moves: false, keeps: true,
-  caption: "Below: a stretch of nerve fibre; its length is to scale, its thickness is not. The brown arrows compare the leak through the wall at different places of this one fibre, not of one fibre with another. The smallest are left out. Above: the voltage that is left. It is held steady at the left end, and nothing boosts it on the way, as a living fibre would do.",
+  caption: "Below: a stretch of nerve fibre; its length is to scale, its thickness is not. The brown arrows compare the leak through the wall at different places of this one fibre, not of one fibre with another. The smallest are left out. Above: the voltage that is left. It is held steady at the left end, and nothing boosts it on the way, as a living fibre would do. The starting value of 100 mV is an example.",
   controls: [
     { s: "x", name: "distance along the fibre", unit: "cm", min: 0, max: 3, step: 0.05, start: 0.7 },
     { s: "lambda", name: "distance over which it falls to 37%", unit: "cm", min: 0.05, max: 1, step: 0.01, start: 0.7 },
@@ -672,9 +673,9 @@ const cloud: Live = {
 export const sinking = ({ R, g, eta, rho_s, rho_l }: Values): number => ((2 * (R * 1e-6) ** 2 * g) / (9 * eta * 1e-3)) * (rho_s - rho_l) * 1e6;
 const settling: Live = {
   id: "settling", entries: ["sedimentation-speed"], title: "Let small balls settle", w: 360, h: 236, unit: "um/s", moves: true,
-  caption: "Three balls of the same material in a liquid at rest: yours in the middle, one half as wide and one twice as wide. Sizes, distances and speeds are to scale: the column is only 0.1 mm tall. A ball that leaves it comes in again at the other end. Each arrow is the way that a ball goes in one second; one too short to see is left out. The formula is for something very small or very slow, and each ball sinks as if it were alone.",
+  caption: "Three balls of one material in a liquid at rest: yours, one half as wide and one twice as wide. Sizes, distances and speeds are to scale. A ball that leaves the column comes in again at the other end. Each arrow is the way that a ball goes in one second; one too short to see is left out. The formula is for something very small or very slow, and each ball sinks as if it were alone. The random jiggling by heat is not drawn.",
   controls: [
-    { s: "R", name: "radius of the middle ball", unit: "um", min: 2, max: 7, step: 0.1, start: 4 },
+    { s: "R", name: "radius of the middle ball", unit: "um", min: 2, max: 7, step: 0.1, start: 5 },
     { s: "rho_s", name: "density of the balls", unit: "kg/m^3", min: 950, max: 1200, step: 5, start: 1100 },
     { s: "eta", name: "viscosity of the liquid", unit: "mPa*s", min: 1, max: 4, step: 0.002, start: 1.002, marks: [["Water at 20 °C", 1.002], ["Blood at 37 °C", 2.084]] },
     { s: "rho_l", name: "density of the liquid", unit: "kg/m^3", min: 1000, max: 1060, step: 5, start: 1000, more: true, marks: [["Water", 1000], ["Sea water", 1030]] },
@@ -709,7 +710,7 @@ const settling: Live = {
 export const busy = ({ k_M, S_0 }: Values): number => S_0 / (S_0 + k_M);
 const enzymes: Live = {
   id: "busy-enzymes", entries: ["michaelis-menten"], title: "Give the enzymes more to do", w: 360, h: 236, unit: "mmol/L/min", moves: false, keeps: true,
-  caption: "A drop of liquid with enzymes (large, with a mouth) and the substance they work on (small dots, 2 for each mmol/L). An enzyme that holds a molecule is filled. The number of filled ones is the average, rounded. All the enzymes are equally fast, so a larger top rate is drawn as more of them. Far too many are drawn: the formula is for much more substance than enzyme. Below: the rate of the reaction.",
+  caption: "A drop of liquid with enzymes (large, with a mouth) and the substance they work on (small dots, 2 for each mmol/L). An enzyme that holds a molecule is filled. The number of filled ones is the average, rounded. All the enzymes are equally fast, so a larger top rate is drawn as more of them. Far too many are drawn: the formula is for much more substance than enzyme. Below: the rate of the reaction. The values at the start are examples.",
   controls: [
     { s: "S_0", name: "concentration of the substance", unit: "mmol/L", min: 0.5, max: 40, step: 0.5, start: 5 },
     { s: "k_M", name: "concentration for half the top rate", unit: "mmol/L", min: 1, max: 20, step: 0.5, start: 5 },
@@ -719,8 +720,8 @@ const enzymes: Live = {
   draw(v, _t, kept) {
     const m = Math.round(v.v_max * 4), on = Math.round(m * busy(v)), X = (r: number): number => 20 + r * 31;
     let s = rect(4, 4, 352, 166, "pp-water") + crowd(Math.round(v.S_0 * 2), 12, 12, 336, 150, 2.2, "pp-b pp-full");
-    for (let i = 0; i < m; i++) {
-      const x = 22 + (i % 10) * 35 + 4 * Math.sin(i * 2.1), y = 24 + Math.floor(i / 10) * 41 + 4 * Math.cos(i * 1.7), a = i * 1.9, full = (i * 7) % m < on || on === m, body: P[] = [[x, y], ...range(0.45, TAU - 0.45, 20).map((q): P => [x + 9.5 * Math.cos(a + q), y + 9.5 * Math.sin(a + q)]), [x, y]];
+    for (let i = 0; i < m; i++) { // a step that shares no factor with m, so that just as many are filled as are busy
+      const x = 22 + (i % 10) * 35 + 4 * Math.sin(i * 2.1), y = 24 + Math.floor(i / 10) * 41 + 4 * Math.cos(i * 1.7), a = i * 1.9, full = (i * (m === 8 ? 3 : m % 7 ? 7 : 11)) % m < on, body: P[] = [[x, y], ...range(0.45, TAU - 0.45, 20).map((q): P => [x + 9.5 * Math.cos(a + q), y + 9.5 * Math.sin(a + q)]), [x, y]];
       s += area(body, full ? "pp-a pp-full" : "pp-nut") + (full ? dot(x + 6.5 * Math.cos(a), y + 6.5 * Math.sin(a), 2.6, "pp-b pp-full") : "");
     }
     const r = v.v_max * busy(v);
@@ -740,8 +741,8 @@ const enzymes: Live = {
 /** Nanoseconds for the energy to pass over, and the part of the molecules that pass it on before they shine. */
 export const handed = ({ tau_fluor, R, R_0 }: Values): { tau: number; part: number } => { const q = (R / R_0) ** 6; return { tau: tau_fluor * q, part: 1 / (1 + q) }; };
 const hand: Live = {
-  id: "hand-over", entries: ["forster-transfer-time"], title: "A ruler for molecules", w: 360, h: 236, unit: "ns", moves: false, keeps: true,
-  caption: "Above: a molecule that has taken in light, and a neighbour that can take over its energy. The ring is the Förster radius. Distances are to scale; the molecules are only dots. Below: what 50 such molecules do on average, rounded to whole ones. Filled ones hand their energy over first, and the open ones with rays send out light first. No other way to lose the energy is counted. The two times are averages.",
+  id: "hand-over", entries: ["forster-transfer-time"], title: "Move the neighbour away", w: 360, h: 236, unit: "ns", moves: false, keeps: true,
+  caption: "Above: a molecule that has taken in light, and a neighbour that can take over its energy. The ring is the Förster radius. Distances are to scale; the molecules are only dots. Below: what 50 such molecules do on average, rounded. Filled ones hand their energy over; open ones with rays send out light first. No other way to lose the energy is counted. Both happen by chance, each at a steady rate, and the two times are the averages. The values at the start are examples.",
   controls: [
     { s: "R", name: "distance between the two", unit: "nm", min: 2, max: 10, step: 0.1, start: 4.5 },
     { s: "R_0", name: "Förster radius of the pair", unit: "nm", min: 3, max: 7, step: 0.1, start: 5 },
@@ -758,7 +759,7 @@ const hand: Live = {
   says(v) { const { part } = handed(v); return same(v.R, v.R_0) ? "At exactly the Förster radius, half of the molecules hand their energy over and half send out light." : `${v.R < v.R_0 ? "Inside the ring, handing over is the quicker way" : "Outside the ring, sending out light is the quicker way"}: ${part > 0.995 ? "nearly all" : part < 0.005 ? "almost none" : pct(part)} of the molecules pass their energy on.`; },
   guesses: [
     { ask: "Double the distance. How much longer does the hand-over take?", from: { R: 3, R_0: 5, tau_fluor: 4 }, to: { R: 6, R_0: 5, tau_fluor: 4 }, tell: "64 times as long, because the distance counts six times: 2 × 2 × 2 × 2 × 2 × 2. Before, 96% handed their energy over; now it is 25%." },
-    { ask: "Move the neighbour from the ring to a fifth further out. Do most still hand over their energy?", from: { R: 5, R_0: 5, tau_fluor: 4 }, to: { R: 6, R_0: 5, tau_fluor: 4 }, tell: "No, the share drops from 50% to 25%. So small a step shows clearly, and this is why the effect can measure distances inside molecules." },
+    { ask: "Move the neighbour from the ring to a fifth further out. Do most still hand over their energy?", from: { R: 5, R_0: 5, tau_fluor: 4 }, to: { R: 6, R_0: 5, tau_fluor: 4 }, tell: "No, the share drops from 50% to 25%. Near the ring, a small step in distance changes the share a great deal." },
   ],
 };
 
@@ -769,7 +770,7 @@ export const takenIn = ({ p, l }: Values): number => ((((p - 1) ** 2 / (p + 1)) 
 export const level = ({ p, l }: Values, k: number): number => (k * K.h) ** 2 / (8 * K.m_e * ((p - 1) * l * 1e-10) ** 2) / 1.602176634e-19;
 const chain: Live = {
   id: "pigment-chain", entries: ["conjugated-chain-absorption"], title: "Make a pigment chain longer", w: 360, h: 238, unit: "nm", moves: false, keeps: true,
-  caption: "Top: the chain of atoms, with its length to scale. Middle: the energy levels of the electrons that can run along it, two dots (electrons) to a level. The arrow is the jump that the light causes. Below: the longest wavelength that is taken in, on a strip with roughly the colours of light; grey is light that we cannot see. The model is simple: it shows the trend, not exact values.",
+  caption: "Top: the chain of atoms, with its length to scale. Middle: the energy levels of the electrons that can run along it, two electrons (dots) to a level. In a long chain the lowest levels lie too close to tell apart. The arrow is the jump that the light causes. Below: the longest wavelength taken in, on a strip with roughly the colours of light; grey is light we cannot see. The model is simple: it shows the trend, not exact values. The values at the start are examples.",
   controls: [
     { s: "p", name: "atoms in the chain (even)", unit: "", min: 4, max: 14, step: 2, start: 8, whole: true },
     { s: "l", name: "distance between neighbours", unit: "angstrom", min: 1.2, max: 1.5, step: 0.01, start: 1.4 },
@@ -803,7 +804,7 @@ const forearm: Live = {
     { s: "r_3", name: "from the elbow to the load", unit: "cm", min: 20, max: 45, step: 0.5, start: 38 },
     { s: "r_1", name: "from the elbow to the muscle", unit: "cm", min: 3, max: 6, step: 0.1, start: 4 },
     { s: "w_a", name: "weight of the forearm", unit: "N", min: 15, max: 35, step: 0.1, start: 24.5, more: true },
-    { s: "r_2", name: "from the elbow to the middle of the forearm's weight", unit: "cm", min: 12, max: 20, step: 0.5, start: 16, more: true },
+    { s: "r_2", name: "from the elbow to the middle of the forearm's weight", unit: "cm", min: 12, max: 18, step: 0.5, start: 16, more: true },
   ],
   finds: { "biceps-force": biceps },
   draw(v, _t, kept) {
@@ -865,7 +866,7 @@ const leapTime = leaping({ first: { s: "t_flight", name: "time in the air", unit
 export const steps = ({ l, g }: Values): { point: number; rod: number } => ({ point: Math.PI * Math.sqrt(l / g), rod: Math.PI * Math.sqrt((2 * l) / (3 * g)) });
 const legs: Live = {
   id: "swinging-leg", entries: ["stepping-time-simple-pendulum", "stepping-time-rod"], title: "Why do long legs walk at a slower beat?", w: 360, h: 238, unit: "s", moves: true, keeps: true,
-  caption: "Two models of a leg that swings freely from the hip, to scale and at true speed. Left: all the mass sits at the foot. Right: it is spread evenly along a stiff rod. Both swing 20° to each side. Below: each hop is one step, half of a swing to and fro, over five seconds. Muscles do no work. Both models are rough: the left one gives about one and a half times the measured time of a step, and the right one comes closer. The formulas are for small swings.",
+  caption: "Two models of a leg swinging freely from the hip, to scale and at true speed. Left: all the mass is at the foot. Right: it is spread evenly along a stiff rod. Both swing 20° to each side. Below: each hop is one step, half of a swing to and fro, over five seconds; then both start again. Muscles do no work, and the swings count as small. Both models are rough: the left gives about 1.5 times the measured time of a step, the right comes closer.",
   controls: [
     { s: "l", name: "length of the leg", unit: "m", min: 0.4, max: 1.2, step: 0.01, start: 0.9, marks: [["Adult", 0.9]] },
     { s: "g", name: "gravity", unit: "m/s^2", min: 1.6, max: 9.8, step: 0.01, start: 9.8, marks: GS },
@@ -875,7 +876,7 @@ const legs: Live = {
   draw(v, t, kept) {
     const k = 118, q = steps(v), T = (n: number): number => 74 + n * 54; let s = line(40, 12, 320, 12, "pp-ground");
     for (const [x, tau, rod] of [[110, q.point, false], [250, q.rod, true]] as [number, number, boolean][]) {
-      const a = 0.349 * Math.cos((Math.PI * t) / tau), end: P = [x + v.l * k * Math.sin(a), 12 + v.l * k * Math.cos(a)], w = 6;
+      const a = 0.349 * Math.cos((Math.PI * (t % 5)) / tau), end: P = [x + v.l * k * Math.sin(a), 12 + v.l * k * Math.cos(a)], w = 6;
       s += line(x, 12, x, 12 + v.l * k + 6, "pp-thin pp-dash") + (rod ? area([[x - w * Math.cos(a), 12 + w * Math.sin(a)], [x + w * Math.cos(a), 12 - w * Math.sin(a)], [end[0] + w * Math.cos(a), end[1] - w * Math.sin(a)], [end[0] - w * Math.cos(a), end[1] + w * Math.sin(a)]], "pp-b pp-full") : line(x, 12, ...end, "pp-line") + dot(...end, 9, "pp-a pp-full")) + dot(x, 12, 4, "pp-wheel");
     }
     const hops = (y: number, tau: number, cls: string): string => { let r = ""; for (let a = 0; a < 5; a += tau) r += path(range(0, 1, 12).filter((u) => a + u * tau <= 5).map((u): P => [T(a + u * tau), y - 15 * Math.sin(Math.PI * u)]), cls); return r; };
@@ -912,7 +913,7 @@ const lift: Live = {
     s += rect(X(0), Y(v.F), V * 0.95, v.F * 0.172, "pp-area") + line(X(0), 196, 352, 196, "pp-line") + line(X(0), 196, X(0), 16, "pp-line") + [0, 500, 1000].map((q) => line(X(0) - 5, Y(q), X(0), Y(q), "pp-line") + small(X(0) - 8, Y(q) + 5, say(q), "end")).join("") + small(X(0) + 6, 20, "N", "start") + [0, 100, 200].map((q) => line(X(q), 196, X(q), 201, "pp-line") + small(q === 200 ? 356 : X(q), 215, `${q}${q === 200 ? " cm/s" : ""}`, q === 200 ? "end" : "middle")).join("");
     const all = (q: Values, cls: string): string => path(range(0, q.F_0, 60).map((F): P => [X(lifting({ ...q, F }).V), Y(F)]), cls);
     if (kept) s += all(kept, "pp-kept") + dot(X(lifting(kept).V), Y(kept.F), 5, "pp-line pp-kept");
-    return s + all(v, "pp-a") + dot(X(V), Y(v.F), 5.5, "pp-a pp-full");
+    return s + ruler(46, 216, 20, "10 cm") + all(v, "pp-a") + dot(X(V), Y(v.F), 5.5, "pp-a pp-full");
   },
   says(v) {
     const { power } = lifting(v), F = bestLoad(v), top = lifting({ ...v, F }).power;
@@ -935,7 +936,7 @@ const glass = (x: number, y: number, half: number, bulge: number): string => { c
 const EY = { x: 214, y: 84, cm: 0.98, eye: 50 };
 const eyeFocus: Live = {
   id: "eye-focus", entries: ["eye-power"], title: "Bring a book towards your eye", w: 360, h: 236, unit: "D", moves: false, keeps: true,
-  caption: "Light from one point meets the eye, which is treated as one thin lens, and has to come together on the retina at the back. The eye is drawn 51 times larger than the distance in front of it, and the lens is only sketched. Below: the power of the eye in dioptres. The blue part is what far things need, and the brown part is added because the thing is near. The drawing does not show how much a real eye can add.",
+  caption: "Light from one point meets the eye, which is treated as one thin lens, and has to come together on the retina at the back. The eye is drawn 51 times larger than the distance in front of it, and the lens is only sketched. Below: the power of the eye in dioptres. The long blue part is what far things need, and the short brown part at its end is added because the thing is near. The drawing does not show how much a real eye can add.",
   controls: [
     { s: "d_o", name: "distance of what you look at", unit: "cm", min: 12, max: 200, step: 1, start: 60, marks: [["Near point", 25]] },
     { s: "d_i", name: "distance from the lens to the retina", unit: "cm", min: 1.8, max: 2.4, step: 0.05, start: 2 },
@@ -1011,7 +1012,7 @@ const glasses = (far: boolean, l: Pick<Live, "id" | "title" | "caption" | "contr
 const arc3 = (x: number, y: number): string => path(range(-0.6, 0.6, 12).map((a): P => [x - 24 * Math.cos(a), y - 24 * Math.sin(a)]), "pp-a pp-thick");
 const farGlasses = glasses(true, {
   id: "far-glasses", title: "Make far things seem near",
-  caption: "The rays come from something very far away, so they arrive level. The hollow lens spreads them, and for the eye they now seem to come from the green point (dashed lines). This is the far point, the greatest distance at which this eye sees sharply. Distances in front of the glasses are to scale; the eye, the lens and the heights are drawn larger. The gap before the eye is drawn far too wide, and the sum leaves it out. This is the sum for one thin lens, not a prescription.",
+  caption: "The rays come from something very far away, so they arrive level. The hollow lens spreads them, and for the eye they now seem to come from the green point (dashed lines). This is the far point, the greatest distance at which this eye sees sharply. Distances in front of the glasses are to scale; the rest is drawn larger. The gap before the eye is far too wide here, and the sum leaves it out. This is the sum for one thin lens, not a prescription.",
   controls: [{ s: "s", name: "far point: as far as the eye sees sharply", unit: "m", min: 0.15, max: 2, step: 0.01, start: 0.8 }],
   says: (v) => `The further away the far point lies, the weaker the glasses in this sum. An eye with a far point twice as far out, at ${say(2 * v.s, "m")}, needs half the power.`,
   guesses: [
@@ -1021,7 +1022,7 @@ const farGlasses = glasses(true, {
 });
 const nearGlasses = glasses(false, {
   id: "near-glasses", title: "Make near things seem further away",
-  caption: "Light from a near thing (navy) passes a lens that is thicker in the middle. Then the rays spread less, and seem to come from the green point (dashed lines). This is the near point, the smallest distance at which this eye sees sharply. Distances in front of the glasses are to scale; the eye, the lens and the heights are drawn larger. The gap before the eye is drawn far too wide, and the sum leaves it out. This is the sum for one thin lens, not a prescription.",
+  caption: "Light from a near thing (navy) passes a lens that is thicker in the middle. Then the rays spread less, and seem to come from the green point (dashed lines). This is the near point, the smallest distance at which this eye sees sharply. Distances in front of the glasses are to scale; the rest is drawn larger. The gap before the eye is far too wide here, and the sum leaves it out. This is the sum for one thin lens, not a prescription.",
   controls: [
     { s: "d_near", name: "near point: as close as the eye sees sharply", unit: "cm", min: 50, max: 200, step: 1, start: 125 },
     { s: "d_o", name: "distance at which you want to see", unit: "cm", min: 20, max: 50, step: 1, start: 25 },

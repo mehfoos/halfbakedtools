@@ -690,12 +690,15 @@ Found while looking for the sources above. Read and changed by Claude Opus; no p
 524 drawings on the pages of 586 equations. **No person, and no physicist, has checked them.**
 
 - **Who.** Claude Opus made them, in 19 sets. Readers that had not made them checked every drawing at its start, after each question and at the ends of its sliders, with every sentence, against the code and the record of the equation. For the first ten drawings and for forces, turning, waves, heat, electricity, optics, magnetism, flow, spacetime, quantum physics, structures and space the reader was Claude Fable.
-  For chemistry, the body, imaging and heat transfer (`transfer`) and the left-over ones (`further`) it was Claude Opus in a fresh reading, because the limit for Fable was used up. That is a weaker check: the same model made them.
+  For chemistry, the body, imaging and heat transfer (`transfer`) and the left-over ones (`further`) it was Claude Opus in a fresh reading, because the limit for Fable was used up. That is a weaker check: the same model made them. Claude Fable read these four sets on 27 Dec 2026 (last point of this list).
 - **What was found.** About 280 points in the sets that Fable read and 190 in the other four, all dealt with. Most were missing conditions, labels that touched and sentences that failed at the end of a slider. Some were errors in the physics or the numbers, among them the current of a coil that was drawn the wrong way as it died away, a question on flux whose answer said half where the picture showed a third, and the reflected wave in a coated lens that was drawn ahead where it lags.
   Everything changed because of these was read again by fresh Opus readers: 40 smaller points, corrected. The last corrections, one line each, were not read a third time.
 - **Tests.** Each drawing carries its own calculation. The tests set the sliders of every drawing all over their range and compare it with the page's calculator; they also check that every value can be drawn, that no name leaves the frame, that each question starts and ends on the sliders, and the main claims of the sentences. They do not show that a picture is a fair one: that rests on the readers.
 - **In the browser** (headless Chrome, 390 and 1280 px wide): every one of the 586 pages was opened, a slider moved, each question pressed and Play tried. No error in a page, no sideways scrolling, and the calculator followed the sliders. No real phone, Safari, Firefox or screen reader.
 - **The body.** The 35 drawings on it show what a formula says about round numbers. The readers looked for sentences that read as advice; one was changed.
+- **The four sets that only Opus had read, read by Claude Fable (27 Dec 2026):** chemistry, the body, `transfer` and `further`, 115 drawings, each at its start, after every question and at the ends of its sliders, with every sentence. Six errors: a weak acid in a quarter of the water was called four times as crowded with ions where it is twice; an equilibrium constant given as 6.74 at 298 K where the page prints 6.82 (6.74 belongs to 298.15 K); busy enzymes of which the wrong number were drawn full; a swinging leg whose hop marks ran on a different clock from the legs; a "before" frequency that showed the new value; and a wave group said to move "at twice the group's speed" where the crests do.
+  About 90 smaller points: missing conditions, labels that touched or left the frame, a planet drawn under one pixel, and statements about the world that no record holds (a "dark wall" of emissivity 0.9, copper named for a molar mass in no record, what a scanner in a hurry does). Those statements were taken out or called examples. Nothing in the 35 drawings on the body read as advice; one sentence about a normal heart was reworded. No drawing was dropped.
+  Corrected by Claude Opus; every change read by four further Claude Opus agents that had not made it: five more points (a caption that called the true ring of a heart wall "drawn", a test switched off by a comment, an arrow through the floor of a tank, one sentence that was not English, beads that overlap before Play on the Moon), all corrected. The 50 tests of the four sets pass. Still in the drawings as slider settings, not as claims: fields of 0.5 to 7 T, T₁ of 400 to 1000 ms, a full magnetisation "taken as 10 mA/m", films of 8 and 40 W/m²/K, green light of 550 nm.
 
 ## Faults in the tool found while making the drawings (26 Dec 2026)
 
@@ -716,6 +719,13 @@ Found by the makers and the readers of the drawings, corrected by Claude Opus.
 - **Second reading** of every changed drawing by two Claude Opus agents that had not made the changes: 17 more points, all corrected (two pages missing from a list, conditions such as a rectangular channel or a black hole that does not turn, three labels on a line).
 - **A subscript ∞ in a caption** (`v_∞`) was shown with the underscore; now lowered.
 - **Not yet:** the other 19 sets, and 17 measured values in drawings that are in no record (to be looked up in the source books).
+
+## Review of the still and moving drawings, four more sets (26 and 27 Dec 2026)
+
+- **Read by Claude Fable**, with the same question as the first ten sets: analytical mechanics, the body, nerves, medical imaging; 98 drawings. 80 were kept as they were, 18 had something to correct, none had to be redrawn.
+- **Corrected** (Claude Opus): captions that left out a condition (a steady state, a long repetition time) or did not say what a mark means, labels that lay on a line or under a moving one, a still frame of two gamma rays that showed only one of them, because the other had already arrived, and a sinking ball whose arrow began above the liquid.
+- **Second reading** by a Claude Opus agent that had not made the changes, with every image opened and the numbers worked out again: all 18 as the findings ask, nothing else changed, no label cut off or on a line.
+- **Not yet:** the other 15 sets (plasmas, stars, space, gravity, reactions, solutions, statistical physics, guided waves, beams of light, solids, random motion, flow, reactors, chaos, machines).
 
 ## New still and moving drawings (27 Dec 2026)
 

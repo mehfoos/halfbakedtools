@@ -59,6 +59,12 @@ test("the drawings themselves are right where a check found them wrong", () => {
   for (const t of [0, 7, 27, 45.5]) { const s = drawn("layered-water", {}, t), ys = [...s.matchAll(/cy="([\d.]+)" r="[59]" class="pp-b pp-full"/g)].map((m) => m[1]); assert.equal(ys.length, 2); assert.equal(ys[0], ys[1]); }
   // half a free wave at the cutoff is as long as the pipe is wide
   for (const a of [15, 30]) { const m = drawn("pipe-patterns", { a }).match(/x1="24" y1="142" x2="([\d.]+)"/)!; assert.ok(Math.abs(Number(m[1]) - 24 - a * 5.4) < 0.06); }
+  // no ray is bent outside the second lens (64 px each way), also when the first one spreads the light
+  for (const f_1 of [-8, -14, 10]) for (const D of [0, 4, 8]) { const x2 = 112 + D * 9, ys = [...drawn("two-lenses", { f_1, D }).matchAll(/x1="([-\d.]+)" y1="([-\d.]+)" x2="[-\d.]+" y2="[-\d.]+" class="pp-b"/g)].filter((m) => Math.abs(Number(m[1]) - x2) < 0.06).map((m) => Number(m[2])); assert.ok(ys.length >= 4); for (const y of ys) assert.ok(Math.abs(y - 96) <= 56.1, `${f_1} ${D} ${y}`); }
+  // the label at the crack stays inside the frame, and the length is always there
+  for (let a = 1; a <= 20; a += 0.1) for (const sigma of [20, 100, 120]) { const m = drawn("crack-tip", { a, sigma }).match(/<text x="([\d.]+)"([^>]*)>above 300 MPa:/)!; assert.ok(m && (/end/.test(m[2]) ? Number(m[1]) > 150 : Number(m[1]) < 208), `${a} ${sigma}`); }
+  // the force arrow stays inside the frame in the strongest layering
+  for (const t of [0, 0.35, 0.7, 1.05]) for (const m of drawn("layered-water", { rho_1: 1050, rho_2: 995, Delta_z: 0.4, rho_0: 1000 }, t).matchAll(/y[12]="([-\d.]+)"/g)) assert.ok(Number(m[1]) >= 0 && Number(m[1]) <= 224);
   // the smallest Hill circle still shows round the planet's dot
   assert.ok(fu.hold({ a: 2, M_2: 1e27, M_1: 4e30 }) * 52 > 4);
 });
@@ -75,7 +81,7 @@ test("the answers to the questions about flow are true", () => {
   grows(fu.lap, "vortex-laps", 0, 4); grows(fu.swirlSpeed, "vortex-laps", 0, 0.5); grows(fu.lap, "vortex-laps", 1, 0.25); grows(fu.swirlSpeed, "vortex-laps", 2, -1);
   const part = (v: Values): number => fu.groupSpeed(v) / v.c_p;
   for (const i of [0, 1, 2]) for (const v of g("wave-group", i)) near(v.c_p, Math.sqrt((9.8 / v.k) * Math.tanh(v.k * v.h)), 0.02); // waves that real water allows
-  near(ratio((v) => v.c_p, g("wave-group", 0)), 0.71, 0.01); both(part, "wave-group", 0, 0.5, 0.5, 0.005); both(part, "wave-group", 1, 0.5, 0.97, 0.005); both(part, "wave-group", 2, 0.95, 0.57, 0.005);
+  near(ratio((v) => v.c_p, g("wave-group", 0)), 0.71, 0.01); both(part, "wave-group", 0, 0.5, 0.5, 0.005); both(part, "wave-group", 1, 0.5, 0.97, 0.005); both(part, "wave-group", 2, 0.9, 0.57, 0.005);
   const turn = (v: Values): number => fu.slanted(v).delta;
   both(turn, "slanted-shock", 0, 25.62, 0, 0.005); assert.ok(fu.slanted(g("slanted-shock", 0)[1]).M < 1); both(turn, "slanted-shock", 1, 26, 34, 0.5); both(turn, "slanted-shock", 2, 34, 24, 0.5);
   { const v = g("slanted-shock", 1)[1], most = Math.max(...Array.from({ length: 60 }, (_, i) => turn({ ...v, theta: 30 + i }))); assert.ok(most - turn(v) < 0.2); }
@@ -103,7 +109,7 @@ test("the answers to the questions about materials are true", () => {
   both(e, "stretch-again", 0, Math.LN2, 2 * Math.LN2, 1e-6); both(e, "stretch-again", 1, 0.69, -0.69, 0.005); both(e, "stretch-again", 2, 0.69, 0.0488, 0.005);
   grows(fu.tip, "crack-tip", 0, 2); grows(fu.tip, "crack-tip", 1, 2); near(fu.tip({ a: 20, sigma: 50, Y: 1.12 }), fu.tip({ a: 5, sigma: 100, Y: 1.12 }));
   grows(fu.net, "one-way-hill", 0, 5.8, 0.02); both(fu.net, "one-way-hill", 1, 18.4, -1.8, 0.05); near(fu.over(g("one-way-hill", 1)[1]), 0.1, 0.02); both(fu.net, "one-way-hill", 2, -1.8, -1.96, 0.05);
-  both(fu.rise, "thermometer", 0, 47.5, 9, 1e-9); grows(fu.rise, "thermometer", 0, 0.2, 0.06); grows(fu.rise, "thermometer", 1, 0.5);
+  both(fu.rise, "thermometer", 0, 47.5, 9, 1e-9); grows(fu.rise, "thermometer", 0, 0.2, 0.06); grows(fu.rise, "thermometer", 1, 0.5); near(27 / 180, 0.15); assert.ok(27 / 950 < 0.03); // what growing glass takes off with mercury and with petrol
 });
 
 test("the answers to the questions about fields, waves and fast air are true", () => {

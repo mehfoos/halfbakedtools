@@ -31,7 +31,8 @@ test("the answers to the questions about blood are true", () => {
   near(ratio(H("each"), g("hollow-ball", 0)), 2); near(ratio(H("push"), g("hollow-ball", 0)), 4); near(ratio(H("edge"), g("hollow-ball", 0)), 2); near(ratio(H("each"), g("hollow-ball", 1)), 1); near(ratio((v) => v.P, g("hollow-ball", 1)), 2); near(ratio((v) => v.r, g("hollow-ball", 1)), 0.5);
   near(ratio(H("stress"), g("heart-wall", 0)), 4); near(ratio(H("push"), g("heart-wall", 0)), 4); near(ratio(H("cut"), g("heart-wall", 0)), 1); near(ratio(H("edge"), g("heart-wall", 0)), 2); near(ratio((v) => v.h, g("heart-wall", 0)), 0.5);
   near(ratio(H("stress"), g("heart-wall", 1)), 1); near(ratio(H("push"), g("heart-wall", 1)), 2); near(ratio(H("cut"), g("heart-wall", 1)), 2);
-  both(bo.capNet, g("leaky-capillary", 0), 10, -5); assert.ok(bo.capNet(g("leaky-capillary", 0)[1]) + 11 > 0); // with the pressures outside, the answer would turn round both(bo.capNet, g("leaky-capillary", 1), 10, 20);
+  both(bo.capNet, g("leaky-capillary", 0), 10, -5); assert.ok(bo.capNet(g("leaky-capillary", 0)[1]) + 11 > 0); // with the pressures outside, the answer would turn round
+  both(bo.capNet, g("leaky-capillary", 1), 10, 20);
   both(bo.kidneyNet, g("kidney-filter", 0), 5, 10); near(ratio((v) => v.GBHP, g("kidney-filter", 0)), 1.1); both(bo.kidneyNet, g("kidney-filter", 1), 10, 0); near(g("kidney-filter", 1)[1].CHP + g("kidney-filter", 1)[1].BCOP, 55);
   both(bo.starFlow, g("leaky-wall", 0), 10, 21.5); { const [a, b] = g("leaky-wall", 0); assert.ok(b.sigma === a.sigma / 2 && a.pi_c > a.pi_i); } { const [a, b] = g("leaky-wall", 1).map(bo.starFlow); assert.ok(a < 0); near(b, 2 * a); }
   const Cl = (v: Values): number => bo.cleaned(v).Cl, gone = (v: Values): number => bo.cleaned(v).gone;
@@ -52,7 +53,7 @@ test("the answers to the questions about nerves and cells are true", () => {
   const E = (v: Values): number => bo.nernst({ ...v, T: v.T + 273.15 });
   both(E, g("ion-balance", 0), -89, 89, 2e-3); near(ratio(E, g("ion-balance", 1)), 0.5); both(E, g("ion-balance", 2), -62, -123, 0.01); near(ratio(E, g("ion-balance", 2)), 2);
   both(bo.ghk, g("three-gates", 0), -69, -0.354, 0.01); near(bo.ghk(g("three-gates", 1)[1]), -25, 0.015); near(ratio((v) => v.K_o, g("three-gates", 1)), 10);
-  both(bo.settles, g("pulls-on-cell", 0), 24, -19, 0.025); { const [a, b] = g("pulls-on-cell", 0).map(bo.settles); near(a - b, 42, 0.01); } { const [a, b] = g("pulls-on-cell", 1).map(bo.settles); assert.ok(a - b < 4 && a - b > 3.5); } near(ratio(bo.settles, g("pulls-on-cell", 2)), 1); for (const k of ["g_e", "g_i", "g_l"]) near(ratio((v) => v[k], g("pulls-on-cell", 2)), 2);
+  both(bo.settles, g("pulls-on-cell", 0), 24, -19, 0.025); { const [a, b] = g("pulls-on-cell", 0).map(bo.settles); near(a - b, 42, 0.01); } { const [a, b] = g("pulls-on-cell", 1).map(bo.settles); assert.ok(a - b < 4 && a - b > 3.5); } near(ratio(bo.settles, g("pulls-on-cell", 2)), 1); for (const v of g("pulls-on-cell", 2)) assert.ok(bo.settles(v) < -55); /* no spike */ for (const k of ["g_e", "g_i", "g_l"]) near(ratio((v) => v[k], g("pulls-on-cell", 2)), 2);
   { const [a, b] = g("nerve-fires", 0); assert.ok(Number.isNaN(bo.climb(a))); near(1000 / bo.climb(b), 19, 0.02); } near(ratio(bo.climb, g("nerve-fires", 1)), 0.5); { const [a, b] = g("nerve-fires", 1); near(a.V_eq - a.Theta, 5); near(b.V_eq - b.Theta, 15); near(a.V_eq - a.V_r, 20); near(b.V_eq - b.V_r, 30); }
   both(bo.spikes, g("nerve-rate", 0), 100, 333, 2e-3); near(ratio((v) => v.T, g("nerve-rate", 0)), 1 / 8); near(ratio(bo.spikes, g("nerve-rate", 0)), 3.3, 0.02); near(ratio(bo.spikes, g("nerve-rate", 1)), 1.05, 5e-3);
   both(bo.faded, g("fading-signal", 0), 37, 14, 0.04); near(ratio(bo.faded, g("fading-signal", 0)), 0.37, 0.01); both(bo.faded, g("fading-signal", 1), 0.0912, 61, 0.01); assert.ok(ratio(bo.faded, g("fading-signal", 1)) > 200); near(0.7 / 0.05, 14); for (const v of g("fading-signal", 1)) near(bo.faded({ ...v, x: v.lambda }), 37, 0.01);
@@ -97,6 +98,18 @@ test("the sentences hold between the steps of the sliders and at their ends", ()
 
 test("nothing is cut off at the ends of the sliders", () => {
   const push = (v: Values): number => bo.squeezed(2, v.gamma, v.r) / bo.MMH2O; assert.ok(114 + push({ gamma: 0.08, r: 0.2 }) / 2 < 198); // the water never sinks into the bend of the tube
-  for (const l of bo.BODY) assert.ok(l.caption.split(/\s+/).length <= 95, `${l.id}: ${l.caption.split(/\s+/).length} words`);
+  for (const l of bo.BODY) assert.ok(l.caption.split(/\s+/).length <= 92, `${l.id}: ${l.caption.split(/\s+/).length} words`);
   assert.ok(bo.leap({ v_0: 3, g: 1.6 }).T < 3.8 && 200 - (bo.leap({ v_0: 3, g: 1.6 }).h + 1.75) * 42 > 0);
+});
+
+test("the drawings show what their words say", () => {
+  const live = (id: string) => bo.BODY.find((l) => l.id === id)!, draw = (id: string, v: Values, t = 0): string => live(id).draw({ ...startOf(live(id)), ...v }, t);
+  for (let m = 8; m <= 40; m++) for (let S_0 = 0.5; S_0 <= 40; S_0 += 1.5) for (const k_M of [1, 5, 20]) { // as many enzymes are filled as are busy
+    const v = { S_0, k_M, v_max: m / 4 }, s = draw("busy-enzymes", v);
+    assert.equal(s.match(/class="pp-a pp-full"/g)?.length ?? 0, Math.round(m * bo.busy(v)), JSON.stringify(v));
+  }
+  for (const t of [0.4, 1.2, 4.9]) for (const l of [0.4, 0.9, 1.2]) assert.equal(draw("swinging-leg", { l }, t), draw("swinging-leg", { l }, t + 5)); // legs and hops start again together
+  assert.match(draw("branches", { n_2: 2, A_2: 40, A_1: 300, v_1: 30 }), /<text x="352" y="214"[^>]*>113 cm\/s after/);
+  assert.match(draw("pulls-on-cell", { g_e: 100, g_i: 0, g_l: 1 }), /text-anchor="end"[^>]*>53\.8 mV/);
+  for (const v of [{ d_o: 12, d_i: 2.4 }, { d_o: 200, d_i: 1.8 }]) { const q = bo.focus({ ...v }); assert.ok(q.far > 4 * q.near); } // the long part and the short part
 });

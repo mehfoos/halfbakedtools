@@ -4,15 +4,16 @@ Physics equations with the meaning of every symbol, the conditions each holds un
 a calculator that finds any symbol, and a graph; and a map of how they connect. Built from the fundamentals outward.
 Pure mathematics is left out.
 
-## Status and next (26 Dec 2026)
+## Status and next (27 Dec 2026)
 
 - **Adjustable drawings, 26 Dec 2026** (owner, 25 Dec: a trial of ten, then on every equation they suit, right under the formula and above the calculator). 524 drawings with sliders on 586 equations, in 19 sets (`web/live/`); 237 of them move, and each has questions to guess first.
   They share their values with the page's calculator. Of the other 1,090 equations, 788 have a still or moving drawing (`web/pictures/`) and 302 have none.
+  Four sets (chemistry, the body, `transfer`, `further`: 115 drawings) had been read only by the model that made them; Claude Fable read them on 27 Dec 2026: 6 errors and about 90 smaller points, all corrected (`VERIFICATION.md`).
   **Next:** the owner's look at them on the live pages. (Still and moving drawings: next point.) Two gaps seen on the way: `oxygen-content` does not say at which temperature and pressure the volume of gas is counted;
   no check on a real phone, in Safari or Firefox, or with a screen reader.
-- **Review of the still and moving drawings, from 25 Dec 2026** (owner, 25 Dec: does each one help a reader, and where is one missing?). 10 of the 29 sets are read (301 drawings): 66 got a small correction, none had to be redrawn. 23 more pages show a drawing that already existed; four pages lost
+- **Review of the still and moving drawings, from 25 Dec 2026** (owner, 25 Dec: does each one help a reader, and where is one missing?). 14 of the 29 sets are read (399 drawings): 84 got a small correction, none had to be redrawn. 23 more pages show a drawing that already existed; four pages lost
   one that did not suit them. **New drawings, 27 Dec 2026:** each of the 345 equations without a drawing was looked at (Claude Fable): 23 took an existing one, 163 new drawings were made for 186 pages (Claude Opus), checked by a model that had not made them (Claude Fable: 106 passed, 57 were corrected, none held back) and are live. 20 that would have been marginal were left out, and for 84 equations no drawing helps.
-  **Next:** the review of the other 15 sets (analytical mechanics, the body, nerves and medical imaging are read, their 18 corrections not yet made); 22 measured values in drawings that are in no record, to be looked up in the source books (`VERIFICATION.md`).
+  **Next:** the review of the other 15 sets; 22 measured values in drawings that are in no record, to be looked up in the source books (`VERIFICATION.md`).
 - **Tables of measured values, 24 Dec 2026:** a "Tables" section (23 pages, 2,420 rows), 18 shapes as small calculators, and "Look up in a table…" in the calculators' list of common values.
   How they were made and checked: the methods page, `DECISIONS.md` and `VERIFICATION.md`. **Next:** an open source for the
   emissivity of building materials.

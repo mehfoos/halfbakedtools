@@ -99,8 +99,8 @@ test("the sentences about echoes and signals agree with their own numbers", () =
   }
   assert.match(says("dark-tissue", { TI: 0 }), /555 ms/); assert.match(says("dark-tissue", { TI: 555, T_1: 400 }), /278 ms ago/);
   assert.match(says("ultrasound-gel", { Z_1: 1e6, Z_2: 1.0051e6 }), /1\.005 times/);
-  { // the counts over the two bars differ by the number beside the dots
-    const l = live("few-nuclei"); for (const B_0 of upTo(0.5, 7, 65)) for (const T of [100, 310]) { const s = l.draw({ ...startOf(l), B_0, T }, 0), h = num(s, />\+ ([\d.]+)</), all = num(s, /about ([\d.]+)/); near(2 * h, all, 1e-9); assert.equal(s.match(/r="4.2"/g)!.length, Math.round(tr.surplus({ ...startOf(l), B_0, T }) * 1e6)); }
+  { // the counts over the two bars differ by the number beside the dots; each is rounded from the true value
+    const l = live("few-nuclei"); for (const B_0 of upTo(0.5, 7, 65)) for (const T of [100, 310]) { const s = l.draw({ ...startOf(l), B_0, T }, 0), h = num(s, />\+ ([\d.]+)</), all = num(s, /about ([\d.]+)/); const N = tr.surplus({ ...startOf(l), B_0, T }) * 1e6; near(h, N / 2, 0.0051); near(all, N, 0.0051); assert.equal(s.match(/r="4.2"/g)!.length, Math.round(tr.surplus({ ...startOf(l), B_0, T }) * 1e6)); }
   }
   for (const T_rf of upTo(0.2, 1.6, 140)) for (const b_1 of [2, 7, 12]) { const s = says("flip", { T_rf, b_1 }), a = tr.flipped({ gamma: 2.68e8, b_1, T_rf }); if (s.includes("up to 90")) assert.ok(a < 90, s); if (s.includes("goes past")) assert.ok(a > 90, s); }
 });
@@ -114,4 +114,17 @@ test("the sentences about motion and chaos are true at every setting", () => {
   { const l = live("two-on-a-rope"), end = Math.sqrt((2 * 0.65) / tr.tug({ m_1: 5, m_2: 4.95, g: 1.6 })); assert.ok(end > 9); assert.equal(l.draw({ m_1: 5, m_2: 4.95, g: 1.6 }, 19.2), l.draw({ m_1: 5, m_2: 4.95, g: 1.6 }, 0)); }
   assert.match(says("wide-swing", { theta_i: 5 }), /takes 0\.96 ms/);
   for (const r of [1.01, 2.99, 3]) near(tr.steps({ r, x: 0.5 }, 200000).at(-1)!, 1 - 1 / r, r === 3 ? 0.01 : 1e-3);
+});
+
+test("what an independent check put right stays right", () => {
+  { const l = live("turning-nuclei"), [a, b] = g("turning-nuclei", 0), s = l.draw(b, 0.3, a); assert.match(s, />before: 63\.9 MHz</); assert.match(s, />128 MHz</); }
+  { const at = (r: number, back: number): number => { const s = tr.steps({ r, x: 0.2 }, 5000); return Math.abs(s[5000] - s[5000 - back]); }; assert.ok(at(3.83, 3) < 1e-9 && at(3.83, 1) > 0.1); assert.match(says("put-it-back", { r: 3.83 }), /at 3\.83, for example, after every three steps/); }
+  for (const TR of [50, 100, 430, 800]) for (const T_1 of [200, 790, 1500]) { // towards the best angle the signal grows all the way
+    const v = { TR, T_1, M_0: 10 }, best = tr.ernst({ ...v, theta: 0 });
+    for (const theta of upTo(1, 90, 89)) if (Math.abs(theta - best) >= 1) { assert.match(says("small-pulses", { ...v, theta }), theta > best ? /Smaller pulses, down to the best/ : /Larger pulses, up to the best/); assert.ok(tr.signal({ ...v, theta: theta + 0.5 * Math.sign(best - theta) }) > tr.signal({ ...v, theta })); }
+  }
+  assert.match(live("ultrasound-gel").draw(g("ultrasound-gel", 0)[0], 0), /bone \(lowest\)/);
+  { // the three beads are apart on Earth in the picture before Play is pressed
+    const l = live("quickest-slide"); for (const a of upTo(0.35, 1.5, 23)) for (const G of [9.8, 12]) { const c = [...l.draw({ a, g: G }, l.still!).matchAll(/<circle cx="([-\d.]+)" cy="([-\d.]+)" r="5"/g)].map((m) => [Number(m[1]), Number(m[2])]); assert.equal(c.length, 3); for (const [i, j] of [[0, 1], [0, 2], [1, 2]]) assert.ok(Math.hypot(c[i][0] - c[j][0], c[i][1] - c[j][1]) > 10, `${a} ${G} ${c}`); }
+  }
 });
