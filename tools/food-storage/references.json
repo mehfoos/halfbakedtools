@@ -60,7 +60,7 @@
       "post": "Web page.",
       "url": "https://www.foodstandards.gov.scot/consumer-advice/food-safety/food-safety-in-the-kitchen/food-storage",
       "licence": "Open Government Licence",
-      "usedFor": "Rice and boiled eggs",
+      "usedFor": "Rice, boiled eggs, egg dishes and use-by dates",
       "accessed": "2026-12-27",
       "ownerCopy": [
         {
@@ -213,7 +213,7 @@
       "post": "Updated Sep. 25, 2024.",
       "url": "https://www.csiro.au/en/research/production/food/Refrigerating-foods",
       "licence": "Copyright; facts restated in our own words. Its notice asks for consent for uses beyond personal research",
-      "usedFor": "Fridge times for raw food, bacon, sliced meats and eggs",
+      "usedFor": "Fridge times, including cooked food",
       "accessed": "2026-12-27",
       "ownerCopy": [
         {
@@ -281,7 +281,7 @@
       "post": "GOV.UK, updated Aug. 21, 2026.",
       "url": "https://www.gov.uk/government/publications/home-food-fact-checker/home-food-fact-checker",
       "licence": "Open Government Licence v3.0",
-      "usedFor": "Rice and use-by dates",
+      "usedFor": "Rice, eggs and use-by dates",
       "accessed": "2026-12-27",
       "ownerCopy": [
         {
@@ -298,7 +298,7 @@
       "post": "Updated May 20, 2021.",
       "url": "https://www.csiro.au/en/research/health-medical/nutrition/food-handling",
       "licence": "Copyright; facts restated in our own words. Its notice asks for consent for uses beyond personal research",
-      "usedFor": "Leftovers",
+      "usedFor": "Fridge temperatures for its times, and an older time for leftovers",
       "accessed": "2026-12-27",
       "ownerCopy": [
         {
@@ -321,6 +321,23 @@
         {
           "file": "cfs-hk_store.html",
           "sha256": "7d09b5c3f013a2ddb3debcecb729f5649cb34e8ffa2ebc4a61bfde82098879e1"
+        }
+      ]
+    },
+    {
+      "id": "fss-chill",
+      "pre": "Food Standards Scotland,",
+      "title": "Chilling",
+      "style": "quoted",
+      "post": "Web page.",
+      "url": "https://www.foodstandards.gov.scot/consumer-advice/food-safety/food-safety-in-the-kitchen/chilling",
+      "licence": "Open Government Licence",
+      "usedFor": "Leftovers, defrosted food and fridge temperature",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "fss_chilling.html",
+          "sha256": "798435bea2f85a1dfaf798d98cd85ede86d04353e0faa7d76e0249db41abea69"
         }
       ]
     }

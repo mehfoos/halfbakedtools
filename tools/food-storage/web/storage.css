@@ -23,3 +23,6 @@
 .storage table { width: 100%; border-collapse: collapse; font-family: var(--sans); }
 .storage th, .storage td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--line-soft); }
 .storage .link { background: none; border: 0; padding: 0; color: var(--navy); text-decoration: underline; text-align: left; font-weight: 400; }
+.storage .rules { margin: 0 0 14px; padding-left: 1.2em; }
+.storage .rules li { margin: 0 0 6px; }
+.storage .rules .link { min-height: 0; font: inherit; }
