@@ -198,7 +198,7 @@ export const GROUPS: { title: string; measures: Measure[] }[] = [
           cotton: c("Machine wash. It can shrink if it wasn't pre-shrunk", "nbs-1970", 1),
           linen: c("Machine wash", "nbs-1970", 2),
           wool: c("Needs great care: cool water, little movement. Some is treated so it can be machine washed", ["nbs-1970", "uga-fibers"], -2),
-          silk: c("Hand wash, in cool or warm water with mild soap", ["nbs-1970", "osu-silk"], -2),
+          silk: c("Hand wash, in cool or warm water with mild soap. Some silk has to be dry cleaned, so check the label", ["nbs-1970", "osu-silk"], -2),
           viscose: c("Depends on the type. Some can be machine washed, but untreated viscose can shrink by up to 10%, and is often dry clean only", ["nbs-1970", "osu-rayon"], -1),
           lyocell: c("Depends on the finish. Most can be hand or machine washed, but some is dry clean only", "osu-lyocell", 0),
           polyester: c("Machine wash", "nbs-1970", 2),
@@ -315,7 +315,7 @@ export const GROUPS: { title: string; measures: Measure[] }[] = [
       },
       {
         id: "breakdown", title: "Breaking down",
-        note: "From three tests on plain fabrics that can't be compared with each other. Dyes and finishes change the result.",
+        note: "From three tests that can't be compared with each other. In two of them the fabric was shredded or pulled into loose fibres first, so whole clothes may break down differently. Dyes and finishes change the result too.",
         wish: { label: "Breaks down in soil or compost" },
         cells: {
           cotton: soil(89, 2),
@@ -384,7 +384,7 @@ export const WATERPROOF: Remark[] = [
   { text: "A finish, a coating or a membrane keeps rain out, not the fibre. On labels, only “waterproof” means no water gets through. “Water repellent” copes with heavier rain, and “water resistant” with a light shower.", refs: ["idaho-1987"] },
   { text: "Gore-Tex isn't a fibre. It's a very thin plastic sheet, called a membrane, bonded to a fabric such as polyester. Its pores are too small for raindrops but let sweat vapour out. Other brands make similar ones.", refs: ["rei-rainwear", "chang-2023b", "gore-2026"] },
   { text: "The outside is usually treated as well, so that water beads and rolls off. That finish wears off, and a soaked outer layer breathes less.", refs: ["rei-rainwear"] },
-  { text: "Many of these have used PFAS, chemicals that stay in the environment for a very long time. Most outdoor clothing can be made without them, so look for “PFAS-free”. This is changing: Gore says it has removed those “of environmental concern” from most of what it sells to the public.", refs: ["eea-pfas-2024", "gore-2026"] },
+  { text: "Many of these have used PFAS, chemicals that stay in the environment for a very long time. Most clothing, outdoor clothing included, can be made without them, so look for “PFAS-free”. The best waterproof membranes are the exception: in 2024 the European Environment Agency found the evidence for replacements lacking or inconclusive. This is changing: Gore says it has removed those “of environmental concern” from most of what it sells to the public.", refs: ["eea-pfas-2024", "gore-2026"] },
 ];
 
 export const BLENDS: Remark[] = [
