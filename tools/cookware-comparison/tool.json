@@ -1,0 +1,14 @@
+{
+  "slug": "cookware-comparison",
+  "name": "Compare pots, pans and containers",
+  "summary": "Say what matters to you and get cookware or food container materials in order of how well they fit: sticking, oven, dishwasher, microwave, freezer, and what can pass into food with acid, heat, time and wear. Under development.",
+  "tagline": "Under development: find the pan or container material that suits what you care about.",
+  "order": 3,
+  "topic": "Everyday choices",
+  "status": "alpha",
+  "added": "2026-12-27",
+  "pages": [
+    { "page": "index", "label": "Tool" },
+    { "page": "methods", "label": "Methods and sources" }
+  ]
+}

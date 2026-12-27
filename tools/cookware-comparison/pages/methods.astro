@@ -1,0 +1,108 @@
+---
+// Tables and wording come from the tool's own data at build time, so this page can't drift from what the tool says.
+import ToolLayout from "@site/layouts/ToolLayout.astro";
+import Caveat from "@site/components/Caveat.astro";
+import { referencesFor } from "@site/lib/references.ts";
+import references from "../references.json";
+import "../web/cookware.css";
+import { BANDS, CONDITIONS, LISTS, MIN_DATA, PASSES, USES, WORDS, inList, nameOf, type ListId } from "../web/data.ts";
+import { LEVELS, rank } from "../web/rank.ts";
+import { DEFAULT_COMPARE, DEFAULT_TOUCH, MAX_COMPARE } from "../web/state.ts";
+const { cite } = referencesFor(references);
+const names = (list: ListId) => DEFAULT_COMPARE[list].map((m) => nameOf(m)).join(", ");
+const signed = (n: number) => String(n).replace("-", "−");
+const example = rank("box", { microwave: 3, freezer: 2, hot: 2 });
+const abstracts = references.sources.filter((r) => r.post.includes("Read as the abstract")).length;
+---
+<ToolLayout slug="cookware-comparison" page="methods">
+  <div class="cookware">
+  <h1>Methods and sources</h1>
+  <p class="lede">Where each statement comes from, how the ranking works, and what it can't tell you.</p>
+
+  <h2>Inputs and defaults</h2>
+  <ul class="prose">
+    <li><strong>What you're looking for:</strong> pots and pans ({inList("pan").length} materials) or dishes and containers ({inList("box").length}). It starts with pots and pans.</li>
+    <li><strong>What matters to you:</strong> every wish starts at “Doesn't matter”. The other levels are “Nice to have”, “Important” and “Must have”.</li>
+    <li><strong>Compare:</strong> up to {MAX_COMPARE} materials. Pans start with {names("pan")}. Containers start with {names("box")}.</li>
+    <li><strong>What gets into food:</strong> starts with {DEFAULT_TOUCH.map((id) => CONDITIONS.find((c) => c.id === id)!.label.toLowerCase()).join(" and ")} ticked.</li>
+  </ul>
+  <p>Your choices are kept in the page's address, so you can bookmark or share them.</p>
+
+  <h2>Data</h2>
+  <p>Every statement in the tool has its own reference beside it. The main sources are:</p>
+  <ul class="prose">
+    <li><strong>Everyday use of pans:</strong> consumer groups <Fragment set:html={cite("consumernz-frying", "choice-ceramic", "choice-dishwasher", "cr-buying", "cr-dishwasher", "which-induction")} />, and two sellers' guides, by IKEA and OXO <Fragment set:html={cite("ikea-materials", "oxo-carbon")} />. Two US university leaflets from the 1970s fill gaps on care <Fragment set:html={cite("idaho-cookware", "vt-1976")} />.</li>
+    <li><strong>Heating evenly:</strong> a Japanese study of 80 empty pans and plates, which measured evenness over a gas flame <Fragment set:html={cite("higo-2001")} />.</li>
+    <li><strong>Freezer, microwave and oven dishes:</strong> US university and food preservation pages <Fragment set:html={cite("osu-freezing", "nchfp-containers", "clemson-microwave", "unl-microwave", "iowa-glass")} />, and a glass maker's instructions <Fragment set:html={cite("pyrex-care")} />.</li>
+    <li><strong>What gets into food, official advice:</strong> Canada <Fragment set:html={cite("canada-cookware")} />, Germany <Fragment set:html={cite("bfr-aluminium", "bfr-ptfe", "bfr-metal", "bfr-melamine", "bfr-ceramic")} />, Singapore <Fragment set:html={cite("sfa-nonstick", "sfa-plastic")} />, Hong Kong <Fragment set:html={cite("cfs-2015")} /> and the Council of Europe <Fragment set:html={cite("coe-2024")} />. The advice on silicone is from Germany's consumer advice centre <Fragment set:html={cite("vz-silicone")} />.</li>
+    <li><strong>What gets into food, tests:</strong> laboratory studies, each cited beside its result. Two sources come from the industry itself: a nickel industry study of steel pans <Fragment set:html={cite("flint-1995")} />, and a summary by a glass industry test house <Fragment set:html={cite("gts-migration")} />.</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <h3>From source to rating</h3>
+  <p><strong>Everyday use</strong> has three ratings.</p>
+  <ul class="prose">
+    <li><strong>{WORDS[1]}:</strong> the sources say yes, with at most a simple check such as the handle or a label.</li>
+    <li><strong>{WORDS[0]}:</strong> it depends on the type, the heat or how you care for it, or the sources disagree.</li>
+    <li><strong>{WORDS[-1]}:</strong> the sources say no, or advise against it.</li>
+    <li><strong>Heating evenly</strong> uses the difference between spots over the flames and the gaps between them. “{WORDS[1]}” is up to about 70 °C, and “{WORDS[-1]}” is 85 °C or more. Plain stainless steel measured 100 to 120 °C but is “{WORDS[0]}”, because many stainless pans have an aluminium layer, and those measured 20 to 70 °C. Cast iron is also “{WORDS[0]}”, because a US university guide says it heats evenly <Fragment set:html={cite("vt-1976")} />.</li>
+  </ul>
+  <p><strong>What gets into food</strong> also has three.</p>
+  <ul class="prose">
+    <li><strong>{BANDS.little.label}:</strong> tests or reviews found that little gets into food.</li>
+    <li><strong>{BANDS.care.label}:</strong> tests or advice show that some does, or studies disagree.</li>
+    <li><strong>{BANDS.against.label}:</strong> at least one official, university or consumer body advises against it. This wins even if another body disagrees.</li>
+  </ul>
+  <p>These are bands of advice, not amounts. The studies used different foods, times and tests, so their figures can't be put on one scale. Two materials in the same band may pass on very different amounts of very different substances.</p>
+  <p>Some advice only applies when two conditions meet. For example, long contact with plastic is “{BANDS.against.label}” only when the food is oily or very acidic. The tool uses that advice when you choose both.</p>
+  {LISTS.map((l) => <details><summary>Every rating: {l.name.toLowerCase()}</summary><div class="details-body table-scroll"><table>
+    <thead><tr><th>Question</th>{inList(l.id).map((m) => <th>{nameOf(m)}</th>)}</tr></thead>
+    <tbody>
+      {USES.filter((u) => u.lists.includes(l.id)).map((u) => <tr><td><b>{u.label}</b></td>{inList(l.id).map((m) => <td>{u.cells[m] ? WORDS[u.cells[m]!.rating] : "NA"}</td>)}</tr>)}
+      {CONDITIONS.map((x) => <tr><td><b>{x.label}</b></td>{inList(l.id).map((m) => { const c = PASSES[m]?.[x.id]; return <td>{c ? BANDS[c.band!].label : "NA"}</td>; })}</tr>)}
+    </tbody>
+  </table><p class="small">NA means no data. It doesn't mean safe, or unsuitable.</p></div></details>)}
+
+  <h3>From ratings to an order</h3>
+  <ol class="prose">
+    <li>“{WORDS[1]}” and “{BANDS.little.label}” are +1, “{WORDS[0]}” and “{BANDS.care.label}” are 0, and “{WORDS[-1]}” and “{BANDS.against.label}” are −1. Each is multiplied by how much it matters: {LEVELS.filter((l) => l.weight).map((l) => `${l.weight} for “${l.label}”`).join(", ")}.</li>
+    <li>A material with −1 on a “Must have” is ruled out.</li>
+    <li>A material isn't placed if it has no data on a “Must have”, on something about what gets into food that is “Important”, or on more than half of the total weight. It goes in a list of its own.</li>
+    <li>The rest are ordered by points. Equal points share a place, and those materials are shown together, in alphabetical order.</li>
+    <li>For a “Nice to have”, missing data adds and takes away nothing. The card says how many of your choices it is based on.</li>
+  </ol>
+  <p>This rule is our own. It's a simple way to sort, not a scientific score.</p>
+  <p><strong>Worked example:</strong> a container for the microwave “Must have” (3), the freezer “Important” (2) and hot food “Important” (2). Glass is +1, 0 and +1: 3 + 0 + 2 = 5. Glazed ceramic is +1, 0 and 0, so 3. Polypropylene is 0, +1 and 0, so 2. {example.unplaced.map((r) => nameOf(r.material)).join(", ")} isn't placed, because we found no data on it in the microwave. Ruled out, because they don't suit a microwave: {example.ruledOut.map((r) => nameOf(r.material).toLowerCase()).join(", ")}. The full order is {example.ranked.map((r) => `${nameOf(r.material)} (${signed(r.points)})`).join(", ")}.</p>
+
+  <h2>Missing data, assumptions and exclusions</h2>
+  <ul class="prose">
+    <li>Where we found no source, the tool says “No data”. It never fills a gap from a similar material.</li>
+    <li>A condition is offered as a wish only if at least {MIN_DATA} materials in the list have data on it. That leaves out fatty food, which is only under “Compare” and “What gets into food”.</li>
+    <li>“Easily missed” and “Health note” are for information. They never change the order.</li>
+    <li>“Lined copper” means copper lined with tin or steel. The tests we found were on tin.</li>
+    <li>Glass means ordinary, undecorated glass. Lead crystal and painted rims are in its health note.</li>
+    <li>The plastic is polypropylene, marked with recycling code 5. Other plastics behave differently.</li>
+    <li>The enamel evidence mixes baking tins, enamelled cast iron and thin enamelled steel, which differ in weight and care.</li>
+    <li><strong>Plastic particles</strong> aren't rated, because there isn't enough evidence to compare materials.</li>
+    <li>Not covered: price, how long things last, environmental impact, bamboo, wood, titanium, unlined copper, brass and other plastics. Utensils such as spoons aren't covered either.</li>
+  </ul>
+
+  <h2>What has been checked</h2>
+  <p>On 27 December 2026 Claude, an AI, read the sources, and a second Claude session compared an earlier draft with them. That second check led to 21 rating changes and one question being replaced. One rating, cast iron for heating evenly, was changed again after we found another source. It then read the finished tool, which led to ten wording corrections and no rating changes. The log is in the tool's <a href="https://github.com/mehfoos/halfbakedtools/blob/main/tools/cookware-comparison/VERIFICATION.md">verification file</a>.</p>
+  <p>We also test the ratings against statements we didn't use to set them: eight pairs, such as “anodised aluminium does better than bare aluminium with acidic food”, and six everyday situations, such as what comes first for frying an egg. All pass. They cover only some of the ratings, and one of the leaflets behind them is also a source for two other ratings.</p>
+  <Caveat kind="unverified">For {abstracts} studies only the abstract was read, and their entries in the reference list say so. Four other sources were read only through an automated page reader or a stored copy, because their sites were down or the page has gone <Fragment set:html={cite("iowa-glass", "jrc-2024", "jrc-2017", "meuwly-2005")} />. The Council of Europe guide <Fragment set:html={cite("coe-2024")} /> was read from another site's copy. No materials or food safety expert has reviewed this tool.</Caveat>
+
+  <h2>Limitations</h2>
+  <ul class="prose">
+    <li>This compares materials. The maker, thickness, handle and lid can matter more, so follow the maker's own instructions over this page.</li>
+    <li>Some everyday ratings rest on one shop or consumer group, and weight rests on descriptions, not measurements.</li>
+    <li>The evenness test used empty pans on gas. Its authors say the results don't carry straight over to pans with food in them.</li>
+    <li>Many of the leaching tests use mild acid or oil in place of food, often under harsher conditions than a kitchen.</li>
+    <li>Advice differs between countries, and rules on what can be sold do too.</li>
+    <li>This is information, not medical advice. If you have a nickel allergy or a condition that makes you store too much iron, ask your doctor.</li>
+  </ul>
+
+  <h2>Changes</h2>
+  <ul class="prose small"><li><strong>27 December 2026:</strong> first version.</li></ul>
+  </div>
+</ToolLayout>

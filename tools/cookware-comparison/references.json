@@ -1,0 +1,1144 @@
+{
+  "_comment": "This tool's references, in citation order (the pages number them [1], [2], ... IEEE style). Rules: AGENTS.md, \"Sources\".",
+  "sources": [
+    {
+      "id": "consumernz-frying",
+      "pre": "Consumer NZ,",
+      "title": "How to buy the best frying pan: expert buying guide",
+      "style": "quoted",
+      "post": "Updated Jun. 2025.",
+      "url": "https://www.consumer.org.nz/home-and-living/kitchen/frying-pans/guide",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Weight, high heat, oven, induction and care of pan materials",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "consumernz2025_frying-pans.html",
+          "sha256": "905ba36a0e56e4cf14f8667763a05848c026a4b223773dab6b788a9efe97cf01"
+        }
+      ]
+    },
+    {
+      "id": "idaho-cookware",
+      "pre": "S. Nilsson, University of Idaho,",
+      "title": "Know Your Cookware",
+      "style": "quoted",
+      "post": "Current Information Series, printed Sep. 1979 and Sep. 1981.",
+      "url": "https://objects.lib.uidaho.edu/uiext/uiext28896.pdf",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Care of older kinds of cookware: seasoning, brittleness, pottery and copper linings",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "idaho1981_know-your-cookware.pdf",
+          "sha256": "09dd2c2cb33dfda39f6032ec9f349780a890e96091aa491fbd170615ee842793"
+        }
+      ]
+    },
+    {
+      "id": "ikea-materials",
+      "pre": "IKEA Canada,",
+      "title": "Best material for pots and pans: find your match",
+      "style": "quoted",
+      "post": "Not dated.",
+      "url": "https://www.ikea.com/ca/en/rooms/kitchen/how-to/what-materials-are-best-for-pots-and-pans-pubda035070/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Oven, hob, dishwasher and care of pan materials. A shop's guide",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "ikea_pan-materials.html",
+          "sha256": "517092af26f84af35ce1fda84e09366ba4289f00479df9683e651b3735fe78b0"
+        }
+      ]
+    },
+    {
+      "id": "canada-cookware",
+      "pre": "Health Canada,",
+      "title": "The safe use of cookware and bakeware",
+      "style": "quoted",
+      "post": "Modified 8 Sep. 2025.",
+      "url": "https://www.canada.ca/en/health-canada/services/household-products/safe-use-cookware.html",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Advice on aluminium, copper, iron, PTFE, plastic, silicone and glazed ware",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "healthcanada_safe-use-cookware.html",
+          "sha256": "eb111af93d6261529218ae381b261aaf58a4e0aaae981d2b3b4407428750e737"
+        }
+      ]
+    },
+    {
+      "id": "oxo-carbon",
+      "pre": "H. Hays, OXO,",
+      "title": "How to clean and care for a carbon steel pan",
+      "style": "quoted",
+      "post": "10 Sep. 2022.",
+      "url": "https://www.oxo.com/blog/cleaning-and-organizing/clean-care-carbon-steel-pan",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Carbon steel: high heat, seasoning and acidic food. A maker's guide",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "oxo2022_carbon-steel-care.html",
+          "sha256": "360ccbf519bb3cda7595fdb55c98763d6f4ef303cf9849dc4e4acd0c6d0a3718"
+        }
+      ]
+    },
+    {
+      "id": "cr-care",
+      "pre": "Consumer Reports,",
+      "title": "How to care for your new cookware",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.consumerreports.org/cookware/how-to-care-for-new-cookware",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Tin linings of copper pans",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "consumerreports_care-new-cookware.html",
+          "sha256": "9e5e92f9473c198fa497fc752ca32828b9c56244eb2b102b69f7086c7d9e167a"
+        }
+      ]
+    },
+    {
+      "id": "atk-enamel",
+      "pre": "America's Test Kitchen,",
+      "title": "How to clean and care for enameled cast-iron cookware: Dutch ovens and skillets",
+      "style": "quoted",
+      "post": "Not dated.",
+      "url": "https://www.americastestkitchen.com/articles/537-how-to-clean-and-care-for-enameled-cast-iron-cookware-dutch-ovens-and-skillets",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "How enamel chips and cracks",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "atk_enameled-cast-iron-care.html",
+          "sha256": "55f317b95476d78e21c2c8770a2d0d4966bc6bd6655d9450103c4c1d3f24e9d4"
+        }
+      ]
+    },
+    {
+      "id": "sfa-nonstick",
+      "pre": "Singapore Food Agency,",
+      "title": "Safe practices for non-stick pans",
+      "style": "quoted",
+      "post": "2 Jul. 2023.",
+      "url": "https://www.sfa.gov.sg/food-safety-tips/food-risk-concerns/risk-at-a-glance/safe-practices-for-non-stick-pans",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Overheated, scratched and damaged non-stick coatings",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "sfa2023_non-stick-pans.html",
+          "sha256": "3c77c210325b6a4b877eaeef5abaebb231d9849332ee0f98fc20482b4eefb235"
+        }
+      ]
+    },
+    {
+      "id": "choice-ceramic",
+      "pre": "R. Ciaramidaro, CHOICE,",
+      "title": "What is ceramic cookware? Everything you need to know",
+      "style": "quoted",
+      "post": "8 Sep. 2025.",
+      "url": "https://choice.com.au/home-and-living/kitchen/cookware/buying-guides/ceramic-cookware",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Ceramic non-stick: sticking, heat, washing and how long it lasts",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "choice2025_ceramic-cookware.html",
+          "sha256": "f779678a37b8b12b537e03124d320f69bc400d68cf11ba1127b48ff1e0efbb22"
+        }
+      ]
+    },
+    {
+      "id": "iowa-glass",
+      "pre": "M. Geiger, Iowa State University Extension,",
+      "title": "Glass kitchenware cautions",
+      "style": "quoted",
+      "post": "4 Mar. 2019.",
+      "url": "https://blogs.extension.iastate.edu/answerline/2019/03/04/glass-kitchenware-cautions/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "How glass breaks, and glass in the oven",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "iowastate2019_glass-kitchenware.html",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "pyrex-care",
+      "pre": "Corelle Brands,",
+      "title": "PYREX glassware, ceramic bakeware, and accessories: safety, use and care",
+      "style": "quoted",
+      "post": "Not dated.",
+      "url": "https://assets.wfcdn.com/dm/document/2dc7e7bb-c050-405b-80bb-bfc8323d6968/pyrex-warranty.pdf",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "A maker's instructions for glass and ceramic dishes in the fridge, freezer, oven and microwave",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "pyrex_safety-use-care.pdf",
+          "sha256": "d3bfec8f72e45c32a0b8605ccce2b18bdad39b22b6a4ae5726ec950c2a9efe3c"
+        }
+      ]
+    },
+    {
+      "id": "osu-freezing",
+      "pre": "M. Hill, Ohio State University Extension,",
+      "title": "Food preservation: freezing cooked foods",
+      "style": "quoted",
+      "post": "HYG-5308, 28 May 2015.",
+      "url": "https://ohioline.osu.edu/factsheet/HYG-5308",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Containers for freezing, and sudden changes of temperature",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "ohiostate2015_freezing-cooked-foods.html",
+          "sha256": "d2286bced15c751fef7fc8aee3b0356443ea670046885271ff242adabf4c09fe"
+        }
+      ]
+    },
+    {
+      "id": "choice-dishwasher",
+      "pre": "A. Richard and A. Iredale, CHOICE,",
+      "title": "Can you put it in the dishwasher?",
+      "style": "quoted",
+      "post": "Updated 27 Feb. 2026.",
+      "url": "https://choice.com.au/home-and-living/kitchen/dishwashers/articles/can-you-put-it-in-the-dishwasher",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "What a dishwasher does to each material",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "choice2026_dishwasher.html",
+          "sha256": "80ef14a155172361e8202f350a4dd75c324a804935c743b738249d56daf5e92d"
+        }
+      ]
+    },
+    {
+      "id": "bfr-melamine",
+      "pre": "German Federal Institute for Risk Assessment (BfR),",
+      "title": "Colourful, lightweight, robust – but what about health risks associated with tableware and kitchen utensils made from melamine-formaldehyde resin (MFR)?",
+      "style": "quoted",
+      "post": "17 Jul. 2026.",
+      "url": "https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/questions-and-answers-on-tableware-and-kitchen-utensils-made-of-melamine-formaldehyde-resin/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Melamine with hot and acidic food, in the microwave and when damaged",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "bfr_melamine-resin-faq.html",
+          "sha256": "fe359607fdb49a939e7d5236cdef165fe5b197785a04f3a9fddbac6e13211dd5"
+        }
+      ]
+    },
+    {
+      "id": "vz-silicone",
+      "pre": "Verbraucherzentrale,",
+      "title": "Silikonbackformen: Kann man sie ohne Bedenken zum Backen verwenden?",
+      "style": "quoted",
+      "post": "11 Nov. 2026. In German.",
+      "url": "https://www.verbraucherzentrale.de/faq/silikonbackformen-kann-man-sie-ohne-bedenken-zum-backen-verwenden-44642",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Silicone moulds: heat, wear and first use; enamel baking tins",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "verbraucherzentrale2026_silikonbackformen.html",
+          "sha256": "eb21a213672781eb04fd1725a9515d884fb6236f650fa30ae03c5ac44c5cdf0e"
+        }
+      ]
+    },
+    {
+      "id": "cr-buying",
+      "pre": "Consumer Reports,",
+      "title": "Best cookware buying guide",
+      "style": "quoted",
+      "post": "Updated 2 Nov. 2026.",
+      "url": "https://www.consumerreports.org/home-garden/cookware/buying-guide/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Sticking and cleaning, by pan material",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "consumerreports_cookware-buying-guide.html",
+          "sha256": "16016fdc6676a1e195c49ceb8be5823bfaac4a4fca571c6a3fb0b4eca0f5c88c"
+        }
+      ]
+    },
+    {
+      "id": "rossi-2022",
+      "pre": "S. Rossi, F. Valdrè and M. Calovi,",
+      "title": "Validation of adhesion characterization methods for antistick coatings applied in cooking systems",
+      "style": "quoted",
+      "post": "J. Coat. Technol. Res., vol. 19, no. 4, pp. 1287–1301, 2022.",
+      "url": "https://iris.unitn.it/retrieve/183e798a-17e8-456f-96aa-2b79b8258e8f/s11998-022-00611-3.pdf",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "How a ceramic non-stick coating loses its effect",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "rossi2022_antistick-coatings-adhesion.pdf",
+          "sha256": "b6ebcb63d5a5bacab64808c16ba478cef8b5e9e9cc231af69e773b8338887d12"
+        }
+      ]
+    },
+    {
+      "id": "cfs-2015",
+      "pre": "Centre for Food Safety, Hong Kong,",
+      "title": "Food Safety Express, 4th issue of 2015",
+      "style": "italic",
+      "post": "",
+      "url": "https://www.cfs.gov.hk/english/multimedia/multimedia_pub/multimedia_pub_fse_201504.html",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Polypropylene with heat, oil and acid",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "cfs2015_food-safety-express-april.html",
+          "sha256": "ee55aa1dd41a1adbe59c685e0474f57affff799ddd4784c810f9119b93058575"
+        }
+      ]
+    },
+    {
+      "id": "cr-dishwasher",
+      "pre": "P.-C. Ho, Consumer Reports,",
+      "title": "Things you should never put in the dishwasher",
+      "style": "quoted",
+      "post": "Not dated.",
+      "url": "https://www.consumerreports.org/appliances/dishwashers/smarter-things-you-should-never-put-in-the-dishwasher-a5523415788",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "What a dishwasher does to each material",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "consumerreports_dishwasher.html",
+          "sha256": "e0fb8d3ca5ef55cff1e11514385f249313c5c869fe292b12bbc6e10adc38ad82"
+        }
+      ]
+    },
+    {
+      "id": "which-induction",
+      "pre": "N. Turner, Which?,",
+      "title": "How to buy the best induction hob pans",
+      "style": "quoted",
+      "post": "16 Jun. 2026.",
+      "url": "https://www.which.co.uk/reviews/cookware/article/how-to-buy-the-best-induction-hob-pans-aKpMG5h1ib5R",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Which pans work on an induction hob",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "which2026_induction-pans.html",
+          "sha256": "f45c6fbca1fb9ac3423ab3980f29bb8e118c7090d2b2d6f298611133b25f6136"
+        }
+      ]
+    },
+    {
+      "id": "higo-2001",
+      "pre": "A. Higo and M. Hirano,",
+      "title": "Temperature change patterns for 12 types of pot and pan constructed from different materials",
+      "style": "quoted",
+      "post": "J. Cookery Sci. Japan, vol. 34, no. 3, pp. 276–287, 2001. In Japanese.",
+      "url": "https://www.jstage.jst.go.jp/article/cookeryscience1995/34/3/34_276/_article",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "How evenly pans heat",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "higo2001_pans-temperature-patterns.pdf",
+          "sha256": "a2b081fe38d903a36c0771022de83168aeca6690f10ab98c5be80202dd5b3031"
+        }
+      ]
+    },
+    {
+      "id": "vt-1976",
+      "pre": "J. Woodard, Virginia Tech Extension,",
+      "title": "Be Smart About Cookware Materials",
+      "style": "quoted",
+      "post": "MHM 124, reprinted Aug. 1976.",
+      "url": "https://vtechworks.lib.vt.edu/server/api/core/bitstreams/d65c49bc-e493-4897-8eec-2d21c107eec7/content",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Cast iron and enamel: heating",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "virginiatech1976_cookware-materials.pdf",
+          "sha256": "5439a028c16fef72960dfb59121a7ccc6e0777deaf9bb09836423f40b9e35d99"
+        }
+      ]
+    },
+    {
+      "id": "bfr-ptfe",
+      "pre": "German Federal Institute for Risk Assessment (BfR),",
+      "title": "No adverse health effects to be expected from cookware with PTFE non-stick coating",
+      "style": "quoted",
+      "post": "2 Jul. 2025.",
+      "url": "https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/selected-questions-and-answers-on-cookware-ovenware-and-frying-pans-with-a-non-stick-coating-made-of-ptfe/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "PTFE in normal use, overheated and damaged",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "bfr_ptfe-cookware-faq.html",
+          "sha256": "f54b9cabc41003b74a04deff061ffb3a225397c8acfc2bbfabe94fea64c72d34"
+        }
+      ]
+    },
+    {
+      "id": "alaboodi-2024",
+      "pre": "A. S. Alaboodi, S. Sivasankaran and H. R. Ammar,",
+      "title": "Influence of heating temperature and time on mechanical-degradation, microstructures and corrosion performances of Teflon/granite coated aluminum alloys used for non-stick cookware",
+      "style": "quoted",
+      "post": "Heliyon, vol. 10, no. 14, e34676, 2024.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11324993/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Non-stick coatings at high heat",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "alaboodi2024_teflon-granite-coatings.html",
+          "sha256": "4b0e708c4ae67f4e9a075f8f22ecd1731bdc4a1a418ab69d801a3c75d88d63fe"
+        }
+      ]
+    },
+    {
+      "id": "clemson-microwave",
+      "pre": "P. Schmutz and E. H. Hoyle, Clemson Cooperative Extension,",
+      "title": "Microwave food safety",
+      "style": "quoted",
+      "post": "HGIC 3586, updated 30 Jun. 2026.",
+      "url": "https://hgic.clemson.edu/factsheet/microwave-food-safety/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "What can go in a microwave",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "clemson2026_microwave-food-safety.html",
+          "sha256": "3464c5ba65bffb1cf27329438922fbe34c0799812c6ed69cc35752bc4c0642ed"
+        }
+      ]
+    },
+    {
+      "id": "unl-microwave",
+      "pre": "B. Aufdenkamp, University of Nebraska–Lincoln,",
+      "title": "Microwave safety",
+      "style": "quoted",
+      "post": "Updated 2022.",
+      "url": "https://food.unl.edu/article/microwave-safety/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Glass in the microwave",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "unl2022_microwave-safety.html",
+          "sha256": "0c34d89aaf722b66933c621dd9ce427a8e10d6af398af618b34018a127014803"
+        }
+      ]
+    },
+    {
+      "id": "sfa-plastic",
+      "pre": "Singapore Food Agency,",
+      "title": "Safe use of plastic food packaging",
+      "style": "quoted",
+      "post": "28 Jul. 2021.",
+      "url": "https://www.sfa.gov.sg/food-safety-tips/food-risk-concerns/risk-at-a-glance/safe-use-of-plastic-food-packaging",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Plastic containers in the microwave",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "sfa2021_plastic-packaging.html",
+          "sha256": "7c93ddad74d4c7e62555719797db8de49cece686b68dbdd35db498af3b142836"
+        }
+      ]
+    },
+    {
+      "id": "nchfp-containers",
+      "pre": "National Center for Home Food Preservation,",
+      "title": "Containers for freezing",
+      "style": "quoted",
+      "post": "From So Easy to Preserve, 6th ed., 2014.",
+      "url": "https://nchfp.uga.edu/how/freeze/freeze-general-information/containers-for-freezing/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Glass, plastic and foil in the freezer",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "nchfp_containers-for-freezing.html",
+          "sha256": "e65fc511dfd604b436bb3e55ba28d4564a4a8fa1b6ea400e2c40b1f289f7a8dc"
+        }
+      ]
+    },
+    {
+      "id": "vdh-bpa",
+      "pre": "Virginia Department of Health,",
+      "title": "Bisphenol A",
+      "style": "quoted",
+      "post": "Updated 24 Apr. 2026.",
+      "url": "https://www.vdh.virginia.gov/environmental-health/public-health-toxicology/bisphenol-a/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Glass and ceramic for storing food",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "virginia2026_bisphenol-a.html",
+          "sha256": "c444b55747b87023974d7ad7fca83c1020d8a4d1252b08ac7d58a30769f26e91"
+        }
+      ]
+    },
+    {
+      "id": "clemson-cookware",
+      "pre": "P. Schmutz, A. Christenbury and E. H. Hoyle, Clemson Cooperative Extension,",
+      "title": "Cookware safety",
+      "style": "quoted",
+      "post": "HGIC 3864, updated 19 Jan. 2015.",
+      "url": "https://hgic.clemson.edu/factsheet/cookware-safety/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Stainless steel with acid and salt, copper, and worn glazes",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "clemson_cookware-safety.html",
+          "sha256": "5d27d1064ec86ce632c4d42febc794ca36c14252989a9a87a845f1c65ba5fe49"
+        }
+      ]
+    },
+    {
+      "id": "bfr-aluminium",
+      "pre": "German Federal Institute for Risk Assessment (BfR),",
+      "title": "FAQs about aluminium in food and products intended for consumers",
+      "style": "quoted",
+      "post": "20 Jul. 2020.",
+      "url": "https://www.bfr.bund.de/en/service/frequently-asked-questions/topic/faqs-about-aluminium-in-food-and-products-intended-for-consumers/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Aluminium with acidic, salty and hot food; how much people take in",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "bfr_aluminium-faq.html",
+          "sha256": "b33767842bb562eb3fc0b2a26d20cb2a44cf981f04fcc852ba3eca04cf74cbbe"
+        }
+      ]
+    },
+    {
+      "id": "coe-2024",
+      "pre": "Council of Europe, EDQM,",
+      "title": "Metals and alloys used in food contact materials and articles",
+      "style": "italic",
+      "post": "2nd ed., 2024.",
+      "url": "https://freepub.edqm.eu/publications/PUBSD-128/detail/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Aluminium, stainless steel and iron: release and advice",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "edqm2024_metals-and-alloys.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "sultan-2023",
+      "pre": "S. A. Ali Sultan et al.,",
+      "title": "Assessing leaching of potentially hazardous elements from cookware during cooking: a serious public health concern",
+      "style": "quoted",
+      "post": "Toxics, vol. 11, no. 7, art. 640, 2023.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10386729/",
+      "licence": "CC BY; facts restated in our own words",
+      "usedFor": "New and used bare and anodised aluminium",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "sultan2023_cookware-leaching.html",
+          "sha256": "acedeea97d8e8e2f8aeda81667046505cd4fbf2ada490876b2372e38e58fccc3"
+        }
+      ]
+    },
+    {
+      "id": "kamerud-2013",
+      "pre": "K. L. Kamerud, K. A. Hobbie and K. A. Anderson,",
+      "title": "Stainless steel leaches nickel and chromium into foods during cooking",
+      "style": "quoted",
+      "post": "J. Agric. Food Chem., vol. 61, no. 39, pp. 9495–9501, 2013.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4284091/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Nickel and chromium from stainless steel",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "kamerud2013_stainless-nickel-chromium.html",
+          "sha256": "565beb15b620ea9fccfa2f52465e35eaf746ed4bb648a7b7c27f5b7db8c4a448"
+        }
+      ]
+    },
+    {
+      "id": "guarneri-2017",
+      "pre": "F. Guarneri et al.,",
+      "title": "Release of nickel and chromium in common foods during cooking in 18/10 (grade 316) stainless steel pots",
+      "style": "quoted",
+      "post": "Contact Dermatitis, vol. 76, no. 1, pp. 40–48, 2017. Read as the abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27804135/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Nickel and chromium from real pots",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "guarneri2017_stainless-pots-abstract.html",
+          "sha256": "2ba979d851f691c224dc276f88438e32117acd0052a761090b75808cadcb5c2b"
+        }
+      ]
+    },
+    {
+      "id": "flint-1995",
+      "pre": "G. N. Flint and S. Packirisamy,",
+      "title": "Systemic nickel: the contribution made by stainless-steel cooking utensils",
+      "style": "quoted",
+      "post": "Contact Dermatitis, vol. 32, no. 4, pp. 218–224, 1995. By a nickel industry body. Read as the abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/7600777/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Nickel from real pans",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "flint1995_stainless-utensils-abstract.html",
+          "sha256": "6c1030ffac578b9b1141f9c4e2edc18caadedcafa4488a225ac5945ee1541eba"
+        }
+      ]
+    },
+    {
+      "id": "vrochte-1991",
+      "pre": "H. Vrochte et al.,",
+      "title": "[The question of nickel release from stainless steel cooking pots]",
+      "style": "quoted",
+      "post": "Z. Ernährungswiss., vol. 30, no. 3, pp. 181–191, 1991. In German. Read as the abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1763555/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Nickel from real pots",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "vrochte1991_stainless-pots-abstract.html",
+          "sha256": "52de19fe897625ca9e68dba71bd100e46759c8ede9a6b0e43102e2b115433560"
+        }
+      ]
+    },
+    {
+      "id": "sharma-2021",
+      "pre": "S. Sharma et al.,",
+      "title": "Effect of cooking food in iron-containing cookware on increase in blood hemoglobin level and iron content of the food: a systematic review",
+      "style": "quoted",
+      "post": "Nepal J. Epidemiol., vol. 11, no. 2, pp. 994–1005, 2021.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8266402/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Iron from iron pans",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "sharma2021_iron-cookware-review.html",
+          "sha256": "a76f4f335808bdf8816486aadaa1def6304e2b613c1360e5b57d37aadb02df68"
+        }
+      ]
+    },
+    {
+      "id": "atk-acid",
+      "pre": "America's Test Kitchen,",
+      "title": "Can you cook acidic ingredients in cast-iron skillets?",
+      "style": "quoted",
+      "post": "",
+      "url": "https://www.americastestkitchen.com/articles/7499-can-you-cook-acidic-ingredients-in-cast-iron",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Tomato sauce in cast iron",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "atk_acidic-cast-iron.html",
+          "sha256": "77d527ca0d27227904f85ede273316cecc4b8fb2ec9d30739badeb879e44fed6"
+        }
+      ]
+    },
+    {
+      "id": "bfr-metal",
+      "pre": "German Federal Institute for Risk Assessment (BfR),",
+      "title": "Metal kitchen utensils: do substances transfer into food?",
+      "style": "quoted",
+      "post": "Opinion 038/2025, 22 Sep. 2025.",
+      "url": "https://www.bfr.bund.de/assets/01_Ver%C3%B6ffentlichungen/Stellenausschreibungen_englisch/metal-kitchen-utensils-do-substances-transfer-into-food.pdf",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Lead from enamel; lead and nickel in general",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "bfr2025_metal-kitchen-utensils.pdf",
+          "sha256": "984d005ef6aad4564c3d340ac79173bcbdae21d3b94cc2b55bdab61f7517a5cd"
+        }
+      ]
+    },
+    {
+      "id": "toptanci-2022",
+      "pre": "İ. Toptancı, O. Ketenoglu and M. Kıralan,",
+      "title": "Assessment of the migration of perfluorinated compounds and primary aromatic amines from PTFE-coated non-stick cookware marketed in Turkey",
+      "style": "quoted",
+      "post": "Environ. Sci. Pollut. Res., vol. 29, no. 25, pp. 38535–38549, 2022. Read as the abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35080719/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "PFOA from PTFE pans",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "toptanci2022_ptfe-migration-abstract.html",
+          "sha256": "93d468743e536a1bc5968ea6bb0bab0626fd5d5f82c4c052a9fecab00c19b8bc"
+        }
+      ]
+    },
+    {
+      "id": "bradley-2007",
+      "pre": "E. L. Bradley, W. A. Read and L. Castle,",
+      "title": "Investigation into the migration potential of coating materials from cookware products",
+      "style": "quoted",
+      "post": "Food Addit. Contam., vol. 24, no. 3, pp. 326–335, 2007. Read as the abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17364936/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "PFOA from non-stick items",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "bradley2007_coating-migration-abstract.html",
+          "sha256": "062c6193ace3782b935e6df2c16278dff42c6f3b5adc0700ff6aedaacd986065"
+        }
+      ]
+    },
+    {
+      "id": "golja-slides",
+      "pre": "V. Golja, A. Zorič and S. Novak,",
+      "title": "Slides on titanium dioxide in ceramic non-stick coatings",
+      "style": "quoted",
+      "post": "European Food Safety Authority event, Feb. 2017. Our title: none is printed.",
+      "url": "https://www.efsa.europa.eu/sites/default/files/event/170216/170216-p07.pdf",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Titanium from ceramic non-stick in acidic liquid",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "golja2017_ceramic-coating-slides.pdf",
+          "sha256": "3081529f6c120a16426aec5c96f31560359dee381e220323af68fbc78062267f"
+        }
+      ]
+    },
+    {
+      "id": "efsa-e171",
+      "pre": "European Food Safety Authority,",
+      "title": "Titanium dioxide: E171 no longer considered safe when used as a food additive",
+      "style": "quoted",
+      "post": "6 May 2021.",
+      "url": "https://www.efsa.europa.eu/en/news/titanium-dioxide-e171-no-longer-considered-safe-when-used-food-additive",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Why titanium in food is an open question",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "efsa2021_titanium-dioxide-e171.html",
+          "sha256": "954014f9fed4ea90747ae5778300654fb25882fb53f2f8e9627025a0e69203e8"
+        }
+      ]
+    },
+    {
+      "id": "kim-2022",
+      "pre": "E. Kim et al.,",
+      "title": "Exposure assessment of heavy metals migrated from glassware on the Korean market",
+      "style": "quoted",
+      "post": "Korean J. Packag. Sci. Technol., vol. 28, no. 1, pp. 15–21, 2022.",
+      "url": "https://kopast.or.kr/contents/file_save.asp?page=451&IDX=3169&NUM=2",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Lead from plain and decorated glass",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "kim2022_glassware-heavy-metals.pdf",
+          "sha256": "2028e54b8306f4f0d9814dc3ab61284189e8b1b97c227cb91027f47812cdc094"
+        }
+      ]
+    },
+    {
+      "id": "bfr-ceramic",
+      "pre": "German Federal Institute for Risk Assessment (BfR),",
+      "title": "Ceramic crockery: BfR recommends lower release of lead and cadmium",
+      "style": "quoted",
+      "post": "Opinion 043/2020, 21 Sep. 2020.",
+      "url": "https://www.bfr.bund.de/cm/349/ceramic-crockery-bfr-recommends-lower-release-of-lead-and-cadmium.pdf",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Lead and cadmium from glazed ceramic",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "bfr2020_ceramic-lead-cadmium.pdf",
+          "sha256": "085b1e5a4503682e6ed87587a5084a8fe3d29eaadd0ab7a2a409fdc482d2c3ef"
+        }
+      ]
+    },
+    {
+      "id": "banavi-2020",
+      "pre": "P. Banavi et al.,",
+      "title": "Release behavior of metals from tin-lined copper cookware into food simulants during cooking and cold storage",
+      "style": "quoted",
+      "post": "Environ. Sci. Pollut. Res., vol. 27, no. 31, pp. 38591–38601, 2020. Read as the abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32623684/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Tin from lined copper",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "banavi2020_tin-lined-copper-abstract.html",
+          "sha256": "49270d7696e0454762a09eb490e8e391d0d7db9868a7accb2620ee67908e43d1"
+        }
+      ]
+    },
+    {
+      "id": "jrc-2024",
+      "pre": "Snell, Van Britsom, Garcia Ruiz and Hoekstra, European Commission Joint Research Centre,",
+      "title": "Migration testing of elements from ceramic and enameled bakeware",
+      "style": "italic",
+      "post": "EUR 40135, 2024.",
+      "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC140298/JRC140298_01.pdf",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Enamel and ceramic bakeware with heat and time",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "jrc2024_ceramic-enamel-bakeware.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "fpf-2017",
+      "pre": "K. Groh, Food Packaging Forum,",
+      "title": "Nanoparticles released by quasi-ceramic pans",
+      "style": "quoted",
+      "post": "3 Feb. 2017.",
+      "url": "https://foodpackagingforum.org/news/nanoparticles-released-by-quasi-ceramic-pans",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Titanium from ceramic non-stick in hot liquid",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "fpf2017_quasi-ceramic-pans.html",
+          "sha256": "cc2f308c6a0950e6e3d6225fa37b0fecaf586cc4817e22b8073eee2d4f819158"
+        }
+      ]
+    },
+    {
+      "id": "golja-2017",
+      "pre": "V. Golja et al.,",
+      "title": "Characterisation of food contact non-stick coatings containing TiO2 nanoparticles and study of their possible release into food",
+      "style": "quoted",
+      "post": "Food Addit. Contam. A, vol. 34, no. 3, pp. 421–433, 2017. Read as the abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27931180/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Titanium from ceramic non-stick, and wear",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "golja2017_tio2-coatings-abstract.html",
+          "sha256": "1925c97b97db3d54eb541de6dd2b915f15e4e07747ddfe27beb7231a40370255"
+        }
+      ]
+    },
+    {
+      "id": "gts-migration",
+      "pre": "Glass Technology Services,",
+      "title": "Elemental migration from glass in contact with food",
+      "style": "quoted",
+      "post": "For the UK Food Standards Agency. Not dated.",
+      "url": "https://www.glass-ts.com/research-development/investigation-of-the-significant-factors-in-elemental-migration-from-glass-in-contact-with-food/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "How little passes from glass. A summary by the glass industry's test house",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "gts_elemental-migration-glass.html",
+          "sha256": "8df0cd36bfc680f111c5775e9ec9c2a468c32aa666fe9b1313a26bd1ce8392ce"
+        }
+      ]
+    },
+    {
+      "id": "szynal-2016",
+      "pre": "T. Szynal, M. Rebeniak and M. Mania,",
+      "title": "Migration studies of nickel and chromium from ceramic and glass tableware into food simulants",
+      "style": "quoted",
+      "post": "Rocz. Panstw. Zakl. Hig., vol. 67, no. 3, pp. 247–252, 2016. Read as the abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27546321/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Glass at 70 °C",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "szynal2016_nickel-chromium-abstract.html",
+          "sha256": "a7d5fcc6aee94ec7ca39144e339f65804d55fe382721e39434c8224996fdd122"
+        }
+      ]
+    },
+    {
+      "id": "seref-2025",
+      "pre": "N. Seref and G. Cufaoglu,",
+      "title": "Food packaging and chemical migration: a food safety perspective",
+      "style": "quoted",
+      "post": "J. Food Sci., vol. 90, no. 5, e70265, 2025.",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12096275/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Review: what raises transfer from plastic, and how glass compares",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "seref2025_packaging-migration.html",
+          "sha256": "4a66de61275d768022669509df2ae8e2f470a237121b6590b4db611136bde552"
+        }
+      ]
+    },
+    {
+      "id": "meuwly-2005",
+      "pre": "R. Meuwly et al.,",
+      "title": "Heat stability and migration from silicone baking moulds",
+      "style": "quoted",
+      "post": "Mitt. Lebensm. Hyg., vol. 96, pp. 281–297, 2005. Internet Archive copy: the original page has gone.",
+      "url": "https://web.archive.org/web/20241107131024/https://www.blv.admin.ch/dam/blv/fr/dokumente/gebrauchsgegenstaende/materialien-in-kontakt-mit-lebensmitteln/heat-stability-migration-silicone-baking-moulds.pdf.download.pdf/heat-stability-migration-silicone-baking-moulds.pdf",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Silicone moulds with heat and use",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "meuwly2005_silicone-moulds.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "harvard-plastic",
+      "pre": "Harvard Health Publishing,",
+      "title": "Microwaving food in plastic: dangerous or not?",
+      "style": "quoted",
+      "post": "20 Sep. 2017.",
+      "url": "https://www.harvardhealth.org/healthy-aging-and-longevity/microwaving-food-in-plastic-dangerous-or-not",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Plastic with fat, in the microwave and when scratched",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "harvard2017_microwaving-plastic.html",
+          "sha256": "bc13ecd5d20453757d36aa824c53abf18b506d8caaced54b43d194af2e477f05"
+        }
+      ]
+    },
+    {
+      "id": "alin-2011",
+      "pre": "J. Alin and M. Hakkarainen,",
+      "title": "Microwave heating causes rapid degradation of antioxidants in polypropylene packaging, leading to greatly increased specific migration to food simulants as shown by ESI-MS and GC-MS",
+      "style": "quoted",
+      "post": "J. Agric. Food Chem., vol. 59, no. 10, pp. 5418–5427, 2011. Read as the abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21513311/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Polypropylene with fat in the microwave",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "alin2011_polypropylene-microwave-abstract.html",
+          "sha256": "018d67d002b6ed0736bf6809d1fd75090179aa519914ef7a770fb6ffcf5bfde0"
+        }
+      ]
+    },
+    {
+      "id": "zhu-2025",
+      "pre": "J. Zhu et al.,",
+      "title": "Silicone bakeware as a source of human exposure to cyclic siloxanes via inhalation and baked food consumption",
+      "style": "quoted",
+      "post": "J. Hazard. Mater., vol. 497, art. 139591, 2025. Read as the abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40876430/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "What passes from silicone moulds",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "zhu2025_silicone-bakeware-abstract.html",
+          "sha256": "e433df0f053b2617d501f09d2cf566d41b185c41dd6336610acf90d1dd2c1b8b"
+        }
+      ]
+    },
+    {
+      "id": "gould-1983",
+      "pre": "J. H. Gould et al.,",
+      "title": "Hot leaching of ceramic and enameled cookware: collaborative study",
+      "style": "quoted",
+      "post": "J. Assoc. Off. Anal. Chem., vol. 66, no. 3, pp. 610–619, 1983. Read as the abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/6863183/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Enamel kept hot",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "gould1983_hot-leaching-abstract.html",
+          "sha256": "1b6e8fcb9ae1aa78a6a7970229066808314ab6e1864be0efd024163a32a6428b"
+        }
+      ]
+    },
+    {
+      "id": "addo-ntim-2018",
+      "pre": "S. Addo Ntim et al.,",
+      "title": "Consumer use effects on nanoparticle release from commercially available nanoceramic cookware",
+      "style": "quoted",
+      "post": "Food Control, vol. 87, pp. 31–39, 2018. Read as the abstract.",
+      "url": "https://www.nist.gov/publications/consumer-use-effects-nanoparticle-release-commercially-available-nanoceramic-cookware",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Worn ceramic non-stick",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "nist2018_nanoceramic-cookware-abstract.html",
+          "sha256": "f3a02715f06f1eb65ae4d3dc1cb3d070e22e9ffe22f1b8f88bef96f339c809e1"
+        }
+      ]
+    },
+    {
+      "id": "lund-2006",
+      "pre": "K. H. Lund and J. H. Petersen,",
+      "title": "Migration of formaldehyde and melamine monomers from kitchen- and tableware made of melamine plastic",
+      "style": "quoted",
+      "post": "Food Addit. Contam., vol. 23, no. 9, pp. 948–955, 2006. Read as the abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16901863/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Melamine over long use",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "lund2006_melamine-migration-abstract.html",
+          "sha256": "55e8e6c2df7f693d8c6a81d7dc5387ecdbb1c1f3932ca0d86581e9c915b804d4"
+        }
+      ]
+    },
+    {
+      "id": "fda-2024",
+      "pre": "US Food and Drug Administration,",
+      "title": "Letter to retailers and distributors of cookware",
+      "style": "quoted",
+      "post": "12 Dec. 2024.",
+      "url": "https://www.fda.gov/food/environmental-contaminants-food/letter-retailers-and-distributors-cookware",
+      "licence": "US government work, public domain in the US",
+      "usedFor": "Lead from some imported aluminium and brass pans",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "fda2024_cookware-letter.html",
+          "sha256": "9ac4d5413d9f915589b5deb6c72a02e56cbb7cb745c38da6caa24eefc4531fd6"
+        }
+      ]
+    },
+    {
+      "id": "rebeniak-2014",
+      "pre": "M. Rebeniak et al.,",
+      "title": "Exposure to lead and cadmium released from ceramics and glassware intended to come into contact with food",
+      "style": "quoted",
+      "post": "Rocz. Panstw. Zakl. Hig., vol. 65, no. 4, pp. 301–309, 2014. Read as the abstract.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25526575/",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Lead from decorated glass",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "rebeniak2014_lead-cadmium-abstract.html",
+          "sha256": "706b9a98c1a9b760b3ae01b3ad548b9fdee75e792edae4489c65653c205fe4f8"
+        }
+      ]
+    },
+    {
+      "id": "jrc-2017",
+      "pre": "C. Simoneau, N. Beldi, N. Jakubowska and M. Peltzer, European Commission Joint Research Centre,",
+      "title": "Towards suitable tests for the migration of metals from ceramic and crystal tableware",
+      "style": "italic",
+      "post": "EUR 28872 EN, 2017.",
+      "url": "https://publications.jrc.ec.europa.eu/repository/bitstream/JRC108092/final_report_ceramics_final.pdf",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Lead from crystal",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "jrc2017_ceramic-crystal-tests.pdf",
+          "pending": true
+        }
+      ]
+    },
+    {
+      "id": "canada-crystal",
+      "pre": "Health Canada,",
+      "title": "Lead crystalware and your health",
+      "style": "quoted",
+      "post": "21 Aug. 2024.",
+      "url": "https://www.canada.ca/en/health-canada/services/healthy-living/your-health/products/lead-crystalware-your-health.html",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Not storing food or drink in lead crystal",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "healthcanada_lead-crystalware.html",
+          "sha256": "af256503317a6330940cee8b5233d4fd96924ea452f89e1dbc5bf11e2dd9e0a4"
+        }
+      ]
+    },
+    {
+      "id": "ema-2023",
+      "pre": "European Medicines Agency and European Food Safety Authority,",
+      "title": "Report on divergent opinion between EFSA and EMA on bisphenol-A",
+      "style": "italic",
+      "post": "EMA/150385/2023, 2023.",
+      "url": "https://www.ema.europa.eu/en/documents/report/report-divergent-opinion-between-efsa-and-ema-bisphenol_en.pdf",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "The disagreement about BPA",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "ema2023_bpa-divergence.pdf",
+          "sha256": "4720627c5f7d6f228d8d926dc6952ca0297f68ae40df2f41585e1bc1881f9aa6"
+        }
+      ]
+    },
+    {
+      "id": "efsa-bpa",
+      "pre": "European Food Safety Authority,",
+      "title": "Bisphenol A and other bisphenols",
+      "style": "quoted",
+      "post": "Reviewed 14 Sep. 2026.",
+      "url": "https://www.efsa.europa.eu/en/topics/topic/bisphenol",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "The EU ban on BPA in food contact materials",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "efsa2026_bisphenol.html",
+          "sha256": "ede4c82b0fcd14890de11a9030fad54acae1696a22f8d989d81bb63692de595d"
+        }
+      ]
+    },
+    {
+      "id": "efsa-particles",
+      "pre": "T. Hemy Dumas, European Food Safety Authority,",
+      "title": "Micro/nano plastics release from FCM during their use",
+      "style": "quoted",
+      "post": "Slides, 12th FCM Network meeting, 23 Oct. 2025.",
+      "url": "https://www.efsa.europa.eu/sites/default/files/2025-12/28_EFSA_MNP%20release%20from%20FCM%20during%20their%20use_12th%20FCM%20Network_T%20Hemy%20Dumas.pdf",
+      "licence": "Copyright; facts restated in our own words",
+      "usedFor": "Plastic particles from food containers",
+      "accessed": "2026-12-27",
+      "ownerCopy": [
+        {
+          "file": "efsa2025_micro-nanoplastics-fcm.pdf",
+          "sha256": "7c824267add5d6a2e785aea3fdec266af2ea5e93e6f6b61d86bb8bda9a8435df"
+        }
+      ]
+    }
+  ]
+}

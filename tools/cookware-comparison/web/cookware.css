@@ -1,0 +1,91 @@
+/* Compare pots, pans and containers. Everything is inside .cookware. */
+.cookware h1 { margin-top: 0.3em; }
+.cookware h2:focus, .cookware .results:focus { outline: none; }
+.cookware .lede { max-width: 42rem; }
+.cookware [hidden] { display: none !important; }
+.cookware .refs { white-space: nowrap; font-size: 0.88em; }
+.cookware button, .cookware select { min-height: 44px; }
+
+.cookware .tabs { display: flex; gap: 6px; margin: 16px 0 18px; border-bottom: 2px solid var(--navy); }
+.cookware .tabs button { border-bottom: none; border-radius: 3px 3px 0 0; font-size: 1.05rem; }
+.cookware .tabs [aria-selected="true"] { background: var(--navy); color: #fff; }
+
+/* Find one */
+.cookware .find { display: grid; gap: 18px 40px; }
+.cookware .find > * { min-width: 0; }
+@media (min-width: 860px) { .cookware .find { grid-template-columns: minmax(0, 25rem) minmax(0, 1fr); align-items: start; } }
+.cookware .wishes h2, .cookware .answer h2 { margin-top: 0; }
+.cookware .buttons { display: flex; gap: 8px; margin: 0 0 6px; }
+.cookware legend { font-family: var(--serif); font-weight: 700; font-size: 1.12rem; color: var(--accent); padding: 0; margin: 14px 0 2px; }
+.cookware .wish { display: grid; grid-template-columns: minmax(0, 1fr) 9.6rem; gap: 10px; align-items: center; padding: 5px 0; border-top: 1px solid var(--line-soft); font-family: var(--sans); line-height: 1.25; }
+.cookware .wish small { display: block; color: var(--muted); }
+.cookware .wish select { width: 100%; font-size: 1rem; }
+.cookware .tick { display: flex; align-items: center; gap: 9px; min-height: 44px; cursor: pointer; font-family: var(--sans); line-height: 1.25; }
+.cookware .tick input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--navy); }
+
+.cookware .answer { background: var(--beige); padding: 18px 20px; }
+@media (max-width: 520px) { .cookware .answer { margin: 0 -16px; padding: 16px; } }
+.cookware .answer > p:last-child { margin-bottom: 0; }
+.cookware .materials { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.cookware .material { background: #fff; border: 1px solid var(--line-soft); border-left: 5px solid var(--navy); border-radius: 3px; padding: 12px 14px; }
+.cookware section .material { border-left-color: var(--line); }
+.cookware :is(.material, .tie) :is(h3, h4) { margin: 0; font-size: 1.25rem; }
+.cookware .tie { border: 1px solid var(--navy); border-left-width: 5px; border-radius: 3px; padding: 12px 10px 10px; }
+.cookware .tie > .hint { margin-bottom: 8px; }
+.cookware .materials + p { margin-top: 12px; }
+.cookware .tie .material { border-left-width: 1px; border-left-color: var(--line-soft); }
+.cookware .place { color: var(--accent); }
+.cookware .hint { margin: 2px 0 0; font-family: var(--sans); color: var(--muted); font-size: 0.92rem; }
+.cookware .reasons { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: 5px 14px; font-family: var(--sans); line-height: 1.3; }
+.cookware .reasons li { display: flex; gap: 8px; align-items: baseline; }
+.cookware .badge { flex: none; width: 4.4rem; text-align: center; font-size: 0.8rem; font-weight: 700; line-height: 1.5; border: 1px solid var(--line); border-radius: 99px; background: #fff; color: var(--muted); }
+.cookware .badge.good { background: var(--navy); border-color: var(--navy); color: #fff; }
+.cookware .badge.poor { border-color: var(--bad); color: var(--bad); }
+.cookware .badge.mixed { background: var(--beige); color: var(--text); }
+.cookware .badge.none { border-style: dashed; }
+.cookware .material details { margin: 0; }
+.cookware .material summary { min-height: 44px; align-items: center; }
+.cookware .material summary::before { top: auto; }
+.cookware .material dl { margin: 0; }
+.cookware dt { font-weight: 700; }
+.cookware dd { margin: 0; }
+.cookware .material dd { margin-bottom: 0.6em; }
+.cookware .results section { margin-top: 26px; }
+.cookware .results section h2 { margin: 0 0 6px; }
+
+/* Phone: jump from the wishes to the suggestions */
+.cookware .jump { display: none; }
+@media (max-width: 859px) {
+  .cookware .jump:not(.off, .none) { display: block; position: fixed; left: 0; right: 0; bottom: 0; margin: 0; padding: 8px 16px; background: #fff; border-top: 1px solid var(--line); z-index: 5; }
+  .cookware .jump a { display: block; text-align: center; text-decoration: none; background: var(--navy); color: #fff; padding: 11px; }
+}
+
+/* Compare */
+.cookware .pick > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.6rem, 1fr)); gap: 0 12px; }
+.cookware .pick-note { min-height: 1.4em; margin: 0; color: var(--bad); font-weight: 700; }
+.cookware .tables > h2 { margin: 1em 0 0.2em; color: var(--accent); }
+.cookware .measure { border-top: 1px solid var(--line-soft); padding: 12px 0; display: grid; gap: 6px 32px; }
+.cookware .measure h3 { margin: 0; }
+.cookware .measure p { margin: 2px 0 0; color: var(--muted); }
+.cookware .measure dl { margin: 0; }
+.cookware .measure dl > div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 10px; padding: 4px 0; }
+.cookware .na { color: var(--muted); font-style: italic; }
+@media (min-width: 860px) {
+  .cookware .measure { grid-template-columns: 17rem minmax(0, 1fr); }
+  .cookware .measure dl.values { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 24px; }
+  .cookware .measure dl.values > div { display: block; }
+}
+.cookware .values .badge { display: inline-block; width: auto; padding: 0 8px; }
+.cookware .badge { width: 7.4rem; }
+
+.cookware .lists { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.cookware .lists [aria-pressed="true"] { background: var(--navy); color: #fff; }
+.cookware .missed { font-family: var(--sans); line-height: 1.3; margin: 8px 0 0; padding: 7px 10px; background: var(--beige); border-left: 3px solid var(--accent); }
+.cookware .missed b { color: var(--accent); }
+
+/* What gets into food */
+.cookware .passes .materials { grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr)); margin-top: 14px; }
+.cookware .passes dt { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; margin-top: 8px; }
+.cookware .substances { max-width: 48rem; }
+.cookware .substances dd { margin-bottom: 0.6em; }
+@media (max-width: 520px) { .cookware .tabs button { font-size: 0.98rem; padding: 0 9px; } }
