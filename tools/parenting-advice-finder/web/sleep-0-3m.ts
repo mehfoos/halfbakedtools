@@ -91,7 +91,7 @@ export const POINTS: Point[] = [
     note: "Santé publique France gives 2 to 3 hours; the other bodies about 1 to 2." },
   { id: "W8", section: "normal", text: "Babies sleep in short cycles, of about 40 to 60 minutes, and may wake between cycles and need help to settle again.",
     says: { RCN: ["rcn-newborn-sleep"], NL: T, HPB: T },
-    note: "NL gives only the length of a cycle.",
+    note: "The Netherlands Youth Institute gives only the length of a cycle.",
     detail: {
       RCN: "About 40 minutes; babies wake at the end of a cycle and might need help to settle.",
       NL: "45 to 60 minutes.",
@@ -280,7 +280,7 @@ export const POINTS: Point[] = [
     says: { SPF: T } },
   { id: "X36", section: "other", safety: true, text: "If you use white noise, keep it quiet, at least 30 cm from your baby and outside the cot, and only for short spells.",
     says: { NL: T },
-    note: "NL also says there's no clear evidence that white noise helps babies sleep." },
+    note: "The Netherlands Youth Institute also says there's no clear evidence that white noise helps babies sleep." },
 ];
 
 // Sections are this topic's own groups, each filed under one theme of the age page (themes.ts).

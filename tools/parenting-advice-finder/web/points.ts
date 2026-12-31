@@ -25,6 +25,9 @@ export interface Point<C extends string = string, S extends string = string> {
   carriedFrom?: { band: BandId; topic: string; id: string };
 }
 
+/** A body's name without its bracketed extra or its second publication: "Danish Health Authority". */
+export const plainName = (b: Pick<Body, "name">): string => b.name.replace(/ \([^)]*\)/g, "").replace(/, with the .*$/, "");
+
 export function helpers<C extends string>(bodies: Body<C>[]) {
   const BODY = Object.fromEntries(bodies.map((b) => [b.code, b])) as Record<C, Body<C>>;
   /** Bodies that say a point, in the order of the bodies list. */
@@ -34,9 +37,15 @@ export function helpers<C extends string>(bodies: Body<C>[]) {
     const v = says[code];
     return v === true ? BODY[code].refs : (v ?? []);
   };
+  // A body in a "Bodies differ" label: its country, which is short, or its name if it has none or shares the country
+  // with another body of the topic. The point's "Said by" lines give every body's full name.
+  const inLabel = (code: C): string => {
+    const b = BODY[code];
+    return b.country === "International" || bodies.some((o) => o !== b && o.country === b.country) ? plainName(b) : b.country;
+  };
   /** Agreement label, from the rules in DECISIONS.md; null = not shown (one body, not safety-related). */
   const labelFor = (p: Point<C>): string | null => {
-    if (p.differ) return `Bodies differ · ${p.differ.map((s) => s.bodies.join(", ")).join(" vs ")}`;
+    if (p.differ) return `Bodies differ · ${p.differ.map((s) => s.bodies.map(inLabel).join(", ")).join(" vs ")}`;
     const n = bodiesOf(p.says).length;
     if (n >= 3) return `Widely agreed · ${n} independent bodies`;
     if (n === 2) return "Agreed by 2 independent bodies";
@@ -45,6 +54,15 @@ export function helpers<C extends string>(bodies: Body<C>[]) {
   };
   return { BODY, bodiesOf, refsOf, labelFor };
 }
+
+/** A point as the page shows it: an age limit at the end ("(agreed for 2-year-olds).") comes first instead, so the
+ *  reader meets the age before the advice. */
+export const shownText = (text: string): string => {
+  const m = text.match(/^(.*) \(agreed for ([^()]+)\)\.$/);
+  if (!m) return text;
+  const years = m[2].match(/^(\d+ to \d+) years$/);
+  return `${years ? `At ages ${years[1]}` : `For ${m[2]}`}: ${m[1]}.`;
+};
 
 /** Everything the age page needs from one topic. */
 export interface TopicModule<C extends string = string, S extends string = string> {
