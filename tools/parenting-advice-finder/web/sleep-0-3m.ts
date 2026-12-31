@@ -14,8 +14,8 @@ export type BodyCode =
   | "CFA" | "UNICEF" | "WHO";
 export type Body = BodyOf<BodyCode>;
 
-// One entry per independent body. HNZ is Health New Zealand's pamphlet and the 2017 Ministry of Health poster, counted
-// once (owner, 29 Nov 2026). The NL body for sleep is NJi (owner, 29 Nov 2026), not the crying topic's Thuisarts and JGZ.
+// One entry per independent body. HNZ is Health New Zealand's pamphlet, its health book and the 2017 Ministry of
+// Health poster, counted once (owner, 29 Nov 2026). The NL body for sleep is NJi (owner, 29 Nov 2026), not the crying topic's Thuisarts and JGZ.
 // The Swedish crying page is listed only for the point on a very sleepy newborn (P6), which is where 1177 says it.
 export const BODIES: Body[] = [
   { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-helping-baby-sleep", "nhs-sids"] },
@@ -30,7 +30,7 @@ export const BODIES: Body[] = [
   { code: "NZFH", name: "National Centre for Early Prevention", country: "Germany", refs: ["nzfh-schlaf"] },
   { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-baby-sleep"] },
   { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-barns-somn", "se-1177-plotslig-spadbarnsdod", "se-1177-spadbarnskolik"] },
-  { code: "HNZ", name: "Health New Zealand (Te Whatu Ora), with the Ministry of Health poster", country: "New Zealand", refs: ["nzmoh-slmmsw-0-3m", "healthnz-he1099"] },
+  { code: "HNZ", name: "Health New Zealand (Te Whatu Ora), with the Ministry of Health poster", country: "New Zealand", refs: ["nzmoh-slmmsw-0-3m", "healthnz-he1099", "healthnz-he7012"] },
   { code: "BR", name: "Ministry of Health (Ministério da Saúde)", country: "Brazil", refs: ["br-caderneta-crianca-7ed"] },
   { code: "TWN", name: "Health Promotion Administration", country: "Taiwan", refs: ["hpa-child-health-handbook-2026"] },
   { code: "UY", name: "Uruguay Crece Contigo and the Ministry of Public Health", country: "Uruguay", refs: ["ucc-hola-bebe"] },
@@ -178,8 +178,8 @@ export const POINTS: Point[] = [
     says: { HSE: ["hse-newborn-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], HPB: T, "1177": ["se-1177-plotslig-spadbarnsdod"] },
     note: "Taiwan: no pillows for babies under 1, even ones with a hollow or hole in the middle. For pillows and positioners in the cot, see Bedding." },
   { id: "X6", section: "where", safety: true, text: "Your baby should sleep in their own cot or sleep space, in the same room as you.",
-    says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], NL: T, SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], SPF: T, NZFH: T, "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he1099"], BR: T, TWN: T, CFA: T, UNICEF: T },
-    note: "How long differs: at least 6 months (NHS, Health Service Executive, American Academy of Pediatrics, Canadian Paediatric Society, Santé publique France, UNICEF); 6 months to a year (Raising Children Network, Danish Health Authority); the first months (Netherlands Youth Institute, Brazil); under 3 months (1177). National Centre for Early Prevention and Health New Zealand say own bed only." },
+    says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], NL: T, SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], SPF: T, "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he7012"], BR: T, TWN: T, CFA: T, UNICEF: T },
+    note: "How long differs: at least 6 months (NHS, Health Service Executive, American Academy of Pediatrics, Canadian Paediatric Society, Santé publique France, UNICEF); 6 months to a year (Raising Children Network, Danish Health Authority); the first months (Netherlands Youth Institute, Brazil); under 3 months (1177). Health New Zealand's book says for the first 6 months in one place, and gives no end age elsewhere. National Centre for Early Prevention isn't counted: it says only that a baby is healthier sleeping in their own bed." },
   { id: "X7", section: "where", safety: true, text: "Use a firm, flat mattress that fits the cot, with a fitted sheet.",
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], SPF: T, "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he1099"], TWN: T, UY: T, CFA: T } },
   { id: "X31", section: "where", safety: true, text: "Use a cot that meets safety standards, and follow its instructions.",
@@ -219,8 +219,8 @@ export const POINTS: Point[] = [
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], SPF: T, "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he1099"], BR: T, TWN: T, CFA: T, UNICEF: T },
     note: "American Academy of Pediatrics, Canadian Paediatric Society, Raising Children Network, 1177 and Health New Zealand also name vaping or all nicotine." },
   { id: "X19", section: "smoke", safety: true, text: "Breastfeeding lowers the risk of SIDS.",
-    says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], AEP: ["aep-smsl"], "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he1099"], TWN: T, CFA: T },
-    note: "Children and Families Agency adds that not everyone can breastfeed. Feeding itself isn't covered here." },
+    says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], CPS: ["cps-safe-sleep"], RCN: ["rcn-safe-sleep"], AEP: ["aep-smsl"], "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["healthnz-he7012", "healthnz-he1099"], TWN: T, CFA: T },
+    note: "Children and Families Agency adds that not everyone can breastfeed. How and when to feed is under Feeding." },
   { id: "X20", section: "smoke", safety: true, text: "Offering a dummy at sleep times may lower the risk of SIDS; if breastfeeding, wait until it is going well.",
     says: { NHS: ["nhs-sids"], HSE: ["hse-cot-death"], AAP: ["aap-safe-sleep"], "1177": ["se-1177-plotslig-spadbarnsdod"], TWN: T },
     note: "When to start: once breastfeeding is going well (Health Service Executive, American Academy of Pediatrics), or after 1 month (Taiwan)." },
