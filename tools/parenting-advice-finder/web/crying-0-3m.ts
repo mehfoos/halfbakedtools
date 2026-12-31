@@ -216,7 +216,7 @@ export const POINTS: Point[] = [
     says: { AAP: T } },
 
   // Advised against
-  { id: "A1", section: "against", text: "Leaving a young baby to cry alone, to \"settle themselves\".",
+  { id: "A1", section: "against", text: "Don't leave a young baby to cry alone to \"settle themselves\".",
     says: { SPF: T, BR: T, UNICEF: T },
     note: "This is about leaving a baby to cry as a way of settling them. It isn't the same as putting your baby down somewhere safe and stepping away for a few minutes when you can't cope, which bodies advise (Santé publique France and UNICEF among them): see Keeping your baby safe." },
 

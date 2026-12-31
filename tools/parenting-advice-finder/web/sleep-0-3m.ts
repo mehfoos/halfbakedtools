@@ -173,7 +173,7 @@ export const POINTS: Point[] = [
     note: "NHS: until then, move your baby onto their back if they roll. Raising Children Network gives 4 to 6 months for rolling easily both ways. American Academy of Pediatrics: make sure there are no blankets, pillows, soft toys or bumpers in the cot." },
   { id: "X4", section: "position", safety: true, text: "Give your baby tummy time while awake and watched.",
     says: { HSE: ["hse-newborn-sleep"], AAP: ["aap-safe-sleep"], NL: T, SST: ["sst-forebyg-vuggedoed-2023"], AEP: ["aep-smsl"], HPB: T, "1177": ["se-1177-plotslig-spadbarnsdod"], HNZ: ["nzmoh-slmmsw-0-3m"], BR: T, WHO: T },
-    note: "Only WHO gives an amount (at least 30 minutes a day); American Academy of Pediatrics gives a build-up to 15 to 30 minutes a day by 7 weeks." },
+    note: "Two bodies give an amount. WHO: at least 30 minutes a day. American Academy of Pediatrics: build up to 15 to 30 minutes a day by 7 weeks." },
   { id: "X5", section: "position", safety: true, text: "To avoid a flat head, alternate which way your baby's head faces when on their back.",
     says: { HSE: ["hse-newborn-sleep"], SST: ["sst-forebyg-vuggedoed-2023"], HPB: T, "1177": ["se-1177-plotslig-spadbarnsdod"] },
     note: "Taiwan: no pillows for babies under 1, even ones with a hollow or hole in the middle. For pillows and positioners in the cot, see Bedding." },
