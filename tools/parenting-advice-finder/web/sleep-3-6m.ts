@@ -30,7 +30,7 @@ export const BODIES: Body[] = [
   { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-sleep-3-6m", "hse-back-to-sleep-0-6m", "hse-cot-death"] },
   { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-getting-baby-to-sleep", "aap-safe-sleep"] },
   { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-healthy-sleep", "cps-safe-sleep"] },
-  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-settle-3-6m", "rcn-sleep-2-12m", "rcn-responsive-settling", "rcn-safe-sleep"] },
+  { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-settle-3-6m", "rcn-sleep-2-12m", "rcn-responsive-settling", "rcn-safe-sleep", "rcn-giving-bottle"] },
   { code: "NL", name: "Netherlands Youth Institute (NJi)", country: "Netherlands", refs: ["nji-baby-slapen"] },
   { code: "SST", name: "Danish Health Authority (Sundhedsstyrelsen)", country: "Denmark", refs: ["sst-sunde-boern-2019", "sst-forebyg-vuggedoed-2023"] },
   { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-sueno-bebes", "aep-smsl"] },
@@ -155,8 +155,8 @@ export const POINTS: Point[] = [
     range: { HSE: "3 to 6 months / 0 to 6 months", RCN: "3 to 6 months", AEP: NONE, SPF: NONE, HPB: "4 to 6 months" },
     note: "Santé publique France: a baby doesn't always wake because they are hungry; they may need a cuddle and reassurance." },
   { id: "N3", section: "nightfeeds", safety: true, text: "Don't put your baby to bed with a bottle.",
-    says: { CPS: CPSS, SPF: T },
-    range: { CPS: "4 to 12 months", SPF: NONE },
+    says: { CPS: CPSS, RCN: ["rcn-giving-bottle"], SPF: T, HNZ: NZB },
+    range: { CPS: "4 to 12 months", RCN: "0 to 12 months", SPF: NONE, HNZ: "6 weeks to 6 months" },
     detail: { CPS: "This can lead to choking or tooth decay.", SPF: "It can get your baby used to needing food to fall asleep, and it raises the risk of tooth decay." } },
 
   // Settling to sleep
