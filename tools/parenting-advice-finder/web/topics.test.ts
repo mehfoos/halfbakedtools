@@ -49,7 +49,7 @@ for (const t of TOPICS) {
         assert.match(label!, /^Bodies differ · .+ vs .+$/);
       } else if (n >= 3) assert.match(label!, /^Widely agreed · \d+ independent bodies$/);
       else if (n === 2) assert.equal(label, "Agreed by 2 independent bodies");
-      else assert.ok(p.safety ? /^Only .+ addresses this$/.test(label!) : label === null);
+      else assert.ok(p.safety ? /^Said by .+$/.test(label!) : label === null);
       // One body only and not safety-related: left out, so it must not be in the list at all.
       assert.ok(label !== null, `${p.id}: one body only and not safety-related, so it can't be shown`);
     }

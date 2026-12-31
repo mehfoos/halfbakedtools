@@ -49,7 +49,7 @@ export function helpers<C extends string>(bodies: Body<C>[]) {
     const n = bodiesOf(p.says).length;
     if (n >= 3) return `Widely agreed · ${n} independent bodies`;
     if (n === 2) return "Agreed by 2 independent bodies";
-    if (n === 1 && p.safety) return `Only ${BODY[bodiesOf(p.says)[0]].name} addresses this`;
+    if (n === 1 && p.safety) return `Said by ${plainName(BODY[bodiesOf(p.says)[0]])}`;
     return null;
   };
   return { BODY, bodiesOf, refsOf, labelFor };
