@@ -45,7 +45,7 @@ as its original text; "automated reader only" means a tool summarised the page a
 | Silk: killing, insect pain | Checked on the page; abstract only | FAO manual, section 4; Gibbons 2022, which covers last-stage caterpillars, not pupae | 2026-12-27 |
 | Linen: retting | Checked in the article's text | Akin 2013 | 2026-12-27 |
 | Cotton: irrigation | Checked (p. 63) | Transformers Foundation 2021, p. 63, from ICAC data | 2026-12-27 |
-| Overall comparisons | Fonseca 2023 checked in the article's text; Wiedemann 2020 automated reader only (site down) | Fonseca 2023 (making the fibre: silk 18.66, wool 13.68 kg CO₂e per kg; flax and jute lowest; only plant and animal fibres have a figure at that stage, so the page now says so. Over a whole life, polyester is highest of the three it compares, at 40.28 per kg, against cotton 31 and wool 30.94); Wiedemann 2020 (paid for by Australian Wool Innovation) | 2026-12-27 |
+| Overall comparisons | Checked in the articles' text | Fonseca 2023 (making the fibre: silk 18.66, wool 13.68 kg CO₂e per kg; flax and jute lowest; only plant and animal fibres have a figure at that stage, so the page now says so. Over a whole life, polyester is highest of the three it compares, at 40.28 per kg, against cotton 31 and wool 30.94); Wiedemann 2020 (lifetime wears "the most influential factor"; funded by Australian Wool Innovation) | 2026-12-31 |
 | Ranking rule, address, gaps | Tested | `web/*.test.ts` | 2026-12-27 |
 
 Not used because the sources conflict or fall short: a Scottish school table of warmth and breathability (its page is gone), a De Gruyter table (melting point in the wrong unit) and vendor pages.

@@ -5,9 +5,9 @@ Someone says what matters to them and gets nine fibres in order of fit, with rea
 ## Status and next steps
 
 - **Status:** live since 27 December 2026, as an early version.
-- **Owner's copies:** 49 of 51 filed on 27 December 2026. Wiedemann 2020 is still to save: Springer was down. The 1948 US Army report is still to save: its site was down for
-  maintenance. Sülar 2019 is filed without a checksum, so it stays `pending`.
-- **To re-read page by page:** the same army report, and the sources `VERIFICATION.md` marks "automated reader only". Muthu 2012
+- **Owner's copies:** 50 of 51 filed. The 1948 US Army report is still to save: its site was still down for
+  maintenance on 31 December 2026. Sülar 2019 is filed without a checksum, so it stays `pending`.
+- **To re-read page by page:** the same army report. Muthu 2012
   has only been read as an abstract; the full paper has its order of all the fibres.
 - **Gaps worth filling if a good source turns up:** odour for linen, silk, lyocell and acrylic; fire
   for lyocell; breaking down for silk; warmth for silk; weight for lyocell; acrylic on sensitive skin.
