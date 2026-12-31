@@ -148,7 +148,7 @@ export const POINTS: Point[] = [
   { id: "B4", section: "bottle", text: "Never force your baby to finish a bottle: following their signs helps avoid overfeeding.",
     says: { NHS: ["nhs-bottle-on-demand"], HSE: ["hse-give-bottle"], AAP: ["aap-how-often-how-much"], RCN: ["rcn-giving-bottle"], SST: T, NZFH: T, "1177": ["se-1177-flaskmatning"], UY: T },
     note: "The American Academy of Pediatrics: bottle-fed babies may overfeed more easily, so it's better to offer less. 1177: healthy babies can regulate how much they want from early on." },
-  { id: "B5", section: "bottle", text: "Let you, your partner and a few close carers do most bottle feeds.",
+  { id: "B5", section: "bottle", text: "Keep most bottle feeds to you, your partner and a few close carers.",
     says: { HSE: ["hse-give-bottle"], SST: T },
     note: "Germany's National Centre for Early Prevention puts it differently: all close carers, such as parents and grandparents, can bottle feed, and babies can form close bonds with more than one or two people." },
 

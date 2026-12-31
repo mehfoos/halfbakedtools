@@ -80,7 +80,7 @@ export const POINTS: Point[] = [
       UNICEF: "Between 12 and 15 hours.",
       WHO: "12 to 16 hours of good quality sleep, including naps.",
     } },
-  { id: "W2", section: "normal", text: "How much babies sleep varies a lot from baby to baby; do not compare.",
+  { id: "W2", section: "normal", text: "How much babies sleep varies a lot from baby to baby.",
     says: { NHS: NHSS, CPS: CPSS, RCN: R212, NL: T, SST: SSTB, SPF: T, NZFH: T, "1177": SE },
     range: { NHS: NONE, CPS: "4 to 12 months", RCN: "2 to 12 months", NL: NONE, SST: NONE, SPF: NONE, NZFH: NONE, "1177": "under 1 year" },
     note: "Raising Children Network gives a guide: a baby who is wakeful and contented is probably getting enough sleep; a baby who is wakeful and grizzly might need more.",
