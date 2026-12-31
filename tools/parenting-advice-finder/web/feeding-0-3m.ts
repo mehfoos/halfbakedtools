@@ -60,7 +60,7 @@ export const POINTS: Point[] = [
     says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], RCN: ["rcn-bf-how-often", "rcn-baby-cues"], SST: T, AEP: T, SPF: ["spf-alimentation-0-4m"], NZFH: T, HPB: HPB_BF, "1177": ["se-1177-flaskmatning"], HNZ: ["healthnz-starting-bf"], TWN: T },
     note: "Each body lists slightly different signs. 1177 shows them in stages: first stirring, opening the mouth and rooting, then hands to the mouth and small sounds, and crying last." },
   { id: "F3", section: "when", text: "Crying is a late sign of hunger: try to feed before your baby cries, as a crying baby is harder to feed.",
-    says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], RCN: ["rcn-bf-how-often"], AEP: T, SPF: ["spf-alimentation-0-4m"], HNZ: ["healthnz-starting-bf"], TWN: T, UY: T },
+    says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], RCN: ["rcn-bf-how-often"], AEP: T, SPF: ["spf-alimentation-0-4m"], "1177": ["se-1177-flaskmatning"], HNZ: ["healthnz-starting-bf"], TWN: T, UY: T },
     note: "NHS (bottle feeding): if your baby is upset, a cuddle and some skin-to-skin contact before the feed may help." },
   { id: "F4", section: "when", text: "Not every cry or suck means hunger: your baby may want a cuddle, comfort or a nappy change.",
     says: { NHS: ["nhs-bottle-on-demand"], HSE: ["hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], SST: T, AEP: T, "1177": ["se-1177-flaskmatning"], HNZ: ["healthnz-he7012"] },
@@ -130,22 +130,23 @@ export const POINTS: Point[] = [
 
   // Bottle feeding
   { id: "B1", section: "bottle", text: "Hold your baby close for bottle feeds.",
-    says: { HSE: ["hse-give-bottle"], RCN: ["rcn-giving-bottle"], SST: T, NZFH: T, "1177": ["se-1177-flaskmatning", "se-1177-hicka"] },
-    detail: { HSE: "Always hold your baby in your arms; for paced feeding, sit them upright in your lap.", RCN: "In a semi-upright or upright position.", NZFH: "In a slightly upright position, so you can look at each other." } },
+    says: { HSE: ["hse-give-bottle"], RCN: ["rcn-giving-bottle"], SST: T, NZFH: T, "1177": ["se-1177-flaskmatning", "se-1177-hicka"], UY: T },
+    detail: { HSE: "Always hold your baby in your arms; for paced feeding, sit them upright in your lap.", RCN: "In a semi-upright or upright position.", NZFH: "In a slightly upright position, so you can look at each other.", UY: "Upright, half sitting, not lying down." } },
   { id: "B2", section: "bottle", text: "Tilt the bottle so the teat stays full of milk, to cut down swallowed air.",
     says: { HSE: ["hse-winding"], RCN: ["rcn-giving-bottle"], SST: T, NZFH: T, "1177": ["se-1177-flaskmatning"] },
     note: "For paced feeding, NHS and Ireland's Health Service Executive say keep the bottle nearly horizontal (see the next point)." },
   { id: "B3", section: "bottle", text: "Let your baby set the pace of a bottle feed, with pauses to rest.",
-    says: { NHS: ["nhs-bottle-on-demand"], HSE: ["hse-give-bottle"], RCN: ["rcn-giving-bottle"], SST: T, "1177": ["se-1177-flaskmatning"] },
+    says: { NHS: ["nhs-bottle-on-demand"], HSE: ["hse-give-bottle"], RCN: ["rcn-giving-bottle"], SST: T, "1177": ["se-1177-flaskmatning"], UY: T },
     detail: {
       NHS: "Paced feeding: touch the teat to your baby's top lip and let them draw it into their mouth; keep the bottle almost horizontal; watch for signs they need a break.",
       HSE: "Paced feeding: sit your baby upright and hold the bottle horizontal; when your baby pauses, tilt the bottle down or take the teat out.",
       SST: "Pause when your baby gets restless or lets go of the bottle.",
       "1177": "Hold the bottle still and let your baby decide the pace; take breaks if your baby needs them.",
+      UY: "Respect your baby's own pace of drinking, with short pauses.",
     },
     note: "Raising Children Network suggests paced feeding mainly for babies who are usually breastfed, with help from a child and family health nurse or lactation consultant." },
   { id: "B4", section: "bottle", text: "Never force your baby to finish a bottle: following their signs helps avoid overfeeding.",
-    says: { NHS: ["nhs-bottle-on-demand"], HSE: ["hse-give-bottle"], AAP: ["aap-how-often-how-much"], RCN: ["rcn-giving-bottle"], SST: T, NZFH: T, "1177": ["se-1177-flaskmatning"] },
+    says: { NHS: ["nhs-bottle-on-demand"], HSE: ["hse-give-bottle"], AAP: ["aap-how-often-how-much"], RCN: ["rcn-giving-bottle"], SST: T, NZFH: T, "1177": ["se-1177-flaskmatning"], UY: T },
     note: "The American Academy of Pediatrics: bottle-fed babies may overfeed more easily, so it's better to offer less. 1177: healthy babies can regulate how much they want from early on." },
   { id: "B5", section: "bottle", text: "Let you, your partner and a few close carers do most bottle feeds.",
     says: { HSE: ["hse-give-bottle"], SST: T },
@@ -153,7 +154,7 @@ export const POINTS: Point[] = [
 
   // Closeness during feeds
   { id: "C1", section: "closeness", text: "Make feeds a time of closeness: hold your baby close, look at them, and talk or sing to them.",
-    says: { HSE: ["hse-give-bottle"], RCN: ["rcn-giving-bottle"], SST: T, SPF: ["spf-alimentation-0-4m"], NZFH: T, "1177": ["se-1177-flaskmatning"], BR: T },
+    says: { HSE: ["hse-give-bottle"], RCN: ["rcn-giving-bottle"], SST: T, SPF: ["spf-alimentation-0-4m"], NZFH: T, "1177": ["se-1177-flaskmatning"], BR: T, UY: T },
     alsoIn: ["bonding"] },
   { id: "C2", section: "closeness", text: "Skin-to-skin contact during feeds, bottle feeds too, can help.",
     says: { HSE: ["hse-give-bottle"], SST: T, NZFH: T, "1177": ["se-1177-flaskmatning"] },
@@ -186,7 +187,7 @@ export const POINTS: Point[] = [
 
   // Safety when feeding
   { id: "X1", section: "safety", safety: true, text: "Never prop a bottle or leave your baby to feed alone: they could choke.",
-    says: { HSE: ["hse-give-bottle"], RCN: ["rcn-giving-bottle"], NZFH: T, "1177": ["se-1177-flaskmatning"] },
+    says: { HSE: ["hse-give-bottle"], RCN: ["rcn-giving-bottle"], NZFH: T, "1177": ["se-1177-flaskmatning"], UY: T },
     alsoIn: ["safety"] },
   { id: "X2", section: "safety", safety: true, text: "Don't put your baby to bed with a bottle.",
     says: { RCN: ["rcn-giving-bottle"], SPF: ["spf-sommeil-bebe"] },

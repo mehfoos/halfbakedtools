@@ -34,19 +34,19 @@ export type Body = BodyOf<BodyCode>;
 // Not counted at this age (limited to a younger age, or silent on crying at 3–6 months): AEP, HPB, UY, WHO.
 export const BODIES: Body[] = [
   { code: "NHS", name: "NHS", country: "UK", refs: ["nhs-soothing-crying-baby", "nhs-understanding-your-baby"] },
-  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-colic", "hse-why-babies-cry"] },
+  { code: "HSE", name: "Health Service Executive", country: "Ireland", refs: ["hse-colic", "hse-why-babies-cry", "hse-attachment-bonding"] },
   { code: "AAP", name: "American Academy of Pediatrics", country: "US", refs: ["aap-colic-relief", "aap-calming-fussy-baby", "aap-self-soothing", "aap-emotional-social-4-7m"] },
   { code: "CPS", name: "Canadian Paediatric Society", country: "Canada", refs: ["cps-colic-crying"] },
   { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-crying-babies", "rcn-bonding-3-12m", "rcn-baby-behaviour-3-12m"] },
   { code: "NL", name: "Thuisarts and the Netherlands Youth Institute (NJi)", country: "Netherlands", refs: ["thuisarts-baby-huilt", "nji-baby-huilen"] },
   { code: "SST", name: "Danish Health Authority (Sundhedsstyrelsen)", country: "Denmark", refs: ["sst-sunde-boern-2019"] },
-  { code: "SPF", name: "Santé publique France", country: "France", refs: ["spf-pleurs-de-bebe"] },
+  { code: "SPF", name: "Santé publique France", country: "France", refs: ["spf-pleurs-de-bebe", "spf-lien-attachement"] },
   { code: "NZFH", name: "National Centre for Early Prevention", country: "Germany", refs: ["nzfh-schreibabys", "nzfh-baby-schreit-viel"] },
   { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-spadbarnskolik", "se-1177-nar-sma-barn-skriker"] },
   { code: "HNZ", name: "Health New Zealand (Te Whatu Ora)", country: "New Zealand", refs: ["healthnz-power-to-protect", "healthnz-he7012"] },
   { code: "BR", name: "Ministry of Health (Ministério da Saúde)", country: "Brazil", refs: ["br-caderneta-crianca-7ed"] },
   { code: "TWN", name: "Health Promotion Administration", country: "Taiwan", refs: ["hpa-child-health-handbook-2026"] },
-  { code: "UNICEF", name: "UNICEF", country: "International", refs: ["unicef-why-babies-cry"] },
+  { code: "UNICEF", name: "UNICEF", country: "International", refs: ["unicef-why-babies-cry", "unicef-attachment"] },
 ];
 
 export const { BODY, bodiesOf, refsOf, labelFor } = helpers(BODIES);
@@ -164,9 +164,9 @@ export const POINTS: Point[] = [
     },
     note: "Danish Health Authority, National Centre for Early Prevention and 1177 tie waiting a moment, or helping in steps, to the baby getting older. The bodies that say to go at once give no age. All of these bodies also give ways to comfort a crying baby. How soon to go to a baby who is crying at sleep time or in the night is covered under sleep." },
   { id: "N9", section: "normal", text: "Picking up or comforting your baby won't spoil them.",
-    says: { HSE: ["hse-colic"], CPS: ["cps-colic-crying"] },
-    range: { HSE: "no age given; colic page", CPS: "no age given" },
-    note: "Health Service Executive says this of a baby with colic. More bodies say the same on their pages about bonding: see Closeness and bonding.",
+    says: { HSE: ["hse-colic", "hse-attachment-bonding"], CPS: ["cps-colic-crying"], SPF: ["spf-lien-attachement"], UNICEF: ["unicef-attachment"] },
+    range: { HSE: "no age given", CPS: "no age given", SPF: "the first year", UNICEF: "no age given" },
+    note: "Health Service Executive says this of a baby with colic, and in general on its page about bonding.",
     carriedFrom: { band: "0-3m", topic: "crying", id: "N9" } },
   { id: "N10", section: "normal", text: "Your baby isn't crying to annoy you or to be naughty.",
     says: { NHS: ["nhs-understanding-your-baby"], SST: ["sst-sunde-boern-2019"], SPF: ["spf-pleurs-de-bebe"], NZFH: ["nzfh-baby-schreit-viel"], "1177": ["se-1177-nar-sma-barn-skriker"], HNZ: ["healthnz-power-to-protect"] },
@@ -413,6 +413,7 @@ export const FRESHNESS_FLAGS: { ref: string; body: BodyCode; flag: string }[] = 
   { ref: "nzfh-schreibabys", body: "NZFH", flag: "no date shown" },
   { ref: "nzfh-baby-schreit-viel", body: "NZFH", flag: "no date shown" },
   { ref: "unicef-why-babies-cry", body: "UNICEF", flag: "no date shown" },
+  { ref: "unicef-attachment", body: "UNICEF", flag: "no date shown" },
 ];
 
 // References this module cites that references.json doesn't hold yet: none since the 3–6 months page was built
