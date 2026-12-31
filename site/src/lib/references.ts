@@ -53,6 +53,8 @@ export function archiveLinks(s: Source): ArchiveLink[] {
   });
 }
 
+const noStop = (text: string) => text.replace(/\.$/, "");
+
 /** One reference-list entry as HTML (the reference files are our own and may contain <i>). */
 export function entryHtml(s: Source): string {
   const title = s.style === "italic" ? `<i>${esc(s.title)}</i>,` : `“${esc(s.title)},”`;
@@ -72,7 +74,7 @@ export function entryHtml(s: Source): string {
   const meta = [
     s.accessed ? "" : `<span class="muted">Access date not recorded.</span>`,
     copies.length ? copies.join(". ") + "." : "",
-    `<span class="muted">Used for: ${esc(s.usedFor)}. ${esc(s.licence)}.</span>`,
+    `<span class="muted">Used for: ${esc(noStop(s.usedFor))}. Licence: ${esc(noStop(s.licence))}.</span>`,
   ].filter(Boolean).join(" ");
   return `${esc(s.pre)} ${title} ${s.post}${accessed} [Online]. Available: <a href="${esc(s.url)}">${esc(s.url)}</a>`
     + `<span class="ref-meta">${meta}</span>`;
