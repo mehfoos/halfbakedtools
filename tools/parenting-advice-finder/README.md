@@ -7,8 +7,22 @@ thresholds, medicines, remedies) is never restated, only linked to the bodies' o
 
 First topic: crying, 0 to 3 months.
 
-## Status and next (26 Dec 2026)
+## Status and next (31 Dec 2026)
 
+- **Fixes from the birth to 2 years review (31 Dec 2026; branch `parenting-0-2y-fixes`, waiting for the owner's yes on
+  the preview):** the owner chose "Fix all, with the reference wording" on the card for the review
+  (https://claude.ai/artifact/5iD25BpPMpbxgpepnJ7LSY). Room sharing and breastfeeding at 0 to 3 months cite Health New
+  Zealand's book; three merged claims are split; four weak ticks are off; undated pages count the same way in
+  neighbouring ages; lists and "Bodies differ" labels show names or countries, not codes; an age limit comes first in a
+  point ("For 2-year-olds: ..."). What changed and what was left as it is, with reasons: `DECISIONS.md`, 31 Dec 2026.
+  - **Hand edits to generated modules:** `web/*-6-12m.ts` (crying, sleep, play, feeding), `web/feeding-3-6m.ts`,
+    `web/play-1-3y.ts`, `web/behaviour-1-3y.ts` and `web/toilet-1-3y.ts` were edited here, not in their build scripts
+    in the project files. Port the 31 Dec 2026 changes to a script before running it again.
+  - **Open, the owner's call:** the label "Only X addresses this" (it can only mean the pages read here); the full
+    reference list on every page; one-year-olds on the 1 to 3 years page; whether the American Academy of Pediatrics'
+    2026 screens guidance changes its ticks (a person has to read it); more home safety from birth to 2 and teeth
+    before age 3.
+  - **Not done, small:** very long notes, and long age ranges in "Said by".
 - **Offline copy (26 Dec 2026, owner's ask):** the whole tool as one HTML file, linked in the footer. `"offline": true` in
   `tool.json`; made from the built pages by `site/src/lib/offline-copy.mjs`, so new pages are included by themselves.
   Checked in headless Chrome from disk only; not in Safari, Firefox or on real phones.
