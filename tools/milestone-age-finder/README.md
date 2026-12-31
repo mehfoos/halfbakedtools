@@ -6,8 +6,17 @@ when to speak to a professional. It collates what bodies have published and adds
 averaged or merged, and the milestone pages ask nothing about a child. The Height and weight page does: it places a
 child's height, weight, body mass index and head size in published growth references.
 
-## Status and next (26 Dec 2026)
+## Status and next (31 Dec 2026)
 
+- **Fixes from the review of birth to 2 (31 Dec 2026, owner chose "Fix all six", then "Second check first, then
+  live"): live.** M1: HSE's general line (losing a skill) on its birth-to-2 rows, CDC's line completed. M2: each band's box
+  keeps the lines for younger ages in a closed list (`seekEarlier`). M3: corrected age in "Read first". M4: new area
+  "Seeing and hearing" with two topics, 15 rows. G1: under 2 the page takes a date of birth only (`TYPED_FROM`), and
+  date of birth is the first choice. G2: a note for the first 3 weeks. Next: save the 6 new pages (`"pending": true` in
+  `references.json`) through the owner's Chrome. The 15 rows were checked by a separate reader: no wrong age, missed
+  lines added (`VERIFICATION.md`). Left for the owner: UNICEF's seek-advice lines on eyes and sounds (6 Dec rule);
+  cooing, reaching, hands to the mouth; Singapore's line on lost language skills; the report's smaller
+  points (its link is in the project's notes).
 - **Offline copy (26 Dec 2026, owner's ask):** the whole tool as one HTML file, linked in the footer. `"offline": true` in
   `tool.json`; made from the built pages by `site/src/lib/offline-copy.mjs`, so new pages are included by themselves.
   Checked in headless Chrome from disk only; not in Safari, Firefox or on real phones.

@@ -10,7 +10,7 @@ const ids = references.sources.map((s) => s.id);
 const rows = SECTIONS.flatMap((s) => s.rows.map((r) => ({ s: s.id, r })));
 
 test("each milestone has an area, rows, an introduction and a list of bodies with no age", () => {
-  assert.deepEqual(SECTIONS.map((s) => s.id), ["head", "rolling", "sitting", "crawling", "standing", "walking", "babbling", "name", "waving", "pointing", "words", "instructions", "two-words", "smile", "strangers", "hand-to-hand", "pincer", "scribble", "hidden", "first-tooth-in"]);
+  assert.deepEqual(SECTIONS.map((s) => s.id), ["head", "rolling", "sitting", "crawling", "standing", "walking", "babbling", "name", "waving", "pointing", "words", "instructions", "two-words", "smile", "strangers", "hand-to-hand", "pincer", "scribble", "hidden", "eyes-follow", "sounds", "first-tooth-in"]);
   for (const s of SECTIONS) assert.ok(s.area in AREAS, `${s.id}: unknown area`);
   for (const s of SECTIONS) {
     assert.ok(s.rows.length > 0, `${s.id}: no rows`);
@@ -48,7 +48,7 @@ test("every age drawn on the scale lies between birth and the end of the scale",
 test("every number drawn on the scale is in the row's own text, so the drawing adds nothing", () => {
   const said = (text: string, m: number) => new RegExp(`(^|[^0-9.])${String(m).replace(".", "\\.")}(\\.0)?([^0-9.]|\\.?$|\\. )`).test(text);
   // Ages the text gives in words.
-  const WORDS: Record<string, number[]> = { "Around the first birthday": [12], "1 year; 18 months": [12], "1 year": [12], "2 years": [24], "By 2 years": [24], "1 year; 18 months; 2 years": [12, 24], "Around 2 years": [24], "Around 1 year; about 15 months": [12], "9 months; 1 year": [12], "9 months; 1 year; 18 months": [12], "8 to 10 months; 1 year": [12] };
+  const WORDS: Record<string, number[]> = { "Around the first birthday": [12], "1 year; 18 months": [12], "1 year": [12], "2 years": [24], "By 2 years": [24], "1 year; 18 months; 2 years": [12, 24], "Around 2 years": [24], "Around 1 year; about 15 months": [12], "9 months; 1 year": [12], "9 months; 1 year; 18 months": [12], "8 to 10 months; 1 year": [12], "Birth to 3 months; 4 to 7 months": [0], "Newborn; birth to 3 months": [0], "After birth; 2 to 3 months": [0], "From birth; about 3 months": [0] };
   for (const { s, r } of rows) {
     const where = `${s}: ${r.body}`;
     const text = `${r.age} ${r.what}`;
@@ -107,6 +107,26 @@ test("every row with an age is in at least one band, and every other row is list
   for (const { s, r } of rows) assert.ok(placed.has(r) !== none.has(r), `${s}: ${r.body} must be in a band or in the no-single-age list, not both`);
   const seekCount = views.reduce((n, v) => n + v.seek.length, 0);
   assert.ok(seekCount >= rows.filter(({ r }) => r.seekAt).length);
+});
+
+test("each band keeps the seek-advice lines for younger ages, apart from its own", () => {
+  for (const v of byAge()) {
+    const own = new Set(v.seek.map((x) => x.row));
+    for (const { row } of v.seekEarlier) {
+      assert.ok(!own.has(row), `${v.band.id}, ${row.body}: listed twice`);
+      assert.ok(row.seekAt!.some((m) => m < v.band.from), `${v.band.id}, ${row.body}: no age before this band`);
+    }
+    // Nothing drops out: every line with an age up to the end of the band is in one of the two lists.
+    for (const { r } of rows) if (r.seekAt?.some((m) => m < v.band.to)) assert.ok(own.has(r) || v.seekEarlier.some((x) => x.row === r), `${v.band.id}, ${r.body}`);
+  }
+});
+
+test("HSE's and CDC's general lines name losing a skill, and birth to 2 shows both", async () => {
+  const { GENERAL, generalLines } = await import("./milestones.ts");
+  assert.match(GENERAL.hse.text, /loses skills/);
+  assert.match(GENERAL.cdc.text, /has lost skills/);
+  const shown = generalLines(rows.map(({ r }) => r)).map((l) => l.id);
+  assert.ok(shown.includes("hse") && shown.includes("cdc"));
 });
 
 test("general seek-advice lines are kept once, apart from the rows", async () => {

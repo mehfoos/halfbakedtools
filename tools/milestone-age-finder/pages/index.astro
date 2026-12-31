@@ -16,6 +16,15 @@ const methods = `${base}tools/milestone-age-finder/methods/`;
 const home = `${base}tools/milestone-age-finder/by-milestone/`;
 const views = byAge();
 const none = undated();
+/** A line a body gives for several milestones at once (Singapore's) is listed once, with their names. */
+const merged = (list: (typeof views)[number]["seekEarlier"]) => {
+  const out = new Map<string, { names: string[]; body: string; seek: string }>();
+  for (const { section, row } of list) {
+    const key = `${row.body}|${row.seek}`, l = out.get(key);
+    if (l) l.names.push(section.short); else out.set(key, { names: [section.short], body: row.body, seek: row.seek! });
+  }
+  return [...out.values()];
+};
 ---
 <ToolLayout slug="milestone-age-finder" page="index">
   <div class="ms-page">
@@ -25,7 +34,7 @@ const none = undated();
   <details class="read-first sans">
     <summary>Read first: these ages are not a checklist</summary>
     <div class="details-body">
-    <p class="notice">This is not a checklist. Bodies publish different kinds of age, so a skill listed in a band is not one that every child, or most children, will have by then; read the label beside each age. CDC says its own milestones are not developmental guidelines or standards and should not be used as screening or diagnostic tools <Fragment set:html={cite("cdc-checklists-key-points")} />. This page adds no advice of its own and is not medical advice. Several bodies say that if you are worried about your child's development you should speak to your health visitor, nurse or doctor, whatever the child's age.</p>
+    <p class="notice">This is not a checklist. Bodies publish different kinds of age, so a skill listed in a band is not one that every child, or most children, will have by then; read the label beside each age. The Canadian Paediatric Society says milestones for a baby born early go by corrected age, counted from the due date <Fragment set:html={cite("cps-childs-development")} />. CDC says its own milestones are not developmental guidelines or standards and should not be used as screening or diagnostic tools <Fragment set:html={cite("cdc-checklists-key-points")} />. This page adds no advice of its own and is not medical advice. Several bodies say that if you are worried about your child's development you should speak to your health visitor, nurse or doctor, whatever the child's age.</p>
     <Caveat kind="alpha">Early version: {SECTIONS.length} milestones from birth to 2 years, from the same rows as the Milestones page. A body whose age is a range is listed in every band the range touches, so the same row can appear more than once. See <a href={methods}>Methods and sources</a>.</Caveat>
     <Caveat kind="translated">Bodies that publish in Danish, Dutch, French, German, Spanish or Swedish are given here in this site's own English. Every row is this site's short description of what the body says, not the body's own sentence; the body's page is in the reference list.</Caveat>
     </div>
@@ -62,6 +71,14 @@ const none = undated();
           <ul>
             {v.seek.map(({ section, row }) => <li><b>{section.short}, {row.body}:</b> {row.seek}</li>)}
           </ul>
+          {v.seekEarlier.length > 0 && (
+            <details class="earlier">
+              <summary>Lines for younger ages, if still not done ({merged(v.seekEarlier).length})</summary>
+              <ul>
+                {merged(v.seekEarlier).map((l) => <li><b>{l.names.join(", ")}, {l.body}:</b> {l.seek}</li>)}
+              </ul>
+            </details>
+          )}
         </div>
       )}
       {v.groups.map((g) => (
@@ -127,6 +144,8 @@ const none = undated();
   .seekbox { margin: 8px 0 4px; padding: 8px 12px; border-left: 3px solid var(--warn); background: var(--beige); font-size: 0.9rem; }
   .seekbox p { margin: 0 0 4px; }
   .seekbox ul { margin: 0; padding-left: 18px; }
+  .seekbox details.earlier { margin: 8px 0 2px; background: none; }
+  .seekbox details.earlier ul { padding: 8px 0 4px 18px; }
   .mrows { list-style: none; padding: 0; margin: 0; }
   .foot { color: var(--muted); margin-top: 8px; }
   .about-line { margin-top: 20px; color: var(--muted); }
