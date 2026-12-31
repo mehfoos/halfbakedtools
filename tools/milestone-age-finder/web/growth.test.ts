@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { REFS, ageFromYearsMonths, ageFromDates, pickRow, place, rowLines, lmsZ, lmsValue, normalCdf, curves, farOff, lineLabel, monthsLabel, readNumber, withWho, bmiOf, middleLine, nearStep } from "./growth.ts";
+import { REFS, ageFromYearsMonths, ageFromDates, pickRow, place, rowLines, lmsZ, lmsValue, normalCdf, curves, farOff, lineLabel, monthsLabel, ageLabel, TYPED_FROM, readNumber, withWho, bmiOf, middleLine, nearStep } from "./growth.ts";
 import type { GrowthData, RefId, Sex, Measure, Segment } from "./growth.ts";
 
 const data = JSON.parse(readFileSync(new URL("../data/growth.json", import.meta.url), "utf8")) as GrowthData;
@@ -112,6 +112,23 @@ test("ages", () => {
   assert.equal(monthsLabel(30), "2 years 6 months");
   assert.equal(readNumber(" 12,5 "), 12.5);
   for (const s of ["", "0", "-3", "1e3", "abc"]) assert.equal(readNumber(s), null);
+});
+
+test("a typed age under 2 years is not used: how far off it would be, and the words for a baby's age", () => {
+  // The case in Methods: WHO's median boy on day 60, the last day of the month typed as "1 month" (day 30).
+  const w = (days: number) => pickRow(data.refs.who.boys.weight, { days, months: 1, years: 0 })!;
+  assert.equal(at(0, 1).days, 30);
+  assert.equal(Math.round(place(w(30), middleLine(rowLines(w(60)))!.value).pct!), 95);
+  // Just after 2 the same slip is worth up to 11 points for height, and less after.
+  const off = (m: number) => Math.max(...(["boys", "girls"] as Sex[]).map((s) => {
+    const h = (days: number) => pickRow(data.refs.who[s].height, { days, months: m, years: 2 })!;
+    return place(h(Math.max(at(0, 0).days + Math.round(m * 30.4375), 731)), middleLine(rowLines(h(Math.round((m + 1) * 30.4375) - 1)))!.value).pct! - 50;
+  }));
+  assert.equal(Math.round(off(24)), 11);
+  assert.ok(off(36) < off(24));
+  assert.equal(TYPED_FROM, 24);
+  assert.deepEqual([0, 1, 21, 90].map((days) => ageLabel({ days, months: Math.floor(days / 30.5), years: 0 })), ["birth", "1 day", "21 days", "90 days"]);
+  assert.equal(ageLabel({ days: 120, months: 3, years: 0 }), "3 months");
 });
 
 test("curves hold only published rows, in order", () => {

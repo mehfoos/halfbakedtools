@@ -105,6 +105,16 @@ export function monthsLabel(months: number): string {
   return plural(y, "year") + (m ? ` ${plural(m, "month")}` : "");
 }
 
+/** A child's own age in words: in days for the first 3 months, where a few days change the result. */
+export const ageLabel = (age: Age): string => (age.days > 0 && age.days < 91 ? plural(age.days, "day") : monthsLabel(age.months));
+
+/** An age typed as years and months doesn't say where in the month the child is. Under this many months that changes a
+ *  percentile too much (a 7 week old typed as "1 month" is compared with babies of 30 days), so the page asks for dates. */
+export const TYPED_FROM = 24;
+
+/** The last day on which most babies are still regaining their birth weight, by the NHS's "by 3 weeks". */
+export const REGAIN_DAYS = 21;
+
 /** A published age in months that may not be whole: Japan's tables go up by a quarter of a month in the first year. */
 export const pointLabel = (m: number): string =>
   Number.isInteger(m) ? monthsLabel(m) : m > 3 && m % 0.25 === 0 ? `${m} months` : `${Math.round(m * DAYS_PER_MONTH)} days`;
@@ -120,7 +130,7 @@ export function pickRow(segments: Segment[] | undefined, age: Age): Pick | null 
     if (seg.age === "day") {
       // WHO's table changes from lying to standing at day 731; a 2nd birthday can fall on day 730.
       want = age.months >= 24 ? Math.max(age.days, 731) : age.days;
-      label = age.days === 0 ? "at birth" : age.days < 91 ? plural(age.days, "day") : monthsLabel(age.months);
+      label = age.days === 0 ? "at birth" : ageLabel(age);
     } else if (seg.age === "month") {
       // WHO's monthly table starts at 61 months, the day after its daily table ends.
       want = age.months === seg.ages[0] - 1 && age.days > 1856 && seg.ages[0] === 61 ? 61 : age.months;

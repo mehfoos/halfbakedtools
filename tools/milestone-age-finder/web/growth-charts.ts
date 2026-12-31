@@ -1,6 +1,6 @@
 // Drawing for the Height and weight page (with body mass index and head size): returns SVG and table markup, no page access. Linear scales, nothing clipped
 // (an axis grows to hold the child's measurement), and every mark is also named in words, never by colour alone.
-import { REFS, TITLES, curves, middleLine, lineLabel, monthsLabel, pointLabel, pickRow, place, rowLines } from "./growth.ts";
+import { REFS, TITLES, ageLabel, curves, middleLine, lineLabel, monthsLabel, pointLabel, pickRow, place, rowLines } from "./growth.ts";
 import type { Age, GrowthData, Measure, RefId, Sex } from "./growth.ts";
 
 const BLUE = "#257de0", BAND = "#d3e5fa", BAND_IN = "#a6cbf4", CHILD = "#b8410a", INK = "#111", MUTED = "#555", GRID = "#e4e1cc";
@@ -49,7 +49,7 @@ export function stripSvg(d: GrowthData, o: Opts): string {
     g += rows.map((_, i) => `<line x1="${f(cx)}" x2="${f(cx)}" y1="${top + i * RH + 22}" y2="${top + i * RH + 44}" stroke="${CHILD}" stroke-width="2.5"/><path d="M${f(cx)} ${top + i * RH + 28}l5 5-5 5-5-5z" fill="${CHILD}" stroke="#fff"/>`).join("");
     g += `<text x="${f(tx)}" y="16" text-anchor="middle" font-weight="700" fill="${CHILD}">◆ Your child: ${show(value, units, measure)} ${unitName(units, measure)}</text>`;
   }
-  const what = `${TITLES[measure]} of ${sex} at ${monthsLabel(age.months)} in ${rows.length} references`;
+  const what = `${TITLES[measure]} of ${sex} at ${ageLabel(age)} in ${rows.length} references`;
   return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${what}. The table below gives the same figures." font-family="var(--sans)" font-size="14">${g}</svg>`;
 }
 const meanWords = (diff: number, u: Units, k: Measure) => {

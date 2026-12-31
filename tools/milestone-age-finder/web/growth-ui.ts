@@ -1,6 +1,6 @@
 // The Height and weight page: reads the form, draws the results. Everything stays in this page's memory: nothing is
 // sent, stored or put in the address, because it is about a child.
-import { CM_PER_IN, KG_PER_LB, MEASURES, REFS, TITLES, ageFromDates, bmiOf, ageFromYearsMonths, farOff, lineLabel, monthsLabel, pickRow, place, pointLabel, readNumber, rowLines, withWho, nearStep } from "./growth.ts";
+import { CM_PER_IN, KG_PER_LB, MEASURES, REFS, REGAIN_DAYS, TITLES, TYPED_FROM, ageFromDates, ageLabel, bmiOf, ageFromYearsMonths, farOff, lineLabel, monthsLabel, pickRow, place, pointLabel, readNumber, rowLines, withWho, nearStep } from "./growth.ts";
 import type { Age, GrowthData, Measure, RefId, Sex } from "./growth.ts";
 import { chartPoints, chartTable, compareTable, growthSvg, placeWords, show, stepNote, stripSvg, unitName, windowFor } from "./growth-charts.ts";
 import type { Units, WindowId } from "./growth-charts.ts";
@@ -48,6 +48,7 @@ export async function start(dataUrl: string) {
     const y = input("g-years").value.trim(), mo = input("g-months").value.trim();
     if (!y && !mo) return { age: null, error: "", empty: true };
     const age = ageFromYearsMonths(Number(y || 0), Number(mo || 0));
+    if (age && age.months < TYPED_FROM) return { age: null, error: "Under 2 years a few days or weeks change the result, so choose Date of birth.", empty: false };
     return { age, error: age ? "" : "Age: whole years, and months from 0 to 11.", empty: false };
   };
 
@@ -75,9 +76,10 @@ export async function start(dataUrl: string) {
     if (!ready) for (const k of MEASURES) value[k] = null;
     const some = TYPED.some((k) => value[k] !== null);
     $("g-status").innerHTML = errors.length ? `<span class="g-error">${errors.join(" ")}</span>`
-      : !ready ? `Fill in ${missing} to see the results. Until then the charts show ${sex} at ${monthsLabel(age.months)}, with no child on them.`
-      : !some ? `Showing ${sex} at ${monthsLabel(age.months)}. Add a height, a weight or a head size to place your child.` : "";
+      : !ready ? `Fill in ${missing} to see the results. Until then the charts show ${sex} at ${ageLabel(age)}, with no child on them.`
+      : !some ? `Showing ${sex} at ${ageLabel(age)}. Add a height, a weight or a head size to place your child.` : "";
     $("g-early").hidden = !(ready && age.months < 24);
+    $("g-regain").hidden = !(ready && age.days <= REGAIN_DAYS && value.weight !== null);
     const ref = input("g-ref").value as RefId, info = REFS.find((r) => r.id === ref)!;
 
     $("g-cards").innerHTML = MEASURES.filter((k) => value[k] !== null).map((k) => {
@@ -129,7 +131,7 @@ export async function start(dataUrl: string) {
     // India's own lines, from 5 years, are the only ones named for overweight and obesity: said beside them.
     const own = pickRow(data.refs.india[sex].bmi, age);
     $("g-note-bmi").hidden = !own || Boolean(own.seg.whos);
-    for (const e of document.querySelectorAll(".g-at")) e.textContent = `${sex}, ${monthsLabel(age.months)}`;
+    for (const e of document.querySelectorAll(".g-at")) e.textContent = `${sex}, ${ageLabel(age)}`;
     for (const e of document.querySelectorAll(".g-refname")) e.textContent = `${sex}, ${info.name}`;
     $("g-otherkey").hidden = !input("g-other").checked;
     $("g-otherkey").textContent = `Dashed line: median for ${sex === "boys" ? "girls" : "boys"}.`;

@@ -2183,6 +2183,23 @@
       ]
     },
     {
+      "id": "nhs-baby-weight",
+      "pre": "NHS,",
+      "title": "Your baby's weight and height",
+      "style": "quoted",
+      "post": "nhs.uk (England). Page last reviewed 20 September 2023.",
+      "url": "https://www.nhs.uk/baby/babys-development/height-weight-and-reviews/baby-height-and-weight/",
+      "licence": "Not yet checked",
+      "usedFor": "Added 31 Dec 2026: weight loss in the first days and birth weight by 3 weeks",
+      "accessed": "2026-12-31",
+      "ownerCopy": [
+        {
+          "file": "nhs_baby-height-and-weight.html",
+          "pending": true
+        }
+      ]
+    },
+    {
       "id": "who-standards-worldwide",
       "pre": "M. de Onis, A. Onyango, E. Borghi, A. Siyam, M. Blössner, and C. Lutter,",
       "title": "Worldwide implementation of the WHO Child Growth Standards",

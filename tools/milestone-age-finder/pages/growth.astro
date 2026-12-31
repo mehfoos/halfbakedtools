@@ -34,17 +34,17 @@ const whoMedian = (sex: Sex, months: number) =>
     </fieldset>
     <fieldset class="g-field">
       <legend>Age</legend>
-      <div id="g-age-ym" class="g-inline">
-        <label><input type="number" id="g-years" min="0" max="19" step="1" inputmode="numeric" /> years</label>
+      <div id="g-age-ym" class="g-inline" hidden>
+        <label><input type="number" id="g-years" min="2" max="19" step="1" inputmode="numeric" /> years</label>
         <label><input type="number" id="g-months" min="0" max="11" step="1" inputmode="numeric" /> months</label>
       </div>
-      <div id="g-age-dob" class="g-inline" hidden>
+      <div id="g-age-dob" class="g-inline">
         <label>Born <input type="date" id="g-born" /></label>
         <label>Measured <input type="date" id="g-measured" /></label>
       </div>
       <div class="g-mode small">
-        <label><input type="radio" name="g-agemode" value="ym" checked /> Years and months</label>
-        <label><input type="radio" name="g-agemode" value="dob" /> Date of birth</label>
+        <label><input type="radio" name="g-agemode" value="dob" checked /> Date of birth</label>
+        <label><input type="radio" name="g-agemode" value="ym" /> Years and months (from 2 years)</label>
       </div>
     </fieldset>
     <div class="g-field">
@@ -74,7 +74,8 @@ const whoMedian = (sex: Sex, months: number) =>
   <noscript><p class="notice">This page needs JavaScript to draw the charts.</p></noscript>
 
   <p id="g-status" class="sans g-status" aria-live="polite">Loading the growth tables.</p>
-  <p id="g-early" class="sans" hidden><strong>Born early?</strong> This page doesn't allow for it, so the percentile will look too low. Australia's Pregnancy, Birth and Baby service says such babies are measured against their corrected age until 2 years or until they have caught up <Fragment set:html={cite("pbb-premature-growth")} />. The corrected age is counted from the due date. To do the same here, enter the corrected age, or the due date as the date of birth.</p>
+  <p id="g-early" class="sans" hidden><strong>Born early?</strong> This page doesn't allow for it, so the percentile will look too low. Australia's Pregnancy, Birth and Baby service says such babies are measured against their corrected age until 2 years or until they have caught up <Fragment set:html={cite("pbb-premature-growth")} />. The corrected age is counted from the due date. To do the same here, enter the due date as the date of birth.</p>
+  <p id="g-regain" class="sans" hidden><strong>First 3 weeks.</strong> The NHS says it's normal for babies to lose some weight in the first few days, and that most are at or above their birth weight by 3 weeks. WHO's median weight hardly dips, so a baby's percentile can fall in these weeks. The NHS says a midwife or health visitor will support you if your baby loses a large amount of weight or isn't back at their birth weight by 3 weeks <Fragment set:html={cite("nhs-baby-weight")} />.</p>
   <div id="g-cards" class="g-cards" aria-live="polite"></div>
 
   <details class="read-first sans">
