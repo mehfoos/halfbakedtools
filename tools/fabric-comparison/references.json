@@ -177,14 +177,14 @@
       "title": "Measurement of the thermal transmission of textile fabrics",
       "style": "italic",
       "post": "Textile Series Report no. 39, US Army Office of the Quartermaster General, Jun. 1948.",
-      "url": "https://apps.dtic.mil/sti/pdfs/ADA955736.pdf",
+      "url": "https://web.archive.org/web/20250202021813/https://apps.dtic.mil/sti/tr/pdf/ADA955736.pdf",
       "licence": "US government work, approved for public release",
       "usedFor": "Warmth and thickness",
       "accessed": "2026-12-26",
       "ownerCopy": [
         {
           "file": "usarmy_textile-series-39.pdf",
-          "pending": true
+          "sha256": "23fc8696761d22ef2be62c4b5115d7b4e04bba98d08763052d229cd86d74b87e"
         }
       ]
     },

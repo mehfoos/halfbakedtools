@@ -108,7 +108,7 @@ export const GROUPS: { title: string; measures: Measure[] }[] = [
       },
       {
         id: "warm", title: "Warmth",
-        cloth: [{ text: "Thickness matters most: in US Army tests, how warm a cloth was followed its thickness. So a thick, fluffy fleece can be warm whatever it's made of.", refs: ["army-1948"] }],
+        cloth: [{ text: "Thickness matters most. In a 1948 US Army report on 24 wool cloths, the thicker ones were nearly always the warmer ones. It also cites a study of blankets where the kind of fibre made no difference. So a thick, fluffy fleece can be warm whatever it's made of.", refs: ["army-1948"] }],
         wish: { label: "Warm", hint: "Thickness matters more than the fibre" },
         cells: {
           cotton: c("In the middle. Less warm than wool or acrylic in a test of plain knits", "cubric-2022", 0),
