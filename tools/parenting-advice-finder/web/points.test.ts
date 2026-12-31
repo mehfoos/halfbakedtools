@@ -1,0 +1,44 @@
+// How a body and a point are shown: names, never the modules' codes, and an age limit before the advice.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { AGE_PAGES } from "./ages.ts";
+import { helpers, plainName, shownText, type Body } from "./points.ts";
+
+test("a body's plain name drops its bracketed extra and its second publication", () => {
+  assert.equal(plainName({ name: "Danish Health Authority (Sundhedsstyrelsen)" }), "Danish Health Authority");
+  assert.equal(plainName({ name: "Health New Zealand (Te Whatu Ora), with the Ministry of Health poster" }), "Health New Zealand");
+  assert.equal(plainName({ name: "1177" }), "1177");
+});
+
+test("'Bodies differ' names countries, and names bodies that are international or share a country", () => {
+  const body = (code: string, name: string, country: string): Body => ({ code, name, country, refs: [] });
+  const h = helpers([body("SST", "Danish Health Authority (Sundhedsstyrelsen)", "Denmark"), body("WHO", "World Health Organization", "International"),
+    body("HNZ", "Health New Zealand (Te Whatu Ora)", "New Zealand"), body("KH", "KidsHealth (Paediatric Society of New Zealand)", "New Zealand")]);
+  assert.equal(h.labelFor({ id: "x", section: "s", text: "t", says: { SST: true, WHO: true, HNZ: true, KH: true },
+    differ: [{ text: "a", bodies: ["SST", "WHO"] }, { text: "b", bodies: ["HNZ", "KH"] }] }),
+    "Bodies differ · Denmark, World Health Organization vs Health New Zealand, KidsHealth");
+});
+
+test("an age limit at the end of a point is shown first", () => {
+  assert.equal(shownText("Say goodbye in the same way each time (agreed for 1-year-olds)."), "For 1-year-olds: Say goodbye in the same way each time.");
+  assert.equal(shownText("Keep breaks (agreed for 6 to 12 years)."), "At ages 6 to 12: Keep breaks.");
+  assert.equal(shownText("Stay calm."), "Stay calm.");
+});
+
+test("no page shows a body's code in a label, or 'agreed for' in a point", () => {
+  const codes = new Set(AGE_PAGES.flatMap((a) => a.topics.flatMap((t) => t.bodies.map((b) => b.code))).filter((c) => !["NHS", "1177", "UNICEF"].includes(c)));
+  for (const a of AGE_PAGES) for (const t of a.topics) for (const p of t.points) {
+    for (const w of t.labelFor(p)!.split(/[ ,]+/)) assert.ok(!codes.has(w), `${a.band.id} ${t.id} ${p.id}: label shows the code ${w}`);
+    assert.ok(!shownText(p.text).includes("agreed for"), `${a.band.id} ${t.id} ${p.id}: age limit not moved`);
+  }
+});
+
+const BABY = ["0-3m", "3-6m", "6-12m", "1-3y"];
+test("birth to 3 years: notes, details and intros use each body's name, not its code or a short form", () => {
+  const short = /\b(HSE|AAP|CPS|RCN|NL|SST|AEP|NZFH|HPB|HNZ|TWN|UY|CFA|KH)\b|Germany's centre/;
+  for (const a of AGE_PAGES.filter((x) => BABY.includes(x.band.id))) for (const t of a.topics) {
+    for (const s of t.sections) assert.doesNotMatch(s.intro ?? "", short, `${a.band.id} ${t.id} section ${s.id}`);
+    for (const p of t.points) for (const x of [p.text, p.note ?? "", ...Object.values(p.detail ?? {})])
+      assert.doesNotMatch(x as string, short, `${a.band.id} ${t.id} ${p.id}`);
+  }
+});
