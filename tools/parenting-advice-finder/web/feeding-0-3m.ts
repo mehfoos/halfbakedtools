@@ -26,7 +26,7 @@ export const BODIES: Body[] = [
   { code: "RCN", name: "Raising Children Network", country: "Australia", refs: ["rcn-bf-how-often", "rcn-giving-bottle", "rcn-baby-cues", "rcn-wind"] },
   { code: "SST", name: "Danish Health Authority (Sundhedsstyrelsen)", country: "Denmark", refs: ["sst-sunde-boern-2019"] },
   { code: "AEP", name: "Spanish Paediatric Association", country: "Spain", refs: ["aep-lactancia-demanda"] },
-  { code: "SPF", name: "Santé publique France", country: "France", refs: ["spf-alimentation-0-4m", "spf-debuter-allaitement"] },
+  { code: "SPF", name: "Santé publique France", country: "France", refs: ["spf-alimentation-0-4m", "spf-debuter-allaitement", "spf-sommeil-bebe"] },
   { code: "NZFH", name: "National Centre for Early Prevention", country: "Germany", refs: ["nzfh-flaschenfuetterung"] },
   { code: "HPB", name: "Health Promotion Board", country: "Singapore", refs: ["hpb-breastfeeding", "hpb-baby-sleep"] },
   { code: "1177", name: "1177", country: "Sweden", refs: ["se-1177-amning", "se-1177-flaskmatning", "se-1177-hicka"] },
@@ -48,11 +48,13 @@ const T = true;
 const NHS_BURP = ["nhs-burping-bf", "nhs-burping-bottle"];
 // Singapore's breastfeeding page. Its sleep page is cited only by the point on waking a sleepy newborn (O5).
 const HPB_BF = ["hpb-breastfeeding"];
+// Santé publique France's feeding pages. Its sleep page is cited only by the point on a bottle in bed (X2).
+const SPF_MILK = ["spf-alimentation-0-4m", "spf-debuter-allaitement"];
 
 export const POINTS: Point[] = [
   // When to feed: hunger and fullness signs
   { id: "F1", section: "when", text: "Feed your baby whenever they show signs of hunger, rather than on a fixed schedule. This is called responsive or on-demand feeding, for breast and bottle.",
-    says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-newborn-bf-routine"], AAP: ["aap-how-often-how-much"], CPS: T, RCN: ["rcn-bf-how-often", "rcn-giving-bottle"], SST: T, AEP: T, SPF: T, NZFH: T, HPB: HPB_BF, "1177": ["se-1177-amning", "se-1177-flaskmatning"], HNZ: ["healthnz-he7012"], BR: T, TWN: T, UY: T, UNICEF: ["unicef-how-often-feed"] },
+    says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-newborn-bf-routine"], AAP: ["aap-how-often-how-much"], CPS: T, RCN: ["rcn-bf-how-often", "rcn-giving-bottle"], SST: T, AEP: T, SPF: SPF_MILK, NZFH: T, HPB: HPB_BF, "1177": ["se-1177-amning", "se-1177-flaskmatning"], HNZ: ["healthnz-he7012"], BR: T, TWN: T, UY: T, UNICEF: ["unicef-how-often-feed"] },
     note: "The American Academy of Pediatrics: babies born early or with some medical conditions may need scheduled feeds set by their paediatrician. UNICEF and the Spanish Paediatric Association: don't try to stretch out the time between feeds. Bodies pair feeding on demand with a number of feeds to expect in the first weeks, and several say a sleepy newborn may need waking for feeds: see How often. Germany's centre says to feed on demand on its bottle-feeding page; its page on bonding says a planned day, with regular times for feeding, changing and sleep, gives a baby security." },
   { id: "F2", section: "when", text: "Watch for early hunger signs, such as rooting (turning the head with the mouth open), sucking on hands or fingers, mouth movements and restlessness.",
     says: { NHS: ["nhs-bf-first-days", "nhs-bottle-on-demand"], HSE: ["hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], RCN: ["rcn-bf-how-often", "rcn-baby-cues"], SST: T, AEP: T, SPF: ["spf-alimentation-0-4m"], NZFH: T, HPB: HPB_BF, "1177": ["se-1177-flaskmatning"], HNZ: ["healthnz-starting-bf"], TWN: T },
@@ -75,7 +77,7 @@ export const POINTS: Point[] = [
 
   // How often
   { id: "O1", section: "often", text: "Newborns need to feed often.",
-    says: { NHS: ["nhs-bf-first-days", "nhs-bf-questions"], HSE: ["hse-newborn-bf-routine", "hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], CPS: T, RCN: ["rcn-bf-how-often", "rcn-giving-bottle"], SST: T, AEP: T, SPF: T, NZFH: T, HPB: HPB_BF, "1177": ["se-1177-amning"], HNZ: T, BR: T, TWN: T, UY: T, UNICEF: ["unicef-how-often-feed"] },
+    says: { NHS: ["nhs-bf-first-days", "nhs-bf-questions"], HSE: ["hse-newborn-bf-routine", "hse-feeding-first-days"], AAP: ["aap-how-often-how-much"], CPS: T, RCN: ["rcn-bf-how-often", "rcn-giving-bottle"], SST: T, AEP: T, SPF: SPF_MILK, NZFH: T, HPB: HPB_BF, "1177": ["se-1177-amning"], HNZ: T, BR: T, TWN: T, UY: T, UNICEF: ["unicef-how-often-feed"] },
     detail: {
       NHS: "Breastfed: at least 8 to 12 feeds every 24 hours in the first few weeks; every 1 to 3 hours in the first few days.",
       HSE: "Breastfed: commonly 10 to 12 feeds in 24 hours in the early days, which may go down to 8.",
@@ -187,7 +189,8 @@ export const POINTS: Point[] = [
     says: { HSE: ["hse-give-bottle"], RCN: ["rcn-giving-bottle"], NZFH: T, "1177": ["se-1177-flaskmatning"] },
     alsoIn: ["safety"] },
   { id: "X2", section: "safety", safety: true, text: "Don't put your baby to bed with a bottle.",
-    says: { RCN: ["rcn-giving-bottle"] },
+    says: { RCN: ["rcn-giving-bottle"], SPF: ["spf-sommeil-bebe"] },
+    detail: { SPF: "It can get your baby used to needing food to fall asleep, and it raises the risk of tooth decay." },
     note: "Taiwan says the same for babies of 6 to 12 months, which isn't counted here.", alsoIn: ["safety"] },
 ];
 
