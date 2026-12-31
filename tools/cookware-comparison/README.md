@@ -6,9 +6,8 @@ also put up to three side by side, or look up what each can pass into food.
 ## Status and next steps
 
 - **Status:** live since 27 December 2026, as an early version. The owner hasn't reviewed it since publication.
-- **Owner's copies:** 64 of 67 filed by 31 December 2026. Still to save: Iowa State and the 2017 Joint Research Centre report (sites
-  down; the Internet Archive has both) and the Council of Europe guide (its download asks for an e-mail address and consent to be contacted, so it needs the owner).
-- **To re-read directly:** the same three, and the abstract-only studies if full texts turn up.
+- **Owner's copies:** 66 of 67 filed by 31 December 2026. Still to save: the Council of Europe guide (its download asks for an e-mail address and consent to be contacted, so it needs the owner).
+- **To re-read directly:** the Council of Europe guide, and the abstract-only studies if full texts turn up.
 - **Gaps worth filling if a good source turns up:** pan weights in kilograms; sticking, oven and high heat for bare or
   anodised aluminium and copper (a Clemson University page calls anodised aluminium non-stick); fridge use; fatty food
   for anything but plastic and silicone; carbon steel and what gets into food; silicone in the microwave and freezer.

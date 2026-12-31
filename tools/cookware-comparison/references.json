@@ -167,7 +167,7 @@
       "ownerCopy": [
         {
           "file": "iowastate2019_glass-kitchenware.html",
-          "pending": true
+          "sha256": "f4bbfddbfdf8ebbc9c3050772401643be403ae089b16be2f2620d0e73aae4784"
         }
       ]
     },
@@ -1068,7 +1068,7 @@
       "ownerCopy": [
         {
           "file": "jrc2017_ceramic-crystal-tests.pdf",
-          "pending": true
+          "sha256": "4a7253e9fd57e510c2a223d46f70955a5f68ad7888d930b971122695e42957c9"
         }
       ]
     },

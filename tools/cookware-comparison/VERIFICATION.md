@@ -22,12 +22,12 @@ found. The same session then read the finished tool: ten wordings corrected, no 
 | PFOA, 6 of 35 pans, none from 26 items | Abstract | Toptancı 2022, Bradley 2007 | 2026-12-27 |
 | Ceramic non-stick, titanium | Direct for the slides and the news summary; abstract for the papers | Golja 2017, Food Packaging Forum 2017, Addo Ntim 2018 | 2026-12-27 |
 | Glass | Direct for Kim 2022, Seref 2025 and Glass Technology Services; abstract for Szynal 2016 and Rebeniak 2014 | As listed | 2026-12-27 |
-| Lead crystal | Direct for Health Canada; automated reader for JRC108092, whose site was down | As listed | 2026-12-27 |
+| Lead crystal | Direct for Health Canada and JRC108092 (Internet Archive copy; its site was down) | As listed. JRC108092, p. 20: lead passed from all 15 crystal samples | 2026-12-31 |
 | Polypropylene: heat, oil, acid, wear | Direct | Hong Kong Centre for Food Safety, April 2015; Harvard Health; Singapore Food Agency (replace when cloudy, discoloured, cracked or heavily worn) | 2026-12-27 |
 | Melamine with hot food | Direct | BfR, 17 July 2026 | 2026-12-27 |
 | Silicone at 100 and 150 °C | Direct (full text, Internet Archive copy; the Swiss original is gone) | Meuwly 2005, pp. 288–289 and conclusion: low up to 100 °C; about 150 °C reaches 10 mg/dm² in most cases; all below it at the third 1-hour test with a reduction factor of 5; volatiles highest at first use | 2026-12-31 |
 | Dishwasher, induction, sticking, high heat, care | Direct | CHOICE, Consumer Reports, Which?, Consumer NZ, IKEA, OXO, America's Test Kitchen, read in Chrome while saving the copies | 2026-12-27 |
-| Glass in the oven and how it breaks | Automated reader | Iowa State University. The site was down for a direct look | 2026-12-27 |
+| Glass in the oven and how it breaks | Direct (Internet Archive copy; the site was down) | Iowa State University: preheat fully, never under a broiler, not from freezer to oven, not hot onto a cold or wet surface | 2026-12-31 |
 | Freezer and microwave | Direct | Ohio State, National Center for Home Food Preservation, Clemson, University of Nebraska–Lincoln | 2026-12-27 |
 | BPA | Direct | EMA and EFSA report 2023; EFSA topic page (EU ban, 19 December 2024) | 2026-12-27 |
 | Ratings against sources not used to set them | 8 of 8 pairs and 6 of 6 situations pass | `web/checks.test.ts` | 2026-12-27 |
