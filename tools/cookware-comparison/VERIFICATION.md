@@ -16,7 +16,7 @@ found. The same session then read the finished tool: ten wordings corrected, no 
 | Nickel in real pots | Abstract | Guarneri 2017, Flint 1995 (nickel industry), Vrochte 1991 | 2026-12-27 |
 | Iron and haemoglobin | Direct (full text) | Sharma 2021 | 2026-12-27 |
 | Enamel, 7 of 70 for lead | Direct | BfR Opinion 038/2025 | 2026-12-27 |
-| Enamel, 5 to 10 times more at 95 °C | Automated reader | JRC140298, 2024. The site was down for a direct look | 2026-12-27 |
+| Enamel, typically 5 to 10 times more at 95 °C; ceramic mostly no significant change | Direct (full text, Internet Archive copy of 16 August 2026) | JRC140298, 2024, sections 3.5, 3.6 and 4: synthetic apple juice at 95 °C for 2 hours against 4% acetic acid at 22 °C for 24 hours; about twice as much in 6 hours as in 2; about half as much on the second use, except barium | 2026-12-31 |
 | Glazed ceramic, 24 to 64% of 42 | Direct | BfR Opinion 043/2020 | 2026-12-27 |
 | PTFE fumes and damaged coatings | Direct | Singapore Food Agency (260 °C, 350 °C, don't use if damaged), Health Canada, BfR 2025 | 2026-12-27 |
 | PFOA, 6 of 35 pans, none from 26 items | Abstract | Toptancı 2022, Bradley 2007 | 2026-12-27 |
@@ -25,7 +25,7 @@ found. The same session then read the finished tool: ten wordings corrected, no 
 | Lead crystal | Direct for Health Canada; automated reader for JRC108092, whose site was down | As listed | 2026-12-27 |
 | Polypropylene: heat, oil, acid, wear | Direct | Hong Kong Centre for Food Safety, April 2015; Harvard Health; Singapore Food Agency (replace when cloudy, discoloured, cracked or heavily worn) | 2026-12-27 |
 | Melamine with hot food | Direct | BfR, 17 July 2026 | 2026-12-27 |
-| Silicone at 100 and 150 °C | Automated reader | Meuwly 2005, Internet Archive copy; the Swiss original is gone | 2026-12-27 |
+| Silicone at 100 and 150 °C | Direct (full text, Internet Archive copy; the Swiss original is gone) | Meuwly 2005, pp. 288–289 and conclusion: low up to 100 °C; about 150 °C reaches 10 mg/dm² in most cases; all below it at the third 1-hour test with a reduction factor of 5; volatiles highest at first use | 2026-12-31 |
 | Dishwasher, induction, sticking, high heat, care | Direct | CHOICE, Consumer Reports, Which?, Consumer NZ, IKEA, OXO, America's Test Kitchen, read in Chrome while saving the copies | 2026-12-27 |
 | Glass in the oven and how it breaks | Automated reader | Iowa State University. The site was down for a direct look | 2026-12-27 |
 | Freezer and microwave | Direct | Ohio State, National Center for Home Food Preservation, Clemson, University of Nebraska–Lincoln | 2026-12-27 |

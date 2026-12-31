@@ -229,7 +229,7 @@ export const PASSES: Partial<Record<MaterialId, Partial<Record<ConditionId, Cell
   },
   enamel: {
     acid: band("care", "7 of 70 items tested for lead went over Germany's limit. Acid tends to release more", ["bfr-metal"]),
-    hot: band("care", "5 to 10 times more passed at 95 °C than at room temperature. It fell with repeated use", ["jrc-2024"]),
+    hot: band("care", "Typically 5 to 10 times more passed at 95 °C than at room temperature. It fell with repeated use", ["jrc-2024"]),
     long: band("care", "More passes the longer it stays hot", ["jrc-2024", "gould-1983"]),
   },
   ptfe: {
@@ -265,7 +265,7 @@ export const PASSES: Partial<Record<MaterialId, Partial<Record<ConditionId, Cell
     worn: band("against", "Replace it once damaged. Release continues for as long as you use it", ["bfr-melamine", "lund-2006"]),
   },
   silicone: {
-    hot: band("care", "Little up to 100 °C. Around 150 °C most moulds reached the legal limit, though all passed once the allowance for cakes was applied", ["meuwly-2005"]),
+    hot: band("care", "Little up to 100 °C. Around 150 °C most moulds reached the legal limit, though by the third hour all passed once the allowance for cakes was applied", ["meuwly-2005"]),
     fatty: band("care", "Chemicals from silicone passed into oily test food, and into chocolate cake. It fell with repeated baking", ["zhu-2025", "vz-silicone"]),
     worn: band("against", "Don't use worn or scratched moulds for food", ["vz-silicone"]),
   },

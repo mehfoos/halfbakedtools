@@ -813,7 +813,7 @@
       "ownerCopy": [
         {
           "file": "jrc2024_ceramic-enamel-bakeware.pdf",
-          "pending": true
+          "sha256": "f97a98c3d98101fd56f184576274eda93a5a800dc72943083113d9a4f0e0a1f7"
         }
       ]
     },
@@ -915,7 +915,7 @@
       "ownerCopy": [
         {
           "file": "meuwly2005_silicone-moulds.pdf",
-          "pending": true
+          "sha256": "ad417892ef6a403c9ca2ad94f0d5c9f5369939485e2ea4f651531dcf272fa388"
         }
       ]
     },
