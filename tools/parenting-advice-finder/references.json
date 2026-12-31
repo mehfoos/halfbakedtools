@@ -447,6 +447,28 @@
       ]
     },
     {
+      "id": "nhs-understanding-your-baby",
+      "pre": "NHS Best Start in Life,",
+      "title": "Understanding your baby",
+      "style": "quoted",
+      "post": "nhs.uk (UK). Published 1 Mar. 2024; modified 4 Dec. 2026.",
+      "url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/bonding-with-your-baby/understanding-your-baby/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents of crying babies, 0-3 months (31 Dec 2026), 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "nhs_understanding-your-baby.html",
+          "sha256": "f880201ba94f6bc9527efd3375b3ef450422d4424f77bcc2c15a134d1bccc3aa"
+        }
+      ]
+    },
+    {
       "id": "who-ecd-guideline-2020",
       "pre": "World Health Organization,",
       "title": "Improving early childhood development: WHO guideline",
@@ -853,6 +875,28 @@
         {
           "file": "nji_baby-taal.html",
           "sha256": "d7f3944a85b900a3a3e7fb37060d650cc4148c319f48309132ed41e846ae441b"
+        }
+      ]
+    },
+    {
+      "id": "spf-etapes",
+      "pre": "Santé publique France,",
+      "title": "Les étapes du développement de bébé",
+      "style": "quoted",
+      "post": "1000 premiers jours (France). Updated 14 Oct. 2026. In French.",
+      "url": "https://www.1000-premiers-jours.fr/fr/les-etapes-du-developpement-de-bebe",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (31 Dec 2026), 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "spf_etapes-du-developpement.html",
+          "sha256": "09b004ffdf28aad634a70e54ef23c8e93bc2a5d600b06ab4a91d0b5c7f0ec4d2"
         }
       ]
     },
@@ -1701,6 +1745,28 @@
       ]
     },
     {
+      "id": "cps-attachment",
+      "pre": "Canadian Paediatric Society,",
+      "title": "Attachment: A connection for life",
+      "style": "quoted",
+      "post": "Caring for Kids (Canada). Last updated May 2018.",
+      "url": "https://caringforkids.cps.ca/handouts/pregnancy-and-babies/attachment",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (31 Dec 2026), 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "cps_attachment.html",
+          "sha256": "1ed6dd00311389fb7f47b723180053a9513fbabb0d0ddd03cda80876e483fb20"
+        }
+      ]
+    },
+    {
       "id": "spf-lien-attachement",
       "pre": "Santé publique France,",
       "title": "L'impact du lien d'attachement",
@@ -2517,6 +2583,28 @@
       ]
     },
     {
+      "id": "unicef-baby-sleep",
+      "pre": "UNICEF,",
+      "title": "Baby sleep",
+      "style": "quoted",
+      "post": "UNICEF Parenting. No date shown.",
+      "url": "https://www.unicef.org/parenting/child-care/baby-sleep",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on baby sleep and settling, 0-3 months (31 Dec 2026), 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "unicef_baby-sleep.html",
+          "sha256": "8f7d81cac79e3450a682638b2d309d7af099352e71b8aa5fe1d6520cd819ef34"
+        }
+      ]
+    },
+    {
       "id": "sst-forebyg-vuggedoed-2023",
       "pre": "Sundhedsstyrelsen,",
       "title": "Forebyg vuggedød – og bevar barnets hovedfacon: til forældre",
@@ -2765,6 +2853,28 @@
         {
           "file": "unicef_science-of-play.html",
           "sha256": "66fa402d391b7d53d8b21c7d71c7164010fea0693a86afc7e44ec9ed4a1b9554"
+        }
+      ]
+    },
+    {
+      "id": "hse-attachment-bonding",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Attachment and bonding with your baby",
+      "style": "quoted",
+      "post": "hse.ie (Ireland). Last reviewed 28 May 2026.",
+      "url": "https://www2.hse.ie/babies-children/parenting-advice/baby-and-child-mental-wellbeing/attachment-bonding/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 0-3 months (31 Dec 2026), 3-6 months (first pass and independent check, 5 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_attachment-bonding.html",
+          "sha256": "986ff80ac1e2e594f6343d6fa4c2d023b2385fcced5b181feb8acde897d986f5"
         }
       ]
     },
@@ -3539,28 +3649,6 @@
       ]
     },
     {
-      "id": "nhs-understanding-your-baby",
-      "pre": "NHS Best Start in Life,",
-      "title": "Understanding your baby",
-      "style": "quoted",
-      "post": "nhs.uk (UK). Published 1 Mar. 2024; modified 4 Dec. 2026.",
-      "url": "https://www.nhs.uk/best-start-in-life/baby/baby-basics/bonding-with-your-baby/understanding-your-baby/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents of crying babies, 3-6 months (first pass and independent check, 5 Dec 2026)",
-      "accessed": "2026-12-05",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "nhs_understanding-your-baby.html",
-          "sha256": "f880201ba94f6bc9527efd3375b3ef450422d4424f77bcc2c15a134d1bccc3aa"
-        }
-      ]
-    },
-    {
       "id": "rcn-bonding-3-12m",
       "pre": "Raising Children Network,",
       "title": "Bonding with babies: 3-12 months",
@@ -3781,28 +3869,6 @@
       ]
     },
     {
-      "id": "unicef-baby-sleep",
-      "pre": "UNICEF,",
-      "title": "Baby sleep",
-      "style": "quoted",
-      "post": "UNICEF Parenting. No date shown.",
-      "url": "https://www.unicef.org/parenting/child-care/baby-sleep",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on baby sleep and settling, 3-6 months (first pass and independent check, 5 Dec 2026)",
-      "accessed": "2026-12-05",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "unicef_baby-sleep.html",
-          "sha256": "8f7d81cac79e3450a682638b2d309d7af099352e71b8aa5fe1d6520cd819ef34"
-        }
-      ]
-    },
-    {
       "id": "hse-back-to-sleep-0-6m",
       "pre": "Health Service Executive (HSE),",
       "title": "Helping your child get back to sleep - 0 to 6 months",
@@ -3935,28 +4001,6 @@
       ]
     },
     {
-      "id": "spf-etapes",
-      "pre": "Santé publique France,",
-      "title": "Les étapes du développement de bébé",
-      "style": "quoted",
-      "post": "1000 premiers jours (France). Updated 14 Oct. 2026. In French.",
-      "url": "https://www.1000-premiers-jours.fr/fr/les-etapes-du-developpement-de-bebe",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
-      "accessed": "2026-12-05",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "spf_etapes-du-developpement.html",
-          "sha256": "09b004ffdf28aad634a70e54ef23c8e93bc2a5d600b06ab4a91d0b5c7f0ec4d2"
-        }
-      ]
-    },
-    {
       "id": "aap-cognitive-4-7m",
       "pre": "American Academy of Pediatrics,",
       "title": "Cognitive Development in Infants: 4 to 7 Months",
@@ -4041,28 +4085,6 @@
         {
           "file": "nhs_babys-first-solid-foods.html",
           "sha256": "2129ab1beeb2a5273721c5aa01c35b2a81e0b2b802b2645e80108954ebbf8a6e"
-        }
-      ]
-    },
-    {
-      "id": "cps-attachment",
-      "pre": "Canadian Paediatric Society,",
-      "title": "Attachment: A connection for life",
-      "style": "quoted",
-      "post": "Caring for Kids (Canada). Last updated May 2018.",
-      "url": "https://caringforkids.cps.ca/handouts/pregnancy-and-babies/attachment",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
-      "accessed": "2026-12-05",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "cps_attachment.html",
-          "sha256": "1ed6dd00311389fb7f47b723180053a9513fbabb0d0ddd03cda80876e483fb20"
         }
       ]
     },
@@ -4221,28 +4243,6 @@
       ]
     },
     {
-      "id": "hse-attachment-bonding",
-      "pre": "Health Service Executive (HSE),",
-      "title": "Attachment and bonding with your baby",
-      "style": "quoted",
-      "post": "hse.ie (Ireland). Last reviewed 28 May 2026.",
-      "url": "https://www2.hse.ie/babies-children/parenting-advice/baby-and-child-mental-wellbeing/attachment-bonding/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (first pass and independent check, 5 Dec 2026)",
-      "accessed": "2026-12-05",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hse_attachment-bonding.html",
-          "sha256": "986ff80ac1e2e594f6343d6fa4c2d023b2385fcced5b181feb8acde897d986f5"
-        }
-      ]
-    },
-    {
       "id": "rcn-playing-with-babies",
       "pre": "Raising Children Network,",
       "title": "Baby play: ideas and activities",
@@ -4327,6 +4327,28 @@
         {
           "file": "nhs_baby-toddler-play-ideas.html",
           "sha256": "032eaafef0f51e37089c6b7130d53b18622e129c2470e73467854fd767dd46fc"
+        }
+      ]
+    },
+    {
+      "id": "hse-babys-mental-health",
+      "pre": "Health Service Executive (HSE),",
+      "title": "Your baby's mental health",
+      "style": "quoted",
+      "post": "HSE.ie (Ireland). Page last reviewed 14 May 2026; next review due 14 May 2029.",
+      "url": "https://www2.hse.ie/babies-children/parenting-advice/baby-and-child-mental-wellbeing/your-babys-mental-health/",
+      "licence": "Not yet checked",
+      "usedFor": "Advice for parents on play, bonding and development, 3-6 months (31 Dec 2026), 6-12 months (first pass and independent check, 6 Dec 2026)",
+      "accessed": "2026-12-05",
+      "archive": [],
+      "noPublicCopy": {
+        "why": "easy-to-get",
+        "note": "Free on the publisher's site; not a health tool, so no public copy."
+      },
+      "ownerCopy": [
+        {
+          "file": "hse_your-babys-mental-health.html",
+          "sha256": "7ae79d390a66d4a1a4384174175794526435d3ad15d84fe672605da481992139"
         }
       ]
     },
@@ -5309,28 +5331,6 @@
         {
           "file": "aep_miedos-fobias-en-infancia.html",
           "sha256": "655cb8dc91c52107271bab8c10af6053aa172ee20a6186ca5c3ea688e2691491"
-        }
-      ]
-    },
-    {
-      "id": "hse-babys-mental-health",
-      "pre": "Health Service Executive (HSE),",
-      "title": "Your baby's mental health",
-      "style": "quoted",
-      "post": "HSE.ie (Ireland). Page last reviewed 14 May 2026; next review due 14 May 2029.",
-      "url": "https://www2.hse.ie/babies-children/parenting-advice/baby-and-child-mental-wellbeing/your-babys-mental-health/",
-      "licence": "Not yet checked",
-      "usedFor": "Advice for parents on play, bonding and development, 6-12 months (first pass and independent check, 6 Dec 2026)",
-      "accessed": "2026-12-05",
-      "archive": [],
-      "noPublicCopy": {
-        "why": "easy-to-get",
-        "note": "Free on the publisher's site; not a health tool, so no public copy."
-      },
-      "ownerCopy": [
-        {
-          "file": "hse_your-babys-mental-health.html",
-          "sha256": "7ae79d390a66d4a1a4384174175794526435d3ad15d84fe672605da481992139"
         }
       ]
     },
