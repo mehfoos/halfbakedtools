@@ -14,8 +14,8 @@ child's height, weight, body mass index and head size in published growth refere
   "Seeing and hearing" with two topics, 15 rows. G1: under 2 the page takes a date of birth only (`TYPED_FROM`), and
   date of birth is the first choice. G2: a note for the first 3 weeks. The 6 new
   pages were saved on 1 Jan 2027. The 15 rows were checked by a separate reader: no wrong age, missed
-  lines added (`VERIFICATION.md`). Left for the owner: UNICEF's seek-advice lines on eyes and sounds (6 Dec rule);
-  cooing, reaching, hands to the mouth; Singapore's line on lost language skills; the report's smaller
+  lines added (`VERIFICATION.md`). UNICEF's two lines on when to seek advice (eyes, loud
+  noises) added 1 Jan 2027 on the owner's yes. Left for the owner: cooing, reaching, hands to the mouth; Singapore's line on lost language skills; the report's smaller
   points (its link is in the project's notes).
 - **Offline copy (26 Dec 2026, owner's ask):** the whole tool as one HTML file, linked in the footer. `"offline": true` in
   `tool.json`; made from the built pages by `site/src/lib/offline-copy.mjs`, so new pages are included by themselves.
