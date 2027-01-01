@@ -207,7 +207,7 @@ export const POINTS: Point[] = [
   { id: "Y9", section: "play", safety: true, text: "Choose safe toys: nothing small enough to swallow, no loose or broken parts, and right for your baby's age.",
     says: { NHS: NPI, AAP: [...AC, ...AM], CPS: CP, AEP: ["aep-juego-juguetes"], SPF: SA, HNZ: T, BR: T, UY: T },
     range: { NHS: "all ages", AAP: M47, CPS: Y1, AEP: "under 3 years", SPF: NONE, HNZ: W6M6, BR: M46, UY: M47 },
-    note: "The NHS and Santé publique France: never give a baby a toy marked as not suitable for children under 36 months. The Canadian Paediatric Society: anything that fits through a paper towel roll is too small. The NHS: keep button batteries well away; if you think your child has swallowed one, go to A&E straight away or call 999.",
+    note: "The NHS and Santé publique France: never give a baby a toy marked as not suitable for children under 36 months. The Canadian Paediatric Society: anything that fits through a paper towel roll is too small. The NHS: keep button batteries well away; if you think your child has swallowed one, go to A&E straight away or call the emergency number.",
     alsoIn: ["safety"], carriedFrom: from03("Y9") },
   { id: "Y10", section: "play", text: "Get outdoors with your baby.",
     says: { NHS: NKA, AAP: AH, CPS: CPA, SPF: SA },

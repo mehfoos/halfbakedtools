@@ -300,7 +300,7 @@ export const POINTS: Point[] = [
     says: { HNZ: ["healthnz-power-to-protect"], TWN: ["hpa-child-health-handbook-2026"] },
     range: { HNZ: "no age given", TWN: "infants; printed under newborn care tips" },
     detail: {
-      HNZ: "Phone 111 for urgent medical help; also call 111 at once if you think your baby may have been injured. Don't let fear or pride stop you.",
+      HNZ: "Call the emergency number for urgent medical help; also call it at once if you think your baby may have been injured. Don't let fear or pride stop you.",
       TWN: "Get medical care as soon as possible; don't hold back from telling the doctor out of embarrassment or guilt.",
     },
     carriedFrom: { band: "0-3m", topic: "crying", id: "X8" } },
@@ -360,7 +360,7 @@ export const POINTS: Point[] = [
     says: { NHS: ["nhs-soothing-crying-baby"], HSE: ["hse-colic", "hse-why-babies-cry"], SST: ["sst-sunde-boern-2019"], "1177": ["se-1177-spadbarnskolik", "se-1177-nar-sma-barn-skriker"] },
     range: { NHS: "no age given; filed under caring for a newborn baby", HSE: "no age given; colic page / no age given; listed under newborns", SST: "4 to 12 months", "1177": "colic page; most common from 2 weeks to 5 months / newborn to about 1 year" },
     detail: {
-      NHS: "If your baby is crying constantly and you cannot console or distract them, or the cry does not sound like their normal cry, it can be a sign they're ill. Contact your GP or call NHS 111 if they have signs of being unwell, such as a high temperature or not being interested in feeding. The page lists the signs for calling 999.",
+      NHS: "If your baby is crying constantly and you cannot console or distract them, or the cry does not sound like their normal cry, it can be a sign they're ill. Contact your GP or the NHS's advice line if they have signs of being unwell, such as a high temperature or not being interested in feeding. The page lists the signs for calling the emergency number.",
       HSE: "Under urgent advice on its colic page: bring your baby to the emergency department if they are crying inconsolably, or have a weak or high-pitched cry. Under non-urgent advice on its page on why babies cry: talk to your GP if the crying seems unusual, or you're worried your baby may be ill.",
       SST: "For 4 to 12 months: persistent crying can be due to pain or illness, especially with other signs that the baby is unwell. Contact the doctor if you are in doubt.",
       "1177": "On its colic page: contact an emergency department straight away if your baby cries at intervals and can't be comforted, especially if they had the rotavirus vaccine in the past week, or if your baby isn't their usual self: for example listless, not wanting to eat, crying in a different way, whimpering or moaning. On its general page on crying (newborn to about 1 year): contact a health centre or out-of-hours clinic straight away, or an emergency department if they are closed, if your baby cries intensely or at intervals and can't be comforted, cries for large parts of the day, cries in a different way from usual (for example whimpers or moans), or isn't their usual self.",

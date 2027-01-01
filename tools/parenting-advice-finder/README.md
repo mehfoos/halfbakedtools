@@ -20,8 +20,8 @@ First topic: crying, 0 to 3 months.
 - **Second check of the 31 Dec 2026 changes (owner, 1 Jan 2027: "Do a second check of the parenting fixes"):** findings in
   https://claude.ai/artifact/EfXSgG5AAZdCWfscWqDyJt; fixes live since 1 Jan 2027 (the
   owner's card tap of 00:48 UTC). An age now reads "Agreed for 2-year-olds: ..."; nuts, balloons, tap water, stair gates, life jackets
-  and poisons at 1 to 5 years; smaller notes from birth to 1. **No poisons line numbers or opening hours on the site** (owner,
-  1 Jan 2027, as they would need maintaining): P20, P6 and first aid F3p keep the advice only. What changed and why: `DECISIONS.md`, 1 Jan 2027. Hand edits to `web/feeding-3-6m.ts` and `web/*-6-12m.ts` again, as below.
+  and poisons at 1 to 5 years; smaller notes from birth to 1. **No phone numbers on the pages** (owner, 1 Jan 2027): poisons lines and their hours, emergency
+  numbers and NHS 111 are off; the advice on when to call stays, in general words. What changed and why: `DECISIONS.md`, 1 Jan 2027. Hand edits to `web/feeding-3-6m.ts` and `web/*-6-12m.ts` again, as below.
 - **Fixes from the birth to 2 years review (31 Dec 2026; merged on the owner's card tap of 23:46 UTC):** the owner chose "Fix all, with the reference wording" on the card for the review
   (https://claude.ai/artifact/5iD25BpPMpbxgpepnJ7LSY). Room sharing and breastfeeding at 0 to 3 months cite Health New
   Zealand's book; three merged claims are split; four weak ticks are off; undated pages count the same way in
