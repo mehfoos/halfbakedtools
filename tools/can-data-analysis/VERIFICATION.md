@@ -1378,3 +1378,20 @@ still use that much.
   Cancel; no console errors and no sideways overflow. The offline copy opened the ASC log from disk.
 
 Not tested: Firefox, Safari, Edge, real phones, real recordings of this size, BLF files over 1 GB.
+
+## Overview, times as links, undo, example and folded heading (1 Jan 2027)
+
+- **Unit tests** (`overview.test.ts`, 7): counts, mean time, changed bytes and the order of findings on hand-made frames and on
+  the made-up example; the findings come from the same functions as Diagnostics. `config.test.ts`: the Overview's settings
+  saved, read back and, when damaged, refused with words.
+- **On screen** (Playwright, Chromium, 1440 x 900 and iPhone 13 size): the made-up example, and seven made-up logs with several
+  databases. Choosing a stretch by dragging and by typing; its trace; time links from Overview and Diagnostics and the way back,
+  with the shown file restored; the selected frame's signals in both trace modes; Plot; "Show only" and its undo; undo of a
+  signal, a file and a database, with the plots returning; saving and loading the configuration. No page errors and no
+  sideways overflow. The offline copy was opened from disk.
+- **Large log:** 5 million made-up candump frames (230 MB): Cancel stops the overview. In Node, 10 million frames took 1.75 s,
+  the longest step 41 ms.
+- **Automated accessibility check** (axe, desktop): nothing on Set-up, Overview, Diagnostics and Convert; the trace grid's roles
+  still fail, as before this change.
+
+Not tested: Firefox, Safari, Edge, real phones, screen readers, real recordings. No independent check of this change.

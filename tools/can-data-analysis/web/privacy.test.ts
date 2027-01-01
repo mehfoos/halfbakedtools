@@ -45,8 +45,8 @@ test("can-data-analysis: the offline copy's policy blocks every connection and r
   assert.match(csp, /`script-src \$\{sha\(appScript\)\}`/, "the offline copy's only script is allowed by its hash");
   assert.doesNotMatch(csp, /'self'|https?:|\*|unsafe-inline'[^;]*script|script-src[^"`]*(?:unsafe-inline|unsafe-eval|blob:)/, "the offline copy must reach no address and allow only its own script");
   // The same markup as the tool page, so every element id the code looks for is there.
-  assert.match(page, /<CanApp methods=\{METHODS\} \/>/);
-  assert.match(readFileSync(join(DIR, "pages", "index.astro"), "utf8"), /<CanApp methods=\{methods\} \/>/);
+  assert.match(page, /<CanApp methods=\{METHODS\} home=\{`\$\{SITE\}\/`\} \/>/);
+  assert.match(readFileSync(join(DIR, "pages", "index.astro"), "utf8"), /<CanApp methods=\{methods\} home=\{base\} \/>/);
 });
 
 test("can-data-analysis: background workers are started from memory, so the security policy binds them", () => {

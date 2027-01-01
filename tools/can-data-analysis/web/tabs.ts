@@ -1,4 +1,4 @@
-// The page's tabs: Setup (files, databases, project), Trace, Plots, Diagnostics, Convert and Calculated. Pure logic for
+// The page's tabs: Setup (files, databases, project), Overview, Trace, Plots, Diagnostics, Convert and Calculated. Pure logic for
 // main.ts: which tab an arrow key moves to, which panels a choice shows (with "Trace beside plot"), the split's width,
 // and the status line of the Setup tab. No DOM here, so it can be tested.
 

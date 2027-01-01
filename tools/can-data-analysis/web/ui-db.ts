@@ -2,6 +2,7 @@
 // each channel, and how frames are matched to them) and the clash dialog. Databases are read and checked in the
 // worker; this file only shows what it reports and sends the visitor's choices.
 import { $, esc, nf, size } from "./ui-common.ts";
+import { toast } from "./toast.ts";
 import type { App } from "./ui-common.ts";
 import type { DbSummary, GroupReport, FromWorker } from "./worker.ts";
 import { fmtId } from "./trace.ts";
@@ -20,7 +21,7 @@ export interface DbPanel {
   onDbRemoved(dbId: number): void;
   onDbSet(groups: GroupReport[], unresolved: number): void;
   addFiles(files: File[]): void;
-  addBytes(name: string, bytes: Uint8Array, encoding: string): void;
+  addBytes(name: string, bytes: Uint8Array, encoding: string): number;
   /** The list of channels may have changed (files read, opened or removed). */
   channelsChanged(): void;
   openDialog(): void;
@@ -38,7 +39,7 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
   let sums = { databases: 0, dbsReading: 0, dbsFailed: 0, dbsUnread: 0, clashes: 0 };
   const dlg = $("clashDlg") as HTMLDialogElement;
 
-  function addBytes(name: string, bytes: Uint8Array, encoding: string): void {
+  function addBytes(name: string, bytes: Uint8Array, encoding: string): number {
     const dbId = nextDbId++;
     const annex = isAnnexName(name);
     const el = document.createElement("li");
@@ -75,12 +76,16 @@ export function initDbPanel(app: App, db: Map<number, { s: DbSummary; bytes: Uin
       q(".dsaveout").innerHTML = `<p class="small">Writing…</p>`;
       app.send({ type: "dbcWrite", job: ++saveJob, dbId, encoding: (q(".dsaveenc") as HTMLSelectElement).value as "windows-1252" | "utf-8" });
     });
-    q(".dremove").addEventListener("click", () => { app.send({ type: "dbRemove", dbId }); db.delete(dbId); el.remove(); refreshSummary(); renderChannels(); });
+    q(".dremove").addEventListener("click", () => {
+      const was = db.get(dbId), utf8 = app.dbcUtf8(dbId), folded = app.folded("db", dbId);
+      if (was) toast(`${name} removed.`, [["Undo", () => { const id = addBytes(name, bytes, was.s.encoding); app.setDbcUtf8(id, utf8); app.setFolded("db", id, folded); }]]);
+      app.send({ type: "dbRemove", dbId }); db.delete(dbId); el.remove(); refreshSummary(); renderChannels(); });
     $("dbList").append(el);
     // The page keeps a DBC file's bytes for "include the database text"; an Annex is never included, so not kept.
     db.set(dbId, { s: { dbId, name, size: bytes.length, key: "", sha256: "", encoding, status: "reading", message: "", messages: 0, signals: 0, nodes: 0, problems: [], kind: annex ? "annex" : "dbc" }, bytes: annex ? new Uint8Array(0) : bytes, el });
     app.send({ type: "dbAdd", dbId, name, bytes: bytes.slice(), encoding });
     refreshSummary();
+    return dbId;
   }
 
   function addFiles(files: File[]): void {

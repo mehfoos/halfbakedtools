@@ -7,6 +7,7 @@ import type { FromWorker } from "./worker.ts";
 import type { SigRef } from "./signals.ts";
 import { refKey, msgLabel } from "./signals.ts";
 import type { Series } from "./series.ts";
+import { toast } from "./toast.ts";
 import type { App } from "./ui-common.ts";
 import { $, esc, nf } from "./ui-common.ts";
 import {
@@ -51,6 +52,10 @@ export interface PlotsUi {
   dataChanged(): void;
   /** Signals now in the plots (for "Add the plotted signals" in Convert). */
   plotted(): SigRef[];
+  /** Adds signals from the other tabs, each to the first plot that has its unit, or to a new one; those already plotted stay as they are. */
+  add(list: SigEntry[]): void;
+  /** Shows this time range (ns on the plots' time line); false when nothing is plotted yet. */
+  showRange(t0: number, t1: number): boolean;
   /** The trace's selected row (its file and time in the file's own count, ns), marked T on the plots; null: none. */
   setTraceMark(m: { fileId: number; ft: number } | null): void;
   /** Everything set in the tab, for the configuration file (config.ts). */
@@ -165,6 +170,17 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
   }
 
   function removeSignal(p: PPanel, rk: string): void {
+    const at = panels.indexOf(p), k = p.sigs.findIndex((s) => s.rk === rk), gone = p.sigs[k];
+    if (!gone) return;
+    const ak = axisKey(gone.unit), axis = p.axes.get(ak);
+    toast(`${gone.label} removed from the plot.`, [["Undo", () => {
+      // Back in its place; the plot itself too, if it was the last one in it. Signals added since stay.
+      if (!panels.includes(p)) { if (panels.some((x) => x.id === p.id)) p.id = nextPanel++; panels.splice(Math.min(at, panels.length), 0, p); }
+      if (!p.sigs.some((s) => s.rk === rk)) p.sigs.splice(Math.min(k, p.sigs.length), 0, gone);
+      if (!gone.states && axis && !p.axes.has(ak)) p.axes.set(ak, axis);
+      request([gone]);
+      fillTargets(); renderList(); renderPanels(); fillXY(); draw();
+    }]]);
     p.sigs = p.sigs.filter((s) => s.rk !== rk);
     const units = new Set(p.sigs.filter((s) => !s.states).map((s) => axisKey(s.unit)));
     for (const k of [...p.axes.keys()]) if (!units.has(k)) p.axes.delete(k);
@@ -845,6 +861,11 @@ export function initPlots(app: App, requestCatalogue: () => void, showInTrace: (
     },
     hidden() { visible = false; },
     plotted: () => allSigs().map((s) => s.ref),
+    add(list) {
+      const have = new Set(allSigs().map((s) => s.rk));
+      for (const e of list) if (!have.has(e.rk)) addSignal(e, panels.find((p) => p.sigs.some((s) => !s.states && !e.sig.states && axisKey(s.unit) === axisKey(e.sig.unit)))?.id ?? null);
+    },
+    showRange(t0, t1) { view = { t0, t1 }; userView = true; draw(); return allSigs().length > 0; },
     setTraceMark(m) {
       if (m?.fileId === traceMark?.fileId && m?.ft === traceMark?.ft) return;
       traceMark = m;

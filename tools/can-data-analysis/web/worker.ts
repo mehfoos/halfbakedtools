@@ -38,6 +38,8 @@ import { convertLog, outputStart } from "./convert.ts";
 import type { ConvertSpec, ConvertResult } from "./convert.ts";
 import { diagnoseSteps } from "./diag.ts";
 import type { FileDiag } from "./diag.ts";
+import { overviewSteps } from "./overview.ts";
+import type { FileOverview } from "./overview.ts";
 import { spnNames } from "./faulttext.ts";
 import type { SpnName } from "./faulttext.ts";
 import { WRITERS } from "./writers.ts";
@@ -103,10 +105,12 @@ export type ToWorker =
   | { type: "cancelJob"; job: number }
   /** Stops the long tasks of this kind that wait or run; `tell`: the visitor asked, so each is answered as cancelled. */
   | { type: "stop"; kind: TaskKind; tell: boolean }
-  | { type: "diag"; qid: number; fileIds: number[]; offsets: Record<number, number>; j1939: { all: boolean; chans: string[] }; opts: DiagRequest };
+  | { type: "diag"; qid: number; fileIds: number[]; offsets: Record<number, number>; j1939: { all: boolean; chans: string[] }; opts: DiagRequest }
+  /** The Overview tab: answered twice, first with what the files hold, then again with the Diagnostics results (`opts`). */
+  | { type: "overview"; qid: number; fileIds: number[]; offsets: Record<number, number>; j1939: { all: boolean; chans: string[] }; opts: DiagRequest };
 
 /** Work that can take long on a large log; done one at a time, with "busy" messages while it runs. */
-export type TaskKind = "series" | "calcTest" | "diag";
+export type TaskKind = "series" | "calcTest" | "diag" | "overview";
 
 /** Signal export settings (export.ts does the work). */
 export interface SigExportSpec {
@@ -297,7 +301,7 @@ export interface LayoutOut {
   ch: number | null; id: number; ext: boolean; len: number; data: number[];
   label: string | null;
   /** Each definition: one normally; several for "decode with both" or an unresolved clash. */
-  defs: { dbName: string; line: number; name: string; longName?: string; length: number; sender: string; comment?: string; frameFormat?: string; cycleTimeMs?: number; signals: LayoutSignal[] }[];
+  defs: { dbName: string; /** Names the definition (Party.pid). */ pid: string; line: number; name: string; longName?: string; length: number; sender: string; comment?: string; frameFormat?: string; cycleTimeMs?: number; signals: LayoutSignal[] }[];
 }
 
 export interface DbSummary {
@@ -421,7 +425,9 @@ export type FromWorker =
   | { type: "converted"; job: number; blob: Blob | null; name: string; result: (ConvertResult & { format: string }) | null; error?: string }
   | { type: "exportPlan"; job: number; plan: ExportPlan | null; signals: number; skipped: string[]; error?: string }
   | { type: "exported"; job: number; blob: Blob | null; name: string; plan: ExportPlan | null; skipped: string[]; error?: string }
-  | { type: "diag"; qid: number; files: FileDiag[]; spn: [number, SpnName[]][]; timeline: Timeline; error?: string };
+  | { type: "diag"; qid: number; files: FileDiag[]; spn: [number, SpnName[]][]; timeline: Timeline; error?: string }
+  /** `diag`: null in the first answer, while the checks still run. */
+  | { type: "overview"; qid: number; files: FileOverview[]; diag: FileDiag[] | null; error?: string };
 
 // ---------------------------------------------------------------- state
 
@@ -799,7 +805,7 @@ function layoutFrame(s: FrameStore, fileId: number, i: number): LayoutOut {
     let present: Map<string, DecodedSignal> | null = null;
     if (d.state === "ok") { try { present = new Map(decodeMessage(p.msg, data, data.length).map((x) => [x.name, x])); } catch { present = null; } }
     out.defs.push({
-      dbName: p.dbName, line: p.msg.line, name: p.msg.name, longName: p.msg.longName, length: p.msg.length, sender: p.msg.sender, comment: p.msg.comment,
+      dbName: p.dbName, pid: p.pid, line: p.msg.line, name: p.msg.name, longName: p.msg.longName, length: p.msg.length, sender: p.msg.sender, comment: p.msg.comment,
       frameFormat: p.msg.frameFormat, cycleTimeMs: p.msg.cycleTimeMs,
       signals: p.msg.signals.map((g) => ({
         name: g.name, longName: g.longName, line: g.line, startBit: g.startBit, length: g.length, byteOrder: g.byteOrder, signed: g.signed,
@@ -1088,7 +1094,7 @@ async function drive<T>(steps: Generator<number, T>, stores: FrameStore[], befor
 const tasks: { task: Task; run: (t: Task) => Promise<void>; failed: (words: string) => void }[] = [];
 let pumping = false;
 
-/** Queues a long task. A newer calcTest or diag replaces an older one, whose answer the page no longer waits for. */
+/** Queues a long task. A newer calcTest, diag or overview replaces an older one, whose answer the page no longer waits for. */
 function enqueue(kind: TaskKind, run: (t: Task) => Promise<void>, failed: (words: string) => void): void {
   if (kind !== "series") stopTasks(kind, false);
   tasks.push({ task: { kind, stop: false, tell: false }, run, failed });
@@ -1415,13 +1421,12 @@ async function runExport(m: Extract<ToWorker, { type: "export" | "exportPlan" }>
   }
 }
 
-async function runDiag(m: Extract<ToWorker, { type: "diag" }>, task: Task): Promise<void> {
-  const { list, shifts, tl } = timeline(m.offsets, m.fileIds);
+/** Diagnostics of every file, in steps; `before` of `total`: the frames the task has gone through already. */
+async function diagnoseFiles(m: Extract<ToWorker, { type: "diag" | "overview" }>, { list, shifts }: { list: OpenFile[]; shifts: number[] }, before: number, total: number, task: Task): Promise<FileDiag[]> {
   const jset = new Set(m.j1939.chans);
   const o = m.opts;
   const out: FileDiag[] = [];
-  const stores = list.map((f) => f.store), total = 2 * stores.reduce((n, s) => n + s.count, 0);
-  let before = 0;
+  const stores = list.map((f) => f.store);
   for (const [k, f] of list.entries()) {
     const n = f.store.count;
     out.push(await drive(diagnoseSteps(f.fileId, f.file.name, shifts[k], f.store, {
@@ -1437,8 +1442,32 @@ async function runDiag(m: Extract<ToWorker, { type: "diag" }>, task: Task): Prom
     }), stores, before, total, task));
     before += 2 * n;
   }
+  return out;
+}
+
+async function runDiag(m: Extract<ToWorker, { type: "diag" }>, task: Task): Promise<void> {
+  const at = timeline(m.offsets, m.fileIds), { tl } = at;
+  const out = await diagnoseFiles(m, at, 0, 2 * at.list.reduce((n, f) => n + f.store.count, 0), task);
   const names = spnNames([...dbs.values()].filter((d) => d.db).map((d) => d.db!));
   post({ type: "diag", qid: m.qid, files: out, spn: [...names.entries()], timeline: tl });
+}
+
+/** The Overview tab: two passes over the frames for what each file holds, then the two of Diagnostics. */
+async function runOverview(m: Extract<ToWorker, { type: "overview" }>, task: Task): Promise<void> {
+  const at = timeline(m.offsets, m.fileIds), { list, shifts } = at;
+  const stores = list.map((f) => f.store), all = stores.reduce((n, s) => n + s.count, 0);
+  const out: FileOverview[] = [];
+  let before = 0;
+  for (const [k, f] of list.entries()) {
+    const n = f.store.count;
+    out.push(await drive(overviewSteps(f.fileId, f.file.name, shifts[k], f.store, (ch, id, flags) => {
+      const r = resolveFrame(f.fileId, ch, id, flags);
+      return r ? { label: r.label, clash: r.kind === "clash", pids: r.kind === "clash" ? [] : (r.kind === "one" ? [r.party] : r.parties).map((p) => p.pid) } : null;
+    }), stores, before, 4 * all, task));
+    before += 2 * n;
+  }
+  post({ type: "overview", qid: m.qid, files: out, diag: null });
+  post({ type: "overview", qid: m.qid, files: out, diag: await diagnoseFiles(m, at, before, 4 * all, task) });
 }
 
 self.onmessage = (ev: MessageEvent<ToWorker>) => {
@@ -1638,6 +1667,9 @@ function handle(m: ToWorker): void {
       if (j) j.stop = true;
       break;
     }
+    case "overview":
+      enqueue("overview", (task) => runOverview(m, task), (words) => post({ type: "overview", qid: m.qid, files: [], diag: null, error: words }));
+      break;
     case "diag":
       enqueue("diag", (task) => runDiag(m, task), (words) => post({ type: "diag", qid: m.qid, files: [], spn: [], timeline: timeline(m.offsets).tl, error: words }));
       break;

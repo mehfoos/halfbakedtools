@@ -26,8 +26,8 @@ import { DEFAULT_CYCLE_MULTIPLE } from "./health.ts";
 /** A signal reference with the file given as its index in the configuration's file list (-1: calculated). */
 export interface SavedRef { file: number; ch: number; pid: string; sa: number | null; id: number | null; ext: boolean; signal: string }
 
-export type TabName = "setup" | "trace" | "plots" | "diag" | "convert" | "calc";
-export const TAB_NAMES: TabName[] = ["setup", "trace", "plots", "diag", "convert", "calc"];
+export type TabName = "setup" | "overview" | "trace" | "plots" | "diag" | "convert" | "calc";
+export const TAB_NAMES: TabName[] = ["setup", "overview", "trace", "plots", "diag", "convert", "calc"];
 
 export interface SetupState {
   /** Memory budget in MB as typed. */
@@ -123,7 +123,17 @@ export interface ConvertState {
   };
 }
 
-export interface Settings { setup?: SetupState; trace?: TraceState; plots?: PlotsState; diag?: DiagState; convert?: ConvertState }
+export type OverviewSort = "id" | "count" | "changes";
+export const OVERVIEW_SORTS: OverviewSort[] = ["id", "count", "changes"];
+export interface OverviewState {
+  sort: OverviewSort;
+  /** Every entry of "Worth a look" is listed. */
+  all: boolean;
+  /** The chosen stretch: the file's index and its own times in ns. */
+  range: { file: number; t0: number; t1: number } | null;
+}
+
+export interface Settings { setup?: SetupState; overview?: OverviewState; trace?: TraceState; plots?: PlotsState; diag?: DiagState; convert?: ConvertState }
 
 // ---------------------------------------------------------------- file numbers
 
@@ -165,6 +175,7 @@ export function refMap(fileIds: (number | null)[], names: string[] = []): RefMap
 export function defaultSetup(): SetupState {
   return { budget: String(DEFAULT_BUDGET / (1024 * 1024)), open: { files: true, databases: true, channels: false, memory: false }, foldedFiles: [], foldedDbs: [], dbcUtf8: [] };
 }
+export function defaultOverview(): OverviewState { return { sort: "id", all: false, range: null }; }
 export function defaultTrace(): TraceState {
   const scopes = {} as Record<Scope, boolean>;
   for (const s of SCOPES) scopes[s] = s !== "val";
@@ -263,6 +274,17 @@ function readSetup(src: unknown, nFiles: number, nDbs: number, errors: string[])
   out.foldedFiles = readIndices("Set-up, folded files", src.foldedFiles, nFiles, errors);
   out.foldedDbs = readIndices("Set-up, folded databases", src.foldedDbs, nDbs, errors);
   out.dbcUtf8 = readIndices("Set-up, \"Save as DBC\" encodings", src.dbcUtf8, nDbs, errors);
+  return out;
+}
+
+function readOverview(src: unknown, nFiles: number, errors: string[]): OverviewState {
+  const out = defaultOverview();
+  if (!isObj(src)) { errors.push("Overview settings are not usable and were left out."); return out; }
+  fields("Overview", src, out, {
+    sort: oneOf(OVERVIEW_SORTS), all: isBool,
+    range: (x) => x === null || (isObj(x) && isInt(x.file) && (x.file as number) >= 0 && (x.file as number) < nFiles && isNum(x.t0) && isNum(x.t1) && x.t1 > x.t0),
+  }, errors);
+  if (out.range) out.range = { file: out.range.file, t0: out.range.t0, t1: out.range.t1 };
   return out;
 }
 
@@ -390,6 +412,7 @@ export function readSettings(src: unknown, nFiles: number, nDbs: number, errors:
   const out: Settings = {};
   if (!isObj(src)) { errors.push("The settings part of the file is not usable and was left out."); return out; }
   if (src.setup !== undefined) out.setup = readSetup(src.setup, nFiles, nDbs, errors);
+  if (src.overview !== undefined) out.overview = readOverview(src.overview, nFiles, errors);
   if (src.trace !== undefined) out.trace = readTrace(src.trace, errors);
   if (src.plots !== undefined) out.plots = readPlots(src.plots, nFiles, errors);
   if (src.diag !== undefined) out.diag = readDiag(src.diag, errors);

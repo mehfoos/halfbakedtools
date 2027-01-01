@@ -431,7 +431,7 @@ export function initProjectPanel(app: App): ProjectPanel {
     const outcome = me.applied === "waiting" ? `<p>Putting the settings back…</p>`
       : me.applied === "done" ? (me.problems.length ? `<p><strong>Not put back:</strong></p><ul class="bad">${me.problems.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : `<p class="ok">Every setting in the configuration has been put back.</p>`)
       : !all ? `<p class="muted">The settings that need these files (plots, cursors and zoom, the selected row, Convert's choices) are put back once every file is open and read.</p>` : `<p class="muted">Waiting for the files to be read…</p>`;
-    const TAB_WORD: Record<string, string> = { trace: "Trace", plots: "Plots", diag: "Diagnostics", convert: "Convert", calc: "Calculated" };
+    const TAB_WORD: Record<string, string> = { overview: "Overview", trace: "Trace", plots: "Plots", diag: "Diagnostics", convert: "Convert", calc: "Calculated" };
     const tab = p.settings?.trace?.tab;
     const goBtn = me.applied === "done" && tab && tab !== "setup" ? `<button type="button" class="primary" data-act="tab" data-tab="${tab}">Open ${TAB_WORD[tab]}, the tab last used</button> ` : "";
     $("projNeeds").innerHTML = `

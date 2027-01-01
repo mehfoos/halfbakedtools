@@ -1,5 +1,5 @@
 ---
-// The tool page: tabs in the order of the work. Set-up (the Files, Databases and Configuration panels), then the views: Trace, Plots, Diagnostics, Convert and Calculated (signals); the views open once a log file has been read. Files are read by a background worker inside this page; see ../web/main.ts.
+// The tool page: tabs in the order of the work. Set-up (the Files, Databases and Configuration panels), then the views: Overview, Trace, Plots, Diagnostics, Convert and Calculated (signals); the views open once a log file has been read. Files are read by a background worker inside this page; see ../web/main.ts.
 import ToolLayout from "@site/layouts/ToolLayout.astro";
 import Caveat from "@site/components/Caveat.astro";
 import CanApp from "../components/CanApp.astro";
@@ -14,13 +14,15 @@ const policy = import.meta.env.PROD ? CSP : "";
 ---
 <ToolLayout slug="can-data-analysis" page="index">
   {policy && <meta slot="head" http-equiv="Content-Security-Policy" content={policy} />}
+  <div class="can-intro">
   <h1>CAN data analysis</h1>
   <p class="lede">Open CAN bus log files and look through every frame, in time order or one row per identifier, with signals decoded from DBC files or your own J1939 Digital Annex. Work out new signals with formulas, plot signals, list fault codes from J1939 DM1 and DM2 and check the bus, convert logs to another format, and export signals to CSV or Excel. Your files are read inside this page and never uploaded.</p>
   <Caveat kind="alpha">Under development. Keep your original files and check results against another tool before relying on them. See <a href={methods}>Methods and limits</a>.</Caveat>
   <p class="small sans">To use it with no internet connection: <a href={offline} download="can-data-analysis-offline.html">download the offline copy</a> (one HTML file, about 2.3 MB, with everything on this page; the same version as this page, and it does not update itself; checked in Chrome only).</p>
+  </div>
   <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
 
-  <CanApp methods={methods} />
+  <CanApp methods={methods} home={base} />
   <script>
     import "../web/main.ts";
   </script>

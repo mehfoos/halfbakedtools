@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { serialiseProject, parseProject, PROJECT_KIND, PROJECT_VERSION } from "./project.ts";
 import type { Project } from "./project.ts";
 import { defaultFilter } from "./trace.ts";
-import { readSettings, refMap, defaultSetup, defaultTrace, defaultPlots, defaultDiag, defaultConvert, refWords } from "./config.ts";
+import { readSettings, refMap, defaultSetup, defaultOverview, defaultTrace, defaultPlots, defaultDiag, defaultConvert, refWords } from "./config.ts";
 import type { Settings, SavedRef } from "./config.ts";
 import { CALC_FILE } from "./calc.ts";
 
@@ -15,6 +15,7 @@ const ref = (file: number, signal: string, ch = 1): SavedRef => ({ file, ch, pid
 function fullSettings(): Settings {
   return {
     setup: { budget: "512", open: { files: false, databases: false, channels: true, memory: true }, foldedFiles: [1], foldedDbs: [0], dbcUtf8: [0] },
+    overview: { sort: "changes", all: true, range: { file: 1, t0: 1.5e9, t1: 2.5e9 } },
     trace: {
       tab: "plots", beside: true, split: 0.62, open: { filters: true, claims: true },
       find: { query: "DE AD", scopes: { id: false, data: true, msg: false, sig: true, val: true, j1939: false, text: false }, matchCase: true, wholeWord: true },
@@ -70,7 +71,7 @@ test("configuration version 3: every setting is read back the same, and saving a
 });
 
 test("the defaults are read back the same too", () => {
-  const s: Settings = { setup: defaultSetup(), trace: defaultTrace(), plots: defaultPlots(), diag: defaultDiag(), convert: defaultConvert() };
+  const s: Settings = { setup: defaultSetup(), overview: defaultOverview(), trace: defaultTrace(), plots: defaultPlots(), diag: defaultDiag(), convert: defaultConvert() };
   const back = parseProject(serialiseProject(sample(s)));
   assert.deepEqual(back.errors, []);
   assert.deepEqual(back.project!.settings, s);
@@ -106,6 +107,8 @@ test("unusable settings are listed and replaced by defaults; references to files
   const j = JSON.parse(serialiseProject(sample()));
   const s = j.settings;
   s.setup.foldedFiles = [1, 7];          // 7: no such file
+  s.overview.sort = "colour";
+  s.overview.range.file = 9;             // no such file
   s.trace.tab = "nowhere";
   s.trace.split = 2;                     // outside 0.3 to 0.7
   delete s.trace.goto.text;
@@ -120,6 +123,7 @@ test("unusable settings are listed and replaced by defaults; references to files
   const r = parseProject(JSON.stringify(j));
   const got = r.project!.settings!;
   assert.deepEqual(got.setup!.foldedFiles, [1]);
+  assert.deepEqual(got.overview, { sort: "id", all: true, range: null });
   assert.equal(got.trace!.tab, "setup");
   assert.equal(got.trace!.split, 0.5);
   assert.equal(got.trace!.goto.text, "");
@@ -132,7 +136,7 @@ test("unusable settings are listed and replaced by defaults; references to files
   assert.equal(got.diag!.faultText.length, 2);
   assert.equal(got.convert!.log.channels.length, 2);
   assert.equal(got.convert!.signals.chosen.length, 1);
-  const want = [/folded files: 7/, /"tab" is not usable/, /"split" is not usable/, /"text" is missing/, /"view" is not usable/, /cursor B/, /names a file that is not in the configuration/,
+  const want = [/folded files: 7/, /Overview: "sort" is not usable/, /Overview: "range" is not usable/, /"tab" is not usable/, /"split" is not usable/, /"text" is missing/, /"view" is not usable/, /cursor B/, /names a file that is not in the configuration/,
     /line style of Mode/, /"side" is not usable/, /row 3 repeats/, /row 4 is not usable/, /Convert, channels/, /Convert, chosen signals/];
   for (const w of want) assert.ok(r.errors.some((e) => w.test(e)), `expected an error like ${w}: ${r.errors.join(" | ")}`);
   assert.equal(r.errors.length, want.length, r.errors.join(" | "));

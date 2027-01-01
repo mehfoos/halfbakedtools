@@ -1,17 +1,19 @@
 ---
-// The tool's working area: the tab bar and every tab's panel (Set-up, Trace, Plots, Diagnostics, Convert, Calculated).
+// The tool's working area: the tab bar and every tab's panel (Set-up, Overview, Trace, Plots, Diagnostics, Convert, Calculated).
 // Used by the tool page (pages/index.astro) and by the single-file offline copy (pages/offline.astro), so both carry
 // the same markup with the same element ids; web/main.ts runs it. Each page adds its own heading, notes, security
 // policy, styles and script.
 import Caveat from "@site/components/Caveat.astro";
+import { KINDS } from "@site/lib/caveats.ts";
+import { STATUS_LABEL, toolBySlug } from "@site/lib/tools.ts";
 import { DEFAULT_BUDGET } from "../web/store.ts";
 import { DEFAULT_DM1_GAP_NS } from "../web/faults.ts";
 import { DEFAULT_CYCLE_MULTIPLE } from "../web/health.ts";
 import { icon } from "../web/icons.ts";
 import { viewerBundle } from "../web/viewer-build.ts";
 
-interface Props { /** Address of the methods page (the site's, from the offline copy). */ methods: string }
-const { methods } = Astro.props;
+interface Props { /** Address of the methods page (the site's, from the offline copy). */ methods: string; /** The site's front page. */ home: string }
+const { methods, home } = Astro.props;
 const budgetMb = DEFAULT_BUDGET / (1024 * 1024);
 // Icons are drawn by hand for this tool (web/icons.ts) and put into the page here, each hidden from screen readers;
 // the control carries the name.
@@ -21,9 +23,19 @@ const TRI = `<span class="tri" aria-hidden="true">${icon("chevron")}</span>`;
 // carried here as data that the browser never runs.
 const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c");
 ---
+<!-- Shown in place of the site heading, the page heading and its notes once a log is open ("can-ready", main.ts), so that the work starts near the top of the window; "About this tool" brings them back. -->
+<div class="strip can-wide sans" id="strip">
+  <a href={home} class="striphome">Half-Baked Tools</a>
+  <h1 class="stripname">CAN data analysis</h1>
+  <span class="caveat-kind">{STATUS_LABEL[toolBySlug("can-data-analysis").status]}</span>
+  <span class="stripnote">Check results against another tool. <a href={methods}>Methods and limits</a></span>
+  <button type="button" class="tb" id="aboutBtn" aria-expanded="false">About this tool</button>
+</div>
+<div class="toast sans" id="toast" role="status" hidden></div>
 <div class="tabbar can-wide" id="tabs">
   <div class="tabs" role="tablist" aria-label="Steps and views">
     <button type="button" role="tab" id="tab-setup" aria-controls="setupPanel" aria-selected="true" data-tip="Files, databases, channels and the configuration file">Set-up<span class="warnmark tabwarn" id="setupWarn" hidden><Fragment set:html={I("warn")} /><span class="sr-only">, needs attention</span></span></button>
+    <button type="button" role="tab" id="tab-over" aria-controls="overPanel" aria-selected="false" tabindex="-1" aria-disabled="true" data-tip="Open a log file first">Overview</button>
     <button type="button" role="tab" id="tab-trace" aria-controls="tracePanel" aria-selected="false" tabindex="-1" aria-disabled="true" data-tip="Open a log file first">Trace</button>
     <button type="button" role="tab" id="tab-plots" aria-controls="plotsPanel" aria-selected="false" tabindex="-1" aria-disabled="true" data-tip="Open a log file first">Plots</button>
     <button type="button" role="tab" id="tab-diag" aria-controls="diagPanel" aria-selected="false" tabindex="-1" aria-disabled="true" data-tip="Open a log file first">Diagnostics</button>
@@ -48,6 +60,7 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
   <div class="drop" id="drop">
     <p><label class="button primary">Choose log files<input id="pick" class="sr-only" type="file" multiple /></label></p>
     <p>or drop them here. Vector ASC and BLF, PEAK TRC and candump logs; several at once.</p>
+    <p class="small">No log to hand? <button type="button" class="small" id="exampleBtn">Try a made-up 60-second drive</button></p>
   </div>
   <div class="listbar" id="fileListBar" hidden><button type="button" class="ibtn" data-all="collapse" data-list="fileList" aria-label="Collapse every file" data-tip="Collapse every file"><Fragment set:html={I("collapseAll")} /></button><button type="button" class="ibtn" data-all="expand" data-list="fileList" aria-label="Expand every file" data-tip="Expand every file"><Fragment set:html={I("expandAll")} /></button></div>
   <ul class="files" id="fileList" aria-live="polite"></ul>
@@ -114,8 +127,8 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
 </section>
 
   <div class="nextbar sans" id="nextBar">
-    <p class="small muted" id="nextNone">Open a log file first: the Trace, Plots, Diagnostics, Convert and Calculated tabs then open.</p>
-    <button type="button" class="primary" id="nextTrace" hidden><span>Next: Trace</span><Fragment set:html={I("next")} /></button>
+    <p class="small muted" id="nextNone">Open a log file first: the Overview, Trace, Plots, Diagnostics, Convert and Calculated tabs then open.</p>
+    <button type="button" class="primary" id="nextTrace" hidden><span>Next: Overview</span><Fragment set:html={I("next")} /></button>
   </div>
 </section>
 
@@ -125,11 +138,19 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
   <div id="clashBody"></div>
 </dialog>
 
+<section class="panel can-wide sans" id="overPanel" role="tabpanel" aria-labelledby="tab-over" hidden>
+  <h2 class="sr-only">Overview</h2>
+  <div id="overBody"></div>
+</section>
+
 <div class="splitbox can-wide" id="splitBox">
 
 <section class="panel can-wide" id="tracePanel" role="tabpanel" aria-labelledby="traceH" hidden>
   <h2 id="traceH" class="sr-only">Trace</h2>
-  <p class="notice" id="tzNote" role="status" hidden></p>
+  <details class="notefold sans small" id="tzNote" hidden>
+    <summary><span class="caveat-kind">Times</span> These files keep time differently, so merged rows may be out by a time-zone difference. <span class="more">Why, and what to do</span></summary>
+    <p class="notice">These files recorded their start times differently: ASC, TRC and BLF files give the local clock time with no time zone, while candump gives UTC. When they are merged, files may be out by the time-zone difference. To correct that, pick the same event in two files (select a row, then "Line up another file with this row…" under the trace), or type a "Time offset (s)" for a file in the Files panel.</p>
+  </details>
   <div class="tbar" role="toolbar" aria-label="Trace view">
     <label class="grp">Show <select id="viewFiles"></select></label>
     <div class="grp segmented" role="radiogroup" aria-label="Rows">
@@ -228,7 +249,10 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
       <span id="posText" aria-live="polite"></span>
     </div>
   </div>
-  <Caveat kind="unverified" id="jCaveat" hidden>J1939: priority, PGN and addresses, transport sessions, DM1 and DM2, requests and address claims are read by rules from open descriptions (the Linux kernel's J1939 documentation, CSS Electronics' guides and the pretty_j1939 program), not from the SAE standards, which this project has not read. Not yet checked against the SAE standard. See <a href={methods}>Methods and limits</a>.</Caveat>
+  <details class="notefold sans small" id="jCaveat" hidden>
+    <summary><span class="caveat-kind">{KINDS.unverified.label}</span> The J1939 fields are not checked against the SAE standard. <span class="more">Why</span></summary>
+    <Caveat kind="unverified">J1939: priority, PGN and addresses, transport sessions, DM1 and DM2, requests and address claims are read by rules from open descriptions (the Linux kernel's J1939 documentation, CSS Electronics' guides and the pretty_j1939 program), not from the SAE standards, which this project has not read. Not yet checked against the SAE standard. See <a href={methods}>Methods and limits</a>.</Caveat>
+  </details>
 
   <div class="filtwrap">
   <details class="filters" id="filters">
@@ -300,6 +324,7 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
 
   <p class="countline" id="countLine" aria-live="polite"></p>
   <p class="small muted sans" id="legend" hidden>Underlined bytes changed since that identifier's previous frame. Point at a column heading, or open the help (?), for what each column shows.</p>
+  <div class="tracebox">
   <div class="gwrap">
     <div class="grid chrono" id="grid" role="grid" aria-label="Trace" aria-rowcount="0">
       <div class="ghead" role="row" id="ghead"></div>
@@ -309,8 +334,12 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
       </div>
     </div>
   </div>
+  <aside class="tside sans small" id="tside" aria-label="Details of the selected row">
+    <div class="inspect" id="inspect" hidden></div>
+    <div class="detail" id="detail" aria-live="polite"><p class="muted">Select a row to see all of it here.</p></div>
+  </aside>
+  </div>
   <p class="notice sans small" id="alignBar" role="status" hidden></p>
-  <div class="detail" id="detail" aria-live="polite"><p class="muted">Select a row to see all of it here.</p></div>
   <div class="layout" id="layoutBox" aria-labelledby="layoutH" role="region" hidden></div>
   <details id="claims" class="claims" hidden>
     <summary>Address claims (J1939) <span class="summary-note" id="claimsNote"></span></summary>
@@ -420,7 +449,10 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
 
 <section class="panel can-wide" id="diagPanel" role="tabpanel" aria-labelledby="diagH" hidden>
   <h2 id="diagH" class="sr-only">Diagnostics</h2>
-  <Caveat kind="unverified">DM1 and DM2 are read by rules from open descriptions (CSS Electronics' J1939-73 guide, the Linux kernel's J1939 documentation, pretty_j1939), not from the SAE standards, which this project has not read. Not yet checked against the SAE standard. See <a href={methods}>Methods and limits</a>.</Caveat>
+  <details class="notefold sans small">
+    <summary><span class="caveat-kind">{KINDS.unverified.label}</span> DM1 and DM2 are not checked against the SAE standard. <span class="more">Why</span></summary>
+    <Caveat kind="unverified">DM1 and DM2 are read by rules from open descriptions (CSS Electronics' J1939-73 guide, the Linux kernel's J1939 documentation, pretty_j1939), not from the SAE standards, which this project has not read. Not yet checked against the SAE standard. See <a href={methods}>Methods and limits</a>.</Caveat>
+  </details>
   <details class="settings" id="diagSettings">
     <summary>Settings <span class="summary-note" id="diagSetNote"></span></summary>
     <div class="details-body sans small">
@@ -463,7 +495,10 @@ const plotViewer = JSON.stringify(await viewerBundle()).replace(/</g, "\\u003c")
   </div>
   <div class="cvpart" id="cvLog" role="tabpanel" aria-labelledby="cvTabLog">
   <p class="small muted sans cvintro">The frames of the open log files, written again as Vector ASC or BLF, PEAK TRC or a candump log, with a choice of files, channels, time and identifiers.</p>
-  <Caveat kind="unverified">The files are written by this tool's own code from published format facts. Not yet checked by opening them in Vector's or PEAK's own tools. Keep your original files.</Caveat>
+  <details class="notefold sans small">
+    <summary><span class="caveat-kind">{KINDS.unverified.label}</span> Files written here have not been opened in Vector's or PEAK's own tools. Keep your original files. <span class="more">Why</span></summary>
+    <Caveat kind="unverified">The files are written by this tool's own code from published format facts. Not yet checked by opening them in Vector's or PEAK's own tools. Keep your original files.</Caveat>
+  </details>
   <div class="cgrid sans small">
     <span class="lab">Files</span><div class="opts" id="cvFiles"></div>
     <label class="lab" for="cvFormat">Format</label>

@@ -11,6 +11,7 @@ import type { RateRow, BusLoad } from "./health.ts";
 import type { App } from "./ui-common.ts";
 import { $, esc, nf } from "./ui-common.ts";
 import type { DmLamps } from "./j1939types.ts";
+import { timeLink } from "./toast.ts";
 import type { DiagState } from "./config.ts";
 
 export interface DiagUi {
@@ -20,6 +21,8 @@ export interface DiagUi {
   dataChanged(): void;
   /** The settings, the open parts and the fault text table, for the configuration file (config.ts). */
   getState(): DiagState;
+  /** The settings as the worker takes them (the Overview uses the same), or words when one cannot be used. */
+  options(): DiagRequest | string;
   setState(s: DiagState): void;
 }
 
@@ -28,6 +31,7 @@ const plural = (n: number, one: string, many = one + "s") => `${nf(n)} ${n === 1
 const hex2 = (b: number) => (b < 16 ? "0" : "") + b.toString(16).toUpperCase();
 const sa = (a: number) => `0x${hex2(a)} (${a})`;
 const sec = (ns: number) => (ns / 1e9).toLocaleString("en-GB", { minimumFractionDigits: 3, maximumFractionDigits: 6, useGrouping: false });
+const tl = (ns: number) => timeLink(ns, `${sec(ns)} s`);
 const dur = (ns: number | null) => (ns === null ? "NA" : `${(ns / 1e9).toLocaleString("en-GB", { maximumFractionDigits: 6, useGrouping: false })} s`);
 const idText = (r: RateRow) => (r.kind === "pgn-sa" ? `PGN ${r.pgn} (0x${r.pgn!.toString(16).toUpperCase().padStart(4, "0")}) from ${sa(r.sa!)}` : `0x${r.id.toString(16).toUpperCase().padStart(r.ext ? 8 : 3, "0")}`);
 
@@ -44,13 +48,19 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
   const offsets = () => { const o: Record<number, number> = {}; for (const f of app.logs()) o[f.id] = f.offset; return o; };
   const num = (id: string): number | null => { const v = ($(id) as HTMLInputElement).value.trim(); return v === "" ? null : Number(v); };
 
-  function request(): string | null {
+  /** The settings as the worker takes them, or words when one cannot be used. */
+  function options(): DiagRequest | string {
     const gap = num("diagGap"), mult = num("diagMult"), user = num("diagUserGap"), rate = num("diagRate");
     if (!(gap !== null && gap > 0)) return "The DM1 silence must be a number of seconds above zero.";
     if (!(mult !== null && mult > 0)) return "The cycle-time multiple must be above zero.";
     if (user !== null && !(user > 0)) return "Your gap threshold must be a number of seconds above zero, or empty.";
     if (rate !== null && !(rate > 0)) return "The bit rate must be a number of kbit/s above zero, or empty.";
-    const opts: DiagRequest = { dm1GapS: gap, cycleMultiple: mult, gapS: user, userOverCycle: ($("diagUserOver") as HTMLInputElement).checked, bitRate: rate === null ? null : rate * 1000 };
+    return { dm1GapS: gap, cycleMultiple: mult, gapS: user, userOverCycle: ($("diagUserOver") as HTMLInputElement).checked, bitRate: rate === null ? null : rate * 1000 };
+  }
+
+  function request(): string | null {
+    const opts = options();
+    if (typeof opts === "string") return opts;
     const ids = app.logs().filter((f) => f.channels.length > 0).map((f) => f.id);
     if (!ids.length) return "No file with frames is open.";
     app.send({ type: "diag", qid: ++qid, fileIds: ids, offsets: offsets(), j1939: j1939(), opts });
@@ -85,8 +95,8 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
   const lampWords = (l: DmLamps) => `MIL ${l.mil}/${l.milFlash}, red stop ${l.rsl}/${l.rslFlash}, amber ${l.awl}/${l.awlFlash}, protect ${l.pl}/${l.plFlash}`;
 
   function periodText(p: ActivePeriod, shift: number): string {
-    const start = `${sec(p.start + shift)} s${p.startKnown ? "" : ` <abbr title="It was already listed in the first DM1 of this address (or the first after a silence): it may have been active earlier.">possibly active earlier</abbr>`}`;
-    const end = p.endKind === "not listed" ? `${sec(p.end! + shift)} s, ${periodEndText(p)}` : p.endKind === "no DM1" ? `last listed ${sec(p.lastListed + shift)} s, then ${periodEndText(p)}` : `${periodEndText(p)} (${sec(p.lastListed + shift)} s)`;
+    const start = `${tl(p.start + shift)}${p.startKnown ? "" : ` <abbr title="It was already listed in the first DM1 of this address (or the first after a silence): it may have been active earlier.">possibly active earlier</abbr>`}`;
+    const end = p.endKind === "not listed" ? `${tl(p.end! + shift)}, ${periodEndText(p)}` : p.endKind === "no DM1" ? `last listed ${tl(p.lastListed + shift)}, then ${periodEndText(p)}` : `${periodEndText(p)} (${sec(p.lastListed + shift)} s)`;
     return `from ${start} to ${end}`;
   }
 
@@ -120,7 +130,7 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
         const d1 = c.dm1, d2 = c.dm2;
         const periods = d1 ? `<ul class="plain">${d1.periods.map((p) => `<li>${periodText(p, f.shift)}</li>`).join("")}</ul><span class="muted">${plural(d1.count, "DM1 message")} listed it</span>` : `<span class="muted">never in a DM1</span>`;
         const oc = [...(d1?.oc ?? []).map((o) => `${o.oc} at ${sec(o.t + f.shift)} s`), ...(d2?.oc ?? []).map((o) => `DM2: ${o.oc} at ${sec(o.t + f.shift)} s`)].join("; ") || "NA";
-        const prev = d2 ? `listed in ${plural(d2.count, "DM2 message")}, ${sec(d2.first + f.shift)} to ${sec(d2.last + f.shift)} s` : `<span class="muted">not in a DM2</span>`;
+        const prev = d2 ? `listed in ${plural(d2.count, "DM2 message")}, ${sec(d2.first + f.shift)} to ${tl(d2.last + f.shift)}` : `<span class="muted">not in a DM2</span>`;
         h += `<tr>${several ? `<td>${esc(f.name)}</td>` : ""}<td>${c.ch}</td><td>${sa(c.sa)}</td><td>${c.spn === null ? "NA" : c.spn}</td><td>${c.fmi === null ? "NA" : c.fmi}</td><td>${wordsOf(c)}${c.notes.length ? `<br><span class="muted">${c.notes.map(esc).join("; ")}</span>` : ""}${c.spn === null ? `<br><span class="mono">${esc(c.raw)}</span>` : ""}</td><td>${periods}</td><td>${esc(oc)}</td><td>${prev}</td></tr>`;
       }
       h += `</tbody></table></div>`;
@@ -134,14 +144,14 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
   }
 
   function addrHtml(f: FileDiag, a: SaTrack, several: boolean): string {
-    const lamps = (list: SaTrack["lamps1"], what: string) => list.length ? `<li>${what} lamps: <ul class="plain">${list.map((l) => `<li>${esc(lampWords(l.lamps))}: ${sec(l.first + f.shift)} to ${sec(l.last + f.shift)} s (${plural(l.count, "message")})</li>`).join("")}</ul></li>` : "";
-    const gaps = a.gaps.length ? `<li>DM1 silences: ${a.gaps.map((g) => `${sec(g.from + f.shift)} to ${sec(g.to + f.shift)} s (no DM1 for ${dur(g.to - g.from)}${g.toEnd ? " until the end of the log" : ""})`).join("; ")}</li>` : "";
+    const lamps = (list: SaTrack["lamps1"], what: string) => list.length ? `<li>${what} lamps: <ul class="plain">${list.map((l) => `<li>${esc(lampWords(l.lamps))}: ${sec(l.first + f.shift)} to ${tl(l.last + f.shift)} (${plural(l.count, "message")})</li>`).join("")}</ul></li>` : "";
+    const gaps = a.gaps.length ? `<li>DM1 silences: ${a.gaps.map((g) => `${sec(g.from + f.shift)} to ${tl(g.to + f.shift)} (no DM1 for ${dur(g.to - g.from)}${g.toEnd ? " until the end of the log" : ""})`).join("; ")}</li>` : "";
     const fill = a.filler.ff + a.filler.zero;
     const filler = fill ? `<li>${plural(fill, "group")} of four bytes not read as fault codes (filler): ${[a.filler.ff ? `${nf(a.filler.ff)} of four 0xFF bytes` : "", a.filler.zero ? `${nf(a.filler.zero)} of four zero bytes among other codes` : ""].filter(Boolean).join(", ")}.</li>` : "";
-    const dm2 = a.dm2Lists.length ? `<li>DM2 lists: <ul class="plain">${a.dm2Lists.map((l) => `<li>${sec(l.first + f.shift)} to ${sec(l.last + f.shift)} s (${plural(l.count, "message")}): ${l.codes.length ? nf(l.codes.length) + " previously active " + (l.codes.length === 1 ? "code" : "codes") : esc(l.note ?? "no previously active fault codes")}</li>`).join("")}</ul></li>` : "";
-    const bad = a.unreadable.length ? `<li>${nf(a.unreadable.length)} messages too short to read: ${a.unreadable.slice(0, 5).map((u) => `DM${u.dm} at ${sec(u.t + f.shift)} s (${esc(u.note)})`).join("; ")}${a.unreadable.length > 5 ? "; …" : ""}</li>` : "";
+    const dm2 = a.dm2Lists.length ? `<li>DM2 lists: <ul class="plain">${a.dm2Lists.map((l) => `<li>${sec(l.first + f.shift)} to ${tl(l.last + f.shift)} (${plural(l.count, "message")}): ${l.codes.length ? nf(l.codes.length) + " previously active " + (l.codes.length === 1 ? "code" : "codes") : esc(l.note ?? "no previously active fault codes")}</li>`).join("")}</ul></li>` : "";
+    const bad = a.unreadable.length ? `<li>${nf(a.unreadable.length)} messages too short to read: ${a.unreadable.slice(0, 5).map((u) => `DM${u.dm} at ${tl(u.t + f.shift)} (${esc(u.note)})`).join("; ")}${a.unreadable.length > 5 ? "; …" : ""}</li>` : "";
     const back = a.backwards.length ? `<li>${nf(a.backwards.length)} messages earlier than the one before from this address (times go backwards): not used.</li>` : "";
-    const span = a.firstDm1 === null ? "no DM1" : `DM1 from ${sec(a.firstDm1 + f.shift)} to ${sec(a.lastDm1! + f.shift)} s`;
+    const span = a.firstDm1 === null ? "no DM1" : `DM1 from ${sec(a.firstDm1 + f.shift)} to ${tl(a.lastDm1! + f.shift)}`;
     return `<div class="small"><h4>${several ? esc(f.name) + ", " : ""}channel ${a.ch}, source ${sa(a.sa)}</h4><ul>
       <li>${nf(a.dm1)} DM1 and ${plural(a.dm2, "DM2 message")} (${nf(a.transported)} by transport protocol); ${span}.</li>${lamps(a.lamps1, "DM1")}${lamps(a.lamps2, "DM2")}${gaps}${filler}${dm2}${bad}${back}</ul></div>`;
   }
@@ -149,7 +159,7 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
   // ---------------------------------------------------------------- bus health
 
   function loadText(b: BusLoad, shift: number): string {
-    if (b.method === "file") return `from the file's own statistics: ${b.file.filter((s) => s.value !== null).slice(0, 10).map((s) => `${esc(s.value!)}${s.t !== null ? ` at ${sec(s.t + shift)} s` : ""}`).join("; ")}${b.file.length > 10 ? "; …" : ""}`;
+    if (b.method === "file") return `from the file's own statistics: ${b.file.filter((s) => s.value !== null).slice(0, 10).map((s) => `${esc(s.value!)}${s.t !== null ? ` at ${tl(s.t + shift)}` : ""}`).join("; ")}${b.file.length > 10 ? "; …" : ""}`;
     if (b.method === "at least") return b.atLeastPct === null || b.atLeastPct === undefined ? `not computed: ${esc(b.why ?? "")}` : `at least ${b.atLeastPct.toLocaleString("en-GB", { maximumFractionDigits: 2 })} % at ${nf((b.bitRate ?? 0) / 1000)} kbit/s (${nf(b.frames ?? 0)} classic frames over ${dur(b.spanNs ?? null)}; stuff bits not counted)${b.note ? `; ${esc(b.note)}` : ""}`;
     return `not computed: ${esc(b.why ?? "")}`;
   }
@@ -166,9 +176,9 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
         const ev = [...hl.errorEvents.map((e) => ({ ...e, k: "error" })), ...hl.stateEvents.map((e) => ({ ...e, k: "state", attachedToFrame: false }))].sort((a, b) => (a.t ?? 0) - (b.t ?? 0));
         h += `<details class="small"><summary>Error and controller state records (${nf(hl.errorEventCount + hl.stateEventCount)})</summary><ul>${ev.slice(0, ROWS_SHOWN).map((e) => `<li>${e.t === null ? "no time" : sec(e.t + f.shift) + " s"}${e.ch !== null ? `, channel ${e.ch}` : ""}: ${esc(e.text)}${e.attachedToFrame ? " (on an error frame)" : ""}</li>`).join("")}</ul>${ev.length > ROWS_SHOWN ? `<p>The first ${ROWS_SHOWN} are listed.</p>` : ""}${hl.errorEventCount + hl.stateEventCount > ev.length ? `<p>${nf(hl.errorEventCount + hl.stateEventCount - ev.length)} more are counted but not kept.</p>` : ""}</details>`;
       }
-      h += `<p class="small">Bus load per channel: </p><ul class="small">${hl.busLoad.map((b) => `<li>Channel ${b.ch}: ${loadText(b, f.shift)}${b.fdLeftOut ? `; ${nf(b.fdLeftOut)} CAN FD frames: not computed for CAN FD frames` : ""}</li>`).join("")}${hl.statsNoChannel.length ? `<li>Statistics records with no channel (${nf(hl.statsNoChannel.length)}): ${hl.statsNoChannel.slice(0, 10).map((x) => `${esc(x.value ?? x.text)}${x.t !== null ? ` at ${sec(x.t + f.shift)} s` : ""}`).join("; ")}${hl.statsNoChannel.length > 10 ? "; …" : ""}</li>` : ""}</ul>`;
+      h += `<p class="small">Bus load per channel: </p><ul class="small">${hl.busLoad.map((b) => `<li>Channel ${b.ch}: ${loadText(b, f.shift)}${b.fdLeftOut ? `; ${nf(b.fdLeftOut)} CAN FD frames: not computed for CAN FD frames` : ""}</li>`).join("")}${hl.statsNoChannel.length ? `<li>Statistics records with no channel (${nf(hl.statsNoChannel.length)}): ${hl.statsNoChannel.slice(0, 10).map((x) => `${esc(x.value ?? x.text)}${x.t !== null ? ` at ${tl(x.t + f.shift)}` : ""}`).join("; ")}${hl.statsNoChannel.length > 10 ? "; …" : ""}</li>` : ""}</ul>`;
       if (hl.incompleteSessions.length) {
-        h += `<details class="small"><summary>J1939 transport sessions that did not complete (${nf(hl.incompleteSessions.length)})</summary><ul>${hl.incompleteSessions.slice(0, ROWS_SHOWN).map((s) => `<li>channel ${s.ch}, ${sa(s.sa)} to ${s.da === 0xff ? "all" : sa(s.da)}, PGN ${s.pgn}, ${s.kind === "bam" ? "BAM" : "RTS/CTS"}, ${sec(s.start + f.shift)} to ${sec(s.end + f.shift)} s: ${esc(s.status)}${s.note ? ` (${esc(s.note)})` : ""}</li>`).join("")}</ul></details>`;
+        h += `<details class="small"><summary>J1939 transport sessions that did not complete (${nf(hl.incompleteSessions.length)})</summary><ul>${hl.incompleteSessions.slice(0, ROWS_SHOWN).map((s) => `<li>channel ${s.ch}, ${sa(s.sa)} to ${s.da === 0xff ? "all" : sa(s.da)}, PGN ${s.pgn}, ${s.kind === "bam" ? "BAM" : "RTS/CTS"}, ${sec(s.start + f.shift)} to ${tl(s.end + f.shift)}: ${esc(s.status)}${s.note ? ` (${esc(s.note)})` : ""}</li>`).join("")}</ul></details>`;
       } else h += `<p class="small">J1939 transport sessions: ${hl.sessionsByStatus.length ? "all complete" : "none"}.</p>`;
       if (hl.dbChecked) {
         const lenRows = hl.rows.filter((r) => r.lengthDiffers > 0);
@@ -182,7 +192,7 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
       h += `<details class="small idtable" data-key="${esc(key)}"${openIds.has(key) ? " open" : ""}><summary>Frames per identifier, time between them, and gaps <span class="summary-note">${plural(all.length, "identifier")}, ${nf(withGaps.length)} with gaps${unchecked ? `, ${nf(unchecked)} not checked (no cycle time or threshold)` : ""}</span></summary>
         <p><label><input type="checkbox" class="gapsonly"${gapsOnly ? " checked" : ""} /> Only rows with gaps</label></p><p>Gap rule: longer than the database cycle time × ${esc(($("diagMult") as HTMLInputElement).value)}${num("diagUserGap") !== null ? `, or longer than your ${esc(($("diagUserGap") as HTMLInputElement).value)} s${($("diagUserOver") as HTMLInputElement).checked ? " (yours used everywhere)" : " where no cycle time is given"}` : "; identifiers without a cycle time get no gap check unless you set a threshold"}. Each row says which rule applied.</p>
         <div class="tablewrap"><table class="data"><thead><tr><th scope="col">Ch</th><th scope="col">Identifier</th><th scope="col">Message</th><th scope="col">Frames</th><th scope="col">Smallest</th><th scope="col">Mean</th><th scope="col">Largest</th><th scope="col">Gap threshold</th><th scope="col">Gaps</th></tr></thead><tbody>
-        ${rows.slice(0, ROWS_SHOWN).map((r) => `<tr><td>${r.ch}</td><td class="mono">${idText(r)}</td><td>${esc(r.msg?.name ?? "")}</td><td>${nf(r.count)}${r.remote ? ` (${nf(r.remote)} remote)` : ""}</td><td>${dur(r.minNs)}</td><td>${dur(r.meanNs)}</td><td>${dur(r.maxNs)}</td><td>${r.threshold ? `${dur(r.threshold.ns)} (${r.threshold.from === "user" ? "yours" : `cycle time ${r.msg?.cycleTimeMs} ms`})` : "none"}</td><td>${r.threshold ? nf(r.gapCount) + (r.gaps.length ? `: ${r.gaps.slice(0, 3).map((g) => g.fromStart ? `from the start of the log to ${sec(g.to + f.shift)} s` : g.toEnd ? `${sec(g.from + f.shift)} s until the end of the log` : `${sec(g.from + f.shift)} to ${sec(g.to + f.shift)} s`).join("; ")}${r.gapCount > 3 ? "; …" : ""}` : "") : "not checked"}</td></tr>`).join("")}
+        ${rows.slice(0, ROWS_SHOWN).map((r) => `<tr><td>${r.ch}</td><td class="mono">${idText(r)}</td><td>${esc(r.msg?.name ?? "")}</td><td>${nf(r.count)}${r.remote ? ` (${nf(r.remote)} remote)` : ""}</td><td>${dur(r.minNs)}</td><td>${dur(r.meanNs)}</td><td>${dur(r.maxNs)}</td><td>${r.threshold ? `${dur(r.threshold.ns)} (${r.threshold.from === "user" ? "yours" : `cycle time ${r.msg?.cycleTimeMs} ms`})` : "none"}</td><td>${r.threshold ? nf(r.gapCount) + (r.gaps.length ? `: ${r.gaps.slice(0, 3).map((g) => g.fromStart ? `from the start of the log to ${tl(g.to + f.shift)}` : g.toEnd ? `${tl(g.from + f.shift)} until the end of the log` : `${sec(g.from + f.shift)} to ${tl(g.to + f.shift)}`).join("; ")}${r.gapCount > 3 ? "; …" : ""}` : "") : "not checked"}</td></tr>`).join("")}
         </tbody></table></div>${rows.length > ROWS_SHOWN ? `<p>The first ${ROWS_SHOWN} rows are listed.</p>` : ""}${gapsOnly && !rows.length ? `<p>No identifier has a gap.</p>` : ""}</details>`;
     }
     box.innerHTML = h;
@@ -306,5 +316,6 @@ export function initDiag(app: App, j1939: () => { all: boolean; chans: string[] 
     shown() { visible = true; jAll.checked = j1939().all; if (stale) run(); },
     hidden() { visible = false; },
     dataChanged() { stale = true; if (visible) run(); },
+    options,
   };
 }

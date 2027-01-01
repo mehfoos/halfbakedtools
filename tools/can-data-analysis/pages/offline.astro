@@ -91,11 +91,13 @@ const built = new Date().toISOString().slice(0, 10);
   </head>
   <body>
     <main class="wrap">
+      <div class="can-intro">
       <h1>CAN data analysis (offline copy)</h1>
       <p class="lede">Open CAN bus log files and look through every frame, decode signals with DBC files or your own J1939 Digital Annex, plot them, work out calculated signals, list fault codes, check the bus, convert logs and export signals. This file runs on its own, from your disk: its security policy blocks every connection, so nothing can be sent anywhere. Copy of <a href={HOME}>halfbakedtools.com</a>, built {built}; it does not update itself, so download it again for a newer version.</p>
       <Caveat kind="alpha">Under development. Keep your original files and check results against another tool before relying on them. See <a href={METHODS}>Methods and limits</a> (on the website).</Caveat>
+      </div>
       <noscript><p class="notice">This tool runs in your browser and needs JavaScript.</p></noscript>
-      <CanApp methods={METHODS} />
+      <CanApp methods={METHODS} home={`${SITE}/`} />
       <details class="small"><summary>Licences of the software and fonts packed in this file</summary>
         {licences.map(([t, text]) => <><h3>{t}</h3><pre style="white-space:pre-wrap;font-size:12px">{text}</pre></>)}
       </details>

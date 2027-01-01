@@ -4,8 +4,19 @@ Open CAN bus log files in the browser and look through every frame, without uplo
 DBC databases and J1939, plot signals, convert logs to other formats and signals to CSV and Excel, and look for fault
 codes and bus problems, and work out calculated signals with formulas. Large logs and several logs at once are supported. Later phases add more formats.
 
-## Status and next (23 Dec 2026)
+## Status and next (1 Jan 2027)
 
+- **Experience review applied, live (1 Jan 2027, on the owner's OK for all seven):** the seven
+  suggestions of the review against ISO 9241-110, Shneiderman, Nielsen Norman Group and MIT lecture notes. (1) the
+  page heading folds to a strip once a log is open (`can-ready`, `can-head` in `main.ts` and `style.css`); (2) an
+  Overview tab (`overview.ts` pure and in steps, `ui-overview.ts`), using the Diagnostics settings, saved in the
+  configuration file; (3) cautions as one line, the full `<Caveat>` a click away (`.notefold`); (4) the selected
+  frame's signals beside the trace with Plot buttons (`ui-inspect.ts`); (5) times as links with a way back
+  (`toast.ts`, `jumpTo` in `main.ts`); (6) Undo for files, databases and plotted signals; (7) a made-up example
+  (`example.ts`).
+  **Found and not done:** logs recorded far apart share one time line with unreadable times (offer "start every file
+  at zero"); the trace grid's roles and the names of the plot's signal buttons fail an automated accessibility check;
+  the trace's controls fill most of a phone screen; Diagnostics and Set-up are long pages.
 - **Phase 9, large and several files, live (23 Dec 2026, on the owner's OK):** byte-level readers for text
   logs (`fast-scan.ts` and fast paths in `fmt-asc.ts`, `fmt-candump.ts`, `fmt-trc.ts`; each `read*Slow` stays as the
   reference in tests); frames packed to about 6 bytes plus data; data bytes let go when the budget is full and read
@@ -166,6 +177,8 @@ Everything is in `web/`, flat, with tests beside the code (`*.test.ts`).
   state, changed-byte marking and display formats. Pure.
 - `worker.ts`: the background worker. Reads files into stores, builds views and answers the page's requests for
   rows. Started from memory (Vite `?worker&inline`), so the page's security policy binds it.
+- `overview.ts`, `ui-overview.ts`: the Overview tab. `ui-inspect.ts`: the selected frame's signals beside the trace.
+  `toast.ts`: the message with Undo or Back, and times as links. `example.ts`: the made-up example.
 - `main.ts`, `style.css`: the page (Files panel, trace grid, detail panel); it draws only the rows on screen.
 - `csp.ts`: the security policy (no connections at all); `privacy.test.ts` checks the policy and that no code can
   send data or start a worker from a web address.
