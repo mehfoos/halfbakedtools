@@ -15,11 +15,11 @@ First topic: crying, 0 to 3 months.
   included to match 3 to 5 years (Claude's call). `.FILED` markers made for the 22 copies.
 - **Button batteries and poisons lines, 1 to 3 and 3 to 5 years (owner, 1 Jan 2027: "you can add it in, but don't make it
   too Europe centric"):** P6 covers the nose or ear at 3 to 5 years too; P20 counted more bodies and gave their
-  poisons lines. The numbers are taken off again by the branch below (owner, 1 Jan 2027). Both build scripts in the
+  poisons lines. The numbers have since been taken off (next item). Both build scripts in the
   project files are up to date.
 - **Second check of the 31 Dec 2026 changes (owner, 1 Jan 2027: "Do a second check of the parenting fixes"):** findings in
-  https://claude.ai/artifact/EfXSgG5AAZdCWfscWqDyJt; fixes on branch `parenting-second-check-fixes`, waiting for the
-  owner's approval. An age now reads "Agreed for 2-year-olds: ..."; nuts, balloons, tap water, stair gates, life jackets
+  https://claude.ai/artifact/EfXSgG5AAZdCWfscWqDyJt; fixes live since 1 Jan 2027 (the
+  owner's card tap of 00:48 UTC). An age now reads "Agreed for 2-year-olds: ..."; nuts, balloons, tap water, stair gates, life jackets
   and poisons at 1 to 5 years; smaller notes from birth to 1. **No poisons line numbers or opening hours on the site** (owner,
   1 Jan 2027, as they would need maintaining): P20, P6 and first aid F3p keep the advice only. What changed and why: `DECISIONS.md`, 1 Jan 2027. Hand edits to `web/feeding-3-6m.ts` and `web/*-6-12m.ts` again, as below.
 - **Fixes from the birth to 2 years review (31 Dec 2026; merged on the owner's card tap of 23:46 UTC):** the owner chose "Fix all, with the reference wording" on the card for the review
