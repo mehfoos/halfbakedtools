@@ -55,13 +55,13 @@ export function helpers<C extends string>(bodies: Body<C>[]) {
   return { BODY, bodiesOf, refsOf, labelFor };
 }
 
-/** A point as the page shows it: an age limit at the end ("(agreed for 2-year-olds).") comes first instead, so the
- *  reader meets the age before the advice. */
+/** A point as the page shows it: an age at the end ("(agreed for 2-year-olds).") comes first instead, so the reader
+ *  meets it before the advice. "Agreed for" stays: the age is where the bodies agree, not a limit on the advice. */
 export const shownText = (text: string): string => {
-  const m = text.match(/^(.*) \(agreed for ([^()]+)\)\.$/);
+  const m = text.match(/^(.*) \(agreed (for|from) ([^()]+)\)\.$/);
   if (!m) return text;
-  const years = m[2].match(/^(\d+ to \d+) years$/);
-  return `${years ? `At ages ${years[1]}` : `For ${m[2]}`}: ${m[1]}.`;
+  const years = m[3].match(/^(\d+ to \d+) years$/);
+  return `Agreed ${m[2]} ${years ? `ages ${years[1]}` : m[3]}: ${m[1]}.`;
 };
 
 /** Everything the age page needs from one topic. */

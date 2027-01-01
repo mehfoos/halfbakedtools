@@ -16,13 +16,17 @@ First topic: crying, 0 to 3 months.
 - **Button batteries and poisons lines, 1 to 3 and 3 to 5 years (owner, 1 Jan 2027: "you can add it in, but don't make it
   too Europe centric"):** P6 covers the nose or ear at 3 to 5 years too; P20 gives lines for the US, Canada, Australia and
   New Zealand as well as Ireland (with hours), Sweden and, at 1 to 3 years, Spain and Brazil. Both build scripts in the
-  project files are up to date. **Open, small, not asked for:** under first aid, the point on keeping the number ready
-  (F3p) gives only Ireland from 5 years up, and Ireland, Australia and New Zealand before that.
+  project files are up to date.
+- **Second check of the 31 Dec 2026 changes (owner, 1 Jan 2027: "Do a second check of the parenting fixes"):** findings in
+  https://claude.ai/artifact/EfXSgG5AAZdCWfscWqDyJt; fixes on branch `parenting-second-check-fixes`, waiting for the
+  owner's approval. An age now reads "Agreed for 2-year-olds: ..."; nuts, balloons, tap water, stair gates, life jackets
+  and poisons at 1 to 5 years; smaller notes from birth to 1; poisons numbers in first aid at every age. What changed and
+  why: `DECISIONS.md`, 1 Jan 2027. Hand edits to `web/feeding-3-6m.ts` and `web/*-6-12m.ts` again, as below.
 - **Fixes from the birth to 2 years review (31 Dec 2026; merged on the owner's card tap of 23:46 UTC):** the owner chose "Fix all, with the reference wording" on the card for the review
   (https://claude.ai/artifact/5iD25BpPMpbxgpepnJ7LSY). Room sharing and breastfeeding at 0 to 3 months cite Health New
   Zealand's book; three merged claims are split; four weak ticks are off; undated pages count the same way in
-  neighbouring ages; lists and "Bodies differ" labels show names or countries, not codes; an age limit comes first in a
-  point ("For 2-year-olds: ..."). What changed and what was left as it is, with reasons: `DECISIONS.md`, 31 Dec 2026.
+  neighbouring ages; lists and "Bodies differ" labels show names or countries, not codes; an age comes first in a
+  point. What changed and what was left as it is, with reasons: `DECISIONS.md`, 31 Dec 2026.
   - **Hand edits to generated modules:** `web/*-6-12m.ts` (crying, sleep, play, feeding), `web/feeding-3-6m.ts`,
     `web/play-1-3y.ts`, `web/behaviour-1-3y.ts` and `web/toilet-1-3y.ts` were edited here, not in their build scripts
     in the project files. Port the 31 Dec 2026 changes to a script before running it again.

@@ -20,16 +20,17 @@ test("'Bodies differ' names countries, and names bodies that are international o
 });
 
 test("an age limit at the end of a point is shown first", () => {
-  assert.equal(shownText("Say goodbye in the same way each time (agreed for 1-year-olds)."), "For 1-year-olds: Say goodbye in the same way each time.");
-  assert.equal(shownText("Keep breaks (agreed for 6 to 12 years)."), "At ages 6 to 12: Keep breaks.");
+  assert.equal(shownText("Say goodbye in the same way each time (agreed for 1-year-olds)."), "Agreed for 1-year-olds: Say goodbye in the same way each time.");
+  assert.equal(shownText("Keep breaks (agreed for 6 to 12 years)."), "Agreed for ages 6 to 12: Keep breaks.");
+  assert.equal(shownText("Keep consequences reasonable (agreed from age 6)."), "Agreed from age 6: Keep consequences reasonable.");
   assert.equal(shownText("Stay calm."), "Stay calm.");
 });
 
-test("no page shows a body's code in a label, or 'agreed for' in a point", () => {
+test("no page shows a body's code in a label, and an age comes first in a point", () => {
   const codes = new Set(AGE_PAGES.flatMap((a) => a.topics.flatMap((t) => t.bodies.map((b) => b.code))).filter((c) => !["NHS", "1177", "UNICEF"].includes(c)));
   for (const a of AGE_PAGES) for (const t of a.topics) for (const p of t.points) {
     for (const w of t.labelFor(p)!.split(/[ ,]+/)) assert.ok(!codes.has(w), `${a.band.id} ${t.id} ${p.id}: label shows the code ${w}`);
-    assert.ok(!shownText(p.text).includes("agreed for"), `${a.band.id} ${t.id} ${p.id}: age limit not moved`);
+    assert.ok(!shownText(p.text).includes("(agreed "), `${a.band.id} ${t.id} ${p.id}: age not moved`);
   }
 });
 

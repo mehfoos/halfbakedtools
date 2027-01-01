@@ -123,7 +123,7 @@ export const POINTS: Point[] = [
     note: "When breastfeeding, night feeds help build your milk supply (NHS, Ireland's Health Service Executive, 1177). Raising Children Network: having your baby in your room at night helps you catch early hunger signs. Brazil: put the cot beside your bed to make night feeds easier. If you feed in your bed, or on a sofa or armchair, see the safe sleep points at the end of this theme." },
   { id: "N2", section: "night", text: "A bigger feed at bedtime is unlikely to help your baby sleep at night.",
     says: { HSE: ["hse-feeding-first-days"], SST: T },
-    note: "Ireland's Health Service Executive: don't push larger bottle feeds at bedtime to try to make your baby sleep longer. Danish Health Authority: a lot of milk at the last evening feed rarely helps, and can unsettle the tummy and disturb sleep. NHS speaks of the gap between feeds: a big feed doesn't mean your baby will go longer before the next one." },
+    note: "Ireland's Health Service Executive: don't push larger bottle feeds at bedtime to try to make your baby sleep longer; it doesn't work, and can cause discomfort and overfeeding. The Danish Health Authority: a lot of milk at the last evening feed rarely helps, and can unsettle the tummy and disturb sleep. NHS speaks of the gap between feeds: a big feed doesn't mean your baby will go longer before the next one." },
   { id: "N3", section: "night", text: "Rest when you can, and let a partner or family take on other jobs, even at night, so the feeding parent can sleep.",
     says: { HSE: ["hse-newborn-bf-routine", "hse-feeding-first-days"], SST: T, SPF: ["spf-debuter-allaitement"], "1177": ["se-1177-amning"], HNZ: ["healthnz-he7012"], BR: T },
     note: "1177: a partner can take the baby straight after a night feed so the breastfeeding parent can sleep. Health New Zealand and 1177: sleep when your baby sleeps.", alsoIn: ["yourself"] },
@@ -150,7 +150,7 @@ export const POINTS: Point[] = [
     note: "The American Academy of Pediatrics: bottle-fed babies may overfeed more easily, so it's better to offer less. 1177: healthy babies can regulate how much they want from early on." },
   { id: "B5", section: "bottle", text: "Keep most bottle feeds to you, your partner and a few close carers.",
     says: { HSE: ["hse-give-bottle"], SST: T },
-    note: "Germany's National Centre for Early Prevention puts it differently: all close carers, such as parents and grandparents, can bottle feed, and babies can form close bonds with more than one or two people." },
+    note: "Germany's National Centre for Early Prevention puts it differently: all close carers, such as parents and grandparents, can bottle feed, and babies can form close bonds with more than one or two people. Uruguay's book goes further: it advises that the same person always feeds the baby." },
 
   // Closeness during feeds
   { id: "C1", section: "closeness", text: "Make feeds a time of closeness: hold your baby close, look at them, and talk or sing to them.",
@@ -172,7 +172,7 @@ export const POINTS: Point[] = [
     note: "NHS and Raising Children Network: support your baby's head and neck; NHS adds, don't put any pressure on the throat. Raising Children Network: avoid the face-down position if your baby brings up milk or vomits a lot. 1177: don't leave your baby alone while they lie on their tummy." },
   { id: "W3", section: "wind", text: "A few minutes of burping is usually enough.",
     says: { NHS: NHS_BURP, AAP: ["aap-burping"], RCN: ["rcn-wind"] },
-    note: "The American Academy of Pediatrics and 1177: not every baby burps; if no burp comes after several minutes, carry on feeding and don't worry (American Academy of Pediatrics)." },
+    note: "The American Academy of Pediatrics and 1177: not every baby burps; if no burp comes after several minutes, carry on feeding and don't worry (the American Academy of Pediatrics)." },
   { id: "W4", section: "wind", text: "Bringing up a little milk while burping is normal.",
     says: { NHS: NHS_BURP, AAP: ["aap-burping"], RCN: ["rcn-wind"], NZFH: T, "1177": ["se-1177-hicka", "se-1177-flaskmatning"] },
     note: "Spitting up a lot, and reflux, are for your health visitor, nurse or doctor: see the bodies' own pages linked below. Babies who spit up a lot should still sleep on their backs: see Safe sleep, Sleeping position." },
